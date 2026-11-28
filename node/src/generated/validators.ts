@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 69a31314890b8f2d4821469d4897f7b19e95f52524757f802eb8769a88b9d57e
+// Manifest version: e42120ee2e91d65088e62657670deca774f4ad368cf7c6bdaa5b6ae311303225
 // 6366 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "69a31314890b8f2d4821469d4897f7b19e95f52524757f802eb8769a88b9d57e",
+  "version": "e42120ee2e91d65088e62657670deca774f4ad368cf7c6bdaa5b6ae311303225",
   "units": {
     "address_validation": {
       "defs": {
@@ -128731,7 +128731,116 @@ export const VALIDATORS: ValidatorTable = {
       }
     },
     "providers.momence": {
-      "defs": {},
+      "defs": {
+        "MomenceSessionLimitOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "MomenceSessionQueryOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "days",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "from",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "to",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "locationId",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "teacherId",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
+        "MomenceSessionWindowOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "days",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "from",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "to",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
       "functions": {
         "findStudio": [
           {
@@ -128808,6 +128917,14 @@ export const VALIDATORS: ValidatorTable = {
               ]
             },
             "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "MomenceSessionQueryOptions"
+            },
+            "optional": true
           }
         ],
         "getSessionsByDate": [
@@ -128832,6 +128949,14 @@ export const VALIDATORS: ValidatorTable = {
               "k": "string"
             },
             "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "MomenceSessionLimitOptions"
+            },
+            "optional": true
           }
         ],
         "getSessionsByLocation": [
@@ -128864,6 +128989,14 @@ export const VALIDATORS: ValidatorTable = {
               ]
             },
             "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "MomenceSessionWindowOptions"
+            },
+            "optional": true
           }
         ],
         "getSessionsByTeacher": [
@@ -128896,6 +129029,14 @@ export const VALIDATORS: ValidatorTable = {
               ]
             },
             "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "MomenceSessionWindowOptions"
+            },
+            "optional": true
           }
         ],
         "getSessionDetails": [
@@ -129254,24 +129395,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findStudio": "84f538992c407683",
-        "getStudio": "42e71c23df99d478",
-        "getLocations": "32f33fd15c1354e2",
-        "getTeachers": "d8effb8bb4989765",
-        "getSessions": "076c42971745cf03",
-        "getSessionsByDate": "f0fa391acb94bc06",
-        "getSessionsByLocation": "ca44676b9b2bef05",
-        "getSessionsByTeacher": "81d137cf1aa07c85",
-        "getSessionDetails": "1150e66f488ad90a",
-        "getSessionTiers": "ee3f9ecb6f2203e9",
-        "getSessionPlans": "ee3f9ecb6f2203e9",
-        "getCheckoutFields": "45e5c0a54e76fb93",
-        "getUserInfo": "a265477f05150f28",
-        "getBookingOptions": "2418e0f7e3b4570b",
-        "bookSession": "755e0267d53fd9e7",
-        "joinWaitlist": "a470b9326e4f5179",
-        "signup": "432fce55f4aa0b3b",
-        "confirmSignup": "539504afc4d6131a"
+        "findStudio": "39bdfcca0a6a82b9",
+        "getStudio": "6f583e688c867193",
+        "getLocations": "dbeebdecdb40a7a5",
+        "getTeachers": "695431e6c7b82e8c",
+        "getSessions": "1c216726df4ee37c",
+        "getSessionsByDate": "df0bf5cc19251238",
+        "getSessionsByLocation": "7081db9d117a346b",
+        "getSessionsByTeacher": "3a3cf638c555f16b",
+        "getSessionDetails": "ee683016ade20cab",
+        "getSessionTiers": "0dc5849dab1f8de8",
+        "getSessionPlans": "0dc5849dab1f8de8",
+        "getCheckoutFields": "5b3c7fb73e0f4252",
+        "getUserInfo": "3bf5b4f6be97cab7",
+        "getBookingOptions": "8e98e5b2d5e867c6",
+        "bookSession": "7cec73c633330336",
+        "joinWaitlist": "302d4287d1b7e00e",
+        "signup": "86382725560408de",
+        "confirmSignup": "9989e8ce8e2a744d"
       }
     },
     "providers.momondo": {

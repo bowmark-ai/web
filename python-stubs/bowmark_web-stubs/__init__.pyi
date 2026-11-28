@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 69a31314890b8f2d4821469d4897f7b19e95f52524757f802eb8769a88b9d57e
+# Manifest version: e42120ee2e91d65088e62657670deca774f4ad368cf7c6bdaa5b6ae311303225
 # 102 capabilities, 1013 providers, 6366 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -58008,6 +58008,18 @@ class Prv_momence_getTeachers_return_item_Out(TypedDict):
     firstName: str
     lastName: str
 
+Prv_momence_MomenceSessionQueryOptions_In = TypedDict(
+    "Prv_momence_MomenceSessionQueryOptions_In",
+    {
+    "days": NotRequired[float],
+    "from": NotRequired[str],
+    "to": NotRequired[str],
+    "limit": NotRequired[float],
+    "locationId": NotRequired[str | float],
+    "teacherId": NotRequired[str | float],
+    },
+)
+
 class Prv_momence_MomenceSession_Out(TypedDict):
     id: float
     name: str
@@ -58064,6 +58076,19 @@ class Prv_momence_MomenceCheckout_Out_summary_u0_Out_items_item_Out(TypedDict):
 class Prv_momence_MomenceCheckout_Out_summary_u0_Out_dates_Out(TypedDict):
     start: str
     end: NotRequired[str]
+
+class Prv_momence_MomenceSessionLimitOptions_In(TypedDict):
+    limit: NotRequired[float]
+
+Prv_momence_MomenceSessionWindowOptions_In = TypedDict(
+    "Prv_momence_MomenceSessionWindowOptions_In",
+    {
+    "days": NotRequired[float],
+    "from": NotRequired[str],
+    "to": NotRequired[str],
+    "limit": NotRequired[float],
+    },
+)
 
 class Prv_momence_MomenceSessionDetails_Out(TypedDict):
     id: float
@@ -129204,22 +129229,28 @@ class Prv_momence(Protocol):
     async def getTeachers(self, studio: str | float, /) -> list[Prv_momence_getTeachers_return_item_Out]:
         """List all teachers at a studio. Takes the same host id or studio website getStudio does."""
 
-    async def getSessions(self, studio: str | float, /) -> list[Prv_momence_MomenceSession_Out]:
-        """List a studio's upcoming scheduled sessions — the site's own default window (roughly
-        three months out). Takes the same host id or studio website getStudio does.
+    async def getSessions(self, studio: str | float, options: Prv_momence_MomenceSessionQueryOptions_In | None = None, /) -> list[Prv_momence_MomenceSession_Out]:
+        """List a studio's upcoming scheduled sessions in the next 14 days by default. options can
+        set a 1–31 day days/from/to window, locationId, teacherId, and a 1–100 limit. Takes the
+        same host id or studio website getStudio does.
         """
 
-    async def getSessionsByDate(self, studio: str | float, date: str, /) -> list[Prv_momence_MomenceSession_Out]:
-        """List a studio's sessions on one calendar day. `date` is "YYYY-MM-DD"."""
-
-    async def getSessionsByLocation(self, studio: str | float, locationId: str | float, /) -> list[Prv_momence_MomenceSession_Out]:
-        """List a studio's upcoming sessions at one location (the id getLocations returns). A
-        session with no physical location — a paired livestream of an in-person class — can
-        still be included; that is the site's own pairing.
+    async def getSessionsByDate(self, studio: str | float, date: str, options: Prv_momence_MomenceSessionLimitOptions_In | None = None, /) -> list[Prv_momence_MomenceSession_Out]:
+        """List a studio's sessions on one calendar day. `date` is "YYYY-MM-DD"; options can set a
+        1–100 limit.
         """
 
-    async def getSessionsByTeacher(self, studio: str | float, teacherId: str | float, /) -> list[Prv_momence_MomenceSession_Out]:
-        """List a studio's upcoming sessions taught by one teacher (the id getTeachers returns)."""
+    async def getSessionsByLocation(self, studio: str | float, locationId: str | float, options: Prv_momence_MomenceSessionWindowOptions_In | None = None, /) -> list[Prv_momence_MomenceSession_Out]:
+        """List a studio location's upcoming sessions in the next 14 days by default. options can
+        set a 1–31 day days/from/to window and a 1–100 limit. A session with no physical
+        location — a paired livestream of an in-person class — can still be included; that is
+        the site's own pairing.
+        """
+
+    async def getSessionsByTeacher(self, studio: str | float, teacherId: str | float, options: Prv_momence_MomenceSessionWindowOptions_In | None = None, /) -> list[Prv_momence_MomenceSession_Out]:
+        """List a teacher's upcoming sessions in the next 14 days by default. options can set a
+        1–31 day days/from/to window and a 1–100 limit.
+        """
 
     async def getSessionDetails(self, sessionId: str | float, /) -> Prv_momence_MomenceSessionDetails_Out:
         """Get detailed information about one session — description, welcome message, capacity,

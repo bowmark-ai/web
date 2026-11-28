@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 69a31314890b8f2d4821469d4897f7b19e95f52524757f802eb8769a88b9d57e
+// Manifest version: e42120ee2e91d65088e62657670deca774f4ad368cf7c6bdaa5b6ae311303225
 // 102 capabilities, 1013 providers, 6394 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -90059,6 +90059,27 @@ interface MomenceSession {
   checkout: MomenceCheckout | null; // Where the PERSON books this, in their own signed-in browser; null when the site gave no page. Bowmark does not book it.
 }
 
+/** A bounded session window. Defaults to the next 14 days; from/to may cover at most 31 days. */
+interface MomenceSessionWindowOptions {
+  days?: number;
+  from?: string;
+  to?: string;
+  limit?: number;
+}
+
+interface MomenceSessionQueryOptions {
+  days?: number;
+  from?: string;
+  to?: string;
+  limit?: number;
+  locationId?: string | number;
+  teacherId?: string | number;
+}
+
+interface MomenceSessionLimitOptions {
+  limit?: number;
+}
+
 /** Where the PERSON finishes the booking, in their own signed-in browser. Bowmark never books. A status you do not know: show the person `url` and stop. */
 interface MomenceCheckout {
   status: "ready_to_checkout" | "needs_login" | "unavailable";
@@ -90140,23 +90161,31 @@ interface MomenceCheckoutField {
     getTeachers(studio: string | number): Promise<{ id: number; firstName: string; lastName: string }[]>;
 
     /**
-     * List a studio's upcoming scheduled sessions — the site's own default window (roughly three
-     * months out). Takes the same host id or studio website getStudio does.
+     * List a studio's upcoming scheduled sessions in the next 14 days by default. options can set
+     * a 1–31 day days/from/to window, locationId, teacherId, and a 1–100 limit. Takes the same
+     * host id or studio website getStudio does.
      */
-    getSessions(studio: string | number): Promise<MomenceSession[]>;
-
-    /** List a studio's sessions on one calendar day. `date` is "YYYY-MM-DD". */
-    getSessionsByDate(studio: string | number, date: string): Promise<MomenceSession[]>;
+    getSessions(studio: string | number, options?: MomenceSessionQueryOptions): Promise<MomenceSession[]>;
 
     /**
-     * List a studio's upcoming sessions at one location (the id getLocations returns). A session
-     * with no physical location — a paired livestream of an in-person class — can still be
-     * included; that is the site's own pairing.
+     * List a studio's sessions on one calendar day. `date` is "YYYY-MM-DD"; options can set a
+     * 1–100 limit.
      */
-    getSessionsByLocation(studio: string | number, locationId: string | number): Promise<MomenceSession[]>;
+    getSessionsByDate(studio: string | number, date: string, options?: MomenceSessionLimitOptions): Promise<MomenceSession[]>;
 
-    /** List a studio's upcoming sessions taught by one teacher (the id getTeachers returns). */
-    getSessionsByTeacher(studio: string | number, teacherId: string | number): Promise<MomenceSession[]>;
+    /**
+     * List a studio location's upcoming sessions in the next 14 days by default. options can set a
+     * 1–31 day days/from/to window and a 1–100 limit. A session with no physical location — a
+     * paired livestream of an in-person class — can still be included; that is the site's own
+     * pairing.
+     */
+    getSessionsByLocation(studio: string | number, locationId: string | number, options?: MomenceSessionWindowOptions): Promise<MomenceSession[]>;
+
+    /**
+     * List a teacher's upcoming sessions in the next 14 days by default. options can set a 1–31
+     * day days/from/to window and a 1–100 limit.
+     */
+    getSessionsByTeacher(studio: string | number, teacherId: string | number, options?: MomenceSessionWindowOptions): Promise<MomenceSession[]>;
 
     /**
      * Get detailed information about one session — description, welcome message, capacity, spots
