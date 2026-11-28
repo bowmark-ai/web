@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 147,868 sites, generated 2026-11-28.
+# Every website Bowmark covers: 147,869 sites, generated 2026-11-28.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -49983,7 +49983,7 @@ atlasstationers.com	atlasstationers.com	16
 atlastilestone.com.au	Atlas Tile & Stone	6
 atlastrading.it	Atlas Trading Company	6
 atlastrax.com	AtlasTrax	6
-atlbrick.com	atlbrick.com	16
+atlbrick.com	atlbrick.com	1
 atlcproduction.myshopify.com	SoCal Artworks	10
 atletica.de	atletica.de	16
 atleticodallasyouth.myshopify.com	Atlético Dallas Youth Store	10
@@ -54190,7 +54190,7 @@ biotechnique-avance.myshopify.com	Avance Beauty	10
 biotechpeptides.com	Biotech Peptides	6
 biotex-life.myshopify.com	Biotex Life Solutions Private Limited	10
 biotika.mk	Biotika	6
-biotique.com	biotique.com	14
+biotique.com	biotique.com	1
 biotium.com	Biotium	6
 biotiva.myshopify.com	Biotiva	10
 biotope.myshopify.com	Biotope	10
@@ -55133,7 +55133,7 @@ blumenabo.de	blumenabo.de	10
 blumenes.com	blumenes.com	14
 blumstone-tile.myshopify.com	Blum Stone Tile	10
 bluna-tyte.myshopify.com	BLUNA TYTE	10
-blundstone.ca	blundstone.ca	14
+blundstone.ca	blundstone.ca	1
 blundstone.com	blundstone.com	14
 blundstone.com.au	blundstone.com.au	14
 blundstones.myshopify.com	Lockwood Blundstones	10
@@ -58922,7 +58922,7 @@ captain-blighs.myshopify.com	Captain Bligh's	10
 captain-credible.myshopify.com	Captain Credible	10
 captainborderline.myshopify.com	Captain Borderline Crew	10
 captaincreps.com	Captain Creps	6
-captainfawcett.com	captainfawcett.com	14
+captainfawcett.com	captainfawcett.com	1
 captainfingerfood.myshopify.com	captainfingerfood	10
 captainjacksalaska.com	Captain Jack's Seafood Locker	6
 captainoconnell.myshopify.com	Captain O'Connell's	10
@@ -66619,7 +66619,7 @@ dealersedge.com	dealersedge.com	10
 dealersupply.com	Dealers Supply Company	6
 dealhub.lk	Dealhub.lk	6
 dealiciousbakery.myshopify.com	Dealicious Bakery	10
-dealmachine.com	dealmachine.com	48
+dealmachine.com	dealmachine.com	130
 dealmerch.com	DealMerch.com	8
 dealmirror.com	DealMirror	6
 dealornodealsfurniture.com	Deal Or No Deal Furniture	6
@@ -72610,7 +72610,7 @@ ergoshopppinghk.myshopify.com	Ergonomic Corporation Hongkong Ltd	10
 ergovent.myshopify.com	Ergovent	10
 ergoxs.com	ErgoXS	6
 ergul.com.tr	ergul.com.tr	14
-eric-bompard.com	eric-bompard.com	14
+eric-bompard.com	eric-bompard.com	1
 eric-dixvins.myshopify.com	Eric-Dixvins	10
 eric-heerspink-ceramics.myshopify.com	Eric Heerspink Ceramics	10
 eric-thomas.myshopify.com	Grind Gear	10
@@ -75175,7 +75175,7 @@ ficurini.gr	Ficurini	6
 fidalgohealthcare.com	Fidalgo Healthcare	6
 fiddies-4-life.myshopify.com	Fiddies 4 Life	10
 fiddle-leaf-fig-resource.myshopify.com	Houseplant Resource Center	10
-fiddlershop.com	fiddlershop.com	16
+fiddlershop.com	fiddlershop.com	1
 fiddlin-fish-brewing-company.myshopify.com	Fiddlin' Fish Brewing Company	10
 fidelbodyreshaper.com	Fidel Body Reshaper	6
 fidelis.dog	fidelis.dog	14
@@ -77359,7 +77359,7 @@ frenchmush.com	frenchmush.com	1
 frenchpickupartist.com	French Pick Up Artist	6
 frenchtoast.myshopify.com	Shop French Toast	10
 frenchylive-2.myshopify.com	Frenchylive Online Store	10
-frendsbeauty.com	frendsbeauty.com	1
+frendsbeauty.com	frendsbeauty.com	16
 frene.jp	frene.jp	14
 frenel.gr	Frenel	6
 freniefrizioni.myshopify.com	Shop — Freni e Frizioni	10
@@ -77800,7 +77800,7 @@ fundraiser-by-aroma-maya.myshopify.com	Fundraisers By Aroma Maya	10
 fundwatcher.app	fundwatcher.app	8
 fundygeologicalmuseum.myshopify.com	Fundy Geological Museum	10
 fundz.net	fundz.net	7
-funeral.com	funeral.com	1
+funeral.com	funeral.com	14
 funfactory.com	funfactory.com	14
 funfacts.de	funfacts.de	10
 funfettidesigns.myshopify.com	Funfetti Events & Designs	10
@@ -79413,7 +79413,7 @@ gi0jd6-ge.myshopify.com	Curly Girls Burmese	10
 gi0psu-wk.myshopify.com	AID GEAR	10
 gia-loc.myshopify.com	GIALOC	10
 giad-chapter-store.myshopify.com	WAI Chapter Store	10
-giadzy.com	giadzy.com	14
+giadzy.com	giadzy.com	1
 gianidafirenze.cl	gianidafirenze.cl	16
 giankumar.com	Gian Kumar, Ph.D	6
 gianna-nucci-style.myshopify.com	Gianna Nucci Style	10
@@ -84256,7 +84256,7 @@ higher-ground-music.myshopify.com	Higher Ground	10
 higher-grounds-coffee.myshopify.com	Higher Grounds Trading	10
 higheraim.myshopify.com	Higher Aim with Dr. Curt Dodd Online Store	10
 higherculturesapparel.myshopify.com	Higher Cultures Apparel	10
-higherdose.com	higherdose.com	14
+higherdose.com	higherdose.com	1
 higherqi.myshopify.com	HigherQi Breitfeld Kern GBR	10
 highestfarmacy.com	Highest Farmacy	6
 highfashionhome.com	highfashionhome.com	14
@@ -87673,7 +87673,7 @@ insidesportsnetwork.myshopify.com	Inside Sports Network Merch Store	10
 insideweather.com	insideweather.com	14
 insight-optometry.myshopify.com	Insight Optometry	10
 insightcosmetics.in	insightcosmetics.in	14
-insighteditions.com	insighteditions.com	14
+insighteditions.com	insighteditions.com	1
 insigneart.com	insigneart.com	14
 insignia.com.pk	insignia.com.pk	14
 insigniahairanddayspa.com.au	Insignia Hair and Day Spa	6
@@ -99278,7 +99278,7 @@ makerlab.gr	makerlab.gr	10
 makerlab.ph	makerlab.ph	14
 makers-bench.com	Maker's Bench	6
 makers-cleaning-cloths.myshopify.com	Maker's Clean	10
-makershed.com	makershed.com	1
+makershed.com	makershed.com	16
 makerslodge.ca	Makers Lodge	6
 makersmarket.au	Makers Market AU	6
 makersmarketdiy.myshopify.com	The Market Boutique	10
@@ -103647,7 +103647,7 @@ montana-marktheidenfeld.myshopify.com	Montana Conceptstore	10
 montana-silver-springs.myshopify.com	Montana Silver Springs	10
 montana-west.com	montana-west.com	14
 montanaeyecare.com	Montana Eyecare	6
-montanaknifecompany.com	montanaknifecompany.com	16
+montanaknifecompany.com	montanaknifecompany.com	1
 montanaleather.com	Montana Leather Company	6
 montanamallzw.com	Montana Zimbabwe	6
 montane.com	Montane - UK	24
@@ -107812,7 +107812,7 @@ nookdeco.co.uk	NookDeco	6
 nookie-label.myshopify.com	Nookie	10
 nooktales.com	nooktales.com	14
 noomalife.myshopify.com	noomaLIFE	10
-noondaycollection.com	noondaycollection.com	16
+noondaycollection.com	noondaycollection.com	1
 noorabayas.com	Noor Abayas	6
 nooranisurgical.com	Noorani Surgical Pvt Ltd	6
 noorapparel.com	Noor Apparel	6
@@ -114188,7 +114188,7 @@ pluspool.myshopify.com	+ POOL Shop	10
 pluss.in	pluss.in	14
 plussize.pk	plussize.pk	16
 plustek.co.id	Plustek Indonesia	6
-plusvibe.ai	plusvibe.ai	140
+plusvibe.ai	plusvibe.ai	141
 pluto-boost.myshopify.com	Pluto Boost	10
 pluto-trigger.myshopify.com	Pluto Trigger	10
 plutocraft.com	PlutoCraft Magick And Psychic Services With 99% Fast Success Rate	6
@@ -117470,7 +117470,7 @@ rampura-organics-india-pvt-ltd.myshopify.com	Rampura Organics India Pvt. Ltd.	10
 ramrajcotton.in	ramrajcotton.in	14
 ramsey.com.tr	ramsey.com.tr	14
 ramseyerfarms.myshopify.com	Ramseyer Farms	10
-ramseyoutdoor.com	ramseyoutdoor.com	1
+ramseyoutdoor.com	ramseyoutdoor.com	14
 ramseywinch.com	Ramsey Industries	4
 ramsha.pk	ramsha.pk	14
 ramswellbeing.myshopify.com	RAMS	10
@@ -129041,7 +129041,7 @@ standards-technology-forum.myshopify.com	Standards Technology Forum	10
 standardsupply.myshopify.com	Standard Supply Electronics	10
 standforthesilent.myshopify.com	Stand For The Silent	10
 standind.myshopify.com	Standind	10
-standishgroup.com	standishgroup.com	14
+standishgroup.com	standishgroup.com	1
 standishgroup.myshopify.com	The Standish Group	10
 standonguard.myshopify.com	Stand on Guard	10
 standoutbaseball.myshopify.com	standoutbaseball	10
@@ -131843,7 +131843,7 @@ takeoffwipe.myshopify.com	TakeOFF™ Products	10
 takeoversales.myshopify.com	Takeover Sales LLC	10
 takepurehome.myshopify.com	takepurehome	10
 takesnplates.myshopify.com	Takes 'N Plates	10
-takeultra.com	takeultra.com	14
+takeultra.com	takeultra.com	1
 takidamakeup.myshopify.com	Takida Makeup	10
 takiff.online	takiff.online	1
 takingcarababies.com	takingcarababies.com	14
@@ -131889,6 +131889,7 @@ talking-trek.myshopify.com	Talking Trek	10
 talkingbass.net	TalkingBass	6
 talkingparrotsforsale.net	Talking Parrots For Sale	6
 talkingparrotsisland.com	Talking Parrots	6
+talkjs.com	talkjs.com	8
 talklink.com.br	talklink.com.br	10
 talkmezzo.com	Mezzo	6
 talkpython.fm	talkpython.fm	12
@@ -140027,7 +140028,7 @@ undergroundrecords.com.au	Underground Records	6
 undergroundspringhouse.myshopify.com	Underground Springhouse	10
 underhisconstructionmerch.myshopify.com	Under His Construction Merch	10
 underlabz.com.br	underlabz.com.br	14
-underneat.in	underneat.in	1
+underneat.in	underneat.in	16
 underoutfit.com	underoutfit.com	14
 underoutfit.myshopify.com	Underoutfit	10
 underratedclub.com	underratedclub.com	14
@@ -141468,7 +141469,7 @@ vein-up.com	vein-up.com	14
 veinte07.com	veinte07.com	14
 veintinueve-trece.myshopify.com	Veintinueve Trece	10
 veiomedical.myshopify.com	Veiomedical	8
-veirdo.in	veirdo.in	14
+veirdo.in	veirdo.in	1
 vejopamusalai.lt	Vėjo pamu&scaron;alai	6
 vejuve.myshopify.com	vejuVe	10
 veko-al.com	Veko	6
@@ -147196,7 +147197,7 @@ zafirosoft.com	zafirosoft.com	4
 zafranhouse.com	zafranhouse.com	14
 zafyleather.com	Zafy Leather	6
 zag-store.com	zag-store.com	14
-zagbijoux.fr	zagbijoux.fr	1
+zagbijoux.fr	zagbijoux.fr	14
 zagg.com	zagg.com	14
 zagrabba.com	Za Grabba	6
 zagroo.store	zagroo.store	14
