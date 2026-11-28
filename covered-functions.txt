@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 147,702 sites, generated 2026-11-28.
+# Every website Bowmark covers and the functions it has: 147,737 sites, generated 2026-11-28.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -48354,6 +48354,7 @@ agno.com	86bcf9fb
 agnoulitahats.com	4479a458
 agoda.com	b2b2fd1a
 agolde.com	37007769
+agood.com	da39a3ee
 agoodsize.myshopify.com	61e64875
 agora-products.myshopify.com	a9af6443
 agora-school.myshopify.com	61e64875
@@ -78212,6 +78213,7 @@ fiatdirectparts.co.uk	bb34c1bd
 fiatpecas.com.br	794b8973
 fiaz.com.pk	bb34c1bd
 fibercore.myshopify.com	a9af6443
+fiberoptics4sale.com	da39a3ee
 fiberopticstools.com	bb34c1bd
 fibfa.myshopify.com	a9af6443
 fibonaccicorp.com	bb34c1bd
@@ -105362,6 +105364,7 @@ millionmarker.myshopify.com	a9af6443
 milliontrees.sa	fde950fe
 millisaraylar.gov.tr	3a572d89
 mills-mega-fitness.myshopify.com	a9af6443
+mills.co.id	da39a3ee
 millsandboon.co.uk	8b50d914
 millsshelving.com.au	bb34c1bd
 millstore.it	4479a458
@@ -105394,6 +105397,7 @@ miltonindustries.com	4479a458
 miltonjmusic.myshopify.com	a9af6443
 miltonkeynescleaningsupplies.co.uk	bb34c1bd
 miltoponline.com	bb34c1bd
+miluna.it	da39a3ee
 miluzcosmetic.com	794b8973
 milwaukee-admirals.myshopify.com	a9af6443
 milwaukee-ballet.myshopify.com	a9af6443
@@ -105421,6 +105425,7 @@ mimmu.it	4479a458
 mimoid-onlinestore.myshopify.com	a9af6443
 mimomonitors.com	8b50d914
 mimosabookhouse.myshopify.com	a9af6443
+mimosaforever.com	da39a3ee
 mimosalifestyleco.com	bb34c1bd
 mimosarootshop.com	bb34c1bd
 mimovilstoremx.myshopify.com	a9af6443
@@ -130621,12 +130626,14 @@ somuchstores.com	bb34c1bd
 son-apothecary.myshopify.com	a9af6443
 son-cavaller.myshopify.com	a9af6443
 sonador-boutique.myshopify.com	a9af6443
+sonajerokids.com	da39a3ee
 sonalbeadsnx.com	da39a3ee
 sonance.com	4479a458
 sonares.org	3bf26b0a
 sonarworkseu.myshopify.com	a9af6443
 sonas-multimedia-uk.myshopify.com	a9af6443
 sonavinebeauty.com	bb34c1bd
+sonchafa.com	da39a3ee
 sondeflor.com	4479a458
 soneda.com.br	f3d439c4
 sonelindia.com	bb34c1bd
@@ -130735,6 +130742,7 @@ sophie-sitbon.myshopify.com	a9af6443
 sophie-stephie-llc.myshopify.com	a9af6443
 sophie-sticatedmom.myshopify.com	a9af6443
 sophieallport.com	37007769
+sophieandlucie.com	da39a3ee
 sophieascruggs.myshopify.com	a9af6443
 sophiecanoparis.com	a9af6443
 sophiecochevelou.myshopify.com	a9af6443
@@ -130771,6 +130779,7 @@ sorrymomusa.myshopify.com	a9af6443
 sortesorte.com.br	da39a3ee
 sorvagen.com	da39a3ee
 sorvellaperfume.pl	da39a3ee
+sorvune.com	da39a3ee
 sos-chefs.myshopify.com	a9af6443
 sos-food-lab-llc.myshopify.com	a9af6443
 sos-international.myshopify.com	a9af6443
@@ -141718,6 +141727,7 @@ trofeoexpert.com	bb34c1bd
 troiseandsons.myshopify.com	a9af6443
 troispilier-shop.myshopify.com	a9af6443
 trojanstorage.com	e099b2f7
+trollaustralia.com.au	da39a3ee
 trollbeads.com	37007769
 trollbeads.it	4479a458
 trollcoclothing-com.myshopify.com	a9af6443
@@ -145308,6 +145318,7 @@ virginia-distillery-company.myshopify.com	a9af6443
 virginia-kraft.myshopify.com	a9af6443
 virginia.gov	d701f2a4
 virginiahighlanddistrict.myshopify.com	a9af6443
+virginiaolive.com	da39a3ee
 virginiavald.com	bb34c1bd
 virgo-boutique.com	4479a458
 virgo-furniture01.myshopify.com	a9af6443
@@ -145692,12 +145703,14 @@ volca-kitchen.myshopify.com	a9af6443
 volcacoffee.se	bb34c1bd
 volcanicacoffee.com	a9af6443
 volcom.com	4479a458
+volcom.com.br	da39a3ee
 volcom.de	8b50d914
 volcom.eu	4479a458
 volcom.fr	4479a458
 volero.de	8b50d914
 volero.nl	37007769
 volgenpower.com	bb34c1bd
+volgersboost.com	da39a3ee
 volimsvojdom.rs	357f4ac8
 volitiv.com	bb34c1bd
 volkanica.cl	8b50d914
@@ -145707,6 +145720,7 @@ volleyballjewels.myshopify.com	a9af6443
 volleyllamapickleball.com	a9af6443
 vollmer-bullets.myshopify.com	a9af6443
 volmmotorsport.com	bb34c1bd
+volnyhome.com	da39a3ee
 volonteman.com	bb34c1bd
 volpe-sartoriale.myshopify.com	a9af6443
 volt-5.myshopify.com	a9af6443
@@ -145722,6 +145736,7 @@ voltra.com.ar	8b50d914
 voltraudio.myshopify.com	61e64875
 voltron.com	a9af6443
 voltstormuk.myshopify.com	a9af6443
+voltxenergy.com.au	da39a3ee
 volume-discount-store.myshopify.com	61e64875
 volume-discounts-by-shop-doctors.myshopify.com	61e64875
 volume-discounts-by-the-shop-doctors.myshopify.com	61e64875
@@ -145753,6 +145768,7 @@ vono.com.my	bb34c1bd
 vonoverengermanshepherds.myshopify.com	a9af6443
 vonschweets.myshopify.com	a9af6443
 vontaro.de	4479a458
+vontx.com	da39a3ee
 voodoo-chef-sauces-and-seasonings.myshopify.com	a9af6443
 voodoo-graphx.myshopify.com	a9af6443
 voodoo-witchcrafts.myshopify.com	a9af6443
@@ -146219,6 +146235,7 @@ waltscomicshop.com	4479a458
 waltsorganic.com	bb34c1bd
 walttools.com	bb34c1bd
 waltwhitman.org	bb34c1bd
+walusha.in	da39a3ee
 walwinmerch.myshopify.com	a9af6443
 wamaco.ca	bb34c1bd
 wamashop.com	4479a458
@@ -146297,6 +146314,7 @@ wardrobes.org.uk	bb34c1bd
 wardrobista.myshopify.com	a9af6443
 wareebcloset.store	4479a458
 warehouse-lighting.com	8b50d914
+warehouse-shop.jp	da39a3ee
 warehouse23.com	4479a458
 warehouseofmats.com.au	bb34c1bd
 waretees.com	bb34c1bd
@@ -146308,11 +146326,14 @@ warg-records.myshopify.com	a9af6443
 wargamesatlantic.com	4479a458
 wargamesfoundry.com	4479a458
 wargamesillustrated.net	bb34c1bd
+wargear.ro	da39a3ee
 wargearshop.com	bb34c1bd
 wargo.jp	4479a458
+wargosports.com	da39a3ee
 warhawk-shop.myshopify.com	a9af6443
 warhorsedoomofficial.myshopify.com	a9af6443
 warisan-recipe.myshopify.com	a9af6443
+warishapret.com	da39a3ee
 warkentinfab.com	da39a3ee
 warmachine.gg	4479a458
 warmcost.com	bb34c1bd
@@ -146363,6 +146384,7 @@ warwick-castle.myshopify.com	a9af6443
 warzee-sa.com	bb34c1bd
 wasabigear.com	a9af6443
 wasaca.myshopify.com	a9af6443
+wasdroom.com	da39a3ee
 wash-u.myshopify.com	a9af6443
 washboardunion.myshopify.com	a9af6443
 washbox-direct.myshopify.com	a9af6443
@@ -146428,6 +146450,7 @@ watchgecko.com	4479a458
 watchguyny.myshopify.com	a9af6443
 watchhabitat.myshopify.com	a9af6443
 watchherprosper.myshopify.com	a9af6443
+watchitmove.in	da39a3ee
 watchitusa.com	37007769
 watchlivejazz.com	bb34c1bd
 watchmaestro.com	bb34c1bd
@@ -146457,8 +146480,10 @@ watercraftjournal.com	bb34c1bd
 waterdalecollection.com	37007769
 waterdog.com.ar	da39a3ee
 waterdrop.com	8b50d914
+waterdrop.cz	da39a3ee
 waterdrop.de	37007769
 waterdrop.fr	8b50d914
+waterdrop.it	da39a3ee
 waterdrop.nl	37007769
 waterdropfilter.com	8b50d914
 waterdropfilter.eu	4479a458
@@ -146490,6 +146515,7 @@ watermenperformancecenter.myshopify.com	a9af6443
 waternet.com.tr	da39a3ee
 wateroam.myshopify.com	a9af6443
 waterotter.myshopify.com	a9af6443
+waterout.fr	da39a3ee
 waterpik-bh.myshopify.com	a9af6443
 waterpik-singapore.myshopify.com	61e64875
 waterpipefitting.com	bb34c1bd
@@ -146500,6 +146526,7 @@ waterproof.com	bb34c1bd
 waterpureworld.com	bb34c1bd
 waterrower.com	37007769
 waters-center-for-systems-thinking.myshopify.com	a9af6443
+waterscience.in	da39a3ee
 watershed-distillery.myshopify.com	a9af6443
 watershop.com.au	bb34c1bd
 waterside-inn.co.uk	bb34c1bd
@@ -146569,6 +146596,7 @@ wax-that-monkey.myshopify.com	a9af6443
 waxantiques.com	bb34c1bd
 waxartsupply.myshopify.com	a9af6443
 waxcenter.com	8b50d914
+waxdenim.com	da39a3ee
 waxelene.com	bb34c1bd
 waxer.eu	4479a458
 waxfacetoys.myshopify.com	a9af6443
@@ -146597,6 +146625,7 @@ waynessportscards.com	bb34c1bd
 wayofwade.com	4479a458
 wayofyourdreams.myshopify.com	a9af6443
 waypointbooks.co.uk	bb34c1bd
+waysim.net	da39a3ee
 wayupsports.com	4479a458
 wazen.eg	bb34c1bd
 wazirblades.us	bb34c1bd
@@ -146633,6 +146662,7 @@ wcf.co.th	bb34c1bd
 wchjj.com	bb34c1bd
 wclgw.myshopify.com	a9af6443
 wcm-home-appliances.myshopify.com	a9af6443
+wcosmetics.co.nz	da39a3ee
 wcosmetics.com.au	8b50d914
 wcq19p-gj.myshopify.com	a9af6443
 wcsaunas.com	37007769
@@ -146717,6 +146747,7 @@ wearereve.myshopify.com	a9af6443
 wearesaisei.myshopify.com	a9af6443
 wearestardust.myshopify.com	a9af6443
 wearetala.com	53bf5172
+wearetto.com	da39a3ee
 wearewarp.com	861a1871
 wearewhatwere.myshopify.com	a9af6443
 wearewild.com	57fe448f
@@ -146728,6 +146759,7 @@ wearjora.com	da39a3ee
 wearlila.com	37007769
 wearmaximum.myshopify.com	a9af6443
 wearme.ua	4479a458
+wearmedfit.com	da39a3ee
 wearmello.com	4479a458
 wearmeua.myshopify.com	a9af6443
 wearnala.com	4479a458
@@ -146737,6 +146769,7 @@ wears-the-mountain.myshopify.com	a9af6443
 wearthefrog.myshopify.com	a9af6443
 wearthelight.com	bb34c1bd
 wearthepeace.com	4479a458
+wearverse.shop	da39a3ee
 wearwellow.com	4479a458
 wearwellx.com	4479a458
 wearweregoing.myshopify.com	a9af6443
@@ -146763,6 +146796,7 @@ weaverleathersupply.com	37007769
 weaversloft.myshopify.com	a9af6443
 weaversofireland.com	4479a458
 weaving-messages.myshopify.com	a9af6443
+weavinghomes.in	da39a3ee
 weavinginbeauty.com	bb34c1bd
 weavtoldmemerch.myshopify.com	a9af6443
 web-11122.myshopify.com	a9af6443
@@ -149113,6 +149147,7 @@ xhwnd8-a3.myshopify.com	a9af6443
 xi-boutique.myshopify.com	a9af6443
 xiangjiustore.myshopify.com	a9af6443
 xiangwusothing.myshopify.com	a9af6443
+xiaomiofficial.hu	da39a3ee
 xiaomisale.com	4479a458
 xiaomistore.pt	37007769
 xiaomistores.co.ke	bb34c1bd
