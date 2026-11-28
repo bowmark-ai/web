@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 148,160 sites, generated 2026-11-28.
+# Every website Bowmark covers and the functions it has: 148,179 sites, generated 2026-11-28.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -50877,6 +50877,7 @@ annastichbury.myshopify.com	a9af6443
 annasui.com	4479a458
 annateashop.com	bb34c1bd
 annatono.myshopify.com	a9af6443
+annavirgili.com	da39a3ee
 annazuckerman.com	37007769
 annburys-tralee.myshopify.com	a9af6443
 anndemeulemeester.com	4479a458
@@ -50990,6 +50991,7 @@ anthonycarts.com	bb34c1bd
 anthonypetrie.myshopify.com	a9af6443
 anthonyryans.com	4479a458
 anthonysdiecasts.com.au	8b50d914
+anthonysgoods.com	da39a3ee
 anthonyssauces.com	bb34c1bd
 anthrilo.com	da39a3ee
 anthropic.com	bd7911a5
@@ -53897,6 +53899,7 @@ axess-glass-retail-shop.myshopify.com	a9af6443
 axexel.myshopify.com	a9af6443
 axialsupplies.com	bb34c1bd
 axiastation.myshopify.com	a9af6443
+axionnow.com	da39a3ee
 axioprisa.de	bb34c1bd
 axis-india.com	bb34c1bd
 axis-into-management-shop.myshopify.com	a9af6443
@@ -56135,6 +56138,7 @@ belles-shells.myshopify.com	a9af6443
 bellevietoday.myshopify.com	a9af6443
 bellevisagemedical.myshopify.com	a9af6443
 bellevue.music	a9af6443
+belleza-fi.com	da39a3ee
 bellezza-republic.myshopify.com	a9af6443
 bellfineart.co.uk	bb34c1bd
 belliafurniture.myshopify.com	a9af6443
@@ -63167,6 +63171,7 @@ celticshamrock.com	bb34c1bd
 celticspirit.myshopify.com	a9af6443
 celticwebmerchant.co.uk	4479a458
 celticwebmerchant.com	4479a458
+cemarose.com	da39a3ee
 cemcemdesignz.myshopify.com	a9af6443
 cemkrete.com	bb34c1bd
 cencherlelanas.com.ar	794b8973
@@ -63696,6 +63701,7 @@ chashm.pk	bb34c1bd
 chasindreamstanning.myshopify.com	a9af6443
 chasing-at-starlight.myshopify.com	a9af6443
 chasing-big-love.myshopify.com	a9af6443
+chasing-fireflies.com	da39a3ee
 chasinggreatness9.myshopify.com	a9af6443
 chasingmammoths.com	bb34c1bd
 chasingpaper.com	4479a458
@@ -86562,6 +86568,7 @@ healthgenie.in	bb34c1bd
 healthisforeverybody.myshopify.com	a9af6443
 healthjourneypro.com	bb34c1bd
 healthleadershipbraintrust.com	685e74a3
+healthlinkdental.org	da39a3ee
 healthmedsrx.com	bb34c1bd
 healthnhaven.com	bb34c1bd
 healthnutvitamin.com	bb34c1bd
@@ -90826,6 +90833,7 @@ inquiry-institute.myshopify.com	a9af6443
 inredberry.com	bb34c1bd
 inreg-apparel-shop.myshopify.com	a9af6443
 insahilwetrust.myshopify.com	a9af6443
+insaneclownposse.com	da39a3ee
 insaneseeds.com	bb34c1bd
 insanityfightwear.myshopify.com	a9af6443
 insaraf.com	4479a458
@@ -91932,6 +91940,7 @@ izana-onlineshop.myshopify.com	a9af6443
 izas-outdoor.com	8b50d914
 izazaandco.myshopify.com	a9af6443
 izhimancoffee.myshopify.com	61e64875
+izhost.com	da39a3ee
 izipizi.com	37007769
 iziwakacje.pl	bbd23252
 iznikfashions.com	4479a458
@@ -98711,6 +98720,7 @@ lenawarszawa.pl	4479a458
 lencantada.fr	bb34c1bd
 lenceria-mayorista.com	794b8973
 lenceriario.com	794b8973
+lenco.com	da39a3ee
 lendrum.myshopify.com	a9af6443
 lengealaw.com	bb34c1bd
 lenguasvivas.net	685e74a3
@@ -105178,6 +105188,7 @@ michaladamik.com	bb34c1bd
 michaldalyot.co.il	bb34c1bd
 michalgolan.com	bb34c1bd
 michalisdiamond.com	bb34c1bd
+michebeauty.com	da39a3ee
 michel-barrette.myshopify.com	a9af6443
 michelangelodesigns.com	bb34c1bd
 michele-fashion-store.myshopify.com	a9af6443
@@ -110313,6 +110324,7 @@ newwine-5213.myshopify.com	a9af6443
 newwiremarine.com	bb34c1bd
 newworkfellowship.myshopify.com	a9af6443
 newworldgirls.com	bb34c1bd
+newworldrecords.org	da39a3ee
 newyorkbanners.com	bb34c1bd
 newyorkbicycles.myshopify.com	a9af6443
 newyorkdress.com	37007769
@@ -119378,6 +119390,7 @@ pttimewithtim.myshopify.com	a9af6443
 ptula.com	4479a458
 ptvqnv-1k.myshopify.com	a9af6443
 ptwired.com	685e74a3
+puainta.com	da39a3ee
 pubble.cloud	685e74a3
 pubdyal.com	bb34c1bd
 pubkash.com	bb34c1bd
@@ -122493,6 +122506,7 @@ rgscashmere.com	bb34c1bd
 rguitars.co.uk	4479a458
 rgv-prodirect.myshopify.com	a9af6443
 rgvbni-c3.myshopify.com	a9af6443
+rh-ude.com	da39a3ee
 rhajpaul.myshopify.com	a9af6443
 rhama.co	da39a3ee
 rhdbrandbuilders.myshopify.com	a9af6443
@@ -126991,6 +127005,7 @@ seventh-art.com	bb34c1bd
 seventh-triangle-consulting.myshopify.com	61e64875
 seventhirtypro.myshopify.com	a9af6443
 seventhman.myshopify.com	a9af6443
+sevenweekscoffee.com	da39a3ee
 severals-music.myshopify.com	a9af6443
 severine-maquillage-permanent.myshopify.com	a9af6443
 severn-safety-supply.myshopify.com	a9af6443
@@ -127470,6 +127485,7 @@ shelter.pl	a9af6443
 shelterhousemerchshop.myshopify.com	a9af6443
 shelti-farms.myshopify.com	a9af6443
 sheltie-annual-7029.myshopify.com	a9af6443
+shelving.com	da39a3ee
 shelvingmate.ca	bb34c1bd
 shelvingshopgroup.co.nz	bb34c1bd
 shema-yisrael-publications.myshopify.com	a9af6443
@@ -129805,6 +129821,7 @@ skullcandy-nz.myshopify.com	a9af6443
 skullcandy.com	b1550f0a
 skullcandy.eu	8b50d914
 skullcycles.com	bb34c1bd
+skullette.com	da39a3ee
 skullpetal.myshopify.com	a9af6443
 skullshaver.com	da39a3ee
 skullstores.com	bb34c1bd
@@ -138955,6 +138972,7 @@ themusicboxcompany.com	bb34c1bd
 themusiccompanyshop.com	bb34c1bd
 themusicdeli.com	bb34c1bd
 themusicdepot.co.uk	bb34c1bd
+themusiciansclub.net	da39a3ee
 themusicoutlet.ie	bb34c1bd
 themusicrealm.com	bb34c1bd
 themusicshopwesternsuburbs.com.au	bb34c1bd
@@ -145104,6 +145122,7 @@ vertx.com	4479a458
 verve-fashion-inc.myshopify.com	a9af6443
 vervecoffee.com	2f3bd2ab
 vervejapan.myshopify.com	a9af6443
+vervesalonlifestyle.com	da39a3ee
 verveseeds.com	bb34c1bd
 vervewine.com	da39a3ee
 very-pet.myshopify.com	a9af6443
