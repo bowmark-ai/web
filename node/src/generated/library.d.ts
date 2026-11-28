@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 5b471da0286c6226fa82edec622d7006529cac0f5cb42e0d4ff8e819e2218039
-// 102 capabilities, 1013 providers, 6393 typed functions, 20 refused.
+// Manifest version: 69a31314890b8f2d4821469d4897f7b19e95f52524757f802eb8769a88b9d57e
+// 102 capabilities, 1013 providers, 6394 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -102305,6 +102305,16 @@ interface Model3dSearchResult {
   total: number;
 }
 
+interface PopularSearchesResult {
+  items: PopularSearch[];
+  total: number;
+}
+
+interface PopularSearch {
+  query: string;
+  url: string;
+}
+
 interface GetVideoArgs {
   url: string;
 }
@@ -102483,6 +102493,12 @@ interface UserProfile {
      * creator and tags, plus the page count.
      */
     searchVideos(args: SearchVideosArgs): Promise<VideoSearchResult>;
+
+    /**
+     * Lists the searches that are popular on Pixabay right now, each with the query and its
+     * image-search URL.
+     */
+    listPopularSearches(): Promise<PopularSearchesResult>;
 
     /**
      * Searches Pixabay's free 3D models by keyword, returning each model with its preview renders,

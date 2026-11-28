@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 5b471da0286c6226fa82edec622d7006529cac0f5cb42e0d4ff8e819e2218039
-# 102 capabilities, 1013 providers, 6365 typed functions, 20 refused.
+# Manifest version: 69a31314890b8f2d4821469d4897f7b19e95f52524757f802eb8769a88b9d57e
+# 102 capabilities, 1013 providers, 6366 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -65987,6 +65987,14 @@ class Prv_pixabay_VideoHit_Out_creator_u0_Out(TypedDict):
     id: str
     username: str
     profileUrl: str | None
+
+class Prv_pixabay_PopularSearchesResult_Out(TypedDict):
+    items: list[Prv_pixabay_PopularSearch_Out]
+    total: float
+
+class Prv_pixabay_PopularSearch_Out(TypedDict):
+    query: str
+    url: str
 
 class Prv_pixabay_Search3dModelsArgs_In(TypedDict):
     query: str
@@ -133253,6 +133261,11 @@ class Prv_pixabay(Protocol):
     async def searchVideos(self, args: Prv_pixabay_SearchVideosArgs_In, /) -> Prv_pixabay_VideoSearchResult_Out:
         """Searches Pixabay's free stock videos by keyword, returning each clip with its size,
         length, creator and tags, plus the page count.
+        """
+
+    async def listPopularSearches(self, /) -> Prv_pixabay_PopularSearchesResult_Out:
+        """Lists the searches that are popular on Pixabay right now, each with the query and its
+        image-search URL.
         """
 
     async def search3dModels(self, args: Prv_pixabay_Search3dModelsArgs_In, /) -> Prv_pixabay_Model3dSearchResult_Out:
