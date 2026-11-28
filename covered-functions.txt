@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 147,869 sites, generated 2026-11-28.
+# Every website Bowmark covers and the functions it has: 147,890 sites, generated 2026-11-28.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -81077,7 +81077,6 @@ futario.com	4479a458
 futbar.myshopify.com	a9af6443
 futbolcult.myshopify.com	a9af6443
 futbolsites.net	685e74a3
-futelle.com	e029e283
 futhark.org	bb34c1bd
 futinator.myshopify.com	a9af6443
 futmomento23.myshopify.com	a9af6443
@@ -88523,6 +88522,7 @@ hotelsweb.eu	77aede51
 hotfighters.com	bb34c1bd
 hotflashdance.myshopify.com	a9af6443
 hotfoot-run.myshopify.com	a9af6443
+hotgadget.in	da39a3ee
 hotheadgames.com	685e74a3
 hotmedz.com	bb34c1bd
 hotmessandsouthernblessed.myshopify.com	a9af6443
@@ -101850,6 +101850,7 @@ madeehashoaib.com	bb34c1bd
 madeforaqueen.myshopify.com	a9af6443
 madefordrinkers.com	bb34c1bd
 madeforherjewellery.myshopify.com	a9af6443
+madeforhers.in	da39a3ee
 madeformermaids.com	bb34c1bd
 madeforyounz.co.nz	bb34c1bd
 madegooddesigns.com	c3333967
@@ -102200,6 +102201,7 @@ mailslurp.com	02e6655d
 mailtester.com	5f8de2b7
 mailtester.ninja	a1d9b4dc
 mailtrail.org.uk	bb34c1bd
+maimo-travel.com	da39a3ee
 maimonides-livres.myshopify.com	a9af6443
 main-and-vine.myshopify.com	a9af6443
 main-ca-attitude.myshopify.com	a9af6443
@@ -105943,6 +105945,7 @@ mitchells-soup-company.myshopify.com	a9af6443
 mitchellsicecream.myshopify.com	a9af6443
 mitchgillettemusic.myshopify.com	a9af6443
 mitchs-esk8.myshopify.com	a9af6443
+mitec.ci	da39a3ee
 miteckenundkanten.com	37007769
 miterset.myshopify.com	a9af6443
 mitgardreams.com	bb34c1bd
@@ -106447,12 +106450,14 @@ moissanitebydesign.com	bb34c1bd
 moist-bracelet.myshopify.com	a9af6443
 moist-pizza.myshopify.com	a9af6443
 moist-speaker.myshopify.com	a9af6443
+moixx.com.pe	da39a3ee
 moixx.myshopify.com	a9af6443
 moj-rokovnik.myshopify.com	a9af6443
 mojai.net	685e74a3
 mojana-soaps-co.myshopify.com	a9af6443
 mojapokaznatrgovina.myshopify.com	a9af6443
 mojave-flea-trading-post.myshopify.com	a9af6443
+mojkosar.com	da39a3ee
 mojo-jojo-pickles.myshopify.com	a9af6443
 mojobreak.com	4479a458
 mojohold.myshopify.com	a9af6443
@@ -106467,12 +106472,14 @@ mokajoe.com	bb34c1bd
 mokaknit.com	794b8973
 mokdadii.com	bb34c1bd
 mokingda.com	4479a458
+moko.co.ke	da39a3ee
 mokobara.com	4479a458
 mokobastiaumbra.myshopify.com	a9af6443
 mokosh.in	4479a458
 moksa.in	bb34c1bd
 moksha-beauty-shop.myshopify.com	a9af6443
 moksha-kusa.myshopify.com	a9af6443
+mokshima.com	da39a3ee
 moksi.co.za	bb34c1bd
 molamola.myshopify.com	a9af6443
 molandacompany.com	bb34c1bd
@@ -109103,6 +109110,7 @@ nariwai-koryo-nara.myshopify.com	a9af6443
 nariyal.co.in	4479a458
 narkins.com	4479a458
 narkissa.gr	bb34c1bd
+narmin.pk	da39a3ee
 narn.com	4479a458
 narratives-of-nature.myshopify.com	a9af6443
 narraways-butchers.myshopify.com	a9af6443
@@ -109119,6 +109127,7 @@ nascere-boutique.myshopify.com	a9af6443
 naseemperfume.in	4479a458
 naseiorganic.com	4479a458
 naseiorganic.myshopify.com	a9af6443
+nasgas.com	da39a3ee
 nash-restaurant-equipment.myshopify.com	a9af6443
 nasher-store.myshopify.com	a9af6443
 nashermiles.com	37007769
@@ -109144,6 +109153,7 @@ nassaunationalcable.com	8b50d914
 nastars.com	bb34c1bd
 nastyboyrecords.myshopify.com	a9af6443
 natachamarro.myshopify.com	a9af6443
+natalee.ro	da39a3ee
 nataliafidyka.myshopify.com	a9af6443
 nataliajaroszewska.myshopify.com	a9af6443
 natalie-roush.myshopify.com	a9af6443
@@ -109168,6 +109178,7 @@ natauraco.myshopify.com	a9af6443
 nates3dprints.myshopify.com	a9af6443
 nathaliekayser.myshopify.com	a9af6443
 nathaliestrassburg.com	bb34c1bd
+nathalievleeschouwer.be	da39a3ee
 nathan-bell-studio.myshopify.com	a9af6443
 nathanandsons.com	4479a458
 nathanastanning.myshopify.com	a9af6443
@@ -109349,6 +109360,7 @@ naturalpuredrinkingwater.myshopify.com	a9af6443
 naturalrattan.com	bb34c1bd
 naturalrems.com	4479a458
 naturalresources-sf.com	37007769
+naturalshopcol.com	da39a3ee
 naturalskinrevival.com	bb34c1bd
 naturalslim-europe.myshopify.com	a9af6443
 naturalstoneandtimber.co.uk	bb34c1bd
@@ -109456,6 +109468,7 @@ naturments.com	bb34c1bd
 naturogain.com	bb34c1bd
 naturopathicmd.com	bb34c1bd
 naturpouss.myshopify.com	a9af6443
+naturr.es	da39a3ee
 naturtint.co.uk	bb34c1bd
 naturtreu.at	4479a458
 naturtreu.de	4479a458
@@ -109467,12 +109480,14 @@ naturylbynbk.myshopify.com	a9af6443
 natuurlijkespeelmaterialen.myshopify.com	a9af6443
 natvbasics.com	4479a458
 natvd.com	a9af6443
+natyal.com	da39a3ee
 naudev-scroll-to-top.myshopify.com	61e64875
 naughty-gym-store.myshopify.com	a9af6443
 naughtyandnicelingerie.com	bb34c1bd
 naughtybearapparel.myshopify.com	a9af6443
 naughtypine-designs.myshopify.com	a9af6443
 naugrim404.myshopify.com	61e64875
+naumy.com	da39a3ee
 nauticalboatclubshop.myshopify.com	a9af6443
 nauticaltropical.com	bb34c1bd
 nauticoconut.myshopify.com	a9af6443
@@ -109519,6 +109534,7 @@ nawabishoesbd.com	da39a3ee
 nawturalrun.com	da39a3ee
 nayabjewellery.com	4479a458
 nayabkhatoon.com	da39a3ee
+nayajaisa.com	da39a3ee
 nayapurano.shop	da39a3ee
 naylorbythewater.myshopify.com	a9af6443
 naylors.com	4479a458
@@ -109906,6 +109922,7 @@ neuroscouts.myshopify.com	a9af6443
 neurotoys.co.za	a9af6443
 neurovirtual.myshopify.com	a9af6443
 neuspeed-flow-form.myshopify.com	a9af6443
+neutraglow.com	da39a3ee
 neutralcurtains.com	4479a458
 neutralighting.fr	4479a458
 neutralzone.myshopify.com	a9af6443
@@ -109927,6 +109944,7 @@ neverfullydressed.com	37007769
 neverlandprints.com	4479a458
 nevermorerva.myshopify.com	a9af6443
 nevernotgoth.myshopify.com	a9af6443
+neverowned.in	da39a3ee
 neverquitbrand.myshopify.com	a9af6443
 neversink-farm-education.myshopify.com	a9af6443
 neversplit10s.myshopify.com	a9af6443
@@ -109989,6 +110007,9 @@ newarecorp.myshopify.com	a9af6443
 newavon-arms.co.uk	bb34c1bd
 newbalance.ch	4479a458
 newbalance.com.co	4479a458
+newbalance.com.gt	da39a3ee
+newbalance.com.pa	da39a3ee
+newbalance.cr	da39a3ee
 newbeecart.myshopify.com	61e64875
 newbeedrone.com	8b50d914
 newbeginningsboutique.myshopify.com	a9af6443
@@ -111881,6 +111902,7 @@ obxsmax.myshopify.com	a9af6443
 oc-balloon-bar.myshopify.com	a9af6443
 oc-designs-studio.myshopify.com	a9af6443
 oc-muay-thai-store.myshopify.com	a9af6443
+oc-shop.co.jp	da39a3ee
 oc-stores.myshopify.com	a9af6443
 ocad-u-shops-and-studios.myshopify.com	a9af6443
 ocado.com	f4d939fb
@@ -131669,7 +131691,6 @@ sportega.fr	bd7908bd
 sportega.hu	bd7908bd
 sportega.ie	bd7908bd
 sportega.it	bd7908bd
-sportega.pl	bd7908bd
 sportega.ro	bd7908bd
 sportega.sk	bd7908bd
 sportextremaduracd.myshopify.com	a9af6443

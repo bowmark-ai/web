@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 718735cd60c497c087cedb1d62f0f52210bce77a5dce13a2dda4cf418e9d8433
+// Manifest version: 5b471da0286c6226fa82edec622d7006529cac0f5cb42e0d4ff8e819e2218039
 // 102 capabilities, 1013 providers, 6393 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
