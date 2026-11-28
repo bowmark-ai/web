@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 147,932 sites, generated 2026-11-28.
+# Every website Bowmark covers and the functions it has: 147,935 sites, generated 2026-11-28.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -46543,6 +46543,7 @@
 98cb46.myshopify.com	a9af6443
 98f9e3-4.myshopify.com	a9af6443
 99-balloons.myshopify.com	a9af6443
+990.tax	da39a3ee
 990389.myshopify.com	a9af6443
 990e59-2.myshopify.com	a9af6443
 992224-3.myshopify.com	a9af6443
@@ -124752,6 +124753,7 @@ sales4tails.co.uk	bb34c1bd
 salesboost-ai.myshopify.com	61e64875
 saleshandy.com	e2382398
 salesmaker-carts.myshopify.com	a9af6443
+salespeak.ai	da39a3ee
 salford-community-leisure-limited.myshopify.com	a9af6443
 salicedirect.myshopify.com	a9af6443
 saliceuk.myshopify.com	a9af6443
@@ -131414,6 +131416,7 @@ specsmakers.in	4479a458
 spectacled-bear-conservation.myshopify.com	a9af6443
 spectacularnwt-online-store.myshopify.com	a9af6443
 spectra-art-store.myshopify.com	a9af6443
+spectrprom.ru	da39a3ee
 spectrum-fudge.myshopify.com	a9af6443
 spectrum.com	9297775d
 spectrumboutique.com	4479a458

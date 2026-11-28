@@ -406,8 +406,11 @@ async def run(
         raise BowmarkError(
             f"run() takes the script as a STRING, and got {_describe_value(script)}. "
             "Write the script as text, e.g. run('return await bowmark.music.search(\"x\")'). "
-            "To write code in your own file, use `async with session() as bm:`, which runs "
-            "your code here and calls the library through bm.",
+            "bowmark.read.page, bowmark.read.pages and bowmark.web_form_fields decide per call "
+            "whether they need a browser, so they work ONLY as text inside run(), e.g. "
+            "run('return await bowmark.read.page({ url: \"https://…\" })'). "
+            "For every other function you can write code in your own file with "
+            "`async with session() as bm:`, which runs your code here and calls the library through bm.",
             code="run_not_a_string",
         )
     return await post_run(

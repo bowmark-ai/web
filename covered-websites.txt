@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 147,932 sites, generated 2026-11-28.
+# Every website Bowmark covers: 147,935 sites, generated 2026-11-28.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -43457,6 +43457,7 @@
 98cb46.myshopify.com	Garber Hardware Est. 1884	10
 98f9e3-4.myshopify.com	NJ Truck King Fulfillment	10
 99-balloons.myshopify.com	99 Balloons	10
+990.tax	990.tax	8
 990389.myshopify.com	Left Coast Best	10
 990e59-2.myshopify.com	TOPCHIRO Store	10
 992224-3.myshopify.com	Darussalam Publishers	10
@@ -121666,6 +121667,7 @@ sales4tails.co.uk	Sales 4 Tails	6
 salesboost-ai.myshopify.com	SalesBoost AI	8
 saleshandy.com	saleshandy.com	67
 salesmaker-carts.myshopify.com	Salesmaker Carts	10
+salespeak.ai	salespeak.ai	3
 salford-community-leisure-limited.myshopify.com	Salford Community Leisure Limited	10
 salicedirect.myshopify.com	Salice Direct	10
 saliceuk.myshopify.com	Salice Sunglasses & Helmets – Salice UK	10
@@ -128328,6 +128330,7 @@ specsmakers.in	specsmakers.in	14
 spectacled-bear-conservation.myshopify.com	Spectacled Bear Conservation	10
 spectacularnwt-online-store.myshopify.com	Northwest Territories Tourism Online Store	10
 spectra-art-store.myshopify.com	Spectra Art Store	10
+spectrprom.ru	spectrprom.ru	1
 spectrum-fudge.myshopify.com	Spectrum Fudge	10
 spectrum.com	Spectrum	20
 spectrumboutique.com	spectrumboutique.com	14

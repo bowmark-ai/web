@@ -175,7 +175,7 @@ and `result` are read together. Untyped by construction — a string gets no che
 the generated stubs cover `session()` and `bowmark` and never this.
 
 A callable is refused before anything is sent: `run(lambda: …)` raises `BowmarkError` with
-`code="run_not_a_string"`, naming `session()`. It used to come back as an envelope about raw
+`code="run_not_a_string"`, naming the run-only functions (`read.page`, `read.pages`, `web_form_fields`) and `session()` for the rest. It used to come back as an envelope about raw
 HTTP bodies.
 
 A polling `run()` passes `idempotent=True`, and only then is a connection reset that returns no

@@ -81,7 +81,9 @@ export function run<T = unknown>(script: string, opts: RunOptions = {}): Promise
       new BowmarkError(
         `run() takes the script as a STRING, and got ${describeValue(script)}. ` +
           "Write the script as text, e.g. run(\"return await bowmark.music.search('x')\"). " +
-          "To write code in your own file, use session(async (bm) => …), which takes a function.",
+          "bowmark.read.page, bowmark.read.pages and bowmark.web_form_fields decide per call whether they need a " +
+          "browser, so they work ONLY as text inside run(), e.g. run(\"return await bowmark.read.page({ url: 'https://…' })\"). " +
+          "For every other function you can write code in your own file with session(async (bm) => …), which takes a function.",
         { code: "run_not_a_string" },
       ),
     );

@@ -223,6 +223,7 @@ class Guards(unittest.TestCase):
         with self.assertRaises(BowmarkError) as caught:
             asyncio.run(body())
         self.assertEqual(caught.exception.code, "run_not_a_string")
+        self.assertIn("read.page", str(caught.exception))
         self.assertIn("STRING", str(caught.exception))
         self.assertIn("a function", str(caught.exception))
         self.assertIn("session()", str(caught.exception))

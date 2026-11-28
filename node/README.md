@@ -106,7 +106,7 @@ literal gets no typechecking, so the generated types cover `session()` and `bowm
 and never this. It returns the envelope rather than throwing, because a script is
 composite: `status`, `logs` and `result` are read together. A NON-string is refused before
 anything is sent: `run(async () => …)` rejects with a `BowmarkError` (`code: "run_not_a_string"`)
-that names `session()`. Before 2026-11-16 it came back as an envelope about raw HTTP bodies, and
+that names the run-only functions (`read.page`, `read.pages`, `web_form_fields`, which no session can serve) and `session()` for the rest. Before 2026-11-16 it came back as an envelope about raw HTTP bodies, and
 a script that printed only that envelope exited 0 with no output.
 
 **A polling `run()` passes `{ idempotent: true }`.** Pass it only when the script is safe
