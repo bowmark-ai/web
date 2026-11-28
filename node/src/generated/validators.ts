@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 77ed7df36ce34d5687c6fd4a0c6ff20eca81294e5d55a81cb1ceb4259b373582
-// 6362 checked, 20 unchecked.
+// Manifest version: 718735cd60c497c087cedb1d62f0f52210bce77a5dce13a2dda4cf418e9d8433
+// 6365 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "77ed7df36ce34d5687c6fd4a0c6ff20eca81294e5d55a81cb1ceb4259b373582",
+  "version": "718735cd60c497c087cedb1d62f0f52210bce77a5dce13a2dda4cf418e9d8433",
   "units": {
     "address_validation": {
       "defs": {
@@ -47482,6 +47482,63 @@ export const VALIDATORS: ValidatorTable = {
         "searchAirports": "723b918b809470d2",
         "searchFlights": "596e2816700b7e8f",
         "searchHotels": "cfaab387f775fb3a"
+      }
+    },
+    "providers.cliniko": {
+      "defs": {
+        "ClinikoListBlogArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getPricing": [],
+        "listBlogPosts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ClinikoListBlogArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getBlogPost": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getPricing": "8c0864aaccfb6777",
+        "listBlogPosts": "2f6b803e7b56b2f9",
+        "getBlogPost": "464b2c71d216ea72"
       }
     },
     "providers.cloudbeds": {

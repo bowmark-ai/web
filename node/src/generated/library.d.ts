@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 77ed7df36ce34d5687c6fd4a0c6ff20eca81294e5d55a81cb1ceb4259b373582
-// 102 capabilities, 1012 providers, 6390 typed functions, 20 refused.
+// Manifest version: 718735cd60c497c087cedb1d62f0f52210bce77a5dce13a2dda4cf418e9d8433
+// 102 capabilities, 1013 providers, 6393 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -36360,6 +36360,73 @@ interface CleartripHotelRates {
      * locality and public page, best match first.
      */
     searchHotels(args: CleartripHotelSearchArgs): Promise<CleartripHotelSearch>;
+  }
+}
+
+declare namespace BowmarkProvider_cliniko {
+  // ── Cliniko — the unit's own declarations, verbatim ──
+interface ClinikoPlan {
+  practitionersFrom: number;
+  practitionersTo: number;
+  monthlyPrice: number; // in `currency`, per month
+}
+
+interface ClinikoPricing {
+  currency: string;
+  trialDays: number | null;
+  smsCreditCents: number | null; // price of one SMS, in cents
+  plans: ClinikoPlan[];
+  included: string[];
+  url: string;
+}
+
+interface ClinikoBlogPostRow {
+  url: string; // pass to getBlogPost
+  category: string;
+  slug: string;
+  slugTitle: string; // derived from the url slug, not the real headline
+}
+
+interface ClinikoBlogPost {
+  url: string;
+  title: string;
+  category: string;
+  author: string | null;
+  publishedAt: string | null;
+  modifiedAt: string | null;
+  body: string; // plain text, paragraphs separated by blank lines
+}
+
+interface ClinikoListBlogArgs {
+  query?: string; // every word must appear in the url slug
+  category?: string;
+  limit?: number; // 1-200, default 25
+}
+
+  /**
+   * Cliniko practice-management software: its per-practitioner pricing plans, and its blog
+   * (practice tips, how-tos, product news) — list and read posts.
+   */
+  interface Unit {
+    /**
+     * Cliniko's current plans: monthly price by number of practitioners, free-trial length, SMS
+     * credit price and what every plan includes. Example: getPricing().
+     */
+    getPricing(): Promise<ClinikoPricing>;
+
+    /**
+     * List Cliniko blog posts (url, category, slug title), narrowed by keywords in the url and/or
+     * a category. Returns { results, total, returned, categories, warnings }. Example:
+     * listBlogPosts({ query: "recalls" }).
+     */
+    listBlogPosts(args: ClinikoListBlogArgs): Promise<{ results: ClinikoBlogPostRow[]; total: number; returned: number; categories: string[]; warnings: string[] }>;
+
+    /**
+     * Read one Cliniko blog post by url (from listBlogPosts): headline, author, dates, plain-text
+     * body. THROWS when no post is at the url. Example:
+     * getBlogPost("https://www.cliniko.com/blog/how-to/using-recalls-in-cliniko/").
+     */
+    getBlogPost(url: string): Promise<ClinikoBlogPost>;
   }
 }
 
@@ -625794,6 +625861,7 @@ interface BowmarkProviders {
   clboyd: BowmarkProvider_clboyd.Unit;
   cleanairlawncare: BowmarkProvider_cleanairlawncare.Unit;
   cleartrip: BowmarkProvider_cleartrip.Unit;
+  cliniko: BowmarkProvider_cliniko.Unit;
   cloudbeds: BowmarkProvider_cloudbeds.Unit;
   cloudflare: BowmarkProvider_cloudflare.Unit;
   clubchampion: BowmarkProvider_clubchampion.Unit;

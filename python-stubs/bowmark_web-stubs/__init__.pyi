@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 77ed7df36ce34d5687c6fd4a0c6ff20eca81294e5d55a81cb1ceb4259b373582
-# 102 capabilities, 1012 providers, 6362 typed functions, 20 refused.
+# Manifest version: 718735cd60c497c087cedb1d62f0f52210bce77a5dce13a2dda4cf418e9d8433
+# 102 capabilities, 1013 providers, 6365 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -22961,6 +22961,46 @@ class Prv_cleartrip_CleartripHotel_Out(TypedDict):
     countryCode: str | None
     description: str | None
     pageUrl: str
+
+class Prv_cliniko_ClinikoPricing_Out(TypedDict):
+    currency: str
+    trialDays: float | None
+    smsCreditCents: float | None
+    plans: list[Prv_cliniko_ClinikoPlan_Out]
+    included: list[str]
+    url: str
+
+class Prv_cliniko_ClinikoPlan_Out(TypedDict):
+    practitionersFrom: float
+    practitionersTo: float
+    monthlyPrice: float
+
+class Prv_cliniko_ClinikoListBlogArgs_In(TypedDict):
+    query: NotRequired[str]
+    category: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_cliniko_listBlogPosts_return_Out(TypedDict):
+    results: list[Prv_cliniko_ClinikoBlogPostRow_Out]
+    total: float
+    returned: float
+    categories: list[str]
+    warnings: list[str]
+
+class Prv_cliniko_ClinikoBlogPostRow_Out(TypedDict):
+    url: str
+    category: str
+    slug: str
+    slugTitle: str
+
+class Prv_cliniko_ClinikoBlogPost_Out(TypedDict):
+    url: str
+    title: str
+    category: str
+    author: str | None
+    publishedAt: str | None
+    modifiedAt: str | None
+    body: str
 
 class Prv_cloudbeds_CloudbedsFoundProperty_Out(TypedDict):
     code: str
@@ -111093,6 +111133,28 @@ class Prv_cleartrip(Protocol):
         id, locality and public page, best match first.
         """
 
+class Prv_cliniko(Protocol):
+    """Cliniko practice-management software: its per-practitioner pricing plans, and its blog
+    (practice tips, how-tos, product news) — list and read posts.
+    """
+
+    async def getPricing(self, /) -> Prv_cliniko_ClinikoPricing_Out:
+        """Cliniko's current plans: monthly price by number of practitioners, free-trial length,
+        SMS credit price and what every plan includes. Example: getPricing().
+        """
+
+    async def listBlogPosts(self, args: Prv_cliniko_ClinikoListBlogArgs_In, /) -> Prv_cliniko_listBlogPosts_return_Out:
+        """List Cliniko blog posts (url, category, slug title), narrowed by keywords in the url
+        and/or a category. Returns { results, total, returned, categories, warnings }. Example:
+        listBlogPosts({ query: "recalls" }).
+        """
+
+    async def getBlogPost(self, url: str, /) -> Prv_cliniko_ClinikoBlogPost_Out:
+        """Read one Cliniko blog post by url (from listBlogPosts): headline, author, dates,
+        plain-text body. THROWS when no post is at the url. Example:
+        getBlogPost("https://www.cliniko.com/blog/how-to/using-recalls-in-cliniko/").
+        """
+
 class Prv_cloudbeds(Protocol):
     """Cloudbeds booking engine used by independent hotels, hostels and inns: find a property's
     booking page, its details and policies, which rooms are free on given dates and at what
@@ -149732,6 +149794,7 @@ class BowmarkProviders(Protocol):
     clboyd: Prv_clboyd
     cleanairlawncare: Prv_cleanairlawncare
     cleartrip: Prv_cleartrip
+    cliniko: Prv_cliniko
     cloudbeds: Prv_cloudbeds
     cloudflare: Prv_cloudflare
     clubchampion: Prv_clubchampion
