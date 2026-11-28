@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 148,445 sites, generated 2026-11-28.
+# Every website Bowmark covers and the functions it has: 148,448 sites, generated 2026-11-28.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -106896,6 +106896,7 @@ monaassocdesign.myshopify.com	a9af6443
 monaco.ac.nz	bb34c1bd
 monacofashion.com	a9af6443
 monacoscaffold.ca	bb34c1bd
+monad.xyz	da39a3ee
 monadnockfirearms.com	bb34c1bd
 monalashop.com	bb34c1bd
 monalisa-ottawa.myshopify.com	a9af6443
@@ -123270,6 +123271,7 @@ road-to-the-horse.myshopify.com	a9af6443
 roadandrace.myshopify.com	a9af6443
 roadbars.myshopify.com	a9af6443
 roadelo.com	685e74a3
+roadgenius.com	da39a3ee
 roadhouse-relics.myshopify.com	a9af6443
 roadhousevintage.com	bb34c1bd
 roadid.com	4479a458
@@ -151498,6 +151500,7 @@ zx9i1k-es.myshopify.com	a9af6443
 zyau6f-bb.myshopify.com	a9af6443
 zyblw.com	61e64875
 zydiamondtools.com	bb34c1bd
+zyft.com	da39a3ee
 zygointeriors.com	bb34c1bd
 zygvlogsportfolio.myshopify.com	61e64875
 zyka.in	bb34c1bd

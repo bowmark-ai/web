@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 148,445 sites, generated 2026-11-28.
+# Every website Bowmark covers: 148,448 sites, generated 2026-11-28.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -56158,7 +56158,7 @@ boutstix-usa.myshopify.com	BoutStix Co. USA	10
 boutstix.myshopify.com	BoutStix Canada	10
 bouvierpharmacy.com	Bouvier Pharmacy	6
 bouwerflooring.myshopify.com	Bouwer Flooring	10
-bouwmaat.nl	bouwmaat.nl	1
+bouwmaat.nl	bouwmaat.nl	14
 bovafurniture.com	BOVA Furniture	6
 bowbijouxboutique.myshopify.com	Bow Bijoux Boutique	10
 bowcreekranch.com	Bow Creek Ranch	6
@@ -103815,6 +103815,7 @@ monaassocdesign.myshopify.com	MonaAssocDesign	10
 monaco.ac.nz	Monaco Nail Academy	6
 monacofashion.com	Monacofashion.com	10
 monacoscaffold.ca	Monaco Scaffold	6
+monad.xyz	monad.xyz	3
 monadnockfirearms.com	Monadnock Firearms	6
 monalashop.com	Monala Shop	6
 monalisa-ottawa.myshopify.com	Monalisa Ottawa Inc	10
@@ -110852,7 +110853,7 @@ osarestaurant.myshopify.com	osarestaurant	10
 osaria-player.myshopify.com	osaria-player	10
 oscar-emch.myshopify.com	OSCAR EMCH	10
 oscar-pet-food.myshopify.com	Pawsitive Dog Food	10
-oscardelarenta.com	oscardelarenta.com	14
+oscardelarenta.com	oscardelarenta.com	1
 oscargama-com.myshopify.com	OSCARGAMA	10
 oscarliving.co.id	oscarliving.co.id	14
 oscarllorensgallery.myshopify.com	oscarllorensgallery	10
@@ -120189,6 +120190,7 @@ road-to-the-horse.myshopify.com	Road To The Horse	10
 roadandrace.myshopify.com	Road & Race Motorsports	10
 roadbars.myshopify.com	Roadbars	10
 roadelo.com	roadelo.com	10
+roadgenius.com	roadgenius.com	3
 roadhouse-relics.myshopify.com	Roadhouse Relics	10
 roadhousevintage.com	Roadhouse Vintage Guitars	6
 roadid.com	roadid.com	14
@@ -148417,6 +148419,7 @@ zx9i1k-es.myshopify.com	Dirty Diamond Performance	10
 zyau6f-bb.myshopify.com	Auburn Community Hospital Store	10
 zyblw.com	zyblw.com	8
 zydiamondtools.com	ZYsuperhard	6
+zyft.com	zyft.com	10
 zygointeriors.com	Zygo Interiors	6
 zygvlogsportfolio.myshopify.com	zygvlogsportfolio	8
 zyka.in	Zyka	6
