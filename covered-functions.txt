@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 148,880 sites, generated 2026-11-29.
+# Every website Bowmark covers and the functions it has: 148,887 sites, generated 2026-11-29.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -91216,6 +91216,7 @@ instafabplus.com	4479a458
 instafeed-instagram-feed.myshopify.com	61e64875
 instafeed-widgets.myshopify.com	61e64875
 instagantt.com	ed140d6f
+instagem.net	da39a3ee
 instagr1d.myshopify.com	61e64875
 instagram-pictures.myshopify.com	a9af6443
 instagram.com	ffebb7e5
@@ -101885,6 +101886,7 @@ luvlap.com	4479a458
 luvmehair.com	4479a458
 luvnailz.myshopify.com	a9af6443
 luvr-clothing.myshopify.com	a9af6443
+luvsosastore.com	da39a3ee
 lux-brows-lashes.myshopify.com	a9af6443
 lux-case.co.uk	8b50d914
 lux-case.de	4479a458
@@ -111118,6 +111120,10 @@ nilla-allin.myshopify.com	a9af6443
 nillkin.com	4479a458
 nimanoma.myshopify.com	a9af6443
 nimara.dk	8b50d914
+nimara.fr	da39a3ee
+nimara.it	da39a3ee
+nimara.nl	da39a3ee
+nimara.se	da39a3ee
 nimarahome.de	4479a458
 nimavert.myshopify.com	a9af6443
 nimbao.com	4479a458
@@ -151900,6 +151906,7 @@ zupprize.myshopify.com	61e64875
 zupr.nl	39f364ca
 zupyria.com	bb34c1bd
 zur-mieze.myshopify.com	a9af6443
+zurartgallery.com	da39a3ee
 zurda.myshopify.com	a9af6443
 zurenborgsport.myshopify.com	a9af6443
 zurikofficial.com	bb34c1bd
