@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 2dd2c9c9133aa4282a7fa970d4ef4d44f9bb19eba97dc54f54f14c28c9bc01b7
+# Manifest version: 47d146d7ca0b9699d26c867b4e00c9faf9231ddd9d1992dd9c4bdbf830176504
 # 102 capabilities, 1015 providers, 6371 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -52695,6 +52695,8 @@ class Prv_linkedin_createPost_input_In(TypedDict):
 class Prv_linkedin_LinkedinPostResult_Out(TypedDict):
     id: str | None
     url: str | None
+    shareUrn: str | None
+    activityUrn: str | None
 
 class Prv_linkedin_deletePost_return_Out(TypedDict):
     deleted: Literal[True]
@@ -126558,23 +126560,22 @@ class Prv_linkedin(Protocol):
 
     async def createPost(self, input: Prv_linkedin_createPost_input_In, opts: ConnectionOption | None = None, /) -> Prv_linkedin_LinkedinPostResult_Out:
         """Publishes a text post to the caller's own feed, public by default (`visibility:
-        "connections"` restricts it the way LinkedIn's own composer does). Returns the new
-        post's id for `deletePost`, `commentOnPost` and `reactToPost` where LinkedIn's answer
-        carries one — otherwise `id` is null and the write still happened. Signed in: acts as
-        the caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a
-        link where they sign in. Paced per LinkedIn account across runs to keep the account
-        inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait
-        randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and
-        100 in any 24 hours, and a reserve of 400 that refills about 17 an hour — and held 30
-        minutes after LinkedIn throttles it; a call over the pace waits its turn for as long as
-        the run has time (start a run of many LinkedIn calls with `maxSeconds`), and throws
+        "connections"` restricts it the way LinkedIn's own composer does). Returns its share urn
+        for `deletePost`, activity urn and public URL whenever LinkedIn returns them. Signed in:
+        acts as the caller's own LinkedIn account; with no saved sign-in the run pauses and
+        hands back a link where they sign in. Paced per LinkedIn account across runs to keep the
+        account inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each
+        wait randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10)
+        and 100 in any 24 hours, and a reserve of 400 that refills about 17 an hour — and held
+        30 minutes after LinkedIn throttles it; a call over the pace waits its turn for as long
+        as the run has time (start a run of many LinkedIn calls with `maxSeconds`), and throws
         LinkedinRateLimited saying when to retry only when its turn comes after the run ends.
         The account owner may opt into faster pacing with { pacing: "fast" } as an extra last
         argument; ask them first.
         """
 
     async def deletePost(self, post: str, opts: ConnectionOption | None = None, /) -> Prv_linkedin_deletePost_return_Out:
-        """Deletes a post the caller owns, by the id createPost returned or the post's urn — the
+        """Deletes a post the caller owns, using the share urn or id createPost returned — the
         clean-up half of createPost. Signed in: acts as the caller's own LinkedIn account; with
         no saved sign-in the run pauses and hands back a link where they sign in. Paced per
         LinkedIn account across runs to keep the account inside LinkedIn's own limits — 10
@@ -126693,15 +126694,15 @@ class Prv_linkedin(Protocol):
 
     async def followMember(self, input: Prv_linkedin_followMember_input_In, opts: ConnectionOption | None = None, /) -> Prv_linkedin_followMember_return_Out:
         """Follows or unfollows a member as the caller, so their public posts reach the caller's
-        feed without a connection; unfollows when `follow: false`. `member` is the numeric
-        profile id a member record's `id` field carries, not the `/in/<slug>` URL slug. Signed
-        in: acts as the caller's own LinkedIn account; with no saved sign-in the run pauses and
-        hands back a link where they sign in. Paced per LinkedIn account across runs to keep the
-        account inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each
-        wait randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10)
-        and 100 in any 24 hours, and a reserve of 400 that refills about 17 an hour — and held
-        30 minutes after LinkedIn throttles it; a call over the pace waits its turn for as long
-        as the run has time (start a run of many LinkedIn calls with `maxSeconds`), and throws
+        feed without a connection; unfollows when `follow: false`. `member` takes a member
+        record's opaque id, a profile URL or a `/in/<slug>` URL slug. Signed in: acts as the
+        caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a
+        link where they sign in. Paced per LinkedIn account across runs to keep the account
+        inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait
+        randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and
+        100 in any 24 hours, and a reserve of 400 that refills about 17 an hour — and held 30
+        minutes after LinkedIn throttles it; a call over the pace waits its turn for as long as
+        the run has time (start a run of many LinkedIn calls with `maxSeconds`), and throws
         LinkedinRateLimited saying when to retry only when its turn comes after the run ends.
         The account owner may opt into faster pacing with { pacing: "fast" } as an extra last
         argument; ask them first.
