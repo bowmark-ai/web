@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: d9adfb056a2113889c00721a62c6d82e116a456f61c88fc953861980ee6b6711
-// 6370 checked, 20 unchecked.
+// Manifest version: 6d7c8633816ced741eaa415b3573bb2f5525b031e1b9da313699f80ed33282f6
+// 6371 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "d9adfb056a2113889c00721a62c6d82e116a456f61c88fc953861980ee6b6711",
+  "version": "6d7c8633816ced741eaa415b3573bb2f5525b031e1b9da313699f80ed33282f6",
   "units": {
     "address_validation": {
       "defs": {
@@ -210922,6 +210922,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GetBookingFormArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "site",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "serviceId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "GetMyProfileArgs": {
           "k": "object",
           "props": [
@@ -211193,6 +211212,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getBookingForm": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetBookingFormArgs"
+            },
+            "optional": false
+          }
+        ],
         "listCategories": [
           {
             "name": "args",
@@ -211369,21 +211398,22 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findSite": "2361003c30a5f6c4",
-        "listServices": "3582c45675e687f1",
-        "searchServices": "929d9e7aeb0fc302",
-        "getService": "511b524a49874c8e",
-        "listCategories": "574457b3cabe3c26",
-        "listStaff": "db3676dd84ab4294",
-        "getOpenTimes": "86f3b477fe81168f",
-        "listLocations": "8dfef58299441c63",
-        "bookAppointment": "19e744b35a6e2248",
-        "cancelBooking": "afe3495589a2177f",
-        "listMyBookings": "c8e8ed6fab6fe3e9",
-        "cancelMyBooking": "f4421d6369fe16ba",
-        "rescheduleMyBooking": "415d2ec1a72e0679",
-        "getMyProfile": "f0effbe162185b07",
-        "rescheduleBooking": "8c5e2d279bca18ae"
+        "findSite": "b3b8524bab9bcbbb",
+        "listServices": "deca2de9ae4d35b2",
+        "searchServices": "4d83b6ecd4268a02",
+        "getService": "6e7d39258e254991",
+        "getBookingForm": "cb9e9c2886edff79",
+        "listCategories": "a0ed09300c78bb7e",
+        "listStaff": "c832aff170ad7e0d",
+        "getOpenTimes": "22aa243aa813a76e",
+        "listLocations": "956e5c29e392f9e7",
+        "bookAppointment": "5a4bf188df0b4a5d",
+        "cancelBooking": "e32e02ab62d4efb7",
+        "listMyBookings": "9041343164bf6416",
+        "cancelMyBooking": "e47e8b601900ceb2",
+        "rescheduleMyBooking": "25da59e16fd72db9",
+        "getMyProfile": "17c8dc55b56c12ea",
+        "rescheduleBooking": "dc0b6ca16074b3a9"
       }
     },
     "providers.wodify": {

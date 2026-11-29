@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: d9adfb056a2113889c00721a62c6d82e116a456f61c88fc953861980ee6b6711
-// 102 capabilities, 1015 providers, 6398 typed functions, 20 refused.
+// Manifest version: 6d7c8633816ced741eaa415b3573bb2f5525b031e1b9da313699f80ed33282f6
+// 102 capabilities, 1015 providers, 6399 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -144988,6 +144988,27 @@ interface GetServiceArgs {
   serviceId: string; // A service id from listServices().services[].id or searchServices.
 }
 
+interface GetBookingFormArgs {
+  site: string;
+  serviceId: string; // A service id from listServices().services[].id.
+}
+
+interface WixBookingFormField {
+  id: string;
+  target: string | null; // The key Wix uses for this answer.
+  label: string | null;
+  type: string; // Wix's own input kind, for example STRING or ADDRESS.
+  required: boolean;
+  options: string[] | null;
+}
+
+interface WixBookingForm {
+  serviceId: string;
+  formId: string;
+  name: string | null;
+  fields: WixBookingFormField[];
+}
+
 interface WixServiceDetail extends WixService {
   locations: WixServiceLocation[];
   bookingPolicy: WixBookingPolicy | null;
@@ -145164,6 +145185,13 @@ interface WixMemberProfile {
      * booking policy and any intake form id.
      */
     getService(args: GetServiceArgs): Promise<WixServiceDetail>;
+
+    /**
+     * Returns the fields a customer must fill before booking one Wix service: each answer key,
+     * label, Wix input type, whether it is required and any allowed choices. Reads the service's
+     * form schema directly; no calendar slot is selected and nothing is booked.
+     */
+    getBookingForm(args: GetBookingFormArgs): Promise<WixBookingForm>;
 
     /** The categories a business groups its services into. */
     listCategories(args: FindSiteArgs): Promise<ListCategoriesResult>;

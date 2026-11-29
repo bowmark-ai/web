@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: d9adfb056a2113889c00721a62c6d82e116a456f61c88fc953861980ee6b6711
-# 102 capabilities, 1015 providers, 6370 typed functions, 20 refused.
+# Manifest version: 6d7c8633816ced741eaa415b3573bb2f5525b031e1b9da313699f80ed33282f6
+# 102 capabilities, 1015 providers, 6371 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -94957,6 +94957,24 @@ class Prv_wix_bookings_WixBookingPolicy_Out(TypedDict):
     earliestBookingMinutes: float | None
     maxParticipantsPerBooking: float | None
 
+class Prv_wix_bookings_GetBookingFormArgs_In(TypedDict):
+    site: str
+    serviceId: str
+
+class Prv_wix_bookings_WixBookingForm_Out(TypedDict):
+    serviceId: str
+    formId: str
+    name: str | None
+    fields: list[Prv_wix_bookings_WixBookingFormField_Out]
+
+class Prv_wix_bookings_WixBookingFormField_Out(TypedDict):
+    id: str
+    target: str | None
+    label: str | None
+    type: str
+    required: bool
+    options: list[str] | None
+
 class Prv_wix_bookings_ListCategoriesResult_Out(TypedDict):
     categories: list[Prv_wix_bookings_WixCategory_Out]
 
@@ -147407,6 +147425,12 @@ class Prv_wix_bookings(Protocol):
     async def getService(self, args: Prv_wix_bookings_GetServiceArgs_In, /) -> Prv_wix_bookings_WixServiceDetail_Out:
         """One service in full: description, price and payment options, duration, staff, location,
         booking policy and any intake form id.
+        """
+
+    async def getBookingForm(self, args: Prv_wix_bookings_GetBookingFormArgs_In, /) -> Prv_wix_bookings_WixBookingForm_Out:
+        """Returns the fields a customer must fill before booking one Wix service: each answer key,
+        label, Wix input type, whether it is required and any allowed choices. Reads the
+        service's form schema directly; no calendar slot is selected and nothing is booked.
         """
 
     async def listCategories(self, args: Prv_wix_bookings_FindSiteArgs_In, /) -> Prv_wix_bookings_ListCategoriesResult_Out:
