@@ -70035,7 +70035,7 @@ drinkiveinte.myshopify.com	Drink IV20	10
 drinkjoov.myshopify.com	Joov	10
 drinkland.co.nz	Drinkland	4
 drinkncbeer.myshopify.com	NC Beer	10
-drinkolipop.com	OLIPOP	24
+drinkolipop.com	OLIPOP	11
 drinkpanda.myshopify.com	Panda Tea	10
 drinksanddeceptions.myshopify.com	Drinks and Deceptions	10
 drinksasa.com	DrinkSasa	6
@@ -127515,7 +127515,7 @@ sifrah.com	sifrah.com	14
 siga.com	siga.com	10
 sigasa.myshopify.com	SIGASA	10
 sigg-distro.myshopify.com	SIG Distro	10
-sigg.com	sigg.com	14
+sigg.com	sigg.com	1
 siggmo.com	Shop Computer & Laptop Spare Parts	6
 sight-ec.myshopify.com	Sight_EC	10
 sight-enhancement-canada.myshopify.com	Sight Enhancement Systems	10
@@ -144606,7 +144606,7 @@ vintagedesignerclub.com	vintagedesignerclub.com	14
 vintagedublin.com	Vintage Dublin	6
 vintagefinearms.co.uk	Vintage Fine Arms	6
 vintagefootballarea.com	vintagefootballarea.com	14
-vintagefootballshirts.com	vintagefootballshirts.com	14
+vintagefootballshirts.com	vintagefootballshirts.com	1
 vintageframescompany.com	vintageframescompany.com	14
 vintagehome.in	Vintage Home	6
 vintagejewelleryandwatchesonline.co.uk	Vintage Jewellery & Watches Online	6
