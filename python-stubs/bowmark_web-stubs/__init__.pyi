@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 03e18b14c17604a1c7394046dee9a854e786142860cc1396c06a049d3509a547
-# 102 capabilities, 1014 providers, 6368 typed functions, 20 refused.
+# Manifest version: d9adfb056a2113889c00721a62c6d82e116a456f61c88fc953861980ee6b6711
+# 102 capabilities, 1015 providers, 6370 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -10531,6 +10531,37 @@ class Prv_astoundgroup_AstoundgroupContactField_Out(TypedDict):
     label: str
     type: str
     required: bool
+
+class Prv_athenahealth_athenahealthPage_Out(TypedDict):
+    url: str
+    title: str | None
+    description: str | None
+    section: str
+    author: str | None
+    datePublished: str | None
+    dateModified: str | None
+    readTime: str | None
+    topics: list[str]
+    body: str
+
+class Prv_athenahealth_athenahealthListArgs_In(TypedDict):
+    section: NotRequired[str]
+    query: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_athenahealth_athenahealthListPage_Out(TypedDict):
+    results: list[Prv_athenahealth_athenahealthPageLink_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_athenahealth_athenahealthPageLink_Out(TypedDict):
+    url: str
+    section: str
+    slug: str
+    lastModified: str | None
 
 class Prv_atida_AtidaSearchArgs_In(TypedDict):
     query: str
@@ -58886,6 +58917,26 @@ class Prv_muze_gov_tr_MuzeVisitingHours_Out(TypedDict):
     email: str | None
     url: str
 
+class Prv_mvphealthcare_getPriorAuthorizations_args_In(TypedDict):
+    query: NotRequired[str]
+
+class Prv_mvphealthcare_MvpPriorAuthorizations_Out(TypedDict):
+    url: str
+    title: str
+    query: str | None
+    documentCount: float
+    sections: list[Prv_mvphealthcare_MvpPriorAuthSection_Out]
+
+class Prv_mvphealthcare_MvpPriorAuthSection_Out(TypedDict):
+    section: str
+    subsection: str | None
+    documents: list[Prv_mvphealthcare_MvpDocument_Out]
+
+class Prv_mvphealthcare_MvpDocument_Out(TypedDict):
+    title: str
+    url: str
+    description: str | None
+
 class Prv_my_auroramedicalspa_com_AuroraLocationSearchFilters_In(TypedDict):
     state: NotRequired[str]
     city: NotRequired[str]
@@ -72188,6 +72239,20 @@ class Prv_rezdy_RezdyVoucherCheck_Out(TypedDict):
     totalAfter: float | None
     discount: float | None
     currency: str | None
+
+class Prv_rezdy_SendEnquiryArgs_In(TypedDict):
+    operator: str
+    firstName: str
+    email: str
+    message: str
+    lastName: NotRequired[str]
+    phone: NotRequired[str]
+
+class Prv_rezdy_RezdyEnquiry_Out(TypedDict):
+    operator: str
+    status: Literal["sent"] | Literal["refused"] | Literal["unconfirmed"]
+    errors: list[str]
+    message: str | None
 
 class Prv_rightmove_search_args_In(TypedDict):
     location: str
@@ -88089,67 +88154,6 @@ class Prv_trueup_TrueupSearchResult_Out_locations_item_Out(TypedDict):
     name: str
     count: float
 
-class Prv_trulia_searchHomes_args_u1_In(TypedDict):
-    location: str
-    listingType: NotRequired[Literal["for_sale"] | Literal["for_rent"] | Literal["sold"]]
-    page: NotRequired[float]
-
-class Prv_trulia_TruliaSearchResult_Out(TypedDict):
-    location: str
-    listingType: Literal["for_sale"] | Literal["for_rent"] | Literal["sold"]
-    page: float
-    totalHomes: NotRequired[float]
-    homes: list[Prv_trulia_TruliaHomeSummary_Out]
-    url: str
-
-class Prv_trulia_TruliaHomeSummary_Out(TypedDict):
-    url: str
-    kind: str
-    address: NotRequired[str]
-    city: NotRequired[str]
-    state: NotRequired[str]
-    zip: NotRequired[str]
-    latitude: NotRequired[float]
-    longitude: NotRequired[float]
-    price: NotRequired[float]
-    priceText: NotRequired[str]
-    beds: NotRequired[str]
-    baths: NotRequired[str]
-    floorSpace: NotRequired[str]
-    lotSize: NotRequired[str]
-    tags: list[str]
-    listingType: NotRequired[str]
-
-class Prv_trulia_TruliaHome_Out(TypedDict):
-    url: str
-    address: NotRequired[str]
-    city: NotRequired[str]
-    state: NotRequired[str]
-    zip: NotRequired[str]
-    neighborhood: NotRequired[str]
-    status: NotRequired[str]
-    price: NotRequired[float]
-    priceText: NotRequired[str]
-    beds: NotRequired[str]
-    baths: NotRequired[str]
-    floorSpace: NotRequired[str]
-    lotSize: NotRequired[str]
-    propertyType: NotRequired[str]
-    description: NotRequired[str]
-    highlights: Mapping[str, str]
-    features: Mapping[str, Mapping[str, str]]
-    priceHistory: list[Prv_trulia_TruliaPriceEvent_Out]
-    listingAgent: NotRequired[str]
-    broker: NotRequired[str]
-    dateListed: NotRequired[str]
-    photos: list[str]
-
-class Prv_trulia_TruliaPriceEvent_Out(TypedDict):
-    date: NotRequired[str]
-    event: NotRequired[str]
-    price: NotRequired[float]
-    source: NotRequired[str]
-
 class Prv_trustpilot_TrustpilotGetCompanyArgs_In(TypedDict):
     domain: str
 
@@ -100885,14 +100889,14 @@ class Cap_read(Protocol):
 
 class Cap_real_estate_listings(Protocol):
     """Real estate listings: homes and property for sale or rent in a US or UK city, from
-    Zillow, Trulia and Rightmove in one list.
+    Zillow and Rightmove in one list.
     """
 
     async def search(self, args: Cap_real_estate_listings_search_args_In, options: Cap_real_estate_listings_CallOptions_In | None = None, /) -> Cap_real_estate_listings_real_estate_listingsResult_Out:
         """Real estate listings for a place — homes for sale (default) or rent. A US location
-        ("Austin, TX", a ZIP) searches Zillow and Trulia; a UK one ("Manchester", a postcode)
-        searches Rightmove. Returns one list with address, price, beds, baths, size, type and
-        the listing url.
+        ("Austin, TX", a ZIP) searches Zillow; a UK one ("Manchester", a postcode) searches
+        Rightmove. Returns one list with address, price, beds, baths, size, type and the listing
+        url.
         """
 
 class Cap_restaurant_booking(Protocol):
@@ -104828,6 +104832,25 @@ class Prv_astoundgroup(Protocol):
     async def getContactForm(self, url: str | None = None, /) -> Prv_astoundgroup_AstoundgroupContactForm_Out:
         """Reads Astound Group's contact form (astoundgroup.com/contact-us by default) and returns
         its real fields — name, label, input type and whether it's required.
+        """
+
+class Prv_athenahealth(Protocol):
+    """athenahealth.com's public site: list its blog posts, case studies, ebooks, press
+    releases and news from its own sitemap, and read any page's title, dates, author and
+    body text.
+    """
+
+    async def getPage(self, url: str, /) -> Prv_athenahealth_athenahealthPage_Out:
+        """Reads one www.athenahealth.com page by url or path (a blog post, case study, press
+        release, product page; the bare host reads the homepage) and returns its title,
+        description, author, dates, read time, topics and body text. THROWS on a path the site
+        does not publish (404) or another host.
+        """
+
+    async def listPages(self, args: Prv_athenahealth_athenahealthListArgs_In, /) -> Prv_athenahealth_athenahealthListPage_Out:
+        """Lists www.athenahealth.com pages from the site's own sitemap.xml, newest first, narrowed
+        by section and by words in the url. No argument lists the 50 most recently modified
+        pages.
         """
 
 class Prv_atida(Protocol):
@@ -129690,6 +129713,19 @@ class Prv_muze_gov_tr(Protocol):
         its detail page.
         """
 
+class Prv_mvphealthcare(Protocol):
+    """MVP Health Care provider prior-authorization forms, procedure lists and policy guides,
+    read from mvphealthcare.com.
+    """
+
+    async def getPriorAuthorizations(self, args: Prv_mvphealthcare_getPriorAuthorizations_args_In, /) -> Prv_mvphealthcare_MvpPriorAuthorizations_Out:
+        """Reads MVP Health Care's provider prior-authorization page
+        (mvphealthcare.com/providers/prior-authorizations): every prior-authorization form,
+        procedure/DME/surgical list and utilization-management policy guide, grouped by the
+        page's own sections, each with title, PDF link and description; optionally filtered by
+        words.
+        """
+
 class Prv_my_auroramedicalspa_com(Protocol):
     """Reads Aurora Medical Spa's own live booking options — its locations, the treatment
     categories and services each one offers online with starting price and duration, and
@@ -136439,6 +136475,12 @@ class Prv_rezdy(Protocol):
         the operator's order review and returns whether it was accepted (with the operator's
         refusal message when not), the total before and after, and the discount. Nothing is
         booked or paid.
+        """
+
+    async def sendEnquiry(self, args: Prv_rezdy_SendEnquiryArgs_In, /) -> Prv_rezdy_RezdyEnquiry_Out:
+        """Sends the operator a question through its booking site's contact form (first name,
+        email, message; optional last name and phone) and returns whether the form accepted it
+        or refused it with the operator's own validation messages. Messages a real business.
         """
 
 class Prv_rightmove(Protocol):
@@ -143750,21 +143792,6 @@ class Prv_trueup(Protocol):
         and apply link.
         """
 
-class Prv_trulia(Protocol):
-    """Trulia real-estate listings: search homes for sale, for rent or recently sold in a US
-    city, and read one listing's price, details, features and price history.
-    """
-
-    async def searchHomes(self, args: str | Prv_trulia_searchHomes_args_u1_In, /) -> Prv_trulia_TruliaSearchResult_Out:
-        """Search Trulia listings in a US city ("Austin, TX"): homes for sale, rentals or recently
-        sold, 40 per page with price, beds, baths, size and the listing url.
-        """
-
-    async def getHome(self, url: str, /) -> Prv_trulia_TruliaHome_Out:
-        """Read one Trulia listing (a url from searchHomes): price, status, beds, baths, size,
-        description, features, price history, agent and photos.
-        """
-
 class Prv_trustpilot(Protocol):
     """Trustpilot — public consumer reviews of any business. getCompany() reads a company's
     TrustScore, star rating, total review count, 1-5 star breakdown, category and latest
@@ -149749,6 +149776,7 @@ class BowmarkProviders(Protocol):
     askul: Prv_askul
     asppoolco: Prv_asppoolco
     astoundgroup: Prv_astoundgroup
+    athenahealth: Prv_athenahealth
     atida: Prv_atida
     atlasoceanvoyages: Prv_atlasoceanvoyages
     atlasseniorliving: Prv_atlasseniorliving
@@ -150277,6 +150305,7 @@ class BowmarkProviders(Protocol):
     msn: Prv_msn
     municipal_recreation_fees_fetcher: Prv_municipal_recreation_fees_fetcher
     muze_gov_tr: Prv_muze_gov_tr
+    mvphealthcare: Prv_mvphealthcare
     my_auroramedicalspa_com: Prv_my_auroramedicalspa_com
     my_best_studio: Prv_my_best_studio
     myollie: Prv_myollie
@@ -150579,7 +150608,6 @@ class BowmarkProviders(Protocol):
     trophysignaturehomes: Prv_trophysignaturehomes
     truckstop: Prv_truckstop
     trueup: Prv_trueup
-    trulia: Prv_trulia
     trustpilot: Prv_trustpilot
     tryalma_com: Prv_tryalma_com
     tubitv: Prv_tubitv

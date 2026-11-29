@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 03e18b14c17604a1c7394046dee9a854e786142860cc1396c06a049d3509a547
-// 102 capabilities, 1014 providers, 6396 typed functions, 20 refused.
+// Manifest version: d9adfb056a2113889c00721a62c6d82e116a456f61c88fc953861980ee6b6711
+// 102 capabilities, 1015 providers, 6398 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -5148,7 +5148,7 @@ declare namespace BowmarkCapability_real_estate_listings {
   // ── Real Estate Listings — Homes for Sale or Rent — the unit's own declarations, verbatim ──
 interface RealEstateListing {
   id: string;
-  provider: string; // "zillow" | "trulia" | "rightmove"
+  provider: string; // "zillow" | "rightmove"
   address: string;
   priceText: string | null; // as the site prints it
   price: number | null; // in currency
@@ -5174,15 +5174,14 @@ interface CallOptions {
 }
 
   /**
-   * Real estate listings: homes and property for sale or rent in a US or UK city, from Zillow,
-   * Trulia and Rightmove in one list.
+   * Real estate listings: homes and property for sale or rent in a US or UK city, from Zillow
+   * and Rightmove in one list.
    */
   interface Unit {
     /**
      * Real estate listings for a place — homes for sale (default) or rent. A US location ("Austin,
-     * TX", a ZIP) searches Zillow and Trulia; a UK one ("Manchester", a postcode) searches
-     * Rightmove. Returns one list with address, price, beds, baths, size, type and the listing
-     * url.
+     * TX", a ZIP) searches Zillow; a UK one ("Manchester", a postcode) searches Rightmove. Returns
+     * one list with address, price, beds, baths, size, type and the listing url.
      */
     search(args: {location: string, listingType?: "sale" | "rent", minPrice?: number, maxPrice?: number, minBeds?: number, minBaths?: number, country?: "US" | "UK"}, options?: CallOptions): Promise<real_estate_listingsResult>;
   }
@@ -17049,6 +17048,64 @@ interface AstoundgroupContactForm {
      * real fields — name, label, input type and whether it's required.
      */
     getContactForm(url?: string): Promise<AstoundgroupContactForm>;
+  }
+}
+
+declare namespace BowmarkProvider_athenahealth {
+  // ── athenahealth — the unit's own declarations, verbatim ──
+interface athenahealthPageLink {
+  url: string;
+  section: string; // e.g. "resources/blog", "about/press-releases"
+  slug: string;
+  lastModified: string | null; // ISO timestamp from the sitemap
+}
+
+interface athenahealthPage {
+  url: string;
+  title: string | null;
+  description: string | null;
+  section: string;
+  author: string | null;
+  datePublished: string | null;
+  dateModified: string | null;
+  readTime: string | null;
+  topics: string[];
+  body: string; // headings, paragraphs and list items as markdown-ish text
+}
+
+interface athenahealthListPage {
+  results: athenahealthPageLink[]; // newest first, at most `limit` rows
+  total: number | null; // how many sitemap pages matched the whole query, not just the rows here
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface athenahealthListArgs {
+  section?: string; // path prefix: "resources/blog", "resources/case-studies", "about/press-releases"
+  query?: string; // every word must appear in the page url
+  limit?: number; // default 50
+}
+
+  /**
+   * athenahealth.com's public site: list its blog posts, case studies, ebooks, press releases
+   * and news from its own sitemap, and read any page's title, dates, author and body text.
+   */
+  interface Unit {
+    /**
+     * Reads one www.athenahealth.com page by url or path (a blog post, case study, press release,
+     * product page; the bare host reads the homepage) and returns its title, description, author,
+     * dates, read time, topics and body text. THROWS on a path the site does not publish (404) or
+     * another host.
+     */
+    getPage(url: string): Promise<athenahealthPage>;
+
+    /**
+     * Lists www.athenahealth.com pages from the site's own sitemap.xml, newest first, narrowed by
+     * section and by words in the url. No argument lists the 50 most recently modified pages.
+     */
+    listPages(args: athenahealthListArgs): Promise<athenahealthListPage>;
   }
 }
 
@@ -91312,6 +91369,43 @@ interface MuzeVisitingHours {
   }
 }
 
+declare namespace BowmarkProvider_mvphealthcare {
+  // ── MVP Health Care — the unit's own declarations, verbatim ──
+interface MvpDocument {
+  title: string;
+  url: string; // absolute link to the PDF (or page)
+  description: string | null;
+}
+
+interface MvpPriorAuthSection {
+  section: string; // e.g. "Admissions and Prior Authorizations"
+  subsection: string | null; // e.g. "Medical Prior Authorizations"
+  documents: MvpDocument[];
+}
+
+interface MvpPriorAuthorizations {
+  url: string;
+  title: string;
+  query: string | null;
+  documentCount: number;
+  sections: MvpPriorAuthSection[];
+}
+
+  /**
+   * MVP Health Care provider prior-authorization forms, procedure lists and policy guides, read
+   * from mvphealthcare.com.
+   */
+  interface Unit {
+    /**
+     * Reads MVP Health Care's provider prior-authorization page
+     * (mvphealthcare.com/providers/prior-authorizations): every prior-authorization form,
+     * procedure/DME/surgical list and utilization-management policy guide, grouped by the page's
+     * own sections, each with title, PDF link and description; optionally filtered by words.
+     */
+    getPriorAuthorizations(args: {query?: string}): Promise<MvpPriorAuthorizations>;
+  }
+}
+
 declare namespace BowmarkProvider_my_auroramedicalspa_com {
   // ── Aurora Medical Spa — the unit's own declarations, verbatim ──
 // Aurora Medical Spa's OWN shapes — not a capability contract.
@@ -111323,6 +111417,22 @@ interface RezdyVoucherCheck {
   currency: string | null;
 }
 
+interface SendEnquiryArgs {
+  operator: string;
+  firstName: string; // Required by the operator's form.
+  email: string; // Required by the operator's form.
+  message: string; // Required by the operator's form.
+  lastName?: string;
+  phone?: string;
+}
+
+interface RezdyEnquiry {
+  operator: string;
+  status: "sent" | "refused" | "unconfirmed"; // refused: the operator's form rejected it, nothing sent. sent: accepted. unconfirmed: neither an error nor a confirmation came back.
+  errors: string[]; // The operator's validation messages when refused.
+  message: string | null;
+}
+
 interface RezdyPriceQuote {
   operator: string;
   productId: string;
@@ -111396,6 +111506,13 @@ interface RezdyPriceQuote {
      * message when not), the total before and after, and the discount. Nothing is booked or paid.
      */
     checkVoucher(args: CheckVoucherArgs): Promise<RezdyVoucherCheck>;
+
+    /**
+     * Sends the operator a question through its booking site's contact form (first name, email,
+     * message; optional last name and phone) and returns whether the form accepted it or refused
+     * it with the operator's own validation messages. Messages a real business.
+     */
+    sendEnquiry(args: SendEnquiryArgs): Promise<RezdyEnquiry>;
   }
 }
 
@@ -134633,89 +134750,6 @@ interface TrueupSearchResult {
      * link.
      */
     searchJobs(args: TrueupSearchArgs | string): Promise<TrueupSearchResult>;
-  }
-}
-
-declare namespace BowmarkProvider_trulia {
-  // ── Trulia — the unit's own declarations, verbatim ──
-type TruliaListingType = "for_sale" | "for_rent" | "sold";
-
-interface TruliaHomeSummary {
-  url: string;
-  kind: string;
-  address?: string;
-  city?: string;
-  state?: string;
-  zip?: string;
-  latitude?: number;
-  longitude?: number;
-  price?: number;
-  priceText?: string;
-  beds?: string;
-  baths?: string;
-  floorSpace?: string;
-  lotSize?: string;
-  tags: string[];
-  listingType?: string;
-}
-
-interface TruliaSearchResult {
-  location: string;
-  listingType: TruliaListingType;
-  page: number;
-  totalHomes?: number;
-  homes: TruliaHomeSummary[];
-  url: string;
-}
-
-interface TruliaPriceEvent {
-  date?: string;
-  event?: string;
-  price?: number;
-  source?: string;
-}
-
-interface TruliaHome {
-  url: string;
-  address?: string;
-  city?: string;
-  state?: string;
-  zip?: string;
-  neighborhood?: string;
-  status?: string;
-  price?: number;
-  priceText?: string;
-  beds?: string;
-  baths?: string;
-  floorSpace?: string;
-  lotSize?: string;
-  propertyType?: string;
-  description?: string;
-  highlights: Record<string, string>;
-  features: Record<string, Record<string, string>>;
-  priceHistory: TruliaPriceEvent[];
-  listingAgent?: string;
-  broker?: string;
-  dateListed?: string;
-  photos: string[];
-}
-
-  /**
-   * Trulia real-estate listings: search homes for sale, for rent or recently sold in a US city,
-   * and read one listing's price, details, features and price history.
-   */
-  interface Unit {
-    /**
-     * Search Trulia listings in a US city ("Austin, TX"): homes for sale, rentals or recently
-     * sold, 40 per page with price, beds, baths, size and the listing url.
-     */
-    searchHomes(args: string | {location: string, listingType?: "for_sale" | "for_rent" | "sold", page?: number}): Promise<TruliaSearchResult>;
-
-    /**
-     * Read one Trulia listing (a url from searchHomes): price, status, beds, baths, size,
-     * description, features, price history, agent and photos.
-     */
-    getHome(url: string): Promise<TruliaHome>;
   }
 }
 
@@ -625821,6 +625855,7 @@ interface BowmarkProviders {
   askul: BowmarkProvider_askul.Unit;
   asppoolco: BowmarkProvider_asppoolco.Unit;
   astoundgroup: BowmarkProvider_astoundgroup.Unit;
+  athenahealth: BowmarkProvider_athenahealth.Unit;
   atida: BowmarkProvider_atida.Unit;
   atlasoceanvoyages: BowmarkProvider_atlasoceanvoyages.Unit;
   atlasseniorliving: BowmarkProvider_atlasseniorliving.Unit;
@@ -626349,6 +626384,7 @@ interface BowmarkProviders {
   msn: BowmarkProvider_msn.Unit;
   municipal_recreation_fees_fetcher: BowmarkProvider_municipal_recreation_fees_fetcher.Unit;
   muze_gov_tr: BowmarkProvider_muze_gov_tr.Unit;
+  mvphealthcare: BowmarkProvider_mvphealthcare.Unit;
   my_auroramedicalspa_com: BowmarkProvider_my_auroramedicalspa_com.Unit;
   my_best_studio: BowmarkProvider_my_best_studio.Unit;
   myollie: BowmarkProvider_myollie.Unit;
@@ -626651,7 +626687,6 @@ interface BowmarkProviders {
   trophysignaturehomes: BowmarkProvider_trophysignaturehomes.Unit;
   truckstop: BowmarkProvider_truckstop.Unit;
   trueup: BowmarkProvider_trueup.Unit;
-  trulia: BowmarkProvider_trulia.Unit;
   trustpilot: BowmarkProvider_trustpilot.Unit;
   tryalma_com: BowmarkProvider_tryalma_com.Unit;
   tubitv: BowmarkProvider_tubitv.Unit;

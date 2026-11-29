@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 03e18b14c17604a1c7394046dee9a854e786142860cc1396c06a049d3509a547
-// 6368 checked, 20 unchecked.
+// Manifest version: d9adfb056a2113889c00721a62c6d82e116a456f61c88fc953861980ee6b6711
+// 6370 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "03e18b14c17604a1c7394046dee9a854e786142860cc1396c06a049d3509a547",
+  "version": "d9adfb056a2113889c00721a62c6d82e116a456f61c88fc953861980ee6b6711",
   "units": {
     "address_validation": {
       "defs": {
@@ -6131,7 +6131,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "9891c9670f04154d"
+        "search": "d3705339aa72e54d"
       }
     },
     "restaurant_booking": {
@@ -22560,6 +22560,61 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "listPages": "d8ce4b0f3fcb30c4",
         "getContactForm": "68b17624facb9bad"
+      }
+    },
+    "providers.athenahealth": {
+      "defs": {
+        "athenahealthListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "section",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getPage": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listPages": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "athenahealthListArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getPage": "c1aaa57b848f3b17",
+        "listPages": "ca165ed952d7c909"
       }
     },
     "providers.atida": {
@@ -130712,6 +130767,32 @@ export const VALIDATORS: ValidatorTable = {
         "getVisitingHours": "264b1d95e2fff287"
       }
     },
+    "providers.mvphealthcare": {
+      "defs": {},
+      "functions": {
+        "getPriorAuthorizations": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getPriorAuthorizations": "e642c27a6b9fbc97"
+      }
+    },
     "providers.my_auroramedicalspa_com": {
       "defs": {
         "AuroraLocationSearchFilters": {
@@ -161854,6 +161935,53 @@ export const VALIDATORS: ValidatorTable = {
               "optional": false
             }
           ]
+        },
+        "SendEnquiryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "operator",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "firstName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "email",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "message",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "lastName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "phone",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -161946,18 +162074,29 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "sendEnquiry": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SendEnquiryArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "findOperator": "13d34907c0243bb9",
-        "listProducts": "517792b3cbe84d3d",
-        "getProduct": "e2081062fa82912a",
-        "listCatalogs": "dc5aef9c41ccd882",
-        "getAvailability": "ef480f4299e15625",
-        "getPriceQuote": "9940d15e60738389",
-        "getPickupLocations": "2fcf5d090c87f4e5",
-        "bookSession": "062c3c2303931b96",
-        "checkVoucher": "df85371c74843162"
+        "findOperator": "f3cf8be8ebd44464",
+        "listProducts": "60f67cb78359f4b9",
+        "getProduct": "52a504f15cf370f9",
+        "listCatalogs": "b1bb98fa96a865ad",
+        "getAvailability": "f2a6299a27c00b2a",
+        "getPriceQuote": "b7c6a47594d58125",
+        "getPickupLocations": "60e131fd41af33de",
+        "bookSession": "9a1800739af0ec55",
+        "checkVoucher": "ccf73fd648b47d1d",
+        "sendEnquiry": "83dbd23b3f9e8ba8"
       }
     },
     "providers.rightmove": {
@@ -194268,78 +194407,6 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "searchJobs": "7674b707bd33beda"
-      }
-    },
-    "providers.trulia": {
-      "defs": {},
-      "functions": {
-        "searchHomes": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "union",
-              "of": [
-                {
-                  "k": "string"
-                },
-                {
-                  "k": "object",
-                  "props": [
-                    {
-                      "name": "location",
-                      "schema": {
-                        "k": "string"
-                      },
-                      "optional": false
-                    },
-                    {
-                      "name": "listingType",
-                      "schema": {
-                        "k": "union",
-                        "of": [
-                          {
-                            "k": "literal",
-                            "v": "for_sale"
-                          },
-                          {
-                            "k": "literal",
-                            "v": "for_rent"
-                          },
-                          {
-                            "k": "literal",
-                            "v": "sold"
-                          }
-                        ]
-                      },
-                      "optional": true
-                    },
-                    {
-                      "name": "page",
-                      "schema": {
-                        "k": "number"
-                      },
-                      "optional": true
-                    }
-                  ]
-                }
-              ]
-            },
-            "optional": false
-          }
-        ],
-        "getHome": [
-          {
-            "name": "url",
-            "schema": {
-              "k": "string"
-            },
-            "optional": false
-          }
-        ]
-      },
-      "digests": {
-        "searchHomes": "f7959c82e830ca7a",
-        "getHome": "7505fdacdfdf8058"
       }
     },
     "providers.trustpilot": {
