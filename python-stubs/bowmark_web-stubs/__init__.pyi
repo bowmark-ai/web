@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 6d7c8633816ced741eaa415b3573bb2f5525b031e1b9da313699f80ed33282f6
+# Manifest version: 2dd2c9c9133aa4282a7fa970d4ef4d44f9bb19eba97dc54f54f14c28c9bc01b7
 # 102 capabilities, 1015 providers, 6371 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -26648,8 +26648,9 @@ class Prv_dat_DatNationalSpotRates_Out(TypedDict):
 class Prv_dat_DatSpotMonth_Out(TypedDict):
     year: float
     month: float
-    rateUsdPerMile: float
+    linehaulUsdPerMile: float
     fuelSurchargeUsdPerMile: float | None
+    allInUsdPerMile: float | None
 
 class Prv_dat_DatRateTrend_Out(TypedDict):
     equipment: Literal["van"] | Literal["reefer"] | Literal["flatbed"]
@@ -26658,8 +26659,8 @@ class Prv_dat_DatRateTrend_Out(TypedDict):
 
 class Prv_dat_DatRateTrend_Out_points_item_Out(TypedDict):
     month: str
-    brokerUsdPerMile: float | None
-    shipperUsdPerMile: float | None
+    brokerAllInUsdPerMile: float | None
+    shipperAllInUsdPerMile: float | None
 
 class Prv_data_cms_SearchDatasetsArgs_In(TypedDict):
     query: str
@@ -113145,16 +113146,14 @@ class Prv_dat(Protocol):
         """
 
     async def nationalSpotRates(self, /) -> Prv_dat_DatNationalSpotRates_Out:
-        """DAT Trendlines' national average truckload spot rates (all-in USD/mile: the fuel
-        surcharge is already included in rateUsdPerMile and is shown separately only as a
-        breakdown, never an add-on) for van, reefer and flatbed over the last four months.
+        """DAT Trendlines' national spot rates for van, reefer and flatbed over the last four
+        months, with separate linehaul, fuel and all-in USD-per-mile fields. Quote
+        allInUsdPerMile.
         """
 
     async def rateTrend(self, args: Prv_dat_DatEquipmentArgs_In | None = None, /) -> Prv_dat_DatRateTrend_Out:
-        """DAT's 12-month national rate trendline for one equipment type: broker-to-carrier spot
-        and shipper-to-broker rates per month, USD/mile (all-in figures: any fuel surcharge is
-        already included, so quote each rate as-is and never add a surcharge to it). Defaults to
-        van.
+        """DAT's 12-month national all-in rate trendline for one equipment type: broker-to-carrier
+        spot and shipper-to-broker rates per month, USD/mile. Defaults to van.
         """
 
 class Prv_data_cms(Protocol):

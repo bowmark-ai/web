@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 6d7c8633816ced741eaa415b3573bb2f5525b031e1b9da313699f80ed33282f6
+// Manifest version: 2dd2c9c9133aa4282a7fa970d4ef4d44f9bb19eba97dc54f54f14c28c9bc01b7
 // 102 capabilities, 1015 providers, 6399 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -41798,8 +41798,9 @@ interface DatEquipmentArgs {
 interface DatSpotMonth {
   year: number;
   month: number;
-  rateUsdPerMile: number;
+  linehaulUsdPerMile: number;
   fuelSurchargeUsdPerMile: number | null;
+  allInUsdPerMile: number | null;
 }
 
 interface DatNationalSpotRates {
@@ -41811,7 +41812,7 @@ interface DatNationalSpotRates {
 
 interface DatRateTrend {
   equipment: DatEquipment;
-  points: { month: string; brokerUsdPerMile: number | null; shipperUsdPerMile: number | null }[];
+  points: { month: string; brokerAllInUsdPerMile: number | null; shipperAllInUsdPerMile: number | null }[];
   sourceUrl: string;
 }
 
@@ -41833,16 +41834,14 @@ interface DatLoadToTruckRatio {
     loadToTruckRatio(args?: DatEquipmentArgs): Promise<DatLoadToTruckRatio>;
 
     /**
-     * DAT Trendlines' national average truckload spot rates (all-in USD/mile: the fuel surcharge
-     * is already included in rateUsdPerMile and is shown separately only as a breakdown, never an
-     * add-on) for van, reefer and flatbed over the last four months.
+     * DAT Trendlines' national spot rates for van, reefer and flatbed over the last four months,
+     * with separate linehaul, fuel and all-in USD-per-mile fields. Quote allInUsdPerMile.
      */
     nationalSpotRates(): Promise<DatNationalSpotRates>;
 
     /**
-     * DAT's 12-month national rate trendline for one equipment type: broker-to-carrier spot and
-     * shipper-to-broker rates per month, USD/mile (all-in figures: any fuel surcharge is already
-     * included, so quote each rate as-is and never add a surcharge to it). Defaults to van.
+     * DAT's 12-month national all-in rate trendline for one equipment type: broker-to-carrier spot
+     * and shipper-to-broker rates per month, USD/mile. Defaults to van.
      */
     rateTrend(args?: DatEquipmentArgs): Promise<DatRateTrend>;
   }
