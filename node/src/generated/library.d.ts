@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 8bd1522c7e57fa62b85de12a03e0b222bbf1ce59d712e74b82e51fec350e1791
-// 102 capabilities, 1013 providers, 6394 typed functions, 20 refused.
+// Manifest version: 03e18b14c17604a1c7394046dee9a854e786142860cc1396c06a049d3509a547
+// 102 capabilities, 1014 providers, 6396 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -4484,7 +4484,7 @@ declare namespace BowmarkCapability_products {
   // ── Check a product page's price and stock availability — the unit's own declarations, verbatim ──
 interface ProductSearchResult {
   results: { store: "walmart" | "target" | "bestbuy" | "amazon"; title: string; price: number | null; wasPrice: number | null; url: string | null; inStock: boolean; rating: number | null; ratingCount: number | null /* rating, ratingCount: amazon rows only */; condition: "new" | "used" | "unknown" /* from the title; compare like with like, a "used" row is never "cheaper" */; currency: string }[]; // ISO 4217 of price and wasPrice: "EUR" on amazon.fr, "USD" on the US stores
-  warnings: string[]; // names any store that did not answer
+  warnings: string[]; // names any store that did not answer or whose rows did not fit the limit
   market: string; // which store answered: "amazon.fr", "amazon.com", or "us" for the Walmart/Target/Best Buy fan-out
 }
 
@@ -4520,9 +4520,10 @@ interface ProductAvailability {
      * 'amazon', market: 'co.za' })`, and never guess a product URL or ASIN they did not give.
      * `market` with any other site is refused because those stores are US-only. Every row carries
      * its `currency`, and `market` on the answer names the store that answered. `limit` caps the
-     * rows. The answer is `{ results, warnings }`, not a bare array. Rows are each store's own
-     * keyword results, so filter on `title` before reading a price off the top row. `warnings`
-     * names any store that did not answer.
+     * rows while preserving one result from each answering store when possible; if it cannot,
+     * `warnings` names the stores whose rows did not fit. The answer is `{ results, warnings }`,
+     * not a bare array. Rows are each store's own keyword results, so filter on `title` before
+     * reading a price off the top row. `warnings` also names any store that did not answer.
      */
     search(args: {query: string, site?: "walmart" | "target" | "bestbuy" | "amazon", market?: "com" | "in" | "com.br" | "ca" | "co.uk" | "de" | "fr" | "com.mx" | "co.za", limit?: number}): Promise<ProductSearchResult>;
 
@@ -35044,9 +35045,10 @@ interface ClasspassCategory {
    * studio inside a radius of a point. The signed-in reads are built — `getMyProfile`,
    * `getCreditBalance`, `listMyReservations`, `getReservation`, `getBookingQuote`,
    * `getMySubscription`, `getBillingHistory`, `listFavorites`, `listOnDemandVideos`, `getVideo`
-   * — each reached and refused through the caller's own session — and three small writes,
-   * `addFavorite`, `removeFavorite` and `checkIn`; booking, cancelling, waitlisting and
-   * membership pricing are declared but not built yet.
+   * — each reached and refused through the caller's own session — and the small writes
+   * `addFavorite`, `removeFavorite` and `checkIn`; booking (`bookClass`, parked until it can
+   * return a checkout handoff), cancelling, waitlisting and membership changes are declared but
+   * not built yet.
    */
   interface Unit {
     /**
@@ -132879,6 +132881,75 @@ interface TockCity {
      * trending venues.
      */
     searchBusinesses(cityName: string): Promise<TockCityVenue[]>;
+  }
+}
+
+declare namespace BowmarkProvider_tokstok {
+  // ── Tok&Stok — the unit's own declarations, verbatim ──
+interface TokstokSearchArgs {
+  query: string;
+  page?: number; // 1-based; 20 rows a page.
+}
+
+interface TokstokSearchRow {
+  id: string;
+  name: string;
+  url: string; // The product page; pass it to getProduct.
+  price: number | null; // Current price, BRL.
+  oldPrice: number | null; // Struck-through price, BRL; null when not on sale.
+  discountPercentage: string | null;
+  status: string | null; // The site's stock status, e.g. "available".
+  imageUrl: string | null;
+  badges: string[];
+}
+
+interface TokstokSearchResult {
+  query: string;
+  page: number;
+  pageCount: number;
+  total: number; // Total matching products the site reports.
+  redirectedTo: string | null; // Set when the site sent the query to a category page (e.g. sofa → /moveis/sofas).
+  products: TokstokSearchRow[];
+}
+
+interface TokstokProduct {
+  id: string;
+  name: string;
+  url: string;
+  brand: string | null;
+  category: string | null;
+  breadcrumb: string[];
+  price: number | null; // Card price, BRL.
+  listPrice: number | null; // Listed pre-discount price, BRL; null when not on sale.
+  pixPrice: number | null; // Price paid by Pix, BRL.
+  installments: { count: number; amount: number } | null;
+  discountPercentage: string | null;
+  availability: string | null;
+  availableQuantity: number | null;
+  description: string | null;
+  specifications: Record<string, string>;
+  images: string[];
+}
+
+  /**
+   * Tok&Stok (tokstok.com.br), the Brazilian furniture and home-goods store: search its
+   * catalogue by product name for product URLs and prices, and read one product's card, Pix and
+   * installment prices, stock and specifications.
+   */
+  interface Unit {
+    /**
+     * Searches Tok&Stok's catalogue (tokstok.com.br's own search) by product name and returns 20
+     * products a page, each with its product-page URL, name, current and struck-through price in
+     * BRL and stock status. Returns no rows only when the site itself answers 'no results'.
+     */
+    search(query: string | TokstokSearchArgs): Promise<TokstokSearchResult>;
+
+    /**
+     * Reads one Tok&Stok product page by its URL (from search) — the card price, the listed
+     * pre-discount price, the Pix price and the installment plan as separate labelled fields, plus
+     * stock, breadcrumb, specifications and images.
+     */
+    getProduct(url: string): Promise<TokstokProduct>;
   }
 }
 
@@ -626562,6 +626633,7 @@ interface BowmarkProviders {
   tmz: BowmarkProvider_tmz.Unit;
   toast: BowmarkProvider_toast.Unit;
   tock: BowmarkProvider_tock.Unit;
+  tokstok: BowmarkProvider_tokstok.Unit;
   tomsguide: BowmarkProvider_tomsguide.Unit;
   topcashback: BowmarkProvider_topcashback.Unit;
   topviewtix: BowmarkProvider_topviewtix.Unit;

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 8bd1522c7e57fa62b85de12a03e0b222bbf1ce59d712e74b82e51fec350e1791
-// 6366 checked, 20 unchecked.
+// Manifest version: 03e18b14c17604a1c7394046dee9a854e786142860cc1396c06a049d3509a547
+// 6368 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "8bd1522c7e57fa62b85de12a03e0b222bbf1ce59d712e74b82e51fec350e1791",
+  "version": "03e18b14c17604a1c7394046dee9a854e786142860cc1396c06a049d3509a547",
   "units": {
     "address_validation": {
       "defs": {
@@ -5496,8 +5496,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "0255279d5b46d232",
-        "getAvailability": "674b110bab76de56"
+        "search": "59d144660c715ee2",
+        "getAvailability": "7617a79ec3c23d77"
       }
     },
     "promocodes": {
@@ -192110,6 +192110,62 @@ export const VALIDATORS: ValidatorTable = {
         "getExperience": "646be09f99c56949",
         "listCities": "d4d9c57f984b0e4e",
         "searchBusinesses": "d39c602355a65fc1"
+      }
+    },
+    "providers.tokstok": {
+      "defs": {
+        "TokstokSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "TokstokSearchArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "b9fe515374c60404",
+        "getProduct": "c6833ff6caf6d015"
       }
     },
     "providers.tomsguide": {

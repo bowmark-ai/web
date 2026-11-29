@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 8bd1522c7e57fa62b85de12a03e0b222bbf1ce59d712e74b82e51fec350e1791
-# 102 capabilities, 1013 providers, 6366 typed functions, 20 refused.
+# Manifest version: 03e18b14c17604a1c7394046dee9a854e786142860cc1396c06a049d3509a547
+# 102 capabilities, 1014 providers, 6368 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -86806,6 +86806,51 @@ class Prv_tock_TockCityVenue_Out(TypedDict):
     currencyCode: str
     businessType: str
 
+class Prv_tokstok_TokstokSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_tokstok_TokstokSearchResult_Out(TypedDict):
+    query: str
+    page: float
+    pageCount: float
+    total: float
+    redirectedTo: str | None
+    products: list[Prv_tokstok_TokstokSearchRow_Out]
+
+class Prv_tokstok_TokstokSearchRow_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    price: float | None
+    oldPrice: float | None
+    discountPercentage: str | None
+    status: str | None
+    imageUrl: str | None
+    badges: list[str]
+
+class Prv_tokstok_TokstokProduct_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    brand: str | None
+    category: str | None
+    breadcrumb: list[str]
+    price: float | None
+    listPrice: float | None
+    pixPrice: float | None
+    installments: Prv_tokstok_TokstokProduct_Out_installments_u0_Out | None
+    discountPercentage: str | None
+    availability: str | None
+    availableQuantity: float | None
+    description: str | None
+    specifications: Mapping[str, str]
+    images: list[str]
+
+class Prv_tokstok_TokstokProduct_Out_installments_u0_Out(TypedDict):
+    count: float
+    amount: float
+
 class Prv_tomsguide_ListLatestArgs_In(TypedDict):
     limit: NotRequired[float]
 
@@ -100625,9 +100670,11 @@ class Cap_products(Protocol):
         'usb c cable', site: 'amazon', market: 'co.za' })`, and never guess a product URL or
         ASIN they did not give. `market` with any other site is refused because those stores are
         US-only. Every row carries its `currency`, and `market` on the answer names the store
-        that answered. `limit` caps the rows. The answer is `{ results, warnings }`, not a bare
-        array. Rows are each store's own keyword results, so filter on `title` before reading a
-        price off the top row. `warnings` names any store that did not answer.
+        that answered. `limit` caps the rows while preserving one result from each answering
+        store when possible; if it cannot, `warnings` names the stores whose rows did not fit.
+        The answer is `{ results, warnings }`, not a bare array. Rows are each store's own
+        keyword results, so filter on `title` before reading a price off the top row. `warnings`
+        also names any store that did not answer.
         """
 
     async def getAvailability(self, url: str, /) -> Cap_products_ProductAvailability_Out:
@@ -110562,8 +110609,9 @@ class Prv_classpass(Protocol):
     `getMyProfile`, `getCreditBalance`, `listMyReservations`, `getReservation`,
     `getBookingQuote`, `getMySubscription`, `getBillingHistory`, `listFavorites`,
     `listOnDemandVideos`, `getVideo` — each reached and refused through the caller's own
-    session — and three small writes, `addFavorite`, `removeFavorite` and `checkIn`;
-    booking, cancelling, waitlisting and membership pricing are declared but not built yet.
+    session — and the small writes `addFavorite`, `removeFavorite` and `checkIn`; booking
+    (`bookClass`, parked until it can return a checkout handoff), cancelling, waitlisting
+    and membership changes are declared but not built yet.
     """
 
     async def search(self, query: Prv_classpass_ClasspassSearchQuery_In, /) -> Prv_classpass_ClasspassSearchResult_Out:
@@ -143134,6 +143182,25 @@ class Prv_tock(Protocol):
         homepage's own trending venues.
         """
 
+class Prv_tokstok(Protocol):
+    """Tok&Stok (tokstok.com.br), the Brazilian furniture and home-goods store: search its
+    catalogue by product name for product URLs and prices, and read one product's card, Pix
+    and installment prices, stock and specifications.
+    """
+
+    async def search(self, query: str | Prv_tokstok_TokstokSearchArgs_In, /) -> Prv_tokstok_TokstokSearchResult_Out:
+        """Searches Tok&Stok's catalogue (tokstok.com.br's own search) by product name and returns
+        20 products a page, each with its product-page URL, name, current and struck-through
+        price in BRL and stock status. Returns no rows only when the site itself answers 'no
+        results'.
+        """
+
+    async def getProduct(self, url: str, /) -> Prv_tokstok_TokstokProduct_Out:
+        """Reads one Tok&Stok product page by its URL (from search) — the card price, the listed
+        pre-discount price, the Pix price and the installment plan as separate labelled fields,
+        plus stock, breadcrumb, specifications and images.
+        """
+
 class Prv_tomsguide(Protocol):
     """Tom's Guide (tomsguide.com) — for a bare site name, call listLatest to return the
     article cards currently shown on its homepage. search finds consumer-tech articles for
@@ -150494,6 +150561,7 @@ class BowmarkProviders(Protocol):
     tmz: Prv_tmz
     toast: Prv_toast
     tock: Prv_tock
+    tokstok: Prv_tokstok
     tomsguide: Prv_tomsguide
     topcashback: Prv_topcashback
     topviewtix: Prv_topviewtix
