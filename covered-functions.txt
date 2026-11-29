@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 150,153 sites, generated 2026-11-29.
+# Every website Bowmark covers and the functions it has: 150,168 sites, generated 2026-11-29.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -52036,6 +52036,7 @@ arialiquidacion.com	4479a458
 ariana-evans.myshopify.com	a9af6443
 arianas-style-shoppe.myshopify.com	a9af6443
 arianepoole.com	bb34c1bd
+arianewigs.com	da39a3ee
 arias-design-co.myshopify.com	a9af6443
 ariasjewellerypalace.co.za	bb34c1bd
 ariat.com.au	4479a458
@@ -52158,6 +52159,7 @@ armement-national.myshopify.com	a9af6443
 armeni-jewelers.myshopify.com	a9af6443
 armenianprelacy.org	bb34c1bd
 armeno-coffee-roasters-ltd.myshopify.com	a9af6443
+armer.com.br	da39a3ee
 armerialaparra.com	8b50d914
 armeriamiranda.com.ar	794b8973
 armeriapato.com	37007769
@@ -52392,6 +52394,7 @@ arte-antwerp.com	da39a3ee
 arte-birklaus.myshopify.com	a9af6443
 arte-joyas.myshopify.com	a9af6443
 arte-proyecto.myshopify.com	a9af6443
+artearena.com.br	da39a3ee
 artech2k.com	bb34c1bd
 arteditalia.com	bb34c1bd
 artedj.com	bb34c1bd
@@ -52683,6 +52686,7 @@ asaljabali.com	bb34c1bd
 asalli.com	bb34c1bd
 asanajournal.com	bb34c1bd
 asanientertainmentshop.myshopify.com	a9af6443
+asaparri.com	da39a3ee
 asaplegaldocuments.com	bb34c1bd
 asapstw.com	794b8973
 asart.fr	bb34c1bd
@@ -52974,6 +52978,7 @@ assuredshop.com	4479a458
 assurify-final.myshopify.com	61e64875
 assurifycare.myshopify.com	61e64875
 ast-emerald-boutique.myshopify.com	a9af6443
+astaberry.com	da39a3ee
 astaisora.myshopify.com	a9af6443
 astara-store.myshopify.com	a9af6443
 astarlimousineqa.com	bb34c1bd
@@ -53098,6 +53103,7 @@ atelier-filston.myshopify.com	a9af6443
 atelier-galerie-dart-solart.myshopify.com	a9af6443
 atelier-het-oog-van-de-naald.myshopify.com	a9af6443
 atelier-ilsogno.myshopify.com	a9af6443
+atelier-loupiote.fr	da39a3ee
 atelier-nature-dinan.myshopify.com	a9af6443
 atelier-nl.myshopify.com	a9af6443
 atelier-on-george.myshopify.com	a9af6443
@@ -53425,6 +53431,7 @@ audiovideo.co.il	bb34c1bd
 audiovisual.lu	bb34c1bd
 audiovisualsinc.com	bb34c1bd
 audiovolt.co.uk	4479a458
+audiowheels.in	da39a3ee
 audiowise-canada.myshopify.com	a9af6443
 audis4parts.com	bb34c1bd
 audischule.hu	685e74a3
@@ -53456,6 +53463,7 @@ augustine.co.nz	37007769
 augustinusbader.com	b1550f0a
 augustponthier.myshopify.com	a9af6443
 auiama.myshopify.com	a9af6443
+aujjessa.com	da39a3ee
 auk.com	4479a458
 aukcliff.com	4479a458
 aukerajewellery.com	4479a458
@@ -53508,6 +53516,7 @@ auratenewyork.com	4479a458
 aureadress.com.br	4479a458
 auregistre.fr	68bffda0
 aurelia-wardrobe.myshopify.com	a9af6443
+aureliawien.com	da39a3ee
 aurelie-declercq-veterinaire.myshopify.com	a9af6443
 aurelie-jewelry.myshopify.com	a9af6443
 aurelien-online.com	4479a458
@@ -53527,6 +53536,7 @@ aurora-world-germany.myshopify.com	a9af6443
 aurora-world-gmbh.myshopify.com	a9af6443
 auroraaerospace.myshopify.com	a9af6443
 auroracentreofwellbeing.com	bb34c1bd
+auroracloset.pk	da39a3ee
 auroradreamtours.myshopify.com	a9af6443
 auroragift.com	4479a458
 auroragraphics.net	bb34c1bd
@@ -53564,6 +53574,7 @@ ausra-ruk.myshopify.com	a9af6443
 aussabers.com.au	bb34c1bd
 aussie-eco-tours.myshopify.com	a9af6443
 aussie-it.com.au	bb34c1bd
+aussie-vogue.co	da39a3ee
 aussieangler.com.au	da39a3ee
 aussiebarkcontrol.com	4479a458
 aussiebatt.com.au	bb34c1bd
@@ -53728,6 +53739,7 @@ autoinstruct.com.au	bb34c1bd
 autoketing-currency.myshopify.com	a9af6443
 autoketing-sales-pop.myshopify.com	a9af6443
 autoknitter.com	bb34c1bd
+autologuedesign.com	da39a3ee
 automagicmx.myshopify.com	a9af6443
 automatedclientsystem.myshopify.com	a9af6443
 automatenpalast24.de	a9af6443
@@ -78843,6 +78855,7 @@ fetterman-crutches.myshopify.com	a9af6443
 fettundschnell.com	bb34c1bd
 fevcse-rk.myshopify.com	a9af6443
 fever-333.myshopify.com	a9af6443
+feverelectrics.com	da39a3ee
 feversave.com	4479a458
 few-of-a-kind-store.myshopify.com	a9af6443
 fewmoda.com	4479a458
@@ -121337,6 +121350,7 @@ qdcxzb-5g.myshopify.com	a9af6443
 qdgn6y-rm.myshopify.com	a9af6443
 qdmcv0-vs.myshopify.com	a9af6443
 qdnails.com	bb34c1bd
+qdrant.tech	da39a3ee
 qdt0k0-q7.myshopify.com	a9af6443
 qe-frequently-bought-together.myshopify.com	a9af6443
 qe-slide-out-cart.myshopify.com	a9af6443
@@ -134675,6 +134689,7 @@ stonedsanta.in	bb34c1bd
 stoneempirefab.com	bb34c1bd
 stonefly.it	4479a458
 stoneglacier.com	8b50d914
+stoneharborstaffing.com	da39a3ee
 stonehavenmercantile.myshopify.com	a9af6443
 stonehockermerch.myshopify.com	a9af6443
 stonehouse-pottery-emily-moorefield-mariola.myshopify.com	a9af6443
