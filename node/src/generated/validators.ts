@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 47d146d7ca0b9699d26c867b4e00c9faf9231ddd9d1992dd9c4bdbf830176504
-// 6371 checked, 20 unchecked.
+// Manifest version: 1423c13678356f2a55a759f45c4754750747c545e1462495f2aaba7c6322a1bf
+// 6376 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "47d146d7ca0b9699d26c867b4e00c9faf9231ddd9d1992dd9c4bdbf830176504",
+  "version": "1423c13678356f2a55a759f45c4754750747c545e1462495f2aaba7c6322a1bf",
   "units": {
     "address_validation": {
       "defs": {
@@ -171056,11 +171056,82 @@ export const VALIDATORS: ValidatorTable = {
       "defs": {},
       "functions": {
         "getNFLState": [],
-        "listTrendingPlayers": []
+        "listTrendingPlayers": [],
+        "getUser": [
+          {
+            "name": "usernameOrId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listUserLeagues": [
+          {
+            "name": "userId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "season",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "sport",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
+          }
+        ],
+        "getLeague": [
+          {
+            "name": "leagueId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listLeagueRosters": [
+          {
+            "name": "leagueId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getMatchups": [
+          {
+            "name": "leagueId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "week",
+            "schema": {
+              "k": "number"
+            },
+            "optional": false
+          }
+        ]
       },
       "digests": {
-        "getNFLState": "b08e890d61e64b4e",
-        "listTrendingPlayers": "7daa64eae3864b6f"
+        "getNFLState": "024f807956aec24f",
+        "listTrendingPlayers": "69b00b1df6e51c37",
+        "getUser": "0a14d807249ad8f0",
+        "listUserLeagues": "07a208c8da2f2c68",
+        "getLeague": "0c2451bd6024f602",
+        "listLeagueRosters": "f5acbbbcca73d43e",
+        "getMatchups": "b274a7a255ac4ef8"
       }
     },
     "providers.slice": {

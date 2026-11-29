@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 47d146d7ca0b9699d26c867b4e00c9faf9231ddd9d1992dd9c4bdbf830176504
-# 102 capabilities, 1015 providers, 6371 typed functions, 20 refused.
+# Manifest version: 1423c13678356f2a55a759f45c4754750747c545e1462495f2aaba7c6322a1bf
+# 102 capabilities, 1015 providers, 6376 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -76603,6 +76603,36 @@ class Prv_sleeper_TrendingPlayer_Out(TypedDict):
     playerId: str
     count: float
 
+class Prv_sleeper_SleeperUser_Out(TypedDict):
+    userId: str
+    username: str
+    displayName: str | None
+
+class Prv_sleeper_SleeperLeague_Out(TypedDict):
+    leagueId: str
+    name: str
+    season: str
+    sport: str
+    status: str
+    totalRosters: float
+
+class Prv_sleeper_SleeperRoster_Out(TypedDict):
+    rosterId: float
+    ownerId: str | None
+    wins: float
+    losses: float
+    ties: float
+    pointsFor: float
+    players: list[str]
+    starters: list[str]
+
+class Prv_sleeper_SleeperMatchup_Out(TypedDict):
+    rosterId: float
+    matchupId: float | None
+    points: float
+    starters: list[str]
+    players: list[str]
+
 class Prv_slice_SliceLocation_Out(TypedDict):
     address: str
     latitude: float
@@ -138550,6 +138580,21 @@ class Prv_sleeper(Protocol):
 
     async def listTrendingPlayers(self, /) -> list[Prv_sleeper_TrendingPlayer_Out]:
         """Sleeper's 25 most-added fantasy football players over the last 24 hours."""
+
+    async def getUser(self, usernameOrId: str, /) -> Prv_sleeper_SleeperUser_Out:
+        """Look up a Sleeper user by username or user id (api.sleeper.app)."""
+
+    async def listUserLeagues(self, userId: str, season: str, sport: str | None = None, /) -> list[Prv_sleeper_SleeperLeague_Out]:
+        """A Sleeper user's leagues for a season (sport defaults to nfl)."""
+
+    async def getLeague(self, leagueId: str, /) -> Prv_sleeper_SleeperLeague_Out:
+        """One Sleeper league's name, season, status and size."""
+
+    async def listLeagueRosters(self, leagueId: str, /) -> list[Prv_sleeper_SleeperRoster_Out]:
+        """Every roster in a Sleeper league: owner, record, points, players, starters."""
+
+    async def getMatchups(self, leagueId: str, week: float, /) -> list[Prv_sleeper_SleeperMatchup_Out]:
+        """A Sleeper league's matchups and points for one week."""
 
 class Prv_slice(Protocol):
     """Slice online ordering for independent pizzerias: find the pizzerias that deliver to an

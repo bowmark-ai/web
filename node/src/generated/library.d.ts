@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 47d146d7ca0b9699d26c867b4e00c9faf9231ddd9d1992dd9c4bdbf830176504
-// 102 capabilities, 1015 providers, 6399 typed functions, 20 refused.
+// Manifest version: 1423c13678356f2a55a759f45c4754750747c545e1462495f2aaba7c6322a1bf
+// 102 capabilities, 1015 providers, 6404 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -118064,6 +118064,40 @@ interface TrendingPlayer {
   count: number;
 }
 
+interface SleeperUser {
+  userId: string;
+  username: string;
+  displayName: string | null;
+}
+
+interface SleeperLeague {
+  leagueId: string;
+  name: string;
+  season: string;
+  sport: string;
+  status: string;
+  totalRosters: number;
+}
+
+interface SleeperRoster {
+  rosterId: number;
+  ownerId: string | null;
+  wins: number;
+  losses: number;
+  ties: number;
+  pointsFor: number;
+  players: string[];
+  starters: string[];
+}
+
+interface SleeperMatchup {
+  rosterId: number;
+  matchupId: number | null;
+  points: number;
+  starters: string[];
+  players: string[];
+}
+
   /** Sleeper fantasy football's live NFL season state and most-added players. */
   interface Unit {
     /** Sleeper's live NFL season, week and scoring state. Call with no arguments. */
@@ -118071,6 +118105,21 @@ interface TrendingPlayer {
 
     /** Sleeper's 25 most-added fantasy football players over the last 24 hours. */
     listTrendingPlayers(): Promise<TrendingPlayer[]>;
+
+    /** Look up a Sleeper user by username or user id (api.sleeper.app). */
+    getUser(usernameOrId: string): Promise<SleeperUser>;
+
+    /** A Sleeper user's leagues for a season (sport defaults to nfl). */
+    listUserLeagues(userId: string, season: string, sport?: string): Promise<SleeperLeague[]>;
+
+    /** One Sleeper league's name, season, status and size. */
+    getLeague(leagueId: string): Promise<SleeperLeague>;
+
+    /** Every roster in a Sleeper league: owner, record, points, players, starters. */
+    listLeagueRosters(leagueId: string): Promise<SleeperRoster[]>;
+
+    /** A Sleeper league's matchups and points for one week. */
+    getMatchups(leagueId: string, week: number): Promise<SleeperMatchup[]>;
   }
 }
 
