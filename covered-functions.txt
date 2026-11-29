@@ -1813,6 +1813,7 @@
 = 931bf299 get_kotlinlang_page#89a79379 search_kotlinlang#271ff862
 = 93651d5a check_listings#cdbf84d9 compare_listings#ad0b66f3 convert_currency#47e24562 describe_area#d557f362 describe_surroundings#2410fc0d find_agents#9cc9e528 find_developments#d51fc645 get_agency#09d261e7 get_assistant_info#c1f72b67 get_branding#d3a14a1e get_comparables#dc28be64 get_guide#1ed426e7 get_listing#02746f86 list_pois#50bd3012 list_sources#df8728ff listing_history#bea80e13 listing_photos#54607735 listing_source#230637fc lookup_code#ea11324e market_overview#7ae92f60 nearest_amenity#45ee2f39 price_check#ebae5113 rank_areas#886e6540 record_display_events#60545f93 refine_search#991f484c report_issue#e359b3a2 resolve_location#11cf6fc9 scout_status#4a9c1d32 search_listings#3a360c10 start_scout#5b1b57f6 whats_new#edd7b02b
 = 936f8a70 get_game#a530391b search_games#d1570223 top_games#98537853
+= 93729de0 bookReservation cancelRequest cancelReservation getAvailability getAvailableDates getBookingTerms getRequest getReservation getVenue listMyReservations listUpgrades modifyReservation updateReservationPreferences validatePromoCode
 = 9399f4ab get_eesel_ai_developer_resources#daea6ffc get_eesel_ai_openapi_url#daea6ffc get_eesel_ai_product_overview#daea6ffc
 = 93f622b3 add_to_quote#fb1d0d4a checkout_quote#f99a0e62 get_product#9f92cfa5 remove_from_quote#9c44f56f search_products#6776af33 show_products#6000292a submit_quote#8183062e update_quote_item#2ffb69e5 view_quote#f99a0e62
 = 943709e4 get_trends#5a5e50e9 get_tweet_quotes#787e186c get_tweet_replies#6de399e1 get_tweet_retweeters#8a1bc50e get_tweets_by_ids#a4ed20a8 get_user_about#59f82d64 get_user_followers#4e2ff9d5 get_user_followings#877409ec get_user_info#720fe425 get_user_last_tweets#5b98f5c5 get_user_mentions#81c61ab0 search_tweets#2453d4bd
@@ -2539,7 +2540,6 @@
 = d17b0d1e find_hotels#0a4efa4b get_availability#9b4be5c6 get_hotel#c8539b03 get_price_quote#7bdccc25
 = d187141c searchLodging
 = d1a87830 create_short_link#13c74c3a
-= d1ae82d1 bookReservation cancelReservation getAvailability getAvailableDates getBookingTerms getRequest getReservation getVenue listMyReservations listUpgrades updateReservationPreferences validatePromoCode
 = d1b7df73 calculate_filament_usage#518ec523 calculate_layer_heights#56f0bfd3 calculate_print_cost#e0a39449 calculate_volumetric_flow#4af86920 check_3d_generation#97b4e50f fetch#049b0baf find_3d_printing_tool#f873f09e generate_3d_model#2d17d340 get_3d_model#854fa844 get_build_guide#af1437eb get_printpal_profile#daea6ffc open_3d_generator_link#be1974a8 open_cad_agent_link#e913169e prepare_3d_generation#bd8656bb search#2d4e6687 search_3d_models#7e06bc41 search_build_guides#24e2f593 search_learning_resources#064e0ef6
 = d1e070fa ask_business#5c396c6f calculateBraSize cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 lookup_locations#bcfc1803 search_catalog#00f04bbe search_locations#461c84b1 update_cart#e19c1555 update_checkout#7c15eb83
 = d1ef097c chord_find_token#b95d9c7c chord_swap_quote#64c6b090 get_balance#965eeccb get_block_number#98927700 list_chains#a95f5222 rpc_call#e627fc6e send_raw_transaction#a3445e62
@@ -128775,7 +128775,7 @@ sevenherbal.com	da39a3ee
 sevenhoursafterviolet.myshopify.com	a9af6443
 sevenoakscomputers.com	bb34c1bd
 sevenports.com	bb34c1bd
-sevenrooms.com	d1ae82d1
+sevenrooms.com	93729de0
 sevens-creek-wagyu.myshopify.com	a9af6443
 sevensafety.com	bb34c1bd
 sevensense.org	bb34c1bd
