@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 151,892 sites, generated 2026-11-30.
+# Every website Bowmark covers: 151,894 sites, generated 2026-11-30.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -56605,7 +56605,7 @@ boutiqueheidi.myshopify.com	Boutique Heidi Handkerchiefs	10
 boutiquehub.myshopify.com	Boutique Hub.	8
 boutiquejca.myshopify.com	boutiquejca	10
 boutiquekennedi.myshopify.com	Kennedi Boutique	10
-boutiquelapioche.com	boutiquelapioche.com	16
+boutiquelapioche.com	boutiquelapioche.com	1
 boutiquelaurie.com	Boutique Laurie and Company	6
 boutiqueluxuria.myshopify.com	Boutique Luxúria	10
 boutiquemonteverdi.myshopify.com	Monteverdi Boutique	10
@@ -57506,6 +57506,7 @@ brownstownhandmadecrafts.ie	Brownstown Handmade Crafts	6
 brownsugarbabe.net	brownsugarbabe.net	16
 brownwoodhandicrafts.com	Brownwood Handicrafts	6
 browsandbeyond.co.nz	Brows & Beyond®	6
+browseawesome.com	browseawesome.com	5
 browsefashions.com.au	Browse Fashions	6
 browser-use.com	Browser Use	11
 browserbase.com	browserbase.com	6
@@ -96999,6 +97000,7 @@ leamancontainer.com	Leaman Container, Inc.	6
 lean-construction.myshopify.com	Lean Construction	10
 leangelique.myshopify.com	Leangelique	8
 leanintree.com	leanintree.com	14
+leanlabs.com	leanlabs.com	3
 leannacrawford.myshopify.com	Leanna Crawford Store	10
 leanne-slater-studios.myshopify.com	Leanne Slater Studios	10
 leannefranson.myshopify.com	Leanne Franson Original Artwork	10

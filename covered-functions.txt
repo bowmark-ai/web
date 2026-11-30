@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 151,892 sites, generated 2026-11-30.
+# Every website Bowmark covers and the functions it has: 151,894 sites, generated 2026-11-30.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -60574,6 +60574,7 @@ brownstownhandmadecrafts.ie	bb34c1bd
 brownsugarbabe.net	37007769
 brownwoodhandicrafts.com	bb34c1bd
 browsandbeyond.co.nz	bb34c1bd
+browseawesome.com	da39a3ee
 browsefashions.com.au	bb34c1bd
 browser-use.com	3fcc3ebd
 browserbase.com	64295a9a
@@ -100067,6 +100068,7 @@ leamancontainer.com	bb34c1bd
 lean-construction.myshopify.com	a9af6443
 leangelique.myshopify.com	61e64875
 leanintree.com	4479a458
+leanlabs.com	da39a3ee
 leannacrawford.myshopify.com	a9af6443
 leanne-slater-studios.myshopify.com	a9af6443
 leannefranson.myshopify.com	a9af6443
