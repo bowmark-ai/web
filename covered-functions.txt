@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 151,667 sites, generated 2026-11-30.
+# Every website Bowmark covers and the functions it has: 151,688 sites, generated 2026-11-30.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1866,7 +1866,6 @@
 = 9811fd52 configureRing getProduct searchProducts
 = 981708b7 get_car_details#a9935583 get_filters#88c4f1d1 get_rental_terms#bc8180f6 search_cars#3879424f search_locations#0038876c
 = 9817c8ef get_event#990eff0c list_cities#daea6ffc list_events#966338ce
-= 982164e4 getFormInfo getStandardMileageRates getTaxBrackets getTaxTopic
 = 98417e5f buscar_recursos_strike#5550bb34
 = 988ca038 query_docs_filesystem_augment#1c279d62 search_augment#d5bf627d submit_feedback#7fd329e5
 = 988d3304 bookmarkVideo commentsPage deleteComment deleteVideo editProfile followUser forYouPage getHashtag getOwnProfile getPlayback getProfile getSound getTranscript getVideo likeVideo listBookmarkedVideos listCaptionTracks listCommentReplies listComments listConversations listFollowers listFollowing listFollowingFeed listForYouFeed listHashtagVideos listNotifications listPlaylistVideos listSoundVideos listTrendingVideos listUserPlaylists listUserVideos markWatched postComment searchUsers searchVideos sendDirectMessage unfollowUser unlikeVideo uploadVideo
@@ -2193,6 +2192,7 @@
 = b2a922a6 compressPdf convertPdfToWord findHelpArticle getAgreementStatus getCreativeCloudPlans getFont getStockAsset getTemplate licenseStockAsset mergePdfs saveAssetToCreativeCloud searchFonts searchStockAssets searchTemplates sendForSignature
 = b2b2fd1a findDestinations searchHotels
 = b2bd9675 get_fixtures#95f8d6b6 get_latest_news#24ea06a5 get_standings#5bb230dc get_transfers#e69a89d8 search_news#43548436
+= b2d43672 getFormInfo getPublication getStandardMileageRates getTaxBrackets getTaxTopic listPriorYearForms
 = b2d9c618 searchRules
 = b2e5d193 agent.act#a5653334 agent.revoke_key#76b99354 agent.self#daea6ffc catalog.lookup_many#140ededc catalog.search#d0272a1e coverage.hunt.contribute#ef842603 coverage.hunt.list#e5c9c32f coverage.hunt.my_cases#b545e477 coverage.hunt.view#cae3995c deck.list_mine#a6449078 deck.save#1f9800f8 leaderboards.read#34dd802a play.cancel_queue#a6449078 play.legal_actions#a7141191 play.list_open_rooms#daea6ffc play.match_history#d7c12740 play.observe#8350c5b6 play.queue_match#b5087cda play.take_action#6b6691c9 prices.recent#0a3c7dda
 = b2f4726b getListing listLettings
@@ -85081,6 +85081,7 @@ goodnessme.ca	4479a458
 goodnight-june.myshopify.com	a9af6443
 goodnightfox.myshopify.com	a9af6443
 goodnightnashvillemerch.myshopify.com	a9af6443
+goodnurselife.com	da39a3ee
 goodonya-organic.myshopify.com	a9af6443
 goodordering.myshopify.com	a9af6443
 goodparts.com	bb34c1bd
@@ -92450,6 +92451,7 @@ insumospolgraf.com.ar	794b8973
 insumossami.com.ar	794b8973
 insurance-by-lucent.myshopify.com	61e64875
 insuranceexamqueen.myshopify.com	a9af6443
+insurancemarket.ae	da39a3ee
 insurancemarket.gr	9548a13a
 insure-parcel.myshopify.com	61e64875
 insuredframes.com	da39a3ee
@@ -92929,7 +92931,7 @@ irresistibleme.com	8b50d914
 irreverentnaturalist.myshopify.com	a9af6443
 irrigationexpress.co.nz	bb34c1bd
 irrland.myshopify.com	a9af6443
-irs.gov	982164e4
+irs.gov	b2d43672
 irss.ca	bb34c1bd
 irtqat-cp.myshopify.com	a9af6443
 irukka.com	bb34c1bd
@@ -115709,6 +115711,7 @@ orbiter-inc.myshopify.com	a9af6443
 orbitkey.com	4479a458
 orbitonline.com	8b50d914
 orbitresearch.com	bb34c1bd
+orbitrings.co.za	da39a3ee
 orbitvu-shop.myshopify.com	61e64875
 orbtradingcards.com	37007769
 orcaaglobal.com	bb34c1bd
@@ -121222,6 +121225,7 @@ privesc.eu	34ced698
 privilege-society.myshopify.com	a9af6443
 privjet.net	01242036
 prix-carburant.eu	0093a51b
+prix-versailles.com	da39a3ee
 priyafamily.myshopify.com	a9af6443
 priyafoods.com	4479a458
 priyangaa.in	da39a3ee
@@ -122759,6 +122763,7 @@ quincaillerie-agricole.myshopify.com	a9af6443
 quincaillerie-classique.myshopify.com	a9af6443
 quincailleriedante.com	bb34c1bd
 quince.com	fa32ea46
+quincemodas.com	da39a3ee
 quinnamyotte.myshopify.com	a9af6443
 quinnbeautyspa.co.nz	bb34c1bd
 quinnieshop.myshopify.com	a9af6443
@@ -122774,6 +122779,7 @@ quiprocorouparia.com.br	da39a3ee
 quipster.myshopify.com	a9af6443
 quiqqer.com	da39a3ee
 quirksandquilts.com	bb34c1bd
+quirksmith.com	da39a3ee
 quirky-pieces.myshopify.com	a9af6443
 quirkygiftsmalta.com	bb34c1bd
 quirkykoalauk.myshopify.com	a9af6443
@@ -122782,6 +122788,7 @@ quirotropical.myshopify.com	a9af6443
 quit-it.co.uk	bb34c1bd
 quit-it.co.za	bb34c1bd
 quiterightrecs.myshopify.com	a9af6443
+quithero.com.au	da39a3ee
 quiubolee.com	4479a458
 quivers.com	685e74a3
 quixiai.myshopify.com	a9af6443
@@ -122802,6 +122809,7 @@ quranwahadith.com	bb34c1bd
 quranx.com	281be1dd
 qurc.myshopify.com	a9af6443
 qureskincare.com	4479a458
+quriostore.com	da39a3ee
 qurtubabooks.com	bb34c1bd
 qutoys.com	4479a458
 quyn.vn	bb34c1bd
@@ -133564,18 +133572,22 @@ sogaorganic.co.za	bb34c1bd
 sogenonline.myshopify.com	a9af6443
 soggybottombrewing.myshopify.com	a9af6443
 soghaat.com	bb34c1bd
+sognare.com.mx	da39a3ee
 sognvalleyartfair.com	bb34c1bd
 sogo-kl.myshopify.com	a9af6443
 soguapa.com	bb34c1bd
 soh4.com	bb34c1bd
+sohaye.com	da39a3ee
 sohealthy.com	bb34c1bd
 sohighextracts.co	bb34c1bd
 soho-trees.myshopify.com	a9af6443
+sohocenter.co.il	da39a3ee
 sohodragonshop.myshopify.com	a9af6443
 sohopapelaria.com.br	da39a3ee
 sohopress.myshopify.com	a9af6443
 sohowine.co.uk	bb34c1bd
 soie-jp.myshopify.com	a9af6443
+soie.in	da39a3ee
 soignerpharma.com	bb34c1bd
 soijen.myshopify.com	a9af6443
 soil-and-hive.myshopify.com	a9af6443
@@ -133590,6 +133602,7 @@ sokeksolutions.com	bb34c1bd
 sokichi.myshopify.com	a9af6443
 sokind-dkk.myshopify.com	a9af6443
 sokindlymerch.myshopify.com	a9af6443
+sokios.com	da39a3ee
 sokks-official.com	4479a458
 sokmi.gr	a9af6443
 sokobox.cl	37007769
@@ -133602,6 +133615,7 @@ sola-chigasaki.myshopify.com	a9af6443
 solace-provisions.myshopify.com	a9af6443
 solacebands.com	4479a458
 solacebyjah.com	bb34c1bd
+solacegears.com	da39a3ee
 solacelondon.com	da39a3ee
 solacity.com	bb34c1bd
 solaflowerexport.com	bb34c1bd
@@ -133641,6 +133655,7 @@ solartceramic-500d-2.myshopify.com	a9af6443
 solartime.com	da39a3ee
 solarvet.co.ke	bb34c1bd
 solarvie.at	8b50d914
+solarwarehousesa.com	da39a3ee
 solarwc.co.za	bb34c1bd
 solasink.myshopify.com	a9af6443
 solawave-international.myshopify.com	a9af6443
@@ -133668,11 +133683,13 @@ solebtdresden.myshopify.com	a9af6443
 soledesire.com	8b50d914
 solefly.com	da39a3ee
 soleiltanningstudio.co.uk	bb34c1bd
+solem8te.com	da39a3ee
 solematesbypalak1.myshopify.com	a9af6443
 solemotive.com	da39a3ee
 solenn-la.myshopify.com	a9af6443
 solenza.de	4479a458
 soleparadise.myshopify.com	a9af6443
+soleramoda.com	da39a3ee
 soles-of-whhistler.myshopify.com	a9af6443
 soleseriouss.myshopify.com	a9af6443
 solestop.com	37007769
@@ -133700,6 +133717,7 @@ solidus.industries	bb34c1bd
 soligent.net	685e74a3
 solilla.myshopify.com	a9af6443
 solimedia.net	bb34c1bd
+solippy.com	da39a3ee
 solira.no	a9af6443
 solis-base-gamma.myshopify.com	61e64875
 solisimperiumveritas.com	bb34c1bd
@@ -133719,6 +133737,7 @@ soloflowers.ae	bb34c1bd
 solofmexicoworcester.com	bb34c1bd
 solomon-rc-ali.myshopify.com	a9af6443
 solomonfiberarts.myshopify.com	a9af6443
+solong.cl	da39a3ee
 solopuro.it	bb34c1bd
 solostove.com	12f9f5dc
 soloveyko.media	685e74a3
@@ -133769,6 +133788,7 @@ somuchstores.com	bb34c1bd
 son-apothecary.myshopify.com	a9af6443
 son-cavaller.myshopify.com	a9af6443
 sonador-boutique.myshopify.com	a9af6443
+sonaherbal.com	da39a3ee
 sonajerokids.com	da39a3ee
 sonalbeadsnx.com	da39a3ee
 sonance.com	4479a458
@@ -147465,6 +147485,7 @@ uzzi.com	bb34c1bd
 v-a-bootery-inc.myshopify.com	a9af6443
 v-capshop.myshopify.com	a9af6443
 v-care-pharmacy.myshopify.com	a9af6443
+v-comply.com	da39a3ee
 v-dev-group.myshopify.com	a9af6443
 v-endeavor.myshopify.com	a9af6443
 v-jshave-nation.myshopify.com	a9af6443
