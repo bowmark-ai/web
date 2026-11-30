@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 327b614333883a11c348dbe150dc5a4356430dffb58d9572438316f22386329a
-// 6401 checked, 20 unchecked.
+// Manifest version: 2d9a616119858aae2a56f40e264293eeeb33c04d01a8c672bed79c7fcbbd4155
+// 6404 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "327b614333883a11c348dbe150dc5a4356430dffb58d9572438316f22386329a",
+  "version": "2d9a616119858aae2a56f40e264293eeeb33c04d01a8c672bed79c7fcbbd4155",
   "units": {
     "address_validation": {
       "defs": {
@@ -105409,9 +105409,24 @@ export const VALIDATORS: ValidatorTable = {
       "defs": {
         "IrsFormRef": {
           "k": "string"
+        },
+        "IrsTopicRef": {
+          "k": "string"
         }
       },
       "functions": {
+        "getTaxTopic": [
+          {
+            "name": "topic",
+            "schema": {
+              "k": "ref",
+              "name": "IrsTopicRef"
+            },
+            "optional": false
+          }
+        ],
+        "getTaxBrackets": [],
+        "getStandardMileageRates": [],
         "getFormInfo": [
           {
             "name": "form",
@@ -105424,7 +105439,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getFormInfo": "9d935aaf55100316"
+        "getTaxTopic": "27ae3c314bd1074e",
+        "getTaxBrackets": "dc5dcb4152754b22",
+        "getStandardMileageRates": "52f8eb2a162fde63",
+        "getFormInfo": "181fb9903ebc1b0b"
       }
     },
     "providers.islllc": {

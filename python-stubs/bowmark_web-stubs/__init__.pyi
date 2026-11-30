@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 327b614333883a11c348dbe150dc5a4356430dffb58d9572438316f22386329a
-# 102 capabilities, 1021 providers, 6401 typed functions, 20 refused.
+# Manifest version: 2d9a616119858aae2a56f40e264293eeeb33c04d01a8c672bed79c7fcbbd4155
+# 102 capabilities, 1021 providers, 6404 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -48994,6 +48994,43 @@ class Prv_iproyal_IproyalPlanTier_Out(TypedDict):
     unit: str
     billingMode: Literal["subscription"] | Literal["payAsYouGo"] | None
 
+class Prv_irs_IrsTaxTopic_Out(TypedDict):
+    number: str
+    title: str
+    url: str
+    body: str
+    links: list[Prv_irs_IrsLink_Out]
+    lastReviewed: str | None
+
+class Prv_irs_IrsLink_Out(TypedDict):
+    title: str
+    url: str
+
+class Prv_irs_IrsTaxBracketTable_Out(TypedDict):
+    taxYear: float | None
+    statuses: list[Prv_irs_IrsTaxBracketTable_Out_statuses_item_Out]
+    lastReviewed: str | None
+
+class Prv_irs_IrsTaxBracketTable_Out_statuses_item_Out(TypedDict):
+    filingStatus: str
+    brackets: list[Prv_irs_IrsTaxBracket_Out]
+
+class Prv_irs_IrsTaxBracket_Out(TypedDict):
+    ratePercent: float
+    incomeFrom: float
+    incomeTo: float | None
+
+class Prv_irs_IrsMileageRateTable_Out(TypedDict):
+    rates: list[Prv_irs_IrsMileageRate_Out]
+    lastReviewed: str | None
+
+class Prv_irs_IrsMileageRate_Out(TypedDict):
+    period: str
+    businessCentsPerMile: float
+    charityCentsPerMile: float
+    medicalOrMilitaryMovingCentsPerMile: float
+    sourceUrl: str | None
+
 class Prv_irs_IrsFormInfo_Out(TypedDict):
     formNumber: str
     title: str
@@ -49004,10 +49041,6 @@ class Prv_irs_IrsFormInfo_Out(TypedDict):
     documents: list[Prv_irs_IrsLink_Out]
     related: list[Prv_irs_IrsLink_Out]
     lastReviewed: str | None
-
-class Prv_irs_IrsLink_Out(TypedDict):
-    title: str
-    url: str
 
 class Prv_islllc_searchCommunities_arg_In(TypedDict):
     location: str
@@ -124903,6 +124936,23 @@ class Prv_irs(Protocol):
     About page: title, what it is for, the current-revision PDF, instructions and schedules,
     related forms.
     """
+
+    async def getTaxTopic(self, topic: str, /) -> Prv_irs_IrsTaxTopic_Out:
+        """Reads one IRS Tax Topic by number or url: title, body text, linked forms and
+        publications, and the last-reviewed date.
+        """
+
+    async def getTaxBrackets(self, /) -> Prv_irs_IrsTaxBracketTable_Out:
+        """Reads the federal income tax brackets for every filing status from irs.gov: each
+        bracket's rate, starting and ending taxable income (the top bracket open-ended), the tax
+        year, and the last-reviewed date.
+        """
+
+    async def getStandardMileageRates(self, /) -> Prv_irs_IrsMileageRateTable_Out:
+        """Reads the IRS standard mileage rates for every year irs.gov lists (business, charitable,
+        medical or military moving; cents per mile) with each row's period and the IRS notice
+        that set it.
+        """
 
     async def getFormInfo(self, form: str, /) -> Prv_irs_IrsFormInfo_Out:
         """Looks up an IRS tax form by number (or its irs.gov about-form url) and returns the About

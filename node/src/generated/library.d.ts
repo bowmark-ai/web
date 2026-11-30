@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 327b614333883a11c348dbe150dc5a4356430dffb58d9572438316f22386329a
-// 102 capabilities, 1021 providers, 6429 typed functions, 20 refused.
+// Manifest version: 2d9a616119858aae2a56f40e264293eeeb33c04d01a8c672bed79c7fcbbd4155
+// 102 capabilities, 1021 providers, 6432 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -75739,12 +75739,69 @@ interface IrsFormInfo {
 /** A form number such as "1040", "W-4", "1099-NEC", or an irs.gov /forms-pubs/about-… url. */
 type IrsFormRef = string;
 
+interface IrsTaxBracket {
+  ratePercent: number;
+  incomeFrom: number;
+  incomeTo: number | null;
+}
+
+interface IrsTaxBracketTable {
+  taxYear: number | null;
+  statuses: { filingStatus: string; brackets: IrsTaxBracket[] }[];
+  lastReviewed: string | null;
+}
+
+interface IrsMileageRate {
+  period: string;
+  businessCentsPerMile: number;
+  charityCentsPerMile: number;
+  medicalOrMilitaryMovingCentsPerMile: number;
+  sourceUrl: string | null;
+}
+
+interface IrsMileageRateTable {
+  rates: IrsMileageRate[];
+  lastReviewed: string | null;
+}
+
+interface IrsTaxTopic {
+  number: string;
+  title: string;
+  url: string;
+  body: string;
+  links: IrsLink[];
+  lastReviewed: string | null;
+}
+
+/** A tax topic number such as "101" or "Topic 101", or an irs.gov /taxtopics/tc… url. */
+type IrsTopicRef = string;
+
   /**
    * IRS tax form lookup on irs.gov — give a form number (1040, W-4, 1099-NEC…) and get its About
    * page: title, what it is for, the current-revision PDF, instructions and schedules, related
    * forms.
    */
   interface Unit {
+    /**
+     * Reads one IRS Tax Topic by number or url: title, body text, linked forms and publications,
+     * and the last-reviewed date.
+     */
+    getTaxTopic(topic: IrsTopicRef): Promise<IrsTaxTopic>;
+
+    /**
+     * Reads the federal income tax brackets for every filing status from irs.gov: each bracket's
+     * rate, starting and ending taxable income (the top bracket open-ended), the tax year, and the
+     * last-reviewed date.
+     */
+    getTaxBrackets(): Promise<IrsTaxBracketTable>;
+
+    /**
+     * Reads the IRS standard mileage rates for every year irs.gov lists (business, charitable,
+     * medical or military moving; cents per mile) with each row's period and the IRS notice that
+     * set it.
+     */
+    getStandardMileageRates(): Promise<IrsMileageRateTable>;
+
     /**
      * Looks up an IRS tax form by number (or its irs.gov about-form url) and returns the About
      * page: title, description, current-revision PDF link and year, instructions/schedule PDFs,
