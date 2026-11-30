@@ -121,6 +121,12 @@ const polled = await run(`return bowmark.browser_agent.status("${id}", { waitMs:
 });
 ```
 
+**A run longer than 90 seconds passes `{ maxSeconds }`** (100-900), the `/v1/run` body field.
+It answers within about 80 s with `status: "running"` and a `runId`; `collect(runId)` fetches
+the rest. `egress` is forwarded the same way. Any other option key is refused
+(`run_unknown_option`): until 2026-11-30 `maxSeconds` was dropped silently and a long run was
+cut at 90 s with no error.
+
 **`run()` is designed for agents, not for you.** If you're writing code in your editor,
 use `session()` instead, with one exception: **reading a page**. `read.page`, `read.pages`,
 `browser_agent` and `web_form_fields` cannot run inside a `session()` (each call there is

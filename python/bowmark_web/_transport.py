@@ -377,7 +377,12 @@ async def close_session(client: ResolvedClient, session_id: str) -> dict[str, An
 
 
 async def post_run(
-    client: ResolvedClient, script: str, *, idempotent: bool = False
+    client: ResolvedClient,
+    script: str,
+    *,
+    idempotent: bool = False,
+    max_seconds: int | None = None,
+    egress: str | None = None,
 ) -> dict[str, Any]:
     """The string surface. Returns the ENVELOPE rather than raising, because a script
     is composite: a ``needs_user`` or an ``error`` is a fact about the run that a
@@ -386,8 +391,24 @@ async def post_run(
 
     Retried on a transport reset ONLY when ``idempotent`` is true: the transport cannot
     tell from the text whether a script starts a billed session or polls one."""
+    body: dict[str, Any] = {"script": script}
+    if max_seconds is not None:
+        body["maxSeconds"] = max_seconds
+    if egress is not None:
+        body["egress"] = egress
+    return await _post_run_body(client, body, retry_transport=idempotent)
+
+
+async def post_collect(client: ResolvedClient, run_id: str) -> dict[str, Any]:
+    """Collect a run that answered ``status: "running"``. Safe to retry."""
+    return await _post_run_body(client, {"runId": run_id}, retry_transport=True)
+
+
+async def _post_run_body(
+    client: ResolvedClient, body: dict[str, Any], *, retry_transport: bool
+) -> dict[str, Any]:
     status, payload = await post_json(
-        client, "/v1/run", {"script": script}, retry_transport=idempotent
+        client, "/v1/run", body, retry_transport=retry_transport
     )
     _drain_logs(client, payload)
     if not isinstance(payload, dict):

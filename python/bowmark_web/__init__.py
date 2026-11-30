@@ -55,11 +55,13 @@ from ._transport import (
     close_session,
     open_session,
     post_run,
+    post_collect,
     resolve_client,
 )
 from ._validate import assert_arg_shape
 
 __all__ = [
+    "collect",
     "BowmarkError",
     "BowmarkNeedsUserError",
     "ManagedSession",
@@ -380,6 +382,8 @@ async def run(
     timeout: float | None = None,
     on_log: Callable[[str], None] | None = None,
     idempotent: bool = False,
+    max_seconds: int | None = None,
+    egress: str | None = None,
 ) -> dict[str, Any]:
     """Run a SCRIPT, as a string, in our sandbox — the agent path.
 
@@ -397,6 +401,12 @@ async def run(
     is a connection reset that returns no response retried (three attempts in about a
     second). Left false, a reset raises ``network_error`` at once, because the request
     may already have started a billed action that a retry would start again.
+
+    ``max_seconds`` (100 to 900) lets this one run last that long instead of the default
+    90 seconds. The call still answers within about 80 seconds with ``status: "running"``
+    and a ``runId``; collect the rest with ``collect(run_id)``, repeating while it says
+    ``running``. ``egress`` is the HTTP body's field: ``"default"``, ``"link"`` or
+    ``"link-first"``.
 
     A NON-string is refused before anything is sent. A callable does not serialize, so
     it reached the server as a missing ``script`` and came back as an envelope telling
@@ -423,6 +433,38 @@ async def run(
         ),
         script,
         idempotent=idempotent,
+        max_seconds=max_seconds,
+        egress=egress,
+    )
+
+
+async def collect(
+    run_id: str,
+    *,
+    api_key: str | None = None,
+    base_url: str | None = None,
+    headers: Mapping[str, str] | None = None,
+    timeout: float | None = None,
+    on_log: Callable[[str], None] | None = None,
+) -> dict[str, Any]:
+    """Collect a run that answered ``status: "running"`` (a ``run()`` given
+    ``max_seconds``). Each call waits under 90 seconds; repeat while it says ``running``::
+
+        env = await run(script, max_seconds=300)
+        while env.get("status") == "running":
+            env = await collect(env["runId"])
+    """
+    if not isinstance(run_id, str) or not run_id:
+        raise BowmarkError(
+            "collect() takes the runId string from a \"running\" envelope, "
+            f"and got {_describe_value(run_id)}.",
+            code="collect_bad_run_id",
+        )
+    return await post_collect(
+        resolve_client(
+            api_key=api_key, base_url=base_url, headers=headers, timeout=timeout, on_log=on_log
+        ),
+        run_id,
     )
 
 

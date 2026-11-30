@@ -608,3 +608,38 @@ class Drift(unittest.TestCase):
             _transport.report_drift("bowmark.music.search", {"kind": "changed", "message": "m"})
         finally:
             sys.stderr = saved
+
+
+class RunLevelFields(unittest.TestCase):
+    """`maxSeconds`, `egress` and `runId` are HTTP body fields a run() caller must be
+    able to reach. They were once dropped silently, cutting a long run at 90 s."""
+
+    def test_run_forwards_max_seconds_and_egress(self) -> None:
+        fake = FakeApi([(200, {"ok": True, "status": "running", "runId": "r1"})])
+
+        async def body() -> Any:
+            with TransportPatch(fake):
+                return await bowmark_web.run(
+                    "return 1", api_key="bmk_test", max_seconds=300, egress="default"
+                )
+
+        env = asyncio.run(body())
+        self.assertEqual(env["runId"], "r1")
+        self.assertEqual(
+            fake.requests,
+            [("/v1/run", {"script": "return 1", "maxSeconds": 300, "egress": "default"})],
+        )
+
+    def test_collect_sends_run_id_alone(self) -> None:
+        fake = FakeApi([ok(7)])
+
+        async def body() -> Any:
+            with TransportPatch(fake):
+                return await bowmark_web.collect("r1", api_key="bmk_test")
+
+        self.assertEqual(asyncio.run(body())["result"], 7)
+        self.assertEqual(fake.requests, [("/v1/run", {"runId": "r1"})])
+
+    def test_run_refuses_an_unknown_option(self) -> None:
+        with self.assertRaises(TypeError):
+            asyncio.run(bowmark_web.run("x", timeoutMs=5))  # type: ignore[call-arg]

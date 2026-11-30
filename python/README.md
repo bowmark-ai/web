@@ -186,6 +186,10 @@ send twice: a read, a status poll, or a `stop()` of a session that may already b
 polled = await run(f"return bowmark.browser_agent.status({id!r}, {{ waitMs: 45000 }})", idempotent=True)
 ```
 
+A run longer than 90 seconds passes `max_seconds=` (100-900); it answers `running` with a
+`runId`, and `collect(run_id)` fetches the rest. `egress=` is forwarded too. Before 2026-11-30
+neither existed, so the only way to a long run was raw HTTP.
+
 ## `login()` is TYPED, but not yet wired here
 
 Multi-account connections' `packages/catalog/src/manifest.ts` synthesizes a `login()`

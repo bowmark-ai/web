@@ -82,7 +82,8 @@ class RunEnvelope(TypedDict):
     fan-out one leg of which died — because a session call IS one leg."""
 
     ok: bool
-    status: NotRequired[Literal["ok", "error", "partial", "needs_user"]]
+    status: NotRequired[Literal["ok", "error", "partial", "needs_user", "running"]]
+    runId: NotRequired[str]
     result: NotRequired[Any]
     logs: NotRequired[list[str]]
     error: NotRequired[str | None]
@@ -212,12 +213,27 @@ async def run(
     timeout: float | None = ...,
     on_log: Callable[[str], None] | None = ...,
     idempotent: bool = ...,
+    max_seconds: int | None = ...,
+    egress: Literal["default", "link", "link-first"] | None = ...,
 ) -> RunEnvelope:
     """Run a SCRIPT, as a string, in our sandbox — the agent path.
 
     Untyped by construction: a string gets no checking, so the generated types cover
     `session()` and `bowmark`, never this. Returns the envelope rather than raising,
-    because a script is composite."""
+    because a script is composite. `max_seconds` (100-900) lets one run outlast the
+    default 90 s; it answers `running` with a `runId` for `collect()`."""
+
+
+async def collect(
+    run_id: str,
+    *,
+    api_key: str | None = ...,
+    base_url: str | None = ...,
+    headers: Mapping[str, str] | None = ...,
+    timeout: float | None = ...,
+    on_log: Callable[[str], None] | None = ...,
+) -> RunEnvelope:
+    """Collect a run that answered `running`. Repeat while it says `running`."""
 
 
 bowmark: Bowmark

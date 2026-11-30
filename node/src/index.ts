@@ -20,6 +20,8 @@ import { client } from "./session.js";
 import {
   BowmarkError,
   postRun,
+  postCollect,
+  type ClientOptions,
   type RunEnvelope,
   type RunOptions,
   resolveClient,
@@ -88,7 +90,59 @@ export function run<T = unknown>(script: string, opts: RunOptions = {}): Promise
       ),
     );
   }
-  return postRun<T>(resolveClient(opts), script, { idempotent: opts.idempotent });
+  const unknown = Object.keys(opts).filter((k) => !RUN_OPTION_KEYS.has(k));
+  if (unknown.length > 0) {
+    // A dropped option is a silent wrong answer (a `maxSeconds` that never reached the
+    // server cut a long run at 90s with no error), so an unknown key is refused here.
+    return Promise.reject(
+      new BowmarkError(
+        `run() does not take ${unknown.map((k) => `"${k}"`).join(", ")}. ` +
+          `Its options are: ${[...RUN_OPTION_KEYS].join(", ")}. ` +
+          "To let a run last longer than 90 seconds, pass maxSeconds (100 to 900) and collect the rest with collect(runId).",
+        { code: "run_unknown_option" },
+      ),
+    );
+  }
+  return postRun<T>(resolveClient(opts), script, {
+    idempotent: opts.idempotent,
+    maxSeconds: opts.maxSeconds,
+    egress: opts.egress,
+  });
+}
+
+const RUN_OPTION_KEYS = new Set([
+  "apiKey",
+  "baseUrl",
+  "fetch",
+  "headers",
+  "signal",
+  "onLog",
+  "idempotent",
+  "maxSeconds",
+  "egress",
+]);
+
+/** Collect a run that answered `status: "running"` (a `run()` given `maxSeconds`).
+ * Each call waits under 90 seconds; repeat while `status` is `running`:
+ *
+ *   let env = await run(script, { maxSeconds: 300 });
+ *   while (env.status === "running") env = await collect(env.runId!);
+ */
+export function collect<T = unknown>(
+  runId: string,
+  opts: ClientOptions = {},
+): Promise<RunEnvelope<T>> {
+  if (typeof runId !== "string" || runId === "") {
+    return Promise.reject(
+      new BowmarkError(
+        `collect() takes the runId string from a "running" envelope, and got ${describeValue(runId)}.`,
+        {
+          code: "collect_bad_run_id",
+        },
+      ),
+    );
+  }
+  return postCollect<T>(resolveClient(opts), runId);
 }
 
 function describeValue(value: unknown): string {

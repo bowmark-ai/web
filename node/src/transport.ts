@@ -104,7 +104,10 @@ export function resetDriftReports(): void {
  * one leg and cannot be partial. */
 export interface RunEnvelope<T = unknown> {
   ok: boolean;
-  status?: "ok" | "error" | "partial" | "needs_user";
+  /** `running`: a `maxSeconds` run is still executing; collect it with `collect(runId)`. */
+  status?: "ok" | "error" | "partial" | "needs_user" | "running";
+  /** Set on a `running` answer (and on others): pass it to `collect()`. */
+  runId?: string;
   result?: T;
   logs?: string[];
   error?: string | null;
@@ -133,6 +136,19 @@ export interface RunOptions extends ClientOptions {
    * Left unset, a reset throws `network_error` at once, because the request may have
    * started a billed action that a retry would start again. */
   idempotent?: boolean;
+  /** Let this one run last this many seconds, 100 to 900, instead of the default 90.
+   * The call still answers within about 80 seconds, with `status: "running"` and a
+   * `runId`; collect the rest with `collect(runId)`, repeating while it says `running`. */
+  maxSeconds?: number;
+  /** `"default"` (Bowmark's connection), `"link"` (only a person's Chrome with Bowmark
+   * Buddy) or `"link-first"`. Left out, Bowmark picks. Same as the HTTP body field. */
+  egress?: "default" | "link" | "link-first";
+}
+
+/** The run-level fields `postRun` puts in the `/v1/run` body beside `script`. */
+export interface RunBodyFields {
+  maxSeconds?: number;
+  egress?: "default" | "link" | "link-first";
 }
 
 /** Which (capability, provider) pair has no live grant. */
@@ -733,7 +749,27 @@ export async function callSiteTool(
 export async function postRun<T>(
   client: ResolvedClient,
   script: string,
-  opts: { idempotent?: boolean } = {},
+  opts: { idempotent?: boolean } & RunBodyFields = {},
+): Promise<RunEnvelope<T>> {
+  const body: Record<string, unknown> = { script };
+  if (opts.maxSeconds !== undefined) body.maxSeconds = opts.maxSeconds;
+  if (opts.egress !== undefined) body.egress = opts.egress;
+  return postRunBody<T>(client, body, opts.idempotent === true);
+}
+
+/** Collect a run that answered `status: "running"`. Waits under 90 seconds per call;
+ * repeat while it says `running`. Safe to retry: collecting does not start anything. */
+export async function postCollect<T>(
+  client: ResolvedClient,
+  runId: string,
+): Promise<RunEnvelope<T>> {
+  return postRunBody<T>(client, { runId }, true);
+}
+
+async function postRunBody<T>(
+  client: ResolvedClient,
+  body: Record<string, unknown>,
+  idempotent: boolean,
 ): Promise<RunEnvelope<T>> {
   // Retried on a transport reset ONLY when the caller says the script is safe to send
   // twice. The transport cannot tell from the text: a script that starts a billed
@@ -742,9 +778,9 @@ export async function postRun<T>(
   const { status, payload } = await postJson<RunEnvelope<T>>(
     client,
     "/v1/run",
-    { script },
+    body,
     undefined,
-    opts.idempotent === true,
+    idempotent,
   );
   if (client.onLog) for (const line of payload?.logs ?? []) client.onLog(line);
   if (!payload) {
