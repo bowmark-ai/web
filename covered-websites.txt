@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 150,775 sites, generated 2026-11-29.
+# Every website Bowmark covers: 150,783 sites, generated 2026-11-30.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -44464,6 +44464,7 @@ acquatherapy.myshopify.com	Acqua Therapy	10
 acquemarine-gioielleria.myshopify.com	Acquemarine Gioielleria	10
 acquired.ie	Acquired	6
 acquisitions.co.nz	acquisitions.co.nz	14
+acquisity.ai	acquisity.ai	2
 acquisys.fr	Acquisys	6
 acquitek.com	Acquitek	6
 acri.org.il	acri.org.il	10
@@ -59261,7 +59262,7 @@ canoecreekarmory.com	Canoe Creek Armory	6
 canola-eat-well.myshopify.com	Hello Canola	10
 canonmusic.com.tw	卡穠 Canon Art	6
 canonpk.com	canonpk.com	14
-canonpress.com	canonpress.com	1
+canonpress.com	canonpress.com	16
 canonquartz.com	canonquartz.com	14
 canoonstore.com	Canoon Store	6
 canopy-ss.myshopify.com	Canopy Studio & Shop	10
@@ -85507,7 +85508,7 @@ highperformanceinjectors.myshopify.com	High Performance Injectors	10
 highperformancepackaging.com	High Performance Packaging - HP-Packaging	6
 highplainsarmament.com	High Plains Armament	6
 highpoint-tech.com	highpoint-tech.com	10
-highpressureairsoft.co.uk	highpressureairsoft.co.uk	1
+highpressureairsoft.co.uk	highpressureairsoft.co.uk	16
 highridge-honey.myshopify.com	Wild Ruby's Supply	10
 highridgemedicalstore.myshopify.com	Highridge Company Store	10
 highs-dairy-store-shop.myshopify.com	High's	10
@@ -88462,7 +88463,7 @@ indcom.net	Industrial Communications	6
 indecent-noise.myshopify.com	Indecent Noise	10
 indecraftsstore.myshopify.com	Indecraft	10
 indeed.com	Indeed	6
-independanceclub.com	independanceclub.com	1
+independanceclub.com	independanceclub.com	14
 independant-ant-store.myshopify.com	ANTSY ant store	10
 independencetraining.com	Independence Training	6
 independent-australia.myshopify.com	Independent Australia	10
@@ -92320,6 +92321,7 @@ jvzshop.com	jvzshop.com	14
 jw-macklin.myshopify.com	JW MACKLIN	10
 jw-oomiya.co.jp	jw-oomiya.co.jp	14
 jw-shirtworks.myshopify.com	JW Shirtworks	10
+jw.org	JW.ORG	3
 jw02g9-ss.myshopify.com	Centre d’histoire et d’archéologie de la Métabetchouane (CHAM)	10
 jw1qvq-z5.myshopify.com	Waldport KOA	10
 jwanderson.com	jwanderson.com	16
@@ -95560,7 +95562,7 @@ labzra.co.uk	Store – Labzra.co.uk	6
 lac.us	LAC Health	6
 lac2b.com	Lac2b.com	10
 lacabezaenlasnubes.myshopify.com	lacabezaenlasnubes	10
-lacabra.com	lacabra.com	16
+lacabra.com	lacabra.com	1
 lacanilla.com	lacanilla.com	14
 lacapracanta.myshopify.com	KASA KANTA SHOP	10
 lacariaricami.store	lacariaricami.store	14
@@ -98768,6 +98770,7 @@ lois-pearl-designs.myshopify.com	Lois Pearl Boutique	10
 loja-expert-criativos.myshopify.com	Loja Expert Criativos	8
 loja-inciclo.myshopify.com	Loja Inciclo	8
 loja.myshopify.com	Loja de Teste #1	10
+lojaarenaflashgames.com	lojaarenaflashgames.com	14
 lojaavante.com	lojaavante.com	1
 lojabasique.com.br	lojabasique.com.br	8
 lojaboaforma.com.br	lojaboaforma.com.br	8
@@ -104359,6 +104362,7 @@ minus33.com	minus33.com	16
 minva-tabletop-design-co.myshopify.com	Minva Tabletop Design Co	10
 minvent.com.au	M2P Engineering	6
 mio-japan.myshopify.com	Mio Inc.	10
+miobazar.com.ar	miobazar.com.ar	8
 miocapelli.com.br	miocapelli.com.br	14
 miollie.co	miollie.co	14
 miomiorun.com	MioMioRun	6
@@ -104493,6 +104497,7 @@ misri.in	misri.in	16
 miss-america.myshopify.com	Miss America	10
 miss-cherry-delight-official-merch.myshopify.com	Miss Cherry Delight Official Merch	10
 miss-chickpeas-bake-shop.myshopify.com	Miss Chickpeas Bake Shop	10
+miss-colorful.com	miss-colorful.com	10
 miss-dj-angel.myshopify.com	Miss DJ Angel	10
 miss-filly.myshopify.com	Miss Filly	10
 miss-gin.myshopify.com	Miss-Gin	10
@@ -104558,6 +104563,7 @@ missmonster.myshopify.com	missmonster	10
 missmop.ie	Miss Mop	6
 missmosa.in	missmosa.in	14
 missmrperfectoftheyear.com	missmrperfectoftheyear.com	14
+missnorbiel.com	missnorbiel.com	10
 missnori.com	missnori.com	16
 missodd.com	missodd.com	14
 missoma.com	Missoma	26
@@ -105898,6 +105904,7 @@ motorize.be	motorize.be	14
 motorize.ch	motorize.ch	14
 motorize.de	motorize.de	14
 motorize.nl	motorize.nl	14
+motorizedprecision.com	motorizedprecision.com	10
 motorland.de	motorland.de	14
 motorolanursery.myshopify.com	Motorola Nursery	10
 motorpartsjunction.in	motorpartsjunction.in	16
@@ -106102,6 +106109,7 @@ mquan-studio.myshopify.com	MQuan Studio	10
 mr-bara-02.myshopify.com	mr.bara-02	10
 mr-blue.com	mr-blue.com	1
 mr-bones-pumpkin-patch.myshopify.com	Mr. Bones Pumpkin Patch	10
+mr-bounty.com	mr-bounty.com	16
 mr-brog.myshopify.com	Mr. Brog	10
 mr-cappuccino.myshopify.com	Mr.Cappuccino	10
 mr-cookie-delivery.myshopify.com	Mr. Cookie Delivery	10
@@ -112622,7 +112630,7 @@ ottocast.jp	ottocast.jp	14
 ottochrom-shop.myshopify.com	Ottochrom-Erlebnis-Shop	10
 ottofrei.com	ottofrei.com	14
 ottohutt.com	Offizielle Website von Otto Hutt	6
-ottolenghi.co.uk	ottolenghi.co.uk	1
+ottolenghi.co.uk	ottolenghi.co.uk	14
 ottolinger.myshopify.com	Ottolinger	10
 ottomanhd.co.za	Ottoman Home Décor	6
 ottomar.myshopify.com	Ottomar	10

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 150,775 sites, generated 2026-11-29.
+# Every website Bowmark covers and the functions it has: 150,783 sites, generated 2026-11-30.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -2307,6 +2307,7 @@
 = bc2ae625 create_short#c3669431 delete_request#7d11bc44 get_shorts#bcfcd292 get_status#bcfcd292 list_game_videos#7b787d68 list_meme_hooks#7b787d68 list_music#7b787d68 list_posts#056db11a list_requests#d4d10e62 list_templates#a6449078
 = bc3913a4 find_shelters#c72bde3f get_pet#5a86e6b9 list_breeds#f9d0fa13 search_adoptable_pets#5bcd1022 search_lost_found#005730b5
 = bc451e15 change_applicant_status#0cb389fc configure_job_ai_ranking#eb40a160 create_job#995ca11d create_job_formbuilder_form#f8522383 delete_job_formbuilder_form#8c5fbc1a generate_job_description#cd7c1bcc get_applicant_counts#4b613838 get_application#11a5554a get_job#5b0130df get_job_ai_ranking#eaffd079 get_job_custom_fields_schema#065c38fd get_job_formbuilder_form#ab430f2f get_job_scorecard_titles#eaffd079 invoke_endpoint#8ee2c8ad list_applicant_files#1da02cc5 list_applicant_statuses#fcd287d8 list_applications#7a53eee8 list_job_description_templates#9c7e2fd3 list_job_tags#fcd287d8 list_jobs#6a0ca9c2 list_locations#9c7e2fd3 list_pipeline_stages#fcd287d8 list_sites#9c7e2fd3 search_endpoints#bfc54a8a set_job_scorecard_titles#95f9ff96 suggest_job_pay_rate#7eacc96e update_job#c2f16ec7 update_job_formbuilder_form#1697e97e
+= bc56e2e5 getBibleVerses listBibleBooks listLanguages
 = bc7b6e4c findAuthor followTopic getArticle getAuthor getCompanyEvents getCompanyFinancials getCompanyKeyMetrics getCompanyProfile getLiveCoverage getMarketOverview getMyNewsFeed getPictureGallery getPressRelease getQuote getVideo listArticlesByDate listCompanyNews listFollowedTopics listGraphics listHeadlines listLatestNews listNewsletterSubscriptions listNewsletters listPictureGalleries listPodcastEpisodes listPodcasts listPressReleases listSavedArticles listSections listVideos removeSavedArticle saveArticle searchArticles searchCompanies subscribeNewsletter unfollowTopic unsubscribeNewsletter
 = bc8fbc70 addToCart getCart getCollection getProduct getProducts getSetEvidence get_technology_glossary#99a82ecf listCollections listProducts resolveProductUrl search
 = bca1aa95 check_invite#3d430502 get_server#381bdc4f get_server_activity#dbde927e get_stats#daea6ffc search_servers#07f883ce
@@ -47533,6 +47534,7 @@ acquatherapy.myshopify.com	a9af6443
 acquemarine-gioielleria.myshopify.com	a9af6443
 acquired.ie	bb34c1bd
 acquisitions.co.nz	4479a458
+acquisity.ai	da39a3ee
 acquisys.fr	bb34c1bd
 acquitek.com	bb34c1bd
 acri.org.il	685e74a3
@@ -95389,6 +95391,7 @@ jvzshop.com	4479a458
 jw-macklin.myshopify.com	a9af6443
 jw-oomiya.co.jp	4479a458
 jw-shirtworks.myshopify.com	a9af6443
+jw.org	bc56e2e5
 jw02g9-ss.myshopify.com	a9af6443
 jw1qvq-z5.myshopify.com	a9af6443
 jwanderson.com	37007769
@@ -101837,6 +101840,7 @@ lois-pearl-designs.myshopify.com	a9af6443
 loja-expert-criativos.myshopify.com	61e64875
 loja-inciclo.myshopify.com	61e64875
 loja.myshopify.com	a9af6443
+lojaarenaflashgames.com	da39a3ee
 lojaavante.com	8b50d914
 lojabasique.com.br	794b8973
 lojaboaforma.com.br	794b8973
@@ -107428,6 +107432,7 @@ minus33.com	37007769
 minva-tabletop-design-co.myshopify.com	a9af6443
 minvent.com.au	bb34c1bd
 mio-japan.myshopify.com	a9af6443
+miobazar.com.ar	da39a3ee
 miocapelli.com.br	4479a458
 miollie.co	4479a458
 miomiorun.com	bb34c1bd
@@ -107562,6 +107567,7 @@ misri.in	37007769
 miss-america.myshopify.com	a9af6443
 miss-cherry-delight-official-merch.myshopify.com	a9af6443
 miss-chickpeas-bake-shop.myshopify.com	a9af6443
+miss-colorful.com	da39a3ee
 miss-dj-angel.myshopify.com	a9af6443
 miss-filly.myshopify.com	a9af6443
 miss-gin.myshopify.com	a9af6443
@@ -107627,6 +107633,7 @@ missmonster.myshopify.com	a9af6443
 missmop.ie	bb34c1bd
 missmosa.in	4479a458
 missmrperfectoftheyear.com	4479a458
+missnorbiel.com	da39a3ee
 missnori.com	37007769
 missodd.com	4479a458
 missoma.com	53bf5172
@@ -108967,6 +108974,7 @@ motorize.be	4479a458
 motorize.ch	4479a458
 motorize.de	8b50d914
 motorize.nl	4479a458
+motorizedprecision.com	da39a3ee
 motorland.de	4479a458
 motorolanursery.myshopify.com	a9af6443
 motorpartsjunction.in	37007769
@@ -109171,6 +109179,7 @@ mquan-studio.myshopify.com	a9af6443
 mr-bara-02.myshopify.com	a9af6443
 mr-blue.com	8b50d914
 mr-bones-pumpkin-patch.myshopify.com	a9af6443
+mr-bounty.com	da39a3ee
 mr-brog.myshopify.com	a9af6443
 mr-cappuccino.myshopify.com	a9af6443
 mr-cookie-delivery.myshopify.com	a9af6443
