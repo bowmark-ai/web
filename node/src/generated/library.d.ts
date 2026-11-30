@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 00dfcbb4a6e67f61b4342bd685c839be238359f35daaa74d5ca5133b1cdd8f05
-// 102 capabilities, 1021 providers, 6434 typed functions, 20 refused.
+// Manifest version: 8a28bfe91ecd915795a7d54331f73e5e51f377d3ddfdfd5dce9d3cb0867b0948
+// 102 capabilities, 1022 providers, 6440 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -46823,6 +46823,64 @@ interface DmvVirginiaGovSearchLocationsArgs {
   }
 }
 
+declare namespace BowmarkProvider_docs_github_com {
+  // ── GitHub Docs — the unit's own declarations, verbatim ──
+interface docs_github_comHit {
+  path: string;
+  url: string;
+  title: string;
+  section: string | null; // breadcrumb trail, e.g. 'REST API / Actions'
+  excerpt: string | null; // highlighted excerpt with <mark> removed
+}
+
+interface docs_github_comSearchPage {
+  results: docs_github_comHit[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface docs_github_comDoc {
+  url: string;
+  path: string;
+  title: string | null;
+  body: string; // article markdown
+}
+
+interface docs_github_comPage {
+  path: string;
+  url: string;
+}
+
+  /**
+   * Searches and reads GitHub's own documentation (docs.github.com) — find an article by topic,
+   * then read it as markdown — from the site's own search and article APIs.
+   */
+  interface Unit {
+    /**
+     * Searches GitHub Docs (docs.github.com) by topic. Returns a page: up to `limit` matching
+     * articles (ten a page) in `results`, the site's own count in `total`, and a warning when the
+     * page is partial. Pass a path from a result to getDocPage.
+     */
+    searchDocs(query: string, limit?: number, page?: number): Promise<docs_github_comSearchPage>;
+
+    /**
+     * Reads one GitHub Docs article by path (e.g. "/en/actions/concepts/overview") or full
+     * docs.github.com URL and returns its title and body as markdown. THROWS if the page does not
+     * exist or names another host.
+     */
+    getDocPage(pathOrUrl: string): Promise<docs_github_comDoc>;
+
+    /**
+     * Lists English GitHub Docs page paths from the site's own page list, optionally only those
+     * under a prefix such as "/en/actions".
+     */
+    listDocPages(prefix?: string): Promise<docs_github_comPage[]>;
+  }
+}
+
 declare namespace BowmarkProvider_dominos {
   // ── Domino's — the unit's own declarations, verbatim ──
 interface DominosStoreSearch {
@@ -75799,6 +75857,29 @@ interface IrsPublication {
   lastReviewed: string | null;
 }
 
+interface IrsTaxTopicEntry {
+  number: string;
+  title: string;
+  url: string;
+}
+
+interface IrsNewsItem {
+  title: string;
+  url: string;
+  releaseId: string | null;
+  date: string | null;
+  summary: string;
+}
+
+interface IrsNewsRelease {
+  title: string;
+  url: string;
+  releaseId: string | null;
+  date: string | null;
+  body: string;
+  links: IrsLink[];
+}
+
 /** A tax topic number such as "101" or "Topic 101", or an irs.gov /taxtopics/tc… url. */
 type IrsTopicRef = string;
 
@@ -75808,6 +75889,24 @@ type IrsTopicRef = string;
    * forms.
    */
   interface Unit {
+    /**
+     * Lists every IRS Tax Topic on irs.gov/taxtopics: its number, title and url, ready for
+     * getTaxTopic.
+     */
+    listTaxTopics(): Promise<IrsTaxTopicEntry[]>;
+
+    /**
+     * Lists the IRS news releases irs.gov shows for the current month, newest first: title, url,
+     * release id (IR-2026-144), date and one-line summary.
+     */
+    listNewsReleases(): Promise<IrsNewsItem[]>;
+
+    /**
+     * Reads one IRS news release by /newsroom slug or url: title, release id, date, full body text
+     * and the documents it links.
+     */
+    getNewsRelease(args: string | {release: string}): Promise<IrsNewsRelease>;
+
     /**
      * Lists the revisions irs.gov's prior-year forms page holds for a form, instruction or
      * publication search (e.g. W-4), 25 per page, with each revision year and archived PDF link,
@@ -129023,7 +129122,9 @@ interface taskrabbitSearchResult {
   /**
    * Taskrabbit (taskrabbit.com), US home services done by local Taskers: the service catalogue
    * (furniture assembly, TV mounting, moving help, cleaning, yard work, repairs, painting) and a
-   * search over it.
+   * search over it. Start with searchServices('<what needs doing>') for a named job, or
+   * listServices() to see everything; each row carries the booking url. Booking a Tasker itself
+   * is not built.
    */
   interface Unit {
     /**
@@ -626893,6 +626994,7 @@ interface BowmarkProviders {
   disney: BowmarkProvider_disney.Unit;
   disney_plus: BowmarkProvider_disney_plus.Unit;
   dmv_virginia_gov: BowmarkProvider_dmv_virginia_gov.Unit;
+  docs_github_com: BowmarkProvider_docs_github_com.Unit;
   dominos: BowmarkProvider_dominos.Unit;
   donsappliances: BowmarkProvider_donsappliances.Unit;
   doordash: BowmarkProvider_doordash.Unit;

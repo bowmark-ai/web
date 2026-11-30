@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 00dfcbb4a6e67f61b4342bd685c839be238359f35daaa74d5ca5133b1cdd8f05
-# 102 capabilities, 1021 providers, 6406 typed functions, 20 refused.
+# Manifest version: 8a28bfe91ecd915795a7d54331f73e5e51f377d3ddfdfd5dce9d3cb0867b0948
+# 102 capabilities, 1022 providers, 6412 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -30158,6 +30158,31 @@ class Prv_dmv_virginia_gov_DmvVirginiaGovLocation_Out(TypedDict):
     distance: str | None
     locationUrl: str
 
+class Prv_docs_github_com_docs_github_comSearchPage_Out(TypedDict):
+    results: list[Prv_docs_github_com_docs_github_comHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_docs_github_com_docs_github_comHit_Out(TypedDict):
+    path: str
+    url: str
+    title: str
+    section: str | None
+    excerpt: str | None
+
+class Prv_docs_github_com_docs_github_comDoc_Out(TypedDict):
+    url: str
+    path: str
+    title: str | None
+    body: str
+
+class Prv_docs_github_com_docs_github_comPage_Out(TypedDict):
+    path: str
+    url: str
+
 class Prv_dominos_DominosStoreRef_In(TypedDict):
     storeId: str
 
@@ -48994,6 +49019,33 @@ class Prv_iproyal_IproyalPlanTier_Out(TypedDict):
     unit: str
     billingMode: Literal["subscription"] | Literal["payAsYouGo"] | None
 
+class Prv_irs_IrsTaxTopicEntry_Out(TypedDict):
+    number: str
+    title: str
+    url: str
+
+class Prv_irs_IrsNewsItem_Out(TypedDict):
+    title: str
+    url: str
+    releaseId: str | None
+    date: str | None
+    summary: str
+
+class Prv_irs_getNewsRelease_args_u1_In(TypedDict):
+    release: str
+
+class Prv_irs_IrsNewsRelease_Out(TypedDict):
+    title: str
+    url: str
+    releaseId: str | None
+    date: str | None
+    body: str
+    links: list[Prv_irs_IrsLink_Out]
+
+class Prv_irs_IrsLink_Out(TypedDict):
+    title: str
+    url: str
+
 class Prv_irs_listPriorYearForms_args_u1_In(TypedDict):
     query: str
     page: NotRequired[float]
@@ -49036,10 +49088,6 @@ class Prv_irs_IrsTaxTopic_Out(TypedDict):
     body: str
     links: list[Prv_irs_IrsLink_Out]
     lastReviewed: str | None
-
-class Prv_irs_IrsLink_Out(TypedDict):
-    title: str
-    url: str
 
 class Prv_irs_IrsTaxBracketTable_Out(TypedDict):
     taxYear: float | None
@@ -115342,6 +115390,28 @@ class Prv_dmv_virginia_gov(Protocol):
         their published address, hours, distance, and location page.
         """
 
+class Prv_docs_github_com(Protocol):
+    """Searches and reads GitHub's own documentation (docs.github.com) — find an article by
+    topic, then read it as markdown — from the site's own search and article APIs.
+    """
+
+    async def searchDocs(self, query: str, limit: float | None = None, page: float | None = None, /) -> Prv_docs_github_com_docs_github_comSearchPage_Out:
+        """Searches GitHub Docs (docs.github.com) by topic. Returns a page: up to `limit` matching
+        articles (ten a page) in `results`, the site's own count in `total`, and a warning when
+        the page is partial. Pass a path from a result to getDocPage.
+        """
+
+    async def getDocPage(self, pathOrUrl: str, /) -> Prv_docs_github_com_docs_github_comDoc_Out:
+        """Reads one GitHub Docs article by path (e.g. "/en/actions/concepts/overview") or full
+        docs.github.com URL and returns its title and body as markdown. THROWS if the page does
+        not exist or names another host.
+        """
+
+    async def listDocPages(self, prefix: str | None = None, /) -> list[Prv_docs_github_com_docs_github_comPage_Out]:
+        """Lists English GitHub Docs page paths from the site's own page list, optionally only
+        those under a prefix such as "/en/actions".
+        """
+
 class Prv_dominos(Protocol):
     """Domino's Pizza (dominos.com): find stores near a ZIP, read a store's hours and wait
     times, and browse its live menu with prices. Read-only — never builds a cart or orders.
@@ -124971,6 +125041,21 @@ class Prv_irs(Protocol):
     About page: title, what it is for, the current-revision PDF, instructions and schedules,
     related forms.
     """
+
+    async def listTaxTopics(self, /) -> list[Prv_irs_IrsTaxTopicEntry_Out]:
+        """Lists every IRS Tax Topic on irs.gov/taxtopics: its number, title and url, ready for
+        getTaxTopic.
+        """
+
+    async def listNewsReleases(self, /) -> list[Prv_irs_IrsNewsItem_Out]:
+        """Lists the IRS news releases irs.gov shows for the current month, newest first: title,
+        url, release id (IR-2026-144), date and one-line summary.
+        """
+
+    async def getNewsRelease(self, args: str | Prv_irs_getNewsRelease_args_u1_In, /) -> Prv_irs_IrsNewsRelease_Out:
+        """Reads one IRS news release by /newsroom slug or url: title, release id, date, full body
+        text and the documents it links.
+        """
 
     async def listPriorYearForms(self, args: str | Prv_irs_listPriorYearForms_args_u1_In, /) -> Prv_irs_IrsPriorYearFormPage_Out:
         """Lists the revisions irs.gov's prior-year forms page holds for a form, instruction or
@@ -142406,7 +142491,9 @@ class Prv_target(Protocol):
 class Prv_taskrabbit(Protocol):
     """Taskrabbit (taskrabbit.com), US home services done by local Taskers: the service
     catalogue (furniture assembly, TV mounting, moving help, cleaning, yard work, repairs,
-    painting) and a search over it.
+    painting) and a search over it. Start with searchServices('<what needs doing>') for a
+    named job, or listServices() to see everything; each row carries the booking url.
+    Booking a Tasker itself is not built.
     """
 
     async def listServices(self, /) -> Prv_taskrabbit_taskrabbitServiceList_Out:
@@ -150833,6 +150920,7 @@ class BowmarkProviders(Protocol):
     disney: Prv_disney
     disney_plus: Prv_disney_plus
     dmv_virginia_gov: Prv_dmv_virginia_gov
+    docs_github_com: Prv_docs_github_com
     dominos: Prv_dominos
     donsappliances: Prv_donsappliances
     doordash: Prv_doordash

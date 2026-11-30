@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 00dfcbb4a6e67f61b4342bd685c839be238359f35daaa74d5ca5133b1cdd8f05
-// 6406 checked, 20 unchecked.
+// Manifest version: 8a28bfe91ecd915795a7d54331f73e5e51f377d3ddfdfd5dce9d3cb0867b0948
+// 6412 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "00dfcbb4a6e67f61b4342bd685c839be238359f35daaa74d5ca5133b1cdd8f05",
+  "version": "8a28bfe91ecd915795a7d54331f73e5e51f377d3ddfdfd5dce9d3cb0867b0948",
   "units": {
     "address_validation": {
       "defs": {
@@ -62538,6 +62538,57 @@ export const VALIDATORS: ValidatorTable = {
         "searchLocations": "9541a4b32052aa5b"
       }
     },
+    "providers.docs_github_com": {
+      "defs": {},
+      "functions": {
+        "searchDocs": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          },
+          {
+            "name": "page",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          }
+        ],
+        "getDocPage": [
+          {
+            "name": "pathOrUrl",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listDocPages": [
+          {
+            "name": "prefix",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "searchDocs": "018c76cc8245a1cb",
+        "getDocPage": "0b702fa42e128642",
+        "listDocPages": "2e18dfa3e942647b"
+      }
+    },
     "providers.dominos": {
       "defs": {
         "DominosCategoryArgs": {
@@ -105415,6 +105466,34 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "listTaxTopics": [],
+        "listNewsReleases": [],
+        "getNewsRelease": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "release",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listPriorYearForms": [
           {
             "name": "args",
@@ -105505,12 +105584,15 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listPriorYearForms": "9a17ec1a50369652",
-        "getPublication": "21fe2aeaea8a5f19",
-        "getTaxTopic": "ada7bc60a5975773",
-        "getTaxBrackets": "4a62ba85830a09d7",
-        "getStandardMileageRates": "ac51f9e4d9584a55",
-        "getFormInfo": "57ec6f3478de4320"
+        "listTaxTopics": "4c4846d116dae64d",
+        "listNewsReleases": "be0fa05d0c777145",
+        "getNewsRelease": "4663f76d2d34de8b",
+        "listPriorYearForms": "ef24c5e0637608fa",
+        "getPublication": "db348148eeade35b",
+        "getTaxTopic": "aa218927b8c02197",
+        "getTaxBrackets": "00adfa66e120d687",
+        "getStandardMileageRates": "20b5af51aa9b010d",
+        "getFormInfo": "b57da5ee05fb8348"
       }
     },
     "providers.islllc": {
