@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 88e4cb0b5cc03941d177a70718f58b600e545e6d4c4675d754a7acf734d33992
-# 102 capabilities, 1019 providers, 6393 typed functions, 20 refused.
+# Manifest version: 327b614333883a11c348dbe150dc5a4356430dffb58d9572438316f22386329a
+# 102 capabilities, 1021 providers, 6401 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -7340,6 +7340,7 @@ class Prv_amazon_AmazonSellerOffer_Out(TypedDict):
 
 class Prv_amazon_getCart_opts_In(TypedDict):
     connection: NotRequired[str]
+    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"]]
 
 class Prv_amazon_AmazonCart_Out(TypedDict):
     itemCount: float
@@ -7386,6 +7387,7 @@ class Prv_amazon_addToCart_asinOrUrl_u3_In(TypedDict):
 
 class Prv_amazon_addToCart_opts_In(TypedDict):
     connection: NotRequired[str]
+    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"]]
 
 class Prv_amazon_listOrders_args_In(TypedDict):
     limit: NotRequired[float]
@@ -7438,6 +7440,47 @@ class Prv_amazon_br_AmazonBrProductDetail_Out(TypedDict):
     ratingCount: float | None
     availability: str | None
     inStock: bool
+
+class Prv_amctheatres_amctheatresMarket_Out(TypedDict):
+    market: str
+    marketSlug: str
+    theatres: list[Prv_amctheatres_amctheatresTheatre_Out]
+
+class Prv_amctheatres_amctheatresTheatre_Out(TypedDict):
+    ref: str
+    theatreId: float
+    name: str
+    slug: str
+    marketSlug: str
+    address: str
+    city: str
+    state: str
+    postalCode: str
+    latitude: float | None
+    longitude: float | None
+    features: list[str]
+    url: str
+    showtimesUrl: str
+
+class Prv_amctheatres_amctheatresShowtimesArgs_In(TypedDict):
+    theatre: str
+    date: NotRequired[str]
+
+class Prv_amctheatres_amctheatresShowtimes_Out(TypedDict):
+    theatre: str
+    date: str
+    url: str
+    showtimes: list[Prv_amctheatres_amctheatresShowtime_Out]
+
+class Prv_amctheatres_amctheatresShowtime_Out(TypedDict):
+    showtimeId: float
+    movie: str
+    format: str
+    features: list[str]
+    time: str
+    startsAtUtc: str | None
+    status: str | None
+    url: str
 
 class Prv_americandreamvacations_AdvLocation_Out(TypedDict):
     storeId: str
@@ -64114,6 +64157,46 @@ class Prv_paramountplus_suggestedTitle_Out(TypedDict):
     movieId: NotRequired[float]
     contentId: NotRequired[str]
 
+class Prv_paramountplus_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_paramountplus_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_paramountplus_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_paramountplus_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_paramountplus_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_paramountplus_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_paramountplus_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_paramountplus_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_partiful_GetEventArgs_In(TypedDict):
     url: str
 
@@ -84143,6 +84226,26 @@ class Prv_target_TargetWriteReviewResult_Out(TypedDict):
     submitted: bool
     warnings: list[str]
 
+class Prv_taskrabbit_taskrabbitServiceList_Out(TypedDict):
+    families: list[Prv_taskrabbit_taskrabbitFamily_Out]
+    total: float
+
+class Prv_taskrabbit_taskrabbitFamily_Out(TypedDict):
+    name: str
+    description: str | None
+    services: list[Prv_taskrabbit_taskrabbitService_Out]
+
+class Prv_taskrabbit_taskrabbitService_Out(TypedDict):
+    service: str
+    family: str
+    categoryId: float | None
+    taskTemplateId: float | None
+    url: str
+
+class Prv_taskrabbit_taskrabbitSearchResult_Out(TypedDict):
+    query: str
+    services: list[Prv_taskrabbit_taskrabbitService_Out]
+
 class Prv_tatcha_TatchaRitualQuizOptions_Out(TypedDict):
     skinTypes: list[Prv_tatcha_TatchaQuizOption_Out]
     benefits: list[Prv_tatcha_TatchaQuizOption_Out]
@@ -87713,6 +87816,82 @@ class Prv_tradingview_TradingviewListRelatedBondsResult_Out_data_item_Out(TypedD
 class Prv_tradingview_TradingviewListRelatedBondsResult_Out_data_item_Out_d_Out(TypedDict):
     yield_to_maturity: float
     maturity_date: float
+
+class Prv_tradingview_TradingviewListUserFollowersArgs_In(TypedDict):
+    username: str
+
+class Prv_tradingview_TradingviewListUserFollowersResult_Out(TypedDict):
+    results: list[Prv_tradingview_TradingviewListUserFollowersResult_Out_results_item_Out]
+    meta: Prv_tradingview_TradingviewListUserFollowersResult_Out_meta_Out
+
+class Prv_tradingview_TradingviewListUserFollowersResult_Out_results_item_Out(TypedDict):
+    username: str
+    uri: str
+    is_broker: bool
+    avatars: Prv_tradingview_TradingviewListUserFollowersResult_Out_results_item_Out_avatars_Out
+    badges: list[Prv_tradingview_TradingviewListUserFollowersResult_Out_results_item_Out_badges_item_Out]
+    follow_status: bool
+    followers: float
+    posts: float
+    last_login: NotRequired[str]
+    signature: str
+    bio: str
+    is_online: NotRequired[bool]
+
+class Prv_tradingview_TradingviewListUserFollowersResult_Out_results_item_Out_avatars_Out(TypedDict):
+    small: str
+    mid: str
+    big: str
+    orig: NotRequired[str]
+
+class Prv_tradingview_TradingviewListUserFollowersResult_Out_results_item_Out_badges_item_Out(TypedDict):
+    name: str
+    verbose_name: str
+
+class Prv_tradingview_TradingviewListUserFollowersResult_Out_meta_Out(TypedDict):
+    total: float
+
+class Prv_tradingview_TradingviewListUserFollowingArgs_In(TypedDict):
+    username: str
+
+class Prv_tradingview_TradingviewListUserFollowingResult_Out(TypedDict):
+    results: list[Prv_tradingview_TradingviewListUserFollowingResult_Out_results_item_Out]
+    meta: Prv_tradingview_TradingviewListUserFollowingResult_Out_meta_Out
+
+class Prv_tradingview_TradingviewListUserFollowingResult_Out_results_item_Out(TypedDict):
+    username: str
+    uri: str
+    is_broker: bool
+    avatars: Prv_tradingview_TradingviewListUserFollowingResult_Out_results_item_Out_avatars_Out
+    broker_name: NotRequired[str]
+    rating_details: NotRequired[Prv_tradingview_TradingviewListUserFollowingResult_Out_results_item_Out_rating_details_Out]
+    badges: list[Prv_tradingview_TradingviewListUserFollowingResult_Out_results_item_Out_badges_item_Out]
+    follow_status: bool
+    followers: float
+    posts: float
+    last_login: NotRequired[str]
+    signature: str
+    bio: str
+    is_online: NotRequired[bool]
+
+class Prv_tradingview_TradingviewListUserFollowingResult_Out_results_item_Out_avatars_Out(TypedDict):
+    small: str
+    mid: str
+    big: str
+    orig: NotRequired[str]
+
+class Prv_tradingview_TradingviewListUserFollowingResult_Out_results_item_Out_rating_details_Out(TypedDict):
+    value: float
+    formatted: str
+    stars: float
+    title: str
+
+class Prv_tradingview_TradingviewListUserFollowingResult_Out_results_item_Out_badges_item_Out(TypedDict):
+    name: str
+    verbose_name: str
+
+class Prv_tradingview_TradingviewListUserFollowingResult_Out_meta_Out(TypedDict):
+    total: float
 
 class Prv_tradingview_TradingviewSearchHelpArticlesArgs_In(TypedDict):
     searchTerm: str
@@ -103449,8 +103628,8 @@ class Prv_amazon(Protocol):
     listBestSellers, listNewReleases, listMostWishedFor, listDeals, getSeller,
     getDeliveryEstimate, listSellerOffers, getCart and addToCart are built; everything else
     is still a declared stub. Also answers for Amazon's country stores: pass `market` ('in',
-    'com.br', 'ca', 'co.uk', 'de', 'com.mx') or a URL on that store, and prices come back in
-    its own currency.
+    'com.br', 'ca', 'co.uk', 'de', 'com.mx', 'co.za') or a URL on that store, and prices
+    come back in its own currency.
     """
 
     async def searchProducts(self, args: Prv_amazon_SearchProductsArgs_u0_In | Prv_amazon_SearchProductsArgs_u1_In, /) -> Prv_amazon_AmazonSearchResult_Out:
@@ -103626,26 +103805,28 @@ class Prv_amazon(Protocol):
         """Read what is in the cart — the same cart `addToCart` writes. With the caller's connected
         Amazon login (the default one, or `{ connection }` naming it) that is the signed-in
         account's own cart; with none it is this run's anonymous guest cart, which needs no
-        account. `readAs` says which. Reads the site's own per-row markup (`data-asin`,
-        `data-producttitle`, `data-quantity`, `data-price`) for a populated cart, and the site's
-        own `#sc-empty-cart` block for an empty one. A cart with items also returns a checkout
-        handoff URL (`checkout`): Amazon's add-to-cart link carrying every row, plus which
-        account to sign in as. Bowmark never places the order.
+        account. `{ market: "co.za" }` (or any other store) reads that store's guest cart; the
+        signed-in cart is amazon.com only. `readAs` says which. Reads the site's own per-row
+        markup (`data-asin`, `data-producttitle`, `data-quantity`, `data-price`) for a populated
+        cart, and the site's own `#sc-empty-cart` block for an empty one. A cart with items also
+        returns a checkout handoff URL (`checkout`): Amazon's add-to-cart link carrying every
+        row, plus which account to sign in as. Bowmark never places the order.
         """
 
     async def addToCart(self, asinOrUrl: str | Prv_amazon_addToCart_asinOrUrl_u1_In | Prv_amazon_addToCart_asinOrUrl_u2_In | Prv_amazon_addToCart_asinOrUrl_u3_In, opts: Prv_amazon_addToCart_opts_In | None = None, /) -> Prv_amazon_AmazonCart_Out:
         """Add a product to the cart and hand back a checkout link for everything the cart now
-        holds; Bowmark never places the order and never reaches checkout or payment. No account
-        needed: anonymously it writes a guest cart and `checkout.url` is Amazon's own
-        add-to-cart link carrying every cart row and the quantity asked for, to open in the
-        person's own signed-in browser. With the caller's connected Amazon login (the default
-        one, or addToCart(asin, { connection })) it writes that account's own cart and
-        `checkout.url` is the cart page (`signed_in_cart` when the account name is known,
-        `needs_login` when it is not), never a link that would add the items a second time;
-        `readAs` says which cart answered. Amazon's cart takes one unit per add, so a signed-in
-        quantity above 1 comes with a warning to set it in the cart. `checkout.status` is
-        "unavailable" with a reason (out_of_stock, region_not_served, not_sold_online) when it
-        cannot be bought as asked.
+        holds; Bowmark never places the order and never reaches checkout or payment. `{ market:
+        "co.za" }` (or any other store) writes that store's guest cart and its checkout link
+        points at that store. No account needed: anonymously it writes a guest cart and
+        `checkout.url` is Amazon's own add-to-cart link carrying every cart row and the quantity
+        asked for, to open in the person's own signed-in browser. With the caller's connected
+        Amazon login (the default one, or addToCart(asin, { connection })) it writes that
+        account's own cart and `checkout.url` is the cart page (`signed_in_cart` when the
+        account name is known, `needs_login` when it is not), never a link that would add the
+        items a second time; `readAs` says which cart answered. Amazon's cart takes one unit per
+        add, so a signed-in quantity above 1 comes with a warning to set it in the cart.
+        `checkout.status` is "unavailable" with a reason (out_of_stock, region_not_served,
+        not_sold_online) when it cannot be bought as asked.
         """
 
     async def listOrders(self, args: Prv_amazon_listOrders_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_amazon_SignedInOrderPage_Out:
@@ -103669,6 +103850,23 @@ class Prv_amazon_br(Protocol):
     async def getProduct(self, args: Prv_amazon_br_getProduct_args_In, /) -> Prv_amazon_br_AmazonBrProductDetail_Out:
         """Get an amazon.com.br product's title, BRL price, rating and stock by ASIN or product
         URL.
+        """
+
+class Prv_amctheatres(Protocol):
+    """Find AMC Theatres cinemas in a US city or metro area, and list one theatre's movie
+    showtimes for a day, with format (IMAX, Dolby Cinema, RealD 3D…) and seating features.
+    """
+
+    async def findTheatres(self, location: str, /) -> Prv_amctheatres_amctheatresMarket_Out:
+        """Finds the AMC theatres in a US city or metro market (e.g. "Chicago", "Dallas / Ft.
+        Worth"), as AMC's own market page lists them, with address, ZIP, coordinates and
+        features such as IMAX, Dolby Cinema or recliners.
+        """
+
+    async def listShowtimes(self, args: Prv_amctheatres_amctheatresShowtimesArgs_In, /) -> Prv_amctheatres_amctheatresShowtimes_Out:
+        """Lists one AMC theatre's movie showtimes for one day (today by default), as its showtimes
+        page shows them: movie, format, features, local time, UTC start, sale status and the
+        showtime id.
         """
 
 class Prv_americandreamvacations(Protocol):
@@ -113476,10 +113674,10 @@ class Prv_dansons(Protocol):
     async def identifyProduct(self, query: str, /) -> list[Prv_dansons_dansonsRegisterableProduct_Out]:
         """Identifies which Pit Boss product(s) a free-text description matches — the same
         normalized substring match the registration page's own typeahead performs when a shopper
-        types e.g. 'PB1230' or 'Lockhart Platinum'. Returns every registerable product whose
-        title, SKU or product id contains the (normalized) query; empty when nothing matches.
-        Use this before registering a product to confirm the exact model, without needing the
-        shopper's serial number or purchase info.
+        types e.g. 'PB1230' or 'PB600HY'. Returns every registerable product whose title, SKU or
+        product id contains the (normalized) query; empty when nothing matches. Use this before
+        registering a product to confirm the exact model, without needing the shopper's serial
+        number or purchase info.
         """
 
 class Prv_dat(Protocol):
@@ -132676,6 +132874,18 @@ class Prv_paramountplus(Protocol):
         ranked suggestions, a short list, not a full results page.
         """
 
+    async def signup(self, args: Any, /) -> Prv_paramountplus_signup_return_u0_Out | Prv_paramountplus_signup_return_u1_Out | Prv_paramountplus_signup_return_u2_Out | Prv_paramountplus_signup_return_u3_Out:
+        """Makes a NEW Paramount+ account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_paramountplus_confirmSignup_return_u0_Out | Prv_paramountplus_confirmSignup_return_u1_Out | Prv_paramountplus_confirmSignup_return_u2_Out | Prv_paramountplus_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_partiful(Protocol):
     """Partiful events — read one public event's date, time and timezone, venue name and full
     street address (which the page shows only inside its map), hosts, guest counts, whether
@@ -142096,6 +142306,22 @@ class Prv_target(Protocol):
         account. Needs the caller signed in.
         """
 
+class Prv_taskrabbit(Protocol):
+    """Taskrabbit (taskrabbit.com), US home services done by local Taskers: the service
+    catalogue (furniture assembly, TV mounting, moving help, cleaning, yard work, repairs,
+    painting) and a search over it.
+    """
+
+    async def listServices(self, /) -> Prv_taskrabbit_taskrabbitServiceList_Out:
+        """Lists the services Taskrabbit's own home page offers, grouped by category family, each
+        with its category_id and task_template_id.
+        """
+
+    async def searchServices(self, query: str, /) -> Prv_taskrabbit_taskrabbitSearchResult_Out:
+        """Finds Taskrabbit services by what needs doing ("furniture assembly", "mount a TV"),
+        matched against service names and category descriptions.
+        """
+
 class Prv_tatcha(Protocol):
     """Runs Tatcha's real "Ritual Finder" skincare quiz — the site's own product-matching
     backend, not a generic routine.
@@ -143989,6 +144215,16 @@ class Prv_tradingview(Protocol):
     async def listRelatedBonds(self, args: Prv_tradingview_TradingviewListRelatedBondsArgs_In, /) -> Prv_tradingview_TradingviewListRelatedBondsResult_Out:
         """Returns bonds related to the specified stock, including the total match count, each
         bond’s symbol, yield to maturity, and maturity date.
+        """
+
+    async def listUserFollowers(self, args: Prv_tradingview_TradingviewListUserFollowersArgs_In, /) -> Prv_tradingview_TradingviewListUserFollowersResult_Out:
+        """List up to 50 of the TradingView users who follow a given user, with the total follower
+        count.
+        """
+
+    async def listUserFollowing(self, args: Prv_tradingview_TradingviewListUserFollowingArgs_In, /) -> Prv_tradingview_TradingviewListUserFollowingResult_Out:
+        """List up to 50 of the TradingView users a given user follows, with each one's follower
+        count, bio and badges.
         """
 
     async def searchHelpArticles(self, args: Prv_tradingview_TradingviewSearchHelpArticlesArgs_In, /) -> Prv_tradingview_TradingviewSearchHelpArticlesResult_Out:
@@ -150224,6 +150460,7 @@ class BowmarkProviders(Protocol):
     alphavantage: Prv_alphavantage
     amazon: Prv_amazon
     amazon_br: Prv_amazon_br
+    amctheatres: Prv_amctheatres
     americandreamvacations: Prv_americandreamvacations
     americanstandard: Prv_americanstandard
     americanvisionwindows: Prv_americanvisionwindows
@@ -151046,6 +151283,7 @@ class BowmarkProviders(Protocol):
     tamarackidaho: Prv_tamarackidaho
     tapfiliate: Prv_tapfiliate
     target: Prv_target
+    taskrabbit: Prv_taskrabbit
     tatcha: Prv_tatcha
     tdlr: Prv_tdlr
     teamtailor: Prv_teamtailor

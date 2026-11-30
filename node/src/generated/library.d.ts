@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 88e4cb0b5cc03941d177a70718f58b600e545e6d4c4675d754a7acf734d33992
-// 102 capabilities, 1019 providers, 6421 typed functions, 20 refused.
+// Manifest version: 327b614333883a11c348dbe150dc5a4356430dffb58d9572438316f22386329a
+// 102 capabilities, 1021 providers, 6429 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -11707,7 +11707,7 @@ interface SearchWholeFoodsArgs {
 }
 
 interface ListCategoryProductsArgs {
-  market?: AmazonMarket; // which Amazon store: "com" (default), "in", "com.br", "ca", "co.uk", "de", "fr", "com.mx"
+  market?: AmazonMarket; // which Amazon store: "com" (default), "in", "com.br", "ca", "co.uk", "de", "fr", "com.mx", "co.za"
   department: string;
   sort?: string;
   page?: number;
@@ -11729,7 +11729,7 @@ interface AmazonBestSellerCategory {
 }
 
 interface ListBestSellersArgs {
-  market?: AmazonMarket; // which Amazon store: "com" (default), "in", "com.br", "ca", "co.uk", "de", "fr", "com.mx"
+  market?: AmazonMarket; // which Amazon store: "com" (default), "in", "com.br", "ca", "co.uk", "de", "fr", "com.mx", "co.za"
   department: string;
   page?: number;
 }
@@ -11931,8 +11931,8 @@ interface SignedInOrderPage {
    * getReviewSummary, listRelatedProducts, listBestSellers, listNewReleases, listMostWishedFor,
    * listDeals, getSeller, getDeliveryEstimate, listSellerOffers, getCart and addToCart are
    * built; everything else is still a declared stub. Also answers for Amazon's country stores:
-   * pass `market` ('in', 'com.br', 'ca', 'co.uk', 'de', 'com.mx') or a URL on that store, and
-   * prices come back in its own currency.
+   * pass `market` ('in', 'com.br', 'ca', 'co.uk', 'de', 'com.mx', 'co.za') or a URL on that
+   * store, and prices come back in its own currency.
    */
   interface Unit {
     /**
@@ -12121,28 +12121,30 @@ interface SignedInOrderPage {
      * Read what is in the cart — the same cart `addToCart` writes. With the caller's connected
      * Amazon login (the default one, or `{ connection }` naming it) that is the signed-in
      * account's own cart; with none it is this run's anonymous guest cart, which needs no account.
-     * `readAs` says which. Reads the site's own per-row markup (`data-asin`, `data-producttitle`,
-     * `data-quantity`, `data-price`) for a populated cart, and the site's own `#sc-empty-cart`
-     * block for an empty one. A cart with items also returns a checkout handoff URL (`checkout`):
-     * Amazon's add-to-cart link carrying every row, plus which account to sign in as. Bowmark
-     * never places the order.
+     * `{ market: "co.za" }` (or any other store) reads that store's guest cart; the signed-in cart
+     * is amazon.com only. `readAs` says which. Reads the site's own per-row markup (`data-asin`,
+     * `data-producttitle`, `data-quantity`, `data-price`) for a populated cart, and the site's own
+     * `#sc-empty-cart` block for an empty one. A cart with items also returns a checkout handoff
+     * URL (`checkout`): Amazon's add-to-cart link carrying every row, plus which account to sign
+     * in as. Bowmark never places the order.
      */
-    getCart(opts?: {connection?: string}): Promise<AmazonCart>;
+    getCart(opts?: {connection?: string, market?: AmazonMarket /* which Amazon store the guest cart is on; amazon.com when omitted. The signed-in cart is amazon.com only */}): Promise<AmazonCart>;
 
     /**
      * Add a product to the cart and hand back a checkout link for everything the cart now holds;
-     * Bowmark never places the order and never reaches checkout or payment. No account needed:
-     * anonymously it writes a guest cart and `checkout.url` is Amazon's own add-to-cart link
-     * carrying every cart row and the quantity asked for, to open in the person's own signed-in
-     * browser. With the caller's connected Amazon login (the default one, or addToCart(asin, {
-     * connection })) it writes that account's own cart and `checkout.url` is the cart page
-     * (`signed_in_cart` when the account name is known, `needs_login` when it is not), never a
-     * link that would add the items a second time; `readAs` says which cart answered. Amazon's
-     * cart takes one unit per add, so a signed-in quantity above 1 comes with a warning to set it
-     * in the cart. `checkout.status` is "unavailable" with a reason (out_of_stock,
-     * region_not_served, not_sold_online) when it cannot be bought as asked.
+     * Bowmark never places the order and never reaches checkout or payment. `{ market: "co.za" }`
+     * (or any other store) writes that store's guest cart and its checkout link points at that
+     * store. No account needed: anonymously it writes a guest cart and `checkout.url` is Amazon's
+     * own add-to-cart link carrying every cart row and the quantity asked for, to open in the
+     * person's own signed-in browser. With the caller's connected Amazon login (the default one,
+     * or addToCart(asin, { connection })) it writes that account's own cart and `checkout.url` is
+     * the cart page (`signed_in_cart` when the account name is known, `needs_login` when it is
+     * not), never a link that would add the items a second time; `readAs` says which cart
+     * answered. Amazon's cart takes one unit per add, so a signed-in quantity above 1 comes with a
+     * warning to set it in the cart. `checkout.status` is "unavailable" with a reason
+     * (out_of_stock, region_not_served, not_sold_online) when it cannot be bought as asked.
      */
-    addToCart(asinOrUrl: string | {asin: string, quantity?: number} | {product: string | {asin: string}, quantity?: number} | {url: string, quantity?: number}, opts?: {connection?: string}): Promise<AmazonCart>;
+    addToCart(asinOrUrl: string | {asin: string, quantity?: number} | {product: string | {asin: string}, quantity?: number} | {url: string, quantity?: number}, opts?: {connection?: string, market?: AmazonMarket /* which Amazon store the guest cart is on; amazon.com when omitted. The signed-in cart is amazon.com only */}): Promise<AmazonCart>;
 
     /**
      * Amazon.com only — the signed-in customer's own Amazon.com orders, newest first — order id,
@@ -12196,6 +12198,75 @@ interface AmazonBrProductDetail {
 
     /** Get an amazon.com.br product's title, BRL price, rating and stock by ASIN or product URL. */
     getProduct(args: {asin?: string, url?: string}): Promise<AmazonBrProductDetail>;
+  }
+}
+
+declare namespace BowmarkProvider_amctheatres {
+  // ── AMC Theatres — movie showtimes — the unit's own declarations, verbatim ──
+interface amctheatresTheatre {
+  ref: string; // pass to listShowtimes
+  theatreId: number;
+  name: string;
+  slug: string;
+  marketSlug: string;
+  address: string;
+  city: string;
+  state: string;
+  postalCode: string;
+  latitude: number | null;
+  longitude: number | null;
+  features: string[]; // IMAX, Dolby Cinema, recliners…
+  url: string;
+  showtimesUrl: string;
+}
+
+interface amctheatresMarket {
+  market: string;
+  marketSlug: string;
+  theatres: amctheatresTheatre[];
+}
+
+interface amctheatresShowtime {
+  showtimeId: number;
+  movie: string;
+  format: string; // Laser at AMC, IMAX, Dolby Cinema, RealD 3D…
+  features: string[];
+  time: string; // theatre-local
+  startsAtUtc: string | null;
+  status: string | null; // Sellable, SoldOut…
+  url: string; // AMC's ticket page for the showing
+}
+
+interface amctheatresShowtimesArgs {
+  theatre: string; // ref or url from findTheatres
+  date?: string; // YYYY-MM-DD; default today
+}
+
+interface amctheatresShowtimes {
+  theatre: string;
+  date: string;
+  url: string;
+  showtimes: amctheatresShowtime[];
+}
+
+  /**
+   * Find AMC Theatres cinemas in a US city or metro area, and list one theatre's movie showtimes
+   * for a day, with format (IMAX, Dolby Cinema, RealD 3D…) and seating features.
+   */
+  interface Unit {
+    /**
+     * Finds the AMC theatres in a US city or metro market (e.g. "Chicago", "Dallas / Ft. Worth"),
+     * as AMC's own market page lists them, with address, ZIP, coordinates and features such as
+     * IMAX, Dolby Cinema or recliners.
+     */
+    findTheatres(location: string): Promise<amctheatresMarket>;
+
+    /**
+     * Lists one AMC theatre's movie showtimes for one day (today by default), as its showtimes
+     * page shows them: movie, format, features, local time, UTC start, sale status and the
+     * showtime id.
+     */
+    listShowtimes(args: amctheatresShowtimesArgs): Promise<amctheatresShowtimes>;
   }
 }
 
@@ -41833,10 +41904,10 @@ interface dansonsRegisterableProduct {
     /**
      * Identifies which Pit Boss product(s) a free-text description matches — the same normalized
      * substring match the registration page's own typeahead performs when a shopper types e.g.
-     * 'PB1230' or 'Lockhart Platinum'. Returns every registerable product whose title, SKU or
-     * product id contains the (normalized) query; empty when nothing matches. Use this before
-     * registering a product to confirm the exact model, without needing the shopper's serial
-     * number or purchase info.
+     * 'PB1230' or 'PB600HY'. Returns every registerable product whose title, SKU or product id
+     * contains the (normalized) query; empty when nothing matches. Use this before registering a
+     * product to confirm the exact model, without needing the shopper's serial number or purchase
+     * info.
      */
     identifyProduct(query: string): Promise<dansonsRegisterableProduct[]>;
   }
@@ -99716,6 +99787,20 @@ interface getMovieResult {
      * ranked suggestions, a short list, not a full results page.
      */
     searchTitles(args: searchTitlesArgs): Promise<searchTitlesResult>;
+
+    /**
+     * Makes a NEW Paramount+ account with the person's own email and password, in a session.
+     * Pauses with `needs_code` / `needs_phone` whenever the site wants something only the person
+     * has; continue with `confirmSignup` in the same session. Ends `signed_up` with the login
+     * saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -128813,6 +128898,52 @@ interface TargetAddToListResult {
   }
 }
 
+declare namespace BowmarkProvider_taskrabbit {
+  // ── Taskrabbit — the unit's own declarations, verbatim ──
+interface taskrabbitService {
+  service: string;
+  family: string;
+  categoryId: number | null;
+  taskTemplateId: number | null;
+  url: string; // Taskrabbit's own booking link for this service
+}
+
+interface taskrabbitFamily {
+  name: string;
+  description: string | null;
+  services: taskrabbitService[];
+}
+
+interface taskrabbitServiceList {
+  families: taskrabbitFamily[];
+  total: number;
+}
+
+interface taskrabbitSearchResult {
+  query: string;
+  services: taskrabbitService[];
+}
+
+  /**
+   * Taskrabbit (taskrabbit.com), US home services done by local Taskers: the service catalogue
+   * (furniture assembly, TV mounting, moving help, cleaning, yard work, repairs, painting) and a
+   * search over it.
+   */
+  interface Unit {
+    /**
+     * Lists the services Taskrabbit's own home page offers, grouped by category family, each with
+     * its category_id and task_template_id.
+     */
+    listServices(): Promise<taskrabbitServiceList>;
+
+    /**
+     * Finds Taskrabbit services by what needs doing ("furniture assembly", "mount a TV"), matched
+     * against service names and category descriptions.
+     */
+    searchServices(query: string): Promise<taskrabbitSearchResult>;
+  }
+}
+
 declare namespace BowmarkProvider_tatcha {
   // ── Tatcha — the unit's own declarations, verbatim ──
 interface TatchaQuizOption {
@@ -134060,6 +134191,24 @@ interface TradingviewListRelatedBondsResult {
   data: { s: string /* The bond’s trading symbol. */; d: { yield_to_maturity: number /* The bond’s yield to maturity. */; maturity_date: number /* The bond’s maturity date, formatted as YYYYMMDD. */ } }[];
 }
 
+interface TradingviewListUserFollowersArgs {
+  username: string; // TradingView username, as in the profile URL /u/<username>/ E.g. "Lingrid".
+}
+
+interface TradingviewListUserFollowersResult {
+  results: { username: string /* The user's TradingView username. */; uri: string /* Path of the account's page on tradingview.com: /u/<username>/ for a user, /broker/<name>/ for a broker. */; is_broker: boolean /* Whether the account belongs to a broker. */; avatars: { small: string; mid: string /* The medium-size avatar: an image URL, or a data: URI for the default avatar. */; big: string; orig?: string }; badges: { name: string; verbose_name: string /* Display name of a badge on the user's profile. */ }[]; follow_status: boolean /* Whether the caller follows this user; false when signed out. */; followers: number /* How many followers this user has. */; posts: number /* How many posts this user has published. */; last_login?: string /* When the user last signed in, as an ISO 8601 timestamp. */; signature: string /* The signature line from the user's profile. */; bio: string /* The user's profile bio. */; is_online?: boolean /* Present and true while the user is online. */ }[];
+  meta: { total: number /* Total number of followers the given user has; results holds at most 50 of them. */ };
+}
+
+interface TradingviewListUserFollowingArgs {
+  username: string; // TradingView username, as in the profile URL /u/<username>/ E.g. "LegionQ8".
+}
+
+interface TradingviewListUserFollowingResult {
+  results: { username: string /* The user's TradingView username. */; uri: string /* Path of the account's page on tradingview.com: /u/<username>/ for a user, /broker/<name>/ for a broker. */; is_broker: boolean /* Whether the account belongs to a broker. */; avatars: { small: string; mid: string /* The medium-size avatar: an image URL, or a data: URI for the default avatar. */; big: string; orig?: string }; broker_name?: string /* The broker's name, when the account is a broker. */; rating_details?: { value: number; formatted: string /* The broker's rating as displayed. */; stars: number; title: string }; badges: { name: string; verbose_name: string /* Display name of a badge on the user's profile. */ }[]; follow_status: boolean /* Whether the caller follows this user; false when signed out. */; followers: number /* How many followers this user has. */; posts: number /* How many posts this user has published. */; last_login?: string /* When the user last signed in, as an ISO 8601 timestamp. */; signature: string /* The signature line from the user's profile. */; bio: string /* The user's profile bio. */; is_online?: boolean }[];
+  meta: { total: number /* Total number of users the given user follows; results holds at most 50 of them. */ };
+}
+
 interface TradingviewSearchHelpArticlesArgs {
   searchTerm: string; // Words or a phrase describing the help topic to find. E.g. "alert".
 }
@@ -134271,6 +134420,18 @@ interface TradingviewSearchScriptsResult {
      * symbol, yield to maturity, and maturity date.
      */
     listRelatedBonds(args: TradingviewListRelatedBondsArgs): Promise<TradingviewListRelatedBondsResult>;
+
+    /**
+     * List up to 50 of the TradingView users who follow a given user, with the total follower
+     * count.
+     */
+    listUserFollowers(args: TradingviewListUserFollowersArgs): Promise<TradingviewListUserFollowersResult>;
+
+    /**
+     * List up to 50 of the TradingView users a given user follows, with each one's follower count,
+     * bio and badges.
+     */
+    listUserFollowing(args: TradingviewListUserFollowingArgs): Promise<TradingviewListUserFollowingResult>;
 
     /**
      * Returns matching help articles with their titles, language, highlighted text, identifiers,
@@ -626360,6 +626521,7 @@ interface BowmarkProviders {
   alphavantage: BowmarkProvider_alphavantage.Unit;
   amazon: BowmarkProvider_amazon.Unit;
   amazon_br: BowmarkProvider_amazon_br.Unit;
+  amctheatres: BowmarkProvider_amctheatres.Unit;
   americandreamvacations: BowmarkProvider_americandreamvacations.Unit;
   americanstandard: BowmarkProvider_americanstandard.Unit;
   americanvisionwindows: BowmarkProvider_americanvisionwindows.Unit;
@@ -627182,6 +627344,7 @@ interface BowmarkProviders {
   tamarackidaho: BowmarkProvider_tamarackidaho.Unit;
   tapfiliate: BowmarkProvider_tapfiliate.Unit;
   target: BowmarkProvider_target.Unit;
+  taskrabbit: BowmarkProvider_taskrabbit.Unit;
   tatcha: BowmarkProvider_tatcha.Unit;
   tdlr: BowmarkProvider_tdlr.Unit;
   teamtailor: BowmarkProvider_teamtailor.Unit;

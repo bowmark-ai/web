@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 88e4cb0b5cc03941d177a70718f58b600e545e6d4c4675d754a7acf734d33992
-// 6393 checked, 20 unchecked.
+// Manifest version: 327b614333883a11c348dbe150dc5a4356430dffb58d9572438316f22386329a
+// 6401 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "88e4cb0b5cc03941d177a70718f58b600e545e6d4c4675d754a7acf734d33992",
+  "version": "327b614333883a11c348dbe150dc5a4356430dffb58d9572438316f22386329a",
   "units": {
     "address_validation": {
       "defs": {
@@ -15430,6 +15430,14 @@ export const VALIDATORS: ValidatorTable = {
                     "k": "string"
                   },
                   "optional": true
+                },
+                {
+                  "name": "market",
+                  "schema": {
+                    "k": "ref",
+                    "name": "AmazonMarket"
+                  },
+                  "optional": true
                 }
               ]
             },
@@ -15534,6 +15542,14 @@ export const VALIDATORS: ValidatorTable = {
                     "k": "string"
                   },
                   "optional": true
+                },
+                {
+                  "name": "market",
+                  "schema": {
+                    "k": "ref",
+                    "name": "AmazonMarket"
+                  },
+                  "optional": true
                 }
               ]
             },
@@ -15583,26 +15599,26 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "786aff63ce07fbcb",
-        "searchWholeFoods": "3159cbd23b603c50",
-        "listCategoryProducts": "e91a48533d8ce329",
-        "suggestKeywords": "16b24b95b8c78b20",
-        "listBestSellerCategories": "8815c1a417339627",
-        "getProduct": "54e3e6437c40be62",
-        "listVariations": "14f84dfb6f23746b",
-        "listReviews": "0420b04da74786a9",
-        "getReviewSummary": "4c392f2e19c711dc",
-        "listRelatedProducts": "2e1fd568189a039f",
-        "listBestSellers": "30f71ba8a802f4b7",
-        "listNewReleases": "30f71ba8a802f4b7",
-        "listMostWishedFor": "5311904c9dd94663",
-        "listDeals": "7f5aeacf747fc16b",
-        "getSeller": "7b8b59979efcf074",
-        "getDeliveryEstimate": "4e73c0dbe6eb9986",
-        "listSellerOffers": "78f340bad6805221",
-        "getCart": "b32fb2fd174d3ee9",
-        "addToCart": "c4d44c23267b1078",
-        "listOrders": "d6ae6e9dd07aa722"
+        "searchProducts": "6e62a5a28e6f6fc2",
+        "searchWholeFoods": "5a127df8bfb1f4eb",
+        "listCategoryProducts": "990542ec33c02067",
+        "suggestKeywords": "2522530ba0cca256",
+        "listBestSellerCategories": "5126271707bd1234",
+        "getProduct": "13705fdee89aa1e2",
+        "listVariations": "6ccfc6ebc0fb0ea2",
+        "listReviews": "902599cdd739debd",
+        "getReviewSummary": "744d8fc8d6c8139e",
+        "listRelatedProducts": "c42f081fd0ad254d",
+        "listBestSellers": "8ba6b61431450324",
+        "listNewReleases": "8ba6b61431450324",
+        "listMostWishedFor": "53de423900e13508",
+        "listDeals": "91e76998313c65e3",
+        "getSeller": "dc29a05c3949a655",
+        "getDeliveryEstimate": "56aab43c9daf5c16",
+        "listSellerOffers": "9d846461bb2ab56d",
+        "getCart": "c372abd979ba4b8a",
+        "addToCart": "68f9a7297f1bacf8",
+        "listOrders": "3ef466dd2a4f2640"
       }
     },
     "providers.amazon_br": {
@@ -15676,6 +15692,54 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "searchProducts": "0e3b2ed2050d7aaf",
         "getProduct": "0363c18419e245fd"
+      }
+    },
+    "providers.amctheatres": {
+      "defs": {
+        "amctheatresShowtimesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "theatre",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "findTheatres": [
+          {
+            "name": "location",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listShowtimes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "amctheatresShowtimesArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "findTheatres": "163b163c9b4b5768",
+        "listShowtimes": "21f7a3249e74bd6b"
       }
     },
     "providers.americandreamvacations": {
@@ -142467,13 +142531,33 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
         "getShow": "040fab97f058ca40",
         "getMovie": "6f3d13c32dbd6370",
         "getEpisodes": "b788d2ef0cfbc6c5",
-        "searchTitles": "c2f75ec4d1c8f87e"
+        "searchTitles": "c2f75ec4d1c8f87e",
+        "signup": "bc714d74d9d49586",
+        "confirmSignup": "be9ff8d6ed2bb4fe"
       }
     },
     "providers.partiful": {
@@ -185869,6 +185953,25 @@ export const VALIDATORS: ValidatorTable = {
         "writeReview": "aaf7fb61d6c7084a"
       }
     },
+    "providers.taskrabbit": {
+      "defs": {},
+      "functions": {
+        "listServices": [],
+        "searchServices": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listServices": "4ee3ad704428ca60",
+        "searchServices": "e9118d33dfa6db09"
+      }
+    },
     "providers.tatcha": {
       "defs": {},
       "functions": {
@@ -193358,6 +193461,30 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "TradingviewListUserFollowersArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "username",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "TradingviewListUserFollowingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "username",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "TradingviewSearchHelpArticlesArgs": {
           "k": "object",
           "props": [
@@ -193764,6 +193891,26 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listUserFollowers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TradingviewListUserFollowersArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listUserFollowing": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TradingviewListUserFollowingArgs"
+            },
+            "optional": false
+          }
+        ],
         "searchHelpArticles": [
           {
             "name": "args",
@@ -193786,25 +193933,27 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchSymbols": "8e208fc4fb7a733e",
-        "getQuote": "e1f7ceac6bd7e0e8",
-        "getCompanyInfo": "286d3fb708f79f0d",
-        "getNews": "79a85bccb49e1fac",
-        "getTechnicalAnalysis": "ffbe83cc6e286a8b",
-        "getFinancials": "d1735d65dd3d09e1",
-        "getChartData": "68b3e9f9d995cdbf",
-        "getEarnings": "3cfefe421615886d",
-        "getDividends": "90202d5c53fc4798",
-        "getMarketOverview": "897d759a43c7b250",
-        "getScreenerResults": "82b2132623964130",
-        "getOptionChain": "1c443b6331739503",
-        "getEconomicCalendar": "32e7b8209471da50",
-        "listIdeas": "bf3eec594e97062c",
-        "getOptionsVolumeAndOpenInterest": "7ac8dd2de5c0ab35",
-        "getScreenerColumnParameters": "27ff9995a47c75e3",
-        "listRelatedBonds": "96840d9010fdc5d8",
-        "searchHelpArticles": "9303390d83a54637",
-        "searchScripts": "dc90ad641e5a860d"
+        "searchSymbols": "4cfc150cab9b6c96",
+        "getQuote": "2e8bf29afa5df0d6",
+        "getCompanyInfo": "6f75b14307f67084",
+        "getNews": "35a0a00d5fbb8407",
+        "getTechnicalAnalysis": "328cd1b47f7781f8",
+        "getFinancials": "72fa7729321b1c9e",
+        "getChartData": "c7360ec6d988acf0",
+        "getEarnings": "44202142527a799f",
+        "getDividends": "7a270a72b19a633b",
+        "getMarketOverview": "61db822cb797d35b",
+        "getScreenerResults": "febeded48363c3a8",
+        "getOptionChain": "8727ec111ff35cb7",
+        "getEconomicCalendar": "b92bd52725f7ca35",
+        "listIdeas": "6613c204363dfd82",
+        "getOptionsVolumeAndOpenInterest": "452dc4939401e310",
+        "getScreenerColumnParameters": "7b45b7873691d962",
+        "listRelatedBonds": "fc31db60d7f5beea",
+        "listUserFollowers": "710d509c4af5c4e1",
+        "listUserFollowing": "4163bb52233ddd41",
+        "searchHelpArticles": "c9acab5bc730334d",
+        "searchScripts": "a76ee9324403d2ec"
       }
     },
     "providers.travelers": {
