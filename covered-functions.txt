@@ -51538,6 +51538,7 @@ apikospharma.com	bb34c1bd
 apiland.ro	4479a458
 apis.io	892ab0cf
 apitzcomics.myshopify.com	a9af6443
+apjjket.com	da39a3ee
 apjtrading-2.myshopify.com	a9af6443
 apkafe.com	bb34c1bd
 apkastore.in	bb34c1bd
@@ -83235,7 +83236,6 @@ gearaid.com	4479a458
 gearcustoms.com	bb34c1bd
 gearelevation.com	4479a458
 gearfrost.com	4479a458
-geargamingstore.com	da39a3ee
 geargrabber.myshopify.com	a9af6443
 gearhalo.myshopify.com	a9af6443
 gearhartgolflinks.myshopify.com	a9af6443
@@ -88501,7 +88501,6 @@ henschelhausbooks.com	bb34c1bd
 hensel-store.com	bb34c1bd
 hensonshaving.com	b1550f0a
 henssler.shop	4479a458
-hentaihaven.xxx	da39a3ee
 hentaihome.net	f4540444
 heo-ceramics.myshopify.com	a9af6443
 heolyge.com	da39a3ee
@@ -145402,6 +145401,7 @@ trasnowandsun.com	bb34c1bd
 tratfab-merch.myshopify.com	a9af6443
 tratterclearance.myshopify.com	a9af6443
 traukochile.cl	da39a3ee
+traumagroup.org	da39a3ee
 travel-blue.com	bb34c1bd
 travelamigo.co.in	bb34c1bd
 travelandbaby.com	bb34c1bd

@@ -48472,6 +48472,7 @@ apikospharma.com	Apikos Pharma	6
 apiland.ro	apiland.ro	14
 apis.io	apis.io	153
 apitzcomics.myshopify.com	GerhardtGG	10
+apjjket.com	apjjket.com	1
 apjtrading-2.myshopify.com	APJ Trading Co., Inc.	10
 apkafe.com	The best free online game and application store today	6
 apkastore.in	Apkastore Wholesaler	6
@@ -51315,7 +51316,7 @@ b0edia-3z.myshopify.com	Renew Delta Aesthetics & Wellness	10
 b0juhn-mf.myshopify.com	FF Woodworks	10
 b0tster.myshopify.com	b0tster	10
 b1-ranch-store.myshopify.com	B1 Ranch Store	10
-b12.io	b12.io	2
+b12.io	b12.io	7
 b17775.myshopify.com	COMS オンラインショップ	10
 b18bd1-64.myshopify.com	The Coffee Cvlt	10
 b1c407-ac.myshopify.com	H9 Digital	10
@@ -59074,7 +59075,7 @@ calys-closet-3.myshopify.com	Caly's Closet	10
 calyxquinn.myshopify.com	Calyxquinn	10
 calza.com.pk	calza.com.pk	14
 calzado-ela.myshopify.com	Ela de Pies a Cabeza	10
-calzadoandymexmayoreo.com	calzadoandymexmayoreo.com	1
+calzadoandymexmayoreo.com	calzadoandymexmayoreo.com	14
 calzadokondor.com.co	calzadokondor.com.co	14
 calzadospitillos.com	calzadospitillos.com	14
 calzadozully.com	calzadozully.com	14
@@ -74160,7 +74161,7 @@ etalon-vert.com	etalon-vert.com	14
 etapol.com	ETAPOL	6
 etat-libre-dorange.myshopify.com	Etat Libre d'Orange	10
 etb-deals.myshopify.com	ETB Deals	10
-etcconsignmentshoppe.com	etcconsignmentshoppe.com	1
+etcconsignmentshoppe.com	etcconsignmentshoppe.com	14
 etcetera4you.myshopify.com	Etcetera 4 You	10
 etchcraftemporium.in	etchcraftemporium.in	14
 etched-and-sleeved.com.au	Etched and Sleeved	6
@@ -80169,7 +80170,6 @@ gearaid.com	gearaid.com	14
 gearcustoms.com	Gearcustoms.com	6
 gearelevation.com	gearelevation.com	14
 gearfrost.com	gearfrost.com	1
-geargamingstore.com	geargamingstore.com	16
 geargrabber.myshopify.com	geargrabber	10
 gearhalo.myshopify.com	GearHalo	10
 gearhartgolflinks.myshopify.com	Gearhart Golf Links	10
@@ -85435,7 +85435,6 @@ henschelhausbooks.com	HenschelHAUS Publishing, Inc	6
 hensel-store.com	Hensel-store.com	6
 hensonshaving.com	Henson Shaving	24
 henssler.shop	henssler.shop	14
-hentaihaven.xxx	hentaihaven.xxx	1
 hentaihome.net	hentaihome.net	1
 heo-ceramics.myshopify.com	Heo Ceramics	10
 heolyge.com	heolyge.com	14
@@ -120451,7 +120450,7 @@ railsidefurnishings.com	Railside Furnishings	6
 railsofsheffield.com	railsofsheffield.com	16
 railway-children.myshopify.com	Railway Children	10
 railway-city-brewing-company.myshopify.com	Railway City Brewing Company	10
-railway.app	railway.app	90
+railway.app	railway.app	91
 railway.com	railway.com	91
 railwayfreight.com	railwayfreight.com	14
 railwayhomefurnishings.com	railwayhomefurnishings.com	14
@@ -132004,7 +132003,7 @@ spicesupermarket.co.uk	Spice Supermarket Ltd	6
 spicetime.myshopify.com	Spice Time	10
 spiceupsoul.com	SpiceUp Soul	6
 spicinfoods.myshopify.com	Spicin Foods	10
-spickme.ch	spickme.ch	12
+spickme.ch	spickme.ch	15
 spicy-bride.myshopify.com	The Spicy Bride Project	10
 spicy-jems.myshopify.com	Spicy Jems	10
 spicychoosy.myshopify.com	SpicyChoosy	10
@@ -142090,7 +142089,7 @@ toytooth.com	toytooth.com	1
 toytowncadillac.com	Toy Town	6
 toytoyoy.myshopify.com	ToyToy-Heittis Heittorengaspelit	10
 toyvilleshop.co.uk	Toyville	6
-toyworld.co.nz	toyworld.co.nz	14
+toyworld.co.nz	toyworld.co.nz	1
 toyworld.com.au	toyworld.com.au	14
 toyzone.pk	toyzone.pk	14
 tozandoshop.com	tozandoshop.com	14
@@ -142336,6 +142335,7 @@ trasnowandsun.com	TRA Snow & Sun	6
 tratfab-merch.myshopify.com	Trat Fab Merch	10
 tratterclearance.myshopify.com	Tyce Delk	10
 traukochile.cl	traukochile.cl	16
+traumagroup.org	traumagroup.org	10
 travel-blue.com	Travel Blue Travel Accessories	6
 travelamigo.co.in	Travel Amigo	6
 travelandbaby.com	Travel and Baby	6
