@@ -1,5 +1,5 @@
 {
-  "version": "1423c13678356f2a55a759f45c4754750747c545e1462495f2aaba7c6322a1bf",
+  "version": "b50dd60eb04d0042c18f96936ff0743a8d6c01733db77171ec93d8c3edaf08c8",
   "units": {
     "address_validation": {
       "defs": {
@@ -107105,6 +107105,62 @@
         "listClubTiers": "30d328eafcf71732"
       }
     },
+    "providers.jw_org": {
+      "defs": {
+        "BibleVerseArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "book",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "chapter",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "firstVerse",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "lastVerse",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getBibleVerses": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BibleVerseArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listBibleBooks": [],
+        "listLanguages": []
+      },
+      "digests": {
+        "getBibleVerses": "f8537d2e30d52682",
+        "listBibleBooks": "c4c0380bade80315",
+        "listLanguages": "2775259104deb1b5"
+      }
+    },
     "providers.kaggle_com": {
       "defs": {
         "KaggleRequest": {
@@ -112865,6 +112921,51 @@
       "digests": {
         "getAvailability": "f3ac34c697f56f59",
         "listCommunities": "3b816fc43f200702"
+      }
+    },
+    "providers.leginfo_legislature_ca_gov": {
+      "defs": {
+        "GetBillArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "bill",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "session",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxTextChars",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getBill": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetBillArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getBill": "8bd86c34b95b7d5b"
       }
     },
     "providers.letterboxd": {
@@ -167921,6 +168022,18 @@
             }
           ]
         },
+        "CancelRequestArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "CancelReservationArgs": {
           "k": "object",
           "props": [
@@ -168075,6 +168188,109 @@
           "props": [
             {
               "name": "venue",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "ModifyReservationArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "venue",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "time",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "accessPersistentId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "shiftPersistentId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "partySize",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "firstName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "lastName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "email",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "phone",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "phoneDialCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "phoneCountryCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "notes",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "actualId",
               "schema": {
                 "k": "string"
               },
@@ -168301,6 +168517,26 @@
             "optional": false
           }
         ],
+        "modifyReservation": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ModifyReservationArgs"
+            },
+            "optional": false
+          }
+        ],
+        "cancelRequest": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CancelRequestArgs"
+            },
+            "optional": false
+          }
+        ],
         "updateReservationPreferences": [
           {
             "name": "args",
@@ -168323,18 +168559,20 @@
         ]
       },
       "digests": {
-        "getVenue": "e6c60ac218b568ff",
-        "getAvailableDates": "834e31c4c328fd2d",
-        "getAvailability": "7e9e46f6c80f6602",
-        "getBookingTerms": "b1c5822972d4972d",
-        "listUpgrades": "f41f605446638e01",
-        "listMyReservations": "37f4e41aae609c95",
-        "validatePromoCode": "2c37e16aa55ab607",
-        "bookReservation": "d05327a22345de10",
-        "getReservation": "aa03ee35b4dae908",
-        "getRequest": "143fdca83dc47df4",
-        "updateReservationPreferences": "1951387c4ceae516",
-        "cancelReservation": "6405e44859e5c758"
+        "getVenue": "c706d56e66655dac",
+        "getAvailableDates": "2958c96864328267",
+        "getAvailability": "4c73b2df3962602c",
+        "getBookingTerms": "401fe0999acebf0d",
+        "listUpgrades": "593dea4c825e3f12",
+        "listMyReservations": "33e4c3935efa3be5",
+        "validatePromoCode": "48ac4712460595e4",
+        "bookReservation": "1b5b6a05905a4396",
+        "getReservation": "ffe6a4c3999fcaab",
+        "getRequest": "821cbc36633500c0",
+        "modifyReservation": "9eaaaf4932973b0b",
+        "cancelRequest": "e51fa0bd8252d5e0",
+        "updateReservationPreferences": "ced9f3f18552c219",
+        "cancelReservation": "c306179355fb4e6c"
       }
     },
     "providers.shein": {

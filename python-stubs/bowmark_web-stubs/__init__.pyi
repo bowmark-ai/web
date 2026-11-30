@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 1423c13678356f2a55a759f45c4754750747c545e1462495f2aaba7c6322a1bf
-# 102 capabilities, 1015 providers, 6376 typed functions, 20 refused.
+# Manifest version: b50dd60eb04d0042c18f96936ff0743a8d6c01733db77171ec93d8c3edaf08c8
+# 102 capabilities, 1017 providers, 6382 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -49638,6 +49638,42 @@ class Prv_justinwine_JustinwineClubPriceRange_Out(TypedDict):
     max: float
     checkoutUrl: str
 
+class Prv_jw_org_BibleVerseArgs_In(TypedDict):
+    book: float
+    chapter: float
+    firstVerse: float
+    lastVerse: NotRequired[float]
+
+class Prv_jw_org_JwBibleVerses_Out(TypedDict):
+    citation: str
+    link: str
+    verses: list[Prv_jw_org_JwBibleVerse_Out]
+
+class Prv_jw_org_JwBibleVerse_Out(TypedDict):
+    verseId: str
+    book: float
+    chapter: float
+    verse: float
+    citation: str
+    text: str
+
+class Prv_jw_org_JwBibleBook_Out(TypedDict):
+    number: float
+    name: str
+    abbreviation: str
+    officialAbbreviation: str
+    chapterCount: float
+    url: str
+
+class Prv_jw_org_JwLanguage_Out(TypedDict):
+    code: str
+    locale: str
+    name: str
+    vernacular: str
+    script: str
+    isRTL: bool
+    isSignLanguage: bool
+
 class Prv_kaggle_com_KaggleRequest_In(TypedDict):
     pass
 
@@ -51684,6 +51720,41 @@ class Prv_legacyhomesal_LegacyHomesalCommunity_Out(TypedDict):
     status: str | None
     repSlug: str
     bookingUrl: str
+
+class Prv_leginfo_legislature_ca_gov_GetBillArgs_In(TypedDict):
+    bill: str
+    session: NotRequired[float]
+    maxTextChars: NotRequired[float]
+
+class Prv_leginfo_legislature_ca_gov_CaBill_Out(TypedDict):
+    billId: str
+    measure: str
+    session: str
+    url: str
+    topic: str | None
+    title: str | None
+    leadAuthors: str | None
+    coauthors: str | None
+    houseLocation: str | None
+    measureType: list[str]
+    versions: list[str]
+    history: list[Prv_leginfo_legislature_ca_gov_CaBillAction_Out]
+    votes: list[Prv_leginfo_legislature_ca_gov_CaBillVote_Out]
+    text: str | None
+    textTruncated: bool
+
+class Prv_leginfo_legislature_ca_gov_CaBillAction_Out(TypedDict):
+    date: str
+    action: str
+
+class Prv_leginfo_legislature_ca_gov_CaBillVote_Out(TypedDict):
+    date: str
+    result: str
+    location: str
+    motion: str
+    ayes: float
+    noes: float
+    nvr: float
 
 class Prv_letterboxd_film_args_In(TypedDict):
     slug: str
@@ -75460,6 +75531,30 @@ class Prv_sevenrooms_SevenroomsRequest_Out(TypedDict):
     time: str | None
     partySize: float | None
     status: str | None
+    raw: Any
+
+class Prv_sevenrooms_ModifyReservationArgs_In(TypedDict):
+    venue: str
+    date: str
+    time: str
+    accessPersistentId: str
+    shiftPersistentId: str
+    partySize: NotRequired[float]
+    firstName: str
+    lastName: str
+    email: str
+    phone: str
+    phoneDialCode: NotRequired[str]
+    phoneCountryCode: NotRequired[str]
+    notes: NotRequired[str]
+    actualId: str
+
+class Prv_sevenrooms_CancelRequestArgs_In(TypedDict):
+    id: str
+
+class Prv_sevenrooms_SevenroomsRequestCancellation_Out(TypedDict):
+    cancelled: Literal[True]
+    id: str
     raw: Any
 
 class Prv_sevenrooms_UpdateReservationPreferencesArgs_In(TypedDict):
@@ -104893,9 +104988,9 @@ class Prv_athenahealth(Protocol):
 
     async def getPage(self, url: str, /) -> Prv_athenahealth_athenahealthPage_Out:
         """Reads one www.athenahealth.com page by url or path (a blog post, case study, press
-        release, product page; the bare host reads the homepage) and returns its title,
-        description, author, dates, read time, topics and body text. THROWS on a path the site
-        does not publish (404) or another host.
+        release, product page; the bare host `athenahealth.com` reads the homepage, no listing
+        needed) and returns its title, description, author, dates, read time, topics and body
+        text. THROWS on a path the site does not publish (404) or another host.
         """
 
     async def listPages(self, args: Prv_athenahealth_athenahealthListArgs_In, /) -> Prv_athenahealth_athenahealthListPage_Out:
@@ -124721,6 +124816,27 @@ class Prv_justinwine(Protocol):
         (e.g. "Isosceles Only") to filter to one tier.
         """
 
+class Prv_jw_org(Protocol):
+    """JW.ORG, the Jehovah's Witnesses site, read logged out: search, Bible verses and study
+    notes, articles, publication downloads, the daily text, meeting workbooks, videos and
+    audio, news, and finding a congregation or meeting place.
+    """
+
+    async def getBibleVerses(self, args: Prv_jw_org_BibleVerseArgs_In, /) -> Prv_jw_org_JwBibleVerses_Out:
+        """Read Bible verses (New World Translation, Study Edition) for a book, chapter and verse
+        range, e.g. John 3:16-17, as plain text with each verse's citation and a link.
+        """
+
+    async def listBibleBooks(self, /) -> list[Prv_jw_org_JwBibleBook_Out]:
+        """The 66 books of the Bible with their numbers and chapter counts, the finder for
+        getBibleVerses.
+        """
+
+    async def listLanguages(self, /) -> list[Prv_jw_org_JwLanguage_Out]:
+        """The languages jw.org publishes in (about 310 for media): code, name in English and in
+        the language, script, and whether it is a sign language.
+        """
+
 class Prv_kaggle_com(Protocol):
     """Searches and reads Kaggle's public datasets, competitions, notebooks, models,
     benchmarks, tags and discussions — no login.
@@ -125677,6 +125793,17 @@ class Prv_legacyhomesal(Protocol):
         """Lists every Legacy Homes AL community (name, area, sales status) paired with the rep
         slug getAvailability needs — the entry door for a caller who only knows a community's
         name, not a HubSpot booking link.
+        """
+
+class Prv_leginfo_legislature_ca_gov(Protocol):
+    """California bills from leginfo.legislature.ca.gov: look up a bill by number (AB 1, SB 79)
+    for its authors, status, action history, votes and text.
+    """
+
+    async def getBill(self, args: Prv_leginfo_legislature_ca_gov_GetBillArgs_In, /) -> Prv_leginfo_legislature_ca_gov_CaBill_Out:
+        """Reads one California bill from leginfo.legislature.ca.gov by its number (AB 1, SB 79):
+        authors, topic, status, version list, full action history, recorded votes and the latest
+        text.
         """
 
 class Prv_letterboxd(Protocol):
@@ -138061,6 +138188,18 @@ class Prv_sevenrooms(Protocol):
         No sign-in.
         """
 
+    async def modifyReservation(self, args: Prv_sevenrooms_ModifyReservationArgs_In, /) -> Prv_sevenrooms_SevenroomsBooking_Out:
+        """Moves an existing reservation to another open slot (new date, time or party size) from
+        its reservationId, with the same guest details bookReservation takes. A slot that holds
+        or charges a card stops before payment and returns booked: false. Keeps the same
+        reservation.
+        """
+
+    async def cancelRequest(self, args: Prv_sevenrooms_CancelRequestArgs_In, /) -> Prv_sevenrooms_SevenroomsRequestCancellation_Out:
+        """Withdraws a booking request or turns off a priority alert from its id (the one
+        submitRequest returns).
+        """
+
     async def updateReservationPreferences(self, args: Prv_sevenrooms_UpdateReservationPreferencesArgs_In, /) -> Prv_sevenrooms_SevenroomsPreferencesUpdate_Out:
         """Sets guest preferences on a reservation from its manage token: dietary tags for the
         guest and party, special-occasion tags, champagne and liquor preferences and the venue's
@@ -150269,6 +150408,7 @@ class BowmarkProviders(Protocol):
     joycefactorydirect: Prv_joycefactorydirect
     junkluggers: Prv_junkluggers
     justinwine: Prv_justinwine
+    jw_org: Prv_jw_org
     kaggle_com: Prv_kaggle_com
     kaiser_directory: Prv_kaiser_directory
     kaiser_permanente: Prv_kaiser_permanente
@@ -150296,6 +150436,7 @@ class BowmarkProviders(Protocol):
     lcsc: Prv_lcsc
     leboncoin: Prv_leboncoin
     legacyhomesal: Prv_legacyhomesal
+    leginfo_legislature_ca_gov: Prv_leginfo_legislature_ca_gov
     letterboxd: Prv_letterboxd
     lever: Prv_lever
     lichess: Prv_lichess

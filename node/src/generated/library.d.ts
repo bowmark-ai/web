@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 1423c13678356f2a55a759f45c4754750747c545e1462495f2aaba7c6322a1bf
-// 102 capabilities, 1015 providers, 6404 typed functions, 20 refused.
+// Manifest version: b50dd60eb04d0042c18f96936ff0743a8d6c01733db77171ec93d8c3edaf08c8
+// 102 capabilities, 1017 providers, 6410 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -17095,9 +17095,9 @@ interface athenahealthListArgs {
   interface Unit {
     /**
      * Reads one www.athenahealth.com page by url or path (a blog post, case study, press release,
-     * product page; the bare host reads the homepage) and returns its title, description, author,
-     * dates, read time, topics and body text. THROWS on a path the site does not publish (404) or
-     * another host.
+     * product page; the bare host `athenahealth.com` reads the homepage, no listing needed) and
+     * returns its title, description, author, dates, read time, topics and body text. THROWS on a
+     * path the site does not publish (404) or another host.
      */
     getPage(url: string): Promise<athenahealthPage>;
 
@@ -76823,6 +76823,75 @@ interface JustinwineClubTier {
   }
 }
 
+declare namespace BowmarkProvider_jw_org {
+  // ── JW.ORG — the unit's own declarations, verbatim ──
+interface JwLanguage {
+  code: string; // the mediator's own code, e.g. E for English
+  locale: string; // e.g. en
+  name: string; // the language's name in English
+  vernacular: string; // the language's name in itself
+  script: string; // e.g. ROMAN, CYRILLIC
+  isRTL: boolean;
+  isSignLanguage: boolean;
+}
+
+interface JwBibleBook {
+  number: number; // 1-66, canonical order; pass as book to getBibleVerses
+  name: string; // e.g. Genesis
+  abbreviation: string; // the standard abbreviation, e.g. Gen.
+  officialAbbreviation: string; // e.g. Ge
+  chapterCount: number;
+  url: string; // the book's page on jw.org
+}
+
+interface BibleVerseArgs {
+  book: number; // 1-66; listBibleBooks gives the numbers
+  chapter: number;
+  firstVerse: number;
+  lastVerse?: number; // defaults to firstVerse; one verse if omitted
+}
+
+interface JwBibleVerse {
+  verseId: string; // BBCCCVVV, e.g. 43003016
+  book: number;
+  chapter: number;
+  verse: number;
+  citation: string; // e.g. John 3:16
+  text: string; // the verse as plain text, study-note markers removed
+}
+
+interface JwBibleVerses {
+  citation: string; // the range as the site writes it, e.g. John 3:16, 17
+  link: string; // the study Bible page for the range
+  verses: JwBibleVerse[];
+}
+
+  /**
+   * JW.ORG, the Jehovah's Witnesses site, read logged out: search, Bible verses and study notes,
+   * articles, publication downloads, the daily text, meeting workbooks, videos and audio, news,
+   * and finding a congregation or meeting place.
+   */
+  interface Unit {
+    /**
+     * Read Bible verses (New World Translation, Study Edition) for a book, chapter and verse
+     * range, e.g. John 3:16-17, as plain text with each verse's citation and a link.
+     */
+    getBibleVerses(args: BibleVerseArgs): Promise<JwBibleVerses>;
+
+    /**
+     * The 66 books of the Bible with their numbers and chapter counts, the finder for
+     * getBibleVerses.
+     */
+    listBibleBooks(): Promise<JwBibleBook[]>;
+
+    /**
+     * The languages jw.org publishes in (about 310 for media): code, name in English and in the
+     * language, script, and whether it is a sign language.
+     */
+    listLanguages(): Promise<JwLanguage[]>;
+  }
+}
+
 declare namespace BowmarkProvider_kaggle_com {
   // ── Kaggle — the unit's own declarations, verbatim ──
 interface KaggleRequest {
@@ -79999,6 +80068,61 @@ interface LegacyHomesalCommunity {
      * HubSpot booking link.
      */
     listCommunities(): Promise<LegacyHomesalCommunity[]>;
+  }
+}
+
+declare namespace BowmarkProvider_leginfo_legislature_ca_gov {
+  // ── California Legislative Information (leginfo) — the unit's own declarations, verbatim ──
+interface GetBillArgs {
+  bill: string; // The bill number as people write it: "AB 1", "SB-79", "ACR 12", "AB1".
+  session?: number; // Either year of the two-year session (2025 and 2026 both mean the 2025-2026 session). Default: the current session.
+  maxTextChars?: number; // Cap on the returned bill text (default 20000, max 200000). 0 leaves the text out.
+}
+
+interface CaBillVote {
+  date: string; // MM/DD/YY.
+  result: string; // e.g. "PASS", "FAIL".
+  location: string; // e.g. "Assembly Floor", "Asm Appropriations".
+  motion: string;
+  ayes: number;
+  noes: number;
+  nvr: number; // No votes recorded.
+}
+
+interface CaBillAction {
+  date: string; // MM/DD/YY.
+  action: string;
+}
+
+interface CaBill {
+  billId: string; // The site's id, e.g. "202520260AB1".
+  measure: string; // e.g. "AB-1".
+  session: string; // e.g. "2025-2026".
+  url: string;
+  topic: string | null;
+  title: string | null; // The long title: "An act to add …".
+  leadAuthors: string | null;
+  coauthors: string | null;
+  houseLocation: string | null; // e.g. "Secretary of State", "Senate".
+  measureType: string[]; // e.g. "Inactive Bill - Chaptered", "Majority Vote Required".
+  versions: string[]; // e.g. "10/09/25 - Chaptered".
+  history: CaBillAction[]; // Every action, newest first.
+  votes: CaBillVote[];
+  text: string | null; // Latest version's text, cut at maxTextChars.
+  textTruncated: boolean;
+}
+
+  /**
+   * California bills from leginfo.legislature.ca.gov: look up a bill by number (AB 1, SB 79) for
+   * its authors, status, action history, votes and text.
+   */
+  interface Unit {
+    /**
+     * Reads one California bill from leginfo.legislature.ca.gov by its number (AB 1, SB 79):
+     * authors, topic, status, version list, full action history, recorded votes and the latest
+     * text.
+     */
+    getBill(args: GetBillArgs): Promise<CaBill>;
   }
 }
 
@@ -116144,6 +116268,33 @@ interface SevenroomsBooking {
   raw: unknown;
 }
 
+interface ModifyReservationArgs {
+  venue: string;
+  date: string; // "YYYY-MM-DD", the slot's own date.
+  time: string; // "HH:mm" 24h, the slot's own timeIso time portion.
+  accessPersistentId: string; // Round-trip both straight from a getAvailability slot.
+  shiftPersistentId: string;
+  partySize?: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string; // Digits, national format.
+  phoneDialCode?: string; // Default "1".
+  phoneCountryCode?: string; // ISO alpha-2, default "us".
+  notes?: string; // A note to the venue.
+  actualId: string; // The reservation id — reservationId from bookReservation / getReservation.
+}
+
+interface CancelRequestArgs {
+  id: string; // The request id submitRequest answers with.
+}
+
+interface SevenroomsRequestCancellation {
+  cancelled: true;
+  id: string;
+  raw: unknown; // The site's own answer, untouched.
+}
+
 interface SevenroomsMyReservation {
   id: string | null;
   venueId: string | null;
@@ -116381,6 +116532,19 @@ type SevenroomsPromoValidation = { status: "VALID"; promoCode: SevenroomsPromoCo
      * sign-in.
      */
     getRequest(args: GetRequestArgs): Promise<SevenroomsRequest>;
+
+    /**
+     * Moves an existing reservation to another open slot (new date, time or party size) from its
+     * reservationId, with the same guest details bookReservation takes. A slot that holds or
+     * charges a card stops before payment and returns booked: false. Keeps the same reservation.
+     */
+    modifyReservation(args: ModifyReservationArgs): Promise<SevenroomsBooking>;
+
+    /**
+     * Withdraws a booking request or turns off a priority alert from its id (the one submitRequest
+     * returns).
+     */
+    cancelRequest(args: CancelRequestArgs): Promise<SevenroomsRequestCancellation>;
 
     /**
      * Sets guest preferences on a reservation from its manage token: dietary tags for the guest
@@ -626356,6 +626520,7 @@ interface BowmarkProviders {
   joycefactorydirect: BowmarkProvider_joycefactorydirect.Unit;
   junkluggers: BowmarkProvider_junkluggers.Unit;
   justinwine: BowmarkProvider_justinwine.Unit;
+  jw_org: BowmarkProvider_jw_org.Unit;
   kaggle_com: BowmarkProvider_kaggle_com.Unit;
   kaiser_directory: BowmarkProvider_kaiser_directory.Unit;
   kaiser_permanente: BowmarkProvider_kaiser_permanente.Unit;
@@ -626383,6 +626548,7 @@ interface BowmarkProviders {
   lcsc: BowmarkProvider_lcsc.Unit;
   leboncoin: BowmarkProvider_leboncoin.Unit;
   legacyhomesal: BowmarkProvider_legacyhomesal.Unit;
+  leginfo_legislature_ca_gov: BowmarkProvider_leginfo_legislature_ca_gov.Unit;
   letterboxd: BowmarkProvider_letterboxd.Unit;
   lever: BowmarkProvider_lever.Unit;
   lichess: BowmarkProvider_lichess.Unit;
