@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 2d9a616119858aae2a56f40e264293eeeb33c04d01a8c672bed79c7fcbbd4155
-// 102 capabilities, 1021 providers, 6432 typed functions, 20 refused.
+// Manifest version: 00dfcbb4a6e67f61b4342bd685c839be238359f35daaa74d5ca5133b1cdd8f05
+// 102 capabilities, 1021 providers, 6434 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -75773,6 +75773,32 @@ interface IrsTaxTopic {
   lastReviewed: string | null;
 }
 
+interface IrsPriorYearForm {
+  productNumber: string;
+  title: string;
+  revision: string;
+  pdfUrl: string;
+}
+
+interface IrsPriorYearFormPage {
+  results: IrsPriorYearForm[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface IrsPublication {
+  number: string;
+  title: string;
+  url: string;
+  taxYear: number | null;
+  tableOfContents: { title: string; anchor: string }[];
+  sectionText: string | null;
+  lastReviewed: string | null;
+}
+
 /** A tax topic number such as "101" or "Topic 101", or an irs.gov /taxtopics/tc… url. */
 type IrsTopicRef = string;
 
@@ -75782,6 +75808,19 @@ type IrsTopicRef = string;
    * forms.
    */
   interface Unit {
+    /**
+     * Lists the revisions irs.gov's prior-year forms page holds for a form, instruction or
+     * publication search (e.g. W-4), 25 per page, with each revision year and archived PDF link,
+     * the site's total and a page argument.
+     */
+    listPriorYearForms(args: string | {query: string, page?: number}): Promise<IrsPriorYearFormPage>;
+
+    /**
+     * Reads an IRS publication's HTML edition (Pub 17, 501, 463…) by number or url: title, tax
+     * year, the table of contents with section anchors, and optionally the text of one section.
+     */
+    getPublication(args: string | {publication: string, section?: string}): Promise<IrsPublication>;
+
     /**
      * Reads one IRS Tax Topic by number or url: title, body text, linked forms and publications,
      * and the last-reviewed date.

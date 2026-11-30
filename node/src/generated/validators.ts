@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 2d9a616119858aae2a56f40e264293eeeb33c04d01a8c672bed79c7fcbbd4155
-// 6404 checked, 20 unchecked.
+// Manifest version: 00dfcbb4a6e67f61b4342bd685c839be238359f35daaa74d5ca5133b1cdd8f05
+// 6406 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "2d9a616119858aae2a56f40e264293eeeb33c04d01a8c672bed79c7fcbbd4155",
+  "version": "00dfcbb4a6e67f61b4342bd685c839be238359f35daaa74d5ca5133b1cdd8f05",
   "units": {
     "address_validation": {
       "defs": {
@@ -105415,6 +105415,72 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "listPriorYearForms": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "query",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "page",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getPublication": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "publication",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "section",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getTaxTopic": [
           {
             "name": "topic",
@@ -105439,10 +105505,12 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getTaxTopic": "27ae3c314bd1074e",
-        "getTaxBrackets": "dc5dcb4152754b22",
-        "getStandardMileageRates": "52f8eb2a162fde63",
-        "getFormInfo": "181fb9903ebc1b0b"
+        "listPriorYearForms": "9a17ec1a50369652",
+        "getPublication": "21fe2aeaea8a5f19",
+        "getTaxTopic": "ada7bc60a5975773",
+        "getTaxBrackets": "4a62ba85830a09d7",
+        "getStandardMileageRates": "ac51f9e4d9584a55",
+        "getFormInfo": "57ec6f3478de4320"
       }
     },
     "providers.islllc": {

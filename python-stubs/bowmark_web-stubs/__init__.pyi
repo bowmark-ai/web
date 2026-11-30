@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 2d9a616119858aae2a56f40e264293eeeb33c04d01a8c672bed79c7fcbbd4155
-# 102 capabilities, 1021 providers, 6404 typed functions, 20 refused.
+# Manifest version: 00dfcbb4a6e67f61b4342bd685c839be238359f35daaa74d5ca5133b1cdd8f05
+# 102 capabilities, 1021 providers, 6406 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -48993,6 +48993,41 @@ class Prv_iproyal_IproyalPlanTier_Out(TypedDict):
     price: float
     unit: str
     billingMode: Literal["subscription"] | Literal["payAsYouGo"] | None
+
+class Prv_irs_listPriorYearForms_args_u1_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_irs_IrsPriorYearFormPage_Out(TypedDict):
+    results: list[Prv_irs_IrsPriorYearForm_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_irs_IrsPriorYearForm_Out(TypedDict):
+    productNumber: str
+    title: str
+    revision: str
+    pdfUrl: str
+
+class Prv_irs_getPublication_args_u1_In(TypedDict):
+    publication: str
+    section: NotRequired[str]
+
+class Prv_irs_IrsPublication_Out(TypedDict):
+    number: str
+    title: str
+    url: str
+    taxYear: float | None
+    tableOfContents: list[Prv_irs_IrsPublication_Out_tableOfContents_item_Out]
+    sectionText: str | None
+    lastReviewed: str | None
+
+class Prv_irs_IrsPublication_Out_tableOfContents_item_Out(TypedDict):
+    title: str
+    anchor: str
 
 class Prv_irs_IrsTaxTopic_Out(TypedDict):
     number: str
@@ -124936,6 +124971,18 @@ class Prv_irs(Protocol):
     About page: title, what it is for, the current-revision PDF, instructions and schedules,
     related forms.
     """
+
+    async def listPriorYearForms(self, args: str | Prv_irs_listPriorYearForms_args_u1_In, /) -> Prv_irs_IrsPriorYearFormPage_Out:
+        """Lists the revisions irs.gov's prior-year forms page holds for a form, instruction or
+        publication search (e.g. W-4), 25 per page, with each revision year and archived PDF
+        link, the site's total and a page argument.
+        """
+
+    async def getPublication(self, args: str | Prv_irs_getPublication_args_u1_In, /) -> Prv_irs_IrsPublication_Out:
+        """Reads an IRS publication's HTML edition (Pub 17, 501, 463…) by number or url: title, tax
+        year, the table of contents with section anchors, and optionally the text of one
+        section.
+        """
 
     async def getTaxTopic(self, topic: str, /) -> Prv_irs_IrsTaxTopic_Out:
         """Reads one IRS Tax Topic by number or url: title, body text, linked forms and
