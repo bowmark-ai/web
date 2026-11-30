@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: b50dd60eb04d0042c18f96936ff0743a8d6c01733db77171ec93d8c3edaf08c8
-// 102 capabilities, 1017 providers, 6410 typed functions, 20 refused.
+// Manifest version: 7e150b7d6872b713b8f97fb667cf9fb00d84aa18d9f6d96f5378b74cb672b605
+// 102 capabilities, 1018 providers, 6417 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -76866,6 +76866,83 @@ interface JwBibleVerses {
   verses: JwBibleVerse[];
 }
 
+interface JwSearchArgs {
+  query: string; // words or a quoted phrase, passed to jw.org's search intact
+  filter?: "all" | "publications" | "videos" | "audio" | "bible"; // which results to search; default all
+  sort?: "rel" | "newest" | "oldest"; // default rel
+  offset?: number; // default 0; pass nextOffset for the next page
+  limit?: number; // default 12, at most 50
+}
+
+interface JwSearchHit {
+  kind: string; // article, index, video, audio, ...
+  title: string;
+  context: string; // the series or publication, e.g. FAITH IN GOD
+  snippet: string; // matching text, markup removed
+  url: string; // jw.org link; empty for a result only wol.jw.org holds
+  wolUrl: string; // Watchtower Online Library link; empty for most media
+  key: string; // the site's id, e.g. pa-1011582 or pub-osg_110_VIDEO
+}
+
+interface JwSearchPage {
+  items: JwSearchHit[];
+  total: number; // all matches the site counts
+  offset: number;
+  nextOffset: number | null; // null on the last page
+}
+
+interface JwMediaCategory {
+  key: string; // pass as category to listMedia or parent to listMediaCategories
+  name: string;
+  description: string;
+  type: string; // container (has sub-categories) or ondemand (has items)
+  parentKey: string; // empty for a top-level library
+}
+
+interface JwMediaSummary {
+  key: string; // pass as key to getMediaItem, e.g. pub-mwbv_202601_1_VIDEO
+  title: string;
+  type: string; // video or audio
+  firstPublished: string; // ISO timestamp
+  durationSeconds: number;
+  category: string;
+}
+
+interface JwMediaFile {
+  label: string; // quality, e.g. 360p; audio files carry a bitrate label
+  url: string; // direct download
+  mimeType: string;
+  sizeBytes: number;
+  width: number;
+  height: number;
+  subtitlesUrl: string; // WebVTT file; empty when none
+}
+
+interface JwMediaItem {
+  key: string;
+  title: string;
+  type: string;
+  firstPublished: string;
+  durationSeconds: number;
+  category: string;
+  description: string;
+  duration: string; // e.g. 11m 5s
+  thumbnail: string;
+  files: JwMediaFile[];
+}
+
+interface JwMediaKeyArgs {
+  key: string;
+}
+
+interface JwCategoryArgs {
+  category: string;
+}
+
+interface JwParentArgs {
+  parent?: string;
+}
+
   /**
    * JW.ORG, the Jehovah's Witnesses site, read logged out: search, Bible verses and study notes,
    * articles, publication downloads, the daily text, meeting workbooks, videos and audio, news,
@@ -76883,6 +76960,30 @@ interface JwBibleVerses {
      * getBibleVerses.
      */
     listBibleBooks(): Promise<JwBibleBook[]>;
+
+    /**
+     * One video or audio item: title, description, duration, publish date, thumbnail, and its
+     * download files by quality with subtitle links. Takes the key listMedia or search returns.
+     */
+    getMediaItem(args: JwMediaKeyArgs): Promise<JwMediaItem>;
+
+    /**
+     * Videos or audio in a media category (and its sub-categories): key, title, type, publish date
+     * and duration. Takes a key from listMediaCategories.
+     */
+    listMedia(args: JwCategoryArgs): Promise<JwMediaSummary[]>;
+
+    /**
+     * Video and audio categories: the two top-level libraries and their groups, or the
+     * sub-categories of one parent. The finder for listMedia.
+     */
+    listMediaCategories(args: JwParentArgs): Promise<JwMediaCategory[]>;
+
+    /**
+     * Search jw.org: articles, publications, videos, audio and Bible text for a word or quoted
+     * phrase, with the matching snippet and links. Pageable and filterable.
+     */
+    search(args: JwSearchArgs): Promise<JwSearchPage>;
 
     /**
      * The languages jw.org publishes in (about 310 for media): code, name in English and in the
@@ -88342,6 +88443,105 @@ interface microsoft_outlookCreateContactResult {
      * email, phone, job title and company.
      */
     createContact(args: microsoft_outlookCreateContactArgs, opts?: ConnectionOption): Promise<microsoft_outlookCreateContactResult>;
+  }
+}
+
+declare namespace BowmarkProvider_milivault {
+  // ── Milivault — the unit's own declarations, verbatim ──
+interface MilivaultSearchArgs {
+  query?: string;
+  conflict?: string; // a listFilters().conflicts value
+  nation?: string; // a listFilters().nations value
+  itemType?: string; // an item-type code as listings return it
+  dealer?: string; // a listFilters().dealers value
+  availability?: "available" | "sold";
+  sort?: "relevance" | "price_asc" | "price_desc" | "date_newest" | "date_oldest";
+  page?: number; // 1-based; 40 listings a page
+}
+
+interface MilivaultListing {
+  id: string; // pass to getListing
+  title: string;
+  url: string;
+  dealer: string | null; // the dealer's site code, the `dealer` filter value
+  dealerName: string | null;
+  price: number | null; // in `currency`, as the dealer lists it
+  currency: string | null;
+  priceText: string | null;
+  availability: "available" | "sold" | null;
+  conflict: string | null;
+  nation: string | null;
+  itemType: string | null;
+  imageUrl: string | null;
+  added: string | null; // the site's relative age, e.g. "7 months, 2 weeks ago"
+}
+
+interface MilivaultSearchPage {
+  page: number;
+  hasMore: boolean;
+  listings: MilivaultListing[];
+}
+
+interface MilivaultListingDetail {
+  id: string;
+  title: string;
+  url: string;
+  dealerUrl: string | null; // the listing on the dealer's own site, where it is bought
+  dealer: string | null;
+  dealerName: string | null;
+  price: number | null;
+  currency: string | null;
+  priceText: string | null;
+  availability: "available" | "sold" | null;
+  description: string | null;
+  images: string[];
+  conflict: string | null;
+  nation: string | null;
+  itemType: string | null;
+  details: Record<string, string>; // every Product Info row: Sub-Item Type, Military Branch, Listed, Ships From, …
+}
+
+interface MilivaultOption {
+  value: string;
+  label: string;
+}
+
+interface MilivaultFilters {
+  conflicts: MilivaultOption[];
+  nations: MilivaultOption[];
+  itemTypes: MilivaultOption[];
+  dealers: MilivaultOption[];
+  sorts: MilivaultOption[];
+}
+
+  /**
+   * Searches Milivault's militaria catalog — listings aggregated from ~150 dealer sites — by
+   * keyword, conflict, nation, item type, dealer and availability, and reads one listing's
+   * price, description, photos and dealer link.
+   */
+  interface Unit {
+    /**
+     * Searches Milivault's militaria catalog (listings aggregated from ~150 dealer sites) and
+     * returns one page of 40 listings with price, currency, availability, dealer, conflict, nation
+     * and item type. Filter by `query`, `conflict` (e.g. "WW2"), `nation` (e.g. "GERMANY"),
+     * `itemType` (e.g. "HELMETS_ACCESSORIES"), `dealer` (e.g. "MILITARIA_PLAZA"), `availability`
+     * ("available" | "sold") and `sort`; read valid filter values from listFilters. `page` pages
+     * on while `hasMore`.
+     */
+    searchListings(args?: MilivaultSearchArgs): Promise<MilivaultSearchPage>;
+
+    /**
+     * Reads one Milivault listing by id or url: title, price and currency, availability, full
+     * description, every photo, conflict / nation / item type, the dealer, the link to buy it on
+     * the dealer's own site, and every Product Info row.
+     */
+    getListing(listing: {id: string}): Promise<MilivaultListingDetail>;
+
+    /**
+     * Lists the filter values Milivault's search accepts — conflicts, nations, item types, dealer
+     * sites and sort orders — as { value, label } pairs to pass to searchListings.
+     */
+    listFilters(): Promise<MilivaultFilters>;
   }
 }
 
@@ -123596,7 +123796,7 @@ interface StackExchangeQuestion extends StackExchangeQuestionHit {
 
 interface StackExchangeSearchArgs {
   site: string; // slug, domain or url
-  query: string;
+  query?: string; // keyword; optional when tagged is set
   tagged?: string;
   sort?: "relevance" | "votes" | "activity" | "creation";
   limit?: number;
@@ -151375,8 +151575,10 @@ interface ZoomWebinarRegistrationPage {
   when: string | null; // the start as the host's invite text writes it
   timezone: string | null;
   meetingNumber: string | null;
-  requiresSignIn: boolean; // host only lets signed-in Zoom users register
+  requiresSignIn: boolean | null; // host only lets signed-in Zoom users register; null when the page this link answered with does not say
   fee: number | null; // 0 when free
+  registration: "open" | "closed"; // Zoom's own state for this link: closed when the webinar has ended, open when the sign-up form is served
+  typeFlag: string | null; // Zoom's raw status on an answered or ended link (ended, submitted, ...); null on the open form
 }
 
 interface ZoomMeetingList {
@@ -626607,6 +626809,7 @@ interface BowmarkProviders {
   microsoft_365: BowmarkProvider_microsoft_365.Unit;
   microsoft_onedrive: BowmarkProvider_microsoft_onedrive.Unit;
   microsoft_outlook: BowmarkProvider_microsoft_outlook.Unit;
+  milivault: BowmarkProvider_milivault.Unit;
   millisaraylar: BowmarkProvider_millisaraylar.Unit;
   mindbodyonline: BowmarkProvider_mindbodyonline.Unit;
   minimax: BowmarkProvider_minimax.Unit;

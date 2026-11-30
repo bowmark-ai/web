@@ -1,5 +1,5 @@
 {
-  "version": "b50dd60eb04d0042c18f96936ff0743a8d6c01733db77171ec93d8c3edaf08c8",
+  "version": "7e150b7d6872b713b8f97fb667cf9fb00d84aa18d9f6d96f5378b74cb672b605",
   "units": {
     "address_validation": {
       "defs": {
@@ -107139,6 +107139,118 @@
               "optional": true
             }
           ]
+        },
+        "JwCategoryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "JwMediaKeyArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "key",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "JwParentArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "parent",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "JwSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "filter",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "all"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "publications"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "videos"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "audio"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "bible"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "rel"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "oldest"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -107153,12 +107265,56 @@
           }
         ],
         "listBibleBooks": [],
+        "getMediaItem": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "JwMediaKeyArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listMedia": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "JwCategoryArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listMediaCategories": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "JwParentArgs"
+            },
+            "optional": false
+          }
+        ],
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "JwSearchArgs"
+            },
+            "optional": false
+          }
+        ],
         "listLanguages": []
       },
       "digests": {
-        "getBibleVerses": "f8537d2e30d52682",
-        "listBibleBooks": "c4c0380bade80315",
-        "listLanguages": "2775259104deb1b5"
+        "getBibleVerses": "607f86c3bec41a3c",
+        "listBibleBooks": "2552963035141a62",
+        "getMediaItem": "047e8512ef93d4bf",
+        "listMedia": "a1cc8be07d90be30",
+        "listMediaCategories": "6cd8357f350f783b",
+        "search": "31600bc162a0ce4b",
+        "listLanguages": "6af5200c8673ce04"
       }
     },
     "providers.kaggle_com": {
@@ -125681,6 +125837,139 @@
         "listContacts": "e997392a8d572023",
         "getContact": "7a555e6b87c8b91c",
         "createContact": "970685f309be423d"
+      }
+    },
+    "providers.milivault": {
+      "defs": {
+        "MilivaultSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "conflict",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "nation",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "itemType",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "dealer",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "availability",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "available"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "sold"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_asc"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_desc"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "date_newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "date_oldest"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchListings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MilivaultSearchArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getListing": [
+          {
+            "name": "listing",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "id",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listFilters": []
+      },
+      "digests": {
+        "searchListings": "49a7113ee6ef0baa",
+        "getListing": "624a8f7dad163ea4",
+        "listFilters": "87a44ddcb653252e"
       }
     },
     "providers.millisaraylar": {
@@ -178527,7 +178816,7 @@
               "schema": {
                 "k": "string"
               },
-              "optional": false
+              "optional": true
             },
             {
               "name": "tagged",
@@ -178624,9 +178913,9 @@
         ]
       },
       "digests": {
-        "listSites": "dd2f808d81ddd387",
-        "searchQuestions": "292e1f72dfe465fd",
-        "getQuestion": "7754b76d3a6255c2"
+        "listSites": "df3472c4bc0eb515",
+        "searchQuestions": "8d3b4812322c08d8",
+        "getQuestion": "c409f2cac310291e"
       }
     },
     "providers.stackoverflow": {
@@ -221455,37 +221744,37 @@
         ]
       },
       "digests": {
-        "getPricing": "12be6c861a9ddaf4",
-        "getDownloadLinks": "b87046fe83f92819",
-        "getSystemStatus": "b057815db0bd42ed",
-        "joinMeeting": "ba4f1b9e03cc4211",
-        "searchMarketplaceApps": "48e23297ca405664",
-        "getMeetingInfo": "1ec3fc4f07e6e4f6",
-        "getMarketplaceApp": "23da649231db29d8",
-        "searchHelpArticles": "d8a4f7f4905fe350",
-        "getHelpArticle": "c3e57af1d11ced94",
-        "getWebinarRegistration": "28bb761d06d0c611",
-        "listMeetings": "333672cba1f13d17",
-        "scheduleMeeting": "629bb49e682240ef",
-        "getMeeting": "2278cd770de196d6",
-        "updateMeeting": "2992a92336bb8e08",
-        "deleteMeeting": "d0112aa42c165960",
-        "getMeetingParticipants": "7ee49fed32127e94",
-        "listWebinars": "43f396522eb23ad9",
-        "getWebinar": "3f1ca2e440fed58e",
-        "listRecordings": "a2f75650b171132c",
-        "getRecording": "00908b28f0b8a6d5",
-        "downloadRecording": "84c742c97dd8cd73",
-        "listRecordingTranscripts": "ec1149d6349cceaf",
-        "getRecordingTranscript": "ec1149d6349cceaf",
-        "getContacts": "d35480f2ae4130bc",
-        "searchContacts": "9e92bf8616a3a07a",
-        "getContactInfo": "f85012b54cb62267",
-        "getProfile": "3e4c7eda435cf54e",
-        "updateProfile": "7eae7ea7385fd52a",
-        "updateProfilePicture": "dc8dbe718c5bd837",
-        "signup": "8c5bdf7b347e1550",
-        "confirmSignup": "332860b259af67a2"
+        "getPricing": "9b72f7a538f4fddc",
+        "getDownloadLinks": "c3893d953b5b9241",
+        "getSystemStatus": "3ca54f5fcff1c497",
+        "joinMeeting": "ed00d07bd368d9e4",
+        "searchMarketplaceApps": "bbad1fa7addaf1dc",
+        "getMeetingInfo": "c4805f19612f6732",
+        "getMarketplaceApp": "cb0967be98ff4ad0",
+        "searchHelpArticles": "bce37cef7917a5eb",
+        "getHelpArticle": "1acef8b52baac37c",
+        "getWebinarRegistration": "dfcf2d9f86191128",
+        "listMeetings": "fe61e2e0a84753be",
+        "scheduleMeeting": "8bf064e106afbd92",
+        "getMeeting": "00c5f7aca9a06abe",
+        "updateMeeting": "52f2341c0b5728bd",
+        "deleteMeeting": "e8dc7a7ec653ae5c",
+        "getMeetingParticipants": "2c0b67ea790352b1",
+        "listWebinars": "9532000869b83898",
+        "getWebinar": "9f370c4974be53bf",
+        "listRecordings": "7d02abc2b2a40077",
+        "getRecording": "d50eea410a448241",
+        "downloadRecording": "a4c6b7fb2b84b6a5",
+        "listRecordingTranscripts": "4cdeebf12ee60be8",
+        "getRecordingTranscript": "4cdeebf12ee60be8",
+        "getContacts": "778a523ae9e60350",
+        "searchContacts": "d928cc05e15ac544",
+        "getContactInfo": "a237290f8fb775d1",
+        "getProfile": "4c2d8e865cd4bbfe",
+        "updateProfile": "6de67be0789a274e",
+        "updateProfilePicture": "e4f7c04ad8082b2e",
+        "signup": "56f2e7d92a422257",
+        "confirmSignup": "9561e902e1bc33bb"
       }
     },
     "providers.zoopla": {

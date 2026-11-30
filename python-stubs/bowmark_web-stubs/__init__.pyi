@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b50dd60eb04d0042c18f96936ff0743a8d6c01733db77171ec93d8c3edaf08c8
-# 102 capabilities, 1017 providers, 6382 typed functions, 20 refused.
+# Manifest version: 7e150b7d6872b713b8f97fb667cf9fb00d84aa18d9f6d96f5378b74cb672b605
+# 102 capabilities, 1018 providers, 6389 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -49665,6 +49665,73 @@ class Prv_jw_org_JwBibleBook_Out(TypedDict):
     chapterCount: float
     url: str
 
+class Prv_jw_org_JwMediaKeyArgs_In(TypedDict):
+    key: str
+
+class Prv_jw_org_JwMediaItem_Out(TypedDict):
+    key: str
+    title: str
+    type: str
+    firstPublished: str
+    durationSeconds: float
+    category: str
+    description: str
+    duration: str
+    thumbnail: str
+    files: list[Prv_jw_org_JwMediaFile_Out]
+
+class Prv_jw_org_JwMediaFile_Out(TypedDict):
+    label: str
+    url: str
+    mimeType: str
+    sizeBytes: float
+    width: float
+    height: float
+    subtitlesUrl: str
+
+class Prv_jw_org_JwCategoryArgs_In(TypedDict):
+    category: str
+
+class Prv_jw_org_JwMediaSummary_Out(TypedDict):
+    key: str
+    title: str
+    type: str
+    firstPublished: str
+    durationSeconds: float
+    category: str
+
+class Prv_jw_org_JwParentArgs_In(TypedDict):
+    parent: NotRequired[str]
+
+class Prv_jw_org_JwMediaCategory_Out(TypedDict):
+    key: str
+    name: str
+    description: str
+    type: str
+    parentKey: str
+
+class Prv_jw_org_JwSearchArgs_In(TypedDict):
+    query: str
+    filter: NotRequired[Literal["all"] | Literal["publications"] | Literal["videos"] | Literal["audio"] | Literal["bible"]]
+    sort: NotRequired[Literal["rel"] | Literal["newest"] | Literal["oldest"]]
+    offset: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_jw_org_JwSearchPage_Out(TypedDict):
+    items: list[Prv_jw_org_JwSearchHit_Out]
+    total: float
+    offset: float
+    nextOffset: float | None
+
+class Prv_jw_org_JwSearchHit_Out(TypedDict):
+    kind: str
+    title: str
+    context: str
+    snippet: str
+    url: str
+    wolUrl: str
+    key: str
+
 class Prv_jw_org_JwLanguage_Out(TypedDict):
     code: str
     locale: str
@@ -56763,6 +56830,69 @@ class Prv_microsoft_outlook_microsoft_outlookCreateContactArgs_In(TypedDict):
 class Prv_microsoft_outlook_microsoft_outlookCreateContactResult_Out(TypedDict):
     id: str
     status: Literal["created"] | Literal["created_draft"]
+
+class Prv_milivault_MilivaultSearchArgs_In(TypedDict):
+    query: NotRequired[str]
+    conflict: NotRequired[str]
+    nation: NotRequired[str]
+    itemType: NotRequired[str]
+    dealer: NotRequired[str]
+    availability: NotRequired[Literal["available"] | Literal["sold"]]
+    sort: NotRequired[Literal["relevance"] | Literal["price_asc"] | Literal["price_desc"] | Literal["date_newest"] | Literal["date_oldest"]]
+    page: NotRequired[float]
+
+class Prv_milivault_MilivaultSearchPage_Out(TypedDict):
+    page: float
+    hasMore: bool
+    listings: list[Prv_milivault_MilivaultListing_Out]
+
+class Prv_milivault_MilivaultListing_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    dealer: str | None
+    dealerName: str | None
+    price: float | None
+    currency: str | None
+    priceText: str | None
+    availability: Literal["available"] | Literal["sold"] | None
+    conflict: str | None
+    nation: str | None
+    itemType: str | None
+    imageUrl: str | None
+    added: str | None
+
+class Prv_milivault_getListing_listing_In(TypedDict):
+    id: str
+
+class Prv_milivault_MilivaultListingDetail_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    dealerUrl: str | None
+    dealer: str | None
+    dealerName: str | None
+    price: float | None
+    currency: str | None
+    priceText: str | None
+    availability: Literal["available"] | Literal["sold"] | None
+    description: str | None
+    images: list[str]
+    conflict: str | None
+    nation: str | None
+    itemType: str | None
+    details: Mapping[str, str]
+
+class Prv_milivault_MilivaultFilters_Out(TypedDict):
+    conflicts: list[Prv_milivault_MilivaultOption_Out]
+    nations: list[Prv_milivault_MilivaultOption_Out]
+    itemTypes: list[Prv_milivault_MilivaultOption_Out]
+    dealers: list[Prv_milivault_MilivaultOption_Out]
+    sorts: list[Prv_milivault_MilivaultOption_Out]
+
+class Prv_milivault_MilivaultOption_Out(TypedDict):
+    value: str
+    label: str
 
 class Prv_millisaraylar_MillisaraylarPalace_Out(TypedDict):
     id: str
@@ -80629,7 +80759,7 @@ class Prv_stackexchange_StackExchangeSite_Out(TypedDict):
 
 class Prv_stackexchange_StackExchangeSearchArgs_In(TypedDict):
     site: str
-    query: str
+    query: NotRequired[str]
     tagged: NotRequired[str]
     sort: NotRequired[Literal["relevance"] | Literal["votes"] | Literal["activity"] | Literal["creation"]]
     limit: NotRequired[float]
@@ -99157,8 +99287,10 @@ class Prv_zoom_ZoomWebinarRegistrationPage_Out(TypedDict):
     when: str | None
     timezone: str | None
     meetingNumber: str | None
-    requiresSignIn: bool
+    requiresSignIn: bool | None
     fee: float | None
+    registration: Literal["open"] | Literal["closed"]
+    typeFlag: str | None
 
 class Prv_zoom_ZoomMeetingList_Out(TypedDict):
     raw: str
@@ -124832,6 +124964,27 @@ class Prv_jw_org(Protocol):
         getBibleVerses.
         """
 
+    async def getMediaItem(self, args: Prv_jw_org_JwMediaKeyArgs_In, /) -> Prv_jw_org_JwMediaItem_Out:
+        """One video or audio item: title, description, duration, publish date, thumbnail, and its
+        download files by quality with subtitle links. Takes the key listMedia or search
+        returns.
+        """
+
+    async def listMedia(self, args: Prv_jw_org_JwCategoryArgs_In, /) -> list[Prv_jw_org_JwMediaSummary_Out]:
+        """Videos or audio in a media category (and its sub-categories): key, title, type, publish
+        date and duration. Takes a key from listMediaCategories.
+        """
+
+    async def listMediaCategories(self, args: Prv_jw_org_JwParentArgs_In, /) -> list[Prv_jw_org_JwMediaCategory_Out]:
+        """Video and audio categories: the two top-level libraries and their groups, or the
+        sub-categories of one parent. The finder for listMedia.
+        """
+
+    async def search(self, args: Prv_jw_org_JwSearchArgs_In, /) -> Prv_jw_org_JwSearchPage_Out:
+        """Search jw.org: articles, publications, videos, audio and Bible text for a word or quoted
+        phrase, with the matching snippet and links. Pageable and filterable.
+        """
+
     async def listLanguages(self, /) -> list[Prv_jw_org_JwLanguage_Out]:
         """The languages jw.org publishes in (about 310 for media): code, name in English and in
         the language, script, and whether it is a sign language.
@@ -129004,6 +129157,32 @@ class Prv_microsoft_outlook(Protocol):
     async def createContact(self, args: Prv_microsoft_outlook_microsoft_outlookCreateContactArgs_In, opts: ConnectionOption | None = None, /) -> Prv_microsoft_outlook_microsoft_outlookCreateContactResult_Out:
         """Creates a new contact in the signed-in user's address book with the given name and
         optional email, phone, job title and company.
+        """
+
+class Prv_milivault(Protocol):
+    """Searches Milivault's militaria catalog — listings aggregated from ~150 dealer sites — by
+    keyword, conflict, nation, item type, dealer and availability, and reads one listing's
+    price, description, photos and dealer link.
+    """
+
+    async def searchListings(self, args: Prv_milivault_MilivaultSearchArgs_In | None = None, /) -> Prv_milivault_MilivaultSearchPage_Out:
+        """Searches Milivault's militaria catalog (listings aggregated from ~150 dealer sites) and
+        returns one page of 40 listings with price, currency, availability, dealer, conflict,
+        nation and item type. Filter by `query`, `conflict` (e.g. "WW2"), `nation` (e.g.
+        "GERMANY"), `itemType` (e.g. "HELMETS_ACCESSORIES"), `dealer` (e.g. "MILITARIA_PLAZA"),
+        `availability` ("available" | "sold") and `sort`; read valid filter values from
+        listFilters. `page` pages on while `hasMore`.
+        """
+
+    async def getListing(self, listing: Prv_milivault_getListing_listing_In, /) -> Prv_milivault_MilivaultListingDetail_Out:
+        """Reads one Milivault listing by id or url: title, price and currency, availability, full
+        description, every photo, conflict / nation / item type, the dealer, the link to buy it
+        on the dealer's own site, and every Product Info row.
+        """
+
+    async def listFilters(self, /) -> Prv_milivault_MilivaultFilters_Out:
+        """Lists the filter values Milivault's search accepts — conflicts, nations, item types,
+        dealer sites and sort orders — as { value, label } pairs to pass to searchListings.
         """
 
 class Prv_millisaraylar(Protocol):
@@ -150495,6 +150674,7 @@ class BowmarkProviders(Protocol):
     microsoft_365: Prv_microsoft_365
     microsoft_onedrive: Prv_microsoft_onedrive
     microsoft_outlook: Prv_microsoft_outlook
+    milivault: Prv_milivault
     millisaraylar: Prv_millisaraylar
     mindbodyonline: Prv_mindbodyonline
     minimax: Prv_minimax
