@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 152,014 sites, generated 2026-11-30.
+# Every website Bowmark covers and the functions it has: 152,025 sites, generated 2026-11-30.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -48079,6 +48079,7 @@ aerial-global-community.myshopify.com	a9af6443
 aerialrigs.myshopify.com	a9af6443
 aerialtitans.com	4479a458
 aeriform-arts.myshopify.com	a9af6443
+aeris.de	da39a3ee
 aero-form.myshopify.com	61e64875
 aero-product-options.myshopify.com	61e64875
 aero-upsell-bundle.myshopify.com	61e64875
@@ -61127,6 +61128,7 @@ burga.jp	4479a458
 burga.lt	4479a458
 burga.nl	4479a458
 burga.pl	4479a458
+burga.pt	da39a3ee
 burga.se	da39a3ee
 burga.sg	4479a458
 burga.tw	4479a458
@@ -63881,6 +63883,7 @@ centrala-cafe-shop.myshopify.com	a9af6443
 centralbanks.app	9b50e53e
 centralcitychorus.myshopify.com	a9af6443
 centraldistrictscricket.myshopify.com	a9af6443
+centralfurniturechino.com	da39a3ee
 centrallightingservice.com	bb34c1bd
 centralmalta.com	bb34c1bd
 centralriversaea.org	bb34c1bd
@@ -89973,6 +89976,7 @@ hopslaboursolutions.com	da39a3ee
 horamy.sk	a9af6443
 horando.de	37007769
 horati.myshopify.com	a9af6443
+horbaach.com	da39a3ee
 horcery.com	4479a458
 horden.ee	a9af6443
 horeca-hotels-restaurants-caterers.myshopify.com	a9af6443
@@ -117278,6 +117282,7 @@ paperblanks.com.ar	794b8973
 papercuts-studio-art.myshopify.com	a9af6443
 papercutz-vintage.myshopify.com	a9af6443
 paperfields.myshopify.com	a9af6443
+paperflightshop.com	da39a3ee
 paperfly.io	44f67069
 papergangsubscription.myshopify.com	a9af6443
 paperhouseprintshop.com	da39a3ee
@@ -123272,6 +123277,7 @@ raechell.com	bb34c1bd
 raegrand.myshopify.com	a9af6443
 raeillustrates.myshopify.com	a9af6443
 raemoir-garden-centre.myshopify.com	a9af6443
+raen.com	da39a3ee
 raeradick.myshopify.com	a9af6443
 raesl.lk	bb34c1bd
 raetin.com	bb34c1bd
@@ -141990,6 +141996,7 @@ thehousemedium.myshopify.com	a9af6443
 thehouseofattar.com	da39a3ee
 thehouseofauthentic.com	bb34c1bd
 thehouseofcigars.co.uk	bb34c1bd
+thehouseoffoxy.com	da39a3ee
 thehouseoffragrance.com	bb34c1bd
 thehouseofmarley.com	4479a458
 thehouseofnoa.com	4479a458
@@ -148947,6 +148954,7 @@ victorychristiancentre.ca	bb34c1bd
 victorycigars.ca	bb34c1bd
 victorydesigns.com	bb34c1bd
 victoryfamily.myshopify.com	a9af6443
+victoryfurnituremattress.net	da39a3ee
 victorykiss-taiwan.myshopify.com	a9af6443
 victoryspringsbooks.com	bb34c1bd
 victorythruvision.com	da39a3ee
@@ -149836,6 +149844,7 @@ vortexfan.myshopify.com	a9af6443
 vortexpowerfans.myshopify.com	a9af6443
 vortrixe.com	4479a458
 vorwerk-benelux.myshopify.com	a9af6443
+vorwerk.com.tr	da39a3ee
 voscast.com	4a143e1d
 vosgeschocolate.com	4479a458
 vosselections.com	bb34c1bd
@@ -149873,10 +149882,12 @@ voxvoice.com	685e74a3
 voyabarefoot.com	4479a458
 voyage-automation.myshopify.com	a9af6443
 voyage-swimwear.myshopify.com	a9af6443
+voyageeyewear.com	da39a3ee
 voyageluggage.com	da39a3ee
 voyager-les-yeux-fermes.myshopify.com	a9af6443
 voyagerww.com	685e74a3
 voyagerx.com	685e74a3
+voyagetm.com	da39a3ee
 voyageurbrewing.myshopify.com	a9af6443
 voylla.com	4479a458
 voyourself.myshopify.com	a9af6443

@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 152,014 sites, generated 2026-11-30.
+# Every website Bowmark covers: 152,025 sites, generated 2026-11-30.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -45013,6 +45013,7 @@ aerial-global-community.myshopify.com	Aerial Recovery	10
 aerialrigs.myshopify.com	AERIALRIGS ITALIA	10
 aerialtitans.com	aerialtitans.com	14
 aeriform-arts.myshopify.com	Aeriform Arts Gear	10
+aeris.de	aeris.de	14
 aero-form.myshopify.com	Aero Form Builder	8
 aero-product-options.myshopify.com	Aero Product Variant Options	8
 aero-upsell-bundle.myshopify.com	Aero Upsell & Bundle	8
@@ -51157,7 +51158,7 @@ ayeshaerotica-merch.myshopify.com	ayesha erotica	10
 ayeshahomestore.com	Ayesha Home Store	6
 ayguey.com	ayguey.com	8
 ayimach-horizons.myshopify.com	Ayimach_horizons	10
-aykaa.in	aykaa.in	14
+aykaa.in	aykaa.in	1
 aykanumut.myshopify.com	Aykan Umut	10
 aylanetworks.com	aylanetworks.com	10
 aylashes.de	aylashes.de	14
@@ -58061,6 +58062,7 @@ burga.jp	burga.jp	14
 burga.lt	burga.lt	14
 burga.nl	burga.nl	14
 burga.pl	burga.pl	14
+burga.pt	burga.pt	14
 burga.se	burga.se	14
 burga.sg	burga.sg	14
 burga.tw	burga.tw	14
@@ -60815,6 +60817,7 @@ centrala-cafe-shop.myshopify.com	Centrala Cafe & Shop	10
 centralbanks.app	centralbanks.app	36
 centralcitychorus.myshopify.com	Central City Chorus	10
 centraldistrictscricket.myshopify.com	Central Districts Cricket	10
+centralfurniturechino.com	centralfurniturechino.com	14
 centrallightingservice.com	Central Lighting Service, Inc.	6
 centralmalta.com	Central Florist	6
 centralriversaea.org	Central Rivers AEA LMS	6
@@ -86907,6 +86910,7 @@ hopslaboursolutions.com	hopslaboursolutions.com	10
 horamy.sk	horamy.sk	10
 horando.de	horando.de	16
 horati.myshopify.com	HORATI	10
+horbaach.com	horbaach.com	14
 horcery.com	horcery.com	14
 horden.ee	Horden.ee	10
 horeca-hotels-restaurants-caterers.myshopify.com	Growers Pay	10
@@ -114212,6 +114216,7 @@ paperblanks.com.ar	paperblanks.com.ar	8
 papercuts-studio-art.myshopify.com	PaperCuts Studio Art	10
 papercutz-vintage.myshopify.com	Paper Cutz Vintage	10
 paperfields.myshopify.com	Paperfields	10
+paperflightshop.com	paperflightshop.com	14
 paperfly.io	paperfly.io	27
 papergangsubscription.myshopify.com	Papergang	10
 paperhouseprintshop.com	paperhouseprintshop.com	14
@@ -120206,6 +120211,7 @@ raechell.com	Raechell	6
 raegrand.myshopify.com	Rae Grand Art	10
 raeillustrates.myshopify.com	Rae Illustrates	10
 raemoir-garden-centre.myshopify.com	Raemoir Garden Centre	10
+raen.com	raen.com	14
 raeradick.myshopify.com	Rae Radick	10
 raesl.lk	Rae	6
 raetin.com	Cutlasso Pilates Equipment Manufacturers	6
@@ -138924,6 +138930,7 @@ thehousemedium.myshopify.com	The House Medium Shop	10
 thehouseofattar.com	thehouseofattar.com	14
 thehouseofauthentic.com	The House of Authentic	6
 thehouseofcigars.co.uk	The House of Cigars	6
+thehouseoffoxy.com	thehouseoffoxy.com	14
 thehouseoffragrance.com	THE HOUSE OF FRAGRANCE Kazakhstan - Branded Perfumes, Luxury Fragrances, Online 	12
 thehouseofmarley.com	thehouseofmarley.com	14
 thehouseofnoa.com	thehouseofnoa.com	14
@@ -145881,6 +145888,7 @@ victorychristiancentre.ca	Church in London Ontario	6
 victorycigars.ca	Victory Cigars	6
 victorydesigns.com	Victory Designs	6
 victoryfamily.myshopify.com	Victory Family	10
+victoryfurnituremattress.net	victoryfurnituremattress.net	14
 victorykiss-taiwan.myshopify.com	VICTORYKISS TAIWAN	10
 victoryspringsbooks.com	Berean Publications	6
 victorythruvision.com	victorythruvision.com	14
@@ -146770,6 +146778,7 @@ vortexfan.myshopify.com	vortexfan	10
 vortexpowerfans.myshopify.com	VORTEX POWERFANS	10
 vortrixe.com	vortrixe.com	14
 vorwerk-benelux.myshopify.com	Vorwerk Benelux	10
+vorwerk.com.tr	vorwerk.com.tr	14
 voscast.com	voscast.com	11
 vosgeschocolate.com	vosgeschocolate.com	14
 vosselections.com	VOS Selections	6
@@ -146807,10 +146816,12 @@ voxvoice.com	voxvoice.com	10
 voyabarefoot.com	voyabarefoot.com	14
 voyage-automation.myshopify.com	Voyage Automation	10
 voyage-swimwear.myshopify.com	Voyage Swimwear	10
+voyageeyewear.com	voyageeyewear.com	14
 voyageluggage.com	voyageluggage.com	16
 voyager-les-yeux-fermes.myshopify.com	Voyager Les Yeux Fermés	10
 voyagerww.com	voyagerww.com	10
 voyagerx.com	voyagerx.com	10
+voyagetm.com	voyagetm.com	14
 voyageurbrewing.myshopify.com	Voyageur Brewing Company	10
 voylla.com	voylla.com	14
 voyourself.myshopify.com	Vo Jewelry	10
