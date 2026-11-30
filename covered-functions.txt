@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 151,427 sites, generated 2026-11-30.
+# Every website Bowmark covers and the functions it has: 151,447 sites, generated 2026-11-30.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -2990,7 +2990,6 @@
 = f7dd31ca squarespace_generate_domain_names#251676f7 squarespace_search_domains#bdb43e0c
 = f803eded get_destination_info#9fe4eb91 get_plans#17e836ce list_destinations#67a39db3 search_help#a93e7607 suggest_destinations#3c34d413
 = f8119d4a track_order#4daa3dcf track_return#20111d98 track_system_build#1268431c
-= f831d74f get_etf_distribution#21b71879 get_etf_health#0761841e get_etf_holdings#920004e5 get_etf_institutional#82bf31b3 get_etf_margin#82bf31b3 get_etf_performance#c595cc69 get_etf_profile#c595cc69 get_etf_quote#3757cb59 get_futures_quote#00024f02 get_stock_dividend#22a9ea81 get_stock_eps#5b59312f get_stock_health#6eedf3a8 get_stock_institutional#4a188ed7 get_stock_margin#4a188ed7 get_stock_monthly_revenue#4d3a04e0 get_stock_profile#6eedf3a8 get_stock_quote#c95b32c0 get_taiex_quote#1cd9e0dc
 = f8567598 checkNumbers draws retailers scratchers search
 = f8d3bafa kenari_ask#581f31f5 kenari_balance#a6449078 kenari_embed#5de6b374 kenari_image_edit#2bdd0857 kenari_image_generate#cd917a40 kenari_list_models#bf18869a kenari_model_changes#3a5786e6 kenari_model_get#551c83e4 kenari_music#495c44a6 kenari_ocr#d560b226 kenari_quota#a6449078 kenari_rerank#464f630b kenari_search_docs#3532f429 kenari_speech#fa9c5712 kenari_systemone#ff296f31 kenari_transcribe#efbffdbc kenari_translate_audio#26af141a kenari_usage#a6449078 kenari_usage_daily#9179a1da kenari_usage_log#5fb7179f kenari_video_extend#79aedc5c kenari_video_generate#16e1eb48 kenari_video_status#98a1394a kenari_web_fetch#b3e81a05 kenari_web_search#d8782b1c kenari_workspace_invites#a6449078 kenari_workspace_members#a6449078 kenari_workspace_seats#a6449078 kenari_x_search#faa8e714
 = f8f0d526 getParkingTariff
@@ -49294,6 +49293,7 @@ alivecor-canada.myshopify.com	a9af6443
 alivecor-europe-shop.myshopify.com	a9af6443
 alivecor-uk.myshopify.com	a9af6443
 alivewholefoods.com	bb34c1bd
+aliviadanny.com	da39a3ee
 alivixi.myshopify.com	a9af6443
 aliwheels.com	bb34c1bd
 alixandcompany.myshopify.com	a9af6443
@@ -50151,6 +50151,7 @@ ame-gallery.myshopify.com	a9af6443
 amealiancas.com.br	794b8973
 amebastuff.myshopify.com	a9af6443
 amechef.com	37007769
+amecla.fr	da39a3ee
 ameena.pk	b1550f0a
 ameenahsstore.com	bb34c1bd
 ameeristores.com	bb34c1bd
@@ -51219,6 +51220,7 @@ anuja-tolia-2020.myshopify.com	a9af6443
 anuroop.co.in	da39a3ee
 anuschkaleather.com	4479a458
 anuschkaleather.in	da39a3ee
+anvelopenoi.shop	da39a3ee
 anveshan.farm	4479a458
 anwar.store	4479a458
 anwarghader.myshopify.com	a9af6443
@@ -55194,6 +55196,7 @@ barhxp-t1.myshopify.com	a9af6443
 bari-lynn-accessories.myshopify.com	a9af6443
 baribeef.com	bb34c1bd
 barismo.myshopify.com	a9af6443
+barista-espresso.hu	da39a3ee
 barista-espresso.se	37007769
 baristalife.myshopify.com	a9af6443
 baristashop.co.uk	8b50d914
@@ -59140,6 +59143,7 @@ bonneterie.com.br	37007769
 bonnetpro.com	bb34c1bd
 bonnetts.com.au	bb34c1bd
 bonniebeauty.it	a9af6443
+bonnieclyde.la	da39a3ee
 bonniehassan.com	bb34c1bd
 bonnieplants.com	8b50d914
 bonniesbeads.net	bb34c1bd
@@ -62731,6 +62735,7 @@ caretinuumhealth.com	bb34c1bd
 caretolearnstore.myshopify.com	a9af6443
 carews.ie	a9af6443
 carex.com	4479a458
+carezonex.com	da39a3ee
 carfraefarm.com	bb34c1bd
 carfurnisher.com	4479a458
 cargen.com	bb34c1bd
@@ -71489,6 +71494,7 @@ dg-myarcade.myshopify.com	a9af6443
 dg-yug.ru	b8f6255c
 dg41wm-7c.myshopify.com	a9af6443
 dga.de	bb34c1bd
+dgarageparts.com	da39a3ee
 dgayurvedic.com	bb34c1bd
 dgcgadget.myshopify.com	a9af6443
 dgcustomgraphics.myshopify.com	a9af6443
@@ -74266,6 +74272,7 @@ eastknittingmachine.com	bb34c1bd
 eastlahoboken.myshopify.com	a9af6443
 eastlakebarbers.myshopify.com	a9af6443
 eastmanguitars.myshopify.com	a9af6443
+eastmarineasia.com	da39a3ee
 eastmeetswestglasgow.co.uk	da39a3ee
 eastoakus.myshopify.com	a9af6443
 easton-outdoor-company.myshopify.com	a9af6443
@@ -75450,6 +75457,7 @@ elevate2shop.myshopify.com	a9af6443
 elevatebroadcast.com	da39a3ee
 elevatecars.com	bb34c1bd
 elevatecreates.myshopify.com	a9af6443
+elevatecycling.com	da39a3ee
 elevated-canine-academy.myshopify.com	a9af6443
 elevatedfaith.com	4479a458
 elevatedmagazines.com	685e74a3
@@ -75578,6 +75586,7 @@ elitegardenbuildings.co.uk	bb34c1bd
 elitegents.in	4479a458
 eliteglow423.myshopify.com	a9af6443
 elitegrahacipta.com	bb34c1bd
+elitehomefd.com	da39a3ee
 elitehp.myshopify.com	a9af6443
 elitehubs.com	37007769
 eliteimage.ca	bb34c1bd
@@ -80056,6 +80065,7 @@ flairno-menscosme.myshopify.com	a9af6443
 flakasurfing.com	bb34c1bd
 flaksa.com	bb34c1bd
 flalab.com	bb34c1bd
+flamanfitness.com	da39a3ee
 flame-craft.myshopify.com	a9af6443
 flame-lb.com	bb34c1bd
 flamencotour.com	bb34c1bd
@@ -85130,6 +85140,7 @@ goroav.com	4479a458
 gorrie-b2b-vendor-site.myshopify.com	a9af6443
 gorsedhkernow.org.uk	bb34c1bd
 gorsuch.com	4479a458
+gortaristudio.com	da39a3ee
 goruck.com	4479a458
 gorurghash.com	bb34c1bd
 goryla.pl	4479a458
@@ -86881,6 +86892,7 @@ hamoso.com	bb34c1bd
 hampdenclothing.com	da39a3ee
 hampers.com	a9af6443
 hamperswithlovebysarah.myshopify.com	a9af6443
+hampmed.com	da39a3ee
 hampshireflag.co.uk	bb34c1bd
 hampshirenovelty.myshopify.com	a9af6443
 hampton-chocolate-factory.myshopify.com	a9af6443
@@ -87571,6 +87583,7 @@ hawksley-workman.myshopify.com	a9af6443
 hawksongweaving.myshopify.com	a9af6443
 hawkstone.com	37007769
 hawkwatch-international.myshopify.com	a9af6443
+hawlik-vitalpilze.de	da39a3ee
 hawwaz-shop.myshopify.com	a9af6443
 hawyee-nation.myshopify.com	a9af6443
 haxel.me	da39a3ee
@@ -91179,6 +91192,7 @@ ihlcanada.com	37007769
 ihmm-store.myshopify.com	a9af6443
 ihnn-design.myshopify.com	a9af6443
 ihobby.com.au	bb34c1bd
+ihome.com	da39a3ee
 ihsbyshay.myshopify.com	a9af6443
 ihscout.com	bb34c1bd
 iiana.ro	4479a458
@@ -102257,6 +102271,7 @@ loopylouhandmade2.myshopify.com	a9af6443
 loopz-coffee-house.myshopify.com	61e64875
 looqal.com	bb34c1bd
 looseassociations.myshopify.com	a9af6443
+looseleafteamarket.com	da39a3ee
 looselyboho.myshopify.com	a9af6443
 looselysport.myshopify.com	a9af6443
 lootcrate.com	4479a458
@@ -127942,6 +127957,7 @@ saritascrubs.com.br	da39a3ee
 sariyildizspor.com	da39a3ee
 sarkar.store	4479a458
 sarky-jewellery.myshopify.com	61e64875
+sarlotesaudumi.lv	da39a3ee
 sarluxelectronics.com	bb34c1bd
 sarmanfashion.com	da39a3ee
 sarmatia-antiques.com	bb34c1bd
@@ -145285,6 +145301,7 @@ trunkin-usa.myshopify.com	a9af6443
 trupac.mx	a9af6443
 truphaeinc.com	da39a3ee
 trupowermotorsports.com	bb34c1bd
+truspec.com	da39a3ee
 truspeedperformance.com	4479a458
 truss-espana.myshopify.com	a9af6443
 trussardi.com	4479a458
@@ -145603,6 +145620,7 @@ tupperware.com	4479a458
 tupperware.com.br	8b50d914
 tupperwareanz.myshopify.com	a9af6443
 tupygua.myshopify.com	a9af6443
+turaag.com	da39a3ee
 turamint-turmeric-lozenge-depot.myshopify.com	a9af6443
 turanga-creek-vineyard.myshopify.com	a9af6443
 turaspublishing.com	bb34c1bd
@@ -149748,6 +149766,7 @@ wambaits-canada.myshopify.com	a9af6443
 wamery.myshopify.com	a9af6443
 wamoffroadracing.com	bb34c1bd
 wampuscatsbaseball.myshopify.com	a9af6443
+wamsutta.com	da39a3ee
 wanabiashara.com	bb34c1bd
 wanabros.myshopify.com	a9af6443
 wanamandawanative.lk	bb34c1bd
@@ -151657,7 +151676,6 @@ winterthurstores.myshopify.com	a9af6443
 wintexengineering.com	bb34c1bd
 wintibike.myshopify.com	a9af6443
 wintone-toner-dubai.com	bb34c1bd
-winvest.tw	f831d74f
 winvisionfitness.myshopify.com	a9af6443
 winxclub.com	4479a458
 wipe-every-tear.myshopify.com	a9af6443
@@ -153624,6 +153642,7 @@ yu-ito.myshopify.com	a9af6443
 yu-products.myshopify.com	a9af6443
 yu11kv-a7.myshopify.com	a9af6443
 yu1gxn-t0.myshopify.com	a9af6443
+yuaiahaircare.dk	da39a3ee
 yubhub.co	babc1f4c
 yubi0b-gd.myshopify.com	a9af6443
 yuccan-products-usa.myshopify.com	a9af6443
