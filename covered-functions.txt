@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 151,052 sites, generated 2026-11-30.
+# Every website Bowmark covers and the functions it has: 151,054 sites, generated 2026-11-30.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -68975,7 +68975,6 @@ currentbody.us	37007769
 currentboutique.com	8b50d914
 currenwatches.com.pk	4479a458
 curriculum-hq.myshopify.com	a9af6443
-curriculumexpress.com	da39a3ee
 currier.org	685e74a3
 curry-tenjiku.myshopify.com	a9af6443
 currybliss.myshopify.com	a9af6443
@@ -124985,6 +124984,7 @@ rinksystems.com	bb34c1bd
 rinnebbit.myshopify.com	a9af6443
 rino-pelle.com	4479a458
 rinoncarepharmainc.com	bb34c1bd
+rintin.mx	da39a3ee
 rinton.com	05a9bb9e
 rio-grande-shoshin-ryu.myshopify.com	a9af6443
 rio-theatre.myshopify.com	a9af6443
@@ -131183,6 +131183,7 @@ sidow-sobrino.myshopify.com	a9af6443
 sidsview.myshopify.com	a9af6443
 sidthe3rdshop.myshopify.com	a9af6443
 siebdruck-ms.myshopify.com	a9af6443
+siegsports.com.br	da39a3ee
 siembralobueno.myshopify.com	a9af6443
 siemens.com	b956b339
 siena-farms.myshopify.com	a9af6443
@@ -131331,6 +131332,7 @@ siliconalley.co.uk	bb34c1bd
 siliconelovers.com	4479a458
 siliconmaps.com	05a9bb9e
 siliconpin.com	82079b01
+silicontoyenterpricesno1.com	da39a3ee
 siliconwives.com	4479a458
 silk-hair.fr	da39a3ee
 silk-sunshine.myshopify.com	a9af6443

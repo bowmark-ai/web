@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 151,052 sites, generated 2026-11-30.
+# Every website Bowmark covers: 151,054 sites, generated 2026-11-30.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -60034,7 +60034,7 @@ caselevo.com	CASELEVO	6
 casello.store	casello.store	14
 casem-acmse.org	CASEM - ACMSE	6
 casemira.com	casemira.com	14
-casence.in	casence.in	1
+casence.in	casence.in	14
 casencovers.in	casencovers.in	14
 caseohgames.com	caseohgames.com	14
 caseplay.shop	caseplay.shop	1
@@ -65904,7 +65904,6 @@ currentbody.us	currentbody.us	16
 currentboutique.com	currentboutique.com	1
 currenwatches.com.pk	currenwatches.com.pk	14
 curriculum-hq.myshopify.com	Curriculum HQ	10
-curriculumexpress.com	curriculumexpress.com	1
 currier.org	currier.org	10
 curry-tenjiku.myshopify.com	スープカレー天竺	10
 currybliss.myshopify.com	currybliss	10
@@ -109497,7 +109496,7 @@ ninja99.myshopify.com	ninja99	10
 ninjacue.myshopify.com	Ninjacue Original Dry Rubs	10
 ninjaferretart.myshopify.com	Ninja Ferret Art	10
 ninjapatches.com	ninjapatches.com	14
-ninjatransfers.com	ninjatransfers.com	14
+ninjatransfers.com	ninjatransfers.com	1
 ninkear.com	Ninkear.com	10
 ninny-franks.myshopify.com	Ninny Franks	10
 ninny-me.myshopify.com	Ninny Me	10
@@ -113734,7 +113733,7 @@ par2.sv	par2.sv	14
 para-site.myshopify.com	Para Site	10
 parabita.com	parabita.com	16
 paracay.com	paracay.com	14
-parachutehome.com	Parachute Home	26
+parachutehome.com	Parachute Home	11
 paracletesheetmusic.com	Paraclete Press Sacred Music	6
 parade-calendars.myshopify.com	Parade Calendars	10
 paradedb.com	paradedb.com	4
@@ -121914,6 +121913,7 @@ rinksystems.com	Rink Systems	6
 rinnebbit.myshopify.com	Primore	10
 rino-pelle.com	rino-pelle.com	14
 rinoncarepharmainc.com	Rinon Care Pharma Inc.	6
+rintin.mx	rintin.mx	3
 rinton.com	Rinton	4
 rio-grande-shoshin-ryu.myshopify.com	Rio Grande Shoshin Ryu	10
 rio-theatre.myshopify.com	Rio Theatre	10
@@ -128112,6 +128112,7 @@ sidow-sobrino.myshopify.com	No.1 Designs by The World's No.1 Superstar®	10
 sidsview.myshopify.com	Sid's View	10
 sidthe3rdshop.myshopify.com	Sidthe3rdshop	10
 siebdruck-ms.myshopify.com	Siebdruck-MS	10
+siegsports.com.br	siegsports.com.br	8
 siembralobueno.myshopify.com	Siembra Lo Bueno	10
 siemens.com	siemens.com	5
 siena-farms.myshopify.com	Siena Farms	10
@@ -128260,6 +128261,7 @@ siliconalley.co.uk	Silicon Alley	6
 siliconelovers.com	siliconelovers.com	14
 siliconmaps.com	Silicon Maps	4
 siliconpin.com	siliconpin.com	11
+silicontoyenterpricesno1.com	silicontoyenterpricesno1.com	10
 siliconwives.com	siliconwives.com	14
 silk-hair.fr	silk-hair.fr	14
 silk-sunshine.myshopify.com	Sunshine Florist	10
@@ -129751,7 +129753,7 @@ sneakercrib.co.za	Sneakercrib SA	6
 sneakerless.eu	sneakerless.eu	14
 sneakerpolitics.com	sneakerpolitics.com	16
 sneakersjoint.com	sneakersjoint.com	14
-sneakersnstuff.com	sneakersnstuff.com	16
+sneakersnstuff.com	sneakersnstuff.com	1
 sneakersouqq.com	sneakersouqq.com	14
 sneakersoutfit.com	sneakersoutfit.com	14
 sneakersshoesstore.myshopify.com	sneakersshoesstore	10
@@ -133860,7 +133862,7 @@ sustentravel.tur.ar	Sustentravel	6
 sustinnoworx.co.nz	Sustinnoworx	6
 susus-lemonade-crush.myshopify.com	Susu's Lemonade Crush	10
 sususummer.com	sususummer.com	1
-suta.in	suta.in	14
+suta.in	suta.in	1
 sutekigifts.com	sutekigifts.com	14
 suthernpicker.com	Suthern Picker	6
 sutisancha.com	sutisancha.com	14
@@ -135094,7 +135096,7 @@ taylormariecreations.ie	Taylor Marie Creations	6
 taylors-farm-market.myshopify.com	Taylors Farm Market	10
 taylors-gifts.myshopify.com	Taylor's Gifts	10
 taylorstattenbursaryfund.myshopify.com	Beneath the Northern Sky	10
-taylorstitch.com	Taylor Stitch	11
+taylorstitch.com	Taylor Stitch	26
 taylorswift-store.fr	taylorswift-store.fr	14
 tayneelordmerch.myshopify.com	Taynee Lord Merch	10
 taz-records.myshopify.com	Taz Records	10
@@ -142230,7 +142232,7 @@ turaspublishing.com	Turas Publishing	6
 turath.io	turath.io	5
 turbo-lube.com	turbo-lube.com	6
 turbo-performance-products.myshopify.com	Turbo Performance Products	10
-turbobrandsfactory.com	turbobrandsfactory.com	14
+turbobrandsfactory.com	turbobrandsfactory.com	1
 turbobundles.myshopify.com	turbobundles	8
 turbocooker.com	TurboCooker.com	10
 turbogruen.de	turbogruen.de	14
