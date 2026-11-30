@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7e150b7d6872b713b8f97fb667cf9fb00d84aa18d9f6d96f5378b74cb672b605
-# 102 capabilities, 1018 providers, 6389 typed functions, 20 refused.
+# Manifest version: 88e4cb0b5cc03941d177a70718f58b600e545e6d4c4675d754a7acf734d33992
+# 102 capabilities, 1019 providers, 6393 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -25889,6 +25889,33 @@ class Prv_currys_search_args_In(TypedDict):
     query: str
     page: NotRequired[float]
 
+class Prv_customs_go_jp_customs_go_jpChapter_Out(TypedDict):
+    chapter: float
+    title: str
+    url: str
+    edition: str
+
+class Prv_customs_go_jp_customs_go_jpOptions_In(TypedDict):
+    query: NotRequired[str]
+
+class Prv_customs_go_jp_customs_go_jpChapterPage_Out(TypedDict):
+    url: str
+    edition: str
+    asOf: str
+    chapterTitle: str
+    totalRows: float
+    rows: list[Prv_customs_go_jp_customs_go_jpRow_Out]
+
+class Prv_customs_go_jp_customs_go_jpRow_Out(TypedDict):
+    code: str
+    hsCode: str
+    description: str
+    rates: Mapping[str, str]
+    epaRates: Mapping[str, str]
+    unit1: str
+    unit2: str
+    law: str
+
 class Prv_cyberpowerpc_CyberpowerpcConfigurator_Out(TypedDict):
     slug: str
     name: str
@@ -49638,11 +49665,55 @@ class Prv_justinwine_JustinwineClubPriceRange_Out(TypedDict):
     max: float
     checkoutUrl: str
 
+class Prv_jw_org_JwMediaKeyArgs_In(TypedDict):
+    key: str
+
+class Prv_jw_org_JwTranscript_Out(TypedDict):
+    key: str
+    title: str
+    language: str
+    subtitlesUrl: str
+    text: str
+    cues: list[Prv_jw_org_JwTranscript_Out_cues_item_Out]
+
+class Prv_jw_org_JwTranscript_Out_cues_item_Out(TypedDict):
+    start: str
+    end: str
+    text: str
+
 class Prv_jw_org_BibleVerseArgs_In(TypedDict):
     book: float
     chapter: float
     firstVerse: float
     lastVerse: NotRequired[float]
+
+class Prv_jw_org_JwStudyNotes_Out(TypedDict):
+    citation: str
+    link: str
+    notes: list[Prv_jw_org_JwStudyNote_Out]
+    footnotes: list[Prv_jw_org_JwStudyNote_Out]
+    crossReferences: list[Prv_jw_org_JwCrossReference_Out]
+    outlines: list[Prv_jw_org_JwStudyNotes_Out_outlines_item_Out]
+
+class Prv_jw_org_JwStudyNote_Out(TypedDict):
+    id: float
+    label: str
+    source: str
+    text: str
+
+class Prv_jw_org_JwCrossReference_Out(TypedDict):
+    verseId: str
+    targets: list[Prv_jw_org_JwCrossReference_Out_targets_item_Out]
+
+class Prv_jw_org_JwCrossReference_Out_targets_item_Out(TypedDict):
+    verseId: str
+    citation: str
+    category: str
+
+class Prv_jw_org_JwStudyNotes_Out_outlines_item_Out(TypedDict):
+    title: str
+    source: str
+    text: str
 
 class Prv_jw_org_JwBibleVerses_Out(TypedDict):
     citation: str
@@ -49664,9 +49735,6 @@ class Prv_jw_org_JwBibleBook_Out(TypedDict):
     officialAbbreviation: str
     chapterCount: float
     url: str
-
-class Prv_jw_org_JwMediaKeyArgs_In(TypedDict):
-    key: str
 
 class Prv_jw_org_JwMediaItem_Out(TypedDict):
     key: str
@@ -58617,7 +58685,9 @@ class Prv_monotaro_MonotaroSearchResult_Out(TypedDict):
     query: str
     page: float
     total: float | None
+    pageSize: float
     results: list[Prv_monotaro_MonotaroSearchHit_Out]
+    warnings: list[str]
 
 class Prv_monotaro_MonotaroSearchHit_Out(TypedDict):
     code: str
@@ -112992,6 +113062,24 @@ class Prv_currys(Protocol):
         15-40 s.
         """
 
+class Prv_customs_go_jp(Protocol):
+    """Japan Customs' own import tariff schedule: list the chapters of the current edition,
+    then read one chapter's statistical codes, descriptions, duty rates (general, WTO, GSP,
+    EPA) and units.
+    """
+
+    async def listChapters(self, /) -> list[Prv_customs_go_jp_customs_go_jpChapter_Out]:
+        """Lists the chapters of Japan Customs' current tariff schedule edition (chapter number,
+        title, url, edition date), parsed from the schedule's own index page.
+        """
+
+    async def getChapter(self, chapter: float | str, options: Prv_customs_go_jp_customs_go_jpOptions_In, /) -> Prv_customs_go_jp_customs_go_jpChapterPage_Out:
+        """Reads one chapter (1-97, or a full schedule chapter url) of Japan's import tariff
+        schedule: every row's statistical code, HS code, description, base duty rates
+        (General/Temporary/WTO/GSP/LDC), EPA rates by partner, units and law. Optional second
+        argument filters rows by code prefix or description text.
+        """
+
 class Prv_cyberpowerpc(Protocol):
     """Reads and prices CyberPowerPC's real gaming-PC configurators — every component, every
     option's exact price.
@@ -124953,6 +125041,16 @@ class Prv_jw_org(Protocol):
     notes, articles, publication downloads, the daily text, meeting workbooks, videos and
     audio, news, and finding a congregation or meeting place.
     """
+
+    async def getTranscript(self, args: Prv_jw_org_JwMediaKeyArgs_In, /) -> Prv_jw_org_JwTranscript_Out:
+        """A video's captions as plain text plus timed cues, read from its subtitle file. Takes the
+        media key listMedia or search returns.
+        """
+
+    async def getStudyNotes(self, args: Prv_jw_org_BibleVerseArgs_In, /) -> Prv_jw_org_JwStudyNotes_Out:
+        """Study notes, footnotes, cross references and the chapter outline for Bible verses (Study
+        Edition). Takes the same book, chapter and verse range as getBibleVerses.
+        """
 
     async def getBibleVerses(self, args: Prv_jw_org_BibleVerseArgs_In, /) -> Prv_jw_org_JwBibleVerses_Out:
         """Read Bible verses (New World Translation, Study Edition) for a book, chapter and verse
@@ -150358,6 +150456,7 @@ class BowmarkProviders(Protocol):
     curiocity: Prv_curiocity
     currency_exchange: Prv_currency_exchange
     currys: Prv_currys
+    customs_go_jp: Prv_customs_go_jp
     cyberpowerpc: Prv_cyberpowerpc
     dahlconsulting: Prv_dahlconsulting
     dailymail: Prv_dailymail

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 7e150b7d6872b713b8f97fb667cf9fb00d84aa18d9f6d96f5378b74cb672b605
-// 6389 checked, 20 unchecked.
+// Manifest version: 88e4cb0b5cc03941d177a70718f58b600e545e6d4c4675d754a7acf734d33992
+// 6393 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "7e150b7d6872b713b8f97fb667cf9fb00d84aa18d9f6d96f5378b74cb672b605",
+  "version": "88e4cb0b5cc03941d177a70718f58b600e545e6d4c4675d754a7acf734d33992",
   "units": {
     "address_validation": {
       "defs": {
@@ -53624,6 +53624,54 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "listClearance": "a49bc41e4e542f16",
         "search": "919caaa8f5c41308"
+      }
+    },
+    "providers.customs_go_jp": {
+      "defs": {
+        "customs_go_jpOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listChapters": [],
+        "getChapter": [
+          {
+            "name": "chapter",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "number"
+                },
+                {
+                  "k": "string"
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "customs_go_jpOptions"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listChapters": "496a5fac7e5f046f",
+        "getChapter": "c5ac593f89d9d52b"
       }
     },
     "providers.cyberpowerpc": {
@@ -107266,6 +107314,26 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getTranscript": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "JwMediaKeyArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getStudyNotes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BibleVerseArgs"
+            },
+            "optional": false
+          }
+        ],
         "getBibleVerses": [
           {
             "name": "args",
@@ -107320,13 +107388,15 @@ export const VALIDATORS: ValidatorTable = {
         "listLanguages": []
       },
       "digests": {
-        "getBibleVerses": "607f86c3bec41a3c",
-        "listBibleBooks": "2552963035141a62",
-        "getMediaItem": "047e8512ef93d4bf",
-        "listMedia": "a1cc8be07d90be30",
-        "listMediaCategories": "6cd8357f350f783b",
-        "search": "31600bc162a0ce4b",
-        "listLanguages": "6af5200c8673ce04"
+        "getTranscript": "7c195fa9e63cd16b",
+        "getStudyNotes": "116b7cb92c464bd9",
+        "getBibleVerses": "280ff1315a1b94cd",
+        "listBibleBooks": "a8c8c25f017055d7",
+        "getMediaItem": "84bc9d5fe787d734",
+        "listMedia": "71a37cee9c853d51",
+        "listMediaCategories": "3957f2c00506c449",
+        "search": "8d265048ed38fd67",
+        "listLanguages": "46decccef6b0068a"
       }
     },
     "providers.kaggle_com": {
@@ -130227,8 +130297,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getProduct": "0b3cc5c05c56efe2",
-        "search": "9b57f99238b9d05f"
+        "getProduct": "3753f410321ba7ce",
+        "search": "6b27745fe50a7678"
       }
     },
     "providers.mossyoak": {

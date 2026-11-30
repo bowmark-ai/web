@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 7e150b7d6872b713b8f97fb667cf9fb00d84aa18d9f6d96f5378b74cb672b605
-// 102 capabilities, 1018 providers, 6417 typed functions, 20 refused.
+// Manifest version: 88e4cb0b5cc03941d177a70718f58b600e545e6d4c4675d754a7acf734d33992
+// 102 capabilities, 1019 providers, 6421 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -40558,6 +40558,61 @@ interface CurrysListing {
   }
 }
 
+declare namespace BowmarkProvider_customs_go_jp {
+  // ── Japan Customs Tariff Schedule — the unit's own declarations, verbatim ──
+interface customs_go_jpChapter {
+  chapter: number;
+  title: string;
+  url: string;
+  edition: string;
+}
+
+interface customs_go_jpRow {
+  code: string;
+  hsCode: string;
+  description: string;
+  rates: Record<string, string>; // General/Temporary/WTO/GSP/LDC; only non-empty keys
+  epaRates: Record<string, string>; // EPA/FTA partner rates; only non-empty keys
+  unit1: string;
+  unit2: string;
+  law: string;
+}
+
+interface customs_go_jpChapterPage {
+  url: string;
+  edition: string;
+  asOf: string;
+  chapterTitle: string;
+  totalRows: number;
+  rows: customs_go_jpRow[];
+}
+
+interface customs_go_jpOptions {
+  query?: string;
+}
+
+  /**
+   * Japan Customs' own import tariff schedule: list the chapters of the current edition, then
+   * read one chapter's statistical codes, descriptions, duty rates (general, WTO, GSP, EPA) and
+   * units.
+   */
+  interface Unit {
+    /**
+     * Lists the chapters of Japan Customs' current tariff schedule edition (chapter number, title,
+     * url, edition date), parsed from the schedule's own index page.
+     */
+    listChapters(): Promise<customs_go_jpChapter[]>;
+
+    /**
+     * Reads one chapter (1-97, or a full schedule chapter url) of Japan's import tariff schedule:
+     * every row's statistical code, HS code, description, base duty rates
+     * (General/Temporary/WTO/GSP/LDC), EPA rates by partner, units and law. Optional second
+     * argument filters rows by code prefix or description text.
+     */
+    getChapter(chapter: number | string, options: customs_go_jpOptions): Promise<customs_go_jpChapterPage>;
+  }
+}
+
 declare namespace BowmarkProvider_cyberpowerpc {
   // ── CyberPowerPC — the unit's own declarations, verbatim ──
 interface CyberpowerpcConfigurator {
@@ -76866,6 +76921,40 @@ interface JwBibleVerses {
   verses: JwBibleVerse[];
 }
 
+interface JwStudyNote {
+  id: number;
+  label: string;
+  source: string; // the verse range the note belongs to, BBCCCVVV-BBCCCVVV
+  text: string;
+}
+
+interface JwCrossReference {
+  verseId: string; // the verse the references hang on, BBCCCVVV
+  targets: { verseId: string /* the verse id, or a range id */; citation: string /* e.g. Romans 5:8 */; category: string /* e.g. General */ }[];
+}
+
+interface JwMediaKeyArgs {
+  key: string;
+}
+
+interface JwStudyNotes {
+  citation: string;
+  link: string;
+  notes: JwStudyNote[]; // the Study Edition's study notes on the range
+  footnotes: JwStudyNote[];
+  crossReferences: JwCrossReference[];
+  outlines: { title: string /* e.g. Overview of John */; source: string; text: string }[];
+}
+
+interface JwTranscript {
+  key: string;
+  title: string;
+  language: string; // the mediator's code; English only for now
+  subtitlesUrl: string; // the WebVTT file the transcript was read from
+  text: string; // all captions joined into one text
+  cues: { start: string /* HH:MM:SS.mmm */; end: string; text: string }[];
+}
+
 interface JwSearchArgs {
   query: string; // words or a quoted phrase, passed to jw.org's search intact
   filter?: "all" | "publications" | "videos" | "audio" | "bible"; // which results to search; default all
@@ -76931,10 +77020,6 @@ interface JwMediaItem {
   files: JwMediaFile[];
 }
 
-interface JwMediaKeyArgs {
-  key: string;
-}
-
 interface JwCategoryArgs {
   category: string;
 }
@@ -76949,6 +77034,18 @@ interface JwParentArgs {
    * and finding a congregation or meeting place.
    */
   interface Unit {
+    /**
+     * A video's captions as plain text plus timed cues, read from its subtitle file. Takes the
+     * media key listMedia or search returns.
+     */
+    getTranscript(args: JwMediaKeyArgs): Promise<JwTranscript>;
+
+    /**
+     * Study notes, footnotes, cross references and the chapter outline for Bible verses (Study
+     * Edition). Takes the same book, chapter and verse range as getBibleVerses.
+     */
+    getStudyNotes(args: BibleVerseArgs): Promise<JwStudyNotes>;
+
     /**
      * Read Bible verses (New World Translation, Study Edition) for a book, chapter and verse
      * range, e.g. John 3:16-17, as plain text with each verse's citation and a link.
@@ -90845,7 +90942,9 @@ interface MonotaroSearchResult {
   query: string;
   page: number;
   total: number | null; // Total matches the site reports.
+  pageSize: number; // Result cards the page held, before any unreadable one was skipped.
   results: MonotaroSearchHit[];
+  warnings: string[]; // Set when the page held more cards than results returned.
 }
 
   /**
@@ -626493,6 +626592,7 @@ interface BowmarkProviders {
   curiocity: BowmarkProvider_curiocity.Unit;
   currency_exchange: BowmarkProvider_currency_exchange.Unit;
   currys: BowmarkProvider_currys.Unit;
+  customs_go_jp: BowmarkProvider_customs_go_jp.Unit;
   cyberpowerpc: BowmarkProvider_cyberpowerpc.Unit;
   dahlconsulting: BowmarkProvider_dahlconsulting.Unit;
   dailymail: BowmarkProvider_dailymail.Unit;
