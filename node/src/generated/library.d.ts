@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 8a28bfe91ecd915795a7d54331f73e5e51f377d3ddfdfd5dce9d3cb0867b0948
-// 102 capabilities, 1022 providers, 6440 typed functions, 20 refused.
+// Manifest version: 4219c83f2eac473ecc285476c36fd983deed5273ff191894ce90e2cdd09753e8
+// 102 capabilities, 1023 providers, 6442 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -43353,6 +43353,67 @@ interface dentaquestFindDentistResult {
      * specialties, plan networks and new-patient status.
      */
     findDentist(args: dentaquestFindDentistArgs): Promise<dentaquestFindDentistResult>;
+  }
+}
+
+declare namespace BowmarkProvider_designeer {
+  // ── Designeer — the unit's own declarations, verbatim ──
+interface designeerEntry {
+  section: "inspiration" | "resources" | "tools" | "portfolios";
+  slug: string;
+  name: string;
+  blurb: string;
+  url: string;
+}
+
+interface designeerEntryDetail {
+  section: "inspiration" | "resources" | "tools" | "portfolios";
+  slug: string;
+  name: string;
+  blurb: string;
+  url: string;
+  description: string | null;
+  category: string | null;
+  websiteUrl: string | null;
+}
+
+interface designeerSearchPage {
+  results: designeerEntry[]; // the matching entries, best match first, at most limit
+  total: number; // how many entries matched across the sections searched (counted, not the site's)
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[]; // says when limit cut the rows (returned < total); empty when results are whole
+}
+
+interface designeerSearchArgs {
+  query?: string; // keywords; omit to list
+  section?: "inspiration" | "resources" | "tools" | "portfolios"; // limit to one section
+  limit?: number; // 1-200, default 20
+}
+
+interface designeerGetEntryArgs {
+  section: "inspiration" | "resources" | "tools" | "portfolios";
+  slug: string;
+}
+
+  /**
+   * designeer.xyz — a hand-curated catalogue of design inspiration sites, UI resources,
+   * developer/design tools and designer portfolios. Search it by keyword and read an entry.
+   */
+  interface Unit {
+    /**
+     * Search designeer.xyz's curated entries (inspiration, resources, tools, portfolios) by
+     * keyword; returns results with name, one-line blurb, section, slug and page URL, plus total
+     * and a warning when limit cut them. Empty query lists entries.
+     */
+    searchEntries(args: designeerSearchArgs): Promise<designeerSearchPage>;
+
+    /**
+     * One designeer.xyz entry's detail: description, category and the outbound website it points
+     * to.
+     */
+    getEntry(args: designeerGetEntryArgs): Promise<designeerEntryDetail>;
   }
 }
 
@@ -626976,6 +627037,7 @@ interface BowmarkProviders {
   deltadentalma: BowmarkProvider_deltadentalma.Unit;
   dentalplans: BowmarkProvider_dentalplans.Unit;
   dentaquest: BowmarkProvider_dentaquest.Unit;
+  designeer: BowmarkProvider_designeer.Unit;
   deutschepost: BowmarkProvider_deutschepost.Unit;
   developer_x_com: BowmarkProvider_developer_x_com.Unit;
   developersopenai: BowmarkProvider_developersopenai.Unit;

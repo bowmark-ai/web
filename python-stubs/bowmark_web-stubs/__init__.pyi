@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 8a28bfe91ecd915795a7d54331f73e5e51f377d3ddfdfd5dce9d3cb0867b0948
-# 102 capabilities, 1022 providers, 6412 typed functions, 20 refused.
+# Manifest version: 4219c83f2eac473ecc285476c36fd983deed5273ff191894ce90e2cdd09753e8
+# 102 capabilities, 1023 providers, 6414 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -27525,6 +27525,40 @@ class Prv_dentaquest_dentaquestDentist_Out(TypedDict):
     acceptingNewPatients: bool | None
     networks: list[str]
     otherLocations: list[str]
+
+class Prv_designeer_designeerSearchArgs_In(TypedDict):
+    query: NotRequired[str]
+    section: NotRequired[Literal["inspiration"] | Literal["resources"] | Literal["tools"] | Literal["portfolios"]]
+    limit: NotRequired[float]
+
+class Prv_designeer_designeerSearchPage_Out(TypedDict):
+    results: list[Prv_designeer_designeerEntry_Out]
+    total: float
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_designeer_designeerEntry_Out(TypedDict):
+    section: Literal["inspiration"] | Literal["resources"] | Literal["tools"] | Literal["portfolios"]
+    slug: str
+    name: str
+    blurb: str
+    url: str
+
+class Prv_designeer_designeerGetEntryArgs_In(TypedDict):
+    section: Literal["inspiration"] | Literal["resources"] | Literal["tools"] | Literal["portfolios"]
+    slug: str
+
+class Prv_designeer_designeerEntryDetail_Out(TypedDict):
+    section: Literal["inspiration"] | Literal["resources"] | Literal["tools"] | Literal["portfolios"]
+    slug: str
+    name: str
+    blurb: str
+    url: str
+    description: str | None
+    category: str | None
+    websiteUrl: str | None
 
 class Prv_deutschepost_getDialogpostRates_options_In(TypedDict):
     format: NotRequired[str]
@@ -114258,6 +114292,22 @@ class Prv_dentaquest(Protocol):
         distance, specialties, plan networks and new-patient status.
         """
 
+class Prv_designeer(Protocol):
+    """designeer.xyz — a hand-curated catalogue of design inspiration sites, UI resources,
+    developer/design tools and designer portfolios. Search it by keyword and read an entry.
+    """
+
+    async def searchEntries(self, args: Prv_designeer_designeerSearchArgs_In, /) -> Prv_designeer_designeerSearchPage_Out:
+        """Search designeer.xyz's curated entries (inspiration, resources, tools, portfolios) by
+        keyword; returns results with name, one-line blurb, section, slug and page URL, plus
+        total and a warning when limit cut them. Empty query lists entries.
+        """
+
+    async def getEntry(self, args: Prv_designeer_designeerGetEntryArgs_In, /) -> Prv_designeer_designeerEntryDetail_Out:
+        """One designeer.xyz entry's detail: description, category and the outbound website it
+        points to.
+        """
+
 class Prv_deutschepost(Protocol):
     """Dialogpost pricing for addressed advertising mail (Werbesendungen) in Germany."""
 
@@ -150918,6 +150968,7 @@ class BowmarkProviders(Protocol):
     deltadentalma: Prv_deltadentalma
     dentalplans: Prv_dentalplans
     dentaquest: Prv_dentaquest
+    designeer: Prv_designeer
     deutschepost: Prv_deutschepost
     developer_x_com: Prv_developer_x_com
     developersopenai: Prv_developersopenai

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 8a28bfe91ecd915795a7d54331f73e5e51f377d3ddfdfd5dce9d3cb0867b0948
-// 6412 checked, 20 unchecked.
+// Manifest version: 4219c83f2eac473ecc285476c36fd983deed5273ff191894ce90e2cdd09753e8
+// 6414 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "8a28bfe91ecd915795a7d54331f73e5e51f377d3ddfdfd5dce9d3cb0867b0948",
+  "version": "4219c83f2eac473ecc285476c36fd983deed5273ff191894ce90e2cdd09753e8",
   "units": {
     "address_validation": {
       "defs": {
@@ -57356,6 +57356,117 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "findDentist": "361d5ce5ad2ed3d4"
+      }
+    },
+    "providers.designeer": {
+      "defs": {
+        "designeerGetEntryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "section",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "inspiration"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "resources"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "tools"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "portfolios"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "designeerSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "section",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "inspiration"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "resources"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "tools"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "portfolios"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchEntries": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "designeerSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getEntry": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "designeerGetEntryArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchEntries": "e36387e868659ca1",
+        "getEntry": "db1485e97993bafb"
       }
     },
     "providers.deutschepost": {
