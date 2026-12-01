@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 8f50f09ae0015f464c43a00e329fe60c2ee1c80b8154258015061cd0698659f8
-// 103 capabilities, 1026 providers, 6450 typed functions, 20 refused.
+// Manifest version: b66dbf465a856f7f16917408e2c60b695da3540f74922d85d7679ecf2210534c
+// 103 capabilities, 1027 providers, 6453 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -29683,6 +29683,79 @@ interface CarawayQuizResult {
      * inside the function and surfaced via the same module that owns the catalogue.
      */
     runCarawayQuiz(answers: {archetype: string}): Promise<CarawayQuizResult>;
+  }
+}
+
+declare namespace BowmarkProvider_careem {
+  // ── Careem — the unit's own declarations, verbatim ──
+interface CareemHelpCategory {
+  id: string;
+  name: string;
+  description: string;
+  url: string;
+  updatedAt: string | null;
+}
+
+interface CareemHelpArticle {
+  id: string;
+  title: string;
+  url: string;
+  sectionId: string | null;
+  snippet: string | null; // search hits only: the matching passage, plain text
+  text: string; // the article body as plain text; empty on a search hit's list view only if the site sent none
+  updatedAt: string | null;
+  labels: string[]; // e.g. country:AE
+}
+
+interface CareemHelpArticlePage {
+  results: CareemHelpArticle[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface SearchHelpArticlesArgs {
+  query: string;
+  locale?: string; // default "en-us"; "ar" for Arabic
+  limit?: number; // 1-50, default 10
+  page?: number; // 1-based, default 1
+}
+
+interface ListHelpCategoriesArgs {
+  locale?: string; // default "en-us"
+}
+
+interface GetHelpArticleArgs {
+  id: string; // numeric id or a help.careem.com article url
+  locale?: string; // default "en-us"
+}
+
+  /**
+   * Careem (careem.com) — search and read the public help center: refunds, rides, food orders,
+   * Careem Pay and captain questions. Booking itself is app-only.
+   */
+  interface Unit {
+    /**
+     * Searches Careem's public help center (help.careem.com) for articles — refunds, ride and food
+     * order issues, Careem Pay, captain and account questions — with the full article text.
+     * Returns one page as { results, total, page, pageCount, returned, warnings }; pass `page` for
+     * the next one.
+     */
+    searchHelpArticles(args: SearchHelpArticlesArgs): Promise<CareemHelpArticlePage>;
+
+    /**
+     * Reads one Careem help-center article by its numeric id or help.careem.com url and returns
+     * its title and full plain text. THROWS when no such article exists.
+     */
+    getHelpArticle(args: GetHelpArticleArgs): Promise<CareemHelpArticle>;
+
+    /**
+     * Lists the top-level categories of Careem's help center (Rides, Food, Careem Pay, Hala Taxi
+     * …) — the door in for a caller browsing rather than searching.
+     */
+    listHelpCategories(args: ListHelpCategoriesArgs): Promise<CareemHelpCategory[]>;
   }
 }
 
@@ -627180,6 +627253,7 @@ interface BowmarkProviders {
   capitalone: BowmarkProvider_capitalone.Unit;
   capitaloneshopping: BowmarkProvider_capitaloneshopping.Unit;
   caraway: BowmarkProvider_caraway.Unit;
+  careem: BowmarkProvider_careem.Unit;
   carepatrol: BowmarkProvider_carepatrol.Unit;
   carlsgolfland: BowmarkProvider_carlsgolfland.Unit;
   carmelrealtycompany: BowmarkProvider_carmelrealtycompany.Unit;

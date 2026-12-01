@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 8f50f09ae0015f464c43a00e329fe60c2ee1c80b8154258015061cd0698659f8
-// 6422 checked, 20 unchecked.
+// Manifest version: b66dbf465a856f7f16917408e2c60b695da3540f74922d85d7679ecf2210534c
+// 6425 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "8f50f09ae0015f464c43a00e329fe60c2ee1c80b8154258015061cd0698659f8",
+  "version": "b66dbf465a856f7f16917408e2c60b695da3540f74922d85d7679ecf2210534c",
   "units": {
     "address_validation": {
       "defs": {
@@ -38617,6 +38617,111 @@ export const VALIDATORS: ValidatorTable = {
         "listCarawayProducts": "5e7706a67fdcc974",
         "getCarawayProduct": "9502d573f985793a",
         "runCarawayQuiz": "1d370e4a8d82e9ec"
+      }
+    },
+    "providers.careem": {
+      "defs": {
+        "GetHelpArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "locale",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListHelpCategoriesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "locale",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchHelpArticlesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "locale",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchHelpArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchHelpArticlesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getHelpArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetHelpArticleArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listHelpCategories": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListHelpCategoriesArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchHelpArticles": "73e3dc752c0bdd4a",
+        "getHelpArticle": "bcd6d033c1ae2297",
+        "listHelpCategories": "34e4a868e8ec1a24"
       }
     },
     "providers.carepatrol": {

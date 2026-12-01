@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 8f50f09ae0015f464c43a00e329fe60c2ee1c80b8154258015061cd0698659f8
-# 103 capabilities, 1026 providers, 6422 typed functions, 20 refused.
+# Manifest version: b66dbf465a856f7f16917408e2c60b695da3540f74922d85d7679ecf2210534c
+# 103 capabilities, 1027 providers, 6425 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -18862,6 +18862,44 @@ class Prv_caraway_CarawayQuizArchetype_Out(TypedDict):
     label: str
     description: str
     recommendedHandles: list[str]
+
+class Prv_careem_SearchHelpArticlesArgs_In(TypedDict):
+    query: str
+    locale: NotRequired[str]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_careem_CareemHelpArticlePage_Out(TypedDict):
+    results: list[Prv_careem_CareemHelpArticle_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_careem_CareemHelpArticle_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    sectionId: str | None
+    snippet: str | None
+    text: str
+    updatedAt: str | None
+    labels: list[str]
+
+class Prv_careem_GetHelpArticleArgs_In(TypedDict):
+    id: str
+    locale: NotRequired[str]
+
+class Prv_careem_ListHelpCategoriesArgs_In(TypedDict):
+    locale: NotRequired[str]
+
+class Prv_careem_CareemHelpCategory_Out(TypedDict):
+    id: str
+    name: str
+    description: str
+    url: str
+    updatedAt: str | None
 
 class Prv_carepatrol_findLocalAdvisor_arg_In(TypedDict):
     zipCode: str
@@ -109859,6 +109897,28 @@ class Prv_caraway(Protocol):
         catalogue.
         """
 
+class Prv_careem(Protocol):
+    """Careem (careem.com) — search and read the public help center: refunds, rides, food
+    orders, Careem Pay and captain questions. Booking itself is app-only.
+    """
+
+    async def searchHelpArticles(self, args: Prv_careem_SearchHelpArticlesArgs_In, /) -> Prv_careem_CareemHelpArticlePage_Out:
+        """Searches Careem's public help center (help.careem.com) for articles — refunds, ride and
+        food order issues, Careem Pay, captain and account questions — with the full article
+        text. Returns one page as { results, total, page, pageCount, returned, warnings }; pass
+        `page` for the next one.
+        """
+
+    async def getHelpArticle(self, args: Prv_careem_GetHelpArticleArgs_In, /) -> Prv_careem_CareemHelpArticle_Out:
+        """Reads one Careem help-center article by its numeric id or help.careem.com url and
+        returns its title and full plain text. THROWS when no such article exists.
+        """
+
+    async def listHelpCategories(self, args: Prv_careem_ListHelpCategoriesArgs_In, /) -> list[Prv_careem_CareemHelpCategory_Out]:
+        """Lists the top-level categories of Careem's help center (Rides, Food, Careem Pay, Hala
+        Taxi …) — the door in for a caller browsing rather than searching.
+        """
+
 class Prv_carepatrol(Protocol):
     """CarePatrol's own zip/state locator (carepatrol.com/locations/) — given a US ZIP code,
     returns the matched local CarePatrol senior-care-placement advisor(s), each with owner
@@ -151131,6 +151191,7 @@ class BowmarkProviders(Protocol):
     capitalone: Prv_capitalone
     capitaloneshopping: Prv_capitaloneshopping
     caraway: Prv_caraway
+    careem: Prv_careem
     carepatrol: Prv_carepatrol
     carlsgolfland: Prv_carlsgolfland
     carmelrealtycompany: Prv_carmelrealtycompany
