@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 2393b3bc85510c007448e335630a71485120b79f9a36f2f43bf297d1687282ce
-// 103 capabilities, 1029 providers, 6459 typed functions, 20 refused.
+// Manifest version: 2a5682b10aa4f1a604fc7be65d0546395aa47a71d6a92c73be50aff7a8c097b3
+// 103 capabilities, 1029 providers, 6462 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -81532,9 +81532,9 @@ interface LinkedinProfile {
   id: string; // the URL slug, e.g. "williamhgates"
   url: string;
   name: string;
-  headline: string | null; // The page's description as LinkedIn serves it to a logged-out reader: the opening
-    // of the member's About text (for some, a headline-like line), often cut with "…".
-    // The headline under the name is not served anonymously.
+  headline: string | null; // The line under the member's name on the full anonymous page, from the top card
+    // or the name-prefixed page title. Null on a preview or masked read.
+  about: string | null; // the opening of the member's About text, where LinkedIn publishes it
   badge: string | null; // a status badge ("Creator", "Top Voice"), where the member has one
   location: string | null;
   country: string | null; // ISO 3166 alpha-2, e.g. "US"
@@ -82022,33 +82022,17 @@ interface LinkedinSearchPage<T> {
     getJob(url: string): Promise<LinkedinJobPosting>;
 
     /**
-     * Reads one member's public LinkedIn profile — name, headline, location, current title and
-     * employer, full position history, education, and past organisations (board seats, prior
-     * employers LinkedIn files under the same field as schools). Takes the profile URL
-     * (`https://www.linkedin.com/in/williamhgates/`) or the bare slug ("williamhgates"). TWO
-     * CONVENTIONS THAT LOOK LIKE BUGS AND ARE LINKEDIN'S OWN. (1) `headline` is the page's
-     * `description`, which for most members is the opening of their About text cut with "…", not
-     * the line under their name — LinkedIn does not serve that line to a logged-out reader — and
-     * `badge` (a status like "Top Voice") comes from `disambiguatingDescription`. (2) `education`
-     * and `pastOrganizations` are split out of ONE LinkedIn field (`alumniOf`) that mixes schools
-     * and former employers/board seats, discriminated only by an internal type marker never
-     * exposed here — a school stays a school, a past employer never gets reported as one.
-     * `currentTitle`/`currentEmployer` are the first entry of `positions`, which is null on a
-     * profile that publishes no positions at all — not every member does. When LinkedIn MASKS a
-     * position title on an anonymous read, `currentTitle` and `currentTitleSource` stay null: the
-     * anonymous headline can be truncated, prose, or a former role, so it is never reported as a
-     * current position. Skills and certifications are NOT returned in this version: they live in a
-     * separate DOM region this parse does not read yet, and reporting empty arrays for a section
-     * that is really unread would be indistinguishable from a member who has none. WHO IT CAN READ
-     * WITHOUT A SIGN-IN: anyone. LinkedIn walls most members from an anonymous browser, so this
-     * reads the page LinkedIn serves to link-preview clients instead (`readAs: "anonymous"` for
-     * the full public record, `"preview"` for a thinner one with titles withheld). Some members'
-     * titles and employers still come back hidden (`masked: true`); with a live LinkedIn sign-in
-     * this re-reads exactly those members signed in (`readAs: "signed-in"`), and never asks you to
-     * sign in. A slug nobody holds throws "no member at" (HTTP 404). `connections` is the member's
-     * connection count where the page shows one. Throws rather than returning a profile of nulls
-     * when the page does not render, because "this person has no name" and "we could not read
-     * them" are opposite answers.
+     * Reads one member's public LinkedIn profile — name, the real headline under the name, the
+     * About opening, location, current title and employer, full position history, education, and
+     * past organisations. Takes the profile URL (`https://www.linkedin.com/in/williamhgates/`) or
+     * the bare slug ("williamhgates"). `headline` comes from the full anonymous page's top card
+     * (with a name-prefixed `<title>` fallback); `about` is the separate JSON-LD `description`
+     * opening. Preview reads and masked members keep `headline: null` rather than promoting About
+     * text or an employer. `badge` comes from `disambiguatingDescription`; education and past
+     * organisations are split from LinkedIn's mixed `alumniOf` field. Skills and certifications
+     * are not returned. LinkedIn walls most members from an anonymous browser, so this reads the
+     * page served to link-preview clients instead. A slug nobody holds throws "no member at" (HTTP
+     * 404).
      */
     getProfile(urlOrSlug: string): Promise<LinkedinProfile>;
 
@@ -85080,7 +85064,9 @@ interface MangoSearchResult {
      * shirt") and returns each product with variant sizes, sale and compare-at prices and per-size
      * stock — filterable to a size, on-sale and in-stock only, paged past 60 with
      * offset/nextOffset (hasMore says the category goes on), from the US store or the Canadian one
-     * (country: "ca", CAD). The way in; returns the productId getProduct takes.
+     * (country: "ca", CAD). A query no category matches ("socks") name-matches up to 120 listed
+     * products per call, so zero hits with hasMore true is not a none: keep paging. The way in;
+     * returns the productId getProduct takes.
      */
     searchProducts(args: MangoSearchArgs | string): Promise<MangoSearchResult>;
 
@@ -139938,6 +139924,51 @@ interface va_govSearch {
   totalInRadius: number;
 }
 
+interface va_govFacilityDetail {
+  id: string; // "vha_688"
+  name: string;
+  facilityType: string; // "va_health_facility", "va_benefits_facility", "va_cemetery", "vet_center"
+  classification: string | null; // "VA Medical Center (VAMC)", "Primary Care CBOC"
+  distanceMiles: number | null;
+  address: { street: string; city: string; state: string; zip: string } | null;
+  phone: string | null;
+  hours: Record<string, string>; // { monday: "800AM-430PM", saturday: "Closed" }
+  operatingStatus: string | null; // "NORMAL", "NOTICE", "LIMITED", "CLOSED"
+  website: string | null;
+  lat: number | null;
+  long: number | null;
+  phones: Record<string, string>; // { main: "202-745-8000", pharmacy: "..." }
+  visn: string | null;
+  specialInstructions: string[];
+  services: Record<string, string[]>; // by kind: { health: ["Audiology"] }
+  waitTimes: { service: string; newPatientDays: number | null; establishedPatientDays: number | null }[];
+  waitTimesAsOf: string | null; // date VA last updated the wait times
+  satisfaction: Record<string, number>; // 0-1 share of patients satisfied, by care kind
+  satisfactionAsOf: string | null;
+}
+
+interface va_govForm {
+  number: string; // "10-10EZ"
+  title: string;
+  pdfUrl: string | null;
+  firstIssued: string | null;
+  lastRevised: string | null;
+  pages: number | null;
+  usage: string | null; // what the form is for, plain text
+  onlineToolUrl: string | null; // apply-online alternative, when one exists
+  detailsUrl: string | null;
+  relatedForms: string[];
+  benefitCategories: string[];
+  administration: string | null; // "VHA", "VBA"...
+  language: string | null;
+}
+
+interface va_govFormSearch {
+  query: string;
+  forms: va_govForm[];
+  total: number;
+}
+
   /**
    * VA medical centers, clinics, benefits offices, Vet Centers and national cemeteries near a
    * ZIP code, from va.gov's own facility locator: address, phone, hours, distance
@@ -139949,6 +139980,24 @@ interface va_govSearch {
      * with address, phone, hours and miles away
      */
     findFacilities(args: string | va_govSearchArgs): Promise<va_govSearch>;
+
+    /**
+     * One VA facility by id from findFacilities ("vha_688"): address, phone numbers, hours,
+     * services, wait times and patient satisfaction
+     */
+    getFacility(id: string): Promise<va_govFacilityDetail>;
+
+    /**
+     * VA forms matching a form number or words ("10-10EZ", "disability claim"): title, PDF link,
+     * revision date, pages
+     */
+    searchForms(query: string): Promise<va_govFormSearch>;
+
+    /**
+     * One VA form by number ("21-526EZ"): title, PDF link, issue and revision dates, pages, what
+     * it is for, related forms and the online alternative
+     */
+    getForm(number: string): Promise<va_govForm>;
   }
 }
 

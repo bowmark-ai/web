@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 2393b3bc85510c007448e335630a71485120b79f9a36f2f43bf297d1687282ce
-# 103 capabilities, 1029 providers, 6431 typed functions, 20 refused.
+# Manifest version: 2a5682b10aa4f1a604fc7be65d0546395aa47a71d6a92c73be50aff7a8c097b3
+# 103 capabilities, 1029 providers, 6434 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -52876,6 +52876,7 @@ class Prv_linkedin_LinkedinProfile_Out(TypedDict):
     url: str
     name: str
     headline: str | None
+    about: str | None
     badge: str | None
     location: str | None
     country: str | None
@@ -91713,6 +91714,59 @@ class Prv_va_gov_va_govFacility_Out_address_u0_Out(TypedDict):
     state: str
     zip: str
 
+class Prv_va_gov_va_govFacilityDetail_Out(TypedDict):
+    id: str
+    name: str
+    facilityType: str
+    classification: str | None
+    distanceMiles: float | None
+    address: Prv_va_gov_va_govFacilityDetail_Out_address_u0_Out | None
+    phone: str | None
+    hours: Mapping[str, str]
+    operatingStatus: str | None
+    website: str | None
+    lat: float | None
+    long: float | None
+    phones: Mapping[str, str]
+    visn: str | None
+    specialInstructions: list[str]
+    services: Mapping[str, list[str]]
+    waitTimes: list[Prv_va_gov_va_govFacilityDetail_Out_waitTimes_item_Out]
+    waitTimesAsOf: str | None
+    satisfaction: Mapping[str, float]
+    satisfactionAsOf: str | None
+
+class Prv_va_gov_va_govFacilityDetail_Out_address_u0_Out(TypedDict):
+    street: str
+    city: str
+    state: str
+    zip: str
+
+class Prv_va_gov_va_govFacilityDetail_Out_waitTimes_item_Out(TypedDict):
+    service: str
+    newPatientDays: float | None
+    establishedPatientDays: float | None
+
+class Prv_va_gov_va_govFormSearch_Out(TypedDict):
+    query: str
+    forms: list[Prv_va_gov_va_govForm_Out]
+    total: float
+
+class Prv_va_gov_va_govForm_Out(TypedDict):
+    number: str
+    title: str
+    pdfUrl: str | None
+    firstIssued: str | None
+    lastRevised: str | None
+    pages: float | None
+    usage: str | None
+    onlineToolUrl: str | None
+    detailsUrl: str | None
+    relatedForms: list[str]
+    benefitCategories: list[str]
+    administration: str | None
+    language: str | None
+
 class Prv_vagaro_BusinessArgs_In(TypedDict):
     business: str
 
@@ -127326,34 +127380,18 @@ class Prv_linkedin(Protocol):
         """
 
     async def getProfile(self, urlOrSlug: str, /) -> Prv_linkedin_LinkedinProfile_Out:
-        """Reads one member's public LinkedIn profile — name, headline, location, current title and
-        employer, full position history, education, and past organisations (board seats, prior
-        employers LinkedIn files under the same field as schools). Takes the profile URL
-        (`https://www.linkedin.com/in/williamhgates/`) or the bare slug ("williamhgates"). TWO
-        CONVENTIONS THAT LOOK LIKE BUGS AND ARE LINKEDIN'S OWN. (1) `headline` is the page's
-        `description`, which for most members is the opening of their About text cut with "…",
-        not the line under their name — LinkedIn does not serve that line to a logged-out reader
-        — and `badge` (a status like "Top Voice") comes from `disambiguatingDescription`. (2)
-        `education` and `pastOrganizations` are split out of ONE LinkedIn field (`alumniOf`)
-        that mixes schools and former employers/board seats, discriminated only by an internal
-        type marker never exposed here — a school stays a school, a past employer never gets
-        reported as one. `currentTitle`/`currentEmployer` are the first entry of `positions`,
-        which is null on a profile that publishes no positions at all — not every member does.
-        When LinkedIn MASKS a position title on an anonymous read, `currentTitle` and
-        `currentTitleSource` stay null: the anonymous headline can be truncated, prose, or a
-        former role, so it is never reported as a current position. Skills and certifications
-        are NOT returned in this version: they live in a separate DOM region this parse does not
-        read yet, and reporting empty arrays for a section that is really unread would be
-        indistinguishable from a member who has none. WHO IT CAN READ WITHOUT A SIGN-IN: anyone.
-        LinkedIn walls most members from an anonymous browser, so this reads the page LinkedIn
-        serves to link-preview clients instead (`readAs: "anonymous"` for the full public
-        record, `"preview"` for a thinner one with titles withheld). Some members' titles and
-        employers still come back hidden (`masked: true`); with a live LinkedIn sign-in this
-        re-reads exactly those members signed in (`readAs: "signed-in"`), and never asks you to
-        sign in. A slug nobody holds throws "no member at" (HTTP 404). `connections` is the
-        member's connection count where the page shows one. Throws rather than returning a
-        profile of nulls when the page does not render, because "this person has no name" and
-        "we could not read them" are opposite answers.
+        """Reads one member's public LinkedIn profile — name, the real headline under the name, the
+        About opening, location, current title and employer, full position history, education,
+        and past organisations. Takes the profile URL
+        (`https://www.linkedin.com/in/williamhgates/`) or the bare slug ("williamhgates").
+        `headline` comes from the full anonymous page's top card (with a name-prefixed `<title>`
+        fallback); `about` is the separate JSON-LD `description` opening. Preview reads and
+        masked members keep `headline: null` rather than promoting About text or an employer.
+        `badge` comes from `disambiguatingDescription`; education and past organisations are
+        split from LinkedIn's mixed `alumniOf` field. Skills and certifications are not
+        returned. LinkedIn walls most members from an anonymous browser, so this reads the page
+        served to link-preview clients instead. A slug nobody holds throws "no member at" (HTTP
+        404).
         """
 
     async def searchPeople(self, query: str | Prv_linkedin_searchPeople_query_u1_In, /) -> Prv_linkedin_LinkedinPeopleSearch_Out:
@@ -128901,7 +128939,9 @@ class Prv_mango(Protocol):
         shirt") and returns each product with variant sizes, sale and compare-at prices and
         per-size stock — filterable to a size, on-sale and in-stock only, paged past 60 with
         offset/nextOffset (hasMore says the category goes on), from the US store or the Canadian
-        one (country: "ca", CAD). The way in; returns the productId getProduct takes.
+        one (country: "ca", CAD). A query no category matches ("socks") name-matches up to 120
+        listed products per call, so zero hits with hasMore true is not a none: keep paging. The
+        way in; returns the productId getProduct takes.
         """
 
     async def getProduct(self, productId: str | Prv_mango_MangoProduct_In | Prv_mango_getProduct_productId_u2_In, /) -> Prv_mango_MangoProduct_Out:
@@ -146501,6 +146541,21 @@ class Prv_va_gov(Protocol):
         """VA facilities nearest a ZIP code or coordinates, nearest first ("20420" or { zip:
         "94107", type: "benefits" }): medical centers, clinics, benefits offices, Vet Centers,
         cemeteries, with address, phone, hours and miles away
+        """
+
+    async def getFacility(self, id: str, /) -> Prv_va_gov_va_govFacilityDetail_Out:
+        """One VA facility by id from findFacilities ("vha_688"): address, phone numbers, hours,
+        services, wait times and patient satisfaction
+        """
+
+    async def searchForms(self, query: str, /) -> Prv_va_gov_va_govFormSearch_Out:
+        """VA forms matching a form number or words ("10-10EZ", "disability claim"): title, PDF
+        link, revision date, pages
+        """
+
+    async def getForm(self, number: str, /) -> Prv_va_gov_va_govForm_Out:
+        """One VA form by number ("21-526EZ"): title, PDF link, issue and revision dates, pages,
+        what it is for, related forms and the online alternative
         """
 
 class Prv_vagaro(Protocol):
