@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 02b544615b6892fde26cc853a479203812ef07590f6c4e82ec549dee21cac4af
-// 103 capabilities, 1025 providers, 6448 typed functions, 20 refused.
+// Manifest version: 8f50f09ae0015f464c43a00e329fe60c2ee1c80b8154258015061cd0698659f8
+// 103 capabilities, 1026 providers, 6450 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -2053,7 +2053,7 @@ interface CallOptions {
 declare namespace BowmarkCapability_event_tickets {
   // ── Event tickets — the unit's own declarations, verbatim ──
 interface EventListing {
-  provider: string; // "eventbrite" | "eventim" | "ticketmaster"
+  provider: string; // "eventbrite" | "eventim" | "ticketmaster" | "seatgeek"
   id: string;
   name: string;
   url: string; // the ticket page on that site
@@ -2088,19 +2088,21 @@ interface CallOptions {
 
   /**
    * Finds live events with tickets on sale — concerts, shows, performances — by artist or
-   * keyword and an optional city, across Eventbrite, Eventim (eventim.de) and Ticketmaster,
-   * merged into one list with date, venue, lowest price where the site shows one, and the ticket
-   * page link. No login, no purchase.
+   * keyword and an optional city, across Eventbrite, Eventim (eventim.de), Ticketmaster and
+   * SeatGeek (pro sports games, e.g. a team name like "Toronto Raptors"), merged into one list
+   * with date, venue, lowest price where the site shows one, and the ticket page link. No login,
+   * no purchase.
    */
   interface Unit {
     /**
      * Searches event-ticket listings by artist, show or keyword, optionally in one city —
      * `bowmark.event_tickets.search({ query: "jazz", location: "New York, NY" })`. Fans out to
-     * Eventbrite (only when a location is given), Eventim and Ticketmaster (a query such as
-     * "concerts", "sports" or "theater" with a location reads that city's category on
-     * Ticketmaster; an artist or team is searched by name and kept to the location's city), and
-     * returns every match with its name, start, venue, city, lowest price (Eventim only),
-     * availability and ticket page url. `warnings` names any site skipped or that did not answer.
+     * Eventbrite (only when a location is given), Eventim, SeatGeek (pro sports: a team name
+     * works) and Ticketmaster (a query such as "concerts", "sports" or "theater" with a location
+     * reads that city's category on Ticketmaster; an artist or team is searched by name and kept
+     * to the location's city), and returns every match with its name, start, venue, city, lowest
+     * price (Eventim only), availability and ticket page url. `warnings` names any site skipped or
+     * that did not answer.
      */
     search(args: string | EventTicketsArgs, options?: CallOptions): Promise<event_ticketsResult>;
   }
@@ -57111,7 +57113,7 @@ interface EnergyConsumptionResult {
 }
 
 declare namespace BowmarkProvider_fmb_org_uk {
-  // ── FMB — Federation of Master Builders (Find a Builder) — the unit's own declarations, verbatim ──
+  // ── FMB — browse and search UK builders (Federation of Master Builders) — the unit's own declarations, verbatim ──
 interface FmbBuilderHit {
   position: number; // 1-based rank across all pages, in FMB's own order
   builderId: string; // pass to getBuilder
@@ -57171,9 +57173,10 @@ interface FmbPlace {
    */
   interface Unit {
     /**
-     * Finds FMB member builders by UK location (town or postcode), trade or builder name, 20 a
-     * page, with FMB's own total and filters for availability, TrustMark, 4 stars+ and award
-     * winners.
+     * Lists FMB's vetted UK member builders, 20 a page with FMB's own total: call with no
+     * arguments to browse the national directory (trade Builder, nationwide, about 6,000), or
+     * narrow by town or postcode, trade or builder name, plus availability, TrustMark, 4 stars+
+     * and award filters.
      */
     searchBuilders(args: {location?: string /* UK town as searchPlaces suggests, or a full postcode */, trade?: string /* a trade name or slug from listTrades */, name?: string /* part of a builder name; FMB searches the whole UK */, greatAvailability?: boolean, trustmarkOnly?: boolean, fourStarsPlus?: boolean, awardWinnersOnly?: boolean, page?: number /* from 1; 20 builders a page */}): Promise<FmbSearchResult>;
 
@@ -138410,6 +138413,87 @@ interface UniqloProduct {
      * from the hit's own store), or a uniqlo.com/us or /ca product url.
      */
     getProduct(product: string | {productId: string, priceGroup?: string, market?: "com" | "ca", country?: "us" | "ca"} | UniqloSearchHit): Promise<UniqloProduct>;
+  }
+}
+
+declare namespace BowmarkProvider_united {
+  // ── United Airlines — the unit's own declarations, verbatim ──
+interface UnitedAirport {
+  code: string; // IATA, e.g. SFO
+  name: string | null; // e.g. "SAN FRANCISCO INTL"
+  city: string | null;
+}
+
+interface UnitedFlightLeg {
+  flightNumber: string; // marketing flight number
+  carrier: string | null; // operating airline code, e.g. UA
+  operatedBy: string | null;
+  from: UnitedAirport;
+  to: UnitedAirport;
+  scheduledDeparture: string | null; // airport-local, YYYY-MM-DDTHH:mm:ss
+  scheduledArrival: string | null; // airport-local, YYYY-MM-DDTHH:mm:ss
+  estimatedDeparture: string | null;
+  estimatedArrival: string | null;
+  departureDelayMinutes: number | null;
+  arrivalDelayMinutes: number | null;
+  departureGate: string | null;
+  arrivalGate: string | null;
+  departureTerminal: string | null;
+  aircraft: string | null; // e.g. "Boeing 777-200ER"
+  tailNumber: string | null;
+  status: string | null; // United's own text, e.g. "On Schedule", "Delayed"
+  departureStatus: string | null;
+  arrivalStatus: string | null;
+}
+
+interface UnitedFlightStatusArgs {
+  flightNumber: string; // e.g. "1205" or "UA1205"
+  date: string; // YYYY-MM-DD
+}
+
+interface UnitedFlightStatus {
+  flightNumber: string;
+  date: string;
+  legs: UnitedFlightLeg[]; // one per hop; a multi-stop flight has several
+}
+
+interface UnitedRouteStatusArgs {
+  from: string; // origin IATA, e.g. SFO
+  to: string; // destination IATA, e.g. EWR
+  date: string; // YYYY-MM-DD
+  limit?: number; // max flights returned, default 50
+}
+
+interface UnitedRouteFlight {
+  durationMinutes: number | null;
+  legs: UnitedFlightLeg[]; // more than one when the itinerary connects
+}
+
+interface UnitedRouteStatus {
+  from: string;
+  to: string;
+  date: string;
+  total: number;
+  flights: UnitedRouteFlight[];
+}
+
+  /**
+   * United Airlines' own live flight status: by flight number and date, or every United flight
+   * between two airports on a date, with scheduled and estimated times, delays, gates, terminal
+   * and aircraft.
+   */
+  interface Unit {
+    /**
+     * Live status of one United flight on a date by flight number: scheduled and estimated times,
+     * gates, terminal, aircraft and United's own status text per leg.
+     */
+    getFlightStatus(args: UnitedFlightStatusArgs): Promise<UnitedFlightStatus>;
+
+    /**
+     * Every United flight between two airports on a date with live status, times, gates and
+     * aircraft. total 0 means United lists none for that route and date.
+     */
+    searchFlightStatus(args: UnitedRouteStatusArgs): Promise<UnitedRouteStatus>;
   }
 }
 
@@ -627855,6 +627939,7 @@ interface BowmarkProviders {
   unihomes_co_uk: BowmarkProvider_unihomes_co_uk.Unit;
   unipv_elearning: BowmarkProvider_unipv_elearning.Unit;
   uniqlo: BowmarkProvider_uniqlo.Unit;
+  united: BowmarkProvider_united.Unit;
   unsplash: BowmarkProvider_unsplash.Unit;
   upkeepstl_com: BowmarkProvider_upkeepstl_com.Unit;
   ups: BowmarkProvider_ups.Unit;

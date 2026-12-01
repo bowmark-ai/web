@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 02b544615b6892fde26cc853a479203812ef07590f6c4e82ec549dee21cac4af
-# 103 capabilities, 1025 providers, 6420 typed functions, 20 refused.
+# Manifest version: 8f50f09ae0015f464c43a00e329fe60c2ee1c80b8154258015061cd0698659f8
+# 103 capabilities, 1026 providers, 6422 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -90635,6 +90635,70 @@ class Prv_uniqlo_UniqloSku_Out(TypedDict):
     quantity: float | None
     status: str | None
 
+class Prv_united_UnitedFlightStatusArgs_In(TypedDict):
+    flightNumber: str
+    date: str
+
+class Prv_united_UnitedFlightStatus_Out(TypedDict):
+    flightNumber: str
+    date: str
+    legs: list[Prv_united_UnitedFlightLeg_Out]
+
+Prv_united_UnitedFlightLeg_Out = TypedDict(
+    "Prv_united_UnitedFlightLeg_Out",
+    {
+    "flightNumber": str,
+    "carrier": str | None,
+    "operatedBy": str | None,
+    "from": Prv_united_UnitedAirport_Out,
+    "to": Prv_united_UnitedAirport_Out,
+    "scheduledDeparture": str | None,
+    "scheduledArrival": str | None,
+    "estimatedDeparture": str | None,
+    "estimatedArrival": str | None,
+    "departureDelayMinutes": float | None,
+    "arrivalDelayMinutes": float | None,
+    "departureGate": str | None,
+    "arrivalGate": str | None,
+    "departureTerminal": str | None,
+    "aircraft": str | None,
+    "tailNumber": str | None,
+    "status": str | None,
+    "departureStatus": str | None,
+    "arrivalStatus": str | None,
+    },
+)
+
+class Prv_united_UnitedAirport_Out(TypedDict):
+    code: str
+    name: str | None
+    city: str | None
+
+Prv_united_UnitedRouteStatusArgs_In = TypedDict(
+    "Prv_united_UnitedRouteStatusArgs_In",
+    {
+    "from": str,
+    "to": str,
+    "date": str,
+    "limit": NotRequired[float],
+    },
+)
+
+Prv_united_UnitedRouteStatus_Out = TypedDict(
+    "Prv_united_UnitedRouteStatus_Out",
+    {
+    "from": str,
+    "to": str,
+    "date": str,
+    "total": float,
+    "flights": list[Prv_united_UnitedRouteFlight_Out],
+    },
+)
+
+class Prv_united_UnitedRouteFlight_Out(TypedDict):
+    durationMinutes: float | None
+    legs: list[Prv_united_UnitedFlightLeg_Out]
+
 class Prv_unsplash_UnsplashSearchResult_Out(TypedDict):
     total: float
     photos: list[Prv_unsplash_UnsplashPhoto_Out]
@@ -100646,20 +100710,21 @@ class Cap_event_space_quote(Protocol):
 
 class Cap_event_tickets(Protocol):
     """Finds live events with tickets on sale — concerts, shows, performances — by artist or
-    keyword and an optional city, across Eventbrite, Eventim (eventim.de) and Ticketmaster,
-    merged into one list with date, venue, lowest price where the site shows one, and the
-    ticket page link. No login, no purchase.
+    keyword and an optional city, across Eventbrite, Eventim (eventim.de), Ticketmaster and
+    SeatGeek (pro sports games, e.g. a team name like "Toronto Raptors"), merged into one
+    list with date, venue, lowest price where the site shows one, and the ticket page link.
+    No login, no purchase.
     """
 
     async def search(self, args: str | Cap_event_tickets_EventTicketsArgs_In, options: Cap_event_tickets_CallOptions_In | None = None, /) -> Cap_event_tickets_event_ticketsResult_Out:
         """Searches event-ticket listings by artist, show or keyword, optionally in one city —
         `bowmark.event_tickets.search({ query: "jazz", location: "New York, NY" })`. Fans out to
-        Eventbrite (only when a location is given), Eventim and Ticketmaster (a query such as
-        "concerts", "sports" or "theater" with a location reads that city's category on
-        Ticketmaster; an artist or team is searched by name and kept to the location's city),
-        and returns every match with its name, start, venue, city, lowest price (Eventim only),
-        availability and ticket page url. `warnings` names any site skipped or that did not
-        answer.
+        Eventbrite (only when a location is given), Eventim, SeatGeek (pro sports: a team name
+        works) and Ticketmaster (a query such as "concerts", "sports" or "theater" with a
+        location reads that city's category on Ticketmaster; an artist or team is searched by
+        name and kept to the location's city), and returns every match with its name, start,
+        venue, city, lowest price (Eventim only), availability and ticket page url. `warnings`
+        names any site skipped or that did not answer.
         """
 
 class Cap_flights(Protocol):
@@ -118769,9 +118834,10 @@ class Prv_fmb_org_uk(Protocol):
     """
 
     async def searchBuilders(self, args: Prv_fmb_org_uk_searchBuilders_args_In, /) -> Prv_fmb_org_uk_FmbSearchResult_Out:
-        """Finds FMB member builders by UK location (town or postcode), trade or builder name, 20 a
-        page, with FMB's own total and filters for availability, TrustMark, 4 stars+ and award
-        winners.
+        """Lists FMB's vetted UK member builders, 20 a page with FMB's own total: call with no
+        arguments to browse the national directory (trade Builder, nationwide, about 6,000), or
+        narrow by town or postcode, trade or builder name, plus availability, TrustMark, 4
+        stars+ and award filters.
         """
 
     async def getBuilder(self, args: Prv_fmb_org_uk_getBuilder_args_In, /) -> Prv_fmb_org_uk_FmbBuilder_Out:
@@ -145778,6 +145844,22 @@ class Prv_uniqlo(Protocol):
         search hit (read from the hit's own store), or a uniqlo.com/us or /ca product url.
         """
 
+class Prv_united(Protocol):
+    """United Airlines' own live flight status: by flight number and date, or every United
+    flight between two airports on a date, with scheduled and estimated times, delays,
+    gates, terminal and aircraft.
+    """
+
+    async def getFlightStatus(self, args: Prv_united_UnitedFlightStatusArgs_In, /) -> Prv_united_UnitedFlightStatus_Out:
+        """Live status of one United flight on a date by flight number: scheduled and estimated
+        times, gates, terminal, aircraft and United's own status text per leg.
+        """
+
+    async def searchFlightStatus(self, args: Prv_united_UnitedRouteStatusArgs_In, /) -> Prv_united_UnitedRouteStatus_Out:
+        """Every United flight between two airports on a date with live status, times, gates and
+        aircraft. total 0 means United lists none for that route and date.
+        """
+
 class Prv_unsplash(Protocol):
     """Stock photos by keyword from Unsplash — image URLs at every size, photographer credit,
     and whether each photo is free or Unsplash+.
@@ -151808,6 +151890,7 @@ class BowmarkProviders(Protocol):
     unihomes_co_uk: Prv_unihomes_co_uk
     unipv_elearning: Prv_unipv_elearning
     uniqlo: Prv_uniqlo
+    united: Prv_united
     unsplash: Prv_unsplash
     upkeepstl_com: Prv_upkeepstl_com
     ups: Prv_ups
