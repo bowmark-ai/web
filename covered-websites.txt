@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 153,010 sites, generated 2026-12-01.
+# Every website Bowmark covers: 153,019 sites, generated 2026-12-01.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -45918,7 +45918,7 @@ albayanperfumes.com	albayanperfumes.com	14
 albayanplast.com	AlBayanPlast	6
 albeebaby.com	albeebaby.com	16
 alberoartesanos.myshopify.com	Albero Artesanos Shop	10
-alberoshop.it	alberoshop.it	1
+alberoshop.it	alberoshop.it	14
 alberson58.myshopify.com	Alberson Racing LLC #58	10
 albert-gonzales-art.myshopify.com	Albert Gonzales Art	10
 albert-lee.myshopify.com	Albert Lee: Online Store	10
@@ -49820,6 +49820,7 @@ asever.com	asever.com	1
 asf-2.myshopify.com	ASF Sports & Outdoors	10
 asfo.store	asfo.store	14
 asgarimanutrition.com	Asgarima Nutrition	6
+ash.coffee	ash.coffee	16
 ash.vn	ash.vn	14
 ash1312.myshopify.com	ash1312	10
 asha-project.myshopify.com	Asha Project	10
@@ -50595,6 +50596,7 @@ aurabeautyclub.com.br	aurabeautyclub.com.br	14
 aurabenaras.com	aurabenaras.com	14
 auraestelle.com	auraestelle.com	14
 aurafashionista.com	Aura Fashionista	6
+aurafraganciastienda.com	aurafraganciastienda.com	8
 aurafragrance.com	aurafragrance.com	14
 auraframes.com	Aura Frames US 🇺🇸	10
 aurafy.myshopify.com	Aurafy	10
@@ -56642,7 +56644,7 @@ bottleeden.myshopify.com	Bottleeden	10
 bottlehead.com	bottlehead.com	14
 bottlehouse-seattle.myshopify.com	Bottlehouse	10
 bottleneckgallery.com	bottleneckgallery.com	16
-bottleofitaly.com	bottleofitaly.com	14
+bottleofitaly.com	bottleofitaly.com	1
 bottlesquare.myshopify.com	BottleSquare	10
 bottleyourbrand.com	bottleyourbrand.com	7
 bottli.com	Bottli Wines	4
@@ -67014,6 +67016,7 @@ dance-this-way.myshopify.com	Dance This Way	10
 danceandsway.com	danceandsway.com	14
 dancedress1989.myshopify.com	デザインルーム中川	10
 danceforce.myshopify.com	Dance Force	10
+dancegrove.com	dancegrove.com	5
 dancemidisamples.com	Dance Midi Samples	6
 dancemoodstore.myshopify.com	MOOD Store	10
 dancemusicproduction.com	Dance Music Production	6
@@ -76880,6 +76883,7 @@ finding-our-power-together.myshopify.com	Finding Our Power Together	10
 finding-westport-shop.myshopify.com	Findingwestportshop	10
 findingnyan-3.myshopify.com	findingnyan!	10
 findingsmarket.myshopify.com	Findings Market	10
+findipv6.com	findipv6.com	1
 findkeep.love	findkeep.love	14
 findlakerentals.com	Find Lake Rentals	6
 findlay-rowe-designs.myshopify.com	Findlay Rowe Designs	10
@@ -81203,6 +81207,7 @@ giftstome.co.uk	GiftsToMe	6
 giftstopakistan.com	Gifts to Pakistan	6
 gifttree.com	GiftTree	11
 giftwareengravers.co.nz	Giftware & Engravers	6
+giftwiki.kr	giftwiki.kr	5
 giftworkspremium.com	GiftWorksPremium	6
 giftywrap.myshopify.com	GiftyWrap	10
 giga.ba	GIGA.ba	24
@@ -101495,6 +101500,7 @@ magculture.com	magculture.com	16
 magdala-gift-shop.myshopify.com	Magdala Gift Shop	10
 mageasy.tw	mageasy.tw	16
 magedok-shop.myshopify.com	magedok-shop	10
+magefan.com	magefan.com	8
 magen-avot.myshopify.com	Magen Avot	10
 magenative.myshopify.com	MageNative	10
 magenta-studio-photo.myshopify.com	Magenta Photo	10
@@ -107465,6 +107471,7 @@ mtixtl.com	mtixtl.com	14
 mtjamerican.myshopify.com	MTJAmerican	10
 mtjonline.com	mtjonline.com	14
 mtlgroup.us	MTL Group	6
+mtmograph.com	mtmograph.com	14
 mtmograph.myshopify.com	Mt. Mograph	10
 mtn-c.com	MTN Consulting	6
 mtn-topoutdoors-everything-outdoors-store.myshopify.com	MTN.TopOutdoors Everything outdoors Store	10
@@ -120614,6 +120621,7 @@ quinnieshop.myshopify.com	quinnie shop	10
 quinta-das-lavandas.myshopify.com	Quinta das Lavandas™	10
 quintadb.com	quintadb.com	159
 quintanarootri.com	quintanarootri.com	16
+quintessay.com	quintessay.com	2
 quintessencefrance.com	quintessencefrance.com	14
 quintoandar.com.br	QuintoAndar	3
 quintonbobbitt.myshopify.com	TheVoxBox	10
@@ -121342,7 +121350,7 @@ raw-food-factory.myshopify.com	Raw Food Factory	10
 raw58.dk	RAW58.dk	24
 rawaromachem.com	rawaromachem.com	14
 rawartt.myshopify.com	RawArtt	10
-rawayat.com.pk	rawayat.com.pk	1
+rawayat.com.pk	rawayat.com.pk	14
 rawayi.com	rawayi.com	1
 rawbare.com	rawbare.com	1
 rawbyearth.myshopify.com	Raw By Earth	10
@@ -131659,7 +131667,7 @@ solaworld.in	solaworld.in	14
 solbeautyandcare.com.mx	solbeautyandcare.com.mx	16
 soldanet.com	soldanet.com	8
 soldat.fr	soldat.fr	14
-soldejaneiro.com	Sol de Janeiro	11
+soldejaneiro.com	Sol de Janeiro	26
 solderconnection.com	Solder Connection	6
 solderstick.com	solderstick.com	14
 soldiers-for-jesus-m-c.myshopify.com	SFJMC Support	10
@@ -139510,7 +139518,7 @@ thefitinstitute.com	The FIT Institute	6
 thefitville.com	thefitville.com	14
 thefitville.de	thefitville.de	14
 thefitville.uk	thefitville.uk	14
-thefixers.gr	thefixers.gr	1
+thefixers.gr	thefixers.gr	14
 theflairblonde.myshopify.com	The Flair Blonde	10
 theflamingcandle.com	theflamingcandle.com	14
 theflashcentre.com	theflashcentre.com	14
@@ -146836,6 +146844,7 @@ videobooths360.co.uk	Video Booths 360	6
 videoconnex.myshopify.com	VideoConnex	10
 videogamedepotak.com	Video Game Depot	6
 videogamesplus.ca	videogamesplus.ca	14
+videogametrader.ca	videogametrader.ca	14
 videogametrader.com	videogametrader.com	16
 videoguys.com	videoguys.com	1
 videonorm.co.uk	Videonorm	6
@@ -149271,7 +149280,7 @@ wewondercompany.myshopify.com	Wonder Beans	10
 weworewhat.com	weworewhat.com	14
 wewrapcaskets.com	We Wrap Caskets	6
 wexler-of-california.myshopify.com	Goodness Goods	10
-wexor.tv	wexor.tv	14
+wexor.tv	wexor.tv	1
 weyz-clothing.myshopify.com	Weyz Clothing	10
 wf002.myshopify.com	Smart+Simple	10
 wfac.org.au	Fremantle Arts Centre eCommerce	6

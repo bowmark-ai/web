@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 153,010 sites, generated 2026-12-01.
+# Every website Bowmark covers and the functions it has: 153,019 sites, generated 2026-12-01.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -52883,6 +52883,7 @@ asever.com	8b50d914
 asf-2.myshopify.com	a9af6443
 asfo.store	4479a458
 asgarimanutrition.com	bb34c1bd
+ash.coffee	da39a3ee
 ash.vn	da39a3ee
 ash1312.myshopify.com	a9af6443
 asha-project.myshopify.com	a9af6443
@@ -53658,6 +53659,7 @@ aurabeautyclub.com.br	4479a458
 aurabenaras.com	4479a458
 auraestelle.com	4479a458
 aurafashionista.com	bb34c1bd
+aurafraganciastienda.com	da39a3ee
 aurafragrance.com	4479a458
 auraframes.com	a9af6443
 aurafy.myshopify.com	a9af6443
@@ -70077,6 +70079,7 @@ dance-this-way.myshopify.com	a9af6443
 danceandsway.com	4479a458
 dancedress1989.myshopify.com	a9af6443
 danceforce.myshopify.com	a9af6443
+dancegrove.com	da39a3ee
 dancemidisamples.com	bb34c1bd
 dancemoodstore.myshopify.com	a9af6443
 dancemusicproduction.com	bb34c1bd
@@ -79943,6 +79946,7 @@ finding-our-power-together.myshopify.com	a9af6443
 finding-westport-shop.myshopify.com	a9af6443
 findingnyan-3.myshopify.com	a9af6443
 findingsmarket.myshopify.com	a9af6443
+findipv6.com	da39a3ee
 findkeep.love	da39a3ee
 findlakerentals.com	bb34c1bd
 findlay-rowe-designs.myshopify.com	a9af6443
@@ -84266,6 +84270,7 @@ giftstome.co.uk	bb34c1bd
 giftstopakistan.com	bb34c1bd
 gifttree.com	a9af6443
 giftwareengravers.co.nz	bb34c1bd
+giftwiki.kr	da39a3ee
 giftworkspremium.com	bb34c1bd
 giftywrap.myshopify.com	a9af6443
 giga.ba	b1550f0a
@@ -104558,6 +104563,7 @@ magculture.com	37007769
 magdala-gift-shop.myshopify.com	a9af6443
 mageasy.tw	37007769
 magedok-shop.myshopify.com	a9af6443
+magefan.com	da39a3ee
 magen-avot.myshopify.com	a9af6443
 magenative.myshopify.com	a9af6443
 magenta-studio-photo.myshopify.com	a9af6443
@@ -110528,6 +110534,7 @@ mtixtl.com	4479a458
 mtjamerican.myshopify.com	a9af6443
 mtjonline.com	4479a458
 mtlgroup.us	bb34c1bd
+mtmograph.com	da39a3ee
 mtmograph.myshopify.com	a9af6443
 mtn-c.com	bb34c1bd
 mtn-topoutdoors-everything-outdoors-store.myshopify.com	a9af6443
@@ -123677,6 +123684,7 @@ quinnieshop.myshopify.com	a9af6443
 quinta-das-lavandas.myshopify.com	a9af6443
 quintadb.com	da39a3ee
 quintanarootri.com	37007769
+quintessay.com	da39a3ee
 quintessencefrance.com	da39a3ee
 quintoandar.com.br	7562d720
 quintonbobbitt.myshopify.com	a9af6443
@@ -149899,6 +149907,7 @@ videobooths360.co.uk	bb34c1bd
 videoconnex.myshopify.com	a9af6443
 videogamedepotak.com	bb34c1bd
 videogamesplus.ca	4479a458
+videogametrader.ca	da39a3ee
 videogametrader.com	da39a3ee
 videoguys.com	4479a458
 videonorm.co.uk	bb34c1bd
