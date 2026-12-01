@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b66dbf465a856f7f16917408e2c60b695da3540f74922d85d7679ecf2210534c
-# 103 capabilities, 1027 providers, 6425 typed functions, 20 refused.
+# Manifest version: 2393b3bc85510c007448e335630a71485120b79f9a36f2f43bf297d1687282ce
+# 103 capabilities, 1029 providers, 6431 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -2037,6 +2037,8 @@ class Cap_job_search_AtCompanyArgs_In(TypedDict):
     query: NotRequired[str]
     location: NotRequired[str]
     maxJobs: NotRequired[float]
+    details: NotRequired[bool | float]
+    payFromIndeed: NotRequired[bool]
 
 class Cap_job_search_CompanyJobsResult_Out(TypedDict):
     company: str | None
@@ -2049,6 +2051,7 @@ class Cap_job_search_CompanyJobsResult_Out(TypedDict):
     jobs: list[Cap_job_search_CompanyJob_Out]
     alsoFound: list[Cap_job_search_CompanyJobsResult_Out_alsoFound_item_Out]
     pagesChecked: list[str]
+    enrichment: Cap_job_search_CompanyJobsResult_Out_enrichment_u0_Out | None
     warnings: list[str]
 
 class Cap_job_search_CompanyJob_Out(TypedDict):
@@ -2065,6 +2068,8 @@ class Cap_job_search_CompanyJob_Out(TypedDict):
     salaryMax: float | None
     salaryCurrency: str | None
     salaryPeriod: str | None
+    salarySource: Literal["posting"] | Literal["indeed"] | None
+    workHours: str | None
     id: str | None
     shift: list[str]
     requiresAccountToApply: bool | None
@@ -2075,6 +2080,26 @@ class Cap_job_search_CompanyJobsResult_Out_alsoFound_item_Out(TypedDict):
     boardToken: str
     boardUrl: str
     total: float
+
+class Cap_job_search_CompanyJobsResult_Out_enrichment_u0_Out(TypedDict):
+    details: Cap_job_search_CompanyJobsResult_Out_enrichment_u0_Out_details_u0_Out | None
+    indeed: Cap_job_search_CompanyJobsResult_Out_enrichment_u0_Out_indeed_u0_Out | None
+
+class Cap_job_search_CompanyJobsResult_Out_enrichment_u0_Out_details_u0_Out(TypedDict):
+    pagesRead: float
+    filled: Cap_job_search_CompanyJobsResult_Out_enrichment_u0_Out_details_u0_Out_filled_Out
+
+class Cap_job_search_CompanyJobsResult_Out_enrichment_u0_Out_details_u0_Out_filled_Out(TypedDict):
+    postedAt: float
+    employmentType: float
+    workHours: float
+    salary: float
+
+class Cap_job_search_CompanyJobsResult_Out_enrichment_u0_Out_indeed_u0_Out(TypedDict):
+    searches: list[str]
+    listingsWithPay: float
+    matched: float
+    ambiguous: float
 
 class Cap_kenya_fuel_prices_kenya_fuel_pricesResult_Out(TypedDict):
     prices: list[Cap_kenya_fuel_prices_FuelPrice_Out]
@@ -26948,6 +26973,63 @@ class Prv_datareportal_DatareportalReport_Out(TypedDict):
     headlines: list[str]
     sections: list[str]
 
+class Prv_dati_lombardia_SearchDatasetsArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+
+class Prv_dati_lombardia_dati_lombardiaSearchResult_Out(TypedDict):
+    total: float | None
+    datasets: list[Prv_dati_lombardia_dati_lombardiaDataset_Out]
+
+class Prv_dati_lombardia_dati_lombardiaDataset_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    category: str | None
+    attribution: str | None
+    updatedAt: str | None
+    dataUpdatedAt: str | None
+    columnNames: list[str]
+    url: str
+
+class Prv_dati_lombardia_GetDatasetArgs_In(TypedDict):
+    datasetId: str
+
+class Prv_dati_lombardia_dati_lombardiaDatasetDetail_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    category: str | None
+    license: str | None
+    attribution: str | None
+    tags: list[str]
+    createdAt: str | None
+    dataUpdatedAt: str | None
+    columns: list[Prv_dati_lombardia_dati_lombardiaColumn_Out]
+    url: str
+
+class Prv_dati_lombardia_dati_lombardiaColumn_Out(TypedDict):
+    fieldName: str
+    label: str | None
+    type: str | None
+    description: str | None
+
+class Prv_dati_lombardia_QueryDatasetArgs_In(TypedDict):
+    datasetId: str
+    select: NotRequired[str]
+    where: NotRequired[str]
+    group: NotRequired[str]
+    order: NotRequired[str]
+    filters: NotRequired[Mapping[str, str | float]]
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+
+class Prv_dati_lombardia_dati_lombardiaQueryResult_Out(TypedDict):
+    datasetId: str
+    rows: list[Mapping[str, Any]]
+    soql: Mapping[str, str]
+
 class Prv_davidsonhomes_DavidsonhomesRegionSummary_Out(TypedDict):
     id: str
     title: str
@@ -45516,6 +45598,16 @@ class Prv_huffpost_HuffpostHoroscope_Out_weekly_u0_Out(TypedDict):
 class Prv_huffpost_HuffpostHoroscope_Out_monthly_u0_Out(TypedDict):
     title: str
     text: str
+
+class Prv_huffpost_SubscribeToNewsletterArgs_In(TypedDict):
+    email: str
+    newsletter: str
+
+class Prv_huffpost_SubscribeToNewsletterResult_Out(TypedDict):
+    subscribed: bool
+    email: str
+    newsletter: str
+    name: str
 
 class Prv_huffpost_HuffpostNewsletterList_Out(TypedDict):
     newsletters: list[Prv_huffpost_HuffpostNewsletter_Out]
@@ -64436,6 +64528,24 @@ class Prv_pallet2ship_Pallet2ShipQuote_Out(TypedDict):
     transit: str | None
     estimatedDelivery: str | None
 
+class Prv_paramountplus_getTrendingArgs_In(TypedDict):
+    limit: NotRequired[float]
+
+class Prv_paramountplus_getTrendingResult_Out(TypedDict):
+    titles: list[Prv_paramountplus_trendingTitle_Out]
+
+class Prv_paramountplus_trendingTitle_Out(TypedDict):
+    position: float
+    title: str
+    kind: Literal["show"] | Literal["movie"]
+    showId: float | None
+    slug: str | None
+    path: str | None
+    description: str | None
+    genre: str | None
+    brand: str | None
+    image: str | None
+
 class Prv_paramountplus_getShowArgs_In(TypedDict):
     slug: str
 
@@ -77309,6 +77419,25 @@ class Prv_skyscanner_SkyscannerLeg_Out(TypedDict):
     stops: float
     airlines: list[str]
     flightNumbers: list[str]
+
+class Prv_slack_SlackPricing_Out(TypedDict):
+    url: str
+    plans: list[Prv_slack_SlackPlan_Out]
+
+class Prv_slack_SlackPlan_Out(TypedDict):
+    code: str
+    name: str
+    description: str | None
+    monthlyPrice: float | None
+    annualPrice: float | None
+    promoPrice: float | None
+    promo: str | None
+    currency: str
+    priceNote: str
+    contactSales: bool
+    features: list[str]
+    notIncluded: list[str]
+    signupUrl: str | None
 
 class Prv_sleeper_SleeperNFLState_Out(TypedDict):
     week: float
@@ -100271,14 +100400,15 @@ class Cap_browser_agent(Protocol):
         — it is not a bot wall and not evidence the site refused anything. `error` starting
         `connection_failed: ` is also BOWMARK's own side: the browser's network path never
         reached the site at all (a proxy/tunnel error), so it is not the site answering and a
-        retry — optionally with a different `proxyCountry` on a fresh `start` — may simply
-        succeed. `error` starting `site_unreachable: ` is the opposite case: the address the
-        browser was loading does not exist in DNS, so the site is gone from that address and no
-        retry or `proxyCountry` will help. `error` starting `site_certificate_invalid: ` is the
-        site's own TLS certificate being expired or invalid — the site's fault, not Bowmark's,
-        and no retry or `proxyCountry` will help. Pass the previous `cursor` for only new steps,
-        and `waitMs` (≤ 45000 — kept under the ~60s at which most chat clients kill a tool call)
-        to wait for a change instead of polling tightly.
+        fresh `start` with backend `browser_use` and a different `proxyCountry` may simply
+        succeed (only that backend applies `proxyCountry`). `error` starting `site_unreachable:
+        ` is the opposite case: the address the browser was loading does not exist in DNS, so
+        the site is gone from that address and no retry or `proxyCountry` will help. `error`
+        starting `site_certificate_invalid: ` is the site's own TLS certificate being expired or
+        invalid — the site's fault, not Bowmark's, and no retry or `proxyCountry` will help.
+        Pass the previous `cursor` for only new steps, and `waitMs` (≤ 45000 — kept under the
+        ~60s at which most chat clients kill a tool call) to wait for a change instead of
+        polling tightly.
         """
 
     async def send(self, id: str, message: str, options: Cap_browser_agent_SendBrowserAgentOptions_In | None = None, /) -> Cap_browser_agent_SendBrowserAgentResult_Out:
@@ -101214,8 +101344,13 @@ class Cap_job_search(Protocol):
         own domain, which `url` supplies; the result then says so. Otherwise it comes back with
         a warning that it may be a different company with the same name, so check `company`
         before you use it. `query` / `location` filter by title/department words and location
-        text. Throws when no supported ATS is found, naming what it checked — an ATS it does not
-        support, or a careers page that loads jobs only in the browser, is the usual reason.
+        text. A board list often leaves `postedAt` and pay blank: `details: true` reads each
+        job's own page and fills only the blanks from its JobPosting data, and `payFromIndeed:
+        true` fills blank pay from the same employer's Indeed listing when title and city match
+        (`salarySource` says which). Neither ever fails the call; what they could not do is in
+        `warnings`. Throws when no supported ATS is found, naming what it checked — an ATS it
+        does not support, or a careers page that loads jobs only in the browser, is the usual
+        reason.
         """
 
 class Cap_kenya_fuel_prices(Protocol):
@@ -114201,6 +114336,30 @@ class Prv_datareportal(Protocol):
         paragraphs and the section list.
         """
 
+class Prv_dati_lombardia(Protocol):
+    """Search Regione Lombardia's open-data portal (municipal waste, health, environment,
+    transport datasets), read a dataset's columns, and query its rows with SoQL.
+    """
+
+    async def searchDatasets(self, args: str | Prv_dati_lombardia_SearchDatasetsArgs_In, /) -> Prv_dati_lombardia_dati_lombardiaSearchResult_Out:
+        """Search dati.lombardia.it's dataset catalog by keyword (e.g. "raccolta differenziata",
+        "ospedali", a comune name); returns each dataset's id (for getDataset and queryDataset),
+        name, description, category, column names and last-update dates, plus the total match
+        count.
+        """
+
+    async def getDataset(self, args: str | Prv_dati_lombardia_GetDatasetArgs_In, /) -> Prv_dati_lombardia_dati_lombardiaDatasetDetail_Out:
+        """Read one dati.lombardia.it dataset's own metadata by id (or its dataset URL): name,
+        description, category, license, tags, update dates, and every column's SoQL field name,
+        type and description.
+        """
+
+    async def queryDataset(self, args: Prv_dati_lombardia_QueryDatasetArgs_In, /) -> Prv_dati_lombardia_dati_lombardiaQueryResult_Out:
+        """Read rows from one dati.lombardia.it dataset by id with SoQL: $select, $where, $group,
+        $order, limit/offset, or simple exact-match filters; the same data as
+        /resource/<id>.json, parsed into rows.
+        """
+
 class Prv_davidsonhomes(Protocol):
     """Reads Davidson Homes' own 'Find Your Home' search — all live market regions, one
     region's communities with real price/bed/sqft ranges and availability status, one
@@ -117874,7 +118033,7 @@ class Prv_facebook(Protocol):
     async def listEvents(self, args: Prv_facebook_ListEventsArgs_In, opts: ConnectionOption | None = None, /) -> list[Prv_facebook_FacebookEventSummary_Out]:
         """List the caller's upcoming Facebook Events."""
 
-    async def getMarketplaceListings(self, args: Prv_facebook_GetMarketplaceListingsArgs_In, opts: ConnectionOption | None = None, /) -> list[Prv_facebook_FacebookMarketplaceListing_Out]:
+    async def getMarketplaceListings(self, args: Prv_facebook_GetMarketplaceListingsArgs_In, /) -> list[Prv_facebook_FacebookMarketplaceListing_Out]:
         """Search Facebook Marketplace listings by keyword — logged out when a city is given,
         otherwise the caller's own session.
         """
@@ -123428,8 +123587,10 @@ class Prv_hilton(Protocol):
 
 class Prv_hipcamp(Protocol):
     """Hipcamp listing directory — find campgrounds by destination (a national park, a region,
-    or a city) and read their location, ratings, and pricing from Hipcamp's own listing
-    pages.
+    or a city) and read their location and ratings from Hipcamp's own listing pages. Prices
+    are UNDATED advertised ranges from the directory, not a rate for any stay, so do not
+    compare them with another site's dated price. Hipcamp has no dated availability or
+    nightly-rate function.
     """
 
     async def search(self, destination: str, /) -> Prv_hipcamp_HipcampSearchResult_Out:
@@ -123624,6 +123785,9 @@ class Prv_huffpost(Protocol):
 
     async def getHoroscope(self, args: Prv_huffpost_GetHoroscopeArgs_In, /) -> Prv_huffpost_HuffpostHoroscope_Out:
         """Reads one zodiac sign's daily, weekly and monthly horoscope."""
+
+    async def subscribeToNewsletter(self, args: Prv_huffpost_SubscribeToNewsletterArgs_In, /) -> Prv_huffpost_SubscribeToNewsletterResult_Out:
+        """Subscribes one email address to one HuffPost newsletter."""
 
     async def listHeadlines(self, /) -> Prv_huffpost_HuffpostStoryList_Out:
         """Lists the stories on HuffPost's home page in page order."""
@@ -133423,6 +133587,11 @@ class Prv_paramountplus(Protocol):
     manage the caller's own watchlist and profiles.
     """
 
+    async def getTrending(self, args: Prv_paramountplus_getTrendingArgs_In, /) -> Prv_paramountplus_getTrendingResult_Out:
+        """Lists what is trending on Paramount+ right now, in the site's own order, with each
+        title's slug, genre and brand. Takes an optional `limit`.
+        """
+
     async def getShow(self, args: Prv_paramountplus_getShowArgs_In, /) -> Prv_paramountplus_getShowResult_Out:
         """Reads one Paramount+ show page by its url slug: title, description and the episodes the
         page lists for its first season.
@@ -139771,6 +139940,18 @@ class Prv_skyscanner(Protocol):
         real browser first.
         """
 
+class Prv_slack(Protocol):
+    """Slack's plans and per-user prices from slack.com/pricing (Free, Pro, Business+,
+    Enterprise+). No sign-in.
+    """
+
+    async def getPricing(self, /) -> Prv_slack_SlackPricing_Out:
+        """Slack's plans from slack.com/pricing: each plan's name, regular monthly and annual
+        per-user USD price, any running promo price, the features it includes and the ones it
+        leaves out, and its sign-up link. Enterprise+ is contact-sales: its price is null, or
+        annual-only when the page shows one. No sign-in.
+        """
+
 class Prv_sleeper(Protocol):
     """Sleeper fantasy football's live NFL season state and most-added players."""
 
@@ -141900,7 +142081,9 @@ class Prv_stepstone(Protocol):
         """Searches stepstone.de job postings by keyword and optional city/region, 25 per page.
         Each row: id, title, employer, location, URL, posting date, a text snippet, the salary
         band (StepStone's own estimate when type is "Predicted"), home-office code and labels.
-        `total` is the full match count; an unknown keyword returns zero rows, not an error.
+        `total` is the full match count and `pageCount` is ceil(total / 25), derived from it
+        (StepStone's own page count is unreliable). A page past the last one returns no rows; an
+        unknown keyword returns zero rows, not an error.
         """
 
 class Prv_stickergiant(Protocol):
@@ -151296,6 +151479,7 @@ class BowmarkProviders(Protocol):
     data_cms: Prv_data_cms
     data_medicaid: Prv_data_medicaid
     datareportal: Prv_datareportal
+    dati_lombardia: Prv_dati_lombardia
     davidsonhomes: Prv_davidsonhomes
     dblp: Prv_dblp
     dc_medicaid: Prv_dc_medicaid
@@ -151820,6 +152004,7 @@ class BowmarkProviders(Protocol):
     skills_rest: Prv_skills_rest
     skiplagged: Prv_skiplagged
     skyscanner: Prv_skyscanner
+    slack: Prv_slack
     sleeper: Prv_sleeper
     slice: Prv_slice
     slickdeals: Prv_slickdeals

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: b66dbf465a856f7f16917408e2c60b695da3540f74922d85d7679ecf2210534c
-// 103 capabilities, 1027 providers, 6453 typed functions, 20 refused.
+// Manifest version: 2393b3bc85510c007448e335630a71485120b79f9a36f2f43bf297d1687282ce
+// 103 capabilities, 1029 providers, 6459 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -486,7 +486,8 @@ interface BrowserAgentStatusResult {
     // not a bot wall and not the site refusing anything — or
     // "connection_failed: " when BOWMARK'S OWN browser never reached the site at
     // all (a proxy/tunnel error, before any page loaded) — not the site answering
-    // "nothing found"; a retry (optionally with a different proxyCountry) may succeed —
+    // "nothing found"; a fresh start with backend "browser_use" and a different
+    // proxyCountry may succeed (only that backend applies it) —
     // or "site_unreachable: " when the address the browser was loading does not
     // exist in DNS at all, so no retry or proxyCountry will ever reach it —
     // or "site_certificate_invalid: " when the site's OWN TLS certificate is
@@ -649,14 +650,15 @@ interface CallOptions {
      * portal, a reference site) as well as on a real mismatch — it is not a bot wall and not
      * evidence the site refused anything. `error` starting `connection_failed: ` is also BOWMARK's
      * own side: the browser's network path never reached the site at all (a proxy/tunnel error),
-     * so it is not the site answering and a retry — optionally with a different `proxyCountry` on
-     * a fresh `start` — may simply succeed. `error` starting `site_unreachable: ` is the opposite
-     * case: the address the browser was loading does not exist in DNS, so the site is gone from
-     * that address and no retry or `proxyCountry` will help. `error` starting
-     * `site_certificate_invalid: ` is the site's own TLS certificate being expired or invalid —
-     * the site's fault, not Bowmark's, and no retry or `proxyCountry` will help. Pass the previous
-     * `cursor` for only new steps, and `waitMs` (≤ 45000 — kept under the ~60s at which most chat
-     * clients kill a tool call) to wait for a change instead of polling tightly.
+     * so it is not the site answering and a fresh `start` with backend `browser_use` and a
+     * different `proxyCountry` may simply succeed (only that backend applies `proxyCountry`).
+     * `error` starting `site_unreachable: ` is the opposite case: the address the browser was
+     * loading does not exist in DNS, so the site is gone from that address and no retry or
+     * `proxyCountry` will help. `error` starting `site_certificate_invalid: ` is the site's own
+     * TLS certificate being expired or invalid — the site's fault, not Bowmark's, and no retry or
+     * `proxyCountry` will help. Pass the previous `cursor` for only new steps, and `waitMs` (≤
+     * 45000 — kept under the ~60s at which most chat clients kill a tool call) to wait for a
+     * change instead of polling tightly.
      */
     status(id: string, options?: BrowserAgentStatusOptions): Promise<BrowserAgentStatusResult>;
 
@@ -3301,6 +3303,8 @@ interface AtCompanyArgs {
   query?: string; // keep jobs whose title or department has every word, e.g. "product manager"
   location?: string; // keep jobs whose location text contains this, e.g. "New York"
   maxJobs?: number; // Workday / SmartRecruiters / Phenom / Taleo / iCIMS page cap; default 500
+  details?: boolean | number; // read each job's own page and fill BLANK postedAt / employmentType / workHours / pay from its JobPosting data; true = up to 100 jobs, a number = up to that many (max 500). Bounded by timeoutMs
+  payFromIndeed?: boolean; // fill BLANK pay from the same employer's Indeed listing when title and city match one to one; posted pay only, never Indeed estimates (salarySource "indeed")
 }
 
 interface CompanyJob {
@@ -3317,6 +3321,8 @@ interface CompanyJob {
   salaryMax: number | null;
   salaryCurrency: string | null;
   salaryPeriod: string | null;
+  salarySource: "posting" | "indeed" | null; // "posting" = the ATS list or the job's own page; "indeed" = payFromIndeed; null = no pay
+  workHours: string | null; // the posting's own hours text, e.g. "40 hours per week" (details only)
   id: string | null;
   shift: string[]; // shifts the title or department names: "day" | "night" | "evening" | "rotating" | "weekend" | "prn" | "part-time"; [] when none
   requiresAccountToApply: boolean | null; // true for Workday and Taleo apply links; null when the posting does not say, never false
@@ -3334,6 +3340,8 @@ interface CompanyJobsResult {
   jobs: CompanyJob[];
   alsoFound: { ats: string; boardToken: string; boardUrl: string; total: number }[];
   pagesChecked: string[];
+  // what details / payFromIndeed added (jobs filled per field); null when neither was asked
+  enrichment: { details: { pagesRead: number; filled: { postedAt: number; employmentType: number; workHours: number; salary: number } } | null; indeed: { searches: string[]; listingsWithPay: number; matched: number; ambiguous: number /* jobs that paired more than one way, left unfilled */ } | null } | null;
   warnings: string[];
 }
 
@@ -3366,8 +3374,12 @@ interface CallOptions {
      * (`detectedBy: "name"`). A name match is taken only when its postings link the company's own
      * domain, which `url` supplies; the result then says so. Otherwise it comes back with a
      * warning that it may be a different company with the same name, so check `company` before you
-     * use it. `query` / `location` filter by title/department words and location text. Throws when
-     * no supported ATS is found, naming what it checked — an ATS it does not support, or a careers
+     * use it. `query` / `location` filter by title/department words and location text. A board
+     * list often leaves `postedAt` and pay blank: `details: true` reads each job's own page and
+     * fills only the blanks from its JobPosting data, and `payFromIndeed: true` fills blank pay
+     * from the same employer's Indeed listing when title and city match (`salarySource` says
+     * which). Neither ever fails the call; what they could not do is in `warnings`. Throws when no
+     * supported ATS is found, naming what it checked — an ATS it does not support, or a careers
      * page that loads jobs only in the browser, is the usual reason.
      */
     atCompany(args: AtCompanyArgs): Promise<CompanyJobsResult>;
@@ -42311,6 +42323,101 @@ interface DatareportalReport {
   }
 }
 
+declare namespace BowmarkProvider_dati_lombardia {
+  // ── Dati Lombardia (dati.lombardia.it) — the unit's own declarations, verbatim ──
+interface dati_lombardiaDataset {
+  id: string; // the id getDataset and queryDataset take
+  name: string;
+  description: string | null;
+  category: string | null;
+  attribution: string | null;
+  updatedAt: string | null;
+  dataUpdatedAt: string | null;
+  columnNames: string[]; // SoQL field names of the table's columns
+  url: string;
+}
+
+interface dati_lombardiaSearchResult {
+  total: number | null;
+  datasets: dati_lombardiaDataset[];
+}
+
+interface dati_lombardiaColumn {
+  fieldName: string; // the name SoQL $select/$where/$order take
+  label: string | null;
+  type: string | null;
+  description: string | null;
+}
+
+interface dati_lombardiaDatasetDetail {
+  id: string;
+  name: string;
+  description: string | null;
+  category: string | null;
+  license: string | null;
+  attribution: string | null;
+  tags: string[];
+  createdAt: string | null;
+  dataUpdatedAt: string | null;
+  columns: dati_lombardiaColumn[];
+  url: string;
+}
+
+interface dati_lombardiaQueryResult {
+  datasetId: string;
+  rows: Record<string, unknown>[]; // keys are column fieldNames (or $select aliases); every value is a string
+  soql: Record<string, string>; // the SoQL clauses that ran
+}
+
+interface SearchDatasetsArgs {
+  query: string; // words to search for, e.g. "raccolta differenziata"
+  limit?: number; // default 10, max 50
+  offset?: number;
+}
+
+interface GetDatasetArgs {
+  datasetId: string; // four-by-four id like "9t59-agc4", or a dataset URL
+}
+
+interface QueryDatasetArgs {
+  datasetId: string; // four-by-four id like "9t59-agc4", or a dataset URL
+  select?: string; // SoQL $select, e.g. "periodo, sum(totale) as tot"
+  where?: string; // SoQL $where, e.g. "periodo > '2020'"
+  group?: string; // SoQL $group
+  order?: string; // SoQL $order, e.g. "periodo DESC"
+  filters?: Record<string, string | number>; // exact-match filters on column fieldNames, e.g. { periodo: "2024" }
+  limit?: number; // default 25, max 5000
+  offset?: number;
+}
+
+  /**
+   * Search Regione Lombardia's open-data portal (municipal waste, health, environment, transport
+   * datasets), read a dataset's columns, and query its rows with SoQL.
+   */
+  interface Unit {
+    /**
+     * Search dati.lombardia.it's dataset catalog by keyword (e.g. "raccolta differenziata",
+     * "ospedali", a comune name); returns each dataset's id (for getDataset and queryDataset),
+     * name, description, category, column names and last-update dates, plus the total match count.
+     */
+    searchDatasets(args: string | SearchDatasetsArgs): Promise<dati_lombardiaSearchResult>;
+
+    /**
+     * Read one dati.lombardia.it dataset's own metadata by id (or its dataset URL): name,
+     * description, category, license, tags, update dates, and every column's SoQL field name, type
+     * and description.
+     */
+    getDataset(args: string | GetDatasetArgs): Promise<dati_lombardiaDatasetDetail>;
+
+    /**
+     * Read rows from one dati.lombardia.it dataset by id with SoQL: $select, $where, $group,
+     * $order, limit/offset, or simple exact-match filters; the same data as /resource/<id>.json,
+     * parsed into rows.
+     */
+    queryDataset(args: QueryDatasetArgs): Promise<dati_lombardiaQueryResult>;
+  }
+}
+
 declare namespace BowmarkProvider_davidsonhomes {
   // ── Davidson Homes — the unit's own declarations, verbatim ──
 // Davidson Homes' OWN shapes — not a capability contract.
@@ -53838,7 +53945,7 @@ interface FacebookPageAds {
      * Search Facebook Marketplace listings by keyword — logged out when a city is given, otherwise
      * the caller's own session.
      */
-    getMarketplaceListings(args: GetMarketplaceListingsArgs, opts?: ConnectionOption): Promise<FacebookMarketplaceListing[]>;
+    getMarketplaceListings(args: GetMarketplaceListingsArgs): Promise<FacebookMarketplaceListing[]>;
 
     /**
      * Browse a city's Marketplace front page (optionally one category) logged out — title, price,
@@ -69885,7 +69992,10 @@ interface HipcampSearchResult {
 
   /**
    * Hipcamp listing directory — find campgrounds by destination (a national park, a region, or a
-   * city) and read their location, ratings, and pricing from Hipcamp's own listing pages.
+   * city) and read their location and ratings from Hipcamp's own listing pages. Prices are
+   * UNDATED advertised ranges from the directory, not a rate for any stay, so do not compare
+   * them with another site's dated price. Hipcamp has no dated availability or nightly-rate
+   * function.
    */
   interface Unit {
     /**
@@ -70539,6 +70649,18 @@ interface HuffpostSearchResult {
   totalMatches: number | null; // HuffPost's count of all matches.
 }
 
+interface SubscribeToNewsletterArgs {
+  email: string;
+  newsletter: string;
+}
+
+interface SubscribeToNewsletterResult {
+  subscribed: boolean;
+  email: string;
+  newsletter: string;
+  name: string;
+}
+
   /** HuffPost news stories: the home page, sections, topics, writers, horoscopes and search. */
   interface Unit {
     /** Lists the newest stories in one HuffPost section, with paging. */
@@ -70558,6 +70680,9 @@ interface HuffpostSearchResult {
 
     /** Reads one zodiac sign's daily, weekly and monthly horoscope. */
     getHoroscope(args: GetHoroscopeArgs): Promise<HuffpostHoroscope>;
+
+    /** Subscribes one email address to one HuffPost newsletter. */
+    subscribeToNewsletter(args: SubscribeToNewsletterArgs): Promise<SubscribeToNewsletterResult>;
 
     /** Lists the stories on HuffPost's home page in page order. */
     listHeadlines(): Promise<HuffpostStoryList>;
@@ -100264,11 +100389,38 @@ interface getMovieResult {
   availableUntil: string | null; // end of the licence window, ISO 8601
 }
 
+interface getTrendingArgs {
+  limit?: number;
+}
+
+interface trendingTitle {
+  position: number; // 0-based place in the row
+  title: string;
+  kind: "show" | "movie";
+  showId: number | null;
+  slug: string | null; // pass to getShow / getEpisodes
+  path: string | null;
+  description: string | null;
+  genre: string | null;
+  brand: string | null;
+  image: string | null;
+}
+
+interface getTrendingResult {
+  titles: trendingTitle[];
+}
+
   /**
    * Paramount+ streaming: search the US catalogue, read shows, episodes and movies, and manage
    * the caller's own watchlist and profiles.
    */
   interface Unit {
+    /**
+     * Lists what is trending on Paramount+ right now, in the site's own order, with each title's
+     * slug, genre and brand. Takes an optional `limit`.
+     */
+    getTrending(args: getTrendingArgs): Promise<getTrendingResult>;
+
     /**
      * Reads one Paramount+ show page by its url slug: title, description and the episodes the page
      * lists for its first season.
@@ -119102,6 +119254,44 @@ interface SkyscannerSearchResult {
   }
 }
 
+declare namespace BowmarkProvider_slack {
+  // ── Slack — the unit's own declarations, verbatim ──
+interface SlackPlan {
+  code: string; // The site's plan code: "free", "pro", "business", "enterprise".
+  name: string;
+  description: string | null;
+  monthlyPrice: number | null; // Regular USD per user per month, billed monthly. 0 for Free; null when the page gives no monthly price (Enterprise+).
+  annualPrice: number | null; // USD per user per month, billed annually. Null when the page shows none (Enterprise+ is often contact-sales only).
+  promoPrice: number | null; // The discounted monthly price while a promo runs, else null.
+  promo: string | null; // The promo's own wording, e.g. "50% off for 3 months*".
+  currency: string;
+  priceNote: string; // The site's own term line under the price.
+  contactSales: boolean;
+  features: string[]; // Features the grid ticks for this plan.
+  notIncluded: string[]; // Grid rows shown greyed out for this plan.
+  signupUrl: string | null;
+}
+
+interface SlackPricing {
+  url: string;
+  plans: SlackPlan[];
+}
+
+  /**
+   * Slack's plans and per-user prices from slack.com/pricing (Free, Pro, Business+,
+   * Enterprise+). No sign-in.
+   */
+  interface Unit {
+    /**
+     * Slack's plans from slack.com/pricing: each plan's name, regular monthly and annual per-user
+     * USD price, any running promo price, the features it includes and the ones it leaves out, and
+     * its sign-up link. Enterprise+ is contact-sales: its price is null, or annual-only when the
+     * page shows one. No sign-in.
+     */
+    getPricing(): Promise<SlackPricing>;
+  }
+}
+
 declare namespace BowmarkProvider_sleeper {
   // ── Sleeper — the unit's own declarations, verbatim ──
 interface SleeperNFLState {
@@ -126176,7 +126366,9 @@ interface StepstoneJob {
      * Searches stepstone.de job postings by keyword and optional city/region, 25 per page. Each
      * row: id, title, employer, location, URL, posting date, a text snippet, the salary band
      * (StepStone's own estimate when type is "Predicted"), home-office code and labels. `total` is
-     * the full match count; an unknown keyword returns zero rows, not an error.
+     * the full match count and `pageCount` is ceil(total / 25), derived from it (StepStone's own
+     * page count is unreliable). A page past the last one returns no rows; an unknown keyword
+     * returns zero rows, not an error.
      */
     search(args: StepstoneSearchArgs): Promise<StepstoneSearchResponse>;
   }
@@ -627358,6 +627550,7 @@ interface BowmarkProviders {
   data_cms: BowmarkProvider_data_cms.Unit;
   data_medicaid: BowmarkProvider_data_medicaid.Unit;
   datareportal: BowmarkProvider_datareportal.Unit;
+  dati_lombardia: BowmarkProvider_dati_lombardia.Unit;
   davidsonhomes: BowmarkProvider_davidsonhomes.Unit;
   dblp: BowmarkProvider_dblp.Unit;
   dc_medicaid: BowmarkProvider_dc_medicaid.Unit;
@@ -627882,6 +628075,7 @@ interface BowmarkProviders {
   skills_rest: BowmarkProvider_skills_rest.Unit;
   skiplagged: BowmarkProvider_skiplagged.Unit;
   skyscanner: BowmarkProvider_skyscanner.Unit;
+  slack: BowmarkProvider_slack.Unit;
   sleeper: BowmarkProvider_sleeper.Unit;
   slice: BowmarkProvider_slice.Unit;
   slickdeals: BowmarkProvider_slickdeals.Unit;

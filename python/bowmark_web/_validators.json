@@ -1,5 +1,5 @@
 {
-  "version": "b66dbf465a856f7f16917408e2c60b695da3540f74922d85d7679ecf2210534c",
+  "version": "2393b3bc85510c007448e335630a71485120b79f9a36f2f43bf297d1687282ce",
   "units": {
     "address_validation": {
       "defs": {
@@ -680,12 +680,12 @@
         ]
       },
       "digests": {
-        "start": "c59a9f69ac119a5b",
-        "status": "b672d3f3a60a04a8",
-        "send": "7436b989324acffb",
-        "stop": "3c9709a2193d2143",
-        "list": "28e26c74be48eb69",
-        "watchLink": "fc724dd32bf9a854"
+        "start": "b79492151f9034ec",
+        "status": "6bd17534dcc4bf8a",
+        "send": "cbc89820e3354e72",
+        "stop": "e0ce012f08610d82",
+        "list": "c5ad5f862efb1ad7",
+        "watchLink": "f1460447288ea80e"
       }
     },
     "bundles": {
@@ -3930,6 +3930,28 @@
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "details",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "boolean"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "payFromIndeed",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
             }
           ]
         },
@@ -3997,8 +4019,8 @@
         ]
       },
       "digests": {
-        "search": "ae85ac06d897aae9",
-        "atCompany": "acfcc169be85f898"
+        "search": "8ce924491760b78d",
+        "atCompany": "0f7f847b68c70824"
       }
     },
     "kenya_fuel_prices": {
@@ -56390,6 +56412,173 @@
         "getReport": "8324e3d042694386"
       }
     },
+    "providers.dati_lombardia": {
+      "defs": {
+        "GetDatasetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "datasetId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "QueryDatasetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "datasetId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "select",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "where",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "group",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "order",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "filters",
+              "schema": {
+                "k": "record",
+                "value": {
+                  "k": "union",
+                  "of": [
+                    {
+                      "k": "string"
+                    },
+                    {
+                      "k": "number"
+                    }
+                  ]
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchDatasetsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchDatasets": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "SearchDatasetsArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getDataset": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "GetDatasetArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "queryDataset": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "QueryDatasetArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchDatasets": "194ca6896fcd0242",
+        "getDataset": "88d776c0720611b4",
+        "queryDataset": "32c2b4c0134a3c35"
+      }
+    },
     "providers.davidsonhomes": {
       "defs": {},
       "functions": {
@@ -73445,22 +73634,6 @@
               "name": "GetMarketplaceListingsArgs"
             },
             "optional": false
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": false
-                }
-              ]
-            },
-            "optional": true
           }
         ],
         "browseMarketplace": [
@@ -73652,7 +73825,7 @@
         "postToPage": "83c8fe17494eee1d",
         "postToGroup": "ddbfbd11a131c845",
         "listEvents": "1885eb54ebefacf2",
-        "getMarketplaceListings": "32223cd82cbfb5bc",
+        "getMarketplaceListings": "2eca55e8e5fde708",
         "browseMarketplace": "5aecc921f2be9421",
         "listPageEvents": "5c618d227542b168",
         "getPost": "5034d22ef8e42a77",
@@ -96867,6 +97040,25 @@
               "optional": true
             }
           ]
+        },
+        "SubscribeToNewsletterArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "email",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "newsletter",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
         }
       },
       "functions": {
@@ -96930,20 +97122,31 @@
             "optional": false
           }
         ],
+        "subscribeToNewsletter": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SubscribeToNewsletterArgs"
+            },
+            "optional": false
+          }
+        ],
         "listHeadlines": [],
         "listNewsletters": [],
         "listSections": []
       },
       "digests": {
-        "browseSection": "9d5c8f9ceef6b4aa",
-        "browseTopic": "d0fce6e4f5835631",
-        "searchArticles": "c5cd1c90c9e1ea2c",
-        "getArticle": "36676d74e7116aed",
-        "getAuthor": "82e5df8976a1a788",
-        "getHoroscope": "7af8d5395a753913",
-        "listHeadlines": "a1ac241b9448006a",
-        "listNewsletters": "50bc03424e598d0d",
-        "listSections": "603520ed14fd5578"
+        "browseSection": "d0714ec47e746f1e",
+        "browseTopic": "d923668024b53206",
+        "searchArticles": "937df8b1880b7381",
+        "getArticle": "6ea17bb72df57fd9",
+        "getAuthor": "f078d90aeb4e9bb5",
+        "getHoroscope": "fae89eca61042a04",
+        "subscribeToNewsletter": "bc9de3d6b8cba8c4",
+        "listHeadlines": "3da7f5ef6cd9a26e",
+        "listNewsletters": "ed016463a537d2cc",
+        "listSections": "51c03976afb206dd"
       }
     },
     "providers.huggingface": {
@@ -143078,6 +143281,18 @@
             }
           ]
         },
+        "getTrendingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "searchTitlesArgs": {
           "k": "object",
           "props": [
@@ -143092,6 +143307,16 @@
         }
       },
       "functions": {
+        "getTrending": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "getTrendingArgs"
+            },
+            "optional": false
+          }
+        ],
         "getShow": [
           {
             "name": "args",
@@ -143152,12 +143377,13 @@
         ]
       },
       "digests": {
-        "getShow": "040fab97f058ca40",
-        "getMovie": "6f3d13c32dbd6370",
-        "getEpisodes": "b788d2ef0cfbc6c5",
-        "searchTitles": "c2f75ec4d1c8f87e",
-        "signup": "bc714d74d9d49586",
-        "confirmSignup": "be9ff8d6ed2bb4fe"
+        "getTrending": "76ec44debac8d5e7",
+        "getShow": "25d22002cc92eec6",
+        "getMovie": "cc21d13492704c07",
+        "getEpisodes": "1d97ebeebe818e73",
+        "searchTitles": "354988e63092ee40",
+        "signup": "a8c85c88d23dd017",
+        "confirmSignup": "3a0a271a8c7dfa51"
       }
     },
     "providers.partiful": {
@@ -172331,6 +172557,15 @@
       },
       "digests": {
         "searchFlights": "5efbf7d9786beb26"
+      }
+    },
+    "providers.slack": {
+      "defs": {},
+      "functions": {
+        "getPricing": []
+      },
+      "digests": {
+        "getPricing": "e3c4115ccbe9d23d"
       }
     },
     "providers.sleeper": {
