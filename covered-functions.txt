@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 152,729 sites, generated 2026-12-01.
+# Every website Bowmark covers and the functions it has: 152,735 sites, generated 2026-12-01.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -48417,6 +48417,7 @@ aglashandbeauty.myshopify.com	a9af6443
 agline.com	bb34c1bd
 aglow.org	bb34c1bd
 agmdiscountfishing.co.uk	bb34c1bd
+agmesnyc.com	da39a3ee
 agmglobalvision.com	8b50d914
 agmproducts.myshopify.com	a9af6443
 agnesbompy.com	bb34c1bd
@@ -85344,6 +85345,7 @@ gooddyeyoung.com	4479a458
 goodear.myshopify.com	a9af6443
 goodearthproducts.com	4479a458
 goodeehoo.myshopify.com	a9af6443
+goodeeworld.com	da39a3ee
 goodegg.co.nz	bb34c1bd
 goodeggs.com	b1dde8e8
 goodezilla.myshopify.com	a9af6443
@@ -90078,6 +90080,7 @@ honorable-character.myshopify.com	a9af6443
 honorireland.myshopify.com	a9af6443
 honorstore.cl	4479a458
 honorsyoga.myshopify.com	a9af6443
+honourclothing.com	da39a3ee
 honrel.com	bb34c1bd
 honsa-riveting.myshopify.com	a9af6443
 honz1.myshopify.com	a9af6443
@@ -109180,6 +109183,7 @@ moksi.co.za	bb34c1bd
 molamola.myshopify.com	a9af6443
 molandacompany.com	bb34c1bd
 molang-shop.myshopify.com	a9af6443
+moldova1.md	da39a3ee
 moldovafashion.myshopify.com	a9af6443
 moldycreations.myshopify.com	a9af6443
 moldyfunusa.myshopify.com	a9af6443
@@ -109521,6 +109525,7 @@ moodymacrame.com	bb34c1bd
 moodyspeaks.myshopify.com	a9af6443
 moogaudio.com	4479a458
 moogin-beads.myshopify.com	a9af6443
+moogoo.com.au	da39a3ee
 mooiehome.com	4479a458
 mooierthuis.nl	8b50d914
 mooijane.com	4479a458
@@ -135602,6 +135607,7 @@ spongelle.com	4479a458
 spongeoutlet.com	bb34c1bd
 spookyaction.games	bb34c1bd
 spoon.com	da39a3ee
+spoonfulofcomfort.com	da39a3ee
 sport-amplify.myshopify.com	a9af6443
 sport-car-2.myshopify.com	a9af6443
 sport-drink.com	da39a3ee
