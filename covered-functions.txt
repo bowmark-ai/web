@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 152,847 sites, generated 2026-12-01.
+# Every website Bowmark covers and the functions it has: 152,866 sites, generated 2026-12-01.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -48474,6 +48474,7 @@ agskindermo.com.ua	bb34c1bd
 agsportspark.myshopify.com	a9af6443
 agtech-inc-ks.myshopify.com	a9af6443
 agtfoods.co.za	bb34c1bd
+aguabendita.com	da39a3ee
 aguabendita.com.co	4479a458
 aguamagica.myshopify.com	a9af6443
 agubabyusa.myshopify.com	a9af6443
@@ -62888,6 +62889,7 @@ cardsmart-gift.myshopify.com	a9af6443
 cardsrfun.de	4479a458
 cardtreasure.ch	a9af6443
 cardwell-garden-centre.myshopify.com	a9af6443
+cardyx.sk	da39a3ee
 cardzone.es	37007769
 care-warriors.myshopify.com	a9af6443
 care4carsdk.myshopify.com	a9af6443
@@ -66796,6 +66798,7 @@ colorstreet.com	4479a458
 colorstrokes.com	bb34c1bd
 colortrak.myshopify.com	a9af6443
 colorware.com	8b50d914
+colorwaveskw.com	da39a3ee
 colorweb-com.myshopify.com	a9af6443
 colorwowhair.com	a9af6443
 colossalcupcakes-store.myshopify.com	a9af6443
@@ -76414,6 +76417,7 @@ emporiamobile.com	4479a458
 emporiobeauty.cl	da39a3ee
 emporioceramica.com	bb34c1bd
 emporiodasessencias.com.br	794b8973
+emporioquatroestrelas.com.br	da39a3ee
 emporioterranativa.com.br	da39a3ee
 emporium.az	8b50d914
 emporiumstone.com.au	bb34c1bd
@@ -79858,6 +79862,7 @@ finalinspection.com.au	4479a458
 finallyallnatural.com	4479a458
 finalmouse.com	4479a458
 finance-db08.myshopify.com	a9af6443
+finance.foundation	da39a3ee
 financemycart.com	8b50d914
 financeshirts.de	a9af6443
 financial-fitness-bunnies.myshopify.com	a9af6443
@@ -81790,6 +81795,7 @@ fredasalvador.com	37007769
 freddy-canada.myshopify.com	a9af6443
 freddy.com	4479a458
 freddyn-beras.myshopify.com	a9af6443
+freddystore.com	da39a3ee
 freddystore.com.au	da39a3ee
 freddywear.de	da39a3ee
 frederic-remington-art-museum.myshopify.com	a9af6443
@@ -85266,6 +85272,7 @@ golfgroup.co.il	da39a3ee
 golfhawaiiteetimes.myshopify.com	a9af6443
 golfio.com	4479a458
 golfklubbur-vestmannaeyja.myshopify.com	a9af6443
+golflefleur.com	da39a3ee
 golflessonsregina.com	bb34c1bd
 golflifeshop.eu	bb34c1bd
 golfnorth-properties.myshopify.com	a9af6443
@@ -87339,6 +87346,7 @@ hamoso.com	bb34c1bd
 hampdenclothing.com	da39a3ee
 hampers.com	a9af6443
 hamperswithlovebysarah.myshopify.com	a9af6443
+hamphi.com	da39a3ee
 hampmed.com	da39a3ee
 hampshireflag.co.uk	bb34c1bd
 hampshirenovelty.myshopify.com	a9af6443
@@ -89611,6 +89619,7 @@ hobbyexpert.ca	8b50d914
 hobbygames.pl	bb34c1bd
 hobbyhomebrew.com	bb34c1bd
 hobbyisland702.myshopify.com	a9af6443
+hobbyisthaven.com	da39a3ee
 hobbyland.co.nz	4479a458
 hobbylobby.com	fa32ea46
 hobbylockpicking.co.za	bb34c1bd
@@ -98071,6 +98080,7 @@ kiticatsupplies.myshopify.com	61e64875
 kitking.co.uk	8b50d914
 kitmate.in	da39a3ee
 kiton.com	4479a458
+kitopi.com	da39a3ee
 kitpapa.com	bb34c1bd
 kitsap-comics-and-games.myshopify.com	a9af6443
 kitscene.com	bb34c1bd
@@ -101335,6 +101345,7 @@ libertytabletop.com	37007769
 libida.myshopify.com	a9af6443
 libomontessori.com	bb34c1bd
 libpak.pk	bb34c1bd
+libraria-artlibris.ro	da39a3ee
 libraria-digitala.myshopify.com	a9af6443
 librarialuiandrei.de	da39a3ee
 librariaortodoxia.ro	da39a3ee
@@ -107237,6 +107248,7 @@ mercedesrogla4you.myshopify.com	a9af6443
 mercer-sons.myshopify.com	a9af6443
 mercerandbloom.com	da39a3ee
 mercerandfifth.com	4479a458
+mercerie-online.ro	da39a3ee
 mercerie-saturn.ro	4479a458
 merch-boutique-llc.myshopify.com	a9af6443
 merch-by-me-5802.myshopify.com	a9af6443
@@ -107266,6 +107278,7 @@ merchmarket.xyz	a9af6443
 merchnext.myshopify.com	a9af6443
 merchnow.com	8b50d914
 merchology.com	4479a458
+merchone.com	da39a3ee
 merchsensei.shop	bb34c1bd
 merchshake.co.za	da39a3ee
 merchtable-inc.myshopify.com	a9af6443
@@ -107429,6 +107442,7 @@ metalmerch.com	da39a3ee
 metalmulisha.com	4479a458
 metalomania.ca	4479a458
 metalowood.gr	bb34c1bd
+metalroofing.com	da39a3ee
 metalsmint.com	bb34c1bd
 metaltek-manufacturing.myshopify.com	a9af6443
 metalthebrand.com	bb34c1bd
@@ -108019,6 +108033,7 @@ milena-muelle.myshopify.com	a9af6443
 miles-of-smiles-seat-covers.myshopify.com	a9af6443
 milesandcocoffee.co.uk	bb34c1bd
 milesback.co.uk	bb34c1bd
+mileseeygolf.com	da39a3ee
 milessa.com	bb34c1bd
 milestone-films.myshopify.com	a9af6443
 milestonecakes.myshopify.com	a9af6443
@@ -117729,6 +117744,7 @@ panthercanna.com	bb34c1bd
 panthercoffee.myshopify.com	a9af6443
 pantherproducts.co.uk	bb34c1bd
 panthos.it	da39a3ee
+pantinoshop.com	da39a3ee
 pantofola-doro-store.myshopify.com	a9af6443
 pantoful-galben.com	da39a3ee
 pantproject.com	4479a458
@@ -119185,6 +119201,7 @@ pescar-expert.ro	357f4ac8
 peserico.com	da39a3ee
 peshawarichappalstore.pk	bb34c1bd
 peshta.de	da39a3ee
+peskio.com	da39a3ee
 pessoa.myshopify.com	a9af6443
 pestel-analysis.com	da39a3ee
 pestflash.com	bb34c1bd
@@ -151693,6 +151710,7 @@ webgains-tes.myshopify.com	61e64875
 webiators-snowboard.myshopify.com	61e64875
 webimonline.com	0fbd9e05
 webironmongery.co.uk	bb34c1bd
+webitel.com	da39a3ee
 weblakes.myshopify.com	a9af6443
 weblyticstore01.myshopify.com	61e64875
 weblyticstore02.myshopify.com	61e64875
@@ -153639,6 +153657,7 @@ worldpharmacystore.com	bb34c1bd
 worldpharmacystore.online	bb34c1bd
 worldpooltour.myshopify.com	a9af6443
 worldpossible.org	4479a458
+worldracecalendar.com	da39a3ee
 worldrepublic.org	da39a3ee
 worldronemarket.com	bb34c1bd
 worldrugbyshop.com	4479a458
