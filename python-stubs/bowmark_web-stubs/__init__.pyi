@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 4219c83f2eac473ecc285476c36fd983deed5273ff191894ce90e2cdd09753e8
-# 102 capabilities, 1023 providers, 6414 typed functions, 20 refused.
+# Manifest version: 02b544615b6892fde26cc853a479203812ef07590f6c4e82ec549dee21cac4af
+# 103 capabilities, 1025 providers, 6420 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -930,6 +930,38 @@ class Cap_coworking_CoworkingDayPass_Out(TypedDict):
 class Cap_coworking_CoworkingDayPass_Out_rating_u0_Out(TypedDict):
     average: float
     count: float
+
+Cap_cruises_CruiseSearchArgs_In = TypedDict(
+    "Cap_cruises_CruiseSearchArgs_In",
+    {
+    "destination": NotRequired[str],
+    "departurePort": NotRequired[str],
+    "ship": NotRequired[str],
+    "from": NotRequired[str],
+    "to": NotRequired[str],
+    "minNights": NotRequired[float],
+    "maxNights": NotRequired[float],
+    "limit": NotRequired[float],
+    },
+)
+
+class Cap_cruises_cruisesResult_Out(TypedDict):
+    cruises: list[Cap_cruises_CruiseSailing_Out]
+    warnings: list[str]
+
+class Cap_cruises_CruiseSailing_Out(TypedDict):
+    line: str
+    name: str
+    ship: str
+    nights: float | None
+    destination: str
+    departurePort: str
+    ports: list[str]
+    sailDates: list[str]
+    lowestPrice: float | None
+    currency: str | None
+    lowestPriceSailDate: str | None
+    url: str
 
 class Cap_crypto_exchange_CallOptions_In(TypedDict):
     timeoutMs: NotRequired[float]
@@ -36080,6 +36112,46 @@ class Prv_fedex_fedexRatedShipment_Out(TypedDict):
     deliveryDate: str | None
     transitTime: str | None
 
+class Prv_fedex_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_fedex_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_fedex_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_fedex_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_fedex_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_fedex_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_fedex_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_fedex_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_ferguson_FindProductsArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -59577,6 +59649,22 @@ class Prv_myollie_OllieMealPlanOption_Out(TypedDict):
     availableCadences: list[float]
     defaultCadence: float
 
+class Prv_nafdac_verifyRegistration_args_In(TypedDict):
+    nafdacNumber: str
+
+class Prv_nafdac_NafdacRegistration_Out(TypedDict):
+    nafdacNumber: str
+    found: bool
+    productName: str | None
+    category: str | None
+    source: str | None
+    manufacturer: str | None
+    dateApproved: str | None
+    expiryDate: str | None
+    activeIngredient: str | None
+    expired: bool | None
+    message: str
+
 class Prv_naic_naicCompanyQuery_In(TypedDict):
     name: NotRequired[str]
     homeState: NotRequired[str]
@@ -62923,6 +63011,58 @@ class Prv_nytimes_confirmSignup_return_u3_Out(TypedDict):
     connection: str | None
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
+
+class Prv_nyulangone_nyulangoneSearchArgs_In(TypedDict):
+    care: NotRequired[Literal["primary-care"] | Literal["annual-physical"]]
+    patient: NotRequired[Literal["adult"] | Literal["child"]]
+    page: NotRequired[float]
+
+class Prv_nyulangone_nyulangoneSearchResult_Out(TypedDict):
+    total: float
+    page: float
+    doctors: list[Prv_nyulangone_nyulangoneDoctor_Out]
+
+class Prv_nyulangone_nyulangoneDoctor_Out(TypedDict):
+    doctor: str
+    npi: str
+    name: str
+    degrees: list[str]
+    specialties: list[str]
+    acceptingNewPatients: bool
+    bookableOnline: bool
+    firstOpenSlot: str | None
+    profileUrl: str
+    locations: list[Prv_nyulangone_nyulangoneLocation_Out]
+
+class Prv_nyulangone_nyulangoneLocation_Out(TypedDict):
+    name: str
+    address: str
+    phone: str | None
+    firstOpenSlot: str | None
+
+class Prv_nyulangone_nyulangoneSlotsArgs_In(TypedDict):
+    doctor: str
+    limit: NotRequired[float]
+    date: NotRequired[str]
+
+Prv_nyulangone_nyulangoneSlotsResult_Out = TypedDict(
+    "Prv_nyulangone_nyulangoneSlotsResult_Out",
+    {
+    "doctor": str,
+    "name": str,
+    "from": str,
+    "to": str,
+    "groups": list[Prv_nyulangone_nyulangoneSlotGroup_Out],
+    },
+)
+
+class Prv_nyulangone_nyulangoneSlotGroup_Out(TypedDict):
+    visitType: str
+    visitTypeId: str
+    location: str
+    address: str
+    durationMinutes: float | None
+    slots: list[str]
 
 Prv_oanda_OandaConversion_Out = TypedDict(
     "Prv_oanda_OandaConversion_Out",
@@ -100221,6 +100361,17 @@ class Cap_coworking(Protocol):
         is out of scope here. US cities only.
         """
 
+class Cap_cruises(Protocol):
+    """The cheapest cruise sailings, with optional filters for destination, sail-date window,
+    departure port and length: itinerary, ship, ports, sail dates and the cheapest fare.
+    """
+
+    async def search(self, args: Cap_cruises_CruiseSearchArgs_In | None = None, /) -> Cap_cruises_cruisesResult_Out:
+        """Call with no arguments for the cheapest Royal Caribbean sailings across the whole
+        catalog. Optional filters: destination, sail-date window (from, to), departure port,
+        ship and nights. Results cheapest first.
+        """
+
 class Cap_crypto_exchange(Protocol):
     """Get the live price of bitcoin or any cryptocurrency in any currency (USD, THB, EUR…) — a
     crypto exchange rate
@@ -114294,13 +114445,15 @@ class Prv_dentaquest(Protocol):
 
 class Prv_designeer(Protocol):
     """designeer.xyz — a hand-curated catalogue of design inspiration sites, UI resources,
-    developer/design tools and designer portfolios. Search it by keyword and read an entry.
+    developer/design tools and designer portfolios. With no keyword, searchEntries({}) lists
+    the whole catalogue; pass a keyword to search it, then read an entry.
     """
 
     async def searchEntries(self, args: Prv_designeer_designeerSearchArgs_In, /) -> Prv_designeer_designeerSearchPage_Out:
-        """Search designeer.xyz's curated entries (inspiration, resources, tools, portfolios) by
-        keyword; returns results with name, one-line blurb, section, slug and page URL, plus
-        total and a warning when limit cut them. Empty query lists entries.
+        """Browse or search designeer.xyz: with no keyword it lists the whole catalogue
+        (inspiration, resources, tools, portfolios) — call searchEntries({}) to see what the
+        site has; pass query to filter by keyword. Returns name, one-line blurb, section, slug
+        and page URL, plus total and a warning when limit cut them.
         """
 
     async def getEntry(self, args: Prv_designeer_designeerGetEntryArgs_In, /) -> Prv_designeer_designeerEntryDetail_Out:
@@ -118050,6 +118203,18 @@ class Prv_fedex(Protocol):
         weight in ounces. `accountNumber` is a FedEx shipping account number tied to the
         caller's own FedEx developer application — published rates vary by whether one is sent.
         Requires a FedEx OAuth2 bearer token — see this provider's `auth`.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_fedex_signup_return_u0_Out | Prv_fedex_signup_return_u1_Out | Prv_fedex_signup_return_u2_Out | Prv_fedex_signup_return_u3_Out:
+        """Makes a NEW FedEx account with the person's own email and password, in a session. Pauses
+        with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+        continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved
+        and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_fedex_confirmSignup_return_u0_Out | Prv_fedex_confirmSignup_return_u1_Out | Prv_fedex_confirmSignup_return_u2_Out | Prv_fedex_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_ferguson(Protocol):
@@ -130726,6 +130891,21 @@ class Prv_myollie(Protocol):
         not guessed at.
         """
 
+class Prv_nafdac(Protocol):
+    """Verify a Nigerian NAFDAC product registration number — product, manufacturer, approval
+    and expiry dates.
+    """
+
+    async def verifyRegistration(self, args: Prv_nafdac_verifyRegistration_args_In, /) -> Prv_nafdac_NafdacRegistration_Out:
+        """Checks whether a NAFDAC registration number (as printed on a Nigerian food, drug,
+        cosmetic, water or veterinary product, e.g. "04-0458") is registered on
+        registration.nafdac.gov.ng, and returns the product name, category, manufacturer,
+        approval and expiry dates and active ingredient. `found: false` is a real answer: the
+        register has no product under that number. The portal looks up by NAFDAC number only; it
+        has no search by product name, so if the caller has only a name, ask for the number on
+        the pack. Slow (~30-60 s): the portal's reCAPTCHA is solved on every call.
+        """
+
 class Prv_naic(Protocol):
     """The insurance regulators' own consumer record on a carrier — complaint index, licensing
     by state and financial condition — plus the directory of state insurance departments and
@@ -132474,6 +132654,25 @@ class Prv_nytimes(Protocol):
     async def confirmSignup(self, args: Any, /) -> Prv_nytimes_confirmSignup_return_u0_Out | Prv_nytimes_confirmSignup_return_u1_Out | Prv_nytimes_confirmSignup_return_u2_Out | Prv_nytimes_confirmSignup_return_u3_Out:
         """Continues the sign-up `signup` started in this session with the emailed or texted
         `code`, the email's verification `link`, or the person's `phone`.
+        """
+
+class Prv_nyulangone(Protocol):
+    """NYU Langone Health's Find a Doctor, logged out: primary-care and annual-physical doctors
+    taking new patients with the earliest open times, and one doctor's open in-person slots
+    by visit type and location. Read-only; it books nothing.
+    """
+
+    async def searchDoctors(self, args: Prv_nyulangone_nyulangoneSearchArgs_In | None = None, /) -> Prv_nyulangone_nyulangoneSearchResult_Out:
+        """Doctors taking new patients at NYU Langone, bookable online, earliest open time first.
+        `care` is "primary-care" (default) or "annual-physical"; `patient` is "adult" (default)
+        or "child"; `page` starts at 1 (10 per page). Each row carries `doctor`, the id
+        listAppointmentSlots takes.
+        """
+
+    async def listAppointmentSlots(self, args: Prv_nyulangone_nyulangoneSlotsArgs_In, /) -> Prv_nyulangone_nyulangoneSlotsResult_Out:
+        """One doctor's open new-patient times, grouped by visit type and location. `doctor` is the
+        id searchDoctors returns; `date` (YYYY-MM-DD, default today) starts a 14-day window;
+        `limit` caps slots per group (default 5). Read-only: booking happens on nyulangone.org.
         """
 
 class Prv_oanda(Protocol):
@@ -151287,6 +151486,7 @@ class BowmarkProviders(Protocol):
     my_auroramedicalspa_com: Prv_my_auroramedicalspa_com
     my_best_studio: Prv_my_best_studio
     myollie: Prv_myollie
+    nafdac: Prv_nafdac
     naic: Prv_naic
     namecheap: Prv_namecheap
     nationalbusinessfurniture: Prv_nationalbusinessfurniture
@@ -151313,6 +151513,7 @@ class BowmarkProviders(Protocol):
     nyt_cooking: Prv_nyt_cooking
     nyt_games: Prv_nyt_games
     nytimes: Prv_nytimes
+    nyulangone: Prv_nyulangone
     oanda: Prv_oanda
     ocado: Prv_ocado
     old_navy: Prv_old_navy
@@ -151713,6 +151914,7 @@ class Bowmark(Protocol):
     corporate_facts: Cap_corporate_facts
     costume_size_check: Cap_costume_size_check
     coworking: Cap_coworking
+    cruises: Cap_cruises
     crypto_exchange: Cap_crypto_exchange
     currency_exchange: Cap_currency_exchange
     custom_packaging_quote: Cap_custom_packaging_quote

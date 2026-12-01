@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 4219c83f2eac473ecc285476c36fd983deed5273ff191894ce90e2cdd09753e8
-// 6414 checked, 20 unchecked.
+// Manifest version: 02b544615b6892fde26cc853a479203812ef07590f6c4e82ec549dee21cac4af
+// 6420 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "4219c83f2eac473ecc285476c36fd983deed5273ff191894ce90e2cdd09753e8",
+  "version": "02b544615b6892fde26cc853a479203812ef07590f6c4e82ec549dee21cac4af",
   "units": {
     "address_validation": {
       "defs": {
@@ -1242,6 +1242,86 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "findDayPasses": "7e71d8c20c164349"
+      }
+    },
+    "cruises": {
+      "defs": {
+        "CruiseSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "destination",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "departurePort",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "ship",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "from",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "to",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "minNights",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxNights",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CruiseSearchArgs"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "search": "c35f780e14b2f712"
       }
     },
     "crypto_exchange": {
@@ -76649,10 +76729,30 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "getRate": "29804a6d0fa15a72"
+        "getRate": "29804a6d0fa15a72",
+        "signup": "ea7063514ce5b2ca",
+        "confirmSignup": "7bcd2d4b48974c44"
       }
     },
     "providers.ferguson": {
@@ -132139,6 +132239,32 @@ export const VALIDATORS: ValidatorTable = {
         "getMealPlan": "deed7eba15c68aad"
       }
     },
+    "providers.nafdac": {
+      "defs": {},
+      "functions": {
+        "verifyRegistration": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "nafdacNumber",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "verifyRegistration": "e6b0000fa9d97c25"
+      }
+    },
     "providers.naic": {
       "defs": {
         "naicCompanyQuery": {
@@ -139722,6 +139848,108 @@ export const VALIDATORS: ValidatorTable = {
         "recommendComment": "ba785b2ed80022ec",
         "signup": "4376257c8a2dfb51",
         "confirmSignup": "a9f732a3f16325b3"
+      }
+    },
+    "providers.nyulangone": {
+      "defs": {
+        "nyulangoneSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "care",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "primary-care"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "annual-physical"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "patient",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "adult"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "child"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "nyulangoneSlotsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "doctor",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchDoctors": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "nyulangoneSearchArgs"
+            },
+            "optional": true
+          }
+        ],
+        "listAppointmentSlots": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "nyulangoneSlotsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchDoctors": "9b71754b5a0c9db1",
+        "listAppointmentSlots": "1978ce90ac903bb7"
       }
     },
     "providers.oanda": {

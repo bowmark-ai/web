@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 4219c83f2eac473ecc285476c36fd983deed5273ff191894ce90e2cdd09753e8
-// 102 capabilities, 1023 providers, 6442 typed functions, 20 refused.
+// Manifest version: 02b544615b6892fde26cc853a479203812ef07590f6c4e82ec549dee21cac4af
+// 103 capabilities, 1025 providers, 6448 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -1196,6 +1196,53 @@ interface CallOptions {
      * US cities only.
      */
     findDayPasses(location: string | {city: string, state: string}, options?: CallOptions): Promise<FindDayPassesResult>;
+  }
+}
+
+declare namespace BowmarkCapability_cruises {
+  // ── Cruises — cheapest sailings; destination, dates, port and length are optional filters — the unit's own declarations, verbatim ──
+interface CruiseSailing {
+  line: string;
+  name: string;
+  ship: string;
+  nights: number | null;
+  destination: string;
+  departurePort: string;
+  ports: string[];
+  sailDates: string[];
+  lowestPrice: number | null;
+  currency: string | null;
+  lowestPriceSailDate: string | null;
+  url: string;
+}
+
+interface cruisesResult {
+  cruises: CruiseSailing[];
+  warnings: string[];
+}
+
+interface CruiseSearchArgs {
+  destination?: string;
+  departurePort?: string;
+  ship?: string;
+  from?: string;
+  to?: string;
+  minNights?: number;
+  maxNights?: number;
+  limit?: number;
+}
+
+  /**
+   * The cheapest cruise sailings, with optional filters for destination, sail-date window,
+   * departure port and length: itinerary, ship, ports, sail dates and the cheapest fare.
+   */
+  interface Unit {
+    /**
+     * Call with no arguments for the cheapest Royal Caribbean sailings across the whole catalog.
+     * Optional filters: destination, sail-date window (from, to), departure port, ship and nights.
+     * Results cheapest first.
+     */
+    search(args?: CruiseSearchArgs): Promise<cruisesResult>;
   }
 }
 
@@ -43357,7 +43404,7 @@ interface dentaquestFindDentistResult {
 }
 
 declare namespace BowmarkProvider_designeer {
-  // ── Designeer — the unit's own declarations, verbatim ──
+  // ── Designeer — browse the whole design catalogue, or search it by keyword — the unit's own declarations, verbatim ──
 interface designeerEntry {
   section: "inspiration" | "resources" | "tools" | "portfolios";
   slug: string;
@@ -43399,13 +43446,15 @@ interface designeerGetEntryArgs {
 
   /**
    * designeer.xyz — a hand-curated catalogue of design inspiration sites, UI resources,
-   * developer/design tools and designer portfolios. Search it by keyword and read an entry.
+   * developer/design tools and designer portfolios. With no keyword, searchEntries({}) lists the
+   * whole catalogue; pass a keyword to search it, then read an entry.
    */
   interface Unit {
     /**
-     * Search designeer.xyz's curated entries (inspiration, resources, tools, portfolios) by
-     * keyword; returns results with name, one-line blurb, section, slug and page URL, plus total
-     * and a warning when limit cut them. Empty query lists entries.
+     * Browse or search designeer.xyz: with no keyword it lists the whole catalogue (inspiration,
+     * resources, tools, portfolios) — call searchEntries({}) to see what the site has; pass query
+     * to filter by keyword. Returns name, one-line blurb, section, slug and page URL, plus total
+     * and a warning when limit cut them.
      */
     searchEntries(args: designeerSearchArgs): Promise<designeerSearchPage>;
 
@@ -55212,6 +55261,20 @@ interface fedexRatedShipment {
      * token — see this provider's `auth`.
      */
     getRate(args: {fromZip: string, toZip: string, weightOz: number, accountNumber?: string}): Promise<fedexRatedShipment[]>;
+
+    /**
+     * Makes a NEW FedEx account with the person's own email and password, in a session. Pauses
+     * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+     * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
+     * the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -92472,6 +92535,40 @@ interface GetMealPlanResult {
   }
 }
 
+declare namespace BowmarkProvider_nafdac {
+  // ── NAFDAC Registration (NAPAMS) — the unit's own declarations, verbatim ──
+interface NafdacRegistration {
+  nafdacNumber: string; // The registration number checked, as the site echoes it
+  found: boolean; // false = NAFDAC's register has no product under this number
+  productName: string | null;
+  category: string | null;
+  source: string | null; // Product Source
+  manufacturer: string | null;
+  dateApproved: string | null; // YYYY-MM-DD
+  expiryDate: string | null; // YYYY-MM-DD
+  activeIngredient: string | null;
+  expired: boolean | null; // true when expiryDate is before today; null without an expiryDate
+  message: string; // The site's own verdict line
+}
+
+  /**
+   * Verify a Nigerian NAFDAC product registration number — product, manufacturer, approval and
+   * expiry dates.
+   */
+  interface Unit {
+    /**
+     * Checks whether a NAFDAC registration number (as printed on a Nigerian food, drug, cosmetic,
+     * water or veterinary product, e.g. "04-0458") is registered on registration.nafdac.gov.ng,
+     * and returns the product name, category, manufacturer, approval and expiry dates and active
+     * ingredient. `found: false` is a real answer: the register has no product under that number.
+     * The portal looks up by NAFDAC number only; it has no search by product name, so if the
+     * caller has only a name, ask for the number on the pack. Slow (~30-60 s): the portal's
+     * reCAPTCHA is solved on every call.
+     */
+    verifyRegistration(args: {nafdacNumber: string}): Promise<NafdacRegistration>;
+  }
+}
+
 declare namespace BowmarkProvider_naic {
   // ── NAIC — the unit's own declarations, verbatim ──
 interface naicCompanyQuery {
@@ -97875,6 +97972,86 @@ interface NytimesRecommendCommentResult {
      * the email's verification `link`, or the person's `phone`.
      */
     confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+  }
+}
+
+declare namespace BowmarkProvider_nyulangone {
+  // ── NYU Langone Health — the unit's own declarations, verbatim ──
+interface nyulangoneLocation {
+  name: string; // the practice's name
+  address: string;
+  phone: string | null;
+  firstOpenSlot: string | null; // earliest open time there, local ISO
+}
+
+interface nyulangoneDoctor {
+  doctor: string; // the id listAppointmentSlots takes
+  npi: string;
+  name: string;
+  degrees: string[];
+  specialties: string[];
+  acceptingNewPatients: boolean;
+  bookableOnline: boolean;
+  firstOpenSlot: string | null; // earliest open time, local ISO
+  profileUrl: string;
+  locations: nyulangoneLocation[];
+}
+
+interface nyulangoneSearchArgs {
+  care?: "primary-care" | "annual-physical";
+  patient?: "adult" | "child";
+  page?: number; // 1-based, 10 per page
+}
+
+interface nyulangoneSearchResult {
+  total: number;
+  page: number;
+  doctors: nyulangoneDoctor[];
+}
+
+interface nyulangoneSlotGroup {
+  visitType: string; // e.g. "Annual Physical"
+  visitTypeId: string;
+  location: string;
+  address: string;
+  durationMinutes: number | null;
+  slots: string[]; // local ISO times, earliest first
+}
+
+interface nyulangoneSlotsArgs {
+  doctor: string;
+  limit?: number; // slots per group, default 5
+  date?: string; // YYYY-MM-DD; a 14-day window starts here
+}
+
+interface nyulangoneSlotsResult {
+  doctor: string;
+  name: string;
+  from: string;
+  to: string;
+  groups: nyulangoneSlotGroup[];
+}
+
+  /**
+   * NYU Langone Health's Find a Doctor, logged out: primary-care and annual-physical doctors
+   * taking new patients with the earliest open times, and one doctor's open in-person slots by
+   * visit type and location. Read-only; it books nothing.
+   */
+  interface Unit {
+    /**
+     * Doctors taking new patients at NYU Langone, bookable online, earliest open time first.
+     * `care` is "primary-care" (default) or "annual-physical"; `patient` is "adult" (default) or
+     * "child"; `page` starts at 1 (10 per page). Each row carries `doctor`, the id
+     * listAppointmentSlots takes.
+     */
+    searchDoctors(args?: nyulangoneSearchArgs): Promise<nyulangoneSearchResult>;
+
+    /**
+     * One doctor's open new-patient times, grouped by visit type and location. `doctor` is the id
+     * searchDoctors returns; `date` (YYYY-MM-DD, default today) starts a 14-day window; `limit`
+     * caps slots per group (default 5). Read-only: booking happens on nyulangone.org.
+     */
+    listAppointmentSlots(args: nyulangoneSlotsArgs): Promise<nyulangoneSlotsResult>;
   }
 }
 
@@ -627356,6 +627533,7 @@ interface BowmarkProviders {
   my_auroramedicalspa_com: BowmarkProvider_my_auroramedicalspa_com.Unit;
   my_best_studio: BowmarkProvider_my_best_studio.Unit;
   myollie: BowmarkProvider_myollie.Unit;
+  nafdac: BowmarkProvider_nafdac.Unit;
   naic: BowmarkProvider_naic.Unit;
   namecheap: BowmarkProvider_namecheap.Unit;
   nationalbusinessfurniture: BowmarkProvider_nationalbusinessfurniture.Unit;
@@ -627382,6 +627560,7 @@ interface BowmarkProviders {
   nyt_cooking: BowmarkProvider_nyt_cooking.Unit;
   nyt_games: BowmarkProvider_nyt_games.Unit;
   nytimes: BowmarkProvider_nytimes.Unit;
+  nyulangone: BowmarkProvider_nyulangone.Unit;
   oanda: BowmarkProvider_oanda.Unit;
   ocado: BowmarkProvider_ocado.Unit;
   old_navy: BowmarkProvider_old_navy.Unit;
@@ -749959,6 +750138,7 @@ interface BowmarkLibrary {
   corporate_facts: BowmarkCapability_corporate_facts.Unit;
   costume_size_check: BowmarkCapability_costume_size_check.Unit;
   coworking: BowmarkCapability_coworking.Unit;
+  cruises: BowmarkCapability_cruises.Unit;
   crypto_exchange: BowmarkCapability_crypto_exchange.Unit;
   currency_exchange: BowmarkCapability_currency_exchange.Unit;
   custom_packaging_quote: BowmarkCapability_custom_packaging_quote.Unit;
