@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 2d15ee2eb00bcc300b56b87d254279a4db8e617211eb9caefe9d9938d1415531
-// 103 capabilities, 1034 providers, 6486 typed functions, 20 refused.
+// Manifest version: c29e0f2d4e14600b0dac644b274998702d6bd30354b933adf20546d543a75dac
+// 103 capabilities, 1035 providers, 6494 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -560,44 +560,45 @@ interface CallOptions {
    * are then typed with no pause and echoed back by `status(id).task`, so only for throwaway or
    * demo accounts (but you can send new instructions to the same session with `send()` and the
    * login persists). A standing watch or a daily job on a SIGNED-IN site is NOT a fit for this
-   * agent — say so and point at what is. Signed-in pages: call `add_connection` with the domain;
-   * the user saves a login in Bowmark Buddy, then use `bowmark.read.page(url, { connection })`
-   * for 7 days. An action on a signed-in site, rather than a read, needs a typed provider with
-   * stored secrets. **NOT FOR MOVING MONEY.** A trade or buy/sell order on a brokerage, a
-   * withdrawal, or a transfer between accounts is out of scope, even on a login the user holds.
-   * A direct call here is not code-blocked, so the refusal is the caller's to act on: tell the
-   * user it is out of scope and stop. **WHEN it fits** (a lookup came back with nothing, or a
-   * function failed on the site): it is billed per turn to your user's account — a typical
-   * 20-step task costs roughly $2–$6 all in (budget $0.10–$0.30 per model turn; worked example
-   * on the docs site's Pricing page, under 'Hosted browser agents'). That is a short task. A
-   * checkout, any flow past 20 steps, or a run that retries or corrects a step costs more than
-   * that figure. If your user asked you to get the thing done, `start({ task })` and in the same
-   * reply tell them it is running, that it costs money, and give them the `watchUrl`. A login
-   * only they hold does not stop it — they sign in themselves on the live browser through that
-   * link, no saved credentials needed. **That sign-in is the real site, under their real account
-   * — never a copy inside Bowmark's own browser.** Anything it adds to a cart, saves to a
-   * wishlist or submits there is on their account on the real site, exactly as if they had
-   * clicked it themselves, so it is there when they check out or return to the site later in
-   * their own browser. Running in Bowmark's browser is about WHERE the clicking happens, not
-   * where the result lives. **Either way, never leave it unmentioned:** if you hold off for any
-   * reason, your reply must name this option — what it would do, that it is billed, and that
-   * they can sign in on the live page — rather than ending on a manual workaround alone. After
-   * `start` in one run, call `status(id)` from LATER runs — the 90s wall-clock cap is on each
-   * `run()`, NOT on the agent, which keeps working between them. **A normal task takes 1-3
-   * minutes; give it up to 5 before your own code gives up** — any client deadline shorter than
-   * that cuts off runs that were about to finish. When `status` returns `needs_input`, relay
-   * `question` to your user and `send` their answer. When it returns `idle`, read `result` and
-   * `stop(id)`. Always `stop` a session when done — an idle browser keeps costing money. **A
-   * turn that runs too long is cancelled automatically:** Bowmark itself cuts off any turn stuck
-   * past a few minutes with no result and reports status `failed` (see `error` for what it was
-   * last doing) rather than leaving you polling forever — the session stays open, so `send` a
-   * narrower instruction or `stop` it. **One task = one independent goal. Do not bundle multiple
-   * date ranges, SKUs, or queries into one task — the agent may silently reuse a single search
-   * result across all of them with no warning. Start separate sessions for each.** Reading every
-   * row of ONE list under ONE filter (one date range on one orders page, paged) is one goal, not
-   * a bundle; a few pages is ordinary, and how many one session gets through is not measured, so
-   * test it on the target before relying on hundreds of rows. RUN-ONLY: a typed session cannot
-   * call it — start in one run and poll status from later runs, never in a loop.
+   * agent — say so and point at what is. Signed-in: MCP `add_connection` with domain, or POST
+   * /v1/connections/link `{"provider":"site:<domain>"}`; save login; `bowmark.read.page(url, {
+   * connection })` 7 days. An action on a signed-in site, rather than a read, needs a typed
+   * provider with stored secrets. **NOT FOR MOVING MONEY.** A trade or buy/sell order on a
+   * brokerage, a withdrawal, or a transfer between accounts is out of scope, even on a login the
+   * user holds. A direct call here is not code-blocked, so the refusal is the caller's to act
+   * on: tell the user it is out of scope and stop. **WHEN it fits** (a lookup came back with
+   * nothing, or a function failed on the site): it is billed per turn to your user's account — a
+   * typical 20-step task costs roughly $2–$6 all in (budget $0.10–$0.30 per model turn; worked
+   * example on the docs site's Pricing page, under 'Hosted browser agents'). That is a short
+   * task. A checkout, any flow past 20 steps, or a run that retries or corrects a step costs
+   * more than that figure. If your user asked you to get the thing done, `start({ task })` and
+   * in the same reply tell them it is running, that it costs money, and give them the
+   * `watchUrl`. A login only they hold does not stop it — they sign in themselves on the live
+   * browser through that link, no saved credentials needed. **That sign-in is the real site,
+   * under their real account — never a copy inside Bowmark's own browser.** Anything it adds to
+   * a cart, saves to a wishlist or submits there is on their account on the real site, exactly
+   * as if they had clicked it themselves, so it is there when they check out or return to the
+   * site later in their own browser. Running in Bowmark's browser is about WHERE the clicking
+   * happens, not where the result lives. **Either way, never leave it unmentioned:** if you hold
+   * off for any reason, your reply must name this option — what it would do, that it is billed,
+   * and that they can sign in on the live page — rather than ending on a manual workaround
+   * alone. After `start` in one run, call `status(id)` from LATER runs — the 90s wall-clock cap
+   * is on each `run()`, NOT on the agent, which keeps working between them. **A normal task
+   * takes 1-3 minutes; give it up to 5 before your own code gives up** — any client deadline
+   * shorter than that cuts off runs that were about to finish. When `status` returns
+   * `needs_input`, relay `question` to your user and `send` their answer. When it returns
+   * `idle`, read `result` and `stop(id)`. Always `stop` a session when done — an idle browser
+   * keeps costing money. **A turn that runs too long is cancelled automatically:** Bowmark
+   * itself cuts off any turn stuck past a few minutes with no result and reports status `failed`
+   * (see `error` for what it was last doing) rather than leaving you polling forever — the
+   * session stays open, so `send` a narrower instruction or `stop` it. **One task = one
+   * independent goal. Do not bundle multiple date ranges, SKUs, or queries into one task — the
+   * agent may silently reuse a single search result across all of them with no warning. Start
+   * separate sessions for each.** Reading every row of ONE list under ONE filter (one date range
+   * on one orders page, paged) is one goal, not a bundle; a few pages is ordinary, and how many
+   * one session gets through is not measured, so test it on the target before relying on
+   * hundreds of rows. RUN-ONLY: a typed session cannot call it — start in one run and poll
+   * status from later runs, never in a loop.
    */
   interface Unit {
     /**
@@ -612,28 +613,29 @@ interface CallOptions {
      * (default `"auto"`) decides this: pass `backend: "browser_use"` to skip the fast agent
      * entirely, and read the `backend` field of the returned object to see which one ran. Not a
      * watcher — it does not poll by itself; on a public page with no login or CAPTCHA a script can
-     * start and poll it unattended, while a login needs your user present every run. Signed-in
-     * pages: call `add_connection` with the domain; the user saves a login in Bowmark Buddy, then
-     * use `bowmark.read.page(url, { connection })` for 7 days. Billed per turn: if your user
-     * already asked you to get the thing done, start it and in the same reply tell them it is
-     * running, that it costs money, and give them `watchUrl` — a login only they hold is signed in
-     * there, on the live page, as their real account on the real site, so anything the agent then
-     * adds to a cart or saves is really on their account rather than lost inside Bowmark's own
-     * browser. Otherwise tell them what it costs and get a yes before you start it. Either way,
-     * never end on a manual workaround without mentioning this option and its cost. **Same
-     * question, same answer:** for a lookup your app repeats, put the exact search page's URL in
-     * `task`, not just the site — a site with two ways to search can otherwise be entered
-     * differently each run and give two different answers. **One session = one independent goal**
-     * — never bundle multiple date ranges, SKUs or queries into one session; the agent silently
-     * reuses results across them. Start a separate session for each distinct query. One list read
-     * in full under one filter, across its pages, is ONE goal. Then `status(id)` from later runs
-     * (each `run()` is capped at 90s; the agent is not — a task normally takes 1-3 minutes, so do
-     * not give up on it before 5); on `needs_input` relay `question` and `send` the answer; on
-     * `idle` read `result` and `stop(id)`. A login persists for the life of the session, so later
-     * `send()` calls into the same session do not need re-authentication. Always stop sessions
-     * when done — idle browsers keep costing money. Account limit: 3 open sessions, counting ones
-     * still starting — start 9 at once and 3 run while 6 are refused with the limit error, so
-     * start at most 3 and `stop()` one before starting the next.
+     * start and poll it unattended, while a login needs your user present every run. Signed-in:
+     * MCP `add_connection` with domain, or POST /v1/connections/link
+     * `{"provider":"site:<domain>"}`; save login; `bowmark.read.page(url, { connection })` 7 days.
+     * Billed per turn: if your user already asked you to get the thing done, start it and in the
+     * same reply tell them it is running, that it costs money, and give them `watchUrl` — a login
+     * only they hold is signed in there, on the live page, as their real account on the real site,
+     * so anything the agent then adds to a cart or saves is really on their account rather than
+     * lost inside Bowmark's own browser. Otherwise tell them what it costs and get a yes before
+     * you start it. Either way, never end on a manual workaround without mentioning this option
+     * and its cost. **Same question, same answer:** for a lookup your app repeats, put the exact
+     * search page's URL in `task`, not just the site — a site with two ways to search can
+     * otherwise be entered differently each run and give two different answers. **One session =
+     * one independent goal** — never bundle multiple date ranges, SKUs or queries into one
+     * session; the agent silently reuses results across them. Start a separate session for each
+     * distinct query. One list read in full under one filter, across its pages, is ONE goal. Then
+     * `status(id)` from later runs (each `run()` is capped at 90s; the agent is not — a task
+     * normally takes 1-3 minutes, so do not give up on it before 5); on `needs_input` relay
+     * `question` and `send` the answer; on `idle` read `result` and `stop(id)`. A login persists
+     * for the life of the session, so later `send()` calls into the same session do not need
+     * re-authentication. Always stop sessions when done — idle browsers keep costing money.
+     * Account limit: 3 open sessions, counting ones still starting — start 9 at once and 3 run
+     * while 6 are refused with the limit error, so start at most 3 and `stop()` one before
+     * starting the next.
      */
     start(options: StartBrowserAgentOptions): Promise<StartBrowserAgentResult>;
 
@@ -5423,8 +5425,9 @@ interface retirement_ira_comparisonResult {
    */
   interface Unit {
     /**
-     * Projects traditional and Roth IRA after-tax values under stated return and tax-rate
-     * assumptions, including the result if each traditional-IRA tax saving is invested.
+     * Authoritative calculator for traditional-versus-Roth IRA dollar projections. Always call it
+     * for figures; do not estimate or recompute them. Quote the returned values, including the
+     * invested-tax-savings comparison, under the stated return and tax-rate assumptions.
      */
     compare(args: CompareIraArgs): Promise<retirement_ira_comparisonResult>;
   }
@@ -47036,6 +47039,15 @@ interface DisneyPlusTop10 {
   warnings: string[];
 }
 
+interface DisneyPlusCatalogPage {
+  results: { id: string; url: string }[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
 interface DisneyPlusEpisode {
   season: number | null;
   episode: number | null;
@@ -47095,6 +47107,13 @@ interface DisneyPlusEpisodes {
      * month; it follows whichever month Disney+ has published.
      */
     getNewThisMonth(args?: {region?: "US"}): Promise<DisneyPlusNewThisMonth>;
+
+    /**
+     * Walks the Disney+ US catalog from the site's own sitemaps, no sign-in: each page is one
+     * sitemap file of title ids and URLs (about 1,700), `pageCount` pages in all. Ids feed
+     * getTitle and getEpisodes. The sitemap carries no titles.
+     */
+    listCatalog(args?: {page?: number}): Promise<DisneyPlusCatalogPage>;
 
     /**
      * Reads Disney+'s US Top 10 row, no sign-in: each title's rank, id (for getTitle and
@@ -48365,6 +48384,53 @@ interface DropboxSaveResult {
      * the email's verification `link`, or the person's `phone`.
      */
     confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+  }
+}
+
+declare namespace BowmarkProvider_druni {
+  // ── Druni — the unit's own declarations, verbatim ──
+interface DruniListing {
+  name: string; // the product page slug as words, e.g. "black opium yves saint laurent eau parfum mujer"
+  url: string; // the product page URL getProduct takes
+}
+
+interface DruniOffer {
+  sku: string;
+  size: string | null; // e.g. "75ML"
+  name: string;
+  price: number | null; // in `currency`, VAT included
+  currency: string | null;
+  inStock: boolean | null;
+  availability: string | null; // schema.org value, e.g. "InStock"
+}
+
+interface DruniProduct {
+  url: string;
+  name: string;
+  brand: string | null;
+  description: string | null;
+  image: string | null;
+  offers: DruniOffer[]; // one per size
+  priceFrom: number | null; // the cheapest size's price
+}
+
+  /**
+   * Druni (Spanish perfume and beauty retailer): find a product by name, read its price and
+   * stock per size.
+   */
+  interface Unit {
+    /**
+     * Searches druni.es's own product sitemap by the words in a product name (brand, fragrance,
+     * line — "black opium", "good girl carolina herrera") and returns matching product page URLs,
+     * plainest product first. The door getProduct needs.
+     */
+    findProducts(query: string, limit?: number): Promise<{ results: DruniListing[]; total: number | null /* every sitemap match, not just the rows returned */; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+
+    /**
+     * Reads one druni.es product page (URL or slug) off its own schema.org JSON-LD: name, brand,
+     * and per size a sku, price in EUR and in-stock flag, plus priceFrom, the cheapest size.
+     */
+    getProduct(ref: string): Promise<DruniProduct>;
   }
 }
 
@@ -84930,7 +84996,10 @@ interface MagicMadhouseProduct {
     /**
      * Call this immediately for a Magic Madhouse price, RRP, SKU, or stock lookup: searches the
      * live catalog by product name and returns matching SKU, GBP price, RRP, and available-to-sell
-     * stock — not prose scraped from a product page.
+     * stock — not prose scraped from a product page. availableToSell is the store's own inventory
+     * count; its product page words stock differently ("10+ in stock" on the quantity picker) and
+     * does not show this number, so say it is the store's count, not what the page shows. null
+     * means the store does not report a count for that product, not that it is out of stock.
      */
     searchProducts(query: string): Promise<MagicMadhouseProduct[]>;
   }
@@ -100617,6 +100686,36 @@ interface browseByGenreResult {
   warnings?: string[];
 }
 
+interface listCollectionsArgs {
+  category?: "all-collections" | "franchises" | "seasons-celebrations" | "brands" | "kids";
+}
+
+interface listedCollection {
+  slug: string;
+  title: string;
+  category: string; // the category the site lists it under
+}
+
+interface listCollectionsResult {
+  collections: listedCollection[];
+  categories: string[];
+}
+
+interface getCollectionArgs {
+  slug: string;
+  category?: "all-collections" | "franchises" | "seasons-celebrations" | "brands" | "kids";
+  limit?: number;
+}
+
+interface getCollectionResult {
+  slug: string;
+  title: string;
+  category: string;
+  total: number;
+  titles: genreTitle[];
+  warnings?: string[];
+}
+
   /**
    * Paramount+ streaming: search the US catalogue, read shows, episodes and movies, and manage
    * the caller's own watchlist and profiles.
@@ -100628,6 +100727,19 @@ interface browseByGenreResult {
      * `limit`. Returns the row's `total` and the other rows' names.
      */
     browseByGenre(args: browseByGenreArgs): Promise<browseByGenreResult>;
+
+    /**
+     * Lists the Paramount+ collections (franchises, brands, seasons and celebrations, kids, and
+     * all of them), each with the slug getCollection takes. Takes an optional `category`.
+     */
+    listCollections(args: listCollectionsArgs): Promise<listCollectionsResult>;
+
+    /**
+     * Lists the titles in one Paramount+ collection by the slug listCollections returns. Takes
+     * `slug`, an optional `category` and `limit`. Returns the site's `total` and warnings when the
+     * list came back partial.
+     */
+    getCollection(args: getCollectionArgs): Promise<getCollectionResult>;
 
     /**
      * Lists what is trending on Paramount+ right now, in the site's own order, with each title's
@@ -134781,6 +134893,14 @@ interface TockCity {
     getAvailableDates(businessSlug: string, experienceId: string, partySize: number): Promise<string[]>;
 
     /**
+     * Open times ({ time, partySize, priceCents }) for one Tock experience on one date, for a
+     * business slug, the experience's numeric id from listExperiences, a YYYY-MM-DD date from
+     * getAvailableDates and a party size, e.g. ("onsenurbanbathandrestaurant", 607201,
+     * "2026-12-05", 2). Empty means nothing is open that day for that party size.
+     */
+    getAvailableTimes(businessSlug: string, experienceId: string, date: string, partySize: number): Promise<{ time: string /* venue-local 24-hour HH:MM */; partySize: number; priceCents: number /* per guest, in cents; 0 when the slot shows none */ }[]>;
+
+    /**
      * Every city or metro area where Tock has active venues, with venue count and time zone, most
      * venues first. Pass a `name` to searchBusinesses.
      */
@@ -140494,6 +140614,38 @@ interface va_govGiProgramSearch {
   hasMore: boolean; // true when another page exists; ask for page + 1
 }
 
+interface va_govCompensationRate {
+  kind: "basic" | "added";
+  rating: number; // disability rating percent, 10-100
+  dependents: string; // "Veteran alone (no dependents)", "With spouse"
+  monthly: number; // US dollars per month
+}
+
+interface va_govCompensationRates {
+  effective: string | null; // "December 1, 2026"
+  rates: va_govCompensationRate[];
+}
+
+interface va_govSiteSearchArgs {
+  query: string;
+  page?: number; // default 1; 10 results per page
+}
+
+interface va_govSiteResult {
+  title: string;
+  url: string;
+  snippet: string | null;
+  publicationDate: string | null;
+}
+
+interface va_govSiteSearch {
+  query: string;
+  results: va_govSiteResult[];
+  total: number; // matches VA reports, capped at 100
+  page: number;
+  hasMore: boolean;
+}
+
 interface va_govHousingRate {
   zip: string;
   mhaCode: string | null;
@@ -140561,6 +140713,18 @@ interface va_govGiProgramArgs {
      * school, facility code, housing allowance; 10 per page, with hasMore and page
      */
     searchGiBillPrograms(args: string | va_govGiProgramArgs): Promise<va_govGiProgramSearch>;
+
+    /**
+     * Searches VA.gov pages by words ("burial benefits", { query, page? }): title, URL and
+     * matching snippet, 10 per page with hasMore
+     */
+    searchSite(args: string | va_govSiteSearchArgs): Promise<va_govSiteSearch>;
+
+    /**
+     * VA disability compensation monthly payments for the current year, by disability rating
+     * (10-100%) and dependents: basic rates and added amounts
+     */
+    getCompensationRates(): Promise<va_govCompensationRates>;
 
     /**
      * The Post-9/11 GI Bill monthly housing allowance for a ZIP code ("20420"): housing area name
@@ -628292,6 +628456,7 @@ interface BowmarkProviders {
   drafthouse: BowmarkProvider_drafthouse.Unit;
   drive_google: BowmarkProvider_drive_google.Unit;
   dropbox: BowmarkProvider_dropbox.Unit;
+  druni: BowmarkProvider_druni.Unit;
   duckduckgo: BowmarkProvider_duckduckgo.Unit;
   dumpsters: BowmarkProvider_dumpsters.Unit;
   ebay: BowmarkProvider_ebay.Unit;

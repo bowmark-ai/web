@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 2d15ee2eb00bcc300b56b87d254279a4db8e617211eb9caefe9d9938d1415531
-# 103 capabilities, 1034 providers, 6458 typed functions, 20 refused.
+# Manifest version: c29e0f2d4e14600b0dac644b274998702d6bd30354b933adf20546d543a75dac
+# 103 capabilities, 1035 providers, 6466 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -30313,6 +30313,21 @@ class Prv_disney_plus_DisneyPlusNewRelease_Out(TypedDict):
     episodes: str | None
     summary: str | None
 
+class Prv_disney_plus_listCatalog_args_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_disney_plus_DisneyPlusCatalogPage_Out(TypedDict):
+    results: list[Prv_disney_plus_DisneyPlusCatalogPage_Out_results_item_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_disney_plus_DisneyPlusCatalogPage_Out_results_item_Out(TypedDict):
+    id: str
+    url: str
+
 class Prv_disney_plus_getTop10_args_In(TypedDict):
     region: NotRequired[Literal["US"]]
 
@@ -31264,6 +31279,36 @@ class Prv_dropbox_confirmSignup_return_u3_Out(TypedDict):
     connection: str | None
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
+
+class Prv_druni_findProducts_return_Out(TypedDict):
+    results: list[Prv_druni_DruniListing_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_druni_DruniListing_Out(TypedDict):
+    name: str
+    url: str
+
+class Prv_druni_DruniProduct_Out(TypedDict):
+    url: str
+    name: str
+    brand: str | None
+    description: str | None
+    image: str | None
+    offers: list[Prv_druni_DruniOffer_Out]
+    priceFrom: float | None
+
+class Prv_druni_DruniOffer_Out(TypedDict):
+    sku: str
+    size: str | None
+    name: str
+    price: float | None
+    currency: str | None
+    inStock: bool | None
+    availability: str | None
 
 class Prv_duckduckgo_ChatWithDuckAiArgs_In(TypedDict):
     message: str
@@ -64656,6 +64701,31 @@ class Prv_paramountplus_genreTitle_Out(TypedDict):
     year: str | None
     image: str | None
 
+class Prv_paramountplus_listCollectionsArgs_In(TypedDict):
+    category: NotRequired[Literal["all-collections"] | Literal["franchises"] | Literal["seasons-celebrations"] | Literal["brands"] | Literal["kids"]]
+
+class Prv_paramountplus_listCollectionsResult_Out(TypedDict):
+    collections: list[Prv_paramountplus_listedCollection_Out]
+    categories: list[str]
+
+class Prv_paramountplus_listedCollection_Out(TypedDict):
+    slug: str
+    title: str
+    category: str
+
+class Prv_paramountplus_getCollectionArgs_In(TypedDict):
+    slug: str
+    category: NotRequired[Literal["all-collections"] | Literal["franchises"] | Literal["seasons-celebrations"] | Literal["brands"] | Literal["kids"]]
+    limit: NotRequired[float]
+
+class Prv_paramountplus_getCollectionResult_Out(TypedDict):
+    slug: str
+    title: str
+    category: str
+    total: float
+    titles: list[Prv_paramountplus_genreTitle_Out]
+    warnings: NotRequired[list[str]]
+
 class Prv_paramountplus_getTrendingArgs_In(TypedDict):
     limit: NotRequired[float]
 
@@ -88042,6 +88112,11 @@ class Prv_tock_TockExperienceLocation_Out(TypedDict):
     zipCode: str
     country: str
 
+class Prv_tock_getAvailableTimes_return_item_Out(TypedDict):
+    time: str
+    partySize: float
+    priceCents: float
+
 class Prv_tock_TockCity_Out(TypedDict):
     id: float
     slug: str
@@ -92136,6 +92211,33 @@ class Prv_va_gov_va_govGiProgram_Out(TypedDict):
     dodHousingAllowance: float | None
     cautionFlags: list[str]
     schoolClosing: bool
+
+class Prv_va_gov_va_govSiteSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_va_gov_va_govSiteSearch_Out(TypedDict):
+    query: str
+    results: list[Prv_va_gov_va_govSiteResult_Out]
+    total: float
+    page: float
+    hasMore: bool
+
+class Prv_va_gov_va_govSiteResult_Out(TypedDict):
+    title: str
+    url: str
+    snippet: str | None
+    publicationDate: str | None
+
+class Prv_va_gov_va_govCompensationRates_Out(TypedDict):
+    effective: str | None
+    rates: list[Prv_va_gov_va_govCompensationRate_Out]
+
+class Prv_va_gov_va_govCompensationRate_Out(TypedDict):
+    kind: Literal["basic"] | Literal["added"]
+    rating: float
+    dependents: str
+    monthly: float
 
 class Prv_va_gov_va_govHousingRate_Out(TypedDict):
     zip: str
@@ -100783,10 +100885,10 @@ class Cap_browser_agent(Protocol):
     `status(id).task`, so only for throwaway or demo accounts (but you can send new
     instructions to the same session with `send()` and the login persists). A standing watch
     or a daily job on a SIGNED-IN site is NOT a fit for this agent — say so and point at
-    what is. Signed-in pages: call `add_connection` with the domain; the user saves a login
-    in Bowmark Buddy, then use `bowmark.read.page(url, { connection })` for 7 days. An
-    action on a signed-in site, rather than a read, needs a typed provider with stored
-    secrets. **NOT FOR MOVING MONEY.** A trade or buy/sell order on a brokerage, a
+    what is. Signed-in: MCP `add_connection` with domain, or POST /v1/connections/link
+    `{"provider":"site:<domain>"}`; save login; `bowmark.read.page(url, { connection })` 7
+    days. An action on a signed-in site, rather than a read, needs a typed provider with
+    stored secrets. **NOT FOR MOVING MONEY.** A trade or buy/sell order on a brokerage, a
     withdrawal, or a transfer between accounts is out of scope, even on a login the user
     holds. A direct call here is not code-blocked, so the refusal is the caller's to act on:
     tell the user it is out of scope and stop. **WHEN it fits** (a lookup came back with
@@ -100838,28 +100940,28 @@ class Cap_browser_agent(Protocol):
         the fast agent entirely, and read the `backend` field of the returned object to see
         which one ran. Not a watcher — it does not poll by itself; on a public page with no
         login or CAPTCHA a script can start and poll it unattended, while a login needs your
-        user present every run. Signed-in pages: call `add_connection` with the domain; the user
-        saves a login in Bowmark Buddy, then use `bowmark.read.page(url, { connection })` for 7
-        days. Billed per turn: if your user already asked you to get the thing done, start it
-        and in the same reply tell them it is running, that it costs money, and give them
-        `watchUrl` — a login only they hold is signed in there, on the live page, as their real
-        account on the real site, so anything the agent then adds to a cart or saves is really
-        on their account rather than lost inside Bowmark's own browser. Otherwise tell them what
-        it costs and get a yes before you start it. Either way, never end on a manual workaround
-        without mentioning this option and its cost. **Same question, same answer:** for a
-        lookup your app repeats, put the exact search page's URL in `task`, not just the site —
-        a site with two ways to search can otherwise be entered differently each run and give
-        two different answers. **One session = one independent goal** — never bundle multiple
-        date ranges, SKUs or queries into one session; the agent silently reuses results across
-        them. Start a separate session for each distinct query. One list read in full under one
-        filter, across its pages, is ONE goal. Then `status(id)` from later runs (each `run()`
-        is capped at 90s; the agent is not — a task normally takes 1-3 minutes, so do not give
-        up on it before 5); on `needs_input` relay `question` and `send` the answer; on `idle`
-        read `result` and `stop(id)`. A login persists for the life of the session, so later
-        `send()` calls into the same session do not need re-authentication. Always stop sessions
-        when done — idle browsers keep costing money. Account limit: 3 open sessions, counting
-        ones still starting — start 9 at once and 3 run while 6 are refused with the limit
-        error, so start at most 3 and `stop()` one before starting the next.
+        user present every run. Signed-in: MCP `add_connection` with domain, or POST
+        /v1/connections/link `{"provider":"site:<domain>"}`; save login; `bowmark.read.page(url,
+        { connection })` 7 days. Billed per turn: if your user already asked you to get the
+        thing done, start it and in the same reply tell them it is running, that it costs money,
+        and give them `watchUrl` — a login only they hold is signed in there, on the live page,
+        as their real account on the real site, so anything the agent then adds to a cart or
+        saves is really on their account rather than lost inside Bowmark's own browser.
+        Otherwise tell them what it costs and get a yes before you start it. Either way, never
+        end on a manual workaround without mentioning this option and its cost. **Same question,
+        same answer:** for a lookup your app repeats, put the exact search page's URL in `task`,
+        not just the site — a site with two ways to search can otherwise be entered differently
+        each run and give two different answers. **One session = one independent goal** — never
+        bundle multiple date ranges, SKUs or queries into one session; the agent silently reuses
+        results across them. Start a separate session for each distinct query. One list read in
+        full under one filter, across its pages, is ONE goal. Then `status(id)` from later runs
+        (each `run()` is capped at 90s; the agent is not — a task normally takes 1-3 minutes, so
+        do not give up on it before 5); on `needs_input` relay `question` and `send` the answer;
+        on `idle` read `result` and `stop(id)`. A login persists for the life of the session, so
+        later `send()` calls into the same session do not need re-authentication. Always stop
+        sessions when done — idle browsers keep costing money. Account limit: 3 open sessions,
+        counting ones still starting — start 9 at once and 3 run while 6 are refused with the
+        limit error, so start at most 3 and `stop()` one before starting the next.
         """
 
     async def status(self, id: str, options: Cap_browser_agent_BrowserAgentStatusOptions_In | None = None, /) -> Cap_browser_agent_BrowserAgentStatusResult_Out:
@@ -102523,8 +102625,9 @@ class Cap_retirement_ira_comparison(Protocol):
     """
 
     async def compare(self, args: Cap_retirement_ira_comparison_CompareIraArgs_In, /) -> Cap_retirement_ira_comparison_retirement_ira_comparisonResult_Out:
-        """Projects traditional and Roth IRA after-tax values under stated return and tax-rate
-        assumptions, including the result if each traditional-IRA tax saving is invested.
+        """Authoritative calculator for traditional-versus-Roth IRA dollar projections. Always call
+        it for figures; do not estimate or recompute them. Quote the returned values, including
+        the invested-tax-savings comparison, under the stated return and tax-rate assumptions.
         """
 
 class Cap_reviews(Protocol):
@@ -116355,6 +116458,12 @@ class Prv_disney_plus(Protocol):
         article's month; it follows whichever month Disney+ has published.
         """
 
+    async def listCatalog(self, args: Prv_disney_plus_listCatalog_args_In | None = None, /) -> Prv_disney_plus_DisneyPlusCatalogPage_Out:
+        """Walks the Disney+ US catalog from the site's own sitemaps, no sign-in: each page is one
+        sitemap file of title ids and URLs (about 1,700), `pageCount` pages in all. Ids feed
+        getTitle and getEpisodes. The sitemap carries no titles.
+        """
+
     async def getTop10(self, args: Prv_disney_plus_getTop10_args_In | None = None, /) -> Prv_disney_plus_DisneyPlusTop10_Out:
         """Reads Disney+'s US Top 10 row, no sign-in: each title's rank, id (for getTitle and
         getEpisodes) and URL. The row is site-wide, so it is the same on every title page.
@@ -116883,6 +116992,23 @@ class Prv_dropbox(Protocol):
     async def confirmSignup(self, args: Any, /) -> Prv_dropbox_confirmSignup_return_u0_Out | Prv_dropbox_confirmSignup_return_u1_Out | Prv_dropbox_confirmSignup_return_u2_Out | Prv_dropbox_confirmSignup_return_u3_Out:
         """Continues the sign-up `signup` started in this session with the emailed or texted
         `code`, the email's verification `link`, or the person's `phone`.
+        """
+
+class Prv_druni(Protocol):
+    """Druni (Spanish perfume and beauty retailer): find a product by name, read its price and
+    stock per size.
+    """
+
+    async def findProducts(self, query: str, limit: float | None = None, /) -> Prv_druni_findProducts_return_Out:
+        """Searches druni.es's own product sitemap by the words in a product name (brand,
+        fragrance, line — "black opium", "good girl carolina herrera") and returns matching
+        product page URLs, plainest product first. The door getProduct needs.
+        """
+
+    async def getProduct(self, ref: str, /) -> Prv_druni_DruniProduct_Out:
+        """Reads one druni.es product page (URL or slug) off its own schema.org JSON-LD: name,
+        brand, and per size a sku, price in EUR and in-stock flag, plus priceFrom, the cheapest
+        size.
         """
 
 class Prv_duckduckgo(Protocol):
@@ -129328,7 +129454,11 @@ class Prv_magicmadhouse(Protocol):
     async def searchProducts(self, query: str, /) -> list[Prv_magicmadhouse_MagicMadhouseProduct_Out]:
         """Call this immediately for a Magic Madhouse price, RRP, SKU, or stock lookup: searches
         the live catalog by product name and returns matching SKU, GBP price, RRP, and
-        available-to-sell stock — not prose scraped from a product page.
+        available-to-sell stock — not prose scraped from a product page. availableToSell is the
+        store's own inventory count; its product page words stock differently ("10+ in stock" on
+        the quantity picker) and does not show this number, so say it is the store's count, not
+        what the page shows. null means the store does not report a count for that product, not
+        that it is out of stock.
         """
 
 class Prv_maidenhome(Protocol):
@@ -134115,6 +134245,17 @@ class Prv_paramountplus(Protocol):
         """Lists the titles in one Paramount+ genre row. Takes `kind` (shows or movies), a nav
         `genre` slug such as comedy, an optional `carousel` row title (default: the first, Most
         Watched) and `limit`. Returns the row's `total` and the other rows' names.
+        """
+
+    async def listCollections(self, args: Prv_paramountplus_listCollectionsArgs_In, /) -> Prv_paramountplus_listCollectionsResult_Out:
+        """Lists the Paramount+ collections (franchises, brands, seasons and celebrations, kids,
+        and all of them), each with the slug getCollection takes. Takes an optional `category`.
+        """
+
+    async def getCollection(self, args: Prv_paramountplus_getCollectionArgs_In, /) -> Prv_paramountplus_getCollectionResult_Out:
+        """Lists the titles in one Paramount+ collection by the slug listCollections returns. Takes
+        `slug`, an optional `category` and `limit`. Returns the site's `total` and warnings when
+        the list came back partial.
         """
 
     async def getTrending(self, args: Prv_paramountplus_getTrendingArgs_In, /) -> Prv_paramountplus_getTrendingResult_Out:
@@ -145266,6 +145407,13 @@ class Prv_tock(Protocol):
         size.
         """
 
+    async def getAvailableTimes(self, businessSlug: str, experienceId: str, date: str, partySize: float, /) -> list[Prv_tock_getAvailableTimes_return_item_Out]:
+        """Open times ({ time, partySize, priceCents }) for one Tock experience on one date, for a
+        business slug, the experience's numeric id from listExperiences, a YYYY-MM-DD date from
+        getAvailableDates and a party size, e.g. ("onsenurbanbathandrestaurant", 607201,
+        "2026-12-05", 2). Empty means nothing is open that day for that party size.
+        """
+
     async def listCities(self, /) -> list[Prv_tock_TockCity_Out]:
         """Every city or metro area where Tock has active venues, with venue count and time zone,
         most venues first. Pass a `name` to searchBusinesses.
@@ -147123,6 +147271,16 @@ class Prv_va_gov(Protocol):
     async def searchGiBillPrograms(self, args: str | Prv_va_gov_va_govGiProgramArgs_In, /) -> Prv_va_gov_va_govGiProgramSearch_Out:
         """GI Bill-approved programs (degrees, OJT, flight) matching words ("nursing"): program,
         school, facility code, housing allowance; 10 per page, with hasMore and page
+        """
+
+    async def searchSite(self, args: str | Prv_va_gov_va_govSiteSearchArgs_In, /) -> Prv_va_gov_va_govSiteSearch_Out:
+        """Searches VA.gov pages by words ("burial benefits", { query, page? }): title, URL and
+        matching snippet, 10 per page with hasMore
+        """
+
+    async def getCompensationRates(self, /) -> Prv_va_gov_va_govCompensationRates_Out:
+        """VA disability compensation monthly payments for the current year, by disability rating
+        (10-100%) and dependents: basic rates and added amounts
         """
 
     async def getHousingAllowanceRate(self, zip: str, /) -> Prv_va_gov_va_govHousingRate_Out:
@@ -152171,6 +152329,7 @@ class BowmarkProviders(Protocol):
     drafthouse: Prv_drafthouse
     drive_google: Prv_drive_google
     dropbox: Prv_dropbox
+    druni: Prv_druni
     duckduckgo: Prv_duckduckgo
     dumpsters: Prv_dumpsters
     ebay: Prv_ebay

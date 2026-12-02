@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 2d15ee2eb00bcc300b56b87d254279a4db8e617211eb9caefe9d9938d1415531
-// 6458 checked, 20 unchecked.
+// Manifest version: c29e0f2d4e14600b0dac644b274998702d6bd30354b933adf20546d543a75dac
+// 6466 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "2d15ee2eb00bcc300b56b87d254279a4db8e617211eb9caefe9d9938d1415531",
+  "version": "c29e0f2d4e14600b0dac644b274998702d6bd30354b933adf20546d543a75dac",
   "units": {
     "address_validation": {
       "defs": {
@@ -62910,6 +62910,24 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "listCatalog": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "getTop10": [
           {
             "name": "args",
@@ -62959,14 +62977,15 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getArticle": "b365e59c1d387f96",
-        "listArticles": "51b2ba5b9be76a38",
-        "getPlans": "cc36ad468339d470",
-        "getEpisodes": "010aa6d38d860567",
-        "getNewThisMonth": "c9a6dcb923b3926b",
-        "getTop10": "9b8041c42d26e756",
-        "getTitle": "97d4d5d0cf62d7a2",
-        "searchTitles": "23d5125a177ad496"
+        "getArticle": "7a7bdafa899fb378",
+        "listArticles": "f21d1044eb2363f3",
+        "getPlans": "a4fede9db4dd3d47",
+        "getEpisodes": "b3f911086fcb81d7",
+        "getNewThisMonth": "9b3021f9b3442e5d",
+        "listCatalog": "d5bcebd6d66c1c5e",
+        "getTop10": "fe8192dc230ac592",
+        "getTitle": "4d66f0099f33f279",
+        "searchTitles": "ae7559829683bb71"
       }
     },
     "providers.dmv_virginia_gov": {
@@ -65589,6 +65608,40 @@ export const VALIDATORS: ValidatorTable = {
         "listSharedFolder": "e1c504adc5879f8d",
         "signup": "8ff6e65baa2b6c74",
         "confirmSignup": "00ae054654a14605"
+      }
+    },
+    "providers.druni": {
+      "defs": {},
+      "functions": {
+        "findProducts": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "ref",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "findProducts": "9dfc2298f256e868",
+        "getProduct": "352522991c92290d"
       }
     },
     "providers.duckduckgo": {
@@ -143508,6 +143561,54 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "getCollectionArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "all-collections"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "franchises"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "seasons-celebrations"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "brands"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "kids"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "getEpisodesArgs": {
           "k": "object",
           "props": [
@@ -143563,6 +143664,40 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "listCollectionsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "all-collections"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "franchises"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "seasons-celebrations"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "brands"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "kids"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
         "searchTitlesArgs": {
           "k": "object",
           "props": [
@@ -143583,6 +143718,26 @@ export const VALIDATORS: ValidatorTable = {
             "schema": {
               "k": "ref",
               "name": "browseByGenreArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listCollections": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "listCollectionsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getCollection": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "getCollectionArgs"
             },
             "optional": false
           }
@@ -143657,14 +143812,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "browseByGenre": "ee72d0c2ea68577f",
-        "getTrending": "a53c13155ac3239f",
-        "getShow": "b2b683c63ed3b9d9",
-        "getMovie": "01de530491461c79",
-        "getEpisodes": "d179dfad47063647",
-        "searchTitles": "0217e6dc7e262624",
-        "signup": "865b57c8ef02d296",
-        "confirmSignup": "e26dfb0cf9730346"
+        "browseByGenre": "4a5756b22f763f6f",
+        "listCollections": "123b772e06e3d8db",
+        "getCollection": "277ffcf48217dd45",
+        "getTrending": "08b6ae88e43c371c",
+        "getShow": "fe7556943809c7c4",
+        "getMovie": "dbb27fe5e39512f2",
+        "getEpisodes": "67499d06745d396c",
+        "searchTitles": "b59c09e4ac719a31",
+        "signup": "ff3db59c05f96415",
+        "confirmSignup": "5f5ac2d6af6be14f"
       }
     },
     "providers.partiful": {
@@ -194385,6 +194542,36 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getAvailableTimes": [
+          {
+            "name": "businessSlug",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "experienceId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "date",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "partySize",
+            "schema": {
+              "k": "number"
+            },
+            "optional": false
+          }
+        ],
         "listCities": [],
         "searchBusinesses": [
           {
@@ -194402,6 +194589,7 @@ export const VALIDATORS: ValidatorTable = {
         "listExperiences": "0791a21343ec638a",
         "getExperience": "646be09f99c56949",
         "getAvailableDates": "ad8bca8e8559d6c5",
+        "getAvailableTimes": "f8e954bbf5924ca4",
         "listCities": "d4d9c57f984b0e4e",
         "searchBusinesses": "d39c602355a65fc1"
       }
@@ -203155,6 +203343,25 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "va_govSiteSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -203248,6 +203455,25 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "searchSite": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "va_govSiteSearchArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getCompensationRates": [],
         "getHousingAllowanceRate": [
           {
             "name": "zip",
@@ -203259,14 +203485,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findFacilities": "16b5d7117dadeb2f",
-        "getFacility": "a472edf7dcc69d67",
-        "searchForms": "c1666bc8771a4986",
-        "getForm": "b1e65c087e18f05d",
-        "searchGiBillSchools": "4b199d6e51311979",
-        "getGiBillSchool": "44346e6a998f5f6a",
-        "searchGiBillPrograms": "d525e8bf59078229",
-        "getHousingAllowanceRate": "a445d9ae2826307b"
+        "findFacilities": "17015ed43b416aa0",
+        "getFacility": "456f4f401b7a9e45",
+        "searchForms": "7aa2d5d38d32860e",
+        "getForm": "70d8c593820333b9",
+        "searchGiBillSchools": "68bbbdaa376f6796",
+        "getGiBillSchool": "94d05dfb15ad3ce6",
+        "searchGiBillPrograms": "a1e826248ff8f531",
+        "searchSite": "b3a083bfb53e4870",
+        "getCompensationRates": "e869f9be80b85a75",
+        "getHousingAllowanceRate": "14857904204f2410"
       }
     },
     "providers.vagaro": {
