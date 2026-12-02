@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 2a5682b10aa4f1a604fc7be65d0546395aa47a71d6a92c73be50aff7a8c097b3
-# 103 capabilities, 1029 providers, 6434 typed functions, 20 refused.
+# Manifest version: 507154e834849f2ef1f217be45e0155412f96c221ae8ce9425f07f3d0ea689d4
+# 103 capabilities, 1029 providers, 6435 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -14769,6 +14769,14 @@ class Prv_bollandbranch_BollAndBranchSwatch_Out(TypedDict):
     name: str
     hex: str | None
     imageUrl: str | None
+
+class Prv_bon_texas_gov_TxProcessingNotice_Out(TypedDict):
+    title: str | None
+    notice: str | None
+    timeframe: str | None
+    businessDays: float | None
+    url: str | None
+    checkedPages: list[str]
 
 class Prv_bon_texas_gov_SearchNurseLicensesArgs_In(TypedDict):
     licenseNumber: NotRequired[str]
@@ -108413,6 +108421,12 @@ class Prv_bon_texas_gov(Protocol):
     """Texas nurse license lookup (bon.texas.gov): find RN and LVN/LPN licenses by name or
     license number, with status, issue and expiry dates.
     """
+
+    async def getProcessingTimeframe(self, /) -> Prv_bon_texas_gov_TxProcessingNotice_Out:
+        """Reads the Texas Board of Nursing's current notice on how long licensure applications
+        take to process (e.g. "20 business days"), from the notice its homepage links; returns
+        the notice text, the timeframe and its page.
+        """
 
     async def searchNurseLicenses(self, args: Prv_bon_texas_gov_SearchNurseLicensesArgs_In, /) -> Prv_bon_texas_gov_TxNurseLicenseSearch_Out:
         """Looks up Texas nursing licenses (RN, LVN/LPN, APRN) in the Board of Nursing's public

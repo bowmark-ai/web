@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 2a5682b10aa4f1a604fc7be65d0546395aa47a71d6a92c73be50aff7a8c097b3
-// 6434 checked, 20 unchecked.
+// Manifest version: 507154e834849f2ef1f217be45e0155412f96c221ae8ce9425f07f3d0ea689d4
+// 6435 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "2a5682b10aa4f1a604fc7be65d0546395aa47a71d6a92c73be50aff7a8c097b3",
+  "version": "507154e834849f2ef1f217be45e0155412f96c221ae8ce9425f07f3d0ea689d4",
   "units": {
     "address_validation": {
       "defs": {
@@ -31623,6 +31623,7 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getProcessingTimeframe": [],
         "searchNurseLicenses": [
           {
             "name": "args",
@@ -31635,7 +31636,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchNurseLicenses": "0a5e01575ad84fbf"
+        "getProcessingTimeframe": "5cfff21794ff4914",
+        "searchNurseLicenses": "6acd7577f9146d98"
       }
     },
     "providers.bookedin": {

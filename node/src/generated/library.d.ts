@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 2a5682b10aa4f1a604fc7be65d0546395aa47a71d6a92c73be50aff7a8c097b3
-// 103 capabilities, 1029 providers, 6462 typed functions, 20 refused.
+// Manifest version: 507154e834849f2ef1f217be45e0155412f96c221ae8ce9425f07f3d0ea689d4
+// 103 capabilities, 1029 providers, 6463 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -24033,11 +24033,27 @@ interface TxNurseLicenseSearch {
   licenses: TxNurseLicense[];
 }
 
+interface TxProcessingNotice {
+  title: string | null; // The notice's heading, e.g. "Temporary Update to Licensure Processing Timeframes".
+  notice: string | null; // The notice text as the board wrote it; null when the homepage links no processing notice.
+  timeframe: string | null; // e.g. "20 business days".
+  businessDays: number | null;
+  url: string | null; // The notice page; null when there is none.
+  checkedPages: string[]; // Pages read, homepage first.
+}
+
   /**
    * Texas nurse license lookup (bon.texas.gov): find RN and LVN/LPN licenses by name or license
    * number, with status, issue and expiry dates.
    */
   interface Unit {
+    /**
+     * Reads the Texas Board of Nursing's current notice on how long licensure applications take to
+     * process (e.g. "20 business days"), from the notice its homepage links; returns the notice
+     * text, the timeframe and its page.
+     */
+    getProcessingTimeframe(): Promise<TxProcessingNotice>;
+
     /**
      * Looks up Texas nursing licenses (RN, LVN/LPN, APRN) in the Board of Nursing's public
      * verification portal by license number or by last and first name, returning name, NCSBN id,
