@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 67ff59773c9805b84e8b685302e2626213b8b7dd380ae1fa17ca0d012f04f0d4
-// 103 capabilities, 1039 providers, 6515 typed functions, 20 refused.
+// Manifest version: fe65c8496041bdfc058b07df04d42519baf0874786f6f94a11ff790734090234
+// 103 capabilities, 1044 providers, 6532 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -42190,6 +42190,103 @@ interface DatLoadToTruckRatio {
   }
 }
 
+declare namespace BowmarkProvider_data_cityofchicago {
+  // ── City of Chicago Data Portal (data.cityofchicago.org) — the unit's own declarations, verbatim ──
+interface data_cityofchicagoDataset {
+  id: string; // the id getDataset and queryDataset take
+  name: string;
+  description: string | null;
+  category: string | null;
+  attribution: string | null;
+  updatedAt: string | null;
+  dataUpdatedAt: string | null;
+  columnNames: string[]; // SoQL field names of the table's columns
+  url: string;
+}
+
+interface data_cityofchicagoSearchResult {
+  total: number | null;
+  datasets: data_cityofchicagoDataset[];
+}
+
+interface data_cityofchicagoColumn {
+  fieldName: string; // the name SoQL $select/$where/$order take
+  label: string | null;
+  type: string | null;
+  description: string | null;
+}
+
+interface data_cityofchicagoDatasetDetail {
+  id: string;
+  name: string;
+  description: string | null;
+  category: string | null;
+  license: string | null;
+  attribution: string | null;
+  tags: string[];
+  createdAt: string | null;
+  dataUpdatedAt: string | null;
+  columns: data_cityofchicagoColumn[];
+  url: string;
+}
+
+interface data_cityofchicagoQueryResult {
+  datasetId: string;
+  rows: Record<string, unknown>[]; // keys are column fieldNames (or $select aliases); every value is a string
+  soql: Record<string, string>; // the SoQL clauses that ran
+}
+
+interface SearchDatasetsArgs {
+  query: string; // words to search for, e.g. "food inspections"
+  limit?: number; // default 10, max 50
+  offset?: number;
+}
+
+interface GetDatasetArgs {
+  datasetId: string; // four-by-four id like "4ijn-s7e5", or a dataset URL
+}
+
+interface QueryDatasetArgs {
+  datasetId: string; // four-by-four id like "4ijn-s7e5", or a dataset URL
+  select?: string; // SoQL $select, e.g. "results, count(*) as n"
+  where?: string; // SoQL $where, e.g. "results = 'Fail'"
+  group?: string; // SoQL $group
+  q?: string; // SoQL $q, full-text search across the rows
+  order?: string; // SoQL $order, e.g. "inspection_date DESC"
+  filters?: Record<string, string | number>; // exact-match filters on column fieldNames, e.g. { zip: "60614" }
+  limit?: number; // default 25, max 5000
+  offset?: number;
+}
+
+  /**
+   * Search the City of Chicago's open-data portal (crimes, 311, permits, food inspections,
+   * licenses, transit), read a dataset's columns, and query its rows with SoQL.
+   */
+  interface Unit {
+    /**
+     * Search the City of Chicago data portal (data.cityofchicago.org) catalog by keyword (e.g.
+     * "crimes", "food inspections", "building permits", "311"); returns each dataset's id (for
+     * getDataset and queryDataset), name, description, category, column names and last-update
+     * dates, plus the total match count.
+     */
+    searchDatasets(args: string | SearchDatasetsArgs): Promise<data_cityofchicagoSearchResult>;
+
+    /**
+     * Read one data.cityofchicago.org dataset's metadata by id (or its dataset URL): name,
+     * description, category, license, tags, update dates, and every column's SoQL field name, type
+     * and description.
+     */
+    getDataset(args: string | GetDatasetArgs): Promise<data_cityofchicagoDatasetDetail>;
+
+    /**
+     * Read rows from one data.cityofchicago.org dataset by id with SoQL: $select, $where, $group,
+     * $order, $q full-text, limit/offset, or exact-match filters; the same data as
+     * /resource/<id>.json, parsed into rows.
+     */
+    queryDataset(args: QueryDatasetArgs): Promise<data_cityofchicagoQueryResult>;
+  }
+}
+
 declare namespace BowmarkProvider_data_cms {
   // ── CMS Data (data.cms.gov) — the unit's own declarations, verbatim ──
 interface data_cmsDataset {
@@ -71589,6 +71686,59 @@ interface IdentitygroupMountOptionResult {
   }
 }
 
+declare namespace BowmarkProvider_idme {
+  // ── ID.me — the unit's own declarations, verbatim ──
+interface IdmeServiceStatus {
+  indicator: string; // Statuspage's rollup: none, minor, major or critical
+  description: string;
+  updatedAt: string | null;
+  updatedAgeSeconds: number | null; // Seconds since updatedAt, at call time
+  components: { name: string; status: string /* the site's own labels (operational, degraded_performance, ...); read them off a result */ }[];
+  openIncidents: { id: string; name: string; status: string; impact: string; url: string | null }[];
+}
+
+interface IdmeIncident {
+  id: string;
+  name: string;
+  status: string;
+  impact: string;
+  startedAt: string | null;
+  resolvedAt: string | null;
+  url: string | null;
+  components: string[];
+  updates: { status: string; body: string; at: string | null }[];
+}
+
+interface IdmeIncidentPage {
+  results: IdmeIncident[];
+  total: number | null; // Incidents the status page's feed holds
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface IdmeListIncidentsArgs {
+  limit?: number; // How many recent incidents, 1-50 (default 20).
+}
+
+  /**
+   * ID.me's public half, read logged out: ID.me Shop's member discounts and cash back (stores,
+   * offers, categories, which stores discount military, nurses, teachers and other groups), the
+   * government services that take an ID.me sign-in, and whether ID.me is up.
+   */
+  interface Unit {
+    /**
+     * Whether ID.me is up right now: each component's status, any open incident, and the status
+     * page's updated-at time and age
+     */
+    getServiceStatus(): Promise<IdmeServiceStatus>;
+
+    /** ID.me's recent outage and maintenance incidents, newest first, with their updates */
+    listIncidents(args?: IdmeListIncidentsArgs): Promise<IdmeIncidentPage>;
+  }
+}
+
 declare namespace BowmarkProvider_ihg {
   // ── IHG Hotels & Resorts — the unit's own declarations, verbatim ──
 interface ihgRow {
@@ -77902,6 +78052,19 @@ interface JwTranscript {
   cues: { start: string /* HH:MM:SS.mmm */; end: string; text: string }[];
 }
 
+interface JwArticleArgs {
+  url?: string; // an English jw.org page, e.g. https://www.jw.org/en/…
+  docId?: number; // the docid a search hit's link carries
+}
+
+interface JwArticle {
+  url: string;
+  docId: number | null;
+  title: string;
+  blocks: { kind: "heading" | "paragraph"; text: string }[];
+  text: string; // all blocks joined with blank lines
+}
+
 interface JwSearchArgs {
   query: string; // words or a quoted phrase, passed to jw.org's search intact
   filter?: "all" | "publications" | "videos" | "audio" | "bible"; // which results to search; default all
@@ -77981,6 +78144,12 @@ interface JwParentArgs {
    * and finding a congregation or meeting place.
    */
   interface Unit {
+    /**
+     * One jw.org article (a Bible question, magazine piece or topic page) as its title, headings
+     * and paragraphs. Takes an English jw.org url or the docId a search hit carries.
+     */
+    getArticle(args: JwArticleArgs): Promise<JwArticle>;
+
     /**
      * A video's captions as plain text plus timed cues, read from its subtitle file. Takes the
      * media key listMedia or search returns.
@@ -101760,6 +101929,56 @@ interface DeleteCommentResult {
   }
 }
 
+declare namespace BowmarkProvider_paulgraham {
+  // ── Paul Graham — the unit's own declarations, verbatim ──
+interface PaulGrahamEssayListing {
+  slug: string;
+  title: string;
+  url: string;
+  position: number; // 1 = newest, in the site's own order
+}
+
+interface PaulGrahamEssay {
+  slug: string;
+  title: string;
+  url: string;
+  date: string | null; // month line the essay opens with
+  text: string; // full text, paragraphs split by a blank line, notes included
+  wordCount: number;
+}
+
+interface PaulGrahamListEssaysArgs {
+  limit?: number; // default: every essay (~230)
+}
+
+interface PaulGrahamGetEssayArgs {
+  essay: string; // slug, slug.html or a paulgraham.com url
+}
+
+interface PaulGrahamSearchEssaysArgs {
+  query: string; // words that must all appear in the title
+  limit?: number;
+}
+
+  /**
+   * Paul Graham's essays from paulgraham.com: list them, search titles, and read any essay's
+   * full text.
+   */
+  interface Unit {
+    /** Reads one Paul Graham essay: title, date line and full text. */
+    getEssay(args: PaulGrahamGetEssayArgs): Promise<PaulGrahamEssay>;
+
+    /**
+     * Lists Paul Graham's essays from paulgraham.com/articles.html, newest first: slug, title and
+     * url.
+     */
+    listEssays(args: PaulGrahamListEssaysArgs): Promise<PaulGrahamEssayListing[]>;
+
+    /** Finds Paul Graham essays whose title contains every word of the query, newest first. */
+    searchEssays(args: PaulGrahamSearchEssaysArgs): Promise<PaulGrahamEssayListing[]>;
+  }
+}
+
 declare namespace BowmarkProvider_pausestudio {
   // ── Pause Studio — the unit's own declarations, verbatim ──
 interface Location {
@@ -102742,6 +102961,22 @@ interface PeopleVideoList {
   videos: PeopleVideo[];
 }
 
+interface GetVideoArgs {
+  id: string;
+}
+
+interface PeopleVideoDetail {
+  id: string;
+  title: string;
+  description: string | null;
+  durationSeconds: number | null;
+  publishedAt: string | null;
+  thumbnailUrl: string | null;
+  tags: string[];
+  streamUrl: string | null;
+  mp4: { width: number; height: number; url: string }[];
+}
+
   /**
    * People (people.com): celebrity, royals, entertainment, crime and human-interest news —
    * latest stories, full articles, search, section and celebrity topic pages, and galleries.
@@ -102773,6 +103008,12 @@ interface PeopleVideoList {
      * JSON URL carrying the stream.
      */
     listVideos(): Promise<PeopleVideoList>;
+
+    /**
+     * Reads one People video by its JW Player id (from listVideos): title, description, duration,
+     * publish date, tags, HLS stream and MP4 renditions.
+     */
+    getVideo(args: GetVideoArgs): Promise<PeopleVideoDetail>;
 
     /** Searches people.com for a phrase and returns matching stories: headline, URL and image. */
     searchArticles(args: SearchArticlesArgs): Promise<PeopleStoryList>;
@@ -116444,6 +116685,71 @@ interface ScribdCreatedList {
      * module(s).
      */
     getTrendingDocuments(category?: string): Promise<ScribdTrendingModule[]>;
+  }
+}
+
+declare namespace BowmarkProvider_scryfall {
+  // ── Scryfall — the unit's own declarations, verbatim ──
+interface ScryfallCard {
+  id: string;
+  name: string;
+  manaCost: string | null; // null for lands
+  manaValue: number | null;
+  typeLine: string | null;
+  oracleText: string | null;
+  colors: string[];
+  set: string;
+  setName: string;
+  collectorNumber: string;
+  rarity: string;
+  releasedAt: string | null;
+  legalities: Record<string, string>; // format -> legal | not_legal | banned | restricted
+  prices: { usd: number | null; usdFoil: number | null; eur: number | null; tix: number | null }; // market prices of THIS printing; null when unpriced
+  imageUrl: string | null;
+  url: string;
+}
+
+interface ScryfallSearchPage {
+  results: ScryfallCard[]; // the matching cards, in the order asked for, at most limit
+  total: number | null; // the count Scryfall reports for the query (unique cards); null when it reports none
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[]; // says when limit cut the rows (returned < total); empty when results are whole
+}
+
+interface ScryfallSearchArgs {
+  query: string;
+  order?: "name" | "released" | "cmc" | "usd" | "edhrec" | "rarity";
+  limit?: number; // 1-175, default 20
+}
+
+interface ScryfallGetCardArgs {
+  name: string;
+  set?: string; // set code, e.g. lea
+}
+
+  /**
+   * Magic: The Gathering card database: search cards, read a card's text, legality in every
+   * format and market prices.
+   */
+  interface Unit {
+    /**
+     * Search Magic: The Gathering cards with a plain name or Scryfall syntax ("t:dragon c:r",
+     * "o:flying cmc<=3"). Returns a page: results (one row per card with mana cost, type, oracle
+     * text, set, legalities per format and USD/EUR prices, in the order `order` names: name
+     * (default), released, cmc, usd, edhrec or rarity), total (the count the site reports for the
+     * query), and warnings (named when `limit` cut the rows; `limit` is 1-175, default 20).
+     * results is [] on no match. Example: searchCards({ query: "lightning bolt" }).
+     */
+    searchCards(args: string | ScryfallSearchArgs): Promise<ScryfallSearchPage>;
+
+    /**
+     * One Magic card by (fuzzy) name, optionally pinned to a `set` code: oracle text, legality in
+     * every format, market prices (usd, usdFoil, eur, tix), image and scryfall.com url. THROWS
+     * when no card matches. Example: getCard("Lightning Bolt").
+     */
+    getCard(args: string | ScryfallGetCardArgs): Promise<ScryfallCard>;
   }
 }
 
@@ -131389,6 +131695,18 @@ interface AtlanticPodcastDetail {
   nextCursor: string | null;
 }
 
+interface AtlanticHeadline {
+  module: string; // home page module: lede, top-stack, offlede, story-strip, double-wide
+  position: number;
+  id: string; // feed to getArticle
+  url: string;
+  title: string;
+  dek: string | null;
+  kicker: string | null;
+  datePublished: string | null;
+  authors: AtlanticAuthor[];
+}
+
   /**
    * The Atlantic magazine: read stories in full, browse sections, writers, magazine issues,
    * newsletters, podcasts and the daily games; saved stories, followed topics, gift links,
@@ -131407,6 +131725,12 @@ interface AtlanticPodcastDetail {
      * theatlanticInputError for an id the site does not have.
      */
     getArticle(id: string): Promise<AtlanticArticle>;
+
+    /**
+     * Reads the home page's story modules: the lead story and each module's headlines with dek,
+     * kicker, authors and link. Feed a row's id to getArticle.
+     */
+    listHeadlines(): Promise<{ results: AtlanticHeadline[]; returned: number }>;
 
     /**
      * The newest stories across The Atlantic, newest first. Returns story rows plus a nextCursor
@@ -141163,6 +141487,61 @@ interface va_govHousingRate {
   grandfatheredRate: number | null;
 }
 
+interface va_govRepresentativeSearchArgs {
+  zip?: string; // five-digit US ZIP; or lat + long
+  lat?: number;
+  long?: number;
+  type?: "representative" | "attorney" | "claims_agent"; // default "representative" (a Veterans Service Officer accredited to VA)
+  radius?: number; // miles, default 25, max 100
+  page?: number; // default 1
+  limit?: number; // per page, default 10, max 50
+}
+
+interface va_govRepresentative {
+  type: string; // "representative", "attorney" or "claims_agent"
+  registrationNumber: string;
+  name: string;
+  organizations: string[]; // accredited organizations, by name
+  address: { street: string; city: string; state: string; zip: string } | null;
+  phone: string | null;
+  distanceMiles: number | null;
+  lat: number | null;
+  long: number | null;
+}
+
+interface va_govRepresentativeSearch {
+  origin: { lat: number; long: number; zip: string | null };
+  type: "representative" | "attorney" | "claims_agent";
+  representatives: va_govRepresentative[]; // nearest first
+  total: number; // matches inside the radius, beyond this page
+  page: number;
+  hasMore: boolean;
+}
+
+interface va_govBenefitPage {
+  url: string;
+  title: string;
+  lastUpdated: string | null; // "2026-03-23"
+  text: string; // the page's main content, one paragraph or item per line
+}
+
+interface va_govEvent {
+  id: string;
+  title: string;
+  description: string | null;
+  occurrences: { startsAt: string | null; endsAt: string | null }[];
+  timezone: string | null;
+  locationType: string | null; // "facility", "non_facility" or "online"
+  location: string | null;
+  url: string | null;
+}
+
+interface va_govEventList {
+  source: string;
+  total: number; // events VA reports for the page; can exceed the list
+  events: va_govEvent[];
+}
+
 interface va_govGiSchoolArgs {
   name?: string;
   city?: string;
@@ -141240,6 +141619,26 @@ interface va_govGiProgramArgs {
      * and rate
      */
     getHousingAllowanceRate(zip: string): Promise<va_govHousingRate>;
+
+    /**
+     * VA-accredited representatives (Veterans Service Officers), attorneys or claims agents near a
+     * ZIP or coordinates ("20420", or { zip, type: "attorney", radius: 25 }): name, organizations,
+     * address, phone, distance, nearest first
+     */
+    findAccreditedRepresentatives(args: string | va_govRepresentativeSearchArgs): Promise<va_govRepresentativeSearch>;
+
+    /**
+     * A VA.gov benefit or resource page as plain text, by address
+     * ("/resources/the-pact-act-and-your-va-benefits/"): title, last-updated date and the main
+     * content
+     */
+    getBenefitPage(url: string): Promise<va_govBenefitPage>;
+
+    /**
+     * Upcoming VA outreach events nationally, or for one facility system (no argument, or {
+     * system: "boston-health-care" }): title, occurrences, location, description and link
+     */
+    listEvents(args: string | {system?: string}): Promise<va_govEventList>;
   }
 }
 
@@ -149274,6 +149673,40 @@ interface XUploadProfilePictureResult {
      * `bm.connections.update(id, …)`.
      */
     login(creds: LoginInput): Promise<{ connection: string; account: string; expiresAt: string; warnings?: string[] }>;
+  }
+}
+
+declare namespace BowmarkProvider_xfinity {
+  // ── Xfinity — the unit's own declarations, verbatim ──
+interface XfinityRoamingRate {
+  id: string;
+  country: string;
+  popular: boolean;
+  roamingMinutes: number | null;
+  roamingMessages: number | null;
+  roamingData: number | null;
+  internationalCallingMinutes: number | null;
+  globalTravelPassAvailable: boolean;
+  globalTravelPassPriceUsd: number | null;
+}
+
+interface XfinityRoamingRates {
+  countries: XfinityRoamingRate[];
+  total: number;
+}
+
+  /**
+   * Xfinity (Comcast) home internet, TV, mobile and home phone: plans and prices, whether
+   * service reaches an address, channel lineups, phones, deals, stores and support articles
+   * logged out, and the caller's own bill, usage, equipment and appointments when they sign in.
+   */
+  interface Unit {
+    /**
+     * Reads Xfinity Mobile rates by country: roaming minutes, texts and data, international
+     * calling, and the Global Travel Pass price. Pass `country` to narrow by name. Rates are the
+     * site's own numbers; null means the site lists none.
+     */
+    getMobileRoamingRates(arg: {country?: string}): Promise<XfinityRoamingRates>;
   }
 }
 
@@ -628922,6 +629355,7 @@ interface BowmarkProviders {
   dangotecement: BowmarkProvider_dangotecement.Unit;
   dansons: BowmarkProvider_dansons.Unit;
   dat: BowmarkProvider_dat.Unit;
+  data_cityofchicago: BowmarkProvider_data_cityofchicago.Unit;
   data_cms: BowmarkProvider_data_cms.Unit;
   data_medicaid: BowmarkProvider_data_medicaid.Unit;
   datareportal: BowmarkProvider_datareportal.Unit;
@@ -629121,6 +629555,7 @@ interface BowmarkProviders {
   icims: BowmarkProvider_icims.Unit;
   idealista: BowmarkProvider_idealista.Unit;
   identitygroup: BowmarkProvider_identitygroup.Unit;
+  idme: BowmarkProvider_idme.Unit;
   ihg: BowmarkProvider_ihg.Unit;
   ikea: BowmarkProvider_ikea.Unit;
   illinois_lottery: BowmarkProvider_illinois_lottery.Unit;
@@ -629323,6 +629758,7 @@ interface BowmarkProviders {
   partiful: BowmarkProvider_partiful.Unit;
   partsgeek: BowmarkProvider_partsgeek.Unit;
   patreon: BowmarkProvider_patreon.Unit;
+  paulgraham: BowmarkProvider_paulgraham.Unit;
   pausestudio: BowmarkProvider_pausestudio.Unit;
   pawsup: BowmarkProvider_pawsup.Unit;
   paypal: BowmarkProvider_paypal.Unit;
@@ -629432,6 +629868,7 @@ interface BowmarkProviders {
   scheels: BowmarkProvider_scheels.Unit;
   scottfraser_co_uk: BowmarkProvider_scottfraser_co_uk.Unit;
   scribd: BowmarkProvider_scribd.Unit;
+  scryfall: BowmarkProvider_scryfall.Unit;
   seakeeper: BowmarkProvider_seakeeper.Unit;
   sears: BowmarkProvider_sears.Unit;
   seatgeek: BowmarkProvider_seatgeek.Unit;
@@ -629651,6 +630088,7 @@ interface BowmarkProviders {
   wsj: BowmarkProvider_wsj.Unit;
   wunderflats: BowmarkProvider_wunderflats.Unit;
   x: BowmarkProvider_x.Unit;
+  xfinity: BowmarkProvider_xfinity.Unit;
   xola: BowmarkProvider_xola.Unit;
   xpresswellnessurgentcare: BowmarkProvider_xpresswellnessurgentcare.Unit;
   yahoo_finance: BowmarkProvider_yahoo_finance.Unit;

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 67ff59773c9805b84e8b685302e2626213b8b7dd380ae1fa17ca0d012f04f0d4
-# 103 capabilities, 1039 providers, 6487 typed functions, 20 refused.
+# Manifest version: fe65c8496041bdfc058b07df04d42519baf0874786f6f94a11ff790734090234
+# 103 capabilities, 1044 providers, 6504 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -26882,6 +26882,64 @@ class Prv_dat_DatRateTrend_Out_points_item_Out(TypedDict):
     brokerAllInUsdPerMile: float | None
     shipperAllInUsdPerMile: float | None
 
+class Prv_data_cityofchicago_SearchDatasetsArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+
+class Prv_data_cityofchicago_data_cityofchicagoSearchResult_Out(TypedDict):
+    total: float | None
+    datasets: list[Prv_data_cityofchicago_data_cityofchicagoDataset_Out]
+
+class Prv_data_cityofchicago_data_cityofchicagoDataset_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    category: str | None
+    attribution: str | None
+    updatedAt: str | None
+    dataUpdatedAt: str | None
+    columnNames: list[str]
+    url: str
+
+class Prv_data_cityofchicago_GetDatasetArgs_In(TypedDict):
+    datasetId: str
+
+class Prv_data_cityofchicago_data_cityofchicagoDatasetDetail_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    category: str | None
+    license: str | None
+    attribution: str | None
+    tags: list[str]
+    createdAt: str | None
+    dataUpdatedAt: str | None
+    columns: list[Prv_data_cityofchicago_data_cityofchicagoColumn_Out]
+    url: str
+
+class Prv_data_cityofchicago_data_cityofchicagoColumn_Out(TypedDict):
+    fieldName: str
+    label: str | None
+    type: str | None
+    description: str | None
+
+class Prv_data_cityofchicago_QueryDatasetArgs_In(TypedDict):
+    datasetId: str
+    select: NotRequired[str]
+    where: NotRequired[str]
+    group: NotRequired[str]
+    q: NotRequired[str]
+    order: NotRequired[str]
+    filters: NotRequired[Mapping[str, str | float]]
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+
+class Prv_data_cityofchicago_data_cityofchicagoQueryResult_Out(TypedDict):
+    datasetId: str
+    rows: list[Mapping[str, Any]]
+    soql: Mapping[str, str]
+
 class Prv_data_cms_SearchDatasetsArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -46091,6 +46149,52 @@ class Prv_identitygroup_IdentitygroupMountOptionResult_Out(TypedDict):
     checkoutUrl: str | None
     message: str
 
+class Prv_idme_IdmeServiceStatus_Out(TypedDict):
+    indicator: str
+    description: str
+    updatedAt: str | None
+    updatedAgeSeconds: float | None
+    components: list[Prv_idme_IdmeServiceStatus_Out_components_item_Out]
+    openIncidents: list[Prv_idme_IdmeServiceStatus_Out_openIncidents_item_Out]
+
+class Prv_idme_IdmeServiceStatus_Out_components_item_Out(TypedDict):
+    name: str
+    status: str
+
+class Prv_idme_IdmeServiceStatus_Out_openIncidents_item_Out(TypedDict):
+    id: str
+    name: str
+    status: str
+    impact: str
+    url: str | None
+
+class Prv_idme_IdmeListIncidentsArgs_In(TypedDict):
+    limit: NotRequired[float]
+
+class Prv_idme_IdmeIncidentPage_Out(TypedDict):
+    results: list[Prv_idme_IdmeIncident_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_idme_IdmeIncident_Out(TypedDict):
+    id: str
+    name: str
+    status: str
+    impact: str
+    startedAt: str | None
+    resolvedAt: str | None
+    url: str | None
+    components: list[str]
+    updates: list[Prv_idme_IdmeIncident_Out_updates_item_Out]
+
+class Prv_idme_IdmeIncident_Out_updates_item_Out(TypedDict):
+    status: str
+    body: str
+    at: str | None
+
 class Prv_ihg_search_args_In(TypedDict):
     destination: str
     checkIn: str
@@ -50279,6 +50383,21 @@ class Prv_justinwine_JustinwineClubPriceRange_Out(TypedDict):
     min: float
     max: float
     checkoutUrl: str
+
+class Prv_jw_org_JwArticleArgs_In(TypedDict):
+    url: NotRequired[str]
+    docId: NotRequired[float]
+
+class Prv_jw_org_JwArticle_Out(TypedDict):
+    url: str
+    docId: float | None
+    title: str
+    blocks: list[Prv_jw_org_JwArticle_Out_blocks_item_Out]
+    text: str
+
+class Prv_jw_org_JwArticle_Out_blocks_item_Out(TypedDict):
+    kind: Literal["heading"] | Literal["paragraph"]
+    text: str
 
 class Prv_jw_org_JwMediaKeyArgs_In(TypedDict):
     key: str
@@ -65522,6 +65641,30 @@ class Prv_patreon_confirmSignup_return_u3_Out(TypedDict):
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
 
+class Prv_paulgraham_PaulGrahamGetEssayArgs_In(TypedDict):
+    essay: str
+
+class Prv_paulgraham_PaulGrahamEssay_Out(TypedDict):
+    slug: str
+    title: str
+    url: str
+    date: str | None
+    text: str
+    wordCount: float
+
+class Prv_paulgraham_PaulGrahamListEssaysArgs_In(TypedDict):
+    limit: NotRequired[float]
+
+class Prv_paulgraham_PaulGrahamEssayListing_Out(TypedDict):
+    slug: str
+    title: str
+    url: str
+    position: float
+
+class Prv_paulgraham_PaulGrahamSearchEssaysArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+
 class Prv_pausestudio_Location_Out(TypedDict):
     id: str
     name: str
@@ -66111,6 +66254,25 @@ class Prv_people_PeopleVideo_Out(TypedDict):
     title: str
     thumbnailUrl: str
     mediaUrl: str
+
+class Prv_people_GetVideoArgs_In(TypedDict):
+    id: str
+
+class Prv_people_PeopleVideoDetail_Out(TypedDict):
+    id: str
+    title: str
+    description: str | None
+    durationSeconds: float | None
+    publishedAt: str | None
+    thumbnailUrl: str | None
+    tags: list[str]
+    streamUrl: str | None
+    mp4: list[Prv_people_PeopleVideoDetail_Out_mp4_item_Out]
+
+class Prv_people_PeopleVideoDetail_Out_mp4_item_Out(TypedDict):
+    width: float
+    height: float
+    url: str
 
 class Prv_people_SearchArticlesArgs_In(TypedDict):
     query: str
@@ -75506,6 +75668,47 @@ class Prv_scribd_ScribdTrendingDocument_Out(TypedDict):
 class Prv_scribd_ScribdTrendingDocument_Out_author_Out(TypedDict):
     name: str
     url: NotRequired[str]
+
+class Prv_scryfall_ScryfallSearchArgs_In(TypedDict):
+    query: str
+    order: NotRequired[Literal["name"] | Literal["released"] | Literal["cmc"] | Literal["usd"] | Literal["edhrec"] | Literal["rarity"]]
+    limit: NotRequired[float]
+
+class Prv_scryfall_ScryfallSearchPage_Out(TypedDict):
+    results: list[Prv_scryfall_ScryfallCard_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_scryfall_ScryfallCard_Out(TypedDict):
+    id: str
+    name: str
+    manaCost: str | None
+    manaValue: float | None
+    typeLine: str | None
+    oracleText: str | None
+    colors: list[str]
+    set: str
+    setName: str
+    collectorNumber: str
+    rarity: str
+    releasedAt: str | None
+    legalities: Mapping[str, str]
+    prices: Prv_scryfall_ScryfallCard_Out_prices_Out
+    imageUrl: str | None
+    url: str
+
+class Prv_scryfall_ScryfallCard_Out_prices_Out(TypedDict):
+    usd: float | None
+    usdFoil: float | None
+    eur: float | None
+    tix: float | None
+
+class Prv_scryfall_ScryfallGetCardArgs_In(TypedDict):
+    name: str
+    set: NotRequired[str]
 
 class Prv_seakeeper_SeakeeperDealer_Out(TypedDict):
     name: str
@@ -85741,6 +85944,21 @@ class Prv_theatlantic_AtlanticArticle_Out_channels_item_Out(TypedDict):
     name: str
     slug: str
 
+class Prv_theatlantic_listHeadlines_return_Out(TypedDict):
+    results: list[Prv_theatlantic_AtlanticHeadline_Out]
+    returned: float
+
+class Prv_theatlantic_AtlanticHeadline_Out(TypedDict):
+    module: str
+    position: float
+    id: str
+    url: str
+    title: str
+    dek: str | None
+    kicker: str | None
+    datePublished: str | None
+    authors: list[Prv_theatlantic_AtlanticAuthor_Out]
+
 class Prv_theatlantic_listLatestArticles_args_In(TypedDict):
     limit: NotRequired[float]
     cursor: NotRequired[str]
@@ -92576,6 +92794,73 @@ class Prv_va_gov_va_govHousingRate_Out(TypedDict):
     monthlyRate: float | None
     grandfatheredRate: float | None
 
+class Prv_va_gov_va_govRepresentativeSearchArgs_In(TypedDict):
+    zip: NotRequired[str]
+    lat: NotRequired[float]
+    long: NotRequired[float]
+    type: NotRequired[Literal["representative"] | Literal["attorney"] | Literal["claims_agent"]]
+    radius: NotRequired[float]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_va_gov_va_govRepresentativeSearch_Out(TypedDict):
+    origin: Prv_va_gov_va_govRepresentativeSearch_Out_origin_Out
+    type: Literal["representative"] | Literal["attorney"] | Literal["claims_agent"]
+    representatives: list[Prv_va_gov_va_govRepresentative_Out]
+    total: float
+    page: float
+    hasMore: bool
+
+class Prv_va_gov_va_govRepresentativeSearch_Out_origin_Out(TypedDict):
+    lat: float
+    long: float
+    zip: str | None
+
+class Prv_va_gov_va_govRepresentative_Out(TypedDict):
+    type: str
+    registrationNumber: str
+    name: str
+    organizations: list[str]
+    address: Prv_va_gov_va_govRepresentative_Out_address_u0_Out | None
+    phone: str | None
+    distanceMiles: float | None
+    lat: float | None
+    long: float | None
+
+class Prv_va_gov_va_govRepresentative_Out_address_u0_Out(TypedDict):
+    street: str
+    city: str
+    state: str
+    zip: str
+
+class Prv_va_gov_va_govBenefitPage_Out(TypedDict):
+    url: str
+    title: str
+    lastUpdated: str | None
+    text: str
+
+class Prv_va_gov_listEvents_args_u1_In(TypedDict):
+    system: NotRequired[str]
+
+class Prv_va_gov_va_govEventList_Out(TypedDict):
+    source: str
+    total: float
+    events: list[Prv_va_gov_va_govEvent_Out]
+
+class Prv_va_gov_va_govEvent_Out(TypedDict):
+    id: str
+    title: str
+    description: str | None
+    occurrences: list[Prv_va_gov_va_govEvent_Out_occurrences_item_Out]
+    timezone: str | None
+    locationType: str | None
+    location: str | None
+    url: str | None
+
+class Prv_va_gov_va_govEvent_Out_occurrences_item_Out(TypedDict):
+    startsAt: str | None
+    endsAt: str | None
+
 class Prv_vagaro_BusinessArgs_In(TypedDict):
     business: str
 
@@ -97870,6 +98155,24 @@ class Prv_x_login_return_Out(TypedDict):
     account: str
     expiresAt: str
     warnings: NotRequired[list[str]]
+
+class Prv_xfinity_getMobileRoamingRates_arg_In(TypedDict):
+    country: NotRequired[str]
+
+class Prv_xfinity_XfinityRoamingRates_Out(TypedDict):
+    countries: list[Prv_xfinity_XfinityRoamingRate_Out]
+    total: float
+
+class Prv_xfinity_XfinityRoamingRate_Out(TypedDict):
+    id: str
+    country: str
+    popular: bool
+    roamingMinutes: float | None
+    roamingMessages: float | None
+    roamingData: float | None
+    internationalCallingMinutes: float | None
+    globalTravelPassAvailable: bool
+    globalTravelPassPriceUsd: float | None
 
 class Prv_xola_XolaFindSellerArgs_In(TypedDict):
     site: str
@@ -115217,6 +115520,30 @@ class Prv_dat(Protocol):
         spot and shipper-to-broker rates per month, USD/mile. Defaults to van.
         """
 
+class Prv_data_cityofchicago(Protocol):
+    """Search the City of Chicago's open-data portal (crimes, 311, permits, food inspections,
+    licenses, transit), read a dataset's columns, and query its rows with SoQL.
+    """
+
+    async def searchDatasets(self, args: str | Prv_data_cityofchicago_SearchDatasetsArgs_In, /) -> Prv_data_cityofchicago_data_cityofchicagoSearchResult_Out:
+        """Search the City of Chicago data portal (data.cityofchicago.org) catalog by keyword (e.g.
+        "crimes", "food inspections", "building permits", "311"); returns each dataset's id (for
+        getDataset and queryDataset), name, description, category, column names and last-update
+        dates, plus the total match count.
+        """
+
+    async def getDataset(self, args: str | Prv_data_cityofchicago_GetDatasetArgs_In, /) -> Prv_data_cityofchicago_data_cityofchicagoDatasetDetail_Out:
+        """Read one data.cityofchicago.org dataset's metadata by id (or its dataset URL): name,
+        description, category, license, tags, update dates, and every column's SoQL field name,
+        type and description.
+        """
+
+    async def queryDataset(self, args: Prv_data_cityofchicago_QueryDatasetArgs_In, /) -> Prv_data_cityofchicago_data_cityofchicagoQueryResult_Out:
+        """Read rows from one data.cityofchicago.org dataset by id with SoQL: $select, $where,
+        $group, $order, $q full-text, limit/offset, or exact-match filters; the same data as
+        /resource/<id>.json, parsed into rows.
+        """
+
 class Prv_data_cms(Protocol):
     """Search the Centers for Medicare & Medicaid Services' open datasets (provider
     enrollments, hospital and nursing-home data, Part D prescribers, …) and read rows from
@@ -125022,6 +125349,20 @@ class Prv_identitygroup(Protocol):
         name, not an error.
         """
 
+class Prv_idme(Protocol):
+    """ID.me's public half, read logged out: ID.me Shop's member discounts and cash back
+    (stores, offers, categories, which stores discount military, nurses, teachers and other
+    groups), the government services that take an ID.me sign-in, and whether ID.me is up.
+    """
+
+    async def getServiceStatus(self, /) -> Prv_idme_IdmeServiceStatus_Out:
+        """Whether ID.me is up right now: each component's status, any open incident, and the
+        status page's updated-at time and age
+        """
+
+    async def listIncidents(self, args: Prv_idme_IdmeListIncidentsArgs_In | None = None, /) -> Prv_idme_IdmeIncidentPage_Out:
+        """ID.me's recent outage and maintenance incidents, newest first, with their updates"""
+
 class Prv_ihg(Protocol):
     """IHG live hotel availability search across its brand portfolio."""
 
@@ -126964,6 +127305,11 @@ class Prv_jw_org(Protocol):
     notes, articles, publication downloads, the daily text, meeting workbooks, videos and
     audio, news, and finding a congregation or meeting place.
     """
+
+    async def getArticle(self, args: Prv_jw_org_JwArticleArgs_In, /) -> Prv_jw_org_JwArticle_Out:
+        """One jw.org article (a Bible question, magazine piece or topic page) as its title,
+        headings and paragraphs. Takes an English jw.org url or the docId a search hit carries.
+        """
 
     async def getTranscript(self, args: Prv_jw_org_JwMediaKeyArgs_In, /) -> Prv_jw_org_JwTranscript_Out:
         """A video's captions as plain text plus timed cues, read from its subtitle file. Takes the
@@ -134904,6 +135250,22 @@ class Prv_patreon(Protocol):
         `code`, the email's verification `link`, or the person's `phone`.
         """
 
+class Prv_paulgraham(Protocol):
+    """Paul Graham's essays from paulgraham.com: list them, search titles, and read any essay's
+    full text.
+    """
+
+    async def getEssay(self, args: Prv_paulgraham_PaulGrahamGetEssayArgs_In, /) -> Prv_paulgraham_PaulGrahamEssay_Out:
+        """Reads one Paul Graham essay: title, date line and full text."""
+
+    async def listEssays(self, args: Prv_paulgraham_PaulGrahamListEssaysArgs_In, /) -> list[Prv_paulgraham_PaulGrahamEssayListing_Out]:
+        """Lists Paul Graham's essays from paulgraham.com/articles.html, newest first: slug, title
+        and url.
+        """
+
+    async def searchEssays(self, args: Prv_paulgraham_PaulGrahamSearchEssaysArgs_In, /) -> list[Prv_paulgraham_PaulGrahamEssayListing_Out]:
+        """Finds Paul Graham essays whose title contains every word of the query, newest first."""
+
 class Prv_pausestudio(Protocol):
     """Recovery and wellness studio with float, cryo, sauna, and IV therapy bookings."""
 
@@ -135211,6 +135573,11 @@ class Prv_people(Protocol):
     async def listVideos(self, /) -> Prv_people_PeopleVideoList_Out:
         """Lists the videos in People's /video hub playlist: title, JW Player id, thumbnail and the
         JSON URL carrying the stream.
+        """
+
+    async def getVideo(self, args: Prv_people_GetVideoArgs_In, /) -> Prv_people_PeopleVideoDetail_Out:
+        """Reads one People video by its JW Player id (from listVideos): title, description,
+        duration, publish date, tags, HLS stream and MP4 renditions.
         """
 
     async def searchArticles(self, args: Prv_people_SearchArticlesArgs_In, /) -> Prv_people_PeopleStoryList_Out:
@@ -139960,6 +140327,26 @@ class Prv_scribd(Protocol):
         the matching module(s).
         """
 
+class Prv_scryfall(Protocol):
+    """Magic: The Gathering card database: search cards, read a card's text, legality in every
+    format and market prices.
+    """
+
+    async def searchCards(self, args: str | Prv_scryfall_ScryfallSearchArgs_In, /) -> Prv_scryfall_ScryfallSearchPage_Out:
+        """Search Magic: The Gathering cards with a plain name or Scryfall syntax ("t:dragon c:r",
+        "o:flying cmc<=3"). Returns a page: results (one row per card with mana cost, type,
+        oracle text, set, legalities per format and USD/EUR prices, in the order `order` names:
+        name (default), released, cmc, usd, edhrec or rarity), total (the count the site reports
+        for the query), and warnings (named when `limit` cut the rows; `limit` is 1-175, default
+        20). results is [] on no match. Example: searchCards({ query: "lightning bolt" }).
+        """
+
+    async def getCard(self, args: str | Prv_scryfall_ScryfallGetCardArgs_In, /) -> Prv_scryfall_ScryfallCard_Out:
+        """One Magic card by (fuzzy) name, optionally pinned to a `set` code: oracle text, legality
+        in every format, market prices (usd, usdFoil, eur, tix), image and scryfall.com url.
+        THROWS when no card matches. Example: getCard("Lightning Bolt").
+        """
+
 class Prv_seakeeper(Protocol):
     """Reads Seakeeper's own real-time Dealer / Elite Dealer Locator directly (the same
     admin-ajax endpoint the site's map runs) — every real gyro-stabilizer dealer worldwide,
@@ -144466,6 +144853,11 @@ class Prv_theatlantic(Protocol):
         THROWS theatlanticInputError for an id the site does not have.
         """
 
+    async def listHeadlines(self, /) -> Prv_theatlantic_listHeadlines_return_Out:
+        """Reads the home page's story modules: the lead story and each module's headlines with
+        dek, kicker, authors and link. Feed a row's id to getArticle.
+        """
+
     async def listLatestArticles(self, args: Prv_theatlantic_listLatestArticles_args_In, /) -> Prv_theatlantic_AtlanticArticlePage_Out:
         """The newest stories across The Atlantic, newest first. Returns story rows plus a
         nextCursor for the next page.
@@ -147765,6 +148157,23 @@ class Prv_va_gov(Protocol):
         name and rate
         """
 
+    async def findAccreditedRepresentatives(self, args: str | Prv_va_gov_va_govRepresentativeSearchArgs_In, /) -> Prv_va_gov_va_govRepresentativeSearch_Out:
+        """VA-accredited representatives (Veterans Service Officers), attorneys or claims agents
+        near a ZIP or coordinates ("20420", or { zip, type: "attorney", radius: 25 }): name,
+        organizations, address, phone, distance, nearest first
+        """
+
+    async def getBenefitPage(self, url: str, /) -> Prv_va_gov_va_govBenefitPage_Out:
+        """A VA.gov benefit or resource page as plain text, by address
+        ("/resources/the-pact-act-and-your-va-benefits/"): title, last-updated date and the main
+        content
+        """
+
+    async def listEvents(self, args: str | Prv_va_gov_listEvents_args_u1_In, /) -> Prv_va_gov_va_govEventList_Out:
+        """Upcoming VA outreach events nationally, or for one facility system (no argument, or {
+        system: "boston-health-care" }): title, occurrences, location, description and link
+        """
+
 class Prv_vagaro(Protocol):
     """Vagaro salon, spa and studio booking (and old Schedulicity links): search businesses,
     read services, staff, reviews and open times, book, and manage the caller's own
@@ -150704,6 +151113,19 @@ class Prv_x(Protocol):
         and can be changed later with `bm.connections.update(id, …)`.
         """
 
+class Prv_xfinity(Protocol):
+    """Xfinity (Comcast) home internet, TV, mobile and home phone: plans and prices, whether
+    service reaches an address, channel lineups, phones, deals, stores and support articles
+    logged out, and the caller's own bill, usage, equipment and appointments when they sign
+    in.
+    """
+
+    async def getMobileRoamingRates(self, arg: Prv_xfinity_getMobileRoamingRates_arg_In, /) -> Prv_xfinity_XfinityRoamingRates_Out:
+        """Reads Xfinity Mobile rates by country: roaming minutes, texts and data, international
+        calling, and the Global Travel Pass price. Pass `country` to narrow by name. Rates are
+        the site's own numbers; null means the site lists none.
+        """
+
 class Prv_xola(Protocol):
     """Tours and activities sold by operators on Xola: experiences, availability, quotes and
     guest booking.
@@ -152763,6 +153185,7 @@ class BowmarkProviders(Protocol):
     dangotecement: Prv_dangotecement
     dansons: Prv_dansons
     dat: Prv_dat
+    data_cityofchicago: Prv_data_cityofchicago
     data_cms: Prv_data_cms
     data_medicaid: Prv_data_medicaid
     datareportal: Prv_datareportal
@@ -152962,6 +153385,7 @@ class BowmarkProviders(Protocol):
     icims: Prv_icims
     idealista: Prv_idealista
     identitygroup: Prv_identitygroup
+    idme: Prv_idme
     ihg: Prv_ihg
     ikea: Prv_ikea
     illinois_lottery: Prv_illinois_lottery
@@ -153164,6 +153588,7 @@ class BowmarkProviders(Protocol):
     partiful: Prv_partiful
     partsgeek: Prv_partsgeek
     patreon: Prv_patreon
+    paulgraham: Prv_paulgraham
     pausestudio: Prv_pausestudio
     pawsup: Prv_pawsup
     paypal: Prv_paypal
@@ -153273,6 +153698,7 @@ class BowmarkProviders(Protocol):
     scheels: Prv_scheels
     scottfraser_co_uk: Prv_scottfraser_co_uk
     scribd: Prv_scribd
+    scryfall: Prv_scryfall
     seakeeper: Prv_seakeeper
     sears: Prv_sears
     seatgeek: Prv_seatgeek
@@ -153492,6 +153918,7 @@ class BowmarkProviders(Protocol):
     wsj: Prv_wsj
     wunderflats: Prv_wunderflats
     x: Prv_x
+    xfinity: Prv_xfinity
     xola: Prv_xola
     xpresswellnessurgentcare: Prv_xpresswellnessurgentcare
     yahoo_finance: Prv_yahoo_finance

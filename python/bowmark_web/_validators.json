@@ -1,5 +1,5 @@
 {
-  "version": "67ff59773c9805b84e8b685302e2626213b8b7dd380ae1fa17ca0d012f04f0d4",
+  "version": "fe65c8496041bdfc058b07df04d42519baf0874786f6f94a11ff790734090234",
   "units": {
     "address_validation": {
       "defs": {
@@ -56114,6 +56114,180 @@
         "rateTrend": "8e0886b5b5dd28c3"
       }
     },
+    "providers.data_cityofchicago": {
+      "defs": {
+        "GetDatasetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "datasetId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "QueryDatasetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "datasetId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "select",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "where",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "group",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "q",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "order",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "filters",
+              "schema": {
+                "k": "record",
+                "value": {
+                  "k": "union",
+                  "of": [
+                    {
+                      "k": "string"
+                    },
+                    {
+                      "k": "number"
+                    }
+                  ]
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchDatasetsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchDatasets": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "SearchDatasetsArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getDataset": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "GetDatasetArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "queryDataset": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "QueryDatasetArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchDatasets": "352bc0e80e3e46f0",
+        "getDataset": "cde9aebafa098628",
+        "queryDataset": "a8e28d7060d722d0"
+      }
+    },
     "providers.data_cms": {
       "defs": {
         "GetRowsArgs": {
@@ -98006,6 +98180,39 @@
         "priceMountOption": "c3feea914c84b5d8"
       }
     },
+    "providers.idme": {
+      "defs": {
+        "IdmeListIncidentsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getServiceStatus": [],
+        "listIncidents": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IdmeListIncidentsArgs"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "getServiceStatus": "2024df79bbb31b05",
+        "listIncidents": "c2b903b65c210de2"
+      }
+    },
     "providers.ihg": {
       "defs": {},
       "functions": {
@@ -108286,6 +108493,25 @@
             }
           ]
         },
+        "JwArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "docId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "JwCategoryArgs": {
           "k": "object",
           "props": [
@@ -108400,6 +108626,16 @@
         }
       },
       "functions": {
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "JwArticleArgs"
+            },
+            "optional": false
+          }
+        ],
         "getTranscript": [
           {
             "name": "args",
@@ -108474,15 +108710,16 @@
         "listLanguages": []
       },
       "digests": {
-        "getTranscript": "7c195fa9e63cd16b",
-        "getStudyNotes": "116b7cb92c464bd9",
-        "getBibleVerses": "280ff1315a1b94cd",
-        "listBibleBooks": "a8c8c25f017055d7",
-        "getMediaItem": "84bc9d5fe787d734",
-        "listMedia": "71a37cee9c853d51",
-        "listMediaCategories": "3957f2c00506c449",
-        "search": "8d265048ed38fd67",
-        "listLanguages": "46decccef6b0068a"
+        "getArticle": "18811ef151bd0153",
+        "getTranscript": "45abd07306cc714b",
+        "getStudyNotes": "229fa7a23742cd82",
+        "getBibleVerses": "8bb080dc4fff3c0e",
+        "listBibleBooks": "4292cb6c4878bd67",
+        "getMediaItem": "a3ccc48cf9c20866",
+        "listMedia": "a50bfc5edb54c07e",
+        "listMediaCategories": "0094ce2c96573b89",
+        "search": "029286e1c332c500",
+        "listLanguages": "80d54102f377ad2e"
       }
     },
     "providers.kaggle_com": {
@@ -145097,6 +145334,90 @@
         "confirmSignup": "365e571a1a648261"
       }
     },
+    "providers.paulgraham": {
+      "defs": {
+        "PaulGrahamGetEssayArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "essay",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "PaulGrahamListEssaysArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "PaulGrahamSearchEssaysArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getEssay": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PaulGrahamGetEssayArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listEssays": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PaulGrahamListEssaysArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchEssays": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PaulGrahamSearchEssaysArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getEssay": "1cea328ea4bad68c",
+        "listEssays": "8f70f4c38e7050ed",
+        "searchEssays": "2a1214b82a79efdf"
+      }
+    },
     "providers.pausestudio": {
       "defs": {
         "BookAppointmentArgs": {
@@ -146418,6 +146739,18 @@
             }
           ]
         },
+        "GetVideoArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "ListSectionArticlesArgs": {
           "k": "object",
           "props": [
@@ -146479,6 +146812,16 @@
         ],
         "listScoopFeed": [],
         "listVideos": [],
+        "getVideo": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetVideoArgs"
+            },
+            "optional": false
+          }
+        ],
         "searchArticles": [
           {
             "name": "args",
@@ -146522,16 +146865,17 @@
         ]
       },
       "digests": {
-        "listLatestNews": "2556650b1f499bdc",
-        "getArticle": "3f057e03f8111724",
-        "listSectionArticles": "1808859549765f73",
-        "listScoopFeed": "2556650b1f499bdc",
-        "listVideos": "5b2ae6bffff15fdc",
-        "searchArticles": "c9d3321534bb1da3",
-        "listSections": "ee7f158b5c0403d4",
-        "getCelebrity": "8c8fce25a2cfe1d1",
-        "searchCelebrities": "13ba02f091876055",
-        "getGallery": "0053aea62d8d565e"
+        "listLatestNews": "2ab536a9104ca82f",
+        "getArticle": "fee49b0d1e0acb2d",
+        "listSectionArticles": "8087001f17a531a9",
+        "listScoopFeed": "2ab536a9104ca82f",
+        "listVideos": "1ef7df4c713e19a1",
+        "getVideo": "194a330da2a3e5a1",
+        "searchArticles": "da80ea6583c058e9",
+        "listSections": "7144109c1b416891",
+        "getCelebrity": "f082bc1f5a2712aa",
+        "searchCelebrities": "537d6d2e98a20e0b",
+        "getGallery": "d39ea1dc65109062"
       }
     },
     "providers.perennialsandsutherland": {
@@ -168119,6 +168463,123 @@
         "getTrendingDocuments": "9472b561a394c509"
       }
     },
+    "providers.scryfall": {
+      "defs": {
+        "ScryfallGetCardArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "set",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ScryfallSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "order",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "name"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "released"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "cmc"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "usd"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "edhrec"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "rarity"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchCards": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "ScryfallSearchArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getCard": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "ScryfallGetCardArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchCards": "21a5ee9f36f737c6",
+        "getCard": "510131417d15b501"
+      }
+    },
     "providers.seakeeper": {
       "defs": {},
       "functions": {
@@ -188936,6 +189397,7 @@
             "optional": false
           }
         ],
+        "listHeadlines": [],
         "listLatestArticles": [
           {
             "name": "args",
@@ -189418,23 +189880,24 @@
         ]
       },
       "digests": {
-        "searchArticles": "d98c8679f6a2a7e4",
-        "getArticle": "534251f426088447",
-        "listLatestArticles": "68386690a0190d84",
-        "listSections": "5047ef6930c9e43e",
-        "browseSection": "247606a5c74c3d07",
-        "searchAuthors": "501791cf04d53efd",
-        "getAuthor": "dff8baf73d6a1d6a",
-        "listMostPopular": "68386690a0190d84",
-        "browseTopic": "6ad142de6dd42703",
-        "browseCategory": "4fb0c9add1615513",
-        "getRelatedArticles": "d8b8804690a97636",
-        "listMagazineIssues": "1adf432657474b6b",
-        "getMagazineIssue": "0fb6ad176d165af7",
-        "listNewsletters": "532ab5763d458445",
-        "getNewsletter": "5c97c7265e8454b7",
-        "listPodcasts": "eae7b5e23eddd62e",
-        "getPodcast": "c11f4dd8a23aad5f"
+        "searchArticles": "16f0698119bc23b7",
+        "getArticle": "7e2130cb04df0dab",
+        "listHeadlines": "bacbc30e58dec173",
+        "listLatestArticles": "5084cf949adfd90b",
+        "listSections": "27a9575ad1e00714",
+        "browseSection": "e9f3b50c97b2879f",
+        "searchAuthors": "0dac60d2d0c9aa1a",
+        "getAuthor": "ee7f44d1cd6b9436",
+        "listMostPopular": "5084cf949adfd90b",
+        "browseTopic": "3c76455954a512a4",
+        "browseCategory": "b8b0762dd968883e",
+        "getRelatedArticles": "5537a50de6fcf13d",
+        "listMagazineIssues": "841865036742934e",
+        "getMagazineIssue": "30be224cd2e65ee3",
+        "listNewsletters": "bc634082a8dea192",
+        "getNewsletter": "b69079b0dc588e77",
+        "listPodcasts": "7ed61b469e8499e0",
+        "getPodcast": "39afab66122a46e8"
       }
     },
     "providers.thefork": {
@@ -203802,6 +204265,74 @@
             }
           ]
         },
+        "va_govRepresentativeSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "lat",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "long",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "representative"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "attorney"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "claims_agent"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "radius",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "va_govSearchArgs": {
           "k": "object",
           "props": [
@@ -204005,19 +204536,75 @@
             },
             "optional": false
           }
+        ],
+        "findAccreditedRepresentatives": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "va_govRepresentativeSearchArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getBenefitPage": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listEvents": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "system",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "findFacilities": "17015ed43b416aa0",
-        "getFacility": "456f4f401b7a9e45",
-        "searchForms": "7aa2d5d38d32860e",
-        "getForm": "70d8c593820333b9",
-        "searchGiBillSchools": "68bbbdaa376f6796",
-        "getGiBillSchool": "94d05dfb15ad3ce6",
-        "searchGiBillPrograms": "a1e826248ff8f531",
-        "searchSite": "b3a083bfb53e4870",
-        "getCompensationRates": "e869f9be80b85a75",
-        "getHousingAllowanceRate": "14857904204f2410"
+        "findFacilities": "7803e1ed60743117",
+        "getFacility": "37c4ef82710782c2",
+        "searchForms": "208ab210a983369b",
+        "getForm": "ec2754e8ded06241",
+        "searchGiBillSchools": "65ab4d6d9b465ac6",
+        "getGiBillSchool": "c32f23c2b654c84a",
+        "searchGiBillPrograms": "4f9fead50d6f7cf6",
+        "searchSite": "e7ac4851bd1d18fe",
+        "getCompensationRates": "0b6a0ddfa508b7c6",
+        "getHousingAllowanceRate": "21cc6a4f19a291eb",
+        "findAccreditedRepresentatives": "52cd29b95fd17c03",
+        "getBenefitPage": "1bbaa051a96dcc11",
+        "listEvents": "7bea6485a4234e1e"
       }
     },
     "providers.vagaro": {
@@ -216991,6 +217578,32 @@
         "updateProfile": "dfd9ad51ba9f8704",
         "uploadProfilePicture": "f6b693fb73e40a15",
         "login": "8ae3ddaadd401cf8"
+      }
+    },
+    "providers.xfinity": {
+      "defs": {},
+      "functions": {
+        "getMobileRoamingRates": [
+          {
+            "name": "arg",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "country",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getMobileRoamingRates": "b3095e43d8b937ef"
       }
     },
     "providers.xola": {
