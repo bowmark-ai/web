@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 507154e834849f2ef1f217be45e0155412f96c221ae8ce9425f07f3d0ea689d4
-# 103 capabilities, 1029 providers, 6435 typed functions, 20 refused.
+# Manifest version: cf3b4d6c19f592a90e2e9f8037ffa0bb91973e17263e5af639b8c0bf30154ede
+# 103 capabilities, 1032 providers, 6449 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -2754,7 +2754,7 @@ class Cap_products_ProductAvailability_Out(TypedDict):
     title: str | None
     price: Cap_products_ProductAvailability_Out_price_u0_Out | None
     availability: str | None
-    source: Literal["ld+json"] | Literal["microdata"] | Literal["none"] | Literal["provider"]
+    source: Literal["ld+json"] | Literal["microdata"] | Literal["vtex-catalog"] | Literal["none"] | Literal["provider"]
     error: str | None
     warnings: list[str]
 
@@ -6915,6 +6915,10 @@ class Prv_alibaba_alibabaSavedAttachment_Out(TypedDict):
     mimeType: str
     size: float
     file: Any
+    text: str | None
+    textFile: NotRequired[Any]
+    pageCount: NotRequired[float]
+    pagesWithText: NotRequired[float]
 
 class Prv_alibaba_alibabaReplyArgs_In(TypedDict):
     conversationId: str
@@ -45475,6 +45479,38 @@ class Prv_hottopic_HottopicOffer_Out(TypedDict):
     availability: str | None
     url: str
 
+class Prv_hub_docker_com_hub_docker_comRepoPage_Out(TypedDict):
+    results: list[Prv_hub_docker_com_hub_docker_comRepo_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_hub_docker_com_hub_docker_comRepo_Out(TypedDict):
+    name: str
+    description: str | None
+    pulls: float | None
+    stars: float | None
+    official: bool
+    automated: bool
+    url: str
+
+class Prv_hub_docker_com_hub_docker_comTagPage_Out(TypedDict):
+    results: list[Prv_hub_docker_com_hub_docker_comTag_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_hub_docker_com_hub_docker_comTag_Out(TypedDict):
+    name: str
+    digest: str | None
+    sizeBytes: float | None
+    lastUpdated: str | None
+    platforms: list[str]
+
 class Prv_hubspot_SearchDealsArgs_In(TypedDict):
     query: NotRequired[str]
     limit: NotRequired[float]
@@ -63921,6 +63957,31 @@ class Prv_openrent_OpenRentSearchListing_Out(TypedDict):
     latitude: float | None
     longitude: float | None
 
+class Prv_openstreetmap_SearchPlacesArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    countryCodes: NotRequired[str]
+
+class Prv_openstreetmap_OsmPlace_Out(TypedDict):
+    osmType: Literal["node"] | Literal["way"] | Literal["relation"] | None
+    osmId: float | None
+    osmUrl: str | None
+    name: str | None
+    displayName: str
+    lat: float
+    lon: float
+    category: str | None
+    type: str | None
+    address: Mapping[str, str]
+    tags: Mapping[str, str]
+    boundingBox: tuple[float, float, float, float] | None
+    importance: float | None
+
+class Prv_openstreetmap_ReverseGeocodeArgs_In(TypedDict):
+    lat: float
+    lon: float
+    zoom: NotRequired[float]
+
 class Prv_opentable_OpenTableSearchArgs_In(TypedDict):
     query: str
     date: NotRequired[str]
@@ -64537,6 +64598,35 @@ class Prv_pallet2ship_Pallet2ShipQuote_Out(TypedDict):
     transit: str | None
     estimatedDelivery: str | None
 
+class Prv_paramountplus_browseByGenreArgs_In(TypedDict):
+    kind: Literal["shows"] | Literal["movies"]
+    genre: str
+    carousel: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_paramountplus_browseByGenreResult_Out(TypedDict):
+    kind: Literal["shows"] | Literal["movies"]
+    genre: str
+    carousel: str
+    carousels: list[str]
+    total: float
+    titles: list[Prv_paramountplus_genreTitle_Out]
+    warnings: NotRequired[list[str]]
+
+class Prv_paramountplus_genreTitle_Out(TypedDict):
+    position: float
+    title: str
+    kind: Literal["show"] | Literal["movie"]
+    showId: float | None
+    contentId: str | None
+    slug: str | None
+    path: str | None
+    description: str | None
+    genre: str | None
+    rating: str | None
+    year: str | None
+    image: str | None
+
 class Prv_paramountplus_getTrendingArgs_In(TypedDict):
     limit: NotRequired[float]
 
@@ -64711,6 +64801,26 @@ class Prv_partiful_PartifulQuestion_Out(TypedDict):
 
 class Prv_partiful_DiscoverEventsArgs_In(TypedDict):
     region: str
+
+class Prv_partiful_GetGuestListArgs_In(TypedDict):
+    url: str
+    limit: NotRequired[float]
+
+class Prv_partiful_PartifulGuestList_Out(TypedDict):
+    eventId: str
+    guests: list[Prv_partiful_PartifulGuest_Out]
+    warnings: list[str]
+
+class Prv_partiful_PartifulGuest_Out(TypedDict):
+    id: str
+    name: str
+    status: str
+    userId: str | None
+    photoUrl: str | None
+    count: float
+    plusOnes: list[str]
+    rsvpDate: str | None
+    rsvpMessage: str | None
 
 class Prv_partsgeek_getMakeCatalog_arg0_In(TypedDict):
     make: str
@@ -73632,6 +73742,83 @@ class Prv_rtings_rtingsUsageRating_Out(TypedDict):
     usage: str
     score: float | None
     description: str
+
+class Prv_rubygems_org_searchGems_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_rubygems_org_RubygemsSearchPage_Out(TypedDict):
+    results: list[Prv_rubygems_org_RubygemsGemHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_rubygems_org_RubygemsGemHit_Out(TypedDict):
+    name: str
+    version: str | None
+    info: str | None
+    authors: str | None
+    totalDownloads: float | None
+    versionDownloads: float | None
+    licenses: list[str]
+    projectUrl: str | None
+    homepageUrl: str | None
+    sourceCodeUrl: str | None
+    documentationUrl: str | None
+
+class Prv_rubygems_org_getGem_args_In(TypedDict):
+    name: str
+
+class Prv_rubygems_org_RubygemsGem_Out(TypedDict):
+    name: str
+    version: str | None
+    info: str | None
+    authors: str | None
+    totalDownloads: float | None
+    versionDownloads: float | None
+    licenses: list[str]
+    projectUrl: str | None
+    homepageUrl: str | None
+    sourceCodeUrl: str | None
+    documentationUrl: str | None
+    platform: str | None
+    versionCreatedAt: str | None
+    sha: str | None
+    requiredRubyVersion: str | None
+    runtimeDependencies: list[Prv_rubygems_org_RubygemsDependency_Out]
+    developmentDependencies: list[Prv_rubygems_org_RubygemsDependency_Out]
+    bugTrackerUrl: str | None
+    changelogUrl: str | None
+    mailingListUrl: str | None
+    wikiUrl: str | None
+
+class Prv_rubygems_org_RubygemsDependency_Out(TypedDict):
+    name: str
+    requirements: str
+
+class Prv_rubygems_org_listGemVersions_args_In(TypedDict):
+    name: str
+
+class Prv_rubygems_org_RubygemsVersionPage_Out(TypedDict):
+    results: list[Prv_rubygems_org_RubygemsVersion_Out]
+    total: float
+    page: float
+    pageCount: float
+    returned: float
+    warnings: list[str]
+
+class Prv_rubygems_org_RubygemsVersion_Out(TypedDict):
+    number: str
+    platform: str | None
+    prerelease: bool
+    createdAt: str | None
+    downloads: float | None
+    requiredRubyVersion: str | None
+    licenses: list[str]
+    summary: str | None
+    sha: str | None
 
 class Prv_ruggable_SearchRugsArgs_In(TypedDict):
     query: str
@@ -91775,6 +91962,91 @@ class Prv_va_gov_va_govForm_Out(TypedDict):
     administration: str | None
     language: str | None
 
+class Prv_va_gov_va_govGiSchoolArgs_In(TypedDict):
+    name: NotRequired[str]
+    city: NotRequired[str]
+    state: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_va_gov_va_govGiSchoolSearch_Out(TypedDict):
+    query: Prv_va_gov_va_govGiSchoolSearch_Out_query_Out
+    schools: list[Prv_va_gov_va_govGiSchool_Out]
+    total: float
+
+class Prv_va_gov_va_govGiSchoolSearch_Out_query_Out(TypedDict):
+    name: str | None
+    city: str | None
+    state: str | None
+
+class Prv_va_gov_va_govGiSchool_Out(TypedDict):
+    facilityCode: str
+    name: str
+    city: str | None
+    state: str | None
+    type: str | None
+    studentCount: float | None
+    accreditationType: str | None
+    cautionFlags: list[str]
+
+class Prv_va_gov_va_govGiSchoolDetail_Out(TypedDict):
+    facilityCode: str
+    name: str
+    city: str | None
+    state: str | None
+    type: str | None
+    studentCount: float | None
+    accreditationType: str | None
+    cautionFlags: list[str]
+    address: Prv_va_gov_va_govGiSchoolDetail_Out_address_u0_Out | None
+    tuitionInState: float | None
+    tuitionOutOfState: float | None
+    housingAllowance: float | None
+    dodHousingAllowance: float | None
+    yellowRibbonPrograms: float
+    graduationRateVeteran: float | None
+    retentionRateVeteranBa: float | None
+    accredited: bool | None
+    cautionFlagReason: str | None
+    schoolClosing: bool
+    schoolClosingMessage: str | None
+    vetTecProvider: bool
+
+class Prv_va_gov_va_govGiSchoolDetail_Out_address_u0_Out(TypedDict):
+    street: str
+    city: str
+    state: str
+    zip: str
+
+class Prv_va_gov_va_govGiProgramArgs_In(TypedDict):
+    name: str
+    page: NotRequired[float]
+
+class Prv_va_gov_va_govGiProgramSearch_Out(TypedDict):
+    query: str
+    programs: list[Prv_va_gov_va_govGiProgram_Out]
+    total: float
+    page: float
+    hasMore: bool
+
+class Prv_va_gov_va_govGiProgram_Out(TypedDict):
+    programType: str | None
+    description: str
+    schoolName: str
+    facilityCode: str
+    city: str | None
+    state: str | None
+    vaHousingAllowance: float | None
+    dodHousingAllowance: float | None
+    cautionFlags: list[str]
+    schoolClosing: bool
+
+class Prv_va_gov_va_govHousingRate_Out(TypedDict):
+    zip: str
+    mhaCode: str | None
+    mhaName: str | None
+    monthlyRate: float | None
+    grandfatheredRate: float | None
+
 class Prv_vagaro_BusinessArgs_In(TypedDict):
     business: str
 
@@ -100947,14 +101219,16 @@ class Cap_event_tickets(Protocol):
     """
 
     async def search(self, args: str | Cap_event_tickets_EventTicketsArgs_In, options: Cap_event_tickets_CallOptions_In | None = None, /) -> Cap_event_tickets_event_ticketsResult_Out:
-        """Searches event-ticket listings by artist, show or keyword, optionally in one city —
-        `bowmark.event_tickets.search({ query: "jazz", location: "New York, NY" })`. Fans out to
-        Eventbrite (only when a location is given), Eventim, SeatGeek (pro sports: a team name
-        works) and Ticketmaster (a query such as "concerts", "sports" or "theater" with a
-        location reads that city's category on Ticketmaster; an artist or team is searched by
-        name and kept to the location's city), and returns every match with its name, start,
-        venue, city, lowest price (Eventim only), availability and ticket page url. `warnings`
-        names any site skipped or that did not answer.
+        """Searches event-ticket listings by team, artist, show or keyword. A team or artist name
+        alone is enough — no city or date needed: `bowmark.event_tickets.search({ query:
+        "Toronto Raptors" })`; add `location` to narrow to one city. Fans out to Eventbrite
+        (only when a location is given), Eventim, SeatGeek (pro sports: a team name works) and
+        Ticketmaster (a query such as "concerts", "sports" or "theater" with a location reads
+        that city's category on Ticketmaster; an artist or team is searched by name and kept to
+        the location's city), and returns every match (ticket marketplaces first, Eventbrite
+        community events last) with its name, start, venue, city, lowest price (Eventim and
+        SeatGeek), availability and ticket page url. `warnings` names any site skipped or that
+        did not answer.
         """
 
 class Cap_flights(Protocol):
@@ -101979,7 +102253,8 @@ class Cap_read(Protocol):
         refused with code "rung_undeclared". Call it through `run()` instead. CONTENT IS CAPPED
         at 200,000 characters by default: a longer page comes back cut, with `truncated: true`
         and status `partial`. Pass `{ maxChars }` to raise it, or read `result.structured` for
-        the page's tables and JSON-LD.
+        its JSON-LD and the tables it embeds as JSON (an HTML `<table>` is not in `structured`;
+        it is in `content`).
         """
 
     async def pages(self, urls: Sequence[str], options: Cap_read_ReadOptions_In | None = None, /) -> list[Cap_read_ReadResult_Out]:
@@ -102710,27 +102985,28 @@ class Cap_weather(Protocol):
 class Cap_web_form_fields(Protocol):
     """Inventories every field a web form asks for — label, name, type, choices and
     required-ness — including a booking or quote widget that only appears after a click and
-    mounts in its own iframe. **Two limitations up front, before the rest:** it cannot see a
-    field controlled by client-side JS/React — a page whose fields never appear in the
-    fetched HTML needs `bowmark.browser_agent` instead. And on a form with session-based
-    field naming (Oracle ADF Faces, JSF — fresh `jsessionid`/`jfwid`-bound ids per page
-    load), `getFields` and `fillForm` make separate requests and can see DIFFERENT ids for
-    the same field; if `getFields` finds a field `fillForm` then reports in `notFound`, that
-    mismatch is why — try `bowmark.read.page` or a direct API/export instead. On any form
-    reveal — a button, checkbox or other control — pass the same `open` text to `getFields`
-    and `fillForm`. Each `fillForm` call starts from a fresh page load, so on a multi-step
-    form resupply every earlier answer along with the new one. The result's `openedWith`
-    says which control was clicked; that same control can also be the one that submits the
-    form, so pass `submit: true` when you want to commit it. `getFields` is read-only.
-    `fillForm` writes answers into those same fields and can click 'Next'/'Continue' to
-    advance a multi-step flow, or the control that finally commits it — one call, one step;
-    call it again for the next step. When a CAPTCHA appears, common kinds are solved
-    automatically (reCAPTCHA v2/v3, Cloudflare, Turnstile, hCaptcha, DataDome, AWS WAF,
-    image); unsupported kinds return `needs_input` and wait for a person to solve at
-    `watchUrl`. **This is for a form — a booking widget, a quote calculator, an application
-    — not for reading a static page.** A product listing, a search-results page, an article:
-    those already show what you need, so `bowmark.read.page` is the right call, not this
-    one.
+    mounts in its own iframe. **Three limitations up front, before the rest:** it takes no
+    saved login (`connection`) — a form on a signed-in site needs that site's typed
+    provider; a saved login is for `bowmark.read.page` only. It cannot see a field
+    controlled by client-side JS/React — a page whose fields never appear in the fetched
+    HTML needs `bowmark.browser_agent` instead. And on a form with session-based field
+    naming (Oracle ADF Faces, JSF — fresh `jsessionid`/`jfwid`-bound ids per page load),
+    `getFields` and `fillForm` make separate requests and can see DIFFERENT ids for the same
+    field; if `getFields` finds a field `fillForm` then reports in `notFound`, that mismatch
+    is why — try `bowmark.read.page` or a direct API/export instead. On any form reveal — a
+    button, checkbox or other control — pass the same `open` text to `getFields` and
+    `fillForm`. Each `fillForm` call starts from a fresh page load, so on a multi-step form
+    resupply every earlier answer along with the new one. The result's `openedWith` says
+    which control was clicked; that same control can also be the one that submits the form,
+    so pass `submit: true` when you want to commit it. `getFields` is read-only. `fillForm`
+    writes answers into those same fields and can click 'Next'/'Continue' to advance a
+    multi-step flow, or the control that finally commits it — one call, one step; call it
+    again for the next step. When a CAPTCHA appears, common kinds are solved automatically
+    (reCAPTCHA v2/v3, Cloudflare, Turnstile, hCaptcha, DataDome, AWS WAF, image);
+    unsupported kinds return `needs_input` and wait for a person to solve at `watchUrl`.
+    **This is for a form — a booking widget, a quote calculator, an application — not for
+    reading a static page.** A product listing, a search-results page, an article: those
+    already show what you need, so `bowmark.read.page` is the right call, not this one.
     """
 
     async def getFields(self, url: str, options: Cap_web_form_fields_FormOptions_In | None = None, /) -> Cap_web_form_fields_FormInspectionResult_Out:
@@ -102755,42 +103031,44 @@ class Cap_web_form_fields(Protocol):
         word or two of its label, matched fuzzily so the site's own wording doesn't have to be
         exact. Always does the full page load: filling is an interaction, not a read. Pass
         `advance: true` to click 'Next'/'Continue' once everything is written, or `submit: true`
-        to click the control that actually commits the form (submit wins if both are set).
-        Submitting a contact, inquiry or quote-request form the caller asked you to send is
-        ordinary, intended use of `submit: true` — confirm the message with the caller once,
-        then send it; do not refuse it by default. Ask before submitting only when the form is
-        binding or irreversible (a payment, a booking, a contract, an application) or would send
-        more than the caller authorized. Treat a step as binding when its submit button or
-        heading says so: "Buy", "Pay", "Place order", "Book now", "Confirm booking", "Sign",
-        "Apply now", "kostenpflichtig bestellen", "Jetzt abschließen" (HanseMerkur's insurance
-        wizard, which concludes a contract), or a page asking for payment details, a signature
-        or acceptance of contract terms. On such a step, stop with `submit: false` and ask the
-        caller. One call is one step — call it again with the next step's `values` to walk a
-        wizard forward, unless that step depends on a session the earlier call held (see below).
-        `advanced` is true only when the click, or a value written with no control to click (a
-        dropdown whose choice renders the next step), moved the page to a different step — its
-        fields or step label changed, or the URL changed with new text — and a click that left
-        the same form showing comes back `advanced: false` with a warning naming the step it is
-        still on. Each call opens the page afresh, so a step held only by an earlier call's
-        session does not carry over: on one checkout (measured 2026-11-11) the next call read
-        the blank address form again on a new token. The `url` the call returned is the only
-        state it hands back, so check `advanced` before reading a later step as the answer.
-        `notFound` names any `values` key that was not set, so a caller who guessed a label
-        wrong sees that rather than silence; when the key DID match a field that could not be
-        set (disabled until an earlier choice, no option matching the value), a warning names
-        the field and the reason. A pop-up menu with no text box (a select-only combobox) is
-        opened and the option matching the value is clicked — never a default one. When a click
-        registers, `resultContent` carries what the site answered back — a matched branch, a
-        calculated price, a stock status — read off the destination page or widget and capped at
-        4000 characters; `null` when neither `submit` nor `advance` was requested or the click
-        never registered. **Two ways it falls short, and neither is fixed by calling again with
-        the same values.** On a page with several forms, keys are matched against every field on
-        the page, so a key can land in a DIFFERENT form than the one you meant (a site search, a
-        tracking-number box) and still be listed in `filled`, and a submit then answers for that
-        form: check `resultContent` reads like the answer you asked for. And a calculator
-        `getFields` listed may still refuse values (fields built from custom controls, or
-        swapped out as you type): those keys come back in `notFound` or a warning. For either,
-        `bowmark.browser_agent` (billed) operates the page like a person.
+        to click the control that actually commits the form (submit wins if both are set). A
+        search or lookup form (a public register, a store finder, a rate lookup) commits
+        nothing: submit it freely to read its results. Submitting a contact, inquiry or
+        quote-request form the caller asked you to send is ordinary, intended use of `submit:
+        true` — confirm the message with the caller once, then send it; do not refuse it by
+        default. Ask before submitting only when the form is binding or irreversible (a payment,
+        a booking, a contract, an application) or would send more than the caller authorized.
+        Treat a step as binding when its submit button or heading says so: "Buy", "Pay", "Place
+        order", "Book now", "Confirm booking", "Sign", "Apply now", "kostenpflichtig bestellen",
+        "Jetzt abschließen" (HanseMerkur's insurance wizard, which concludes a contract), or a
+        page asking for payment details, a signature or acceptance of contract terms. On such a
+        step, stop with `submit: false` and ask the caller. One call is one step — call it again
+        with the next step's `values` to walk a wizard forward, unless that step depends on a
+        session the earlier call held (see below). `advanced` is true only when the click, or a
+        value written with no control to click (a dropdown whose choice renders the next step),
+        moved the page to a different step — its fields or step label changed, or the URL
+        changed with new text — and a click that left the same form showing comes back
+        `advanced: false` with a warning naming the step it is still on. Each call opens the
+        page afresh, so a step held only by an earlier call's session does not carry over: on
+        one checkout (measured 2026-11-11) the next call read the blank address form again on a
+        new token. The `url` the call returned is the only state it hands back, so check
+        `advanced` before reading a later step as the answer. `notFound` names any `values` key
+        that was not set, so a caller who guessed a label wrong sees that rather than silence;
+        when the key DID match a field that could not be set (disabled until an earlier choice,
+        no option matching the value), a warning names the field and the reason. A pop-up menu
+        with no text box (a select-only combobox) is opened and the option matching the value is
+        clicked — never a default one. When a click registers, `resultContent` carries what the
+        site answered back — a matched branch, a calculated price, a stock status — read off the
+        destination page or widget and capped at 4000 characters; `null` when neither `submit`
+        nor `advance` was requested or the click never registered. **Two ways it falls short,
+        and neither is fixed by calling again with the same values.** On a page with several
+        forms, keys are matched against every field on the page, so a key can land in a
+        DIFFERENT form than the one you meant (a site search, a tracking-number box) and still
+        be listed in `filled`, and a submit then answers for that form: check `resultContent`
+        reads like the answer you asked for. And a calculator `getFields` listed may still
+        refuse values (fields built from custom controls, or swapped out as you type): those
+        keys come back in `notFound` or a warning. For either, `bowmark.browser_agent` (billed)
+        operates the page like a person.
         """
 
 class Cap_wireless(Protocol):
@@ -104134,8 +104412,8 @@ class Prv_alibaba(Protocol):
 
     async def getAttachment(self, args: Prv_alibaba_alibabaGetAttachmentArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaSavedAttachment_Out:
         """Saves one attachment (image, PDF, spreadsheet) of a thread message to the run's files
-        and returns the saved file link, given getThread's conversationId, messageId and
-        attachment index.
+        and returns the saved file link, plus a PDF's own text (`text`) so its contents can be
+        read in the same call, given getThread's conversationId, messageId and attachment index.
         """
 
     async def replyToThread(self, args: Prv_alibaba_alibabaReplyArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaSentMessage_Out:
@@ -104326,12 +104604,14 @@ class Prv_amazon(Protocol):
     async def listReviews(self, asinOrUrl: str | Prv_amazon_AmazonProductReference_u1_In | Prv_amazon_AmazonProductReference_u2_In | Prv_amazon_AmazonProductReference_u3_In | Prv_amazon_AmazonProductReference_u4_In, options: Prv_amazon_AmazonMarketOptions_In | None = None, /) -> list[Prv_amazon_AmazonReview_Out]:
         """Read what customers actually wrote about a product — reviewer name, star rating,
         headline, date, the variant they bought, whether the purchase was Verified, the review
-        body, and how many people found it helpful. Amazon shows a logged-out visitor up to
-        eight reviews on the product page on some products; since November 2026 most product
-        pages show logged-out visitors none, and this refuses with a sign-in error naming
-        getReviewSummary rather than answer an empty list. Sorting, filtering and paging need a
-        signed-in account. The read an agent needs to answer "is this any good" rather than
-        "what does it cost".
+        body, and how many people found it helpful. Amazon usually shows a logged-out visitor up
+        to eight reviews on the product page (fewer when the product has fewer). Some calls get
+        a page variant with the ratings but no review text (about half of calls on 2026-10-30,
+        four high-volume products on 2026-11-06; five amazon.de listings all answered on
+        2026-11-28); then this refuses with a sign-in error naming getReviewSummary rather than
+        answer an empty list, and asking again later can answer. Sorting, filtering and paging
+        need a signed-in account. The read an agent needs to answer "is this any good" rather
+        than "what does it cost".
         """
 
     async def getReviewSummary(self, asinOrUrl: str | Prv_amazon_AmazonProductReference_u1_In | Prv_amazon_AmazonProductReference_u2_In | Prv_amazon_AmazonProductReference_u3_In | Prv_amazon_AmazonProductReference_u4_In, options: Prv_amazon_AmazonMarketOptions_In | None = None, /) -> Prv_amazon_AmazonReviewSummary_Out:
@@ -123815,6 +124095,23 @@ class Prv_hottopic(Protocol):
         site's own search page carries them.
         """
 
+class Prv_hub_docker_com(Protocol):
+    """Searches public Docker Hub images (pulls, stars, official flag) and lists a repository's
+    tags with digests and platforms, from Docker Hub's public API.
+    """
+
+    async def searchRepositories(self, query: str, limit: float | None = None, page: float | None = None, /) -> Prv_hub_docker_com_hub_docker_comRepoPage_Out:
+        """Searches public Docker Hub repositories by name or keyword. Returns a page of repos
+        (name, description, pulls, stars, official flag) with the site's own total. Pass a repo
+        name to listTags.
+        """
+
+    async def listTags(self, repository: str, limit: float | None = None, page: float | None = None, /) -> Prv_hub_docker_com_hub_docker_comTagPage_Out:
+        """Lists the tags of one public Docker Hub repository ("nginx", "bitnami/redis" or a
+        hub.docker.com url), newest first, with digest, size, last-updated and platforms. THROWS
+        if the repository is not public or does not exist (Docker Hub answers 404 for both).
+        """
+
 class Prv_hubspot(Protocol):
     """Search, read and add notes to deals in your own HubSpot CRM portal, with your HubSpot
     private-app token.
@@ -124928,8 +125225,11 @@ class Prv_instacart(Protocol):
 class Prv_instagram(Protocol):
     """Reads public Instagram (instagram.com) without a login: a profile with its bio, links,
     follower and following counts and twelve latest posts; one post or reel by URL with its
-    stats, media and top comments; and the posts behind a hashtag, keyword or location URL.
-    Plain requests to the site's own logged-out web queries, no browser.
+    stats, media and top comments; and the posts behind a hashtag, keyword or location URL —
+    a hashtag feed is its top 24 posts, not the newest, with no like or comment counts, and
+    logged-out reads of some tags (many beauty and skincare tags) come back withheld;
+    getFeed has the detail. Plain requests to the site's own logged-out web queries, no
+    browser.
     """
 
     async def getProfile(self, username: str, /) -> Prv_instagram_InstagramProfileDetail_Out:
@@ -133333,6 +133633,21 @@ class Prv_openrent(Protocol):
         result's id to getListing for the full listing.
         """
 
+class Prv_openstreetmap(Protocol):
+    """Search OpenStreetMap for a place, address or landmark and get its coordinates and
+    address, or turn a latitude/longitude into the address there.
+    """
+
+    async def searchPlaces(self, args: Prv_openstreetmap_SearchPlacesArgs_In, /) -> list[Prv_openstreetmap_OsmPlace_Out]:
+        """Searches OpenStreetMap (Nominatim) by place name, address or landmark, returning up to
+        40 matches with coordinates, full address, OSM id and tags.
+        """
+
+    async def reverseGeocode(self, args: Prv_openstreetmap_ReverseGeocodeArgs_In, /) -> Prv_openstreetmap_OsmPlace_Out | None:
+        """Turns a latitude/longitude into the OpenStreetMap place and address there, or null over
+        open water.
+        """
+
 class Prv_opentable(Protocol):
     """Restaurant search, real-time table availability and booking on OpenTable: find
     restaurants by name, cuisine or place, read the open times for a date, time and party
@@ -133641,6 +133956,12 @@ class Prv_paramountplus(Protocol):
     manage the caller's own watchlist and profiles.
     """
 
+    async def browseByGenre(self, args: Prv_paramountplus_browseByGenreArgs_In, /) -> Prv_paramountplus_browseByGenreResult_Out:
+        """Lists the titles in one Paramount+ genre row. Takes `kind` (shows or movies), a nav
+        `genre` slug such as comedy, an optional `carousel` row title (default: the first, Most
+        Watched) and `limit`. Returns the row's `total` and the other rows' names.
+        """
+
     async def getTrending(self, args: Prv_paramountplus_getTrendingArgs_In, /) -> Prv_paramountplus_getTrendingResult_Out:
         """Lists what is trending on Paramount+ right now, in the site's own order, with each
         title's slug, genre and brand. Takes an optional `limit`.
@@ -133685,8 +134006,10 @@ class Prv_paramountplus(Protocol):
 class Prv_partiful(Protocol):
     """Partiful events — read one public event's date, time and timezone, venue name and full
     street address (which the page shows only inside its map), hosts, guest counts, whether
-    guests must apply, the description and the RSVP form's questions; or discover the public
-    events Partiful lists for a city (sf, nyc, la…).
+    guests must apply, the description and the RSVP form's questions; discover the public
+    events Partiful lists for a city (sf, nyc, la…); or, with a saved Partiful sign-in, read
+    one event's full guest list (names, RSVP status, photos, plus-ones) for an event the
+    connected account is a guest or host of.
     """
 
     async def getEvent(self, args: Prv_partiful_GetEventArgs_In, /) -> Prv_partiful_PartifulEvent_Out:
@@ -133701,6 +134024,15 @@ class Prv_partiful(Protocol):
         chi, lon, mia, atx) on its explore page — trending, curated sections and the feed, each
         with title, date and time, venue and full address and guest counts. Pass a row's url to
         getEvent for its hosts and RSVP form.
+        """
+
+    async def getGuestList(self, args: Prv_partiful_GetGuestListArgs_In, opts: ConnectionOption | None = None, /) -> Prv_partiful_PartifulGuestList_Out:
+        """The full guest list of one Partiful event — every guest's name, RSVP status (approved,
+        going, maybe, waitlisted, invited), profile photo, plus-ones and RSVP note, following
+        Partiful's cursor up to `limit` (default 5000). Partiful shows real names only to an
+        account that is a guest or host of the event, so this needs the caller's saved Partiful
+        connection to be on that event's list; for an event the account is not on, Partiful
+        returns the guests with their names masked and getGuestList says so in `warnings`.
         """
 
 class Prv_partsgeek(Protocol):
@@ -138200,6 +138532,24 @@ class Prv_rtings(Protocol):
         """Reads one product's RTINGS review — overall score out of 10, verdict text, summary
         points and per-usage verdicts. Takes a review url, or brand + model slugs (+ category,
         default "tv"). Per-usage scores are null for non-members.
+        """
+
+class Prv_rubygems_org(Protocol):
+    """Search the RubyGems.org Ruby package registry and read a gem's latest version,
+    downloads, licenses, dependencies and full version history.
+    """
+
+    async def searchGems(self, args: Prv_rubygems_org_searchGems_args_In, /) -> Prv_rubygems_org_RubygemsSearchPage_Out:
+        """Searches RubyGems.org for gems by name or keyword; returns version, downloads and links."""
+
+    async def getGem(self, args: Prv_rubygems_org_getGem_args_In, /) -> Prv_rubygems_org_RubygemsGem_Out:
+        """Reads one gem's latest release: version, downloads, licenses, runtime and development
+        dependencies, links.
+        """
+
+    async def listGemVersions(self, args: Prv_rubygems_org_listGemVersions_args_In, /) -> Prv_rubygems_org_RubygemsVersionPage_Out:
+        """Lists every published version of a gem, newest first, with release date, downloads and
+        platform.
         """
 
 class Prv_ruggable(Protocol):
@@ -144729,6 +145079,13 @@ class Prv_tock(Protocol):
         ("bogle", "home-ranch-tasting-experience").
         """
 
+    async def getAvailableDates(self, businessSlug: str, experienceId: str, partySize: float, /) -> list[str]:
+        """Dates a Tock experience has open, as YYYY-MM-DD strings, for one business slug and
+        experience id from listExperiences plus a party size, e.g.
+        ("onsenurbanbathandrestaurant", 607201, 2). Empty means nothing is open for that party
+        size.
+        """
+
     async def listCities(self, /) -> list[Prv_tock_TockCity_Out]:
         """Every city or metro area where Tock has active venues, with venue count and time zone,
         most venues first. Pass a `name` to searchBusinesses.
@@ -146570,6 +146927,27 @@ class Prv_va_gov(Protocol):
     async def getForm(self, number: str, /) -> Prv_va_gov_va_govForm_Out:
         """One VA form by number ("21-526EZ"): title, PDF link, issue and revision dates, pages,
         what it is for, related forms and the online alternative
+        """
+
+    async def searchGiBillSchools(self, args: str | Prv_va_gov_va_govGiSchoolArgs_In, /) -> Prv_va_gov_va_govGiSchoolSearch_Out:
+        """Schools and training programs approved for the GI Bill by name, city or state ({ name:
+        "harvard", state: "MA" }): facility code, city, state, type, caution flags
+        """
+
+    async def getGiBillSchool(self, facilityCode: str, /) -> Prv_va_gov_va_govGiSchoolDetail_Out:
+        """One GI Bill school by facility code ("31800121"): tuition, monthly housing allowance,
+        Yellow Ribbon count, veteran graduation and retention rates, accreditation, caution
+        flags
+        """
+
+    async def searchGiBillPrograms(self, args: str | Prv_va_gov_va_govGiProgramArgs_In, /) -> Prv_va_gov_va_govGiProgramSearch_Out:
+        """GI Bill-approved programs (degrees, OJT, flight) matching words ("nursing"): program,
+        school, facility code, housing allowance; 10 per page, with hasMore and page
+        """
+
+    async def getHousingAllowanceRate(self, zip: str, /) -> Prv_va_gov_va_govHousingRate_Out:
+        """The Post-9/11 GI Bill monthly housing allowance for a ZIP code ("20420"): housing area
+        name and rate
         """
 
 class Prv_vagaro(Protocol):
@@ -150472,8 +150850,10 @@ class Prv_youtube(Protocol):
 
     async def listChannelVideos(self, input: Prv_youtube_listChannelVideos_input_u0_In | Prv_youtube_listChannelVideos_input_u1_In, /) -> Prv_youtube_YoutubeChannelVideoPage_Out:
         """What a channel has published, newest first and paged — each video's id, url, title,
-        YouTube's own abbreviated view-count text (e.g. "101M views"), upload age, length and
-        thumbnail. `channel` takes a channel id, an @handle, or a channel URL, exactly as
+        YouTube's own abbreviated view-count text (e.g. "101M views"), rounded upload-age
+        bucket, length and thumbnail. Equal older `publishedAgeSeconds` values mean YouTube gave
+        the same rounded phrase, not the same upload time; call `getVideo` for its exact
+        `uploadDate`. `channel` takes a channel id, an @handle, or a channel URL, exactly as
         `getChannel` does — not a plain name, which `findChannel` resolves first. Pass back
         `continuation` alone — no `channel` needed — to read the next page; it is null once
         there are no more pages.
@@ -151731,6 +152111,7 @@ class BowmarkProviders(Protocol):
     hodjapasha: Prv_hodjapasha
     holidaybuilders: Prv_holidaybuilders
     hottopic: Prv_hottopic
+    hub_docker_com: Prv_hub_docker_com
     hubspot: Prv_hubspot
     huffpost: Prv_huffpost
     huggingface: Prv_huggingface
@@ -151922,6 +152303,7 @@ class BowmarkProviders(Protocol):
     openai_com: Prv_openai_com
     openarch: Prv_openarch
     openrent: Prv_openrent
+    openstreetmap: Prv_openstreetmap
     opentable: Prv_opentable
     ophanimus_com: Prv_ophanimus_com
     oreilly: Prv_oreilly
@@ -152032,6 +152414,7 @@ class BowmarkProviders(Protocol):
     rover: Prv_rover
     royal_caribbean: Prv_royal_caribbean
     rtings: Prv_rtings
+    rubygems_org: Prv_rubygems_org
     ruggable: Prv_ruggable
     rules_nebraska_gov: Prv_rules_nebraska_gov
     rumble: Prv_rumble

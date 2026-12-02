@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 507154e834849f2ef1f217be45e0155412f96c221ae8ce9425f07f3d0ea689d4
-// 103 capabilities, 1029 providers, 6463 typed functions, 20 refused.
+// Manifest version: cf3b4d6c19f592a90e2e9f8037ffa0bb91973e17263e5af639b8c0bf30154ede
+// 103 capabilities, 1032 providers, 6477 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -2059,10 +2059,10 @@ interface EventListing {
   id: string;
   name: string;
   url: string; // the ticket page on that site
-  start: string | null; // "2026-11-02" or "2026-11-02T19:30"
+  start: string | null; // "2026-11-02", "2026-11-02T19:30" (venue-local) or, from ticketmaster, UTC with a trailing Z ("2026-12-02T01:30:00Z" is an evening game on Dec 1 in North America) — convert a Z time to the venue's zone before reading its day
   venue: string | null;
   city: string | null;
-  priceFrom: number | null; // lowest price; always null from eventbrite and ticketmaster (call providers.eventbrite.getEvent)
+  priceFrom: number | null; // lowest price (eventim, seatgeek); always null from eventbrite and ticketmaster (call providers.eventbrite.getEvent)
   currency: string | null;
   status: string | null; // the site's own availability label
     // Where the PERSON gets tickets, in their own browser: show them checkout.url and stop.
@@ -2071,7 +2071,7 @@ interface EventListing {
 }
 
 interface EventTicketsArgs {
-  query: string; // artist, show or kind of event, e.g. "Coldplay", "jazz"
+  query: string; // team, artist, show or kind of event, e.g. "Toronto Raptors", "Coldplay", "jazz". A name alone is enough
   location?: string; // a city, e.g. "New York, NY" or "Berlin". Eventbrite is only searched when this is set
   startDate?: string; // YYYY-MM-DD, eventbrite and ticketmaster
   endDate?: string; // YYYY-MM-DD, eventbrite and ticketmaster
@@ -2097,14 +2097,15 @@ interface CallOptions {
    */
   interface Unit {
     /**
-     * Searches event-ticket listings by artist, show or keyword, optionally in one city —
-     * `bowmark.event_tickets.search({ query: "jazz", location: "New York, NY" })`. Fans out to
-     * Eventbrite (only when a location is given), Eventim, SeatGeek (pro sports: a team name
-     * works) and Ticketmaster (a query such as "concerts", "sports" or "theater" with a location
-     * reads that city's category on Ticketmaster; an artist or team is searched by name and kept
-     * to the location's city), and returns every match with its name, start, venue, city, lowest
-     * price (Eventim only), availability and ticket page url. `warnings` names any site skipped or
-     * that did not answer.
+     * Searches event-ticket listings by team, artist, show or keyword. A team or artist name alone
+     * is enough — no city or date needed: `bowmark.event_tickets.search({ query: "Toronto Raptors"
+     * })`; add `location` to narrow to one city. Fans out to Eventbrite (only when a location is
+     * given), Eventim, SeatGeek (pro sports: a team name works) and Ticketmaster (a query such as
+     * "concerts", "sports" or "theater" with a location reads that city's category on
+     * Ticketmaster; an artist or team is searched by name and kept to the location's city), and
+     * returns every match (ticket marketplaces first, Eventbrite community events last) with its
+     * name, start, venue, city, lowest price (Eventim and SeatGeek), availability and ticket page
+     * url. `warnings` names any site skipped or that did not answer.
      */
     search(args: string | EventTicketsArgs, options?: CallOptions): Promise<event_ticketsResult>;
   }
@@ -4557,9 +4558,12 @@ interface ProductAvailability {
   title: string | null;
   price: { amount: number; currency: string } | null; // integer minor units
   availability: string | null; // "InStock" | "OutOfStock" | "PreOrder" | "BackOrder" | …
-  source: "ld+json" | "microdata" | "none" | "provider"; // "provider": the page had no markup,
+  source: "ld+json" | "microdata" | "vtex-catalog" | "none" | "provider"; // "provider": the page had no markup,
     // read instead through that store's
-    // OWN provider (today: Target, Amazon)
+    // OWN provider (today: Target, Amazon);
+    // "vtex-catalog": a VTEX store whose price
+    // renders client-side, read off its public
+    // catalog search API
   error: string | null;
   warnings: string[];
 }
@@ -5147,7 +5151,8 @@ interface ContactsResult {
      * for one call) can serve this — both are refused with code "rung_undeclared". Call it through
      * `run()` instead. CONTENT IS CAPPED at 200,000 characters by default: a longer page comes
      * back cut, with `truncated: true` and status `partial`. Pass `{ maxChars }` to raise it, or
-     * read `result.structured` for the page's tables and JSON-LD.
+     * read `result.structured` for its JSON-LD and the tables it embeds as JSON (an HTML `<table>`
+     * is not in `structured`; it is in `content`).
      */
     page(url: string, options?: ReadOptions): Promise<ReadResult>;
 
@@ -7207,25 +7212,27 @@ interface FormFillResult {
   /**
    * Inventories every field a web form asks for — label, name, type, choices and required-ness —
    * including a booking or quote widget that only appears after a click and mounts in its own
-   * iframe. **Two limitations up front, before the rest:** it cannot see a field controlled by
-   * client-side JS/React — a page whose fields never appear in the fetched HTML needs
-   * `bowmark.browser_agent` instead. And on a form with session-based field naming (Oracle ADF
-   * Faces, JSF — fresh `jsessionid`/`jfwid`-bound ids per page load), `getFields` and `fillForm`
-   * make separate requests and can see DIFFERENT ids for the same field; if `getFields` finds a
-   * field `fillForm` then reports in `notFound`, that mismatch is why — try `bowmark.read.page`
-   * or a direct API/export instead. On any form reveal — a button, checkbox or other control —
-   * pass the same `open` text to `getFields` and `fillForm`. Each `fillForm` call starts from a
-   * fresh page load, so on a multi-step form resupply every earlier answer along with the new
-   * one. The result's `openedWith` says which control was clicked; that same control can also be
-   * the one that submits the form, so pass `submit: true` when you want to commit it.
-   * `getFields` is read-only. `fillForm` writes answers into those same fields and can click
-   * 'Next'/'Continue' to advance a multi-step flow, or the control that finally commits it — one
-   * call, one step; call it again for the next step. When a CAPTCHA appears, common kinds are
-   * solved automatically (reCAPTCHA v2/v3, Cloudflare, Turnstile, hCaptcha, DataDome, AWS WAF,
-   * image); unsupported kinds return `needs_input` and wait for a person to solve at `watchUrl`.
-   * **This is for a form — a booking widget, a quote calculator, an application — not for
-   * reading a static page.** A product listing, a search-results page, an article: those already
-   * show what you need, so `bowmark.read.page` is the right call, not this one.
+   * iframe. **Three limitations up front, before the rest:** it takes no saved login
+   * (`connection`) — a form on a signed-in site needs that site's typed provider; a saved login
+   * is for `bowmark.read.page` only. It cannot see a field controlled by client-side JS/React —
+   * a page whose fields never appear in the fetched HTML needs `bowmark.browser_agent` instead.
+   * And on a form with session-based field naming (Oracle ADF Faces, JSF — fresh
+   * `jsessionid`/`jfwid`-bound ids per page load), `getFields` and `fillForm` make separate
+   * requests and can see DIFFERENT ids for the same field; if `getFields` finds a field
+   * `fillForm` then reports in `notFound`, that mismatch is why — try `bowmark.read.page` or a
+   * direct API/export instead. On any form reveal — a button, checkbox or other control — pass
+   * the same `open` text to `getFields` and `fillForm`. Each `fillForm` call starts from a fresh
+   * page load, so on a multi-step form resupply every earlier answer along with the new one. The
+   * result's `openedWith` says which control was clicked; that same control can also be the one
+   * that submits the form, so pass `submit: true` when you want to commit it. `getFields` is
+   * read-only. `fillForm` writes answers into those same fields and can click 'Next'/'Continue'
+   * to advance a multi-step flow, or the control that finally commits it — one call, one step;
+   * call it again for the next step. When a CAPTCHA appears, common kinds are solved
+   * automatically (reCAPTCHA v2/v3, Cloudflare, Turnstile, hCaptcha, DataDome, AWS WAF, image);
+   * unsupported kinds return `needs_input` and wait for a person to solve at `watchUrl`. **This
+   * is for a form — a booking widget, a quote calculator, an application — not for reading a
+   * static page.** A product listing, a search-results page, an article: those already show what
+   * you need, so `bowmark.read.page` is the right call, not this one.
    */
   interface Unit {
     /**
@@ -7250,40 +7257,42 @@ interface FormFillResult {
      * of its label, matched fuzzily so the site's own wording doesn't have to be exact. Always
      * does the full page load: filling is an interaction, not a read. Pass `advance: true` to
      * click 'Next'/'Continue' once everything is written, or `submit: true` to click the control
-     * that actually commits the form (submit wins if both are set). Submitting a contact, inquiry
-     * or quote-request form the caller asked you to send is ordinary, intended use of `submit:
-     * true` — confirm the message with the caller once, then send it; do not refuse it by default.
-     * Ask before submitting only when the form is binding or irreversible (a payment, a booking, a
-     * contract, an application) or would send more than the caller authorized. Treat a step as
-     * binding when its submit button or heading says so: "Buy", "Pay", "Place order", "Book now",
-     * "Confirm booking", "Sign", "Apply now", "kostenpflichtig bestellen", "Jetzt abschließen"
-     * (HanseMerkur's insurance wizard, which concludes a contract), or a page asking for payment
-     * details, a signature or acceptance of contract terms. On such a step, stop with `submit:
-     * false` and ask the caller. One call is one step — call it again with the next step's
-     * `values` to walk a wizard forward, unless that step depends on a session the earlier call
-     * held (see below). `advanced` is true only when the click, or a value written with no control
-     * to click (a dropdown whose choice renders the next step), moved the page to a different step
-     * — its fields or step label changed, or the URL changed with new text — and a click that left
-     * the same form showing comes back `advanced: false` with a warning naming the step it is
-     * still on. Each call opens the page afresh, so a step held only by an earlier call's session
-     * does not carry over: on one checkout (measured 2026-11-11) the next call read the blank
-     * address form again on a new token. The `url` the call returned is the only state it hands
-     * back, so check `advanced` before reading a later step as the answer. `notFound` names any
-     * `values` key that was not set, so a caller who guessed a label wrong sees that rather than
-     * silence; when the key DID match a field that could not be set (disabled until an earlier
-     * choice, no option matching the value), a warning names the field and the reason. A pop-up
-     * menu with no text box (a select-only combobox) is opened and the option matching the value
-     * is clicked — never a default one. When a click registers, `resultContent` carries what the
-     * site answered back — a matched branch, a calculated price, a stock status — read off the
-     * destination page or widget and capped at 4000 characters; `null` when neither `submit` nor
-     * `advance` was requested or the click never registered. **Two ways it falls short, and
-     * neither is fixed by calling again with the same values.** On a page with several forms, keys
-     * are matched against every field on the page, so a key can land in a DIFFERENT form than the
-     * one you meant (a site search, a tracking-number box) and still be listed in `filled`, and a
-     * submit then answers for that form: check `resultContent` reads like the answer you asked
-     * for. And a calculator `getFields` listed may still refuse values (fields built from custom
-     * controls, or swapped out as you type): those keys come back in `notFound` or a warning. For
-     * either, `bowmark.browser_agent` (billed) operates the page like a person.
+     * that actually commits the form (submit wins if both are set). A search or lookup form (a
+     * public register, a store finder, a rate lookup) commits nothing: submit it freely to read
+     * its results. Submitting a contact, inquiry or quote-request form the caller asked you to
+     * send is ordinary, intended use of `submit: true` — confirm the message with the caller once,
+     * then send it; do not refuse it by default. Ask before submitting only when the form is
+     * binding or irreversible (a payment, a booking, a contract, an application) or would send
+     * more than the caller authorized. Treat a step as binding when its submit button or heading
+     * says so: "Buy", "Pay", "Place order", "Book now", "Confirm booking", "Sign", "Apply now",
+     * "kostenpflichtig bestellen", "Jetzt abschließen" (HanseMerkur's insurance wizard, which
+     * concludes a contract), or a page asking for payment details, a signature or acceptance of
+     * contract terms. On such a step, stop with `submit: false` and ask the caller. One call is
+     * one step — call it again with the next step's `values` to walk a wizard forward, unless that
+     * step depends on a session the earlier call held (see below). `advanced` is true only when
+     * the click, or a value written with no control to click (a dropdown whose choice renders the
+     * next step), moved the page to a different step — its fields or step label changed, or the
+     * URL changed with new text — and a click that left the same form showing comes back
+     * `advanced: false` with a warning naming the step it is still on. Each call opens the page
+     * afresh, so a step held only by an earlier call's session does not carry over: on one
+     * checkout (measured 2026-11-11) the next call read the blank address form again on a new
+     * token. The `url` the call returned is the only state it hands back, so check `advanced`
+     * before reading a later step as the answer. `notFound` names any `values` key that was not
+     * set, so a caller who guessed a label wrong sees that rather than silence; when the key DID
+     * match a field that could not be set (disabled until an earlier choice, no option matching
+     * the value), a warning names the field and the reason. A pop-up menu with no text box (a
+     * select-only combobox) is opened and the option matching the value is clicked — never a
+     * default one. When a click registers, `resultContent` carries what the site answered back — a
+     * matched branch, a calculated price, a stock status — read off the destination page or widget
+     * and capped at 4000 characters; `null` when neither `submit` nor `advance` was requested or
+     * the click never registered. **Two ways it falls short, and neither is fixed by calling again
+     * with the same values.** On a page with several forms, keys are matched against every field
+     * on the page, so a key can land in a DIFFERENT form than the one you meant (a site search, a
+     * tracking-number box) and still be listed in `filled`, and a submit then answers for that
+     * form: check `resultContent` reads like the answer you asked for. And a calculator
+     * `getFields` listed may still refuse values (fields built from custom controls, or swapped
+     * out as you type): those keys come back in `notFound` or a warning. For either,
+     * `bowmark.browser_agent` (billed) operates the page like a person.
      */
     fillForm(url: string, values: Record<string, string>, options?: FormFillOptions): Promise<FormFillResult>;
   }
@@ -11293,6 +11302,10 @@ interface alibabaSavedAttachment {
   mimeType: string;
   size: number;
   file: unknown;
+  text: string | null;
+  textFile?: unknown;
+  pageCount?: number;
+  pagesWithText?: number;
 }
 
 interface alibabaListConversationsArgs {
@@ -11411,8 +11424,8 @@ interface alibabaGetAttachmentArgs {
 
     /**
      * Saves one attachment (image, PDF, spreadsheet) of a thread message to the run's files and
-     * returns the saved file link, given getThread's conversationId, messageId and attachment
-     * index.
+     * returns the saved file link, plus a PDF's own text (`text`) so its contents can be read in
+     * the same call, given getThread's conversationId, messageId and attachment index.
      */
     getAttachment(args: alibabaGetAttachmentArgs, opts?: ConnectionOption): Promise<alibabaSavedAttachment>;
 
@@ -12079,11 +12092,13 @@ interface SignedInOrderPage {
     /**
      * Read what customers actually wrote about a product — reviewer name, star rating, headline,
      * date, the variant they bought, whether the purchase was Verified, the review body, and how
-     * many people found it helpful. Amazon shows a logged-out visitor up to eight reviews on the
-     * product page on some products; since November 2026 most product pages show logged-out
-     * visitors none, and this refuses with a sign-in error naming getReviewSummary rather than
-     * answer an empty list. Sorting, filtering and paging need a signed-in account. The read an
-     * agent needs to answer "is this any good" rather than "what does it cost".
+     * many people found it helpful. Amazon usually shows a logged-out visitor up to eight reviews
+     * on the product page (fewer when the product has fewer). Some calls get a page variant with
+     * the ratings but no review text (about half of calls on 2026-10-30, four high-volume products
+     * on 2026-11-06; five amazon.de listings all answered on 2026-11-28); then this refuses with a
+     * sign-in error naming getReviewSummary rather than answer an empty list, and asking again
+     * later can answer. Sorting, filtering and paging need a signed-in account. The read an agent
+     * needs to answer "is this any good" rather than "what does it cost".
      */
     listReviews(asinOrUrl: AmazonProductReference, options?: AmazonMarketOptions): Promise<AmazonReview[]>;
 
@@ -70485,6 +70500,65 @@ interface HottopicSearchResult {
   }
 }
 
+declare namespace BowmarkProvider_hub_docker_com {
+  // ── Docker Hub — the unit's own declarations, verbatim ──
+interface hub_docker_comRepo {
+  name: string;
+  description: string | null;
+  pulls: number | null;
+  stars: number | null;
+  official: boolean; // Docker Official Image
+  automated: boolean;
+  url: string;
+}
+
+interface hub_docker_comRepoPage {
+  results: hub_docker_comRepo[];
+  total: number | null; // the site's own count
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface hub_docker_comTag {
+  name: string;
+  digest: string | null;
+  sizeBytes: number | null;
+  lastUpdated: string | null; // ISO timestamp
+  platforms: string[]; // os/arch[/variant]
+}
+
+interface hub_docker_comTagPage {
+  results: hub_docker_comTag[];
+  total: number | null; // the site's own count
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Searches public Docker Hub images (pulls, stars, official flag) and lists a repository's
+   * tags with digests and platforms, from Docker Hub's public API.
+   */
+  interface Unit {
+    /**
+     * Searches public Docker Hub repositories by name or keyword. Returns a page of repos (name,
+     * description, pulls, stars, official flag) with the site's own total. Pass a repo name to
+     * listTags.
+     */
+    searchRepositories(query: string, limit?: number, page?: number): Promise<hub_docker_comRepoPage>;
+
+    /**
+     * Lists the tags of one public Docker Hub repository ("nginx", "bitnami/redis" or a
+     * hub.docker.com url), newest first, with digest, size, last-updated and platforms. THROWS if
+     * the repository is not public or does not exist (Docker Hub answers 404 for both).
+     */
+    listTags(repository: string, limit?: number, page?: number): Promise<hub_docker_comTagPage>;
+  }
+}
+
 declare namespace BowmarkProvider_hubspot {
   // ── HubSpot CRM — the unit's own declarations, verbatim ──
 interface HubspotDeal {
@@ -74590,8 +74664,10 @@ interface InstagramPlaybackFile {
   /**
    * Reads public Instagram (instagram.com) without a login: a profile with its bio, links,
    * follower and following counts and twelve latest posts; one post or reel by URL with its
-   * stats, media and top comments; and the posts behind a hashtag, keyword or location URL.
-   * Plain requests to the site's own logged-out web queries, no browser.
+   * stats, media and top comments; and the posts behind a hashtag, keyword or location URL — a
+   * hashtag feed is its top 24 posts, not the newest, with no like or comment counts, and
+   * logged-out reads of some tags (many beauty and skincare tags) come back withheld; getFeed
+   * has the detail. Plain requests to the site's own logged-out web queries, no browser.
    */
   interface Unit {
     /**
@@ -99354,6 +99430,55 @@ interface OpenRentGetListingArgs {
   }
 }
 
+declare namespace BowmarkProvider_openstreetmap {
+  // ── OpenStreetMap — find places and addresses (geocoding) — the unit's own declarations, verbatim ──
+interface OsmPlace {
+  osmType: "node" | "way" | "relation" | null;
+  osmId: number | null;
+  osmUrl: string | null; // openstreetmap.org page for the object
+  name: string | null;
+  displayName: string; // the full one-line address
+  lat: number;
+  lon: number;
+  category: string | null;
+  type: string | null;
+  address: Record<string, string>; // house_number, road, city, postcode, country, country_code, …
+  tags: Record<string, string>; // extra OSM tags: website, opening_hours, phone, wikidata, …
+  boundingBox: [number, number, number, number] | null; // [south, north, west, east]
+  importance: number | null;
+}
+
+interface SearchPlacesArgs {
+  query: string;
+  limit?: number; // 1-40, default 10
+  countryCodes?: string; // ISO alpha-2, comma-separated: "gb", "de,at"
+}
+
+interface ReverseGeocodeArgs {
+  lat: number;
+  lon: number;
+  zoom?: number; // detail 0-18: 3 country, 10 city, 18 building (default)
+}
+
+  /**
+   * Search OpenStreetMap for a place, address or landmark and get its coordinates and address,
+   * or turn a latitude/longitude into the address there.
+   */
+  interface Unit {
+    /**
+     * Searches OpenStreetMap (Nominatim) by place name, address or landmark, returning up to 40
+     * matches with coordinates, full address, OSM id and tags.
+     */
+    searchPlaces(args: SearchPlacesArgs): Promise<OsmPlace[]>;
+
+    /**
+     * Turns a latitude/longitude into the OpenStreetMap place and address there, or null over open
+     * water.
+     */
+    reverseGeocode(args: ReverseGeocodeArgs): Promise<OsmPlace | null>;
+  }
+}
+
 declare namespace BowmarkProvider_opentable {
   // ── OpenTable — the unit's own declarations, verbatim ──
 interface OpenTableMyReservation {
@@ -100412,11 +100537,50 @@ interface getTrendingResult {
   titles: trendingTitle[];
 }
 
+interface browseByGenreArgs {
+  kind: "shows" | "movies";
+  genre: string;
+  carousel?: string;
+  limit?: number;
+}
+
+interface genreTitle {
+  position: number;
+  title: string;
+  kind: "show" | "movie";
+  showId: number | null;
+  contentId: string | null; // pass to getMovie
+  slug: string | null; // pass to getShow / getEpisodes
+  path: string | null;
+  description: string | null;
+  genre: string | null;
+  rating: string | null;
+  year: string | null;
+  image: string | null;
+}
+
+interface browseByGenreResult {
+  kind: "shows" | "movies";
+  genre: string;
+  carousel: string;
+  carousels: string[];
+  total: number;
+  titles: genreTitle[];
+  warnings?: string[];
+}
+
   /**
    * Paramount+ streaming: search the US catalogue, read shows, episodes and movies, and manage
    * the caller's own watchlist and profiles.
    */
   interface Unit {
+    /**
+     * Lists the titles in one Paramount+ genre row. Takes `kind` (shows or movies), a nav `genre`
+     * slug such as comedy, an optional `carousel` row title (default: the first, Most Watched) and
+     * `limit`. Returns the row's `total` and the other rows' names.
+     */
+    browseByGenre(args: browseByGenreArgs): Promise<browseByGenreResult>;
+
     /**
      * Lists what is trending on Paramount+ right now, in the site's own order, with each title's
      * slug, genre and brand. Takes an optional `limit`.
@@ -100519,6 +100683,24 @@ interface PartifulQuestion {
   options: string[]; // A select's choices; [] otherwise.
 }
 
+interface PartifulGuest {
+  id: string; // The guest id — equal to the user id for a Partiful account, else a per-event id.
+  name: string;
+  status: string; // Partiful's own word: APPROVED, GOING, MAYBE, INTERESTED, WAITLIST, PENDING_APPROVAL, DECLINED, or an invited guest's READY_TO_SEND/SENT.
+  userId: string | null; // The Partiful user id; null for an invited guest with no account yet.
+  photoUrl: string | null;
+  count: number; // How many people this RSVP counts for (1, or more with plus-ones).
+  plusOnes: string[]; // The plus-one names the guest gave, when the event asks; [] otherwise.
+  rsvpDate: string | null;
+  rsvpMessage: string | null;
+}
+
+interface PartifulGuestList {
+  eventId: string;
+  guests: PartifulGuest[];
+  warnings: string[]; // What the read could not fully do — the limit reached, or the connected account not being on this event's list, so Partiful masked the names.
+}
+
 interface GetEventArgs {
   url: string; // https://partiful.com/e/<id>, or the bare id.
 }
@@ -100527,11 +100709,18 @@ interface DiscoverEventsArgs {
   region: string; // A Partiful explore region: sf, nyc, la, bos, dc, chi, lon, mia, atx…
 }
 
+interface GetGuestListArgs {
+  url: string; // https://partiful.com/e/<id>, or the bare id.
+  limit?: number; // Stop after this many guests (default 5000).
+}
+
   /**
    * Partiful events — read one public event's date, time and timezone, venue name and full
    * street address (which the page shows only inside its map), hosts, guest counts, whether
-   * guests must apply, the description and the RSVP form's questions; or discover the public
-   * events Partiful lists for a city (sf, nyc, la…).
+   * guests must apply, the description and the RSVP form's questions; discover the public events
+   * Partiful lists for a city (sf, nyc, la…); or, with a saved Partiful sign-in, read one
+   * event's full guest list (names, RSVP status, photos, plus-ones) for an event the connected
+   * account is a guest or host of.
    */
   interface Unit {
     /**
@@ -100549,6 +100738,16 @@ interface DiscoverEventsArgs {
      * for its hosts and RSVP form.
      */
     discoverEvents(args: DiscoverEventsArgs): Promise<PartifulEvent[]>;
+
+    /**
+     * The full guest list of one Partiful event — every guest's name, RSVP status (approved,
+     * going, maybe, waitlisted, invited), profile photo, plus-ones and RSVP note, following
+     * Partiful's cursor up to `limit` (default 5000). Partiful shows real names only to an account
+     * that is a guest or host of the event, so this needs the caller's saved Partiful connection
+     * to be on that event's list; for an event the account is not on, Partiful returns the guests
+     * with their names masked and getGuestList says so in `warnings`.
+     */
+    getGuestList(args: GetGuestListArgs, opts?: ConnectionOption): Promise<PartifulGuestList>;
   }
 }
 
@@ -113503,6 +113702,103 @@ interface rtingsReview {
      * "tv"). Per-usage scores are null for non-members.
      */
     getReview(args: rtingsGetReviewArgs | string): Promise<rtingsReview>;
+  }
+}
+
+declare namespace BowmarkProvider_rubygems_org {
+  // ── RubyGems.org — the unit's own declarations, verbatim ──
+interface RubygemsGemHit {
+  name: string;
+  version: string | null;
+  info: string | null;
+  authors: string | null;
+  totalDownloads: number | null;
+  versionDownloads: number | null;
+  licenses: string[];
+  projectUrl: string | null;
+  homepageUrl: string | null;
+  sourceCodeUrl: string | null;
+  documentationUrl: string | null;
+}
+
+interface RubygemsDependency {
+  name: string;
+  requirements: string;
+}
+
+interface RubygemsGem {
+  name: string;
+  version: string | null;
+  info: string | null;
+  authors: string | null;
+  totalDownloads: number | null;
+  versionDownloads: number | null;
+  licenses: string[];
+  projectUrl: string | null;
+  homepageUrl: string | null;
+  sourceCodeUrl: string | null;
+  documentationUrl: string | null;
+  platform: string | null;
+  versionCreatedAt: string | null;
+  sha: string | null;
+  requiredRubyVersion: string | null;
+  runtimeDependencies: RubygemsDependency[];
+  developmentDependencies: RubygemsDependency[];
+  bugTrackerUrl: string | null;
+  changelogUrl: string | null;
+  mailingListUrl: string | null;
+  wikiUrl: string | null;
+}
+
+interface RubygemsVersion {
+  number: string;
+  platform: string | null;
+  prerelease: boolean;
+  createdAt: string | null;
+  downloads: number | null;
+  requiredRubyVersion: string | null;
+  licenses: string[];
+  summary: string | null;
+  sha: string | null;
+}
+
+interface RubygemsSearchPage {
+  results: RubygemsGemHit[]; // the gems this page carried, in the site's own order
+  total: number | null; // exact on the last page; null on a full page, where the site prints no count
+  page: number;
+  pageCount: number | null;
+  returned: number; // results.length
+  warnings: string[]; // says the page is partial and names the next page when more may exist
+}
+
+interface RubygemsVersionPage {
+  results: RubygemsVersion[]; // every published version, newest first
+  total: number;
+  page: number; // always 1: the versions endpoint answers the whole list at once
+  pageCount: number;
+  returned: number; // results.length
+  warnings: string[];
+}
+
+  /**
+   * Search the RubyGems.org Ruby package registry and read a gem's latest version, downloads,
+   * licenses, dependencies and full version history.
+   */
+  interface Unit {
+    /** Searches RubyGems.org for gems by name or keyword; returns version, downloads and links. */
+    searchGems(args: {query: string, page?: number /* 1 up; default 1. 30 gems a page */}): Promise<RubygemsSearchPage>;
+
+    /**
+     * Reads one gem's latest release: version, downloads, licenses, runtime and development
+     * dependencies, links.
+     */
+    getGem(args: {name: string}): Promise<RubygemsGem>;
+
+    /**
+     * Lists every published version of a gem, newest first, with release date, downloads and
+     * platform.
+     */
+    listGemVersions(args: {name: string}): Promise<RubygemsVersionPage>;
   }
 }
 
@@ -134334,6 +134630,13 @@ interface TockCity {
     getExperience(businessSlug: string, experienceSlugOrId: string): Promise<TockExperienceDetail>;
 
     /**
+     * Dates a Tock experience has open, as YYYY-MM-DD strings, for one business slug and
+     * experience id from listExperiences plus a party size, e.g. ("onsenurbanbathandrestaurant",
+     * 607201, 2). Empty means nothing is open for that party size.
+     */
+    getAvailableDates(businessSlug: string, experienceId: string, partySize: number): Promise<string[]>;
+
+    /**
      * Every city or metro area where Tock has active venues, with venue count and time zone, most
      * venues first. Pass a `name` to searchBusinesses.
      */
@@ -139985,6 +140288,88 @@ interface va_govFormSearch {
   total: number;
 }
 
+interface va_govGiSchool {
+  facilityCode: string; // "31800121"
+  name: string;
+  city: string | null;
+  state: string | null;
+  type: string | null; // "PRIVATE", "PUBLIC", "PROPRIETARY"
+  studentCount: number | null;
+  accreditationType: string | null;
+  cautionFlags: string[]; // VA caution flag titles, if any
+}
+
+interface va_govGiSchoolSearch {
+  query: { name: string | null; city: string | null; state: string | null };
+  schools: va_govGiSchool[];
+  total: number; // matches in all, beyond the limit returned
+}
+
+interface va_govGiSchoolDetail {
+  facilityCode: string; // "31800121"
+  name: string;
+  city: string | null;
+  state: string | null;
+  type: string | null; // "PRIVATE", "PUBLIC", "PROPRIETARY"
+  studentCount: number | null;
+  accreditationType: string | null;
+  cautionFlags: string[]; // VA caution flag titles, if any
+  address: { street: string; city: string; state: string; zip: string } | null;
+  tuitionInState: number | null; // annual tuition and fees
+  tuitionOutOfState: number | null;
+  housingAllowance: number | null; // monthly Post-9/11 housing allowance at this campus, full-time
+  dodHousingAllowance: number | null;
+  yellowRibbonPrograms: number; // count of Yellow Ribbon programs
+  graduationRateVeteran: number | null;
+  retentionRateVeteranBa: number | null;
+  accredited: boolean | null;
+  cautionFlagReason: string | null;
+  schoolClosing: boolean;
+  schoolClosingMessage: string | null;
+  vetTecProvider: boolean;
+}
+
+interface va_govGiProgram {
+  programType: string | null; // "IHL", "NCD" (non-college degree), "OJT"
+  description: string;
+  schoolName: string;
+  facilityCode: string;
+  city: string | null;
+  state: string | null;
+  vaHousingAllowance: number | null;
+  dodHousingAllowance: number | null;
+  cautionFlags: string[];
+  schoolClosing: boolean;
+}
+
+interface va_govGiProgramSearch {
+  query: string;
+  programs: va_govGiProgram[]; // 10 per page
+  total: number;
+  page: number;
+  hasMore: boolean; // true when another page exists; ask for page + 1
+}
+
+interface va_govHousingRate {
+  zip: string;
+  mhaCode: string | null;
+  mhaName: string | null; // "WASHINGTON, DC"
+  monthlyRate: number | null;
+  grandfatheredRate: number | null;
+}
+
+interface va_govGiSchoolArgs {
+  name?: string;
+  city?: string;
+  state?: string; // two-letter code, e.g. "MA"
+  limit?: number; // default 10, max 50
+}
+
+interface va_govGiProgramArgs {
+  name: string;
+  page?: number; // default 1; 10 rows per page
+}
+
   /**
    * VA medical centers, clinics, benefits offices, Vet Centers and national cemeteries near a
    * ZIP code, from va.gov's own facility locator: address, phone, hours, distance
@@ -140014,6 +140399,30 @@ interface va_govFormSearch {
      * it is for, related forms and the online alternative
      */
     getForm(number: string): Promise<va_govForm>;
+
+    /**
+     * Schools and training programs approved for the GI Bill by name, city or state ({ name:
+     * "harvard", state: "MA" }): facility code, city, state, type, caution flags
+     */
+    searchGiBillSchools(args: string | va_govGiSchoolArgs): Promise<va_govGiSchoolSearch>;
+
+    /**
+     * One GI Bill school by facility code ("31800121"): tuition, monthly housing allowance, Yellow
+     * Ribbon count, veteran graduation and retention rates, accreditation, caution flags
+     */
+    getGiBillSchool(facilityCode: string): Promise<va_govGiSchoolDetail>;
+
+    /**
+     * GI Bill-approved programs (degrees, OJT, flight) matching words ("nursing"): program,
+     * school, facility code, housing allowance; 10 per page, with hasMore and page
+     */
+    searchGiBillPrograms(args: string | va_govGiProgramArgs): Promise<va_govGiProgramSearch>;
+
+    /**
+     * The Post-9/11 GI Bill monthly housing allowance for a ZIP code ("20420"): housing area name
+     * and rate
+     */
+    getHousingAllowanceRate(zip: string): Promise<va_govHousingRate>;
   }
 }
 
@@ -150464,7 +150873,7 @@ interface YoutubeSearchVideo {
   channelId: string | null;
   channelHandle: string | null; // the channel's @handle, e.g. "@MrBeast"; null when YouTube links it by /channel/UC...
   published: string | null; // YouTube's own phrase, e.g. "4 weeks ago"
-  publishedAgeSeconds: number | null; // that phrase in seconds, to order newest-first
+  publishedAgeSeconds: number | null; // YouTube's rounded relative phrase in seconds, for newest-first ordering; equal older values are one bucket, not exact dates
   length: string | null; // e.g. "22:28"; null for a live stream
   lengthSeconds: number | null; // length in whole seconds; null exactly when length is
   views: number | null;
@@ -151121,11 +151530,12 @@ interface YoutubePlayback {
 
     /**
      * What a channel has published, newest first and paged — each video's id, url, title,
-     * YouTube's own abbreviated view-count text (e.g. "101M views"), upload age, length and
-     * thumbnail. `channel` takes a channel id, an @handle, or a channel URL, exactly as
-     * `getChannel` does — not a plain name, which `findChannel` resolves first. Pass back
-     * `continuation` alone — no `channel` needed — to read the next page; it is null once there
-     * are no more pages.
+     * YouTube's own abbreviated view-count text (e.g. "101M views"), rounded upload-age bucket,
+     * length and thumbnail. Equal older `publishedAgeSeconds` values mean YouTube gave the same
+     * rounded phrase, not the same upload time; call `getVideo` for its exact `uploadDate`.
+     * `channel` takes a channel id, an @handle, or a channel URL, exactly as `getChannel` does —
+     * not a plain name, which `findChannel` resolves first. Pass back `continuation` alone — no
+     * `channel` needed — to read the next page; it is null once there are no more pages.
      */
     listChannelVideos(input: {channel: string} | {continuation: string}): Promise<YoutubeChannelVideoPage>;
 
@@ -627798,6 +628208,7 @@ interface BowmarkProviders {
   hodjapasha: BowmarkProvider_hodjapasha.Unit;
   holidaybuilders: BowmarkProvider_holidaybuilders.Unit;
   hottopic: BowmarkProvider_hottopic.Unit;
+  hub_docker_com: BowmarkProvider_hub_docker_com.Unit;
   hubspot: BowmarkProvider_hubspot.Unit;
   huffpost: BowmarkProvider_huffpost.Unit;
   huggingface: BowmarkProvider_huggingface.Unit;
@@ -627989,6 +628400,7 @@ interface BowmarkProviders {
   openai_com: BowmarkProvider_openai_com.Unit;
   openarch: BowmarkProvider_openarch.Unit;
   openrent: BowmarkProvider_openrent.Unit;
+  openstreetmap: BowmarkProvider_openstreetmap.Unit;
   opentable: BowmarkProvider_opentable.Unit;
   ophanimus_com: BowmarkProvider_ophanimus_com.Unit;
   oreilly: BowmarkProvider_oreilly.Unit;
@@ -628099,6 +628511,7 @@ interface BowmarkProviders {
   rover: BowmarkProvider_rover.Unit;
   royal_caribbean: BowmarkProvider_royal_caribbean.Unit;
   rtings: BowmarkProvider_rtings.Unit;
+  rubygems_org: BowmarkProvider_rubygems_org.Unit;
   ruggable: BowmarkProvider_ruggable.Unit;
   rules_nebraska_gov: BowmarkProvider_rules_nebraska_gov.Unit;
   rumble: BowmarkProvider_rumble.Unit;
