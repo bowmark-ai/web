@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: fe65c8496041bdfc058b07df04d42519baf0874786f6f94a11ff790734090234
-// 6504 checked, 20 unchecked.
+// Manifest version: bc322ec0bf7e234475b6211f4b3c7e50a6f109a2de76e1a4125f38b6ded450a2
+// 6519 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "fe65c8496041bdfc058b07df04d42519baf0874786f6f94a11ff790734090234",
+  "version": "bc322ec0bf7e234475b6211f4b3c7e50a6f109a2de76e1a4125f38b6ded450a2",
   "units": {
     "address_validation": {
       "defs": {
@@ -17323,6 +17323,68 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.ancestry": {
       "defs": {
+        "AncestrySearchCollectionsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "title",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "keyword",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "categoryId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "TITLE"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "UPDATED_DATE"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "ACTIVE_DATE"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "RECORD_COUNT"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "RELEVANCE"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "AncestrySearchRecordsArgs": {
           "k": "object",
           "props": [
@@ -17365,6 +17427,17 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "searchCollections": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AncestrySearchCollectionsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listRecordCategories": [],
         "searchRecords": [
           {
             "name": "args",
@@ -17377,7 +17450,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchRecords": "7a1edba48b002f74"
+        "searchCollections": "5e835b544392e62a",
+        "listRecordCategories": "87b8952223ad9adb",
+        "searchRecords": "3606540dbba124ef"
       }
     },
     "providers.ancientnutrition": {
@@ -66947,6 +67022,18 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.ecosia": {
       "defs": {
+        "PlantingProjectsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "SuggestArgs": {
           "k": "object",
           "props": [
@@ -67013,11 +67100,22 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "listPlantingProjects": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PlantingProjectsArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "suggest": "1afbad559a40fba7",
-        "listTreeUpdates": "52e5cc7c3bca90d1"
+        "suggest": "126d461dd8f0629f",
+        "listTreeUpdates": "bae777a320ff159a",
+        "listPlantingProjects": "ba25c4c48dfcf135"
       }
     },
     "providers.edmunds": {
@@ -96911,6 +97009,65 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.hltv": {
       "defs": {
+        "HltvGetTeamRankingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "country",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HltvListResultsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "team",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "event",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "startDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "endDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "HltvSearchArgs": {
           "k": "union",
           "of": [
@@ -96933,6 +97090,26 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "listResults": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvListResultsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getTeamRanking": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvGetTeamRankingArgs"
+            },
+            "optional": false
+          }
+        ],
         "search": [
           {
             "name": "args",
@@ -96945,7 +97122,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "50dc75391b243edc"
+        "listResults": "f9dd56af9897fff3",
+        "getTeamRanking": "4201c3a6f70fd87b",
+        "search": "44755f9834dec25e"
       }
     },
     "providers.hobbylobby": {
@@ -97644,6 +97823,93 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "HuggingFaceRowSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "dataset",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "config",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "split",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "length",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "HuggingFaceRowsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "dataset",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "config",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "split",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "length",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "HuggingFaceSearchArgs": {
           "k": "object",
           "props": [
@@ -97800,15 +98066,47 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "listDatasetSplits": [
+          {
+            "name": "dataset",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "previewDatasetRows": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFaceRowsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchDatasetRows": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFaceRowSearchArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "listTrendingModels": "0c03576df7d6827c",
-        "searchModels": "a1233cd616f7273f",
-        "getModel": "6f3b1e197ef60245",
-        "searchDatasets": "d36e2b5f529794d2",
-        "listTrendingDatasets": "5edc1577056aebad",
-        "getDataset": "4666862d26e45452"
+        "listTrendingModels": "b298e6fbeb988cd0",
+        "searchModels": "559167098f9ab38b",
+        "getModel": "b983be3d15623d95",
+        "searchDatasets": "73452bd5d00a129d",
+        "listTrendingDatasets": "e605ccd2d6a0d98b",
+        "getDataset": "9aa62a694fce75e2",
+        "listDatasetSplits": "f8a6ce65f2ecfb1f",
+        "previewDatasetRows": "b17851a65fd8051f",
+        "searchDatasetRows": "005fcd0cf8b43ded"
       }
     },
     "providers.humana_directory": {
@@ -98205,10 +98503,32 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "IdmeSearchStoresArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
         }
       },
       "functions": {
         "getServiceStatus": [],
+        "searchStores": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IdmeSearchStoresArgs"
+            },
+            "optional": false
+          }
+        ],
         "listIncidents": [
           {
             "name": "args",
@@ -98221,8 +98541,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getServiceStatus": "2024df79bbb31b05",
-        "listIncidents": "c2b903b65c210de2"
+        "getServiceStatus": "cad2cc4dfc94eea7",
+        "searchStores": "e0abe716d64d41da",
+        "listIncidents": "b2c6b3f8b0327414"
       }
     },
     "providers.ihg": {
@@ -108560,6 +108881,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "JwPublicationArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "pub",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "issue",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "JwSearchArgs": {
           "k": "object",
           "props": [
@@ -108638,6 +108978,16 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getPublicationDownloads": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "JwPublicationArgs"
+            },
+            "optional": false
+          }
+        ],
         "getArticle": [
           {
             "name": "args",
@@ -108722,16 +109072,17 @@ export const VALIDATORS: ValidatorTable = {
         "listLanguages": []
       },
       "digests": {
-        "getArticle": "18811ef151bd0153",
-        "getTranscript": "45abd07306cc714b",
-        "getStudyNotes": "229fa7a23742cd82",
-        "getBibleVerses": "8bb080dc4fff3c0e",
-        "listBibleBooks": "4292cb6c4878bd67",
-        "getMediaItem": "a3ccc48cf9c20866",
-        "listMedia": "a50bfc5edb54c07e",
-        "listMediaCategories": "0094ce2c96573b89",
-        "search": "029286e1c332c500",
-        "listLanguages": "80d54102f377ad2e"
+        "getPublicationDownloads": "70c2fca4de31afca",
+        "getArticle": "2370f4b1faa7e087",
+        "getTranscript": "2326cae07f6c4b22",
+        "getStudyNotes": "b0a21375cdf5ef65",
+        "getBibleVerses": "2f827f819e6fef2d",
+        "listBibleBooks": "00544c3abe3ff5f6",
+        "getMediaItem": "4511ae3fc54806b9",
+        "listMedia": "684230c26769e536",
+        "listMediaCategories": "8e5781fa7f98f90d",
+        "search": "1cf774201165ac03",
+        "listLanguages": "a4f77a0b310e92d0"
       }
     },
     "providers.kaggle_com": {
@@ -111694,6 +112045,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "KickMuteChatUserArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "userId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            }
+          ]
+        },
         "KickSearchArgs": {
           "k": "object",
           "props": [
@@ -112108,6 +112471,58 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "muteChatUser": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "KickMuteChatUserArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "unmuteChatUser": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "KickMuteChatUserArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "unfollowChannel": [
           {
             "name": "args",
@@ -112240,34 +112655,36 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "3fa010df6eceec18",
-        "getChannel": "3ea738acba39fea1",
-        "getLivestream": "7e6795f2da0fc40a",
-        "listCategories": "c699cbc0f812e1ec",
-        "listLiveStreams": "13e86dc641ed3f81",
-        "listChannelVideos": "da582e09d7ca9a64",
-        "getPlayback": "000cacc4c8993c74",
-        "getVideo": "a459aa75ae7ab6cc",
-        "getCategory": "8f30c7517fdf0fb7",
-        "listFeaturedLivestreams": "f26774dc21474d0a",
-        "listChannelClips": "a79ca184f012b92b",
-        "getClip": "7b6274e76bc4aabb",
-        "listTopClips": "5c8a5d94866f37bd",
-        "getChatMessages": "4a6d887de0ebd172",
-        "getChatroomSettings": "7a4c8ee47ed04d84",
-        "listChannelEmotes": "9b69a673b33b9f23",
-        "getChannelLeaderboard": "4ba0659a58a83e63",
-        "listChannelLinks": "3b9862afe20948a0",
-        "getChannelUser": "b32b6f33d46743b4",
-        "getCurrentUser": "26c026080b6e993f",
-        "listFollowedChannels": "7782e4df186a088c",
-        "listSubscriptions": "052cc0f28555324d",
-        "followChannel": "899ffb06e6be055d",
-        "unfollowChannel": "899ffb06e6be055d",
-        "sendChatMessage": "2cbf3d7c8763d1fb",
-        "updateProfile": "eaa6268737e58561",
-        "updateStreamInfo": "7b37df90eec367fe",
-        "deleteChatMessage": "16a3163f10878124"
+        "search": "13b519134374d928",
+        "getChannel": "48fec7985fa9b8c9",
+        "getLivestream": "4cac62789bc3aa5b",
+        "listCategories": "0e617f1b1cb315d2",
+        "listLiveStreams": "38be8ad39f3bf8e0",
+        "listChannelVideos": "a2c80f0b6e0bc268",
+        "getPlayback": "8920cf8c6ff20f60",
+        "getVideo": "9b072cbc9caf7a6c",
+        "getCategory": "ddfdcdefe514f6c4",
+        "listFeaturedLivestreams": "b6a74fff16c7b7b0",
+        "listChannelClips": "a28e5bdf371d853a",
+        "getClip": "5d8c7a9d4ce578dd",
+        "listTopClips": "41f79b667bd3abe5",
+        "getChatMessages": "b2bfa573297ef655",
+        "getChatroomSettings": "d9ce7a43b03d3b1d",
+        "listChannelEmotes": "7159513b0cec906f",
+        "getChannelLeaderboard": "e863dfbe917e37a9",
+        "listChannelLinks": "c633ede1f18b7144",
+        "getChannelUser": "f4e219bb5d342265",
+        "getCurrentUser": "a3158f2f4ef728e2",
+        "listFollowedChannels": "52be36f4b13574a0",
+        "listSubscriptions": "22d0d9154f7c95ff",
+        "followChannel": "f33f6f3f7b408368",
+        "muteChatUser": "f86e0da714fc0925",
+        "unmuteChatUser": "f86e0da714fc0925",
+        "unfollowChannel": "f33f6f3f7b408368",
+        "sendChatMessage": "dbbaac5878959856",
+        "updateProfile": "370bad00a2ad6020",
+        "updateStreamInfo": "9fde2b821933d3ab",
+        "deleteChatMessage": "3fa72a8466e8ae74"
       }
     },
     "providers.kickstarter": {
@@ -149473,6 +149890,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GetCollectionArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "GetImageArgs": {
           "k": "object",
           "props": [
@@ -149647,6 +150076,17 @@ export const VALIDATORS: ValidatorTable = {
           }
         ],
         "listPopularSearches": [],
+        "listCollections": [],
+        "getCollection": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetCollectionArgs"
+            },
+            "optional": false
+          }
+        ],
         "search3dModels": [
           {
             "name": "args",
@@ -149757,22 +150197,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchImages": "c1d04ca9ff2e2f9f",
-        "getImage": "9762af1576db9573",
-        "downloadImage": "9e0a83ae0f426729",
-        "searchVideos": "e7911671fbc5e272",
-        "listPopularSearches": "2fc438c5dba70163",
-        "search3dModels": "e2e863709652b51b",
-        "getVideo": "7ace107f58183309",
-        "searchMusic": "b05249702c784957",
-        "searchSoundEffects": "b05249702c784957",
-        "getAudio": "35c48fb004893896",
-        "downloadVideo": "a91a6ff1147b553f",
-        "downloadAudio": "ca5934cfec90d278",
-        "listUserMedia": "54379e5e02b8c14e",
-        "getUser": "12b44ffd7575e4f4",
-        "signup": "299e30a6097c9f8f",
-        "confirmSignup": "7704b49e84de595d"
+        "searchImages": "cfd710ab009b6779",
+        "getImage": "79ab4547ac23dbba",
+        "downloadImage": "f342b1d914300150",
+        "searchVideos": "28179212c7c09430",
+        "listPopularSearches": "077be05fe9b2e674",
+        "listCollections": "45558cff1c862ba4",
+        "getCollection": "f845e75033caf14f",
+        "search3dModels": "1114dc7e0e82aa5d",
+        "getVideo": "5040f6c8f74e1576",
+        "searchMusic": "f8cae2910d4ee0e2",
+        "searchSoundEffects": "f8cae2910d4ee0e2",
+        "getAudio": "3dc6ba90634c32b1",
+        "downloadVideo": "d95959cd61568a95",
+        "downloadAudio": "cb847b8fec8af923",
+        "listUserMedia": "c4a2f914ee5d686b",
+        "getUser": "d71cfea84aefcb0e",
+        "signup": "e7dd6a21967d11eb",
+        "confirmSignup": "1ca0c360cbd9091a"
       }
     },
     "providers.pizzahut": {
@@ -194170,6 +194612,31 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listPlans": [
+          {
+            "name": "arg",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "lines",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getUpgradeOffer": [
           {
             "name": "arg",
@@ -194215,10 +194682,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findDevices": "b3ca81467244c5d7",
-        "getUpgradeOffer": "f523edef8628659a",
-        "signup": "eafa409ec736775d",
-        "confirmSignup": "68b7be1545adaf8c"
+        "findDevices": "e3b7ed537979e8ee",
+        "listPlans": "93e8d8f0c12a32fb",
+        "getUpgradeOffer": "892d8f15b0097992",
+        "signup": "7297eb46b6d96c69",
+        "confirmSignup": "17c77674b71299bd"
       }
     },
     "providers.tmz": {

@@ -47677,7 +47677,7 @@ ancdistro.myshopify.com	Mereba	10
 ancel.com	ancel.com	14
 ancestral-supplements.myshopify.com	Ancestral Supplements	10
 ancestralsupplements.com	ancestralsupplements.com	14
-ancestry.com	Ancestry	1
+ancestry.com	Ancestry	3
 ancheer.shop	ancheer.shop	14
 anchor-eighty-four-records.myshopify.com	Anchor Eighty Four Records	10
 anchor-group-sjcs-uniforms-and-spiritwear.myshopify.com	Anchor Group	10
@@ -64727,7 +64727,7 @@ content-bridge-2.myshopify.com	Content Bridge	8
 content-protection.myshopify.com	Content Protection	10
 contented.myshopify.com	Contented	10
 contentiongames.myshopify.com	Contention Games	10
-contentum.com	contentum.com	18
+contentum.com	contentum.com	21
 contescarpemoda.it	contescarpemoda.it	16
 contessamoda.shop	contessamoda.shop	14
 context-pneumatic-supplies.myshopify.com	Context Pneumatic Supplies	10
@@ -72640,7 +72640,7 @@ ecosac.co	Ecosac	6
 ecosand.ro	ecosand.ro	14
 ecosense.io	ecosense.io	1
 ecoshower.com.au	E-Co shower	6
-ecosia.org	Ecosia	2
+ecosia.org	Ecosia	3
 ecosmos.store	ecosmos.store	14
 ecosolutions.myshopify.com	EcoSolutions	10
 ecostiks.myshopify.com	EcoStiks	10
@@ -79449,6 +79449,7 @@ fragrance-max.myshopify.com	Fragrance Intense	10
 fragrance-nevaeh.com	fragrance-nevaeh.com	14
 fragrance-of-elegance.myshopify.com	Fragrance of Elegance	10
 fragranceandlingerie.com	Fragrance and Lingerie	6
+fragrancebuy.ca	fragrancebuy.ca	14
 fragrancefractions.co.uk	Fragrance Fractions	6
 fragrancegallery.pk	Fragrance Gallery	6
 fragranceheaven.in	fragranceheaven.in	14
@@ -87553,7 +87554,7 @@ hlorenzo.com	hlorenzo.com	14
 hlps.myshopify.com	hlps	10
 hlrc.com	HLRC.com	10
 hlsoutdoorleisure.com	HLS Outdoor Leisure	6
-hltv.org	HLTV.org	1
+hltv.org	HLTV.org	3
 hlvfineguns.com	HLV Fine Guns	6
 hm-hodgson.myshopify.com	HM Hodgson	10
 hmaac-culture-shoppe.myshopify.com	HMAAC Culture Shoppe	10
@@ -88831,7 +88832,7 @@ hugesupplements.com	hugesupplements.com	14
 hugezone-sa.com	hugezone-sa.com	16
 huggermugger.com	huggermugger.com	14
 huggingbay.xyz	huggingbay.xyz	6
-huggingface.co	Hugging Face	10
+huggingface.co	Hugging Face	13
 hughcampbellhairgroup.com	Hugh Campbell Hair Group	6
 hughculloty.ie	Hugh Culloty, Tralee, Kerry	6
 hughesp1.myshopify.com	hughesp1	10
@@ -89529,7 +89530,7 @@ icyconsulting.com	ICY CONSULTING	6
 icymbeauty.com	icymbeauty.com	6
 icyssblu.myshopify.com	ICYSS BLU LLC	10
 id-wear-that-store.myshopify.com	I'd Wear That	10
-id.me	ID.me	2
+id.me	ID.me	3
 id071w-gs.myshopify.com	belfdesign	10
 id0vgn-xz.myshopify.com	Rio Ceramics - Tiles & Bathrooms	10
 idaeo.ai	idaeo.ai	5
@@ -94283,7 +94284,7 @@ jvzshop.com	jvzshop.com	14
 jw-macklin.myshopify.com	JW MACKLIN	10
 jw-oomiya.co.jp	jw-oomiya.co.jp	14
 jw-shirtworks.myshopify.com	JW Shirtworks	10
-jw.org	JW.ORG	10
+jw.org	JW.ORG	11
 jw02g9-ss.myshopify.com	Centre d’histoire et d’archéologie de la Métabetchouane (CHAM)	10
 jw1qvq-z5.myshopify.com	Waldport KOA	10
 jwanderson.com	jwanderson.com	16
@@ -95724,7 +95725,7 @@ kiauraeyewear.com	kiauraeyewear.com	14
 kibangabooks.com	Kibanga Books	6
 kibimaruton.myshopify.com	キビまる豚 公式オンラインショップ	10
 kibotek.com	kibotek.com	4
-kick.com	Kick	28
+kick.com	Kick	30
 kickashapparel.com	kickashapparel	6
 kickasshair.com	Kickass Hair	6
 kickassproducts.com.au	kickassproducts.com.au	16
@@ -118990,7 +118991,7 @@ pivotcycles.com	pivotcycles.com	14
 pivotcycles.myshopify.com	Pivot Cycles	10
 pivotcycleseu.myshopify.com	pivotcycleseu	10
 piwen.cl	piwen.cl	1
-pixabay.com	Pixabay	14
+pixabay.com	Pixabay	16
 pixarbikes.com	pixarbikes.com	14
 pixel-panties.myshopify.com	Maison Pixel	10
 pixel-people.myshopify.com	PIXEL PEOPLE	10
@@ -138169,7 +138170,7 @@ t-heritage-art-gallery.myshopify.com	T. Heritage Art Gallery	10
 t-is-for-tot.myshopify.com	T is for Tot	10
 t-karn-imports.myshopify.com	T.Karn	10
 t-labz.com	T-Labz Technologies Computers & IT Solutions	6
-t-mobile.com	T-Mobile	2
+t-mobile.com	T-Mobile	3
 t-o-academy.myshopify.com	T&O Group Österreich GmbH	10
 t-power.myshopify.com	T-Power	10
 t-sciple.com	t-sciple.com	14
@@ -151406,7 +151407,6 @@ welding-consultants-llc.myshopify.com	Welding Consultants LLC	10
 weldingsuppliesfromioc.com	weldingsuppliesfromioc.com	14
 weldingsupply.com.au	weldingsupply.com.au	14
 weldorf.com	Weldorf Luxury Jewelry and Gifts Online Since 1997	6
-welect.de	welect.de	3
 welfare-sounds-records.myshopify.com	Welfare Sounds & Records	10
 welfore.myshopify.com	welfore	8
 welibooks.com	welibooks.com	14

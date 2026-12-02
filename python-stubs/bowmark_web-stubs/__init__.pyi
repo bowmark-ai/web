@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: fe65c8496041bdfc058b07df04d42519baf0874786f6f94a11ff790734090234
-# 103 capabilities, 1044 providers, 6504 typed functions, 20 refused.
+# Manifest version: bc322ec0bf7e234475b6211f4b3c7e50a6f109a2de76e1a4125f38b6ded450a2
+# 103 capabilities, 1044 providers, 6519 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -7999,6 +7999,40 @@ class Prv_analytics_google_GoogleAnalyticsTrafficSource_Out(TypedDict):
     sessions: float | None
     users: float | None
     engagementRate: float | None
+
+class Prv_ancestry_AncestrySearchCollectionsArgs_In(TypedDict):
+    title: NotRequired[str]
+    keyword: NotRequired[str]
+    categoryId: NotRequired[str]
+    sort: NotRequired[Literal["TITLE"] | Literal["UPDATED_DATE"] | Literal["ACTIVE_DATE"] | Literal["RECORD_COUNT"] | Literal["RELEVANCE"]]
+    page: NotRequired[float]
+
+class Prv_ancestry_AncestrySearchCollectionsResult_Out(TypedDict):
+    total: float
+    page: float
+    collections: list[Prv_ancestry_AncestryCollection_Out]
+
+class Prv_ancestry_AncestryCollection_Out(TypedDict):
+    collectionId: str
+    title: str
+    categoryId: str
+    recordCount: str
+    description: str
+    updatedDate: str
+    activity: str
+    features: str
+
+class Prv_ancestry_AncestryListRecordCategoriesResult_Out(TypedDict):
+    categories: list[Prv_ancestry_AncestryRecordCategory_Out]
+
+class Prv_ancestry_AncestryRecordCategory_Out(TypedDict):
+    slug: str
+    title: str
+    children: list[Prv_ancestry_AncestryRecordCategory_Out_children_item_Out]
+
+class Prv_ancestry_AncestryRecordCategory_Out_children_item_Out(TypedDict):
+    slug: str
+    title: str
 
 class Prv_ancestry_AncestrySearchRecordsArgs_In(TypedDict):
     lastName: str
@@ -31890,6 +31924,18 @@ class Prv_ecosia_TreeUpdate_Out(TypedDict):
     imageUrl: str | None
     language: str | None
 
+class Prv_ecosia_PlantingProjectsArgs_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_ecosia_PlantingProjects_Out(TypedDict):
+    projects: list[Prv_ecosia_PlantingProject_Out]
+
+class Prv_ecosia_PlantingProject_Out(TypedDict):
+    title: str
+    url: str
+    summary: str | None
+    imageUrl: str | None
+
 class Prv_edmunds_EdmundsDiscussionArgs_In(TypedDict):
     discussionId: float
     commentLimit: NotRequired[float]
@@ -45460,6 +45506,54 @@ class Prv_hkexpress_HkexpressRoute_Out(TypedDict):
     lowestFare: Prv_hkexpress_HkexpressFare_Out | None
     bookingUrl: str
 
+class Prv_hltv_HltvListResultsArgs_In(TypedDict):
+    offset: NotRequired[float]
+    team: NotRequired[str]
+    event: NotRequired[str]
+    startDate: NotRequired[str]
+    endDate: NotRequired[str]
+
+class Prv_hltv_HltvListResultsResult_Out(TypedDict):
+    offset: float
+    total: float | None
+    results: list[Prv_hltv_HltvResult_Out]
+
+class Prv_hltv_HltvResult_Out(TypedDict):
+    matchId: str
+    url: str
+    date: str | None
+    team1: str
+    team2: str
+    team1Score: float | None
+    team2Score: float | None
+    winner: str | None
+    event: str | None
+    bestOf: str | None
+
+class Prv_hltv_HltvGetTeamRankingArgs_In(TypedDict):
+    date: NotRequired[str]
+    country: NotRequired[str]
+
+class Prv_hltv_HltvTeamRankingResult_Out(TypedDict):
+    date: str | None
+    country: str | None
+    teams: list[Prv_hltv_HltvRankedTeam_Out]
+
+class Prv_hltv_HltvRankedTeam_Out(TypedDict):
+    rank: float
+    team: str
+    teamId: str | None
+    teamUrl: str | None
+    points: float | None
+    change: str | None
+    players: list[Prv_hltv_HltvRankedPlayer_Out]
+
+class Prv_hltv_HltvRankedPlayer_Out(TypedDict):
+    nick: str
+    id: str | None
+    country: str | None
+    url: str | None
+
 class Prv_hltv_HltvSearchArgs_u1_In(TypedDict):
     term: str
 
@@ -45915,6 +46009,44 @@ class Prv_huggingface_HuggingFaceDatasetDetail_Out(TypedDict):
     private: bool
     files: list[str]
 
+class Prv_huggingface_HuggingFaceSplit_Out(TypedDict):
+    dataset: str
+    config: str
+    split: str
+
+class Prv_huggingface_HuggingFaceRowsArgs_In(TypedDict):
+    dataset: str
+    config: NotRequired[str]
+    split: NotRequired[str]
+    offset: NotRequired[float]
+    length: NotRequired[float]
+
+class Prv_huggingface_HuggingFaceRowsPage_Out(TypedDict):
+    dataset: str
+    config: str
+    split: str
+    offset: float
+    total: float | None
+    features: list[Prv_huggingface_HuggingFaceRowsPage_Out_features_item_Out]
+    rows: list[Prv_huggingface_HuggingFaceRowsPage_Out_rows_item_Out]
+
+class Prv_huggingface_HuggingFaceRowsPage_Out_features_item_Out(TypedDict):
+    name: str
+    type: str
+
+class Prv_huggingface_HuggingFaceRowsPage_Out_rows_item_Out(TypedDict):
+    index: float
+    row: Mapping[str, Any]
+    truncatedColumns: list[str]
+
+class Prv_huggingface_HuggingFaceRowSearchArgs_In(TypedDict):
+    dataset: str
+    config: NotRequired[str]
+    split: NotRequired[str]
+    offset: NotRequired[float]
+    length: NotRequired[float]
+    query: str
+
 class Prv_humana_directory_findProviders_query_u1_In(TypedDict):
     zip: str
     specialty: NotRequired[str]
@@ -46166,6 +46298,27 @@ class Prv_idme_IdmeServiceStatus_Out_openIncidents_item_Out(TypedDict):
     name: str
     status: str
     impact: str
+    url: str | None
+
+class Prv_idme_IdmeSearchStoresArgs_In(TypedDict):
+    query: str
+
+class Prv_idme_IdmeStorePage_Out(TypedDict):
+    results: list[Prv_idme_IdmeStore_Out]
+    total: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_idme_IdmeStore_Out(TypedDict):
+    id: float
+    name: str
+    slug: str
+    offerCount: float
+    cashBack: str | None
+    hasCashBack: bool
+    description: str | None
+    logoUrl: str | None
+    path: str | None
     url: str | None
 
 class Prv_idme_IdmeListIncidentsArgs_In(TypedDict):
@@ -50384,6 +50537,26 @@ class Prv_justinwine_JustinwineClubPriceRange_Out(TypedDict):
     max: float
     checkoutUrl: str
 
+class Prv_jw_org_JwPublicationArgs_In(TypedDict):
+    pub: str
+    issue: NotRequired[str]
+
+class Prv_jw_org_JwPublicationDownloads_Out(TypedDict):
+    pub: str
+    issue: str
+    title: str
+    formattedDate: str
+    files: list[Prv_jw_org_JwPublicationFile_Out]
+
+class Prv_jw_org_JwPublicationFile_Out(TypedDict):
+    format: str
+    label: str
+    url: str
+    mimeType: str
+    sizeBytes: float
+    checksum: str
+    modified: str
+
 class Prv_jw_org_JwArticleArgs_In(TypedDict):
     url: NotRequired[str]
     docId: NotRequired[float]
@@ -51720,6 +51893,13 @@ class Prv_kick_KickFollowArgs_In(TypedDict):
 class Prv_kick_KickFollowResult_Out(TypedDict):
     channel: str
     following: bool
+
+class Prv_kick_KickMuteChatUserArgs_In(TypedDict):
+    userId: float
+
+class Prv_kick_KickMuteChatUserResult_Out(TypedDict):
+    userId: float
+    muted: bool
 
 class Prv_kick_KickSendChatMessageArgs_In(TypedDict):
     channel: str
@@ -67509,6 +67689,40 @@ class Prv_pixabay_PopularSearchesResult_Out(TypedDict):
 class Prv_pixabay_PopularSearch_Out(TypedDict):
     query: str
     url: str
+
+class Prv_pixabay_CollectionCardsResult_Out(TypedDict):
+    items: list[Prv_pixabay_CollectionCard_Out]
+    total: float
+
+class Prv_pixabay_CollectionCard_Out(TypedDict):
+    id: str
+    slug: str
+    title: str
+    itemCount: float
+    url: str
+    thumbnailUrl: str | None
+
+class Prv_pixabay_GetCollectionArgs_In(TypedDict):
+    url: str
+
+class Prv_pixabay_CollectionDetail_Out(TypedDict):
+    id: str
+    slug: str
+    title: str
+    itemCount: float
+    url: str
+    items: list[Prv_pixabay_CollectionItem_Out]
+
+class Prv_pixabay_CollectionItem_Out(TypedDict):
+    id: str
+    mediaType: str
+    url: str
+    previewUrl: str | None
+    creator: Prv_pixabay_CollectionItem_Out_creator_u0_Out | None
+
+class Prv_pixabay_CollectionItem_Out_creator_u0_Out(TypedDict):
+    username: str
+    profileUrl: str
 
 class Prv_pixabay_Search3dModelsArgs_In(TypedDict):
     query: str
@@ -87933,6 +88147,24 @@ class Prv_tmobile_TmobileDevice_Out(TypedDict):
     category: Literal["phones"] | Literal["tablets"] | Literal["watches"]
     devicePath: str
 
+class Prv_tmobile_listPlans_arg_In(TypedDict):
+    category: NotRequired[str]
+    lines: NotRequired[float]
+
+class Prv_tmobile_TmobilePlanList_Out(TypedDict):
+    plans: list[Prv_tmobile_TmobilePlan_Out]
+    total: float
+    warnings: list[str]
+
+class Prv_tmobile_TmobilePlan_Out(TypedDict):
+    name: str
+    category: str
+    minLines: float
+    maxLines: float
+    billingSoc: str
+    tagline: str | None
+    highlights: list[str]
+
 class Prv_tmobile_getUpgradeOffer_arg_In(TypedDict):
     devicePath: str
     tradeInModel: NotRequired[str]
@@ -105819,6 +106051,16 @@ class Prv_ancestry(Protocol):
     built yet).
     """
 
+    async def searchCollections(self, args: Prv_ancestry_AncestrySearchCollectionsArgs_In, /) -> Prv_ancestry_AncestrySearchCollectionsResult_Out:
+        """Searches Ancestry's card catalog of record collections by title, keyword or category, 25
+        a page, with each collection's id, record count and last update.
+        """
+
+    async def listRecordCategories(self, /) -> Prv_ancestry_AncestryListRecordCategoriesResult_Out:
+        """Lists Ancestry's record categories (census, birth/marriage/death, military,
+        immigration...) with their sub-categories.
+        """
+
     async def searchRecords(self, args: Prv_ancestry_AncestrySearchRecordsArgs_In, /) -> Prv_ancestry_AncestrySearchRecordsResult_Out:
         """Searches Ancestry's historical records for a person by name, optional birth and death
         year, 20 hits a page; logged-out, so details of a record stay veiled.
@@ -117945,6 +118187,11 @@ class Prv_ecosia(Protocol):
         language.
         """
 
+    async def listPlantingProjects(self, args: Prv_ecosia_PlantingProjectsArgs_In, /) -> Prv_ecosia_PlantingProjects_Out:
+        """Ecosia's tree-planting projects by country (title, summary, link, image) from its blog,
+        12 per page.
+        """
+
 class Prv_edmunds(Protocol):
     """Edmunds car forums (forums.edmunds.com): search discussions and posts, browse make/model
     tags, list a make's car models, read a thread.
@@ -124945,6 +125192,17 @@ class Prv_hltv(Protocol):
     signed-in member's comments, Fantasy and pick'ems.
     """
 
+    async def listResults(self, args: Prv_hltv_HltvListResultsArgs_In, /) -> Prv_hltv_HltvListResultsResult_Out:
+        """List finished Counter-Strike matches from HLTV /results, newest first: teams, final
+        score, winner, event, date and best-of, 100 per page by offset; filter by team, event or
+        date range. The door for getMatch.
+        """
+
+    async def getTeamRanking(self, args: Prv_hltv_HltvGetTeamRankingArgs_In, /) -> Prv_hltv_HltvTeamRankingResult_Out:
+        """Read HLTV's world team ranking for the latest or a given week, optionally for one region
+        or country: rank, team, points, change and lineup.
+        """
+
     async def search(self, args: str | Prv_hltv_HltvSearchArgs_u1_In, /) -> Prv_hltv_HltvSearchResult_Out:
         """Search HLTV by name for players, teams and events; returns each hit's HLTV id, name,
         country and page URL (the `/search?term=` JSON the site's own search box calls). The
@@ -125171,6 +125429,27 @@ class Prv_huggingface(Protocol):
         getDataset("stanfordnlp/imdb").
         """
 
+    async def listDatasetSplits(self, dataset: str, /) -> list[Prv_huggingface_HuggingFaceSplit_Out]:
+        """The configs and splits (train, test, validation) of one public Hugging Face dataset,
+        from the dataset viewer, so previewDatasetRows and searchDatasetRows know what to ask
+        for. THROWS when the viewer has no index for the dataset (private, gated or too new).
+        Example: listDatasetSplits("stanfordnlp/imdb").
+        """
+
+    async def previewDatasetRows(self, args: Prv_huggingface_HuggingFaceRowsArgs_In, /) -> Prv_huggingface_HuggingFaceRowsPage_Out:
+        """A page of rows from one split of a dataset, with column names and types, as the dataset
+        viewer shows them. `config` and `split` default to the first config's train split;
+        `offset` from 0, `length` 1-100, default 10. Long cells may be cut: `truncatedColumns`
+        names them. Example: previewDatasetRows({ dataset: "stanfordnlp/imdb", length: 5 }).
+        """
+
+    async def searchDatasetRows(self, args: Prv_huggingface_HuggingFaceRowSearchArgs_In, /) -> Prv_huggingface_HuggingFaceRowsPage_Out:
+        """Full-text search over the rows of one dataset split; same page shape as
+        previewDatasetRows, `total` counting matching rows. `query` is required; `config`,
+        `split`, `offset` and `length` as in previewDatasetRows. Example: searchDatasetRows({
+        dataset: "stanfordnlp/imdb", query: "masterpiece" }).
+        """
+
 class Prv_humana_directory(Protocol):
     """Doctors and other practitioners in Humana's network near a US ZIP code, from Humana's
     public CMS provider directory: name, specialty, office address, phone and NPI
@@ -125358,6 +125637,11 @@ class Prv_idme(Protocol):
     async def getServiceStatus(self, /) -> Prv_idme_IdmeServiceStatus_Out:
         """Whether ID.me is up right now: each component's status, any open incident, and the
         status page's updated-at time and age
+        """
+
+    async def searchStores(self, args: Prv_idme_IdmeSearchStoresArgs_In, /) -> Prv_idme_IdmeStorePage_Out:
+        """Find ID.me Shop stores by name: each store's id, slug, cash-back rate, offer count, logo
+        and page path
         """
 
     async def listIncidents(self, args: Prv_idme_IdmeListIncidentsArgs_In | None = None, /) -> Prv_idme_IdmeIncidentPage_Out:
@@ -127306,6 +127590,12 @@ class Prv_jw_org(Protocol):
     audio, news, and finding a congregation or meeting place.
     """
 
+    async def getPublicationDownloads(self, args: Prv_jw_org_JwPublicationArgs_In, /) -> Prv_jw_org_JwPublicationDownloads_Out:
+        """Download links for a publication or magazine issue in English: PDF, EPUB, JWPUB, MP3 and
+        others, with file size, date and checksum. Takes a publication symbol (e.g. "w", "g",
+        "lff") and an issue (e.g. "202601") where it has issues.
+        """
+
     async def getArticle(self, args: Prv_jw_org_JwArticleArgs_In, /) -> Prv_jw_org_JwArticle_Out:
         """One jw.org article (a Bible question, magazine piece or topic page) as its title,
         headings and paragraphs. Takes an English jw.org url or the docId a search hit carries.
@@ -127881,6 +128171,14 @@ class Prv_kick(Protocol):
 
     async def followChannel(self, args: Prv_kick_KickFollowArgs_In, opts: ConnectionOption | None = None, /) -> Prv_kick_KickFollowResult_Out:
         """Follows a channel (slug or kick.com link) as the signed-in caller."""
+
+    async def muteChatUser(self, args: Prv_kick_KickMuteChatUserArgs_In, opts: ConnectionOption | None = None, /) -> Prv_kick_KickMuteChatUserResult_Out:
+        """Hides one user's chat messages from the signed-in caller's own view (Kick's
+        silenced-users list; not a platform block).
+        """
+
+    async def unmuteChatUser(self, args: Prv_kick_KickMuteChatUserArgs_In, opts: ConnectionOption | None = None, /) -> Prv_kick_KickMuteChatUserResult_Out:
+        """Undoes muteChatUser: shows that user's chat messages to the signed-in caller again."""
 
     async def unfollowChannel(self, args: Prv_kick_KickFollowArgs_In, opts: ConnectionOption | None = None, /) -> Prv_kick_KickFollowResult_Out:
         """Unfollows a channel (slug or kick.com link) as the signed-in caller."""
@@ -136285,6 +136583,16 @@ class Prv_pixabay(Protocol):
     async def listPopularSearches(self, /) -> Prv_pixabay_PopularSearchesResult_Out:
         """Lists the searches that are popular on Pixabay right now, each with the query and its
         image-search URL.
+        """
+
+    async def listCollections(self, /) -> Prv_pixabay_CollectionCardsResult_Out:
+        """Lists Pixabay's curated collections, each with its title, item count, thumbnail and page
+        URL. Pass a collection's url to getCollection.
+        """
+
+    async def getCollection(self, args: Prv_pixabay_GetCollectionArgs_In, /) -> Prv_pixabay_CollectionDetail_Out:
+        """Reads one curated collection: its title, item count and the first page of its photos,
+        videos, music and illustrations, each with its creator.
         """
 
     async def search3dModels(self, args: Prv_pixabay_Search3dModelsArgs_In, /) -> Prv_pixabay_Model3dSearchResult_Out:
@@ -146088,6 +146396,13 @@ class Prv_tmobile(Protocol):
         """Lists the phones, tablets and smartwatches on t-mobile.com (brand, name, device page
         path), narrowed by words in the name and by category. Prices are not in the listing:
         pass a devicePath to getUpgradeOffer for the list price and monthly financing.
+        """
+
+    async def listPlans(self, arg: Prv_tmobile_listPlans_arg_In, /) -> Prv_tmobile_TmobilePlanList_Out:
+        """Lists T-Mobile's postpaid phone plans (name, audience such as Consumer, 55+, Military,
+        First Responder or Student, the number of lines the card covers, billing SOC, tagline
+        and highlights), narrowed by category and line count. Monthly prices are not returned:
+        the page fills them in with its own script.
         """
 
     async def getUpgradeOffer(self, arg: Prv_tmobile_getUpgradeOffer_arg_In, /) -> Prv_tmobile_TmobileUpgradeOffer_Out:

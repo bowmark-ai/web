@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: fe65c8496041bdfc058b07df04d42519baf0874786f6f94a11ff790734090234
-// 103 capabilities, 1044 providers, 6532 typed functions, 20 refused.
+// Manifest version: bc322ec0bf7e234475b6211f4b3c7e50a6f109a2de76e1a4125f38b6ded450a2
+// 103 capabilities, 1044 providers, 6547 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -13035,11 +13035,58 @@ interface AncestrySearchRecordsResult {
   hits: AncestryRecordHit[];
 }
 
+interface AncestryRecordCategory {
+  slug: string;
+  title: string;
+  children: { slug: string; title: string }[];
+}
+
+interface AncestryListRecordCategoriesResult {
+  categories: AncestryRecordCategory[];
+}
+
+interface AncestrySearchCollectionsArgs {
+  title?: string;
+  keyword?: string;
+  categoryId?: string; // a category id from listRecordCategories, e.g. 35
+  sort?: "TITLE" | "UPDATED_DATE" | "ACTIVE_DATE" | "RECORD_COUNT" | "RELEVANCE";
+  page?: number; // 1-based; 25 a page
+}
+
+interface AncestrySearchCollectionsResult {
+  total: number;
+  page: number;
+  collections: AncestryCollection[];
+}
+
+interface AncestryCollection {
+  collectionId: string;
+  title: string;
+  categoryId: string;
+  recordCount: string;
+  description: string;
+  updatedDate: string;
+  activity: string;
+  features: string;
+}
+
   /**
    * Ancestry genealogy: historical record search, record collections, surname origins, DNA kits,
    * message boards, and the signed-in family tree and DNA matches (surveyed; nothing built yet).
    */
   interface Unit {
+    /**
+     * Searches Ancestry's card catalog of record collections by title, keyword or category, 25 a
+     * page, with each collection's id, record count and last update.
+     */
+    searchCollections(args: AncestrySearchCollectionsArgs): Promise<AncestrySearchCollectionsResult>;
+
+    /**
+     * Lists Ancestry's record categories (census, birth/marriage/death, military, immigration...)
+     * with their sub-categories.
+     */
+    listRecordCategories(): Promise<AncestryListRecordCategoriesResult>;
+
     /**
      * Searches Ancestry's historical records for a person by name, optional birth and death year,
      * 20 hits a page; logged-out, so details of a record stay veiled.
@@ -49315,6 +49362,21 @@ interface TreeUpdates {
   updates: TreeUpdate[]; // Newest first
 }
 
+interface PlantingProjectsArgs {
+  page?: number;
+}
+
+interface PlantingProject {
+  title: string;
+  url: string;
+  summary: string | null;
+  imageUrl: string | null;
+}
+
+interface PlantingProjects {
+  projects: PlantingProject[]; // Empty past the last page
+}
+
   /**
    * Ecosia search engine: autocomplete suggestions for a partial query (suggest is built; web,
    * image, news and video search, AI Chat, weather and the tree-planting reports are queued).
@@ -49328,6 +49390,12 @@ interface TreeUpdates {
      * language.
      */
     listTreeUpdates(args: TreeUpdatesArgs): Promise<TreeUpdates>;
+
+    /**
+     * Ecosia's tree-planting projects by country (title, summary, link, image) from its blog, 12
+     * per page.
+     */
+    listPlantingProjects(args: PlantingProjectsArgs): Promise<PlantingProjects>;
   }
 }
 
@@ -70456,12 +70524,80 @@ interface HltvSearchResult {
   events: HltvSearchEvent[];
 }
 
+interface HltvListResultsArgs {
+  offset?: number;
+  team?: string;
+  event?: string;
+  startDate?: string;
+  endDate?: string;
+}
+
+interface HltvResult {
+  matchId: string;
+  url: string;
+  date: string | null;
+  team1: string;
+  team2: string;
+  team1Score: number | null;
+  team2Score: number | null;
+  winner: string | null;
+  event: string | null;
+  bestOf: string | null;
+}
+
+interface HltvListResultsResult {
+  offset: number;
+  total: number | null;
+  results: HltvResult[];
+}
+
+interface HltvGetTeamRankingArgs {
+  date?: string;
+  country?: string;
+}
+
+interface HltvRankedPlayer {
+  nick: string;
+  id: string | null;
+  country: string | null;
+  url: string | null;
+}
+
+interface HltvRankedTeam {
+  rank: number;
+  team: string;
+  teamId: string | null;
+  teamUrl: string | null;
+  points: number | null;
+  change: string | null;
+  players: HltvRankedPlayer[];
+}
+
+interface HltvTeamRankingResult {
+  date: string | null;
+  country: string | null;
+  teams: HltvRankedTeam[];
+}
+
   /**
    * HLTV.org, professional Counter-Strike: upcoming and live matches, results with map scores
    * and player stats, team rankings, teams, players, events, news, forums, and a signed-in
    * member's comments, Fantasy and pick'ems.
    */
   interface Unit {
+    /**
+     * List finished Counter-Strike matches from HLTV /results, newest first: teams, final score,
+     * winner, event, date and best-of, 100 per page by offset; filter by team, event or date
+     * range. The door for getMatch.
+     */
+    listResults(args: HltvListResultsArgs): Promise<HltvListResultsResult>;
+
+    /**
+     * Read HLTV's world team ranking for the latest or a given week, optionally for one region or
+     * country: rank, team, points, change and lineup.
+     */
+    getTeamRanking(args: HltvGetTeamRankingArgs): Promise<HltvTeamRankingResult>;
+
     /**
      * Search HLTV by name for players, teams and events; returns each hit's HLTV id, name, country
      * and page URL (the `/search?term=` JSON the site's own search box calls). The door for
@@ -71153,6 +71289,39 @@ interface HuggingFaceDatasetSearchArgs {
   limit?: number;
 }
 
+interface HuggingFaceSplit {
+  dataset: string;
+  config: string;
+  split: string;
+}
+
+interface HuggingFaceRowsArgs {
+  dataset: string;
+  config?: string;
+  split?: string;
+  offset?: number;
+  length?: number;
+}
+
+interface HuggingFaceRowSearchArgs {
+  dataset: string;
+  config?: string;
+  split?: string;
+  offset?: number;
+  length?: number;
+  query: string;
+}
+
+interface HuggingFaceRowsPage {
+  dataset: string;
+  config: string;
+  split: string;
+  offset: number;
+  total: number | null;
+  features: { name: string; type: string }[];
+  rows: { index: number; row: Record<string, unknown>; truncatedColumns: string[] }[];
+}
+
   /**
    * Hugging Face (huggingface.co) — the trending models and datasets on the Hub right now,
    * keyword search over every public model and dataset (by name, author or task, sorted by
@@ -71207,6 +71376,30 @@ interface HuggingFaceDatasetSearchArgs {
      * getDataset("stanfordnlp/imdb").
      */
     getDataset(id: string): Promise<HuggingFaceDatasetDetail>;
+
+    /**
+     * The configs and splits (train, test, validation) of one public Hugging Face dataset, from
+     * the dataset viewer, so previewDatasetRows and searchDatasetRows know what to ask for. THROWS
+     * when the viewer has no index for the dataset (private, gated or too new). Example:
+     * listDatasetSplits("stanfordnlp/imdb").
+     */
+    listDatasetSplits(dataset: string): Promise<HuggingFaceSplit[]>;
+
+    /**
+     * A page of rows from one split of a dataset, with column names and types, as the dataset
+     * viewer shows them. `config` and `split` default to the first config's train split; `offset`
+     * from 0, `length` 1-100, default 10. Long cells may be cut: `truncatedColumns` names them.
+     * Example: previewDatasetRows({ dataset: "stanfordnlp/imdb", length: 5 }).
+     */
+    previewDatasetRows(args: HuggingFaceRowsArgs): Promise<HuggingFaceRowsPage>;
+
+    /**
+     * Full-text search over the rows of one dataset split; same page shape as previewDatasetRows,
+     * `total` counting matching rows. `query` is required; `config`, `split`, `offset` and
+     * `length` as in previewDatasetRows. Example: searchDatasetRows({ dataset: "stanfordnlp/imdb",
+     * query: "masterpiece" }).
+     */
+    searchDatasetRows(args: HuggingFaceRowSearchArgs): Promise<HuggingFaceRowsPage>;
   }
 }
 
@@ -71722,6 +71915,30 @@ interface IdmeListIncidentsArgs {
   limit?: number; // How many recent incidents, 1-50 (default 20).
 }
 
+interface IdmeStore {
+  id: number;
+  name: string;
+  slug: string;
+  offerCount: number;
+  cashBack: string | null; // the site's label, e.g. "Up to 3.0%"
+  hasCashBack: boolean;
+  description: string | null;
+  logoUrl: string | null;
+  path: string | null;
+  url: string | null;
+}
+
+interface IdmeStorePage {
+  results: IdmeStore[];
+  total: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface IdmeSearchStoresArgs {
+  query: string; // store name, e.g. "nike"
+}
+
   /**
    * ID.me's public half, read logged out: ID.me Shop's member discounts and cash back (stores,
    * offers, categories, which stores discount military, nurses, teachers and other groups), the
@@ -71733,6 +71950,12 @@ interface IdmeListIncidentsArgs {
      * page's updated-at time and age
      */
     getServiceStatus(): Promise<IdmeServiceStatus>;
+
+    /**
+     * Find ID.me Shop stores by name: each store's id, slug, cash-back rate, offer count, logo and
+     * page path
+     */
+    searchStores(args: IdmeSearchStoresArgs): Promise<IdmeStorePage>;
 
     /** ID.me's recent outage and maintenance incidents, newest first, with their updates */
     listIncidents(args?: IdmeListIncidentsArgs): Promise<IdmeIncidentPage>;
@@ -78130,6 +78353,29 @@ interface JwMediaItem {
   files: JwMediaFile[];
 }
 
+interface JwPublicationArgs {
+  pub: string; // publication symbol, e.g. w, g, lff
+  issue?: string; // issue as yyyymm or yyyymmdd, e.g. 202601; magazines need it
+}
+
+interface JwPublicationFile {
+  format: string; // PDF, EPUB, JWPUB, RTF, BRL, MP3 or DAISY
+  label: string;
+  url: string; // direct download
+  mimeType: string;
+  sizeBytes: number;
+  checksum: string; // MD5 of the file
+  modified: string;
+}
+
+interface JwPublicationDownloads {
+  pub: string;
+  issue: string;
+  title: string;
+  formattedDate: string;
+  files: JwPublicationFile[];
+}
+
 interface JwCategoryArgs {
   category: string;
 }
@@ -78144,6 +78390,13 @@ interface JwParentArgs {
    * and finding a congregation or meeting place.
    */
   interface Unit {
+    /**
+     * Download links for a publication or magazine issue in English: PDF, EPUB, JWPUB, MP3 and
+     * others, with file size, date and checksum. Takes a publication symbol (e.g. "w", "g", "lff")
+     * and an issue (e.g. "202601") where it has issues.
+     */
+    getPublicationDownloads(args: JwPublicationArgs): Promise<JwPublicationDownloads>;
+
     /**
      * One jw.org article (a Bible question, magazine piece or topic page) as its title, headings
      * and paragraphs. Takes an English jw.org url or the docId a search hit carries.
@@ -79855,6 +80108,15 @@ interface KickPlayback {
   warnings: string[];
 }
 
+interface KickMuteChatUserArgs {
+  userId: number;
+}
+
+interface KickMuteChatUserResult {
+  userId: number;
+  muted: boolean;
+}
+
   /** Kick, the live-streaming site — channels, categories, VODs and clips. */
   interface Unit {
     /**
@@ -79985,6 +80247,15 @@ interface KickPlayback {
 
     /** Follows a channel (slug or kick.com link) as the signed-in caller. */
     followChannel(args: KickFollowArgs, opts?: ConnectionOption): Promise<KickFollowResult>;
+
+    /**
+     * Hides one user's chat messages from the signed-in caller's own view (Kick's silenced-users
+     * list; not a platform block).
+     */
+    muteChatUser(args: KickMuteChatUserArgs, opts?: ConnectionOption): Promise<KickMuteChatUserResult>;
+
+    /** Undoes muteChatUser: shows that user's chat messages to the signed-in caller again. */
+    unmuteChatUser(args: KickMuteChatUserArgs, opts?: ConnectionOption): Promise<KickMuteChatUserResult>;
 
     /** Unfollows a channel (slug or kick.com link) as the signed-in caller. */
     unfollowChannel(args: KickFollowArgs, opts?: ConnectionOption): Promise<KickFollowResult>;
@@ -104619,6 +104890,41 @@ interface PopularSearch {
   url: string;
 }
 
+interface CollectionCardsResult {
+  items: CollectionCard[];
+  total: number;
+}
+
+interface CollectionCard {
+  id: string;
+  slug: string;
+  title: string;
+  itemCount: number;
+  url: string;
+  thumbnailUrl: string | null;
+}
+
+interface GetCollectionArgs {
+  url: string;
+}
+
+interface CollectionDetail {
+  id: string;
+  slug: string;
+  title: string;
+  itemCount: number;
+  url: string;
+  items: CollectionItem[]; // the first page of the collection's items
+}
+
+interface CollectionItem {
+  id: string;
+  mediaType: string;
+  url: string;
+  previewUrl: string | null;
+  creator: { username: string; profileUrl: string } | null;
+}
+
 interface GetVideoArgs {
   url: string;
 }
@@ -104809,6 +105115,18 @@ interface UserProfile {
      * image-search URL.
      */
     listPopularSearches(): Promise<PopularSearchesResult>;
+
+    /**
+     * Lists Pixabay's curated collections, each with its title, item count, thumbnail and page
+     * URL. Pass a collection's url to getCollection.
+     */
+    listCollections(): Promise<CollectionCardsResult>;
+
+    /**
+     * Reads one curated collection: its title, item count and the first page of its photos,
+     * videos, music and illustrations, each with its creator.
+     */
+    getCollection(args: GetCollectionArgs): Promise<CollectionDetail>;
 
     /**
      * Searches Pixabay's free 3D models by keyword, returning each model with its preview renders,
@@ -134885,6 +135203,22 @@ interface TmobileDeviceList {
   total: number;
 }
 
+interface TmobilePlan {
+  name: string;
+  category: string;
+  minLines: number;
+  maxLines: number;
+  billingSoc: string;
+  tagline: string | null;
+  highlights: string[];
+}
+
+interface TmobilePlanList {
+  plans: TmobilePlan[];
+  total: number;
+  warnings: string[];
+}
+
   /**
    * t-mobile.com's own device-page pricing call — real list price, real monthly financing, and
    * the site's own per-trade-in-device credit tiers, read through a real browser session (the
@@ -134897,6 +135231,14 @@ interface TmobileDeviceList {
      * devicePath to getUpgradeOffer for the list price and monthly financing.
      */
     findDevices(arg: {query?: string, category?: "phones" | "tablets" | "watches"}): Promise<TmobileDeviceList>;
+
+    /**
+     * Lists T-Mobile's postpaid phone plans (name, audience such as Consumer, 55+, Military, First
+     * Responder or Student, the number of lines the card covers, billing SOC, tagline and
+     * highlights), narrowed by category and line count. Monthly prices are not returned: the page
+     * fills them in with its own script.
+     */
+    listPlans(arg: {category?: string, lines?: number}): Promise<TmobilePlanList>;
 
     /**
      * Reads one t-mobile.com device page's own pricing call (list price, monthly financing, and
