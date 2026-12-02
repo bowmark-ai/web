@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 155,495 sites, generated 2026-12-02.
+# Every website Bowmark covers and the functions it has: 155,502 sites, generated 2026-12-02.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -14474,6 +14474,7 @@
 12fiyn-g1.myshopify.com	a9af6443
 12fuel.myshopify.com	a9af6443
 12furn.myshopify.com	a9af6443
+12go.asia	da39a3ee
 12gz1p-hs.myshopify.com	a9af6443
 12hello2.myshopify.com	a9af6443
 12hk0u-4z.myshopify.com	a9af6443
@@ -50843,6 +50844,7 @@ andrinimarmellate.myshopify.com	a9af6443
 andrito-coffee-roastery.myshopify.com	a9af6443
 androandeve.com	bb34c1bd
 androcorpind.com	bb34c1bd
+andromedainsights.com	da39a3ee
 andruche-store-online.myshopify.com	a9af6443
 andsons.co.uk	37007769
 andstr.com	9df0a2dd
@@ -50961,6 +50963,7 @@ angelsnailproducts.com	bb34c1bd
 angelsstore.myshopify.com	a9af6443
 angelstonetechnique.com	bb34c1bd
 angelucci-jewellery.myshopify.com	a9af6443
+angeluccicicli.it	da39a3ee
 angelusdirect.com	37007769
 angelusnews.com	e5e4fbe7
 angeluspress.org	4479a458
@@ -62836,6 +62839,7 @@ canarias.com	46acc5b7
 canarmor.ca	bb34c1bd
 canaroma-bath-tile.myshopify.com	a9af6443
 canaryadminservices.com	bb34c1bd
+canarystore.es	da39a3ee
 canasups.com	4479a458
 canavape.co.uk	bb34c1bd
 cancam.no	4479a458
@@ -65423,7 +65427,6 @@ chiweshe.myshopify.com	a9af6443
 chiyoda-pack.myshopify.com	a9af6443
 chizaijuku.myshopify.com	a9af6443
 chkokko.com	4479a458
-chl-store.com	da39a3ee
 chlengenharia.pt	357f4ac8
 chloe-craft.myshopify.com	a9af6443
 chloe-dao-2.myshopify.com	a9af6443
@@ -73265,6 +73268,7 @@ dksh.ph	bb34c1bd
 dksoundparts.com	bb34c1bd
 dkthetalks.myshopify.com	a9af6443
 dkv.global	685e74a3
+dl-nyc.com	da39a3ee
 dl1961.com	4479a458
 dl4062.myshopify.com	a9af6443
 dlaraaishah.com	bb34c1bd
@@ -75616,6 +75620,7 @@ ecohealthwellness.myshopify.com	a9af6443
 ecoins.com	4479a458
 ecojardim.net	bb34c1bd
 ecojemss.com.au	bb34c1bd
+ecokaari.org	da39a3ee
 ecolchifactory.com	bb34c1bd
 ecole-etoile.myshopify.com	a9af6443
 ecolefauchon.myshopify.com	a9af6443
@@ -93860,6 +93865,7 @@ insoulhousehold.com	bb34c1bd
 insouvlaki.com	bb34c1bd
 inspectandtest.net	da39a3ee
 inspectors-boot-camp.myshopify.com	a9af6443
+inspectshop.com	da39a3ee
 inspee.be	4479a458
 inspee.com	4479a458
 inspee.de	da39a3ee
@@ -107838,6 +107844,7 @@ mayert-douglas4935.myshopify.com	a9af6443
 mayethelabel.com	4479a458
 mayeur-cycling-apparel.myshopify.com	a9af6443
 mayfair-aesthetics.myshopify.com	a9af6443
+mayfairstockings.com	da39a3ee
 mayfairworktops.co.uk	bb34c1bd
 mayfeyr.com	8b50d914
 mayfieldporcelain.co.uk	bb34c1bd
@@ -111296,6 +111303,7 @@ morel.com	da39a3ee
 morella-sunglasses.myshopify.com	a9af6443
 moremoneymorelove.de	37007769
 moremonuments.myshopify.com	a9af6443
+morenaturalwine.com	da39a3ee
 morenobhlv.myshopify.com	a9af6443
 morenosfurniture.com	bb34c1bd
 morentz-nl.myshopify.com	a9af6443
@@ -115628,7 +115636,6 @@ noppies.com	4479a458
 nopra-official.myshopify.com	a9af6443
 nops.co.uk	401adf0e
 nora-atelier-shop.myshopify.com	a9af6443
-nora-energy.ro	da39a3ee
 nora-mae.nl	4479a458
 norafleming.com	da39a3ee
 norahs-khan-wisee-shop.myshopify.com	a9af6443
@@ -125957,7 +125964,6 @@ ramblingangler.myshopify.com	a9af6443
 ramblingrose.co.nz	bb34c1bd
 ramcity.com.au	da39a3ee
 ramen-toka.myshopify.com	a9af6443
-ramenbuy.com	e029e283
 ramenlab.myshopify.com	a9af6443
 rameshsweets.in	bb34c1bd
 ramfabeauty.com	4479a458
@@ -155521,6 +155527,7 @@ wingwohong.myshopify.com	a9af6443
 wink-with-mink-ie.myshopify.com	61e64875
 wink000.myshopify.com	a9af6443
 winkel-lb.com	8b50d914
+winkelstraat.nl	da39a3ee
 winklaarworks.myshopify.com	a9af6443
 winkleightimber.co.uk	bb34c1bd
 winkler-canvas.myshopify.com	a9af6443
