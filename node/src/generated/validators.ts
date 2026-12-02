@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: cf3b4d6c19f592a90e2e9f8037ffa0bb91973e17263e5af639b8c0bf30154ede
-// 6449 checked, 20 unchecked.
+// Manifest version: 2d15ee2eb00bcc300b56b87d254279a4db8e617211eb9caefe9d9938d1415531
+// 6458 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "cf3b4d6c19f592a90e2e9f8037ffa0bb91973e17263e5af639b8c0bf30154ede",
+  "version": "2d15ee2eb00bcc300b56b87d254279a4db8e617211eb9caefe9d9938d1415531",
   "units": {
     "address_validation": {
       "defs": {
@@ -132761,6 +132761,82 @@ export const VALIDATORS: ValidatorTable = {
         "getWhois": "60ec194c62a91fe7"
       }
     },
+    "providers.nasa": {
+      "defs": {
+        "nasaSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "mediaType",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "image"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "video"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "audio"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getMedia": [
+          {
+            "name": "nasaId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "searchImages": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "nasaSearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getMedia": "901cad509fa76121",
+        "searchImages": "b1ffa872890d2eb5"
+      }
+    },
     "providers.nationalbusinessfurniture": {
       "defs": {
         "NationalbusinessfurnitureSiteAreaInput": {
@@ -193027,6 +193103,67 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.toast": {
       "defs": {
+        "DeliveryAddressArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "address1",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "address2",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "zipCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "country",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "latitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "longitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            }
+          ]
+        },
         "ListCityRestaurantsArgs": {
           "k": "object",
           "props": [
@@ -194051,6 +194188,68 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getRestaurantLocations": [
+          {
+            "name": "ref",
+            "schema": {
+              "k": "ref",
+              "name": "ToastRestaurantRef"
+            },
+            "optional": false
+          }
+        ],
+        "getReviews": [
+          {
+            "name": "ref",
+            "schema": {
+              "k": "ref",
+              "name": "ToastRestaurantRef"
+            },
+            "optional": false
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "k": "number"
+            },
+            "optional": false
+          },
+          {
+            "name": "pageToken",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getRestaurantOffers": [
+          {
+            "name": "ref",
+            "schema": {
+              "k": "ref",
+              "name": "ToastRestaurantRef"
+            },
+            "optional": false
+          }
+        ],
+        "checkDeliveryAddress": [
+          {
+            "name": "ref",
+            "schema": {
+              "k": "ref",
+              "name": "ToastRestaurantRef"
+            },
+            "optional": false
+          },
+          {
+            "name": "address",
+            "schema": {
+              "k": "ref",
+              "name": "DeliveryAddressArgs"
+            },
+            "optional": false
+          }
+        ],
         "getWaitlistEstimate": [
           {
             "name": "ref",
@@ -194098,19 +194297,23 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "read": "db3a0eec651e3067",
-        "getRestaurant": "159f706e7ee5b60a",
-        "searchRestaurants": "0a34a3be17dd536b",
-        "listCities": "6cfdc0744e31a21a",
-        "listCityRestaurants": "6cbff5b1338a8551",
-        "getOrderingOptions": "e49f672ecb966e0c",
-        "getMenu": "1189c304bcb38125",
-        "getMenuItem": "244a3efef138e2fe",
-        "searchMenu": "24d77c4a8bf9cbf6",
-        "getPopularItems": "c627d455347dd25a",
-        "getWaitlistEstimate": "8a5bdb2a55cdc2f2",
-        "getReservationAvailability": "0b060a94e56507d5",
-        "searchReservations": "466f8396ac4fc4fe"
+        "read": "4ce33efa2a52e82b",
+        "getRestaurant": "b199d460ae0c7ddc",
+        "searchRestaurants": "d32c2380db58d0f8",
+        "listCities": "8f44178c35ee5507",
+        "listCityRestaurants": "8e16663ed6d07ef9",
+        "getOrderingOptions": "ab5c2c7823a67db9",
+        "getMenu": "6324eab3dc10239a",
+        "getMenuItem": "a622fe125adf363c",
+        "searchMenu": "9e4a5e8cc46046f5",
+        "getPopularItems": "0a049e55cdd7235b",
+        "getRestaurantLocations": "63e70b8bef781af1",
+        "getReviews": "e39dad62f7d8cea4",
+        "getRestaurantOffers": "4d2695a1b286ca22",
+        "checkDeliveryAddress": "21dbc13aca63296d",
+        "getWaitlistEstimate": "25a7a067ab8717ab",
+        "getReservationAvailability": "b176ccdae670f5b7",
+        "searchReservations": "aad155c349486369"
       }
     },
     "providers.tock": {
@@ -211474,6 +211677,125 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "search": "78cffa9da69b5952"
+      }
+    },
+    "providers.wikidata": {
+      "defs": {
+        "WikidataEntityArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "language",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "WikidataSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "language",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "item"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "property"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "lexeme"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "WikidataSparqlArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "WikidataSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getEntity": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "WikidataEntityArgs"
+            },
+            "optional": false
+          }
+        ],
+        "sparql": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "WikidataSparqlArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "6ac28fe2ce6cf12d",
+        "getEntity": "263302100ced5e11",
+        "sparql": "2f9ed5da2fc303cb"
       }
     },
     "providers.wikipedia": {

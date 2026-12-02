@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: cf3b4d6c19f592a90e2e9f8037ffa0bb91973e17263e5af639b8c0bf30154ede
-// 103 capabilities, 1032 providers, 6477 typed functions, 20 refused.
+// Manifest version: 2d15ee2eb00bcc300b56b87d254279a4db8e617211eb9caefe9d9938d1415531
+// 103 capabilities, 1034 providers, 6486 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -55528,8 +55528,8 @@ interface FindBranchesArgs {
     /**
      * Finds Ferguson catalog products whose title contains every word of `query` — product id,
      * title (with manufacturer part number) and url — by scanning ferguson.com's own product
-     * sitemaps (~110k products). No price or stock. Slow-ish: a rare query reads several MB of
-     * sitemap.
+     * sitemaps (~110k products). No price or stock. The first call reads several MB of sitemap (up
+     * to ~40 s); later calls in the next 15 min reuse it.
      */
     findProducts(args: FindProductsArgs): Promise<fergusonProduct[]>;
 
@@ -93127,6 +93127,54 @@ interface namecheapWhoisRecord {
     // its argument, so there is no honest signature to emit.
     // It is CALLABLE at runtime; `bowmark.providers.namecheap.getWhois` is a compile error here on purpose.
     // A `(...args: unknown[])` stand-in would compile and tell you nothing.
+  }
+}
+
+declare namespace BowmarkProvider_nasa {
+  // ── NASA — the unit's own declarations, verbatim ──
+interface nasaSearchArgs {
+  query: string;
+  mediaType?: "image" | "video" | "audio";
+  page?: number; // 1-100, default 1
+  limit?: number; // 1-100, default 20
+}
+
+interface nasaMediaItem {
+  nasaId: string; // pass to getMedia
+  title: string;
+  description: string | null;
+  mediaType: string; // "image" | "video" | "audio"
+  dateCreated: string | null; // ISO 8601
+  center: string | null; // NASA center, e.g. "JSC"
+  keywords: string[];
+  photographer: string | null;
+  previewUrl: string | null; // thumbnail image
+  pageUrl: string; // images.nasa.gov page
+}
+
+interface nasaSearchResult {
+  query: string;
+  totalHits: number;
+  page: number;
+  items: nasaMediaItem[];
+}
+
+interface nasaMediaFiles {
+  nasaId: string;
+  files: string[]; // every rendition, original first when present
+  originalUrl: string | null; // the ~orig file
+}
+
+  /**
+   * Search NASA's Image and Video Library and get download links for any NASA photo, video or
+   * audio clip
+   */
+  interface Unit {
+    /** Download URLs (original, large, thumbnail) for one NASA image/video/audio by its nasaId */
+    getMedia(nasaId: string): Promise<nasaMediaFiles>;
+
+    /** Search NASA's Image and Video Library ("apollo 11", "mars rover") — titles, dates, previews */
+    searchImages(args: nasaSearchArgs): Promise<nasaSearchResult>;
   }
 }
 
@@ -134336,6 +134384,74 @@ interface ToastReservationAvailability {
   slots: { datetime: string /* ISO instant */; serviceAreas: { id: string; group: { id: string; name: string } | null; payment: { type: string | null; amount: number | null; currency: string | null; policy: string | null; refundableTimeframe: string | null } | null /* deposit or card hold; null when none */ }[] }[];
 }
 
+interface ToastLocation {
+  guid: string;
+  name: string;
+  shortUrl: string | null;
+  url: string | null;
+  address: ToastAddress;
+  phone: string | null;
+}
+
+interface ToastRestaurantLocations {
+  groupGuid: string; // the management set that groups the locations
+  groupName: string;
+  locations: ToastLocation[];
+}
+
+interface ToastReview {
+  id: string;
+  rating: number | null; // 1-5 stars
+  comment: string | null;
+  reviewer: string | null; // null when the reviewer is anonymous
+  createdAt: string | null;
+  reply: { comment: string; repliedAt: string | null } | null; // the restaurant's answer, when it gave one
+}
+
+interface ToastReviews {
+  restaurantGuid: string;
+  averageRating: number | null;
+  totalReviewCount: number | null;
+  reviews: ToastReview[];
+  nextPageToken: string | null; // pass as pageToken for the next page
+  warnings: string[];
+}
+
+interface ToastOffer {
+  id: string;
+  kind: string; // the site's own type, e.g. PROMO_CODE
+  name: string | null;
+  displayText: string | null; // the short badge, e.g. "$5 Off on $50"
+  description: string | null;
+  promoCode: string | null; // the code to enter at checkout, when it has one
+  usable: boolean | null; // whether a guest can use it right now
+  fulfillment: string[]; // TAKE_OUT, DELIVERY…
+  minimumSpend: number | null; // dollars, when the site states one
+}
+
+interface ToastRestaurantOffers {
+  restaurantGuid: string;
+  offers: ToastOffer[];
+  banners: string[]; // the promo banners the ordering page shows
+}
+
+interface DeliveryAddressArgs {
+  address1: string;
+  address2?: string;
+  city: string;
+  state: string;
+  zipCode: string;
+  country?: string; // default US
+  latitude: number; // Toast refuses an address without coordinates
+  longitude: number;
+}
+
+interface ToastDeliveryCheck {
+  restaurantGuid: string;
+  delivers: boolean; // false is an answer: it does not deliver there
+  reasons: { code: string; message: string }[]; // why not, in the site's words; empty when it delivers
+}
+
 interface ToastWaitlistEstimate {
   restaurantGuid: string;
   onTables: boolean; // false: the restaurant has no Toast Tables waitlist at all
@@ -134471,6 +134587,34 @@ interface ToastReservationPage {
      * getMenuItem and addToCart take.
      */
     getPopularItems(ref: ToastRestaurantRef): Promise<ToastPopularItem[]>;
+
+    /**
+     * Lists every location of a restaurant's group (a chain's sister restaurants on Toast, itself
+     * included), each with its guid, slug, toast.app URL, address, phone and coordinates.
+     */
+    getRestaurantLocations(ref: ToastRestaurantRef): Promise<ToastRestaurantLocations>;
+
+    /**
+     * Reads the Google reviews a restaurant's Toast site shows, newest first: the average rating,
+     * the total count and a page of reviews (stars, comment, reviewer, date, the restaurant's
+     * reply), with nextPageToken for the next page.
+     */
+    getReviews(ref: ToastRestaurantRef, limit: number, pageToken: string): Promise<ToastReviews>;
+
+    /**
+     * Lists the deals a restaurant's online-ordering page is running right now: each offer with
+     * its name, short badge text, description, promo code to enter at checkout, whether a guest
+     * can use it, takeout or delivery, and any minimum spend, plus the page's promo banners. An
+     * empty list means no deal is running.
+     */
+    getRestaurantOffers(ref: ToastRestaurantRef): Promise<ToastRestaurantOffers>;
+
+    /**
+     * Checks whether a restaurant delivers to one address (street, city, state, zip and the
+     * address's latitude and longitude). Not delivering is an answer, delivers: false with the
+     * site's reason, not an error.
+     */
+    checkDeliveryAddress(ref: ToastRestaurantRef, address: DeliveryAddressArgs): Promise<ToastDeliveryCheck>;
 
     /**
      * Reads a Toast Tables restaurant's live waitlist for a party size: whether it is taking
@@ -145997,6 +146141,88 @@ interface SearchResults {
      * with the product name they give you. Calling without a product query will fail.
      */
     search(query: string): Promise<SearchResults>;
+  }
+}
+
+declare namespace BowmarkProvider_wikidata {
+  // ── Wikidata — the unit's own declarations, verbatim ──
+interface WikidataSearchHit {
+  id: string;
+  label: string | null;
+  description: string | null;
+  url: string; // the entity's wikidata.org page
+  matchedText: string | null;
+}
+
+interface WikidataSearchPage {
+  results: WikidataSearchHit[];
+  total: number | null; // the number of matches when Wikidata sent no continuation (then these rows are all of them); null when more exist, because wbsearchentities reports no total
+  page: number;
+  pageCount: number | null;
+  returned: number; // results.length
+  warnings: string[]; // empty when the rows are the whole answer; otherwise says the rows may be partial
+}
+
+interface WikidataClaimValue {
+  value: string; // entity id for item/property values, else the literal
+  type: string; // "entity", "string", "time", "quantity" …
+}
+
+interface WikidataEntity {
+  id: string;
+  label: string | null;
+  description: string | null;
+  aliases: string[];
+  claims: Record<string, WikidataClaimValue[]>; // by property id, e.g. P31
+  sitelinks: Record<string, string>; // site key → page title
+  url: string;
+}
+
+interface WikidataSparqlResult {
+  variables: string[];
+  rows: Record<string, string | null>[];
+}
+
+interface WikidataSearchArgs {
+  query: string;
+  language?: string; // default "en"
+  type?: "item" | "property" | "lexeme"; // default "item"
+  limit?: number; // 1-50, default 10
+}
+
+interface WikidataEntityArgs {
+  id: string;
+  language?: string; // default "en"
+}
+
+interface WikidataSparqlArgs {
+  query: string; // a SPARQL SELECT/ASK query
+}
+
+  /**
+   * Wikidata's free knowledge graph: search entities by name, read one entity's label, aliases,
+   * claims and sitelinks, or run any SPARQL query.
+   */
+  interface Unit {
+    /**
+     * Finds Wikidata items (or properties) by name via the Action API's wbsearchentities. Returns
+     * a page envelope: results (id, label, description and URL per hit), total when Wikidata has
+     * no more matches, and a warning when more may exist.
+     */
+    search(args: WikidataSearchArgs): Promise<WikidataSearchPage>;
+
+    /**
+     * Reads one Wikidata entity (Q… item or P… property) via wbgetentities: label, description,
+     * aliases, simplified claims by property id, and sitelinks. Null for an id Wikidata has no
+     * entity for.
+     */
+    getEntity(args: WikidataEntityArgs): Promise<WikidataEntity | null>;
+
+    /**
+     * Runs a SPARQL query against the public Wikidata Query Service and returns the variables and
+     * rows of plain string values.
+     */
+    sparql(args: WikidataSparqlArgs): Promise<WikidataSparqlResult>;
   }
 }
 
@@ -628363,6 +628589,7 @@ interface BowmarkProviders {
   nafdac: BowmarkProvider_nafdac.Unit;
   naic: BowmarkProvider_naic.Unit;
   namecheap: BowmarkProvider_namecheap.Unit;
+  nasa: BowmarkProvider_nasa.Unit;
   nationalbusinessfurniture: BowmarkProvider_nationalbusinessfurniture.Unit;
   nbcnews: BowmarkProvider_nbcnews.Unit;
   nerdwallet: BowmarkProvider_nerdwallet.Unit;
@@ -628731,6 +628958,7 @@ interface BowmarkProviders {
   westelm: BowmarkProvider_westelm.Unit;
   whatsapp: BowmarkProvider_whatsapp.Unit;
   wholefoodsmarket: BowmarkProvider_wholefoodsmarket.Unit;
+  wikidata: BowmarkProvider_wikidata.Unit;
   wikipedia: BowmarkProvider_wikipedia.Unit;
   wikipedia_standings: BowmarkProvider_wikipedia_standings.Unit;
   williams_sonoma: BowmarkProvider_williams_sonoma.Unit;

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: cf3b4d6c19f592a90e2e9f8037ffa0bb91973e17263e5af639b8c0bf30154ede
-# 103 capabilities, 1032 providers, 6449 typed functions, 20 refused.
+# Manifest version: 2d15ee2eb00bcc300b56b87d254279a4db8e617211eb9caefe9d9938d1415531
+# 103 capabilities, 1034 providers, 6458 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -59954,6 +59954,35 @@ class Prv_naic_naicStateLicense_Out(TypedDict):
     status: str
     insuranceTypes: list[str]
 
+class Prv_nasa_nasaMediaFiles_Out(TypedDict):
+    nasaId: str
+    files: list[str]
+    originalUrl: str | None
+
+class Prv_nasa_nasaSearchArgs_In(TypedDict):
+    query: str
+    mediaType: NotRequired[Literal["image"] | Literal["video"] | Literal["audio"]]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_nasa_nasaSearchResult_Out(TypedDict):
+    query: str
+    totalHits: float
+    page: float
+    items: list[Prv_nasa_nasaMediaItem_Out]
+
+class Prv_nasa_nasaMediaItem_Out(TypedDict):
+    nasaId: str
+    title: str
+    description: str | None
+    mediaType: str
+    dateCreated: str | None
+    center: str | None
+    keywords: list[str]
+    photographer: str | None
+    previewUrl: str | None
+    pageUrl: str
+
 class Prv_nationalbusinessfurniture_NationalbusinessfurnitureSiteReadInput_u0_In(TypedDict):
     thing: Literal["availableStores"]
     where: NotRequired[Prv_nationalbusinessfurniture_NationalbusinessfurnitureSiteAvailableStoresWhere_In]
@@ -87763,6 +87792,74 @@ class Prv_toast_ToastPopularItem_Out(TypedDict):
     price: float | None
     imageUrl: str | None
 
+class Prv_toast_ToastRestaurantLocations_Out(TypedDict):
+    groupGuid: str
+    groupName: str
+    locations: list[Prv_toast_ToastLocation_Out]
+
+class Prv_toast_ToastLocation_Out(TypedDict):
+    guid: str
+    name: str
+    shortUrl: str | None
+    url: str | None
+    address: Prv_toast_ToastAddress_Out
+    phone: str | None
+
+class Prv_toast_ToastReviews_Out(TypedDict):
+    restaurantGuid: str
+    averageRating: float | None
+    totalReviewCount: float | None
+    reviews: list[Prv_toast_ToastReview_Out]
+    nextPageToken: str | None
+    warnings: list[str]
+
+class Prv_toast_ToastReview_Out(TypedDict):
+    id: str
+    rating: float | None
+    comment: str | None
+    reviewer: str | None
+    createdAt: str | None
+    reply: Prv_toast_ToastReview_Out_reply_u0_Out | None
+
+class Prv_toast_ToastReview_Out_reply_u0_Out(TypedDict):
+    comment: str
+    repliedAt: str | None
+
+class Prv_toast_ToastRestaurantOffers_Out(TypedDict):
+    restaurantGuid: str
+    offers: list[Prv_toast_ToastOffer_Out]
+    banners: list[str]
+
+class Prv_toast_ToastOffer_Out(TypedDict):
+    id: str
+    kind: str
+    name: str | None
+    displayText: str | None
+    description: str | None
+    promoCode: str | None
+    usable: bool | None
+    fulfillment: list[str]
+    minimumSpend: float | None
+
+class Prv_toast_DeliveryAddressArgs_In(TypedDict):
+    address1: str
+    address2: NotRequired[str]
+    city: str
+    state: str
+    zipCode: str
+    country: NotRequired[str]
+    latitude: float
+    longitude: float
+
+class Prv_toast_ToastDeliveryCheck_Out(TypedDict):
+    restaurantGuid: str
+    delivers: bool
+    reasons: list[Prv_toast_ToastDeliveryCheck_Out_reasons_item_Out]
+
+class Prv_toast_ToastDeliveryCheck_Out_reasons_item_Out(TypedDict):
+    code: str
+    message: str
+
 class Prv_toast_ToastWaitlistEstimate_Out(TypedDict):
     restaurantGuid: str
     onTables: bool
@@ -95504,6 +95601,51 @@ class Prv_wholefoodsmarket_Product_Out(TypedDict):
     brand: NotRequired[str]
     unitPrice: NotRequired[float]
     available: NotRequired[bool]
+
+class Prv_wikidata_WikidataSearchArgs_In(TypedDict):
+    query: str
+    language: NotRequired[str]
+    type: NotRequired[Literal["item"] | Literal["property"] | Literal["lexeme"]]
+    limit: NotRequired[float]
+
+class Prv_wikidata_WikidataSearchPage_Out(TypedDict):
+    results: list[Prv_wikidata_WikidataSearchHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_wikidata_WikidataSearchHit_Out(TypedDict):
+    id: str
+    label: str | None
+    description: str | None
+    url: str
+    matchedText: str | None
+
+class Prv_wikidata_WikidataEntityArgs_In(TypedDict):
+    id: str
+    language: NotRequired[str]
+
+class Prv_wikidata_WikidataEntity_Out(TypedDict):
+    id: str
+    label: str | None
+    description: str | None
+    aliases: list[str]
+    claims: Mapping[str, list[Prv_wikidata_WikidataClaimValue_Out]]
+    sitelinks: Mapping[str, str]
+    url: str
+
+class Prv_wikidata_WikidataClaimValue_Out(TypedDict):
+    value: str
+    type: str
+
+class Prv_wikidata_WikidataSparqlArgs_In(TypedDict):
+    query: str
+
+class Prv_wikidata_WikidataSparqlResult_Out(TypedDict):
+    variables: list[str]
+    rows: list[Mapping[str, str | None]]
 
 class Prv_wikipedia_search_options_In(TypedDict):
     lang: NotRequired[str]
@@ -118859,8 +119001,8 @@ class Prv_ferguson(Protocol):
     async def findProducts(self, args: Prv_ferguson_FindProductsArgs_In, /) -> list[Prv_ferguson_fergusonProduct_Out]:
         """Finds Ferguson catalog products whose title contains every word of `query` — product id,
         title (with manufacturer part number) and url — by scanning ferguson.com's own product
-        sitemaps (~110k products). No price or stock. Slow-ish: a rare query reads several MB of
-        sitemap.
+        sitemaps (~110k products). No price or stock. The first call reads several MB of sitemap
+        (up to ~40 s); later calls in the next 15 min reuse it.
         """
 
     async def findBranches(self, args: Prv_ferguson_FindBranchesArgs_In, /) -> list[Prv_ferguson_fergusonBranch_Out]:
@@ -131657,6 +131799,19 @@ class Prv_namecheap(Protocol):
     # argument, so there is no honest signature to emit.
     # It is CALLABLE at runtime; `bowmark.providers.namecheap.getWhois` is a checker error here on purpose.
     # An `(*args: Any) -> Any` stand-in would pass and tell you nothing.
+
+class Prv_nasa(Protocol):
+    """Search NASA's Image and Video Library and get download links for any NASA photo, video
+    or audio clip
+    """
+
+    async def getMedia(self, nasaId: str, /) -> Prv_nasa_nasaMediaFiles_Out:
+        """Download URLs (original, large, thumbnail) for one NASA image/video/audio by its nasaId"""
+
+    async def searchImages(self, args: Prv_nasa_nasaSearchArgs_In, /) -> Prv_nasa_nasaSearchResult_Out:
+        """Search NASA's Image and Video Library ("apollo 11", "mars rover") — titles, dates,
+        previews
+        """
 
 class Prv_nationalbusinessfurniture(Protocol):
     """National Business Furniture's office-furniture catalog — search live inventory, read one
@@ -145033,6 +145188,31 @@ class Prv_toast(Protocol):
         getMenuItem and addToCart take.
         """
 
+    async def getRestaurantLocations(self, ref: str, /) -> Prv_toast_ToastRestaurantLocations_Out:
+        """Lists every location of a restaurant's group (a chain's sister restaurants on Toast,
+        itself included), each with its guid, slug, toast.app URL, address, phone and
+        coordinates.
+        """
+
+    async def getReviews(self, ref: str, limit: float, pageToken: str, /) -> Prv_toast_ToastReviews_Out:
+        """Reads the Google reviews a restaurant's Toast site shows, newest first: the average
+        rating, the total count and a page of reviews (stars, comment, reviewer, date, the
+        restaurant's reply), with nextPageToken for the next page.
+        """
+
+    async def getRestaurantOffers(self, ref: str, /) -> Prv_toast_ToastRestaurantOffers_Out:
+        """Lists the deals a restaurant's online-ordering page is running right now: each offer
+        with its name, short badge text, description, promo code to enter at checkout, whether a
+        guest can use it, takeout or delivery, and any minimum spend, plus the page's promo
+        banners. An empty list means no deal is running.
+        """
+
+    async def checkDeliveryAddress(self, ref: str, address: Prv_toast_DeliveryAddressArgs_In, /) -> Prv_toast_ToastDeliveryCheck_Out:
+        """Checks whether a restaurant delivers to one address (street, city, state, zip and the
+        address's latitude and longitude). Not delivering is an answer, delivers: false with the
+        site's reason, not an error.
+        """
+
     async def getWaitlistEstimate(self, ref: str, partySize: float, /) -> Prv_toast_ToastWaitlistEstimate_Out:
         """Reads a Toast Tables restaurant's live waitlist for a party size: whether it is taking
         names, the parties ahead and the estimated wait in minutes. A restaurant not on Toast
@@ -148958,6 +149138,28 @@ class Prv_wholefoodsmarket(Protocol):
         query will fail.
         """
 
+class Prv_wikidata(Protocol):
+    """Wikidata's free knowledge graph: search entities by name, read one entity's label,
+    aliases, claims and sitelinks, or run any SPARQL query.
+    """
+
+    async def search(self, args: Prv_wikidata_WikidataSearchArgs_In, /) -> Prv_wikidata_WikidataSearchPage_Out:
+        """Finds Wikidata items (or properties) by name via the Action API's wbsearchentities.
+        Returns a page envelope: results (id, label, description and URL per hit), total when
+        Wikidata has no more matches, and a warning when more may exist.
+        """
+
+    async def getEntity(self, args: Prv_wikidata_WikidataEntityArgs_In, /) -> Prv_wikidata_WikidataEntity_Out | None:
+        """Reads one Wikidata entity (Q… item or P… property) via wbgetentities: label,
+        description, aliases, simplified claims by property id, and sitelinks. Null for an id
+        Wikidata has no entity for.
+        """
+
+    async def sparql(self, args: Prv_wikidata_WikidataSparqlArgs_In, /) -> Prv_wikidata_WikidataSparqlResult_Out:
+        """Runs a SPARQL query against the public Wikidata Query Service and returns the variables
+        and rows of plain string values.
+        """
+
 class Prv_wikipedia(Protocol):
     """The encyclopedia — read an article, its summary, sections, infobox, links, categories,
     images and full edit history, search across ~340 language editions, and (signed in as
@@ -152266,6 +152468,7 @@ class BowmarkProviders(Protocol):
     nafdac: Prv_nafdac
     naic: Prv_naic
     namecheap: Prv_namecheap
+    nasa: Prv_nasa
     nationalbusinessfurniture: Prv_nationalbusinessfurniture
     nbcnews: Prv_nbcnews
     nerdwallet: Prv_nerdwallet
@@ -152634,6 +152837,7 @@ class BowmarkProviders(Protocol):
     westelm: Prv_westelm
     whatsapp: Prv_whatsapp
     wholefoodsmarket: Prv_wholefoodsmarket
+    wikidata: Prv_wikidata
     wikipedia: Prv_wikipedia
     wikipedia_standings: Prv_wikipedia_standings
     williams_sonoma: Prv_williams_sonoma
