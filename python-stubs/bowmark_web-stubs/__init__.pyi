@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c29e0f2d4e14600b0dac644b274998702d6bd30354b933adf20546d543a75dac
-# 103 capabilities, 1035 providers, 6466 typed functions, 20 refused.
+# Manifest version: 67ff59773c9805b84e8b685302e2626213b8b7dd380ae1fa17ca0d012f04f0d4
+# 103 capabilities, 1039 providers, 6487 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -7999,6 +7999,33 @@ class Prv_analytics_google_GoogleAnalyticsTrafficSource_Out(TypedDict):
     sessions: float | None
     users: float | None
     engagementRate: float | None
+
+class Prv_ancestry_AncestrySearchRecordsArgs_In(TypedDict):
+    lastName: str
+    firstName: NotRequired[str]
+    birthYear: NotRequired[float]
+    deathYear: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_ancestry_AncestrySearchRecordsResult_Out(TypedDict):
+    total: float
+    page: float
+    hits: list[Prv_ancestry_AncestryRecordHit_Out]
+
+class Prv_ancestry_AncestryRecordHit_Out(TypedDict):
+    recordId: str
+    collectionId: str
+    collectionTitle: str
+    category: str
+    recordType: str
+    name: str
+    fields: list[Prv_ancestry_AncestryRecordHit_Out_fields_item_Out]
+    url: str
+
+class Prv_ancestry_AncestryRecordHit_Out_fields_item_Out(TypedDict):
+    label: str
+    text: str
+    veiled: bool
 
 class Prv_ancientnutrition_QuizRun_Out(TypedDict):
     pages: list[Prv_ancientnutrition_QuizPage_Out]
@@ -31789,6 +31816,22 @@ class Prv_ecosia_Suggestions_Out(TypedDict):
     query: str
     suggestions: list[str]
 
+class Prv_ecosia_TreeUpdatesArgs_In(TypedDict):
+    language: NotRequired[str]
+    market: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_ecosia_TreeUpdates_Out(TypedDict):
+    updates: list[Prv_ecosia_TreeUpdate_Out]
+
+class Prv_ecosia_TreeUpdate_Out(TypedDict):
+    id: float
+    text: str
+    publishedAt: str | None
+    url: str | None
+    imageUrl: str | None
+    language: str | None
+
 class Prv_edmunds_EdmundsDiscussionArgs_In(TypedDict):
     discussionId: float
     commentLimit: NotRequired[float]
@@ -45359,6 +45402,36 @@ class Prv_hkexpress_HkexpressRoute_Out(TypedDict):
     lowestFare: Prv_hkexpress_HkexpressFare_Out | None
     bookingUrl: str
 
+class Prv_hltv_HltvSearchArgs_u1_In(TypedDict):
+    term: str
+
+class Prv_hltv_HltvSearchResult_Out(TypedDict):
+    term: str
+    teams: list[Prv_hltv_HltvSearchTeam_Out]
+    players: list[Prv_hltv_HltvSearchPlayer_Out]
+    events: list[Prv_hltv_HltvSearchEvent_Out]
+
+class Prv_hltv_HltvSearchTeam_Out(TypedDict):
+    id: str
+    name: str
+    country: str | None
+    url: str | None
+
+class Prv_hltv_HltvSearchPlayer_Out(TypedDict):
+    id: str
+    nickName: str | None
+    firstName: str | None
+    lastName: str | None
+    country: str | None
+    url: str | None
+
+class Prv_hltv_HltvSearchEvent_Out(TypedDict):
+    id: str
+    name: str
+    eventType: str | None
+    location: str | None
+    url: str | None
+
 class Prv_hobbylobby_HobbyLobbyProduct_Out(TypedDict):
     sku: str | None
     name: str
@@ -45741,6 +45814,48 @@ class Prv_huggingface_HuggingFaceSearchArgs_In(TypedDict):
     task: NotRequired[str]
     sort: NotRequired[Literal["trending"] | Literal["downloads"] | Literal["likes"] | Literal["created"] | Literal["updated"]]
     limit: NotRequired[float]
+
+class Prv_huggingface_HuggingFaceDatasetSearchArgs_In(TypedDict):
+    query: NotRequired[str]
+    author: NotRequired[str]
+    task: NotRequired[str]
+    sort: NotRequired[Literal["trending"] | Literal["downloads"] | Literal["likes"] | Literal["created"] | Literal["updated"]]
+    limit: NotRequired[float]
+
+class Prv_huggingface_HuggingFaceDataset_Out(TypedDict):
+    id: str
+    author: str
+    name: str
+    likes: float | None
+    downloads: float | None
+    trendingScore: float | None
+    license: str | None
+    tags: list[str]
+    taskCategories: list[str]
+    sizeCategory: str | None
+    createdAt: str | None
+    lastModified: str | None
+    gated: bool | str | None
+    url: str
+
+class Prv_huggingface_HuggingFaceDatasetDetail_Out(TypedDict):
+    id: str
+    author: str
+    name: str
+    likes: float | None
+    downloads: float | None
+    trendingScore: float | None
+    license: str | None
+    tags: list[str]
+    taskCategories: list[str]
+    sizeCategory: str | None
+    createdAt: str | None
+    lastModified: str | None
+    gated: bool | str | None
+    url: str
+    description: str | None
+    private: bool
+    files: list[str]
 
 class Prv_humana_directory_findProviders_query_u1_In(TypedDict):
     zip: str
@@ -52851,6 +52966,35 @@ class Prv_lichess_LichessGame_Out_opening_u0_Out(TypedDict):
     eco: str
     name: str
 
+class Prv_lichess_getDailyPuzzle_return_Out(TypedDict):
+    puzzle: Prv_lichess_LichessDailyPuzzle_Out
+
+class Prv_lichess_LichessDailyPuzzle_Out(TypedDict):
+    id: str
+    url: str
+    rating: float | None
+    plays: float | None
+    fen: str | None
+    initialPly: float | None
+    solution: list[str]
+    themes: list[str]
+    gamePgn: str | None
+    gameId: str | None
+
+class Prv_lichess_CrosstableArgs_In(TypedDict):
+    user1: str
+    user2: str
+
+class Prv_lichess_getCrosstable_return_Out(TypedDict):
+    crosstable: Prv_lichess_LichessCrosstable_Out | None
+
+class Prv_lichess_LichessCrosstable_Out(TypedDict):
+    user1: str
+    user2: str
+    games: float
+    user1Points: float
+    user2Points: float
+
 class Prv_lime_LimeCity_Out(TypedDict):
     name: str
     region: str
@@ -57032,6 +57176,20 @@ class Prv_merriam_webster_MerriamWebsterEntry_Out(TypedDict):
     pronunciations: list[str]
     definitions: list[str]
 
+class Prv_merriam_webster_MerriamWebsterWordOfTheDayArgs_In(TypedDict):
+    url: NotRequired[str]
+
+class Prv_merriam_webster_MerriamWebsterWordOfTheDay_Out(TypedDict):
+    word: str
+    date: str | None
+    url: str
+    partOfSpeech: str | None
+    pronunciation: str | None
+    audioUrl: str | None
+    meaning: str
+    examples: list[str]
+    didYouKnow: str
+
 class Prv_merriam_webster_MerriamWebsterThesaurus_Out(TypedDict):
     word: str
     url: str
@@ -60664,6 +60822,44 @@ class Prv_newegg_StoreStock_Out(TypedDict):
     price: float | None
     currency: str
     checkedAt: str
+
+class Prv_newyorkpost_NypostHeadlines_Out(TypedDict):
+    headlines: list[Prv_newyorkpost_NypostStory_Out]
+    warnings: list[str]
+
+class Prv_newyorkpost_NypostStory_Out(TypedDict):
+    title: str
+    url: str
+    section: NotRequired[str]
+    authors: list[Prv_newyorkpost_NypostAuthor_Out]
+    publishedText: NotRequired[str]
+    excerpt: NotRequired[str]
+
+class Prv_newyorkpost_NypostAuthor_Out(TypedDict):
+    name: str
+    slug: str
+    url: str
+
+class Prv_newyorkpost_GetArticleArgs_In(TypedDict):
+    url: str
+
+class Prv_newyorkpost_NypostArticle_Out(TypedDict):
+    title: str
+    url: str
+    section: NotRequired[str]
+    authors: list[Prv_newyorkpost_NypostAuthor_Out]
+    publishedAt: str
+    updatedAt: NotRequired[str]
+    keywords: list[str]
+    postId: NotRequired[str]
+    body: list[str]
+
+class Prv_newyorkpost_SearchArticlesArgs_In(TypedDict):
+    query: str
+
+class Prv_newyorkpost_NypostSearch_Out(TypedDict):
+    articles: list[Prv_newyorkpost_NypostStory_Out]
+    warnings: list[str]
 
 class Prv_nfa_futures_org_NfaEntity_Out(TypedDict):
     nfaId: str
@@ -65905,6 +66101,17 @@ class Prv_people_PeopleArticle_Out(TypedDict):
 class Prv_people_ListSectionArticlesArgs_In(TypedDict):
     section: str
 
+class Prv_people_PeopleVideoList_Out(TypedDict):
+    featuredTitle: str | None
+    featuredDuration: str | None
+    videos: list[Prv_people_PeopleVideo_Out]
+
+class Prv_people_PeopleVideo_Out(TypedDict):
+    id: str
+    title: str
+    thumbnailUrl: str
+    mediaUrl: str
+
 class Prv_people_SearchArticlesArgs_In(TypedDict):
     query: str
 
@@ -65989,6 +66196,36 @@ class Prv_perennialsandsutherland_RugVariantOption_Out(TypedDict):
 class Prv_perennialsandsutherland_TearsheetUrl_Out(TypedDict):
     productId: str
     url: str
+
+class Prv_perfumesclub_findProducts_return_Out(TypedDict):
+    results: list[Prv_perfumesclub_PerfumesclubListing_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_perfumesclub_PerfumesclubListing_Out(TypedDict):
+    name: str
+    url: str
+
+class Prv_perfumesclub_PerfumesclubProduct_Out(TypedDict):
+    url: str
+    name: str
+    brand: str | None
+    description: str | None
+    image: str | None
+    offers: list[Prv_perfumesclub_PerfumesclubOffer_Out]
+    priceFrom: float | None
+
+class Prv_perfumesclub_PerfumesclubOffer_Out(TypedDict):
+    sku: str
+    size: str | None
+    name: str
+    price: float | None
+    currency: str | None
+    inStock: bool | None
+    availability: str | None
 
 class Prv_personio_PersonioBoard_Out(TypedDict):
     company: str
@@ -67059,6 +67296,16 @@ class Prv_pixabay_ImageDetail_Out_relatedImages_item_Out(TypedDict):
     id: str
     url: str
     thumbnailUrl: str | None
+
+class Prv_pixabay_ImageDownload_Out(TypedDict):
+    id: str
+    title: str
+    downloadUrl: str
+    filename: str | None
+    format: str | None
+    width: float | None
+    height: float | None
+    attributionHtml: str | None
 
 class Prv_pixabay_SearchVideosArgs_In(TypedDict):
     query: str
@@ -85628,6 +85875,75 @@ class Prv_theatlantic_AtlanticTocItem_Out(TypedDict):
     rubric: str | None
     authors: list[Prv_theatlantic_AtlanticAuthor_Out]
 
+class Prv_theatlantic_listNewsletters_return_Out(TypedDict):
+    results: list[Prv_theatlantic_AtlanticNewsletter_Out]
+    returned: float
+
+class Prv_theatlantic_AtlanticNewsletter_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    frequency: str | None
+    description: str
+
+class Prv_theatlantic_getNewsletter_newsletter_u1_In(TypedDict):
+    slug: str
+    limit: NotRequired[float]
+    cursor: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_theatlantic_AtlanticNewsletterDetail_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    frequency: str | None
+    description: str
+    posts: list[Prv_theatlantic_AtlanticNewsletterPost_Out]
+    nextCursor: str | None
+
+class Prv_theatlantic_AtlanticNewsletterPost_Out(TypedDict):
+    id: str
+    title: str
+    hook: str | None
+    datePublished: str | None
+
+class Prv_theatlantic_listPodcasts_return_Out(TypedDict):
+    results: list[Prv_theatlantic_AtlanticPodcast_Out]
+    returned: float
+
+class Prv_theatlantic_AtlanticPodcast_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    description: str
+    spotifyUrl: str | None
+    appleUrl: str | None
+    youtubeUrl: str | None
+
+class Prv_theatlantic_getPodcast_podcast_u1_In(TypedDict):
+    slug: str
+    limit: NotRequired[float]
+    cursor: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_theatlantic_AtlanticPodcastDetail_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    description: str
+    spotifyUrl: str | None
+    appleUrl: str | None
+    youtubeUrl: str | None
+    episodes: list[Prv_theatlantic_AtlanticPodcastEpisode_Out]
+    nextCursor: str | None
+
+class Prv_theatlantic_AtlanticPodcastEpisode_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    dek: str | None
+    datePublished: str | None
+
 class Prv_thefork_TheforkSearchArgs_In(TypedDict):
     query: str
     near: NotRequired[str]
@@ -87384,6 +87700,20 @@ class Prv_titlenine_TitlenineBraSizeResult_Out(TypedDict):
     shopUrl: str | None
     unavailableMessage: str | None
     calculatorUrl: str
+
+class Prv_tmobile_findDevices_arg_In(TypedDict):
+    query: NotRequired[str]
+    category: NotRequired[Literal["phones"] | Literal["tablets"] | Literal["watches"]]
+
+class Prv_tmobile_TmobileDeviceList_Out(TypedDict):
+    devices: list[Prv_tmobile_TmobileDevice_Out]
+    total: float
+
+class Prv_tmobile_TmobileDevice_Out(TypedDict):
+    brand: str
+    name: str
+    category: Literal["phones"] | Literal["tablets"] | Literal["watches"]
+    devicePath: str
 
 class Prv_tmobile_getUpgradeOffer_arg_In(TypedDict):
     devicePath: str
@@ -102354,17 +102684,19 @@ class Cap_products(Protocol):
         "none"`, with no price or stock. For such a page, read the page itself with
         `bowmark.read.page(url, { format: "html" })` and take the price from its `<script
         type="application/ld+json">` blocks. `source` says which one answered. Where a page
-        lists several sellers the price is the lowest, and `warnings` says so. Reports a failure
-        or an unread page IN the result rather than throwing. If the caller named only a STORE
-        HOST (amazon.co.za, walmart.com) and no product, do NOT run this and never guess a
-        product url or ASIN: ask what they want to find, then `bowmark.products.search({ query,
-        site, market })` (market "co.za" for amazon.co.za) and read a result's url from there.
-        Only when the caller named NO store, NO site and NO host at all (not even a bare domain
-        like amazon.co.za), DO NOT ask them for a url first — immediately `run` the worked
-        example below, which is a real, live product page, to demonstrate a genuine price+stock
-        read, THEN ask which product url to check next. Any named store or host, even with no
-        product, is the ask-first case above: never run the worked example or any url the caller
-        did not give.
+        lists several sellers the price is the lowest, and `warnings` says so. `title` is the
+        page's own text, not a match against what you asked for: a copy listing can carry
+        another model's name and stock, so check that `title` names the product asked for before
+        you report its price or stock. Reports a failure or an unread page IN the result rather
+        than throwing. If the caller named only a STORE HOST (amazon.co.za, walmart.com) and no
+        product, do NOT run this and never guess a product url or ASIN: ask what they want to
+        find, then `bowmark.products.search({ query, site, market })` (market "co.za" for
+        amazon.co.za) and read a result's url from there. Only when the caller named NO store,
+        NO site and NO host at all (not even a bare domain like amazon.co.za), DO NOT ask them
+        for a url first — immediately `run` the worked example below, which is a real, live
+        product page, to demonstrate a genuine price+stock read, THEN ask which product url to
+        check next. Any named store or host, even with no product, is the ask-first case above:
+        never run the worked example or any url the caller did not give.
         """
 
 class Cap_promocodes(Protocol):
@@ -102490,15 +102822,18 @@ class Cap_read(Protocol):
         `bowmark.products.getAvailability(url)` reads the page's own schema.org
         `Product`/`Offer` JSON-LD for you; to read that markup yourself, read
         `result.structured.entities` (its JSON-LD as typed values, outside `maxChars`, with the
-        exact variant, price and stock; `.tables` and `.nextData` carry embedded rows and
-        Next.js data) instead of parsing `{ format: "html" }`. RUN-ONLY: because how each page
-        is loaded is decided per call, neither `session()` nor the bare top-level `bowmark`
-        client (which opens a session internally, even for one call) can serve this — both are
-        refused with code "rung_undeclared". Call it through `run()` instead. CONTENT IS CAPPED
-        at 200,000 characters by default: a longer page comes back cut, with `truncated: true`
-        and status `partial`. Pass `{ maxChars }` to raise it, or read `result.structured` for
-        its JSON-LD and the tables it embeds as JSON (an HTML `<table>` is not in `structured`;
-        it is in `content`).
+        exact variant, price and stock, within a 50,000-character budget: a larger entity, such
+        as a big product group, is left out and named in `result.structured.omitted`, and then
+        `bowmark.products.getAvailability(url)` or `{ format: "html" }` and its ld+json block is
+        the route; `.tables` and `.nextData` carry embedded rows and Next.js data) instead of
+        parsing `{ format: "html" }`. RUN-ONLY: because how each page is loaded is decided per
+        call, neither `session()` nor the bare top-level `bowmark` client (which opens a session
+        internally, even for one call) can serve this — both are refused with code
+        "rung_undeclared". Call it through `run()` instead. CONTENT IS CAPPED at 200,000
+        characters by default: a longer page comes back cut, with `truncated: true` and status
+        `partial`. Pass `{ maxChars }` to raise it, or read `result.structured` for its JSON-LD
+        and the tables it embeds as JSON (an HTML `<table>` is not in `structured`; it is in
+        `content`).
         """
 
     async def pages(self, urls: Sequence[str], options: Cap_read_ReadOptions_In | None = None, /) -> list[Cap_read_ReadResult_Out]:
@@ -105173,6 +105508,17 @@ class Prv_analytics_google(Protocol):
     async def listTrafficSources(self, args: Prv_analytics_google_GoogleAnalyticsReportArgs_In | None = None, opts: ConnectionOption | None = None, /) -> list[Prv_analytics_google_GoogleAnalyticsTrafficSource_Out]:
         """Reads the rendered traffic-acquisition table: source, sessions, users, and engagement
         rate. Read-only; requires the caller signed in.
+        """
+
+class Prv_ancestry(Protocol):
+    """Ancestry genealogy: historical record search, record collections, surname origins, DNA
+    kits, message boards, and the signed-in family tree and DNA matches (surveyed; nothing
+    built yet).
+    """
+
+    async def searchRecords(self, args: Prv_ancestry_AncestrySearchRecordsArgs_In, /) -> Prv_ancestry_AncestrySearchRecordsResult_Out:
+        """Searches Ancestry's historical records for a person by name, optional birth and death
+        year, 20 hits a page; logged-out, so details of a record stay veiled.
         """
 
 class Prv_ancientnutrition(Protocol):
@@ -117267,6 +117613,11 @@ class Prv_ecosia(Protocol):
     async def suggest(self, args: Prv_ecosia_SuggestArgs_In, /) -> Prv_ecosia_Suggestions_Out:
         """Ecosia search-box autocomplete suggestions for a partial query, in a chosen market."""
 
+    async def listTreeUpdates(self, args: Prv_ecosia_TreeUpdatesArgs_In, /) -> Prv_ecosia_TreeUpdates_Out:
+        """Ecosia's latest 'news from the trees' updates (text, date, link, image), in a chosen
+        language.
+        """
+
 class Prv_edmunds(Protocol):
     """Edmunds car forums (forums.edmunds.com): search discussions and posts, browse make/model
     tags, list a make's car models, read a thread.
@@ -124261,6 +124612,18 @@ class Prv_hkexpress(Protocol):
         getFareCalendar.
         """
 
+class Prv_hltv(Protocol):
+    """HLTV.org, professional Counter-Strike: upcoming and live matches, results with map
+    scores and player stats, team rankings, teams, players, events, news, forums, and a
+    signed-in member's comments, Fantasy and pick'ems.
+    """
+
+    async def search(self, args: str | Prv_hltv_HltvSearchArgs_u1_In, /) -> Prv_hltv_HltvSearchResult_Out:
+        """Search HLTV by name for players, teams and events; returns each hit's HLTV id, name,
+        country and page URL (the `/search?term=` JSON the site's own search box calls). The
+        door for getPlayer, getTeam and getEvent.
+        """
+
 class Prv_hobbylobby(Protocol):
     """The arts-and-crafts retailer. Search hobbylobby.com for craft supplies, yarn, fabric,
     frames, home decor, seasonal and party goods with live prices, sale prices, stock and
@@ -124432,10 +124795,11 @@ class Prv_huffpost(Protocol):
         """Lists HuffPost's sections with the path each lives at, for browseSection."""
 
 class Prv_huggingface(Protocol):
-    """Hugging Face (huggingface.co) — the trending models on the Hub right now, keyword search
-    over every public model (by name, author or task, sorted by trending, downloads or
-    likes), and one model's details — task, library, license, likes, downloads, last updated
-    — through the Hub's own public API.
+    """Hugging Face (huggingface.co) — the trending models and datasets on the Hub right now,
+    keyword search over every public model and dataset (by name, author or task, sorted by
+    trending, downloads or likes), and one model's or dataset's details — task, license,
+    likes, downloads, last updated, and for a dataset its size and files — through the Hub's
+    own public API.
     """
 
     async def listTrendingModels(self, args: Prv_huggingface_HuggingFaceTrendingArgs_In | None = None, /) -> list[Prv_huggingface_HuggingFaceModel_Out]:
@@ -124457,6 +124821,27 @@ class Prv_huggingface(Protocol):
         """One Hugging Face model by its id ("google/embeddinggemma-2") or huggingface.co url —
         task, library, license, likes, downloads, gated, last modified. THROWS on a model the
         Hub has no public repo for. Example: getModel("meta-llama/Llama-3.1-8B-Instruct").
+        """
+
+    async def searchDatasets(self, args: str | Prv_huggingface_HuggingFaceDatasetSearchArgs_In, /) -> list[Prv_huggingface_HuggingFaceDataset_Out]:
+        """Search every public Hugging Face dataset by name, `author` (org) or `task` category,
+        sorted by "trending" (default), "downloads", "likes", "created" or "updated"; `limit`
+        1-100, default 20. Each row has task categories, size category, license, likes and
+        downloads. Returns [] on no match. Example: searchDatasets({ query: "squad", sort:
+        "downloads" }).
+        """
+
+    async def listTrendingDatasets(self, args: Prv_huggingface_HuggingFaceTrendingArgs_In | None = None, /) -> list[Prv_huggingface_HuggingFaceDataset_Out]:
+        """The trending datasets on Hugging Face right now, in the Hub's own trending order, with
+        the same row as searchDatasets. `task` narrows to one task category; `limit` 1-100,
+        default 20. Example: listTrendingDatasets({ limit: 10 }).
+        """
+
+    async def getDataset(self, id: str, /) -> Prv_huggingface_HuggingFaceDatasetDetail_Out:
+        """One public Hugging Face dataset by its id ("stanfordnlp/imdb") or huggingface.co url:
+        description, license, task and size categories, likes, downloads, gated, last modified
+        and file list. THROWS on a dataset the Hub has no public repo for. Example:
+        getDataset("stanfordnlp/imdb").
         """
 
 class Prv_humana_directory(Protocol):
@@ -125513,7 +125898,8 @@ class Prv_instagram(Protocol):
     async def getPosts(self, username: str, /) -> list[Prv_instagram_InstagramPost_Out]:
         """Reads the most recent posts (the newest six, newest first) on one public Instagram
         profile — shortcode, permalink, image/video flag, caption, like count, comment count and
-        timestamp. Throws if the username does not exist or the account is private.
+        posting time (`takenAt`, ISO 8601; there is no `timestamp` key). Throws if the username
+        does not exist or the account is private.
         """
 
     async def commentsPage(self, input: Prv_instagram_commentsPage_input_In, /) -> Prv_instagram_FeedCommentsPage_Out:
@@ -127811,6 +128197,16 @@ class Prv_lichess(Protocol):
         id does not exist.
         """
 
+    async def getDailyPuzzle(self, /) -> Prv_lichess_getDailyPuzzle_return_Out:
+        """Today's Lichess daily puzzle: id and URL, rating, plays, the starting FEN, the solution
+        moves in UCI, themes, and the source game's PGN.
+        """
+
+    async def getCrosstable(self, args: Prv_lichess_CrosstableArgs_In, /) -> Prv_lichess_getCrosstable_return_Out:
+        """The all-time head-to-head record between two Lichess players: games played and points
+        each (a draw is half a point). crosstable is null when either account does not exist.
+        """
+
 class Prv_lime(Protocol):
     """Lime e-scooter and e-bike rental: the cities it operates in, and a city's ride pricing —
     unlock fee, per-minute rate, local fees, LimePrime and LimePass.
@@ -128132,20 +128528,21 @@ class Prv_linkedin(Protocol):
         """Returns one member's full profile as a signed-in member sees it — headline, the About
         summary, location, industry, every position with its dates and company, and every school
         — from a profile URL or slug. Richer than getProfile, which reads only the public
-        preview and needs no sign-in. Skills and contact details are not returned: LinkedIn's
-        API no longer serves contact info (HTTP 410). Full profiles draw on a per-account
-        reserve of 80 that refills about 3 an hour, and about 19 fit in one run. To learn where
-        many connections work, read the headline listConnections returns (up to 100 people per
-        call) and call this only for the rest. Signed in: acts as the caller's own LinkedIn
-        account; with no saved sign-in the run pauses and hands back a link where they sign in.
-        Paced per LinkedIn account across runs to keep the account inside LinkedIn's own limits
-        — 10 requests a minute after a burst of 5 (each wait randomised 0.5x-1.5x), search
-        result pages capped at 60 in any hour (a burst of 10) and 100 in any 24 hours, and a
-        reserve of 400 that refills about 17 an hour — and held 30 minutes after LinkedIn
-        throttles it; a call over the pace waits its turn for as long as the run has time (start
-        a run of many LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited saying
-        when to retry only when its turn comes after the run ends. The account owner may opt
-        into faster pacing with { pacing: "fast" } as an extra last argument; ask them first.
+        preview and needs no sign-in. Skills, contact details and the "Open to work" status are
+        not returned: LinkedIn's API no longer serves contact info (HTTP 410). Full profiles
+        draw on a per-account reserve of 80 that refills about 3 an hour, and about 19 fit in
+        one run. To learn where many connections work, read the headline listConnections returns
+        (up to 100 people per call) and call this only for the rest. Signed in: acts as the
+        caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a
+        link where they sign in. Paced per LinkedIn account across runs to keep the account
+        inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait
+        randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and
+        100 in any 24 hours, and a reserve of 400 that refills about 17 an hour — and held 30
+        minutes after LinkedIn throttles it; a call over the pace waits its turn for as long as
+        the run has time (start a run of many LinkedIn calls with `maxSeconds`), and throws
+        LinkedinRateLimited saying when to retry only when its turn comes after the run ends.
+        The account owner may opt into faster pacing with { pacing: "fast" } as an extra last
+        argument; ask them first.
         """
 
     async def searchMembers(self, input: str | Prv_linkedin_searchMembers_input_u1_In, opts: ConnectionOption | None = None, /) -> Any:
@@ -130545,6 +130942,11 @@ class Prv_merriam_webster(Protocol):
         part of speech, pronunciations and definitions.
         """
 
+    async def getWordOfTheDay(self, args: Prv_merriam_webster_MerriamWebsterWordOfTheDayArgs_In, /) -> Prv_merriam_webster_MerriamWebsterWordOfTheDay_Out:
+        """Returns the Word of the Day (today's, or a past one by its page url): the word, part of
+        speech, pronunciation, meaning, examples and the 'Did you know?' note.
+        """
+
     async def thesaurus(self, args: Prv_merriam_webster_MerriamWebsterWordArgs_In, /) -> Prv_merriam_webster_MerriamWebsterThesaurus_Out:
         """Looks a word up in the Merriam-Webster thesaurus and returns each sense's meaning with
         its synonyms and antonyms.
@@ -132259,6 +132661,28 @@ class Prv_newegg(Protocol):
         Stock" item is priced and can be ordered, but will not ship today. Throws rather than
         reporting a hollow "out of stock" when the page does not render, so a block is never
         mistaken for bad news.
+        """
+
+class Prv_newyorkpost(Protocol):
+    """New York Post's news, read logged out: headlines, sections, search, articles,
+    columnists, videos, podcasts and horoscopes. Comments and newsletters need a caller
+    login.
+    """
+
+    async def listHeadlines(self, /) -> Prv_newyorkpost_NypostHeadlines_Out:
+        """The headlines the nypost.com homepage leads with: title, URL, section, byline and time,
+        in the order the front page gives them.
+        """
+
+    async def getArticle(self, args: Prv_newyorkpost_GetArticleArgs_In, /) -> Prv_newyorkpost_NypostArticle_Out:
+        """One article's full text, with its headline, byline (and the author's slug), section,
+        publish and update times, and the postId its comments are read by. Takes the article
+        URL.
+        """
+
+    async def searchArticles(self, args: Prv_newyorkpost_SearchArticlesArgs_In, /) -> Prv_newyorkpost_NypostSearch_Out:
+        """Search nypost.com for a query and return the first page of matching articles, with
+        title, URL, byline and time.
         """
 
 class Prv_nfa_futures_org(Protocol):
@@ -134784,6 +135208,11 @@ class Prv_people(Protocol):
         (/people-the-scoop-feed), in the order the feed lists them.
         """
 
+    async def listVideos(self, /) -> Prv_people_PeopleVideoList_Out:
+        """Lists the videos in People's /video hub playlist: title, JW Player id, thumbnail and the
+        JSON URL carrying the stream.
+        """
+
     async def searchArticles(self, args: Prv_people_SearchArticlesArgs_In, /) -> Prv_people_PeopleStoryList_Out:
         """Searches people.com for a phrase and returns matching stories: headline, URL and image."""
 
@@ -134828,6 +135257,23 @@ class Prv_perennialsandsutherland(Protocol):
         """Returns the direct, unauthenticated PDF tearsheet download URL for one rug variant (spec
         sheet keyed to that exact product id) — confirmed to serve a real application/pdf with
         no login and no query-string secret.
+        """
+
+class Prv_perfumesclub(Protocol):
+    """Perfumes Club (Spanish perfume and beauty retailer): find a product by name, read its
+    price and stock per size.
+    """
+
+    async def findProducts(self, query: str, limit: float | None = None, /) -> Prv_perfumesclub_findProducts_return_Out:
+        """Searches perfumesclub.com's own product sitemap by the words in a product name (brand,
+        fragrance, line — "black opium", "good girl carolina herrera") and returns matching
+        product page URLs, plainest product first. The door getProduct needs.
+        """
+
+    async def getProduct(self, ref: str, /) -> Prv_perfumesclub_PerfumesclubProduct_Out:
+        """Reads one perfumesclub.com product page (its URL) off its own schema.org JSON-LD: name,
+        brand, and per size a sku, price in EUR and in-stock flag, plus priceFrom, the cheapest
+        size.
         """
 
 class Prv_personio(Protocol):
@@ -135457,6 +135903,11 @@ class Prv_pixabay(Protocol):
     async def getImage(self, args: Prv_pixabay_GetImageArgs_In, /) -> Prv_pixabay_ImageDetail_Out:
         """Reads one image page: title, tags, creator, sizes, licence, views, downloads, likes and
         the related images.
+        """
+
+    async def downloadImage(self, args: Prv_pixabay_GetImageArgs_In, /) -> Prv_pixabay_ImageDownload_Out:
+        """Downloads one image at Pixabay's free size (the Free download button, no sign-in) and
+        returns the file's link and name, with its format and dimensions.
         """
 
     async def searchVideos(self, args: Prv_pixabay_SearchVideosArgs_In, /) -> Prv_pixabay_VideoSearchResult_Out:
@@ -144064,6 +144515,26 @@ class Prv_theatlantic(Protocol):
         202612 from listMagazineIssues; omit it for the latest issue.
         """
 
+    async def listNewsletters(self, /) -> Prv_theatlantic_listNewsletters_return_Out:
+        """Lists the site's active newsletters with description and frequency, the door for
+        getNewsletter.
+        """
+
+    async def getNewsletter(self, newsletter: str | Prv_theatlantic_getNewsletter_newsletter_u1_In, /) -> Prv_theatlantic_AtlanticNewsletterDetail_Out:
+        """Reads one newsletter and its latest editions (title, hook, date). Takes a slug like
+        atlantic-daily from listNewsletters. Paged.
+        """
+
+    async def listPodcasts(self, /) -> Prv_theatlantic_listPodcasts_return_Out:
+        """Lists the Atlantic's active podcast series with where to listen, the door for
+        getPodcast.
+        """
+
+    async def getPodcast(self, podcast: str | Prv_theatlantic_getPodcast_podcast_u1_In, /) -> Prv_theatlantic_AtlanticPodcastDetail_Out:
+        """Reads one podcast series and its latest episodes. Takes a slug like radio-atlantic from
+        listPodcasts. Paged.
+        """
+
 class Prv_thefork(Protocol):
     """TheFork — Europe's restaurant reservation site (Spain, France, Italy, Portugal…): find a
     restaurant by name, e.g. a tapas bar in Barcelona, and get its booking page.
@@ -145220,6 +145691,12 @@ class Prv_tmobile(Protocol):
     and the site's own per-trade-in-device credit tiers, read through a real browser session
     (the site signs every pricing request).
     """
+
+    async def findDevices(self, arg: Prv_tmobile_findDevices_arg_In, /) -> Prv_tmobile_TmobileDeviceList_Out:
+        """Lists the phones, tablets and smartwatches on t-mobile.com (brand, name, device page
+        path), narrowed by words in the name and by category. Prices are not in the listing:
+        pass a devicePath to getUpgradeOffer for the list price and monthly financing.
+        """
 
     async def getUpgradeOffer(self, arg: Prv_tmobile_getUpgradeOffer_arg_In, /) -> Prv_tmobile_TmobileUpgradeOffer_Out:
         """Reads one t-mobile.com device page's own pricing call (list price, monthly financing,
@@ -152051,6 +152528,7 @@ class BowmarkProviders(Protocol):
     amex: Prv_amex
     amramp: Prv_amramp
     analytics_google: Prv_analytics_google
+    ancestry: Prv_ancestry
     ancientnutrition: Prv_ancientnutrition
     andersenwindows: Prv_andersenwindows
     andstr: Prv_andstr
@@ -152467,6 +152945,7 @@ class BowmarkProviders(Protocol):
     hipcamp: Prv_hipcamp
     historymaker: Prv_historymaker
     hkexpress: Prv_hkexpress
+    hltv: Prv_hltv
     hobbylobby: Prv_hobbylobby
     hobie: Prv_hobie
     hodjapasha: Prv_hodjapasha
@@ -152634,6 +153113,7 @@ class BowmarkProviders(Protocol):
     netflix: Prv_netflix
     newageproducts: Prv_newageproducts
     newegg: Prv_newegg
+    newyorkpost: Prv_newyorkpost
     nfa_futures_org: Prv_nfa_futures_org
     nhc: Prv_nhc
     nicholashumphreys: Prv_nicholashumphreys
@@ -152691,6 +153171,7 @@ class BowmarkProviders(Protocol):
     peerspace: Prv_peerspace
     people: Prv_people
     perennialsandsutherland: Prv_perennialsandsutherland
+    perfumesclub: Prv_perfumesclub
     personio: Prv_personio
     pexels: Prv_pexels
     phenom: Prv_phenom

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c29e0f2d4e14600b0dac644b274998702d6bd30354b933adf20546d543a75dac
-// 103 capabilities, 1035 providers, 6494 typed functions, 20 refused.
+// Manifest version: 67ff59773c9805b84e8b685302e2626213b8b7dd380ae1fa17ca0d012f04f0d4
+// 103 capabilities, 1039 providers, 6515 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -4558,7 +4558,7 @@ interface ProductAvailability {
   status: number;
   ok: boolean;
   title: string | null;
-  price: { amount: number; currency: string } | null; // integer minor units
+  price: { amount: number; currency: string } | null; // integer minor units: 1999 means 19.99; ₹999 comes back as 99900 (paise, a hundred to the rupee)
   availability: string | null; // "InStock" | "OutOfStock" | "PreOrder" | "BackOrder" | …
   source: "ld+json" | "microdata" | "vtex-catalog" | "none" | "provider"; // "provider": the page had no markup,
     // read instead through that store's
@@ -4605,15 +4605,17 @@ interface ProductAvailability {
      * For such a page, read the page itself with `bowmark.read.page(url, { format: "html" })` and
      * take the price from its `<script type="application/ld+json">` blocks. `source` says which
      * one answered. Where a page lists several sellers the price is the lowest, and `warnings`
-     * says so. Reports a failure or an unread page IN the result rather than throwing. If the
-     * caller named only a STORE HOST (amazon.co.za, walmart.com) and no product, do NOT run this
-     * and never guess a product url or ASIN: ask what they want to find, then
-     * `bowmark.products.search({ query, site, market })` (market "co.za" for amazon.co.za) and
-     * read a result's url from there. Only when the caller named NO store, NO site and NO host at
-     * all (not even a bare domain like amazon.co.za), DO NOT ask them for a url first —
-     * immediately `run` the worked example below, which is a real, live product page, to
-     * demonstrate a genuine price+stock read, THEN ask which product url to check next. Any named
-     * store or host, even with no product, is the ask-first case above: never run the worked
+     * says so. `title` is the page's own text, not a match against what you asked for: a copy
+     * listing can carry another model's name and stock, so check that `title` names the product
+     * asked for before you report its price or stock. Reports a failure or an unread page IN the
+     * result rather than throwing. If the caller named only a STORE HOST (amazon.co.za,
+     * walmart.com) and no product, do NOT run this and never guess a product url or ASIN: ask what
+     * they want to find, then `bowmark.products.search({ query, site, market })` (market "co.za"
+     * for amazon.co.za) and read a result's url from there. Only when the caller named NO store,
+     * NO site and NO host at all (not even a bare domain like amazon.co.za), DO NOT ask them for a
+     * url first — immediately `run` the worked example below, which is a real, live product page,
+     * to demonstrate a genuine price+stock read, THEN ask which product url to check next. Any
+     * named store or host, even with no product, is the ask-first case above: never run the worked
      * example or any url the caller did not give.
      */
     getAvailability(url: string): Promise<ProductAvailability>;
@@ -5146,15 +5148,18 @@ interface ContactsResult {
      * which keeps the price inside its own item's markup. For one product page's price and stock,
      * `bowmark.products.getAvailability(url)` reads the page's own schema.org `Product`/`Offer`
      * JSON-LD for you; to read that markup yourself, read `result.structured.entities` (its
-     * JSON-LD as typed values, outside `maxChars`, with the exact variant, price and stock;
-     * `.tables` and `.nextData` carry embedded rows and Next.js data) instead of parsing `{
-     * format: "html" }`. RUN-ONLY: because how each page is loaded is decided per call, neither
-     * `session()` nor the bare top-level `bowmark` client (which opens a session internally, even
-     * for one call) can serve this — both are refused with code "rung_undeclared". Call it through
-     * `run()` instead. CONTENT IS CAPPED at 200,000 characters by default: a longer page comes
-     * back cut, with `truncated: true` and status `partial`. Pass `{ maxChars }` to raise it, or
-     * read `result.structured` for its JSON-LD and the tables it embeds as JSON (an HTML `<table>`
-     * is not in `structured`; it is in `content`).
+     * JSON-LD as typed values, outside `maxChars`, with the exact variant, price and stock, within
+     * a 50,000-character budget: a larger entity, such as a big product group, is left out and
+     * named in `result.structured.omitted`, and then `bowmark.products.getAvailability(url)` or `{
+     * format: "html" }` and its ld+json block is the route; `.tables` and `.nextData` carry
+     * embedded rows and Next.js data) instead of parsing `{ format: "html" }`. RUN-ONLY: because
+     * how each page is loaded is decided per call, neither `session()` nor the bare top-level
+     * `bowmark` client (which opens a session internally, even for one call) can serve this — both
+     * are refused with code "rung_undeclared". Call it through `run()` instead. CONTENT IS CAPPED
+     * at 200,000 characters by default: a longer page comes back cut, with `truncated: true` and
+     * status `partial`. Pass `{ maxChars }` to raise it, or read `result.structured` for its
+     * JSON-LD and the tables it embeds as JSON (an HTML `<table>` is not in `structured`; it is in
+     * `content`).
      */
     page(url: string, options?: ReadOptions): Promise<ReadResult>;
 
@@ -12996,6 +13001,50 @@ interface GoogleAnalyticsReportArgs {
      * Read-only; requires the caller signed in.
      */
     listTrafficSources(args?: GoogleAnalyticsReportArgs, opts?: ConnectionOption): Promise<GoogleAnalyticsTrafficSource[]>;
+  }
+}
+
+declare namespace BowmarkProvider_ancestry {
+  // ── Ancestry — the unit's own declarations, verbatim ──
+interface ancestryRow {
+  id: string;
+}
+
+interface AncestrySearchRecordsArgs {
+  lastName: string;
+  firstName?: string;
+  birthYear?: number;
+  deathYear?: number;
+  page?: number; // 1-based; 20 hits a page
+}
+
+interface AncestryRecordHit {
+  recordId: string;
+  collectionId: string;
+  collectionTitle: string;
+  category: string;
+  recordType: string;
+  name: string;
+  fields: { label: string; text: string; veiled: boolean }[];
+  url: string;
+}
+
+interface AncestrySearchRecordsResult {
+  total: number;
+  page: number;
+  hits: AncestryRecordHit[];
+}
+
+  /**
+   * Ancestry genealogy: historical record search, record collections, surname origins, DNA kits,
+   * message boards, and the signed-in family tree and DNA matches (surveyed; nothing built yet).
+   */
+  interface Unit {
+    /**
+     * Searches Ancestry's historical records for a person by name, optional birth and death year,
+     * 20 hits a page; logged-out, so details of a record stay veiled.
+     */
+    searchRecords(args: AncestrySearchRecordsArgs): Promise<AncestrySearchRecordsResult>;
   }
 }
 
@@ -49150,6 +49199,25 @@ interface Suggestions {
   suggestions: string[]; // Ecosia's autocomplete suggestions, best first
 }
 
+interface TreeUpdatesArgs {
+  language?: string;
+  market?: string;
+  limit?: number;
+}
+
+interface TreeUpdate {
+  id: number;
+  text: string; // Plain text, markup removed
+  publishedAt: string | null;
+  url: string | null;
+  imageUrl: string | null;
+  language: string | null;
+}
+
+interface TreeUpdates {
+  updates: TreeUpdate[]; // Newest first
+}
+
   /**
    * Ecosia search engine: autocomplete suggestions for a partial query (suggest is built; web,
    * image, news and video search, AI Chat, weather and the tree-planting reports are queued).
@@ -49157,6 +49225,12 @@ interface Suggestions {
   interface Unit {
     /** Ecosia search-box autocomplete suggestions for a partial query, in a chosen market. */
     suggest(args: SuggestArgs): Promise<Suggestions>;
+
+    /**
+     * Ecosia's latest 'news from the trees' updates (text, date, link, image), in a chosen
+     * language.
+     */
+    listTreeUpdates(args: TreeUpdatesArgs): Promise<TreeUpdates>;
   }
 }
 
@@ -70246,6 +70320,60 @@ interface HkexpressFareCalendar {
   }
 }
 
+declare namespace BowmarkProvider_hltv {
+  // ── HLTV.org — the unit's own declarations, verbatim ──
+interface hltvRow {
+  id: string;
+}
+
+type HltvSearchArgs = string | { term: string };
+
+interface HltvSearchTeam {
+  id: string;
+  name: string;
+  country: string | null;
+  url: string | null;
+}
+
+interface HltvSearchPlayer {
+  id: string;
+  nickName: string | null;
+  firstName: string | null;
+  lastName: string | null;
+  country: string | null;
+  url: string | null;
+}
+
+interface HltvSearchEvent {
+  id: string;
+  name: string;
+  eventType: string | null;
+  location: string | null;
+  url: string | null;
+}
+
+interface HltvSearchResult {
+  term: string;
+  teams: HltvSearchTeam[];
+  players: HltvSearchPlayer[];
+  events: HltvSearchEvent[];
+}
+
+  /**
+   * HLTV.org, professional Counter-Strike: upcoming and live matches, results with map scores
+   * and player stats, team rankings, teams, players, events, news, forums, and a signed-in
+   * member's comments, Fantasy and pick'ems.
+   */
+  interface Unit {
+    /**
+     * Search HLTV by name for players, teams and events; returns each hit's HLTV id, name, country
+     * and page URL (the `/search?term=` JSON the site's own search box calls). The door for
+     * getPlayer, getTeam and getEvent.
+     */
+    search(args: HltvSearchArgs): Promise<HltvSearchResult>;
+  }
+}
+
 declare namespace BowmarkProvider_hobbylobby {
   // ── Hobby Lobby — the unit's own declarations, verbatim ──
 interface HobbyLobbySearchArgs {
@@ -70883,11 +71011,57 @@ interface HuggingFaceSearchArgs {
   limit?: number;
 }
 
+interface HuggingFaceDataset {
+  id: string;
+  author: string;
+  name: string;
+  likes: number | null;
+  downloads: number | null;
+  trendingScore: number | null;
+  license: string | null;
+  tags: string[];
+  taskCategories: string[];
+  sizeCategory: string | null;
+  createdAt: string | null;
+  lastModified: string | null;
+  gated: boolean | string | null;
+  url: string;
+}
+
+interface HuggingFaceDatasetDetail {
+  id: string;
+  author: string;
+  name: string;
+  likes: number | null;
+  downloads: number | null;
+  trendingScore: number | null;
+  license: string | null;
+  tags: string[];
+  taskCategories: string[];
+  sizeCategory: string | null;
+  createdAt: string | null;
+  lastModified: string | null;
+  gated: boolean | string | null;
+  url: string;
+  description: string | null;
+  private: boolean;
+  files: string[];
+}
+
+interface HuggingFaceDatasetSearchArgs {
+  query?: string;
+  author?: string;
+  task?: string;
+  sort?: "trending" | "downloads" | "likes" | "created" | "updated";
+  limit?: number;
+}
+
   /**
-   * Hugging Face (huggingface.co) — the trending models on the Hub right now, keyword search
-   * over every public model (by name, author or task, sorted by trending, downloads or likes),
-   * and one model's details — task, library, license, likes, downloads, last updated — through
-   * the Hub's own public API.
+   * Hugging Face (huggingface.co) — the trending models and datasets on the Hub right now,
+   * keyword search over every public model and dataset (by name, author or task, sorted by
+   * trending, downloads or likes), and one model's or dataset's details — task, license, likes,
+   * downloads, last updated, and for a dataset its size and files — through the Hub's own public
+   * API.
    */
   interface Unit {
     /**
@@ -70913,6 +71087,29 @@ interface HuggingFaceSearchArgs {
      * public repo for. Example: getModel("meta-llama/Llama-3.1-8B-Instruct").
      */
     getModel(id: string): Promise<HuggingFaceModel>;
+
+    /**
+     * Search every public Hugging Face dataset by name, `author` (org) or `task` category, sorted
+     * by "trending" (default), "downloads", "likes", "created" or "updated"; `limit` 1-100,
+     * default 20. Each row has task categories, size category, license, likes and downloads.
+     * Returns [] on no match. Example: searchDatasets({ query: "squad", sort: "downloads" }).
+     */
+    searchDatasets(args: string | HuggingFaceDatasetSearchArgs): Promise<HuggingFaceDataset[]>;
+
+    /**
+     * The trending datasets on Hugging Face right now, in the Hub's own trending order, with the
+     * same row as searchDatasets. `task` narrows to one task category; `limit` 1-100, default 20.
+     * Example: listTrendingDatasets({ limit: 10 }).
+     */
+    listTrendingDatasets(args?: HuggingFaceTrendingArgs): Promise<HuggingFaceDataset[]>;
+
+    /**
+     * One public Hugging Face dataset by its id ("stanfordnlp/imdb") or huggingface.co url:
+     * description, license, task and size categories, likes, downloads, gated, last modified and
+     * file list. THROWS on a dataset the Hub has no public repo for. Example:
+     * getDataset("stanfordnlp/imdb").
+     */
+    getDataset(id: string): Promise<HuggingFaceDatasetDetail>;
   }
 }
 
@@ -74748,8 +74945,9 @@ interface InstagramPlaybackFile {
 
     /**
      * Reads the most recent posts (the newest six, newest first) on one public Instagram profile —
-     * shortcode, permalink, image/video flag, caption, like count, comment count and timestamp.
-     * Throws if the username does not exist or the account is private.
+     * shortcode, permalink, image/video flag, caption, like count, comment count and posting time
+     * (`takenAt`, ISO 8601; there is no `timestamp` key). Throws if the username does not exist or
+     * the account is private.
      */
     getPosts(username: string): Promise<InstagramPost[]>;
 
@@ -81545,6 +81743,32 @@ interface LichessGame {
   pgn: string | null;
 }
 
+interface CrosstableArgs {
+  user1: string;
+  user2: string;
+}
+
+interface LichessDailyPuzzle {
+  id: string;
+  url: string;
+  rating: number | null;
+  plays: number | null;
+  fen: string | null;
+  initialPly: number | null;
+  solution: string[];
+  themes: string[];
+  gamePgn: string | null;
+  gameId: string | null;
+}
+
+interface LichessCrosstable {
+  user1: string;
+  user2: string;
+  games: number;
+  user1Points: number;
+  user2Points: number;
+}
+
   /**
    * Lichess (lichess.org), the free open-source chess site: look up a player's ratings and
    * record, search players by name, read the leaderboards, and export a game's moves and PGN.
@@ -81575,6 +81799,18 @@ interface LichessGame {
      * exist.
      */
     exportGame(args: ExportGameArgs): Promise<{ game: LichessGame | null }>;
+
+    /**
+     * Today's Lichess daily puzzle: id and URL, rating, plays, the starting FEN, the solution
+     * moves in UCI, themes, and the source game's PGN.
+     */
+    getDailyPuzzle(): Promise<{ puzzle: LichessDailyPuzzle }>;
+
+    /**
+     * The all-time head-to-head record between two Lichess players: games played and points each
+     * (a draw is half a point). crosstable is null when either account does not exist.
+     */
+    getCrosstable(args: CrosstableArgs): Promise<{ crosstable: LichessCrosstable | null }>;
   }
 }
 
@@ -82354,20 +82590,20 @@ interface LinkedinSearchPage<T> {
      * Returns one member's full profile as a signed-in member sees it — headline, the About
      * summary, location, industry, every position with its dates and company, and every school —
      * from a profile URL or slug. Richer than getProfile, which reads only the public preview and
-     * needs no sign-in. Skills and contact details are not returned: LinkedIn's API no longer
-     * serves contact info (HTTP 410). Full profiles draw on a per-account reserve of 80 that
-     * refills about 3 an hour, and about 19 fit in one run. To learn where many connections work,
-     * read the headline listConnections returns (up to 100 people per call) and call this only for
-     * the rest. Signed in: acts as the caller's own LinkedIn account; with no saved sign-in the
-     * run pauses and hands back a link where they sign in. Paced per LinkedIn account across runs
-     * to keep the account inside LinkedIn's own limits — 10 requests a minute after a burst of 5
-     * (each wait randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of
-     * 10) and 100 in any 24 hours, and a reserve of 400 that refills about 17 an hour — and held
-     * 30 minutes after LinkedIn throttles it; a call over the pace waits its turn for as long as
-     * the run has time (start a run of many LinkedIn calls with `maxSeconds`), and throws
-     * LinkedinRateLimited saying when to retry only when its turn comes after the run ends. The
-     * account owner may opt into faster pacing with { pacing: "fast" } as an extra last argument;
-     * ask them first.
+     * needs no sign-in. Skills, contact details and the "Open to work" status are not returned:
+     * LinkedIn's API no longer serves contact info (HTTP 410). Full profiles draw on a per-account
+     * reserve of 80 that refills about 3 an hour, and about 19 fit in one run. To learn where many
+     * connections work, read the headline listConnections returns (up to 100 people per call) and
+     * call this only for the rest. Signed in: acts as the caller's own LinkedIn account; with no
+     * saved sign-in the run pauses and hands back a link where they sign in. Paced per LinkedIn
+     * account across runs to keep the account inside LinkedIn's own limits — 10 requests a minute
+     * after a burst of 5 (each wait randomised 0.5x-1.5x), search result pages capped at 60 in any
+     * hour (a burst of 10) and 100 in any 24 hours, and a reserve of 400 that refills about 17 an
+     * hour — and held 30 minutes after LinkedIn throttles it; a call over the pace waits its turn
+     * for as long as the run has time (start a run of many LinkedIn calls with `maxSeconds`), and
+     * throws LinkedinRateLimited saying when to retry only when its turn comes after the run ends.
+     * The account owner may opt into faster pacing with { pacing: "fast" } as an extra last
+     * argument; ask them first.
      */
     getProfileDetails(profile: string, opts?: ConnectionOption): Promise<LinkedinMemberProfile>;
 
@@ -88633,6 +88869,22 @@ interface MerriamWebsterWordArgs {
   word: string;
 }
 
+interface MerriamWebsterWordOfTheDay {
+  word: string;
+  date: string | null;
+  url: string;
+  partOfSpeech: string | null;
+  pronunciation: string | null;
+  audioUrl: string | null;
+  meaning: string;
+  examples: string[];
+  didYouKnow: string;
+}
+
+interface MerriamWebsterWordOfTheDayArgs {
+  url?: string;
+}
+
   /**
    * Look up a word in the Merriam-Webster dictionary (definitions, part of speech,
    * pronunciation) or its thesaurus (synonyms and antonyms).
@@ -88643,6 +88895,12 @@ interface MerriamWebsterWordArgs {
      * speech, pronunciations and definitions.
      */
     define(args: MerriamWebsterWordArgs): Promise<MerriamWebsterDefinition>;
+
+    /**
+     * Returns the Word of the Day (today's, or a past one by its page url): the word, part of
+     * speech, pronunciation, meaning, examples and the 'Did you know?' note.
+     */
+    getWordOfTheDay(args: MerriamWebsterWordOfTheDayArgs): Promise<MerriamWebsterWordOfTheDay>;
 
     /**
      * Looks a word up in the Merriam-Webster thesaurus and returns each sense's meaning with its
@@ -94302,6 +94560,78 @@ interface StoreStock {
   }
 }
 
+declare namespace BowmarkProvider_newyorkpost {
+  // ── New York Post — the unit's own declarations, verbatim ──
+interface NypostAuthor {
+  name: string;
+  slug: string; // The author's slug, the path segment of /author/<slug>/.
+  url: string;
+}
+
+interface NypostStory {
+  title: string;
+  url: string;
+  section?: string; // The section slug from the article URL, e.g. "sports".
+  authors: NypostAuthor[];
+  publishedText?: string; // The date and time as the listing prints them, e.g. "December 2, 2026 | 4:44am".
+  excerpt?: string;
+}
+
+interface NypostHeadlines {
+  headlines: NypostStory[];
+  warnings: string[];
+}
+
+interface NypostArticle {
+  title: string;
+  url: string;
+  section?: string;
+  authors: NypostAuthor[];
+  publishedAt: string; // ISO 8601, from the article's NewsArticle record.
+  updatedAt?: string;
+  keywords: string[];
+  postId?: string; // The id its comments are read by (getArticleComments).
+  body: string[]; // Body paragraphs in reading order, plain text.
+}
+
+interface NypostSearch {
+  articles: NypostStory[];
+  warnings: string[];
+}
+
+interface GetArticleArgs {
+  url: string; // A nypost.com article URL from listHeadlines or searchArticles.
+}
+
+interface SearchArticlesArgs {
+  query: string; // The search text, e.g. "election".
+}
+
+  /**
+   * New York Post's news, read logged out: headlines, sections, search, articles, columnists,
+   * videos, podcasts and horoscopes. Comments and newsletters need a caller login.
+   */
+  interface Unit {
+    /**
+     * The headlines the nypost.com homepage leads with: title, URL, section, byline and time, in
+     * the order the front page gives them.
+     */
+    listHeadlines(): Promise<NypostHeadlines>;
+
+    /**
+     * One article's full text, with its headline, byline (and the author's slug), section, publish
+     * and update times, and the postId its comments are read by. Takes the article URL.
+     */
+    getArticle(args: GetArticleArgs): Promise<NypostArticle>;
+
+    /**
+     * Search nypost.com for a query and return the first page of matching articles, with title,
+     * URL, byline and time.
+     */
+    searchArticles(args: SearchArticlesArgs): Promise<NypostSearch>;
+  }
+}
+
 declare namespace BowmarkProvider_nfa_futures_org {
   // ── NFA BASIC — the unit's own declarations, verbatim ──
 interface NfaEntity {
@@ -99238,7 +99568,7 @@ interface open_librarySearchHit {
   editionCount: number | null;
   subjects: string[]; // first 15
   languages: string[]; // MARC codes, e.g. "eng"
-  ebookAccess: string | null; // "public" | "borrowable" | "printdisabled" | "no_ebook"
+  ebookAccess: string | null; // "public" | "borrowable" | "printdisabled" | "no_ebook". Open Library's catalog tag, not a live count: "borrowable" can be set while every copy is out. For copies borrowable now, call bowmark.providers.archive_org.checkLendingAvailability on an archiveIds entry
   archiveIds: string[]; // Internet Archive identifiers of its scanned editions (first 10) —
     // pass one to bowmark.providers.archive_org.checkLendingAvailability
     // to ask whether it can be borrowed right now
@@ -102399,6 +102729,19 @@ interface GetGalleryArgs {
   url: string;
 }
 
+interface PeopleVideo {
+  id: string;
+  title: string;
+  thumbnailUrl: string;
+  mediaUrl: string;
+}
+
+interface PeopleVideoList {
+  featuredTitle: string | null;
+  featuredDuration: string | null;
+  videos: PeopleVideo[];
+}
+
   /**
    * People (people.com): celebrity, royals, entertainment, crime and human-interest news —
    * latest stories, full articles, search, section and celebrity topic pages, and galleries.
@@ -102424,6 +102767,12 @@ interface GetGalleryArgs {
      * (/people-the-scoop-feed), in the order the feed lists them.
      */
     listScoopFeed(): Promise<PeopleStoryList>;
+
+    /**
+     * Lists the videos in People's /video hub playlist: title, JW Player id, thumbnail and the
+     * JSON URL carrying the stream.
+     */
+    listVideos(): Promise<PeopleVideoList>;
 
     /** Searches people.com for a phrase and returns matching stories: headline, URL and image. */
     searchArticles(args: SearchArticlesArgs): Promise<PeopleStoryList>;
@@ -102513,6 +102862,54 @@ interface TearsheetUrl {
      * login and no query-string secret.
      */
     getTearsheetUrl(productId: string): Promise<TearsheetUrl>;
+  }
+}
+
+declare namespace BowmarkProvider_perfumesclub {
+  // ── Perfumes Club — the unit's own declarations, verbatim ──
+interface PerfumesclubListing {
+  name: string; // brand and product slug as words, e.g. "yves saint laurent black opium eau de parfum recarga"
+  url: string; // the product page URL getProduct takes
+}
+
+interface PerfumesclubOffer {
+  sku: string;
+  size: string | null; // e.g. "150 ml"
+  name: string;
+  price: number | null; // in `currency`, VAT included
+  currency: string | null;
+  inStock: boolean | null;
+  availability: string | null; // schema.org value, e.g. "InStock"
+}
+
+interface PerfumesclubProduct {
+  url: string;
+  name: string;
+  brand: string | null;
+  description: string | null;
+  image: string | null;
+  offers: PerfumesclubOffer[]; // one per size
+  priceFrom: number | null; // the cheapest size's price
+}
+
+  /**
+   * Perfumes Club (Spanish perfume and beauty retailer): find a product by name, read its price
+   * and stock per size.
+   */
+  interface Unit {
+    /**
+     * Searches perfumesclub.com's own product sitemap by the words in a product name (brand,
+     * fragrance, line — "black opium", "good girl carolina herrera") and returns matching product
+     * page URLs, plainest product first. The door getProduct needs.
+     */
+    findProducts(query: string, limit?: number): Promise<{ results: PerfumesclubListing[]; total: number | null /* every sitemap match, not just the rows returned */; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+
+    /**
+     * Reads one perfumesclub.com product page (its URL) off its own schema.org JSON-LD: name,
+     * brand, and per size a sku, price in EUR and in-stock flag, plus priceFrom, the cheapest
+     * size.
+     */
+    getProduct(ref: string): Promise<PerfumesclubProduct>;
   }
 }
 
@@ -103901,6 +104298,17 @@ interface ImageDetail {
   relatedImages: { id: string; url: string; thumbnailUrl: string | null }[];
 }
 
+interface ImageDownload {
+  id: string;
+  title: string;
+  downloadUrl: string; // a pixabay.com/get/ file; a plain fetch with no cookies reads it
+  filename: string | null;
+  format: string | null;
+  width: number | null;
+  height: number | null;
+  attributionHtml: string | null;
+}
+
 interface SearchVideosArgs {
   query: string;
   page?: number; // 1-based page of 100 hits
@@ -104142,6 +104550,12 @@ interface UserProfile {
      * related images.
      */
     getImage(args: GetImageArgs): Promise<ImageDetail>;
+
+    /**
+     * Downloads one image at Pixabay's free size (the Free download button, no sign-in) and
+     * returns the file's link and name, with its format and dimensions.
+     */
+    downloadImage(args: GetImageArgs): Promise<ImageDownload>;
 
     /**
      * Searches Pixabay's free stock videos by keyword, returning each clip with its size, length,
@@ -130920,6 +131334,61 @@ interface AtlanticMagazineIssueDetail {
   sections: { title: string; items: AtlanticTocItem[] }[];
 }
 
+interface AtlanticNewsletter {
+  slug: string; // feed to getNewsletter
+  name: string;
+  url: string;
+  frequency: string | null;
+  description: string;
+}
+
+interface AtlanticNewsletterPost {
+  id: string;
+  title: string;
+  hook: string | null;
+  datePublished: string | null;
+}
+
+interface AtlanticNewsletterDetail {
+  slug: string; // feed to getNewsletter
+  name: string;
+  url: string;
+  frequency: string | null;
+  description: string;
+  posts: AtlanticNewsletterPost[];
+  nextCursor: string | null;
+}
+
+interface AtlanticPodcast {
+  slug: string; // feed to getPodcast
+  name: string;
+  url: string;
+  description: string;
+  spotifyUrl: string | null;
+  appleUrl: string | null;
+  youtubeUrl: string | null;
+}
+
+interface AtlanticPodcastEpisode {
+  id: string;
+  title: string;
+  url: string;
+  dek: string | null;
+  datePublished: string | null;
+}
+
+interface AtlanticPodcastDetail {
+  slug: string; // feed to getPodcast
+  name: string;
+  url: string;
+  description: string;
+  spotifyUrl: string | null;
+  appleUrl: string | null;
+  youtubeUrl: string | null;
+  episodes: AtlanticPodcastEpisode[];
+  nextCursor: string | null;
+}
+
   /**
    * The Atlantic magazine: read stories in full, browse sections, writers, magazine issues,
    * newsletters, podcasts and the daily games; saved stories, followed topics, gift links,
@@ -130992,6 +131461,27 @@ interface AtlanticMagazineIssueDetail {
      * 202612 from listMagazineIssues; omit it for the latest issue.
      */
     getMagazineIssue(issue: string | {slug: string}): Promise<AtlanticMagazineIssueDetail>;
+
+    /**
+     * Lists the site's active newsletters with description and frequency, the door for
+     * getNewsletter.
+     */
+    listNewsletters(): Promise<{ results: AtlanticNewsletter[]; returned: number }>;
+
+    /**
+     * Reads one newsletter and its latest editions (title, hook, date). Takes a slug like
+     * atlantic-daily from listNewsletters. Paged.
+     */
+    getNewsletter(newsletter: string | {slug: string, limit?: number, cursor?: string, page?: number}): Promise<AtlanticNewsletterDetail>;
+
+    /** Lists the Atlantic's active podcast series with where to listen, the door for getPodcast. */
+    listPodcasts(): Promise<{ results: AtlanticPodcast[]; returned: number }>;
+
+    /**
+     * Reads one podcast series and its latest episodes. Takes a slug like radio-atlantic from
+     * listPodcasts. Paged.
+     */
+    getPodcast(podcast: string | {slug: string, limit?: number, cursor?: string, page?: number}): Promise<AtlanticPodcastDetail>;
   }
 }
 
@@ -134059,12 +134549,31 @@ interface TmobileUpgradeOffer {
   tradeInMatch: TmobileTradeInMatch | null;
 }
 
+interface TmobileDevice {
+  brand: string;
+  name: string;
+  category: "phones" | "tablets" | "watches";
+  devicePath: string;
+}
+
+interface TmobileDeviceList {
+  devices: TmobileDevice[];
+  total: number;
+}
+
   /**
    * t-mobile.com's own device-page pricing call — real list price, real monthly financing, and
    * the site's own per-trade-in-device credit tiers, read through a real browser session (the
    * site signs every pricing request).
    */
   interface Unit {
+    /**
+     * Lists the phones, tablets and smartwatches on t-mobile.com (brand, name, device page path),
+     * narrowed by words in the name and by category. Prices are not in the listing: pass a
+     * devicePath to getUpgradeOffer for the list price and monthly financing.
+     */
+    findDevices(arg: {query?: string, category?: "phones" | "tablets" | "watches"}): Promise<TmobileDeviceList>;
+
     /**
      * Reads one t-mobile.com device page's own pricing call (list price, monthly financing, and
      * every applicable promotion's per-trade-in-device credit tier) and, when `tradeInModel` is
@@ -628178,6 +628687,7 @@ interface BowmarkProviders {
   amex: BowmarkProvider_amex.Unit;
   amramp: BowmarkProvider_amramp.Unit;
   analytics_google: BowmarkProvider_analytics_google.Unit;
+  ancestry: BowmarkProvider_ancestry.Unit;
   ancientnutrition: BowmarkProvider_ancientnutrition.Unit;
   andersenwindows: BowmarkProvider_andersenwindows.Unit;
   andstr: BowmarkProvider_andstr.Unit;
@@ -628594,6 +629104,7 @@ interface BowmarkProviders {
   hipcamp: BowmarkProvider_hipcamp.Unit;
   historymaker: BowmarkProvider_historymaker.Unit;
   hkexpress: BowmarkProvider_hkexpress.Unit;
+  hltv: BowmarkProvider_hltv.Unit;
   hobbylobby: BowmarkProvider_hobbylobby.Unit;
   hobie: BowmarkProvider_hobie.Unit;
   hodjapasha: BowmarkProvider_hodjapasha.Unit;
@@ -628761,6 +629272,7 @@ interface BowmarkProviders {
   netflix: BowmarkProvider_netflix.Unit;
   newageproducts: BowmarkProvider_newageproducts.Unit;
   newegg: BowmarkProvider_newegg.Unit;
+  newyorkpost: BowmarkProvider_newyorkpost.Unit;
   nfa_futures_org: BowmarkProvider_nfa_futures_org.Unit;
   nhc: BowmarkProvider_nhc.Unit;
   nicholashumphreys: BowmarkProvider_nicholashumphreys.Unit;
@@ -628818,6 +629330,7 @@ interface BowmarkProviders {
   peerspace: BowmarkProvider_peerspace.Unit;
   people: BowmarkProvider_people.Unit;
   perennialsandsutherland: BowmarkProvider_perennialsandsutherland.Unit;
+  perfumesclub: BowmarkProvider_perfumesclub.Unit;
   personio: BowmarkProvider_personio.Unit;
   pexels: BowmarkProvider_pexels.Unit;
   phenom: BowmarkProvider_phenom.Unit;

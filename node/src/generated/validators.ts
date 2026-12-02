@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: c29e0f2d4e14600b0dac644b274998702d6bd30354b933adf20546d543a75dac
-// 6466 checked, 20 unchecked.
+// Manifest version: 67ff59773c9805b84e8b685302e2626213b8b7dd380ae1fa17ca0d012f04f0d4
+// 6487 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "c29e0f2d4e14600b0dac644b274998702d6bd30354b933adf20546d543a75dac",
+  "version": "67ff59773c9805b84e8b685302e2626213b8b7dd380ae1fa17ca0d012f04f0d4",
   "units": {
     "address_validation": {
       "defs": {
@@ -5598,8 +5598,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "e052930dc363aa3c",
-        "getAvailability": "420c5fa8b11532ac"
+        "search": "4b311f6f89602992",
+        "getAvailability": "349e9ae30ccd7b8f"
       }
     },
     "promocodes": {
@@ -17319,6 +17319,65 @@ export const VALIDATORS: ValidatorTable = {
         "listProperties": "fb435af20ef75431",
         "getOverview": "13fad3a4eca1d8de",
         "listTrafficSources": "965943f4859eaf73"
+      }
+    },
+    "providers.ancestry": {
+      "defs": {
+        "AncestrySearchRecordsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "lastName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "firstName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "birthYear",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "deathYear",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchRecords": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AncestrySearchRecordsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchRecords": "7a1edba48b002f74"
       }
     },
     "providers.ancientnutrition": {
@@ -66732,6 +66791,32 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "TreeUpdatesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "language",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "market",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -66744,10 +66829,21 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "listTreeUpdates": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TreeUpdatesArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "suggest": "b35d3ec1cdd52c2b"
+        "suggest": "1afbad559a40fba7",
+        "listTreeUpdates": "52e5cc7c3bca90d1"
       }
     },
     "providers.edmunds": {
@@ -96639,6 +96735,45 @@ export const VALIDATORS: ValidatorTable = {
         "listRoutes": "e02046ca8484bd7c"
       }
     },
+    "providers.hltv": {
+      "defs": {
+        "HltvSearchArgs": {
+          "k": "union",
+          "of": [
+            {
+              "k": "string"
+            },
+            {
+              "k": "object",
+              "props": [
+                {
+                  "name": "term",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvSearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "50dc75391b243edc"
+      }
+    },
     "providers.hobbylobby": {
       "defs": {
         "HobbyLobbySearchArgs": {
@@ -97273,6 +97408,68 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.huggingface": {
       "defs": {
+        "HuggingFaceDatasetSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "author",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "task",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "trending"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "downloads"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "likes"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "created"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "updated"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "HuggingFaceSearchArgs": {
           "k": "object",
           "props": [
@@ -97392,12 +97589,52 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "searchDatasets": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "HuggingFaceDatasetSearchArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listTrendingDatasets": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFaceTrendingArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getDataset": [
+          {
+            "name": "id",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "listTrendingModels": "fa33def565599cd3",
-        "searchModels": "02d93c7914ea86c6",
-        "getModel": "2e69f13f7ee6c0dd"
+        "listTrendingModels": "0c03576df7d6827c",
+        "searchModels": "a1233cd616f7273f",
+        "getModel": "6f3b1e197ef60245",
+        "searchDatasets": "d36e2b5f529794d2",
+        "listTrendingDatasets": "5edc1577056aebad",
+        "getDataset": "4666862d26e45452"
       }
     },
     "providers.humana_directory": {
@@ -114715,6 +114952,25 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.lichess": {
       "defs": {
+        "CrosstableArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "user1",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "user2",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "ExportGameArgs": {
           "k": "object",
           "props": [
@@ -114865,13 +115121,26 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "getDailyPuzzle": [],
+        "getCrosstable": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CrosstableArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchPlayers": "a85161290237a3ee",
-        "getUser": "843487d2850b06f3",
-        "topPlayers": "e9e89c34c10489f4",
-        "exportGame": "da6f68cd59505a6e"
+        "searchPlayers": "2364bd1fe7e15ff2",
+        "getUser": "3b15d9d5b724514e",
+        "topPlayers": "ad020e1effacf983",
+        "exportGame": "6dda558b868cea76",
+        "getDailyPuzzle": "3c8371bb3da8a405",
+        "getCrosstable": "26f6793b1eb98833"
       }
     },
     "providers.lime": {
@@ -125053,6 +125322,18 @@ export const VALIDATORS: ValidatorTable = {
               "optional": false
             }
           ]
+        },
+        "MerriamWebsterWordOfTheDayArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -125062,6 +125343,16 @@ export const VALIDATORS: ValidatorTable = {
             "schema": {
               "k": "ref",
               "name": "MerriamWebsterWordArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getWordOfTheDay": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MerriamWebsterWordOfTheDayArgs"
             },
             "optional": false
           }
@@ -125078,8 +125369,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "define": "f12244e0dc17216a",
-        "thesaurus": "6398aec77e5c036d"
+        "define": "35373fe434b720f5",
+        "getWordOfTheDay": "e20328daae7560bc",
+        "thesaurus": "7ec0d8b4aed62171"
       }
     },
     "providers.metlife": {
@@ -134302,6 +134594,62 @@ export const VALIDATORS: ValidatorTable = {
         "checkStock": "33092f53ce9cf387"
       }
     },
+    "providers.newyorkpost": {
+      "defs": {
+        "GetArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "SearchArticlesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listHeadlines": [],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetArticleArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchArticlesArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listHeadlines": "523be82dcb6c1d5b",
+        "getArticle": "993cedc19da94409",
+        "searchArticles": "5d8092b0423c273c"
+      }
+    },
     "providers.nfa_futures_org": {
       "defs": {},
       "functions": {
@@ -141952,8 +142300,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "5f063208fb0fbd67",
-        "getWork": "f3e57d606e969796"
+        "search": "6820916da9b0eada",
+        "getWork": "b4360a7585cf661d"
       }
     },
     "providers.openai": {
@@ -146142,6 +146490,7 @@ export const VALIDATORS: ValidatorTable = {
           }
         ],
         "listScoopFeed": [],
+        "listVideos": [],
         "searchArticles": [
           {
             "name": "args",
@@ -146185,15 +146534,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listLatestNews": "5fd8ca6717f25216",
-        "getArticle": "1e054483da248299",
-        "listSectionArticles": "f8b1c9edf8d64d47",
-        "listScoopFeed": "5fd8ca6717f25216",
-        "searchArticles": "c7c724d3916f5e21",
-        "listSections": "dd96b6cc9649d200",
-        "getCelebrity": "670ada5f0c1c55b5",
-        "searchCelebrities": "8f65c693e9c67c36",
-        "getGallery": "eb5706e404f9bfda"
+        "listLatestNews": "2556650b1f499bdc",
+        "getArticle": "3f057e03f8111724",
+        "listSectionArticles": "1808859549765f73",
+        "listScoopFeed": "2556650b1f499bdc",
+        "listVideos": "5b2ae6bffff15fdc",
+        "searchArticles": "c9d3321534bb1da3",
+        "listSections": "ee7f158b5c0403d4",
+        "getCelebrity": "8c8fce25a2cfe1d1",
+        "searchCelebrities": "13ba02f091876055",
+        "getGallery": "0053aea62d8d565e"
       }
     },
     "providers.perennialsandsutherland": {
@@ -146247,6 +146597,40 @@ export const VALIDATORS: ValidatorTable = {
         "searchRugs": "ad6d421d775338f6",
         "getRugVariant": "919ac0b5cfcbca30",
         "getTearsheetUrl": "cd4f885b17ca395b"
+      }
+    },
+    "providers.perfumesclub": {
+      "defs": {},
+      "functions": {
+        "findProducts": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "ref",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "findProducts": "50a2668fce712fb2",
+        "getProduct": "6b7c4963ad33b356"
       }
     },
     "providers.personio": {
@@ -148898,6 +149282,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "downloadImage": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetImageArgs"
+            },
+            "optional": false
+          }
+        ],
         "searchVideos": [
           {
             "name": "args",
@@ -149019,21 +149413,22 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchImages": "40233ee3bf8f4d74",
-        "getImage": "74cc09caf04f6b48",
-        "searchVideos": "a976b3891f5e781c",
-        "listPopularSearches": "6c7e9b7126d5fbc8",
-        "search3dModels": "5dfdf7876bac6d8a",
-        "getVideo": "56014dc2cb2b026d",
-        "searchMusic": "d57fc0174e20fbd6",
-        "searchSoundEffects": "d57fc0174e20fbd6",
-        "getAudio": "1db64311a42993da",
-        "downloadVideo": "b9ed22d6a936bad5",
-        "downloadAudio": "d4322a1de52ede6d",
-        "listUserMedia": "6d1edbfebd2f5351",
-        "getUser": "31d69aa61610c074",
-        "signup": "8cc038e5ffa01395",
-        "confirmSignup": "faa9beec36c256c2"
+        "searchImages": "c1d04ca9ff2e2f9f",
+        "getImage": "9762af1576db9573",
+        "downloadImage": "9e0a83ae0f426729",
+        "searchVideos": "e7911671fbc5e272",
+        "listPopularSearches": "2fc438c5dba70163",
+        "search3dModels": "e2e863709652b51b",
+        "getVideo": "7ace107f58183309",
+        "searchMusic": "b05249702c784957",
+        "searchSoundEffects": "b05249702c784957",
+        "getAudio": "35c48fb004893896",
+        "downloadVideo": "a91a6ff1147b553f",
+        "downloadAudio": "ca5934cfec90d278",
+        "listUserMedia": "54379e5e02b8c14e",
+        "getUser": "12b44ffd7575e4f4",
+        "signup": "299e30a6097c9f8f",
+        "confirmSignup": "7704b49e84de595d"
       }
     },
     "providers.pizzahut": {
@@ -188936,22 +189331,122 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "listNewsletters": [],
+        "getNewsletter": [
+          {
+            "name": "newsletter",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "slug",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "limit",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "cursor",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "page",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listPodcasts": [],
+        "getPodcast": [
+          {
+            "name": "podcast",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "slug",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "limit",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "cursor",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "page",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchArticles": "2121e3526d49c939",
-        "getArticle": "a5593cd6bf63a3b2",
-        "listLatestArticles": "4bdbaa3a67a328ba",
-        "listSections": "5b0b0ac955f56441",
-        "browseSection": "fe52201e29b74c5b",
-        "searchAuthors": "e1d06bc3c3b60080",
-        "getAuthor": "b32ff8f923016cf8",
-        "listMostPopular": "4bdbaa3a67a328ba",
-        "browseTopic": "79b0fa6bd52a24c4",
-        "browseCategory": "0ea812d6c9b2276f",
-        "getRelatedArticles": "fad0386d94464fa2",
-        "listMagazineIssues": "e46c43670ca8350c",
-        "getMagazineIssue": "df47c5ce1d2811d5"
+        "searchArticles": "d98c8679f6a2a7e4",
+        "getArticle": "534251f426088447",
+        "listLatestArticles": "68386690a0190d84",
+        "listSections": "5047ef6930c9e43e",
+        "browseSection": "247606a5c74c3d07",
+        "searchAuthors": "501791cf04d53efd",
+        "getAuthor": "dff8baf73d6a1d6a",
+        "listMostPopular": "68386690a0190d84",
+        "browseTopic": "6ad142de6dd42703",
+        "browseCategory": "4fb0c9add1615513",
+        "getRelatedArticles": "d8b8804690a97636",
+        "listMagazineIssues": "1adf432657474b6b",
+        "getMagazineIssue": "0fb6ad176d165af7",
+        "listNewsletters": "532ab5763d458445",
+        "getNewsletter": "5c97c7265e8454b7",
+        "listPodcasts": "eae7b5e23eddd62e",
+        "getPodcast": "c11f4dd8a23aad5f"
       }
     },
     "providers.thefork": {
@@ -193173,6 +193668,45 @@ export const VALIDATORS: ValidatorTable = {
     "providers.tmobile": {
       "defs": {},
       "functions": {
+        "findDevices": [
+          {
+            "name": "arg",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "phones"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "tablets"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "watches"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getUpgradeOffer": [
           {
             "name": "arg",
@@ -193218,9 +193752,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getUpgradeOffer": "d4371551a80815a7",
-        "signup": "705f00a72e742d35",
-        "confirmSignup": "6e2fce08a95b46c8"
+        "findDevices": "b3ca81467244c5d7",
+        "getUpgradeOffer": "f523edef8628659a",
+        "signup": "eafa409ec736775d",
+        "confirmSignup": "68b7be1545adaf8c"
       }
     },
     "providers.tmz": {
