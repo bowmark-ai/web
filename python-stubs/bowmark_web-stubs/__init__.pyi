@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c68150a50de2a98641a1c9e62c4ef6edf9c8a1bd76507a5ca6b0606d461369ef
-# 103 capabilities, 1062 providers, 6630 typed functions, 20 refused.
+# Manifest version: 86a5a71ad04574206ee77bef5e6be555e0d3af1760f8b279231f9d82c901cffa
+# 103 capabilities, 1062 providers, 6634 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -62390,6 +62390,48 @@ class Prv_newyorkpost_NypostSearch_Out(TypedDict):
     articles: list[Prv_newyorkpost_NypostStory_Out]
     warnings: list[str]
 
+class Prv_newyorkpost_ListSectionArticlesArgs_In(TypedDict):
+    section: str
+    page: NotRequired[float]
+
+class Prv_newyorkpost_NypostSectionPage_Out(TypedDict):
+    articles: list[Prv_newyorkpost_NypostStory_Out]
+    page: float
+    warnings: list[str]
+
+class Prv_newyorkpost_NypostSections_Out(TypedDict):
+    sections: list[Prv_newyorkpost_NypostSection_Out]
+    warnings: list[str]
+
+class Prv_newyorkpost_NypostSection_Out(TypedDict):
+    slug: str
+    title: str
+    url: str
+
+class Prv_newyorkpost_NypostLatest_Out(TypedDict):
+    articles: list[Prv_newyorkpost_NypostFeedItem_Out]
+    warnings: list[str]
+
+class Prv_newyorkpost_NypostFeedItem_Out(TypedDict):
+    title: str
+    url: str
+    publishedAt: str
+    author: NotRequired[str]
+    summary: NotRequired[str]
+    postId: NotRequired[str]
+
+class Prv_newyorkpost_GetAuthorArgs_In(TypedDict):
+    slug: str
+    page: NotRequired[float]
+
+class Prv_newyorkpost_NypostAuthorProfile_Out(TypedDict):
+    slug: str
+    name: str
+    bio: NotRequired[str]
+    page: float
+    articles: list[Prv_newyorkpost_NypostStory_Out]
+    hasNextPage: bool
+
 class Prv_nfa_futures_org_NfaEntity_Out(TypedDict):
     nfaId: str
     name: str
@@ -105381,13 +105423,13 @@ class Cap_search(Protocol):
 
     async def web(self, query: str | Cap_search_web_query_u1_In, limit: float | None = None, options: Cap_search_CallOptions_In | None = None, /) -> Cap_search_SearchWebResult_Out:
         """Searches the web and returns ranked results — title, destination URL, snippet — from the
-        first engine in the chain that answers: Bing, then a free keyless second opinion from
-        DuckDuckGo, then Google through Serper (metered, charged to your account) only when
-        nothing free answered or every free engine answered a different query. `engine` names
-        which one that was, and the run's `notes` names any that were tried and failed first (a
-        note, not a warning: the answering engine's results are whole). Feed a result's `url`
-        straight to bowmark.read.page to actually read it. THREE THINGS TO KNOW BEFORE YOU TRUST
-        A BING ROW (engine "bing"; a "duckduckgo" or "serper" answer is a different engine's own
+        first engine in the chain that answers: Google through Serper first (it keeps quotes and
+        `site:` intact; metered, charged to your account), then Bing, then DuckDuckGo (both
+        keyless) when Google is unreachable. `engine` names which one that was, and the run's
+        `notes` names any that were tried and failed first (a note, not a warning: the answering
+        engine's results are whole). Feed a result's `url` straight to bowmark.read.page to
+        actually read it. When Google could not answer, THREE THINGS TO KNOW BEFORE YOU TRUST A
+        BING ROW (engine "bing"; a "duckduckgo" or "serper" answer is a different engine's own
         ranking and is not measured against these three). (1) The engine NEVER returns an empty
         list, so results are its best offer rather than proof anything matched — a long-tail
         query (an obscure company name plus "pricing", say) can come back with ten confident
@@ -135609,6 +135651,24 @@ class Prv_newyorkpost(Protocol):
     async def searchArticles(self, args: Prv_newyorkpost_SearchArticlesArgs_In, /) -> Prv_newyorkpost_NypostSearch_Out:
         """Search nypost.com for a query and return the first page of matching articles, with
         title, URL, byline and time.
+        """
+
+    async def listSectionArticles(self, args: Prv_newyorkpost_ListSectionArticlesArgs_In, /) -> Prv_newyorkpost_NypostSectionPage_Out:
+        """The articles on one section's front page (for example sports or metro): title, URL,
+        byline and time. page reads deeper pages where the section has them.
+        """
+
+    async def listSections(self, /) -> Prv_newyorkpost_NypostSections_Out:
+        """Every section the site publishes (Sports, Metro, Business, Opinion and so on), with its
+        title and URL. Pass a section's slug to listSectionArticles.
+        """
+
+    async def listLatestArticles(self, /) -> Prv_newyorkpost_NypostLatest_Out:
+        """The newest articles from the site's RSS feed: title, URL, publish time and summary."""
+
+    async def getAuthor(self, args: Prv_newyorkpost_GetAuthorArgs_In, /) -> Prv_newyorkpost_NypostAuthorProfile_Out:
+        """A columnist or reporter's profile and their articles, by the author slug that a byline
+        link carries. page reads deeper pages.
         """
 
 class Prv_nfa_futures_org(Protocol):

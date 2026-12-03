@@ -152,6 +152,7 @@
 = 0cf1a7a8 get_booking_link#fff19ab4 get_faqs#2dee5206 get_tour_detail#be4e649f get_tours#9a483a9a
 = 0d268d11 query_docs_filesystem_cerebrium#1c279d62 search_cerebrium#d5bf627d submit_feedback#7fd329e5
 = 0d307fae check_fax_status#0fab9b37 get_account_balance#5966bae8 list_sent_faxes#035621df list_supported_formats#5966bae8 purchase_credits#93bb811a send_fax#6fa7bb31 send_free_fax#ed5ff05d
+= 0d332c9f addToCart getArticle getAuthor getCart getCollection getProduct getProducts getSetEvidence listCollections listHeadlines listLatestArticles listProducts listSectionArticles listSections resolveProductUrl search searchArticles
 = 0d4249d4 ask#e9b6f8e6
 = 0d446d36 get_appointment_options#5047c8ef list_appointment_slots#f3e7c71f list_doctor_offices#87a5c42b list_first_available_days#b604e29e list_specializations#f4444961 list_specialties#7f7dfaab recommend_content#50282f84 recommend_videos#0c737502 resolve_insurance#a48f4b3b resolve_search_term#12608b62 search_appointment_availability#a20d68ca search_center_by_name#95347993 search_centers#56e51e03 search_doctor_by_name#e1568c36 search_doctors#a47b722b
 = 0d530eef n01_autopilot_get#1420d04b n01_autopilot_list#f0bb20e0 n01_health#daea6ffc n01_league_entry_list#f0bb20e0 n01_league_get#f0bb20e0 n01_league_list#6d0f07d9 n01_league_schedule_get#5cca07d9 n01_league_stats#22c2f34d n01_league_tournament_list#03b50011 n01_match_get#822131e6 n01_match_list#6d3ea56f n01_match_live#9edeb051 n01_match_throws#5d3f9afb n01_team_order_list#e227865a n01_team_player_list#34f921d3 n01_tournament_end_group#1420d04b n01_tournament_entry_list#1420d04b n01_tournament_get#0480bc37 n01_tournament_list#05b58e3e n01_tournament_standings#1420d04b n01_tournament_stats#deea775e
@@ -207,7 +208,6 @@
 = 110a5886 book_flow_reservation#a265f4b6 find_restaurants_near_landmark#05acce7b get_cultural_context_around_restaurant#ab73aec2 get_flow_offers#d4f3afac get_restaurant_details#317a7ad0 get_restaurant_reviews#597a4dbf search_restaurants#644cb704
 = 115fdc3a get_company#50307ec6 get_person#453f03d1 leaderboard#62d85ec5 methodology#a6449078 search_benchmark#a263e5e4
 = 11a4026d get_case#010090ba get_case_tags#a6449078 search_cases#36b98b3b
-= 11aa83b8 addToCart getArticle getCart getCollection getProduct getProducts getSetEvidence listCollections listHeadlines listProducts resolveProductUrl search searchArticles
 = 11d5173a listPoolChooserQuestions recommendPoolCleaner
 = 11d843b5 lookup
 = 11eac8ff daily_puzzle#ae02e738 list_puzzles#a6449078 play_nonograms#196ebd07 play_puzzle#fa2c4b9e play_sudoku#8a6d8626 puzzle_rules#ae02e738
@@ -116727,7 +116727,7 @@ nyotaimoritokyo.myshopify.com	61e64875
 nypartyrentalsllc.com	bb34c1bd
 nypartyworks.com	bb34c1bd
 nypd.com	bb34c1bd
-nypost.com	11aa83b8
+nypost.com	0d332c9f
 nyrb.com	4479a458
 nysaes-bookstore.myshopify.com	a9af6443
 nyshowplace.com	da39a3ee

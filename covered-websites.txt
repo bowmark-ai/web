@@ -62938,7 +62938,7 @@ citii3-xj.myshopify.com	Saunakauppa	10
 citilink.co.id	Linkshop	6
 citizenmetalloys.com	Citizen Metalloys	6
 citizenruth.com	Citizen Ruth	6
-citizensofhumanity.com	citizensofhumanity.com	16
+citizensofhumanity.com	citizensofhumanity.com	1
 citizenwatch.com.ar	citizenwatch.com.ar	8
 citpet.myshopify.com	CIT PET	10
 citrasukses.com	PT. Citra Sukses International	6
@@ -66695,7 +66695,7 @@ cultmia.com	cultmia.com	1
 cultneverdies.myshopify.com	CultNeverDies	10
 cultofficial.com	cultofficial.com	14
 cultofindividuality.com	cultofindividuality.com	14
-cultpens.com	Cult Pens	24
+cultpens.com	Cult Pens	11
 cultree.in	cultree.in	14
 cults-merch.myshopify.com	CULTS Merch	10
 cultsurfing.myshopify.com	CULT Surfing	10
@@ -84579,7 +84579,7 @@ growmylistings.com	Candy Cartons	6
 grownalchemist.com	grownalchemist.com	1
 grownlocal.co.uk	Grown Local	6
 grownmedz.co.za	Grownmedz	6
-groworganic.com	groworganic.com	16
+groworganic.com	groworganic.com	1
 growshopireland.ie	Grow Shop Ireland Indoor Gardening & Hydroponics Supplies	6
 growsurf.com	growsurf.com	1
 growth-onion.myshopify.com	growth-onion	10
@@ -95880,7 +95880,7 @@ kicksink.com	KicksInk	6
 kickslab.com	kickslab.com	16
 kickslounge.com	Kicks Lounge	6
 kicksmachine.com	kicksmachine.com	14
-kicksown.com	kicksown.com	14
+kicksown.com	kicksown.com	1
 kickstarter.com	Kickstarter	2
 kickstartkids.myshopify.com	Kickstart Kids	10
 kickstw.com.au	KICKSTW	6
@@ -113670,7 +113670,7 @@ nyotaimoritokyo.myshopify.com	nyotaimoritokyo	8
 nypartyrentalsllc.com	Party Rentals NYC New York Party Rentals LLC	6
 nypartyworks.com	New York Party Rentals & Entertainment in Suffolk County, NY	6
 nypd.com	NYPD.COM	6
-nypost.com	New York Post	13
+nypost.com	New York Post	17
 nyrb.com	nyrb.com	14
 nysaes-bookstore.myshopify.com	NYSAES Bookstore	10
 nyshowplace.com	nyshowplace.com	1
@@ -114926,7 +114926,7 @@ onlinebebronna.myshopify.com	Bebronna	10
 onlinebetshop.com	OnlineBetShop	6
 onlinebicyclemuseum.co.uk	Bicycle Collectors Auctions	6
 onlinecanadianpharmacy.com	Online Canadian Pharmacy	6
-onlinecarpets.co.uk	onlinecarpets.co.uk	14
+onlinecarpets.co.uk	onlinecarpets.co.uk	1
 onlinecarpettiles.ae	Online Carpet Tiles	6
 onlinecyclinggear.com	onlinecyclinggear.com	14
 onlinedealgurus.myshopify.com	Deal Gurus Online	10
@@ -115979,7 +115979,7 @@ outerbloom-sg.myshopify.com	bitbybit VIP	10
 outerbloom.com	outerbloom.com	14
 outerdisk.myshopify.com	OUTERDISK	10
 outerheavenjjclub.myshopify.com	Outer Heaven Jiu Jitsu Club	10
-outerknown.com	outerknown.com	16
+outerknown.com	outerknown.com	1
 outerlimits.co.jp	outerlimits.co.jp	16
 outermust.myshopify.com	OuterMust	10
 outerspaceprints.myshopify.com	outerspaceprints	8
@@ -132196,7 +132196,7 @@ simplelighting.co.uk	simplelighting.co.uk	14
 simplemodern.com	simplemodern.com	14
 simplemyfiling.com	simplemyfiling	6
 simplenaturalapothecary.myshopify.com	Simple Natural Apothecary	10
-simpleorganic.com.br	simpleorganic.com.br	14
+simpleorganic.com.br	simpleorganic.com.br	1
 simplepay-tesztaruhaz.myshopify.com	SimplePay Tesztáruház	10
 simplepillow.net	Simple Pillow	6
 simplepromdress.myshopify.com	Simplepromdress	10
@@ -134005,7 +134005,7 @@ sole-rubbers.myshopify.com	SneakERASERS	10
 solebliss.com	solebliss.com	14
 solebtdresden.myshopify.com	So lebt Dresden - Shop	10
 soleclassics.com	soleclassics.com	16
-soledesire.com	soledesire.com	14
+soledesire.com	soledesire.com	1
 soleetal-raws.com	soleetal-raws.com	14
 solefly.com	solefly.com	16
 soleiltanningstudio.co.uk	Soleil Tanning Studio	6

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: c68150a50de2a98641a1c9e62c4ef6edf9c8a1bd76507a5ca6b0606d461369ef
-// 6630 checked, 20 unchecked.
+// Manifest version: 86a5a71ad04574206ee77bef5e6be555e0d3af1760f8b279231f9d82c901cffa
+// 6634 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "c68150a50de2a98641a1c9e62c4ef6edf9c8a1bd76507a5ca6b0606d461369ef",
+  "version": "86a5a71ad04574206ee77bef5e6be555e0d3af1760f8b279231f9d82c901cffa",
   "units": {
     "address_validation": {
       "defs": {
@@ -137905,6 +137905,44 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GetAuthorArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListSectionArticlesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "section",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "SearchArticlesArgs": {
           "k": "object",
           "props": [
@@ -137939,12 +137977,38 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "listSectionArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListSectionArticlesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listSections": [],
+        "listLatestArticles": [],
+        "getAuthor": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetAuthorArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "listHeadlines": "523be82dcb6c1d5b",
-        "getArticle": "993cedc19da94409",
-        "searchArticles": "5d8092b0423c273c"
+        "listHeadlines": "786ba7c32a86eec3",
+        "getArticle": "14df8179a904529c",
+        "searchArticles": "0e3f01cd61929566",
+        "listSectionArticles": "3709527dbf28dd32",
+        "listSections": "50076d285b211ab8",
+        "listLatestArticles": "92c896b8f104d85f",
+        "getAuthor": "9c1d3313a21b5431"
       }
     },
     "providers.nfa_futures_org": {

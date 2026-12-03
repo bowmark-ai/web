@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c68150a50de2a98641a1c9e62c4ef6edf9c8a1bd76507a5ca6b0606d461369ef
-// 103 capabilities, 1062 providers, 6658 typed functions, 20 refused.
+// Manifest version: 86a5a71ad04574206ee77bef5e6be555e0d3af1760f8b279231f9d82c901cffa
+// 103 capabilities, 1062 providers, 6662 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -5728,35 +5728,35 @@ interface CallOptions {
   interface Unit {
     /**
      * Searches the web and returns ranked results — title, destination URL, snippet — from the
-     * first engine in the chain that answers: Bing, then a free keyless second opinion from
-     * DuckDuckGo, then Google through Serper (metered, charged to your account) only when nothing
-     * free answered or every free engine answered a different query. `engine` names which one that
-     * was, and the run's `notes` names any that were tried and failed first (a note, not a
-     * warning: the answering engine's results are whole). Feed a result's `url` straight to
-     * bowmark.read.page to actually read it. THREE THINGS TO KNOW BEFORE YOU TRUST A BING ROW
-     * (engine "bing"; a "duckduckgo" or "serper" answer is a different engine's own ranking and is
-     * not measured against these three). (1) The engine NEVER returns an empty list, so results
-     * are its best offer rather than proof anything matched — a long-tail query (an obscure
-     * company name plus "pricing", say) can come back with ten confident rows about something else
-     * entirely. (2) It IGNORES operators — a `site:example.com` query is not scoped to that site.
-     * (3) MEASURED 2026-09-11, AND THE ONE THAT HITS ORDINARY RESEARCH: it answers a MULTI-WORD
-     * query by reducing it to the single most popular word in it and returning that word's
-     * results. "React useEffect dependency array" comes back as React's own homepage, and a
-     * nine-word query naming a company, a job and a protocol came back as the results for the one
-     * two-letter acronym in it. Quoting the proper noun, shortening the query and site-scoping it
-     * were all tried on the same queries and all returned the identical substituted set, so
-     * rewriting the query does not help — search the ONE thing you most need, or read a URL you
-     * already know. `warnings` flags five shapes. Four read the words: no row sharing a single
-     * word with the query, every row matching only a generic word like "pricing" while the subject
-     * you named is absent, or fewer than half the query's subject words appearing anywhere in the
-     * results, or a NAME you gave (a place, a person, a brand) that no row carries — "coffee shops
-     * in Lisbon" comes back as coffee shops wherever the exit is (measured 2026-10-27). The fifth
-     * reads the engine's own behaviour and is the reliable one: the query is asked TWICE down the
-     * same exit, and an answer that comes back different the second time is a random decoy rather
-     * than a bad ranking — measured 2026-09-12, an answerable query repeats identically while an
-     * unanswerable one returns a fresh unrelated set every time. A partially-relevant substitution
-     * is still not caught. When every engine fails this THROWS rather than returning zero rows,
-     * because no engine reached is not the same as nothing found.
+     * first engine in the chain that answers: Google through Serper first (it keeps quotes and
+     * `site:` intact; metered, charged to your account), then Bing, then DuckDuckGo (both keyless)
+     * when Google is unreachable. `engine` names which one that was, and the run's `notes` names
+     * any that were tried and failed first (a note, not a warning: the answering engine's results
+     * are whole). Feed a result's `url` straight to bowmark.read.page to actually read it. When
+     * Google could not answer, THREE THINGS TO KNOW BEFORE YOU TRUST A BING ROW (engine "bing"; a
+     * "duckduckgo" or "serper" answer is a different engine's own ranking and is not measured
+     * against these three). (1) The engine NEVER returns an empty list, so results are its best
+     * offer rather than proof anything matched — a long-tail query (an obscure company name plus
+     * "pricing", say) can come back with ten confident rows about something else entirely. (2) It
+     * IGNORES operators — a `site:example.com` query is not scoped to that site. (3) MEASURED
+     * 2026-09-11, AND THE ONE THAT HITS ORDINARY RESEARCH: it answers a MULTI-WORD query by
+     * reducing it to the single most popular word in it and returning that word's results. "React
+     * useEffect dependency array" comes back as React's own homepage, and a nine-word query naming
+     * a company, a job and a protocol came back as the results for the one two-letter acronym in
+     * it. Quoting the proper noun, shortening the query and site-scoping it were all tried on the
+     * same queries and all returned the identical substituted set, so rewriting the query does not
+     * help — search the ONE thing you most need, or read a URL you already know. `warnings` flags
+     * five shapes. Four read the words: no row sharing a single word with the query, every row
+     * matching only a generic word like "pricing" while the subject you named is absent, or fewer
+     * than half the query's subject words appearing anywhere in the results, or a NAME you gave (a
+     * place, a person, a brand) that no row carries — "coffee shops in Lisbon" comes back as
+     * coffee shops wherever the exit is (measured 2026-10-27). The fifth reads the engine's own
+     * behaviour and is the reliable one: the query is asked TWICE down the same exit, and an
+     * answer that comes back different the second time is a random decoy rather than a bad ranking
+     * — measured 2026-09-12, an answerable query repeats identically while an unanswerable one
+     * returns a fresh unrelated set every time. A partially-relevant substitution is still not
+     * caught. When every engine fails this THROWS rather than returning zero rows, because no
+     * engine reached is not the same as nothing found.
      */
     web(query: string | {query: string, limit?: number}, limit?: number, options?: CallOptions): Promise<SearchWebResult>;
 
@@ -96747,6 +96747,56 @@ interface SearchArticlesArgs {
   query: string; // The search text, e.g. "election".
 }
 
+interface NypostSection {
+  slug: string; // Pass to listSectionArticles, e.g. "metro".
+  title: string;
+  url: string;
+}
+
+interface NypostSections {
+  sections: NypostSection[];
+  warnings: string[];
+}
+
+interface NypostSectionPage {
+  articles: NypostStory[];
+  page: number;
+  warnings: string[];
+}
+
+interface ListSectionArticlesArgs {
+  section: string; // A section slug from listSections, e.g. "metro".
+  page?: number; // Page number from 1. Default 1.
+}
+
+interface NypostFeedItem {
+  title: string;
+  url: string;
+  publishedAt: string; // ISO 8601 UTC.
+  author?: string;
+  summary?: string;
+  postId?: string;
+}
+
+interface NypostLatest {
+  articles: NypostFeedItem[];
+  warnings: string[];
+}
+
+interface GetAuthorArgs {
+  slug: string; // The author slug from a byline, e.g. "dominic-green".
+  page?: number; // Page number from 1. Default 1.
+}
+
+interface NypostAuthorProfile {
+  slug: string;
+  name: string;
+  bio?: string;
+  page: number;
+  articles: NypostStory[];
+  hasNextPage: boolean;
+}
+
   /**
    * New York Post's news, read logged out: headlines, sections, search, articles, columnists,
    * videos, podcasts and horoscopes. Comments and newsletters need a caller login.
@@ -96769,6 +96819,27 @@ interface SearchArticlesArgs {
      * URL, byline and time.
      */
     searchArticles(args: SearchArticlesArgs): Promise<NypostSearch>;
+
+    /**
+     * The articles on one section's front page (for example sports or metro): title, URL, byline
+     * and time. page reads deeper pages where the section has them.
+     */
+    listSectionArticles(args: ListSectionArticlesArgs): Promise<NypostSectionPage>;
+
+    /**
+     * Every section the site publishes (Sports, Metro, Business, Opinion and so on), with its
+     * title and URL. Pass a section's slug to listSectionArticles.
+     */
+    listSections(): Promise<NypostSections>;
+
+    /** The newest articles from the site's RSS feed: title, URL, publish time and summary. */
+    listLatestArticles(): Promise<NypostLatest>;
+
+    /**
+     * A columnist or reporter's profile and their articles, by the author slug that a byline link
+     * carries. page reads deeper pages.
+     */
+    getAuthor(args: GetAuthorArgs): Promise<NypostAuthorProfile>;
   }
 }
 
