@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: d26a1c990636f07b6047543d86b1081524272baf333967ea060b335c324ece83
-// 103 capabilities, 1053 providers, 6599 typed functions, 20 refused.
+// Manifest version: 9aec2e17aa62653bca507e3ea9358fd85707d074568c3e88e9d90682e56e1bc0
+// 103 capabilities, 1058 providers, 6621 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -11238,6 +11238,102 @@ interface AlaskaListAirportsArgs {
      * alaskaair.com matched nothing.
      */
     searchCities(args: AlaskaSearchCitiesArgs): Promise<AlaskaCity[]>;
+  }
+}
+
+declare namespace BowmarkProvider_albertsons {
+  // ── Albertsons — the unit's own declarations, verbatim ──
+interface AlbertsonsStore {
+  storeId: string;
+  address: { line1: string; city: string; state: string; zipcode: string; country: string };
+  distanceMiles: number;
+  timezone: string;
+  offersInStoreShopping: boolean;
+  offersPickup: boolean;
+  isNearestDeliveryStore: boolean;
+}
+
+interface AlbertsonsFindStoresResult {
+  zipcode: string;
+  stores: AlbertsonsStore[];
+  warnings: string[];
+}
+
+interface AlbertsonsWeeklyAdItem {
+  productId: number;
+  name: string;
+  brand: string | null;
+  description: string | null;
+  priceText: string | null;
+  postPriceText: string | null;
+  saleStory: string | null;
+  categories: string[];
+  imageUrl: string | null;
+}
+
+interface AlbertsonsWeeklyAd {
+  storeId: string;
+  flyerName: string;
+  validFrom: string | null;
+  validTo: string | null;
+  pdfUrl: string | null;
+  items: AlbertsonsWeeklyAdItem[];
+  warnings: string[];
+}
+
+interface AlbertsonsDeal {
+  productId: number;
+  name: string;
+  brand: string | null;
+  priceText: string | null;
+  postPriceText: string | null;
+  saleStory: string | null;
+  categories: string[];
+  imageUrl: string | null;
+  flyerName: string;
+  flyerId: number;
+}
+
+interface AlbertsonsDeals {
+  storeId: string;
+  deals: AlbertsonsDeal[];
+  warnings: string[];
+}
+
+interface AlbertsonsFindStoresArgs {
+  zipcode: string;
+  radiusMiles?: number;
+  limit?: number;
+}
+
+interface AlbertsonsStoreArgs {
+  storeId: string;
+  zipcode: string; // the store's own ZIP, from findStores
+}
+
+  /**
+   * Albertsons grocery (US): find a store by ZIP, read its weekly ad, and list every deal across
+   * its live flyers. Same platform as Safeway.
+   */
+  interface Unit {
+    /**
+     * Finds Albertsons stores near a ZIP code: store id, address, distance, timezone and whether
+     * each offers pickup. THROWS rather than returning [] when the gateway answers without its
+     * store list.
+     */
+    findStores(args: AlbertsonsFindStoresArgs): Promise<AlbertsonsFindStoresResult>;
+
+    /**
+     * Returns the weekly-ad flyer live at one Albertsons store: its dates, PDF and every item with
+     * its sale price as printed. Read through Flipp, the flyer platform behind the page.
+     */
+    getWeeklyAd(args: AlbertsonsStoreArgs): Promise<AlbertsonsWeeklyAd>;
+
+    /**
+     * Lists every deal across every live flyer at one Albertsons store, each tagged with its
+     * flyer: the broader sibling of getWeeklyAd.
+     */
+    listDeals(args: AlbertsonsStoreArgs): Promise<AlbertsonsDeals>;
   }
 }
 
@@ -64663,6 +64759,50 @@ interface GetJobDetailsArgs {
   }
 }
 
+declare namespace BowmarkProvider_gofundme {
+  // ── GoFundMe — the unit's own declarations, verbatim ──
+interface GofundmeMoney {
+  amount: number;
+  currency: string;
+}
+
+interface GofundmeFundraiser {
+  id: string;
+  slug: string; // current slug; a retired one redirects to it
+  url: string;
+  title: string | null;
+  description: string | null; // the story, as plain text
+  status: string | null; // e.g. "ACTIVE"
+  isPublished: boolean;
+  donationsEnabled: boolean;
+  raised: GofundmeMoney | null;
+  goal: GofundmeMoney | null;
+  donationCount: number | null;
+  donationsLast24Hours: number | null;
+  heartCount: number | null;
+  updateCount: number | null;
+  commentCount: number | null;
+  categoryId: string | null; // the site's own category id
+  organizerName: string | null;
+  location: { city: string | null; state: string | null; country: string | null } | null;
+  createdAt: string | null;
+  publishedAt: string | null;
+  imageUrl: string | null;
+}
+
+  /**
+   * GoFundMe, the US crowdfunding site: search public fundraisers and read their goal, progress,
+   * updates and donors. Stub list only until the build lands.
+   */
+  interface Unit {
+    /**
+     * Reads one public fundraiser by its URL slug or gofundme.com/f/ url: title, story, goal,
+     * amount raised, donation count, organiser, location, category and status.
+     */
+    getFundraiser(ref: string): Promise<GofundmeFundraiser>;
+  }
+}
+
 declare namespace BowmarkProvider_golf_com {
   // ── GOLF.com Course Finder — the unit's own declarations, verbatim ──
 interface GolfComCourse {
@@ -71104,12 +71244,38 @@ interface HltvTeamRankingResult {
   teams: HltvRankedTeam[];
 }
 
+interface HltvListNewsArgs {
+  year?: number;
+  month?: number;
+}
+
+interface HltvNewsItem {
+  id: string;
+  title: string;
+  url: string;
+  date: string | null;
+  comments: number | null;
+  country: string | null;
+}
+
+interface HltvListNewsResult {
+  year: number | null;
+  month: number | null;
+  news: HltvNewsItem[];
+}
+
   /**
    * HLTV.org, professional Counter-Strike: upcoming and live matches, results with map scores
    * and player stats, team rankings, teams, players, events, news, forums, and a signed-in
    * member's comments, Fantasy and pick'ems.
    */
   interface Unit {
+    /**
+     * List HLTV news headlines from the news archive, the latest or one month: title, date,
+     * comment count, country and URL. The door for getNewsArticle.
+     */
+    listNews(args: HltvListNewsArgs): Promise<HltvListNewsResult>;
+
     /**
      * List finished Counter-Strike matches from HLTV /results, newest first: teams, final score,
      * winner, event, date and best-of, 100 per page by offset; filter by team, event or date
@@ -71847,6 +72013,61 @@ interface HuggingFaceRowsPage {
   rows: { index: number; row: Record<string, unknown>; truncatedColumns: string[] }[];
 }
 
+interface HuggingFaceSpace {
+  id: string;
+  author: string;
+  name: string;
+  sdk: string | null;
+  likes: number | null;
+  trendingScore: number | null;
+  tags: string[];
+  createdAt: string | null;
+  lastModified: string | null;
+  url: string;
+}
+
+interface HuggingFaceSpaceDetail {
+  id: string;
+  author: string;
+  name: string;
+  sdk: string | null;
+  likes: number | null;
+  trendingScore: number | null;
+  tags: string[];
+  createdAt: string | null;
+  lastModified: string | null;
+  url: string;
+  title: string | null;
+  emoji: string | null;
+  sdkVersion: string | null;
+  license: string | null;
+  stage: string | null;
+  hardware: string | null;
+  host: string | null;
+  models: string[];
+  datasets: string[];
+  files: string[];
+}
+
+interface HuggingFaceSpaceSearchArgs {
+  query?: string;
+  author?: string;
+  sort?: "trending" | "likes" | "created" | "updated";
+  limit?: number;
+}
+
+interface HuggingFaceQuickSearchArgs {
+  query: string;
+  type?: "model" | "dataset" | "space" | "org" | "user";
+  limit?: number;
+}
+
+interface HuggingFaceQuickSearch {
+  query: string;
+  hits: { type: "model" | "dataset" | "space" | "org" | "user"; id: string; name: string | null; url: string }[];
+  counts: { models: number; datasets: number; spaces: number };
+}
+
   /**
    * Hugging Face (huggingface.co) — the trending models and datasets on the Hub right now,
    * keyword search over every public model and dataset (by name, author or task, sorted by
@@ -71925,6 +72146,35 @@ interface HuggingFaceRowsPage {
      * query: "masterpiece" }).
      */
     searchDatasetRows(args: HuggingFaceRowSearchArgs): Promise<HuggingFaceRowsPage>;
+
+    /**
+     * Search public Hugging Face Spaces (hosted demo apps) by name or `author`, sorted by
+     * "trending" (default), "likes", "created" or "updated"; `limit` 1-100, default 20. Returns []
+     * on no match. Example: searchSpaces({ query: "chatbot" }).
+     */
+    searchSpaces(args: string | HuggingFaceSpaceSearchArgs): Promise<HuggingFaceSpace[]>;
+
+    /**
+     * The trending Spaces on Hugging Face right now, in the Hub's own trending order, with the
+     * same row as searchSpaces; `limit` 1-100, default 20. Example: listTrendingSpaces({ limit: 10
+     * }).
+     */
+    listTrendingSpaces(args?: {limit?: number}): Promise<HuggingFaceSpace[]>;
+
+    /**
+     * One public Hugging Face Space by id ("black-forest-labs/FLUX.1-dev") or url: title, SDK,
+     * hardware, running stage, the models and datasets it uses, app host and file list. THROWS on
+     * a Space the Hub has no public repo for. Example: getSpace("black-forest-labs/FLUX.1-dev").
+     */
+    getSpace(id: string): Promise<HuggingFaceSpaceDetail>;
+
+    /**
+     * The Hub search box: matching models, datasets, Spaces, organisations and users in one `hits`
+     * list (each with a `type`), plus the total counts of models, datasets and Spaces. `type`
+     * narrows to one kind; `limit` 1-50 per kind, default 10. Example: quickSearch({ query:
+     * "llama" }).
+     */
+    quickSearch(args: string | HuggingFaceQuickSearchArgs): Promise<HuggingFaceQuickSearch>;
   }
 }
 
@@ -72464,6 +72714,37 @@ interface IdmeSearchStoresArgs {
   query: string; // store name, e.g. "nike"
 }
 
+interface IdmeStoreDetail {
+  id: number;
+  slug: string;
+  name: string;
+  description: string | null;
+  logoUrl: string | null;
+  cashBack: string | null; // the page's own label, e.g. "Activate up to 3.0% cash back"
+  restrictions: string | null; // the page's excerpt; the site clamps long text
+  totalOfferCount: number | null;
+  additionalOffers: { id: string; title: string }[];
+  url: string;
+}
+
+interface IdmeGetStoreArgs {
+  store: string; // id or id-slug from searchStores, e.g. "2313-nike"
+}
+
+interface IdmeGroupDiscount {
+  store: string;
+  group: string;
+  hasDiscount: boolean;
+  verifiesThroughIdme: boolean;
+  answer: string; // the site's own sentence
+  url: string;
+}
+
+interface IdmeGroupDiscountArgs {
+  store: string; // store slug, e.g. "nike"
+  group: string; // military, nurse, responder, teacher, government, medical, student or alumni
+}
+
   /**
    * ID.me's public half, read logged out: ID.me Shop's member discounts and cash back (stores,
    * offers, categories, which stores discount military, nurses, teachers and other groups), the
@@ -72484,6 +72765,18 @@ interface IdmeSearchStoresArgs {
 
     /** ID.me's recent outage and maintenance incidents, newest first, with their updates */
     listIncidents(args?: IdmeListIncidentsArgs): Promise<IdmeIncidentPage>;
+
+    /**
+     * One ID.me Shop store page: description, cash-back label, restrictions, offer count and
+     * additional offers
+     */
+    getStore(args: IdmeGetStoreArgs): Promise<IdmeStoreDetail>;
+
+    /**
+     * Whether a store discounts one member group (military, nurse, teacher...) and whether it
+     * verifies through ID.me
+     */
+    getStoreGroupDiscount(args: IdmeGroupDiscountArgs): Promise<IdmeGroupDiscount>;
   }
 }
 
@@ -78981,6 +79274,18 @@ interface JwPublicationDownloads {
   files: JwPublicationFile[];
 }
 
+interface JwPublicationSummary {
+  pub: string; // symbol for getPublicationDownloads
+  issue: string; // yyyymm for a magazine or workbook issue, else empty
+  title: string;
+  url: string;
+  image: string;
+}
+
+interface JwShelfArgs {
+  category?: string; // shelf, default books
+}
+
 interface JwCategoryArgs {
   category: string;
 }
@@ -78995,6 +79300,13 @@ interface JwParentArgs {
    * and finding a congregation or meeting place.
    */
   interface Unit {
+    /**
+     * Browse one library shelf: books, brochures, magazines, tracts, jw-meeting-workbook,
+     * kingdom-ministry, indexes or guidelines. Returns each publication's title, link and symbol
+     * (and issue) for getPublicationDownloads. Magazine shelves show the latest few issues.
+     */
+    listPublications(args: JwShelfArgs): Promise<JwPublicationSummary[]>;
+
     /**
      * Download links for a publication or magazine issue in English: PDF, EPUB, JWPUB, MP3 and
      * others, with file size, date and checksum. Takes a publication symbol (e.g. "w", "g", "lff")
@@ -81233,6 +81545,161 @@ interface KompanSparePartsDocuments {
      * answer, not an error.
      */
     searchPlaygroundSpareParts(args: {product_no: string, region?: KompanRegion}): Promise<KompanSearchResult>;
+  }
+}
+
+declare namespace BowmarkProvider_kroger {
+  // ── Kroger — the unit's own declarations, verbatim ──
+interface KrogerStore {
+  storeId: string;
+  name: string;
+  banner: string; // lower-case banner: "kroger", "ralphs", "fredmeyer", "foodsco", ...
+  address: string;
+  city: string;
+  state: string;
+  zip: string;
+  phone: string | null;
+  distanceMiles: number | null;
+  latitude: number | null;
+  longitude: number | null;
+  timezone: string | null;
+  openStatus: string | null;
+  openText: string | null;
+  hours: string | null;
+  offersPickup: boolean;
+  offersDelivery: boolean;
+  url: string | null;
+}
+
+interface KrogerCoupon {
+  id: string;
+  title: string;
+  savings: number | null; // what it is worth as a number; null when the offer has no flat value
+  savingsText: string;
+  brand: string | null;
+  expires: string | null; // ISO timestamp
+  category: string | null;
+  categories: string[];
+  requiresClip: boolean; // true when the shopper must clip it to their Kroger Plus card first
+  imageUrl: string | null;
+  terms: string | null;
+  krogerCouponNumber: string | null;
+}
+
+interface KrogerAdItem {
+  id: string;
+  name: string;
+  description: string | null;
+  priceText: string | null;
+  salePrice: number | null;
+  regularPrice: number | null;
+  saveAmount: number | null;
+  unit: string | null;
+  limit: number | null;
+  validFrom: string | null;
+  validTo: string | null;
+  departments: string[];
+  event: string | null;
+  disclaimer: string | null;
+  upcs: string[];
+  imageUrl: string | null;
+}
+
+interface KrogerProduct {
+  upc: string;
+  name: string;
+  brand: string | null;
+  size: string | null;
+  price: number | null; // shelf price in dollars now: the promo price when one is running
+  regularPrice: number | null;
+  promoPrice: number | null;
+  onSale: boolean;
+  promoEnds: string | null;
+  pricePerUnit: string | null;
+  priceStoreId: string | null; // the store these prices are for
+  url: string;
+  imageUrl: string | null;
+  category: string | null;
+  inStock: boolean | null;
+}
+
+interface FindStoresArgs {
+  zip: string;
+  limit?: number;
+}
+
+interface GetWeeklyAdArgs {
+  storeId: string;
+}
+
+interface ListCouponsArgs {
+  storeId?: string;
+  category?: string;
+  limit?: number;
+}
+
+interface SearchProductsArgs {
+  query: string;
+  storeId?: string;
+  limit?: number;
+}
+
+interface KrogerCouponPage {
+  results: KrogerCoupon[];
+  total: number | null; // Kroger's own coupon count (null when a category filter was applied and not every page was read)
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface GetWeeklyAdResult {
+  storeId: string;
+  circularId: string;
+  name: string;
+  validFrom: string | null;
+  validTo: string | null;
+  items: KrogerAdItem[];
+}
+
+interface SearchProductsResult {
+  query: string;
+  products: KrogerProduct[];
+  warnings: string[];
+}
+
+  /**
+   * Kroger (and banners like Ralphs, Fred Meyer, Foods Co): find stores by ZIP, read the weekly
+   * ad, browse the digital coupon list, and search products with shelf and promo prices.
+   * Clipping a coupon needs a sign-in and is not built.
+   */
+  interface Unit {
+    /**
+     * Finds Kroger-family stores near a US ZIP: store id (what every other function takes),
+     * banner, address, phone, distance, coordinates, hours and whether pickup or delivery is
+     * offered.
+     */
+    findStores(args: FindStoresArgs): Promise<KrogerStore[]>;
+
+    /**
+     * Reads the shoppable weekly ad for one store: the circular's dates and every item with its ad
+     * copy, price as printed, sale and regular price, unit, limit and UPCs.
+     */
+    getWeeklyAd(args: GetWeeklyAdArgs): Promise<GetWeeklyAdResult>;
+
+    /**
+     * Lists Kroger's digital coupons (public to browse): id, title, brand, savings, the offer
+     * text, expiry, category, whether it must be clipped, image and terms. Optional category
+     * filter. Clipping needs a sign-in and is not built.
+     */
+    listCoupons(args: ListCouponsArgs): Promise<KrogerCouponPage>;
+
+    /**
+     * Searches Kroger products by name: UPC, brand, size, shelf price, promo price when a sale is
+     * running, price per unit, image and product url. Rows carry priceStoreId, the store the
+     * prices are for.
+     */
+    searchProducts(args: SearchProductsArgs): Promise<SearchProductsResult>;
   }
 }
 
@@ -90075,6 +90542,29 @@ interface MerriamWebsterWordOfTheDayArgs {
   url?: string;
 }
 
+interface MerriamWebsterWordOfTheDayListing {
+  word: string;
+  date: string | null;
+  url: string;
+}
+
+interface MerriamWebsterExampleSentence {
+  text: string;
+  author: string | null;
+  source: string | null;
+  sourceUrl: string | null;
+}
+
+interface MerriamWebsterExampleSentences {
+  word: string;
+  url: string;
+  sentences: MerriamWebsterExampleSentence[];
+}
+
+interface MerriamWebsterNoArgs {
+
+}
+
   /**
    * Look up a word in the Merriam-Webster dictionary (definitions, part of speech,
    * pronunciation) or its thesaurus (synonyms and antonyms).
@@ -90087,10 +90577,22 @@ interface MerriamWebsterWordOfTheDayArgs {
     define(args: MerriamWebsterWordArgs): Promise<MerriamWebsterDefinition>;
 
     /**
+     * Returns example sentences that use a word, from Merriam-Webster's sentence pages, with their
+     * quoted sources.
+     */
+    getExampleSentences(args: MerriamWebsterWordArgs): Promise<MerriamWebsterExampleSentences>;
+
+    /**
      * Returns the Word of the Day (today's, or a past one by its page url): the word, part of
      * speech, pronunciation, meaning, examples and the 'Did you know?' note.
      */
     getWordOfTheDay(args: MerriamWebsterWordOfTheDayArgs): Promise<MerriamWebsterWordOfTheDay>;
+
+    /**
+     * Lists past Words of the Day from the calendar archive, newest first, with each word's date
+     * so getWordOfTheDay can open it.
+     */
+    listWordsOfTheDay(args?: MerriamWebsterNoArgs): Promise<MerriamWebsterWordOfTheDayListing[]>;
 
     /**
      * Looks a word up in the Merriam-Webster thesaurus and returns each sense's meaning with its
@@ -128312,6 +128814,7 @@ interface SearchMarketResponse {
   start: number;
   listings: SteamMarketListing[];
   hasMore: boolean;
+  warnings?: string[];
 }
 
 interface GetCommunityHubArgs {
@@ -132594,6 +133097,60 @@ interface TeneohgHotelDetail {
      * searchMemberHotels() as the way to find current ones.
      */
     getMemberHotel(slug: string): Promise<TeneohgHotelDetail>;
+  }
+}
+
+declare namespace BowmarkProvider_tesla {
+  // ── Tesla — the unit's own declarations, verbatim ──
+interface teslaOption {
+  code: string;
+  name: string;
+  price: number | null;
+}
+
+interface teslaVehicle {
+  vin: string;
+  model: string;
+  trim: string | null;
+  year: number | null;
+  price: number | null;
+  totalPrice: number | null;
+  orderFee: number | null;
+  currency: string | null;
+  odometer: number | null;
+  odometerUnit: string | null;
+  paint: string | null;
+  interior: string | null;
+  wheels: string | null;
+  titleStatus: string | null;
+  isDemo: boolean;
+  options: teslaOption[];
+}
+
+interface teslaSearchInventoryArgs {
+  model: string;
+  zip: string;
+  condition?: string;
+  count?: number;
+}
+
+interface teslaInventory {
+  total: number;
+  vehicles: teslaVehicle[];
+}
+
+  /**
+   * Tesla: new and used inventory, configurator prices, Superchargers and stores, trip planning,
+   * support, the Tesla Shop, and a signed-in owner's cars and orders.
+   */
+  interface Unit {
+    /**
+     * Searches Tesla's new or used inventory for one model near a US ZIP (the page's own
+     * inventory-results call): VIN, trim, year, price, price with fees, order fee, odometer,
+     * paint, interior, wheels, title status and the add-on options priced. Models: m3, my, ms, mx,
+     * ct (Cybertruck).
+     */
+    searchInventory(args: teslaSearchInventoryArgs): Promise<teslaInventory>;
   }
 }
 
@@ -141173,6 +141730,95 @@ interface UlrichPriceResult {
      * this provider's file-top note.
      */
     priceConfiguration(code: string, selections: {width?: string, length?: string, wallHeight?: string, siding?: string, zip: string}): Promise<UlrichPriceResult>;
+  }
+}
+
+declare namespace BowmarkProvider_ultimate_guitar {
+  // ── Ultimate Guitar — the unit's own declarations, verbatim ──
+interface ultimate_guitarTabRow {
+  tabId: number | null;
+  url: string | null; // Tab page URL; pass it to getTab.
+  artist: string | null;
+  artistId: number | null;
+  artistUrl: string | null; // Artist page URL; pass it to getArtist.
+  song: string | null;
+  type: string | null; // Chords, Tabs, Bass Tabs, Ukulele Chords, Drum Tabs, Power, Pro.
+  version: number | null;
+  rating: number | null; // Average stars, 0-5.
+  votes: number | null;
+  difficulty: string | null;
+  tuning: string | null;
+}
+
+interface ultimate_guitarSearchResult {
+  query: string;
+  total: number; // Matches the site reports, Pro promos included.
+  page: number;
+  pages: number;
+  results: ultimate_guitarTabRow[];
+  warnings: string[];
+}
+
+interface ultimate_guitarTab {
+  tabId: number | null;
+  url: string | null; // Tab page URL; pass it to getTab.
+  artist: string | null;
+  artistId: number | null;
+  artistUrl: string | null; // Artist page URL; pass it to getArtist.
+  song: string | null;
+  type: string | null; // Chords, Tabs, Bass Tabs, Ukulele Chords, Drum Tabs, Power, Pro.
+  version: number | null;
+  rating: number | null; // Average stars, 0-5.
+  votes: number | null;
+  difficulty: string | null;
+  tuning: string | null;
+  key: string | null;
+  capo: number | null;
+  tuningName: string | null;
+  views: number | null;
+  favorites: number | null;
+  author: string | null;
+  chords: string[]; // Chord names the sheet uses.
+  content: string; // Full text with chords marked [ch]Am[/ch].
+  text: string; // The same text with the markers removed.
+}
+
+interface ultimate_guitarArtist {
+  artistId: number | null;
+  name: string | null;
+  country: string | null;
+  tabsCount: number | null;
+  songsCount: number | null;
+  subscribers: number | null;
+  page: number;
+  pages: number;
+  tabs: ultimate_guitarTabRow[];
+  warnings: string[];
+}
+
+  /**
+   * Ultimate Guitar: search songs and read their guitar chords and tabs, artist pages and top
+   * charts.
+   */
+  interface Unit {
+    /**
+     * Searches songs and artists by words ("wonderwall"), optionally narrowed to a type (chords,
+     * tabs, bass, pro, power, drums, ukulele) and a page, and returns the matching tab versions
+     * with artist, song, type, rating, votes and tab URL
+     */
+    search(query: string | {query: string, type?: "tabs" | "chords" | "bass" | "pro" | "power" | "drums" | "ukulele", page?: number}): Promise<ultimate_guitarSearchResult>;
+
+    /**
+     * Reads one tab or chord sheet by its URL from search: the full text with chords marked, plus
+     * key, capo, tuning, difficulty, rating, the chords used and the author
+     */
+    getTab(url: string | {url: string}): Promise<ultimate_guitarTab>;
+
+    /**
+     * Lists an artist's tab versions by artist URL from search, with ratings and the artist's
+     * totals; 100 per page, pass page for more
+     */
+    getArtist(artist: string | {url: string, page?: number}): Promise<ultimate_guitarArtist>;
   }
 }
 
@@ -630492,6 +631138,7 @@ interface BowmarkProviders {
   ajmadison: BowmarkProvider_ajmadison.Unit;
   akc_org: BowmarkProvider_akc_org.Unit;
   alaskaair: BowmarkProvider_alaskaair.Unit;
+  albertsons: BowmarkProvider_albertsons.Unit;
   alibaba: BowmarkProvider_alibaba.Unit;
   aliexpress: BowmarkProvider_aliexpress.Unit;
   allied: BowmarkProvider_allied.Unit;
@@ -630880,6 +631527,7 @@ interface BowmarkProviders {
   glossgenius: BowmarkProvider_glossgenius.Unit;
   gmail: BowmarkProvider_gmail.Unit;
   gobrightwing: BowmarkProvider_gobrightwing.Unit;
+  gofundme: BowmarkProvider_gofundme.Unit;
   golf_com: BowmarkProvider_golf_com.Unit;
   goloadup: BowmarkProvider_goloadup.Unit;
   gomry: BowmarkProvider_gomry.Unit;
@@ -630994,6 +631642,7 @@ interface BowmarkProviders {
   kingsdown: BowmarkProvider_kingsdown.Unit;
   kitchentuneup: BowmarkProvider_kitchentuneup.Unit;
   kompan: BowmarkProvider_kompan.Unit;
+  kroger: BowmarkProvider_kroger.Unit;
   kuiu: BowmarkProvider_kuiu.Unit;
   kwworldwide: BowmarkProvider_kwworldwide.Unit;
   labcorp: BowmarkProvider_labcorp.Unit;
@@ -631356,6 +632005,7 @@ interface BowmarkProviders {
   temu: BowmarkProvider_temu.Unit;
   tenders_go_ke: BowmarkProvider_tenders_go_ke.Unit;
   teneohg: BowmarkProvider_teneohg.Unit;
+  tesla: BowmarkProvider_tesla.Unit;
   texas_lottery: BowmarkProvider_texas_lottery.Unit;
   thataicollection_com: BowmarkProvider_thataicollection_com.Unit;
   theatlantic: BowmarkProvider_theatlantic.Unit;
@@ -631418,6 +632068,7 @@ interface BowmarkProviders {
   uhc_smallbusiness: BowmarkProvider_uhc_smallbusiness.Unit;
   ukstudenthouses: BowmarkProvider_ukstudenthouses.Unit;
   ulrichlifestyle: BowmarkProvider_ulrichlifestyle.Unit;
+  ultimate_guitar: BowmarkProvider_ultimate_guitar.Unit;
   unihomes_co_uk: BowmarkProvider_unihomes_co_uk.Unit;
   unipv_elearning: BowmarkProvider_unipv_elearning.Unit;
   uniqlo: BowmarkProvider_uniqlo.Unit;

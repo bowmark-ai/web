@@ -1,5 +1,5 @@
 {
-  "version": "d26a1c990636f07b6047543d86b1081524272baf333967ea060b335c324ece83",
+  "version": "9aec2e17aa62653bca507e3ea9358fd85707d074568c3e88e9d90682e56e1bc0",
   "units": {
     "address_validation": {
       "defs": {
@@ -13954,6 +13954,92 @@
         "getTravelAdvisories": "d401739425eff2c9",
         "listAirports": "afa7efe184d0a90a",
         "searchCities": "e4b5fb5b90f17cb6"
+      }
+    },
+    "providers.albertsons": {
+      "defs": {
+        "AlbertsonsFindStoresArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "zipcode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "radiusMiles",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "AlbertsonsStoreArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "storeId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "zipcode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "findStores": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AlbertsonsFindStoresArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getWeeklyAd": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AlbertsonsStoreArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listDeals": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AlbertsonsStoreArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "findStores": "092b75d94793dbc7",
+        "getWeeklyAd": "0b138f11b80d9faf",
+        "listDeals": "0ca38a4627ffbfb3"
       }
     },
     "providers.alibaba": {
@@ -90348,6 +90434,23 @@
         "getJobDetails": "3acf5c1975827e5b"
       }
     },
+    "providers.gofundme": {
+      "defs": {},
+      "functions": {
+        "getFundraiser": [
+          {
+            "name": "ref",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getFundraiser": "833362569176b959"
+      }
+    },
     "providers.golf_com": {
       "defs": {},
       "functions": {
@@ -97973,6 +98076,25 @@
             }
           ]
         },
+        "HltvListNewsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "month",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "HltvListResultsArgs": {
           "k": "object",
           "props": [
@@ -98035,6 +98157,16 @@
         }
       },
       "functions": {
+        "listNews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvListNewsArgs"
+            },
+            "optional": false
+          }
+        ],
         "listResults": [
           {
             "name": "args",
@@ -98067,9 +98199,10 @@
         ]
       },
       "digests": {
-        "listResults": "f9dd56af9897fff3",
-        "getTeamRanking": "4201c3a6f70fd87b",
-        "search": "44755f9834dec25e"
+        "listNews": "1879684a0bf11c87",
+        "listResults": "5bb37c67448bdec8",
+        "getTeamRanking": "1c807a18318eba8c",
+        "search": "d084ca9b89616db8"
       }
     },
     "providers.hobbylobby": {
@@ -98768,6 +98901,54 @@
             }
           ]
         },
+        "HuggingFaceQuickSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "model"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "dataset"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "space"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "org"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "user"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "HuggingFaceRowSearchArgs": {
           "k": "object",
           "props": [
@@ -98917,6 +99098,57 @@
             }
           ]
         },
+        "HuggingFaceSpaceSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "author",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "trending"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "likes"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "created"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "updated"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "HuggingFaceTrendingArgs": {
           "k": "object",
           "props": [
@@ -99040,18 +99272,85 @@
             },
             "optional": false
           }
+        ],
+        "searchSpaces": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "HuggingFaceSpaceSearchArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listTrendingSpaces": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getSpace": [
+          {
+            "name": "id",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "quickSearch": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "HuggingFaceQuickSearchArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "listTrendingModels": "b298e6fbeb988cd0",
-        "searchModels": "559167098f9ab38b",
-        "getModel": "b983be3d15623d95",
-        "searchDatasets": "73452bd5d00a129d",
-        "listTrendingDatasets": "e605ccd2d6a0d98b",
-        "getDataset": "9aa62a694fce75e2",
-        "listDatasetSplits": "f8a6ce65f2ecfb1f",
-        "previewDatasetRows": "b17851a65fd8051f",
-        "searchDatasetRows": "005fcd0cf8b43ded"
+        "listTrendingModels": "2fb345551ecbe2d8",
+        "searchModels": "02873c7620aeb3b9",
+        "getModel": "5809f42ef44cb2e3",
+        "searchDatasets": "34562b6270d82478",
+        "listTrendingDatasets": "af323ab230fce672",
+        "getDataset": "9a107f8b881589ab",
+        "listDatasetSplits": "d36dcefa27972746",
+        "previewDatasetRows": "a05ac9c5e55546cb",
+        "searchDatasetRows": "2df5723b959ebd50",
+        "searchSpaces": "d80a09700ad14589",
+        "listTrendingSpaces": "9ca1c51d298221ac",
+        "getSpace": "d6856ba59b8f908e",
+        "quickSearch": "677cf8af88dd68d6"
       }
     },
     "providers.humana_directory": {
@@ -99437,6 +99736,37 @@
     },
     "providers.idme": {
       "defs": {
+        "IdmeGetStoreArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "store",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "IdmeGroupDiscountArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "store",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "group",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "IdmeListIncidentsArgs": {
           "k": "object",
           "props": [
@@ -99483,12 +99813,34 @@
             },
             "optional": true
           }
+        ],
+        "getStore": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IdmeGetStoreArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getStoreGroupDiscount": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IdmeGroupDiscountArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "getServiceStatus": "cad2cc4dfc94eea7",
-        "searchStores": "e0abe716d64d41da",
-        "listIncidents": "b2c6b3f8b0327414"
+        "getServiceStatus": "49886ee431aa5550",
+        "searchStores": "0ceaf51d51c31cec",
+        "listIncidents": "e92cbb5230e7b509",
+        "getStore": "1e0ad987f05d5391",
+        "getStoreGroupDiscount": "349c12af07fe2dd5"
       }
     },
     "providers.ihg": {
@@ -110101,9 +110453,31 @@
               "optional": true
             }
           ]
+        },
+        "JwShelfArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
+        "listPublications": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "JwShelfArgs"
+            },
+            "optional": false
+          }
+        ],
         "getPublicationDownloads": [
           {
             "name": "args",
@@ -110198,17 +110572,18 @@
         "listLanguages": []
       },
       "digests": {
-        "getPublicationDownloads": "70c2fca4de31afca",
-        "getArticle": "2370f4b1faa7e087",
-        "getTranscript": "2326cae07f6c4b22",
-        "getStudyNotes": "b0a21375cdf5ef65",
-        "getBibleVerses": "2f827f819e6fef2d",
-        "listBibleBooks": "00544c3abe3ff5f6",
-        "getMediaItem": "4511ae3fc54806b9",
-        "listMedia": "684230c26769e536",
-        "listMediaCategories": "8e5781fa7f98f90d",
-        "search": "1cf774201165ac03",
-        "listLanguages": "a4f77a0b310e92d0"
+        "listPublications": "602b4a1786a8b53a",
+        "getPublicationDownloads": "085d6f21437271cc",
+        "getArticle": "1e339fa67d3b059e",
+        "getTranscript": "f848a16dd28569a6",
+        "getStudyNotes": "3ecccf1045136b59",
+        "getBibleVerses": "9e6c96a3671df268",
+        "listBibleBooks": "f2d3ccf1575b5d30",
+        "getMediaItem": "660eccd0c7c34fb2",
+        "listMedia": "917d5954880dbbe4",
+        "listMediaCategories": "8dd21ef6cb4fb738",
+        "search": "a101baadfb469069",
+        "listLanguages": "73dbf033c4ce96b2"
       }
     },
     "providers.kaggle_com": {
@@ -114459,6 +114834,141 @@
         "searchProduct": "43d8622c6b7e22a4",
         "getSparePartsDocuments": "e2082b0e3e488e23",
         "searchPlaygroundSpareParts": "4c5c5ada597e4fad"
+      }
+    },
+    "providers.kroger": {
+      "defs": {
+        "FindStoresArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GetWeeklyAdArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "storeId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "ListCouponsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "storeId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchProductsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "storeId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "findStores": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FindStoresArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getWeeklyAd": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetWeeklyAdArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listCoupons": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListCouponsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchProductsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "findStores": "cd9525ff223be848",
+        "getWeeklyAd": "b70dd6636e397ddc",
+        "listCoupons": "d0b25bb4ef1c3ec4",
+        "searchProducts": "2e0c30b3f63b050e"
       }
     },
     "providers.kuiu": {
@@ -127287,6 +127797,10 @@
     },
     "providers.merriam_webster": {
       "defs": {
+        "MerriamWebsterNoArgs": {
+          "k": "object",
+          "props": []
+        },
         "MerriamWebsterWordArgs": {
           "k": "object",
           "props": [
@@ -127323,6 +127837,16 @@
             "optional": false
           }
         ],
+        "getExampleSentences": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MerriamWebsterWordArgs"
+            },
+            "optional": false
+          }
+        ],
         "getWordOfTheDay": [
           {
             "name": "args",
@@ -127331,6 +127855,16 @@
               "name": "MerriamWebsterWordOfTheDayArgs"
             },
             "optional": false
+          }
+        ],
+        "listWordsOfTheDay": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MerriamWebsterNoArgs"
+            },
+            "optional": true
           }
         ],
         "thesaurus": [
@@ -127345,9 +127879,11 @@
         ]
       },
       "digests": {
-        "define": "35373fe434b720f5",
-        "getWordOfTheDay": "e20328daae7560bc",
-        "thesaurus": "7ec0d8b4aed62171"
+        "define": "447223d4340e5d98",
+        "getExampleSentences": "3fa2a25163ed895d",
+        "getWordOfTheDay": "f8a42af0c9d75f97",
+        "listWordsOfTheDay": "b54545b0d0727b22",
+        "thesaurus": "766bca64eb7788af"
       }
     },
     "providers.metlife": {
@@ -185413,38 +185949,38 @@
         ]
       },
       "digests": {
-        "searchGames": "cc76cb757529b700",
-        "getGameDetails": "eff641b0175c0064",
-        "listFeaturedGames": "72a04ae7dffdd1f3",
-        "listGamesByCategory": "0a41055e29f2548b",
-        "getGameReviews": "80606de7835af9aa",
-        "getGameScreenshots": "151a6129382c53c5",
-        "getGameVideos": "457080a654e2be8f",
-        "getGameStats": "e6d299682b224b48",
-        "listNews": "7d465c0d1508d65d",
-        "getNewsItem": "4d9165bbae8f4133",
-        "searchNews": "b40ec78ad83e67c6",
-        "listGameTags": "29b86e08b17c032b",
-        "getAchievements": "ddddc09ee00c927f",
-        "addToWishlist": "198da6a8bbca1403",
-        "removeFromWishlist": "1892598f0266aede",
-        "getWishlist": "297df52057162f88",
-        "getLibrary": "ee21a34bd86d96db",
-        "getProfile": "ddabf717fe7768a8",
-        "editProfile": "3327e4f77949c4e9",
-        "viewFriends": "8a59c4c6938a560d",
-        "addFriend": "c1057caa3f828961",
-        "removeFriend": "01b5102330739e70",
-        "postComment": "0359086227c7be03",
-        "getPlayTime": "dbfdb4e77c2032a9",
-        "viewMarketHistory": "16a8321af1d2829e",
-        "viewInventory": "5cd3c66946fbe331",
-        "getMarketPrice": "68ffde1de5112c4b",
-        "searchMarket": "4edd31cd13483a0b",
-        "getCommunityHub": "0fe6eb76bf69324f",
-        "listStoreSpecials": "5bec5e94228ed4bc",
-        "getGameDlc": "d3781e7392baa3e2",
-        "getSteamDeckCompatibility": "26ac9dc071242eef"
+        "searchGames": "a79e4f062981f8be",
+        "getGameDetails": "75f9e4d8c9e66511",
+        "listFeaturedGames": "a2115b8fd9168446",
+        "listGamesByCategory": "751189a2ac549dfe",
+        "getGameReviews": "1ff837db0ed3fa2a",
+        "getGameScreenshots": "b8b935ec752a7bb1",
+        "getGameVideos": "fa44f9aa8cb07747",
+        "getGameStats": "82ad2119b7f8a653",
+        "listNews": "c4772b423ec891bd",
+        "getNewsItem": "f28676ed1fd29250",
+        "searchNews": "c5c63d72538f48ed",
+        "listGameTags": "0213c81a851e7def",
+        "getAchievements": "067f21423807ced5",
+        "addToWishlist": "20c9216b5e083825",
+        "removeFromWishlist": "25c112888fc9b1e3",
+        "getWishlist": "28167448d176d34d",
+        "getLibrary": "d9725da1451cbcee",
+        "getProfile": "9b9172f0798ed431",
+        "editProfile": "6968b1d104c689e5",
+        "viewFriends": "963179b1e1f7cae3",
+        "addFriend": "c2008629190020b0",
+        "removeFriend": "f308a3e64985c19b",
+        "postComment": "c1c77abbb3a2700f",
+        "getPlayTime": "9f6a7651422a8637",
+        "viewMarketHistory": "58805bf832a59acb",
+        "viewInventory": "93f71f5ca62a706f",
+        "getMarketPrice": "abe98a0bf7200472",
+        "searchMarket": "a814fff0d78c5373",
+        "getCommunityHub": "7ca84e8b3f2f032e",
+        "listStoreSpecials": "e59622bec4afcf01",
+        "getGameDlc": "2ddb02b3d7ff9fd6",
+        "getSteamDeckCompatibility": "039bdf481e048aec"
       }
     },
     "providers.stepstone": {
@@ -190891,6 +191427,58 @@
       "digests": {
         "searchMemberHotels": "3e545f8cd0b1907b",
         "getMemberHotel": "6574b38c48c933a6"
+      }
+    },
+    "providers.tesla": {
+      "defs": {
+        "teslaSearchInventoryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "model",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "condition",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "count",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchInventory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "teslaSearchInventoryArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchInventory": "679bad4ec5d46e74"
       }
     },
     "providers.texas_lottery": {
@@ -204165,6 +204753,145 @@
         "listModels": "87df96da36c1ce61",
         "getConfigurator": "8c6d477b23816ddb",
         "priceConfiguration": "2432b3fcf79a720b"
+      }
+    },
+    "providers.ultimate_guitar": {
+      "defs": {},
+      "functions": {
+        "search": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "query",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "type",
+                      "schema": {
+                        "k": "union",
+                        "of": [
+                          {
+                            "k": "literal",
+                            "v": "tabs"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "chords"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "bass"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "pro"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "power"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "drums"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "ukulele"
+                          }
+                        ]
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "page",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getTab": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "url",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getArtist": [
+          {
+            "name": "artist",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "url",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "page",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "02310c44e518dbfd",
+        "getTab": "d1feb577a7ce0761",
+        "getArtist": "bb5d9651e07701aa"
       }
     },
     "providers.unihomes_co_uk": {

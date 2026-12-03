@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: d26a1c990636f07b6047543d86b1081524272baf333967ea060b335c324ece83
-# 103 capabilities, 1053 providers, 6571 typed functions, 20 refused.
+# Manifest version: 9aec2e17aa62653bca507e3ea9358fd85707d074568c3e88e9d90682e56e1bc0
+# 103 capabilities, 1058 providers, 6593 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -6824,6 +6824,73 @@ class Prv_alaskaair_AlaskaCity_Out(TypedDict):
     name: str
     code: str
     stations: list[Prv_alaskaair_AlaskaCity_Out]
+
+class Prv_albertsons_AlbertsonsFindStoresArgs_In(TypedDict):
+    zipcode: str
+    radiusMiles: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_albertsons_AlbertsonsFindStoresResult_Out(TypedDict):
+    zipcode: str
+    stores: list[Prv_albertsons_AlbertsonsStore_Out]
+    warnings: list[str]
+
+class Prv_albertsons_AlbertsonsStore_Out(TypedDict):
+    storeId: str
+    address: Prv_albertsons_AlbertsonsStore_Out_address_Out
+    distanceMiles: float
+    timezone: str
+    offersInStoreShopping: bool
+    offersPickup: bool
+    isNearestDeliveryStore: bool
+
+class Prv_albertsons_AlbertsonsStore_Out_address_Out(TypedDict):
+    line1: str
+    city: str
+    state: str
+    zipcode: str
+    country: str
+
+class Prv_albertsons_AlbertsonsStoreArgs_In(TypedDict):
+    storeId: str
+    zipcode: str
+
+class Prv_albertsons_AlbertsonsWeeklyAd_Out(TypedDict):
+    storeId: str
+    flyerName: str
+    validFrom: str | None
+    validTo: str | None
+    pdfUrl: str | None
+    items: list[Prv_albertsons_AlbertsonsWeeklyAdItem_Out]
+    warnings: list[str]
+
+class Prv_albertsons_AlbertsonsWeeklyAdItem_Out(TypedDict):
+    productId: float
+    name: str
+    brand: str | None
+    description: str | None
+    priceText: str | None
+    postPriceText: str | None
+    saleStory: str | None
+    categories: list[str]
+    imageUrl: str | None
+
+class Prv_albertsons_AlbertsonsDeals_Out(TypedDict):
+    storeId: str
+    deals: list[Prv_albertsons_AlbertsonsDeal_Out]
+    warnings: list[str]
+
+class Prv_albertsons_AlbertsonsDeal_Out(TypedDict):
+    productId: float
+    name: str
+    brand: str | None
+    priceText: str | None
+    postPriceText: str | None
+    saleStory: str | None
+    categories: list[str]
+    imageUrl: str | None
+    flyerName: str
+    flyerId: float
 
 class Prv_alibaba_searchProducts_args_In(TypedDict):
     query: str
@@ -42131,6 +42198,38 @@ class Prv_gobrightwing_JobDetails_Out(TypedDict):
     applyUrl: str
     requirements: NotRequired[list[str]]
 
+class Prv_gofundme_GofundmeFundraiser_Out(TypedDict):
+    id: str
+    slug: str
+    url: str
+    title: str | None
+    description: str | None
+    status: str | None
+    isPublished: bool
+    donationsEnabled: bool
+    raised: Prv_gofundme_GofundmeMoney_Out | None
+    goal: Prv_gofundme_GofundmeMoney_Out | None
+    donationCount: float | None
+    donationsLast24Hours: float | None
+    heartCount: float | None
+    updateCount: float | None
+    commentCount: float | None
+    categoryId: str | None
+    organizerName: str | None
+    location: Prv_gofundme_GofundmeFundraiser_Out_location_u0_Out | None
+    createdAt: str | None
+    publishedAt: str | None
+    imageUrl: str | None
+
+class Prv_gofundme_GofundmeMoney_Out(TypedDict):
+    amount: float
+    currency: str
+
+class Prv_gofundme_GofundmeFundraiser_Out_location_u0_Out(TypedDict):
+    city: str | None
+    state: str | None
+    country: str | None
+
 class Prv_golf_com_GolfComCourse_Out(TypedDict):
     id: str
     name: str
@@ -45843,6 +45942,23 @@ class Prv_hkexpress_HkexpressRoute_Out(TypedDict):
     lowestFare: Prv_hkexpress_HkexpressFare_Out | None
     bookingUrl: str
 
+class Prv_hltv_HltvListNewsArgs_In(TypedDict):
+    year: NotRequired[float]
+    month: NotRequired[float]
+
+class Prv_hltv_HltvListNewsResult_Out(TypedDict):
+    year: float | None
+    month: float | None
+    news: list[Prv_hltv_HltvNewsItem_Out]
+
+class Prv_hltv_HltvNewsItem_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    date: str | None
+    comments: float | None
+    country: str | None
+
 class Prv_hltv_HltvListResultsArgs_In(TypedDict):
     offset: NotRequired[float]
     team: NotRequired[str]
@@ -46384,6 +46500,70 @@ class Prv_huggingface_HuggingFaceRowSearchArgs_In(TypedDict):
     length: NotRequired[float]
     query: str
 
+class Prv_huggingface_HuggingFaceSpaceSearchArgs_In(TypedDict):
+    query: NotRequired[str]
+    author: NotRequired[str]
+    sort: NotRequired[Literal["trending"] | Literal["likes"] | Literal["created"] | Literal["updated"]]
+    limit: NotRequired[float]
+
+class Prv_huggingface_HuggingFaceSpace_Out(TypedDict):
+    id: str
+    author: str
+    name: str
+    sdk: str | None
+    likes: float | None
+    trendingScore: float | None
+    tags: list[str]
+    createdAt: str | None
+    lastModified: str | None
+    url: str
+
+class Prv_huggingface_listTrendingSpaces_args_In(TypedDict):
+    limit: NotRequired[float]
+
+class Prv_huggingface_HuggingFaceSpaceDetail_Out(TypedDict):
+    id: str
+    author: str
+    name: str
+    sdk: str | None
+    likes: float | None
+    trendingScore: float | None
+    tags: list[str]
+    createdAt: str | None
+    lastModified: str | None
+    url: str
+    title: str | None
+    emoji: str | None
+    sdkVersion: str | None
+    license: str | None
+    stage: str | None
+    hardware: str | None
+    host: str | None
+    models: list[str]
+    datasets: list[str]
+    files: list[str]
+
+class Prv_huggingface_HuggingFaceQuickSearchArgs_In(TypedDict):
+    query: str
+    type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"] | Literal["org"] | Literal["user"]]
+    limit: NotRequired[float]
+
+class Prv_huggingface_HuggingFaceQuickSearch_Out(TypedDict):
+    query: str
+    hits: list[Prv_huggingface_HuggingFaceQuickSearch_Out_hits_item_Out]
+    counts: Prv_huggingface_HuggingFaceQuickSearch_Out_counts_Out
+
+class Prv_huggingface_HuggingFaceQuickSearch_Out_hits_item_Out(TypedDict):
+    type: Literal["model"] | Literal["dataset"] | Literal["space"] | Literal["org"] | Literal["user"]
+    id: str
+    name: str | None
+    url: str
+
+class Prv_huggingface_HuggingFaceQuickSearch_Out_counts_Out(TypedDict):
+    models: float
+    datasets: float
+    spaces: float
+
 class Prv_humana_directory_findProviders_query_u1_In(TypedDict):
     zip: str
     specialty: NotRequired[str]
@@ -46684,6 +46864,37 @@ class Prv_idme_IdmeIncident_Out_updates_item_Out(TypedDict):
     status: str
     body: str
     at: str | None
+
+class Prv_idme_IdmeGetStoreArgs_In(TypedDict):
+    store: str
+
+class Prv_idme_IdmeStoreDetail_Out(TypedDict):
+    id: float
+    slug: str
+    name: str
+    description: str | None
+    logoUrl: str | None
+    cashBack: str | None
+    restrictions: str | None
+    totalOfferCount: float | None
+    additionalOffers: list[Prv_idme_IdmeStoreDetail_Out_additionalOffers_item_Out]
+    url: str
+
+class Prv_idme_IdmeStoreDetail_Out_additionalOffers_item_Out(TypedDict):
+    id: str
+    title: str
+
+class Prv_idme_IdmeGroupDiscountArgs_In(TypedDict):
+    store: str
+    group: str
+
+class Prv_idme_IdmeGroupDiscount_Out(TypedDict):
+    store: str
+    group: str
+    hasDiscount: bool
+    verifiesThroughIdme: bool
+    answer: str
+    url: str
 
 class Prv_ihg_search_args_In(TypedDict):
     destination: str
@@ -50945,6 +51156,16 @@ class Prv_justinwine_JustinwineClubPriceRange_Out(TypedDict):
     max: float
     checkoutUrl: str
 
+class Prv_jw_org_JwShelfArgs_In(TypedDict):
+    category: NotRequired[str]
+
+class Prv_jw_org_JwPublicationSummary_Out(TypedDict):
+    pub: str
+    issue: str
+    title: str
+    url: str
+    image: str
+
 class Prv_jw_org_JwPublicationArgs_In(TypedDict):
     pub: str
     issue: NotRequired[str]
@@ -52520,6 +52741,113 @@ class Prv_kompan_KompanDocument_Out(TypedDict):
 class Prv_kompan_searchPlaygroundSpareParts_args_In(TypedDict):
     product_no: str
     region: NotRequired[Literal["region_america"] | Literal["region_europe_middleeast"] | Literal["region_asia_newzealand"] | Literal["region_australia"]]
+
+class Prv_kroger_FindStoresArgs_In(TypedDict):
+    zip: str
+    limit: NotRequired[float]
+
+class Prv_kroger_KrogerStore_Out(TypedDict):
+    storeId: str
+    name: str
+    banner: str
+    address: str
+    city: str
+    state: str
+    zip: str
+    phone: str | None
+    distanceMiles: float | None
+    latitude: float | None
+    longitude: float | None
+    timezone: str | None
+    openStatus: str | None
+    openText: str | None
+    hours: str | None
+    offersPickup: bool
+    offersDelivery: bool
+    url: str | None
+
+class Prv_kroger_GetWeeklyAdArgs_In(TypedDict):
+    storeId: str
+
+class Prv_kroger_GetWeeklyAdResult_Out(TypedDict):
+    storeId: str
+    circularId: str
+    name: str
+    validFrom: str | None
+    validTo: str | None
+    items: list[Prv_kroger_KrogerAdItem_Out]
+
+class Prv_kroger_KrogerAdItem_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    priceText: str | None
+    salePrice: float | None
+    regularPrice: float | None
+    saveAmount: float | None
+    unit: str | None
+    limit: float | None
+    validFrom: str | None
+    validTo: str | None
+    departments: list[str]
+    event: str | None
+    disclaimer: str | None
+    upcs: list[str]
+    imageUrl: str | None
+
+class Prv_kroger_ListCouponsArgs_In(TypedDict):
+    storeId: NotRequired[str]
+    category: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_kroger_KrogerCouponPage_Out(TypedDict):
+    results: list[Prv_kroger_KrogerCoupon_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_kroger_KrogerCoupon_Out(TypedDict):
+    id: str
+    title: str
+    savings: float | None
+    savingsText: str
+    brand: str | None
+    expires: str | None
+    category: str | None
+    categories: list[str]
+    requiresClip: bool
+    imageUrl: str | None
+    terms: str | None
+    krogerCouponNumber: str | None
+
+class Prv_kroger_SearchProductsArgs_In(TypedDict):
+    query: str
+    storeId: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_kroger_SearchProductsResult_Out(TypedDict):
+    query: str
+    products: list[Prv_kroger_KrogerProduct_Out]
+    warnings: list[str]
+
+class Prv_kroger_KrogerProduct_Out(TypedDict):
+    upc: str
+    name: str
+    brand: str | None
+    size: str | None
+    price: float | None
+    regularPrice: float | None
+    promoPrice: float | None
+    onSale: bool
+    promoEnds: str | None
+    pricePerUnit: str | None
+    priceStoreId: str | None
+    url: str
+    imageUrl: str | None
+    category: str | None
+    inStock: bool | None
 
 class Prv_kuiu_listKuiuProducts_opts_In(TypedDict):
     limit: NotRequired[float]
@@ -57978,6 +58306,17 @@ class Prv_merriam_webster_MerriamWebsterEntry_Out(TypedDict):
     pronunciations: list[str]
     definitions: list[str]
 
+class Prv_merriam_webster_MerriamWebsterExampleSentences_Out(TypedDict):
+    word: str
+    url: str
+    sentences: list[Prv_merriam_webster_MerriamWebsterExampleSentence_Out]
+
+class Prv_merriam_webster_MerriamWebsterExampleSentence_Out(TypedDict):
+    text: str
+    author: str | None
+    source: str | None
+    sourceUrl: str | None
+
 class Prv_merriam_webster_MerriamWebsterWordOfTheDayArgs_In(TypedDict):
     url: NotRequired[str]
 
@@ -57991,6 +58330,14 @@ class Prv_merriam_webster_MerriamWebsterWordOfTheDay_Out(TypedDict):
     meaning: str
     examples: list[str]
     didYouKnow: str
+
+class Prv_merriam_webster_MerriamWebsterNoArgs_In(TypedDict):
+    pass
+
+class Prv_merriam_webster_MerriamWebsterWordOfTheDayListing_Out(TypedDict):
+    word: str
+    date: str | None
+    url: str
 
 class Prv_merriam_webster_MerriamWebsterThesaurus_Out(TypedDict):
     word: str
@@ -83846,6 +84193,7 @@ class Prv_steam_SearchMarketResponse_Out(TypedDict):
     start: float
     listings: list[Prv_steam_SteamMarketListing_Out]
     hasMore: bool
+    warnings: NotRequired[list[str]]
 
 class Prv_steam_SteamMarketListing_Out(TypedDict):
     name: str
@@ -86594,6 +86942,39 @@ class Prv_teneohg_TeneohgHotelDetail_Out(TypedDict):
 class Prv_teneohg_TeneohgRfpHandoff_Out(TypedDict):
     url: str
     hotelsOfInterestValue: str
+
+class Prv_tesla_teslaSearchInventoryArgs_In(TypedDict):
+    model: str
+    zip: str
+    condition: NotRequired[str]
+    count: NotRequired[float]
+
+class Prv_tesla_teslaInventory_Out(TypedDict):
+    total: float
+    vehicles: list[Prv_tesla_teslaVehicle_Out]
+
+class Prv_tesla_teslaVehicle_Out(TypedDict):
+    vin: str
+    model: str
+    trim: str | None
+    year: float | None
+    price: float | None
+    totalPrice: float | None
+    orderFee: float | None
+    currency: str | None
+    odometer: float | None
+    odometerUnit: str | None
+    paint: str | None
+    interior: str | None
+    wheels: str | None
+    titleStatus: str | None
+    isDemo: bool
+    options: list[Prv_tesla_teslaOption_Out]
+
+class Prv_tesla_teslaOption_Out(TypedDict):
+    code: str
+    name: str
+    price: float | None
 
 class Prv_texas_lottery_TexasLotteryDrawsArgs_In(TypedDict):
     game: Literal["powerball"] | Literal["megamillions"] | Literal["lottotexas"] | Literal["texastwostep"] | Literal["cashfive"]
@@ -92444,6 +92825,75 @@ class Prv_ulrichlifestyle_UlrichPriceResult_Out(TypedDict):
 class Prv_ulrichlifestyle_UlrichPriceLine_Out(TypedDict):
     description: str
     price: float
+
+class Prv_ultimate_guitar_search_query_u1_In(TypedDict):
+    query: str
+    type: NotRequired[Literal["tabs"] | Literal["chords"] | Literal["bass"] | Literal["pro"] | Literal["power"] | Literal["drums"] | Literal["ukulele"]]
+    page: NotRequired[float]
+
+class Prv_ultimate_guitar_ultimate_guitarSearchResult_Out(TypedDict):
+    query: str
+    total: float
+    page: float
+    pages: float
+    results: list[Prv_ultimate_guitar_ultimate_guitarTabRow_Out]
+    warnings: list[str]
+
+class Prv_ultimate_guitar_ultimate_guitarTabRow_Out(TypedDict):
+    tabId: float | None
+    url: str | None
+    artist: str | None
+    artistId: float | None
+    artistUrl: str | None
+    song: str | None
+    type: str | None
+    version: float | None
+    rating: float | None
+    votes: float | None
+    difficulty: str | None
+    tuning: str | None
+
+class Prv_ultimate_guitar_getTab_url_u1_In(TypedDict):
+    url: str
+
+class Prv_ultimate_guitar_ultimate_guitarTab_Out(TypedDict):
+    tabId: float | None
+    url: str | None
+    artist: str | None
+    artistId: float | None
+    artistUrl: str | None
+    song: str | None
+    type: str | None
+    version: float | None
+    rating: float | None
+    votes: float | None
+    difficulty: str | None
+    tuning: str | None
+    key: str | None
+    capo: float | None
+    tuningName: str | None
+    views: float | None
+    favorites: float | None
+    author: str | None
+    chords: list[str]
+    content: str
+    text: str
+
+class Prv_ultimate_guitar_getArtist_artist_u1_In(TypedDict):
+    url: str
+    page: NotRequired[float]
+
+class Prv_ultimate_guitar_ultimate_guitarArtist_Out(TypedDict):
+    artistId: float | None
+    name: str | None
+    country: str | None
+    tabsCount: float | None
+    songsCount: float | None
+    subscribers: float | None
+    page: float
+    pages: float
+    tabs: list[Prv_ultimate_guitar_ultimate_guitarTabRow_Out]
+    warnings: list[str]
 
 class Prv_unihomes_co_uk_UniHomesListing_Out(TypedDict):
     id: str
@@ -106179,6 +106629,27 @@ class Prv_alaskaair(Protocol):
         """Alaska Airlines' own city/airport lookup: a city name or code ("Seattle", "SEA")
         resolves to metro groupings and their station codes, as the booking form does. An empty
         array means alaskaair.com matched nothing.
+        """
+
+class Prv_albertsons(Protocol):
+    """Albertsons grocery (US): find a store by ZIP, read its weekly ad, and list every deal
+    across its live flyers. Same platform as Safeway.
+    """
+
+    async def findStores(self, args: Prv_albertsons_AlbertsonsFindStoresArgs_In, /) -> Prv_albertsons_AlbertsonsFindStoresResult_Out:
+        """Finds Albertsons stores near a ZIP code: store id, address, distance, timezone and
+        whether each offers pickup. THROWS rather than returning [] when the gateway answers
+        without its store list.
+        """
+
+    async def getWeeklyAd(self, args: Prv_albertsons_AlbertsonsStoreArgs_In, /) -> Prv_albertsons_AlbertsonsWeeklyAd_Out:
+        """Returns the weekly-ad flyer live at one Albertsons store: its dates, PDF and every item
+        with its sale price as printed. Read through Flipp, the flyer platform behind the page.
+        """
+
+    async def listDeals(self, args: Prv_albertsons_AlbertsonsStoreArgs_In, /) -> Prv_albertsons_AlbertsonsDeals_Out:
+        """Lists every deal across every live flyer at one Albertsons store, each tagged with its
+        flyer: the broader sibling of getWeeklyAd.
         """
 
 class Prv_alibaba(Protocol):
@@ -123706,6 +124177,16 @@ class Prv_gobrightwing(Protocol):
     async def getJobDetails(self, args: Prv_gobrightwing_GetJobDetailsArgs_In, /) -> Prv_gobrightwing_JobDetails_Out:
         """Get full details for a specific job posting, including description and apply link."""
 
+class Prv_gofundme(Protocol):
+    """GoFundMe, the US crowdfunding site: search public fundraisers and read their goal,
+    progress, updates and donors. Stub list only until the build lands.
+    """
+
+    async def getFundraiser(self, ref: str, /) -> Prv_gofundme_GofundmeFundraiser_Out:
+        """Reads one public fundraiser by its URL slug or gofundme.com/f/ url: title, story, goal,
+        amount raised, donation count, organiser, location, category and status.
+        """
+
 class Prv_golf_com(Protocol):
     """GOLF.com's Course Finder: search real courses by name, city or ZIP, then read a course's
     address, phone and its own tee-time or trip-booking handoff. This provider discovers
@@ -126068,6 +126549,11 @@ class Prv_hltv(Protocol):
     signed-in member's comments, Fantasy and pick'ems.
     """
 
+    async def listNews(self, args: Prv_hltv_HltvListNewsArgs_In, /) -> Prv_hltv_HltvListNewsResult_Out:
+        """List HLTV news headlines from the news archive, the latest or one month: title, date,
+        comment count, country and URL. The door for getNewsArticle.
+        """
+
     async def listResults(self, args: Prv_hltv_HltvListResultsArgs_In, /) -> Prv_hltv_HltvListResultsResult_Out:
         """List finished Counter-Strike matches from HLTV /results, newest first: teams, final
         score, winner, event, date and best-of, 100 per page by offset; filter by team, event or
@@ -126326,6 +126812,32 @@ class Prv_huggingface(Protocol):
         dataset: "stanfordnlp/imdb", query: "masterpiece" }).
         """
 
+    async def searchSpaces(self, args: str | Prv_huggingface_HuggingFaceSpaceSearchArgs_In, /) -> list[Prv_huggingface_HuggingFaceSpace_Out]:
+        """Search public Hugging Face Spaces (hosted demo apps) by name or `author`, sorted by
+        "trending" (default), "likes", "created" or "updated"; `limit` 1-100, default 20.
+        Returns [] on no match. Example: searchSpaces({ query: "chatbot" }).
+        """
+
+    async def listTrendingSpaces(self, args: Prv_huggingface_listTrendingSpaces_args_In | None = None, /) -> list[Prv_huggingface_HuggingFaceSpace_Out]:
+        """The trending Spaces on Hugging Face right now, in the Hub's own trending order, with the
+        same row as searchSpaces; `limit` 1-100, default 20. Example: listTrendingSpaces({
+        limit: 10 }).
+        """
+
+    async def getSpace(self, id: str, /) -> Prv_huggingface_HuggingFaceSpaceDetail_Out:
+        """One public Hugging Face Space by id ("black-forest-labs/FLUX.1-dev") or url: title, SDK,
+        hardware, running stage, the models and datasets it uses, app host and file list. THROWS
+        on a Space the Hub has no public repo for. Example:
+        getSpace("black-forest-labs/FLUX.1-dev").
+        """
+
+    async def quickSearch(self, args: str | Prv_huggingface_HuggingFaceQuickSearchArgs_In, /) -> Prv_huggingface_HuggingFaceQuickSearch_Out:
+        """The Hub search box: matching models, datasets, Spaces, organisations and users in one
+        `hits` list (each with a `type`), plus the total counts of models, datasets and Spaces.
+        `type` narrows to one kind; `limit` 1-50 per kind, default 10. Example: quickSearch({
+        query: "llama" }).
+        """
+
 class Prv_humana_directory(Protocol):
     """Doctors and other practitioners in Humana's network near a US ZIP code, from Humana's
     public CMS provider directory: name, specialty, office address, phone and NPI
@@ -126522,6 +127034,16 @@ class Prv_idme(Protocol):
 
     async def listIncidents(self, args: Prv_idme_IdmeListIncidentsArgs_In | None = None, /) -> Prv_idme_IdmeIncidentPage_Out:
         """ID.me's recent outage and maintenance incidents, newest first, with their updates"""
+
+    async def getStore(self, args: Prv_idme_IdmeGetStoreArgs_In, /) -> Prv_idme_IdmeStoreDetail_Out:
+        """One ID.me Shop store page: description, cash-back label, restrictions, offer count and
+        additional offers
+        """
+
+    async def getStoreGroupDiscount(self, args: Prv_idme_IdmeGroupDiscountArgs_In, /) -> Prv_idme_IdmeGroupDiscount_Out:
+        """Whether a store discounts one member group (military, nurse, teacher...) and whether it
+        verifies through ID.me
+        """
 
 class Prv_ihg(Protocol):
     """IHG live hotel availability search across its brand portfolio."""
@@ -128502,6 +129024,13 @@ class Prv_jw_org(Protocol):
     audio, news, and finding a congregation or meeting place.
     """
 
+    async def listPublications(self, args: Prv_jw_org_JwShelfArgs_In, /) -> list[Prv_jw_org_JwPublicationSummary_Out]:
+        """Browse one library shelf: books, brochures, magazines, tracts, jw-meeting-workbook,
+        kingdom-ministry, indexes or guidelines. Returns each publication's title, link and
+        symbol (and issue) for getPublicationDownloads. Magazine shelves show the latest few
+        issues.
+        """
+
     async def getPublicationDownloads(self, args: Prv_jw_org_JwPublicationArgs_In, /) -> Prv_jw_org_JwPublicationDownloads_Out:
         """Download links for a publication or magazine issue in English: PDF, EPUB, JWPUB, MP3 and
         others, with file size, date and checksum. Takes a publication symbol (e.g. "w", "g",
@@ -129241,6 +129770,35 @@ class Prv_kompan(Protocol):
         so a caller does not need to know the two-step (search, then fetch documents per
         variant) internal shape just to ask "does this product have spare parts". `found: false`
         is a real answer, not an error.
+        """
+
+class Prv_kroger(Protocol):
+    """Kroger (and banners like Ralphs, Fred Meyer, Foods Co): find stores by ZIP, read the
+    weekly ad, browse the digital coupon list, and search products with shelf and promo
+    prices. Clipping a coupon needs a sign-in and is not built.
+    """
+
+    async def findStores(self, args: Prv_kroger_FindStoresArgs_In, /) -> list[Prv_kroger_KrogerStore_Out]:
+        """Finds Kroger-family stores near a US ZIP: store id (what every other function takes),
+        banner, address, phone, distance, coordinates, hours and whether pickup or delivery is
+        offered.
+        """
+
+    async def getWeeklyAd(self, args: Prv_kroger_GetWeeklyAdArgs_In, /) -> Prv_kroger_GetWeeklyAdResult_Out:
+        """Reads the shoppable weekly ad for one store: the circular's dates and every item with
+        its ad copy, price as printed, sale and regular price, unit, limit and UPCs.
+        """
+
+    async def listCoupons(self, args: Prv_kroger_ListCouponsArgs_In, /) -> Prv_kroger_KrogerCouponPage_Out:
+        """Lists Kroger's digital coupons (public to browse): id, title, brand, savings, the offer
+        text, expiry, category, whether it must be clipped, image and terms. Optional category
+        filter. Clipping needs a sign-in and is not built.
+        """
+
+    async def searchProducts(self, args: Prv_kroger_SearchProductsArgs_In, /) -> Prv_kroger_SearchProductsResult_Out:
+        """Searches Kroger products by name: UPC, brand, size, shelf price, promo price when a sale
+        is running, price per unit, image and product url. Rows carry priceStoreId, the store
+        the prices are for.
         """
 
 class Prv_kuiu(Protocol):
@@ -132543,9 +133101,19 @@ class Prv_merriam_webster(Protocol):
         part of speech, pronunciations and definitions.
         """
 
+    async def getExampleSentences(self, args: Prv_merriam_webster_MerriamWebsterWordArgs_In, /) -> Prv_merriam_webster_MerriamWebsterExampleSentences_Out:
+        """Returns example sentences that use a word, from Merriam-Webster's sentence pages, with
+        their quoted sources.
+        """
+
     async def getWordOfTheDay(self, args: Prv_merriam_webster_MerriamWebsterWordOfTheDayArgs_In, /) -> Prv_merriam_webster_MerriamWebsterWordOfTheDay_Out:
         """Returns the Word of the Day (today's, or a past one by its page url): the word, part of
         speech, pronunciation, meaning, examples and the 'Did you know?' note.
+        """
+
+    async def listWordsOfTheDay(self, args: Prv_merriam_webster_MerriamWebsterNoArgs_In | None = None, /) -> list[Prv_merriam_webster_MerriamWebsterWordOfTheDayListing_Out]:
+        """Lists past Words of the Day from the calendar archive, newest first, with each word's
+        date so getWordOfTheDay can open it.
         """
 
     async def thesaurus(self, args: Prv_merriam_webster_MerriamWebsterWordArgs_In, /) -> Prv_merriam_webster_MerriamWebsterThesaurus_Out:
@@ -146088,6 +146656,18 @@ class Prv_teneohg(Protocol):
         to find current ones.
         """
 
+class Prv_tesla(Protocol):
+    """Tesla: new and used inventory, configurator prices, Superchargers and stores, trip
+    planning, support, the Tesla Shop, and a signed-in owner's cars and orders.
+    """
+
+    async def searchInventory(self, args: Prv_tesla_teslaSearchInventoryArgs_In, /) -> Prv_tesla_teslaInventory_Out:
+        """Searches Tesla's new or used inventory for one model near a US ZIP (the page's own
+        inventory-results call): VIN, trim, year, price, price with fees, order fee, odometer,
+        paint, interior, wheels, title status and the add-on options priced. Models: m3, my, ms,
+        mx, ct (Cybertruck).
+        """
+
 class Prv_texas_lottery(Protocol):
     """Texas Lottery (texaslottery.com): past winning numbers for Powerball, Mega Millions,
     Lotto Texas, Texas Two Step and Cash Five, and every scratch ticket on sale with price,
@@ -148978,6 +149558,27 @@ class Prv_ulrichlifestyle(Protocol):
         not match a real choice, rather than silently mispricing. Roof material/color is NOT yet
         selectable here — recon found the field that looks like the roof switch does not move
         the priced total; see this provider's file-top note.
+        """
+
+class Prv_ultimate_guitar(Protocol):
+    """Ultimate Guitar: search songs and read their guitar chords and tabs, artist pages and
+    top charts.
+    """
+
+    async def search(self, query: str | Prv_ultimate_guitar_search_query_u1_In, /) -> Prv_ultimate_guitar_ultimate_guitarSearchResult_Out:
+        """Searches songs and artists by words ("wonderwall"), optionally narrowed to a type
+        (chords, tabs, bass, pro, power, drums, ukulele) and a page, and returns the matching
+        tab versions with artist, song, type, rating, votes and tab URL
+        """
+
+    async def getTab(self, url: str | Prv_ultimate_guitar_getTab_url_u1_In, /) -> Prv_ultimate_guitar_ultimate_guitarTab_Out:
+        """Reads one tab or chord sheet by its URL from search: the full text with chords marked,
+        plus key, capo, tuning, difficulty, rating, the chords used and the author
+        """
+
+    async def getArtist(self, artist: str | Prv_ultimate_guitar_getArtist_artist_u1_In, /) -> Prv_ultimate_guitar_ultimate_guitarArtist_Out:
+        """Lists an artist's tab versions by artist URL from search, with ratings and the artist's
+        totals; 100 per page, pass page for more
         """
 
 class Prv_unihomes_co_uk(Protocol):
@@ -154296,6 +154897,7 @@ class BowmarkProviders(Protocol):
     ajmadison: Prv_ajmadison
     akc_org: Prv_akc_org
     alaskaair: Prv_alaskaair
+    albertsons: Prv_albertsons
     alibaba: Prv_alibaba
     aliexpress: Prv_aliexpress
     allied: Prv_allied
@@ -154684,6 +155286,7 @@ class BowmarkProviders(Protocol):
     glossgenius: Prv_glossgenius
     gmail: Prv_gmail
     gobrightwing: Prv_gobrightwing
+    gofundme: Prv_gofundme
     golf_com: Prv_golf_com
     goloadup: Prv_goloadup
     gomry: Prv_gomry
@@ -154798,6 +155401,7 @@ class BowmarkProviders(Protocol):
     kingsdown: Prv_kingsdown
     kitchentuneup: Prv_kitchentuneup
     kompan: Prv_kompan
+    kroger: Prv_kroger
     kuiu: Prv_kuiu
     kwworldwide: Prv_kwworldwide
     labcorp: Prv_labcorp
@@ -155160,6 +155764,7 @@ class BowmarkProviders(Protocol):
     temu: Prv_temu
     tenders_go_ke: Prv_tenders_go_ke
     teneohg: Prv_teneohg
+    tesla: Prv_tesla
     texas_lottery: Prv_texas_lottery
     thataicollection_com: Prv_thataicollection_com
     theatlantic: Prv_theatlantic
@@ -155222,6 +155827,7 @@ class BowmarkProviders(Protocol):
     uhc_smallbusiness: Prv_uhc_smallbusiness
     ukstudenthouses: Prv_ukstudenthouses
     ulrichlifestyle: Prv_ulrichlifestyle
+    ultimate_guitar: Prv_ultimate_guitar
     unihomes_co_uk: Prv_unihomes_co_uk
     unipv_elearning: Prv_unipv_elearning
     uniqlo: Prv_uniqlo
