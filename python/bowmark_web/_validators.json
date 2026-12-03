@@ -1,5 +1,5 @@
 {
-  "version": "3ee56bb9f629cc31ced34b45ca65398ee1177122b9fd5d8f1bb1912143806ebd",
+  "version": "05ee8c4bd7e984515b44ae52d0a741be839eb910ddda95b68c81a80bc47c40aa",
   "units": {
     "address_validation": {
       "defs": {
@@ -99190,6 +99190,67 @@
             }
           ]
         },
+        "HuggingFaceRepoArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "model"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "dataset"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "space"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "revision",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "path",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "recursive",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "HuggingFaceRowSearchArgs": {
           "k": "object",
           "props": [
@@ -99576,22 +99637,124 @@
             },
             "optional": false
           }
+        ],
+        "listTasks": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "group",
+                      "schema": {
+                        "k": "union",
+                        "of": [
+                          {
+                            "k": "literal",
+                            "v": "pipeline_tag"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "library"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "license"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "language"
+                          }
+                        ]
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "listRepoFiles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "HuggingFaceRepoArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getRepoFile": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "HuggingFaceRepoArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listRepoCommits": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "HuggingFaceRepoArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "listTrendingModels": "2fb345551ecbe2d8",
-        "searchModels": "02873c7620aeb3b9",
-        "getModel": "5809f42ef44cb2e3",
-        "searchDatasets": "34562b6270d82478",
-        "listTrendingDatasets": "af323ab230fce672",
-        "getDataset": "9a107f8b881589ab",
-        "listDatasetSplits": "d36dcefa27972746",
-        "previewDatasetRows": "a05ac9c5e55546cb",
-        "searchDatasetRows": "2df5723b959ebd50",
-        "searchSpaces": "d80a09700ad14589",
-        "listTrendingSpaces": "9ca1c51d298221ac",
-        "getSpace": "d6856ba59b8f908e",
-        "quickSearch": "677cf8af88dd68d6"
+        "listTrendingModels": "3d2e952a9bfb5dfa",
+        "searchModels": "83fd76585f3a5fd0",
+        "getModel": "da7cf49b5fd33ac6",
+        "searchDatasets": "1fb397507c530158",
+        "listTrendingDatasets": "4abeb55a5045a35d",
+        "getDataset": "abd4a5c654db35d9",
+        "listDatasetSplits": "f6d1cb666d4c3c0b",
+        "previewDatasetRows": "b1c3b310f92727a1",
+        "searchDatasetRows": "8c5759c8c3f77646",
+        "searchSpaces": "c5793f0770271257",
+        "listTrendingSpaces": "6b8b78764f78861a",
+        "getSpace": "ffe4befcb08e3263",
+        "quickSearch": "e0eec20bb7aacf03",
+        "listTasks": "57ae16b0598c0502",
+        "listRepoFiles": "880af2fabacdd68d",
+        "getRepoFile": "1bba6ca8e8dc961f",
+        "listRepoCommits": "cc6ce92fa673e4ef"
       }
     },
     "providers.humana_directory": {
@@ -117735,6 +117898,59 @@
             }
           ]
         },
+        "PuzzleIdArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "RandomPuzzleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "theme",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "difficulty",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "easiest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "easier"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "normal"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "harder"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "hardest"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
         "SearchPlayersArgs": {
           "k": "object",
           "props": [
@@ -117820,6 +118036,25 @@
             }
           ]
         },
+        "UserPerformanceArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "username",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "perf",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "UsernameArgs": {
           "k": "object",
           "props": [
@@ -117834,6 +118069,46 @@
         }
       },
       "functions": {
+        "getUserPerformance": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "UserPerformanceArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getUserActivity": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "UsernameArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getRandomPuzzle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RandomPuzzleArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getPuzzle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PuzzleIdArgs"
+            },
+            "optional": false
+          }
+        ],
         "getCurrentGame": [
           {
             "name": "args",
@@ -117927,16 +118202,20 @@
         ]
       },
       "digests": {
-        "getCurrentGame": "7095637620246b08",
-        "getOnlineStatus": "2cae0ee9814d3c40",
-        "getUserRatingHistory": "db4907e6d684c2f9",
-        "listUserGames": "af23836d056dd17f",
-        "searchPlayers": "150807b71c63021f",
-        "getUser": "e29f624d904e5775",
-        "topPlayers": "3c5ffe2f8a89aca8",
-        "exportGame": "3f2ecaef6bf8bac9",
-        "getDailyPuzzle": "be434fa39f2f962d",
-        "getCrosstable": "02b8c7cb950d891f"
+        "getUserPerformance": "1f9da19ffe7d01a7",
+        "getUserActivity": "2d11f8437abcbe52",
+        "getRandomPuzzle": "3994d7dd1b090a73",
+        "getPuzzle": "659dfcd0e3b22e4b",
+        "getCurrentGame": "bfa440dbceb9f383",
+        "getOnlineStatus": "03fb13e083fe754a",
+        "getUserRatingHistory": "1e75432cc88be501",
+        "listUserGames": "9af609267163f67d",
+        "searchPlayers": "3165992ae5fa5375",
+        "getUser": "a54f7f5a4a1198de",
+        "topPlayers": "2eb534c14cb174f0",
+        "exportGame": "3611db8894fa01ec",
+        "getDailyPuzzle": "c041cf9ddcaafb75",
+        "getCrosstable": "82c31c8c0779d6a1"
       }
     },
     "providers.lime": {
@@ -197565,6 +197844,24 @@
             "optional": false
           }
         ],
+        "listDeals": [
+          {
+            "name": "arg",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "section",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getUpgradeOffer": [
           {
             "name": "arg",
@@ -197610,12 +197907,13 @@
         ]
       },
       "digests": {
-        "findDevices": "33c13726f0147150",
-        "getDevice": "f95f48b9f4e15dee",
-        "listPlans": "2d9034d16ab16327",
-        "getUpgradeOffer": "961fe7a78a7fd51c",
-        "signup": "8621df151a1b528e",
-        "confirmSignup": "fef19ea8b6fbef5a"
+        "findDevices": "22374559b4824439",
+        "getDevice": "8075a821c72a7680",
+        "listPlans": "459c6c5f2cf945e9",
+        "listDeals": "cc89e87613fe8956",
+        "getUpgradeOffer": "f95e6840ce309369",
+        "signup": "93ebf0d8c9164803",
+        "confirmSignup": "ee7a41bd6a83424c"
       }
     },
     "providers.tmz": {

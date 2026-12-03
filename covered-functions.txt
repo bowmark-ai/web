@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 155,864 sites, generated 2026-12-03.
+# Every website Bowmark covers and the functions it has: 155,865 sites, generated 2026-12-03.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -292,6 +292,7 @@
 = 18de6b34 send_investigation_inquiry#dba75f7f
 = 18dec9cf compare_funds#32bc0e6b fetch#fff09744 get_ai_model#f94ed4bb get_article#7122e6f1 get_category_news#611f6da7 get_fund_details#5abffff9 get_fund_history#2e381297 get_fund_holdings#93c99803 get_fund_returns#5abffff9 get_latest_news#395858f0 get_market_overview#92bf8eb5 get_newspaper_front_page#12ae7a22 get_newspaper_headlines#a1f89b03 get_on_this_day#e9025447 get_platform_status#422e3a37 get_site_front_page#cfbe6ae4 get_stock_financials#49a6efcf get_stock_history#3cfec70f get_stock_quote#49a6efcf list_ai_model_overtakes#1ac7c065 list_ai_models#4bf1c123 list_categories#b6accad3 list_company_disclosures#f7eea6e2 list_fund_leaders#4bb06c02 list_newspapers#69161191 list_on_this_day_calendar#f677c97a list_platform_statuses#3ce969bb list_service_incidents#e7843035 search#02d2eb45 search_financial_assets#40daf6d5 search_news#2973aa31 search_on_this_day#761f9fdd
 = 18efd13f listProductTypes recommendProduct
+= 18ff72a3 exportGame getCrosstable getCurrentGame getDailyPuzzle getOnlineStatus getPuzzle getRandomPuzzle getUser getUserActivity getUserPerformance getUserRatingHistory listUserGames searchPlayers topPlayers
 = 193fcb87 list_products#5b534cd1 recommend_bot_protection#c94dda2b
 = 1964be7c fetch#9db465d6 find_perfumes_by_notes#22612e7b get_perfume#3e92f8dd search#660bb6f3 search_perfumes#f6c125e8
 = 19870eb2 wikiloc.geocode#70bc7c03 wikiloc.search_trails#576af91b wikiloc.show_trails#fbf7e457
@@ -342,6 +343,7 @@
 = 1d74bdb0 get_product#56ba2d57 search_products#edf3f803
 = 1d852ca8 bulk_keywords#3deb8e03 get_account#a6449078 get_markets#a6449078 get_serp#5f0cdbb6 related_keywords#8228e253 search_asin#1f30cd7e search_keywords#6d659e3b
 = 1d9016b2 archive_design#2e274885 begin_checkout#36208c54 create_cart#c50cd0c2 create_design_upload#07765562 create_mockup#aee80fc2 get_design#2e274885 get_my_design#2e274885 get_order_status#831c2d17 get_product#3ac587b8 list_my_designs#2d718a2b list_saved_addresses#2d718a2b save_design#b92b4fde search_products#4b1b178d update_cart#bbadad3f
+= 1da5a3b2 findDevices getDevice getUpgradeOffer listDeals listPlans
 = 1da9ec3f get_feed#ab92898d get_trending#606efa8c get_user#6563738d get_video#251ec978 list_creators#b4da4709 list_tags#a6449078 search_content#2a10614b
 = 1e0fa72e getArticle getEpisodes getNewThisMonth getPlans getTitle getTop10 listArticles listCatalog searchTitles
 = 1e19c729 autocomplete#5d618f72 browse_category#894a4b5c browse_shop#4ebc77bd find_similar#78668a33 get_product#a800754c get_product_details#b1e96a96 identify_font#216566d7 search_products#0ae0572e suggested_searches#fea4d596
@@ -1196,7 +1198,6 @@
 = 61a69212 search_biographies#02cb3965
 = 61b88475 get_public_knowledge_entry#10537a85 search_public_knowledge#99f7d2d5 search_public_pages#c63c8fe1
 = 61dc1ce7 code_2027_get_application#c1f72b67 code_2027_submit_application#5a1dc1c6 code_2027_validate_application#1050371b fetch#a06aa016 getSpeaker get_schedule#d768e4f3 listSpeakers list_conferences#96bf15a3 search#62c592a5
-= 61e1ba61 findDevices getDevice getUpgradeOffer listPlans
 = 61e64875 getCollection getProduct getProducts getSetEvidence listCollections listProducts resolveProductUrl search
 = 62085b68 corpus_stats#daea6ffc fetch#d5ce1fff get_forum#ae4b7d72 get_forum_statistics#daea6ffc get_forum_updates#f86ef646 get_kb_article#5b5206b8 get_latest_registered_users#bc4614d8 get_online_users#daea6ffc get_post#e44240a8 get_thread#071b7a6a get_thread_posts#837a116b get_time#daea6ffc get_user#84d95be0 get_windows_news_posts#bc7cf7cd list_drifted#98594545 list_threads#5312248c render_community_overview#daea6ffc render_kb_article#2d67a2dc render_search_results#6d38aa81 render_thread#7aa8883f search#b054dbac search_elastic#6fe47620 search_kb#7c993285 search_mysql#567d87f7 search_posts#d875b0a7 search_semantic#1fc36bff search_threads#ff43b799 search_users#75e3dbe4 supplement_status#06c18595
 = 621c4c2d check_availability#55746d6e get_category_products#2043614d get_product#c7a9e956 list_categories#c5c4962c search_products#1b58191f subscribe_events#0a145142
@@ -1779,7 +1780,6 @@
 = 90dc83cb getTicketPrice
 = 90dd4e5e compare_homes#6d195be3 get_area_guide#2a5496e1 get_home#d50b25b0 search_homes#bd6f09d7
 = 90e82d2b analyze_name#d42977d0 astro_chart#0d7aa483 bazi_chart#696d098f dream_lookup#d8135011 fengshui_zhai#433995bf hecai_score#56b50b62 hehun_score#51f3aebd huangli_day#969626a4 luban_ruler#496a65ab numerology_number#1987708e qimen_pan#692ef91f shengxiao_by_year#f3772b84 xingzuo_by_date#5bbe571a zeri_good_days#e2898f3b
-= 912f19df exportGame getCrosstable getCurrentGame getDailyPuzzle getOnlineStatus getUser getUserRatingHistory listUserGames searchPlayers topPlayers
 = 91468b44 get_country#453b8df2 get_country_service#e01a9d2c get_link#f2074f85 get_news#4db5b86c get_page#751aba90 get_photo_gallery#c731ba7c get_publication#51a147b9 get_speech#77bb599d get_video#55d15706 get_video_gallery#c731ba7c list_content_groups#5f1373dd list_countries#5f1373dd list_country_services#533e252d list_faqs#7f0a9410 list_link_groups#5f1373dd list_links#5c40e7b5 list_main_services#d78f8dde list_modules#b162de5a list_news#b605e8ea list_offices#8e371281 list_pages#5f1373dd list_photo_galleries#5f1373dd list_publication_groups#5f1373dd list_publications#5c40e7b5 list_service_faqs#e18744e4 list_speech_groups#5f1373dd list_speeches#5c40e7b5 list_subservices#7607340f list_video_galleries#5f1373dd search_content#84100952
 = 91469d12 getConfigurator priceConfiguration
 = 91557b72 lookup_vehicle#2ea69888 mcp_health#a6449078
@@ -2772,6 +2772,7 @@
 = e75e5d57 get_trend#bfa36049 list_problems#2f2dd3da list_settings#de1982f5 problem_summary#55fe3c7d update_settings#948ef113 whoami#7fb928f8
 = e7645541 ocaml_module_changes#aac6004a ocaml_module_documentation#ff1503db ocaml_module_find#81160df1 ocaml_package_build_information#d0f03cee ocaml_package_changelog#60b6bb17 ocaml_package_dependencies#75f6635b ocaml_package_documentation#75f6635b ocaml_package_reverse_dependencies#75f6635b ocaml_package_versions#35f92fb5
 = e76cbaf6 get_dataservice_info#c051fe7c get_dataservice_openapi_spec#9afe668f get_dataset_info#af4d9f1e get_metrics#1173ee4e get_resource_info#ca9aa14b list_dataset_resources#c7b66fef query_resource_data#385b8e89 search_dataservices#d16980f6 search_datasets#087d8bd4 search_organizations#a2ff5089
+= e77298b1 getDataset getModel getRepoFile getSpace hf_fs#730d1e06 hf_whoami#fc4ff621 hub_repo_details#38b8b7a7 hub_repo_search#1a5935f6 listDatasetSplits listRepoCommits listRepoFiles listTasks listTrendingDatasets listTrendingModels listTrendingSpaces previewDatasetRows quickSearch searchDatasetRows searchDatasets searchModels searchSpaces
 = e7b0094a checkStock findStores getProduct search searchRegistry
 = e7b35f34 checkAvailability findLocation listLocations listServices
 = e7b42357 get_hotel_cheapest_price#7251444e get_hotel_factsheet#7251444e search_hotels#f073cece
@@ -2810,7 +2811,6 @@
 = ea5ba6d6 addToCart getProduct getStore listCart listCategories listOrders listWishlist search
 = ea600ad9 get_document#eeb7f668 get_outline#eeb7f668 get_section#3197c73b list_documents#d9873742 search#4c89e906
 = ea67dc37 assign_driver#aea1acc3 create_optimization#2b65d0fc create_orders#2db8a5f1 create_routes#6ce4a3c2 delete_order#93dbe948 delete_orders#b966e82d get_optimization#43486391 get_order#93dbe948 get_order_action#14ccd994 get_route#93dbe948 get_route_action#14ccd994 get_route_timeline#033bbe03 get_schedule_action#14ccd994 get_schedule_solution#32bd8ab3 list_drivers#99a82ecf list_routes#6b4b7d30 list_schedules#485e5254 list_workspaces#77d87cbb optimize_route#083eb1f8 publish_routes#9ea114e7 schedule_orders#522f944f show_on_map#a680ff11 unassign_driver#8c027855 update_order#738d4534 update_orders#7251b26e
-= ea75a4f4 getDataset getModel getSpace hf_fs#730d1e06 hf_whoami#fc4ff621 hub_repo_details#38b8b7a7 hub_repo_search#1a5935f6 listDatasetSplits listTrendingDatasets listTrendingModels listTrendingSpaces previewDatasetRows quickSearch searchDatasetRows searchDatasets searchModels searchSpaces
 = ea88695c facebook_download_links#4b06c23b instagram_download_links#02be6048 instagram_post_info#ba998633 instagram_profile#f035eb44 news_search#96c80dda pinterest_download_links#db2e086b read_webpage#f7dbc3d8 shopify_products#c116c1ad tiktok_download_links#9c0bbc12 web_search#bc081e88
 = eaaaa6ed clean_address#28b1a81f find_company_by_domain#a981f93c find_company_by_email#e8287ca6 find_party#5d072fec
 = eacc9eaa get#5a7a4482 list#793da577 search#d754c024
@@ -88045,6 +88045,7 @@ gyawun.com	bb34c1bd
 gybell.myshopify.com	a9af6443
 gygi.com	37007769
 gym-culture-online.myshopify.com	a9af6443
+gym-mikolo.com	da39a3ee
 gym-needs.myshopify.com	a9af6443
 gym-on-grimshaw-24-7-supplement-store.myshopify.com	a9af6443
 gym-side.de	4479a458
@@ -92003,7 +92004,7 @@ hugesupplements.com	da39a3ee
 hugezone-sa.com	da39a3ee
 huggermugger.com	4479a458
 huggingbay.xyz	da39a3ee
-huggingface.co	ea75a4f4
+huggingface.co	e77298b1
 hughcampbellhairgroup.com	bb34c1bd
 hughculloty.ie	bb34c1bd
 hughesp1.myshopify.com	a9af6443
@@ -102875,7 +102876,7 @@ licentepc.ro	da39a3ee
 licentiepromo.be	bb34c1bd
 lichcards.nl	4479a458
 lichenwoodgames.myshopify.com	a9af6443
-lichess.org	912f19df
+lichess.org	18ff72a3
 lichtbild.com	da39a3ee
 lichttechnik24.de	4479a458
 liciabeads.myshopify.com	a9af6443
@@ -141496,7 +141497,7 @@ t-heritage-art-gallery.myshopify.com	a9af6443
 t-is-for-tot.myshopify.com	a9af6443
 t-karn-imports.myshopify.com	a9af6443
 t-labz.com	bb34c1bd
-t-mobile.com	61e1ba61
+t-mobile.com	1da5a3b2
 t-nb.com	da39a3ee
 t-o-academy.myshopify.com	a9af6443
 t-power.myshopify.com	a9af6443

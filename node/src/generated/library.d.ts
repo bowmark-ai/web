@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 3ee56bb9f629cc31ced34b45ca65398ee1177122b9fd5d8f1bb1912143806ebd
-// 103 capabilities, 1062 providers, 6644 typed functions, 20 refused.
+// Manifest version: 05ee8c4bd7e984515b44ae52d0a741be839eb910ddda95b68c81a80bc47c40aa
+// 103 capabilities, 1062 providers, 6653 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -4604,19 +4604,21 @@ interface ProductAvailability {
      * with no schema.org markup comes back `ok: false`, `source: "none"`, with no price or stock.
      * For such a page, read the page itself with `bowmark.read.page(url, { format: "html" })` and
      * take the price from its `<script type="application/ld+json">` blocks. `source` says which
-     * one answered. Where a page lists several sellers the price is the lowest, and `warnings`
-     * says so. `title` is the page's own text, not a match against what you asked for: a copy
-     * listing can carry another model's name and stock, so check that `title` names the product
-     * asked for before you report its price or stock. Reports a failure or an unread page IN the
-     * result rather than throwing. If the caller named only a STORE HOST (amazon.co.za,
-     * walmart.com) and no product, do NOT run this and never guess a product url or ASIN: ask what
-     * they want to find, then `bowmark.products.search({ query, site, market })` (market "co.za"
-     * for amazon.co.za) and read a result's url from there. Only when the caller named NO store,
-     * NO site and NO host at all (not even a bare domain like amazon.co.za), DO NOT ask them for a
-     * url first — immediately `run` the worked example below, which is a real, live product page,
-     * to demonstrate a genuine price+stock read, THEN ask which product url to check next. Any
-     * named store or host, even with no product, is the ask-first case above: never run the worked
-     * example or any url the caller did not give.
+     * one answered. On a VTEX store (olimpica.com today) whose page carries no markup, the store's
+     * public catalog API still has price and stock per SKU:
+     * `bowmark.providers.olimpica.getProduct(url)` reads it. Where a page lists several sellers
+     * the price is the lowest, and `warnings` says so. `title` is the page's own text, not a match
+     * against what you asked for: a copy listing can carry another model's name and stock, so
+     * check that `title` names the product asked for before you report its price or stock. Reports
+     * a failure or an unread page IN the result rather than throwing. If the caller named only a
+     * STORE HOST (amazon.co.za, walmart.com) and no product, do NOT run this and never guess a
+     * product url or ASIN: ask what they want to find, then `bowmark.products.search({ query,
+     * site, market })` (market "co.za" for amazon.co.za) and read a result's url from there. Only
+     * when the caller named NO store, NO site and NO host at all (not even a bare domain like
+     * amazon.co.za), DO NOT ask them for a url first — immediately `run` the worked example below,
+     * which is a real, live product page, to demonstrate a genuine price+stock read, THEN ask
+     * which product url to check next. Any named store or host, even with no product, is the
+     * ask-first case above: never run the worked example or any url the caller did not give.
      */
     getAvailability(url: string): Promise<ProductAvailability>;
   }
@@ -72182,6 +72184,46 @@ interface HuggingFaceQuickSearch {
   counts: { models: number; datasets: number; spaces: number };
 }
 
+interface HuggingFaceRepoArgs {
+  id: string;
+  type?: "model" | "dataset" | "space";
+  revision?: string;
+  path?: string;
+  recursive?: boolean;
+  limit?: number;
+}
+
+interface HuggingFaceRepoEntry {
+  type: "file" | "directory";
+  path: string;
+  size: number | null;
+  lfs: boolean;
+}
+
+interface HuggingFaceCommit {
+  id: string;
+  title: string;
+  message: string;
+  authors: string[];
+  date: string | null;
+}
+
+interface HuggingFaceTag {
+  id: string;
+  label: string;
+  group: string;
+}
+
+interface HuggingFaceRepoFile {
+  id: string;
+  type: "model" | "dataset" | "space";
+  revision: string;
+  path: string;
+  content: string;
+  truncated: boolean;
+  frontMatter: Record<string, string | string[]> | null;
+}
+
   /**
    * Hugging Face (huggingface.co) — the trending models and datasets on the Hub right now,
    * keyword search over every public model and dataset (by name, author or task, sorted by
@@ -72289,6 +72331,36 @@ interface HuggingFaceQuickSearch {
      * "llama" }).
      */
     quickSearch(args: string | HuggingFaceQuickSearchArgs): Promise<HuggingFaceQuickSearch>;
+
+    /**
+     * The Hub's filter tags: `group` "pipeline_tag" (tasks such as "text-generation", default),
+     * "library", "license" or "language", each with an id and label. The ids are what searchModels
+     * and searchDatasets take as `task`. Example: listTasks({ group: "pipeline_tag" }).
+     */
+    listTasks(args?: string | {group?: "pipeline_tag" | "library" | "license" | "language"}): Promise<HuggingFaceTag[]>;
+
+    /**
+     * The files and folders of a public model, dataset or Space repo (`type` defaults to model) at
+     * a `revision` (default main), with sizes and whether a file is stored in LFS. `path` opens a
+     * subfolder, `recursive: true` walks everything. THROWS on a repo the Hub has no public copy
+     * of. Example: listRepoFiles({ id: "openai-community/gpt2" }).
+     */
+    listRepoFiles(args: string | HuggingFaceRepoArgs): Promise<HuggingFaceRepoEntry[]>;
+
+    /**
+     * One text file from a public repo, README.md (the model or dataset card) by default, or any
+     * `path` such as "config.json" or "app.py". Returns the content (cut at 200,000 characters,
+     * `truncated` says so) and, for a markdown file, its YAML front matter as `frontMatter`
+     * (license, language, tags). Example: getRepoFile({ id: "openai-community/gpt2" }).
+     */
+    getRepoFile(args: string | HuggingFaceRepoArgs): Promise<HuggingFaceRepoFile>;
+
+    /**
+     * The commit history of a public model, dataset or Space repo, newest first: id, title,
+     * message, author usernames and date. `revision` defaults to main; `limit` 1-100, default 20.
+     * Example: listRepoCommits({ id: "openai-community/gpt2", limit: 5 }).
+     */
+    listRepoCommits(args: string | HuggingFaceRepoArgs): Promise<HuggingFaceCommit[]>;
   }
 }
 
@@ -83593,11 +83665,80 @@ interface LichessCrosstable {
   user2Points: number;
 }
 
+interface PuzzleIdArgs {
+  id: string;
+}
+
+interface RandomPuzzleArgs {
+  theme?: string;
+  difficulty?: "easiest" | "easier" | "normal" | "harder" | "hardest";
+}
+
+interface UserPerformanceArgs {
+  username: string;
+  perf: string;
+}
+
+interface LichessPerformance {
+  username: string;
+  perf: string;
+  rating: number | null;
+  deviation: number | null;
+  provisional: boolean;
+  games: number | null;
+  progress: number | null;
+  rank: number | null;
+  percentile: number | null;
+  highest: { rating: number | null; at: string | null; gameId: string | null } | null;
+  lowest: { rating: number | null; at: string | null; gameId: string | null } | null;
+  bestWins: { opponent: string | null; opponentRating: number | null; at: string | null; gameId: string | null }[];
+  worstLosses: { opponent: string | null; opponentRating: number | null; at: string | null; gameId: string | null }[];
+  count: { all: number | null; rated: number | null; win: number | null; loss: number | null; draw: number | null; tournament: number | null; berserk: number | null; averageOpponentRating: number | null; seconds: number | null };
+  winStreak: { current: number | null; best: number | null };
+  lossStreak: { current: number | null; best: number | null };
+}
+
+interface LichessActivityDay {
+  date: string | null;
+  games: { win: number; loss: number; draw: number; ratingBefore: number | null; ratingAfter: number | null; perf: string }[];
+  puzzles: { win: number; loss: number; draw: number; ratingBefore: number | null; ratingAfter: number | null } | null;
+  tournaments: number | null;
+  followedBy: { count: number; ids: string[] };
+  following: { count: number; ids: string[] };
+  posts: number;
+}
+
   /**
    * Lichess (lichess.org), the free open-source chess site: look up a player's ratings and
    * record, search players by name, read the leaderboards, and export a game's moves and PGN.
    */
   interface Unit {
+    /**
+     * A player's detailed stats for one time control or variant (perf): Glicko rating and
+     * deviation, rank and percentile, highest and lowest rating, best wins, worst losses, game
+     * counts and win/loss streaks. performance is null when the account does not exist.
+     */
+    getUserPerformance(args: UserPerformanceArgs): Promise<{ performance: LichessPerformance | null }>;
+
+    /**
+     * A player's recent activity feed, day by day: games per time control with rating before and
+     * after, puzzle scores, tournaments entered, follows and posts. days is null when the account
+     * does not exist.
+     */
+    getUserActivity(args: UsernameArgs): Promise<{ days: LichessActivityDay[] | null }>;
+
+    /**
+     * A fresh Lichess puzzle, optionally of one theme (mateIn2, fork, endgame...) and difficulty
+     * (easiest to hardest): id, rating, FEN, solution moves in UCI, themes and source game PGN.
+     */
+    getRandomPuzzle(args: RandomPuzzleArgs): Promise<{ puzzle: LichessDailyPuzzle }>;
+
+    /**
+     * One Lichess puzzle by id or /training/ URL: rating, plays, FEN, solution moves in UCI,
+     * themes and the source game. puzzle is null when the id does not exist.
+     */
+    getPuzzle(args: PuzzleIdArgs): Promise<{ puzzle: LichessDailyPuzzle | null }>;
+
     /**
      * The game a Lichess player is playing now, or their most recent one: players, result,
      * opening, moves and PGN. game is null when the account does not exist.
@@ -137160,6 +137301,21 @@ interface TmobilePlanList {
   warnings: string[];
 }
 
+interface TmobileDeal {
+  section: string;
+  brand: string | null;
+  headline: string;
+  details: string | null;
+  url: string | null;
+  terms: string | null;
+}
+
+interface TmobileDealList {
+  deals: TmobileDeal[];
+  total: number;
+  warnings: string[];
+}
+
   /**
    * t-mobile.com's own device-page pricing call — real list price, real monthly financing, and
    * the site's own per-trade-in-device credit tiers, read through a real browser session (the
@@ -137187,6 +137343,13 @@ interface TmobilePlanList {
      * fills them in with its own script.
      */
     listPlans(arg: {category?: string, lines?: number}): Promise<TmobilePlanList>;
+
+    /**
+     * Lists T-Mobile's current deals from its offers page (phones, smartwatches, tablets,
+     * accessories, switching offers) with the headline, details, product link and fine-print
+     * terms, optionally narrowed by section.
+     */
+    listDeals(arg: {section?: string}): Promise<TmobileDealList>;
 
     /**
      * Reads one t-mobile.com device page's own pricing call (list price, monthly financing, and

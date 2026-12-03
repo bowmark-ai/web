@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3ee56bb9f629cc31ced34b45ca65398ee1177122b9fd5d8f1bb1912143806ebd
-# 103 capabilities, 1062 providers, 6616 typed functions, 20 refused.
+# Manifest version: 05ee8c4bd7e984515b44ae52d0a741be839eb910ddda95b68c81a80bc47c40aa
+# 103 capabilities, 1062 providers, 6625 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -46654,6 +46654,44 @@ class Prv_huggingface_HuggingFaceQuickSearch_Out_counts_Out(TypedDict):
     datasets: float
     spaces: float
 
+class Prv_huggingface_listTasks_args_u1_In(TypedDict):
+    group: NotRequired[Literal["pipeline_tag"] | Literal["library"] | Literal["license"] | Literal["language"]]
+
+class Prv_huggingface_HuggingFaceTag_Out(TypedDict):
+    id: str
+    label: str
+    group: str
+
+class Prv_huggingface_HuggingFaceRepoArgs_In(TypedDict):
+    id: str
+    type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"]]
+    revision: NotRequired[str]
+    path: NotRequired[str]
+    recursive: NotRequired[bool]
+    limit: NotRequired[float]
+
+class Prv_huggingface_HuggingFaceRepoEntry_Out(TypedDict):
+    type: Literal["file"] | Literal["directory"]
+    path: str
+    size: float | None
+    lfs: bool
+
+class Prv_huggingface_HuggingFaceRepoFile_Out(TypedDict):
+    id: str
+    type: Literal["model"] | Literal["dataset"] | Literal["space"]
+    revision: str
+    path: str
+    content: str
+    truncated: bool
+    frontMatter: Mapping[str, str | list[str]] | None
+
+class Prv_huggingface_HuggingFaceCommit_Out(TypedDict):
+    id: str
+    title: str
+    message: str
+    authors: list[str]
+    date: str | None
+
 class Prv_humana_directory_findProviders_query_u1_In(TypedDict):
     zip: str
     specialty: NotRequired[str]
@@ -54117,8 +54155,134 @@ class Prv_lever_LeverSalaryRange_Out(TypedDict):
     currency: str | None
     interval: str | None
 
+class Prv_lichess_UserPerformanceArgs_In(TypedDict):
+    username: str
+    perf: str
+
+class Prv_lichess_getUserPerformance_return_Out(TypedDict):
+    performance: Prv_lichess_LichessPerformance_Out | None
+
+class Prv_lichess_LichessPerformance_Out(TypedDict):
+    username: str
+    perf: str
+    rating: float | None
+    deviation: float | None
+    provisional: bool
+    games: float | None
+    progress: float | None
+    rank: float | None
+    percentile: float | None
+    highest: Prv_lichess_LichessPerformance_Out_highest_u0_Out | None
+    lowest: Prv_lichess_LichessPerformance_Out_lowest_u0_Out | None
+    bestWins: list[Prv_lichess_LichessPerformance_Out_bestWins_item_Out]
+    worstLosses: list[Prv_lichess_LichessPerformance_Out_worstLosses_item_Out]
+    count: Prv_lichess_LichessPerformance_Out_count_Out
+    winStreak: Prv_lichess_LichessPerformance_Out_winStreak_Out
+    lossStreak: Prv_lichess_LichessPerformance_Out_lossStreak_Out
+
+class Prv_lichess_LichessPerformance_Out_highest_u0_Out(TypedDict):
+    rating: float | None
+    at: str | None
+    gameId: str | None
+
+class Prv_lichess_LichessPerformance_Out_lowest_u0_Out(TypedDict):
+    rating: float | None
+    at: str | None
+    gameId: str | None
+
+class Prv_lichess_LichessPerformance_Out_bestWins_item_Out(TypedDict):
+    opponent: str | None
+    opponentRating: float | None
+    at: str | None
+    gameId: str | None
+
+class Prv_lichess_LichessPerformance_Out_worstLosses_item_Out(TypedDict):
+    opponent: str | None
+    opponentRating: float | None
+    at: str | None
+    gameId: str | None
+
+class Prv_lichess_LichessPerformance_Out_count_Out(TypedDict):
+    all: float | None
+    rated: float | None
+    win: float | None
+    loss: float | None
+    draw: float | None
+    tournament: float | None
+    berserk: float | None
+    averageOpponentRating: float | None
+    seconds: float | None
+
+class Prv_lichess_LichessPerformance_Out_winStreak_Out(TypedDict):
+    current: float | None
+    best: float | None
+
+class Prv_lichess_LichessPerformance_Out_lossStreak_Out(TypedDict):
+    current: float | None
+    best: float | None
+
 class Prv_lichess_UsernameArgs_In(TypedDict):
     username: str
+
+class Prv_lichess_getUserActivity_return_Out(TypedDict):
+    days: list[Prv_lichess_LichessActivityDay_Out] | None
+
+class Prv_lichess_LichessActivityDay_Out(TypedDict):
+    date: str | None
+    games: list[Prv_lichess_LichessActivityDay_Out_games_item_Out]
+    puzzles: Prv_lichess_LichessActivityDay_Out_puzzles_u0_Out | None
+    tournaments: float | None
+    followedBy: Prv_lichess_LichessActivityDay_Out_followedBy_Out
+    following: Prv_lichess_LichessActivityDay_Out_following_Out
+    posts: float
+
+class Prv_lichess_LichessActivityDay_Out_games_item_Out(TypedDict):
+    win: float
+    loss: float
+    draw: float
+    ratingBefore: float | None
+    ratingAfter: float | None
+    perf: str
+
+class Prv_lichess_LichessActivityDay_Out_puzzles_u0_Out(TypedDict):
+    win: float
+    loss: float
+    draw: float
+    ratingBefore: float | None
+    ratingAfter: float | None
+
+class Prv_lichess_LichessActivityDay_Out_followedBy_Out(TypedDict):
+    count: float
+    ids: list[str]
+
+class Prv_lichess_LichessActivityDay_Out_following_Out(TypedDict):
+    count: float
+    ids: list[str]
+
+class Prv_lichess_RandomPuzzleArgs_In(TypedDict):
+    theme: NotRequired[str]
+    difficulty: NotRequired[Literal["easiest"] | Literal["easier"] | Literal["normal"] | Literal["harder"] | Literal["hardest"]]
+
+class Prv_lichess_getRandomPuzzle_return_Out(TypedDict):
+    puzzle: Prv_lichess_LichessDailyPuzzle_Out
+
+class Prv_lichess_LichessDailyPuzzle_Out(TypedDict):
+    id: str
+    url: str
+    rating: float | None
+    plays: float | None
+    fen: str | None
+    initialPly: float | None
+    solution: list[str]
+    themes: list[str]
+    gamePgn: str | None
+    gameId: str | None
+
+class Prv_lichess_PuzzleIdArgs_In(TypedDict):
+    id: str
+
+class Prv_lichess_getPuzzle_return_Out(TypedDict):
+    puzzle: Prv_lichess_LichessDailyPuzzle_Out | None
 
 class Prv_lichess_getCurrentGame_return_Out(TypedDict):
     game: Prv_lichess_LichessGame_Out | None
@@ -54246,18 +54410,6 @@ class Prv_lichess_exportGame_return_Out(TypedDict):
 
 class Prv_lichess_getDailyPuzzle_return_Out(TypedDict):
     puzzle: Prv_lichess_LichessDailyPuzzle_Out
-
-class Prv_lichess_LichessDailyPuzzle_Out(TypedDict):
-    id: str
-    url: str
-    rating: float | None
-    plays: float | None
-    fen: str | None
-    initialPly: float | None
-    solution: list[str]
-    themes: list[str]
-    gamePgn: str | None
-    gameId: str | None
 
 class Prv_lichess_CrosstableArgs_In(TypedDict):
     user1: str
@@ -89518,6 +89670,22 @@ class Prv_tmobile_TmobilePlan_Out(TypedDict):
     tagline: str | None
     highlights: list[str]
 
+class Prv_tmobile_listDeals_arg_In(TypedDict):
+    section: NotRequired[str]
+
+class Prv_tmobile_TmobileDealList_Out(TypedDict):
+    deals: list[Prv_tmobile_TmobileDeal_Out]
+    total: float
+    warnings: list[str]
+
+class Prv_tmobile_TmobileDeal_Out(TypedDict):
+    section: str
+    brand: str | None
+    headline: str
+    details: str | None
+    url: str | None
+    terms: str | None
+
 class Prv_tmobile_getUpgradeOffer_arg_In(TypedDict):
     devicePath: str
     tradeInModel: NotRequired[str]
@@ -104700,20 +104868,22 @@ class Cap_products(Protocol):
         fallback: any other page with no schema.org markup comes back `ok: false`, `source:
         "none"`, with no price or stock. For such a page, read the page itself with
         `bowmark.read.page(url, { format: "html" })` and take the price from its `<script
-        type="application/ld+json">` blocks. `source` says which one answered. Where a page
-        lists several sellers the price is the lowest, and `warnings` says so. `title` is the
-        page's own text, not a match against what you asked for: a copy listing can carry
-        another model's name and stock, so check that `title` names the product asked for before
-        you report its price or stock. Reports a failure or an unread page IN the result rather
-        than throwing. If the caller named only a STORE HOST (amazon.co.za, walmart.com) and no
-        product, do NOT run this and never guess a product url or ASIN: ask what they want to
-        find, then `bowmark.products.search({ query, site, market })` (market "co.za" for
-        amazon.co.za) and read a result's url from there. Only when the caller named NO store,
-        NO site and NO host at all (not even a bare domain like amazon.co.za), DO NOT ask them
-        for a url first — immediately `run` the worked example below, which is a real, live
-        product page, to demonstrate a genuine price+stock read, THEN ask which product url to
-        check next. Any named store or host, even with no product, is the ask-first case above:
-        never run the worked example or any url the caller did not give.
+        type="application/ld+json">` blocks. `source` says which one answered. On a VTEX store
+        (olimpica.com today) whose page carries no markup, the store's public catalog API still
+        has price and stock per SKU: `bowmark.providers.olimpica.getProduct(url)` reads it.
+        Where a page lists several sellers the price is the lowest, and `warnings` says so.
+        `title` is the page's own text, not a match against what you asked for: a copy listing
+        can carry another model's name and stock, so check that `title` names the product asked
+        for before you report its price or stock. Reports a failure or an unread page IN the
+        result rather than throwing. If the caller named only a STORE HOST (amazon.co.za,
+        walmart.com) and no product, do NOT run this and never guess a product url or ASIN: ask
+        what they want to find, then `bowmark.products.search({ query, site, market })` (market
+        "co.za" for amazon.co.za) and read a result's url from there. Only when the caller named
+        NO store, NO site and NO host at all (not even a bare domain like amazon.co.za), DO NOT
+        ask them for a url first — immediately `run` the worked example below, which is a real,
+        live product page, to demonstrate a genuine price+stock read, THEN ask which product url
+        to check next. Any named store or host, even with no product, is the ask-first case
+        above: never run the worked example or any url the caller did not give.
         """
 
 class Cap_promocodes(Protocol):
@@ -127212,6 +127382,34 @@ class Prv_huggingface(Protocol):
         query: "llama" }).
         """
 
+    async def listTasks(self, args: str | Prv_huggingface_listTasks_args_u1_In | None = None, /) -> list[Prv_huggingface_HuggingFaceTag_Out]:
+        """The Hub's filter tags: `group` "pipeline_tag" (tasks such as "text-generation",
+        default), "library", "license" or "language", each with an id and label. The ids are
+        what searchModels and searchDatasets take as `task`. Example: listTasks({ group:
+        "pipeline_tag" }).
+        """
+
+    async def listRepoFiles(self, args: str | Prv_huggingface_HuggingFaceRepoArgs_In, /) -> list[Prv_huggingface_HuggingFaceRepoEntry_Out]:
+        """The files and folders of a public model, dataset or Space repo (`type` defaults to
+        model) at a `revision` (default main), with sizes and whether a file is stored in LFS.
+        `path` opens a subfolder, `recursive: true` walks everything. THROWS on a repo the Hub
+        has no public copy of. Example: listRepoFiles({ id: "openai-community/gpt2" }).
+        """
+
+    async def getRepoFile(self, args: str | Prv_huggingface_HuggingFaceRepoArgs_In, /) -> Prv_huggingface_HuggingFaceRepoFile_Out:
+        """One text file from a public repo, README.md (the model or dataset card) by default, or
+        any `path` such as "config.json" or "app.py". Returns the content (cut at 200,000
+        characters, `truncated` says so) and, for a markdown file, its YAML front matter as
+        `frontMatter` (license, language, tags). Example: getRepoFile({ id:
+        "openai-community/gpt2" }).
+        """
+
+    async def listRepoCommits(self, args: str | Prv_huggingface_HuggingFaceRepoArgs_In, /) -> list[Prv_huggingface_HuggingFaceCommit_Out]:
+        """The commit history of a public model, dataset or Space repo, newest first: id, title,
+        message, author usernames and date. `revision` defaults to main; `limit` 1-100, default
+        20. Example: listRepoCommits({ id: "openai-community/gpt2", limit: 5 }).
+        """
+
 class Prv_humana_directory(Protocol):
     """Doctors and other practitioners in Humana's network near a US ZIP code, from Humana's
     public CMS provider directory: name, specialty, office address, phone and NPI
@@ -130702,6 +130900,29 @@ class Prv_lichess(Protocol):
     record, search players by name, read the leaderboards, and export a game's moves and
     PGN.
     """
+
+    async def getUserPerformance(self, args: Prv_lichess_UserPerformanceArgs_In, /) -> Prv_lichess_getUserPerformance_return_Out:
+        """A player's detailed stats for one time control or variant (perf): Glicko rating and
+        deviation, rank and percentile, highest and lowest rating, best wins, worst losses, game
+        counts and win/loss streaks. performance is null when the account does not exist.
+        """
+
+    async def getUserActivity(self, args: Prv_lichess_UsernameArgs_In, /) -> Prv_lichess_getUserActivity_return_Out:
+        """A player's recent activity feed, day by day: games per time control with rating before
+        and after, puzzle scores, tournaments entered, follows and posts. days is null when the
+        account does not exist.
+        """
+
+    async def getRandomPuzzle(self, args: Prv_lichess_RandomPuzzleArgs_In, /) -> Prv_lichess_getRandomPuzzle_return_Out:
+        """A fresh Lichess puzzle, optionally of one theme (mateIn2, fork, endgame...) and
+        difficulty (easiest to hardest): id, rating, FEN, solution moves in UCI, themes and
+        source game PGN.
+        """
+
+    async def getPuzzle(self, args: Prv_lichess_PuzzleIdArgs_In, /) -> Prv_lichess_getPuzzle_return_Out:
+        """One Lichess puzzle by id or /training/ URL: rating, plays, FEN, solution moves in UCI,
+        themes and the source game. puzzle is null when the id does not exist.
+        """
 
     async def getCurrentGame(self, args: Prv_lichess_UsernameArgs_In, /) -> Prv_lichess_getCurrentGame_return_Out:
         """The game a Lichess player is playing now, or their most recent one: players, result,
@@ -148467,6 +148688,12 @@ class Prv_tmobile(Protocol):
         First Responder or Student, the number of lines the card covers, billing SOC, tagline
         and highlights), narrowed by category and line count. Monthly prices are not returned:
         the page fills them in with its own script.
+        """
+
+    async def listDeals(self, arg: Prv_tmobile_listDeals_arg_In, /) -> Prv_tmobile_TmobileDealList_Out:
+        """Lists T-Mobile's current deals from its offers page (phones, smartwatches, tablets,
+        accessories, switching offers) with the headline, details, product link and fine-print
+        terms, optionally narrowed by section.
         """
 
     async def getUpgradeOffer(self, arg: Prv_tmobile_getUpgradeOffer_arg_In, /) -> Prv_tmobile_TmobileUpgradeOffer_Out:
