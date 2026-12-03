@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 155,650 sites, generated 2026-12-03.
+# Every website Bowmark covers: 155,649 sites, generated 2026-12-03.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -53544,7 +53544,6 @@ beezapp.myshopify.com	beezapp	8
 beezpro.in	beezpro.in	14
 befitnutrition.myshopify.com	BEFIT NUTRITION	10
 befittingyoumedsupply.com	Befitting You Medical Supply	6
-befoods.cl	befoods.cl	1
 before-after-comparison.myshopify.com	Before After comparison	8
 before-after-slider-section.myshopify.com	RS	8
 beforeever.com	beforeever.com	14
@@ -75669,6 +75668,7 @@ exanexhaust.com	Exan Exhaust	6
 exanimo.co.za	Ex Animo Wine Co.	6
 exascend.com	Exascend	6
 exc-beauty.com	exc-beauty.com	14
+exc.ua	exc.ua	14
 excaliburdealerslimited.com	Excalibur Dealers Limited	6
 excalidraw.com	excalidraw.com	5
 excavatormanual.com	Excavator Manual	6
@@ -80990,7 +80990,7 @@ gant.in	gant.in	14
 gantanchiken.myshopify.com	gantanchiken	10
 ganz.org.au	GANZ	6
 ganz24.com	ganz24.com	14
-gaomon.net	gaomon.net	14
+gaomon.net	gaomon.net	1
 gaonamx.com	gaonamx.com	14
 gaorfid.com	GAO RFID	6
 gaothemerchstore.myshopify.com	Gao the Arsonist	10
@@ -81705,7 +81705,7 @@ geshopify.myshopify.com	GeShopify	10
 geskusphoto.com	geskusphoto.com	10
 gesswein.com	gesswein.com	14
 gestalte-deine-wand.de	Gestalte-deine-Wand.de	10
-gestalten.com	gestalten.com	16
+gestalten.com	gestalten.com	1
 gestempelt-und-gedruckt.ch	gestempelt & gedruckt	6
 gestureoverseas.com	Gesture Overseas	6
 gesund-vital-ratgeber.org	gesund-vital-ratgeber.org	1
@@ -89552,7 +89552,7 @@ icos-cp.eu	icos-cp.eu	8
 icplindia.com	Interface	6
 icrasolutions.com	ICRA Solutions, LLC	6
 icreations.co.in	iCreations	6
-icrush.de	icrush.de	14
+icrush.de	icrush.de	1
 icscopiers.com	Integrated Copy Solutions	6
 icsofl.myshopify.com	ICSOFL	10
 ict-trade.com	ICT-Trade.com	10
@@ -98686,7 +98686,6 @@ lazermusic.com.ph	lazermusic.com.ph	14
 lazersport.com	lazersport.com	14
 lazostore.in	lazostore.in	1
 lazrusgolf.com	lazrusgolf.com	16
-lazwar.com	lazwar.com	14
 lazy-ballerina.myshopify.com	Lazy Ballerina Online Store	10
 lazy-sundays-home.myshopify.com	Lazy Sundays Home	10
 lazydayzdesigns.com	LazyDayz Designs	6
@@ -100128,7 +100127,7 @@ limitededt.com	limitededt.com	14
 limitededt.in	limitededt.in	1
 limitedeportes.com	limitedeportes.com	8
 limitedgallery.ae	Limited Gallery	6
-limitedrungames.com	limitedrungames.com	14
+limitedrungames.com	limitedrungames.com	1
 limitedrunshop.myshopify.com	Limited Run	10
 limitedsupply.co.za	limitedsupply.co.za	14
 limitlesslightsandsound.com	Limitless Lights and Sound	6
@@ -109264,7 +109263,7 @@ muoti.eu	Muoti	6
 mura.ne.jp	mura.ne.jp	14
 murad-us.myshopify.com	Murad Skincare	10
 murad.co.uk	murad.co.uk	14
-murad.com	murad.com	14
+murad.com	murad.com	1
 murad.com.au	murad.com.au	14
 muradandco.com	muradandco.com	14
 muradcollection.com	Murad collection Textile in Dubai & wholesale fabrics in Dubai	6
@@ -111161,7 +111160,6 @@ naylors.com	naylors.com	14
 naysbaits.com	naysbaits.com	14
 nazarenaaccesoriosmayorista.com	nazarenaaccesoriosmayorista.com	8
 nazareneclothingco.myshopify.com	NazareneClothingCo	10
-nazaret.edu.ec	nazaret.edu.ec	10
 nazarethdepinte.myshopify.com	Lokaal bestuur Nazareth-De Pinte	10
 nazbash.myshopify.com	Nazbash	10
 nazo-products.myshopify.com	Nazo	10
@@ -114620,7 +114618,7 @@ one90-smoked-meats.myshopify.com	One90 Smoked Meats	10
 oneal.eu	oneal.eu	14
 oneart.fr	oneart.fr	10
 oneavanue.com	Oneavanue Trading LLC	6
-onebioshop.com	onebioshop.com	14
+onebioshop.com	onebioshop.com	1
 onebit-adventure.myshopify.com	OneBit Adventure	10
 onebite.myshopify.com	OneBite	10
 oneblade.myshopify.com	OneBlade	10
@@ -119344,7 +119342,7 @@ platos-closet-south-austin.myshopify.com	PCATX	10
 platronics-seals.com	Platronics Seals	6
 platte-creek-maple-farm.myshopify.com	Platte Creek Maple Farm	10
 plattersslate.com	Platters Slate	6
-plaud.ai	plaud.ai	14
+plaud.ai	plaud.ai	1
 plavision.myshopify.com	PLAVISION ONLINE STORE	10
 plavogue.myshopify.com	PLAVOGUE	10
 play-asia.com	play-asia.com	26
@@ -120408,7 +120406,7 @@ pranasanayoga.com	Pranasana Yoga	6
 prank-2604.myshopify.com	prank-2604	10
 prantech.co.tz	prantech	6
 prao.com	prao.com	14
-prashantisarees.com	prashantisarees.com	14
+prashantisarees.com	prashantisarees.com	1
 prashnakundli.com	Prashna Kundli	6
 prasiddhisilks.in	Prasiddhi Silks	6
 prata-mastrale.myshopify.com	PRATA & MASTRALE	10
@@ -131973,6 +131971,7 @@ simkits.com	SIMKITS	6
 simlar2.co.uk	Simlar 2 Wholesale cosmetics Ltd	6
 simlecco.com.my	Simlecco Sdn Bhd	6
 simmi.com	simmi.com	14
+simmigioiellerie.com	simmigioiellerie.com	14
 simmons.com	simmons.com	14
 simmonsfinejewelry.com	Simmons Fine Jewelry	6
 simmsfishing.com	simmsfishing.com	16
@@ -149010,7 +149009,7 @@ versianiswim.com.br	versianiswim.com.br	14
 versiontee.com	VersionTee	6
 verskotzi.myshopify.com	VERSKOTZI	10
 verslesetoileseditions.myshopify.com	verslesetoileseditions	10
-versobooks.com	versobooks.com	14
+versobooks.com	versobooks.com	1
 versoz.co.in	versoz.co.in	14
 verstegen.nl	verstegen.nl	14
 versus-strength-conditioning.myshopify.com	Clean Kitchen Challenge	10
@@ -155365,7 +155364,7 @@ zippo.de	zippo.de	14
 zippobe.myshopify.com	Zippo Belgium	10
 zippy-sample.myshopify.com	Zippy Sample	10
 zippychicks.myshopify.com	Zippy Chicks	10
-zippyonline.com	zippyonline.com	16
+zippyonline.com	zippyonline.com	1
 ziprazor.myshopify.com	ZipRazor	10
 zipscanners.com	zipscanners.com	14
 zipsterbaby.com	zipsterbaby.com	14

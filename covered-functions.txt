@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 155,650 sites, generated 2026-12-03.
+# Every website Bowmark covers and the functions it has: 155,649 sites, generated 2026-12-03.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -56598,7 +56598,6 @@ beezapp.myshopify.com	61e64875
 beezpro.in	da39a3ee
 befitnutrition.myshopify.com	a9af6443
 befittingyoumedsupply.com	bb34c1bd
-befoods.cl	da39a3ee
 before-after-comparison.myshopify.com	61e64875
 before-after-slider-section.myshopify.com	61e64875
 beforeever.com	da39a3ee
@@ -78723,6 +78722,7 @@ exanexhaust.com	bb34c1bd
 exanimo.co.za	bb34c1bd
 exascend.com	bb34c1bd
 exc-beauty.com	4479a458
+exc.ua	da39a3ee
 excaliburdealerslimited.com	bb34c1bd
 excalidraw.com	7ed6471d
 excavatormanual.com	bb34c1bd
@@ -101740,7 +101740,6 @@ lazermusic.com.ph	4479a458
 lazersport.com	4479a458
 lazostore.in	da39a3ee
 lazrusgolf.com	37007769
-lazwar.com	4479a458
 lazy-ballerina.myshopify.com	a9af6443
 lazy-sundays-home.myshopify.com	a9af6443
 lazydayzdesigns.com	bb34c1bd
@@ -114215,7 +114214,6 @@ naylors.com	4479a458
 naysbaits.com	4479a458
 nazarenaaccesoriosmayorista.com	794b8973
 nazareneclothingco.myshopify.com	a9af6443
-nazaret.edu.ec	da39a3ee
 nazarethdepinte.myshopify.com	a9af6443
 nazbash.myshopify.com	a9af6443
 nazo-products.myshopify.com	a9af6443
@@ -135027,6 +135025,7 @@ simkits.com	bb34c1bd
 simlar2.co.uk	bb34c1bd
 simlecco.com.my	bb34c1bd
 simmi.com	4479a458
+simmigioiellerie.com	da39a3ee
 simmons.com	da39a3ee
 simmonsfinejewelry.com	bb34c1bd
 simmsfishing.com	37007769
