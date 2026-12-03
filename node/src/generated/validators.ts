@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 05ee8c4bd7e984515b44ae52d0a741be839eb910ddda95b68c81a80bc47c40aa
-// 6625 checked, 20 unchecked.
+// Manifest version: c68150a50de2a98641a1c9e62c4ef6edf9c8a1bd76507a5ca6b0606d461369ef
+// 6630 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "05ee8c4bd7e984515b44ae52d0a741be839eb910ddda95b68c81a80bc47c40aa",
+  "version": "c68150a50de2a98641a1c9e62c4ef6edf9c8a1bd76507a5ca6b0606d461369ef",
   "units": {
     "address_validation": {
       "defs": {
@@ -90688,8 +90688,52 @@ export const VALIDATORS: ValidatorTable = {
       }
     },
     "providers.gofundme": {
-      "defs": {},
+      "defs": {
+        "GofundmeSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "categoryId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "hitsPerPage",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
       "functions": {
+        "searchFundraisers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GofundmeSearchArgs"
+            },
+            "optional": false
+          }
+        ],
         "getFundraiser": [
           {
             "name": "ref",
@@ -90701,7 +90745,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getFundraiser": "833362569176b959"
+        "searchFundraisers": "1d9d157dbe5bf12c",
+        "getFundraiser": "9cbc8b5b49844d15"
       }
     },
     "providers.golf_com": {
@@ -98329,6 +98374,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "HltvListMatchesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "liveOnly",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "event",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "HltvListNewsArgs": {
           "k": "object",
           "props": [
@@ -98410,6 +98474,16 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "listMatches": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvListMatchesArgs"
+            },
+            "optional": false
+          }
+        ],
         "listNews": [
           {
             "name": "args",
@@ -98452,10 +98526,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listNews": "1879684a0bf11c87",
-        "listResults": "5bb37c67448bdec8",
-        "getTeamRanking": "1c807a18318eba8c",
-        "search": "d084ca9b89616db8"
+        "listMatches": "56b3670a4422f4fa",
+        "listNews": "a32157291cffaf20",
+        "listResults": "8d48daf8486f6d5f",
+        "getTeamRanking": "9380390674ec0eb1",
+        "search": "87922853b15e35b0"
       }
     },
     "providers.hobbylobby": {
@@ -192335,6 +192410,32 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.tesla": {
       "defs": {
+        "teslaFindLocationsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "count",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "teslaSearchInventoryArgs": {
           "k": "object",
           "props": [
@@ -192370,6 +192471,16 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "findLocations": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "teslaFindLocationsArgs"
+            },
+            "optional": false
+          }
+        ],
         "searchInventory": [
           {
             "name": "args",
@@ -192382,7 +192493,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchInventory": "679bad4ec5d46e74"
+        "findLocations": "b7fd36ff5712c025",
+        "searchInventory": "88a87e7f5e5b38b6"
       }
     },
     "providers.texas_lottery": {
@@ -205912,12 +206024,219 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "getTopTabs": [
+          {
+            "name": "type",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "type",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "exploreTabs": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "difficulty",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "array",
+                        "of": {
+                          "k": "number"
+                        }
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "type",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "string"
+                      },
+                      {
+                        "k": "array",
+                        "of": {
+                          "k": "string"
+                        }
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "tuning",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "array",
+                        "of": {
+                          "k": "number"
+                        }
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "decade",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "array",
+                        "of": {
+                          "k": "number"
+                        }
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "genres",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "array",
+                        "of": {
+                          "k": "number"
+                        }
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "subgenres",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "array",
+                        "of": {
+                          "k": "number"
+                        }
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "capo",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "acoustic",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "tonality",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "array",
+                        "of": {
+                          "k": "number"
+                        }
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "part",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "live",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "order",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "search": "02310c44e518dbfd",
-        "getTab": "d1feb577a7ce0761",
-        "getArtist": "bb5d9651e07701aa"
+        "search": "5d997a0e0dc555d4",
+        "getTab": "5ea4278579d47720",
+        "getArtist": "b1aa65b100f5c2dc",
+        "getTopTabs": "263f4dccfcafd786",
+        "exploreTabs": "7c23a3c883e7f86d"
       }
     },
     "providers.unihomes_co_uk": {

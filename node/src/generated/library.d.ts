@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 05ee8c4bd7e984515b44ae52d0a741be839eb910ddda95b68c81a80bc47c40aa
-// 103 capabilities, 1062 providers, 6653 typed functions, 20 refused.
+// Manifest version: c68150a50de2a98641a1c9e62c4ef6edf9c8a1bd76507a5ca6b0606d461369ef
+// 103 capabilities, 1062 providers, 6658 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -64906,11 +64906,52 @@ interface GofundmeFundraiser {
   imageUrl: string | null;
 }
 
+interface GofundmeFundraiserHit {
+  id: string;
+  slug: string;
+  url: string;
+  title: string | null;
+  snippet: string | null; // first 300 characters of the story
+  organizerName: string | null;
+  categoryId: number | null;
+  categoryName: string | null;
+  location: string | null;
+  raised: GofundmeMoney | null;
+  goal: GofundmeMoney | null;
+  donationCount: number | null;
+  heartCount: number | null;
+  donationsEnabled: boolean;
+  createdAt: string | null;
+  lastDonationAt: string | null;
+  imageUrl: string | null;
+}
+
+interface GofundmeSearchArgs {
+  query: string;
+  categoryId?: number; // the site's numeric category id, e.g. 2
+  page?: number; // 0-based, up to 99
+  hitsPerPage?: number; // 1 to 50, default 20
+}
+
+interface GofundmeSearchResult {
+  query: string;
+  total: number;
+  page: number;
+  pageCount: number;
+  fundraisers: GofundmeFundraiserHit[];
+}
+
   /**
    * GoFundMe, the US crowdfunding site: search public fundraisers and read their goal, progress,
    * updates and donors. Stub list only until the build lands.
    */
   interface Unit {
+    /**
+     * Searches public fundraisers by words, with an optional category id and paging. Returns each
+     * one's title, slug, goal, amount raised, donation count and location.
+     */
+    searchFundraisers(args: GofundmeSearchArgs): Promise<GofundmeSearchResult>;
+
     /**
      * Reads one public fundraiser by its URL slug or gofundme.com/f/ url: title, story, goal,
      * amount raised, donation count, organiser, location, category and status.
@@ -71332,6 +71373,29 @@ interface HltvListResultsResult {
   results: HltvResult[];
 }
 
+interface HltvListMatchesArgs {
+  liveOnly?: boolean;
+  event?: string;
+}
+
+interface HltvMatch {
+  matchId: string;
+  url: string;
+  live: boolean;
+  startTime: string | null;
+  team1: string | null; // null while a slot is still to be decided
+  team2: string | null;
+  event: string | null;
+  eventId: string | null;
+  bestOf: string | null;
+  stars: number;
+  title: string | null;
+}
+
+interface HltvListMatchesResult {
+  matches: HltvMatch[];
+}
+
 interface HltvGetTeamRankingArgs {
   date?: string;
   country?: string;
@@ -71386,6 +71450,12 @@ interface HltvListNewsResult {
    * member's comments, Fantasy and pick'ems.
    */
   interface Unit {
+    /**
+     * List live and upcoming Counter-Strike matches from HLTV /matches: teams, start time, event,
+     * best-of and star rating. The door for getMatch.
+     */
+    listMatches(args: HltvListMatchesArgs): Promise<HltvListMatchesResult>;
+
     /**
      * List HLTV news headlines from the news archive, the latest or one month: title, date,
      * comment count, country and URL. The door for getNewsArticle.
@@ -133662,11 +133732,41 @@ interface teslaInventory {
   vehicles: teslaVehicle[];
 }
 
+interface teslaLocation {
+  id: string;
+  slug: string;
+  name: string | null;
+  types: string[];
+  latitude: number;
+  longitude: number;
+  distanceMiles: number;
+  comingSoon: boolean;
+}
+
+interface teslaFindLocationsArgs {
+  zip: string;
+  type?: string;
+  count?: number;
+}
+
+interface teslaLocations {
+  total: number;
+  types: string[];
+  locations: teslaLocation[];
+}
+
   /**
    * Tesla: new and used inventory, configurator prices, Superchargers and stores, trip planning,
    * support, the Tesla Shop, and a signed-in owner's cars and orders.
    */
   interface Unit {
+    /**
+     * Finds Tesla Superchargers, stores, service and delivery centers nearest a US ZIP (the Find
+     * Us map's own get-locations list), with distance in miles. Filter by type, e.g. supercharger,
+     * service, sales, delivery_center.
+     */
+    findLocations(args: teslaFindLocationsArgs): Promise<teslaLocations>;
+
     /**
      * Searches Tesla's new or used inventory for one model near a US ZIP (the page's own
      * inventory-results call): VIN, trim, year, price, price with fees, order fee, odometer,
@@ -142397,6 +142497,19 @@ interface ultimate_guitarArtist {
   warnings: string[];
 }
 
+interface ultimate_guitarTopTabs {
+  type: string;
+  tabs: { tabId: number | null; url: string | null /* Tab page URL; pass it to getTab. */; artist: string | null; artistId: number | null; artistUrl: string | null /* Artist page URL; pass it to getArtist. */; song: string | null; type: string | null /* Chords, Tabs, Bass Tabs, Ukulele Chords, Drum Tabs, Power, Pro. */; version: number | null; rating: number | null /* Average stars, 0-5. */; votes: number | null; difficulty: string | null; tuning: string | null; hits: number | null /* Views today on the chart. */ }[];
+}
+
+interface ultimate_guitarExplore {
+  total: number | null;
+  page: number;
+  pages: number;
+  tabs: ultimate_guitarTabRow[];
+  filters: { param: string | null; name: string | null; values: { id: string | number; name: string | null; count: number | null }[] }[]; // Every filter with its ids; pass an id back as the argument named param.
+}
+
   /**
    * Ultimate Guitar: search songs and read their guitar chords and tabs, artist pages and top
    * charts.
@@ -142420,6 +142533,19 @@ interface ultimate_guitarArtist {
      * totals; 100 per page, pass page for more
      */
     getArtist(artist: string | {url: string, page?: number}): Promise<ultimate_guitarArtist>;
+
+    /**
+     * Reads the site's top chart of the most-viewed tabs today, for all types or one (chords,
+     * tabs, pro, power, bass, drums, ukulele, official, video), with each tab's views today
+     */
+    getTopTabs(type: string | {type?: string}): Promise<ultimate_guitarTopTabs>;
+
+    /**
+     * Browses the tab catalogue by filters (difficulty, type, tuning, decade, genres, subgenres,
+     * capo, acoustic, tonality, part, live; each an id or list of ids from the returned filters),
+     * an order and a page, 50 per page
+     */
+    exploreTabs(args: {difficulty?: number | number[], type?: string | string[], tuning?: number | number[], decade?: number | number[], genres?: number | number[], subgenres?: number | number[], capo?: number, acoustic?: number, tonality?: number | number[], part?: string, live?: number, order?: string /* hitsdailygroup_desc, hitstotal_desc, date_desc, songname_asc, songname_desc, artistname_asc, artistname_desc, rating_desc */, page?: number}): Promise<ultimate_guitarExplore>;
   }
 }
 

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 05ee8c4bd7e984515b44ae52d0a741be839eb910ddda95b68c81a80bc47c40aa
-# 103 capabilities, 1062 providers, 6625 typed functions, 20 refused.
+# Manifest version: c68150a50de2a98641a1c9e62c4ef6edf9c8a1bd76507a5ca6b0606d461369ef
+# 103 capabilities, 1062 providers, 6630 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -42288,6 +42288,42 @@ class Prv_gobrightwing_JobDetails_Out(TypedDict):
     applyUrl: str
     requirements: NotRequired[list[str]]
 
+class Prv_gofundme_GofundmeSearchArgs_In(TypedDict):
+    query: str
+    categoryId: NotRequired[float]
+    page: NotRequired[float]
+    hitsPerPage: NotRequired[float]
+
+class Prv_gofundme_GofundmeSearchResult_Out(TypedDict):
+    query: str
+    total: float
+    page: float
+    pageCount: float
+    fundraisers: list[Prv_gofundme_GofundmeFundraiserHit_Out]
+
+class Prv_gofundme_GofundmeFundraiserHit_Out(TypedDict):
+    id: str
+    slug: str
+    url: str
+    title: str | None
+    snippet: str | None
+    organizerName: str | None
+    categoryId: float | None
+    categoryName: str | None
+    location: str | None
+    raised: Prv_gofundme_GofundmeMoney_Out | None
+    goal: Prv_gofundme_GofundmeMoney_Out | None
+    donationCount: float | None
+    heartCount: float | None
+    donationsEnabled: bool
+    createdAt: str | None
+    lastDonationAt: str | None
+    imageUrl: str | None
+
+class Prv_gofundme_GofundmeMoney_Out(TypedDict):
+    amount: float
+    currency: str
+
 class Prv_gofundme_GofundmeFundraiser_Out(TypedDict):
     id: str
     slug: str
@@ -42310,10 +42346,6 @@ class Prv_gofundme_GofundmeFundraiser_Out(TypedDict):
     createdAt: str | None
     publishedAt: str | None
     imageUrl: str | None
-
-class Prv_gofundme_GofundmeMoney_Out(TypedDict):
-    amount: float
-    currency: str
 
 class Prv_gofundme_GofundmeFundraiser_Out_location_u0_Out(TypedDict):
     city: str | None
@@ -46031,6 +46063,26 @@ class Prv_hkexpress_HkexpressRoute_Out(TypedDict):
     destinationCountry: str | None
     lowestFare: Prv_hkexpress_HkexpressFare_Out | None
     bookingUrl: str
+
+class Prv_hltv_HltvListMatchesArgs_In(TypedDict):
+    liveOnly: NotRequired[bool]
+    event: NotRequired[str]
+
+class Prv_hltv_HltvListMatchesResult_Out(TypedDict):
+    matches: list[Prv_hltv_HltvMatch_Out]
+
+class Prv_hltv_HltvMatch_Out(TypedDict):
+    matchId: str
+    url: str
+    live: bool
+    startTime: str | None
+    team1: str | None
+    team2: str | None
+    event: str | None
+    eventId: str | None
+    bestOf: str | None
+    stars: float
+    title: str | None
 
 class Prv_hltv_HltvListNewsArgs_In(TypedDict):
     year: NotRequired[float]
@@ -87351,6 +87403,26 @@ class Prv_teneohg_TeneohgRfpHandoff_Out(TypedDict):
     url: str
     hotelsOfInterestValue: str
 
+class Prv_tesla_teslaFindLocationsArgs_In(TypedDict):
+    zip: str
+    type: NotRequired[str]
+    count: NotRequired[float]
+
+class Prv_tesla_teslaLocations_Out(TypedDict):
+    total: float
+    types: list[str]
+    locations: list[Prv_tesla_teslaLocation_Out]
+
+class Prv_tesla_teslaLocation_Out(TypedDict):
+    id: str
+    slug: str
+    name: str | None
+    types: list[str]
+    latitude: float
+    longitude: float
+    distanceMiles: float
+    comingSoon: bool
+
 class Prv_tesla_teslaSearchInventoryArgs_In(TypedDict):
     model: str
     zip: str
@@ -93380,6 +93452,60 @@ class Prv_ultimate_guitar_ultimate_guitarArtist_Out(TypedDict):
     pages: float
     tabs: list[Prv_ultimate_guitar_ultimate_guitarTabRow_Out]
     warnings: list[str]
+
+class Prv_ultimate_guitar_getTopTabs_type_u1_In(TypedDict):
+    type: NotRequired[str]
+
+class Prv_ultimate_guitar_ultimate_guitarTopTabs_Out(TypedDict):
+    type: str
+    tabs: list[Prv_ultimate_guitar_ultimate_guitarTopTabs_Out_tabs_item_Out]
+
+class Prv_ultimate_guitar_ultimate_guitarTopTabs_Out_tabs_item_Out(TypedDict):
+    tabId: float | None
+    url: str | None
+    artist: str | None
+    artistId: float | None
+    artistUrl: str | None
+    song: str | None
+    type: str | None
+    version: float | None
+    rating: float | None
+    votes: float | None
+    difficulty: str | None
+    tuning: str | None
+    hits: float | None
+
+class Prv_ultimate_guitar_exploreTabs_args_In(TypedDict):
+    difficulty: NotRequired[float | Sequence[float]]
+    type: NotRequired[str | Sequence[str]]
+    tuning: NotRequired[float | Sequence[float]]
+    decade: NotRequired[float | Sequence[float]]
+    genres: NotRequired[float | Sequence[float]]
+    subgenres: NotRequired[float | Sequence[float]]
+    capo: NotRequired[float]
+    acoustic: NotRequired[float]
+    tonality: NotRequired[float | Sequence[float]]
+    part: NotRequired[str]
+    live: NotRequired[float]
+    order: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_ultimate_guitar_ultimate_guitarExplore_Out(TypedDict):
+    total: float | None
+    page: float
+    pages: float
+    tabs: list[Prv_ultimate_guitar_ultimate_guitarTabRow_Out]
+    filters: list[Prv_ultimate_guitar_ultimate_guitarExplore_Out_filters_item_Out]
+
+class Prv_ultimate_guitar_ultimate_guitarExplore_Out_filters_item_Out(TypedDict):
+    param: str | None
+    name: str | None
+    values: list[Prv_ultimate_guitar_ultimate_guitarExplore_Out_filters_item_Out_values_item_Out]
+
+class Prv_ultimate_guitar_ultimate_guitarExplore_Out_filters_item_Out_values_item_Out(TypedDict):
+    id: str | float
+    name: str | None
+    count: float | None
 
 class Prv_unihomes_co_uk_UniHomesListing_Out(TypedDict):
     id: str
@@ -124726,6 +124852,11 @@ class Prv_gofundme(Protocol):
     progress, updates and donors. Stub list only until the build lands.
     """
 
+    async def searchFundraisers(self, args: Prv_gofundme_GofundmeSearchArgs_In, /) -> Prv_gofundme_GofundmeSearchResult_Out:
+        """Searches public fundraisers by words, with an optional category id and paging. Returns
+        each one's title, slug, goal, amount raised, donation count and location.
+        """
+
     async def getFundraiser(self, ref: str, /) -> Prv_gofundme_GofundmeFundraiser_Out:
         """Reads one public fundraiser by its URL slug or gofundme.com/f/ url: title, story, goal,
         amount raised, donation count, organiser, location, category and status.
@@ -127092,6 +127223,11 @@ class Prv_hltv(Protocol):
     scores and player stats, team rankings, teams, players, events, news, forums, and a
     signed-in member's comments, Fantasy and pick'ems.
     """
+
+    async def listMatches(self, args: Prv_hltv_HltvListMatchesArgs_In, /) -> Prv_hltv_HltvListMatchesResult_Out:
+        """List live and upcoming Counter-Strike matches from HLTV /matches: teams, start time,
+        event, best-of and star rating. The door for getMatch.
+        """
 
     async def listNews(self, args: Prv_hltv_HltvListNewsArgs_In, /) -> Prv_hltv_HltvListNewsResult_Out:
         """List HLTV news headlines from the news archive, the latest or one month: title, date,
@@ -147330,6 +147466,12 @@ class Prv_tesla(Protocol):
     planning, support, the Tesla Shop, and a signed-in owner's cars and orders.
     """
 
+    async def findLocations(self, args: Prv_tesla_teslaFindLocationsArgs_In, /) -> Prv_tesla_teslaLocations_Out:
+        """Finds Tesla Superchargers, stores, service and delivery centers nearest a US ZIP (the
+        Find Us map's own get-locations list), with distance in miles. Filter by type, e.g.
+        supercharger, service, sales, delivery_center.
+        """
+
     async def searchInventory(self, args: Prv_tesla_teslaSearchInventoryArgs_In, /) -> Prv_tesla_teslaInventory_Out:
         """Searches Tesla's new or used inventory for one model near a US ZIP (the page's own
         inventory-results call): VIN, trim, year, price, price with fees, order fee, odometer,
@@ -150270,6 +150412,17 @@ class Prv_ultimate_guitar(Protocol):
     async def getArtist(self, artist: str | Prv_ultimate_guitar_getArtist_artist_u1_In, /) -> Prv_ultimate_guitar_ultimate_guitarArtist_Out:
         """Lists an artist's tab versions by artist URL from search, with ratings and the artist's
         totals; 100 per page, pass page for more
+        """
+
+    async def getTopTabs(self, type: str | Prv_ultimate_guitar_getTopTabs_type_u1_In, /) -> Prv_ultimate_guitar_ultimate_guitarTopTabs_Out:
+        """Reads the site's top chart of the most-viewed tabs today, for all types or one (chords,
+        tabs, pro, power, bass, drums, ukulele, official, video), with each tab's views today
+        """
+
+    async def exploreTabs(self, args: Prv_ultimate_guitar_exploreTabs_args_In, /) -> Prv_ultimate_guitar_ultimate_guitarExplore_Out:
+        """Browses the tab catalogue by filters (difficulty, type, tuning, decade, genres,
+        subgenres, capo, acoustic, tonality, part, live; each an id or list of ids from the
+        returned filters), an order and a page, 50 per page
         """
 
 class Prv_unihomes_co_uk(Protocol):

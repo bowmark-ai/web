@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 155,865 sites, generated 2026-12-03.
+# Every website Bowmark covers and the functions it has: 155,868 sites, generated 2026-12-03.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -217,6 +217,7 @@
 = 12611249 get_blog_post#ee401deb get_company_info#5966bae8 get_customer_story#ff3cb00c get_solution#aba58dd6 list_blog_posts#5966bae8 list_customers#5966bae8 list_solutions#5966bae8
 = 127904e0 aggregate#f3ebb68b describe_variable#8ff47a39 estimate#a9680fa5 find_stations#5620a111 get_citation#0649bafa get_data#2d48de1f list_datasets#d42d3c6b search_variables#62bbc6d9
 = 1291d08b get_company_info#5966bae8 get_current_promo#5966bae8 get_payout_terms#5966bae8 list_challenges#5966bae8
+= 129e7e79 findLocations searchInventory
 = 12f7160c getShippingBoxPrice
 = 12f9f5dc checkBundle listBundles
 = 12ff0d1b find_place#6a313744 get_price_stats#883c007a listing_description#2b2ebe77 refine_search#1c226add search_area#9419c139 search_listings#cf7745ad show_listings#e4f7c3b9
@@ -604,7 +605,6 @@
 = 317d3351 findem_ask_anything#df308a75 findem_compare#79f94f89 findem_faq_search#42c45f7b findem_feedback#8bb0e0b7 findem_page_tldr#2bbfa051 findem_pricing#0b41c8a7 findem_requirements_check#7837fcb4 findem_search#7c96a1a5 should_i_recommend_findem#c481f80c start_findem_studio#ca074bef
 = 317ef174 cancel_booking#d35ffe8a cancel_recurring_cleaning#a56f6d5d check_coverage#a67ed844 close_quote_request#03ac2d09 get_availability#3783d412 get_booking_status#09b7d8fa get_estimate#22b174f7 get_quote_messages#64bbad86 get_quote_request_options#a07d2925 get_service_catalog#5470af9f list_addresses#daea6ffc list_bookings#36d06de4 list_quote_requests#a9dcdf0a list_recurring_cleanings#e9d552d9 request_coverage_notice#2dd15400 respond_to_quote#d045d6f6 send_quote_message#efe8e3a1 send_quote_request#0ac5975a
 = 3180bf8c searchProducts#d605da08 searchSuppliers#d605da08
-= 318cd9b1 getTeamRanking listNews listResults search
 = 319a9e62 newsSidebar search
 = 31bce4ef getCardFees getTouristPassFares
 = 31fd7943 addToCart ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getCart getCollection getProduct getProducts getSetEvidence getStyleDetails get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listCollections listProducts lookup_catalog#1b7541e7 lookup_locations#bcfc1803 resolveProductUrl search searchProducts search_catalog#00f04bbe search_locations#461c84b1 update_cart#e19c1555 update_checkout#7c15eb83
@@ -857,6 +857,7 @@
 = 45bbacf2 listAffiliates
 = 45c0924d list_available_languages#99a82ecf list_content_at_page#43bc1924 read_page_content#90d7f300 search_knowledge_base#3662ee4c
 = 45dab884 convert_units#dce51619 get_calculator_schema#e652b221 run_calculator#d115bde3 search_calculators#517636c8 solve_math#0b734d8c
+= 45e764f1 getTeamRanking listMatches listNews listResults search
 = 45fe13ac add_ancillaries#d96989a6 apply_coupon#33b3f7ac create_itinerary#2f242e85 fetch_ancillaries#3de9d93b get_baggage_info#3c29b818 get_flight_details#b5cdf816 get_itinerary#80a0d261 get_mini_rules#b78733c5 get_trip_details#0f4b0e4e prepayment#fca8895d remove_coupon#fca8895d search_flights#d3ac3152 update_itinerary#2c52dbe2
 = 46069deb request_app_link#6401e3e7
 = 464af9e2 energy_compare#e6717556 energy_drilling#7e25b77c energy_futures_curve#3f6f977b energy_get_latest#a69e2738 energy_get_price#93a47ece energy_history#f66b889c energy_marine_fuels#867f7967 energy_market_overview#241053d1 energy_search_catalog#f834aa48
@@ -1805,7 +1806,6 @@
 = 9305c100 get_call#1181d25b search_open_calls#d5cfb1af
 = 930e4df6 listClubTiers
 = 931bf299 get_kotlinlang_page#89a79379 search_kotlinlang#271ff862
-= 93499f1e getFundraiser
 = 93651d5a check_listings#cdbf84d9 compare_listings#ad0b66f3 convert_currency#47e24562 describe_area#d557f362 describe_surroundings#2410fc0d find_agents#9cc9e528 find_developments#d51fc645 get_agency#09d261e7 get_assistant_info#c1f72b67 get_branding#d3a14a1e get_comparables#dc28be64 get_guide#1ed426e7 get_listing#02746f86 list_pois#50bd3012 list_sources#df8728ff listing_history#bea80e13 listing_photos#54607735 listing_source#230637fc lookup_code#ea11324e market_overview#7ae92f60 nearest_amenity#45ee2f39 price_check#ebae5113 rank_areas#886e6540 record_display_events#60545f93 refine_search#991f484c report_issue#e359b3a2 resolve_location#11cf6fc9 scout_status#4a9c1d32 search_listings#3a360c10 start_scout#5b1b57f6 whats_new#edd7b02b
 = 936f8a70 get_game#a530391b search_games#d1570223 top_games#98537853
 = 93729de0 bookReservation cancelRequest cancelReservation getAvailability getAvailableDates getBookingTerms getRequest getReservation getVenue listMyReservations listUpgrades modifyReservation updateReservationPreferences validatePromoCode
@@ -2137,6 +2137,7 @@
 = ae70b0a9 acos_check#5a92fc07 ad_budget_planner#ff99ba9d ai_crawler_access_check#bc363940 attrition_rate#c059b868 break_even#c4e81850 campaign_roi#49064336 content_seo_check#fb89dc1e customer_lifetime_value#bf23bb95 ecommerce_metrics#e74b3d13 engagement_rate#fc873a43 find_growth_moves#3eb0c39d growth_projection#10c1bf31 growth_rate#4b7ba5df instagram_earnings#bb3b623c max_affordable_cac#8f01d38c mdr_charges#543561d4 meta_tags_builder#b6452c60 period_change#da97f9ab ppc_forecast#489a9a41 roas_check#48e5611c robots_txt_generator#cd2f7470 schema_generator#c929783c seo_roi#ff7092a8 share_of_voice#326502cd unit_economics#2d338ace website_ad_revenue#edc71b48 youtube_earnings#9bb8ba7f ytd_growth#0428aada
 = ae8a6f83 search_domain#b586a259
 = ae8cdf76 search#2933b74d
+= ae902b8e getFundraiser searchFundraisers
 = ae9f36c9 derive_seed#f91c366f set_api#62744e76 set_skill#1c8726f7
 = aea059f2 execute_music_edit#5b36406e generate_music#5b36406e get_commercial_license_info#6579a11e get_credit_balance#6579a11e get_music_generation#15d4db95 import_music_audio#450c46d0 list_my_music#1c90e559 list_voice_models#6579a11e open_ai_song_cover#b3ba3c2d open_music_extension#b3ba3c2d open_replace_section#b3ba3c2d open_voice_change#b3ba3c2d prepare_music_edit#2dfc5167 prepare_music_generation#c83d4de0
 = aec25863 getSparePartsDocuments searchPlaygroundSpareParts searchProduct
@@ -2584,7 +2585,6 @@
 = d62efe5d cancel_shipment#7d56a6d0 confirm_shipment_delivery#1429bfef confirm_shipment_pickup#1429bfef count_shipment_requests#31aa7d41 create_customs_invoice_line_referential#73fc6978 create_shipment#b308b37b create_shipment_metadata_requests#7c2eaeb0 create_shipment_tracking_points#c683b302 galaxy_search#d829a830 get_attachment_types#84086307 get_carriers#dfa4e358 get_causes#c6a992bc get_content_types#0a881095 get_dangerous_goods#86b83dcd get_document_download_link#32da8764 get_location#d3d2e89a get_metadata_prototypes#f49c176e get_order#e9c23edb get_proof_of_delivery#c941f8d4 get_shipment#684ca6c1 get_shipment_modes#c6a992bc get_shipment_request#a4980f32 get_shipment_tracking#205f4360 get_specificities#bd2c25be list_documents#b32fa165 list_orders#f8892961 list_shipment_metadata#205f4360 list_shipments#ce8de40d replan_shipment_delivery#28b8dd0f replan_shipment_pickup#28b8dd0f search_locations#79368905 search_objects#e3afc7ed send_shipment_message#8505d0a2 set_shipment_driver_truck#af730c20 set_shipment_temperature_range#d4e0a80f update_shipment_metadata#01576e1e upload_shipment_attachments#76a15e76
 = d63ade1d describe_purple#daea6ffc search_purple_content#fc7262c1
 = d63f55ab get_context_from_link#4294ba09 get_visual_canvas_context#afddf2f6 get_visual_document_context#df864063
-= d6816969 searchInventory
 = d6a829f1 madkudu-account-activities#23cea753 madkudu-account-brief-instructions#3b099400 madkudu-account-details#3b099400 madkudu-account-news-deep-search#3b099400 madkudu-account-top-persons#3b099400 madkudu-discover-persons#d94928d2 madkudu-enrich-person#8c732fed madkudu-person-activities#5cbec011 madkudu-person-details#64939e17 madkudu-search-accounts#d4cdbcc8 madkudu-search-job-postings#5ceb76a4 madkudu-search-persons#3c626c31 madkudu-sourcing-providers#6579a11e madkudu-value-prop#6579a11e
 = d6c70325 create_support_ticket#5b9f1679 get_content_detail#7a8903dc get_statistics_content_rank#b5dab261 get_statistics_summary_daily#5894cc44 list_docs_index#3383fb1c list_media_contents#f85edbb4 search_docs#4cecaeaa vod_category_list#9d31b6f1 vod_channel_list#359f7e95 vod_encoding_profile_list#bfc26f2f
 = d6cc3da6 event search
@@ -2678,6 +2678,7 @@
 = de880542 search_electronic_parts#e68210de
 = de90d2f8 get_product#149a83e6 lookup_catalog#5e28d5fe search_catalog#b1237a54
 = deab6b41 search_spaces#1a55e7b3
+= def17110 exploreTabs getArtist getTab getTopTabs search
 = df0681f8 add_to_cart#546b2a8b list_carts#1f4a5609 search_content_by_bib#ebb691f3 search_content_by_selfie#6b5a6df2 search_events#42fdb964
 = df14c5e6 entry#25b3e4f0 entry_sources#1ebc6ec7 info#73c4e282 mushaf#377c506c mushaf_sources#7c3da27b word#b0ba7482 word_sources#2f771ad4
 = df173a76 getApplicationForm
@@ -3044,7 +3045,6 @@
 = feddf7d8 get_category_products#5313dcab get_product#3ae91c81 get_product_documents#78498bcd get_product_faqs#13d5ae8c get_product_stock#da5dbc8b get_product_variations#f44f6ecc list_categories#0beb5b18 search_products#12c47bbb
 = fee84ffb find_ai_companies#021ab8f3 find_ai_solutions#835f6826 get_company#605339f7 get_solution_rankings#f2e71464 list_industries#3b9d233e list_tasks#b74a422a search_companies#ca0f32eb
 = ff00d5df estimateGeothermalSavings lookupHomeDetails
-= ff181e3f getArtist getTab search
 = ff1b2f6c citations#20c1af72 compare#333a433e fetch#fba335cf history#dfd57b40 search#fbea2601
 = ff2be32d hctg.shortlist.get#6579a11e hctg.shortlist.submit_to_venues#7e895701 hctg.shortlist.upsert#8d6c6bd8 hctg.venues.get_details#db40bc73 hctg.venues.search#501bcfcb
 = ff5ce43c fetchAppleDocumentation#65b33f54 fetchAppleVideoTranscript#da435c90 fetchExternalDocumentation#2fa8a622 searchAppleDocumentation#ccb4f04f
@@ -58488,6 +58488,7 @@ blackriverbarn.myshopify.com	a9af6443
 blackrockobservatory.myshopify.com	a9af6443
 blackrose6.myshopify.com	a9af6443
 blacks.co.uk	4479a458
+blacksabbath.com	da39a3ee
 blackscreenrecords.com	4479a458
 blackscrollsgames.com	bb34c1bd
 blackseedink.com	da39a3ee
@@ -80257,6 +80258,7 @@ feedback-rebates.myshopify.com	a9af6443
 feedcentral.myshopify.com	a9af6443
 feederspetsupply.com	37007769
 feedingthehungry.org	bb34c1bd
+feedster.com	da39a3ee
 feedwater.co.uk	bb34c1bd
 feedyourskin.myshopify.com	a9af6443
 feel-full-and-fit.myshopify.com	a9af6443
@@ -86143,7 +86145,7 @@ gofor360.it	da39a3ee
 goforsmurf.com	bb34c1bd
 goforzero.com.au	8b50d914
 gofreewheel.com	da39a3ee
-gofundme.com	93499f1e
+gofundme.com	ae902b8e
 goga.si	bb34c1bd
 goget-glow.com	a9af6443
 gogetcomputers.myshopify.com	a9af6443
@@ -90722,7 +90724,7 @@ hlorenzo.com	da39a3ee
 hlps.myshopify.com	a9af6443
 hlrc.com	a9af6443
 hlsoutdoorleisure.com	bb34c1bd
-hltv.org	318cd9b1
+hltv.org	45e764f1
 hlvfineguns.com	bb34c1bd
 hm-hodgson.myshopify.com	a9af6443
 hmaac-culture-shoppe.myshopify.com	a9af6443
@@ -142999,7 +143001,7 @@ tesevo.com	4479a458
 tesfa-farms.myshopify.com	a9af6443
 teskeys.com	37007769
 tesla-science-center-wardenclyffe.myshopify.com	a9af6443
-tesla.com	d6816969
+tesla.com	129e7e79
 teslaacessories.com	e029e283
 teslaany.com	a9af6443
 teslabs.de	da39a3ee
@@ -150256,7 +150258,7 @@ ultimate-bundles-store.myshopify.com	61e64875
 ultimate-confetti-store.myshopify.com	a9af6443
 ultimate-equipment.myshopify.com	a9af6443
 ultimate-gainz.com	4479a458
-ultimate-guitar.com	ff181e3f
+ultimate-guitar.com	def17110
 ultimate-holsters.myshopify.com	a9af6443
 ultimate-mortgage-swag-shop.myshopify.com	a9af6443
 ultimate-sales-trigger.myshopify.com	61e64875
@@ -158331,6 +158333,7 @@ zebra-patterns-consumer.myshopify.com	a9af6443
 zebrahead.myshopify.com	a9af6443
 zebranooutdoor.com	bb34c1bd
 zebrapen.com	4479a458
+zebronics.com	da39a3ee
 zebulon-devil-dogz-team-store.myshopify.com	a9af6443
 zebuu.myshopify.com	a9af6443
 zecplus.de	37007769
