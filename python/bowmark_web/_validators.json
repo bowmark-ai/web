@@ -1,5 +1,5 @@
 {
-  "version": "3ed403f879ec4c714ae1cf9fc5f7e6c8645ef0b57155523adbd152874b79038b",
+  "version": "f14c24584019702c0dc282527362e13de523459634fd601fabfab32000bd83a9",
   "units": {
     "address_validation": {
       "defs": {
@@ -6492,7 +6492,7 @@
         ]
       },
       "digests": {
-        "forCompany": "f95d975a80b5bffb"
+        "forCompany": "78df41773acad82c"
       }
     },
     "school_shopping_basket": {
@@ -25375,6 +25375,81 @@
         "getAutoLoanRates": "757ab235e849ef61",
         "getRoutingNumber": "a9a1582a183010da",
         "getHomeEquityRates": "2884286b3ce773ce"
+      }
+    },
+    "providers.bankrate": {
+      "defs": {
+        "GetCreditCardArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "card",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListCreditCardsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listCreditCards": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListCreditCardsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getCreditCard": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetCreditCardArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listCreditCards": "9b9b7676820ce7f3",
+        "getCreditCard": "c26995833c802d52"
       }
     },
     "providers.barclays": {
@@ -201920,7 +201995,7 @@
         ]
       },
       "digests": {
-        "getCompany": "b69207a7f2e846a3"
+        "getCompany": "9e9485b2eae4c909"
       }
     },
     "providers.tryalma_com": {

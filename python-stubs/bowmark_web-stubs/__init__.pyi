@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3ed403f879ec4c714ae1cf9fc5f7e6c8645ef0b57155523adbd152874b79038b
-# 103 capabilities, 1066 providers, 6646 typed functions, 20 refused.
+# Manifest version: f14c24584019702c0dc282527362e13de523459634fd601fabfab32000bd83a9
+# 103 capabilities, 1067 providers, 6648 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -3221,6 +3221,7 @@ class Cap_reviews_CompanyReviews_Out(TypedDict):
     company: Cap_reviews_CompanyReviews_Out_company_Out
     sources: Cap_reviews_CompanyReviews_Out_sources_Out
     reviews: list[Cap_reviews_CompanyReview_Out]
+    limits: list[Cap_reviews_SourceLimit_Out]
     warnings: list[str]
 
 class Cap_reviews_CompanyReviews_Out_company_Out(TypedDict):
@@ -3286,6 +3287,18 @@ class Cap_reviews_CompanyReview_Out(TypedDict):
     score: NotRequired[float | None]
     numComments: NotRequired[float | None]
     matchedBy: NotRequired[Literal["domain"] | Literal["subreddit"] | Literal["name"] | Literal["name+context"] | Literal["domain-search"]]
+    reply: NotRequired[Cap_reviews_CompanyReview_Out_reply_u0_Out | None]
+
+class Cap_reviews_CompanyReview_Out_reply_u0_Out(TypedDict):
+    text: str
+    publishedAt: str | None
+
+class Cap_reviews_SourceLimit_Out(TypedDict):
+    source: Literal["g2"] | Literal["trustpilot"] | Literal["reddit"]
+    returned: float
+    found: float
+    available: float | None
+    cappedBy: list[Literal["limit"] | Literal["source"]]
 
 class Cap_school_shopping_basket_priceList_args_In(TypedDict):
     items: Sequence[str]
@@ -12119,6 +12132,45 @@ class Prv_bankofamerica_BankofamericaHomeEquityRates_Out(TypedDict):
     introRate: float | None
     introDescription: str | None
     indexRate: float | None
+
+class Prv_bankrate_ListCreditCardsArgs_In(TypedDict):
+    category: NotRequired[str]
+    query: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_bankrate_BankrateCard_Out(TypedDict):
+    id: str
+    name: str
+    issuer: str | None
+    network: str | None
+    category: str
+    url: str | None
+    imageUrl: str | None
+    bankrateScore: float | None
+    annualFee: float | None
+    annualFeeText: str | None
+    regularApr: str | None
+    regularAprMin: float | None
+    introPurchaseApr: str | None
+    introBalanceTransferApr: str | None
+    foreignTransactionFee: str | None
+    creditNeeded: str | None
+    introOffer: str | None
+    rewardRates: list[Prv_bankrate_BankrateCard_Out_rewardRates_item_Out]
+    highlights: list[str]
+    subRatings: list[Prv_bankrate_BankrateCard_Out_subRatings_item_Out]
+
+class Prv_bankrate_BankrateCard_Out_rewardRates_item_Out(TypedDict):
+    rate: str
+    description: str
+
+class Prv_bankrate_BankrateCard_Out_subRatings_item_Out(TypedDict):
+    type: str
+    value: float
+
+class Prv_bankrate_GetCreditCardArgs_In(TypedDict):
+    card: str
+    category: NotRequired[str]
 
 class Prv_barclays_BarclaysCreditCards_Out(TypedDict):
     cards: list[Prv_barclays_BarclaysCreditCard_Out]
@@ -92055,6 +92107,7 @@ class Prv_trustpilot_TrustpilotCompany_Out(TypedDict):
     isClaimed: bool | None
     countryCode: str | None
     recentReviews: list[Prv_trustpilot_TrustpilotReview_Out]
+    warnings: list[str]
 
 class Prv_trustpilot_TrustpilotCompany_Out_ratingDistribution_u0_Out(TypedDict):
     one: float
@@ -92064,11 +92117,18 @@ class Prv_trustpilot_TrustpilotCompany_Out_ratingDistribution_u0_Out(TypedDict):
     five: float
 
 class Prv_trustpilot_TrustpilotReview_Out(TypedDict):
+    id: str | None
+    url: str | None
     title: str | None
     text: str | None
     rating: float | None
     publishedDate: str | None
     author: str | None
+    reply: Prv_trustpilot_TrustpilotReview_Out_reply_u0_Out | None
+
+class Prv_trustpilot_TrustpilotReview_Out_reply_u0_Out(TypedDict):
+    text: str
+    publishedDate: str | None
 
 class Prv_tryalma_com_SearchResponse_Out(TypedDict):
     results: list[Prv_tryalma_com_SearchResult_Out]
@@ -110054,6 +110114,24 @@ class Prv_bankofamerica(Protocol):
         """Gets Bank of America's published HELOC (home equity line of credit) rate and APR for a
         state and ZIP: sample payment, draw period, relationship discount and any introductory
         rate.
+        """
+
+class Prv_bankrate(Protocol):
+    """List and read credit cards on Bankrate: fees, APRs, intro bonus, rewards rates and
+    Bankrate's score. No login.
+    """
+
+    async def listCreditCards(self, args: Prv_bankrate_ListCreditCardsArgs_In, /) -> list[Prv_bankrate_BankrateCard_Out]:
+        """Lists the cards on one Bankrate best-of page (best-credit-cards, cash-back, travel,
+        rewards, no-annual-fee, balance-transfer, zero-interest, business, bonus-offer, secured,
+        bad-credit) with annual fee, APR, intro bonus, rewards rates and Bankrate's score;
+        optional name or issuer filter.
+        """
+
+    async def getCreditCard(self, args: Prv_bankrate_GetCreditCardArgs_In, /) -> Prv_bankrate_BankrateCard_Out:
+        """Reads one card by name or id: annual fee, regular and intro APR, foreign transaction
+        fee, credit needed, intro bonus, rewards rates, highlights and Bankrate's sub-ratings.
+        Read-only.
         """
 
 class Prv_barclays(Protocol):
@@ -149920,7 +149998,8 @@ class Prv_trustpilot(Protocol):
         "acadium.com" }` — a full website url or a trustpilot.com/review/<domain> url also
         works). Returns the TrustScore (out of 5), star rating, total review count, reviews in
         the last 12 months, the 1-5 star breakdown, category, whether the profile is claimed,
-        and the latest reviews on the first page.
+        and the latest reviews on the first page, each with its own Trustpilot review id and url
+        and the company's reply. `warnings` says how many came back of the total.
         """
 
 class Prv_tryalma_com(Protocol):
@@ -156123,6 +156202,7 @@ class BowmarkProviders(Protocol):
     banana_republic: Prv_banana_republic
     bankmycell: Prv_bankmycell
     bankofamerica: Prv_bankofamerica
+    bankrate: Prv_bankrate
     barclays: Prv_barclays
     barletta: Prv_barletta
     barnesfoundation: Prv_barnesfoundation

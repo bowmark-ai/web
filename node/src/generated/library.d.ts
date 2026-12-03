@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 3ed403f879ec4c714ae1cf9fc5f7e6c8645ef0b57155523adbd152874b79038b
-// 103 capabilities, 1066 providers, 6674 typed functions, 20 refused.
+// Manifest version: f14c24584019702c0dc282527362e13de523459634fd601fabfab32000bd83a9
+// 103 capabilities, 1067 providers, 6676 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -5462,6 +5462,15 @@ interface CompanyReview {
   score?: number | null;
   numComments?: number | null;
   matchedBy?: RedditMatch;
+  reply?: { text: string; publishedAt: string | null } | null;
+}
+
+interface SourceLimit {
+  source: ReviewSource;
+  returned: number;
+  found: number;
+  available: number | null;
+  cappedBy: ("limit" | "source")[];
 }
 
 interface G2Summary {
@@ -5497,6 +5506,7 @@ interface CompanyReviews {
   company: { name: string; domain: string };
   sources: { g2: G2Summary | null; trustpilot: TrustpilotSummary | null; reddit: RedditSummary | null };
   reviews: CompanyReview[];
+  limits: SourceLimit[];
   warnings: string[];
 }
 
@@ -19415,6 +19425,63 @@ interface BankofamericaActivation {
      * and ZIP: sample payment, draw period, relationship discount and any introductory rate.
      */
     getHomeEquityRates(args: BankofamericaHomeEquityRatesArgs): Promise<BankofamericaHomeEquityRates>;
+  }
+}
+
+declare namespace BowmarkProvider_bankrate {
+  // ── Bankrate — the unit's own declarations, verbatim ──
+interface BankrateCard {
+  id: string; // Bankrate product id; pass to getCreditCard
+  name: string;
+  issuer: string | null;
+  network: string | null;
+  category: string; // the best-of page the card was read from
+  url: string | null; // Bankrate's review page for the card
+  imageUrl: string | null;
+  bankrateScore: number | null; // Bankrate editorial score out of 5
+  annualFee: number | null; // USD; 0 = none
+  annualFeeText: string | null;
+  regularApr: string | null;
+  regularAprMin: number | null; // low end of the regular APR, percent
+  introPurchaseApr: string | null; // 'N/A' when there is none
+  introBalanceTransferApr: string | null;
+  foreignTransactionFee: string | null;
+  creditNeeded: string | null;
+  introOffer: string | null; // sign-up bonus, as the site words it
+  rewardRates: { rate: string; description: string }[]; // earn rates as the site prints them
+  highlights: string[]; // the card's bullet points
+  subRatings: { type: string; value: number }[]; // Bankrate's per-aspect scores out of 5
+}
+
+interface ListCreditCardsArgs {
+  category?: string; // best-credit-cards (default), cash-back, travel, rewards, no-annual-fee, balance-transfer, zero-interest, business, bonus-offer, secured, bad-credit
+  query?: string; // keep cards whose name or issuer contains this
+  limit?: number; // default 50
+}
+
+interface GetCreditCardArgs {
+  card: string; // a card name or product id
+  category?: string; // search only this best-of page
+}
+
+  /**
+   * List and read credit cards on Bankrate: fees, APRs, intro bonus, rewards rates and
+   * Bankrate's score. No login.
+   */
+  interface Unit {
+    /**
+     * Lists the cards on one Bankrate best-of page (best-credit-cards, cash-back, travel, rewards,
+     * no-annual-fee, balance-transfer, zero-interest, business, bonus-offer, secured, bad-credit)
+     * with annual fee, APR, intro bonus, rewards rates and Bankrate's score; optional name or
+     * issuer filter.
+     */
+    listCreditCards(args: ListCreditCardsArgs): Promise<BankrateCard[]>;
+
+    /**
+     * Reads one card by name or id: annual fee, regular and intro APR, foreign transaction fee,
+     * credit needed, intro bonus, rewards rates, highlights and Bankrate's sub-ratings. Read-only.
+     */
+    getCreditCard(args: GetCreditCardArgs): Promise<BankrateCard>;
   }
 }
 
@@ -140362,11 +140429,14 @@ interface TrueupSearchResult {
 declare namespace BowmarkProvider_trustpilot {
   // ── Trustpilot — the unit's own declarations, verbatim ──
 interface TrustpilotReview {
+  id: string | null;
+  url: string | null;
   title: string | null;
   text: string | null;
   rating: number | null;
   publishedDate: string | null;
   author: string | null;
+  reply: { text: string; publishedDate: string | null } | null;
 }
 
 interface TrustpilotCompany {
@@ -140383,6 +140453,7 @@ interface TrustpilotCompany {
   isClaimed: boolean | null;
   countryCode: string | null;
   recentReviews: TrustpilotReview[];
+  warnings: string[];
 }
 
 interface TrustpilotGetCompanyArgs {
@@ -140400,7 +140471,8 @@ interface TrustpilotGetCompanyArgs {
      * }` — a full website url or a trustpilot.com/review/<domain> url also works). Returns the
      * TrustScore (out of 5), star rating, total review count, reviews in the last 12 months, the
      * 1-5 star breakdown, category, whether the profile is claimed, and the latest reviews on the
-     * first page.
+     * first page, each with its own Trustpilot review id and url and the company's reply.
+     * `warnings` says how many came back of the total.
      */
     getCompany(args: TrustpilotGetCompanyArgs | string): Promise<TrustpilotCompany>;
   }
@@ -632289,6 +632361,7 @@ interface BowmarkProviders {
   banana_republic: BowmarkProvider_banana_republic.Unit;
   bankmycell: BowmarkProvider_bankmycell.Unit;
   bankofamerica: BowmarkProvider_bankofamerica.Unit;
+  bankrate: BowmarkProvider_bankrate.Unit;
   barclays: BowmarkProvider_barclays.Unit;
   barletta: BowmarkProvider_barletta.Unit;
   barnesfoundation: BowmarkProvider_barnesfoundation.Unit;

@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 155,882 sites, generated 2026-12-03.
+# Every website Bowmark covers: 155,883 sites, generated 2026-12-03.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -52304,6 +52304,7 @@ banknotecoinstamp.com	banknotecoinstamp.com	14
 banknotes.to	Bank Notes Undetected	6
 bankofamerica.com	Bank of America	15
 bankpolicies.com	BankPolicies.com	6
+bankrate.com	Bankrate	2
 bankregreports.com	bankregreports.com	116
 bankruptcyobserver.com	bankruptcyobserver.com	19
 banks-fishing.com	banks-fishing.com	14
