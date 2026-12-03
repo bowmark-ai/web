@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: b8c40bc0cff57ec511975c40efb1b283b2bb0dfd5a52a662e41821bfcaaccd2b
-// 103 capabilities, 1062 providers, 6637 typed functions, 20 refused.
+// Manifest version: 025d4297e5cedddbbfb205db1d190117abf7ed95acb147d0bfad2f58f5d685f2
+// 103 capabilities, 1062 providers, 6638 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -42690,10 +42690,10 @@ interface QueryDatasetArgs {
    */
   interface Unit {
     /**
-     * Search the City of Chicago data portal (data.cityofchicago.org) catalog by keyword (e.g.
-     * "crimes", "food inspections", "building permits", "311"); returns each dataset's id (for
-     * getDataset and queryDataset), name, description, category, column names and last-update
-     * dates, plus the total match count.
+     * Start here: searchDatasets({ query: "food inspections" }) searches the City of Chicago data
+     * portal (data.cityofchicago.org) catalog by keyword (also "crimes", "building permits",
+     * "311"); returns each dataset's id (for getDataset and queryDataset), name, description,
+     * category, column names and last-update dates, plus the total match count.
      */
     searchDatasets(args: string | SearchDatasetsArgs): Promise<data_cityofchicagoSearchResult>;
 
@@ -74870,19 +74870,6 @@ interface GetAuthorArticlesResult {
   warnings: string[];
 }
 
-interface SubscribeToNewsletterArgs {
-  email: string;
-  newsletter: string;
-}
-
-interface SubscribeToNewsletterResult {
-  newsletter: string;
-  email: string;
-  status: number;
-  subscribed: boolean;
-  message: string | null;
-}
-
 interface ListNewsletterSubscriptionsResult {
   raw: unknown;
 }
@@ -75006,13 +74993,6 @@ interface ListBookmarksResult {
      * filtered by a word.
      */
     listNewsletters(args?: ListNewslettersArgs): Promise<ListNewslettersResult>;
-
-    /**
-     * Signs an email address up to one Independent newsletter (a listNewsletters key) by driving
-     * the site's own form in a browser, because the form needs a reCAPTCHA token. Sends a
-     * confirmation to that address.
-     */
-    subscribeToNewsletter(args: SubscribeToNewsletterArgs): Promise<SubscribeToNewsletterResult>;
 
     /**
      * Lists the newsletters the signed-in caller is subscribed to, as the site's
@@ -129890,6 +129870,18 @@ interface stubhubSetFavoriteResult {
   warnings: string[];
 }
 
+interface stubhubUpdateListingResult {
+  id: string;
+  price: number;
+  warnings: string[];
+}
+
+interface stubhubDeleteListingResult {
+  id: string;
+  deleted: boolean;
+  warnings: string[];
+}
+
 interface stubhubFavoritesResult {
   favorites: stubhubFavorite[];
   warnings: string[];
@@ -130040,6 +130032,20 @@ interface stubhubFavoritesResult {
      * absent. Opens a browser, so expect 10-25s.
      */
     setFavorite(args: {url: string, follow?: boolean}, opts?: ConnectionOption): Promise<stubhubSetFavoriteResult>;
+
+    /**
+     * Changes the per-ticket price of the caller's own listing `id` (from listMyListings). NEEDS
+     * THE CALLER SIGNED IN. The signed-in edit control is UNMEASURED, so this finds it by
+     * accessible name and throws a clear error if absent. Opens a browser, so expect 10-25s.
+     */
+    updateListing(args: {id: string, price: number}, opts?: ConnectionOption): Promise<stubhubUpdateListingResult>;
+
+    /**
+     * Takes the caller's own listing `id` (from listMyListings) down. NEEDS THE CALLER SIGNED IN.
+     * The signed-in remove control is UNMEASURED, so this finds it by accessible name and throws a
+     * clear error if absent. Opens a browser, so expect 10-25s.
+     */
+    deleteListing(args: {id: string}, opts?: ConnectionOption): Promise<stubhubDeleteListingResult>;
   }
 }
 

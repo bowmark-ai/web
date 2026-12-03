@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: b8c40bc0cff57ec511975c40efb1b283b2bb0dfd5a52a662e41821bfcaaccd2b
-// 6609 checked, 20 unchecked.
+// Manifest version: 025d4297e5cedddbbfb205db1d190117abf7ed95acb147d0bfad2f58f5d685f2
+// 6610 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "b8c40bc0cff57ec511975c40efb1b283b2bb0dfd5a52a662e41821bfcaaccd2b",
+  "version": "025d4297e5cedddbbfb205db1d190117abf7ed95acb147d0bfad2f58f5d685f2",
   "units": {
     "address_validation": {
       "defs": {
@@ -103548,25 +103548,6 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
-        "SubscribeToNewsletterArgs": {
-          "k": "object",
-          "props": [
-            {
-              "name": "email",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            },
-            {
-              "name": "newsletter",
-              "schema": {
-                "k": "string"
-              },
-              "optional": false
-            }
-          ]
-        },
         "UnsubscribeFromNewsletterArgs": {
           "k": "object",
           "props": [
@@ -103720,16 +103701,6 @@ export const VALIDATORS: ValidatorTable = {
               "name": "ListNewslettersArgs"
             },
             "optional": true
-          }
-        ],
-        "subscribeToNewsletter": [
-          {
-            "name": "args",
-            "schema": {
-              "k": "ref",
-              "name": "SubscribeToNewsletterArgs"
-            },
-            "optional": false
           }
         ],
         "listNewsletterSubscriptions": [
@@ -103936,35 +103907,34 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listSections": "a6e7017632bebb42",
-        "browseSection": "4178778e1eaa39fb",
-        "getHomepageHeadlines": "d165a68af2ec69e7",
-        "listLatestNews": "e69071c6b9e75c22",
-        "getArticle": "3423493d385c4e21",
-        "getMostPopular": "76c7d949fda4921e",
-        "listArticlesByDate": "0924a8bb981d212a",
-        "getLiveBlog": "ae5e72ef69cb508e",
-        "getArticleComments": "a51849634e456449",
-        "getVideo": "01354e492dcd90f3",
-        "listVideos": "6071bc75e633b621",
-        "listQuizzes": "cdffd93d7857ff45",
-        "searchArticles": "eeb09bfe21213c06",
-        "getQuiz": "e3653c917641c3e0",
-        "listNewsletters": "ef19ce36d608fd96",
-        "subscribeToNewsletter": "460ef40249300b83",
-        "listNewsletterSubscriptions": "8d9aa6d9028f4c9b",
-        "unsubscribeFromNewsletter": "7146f18e0a27fe19",
-        "getAccount": "d1ae1c6c81dcc257",
-        "bookmarkArticle": "f8b8af1cbd40bf91",
-        "removeBookmark": "f8b8af1cbd40bf91",
-        "listBookmarks": "c3aa492c2e9ec48e",
-        "listCompetitions": "e9e2ece864c2406e",
-        "listVoucherStores": "3730eb0941810e41",
-        "getVoucherCodes": "6c64f6986aa056c9",
-        "listTopics": "fc6a39f1c85714c6",
-        "getTopicArticles": "d85f2f4c753c778e",
-        "listAuthors": "0d7ec25b0630598c",
-        "getAuthorArticles": "732b69815a70ea6b"
+        "listSections": "3df4dc1a35a7e2a4",
+        "browseSection": "93d6c5069bea27f1",
+        "getHomepageHeadlines": "b50b381d1cd5c239",
+        "listLatestNews": "df3c69c77657a140",
+        "getArticle": "2ebaf49bddc6cf0d",
+        "getMostPopular": "0eb613e1b005a4f6",
+        "listArticlesByDate": "a00b337cffbf0149",
+        "getLiveBlog": "fc50da9ec0a77ce8",
+        "getArticleComments": "fb5f8eb26ff1ec27",
+        "getVideo": "ed70f7bf6de5788e",
+        "listVideos": "844e0df87a6811b5",
+        "listQuizzes": "e9c70f5d34125764",
+        "searchArticles": "b1424211228863d7",
+        "getQuiz": "ecdd63d2577def1f",
+        "listNewsletters": "b4da5afb9ad46038",
+        "listNewsletterSubscriptions": "0e0f25e47d1ff50f",
+        "unsubscribeFromNewsletter": "cb19c75ac1b87196",
+        "getAccount": "76c45f325ab7a250",
+        "bookmarkArticle": "71da318c0ab0ee8e",
+        "removeBookmark": "71da318c0ab0ee8e",
+        "listBookmarks": "dcf4be4681f340a0",
+        "listCompetitions": "1c53052f5404f6af",
+        "listVoucherStores": "b1292e7eddce59f1",
+        "getVoucherCodes": "0b914cbdc6ae7305",
+        "listTopics": "2820bddf0ea6bdee",
+        "getTopicArticles": "15e5449a227fd07a",
+        "listAuthors": "b2699867fa8ad353",
+        "getAuthorArticles": "fe850006122f77dc"
       }
     },
     "providers.inspirecommunities": {
@@ -187323,25 +187293,102 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": true
           }
+        ],
+        "updateListing": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "id",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "price",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "deleteListing": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "id",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "search": "113b0829f803050d",
-        "getEventListings": "e2b5863c5397bc62",
-        "getEvent": "565da834fa14a464",
-        "listCategories": "17d3336c9924e527",
-        "findPerformers": "2606f98e677dab9f",
-        "findVenues": "06d0faf0bb1135a3",
-        "exploreEvents": "5c5c8e49457bd144",
-        "listPerformerEvents": "9cdd64856e616d5b",
-        "listVenueEvents": "9e4f5ed5e6ad279f",
-        "findEventsToSell": "4db15fab3025fb90",
-        "getCheckoutHandoff": "0f71cbc5c5f5d492",
-        "createListing": "635490f7caba1f17",
-        "listMyOrders": "d8144c3b46e20dd8",
-        "listFavorites": "56b783788cc34196",
-        "listMyListings": "07f1879075ec6ad1",
-        "setFavorite": "b2c2e09b18e76b67"
+        "search": "31566817d0646c3e",
+        "getEventListings": "89de47d8e74ffde9",
+        "getEvent": "3881f0c03e02096f",
+        "listCategories": "bc8a4bea018cb127",
+        "findPerformers": "5b3220bc4fdda17d",
+        "findVenues": "8c2fe24273dde12d",
+        "exploreEvents": "aed7ccc4e4d0501c",
+        "listPerformerEvents": "b3b78f9c88d4bf07",
+        "listVenueEvents": "e486961336c6d529",
+        "findEventsToSell": "8d1585eb7d1d6afc",
+        "getCheckoutHandoff": "1c7746a715d5d611",
+        "createListing": "c8f23117fb97bd58",
+        "listMyOrders": "a09b08699e0357c7",
+        "listFavorites": "1cd901983cf4e61c",
+        "listMyListings": "9531218b8a22be05",
+        "setFavorite": "4bcaccd0ee77abe4",
+        "updateListing": "cce2e7ccb54d6a2d",
+        "deleteListing": "580d90a446eb2a23"
       }
     },
     "providers.studentaccommodationbath": {

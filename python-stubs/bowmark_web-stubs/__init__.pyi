@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b8c40bc0cff57ec511975c40efb1b283b2bb0dfd5a52a662e41821bfcaaccd2b
-# 103 capabilities, 1062 providers, 6609 typed functions, 20 refused.
+# Manifest version: 025d4297e5cedddbbfb205db1d190117abf7ed95acb147d0bfad2f58f5d685f2
+# 103 capabilities, 1062 providers, 6610 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -48531,17 +48531,6 @@ class Prv_independent_IndependentNewsletter_Out(TypedDict):
     author: str | None
     imageUrl: str | None
 
-class Prv_independent_SubscribeToNewsletterArgs_In(TypedDict):
-    email: str
-    newsletter: str
-
-class Prv_independent_SubscribeToNewsletterResult_Out(TypedDict):
-    newsletter: str
-    email: str
-    status: float
-    subscribed: bool
-    message: str | None
-
 class Prv_independent_ListNewsletterSubscriptionsResult_Out(TypedDict):
     raw: Any
 
@@ -84911,6 +84900,23 @@ class Prv_stubhub_stubhubSetFavoriteResult_Out(TypedDict):
     following: bool
     warnings: list[str]
 
+class Prv_stubhub_updateListing_args_In(TypedDict):
+    id: str
+    price: float
+
+class Prv_stubhub_stubhubUpdateListingResult_Out(TypedDict):
+    id: str
+    price: float
+    warnings: list[str]
+
+class Prv_stubhub_deleteListing_args_In(TypedDict):
+    id: str
+
+class Prv_stubhub_stubhubDeleteListingResult_Out(TypedDict):
+    id: str
+    deleted: bool
+    warnings: list[str]
+
 class Prv_studentaccommodationbath_StudentAccommodationBathGetListingArgs_In(TypedDict):
     listing: str | float
 
@@ -117270,10 +117276,10 @@ class Prv_data_cityofchicago(Protocol):
     """
 
     async def searchDatasets(self, args: str | Prv_data_cityofchicago_SearchDatasetsArgs_In, /) -> Prv_data_cityofchicago_data_cityofchicagoSearchResult_Out:
-        """Search the City of Chicago data portal (data.cityofchicago.org) catalog by keyword (e.g.
-        "crimes", "food inspections", "building permits", "311"); returns each dataset's id (for
-        getDataset and queryDataset), name, description, category, column names and last-update
-        dates, plus the total match count.
+        """Start here: searchDatasets({ query: "food inspections" }) searches the City of Chicago
+        data portal (data.cityofchicago.org) catalog by keyword (also "crimes", "building
+        permits", "311"); returns each dataset's id (for getDataset and queryDataset), name,
+        description, category, column names and last-update dates, plus the total match count.
         """
 
     async def getDataset(self, args: str | Prv_data_cityofchicago_GetDatasetArgs_In, /) -> Prv_data_cityofchicago_data_cityofchicagoDatasetDetail_Out:
@@ -127887,12 +127893,6 @@ class Prv_independent(Protocol):
     async def listNewsletters(self, args: Prv_independent_ListNewslettersArgs_In | None = None, /) -> Prv_independent_ListNewslettersResult_Out:
         """Lists the Independent's newsletters with name, description, schedule and author,
         optionally filtered by a word.
-        """
-
-    async def subscribeToNewsletter(self, args: Prv_independent_SubscribeToNewsletterArgs_In, /) -> Prv_independent_SubscribeToNewsletterResult_Out:
-        """Signs an email address up to one Independent newsletter (a listNewsletters key) by
-        driving the site's own form in a browser, because the form needs a reCAPTCHA token.
-        Sends a confirmation to that address.
         """
 
     async def listNewsletterSubscriptions(self, opts: ConnectionOption | None = None, /) -> Prv_independent_ListNewsletterSubscriptionsResult_Out:
@@ -145982,6 +145982,19 @@ class Prv_stubhub(Protocol):
         findPerformers or findVenues url); `follow` defaults to true. NEEDS THE CALLER SIGNED
         IN. The signed-in button is UNMEASURED, so this finds it by accessible name and throws a
         clear error if absent. Opens a browser, so expect 10-25s.
+        """
+
+    async def updateListing(self, args: Prv_stubhub_updateListing_args_In, opts: ConnectionOption | None = None, /) -> Prv_stubhub_stubhubUpdateListingResult_Out:
+        """Changes the per-ticket price of the caller's own listing `id` (from listMyListings).
+        NEEDS THE CALLER SIGNED IN. The signed-in edit control is UNMEASURED, so this finds it
+        by accessible name and throws a clear error if absent. Opens a browser, so expect
+        10-25s.
+        """
+
+    async def deleteListing(self, args: Prv_stubhub_deleteListing_args_In, opts: ConnectionOption | None = None, /) -> Prv_stubhub_stubhubDeleteListingResult_Out:
+        """Takes the caller's own listing `id` (from listMyListings) down. NEEDS THE CALLER SIGNED
+        IN. The signed-in remove control is UNMEASURED, so this finds it by accessible name and
+        throws a clear error if absent. Opens a browser, so expect 10-25s.
         """
 
 class Prv_studentaccommodationbath(Protocol):

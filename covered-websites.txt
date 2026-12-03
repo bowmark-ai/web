@@ -54384,7 +54384,7 @@ beyond-power.com	beyond-power.com	14
 beyond-research.com	BEYOND RESEARCH	6
 beyond-the-bell-at-air.myshopify.com	AIR Products and Services	10
 beyond-the-bit.myshopify.com	Beyond the Bit	10
-beyond.co.kr	beyond.co.kr	6
+beyond.co.kr	beyond.co.kr	15
 beyond123-store.myshopify.com	Beyond123 Store	10
 beyondappliances.in	beyondappliances.in	14
 beyondatc.net	beyondatc.net	10
@@ -90382,7 +90382,7 @@ independant-ant-store.myshopify.com	ANTSY ant store	10
 independencetraining.com	Independence Training	6
 independent-australia.myshopify.com	Independent Australia	10
 independent-vermont-clothing.myshopify.com	Independent Vermont Clothing	10
-independent.co.uk	The Independent	29
+independent.co.uk	The Independent	28
 independentpropagandastore.myshopify.com	The Independent Propaganda Store	10
 independentwomenshop.myshopify.com	Independent Women	10
 indepthdivejewellery.com	Divesilver	6
@@ -110264,7 +110264,7 @@ myroidshop1.net	Myroidshop	6
 myrollerstone.com	myrollerstone.com	14
 myroyalmusk.com	myroyalmusk.com	16
 myroyals.co	myroyals.co	14
-myrqvist.com	myrqvist.com	1
+myrqvist.com	myrqvist.com	16
 myrsmr.myshopify.com	GR5HP Marketplace	10
 myrtle-me.myshopify.com	Myrtle & Me	10
 myrtlebeachconventioncenter.myshopify.com	Myrtle Beach Convention Center	10
@@ -131881,7 +131881,7 @@ sign.com	sign.com	1
 sign.org	Signs & Wonders for Our Times	6
 sign96.com	sign96	6
 signage.com	Signage.com	10
-signal8.ai	signal8.ai	131
+signal8.ai	signal8.ai	132
 signalcorps.org	Signal Corps Regimental Association	6
 signals.uk.com	Signals Hi-Fi	6
 signalsolutions.eu	Signal Solutions	6
@@ -136760,7 +136760,7 @@ stuartslondon.com	stuartslondon.com	14
 stubbleandco.com	stubbleandco.com	14
 stubbs-farm-alpacas.myshopify.com	Stubbs Farm Alpacas	10
 stubbsmerch.myshopify.com	Stubbs Venue Merchandise	10
-stubhub.com	StubHub	16
+stubhub.com	StubHub	18
 stucco-naturale.com	Stucco naturale	6
 stuccoplus.myshopify.com	Stucco_plus	10
 studco.com.au	Studco	6
@@ -145495,7 +145495,7 @@ trains-such.myshopify.com	Trains & Such	10
 trainz.com	trainz.com	14
 trainzsimulator.com	trainzsimulator.com	10
 traits-paris.myshopify.com	TRAITS PARIS	10
-trakkr.ai	trakkr.ai	7
+trakkr.ai	trakkr.ai	13
 trakracer.com	trakracer.com	14
 trakracer.eu	trakracer.eu	14
 traktorenmuseum.myshopify.com	traktorenmuseum	8
@@ -150462,7 +150462,7 @@ vozol-vapes.net	Vozol Vape	6
 vp1riq-gs.myshopify.com	Tokyo Hearts Beauty Collection	10
 vpc-outfitters.myshopify.com	VPC Outfitters	10
 vpdrums-music-store.myshopify.com	vpdrums-music-store	10
-vpdubaiking.ae	vpdubaiking.ae	1
+vpdubaiking.ae	vpdubaiking.ae	14
 vpexpodubai.com	VisionPlus EXPO, Dubai 2027	6
 vpinstruments.com	VPInstruments	6
 vpn.com	VPN.com	10
