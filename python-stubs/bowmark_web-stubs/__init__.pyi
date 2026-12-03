@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c77d68d4da42bc62a41dd29037d2fd8fba17d4fbe092d4902dc43e6830c8ef51
-# 103 capabilities, 1048 providers, 6551 typed functions, 20 refused.
+# Manifest version: d26a1c990636f07b6047543d86b1081524272baf333967ea060b335c324ece83
+# 103 capabilities, 1053 providers, 6571 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -6593,6 +6593,94 @@ Prv_airchina_AirChinaDealFare_Out = TypedDict(
     "via": str | None,
     },
 )
+
+class Prv_airline_portals_GetStoreRateArgs_In(TypedDict):
+    portal: Literal["united"] | Literal["delta"] | Literal["southwest"] | Literal["alaska"]
+    store: str
+
+class Prv_airline_portals_AirlinePortalStoreRate_Out(TypedDict):
+    portal: Literal["united"] | Literal["delta"] | Literal["southwest"] | Literal["alaska"]
+    name: str
+    id: float
+    slug: str
+    url: str
+    rateText: str
+    rate: float | None
+    unit: Literal["miles/$"] | Literal["points/$"] | Literal["%"] | Literal["miles"] | Literal["points"] | None
+    upTo: bool
+    wasRate: float | None
+    bonus: bool
+    bonusText: str | None
+    rateStarts: str | None
+    rateExpires: str | None
+    categories: list[Prv_airline_portals_AirlinePortalCategoryRate_Out]
+    exclusions: list[str]
+    limits: list[str]
+    offers: list[Prv_airline_portals_AirlinePortalOffer_Out]
+    daysToPost: float | None
+
+class Prv_airline_portals_AirlinePortalCategoryRate_Out(TypedDict):
+    category: str
+    rateText: str
+    rate: float | None
+    unit: str | None
+    wasRate: float | None
+
+class Prv_airline_portals_AirlinePortalOffer_Out(TypedDict):
+    description: str
+    code: str | None
+    expires: str | None
+    url: str | None
+
+class Prv_airline_portals_ListBonusOffersArgs_In(TypedDict):
+    portal: Literal["united"] | Literal["delta"] | Literal["southwest"] | Literal["alaska"]
+    limit: NotRequired[float]
+
+class Prv_airline_portals_listBonusOffers_return_Out(TypedDict):
+    results: list[Prv_airline_portals_AirlinePortalBonus_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_airline_portals_AirlinePortalBonus_Out(TypedDict):
+    portal: Literal["united"] | Literal["delta"] | Literal["southwest"] | Literal["alaska"]
+    name: str
+    id: float
+    slug: str
+    url: str
+    rateText: str
+    rate: float | None
+    unit: Literal["miles/$"] | Literal["points/$"] | Literal["%"] | Literal["miles"] | Literal["points"] | None
+    upTo: bool
+    wasRate: float | None
+    rateExpires: str | None
+
+class Prv_airline_portals_SearchStoresArgs_In(TypedDict):
+    portal: Literal["united"] | Literal["delta"] | Literal["southwest"] | Literal["alaska"]
+    query: str
+    limit: NotRequired[float]
+
+class Prv_airline_portals_searchStores_return_Out(TypedDict):
+    results: list[Prv_airline_portals_AirlinePortalStore_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_airline_portals_AirlinePortalStore_Out(TypedDict):
+    portal: Literal["united"] | Literal["delta"] | Literal["southwest"] | Literal["alaska"]
+    name: str
+    id: float
+    slug: str
+    url: str
+    rateText: str
+    rate: float | None
+    unit: Literal["miles/$"] | Literal["points/$"] | Literal["%"] | Literal["miles"] | Literal["points"] | None
+    upTo: bool
+    wasRate: float | None
 
 class Prv_airtable_AirtableBase_Out(TypedDict):
     id: str
@@ -18969,6 +19057,38 @@ class Prv_caraway_CarawayQuizArchetype_Out(TypedDict):
     description: str
     recommendedHandles: list[str]
 
+class Prv_cardratings_CardratingsSearchArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+
+class Prv_cardratings_CardratingsSearch_Out(TypedDict):
+    query: str
+    cards: list[Prv_cardratings_CardratingsCard_Out]
+    warnings: list[str]
+
+class Prv_cardratings_CardratingsCard_Out(TypedDict):
+    name: str
+    issuer: str | None
+    annualFee: float | None
+    annualFeeText: str | None
+    welcomeOffer: str | None
+    earnRates: list[Prv_cardratings_CardratingsEarnRate_Out]
+    apr: str | None
+    rating: float | None
+    creditNeeded: str | None
+    foreignTransactionFee: str | None
+    url: str
+
+class Prv_cardratings_CardratingsEarnRate_Out(TypedDict):
+    rate: float
+    unit: Literal["multiplier"] | Literal["percent"]
+    category: str
+    text: str
+
+class Prv_cardratings_CardratingsCardRef_u1_In(TypedDict):
+    url: NotRequired[str]
+    name: NotRequired[str]
+
 class Prv_careem_SearchHelpArticlesArgs_In(TypedDict):
     query: str
     locale: NotRequired[str]
@@ -30579,6 +30699,42 @@ class Prv_docs_github_com_docs_github_comPage_Out(TypedDict):
     path: str
     url: str
 
+class Prv_doctorofcredit_DoctorofcreditPostsArgs_In(TypedDict):
+    category: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_doctorofcredit_DoctorofcreditPosts_Out(TypedDict):
+    posts: list[Prv_doctorofcredit_DoctorofcreditPost_Out]
+    category: str | None
+    page: float
+    warnings: list[str]
+
+class Prv_doctorofcredit_DoctorofcreditPost_Out(TypedDict):
+    title: str
+    url: str
+    postedAt: str
+    author: str | None
+    categories: list[str]
+    excerpt: str | None
+
+class Prv_doctorofcredit_DoctorofcreditBonuses_Out(TypedDict):
+    bonuses: list[Prv_doctorofcredit_DoctorofcreditBonus_Out]
+    asOf: str | None
+    url: str
+    warnings: list[str]
+
+class Prv_doctorofcredit_DoctorofcreditBonus_Out(TypedDict):
+    card: str
+    issuer: str | None
+    bonus: str | None
+    spendRequirement: str | None
+    annualFee: float | None
+    url: str
+    section: Literal["personal"] | Literal["business"]
+    rank: float
+    title: str
+    notes: str
+
 class Prv_dominos_DominosStoreRef_In(TypedDict):
     storeId: str
 
@@ -31983,6 +32139,57 @@ class Prv_ecosia_PlantingProject_Out(TypedDict):
     url: str
     summary: str | None
     imageUrl: str | None
+
+class Prv_ecosia_FinancialReportsArgs_In(TypedDict):
+    year: NotRequired[float]
+    currency: NotRequired[str]
+
+class Prv_ecosia_FinancialReports_Out(TypedDict):
+    currency: str
+    reports: list[Prv_ecosia_FinancialReportSummary_Out]
+
+class Prv_ecosia_FinancialReportSummary_Out(TypedDict):
+    month: str
+    totalIncome: float | None
+    treesFinanced: float | None
+    treeSurplusPercent: float | None
+    paidToProjects: float | None
+
+class Prv_ecosia_FinancialReportArgs_In(TypedDict):
+    month: str
+    currency: NotRequired[str]
+
+class Prv_ecosia_FinancialReport_Out(TypedDict):
+    month: str
+    currency: str
+    totalIncome: float | None
+    treesFinanced: float | None
+    treeSurplusPercent: float | None
+    paidToProjects: float | None
+    treeFundBalance: float | None
+    treeFundChange: float | None
+    countries: list[Prv_ecosia_FinancialReport_Out_countries_item_Out]
+    expenses: list[Prv_ecosia_FinancialReport_Out_expenses_item_Out]
+
+class Prv_ecosia_FinancialReport_Out_countries_item_Out(TypedDict):
+    country: str
+    code: str | None
+    amount: float | None
+    url: str | None
+    projects: list[Prv_ecosia_FinancialReport_Out_countries_item_Out_projects_item_Out]
+
+class Prv_ecosia_FinancialReport_Out_countries_item_Out_projects_item_Out(TypedDict):
+    name: str
+    amount: float | None
+
+class Prv_ecosia_FinancialReport_Out_expenses_item_Out(TypedDict):
+    category: str
+    amount: float | None
+    items: list[Prv_ecosia_FinancialReport_Out_expenses_item_Out_items_item_Out]
+
+class Prv_ecosia_FinancialReport_Out_expenses_item_Out_items_item_Out(TypedDict):
+    type: str
+    amount: float | None
 
 class Prv_edmunds_EdmundsDiscussionArgs_In(TypedDict):
     discussionId: float
@@ -39009,6 +39216,24 @@ class Prv_fred_fredCategoryRow_Out(TypedDict):
 class Prv_fred_searchSeries_args_u1_In(TypedDict):
     query: str
     limit: NotRequired[float]
+
+class Prv_frequentmiler_FrequentmilerValuationsArgs_In(TypedDict):
+    category: NotRequired[Literal["bank"] | Literal["airline"] | Literal["hotel"] | Literal["other"]]
+
+class Prv_frequentmiler_FrequentmilerValuations_Out(TypedDict):
+    valuations: list[Prv_frequentmiler_FrequentmilerValuation_Out]
+    asOf: str | None
+    url: str
+    warnings: list[str]
+
+class Prv_frequentmiler_FrequentmilerValuation_Out(TypedDict):
+    program: str
+    centsPerPoint: float
+    category: Literal["bank"] | Literal["airline"] | Literal["hotel"] | Literal["other"]
+    asOf: str
+    url: str
+    note: str | None
+    valueText: str
 
 class Prv_fresha_SearchVenuesArgs_In(TypedDict):
     near: NotRequired[str]
@@ -53416,6 +53641,70 @@ class Prv_lever_LeverSalaryRange_Out(TypedDict):
     currency: str | None
     interval: str | None
 
+class Prv_lichess_UsernameArgs_In(TypedDict):
+    username: str
+
+class Prv_lichess_getCurrentGame_return_Out(TypedDict):
+    game: Prv_lichess_LichessGame_Out | None
+
+class Prv_lichess_LichessGame_Out(TypedDict):
+    id: str
+    url: str
+    rated: bool
+    variant: str
+    speed: str
+    status: str
+    winner: Literal["white"] | Literal["black"] | None
+    createdAt: str | None
+    lastMoveAt: str | None
+    white: Prv_lichess_LichessGamePlayer_Out
+    black: Prv_lichess_LichessGamePlayer_Out
+    opening: Prv_lichess_LichessGame_Out_opening_u0_Out | None
+    moves: str
+    pgn: str | None
+
+class Prv_lichess_LichessGamePlayer_Out(TypedDict):
+    username: str | None
+    title: str | None
+    rating: float | None
+    ratingDiff: float | None
+    aiLevel: float | None
+
+class Prv_lichess_LichessGame_Out_opening_u0_Out(TypedDict):
+    eco: str
+    name: str
+
+class Prv_lichess_OnlineStatusArgs_In(TypedDict):
+    usernames: Sequence[str]
+
+class Prv_lichess_getOnlineStatus_return_Out(TypedDict):
+    players: list[Prv_lichess_LichessOnlineStatus_Out]
+
+class Prv_lichess_LichessOnlineStatus_Out(TypedDict):
+    id: str
+    username: str
+    online: bool
+    playing: bool
+    streaming: bool
+
+class Prv_lichess_getUserRatingHistory_return_Out(TypedDict):
+    history: list[Prv_lichess_LichessRatingHistory_Out] | None
+
+class Prv_lichess_LichessRatingHistory_Out(TypedDict):
+    perf: str
+    points: list[Prv_lichess_LichessRatingHistory_Out_points_item_Out]
+
+class Prv_lichess_LichessRatingHistory_Out_points_item_Out(TypedDict):
+    date: str
+    rating: float
+
+class Prv_lichess_ListUserGamesArgs_In(TypedDict):
+    username: str
+    limit: NotRequired[float]
+
+class Prv_lichess_listUserGames_return_Out(TypedDict):
+    games: list[Prv_lichess_LichessGame_Out]
+
 class Prv_lichess_SearchPlayersArgs_In(TypedDict):
     query: str
 
@@ -53427,9 +53716,6 @@ class Prv_lichess_LichessPlayerMatch_Out(TypedDict):
     username: str
     title: str | None
     online: bool
-
-class Prv_lichess_UsernameArgs_In(TypedDict):
-    username: str
 
 class Prv_lichess_getUser_return_Out(TypedDict):
     user: Prv_lichess_LichessUser_Out | None
@@ -53481,33 +53767,6 @@ class Prv_lichess_ExportGameArgs_In(TypedDict):
 
 class Prv_lichess_exportGame_return_Out(TypedDict):
     game: Prv_lichess_LichessGame_Out | None
-
-class Prv_lichess_LichessGame_Out(TypedDict):
-    id: str
-    url: str
-    rated: bool
-    variant: str
-    speed: str
-    status: str
-    winner: Literal["white"] | Literal["black"] | None
-    createdAt: str | None
-    lastMoveAt: str | None
-    white: Prv_lichess_LichessGamePlayer_Out
-    black: Prv_lichess_LichessGamePlayer_Out
-    opening: Prv_lichess_LichessGame_Out_opening_u0_Out | None
-    moves: str
-    pgn: str | None
-
-class Prv_lichess_LichessGamePlayer_Out(TypedDict):
-    username: str | None
-    title: str | None
-    rating: float | None
-    ratingDiff: float | None
-    aiLevel: float | None
-
-class Prv_lichess_LichessGame_Out_opening_u0_Out(TypedDict):
-    eco: str
-    name: str
 
 class Prv_lichess_getDailyPuzzle_return_Out(TypedDict):
     puzzle: Prv_lichess_LichessDailyPuzzle_Out
@@ -86480,6 +86739,51 @@ class Prv_theatlantic_AtlanticArticle_Out_channels_item_Out(TypedDict):
     name: str
     slug: str
 
+class Prv_theatlantic_getNewsletterIssue_issue_u1_In(TypedDict):
+    id: str
+
+class Prv_theatlantic_AtlanticNewsletterIssue_Out(TypedDict):
+    id: str
+    title: str
+    hook: str | None
+    dek: str | None
+    datePublished: str | None
+    presentedBy: str | None
+    authors: list[Prv_theatlantic_AtlanticAuthor_Out]
+    newsletter: Prv_theatlantic_AtlanticNewsletterIssue_Out_newsletter_u0_Out | None
+
+class Prv_theatlantic_AtlanticNewsletterIssue_Out_newsletter_u0_Out(TypedDict):
+    slug: str
+    name: str
+
+class Prv_theatlantic_listNarratedArticles_args_In(TypedDict):
+    limit: NotRequired[float]
+    cursor: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_theatlantic_listPhotoStories_args_In(TypedDict):
+    limit: NotRequired[float]
+    cursor: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_theatlantic_listProjects_args_In(TypedDict):
+    limit: NotRequired[float]
+    cursor: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_theatlantic_listProjects_return_Out(TypedDict):
+    results: list[Prv_theatlantic_AtlanticProject_Out]
+    returned: float
+    nextCursor: str | None
+
+class Prv_theatlantic_AtlanticProject_Out(TypedDict):
+    id: str
+    slug: str
+    name: str
+    url: str
+    dek: str | None
+    datePublished: str | None
+
 class Prv_theatlantic_listHeadlines_return_Out(TypedDict):
     results: list[Prv_theatlantic_AtlanticHeadline_Out]
     returned: float
@@ -87081,6 +87385,23 @@ class Prv_thehartford_HartfordQuote_Out_limits_item_Out(TypedDict):
 class Prv_thehartford_HartfordQuote_Out_assumed_item_Out(TypedDict):
     question: str
     answer: str
+
+class Prv_thepointsguy_ThepointsguyValuationsArgs_In(TypedDict):
+    category: NotRequired[Literal["bank"] | Literal["airline"] | Literal["hotel"]]
+
+class Prv_thepointsguy_ThepointsguyValuations_Out(TypedDict):
+    valuations: list[Prv_thepointsguy_ThepointsguyValuation_Out]
+    asOf: str
+    url: str
+    warnings: list[str]
+
+class Prv_thepointsguy_ThepointsguyValuation_Out(TypedDict):
+    program: str
+    centsPerPoint: float
+    category: Literal["bank"] | Literal["airline"] | Literal["hotel"]
+    asOf: str
+    url: str
+    latestNews: str | None
 
 class Prv_therabody_listTheragunProducts_opts_In(TypedDict):
     limit: NotRequired[float]
@@ -88468,6 +88789,17 @@ class Prv_tmobile_TmobileDevice_Out(TypedDict):
     name: str
     category: Literal["phones"] | Literal["tablets"] | Literal["watches"]
     devicePath: str
+
+class Prv_tmobile_getDevice_arg_In(TypedDict):
+    devicePath: str
+
+class Prv_tmobile_TmobileDeviceDetail_Out(TypedDict):
+    devicePath: str
+    sourceUrl: str
+    name: str
+    colors: list[str]
+    storage: list[str]
+    warnings: list[str]
 
 class Prv_tmobile_listPlans_arg_In(TypedDict):
     category: NotRequired[str]
@@ -105750,6 +106082,28 @@ class Prv_airchina(Protocol):
         strip, not a search for an arbitrary route and date.
         """
 
+class Prv_airline_portals(Protocol):
+    """Read miles or points per dollar by store on the United, Delta, Southwest and Alaska
+    shopping portals, plus boosted-rate stores. No login needed.
+    """
+
+    async def getStoreRate(self, args: Prv_airline_portals_GetStoreRateArgs_In, /) -> Prv_airline_portals_AirlinePortalStoreRate_Out:
+        """Reads one store's rate on an airline shopping portal: headline miles/points per dollar,
+        any boosted rate and its normal rate, per-category rates, exclusions, and current
+        offers.
+        """
+
+    async def listBonusOffers(self, args: Prv_airline_portals_ListBonusOffersArgs_In, /) -> Prv_airline_portals_listBonusOffers_return_Out:
+        """Lists the stores an airline shopping portal is paying a boosted (elevated) rate at right
+        now, with the boosted and normal rates.
+        """
+
+    async def searchStores(self, args: Prv_airline_portals_SearchStoresArgs_In, /) -> Prv_airline_portals_searchStores_return_Out:
+        """Searches one airline shopping portal's stores (United MileagePlus, Delta SkyMiles,
+        Southwest Rapid Rewards, Alaska/Atmos) by name and returns each match's miles or points
+        per dollar.
+        """
+
 class Prv_airtable(Protocol):
     """Access Airtable bases, tables, and records via the REST API."""
 
@@ -106253,13 +106607,16 @@ class Prv_amctheatres(Protocol):
     async def findTheatres(self, location: str, /) -> Prv_amctheatres_amctheatresMarket_Out:
         """Finds the AMC theatres in a US city or metro market (e.g. "Chicago", "Dallas / Ft.
         Worth"), as AMC's own market page lists them, with address, ZIP, coordinates and
-        features such as IMAX, Dolby Cinema or recliners.
+        features such as IMAX, Dolby Cinema or recliners. Start here for "AMC showtimes today in
+        <city>": pass each theatre's ref to listShowtimes, e.g. const m = await
+        findTheatres("Chicago"); await listShowtimes({ theatre: m.theatres[0].ref }).
         """
 
     async def listShowtimes(self, args: Prv_amctheatres_amctheatresShowtimesArgs_In, /) -> Prv_amctheatres_amctheatresShowtimes_Out:
         """Lists one AMC theatre's movie showtimes for one day (today by default), as its showtimes
         page shows them: movie, format, features, local time, UTC start, sale status and the
-        showtime id.
+        showtime id. Takes the theatre ref findTheatres returns (call findTheatres(city) first
+        when you only have a city); omit date for today in the theatre's own time zone.
         """
 
 class Prv_americandreamvacations(Protocol):
@@ -111900,6 +112257,22 @@ class Prv_caraway(Protocol):
         products Caraway marks for that buyer. THROWS on an unknown archetype — the supported
         set is encoded inside the function and surfaced via the same module that owns the
         catalogue.
+        """
+
+class Prv_cardratings(Protocol):
+    """CardRatings' reviewed credit cards: fees, welcome offers, earn rates, APR and star
+    rating.
+    """
+
+    async def searchCards(self, args: Prv_cardratings_CardratingsSearchArgs_In, /) -> Prv_cardratings_CardratingsSearch_Out:
+        """Find cards CardRatings reviews by name (e.g. 'chase freedom unlimited'): each match with
+        issuer, annual fee, welcome offer, earn rates, APR, star rating and review URL. Best
+        matches first.
+        """
+
+    async def getCard(self, card: str | Prv_cardratings_CardratingsCardRef_u1_In, /) -> Prv_cardratings_CardratingsCard_Out:
+        """One reviewed card by name or review URL: name, issuer, annual fee, welcome offer, earn
+        rates, APR, star rating, credit needed and foreign transaction fee.
         """
 
 class Prv_careem(Protocol):
@@ -117845,6 +118218,20 @@ class Prv_docs_github_com(Protocol):
         those under a prefix such as "/en/actions".
         """
 
+class Prv_doctorofcredit(Protocol):
+    """Doctor of Credit's latest posts and its ranked best credit-card sign-up bonuses."""
+
+    async def listPosts(self, args: Prv_doctorofcredit_DoctorofcreditPostsArgs_In, /) -> Prv_doctorofcredit_DoctorofcreditPosts_Out:
+        """Doctor of Credit's latest posts (15 per page), newest first: title, url, postedAt,
+        author, categories and excerpt. Pass a category to narrow to one section of the site.
+        """
+
+    async def listBestCardBonuses(self, /) -> Prv_doctorofcredit_DoctorofcreditBonuses_Out:
+        """Doctor of Credit's best current credit-card sign-up bonuses, in its own ranking: card,
+        issuer, bonus, spend requirement, annual fee (each null when the write-up does not state
+        it), review url, and personal vs business.
+        """
+
 class Prv_dominos(Protocol):
     """Domino's Pizza (dominos.com): find stores near a ZIP, read a store's hours and wait
     times, and browse its live menu with prices. Read-only — never builds a cart or orders.
@@ -118606,6 +118993,16 @@ class Prv_ecosia(Protocol):
     async def listPlantingProjects(self, args: Prv_ecosia_PlantingProjectsArgs_In, /) -> Prv_ecosia_PlantingProjects_Out:
         """Ecosia's tree-planting projects by country (title, summary, link, image) from its blog,
         12 per page.
+        """
+
+    async def listFinancialReports(self, args: Prv_ecosia_FinancialReportsArgs_In, /) -> Prv_ecosia_FinancialReports_Out:
+        """Months Ecosia has published a financial report for, newest first, with income, trees
+        financed and paid to projects.
+        """
+
+    async def getFinancialReport(self, args: Prv_ecosia_FinancialReportArgs_In, /) -> Prv_ecosia_FinancialReport_Out:
+        """One month of Ecosia's financial report: income, trees financed, planting payments by
+        country and project, and expenses.
         """
 
 class Prv_edmunds(Protocol):
@@ -121922,6 +122319,17 @@ class Prv_fred(Protocol):
         point for finding a series id from a plain-English indicator name — call it before
         getSeriesInfo or getSeriesObservations when the series id is not already known. A query
         matching nothing returns an empty array rather than an error.
+        """
+
+class Prv_frequentmiler(Protocol):
+    """Frequent Miler's Reasonable Redemption Values: cents per point for bank, airline, hotel
+    and other programs.
+    """
+
+    async def getPointValuations(self, args: Prv_frequentmiler_FrequentmilerValuationsArgs_In, /) -> Prv_frequentmiler_FrequentmilerValuations_Out:
+        """Frequent Miler's Reasonable Redemption Values: every transferable-bank, airline, hotel
+        and other program with its value in cents per point, its category, the page's modified
+        date and its source note. Hotel free-night certificates (dollar values) are not rows.
         """
 
 class Prv_fresha(Protocol):
@@ -129346,6 +129754,27 @@ class Prv_lichess(Protocol):
     record, search players by name, read the leaderboards, and export a game's moves and
     PGN.
     """
+
+    async def getCurrentGame(self, args: Prv_lichess_UsernameArgs_In, /) -> Prv_lichess_getCurrentGame_return_Out:
+        """The game a Lichess player is playing now, or their most recent one: players, result,
+        opening, moves and PGN. game is null when the account does not exist.
+        """
+
+    async def getOnlineStatus(self, args: Prv_lichess_OnlineStatusArgs_In, /) -> Prv_lichess_getOnlineStatus_return_Out:
+        """Whether up to 100 Lichess players (usernames) are online, playing a game or streaming
+        right now.
+        """
+
+    async def getUserRatingHistory(self, args: Prv_lichess_UsernameArgs_In, /) -> Prv_lichess_getUserRatingHistory_return_Out:
+        """A Lichess player's rating history per time control or variant: one dated rating point
+        per day they played. history is null when the account does not exist.
+        """
+
+    async def listUserGames(self, args: Prv_lichess_ListUserGamesArgs_In, /) -> Prv_lichess_listUserGames_return_Out:
+        """A player's recent Lichess games, newest first (limit 1-100, default 10): players with
+        ratings, result, opening, SAN moves and PGN. Pass a game's id to exportGame for one
+        game. Empty when the account has no games or does not exist.
+        """
 
     async def searchPlayers(self, args: Prv_lichess_SearchPlayersArgs_In, /) -> Prv_lichess_searchPlayers_return_Out:
         """Finds Lichess players whose username starts with query (at least 3 characters), up to
@@ -145718,6 +146147,24 @@ class Prv_theatlantic(Protocol):
         THROWS theatlanticInputError for an id the site does not have.
         """
 
+    async def getNewsletterIssue(self, issue: str | Prv_theatlantic_getNewsletterIssue_issue_u1_In, /) -> Prv_theatlantic_AtlanticNewsletterIssue_Out:
+        """Reads one newsletter edition's title, hook, date, authors and newsletter. Takes an
+        edition id from getNewsletter. The body text is not available.
+        """
+
+    async def listNarratedArticles(self, args: Prv_theatlantic_listNarratedArticles_args_In, /) -> Prv_theatlantic_AtlanticArticlePage_Out:
+        """Lists stories that have a narrated audio version, newest first. Paged; feed a row's id
+        to getArticle.
+        """
+
+    async def listPhotoStories(self, args: Prv_theatlantic_listPhotoStories_args_In, /) -> Prv_theatlantic_AtlanticArticlePage_Out:
+        """Lists the photography section's galleries, newest first. Paged; feed a row's id to
+        getArticle.
+        """
+
+    async def listProjects(self, args: Prv_theatlantic_listProjects_args_In, /) -> Prv_theatlantic_listProjects_return_Out:
+        """Lists the site's editorial projects and series with their links. Paged."""
+
     async def listHeadlines(self, /) -> Prv_theatlantic_listHeadlines_return_Out:
         """Reads the home page's story modules: the lead story and each module's headlines with
         dek, kicker, authors and link. Feed a row's id to getArticle.
@@ -145970,6 +146417,16 @@ class Prv_thehartford(Protocol):
         `answers`; a quote with property or a BOP also needs answers keyed by Business Personal
         Property, e.g. 50000 (the contents limit). A property walk takes about 3 minutes. Reads
         a price and stops; nothing is bought or bound.
+        """
+
+class Prv_thepointsguy(Protocol):
+    """TPG's monthly points and miles valuations: cents per point for every bank, airline and
+    hotel program.
+    """
+
+    async def getPointValuations(self, args: Prv_thepointsguy_ThepointsguyValuationsArgs_In, /) -> Prv_thepointsguy_ThepointsguyValuations_Out:
+        """TPG's current monthly points-and-miles valuations: every bank, airline and hotel program
+        with its value in cents per point, the month it is dated, and TPG's latest-news note.
         """
 
 class Prv_therabody(Protocol):
@@ -146953,6 +147410,12 @@ class Prv_tmobile(Protocol):
         """Lists the phones, tablets and smartwatches on t-mobile.com (brand, name, device page
         path), narrowed by words in the name and by category. Prices are not in the listing:
         pass a devicePath to getUpgradeOffer for the list price and monthly financing.
+        """
+
+    async def getDevice(self, arg: Prv_tmobile_getDevice_arg_In, /) -> Prv_tmobile_TmobileDeviceDetail_Out:
+        """Reads one T-Mobile device page: its name, colour options and storage options. Takes a
+        devicePath from findDevices. The price is not on the page: pass the same devicePath to
+        getUpgradeOffer for the list price and monthly financing.
         """
 
     async def listPlans(self, arg: Prv_tmobile_listPlans_arg_In, /) -> Prv_tmobile_TmobilePlanList_Out:
@@ -153828,6 +154291,7 @@ class BowmarkProviders(Protocol):
     aiper: Prv_aiper
     airbnb: Prv_airbnb
     airchina: Prv_airchina
+    airline_portals: Prv_airline_portals
     airtable: Prv_airtable
     ajmadison: Prv_ajmadison
     akc_org: Prv_akc_org
@@ -153979,6 +154443,7 @@ class BowmarkProviders(Protocol):
     capitalone: Prv_capitalone
     capitaloneshopping: Prv_capitaloneshopping
     caraway: Prv_caraway
+    cardratings: Prv_cardratings
     careem: Prv_careem
     carepatrol: Prv_carepatrol
     carlsgolfland: Prv_carlsgolfland
@@ -154120,6 +154585,7 @@ class BowmarkProviders(Protocol):
     disney_plus: Prv_disney_plus
     dmv_virginia_gov: Prv_dmv_virginia_gov
     docs_github_com: Prv_docs_github_com
+    doctorofcredit: Prv_doctorofcredit
     dominos: Prv_dominos
     donsappliances: Prv_donsappliances
     doordash: Prv_doordash
@@ -154198,6 +154664,7 @@ class BowmarkProviders(Protocol):
     framebridge: Prv_framebridge
     franklinbbq_com: Prv_franklinbbq_com
     fred: Prv_fred
+    frequentmiler: Prv_frequentmiler
     fresha: Prv_fresha
     frontiersin: Prv_frontiersin
     furniture: Prv_furniture
@@ -154699,6 +155166,7 @@ class BowmarkProviders(Protocol):
     thefork: Prv_thefork
     theguardian_com: Prv_theguardian_com
     thehartford: Prv_thehartford
+    thepointsguy: Prv_thepointsguy
     therabody: Prv_therabody
     therowhouse: Prv_therowhouse
     thestowcompany: Prv_thestowcompany

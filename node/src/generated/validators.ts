@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: c77d68d4da42bc62a41dd29037d2fd8fba17d4fbe092d4902dc43e6830c8ef51
-// 6551 checked, 20 unchecked.
+// Manifest version: d26a1c990636f07b6047543d86b1081524272baf333967ea060b335c324ece83
+// 6571 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "c77d68d4da42bc62a41dd29037d2fd8fba17d4fbe092d4902dc43e6830c8ef51",
+  "version": "d26a1c990636f07b6047543d86b1081524272baf333967ea060b335c324ece83",
   "units": {
     "address_validation": {
       "defs": {
@@ -13449,6 +13449,135 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "getDealFares": "28894503dff3c943"
+      }
+    },
+    "providers.airline_portals": {
+      "defs": {
+        "AirlinePortalName": {
+          "k": "union",
+          "of": [
+            {
+              "k": "literal",
+              "v": "united"
+            },
+            {
+              "k": "literal",
+              "v": "delta"
+            },
+            {
+              "k": "literal",
+              "v": "southwest"
+            },
+            {
+              "k": "literal",
+              "v": "alaska"
+            }
+          ]
+        },
+        "GetStoreRateArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "portal",
+              "schema": {
+                "k": "ref",
+                "name": "AirlinePortalName"
+              },
+              "optional": false
+            },
+            {
+              "name": "store",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "ListBonusOffersArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "portal",
+              "schema": {
+                "k": "ref",
+                "name": "AirlinePortalName"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchStoresArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "portal",
+              "schema": {
+                "k": "ref",
+                "name": "AirlinePortalName"
+              },
+              "optional": false
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getStoreRate": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetStoreRateArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listBonusOffers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListBonusOffersArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchStores": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchStoresArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getStoreRate": "2cab6c637c3fa828",
+        "listBonusOffers": "49d0082c333f0296",
+        "searchStores": "0e7e7bddaa5f7da5"
       }
     },
     "providers.airtable": {
@@ -38810,6 +38939,82 @@ export const VALIDATORS: ValidatorTable = {
         "runCarawayQuiz": "1d370e4a8d82e9ec"
       }
     },
+    "providers.cardratings": {
+      "defs": {
+        "CardratingsCardRef": {
+          "k": "union",
+          "of": [
+            {
+              "k": "string"
+            },
+            {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "name",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            }
+          ]
+        },
+        "CardratingsSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchCards": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CardratingsSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getCard": [
+          {
+            "name": "card",
+            "schema": {
+              "k": "ref",
+              "name": "CardratingsCardRef"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchCards": "f9f8a813eabeba4e",
+        "getCard": "497d6bab53bd3cb6"
+      }
+    },
     "providers.careem": {
       "defs": {
         "GetHelpArticleArgs": {
@@ -63550,6 +63755,46 @@ export const VALIDATORS: ValidatorTable = {
         "listDocPages": "2e18dfa3e942647b"
       }
     },
+    "providers.doctorofcredit": {
+      "defs": {
+        "DoctorofcreditPostsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listPosts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DoctorofcreditPostsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listBestCardBonuses": []
+      },
+      "digests": {
+        "listPosts": "250daeb56080ae7f",
+        "listBestCardBonuses": "c593503784f59c69"
+      }
+    },
     "providers.dominos": {
       "defs": {
         "DominosCategoryArgs": {
@@ -67169,6 +67414,44 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.ecosia": {
       "defs": {
+        "FinancialReportArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "month",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "currency",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "FinancialReportsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "currency",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "PlantingProjectsArgs": {
           "k": "object",
           "props": [
@@ -67257,12 +67540,34 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "listFinancialReports": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FinancialReportsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getFinancialReport": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FinancialReportArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "suggest": "126d461dd8f0629f",
-        "listTreeUpdates": "bae777a320ff159a",
-        "listPlantingProjects": "ba25c4c48dfcf135"
+        "suggest": "eb88411260bffc3b",
+        "listTreeUpdates": "a8d365da2643ddcb",
+        "listPlantingProjects": "f2acab41a94186d5",
+        "listFinancialReports": "dcc3964b11ce6e76",
+        "getFinancialReport": "99ab51f86f76da12"
       }
     },
     "providers.edmunds": {
@@ -82916,6 +83221,55 @@ export const VALIDATORS: ValidatorTable = {
         "getSeriesObservations": "ff3f4bfeaa3e260c",
         "browseCategory": "7315c8d6610cabe4",
         "searchSeries": "6ae51352b9fe2f99"
+      }
+    },
+    "providers.frequentmiler": {
+      "defs": {
+        "FrequentmilerValuationsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "bank"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "airline"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "hotel"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "other"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getPointValuations": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FrequentmilerValuationsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getPointValuations": "87557cc5668728af"
       }
     },
     "providers.fresha": {
@@ -116539,6 +116893,40 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "ListUserGamesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "username",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "OnlineStatusArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "usernames",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": false
+            }
+          ]
+        },
         "SearchPlayersArgs": {
           "k": "object",
           "props": [
@@ -116638,6 +117026,46 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getCurrentGame": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "UsernameArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getOnlineStatus": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "OnlineStatusArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getUserRatingHistory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "UsernameArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listUserGames": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListUserGamesArgs"
+            },
+            "optional": false
+          }
+        ],
         "searchPlayers": [
           {
             "name": "args",
@@ -116691,12 +117119,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchPlayers": "2364bd1fe7e15ff2",
-        "getUser": "3b15d9d5b724514e",
-        "topPlayers": "ad020e1effacf983",
-        "exportGame": "6dda558b868cea76",
-        "getDailyPuzzle": "3c8371bb3da8a405",
-        "getCrosstable": "26f6793b1eb98833"
+        "getCurrentGame": "7095637620246b08",
+        "getOnlineStatus": "2cae0ee9814d3c40",
+        "getUserRatingHistory": "db4907e6d684c2f9",
+        "listUserGames": "af23836d056dd17f",
+        "searchPlayers": "150807b71c63021f",
+        "getUser": "e29f624d904e5775",
+        "topPlayers": "3c5ffe2f8a89aca8",
+        "exportGame": "3f2ecaef6bf8bac9",
+        "getDailyPuzzle": "be434fa39f2f962d",
+        "getCrosstable": "02b8c7cb950d891f"
       }
     },
     "providers.lime": {
@@ -190866,6 +191298,128 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getNewsletterIssue": [
+          {
+            "name": "issue",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "id",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listNarratedArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "cursor",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listPhotoStories": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "cursor",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listProjects": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "cursor",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listHeadlines": [],
         "listLatestArticles": [
           {
@@ -191349,24 +191903,28 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchArticles": "16f0698119bc23b7",
-        "getArticle": "7e2130cb04df0dab",
-        "listHeadlines": "bacbc30e58dec173",
-        "listLatestArticles": "5084cf949adfd90b",
-        "listSections": "27a9575ad1e00714",
-        "browseSection": "e9f3b50c97b2879f",
-        "searchAuthors": "0dac60d2d0c9aa1a",
-        "getAuthor": "ee7f44d1cd6b9436",
-        "listMostPopular": "5084cf949adfd90b",
-        "browseTopic": "3c76455954a512a4",
-        "browseCategory": "b8b0762dd968883e",
-        "getRelatedArticles": "5537a50de6fcf13d",
-        "listMagazineIssues": "841865036742934e",
-        "getMagazineIssue": "30be224cd2e65ee3",
-        "listNewsletters": "bc634082a8dea192",
-        "getNewsletter": "b69079b0dc588e77",
-        "listPodcasts": "7ed61b469e8499e0",
-        "getPodcast": "39afab66122a46e8"
+        "searchArticles": "3c2f57743200b126",
+        "getArticle": "46d24222d1d958c8",
+        "getNewsletterIssue": "5a882fcb7ff34600",
+        "listNarratedArticles": "0e38b05a8e2e52b9",
+        "listPhotoStories": "0e38b05a8e2e52b9",
+        "listProjects": "6df14465762e3740",
+        "listHeadlines": "f5264a0e08cae48f",
+        "listLatestArticles": "0e38b05a8e2e52b9",
+        "listSections": "7e374ae187dd9818",
+        "browseSection": "8633108a9446a5ab",
+        "searchAuthors": "cfa4327ea6b4c3e6",
+        "getAuthor": "d9565da7770d50ee",
+        "listMostPopular": "0e38b05a8e2e52b9",
+        "browseTopic": "97163c9519641344",
+        "browseCategory": "048c8f678a7774f8",
+        "getRelatedArticles": "f0e307aafb72ca08",
+        "listMagazineIssues": "18ecdc5cabb9c691",
+        "getMagazineIssue": "cac3a761efd7bc44",
+        "listNewsletters": "8ca5daa78f8a76a2",
+        "getNewsletter": "ec9228f2d401b06f",
+        "listPodcasts": "3cec287959aece6b",
+        "getPodcast": "664a31b37dbad167"
       }
     },
     "providers.thefork": {
@@ -192201,6 +192759,51 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "findBusinessTypes": "d3f4f2c76e23ec9f",
         "getSmallBusinessQuote": "664dab726fe166e2"
+      }
+    },
+    "providers.thepointsguy": {
+      "defs": {
+        "ThepointsguyValuationsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "bank"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "airline"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "hotel"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getPointValuations": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ThepointsguyValuationsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getPointValuations": "f48f035f2344f2b7"
       }
     },
     "providers.therabody": {
@@ -195627,6 +196230,24 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getDevice": [
+          {
+            "name": "arg",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "devicePath",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listPlans": [
           {
             "name": "arg",
@@ -195697,11 +196318,12 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findDevices": "e3b7ed537979e8ee",
-        "listPlans": "93e8d8f0c12a32fb",
-        "getUpgradeOffer": "892d8f15b0097992",
-        "signup": "7297eb46b6d96c69",
-        "confirmSignup": "17c77674b71299bd"
+        "findDevices": "33c13726f0147150",
+        "getDevice": "f95f48b9f4e15dee",
+        "listPlans": "2d9034d16ab16327",
+        "getUpgradeOffer": "961fe7a78a7fd51c",
+        "signup": "8621df151a1b528e",
+        "confirmSignup": "fef19ea8b6fbef5a"
       }
     },
     "providers.tmz": {

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c77d68d4da42bc62a41dd29037d2fd8fba17d4fbe092d4902dc43e6830c8ef51
-// 103 capabilities, 1048 providers, 6579 typed functions, 20 refused.
+// Manifest version: d26a1c990636f07b6047543d86b1081524272baf333967ea060b335c324ece83
+// 103 capabilities, 1053 providers, 6599 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -10895,6 +10895,115 @@ interface AirChinaDealFares {
   }
 }
 
+declare namespace BowmarkProvider_airline_portals {
+  // ── Airline shopping portals — the unit's own declarations, verbatim ──
+type AirlinePortalName = "united" | "delta" | "southwest" | "alaska";
+
+interface AirlinePortalStore {
+  portal: AirlinePortalName;
+  name: string;
+  id: number; // The portal's own store id (gmid); pass it to getStoreRate
+  slug: string;
+  url: string; // The store's page on the portal
+  rateText: string; // As the portal prints it: "Earn 2 miles/$", "No reward"
+  rate: number | null; // null when the portal pays nothing at the store
+  unit: "miles/$" | "points/$" | "%" | "miles" | "points" | null; // "miles"/"points" = a flat award per order, not per dollar
+  upTo: boolean; // true when the headline is "Earn up to" (category rates differ)
+  wasRate: number | null; // the everyday rate when the headline is a boosted (elevated) rate
+}
+
+interface AirlinePortalCategoryRate {
+  category: string;
+  rateText: string;
+  rate: number | null;
+  unit: string | null;
+  wasRate: number | null;
+}
+
+interface AirlinePortalOffer {
+  description: string;
+  code: string | null;
+  expires: string | null;
+  url: string | null;
+}
+
+interface AirlinePortalStoreRate {
+  portal: AirlinePortalName;
+  name: string;
+  id: number; // The portal's own store id (gmid); pass it to getStoreRate
+  slug: string;
+  url: string; // The store's page on the portal
+  rateText: string; // As the portal prints it: "Earn 2 miles/$", "No reward"
+  rate: number | null; // null when the portal pays nothing at the store
+  unit: "miles/$" | "points/$" | "%" | "miles" | "points" | null; // "miles"/"points" = a flat award per order, not per dollar
+  upTo: boolean; // true when the headline is "Earn up to" (category rates differ)
+  wasRate: number | null; // the everyday rate when the headline is a boosted (elevated) rate
+  bonus: boolean; // true when today's headline rate is boosted above wasRate
+  bonusText: string | null;
+  rateStarts: string | null;
+  rateExpires: string | null; // null when the rate has no end date
+  categories: AirlinePortalCategoryRate[];
+  exclusions: string[];
+  limits: string[];
+  offers: AirlinePortalOffer[];
+  daysToPost: number | null;
+}
+
+interface AirlinePortalBonus {
+  portal: AirlinePortalName;
+  name: string;
+  id: number; // The portal's own store id (gmid); pass it to getStoreRate
+  slug: string;
+  url: string; // The store's page on the portal
+  rateText: string; // As the portal prints it: "Earn 2 miles/$", "No reward"
+  rate: number | null; // null when the portal pays nothing at the store
+  unit: "miles/$" | "points/$" | "%" | "miles" | "points" | null; // "miles"/"points" = a flat award per order, not per dollar
+  upTo: boolean; // true when the headline is "Earn up to" (category rates differ)
+  wasRate: number | null; // the everyday rate when the headline is a boosted (elevated) rate
+  rateExpires: string | null;
+}
+
+interface SearchStoresArgs {
+  portal: AirlinePortalName; // united | delta | southwest | alaska
+  query: string; // store name or part of it
+  limit?: number;
+}
+
+interface GetStoreRateArgs {
+  portal: AirlinePortalName;
+  store: string; // store name, id (gmid) or a store page url
+}
+
+interface ListBonusOffersArgs {
+  portal: AirlinePortalName;
+  limit?: number;
+}
+
+  /**
+   * Read miles or points per dollar by store on the United, Delta, Southwest and Alaska shopping
+   * portals, plus boosted-rate stores. No login needed.
+   */
+  interface Unit {
+    /**
+     * Reads one store's rate on an airline shopping portal: headline miles/points per dollar, any
+     * boosted rate and its normal rate, per-category rates, exclusions, and current offers.
+     */
+    getStoreRate(args: GetStoreRateArgs): Promise<AirlinePortalStoreRate>;
+
+    /**
+     * Lists the stores an airline shopping portal is paying a boosted (elevated) rate at right
+     * now, with the boosted and normal rates.
+     */
+    listBonusOffers(args: ListBonusOffersArgs): Promise<{ results: AirlinePortalBonus[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+
+    /**
+     * Searches one airline shopping portal's stores (United MileagePlus, Delta SkyMiles, Southwest
+     * Rapid Rewards, Alaska/Atmos) by name and returns each match's miles or points per dollar.
+     */
+    searchStores(args: SearchStoresArgs): Promise<{ results: AirlinePortalStore[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+  }
+}
+
 declare namespace BowmarkProvider_airtable {
   // ── Airtable — the unit's own declarations, verbatim ──
 interface AirtableBase {
@@ -12341,14 +12450,17 @@ interface amctheatresShowtimes {
     /**
      * Finds the AMC theatres in a US city or metro market (e.g. "Chicago", "Dallas / Ft. Worth"),
      * as AMC's own market page lists them, with address, ZIP, coordinates and features such as
-     * IMAX, Dolby Cinema or recliners.
+     * IMAX, Dolby Cinema or recliners. Start here for "AMC showtimes today in <city>": pass each
+     * theatre's ref to listShowtimes, e.g. const m = await findTheatres("Chicago"); await
+     * listShowtimes({ theatre: m.theatres[0].ref }).
      */
     findTheatres(location: string): Promise<amctheatresMarket>;
 
     /**
      * Lists one AMC theatre's movie showtimes for one day (today by default), as its showtimes
      * page shows them: movie, format, features, local time, UTC start, sale status and the
-     * showtime id.
+     * showtime id. Takes the theatre ref findTheatres returns (call findTheatres(city) first when
+     * you only have a city); omit date for today in the theatre's own time zone.
      */
     listShowtimes(args: amctheatresShowtimesArgs): Promise<amctheatresShowtimes>;
   }
@@ -29841,6 +29953,59 @@ interface CarawayQuizResult {
      * inside the function and surfaced via the same module that owns the catalogue.
      */
     runCarawayQuiz(answers: {archetype: string}): Promise<CarawayQuizResult>;
+  }
+}
+
+declare namespace BowmarkProvider_cardratings {
+  // ── CardRatings — the unit's own declarations, verbatim ──
+interface CardratingsEarnRate {
+  rate: number; // 5 for 5X or 5%
+  unit: "multiplier" | "percent"; // multiplier = points or miles per $1
+  category: string; // the spend it applies to, in CardRatings' words
+  text: string; // the tier as written, e.g. '5X Miles per dollar on…'
+}
+
+interface CardratingsCard {
+  name: string;
+  issuer: string | null;
+  annualFee: number | null; // USD; 0 = no annual fee
+  annualFeeText: string | null;
+  welcomeOffer: string | null; // the sign-up bonus as CardRatings writes it
+  earnRates: CardratingsEarnRate[];
+  apr: string | null; // regular purchase APR as written
+  rating: number | null; // CardRatings' star rating out of 5
+  creditNeeded: string | null;
+  foreignTransactionFee: string | null;
+  url: string; // the card's CardRatings review page; pass to getCard
+}
+
+interface CardratingsSearch {
+  query: string;
+  cards: CardratingsCard[];
+  warnings: string[];
+}
+
+interface CardratingsSearchArgs {
+  query: string;
+  limit?: number; // most cards to return, 1-10; default 5
+}
+
+type CardratingsCardRef = string | { url?: string; name?: string }; // a card name, its CardRatings review URL, or a row from searchCards
+
+  /** CardRatings' reviewed credit cards: fees, welcome offers, earn rates, APR and star rating. */
+  interface Unit {
+    /**
+     * Find cards CardRatings reviews by name (e.g. 'chase freedom unlimited'): each match with
+     * issuer, annual fee, welcome offer, earn rates, APR, star rating and review URL. Best matches
+     * first.
+     */
+    searchCards(args: CardratingsSearchArgs): Promise<CardratingsSearch>;
+
+    /**
+     * One reviewed card by name or review URL: name, issuer, annual fee, welcome offer, earn
+     * rates, APR, star rating, credit needed and foreign transaction fee.
+     */
+    getCard(card: CardratingsCardRef): Promise<CardratingsCard>;
   }
 }
 
@@ -47505,6 +47670,66 @@ interface docs_github_comPage {
   }
 }
 
+declare namespace BowmarkProvider_doctorofcredit {
+  // ── Doctor of Credit — the unit's own declarations, verbatim ──
+interface DoctorofcreditPost {
+  title: string;
+  url: string;
+  postedAt: string; // ISO 8601 publish time
+  author: string | null;
+  categories: string[]; // category and tag names, as the feed lists them
+  excerpt: string | null;
+}
+
+interface DoctorofcreditPosts {
+  posts: DoctorofcreditPost[];
+  category: string | null; // the category slug asked for, if any
+  page: number;
+  warnings: string[];
+}
+
+interface DoctorofcreditPostsArgs {
+  category?: string; // a category name or slug path from the site, e.g. 'Credit Cards', 'credit-cards', 'credit-cards/current-sign-up-bonuses'; omit for all posts
+  page?: number; // 1-based page of 15 posts; default 1
+}
+
+interface DoctorofcreditBonus {
+  card: string;
+  issuer: string | null;
+  bonus: string | null; // the headline bonus as written
+  spendRequirement: string | null; // the spend and window, as written
+  annualFee: number | null; // USD; 0 = none stated as no fee; null = not stated
+  url: string; // DoC's review post for the offer (the list page when none)
+  section: "personal" | "business";
+  rank: number; // position within the section, 1 = DoC's best
+  title: string; // the list heading as written
+  notes: string; // DoC's text under the heading
+}
+
+interface DoctorofcreditBonuses {
+  bonuses: DoctorofcreditBonus[];
+  asOf: string | null; // when the page was last modified, ISO 8601
+  url: string;
+  warnings: string[];
+}
+
+  /** Doctor of Credit's latest posts and its ranked best credit-card sign-up bonuses. */
+  interface Unit {
+    /**
+     * Doctor of Credit's latest posts (15 per page), newest first: title, url, postedAt, author,
+     * categories and excerpt. Pass a category to narrow to one section of the site.
+     */
+    listPosts(args: DoctorofcreditPostsArgs): Promise<DoctorofcreditPosts>;
+
+    /**
+     * Doctor of Credit's best current credit-card sign-up bonuses, in its own ranking: card,
+     * issuer, bonus, spend requirement, annual fee (each null when the write-up does not state
+     * it), review url, and personal vs business.
+     */
+    listBestCardBonuses(): Promise<DoctorofcreditBonuses>;
+  }
+}
+
 declare namespace BowmarkProvider_dominos {
   // ── Domino's — the unit's own declarations, verbatim ──
 interface DominosStoreSearch {
@@ -49466,6 +49691,42 @@ interface PlantingProjects {
   projects: PlantingProject[]; // Empty past the last page
 }
 
+interface FinancialReportsArgs {
+  year?: number;
+  currency?: string;
+}
+
+interface FinancialReportSummary {
+  month: string; // YYYY-MM
+  totalIncome: number | null; // In the requested currency, whole units
+  treesFinanced: number | null;
+  treeSurplusPercent: number | null;
+  paidToProjects: number | null; // In the requested currency, whole units
+}
+
+interface FinancialReports {
+  currency: string;
+  reports: FinancialReportSummary[]; // Newest first
+}
+
+interface FinancialReportArgs {
+  month: string;
+  currency?: string;
+}
+
+interface FinancialReport {
+  month: string;
+  currency: string;
+  totalIncome: number | null; // In the requested currency, whole units
+  treesFinanced: number | null;
+  treeSurplusPercent: number | null;
+  paidToProjects: number | null; // In the requested currency, whole units
+  treeFundBalance: number | null; // In the requested currency, whole units
+  treeFundChange: number | null; // In the requested currency, whole units
+  countries: { country: string; code: string | null; amount: number | null /* In the requested currency, whole units */; url: string | null; projects: { name: string; amount: number | null /* In the requested currency, whole units */ }[] }[];
+  expenses: { category: string /* e.g. trees, taxes, operationalCosts */; amount: number | null /* In the requested currency, whole units */; items: { type: string; amount: number | null /* In the requested currency, whole units */ }[] }[];
+}
+
   /**
    * Ecosia search engine: autocomplete suggestions for a partial query (suggest is built; web,
    * image, news and video search, AI Chat, weather and the tree-planting reports are queued).
@@ -49485,6 +49746,18 @@ interface PlantingProjects {
      * per page.
      */
     listPlantingProjects(args: PlantingProjectsArgs): Promise<PlantingProjects>;
+
+    /**
+     * Months Ecosia has published a financial report for, newest first, with income, trees
+     * financed and paid to projects.
+     */
+    listFinancialReports(args: FinancialReportsArgs): Promise<FinancialReports>;
+
+    /**
+     * One month of Ecosia's financial report: income, trees financed, planting payments by country
+     * and project, and expenses.
+     */
+    getFinancialReport(args: FinancialReportArgs): Promise<FinancialReport>;
   }
 }
 
@@ -60091,6 +60364,43 @@ interface fredObservations {
      * returns an empty array rather than an error.
      */
     searchSeries(args: string | {query: string, limit?: number}): Promise<fredSeries[]>;
+  }
+}
+
+declare namespace BowmarkProvider_frequentmiler {
+  // ── Frequent Miler — the unit's own declarations, verbatim ──
+interface FrequentmilerValuation {
+  program: string;
+  centsPerPoint: number; // Frequent Miler's Reasonable Redemption Value, US cents
+  category: "bank" | "airline" | "hotel" | "other"; // bank = transferable bank currencies; airline; hotel; other = the page's 'Other' group (Amtrak, FlexPerks, CNB…)
+  asOf: string; // date the page was last modified, YYYY-MM-DD
+  url: string; // the Reasonable Redemption Values page
+  note: string | null; // the page's 'Source' note for the row
+  valueText: string; // the cell as printed, e.g. '1.5' or '2 Euro cents'
+}
+
+interface FrequentmilerValuations {
+  valuations: FrequentmilerValuation[];
+  asOf: string | null;
+  url: string;
+  warnings: string[];
+}
+
+interface FrequentmilerValuationsArgs {
+  category?: "bank" | "airline" | "hotel" | "other"; // return only one group; omit for every program
+}
+
+  /**
+   * Frequent Miler's Reasonable Redemption Values: cents per point for bank, airline, hotel and
+   * other programs.
+   */
+  interface Unit {
+    /**
+     * Frequent Miler's Reasonable Redemption Values: every transferable-bank, airline, hotel and
+     * other program with its value in cents per point, its category, the page's modified date and
+     * its source note. Hotel free-night certificates (dollar values) are not rows.
+     */
+    getPointValuations(args: FrequentmilerValuationsArgs): Promise<FrequentmilerValuations>;
   }
 }
 
@@ -82509,6 +82819,28 @@ interface ExportGameArgs {
   id: string;
 }
 
+interface ListUserGamesArgs {
+  username: string;
+  limit?: number;
+}
+
+interface OnlineStatusArgs {
+  usernames: string[];
+}
+
+interface LichessOnlineStatus {
+  id: string;
+  username: string;
+  online: boolean;
+  playing: boolean;
+  streaming: boolean;
+}
+
+interface LichessRatingHistory {
+  perf: string;
+  points: { date: string; rating: number }[];
+}
+
 interface TopPlayersArgs {
   perf?: "ultraBullet" | "bullet" | "blitz" | "rapid" | "classical" | "chess960" | "crazyhouse" | "antichess" | "atomic" | "horde" | "kingOfTheHill" | "racingKings" | "threeCheck";
   limit?: number;
@@ -82607,6 +82939,31 @@ interface LichessCrosstable {
    * record, search players by name, read the leaderboards, and export a game's moves and PGN.
    */
   interface Unit {
+    /**
+     * The game a Lichess player is playing now, or their most recent one: players, result,
+     * opening, moves and PGN. game is null when the account does not exist.
+     */
+    getCurrentGame(args: UsernameArgs): Promise<{ game: LichessGame | null }>;
+
+    /**
+     * Whether up to 100 Lichess players (usernames) are online, playing a game or streaming right
+     * now.
+     */
+    getOnlineStatus(args: OnlineStatusArgs): Promise<{ players: LichessOnlineStatus[] }>;
+
+    /**
+     * A Lichess player's rating history per time control or variant: one dated rating point per
+     * day they played. history is null when the account does not exist.
+     */
+    getUserRatingHistory(args: UsernameArgs): Promise<{ history: LichessRatingHistory[] | null }>;
+
+    /**
+     * A player's recent Lichess games, newest first (limit 1-100, default 10): players with
+     * ratings, result, opening, SAN moves and PGN. Pass a game's id to exportGame for one game.
+     * Empty when the account has no games or does not exist.
+     */
+    listUserGames(args: ListUserGamesArgs): Promise<{ games: LichessGame[] }>;
+
     /**
      * Finds Lichess players whose username starts with query (at least 3 characters), up to 12.
      * The way in when you only have a name: pass a result's username to getUser.
@@ -132529,6 +132886,26 @@ interface AtlanticHeadline {
   authors: AtlanticAuthor[];
 }
 
+interface AtlanticNewsletterIssue {
+  id: string;
+  title: string;
+  hook: string | null;
+  dek: string | null;
+  datePublished: string | null;
+  presentedBy: string | null;
+  authors: AtlanticAuthor[];
+  newsletter: { slug: string; name: string } | null;
+}
+
+interface AtlanticProject {
+  id: string;
+  slug: string;
+  name: string;
+  url: string;
+  dek: string | null;
+  datePublished: string | null;
+}
+
   /**
    * The Atlantic magazine: read stories in full, browse sections, writers, magazine issues,
    * newsletters, podcasts and the daily games; saved stories, followed topics, gift links,
@@ -132547,6 +132924,27 @@ interface AtlanticHeadline {
      * theatlanticInputError for an id the site does not have.
      */
     getArticle(id: string): Promise<AtlanticArticle>;
+
+    /**
+     * Reads one newsletter edition's title, hook, date, authors and newsletter. Takes an edition
+     * id from getNewsletter. The body text is not available.
+     */
+    getNewsletterIssue(issue: string | {id: string}): Promise<AtlanticNewsletterIssue>;
+
+    /**
+     * Lists stories that have a narrated audio version, newest first. Paged; feed a row's id to
+     * getArticle.
+     */
+    listNarratedArticles(args: {limit?: number, cursor?: string, page?: number}): Promise<AtlanticArticlePage>;
+
+    /**
+     * Lists the photography section's galleries, newest first. Paged; feed a row's id to
+     * getArticle.
+     */
+    listPhotoStories(args: {limit?: number, cursor?: string, page?: number}): Promise<AtlanticArticlePage>;
+
+    /** Lists the site's editorial projects and series with their links. Paged. */
+    listProjects(args: {limit?: number, cursor?: string, page?: number}): Promise<{ results: AtlanticProject[]; returned: number; nextCursor: string | null }>;
 
     /**
      * Reads the home page's story modules: the lead story and each module's headlines with dek,
@@ -133242,6 +133640,41 @@ interface HartfordBusinessTypes {
      * bound.
      */
     getSmallBusinessQuote(args: HartfordQuoteArgs): Promise<HartfordQuote>;
+  }
+}
+
+declare namespace BowmarkProvider_thepointsguy {
+  // ── The Points Guy — the unit's own declarations, verbatim ──
+interface ThepointsguyValuation {
+  program: string;
+  centsPerPoint: number; // TPG's valuation of one point or mile, in US cents
+  category: "bank" | "airline" | "hotel"; // bank = transferable bank and card currencies (Amex, Chase, Capital One, Citi, Bilt, Rove); airline; hotel
+  asOf: string; // the month TPG's table is dated, as YYYY-MM
+  url: string; // the TPG valuations page the row came from
+  latestNews: string | null; // TPG's 'Latest news' note for the program, as plain text
+}
+
+interface ThepointsguyValuations {
+  valuations: ThepointsguyValuation[];
+  asOf: string; // YYYY-MM the page is dated
+  url: string;
+  warnings: string[];
+}
+
+interface ThepointsguyValuationsArgs {
+  category?: "bank" | "airline" | "hotel"; // return only one group; omit for every program
+}
+
+  /**
+   * TPG's monthly points and miles valuations: cents per point for every bank, airline and hotel
+   * program.
+   */
+  interface Unit {
+    /**
+     * TPG's current monthly points-and-miles valuations: every bank, airline and hotel program
+     * with its value in cents per point, the month it is dated, and TPG's latest-news note.
+     */
+    getPointValuations(args: ThepointsguyValuationsArgs): Promise<ThepointsguyValuations>;
   }
 }
 
@@ -135707,6 +136140,15 @@ interface TmobileDeviceList {
   total: number;
 }
 
+interface TmobileDeviceDetail {
+  devicePath: string;
+  sourceUrl: string;
+  name: string;
+  colors: string[];
+  storage: string[];
+  warnings: string[];
+}
+
 interface TmobilePlan {
   name: string;
   category: string;
@@ -135735,6 +136177,13 @@ interface TmobilePlanList {
      * devicePath to getUpgradeOffer for the list price and monthly financing.
      */
     findDevices(arg: {query?: string, category?: "phones" | "tablets" | "watches"}): Promise<TmobileDeviceList>;
+
+    /**
+     * Reads one T-Mobile device page: its name, colour options and storage options. Takes a
+     * devicePath from findDevices. The price is not on the page: pass the same devicePath to
+     * getUpgradeOffer for the list price and monthly financing.
+     */
+    getDevice(arg: {devicePath: string}): Promise<TmobileDeviceDetail>;
 
     /**
      * Lists T-Mobile's postpaid phone plans (name, audience such as Consumer, 55+, Military, First
@@ -630038,6 +630487,7 @@ interface BowmarkProviders {
   aiper: BowmarkProvider_aiper.Unit;
   airbnb: BowmarkProvider_airbnb.Unit;
   airchina: BowmarkProvider_airchina.Unit;
+  airline_portals: BowmarkProvider_airline_portals.Unit;
   airtable: BowmarkProvider_airtable.Unit;
   ajmadison: BowmarkProvider_ajmadison.Unit;
   akc_org: BowmarkProvider_akc_org.Unit;
@@ -630189,6 +630639,7 @@ interface BowmarkProviders {
   capitalone: BowmarkProvider_capitalone.Unit;
   capitaloneshopping: BowmarkProvider_capitaloneshopping.Unit;
   caraway: BowmarkProvider_caraway.Unit;
+  cardratings: BowmarkProvider_cardratings.Unit;
   careem: BowmarkProvider_careem.Unit;
   carepatrol: BowmarkProvider_carepatrol.Unit;
   carlsgolfland: BowmarkProvider_carlsgolfland.Unit;
@@ -630330,6 +630781,7 @@ interface BowmarkProviders {
   disney_plus: BowmarkProvider_disney_plus.Unit;
   dmv_virginia_gov: BowmarkProvider_dmv_virginia_gov.Unit;
   docs_github_com: BowmarkProvider_docs_github_com.Unit;
+  doctorofcredit: BowmarkProvider_doctorofcredit.Unit;
   dominos: BowmarkProvider_dominos.Unit;
   donsappliances: BowmarkProvider_donsappliances.Unit;
   doordash: BowmarkProvider_doordash.Unit;
@@ -630408,6 +630860,7 @@ interface BowmarkProviders {
   framebridge: BowmarkProvider_framebridge.Unit;
   franklinbbq_com: BowmarkProvider_franklinbbq_com.Unit;
   fred: BowmarkProvider_fred.Unit;
+  frequentmiler: BowmarkProvider_frequentmiler.Unit;
   fresha: BowmarkProvider_fresha.Unit;
   frontiersin: BowmarkProvider_frontiersin.Unit;
   furniture: BowmarkProvider_furniture.Unit;
@@ -630909,6 +631362,7 @@ interface BowmarkProviders {
   thefork: BowmarkProvider_thefork.Unit;
   theguardian_com: BowmarkProvider_theguardian_com.Unit;
   thehartford: BowmarkProvider_thehartford.Unit;
+  thepointsguy: BowmarkProvider_thepointsguy.Unit;
   therabody: BowmarkProvider_therabody.Unit;
   therowhouse: BowmarkProvider_therowhouse.Unit;
   thestowcompany: BowmarkProvider_thestowcompany.Unit;
