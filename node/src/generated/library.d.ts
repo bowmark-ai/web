@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 86a5a71ad04574206ee77bef5e6be555e0d3af1760f8b279231f9d82c901cffa
-// 103 capabilities, 1062 providers, 6662 typed functions, 20 refused.
+// Manifest version: 4001cd3f1670f703b490da19c76949ce14cda9f0c6e8aacabd01ce3da17c5e38
+// 103 capabilities, 1062 providers, 6664 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -61077,6 +61077,7 @@ interface G2Product {
 interface G2ReviewList {
   product: { slug: string; name: string; url: string };
   reviews: G2Review[];
+  warnings?: string[]; // when G2 holds more than came back, or a bucket's feed failed
 }
 
 interface G2Review {
@@ -61096,8 +61097,9 @@ interface G2Review {
   /**
    * G2 — the world's largest B2B software review marketplace. search() runs G2's own site
    * search; getProduct() reads one product's published aggregate rating and category off its
-   * review page; listReviews() returns the 25 most recent reviews — text, rating, date and
-   * reviewer role, company size and industry — off G2's own review feed, with no browser.
+   * review page; listReviews() returns every review G2's feeds reach (one feed per star bucket,
+   * past the feed's 25) — text, rating, date and reviewer role, company size and industry — off
+   * G2's own review feed, with no browser.
    */
   interface Unit {
     /**
@@ -61126,17 +61128,19 @@ interface G2Review {
     getProduct(args: {url: string} | string): Promise<G2Product>;
 
     /**
-     * The 25 most recent reviews of one G2 product, off G2's own per-product review feed — fast
-     * and browserless. Takes a G2 product URL (product page, reviews page or a single review URL —
-     * `{ url }`) or `{ slug }`, an optional `stars` filter (whole stars 1-5, one number or an
-     * array; G2's own buckets, so 5 also returns 4.5-star reviews and 1 returns 0-1) and an
-     * optional `limit` (1-25). Returns `product` { slug, name, url } — the CURRENT slug, so a
-     * renamed product comes back under its new one — and `reviews`, each with id, url, title,
-     * rating (0-5, half stars), publishedAt (ISO), reviewer { name, role, companySize, industry }
-     * ("Verified User" when anonymous), likes, dislikes, problemsSolved, recommendations and every
-     * question/answer pair verbatim. G2's feed holds only the 25 newest and has no further pages;
-     * its order is G2's (newest published first), and an older review G2 re-published can appear
-     * near the top, so dedupe on `id` when polling. No aggregate rating here — that is
+     * Every review of one G2 product that G2's own per-product review feeds reach, newest first —
+     * browserless. G2's feed serves 25 per request with no pages, so this reads one feed per star
+     * bucket and splits a full bucket by company size (UpSlide: 39, InfoTrack: 45+ on 2026-12-03,
+     * where one feed gave 25). Takes a G2 product URL (product page, reviews page or a single
+     * review URL — `{ url }`) or `{ slug }`, an optional `stars` filter (whole stars 1-5, one
+     * number or an array; G2's own buckets, so 5 also returns 4.5-star reviews and 1 returns 0-1)
+     * and an optional `limit` (1-500, default all). Returns `product` { slug, name, url } — the
+     * CURRENT slug, so a renamed product comes back under its new one — and `reviews`, each with
+     * id, url, title, rating (0-5, half stars), publishedAt (ISO), reviewer { name, role,
+     * companySize, industry } ("Verified User" when anonymous), likes, dislikes, problemsSolved,
+     * recommendations and every question/answer pair verbatim. `warnings` says when G2 holds more
+     * than came back (a feed that was still full at 25) or a bucket's feed failed. Reviews are
+     * deduped on `id` and sorted by publishedAt, newest first. No aggregate rating here — that is
      * `getProduct`.
      */
     listReviews(args: {url?: string, slug?: string, stars?: number | number[], limit?: number} | string): Promise<G2ReviewList>;
@@ -73001,6 +73005,26 @@ interface IdmeGroupDiscountArgs {
   group: string; // military, nurse, responder, teacher, government, medical, student or alumni
 }
 
+interface IdmeCategoryTree {
+  categories: __schema0[];
+}
+
+interface IdmeTrendingArgs {
+  offset?: number; // paging offset, default 0
+}
+
+interface IdmeTrendingPage {
+  results: { offerId: number; store: string; title: string; imageUrl: string | null; benefit: string | null /* the site's own cash-back label */; url: string | null /* affiliate click-out link; do not open it as a write */ }[];
+  offset: number;
+  returned: number;
+}
+
+interface __schema0 {
+  name: string;
+  slug: string | null; // pass to the category functions; null when the node has no page
+  children: __schema0[];
+}
+
   /**
    * ID.me's public half, read logged out: ID.me Shop's member discounts and cash back (stores,
    * offers, categories, which stores discount military, nurses, teachers and other groups), the
@@ -73033,6 +73057,15 @@ interface IdmeGroupDiscountArgs {
      * verifies through ID.me
      */
     getStoreGroupDiscount(args: IdmeGroupDiscountArgs): Promise<IdmeGroupDiscount>;
+
+    /** The ID.me Shop category tree, each node with its slug */
+    listCategories(): Promise<IdmeCategoryTree>;
+
+    /**
+     * The deals trending on ID.me Shop right now, paged by offset: offer id, store, title,
+     * cash-back benefit and link
+     */
+    listTrendingOffers(args?: IdmeTrendingArgs): Promise<IdmeTrendingPage>;
   }
 }
 

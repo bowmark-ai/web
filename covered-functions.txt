@@ -443,7 +443,6 @@
 = 2507054c getWhois
 = 25459b0d care_options_for#93d86fab get_clinic#681ab2f0 get_more_tools#f3563f2a get_openings#730aef34 get_practitioner#c3385f28 openings_card_refresh#cb632bbf place_overview#dc0d87d6 price_and_billing#98d2a45a search_openings#faa10b8d search_practitioners#faa10b8d send_feedback#3990ffd2 site_action#60a28ec1
 = 256109e9 create_checkout#46815783 get_checkout#635df1c4 list_products#daea6ffc read_page#e842e3f3 search_pages#a453b59c site_info#daea6ffc
-= 2564e041 getServiceStatus getStore getStoreGroupDiscount listIncidents searchStores
 = 256e6de3 find_doctor_by_specialty#4d5b09fe search_doctors#8934c85f search_site#1d975a86
 = 257de091 findTickets#68489522
 = 259113d0 browse_catalogue#42331d14 fetch#e2e6e768 get_product_details#38e927a8 search#f13eec19 search_products#d1c9d297
@@ -739,10 +738,10 @@
 = 3d518d5c check_boleto#56ba2d57 check_pix_qrcode#56ba2d57 create_billing#d3b7cb09 create_boleto#0b172577 create_pix_qrcode#94d97a33 create_transfer#3b8a0f79 create_withdraw#7f56e44f get_store#5966bae8 list_billings#5966bae8 list_transactions#5966bae8 list_transfers#5966bae8 simulate_pix_payment#56ba2d57
 = 3d6fb762 find_in_transcript#d33e0156 find_in_videos#a30bf056 get_account_status#a6449078 get_spoken_context#89198639 get_transcript_section#f8bab718 get_transcripts_batch#6290c987 get_video_comments#4716c8cf get_video_details#e5efb406 get_youtube_transcript#01c3cec2 latest_from_channels#344e8468 list_channel_videos#95658e34 rank_channels_by_topic#3fe7c855 rank_videos_by_topic#d53a404c search_spoken_words#b3377ee3 search_youtube_videos#d742bcf2 spoken_mentions_over_time#2b57e3c7
 = 3d789541 calculate_birth_chart#35a3f499 calculate_synastry#92a9190f find_big_three#35a3f499 search_birth_city#a03a1a56
+= 3d9c89a2 listServices searchServices
 = 3daa529f check_internet_availability#220a5b45
 = 3dca4520 getEvent getSchedule getSignUpTarget getTeacher listEvents listTeachers searchSite
 = 3df05688 bookClass bookPrivateSession cancelBooking findStudio getClass getMyProfile getPrivateSession getPrivateSessionAvailability joinWaitlist listClasses listInstructors listLocations listMyBookings listMyPasses listOnDemandVideos listPricing listPrivateSessions listProducts listReviews listScheduleFilters updateMyProfile
-= 3df7258b alerts#c8a2b436 depscore#cbba95f3 organizations#daea6ffc package_file_contents#0bb2e9e2 package_file_grep#5c67e2e2 package_files#5f63c75d threat_feed#cc1cc3bf
 = 3e176b5d check_citations#7766aa78 compare_filing_item#0edc5870 get_company#bce99212 get_document#2a351754 get_filing_detail#39fb68c8 get_filing_item#69a037fa get_filings#d9e38887 get_financial_history#a549cd7b get_financial_statements#4dbb6618 get_fiscal_calendar#0e18da6e get_help#a4f287ce get_holdings#89956807 get_insider_transactions#468d5469 get_institutional_holders#38c2aa67 get_private_offering#39fb68c8 get_shares_outstanding#f7652e10 list_companies_by_sic#da70fea4 list_figures#ca6ce95b list_filing_items#39fb68c8 list_filing_tables#39fb68c8 list_sic_codes#0176a6f4 more_item_changes#5f5b7714 query_sec#9ea5ffe6 search_companies#9d5862fa search_document#ebb01d81 search_filings#0fa3d699 search_private_offerings#03fbbdba verify_figure#fe98a56f verify_quote#97bc3862
 = 3e2a2add show_cuota_hipoteca#02296e8b show_solicitud_hipoteca#4c0eb0c3
 = 3e2fd546 findDentists
@@ -889,7 +888,6 @@
 = 482eaa2d get_game#8d6c6c56 play_game#8d6c6c56 search_games#66f0e486 top_games#795715a2
 = 48378d44 aihot_get_antigravity_resets#c1f72b67 aihot_get_claude_resets#c1f72b67 aihot_get_codex_resets#c1f72b67 aihot_get_daily#f4d7b44a aihot_get_grok_bot_resets#c1f72b67 aihot_get_hot_topics#51c3ea9a aihot_get_latest#7a8f7e77 aihot_get_monthly#f33300ea aihot_get_story#11135447 aihot_get_weekly#8ce30eb2 aihot_search#b0835a80
 = 4853f22d getRuling searchRulings
-= 4873157b create_order#2130b538 get_max_spendable#3d70a6cc get_order#539b17c7 get_orders#88dffe7e get_quote#0edf6a60 get_routes#bb42d066 quote_and_create#bb606f6f register_tx#2dc9b269 wait_for_order#539b17c7
 = 48a6835a compare_products#5ed8d86d explain_score#fb209484 find_alternatives#64365129 get_lab_evidence#0eea5cea get_methodology#ef4ad919 get_product#07bc3de3 search_ingredients#a64a0c6a search_products#6ec1639f
 = 48adf5c3 blockUser bookmarkPost createPost deletePost followUser getConversation getDocPage getListPosts getPlayback getPostReplies likePost listBookmarks listConversations listDocPages listFollowers listFollowing listHomeFeed listLists listNotifications listTrending muteUser post profile quotePost replyToPost repost search searchDocPages sendDirectMessage updateProfile uploadProfilePicture userTimeline
 = 48aeb337 check_application_status#17c62afe create_application_draft#7de495de get_prices#73a47f37 get_service_info#2e98a328 start_application#a6449078
@@ -1056,7 +1054,6 @@
 = 55b1e456 get_case#04201ac4 get_case_docket#208e9fa0 get_company#378b30cb get_company_cases#7c9a6ebf get_document#0949e4c9 search_cases#3afbb382
 = 55b99323 calc_exercise_training#9a123251 calc_imbue_cost#28200d90 calc_level#4f834bb9 compare_routes#8ed52fdc get_about_tibiaroute#f5f4dd10 get_boosted#f5f4dd10 get_boosted_history#046039a2 get_boss#190e4651 get_delivery_task_item#69ae7a80 get_events#89c7543e get_item#3381e121 get_latest_news#32e616a4 get_monster#f83adb34 get_route#6149ee90 recommend_equipment#9e2f48d2 recommend_routes#f4e881c9 search#b5b921c8 search_bosses#f30eb398 search_charm_places#395c7b7e search_routes#5a3b3e6e split_loot#12713503
 = 55bc045e filter-paths-by-locale#0ae46577 get-breadcrumbs#f5bcc729 get-category-content#fe4a5191 get-content#f7b8bd41 get-content-all-locales#4975b83f get-content-batch#de28062c get-content-tree#446e5f4a get-path-locales#302fd06e get-related-paths#6f78c9de list-locales#6579a11e list-paths#6579a11e search-content#7f56bf15 validate-path-locale#7255bbf3
-= 55bd8403 check_service_availability#bab01845 generate_deep_link#e6a87532 listServices list_supported_services#582da423 searchServices
 = 55dc3c07 get-component#5895fd79 get-css-variables#0ca52d72 get-demo#a1e88ca6 get-event#491abe15 get-method#f1fbf0b7 get-parameter#3ff56261 list-components#5966bae8 list-demos#5966bae8 search-api#7d3f6da8
 = 55e6c605 about_data#a6449078 buy_credits#4b5a207f city_name_rules#a6449078 county_reference#cfc99b38 distance#a1185146 metro_area_reference#5045a5a9 quick_zip#16184d3b radius_search#d07ba57f suggest_places#27a16581 validate_address#d770234b zip_facts#a6449078 zip_lookup#6392c5f8
 = 55e778cc check_contrast#4bc5f9bb get_brand_overview#e44de407 get_brand_prompt#e44de407 get_component#9a5c5fa0 get_design_system#e44de407 get_iconography#e44de407 get_imagery_guidelines#e44de407 get_layout_system#e44de407 get_logos#416d90ac get_mascots#a6e9a617 get_palette#e44de407 get_press_kit#e44de407 get_product_marks#e44de407 get_stylesheet#de1b291f get_typography#e44de407 get_voice#e44de407 list_components#4652086d
@@ -2738,6 +2735,7 @@
 = e44e6e4a checkWaitTime listFacilities
 = e46a7462 buy#48647e61 checkout#91cb436e delete_address#1969c7b9 get_account#f824ce43 get_payment_link#96def2d0 get_product#893df999 list_addresses#f824ce43 list_categories#a6449078 login#3edb1781 logout#f824ce43 pay_order#d033056f quote_cart#7ba62497 read_doc#b34c6105 save_address#e1af9c0d search_docs#089f8eb9 search_products#0a7ce6a4
 = e476f29d compress#07658993 decode_field#61fd1e19 decompress#eb3273ef encode_field#5d99e0c3 fetch#f9284a3e get_common_type#533ee478 get_common_types#99a82ecf get_field#cfff5477 get_overview#99a82ecf get_reading_algorithm#99a82ecf get_schema#99a82ecf get_typescript_model#99a82ecf list_fields#4b2603e1 search#22c1f508
+= e483f983 getServiceStatus getStore getStoreGroupDiscount listCategories listIncidents listTrendingOffers searchStores
 = e4b1ca31 create_notarization_order#fcb3be79
 = e4d57c53 addToDictionary checkGrammar countWords createDocument deleteDocument detectAI detectPlagiarism detectTone getAccount getDocument humanize listDocuments listGoals listPlans paraphrase removeFromDictionary setGoals
 = e4e04849 accept-deploy#6e120902 cancel-cloud-agent-task#d7a32ad8 check-cloud-agent-task#6a0f017b connect-service-source#3cde45d0 create-bucket#b741cb01 create-deployment#cfaed64e create-function#07f799f0 create-monitor#6d25c35d create-project#71a42aa5 create-service#cf329461 create-tcp-proxy#aab0a07c create-volume#f37da039 create-webhook#995eb9f6 delete-bucket#9d88c43c delete-domain#d4192c3f delete-feature-flag#d3cb96f2 delete-monitor#cf64dc23 delete-service#efd49261 delete-tcp-proxy#590d0aa5 delete-volume#7a902c01 delete-webhook#26a301a2 deploy-template#fc8c46e6 describe-environment#bafe2a72 describe-service#9499f71d describe-template#2b80b962 discard-staged-changes#bff6864c domain-status#5e5ebb40 environment-status#bf03496b fetch-docs#fde9d67d fork-create#3e31857a fork-exec#014a0689 fork-list#0469b03a fork-push#3a7cc2aa fork-status#ddcfdc2d generate-domain#71aee02a get-bucket-credentials#5944b5cb get-cloud-agent-transcript#1bb3de48 get-deployment-diagnosis#9aaf3719 get-feature-flag#1e52100e get-function-source-code#210a87c0 get-logs#277d2256 get-service-config#9499f71d get-service-metrics#fa305b49 get-staged-changes#90e8f8cc get-status#ef3ce7d0 get-trace#4f98c221 get-tracing#7d79b05a get-tracing-coverage#992e1188 http-error-rate#caa01aed http-requests#caa01aed http-response-time#0ecdcac3 list-beta-features#a6449078 list-cloud-agent-models#db556b33 list-cloud-agent-tasks#1a10b52b list-dashboard-items#3b3a5cc1 list-deployments#b9bf7099 list-domains#9499f71d list-feature-flags#1b138131 list-projects#a6449078 list-services#2083ae42 list-tcp-proxies#76d5a2d4 list-traces#45069053 list-variables#9499f71d list-webhooks#0469b03a list-workspaces#a6449078 purge-cdn-cache#8ed9a224 railway-agent#3700426a redeploy#48ad9c1b release-fork#5896a3e4 rename-service#7634566d reset-bucket-credentials#55d7698d respond-cloud-agent-task#bdfb6835 restart-service#9bb98cb5 retry-domain-certificate#943668f1 run-cloud-agent-task#59a6d3a6 search-docs#55baba37 search-templates#e7088f35 set-beta-feature#fcf7257a set-feature-flag#34106968 set-service-tracing#84ecb9f5 set-variables#796ade70 test-webhook#d0d34b49 update-bucket#30636a34 update-domain#afbdc778 update-function-source-code#e9e1c6c8 update-monitor#a8a03f4d update-service#ff319e36 update-volume#bfd2be84 update-webhook#b3a5d981 whoami#a6449078
@@ -81337,6 +81335,7 @@ fkniga.ru	87fa274c
 fkshopcurry.myshopify.com	a9af6443
 fkuuud-r1.myshopify.com	a9af6443
 fla.gs	a9af6443
+flabber.nl	da39a3ee
 flabelus.com	37007769
 flack-manor-brewery.myshopify.com	a9af6443
 fladenfishing.se	da39a3ee
@@ -86053,7 +86052,6 @@ goblingames.mk	05a9bb9e
 goblinhobbies.com	4479a458
 gobloomfashion.com	bb34c1bd
 gobmg.com	bb34c1bd
-gobob.xyz	4873157b
 gobookfair.com	bb34c1bd
 goboony.co.uk	8b814f32
 goboony.com	da39a3ee
@@ -92704,7 +92702,7 @@ icyconsulting.com	bb34c1bd
 icymbeauty.com	bb34c1bd
 icyssblu.myshopify.com	a9af6443
 id-wear-that-store.myshopify.com	a9af6443
-id.me	2564e041
+id.me	e483f983
 id071w-gs.myshopify.com	a9af6443
 id0vgn-xz.myshopify.com	a9af6443
 idaeo.ai	da39a3ee
@@ -97538,6 +97536,7 @@ k0p6y0-kw.myshopify.com	a9af6443
 k1-speed-retail-merchandise.myshopify.com	a9af6443
 k12savings.com	da39a3ee
 k18hair.com	b1550f0a
+k2-industries.com	da39a3ee
 k2-medical-care.myshopify.com	a9af6443
 k2-road-sports.myshopify.com	a9af6443
 k2-tattoo.myshopify.com	a9af6443
@@ -110199,7 +110198,6 @@ miraraki.gr	bb34c1bd
 mirasafety.com	4479a458
 mirasales.com	4479a458
 mirascrafts.com	bb34c1bd
-mirasvit.com	b946417a
 mirattibags.com	bb34c1bd
 mirava.be	da39a3ee
 miravalstore.myshopify.com	a9af6443
@@ -125779,6 +125777,7 @@ quotesnap-b2b.myshopify.com	61e64875
 quotewise.io	71828c3a
 quotilio.myshopify.com	a9af6443
 quotron-7591.myshopify.com	a9af6443
+quran.is	da39a3ee
 quranpedia.net	da39a3ee
 quranwahadith.com	bb34c1bd
 quranx.com	281be1dd
@@ -130360,7 +130359,6 @@ sabyasachi.com	8b50d914
 sac-a-poche.myshopify.com	a9af6443
 sac-corp.myshopify.com	a9af6443
 sac-uniform-shop.myshopify.com	a9af6443
-sacai.jp	4479a458
 sacauto.co.za	bb34c1bd
 saccrossfit.myshopify.com	a9af6443
 sacha-specker.myshopify.com	a9af6443
@@ -132184,6 +132182,7 @@ seaplane-shirts.myshopify.com	a9af6443
 seapodhumboldt.myshopify.com	a9af6443
 seaportsupply.co.za	bb34c1bd
 searadiance.com	bb34c1bd
+searchcode.com	da39a3ee
 searchonlinemarketing.com	bb34c1bd
 seareelart.myshopify.com	a9af6443
 searlefasteners.com.au	bb34c1bd
@@ -136831,7 +136830,6 @@ sock-rocket-canada.myshopify.com	a9af6443
 sockcollectiveonline.myshopify.com	a9af6443
 sockdreams.com	37007769
 sockedinsocks.myshopify.com	a9af6443
-socket.dev	3df7258b
 sockitz.com	bb34c1bd
 socks-by-my-foot-fetish.myshopify.com	a9af6443
 socks5proxies.com	da39a3ee
@@ -142107,7 +142105,7 @@ tashministries-voom-co-store.myshopify.com	a9af6443
 taskforcebutler.myshopify.com	a9af6443
 tasklighting.co.nz	bb34c1bd
 taskoistorija.lt	bb34c1bd
-taskrabbit.com	55bd8403
+taskrabbit.com	3d9c89a2
 taskracing.com	bb34c1bd
 tasmania-40-south.myshopify.com	a9af6443
 tasmanian-kp.myshopify.com	a9af6443

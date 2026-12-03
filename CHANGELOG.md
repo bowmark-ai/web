@@ -7,6 +7,64 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.66.0 (2026-12-03)
+
+**Websites**
+
+- +21 websites, +259 functions, -5 websites, -48 functions. 155,868 websites and 1,549,747 functions in all.
+
+Added:
+
+- 21 websites, functions not listed yet:
+  - blacksabbath.com
+  - coldcultureworldwide.com
+  - ddsteponline.hu
+  - ddsteponline.ro
+  - feedster.com
+  - flabber.nl
+  - goldstartool.com
+  - gym-mikolo.com
+  - horrorklinik.de
+  - jasionbike.com
+  - k2-industries.com
+  - nationaltree.com
+  - ncertguide.com
+  - neidhal.com
+  - quran.is
+  - searchcode.com
+  - setur.com.tr
+  - spartoo.es
+  - swissactivities.com
+  - unscramblex.com
+  - zebronics.com
+
+Changed:
+
+- stubhub.com: added `deleteListing`, `updateListing`
+- ultimate-guitar.com: added `exploreTabs`, `getTopTabs`
+- tesla.com: added `findLocations`
+- merriam-webster.com: added `findRhymes`, `findWords`
+- nypost.com: added `getAuthor`, `listLatestArticles`, `listSectionArticles`, `listSections`
+- theatlantic.com: added `getBracketCity`, `getProject`, `getRabbithole`, `listGames`
+- lichess.org: added `getPuzzle`, `getRandomPuzzle`, `getUserActivity`, `getUserPerformance`
+- huggingface.co: added `getRepoFile`, `listRepoCommits`, `listRepoFiles`, `listTasks`
+- id.me: added `listCategories`, `listTrendingOffers`
+- t-mobile.com: added `listDeals`
+- hltv.org: added `listMatches`
+- gofundme.com: added `searchFundraisers`
+- taskrabbit.com: removed `check_service_availability`, `generate_deep_link`, `list_supported_services`
+- independent.co.uk: removed `subscribeToNewsletter`
+
+Removed:
+
+- socket.dev: `alerts`, `depscore`, `organizations`, `package_file_contents`, `package_file_grep`, `package_files`, `threat_feed`
+- sacai.jp: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- mirasvit.com: `cancel_cart`, `create_cart`, `get_cart`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`
+- gobob.xyz: `create_order`, `get_max_spendable`, `get_order`, `get_orders`, `get_quote`, `get_routes`, `quote_and_create`, `register_tx`, `wait_for_order`
+- christianpure.com: `find_bible_verses`, `find_prayers`, `get_article`, `get_newsletter`, `list_courses`, `list_topics`, `search_articles`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.65.0 (2026-12-03)
 
 **Websites**

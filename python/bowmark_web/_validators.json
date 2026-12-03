@@ -1,5 +1,5 @@
 {
-  "version": "86a5a71ad04574206ee77bef5e6be555e0d3af1760f8b279231f9d82c901cffa",
+  "version": "4001cd3f1670f703b490da19c76949ce14cda9f0c6e8aacabd01ce3da17c5e38",
   "units": {
     "address_validation": {
       "defs": {
@@ -84147,9 +84147,9 @@
         ]
       },
       "digests": {
-        "search": "eee678aa875f13c3",
-        "getProduct": "f0a5f75c9093b9a1",
-        "listReviews": "1c6fa96d6d7f6916"
+        "search": "e1f5f68d6f66cacb",
+        "getProduct": "5339df4558397618",
+        "listReviews": "9c9fd71a6641dcc9"
       }
     },
     "providers.gap": {
@@ -100269,6 +100269,18 @@
               "optional": false
             }
           ]
+        },
+        "IdmeTrendingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -100312,14 +100324,27 @@
             },
             "optional": false
           }
+        ],
+        "listCategories": [],
+        "listTrendingOffers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IdmeTrendingArgs"
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "getServiceStatus": "49886ee431aa5550",
-        "searchStores": "0ceaf51d51c31cec",
-        "listIncidents": "e92cbb5230e7b509",
-        "getStore": "1e0ad987f05d5391",
-        "getStoreGroupDiscount": "349c12af07fe2dd5"
+        "getServiceStatus": "4a2732c97a0d2835",
+        "searchStores": "cd82ba81c3c3d361",
+        "listIncidents": "5484e56673e79856",
+        "getStore": "8bb3e81c865f2bb6",
+        "getStoreGroupDiscount": "265c0d4f9d9c8b45",
+        "listCategories": "0d658f43dd7fdc4e",
+        "listTrendingOffers": "ca6147cbe0428708"
       }
     },
     "providers.ihg": {

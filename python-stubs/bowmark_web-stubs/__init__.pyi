@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 86a5a71ad04574206ee77bef5e6be555e0d3af1760f8b279231f9d82c901cffa
-# 103 capabilities, 1062 providers, 6634 typed functions, 20 refused.
+# Manifest version: 4001cd3f1670f703b490da19c76949ce14cda9f0c6e8aacabd01ce3da17c5e38
+# 103 capabilities, 1062 providers, 6636 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -39798,6 +39798,7 @@ class Prv_g2_listReviews_args_u0_In(TypedDict):
 class Prv_g2_G2ReviewList_Out(TypedDict):
     product: Prv_g2_G2ReviewList_Out_product_Out
     reviews: list[Prv_g2_G2Review_Out]
+    warnings: NotRequired[list[str]]
 
 class Prv_g2_G2ReviewList_Out_product_Out(TypedDict):
     slug: str
@@ -47075,6 +47076,30 @@ class Prv_idme_IdmeGroupDiscount_Out(TypedDict):
     verifiesThroughIdme: bool
     answer: str
     url: str
+
+class Prv_idme_IdmeCategoryTree_Out(TypedDict):
+    categories: list[Prv_idme___schema0_Out]
+
+class Prv_idme___schema0_Out(TypedDict):
+    name: str
+    slug: str | None
+    children: list[Prv_idme___schema0_Out]
+
+class Prv_idme_IdmeTrendingArgs_In(TypedDict):
+    offset: NotRequired[float]
+
+class Prv_idme_IdmeTrendingPage_Out(TypedDict):
+    results: list[Prv_idme_IdmeTrendingPage_Out_results_item_Out]
+    offset: float
+    returned: float
+
+class Prv_idme_IdmeTrendingPage_Out_results_item_Out(TypedDict):
+    offerId: float
+    store: str
+    title: str
+    imageUrl: str | None
+    benefit: str | None
+    url: str | None
 
 class Prv_ihg_search_args_In(TypedDict):
     destination: str
@@ -123616,8 +123641,9 @@ class Prv_furniture(Protocol):
 class Prv_g2(Protocol):
     """G2 — the world's largest B2B software review marketplace. search() runs G2's own site
     search; getProduct() reads one product's published aggregate rating and category off its
-    review page; listReviews() returns the 25 most recent reviews — text, rating, date and
-    reviewer role, company size and industry — off G2's own review feed, with no browser.
+    review page; listReviews() returns every review G2's feeds reach (one feed per star
+    bucket, past the feed's 25) — text, rating, date and reviewer role, company size and
+    industry — off G2's own review feed, with no browser.
     """
 
     async def search(self, args: Prv_g2_search_args_In, /) -> list[Prv_g2_G2SearchResult_Out]:
@@ -123645,18 +123671,20 @@ class Prv_g2(Protocol):
         """
 
     async def listReviews(self, args: Prv_g2_listReviews_args_u0_In | str, /) -> Prv_g2_G2ReviewList_Out:
-        """The 25 most recent reviews of one G2 product, off G2's own per-product review feed —
-        fast and browserless. Takes a G2 product URL (product page, reviews page or a single
-        review URL — `{ url }`) or `{ slug }`, an optional `stars` filter (whole stars 1-5, one
-        number or an array; G2's own buckets, so 5 also returns 4.5-star reviews and 1 returns
-        0-1) and an optional `limit` (1-25). Returns `product` { slug, name, url } — the CURRENT
-        slug, so a renamed product comes back under its new one — and `reviews`, each with id,
-        url, title, rating (0-5, half stars), publishedAt (ISO), reviewer { name, role,
-        companySize, industry } ("Verified User" when anonymous), likes, dislikes,
-        problemsSolved, recommendations and every question/answer pair verbatim. G2's feed holds
-        only the 25 newest and has no further pages; its order is G2's (newest published first),
-        and an older review G2 re-published can appear near the top, so dedupe on `id` when
-        polling. No aggregate rating here — that is `getProduct`.
+        """Every review of one G2 product that G2's own per-product review feeds reach, newest
+        first — browserless. G2's feed serves 25 per request with no pages, so this reads one
+        feed per star bucket and splits a full bucket by company size (UpSlide: 39, InfoTrack:
+        45+ on 2026-12-03, where one feed gave 25). Takes a G2 product URL (product page,
+        reviews page or a single review URL — `{ url }`) or `{ slug }`, an optional `stars`
+        filter (whole stars 1-5, one number or an array; G2's own buckets, so 5 also returns
+        4.5-star reviews and 1 returns 0-1) and an optional `limit` (1-500, default all).
+        Returns `product` { slug, name, url } — the CURRENT slug, so a renamed product comes
+        back under its new one — and `reviews`, each with id, url, title, rating (0-5, half
+        stars), publishedAt (ISO), reviewer { name, role, companySize, industry } ("Verified
+        User" when anonymous), likes, dislikes, problemsSolved, recommendations and every
+        question/answer pair verbatim. `warnings` says when G2 holds more than came back (a feed
+        that was still full at 25) or a bucket's feed failed. Reviews are deduped on `id` and
+        sorted by publishedAt, newest first. No aggregate rating here — that is `getProduct`.
         """
 
 class Prv_gap(Protocol):
@@ -127793,6 +127821,14 @@ class Prv_idme(Protocol):
     async def getStoreGroupDiscount(self, args: Prv_idme_IdmeGroupDiscountArgs_In, /) -> Prv_idme_IdmeGroupDiscount_Out:
         """Whether a store discounts one member group (military, nurse, teacher...) and whether it
         verifies through ID.me
+        """
+
+    async def listCategories(self, /) -> Prv_idme_IdmeCategoryTree_Out:
+        """The ID.me Shop category tree, each node with its slug"""
+
+    async def listTrendingOffers(self, args: Prv_idme_IdmeTrendingArgs_In | None = None, /) -> Prv_idme_IdmeTrendingPage_Out:
+        """The deals trending on ID.me Shop right now, paged by offset: offer id, store, title,
+        cash-back benefit and link
         """
 
 class Prv_ihg(Protocol):
