@@ -69991,7 +69991,7 @@ disposablebazaar.com	Disposable Bazaar	6
 disposablecart.com	Disposable Cart	6
 disposablevapes.pk	Disposable Vapes	6
 dispotrading.ro	dispotrading.ro	14
-dispropancaribe.com	dispropancaribe.com	14
+dispropancaribe.com	dispropancaribe.com	1
 dissh.com	dissh.com	14
 dissh.com.au	dissh.com.au	14
 dissidentmuse.myshopify.com	dissidentmuse	10
@@ -89516,7 +89516,7 @@ ich-bin-gesund-shop.myshopify.com	ichbingesund-shop	10
 ichargingdocks.com	ichargingdocks.com	14
 icheme.myshopify.com	IChemE	10
 ichi-links.myshopify.com	Duck-Luv-Store	8
-ichiba-japan.com	ichiba-japan.com	14
+ichiba-japan.com	ichiba-japan.com	1
 ichibanken.myshopify.com	豚骨麺屋一番軒 餃子専門店	10
 ichijo-toma-onlinestore.myshopify.com	gallery一畳十間	10
 ichirodesign.myshopify.com	伊千呂オリジナル家具ショップ	10
@@ -108349,7 +108349,7 @@ more-sevenoaks-shop.myshopify.com	More Sevenoaks Shop	10
 more-than-charms-888.myshopify.com	More Than Charms	10
 moreadventures-2023.myshopify.com	MoreAdventures	10
 morealishop.it	morealishop.it	14
-morebeer.com	morebeer.com	14
+morebeer.com	morebeer.com	1
 moreboards.com	moreboards.com	14
 morebymalin.myshopify.com	MoreByMalin	10
 moreconvert.com	MoreConvert	6
@@ -114547,7 +114547,7 @@ omvi.store	omvi.store	6
 omybagamsterdam.com	omybagamsterdam.com	16
 omychic.com	omychic.com	14
 on-alex.myshopify.com	On Alex	10
-on-boardgaming.com	on-boardgaming.com	16
+on-boardgaming.com	on-boardgaming.com	1
 on-grit.myshopify.com	ongrit holdings	10
 on-paper-3.myshopify.com	On Paper	10
 on-point-quilter-subscriptions.myshopify.com	On Point Quilter Subscriptions	10
@@ -118941,7 +118941,7 @@ pinocchios-books-and-toys.myshopify.com	Pinocchios Books and Toys	10
 pinosportswear.co.uk	Pinosportswear	6
 pinoyhyper.com	pinoyhyper.com	14
 pinqponq.com	pinqponq.com	14
-pinsandaces.com	pinsandaces.com	16
+pinsandaces.com	pinsandaces.com	1
 pinta-risco.myshopify.com	Pinta Risco	10
 pintangle.com	Pintangle	6
 pinter.com	pinter.com	14
@@ -143966,7 +143966,7 @@ timberdisegardenbuildings.co.uk	Timberdise	6
 timberdoor.ca	Timber Door Inc	6
 timberfurniture.co.uk	Timber Furniture	6
 timberjacks.com	timberjacks.com	10
-timberland.co.za	timberland.co.za	16
+timberland.co.za	timberland.co.za	1
 timberlinelodge.myshopify.com	Timberline Lodge Online Store	10
 timberprices.com.au	Master Woodturning	6
 timberpro.myshopify.com	Timber Pro Coatings USA	10
