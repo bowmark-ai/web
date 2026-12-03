@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 155,883 sites, generated 2026-12-03.
+# Every website Bowmark covers and the functions it has: 155,964 sites, generated 2026-12-03.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -70,6 +70,7 @@
 = 05edfb28 followPodcast getArticle getCurrentWeather getFixtures getForecast getLivePage getMatch getPodcast getPodcastEpisode getStandings getTeam getVideo getWeatherWarnings listCompetitions listFollowedPodcasts listHeadlines listMostRead listNewsletters listPodcasts listSavedArticles listSections listSports listTopicStories listVideos removeSavedArticle saveArticle searchArticles searchWeatherLocations subscribeNewsletter unfollowPodcast unsubscribeNewsletter
 = 05ff287b search_catalog#fa964f77
 = 06222e05 create_widget#b2b84202 delete_widget#ed969aef get_account_status#a6449078 get_create_requirements#a476ef8d get_embed_instructions#dbb3f3cc get_widget#a2d7f1d2 get_widget_type#456dcece list_widgets#30b72ce2 search_widget_types#8b42837c update_widget#e7f19ebd
+= 063c4e74 findDevices findStores getDevice getUpgradeOffer listDeals listPlans
 = 06484975 execute-read#83144312 execute-write#fd665f5e get-all-routes#38b2433a get-instruments-overview#c543d3d3 get-my-balances#34ca445b get-my-portfolio-summary#d1fa1202 get-my-positions-and-orders#04f23a40 get-my-profile-and-scopes#a6449078 get-my-trading-history#32909ea3 get-my-watchlists#a6449078 get-route-spec#38c30843 get-tags#a6449078 get-trader-profile-summary#49657237 place-close#d4eb52eb place-trade#dc41b8d9 prepare-close#f2562fba prepare-trade#c200f4b0
 = 0667716a kerfscript_docs#5533714d kerfscript_examples#b7886438 kerfscript_parameters#0c9e52af kerfscript_render#d046dc57
 = 066b06fa check_coverage#f7488a87 create_marketplace_lfs_quote#d50510ea create_marketplace_quote#03ed4415 get_lfs_move_estimate#eb5adff2 get_move_size_recommendation#03e1a505 get_permit_coverage#16b55e11 get_provider_details#f472a28c get_provider_reviews#b190927a get_quote_completion_url#b56f0e4d get_starting_price#7a07ef57 get_supported_service_types#29825817 list_service_providers#e197f854 rank_best_providers#da0a4f07 send_quote_completion_link#ba3773c3
@@ -293,7 +294,6 @@
 = 18de6b34 send_investigation_inquiry#dba75f7f
 = 18dec9cf compare_funds#32bc0e6b fetch#fff09744 get_ai_model#f94ed4bb get_article#7122e6f1 get_category_news#611f6da7 get_fund_details#5abffff9 get_fund_history#2e381297 get_fund_holdings#93c99803 get_fund_returns#5abffff9 get_latest_news#395858f0 get_market_overview#92bf8eb5 get_newspaper_front_page#12ae7a22 get_newspaper_headlines#a1f89b03 get_on_this_day#e9025447 get_platform_status#422e3a37 get_site_front_page#cfbe6ae4 get_stock_financials#49a6efcf get_stock_history#3cfec70f get_stock_quote#49a6efcf list_ai_model_overtakes#1ac7c065 list_ai_models#4bf1c123 list_categories#b6accad3 list_company_disclosures#f7eea6e2 list_fund_leaders#4bb06c02 list_newspapers#69161191 list_on_this_day_calendar#f677c97a list_platform_statuses#3ce969bb list_service_incidents#e7843035 search#02d2eb45 search_financial_assets#40daf6d5 search_news#2973aa31 search_on_this_day#761f9fdd
 = 18efd13f listProductTypes recommendProduct
-= 18ff72a3 exportGame getCrosstable getCurrentGame getDailyPuzzle getOnlineStatus getPuzzle getRandomPuzzle getUser getUserActivity getUserPerformance getUserRatingHistory listUserGames searchPlayers topPlayers
 = 193fcb87 list_products#5b534cd1 recommend_bot_protection#c94dda2b
 = 1964be7c fetch#9db465d6 find_perfumes_by_notes#22612e7b get_perfume#3e92f8dd search#660bb6f3 search_perfumes#f6c125e8
 = 19870eb2 wikiloc.geocode#70bc7c03 wikiloc.search_trails#576af91b wikiloc.show_trails#fbf7e457
@@ -313,6 +313,7 @@
 = 1abf2089 search_hoody_docs#76842126
 = 1acf5145 addFavorite bookAppointment cancelAppointment getAvailability getBookingQuote getBusiness getBusinessContact getBusinessNetwork getBusinessPhotos getBusinessReviews getMyAppointment getMyProfile getSearchSuggestions listCategories listFavorites listGiftCardOffers listMyBookings listMyGiftCards removeFavorite resolveLocation searchBusinesses sendMessageToBusiness updateMyProfile writeReview
 = 1af03e90 findTheatres listShowtimes
+= 1b034ecf getRouteAvailability get_capabilities#daea6ffc get_flight_details#4026a647 get_flights#cded7474 list_routes#3508125c list_transfer_partners#38976c8e list_transfer_program_mileage_programs#477b1ee2 searchAwardSpace search_airports#fcbb2b90 search_help_docs#1f5ba3f4
 = 1b1eb95c bookSession checkVoucher findOperator getAvailability getPickupLocations getPriceQuote getProduct listCatalogs listProducts sendEnquiry
 = 1b3b4b5c begin_registration#77de9649 bulk_update_order_draft#e89dcb3f check_checkout_status#db5262e8 check_registration#d326da52 get_account_profile#99a82ecf get_balances#94195f6d get_order#7a413896 get_orders_by_woo_id#e8d01896 get_replacement_offer#452550f8 list_igaming_donors#99a82ecf list_links#ca349dfa list_orders#8ac4316a list_tariffs#c6a194cb prepare_checkout#7028f9fc save_link_replacement#c3da41dd submit_link#a8f46830 submit_link_replacement#e59a379f submit_order#e8954ebb update_link_draft#1adc0547
 = 1b4ef61e get_usage#daea6ffc lookup_barcode#743260f6 lookup_barcodes#3ec9f9d6 search_products#b17a5904
@@ -344,7 +345,6 @@
 = 1d74bdb0 get_product#56ba2d57 search_products#edf3f803
 = 1d852ca8 bulk_keywords#3deb8e03 get_account#a6449078 get_markets#a6449078 get_serp#5f0cdbb6 related_keywords#8228e253 search_asin#1f30cd7e search_keywords#6d659e3b
 = 1d9016b2 archive_design#2e274885 begin_checkout#36208c54 create_cart#c50cd0c2 create_design_upload#07765562 create_mockup#aee80fc2 get_design#2e274885 get_my_design#2e274885 get_order_status#831c2d17 get_product#3ac587b8 list_my_designs#2d718a2b list_saved_addresses#2d718a2b save_design#b92b4fde search_products#4b1b178d update_cart#bbadad3f
-= 1da5a3b2 findDevices getDevice getUpgradeOffer listDeals listPlans
 = 1da9ec3f get_feed#ab92898d get_trending#606efa8c get_user#6563738d get_video#251ec978 list_creators#b4da4709 list_tags#a6449078 search_content#2a10614b
 = 1e0fa72e getArticle getEpisodes getNewThisMonth getPlans getTitle getTop10 listArticles listCatalog searchTitles
 = 1e19c729 autocomplete#5d618f72 browse_category#894a4b5c browse_shop#4ebc77bd find_similar#78668a33 get_product#a800754c get_product_details#b1e96a96 identify_font#216566d7 search_products#0ae0572e suggested_searches#fea4d596
@@ -1064,7 +1064,6 @@
 = 56233451 create_alert#e5f363f9 get_mcp_guidance#a6449078 get_property_details#fab81188 get_search_context#a6449078 get_supercasa_guidance#b18c0c0f render_listings_widget#c9b635bd search_properties#de0dd24e submit_lead#ca3e6acf
 = 562ad505 adres_kaydet#c6fd252d adreslerim#a95f5222 arama_onerileri#8a02946f bildirimlerim#a95f5222 cihaz_ayrintisi#94a7c494 cihaz_ekle#94290ce4 cihaz_guncelle#fcee3fc4 cihazlarim#a95f5222 destek_talebi_ac#16af9ffd destek_talebimin_ayrintisi#e7cf2a0f destek_talebine_yaz#98c92a9a destek_taleplerim#b0590c8a favoriden_cikar#cf089785 favorilerim#a95f5222 favoriye_ekle#cf089785 hesap_bilgilerim#a95f5222 kargo_durumum#97ce2037 karsilastirma_listem#a95f5222 karsilastirmadan_cikar#bea692c6 karsilastirmaya_ekle#bea692c6 kategori_urunleri#536ae069 kategorileri_listele#a95f5222 magaza_bilgi_yazilari#a95f5222 magaza_bilgi_yazisi#3880000a markalari_listele#a95f5222 misafir_siparis_hazirla#e72ad6a9 odeme_bekleyen_siparisi_iptal#2b006356 odeme_secenekleri#a95f5222 one_cikan_urunler#a95f5222 parcanin_bagli_makineleri#6bcc6ce8 sema_goruntusunu_ac#ce2a3aa5 sema_parcalarini_bul#4a7f0fa9 semada_noktadan_parca_bul#8b540787 sepet_adedi_degistir#ecb50d66 sepete_ekle#7943c1be sepetim#a95f5222 sepetten_cikar#1af44b7d servis_kargo_takibi_bildir#11a2a1b6 servis_talebi_ac#b5761c41 servis_talebimin_ayrintisi#9d15fd28 servis_taleplerim#a95f5222 siparis_ayrintisi#97ce2037 siparis_belgesini_oku#e30d93ea siparis_hazirla#a323db96 siparis_odemesine_devam#97ce2037 siparis_onayla#b7bc6ef4 siparis_tutari_onizle#4de5b10e siparislerim#b0590c8a urun_ara#a4474e0d urun_detayi#f2858b41 yedek_parca_detayi#3880000a yetkili_noktalari_bul#9840d170
 = 56389623 get_navigation#eeaff90b get_post#705b0f01 get_site_info#a95f5222 get_terms#af9be64b list_post_types#a95f5222 list_posts#a66d6dfa search_posts#fe8ca001 search_site#d9b71fb4
-= 563b96cc getStore search
 = 56594618 build_property_shortlist#0328d4d2 check_property_availability#6ec7f661 get_market_stats#ec7cab76 get_property#a526ccaa list_regions#9642d8f6 search_properties#a6b18ec2 search_regions#2dbdd099
 = 56900f3f create_checkout#76e818a4 get_bundle_coverage#e0f325b5 get_bundle_sample#13dfa7c8 get_checkout_status#d064f55d get_coverage#eec96934 get_daily_stats#4e7af10b get_data_dictionary#6579a11e get_hourly_stats#f4780e61 get_instrument#f69a1658 get_market_snapshot#f69a1658 get_minutes_range#0328e1e5 get_movers#cf3c3b4c get_my_files#d3ff45c3 get_my_subscription#6579a11e get_order_files#e5ca3acf get_price_quote#9981bd3b get_slippage#9013abcc get_top_instruments#c330c9ea list_my_orders#c330c9ea list_sample_files#6579a11e list_venues#6579a11e preview_checkout#6954306f request_file_restore#d86ce41f search_bundles#58f4cf74 search_instruments#6980dee5
 = 569d7fea getCompanyDetails getJobDetails getSalaryDetails searchCompanies searchJobs searchSalaries
@@ -1360,7 +1359,6 @@
 = 6fa064c9 compare_pois#c63b09f9 find_nearby#e0921241 get_deals#be3dbe69 get_poi#6de21012 list_categories#cda89ab5 list_features#cda89ab5 list_guides#51223faf list_regions#cda89ab5 search_pois#77da502a
 = 6fa25b7f check_contrast#baabecf7 check_design_tokens#002f5220 check_page_colors#b9d52b9c check_palette#7fc8ef43 color_harmonies#acbf16a5 color_shades#d3d5e070 convert_color#4c57f0f7 fix_palette#86472253 simulate_color_vision#8ef8beac
 = 6fc18f62 pinggu_claim_benefits#e6f0623c pinggu_feedback_form#5b398e6d pinggu_feedback_submit#e500234c pinggu_read_thread#535bf2b1 pinggu_search#ef9d1efd
-= 6fcd3dd5 browseCategory browseSection browseTopic getArticle getAuthor getBracketCity getMagazineIssue getNewsletter getNewsletterIssue getPodcast getProject getRabbithole getRelatedArticles listGames listHeadlines listLatestArticles listMagazineIssues listMostPopular listNarratedArticles listNewsletters listPhotoStories listPodcasts listProjects listSections searchArticles searchAuthors
 = 6fde4212 getBedMatchResult
 = 6fed44b9 get_route_markdown#68b1511d get_site_overview#daea6ffc list_public_routes#daea6ffc
 = 6fedbd6c add_article_media#0f769bbe add_audio#6895ba65 add_clips#848f5331 add_comment#239cccde add_elements#fe3e0be6 add_sync_point#732d8a80 analyze_audio#d316375c auto_sync#6d0e8753 captions#ee9cd5e5 check_uploads#45caa101 create_clueprint#d5d25b5d create_folder#1a13cf45 create_project#ee6b777c duplicate_clip#64e1bb7b duplicate_project#1c4bbd62 edit_animation#3f971949 edit_original_audio#b1a0cdc2 export_project#8adb18e5 extract_audio#f2d11167 find#d26b8117 generate_media#04a47e59 get_article#7a4927fe get_clip#fbbabd80 get_clueprint#9cd53861 get_comments#de07fca2 get_design_guide#37cf152a get_element_schema#56376052 get_embed#62eebf1f get_export#053a21d7 get_media_job#96c5b14c get_project#dedf861a get_recording_activity#b21da097 get_script_job#e23e7f5c get_usage#fc4ff621 manage_brand_kit#980aedc7 pronunciation#63c75f8f read_animation#e0682d04 record_screen#5b694737 remove_clip#3e3c95ed remove_elements#1610dba8 remove_from_project#c2eb2dec remove_sync_point#fddf8498 reorder_elements#afe5c01c report_feedback#3d19a271 run_script#0251cd43 set_voice#527b388c split_clip#ac071891 switch_workspace#b2b3b1c0 toolbox#1c8c88e0 translation_glossary#21b98fd4 update_article#bb7c79be update_article_media#41179ed8 update_audio#c39321c9 update_clips#27f856d9 update_clueprint#688b8ec0 update_elements#51d63d49 update_groups#89b26298 update_project#5aa1d9df upload_file#181bf89f voiceover_batch#91630aa5
@@ -1788,6 +1786,7 @@
 = 91c15480 close_poll#1e94460b create_poll#41985f17 duplicate_poll#a6bc4e57 get_poll#4d6403aa get_poll_results#4d6403aa list_polls#7c52a2be publish_poll#4d6403aa update_poll#3fd649c6
 = 91d6418a approve_task#ff155fc2 create_issue#91d8ff91 create_project#9b91b6bd create_schedule#852c3f7c create_task#8212b692 export_issues#79645e94 get_agent#57fe5838 get_file#14ff9822 get_issue#2d54c1e5 get_issue_stats#cf4a12f3 get_issues#784d3deb get_project#488dc868 get_pull_request#1e6b344f get_repo_security_overview#35731975 get_schedule#2d23c3b3 get_task#2e25cce3 install_agent#9e6c9d24 issue_config#5e31b2ad list_capabilities#20d8ca70 list_files#ebb3b1b2 list_pull_requests#d62e48ad list_repos#3947b9b6 list_schedules#75ed3d31 list_tasks#9f14e099 manage_file#31819524 manage_file_share#80afa813 manage_issue#b7143161 manage_issue_assets#c393dd81 manage_project#65c28355 manage_schedule#e1a56337 manage_task#cdf8f51e review_pull_request#7e446c25 search_agents#b2b1656a send_task_input#4b009e7c upload_file#f9edfd53
 = 91e0b137 calculate#707784a6 geocode#c7f55b10 request-quote#c2fd0d7d timestamp#fbbdf793
+= 91ffcaa1 getStore listStoreCoupons search
 = 92150627 get_incident#5deac427 get_service_status#405eb5e6 list_boards#d25ee2f5 list_incidents#1c92e037 list_services#570074cf search_services#1c760e31
 = 921a9b18 getSkincareQuizQuestions takeSkincareQuiz
 = 921be956 get_best_places#51555bc3 get_cities#9018323b get_place#a76140dc get_reservation_pricing#4d510628 search_places#ff219343
@@ -2169,6 +2168,7 @@
 = b0d191f7 create_plan#cde6d29d estimate_plan#d487f042 get_plan#85d76497 get_plan_report#817f180c get_profile#a6449078 list_plans#5a345c6a search_inventory#33d291e2 share_plan#85d76497 suggest_inventory_for_budget#68d3463e update_plan#636a414a
 = b0df9b9a getPricing
 = b13041db get_erc20_balance#f66cb5db get_evm_balance#fb04479e get_evm_block#13600b70 get_evm_transaction#c6f7af62 get_network_status#eb54b783 get_zero_account#f553c6ea get_zero_table_rows#74833777
+= b152f633 exploreMastersOpening exportGame getCloudEval getCrosstable getCurrentGame getDailyPuzzle getOnlineStatus getPuzzle getRandomPuzzle getTablebase getUser getUserActivity getUserPerformance getUserRatingHistory listTournaments listUserGames searchPlayers topPlayers
 = b1550f0a addToCart ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getCart getCollection getProduct getProducts getSetEvidence get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listCollections listProducts lookup_catalog#1b7541e7 resolveProductUrl search search_catalog#00f04bbe update_cart#e19c1555 update_checkout#7c15eb83
 = b170dae2 get_category#c36c3914 get_product#1f352092 get_store_info#c717a67c list_categories#c717a67c list_products#599adc4a search_policies#c01c4cdf search_products#6621508d
 = b17270f3 ask_chatgpt#efbf9f8d ask_gemini#ca4ca0f4 extract_page_data#ce0d9e6c fast_search#2f52602b get_amazon_pricing#92027539 get_amazon_product_details#fa064c4d get_amazon_search_results#5c012c57 get_file#f4255205 get_google_search_results#e7ed5704 get_page_html#7a6c53a5 get_page_text#188a9630 get_scrapingbee_usage#daea6ffc get_screenshot#0ab87d47 get_walmart_product_details#94994507 get_walmart_search_results#45ce2340 get_youtube_search_results#cabd9c67 get_youtube_video_metadata#a311af79 get_youtube_video_subtitles#efddb3fc
@@ -2523,7 +2523,6 @@
 = d0be6f76 addToCollection getBookmarks getBusiness getCollection getCollections getMenu getMessages getOwnProfile getPhotos getQuestions getReviews getUser getWaitlist listCategories saveBusiness search searchEvents searchNearby suggest
 = d0cb3f08 find#4fd2cff4 get_address#36d1e1d5 get_block#192e200b get_chart#42d364a3 get_fees#a95f5222 get_network#a95f5222 get_rich_list#edb0291d get_supply#a95f5222 get_transaction#5b686685
 = d0d4b269 get_region_details#ca1be0d1 get_route_details#b4083e17 get_trail_conditions#154e7c8c get_trail_details#8e66fd13 get_trail_status#154e7c8c list_filter_values#51fa620d list_tags#3bbcc62e list_trails_in_region#2bdf0bac popular_trails_in_area#00c35f59 recent_trail_reports#f477031b render_map#df8f433d search_pois_near_location#60e12b6b search_regions_near_location#1aa916e9 search_routes_near_location#f13cc4ad search_trails_near_location#d1419e93 search_trails_within_bounds#08b57067
-= d0f6bf9d get_capabilities#daea6ffc get_flight_details#4026a647 get_flights#cded7474 list_routes#3508125c list_transfer_partners#38976c8e list_transfer_program_mileage_programs#477b1ee2 search_airports#fcbb2b90 search_help_docs#1f5ba3f4
 = d1181214 addProjectDocument continueSharedConversation createProject deleteConversation deleteProjectDocument deleteSharedLink getAccount getConversation getMemory getPreferences getProject getPublishedArtifact getSharedConversation getUsage listArtifacts listConnectors listConversations listModels listProjects listSharedLinks listSkills moveConversationToProject publishArtifact rateResponse renameConversation searchConversations sendMessage shareConversation starConversation updateMemory updatePreferences updateProfile updateProjectInstructions uploadFile
 = d122d7e2 create_comp_report#310d6ade create_export#615c24dd create_filter_data#8e179b3b get_comp_report#47ee9059 get_export#ab037c85 get_filter_data_filter_values#e92854f8 get_property#dd42165a list_comp_reports#8d77bf7f list_exports#02b4680f list_filter_data_filters#d9873742 list_properties#c41c1d8f skip_trace_create#caec4c96 skip_trace_get#c8761065 skip_trace_list#33d218ce skip_trace_single_lookup#86264096 skip_trace_single_lookup_get#08de6140
 = d1355208 list_docs#b3d8b79c read_doc#a18f010e search_docs#ae0cb5cb
@@ -2643,7 +2642,6 @@
 = db72cf7f add_favorite#b5fb1486 add_supplement#cc0c6ad0 analyze_and_log_meal#8ff9c040 attach_meal_photo#9f48b98c clear_budget#71040be3 confirm_change#5508d7c1 delete_exercise#406fc573 delete_meal#a82b10cd delete_meal_set#e63e879b delete_my_food#4dbc7243 get_day_notes#ca56e802 get_exercise_history#361e7882 get_exercises#ca56e802 get_favorites#99a82ecf get_food_details#b2d2665c get_heart_rate_summary#6fd20047 get_meal_sets#99a82ecf get_meal_shelf#ce98d8f0 get_meals#ba7255fd get_nutrition_summary#4d4bc71b get_profile_and_goals#99a82ecf get_review_notes#fec0fa18 get_sleep#6fd20047 get_supplements#99a82ecf get_usual_meals#b01a03b1 get_weights#6d58f058 get_workouts#ca56e802 list_shops#99a82ecf log_day_note#eddef18a log_exercise#427f70fd log_meals#423603f5 log_weight#131569d6 log_workout#faed09c3 match_nutrition_label#c56f9671 rate_meal#5cbb56b9 remove_favorite#ef832e6f rename_my_food#50570651 repeat_meals#6ffefdfd save_meal_set#fbb30943 save_review_note#cd532b49 search_foods#f67d541d search_my_foods#c0561584 search_workout_exercises#541c8222 send_feedback#5f9e4e70 set_day_budget#e701fb2c set_goal#6532fbca set_slot_budget#6a1fb923 set_supplement_taken#60a65b3d show_meal_plan#62c48eaa suggest_meal_set#f10cb9f1 undo_change#29159c9c update_meal#69ff18b7 update_supplement#2c4d4d97 update_workout#61830cad
 = db768a31 delete_v1_account_invites_invite_id#9859f4f6 delete_v1_billing_addresses_address_id#717b8a30 delete_v1_billing_pay_meths_pay_meth_id#096ca2c3 delete_v1_sites_id#32214cc0 delete_v1_sites_id_activity_events_event_id#0b0d4a9e delete_v1_sites_id_backup_backup_id#6bdb94e2 delete_v1_sites_id_cloud_backups_backup_id#fb64243b delete_v1_sites_id_domains_domain_id#9ae3efd6 delete_v1_sites_id_files#e520df16 delete_v1_sites_id_ftp_accounts#e520df16 delete_v1_sites_id_lock#32214cc0 delete_v1_sites_id_password_protection#32214cc0 delete_v1_sites_id_plugins#e520df16 delete_v1_sites_id_pw_prot_users_user_id#aafd4653 delete_v1_sites_id_shop_shield_uri_id#f8b96697 delete_v1_sites_id_ssh_keys#e520df16 delete_v1_sites_id_ssl_certs_cert_id#21b7c5e7 delete_v1_sites_id_staging#32214cc0 delete_v1_sites_id_themes#e520df16 delete_v1_sites_id_users_user_id#1e939f1f delete_v1_sites_templates_template_id#0f50adeb get_v1_account_bandwidth#e45d9e3b get_v1_account_feature_request_sso#a6449078 get_v1_account_hosting_plan#a6449078 get_v1_account_invites#4439a5ba get_v1_account_me#a6449078 get_v1_account_tasks#1ece6ee3 get_v1_account_usage#e45d9e3b get_v1_account_visitors#42355c0c get_v1_accounts#bacb9f13 get_v1_accounts_invites#4439a5ba get_v1_billing_addresses#bacb9f13 get_v1_billing_addresses_address_id#717b8a30 get_v1_billing_emails#bacb9f13 get_v1_billing_emails_email_id#94ccd1c9 get_v1_billing_invoices#b4e4f42c get_v1_billing_invoices_invoice_id#2a6d335f get_v1_billing_invoices_invoice_id_pdf#02a19851 get_v1_billing_pay_meths_pay_meth_id#8385000a get_v1_billing_payment_methods#ebf839f7 get_v1_billing_products#b2e8fe4d get_v1_reporting_sites_id_bandwidth_top-usage#d5ac17ca get_v1_reporting_sites_id_bandwidth_usage#d5ac17ca get_v1_reporting_sites_id_cdn_cache-content#d5ac17ca get_v1_reporting_sites_id_cdn_cache-status#d5ac17ca get_v1_reporting_sites_id_cdn_cache-top#d5ac17ca get_v1_reporting_sites_id_cdn_requests#e827a042 get_v1_reporting_sites_id_visitors#d5ac17ca get_v1_reporting_sites_id_waf_eventlist#aec76774 get_v1_reporting_sites_id_waf_events#52890dc5 get_v1_reporting_sites_id_waf_events-services#d5ac17ca get_v1_reporting_sites_id_waf_events-source#d5ac17ca get_v1_reporting_sites_id_waf_events-stats#d5ac17ca get_v1_reporting_sites_id_waf_events-time#d5ac17ca get_v1_reporting_sites_id_waf_firewall-events#d5ac17ca get_v1_sites#e6430369 get_v1_sites_all_locations#d8271159 get_v1_sites_create-schema#a6449078 get_v1_sites_id#32214cc0 get_v1_sites_id_access-logs#6d63f58f get_v1_sites_id_access_logs#caa1c72f get_v1_sites_id_activity_events#f7adc5ff get_v1_sites_id_activity_events_event_id#0b0d4a9e get_v1_sites_id_backup#c0f7f9ef get_v1_sites_id_backup_automated#f495312c get_v1_sites_id_backup_backup_id#9bd42c5c get_v1_sites_id_cloud_backups#33845413 get_v1_sites_id_cloud_backups_backup_e2870e3a#fb64243b get_v1_sites_id_cloud_backups_backup_id#fb64243b get_v1_sites_id_credentials#32214cc0 get_v1_sites_id_domains#2de01b70 get_v1_sites_id_domains_domain_id_ed_bf8fdf88#3fa19bbd get_v1_sites_id_featured_plugins#32214cc0 get_v1_sites_id_file_manager_files#92e45f17 get_v1_sites_id_files#574c2d41 get_v1_sites_id_files_download#96da0199 get_v1_sites_id_files_view#96da0199 get_v1_sites_id_ftp_accounts#47aa9908 get_v1_sites_id_maindomain#32214cc0 get_v1_sites_id_maindomain_edge_settings#32214cc0 get_v1_sites_id_maindomain_recheck#5beefcd7 get_v1_sites_id_maindomain_status#5ed3837d get_v1_sites_id_password_protection#32214cc0 get_v1_sites_id_password_protection_users#b90b2b8b get_v1_sites_id_plugins#bfe5c2ac get_v1_sites_id_plugins_search#8a75f636 get_v1_sites_id_pma_login#32214cc0 get_v1_sites_id_reporting_bandwidth#c95e8dcf get_v1_sites_id_reporting_bandwidth_usage#d5ac17ca get_v1_sites_id_reporting_total_requests#d5ac17ca get_v1_sites_id_rpt_cdn_request_volu_f915494d#d5ac17ca get_v1_sites_id_settings#32214cc0 get_v1_sites_id_settings_schema#32214cc0 get_v1_sites_id_shop_shield#189b925c get_v1_sites_id_shop_shield_uri_id#f8b96697 get_v1_sites_id_ssh_keys#ce17b473 get_v1_sites_id_ssh_keys_name#e6dd7801 get_v1_sites_id_ssl_certificates#32214cc0 get_v1_sites_id_ssl_certs_cert_id#21b7c5e7 get_v1_sites_id_tasks#2989dbd2 get_v1_sites_id_themes#3720e66b get_v1_sites_id_themes_search#019dece1 get_v1_sites_id_usage#817afe8d get_v1_sites_id_users#ff01b56e get_v1_sites_id_users_accept#f5782ce7 get_v1_sites_id_visitors#817afe8d get_v1_sites_id_wp_login#32214cc0 get_v1_sites_id_wp_status#32214cc0 get_v1_sites_locations#d8271159 get_v1_sites_templates#5288eca0 get_v1_sites_templates_template_id#0f50adeb get_v1_sites_users#57ed76bf get_v1_users#b6b549de get_v1_users_accept#b160db30 patch_v1_account_me#9a0945cc patch_v1_billing_addresses_address_id#b1f7c8d9 patch_v1_billing_invoices_invoice_id_d9326c70#73721c4e patch_v1_billing_pay_meths_pay_meth_id#ab9bb215 patch_v1_sites_id#e520df16 patch_v1_sites_id_domains_domain_id_d8f33f99#99f656e4 patch_v1_sites_id_files_chmod#e520df16 patch_v1_sites_id_ftp_accounts#b36caea1 patch_v1_sites_id_maindomain#e520df16 patch_v1_sites_id_maindomain_edge_settings#e520df16 patch_v1_sites_id_maindomain_prefix#e520df16 patch_v1_sites_id_plugins#e520df16 patch_v1_sites_id_settings#9fffe934 patch_v1_sites_id_themes#e520df16 patch_v1_sites_users_user_id#331a8614 post_v1_account_billing_sso#9a0945cc post_v1_account_cancel#9a0945cc post_v1_account_hosting_plan#9a0945cc post_v1_account_password#9a0945cc post_v1_accounts_account_id_switch#d5bab568 post_v1_billing_addresses#9a0945cc post_v1_billing_invoices_invoice_id_74851e71#2a6d335f post_v1_billing_invoices_invoice_id_bca494a6#2a6d335f post_v1_billing_pay_meths_cc_setup_intent#a6449078 post_v1_billing_payment_methods#9a0945cc post_v1_login#9a0945cc post_v1_password_strength#9a0945cc post_v1_site_templates#9a0945cc post_v1_sites#9a0945cc post_v1_sites_id_access_token#9fffe934 post_v1_sites_id_activity_disable#32214cc0 post_v1_sites_id_activity_enable#32214cc0 post_v1_sites_id_activity_events#e855b43c post_v1_sites_id_backup#e520df16 post_v1_sites_id_backup_auto_restore_036e587d#73fc76ee post_v1_sites_id_backup_auto_restore_aad93bba#b69476d6 post_v1_sites_id_backup_auto_restore_d9a6c5f4#b69476d6 post_v1_sites_id_backup_backup_id_restore#120f8f40 post_v1_sites_id_cache_purge#a6ed1ccd post_v1_sites_id_cache_purge_everything#d3bbbe5a post_v1_sites_id_cli#e520df16 post_v1_sites_id_clone#0b02e932 post_v1_sites_id_cloud_backups#e520df16 post_v1_sites_id_cloud_backups_backu_f23cfceb#1c2c95a6 post_v1_sites_id_domains#e520df16 post_v1_sites_id_files#e520df16 post_v1_sites_id_files_compress#e520df16 post_v1_sites_id_files_extract#e520df16 post_v1_sites_id_files_folder#e520df16 post_v1_sites_id_ftp_accounts#e520df16 post_v1_sites_id_lock#32214cc0 post_v1_sites_id_maindomain#e520df16 post_v1_sites_id_password_protection#32214cc0 post_v1_sites_id_password_protection_users#e520df16 post_v1_sites_id_plugins#e520df16 post_v1_sites_id_plugins_rocket_cdn_43a46ede#32214cc0 post_v1_sites_id_shop_shield#e520df16 post_v1_sites_id_ssh_keys#e520df16 post_v1_sites_id_ssh_keys_authorize#e520df16 post_v1_sites_id_ssh_keys_deauthorize#e520df16 post_v1_sites_id_ssl_certificates#e520df16 post_v1_sites_id_staging#9fffe934 post_v1_sites_id_staging_publish#32214cc0 post_v1_sites_id_tasks_task_id_cancel#7bfb1e3d post_v1_sites_id_themes#e520df16 post_v1_sites_id_transfer#e520df16 post_v1_sites_id_transfer_transfer_id_accept#15f466d9 post_v1_sites_id_transfer_transfer_id_cancel#15f466d9 post_v1_sites_id_transfer_transfer_id_reject#15f466d9 post_v1_sites_id_users#e520df16 post_v1_sites_id_users_accept#32214cc0 post_v1_sites_id_users_user_id_reinvite#1e939f1f post_v1_sites_id_wpcli#e520df16 post_v1_sites_templates#9a0945cc post_v1_sites_templates_template_id_sites#6dd417ea post_v1_sites_users#9a0945cc post_v1_sites_users_login#9a0945cc post_v1_sites_users_reset-password#9a0945cc post_v1_sites_users_user_id_password#331a8614 post_v1_users#9a0945cc post_v1_users_generate_password#d97e357e put_v1_account_hosting_plan#f7195af5 put_v1_sites_id_files#e520df16 put_v1_sites_id_maindomain#e520df16 put_v1_sites_id_plugins#e520df16 put_v1_sites_id_themes#e520df16
 = db7803b2 lookup-uk-vehicle#4c2a438e
-= db7f2c07 acrit_articles_search#400d4a34 acrit_module_details#6b1381af acrit_modules_search#914f5ed5 acrit_order_link#72f0f5a9 acrit_service_details#a576f98c acrit_services_search#ee441a42 acrit_studio_contacts#98a03068
 = db80be87 searchProviders
 = dbaf4c78 getAvailableSlots listLocations
 = dbc6ae9f echo#b335c41a get_availability#78f7629e get_option#d5306378 get_quote#58ab1d68 get_yacht#ed13c5fd list_destinations#fcf8816e place_option#7924c40d request_offer#e24febac search_yachts#a43004f6 whoami#d9873742
@@ -2727,6 +2725,7 @@
 = e36fd1b3 compare_charities#14076563 fetch#4e2b8c2a find_connected_charities#fcfbca63 find_nearby_charities#491635c3 get_charity#1ff28959 get_charity_finances#a4c0bcc2 get_dataset_status#daea6ffc get_trustee#dca4013b list_charity_documents#0babe2a9 list_charity_website_pages#20e1dab4 list_filter_values#2940b934 read_charity_document#76038655 read_charity_website_page#916c59c2 search#a3b99b67 search_charities#800d3c17 search_documents#ffa4b012 search_trustees#4dc8b058 search_websites#fa5a44bc send_feedback#5ab63967
 = e38ac152 listings
 = e3b79e2a addSaunaToCart ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getPersonalizedSaunaMatches getSaunaFinderQuestions get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 search_catalog#00f04bbe update_cart#e19c1555 update_checkout#7c15eb83
+= e3bb93ef getFormInfo getNewsRelease getPublication getStandardMileageRates getTaxBrackets getTaxTopic listInteractiveTaxAssistantTopics listNewsReleases listPriorYearForms listTaxTopics searchForms searchSite
 = e3d57d5e query_docs_filesystem_tavrn_enterprise_api#1c279d62 search_tavrn_enterprise_api#d5bf627d submit_feedback#7fd329e5
 = e3e880dc getMedia searchImages
 = e3ea7ba9 browseSection browseTopic getArticle getArticleComments getAuthor getCommentReplies getCurrentUser getHoroscope getVideo listColumnists listGames listLatest listMyComments listPodcasts listSections listTopics listVideos searchArticles
@@ -2786,7 +2785,6 @@
 = e8492fde searchQuickMoveIns
 = e86c33cf get_sample_transcript#a6449078 get_transcription_guide#a6449078 prepare_file_upload#a6449078
 = e8878c4a cancel_booking#494cff89 check_availability#d461c512 create_booking#a1b2670e create_customer#000acac2 find_beauty_wellness_availability#394f416c find_beauty_wellness_venues#d59f46c6 get_salon#daea6ffc list_appointments#01924933 list_services#daea6ffc list_staff#2a36806f reschedule_booking#9b0e4180 search_customers#dd722e4b
-= e887c04b getFormInfo getNewsRelease getPublication getStandardMileageRates getTaxBrackets getTaxTopic listNewsReleases listPriorYearForms listTaxTopics searchForms searchSite
 = e88d87bb diagnose_resume#16a3520d parser_resume#bb839b0b update_resume#e5a2c6e6
 = e89af4d2 bookClass cancelBooking getClass getGym getMyProfile getPlan joinWaitlist listAppointmentTypes listClasses listCoaches listLocations listMyBookings listMyDocuments listMyInvoices listMyPlans listPlans signWaiver
 = e89d8be2 find_repository_diagrams#2cae6a42 get_explainer_video#c4c278c4 get_repository_diagram#c4c278c4
@@ -2957,6 +2955,7 @@
 = f5dfe4f7 navigation searchStores store suggestions
 = f60fc593 findStores getProduct searchProducts
 = f6176ec5 bulk_price#3eba682c delivery_estimate#b9c742a6 request_quote_link#b00b8bcb search_books#7ab2ec49
+= f62c3a87 browseCategory browseSection browseTopic getArticle getAuthor getBracketCity getCrossword getMagazineIssue getNewsletter getNewsletterIssue getPodcast getProject getRabbithole getRelatedArticles listGames listHeadlines listLatestArticles listMagazineIssues listMostPopular listNarratedArticles listNewsletters listPhotoStories listPodcasts listProjects listSections searchArticles searchAuthors
 = f6324c85 claim_flight_offer#b842be7e claim_hotel_quote#21f89e08 hotel_rooms#16f63463 list_airports#bf932850 my_account#fc4ff621 my_trips#fc4ff621 open_flight_link#baa2db91 search_flights#3c205d03 search_hotels#4a4e1004
 = f68cc1a7 family-map#1ff63a34 house-portrait#c82db47f journal-search#10d7e629 material-match#26d97ce5 note-portrait#1a500baf occasion-edit#0e360035 perfume-contrast#64bf65cd perfume-portrait#ea2530b9 perfume-search#6334135e perfumery-lexicon#e242a1af scent-neighbours#79ba87ce wardrobe-composer#3bb65ffb
 = f6a71786 getAppointmentFormSchema prepareAppointment searchQuickMoveIns
@@ -47585,7 +47584,6 @@ acquisys.fr	bb34c1bd
 acquitek.com	bb34c1bd
 acri.org.il	685e74a3
 acrion.com.cn	bb34c1bd
-acrit-studio.ru	db7f2c07
 acrmwineukltd.myshopify.com	a9af6443
 acrobvt.myshopify.com	a9af6443
 across-ottawa.myshopify.com	a9af6443
@@ -47652,6 +47650,7 @@ activelook.myshopify.com	a9af6443
 activelyskin.com	cb8a6730
 activemeditationshop.com	bb34c1bd
 activemindsshop.myshopify.com	a9af6443
+activepoolsupply.com	da39a3ee
 activesw.com.ar	da39a3ee
 activetruth.com.au	4479a458
 activewear.com.au	a9af6443
@@ -49803,6 +49802,7 @@ almostheaven.com	da39a3ee
 almostisla.com	a9af6443
 almovintage.cz	bb34c1bd
 almudena-miliani-shop.myshopify.com	a9af6443
+almuftahcenter.com	da39a3ee
 almujahidprinting.com	bb34c1bd
 almumtaz.com.pk	bb34c1bd
 almusbahperfume.com	fde950fe
@@ -56751,6 +56751,7 @@ bellaballou.myshopify.com	a9af6443
 bellabathrooms.co.za	4479a458
 bellabeautyclinic.myshopify.com	a9af6443
 bellabelts.com	4479a458
+bellablunashville.com	da39a3ee
 bellabooks.com	bb34c1bd
 bellabridesmaids.com	4479a458
 bellabubear.com	4479a458
@@ -62580,6 +62581,7 @@ callumwatson.com.au	bb34c1bd
 callus-performance.myshopify.com	a9af6443
 callwood-cane-rum.myshopify.com	a9af6443
 calm-cookie-kids-yoga.myshopify.com	a9af6443
+calmahouse.com	da39a3ee
 calmalux.de	a9af6443
 calmee.fr	a9af6443
 calmessimple.com.ar	001840a4
@@ -65806,7 +65808,6 @@ ciarraappliances.com	4479a458
 cibacco.myshopify.com	a9af6443
 cibaria.myshopify.com	a9af6443
 cibimarket.co.uk	a9af6443
-cibo.hk	da39a3ee
 cibocrudo.com	4479a458
 ciboulette-shop.myshopify.com	a9af6443
 cibpartners.co.za	bb34c1bd
@@ -66406,7 +66407,6 @@ cleopatraweb.com	bb34c1bd
 cleorecs.com	37007769
 clergywearshop.com	bb34c1bd
 clerk.com	27676979
-clerk.dev	27676979
 clerkmate.myshopify.com	61e64875
 cletile.com	4479a458
 cletoreyes.com	4479a458
@@ -66656,7 +66656,6 @@ clrblu.com	bb34c1bd
 cls-shops.myshopify.com	a9af6443
 clssportswear.com	bb34c1bd
 clstr.news	da39a3ee
-cltragmart.com	da39a3ee
 club-de-golf-malartic.myshopify.com	a9af6443
 club-jeep-montreal.myshopify.com	a9af6443
 club-lightning.com	4479a458
@@ -70815,6 +70814,7 @@ danuta-3038.myshopify.com	a9af6443
 danwear-int.myshopify.com	a9af6443
 danwhitlam.myshopify.com	a9af6443
 dany-580.myshopify.com	a9af6443
+danyberd.com	da39a3ee
 daotto.myshopify.com	a9af6443
 daphco.com	bb34c1bd
 daphne-stephenson.com	bb34c1bd
@@ -75758,6 +75758,7 @@ ecomtraining.myshopify.com	a9af6443
 econea.cz	4479a458
 econea.sk	4479a458
 econolentes.com.pe	4479a458
+economik.com	da39a3ee
 economy-aquatic-gardens.myshopify.com	a9af6443
 economybookings.com	15be7e98
 economycycle.com	bb34c1bd
@@ -77332,6 +77333,7 @@ end-of-the-lane.myshopify.com	a9af6443
 end-world-hunger.myshopify.com	a9af6443
 endastore.com	bb34c1bd
 endclothing.com	b1550f0a
+endemicworld.com	da39a3ee
 endeverythingstudios.com	bb34c1bd
 endexarchery.myshopify.com	a9af6443
 endgamegear.com	8b50d914
@@ -79520,6 +79522,7 @@ fairfield-precast-concrete.myshopify.com	a9af6443
 fairfield-strong-111.myshopify.com	a9af6443
 fairfieldcheese.com	4479a458
 fairfieldpharmacy.co.nz	bb34c1bd
+fairgame.shop	da39a3ee
 fairgamewildlife.myshopify.com	a9af6443
 fairharborclothing.com	4479a458
 fairhope-notes.myshopify.com	a9af6443
@@ -83100,6 +83103,7 @@ friton-design.myshopify.com	a9af6443
 fritz-kola.com	4479a458
 fritz-salomon.myshopify.com	a9af6443
 fritz.com	4479a458
+fritzhansen.com	da39a3ee
 fritziauspreussen.de	4479a458
 frizzlife.com	da39a3ee
 frls271store.myshopify.com	a9af6443
@@ -85535,6 +85539,7 @@ gladys-flowers.myshopify.com	a9af6443
 glam-air.myshopify.com	a9af6443
 glam-box-vi.myshopify.com	a9af6443
 glam-fit-club.myshopify.com	a9af6443
+glam-moda.com	da39a3ee
 glam-out-clothes.myshopify.com	a9af6443
 glam42.co.il	4479a458
 glama.ai	3559d7ac
@@ -86923,6 +86928,7 @@ grain2glass.myshopify.com	a9af6443
 grainandgroove.ie	bb34c1bd
 graination.ca	bb34c1bd
 graindelavoix.myshopify.com	a9af6443
+grainfather.com	4479a458
 grainger.com	dff1f227
 grainsdevanille-com.myshopify.com	a9af6443
 grainsdeverre.com	bb34c1bd
@@ -88304,7 +88310,6 @@ hairgallerystore.com	4479a458
 hairhaven.mt	bb34c1bd
 hairhealthbeauty.co.za	bb34c1bd
 hairhouse.com.au	37007769
-hairhousenigeria.com	37007769
 hairhousewarehouse.co.za	bb34c1bd
 hairitageboutique.myshopify.com	a9af6443
 hairlaunch.com	bb34c1bd
@@ -91185,6 +91190,7 @@ homeofsewing.co.uk	bb34c1bd
 homeopathiequebec.myshopify.com	a9af6443
 homeopathylibrary.com	f8faf529
 homeoutletdirect.com	4479a458
+homephase.co.za	da39a3ee
 homephotostudio.myshopify.com	a9af6443
 homeplatepb.myshopify.com	a9af6443
 homeplus.in	bb34c1bd
@@ -91947,6 +91953,7 @@ hu-ha.com	4479a458
 huangguodrama.ai	0fb24fd1
 huanuo.com	da39a3ee
 huapi.com.ar	794b8973
+hub.co.za	da39a3ee
 hub420.shop	bb34c1bd
 hubbart-wood-2.myshopify.com	a9af6443
 hubbedtest.myshopify.com	a9af6443
@@ -94018,7 +94025,6 @@ insoulhousehold.com	bb34c1bd
 insouvlaki.com	bb34c1bd
 inspectandtest.net	da39a3ee
 inspectors-boot-camp.myshopify.com	a9af6443
-inspectshop.com	da39a3ee
 inspee.be	4479a458
 inspee.com	4479a458
 inspee.de	da39a3ee
@@ -94643,7 +94649,7 @@ irresistibleme.com	8b50d914
 irreverentnaturalist.myshopify.com	a9af6443
 irrigationexpress.co.nz	bb34c1bd
 irrland.myshopify.com	a9af6443
-irs.gov	e887c04b
+irs.gov	e3bb93ef
 irss.ca	bb34c1bd
 irtqat-cp.myshopify.com	a9af6443
 irukka.com	bb34c1bd
@@ -95623,6 +95629,7 @@ japsgraincleaners.co.za	bb34c1bd
 jaquaticsolutions.myshopify.com	a9af6443
 jaquelineanson.com	bb34c1bd
 jaqueslondon.co.uk	da39a3ee
+jaquishbiomedical.com	da39a3ee
 jaraguar.com	bb34c1bd
 jarana-b2c.myshopify.com	a9af6443
 jarbarlar.com.sg	bb34c1bd
@@ -96069,6 +96076,7 @@ jess-velarde-art.myshopify.com	a9af6443
 jessa-wilder.myshopify.com	a9af6443
 jessakae.com	da39a3ee
 jessanneboutique.com	da39a3ee
+jessartdecoration.com.au	da39a3ee
 jesse-iwuji-racing.myshopify.com	a9af6443
 jesse-roper.myshopify.com	a9af6443
 jesse-sykes-and-the-sweet-hereafter.myshopify.com	a9af6443
@@ -96462,6 +96470,7 @@ jmorgan-outlet.myshopify.com	a9af6443
 jmpiers-2.myshopify.com	a9af6443
 jmprecisionarms.com	bb34c1bd
 jmpwood.com	da39a3ee
+jmrhousetohome.ie	da39a3ee
 jmriascos.space	685e74a3
 jmrs-battling-beauties.myshopify.com	a9af6443
 jms-ceramics.myshopify.com	a9af6443
@@ -99646,6 +99655,7 @@ klettpack.myshopify.com	a9af6443
 klevarange.com.au	4479a458
 kleveland.com.ar	794b8973
 klever.org	da39a3ee
+kleverlicht.de	da39a3ee
 klf.gt	a9af6443
 klickanalytics.com	b042a041
 klickdistribution.ca	bb34c1bd
@@ -102888,7 +102898,7 @@ licentepc.ro	da39a3ee
 licentiepromo.be	bb34c1bd
 lichcards.nl	4479a458
 lichenwoodgames.myshopify.com	a9af6443
-lichess.org	18ff72a3
+lichess.org	b152f633
 lichtbild.com	da39a3ee
 lichttechnik24.de	4479a458
 liciabeads.myshopify.com	a9af6443
@@ -112623,7 +112633,6 @@ musicswopshop.com.au	4479a458
 musicteachertools.myshopify.com	a9af6443
 musicville.in	bb34c1bd
 musicworksmag.myshopify.com	a9af6443
-musicworldbrilon.de	da39a3ee
 musicworldhq.myshopify.com	a9af6443
 musiczone.ie	bb34c1bd
 musikalcol.store	da39a3ee
@@ -124936,6 +124945,7 @@ punx.co.uk	bb34c1bd
 puori-us.myshopify.com	a9af6443
 pup-mobile.myshopify.com	a9af6443
 pup-parade-studio-saxzu.myshopify.com	a9af6443
+pupakiotti.com	da39a3ee
 pupdose.com	da39a3ee
 pupford.com	4479a458
 pupgoestheeasel.com	bb34c1bd
@@ -126204,7 +126214,7 @@ rakit-system.myshopify.com	a9af6443
 rakoonsound.myshopify.com	a9af6443
 rakuhana.com	da39a3ee
 rakuraku-jp.com	da39a3ee
-rakuten.com	563b96cc
+rakuten.com	91ffcaa1
 ralakde.com	8b50d914
 raleigh-coffee-company.myshopify.com	a9af6443
 raleigh.co.uk	4479a458
@@ -132234,7 +132244,7 @@ seatosummit.com	134ddf07
 seatosummit.com.au	da39a3ee
 seatosummit.eu	4479a458
 seatpin.com	257de091
-seats.aero	d0f6bf9d
+seats.aero	1b034ecf
 seattle-karaoke.myshopify.com	a9af6443
 seattle-realty-signs.myshopify.com	a9af6443
 seattle-storm-shop.myshopify.com	a9af6443
@@ -136181,7 +136191,6 @@ slogictic.myshopify.com	a9af6443
 slome.fr	4479a458
 slomosa.myshopify.com	a9af6443
 sloomb.myshopify.com	a9af6443
-slooxyy.com	da39a3ee
 slot-life-fishing-and-tackle.myshopify.com	a9af6443
 slotcars.nz	bb34c1bd
 slothhikingclub.com	4479a458
@@ -137821,7 +137830,6 @@ spartoo.cn	3fef4aaa
 spartoo.co.uk	3fef4aaa
 spartoo.com	3fef4aaa
 spartoo.cz	3fef4aaa
-spartoo.de	3fef4aaa
 spartoo.es	da39a3ee
 spartoo.eu	3fef4aaa
 spartoo.fi	3fef4aaa
@@ -141510,7 +141518,7 @@ t-heritage-art-gallery.myshopify.com	a9af6443
 t-is-for-tot.myshopify.com	a9af6443
 t-karn-imports.myshopify.com	a9af6443
 t-labz.com	bb34c1bd
-t-mobile.com	1da5a3b2
+t-mobile.com	063c4e74
 t-nb.com	da39a3ee
 t-o-academy.myshopify.com	a9af6443
 t-power.myshopify.com	a9af6443
@@ -144481,7 +144489,7 @@ theaslshop.myshopify.com	a9af6443
 theassayoffice.co.uk	bb34c1bd
 theater.xyz	37007769
 theathletesfoot.co.za	da39a3ee
-theatlantic.com	6fcd3dd5
+theatlantic.com	f62c3a87
 theatre-complicite.myshopify.com	a9af6443
 theatre-sonoriku-of-vegetables-and-fruits.myshopify.com	a9af6443
 theatrecrafts.com	a9af6443
@@ -145917,6 +145925,7 @@ thepetandhobbyshop.com	bb34c1bd
 thepetlabco.com	a9af6443
 thepetpawkaesha.com	bb34c1bd
 thepettaxicompany.myshopify.com	a9af6443
+thephoolpatti.com	da39a3ee
 thephotostick.myshopify.com	a9af6443
 thepianoguys.com	da39a3ee
 thepickettfence-2019.myshopify.com	a9af6443
@@ -146422,6 +146431,7 @@ thetoyshome.com	bb34c1bd
 thetoysindia.com	bb34c1bd
 thetoysstore.it	4479a458
 thetoytemple.com	4479a458
+thetrackr.com	da39a3ee
 thetrailerpartsoutlet.com	da39a3ee
 thetrainingshop.co.uk	bb34c1bd
 thetrainingspace.co.uk	bb34c1bd
@@ -148133,6 +148143,7 @@ torontos-first-post-office.myshopify.com	a9af6443
 torque-gt.co.uk	4479a458
 torque-it.com	bb34c1bd
 torqued.com	bb34c1bd
+torquefitness.com	da39a3ee
 torquegolf.myshopify.com	a9af6443
 torqueking.com	8b50d914
 torqueranchmotors.com	da39a3ee
@@ -149845,6 +149856,7 @@ twinbirds.co.in	4479a458
 twinbranch.com	bb34c1bd
 twincitiescomics.com	bb34c1bd
 twincitycoffeehouse.myshopify.com	a9af6443
+twindis.com	da39a3ee
 twinings.co.uk	b1550f0a
 twiningsusa.com	b1550f0a
 twinklebird.nl	bb34c1bd
@@ -150576,7 +150588,6 @@ uniletstores.com	bb34c1bd
 unilongindustry.com	bb34c1bd
 unilution.com	bb34c1bd
 unimart.com	37007769
-unimat.ro	357f4ac8
 unimaticwatches.com	4479a458
 unimatindustries.com	bb34c1bd
 unimedicalhealthcare.com	bb34c1bd
@@ -150934,6 +150945,7 @@ uptown-chic-38829.myshopify.com	a9af6443
 uptown-social-chs.myshopify.com	a9af6443
 uptown-sox.myshopify.com	a9af6443
 uptownautocraft.net	685e74a3
+uptownie.com	da39a3ee
 uptownmedspa.ca	bb34c1bd
 upuet5-zs.myshopify.com	a9af6443
 upwardgardener.com	bb34c1bd
@@ -150957,6 +150969,7 @@ ur1stop-store.myshopify.com	a9af6443
 ur1xcw-18.myshopify.com	a9af6443
 uralairlines.ru	86a112a0
 uraljapan.myshopify.com	a9af6443
+urapra.com	da39a3ee
 uratex.com.ph	4479a458
 urathletes.myshopify.com	a9af6443
 urbaki.com	bb34c1bd
@@ -150980,12 +150993,14 @@ urbanartwork.net	bb34c1bd
 urbanathletics.com.ph	4479a458
 urbanaura-tvztayst.myshopify.com	61e64875
 urbanbathroom.com	bb34c1bd
+urbanbeauty.pk	da39a3ee
 urbanbelledesigns.myshopify.com	a9af6443
 urbanbiker.com	bb34c1bd
 urbanbliss.com	bb34c1bd
 urbanbloom.nl	bb34c1bd
 urbanbodyjewelry.com	8b50d914
 urbancarryholsters.com	8b50d914
+urbancherry.jp	da39a3ee
 urbancitystyles.net	4479a458
 urbanconcepts.ph	bb34c1bd
 urbancountrydecor.com	bb34c1bd
@@ -150995,6 +151010,7 @@ urbandenomination.myshopify.com	a9af6443
 urbandesigngroup.com.au	bb34c1bd
 urbandesignlab.in	bb34c1bd
 urbandictionary.com	4acb8aca
+urbandrift.in	da39a3ee
 urbanedc.com	da39a3ee
 urbaneliving.co.uk	bb34c1bd
 urbaner-store.myshopify.com	61e64875
@@ -151003,6 +151019,7 @@ urbaneyeweardesigns.myshopify.com	a9af6443
 urbanfashionstudio.com	bb34c1bd
 urbanfasion.com	bb34c1bd
 urbanfire.myshopify.com	a9af6443
+urbangabru.in	da39a3ee
 urbangardenspace.co.uk	bb34c1bd
 urbanheer.com	4479a458
 urbanherbal.com	bb34c1bd
@@ -151013,6 +151030,7 @@ urbanindustry.co.uk	8b50d914
 urbanithe.myshopify.com	a9af6443
 urbanjaipur.com	bb34c1bd
 urbanjngl.com	b1550f0a
+urbanjungle.shop	da39a3ee
 urbanjunglestore.com	4479a458
 urbankitsupply.com	da39a3ee
 urbanlockers.co.uk	4479a458
@@ -151025,6 +151043,7 @@ urbanofashion.com	4479a458
 urbanopticon.com	bb34c1bd
 urbanpaws.ca	bb34c1bd
 urbanplant.in	4479a458
+urbanplatter.com	da39a3ee
 urbanraceoficial.com.br	da39a3ee
 urbanrefugee.myshopify.com	a9af6443
 urbanrelicdesign.myshopify.com	a9af6443
@@ -151053,10 +151072,13 @@ urbanunison.co.uk	bb34c1bd
 urbanvibe-2.myshopify.com	a9af6443
 urbanwood.studio	bb34c1bd
 urbanx.us	bb34c1bd
+urbanyog.com	da39a3ee
 urbanze.com	bb34c1bd
 urbanzulusa.myshopify.com	a9af6443
 urbbann.myshopify.com	a9af6443
 urbn-chic.myshopify.com	a9af6443
+urbnworld.com	da39a3ee
+urbranloot.com	da39a3ee
 urco.cl	da39a3ee
 urd-collection.myshopify.com	a9af6443
 urdigitalplanet.com	bb34c1bd
@@ -151069,6 +151091,7 @@ urgent.news	da39a3ee
 urgoform.com.au	bb34c1bd
 urightsis.myshopify.com	a9af6443
 urisapo.myshopify.com	a9af6443
+urjalanmakeistukku.fi	da39a3ee
 urka.co.uk	bb34c1bd
 urlgeni.us	5ea81b68
 urluminous.myshopify.com	a9af6443
@@ -151095,13 +151118,17 @@ urtext-shop.myshopify.com	a9af6443
 urth.co	4479a458
 urthly-kreations.myshopify.com	a9af6443
 urthpactinnovations.myshopify.com	a9af6443
+urturms.com	da39a3ee
 urturtshop.myshopify.com	a9af6443
 uruktech.com	bb34c1bd
 urumarche.myshopify.com	a9af6443
 urusparts.net	bb34c1bd
 uruzdm-jh.myshopify.com	a9af6443
 urvaa.com	bb34c1bd
+urvasiladiesnovelty.com	da39a3ee
+urvasionline.com	da39a3ee
 urwizards.com	4479a458
+urx.co.in	da39a3ee
 us-adumbrations.myshopify.com	a9af6443
 us-alliex.myshopify.com	a9af6443
 us-bodyboss.myshopify.com	a9af6443
@@ -151158,6 +151185,7 @@ usareviewsshops.com	bb34c1bd
 usarmygear.net	bb34c1bd
 usascaffolding.com	bb34c1bd
 usasmokers.com	bb34c1bd
+usasoma.com	da39a3ee
 usateamwear.com	bb34c1bd
 usatoday.com	343f36c7
 usatooldepot.com	a9af6443
@@ -151188,6 +151216,8 @@ useadel.com.br	da39a3ee
 useaela.com.br	da39a3ee
 usealphaco.com.br	4479a458
 useblume.dev	4154147f
+useblumi.com	da39a3ee
+usebob.com.br	da39a3ee
 usebooster.myshopify.com	a9af6443
 usecand.com.br	da39a3ee
 usecarscout.com	da39a3ee
@@ -151207,6 +151237,7 @@ uselayers.com	97b71c5d
 useless-pride.myshopify.com	a9af6443
 uselessbehavior.myshopify.com	a9af6443
 uselessthingstobuy.com	bb34c1bd
+uselinus.com.br	da39a3ee
 usemalibu.com.br	da39a3ee
 usemariamaral.com.br	794b8973
 usepotere.com.br	da39a3ee
@@ -151286,8 +151317,10 @@ utildistrib.com	357f4ac8
 utilitarioss.com	61e64875
 utility-technologies.myshopify.com	a9af6443
 utilitygift.co.uk	4479a458
+utilityhub.store	da39a3ee
 utilitymetals.com	bb34c1bd
 utilitypro-wholesale.myshopify.com	a9af6443
+utkarshagro.com	da39a3ee
 utmbstoreoceania.myshopify.com	a9af6443
 utmsimple.com	f255666d
 utoi.myshopify.com	a9af6443
@@ -151295,6 +151328,7 @@ utopia-artistry-hoops.myshopify.com	a9af6443
 utopiadeals.com	4479a458
 utopiast.com	bb34c1bd
 utopick.co	a9af6443
+utopie.co.jp	da39a3ee
 utp-kabel.nl	fde24aa7
 utr-store.myshopify.com	a9af6443
 utrsports.net	4479a458
@@ -151339,6 +151373,7 @@ uwaterloo.ca	a9af6443
 uwave.com.my	bb34c1bd
 uwcar2-um.myshopify.com	a9af6443
 uwdjeans.myshopify.com	a9af6443
+uwears.store	da39a3ee
 uweld.net	bb34c1bd
 uwkpk.store	4479a458
 uwowocosplay.com	4479a458
@@ -151364,6 +151399,7 @@ v-care-pharmacy.myshopify.com	a9af6443
 v-comply.com	da39a3ee
 v-dev-group.myshopify.com	a9af6443
 v-endeavor.myshopify.com	a9af6443
+v-gummies.com	da39a3ee
 v-jshave-nation.myshopify.com	a9af6443
 v-steam-luxury.myshopify.com	a9af6443
 v-twin-exhaust.com.au	bb34c1bd
@@ -151398,8 +151434,10 @@ va.gov	247ec223
 vaadiherbals.com	bb34c1bd
 vaagespel.myshopify.com	a9af6443
 vaamgn-mm.myshopify.com	a9af6443
+vaaradhifarms.com	da39a3ee
 vaarahifashions.in	bb34c1bd
 vaarahisilks.com	da39a3ee
+vaaro.in	da39a3ee
 vaastroguru.com	bb34c1bd
 vabartech.myshopify.com	a9af6443
 vacabosanlucas.com	bb34c1bd
@@ -151437,6 +151475,7 @@ vagtec.pl	bb34c1bd
 vagusclinic.myshopify.com	a9af6443
 vahalla-studios.myshopify.com	a9af6443
 vahdam.com	a9af6443
+vahdam.in	da39a3ee
 vahine.fr	da39a3ee
 vahlery.de	da39a3ee
 vahro.in	37007769
@@ -151452,6 +151491,7 @@ vail-lacrosse-shootout.myshopify.com	a9af6443
 vailorvaitor.myshopify.com	a9af6443
 vaioshub.com.au	a9af6443
 vairo.app	8b50d914
+vaistoa.com	da39a3ee
 vaivenestudio.myshopify.com	a9af6443
 vajrabookshop.com	bb34c1bd
 vakibo.in	bb34c1bd
@@ -151460,18 +151500,22 @@ vaku.in	8b50d914
 val-clean.myshopify.com	a9af6443
 valabasas.com	4479a458
 valairion.myshopify.com	a9af6443
+valamcreation.com	da39a3ee
 valbella-gourmet-foods.myshopify.com	a9af6443
 valca.com.ar	4479a458
 valchini.myshopify.com	a9af6443
 valcobaby.com.au	bb34c1bd
 valdamarkdirect.com	a9af6443
+valdegracemexico.com	da39a3ee
 valderramashop.myshopify.com	a9af6443
+valdezbaluarte.mx	da39a3ee
 valdus-performance-clothing-team-store.myshopify.com	a9af6443
 vale-royal-angling-centre.myshopify.com	a9af6443
 valelaserclinic.co.uk	bb34c1bd
 valencia.es	f8f0d526
 valenciaclick.myshopify.com	a9af6443
 valenciapakistan.com	4479a458
+valencifit.com	da39a3ee
 valency-design.myshopify.com	a9af6443
 valentina-voss.com	da39a3ee
 valentine.gr	bb34c1bd
@@ -151528,10 +151572,12 @@ valleyteachersgroup.myshopify.com	a9af6443
 valleytechproduction.com	bb34c1bd
 valleytee.com	bb34c1bd
 valleytrophiesweslaco.com	bb34c1bd
+vallila.fi	da39a3ee
 vallisvaseha.com	4479a458
 vallon-des-glauges.myshopify.com	a9af6443
 vallon.com	4479a458
 valmariepaper.myshopify.com	a9af6443
+valmenti.com	da39a3ee
 valmontimode.com	4479a458
 valogin.com	bb34c1bd
 valor-coffee.myshopify.com	a9af6443
@@ -152461,6 +152507,7 @@ vianney.mx	da39a3ee
 viasox.com	4479a458
 viaterragear.com	4479a458
 viatravelers.com	da39a3ee
+viauno.com.br	da39a3ee
 viaunochile.cl	da39a3ee
 viaverdifirenze.com	da39a3ee
 viavini.com.br	4479a458
@@ -152524,17 +152571,21 @@ vickyandeddie.com	bb34c1bd
 viclara.dk	da39a3ee
 vicmiller.com.au	bb34c1bd
 vico.com	bb34c1bd
+vicolo.com	da39a3ee
+viconisdz.com	da39a3ee
 vicpastel.myshopify.com	a9af6443
 vics66.com	bb34c1bd
 victor-de-rossa.myshopify.com	a9af6443
 victor-minca-fine-art.myshopify.com	a9af6443
 victor-products-co.myshopify.com	a9af6443
+victor.com.co	da39a3ee
 victordelhez.com	bb34c1bd
 victoria-beautystore.myshopify.com	a9af6443
 victoria-christina-mazurek.myshopify.com	61e64875
 victoria-fine-art.com	bb34c1bd
 victoria-harbourcats-official.myshopify.com	a9af6443
 victoria-records.myshopify.com	a9af6443
+victoria.com.co	da39a3ee
 victoriabeckham.com	37007769
 victoriabeckhambeauty.com	37007769
 victoriafiona.co.uk	bb34c1bd
@@ -152589,6 +152640,9 @@ vidabirman.myshopify.com	a9af6443
 vidaeterna.cr	bb34c1bd
 vidaherb.com	bb34c1bd
 vidaindependientemexico.myshopify.com	a9af6443
+vidalibros.cl	da39a3ee
+vidalibros.com.pe	da39a3ee
+vidalibros.es	da39a3ee
 vidalista60.us	bb34c1bd
 vidanyx.myshopify.com	a9af6443
 vidaskincare.com	bb34c1bd
@@ -152649,6 +152703,7 @@ vifa.dk	da39a3ee
 viggle.ai	da39a3ee
 vigilantinc.com	bb34c1bd
 vigna-cunial-online-shop.myshopify.com	a9af6443
+vigneto.in	da39a3ee
 vignobles-silvestrini.myshopify.com	a9af6443
 vigoindustries.com	da39a3ee
 vigolk.myshopify.com	a9af6443
@@ -152659,17 +152714,21 @@ vigourmedstore.com	37007769
 vigr.myshopify.com	a9af6443
 viguena.myshopify.com	61e64875
 viha.online	4479a458
+viharna.com	da39a3ee
 vihoshop.com	da39a3ee
 vihoturbovapes.com	bb34c1bd
 viiahemp.com	da39a3ee
 viieyes.myshopify.com	61e64875
 viitanordic.com	bb34c1bd
 viivdvisiions.myshopify.com	a9af6443
+vijayaartjewellery.com	da39a3ee
 vijayimpex.co.in	bb34c1bd
+vijodhya.com	da39a3ee
 vijzbespokes.myshopify.com	a9af6443
 vikasaromatics.com	bb34c1bd
 vikasbookdepo.com	4479a458
 vikenplan.com	4479a458
+vikib.it	da39a3ee
 viking-cooking-school.myshopify.com	a9af6443
 viking-sign-supplies.myshopify.com	a9af6443
 viking-spirit-store.myshopify.com	a9af6443
@@ -152682,6 +152741,7 @@ vikinglaser.co.uk	bb34c1bd
 vikingsonsofodin.com	bb34c1bd
 vikki2-3.myshopify.com	a9af6443
 viks-market.myshopify.com	a9af6443
+viktashop.com	da39a3ee
 viktilabs.de	4479a458
 viktor-rolf.com	4479a458
 viktor.com	ebd8d27d
@@ -152700,6 +152760,7 @@ village-floral-designs-and-gifts.myshopify.com	a9af6443
 village-general-store.myshopify.com	a9af6443
 village-vineyards-1904.myshopify.com	a9af6443
 villagecoffeeroastery.myshopify.com	a9af6443
+villagedecor.in	da39a3ee
 villagedermatology.net	bb34c1bd
 villageeditorial.myshopify.com	a9af6443
 villageflorist.com.au	bb34c1bd
@@ -152715,6 +152776,7 @@ villagetoyshop.ca	37007769
 villagevineyardsstore.myshopify.com	a9af6443
 villagevitaminstore.ca	4479a458
 villago.it	bb34c1bd
+villain.in	da39a3ee
 villainouspropshop.com	bb34c1bd
 villains-co.myshopify.com	a9af6443
 villathalgo.com.au	bb34c1bd
@@ -152776,6 +152838,7 @@ vine-branchflorist.myshopify.com	a9af6443
 vineapparel.com	4479a458
 vinelandgrowers.com	bb34c1bd
 vineleavespress.myshopify.com	a9af6443
+vinesmarket.com	da39a3ee
 vinestovino.net	bb34c1bd
 vinetpassion.com	37007769
 vinevera.com	bb34c1bd
@@ -152834,6 +152897,7 @@ vintage-vinyl-regina.myshopify.com	a9af6443
 vintage-wein.myshopify.com	a9af6443
 vintage-youth.com	bb34c1bd
 vintageaisle.com.au	bb34c1bd
+vintageaksesuar.com	da39a3ee
 vintageandkickz.de	8b50d914
 vintageandprestige.com	bb34c1bd
 vintagebeauty.hu	da39a3ee
@@ -152848,6 +152912,7 @@ vintagechick.net	bb34c1bd
 vintagecitymaps.com	bb34c1bd
 vintageclan.com	bb34c1bd
 vintageclocks.uk	bb34c1bd
+vintageclosetofkamali.com	da39a3ee
 vintageclubclothing.com	4479a458
 vintageconfections.myshopify.com	a9af6443
 vintagecycling.shop	da39a3ee
@@ -152871,6 +152936,7 @@ vintagemethat.myshopify.com	a9af6443
 vintagemillwerks.com	bb34c1bd
 vintagemyspace.co.uk	bb34c1bd
 vintagenclassic.com	bb34c1bd
+vintageofficial.pk	da39a3ee
 vintageradar.com	8b50d914
 vintagerecords.myshopify.com	a9af6443
 vintagesewingpatterncompany.com	4479a458
@@ -152883,6 +152949,7 @@ vintagetennisballs.com	bb34c1bd
 vintagetoyroom.myshopify.com	a9af6443
 vintagetoysgames.co.uk	bb34c1bd
 vintagetypewriters.myshopify.com	a9af6443
+vintagevelvetonline.com	da39a3ee
 vintagevirginiaapples.myshopify.com	a9af6443
 vintagewatchbands.com	a9af6443
 vintagewatcholic.in	4479a458
@@ -152894,6 +152961,7 @@ vintahome.com	8b50d914
 vintandyork.com	4479a458
 vintaprints.myshopify.com	a9af6443
 vintedge-shop.myshopify.com	a9af6443
+vintedresells.com	da39a3ee
 vintiik.ee	a9af6443
 vintoz.com	4479a458
 vintporium.myshopify.com	a9af6443
@@ -153011,6 +153079,7 @@ visceralsynergy.com	bb34c1bd
 visclinic.myshopify.com	a9af6443
 visentinequestrian.com	bb34c1bd
 vishalperipherals.com	4479a458
+vishalprints.in	da39a3ee
 vishawholesale.myshopify.com	a9af6443
 vishimex.com	bb34c1bd
 vishwakarmapublications.com	bb34c1bd
@@ -153059,7 +153128,9 @@ visitpasadena.myshopify.com	a9af6443
 visitsaudi.com	8598a2db
 visittucson.myshopify.com	a9af6443
 vism-shop.myshopify.com	a9af6443
+vismay.com	da39a3ee
 vispro-designs.myshopify.com	a9af6443
+vissconext.com	da39a3ee
 vissionarchitecture.com	bb34c1bd
 vista-360.myshopify.com	a9af6443
 vista-camps.myshopify.com	a9af6443
@@ -153089,6 +153160,7 @@ vita-myr.myshopify.com	a9af6443
 vita-sciences.myshopify.com	a9af6443
 vitabalans.fi	bb34c1bd
 vitabiotics.com	b1550f0a
+vitabiotics.in	da39a3ee
 vitabydaniela.myshopify.com	a9af6443
 vitachat.in	bb34c1bd
 vitacoco.com	4479a458
@@ -153134,10 +153206,12 @@ vitallyimportant.com	bb34c1bd
 vitalmedik.com	bb34c1bd
 vitalnutritionals.com	bb34c1bd
 vitalpetsolutions.myshopify.com	a9af6443
+vitalplus.com.co	da39a3ee
 vitalproteins.com	b1550f0a
 vitalsol.myshopify.com	a9af6443
 vitalsvault.com	8929306d
 vitalvarkovic.myshopify.com	a9af6443
+vitaly-chile.com	da39a3ee
 vitalydesign.com	4479a458
 vitalyrahealth.com	da39a3ee
 vitamart.ca	da39a3ee
@@ -153163,6 +153237,8 @@ vitamondo.eu	bb34c1bd
 vitanetshop.eu	a9af6443
 vitantonio-zelic.myshopify.com	a9af6443
 vitapia.myshopify.com	a9af6443
+vitapur-home.ro	da39a3ee
+vitapur.hu	da39a3ee
 vitapuro.com	bb34c1bd
 vitargousa.com	bb34c1bd
 vitaria.sk	a9af6443
@@ -153181,8 +153257,10 @@ vitoonmeds.com	bb34c1bd
 vitos.mx	4479a458
 vitpet-online-shop.myshopify.com	a9af6443
 vitrans-conveyor.com	bb34c1bd
+vitrine-furniture.com	da39a3ee
 vitrinemedia.com.au	bb34c1bd
 vitro-hobohitorimaker.myshopify.com	a9af6443
+vitrohogar.com.mx	da39a3ee
 vitruta.com	4479a458
 vitry.com	da39a3ee
 vittagold.com	4479a458
@@ -157133,6 +157211,7 @@ xmusic.ie	bb34c1bd
 xn--12car5caeq1e6hhn9etecf8hd3b.com	05a9bb9e
 xn--2j1b43k3tas5rd2ectgwzme8b.com	da39a3ee
 xn--82c5dra8a2c.xyz	da39a3ee
+xn--duschrckwand-platten-uec.de	da39a3ee
 xn--gewrzkontor-vhb.de	37007769
 xn--hq1btu07ej3c53vhzcjwt.com	685e74a3
 xn--knigsketten24-imb.de	da39a3ee
@@ -157521,6 +157600,7 @@ yeedi.com	4479a458
 yeedi.myshopify.com	a9af6443
 yeegear.com	bb34c1bd
 yeeps.com	da39a3ee
+yeeyee.com	da39a3ee
 yeezyboo-template.myshopify.com	a9af6443
 yegbuds.co	bb34c1bd
 yegmall.myshopify.com	a9af6443

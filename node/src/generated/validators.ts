@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: f14c24584019702c0dc282527362e13de523459634fd601fabfab32000bd83a9
-// 6648 checked, 20 unchecked.
+// Manifest version: 14581e094e0855705f65173bb7c4b1c92c6e6a486919736ddb60b8e4b6516930
+// 6658 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "f14c24584019702c0dc282527362e13de523459634fd601fabfab32000bd83a9",
+  "version": "14581e094e0855705f65173bb7c4b1c92c6e6a486919736ddb60b8e4b6516930",
   "units": {
     "address_validation": {
       "defs": {
@@ -108908,6 +108908,7 @@ export const VALIDATORS: ValidatorTable = {
       },
       "functions": {
         "listTaxTopics": [],
+        "listInteractiveTaxAssistantTopics": [],
         "listNewsReleases": [],
         "getNewsRelease": [
           {
@@ -109091,17 +109092,18 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listTaxTopics": "e5382696dc6eb269",
-        "listNewsReleases": "8108a134cb0f08c6",
-        "getNewsRelease": "1c8df11b404ad6df",
-        "listPriorYearForms": "9bfb1973674fee6f",
-        "searchForms": "122cca194899c66a",
-        "searchSite": "69962647bb347732",
-        "getPublication": "88f7e1b224a03011",
-        "getTaxTopic": "def02b261e77fb62",
-        "getTaxBrackets": "870bc866ae537ed3",
-        "getStandardMileageRates": "4a60fb20a560dc69",
-        "getFormInfo": "4cd2b1a77e1d3db5"
+        "listTaxTopics": "f50a8ae18fccd02c",
+        "listInteractiveTaxAssistantTopics": "65f8f5d8e3aeb5a6",
+        "listNewsReleases": "da8ee54e696cd67a",
+        "getNewsRelease": "b826bcc8a29eac76",
+        "listPriorYearForms": "f9c50da42257b46f",
+        "searchForms": "78d2c85dedb6fe91",
+        "searchSite": "1022be70a056b974",
+        "getPublication": "fb401bee6f5b37bc",
+        "getTaxTopic": "3dd694db996be926",
+        "getTaxBrackets": "e09101539a46e311",
+        "getStandardMileageRates": "cdd23331a2825457",
+        "getFormInfo": "a56fcf8d12dd5457"
       }
     },
     "providers.islllc": {
@@ -118212,6 +118214,25 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.lichess": {
       "defs": {
+        "CloudEvalArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "fen",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "multiPv",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "CrosstableArgs": {
           "k": "object",
           "props": [
@@ -118255,6 +118276,32 @@ export const VALIDATORS: ValidatorTable = {
             },
             {
               "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "MastersExplorerArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "fen",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "moves",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "topGames",
               "schema": {
                 "k": "number"
               },
@@ -118335,6 +118382,18 @@ export const VALIDATORS: ValidatorTable = {
           "props": [
             {
               "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "TablebaseArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "fen",
               "schema": {
                 "k": "string"
               },
@@ -118468,6 +118527,37 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getCloudEval": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CloudEvalArgs"
+            },
+            "optional": false
+          }
+        ],
+        "exploreMastersOpening": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MastersExplorerArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getTablebase": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TablebaseArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listTournaments": [],
         "getRandomPuzzle": [
           {
             "name": "args",
@@ -118581,20 +118671,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getUserPerformance": "1f9da19ffe7d01a7",
-        "getUserActivity": "2d11f8437abcbe52",
-        "getRandomPuzzle": "3994d7dd1b090a73",
-        "getPuzzle": "659dfcd0e3b22e4b",
-        "getCurrentGame": "bfa440dbceb9f383",
-        "getOnlineStatus": "03fb13e083fe754a",
-        "getUserRatingHistory": "1e75432cc88be501",
-        "listUserGames": "9af609267163f67d",
-        "searchPlayers": "3165992ae5fa5375",
-        "getUser": "a54f7f5a4a1198de",
-        "topPlayers": "2eb534c14cb174f0",
-        "exportGame": "3611db8894fa01ec",
-        "getDailyPuzzle": "c041cf9ddcaafb75",
-        "getCrosstable": "82c31c8c0779d6a1"
+        "getUserPerformance": "db6bd914bdd478a5",
+        "getUserActivity": "a3651540da58edf4",
+        "getCloudEval": "a41525991f77a806",
+        "exploreMastersOpening": "b4296657aae53bd7",
+        "getTablebase": "13d5a4e32c667a0c",
+        "listTournaments": "473b993f2850af31",
+        "getRandomPuzzle": "5642191c0feb0e3e",
+        "getPuzzle": "5fdb23a17e9a467e",
+        "getCurrentGame": "6ef82e7ca9015fe5",
+        "getOnlineStatus": "432187e6627f1eff",
+        "getUserRatingHistory": "86f3e03c0efe8a2b",
+        "listUserGames": "105a398dcddb886a",
+        "searchPlayers": "45d46cacf8268dce",
+        "getUser": "ae883c7fd1ca3259",
+        "topPlayers": "423d144605a41b57",
+        "exportGame": "fe1f50418532a96a",
+        "getDailyPuzzle": "9c97b9d61e8ae775",
+        "getCrosstable": "2a61d0703b2a0841"
       }
     },
     "providers.lime": {
@@ -161576,6 +161670,24 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getStore": [
+          {
+            "name": "ref",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listStoreCoupons": [
+          {
+            "name": "ref",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
         "search": [
           {
             "name": "args",
@@ -161585,20 +161697,12 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
-        ],
-        "getStore": [
-          {
-            "name": "ref",
-            "schema": {
-              "k": "string"
-            },
-            "optional": false
-          }
         ]
       },
       "digests": {
-        "search": "97d3e57130fef67e",
-        "getStore": "31dfb1f13f44de44"
+        "getStore": "e35d0f44d3bea969",
+        "listStoreCoupons": "aec7c471b98abb26",
+        "search": "67bbb216dd4d760b"
       }
     },
     "providers.recreation_gov": {
@@ -172809,6 +172913,166 @@ export const VALIDATORS: ValidatorTable = {
         "unfollowPerformer": "eb8311595e930144",
         "listMyOrders": "33b73011fb19129f",
         "getOrder": "ea52ef4ace47a7d8"
+      }
+    },
+    "providers.seats_aero": {
+      "defs": {
+        "GetRouteAvailabilityArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "program",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "origin",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "destination",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "cabin",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "economy"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "premium"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "business"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "first"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "directOnly",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchAwardSpaceArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "program",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "origin",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "destination",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "cabin",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "economy"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "premium"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "business"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "first"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "directOnly",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getRouteAvailability": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetRouteAvailabilityArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchAwardSpace": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchAwardSpaceArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getRouteAvailability": "66ec7de652930b2a",
+        "searchAwardSpace": "821c301f9c8de5cb"
       }
     },
     "providers.seblabs": {
@@ -193362,6 +193626,31 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getCrossword": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "date",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "includeSolution",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getRabbithole": [
           {
             "name": "id",
@@ -193950,32 +194239,33 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchArticles": "d6c8bce16e399af7",
-        "getArticle": "eb70a3c2c116b570",
-        "getNewsletterIssue": "6bc48bbffbc43b32",
-        "listNarratedArticles": "c1666a31c4882d4d",
-        "listPhotoStories": "c1666a31c4882d4d",
-        "listGames": "57329c6009e46463",
-        "getBracketCity": "ec072d776b6f9b88",
-        "getRabbithole": "5b64203aff403901",
-        "getProject": "3165d65b4bcf91c8",
-        "listProjects": "192c47652a8d1724",
-        "listHeadlines": "d1e2e6c90b24b4d4",
-        "listLatestArticles": "c1666a31c4882d4d",
-        "listSections": "b6babb6e1e32d355",
-        "browseSection": "b76292216dc56409",
-        "searchAuthors": "40420e19fbc6c62e",
-        "getAuthor": "97d5c6cef0fb619e",
-        "listMostPopular": "c1666a31c4882d4d",
-        "browseTopic": "3f27a0467d5266b7",
-        "browseCategory": "fd08bbbe8eafad40",
-        "getRelatedArticles": "9e282259e755f4c1",
-        "listMagazineIssues": "ff2c25d45d8c17ac",
-        "getMagazineIssue": "23a8bc8f52341e84",
-        "listNewsletters": "47d08770295eb2e0",
-        "getNewsletter": "61a3d424f15ef780",
-        "listPodcasts": "a575831d6c40e40c",
-        "getPodcast": "b078d3ce91873123"
+        "searchArticles": "1d90d7cfc0e025a6",
+        "getArticle": "020da135d9656b5e",
+        "getNewsletterIssue": "f8ba0afaf7a68a03",
+        "listNarratedArticles": "3e9e2a60a1f83396",
+        "listPhotoStories": "3e9e2a60a1f83396",
+        "listGames": "3f2fc2178ec324c1",
+        "getBracketCity": "823433ad535e8416",
+        "getCrossword": "1d2380909a6b509b",
+        "getRabbithole": "bd486aa67d792b37",
+        "getProject": "83174c5b3e1429ef",
+        "listProjects": "c1935509fec4bbff",
+        "listHeadlines": "09b652954215d59a",
+        "listLatestArticles": "3e9e2a60a1f83396",
+        "listSections": "e09ab72bfe86274d",
+        "browseSection": "1f188f4ea09e248a",
+        "searchAuthors": "902192ab32e09dd8",
+        "getAuthor": "540475ade003a2ec",
+        "listMostPopular": "3e9e2a60a1f83396",
+        "browseTopic": "f8f8c089f8754129",
+        "browseCategory": "690bc3a2184cd3f3",
+        "getRelatedArticles": "af60a06eee1e86e0",
+        "listMagazineIssues": "5d6cfe2afe04ca1a",
+        "getMagazineIssue": "7fb91303db10e307",
+        "listNewsletters": "41175afdc0438f5b",
+        "getNewsletter": "73f35a0abb0201e9",
+        "listPodcasts": "1649b54c9598593a",
+        "getPodcast": "4ac0be69f7ddd4bd"
       }
     },
     "providers.thefork": {
@@ -198342,6 +198632,31 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "findStores": [
+          {
+            "name": "arg",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "state",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getUpgradeOffer": [
           {
             "name": "arg",
@@ -198387,13 +198702,14 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findDevices": "22374559b4824439",
-        "getDevice": "8075a821c72a7680",
-        "listPlans": "459c6c5f2cf945e9",
-        "listDeals": "cc89e87613fe8956",
-        "getUpgradeOffer": "f95e6840ce309369",
-        "signup": "93ebf0d8c9164803",
-        "confirmSignup": "ee7a41bd6a83424c"
+        "findDevices": "d6d312c0558cdc51",
+        "getDevice": "69dc139f9569d424",
+        "listPlans": "0228fcc651cca060",
+        "listDeals": "49a5a51afd0ed138",
+        "findStores": "753d5a5f3920eb33",
+        "getUpgradeOffer": "fd45fb0f99a37e65",
+        "signup": "eef7ec74a2be3e24",
+        "confirmSignup": "530001177f92cb4c"
       }
     },
     "providers.tmz": {

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: f14c24584019702c0dc282527362e13de523459634fd601fabfab32000bd83a9
-// 103 capabilities, 1067 providers, 6676 typed functions, 20 refused.
+// Manifest version: 14581e094e0855705f65173bb7c4b1c92c6e6a486919736ddb60b8e4b6516930
+// 103 capabilities, 1068 providers, 6686 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -62304,7 +62304,8 @@ interface GeniusUserAnnotations {
 
     /**
      * Reads a Genius chart: the top "songs", "albums" or "artists" for a day, week, month or
-     * all_time, optionally by genre ("all", "rap", "pop", "rb", "rock", "country"), 20 per page.
+     * all_time, 20 per page. A genre ("rap", "pop", "rb", "rock", "country") filters only the
+     * "songs" chart; "albums" and "artists" take genre "all".
      */
     getCharts(chart?: "songs" | "albums" | "artists", period?: "day" | "week" | "month" | "all_time", genre?: string, page?: number): Promise<GeniusChart>;
 
@@ -78268,6 +78269,14 @@ interface IrsTaxTopicEntry {
   url: string;
 }
 
+interface IrsItaTopic {
+  title: string;
+  question: string;
+  description: string;
+  section: string | null;
+  url: string;
+}
+
 interface IrsNewsItem {
   title: string;
   url: string;
@@ -78299,6 +78308,13 @@ type IrsTopicRef = string;
      * getTaxTopic.
      */
     listTaxTopics(): Promise<IrsTaxTopicEntry[]>;
+
+    /**
+     * Lists the Interactive Tax Assistant tools on irs.gov/help/ita ("Do I need to file a
+     * return?", "Whom may I claim as a dependent?"): short title, full question, one-line
+     * description, section and url, so a caller can send a person to the right one.
+     */
+    listInteractiveTaxAssistantTopics(): Promise<IrsItaTopic[]>;
 
     /**
      * Lists the IRS news releases irs.gov shows for the current month, newest first: title, url,
@@ -84010,6 +84026,66 @@ interface PuzzleIdArgs {
   id: string;
 }
 
+interface CloudEvalArgs {
+  fen: string;
+  multiPv?: number;
+}
+
+interface LichessCloudEval {
+  fen: string;
+  depth: number | null;
+  knodes: number | null;
+  lines: { moves: string[]; centipawns: number | null; mateIn: number | null }[];
+}
+
+interface MastersExplorerArgs {
+  fen?: string;
+  moves?: number;
+  topGames?: number;
+}
+
+interface LichessMastersPosition {
+  fen: string;
+  opening: { eco: string | null; name: string | null } | null;
+  white: number;
+  draws: number;
+  black: number;
+  moves: { uci: string; san: string; averageRating: number | null; white: number; draws: number; black: number; opening: { eco: string | null; name: string | null } | null }[];
+  topGames: { id: string; white: string | null; whiteRating: number | null; black: string | null; blackRating: number | null; winner: string | null; year: number | null }[];
+}
+
+interface TablebaseArgs {
+  fen: string;
+}
+
+interface LichessTablebase {
+  fen: string;
+  category: string | null;
+  checkmate: boolean;
+  stalemate: boolean;
+  distanceToZeroing: number | null;
+  distanceToMate: number | null;
+  moves: { uci: string; san: string; category: string | null; distanceToZeroing: number | null; distanceToMate: number | null }[];
+}
+
+interface LichessTournament {
+  id: string;
+  url: string;
+  name: string;
+  system: string | null;
+  variant: string | null;
+  rated: boolean;
+  minutes: number | null;
+  clockSeconds: number | null;
+  clockIncrement: number | null;
+  players: number;
+  startsAt: string | null;
+  finishesAt: string | null;
+  frequency: string | null;
+  speed: string | null;
+  winner: string | null;
+}
+
 interface RandomPuzzleArgs {
   theme?: string;
   difficulty?: "easiest" | "easier" | "normal" | "harder" | "hardest";
@@ -84067,6 +84143,32 @@ interface LichessActivityDay {
      * does not exist.
      */
     getUserActivity(args: UsernameArgs): Promise<{ days: LichessActivityDay[] | null }>;
+
+    /**
+     * The cached engine evaluation Lichess holds for a chess position (FEN): search depth and best
+     * lines with score in centipawns or mate-in and the move sequence in UCI. evaluation is null
+     * when nobody has analysed the position.
+     */
+    getCloudEval(args: CloudEvalArgs): Promise<{ evaluation: LichessCloudEval | null }>;
+
+    /**
+     * The master-games opening explorer for a position (default: the start): games won by white,
+     * drawn and won by black, the opening name, each next move with its results and average
+     * rating, and optionally the top master games.
+     */
+    exploreMastersOpening(args: MastersExplorerArgs): Promise<{ position: LichessMastersPosition | null }>;
+
+    /**
+     * Perfect endgame result for a position of 7 pieces or fewer (FEN): win, draw or loss
+     * category, distance to zeroing and to mate, and every legal move with its resulting category.
+     */
+    getTablebase(args: TablebaseArgs): Promise<{ tablebase: LichessTablebase | null }>;
+
+    /**
+     * Lichess arena tournaments right now: created (about to start), started (running) and
+     * finished, each with name, time control, variant, players, start and end time and the winner.
+     */
+    listTournaments(): Promise<{ created: LichessTournament[]; started: LichessTournament[]; finished: LichessTournament[] }>;
 
     /**
      * A fresh Lichess puzzle, optionally of one theme (mateIn2, fork, endgame...) and difficulty
@@ -112740,23 +112842,47 @@ interface RakutenStoreDetail {
   url: string;
 }
 
+interface RakutenCoupon {
+  id: string;
+  title: string; // The offer line, e.g. "Shop 15% off fragrances.".
+  action: string; // "Get Code" or "Get Deal" — the card's button.
+  isCode: boolean; // True when the card hides a code behind a click-through.
+  cashBack: string | null; // Cash back stacked on it, e.g. "6% Cash Back".
+  wasCashBack: string | null; // The usual rate when boosted, e.g. "2%".
+}
+
+interface RakutenStoreCoupons {
+  slug: string;
+  name: string;
+  url: string;
+  coupons: RakutenCoupon[];
+}
+
   /**
    * Rakuten (formerly Ebates), the US cash-back shopping portal — find which stores Rakuten pays
    * cash back at and the current rate for each, then read one store's offer.
    */
   interface Unit {
     /**
+     * Reads one Rakuten store page — the store's name and today's cash-back rate. Takes the slug
+     * or url `search` returns.
+     */
+    getStore(ref: string): Promise<RakutenStoreDetail>;
+
+    /**
+     * Lists the coupon and deal cards Rakuten shows on one store's page (offer line, whether it is
+     * a code, the cash-back rate stacked on it). The code itself is revealed only after a
+     * click-through, so it is not returned. A store with no offers returns an empty list. Takes
+     * the slug or url `search` returns.
+     */
+    listStoreCoupons(ref: string): Promise<RakutenStoreCoupons>;
+
+    /**
      * Searches Rakuten's store directory by store or brand name the way its search box does and
      * returns each matching store with its current cash-back rate, offer line, logo and Rakuten
      * url.
      */
     search(args: RakutenSearchArgs): Promise<RakutenSearchResult>;
-
-    /**
-     * Reads one Rakuten store page — the store's name and today's cash-back rate. Takes the slug
-     * or url `search` returns.
-     */
-    getStore(ref: string): Promise<RakutenStoreDetail>;
   }
 }
 
@@ -119711,6 +119837,80 @@ interface seatgeekOrder {
      * throws rather than guess.
      */
     getOrder(args: GetOrderArgs, opts?: ConnectionOption): Promise<seatgeekOrder>;
+  }
+}
+
+declare namespace BowmarkProvider_seats_aero {
+  // ── seats.aero — the unit's own declarations, verbatim ──
+interface SeatsAeroCabin {
+  available: boolean; // false = no award seen in this cabin
+  miles: number | null; // points for one passenger, one way
+  taxes: number | null; // taxes and fees in feeCurrency major units
+  airlines: string[]; // marketing airlines
+  directAirlines: string[]; // airlines with a nonstop award; empty = connecting only
+  direct: boolean;
+  seatsLeft: number | null; // null when the program does not report it
+}
+
+interface SeatsAeroAvailability {
+  id: string; // seats.aero availability id
+  date: string; // departure date, YYYY-MM-DD
+  origin: string;
+  destination: string;
+  program: string;
+  lastSeenHoursAgo: number | null; // seats.aero is a cache: hours since this was last seen
+  feeCurrency: string | null;
+  economy: SeatsAeroCabin;
+  premium: SeatsAeroCabin;
+  business: SeatsAeroCabin;
+  first: SeatsAeroCabin;
+}
+
+interface SeatsAeroSearchResult {
+  program: string;
+  origin: string;
+  destination: string | null; // null = any destination
+  total: number; // dates matching on the site before limit; with a cabin filter, matches among the rows scanned
+  results: SeatsAeroAvailability[];
+  warnings: string[]; // what this answer lacks (a cabin scan cut at 1,000 rows); empty when whole
+}
+
+interface SearchAwardSpaceArgs {
+  program: string; // seats.aero program key: united, aeroplan, alaska, american, delta, flyingblue, virginatlantic, british, qantas, singapore, emirates, turkish, lifemiles, jetblue, … (an unknown key is refused with the full list)
+  origin: string; // 3-letter IATA airport
+  destination?: string; // 3-letter IATA airport; omit for anywhere
+  cabin?: "economy" | "premium" | "business" | "first"; // keep only dates with an award in this cabin
+  directOnly?: boolean; // nonstop awards only
+  limit?: number; // default 25, max 100
+}
+
+interface GetRouteAvailabilityArgs {
+  program: string; // seats.aero program key
+  origin: string; // 3-letter IATA airport
+  destination: string; // 3-letter IATA airport
+  cabin?: "economy" | "premium" | "business" | "first"; // keep only dates with an award in this cabin
+  directOnly?: boolean;
+  limit?: number; // default 100 (the whole 60 days)
+}
+
+  /**
+   * Award flight availability from seats.aero: miles, taxes and seats per cabin for ~35
+   * frequent-flyer programs over the next 60 days. No account.
+   */
+  interface Unit {
+    /**
+     * Reads one route's award calendar on seats.aero for one program: every date in the next 60
+     * days with miles, taxes, airlines, nonstop flag and seats left per cabin. Read-only.
+     */
+    getRouteAvailability(args: GetRouteAvailabilityArgs): Promise<SeatsAeroSearchResult>;
+
+    /**
+     * Searches seats.aero's cached award-seat availability for one program (united, aeroplan,
+     * alaska, american, flyingblue and ~30 more) from an origin airport, to one destination or
+     * anywhere, over the next 60 days: per date the miles, taxes, airlines, nonstop flag and seats
+     * left for economy, premium, business and first. Read-only.
+     */
+    searchAwardSpace(args: SearchAwardSpaceArgs): Promise<SeatsAeroSearchResult>;
   }
 }
 
@@ -134466,6 +134666,29 @@ interface AtlanticRabbithole {
   questions: { id: string; question: string; answer: string; hint: string | null; wrongChoices: string[] }[];
 }
 
+interface AtlanticCrosswordClue {
+  number: number;
+  clue: string;
+  length: number;
+  row: number; // 0-based start row
+  col: number; // 0-based start column
+}
+
+interface AtlanticCrossword {
+  puzzleId: string; // e.g. atlantic_20261203
+  title: string;
+  author: string | null;
+  copyright: string | null;
+  publishedAt: string | null;
+  width: number;
+  height: number;
+  grid: string[]; // rows; # is a black square, . an empty cell
+  solution: string[] | null; // filled rows, only with includeSolution
+  across: AtlanticCrosswordClue[];
+  down: AtlanticCrosswordClue[];
+  url: string;
+}
+
   /**
    * The Atlantic magazine: read stories in full, browse sections, writers, magazine issues,
    * newsletters, podcasts and the daily games; saved stories, followed topics, gift links,
@@ -134511,6 +134734,12 @@ interface AtlanticRabbithole {
      * limit and startDate.
      */
     getBracketCity(args: {limit?: number, startDate?: string}): Promise<{ results: AtlanticBracketCityPuzzle[]; returned: number }>;
+
+    /**
+     * Reads The Atlantic's daily crossword: grid, numbered clues with lengths and start cells.
+     * Optional date (YYYY-MM-DD, default latest) and includeSolution.
+     */
+    getCrossword(args: {date?: string, includeSolution?: boolean}): Promise<AtlanticCrossword>;
 
     /** Reads a Rabbithole trivia puzzle (today's, or by id): its questions, answers and hints. */
     getRabbithole(id: string | {id: string}): Promise<AtlanticRabbithole>;
@@ -137758,6 +137987,26 @@ interface TmobileDealList {
   warnings: string[];
 }
 
+interface TmobileStore {
+  id: string;
+  name: string;
+  type: string | null;
+  address: string;
+  phone: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  distanceMiles: number | null;
+  openNow: boolean | null;
+  hoursToday: Record<string, string>;
+  services: string[];
+}
+
+interface TmobileStoreList {
+  stores: TmobileStore[];
+  total: number;
+  warnings: string[];
+}
+
   /**
    * t-mobile.com's own device-page pricing call — real list price, real monthly financing, and
    * the site's own per-trade-in-device credit tiers, read through a real browser session (the
@@ -137792,6 +138041,12 @@ interface TmobileDealList {
      * terms, optionally narrowed by section.
      */
     listDeals(arg: {section?: string}): Promise<TmobileDealList>;
+
+    /**
+     * Finds T-Mobile stores in a city (first 20, by distance from the city centre) with address,
+     * phone, hours, coordinates and services.
+     */
+    findStores(arg: {state: string, city: string}): Promise<TmobileStoreList>;
 
     /**
      * Reads one t-mobile.com device page's own pricing call (list price, monthly financing, and
@@ -633077,6 +633332,7 @@ interface BowmarkProviders {
   seakeeper: BowmarkProvider_seakeeper.Unit;
   sears: BowmarkProvider_sears.Unit;
   seatgeek: BowmarkProvider_seatgeek.Unit;
+  seats_aero: BowmarkProvider_seats_aero.Unit;
   seblabs: BowmarkProvider_seblabs.Unit;
   sec_edgar: BowmarkProvider_sec_edgar.Unit;
   secondswing: BowmarkProvider_secondswing.Unit;

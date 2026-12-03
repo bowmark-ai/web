@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: f14c24584019702c0dc282527362e13de523459634fd601fabfab32000bd83a9
-# 103 capabilities, 1067 providers, 6648 typed functions, 20 refused.
+# Manifest version: 14581e094e0855705f65173bb7c4b1c92c6e6a486919736ddb60b8e4b6516930
+# 103 capabilities, 1068 providers, 6658 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -50656,6 +50656,13 @@ class Prv_irs_IrsTaxTopicEntry_Out(TypedDict):
     title: str
     url: str
 
+class Prv_irs_IrsItaTopic_Out(TypedDict):
+    title: str
+    question: str
+    description: str
+    section: str | None
+    url: str
+
 class Prv_irs_IrsNewsItem_Out(TypedDict):
     title: str
     url: str
@@ -54483,6 +54490,111 @@ class Prv_lichess_LichessActivityDay_Out_followedBy_Out(TypedDict):
 class Prv_lichess_LichessActivityDay_Out_following_Out(TypedDict):
     count: float
     ids: list[str]
+
+class Prv_lichess_CloudEvalArgs_In(TypedDict):
+    fen: str
+    multiPv: NotRequired[float]
+
+class Prv_lichess_getCloudEval_return_Out(TypedDict):
+    evaluation: Prv_lichess_LichessCloudEval_Out | None
+
+class Prv_lichess_LichessCloudEval_Out(TypedDict):
+    fen: str
+    depth: float | None
+    knodes: float | None
+    lines: list[Prv_lichess_LichessCloudEval_Out_lines_item_Out]
+
+class Prv_lichess_LichessCloudEval_Out_lines_item_Out(TypedDict):
+    moves: list[str]
+    centipawns: float | None
+    mateIn: float | None
+
+class Prv_lichess_MastersExplorerArgs_In(TypedDict):
+    fen: NotRequired[str]
+    moves: NotRequired[float]
+    topGames: NotRequired[float]
+
+class Prv_lichess_exploreMastersOpening_return_Out(TypedDict):
+    position: Prv_lichess_LichessMastersPosition_Out | None
+
+class Prv_lichess_LichessMastersPosition_Out(TypedDict):
+    fen: str
+    opening: Prv_lichess_LichessMastersPosition_Out_opening_u0_Out | None
+    white: float
+    draws: float
+    black: float
+    moves: list[Prv_lichess_LichessMastersPosition_Out_moves_item_Out]
+    topGames: list[Prv_lichess_LichessMastersPosition_Out_topGames_item_Out]
+
+class Prv_lichess_LichessMastersPosition_Out_opening_u0_Out(TypedDict):
+    eco: str | None
+    name: str | None
+
+class Prv_lichess_LichessMastersPosition_Out_moves_item_Out(TypedDict):
+    uci: str
+    san: str
+    averageRating: float | None
+    white: float
+    draws: float
+    black: float
+    opening: Prv_lichess_LichessMastersPosition_Out_moves_item_Out_opening_u0_Out | None
+
+class Prv_lichess_LichessMastersPosition_Out_moves_item_Out_opening_u0_Out(TypedDict):
+    eco: str | None
+    name: str | None
+
+class Prv_lichess_LichessMastersPosition_Out_topGames_item_Out(TypedDict):
+    id: str
+    white: str | None
+    whiteRating: float | None
+    black: str | None
+    blackRating: float | None
+    winner: str | None
+    year: float | None
+
+class Prv_lichess_TablebaseArgs_In(TypedDict):
+    fen: str
+
+class Prv_lichess_getTablebase_return_Out(TypedDict):
+    tablebase: Prv_lichess_LichessTablebase_Out | None
+
+class Prv_lichess_LichessTablebase_Out(TypedDict):
+    fen: str
+    category: str | None
+    checkmate: bool
+    stalemate: bool
+    distanceToZeroing: float | None
+    distanceToMate: float | None
+    moves: list[Prv_lichess_LichessTablebase_Out_moves_item_Out]
+
+class Prv_lichess_LichessTablebase_Out_moves_item_Out(TypedDict):
+    uci: str
+    san: str
+    category: str | None
+    distanceToZeroing: float | None
+    distanceToMate: float | None
+
+class Prv_lichess_listTournaments_return_Out(TypedDict):
+    created: list[Prv_lichess_LichessTournament_Out]
+    started: list[Prv_lichess_LichessTournament_Out]
+    finished: list[Prv_lichess_LichessTournament_Out]
+
+class Prv_lichess_LichessTournament_Out(TypedDict):
+    id: str
+    url: str
+    name: str
+    system: str | None
+    variant: str | None
+    rated: bool
+    minutes: float | None
+    clockSeconds: float | None
+    clockIncrement: float | None
+    players: float
+    startsAt: str | None
+    finishesAt: str | None
+    frequency: str | None
+    speed: str | None
+    winner: str | None
 
 class Prv_lichess_RandomPuzzleArgs_In(TypedDict):
     theme: NotRequired[str]
@@ -72895,6 +73007,27 @@ class Prv_raisingcanes_LocationHours_Out(TypedDict):
     opens: str
     closes: str
 
+class Prv_rakuten_RakutenStoreDetail_Out(TypedDict):
+    slug: str
+    name: str
+    cashBack: str | None
+    headline: str | None
+    url: str
+
+class Prv_rakuten_RakutenStoreCoupons_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    coupons: list[Prv_rakuten_RakutenCoupon_Out]
+
+class Prv_rakuten_RakutenCoupon_Out(TypedDict):
+    id: str
+    title: str
+    action: str
+    isCode: bool
+    cashBack: str | None
+    wasCashBack: str | None
+
 class Prv_rakuten_RakutenSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -72911,13 +73044,6 @@ class Prv_rakuten_RakutenStore_Out(TypedDict):
     cashBack: str
     offer: str
     logoUrl: str | None
-    url: str
-
-class Prv_rakuten_RakutenStoreDetail_Out(TypedDict):
-    slug: str
-    name: str
-    cashBack: str | None
-    headline: str | None
     url: str
 
 class Prv_recreation_gov_SearchCampgroundsArgs_In(TypedDict):
@@ -77736,6 +77862,52 @@ class Prv_seatgeek_seatgeekOrder_Out_event_Out(TypedDict):
 
 class Prv_seatgeek_GetOrderArgs_In(TypedDict):
     id: float
+
+class Prv_seats_aero_GetRouteAvailabilityArgs_In(TypedDict):
+    program: str
+    origin: str
+    destination: str
+    cabin: NotRequired[Literal["economy"] | Literal["premium"] | Literal["business"] | Literal["first"]]
+    directOnly: NotRequired[bool]
+    limit: NotRequired[float]
+
+class Prv_seats_aero_SeatsAeroSearchResult_Out(TypedDict):
+    program: str
+    origin: str
+    destination: str | None
+    total: float
+    results: list[Prv_seats_aero_SeatsAeroAvailability_Out]
+    warnings: list[str]
+
+class Prv_seats_aero_SeatsAeroAvailability_Out(TypedDict):
+    id: str
+    date: str
+    origin: str
+    destination: str
+    program: str
+    lastSeenHoursAgo: float | None
+    feeCurrency: str | None
+    economy: Prv_seats_aero_SeatsAeroCabin_Out
+    premium: Prv_seats_aero_SeatsAeroCabin_Out
+    business: Prv_seats_aero_SeatsAeroCabin_Out
+    first: Prv_seats_aero_SeatsAeroCabin_Out
+
+class Prv_seats_aero_SeatsAeroCabin_Out(TypedDict):
+    available: bool
+    miles: float | None
+    taxes: float | None
+    airlines: list[str]
+    directAirlines: list[str]
+    direct: bool
+    seatsLeft: float | None
+
+class Prv_seats_aero_SearchAwardSpaceArgs_In(TypedDict):
+    program: str
+    origin: str
+    destination: NotRequired[str]
+    cabin: NotRequired[Literal["economy"] | Literal["premium"] | Literal["business"] | Literal["first"]]
+    directOnly: NotRequired[bool]
+    limit: NotRequired[float]
 
 class Prv_seblabs_SeblabsDemo_Out(TypedDict):
     mode: Literal["illustrative"]
@@ -87870,6 +88042,31 @@ class Prv_theatlantic_AtlanticBracketCityPuzzle_Out(TypedDict):
     completionText: str | None
     completionUrl: str | None
 
+class Prv_theatlantic_getCrossword_args_In(TypedDict):
+    date: NotRequired[str]
+    includeSolution: NotRequired[bool]
+
+class Prv_theatlantic_AtlanticCrossword_Out(TypedDict):
+    puzzleId: str
+    title: str
+    author: str | None
+    copyright: str | None
+    publishedAt: str | None
+    width: float
+    height: float
+    grid: list[str]
+    solution: list[str] | None
+    across: list[Prv_theatlantic_AtlanticCrosswordClue_Out]
+    down: list[Prv_theatlantic_AtlanticCrosswordClue_Out]
+    url: str
+
+class Prv_theatlantic_AtlanticCrosswordClue_Out(TypedDict):
+    number: float
+    clue: str
+    length: float
+    row: float
+    col: float
+
 class Prv_theatlantic_getRabbithole_id_u1_In(TypedDict):
     id: str
 
@@ -89972,6 +90169,28 @@ class Prv_tmobile_TmobileDeal_Out(TypedDict):
     details: str | None
     url: str | None
     terms: str | None
+
+class Prv_tmobile_findStores_arg_In(TypedDict):
+    state: str
+    city: str
+
+class Prv_tmobile_TmobileStoreList_Out(TypedDict):
+    stores: list[Prv_tmobile_TmobileStore_Out]
+    total: float
+    warnings: list[str]
+
+class Prv_tmobile_TmobileStore_Out(TypedDict):
+    id: str
+    name: str
+    type: str | None
+    address: str
+    phone: str | None
+    latitude: float | None
+    longitude: float | None
+    distanceMiles: float | None
+    openNow: bool | None
+    hoursToday: Mapping[str, str]
+    services: list[str]
 
 class Prv_tmobile_getUpgradeOffer_arg_In(TypedDict):
     devicePath: str
@@ -124224,8 +124443,8 @@ class Prv_genius(Protocol):
 
     async def getCharts(self, chart: Literal["songs"] | Literal["albums"] | Literal["artists"] | None = None, period: Literal["day"] | Literal["week"] | Literal["month"] | Literal["all_time"] | None = None, genre: str | None = None, page: float | None = None, /) -> Prv_genius_GeniusChart_Out:
         """Reads a Genius chart: the top "songs", "albums" or "artists" for a day, week, month or
-        all_time, optionally by genre ("all", "rap", "pop", "rb", "rock", "country"), 20 per
-        page.
+        all_time, 20 per page. A genre ("rap", "pop", "rb", "rock", "country") filters only the
+        "songs" chart; "albums" and "artists" take genre "all".
         """
 
     async def getArtist(self, artist: str | float, /) -> Prv_genius_GeniusArtist_Out:
@@ -129669,6 +129888,12 @@ class Prv_irs(Protocol):
         getTaxTopic.
         """
 
+    async def listInteractiveTaxAssistantTopics(self, /) -> list[Prv_irs_IrsItaTopic_Out]:
+        """Lists the Interactive Tax Assistant tools on irs.gov/help/ita ("Do I need to file a
+        return?", "Whom may I claim as a dependent?"): short title, full question, one-line
+        description, section and url, so a caller can send a person to the right one.
+        """
+
     async def listNewsReleases(self, /) -> list[Prv_irs_IrsNewsItem_Out]:
         """Lists the IRS news releases irs.gov shows for the current month, newest first: title,
         url, release id (IR-2026-144), date and one-line summary.
@@ -131395,6 +131620,30 @@ class Prv_lichess(Protocol):
         """A player's recent activity feed, day by day: games per time control with rating before
         and after, puzzle scores, tournaments entered, follows and posts. days is null when the
         account does not exist.
+        """
+
+    async def getCloudEval(self, args: Prv_lichess_CloudEvalArgs_In, /) -> Prv_lichess_getCloudEval_return_Out:
+        """The cached engine evaluation Lichess holds for a chess position (FEN): search depth and
+        best lines with score in centipawns or mate-in and the move sequence in UCI. evaluation
+        is null when nobody has analysed the position.
+        """
+
+    async def exploreMastersOpening(self, args: Prv_lichess_MastersExplorerArgs_In, /) -> Prv_lichess_exploreMastersOpening_return_Out:
+        """The master-games opening explorer for a position (default: the start): games won by
+        white, drawn and won by black, the opening name, each next move with its results and
+        average rating, and optionally the top master games.
+        """
+
+    async def getTablebase(self, args: Prv_lichess_TablebaseArgs_In, /) -> Prv_lichess_getTablebase_return_Out:
+        """Perfect endgame result for a position of 7 pieces or fewer (FEN): win, draw or loss
+        category, distance to zeroing and to mate, and every legal move with its resulting
+        category.
+        """
+
+    async def listTournaments(self, /) -> Prv_lichess_listTournaments_return_Out:
+        """Lichess arena tournaments right now: created (about to start), started (running) and
+        finished, each with name, time control, variant, players, start and end time and the
+        winner.
         """
 
     async def getRandomPuzzle(self, args: Prv_lichess_RandomPuzzleArgs_In, /) -> Prv_lichess_getRandomPuzzle_return_Out:
@@ -141164,15 +141413,22 @@ class Prv_rakuten(Protocol):
     pays cash back at and the current rate for each, then read one store's offer.
     """
 
+    async def getStore(self, ref: str, /) -> Prv_rakuten_RakutenStoreDetail_Out:
+        """Reads one Rakuten store page — the store's name and today's cash-back rate. Takes the
+        slug or url `search` returns.
+        """
+
+    async def listStoreCoupons(self, ref: str, /) -> Prv_rakuten_RakutenStoreCoupons_Out:
+        """Lists the coupon and deal cards Rakuten shows on one store's page (offer line, whether
+        it is a code, the cash-back rate stacked on it). The code itself is revealed only after
+        a click-through, so it is not returned. A store with no offers returns an empty list.
+        Takes the slug or url `search` returns.
+        """
+
     async def search(self, args: Prv_rakuten_RakutenSearchArgs_In, /) -> Prv_rakuten_RakutenSearchResult_Out:
         """Searches Rakuten's store directory by store or brand name the way its search box does
         and returns each matching store with its current cash-back rate, offer line, logo and
         Rakuten url.
-        """
-
-    async def getStore(self, ref: str, /) -> Prv_rakuten_RakutenStoreDetail_Out:
-        """Reads one Rakuten store page — the store's name and today's cash-back rate. Takes the
-        slug or url `search` returns.
         """
 
 class Prv_recreation_gov(Protocol):
@@ -143509,6 +143765,23 @@ class Prv_seatgeek(Protocol):
         THE CALLER'S SEATGEEK SIGN-IN, same door as listTrackedEvents. With one, the sign-in is
         confirmed, but the order-detail read has never been measured signed-in, so the call
         still throws rather than guess.
+        """
+
+class Prv_seats_aero(Protocol):
+    """Award flight availability from seats.aero: miles, taxes and seats per cabin for ~35
+    frequent-flyer programs over the next 60 days. No account.
+    """
+
+    async def getRouteAvailability(self, args: Prv_seats_aero_GetRouteAvailabilityArgs_In, /) -> Prv_seats_aero_SeatsAeroSearchResult_Out:
+        """Reads one route's award calendar on seats.aero for one program: every date in the next
+        60 days with miles, taxes, airlines, nonstop flag and seats left per cabin. Read-only.
+        """
+
+    async def searchAwardSpace(self, args: Prv_seats_aero_SearchAwardSpaceArgs_In, /) -> Prv_seats_aero_SeatsAeroSearchResult_Out:
+        """Searches seats.aero's cached award-seat availability for one program (united, aeroplan,
+        alaska, american, flyingblue and ~30 more) from an origin airport, to one destination or
+        anywhere, over the next 60 days: per date the miles, taxes, airlines, nonstop flag and
+        seats left for economy, premium, business and first. Read-only.
         """
 
 class Prv_seblabs(Protocol):
@@ -147927,6 +148200,11 @@ class Prv_theatlantic(Protocol):
         Optional limit and startDate.
         """
 
+    async def getCrossword(self, args: Prv_theatlantic_getCrossword_args_In, /) -> Prv_theatlantic_AtlanticCrossword_Out:
+        """Reads The Atlantic's daily crossword: grid, numbered clues with lengths and start cells.
+        Optional date (YYYY-MM-DD, default latest) and includeSolution.
+        """
+
     async def getRabbithole(self, id: str | Prv_theatlantic_getRabbithole_id_u1_In, /) -> Prv_theatlantic_AtlanticRabbithole_Out:
         """Reads a Rabbithole trivia puzzle (today's, or by id): its questions, answers and hints."""
 
@@ -149202,6 +149480,11 @@ class Prv_tmobile(Protocol):
         """Lists T-Mobile's current deals from its offers page (phones, smartwatches, tablets,
         accessories, switching offers) with the headline, details, product link and fine-print
         terms, optionally narrowed by section.
+        """
+
+    async def findStores(self, arg: Prv_tmobile_findStores_arg_In, /) -> Prv_tmobile_TmobileStoreList_Out:
+        """Finds T-Mobile stores in a city (first 20, by distance from the city centre) with
+        address, phone, hours, coordinates and services.
         """
 
     async def getUpgradeOffer(self, arg: Prv_tmobile_getUpgradeOffer_arg_In, /) -> Prv_tmobile_TmobileUpgradeOffer_Out:
@@ -156918,6 +157201,7 @@ class BowmarkProviders(Protocol):
     seakeeper: Prv_seakeeper
     sears: Prv_sears
     seatgeek: Prv_seatgeek
+    seats_aero: Prv_seats_aero
     seblabs: Prv_seblabs
     sec_edgar: Prv_sec_edgar
     secondswing: Prv_secondswing
