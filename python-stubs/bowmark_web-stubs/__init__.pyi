@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: bc322ec0bf7e234475b6211f4b3c7e50a6f109a2de76e1a4125f38b6ded450a2
-# 103 capabilities, 1044 providers, 6519 typed functions, 20 refused.
+# Manifest version: c77d68d4da42bc62a41dd29037d2fd8fba17d4fbe092d4902dc43e6830c8ef51
+# 103 capabilities, 1048 providers, 6551 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -13163,6 +13163,14 @@ class Prv_biblegateway_Newsletter_Out(TypedDict):
     description: str
     category: str
 
+class Prv_biblegateway_SubscribeNewsletterArgs_In(TypedDict):
+    email: str
+    newsletters: Sequence[str]
+
+class Prv_biblegateway_NewsletterSubscribed_Out(TypedDict):
+    email: str
+    newsletters: list[str]
+
 class Prv_biblegateway_GetVerseAcrossVersionsArgs_In(TypedDict):
     reference: str
 
@@ -19735,7 +19743,7 @@ class Prv_cbsnews_unsubscribeFromNewsletter_return_Out(TypedDict):
     ok: bool
 
 class Prv_cbsnews_GetLiveUpdatesArgs_In(TypedDict):
-    url: str
+    url: NotRequired[str]
     limit: NotRequired[float]
 
 class Prv_cbsnews_CbsNewsLiveUpdates_Out(TypedDict):
@@ -21243,6 +21251,14 @@ class Prv_chesmar_ChesmarQuickMoveInHome_Out(TypedDict):
     baths: float | None
     sqft: float | None
     garage: str | None
+    url: str
+
+class Prv_chess_com_listMyFriends_return_Out(TypedDict):
+    friends: list[Prv_chess_com_listMyFriends_return_Out_friends_item_Out]
+    total: float
+
+class Prv_chess_com_listMyFriends_return_Out_friends_item_Out(TypedDict):
+    username: str
     url: str
 
 class Prv_chess_com_getMyProfile_args_In(TypedDict):
@@ -25588,6 +25604,11 @@ class Prv_craigslist_CraigslistSavedSearches_Out_searches_item_Out(TypedDict):
     name: str
     url: str
 
+class Prv_craigslist_CraigslistAddFavoriteResult_Out(TypedDict):
+    url: str
+    favorited: bool
+    warnings: list[str]
+
 class Prv_craigslist_CraigslistSearchArgs_In(TypedDict):
     query: NotRequired[str]
     area: NotRequired[str]
@@ -26385,6 +26406,20 @@ class Prv_dailymail_DailymailGame_Out(TypedDict):
     url: str
     image: str | None
     label: str | None
+
+class Prv_dailymail_DailymailCurrentUser_Out(TypedDict):
+    userId: str
+    displayName: str | None
+    accountId: str | None
+
+class Prv_dailymail_ListMyCommentsArgs_In(TypedDict):
+    limit: NotRequired[float]
+
+class Prv_dailymail_DailymailMyComments_Out(TypedDict):
+    userId: str
+    total: float
+    comments: list[Prv_dailymail_DailymailComment_Out]
+    warnings: list[str]
 
 class Prv_dailymail_ListColumnistsArgs_In(TypedDict):
     query: NotRequired[str]
@@ -29234,6 +29269,19 @@ class Prv_discogs_DiscogsReleaseListing_Out(TypedDict):
     currency: str | None
     shipping: str | None
     url: str | None
+
+class Prv_discogs_DiscogsSalesSummary_Out(TypedDict):
+    releaseId: float
+    lastSold: str | None
+    lowest: Prv_discogs_DiscogsSalePrice_Out | None
+    median: Prv_discogs_DiscogsSalePrice_Out | None
+    highest: Prv_discogs_DiscogsSalePrice_Out | None
+    warnings: list[str]
+
+class Prv_discogs_DiscogsSalePrice_Out(TypedDict):
+    text: str
+    value: float | None
+    symbol: str | None
 
 class Prv_discogs_DiscogsMarketplaceSearchArgs_In(TypedDict):
     query: str
@@ -36422,6 +36470,64 @@ class Prv_fbsappliance_FbsapplianceSearchResult_Out(TypedDict):
     availableAt: str | None
     url: str
 
+class Prv_fec_ListCandidatesArgs_In(TypedDict):
+    electionYear: NotRequired[float]
+    party: NotRequired[str]
+    office: NotRequired[str]
+    state: NotRequired[str]
+    name: NotRequired[str]
+    filedSince: NotRequired[str]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_fec_ListCandidatesResult_Out(TypedDict):
+    candidates: list[Prv_fec_FecCandidate_Out]
+    duplicatesMerged: float
+    page: float
+    totalPages: float
+    totalRows: float
+
+class Prv_fec_FecCandidate_Out(TypedDict):
+    candidateIds: list[str]
+    name: str
+    party: str | None
+    office: str
+    state: str
+    district: str | None
+    incumbentStatus: str | None
+    electionYears: list[float]
+    firstFileDate: str | None
+    lastFileDate: str | None
+    principalCommittees: list[Prv_fec_FecCandidate_Out_principalCommittees_item_Out]
+
+class Prv_fec_FecCandidate_Out_principalCommittees_item_Out(TypedDict):
+    committeeId: str
+    name: str
+    treasurer: str | None
+
+class Prv_fec_GetCandidateArgs_In(TypedDict):
+    candidateId: str
+
+class Prv_fec_GetCandidateResult_Out(TypedDict):
+    candidateId: str
+    name: str
+    party: str | None
+    office: str
+    state: str
+    district: str | None
+    incumbentStatus: str | None
+    electionYears: list[float]
+    address: str | None
+    committees: list[Prv_fec_FecCommittee_Out]
+
+class Prv_fec_FecCommittee_Out(TypedDict):
+    committeeId: str
+    name: str
+    treasurer: str | None
+    email: str | None
+    website: str | None
+    address: str | None
+
 class Prv_fedex_getRate_args_In(TypedDict):
     fromZip: str
     toZip: str
@@ -39763,6 +39869,12 @@ class Prv_geico_GeicoAgentDetails_Out(TypedDict):
 class Prv_geico_GeicoAgentSearch_Out_searchedFrom_Out(TypedDict):
     latitude: float
     longitude: float
+
+class Prv_genius_GeniusWriteResult_Out(TypedDict):
+    action: str
+    target: float | None
+    id: float | None
+    url: str | None
 
 class Prv_genius_GeniusArticle_Out(TypedDict):
     id: float
@@ -46374,6 +46486,46 @@ class Prv_ihg_ihgRow_Out_highestCashOnlyCost_u0_Out(TypedDict):
     baseAmount: str
     ratePlanType: str | None
 
+class Prv_ihg_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_ihg_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_ihg_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_ihg_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_ihg_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_ihg_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_ihg_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_ihg_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_ikea_SearchProductsArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -50485,6 +50637,37 @@ class Prv_joycefactorydirect_JoyceCalculatorOption_Out(TypedDict):
     label: str
     answerId: str
 
+class Prv_juicebox_JuiceboxApproveArgs_In(TypedDict):
+    project: str
+    leadId: str
+    reason: NotRequired[str]
+
+class Prv_juicebox_JuiceboxLeadDecision_Out(TypedDict):
+    project: str
+    leadId: str
+    status: Literal["approved"] | Literal["disapproved"]
+
+class Prv_juicebox_JuiceboxListArgs_u1_In(TypedDict):
+    project: str
+
+class Prv_juicebox_JuiceboxPendingLeads_Out(TypedDict):
+    project: str
+    leads: list[Prv_juicebox_JuiceboxLead_Out]
+
+class Prv_juicebox_JuiceboxLead_Out(TypedDict):
+    leadId: str
+    name: str | None
+    title: str | None
+    company: str | None
+    location: str | None
+    linkedinUrl: str | None
+    assessment: Mapping[str, Any] | None
+
+class Prv_juicebox_JuiceboxRejectArgs_In(TypedDict):
+    project: str
+    leadId: str
+    reason: str
+
 class Prv_junkluggers_findFranchise_args_In(TypedDict):
     zip: str
 
@@ -51646,6 +51829,7 @@ class Prv_kick_KickVideo_Out_category_Out(TypedDict):
 
 class Prv_kick_getPlayback_args_In(TypedDict):
     video: str
+    channel: NotRequired[str]
 
 class Prv_kick_KickPlayback_Out(TypedDict):
     kind: Literal["channel"] | Literal["vod"]
@@ -51676,6 +51860,7 @@ class Prv_kick_KickPlayback_Out_embed_u0_Out(TypedDict):
 
 class Prv_kick_KickGetVideoArgs_In(TypedDict):
     video: str
+    channel: NotRequired[str]
 
 class Prv_kick_KickGetCategoryArgs_In(TypedDict):
     category: str
@@ -51924,6 +52109,13 @@ class Prv_kick_KickUpdateProfileArgs_In(TypedDict):
 class Prv_kick_KickUpdateProfileResult_Out(TypedDict):
     updated: list[str]
 
+class Prv_kick_KickUpdateProfilePictureArgs_In(TypedDict):
+    imageBase64: str
+    contentType: Literal["image/jpeg"] | Literal["image/png"]
+
+class Prv_kick_KickUpdateProfilePictureResult_Out(TypedDict):
+    profilePicUrl: NotRequired[str]
+
 class Prv_kick_KickUpdateStreamInfoArgs_In(TypedDict):
     channel: str
     title: NotRequired[str]
@@ -51991,6 +52183,58 @@ class Prv_kijiji_KijijiListing_Out(TypedDict):
     sponsored: bool
     posterId: str | None
     attributes: Mapping[str, list[str]]
+
+class Prv_kilimall_KilimallSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_kilimall_KilimallSearchResult_Out(TypedDict):
+    query: str
+    page: float
+    total: float | None
+    items: list[Prv_kilimall_KilimallSearchItem_Out]
+    url: str
+
+class Prv_kilimall_KilimallSearchItem_Out(TypedDict):
+    id: str
+    title: str
+    price: float | None
+    maxPrice: float | None
+    listPrice: float | None
+    currency: Literal["KES"]
+    rating: float | None
+    reviewCount: float | None
+    image: str | None
+    url: str
+    deliveryTags: list[str]
+
+class Prv_kilimall_KilimallListing_Out(TypedDict):
+    id: str
+    title: str
+    description: str | None
+    brand: str | None
+    price: float | None
+    currency: str
+    availability: str | None
+    rating: float | None
+    reviewCount: float | None
+    imageUrls: list[str]
+    categories: list[str]
+    attributes: Mapping[str, list[str]]
+    variants: list[Prv_kilimall_KilimallVariant_Out]
+    storeId: str | None
+    whatsInTheBox: str | None
+    shipsFrom: str | None
+    returnDays: float | None
+    warrantyDays: float | None
+    url: str
+
+class Prv_kilimall_KilimallVariant_Out(TypedDict):
+    skuId: str
+    spec: str | None
+    price: float | None
+    listPrice: float | None
+    onSale: bool
 
 class Prv_kingsdown_KingsdownGetBedMatchResultArgs_In(TypedDict):
     name: str
@@ -68740,6 +68984,63 @@ class Prv_primestudentlets_PrimeListingSummary_Out(TypedDict):
     priceAmount: float | None
     photo: str | None
 
+class Prv_primor_searchProducts_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_primor_PrimorSearchPage_Out(TypedDict):
+    results: list[Prv_primor_PrimorSearchHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_primor_PrimorSearchHit_Out(TypedDict):
+    productId: str
+    title: str
+    brand: str | None
+    url: str
+    price: float | None
+    discount: str | None
+    size: str | None
+    variantCount: float | None
+    rating: float | None
+    reviewCount: float | None
+    inStock: bool | None
+    categories: list[str]
+    image: str | None
+    variants: list[Prv_primor_PrimorVariant_Out]
+
+class Prv_primor_PrimorVariant_Out(TypedDict):
+    sku: str | None
+    size: str | None
+    price: float | None
+    regularPrice: float | None
+    discount: str | None
+    inStock: bool | None
+    gtin: str | None
+    unitPrice: str | None
+    url: str | None
+    image: str | None
+
+class Prv_primor_getProduct_args_In(TypedDict):
+    url: str
+
+class Prv_primor_PrimorProduct_Out(TypedDict):
+    url: str
+    name: str
+    brand: str | None
+    category: str | None
+    sku: str | None
+    description: str | None
+    currency: str
+    minPrice: float | None
+    maxPrice: float | None
+    inStock: bool
+    image: str | None
+    variants: list[Prv_primor_PrimorVariant_Out]
+
 class Prv_printful_PrintfulOrder_Out(TypedDict):
     id: float
     external_id: str
@@ -83760,6 +84061,27 @@ class Prv_stubhub_stubhubFavorite_Out(TypedDict):
     kind: str | None
     url: str | None
 
+class Prv_stubhub_stubhubMyListingsResult_Out(TypedDict):
+    listings: list[Prv_stubhub_stubhubMyListing_Out]
+    warnings: list[str]
+
+class Prv_stubhub_stubhubMyListing_Out(TypedDict):
+    id: str
+    eventName: str | None
+    eventUrl: str | None
+    status: str | None
+    price: float | None
+    quantity: float | None
+
+class Prv_stubhub_setFavorite_args_In(TypedDict):
+    url: str
+    follow: NotRequired[bool]
+
+class Prv_stubhub_stubhubSetFavoriteResult_Out(TypedDict):
+    url: str
+    following: bool
+    warnings: list[str]
+
 class Prv_studentaccommodationbath_StudentAccommodationBathGetListingArgs_In(TypedDict):
     listing: str | float
 
@@ -96235,12 +96557,12 @@ class Prv_whatsapp_WhatsappEditedContact_Out(TypedDict):
     contact: str
     changed: list[str]
 
-class Prv_whatsapp_updateCommunity_update_In(TypedDict):
-    description: str
-
 class Prv_whatsapp_WhatsappCommunityChange_Out(TypedDict):
     community: str
     changed: list[str]
+
+class Prv_whatsapp_updateCommunity_update_In(TypedDict):
+    description: str
 
 class Prv_whatsapp_sendMedia_file_In(TypedDict):
     name: str
@@ -99457,8 +99779,30 @@ class Prv_yelp_YelpSearchResult_Out(TypedDict):
     reviewCount: float | None
     priceRange: str | None
     neighborhood: str | None
+    id: str | None
+    categories: list[Prv_yelp_YelpCategoryRef_Out]
+    coordinates: Prv_yelp_YelpCoordinates_Out | None
+    location: Prv_yelp_YelpLocation_Out | None
+
+class Prv_yelp_YelpCategoryRef_Out(TypedDict):
+    alias: str | None
+    title: str
+
+class Prv_yelp_YelpCoordinates_Out(TypedDict):
+    latitude: float
+    longitude: float
+
+class Prv_yelp_YelpLocation_Out(TypedDict):
+    address1: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    country: str | None
+    displayAddress: list[str]
 
 class Prv_yelp_YelpBusiness_Out(TypedDict):
+    id: str | None
+    isClosed: bool | None
     name: str
     url: str
     alias: str
@@ -99494,6 +99838,43 @@ class Prv_yelp_YelpBusiness_Out_hours_item_Out(TypedDict):
 class Prv_yelp_YelpBusiness_Out_amenities_item_Out(TypedDict):
     name: str
     value: bool
+
+class Prv_yelp_YelpNearbyArgs_In(TypedDict):
+    latitude: float
+    longitude: float
+    radius: NotRequired[float]
+    categories: NotRequired[Sequence[str] | str]
+    term: NotRequired[str]
+    sortBy: NotRequired[Literal["distance"] | Literal["best_match"]]
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+
+class Prv_yelp_YelpNearbyPage_Out(TypedDict):
+    businesses: list[Prv_yelp_YelpNearbyBusiness_Out]
+    total: float | None
+    nextOffset: float | None
+    region: Prv_yelp_YelpNearbyPage_Out_region_Out
+    warnings: list[str]
+
+class Prv_yelp_YelpNearbyBusiness_Out(TypedDict):
+    id: str
+    alias: str
+    name: str
+    url: str
+    categories: list[Prv_yelp_YelpCategoryRef_Out]
+    coordinates: Prv_yelp_YelpCoordinates_Out | None
+    location: Prv_yelp_YelpLocation_Out | None
+    distance: float | None
+    isClosed: bool
+    rating: float | None
+    reviewCount: float | None
+    price: str | None
+    phone: str | None
+    imageUrl: str | None
+    rank: float
+
+class Prv_yelp_YelpNearbyPage_Out_region_Out(TypedDict):
+    center: Prv_yelp_YelpCoordinates_Out
 
 class Prv_yelp_YelpSuggestArgs_In(TypedDict):
     prefix: str
@@ -108666,6 +109047,11 @@ class Prv_biblegateway(Protocol):
         description, category).
         """
 
+    async def subscribeNewsletter(self, args: Prv_biblegateway_SubscribeNewsletterArgs_In, /) -> Prv_biblegateway_NewsletterSubscribed_Out:
+        """Subscribes an email address (the caller's own) to chosen Bible Gateway newsletters, ids
+        from listNewsletters; no sign-in needed.
+        """
+
     async def getVerseAcrossVersions(self, args: Prv_biblegateway_GetVerseAcrossVersionsArgs_In, /) -> Prv_biblegateway_VerseAcrossVersions_Out:
         """Reads one verse (e.g. John 3:16) in every English translation Bible Gateway has, in a
         single request.
@@ -111926,8 +112312,9 @@ class Prv_cbsnews(Protocol):
         """
 
     async def getLiveUpdates(self, args: Prv_cbsnews_GetLiveUpdatesArgs_In, /) -> Prv_cbsnews_CbsNewsLiveUpdates_Out:
-        """Reads one CBS News live-updates page (/live-updates/<slug>/): headline, description,
-        authors, coverage window and its timestamped posts, newest first.
+        """Reads one CBS News live-updates page (/live-updates/<slug>/), or with no url a live blog
+        running now found from the main feed: headline, description, authors, coverage window
+        and its timestamped posts, newest first.
         """
 
     async def listVideos(self, args: Prv_cbsnews_ListVideosArgs_In, /) -> Prv_cbsnews_listVideos_return_Out:
@@ -112737,6 +113124,11 @@ class Prv_chess_com(Protocol):
     PGN, clubs, tournaments, team matches, leaderboards and the daily puzzle, mostly from
     its keyless public API.
     """
+
+    async def listMyFriends(self, opts: ConnectionOption | None = None, /) -> Prv_chess_com_listMyFriends_return_Out:
+        """Lists the signed-in caller's Chess.com friends as usernames and profile links; needs a
+        saved sign-in.
+        """
 
     async def getMyProfile(self, args: Prv_chess_com_getMyProfile_args_In, opts: ConnectionOption | None = None, /) -> Prv_chess_com_getMyProfile_return_Out:
         """Reads the signed-in caller's own Chess.com profile and ratings; needs a saved sign-in."""
@@ -115026,6 +115418,12 @@ class Prv_craigslist(Protocol):
         search URL it re-runs. Needs the caller signed in; a dead sign-in throws.
         """
 
+    async def addFavorite(self, url: str, opts: ConnectionOption | None = None, /) -> Prv_craigslist_CraigslistAddFavoriteResult_Out:
+        """Adds one Craigslist listing (a URL a search returned) to the signed-in caller's
+        favourites, then reads the favourites tab back to confirm it is listed. Needs the caller
+        signed in; a dead sign-in throws.
+        """
+
     async def saveSearch(self, args: str | Prv_craigslist_CraigslistSearchArgs_In, opts: ConnectionOption | None = None, /) -> Prv_craigslist_CraigslistSaveSearchResult_Out:
         """Saves a Craigslist search (keyword, area, category, price range) to the signed-in
         caller's saved searches, then reads the saved-searches tab back to confirm it is listed.
@@ -115471,6 +115869,17 @@ class Prv_dailymail(Protocol):
         """The puzzles on Daily Mail's US games hub (sudoku, kenken, crosswords, …): slug, numeric
         game id, title, tagline, play url, icon and any badge ("NEW"). The players run
         client-side, so this lists them rather than playing. Optional limit, 1–100, default 50.
+        """
+
+    async def getCurrentUser(self, opts: ConnectionOption | None = None, /) -> Prv_dailymail_DailymailCurrentUser_Out:
+        """Reads the signed-in caller's Daily Mail account from the state the site prints on its
+        pages — user id, display name and account id (needs the caller signed in).
+        """
+
+    async def listMyComments(self, args: Prv_dailymail_ListMyCommentsArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_dailymail_DailymailMyComments_Out:
+        """Lists the comments the signed-in caller has posted on Daily Mail, newest first: comment
+        id, text, date, votes and reply count, plus the account's total. Optional limit, 1–50,
+        default 20 (needs the caller signed in).
         """
 
     async def listColumnists(self, args: Prv_dailymail_ListColumnistsArgs_In | None = None, /) -> list[Prv_dailymail_DailymailColumnist_Out]:
@@ -116792,6 +117201,13 @@ class Prv_discogs(Protocol):
         at a time): each listing's id, media and sleeve condition, seller comments, seller and
         rating, price and currency, shipping and ships-from. Slow: it loads the marketplace page
         in a browser.
+        """
+
+    async def getSalesHistory(self, args: Prv_discogs_DiscogsReleaseArgs_In, /) -> Prv_discogs_DiscogsSalesSummary_Out:
+        """Read the sales summary Discogs shows on a release's marketplace page: the date of the
+        last sale and the lowest, median and highest sale prices (text, number and currency
+        symbol). The sale-by-sale list is signed-in only and is not included. Slow: it loads the
+        marketplace page in a browser.
         """
 
     async def searchMarketplace(self, args: str | Prv_discogs_DiscogsMarketplaceSearchArgs_In, /) -> Prv_discogs_searchMarketplace_return_Out:
@@ -119234,19 +119650,18 @@ class Prv_executivehomecare(Protocol):
 
 class Prv_exhalespa(Protocol):
     """exhale spa's real locations (Midtown Atlanta, Boston, NYC, Atlantic City, Beaver Creek)
-    — address, phone, spa and fitness hours, and the Mindbody studio id or Zenoti page each
-    one books through. Rung 6, no browser.
+    — street address, spa and fitness hours, and the booking page each one books through.
+    Rung 6, no browser.
     """
 
     async def listLocations(self, /) -> list[Prv_exhalespa_ExhaleLocationSummary_Out]:
-        """Lists every physical exhale spa location — name, address, phone, coordinates — off the
-        site's own /locations/ map.
+        """Lists every physical exhale spa location — name and street address — off the site's own
+        location list. The site no longer publishes phone numbers or coordinates.
         """
 
     async def getLocation(self, args: Prv_exhalespa_GetLocationArgs_In, /) -> Prv_exhalespa_ExhaleLocation_Out:
         """Resolves one exhale spa location from a slug or free text ("midtown atlanta") and reads
-        its page: spa and fitness hours, description, and the Mindbody studio id or Zenoti page
-        it books through.
+        its page: spa and fitness hours, description, and the booking page it books through.
         """
 
 class Prv_expedia(Protocol):
@@ -120013,6 +120428,20 @@ class Prv_fbsappliance(Protocol):
         (name, model number, real current price, the crossed-out 'was' price when shown, the
         store the grid names as having it, and the product's own FBS Appliance URL). Read-only —
         never adds to cart or checks out.
+        """
+
+class Prv_fec(Protocol):
+    """Look up US federal candidates and their campaign committees' contact details"""
+
+    async def listCandidates(self, args: Prv_fec_ListCandidatesArgs_In, /) -> Prv_fec_ListCandidatesResult_Out:
+        """Lists US federal election candidates (FEC filings) by election year, party, office,
+        state, name or first-filed date, one row per person with duplicate candidate ids merged
+        and their principal committees
+        """
+
+    async def getCandidate(self, args: Prv_fec_GetCandidateArgs_In, /) -> Prv_fec_GetCandidateResult_Out:
+        """One FEC candidate's mailing address plus each principal campaign committee's website,
+        email, treasurer and address
         """
 
 class Prv_fedex(Protocol):
@@ -121861,6 +122290,45 @@ class Prv_genius(Protocol):
     """Genius (genius.com) song lyrics: search songs, artists and albums, find a song from a
     line of its lyrics, read a song's details and its full lyrics.
     """
+
+    async def askQuestion(self, song: str | float, question: str, opts: ConnectionOption | None = None, /) -> Prv_genius_GeniusWriteResult_Out:
+        """Asks a question on a song's Genius page as the signed-in account. NEEDS A SIGN-IN. Posts
+        publicly.
+        """
+
+    async def createAnnotation(self, song: str | float, fragment: str, body: str, opts: ConnectionOption | None = None, /) -> Prv_genius_GeniusWriteResult_Out:
+        """Annotates a lyric line of a song as the signed-in account: `fragment` is the exact lyric
+        text, `body` the annotation (markdown). NEEDS A SIGN-IN. Posts publicly.
+        """
+
+    async def followArtist(self, artist: str | float, follow: bool | None = None, opts: ConnectionOption | None = None, /) -> Prv_genius_GeniusWriteResult_Out:
+        """Follows (default) or unfollows a Genius artist as the signed-in account. NEEDS A
+        SIGN-IN.
+        """
+
+    async def followUser(self, user: str | float, follow: bool | None = None, opts: ConnectionOption | None = None, /) -> Prv_genius_GeniusWriteResult_Out:
+        """Follows (default) or unfollows a Genius user as the signed-in account. NEEDS A SIGN-IN."""
+
+    async def getMyProfile(self, opts: ConnectionOption | None = None, /) -> Prv_genius_GeniusWriteResult_Out:
+        """Reads the signed-in account's own Genius profile (login, IQ, counts). NEEDS A SIGN-IN."""
+
+    async def postComment(self, song: str | float, body: str, opts: ConnectionOption | None = None, /) -> Prv_genius_GeniusWriteResult_Out:
+        """Posts a comment under a song's Genius page as the signed-in account. NEEDS A SIGN-IN.
+        Posts publicly.
+        """
+
+    async def suggestLyricsEdit(self, song: str | float, editedLyrics: str, opts: ConnectionOption | None = None, /) -> Prv_genius_GeniusWriteResult_Out:
+        """Proposes a change to a song's lyrics (the full edited lyrics, plain text) as the
+        signed-in account; an editor reviews it. NEEDS A SIGN-IN.
+        """
+
+    async def updateProfile(self, bio: str, opts: ConnectionOption | None = None, /) -> Prv_genius_GeniusWriteResult_Out:
+        """Sets the signed-in account's Genius bio. NEEDS A SIGN-IN."""
+
+    async def voteAnnotation(self, annotation: str | float, direction: Literal["up"] | Literal["down"] | Literal["clear"], opts: ConnectionOption | None = None, /) -> Prv_genius_GeniusWriteResult_Out:
+        """Votes on an annotation as the signed-in account: direction up, down or clear. NEEDS A
+        SIGN-IN.
+        """
 
     async def getArticle(self, article: str | float, /) -> Prv_genius_GeniusArticle_Out:
         """Reads one Genius news or video article by id: title, author, date and plain-text body."""
@@ -125657,6 +126125,18 @@ class Prv_ihg(Protocol):
         display names.
         """
 
+    async def signup(self, args: Any, /) -> Prv_ihg_signup_return_u0_Out | Prv_ihg_signup_return_u1_Out | Prv_ihg_signup_return_u2_Out | Prv_ihg_signup_return_u3_Out:
+        """Makes a NEW IHG Hotels & Resorts account with the person's own email and password, in a
+        session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only
+        the person has; continue with `confirmSignup` in the same session. Ends `signed_up` with
+        the login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_ihg_confirmSignup_return_u0_Out | Prv_ihg_confirmSignup_return_u1_Out | Prv_ihg_confirmSignup_return_u2_Out | Prv_ihg_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_ikea(Protocol):
     """IKEA's US store: search the catalogue, read a product's price, dimensions and assembly
     PDFs, check stock at each store, find stores, and manage a cart; with the caller signed
@@ -127542,6 +128022,30 @@ class Prv_joycefactorydirect(Protocol):
         getWindowCalculatorOptions.
         """
 
+class Prv_juicebox(Protocol):
+    """Juicebox (app.juicebox.ai) AI recruiting: review a sourcing agent's pending leads, and
+    approve or reject them, as the signed-in user.
+    """
+
+    async def approveAgentLead(self, args: Prv_juicebox_JuiceboxApproveArgs_In, opts: ConnectionOption | None = None, /) -> Prv_juicebox_JuiceboxLeadDecision_Out:
+        """Approves one pending lead in a sourcing agent's review queue, with optional feedback.
+        Approval can start the agent's email sequence or shortlist/export the candidate. Confirm
+        the exact lead with the user first; check listPendingAgentLeads before retrying an
+        uncertain result. Needs the caller signed in to Juicebox.
+        """
+
+    async def listPendingAgentLeads(self, args: str | Prv_juicebox_JuiceboxListArgs_u1_In, opts: ConnectionOption | None = None, /) -> Prv_juicebox_JuiceboxPendingLeads_Out:
+        """Lists the leads waiting for review in a Juicebox sourcing agent, by project id or agent
+        URL (app.juicebox.ai/project/<id>/eren): lead id, name, title, company, LinkedIn URL and
+        the agent's assessment. Needs the caller signed in to Juicebox.
+        """
+
+    async def rejectAgentLead(self, args: Prv_juicebox_JuiceboxRejectArgs_In, opts: ConnectionOption | None = None, /) -> Prv_juicebox_JuiceboxLeadDecision_Out:
+        """Rejects one pending lead in a sourcing agent's review queue, recording the caller's
+        reason (required). Confirm the exact lead with the user first. Needs the caller signed
+        in to Juicebox.
+        """
+
 class Prv_junkluggers(Protocol):
     """Junk-removal franchise booking — resolves a zip to its local Junkluggers franchise,
     lists that franchise's online-bookable service types, and reads real-time open 2-hour
@@ -128097,8 +128601,9 @@ class Prv_kick(Protocol):
         """
 
     async def getVideo(self, args: Prv_kick_KickGetVideoArgs_In, /) -> Prv_kick_KickVideo_Out:
-        """One VOD by uuid or kick.com video link: title, channel, category, duration, views,
-        created date and its HLS playback URL.
+        """One VOD by kick.com/<channel>/videos/<uuid> link, or uuid plus `channel` (read off the
+        channel's recent videos): title, channel, category, duration, views, created date and
+        its HLS playback URL.
         """
 
     async def getCategory(self, args: Prv_kick_KickGetCategoryArgs_In, /) -> Prv_kick_KickCategoryDetail_Out:
@@ -128193,6 +128698,11 @@ class Prv_kick(Protocol):
         facebook, youtube, tiktok); only the fields given change.
         """
 
+    async def updateProfilePicture(self, args: Prv_kick_KickUpdateProfilePictureArgs_In, opts: ConnectionOption | None = None, /) -> Prv_kick_KickUpdateProfilePictureResult_Out:
+        """Replaces the signed-in caller's profile picture with a JPEG or PNG (base64, up to 4 MB)
+        they supply.
+        """
+
     async def updateStreamInfo(self, args: Prv_kick_KickUpdateStreamInfoArgs_In, opts: ConnectionOption | None = None, /) -> Prv_kick_KickUpdateStreamInfoResult_Out:
         """Sets the title and/or category of the signed-in caller's own channel stream; takes
         effect offline too.
@@ -128229,6 +128739,24 @@ class Prv_kijiji(Protocol):
     async def getListing(self, ref: str, /) -> Prv_kijiji_KijijiListing_Out:
         """Reads one Kijiji ad in full — the whole description, every image, attributes such as
         condition, price, address and poster id. Takes the ad id or url `search` returns.
+        """
+
+class Prv_kilimall(Protocol):
+    """Kilimall Kenya (kilimall.co.ke), one of Kenya's largest online marketplaces — search
+    products (phones, electronics, fashion, home) by keyword with KES prices and ratings,
+    then read one listing in full.
+    """
+
+    async def search(self, args: Prv_kilimall_KilimallSearchArgs_In, /) -> Prv_kilimall_KilimallSearchResult_Out:
+        """Searches Kilimall Kenya (kilimall.co.ke) by keyword the way its search box does and
+        returns each product's title, price in KES, list price, rating, review count, image and
+        listing url, with the site's total match count. `page` pages on.
+        """
+
+    async def getListing(self, ref: str, /) -> Prv_kilimall_KilimallListing_Out:
+        """Reads one Kilimall product listing in full — description, brand, price in KES,
+        availability, rating, every image, category path, attributes, variants with their
+        prices, ships-from and return/warranty days. Takes the id or url `search` returns.
         """
 
 class Prv_kingsdown(Protocol):
@@ -137352,6 +137880,21 @@ class Prv_primestudentlets(Protocol):
         per week. Pass a row's `url` to getListing for deposit, bills and features.
         """
 
+class Prv_primor(Protocol):
+    """Search Perfumerías Primor (primor.eu), the Spanish perfume and cosmetics retailer, and
+    read a product page's price, discount, sizes, stock and GTIN per size.
+    """
+
+    async def searchProducts(self, args: Prv_primor_searchProducts_args_In, /) -> Prv_primor_PrimorSearchPage_Out:
+        """Searches primor.eu's perfume and cosmetics catalog by product, brand or fragrance name;
+        returns price, discount, sizes, rating and the product page url.
+        """
+
+    async def getProduct(self, args: Prv_primor_getProduct_args_In, /) -> Prv_primor_PrimorProduct_Out:
+        """Reads one primor.eu product page by url: name, brand, description, and every size with
+        its price, regular price, discount, stock and GTIN.
+        """
+
 class Prv_printful(Protocol):
     """Printful's documented REST API — retrieves order status (production, shipping, tracking)
     for print-on-demand stores by order ID from the store's own Printful account.
@@ -144096,6 +144639,20 @@ class Prv_stubhub(Protocol):
         10-25s.
         """
 
+    async def listMyListings(self, opts: ConnectionOption | None = None, /) -> Prv_stubhub_stubhubMyListingsResult_Out:
+        """The signed-in seller's own ticket listings — event, price, quantity and status — so a
+        seller can ask whether a listing is still up. NEEDS THE CALLER SIGNED IN. The signed-in
+        page's exact fields are UNMEASURED, so this reads the page's own index-data blob and
+        throws a clear error if the shape differs. Opens a browser, so expect 10-25s.
+        """
+
+    async def setFavorite(self, args: Prv_stubhub_setFavorite_args_In, opts: ConnectionOption | None = None, /) -> Prv_stubhub_stubhubSetFavoriteResult_Out:
+        """Follows or unfollows a performer, team or venue from its StubHub page url (a
+        findPerformers or findVenues url); `follow` defaults to true. NEEDS THE CALLER SIGNED
+        IN. The signed-in button is UNMEASURED, so this finds it by accessible name and throws a
+        clear error if absent. Opens a browser, so expect 10-25s.
+        """
+
 class Prv_studentaccommodationbath(Protocol):
     """Peter Moore Lets (studentaccommodationbath.com), Bath student lettings: list its example
     properties (1 to 9 bedrooms) and read one's description, key features and photos. No
@@ -150129,6 +150686,12 @@ class Prv_whatsapp(Protocol):
         phone number. Needs the caller signed in.
         """
 
+    async def setCommunityGroupPermissions(self, community: str, whoCanAddGroups: Literal["everyone"] | Literal["admins"] | Literal["admins-new-and-existing"], opts: ConnectionOption | None = None, /) -> Prv_whatsapp_WhatsappCommunityChange_Out:
+        """Sets who may add new groups to a community the caller administers, picked by its exact
+        displayed name: everyone, only community admins, or only admins adding new and existing
+        groups. Needs the caller signed in.
+        """
+
     async def updateCommunity(self, community: str, update: Prv_whatsapp_updateCommunity_update_In, opts: ConnectionOption | None = None, /) -> Prv_whatsapp_WhatsappCommunityChange_Out:
         """Changes a community's description as its admin, the community picked by its exact
         displayed name in the Communities tab. Needs the caller signed in.
@@ -150428,6 +150991,11 @@ class Prv_whatsapp(Protocol):
         Needs the caller signed in.
         """
 
+    async def deleteChannel(self, channelName: str, opts: ConnectionOption | None = None, /) -> Prv_whatsapp_WhatsappChannelChange_Out:
+        """Deletes a Channel the caller runs, by its exact displayed name. Followers see a deletion
+        message, the link stops working and it cannot be restored. Needs the caller signed in.
+        """
+
     async def unfollowChannel(self, channelName: str, opts: ConnectionOption | None = None, /) -> Prv_whatsapp_WhatsappChannelChange_Out:
         """Unfollows a Channel the caller follows, by its exact displayed name. Needs the caller
         signed in.
@@ -150452,9 +151020,10 @@ class Prv_whatsapp(Protocol):
         in.
         """
 
-    async def updatePrivacySettings(self, setting: Literal["lastSeen"] | Literal["profilePhoto"] | Literal["about"] | Literal["status"] | Literal["groups"] | Literal["readReceipts"], value: Literal["everyone"] | Literal["contacts"] | Literal["nobody"] | Literal["on"] | Literal["off"], opts: ConnectionOption | None = None, /) -> Prv_whatsapp_WhatsappPrivacyChange_Out:
+    async def updatePrivacySettings(self, setting: Literal["lastSeen"] | Literal["profilePhoto"] | Literal["about"] | Literal["status"] | Literal["groups"] | Literal["readReceipts"], value: Literal["everyone"] | Literal["contacts"] | Literal["nobody"] | Literal["on"] | Literal["off"], onlyShareWith: Sequence[str] | None = None, opts: ConnectionOption | None = None, /) -> Prv_whatsapp_WhatsappPrivacyChange_Out:
         """Sets one privacy setting: who sees last seen, profile photo, about or status, who may
-        add the caller to groups, or read receipts on/off. Needs the caller signed in.
+        add the caller to groups, or read receipts on/off. For status, pass onlyShareWith (exact
+        contact names) to limit the audience to those contacts. Needs the caller signed in.
         """
 
     async def deleteMessage(self, chatName: str, messageId: str, opts: ConnectionOption | None = None, /) -> Prv_whatsapp_WhatsappMessageChange_Out:
@@ -151996,15 +152565,27 @@ class Prv_yelp(Protocol):
         Oakland) by running Yelp's own business search for a term and location, with its sort
         (recommended, highest rated, most reviewed), price, open-now, feature and category
         filters and paging by start offset, and returns real, currently-listed businesses with
-        their /biz/ alias, Yelp's own rating, review count, price tier and neighborhood.
-        Read-only.
+        their /biz/ alias, Yelp's own business id, rating, review count, price tier,
+        neighborhood, categories and street address (coordinates when the page's map has loaded;
+        use searchNearby for coordinates and distance). Read-only.
         """
 
     async def getBusiness(self, ref: str, /) -> Prv_yelp_YelpBusiness_Out:
-        """Reads one business's own schema.org listing off its /biz/ page: name, phone, address,
-        coordinates, Yelp's own rating and review count, price tier, category path, hours,
-        amenities, accepted payment and the main photo. Takes a /biz/ url or bare alias from
-        search. Read-only.
+        """Reads one business's own schema.org listing off its /biz/ page: Yelp's own business id,
+        name, phone, address, coordinates, whether Yelp reports it permanently closed, Yelp's
+        own rating and review count, price tier, category path, hours, amenities, accepted
+        payment and the main photo. Takes a /biz/ url, a bare alias, or a Yelp business id from
+        searchNearby or search. Read-only.
+        """
+
+    async def searchNearby(self, args: Prv_yelp_YelpNearbyArgs_In, /) -> Prv_yelp_YelpNearbyPage_Out:
+        """Lists businesses near a latitude/longitude, the way Yelp Fusion's businesses/search
+        does: within a radius in meters, optionally narrowed by category aliases (e.g. pizza,
+        thai) and a search term, sorted by distance or Yelp's best match, one page of up to 10
+        with an offset to page on. Every row carries Yelp's own business id (getBusiness takes
+        it), alias, name, categories (alias and title), coordinates, address (street, city,
+        state, ZIP, country, display lines), distance in meters from the point, a closed flag,
+        rating, review count, price, phone, photo and url, all from one call. Read-only.
         """
 
     async def suggest(self, args: Prv_yelp_YelpSuggestArgs_In, /) -> list[Prv_yelp_YelpSuggestion_Out]:
@@ -153587,6 +154168,7 @@ class BowmarkProviders(Protocol):
     faros: Prv_faros
     faroutmagazine: Prv_faroutmagazine
     fbsappliance: Prv_fbsappliance
+    fec: Prv_fec
     fedex: Prv_fedex
     ferguson: Prv_ferguson
     fidelity: Prv_fidelity
@@ -153728,6 +154310,7 @@ class BowmarkProviders(Protocol):
     jennikayne: Prv_jennikayne
     joybird: Prv_joybird
     joycefactorydirect: Prv_joycefactorydirect
+    juicebox: Prv_juicebox
     junkluggers: Prv_junkluggers
     justinwine: Prv_justinwine
     jw_org: Prv_jw_org
@@ -153744,6 +154327,7 @@ class BowmarkProviders(Protocol):
     kick: Prv_kick
     kickstarter: Prv_kickstarter
     kijiji: Prv_kijiji
+    kilimall: Prv_kilimall
     kingsdown: Prv_kingsdown
     kitchentuneup: Prv_kitchentuneup
     kompan: Prv_kompan
@@ -153936,6 +154520,7 @@ class BowmarkProviders(Protocol):
     preppednplated: Prv_preppednplated
     prime_video: Prv_prime_video
     primestudentlets: Prv_primestudentlets
+    primor: Prv_primor
     printful: Prv_printful
     producthunt: Prv_producthunt
     progressive: Prv_progressive

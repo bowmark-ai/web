@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: bc322ec0bf7e234475b6211f4b3c7e50a6f109a2de76e1a4125f38b6ded450a2
-// 103 capabilities, 1044 providers, 6547 typed functions, 20 refused.
+// Manifest version: c77d68d4da42bc62a41dd29037d2fd8fba17d4fbe092d4902dc43e6830c8ef51
+// 103 capabilities, 1048 providers, 6579 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -21226,6 +21226,16 @@ interface LibraryWrite {
   version: string;
 }
 
+interface SubscribeNewsletterArgs {
+  email: string;
+  newsletters: string[];
+}
+
+interface NewsletterSubscribed {
+  email: string;
+  newsletters: string[];
+}
+
 interface GetVerseAcrossVersionsArgs {
   reference: string;
 }
@@ -21407,6 +21417,12 @@ interface DevotionalEntry {
      * category).
      */
     listNewsletters(): Promise<Newsletter[]>;
+
+    /**
+     * Subscribes an email address (the caller's own) to chosen Bible Gateway newsletters, ids from
+     * listNewsletters; no sign-in needed.
+     */
+    subscribeNewsletter(args: SubscribeNewsletterArgs): Promise<NewsletterSubscribed>;
 
     /**
      * Reads one verse (e.g. John 3:16) in every English translation Bible Gateway has, in a single
@@ -31107,7 +31123,7 @@ interface CbsNewsArticle {
 }
 
 interface GetLiveUpdatesArgs {
-  url: string; // The live-updates page: https://www.cbsnews.com/live-updates/<slug>/ or just the slug.
+  url?: string; // The live-updates page: https://www.cbsnews.com/live-updates/<slug>/ or just the slug. Omit it to read a live blog running now, found from the main feed.
   limit?: number; // How many posts to return, newest first. Default all the page carries.
 }
 
@@ -31321,8 +31337,9 @@ interface ListArticlesByAuthorArgs {
     unsubscribeFromNewsletter(opts?: ConnectionOption): Promise<{ ok: boolean }>;
 
     /**
-     * Reads one CBS News live-updates page (/live-updates/<slug>/): headline, description,
-     * authors, coverage window and its timestamped posts, newest first.
+     * Reads one CBS News live-updates page (/live-updates/<slug>/), or with no url a live blog
+     * running now found from the main feed: headline, description, authors, coverage window and
+     * its timestamped posts, newest first.
      */
     getLiveUpdates(args: GetLiveUpdatesArgs): Promise<CbsNewsLiveUpdates>;
 
@@ -33837,6 +33854,12 @@ interface chess_comTeamPlayer {
    * public API.
    */
   interface Unit {
+    /**
+     * Lists the signed-in caller's Chess.com friends as usernames and profile links; needs a saved
+     * sign-in.
+     */
+    listMyFriends(opts?: ConnectionOption): Promise<{ friends: { username: string; url: string }[]; total: number }>;
+
     /** Reads the signed-in caller's own Chess.com profile and ratings; needs a saved sign-in. */
     getMyProfile(args: {username?: string}, opts?: ConnectionOption): Promise<{ player: chess_comPlayer; ratings: chess_comRating[] }>;
 
@@ -40115,6 +40138,12 @@ interface CraigslistSaveSearchResult {
   warnings: string[];
 }
 
+interface CraigslistAddFavoriteResult {
+  url: string;
+  favorited: boolean;
+  warnings: string[];
+}
+
 interface CraigslistAccountPosting {
   id: string;
   title: string;
@@ -40150,6 +40179,13 @@ interface CraigslistAccountPosting {
      * URL it re-runs. Needs the caller signed in; a dead sign-in throws.
      */
     listSavedSearches(opts?: ConnectionOption): Promise<CraigslistSavedSearches>;
+
+    /**
+     * Adds one Craigslist listing (a URL a search returned) to the signed-in caller's favourites,
+     * then reads the favourites tab back to confirm it is listed. Needs the caller signed in; a
+     * dead sign-in throws.
+     */
+    addFavorite(url: string, opts?: ConnectionOption): Promise<CraigslistAddFavoriteResult>;
 
     /**
      * Saves a Craigslist search (keyword, area, category, price range) to the signed-in caller's
@@ -41290,6 +41326,23 @@ interface DailymailArticleDetail {
   images: { url: string; caption: string | null }[];
 }
 
+interface DailymailCurrentUser {
+  userId: string;
+  displayName: string | null;
+  accountId: string | null;
+}
+
+interface ListMyCommentsArgs {
+  limit?: number;
+}
+
+interface DailymailMyComments {
+  userId: string;
+  total: number;
+  comments: DailymailComment[];
+  warnings: string[];
+}
+
   /**
    * Daily Mail (MailOnline) — news, showbiz and sport articles, section fronts, search, reader
    * comments and video.
@@ -41388,6 +41441,19 @@ interface DailymailArticleDetail {
      * this lists them rather than playing. Optional limit, 1–100, default 50.
      */
     listGames(args?: ListGamesArgs): Promise<DailymailGame[]>;
+
+    /**
+     * Reads the signed-in caller's Daily Mail account from the state the site prints on its pages
+     * — user id, display name and account id (needs the caller signed in).
+     */
+    getCurrentUser(opts?: ConnectionOption): Promise<DailymailCurrentUser>;
+
+    /**
+     * Lists the comments the signed-in caller has posted on Daily Mail, newest first: comment id,
+     * text, date, votes and reply count, plus the account's total. Optional limit, 1–50, default
+     * 20 (needs the caller signed in).
+     */
+    listMyComments(args?: ListMyCommentsArgs, opts?: ConnectionOption): Promise<DailymailMyComments>;
 
     /**
      * Daily Mail columnists from the columnists front, most columns first: name, how many current
@@ -45564,6 +45630,21 @@ interface DiscogsMarketStats {
   blockedFromSale: boolean | null;
 }
 
+interface DiscogsSalePrice {
+  text: string;
+  value: number | null;
+  symbol: string | null; // the currency symbol shown, e.g. $ or £
+}
+
+interface DiscogsSalesSummary {
+  releaseId: number;
+  lastSold: string | null; // date of the last recorded sale, as shown
+  lowest: DiscogsSalePrice | null;
+  median: DiscogsSalePrice | null;
+  highest: DiscogsSalePrice | null;
+  warnings: string[];
+}
+
 interface DiscogsReleaseListing {
   id: number | null;
   title: string | null;
@@ -45922,6 +46003,14 @@ interface DiscogsMarketplaceItem {
      * browser.
      */
     listReleaseListings(args: DiscogsReleaseListingsArgs): Promise<{ releaseId: number; page: number; listings: DiscogsReleaseListing[] }>;
+
+    /**
+     * Read the sales summary Discogs shows on a release's marketplace page: the date of the last
+     * sale and the lowest, median and highest sale prices (text, number and currency symbol). The
+     * sale-by-sale list is signed-in only and is not included. Slow: it loads the marketplace page
+     * in a browser.
+     */
+    getSalesHistory(args: DiscogsReleaseArgs): Promise<DiscogsSalesSummary>;
 
     /**
      * Search the Discogs marketplace for items for sale by artist, title, label or format, with
@@ -52874,20 +52963,19 @@ interface GetLocationArgs {
 
   /**
    * exhale spa's real locations (Midtown Atlanta, Boston, NYC, Atlantic City, Beaver Creek) —
-   * address, phone, spa and fitness hours, and the Mindbody studio id or Zenoti page each one
-   * books through. Rung 6, no browser.
+   * street address, spa and fitness hours, and the booking page each one books through. Rung 6,
+   * no browser.
    */
   interface Unit {
     /**
-     * Lists every physical exhale spa location — name, address, phone, coordinates — off the
-     * site's own /locations/ map.
+     * Lists every physical exhale spa location — name and street address — off the site's own
+     * location list. The site no longer publishes phone numbers or coordinates.
      */
     listLocations(): Promise<ExhaleLocationSummary[]>;
 
     /**
      * Resolves one exhale spa location from a slug or free text ("midtown atlanta") and reads its
-     * page: spa and fitness hours, description, and the Mindbody studio id or Zenoti page it books
-     * through.
+     * page: spa and fitness hours, description, and the booking page it books through.
      */
     getLocation(args: GetLocationArgs): Promise<ExhaleLocation>;
   }
@@ -55750,6 +55838,84 @@ interface FbsapplianceSearchResult {
      * or checks out.
      */
     searchAppliances(args: FbsapplianceSearchArgs): Promise<FbsapplianceSearchResult[]>;
+  }
+}
+
+declare namespace BowmarkProvider_fec {
+  // ── Federal Election Commission — the unit's own declarations, verbatim ──
+interface FecCommittee {
+  committeeId: string;
+  name: string;
+  treasurer: string | null;
+  email: string | null;
+  website: string | null;
+  address: string | null;
+}
+
+interface FecCandidate {
+  candidateIds: string[]; // every FEC id this person filed under
+  name: string;
+  party: string | null;
+  office: string; // H, S or P
+  state: string;
+  district: string | null;
+  incumbentStatus: string | null;
+  electionYears: number[];
+  firstFileDate: string | null;
+  lastFileDate: string | null;
+  principalCommittees: { committeeId: string; name: string; treasurer: string | null }[];
+}
+
+interface ListCandidatesArgs {
+  electionYear?: number;
+  party?: string; // FEC party code, e.g. "DEM", "REP", "LIB"
+  office?: string; // "H", "S" or "P"
+  state?: string; // two-letter code, e.g. "MA"
+  name?: string;
+  filedSince?: string; // YYYY-MM-DD, first filing on or after
+  limit?: number; // 1-100, default 20
+  page?: number;
+}
+
+interface ListCandidatesResult {
+  candidates: FecCandidate[];
+  duplicatesMerged: number;
+  page: number;
+  totalPages: number;
+  totalRows: number;
+}
+
+interface GetCandidateArgs {
+  candidateId: string;
+}
+
+interface GetCandidateResult {
+  candidateId: string;
+  name: string;
+  party: string | null;
+  office: string;
+  state: string;
+  district: string | null;
+  incumbentStatus: string | null;
+  electionYears: number[];
+  address: string | null;
+  committees: FecCommittee[];
+}
+
+  /** Look up US federal candidates and their campaign committees' contact details */
+  interface Unit {
+    /**
+     * Lists US federal election candidates (FEC filings) by election year, party, office, state,
+     * name or first-filed date, one row per person with duplicate candidate ids merged and their
+     * principal committees
+     */
+    listCandidates(args: ListCandidatesArgs): Promise<ListCandidatesResult>;
+
+    /**
+     * One FEC candidate's mailing address plus each principal campaign committee's website, email,
+     * treasurer and address
+     */
+    getCandidate(args: GetCandidateArgs): Promise<GetCandidateResult>;
   }
 }
 
@@ -61060,6 +61226,13 @@ interface GeicoAgentDetails {
 
 declare namespace BowmarkProvider_genius {
   // ── Genius — the unit's own declarations, verbatim ──
+interface GeniusWriteResult { // What a signed-in Genius write did: the action, the id it acted on, and the id and url of what it created (null when it creates nothing).
+  action: string;
+  target: number | null;
+  id: number | null;
+  url: string | null;
+}
+
 interface GeniusSongHit {
   id: number;
   title: string;
@@ -61336,6 +61509,48 @@ interface GeniusUserAnnotations {
    * of its lyrics, read a song's details and its full lyrics.
    */
   interface Unit {
+    /**
+     * Asks a question on a song's Genius page as the signed-in account. NEEDS A SIGN-IN. Posts
+     * publicly.
+     */
+    askQuestion(song: string | number, question: string, opts?: ConnectionOption): Promise<GeniusWriteResult>;
+
+    /**
+     * Annotates a lyric line of a song as the signed-in account: `fragment` is the exact lyric
+     * text, `body` the annotation (markdown). NEEDS A SIGN-IN. Posts publicly.
+     */
+    createAnnotation(song: string | number, fragment: string, body: string, opts?: ConnectionOption): Promise<GeniusWriteResult>;
+
+    /** Follows (default) or unfollows a Genius artist as the signed-in account. NEEDS A SIGN-IN. */
+    followArtist(artist: string | number, follow?: boolean, opts?: ConnectionOption): Promise<GeniusWriteResult>;
+
+    /** Follows (default) or unfollows a Genius user as the signed-in account. NEEDS A SIGN-IN. */
+    followUser(user: string | number, follow?: boolean, opts?: ConnectionOption): Promise<GeniusWriteResult>;
+
+    /** Reads the signed-in account's own Genius profile (login, IQ, counts). NEEDS A SIGN-IN. */
+    getMyProfile(opts?: ConnectionOption): Promise<GeniusWriteResult>;
+
+    /**
+     * Posts a comment under a song's Genius page as the signed-in account. NEEDS A SIGN-IN. Posts
+     * publicly.
+     */
+    postComment(song: string | number, body: string, opts?: ConnectionOption): Promise<GeniusWriteResult>;
+
+    /**
+     * Proposes a change to a song's lyrics (the full edited lyrics, plain text) as the signed-in
+     * account; an editor reviews it. NEEDS A SIGN-IN.
+     */
+    suggestLyricsEdit(song: string | number, editedLyrics: string, opts?: ConnectionOption): Promise<GeniusWriteResult>;
+
+    /** Sets the signed-in account's Genius bio. NEEDS A SIGN-IN. */
+    updateProfile(bio: string, opts?: ConnectionOption): Promise<GeniusWriteResult>;
+
+    /**
+     * Votes on an annotation as the signed-in account: direction up, down or clear. NEEDS A
+     * SIGN-IN.
+     */
+    voteAnnotation(annotation: string | number, direction: "up" | "down" | "clear", opts?: ConnectionOption): Promise<GeniusWriteResult>;
+
     /** Reads one Genius news or video article by id: title, author, date and plain-text body. */
     getArticle(article: string | number): Promise<GeniusArticle>;
 
@@ -71984,6 +72199,20 @@ interface ihgRow {
      * display names.
      */
     search(args: {destination: string, checkIn: string, checkOut: string, adults?: number, rooms?: number, radius?: number}): Promise<ihgRow[]>;
+
+    /**
+     * Makes a NEW IHG Hotels & Resorts account with the person's own email and password, in a
+     * session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+     * person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+     * login saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -78091,6 +78320,72 @@ interface JoyceWindowCalculatorOptions {
   }
 }
 
+declare namespace BowmarkProvider_juicebox {
+  // ── Juicebox — the unit's own declarations, verbatim ──
+interface JuiceboxLead {
+  leadId: string; // pass to approveAgentLead / rejectAgentLead
+  name: string | null;
+  title: string | null;
+  company: string | null;
+  location: string | null;
+  linkedinUrl: string | null;
+  assessment: Record<string, unknown> | null; // the agent's evaluation of the lead, as Juicebox returns it
+}
+
+interface JuiceboxPendingLeads {
+  project: string;
+  leads: JuiceboxLead[];
+}
+
+type JuiceboxListArgs = string | { project: string /* project id, or the agent URL https://app.juicebox.ai/project/<project_id>/eren */ };
+
+interface JuiceboxApproveArgs {
+  project: string; // project id, or the agent URL https://app.juicebox.ai/project/<project_id>/eren
+  leadId: string; // from listPendingAgentLeads().leads[].leadId
+  reason?: string; // optional feedback the user supplied
+}
+
+interface JuiceboxRejectArgs {
+  project: string; // project id, or the agent URL https://app.juicebox.ai/project/<project_id>/eren
+  leadId: string; // from listPendingAgentLeads().leads[].leadId
+  reason: string; // non-blank rejection feedback the user supplied
+}
+
+interface JuiceboxLeadDecision {
+  project: string;
+  leadId: string;
+  status: "approved" | "disapproved";
+}
+
+  /**
+   * Juicebox (app.juicebox.ai) AI recruiting: review a sourcing agent's pending leads, and
+   * approve or reject them, as the signed-in user.
+   */
+  interface Unit {
+    /**
+     * Approves one pending lead in a sourcing agent's review queue, with optional feedback.
+     * Approval can start the agent's email sequence or shortlist/export the candidate. Confirm the
+     * exact lead with the user first; check listPendingAgentLeads before retrying an uncertain
+     * result. Needs the caller signed in to Juicebox.
+     */
+    approveAgentLead(args: JuiceboxApproveArgs, opts?: ConnectionOption): Promise<JuiceboxLeadDecision>;
+
+    /**
+     * Lists the leads waiting for review in a Juicebox sourcing agent, by project id or agent URL
+     * (app.juicebox.ai/project/<id>/eren): lead id, name, title, company, LinkedIn URL and the
+     * agent's assessment. Needs the caller signed in to Juicebox.
+     */
+    listPendingAgentLeads(args: JuiceboxListArgs, opts?: ConnectionOption): Promise<JuiceboxPendingLeads>;
+
+    /**
+     * Rejects one pending lead in a sourcing agent's review queue, recording the caller's reason
+     * (required). Confirm the exact lead with the user first. Needs the caller signed in to
+     * Juicebox.
+     */
+    rejectAgentLead(args: JuiceboxRejectArgs, opts?: ConnectionOption): Promise<JuiceboxLeadDecision>;
+  }
+}
+
 declare namespace BowmarkProvider_junkluggers {
   // ── The Junkluggers — the unit's own declarations, verbatim ──
 interface JunkluggersGetAvailabilityArgs {
@@ -79813,6 +80108,7 @@ interface KickListChannelVideosResult {
 
 interface KickGetVideoArgs {
   video: string;
+  channel?: string;
 }
 
 interface KickGetCategoryArgs {
@@ -80048,6 +80344,15 @@ interface KickUpdateProfileResult {
   updated: string[];
 }
 
+interface KickUpdateProfilePictureArgs {
+  imageBase64: string;
+  contentType: "image/jpeg" | "image/png";
+}
+
+interface KickUpdateProfilePictureResult {
+  profilePicUrl?: string;
+}
+
 interface KickUpdateStreamInfoArgs {
   channel: string;
   title?: string;
@@ -80162,11 +80467,12 @@ interface KickMuteChatUserResult {
      * Bowmark's own player. An offline channel comes back with `hls: null` and a warning, not an
      * error. No sign-in.
      */
-    getPlayback(args: {video: string}): Promise<KickPlayback>;
+    getPlayback(args: {video: string, channel?: string}): Promise<KickPlayback>;
 
     /**
-     * One VOD by uuid or kick.com video link: title, channel, category, duration, views, created
-     * date and its HLS playback URL.
+     * One VOD by kick.com/<channel>/videos/<uuid> link, or uuid plus `channel` (read off the
+     * channel's recent videos): title, channel, category, duration, views, created date and its
+     * HLS playback URL.
      */
     getVideo(args: KickGetVideoArgs): Promise<KickVideo>;
 
@@ -80273,6 +80579,12 @@ interface KickMuteChatUserResult {
     updateProfile(args: KickUpdateProfileArgs, opts?: ConnectionOption): Promise<KickUpdateProfileResult>;
 
     /**
+     * Replaces the signed-in caller's profile picture with a JPEG or PNG (base64, up to 4 MB) they
+     * supply.
+     */
+    updateProfilePicture(args: KickUpdateProfilePictureArgs, opts?: ConnectionOption): Promise<KickUpdateProfilePictureResult>;
+
+    /**
      * Sets the title and/or category of the signed-in caller's own channel stream; takes effect
      * offline too.
      */
@@ -80376,6 +80688,87 @@ interface KijijiSearchResult {
      * condition, price, address and poster id. Takes the ad id or url `search` returns.
      */
     getListing(ref: string): Promise<KijijiListing>;
+  }
+}
+
+declare namespace BowmarkProvider_kilimall {
+  // ── Kilimall — the unit's own declarations, verbatim ──
+interface KilimallSearchItem {
+  id: string;
+  title: string;
+  price: number | null; // Selling price in KES (cheapest variant).
+  maxPrice: number | null; // Highest variant price, when variants differ.
+  listPrice: number | null; // Crossed-out price; null when not discounted.
+  currency: "KES";
+  rating: number | null; // Average stars 0-5; null when unrated.
+  reviewCount: number | null;
+  image: string | null;
+  url: string;
+  deliveryTags: string[]; // e.g. "Fulfilled By Kilimall".
+}
+
+interface KilimallSearchArgs {
+  query: string;
+  page?: number; // 1-based. Default 1.
+}
+
+interface KilimallSearchResult {
+  query: string;
+  page: number;
+  total: number | null; // Total matches the site reports.
+  items: KilimallSearchItem[];
+  url: string;
+}
+
+interface KilimallVariant {
+  skuId: string;
+  spec: string | null;
+  price: number | null;
+  listPrice: number | null;
+  onSale: boolean;
+}
+
+interface KilimallListing {
+  id: string;
+  title: string;
+  description: string | null;
+  brand: string | null;
+  price: number | null; // In `currency` (KES).
+  currency: string;
+  availability: string | null; // e.g. "InStock".
+  rating: number | null;
+  reviewCount: number | null;
+  imageUrls: string[];
+  categories: string[];
+  attributes: Record<string, string[]>;
+  variants: KilimallVariant[];
+  storeId: string | null;
+  whatsInTheBox: string | null;
+  shipsFrom: string | null;
+  returnDays: number | null;
+  warrantyDays: number | null;
+  url: string;
+}
+
+  /**
+   * Kilimall Kenya (kilimall.co.ke), one of Kenya's largest online marketplaces — search
+   * products (phones, electronics, fashion, home) by keyword with KES prices and ratings, then
+   * read one listing in full.
+   */
+  interface Unit {
+    /**
+     * Searches Kilimall Kenya (kilimall.co.ke) by keyword the way its search box does and returns
+     * each product's title, price in KES, list price, rating, review count, image and listing url,
+     * with the site's total match count. `page` pages on.
+     */
+    search(args: KilimallSearchArgs): Promise<KilimallSearchResult>;
+
+    /**
+     * Reads one Kilimall product listing in full — description, brand, price in KES, availability,
+     * rating, every image, category path, attributes, variants with their prices, ships-from and
+     * return/warranty days. Takes the id or url `search` returns.
+     */
+    getListing(ref: string): Promise<KilimallListing>;
   }
 }
 
@@ -106781,6 +107174,81 @@ interface PrimeListListingsArgs {
   }
 }
 
+declare namespace BowmarkProvider_primor {
+  // ── Primor — the unit's own declarations, verbatim ──
+interface PrimorVariant {
+  sku: string | null; // Primor's SKU for this size; null in search rows
+  size: string | null; // e.g. "30 ML"
+  price: number | null; // current price, EUR
+  regularPrice: number | null; // crossed-out price, when shown
+  discount: string | null; // e.g. "-39%"
+  inStock: boolean | null;
+  gtin: string | null; // EAN barcode; getProduct only
+  unitPrice: string | null; // e.g. "159,83 € / 100 ML"; getProduct only
+  url: string | null;
+  image: string | null;
+}
+
+interface PrimorSearchHit {
+  productId: string;
+  title: string;
+  brand: string | null;
+  url: string; // pass to getProduct({ url })
+  price: number | null; // the cheapest size's sale price, EUR
+  discount: string | null;
+  size: string | null; // size the price belongs to
+  variantCount: number | null;
+  rating: number | null; // out of 5
+  reviewCount: number | null;
+  inStock: boolean | null;
+  categories: string[];
+  image: string | null;
+  variants: PrimorVariant[];
+}
+
+interface PrimorSearchPage {
+  results: PrimorSearchHit[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[]; // says the page is partial and names the next page
+}
+
+interface PrimorProduct {
+  url: string; // the canonical page url (old ids redirect to it)
+  name: string;
+  brand: string | null;
+  category: string | null;
+  sku: string | null;
+  description: string | null;
+  currency: string;
+  minPrice: number | null;
+  maxPrice: number | null;
+  inStock: boolean; // true when any size is in stock
+  image: string | null;
+  variants: PrimorVariant[]; // every size, smallest first
+}
+
+  /**
+   * Search Perfumerías Primor (primor.eu), the Spanish perfume and cosmetics retailer, and read
+   * a product page's price, discount, sizes, stock and GTIN per size.
+   */
+  interface Unit {
+    /**
+     * Searches primor.eu's perfume and cosmetics catalog by product, brand or fragrance name;
+     * returns price, discount, sizes, rating and the product page url.
+     */
+    searchProducts(args: {query: string, page?: number /* 1 up; default 1. 24 products a page */}): Promise<PrimorSearchPage>;
+
+    /**
+     * Reads one primor.eu product page by url: name, brand, description, and every size with its
+     * price, regular price, discount, stock and GTIN.
+     */
+    getProduct(args: {url: string /* a www.primor.eu/<locale>/<slug>-<id>.html product page */}): Promise<PrimorProduct>;
+  }
+}
+
 declare namespace BowmarkProvider_printful {
   // ── Printful — the unit's own declarations, verbatim ──
 interface PrintfulOrder {
@@ -128211,6 +128679,26 @@ interface stubhubFavorite {
   url: string | null;
 }
 
+interface stubhubMyListing {
+  id: string;
+  eventName: string | null;
+  eventUrl: string | null;
+  status: string | null;
+  price: number | null;
+  quantity: number | null;
+}
+
+interface stubhubMyListingsResult {
+  listings: stubhubMyListing[];
+  warnings: string[];
+}
+
+interface stubhubSetFavoriteResult {
+  url: string;
+  following: boolean;
+  warnings: string[];
+}
+
 interface stubhubFavoritesResult {
   favorites: stubhubFavorite[];
   warnings: string[];
@@ -128345,6 +128833,22 @@ interface stubhubFavoritesResult {
      * the shape differs from what it expects. Opens a browser, so expect 10-25s.
      */
     listFavorites(opts?: ConnectionOption): Promise<stubhubFavoritesResult>;
+
+    /**
+     * The signed-in seller's own ticket listings — event, price, quantity and status — so a seller
+     * can ask whether a listing is still up. NEEDS THE CALLER SIGNED IN. The signed-in page's
+     * exact fields are UNMEASURED, so this reads the page's own index-data blob and throws a clear
+     * error if the shape differs. Opens a browser, so expect 10-25s.
+     */
+    listMyListings(opts?: ConnectionOption): Promise<stubhubMyListingsResult>;
+
+    /**
+     * Follows or unfollows a performer, team or venue from its StubHub page url (a findPerformers
+     * or findVenues url); `follow` defaults to true. NEEDS THE CALLER SIGNED IN. The signed-in
+     * button is UNMEASURED, so this finds it by accessible name and throws a clear error if
+     * absent. Opens a browser, so expect 10-25s.
+     */
+    setFavorite(args: {url: string, follow?: boolean}, opts?: ConnectionOption): Promise<stubhubSetFavoriteResult>;
   }
 }
 
@@ -147120,6 +147624,13 @@ interface WhatsappCommunityChange {
     editContact(contactName: string, edit: {name?: string, phone?: string}, opts?: ConnectionOption): Promise<WhatsappEditedContact>;
 
     /**
+     * Sets who may add new groups to a community the caller administers, picked by its exact
+     * displayed name: everyone, only community admins, or only admins adding new and existing
+     * groups. Needs the caller signed in.
+     */
+    setCommunityGroupPermissions(community: string, whoCanAddGroups: "everyone" | "admins" | "admins-new-and-existing", opts?: ConnectionOption): Promise<WhatsappCommunityChange>;
+
+    /**
      * Changes a community's description as its admin, the community picked by its exact displayed
      * name in the Communities tab. Needs the caller signed in.
      */
@@ -147463,6 +147974,12 @@ interface WhatsappCommunityChange {
     followChannel(channelName: string, opts?: ConnectionOption): Promise<WhatsappChannelChange>;
 
     /**
+     * Deletes a Channel the caller runs, by its exact displayed name. Followers see a deletion
+     * message, the link stops working and it cannot be restored. Needs the caller signed in.
+     */
+    deleteChannel(channelName: string, opts?: ConnectionOption): Promise<WhatsappChannelChange>;
+
+    /**
      * Unfollows a Channel the caller follows, by its exact displayed name. Needs the caller signed
      * in.
      */
@@ -147489,9 +148006,10 @@ interface WhatsappCommunityChange {
 
     /**
      * Sets one privacy setting: who sees last seen, profile photo, about or status, who may add
-     * the caller to groups, or read receipts on/off. Needs the caller signed in.
+     * the caller to groups, or read receipts on/off. For status, pass onlyShareWith (exact contact
+     * names) to limit the audience to those contacts. Needs the caller signed in.
      */
-    updatePrivacySettings(setting: "lastSeen" | "profilePhoto" | "about" | "status" | "groups" | "readReceipts", value: "everyone" | "contacts" | "nobody" | "on" | "off", opts?: ConnectionOption): Promise<WhatsappPrivacyChange>;
+    updatePrivacySettings(setting: "lastSeen" | "profilePhoto" | "about" | "status" | "groups" | "readReceipts", value: "everyone" | "contacts" | "nobody" | "on" | "off", onlyShareWith?: string[], opts?: ConnectionOption): Promise<WhatsappPrivacyChange>;
 
     /**
      * Deletes a message the caller sent, for everyone when WhatsApp still offers that and for the
@@ -151841,6 +152359,25 @@ interface YelpSearchArgs {
   start?: number; // offset: 10 = page 2, 20 = page 3
 }
 
+interface YelpCategoryRef {
+  alias: string | null; // e.g. "thai": what searchNearby's categories take; null on a search row whose page carried the title only
+  title: string;
+}
+
+interface YelpCoordinates {
+  latitude: number;
+  longitude: number;
+}
+
+interface YelpLocation {
+  address1: string | null;
+  city: string | null;
+  state: string | null; // region code, e.g. "CA"
+  zip: string | null;
+  country: string | null; // ISO code, e.g. "US"
+  displayAddress: string[]; // ["698 Post St", "San Francisco, CA 94109"]
+}
+
 interface YelpSearchResult {
   name: string;
   url: string;
@@ -151849,9 +152386,52 @@ interface YelpSearchResult {
   reviewCount: number | null;
   priceRange: string | null; // "$".."$$$$", or null
   neighborhood: string | null;
+  id: string | null; // Yelp's own business id (encid) — getBusiness takes it
+  categories: YelpCategoryRef[];
+  coordinates: YelpCoordinates | null; // only when the page's map had loaded; searchNearby always has them
+  location: YelpLocation | null; // street + city; state/zip/country usually null here
+}
+
+interface YelpNearbyArgs {
+  latitude: number;
+  longitude: number;
+  radius?: number; // meters, default 1000, clamped to [100, 40000]
+  categories?: string[] | string; // category ALIASES (listCategories), e.g. ["pizza", "thai"] — any of them
+  term?: string; // e.g. "coffee" — Yelp's own find_desc
+  sortBy?: "distance" | "best_match"; // default "distance", or "best_match" when a term is given
+  limit?: number; // default 10, clamped to [1, 10] (one Yelp page)
+  offset?: number; // pass nextOffset for the next page
+}
+
+interface YelpNearbyBusiness {
+  id: string; // Yelp's own business id (encid) — getBusiness takes it
+  alias: string;
+  name: string;
+  url: string;
+  categories: YelpCategoryRef[];
+  coordinates: YelpCoordinates | null;
+  location: YelpLocation | null;
+  distance: number | null; // meters from the point searched
+  isClosed: boolean; // permanently closed; Yelp's search lists open businesses, getBusiness reads Yelp's own flag
+  rating: number | null;
+  reviewCount: number | null;
+  price: string | null; // "$".."$$$$", or null
+  phone: string | null; // "(415) 655-3556"
+  imageUrl: string | null;
+  rank: number; // Yelp's own rank on its page, 1-based
+}
+
+interface YelpNearbyPage {
+  businesses: YelpNearbyBusiness[]; // within radius; distance-sorted when sortBy is distance
+  total: number | null; // Yelp's count for the whole searched area
+  nextOffset: number | null;
+  region: { center: YelpCoordinates };
+  warnings: string[];
 }
 
 interface YelpBusiness {
+  id: string | null; // Yelp's own business id (encid)
+  isClosed: boolean | null; // Yelp reports it permanently closed
   name: string;
   url: string;
   alias: string;
@@ -152111,17 +152691,31 @@ interface YelpOwnCollections {
      * Oakland) by running Yelp's own business search for a term and location, with its sort
      * (recommended, highest rated, most reviewed), price, open-now, feature and category filters
      * and paging by start offset, and returns real, currently-listed businesses with their /biz/
-     * alias, Yelp's own rating, review count, price tier and neighborhood. Read-only.
+     * alias, Yelp's own business id, rating, review count, price tier, neighborhood, categories
+     * and street address (coordinates when the page's map has loaded; use searchNearby for
+     * coordinates and distance). Read-only.
      */
     search(args: YelpSearchArgs): Promise<YelpSearchResult[]>;
 
     /**
-     * Reads one business's own schema.org listing off its /biz/ page: name, phone, address,
-     * coordinates, Yelp's own rating and review count, price tier, category path, hours,
-     * amenities, accepted payment and the main photo. Takes a /biz/ url or bare alias from search.
-     * Read-only.
+     * Reads one business's own schema.org listing off its /biz/ page: Yelp's own business id,
+     * name, phone, address, coordinates, whether Yelp reports it permanently closed, Yelp's own
+     * rating and review count, price tier, category path, hours, amenities, accepted payment and
+     * the main photo. Takes a /biz/ url, a bare alias, or a Yelp business id from searchNearby or
+     * search. Read-only.
      */
     getBusiness(ref: string): Promise<YelpBusiness>;
+
+    /**
+     * Lists businesses near a latitude/longitude, the way Yelp Fusion's businesses/search does:
+     * within a radius in meters, optionally narrowed by category aliases (e.g. pizza, thai) and a
+     * search term, sorted by distance or Yelp's best match, one page of up to 10 with an offset to
+     * page on. Every row carries Yelp's own business id (getBusiness takes it), alias, name,
+     * categories (alias and title), coordinates, address (street, city, state, ZIP, country,
+     * display lines), distance in meters from the point, a closed flag, rating, review count,
+     * price, phone, photo and url, all from one call. Read-only.
+     */
+    searchNearby(args: YelpNearbyArgs): Promise<YelpNearbyPage>;
 
     /**
      * Yelp's own search-as-you-type suggestions for a partial name or term near a location:
@@ -629784,6 +630378,7 @@ interface BowmarkProviders {
   faros: BowmarkProvider_faros.Unit;
   faroutmagazine: BowmarkProvider_faroutmagazine.Unit;
   fbsappliance: BowmarkProvider_fbsappliance.Unit;
+  fec: BowmarkProvider_fec.Unit;
   fedex: BowmarkProvider_fedex.Unit;
   ferguson: BowmarkProvider_ferguson.Unit;
   fidelity: BowmarkProvider_fidelity.Unit;
@@ -629925,6 +630520,7 @@ interface BowmarkProviders {
   jennikayne: BowmarkProvider_jennikayne.Unit;
   joybird: BowmarkProvider_joybird.Unit;
   joycefactorydirect: BowmarkProvider_joycefactorydirect.Unit;
+  juicebox: BowmarkProvider_juicebox.Unit;
   junkluggers: BowmarkProvider_junkluggers.Unit;
   justinwine: BowmarkProvider_justinwine.Unit;
   jw_org: BowmarkProvider_jw_org.Unit;
@@ -629941,6 +630537,7 @@ interface BowmarkProviders {
   kick: BowmarkProvider_kick.Unit;
   kickstarter: BowmarkProvider_kickstarter.Unit;
   kijiji: BowmarkProvider_kijiji.Unit;
+  kilimall: BowmarkProvider_kilimall.Unit;
   kingsdown: BowmarkProvider_kingsdown.Unit;
   kitchentuneup: BowmarkProvider_kitchentuneup.Unit;
   kompan: BowmarkProvider_kompan.Unit;
@@ -630133,6 +630730,7 @@ interface BowmarkProviders {
   preppednplated: BowmarkProvider_preppednplated.Unit;
   prime_video: BowmarkProvider_prime_video.Unit;
   primestudentlets: BowmarkProvider_primestudentlets.Unit;
+  primor: BowmarkProvider_primor.Unit;
   printful: BowmarkProvider_printful.Unit;
   producthunt: BowmarkProvider_producthunt.Unit;
   progressive: BowmarkProvider_progressive.Unit;
