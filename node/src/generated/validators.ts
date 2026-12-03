@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 14581e094e0855705f65173bb7c4b1c92c6e6a486919736ddb60b8e4b6516930
-// 6658 checked, 20 unchecked.
+// Manifest version: f50f03095c1adaeed0118217da7cd0ae67842639b4bbd22caa49b42400c9931e
+// 6659 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "14581e094e0855705f65173bb7c4b1c92c6e6a486919736ddb60b8e4b6516930",
+  "version": "f50f03095c1adaeed0118217da7cd0ae67842639b4bbd22caa49b42400c9931e",
   "units": {
     "address_validation": {
       "defs": {
@@ -169136,6 +169136,83 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "estimateLeasePayment": "aaaef2ec58565ef8"
+      }
+    },
+    "providers.roame": {
+      "defs": {
+        "RoameSearchAwardsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "origin",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "destination",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "startDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "endDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "cabin",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "economy"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "premium"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "business"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "first"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchAwards": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RoameSearchAwardsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchAwards": "b3ff2fa34bdbb783"
       }
     },
     "providers.roblox": {

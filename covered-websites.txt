@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 155,964 sites, generated 2026-12-03.
+# Every website Bowmark covers: 155,966 sites, generated 2026-12-03.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -56012,7 +56012,7 @@ bluetowels.com	bluetowels.com	10
 bluetti.jp	bluetti.jp	1
 bluettipower.ca	bluettipower.ca	14
 bluettipower.co.uk	bluettipower.co.uk	1
-bluettipower.com	bluettipower.com	1
+bluettipower.com	bluettipower.com	14
 bluettipower.com.au	bluettipower.com.au	14
 bluettipower.eu	bluettipower.eu	14
 blueturtle.us	Blue Turtle	6
@@ -78948,7 +78948,6 @@ fogstar.co.uk	fogstar.co.uk	14
 foie.myshopify.com	foie	10
 foiloutlet.com	Foil Outlet	6
 foils-by-jessica-sain.myshopify.com	Be Foils	10
-fokkio.com	fokkio.com	10
 fold-apparel.myshopify.com	FOLD Apparel	10
 foldedfilterpaper.com	Folded Filter Paper – FFP LLC	6
 folder-product-page-tabs.myshopify.com	FOLDER	8
@@ -92322,7 +92321,7 @@ jaipur.watch	jaipur.watch	14
 jaipurbazar.in	jaipurbazar.in	14
 jaipurfabric.com	jaipurfabric.com	14
 jaipurfireworks.in	Jaipur Fireworks	6
-jaipurgems.com	jaipurgems.com	16
+jaipurgems.com	jaipurgems.com	1
 jaipuriclothing.com	jaipuriclothing.com	1
 jaipuricrown.com	jaipuricrown.com	14
 jaipuristyle.com	jaipuristyle.com	14
@@ -125677,6 +125676,7 @@ roadwarriorfoundation.myshopify.com	Road Warrior Foundation	10
 roam-a-xtina-parks-gallery.myshopify.com	ROAM A Xtina Parks Gallery	10
 roamandramble-221.myshopify.com	Roam & Ramble	10
 roamclothing.myshopify.com	RoamClothing	10
+roame.travel	Roame	1
 roamers-seekers-usa.myshopify.com	Roamers Sport	10
 roamic.com	roamic.com	14
 roamingsparrow.com	Roaming Sparrow	6
@@ -125968,7 +125968,7 @@ rockwallaby.org.au	Friends of the Brush-Tailed Rock-Wallaby	6
 rockwellbuildingplastics.co.uk	Rockwell Building Plastics	6
 rockwellsecurityinc.com	Rockwell Security Inc.	6
 rockwildlife.myshopify.com	Rock Wildlife Foundation	10
-rockwinkel.be	rockwinkel.be	1
+rockwinkel.be	rockwinkel.be	14
 rockworldmerch.myshopify.com	Rock World Merchandising	10
 rocky-lake-birch-syrup-2.myshopify.com	Rocky Lake Birchworks | Birch Syrup	10
 rocky-mountain-fish-filter-company.myshopify.com	Rocky Mountain Fish Filter Company	10
@@ -130438,6 +130438,7 @@ sherwoodhearth.myshopify.com	Sherwood Hearth	10
 sheryls-artdeco.com	Sheryl's Art Deco Emporium	6
 shesabadmammograma.myshopify.com	She's A Bad Mammograma	10
 shesanasset.myshopify.com	She's An Asset Swag Shop	10
+shesbirdie.com	shesbirdie.com	14
 sheshaayurveda.com	sheshaayurveda.com	14
 sheshalifestyle.com	Shesha	6
 shessentials17.com	HOME -	6
@@ -135705,6 +135706,7 @@ stanray.com	stanray.com	14
 stans-coffee-fresh.myshopify.com	Stan's Coffee Fresh	10
 stans.com	stans.com	16
 stanton-moore.myshopify.com	Stanton Moore	10
+stanventures.com	stanventures.com	6
 stapelstein.de	stapelstein.de	16
 stapf-tirol.myshopify.com	Stapf Tirol	10
 staple.nz	staple.nz	14
@@ -145481,7 +145483,7 @@ traditional-garden-games.myshopify.com	Traditional Garden Games	10
 traditional-lacrosse.myshopify.com	Traditional Lacrosse	10
 traditionalessence.com	Traditional Essence	6
 traditionalfrontdoors.co.uk	Traditional Front Doors	6
-traditionalmedicinals.com	traditionalmedicinals.com	1
+traditionalmedicinals.com	traditionalmedicinals.com	14
 traditionalsweets.com	Traditional Sweets	6
 traditionalturk.com	Traditional Turk	6
 traditiondesvosges.com	traditiondesvosges.com	1
@@ -146174,7 +146176,7 @@ truckworkz.ca	Truckworkz Canada	6
 truclothing.com	truclothing.com	1
 trudiamonds-co-uk.myshopify.com	TruDiamonds International	10
 trudiamonds.com	trudiamonds.com	1
-trudoor.com	trudoor.com	1
+trudoor.com	trudoor.com	14
 trudyshallmark.com	trudyshallmark.com	14
 true-agility-consulting-group-ltd.myshopify.com	建威管理顧問®	10
 true-bloods-store.myshopify.com	true-bloods-store	10

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 14581e094e0855705f65173bb7c4b1c92c6e6a486919736ddb60b8e4b6516930
-// 103 capabilities, 1068 providers, 6686 typed functions, 20 refused.
+// Manifest version: f50f03095c1adaeed0118217da7cd0ae67842639b4bbd22caa49b42400c9931e
+// 103 capabilities, 1069 providers, 6687 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -116817,6 +116817,45 @@ interface RivianLeaseEstimate {
      * payment-estimate calculator. Only the Premium trim has a verified option combo today.
      */
     estimateLeasePayment(args: RivianLeaseEstimateArgs): Promise<RivianLeaseEstimate>;
+  }
+}
+
+declare namespace BowmarkProvider_roame {
+  // ── Roame — the unit's own declarations, verbatim ──
+interface RoameDatePrice {
+  date: string; // departure date, YYYY-MM-DD
+  points: number; // lowest award points for one passenger, one way
+}
+
+interface RoameSearchAwardsArgs {
+  origin: string;
+  destination: string;
+  startDate: string;
+  endDate?: string;
+  cabin?: "economy" | "premium" | "business" | "first"; // default economy
+}
+
+interface RoameAwardSearch {
+  origin: string;
+  destination: string;
+  cabin: "economy" | "premium" | "business" | "first";
+  startDate: string;
+  endDate: string;
+  dates: RoameDatePrice[]; // dates with award space, oldest first; dates with none are absent
+  cheapest: RoameDatePrice | null; // null when no date has award space
+}
+
+  /**
+   * Cheapest award-flight points per date for a route and cabin across the mileage programs
+   * Roame tracks. Read-only, no account.
+   */
+  interface Unit {
+    /**
+     * Finds the cheapest award-flight points price per departure date for one route and cabin on
+     * Roame (all the mileage programs it tracks), over a date range up to 400 days. Dates with no
+     * award space are left out. Read-only; Roame's live fare detail needs a member account.
+     */
+    searchAwards(args: RoameSearchAwardsArgs): Promise<RoameAwardSearch>;
   }
 }
 
@@ -633305,6 +633344,7 @@ interface BowmarkProviders {
   rishitea: BowmarkProvider_rishitea.Unit;
   ritani: BowmarkProvider_ritani.Unit;
   rivian: BowmarkProvider_rivian.Unit;
+  roame: BowmarkProvider_roame.Unit;
   roblox: BowmarkProvider_roblox.Unit;
   roofmaxx: BowmarkProvider_roofmaxx.Unit;
   roomandboard: BowmarkProvider_roomandboard.Unit;

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 14581e094e0855705f65173bb7c4b1c92c6e6a486919736ddb60b8e4b6516930
-# 103 capabilities, 1068 providers, 6658 typed functions, 20 refused.
+# Manifest version: f50f03095c1adaeed0118217da7cd0ae67842639b4bbd22caa49b42400c9931e
+# 103 capabilities, 1069 providers, 6659 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -75929,6 +75929,26 @@ class Prv_rivian_RivianLeaseEstimate_Out(TypedDict):
     annualMileage: float
     isLeaseEligible: bool
 
+class Prv_roame_RoameSearchAwardsArgs_In(TypedDict):
+    origin: str
+    destination: str
+    startDate: str
+    endDate: NotRequired[str]
+    cabin: NotRequired[Literal["economy"] | Literal["premium"] | Literal["business"] | Literal["first"]]
+
+class Prv_roame_RoameAwardSearch_Out(TypedDict):
+    origin: str
+    destination: str
+    cabin: Literal["economy"] | Literal["premium"] | Literal["business"] | Literal["first"]
+    startDate: str
+    endDate: str
+    dates: list[Prv_roame_RoameDatePrice_Out]
+    cheapest: Prv_roame_RoameDatePrice_Out | None
+
+class Prv_roame_RoameDatePrice_Out(TypedDict):
+    date: str
+    points: float
+
 class Prv_roblox_robloxGame_Out(TypedDict):
     universeId: float
     name: str
@@ -142788,6 +142808,18 @@ class Prv_rivian(Protocol):
         verified option combo today.
         """
 
+class Prv_roame(Protocol):
+    """Cheapest award-flight points per date for a route and cabin across the mileage programs
+    Roame tracks. Read-only, no account.
+    """
+
+    async def searchAwards(self, args: Prv_roame_RoameSearchAwardsArgs_In, /) -> Prv_roame_RoameAwardSearch_Out:
+        """Finds the cheapest award-flight points price per departure date for one route and cabin
+        on Roame (all the mileage programs it tracks), over a date range up to 400 days. Dates
+        with no award space are left out. Read-only; Roame's live fare detail needs a member
+        account.
+        """
+
 class Prv_roblox(Protocol):
     """Search and discover games on Roblox."""
 
@@ -157174,6 +157206,7 @@ class BowmarkProviders(Protocol):
     rishitea: Prv_rishitea
     ritani: Prv_ritani
     rivian: Prv_rivian
+    roame: Prv_roame
     roblox: Prv_roblox
     roofmaxx: Prv_roofmaxx
     roomandboard: Prv_roomandboard

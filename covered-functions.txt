@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 155,964 sites, generated 2026-12-03.
+# Every website Bowmark covers and the functions it has: 155,966 sites, generated 2026-12-03.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -739,6 +739,7 @@
 = 3d518d5c check_boleto#56ba2d57 check_pix_qrcode#56ba2d57 create_billing#d3b7cb09 create_boleto#0b172577 create_pix_qrcode#94d97a33 create_transfer#3b8a0f79 create_withdraw#7f56e44f get_store#5966bae8 list_billings#5966bae8 list_transactions#5966bae8 list_transfers#5966bae8 simulate_pix_payment#56ba2d57
 = 3d6fb762 find_in_transcript#d33e0156 find_in_videos#a30bf056 get_account_status#a6449078 get_spoken_context#89198639 get_transcript_section#f8bab718 get_transcripts_batch#6290c987 get_video_comments#4716c8cf get_video_details#e5efb406 get_youtube_transcript#01c3cec2 latest_from_channels#344e8468 list_channel_videos#95658e34 rank_channels_by_topic#3fe7c855 rank_videos_by_topic#d53a404c search_spoken_words#b3377ee3 search_youtube_videos#d742bcf2 spoken_mentions_over_time#2b57e3c7
 = 3d789541 calculate_birth_chart#35a3f499 calculate_synastry#92a9190f find_big_three#35a3f499 search_birth_city#a03a1a56
+= 3d933445 searchAwards
 = 3d9c89a2 listServices searchServices
 = 3daa529f check_internet_availability#220a5b45
 = 3dca4520 getEvent getSchedule getSignUpTarget getTeacher listEvents listTeachers searchSite
@@ -82004,7 +82005,6 @@ fogstar.co.uk	4479a458
 foie.myshopify.com	a9af6443
 foiloutlet.com	bb34c1bd
 foils-by-jessica-sain.myshopify.com	a9af6443
-fokkio.com	685e74a3
 fold-apparel.myshopify.com	a9af6443
 foldedfilterpaper.com	bb34c1bd
 folder-product-page-tabs.myshopify.com	61e64875
@@ -128733,6 +128733,7 @@ roadwarriorfoundation.myshopify.com	a9af6443
 roam-a-xtina-parks-gallery.myshopify.com	a9af6443
 roamandramble-221.myshopify.com	a9af6443
 roamclothing.myshopify.com	a9af6443
+roame.travel	3d933445
 roamers-seekers-usa.myshopify.com	a9af6443
 roamic.com	4479a458
 roamingsparrow.com	bb34c1bd
@@ -133494,6 +133495,7 @@ sherwoodhearth.myshopify.com	a9af6443
 sheryls-artdeco.com	bb34c1bd
 shesabadmammograma.myshopify.com	a9af6443
 shesanasset.myshopify.com	a9af6443
+shesbirdie.com	da39a3ee
 sheshaayurveda.com	4479a458
 sheshalifestyle.com	bb34c1bd
 shessentials17.com	bb34c1bd
@@ -138761,6 +138763,7 @@ stanray.com	4479a458
 stans-coffee-fresh.myshopify.com	a9af6443
 stans.com	37007769
 stanton-moore.myshopify.com	a9af6443
+stanventures.com	da39a3ee
 stapelstein.de	37007769
 stapf-tirol.myshopify.com	a9af6443
 staple.nz	da39a3ee
