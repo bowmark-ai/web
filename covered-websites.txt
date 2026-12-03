@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 155,729 sites, generated 2026-12-03.
+# Every website Bowmark covers: 155,742 sites, generated 2026-12-03.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -54528,7 +54528,7 @@ bible-replay-curriculum.myshopify.com	Bible REPLAY Curriculum	10
 biblecraftsandactivities.com	Bible Crafts Shop	6
 bibledavids.myshopify.com	Bible Davids Ministries	10
 bibledepotsunbury.com	Bible Depot	6
-biblegateway.com	Bible Gateway	24
+biblegateway.com	Bible Gateway	25
 biblegrove.org	biblegrove.org	10
 biblehouse.org.ph	The Philippine Bible Society Webstore	6
 biblesfortoday.com	Bibles For Today	6
@@ -61303,6 +61303,7 @@ cemotoride.com	cemotoride.com	14
 cemporcentocristao.com.br	cemporcentocristao.com.br	8
 cencherlelanas.com.ar	cencherlelanas.com.ar	8
 cendo-4.myshopify.com	cendo	10
+cendre.com.au	cendre.com.au	14
 cendrillon-dun-soir.myshopify.com	Cendrillon d'un soir	10
 cendurashop.com	cendurashop.com	1
 cene.tokyo	cene.tokyo	14
@@ -79526,6 +79527,7 @@ framedbykenneth.myshopify.com	Framed by Kenneth	10
 framedfavorites.com	Framed Favorites	6
 frameemporium.co.uk	Frame Emporium	6
 framefitness.com	framefitness.com	14
+frameist.com	frameist.com	14
 framelab.com.my	Framelab	6
 frameline.myshopify.com	Frameline Distribution	10
 frameology.com	frameology.com	14
@@ -84554,6 +84556,7 @@ gruendl.com	gruendl.com	14
 gruene-mansion.myshopify.com	Gruene Mansion Inn Shop	10
 gruesome-podcast.myshopify.com	Gruesome Podcast	10
 gruezi-bag.myshopify.com	Grüezi bag	10
+grumpy.jp	grumpy.jp	16
 grumpyducksoapcompany.myshopify.com	Grumpy Duck Soap Company LLC	10
 grumpygoat.com	Grumpy Goat Coffee	6
 grundehrlich.myshopify.com	grundehrlich	10
@@ -99998,6 +100001,7 @@ lightsite.ai	lightsite.ai	18
 lightslacquer.com	lightslacquer.com	14
 lightsnfanzrus.com.au	Lights N Fanz R Us	4
 lightstardesign.com	LightStar Design	6
+lightstoreusa.com	lightstoreusa.com	16
 lightswitchlearning.com	Lightswitch Learning	6
 lightup-coffee.myshopify.com	LIGHT UP COFFEE	10
 lightupk.com	lightupk.com	1
@@ -112234,6 +112238,7 @@ nikys-sports.com	nikys-sports.com	16
 nil.store	nil.store	16
 nil360-edu.myshopify.com	NIL360ºedu	10
 nilabangles.com	nilabangles.com	14
+nilabeautys.com	nilabeautys.com	14
 nile.ch	nile.ch	14
 nilerodgers.com	nilerodgers.com	14
 nilestock.com	nilestock.com	14
@@ -113387,6 +113392,7 @@ nurserylive.com	nurserylive.com	14
 nurserymen.com	Nurserymen.Com	10
 nurserynisarga.in	Nursery Nisarga	6
 nurseryplant.net	Nursery Plant - #1 Best Plant Nursery in USA	6
+nursingqueen.com	nursingqueen.com	14
 nursingtote.com	NursingTote.com	10
 nurtureand.myshopify.com	Nurture&	10
 nurturebynaturecbd.ie	CBD Oil Ireland Nurture By Nature	6
@@ -121724,6 +121730,7 @@ pulsemcp.com	PulseMCP	1
 pulsemicro.com	pulsemicro.com	10
 pulsetattoo.com	Pulse Tattoo Supply	6
 pulsetto.tech	pulsetto.tech	1
+pulseuniform.com	pulseuniform.com	14
 pulsev.com	pulsev.com	14
 pulze.io	pulze.io	3
 pumagolf.com	pumagolf.com	14
@@ -125481,6 +125488,7 @@ rjrsports.com.au	RJR Sports	6
 rjs-bee-farm-and-beekeeping-supplies.myshopify.com	RJS Bee Farm and Beekeeping Supplies	10
 rjstevensmusic.com	R. J. Stevens Music	6
 rjyk8s-0j.myshopify.com	Sanodo	10
+rkauctioneers.co.za	rkauctioneers.co.za	10
 rkbarmory.com	RKB Armory	6
 rkc-waalwijk.myshopify.com	RKC Waalwijk	10
 rkc8gq-42.myshopify.com	Country Couple Merchandise	10
@@ -127483,6 +127491,7 @@ sainttheos.myshopify.com	sainttheos	10
 saio-sale-all-in-one.myshopify.com	saio_sale_all_in_one	8
 saiofficial-us.myshopify.com	Sai	10
 sairam.cl	sairam.cl	7
+saisecrets.com	saisecrets.com	14
 saisfashion.com	SAIS Fashion	6
 saiyan-army.myshopify.com	Saiyan Army	10
 saje.ca	saje.ca	1
@@ -135144,6 +135153,7 @@ spot-on-billiards.myshopify.com	Spot On Billiards	10
 spotahome.com	spotahome.com	3
 spotapps.co	SpotHopper	14
 spotbuyer-ltd.myshopify.com	Student Computers	10
+spotfrance.fr	spotfrance.fr	14
 spotify.com	Spotify	44
 spotix.com	spotix.com	14
 spotkeys.com	SPOTKEYS	6
@@ -142408,6 +142418,7 @@ theloungersclub.myshopify.com	The Loungers Club®	10
 theloutrel.myshopify.com	The Loutrel	10
 thelovelocker.co.uk	The Love Locker	6
 thelovelylittletoyshop.co.uk	The Lovely Little Toy Shop	6
+thelovestore.com	thelovestore.com	14
 theloyalbrand.com	theloyalbrand.com	14
 thelubricationstore.com	The Lubrication Store	6
 thelucasproject.myshopify.com	The Lucas Project	10
@@ -145735,6 +145746,7 @@ tribelacrosse.com	tribelacrosse.com	14
 tribeold.com	Tribeold	6
 tribesigns.com	tribesigns.com	14
 tribesigns.de	tribesigns.de	14
+tribeyarns.com	tribeyarns.com	14
 tribodyn.myshopify.com	TriboDyn® Lubricants	10
 tribute-packaging-inc.myshopify.com	Tribute Packaging Inc.	10
 tributek.us	tributek.us	6
@@ -147798,6 +147810,7 @@ urbandictionary.com	urbandictionary.com	3
 urbanedc.com	urbanedc.com	14
 urbaneliving.co.uk	Urbane Living	6
 urbaner-store.myshopify.com	Urbaner Store	8
+urbanexcess.com	urbanexcess.com	14
 urbaneyeweardesigns.myshopify.com	Urban Eyewear Designs	10
 urbanfashionstudio.com	Urban Fashion Studio	6
 urbanfasion.com	Urbanfasion	6

@@ -1,5 +1,5 @@
 {
-  "version": "9aec2e17aa62653bca507e3ea9358fd85707d074568c3e88e9d90682e56e1bc0",
+  "version": "1203621ebdd360689a23acba8e61b6ffe0fef2cf55962730f9dc9cf1b5ac95c5",
   "units": {
     "address_validation": {
       "defs": {
@@ -27527,6 +27527,49 @@
             }
           ]
         },
+        "StartReadingPlanArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "planId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "startDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "reading-plans"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "devotionals"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "emails",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        },
         "SubscribeNewsletterArgs": {
           "k": "object",
           "props": [
@@ -27679,6 +27722,32 @@
             "schema": {
               "k": "ref",
               "name": "SetPreferencesArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "startReadingPlan": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "StartReadingPlanArgs"
             },
             "optional": false
           },
@@ -27863,32 +27932,33 @@
         ]
       },
       "digests": {
-        "getPlusStatus": "f9834f0296b4f79a",
-        "listNotes": "2553ac30f4004023",
-        "addNote": "32ceddbc43667068",
-        "addHighlight": "60256d1bbf0ad2bd",
-        "addBookmark": "276cd81b6c0713f2",
-        "setPreferences": "7de058a8f174af54",
-        "listNewsletters": "3c19aa4075ebf58e",
-        "subscribeNewsletter": "60bd060acb1fd60f",
-        "getVerseAcrossVersions": "51426012683f0813",
-        "searchDictionary": "1b98486ce4f9cf1c",
-        "getPassageAudio": "e0426551337c6689",
-        "listCommentaries": "f3a8d202d06329a2",
-        "getCommentary": "9457f5bd895a1a8c",
-        "getTopicalVerses": "aab0c40bb4979cc6",
-        "getVersionInfo": "88b8466d2f2d50c3",
-        "getReadingPlanDay": "7b4bb138706bb233",
-        "listDevotionals": "91ad2412a0ec031c",
-        "getDevotional": "c10554ff215d41ea",
-        "comparePassage": "b8f6cb008e9a9bf9",
-        "getVerseOfTheDay": "d04094a398a9da7d",
-        "listReadingPlans": "10e4e703f80dca04",
-        "searchBible": "ef0590dd2c567877",
-        "getPassage": "34771099db5ab0f1",
-        "listVersions": "9c8b6d8f72e1775c",
-        "signup": "b6e09eea62bc638e",
-        "confirmSignup": "e5ab5626cf443661"
+        "getPlusStatus": "1d0d69c92e5264b3",
+        "listNotes": "fe773971915363c4",
+        "addNote": "c3b9f2e9ea300d3c",
+        "addHighlight": "241c0c5b95719336",
+        "addBookmark": "0f77539d99a2cf04",
+        "setPreferences": "18abfdf854d745b5",
+        "startReadingPlan": "c9b0ba0c06441190",
+        "listNewsletters": "129fe65d434f9068",
+        "subscribeNewsletter": "137308cad7295fb2",
+        "getVerseAcrossVersions": "e5c8e52cd4437a4d",
+        "searchDictionary": "0a625c5834bc94e4",
+        "getPassageAudio": "007a27f4b7860668",
+        "listCommentaries": "e6abeb4f0402f2c4",
+        "getCommentary": "d7ec0ca5e88d3fbf",
+        "getTopicalVerses": "71bf5c6c5447f6e2",
+        "getVersionInfo": "52f37bcdd4d7dfc2",
+        "getReadingPlanDay": "f13ba0bae0aa8bf8",
+        "listDevotionals": "045708f0ad14dba5",
+        "getDevotional": "8c88fac67e9619d1",
+        "comparePassage": "f6755e36350760b0",
+        "getVerseOfTheDay": "314f8af175af96dd",
+        "listReadingPlans": "b98bf791a29e5199",
+        "searchBible": "1be22ce08acf60a4",
+        "getPassage": "02a5b1ecb1380e8e",
+        "listVersions": "0f002e88d0b8d2b1",
+        "signup": "38fe9e4bbbd14f9b",
+        "confirmSignup": "0363218fa8967f20"
       }
     },
     "providers.bigairusa": {

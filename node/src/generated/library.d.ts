@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 9aec2e17aa62653bca507e3ea9358fd85707d074568c3e88e9d90682e56e1bc0
-// 103 capabilities, 1058 providers, 6621 typed functions, 20 refused.
+// Manifest version: 1203621ebdd360689a23acba8e61b6ffe0fef2cf55962730f9dc9cf1b5ac95c5
+// 103 capabilities, 1058 providers, 6622 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -21588,6 +21588,20 @@ interface DevotionalEntry {
   url: string;
 }
 
+interface StartReadingPlanArgs {
+  planId: string;
+  startDate?: string;
+  type?: "reading-plans" | "devotionals";
+  emails?: boolean;
+}
+
+interface ReadingPlanStarted {
+  planId: string;
+  startDate: string;
+  type: string;
+  emails: boolean;
+}
+
   /**
    * Bible Gateway: read, compare and search Bible passages in 200+ translations, plus verse of
    * the day, reading plans and devotionals.
@@ -21619,6 +21633,12 @@ interface DevotionalEntry {
      * Gateway.
      */
     setPreferences(args: SetPreferencesArgs, opts?: ConnectionOption): Promise<PreferencesSaved>;
+
+    /**
+     * Subscribes the signed-in caller to a Bible Gateway reading plan (id from listReadingPlans)
+     * from a start date, optionally with daily emails.
+     */
+    startReadingPlan(args: StartReadingPlanArgs, opts?: ConnectionOption): Promise<ReadingPlanStarted>;
 
     /**
      * Lists the email newsletters and devotionals Bible Gateway offers (id, title, description,

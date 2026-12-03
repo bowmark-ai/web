@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 155,729 sites, generated 2026-12-03.
+# Every website Bowmark covers and the functions it has: 155,742 sites, generated 2026-12-03.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -951,6 +951,7 @@
 = 4c4f5a3e get_character#8f7758e3 get_pricing#a1f1afd4 get_product#8920d280 get_set#fa323230 list_series#064392a9 list_sets#c9f5a5c5 search_cards#50cb802a search_listings#b0458061
 = 4c5a935d approveSuggestedAction#8e233937 createContact#3dbad7c2 crm_getAgentUpdate#17e021d3 crm_getBuyerMatches#a235917c crm_getClientActivity#7091506e crm_getSellerUpdates#fcbf59ef crm_getSpeedToLead#bf4f5519 crm_getStaleSearches#a235917c crm_getWebLeads#bf4f5519 db_findJobs#c65f8d96 db_getActions#463f6c1b db_getFindings#7e03f590 db_getJobRuns#0ddbd936 db_getRunningJobs#7e116ef6 db_getServers#f3e3ad5a dft_getFields#73ca3a04 dft_getHistory#262aa772 dft_getLinks#262aa772 dft_getLookupValues#8582cfaf dft_getProjects#e93d563a dft_getRecordTypes#b0c0a96c dft_query#5e21430f dismissSuggestedAction#8e233937 getLocationSummary#165d2e6b getMarketInsights#ca05a0e7 getMarketMotion#d493a60a getMyBriefing#b16afd6c getPropertyDetails#77635da6 getScheduledTaskHistory#7f0179b1 getWeather#1916bb8d listScheduledTasks#6eaba9f8 listSuggestedActions#25c5f123 mls_findBoards#6ee1442b mls_getBoardMetadata#b0cf4fde mls_getBoards#28edaa81 mls_getFields#5bc1395a mls_getListing#e13fd672 mls_getLookupValues#66a9371e mls_getProjects#42cdf6c1 mls_getRegisteredBoardsSummary#4e9b6788 mls_resoNext#8a830972 mls_resoQuery#a102fb3f mls_retsSearch#bfc16e12 mls_searchListings#53095d7d profile#065c38fd queryOttoAssistant#cc894141 scheduleMarketReport#bd4366ee scheduleTask#cf0651c1 searchContacts#062fe842 searchProperties#9075c2dc searchRecords#307f4761 sendEmail#bbb1f79a sendMarketInsightsEmail#c4909089 updateContact#5e7cba9e updateScheduledTask#4840c240
 = 4c61104b ip_lookup#0ab25f86 proxy_check#ad78f7f9 proxy_list#41b5afc1
+= 4c7aed7d addBookmark addHighlight addNote comparePassage getCommentary getDevotional getPassage getPassageAudio getPlusStatus getReadingPlanDay getTopicalVerses getVerseAcrossVersions getVerseOfTheDay getVersionInfo listCommentaries listDevotionals listNewsletters listNotes listReadingPlans listVersions searchBible searchDictionary setPreferences startReadingPlan subscribeNewsletter
 = 4cb0b44a query_docs_filesystem_formswrite#1c279d62 search_formswrite#58af85d0 submit_feedback#7fd329e5
 = 4cb65507 explain_schedule_type#b103ac44 get_company#b49c413b get_job#b49c413b get_market_stats#d9873742 search_companies#4c5e1f8a search_jobs#853ec74a
 = 4cb6a81c agent_cart_add#d3ff5dee agent_cart_create#413966b2 agent_cart_get#d67a4094 agent_cart_validate#bec25049 agent_checkout_quote#7233d7d3 agent_domain_fields#d02f0707 agent_product_options#9a618962 ai_domain_suggest#0358be75 get_status#cfbd3f43 list_products#5502aa6b list_tlds#cfbd3f43 recommend_server#d35f73ab search_domain#0189be6a trabis_reopen_list#2786027a whois_lookup#419abf44
@@ -2548,7 +2549,6 @@
 = d3142d61 check_credit#a6449078 erase_watermark#1e4bce91
 = d314e4e6 findDealers listBuildingStyles priceBuilding
 = d34041ed search_site#996ff951
-= d3a84f0e addBookmark addHighlight addNote comparePassage getCommentary getDevotional getPassage getPassageAudio getPlusStatus getReadingPlanDay getTopicalVerses getVerseAcrossVersions getVerseOfTheDay getVersionInfo listCommentaries listDevotionals listNewsletters listNotes listReadingPlans listVersions searchBible searchDictionary setPreferences subscribeNewsletter
 = d3abe69f findNearbyDealers search_shop_policies_and_faqs#42db55b0
 = d3cb4816 coverage_momentum#aa7af738 get_story#e02fab71 instrument_news#9634d3bd on_this_day#52e291db resolve_instrument#0019e374 search_stories#f9fe6aa5 source_profile#f430fbc0 story_timeline#e02fab71 topic_feed#ad1331fa trending_now#9882a6b0 unusual_coverage#435fc46f why_in_the_news#75884a19
 = d3cfd354 get_categories#ddfb9735 get_menu#41e62348 get_post#16bd70d1 get_site_info#a6449078 search_posts#1b93df29 woo_get_product#8b374b03 woo_get_product_categories#a6449078 woo_search_products#3e12e76d
@@ -57584,7 +57584,7 @@ bible-replay-curriculum.myshopify.com	a9af6443
 biblecraftsandactivities.com	bb34c1bd
 bibledavids.myshopify.com	a9af6443
 bibledepotsunbury.com	bb34c1bd
-biblegateway.com	d3a84f0e
+biblegateway.com	4c7aed7d
 biblegrove.org	da39a3ee
 biblehouse.org.ph	bb34c1bd
 biblesfortoday.com	bb34c1bd
@@ -64359,6 +64359,7 @@ cemotoride.com	da39a3ee
 cemporcentocristao.com.br	da39a3ee
 cencherlelanas.com.ar	794b8973
 cendo-4.myshopify.com	a9af6443
+cendre.com.au	da39a3ee
 cendrillon-dun-soir.myshopify.com	a9af6443
 cendurashop.com	8b50d914
 cene.tokyo	4479a458
@@ -82582,6 +82583,7 @@ framedbykenneth.myshopify.com	a9af6443
 framedfavorites.com	bb34c1bd
 frameemporium.co.uk	bb34c1bd
 framefitness.com	4479a458
+frameist.com	da39a3ee
 framelab.com.my	bb34c1bd
 frameline.myshopify.com	a9af6443
 frameology.com	4479a458
@@ -87610,6 +87612,7 @@ gruendl.com	8b50d914
 gruene-mansion.myshopify.com	a9af6443
 gruesome-podcast.myshopify.com	a9af6443
 gruezi-bag.myshopify.com	a9af6443
+grumpy.jp	da39a3ee
 grumpyducksoapcompany.myshopify.com	a9af6443
 grumpygoat.com	bb34c1bd
 grundehrlich.myshopify.com	a9af6443
@@ -103054,6 +103057,7 @@ lightsite.ai	0b88ebda
 lightslacquer.com	4479a458
 lightsnfanzrus.com.au	05a9bb9e
 lightstardesign.com	bb34c1bd
+lightstoreusa.com	da39a3ee
 lightswitchlearning.com	bb34c1bd
 lightup-coffee.myshopify.com	a9af6443
 lightupk.com	37007769
@@ -115290,6 +115294,7 @@ nikys-sports.com	37007769
 nil.store	37007769
 nil360-edu.myshopify.com	a9af6443
 nilabangles.com	4479a458
+nilabeautys.com	da39a3ee
 nile.ch	4479a458
 nilerodgers.com	4479a458
 nilestock.com	da39a3ee
@@ -116443,6 +116448,7 @@ nurserylive.com	4479a458
 nurserymen.com	a9af6443
 nurserynisarga.in	bb34c1bd
 nurseryplant.net	bb34c1bd
+nursingqueen.com	da39a3ee
 nursingtote.com	a9af6443
 nurtureand.myshopify.com	a9af6443
 nurturebynaturecbd.ie	bb34c1bd
@@ -124780,6 +124786,7 @@ pulsemcp.com	3559d7ac
 pulsemicro.com	685e74a3
 pulsetattoo.com	bb34c1bd
 pulsetto.tech	4479a458
+pulseuniform.com	da39a3ee
 pulsev.com	da39a3ee
 pulze.io	808ad995
 pumagolf.com	4479a458
@@ -128537,6 +128544,7 @@ rjrsports.com.au	bb34c1bd
 rjs-bee-farm-and-beekeeping-supplies.myshopify.com	a9af6443
 rjstevensmusic.com	bb34c1bd
 rjyk8s-0j.myshopify.com	a9af6443
+rkauctioneers.co.za	da39a3ee
 rkbarmory.com	bb34c1bd
 rkc-waalwijk.myshopify.com	a9af6443
 rkc8gq-42.myshopify.com	a9af6443
@@ -130539,6 +130547,7 @@ sainttheos.myshopify.com	a9af6443
 saio-sale-all-in-one.myshopify.com	61e64875
 saiofficial-us.myshopify.com	a9af6443
 sairam.cl	b170dae2
+saisecrets.com	da39a3ee
 saisfashion.com	bb34c1bd
 saiyan-army.myshopify.com	a9af6443
 saje.ca	8b50d914
@@ -138200,6 +138209,7 @@ spot-on-billiards.myshopify.com	a9af6443
 spotahome.com	2ef5c5e3
 spotapps.co	89ab1853
 spotbuyer-ltd.myshopify.com	a9af6443
+spotfrance.fr	da39a3ee
 spotify.com	88d7400e
 spotix.com	da39a3ee
 spotkeys.com	bb34c1bd
@@ -145464,6 +145474,7 @@ theloungersclub.myshopify.com	a9af6443
 theloutrel.myshopify.com	a9af6443
 thelovelocker.co.uk	bb34c1bd
 thelovelylittletoyshop.co.uk	bb34c1bd
+thelovestore.com	da39a3ee
 theloyalbrand.com	4479a458
 thelubricationstore.com	bb34c1bd
 thelucasproject.myshopify.com	a9af6443
@@ -148791,6 +148802,7 @@ tribelacrosse.com	4479a458
 tribeold.com	bb34c1bd
 tribesigns.com	4479a458
 tribesigns.de	da39a3ee
+tribeyarns.com	da39a3ee
 tribodyn.myshopify.com	a9af6443
 tribute-packaging-inc.myshopify.com	a9af6443
 tributek.us	bb34c1bd
@@ -150854,6 +150866,7 @@ urbandictionary.com	4acb8aca
 urbanedc.com	da39a3ee
 urbaneliving.co.uk	bb34c1bd
 urbaner-store.myshopify.com	61e64875
+urbanexcess.com	da39a3ee
 urbaneyeweardesigns.myshopify.com	a9af6443
 urbanfashionstudio.com	bb34c1bd
 urbanfasion.com	bb34c1bd

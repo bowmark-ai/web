@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 9aec2e17aa62653bca507e3ea9358fd85707d074568c3e88e9d90682e56e1bc0
-# 103 capabilities, 1058 providers, 6593 typed functions, 20 refused.
+# Manifest version: 1203621ebdd360689a23acba8e61b6ffe0fef2cf55962730f9dc9cf1b5ac95c5
+# 103 capabilities, 1058 providers, 6594 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -13311,6 +13311,18 @@ class Prv_biblegateway_SetPreferencesArgs_In(TypedDict):
 class Prv_biblegateway_PreferencesSaved_Out(TypedDict):
     language: str
     defaultVersion: str
+
+class Prv_biblegateway_StartReadingPlanArgs_In(TypedDict):
+    planId: str
+    startDate: NotRequired[str]
+    type: NotRequired[Literal["reading-plans"] | Literal["devotionals"]]
+    emails: NotRequired[bool]
+
+class Prv_biblegateway_ReadingPlanStarted_Out(TypedDict):
+    planId: str
+    startDate: str
+    type: str
+    emails: bool
 
 class Prv_biblegateway_Newsletter_Out(TypedDict):
     id: str
@@ -109868,6 +109880,11 @@ class Prv_biblegateway(Protocol):
     async def setPreferences(self, args: Prv_biblegateway_SetPreferencesArgs_In, opts: ConnectionOption | None = None, /) -> Prv_biblegateway_PreferencesSaved_Out:
         """Sets the signed-in caller's site language (en or es) and default Bible translation on
         Bible Gateway.
+        """
+
+    async def startReadingPlan(self, args: Prv_biblegateway_StartReadingPlanArgs_In, opts: ConnectionOption | None = None, /) -> Prv_biblegateway_ReadingPlanStarted_Out:
+        """Subscribes the signed-in caller to a Bible Gateway reading plan (id from
+        listReadingPlans) from a start date, optionally with daily emails.
         """
 
     async def listNewsletters(self, /) -> list[Prv_biblegateway_Newsletter_Out]:
