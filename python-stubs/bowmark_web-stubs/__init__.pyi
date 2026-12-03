@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 1203621ebdd360689a23acba8e61b6ffe0fef2cf55962730f9dc9cf1b5ac95c5
-# 103 capabilities, 1058 providers, 6594 typed functions, 20 refused.
+# Manifest version: b8c40bc0cff57ec511975c40efb1b283b2bb0dfd5a52a662e41821bfcaaccd2b
+# 103 capabilities, 1062 providers, 6609 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -21452,6 +21452,15 @@ class Prv_chesmar_ChesmarQuickMoveInHome_Out(TypedDict):
     garage: str | None
     url: str
 
+class Prv_chess_com_listMyMessages_return_Out(TypedDict):
+    threads: list[Prv_chess_com_listMyMessages_return_Out_threads_item_Out]
+    total: float
+
+class Prv_chess_com_listMyMessages_return_Out_threads_item_Out(TypedDict):
+    id: str
+    url: str
+    title: str | None
+
 class Prv_chess_com_listMyFriends_return_Out(TypedDict):
     friends: list[Prv_chess_com_listMyFriends_return_Out_friends_item_Out]
     total: float
@@ -25808,6 +25817,12 @@ class Prv_craigslist_CraigslistAddFavoriteResult_Out(TypedDict):
     favorited: bool
     warnings: list[str]
 
+class Prv_craigslist_CraigslistManageResult_Out(TypedDict):
+    postingId: str
+    action: Literal["delete"] | Literal["renew"] | Literal["repost"]
+    done: bool
+    warnings: list[str]
+
 class Prv_craigslist_CraigslistSearchArgs_In(TypedDict):
     query: NotRequired[str]
     area: NotRequired[str]
@@ -27525,6 +27540,29 @@ class Prv_dc_medicaid_DcMedicaidProvider_Out(TypedDict):
     fax: str | None
     languages: str | None
     acceptingNewPatients: bool | None
+
+class Prv_dealnews_DealnewsListDealsArgs_In(TypedDict):
+    category: NotRequired[str]
+
+class Prv_dealnews_DealnewsDeals_Out(TypedDict):
+    scope: str
+    deals: list[Prv_dealnews_DealnewsDeal_Out]
+    warnings: list[str]
+
+class Prv_dealnews_DealnewsDeal_Out(TypedDict):
+    id: str
+    title: str
+    price: float | None
+    listPrice: float | None
+    store: str | None
+    url: str
+    postedAt: str | None
+    expires: str | None
+    category: str | None
+    dealType: str | None
+
+class Prv_dealnews_DealnewsSearchDealsArgs_In(TypedDict):
+    query: str
 
 class Prv_deangroup_DeangroupProperty_Out(TypedDict):
     hotelId: float
@@ -40425,6 +40463,46 @@ class Prv_genius_GeniusSongSearch_Out(TypedDict):
     query: str
     songs: list[Prv_genius_GeniusSongHit_Out]
 
+class Prv_genius_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_genius_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_genius_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_genius_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_genius_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_genius_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_genius_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_genius_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_github_GithubListWorkflowRunsOptions_In(TypedDict):
     branch: NotRequired[str]
     event: NotRequired[str]
@@ -50377,6 +50455,42 @@ class Prv_irs_IrsPriorYearForm_Out(TypedDict):
     revision: str
     pdfUrl: str
 
+class Prv_irs_searchForms_args_u1_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_irs_IrsFormRowPage_Out(TypedDict):
+    results: list[Prv_irs_IrsFormRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_irs_IrsFormRow_Out(TypedDict):
+    productNumber: str
+    title: str
+    revision: str
+    pdfUrl: str
+
+class Prv_irs_searchSite_args_u1_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_irs_IrsSiteResultPage_Out(TypedDict):
+    results: list[Prv_irs_IrsSiteResult_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_irs_IrsSiteResult_Out(TypedDict):
+    title: str
+    url: str
+    snippet: str
+    category: str | None
+
 class Prv_irs_getPublication_args_u1_In(TypedDict):
     publication: str
     section: NotRequired[str]
@@ -50890,6 +51004,39 @@ class Prv_jennikayne_GiftCardLink_Out(TypedDict):
     cartUrl: str
     checkoutUrl: str
     deliveryTimeLeftToShopper: Literal[True]
+
+class Prv_joinhoney_HoneyGetStoreCouponsArgs_In(TypedDict):
+    store: str
+
+class Prv_joinhoney_HoneyStoreCoupons_Out(TypedDict):
+    store: str
+    name: str | None
+    honeyUrl: str
+    storeUrl: str | None
+    cashBack: Prv_joinhoney_HoneyCashBack_Out | None
+    coupons: list[Prv_joinhoney_HoneyCoupon_Out]
+    warnings: list[str]
+
+class Prv_joinhoney_HoneyCashBack_Out(TypedDict):
+    active: bool
+    ratePercent: float | None
+    minPercent: float | None
+    maxPercent: float | None
+    isFlatFee: bool
+
+class Prv_joinhoney_HoneyCoupon_Out(TypedDict):
+    id: str
+    title: str
+    code: str | None
+    type: Literal["code"] | Literal["sale"]
+    discountText: str | None
+    couponClass: str | None
+    verified: bool | None
+    timesUsed: float
+    lastUsedAt: str | None
+    startsAt: str | None
+    exclusive: bool
+    url: str
 
 class Prv_joybird_JoybirdSiteReadInput_u0_In(TypedDict):
     thing: Literal["getProduct"]
@@ -64831,6 +64978,38 @@ class Prv_old_navy_OldNavySku_Out(TypedDict):
     lowStock: bool
     status: str | None
 
+class Prv_olimpica_OlimpicaSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_olimpica_OlimpicaSearchResult_Out(TypedDict):
+    query: str
+    page: float
+    products: list[Prv_olimpica_OlimpicaProduct_Out]
+
+class Prv_olimpica_OlimpicaProduct_Out(TypedDict):
+    id: str
+    name: str
+    brand: str | None
+    url: str
+    categories: list[str]
+    description: str | None
+    imageUrl: str | None
+    price: float | None
+    listPrice: float | None
+    inStock: bool
+    skus: list[Prv_olimpica_OlimpicaSku_Out]
+
+class Prv_olimpica_OlimpicaSku_Out(TypedDict):
+    skuId: str
+    name: str
+    ean: str | None
+    price: float | None
+    listPrice: float | None
+    availableQuantity: float | None
+    inStock: bool
+    seller: str | None
+
 class Prv_oliverwinery_OliverwineryWine_Out(TypedDict):
     id: str
     title: str
@@ -74031,6 +74210,37 @@ class Prv_resy_ResyUpcomingBooking_Out(TypedDict):
     day: str | None
     time: str | None
     partySize: float | None
+
+class Prv_retailmenot_RetailmenotSearchStoresArgs_In(TypedDict):
+    query: str
+
+class Prv_retailmenot_RetailmenotStore_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+
+class Prv_retailmenot_RetailmenotGetStoreCouponsArgs_In(TypedDict):
+    store: str
+    maxCodes: NotRequired[float]
+
+class Prv_retailmenot_RetailmenotStoreCoupons_Out(TypedDict):
+    store: Prv_retailmenot_RetailmenotStore_Out
+    cashBack: str | None
+    offers: list[Prv_retailmenot_RetailmenotOffer_Out]
+    warnings: list[str]
+
+class Prv_retailmenot_RetailmenotOffer_Out(TypedDict):
+    id: str
+    title: str
+    code: str | None
+    description: str | None
+    discountText: str | None
+    type: Literal["code"] | Literal["sale"] | Literal["cashback"]
+    cashBackText: str | None
+    interestedUsers: float | None
+    exclusive: bool
+    section: Literal["top"] | Literal["unverified"] | Literal["suggested"] | Literal["expired"]
+    url: str
 
 class Prv_reuters_ListSectionsArgs_In(TypedDict):
     query: NotRequired[str]
@@ -113986,6 +114196,11 @@ class Prv_chess_com(Protocol):
     its keyless public API.
     """
 
+    async def listMyMessages(self, opts: ConnectionOption | None = None, /) -> Prv_chess_com_listMyMessages_return_Out:
+        """Lists the signed-in caller's Chess.com message threads with their links; needs a saved
+        sign-in.
+        """
+
     async def listMyFriends(self, opts: ConnectionOption | None = None, /) -> Prv_chess_com_listMyFriends_return_Out:
         """Lists the signed-in caller's Chess.com friends as usernames and profile links; needs a
         saved sign-in.
@@ -116285,6 +116500,23 @@ class Prv_craigslist(Protocol):
         signed in; a dead sign-in throws.
         """
 
+    async def deletePosting(self, posting: str, opts: ConnectionOption | None = None, /) -> Prv_craigslist_CraigslistManageResult_Out:
+        """Deletes one of the signed-in caller's own Craigslist postings (an id or manage URL from
+        getAccountHome), then reads the account home back to confirm it is gone. Needs the
+        caller signed in; a dead sign-in throws.
+        """
+
+    async def renewPosting(self, posting: str, opts: ConnectionOption | None = None, /) -> Prv_craigslist_CraigslistManageResult_Out:
+        """Renews one of the signed-in caller's own Craigslist postings so it returns to the top of
+        its category, where Craigslist allows it. Needs the caller signed in; a dead sign-in
+        throws.
+        """
+
+    async def repostPosting(self, posting: str, opts: ConnectionOption | None = None, /) -> Prv_craigslist_CraigslistManageResult_Out:
+        """Reposts one of the signed-in caller's own expired Craigslist postings as a fresh ad.
+        Needs the caller signed in; a dead sign-in throws.
+        """
+
     async def saveSearch(self, args: str | Prv_craigslist_CraigslistSearchArgs_In, opts: ConnectionOption | None = None, /) -> Prv_craigslist_CraigslistSaveSearchResult_Out:
         """Saves a Craigslist search (keyword, area, category, price range) to the signed-in
         caller's saved searches, then reads the saved-searches tab back to confirm it is listed.
@@ -117205,6 +117437,22 @@ class Prv_dc_medicaid(Protocol):
         provider ID, NPI, name, type, specialty, address, ZIP, phone, fax, languages and whether
         they take new patients, paged (`page`, `pageSize` up to 100; the site caps a search at
         500 matches).
+        """
+
+class Prv_dealnews(Protocol):
+    """DealNews editorial deals: today's newest deals (optionally one category) or a keyword
+    search, each with price, list price, store, posted and expiry dates.
+    """
+
+    async def listDeals(self, args: Prv_dealnews_DealnewsListDealsArgs_In, /) -> Prv_dealnews_DealnewsDeals_Out:
+        """Lists DealNews's newest editorial deals, optionally for one category (e.g.
+        "Electronics", "Home & Garden"), each with price, list price, store, URL, posted and
+        expiry dates.
+        """
+
+    async def searchDeals(self, args: Prv_dealnews_DealnewsSearchDealsArgs_In, /) -> Prv_dealnews_DealnewsDeals_Out:
+        """Searches DealNews deals by keyword, e.g. "laptop", newest first, each with price, list
+        price, store, URL, posted and expiry dates.
         """
 
 class Prv_deangroup(Protocol):
@@ -123310,6 +123558,18 @@ class Prv_genius(Protocol):
         views and lyrics page url (each id is a getSong / getLyrics argument).
         """
 
+    async def signup(self, args: Any, /) -> Prv_genius_signup_return_u0_Out | Prv_genius_signup_return_u1_Out | Prv_genius_signup_return_u2_Out | Prv_genius_signup_return_u3_Out:
+        """Makes a NEW Genius account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_genius_confirmSignup_return_u0_Out | Prv_genius_confirmSignup_return_u1_Out | Prv_genius_confirmSignup_return_u2_Out | Prv_genius_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_github(Protocol):
     """GitHub's own REST API, keyless. Built: a public repo's commit log (sha, author, date,
     message), paged and windowed; a public repo's release history (tag, name, dates, release
@@ -128658,6 +128918,17 @@ class Prv_irs(Protocol):
         link, the site's total and a page argument.
         """
 
+    async def searchForms(self, args: str | Prv_irs_searchForms_args_u1_In, /) -> Prv_irs_IrsFormRowPage_Out:
+        """Searches irs.gov's forms, instructions and publications list by words or a number
+        ("1040", "mileage") the way /forms-instructions-and-publications?search= does: each
+        row's product number, title, revision date, and its PDF and About-page links.
+        """
+
+    async def searchSite(self, args: str | Prv_irs_searchSite_args_u1_In, /) -> Prv_irs_IrsSiteResultPage_Out:
+        """Searches all of irs.gov the way its own site search (/site-index-search) does and
+        returns the ranked result titles, urls and snippets, with the result count.
+        """
+
     async def getPublication(self, args: str | Prv_irs_getPublication_args_u1_In, /) -> Prv_irs_IrsPublication_Out:
         """Reads an IRS publication's HTML edition (Pub 17, 501, 463…) by number or url: title, tax
         year, the table of contents with section anchors, and optionally the text of one
@@ -128918,6 +129189,17 @@ class Prv_jennikayne(Protocol):
         TIME and pay. THROWS on an unknown amount, an invalid email, a malformed date, or a
         timezone the store does not offer — call getGiftCardOptions first to see the live
         choices. Builds the link only; nothing is purchased or charged here.
+        """
+
+class Prv_joinhoney(Protocol):
+    """PayPal Honey's public store pages: the promo codes and sales Honey lists for a store,
+    with how many members used each, plus the store's Honey Gold cash-back rate.
+    """
+
+    async def getStoreCoupons(self, args: Prv_joinhoney_HoneyGetStoreCouponsArgs_In, /) -> Prv_joinhoney_HoneyStoreCoupons_Out:
+        """Reads joinhoney.com/shop/<store> for a store slug or domain (e.g. "target",
+        "macys.com"): every promo code and sale Honey lists, with discount, verified class,
+        times used and last-used time, plus the store-level Honey Gold cash-back rate.
         """
 
 class Prv_joybird(Protocol):
@@ -136271,6 +136553,24 @@ class Prv_old_navy(Protocol):
         Canadian ccId needs country: "ca" (a hit or url carries it).
         """
 
+class Prv_olimpica(Protocol):
+    """Olimpica (olimpica.com), a Colombian supermarket on VTEX (public catalog API, product
+    pages with price and stock availability): search its catalogue by product name and read
+    one product's price, list price and stock per SKU in COP.
+    """
+
+    async def search(self, query: str | Prv_olimpica_OlimpicaSearchArgs_In, /) -> Prv_olimpica_OlimpicaSearchResult_Out:
+        """Searches Olimpica's catalogue (olimpica.com, a Colombian supermarket on VTEX) by product
+        name and returns products with product-page URL, brand, current and list price in COP
+        and stock.
+        """
+
+    async def getProduct(self, url: str, /) -> Prv_olimpica_OlimpicaProduct_Out:
+        """Reads one Olimpica VTEX product page (by URL or slug, from search) through the store's
+        public catalog API: price, list price, stock availability per SKU (units, seller), EAN,
+        categories and image.
+        """
+
 class Prv_oliverwinery(Protocol):
     """Oliver Winery's own Commerce7 shop — real bottle titles, live USD prices, ABV/volume,
     and which US states Oliver currently ships each bottle to, plus a real check of the
@@ -140953,6 +141253,23 @@ class Prv_resy(Protocol):
         reservation id and the `resyToken` cancelBooking takes). Needs the diner signed in in
         this session (confirmBooking, or startSignIn + confirmSignIn). `[]` means nothing
         upcoming.
+        """
+
+class Prv_retailmenot(Protocol):
+    """RetailMeNot coupons: find a store by name, then read its promo codes, sales and
+    cash-back offers with the code text, discount, type and how many people are interested.
+    """
+
+    async def searchStores(self, args: Prv_retailmenot_RetailmenotSearchStoresArgs_In, /) -> list[Prv_retailmenot_RetailmenotStore_Out]:
+        """Types a store name into retailmenot.com's own search box and returns the stores it
+        suggests, each with the domain slug getStoreCoupons takes, e.g. "target" -> target.com.
+        """
+
+    async def getStoreCoupons(self, args: Prv_retailmenot_RetailmenotGetStoreCouponsArgs_In, /) -> Prv_retailmenot_RetailmenotStoreCoupons_Out:
+        """Reads retailmenot.com/view/<store> for a domain or name (e.g. "target.com"): every offer
+        on the page typed code, sale or cashback, with title, discount, description,
+        interested-user count and the store's cash-back text, and the actual code text for the
+        first `maxCodes` code offers.
         """
 
 class Prv_reuters(Protocol):
@@ -153893,13 +154210,16 @@ class Prv_youtube(Protocol):
         `uploadedWithin`, `type`, `duration`, `features` and `sortBy` apply YouTube's own search
         filters (the same panel a browser shows), and compose — pass several at once, e.g. a
         short, captioned video from this week. `duration: "short"` is YouTube's own "Under 3
-        minutes" band, `"medium"` is 3-20 minutes, `"long"` is over 20. `sortBy: "popularity"`
-        is the only sort besides relevance the site itself offers today. Rows come back in
-        YouTube's own order otherwise, which is NOT newest first, so sort on
-        `publishedAgeSeconds` (smaller is newer) to find the most recent. `limit` (1-200) keeps
-        reading the result pages YouTube loads as you scroll until that many distinct videos are
-        in hand, so `{ query, limit: 100 }` is one call for 100 videos; without it you get the
-        first page, about 20-30. Pass a video's `url` or `videoId` straight to `getTranscript`.
+        minutes" band, `"medium"` is 3-20 minutes, `"long"` is over 20. `type: "movie"` returns
+        YouTube Movies titles as video rows. `type: "channel"` and `"playlist"` are refused,
+        because this returns videos: use `findChannel` for channels, and `listChannelPlaylists`
+        or `getPlaylist` for playlists. `sortBy: "popularity"` is the only sort besides
+        relevance the site itself offers today. Rows come back in YouTube's own order otherwise,
+        which is NOT newest first, so sort on `publishedAgeSeconds` (smaller is newer) to find
+        the most recent. `limit` (1-200) keeps reading the result pages YouTube loads as you
+        scroll until that many distinct videos are in hand, so `{ query, limit: 100 }` is one
+        call for 100 videos; without it you get the first page, about 20-30. Pass a video's
+        `url` or `videoId` straight to `getTranscript`.
         """
 
     async def suggestSearches(self, input: Prv_youtube_suggestSearches_input_In, /) -> list[str]:
@@ -155173,6 +155493,7 @@ class BowmarkProviders(Protocol):
     davidsonhomes: Prv_davidsonhomes
     dblp: Prv_dblp
     dc_medicaid: Prv_dc_medicaid
+    dealnews: Prv_dealnews
     deangroup: Prv_deangroup
     decked: Prv_decked
     decksdirect: Prv_decksdirect
@@ -155395,6 +155716,7 @@ class BowmarkProviders(Protocol):
     jasmine_dilucci: Prv_jasmine_dilucci
     jcrew: Prv_jcrew
     jennikayne: Prv_jennikayne
+    joinhoney: Prv_joinhoney
     joybird: Prv_joybird
     joycefactorydirect: Prv_joycefactorydirect
     juicebox: Prv_juicebox
@@ -155547,6 +155869,7 @@ class BowmarkProviders(Protocol):
     oanda: Prv_oanda
     ocado: Prv_ocado
     old_navy: Prv_old_navy
+    olimpica: Prv_olimpica
     oliverwinery: Prv_oliverwinery
     olo: Prv_olo
     onlyfans: Prv_onlyfans
@@ -155654,6 +155977,7 @@ class BowmarkProviders(Protocol):
     resend: Prv_resend
     reserve_with_google: Prv_reserve_with_google
     resy: Prv_resy
+    retailmenot: Prv_retailmenot
     reuters: Prv_reuters
     revisionskincare: Prv_revisionskincare
     rezdy: Prv_rezdy

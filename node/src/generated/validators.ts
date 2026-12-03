@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 1203621ebdd360689a23acba8e61b6ffe0fef2cf55962730f9dc9cf1b5ac95c5
-// 6594 checked, 20 unchecked.
+// Manifest version: b8c40bc0cff57ec511975c40efb1b283b2bb0dfd5a52a662e41821bfcaaccd2b
+// 6609 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "1203621ebdd360689a23acba8e61b6ffe0fef2cf55962730f9dc9cf1b5ac95c5",
+  "version": "b8c40bc0cff57ec511975c40efb1b283b2bb0dfd5a52a662e41821bfcaaccd2b",
   "units": {
     "address_validation": {
       "defs": {
@@ -44247,6 +44247,24 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "listMyMessages": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "listMyFriends": [
           {
             "name": "opts",
@@ -44534,6 +44552,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
+        "listMyMessages": "705fda457fdc782b",
         "listMyFriends": "ce3b23fa0e191a52",
         "getMyProfile": "7714ef5ea0b8a261",
         "listCountryClubs": "443f4d1a2635d75a",
@@ -53583,6 +53602,81 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "deletePosting": [
+          {
+            "name": "posting",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "renewPosting": [
+          {
+            "name": "posting",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "repostPosting": [
+          {
+            "name": "posting",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "saveSearch": [
           {
             "name": "args",
@@ -53844,23 +53938,26 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getListing": "818b82422089ba6c",
-        "getAccountHome": "203de2bb209d5bfe",
-        "listFavorites": "e7f22bc8c6640843",
-        "listSavedSearches": "03bc1898ab4331b0",
-        "addFavorite": "98653daa0e1a3cb8",
-        "saveSearch": "d97f804f6c82b3dc",
-        "getListingImages": "096bb5eb8bbff21a",
-        "getListingMap": "110e7aed51a3802c",
-        "listAreas": "2a5de622dfd5d3aa",
-        "listCategories": "081dbfcaeb64c6d2",
-        "searchForSale": "428c535e06d70d6f",
-        "searchHousing": "c638961b0cfe7d85",
-        "searchNearby": "a7f8007315cac6ad",
-        "searchJobs": "323aaa8a335d0314",
-        "searchListings": "428c535e06d70d6f",
-        "signup": "cb831f290288dc80",
-        "confirmSignup": "fc2a5e4d6dd8d661"
+        "getListing": "c4d5aa9a3bad3b2a",
+        "getAccountHome": "3c11f1587fa3ca75",
+        "listFavorites": "fb5e7d90b336cee9",
+        "listSavedSearches": "b5bc7063815193dd",
+        "addFavorite": "5068bcae34f79136",
+        "deletePosting": "793d5c049b37be3a",
+        "renewPosting": "793d5c049b37be3a",
+        "repostPosting": "793d5c049b37be3a",
+        "saveSearch": "5f56cba44e3bfca6",
+        "getListingImages": "4f7c554738f64694",
+        "getListingMap": "19bb8628c3e098ee",
+        "listAreas": "d20b62fdce3121a1",
+        "listCategories": "966023f77d46a9c6",
+        "searchForSale": "629b6d75568054d9",
+        "searchHousing": "0138bae7d3153fd7",
+        "searchNearby": "23280d0474a06585",
+        "searchJobs": "1b9793a87f29a4a4",
+        "searchListings": "629b6d75568054d9",
+        "signup": "55ffe7cd7aa79e53",
+        "confirmSignup": "c945ba503776a2ac"
       }
     },
     "providers.crateandbarrel": {
@@ -57557,6 +57654,60 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "searchProviders": "780a55657063b896"
+      }
+    },
+    "providers.dealnews": {
+      "defs": {
+        "DealnewsListDealsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "DealnewsSearchDealsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listDeals": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DealnewsListDealsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchDeals": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DealnewsSearchDealsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listDeals": "e6fa0e543652fdf7",
+        "searchDeals": "69753ce395ff7690"
       }
     },
     "providers.deangroup": {
@@ -85895,6 +86046,24 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -85925,7 +86094,9 @@ export const VALIDATORS: ValidatorTable = {
         "searchAlbums": "111c937d462ab618",
         "searchArtists": "58ac24aef73793b5",
         "searchLyrics": "48e50e7d07400e70",
-        "searchSongs": "a74034f01fa37dd7"
+        "searchSongs": "a74034f01fa37dd7",
+        "signup": "2e7c14ed56b997c4",
+        "confirmSignup": "f6eca90fcdd7eb96"
       }
     },
     "providers.github": {
@@ -108320,6 +108491,72 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "searchForms": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "query",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "page",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchSite": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "query",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "page",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getPublication": [
           {
             "name": "args",
@@ -108377,15 +108614,17 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listTaxTopics": "4c4846d116dae64d",
-        "listNewsReleases": "be0fa05d0c777145",
-        "getNewsRelease": "4663f76d2d34de8b",
-        "listPriorYearForms": "ef24c5e0637608fa",
-        "getPublication": "db348148eeade35b",
-        "getTaxTopic": "aa218927b8c02197",
-        "getTaxBrackets": "00adfa66e120d687",
-        "getStandardMileageRates": "20b5af51aa9b010d",
-        "getFormInfo": "b57da5ee05fb8348"
+        "listTaxTopics": "e5382696dc6eb269",
+        "listNewsReleases": "8108a134cb0f08c6",
+        "getNewsRelease": "1c8df11b404ad6df",
+        "listPriorYearForms": "9bfb1973674fee6f",
+        "searchForms": "122cca194899c66a",
+        "searchSite": "69962647bb347732",
+        "getPublication": "88f7e1b224a03011",
+        "getTaxTopic": "def02b261e77fb62",
+        "getTaxBrackets": "870bc866ae537ed3",
+        "getStandardMileageRates": "4a60fb20a560dc69",
+        "getFormInfo": "4cd2b1a77e1d3db5"
       }
     },
     "providers.islllc": {
@@ -109331,6 +109570,37 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "getGiftCardOptions": "05b5380154194d4b",
         "buildGiftCardLink": "4a1935a789da179f"
+      }
+    },
+    "providers.joinhoney": {
+      "defs": {
+        "HoneyGetStoreCouponsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "store",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getStoreCoupons": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HoneyGetStoreCouponsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getStoreCoupons": "2bca65e4c1b19ff8"
       }
     },
     "providers.joybird": {
@@ -143842,6 +144112,62 @@ export const VALIDATORS: ValidatorTable = {
         "getProduct": "574b6d8a9bc4d791"
       }
     },
+    "providers.olimpica": {
+      "defs": {
+        "OlimpicaSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "OlimpicaSearchArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "d977ee0a93b26058",
+        "getProduct": "76d8a1a1dfcfa99c"
+      }
+    },
     "providers.oliverwinery": {
       "defs": {},
       "functions": {
@@ -165385,6 +165711,67 @@ export const VALIDATORS: ValidatorTable = {
         "startSignIn": "eb9f63b9478049e2",
         "confirmSignIn": "316baa4ae6aa4bc0",
         "listBookings": "9ffca301c3a5b208"
+      }
+    },
+    "providers.retailmenot": {
+      "defs": {
+        "RetailmenotGetStoreCouponsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "store",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "maxCodes",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "RetailmenotSearchStoresArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchStores": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RetailmenotSearchStoresArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getStoreCoupons": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RetailmenotGetStoreCouponsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchStores": "7da28bbbad4d0715",
+        "getStoreCoupons": "62567318a13800cc"
       }
     },
     "providers.reuters": {

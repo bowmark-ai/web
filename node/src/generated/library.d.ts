@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 1203621ebdd360689a23acba8e61b6ffe0fef2cf55962730f9dc9cf1b5ac95c5
-// 103 capabilities, 1058 providers, 6622 typed functions, 20 refused.
+// Manifest version: b8c40bc0cff57ec511975c40efb1b283b2bb0dfd5a52a662e41821bfcaaccd2b
+// 103 capabilities, 1062 providers, 6637 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -34136,6 +34136,12 @@ interface chess_comTeamPlayer {
    */
   interface Unit {
     /**
+     * Lists the signed-in caller's Chess.com message threads with their links; needs a saved
+     * sign-in.
+     */
+    listMyMessages(opts?: ConnectionOption): Promise<{ threads: { id: string; url: string; title: string | null }[]; total: number }>;
+
+    /**
      * Lists the signed-in caller's Chess.com friends as usernames and profile links; needs a saved
      * sign-in.
      */
@@ -40425,6 +40431,13 @@ interface CraigslistAddFavoriteResult {
   warnings: string[];
 }
 
+interface CraigslistManageResult {
+  postingId: string;
+  action: "delete" | "renew" | "repost";
+  done: boolean;
+  warnings: string[];
+}
+
 interface CraigslistAccountPosting {
   id: string;
   title: string;
@@ -40467,6 +40480,25 @@ interface CraigslistAccountPosting {
      * dead sign-in throws.
      */
     addFavorite(url: string, opts?: ConnectionOption): Promise<CraigslistAddFavoriteResult>;
+
+    /**
+     * Deletes one of the signed-in caller's own Craigslist postings (an id or manage URL from
+     * getAccountHome), then reads the account home back to confirm it is gone. Needs the caller
+     * signed in; a dead sign-in throws.
+     */
+    deletePosting(posting: string, opts?: ConnectionOption): Promise<CraigslistManageResult>;
+
+    /**
+     * Renews one of the signed-in caller's own Craigslist postings so it returns to the top of its
+     * category, where Craigslist allows it. Needs the caller signed in; a dead sign-in throws.
+     */
+    renewPosting(posting: string, opts?: ConnectionOption): Promise<CraigslistManageResult>;
+
+    /**
+     * Reposts one of the signed-in caller's own expired Craigslist postings as a fresh ad. Needs
+     * the caller signed in; a dead sign-in throws.
+     */
+    repostPosting(posting: string, opts?: ConnectionOption): Promise<CraigslistManageResult>;
 
     /**
      * Saves a Craigslist search (keyword, area, category, price range) to the signed-in caller's
@@ -43206,6 +43238,54 @@ interface DcMedicaidProviderSearch {
      * patients, paged (`page`, `pageSize` up to 100; the site caps a search at 500 matches).
      */
     searchProviders(args: DcMedicaidSearchArgs): Promise<DcMedicaidProviderSearch>;
+  }
+}
+
+declare namespace BowmarkProvider_dealnews {
+  // ── DealNews — the unit's own declarations, verbatim ──
+interface DealnewsDeal {
+  id: string; // the numeric deal id, e.g. "22459639"
+  title: string;
+  price: number | null; // headline price in USD; null for a percent-off store sale that names none
+  listPrice: number | null; // regular / list price in USD, read from the editor's write-up ("down from $39.99"); null when it names none
+  store: string | null; // the retailer, e.g. "Walmart"
+  url: string; // the deal page on dealnews.com
+  postedAt: string | null; // ISO 8601
+  expires: string | null; // ISO 8601; the date DealNews lists the deal until
+  category: string | null; // DealNews sub-category, e.g. "Laptops"
+  dealType: string | null; // "deal" (priced item), "product" (product page) or "sale" (store-wide sale event)
+}
+
+interface DealnewsDeals {
+  scope: string; // the category or query these rows answer
+  deals: DealnewsDeal[];
+  warnings: string[];
+}
+
+interface DealnewsListDealsArgs {
+  category?: string; // one of Computers, Electronics, Movies & Music & Books, Office & School Supplies, Gaming & Toys, Home & Garden, Clothing & Accessories, Travel & Entertainment, Sports & Fitness, Automotive, Store Events, Special Occasion, Financial Services, Health & Beauty. Omit for every category.
+}
+
+interface DealnewsSearchDealsArgs {
+  query: string; // keywords, e.g. "laptop" or "airpods"
+}
+
+  /**
+   * DealNews editorial deals: today's newest deals (optionally one category) or a keyword
+   * search, each with price, list price, store, posted and expiry dates.
+   */
+  interface Unit {
+    /**
+     * Lists DealNews's newest editorial deals, optionally for one category (e.g. "Electronics",
+     * "Home & Garden"), each with price, list price, store, URL, posted and expiry dates.
+     */
+    listDeals(args: DealnewsListDealsArgs): Promise<DealnewsDeals>;
+
+    /**
+     * Searches DealNews deals by keyword, e.g. "laptop", newest first, each with price, list
+     * price, store, URL, posted and expiry dates.
+     */
+    searchDeals(args: DealnewsSearchDealsArgs): Promise<DealnewsDeals>;
   }
 }
 
@@ -62066,6 +62146,20 @@ interface GeniusUserAnnotations {
      * and lyrics page url (each id is a getSong / getLyrics argument).
      */
     searchSongs(query: string): Promise<GeniusSongSearch>;
+
+    /**
+     * Makes a NEW Genius account with the person's own email and password, in a session. Pauses
+     * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+     * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
+     * the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -77753,6 +77847,38 @@ interface IrsPriorYearFormPage {
   warnings: string[];
 }
 
+interface IrsFormRow {
+  productNumber: string;
+  title: string;
+  revision: string;
+  pdfUrl: string;
+}
+
+interface IrsFormRowPage {
+  results: IrsFormRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface IrsSiteResult {
+  title: string;
+  url: string;
+  snippet: string;
+  category: string | null;
+}
+
+interface IrsSiteResultPage {
+  results: IrsSiteResult[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
 interface IrsPublication {
   number: string;
   title: string;
@@ -77819,6 +77945,19 @@ type IrsTopicRef = string;
      * the site's total and a page argument.
      */
     listPriorYearForms(args: string | {query: string, page?: number}): Promise<IrsPriorYearFormPage>;
+
+    /**
+     * Searches irs.gov's forms, instructions and publications list by words or a number ("1040",
+     * "mileage") the way /forms-instructions-and-publications?search= does: each row's product
+     * number, title, revision date, and its PDF and About-page links.
+     */
+    searchForms(args: string | {query: string, page?: number}): Promise<IrsFormRowPage>;
+
+    /**
+     * Searches all of irs.gov the way its own site search (/site-index-search) does and returns
+     * the ranked result titles, urls and snippets, with the result count.
+     */
+    searchSite(args: string | {query: string, page?: number}): Promise<IrsSiteResultPage>;
 
     /**
      * Reads an IRS publication's HTML edition (Pub 17, 501, 463…) by number or url: title, tax
@@ -78647,6 +78786,59 @@ interface GiftCardLink {
      * link only; nothing is purchased or charged here.
      */
     buildGiftCardLink(config: GiftCardConfig): Promise<GiftCardLink>;
+  }
+}
+
+declare namespace BowmarkProvider_joinhoney {
+  // ── PayPal Honey — the unit's own declarations, verbatim ──
+interface HoneyCoupon {
+  id: string; // Honey's deal id
+  title: string; // the offer in the store's own words
+  code: string | null; // the promo code; null for a "sale" row, which needs none
+  type: "code" | "sale";
+  discountText: string | null; // built from Honey's structured fields, e.g. "40% off", "$15 off ($75 minimum)", "Free shipping"; null when none
+  couponClass: string | null; // Honey's own class for a code: "Verified coupon", "Popular coupon" or "Hot deal"; null for sales
+  verified: boolean | null; // true when Honey classes the code "Verified coupon"; null for sales
+  timesUsed: number; // how many times Honey members applied it
+  lastUsedAt: string | null; // ISO time a member last applied it; null when never
+  startsAt: string | null; // ISO time the deal went live
+  exclusive: boolean; // Honey marks it exclusive to Honey
+  url: string; // the retailer page the deal lands on
+}
+
+interface HoneyCashBack {
+  active: boolean; // Honey Gold cash back is switched on for the store right now
+  ratePercent: number | null; // the flat Gold rate in percent when Honey publishes one
+  minPercent: number | null;
+  maxPercent: number | null;
+  isFlatFee: boolean; // the reward is a flat dollar fee, not a percent
+}
+
+interface HoneyStoreCoupons {
+  store: string; // the Honey slug read, e.g. "target"
+  name: string | null;
+  honeyUrl: string;
+  storeUrl: string | null; // the store's own site
+  cashBack: HoneyCashBack | null; // store-level Honey Gold rate; null when Honey lists none
+  coupons: HoneyCoupon[]; // promo codes first, then sales
+  warnings: string[];
+}
+
+interface HoneyGetStoreCouponsArgs {
+  store: string; // the Honey store slug (the brand in kebab case: "target", "best-buy") or the store's domain ("macys.com")
+}
+
+  /**
+   * PayPal Honey's public store pages: the promo codes and sales Honey lists for a store, with
+   * how many members used each, plus the store's Honey Gold cash-back rate.
+   */
+  interface Unit {
+    /**
+     * Reads joinhoney.com/shop/<store> for a store slug or domain (e.g. "target", "macys.com"):
+     * every promo code and sale Honey lists, with discount, verified class, times used and
+     * last-used time, plus the store-level Honey Gold cash-back rate.
+     */
+    getStoreCoupons(args: HoneyGetStoreCouponsArgs): Promise<HoneyStoreCoupons>;
   }
 }
 
@@ -100702,6 +100894,66 @@ interface OldNavyProduct {
   }
 }
 
+declare namespace BowmarkProvider_olimpica {
+  // ── Olimpica — the unit's own declarations, verbatim ──
+interface OlimpicaSku {
+  skuId: string;
+  name: string;
+  ean: string | null;
+  price: number | null; // Selling price, COP.
+  listPrice: number | null; // Pre-discount price, COP.
+  availableQuantity: number | null; // Units the seller reports.
+  inStock: boolean;
+  seller: string | null;
+}
+
+interface OlimpicaProduct {
+  id: string;
+  name: string;
+  brand: string | null;
+  url: string; // The product page; getProduct takes it or its slug.
+  categories: string[];
+  description: string | null;
+  imageUrl: string | null;
+  price: number | null; // Lowest in-stock selling price, COP.
+  listPrice: number | null; // Its pre-discount price, COP.
+  inStock: boolean;
+  skus: OlimpicaSku[];
+}
+
+interface OlimpicaSearchArgs {
+  query: string;
+  page?: number; // 1-based; 20 rows a page.
+}
+
+interface OlimpicaSearchResult {
+  query: string;
+  page: number;
+  products: OlimpicaProduct[];
+}
+
+  /**
+   * Olimpica (olimpica.com), a Colombian supermarket on VTEX (public catalog API, product pages
+   * with price and stock availability): search its catalogue by product name and read one
+   * product's price, list price and stock per SKU in COP.
+   */
+  interface Unit {
+    /**
+     * Searches Olimpica's catalogue (olimpica.com, a Colombian supermarket on VTEX) by product
+     * name and returns products with product-page URL, brand, current and list price in COP and
+     * stock.
+     */
+    search(query: string | OlimpicaSearchArgs): Promise<OlimpicaSearchResult>;
+
+    /**
+     * Reads one Olimpica VTEX product page (by URL or slug, from search) through the store's
+     * public catalog API: price, list price, stock availability per SKU (units, seller), EAN,
+     * categories and image.
+     */
+    getProduct(url: string): Promise<OlimpicaProduct>;
+  }
+}
+
 declare namespace BowmarkProvider_oliverwinery {
   // ── Oliver Winery — the unit's own declarations, verbatim ──
 interface OliverwineryWine {
@@ -114212,6 +114464,65 @@ interface ResyUpcomingBooking {
      * session (confirmBooking, or startSignIn + confirmSignIn). `[]` means nothing upcoming.
      */
     listBookings(): Promise<ResyUpcomingBooking[]>;
+  }
+}
+
+declare namespace BowmarkProvider_retailmenot {
+  // ── RetailMeNot — the unit's own declarations, verbatim ──
+interface RetailmenotStore {
+  slug: string; // the store domain RetailMeNot keys it by, e.g. "target.com"; what getStoreCoupons takes
+  name: string;
+  url: string; // https://www.retailmenot.com/view/<slug>
+}
+
+interface RetailmenotOffer {
+  id: string; // RetailMeNot's offer id
+  title: string;
+  code: string | null; // the promo code text; null for a sale or cash-back offer, and for a code offer past maxCodes
+  description: string | null; // the text under "See Details"
+  discountText: string | null; // the card headline, e.g. "25% Off", "Free Shipping", "10% Back"
+  type: "code" | "sale" | "cashback";
+  cashBackText: string | null; // the "+10% Cash Back" chip when the offer stacks with store cash back
+  interestedUsers: number | null; // the card's "N interested users" count; null on an Exclusive card
+  exclusive: boolean; // the card is badged "Exclusive"
+  section: "top" | "unverified" | "suggested" | "expired"; // the block of the page the card sits in; RetailMeNot prints no verified flag, but it lists unverified and expired offers apart
+  url: string; // deep link to the offer (opens its code modal)
+}
+
+interface RetailmenotStoreCoupons {
+  store: RetailmenotStore;
+  cashBack: string | null; // the store's cash-back text, e.g. "10% Cash Back"; null when none shown
+  offers: RetailmenotOffer[];
+  warnings: string[];
+}
+
+interface RetailmenotSearchStoresArgs {
+  query: string; // a store name, e.g. "target"
+}
+
+interface RetailmenotGetStoreCouponsArgs {
+  store: string; // the store domain ("target.com") or a retailmenot.com/view URL; a bare name is resolved with the site's search
+  maxCodes?: number; // how many code offers to open for their code text, default 8, max 30; each costs one page load (~3-8 s)
+}
+
+  /**
+   * RetailMeNot coupons: find a store by name, then read its promo codes, sales and cash-back
+   * offers with the code text, discount, type and how many people are interested.
+   */
+  interface Unit {
+    /**
+     * Types a store name into retailmenot.com's own search box and returns the stores it suggests,
+     * each with the domain slug getStoreCoupons takes, e.g. "target" -> target.com.
+     */
+    searchStores(args: RetailmenotSearchStoresArgs): Promise<RetailmenotStore[]>;
+
+    /**
+     * Reads retailmenot.com/view/<store> for a domain or name (e.g. "target.com"): every offer on
+     * the page typed code, sale or cashback, with title, discount, description, interested-user
+     * count and the store's cash-back text, and the actual code text for the first `maxCodes` code
+     * offers.
+     */
+    getStoreCoupons(args: RetailmenotGetStoreCouponsArgs): Promise<RetailmenotStoreCoupons>;
   }
 }
 
@@ -154705,13 +155016,15 @@ interface YoutubePlayback {
      * `type`, `duration`, `features` and `sortBy` apply YouTube's own search filters (the same
      * panel a browser shows), and compose — pass several at once, e.g. a short, captioned video
      * from this week. `duration: "short"` is YouTube's own "Under 3 minutes" band, `"medium"` is
-     * 3-20 minutes, `"long"` is over 20. `sortBy: "popularity"` is the only sort besides relevance
-     * the site itself offers today. Rows come back in YouTube's own order otherwise, which is NOT
-     * newest first, so sort on `publishedAgeSeconds` (smaller is newer) to find the most recent.
-     * `limit` (1-200) keeps reading the result pages YouTube loads as you scroll until that many
-     * distinct videos are in hand, so `{ query, limit: 100 }` is one call for 100 videos; without
-     * it you get the first page, about 20-30. Pass a video's `url` or `videoId` straight to
-     * `getTranscript`.
+     * 3-20 minutes, `"long"` is over 20. `type: "movie"` returns YouTube Movies titles as video
+     * rows. `type: "channel"` and `"playlist"` are refused, because this returns videos: use
+     * `findChannel` for channels, and `listChannelPlaylists` or `getPlaylist` for playlists.
+     * `sortBy: "popularity"` is the only sort besides relevance the site itself offers today. Rows
+     * come back in YouTube's own order otherwise, which is NOT newest first, so sort on
+     * `publishedAgeSeconds` (smaller is newer) to find the most recent. `limit` (1-200) keeps
+     * reading the result pages YouTube loads as you scroll until that many distinct videos are in
+     * hand, so `{ query, limit: 100 }` is one call for 100 videos; without it you get the first
+     * page, about 20-30. Pass a video's `url` or `videoId` straight to `getTranscript`.
      */
     search(input: {query: string, uploadedWithin?: "today" | "week" | "month" | "year", type?: "video" | "channel" | "playlist" | "movie" | "shorts", duration?: "short" | "medium" | "long", features?: ("live" | "4k" | "hd" | "subtitles" | "creativeCommons" | "360" | "vr180" | "3d" | "hdr" | "location" | "purchased")[], sortBy?: "popularity", limit?: number}): Promise<YoutubeSearchVideo[]>;
 
@@ -631417,6 +631730,7 @@ interface BowmarkProviders {
   davidsonhomes: BowmarkProvider_davidsonhomes.Unit;
   dblp: BowmarkProvider_dblp.Unit;
   dc_medicaid: BowmarkProvider_dc_medicaid.Unit;
+  dealnews: BowmarkProvider_dealnews.Unit;
   deangroup: BowmarkProvider_deangroup.Unit;
   decked: BowmarkProvider_decked.Unit;
   decksdirect: BowmarkProvider_decksdirect.Unit;
@@ -631639,6 +631953,7 @@ interface BowmarkProviders {
   jasmine_dilucci: BowmarkProvider_jasmine_dilucci.Unit;
   jcrew: BowmarkProvider_jcrew.Unit;
   jennikayne: BowmarkProvider_jennikayne.Unit;
+  joinhoney: BowmarkProvider_joinhoney.Unit;
   joybird: BowmarkProvider_joybird.Unit;
   joycefactorydirect: BowmarkProvider_joycefactorydirect.Unit;
   juicebox: BowmarkProvider_juicebox.Unit;
@@ -631791,6 +632106,7 @@ interface BowmarkProviders {
   oanda: BowmarkProvider_oanda.Unit;
   ocado: BowmarkProvider_ocado.Unit;
   old_navy: BowmarkProvider_old_navy.Unit;
+  olimpica: BowmarkProvider_olimpica.Unit;
   oliverwinery: BowmarkProvider_oliverwinery.Unit;
   olo: BowmarkProvider_olo.Unit;
   onlyfans: BowmarkProvider_onlyfans.Unit;
@@ -631898,6 +632214,7 @@ interface BowmarkProviders {
   resend: BowmarkProvider_resend.Unit;
   reserve_with_google: BowmarkProvider_reserve_with_google.Unit;
   resy: BowmarkProvider_resy.Unit;
+  retailmenot: BowmarkProvider_retailmenot.Unit;
   reuters: BowmarkProvider_reuters.Unit;
   revisionskincare: BowmarkProvider_revisionskincare.Unit;
   rezdy: BowmarkProvider_rezdy.Unit;
