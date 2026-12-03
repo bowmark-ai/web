@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: f50f03095c1adaeed0118217da7cd0ae67842639b4bbd22caa49b42400c9931e
-// 103 capabilities, 1069 providers, 6687 typed functions, 20 refused.
+// Manifest version: 16151049e224be71aedca87980d6aed34fbde0ec875c8742a30e9c2cb9c59c18
+// 103 capabilities, 1070 providers, 6706 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -10909,7 +10909,7 @@ interface AirChinaDealFares {
 
 declare namespace BowmarkProvider_airline_portals {
   // ── Airline shopping portals — the unit's own declarations, verbatim ──
-type AirlinePortalName = "united" | "delta" | "southwest" | "alaska";
+type AirlinePortalName = "united" | "delta" | "southwest" | "alaska" | "aa";
 
 interface AirlinePortalStore {
   portal: AirlinePortalName;
@@ -10976,7 +10976,7 @@ interface AirlinePortalBonus {
 }
 
 interface SearchStoresArgs {
-  portal: AirlinePortalName; // united | delta | southwest | alaska
+  portal: AirlinePortalName; // united | delta | southwest | alaska | aa
   query: string; // store name or part of it
   limit?: number;
 }
@@ -34516,6 +34516,8 @@ interface ChownowSearch {
   restaurants: ChownowSearchResult[];
   total: number;
   cuisineCounts: Record<string, number>;
+  searchedBy: "city" | "coordinates" | "city-center"; // "city-center" = the city slug matched no restaurant filed under that city, so the search ran around the city's center instead (rows may sit in neighbouring towns)
+  warnings: string[]; // empty when nothing was dropped
 }
 
 interface ChownowFulfillmentMethod {
@@ -34691,7 +34693,8 @@ interface ChownowOrderItemInput {
   itemId: string; // from getMenu/listMenuItems/getMenuItem
   quantity?: number; // default 1
   specialInstructions?: string | null;
-  modifierCategories?: unknown[]; // passed through verbatim — shape unmeasured for an item with modifier groups
+  // required choices for an item with modifier groups; omit for one with none
+  modifierCategories?: { id: string /* a modifier group id from getMenu's modifierGroups */; modifiers: (string | { id: string; quantity?: number })[] }[];
 }
 
 interface ChownowValidatedItem {
@@ -34748,7 +34751,9 @@ interface ChownowOrderValidation {
      * other) — the entry point when the caller holds only words a person would say, not a link.
      * `citySlug` is lowercase and hyphenated with the two-letter state code, e.g.
      * `"los-angeles-ca"`. Returns each match's `companyId`/`restaurantId` (for
-     * `listRestaurants`/`getRestaurant`), plus a cuisine breakdown for the city.
+     * `listRestaurants`/`getRestaurant`), plus a cuisine breakdown for the city. When a city slug
+     * matches no restaurant filed under that city, it searches around the city's center instead
+     * and says so in `searchedBy`.
      */
     searchRestaurants(query: string, citySlug?: string, latitude?: number, longitude?: number): Promise<ChownowSearch>;
 
@@ -34848,9 +34853,10 @@ interface ChownowOrderValidation {
      * Prices a cart the way the ordering page itself does, before payment: fees, tax and the
      * total, or a priced error (a minimum-order rule, an unavailable item) in `errors` — check
      * `isValid` before trusting `total`. `menuId` is the exact value a `getMenu` call for this
-     * restaurant returned, not invented. Never submits payment; nothing is charged.
+     * restaurant returned, not invented. Delivery needs `options.deliveryAddress`; an address out
+     * of range comes back as a priced error. Never submits payment; nothing is charged.
      */
-    validateOrder(restaurantId: string, menuId: string, items: ChownowOrderItemInput[], options?: {fulfillMethod?: "pickup" | "delivery" | "curbside", when?: string | null, specialInstructions?: string | null, promoCode?: string | null}): Promise<ChownowOrderValidation>;
+    validateOrder(restaurantId: string, menuId: string, items: ChownowOrderItemInput[], options?: {fulfillMethod?: "pickup" | "delivery" | "curbside", deliveryAddress?: {street: string, street2?: string | null, city: string, state: string, zip: string, country?: string /* "USA" (default) or "CAN" */, latitude?: number | null, longitude?: number | null} /* required when fulfillMethod is "delivery" */, deliveryInstructions?: string | null, when?: string | null, specialInstructions?: string | null, promoCode?: string | null}): Promise<ChownowOrderValidation>;
   }
 }
 
@@ -43078,13 +43084,15 @@ interface datalixPlan {
   interface Unit {
     /**
      * Datalix's product lines (KVM servers, dedicated servers, web hosting, gameservers,
-     * colocation) with the starting monthly price in EUR and the slug listPlans takes.
+     * colocation) with the starting monthly price in EUR and the slug listPlans takes. Start here
+     * for any question about datalix.eu: it needs no argument.
      */
     listProducts(): Promise<datalixProduct[]>;
 
     /**
      * The orderable plans on one Datalix product page (e.g. 'rent-ryzen-kvm-server'): name,
-     * monthly EUR price and spec lines (cores, RAM, storage, traffic).
+     * monthly EUR price and spec lines (cores, RAM, storage, traffic). An empty list means the
+     * page itself shows no fixed plans (out of stock, or a slider configurator).
      */
     listPlans(slug: string): Promise<datalixPlan[]>;
   }
@@ -65105,6 +65113,28 @@ interface GofundmeMoney {
   currency: string;
 }
 
+interface GofundmeDonation {
+  id: string;
+  name: string | null; // "Anonymous" when the donor hid their name
+  isAnonymous: boolean;
+  amount: GofundmeMoney | null;
+  createdAt: string | null;
+  isOffline: boolean;
+  isRecurring: boolean;
+}
+
+interface GofundmeDonationsArgs {
+  slug: string;
+  order?: "recent" | "top"; // default recent
+}
+
+interface GofundmeDonationsResult {
+  slug: string;
+  order: "recent" | "top";
+  total: number | null; // all donations, not just those returned
+  donations: GofundmeDonation[];
+}
+
 interface GofundmeFundraiser {
   id: string;
   slug: string; // current slug; a retired one redirects to it
@@ -65180,6 +65210,12 @@ interface GofundmeSearchResult {
      * amount raised, donation count, organiser, location, category and status.
      */
     getFundraiser(ref: string): Promise<GofundmeFundraiser>;
+
+    /**
+     * Lists the donations a public fundraiser's page shows: donor name (or Anonymous), amount and
+     * time, newest or largest first. One page of about 20; no paging yet.
+     */
+    listFundraiserDonations(args: GofundmeDonationsArgs): Promise<GofundmeDonationsResult>;
   }
 }
 
@@ -71596,6 +71632,27 @@ interface HltvListResultsResult {
   results: HltvResult[];
 }
 
+interface HltvListEventsArgs {
+
+}
+
+interface HltvEvent {
+  eventId: string;
+  name: string;
+  url: string;
+  status: "ongoing" | "upcoming";
+  startDate: string | null;
+  endDate: string | null;
+  location: string | null;
+  prize: string | null;
+  teams: number | null;
+  type: string | null;
+}
+
+interface HltvListEventsResult {
+  events: HltvEvent[];
+}
+
 interface HltvListMatchesArgs {
   liveOnly?: boolean;
   event?: string;
@@ -71673,6 +71730,12 @@ interface HltvListNewsResult {
    * member's comments, Fantasy and pick'ems.
    */
   interface Unit {
+    /**
+     * List ongoing and upcoming Counter-Strike events from HLTV /events: name, dates, location,
+     * prize pool, team count and LAN or online. The door for getEvent.
+     */
+    listEvents(args: HltvListEventsArgs): Promise<HltvListEventsResult>;
+
     /**
      * List live and upcoming Counter-Strike matches from HLTV /matches: teams, start time, event,
      * best-of and star rating. The door for getMatch.
@@ -72517,6 +72580,86 @@ interface HuggingFaceRepoFile {
   frontMatter: Record<string, string | string[]> | null;
 }
 
+interface HuggingFaceDiscussionArgs {
+  id: string;
+  type?: "model" | "dataset" | "space";
+  status?: "all" | "open" | "closed";
+  page?: number;
+  num?: number;
+}
+
+interface HuggingFaceDiscussionRow {
+  num: number;
+  title: string;
+  status: string;
+  isPullRequest: boolean;
+  pinned: boolean;
+  author: string | null;
+  createdAt: string | null;
+  numComments: number | null;
+  url: string;
+}
+
+interface HuggingFaceDiscussionList {
+  id: string;
+  type: "model" | "dataset" | "space";
+  total: number | null;
+  page: number;
+  discussions: HuggingFaceDiscussionRow[];
+}
+
+interface HuggingFaceDiscussionEvent {
+  type: string;
+  author: string | null;
+  createdAt: string | null;
+  text: string | null;
+  status: string | null;
+  commit: string | null;
+  hidden: boolean;
+}
+
+interface HuggingFaceDiscussion {
+  id: string;
+  type: "model" | "dataset" | "space";
+  num: number;
+  title: string;
+  status: string;
+  isPullRequest: boolean;
+  locked: boolean;
+  pinned: boolean;
+  author: string | null;
+  createdAt: string | null;
+  events: HuggingFaceDiscussionEvent[];
+  url: string;
+}
+
+interface HuggingFaceProfileArgs {
+  name: string;
+}
+
+interface HuggingFaceProfile {
+  name: string;
+  kind: "user" | "organization";
+  fullname: string | null;
+  details: string | null;
+  avatarUrl: string | null;
+  isPro: boolean | null;
+  isVerified: boolean | null;
+  plan: string | null;
+  followers: number | null;
+  following: number | null;
+  members: number | null;
+  models: number | null;
+  datasets: number | null;
+  spaces: number | null;
+  papers: number | null;
+  likes: number | null;
+  discussions: number | null;
+  organizations: { name: string; fullname: string | null }[];
+  createdAt: string | null;
+  url: string;
+}
+
   /**
    * Hugging Face (huggingface.co) — the trending models and datasets on the Hub right now,
    * keyword search over every public model and dataset (by name, author or task, sorted by
@@ -72654,6 +72797,35 @@ interface HuggingFaceRepoFile {
      * Example: listRepoCommits({ id: "openai-community/gpt2", limit: 5 }).
      */
     listRepoCommits(args: string | HuggingFaceRepoArgs): Promise<HuggingFaceCommit[]>;
+
+    /**
+     * The discussions and pull requests on a public model, dataset or Space repo, newest first, 50
+     * a page: number, title, status, author, comment count and url, plus `total`. `status` is
+     * "all" (default), "open" or "closed" (closed includes merged); `page` starts at 0. Example:
+     * listDiscussions({ id: "openai-community/gpt2", status: "open" }).
+     */
+    listDiscussions(args: HuggingFaceDiscussionArgs): Promise<HuggingFaceDiscussionList>;
+
+    /**
+     * One discussion or pull request on a public repo, with its events in order: comments (text),
+     * status changes and commits. Hidden comments come back with `hidden: true` and no text. Take
+     * `num` from listDiscussions. Example: getDiscussion({ id: "openai-community/gpt2", num: 1 }).
+     */
+    getDiscussion(args: HuggingFaceDiscussionArgs): Promise<HuggingFaceDiscussion>;
+
+    /**
+     * A Hugging Face user profile: name, bio, followers, following, counts of models, datasets,
+     * Spaces, papers, likes and discussions, and the organisations they belong to. Example:
+     * getUser("julien-c").
+     */
+    getUser(args: string | HuggingFaceProfileArgs): Promise<HuggingFaceProfile>;
+
+    /**
+     * A Hugging Face organisation profile: name, description, verified flag, plan, member and
+     * follower counts, and counts of its models, datasets, Spaces and papers. Example:
+     * getOrganization("huggingface").
+     */
+    getOrganization(args: string | HuggingFaceProfileArgs): Promise<HuggingFaceProfile>;
   }
 }
 
@@ -79892,6 +80064,46 @@ interface JwDailyText {
   paragraphs: string[]; // the day's comment, one string per paragraph
 }
 
+interface JwIssueArgs {
+  issue?: string; // YYYYMM, e.g. 202601
+  date?: string; // YYYY-MM-DD; returns only the week it falls in
+}
+
+interface JwWorkbookPart {
+  section: string; // e.g. TREASURES FROM GOD’S WORD; empty for the opening song
+  title: string;
+  minutes: number; // the part's time in minutes; 0 when none is printed
+  details: string[]; // the part's source lines and outline, one string each
+}
+
+interface JwWorkbookWeek {
+  week: string; // e.g. "JANUARY 5-11"
+  starts: string; // the week's first day, YYYY-MM-DD
+  bibleReading: string; // the week's Bible reading, e.g. "ISAIAH 17-20"
+  parts: JwWorkbookPart[];
+}
+
+interface JwMeetingWorkbook {
+  issue: string; // YYYYMM of the workbook issue
+  weeks: JwWorkbookWeek[];
+}
+
+interface JwWatchtowerArticle {
+  weekOf: string; // the week it is studied, e.g. "MARCH 2-8, 2026"
+  starts: string; // the week's first day, YYYY-MM-DD
+  title: string;
+  song: string;
+  themeScripture: string;
+  focus: string; // the one-line FOCUS box; empty when the article has none
+  paragraphs: string[]; // the numbered paragraphs, in order
+  questions: string[]; // the study questions, numbered as printed
+}
+
+interface JwWatchtowerStudy {
+  issue: string; // YYYYMM of the study-edition issue
+  articles: JwWatchtowerArticle[];
+}
+
 interface JwDailyTextArgs {
   date?: string; // YYYY-MM-DD, default today (UTC)
 }
@@ -79927,6 +80139,22 @@ interface JwParentArgs {
      * default today (UTC).
      */
     getDailyText(args: JwDailyTextArgs): Promise<JwDailyText>;
+
+    /**
+     * The midweek meeting workbook (Our Christian Life and Ministry, English) for an issue: each
+     * week's Bible reading and every part with its section, minutes and source lines. Takes an
+     * issue as YYYYMM (odd months, e.g. 202601) and/or a date YYYY-MM-DD to get only that week;
+     * default is this week's issue.
+     */
+    getMeetingWorkbook(args: JwIssueArgs): Promise<JwMeetingWorkbook>;
+
+    /**
+     * The Watchtower study articles (weekend meeting, English) of a study-edition issue: week,
+     * title, song, theme scripture, focus, numbered paragraphs and study questions. Takes an issue
+     * as YYYYMM and/or a date YYYY-MM-DD to get only the article studied that week; default is the
+     * issue studied this month (the cover month is two months earlier).
+     */
+    getWatchtowerStudy(args: JwIssueArgs): Promise<JwWatchtowerStudy>;
 
     /**
      * Download links for a publication or magazine issue in English: PDF, EPUB, JWPUB, MP3 and
@@ -97170,6 +97398,20 @@ interface NypostAuthorProfile {
   hasNextPage: boolean;
 }
 
+interface NypostPodcastShow {
+  title: string;
+  url: string;
+}
+
+interface NypostPodcasts {
+  shows: NypostPodcastShow[];
+  warnings: string[];
+}
+
+interface ListVideosArgs {
+  page?: number; // Page number from 1. Default 1.
+}
+
   /**
    * New York Post's news, read logged out: headlines, sections, search, articles, columnists,
    * videos, podcasts and horoscopes. Comments and newsletters need a caller login.
@@ -97213,6 +97455,12 @@ interface NypostAuthorProfile {
      * carries. page reads deeper pages.
      */
     getAuthor(args: GetAuthorArgs): Promise<NypostAuthorProfile>;
+
+    /** The site's video index: each video's title and URL. page reads deeper pages. */
+    listVideos(args: ListVideosArgs): Promise<NypostSectionPage>;
+
+    /** The podcast shows the Post publishes, with each show's title and its page URL. */
+    listPodcasts(): Promise<NypostPodcasts>;
   }
 }
 
@@ -107785,6 +108033,79 @@ interface platform_claude_comDocLink {
      * /llms.txt index.
      */
     listDocPages(): Promise<platform_claude_comDocLink[]>;
+  }
+}
+
+declare namespace BowmarkProvider_pointme {
+  // ── point.me — the unit's own declarations, verbatim ──
+interface PointmeTransfer {
+  program: string;
+  programKey: string;
+  points: number; // points of this program the transfer needs
+}
+
+interface PointmeFare {
+  program: string; // mileage program the award is booked in
+  programKey: string;
+  miles: number; // miles for one passenger, one way
+  taxesUsd: number | null; // taxes plus fees in USD; null when not given in USD
+  roundTripOnly: boolean; // true = the program prices this award only as part of a round trip
+  transferFrom: PointmeTransfer[]; // bank or hotel programs that transfer into this one
+  deal: string | null; // point.me's verdict on the redemption, e.g. GREAT_DEAL; null when none
+  centsPerPoint: number | null; // cash fare value per point in cents, as point.me computes it
+}
+
+interface PointmeSegment {
+  from: string;
+  to: string;
+  departs: string; // ISO time as the site gives it
+  arrives: string;
+  airline: string; // 2-letter carrier code
+  flight: string;
+  cabin: string;
+}
+
+interface PointmeItinerary {
+  id: string;
+  stops: number;
+  duration: string | null; // total flight time, H:MM
+  cashPriceUsd: number | null; // the cash fare point.me compares against
+  segments: PointmeSegment[];
+  fares: PointmeFare[]; // one per program, fewest miles first
+}
+
+interface PointmeSearchAwardsArgs {
+  origin: string;
+  destination: string;
+  date: string;
+  cabin?: "economy" | "business"; // default economy; economy includes premium economy, business includes first
+}
+
+interface PointmeAwardSearch {
+  origin: string;
+  destination: string;
+  date: string;
+  cabin: "economy" | "business";
+  cached: boolean; // false = no cached search of this route, date and cabin (not searched lately, or not a route point.me knows)
+  searchedAt: string | null; // when point.me ran the search these results come from (ISO)
+  totalItineraries: number; // itineraries that search found; at most 15 are returned
+  itineraries: PointmeItinerary[];
+  warnings: string[]; // itineraries point.me returned that could not be read; empty when all were
+}
+
+  /**
+   * Award flights on point.me: miles and taxes per mileage program, which bank points transfer
+   * in, cash fare and segments, from its latest search of a route. Read-only, no account.
+   */
+  interface Unit {
+    /**
+     * Finds award flights for one route, date and cabin on point.me: up to 15 itineraries with the
+     * miles and taxes in each mileage program, which bank points transfer into it, the cash fare
+     * and the flight segments. Results come from point.me's most recent search of that route (its
+     * date is returned); a route with no cached search (not searched lately, or not a route it
+     * knows) returns cached: false. Dates from today to 60 days ahead. Read-only, one passenger.
+     */
+    searchAwards(args: PointmeSearchAwardsArgs): Promise<PointmeAwardSearch>;
   }
 }
 
@@ -119213,10 +119534,14 @@ interface ScribdAnswer {
 interface ScribdDownload {
   id: number;
   format: string;
+  requestedFormat: string;
+  source: "scribd" | "document_text";
   fileName: string | null;
   contentType: string | null;
   size: number;
   base64: string;
+  title?: string;
+  warnings: string[];
 }
 
 interface ScribdRatingResult {
@@ -119359,13 +119684,16 @@ interface ScribdCreatedList {
     askDocument(document: string | number, question: string, opts?: ConnectionOption): Promise<ScribdAnswer>;
 
     /**
-     * Downloads a Scribd document's file as the signed-in caller, in one of the formats
-     * getDocument lists (format defaults to 'pdf'), from a scribd.com/document/<id>/<slug> url or
-     * the numeric id, and returns the file as base64 with its name, content type and size. Never
-     * buys a plan: a caller whose account has no download access gets Scribd's own refusal as an
-     * error. Needs the caller signed in to Scribd.
+     * Downloads a Scribd document from a scribd.com/document/<id>/<slug> url or the numeric id and
+     * returns it as a file (base64, with its name, content type and size) — save it with
+     * bowmark.files.save({ name: fileName, base64 }) to get a link. Works with no sign-in: Scribd
+     * serves the ORIGINAL file (in one of the formats getDocument lists; format defaults to 'pdf')
+     * only to a signed-in Scribd account with download access, so without one this returns the
+     * document's full text as a .txt file, with source: 'document_text' and a warning saying how
+     * to get the original. With a saved Scribd sign-in that has download access it returns the
+     * original, source: 'scribd'. Never buys a plan.
      */
-    downloadDocument(document: string | number, format?: string, opts?: ConnectionOption): Promise<ScribdDownload>;
+    downloadDocument(document: string | number, format?: string): Promise<ScribdDownload>;
 
     /**
      * Uploads a document file (PDF, DOCX, TXT …, given as base64 plus its filename) to the
@@ -125549,6 +125877,20 @@ interface SouthwestSearchFlightsArgs {
      * only; booking is not offered.
      */
     searchFlights(args: SouthwestSearchFlightsArgs): Promise<SouthwestSearchResult>;
+
+    /**
+     * Makes a NEW Southwest Airlines account with the person's own email and password, in a
+     * session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+     * person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+     * login saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -143151,6 +143493,33 @@ interface ultimate_guitarExplore {
   filters: { param: string | null; name: string | null; values: { id: string | number; name: string | null; count: number | null }[] }[]; // Every filter with its ids; pass an id back as the argument named param.
 }
 
+interface ultimate_guitarTabVersions {
+  song: string | null;
+  artist: string | null;
+  versions: { tabId: number | null; url: string | null /* Tab page URL; pass it to getTab. */; artist: string | null; artistId: number | null; artistUrl: string | null /* Artist page URL; pass it to getArtist. */; song: string | null; type: string | null /* Chords, Tabs, Bass Tabs, Ukulele Chords, Drum Tabs, Power, Pro. */; version: number | null; rating: number | null /* Average stars, 0-5. */; votes: number | null; difficulty: string | null; tuning: string | null; key: string | null; description: string | null; date: number | null /* Unix seconds. */ }[];
+}
+
+interface ultimate_guitarTabComments {
+  tabId: number | null;
+  total: number;
+  comments: { id: number | null; username: string | null; text: string | null; likes: number | null; dislikes: number | null; date: number | null /* Unix seconds. */; parentId: number | null }[];
+  warnings: string[];
+}
+
+interface ultimate_guitarUserProfile {
+  username: string | null;
+  userId: number | null;
+  name: string | null;
+  bio: string | null;
+  avatar: string | null;
+  followers: number | null;
+  following: number | null;
+  profileViews: number | null;
+  rank: number | null; // Contribution rank; lower is better.
+  contributions: { title: string | null; count: number | null }[];
+  tabs: ultimate_guitarTabRow[];
+}
+
   /**
    * Ultimate Guitar: search songs and read their guitar chords and tabs, artist pages and top
    * charts.
@@ -143187,6 +143556,21 @@ interface ultimate_guitarExplore {
      * an order and a page, 50 per page
      */
     exploreTabs(args: {difficulty?: number | number[], type?: string | string[], tuning?: number | number[], decade?: number | number[], genres?: number | number[], subgenres?: number | number[], capo?: number, acoustic?: number, tonality?: number | number[], part?: string, live?: number, order?: string /* hitsdailygroup_desc, hitstotal_desc, date_desc, songname_asc, songname_desc, artistname_asc, artistname_desc, rating_desc */, page?: number}): Promise<ultimate_guitarExplore>;
+
+    /**
+     * Lists every version of a song's tab (chords, tabs, pro, ukulele and numbered revisions) from
+     * any one tab URL, with rating, votes and key
+     */
+    listTabVersions(url: string | {url: string}): Promise<ultimate_guitarTabVersions>;
+
+    /** Reads the latest comments under one tab by its URL, with author, likes and date */
+    getTabComments(url: string | {url: string}): Promise<ultimate_guitarTabComments>;
+
+    /**
+     * Reads a public user's profile by username: bio, followers, contribution rank and counts, and
+     * their tabs
+     */
+    getUserProfile(username: string | {username: string}): Promise<ultimate_guitarUserProfile>;
   }
 }
 
@@ -143470,6 +143854,20 @@ interface UnitedRouteStatus {
      * aircraft. total 0 means United lists none for that route and date.
      */
     searchFlightStatus(args: UnitedRouteStatusArgs): Promise<UnitedRouteStatus>;
+
+    /**
+     * Makes a NEW United Airlines account with the person's own email and password, in a session.
+     * Pauses with `needs_code` / `needs_phone` whenever the site wants something only the person
+     * has; continue with `confirmSignup` in the same session. Ends `signed_up` with the login
+     * saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -153090,6 +153488,18 @@ interface XfinityDeals {
   total: number;
 }
 
+interface XfinityInternetPlan {
+  speed: string;
+  tagline: string | null;
+  priceUsdPerMonth: number;
+  term: string | null;
+}
+
+interface XfinityInternetPlans {
+  plans: XfinityInternetPlan[];
+  total: number;
+}
+
   /**
    * Xfinity (Comcast) home internet, TV, mobile and home phone: plans and prices, whether
    * service reaches an address, channel lineups, phones, deals, stores and support articles
@@ -153102,6 +153512,12 @@ interface XfinityDeals {
      * returned.
      */
     listDeals(): Promise<XfinityDeals>;
+
+    /**
+     * Lists Xfinity Internet speed tiers (300 Mbps, 500 Mbps, 1 Gig) with the monthly price and
+     * its price-guarantee term, as shown nationally on the internet page.
+     */
+    listInternetPlans(): Promise<XfinityInternetPlans>;
 
     /**
      * Reads Xfinity Mobile rates by country: roaming minutes, texts and data, international
@@ -157349,7 +157765,7 @@ interface SearchHomesArgs {
   minBeds?: number;
   minBaths?: number;
   homeType?: string; // One of SINGLE_FAMILY, CONDO, TOWNHOUSE, MULTI_FAMILY, LOT, MANUFACTURED.
-  page?: number; // One-based results page, 41 homes per page. Default 1.
+  page?: number; // One-based results page, 41 homes per page. Default 1. Pass a result's nextPage here to read the next page.
   limit?: number; // 1-41, default 41. Larger values are clamped to 41.
 }
 
@@ -157367,10 +157783,14 @@ interface ZillowHome {
   beds: number | null;
   baths: number | null;
   livingArea: number | null;
+  lotSize: number | null; // The lot as Zillow shows it, in lotSizeUnit (0.38 with "acres", 6534 with "sqft").
+  lotSizeUnit: string | null; // "acres" or "sqft", as Zillow gives it.
+  lotSizeSqft: number | null; // The lot in square feet whatever unit Zillow used (1 acre = 43,560 sqft).
   latitude: number | null;
   longitude: number | null;
   zestimate: number | null;
   rentZestimate: number | null;
+  taxAssessedValue: number | null;
   daysOnZillow: number | null;
   priceReduction: string | null;
   brokerName: string | null;
@@ -157384,6 +157804,9 @@ interface ZillowHomeSearch {
   totalInRegion: number; // Homes matching the region on Zillow, before this call's filters.
   page: number;
   totalPages: number;
+  hasMore: boolean; // Whether Zillow has another page after this one.
+  nextPage: number | null; // The page number to pass back as `page` for the next 41 homes, or null on the last page.
+  nextPageUrl: string | null; // Zillow's own URL for the next results page, or null on the last page.
   region: string;
   appliedLimit: number;
   source: string;
@@ -157711,9 +158134,10 @@ interface ListSavedHomesResult {
      * Find homes, houses, apartments, condos and townhouses for sale, for rent or recently sold in
      * any US city or ZIP, such as Austin, Denver, Seattle, Chicago, Miami, Boston, Phoenix or New
      * York (real estate listings). Example: { location: 'Austin, TX', listingType: 'sale',
-     * maxPrice: 600000, minBeds: 3 }. Each home has address, price, beds, baths, size, Zestimate,
-     * days on Zillow and the listing url. Price and bed filters apply to the page's rows (41 per
-     * page).
+     * maxPrice: 600000, minBeds: 3 }. Each home has zpid, address, price, status, beds, baths,
+     * living area, lot size, Zestimate, Rent Zestimate, broker, days on Zillow and the listing
+     * url. 41 homes a page; the result's nextPage (with hasMore and nextPageUrl) is the page to
+     * pass back for the next 41. Price and bed filters apply to the page's rows.
      */
     searchHomes(args: SearchHomesArgs): Promise<ZillowHomeSearch>;
 
@@ -633275,6 +633699,7 @@ interface BowmarkProviders {
   pizzahut: BowmarkProvider_pizzahut.Unit;
   planning_inspectorate_ni: BowmarkProvider_planning_inspectorate_ni.Unit;
   platform_claude_com: BowmarkProvider_platform_claude_com.Unit;
+  pointme: BowmarkProvider_pointme.Unit;
   polymarket: BowmarkProvider_polymarket.Unit;
   polytex: BowmarkProvider_polytex.Unit;
   poshmark: BowmarkProvider_poshmark.Unit;

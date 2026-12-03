@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: f50f03095c1adaeed0118217da7cd0ae67842639b4bbd22caa49b42400c9931e
-# 103 capabilities, 1069 providers, 6659 typed functions, 20 refused.
+# Manifest version: 16151049e224be71aedca87980d6aed34fbde0ec875c8742a30e9c2cb9c59c18
+# 103 capabilities, 1070 providers, 6678 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -6608,11 +6608,11 @@ Prv_airchina_AirChinaDealFare_Out = TypedDict(
 )
 
 class Prv_airline_portals_GetStoreRateArgs_In(TypedDict):
-    portal: Literal["united"] | Literal["delta"] | Literal["southwest"] | Literal["alaska"]
+    portal: Literal["united"] | Literal["delta"] | Literal["southwest"] | Literal["alaska"] | Literal["aa"]
     store: str
 
 class Prv_airline_portals_AirlinePortalStoreRate_Out(TypedDict):
-    portal: Literal["united"] | Literal["delta"] | Literal["southwest"] | Literal["alaska"]
+    portal: Literal["united"] | Literal["delta"] | Literal["southwest"] | Literal["alaska"] | Literal["aa"]
     name: str
     id: float
     slug: str
@@ -6646,7 +6646,7 @@ class Prv_airline_portals_AirlinePortalOffer_Out(TypedDict):
     url: str | None
 
 class Prv_airline_portals_ListBonusOffersArgs_In(TypedDict):
-    portal: Literal["united"] | Literal["delta"] | Literal["southwest"] | Literal["alaska"]
+    portal: Literal["united"] | Literal["delta"] | Literal["southwest"] | Literal["alaska"] | Literal["aa"]
     limit: NotRequired[float]
 
 class Prv_airline_portals_listBonusOffers_return_Out(TypedDict):
@@ -6658,7 +6658,7 @@ class Prv_airline_portals_listBonusOffers_return_Out(TypedDict):
     warnings: list[str]
 
 class Prv_airline_portals_AirlinePortalBonus_Out(TypedDict):
-    portal: Literal["united"] | Literal["delta"] | Literal["southwest"] | Literal["alaska"]
+    portal: Literal["united"] | Literal["delta"] | Literal["southwest"] | Literal["alaska"] | Literal["aa"]
     name: str
     id: float
     slug: str
@@ -6671,7 +6671,7 @@ class Prv_airline_portals_AirlinePortalBonus_Out(TypedDict):
     rateExpires: str | None
 
 class Prv_airline_portals_SearchStoresArgs_In(TypedDict):
-    portal: Literal["united"] | Literal["delta"] | Literal["southwest"] | Literal["alaska"]
+    portal: Literal["united"] | Literal["delta"] | Literal["southwest"] | Literal["alaska"] | Literal["aa"]
     query: str
     limit: NotRequired[float]
 
@@ -6684,7 +6684,7 @@ class Prv_airline_portals_searchStores_return_Out(TypedDict):
     warnings: list[str]
 
 class Prv_airline_portals_AirlinePortalStore_Out(TypedDict):
-    portal: Literal["united"] | Literal["delta"] | Literal["southwest"] | Literal["alaska"]
+    portal: Literal["united"] | Literal["delta"] | Literal["southwest"] | Literal["alaska"] | Literal["aa"]
     name: str
     id: float
     slug: str
@@ -21965,6 +21965,8 @@ class Prv_chownow_ChownowSearch_Out(TypedDict):
     restaurants: list[Prv_chownow_ChownowSearchResult_Out]
     total: float
     cuisineCounts: Mapping[str, float]
+    searchedBy: Literal["city"] | Literal["coordinates"] | Literal["city-center"]
+    warnings: list[str]
 
 class Prv_chownow_ChownowSearchResult_Out(TypedDict):
     restaurantId: str
@@ -22186,13 +22188,33 @@ class Prv_chownow_ChownowOrderItemInput_In(TypedDict):
     itemId: str
     quantity: NotRequired[float]
     specialInstructions: NotRequired[str | None]
-    modifierCategories: NotRequired[Sequence[Any]]
+    modifierCategories: NotRequired[Sequence[Prv_chownow_ChownowOrderItemInput_In_modifierCategories_item_In]]
+
+class Prv_chownow_ChownowOrderItemInput_In_modifierCategories_item_In(TypedDict):
+    id: str
+    modifiers: Sequence[str | Prv_chownow_ChownowOrderItemInput_In_modifierCategories_item_In_modifiers_item_u1_In]
+
+class Prv_chownow_ChownowOrderItemInput_In_modifierCategories_item_In_modifiers_item_u1_In(TypedDict):
+    id: str
+    quantity: NotRequired[float]
 
 class Prv_chownow_validateOrder_options_In(TypedDict):
     fulfillMethod: NotRequired[Literal["pickup"] | Literal["delivery"] | Literal["curbside"]]
+    deliveryAddress: NotRequired[Prv_chownow_validateOrder_options_In_deliveryAddress_In]
+    deliveryInstructions: NotRequired[str | None]
     when: NotRequired[str | None]
     specialInstructions: NotRequired[str | None]
     promoCode: NotRequired[str | None]
+
+class Prv_chownow_validateOrder_options_In_deliveryAddress_In(TypedDict):
+    street: str
+    street2: NotRequired[str | None]
+    city: str
+    state: str
+    zip: str
+    country: NotRequired[str]
+    latitude: NotRequired[float | None]
+    longitude: NotRequired[float | None]
 
 class Prv_chownow_ChownowOrderValidation_Out(TypedDict):
     restaurantId: str
@@ -42490,6 +42512,25 @@ class Prv_gofundme_GofundmeFundraiser_Out_location_u0_Out(TypedDict):
     state: str | None
     country: str | None
 
+class Prv_gofundme_GofundmeDonationsArgs_In(TypedDict):
+    slug: str
+    order: NotRequired[Literal["recent"] | Literal["top"]]
+
+class Prv_gofundme_GofundmeDonationsResult_Out(TypedDict):
+    slug: str
+    order: Literal["recent"] | Literal["top"]
+    total: float | None
+    donations: list[Prv_gofundme_GofundmeDonation_Out]
+
+class Prv_gofundme_GofundmeDonation_Out(TypedDict):
+    id: str
+    name: str | None
+    isAnonymous: bool
+    amount: Prv_gofundme_GofundmeMoney_Out | None
+    createdAt: str | None
+    isOffline: bool
+    isRecurring: bool
+
 class Prv_golf_com_GolfComCourse_Out(TypedDict):
     id: str
     name: str
@@ -46202,6 +46243,24 @@ class Prv_hkexpress_HkexpressRoute_Out(TypedDict):
     lowestFare: Prv_hkexpress_HkexpressFare_Out | None
     bookingUrl: str
 
+class Prv_hltv_HltvListEventsArgs_In(TypedDict):
+    pass
+
+class Prv_hltv_HltvListEventsResult_Out(TypedDict):
+    events: list[Prv_hltv_HltvEvent_Out]
+
+class Prv_hltv_HltvEvent_Out(TypedDict):
+    eventId: str
+    name: str
+    url: str
+    status: Literal["ongoing"] | Literal["upcoming"]
+    startDate: str | None
+    endDate: str | None
+    location: str | None
+    prize: str | None
+    teams: float | None
+    type: str | None
+
 class Prv_hltv_HltvListMatchesArgs_In(TypedDict):
     liveOnly: NotRequired[bool]
     event: NotRequired[str]
@@ -46881,6 +46940,83 @@ class Prv_huggingface_HuggingFaceCommit_Out(TypedDict):
     message: str
     authors: list[str]
     date: str | None
+
+class Prv_huggingface_HuggingFaceDiscussionArgs_In(TypedDict):
+    id: str
+    type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"]]
+    status: NotRequired[Literal["all"] | Literal["open"] | Literal["closed"]]
+    page: NotRequired[float]
+    num: NotRequired[float]
+
+class Prv_huggingface_HuggingFaceDiscussionList_Out(TypedDict):
+    id: str
+    type: Literal["model"] | Literal["dataset"] | Literal["space"]
+    total: float | None
+    page: float
+    discussions: list[Prv_huggingface_HuggingFaceDiscussionRow_Out]
+
+class Prv_huggingface_HuggingFaceDiscussionRow_Out(TypedDict):
+    num: float
+    title: str
+    status: str
+    isPullRequest: bool
+    pinned: bool
+    author: str | None
+    createdAt: str | None
+    numComments: float | None
+    url: str
+
+class Prv_huggingface_HuggingFaceDiscussion_Out(TypedDict):
+    id: str
+    type: Literal["model"] | Literal["dataset"] | Literal["space"]
+    num: float
+    title: str
+    status: str
+    isPullRequest: bool
+    locked: bool
+    pinned: bool
+    author: str | None
+    createdAt: str | None
+    events: list[Prv_huggingface_HuggingFaceDiscussionEvent_Out]
+    url: str
+
+class Prv_huggingface_HuggingFaceDiscussionEvent_Out(TypedDict):
+    type: str
+    author: str | None
+    createdAt: str | None
+    text: str | None
+    status: str | None
+    commit: str | None
+    hidden: bool
+
+class Prv_huggingface_HuggingFaceProfileArgs_In(TypedDict):
+    name: str
+
+class Prv_huggingface_HuggingFaceProfile_Out(TypedDict):
+    name: str
+    kind: Literal["user"] | Literal["organization"]
+    fullname: str | None
+    details: str | None
+    avatarUrl: str | None
+    isPro: bool | None
+    isVerified: bool | None
+    plan: str | None
+    followers: float | None
+    following: float | None
+    members: float | None
+    models: float | None
+    datasets: float | None
+    spaces: float | None
+    papers: float | None
+    likes: float | None
+    discussions: float | None
+    organizations: list[Prv_huggingface_HuggingFaceProfile_Out_organizations_item_Out]
+    createdAt: str | None
+    url: str
+
+class Prv_huggingface_HuggingFaceProfile_Out_organizations_item_Out(TypedDict):
+    name: str
+    fullname: str | None
 
 class Prv_humana_directory_findProviders_query_u1_In(TypedDict):
     zip: str
@@ -51583,6 +51719,40 @@ class Prv_jw_org_JwDailyText_Out(TypedDict):
     scripture: str
     citation: str
     paragraphs: list[str]
+
+class Prv_jw_org_JwIssueArgs_In(TypedDict):
+    issue: NotRequired[str]
+    date: NotRequired[str]
+
+class Prv_jw_org_JwMeetingWorkbook_Out(TypedDict):
+    issue: str
+    weeks: list[Prv_jw_org_JwWorkbookWeek_Out]
+
+class Prv_jw_org_JwWorkbookWeek_Out(TypedDict):
+    week: str
+    starts: str
+    bibleReading: str
+    parts: list[Prv_jw_org_JwWorkbookPart_Out]
+
+class Prv_jw_org_JwWorkbookPart_Out(TypedDict):
+    section: str
+    title: str
+    minutes: float
+    details: list[str]
+
+class Prv_jw_org_JwWatchtowerStudy_Out(TypedDict):
+    issue: str
+    articles: list[Prv_jw_org_JwWatchtowerArticle_Out]
+
+class Prv_jw_org_JwWatchtowerArticle_Out(TypedDict):
+    weekOf: str
+    starts: str
+    title: str
+    song: str
+    themeScripture: str
+    focus: str
+    paragraphs: list[str]
+    questions: list[str]
 
 class Prv_jw_org_JwPublicationArgs_In(TypedDict):
     pub: str
@@ -62717,6 +62887,17 @@ class Prv_newyorkpost_NypostAuthorProfile_Out(TypedDict):
     articles: list[Prv_newyorkpost_NypostStory_Out]
     hasNextPage: bool
 
+class Prv_newyorkpost_ListVideosArgs_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_newyorkpost_NypostPodcasts_Out(TypedDict):
+    shows: list[Prv_newyorkpost_NypostPodcastShow_Out]
+    warnings: list[str]
+
+class Prv_newyorkpost_NypostPodcastShow_Out(TypedDict):
+    title: str
+    url: str
+
 class Prv_nfa_futures_org_NfaEntity_Out(TypedDict):
     nfaId: str
     name: str
@@ -69805,6 +69986,59 @@ class Prv_platform_claude_com_platform_claude_comDocLink_Out(TypedDict):
     title: str
     url: str
     description: str | None
+
+class Prv_pointme_PointmeSearchAwardsArgs_In(TypedDict):
+    origin: str
+    destination: str
+    date: str
+    cabin: NotRequired[Literal["economy"] | Literal["business"]]
+
+class Prv_pointme_PointmeAwardSearch_Out(TypedDict):
+    origin: str
+    destination: str
+    date: str
+    cabin: Literal["economy"] | Literal["business"]
+    cached: bool
+    searchedAt: str | None
+    totalItineraries: float
+    itineraries: list[Prv_pointme_PointmeItinerary_Out]
+    warnings: list[str]
+
+class Prv_pointme_PointmeItinerary_Out(TypedDict):
+    id: str
+    stops: float
+    duration: str | None
+    cashPriceUsd: float | None
+    segments: list[Prv_pointme_PointmeSegment_Out]
+    fares: list[Prv_pointme_PointmeFare_Out]
+
+Prv_pointme_PointmeSegment_Out = TypedDict(
+    "Prv_pointme_PointmeSegment_Out",
+    {
+    "from": str,
+    "to": str,
+    "departs": str,
+    "arrives": str,
+    "airline": str,
+    "flight": str,
+    "cabin": str,
+    },
+)
+
+class Prv_pointme_PointmeFare_Out(TypedDict):
+    program: str
+    programKey: str
+    miles: float
+    taxesUsd: float | None
+    roundTripOnly: bool
+    transferFrom: list[Prv_pointme_PointmeTransfer_Out]
+    deal: str | None
+    centsPerPoint: float | None
+
+class Prv_pointme_PointmeTransfer_Out(TypedDict):
+    program: str
+    programKey: str
+    points: float
 
 class Prv_polymarket_polymarketMarket_Out(TypedDict):
     slug: str
@@ -77537,10 +77771,14 @@ class Prv_scribd_ScribdAnswer_Out(TypedDict):
 class Prv_scribd_ScribdDownload_Out(TypedDict):
     id: float
     format: str
+    requestedFormat: str
+    source: Literal["scribd"] | Literal["document_text"]
     fileName: str | None
     contentType: str | None
     size: float
     base64: str
+    title: NotRequired[str]
+    warnings: list[str]
 
 class Prv_scribd_uploadDocument_file_In(TypedDict):
     base64: str
@@ -81704,6 +81942,46 @@ class Prv_southwest_SouthwestFare_Out(TypedDict):
     rapidRewardsPoints: float | None
     availability: str
     productId: str
+
+class Prv_southwest_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_southwest_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_southwest_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_southwest_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_southwest_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_southwest_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_southwest_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_southwest_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_spareroom_SpareroomListingArgs_In(TypedDict):
     listing: str
@@ -93969,6 +94247,69 @@ class Prv_ultimate_guitar_ultimate_guitarExplore_Out_filters_item_Out_values_ite
     name: str | None
     count: float | None
 
+class Prv_ultimate_guitar_listTabVersions_url_u1_In(TypedDict):
+    url: str
+
+class Prv_ultimate_guitar_ultimate_guitarTabVersions_Out(TypedDict):
+    song: str | None
+    artist: str | None
+    versions: list[Prv_ultimate_guitar_ultimate_guitarTabVersions_Out_versions_item_Out]
+
+class Prv_ultimate_guitar_ultimate_guitarTabVersions_Out_versions_item_Out(TypedDict):
+    tabId: float | None
+    url: str | None
+    artist: str | None
+    artistId: float | None
+    artistUrl: str | None
+    song: str | None
+    type: str | None
+    version: float | None
+    rating: float | None
+    votes: float | None
+    difficulty: str | None
+    tuning: str | None
+    key: str | None
+    description: str | None
+    date: float | None
+
+class Prv_ultimate_guitar_getTabComments_url_u1_In(TypedDict):
+    url: str
+
+class Prv_ultimate_guitar_ultimate_guitarTabComments_Out(TypedDict):
+    tabId: float | None
+    total: float
+    comments: list[Prv_ultimate_guitar_ultimate_guitarTabComments_Out_comments_item_Out]
+    warnings: list[str]
+
+class Prv_ultimate_guitar_ultimate_guitarTabComments_Out_comments_item_Out(TypedDict):
+    id: float | None
+    username: str | None
+    text: str | None
+    likes: float | None
+    dislikes: float | None
+    date: float | None
+    parentId: float | None
+
+class Prv_ultimate_guitar_getUserProfile_username_u1_In(TypedDict):
+    username: str
+
+class Prv_ultimate_guitar_ultimate_guitarUserProfile_Out(TypedDict):
+    username: str | None
+    userId: float | None
+    name: str | None
+    bio: str | None
+    avatar: str | None
+    followers: float | None
+    following: float | None
+    profileViews: float | None
+    rank: float | None
+    contributions: list[Prv_ultimate_guitar_ultimate_guitarUserProfile_Out_contributions_item_Out]
+    tabs: list[Prv_ultimate_guitar_ultimate_guitarTabRow_Out]
+
+class Prv_ultimate_guitar_ultimate_guitarUserProfile_Out_contributions_item_Out(TypedDict):
+    title: str | None
+    count: float | None
+
 class Prv_unihomes_co_uk_UniHomesListing_Out(TypedDict):
     id: str
     title: str
@@ -94191,6 +94532,46 @@ Prv_united_UnitedRouteStatus_Out = TypedDict(
 class Prv_united_UnitedRouteFlight_Out(TypedDict):
     durationMinutes: float | None
     legs: list[Prv_united_UnitedFlightLeg_Out]
+
+class Prv_united_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_united_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_united_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_united_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_united_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_united_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_united_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_united_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_unsplash_UnsplashSearchResult_Out(TypedDict):
     total: float
@@ -100610,6 +100991,16 @@ class Prv_xfinity_XfinityDeal_Out(TypedDict):
     offer: str
     terms: str | None
 
+class Prv_xfinity_XfinityInternetPlans_Out(TypedDict):
+    plans: list[Prv_xfinity_XfinityInternetPlan_Out]
+    total: float
+
+class Prv_xfinity_XfinityInternetPlan_Out(TypedDict):
+    speed: str
+    tagline: str | None
+    priceUsdPerMonth: float
+    term: str | None
+
 class Prv_xfinity_getMobileRoamingRates_arg_In(TypedDict):
     country: NotRequired[str]
 
@@ -103333,6 +103724,9 @@ class Prv_zillow_ZillowHomeSearch_Out(TypedDict):
     totalInRegion: float
     page: float
     totalPages: float
+    hasMore: bool
+    nextPage: float | None
+    nextPageUrl: str | None
     region: str
     appliedLimit: float
     source: str
@@ -103352,10 +103746,14 @@ class Prv_zillow_ZillowHome_Out(TypedDict):
     beds: float | None
     baths: float | None
     livingArea: float | None
+    lotSize: float | None
+    lotSizeUnit: str | None
+    lotSizeSqft: float | None
     latitude: float | None
     longitude: float | None
     zestimate: float | None
     rentZestimate: float | None
+    taxAssessedValue: float | None
     daysOnZillow: float | None
     priceReduction: str | None
     brokerName: str | None
@@ -115304,7 +115702,9 @@ class Prv_chownow(Protocol):
         or the other) — the entry point when the caller holds only words a person would say, not
         a link. `citySlug` is lowercase and hyphenated with the two-letter state code, e.g.
         `"los-angeles-ca"`. Returns each match's `companyId`/`restaurantId` (for
-        `listRestaurants`/`getRestaurant`), plus a cuisine breakdown for the city.
+        `listRestaurants`/`getRestaurant`), plus a cuisine breakdown for the city. When a city
+        slug matches no restaurant filed under that city, it searches around the city's center
+        instead and says so in `searchedBy`.
         """
 
     async def listRestaurants(self, companyId: str, /) -> Prv_chownow_ChownowBrand_Out:
@@ -115392,7 +115792,8 @@ class Prv_chownow(Protocol):
         """Prices a cart the way the ordering page itself does, before payment: fees, tax and the
         total, or a priced error (a minimum-order rule, an unavailable item) in `errors` — check
         `isValid` before trusting `total`. `menuId` is the exact value a `getMenu` call for this
-        restaurant returned, not invented. Never submits payment; nothing is charged.
+        restaurant returned, not invented. Delivery needs `options.deliveryAddress`; an address
+        out of range comes back as a priced error. Never submits payment; nothing is charged.
         """
 
 class Prv_chriscraft(Protocol):
@@ -118282,12 +118683,14 @@ class Prv_datalix(Protocol):
 
     async def listProducts(self, /) -> list[Prv_datalix_datalixProduct_Out]:
         """Datalix's product lines (KVM servers, dedicated servers, web hosting, gameservers,
-        colocation) with the starting monthly price in EUR and the slug listPlans takes.
+        colocation) with the starting monthly price in EUR and the slug listPlans takes. Start
+        here for any question about datalix.eu: it needs no argument.
         """
 
     async def listPlans(self, slug: str, /) -> list[Prv_datalix_datalixPlan_Out]:
         """The orderable plans on one Datalix product page (e.g. 'rent-ryzen-kvm-server'): name,
-        monthly EUR price and spec lines (cores, RAM, storage, traffic).
+        monthly EUR price and spec lines (cores, RAM, storage, traffic). An empty list means the
+        page itself shows no fixed plans (out of stock, or a slider configurator).
         """
 
 class Prv_datareportal(Protocol):
@@ -125435,6 +125838,11 @@ class Prv_gofundme(Protocol):
         amount raised, donation count, organiser, location, category and status.
         """
 
+    async def listFundraiserDonations(self, args: Prv_gofundme_GofundmeDonationsArgs_In, /) -> Prv_gofundme_GofundmeDonationsResult_Out:
+        """Lists the donations a public fundraiser's page shows: donor name (or Anonymous), amount
+        and time, newest or largest first. One page of about 20; no paging yet.
+        """
+
 class Prv_golf_com(Protocol):
     """GOLF.com's Course Finder: search real courses by name, city or ZIP, then read a course's
     address, phone and its own tee-time or trip-booking handoff. This provider discovers
@@ -127797,6 +128205,11 @@ class Prv_hltv(Protocol):
     signed-in member's comments, Fantasy and pick'ems.
     """
 
+    async def listEvents(self, args: Prv_hltv_HltvListEventsArgs_In, /) -> Prv_hltv_HltvListEventsResult_Out:
+        """List ongoing and upcoming Counter-Strike events from HLTV /events: name, dates,
+        location, prize pool, team count and LAN or online. The door for getEvent.
+        """
+
     async def listMatches(self, args: Prv_hltv_HltvListMatchesArgs_In, /) -> Prv_hltv_HltvListMatchesResult_Out:
         """List live and upcoming Counter-Strike matches from HLTV /matches: teams, start time,
         event, best-of and star rating. The door for getMatch.
@@ -128117,6 +128530,32 @@ class Prv_huggingface(Protocol):
         """The commit history of a public model, dataset or Space repo, newest first: id, title,
         message, author usernames and date. `revision` defaults to main; `limit` 1-100, default
         20. Example: listRepoCommits({ id: "openai-community/gpt2", limit: 5 }).
+        """
+
+    async def listDiscussions(self, args: Prv_huggingface_HuggingFaceDiscussionArgs_In, /) -> Prv_huggingface_HuggingFaceDiscussionList_Out:
+        """The discussions and pull requests on a public model, dataset or Space repo, newest
+        first, 50 a page: number, title, status, author, comment count and url, plus `total`.
+        `status` is "all" (default), "open" or "closed" (closed includes merged); `page` starts
+        at 0. Example: listDiscussions({ id: "openai-community/gpt2", status: "open" }).
+        """
+
+    async def getDiscussion(self, args: Prv_huggingface_HuggingFaceDiscussionArgs_In, /) -> Prv_huggingface_HuggingFaceDiscussion_Out:
+        """One discussion or pull request on a public repo, with its events in order: comments
+        (text), status changes and commits. Hidden comments come back with `hidden: true` and no
+        text. Take `num` from listDiscussions. Example: getDiscussion({ id:
+        "openai-community/gpt2", num: 1 }).
+        """
+
+    async def getUser(self, args: str | Prv_huggingface_HuggingFaceProfileArgs_In, /) -> Prv_huggingface_HuggingFaceProfile_Out:
+        """A Hugging Face user profile: name, bio, followers, following, counts of models,
+        datasets, Spaces, papers, likes and discussions, and the organisations they belong to.
+        Example: getUser("julien-c").
+        """
+
+    async def getOrganization(self, args: str | Prv_huggingface_HuggingFaceProfileArgs_In, /) -> Prv_huggingface_HuggingFaceProfile_Out:
+        """A Hugging Face organisation profile: name, description, verified flag, plan, member and
+        follower counts, and counts of its models, datasets, Spaces and papers. Example:
+        getOrganization("huggingface").
         """
 
 class Prv_humana_directory(Protocol):
@@ -130346,6 +130785,20 @@ class Prv_jw_org(Protocol):
         """The daily Bible text for a date (Examining the Scriptures Daily, English): the theme
         scripture with its citation and the day's comment as paragraphs. Takes a date as
         YYYY-MM-DD, default today (UTC).
+        """
+
+    async def getMeetingWorkbook(self, args: Prv_jw_org_JwIssueArgs_In, /) -> Prv_jw_org_JwMeetingWorkbook_Out:
+        """The midweek meeting workbook (Our Christian Life and Ministry, English) for an issue:
+        each week's Bible reading and every part with its section, minutes and source lines.
+        Takes an issue as YYYYMM (odd months, e.g. 202601) and/or a date YYYY-MM-DD to get only
+        that week; default is this week's issue.
+        """
+
+    async def getWatchtowerStudy(self, args: Prv_jw_org_JwIssueArgs_In, /) -> Prv_jw_org_JwWatchtowerStudy_Out:
+        """The Watchtower study articles (weekend meeting, English) of a study-edition issue: week,
+        title, song, theme scripture, focus, numbered paragraphs and study questions. Takes an
+        issue as YYYYMM and/or a date YYYY-MM-DD to get only the article studied that week;
+        default is the issue studied this month (the cover month is two months earlier).
         """
 
     async def getPublicationDownloads(self, args: Prv_jw_org_JwPublicationArgs_In, /) -> Prv_jw_org_JwPublicationDownloads_Out:
@@ -136246,6 +136699,12 @@ class Prv_newyorkpost(Protocol):
         link carries. page reads deeper pages.
         """
 
+    async def listVideos(self, args: Prv_newyorkpost_ListVideosArgs_In, /) -> Prv_newyorkpost_NypostSectionPage_Out:
+        """The site's video index: each video's title and URL. page reads deeper pages."""
+
+    async def listPodcasts(self, /) -> Prv_newyorkpost_NypostPodcasts_Out:
+        """The podcast shows the Post publishes, with each show's title and its page URL."""
+
 class Prv_nfa_futures_org(Protocol):
     """NFA's own BASIC registry — search a firm or individual by name, or look one up by NFA
     ID, for its current membership status, registration types and whether it carries
@@ -139736,6 +140195,21 @@ class Prv_platform_claude_com(Protocol):
         """Lists every English /docs page platform.claude.com publishes — title, its own .md source
         url, and a one-line description where the site gives one — parsed from the site's own
         /llms.txt index.
+        """
+
+class Prv_pointme(Protocol):
+    """Award flights on point.me: miles and taxes per mileage program, which bank points
+    transfer in, cash fare and segments, from its latest search of a route. Read-only, no
+    account.
+    """
+
+    async def searchAwards(self, args: Prv_pointme_PointmeSearchAwardsArgs_In, /) -> Prv_pointme_PointmeAwardSearch_Out:
+        """Finds award flights for one route, date and cabin on point.me: up to 15 itineraries with
+        the miles and taxes in each mileage program, which bank points transfer into it, the
+        cash fare and the flight segments. Results come from point.me's most recent search of
+        that route (its date is returned); a route with no cached search (not searched lately,
+        or not a route it knows) returns cached: false. Dates from today to 60 days ahead.
+        Read-only, one passenger.
         """
 
 class Prv_polymarket(Protocol):
@@ -143579,12 +144053,15 @@ class Prv_scribd(Protocol):
         ask.
         """
 
-    async def downloadDocument(self, document: str | float, format: str | None = None, opts: ConnectionOption | None = None, /) -> Prv_scribd_ScribdDownload_Out:
-        """Downloads a Scribd document's file as the signed-in caller, in one of the formats
-        getDocument lists (format defaults to 'pdf'), from a scribd.com/document/<id>/<slug> url
-        or the numeric id, and returns the file as base64 with its name, content type and size.
-        Never buys a plan: a caller whose account has no download access gets Scribd's own
-        refusal as an error. Needs the caller signed in to Scribd.
+    async def downloadDocument(self, document: str | float, format: str | None = None, /) -> Prv_scribd_ScribdDownload_Out:
+        """Downloads a Scribd document from a scribd.com/document/<id>/<slug> url or the numeric id
+        and returns it as a file (base64, with its name, content type and size) — save it with
+        bowmark.files.save({ name: fileName, base64 }) to get a link. Works with no sign-in:
+        Scribd serves the ORIGINAL file (in one of the formats getDocument lists; format
+        defaults to 'pdf') only to a signed-in Scribd account with download access, so without
+        one this returns the document's full text as a .txt file, with source: 'document_text'
+        and a warning saying how to get the original. With a saved Scribd sign-in that has
+        download access it returns the original, source: 'scribd'. Never buys a plan.
         """
 
     async def uploadDocument(self, file: Prv_scribd_uploadDocument_file_In, options: Prv_scribd_uploadDocument_options_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_scribd_ScribdUploadResult_Out:
@@ -145527,6 +146004,18 @@ class Prv_southwest(Protocol):
         departure and arrival, segments, stops and the total price, points and product id of
         Wanna Get Away, Wanna Get Away Plus, Anytime and Business Select. Optional `nonstopOnly`
         and `limit`. Read only; booking is not offered.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_southwest_signup_return_u0_Out | Prv_southwest_signup_return_u1_Out | Prv_southwest_signup_return_u2_Out | Prv_southwest_signup_return_u3_Out:
+        """Makes a NEW Southwest Airlines account with the person's own email and password, in a
+        session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only
+        the person has; continue with `confirmSignup` in the same session. Ends `signed_up` with
+        the login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_southwest_confirmSignup_return_u0_Out | Prv_southwest_confirmSignup_return_u1_Out | Prv_southwest_confirmSignup_return_u2_Out | Prv_southwest_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_spareroom(Protocol):
@@ -151107,6 +151596,19 @@ class Prv_ultimate_guitar(Protocol):
         returned filters), an order and a page, 50 per page
         """
 
+    async def listTabVersions(self, url: str | Prv_ultimate_guitar_listTabVersions_url_u1_In, /) -> Prv_ultimate_guitar_ultimate_guitarTabVersions_Out:
+        """Lists every version of a song's tab (chords, tabs, pro, ukulele and numbered revisions)
+        from any one tab URL, with rating, votes and key
+        """
+
+    async def getTabComments(self, url: str | Prv_ultimate_guitar_getTabComments_url_u1_In, /) -> Prv_ultimate_guitar_ultimate_guitarTabComments_Out:
+        """Reads the latest comments under one tab by its URL, with author, likes and date"""
+
+    async def getUserProfile(self, username: str | Prv_ultimate_guitar_getUserProfile_username_u1_In, /) -> Prv_ultimate_guitar_ultimate_guitarUserProfile_Out:
+        """Reads a public user's profile by username: bio, followers, contribution rank and counts,
+        and their tabs
+        """
+
 class Prv_unihomes_co_uk(Protocol):
     """Read a public UniHomes UK student-housing listing by URL or property reference —
     availability, weekly rent, bills and features.
@@ -151171,6 +151673,18 @@ class Prv_united(Protocol):
     async def searchFlightStatus(self, args: Prv_united_UnitedRouteStatusArgs_In, /) -> Prv_united_UnitedRouteStatus_Out:
         """Every United flight between two airports on a date with live status, times, gates and
         aircraft. total 0 means United lists none for that route and date.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_united_signup_return_u0_Out | Prv_united_signup_return_u1_Out | Prv_united_signup_return_u2_Out | Prv_united_signup_return_u3_Out:
+        """Makes a NEW United Airlines account with the person's own email and password, in a
+        session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only
+        the person has; continue with `confirmSignup` in the same session. Ends `signed_up` with
+        the login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_united_confirmSignup_return_u0_Out | Prv_united_confirmSignup_return_u1_Out | Prv_united_confirmSignup_return_u2_Out | Prv_united_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_unsplash(Protocol):
@@ -154617,6 +155131,11 @@ class Prv_xfinity(Protocol):
         returned.
         """
 
+    async def listInternetPlans(self, /) -> Prv_xfinity_XfinityInternetPlans_Out:
+        """Lists Xfinity Internet speed tiers (300 Mbps, 500 Mbps, 1 Gig) with the monthly price
+        and its price-guarantee term, as shown nationally on the internet page.
+        """
+
     async def getMobileRoamingRates(self, arg: Prv_xfinity_getMobileRoamingRates_arg_In, /) -> Prv_xfinity_XfinityRoamingRates_Out:
         """Reads Xfinity Mobile rates by country: roaming minutes, texts and data, international
         calling, and the Global Travel Pass price. Pass `country` to narrow by name. Rates are
@@ -156185,9 +156704,11 @@ class Prv_zillow(Protocol):
         """Find homes, houses, apartments, condos and townhouses for sale, for rent or recently
         sold in any US city or ZIP, such as Austin, Denver, Seattle, Chicago, Miami, Boston,
         Phoenix or New York (real estate listings). Example: { location: 'Austin, TX',
-        listingType: 'sale', maxPrice: 600000, minBeds: 3 }. Each home has address, price, beds,
-        baths, size, Zestimate, days on Zillow and the listing url. Price and bed filters apply
-        to the page's rows (41 per page).
+        listingType: 'sale', maxPrice: 600000, minBeds: 3 }. Each home has zpid, address, price,
+        status, beds, baths, living area, lot size, Zestimate, Rent Zestimate, broker, days on
+        Zillow and the listing url. 41 homes a page; the result's nextPage (with hasMore and
+        nextPageUrl) is the page to pass back for the next 41. Price and bed filters apply to
+        the page's rows.
         """
 
     async def getHome(self, args: Prv_zillow_GetHomeArgs_In, /) -> Prv_zillow_ZillowHomeDetail_Out:
@@ -157137,6 +157658,7 @@ class BowmarkProviders(Protocol):
     pizzahut: Prv_pizzahut
     planning_inspectorate_ni: Prv_planning_inspectorate_ni
     platform_claude_com: Prv_platform_claude_com
+    pointme: Prv_pointme
     polymarket: Prv_polymarket
     polytex: Prv_polytex
     poshmark: Prv_poshmark
