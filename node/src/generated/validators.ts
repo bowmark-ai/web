@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 4001cd3f1670f703b490da19c76949ce14cda9f0c6e8aacabd01ce3da17c5e38
-// 6636 checked, 20 unchecked.
+// Manifest version: 3ed403f879ec4c714ae1cf9fc5f7e6c8645ef0b57155523adbd152874b79038b
+// 6646 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "4001cd3f1670f703b490da19c76949ce14cda9f0c6e8aacabd01ce3da17c5e38",
+  "version": "3ed403f879ec4c714ae1cf9fc5f7e6c8645ef0b57155523adbd152874b79038b",
   "units": {
     "address_validation": {
       "defs": {
@@ -53083,6 +53083,81 @@ export const VALIDATORS: ValidatorTable = {
         "getCodes": "7d3d68c03110f1bb"
       }
     },
+    "providers.couponscom": {
+      "defs": {
+        "ListCouponsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "store",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "codesOnly",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchCouponsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchCoupons": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchCouponsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listCoupons": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListCouponsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchCoupons": "3fc41b73fe3b09c8",
+        "listCoupons": "129e7da826c19b08"
+      }
+    },
     "providers.coursera": {
       "defs": {
         "SearchArgs": {
@@ -54115,6 +54190,81 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "getApplicationForm": "2e4307a24f6d73b2",
         "getEligibilityRequirements": "a626e3ae4eaff027"
+      }
+    },
+    "providers.creditcards": {
+      "defs": {
+        "GetCreditCardArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "card",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListCreditCardsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listCreditCards": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListCreditCardsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getCreditCard": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetCreditCardArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listCreditCards": "53bfe15fb3285f36",
+        "getCreditCard": "7dcdbdb69dbdf404"
       }
     },
     "providers.crtc_applications": {
@@ -57265,6 +57415,25 @@ export const VALIDATORS: ValidatorTable = {
         "searchDatasets": "5fbabd20973ca9ee",
         "getDataset": "fb602d9ec6231428",
         "queryDataset": "1999169f2ab0c491"
+      }
+    },
+    "providers.datalix": {
+      "defs": {},
+      "functions": {
+        "listProducts": [],
+        "listPlans": [
+          {
+            "name": "slug",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listProducts": "a0ff47349e09ffa5",
+        "listPlans": "b7a05d27f25f2e79"
       }
     },
     "providers.datareportal": {
@@ -110920,6 +111089,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "JwDailyTextArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "JwMediaKeyArgs": {
           "k": "object",
           "props": [
@@ -111063,6 +111244,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getDailyText": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "JwDailyTextArgs"
+            },
+            "optional": false
+          }
+        ],
         "getPublicationDownloads": [
           {
             "name": "args",
@@ -111157,18 +111348,19 @@ export const VALIDATORS: ValidatorTable = {
         "listLanguages": []
       },
       "digests": {
-        "listPublications": "602b4a1786a8b53a",
-        "getPublicationDownloads": "085d6f21437271cc",
-        "getArticle": "1e339fa67d3b059e",
-        "getTranscript": "f848a16dd28569a6",
-        "getStudyNotes": "3ecccf1045136b59",
-        "getBibleVerses": "9e6c96a3671df268",
-        "listBibleBooks": "f2d3ccf1575b5d30",
-        "getMediaItem": "660eccd0c7c34fb2",
-        "listMedia": "917d5954880dbbe4",
-        "listMediaCategories": "8dd21ef6cb4fb738",
-        "search": "a101baadfb469069",
-        "listLanguages": "73dbf033c4ce96b2"
+        "listPublications": "39cba81093d25722",
+        "getDailyText": "2e33d179aec864cf",
+        "getPublicationDownloads": "e386365fd2c0f126",
+        "getArticle": "99640a932b3d8344",
+        "getTranscript": "76eb6518b9fec04f",
+        "getStudyNotes": "9bb97345acfcb133",
+        "getBibleVerses": "a6f11fff640ede42",
+        "listBibleBooks": "d130700be9846f71",
+        "getMediaItem": "a1dc9cc5755b6cb1",
+        "listMedia": "595ca69a15efb9ef",
+        "listMediaCategories": "5b74379618af76ab",
+        "search": "c146bf18e63714c8",
+        "listLanguages": "e5810eae41a784c5"
       }
     },
     "providers.kaggle_com": {
@@ -211226,6 +211418,81 @@ export const VALIDATORS: ValidatorTable = {
         "requestMembershipCancellation": "9fad5f6540c24b45"
       }
     },
+    "providers.wallethub": {
+      "defs": {
+        "GetCreditCardArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "card",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListCreditCardsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listCreditCards": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListCreditCardsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getCreditCard": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetCreditCardArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listCreditCards": "72a3ca09cdf3343f",
+        "getCreditCard": "c3c2c58b9dbdf14f"
+      }
+    },
     "providers.walmart": {
       "defs": {},
       "functions": {
@@ -221932,6 +222199,7 @@ export const VALIDATORS: ValidatorTable = {
     "providers.xfinity": {
       "defs": {},
       "functions": {
+        "listDeals": [],
         "getMobileRoamingRates": [
           {
             "name": "arg",
@@ -221952,7 +222220,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getMobileRoamingRates": "b3095e43d8b937ef"
+        "listDeals": "e29d65946a0682c6",
+        "getMobileRoamingRates": "c6f854e633565dc8"
       }
     },
     "providers.xola": {

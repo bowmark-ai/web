@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 4001cd3f1670f703b490da19c76949ce14cda9f0c6e8aacabd01ce3da17c5e38
-// 103 capabilities, 1062 providers, 6664 typed functions, 20 refused.
+// Manifest version: 3ed403f879ec4c714ae1cf9fc5f7e6c8645ef0b57155523adbd152874b79038b
+// 103 capabilities, 1066 providers, 6674 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -40261,6 +40261,64 @@ interface CouponFollowOffer {
   }
 }
 
+declare namespace BowmarkProvider_couponscom {
+  // ── Coupons.com — the unit's own declarations, verbatim ──
+interface CouponsStore {
+  slug: string; // pass to listCoupons
+  name: string;
+  url: string;
+}
+
+interface Coupon {
+  id: string;
+  store: string;
+  title: string;
+  value: string | null; // headline value
+  kind: "code" | "deal"; // code = enter at checkout; deal = a sale link
+  code: string | null;
+  startsAt: string | null; // ISO time
+  expiresAt: string | null; // ISO time
+  verified: boolean; // the site's own verification status is verified
+  lastVerifiedAt: string | null;
+  terms: string | null;
+  url: string; // the store's Coupons.com page
+}
+
+interface SearchCouponsResult {
+  stores: CouponsStore[]; // up to 10 matching stores, best first
+  coupons: Coupon[]; // offers of the best 3 matches
+}
+
+interface SearchCouponsArgs {
+  query: string; // store name or part of it
+  limit?: number; // max coupons, default 20
+}
+
+interface ListCouponsArgs {
+  store: string; // store slug or name
+  codesOnly?: boolean; // drop deals that need no code
+  limit?: number; // default 50
+}
+
+  /**
+   * Find retailer promo codes and deals on Coupons.com by store: value, code, expiry, verified.
+   * No login.
+   */
+  interface Unit {
+    /**
+     * Finds Coupons.com stores by name and returns the matching stores plus the current promo
+     * codes and deals of the best three matches (title, value, code, expiry, verified). Read-only.
+     */
+    searchCoupons(args: SearchCouponsArgs): Promise<SearchCouponsResult>;
+
+    /**
+     * Lists every current promo code and deal on one Coupons.com store page by store slug (e.g.
+     * nike): title, value, code, start and expiry, last verified, terms. Read-only.
+     */
+    listCoupons(args: ListCouponsArgs): Promise<Coupon[]>;
+  }
+}
+
 declare namespace BowmarkProvider_coursera {
   // ── Coursera — the unit's own declarations, verbatim ──
 interface CourseraResult {
@@ -40776,6 +40834,62 @@ interface CrediblyEligibilityRequirements {
      * (time in business, credit score, monthly revenue) from its public FAQ, verbatim.
      */
     getEligibilityRequirements(): Promise<CrediblyEligibilityRequirements>;
+  }
+}
+
+declare namespace BowmarkProvider_creditcards {
+  // ── CreditCards.com — the unit's own declarations, verbatim ──
+interface CreditcardsCard {
+  id: string; // CreditCards.com product id; pass to getCreditCard
+  name: string;
+  issuer: string | null; // issuer slug, e.g. capital-one
+  category: string; // the category page the card was read from
+  url: string; // the card's review page, else its box on the category page
+  imageUrl: string | null;
+  superlative: string | null; // the page's 'Best for ...' label
+  rating: number | null; // CreditCards.com editorial rating out of 5
+  annualFee: number | null; // USD; 0 = none
+  annualFeeText: string | null;
+  regularApr: string | null;
+  regularAprMin: number | null; // the low end of the regular APR, percent
+  introOffer: string | null; // sign-up bonus headline
+  recommendedCredit: string | null;
+  cardTypes: string[]; // site tags: rewards, travel, no-foreign-transaction-fees ...
+  rewardRates: { rate: string; description: string }[]; // earn rates as the site prints them
+  pros: string[];
+  cons: string[];
+  highlights: string[];
+  ratesAndFees: { term: string; value: string }[];
+}
+
+interface ListCreditCardsArgs {
+  category?: string; // page slug: best-credit-cards (default), cash-back, travel, no-annual-fee, balance-transfer, business
+  query?: string; // keep cards whose name or issuer contains this
+  limit?: number; // default 50
+}
+
+interface GetCreditCardArgs {
+  card: string; // a card name or product id
+  category?: string; // search only this category page
+}
+
+  /**
+   * List and read credit cards on CreditCards.com: rewards rates, annual fee, APR, intro offer,
+   * rating, pros and cons. No login.
+   */
+  interface Unit {
+    /**
+     * Lists the cards on one CreditCards.com category page (best-credit-cards, cash-back, travel,
+     * no-annual-fee, balance-transfer, business) with fees, APR, rating and rewards; optional name
+     * or issuer filter.
+     */
+    listCreditCards(args: ListCreditCardsArgs): Promise<CreditcardsCard[]>;
+
+    /**
+     * Reads one card by name or id: rewards rates, annual fee, APR, intro offer, recommended
+     * credit, pros, cons, highlights and the rates-and-fees table. Read-only.
+     */
+    getCreditCard(args: GetCreditCardArgs): Promise<CreditcardsCard>;
   }
 }
 
@@ -42869,6 +42983,43 @@ interface QueryDatasetArgs {
      * matching rows and the column list.
      */
     queryDataset(args: QueryDatasetArgs): Promise<data_medicaidQueryResult>;
+  }
+}
+
+declare namespace BowmarkProvider_datalix {
+  // ── Datalix — the unit's own declarations, verbatim ──
+interface datalixProduct {
+  slug: string;
+  name: string;
+  url: string;
+  description: string | null;
+  fromPriceEur: number | null;
+}
+
+interface datalixPlan {
+  product: string;
+  name: string;
+  priceEur: number;
+  period: string;
+  features: string[];
+}
+
+  /**
+   * Datalix (German VPS / dedicated / web hosting): list its product lines and read each
+   * product's plans with price and specs.
+   */
+  interface Unit {
+    /**
+     * Datalix's product lines (KVM servers, dedicated servers, web hosting, gameservers,
+     * colocation) with the starting monthly price in EUR and the slug listPlans takes.
+     */
+    listProducts(): Promise<datalixProduct[]>;
+
+    /**
+     * The orderable plans on one Datalix product page (e.g. 'rent-ryzen-kvm-server'): name,
+     * monthly EUR price and spec lines (cores, RAM, storage, traffic).
+     */
+    listPlans(slug: string): Promise<datalixPlan[]>;
   }
 }
 
@@ -79649,6 +79800,19 @@ interface JwPublicationSummary {
   image: string;
 }
 
+interface JwDailyText {
+  date: string; // the day asked for, YYYY-MM-DD
+  publication: string; // the year's daily-text book symbol, e.g. es26
+  heading: string;
+  scripture: string; // the theme scripture, without its citation
+  citation: string;
+  paragraphs: string[]; // the day's comment, one string per paragraph
+}
+
+interface JwDailyTextArgs {
+  date?: string; // YYYY-MM-DD, default today (UTC)
+}
+
 interface JwShelfArgs {
   category?: string; // shelf, default books
 }
@@ -79673,6 +79837,13 @@ interface JwParentArgs {
      * (and issue) for getPublicationDownloads. Magazine shelves show the latest few issues.
      */
     listPublications(args: JwShelfArgs): Promise<JwPublicationSummary[]>;
+
+    /**
+     * The daily Bible text for a date (Examining the Scriptures Daily, English): the theme
+     * scripture with its citation and the day's comment as paragraphs. Takes a date as YYYY-MM-DD,
+     * default today (UTC).
+     */
+    getDailyText(args: JwDailyTextArgs): Promise<JwDailyText>;
 
     /**
      * Download links for a publication or magazine issue in English: PDF, EPUB, JWPUB, MP3 and
@@ -146341,6 +146512,67 @@ interface WallaCancellationRequest {
   }
 }
 
+declare namespace BowmarkProvider_wallethub {
+  // ── WalletHub — the unit's own declarations, verbatim ──
+interface WallethubCardSummary {
+  id: string; // WalletHub card id; pass to getCreditCard
+  name: string;
+  category: string; // the list page the card was read from
+  url: string; // WalletHub's details page for the card
+  imageUrl: string | null;
+  badge: string | null; // the list page's tag
+}
+
+interface WallethubCard {
+  id: string;
+  name: string;
+  url: string;
+  imageUrl: string | null;
+  wallethubRating: number | null; // WalletHub rating out of 5
+  userReviewCount: number | null;
+  annualFee: number | null; // USD; 0 = none
+  annualFeeText: string | null;
+  regularApr: string | null;
+  introPurchaseApr: string | null; // null when not offered
+  introBalanceTransferApr: string | null;
+  rewardsRate: string | null;
+  bonusOffer: string | null;
+  foreignTransactionFee: string | null;
+  highlights: string[]; // WalletHub's pros
+  drawbacks: string[]; // WalletHub's cons
+}
+
+interface ListCreditCardsArgs {
+  category?: string; // best-credit-cards (default), cash-back, rewards, balance-transfer, zero-apr, no-annual-fee, secured, bad-credit, student
+  query?: string; // keep cards whose name contains this
+  limit?: number; // default 50
+}
+
+interface GetCreditCardArgs {
+  card: string; // a card name, id, or its wallethub.com/d/ URL
+  category?: string; // search only this list page
+}
+
+  /**
+   * List and read credit cards on WalletHub: annual fee, APRs, rewards rate, bonus offer and
+   * WalletHub's rating. No login.
+   */
+  interface Unit {
+    /**
+     * Lists the cards on one WalletHub list page (best-credit-cards, cash-back, rewards,
+     * balance-transfer, zero-apr, no-annual-fee, secured, bad-credit, student) with name, id,
+     * details URL and the page's badge (e.g. Best Overall); optional name filter. Read-only.
+     */
+    listCreditCards(args: ListCreditCardsArgs): Promise<WallethubCardSummary[]>;
+
+    /**
+     * Reads one card by name, id or details URL: annual fee, regular and intro APR, rewards rate,
+     * bonus offer, foreign transaction fee, WalletHub rating and its pros and cons. Read-only.
+     */
+    getCreditCard(args: GetCreditCardArgs): Promise<WallethubCard>;
+  }
+}
+
 declare namespace BowmarkProvider_walmart {
   // ── Walmart — the unit's own declarations, verbatim ──
 interface walmartDepartmentLink {
@@ -152482,12 +152714,29 @@ interface XfinityRoamingRates {
   total: number;
 }
 
+interface XfinityDeal {
+  offer: string;
+  terms: string | null;
+}
+
+interface XfinityDeals {
+  deals: XfinityDeal[];
+  total: number;
+}
+
   /**
    * Xfinity (Comcast) home internet, TV, mobile and home phone: plans and prices, whether
    * service reaches an address, channel lineups, phones, deals, stores and support articles
    * logged out, and the caller's own bill, usage, equipment and appointments when they sign in.
    */
   interface Unit {
+    /**
+     * Lists the current offers on Xfinity's deals page (internet, mobile, devices, TV) with each
+     * offer's headline and its conditions. Only cards that state a price or reduction are
+     * returned.
+     */
+    listDeals(): Promise<XfinityDeals>;
+
     /**
      * Reads Xfinity Mobile rates by country: roaming minutes, texts and data, international
      * calling, and the Global Travel Pass price. Pass `country` to narrow by name. Rates are the
@@ -632201,12 +632450,14 @@ interface BowmarkProviders {
   costco: BowmarkProvider_costco.Unit;
   countycourt_vic_gov_au: BowmarkProvider_countycourt_vic_gov_au.Unit;
   couponfollow: BowmarkProvider_couponfollow.Unit;
+  couponscom: BowmarkProvider_couponscom.Unit;
   coursera: BowmarkProvider_coursera.Unit;
   craigslist: BowmarkProvider_craigslist.Unit;
   crateandbarrel: BowmarkProvider_crateandbarrel.Unit;
   crates_io: BowmarkProvider_crates_io.Unit;
   crecipr: BowmarkProvider_crecipr.Unit;
   credibly_com: BowmarkProvider_credibly_com.Unit;
+  creditcards: BowmarkProvider_creditcards.Unit;
   crtc_applications: BowmarkProvider_crtc_applications.Unit;
   cruiselakegeneva: BowmarkProvider_cruiselakegeneva.Unit;
   crunchbase: BowmarkProvider_crunchbase.Unit;
@@ -632226,6 +632477,7 @@ interface BowmarkProviders {
   data_cityofchicago: BowmarkProvider_data_cityofchicago.Unit;
   data_cms: BowmarkProvider_data_cms.Unit;
   data_medicaid: BowmarkProvider_data_medicaid.Unit;
+  datalix: BowmarkProvider_datalix.Unit;
   datareportal: BowmarkProvider_datareportal.Unit;
   dati_lombardia: BowmarkProvider_dati_lombardia.Unit;
   davidsonhomes: BowmarkProvider_davidsonhomes.Unit;
@@ -632939,6 +633191,7 @@ interface BowmarkProviders {
   vts_marketplace: BowmarkProvider_vts_marketplace.Unit;
   walkerhughes: BowmarkProvider_walkerhughes.Unit;
   walla: BowmarkProvider_walla.Unit;
+  wallethub: BowmarkProvider_wallethub.Unit;
   walmart: BowmarkProvider_walmart.Unit;
   walmart_ca: BowmarkProvider_walmart_ca.Unit;
   washingtonpost: BowmarkProvider_washingtonpost.Unit;

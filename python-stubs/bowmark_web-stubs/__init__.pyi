@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 4001cd3f1670f703b490da19c76949ce14cda9f0c6e8aacabd01ce3da17c5e38
-# 103 capabilities, 1062 providers, 6636 typed functions, 20 refused.
+# Manifest version: 3ed403f879ec4c714ae1cf9fc5f7e6c8645ef0b57155523adbd152874b79038b
+# 103 capabilities, 1066 providers, 6646 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -25738,6 +25738,38 @@ class Prv_couponfollow_CouponFollowOffer_Out(TypedDict):
     createdAt: str | None
     url: str
 
+class Prv_couponscom_SearchCouponsArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+
+class Prv_couponscom_SearchCouponsResult_Out(TypedDict):
+    stores: list[Prv_couponscom_CouponsStore_Out]
+    coupons: list[Prv_couponscom_Coupon_Out]
+
+class Prv_couponscom_CouponsStore_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+
+class Prv_couponscom_Coupon_Out(TypedDict):
+    id: str
+    store: str
+    title: str
+    value: str | None
+    kind: Literal["code"] | Literal["deal"]
+    code: str | None
+    startsAt: str | None
+    expiresAt: str | None
+    verified: bool
+    lastVerifiedAt: str | None
+    terms: str | None
+    url: str
+
+class Prv_couponscom_ListCouponsArgs_In(TypedDict):
+    store: str
+    codesOnly: NotRequired[bool]
+    limit: NotRequired[float]
+
 class Prv_coursera_SearchArgs_In(TypedDict):
     query: NotRequired[str]
     page: NotRequired[float]
@@ -26068,6 +26100,45 @@ class Prv_credibly_com_CrediblyApplicationField_Out_options_item_Out(TypedDict):
 class Prv_credibly_com_CrediblyEligibilityRequirements_Out(TypedDict):
     applicationUrl: str
     requirements: list[str]
+
+class Prv_creditcards_ListCreditCardsArgs_In(TypedDict):
+    category: NotRequired[str]
+    query: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_creditcards_CreditcardsCard_Out(TypedDict):
+    id: str
+    name: str
+    issuer: str | None
+    category: str
+    url: str
+    imageUrl: str | None
+    superlative: str | None
+    rating: float | None
+    annualFee: float | None
+    annualFeeText: str | None
+    regularApr: str | None
+    regularAprMin: float | None
+    introOffer: str | None
+    recommendedCredit: str | None
+    cardTypes: list[str]
+    rewardRates: list[Prv_creditcards_CreditcardsCard_Out_rewardRates_item_Out]
+    pros: list[str]
+    cons: list[str]
+    highlights: list[str]
+    ratesAndFees: list[Prv_creditcards_CreditcardsCard_Out_ratesAndFees_item_Out]
+
+class Prv_creditcards_CreditcardsCard_Out_rewardRates_item_Out(TypedDict):
+    rate: str
+    description: str
+
+class Prv_creditcards_CreditcardsCard_Out_ratesAndFees_item_Out(TypedDict):
+    term: str
+    value: str
+
+class Prv_creditcards_GetCreditCardArgs_In(TypedDict):
+    card: str
+    category: NotRequired[str]
 
 class Prv_crtc_applications_crtcListQuery_In(TypedDict):
     status: NotRequired[Literal["open"] | Literal["closed"]]
@@ -27322,6 +27393,20 @@ class Prv_data_medicaid_data_medicaidQueryResult_Out(TypedDict):
     rows: list[Mapping[str, Any]]
     totalMatching: float | None
     columns: list[Prv_data_medicaid_data_medicaidColumn_Out]
+
+class Prv_datalix_datalixProduct_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    description: str | None
+    fromPriceEur: float | None
+
+class Prv_datalix_datalixPlan_Out(TypedDict):
+    product: str
+    name: str
+    priceEur: float
+    period: str
+    features: list[str]
 
 class Prv_datareportal_DatareportalFindArgs_In(TypedDict):
     query: str
@@ -51428,6 +51513,17 @@ class Prv_jw_org_JwPublicationSummary_Out(TypedDict):
     title: str
     url: str
     image: str
+
+class Prv_jw_org_JwDailyTextArgs_In(TypedDict):
+    date: NotRequired[str]
+
+class Prv_jw_org_JwDailyText_Out(TypedDict):
+    date: str
+    publication: str
+    heading: str
+    scripture: str
+    citation: str
+    paragraphs: list[str]
 
 class Prv_jw_org_JwPublicationArgs_In(TypedDict):
     pub: str
@@ -96251,6 +96347,41 @@ class Prv_walla_RequestMembershipCancellationArgs_In(TypedDict):
 class Prv_walla_WallaCancellationRequest_Out(TypedDict):
     request: Prv_walla_WallaRawRecord_Out
 
+class Prv_wallethub_ListCreditCardsArgs_In(TypedDict):
+    category: NotRequired[str]
+    query: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_wallethub_WallethubCardSummary_Out(TypedDict):
+    id: str
+    name: str
+    category: str
+    url: str
+    imageUrl: str | None
+    badge: str | None
+
+class Prv_wallethub_GetCreditCardArgs_In(TypedDict):
+    card: str
+    category: NotRequired[str]
+
+class Prv_wallethub_WallethubCard_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    imageUrl: str | None
+    wallethubRating: float | None
+    userReviewCount: float | None
+    annualFee: float | None
+    annualFeeText: str | None
+    regularApr: str | None
+    introPurchaseApr: str | None
+    introBalanceTransferApr: str | None
+    rewardsRate: str | None
+    bonusOffer: str | None
+    foreignTransactionFee: str | None
+    highlights: list[str]
+    drawbacks: list[str]
+
 class Prv_walmart_search_args_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -100171,6 +100302,14 @@ class Prv_x_login_return_Out(TypedDict):
     account: str
     expiresAt: str
     warnings: NotRequired[list[str]]
+
+class Prv_xfinity_XfinityDeals_Out(TypedDict):
+    deals: list[Prv_xfinity_XfinityDeal_Out]
+    total: float
+
+class Prv_xfinity_XfinityDeal_Out(TypedDict):
+    offer: str
+    terms: str | None
 
 class Prv_xfinity_getMobileRoamingRates_arg_In(TypedDict):
     country: NotRequired[str]
@@ -116909,6 +117048,22 @@ class Prv_couponfollow(Protocol):
         couponfollow itself marks the card as carrying one.
         """
 
+class Prv_couponscom(Protocol):
+    """Find retailer promo codes and deals on Coupons.com by store: value, code, expiry,
+    verified. No login.
+    """
+
+    async def searchCoupons(self, args: Prv_couponscom_SearchCouponsArgs_In, /) -> Prv_couponscom_SearchCouponsResult_Out:
+        """Finds Coupons.com stores by name and returns the matching stores plus the current promo
+        codes and deals of the best three matches (title, value, code, expiry, verified).
+        Read-only.
+        """
+
+    async def listCoupons(self, args: Prv_couponscom_ListCouponsArgs_In, /) -> list[Prv_couponscom_Coupon_Out]:
+        """Lists every current promo code and deal on one Coupons.com store page by store slug
+        (e.g. nike): title, value, code, start and expiry, last verified, terms. Read-only.
+        """
+
 class Prv_coursera(Protocol):
     """Coursera (coursera.org) — search its catalog of online courses, specializations,
     professional certificates and degrees by topic or skill; call search() with no query for
@@ -117106,6 +117261,22 @@ class Prv_credibly_com(Protocol):
         """Returns Credibly's own published eligibility requirements for its small-business
         financing (time in business, credit score, monthly revenue) from its public FAQ,
         verbatim.
+        """
+
+class Prv_creditcards(Protocol):
+    """List and read credit cards on CreditCards.com: rewards rates, annual fee, APR, intro
+    offer, rating, pros and cons. No login.
+    """
+
+    async def listCreditCards(self, args: Prv_creditcards_ListCreditCardsArgs_In, /) -> list[Prv_creditcards_CreditcardsCard_Out]:
+        """Lists the cards on one CreditCards.com category page (best-credit-cards, cash-back,
+        travel, no-annual-fee, balance-transfer, business) with fees, APR, rating and rewards;
+        optional name or issuer filter.
+        """
+
+    async def getCreditCard(self, args: Prv_creditcards_GetCreditCardArgs_In, /) -> Prv_creditcards_CreditcardsCard_Out:
+        """Reads one card by name or id: rewards rates, annual fee, APR, intro offer, recommended
+        credit, pros, cons, highlights and the rates-and-fees table. Read-only.
         """
 
 class Prv_crtc_applications(Protocol):
@@ -117785,6 +117956,21 @@ class Prv_data_medicaid(Protocol):
         """Read rows from one data.medicaid.gov dataset's table, with exact-match or substring
         filters on its columns, column selection, sorting and limit/offset paging, plus the
         total number of matching rows and the column list.
+        """
+
+class Prv_datalix(Protocol):
+    """Datalix (German VPS / dedicated / web hosting): list its product lines and read each
+    product's plans with price and specs.
+    """
+
+    async def listProducts(self, /) -> list[Prv_datalix_datalixProduct_Out]:
+        """Datalix's product lines (KVM servers, dedicated servers, web hosting, gameservers,
+        colocation) with the starting monthly price in EUR and the slug listPlans takes.
+        """
+
+    async def listPlans(self, slug: str, /) -> list[Prv_datalix_datalixPlan_Out]:
+        """The orderable plans on one Datalix product page (e.g. 'rent-ryzen-kvm-server'): name,
+        monthly EUR price and spec lines (cores, RAM, storage, traffic).
         """
 
 class Prv_datareportal(Protocol):
@@ -129831,6 +130017,12 @@ class Prv_jw_org(Protocol):
         kingdom-ministry, indexes or guidelines. Returns each publication's title, link and
         symbol (and issue) for getPublicationDownloads. Magazine shelves show the latest few
         issues.
+        """
+
+    async def getDailyText(self, args: Prv_jw_org_JwDailyTextArgs_In, /) -> Prv_jw_org_JwDailyText_Out:
+        """The daily Bible text for a date (Examining the Scriptures Daily, English): the theme
+        scripture with its citation and the day's comment as paragraphs. Takes a date as
+        YYYY-MM-DD, default today (UTC).
         """
 
     async def getPublicationDownloads(self, args: Prv_jw_org_JwPublicationArgs_In, /) -> Prv_jw_org_JwPublicationDownloads_Out:
@@ -151658,6 +151850,23 @@ class Prv_walla(Protocol):
         (authFunction).
         """
 
+class Prv_wallethub(Protocol):
+    """List and read credit cards on WalletHub: annual fee, APRs, rewards rate, bonus offer and
+    WalletHub's rating. No login.
+    """
+
+    async def listCreditCards(self, args: Prv_wallethub_ListCreditCardsArgs_In, /) -> list[Prv_wallethub_WallethubCardSummary_Out]:
+        """Lists the cards on one WalletHub list page (best-credit-cards, cash-back, rewards,
+        balance-transfer, zero-apr, no-annual-fee, secured, bad-credit, student) with name, id,
+        details URL and the page's badge (e.g. Best Overall); optional name filter. Read-only.
+        """
+
+    async def getCreditCard(self, args: Prv_wallethub_GetCreditCardArgs_In, /) -> Prv_wallethub_WallethubCard_Out:
+        """Reads one card by name, id or details URL: annual fee, regular and intro APR, rewards
+        rate, bonus offer, foreign transaction fee, WalletHub rating and its pros and cons.
+        Read-only.
+        """
+
 class Prv_walmart(Protocol):
     """Walmart.com — product search, product detail, store-level stock, store locator and more.
     Eight functions built: keyword search across the catalog, finding nearby stores by ZIP
@@ -154008,6 +154217,12 @@ class Prv_xfinity(Protocol):
     in.
     """
 
+    async def listDeals(self, /) -> Prv_xfinity_XfinityDeals_Out:
+        """Lists the current offers on Xfinity's deals page (internet, mobile, devices, TV) with
+        each offer's headline and its conditions. Only cards that state a price or reduction are
+        returned.
+        """
+
     async def getMobileRoamingRates(self, arg: Prv_xfinity_getMobileRoamingRates_arg_In, /) -> Prv_xfinity_XfinityRoamingRates_Out:
         """Reads Xfinity Mobile rates by country: roaming minutes, texts and data, international
         calling, and the Global Travel Pass price. Pass `country` to narrow by name. Rates are
@@ -156069,12 +156284,14 @@ class BowmarkProviders(Protocol):
     costco: Prv_costco
     countycourt_vic_gov_au: Prv_countycourt_vic_gov_au
     couponfollow: Prv_couponfollow
+    couponscom: Prv_couponscom
     coursera: Prv_coursera
     craigslist: Prv_craigslist
     crateandbarrel: Prv_crateandbarrel
     crates_io: Prv_crates_io
     crecipr: Prv_crecipr
     credibly_com: Prv_credibly_com
+    creditcards: Prv_creditcards
     crtc_applications: Prv_crtc_applications
     cruiselakegeneva: Prv_cruiselakegeneva
     crunchbase: Prv_crunchbase
@@ -156094,6 +156311,7 @@ class BowmarkProviders(Protocol):
     data_cityofchicago: Prv_data_cityofchicago
     data_cms: Prv_data_cms
     data_medicaid: Prv_data_medicaid
+    datalix: Prv_datalix
     datareportal: Prv_datareportal
     dati_lombardia: Prv_dati_lombardia
     davidsonhomes: Prv_davidsonhomes
@@ -156807,6 +157025,7 @@ class BowmarkProviders(Protocol):
     vts_marketplace: Prv_vts_marketplace
     walkerhughes: Prv_walkerhughes
     walla: Prv_walla
+    wallethub: Prv_wallethub
     walmart: Prv_walmart
     walmart_ca: Prv_walmart_ca
     washingtonpost: Prv_washingtonpost
