@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 025d4297e5cedddbbfb205db1d190117abf7ed95acb147d0bfad2f58f5d685f2
-# 103 capabilities, 1062 providers, 6610 typed functions, 20 refused.
+# Manifest version: 3ee56bb9f629cc31ced34b45ca65398ee1177122b9fd5d8f1bb1912143806ebd
+# 103 capabilities, 1062 providers, 6616 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -58454,6 +58454,34 @@ class Prv_merriam_webster_MerriamWebsterEntry_Out(TypedDict):
     pronunciations: list[str]
     definitions: list[str]
 
+class Prv_merriam_webster_MerriamWebsterRhymeArgs_In(TypedDict):
+    word: str
+    kind: NotRequired[Literal["perfect"] | Literal["consonant"] | Literal["similar"]]
+
+class Prv_merriam_webster_MerriamWebsterRhymes_Out(TypedDict):
+    word: str
+    kind: str
+    url: str
+    groups: list[Prv_merriam_webster_MerriamWebsterRhymeGroup_Out]
+
+class Prv_merriam_webster_MerriamWebsterRhymeGroup_Out(TypedDict):
+    syllables: float | None
+    words: list[str]
+
+class Prv_merriam_webster_MerriamWebsterWordFinderArgs_In(TypedDict):
+    letters: str
+    match: NotRequired[Literal["begins"] | Literal["ends"] | Literal["contains"]]
+    commonOnly: NotRequired[bool]
+    length: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_merriam_webster_MerriamWebsterWordFinderResult_Out(TypedDict):
+    url: str
+    words: list[str]
+    total: float | None
+    page: float
+    pages: float
+
 class Prv_merriam_webster_MerriamWebsterExampleSentences_Out(TypedDict):
     word: str
     url: str
@@ -87375,6 +87403,68 @@ class Prv_theatlantic_listPhotoStories_args_In(TypedDict):
     cursor: NotRequired[str]
     page: NotRequired[float]
 
+class Prv_theatlantic_listGames_return_Out(TypedDict):
+    results: list[Prv_theatlantic_AtlanticGame_Out]
+    returned: float
+
+class Prv_theatlantic_AtlanticGame_Out(TypedDict):
+    name: str
+    slug: str
+    description: str | None
+    url: str | None
+    hasArchive: bool
+    author: str | None
+
+class Prv_theatlantic_getBracketCity_args_In(TypedDict):
+    limit: NotRequired[float]
+    startDate: NotRequired[str]
+
+class Prv_theatlantic_getBracketCity_return_Out(TypedDict):
+    results: list[Prv_theatlantic_AtlanticBracketCityPuzzle_Out]
+    returned: float
+
+class Prv_theatlantic_AtlanticBracketCityPuzzle_Out(TypedDict):
+    date: str
+    author: str | None
+    puzzle: str
+    solution: str
+    completionText: str | None
+    completionUrl: str | None
+
+class Prv_theatlantic_getRabbithole_id_u1_In(TypedDict):
+    id: str
+
+class Prv_theatlantic_AtlanticRabbithole_Out(TypedDict):
+    id: str
+    publishedAt: str | None
+    byline: str | None
+    recirculationBlurb: str | None
+    articleId: str | None
+    questions: list[Prv_theatlantic_AtlanticRabbithole_Out_questions_item_Out]
+
+class Prv_theatlantic_AtlanticRabbithole_Out_questions_item_Out(TypedDict):
+    id: str
+    question: str
+    answer: str
+    hint: str | None
+    wrongChoices: list[str]
+
+class Prv_theatlantic_getProject_project_u1_In(TypedDict):
+    slug: str
+    limit: NotRequired[float]
+    cursor: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_theatlantic_AtlanticProjectDetail_Out(TypedDict):
+    id: str
+    slug: str
+    name: str
+    url: str
+    dek: str | None
+    datePublished: str | None
+    longDek: str | None
+    stories: Prv_theatlantic_AtlanticArticlePage_Out
+
 class Prv_theatlantic_listProjects_args_In(TypedDict):
     limit: NotRequired[float]
     cursor: NotRequired[str]
@@ -94410,6 +94500,7 @@ class Prv_va_gov_va_govEventList_Out(TypedDict):
     source: str
     total: float
     events: list[Prv_va_gov_va_govEvent_Out]
+    warning: NotRequired[str]
 
 class Prv_va_gov_va_govEvent_Out(TypedDict):
     id: str
@@ -133400,6 +133491,16 @@ class Prv_merriam_webster(Protocol):
         part of speech, pronunciations and definitions.
         """
 
+    async def findRhymes(self, args: Prv_merriam_webster_MerriamWebsterRhymeArgs_In, /) -> Prv_merriam_webster_MerriamWebsterRhymes_Out:
+        """Finds words that rhyme with a word (perfect rhymes, with syllable counts), from
+        Merriam-Webster's rhyming dictionary.
+        """
+
+    async def findWords(self, args: Prv_merriam_webster_MerriamWebsterWordFinderArgs_In, /) -> Prv_merriam_webster_MerriamWebsterWordFinderResult_Out:
+        """Finds words by pattern for word games: words that start with, end with or contain given
+        letters, optionally of a given length.
+        """
+
     async def getExampleSentences(self, args: Prv_merriam_webster_MerriamWebsterWordArgs_In, /) -> Prv_merriam_webster_MerriamWebsterExampleSentences_Out:
         """Returns example sentences that use a word, from Merriam-Webster's sentence pages, with
         their quoted sources.
@@ -147087,6 +147188,22 @@ class Prv_theatlantic(Protocol):
     async def listPhotoStories(self, args: Prv_theatlantic_listPhotoStories_args_In, /) -> Prv_theatlantic_AtlanticArticlePage_Out:
         """Lists the photography section's galleries, newest first. Paged; feed a row's id to
         getArticle.
+        """
+
+    async def listGames(self, /) -> Prv_theatlantic_listGames_return_Out:
+        """Lists The Atlantic's daily games (crossword, Bracket City, Rabbithole) with their links."""
+
+    async def getBracketCity(self, args: Prv_theatlantic_getBracketCity_args_In, /) -> Prv_theatlantic_getBracketCity_return_Out:
+        """Reads Bracket City puzzles, newest first: the nested clue text and its solution.
+        Optional limit and startDate.
+        """
+
+    async def getRabbithole(self, id: str | Prv_theatlantic_getRabbithole_id_u1_In, /) -> Prv_theatlantic_AtlanticRabbithole_Out:
+        """Reads a Rabbithole trivia puzzle (today's, or by id): its questions, answers and hints."""
+
+    async def getProject(self, project: str | Prv_theatlantic_getProject_project_u1_In, /) -> Prv_theatlantic_AtlanticProjectDetail_Out:
+        """Reads one editorial project by slug (from listProjects) with its description and its
+        stories, paged.
         """
 
     async def listProjects(self, args: Prv_theatlantic_listProjects_args_In, /) -> Prv_theatlantic_listProjects_return_Out:

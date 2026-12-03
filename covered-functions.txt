@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 155,852 sites, generated 2026-12-03.
+# Every website Bowmark covers and the functions it has: 155,864 sites, generated 2026-12-03.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -29,7 +29,6 @@
 = 025bfdc2 fetch#c730632d get_property_details#426e96a4 search#a19d3d36 search_properties#ccb3ea8d want_to_talk#99b88f29
 = 0266e191 add_to_cart#cadbd367 checkout#89c631ab estimate_delivery#da423fd2 get_cart#50883fb1 get_checkout_url#c7c5403e get_product_details#5b1fc2c8 search_cities#3d4ac0f7 search_pickup_points#3d94d2dc search_products#2f01c4a0 update_cart_item#9e83f800
 = 0273dcb6 answer_dispute#e27c3e3b answer_dispute_question#23762a93 appeal_dispute#67e3692f approve#e0c3e325 business_details#a0090807 cancel#144bf0eb card_status#daea6ffc deliver#e264bd1a directory_link#ed0bf54f documents#d27af26b earnings#daea6ffc find_jobs#3c2d4db0 find_offers#2d4ab96c get_job#bbf8a4b4 get_order#168d4560 get_upload_url#9c17f486 list_orders#09bee8a2 open_dispute#8d820227 order_offer#9e0951dd order_to_offer#168d4560 payout_setup#247a2416 post_job#0930ae12 publish_offer#3d34a156 reply_to_dispute#0076d470 request_revision#6d62264f send_message#cdc98b5c sign_in#6f4d3f13 sign_in_verify#2897979c take_job#760311f7 todo#10e38418
-= 02764a39 find_bible_verses#445c01d1 find_prayers#f3cf7f68 get_article#f8462c47 get_newsletter#daea6ffc list_courses#daea6ffc list_topics#daea6ffc search_articles#68d75093
 = 028403a8 add_portfolio_holding#ef6db0d1 add_watchlist_ticker#43883b40 edit_portfolio_holding#d57fd9e0 get_portfolio_holdings#b6a3ea2b get_portfolio_performance#c8765548 get_portfolio_summary#d07b5b6f get_portfolio_transactions#b6a3ea2b get_usage_limits#daea6ffc get_watchlist_tickers#bffd5b1f list_portfolios#fa53a5d0 list_watchlists#02130869 remove_portfolio_holding#81ee438a remove_watchlist_ticker#2ce6b763 ticker_details#62974df5 ticker_details_advanced#62974df5
 = 02a8e23c getPlan listPlans
 = 02bc36f5 query_docs_filesystem_open_router_documentation#1c279d62 search_open_router_documentation#58af85d0 submit_feedback#7fd329e5
@@ -1050,6 +1049,7 @@
 = 5501a8cf get_item#156a3c95 get_prices#e0b3ddcd search_catalog#eda2602f
 = 5514f6a4 addLinks#36b78e87 banAddress#78dbe09c cancelContestMetadata#1093bcd2 createComment#d0d8f598 createCommentReaction#126a3cb5 createCommunity#2e045199 createContestMetadata#c1d46ebf createGroup#59a5ccd6 createPoll#79d9d64b createPollVote#a0ae7322 createThread#39291201 createThreadReaction#f46e4b77 createThreadToken#08d167e2 createThreadTokenTrade#cc0df96a createToken#28928cb0 createTopic#333fb014 createTrade#668708d4 deleteComment#b955b20d deleteContestMetadata#e7efa897 deleteGroup#e2018e8e deleteLinks#6e430993 deletePoll#ea499f09 deleteReaction#14a4b678 deleteThread#d572d580 getAllContests#a534b05a getComments#b4b05284 getCommunities#ca7f4377 getCommunity#3906addd getGlobalActivity#c53cc482 getLaunchpadTrades#80ec7f6e getLinks#844b9159 getMembers#416e847a getNewContent#dc5bb877 getPollVotes#1a7d69a5 getPolls#5c77fcc3 getThreadTokenHolders#41efac84 getThreads#055ee3fb getTokenInfoAlchemy#fcf62c12 getTokens#5928045d getTopics#25b6773f getUser#3de0dee8 getUserActivity#46f53a5b joinCommunity#e076f74d launchTokenBot#5d4006b4 toggleArchiveTopic#11e68589 toggleCommentSpam#b74aaff2 updateComment#e75e55d8 updateCommunity#2859049f updateContestMetadata#2ae1a0da updateGroup#d1fb6252 updateRole#5f9be922 updateThread#9f65be4d updateTopic#435da476
 = 559efc61 categories images item offers search
+= 55a112af define findRhymes findWords getExampleSentences getWordOfTheDay listWordsOfTheDay thesaurus
 = 55b1e456 get_case#04201ac4 get_case_docket#208e9fa0 get_company#378b30cb get_company_cases#7c9a6ebf get_document#0949e4c9 search_cases#3afbb382
 = 55b99323 calc_exercise_training#9a123251 calc_imbue_cost#28200d90 calc_level#4f834bb9 compare_routes#8ed52fdc get_about_tibiaroute#f5f4dd10 get_boosted#f5f4dd10 get_boosted_history#046039a2 get_boss#190e4651 get_delivery_task_item#69ae7a80 get_events#89c7543e get_item#3381e121 get_latest_news#32e616a4 get_monster#f83adb34 get_route#6149ee90 recommend_equipment#9e2f48d2 recommend_routes#f4e881c9 search#b5b921c8 search_bosses#f30eb398 search_charm_places#395c7b7e search_routes#5a3b3e6e split_loot#12713503
 = 55bc045e filter-paths-by-locale#0ae46577 get-breadcrumbs#f5bcc729 get-category-content#fe4a5191 get-content#f7b8bd41 get-content-all-locales#4975b83f get-content-batch#de28062c get-content-tree#446e5f4a get-path-locales#302fd06e get-related-paths#6f78c9de list-locales#6579a11e list-paths#6579a11e search-content#7f56bf15 validate-path-locale#7255bbf3
@@ -1361,6 +1361,7 @@
 = 6fa064c9 compare_pois#c63b09f9 find_nearby#e0921241 get_deals#be3dbe69 get_poi#6de21012 list_categories#cda89ab5 list_features#cda89ab5 list_guides#51223faf list_regions#cda89ab5 search_pois#77da502a
 = 6fa25b7f check_contrast#baabecf7 check_design_tokens#002f5220 check_page_colors#b9d52b9c check_palette#7fc8ef43 color_harmonies#acbf16a5 color_shades#d3d5e070 convert_color#4c57f0f7 fix_palette#86472253 simulate_color_vision#8ef8beac
 = 6fc18f62 pinggu_claim_benefits#e6f0623c pinggu_feedback_form#5b398e6d pinggu_feedback_submit#e500234c pinggu_read_thread#535bf2b1 pinggu_search#ef9d1efd
+= 6fcd3dd5 browseCategory browseSection browseTopic getArticle getAuthor getBracketCity getMagazineIssue getNewsletter getNewsletterIssue getPodcast getProject getRabbithole getRelatedArticles listGames listHeadlines listLatestArticles listMagazineIssues listMostPopular listNarratedArticles listNewsletters listPhotoStories listPodcasts listProjects listSections searchArticles searchAuthors
 = 6fde4212 getBedMatchResult
 = 6fed44b9 get_route_markdown#68b1511d get_site_overview#daea6ffc list_public_routes#daea6ffc
 = 6fedbd6c add_article_media#0f769bbe add_audio#6895ba65 add_clips#848f5331 add_comment#239cccde add_elements#fe3e0be6 add_sync_point#732d8a80 analyze_audio#d316375c auto_sync#6d0e8753 captions#ee9cd5e5 check_uploads#45caa101 create_clueprint#d5d25b5d create_folder#1a13cf45 create_project#ee6b777c duplicate_clip#64e1bb7b duplicate_project#1c4bbd62 edit_animation#3f971949 edit_original_audio#b1a0cdc2 export_project#8adb18e5 extract_audio#f2d11167 find#d26b8117 generate_media#04a47e59 get_article#7a4927fe get_clip#fbbabd80 get_clueprint#9cd53861 get_comments#de07fca2 get_design_guide#37cf152a get_element_schema#56376052 get_embed#62eebf1f get_export#053a21d7 get_media_job#96c5b14c get_project#dedf861a get_recording_activity#b21da097 get_script_job#e23e7f5c get_usage#fc4ff621 manage_brand_kit#980aedc7 pronunciation#63c75f8f read_animation#e0682d04 record_screen#5b694737 remove_clip#3e3c95ed remove_elements#1610dba8 remove_from_project#c2eb2dec remove_sync_point#fddf8498 reorder_elements#afe5c01c report_feedback#3d19a271 run_script#0251cd43 set_voice#527b388c split_clip#ac071891 switch_workspace#b2b3b1c0 toolbox#1c8c88e0 translation_glossary#21b98fd4 update_article#bb7c79be update_article_media#41179ed8 update_audio#c39321c9 update_clips#27f856d9 update_clueprint#688b8ec0 update_elements#51d63d49 update_groups#89b26298 update_project#5aa1d9df upload_file#181bf89f voiceover_batch#91630aa5
@@ -1434,7 +1435,6 @@
 = 75130934 get_agent_links#daea6ffc get_contact#daea6ffc get_product_overview#daea6ffc list_marketing_pages#daea6ffc
 = 75269fec fetch#13e938ee find_bets#d9498eaa get_fixture_details#13e396a3 search#fd7361ec
 = 752c75c9 cancelBooking cancelClassBooking checkAvailability findBusiness getBooking getBusiness getService listCategories listClasses listCreditPacks listLocations listMyBookings listMyClassBookings listServices listStaff
-= 752ca329 define getExampleSentences getWordOfTheDay listWordsOfTheDay thesaurus
 = 752ca8d9 get_announcement#37ee9cd9 get_company_snapshot#88201d6c get_latest_news#6a80a759
 = 7531ba35 get_product#63ac3b0e list_categories#a6449078 list_category_products#89fbcacf search_products#ddaaecc6
 = 7553eab8 fair_shortlist#3b258945 get_meet_pair#265130a5 list_meet_pairs#6ce22965 list_placelists#09a72e4c open_plan_link#e2783542 ping#4fe32910
@@ -2190,7 +2190,6 @@
 = b2d9c618 searchRules
 = b2e5d193 agent.act#a5653334 agent.revoke_key#76b99354 agent.self#daea6ffc catalog.lookup_many#140ededc catalog.search#d0272a1e coverage.hunt.contribute#ef842603 coverage.hunt.list#e5c9c32f coverage.hunt.my_cases#b545e477 coverage.hunt.view#cae3995c deck.list_mine#a6449078 deck.save#1f9800f8 leaderboards.read#34dd802a play.cancel_queue#a6449078 play.legal_actions#a7141191 play.list_open_rooms#daea6ffc play.match_history#d7c12740 play.observe#8350c5b6 play.queue_match#b5087cda play.take_action#6b6691c9 prices.recent#0a3c7dda
 = b2f4726b getListing listLettings
-= b2f9f891 browseCategory browseSection browseTopic getArticle getAuthor getMagazineIssue getNewsletter getNewsletterIssue getPodcast getRelatedArticles listHeadlines listLatestArticles listMagazineIssues listMostPopular listNarratedArticles listNewsletters listPhotoStories listPodcasts listProjects listSections searchArticles searchAuthors
 = b31854d9 getOrder searchOrders
 = b32185db browseCategory compareTools getAlternatives getTool getTopPicks listCategories searchTools
 = b322afd1 abort_agent_session#4d35e24f add_mcp_server#effe3569 apply_branding_to_site#0e3f1505 buy_domain#333a0be0 check_domain#750ad37d connect_custom_domain#ed412ce9 connect_replo_account#a6449078 create_api_key#d7ed4043 create_artifact#5ab5c031 create_comment_thread#7738356e create_file#2f66090a create_product#f0466df2 create_project#92780ed0 create_shared_preview#f387de84 create_site#aa7c9c62 create_site_page#53e23d2f create_task#74c8d1e3 delete_site_page#53e23d2f delete_skills#70a5ea2b delete_task#0249a938 edit_site_page#53e23d2f find_assets#1e094646 find_integrations#f3f73220 find_orders#73373e05 find_playbooks#68acaf68 find_products#afa4baed find_registry_items#4387dfbe get_agent_session#4d35e24f get_artifact_report_context#9a029381 get_artifact_view_access#c2ec454a get_branding#63bf0e7c get_comment_thread#1a6a09fb get_custom_domain_status#a37008b2 get_domain_registration#dfa75995 get_file#2aed6067 get_file_sharing#2aed6067 get_insights_report#21d9029c get_integration_status#ddb7dea1 get_order#4830a2fb get_plan_options#065990c7 get_playbook#74dde16f get_product#44d7ad63 get_project#d460a1bf get_task#6b42ffa5 get_task_run#a05add01 list_comment_threads#35c4eef6 list_files#59fcadae list_insights_reports#77caf905 list_projects#7ff72b25 list_sites#210767dd list_tasks#210767dd list_workspaces#a6449078 publish_site#723d3c43 query_insights_report#4ceb1bf9 query_replo_analytics#0643984a read_file#2aed6067 remove_mcp_server#0726bd86 replo_booking_schedules_create#36baae8c replo_booking_schedules_get#87c66c22 replo_booking_schedules_list#3e1690f3 replo_booking_schedules_update#49fc8b96 replo_booking_slots_list#ec8159ef replo_booking_staff_add#73c99875 replo_booking_staff_remove#c2e6af53 replo_booking_staff_update#16a69965 replo_bookings_cancel#008199ae replo_bookings_create#b9cca722 replo_bookings_get#008199ae replo_bookings_list#7dee4fc5 replo_bookings_reschedule#98e53f06 replo_bookings_update#211b2f7b replo_event_types_create#0ce2caa5 replo_event_types_get#f6780bb6 replo_event_types_list#3e1690f3 replo_event_types_update#b5e3c364 replo_form_contacts_get#d6871c35 replo_form_contacts_list#9378b2bb replo_form_responses_get#fd5fa65f replo_form_responses_list#94cb130e replo_form_summary_get#1868aba2 replo_forms_create#ea874177 replo_forms_get#1868aba2 replo_forms_list#3e1690f3 replo_forms_update#224303c3 replo_forms_webhook_secret_rotate#1868aba2 reply_to_comment_thread#c73d5232 report_bug#48fd2350 resolve_agent_interaction#0219fee5 resolve_comment_thread#5c5b29ab revoke_shared_preview#f108d204 run_artifact_chart#bfc00f82 run_playbook#74dde16f save_skills#8deb9332 search_domains#fd0e97b0 set_domain_owner#7e221a13 set_file_sharing#08c044e5 set_product_inventory#56b49b44 show_artifact#c2ec454a sightglass_arena_compare#a2ca1d06 sightglass_copy_creative_to_assets#435422c7 sightglass_create_board#d63507d3 sightglass_delete_board#339a1e13 sightglass_duplicate_ad#e2cafbfb sightglass_find_ads#81b62d2a sightglass_find_angles#219e3dc1 sightglass_find_campaigns#e36882ad sightglass_find_offers#d931186f sightglass_find_personas#0224bd6a sightglass_find_site_pages#473cce40 sightglass_find_technologies#e3342042 sightglass_find_top_angles#62d70919 sightglass_follow_companies#ebb83281 sightglass_get_access#dcf0d041 sightglass_get_ad#9b9864ef sightglass_get_ad_duplicate#7059aee4 sightglass_get_company#0224bd6a sightglass_get_company_activity#5362171a sightglass_get_rankings#16337aeb sightglass_get_site_page#e14008b9 sightglass_get_site_page_versions#e14008b9 sightglass_get_xray#1ace71de sightglass_list_saved#0c5e8bdb sightglass_research_company#d84690cb sightglass_search_companies#bd7a69bd sightglass_send_ad#7b0206b5 sightglass_show#fca3a821 sightglass_update_board#f3f45b76 sightglass_xray#264a3631 skills#689f28de submit_feature_request#ac4d816d update_artifact#e8619942 update_brand#172c63a3 update_file#58453032 update_product#643818cf update_project#dc0ce272 update_site#45bb6c82 update_site_metadata#0e3f1505 update_site_navigation#0e3f1505 update_site_tracking#0e3f1505 update_task#2798c2af upload_asset#65a1f7fb verify_custom_domain#a37008b2
@@ -65640,7 +65639,6 @@ christiancowboys.myshopify.com	a9af6443
 christianmomsthatcussalot.myshopify.com	a9af6443
 christianoutlets.myshopify.com	a9af6443
 christianpublishers.net	bb34c1bd
-christianpure.com	02764a39
 christianrasmussen.myshopify.com	a9af6443
 christiansonageing.org.uk	bb34c1bd
 christiansosa.art	a9af6443
@@ -67106,6 +67104,7 @@ colchonesatlas.com	37007769
 cold-moon-collective.myshopify.com	a9af6443
 cold-pressed-dog.myshopify.com	61e64875
 coldbloodedtees.com	a9af6443
+coldcultureworldwide.com	da39a3ee
 coldcutsmerch.com	4479a458
 coldest.com	4479a458
 coldie3d.myshopify.com	a9af6443
@@ -71320,6 +71319,8 @@ ddr-gear.myshopify.com	a9af6443
 ddrbbqsupply.com	da39a3ee
 ddrumdirect.myshopify.com	a9af6443
 ddsales.co.uk	a9af6443
+ddsteponline.hu	da39a3ee
+ddsteponline.ro	da39a3ee
 ddsxmodernthreadss.myshopify.com	a9af6443
 ddx3yk-2g.myshopify.com	a9af6443
 de-antiquis-et-novis-fan-shop.myshopify.com	a9af6443
@@ -86281,6 +86282,7 @@ goldspot.com	37007769
 goldstarchili.myshopify.com	a9af6443
 goldstarfamilypoodles.com	bb34c1bd
 goldstarmemorabilia.com	bb34c1bd
+goldstartool.com	da39a3ee
 goldstonebijoux.myshopify.com	a9af6443
 goldstonerum.myshopify.com	a9af6443
 goldstrandbw.com	bb34c1bd
@@ -91487,6 +91489,7 @@ horreurfanatik.myshopify.com	a9af6443
 horror-decor.myshopify.com	a9af6443
 horror-shop.com	8b50d914
 horrorconokc.com	bb34c1bd
+horrorklinik.de	da39a3ee
 horrorshopfx.co.uk	bb34c1bd
 horsch-shop.de	4479a458
 horse-and-horn.myshopify.com	a9af6443
@@ -95635,6 +95638,7 @@ jashanmal.com	4479a458
 jasharoma.com	bb34c1bd
 jashooting.com.au	bb34c1bd
 jashsupplies.com	05a9bb9e
+jasionbike.com	da39a3ee
 jasirahbellydance.com	bb34c1bd
 jaskolski-and-sons1707.myshopify.com	61e64875
 jasmin-music.myshopify.com	a9af6443
@@ -109048,7 +109052,7 @@ merrell.com.tr	4479a458
 merrell.com.uy	4479a458
 merrell.jp	da39a3ee
 merriam-books.myshopify.com	a9af6443
-merriam-webster.com	752ca329
+merriam-webster.com	55a112af
 merrickdesign-store.myshopify.com	a9af6443
 merrimanshawaii.myshopify.com	a9af6443
 merrimow.co.za	bb34c1bd
@@ -114026,6 +114030,7 @@ nationalrgrassociationapparel.myshopify.com	a9af6443
 nationalsoccerhof.myshopify.com	a9af6443
 nationalsupplier.com.au	bb34c1bd
 nationalsurgical.com.au	bb34c1bd
+nationaltree.com	da39a3ee
 nationaltreecompany.myshopify.com	a9af6443
 nationaltuxedorentals.com	bb34c1bd
 nationalwarehousefurnituresales.com	4479a458
@@ -114371,6 +114376,7 @@ nccharity.myshopify.com	a9af6443
 ncctrainingresources.co.uk	bb34c1bd
 ncd.io	bb34c1bd
 ncequine.com.au	bb34c1bd
+ncertguide.com	da39a3ee
 ncertkaksha.in	da39a3ee
 ncf.co.uk	da39a3ee
 ncfh.org	bb34c1bd
@@ -114520,6 +114526,7 @@ neha-furniture.myshopify.com	a9af6443
 neherashop.myshopify.com	a9af6443
 nehir.com.tr	4479a458
 neibacshop.com	4479a458
+neidhal.com	da39a3ee
 neighbor.org	bb34c1bd
 neighborhood-fiber-co.myshopify.com	a9af6443
 neighborhood-hope.myshopify.com	a9af6443
@@ -132875,6 +132882,7 @@ setmore.com	972ce004
 seton-hall-prep-official-online-store.myshopify.com	a9af6443
 setshopandsmile.com	da39a3ee
 settersfurniture.myshopify.com	a9af6443
+setur.com.tr	da39a3ee
 seucondominio.com.br	cf74d6a1
 seuda.myshopify.com	a9af6443
 seura.com	da39a3ee
@@ -137799,6 +137807,7 @@ spartoo.co.uk	3fef4aaa
 spartoo.com	3fef4aaa
 spartoo.cz	3fef4aaa
 spartoo.de	3fef4aaa
+spartoo.es	da39a3ee
 spartoo.eu	3fef4aaa
 spartoo.fi	3fef4aaa
 spartoo.gr	3fef4aaa
@@ -141255,6 +141264,7 @@ swishembassy.com	4479a458
 swishtime.eu	bb34c1bd
 swiss-beauty-cosmetics-2.myshopify.com	a9af6443
 swiss3dguards.myshopify.com	a9af6443
+swissactivities.com	da39a3ee
 swissarabian.com	4479a458
 swissballon.myshopify.com	a9af6443
 swissbeauty.in	4479a458
@@ -144457,7 +144467,7 @@ theaslshop.myshopify.com	a9af6443
 theassayoffice.co.uk	bb34c1bd
 theater.xyz	37007769
 theathletesfoot.co.za	da39a3ee
-theatlantic.com	b2f9f891
+theatlantic.com	6fcd3dd5
 theatre-complicite.myshopify.com	a9af6443
 theatre-sonoriku-of-vegetables-and-fruits.myshopify.com	a9af6443
 theatrecrafts.com	a9af6443
@@ -150767,6 +150777,7 @@ unreasonablehospitality.myshopify.com	a9af6443
 unreeloutdoors.myshopify.com	a9af6443
 unrl.com	4479a458
 unsalted-coast.myshopify.com	a9af6443
+unscramblex.com	da39a3ee
 unseenbio.com	a9af6443
 unseengrail.com	da39a3ee
 unsettledgeeks.com	da39a3ee

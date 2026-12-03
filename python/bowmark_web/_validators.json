@@ -1,5 +1,5 @@
 {
-  "version": "025d4297e5cedddbbfb205db1d190117abf7ed95acb147d0bfad2f58f5d685f2",
+  "version": "3ee56bb9f629cc31ced34b45ca65398ee1177122b9fd5d8f1bb1912143806ebd",
   "units": {
     "address_validation": {
       "defs": {
@@ -128111,6 +128111,39 @@
           "k": "object",
           "props": []
         },
+        "MerriamWebsterRhymeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "word",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "kind",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "perfect"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "consonant"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "similar"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
         "MerriamWebsterWordArgs": {
           "k": "object",
           "props": [
@@ -128120,6 +128153,60 @@
                 "k": "string"
               },
               "optional": false
+            }
+          ]
+        },
+        "MerriamWebsterWordFinderArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "letters",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "match",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "begins"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "ends"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "contains"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "commonOnly",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "length",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
             }
           ]
         },
@@ -128143,6 +128230,26 @@
             "schema": {
               "k": "ref",
               "name": "MerriamWebsterWordArgs"
+            },
+            "optional": false
+          }
+        ],
+        "findRhymes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MerriamWebsterRhymeArgs"
+            },
+            "optional": false
+          }
+        ],
+        "findWords": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MerriamWebsterWordFinderArgs"
             },
             "optional": false
           }
@@ -128189,11 +128296,13 @@
         ]
       },
       "digests": {
-        "define": "447223d4340e5d98",
-        "getExampleSentences": "3fa2a25163ed895d",
-        "getWordOfTheDay": "f8a42af0c9d75f97",
-        "listWordsOfTheDay": "b54545b0d0727b22",
-        "thesaurus": "766bca64eb7788af"
+        "define": "6bf80ba5cc6cf00b",
+        "findRhymes": "9af6e2f6c8f63c12",
+        "findWords": "45ac475d20cbf468",
+        "getExampleSentences": "def8f18bcf1567d4",
+        "getWordOfTheDay": "bdbe75d5da29de4c",
+        "listWordsOfTheDay": "414db532e5850d62",
+        "thesaurus": "ece24beced30ff2a"
       }
     },
     "providers.metlife": {
@@ -192468,6 +192577,105 @@
             "optional": false
           }
         ],
+        "listGames": [],
+        "getBracketCity": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "startDate",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getRabbithole": [
+          {
+            "name": "id",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "id",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getProject": [
+          {
+            "name": "project",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "slug",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "limit",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "cursor",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "page",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listProjects": [
           {
             "name": "args",
@@ -192983,28 +193191,32 @@
         ]
       },
       "digests": {
-        "searchArticles": "3c2f57743200b126",
-        "getArticle": "46d24222d1d958c8",
-        "getNewsletterIssue": "5a882fcb7ff34600",
-        "listNarratedArticles": "0e38b05a8e2e52b9",
-        "listPhotoStories": "0e38b05a8e2e52b9",
-        "listProjects": "6df14465762e3740",
-        "listHeadlines": "f5264a0e08cae48f",
-        "listLatestArticles": "0e38b05a8e2e52b9",
-        "listSections": "7e374ae187dd9818",
-        "browseSection": "8633108a9446a5ab",
-        "searchAuthors": "cfa4327ea6b4c3e6",
-        "getAuthor": "d9565da7770d50ee",
-        "listMostPopular": "0e38b05a8e2e52b9",
-        "browseTopic": "97163c9519641344",
-        "browseCategory": "048c8f678a7774f8",
-        "getRelatedArticles": "f0e307aafb72ca08",
-        "listMagazineIssues": "18ecdc5cabb9c691",
-        "getMagazineIssue": "cac3a761efd7bc44",
-        "listNewsletters": "8ca5daa78f8a76a2",
-        "getNewsletter": "ec9228f2d401b06f",
-        "listPodcasts": "3cec287959aece6b",
-        "getPodcast": "664a31b37dbad167"
+        "searchArticles": "d6c8bce16e399af7",
+        "getArticle": "eb70a3c2c116b570",
+        "getNewsletterIssue": "6bc48bbffbc43b32",
+        "listNarratedArticles": "c1666a31c4882d4d",
+        "listPhotoStories": "c1666a31c4882d4d",
+        "listGames": "57329c6009e46463",
+        "getBracketCity": "ec072d776b6f9b88",
+        "getRabbithole": "5b64203aff403901",
+        "getProject": "3165d65b4bcf91c8",
+        "listProjects": "192c47652a8d1724",
+        "listHeadlines": "d1e2e6c90b24b4d4",
+        "listLatestArticles": "c1666a31c4882d4d",
+        "listSections": "b6babb6e1e32d355",
+        "browseSection": "b76292216dc56409",
+        "searchAuthors": "40420e19fbc6c62e",
+        "getAuthor": "97d5c6cef0fb619e",
+        "listMostPopular": "c1666a31c4882d4d",
+        "browseTopic": "3f27a0467d5266b7",
+        "browseCategory": "fd08bbbe8eafad40",
+        "getRelatedArticles": "9e282259e755f4c1",
+        "listMagazineIssues": "ff2c25d45d8c17ac",
+        "getMagazineIssue": "23a8bc8f52341e84",
+        "listNewsletters": "47d08770295eb2e0",
+        "getNewsletter": "61a3d424f15ef780",
+        "listPodcasts": "a575831d6c40e40c",
+        "getPodcast": "b078d3ce91873123"
       }
     },
     "providers.thefork": {
@@ -207928,19 +208140,19 @@
         ]
       },
       "digests": {
-        "findFacilities": "7803e1ed60743117",
-        "getFacility": "37c4ef82710782c2",
-        "searchForms": "208ab210a983369b",
-        "getForm": "ec2754e8ded06241",
-        "searchGiBillSchools": "65ab4d6d9b465ac6",
-        "getGiBillSchool": "c32f23c2b654c84a",
-        "searchGiBillPrograms": "4f9fead50d6f7cf6",
-        "searchSite": "e7ac4851bd1d18fe",
-        "getCompensationRates": "0b6a0ddfa508b7c6",
-        "getHousingAllowanceRate": "21cc6a4f19a291eb",
-        "findAccreditedRepresentatives": "52cd29b95fd17c03",
-        "getBenefitPage": "1bbaa051a96dcc11",
-        "listEvents": "7bea6485a4234e1e"
+        "findFacilities": "b4657ca58fd19bce",
+        "getFacility": "115d443aaec9d96d",
+        "searchForms": "4ddc211d1d23bd31",
+        "getForm": "2de8f9fd63599ec6",
+        "searchGiBillSchools": "a6005f6b1070d339",
+        "getGiBillSchool": "9f8235050e974c72",
+        "searchGiBillPrograms": "1f5bee2ec9b7ea84",
+        "searchSite": "990ca80e0ee6ec43",
+        "getCompensationRates": "e4a9a32d4aa5e3ff",
+        "getHousingAllowanceRate": "fe0f1b615567423b",
+        "findAccreditedRepresentatives": "b5e74b5559654c71",
+        "getBenefitPage": "16b31f7b25ddc630",
+        "listEvents": "49fdf738bc567153"
       }
     },
     "providers.vagaro": {

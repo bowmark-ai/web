@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 025d4297e5cedddbbfb205db1d190117abf7ed95acb147d0bfad2f58f5d685f2
-// 103 capabilities, 1062 providers, 6638 typed functions, 20 refused.
+// Manifest version: 3ee56bb9f629cc31ced34b45ca65398ee1177122b9fd5d8f1bb1912143806ebd
+// 103 capabilities, 1062 providers, 6644 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -90757,6 +90757,39 @@ interface MerriamWebsterNoArgs {
 
 }
 
+interface MerriamWebsterRhymeArgs {
+  word: string;
+  kind?: "perfect" | "consonant" | "similar";
+}
+
+interface MerriamWebsterRhymeGroup {
+  syllables: number | null;
+  words: string[];
+}
+
+interface MerriamWebsterRhymes {
+  word: string;
+  kind: string;
+  url: string;
+  groups: MerriamWebsterRhymeGroup[];
+}
+
+interface MerriamWebsterWordFinderArgs {
+  letters: string;
+  match?: "begins" | "ends" | "contains";
+  commonOnly?: boolean;
+  length?: number;
+  page?: number;
+}
+
+interface MerriamWebsterWordFinderResult {
+  url: string;
+  words: string[];
+  total: number | null;
+  page: number;
+  pages: number;
+}
+
   /**
    * Look up a word in the Merriam-Webster dictionary (definitions, part of speech,
    * pronunciation) or its thesaurus (synonyms and antonyms).
@@ -90767,6 +90800,18 @@ interface MerriamWebsterNoArgs {
      * speech, pronunciations and definitions.
      */
     define(args: MerriamWebsterWordArgs): Promise<MerriamWebsterDefinition>;
+
+    /**
+     * Finds words that rhyme with a word (perfect rhymes, with syllable counts), from
+     * Merriam-Webster's rhyming dictionary.
+     */
+    findRhymes(args: MerriamWebsterRhymeArgs): Promise<MerriamWebsterRhymes>;
+
+    /**
+     * Finds words by pattern for word games: words that start with, end with or contain given
+     * letters, optionally of a given length.
+     */
+    findWords(args: MerriamWebsterWordFinderArgs): Promise<MerriamWebsterWordFinderResult>;
 
     /**
      * Returns example sentences that use a word, from Merriam-Webster's sentence pages, with their
@@ -133800,6 +133845,44 @@ interface AtlanticProject {
   datePublished: string | null;
 }
 
+interface AtlanticProjectDetail {
+  id: string;
+  slug: string;
+  name: string;
+  url: string;
+  dek: string | null;
+  datePublished: string | null;
+  longDek: string | null;
+  stories: AtlanticArticlePage;
+}
+
+interface AtlanticGame {
+  name: string;
+  slug: string;
+  description: string | null;
+  url: string | null;
+  hasArchive: boolean;
+  author: string | null;
+}
+
+interface AtlanticBracketCityPuzzle {
+  date: string;
+  author: string | null;
+  puzzle: string;
+  solution: string;
+  completionText: string | null;
+  completionUrl: string | null;
+}
+
+interface AtlanticRabbithole {
+  id: string;
+  publishedAt: string | null;
+  byline: string | null;
+  recirculationBlurb: string | null;
+  articleId: string | null;
+  questions: { id: string; question: string; answer: string; hint: string | null; wrongChoices: string[] }[];
+}
+
   /**
    * The Atlantic magazine: read stories in full, browse sections, writers, magazine issues,
    * newsletters, podcasts and the daily games; saved stories, followed topics, gift links,
@@ -133836,6 +133919,24 @@ interface AtlanticProject {
      * getArticle.
      */
     listPhotoStories(args: {limit?: number, cursor?: string, page?: number}): Promise<AtlanticArticlePage>;
+
+    /** Lists The Atlantic's daily games (crossword, Bracket City, Rabbithole) with their links. */
+    listGames(): Promise<{ results: AtlanticGame[]; returned: number }>;
+
+    /**
+     * Reads Bracket City puzzles, newest first: the nested clue text and its solution. Optional
+     * limit and startDate.
+     */
+    getBracketCity(args: {limit?: number, startDate?: string}): Promise<{ results: AtlanticBracketCityPuzzle[]; returned: number }>;
+
+    /** Reads a Rabbithole trivia puzzle (today's, or by id): its questions, answers and hints. */
+    getRabbithole(id: string | {id: string}): Promise<AtlanticRabbithole>;
+
+    /**
+     * Reads one editorial project by slug (from listProjects) with its description and its
+     * stories, paged.
+     */
+    getProject(project: string | {slug: string, limit?: number, cursor?: string, page?: number}): Promise<AtlanticProjectDetail>;
 
     /** Lists the site's editorial projects and series with their links. Paged. */
     listProjects(args: {limit?: number, cursor?: string, page?: number}): Promise<{ results: AtlanticProject[]; returned: number; nextCursor: string | null }>;
@@ -143818,6 +143919,7 @@ interface va_govEventList {
   source: string;
   total: number; // events VA reports for the page; can exceed the list
   events: va_govEvent[];
+  warning?: string; // present when events holds fewer than total; names both counts
 }
 
 interface va_govGiSchoolArgs {
