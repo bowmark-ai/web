@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,377 sites, generated 2026-12-04.
+# Every website Bowmark covers and the functions it has: 156,374 sites, generated 2026-12-04.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -284,6 +284,7 @@
 = 17ba06e3 addToBasket applyCoupon checkOrderAvailability findBrand getBasket getLocation getMenu getOrderStatus getProductOptions listOrderDays listRegions listTimeSlots removeBasketItem searchLocations setHandoff startCheckout startGroupOrder startOrder updateBasketItem
 = 17bfe76a ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getHairRecommendation get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 search_catalog#00f04bbe update_cart#e19c1555 update_checkout#7c15eb83
 = 17ed909f addToWishlist autocompleteDestination checkPrice getAccountProfile getBooking getProperty getReviewBreakdown listAvailability listBookings listFilterOptions listPropertyPhotos listPropertyReviews listWishlist removeFromWishlist search
+= 181ac8f0 getServiceStatus getStore getStoreGroupDiscount listCategories listFeaturedDeals listIncidents listTrendingOffers searchStores
 = 181fb91d explain_job_match#d8f51a2e get_job_details#2140ca1b get_search_history#99a82ecf search_jobs_manual#aa4205b2 search_jobs_with_cv#d33ab92e search_jobs_with_profile#99a82ecf
 = 183b9665 checkAvailability getFittings listFitters listStudios
 = 18828b53 get_forum_list#a6449078 get_recent_posts#211d2f49 get_topic#78034c04 search_forum_posts#8c2060c6
@@ -853,6 +854,7 @@
 = 457f1d96 list_skills#679ca56f read_skill#33689b9e read_skill_file#38d06c23
 = 458cf8aa allergen#633d0ba6 article#633d0ba6 company#09356d94 diet#3b4c250c exercise#633d0ba6 food#b4112a75 food-world#52165f36 knowledge#e89cf038 management_account#2a4f5c9c management_allergen#f969baf9 management_article#4c1de4b8 management_calendar#6d95fe22 management_company#737a30dc management_diet#4abbe0bd management_ebook#5c3ebd80 management_exercise#8e5d5598 management_exercise_bundle#8d6daa06 management_food#7db2c8c8 management_medication#0fea895a management_patient#81a8af92 management_recipe#30c04aef management_supplement#94cfb4e6 management_training#6c5518a9 medication#633d0ba6 recipe#2bbbcf22 search_allergen#633d0ba6 search_article#633d0ba6 search_company#09356d94 search_diet#3b4c250c search_exercise#633d0ba6 search_food#b4112a75 search_food-world#52165f36 search_food_world#52165f36 search_knowledge#e89cf038 search_medication#633d0ba6 search_recipe#2bbbcf22 search_supplement#ae0e3999 search_user#633d0ba6 supplement#ae0e3999 user#633d0ba6
 = 45a2afd3 createCalendarEvent createContact createFolder deleteCalendarEvent deleteFile deleteMail forwardMail getCalendarEvents getContact getFile getMail listContacts listFiles listFolders listMailFolders moveMail readMailFolder replyToMail respondToEventInvite searchMail sendMail shareFile updateCalendarEvent uploadFile
+= 45acb408 addFavorite deletePosting editPosting getAccountHome getListing getListingImages getListingMap listAreas listCategories listFavorites listSavedSearches renewPosting repostPosting saveSearch searchForSale searchHousing searchJobs searchListings searchNearby updateAccountSettings
 = 45bbacf2 listAffiliates
 = 45c0924d list_available_languages#99a82ecf list_content_at_page#43bc1924 read_page_content#90d7f300 search_knowledge_base#3662ee4c
 = 45dab884 convert_units#dce51619 get_calculator_schema#e652b221 run_calculator#d115bde3 search_calculators#517636c8 solve_math#0b734d8c
@@ -1029,7 +1031,6 @@
 = 53870777 check_email_domain#b1fada3a check_mx_records#06da7e55 check_recipient#3961d266 confirm_domain_onboarding#b34c5489 confirm_sender_rule_change#beff500b find_messages#0c82de2c find_outbound_messages#6ee5c0fe get_billing_summary#3e7b9f94 get_domain_onboarding_status#7b3626b0 get_domain_support_snapshot#06da7e55 get_message_action_status#7b3626b0 get_message_delivery#d572d7b8 get_message_filter_trace#45116f1f get_outbound_status#6fba656e get_plan_and_usage#06da7e55 get_public_kb_article#8f0ceb5a get_quarantine_report_status#aacfb526 get_quarantined_message#45116f1f get_recent_account_changes#4cd63830 get_required_mx#06da7e55 get_sender_rule_change_status#7b3626b0 inspect_filtering_settings#10d2020c list_clean_messages#12de5e1f list_domains#14e10fef list_quarantined_messages#12de5e1f list_sender_rules#3dc528b9 mark_clean_message_spam#b4f01d52 prepare_domain_batch#a02a9427 prepare_domain_onboarding#c8c53568 prepare_message_action#3e661842 prepare_sender_rule_change#fe863ea4 release_quarantined_message#b4f01d52 resell_account_contact_status#7b3626b0 resell_add_account_contact#b34c5489 resell_onboarding_account#15142065 resell_prepare_account_contact#81901284 resell_prepare_domain_batch#19cd9f3b resell_prepare_domain_onboarding#ed23555c search_public_kb#9dbd16c8 spamhero_connection#daea6ffc spamhero_onboarding_account#daea6ffc troubleshoot_message#e36ebbdb
 = 539990fa abrir_painel_de_envios#daea6ffc adicionar_conexao#89d9aba2 adicionar_na_fila#7e44745f ativar_automacao#841291da buscar_no_catalogo#31257fe6 cadastrar_grupo#54aa21ba cancelar_envio#d52bf8cc carteira_de_creditos#daea6ffc cliques_e_membros#daea6ffc codigo_de_pareamento#7d9e8e6b conectar_whatsapp#92d95d2c confirmar_envio_instagram#5c451830 criar_agente_vendas#d763a450 criar_automacao_instagram#ff5125f2 criar_buscador#3735c7e4 criar_divulgacao#fa81706d criar_divulgador#ef223a09 criar_fila#2e167931 criar_monitoramento#4f5bc845 criar_oferta_do_link_instagram#24b72514 criar_roteador#0f53f95b definir_texto_divulgacao#f08c9231 desligar_automacao_instagram#5c451830 detalhar_automacao#c1443f7a detalhar_envio#d52bf8cc diagnosticar_automacao#c1443f7a diagnosticar_instagram#c99bd73d disparar_mensagem#ee00e8e5 divulgar_do_catalogo#f9a1bb0a editar_agente_vendas#4640db07 editar_automacao_instagram#0ab8f3fa editar_buscador#2b603bdf editar_divulgador#ba0357f1 editar_fila#15e51b84 editar_monitoramento#055fe312 editar_roteador#62cd1b0a enviar_divulgacao#6de6ed59 estatisticas_de_envio#cbda885d excluir_automacao#841291da excluir_automacao_instagram#5c451830 excluir_categoria_de_grupos#0529d27c excluir_cta#93f0c250 excluir_cupom#667a304b excluir_divulgacao#353a6e7f excluir_grupo#41ddb947 excluir_texto#a3342200 importar_imagem_por_url#ff526e39 importar_video_por_url#01e17056 instagram_status#daea6ffc ligar_automacao_instagram#5c451830 limpar_fila_da_conexao#92d95d2c links_em_processamento#c52a1fd0 listar_automacoes#a2ec3935 listar_automacoes_instagram#4a6e2e32 listar_conexoes#daea6ffc listar_divulgacoes#e6c98b2a listar_divulgacoes_para_instagram#15d53d7c listar_envios#c7e35692 listar_grupos#9552ba81 listar_grupos_da_conexao#92d95d2c listar_grupos_de_origem#a95f5222 listar_midias_instagram#65d65991 listar_publicacoes_instagram#15d53d7c lojas_e_credenciais#daea6ffc mostrar_divulgacoes#8c775b2f pausar_automacao#841291da preparar_envio_de_midia#c3132623 preparar_item_carrossel#21e50c9c preparar_link_do_direct#dbb0999e previa_imagem_instagram#22909584 previa_oferta_instagram#d36561b2 publicar_carrossel_instagram#439cfbb2 publicar_imagem_instagram#4dc933ce publicar_oferta_instagram#6c34fea5 publicar_video_instagram#c0a64dd8 qr_da_conexao#34627dd8 quem_sou_eu#daea6ffc remover_da_fila#7e44745f renomear_conexao#34d32d46 reordenar_fila#7e44745f resetar_conexao#92d95d2c resultados_grupos_automaticos#cd340739 salvar_categoria_de_grupos#ae85c9da salvar_cta#fcfa5474 salvar_cupom#c5bd30ac salvar_texto#ab976285 ver_midias_enviadas#dda2388b visao_geral#cbda885d
 = 53a4268a cancel_cart#525c41b4 create_cart#06fecffb get_cart#525c41b4 get_product#17370e62 lookup_catalog#ebf1c37e search_catalog#5439c0b7 update_cart#e8cfa12e
-= 53babccb addFavorite deletePosting editPosting getAccountHome getListing getListingImages getListingMap listAreas listCategories listFavorites listSavedSearches renewPosting repostPosting saveSearch searchForSale searchHousing searchJobs searchListings searchNearby
 = 53bf5172 addToCart ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getCart getCollection getProduct getProducts getSetEvidence get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listCollections listProducts lookup_catalog#1b7541e7 lookup_locations#bcfc1803 resolveProductUrl search search_catalog#00f04bbe search_locations#461c84b1 update_cart#e19c1555 update_checkout#7c15eb83
 = 53c386f1 fetch#35a8d219 search#d519ffa1
 = 53ce2c09 getProductOverview
@@ -2733,7 +2734,6 @@
 = e46a7462 buy#48647e61 checkout#91cb436e delete_address#1969c7b9 get_account#f824ce43 get_payment_link#96def2d0 get_product#893df999 list_addresses#f824ce43 list_categories#a6449078 login#3edb1781 logout#f824ce43 pay_order#d033056f quote_cart#7ba62497 read_doc#b34c6105 save_address#e1af9c0d search_docs#089f8eb9 search_products#0a7ce6a4
 = e46b466c findSeries getLatest getOccupationWages getSeries
 = e476f29d compress#07658993 decode_field#61fd1e19 decompress#eb3273ef encode_field#5d99e0c3 fetch#f9284a3e get_common_type#533ee478 get_common_types#99a82ecf get_field#cfff5477 get_overview#99a82ecf get_reading_algorithm#99a82ecf get_schema#99a82ecf get_typescript_model#99a82ecf list_fields#4b2603e1 search#22c1f508
-= e483f983 getServiceStatus getStore getStoreGroupDiscount listCategories listIncidents listTrendingOffers searchStores
 = e4b1ca31 create_notarization_order#fcb3be79
 = e4d57c53 addToDictionary checkGrammar countWords createDocument deleteDocument detectAI detectPlagiarism detectTone getAccount getDocument humanize listDocuments listGoals listPlans paraphrase removeFromDictionary setGoals
 = e4e04849 accept-deploy#6e120902 cancel-cloud-agent-task#d7a32ad8 check-cloud-agent-task#6a0f017b connect-service-source#3cde45d0 create-bucket#b741cb01 create-deployment#cfaed64e create-function#07f799f0 create-monitor#6d25c35d create-project#71a42aa5 create-service#cf329461 create-tcp-proxy#aab0a07c create-volume#f37da039 create-webhook#995eb9f6 delete-bucket#9d88c43c delete-domain#d4192c3f delete-feature-flag#d3cb96f2 delete-monitor#cf64dc23 delete-service#efd49261 delete-tcp-proxy#590d0aa5 delete-volume#7a902c01 delete-webhook#26a301a2 deploy-template#fc8c46e6 describe-environment#bafe2a72 describe-service#9499f71d describe-template#2b80b962 discard-staged-changes#bff6864c domain-status#5e5ebb40 environment-status#bf03496b fetch-docs#fde9d67d fork-create#3e31857a fork-exec#014a0689 fork-list#0469b03a fork-push#3a7cc2aa fork-status#ddcfdc2d generate-domain#71aee02a get-bucket-credentials#5944b5cb get-cloud-agent-transcript#1bb3de48 get-deployment-diagnosis#9aaf3719 get-feature-flag#1e52100e get-function-source-code#210a87c0 get-logs#277d2256 get-service-config#9499f71d get-service-metrics#fa305b49 get-staged-changes#90e8f8cc get-status#ef3ce7d0 get-trace#4f98c221 get-tracing#7d79b05a get-tracing-coverage#992e1188 http-error-rate#caa01aed http-requests#caa01aed http-response-time#0ecdcac3 list-beta-features#a6449078 list-cloud-agent-models#db556b33 list-cloud-agent-tasks#1a10b52b list-dashboard-items#3b3a5cc1 list-deployments#b9bf7099 list-domains#9499f71d list-feature-flags#1b138131 list-projects#a6449078 list-services#2083ae42 list-tcp-proxies#76d5a2d4 list-traces#45069053 list-variables#9499f71d list-webhooks#0469b03a list-workspaces#a6449078 purge-cdn-cache#8ed9a224 railway-agent#3700426a redeploy#48ad9c1b release-fork#5896a3e4 rename-service#7634566d reset-bucket-credentials#55d7698d respond-cloud-agent-task#bdfb6835 restart-service#9bb98cb5 retry-domain-certificate#943668f1 run-cloud-agent-task#59a6d3a6 search-docs#55baba37 search-templates#e7088f35 set-beta-feature#fcf7257a set-feature-flag#34106968 set-service-tracing#84ecb9f5 set-variables#796ade70 test-webhook#d0d34b49 update-bucket#30636a34 update-domain#afbdc778 update-function-source-code#e9e1c6c8 update-monitor#a8a03f4d update-service#ff319e36 update-volume#bfd2be84 update-webhook#b3a5d981 whoami#a6449078
@@ -55040,7 +55040,6 @@ bae-the-label-3.myshopify.com	61e64875
 baeckerei-cafe-eckert.de	37007769
 baeckerei-reitberger.myshopify.com	a9af6443
 baeckereilenk.myshopify.com	a9af6443
-baer-schuhe.de	37007769
 baerenwerke.de	da39a3ee
 baersmattressden.com	bb34c1bd
 baespray.myshopify.com	a9af6443
@@ -62794,7 +62793,6 @@ campark2.myshopify.com	a9af6443
 campbellsonline.com.au	bb34c1bd
 campbirchhill.myshopify.com	a9af6443
 campbowstore.myshopify.com	a9af6443
-campchef.com	4479a458
 campchroma.com	bb34c1bd
 campcody.myshopify.com	a9af6443
 campcomprep.com.au	bb34c1bd
@@ -68900,7 +68898,7 @@ craiglawsonstudio.com	a9af6443
 craigmankelow.myshopify.com	a9af6443
 craigmoreonline.co.uk	da39a3ee
 craigndave.org	bb34c1bd
-craigslist.org	53babccb
+craigslist.org	45acb408
 craigsmunitions.com	bb34c1bd
 crama-villa-veche.myshopify.com	a9af6443
 crandalloffice.com	8b50d914
@@ -73898,6 +73896,7 @@ dorabella.com	4479a458
 dorabot.io	7da0ab1c
 dorabyphoenix.com	bb34c1bd
 dorado.com	4479a458
+doraever.jp	da39a3ee
 doragarment.com	bb34c1bd
 doralchef.com	bb34c1bd
 doranpackaging.co.uk	37007769
@@ -78488,7 +78487,6 @@ euromotiv.com	4479a458
 euronics.ie	4479a458
 eurooptica.com	da39a3ee
 europa.eu	61e64875
-europacosmetica.com	4479a458
 europagricultproduct.com	37007769
 europaleisure.co.uk	bb34c1bd
 europaprofil.com	bb34c1bd
@@ -81478,6 +81476,7 @@ flack-manor-brewery.myshopify.com	a9af6443
 fladenfishing.se	da39a3ee
 flag-football-life.myshopify.com	a9af6443
 flagandanthem.com	37007769
+flagandbanner.com	da39a3ee
 flagcurrencies.myshopify.com	a9af6443
 flagler-gun-and-archery-club.myshopify.com	a9af6443
 flagmaker-print-beta.myshopify.com	61e64875
@@ -90821,6 +90820,7 @@ hitstore-3.myshopify.com	a9af6443
 hitstore-4.myshopify.com	a9af6443
 hitstore-5.myshopify.com	a9af6443
 hittingworld.com	a9af6443
+hitway.eu	da39a3ee
 hive-merch-1183.myshopify.com	a9af6443
 hive-mind-games.myshopify.com	a9af6443
 hive-of-madison.myshopify.com	a9af6443
@@ -92871,7 +92871,7 @@ icyconsulting.com	bb34c1bd
 icymbeauty.com	bb34c1bd
 icyssblu.myshopify.com	a9af6443
 id-wear-that-store.myshopify.com	a9af6443
-id.me	e483f983
+id.me	181ac8f0
 id071w-gs.myshopify.com	a9af6443
 id0vgn-xz.myshopify.com	a9af6443
 idaeo.ai	da39a3ee
@@ -118923,7 +118923,6 @@ orlebarbrown.com	37007769
 orlikgallery.com	bb34c1bd
 orly-beauty-uk.myshopify.com	a9af6443
 orly-k.myshopify.com	a9af6443
-orlybeauty.com	4479a458
 orlydryfruits.com	4479a458
 ormaieparis.myshopify.com	a9af6443
 ormbunker.se	4479a458
@@ -120465,7 +120464,6 @@ partyhouse.com.au	bb34c1bd
 partylinerentals.com	05a9bb9e
 partymalta.com	bb34c1bd
 partymartonline.com.au	bb34c1bd
-partypacks.co.uk	4479a458
 partypals.com	bb34c1bd
 partyperfect.my	bb34c1bd
 partypieces.co.uk	4479a458
@@ -132282,7 +132280,6 @@ scott-woods.myshopify.com	a9af6443
 scott-x-scott.myshopify.com	a9af6443
 scottbros.com	bb34c1bd
 scottelectrical.co.nz	da39a3ee
-scottevest.com	4479a458
 scottfraser.co.uk	b2f4726b
 scottishaccessories.com.au	bb34c1bd
 scottishkeepsakes.com	bb34c1bd
@@ -137218,6 +137215,7 @@ socks5proxies.com	da39a3ee
 sockscarving.in	da39a3ee
 socksnob.co.uk	4479a458
 socktopus.com	da39a3ee
+sockwellusa.com	da39a3ee
 socobioma.myshopify.com	a9af6443
 socoda.com.co	da39a3ee
 socora-chocolate.myshopify.com	a9af6443
@@ -156731,7 +156729,6 @@ womens-excellence-health-shop.myshopify.com	a9af6443
 womens-foundation-of-indiana.myshopify.com	a9af6443
 womens-health-west.myshopify.com	a9af6443
 womensbeanproject.myshopify.com	a9af6443
-womensbest.com	4479a458
 womenscyberjutsu.myshopify.com	a9af6443
 womensdeclaration.myshopify.com	a9af6443
 womensfashionmart.com	da39a3ee

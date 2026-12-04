@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: dccdb59f861463b55d672944588340ec68c57b2d58a291cbb73f6c27d8c7cfad
-# 103 capabilities, 1092 providers, 6808 typed functions, 20 refused.
+# Manifest version: d752ede20e665ab4da0d9481168fb7c4d35fe9cf87d4b49d3d73403011354cf5
+# 103 capabilities, 1092 providers, 6810 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -26279,6 +26279,14 @@ class Prv_craigslist_CraigslistEditResult_Out(TypedDict):
     done: bool
     warnings: list[str]
 
+class Prv_craigslist_updateAccountSettings_args_In(TypedDict):
+    settings: Mapping[str, str | float | bool]
+
+class Prv_craigslist_CraigslistSettingsResult_Out(TypedDict):
+    changed: list[str]
+    saved: bool
+    warnings: list[str]
+
 class Prv_craigslist_CraigslistManageResult_Out(TypedDict):
     postingId: str
     action: Literal["delete"] | Literal["renew"] | Literal["repost"]
@@ -48315,6 +48323,24 @@ class Prv_idme_IdmeTrendingPage_Out_results_item_Out(TypedDict):
     imageUrl: str | None
     benefit: str | None
     url: str | None
+
+class Prv_idme_IdmeFeaturedArgs_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_idme_IdmeFeaturedPage_Out(TypedDict):
+    deals: list[Prv_idme_IdmeFeaturedPage_Out_deals_item_Out]
+    page: float
+    lastPage: float
+
+class Prv_idme_IdmeFeaturedPage_Out_deals_item_Out(TypedDict):
+    offerId: float
+    storeId: float | None
+    storeSlug: str | None
+    store: str
+    title: str
+    group: str | None
+    imageUrl: str | None
+    storeUrl: str | None
 
 class Prv_ihg_search_args_In(TypedDict):
     destination: str
@@ -120232,6 +120258,12 @@ class Prv_craigslist(Protocol):
         throws.
         """
 
+    async def updateAccountSettings(self, args: Prv_craigslist_updateAccountSettings_args_In, opts: ConnectionOption | None = None, /) -> Prv_craigslist_CraigslistSettingsResult_Out:
+        """Changes the signed-in caller's Craigslist account settings by form field name, then
+        reads the settings tab back to confirm the values stuck. Needs the caller signed in; a
+        dead sign-in throws.
+        """
+
     async def deletePosting(self, posting: str, opts: ConnectionOption | None = None, /) -> Prv_craigslist_CraigslistManageResult_Out:
         """Deletes one of the signed-in caller's own Craigslist postings (an id or manage URL from
         getAccountHome), then reads the account home back to confirm it is gone. Needs the
@@ -131393,6 +131425,11 @@ class Prv_idme(Protocol):
     async def listTrendingOffers(self, args: Prv_idme_IdmeTrendingArgs_In | None = None, /) -> Prv_idme_IdmeTrendingPage_Out:
         """The deals trending on ID.me Shop right now, paged by offset: offer id, store, title,
         cash-back benefit and link
+        """
+
+    async def listFeaturedDeals(self, args: Prv_idme_IdmeFeaturedArgs_In | None = None, /) -> Prv_idme_IdmeFeaturedPage_Out:
+        """The popular member deals on ID.me Shop's home page, paged: offer id, store, deal title,
+        member group and store link
         """
 
 class Prv_ihg(Protocol):

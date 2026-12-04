@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,377 sites, generated 2026-12-04.
+# Every website Bowmark covers: 156,374 sites, generated 2026-12-04.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -51982,7 +51982,6 @@ bae-the-label-3.myshopify.com	BAE The Label Australia Staging	8
 baeckerei-cafe-eckert.de	baeckerei-cafe-eckert.de	16
 baeckerei-reitberger.myshopify.com	Bäckerei Reitberger GmbH	10
 baeckereilenk.myshopify.com	Online Shop Bäckerei Lenk	10
-baer-schuhe.de	baer-schuhe.de	16
 baerenwerke.de	baerenwerke.de	14
 baersmattressden.com	Baer's Mattress Den	6
 baespray.myshopify.com	Think Tank Scholar	10
@@ -59736,7 +59735,6 @@ campark2.myshopify.com	Campark - Focus on Cameras	10
 campbellsonline.com.au	Campbells Online Store	6
 campbirchhill.myshopify.com	Camp Birch Hill	10
 campbowstore.myshopify.com	Bil-O-Wood Store	10
-campchef.com	campchef.com	14
 campchroma.com	CAMP CHROMA	6
 campcody.myshopify.com	Camp Cody	10
 campcomprep.com.au	Campbelltown Computer Repairs	6
@@ -60681,7 +60679,7 @@ casadiluce.ca	casadiluce.ca	14
 casadisposa.gr	Casadisposa	6
 casadoarredamenti.it	casadoarredamenti.it	14
 casadormi.nl	casadormi.nl	14
-casadosaber.com.br	casadosaber.com.br	29
+casadosaber.com.br	casadosaber.com.br	30
 casadosperfumesimportados.com.br	casadosperfumesimportados.com.br	8
 casadragones.com	Casa Dragones	3
 casaeaster.com	casaeaster.com	16
@@ -65842,7 +65840,7 @@ craiglawsonstudio.com	craiglawsonstudio.com	10
 craigmankelow.myshopify.com	craigmankelow	10
 craigmoreonline.co.uk	craigmoreonline.co.uk	16
 craigndave.org	Craig 'n' Dave	6
-craigslist.org	Craigslist	19
+craigslist.org	Craigslist	20
 craigsmunitions.com	craigsmunitions	6
 crama-villa-veche.myshopify.com	Crama Villa Veche	10
 crandalloffice.com	crandalloffice.com	1
@@ -70840,6 +70838,7 @@ dorabella.com	dorabella.com	14
 dorabot.io	dorabot.io	4
 dorabyphoenix.com	Dora By Phoenix	6
 dorado.com	dorado.com	14
+doraever.jp	doraever.jp	3
 doragarment.com	doragarment.com	6
 doralchef.com	Doral Chef	6
 doranpackaging.co.uk	doranpackaging.co.uk	16
@@ -75430,7 +75429,6 @@ euromotiv.com	euromotiv.com	14
 euronics.ie	euronics.ie	14
 eurooptica.com	eurooptica.com	14
 europa.eu	Europeanunion	8
-europacosmetica.com	europacosmetica.com	14
 europagricultproduct.com	europagricultproduct.com	16
 europaleisure.co.uk	Europa Leisure (UK)	6
 europaprofil.com	Europa	6
@@ -77427,7 +77425,7 @@ femcel1836.myshopify.com	femcel erotica	10
 femfightersxcess.com	FemFightersXcess	6
 femina-couture.myshopify.com	Femina Couture	8
 femina-shop-store.myshopify.com	Dasvan Oficial	10
-femina.co.il	femina.co.il	1
+femina.co.il	femina.co.il	14
 feministpress.org	feministpress.org	14
 femkit.de	femkit.de	16
 femmekin.com	femmekin.com	14
@@ -78420,6 +78418,7 @@ flack-manor-brewery.myshopify.com	Flack Manor Brewery	10
 fladenfishing.se	fladenfishing.se	14
 flag-football-life.myshopify.com	Flag Football Life	10
 flagandanthem.com	flagandanthem.com	16
+flagandbanner.com	flagandbanner.com	14
 flagcurrencies.myshopify.com	Add Flags to Your Currency Converter	10
 flagler-gun-and-archery-club.myshopify.com	Flagler Gun and Archery Club	10
 flagmaker-print-beta.myshopify.com	Flagmaker Print Beta	8
@@ -87763,6 +87762,7 @@ hitstore-3.myshopify.com	Hitstore	10
 hitstore-4.myshopify.com	Hitstore	10
 hitstore-5.myshopify.com	Hitstore	10
 hittingworld.com	HittingWorld.com	10
+hitway.eu	hitway.eu	14
 hive-merch-1183.myshopify.com	HIVE - Merch	10
 hive-mind-games.myshopify.com	Hive Mind Games	10
 hive-of-madison.myshopify.com	Hive of Madison	10
@@ -89813,7 +89813,7 @@ icyconsulting.com	ICY CONSULTING	6
 icymbeauty.com	icymbeauty.com	6
 icyssblu.myshopify.com	ICYSS BLU LLC	10
 id-wear-that-store.myshopify.com	I'd Wear That	10
-id.me	ID.me	7
+id.me	ID.me	8
 id071w-gs.myshopify.com	belfdesign	10
 id0vgn-xz.myshopify.com	Rio Ceramics - Tiles & Bathrooms	10
 idaeo.ai	idaeo.ai	5
@@ -98423,7 +98423,7 @@ landmarktrading.com	Landmark Trading	6
 landofjoshuatrees.com	Land of Joshua Trees: A Palmdale Original	6
 landoftheblind.myshopify.com	Land of the Blind	10
 landomo.com	landomo.com	5
-landpark-shop.de	landpark-shop.de	1
+landpark-shop.de	landpark-shop.de	14
 landportal.com	landportal.com	16
 landproseminars.myshopify.com	Land Pro Seminars	10
 landrovercentre.com	Land Rover Centre	6
@@ -115865,7 +115865,6 @@ orlebarbrown.com	orlebarbrown.com	1
 orlikgallery.com	orlikgallery.com	6
 orly-beauty-uk.myshopify.com	ORLY Beauty UK	10
 orly-k.myshopify.com	KALLATI	10
-orlybeauty.com	orlybeauty.com	14
 orlydryfruits.com	orlydryfruits.com	14
 ormaieparis.myshopify.com	ORMAIE	10
 ormbunker.se	ormbunker.se	14
@@ -117407,7 +117406,6 @@ partyhouse.com.au	Party House - For all Your Party Needs in Australia	6
 partylinerentals.com	Party Line Rentals	4
 partymalta.com	PartyMalta.com	6
 partymartonline.com.au	Peci Australia Pty Ltd	6
-partypacks.co.uk	partypacks.co.uk	14
 partypals.com	Party Pals	6
 partyperfect.my	PartyPerfect.my	6
 partypieces.co.uk	partypieces.co.uk	14
@@ -121442,7 +121440,7 @@ probio-nutrition.myshopify.com	ProBio Nutrition	10
 probio7.myshopify.com	Probio7	10
 problind.myshopify.com	PROBLIND	10
 probodyonline.myshopify.com	Probodywarehouse	10
-probonoaustralia.com.au	probonoaustralia.com.au	1
+probonoaustralia.com.au	probonoaustralia.com.au	14
 probreeze.com	probreeze.com	1
 probridal.myshopify.com	SposaDresses	10
 probus-regalia.myshopify.com	Probus Regalia	10
@@ -122724,7 +122722,7 @@ qrcodekit.com	qrcodekit.com	14
 qrec1e-qr.myshopify.com	Elgene	10
 qrioh.com	qrioh.com	1
 qrmslimited.com	QRMS Ltd	6
-qronge.com	qronge.com	1
+qronge.com	qronge.com	14
 qrs.health	QRS PEMF MAT	6
 qshuvm-kf.myshopify.com	NANA JIMENEZ	10
 qskinz.com	qskinz.com	14
@@ -126734,7 +126732,7 @@ roundedgear.com	roundedgear.com	14
 roundengineaero.com	Round Engine Aero	6
 rounder.com	rounder.com	14
 rounderbum.com	rounderbum.com	14
-roundeyesupply.com	roundeyesupply.com	14
+roundeyesupply.com	roundeyesupply.com	1
 roundlab.com	roundlab.com	14
 roundtablecompanies.myshopify.com	Round Table Companies	10
 roundtrip-boomerangs.myshopify.com	Roundtrip Boomerang	10
@@ -127942,7 +127940,7 @@ sakurandoseru.myshopify.com	SaKuRandoseru	10
 sal-and-be.myshopify.com	Sal and Be	10
 sala-bookshop.myshopify.com	SALA Bookshop	10
 sala.lk	Sala.lk	6
-saladmarket.co.kr	saladmarket.co.kr	6
+saladmarket.co.kr	saladmarket.co.kr	15
 saladocreekantiques.com	Salado Creek Antiques	6
 salaikarai.com	Salai Karai	6
 salamander-technologies.myshopify.com	Salamander Technologies, LLC.	10
@@ -129224,7 +129222,6 @@ scott-woods.myshopify.com	Scott Woods	10
 scott-x-scott.myshopify.com	ONEPLUSONEEQUALSTHREE CLOTHING	10
 scottbros.com	Scott Brothers	6
 scottelectrical.co.nz	scottelectrical.co.nz	14
-scottevest.com	scottevest.com	14
 scottfraser.co.uk	Scott Fraser	2
 scottishaccessories.com.au	Scottish Accessories Shoppe & Kilt Hire	6
 scottishkeepsakes.com	Scottish Keepsakes	6
@@ -131296,7 +131293,7 @@ shopaholic.pk	shopaholic.pk	14
 shopakira.com	shopakira.com	16
 shopalberts.com	shopalberts.com	14
 shopaleena.com	shopaleena.com	14
-shopalexis.com	shopalexis.com	14
+shopalexis.com	shopalexis.com	1
 shopalignee.com	shopalignee.com	14
 shopalive.ca	ShopAlive.ca	6
 shopallergyfreebakery.myshopify.com	Allergy Free Bakery	10
@@ -134160,6 +134157,7 @@ socks5proxies.com	socks5proxies.com	3
 sockscarving.in	sockscarving.in	14
 socksnob.co.uk	socksnob.co.uk	14
 socktopus.com	socktopus.com	14
+sockwellusa.com	sockwellusa.com	14
 socobioma.myshopify.com	Socobioma	10
 socoda.com.co	socoda.com.co	14
 socora-chocolate.myshopify.com	socora_chocolate	10
@@ -137509,7 +137507,7 @@ sugarcreekcandleco.myshopify.com	Sugar Creek Candle Co.	10
 sugardoh5.myshopify.com	sugardoh5	8
 sugardots.co.za	SugarDots	6
 sugared-mango.myshopify.com	Sugared Mango Soaps	10
-sugaredandbronzed.com	sugaredandbronzed.com	1
+sugaredandbronzed.com	sugaredandbronzed.com	14
 sugarenspice.co.za	Sugar 'n Spice	6
 sugargang.myshopify.com	SugarGang	10
 sugarhillbrighton.com	sugarhillbrighton.com	14
@@ -153673,7 +153671,6 @@ womens-excellence-health-shop.myshopify.com	Women's Excellence Health Shop	10
 womens-foundation-of-indiana.myshopify.com	Women's Foundation of Indiana	10
 womens-health-west.myshopify.com	GenWest	10
 womensbeanproject.myshopify.com	Women's Bean Project Store	10
-womensbest.com	womensbest.com	14
 womenscyberjutsu.myshopify.com	Women's Society of Cyberjutsu	10
 womensdeclaration.myshopify.com	WomensDeclaration	10
 womensfashionmart.com	womensfashionmart.com	14

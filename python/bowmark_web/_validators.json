@@ -1,5 +1,5 @@
 {
-  "version": "dccdb59f861463b55d672944588340ec68c57b2d58a291cbb73f6c27d8c7cfad",
+  "version": "d752ede20e665ab4da0d9481168fb7c4d35fe9cf87d4b49d3d73403011354cf5",
   "units": {
     "address_validation": {
       "defs": {
@@ -54373,6 +54373,54 @@
             "optional": true
           }
         ],
+        "updateAccountSettings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "settings",
+                  "schema": {
+                    "k": "record",
+                    "value": {
+                      "k": "union",
+                      "of": [
+                        {
+                          "k": "string"
+                        },
+                        {
+                          "k": "number"
+                        },
+                        {
+                          "k": "boolean"
+                        }
+                      ]
+                    }
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "deletePosting": [
           {
             "name": "posting",
@@ -54709,27 +54757,28 @@
         ]
       },
       "digests": {
-        "getListing": "a84483ebeab6cab4",
-        "getAccountHome": "e9f520f0596c2b7b",
-        "listFavorites": "045a8ac8a6ee41d3",
-        "listSavedSearches": "054a28da93e3f371",
-        "addFavorite": "ba67f0d6ed1895a4",
-        "editPosting": "a936c1c95e05a577",
-        "deletePosting": "5189bdb3da5f1089",
-        "renewPosting": "5189bdb3da5f1089",
-        "repostPosting": "5189bdb3da5f1089",
-        "saveSearch": "549d986070591c03",
-        "getListingImages": "3f0cbdd1d6063f5d",
-        "getListingMap": "67ecbf9718510db1",
-        "listAreas": "3841fae9403a1d95",
-        "listCategories": "5f78fe4aa603cbd6",
-        "searchForSale": "def3cad18d25af18",
-        "searchHousing": "fdf4e157f6633459",
-        "searchNearby": "e453befc02a56b95",
-        "searchJobs": "39ae91375bd3965f",
-        "searchListings": "def3cad18d25af18",
-        "signup": "86827148b19febb9",
-        "confirmSignup": "afd392f768e095e0"
+        "getListing": "84c4b3da1b3d4396",
+        "getAccountHome": "d1b557ec7fe6409c",
+        "listFavorites": "6208a4ad4bc0dc52",
+        "listSavedSearches": "c8fc7a5b9e37f2e0",
+        "addFavorite": "dd0eb096532ebd38",
+        "editPosting": "e36aef3715a4abfd",
+        "updateAccountSettings": "72de8c55f9d5348a",
+        "deletePosting": "5c7a5f87d1cb7e4e",
+        "renewPosting": "5c7a5f87d1cb7e4e",
+        "repostPosting": "5c7a5f87d1cb7e4e",
+        "saveSearch": "023e87206080b75b",
+        "getListingImages": "c51bb495d8edf6d2",
+        "getListingMap": "629370b3230ac3b0",
+        "listAreas": "0d14a169f25938b6",
+        "listCategories": "e1bcdf4463a9a8e0",
+        "searchForSale": "15074bab43236c76",
+        "searchHousing": "96064203358fbb27",
+        "searchNearby": "98f37f90e63501c2",
+        "searchJobs": "658a8e73f749aa9b",
+        "searchListings": "15074bab43236c76",
+        "signup": "448de60374934405",
+        "confirmSignup": "9c65aaa5fe6dea49"
       }
     },
     "providers.crateandbarrel": {
@@ -102375,6 +102424,18 @@
     },
     "providers.idme": {
       "defs": {
+        "IdmeFeaturedArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "IdmeGetStoreArgs": {
           "k": "object",
           "props": [
@@ -102495,16 +102556,27 @@
             },
             "optional": true
           }
+        ],
+        "listFeaturedDeals": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IdmeFeaturedArgs"
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "getServiceStatus": "4a2732c97a0d2835",
-        "searchStores": "cd82ba81c3c3d361",
-        "listIncidents": "5484e56673e79856",
-        "getStore": "8bb3e81c865f2bb6",
-        "getStoreGroupDiscount": "265c0d4f9d9c8b45",
-        "listCategories": "0d658f43dd7fdc4e",
-        "listTrendingOffers": "ca6147cbe0428708"
+        "getServiceStatus": "e88e3630940b7065",
+        "searchStores": "20cc88c92da66198",
+        "listIncidents": "6f43e54036d15c5e",
+        "getStore": "9b59a6bed75e363b",
+        "getStoreGroupDiscount": "e720df2093650e59",
+        "listCategories": "cba700d95a2b91d4",
+        "listTrendingOffers": "ad9771e59f8fd25a",
+        "listFeaturedDeals": "5052a40092bc7bce"
       }
     },
     "providers.ihg": {

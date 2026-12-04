@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: dccdb59f861463b55d672944588340ec68c57b2d58a291cbb73f6c27d8c7cfad
-// 103 capabilities, 1092 providers, 6836 typed functions, 20 refused.
+// Manifest version: d752ede20e665ab4da0d9481168fb7c4d35fe9cf87d4b49d3d73403011354cf5
+// 103 capabilities, 1092 providers, 6838 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -40952,6 +40952,12 @@ interface CraigslistEditResult {
   warnings: string[];
 }
 
+interface CraigslistSettingsResult {
+  changed: string[];
+  saved: boolean;
+  warnings: string[];
+}
+
 interface CraigslistAccountPosting {
   id: string;
   title: string;
@@ -41000,6 +41006,13 @@ interface CraigslistAccountPosting {
      * id or manage URL from getAccountHome). Needs the caller signed in; a dead sign-in throws.
      */
     editPosting(args: {posting: string, title?: string, body?: string, price?: number}, opts?: ConnectionOption): Promise<CraigslistEditResult>;
+
+    /**
+     * Changes the signed-in caller's Craigslist account settings by form field name, then reads
+     * the settings tab back to confirm the values stuck. Needs the caller signed in; a dead
+     * sign-in throws.
+     */
+    updateAccountSettings(args: {settings: Record<string, string | number | boolean>}, opts?: ConnectionOption): Promise<CraigslistSettingsResult>;
 
     /**
      * Deletes one of the signed-in caller's own Craigslist postings (an id or manage URL from
@@ -74564,6 +74577,16 @@ interface IdmeTrendingPage {
   returned: number;
 }
 
+interface IdmeFeaturedArgs {
+  page?: number; // page from 1, default 1 (30 deals a page)
+}
+
+interface IdmeFeaturedPage {
+  deals: { offerId: number; storeId: number | null; storeSlug: string | null; store: string; title: string /* the deal as the site words it, e.g. 30% off ... for Military Members */; group: string | null /* member group the deal is for */; imageUrl: string | null; storeUrl: string | null }[];
+  page: number;
+  lastPage: number;
+}
+
 interface __schema0 {
   name: string;
   slug: string | null; // pass to the category functions; null when the node has no page
@@ -74611,6 +74634,12 @@ interface __schema0 {
      * cash-back benefit and link
      */
     listTrendingOffers(args?: IdmeTrendingArgs): Promise<IdmeTrendingPage>;
+
+    /**
+     * The popular member deals on ID.me Shop's home page, paged: offer id, store, deal title,
+     * member group and store link
+     */
+    listFeaturedDeals(args?: IdmeFeaturedArgs): Promise<IdmeFeaturedPage>;
   }
 }
 
