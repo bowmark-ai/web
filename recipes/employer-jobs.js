@@ -75,6 +75,11 @@ const DIRECTORY = [
   { name: "Tampa General Hospital", state: "FL", url: "https://tgh.taleo.net/careersection/ex/jobsearch.ftl", verified: "2026-12-03" },
   { name: "Baptist Health Jacksonville", state: "FL", url: "https://baptistjax.wd1.myworkdayjobs.com/External_Careers", verified: "2026-12-03" },
   { name: "Moffitt Cancer Center", state: "FL", url: "https://moffitt.wd108.myworkdayjobs.com/Moffitt", verified: "2026-12-03" },
+  { name: "Sarasota Memorial Health Care System", state: "FL", url: "https://careers.smh.com/careers-home/jobs", verified: "2026-12-03" },
+  { name: "UF Health", state: "FL", url: "https://jobs.ufhealth.org/careers-home/jobs", verified: "2026-12-03" },
+  { name: "Orlando Health", state: "FL", url: "https://careers.orlandohealth.com/careers-home/jobs", verified: "2026-12-03" },
+  { name: "Garnet Health", state: "NY", url: "https://careers.garnethealth.org/careers-home/jobs", verified: "2026-12-03" },
+  { name: "Bassett Healthcare Network", state: "NY", url: "https://jobs.bassett.org/careers-home/jobs", verified: "2026-12-03" },
   { name: "University Hospitals", state: "OH", url: "https://uhhospitals.taleo.net/careersection/2/jobsearch.ftl", verified: "2026-12-03" },
   { name: "Nationwide Children's Hospital", state: "OH", url: "https://nationwidechildrens.wd5.myworkdayjobs.com/NCHCareers", verified: "2026-12-03" },
   { name: "Cincinnati Children's", state: "OH", url: "https://jobs.cincinnatichildrens.org/us/en", verified: "2026-12-03" },
@@ -109,6 +114,8 @@ const DIRECTORY = [
   { name: "UT Health San Antonio", state: "TX", url: "https://fa-eomf-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1", verified: "2026-12-03" },
   { name: "University Medical Center of El Paso", state: "TX", url: "https://umcelpasocareers.hctsportals.com/jobs/search", verified: "2026-12-03" },
   { name: "BronxCare Health System", state: "NY", url: "https://careers-bronxcare.icims.com/jobs/search", verified: "2026-12-03" },
+  { name: "UT Health East Texas", state: "TX", url: "https://jobs.ardenthealth.com/careers-home/jobs?brand=UT%20Health%20East%20Texas", verified: "2026-12-04" },
+  { name: "BSA Health System", state: "TX", url: "https://jobs.ardenthealth.com/careers-home/jobs?brand=BSA%20Health%20System", verified: "2026-12-04" },
 ];
 
 const idOf = (d) => `${d.name} (${d.state})`;

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 97617519335fe1c222796b6d3467f30fea0f5af6fcb0c7b032ddfe6493fc4b9a
-// 103 capabilities, 1081 providers, 6763 typed functions, 20 refused.
+// Manifest version: e53cf2559566e872f2091949dc724c66a68f087f32d89f8788105d090368d846
+// 103 capabilities, 1082 providers, 6778 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -13295,6 +13295,31 @@ interface AncestryListRecordCategoriesResult {
   categories: AncestryRecordCategory[];
 }
 
+interface AncestryDnaProduct {
+  name: string;
+  offerId: string;
+  price: number; // current price, USD
+  listPrice: number | null; // struck-through price, null if none
+  buyUrl: string;
+}
+
+interface AncestryListDnaProductsResult {
+  products: AncestryDnaProduct[];
+}
+
+interface AncestryGetCollectionArgs {
+  collectionId: string; // from searchCollections
+}
+
+interface AncestryCollectionDetail {
+  collectionId: string;
+  title: string;
+  language: string | null; // language the records are in, null if not stated
+  source: string; // the citation and original-data source
+  about: string;
+  url: string;
+}
+
 interface AncestrySearchCollectionsArgs {
   title?: string;
   keyword?: string;
@@ -13325,6 +13350,18 @@ interface AncestryCollection {
    * message boards, and the signed-in family tree and DNA matches (surveyed; nothing built yet).
    */
   interface Unit {
+    /**
+     * Reads one Ancestry record collection's page by id: title, language, source citation and its
+     * About text.
+     */
+    getCollection(args: AncestryGetCollectionArgs): Promise<AncestryCollectionDetail>;
+
+    /**
+     * Lists the AncestryDNA kits and bundles on sale with their current and list prices and a
+     * checkout link.
+     */
+    listDnaProducts(): Promise<AncestryListDnaProductsResult>;
+
     /**
      * Searches Ancestry's card catalog of record collections by title, keyword or category, 25 a
      * page, with each collection's id, record count and last update.
@@ -72134,6 +72171,49 @@ interface HltvTeam {
   averagePlayerAge: number | null;
 }
 
+interface HltvGetEventArgs {
+  event: string;
+}
+
+interface HltvEventTeam {
+  name: string;
+  id: string | null;
+  url: string | null;
+  hltvRank: number | null;
+  vrsRank: number | null;
+}
+
+interface HltvEventDetail {
+  eventId: string | null;
+  name: string;
+  url: string | null;
+  startDate: string | null;
+  endDate: string | null;
+  prizePool: string | null;
+  teamCount: number | null;
+  location: string | null;
+  teams: HltvEventTeam[];
+  groupedEvents: { id: string | null; name: string; url: string }[];
+}
+
+interface HltvGetPlayerArgs {
+  player: string;
+}
+
+interface HltvPlayer {
+  playerId: string | null;
+  nick: string;
+  realName: string | null;
+  country: string | null;
+  age: number | null;
+  team: { name: string; id: string | null } | null;
+  prizeMoney: string | null;
+  statsWindow: string | null;
+  rating3: number | null;
+  ratings: { name: string; value: number }[];
+  careerStats: { name: string; value: string }[];
+}
+
 interface HltvGetTeamRankingArgs {
   date?: string;
   country?: string;
@@ -72188,6 +72268,19 @@ interface HltvListNewsResult {
    * member's comments, Fantasy and pick'ems.
    */
   interface Unit {
+    /**
+     * Read an HLTV event page by id: dates, prize pool, location, the teams attending with their
+     * HLTV and Valve ranks, and the stages of the same tournament.
+     */
+    getEvent(args: HltvGetEventArgs): Promise<HltvEventDetail>;
+
+    /**
+     * Read an HLTV player page by id: nickname, real name, country, age, current team, prize money
+     * and the recent-window Rating 3.0 with its Firepower, Entrying, Trading, Opening, Closing,
+     * Sniping and Utility scores.
+     */
+    getPlayer(args: HltvGetPlayerArgs): Promise<HltvPlayer>;
+
     /**
      * Read an HLTV team page by id: current five-player lineup (with the in-game leader), coach,
      * world and Valve ranking, weeks in the top 30 and average player age.
@@ -73153,6 +73246,84 @@ interface HuggingFaceNamePeopleArgs {
   cursor?: string;
 }
 
+interface HuggingFaceCollectionRow {
+  slug: string;
+  title: string;
+  description: string | null;
+  owner: string;
+  ownerKind: string | null;
+  upvotes: number | null;
+  lastUpdated: string | null;
+  url: string;
+}
+
+interface HuggingFaceCollectionItem {
+  type: string;
+  id: string;
+  title: string | null;
+  note: string | null;
+  author: string | null;
+  likes: number | null;
+  downloads: number | null;
+  task: string | null;
+  lastModified: string | null;
+  url: string | null;
+}
+
+interface HuggingFaceCollection {
+  slug: string;
+  title: string;
+  description: string | null;
+  owner: string;
+  ownerKind: string | null;
+  upvotes: number | null;
+  lastUpdated: string | null;
+  url: string;
+  items: HuggingFaceCollectionItem[];
+  itemCount: number;
+}
+
+interface HuggingFaceCollectionSearchArgs {
+  query?: string;
+  owner?: string;
+  sort?: "trending" | "upvotes" | "updated";
+  limit?: number;
+  cursor?: string;
+}
+
+interface HuggingFaceCollectionSearchResult {
+  collections: HuggingFaceCollectionRow[];
+  nextCursor: string | null;
+}
+
+interface HuggingFaceCollectionArgs {
+  slug: string;
+}
+
+interface HuggingFaceActivity {
+  time: string;
+  type: string;
+  actor: string | null;
+  repoId: string | null;
+  repoType: string | null;
+  likes: number | null;
+  downloads: number | null;
+  url: string | null;
+}
+
+interface HuggingFaceActivityArgs {
+  name: string;
+  kind?: "user" | "organization";
+  limit?: number;
+  cursor?: string;
+}
+
+interface HuggingFaceActivityList {
+  subject: string;
+  activity: HuggingFaceActivity[];
+  nextCursor: string | null;
+}
+
   /**
    * Hugging Face (huggingface.co) — the trending models and datasets on the Hub right now,
    * keyword search over every public model and dataset (by name, author or task, sorted by
@@ -73344,6 +73515,27 @@ interface HuggingFaceNamePeopleArgs {
      * Example: listUserFollowing("julien-c").
      */
     listUserFollowing(args: string | HuggingFaceNamePeopleArgs): Promise<HuggingFacePeopleList>;
+
+    /**
+     * Search public Hugging Face collections (curated lists of models, datasets, Spaces and
+     * papers) by keyword, owner and sort; pass the returned `nextCursor` as `cursor` for the next
+     * page (`limit` 1-100, default 20). Example: searchCollections({ query: "llama", sort:
+     * "upvotes" }).
+     */
+    searchCollections(args: string | HuggingFaceCollectionSearchArgs): Promise<HuggingFaceCollectionSearchResult>;
+
+    /**
+     * One collection with every item in order (type, id, note, likes, downloads, url). Example:
+     * getCollection("qvac/visionpsy2-6acff6531ee5628d26345fcf").
+     */
+    getCollection(args: string | HuggingFaceCollectionArgs): Promise<HuggingFaceCollection>;
+
+    /**
+     * A user's or organisation's recent Hub activity (repos created, updated, liked), newest
+     * first; pass `nextCursor` as `cursor` for older rows (`limit` 1-100, default 30). Example:
+     * listUserActivity({ name: "julien-c", limit: 20 }).
+     */
+    listUserActivity(args: string | HuggingFaceActivityArgs): Promise<HuggingFaceActivityList>;
   }
 }
 
@@ -92434,6 +92626,55 @@ interface MerriamWebsterSpellingSuggestions {
   suggestions: { word: string; section: string; url: string }[];
 }
 
+interface MerriamWebsterGame {
+  name: string;
+  description: string | null;
+  url: string;
+}
+
+interface MerriamWebsterGames {
+  url: string;
+  games: MerriamWebsterGame[];
+}
+
+interface MerriamWebsterSlangArgs {
+  page?: number;
+}
+
+interface MerriamWebsterSlangEntry {
+  term: string;
+  meaning: string | null;
+  url: string;
+}
+
+interface MerriamWebsterSlangPage {
+  url: string;
+  entries: MerriamWebsterSlangEntry[];
+  page: number;
+  pages: number;
+}
+
+interface MerriamWebsterYearArgs {
+  year: number;
+}
+
+interface MerriamWebsterYearWord {
+  word: string;
+  url: string;
+}
+
+interface MerriamWebsterYearWords {
+  year: number;
+  url: string;
+  words: MerriamWebsterYearWord[];
+}
+
+interface MerriamWebsterTrending {
+  url: string;
+  dictionary: string[];
+  thesaurus: string[];
+}
+
 interface MerriamWebsterWordFinderArgs {
   letters: string;
   match?: "begins" | "ends" | "contains";
@@ -92496,6 +92737,27 @@ interface MerriamWebsterWordFinderResult {
      * so getWordOfTheDay can open it.
      */
     listWordsOfTheDay(args?: MerriamWebsterNoArgs): Promise<MerriamWebsterWordOfTheDayListing[]>;
+
+    /**
+     * Lists Merriam-Webster's word games and quizzes (Quordle, Blossom, vocabulary quizzes and
+     * more), with a description and link for each.
+     */
+    listGames(args?: MerriamWebsterNoArgs): Promise<MerriamWebsterGames>;
+
+    /**
+     * Lists entries from Merriam-Webster's slang dictionary, with a short meaning for each, one
+     * page at a time.
+     */
+    listSlang(args?: MerriamWebsterSlangArgs): Promise<MerriamWebsterSlangPage>;
+
+    /**
+     * Lists the words people are looking up most on Merriam-Webster right now, for the dictionary
+     * and the thesaurus.
+     */
+    listTrendingWords(args?: MerriamWebsterNoArgs): Promise<MerriamWebsterTrending>;
+
+    /** Lists the words whose first known use is a given year, from Merriam-Webster's Time Traveler. */
+    listWordsByYear(args: MerriamWebsterYearArgs): Promise<MerriamWebsterYearWords>;
 
     /**
      * Looks a word up in the Merriam-Webster thesaurus and returns each sense's meaning with its
@@ -107245,6 +107507,16 @@ interface Pike13BookClassOptions {
 /** booked:false carries Pike13's own refusal codes (plan_required, credit_card_required, full, ...) — nothing was bought. */
 type Pike13BookClassResult = { booked: true; visit: Pike13CreatedVisit } | { booked: false; reasons: string[] };
 
+interface Pike13BookAppointmentOptions {
+  startAt: string; // A slot's start_at from getAppointmentAvailability.
+  locationId?: number | string;
+  staffMemberId?: number | string;
+  personId?: number | string;
+}
+
+/** held:true — the slot is held ~10 minutes; give the person checkout.url and stop. Bowmark never confirms or pays. booked:false without held carries Pike13's own refusal codes. */
+type Pike13BookAppointmentResult = { booked: false; reasons: string[] } | { booked: false; held: true; reasons: string[]; checkout: { status: string; url: string; urlKind?: string; account: { site: string; hint: string }; summary: { items: { title: string; variant: string | null; quantity: number; unitPrice: string | null; lineTotal: string | null }[]; total: string | null; currency: string; dates?: { start: string; end?: string } } | null; warnings: string[] } };
+
 interface Pike13CancelResult {
   canceled: true;
   id: string;
@@ -107401,6 +107673,14 @@ interface Pike13CancelResult {
      * the caller signed in to Pike13.
      */
     bookClass(business: string, occurrenceId: number | string, options?: Pike13BookClassOptions, opts?: ConnectionOption): Promise<Pike13BookClassResult>;
+
+    /**
+     * Holds an open appointment slot getAppointmentAvailability returned for the signed-in caller
+     * and returns a checkout handoff the person opens to confirm it; Bowmark never confirms or
+     * pays. When Pike13 refuses it returns booked:false with the reasons. Needs the caller signed
+     * in to Pike13.
+     */
+    bookAppointment(business: string, serviceId: number | string, options: Pike13BookAppointmentOptions, opts?: ConnectionOption): Promise<Pike13BookAppointmentResult>;
 
     /**
      * Cancels one of the signed-in caller's bookings by the visit id listMyVisits returned. Late
@@ -130367,6 +130647,91 @@ interface FindVideogamesArgs {
   }
 }
 
+declare namespace BowmarkProvider_statcan_gc_ca {
+  // ── Statistics Canada — the unit's own declarations, verbatim ──
+interface StatcanTable {
+  productId: number;
+  title: string;
+  startDate: string;
+  endDate: string;
+  releaseTime: string;
+  archived: boolean;
+}
+
+interface StatcanSearchArgs {
+  query: string;
+  limit?: number;
+  includeArchived?: boolean;
+}
+
+interface StatcanSearchResult {
+  query: string;
+  total: number; // matches before limit
+  tables: StatcanTable[];
+}
+
+interface StatcanMember {
+  memberId: number;
+  name: string;
+  parentMemberId: number | null;
+}
+
+interface StatcanDimension {
+  position: number; // 1-based place in the coordinate
+  name: string;
+  totalMembers: number;
+  members: StatcanMember[];
+}
+
+interface StatcanGetTableArgs {
+  productId: number;
+  memberQuery?: string;
+  maxMembers?: number;
+}
+
+interface StatcanTableDetail {
+  table: StatcanTable;
+  seriesCount: number;
+  dimensions: StatcanDimension[];
+}
+
+interface StatcanLatestArgs {
+  productId: number;
+  members?: number[];
+  coordinate?: string;
+  latestN?: number;
+}
+
+interface StatcanPoint {
+  period: string;
+  value: number | null;
+  decimals: number;
+  releaseTime: string;
+}
+
+interface StatcanLatestResult {
+  productId: number;
+  coordinate: string;
+  vectorId: number;
+  points: StatcanPoint[];
+}
+
+  /**
+   * Statistics Canada open data (Web Data Service): find a table (population, CPI, labour force,
+   * trade), list its dimensions, read the latest values of a series.
+   */
+  interface Unit {
+    /** Find Statistics Canada data tables by title words (population, CPI, labour force, trade). */
+    searchTables(args: StatcanSearchArgs): Promise<StatcanSearchResult>;
+
+    /** A table's dimensions and their member ids (e.g. geography, product), to pick a series. */
+    getTable(args: StatcanGetTableArgs): Promise<StatcanTableDetail>;
+
+    /** The latest N values of one series in a table, chosen by member ids per dimension. */
+    getLatestValues(args: StatcanLatestArgs): Promise<StatcanLatestResult>;
+  }
+}
+
 declare namespace BowmarkProvider_state_gov {
   // ── U.S. Department of State — the unit's own declarations, verbatim ──
 interface state_govAdvisoryRow {
@@ -146130,10 +146495,11 @@ interface uspsAddressZip {
     /**
      * Post Offices near a 5-digit ZIP, from USPS's Post Office locator: name, address, phone,
      * distance in miles, parking, service codes and hours by service, nearest first. Optional
-     * `radiusMiles` (default 10, applied to the distances returned) and `limit` (default 20). ZIP
-     * only for now: city/state and street-address searches are refused until built. Needs no key;
-     * the search is typed into the locator page in a real browser, and USPS answers it on some
-     * loads only, so a call can fail after several fresh browsers.
+     * `radiusMiles` (default 10, applied to the distances returned) and `limit` (default 20). City
+     * + state (and street address) searches are resolved to a ZIP first (zippopotam, Census
+     * geocoder), then searched like a ZIP. Needs no key; the search is typed into the locator page
+     * in a real browser, and USPS answers it on some loads only, so a call can fail after several
+     * fresh browsers.
      */
     findPostOffices(args: FindPostOfficesArgs): Promise<uspsLocation[]>;
 
@@ -635091,6 +635457,7 @@ interface BowmarkProviders {
   stackoverflow: BowmarkProvider_stackoverflow.Unit;
   starlighthomes: BowmarkProvider_starlighthomes.Unit;
   start_gg: BowmarkProvider_start_gg.Unit;
+  statcan_gc_ca: BowmarkProvider_statcan_gc_ca.Unit;
   state_gov: BowmarkProvider_state_gov.Unit;
   statefarm: BowmarkProvider_statefarm.Unit;
   statista: BowmarkProvider_statista.Unit;

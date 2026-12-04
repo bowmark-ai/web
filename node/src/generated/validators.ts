@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 97617519335fe1c222796b6d3467f30fea0f5af6fcb0c7b032ddfe6493fc4b9a
-// 6735 checked, 20 unchecked.
+// Manifest version: e53cf2559566e872f2091949dc724c66a68f087f32d89f8788105d090368d846
+// 6750 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "97617519335fe1c222796b6d3467f30fea0f5af6fcb0c7b032ddfe6493fc4b9a",
+  "version": "e53cf2559566e872f2091949dc724c66a68f087f32d89f8788105d090368d846",
   "units": {
     "address_validation": {
       "defs": {
@@ -17582,6 +17582,18 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.ancestry": {
       "defs": {
+        "AncestryGetCollectionArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "collectionId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "AncestrySearchCollectionsArgs": {
           "k": "object",
           "props": [
@@ -17686,6 +17698,17 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getCollection": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AncestryGetCollectionArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listDnaProducts": [],
         "searchCollections": [
           {
             "name": "args",
@@ -17709,9 +17732,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchCollections": "5e835b544392e62a",
-        "listRecordCategories": "87b8952223ad9adb",
-        "searchRecords": "3606540dbba124ef"
+        "getCollection": "45256f3fc5001fb5",
+        "listDnaProducts": "072d1852df2bb7d5",
+        "searchCollections": "8d220c086e53de93",
+        "listRecordCategories": "a0b63c8876ea98d4",
+        "searchRecords": "cf67a0e1c037e781"
       }
     },
     "providers.ancientnutrition": {
@@ -99505,6 +99530,30 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.hltv": {
       "defs": {
+        "HltvGetEventArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "event",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "HltvGetPlayerArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "player",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "HltvGetTeamArgs": {
           "k": "object",
           "props": [
@@ -99640,6 +99689,26 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getEvent": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvGetEventArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getPlayer": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvGetPlayerArgs"
+            },
+            "optional": false
+          }
+        ],
         "getTeam": [
           {
             "name": "args",
@@ -99712,13 +99781,15 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getTeam": "879f1c012b9f70aa",
-        "listEvents": "00c507c5f8e018d2",
-        "listMatches": "75b7c2cdb850981a",
-        "listNews": "33d4c301f0b3b5b8",
-        "listResults": "225ea4b29e5a6cfb",
-        "getTeamRanking": "50b1e7a34e93d448",
-        "search": "967443403f3f901c"
+        "getEvent": "7c97d00dafc7d2be",
+        "getPlayer": "3200cc374558f8c5",
+        "getTeam": "49a50e8749dc36dd",
+        "listEvents": "d3a57a8b53d52573",
+        "listMatches": "f7b8c3aac2a09a70",
+        "listNews": "717414921127d945",
+        "listResults": "5d08f4a51abe38ac",
+        "getTeamRanking": "785e2d58bbfc11bc",
+        "search": "4aa6393f83aa5b83"
       }
     },
     "providers.hobbylobby": {
@@ -100355,6 +100426,115 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.huggingface": {
       "defs": {
+        "HuggingFaceActivityArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "kind",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "user"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "organization"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "cursor",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HuggingFaceCollectionArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "HuggingFaceCollectionSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "owner",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "trending"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "upvotes"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "updated"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "cursor",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "HuggingFaceDatasetSearchArgs": {
           "k": "object",
           "props": [
@@ -101276,34 +101456,91 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "searchCollections": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "HuggingFaceCollectionSearchArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getCollection": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "HuggingFaceCollectionArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listUserActivity": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "HuggingFaceActivityArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "listTrendingModels": "97d69e1f761f1b0a",
-        "searchModels": "630d41ff18525aec",
-        "getModel": "c0a8c7939f3f9084",
-        "searchDatasets": "bee6c7199d8421a8",
-        "listTrendingDatasets": "5ff26ec3d91e673d",
-        "getDataset": "37439f5f66f50d0f",
-        "listDatasetSplits": "0ab308af513a80d3",
-        "previewDatasetRows": "7b1dcfce9e169eb6",
-        "searchDatasetRows": "f79209111975382c",
-        "searchSpaces": "40781900f2e306fe",
-        "listTrendingSpaces": "bf5fb7b596a915ef",
-        "getSpace": "af2095ccbe9d969b",
-        "quickSearch": "4f93955d293d1f8d",
-        "listTasks": "602c8dfb6bf8441e",
-        "listRepoFiles": "e68ca8c4533e3671",
-        "getRepoFile": "b00f4a0f26d29a53",
-        "listRepoCommits": "0ff7d7aee3434436",
-        "listDiscussions": "91d6945d3f089baa",
-        "getDiscussion": "04f9559f69457c8a",
-        "getUser": "7316769c91787239",
-        "getOrganization": "7316769c91787239",
-        "listRepoLikers": "570bcafc0668b5e0",
-        "listOrganizationMembers": "e7b31770657e1f57",
-        "listUserFollowers": "e7b31770657e1f57",
-        "listUserFollowing": "e7b31770657e1f57"
+        "listTrendingModels": "b7e02bcd24282525",
+        "searchModels": "ee9a2ba3f1debaa4",
+        "getModel": "daa3f72404f1004b",
+        "searchDatasets": "fc9764dc8eb3269d",
+        "listTrendingDatasets": "aa2d4a5050bbea9d",
+        "getDataset": "dd88547d0658be86",
+        "listDatasetSplits": "a55c63951453c983",
+        "previewDatasetRows": "59ee1ba6788a1a6c",
+        "searchDatasetRows": "81f8c83f70fc3d8b",
+        "searchSpaces": "b140bc96d95273c5",
+        "listTrendingSpaces": "4b1ee5d6a74af909",
+        "getSpace": "dce436195bd9be79",
+        "quickSearch": "4063b702bf2510e9",
+        "listTasks": "1d7f140584c64d69",
+        "listRepoFiles": "01434a79191b7e13",
+        "getRepoFile": "ddd34c184035edc5",
+        "listRepoCommits": "509671c6652dae7c",
+        "listDiscussions": "501df679d8d71acd",
+        "getDiscussion": "eb9d10f929578439",
+        "getUser": "3133601f8ab93fe9",
+        "getOrganization": "3133601f8ab93fe9",
+        "listRepoLikers": "d1a11677cd2e7653",
+        "listOrganizationMembers": "7db5768171d7e975",
+        "listUserFollowers": "7db5768171d7e975",
+        "listUserFollowing": "7db5768171d7e975",
+        "searchCollections": "3e9260fd5342eb36",
+        "getCollection": "cca766cf31a28fb4",
+        "listUserActivity": "4ad5e712f0b1166c"
       }
     },
     "providers.humana_directory": {
@@ -130567,6 +130804,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "MerriamWebsterSlangArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "MerriamWebsterWordArgs": {
           "k": "object",
           "props": [
@@ -130644,6 +130893,18 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "MerriamWebsterYearArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            }
+          ]
         }
       },
       "functions": {
@@ -130717,6 +130978,46 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "listGames": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MerriamWebsterNoArgs"
+            },
+            "optional": true
+          }
+        ],
+        "listSlang": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MerriamWebsterSlangArgs"
+            },
+            "optional": true
+          }
+        ],
+        "listTrendingWords": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MerriamWebsterNoArgs"
+            },
+            "optional": true
+          }
+        ],
+        "listWordsByYear": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MerriamWebsterYearArgs"
+            },
+            "optional": false
+          }
+        ],
         "thesaurus": [
           {
             "name": "args",
@@ -130729,14 +131030,18 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "define": "c99e8647a8b9376e",
-        "findRhymes": "54239974557fc671",
-        "findWords": "5f824f9391997823",
-        "suggestWords": "b9cde75af67d12f0",
-        "getExampleSentences": "c74bbb4c9e4c186f",
-        "getWordOfTheDay": "9c393e60f23023e0",
-        "listWordsOfTheDay": "1eb5ff5209b5a388",
-        "thesaurus": "a0744513e542bba3"
+        "define": "f9933dbf15b122c4",
+        "findRhymes": "3228619360760f8e",
+        "findWords": "4d3568bada2f74fe",
+        "suggestWords": "058ffbc592f9c3b4",
+        "getExampleSentences": "1410ae8539425b8d",
+        "getWordOfTheDay": "7f86f39124614609",
+        "listWordsOfTheDay": "0076ca17422b0726",
+        "listGames": "5496f577f30a8a07",
+        "listSlang": "2eff73c3bad73428",
+        "listTrendingWords": "a79ed8e3516d9001",
+        "listWordsByYear": "462aef0e3a215aa6",
+        "thesaurus": "6d37c2629f3c8ffb"
       }
     },
     "providers.metlife": {
@@ -152420,6 +152725,63 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.pike13": {
       "defs": {
+        "Pike13BookAppointmentOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "startAt",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "locationId",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "number"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "staffMemberId",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "number"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "personId",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "number"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
         "Pike13BookClassOptions": {
           "k": "object",
           "props": [
@@ -153127,6 +153489,54 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "bookAppointment": [
+          {
+            "name": "business",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "serviceId",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "number"
+                },
+                {
+                  "k": "string"
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "Pike13BookAppointmentOptions"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "cancelVisit": [
           {
             "name": "business",
@@ -153257,32 +153667,33 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findBusiness": "f0a4648b40bc4947",
-        "getBusiness": "e987e9e0b00530e5",
-        "listLocations": "5e5c029e4d55509a",
-        "listServices": "e78a4bc2504ddf14",
-        "getSchedule": "4f8fef0f9a81cf88",
-        "getClass": "a3c45a35784f7906",
-        "getAppointmentAvailability": "bc5e1707f8a251eb",
-        "listPlans": "5c1597ebdd37febe",
-        "getService": "97744742c1a3f4ba",
-        "listStaff": "daed3b3e29526c48",
-        "getScheduleSummary": "459e36b3d7a3dc57",
-        "listClassSeries": "865719b6dc6288be",
-        "getAppointmentAvailabilitySummary": "b6472e7e59d804e8",
-        "getPlan": "3e2ad178c3b9fe50",
-        "getWaitlistEligibility": "ea77f44ff788d941",
-        "checkEnrollmentEligibility": "0f5bfded0d584d01",
-        "getMyProfile": "52ca0e4922ad4f88",
-        "listMyBusinesses": "19166da30f2e4694",
-        "listMyVisits": "4123e264e7a4e594",
-        "listMyWaitlistEntries": "1a6511d67fc8e0f6",
-        "listMyPlans": "e77645e00800b60a",
-        "listMyWaivers": "1e6ec413c09f9157",
-        "bookClass": "d9543f01161234f9",
-        "cancelVisit": "a0532ab15147a2dc",
-        "joinWaitlist": "aea93dbaa41c2e72",
-        "leaveWaitlist": "4c81d72ef82c18b2"
+        "findBusiness": "e1d701895c816811",
+        "getBusiness": "5ded6159e81c4979",
+        "listLocations": "72be89c2a646f53b",
+        "listServices": "e1c45f7de75bf833",
+        "getSchedule": "331e8e8b0edd069c",
+        "getClass": "d946477a82de6b58",
+        "getAppointmentAvailability": "1f5bb64a496b0975",
+        "listPlans": "8a94dee317ad10a4",
+        "getService": "804e46a1bb701f9b",
+        "listStaff": "34e668183f522f69",
+        "getScheduleSummary": "07c5f2ecfb3a186d",
+        "listClassSeries": "6641b5da79600109",
+        "getAppointmentAvailabilitySummary": "4e14ea127296ca80",
+        "getPlan": "d319b07fe3738818",
+        "getWaitlistEligibility": "92895ae2ba43d0c1",
+        "checkEnrollmentEligibility": "eac347e549ce6fd9",
+        "getMyProfile": "4009161c44fc38dd",
+        "listMyBusinesses": "e8ede6058a8003e7",
+        "listMyVisits": "e342986a102b5496",
+        "listMyWaitlistEntries": "77c2332ed718204d",
+        "listMyPlans": "d40634a4bffba1d1",
+        "listMyWaivers": "42a324cb9a9d0584",
+        "bookClass": "8d1600e4f331c113",
+        "bookAppointment": "ed94d0a8fc2fd562",
+        "cancelVisit": "5983a0897d72369e",
+        "joinWaitlist": "fbc804d274c74ec3",
+        "leaveWaitlist": "aa615c8547e3011a"
       }
     },
     "providers.pilotprotocol": {
@@ -187963,6 +188374,135 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "searchTournaments": "2b0844269896feed",
         "findVideogames": "f81570efe44c1be7"
+      }
+    },
+    "providers.statcan_gc_ca": {
+      "defs": {
+        "StatcanGetTableArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "productId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "memberQuery",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxMembers",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "StatcanLatestArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "productId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "members",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "number"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "coordinate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "latestN",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "StatcanSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "includeArchived",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchTables": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "StatcanSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getTable": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "StatcanGetTableArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getLatestValues": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "StatcanLatestArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchTables": "aa21998894feb3f7",
+        "getTable": "4320ae06ad1f8f4b",
+        "getLatestValues": "282e5e9e740978ca"
       }
     },
     "providers.state_gov": {

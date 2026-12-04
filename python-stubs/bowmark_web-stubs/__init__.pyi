@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 97617519335fe1c222796b6d3467f30fea0f5af6fcb0c7b032ddfe6493fc4b9a
-# 103 capabilities, 1081 providers, 6735 typed functions, 20 refused.
+# Manifest version: e53cf2559566e872f2091949dc724c66a68f087f32d89f8788105d090368d846
+# 103 capabilities, 1082 providers, 6750 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -8247,6 +8247,27 @@ class Prv_analytics_google_GoogleAnalyticsTrafficSource_Out(TypedDict):
     sessions: float | None
     users: float | None
     engagementRate: float | None
+
+class Prv_ancestry_AncestryGetCollectionArgs_In(TypedDict):
+    collectionId: str
+
+class Prv_ancestry_AncestryCollectionDetail_Out(TypedDict):
+    collectionId: str
+    title: str
+    language: str | None
+    source: str
+    about: str
+    url: str
+
+class Prv_ancestry_AncestryListDnaProductsResult_Out(TypedDict):
+    products: list[Prv_ancestry_AncestryDnaProduct_Out]
+
+class Prv_ancestry_AncestryDnaProduct_Out(TypedDict):
+    name: str
+    offerId: str
+    price: float
+    listPrice: float | None
+    buyUrl: str
 
 class Prv_ancestry_AncestrySearchCollectionsArgs_In(TypedDict):
     title: NotRequired[str]
@@ -46637,6 +46658,61 @@ class Prv_hkexpress_HkexpressRoute_Out(TypedDict):
     lowestFare: Prv_hkexpress_HkexpressFare_Out | None
     bookingUrl: str
 
+class Prv_hltv_HltvGetEventArgs_In(TypedDict):
+    event: str
+
+class Prv_hltv_HltvEventDetail_Out(TypedDict):
+    eventId: str | None
+    name: str
+    url: str | None
+    startDate: str | None
+    endDate: str | None
+    prizePool: str | None
+    teamCount: float | None
+    location: str | None
+    teams: list[Prv_hltv_HltvEventTeam_Out]
+    groupedEvents: list[Prv_hltv_HltvEventDetail_Out_groupedEvents_item_Out]
+
+class Prv_hltv_HltvEventTeam_Out(TypedDict):
+    name: str
+    id: str | None
+    url: str | None
+    hltvRank: float | None
+    vrsRank: float | None
+
+class Prv_hltv_HltvEventDetail_Out_groupedEvents_item_Out(TypedDict):
+    id: str | None
+    name: str
+    url: str
+
+class Prv_hltv_HltvGetPlayerArgs_In(TypedDict):
+    player: str
+
+class Prv_hltv_HltvPlayer_Out(TypedDict):
+    playerId: str | None
+    nick: str
+    realName: str | None
+    country: str | None
+    age: float | None
+    team: Prv_hltv_HltvPlayer_Out_team_u0_Out | None
+    prizeMoney: str | None
+    statsWindow: str | None
+    rating3: float | None
+    ratings: list[Prv_hltv_HltvPlayer_Out_ratings_item_Out]
+    careerStats: list[Prv_hltv_HltvPlayer_Out_careerStats_item_Out]
+
+class Prv_hltv_HltvPlayer_Out_team_u0_Out(TypedDict):
+    name: str
+    id: str | None
+
+class Prv_hltv_HltvPlayer_Out_ratings_item_Out(TypedDict):
+    name: str
+    value: float
+
+class Prv_hltv_HltvPlayer_Out_careerStats_item_Out(TypedDict):
+    name: str
+    value: str
+
 class Prv_hltv_HltvGetTeamArgs_In(TypedDict):
     team: str
 
@@ -47461,6 +47537,75 @@ class Prv_huggingface_HuggingFaceNamePeopleArgs_In(TypedDict):
     name: str
     limit: NotRequired[float]
     cursor: NotRequired[str]
+
+class Prv_huggingface_HuggingFaceCollectionSearchArgs_In(TypedDict):
+    query: NotRequired[str]
+    owner: NotRequired[str]
+    sort: NotRequired[Literal["trending"] | Literal["upvotes"] | Literal["updated"]]
+    limit: NotRequired[float]
+    cursor: NotRequired[str]
+
+class Prv_huggingface_HuggingFaceCollectionSearchResult_Out(TypedDict):
+    collections: list[Prv_huggingface_HuggingFaceCollectionRow_Out]
+    nextCursor: str | None
+
+class Prv_huggingface_HuggingFaceCollectionRow_Out(TypedDict):
+    slug: str
+    title: str
+    description: str | None
+    owner: str
+    ownerKind: str | None
+    upvotes: float | None
+    lastUpdated: str | None
+    url: str
+
+class Prv_huggingface_HuggingFaceCollectionArgs_In(TypedDict):
+    slug: str
+
+class Prv_huggingface_HuggingFaceCollection_Out(TypedDict):
+    slug: str
+    title: str
+    description: str | None
+    owner: str
+    ownerKind: str | None
+    upvotes: float | None
+    lastUpdated: str | None
+    url: str
+    items: list[Prv_huggingface_HuggingFaceCollectionItem_Out]
+    itemCount: float
+
+class Prv_huggingface_HuggingFaceCollectionItem_Out(TypedDict):
+    type: str
+    id: str
+    title: str | None
+    note: str | None
+    author: str | None
+    likes: float | None
+    downloads: float | None
+    task: str | None
+    lastModified: str | None
+    url: str | None
+
+class Prv_huggingface_HuggingFaceActivityArgs_In(TypedDict):
+    name: str
+    kind: NotRequired[Literal["user"] | Literal["organization"]]
+    limit: NotRequired[float]
+    cursor: NotRequired[str]
+
+class Prv_huggingface_HuggingFaceActivityList_Out(TypedDict):
+    subject: str
+    activity: list[Prv_huggingface_HuggingFaceActivity_Out]
+    nextCursor: str | None
+
+class Prv_huggingface_HuggingFaceActivity_Out(TypedDict):
+    time: str
+    type: str
+    actor: str | None
+    repoId: str | None
+    repoType: str | None
+    likes: float | None
+    downloads: float | None
+    url: str | None
 
 class Prv_humana_directory_findProviders_query_u1_In(TypedDict):
     zip: str
@@ -59880,6 +60025,46 @@ class Prv_merriam_webster_MerriamWebsterWordOfTheDayListing_Out(TypedDict):
     date: str | None
     url: str
 
+class Prv_merriam_webster_MerriamWebsterGames_Out(TypedDict):
+    url: str
+    games: list[Prv_merriam_webster_MerriamWebsterGame_Out]
+
+class Prv_merriam_webster_MerriamWebsterGame_Out(TypedDict):
+    name: str
+    description: str | None
+    url: str
+
+class Prv_merriam_webster_MerriamWebsterSlangArgs_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_merriam_webster_MerriamWebsterSlangPage_Out(TypedDict):
+    url: str
+    entries: list[Prv_merriam_webster_MerriamWebsterSlangEntry_Out]
+    page: float
+    pages: float
+
+class Prv_merriam_webster_MerriamWebsterSlangEntry_Out(TypedDict):
+    term: str
+    meaning: str | None
+    url: str
+
+class Prv_merriam_webster_MerriamWebsterTrending_Out(TypedDict):
+    url: str
+    dictionary: list[str]
+    thesaurus: list[str]
+
+class Prv_merriam_webster_MerriamWebsterYearArgs_In(TypedDict):
+    year: float
+
+class Prv_merriam_webster_MerriamWebsterYearWords_Out(TypedDict):
+    year: float
+    url: str
+    words: list[Prv_merriam_webster_MerriamWebsterYearWord_Out]
+
+class Prv_merriam_webster_MerriamWebsterYearWord_Out(TypedDict):
+    word: str
+    url: str
+
 class Prv_merriam_webster_MerriamWebsterThesaurus_Out(TypedDict):
     word: str
     url: str
@@ -69539,6 +69724,51 @@ class Prv_pike13_Pike13CreatedVisit_Out(TypedDict):
 class Prv_pike13_Pike13BookClassResult_u1_Out(TypedDict):
     booked: Literal[False]
     reasons: list[str]
+
+class Prv_pike13_Pike13BookAppointmentOptions_In(TypedDict):
+    startAt: str
+    locationId: NotRequired[float | str]
+    staffMemberId: NotRequired[float | str]
+    personId: NotRequired[float | str]
+
+class Prv_pike13_Pike13BookAppointmentResult_u0_Out(TypedDict):
+    booked: Literal[False]
+    reasons: list[str]
+
+class Prv_pike13_Pike13BookAppointmentResult_u1_Out(TypedDict):
+    booked: Literal[False]
+    held: Literal[True]
+    reasons: list[str]
+    checkout: Prv_pike13_Pike13BookAppointmentResult_u1_Out_checkout_Out
+
+class Prv_pike13_Pike13BookAppointmentResult_u1_Out_checkout_Out(TypedDict):
+    status: str
+    url: str
+    urlKind: NotRequired[str]
+    account: Prv_pike13_Pike13BookAppointmentResult_u1_Out_checkout_Out_account_Out
+    summary: Prv_pike13_Pike13BookAppointmentResult_u1_Out_checkout_Out_summary_u0_Out | None
+    warnings: list[str]
+
+class Prv_pike13_Pike13BookAppointmentResult_u1_Out_checkout_Out_account_Out(TypedDict):
+    site: str
+    hint: str
+
+class Prv_pike13_Pike13BookAppointmentResult_u1_Out_checkout_Out_summary_u0_Out(TypedDict):
+    items: list[Prv_pike13_Pike13BookAppointmentResult_u1_Out_checkout_Out_summary_u0_Out_items_item_Out]
+    total: str | None
+    currency: str
+    dates: NotRequired[Prv_pike13_Pike13BookAppointmentResult_u1_Out_checkout_Out_summary_u0_Out_dates_Out]
+
+class Prv_pike13_Pike13BookAppointmentResult_u1_Out_checkout_Out_summary_u0_Out_items_item_Out(TypedDict):
+    title: str
+    variant: str | None
+    quantity: float
+    unitPrice: str | None
+    lineTotal: str | None
+
+class Prv_pike13_Pike13BookAppointmentResult_u1_Out_checkout_Out_summary_u0_Out_dates_Out(TypedDict):
+    start: str
+    end: NotRequired[str]
 
 class Prv_pike13_Pike13CancelResult_Out(TypedDict):
     canceled: Literal[True]
@@ -85441,6 +85671,63 @@ class Prv_start_gg_StartGgTournament_Out(TypedDict):
 class Prv_start_gg_FindVideogamesArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+
+class Prv_statcan_gc_ca_StatcanSearchArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    includeArchived: NotRequired[bool]
+
+class Prv_statcan_gc_ca_StatcanSearchResult_Out(TypedDict):
+    query: str
+    total: float
+    tables: list[Prv_statcan_gc_ca_StatcanTable_Out]
+
+class Prv_statcan_gc_ca_StatcanTable_Out(TypedDict):
+    productId: float
+    title: str
+    startDate: str
+    endDate: str
+    releaseTime: str
+    archived: bool
+
+class Prv_statcan_gc_ca_StatcanGetTableArgs_In(TypedDict):
+    productId: float
+    memberQuery: NotRequired[str]
+    maxMembers: NotRequired[float]
+
+class Prv_statcan_gc_ca_StatcanTableDetail_Out(TypedDict):
+    table: Prv_statcan_gc_ca_StatcanTable_Out
+    seriesCount: float
+    dimensions: list[Prv_statcan_gc_ca_StatcanDimension_Out]
+
+class Prv_statcan_gc_ca_StatcanDimension_Out(TypedDict):
+    position: float
+    name: str
+    totalMembers: float
+    members: list[Prv_statcan_gc_ca_StatcanMember_Out]
+
+class Prv_statcan_gc_ca_StatcanMember_Out(TypedDict):
+    memberId: float
+    name: str
+    parentMemberId: float | None
+
+class Prv_statcan_gc_ca_StatcanLatestArgs_In(TypedDict):
+    productId: float
+    members: NotRequired[Sequence[float]]
+    coordinate: NotRequired[str]
+    latestN: NotRequired[float]
+
+class Prv_statcan_gc_ca_StatcanLatestResult_Out(TypedDict):
+    productId: float
+    coordinate: str
+    vectorId: float
+    points: list[Prv_statcan_gc_ca_StatcanPoint_Out]
+
+class Prv_statcan_gc_ca_StatcanPoint_Out(TypedDict):
+    period: str
+    value: float | None
+    decimals: float
+    releaseTime: str
 
 class Prv_state_gov_listTravelAdvisories_args_In(TypedDict):
     level: NotRequired[float]
@@ -109750,6 +110037,16 @@ class Prv_ancestry(Protocol):
     built yet).
     """
 
+    async def getCollection(self, args: Prv_ancestry_AncestryGetCollectionArgs_In, /) -> Prv_ancestry_AncestryCollectionDetail_Out:
+        """Reads one Ancestry record collection's page by id: title, language, source citation and
+        its About text.
+        """
+
+    async def listDnaProducts(self, /) -> Prv_ancestry_AncestryListDnaProductsResult_Out:
+        """Lists the AncestryDNA kits and bundles on sale with their current and list prices and a
+        checkout link.
+        """
+
     async def searchCollections(self, args: Prv_ancestry_AncestrySearchCollectionsArgs_In, /) -> Prv_ancestry_AncestrySearchCollectionsResult_Out:
         """Searches Ancestry's card catalog of record collections by title, keyword or category, 25
         a page, with each collection's id, record count and last update.
@@ -129322,6 +129619,17 @@ class Prv_hltv(Protocol):
     signed-in member's comments, Fantasy and pick'ems.
     """
 
+    async def getEvent(self, args: Prv_hltv_HltvGetEventArgs_In, /) -> Prv_hltv_HltvEventDetail_Out:
+        """Read an HLTV event page by id: dates, prize pool, location, the teams attending with
+        their HLTV and Valve ranks, and the stages of the same tournament.
+        """
+
+    async def getPlayer(self, args: Prv_hltv_HltvGetPlayerArgs_In, /) -> Prv_hltv_HltvPlayer_Out:
+        """Read an HLTV player page by id: nickname, real name, country, age, current team, prize
+        money and the recent-window Rating 3.0 with its Firepower, Entrying, Trading, Opening,
+        Closing, Sniping and Utility scores.
+        """
+
     async def getTeam(self, args: Prv_hltv_HltvGetTeamArgs_In, /) -> Prv_hltv_HltvTeam_Out:
         """Read an HLTV team page by id: current five-player lineup (with the in-game leader),
         coach, world and Valve ranking, weeks in the top 30 and average player age.
@@ -129699,6 +130007,24 @@ class Prv_huggingface(Protocol):
     async def listUserFollowing(self, args: str | Prv_huggingface_HuggingFaceNamePeopleArgs_In, /) -> Prv_huggingface_HuggingFacePeopleList_Out:
         """The users a user follows, 500 a page; pass `nextCursor` as `cursor` for the next page.
         Example: listUserFollowing("julien-c").
+        """
+
+    async def searchCollections(self, args: str | Prv_huggingface_HuggingFaceCollectionSearchArgs_In, /) -> Prv_huggingface_HuggingFaceCollectionSearchResult_Out:
+        """Search public Hugging Face collections (curated lists of models, datasets, Spaces and
+        papers) by keyword, owner and sort; pass the returned `nextCursor` as `cursor` for the
+        next page (`limit` 1-100, default 20). Example: searchCollections({ query: "llama",
+        sort: "upvotes" }).
+        """
+
+    async def getCollection(self, args: str | Prv_huggingface_HuggingFaceCollectionArgs_In, /) -> Prv_huggingface_HuggingFaceCollection_Out:
+        """One collection with every item in order (type, id, note, likes, downloads, url).
+        Example: getCollection("qvac/visionpsy2-6acff6531ee5628d26345fcf").
+        """
+
+    async def listUserActivity(self, args: str | Prv_huggingface_HuggingFaceActivityArgs_In, /) -> Prv_huggingface_HuggingFaceActivityList_Out:
+        """A user's or organisation's recent Hub activity (repos created, updated, liked), newest
+        first; pass `nextCursor` as `cursor` for older rows (`limit` 1-100, default 30).
+        Example: listUserActivity({ name: "julien-c", limit: 20 }).
         """
 
 class Prv_humana_directory(Protocol):
@@ -136200,6 +136526,26 @@ class Prv_merriam_webster(Protocol):
         date so getWordOfTheDay can open it.
         """
 
+    async def listGames(self, args: Prv_merriam_webster_MerriamWebsterNoArgs_In | None = None, /) -> Prv_merriam_webster_MerriamWebsterGames_Out:
+        """Lists Merriam-Webster's word games and quizzes (Quordle, Blossom, vocabulary quizzes and
+        more), with a description and link for each.
+        """
+
+    async def listSlang(self, args: Prv_merriam_webster_MerriamWebsterSlangArgs_In | None = None, /) -> Prv_merriam_webster_MerriamWebsterSlangPage_Out:
+        """Lists entries from Merriam-Webster's slang dictionary, with a short meaning for each,
+        one page at a time.
+        """
+
+    async def listTrendingWords(self, args: Prv_merriam_webster_MerriamWebsterNoArgs_In | None = None, /) -> Prv_merriam_webster_MerriamWebsterTrending_Out:
+        """Lists the words people are looking up most on Merriam-Webster right now, for the
+        dictionary and the thesaurus.
+        """
+
+    async def listWordsByYear(self, args: Prv_merriam_webster_MerriamWebsterYearArgs_In, /) -> Prv_merriam_webster_MerriamWebsterYearWords_Out:
+        """Lists the words whose first known use is a given year, from Merriam-Webster's Time
+        Traveler.
+        """
+
     async def thesaurus(self, args: Prv_merriam_webster_MerriamWebsterWordArgs_In, /) -> Prv_merriam_webster_MerriamWebsterThesaurus_Out:
         """Looks a word up in the Merriam-Webster thesaurus and returns each sense's meaning with
         its synonyms and antonyms.
@@ -140785,6 +141131,13 @@ class Prv_pike13(Protocol):
         getSchedule returned, using a plan or pass they already hold. When Pike13 refuses
         (plan_required, credit_card_required, full) it returns booked:false with the reasons and
         buys nothing. Needs the caller signed in to Pike13.
+        """
+
+    async def bookAppointment(self, business: str, serviceId: float | str, options: Prv_pike13_Pike13BookAppointmentOptions_In, opts: ConnectionOption | None = None, /) -> Prv_pike13_Pike13BookAppointmentResult_u0_Out | Prv_pike13_Pike13BookAppointmentResult_u1_Out:
+        """Holds an open appointment slot getAppointmentAvailability returned for the signed-in
+        caller and returns a checkout handoff the person opens to confirm it; Bowmark never
+        confirms or pays. When Pike13 refuses it returns booked:false with the reasons. Needs
+        the caller signed in to Pike13.
         """
 
     async def cancelVisit(self, business: str, visitId: float | str, opts: ConnectionOption | None = None, /) -> Prv_pike13_Pike13CancelResult_Out:
@@ -148335,6 +148688,22 @@ class Prv_start_gg(Protocol):
         searchTournaments' videogameIds.
         """
 
+class Prv_statcan_gc_ca(Protocol):
+    """Statistics Canada open data (Web Data Service): find a table (population, CPI, labour
+    force, trade), list its dimensions, read the latest values of a series.
+    """
+
+    async def searchTables(self, args: Prv_statcan_gc_ca_StatcanSearchArgs_In, /) -> Prv_statcan_gc_ca_StatcanSearchResult_Out:
+        """Find Statistics Canada data tables by title words (population, CPI, labour force,
+        trade).
+        """
+
+    async def getTable(self, args: Prv_statcan_gc_ca_StatcanGetTableArgs_In, /) -> Prv_statcan_gc_ca_StatcanTableDetail_Out:
+        """A table's dimensions and their member ids (e.g. geography, product), to pick a series."""
+
+    async def getLatestValues(self, args: Prv_statcan_gc_ca_StatcanLatestArgs_In, /) -> Prv_statcan_gc_ca_StatcanLatestResult_Out:
+        """The latest N values of one series in a table, chosen by member ids per dimension."""
+
 class Prv_state_gov(Protocol):
     """U.S. State Department: travel advisories, country pages, press releases, briefings,
     officials and published reports.
@@ -153355,9 +153724,10 @@ class Prv_usps(Protocol):
         """Post Offices near a 5-digit ZIP, from USPS's Post Office locator: name, address, phone,
         distance in miles, parking, service codes and hours by service, nearest first. Optional
         `radiusMiles` (default 10, applied to the distances returned) and `limit` (default 20).
-        ZIP only for now: city/state and street-address searches are refused until built. Needs
-        no key; the search is typed into the locator page in a real browser, and USPS answers it
-        on some loads only, so a call can fail after several fresh browsers.
+        City + state (and street address) searches are resolved to a ZIP first (zippopotam,
+        Census geocoder), then searched like a ZIP. Needs no key; the search is typed into the
+        locator page in a real browser, and USPS answers it on some loads only, so a call can
+        fail after several fresh browsers.
         """
 
     async def findCitiesByZip(self, args: Prv_usps_findCitiesByZip_args_In, /) -> Prv_usps_uspsCitiesByZip_Out:
@@ -159188,6 +159558,7 @@ class BowmarkProviders(Protocol):
     stackoverflow: Prv_stackoverflow
     starlighthomes: Prv_starlighthomes
     start_gg: Prv_start_gg
+    statcan_gc_ca: Prv_statcan_gc_ca
     state_gov: Prv_state_gov
     statefarm: Prv_statefarm
     statista: Prv_statista
