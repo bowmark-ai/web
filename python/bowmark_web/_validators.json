@@ -1,5 +1,5 @@
 {
-  "version": "f3d64c15512e32df62745ad98053ca06c7a69e69c309691691fadc22232b9ae8",
+  "version": "7f5dc0e68229cc007ee7c7dcd07bc797565cbba90a63e7c61729cf5d2d4aeb3c",
   "units": {
     "address_validation": {
       "defs": {
@@ -120407,6 +120407,30 @@
         "confirmSignup": "f0f3a1b99a08208e"
       }
     },
+    "providers.levels_fyi": {
+      "defs": {},
+      "functions": {
+        "getCompanyPay": [
+          {
+            "name": "role",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "company",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "getCompanyPay": "6e7b56858d1c3975"
+      }
+    },
     "providers.lever": {
       "defs": {},
       "functions": {
@@ -153184,6 +153208,21 @@
               "optional": true
             }
           ]
+        },
+        "UpdateAccountProfileArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "fields",
+              "schema": {
+                "k": "record",
+                "value": {
+                  "k": "string"
+                }
+              },
+              "optional": false
+            }
+          ]
         }
       },
       "functions": {
@@ -153195,6 +153234,32 @@
               "name": "SubscribeToNewsletterArgs"
             },
             "optional": false
+          }
+        ],
+        "updateAccountProfile": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "UpdateAccountProfileArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
           }
         ],
         "getAccount": [
@@ -153291,19 +153356,20 @@
         ]
       },
       "digests": {
-        "subscribeToNewsletter": "de08e57ed59fa348",
-        "getAccount": "8d9e98219d5f4cbc",
-        "listLatestNews": "d691ab4e409b73d1",
-        "getArticle": "f73b788f703779b8",
-        "listSectionArticles": "f496ba040e9058c3",
-        "listScoopFeed": "d691ab4e409b73d1",
-        "listVideos": "5becf7aee48ef62b",
-        "getVideo": "44b726306bc12abf",
-        "searchArticles": "8a7a20eda0e14723",
-        "listSections": "e9cf97406507c0a5",
-        "getCelebrity": "7000c45e2d7f32bc",
-        "searchCelebrities": "c23f965cffd335c6",
-        "getGallery": "68c450f41e9ec985"
+        "subscribeToNewsletter": "2d1de4ac768cdf15",
+        "updateAccountProfile": "78ab4232ad420fea",
+        "getAccount": "354b848b5ac5cc64",
+        "listLatestNews": "276324892f318f1e",
+        "getArticle": "17cbc11fe6012883",
+        "listSectionArticles": "437f25400224bc34",
+        "listScoopFeed": "276324892f318f1e",
+        "listVideos": "8872fc90416d2cae",
+        "getVideo": "4fdf83992e3896f1",
+        "searchArticles": "0f3fe0bd40dca188",
+        "listSections": "3a805a7cd0861c81",
+        "getCelebrity": "dfa704cdffa66c8c",
+        "searchCelebrities": "63597103e3ce7423",
+        "getGallery": "64ac5b1f5c536979"
       }
     },
     "providers.perennialsandsutherland": {

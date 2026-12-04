@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: f3d64c15512e32df62745ad98053ca06c7a69e69c309691691fadc22232b9ae8
-# 103 capabilities, 1086 providers, 6779 typed functions, 20 refused.
+# Manifest version: 7f5dc0e68229cc007ee7c7dcd07bc797565cbba90a63e7c61729cf5d2d4aeb3c
+# 103 capabilities, 1087 providers, 6781 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -55565,6 +55565,24 @@ class Prv_letterboxd_confirmSignup_return_u3_Out(TypedDict):
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
 
+class Prv_levels_fyi_levelsPay_Out(TypedDict):
+    scope: Literal["company"] | Literal["market"]
+    company: str | None
+    jobFamily: str
+    url: str
+    currency: str
+    period: Literal["YEARLY"]
+    baseSalary: Prv_levels_fyi_levelsSpread_Out
+    totalCompensation: Prv_levels_fyi_levelsSpread_Out
+    sampleSize: float | None
+
+class Prv_levels_fyi_levelsSpread_Out(TypedDict):
+    p10: float | None
+    p25: float | None
+    p50: float | None
+    p75: float | None
+    p90: float | None
+
 class Prv_lever_LeverBoard_Out(TypedDict):
     site: str
     boardUrl: str
@@ -69553,6 +69571,9 @@ class Prv_people_SubscribeToNewsletterResult_Out(TypedDict):
     email: str
     subscribed: list[str]
     confirmed: bool
+
+class Prv_people_UpdateAccountProfileArgs_In(TypedDict):
+    fields: Mapping[str, str]
 
 class Prv_people_PeopleAccount_Out(TypedDict):
     url: str
@@ -134203,6 +134224,20 @@ class Prv_letterboxd(Protocol):
         `code`, the email's verification `link`, or the person's `phone`.
         """
 
+class Prv_levels_fyi(Protocol):
+    """What people report being paid in a tech, finance, business or engineering job, at one
+    employer or across all of them, from Levels.fyi. Takes a job title and optionally the
+    employer.
+    """
+
+    async def getCompanyPay(self, role: str, company: str | None = None, /) -> Prv_levels_fyi_levelsPay_Out | None:
+        """What people report being paid in a job family, live: at one employer when it has
+        reports, else across all employers. Takes the job title and optionally the employer.
+        Returns yearly base salary and total compensation percentiles with the page they came
+        from, or null for a title that is not a Levels.fyi job family (mostly tech, finance,
+        business and engineering roles).
+        """
+
 class Prv_lever(Protocol):
     """Every published job on a company's Lever board (jobs.lever.co) — title, location, team,
     workplace type, pay range when posted — live off Lever's own public Postings API.
@@ -141524,6 +141559,12 @@ class Prv_people(Protocol):
         """Signs an email address up for People newsletters through the site's own sign-up dialog.
         Pass newsletters as titles (e.g. 'People News', 'Royals'); omit it for the dialog's
         defaults (all seven). A write: use an address you own.
+        """
+
+    async def updateAccountProfile(self, args: Prv_people_UpdateAccountProfileArgs_In, opts: ConnectionOption | None = None, /) -> Prv_people_PeopleAccount_Out:
+        """Changes the signed-in caller's People account profile text fields on /account/settings.
+        Pass fields as { <field name from getAccount>: new value }; returns the page's fields as
+        re-read after saving.
         """
 
     async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_people_PeopleAccount_Out:
@@ -159906,6 +159947,7 @@ class BowmarkProviders(Protocol):
     legacyhomesal: Prv_legacyhomesal
     leginfo_legislature_ca_gov: Prv_leginfo_legislature_ca_gov
     letterboxd: Prv_letterboxd
+    levels_fyi: Prv_levels_fyi
     lever: Prv_lever
     lichess: Prv_lichess
     lime: Prv_lime

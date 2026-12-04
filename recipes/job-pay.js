@@ -15,6 +15,7 @@
 //                         "linkedin"  the employer's own published range on LinkedIn
 //                         "market"    salary reports for the role in that city (an estimate)
 //                         "government" official wage statistics for the occupation in that state (an estimate)
+//                         "levels"    what employees report being paid in tech, finance and business roles, at that employer when it has reports (an estimate)
 //                       Default: all
 //
 // Run it through the recipe endpoint:
@@ -25,12 +26,14 @@
 //   jobs   one row per job you sent, in order:
 //          { job, pay, found[], checked[], warnings[] }
 //          pay     the best figure: posted pay first (the employer's own), else the market
-//                  estimate; { min, max, period, currency, kind: "posted" | "estimate", source } or null
+//                  estimate; { min, max, period, currency, kind: "posted" | "estimate", source, url } or null
 //          found   every figure found: { source, kind, min, max, median?, period, currency, url?, reports? }
+//                  period is always one of HOURLY, DAILY, WEEKLY, MONTHLY, YEARLY; currency an ISO code;
+//                  a posted figure always carries the url it was read from
 //          checked which sources were asked for this job
 //   warnings everything that made the answer less than whole
 
-const SOURCES = ["posting", "indeed", "linkedin", "market", "government"];
+const SOURCES = ["posting", "indeed", "linkedin", "market", "government", "levels"];
 const text = (v) => (typeof v === "string" ? v.trim() : "");
 const jobs = Array.isArray(input.jobs) ? input.jobs : [];
 if (jobs.length === 0) {
@@ -79,12 +82,26 @@ const titleMatch = (a, b) => {
   for (const w of x) if (y.has(w)) common++;
   return common / Math.min(x.size, y.size);
 };
-const PERIOD = { hr: "HOURLY", hour: "HOURLY", hourly: "HOURLY", yr: "YEARLY", year: "YEARLY", yearly: "YEARLY", annual: "YEARLY", mo: "MONTHLY", month: "MONTHLY", monthly: "MONTHLY", wk: "WEEKLY", week: "WEEKLY", weekly: "WEEKLY", day: "DAILY", daily: "DAILY" };
-const periodOf = (p) => (p ? PERIOD[String(p).toLowerCase().replace(/^per_?/, "")] ?? String(p).toUpperCase() : null);
+const PERIOD = { hr: "HOURLY", hour: "HOURLY", hourly: "HOURLY", yr: "YEARLY", year: "YEARLY", yearly: "YEARLY", annual: "YEARLY", annually: "YEARLY", mo: "MONTHLY", month: "MONTHLY", monthly: "MONTHLY", wk: "WEEKLY", week: "WEEKLY", weekly: "WEEKLY", day: "DAILY", daily: "DAILY" };
+const PERIODS = new Set(["HOURLY", "DAILY", "WEEKLY", "MONTHLY", "YEARLY"]);
+const periodOf = (p) => {
+  if (!p) return null;
+  const w = String(p).trim().toLowerCase().replace(/^per[\s_-]*/, "");
+  return PERIOD[w] ?? w.toUpperCase();
+};
+// A figure whose site stated no period: the size says it only when unambiguous (the rule the
+// job_posting provider uses): under $500 is hourly, $20,000 and up is yearly, else unreadable.
+const periodBySize = (f) => {
+  const hi = f.max ?? f.min;
+  const lo = f.min ?? f.max;
+  return hi < 500 ? "HOURLY" : lo >= 20000 ? "YEARLY" : null;
+};
 const money = (s) => [...String(s ?? "").matchAll(/\$?\s*([\d,]+(?:\.\d+)?)\s*(k)?/gi)]
   .map((m) => Number(m[1].replace(/,/g, "")) * (m[2] ? 1000 : 1))
   .filter((n) => Number.isFinite(n) && n > 0);
-const round = (n) => (n == null ? null : Math.round(n * 100) / 100);
+// A zero or negative figure is a site's "no value" sentinel (Indeed sends -1 for no maximum), never pay.
+const amount = (n) => (typeof n === "number" && Number.isFinite(n) && n > 0 ? n : null);
+const round = (n) => (amount(n) == null ? null : Math.round(n * 100) / 100);
 
 // The role a market estimate is asked about: the common clinical titles map to the name the
 // salary reports use; anything else is asked as written.
@@ -144,7 +161,7 @@ const fromIndeed = (job) =>
     const q = job.employer ? `${job.title} ${job.employer}` : job.title;
     const rows = await bowmark.providers.indeed.searchJobs(job.location ? { query: q, location: job.location } : { query: q });
     return rows
-      .filter((r) => r.salary && (r.salary.min != null || r.salary.max != null))
+      .filter((r) => r.salary && (amount(r.salary.min) != null || amount(r.salary.max) != null))
       .filter((r) => !job.employer || sameEmployer(r.company, job.employer))
       .map((r) => ({ r, score: titleMatch(r.title, job.title) }))
       .filter((x) => x.score >= 0.5)
@@ -153,8 +170,8 @@ const fromIndeed = (job) =>
       .map(({ r }) => ({
         source: "indeed",
         kind: "posted",
-        min: round(r.salary.min),
-        max: round(r.salary.max ?? r.salary.min),
+        min: round(amount(r.salary.min) ?? r.salary.max),
+        max: round(amount(r.salary.max) ?? r.salary.min),
         period: periodOf(r.salary.type),
         currency: "USD",
         title: r.title,
@@ -243,8 +260,31 @@ const fromGovernment = (job) =>
     return [];
   });
 
-const READERS = { posting: fromPosting, indeed: fromIndeed, linkedin: fromLinkedin, market: fromMarket, government: fromGovernment };
+// Self-reported yearly base pay for the role, from the employer's own reports when it has them,
+// else across employers. Only roles in tech, finance, business and engineering are covered. An estimate.
+const fromLevels = (job) =>
+  once(`levels|${norm(job.title)}|${norm(job.employer)}`, async () => {
+    const d = await bowmark.providers.levels_fyi.getCompanyPay(job.title, job.employer || undefined);
+    if (!d || d.baseSalary.p10 == null || d.baseSalary.p90 == null) return [];
+    return [{
+      source: "levels",
+      kind: "estimate",
+      min: round(d.baseSalary.p10),
+      max: round(d.baseSalary.p90),
+      median: round(d.baseSalary.p50),
+      period: "YEARLY",
+      currency: d.currency,
+      role: d.jobFamily,
+      employer: d.company,
+      reports: d.sampleSize,
+      url: d.url,
+    }];
+  });
 
+const READERS = { posting: fromPosting, indeed: fromIndeed, linkedin: fromLinkedin, market: fromMarket, government: fromGovernment, levels: fromLevels };
+
+// No per-source deadline: the script isolate has no timers (no setTimeout), so a slow source holds
+// its job until the provider call returns. Speed comes from shared lookups and the PARALLEL pool.
 const one = async (raw, i) => {
   const job = {
     title: text(raw?.title),
@@ -256,35 +296,56 @@ const one = async (raw, i) => {
     return { job, pay: null, found: [], checked: [], warnings: [`jobs[${i}] has no title, so nothing was looked up.`] };
   }
   const warnings = [];
+  let failed = 0;
   const settled = await Promise.all(
     sources.map((s) =>
       READERS[s](job).then(
         (rows) => rows,
         (err) => {
+          failed++;
           warnings.push(`${s}: not checked. ${String(err && err.message ? err.message : err).slice(0, 240)}`);
           return [];
         },
       ),
     ),
   );
-  const found = settled.flat();
+  // A figure with no usable number is not a figure. Every figure leaves in one shape: a canonical
+  // period (a period we cannot read is dropped, never guessed), an ISO currency, and for posted pay
+  // the page it came from (the posting source read job.url itself).
+  const found = [];
+  for (const f of settled.flat()) {
+    if (f.min == null && f.max == null) continue;
+    const period = f.period == null || f.period === "" ? periodBySize(f) : periodOf(f.period);
+    if (!PERIODS.has(period)) {
+      warnings.push(`${f.source}: dropped a figure with a pay period we cannot read ("${f.period}").`);
+      continue;
+    }
+    const url = text(f.url) || (f.source === "posting" ? job.url : null);
+    if (f.kind === "posted" && !url) {
+      warnings.push(`${f.source}: dropped a posted figure with no link to where it was posted.`);
+      continue;
+    }
+    found.push({ ...f, period, currency: /^[A-Za-z]{3}$/.test(text(f.currency)) ? text(f.currency).toUpperCase() : "USD", ...(url ? { url } : {}) });
+  }
   const posted = found.find((f) => f.kind === "posted");
-  const estimate = found.find((f) => f.kind === "estimate");
+  // An estimate built from that employer's own reports beats one for the role in general.
+  const estimate = found.find((f) => f.kind === "estimate" && f.employer) ?? found.find((f) => f.kind === "estimate");
   const best = posted ?? estimate ?? null;
   return {
     job,
     pay: best
-      ? { min: best.min, max: best.max, period: best.period, currency: best.currency, kind: best.kind, source: best.source }
+      ? { min: best.min, max: best.max, period: best.period, currency: best.currency, kind: best.kind, source: best.source, url: best.url ?? null }
       : null,
     found,
     checked: sources,
     warnings,
+    failed,
   };
 };
 
 const results = await Promise.all(jobs.map(one));
 const warnings = results.flatMap((r, i) => r.warnings.map((w) => `jobs[${i}] (${r.job.title || "no title"}): ${w}`));
-if (results.every((r) => r.checked.length > 0 && r.warnings.length >= r.checked.length && r.found.length === 0)) {
+if (results.every((r) => r.checked.length > 0 && r.failed >= r.checked.length && r.found.length === 0)) {
   throw new Error(`No source answered for any job. ${warnings.join(" ")}`);
 }
-return { jobs: results, warnings };
+return { jobs: results.map(({ failed, ...r }) => r), warnings };

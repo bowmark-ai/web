@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,294 sites, generated 2026-12-04.
+# Every website Bowmark covers and the functions it has: 156,295 sites, generated 2026-12-04.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1103,7 +1103,6 @@
 = 59700a15 getDesignStyleQuizQuestions takeDesignStyleQuiz
 = 597ec2db getIntegration searchArticles searchIntegrations
 = 5990aa13 create_crypto_payment#775911fb estimate_landed_cost#85c502cc find_lower_price#530a1587 get_crypto_payment_status#726b74e8 get_services_and_fees#dc40642c get_shipping_rates#ad0177ba get_started#6dd97a6a request_assisted_purchase#c04c8832 request_shipment_quote#54240deb request_us_purchase#992eaa27 track_shipment#e6b64fc8
-= 59d85801 add-salary-submission#00d469c9 get-available-filters#daea6ffc get-company#d14046af get-company-group#b2861ed1 get-company-levels#2bbda892 get-domain-knowledge#1934badc get-job#54cf806e get-job-family#0a0f5cbc get-location#6cc8f10e get-location-stats#1b549951 get-metric-explanation#88585864 get-permissions#e3316c56 get-profile#daea6ffc get-salaries-by-company-level#2e61461d get-salary-percentiles#c227b5b1 get-salary-submission-by-id#87903a31 get-vesting-schedules#0445add0 search-all#6e7c2d38 search-companies#6db1e505 search-companies-by-vesting#1a6b7c1e search-focus-areas#003279f7 search-job-families#d6d5735c search-job-titles#840c951b search-jobs#dadb5161 search-locations#cfe717d7 search-raw-data-points#6c753474 search-role-terms#de3f5249 search-top-companies#1b549951 send-feedback#008f48a4 upload-resume#c3db4114
 = 5a068100 get_entity#94516808 get_relations#08c82b00 list_entities#5ab1703d search#da024d8e
 = 5a14b367 getReview
 = 5a2c0d0c creation_context#5966bae8 read_content#d284ce67 search_creation#d6a500cf
@@ -1700,7 +1699,6 @@
 = 8b5467bd browse_educational_levels#752d642a browse_resource_types#f6a8833c browse_subjects#bff5ea9f find_community#2297109b get_resource#98700547 list_calendar_authors#c1f72b67 list_known_authors#c1f72b67 list_relays#c1f72b67 relay_list_get#52f50b61 relay_stats#c1f72b67 resolve_author#ce3bc751 resolve_publisher#e725895c search_calendar_events#4a9873fd search_content#e88c8915 search_passages#34ed45c7 search_resources#02037576 skos_get_concept#44f196a7 skos_get_vocabulary#185c341f skos_search#359bbdd7
 = 8b814f32 get_booking#0fae3461 get_booking_financials#1e6b284a get_vehicle_handover#b0b16c54 search_bookings#d485b890
 = 8b8c6245 getSampleClosetEstimate
-= 8b990716 getAccount getArticle getCelebrity getGallery getVideo listLatestNews listScoopFeed listSectionArticles listSections listVideos searchArticles searchCelebrities subscribeToNewsletter
 = 8b99ec7d audit_brand_assets#99a82ecf create_generation_prompt#690b5d10 create_quote_post#b6322289 create_social_svg#5cc7bae9 get_brand_guidelines#bf5a47cd get_mcp_status#99a82ecf qa_social_layout#6804267a validate_design_spec#bfd9826c validate_illustrator_svg#f8358e58 validate_one_pager_svg#7bec303d validate_svg_artifact#199b7a45
 = 8bce95f3 account_get_profile#daea6ffc catalog_get_listing#17de948f catalog_list_categories#daea6ffc catalog_search_listings#0918911b delivery_quote_listing#46c64fda listing_add_photos#19a38533 listing_create#ad304b22 listing_crosslist_draft#bbacc6a8 listing_discard_draft#71e46201 listing_resolve_category#6891d319 mark_sold_elsewhere#c8347b91 pricing_get_guide#28d46047 pricing_quote_crosslist#e4688a2d pricing_quote_payout#779f976d seller_list_listings#b2b44b1e seller_list_offers#da0887ff seller_list_sales#daea6ffc seller_relist_listing#ea608715 seller_remove_listing#ea608715 seller_respond_offer#c16d5526 seller_update_listing#97693343 support_create_ticket#e0e7ac53 support_search_help#c69347f2
 = 8bf518bc bookAppointment cancelMyMembership findBusiness getAvailability getBookingRequirements getBusiness getGiftCardOptions getMyProfile joinWaitlist listLocations listMemberships listMyCards listMyMemberships listMyOrders listPackages listReviews listServices listTeam updateMyProfile
@@ -1745,6 +1743,7 @@
 = 8e72ee68 addToPlaylist commentsPage createChannel createPlaylist deleteComment deletePlaylist deleteVideo embeddable findChannel getChannel getDislikes getLiveChat getPlayableStream getPlayback getPlaylist getTranscript getVideo homeFeedPage likeVideo listCaptionTracks listChannelLiveStreams listChannelPlaylists listChannelPosts listChannelShorts listChannelVideos listChapters listCommentReplies listComments listHashtagVideos listHomeFeed listLikedVideos listMyVideos listPlaylistVideos listRelatedVideos listStreamFormats listSubscriptions listWatchHistory listWatchLater markWatched postComment removeFromPlaylist replyToComment search searchWithinChannel setThumbnail subscribeToChannel suggestSearches updatePlaylist updateVideo uploadVideo
 = 8e732967 get_location_rent_trends#f8938cd2 get_market_widget#ddd27343 get_new_project_details_by_projectid#e7de8133 get_project_rent_price#067514fd get_project_rera_details#a76889b3 get_project_transactions#94f78b5e get_rental_detail_by_propertyid#ea7cf55e get_resale_details_by_propertyid#f6f768bb get_similar_projects#dbbcff82 get_similar_projects_by_project_id#c3f3091f resolve_amenity_id#e1c7a818 resolve_project_identity#15cc0d6d search_faq#7eb726ed search_google_fallback#b31cbedf search_new_projects#c0f1d419 search_rent_listings#d35c619f search_resale_listings#d9c83536
 = 8e8f0802 create_app_user#719cbd15 create_app_user_session#9f44e508 create_collection#9c14866e create_project#99a82ecf create_record#1a45dc8d delete_record#0bdd3b27 get_record#0bdd3b27 list_collections#3f9c5c20 list_logs#836ce71f list_records#8d2bf9d5 patch_record#f3940406 update_record#1b90a472
+= 8ea22b18 getAccount getArticle getCelebrity getGallery getVideo listLatestNews listScoopFeed listSectionArticles listSections listVideos searchArticles searchCelebrities subscribeToNewsletter updateAccountProfile
 = 8eb0a689 get_game#3169d4fe get_site_info#a6449078 list_installed_games#f64ddb68 list_live_games#06697b78
 = 8f100436 solicitarCotizacionProyecto#fa8b90aa
 = 8f16b364 get_bracket_details#b6987ee6 get_content_item#f45f5491 get_contest_with_sources#c6cf04ed get_contests_with_streaming_links#5ddf1852 get_detailed_school_overview#c6c196c3 get_organization_schools#8fc754dc get_organization_standings#58979263 get_organization_teams#2a152844 get_school_overview#c6c196c3 get_school_stories#07ca1273 get_state_overview#71a28285 get_team_rankings#89d64a54 get_team_stories#8ef0e4dc health_check#6579a11e load_sblive_info#6579a11e search_brackets#525e46a2 search_content_items#5cc654a8 search_contests#f83a395a search_organizations#2d8bb44d search_rankings#f183a3af search_schools#4da86bce search_standings#94d640fe search_teams#ccdee0bf
@@ -2575,6 +2574,7 @@
 = d5e574a6 search search_shop_policies_and_faqs#42db55b0
 = d5e9cda0 getCabinDetail search
 = d607e6dc CreateAccount#032a9032 SearchProducts#92d02f56 SignIn#7d937506 SignInAtCheckout#276d1d38 SubscribeToNewsletter#e8140e97
+= d60fdbd7 add-salary-submission#00d469c9 get-available-filters#daea6ffc get-company#d14046af get-company-group#b2861ed1 get-company-levels#2bbda892 get-domain-knowledge#1934badc get-job#54cf806e get-job-family#0a0f5cbc get-location#6cc8f10e get-location-stats#1b549951 get-metric-explanation#88585864 get-permissions#e3316c56 get-profile#daea6ffc get-salaries-by-company-level#2e61461d get-salary-percentiles#c227b5b1 get-salary-submission-by-id#87903a31 get-vesting-schedules#0445add0 getCompanyPay search-all#6e7c2d38 search-companies#6db1e505 search-companies-by-vesting#1a6b7c1e search-focus-areas#003279f7 search-job-families#d6d5735c search-job-titles#840c951b search-jobs#dadb5161 search-locations#cfe717d7 search-raw-data-points#6c753474 search-role-terms#de3f5249 search-top-companies#1b549951 send-feedback#008f48a4 upload-resume#c3db4114
 = d62d898c book_ad_campaign#6c4b699a complete_pro_purchase#8c928f36 get_ad_package#99a82ecf get_advertising_policy#99a82ecf get_ai_frontier#3a28661b get_ai_frontier_record#8823cf42 get_article#dbbf5179 get_benchmark_index#f7dbd25c get_campaign_status#b2611b60 get_data_capabilities#99a82ecf get_head_to_head#bb782707 get_head_to_head_leaderboard#436e12f4 get_licensing_catalog#0c59c1db get_licensing_instructions#99a82ecf get_model#bee1c482 get_pro_checkout_status#79eb7df8 get_pro_membership#99a82ecf get_pro_status#99a82ecf get_tech_index#bc751ea0 get_tech_index_evidence#8a466d84 latest_headlines#746b8f1a search_articles#9bae2fea search_head_to_heads#530391e9 search_models#fb8d7fa3 start_pro_checkout#171bcb1a top_stories#99a82ecf
 = d62efe5d cancel_shipment#7d56a6d0 confirm_shipment_delivery#1429bfef confirm_shipment_pickup#1429bfef count_shipment_requests#31aa7d41 create_customs_invoice_line_referential#73fc6978 create_shipment#b308b37b create_shipment_metadata_requests#7c2eaeb0 create_shipment_tracking_points#c683b302 galaxy_search#d829a830 get_attachment_types#84086307 get_carriers#dfa4e358 get_causes#c6a992bc get_content_types#0a881095 get_dangerous_goods#86b83dcd get_document_download_link#32da8764 get_location#d3d2e89a get_metadata_prototypes#f49c176e get_order#e9c23edb get_proof_of_delivery#c941f8d4 get_shipment#684ca6c1 get_shipment_modes#c6a992bc get_shipment_request#a4980f32 get_shipment_tracking#205f4360 get_specificities#bd2c25be list_documents#b32fa165 list_orders#f8892961 list_shipment_metadata#205f4360 list_shipments#ce8de40d replan_shipment_delivery#28b8dd0f replan_shipment_pickup#28b8dd0f search_locations#79368905 search_objects#e3afc7ed send_shipment_message#8505d0a2 set_shipment_driver_truck#af730c20 set_shipment_temperature_range#d4e0a80f update_shipment_metadata#01576e1e upload_shipment_attachments#76a15e76
 = d63ade1d describe_purple#daea6ffc search_purple_content#fc7262c1
@@ -51879,6 +51879,7 @@ apricotlanebismarck.myshopify.com	a9af6443
 apricotmint.myshopify.com	a9af6443
 apricotshop.com.ar	794b8973
 april-coffee-roastery.myshopify.com	a9af6443
+april-international.com	da39a3ee
 april-joy.myshopify.com	a9af6443
 april-madden.myshopify.com	a9af6443
 april-mint.myshopify.com	a9af6443
@@ -102835,7 +102836,7 @@ levellerspress.com	bb34c1bd
 levelo.com.au	bb34c1bd
 levelonefashion.de	4479a458
 levelonegamepub.myshopify.com	a9af6443
-levels.fyi	59d85801
+levels.fyi	d60fdbd7
 levels.io	2c13d0d9
 levelsix.myshopify.com	a9af6443
 levelsure.com	bb34c1bd
@@ -121231,7 +121232,7 @@ peonygarden-and-flowerboutique.myshopify.com	a9af6443
 people-in-print.myshopify.com	a9af6443
 people-loving-nashville.myshopify.com	a9af6443
 people-of-prints.myshopify.com	a9af6443
-people.com	8b990716
+people.com	8ea22b18
 peopledancing.myshopify.com	a9af6443
 peoplefluent.myshopify.com	a9af6443
 peopleforbikes.myshopify.com	a9af6443

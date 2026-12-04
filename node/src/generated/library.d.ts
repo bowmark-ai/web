@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: f3d64c15512e32df62745ad98053ca06c7a69e69c309691691fadc22232b9ae8
-// 103 capabilities, 1086 providers, 6807 typed functions, 20 refused.
+// Manifest version: 7f5dc0e68229cc007ee7c7dcd07bc797565cbba90a63e7c61729cf5d2d4aeb3c
+// 103 capabilities, 1087 providers, 6809 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -85346,6 +85346,45 @@ interface LetterboxdFilmStats {
   }
 }
 
+declare namespace BowmarkProvider_levels_fyi {
+  // ── Levels.fyi — the unit's own declarations, verbatim ──
+interface levelsSpread { // Percentiles of what people reported, a year, USD
+  p10: number | null;
+  p25: number | null;
+  p50: number | null;
+  p75: number | null;
+  p90: number | null;
+}
+
+interface levelsPay {
+  scope: "company" | "market"; // company = reports from that employer; market = every employer
+  company: string | null;
+  jobFamily: string;
+  url: string;
+  currency: string;
+  period: "YEARLY";
+  baseSalary: levelsSpread;
+  totalCompensation: levelsSpread; // Base plus stock plus bonus
+  sampleSize: number | null; // Reports behind the figures
+}
+
+  /**
+   * What people report being paid in a tech, finance, business or engineering job, at one
+   * employer or across all of them, from Levels.fyi. Takes a job title and optionally the
+   * employer.
+   */
+  interface Unit {
+    /**
+     * What people report being paid in a job family, live: at one employer when it has reports,
+     * else across all employers. Takes the job title and optionally the employer. Returns yearly
+     * base salary and total compensation percentiles with the page they came from, or null for a
+     * title that is not a Levels.fyi job family (mostly tech, finance, business and engineering
+     * roles).
+     */
+    getCompanyPay(role: string, company?: string): Promise<levelsPay | null>;
+  }
+}
+
 declare namespace BowmarkProvider_lever {
   // ── Lever — the unit's own declarations, verbatim ──
 interface LeverSalaryRange {
@@ -107519,6 +107558,10 @@ interface PeopleAccount {
   fields: PeopleAccountField[];
 }
 
+interface UpdateAccountProfileArgs {
+  fields: Record<string, string>;
+}
+
   /**
    * People (people.com): celebrity, royals, entertainment, crime and human-interest news —
    * latest stories, full articles, search, section and celebrity topic pages, and galleries.
@@ -107530,6 +107573,13 @@ interface PeopleAccount {
      * seven). A write: use an address you own.
      */
     subscribeToNewsletter(args: SubscribeToNewsletterArgs): Promise<SubscribeToNewsletterResult>;
+
+    /**
+     * Changes the signed-in caller's People account profile text fields on /account/settings. Pass
+     * fields as { <field name from getAccount>: new value }; returns the page's fields as re-read
+     * after saving.
+     */
+    updateAccountProfile(args: UpdateAccountProfileArgs, opts?: ConnectionOption): Promise<PeopleAccount>;
 
     /**
      * Reads the signed-in caller's People account settings page (/account/settings): its form
@@ -635802,6 +635852,7 @@ interface BowmarkProviders {
   legacyhomesal: BowmarkProvider_legacyhomesal.Unit;
   leginfo_legislature_ca_gov: BowmarkProvider_leginfo_legislature_ca_gov.Unit;
   letterboxd: BowmarkProvider_letterboxd.Unit;
+  levels_fyi: BowmarkProvider_levels_fyi.Unit;
   lever: BowmarkProvider_lever.Unit;
   lichess: BowmarkProvider_lichess.Unit;
   lime: BowmarkProvider_lime.Unit;
