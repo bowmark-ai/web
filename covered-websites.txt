@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,284 sites, generated 2026-12-04.
+# Every website Bowmark covers: 156,287 sites, generated 2026-12-04.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -76390,6 +76390,7 @@ fabricmountain.co.uk	Fabric Mountain	6
 fabrico.design	Fabrico	6
 fabricoftheuniverse.com	fabricoftheuniverse.com	16
 fabriconlinestore.com	Fabric Online Store (Preppy Fabric Store)	6
+fabricpandit.com	fabricpandit.com	14
 fabricroot.com	fabricroot.com	16
 fabrics.cl	fabrics.cl	14
 fabricsgalore1.myshopify.com	Fabrics Galore	10
@@ -80137,7 +80138,7 @@ fritidvildmark.se	fritidvildmark.se	14
 friton-design.myshopify.com	Friton Design	10
 fritz-kola.com	fritz-kola.com	14
 fritz-salomon.myshopify.com	Fritz Salomon	10
-fritz.com	fritz.com	14
+fritz.com	fritz.com	1
 fritzhansen.com	fritzhansen.com	14
 fritziauspreussen.de	fritziauspreussen.de	14
 frizzlife.com	frizzlife.com	14
@@ -93016,6 +93017,7 @@ jeko.africa	jeko.africa	6
 jelenew.com	jelenew.com	14
 jelliebend.com	jelliebend.com	14
 jellocandle.myshopify.com	Jello Candle	10
+jelly-beansshop.com	jelly-beansshop.com	14
 jelly-tot.myshopify.com	Jelly Tot	10
 jellyrolls2go.com	Jelly Rolls 2 Go	6
 jellystone-designs-us-wholesale.myshopify.com	Jellystone Designs US Wholesale	10
@@ -113719,7 +113721,7 @@ nutricartel.com	nutricartel.com	14
 nutricircle.co.uk	nutricircle.co.uk	14
 nutricost.com	nutricost.com	14
 nutridentcompany.com	Nutrident	6
-nutridome.pl	nutridome.pl	1
+nutridome.pl	nutridome.pl	16
 nutridyneurope.com	NutriDyn Europe	6
 nutrience-nz.myshopify.com	Nutrience NZ	10
 nutrientelements.com	nutrientelements.com 800-356-6805	10
@@ -126308,6 +126310,7 @@ rolandap.com	RAP DISTRIBUTION SDN BHD	6
 rolandmouret.com	rolandmouret.com	14
 rolandsands.com	rolandsands.com	14
 rolas-closet-9969.myshopify.com	ROLA’S DESIGN STUDIO	10
+rolifeonline.com	rolifeonline.com	1
 roll-hill-au.myshopify.com	Roll & Hill	10
 roll-lux.com	Roll-lux.com	6
 rollcage.com.au	Brown Davis Motorsport	6
@@ -133559,7 +133562,7 @@ smartlagning-butik.myshopify.com	Smartlagning AB	10
 smartless.com	smartless.com	10
 smartline-shop24.myshopify.com	Smartline 24 Shop	10
 smartmarket-01.myshopify.com	smartmarket-01	10
-smartmoms.uk	smartmoms.uk	1
+smartmoms.uk	smartmoms.uk	14
 smartora.co.uk	Smartora Rags & Wipers	6
 smartoys.co.uk	SmarToys	6
 smartpastrychef.com	smartpastrychef.com	1
@@ -143931,7 +143934,7 @@ third-rodeo-brand.myshopify.com	Third Rodeo Brand	10
 third-wave-cafe-lockdown.myshopify.com	Third Wave Cafe	10
 third-wave-cafe.myshopify.com	Third Wave Cafe	10
 third-window-brewing.myshopify.com	Third Window Brewing Company	10
-thirdbaseurban.co.za	thirdbaseurban.co.za	1
+thirdbaseurban.co.za	thirdbaseurban.co.za	14
 thirdcoastcomics.myshopify.com	Third Coast Comics	10
 thirdkindlighting.myshopify.com	Third Kind® lights	10
 thirdlove.com	thirdlove.com	16

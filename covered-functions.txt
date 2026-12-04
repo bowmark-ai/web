@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,284 sites, generated 2026-12-04.
+# Every website Bowmark covers and the functions it has: 156,287 sites, generated 2026-12-04.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -79445,6 +79445,7 @@ fabricmountain.co.uk	bb34c1bd
 fabrico.design	bb34c1bd
 fabricoftheuniverse.com	37007769
 fabriconlinestore.com	bb34c1bd
+fabricpandit.com	da39a3ee
 fabricroot.com	37007769
 fabrics.cl	8b50d914
 fabricsgalore1.myshopify.com	a9af6443
@@ -96071,6 +96072,7 @@ jeko.africa	da39a3ee
 jelenew.com	4479a458
 jelliebend.com	4479a458
 jellocandle.myshopify.com	a9af6443
+jelly-beansshop.com	da39a3ee
 jelly-tot.myshopify.com	a9af6443
 jellyrolls2go.com	bb34c1bd
 jellystone-designs-us-wholesale.myshopify.com	a9af6443
@@ -129363,6 +129365,7 @@ rolandap.com	bb34c1bd
 rolandmouret.com	da39a3ee
 rolandsands.com	da39a3ee
 rolas-closet-9969.myshopify.com	a9af6443
+rolifeonline.com	da39a3ee
 roll-hill-au.myshopify.com	a9af6443
 roll-lux.com	bb34c1bd
 rollcage.com.au	bb34c1bd
