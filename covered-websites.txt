@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,291 sites, generated 2026-12-04.
+# Every website Bowmark covers: 156,293 sites, generated 2026-12-04.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -64411,7 +64411,7 @@ comercialtextilstore.com.br	comercialtextilstore.com.br	8
 comeshopy.com	Comeshopy	6
 cometaplus.it	cometaplus.it	14
 cometchat.com	cometchat.com	54
-cometeer.com	Cometeer	26
+cometeer.com	Cometeer	24
 cometkartsales.com	cometkartsales.com	14
 comfenalco.com	comfenalco.com	10
 comfertil.com	comfertil.com	6
@@ -65508,7 +65508,7 @@ countrymotorsports.com	Country Motorsports	6
 countrynmoregifts.com	countrynmoregifts.com	14
 countryoffroad.com	Country Offroad	6
 countryroad.co.nz	countryroad.co.nz	16
-countryroad.com.au	countryroad.com.au	16
+countryroad.com.au	countryroad.com.au	1
 countrysfamilyreunion.myshopify.com	Country's Family Reunion	10
 countrysidebarns.com	Countryside Barns	6
 countrysidenaturals.myshopify.com	Countryside Naturals	10
@@ -72522,7 +72522,7 @@ ebematsu.myshopify.com	江部松商事	10
 ebenezer-ame-church-online-store.myshopify.com	Ebenezer AME Church Online Store	10
 ebequineperformancetherapy.myshopify.com	EB Equine Performance Therapy	10
 eberhardkunst.myshopify.com	Eberhardkunst	10
-eberjey.com	eberjey.com	1
+eberjey.com	eberjey.com	14
 eberlestock.com	eberlestock.com	16
 eberlestock.myshopify.com	Eberlestock	10
 ebey.pk	Ebey	6
@@ -82781,7 +82781,7 @@ globalextend.de	globalextend.de	14
 globalfinreg.com	globalfinreg.com	8
 globalfoodhub.com	globalfoodhub.com	14
 globalgirlapothecary.myshopify.com	Olivia & Queen	10
-globalhealing.com	globalhealing.com	14
+globalhealing.com	globalhealing.com	1
 globalherbalfarms.com	Global Herbal Farms	6
 globalhorticulture.co.uk	Global Horticulture	6
 globalhutama.co.id	Globalhutama	6
@@ -94453,7 +94453,7 @@ justgolfstuff.ca	justgolfstuff.ca	14
 justgozing.com	JustGoZing - Corporate Gifting Solutions	6
 justgrillinflorida.com	Just Grillin Outdoor Living	6
 justhands-on.tv	justhands-on.tv	6
-justherbs.in	justherbs.in	1
+justherbs.in	justherbs.in	14
 justhorseriders.co.uk	justhorseriders.co.uk	14
 justice-co.myshopify.com	Justice Coalition	10
 justice-rescue.myshopify.com	Justice Rescue	10
@@ -107102,6 +107102,7 @@ mindsteps-inc.myshopify.com	Mindsteps Inc.	10
 mindstop.store	Mindstop Store	6
 mindstrengthbalance.com	Mind Strength Balance	6
 mindstretcher.myshopify.com	Mind Stretcher	10
+mindtecstore.com	mindtecstore.com	14
 mindthenote.myshopify.com	MindTheNote	10
 mindunique.co.za	Mindunique	6
 mindville.ng	Mindville Nigeria Buy Books Online – Business, Christian, Self-Help & Fiction	6
@@ -114164,6 +114165,7 @@ odafuniture.myshopify.com	odamobilya	10
 odaje.com	odaje.com	16
 odcleaningsupplies.ie	OD Cleaning Supplies	6
 odda-magazine.myshopify.com	ODDA MAGAZINE	10
+oddalerts.com	oddalerts.com	22
 oddbunch.ca	oddbunch.ca	14
 oddehaugen.com	ODD E HAUGEN	6
 oddel.co.uk	Oddel	6
@@ -115654,7 +115656,7 @@ organicaecosoaps.com	Organica Eco Soaps	6
 organicandwholesale.com	Nature's Superfoods Store	6
 organication.de	organication.de	14
 organicbasics.com	organicbasics.com	14
-organicbazar.net	organicbazar.net	14
+organicbazar.net	organicbazar.net	1
 organicbeautyiseasy.com	Organic Beauty is Easy	6
 organicblank.com	organicblank.com	14
 organicchoice.co.za	Organic Choice	6
@@ -122674,7 +122676,7 @@ quad-city-storm-team-store-and-pro-shop.myshopify.com	Quad City Storm Team Store
 quad-n-productions.myshopify.com	Quad N Productions	10
 quad-warehouse.com	quad-warehouse.com	14
 quadexpertonline.com	QuadExpert Online	6
-quadlockcase.com	Quad Lock® USA	24
+quadlockcase.com	Quad Lock® USA	11
 quadlockcase.com.au	quadlockcase.com.au	1
 quadlockcase.eu	quadlockcase.eu	14
 quadrae.com.br	quadrae.com.br	8
@@ -134104,7 +134106,7 @@ sodastream.co.il	sodastream.co.il	14
 sodastream.co.nz	sodastream.co.nz	14
 sodastream.co.uk	sodastream.co.uk	14
 sodastream.co.za	sodastream.co.za	14
-sodastream.com	sodastream.com	1
+sodastream.com	sodastream.com	14
 sodastream.com.ar	sodastream.com.ar	14
 sodastream.com.au	sodastream.com.au	14
 sodastream.de	sodastream.de	1
@@ -136221,7 +136223,7 @@ steadily.com	steadily.com	7
 steady-gait-planning.myshopify.com	steady-gait-planning	10
 steady-hands.com	steady-hands.com	14
 steadyclothing.com	steadyclothing.com	14
-steadygarage.com	steadygarage.com	1
+steadygarage.com	steadygarage.com	16
 steak-king.com	steak-king.com	16
 stealcontent.com	stealcontent.com	20
 stealieshop.com	stealieshop.com	14
@@ -150266,7 +150268,7 @@ vipairsoft.myshopify.com	VIPAirsoft Armory	10
 vipashley.myshopify.com	Faithful Intimacy	10
 vipbags.com	vipbags.com	14
 vipbarbersupply.com	vipbarbersupply.com	16
-vipcentre.com	vipcentre.com	14
+vipcentre.com	vipcentre.com	1
 vipcosmetics.com	VIP Cosmetics	6
 vipdigitalpresence.net	vipdigitalpresence.net	14
 vipextra.com	VIPEXTRA	6
@@ -152697,7 +152699,7 @@ wholemeltextract.us	Whole Melt Extract	6
 wholemeltextractstore.com	Whole Melt Extracts Store	6
 wholemeltsshop.com	Official Whole Melts	6
 wholesale-blindbarber.myshopify.com	Blind Barber Wholesale	10
-wholesale-city.com	wholesale-city.com	14
+wholesale-city.com	wholesale-city.com	1
 wholesale-expensive-sprinkles.myshopify.com	Get Baked Supplies Wholesale	10
 wholesale-frosty.myshopify.com	Frosty Wholesale	10
 wholesale-happysprinkles.myshopify.com	HAPPY SPRINKLES | B2B	10

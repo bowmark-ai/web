@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,291 sites, generated 2026-12-04.
+# Every website Bowmark covers and the functions it has: 156,293 sites, generated 2026-12-04.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -110157,6 +110157,7 @@ mindsteps-inc.myshopify.com	a9af6443
 mindstop.store	bb34c1bd
 mindstrengthbalance.com	bb34c1bd
 mindstretcher.myshopify.com	a9af6443
+mindtecstore.com	da39a3ee
 mindthenote.myshopify.com	a9af6443
 mindunique.co.za	bb34c1bd
 mindville.ng	bb34c1bd
@@ -117219,6 +117220,7 @@ odafuniture.myshopify.com	a9af6443
 odaje.com	37007769
 odcleaningsupplies.ie	bb34c1bd
 odda-magazine.myshopify.com	a9af6443
+oddalerts.com	da39a3ee
 oddbunch.ca	4479a458
 oddehaugen.com	bb34c1bd
 oddel.co.uk	bb34c1bd
