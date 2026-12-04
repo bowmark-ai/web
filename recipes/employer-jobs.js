@@ -111,9 +111,9 @@ const idOf = (d) => `${d.name} (${d.state})`;
 if (input.list === true) {
   const PAGE = 50;
   const words = (typeof input.search === "string" ? input.search : "").toLowerCase().split(/\s+/).filter(Boolean);
-  const rows = DIRECTORY.map(idOf)
-    .filter((id) => words.every((w) => id.toLowerCase().includes(w)))
-    .sort((a, b) => a.localeCompare(b));
+  const rows = DIRECTORY.filter((d) => words.every((w) => idOf(d).toLowerCase().includes(w))).sort((a, b) =>
+    idOf(a).localeCompare(idOf(b)),
+  );
   const pages = Math.max(1, Math.ceil(rows.length / PAGE));
   const page = Math.min(Math.max(1, Number.parseInt(String(input.page ?? "1"), 10) || 1), pages);
   return {

@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,118 sites, generated 2026-12-04.
+# Every website Bowmark covers: 156,120 sites, generated 2026-12-04.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -45390,7 +45390,7 @@ aggpo.com	AGGPO	6
 aggressive-soccer.myshopify.com	Aggressive Soccer	10
 aggronautix.com	AGGRONAUTIX	6
 aghanim.com	aghanim.com	4
-aghanoorbridal.com	aghanoorbridal.com	14
+aghanoorbridal.com	aghanoorbridal.com	1
 aghasarkissian.com	Aghasarkissian	6
 agi-automation.com	American Grippers Inc.	6
 agilebits.myshopify.com	AgileBits Inc.	10
@@ -58552,7 +58552,7 @@ burga.no	burga.no	14
 burga.pl	burga.pl	1
 burga.pt	burga.pt	14
 burga.se	burga.se	14
-burga.sg	burga.sg	14
+burga.sg	burga.sg	1
 burga.tw	burga.tw	14
 burga.us	burga.us	1
 burgenerstrength.myshopify.com	Burgener Strength	10
@@ -78338,7 +78338,7 @@ fla.gs	FLA.GS - Florida Golf Studios	10
 flabber.nl	flabber.nl	1
 flabelus.com	flabelus.com	16
 flack-manor-brewery.myshopify.com	Flack Manor Brewery	10
-fladenfishing.se	fladenfishing.se	1
+fladenfishing.se	fladenfishing.se	14
 flag-football-life.myshopify.com	Flag Football Life	10
 flagandanthem.com	flagandanthem.com	16
 flagcurrencies.myshopify.com	Add Flags to Your Currency Converter	10
@@ -79831,7 +79831,7 @@ freedomtraininternational.myshopify.com	Freedom Train International	10
 freedomtree.in	freedomtree.in	14
 freedrinkingwater.com	freedrinkingwater.com	14
 freedroptest.myshopify.com	FreeDropTest	8
-freedsbakery.com	freedsbakery.com	1
+freedsbakery.com	freedsbakery.com	16
 freefallindustries.myshopify.com	freefallindustries	10
 freefallsurfindustries.com	Freefall Surf Industries	6
 freeflyapparel.com	freeflyapparel.com	14
@@ -91765,6 +91765,7 @@ isla-vista-worship.myshopify.com	Isla Vista Worship	10
 isla.ph	ISLA.PH	10
 islah-la.myshopify.com	Islah LA	10
 islamarchive.cc	islamarchive.cc	17
+islamenc.com	islamenc.com	7
 islamghar.pk	Online Islamic Store	6
 islamicimpressions.myshopify.com	Islamic Impressions	10
 islamicwallartstore.com	islamicwallartstore.com	16
@@ -102219,6 +102220,7 @@ lukewessman.myshopify.com	lukewessman	10
 lukewinslowking.myshopify.com	Luke Winslow-King	10
 lukieelou.com	lukieelou.com	14
 luksusbaby.dk	luksusbaby.dk	16
+luksusbaby.no	luksusbaby.no	14
 luku.co.ke	LUKU	6
 lukzer.com	lukzer.com	14
 lulabeauty.co	lulabeauty.co	14
@@ -118361,7 +118363,7 @@ pet-fxproducts.myshopify.com	Pet-FX	10
 pet-hates-toys.myshopify.com	Pet Hates Toys	10
 pet-meadow-texas.myshopify.com	Pet Meadow Texas	10
 pet-meadow.myshopify.com	Pet Meadow	10
-pet-printed.com	pet-printed.com	14
+pet-printed.com	pet-printed.com	1
 pet-professional-guild.myshopify.com	Pet Professional Guild	10
 pet-shop-ds.myshopify.com	BestPaw	10
 pet-supermarket.co.uk	pet-supermarket.co.uk	1
@@ -135950,7 +135952,7 @@ startupaid.com	Start Up Aid	6
 startupbuffer.com	startupbuffer.com	4
 startupcandycompany.myshopify.com	Startup Candy Co.	10
 startupfashion.com	StartUp FASHION	6
-startuphub.ai	startuphub.ai	82
+startuphub.ai	startuphub.ai	84
 startupworldcup.io	startupworldcup.io	10
 startvintage.com	StartVintage: your vintage design boutique	6
 starvinarvins.myshopify.com	My Store	10
@@ -141927,7 +141929,7 @@ theconvoy.myshopify.com	theConvoy	10
 thecookiecountess.com	thecookiecountess.com	14
 thecooling.myshopify.com	Good Cooling Kühlgeräte	10
 thecoolrepublic.com	thecoolrepublic.com	14
-thecoop.com	thecoop.com	16
+thecoop.com	thecoop.com	1
 thecoopschool.myshopify.com	The Co-Op School	10
 thecooshed.myshopify.com	thecooshed	10
 thecope.ie	thecope.ie	14

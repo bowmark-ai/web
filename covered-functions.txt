@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,118 sites, generated 2026-12-04.
+# Every website Bowmark covers and the functions it has: 156,120 sites, generated 2026-12-04.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -94820,6 +94820,7 @@ isla-vista-worship.myshopify.com	a9af6443
 isla.ph	a9af6443
 islah-la.myshopify.com	a9af6443
 islamarchive.cc	e6e69567
+islamenc.com	da39a3ee
 islamghar.pk	bb34c1bd
 islamicimpressions.myshopify.com	a9af6443
 islamicwallartstore.com	37007769
@@ -105274,6 +105275,7 @@ lukewessman.myshopify.com	a9af6443
 lukewinslowking.myshopify.com	a9af6443
 lukieelou.com	da39a3ee
 luksusbaby.dk	37007769
+luksusbaby.no	da39a3ee
 luku.co.ke	bb34c1bd
 lukzer.com	4479a458
 lulabeauty.co	da39a3ee
