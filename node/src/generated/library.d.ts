@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 44e1dad0b6b40e2b529c689cb3db3d9fd9f23aad74ff00702f3b20710dbefd80
-// 103 capabilities, 1089 providers, 6828 typed functions, 20 refused.
+// Manifest version: dccdb59f861463b55d672944588340ec68c57b2d58a291cbb73f6c27d8c7cfad
+// 103 capabilities, 1092 providers, 6836 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -3329,7 +3329,7 @@ interface CompanyJob {
   id: string | null;
   shift: string[]; // shifts the title or department names: "day" | "night" | "evening" | "rotating" | "weekend" | "prn" | "part-time"; [] when none
   requiresAccountToApply: boolean | null; // true for Workday and Taleo apply links; null when the posting does not say, never false
-  source: string; // which ATS: "greenhouse" | "lever" | "ashby" | "workable" | "smartrecruiters" | "recruitee" | "workday" | "teamtailor" | "bamboohr" | "rippling" | "personio" | "breezyhq" | "phenom" | "taleo" | "icims" | "oracle_recruiting" | "jibe" | "healthcaresource" | "radancy"
+  source: string; // which ATS: "greenhouse" | "lever" | "ashby" | "workable" | "smartrecruiters" | "recruitee" | "workday" | "teamtailor" | "bamboohr" | "rippling" | "personio" | "breezyhq" | "phenom" | "taleo" | "icims" | "oracle_recruiting" | "jibe" | "healthcaresource" | "radancy" | "infor_cloudsuite"
 }
 
 interface CompanyJobsResult {
@@ -30247,6 +30247,98 @@ interface CarawayQuizResult {
   }
 }
 
+declare namespace BowmarkProvider_cardkingdom {
+  // ── Card Kingdom — the unit's own declarations, verbatim ──
+interface CardKingdomConditionPrice {
+  price: number | null; // USD; null when not priced
+  quantity: number; // copies in stock in this condition
+}
+
+interface CardKingdomCard {
+  id: number;
+  sku: string;
+  name: string;
+  variation: string | null; // e.g. Borderless, Showcase; null for the plain printing
+  edition: string;
+  foil: boolean;
+  priceUsd: number | null; // retail price, best condition listed
+  inStock: number; // copies in stock across conditions
+  buylistPriceUsd: number | null; // what Card Kingdom pays per copy
+  buylistQuantity: number; // copies the buylist currently wants
+  conditions: { nm: CardKingdomConditionPrice; ex: CardKingdomConditionPrice; vg: CardKingdomConditionPrice; g: CardKingdomConditionPrice } | null;
+  scryfallId: string | null;
+  url: string;
+}
+
+interface CardKingdomSealed {
+  id: number;
+  name: string;
+  edition: string;
+  priceUsd: number | null;
+  inStock: number;
+  buylistPriceUsd: number | null;
+  buylistQuantity: number;
+  shipsInternationally: boolean;
+  url: string;
+}
+
+interface CardKingdomCardSearch {
+  query: string; // card name, full or partial
+  edition?: string; // substring of the edition name, e.g. "Modern Horizons"
+  foil?: boolean; // true foils only, false non-foils only; omit for both
+  inStockOnly?: boolean;
+  limit?: number; // rows per page, default 25, max 200
+  page?: number; // 1-based page of the ranked matches, default 1
+}
+
+interface CardKingdomSealedSearch {
+  query: string;
+  edition?: string;
+  inStockOnly?: boolean;
+  limit?: number; // rows per page, default 25, max 200
+  page?: number; // 1-based page of the ranked matches, default 1
+}
+
+interface CardKingdomCardPage {
+  results: CardKingdomCard[];
+  total: number | null; // every match, across pages
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[]; // names the next-page call when more matches exist
+}
+
+interface CardKingdomSealedPage {
+  results: CardKingdomSealed[];
+  total: number | null; // every match, across pages
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[]; // names the next-page call when more matches exist
+}
+
+  /**
+   * Card Kingdom's Magic: The Gathering prices: search singles and sealed product for retail
+   * price, stock, per-condition prices and what its buylist pays.
+   */
+  interface Unit {
+    /**
+     * Searches every Magic: The Gathering single Card Kingdom sells by card name, optionally
+     * narrowed by edition, foil and in-stock. Each result has the edition, foil flag, retail price
+     * and stock, NM/EX/VG/G condition prices and stock, the buylist price Card Kingdom pays and
+     * how many it wants, the Scryfall id and the product URL.
+     */
+    searchCards(args: string | CardKingdomCardSearch): Promise<CardKingdomCardPage>;
+
+    /**
+     * Searches Card Kingdom's sealed Magic: The Gathering products (booster boxes, packs, bundles,
+     * decks) by name, with retail price, stock, buylist price and quantity wanted, and the product
+     * URL.
+     */
+    searchSealed(args: string | CardKingdomSealedSearch): Promise<CardKingdomSealedPage>;
+  }
+}
+
 declare namespace BowmarkProvider_cardratings {
   // ── CardRatings — the unit's own declarations, verbatim ──
 interface CardratingsEarnRate {
@@ -50565,6 +50657,26 @@ interface ImpactCounters {
   readAt: string; // ISO time the counters were read; they tick up live
 }
 
+interface SearchArgs {
+  query: string;
+  page?: number;
+}
+
+interface SearchResult {
+  position: number; // 1-based rank across pages
+  title: string;
+  url: string;
+  site: string | null; // Origin shown under the title
+  snippet: string | null;
+}
+
+interface SearchResults {
+  query: string;
+  page: number;
+  results: SearchResult[];
+  hasMore: boolean; // A Next button is offered
+}
+
 interface PlantingProjectsArgs {
   page?: number;
 }
@@ -50621,6 +50733,12 @@ interface FinancialReport {
    * image, news and video search, AI Chat, weather and the tree-planting reports are queued).
    */
   interface Unit {
+    /**
+     * Ecosia web search: ranked results (title, link, site, snippet) for a query, 10 per page. A
+     * real browser load, so expect 20-50 s.
+     */
+    search(args: SearchArgs): Promise<SearchResults>;
+
     /**
      * Ecosia's live homepage counters: total trees planted and euros dedicated to climate action.
      * A real browser load, so expect 15-40 s.
@@ -76682,6 +76800,48 @@ interface ListBookmarksResult {
      * listAuthors slug.
      */
     getAuthorArticles(args: GetAuthorArticlesArgs): Promise<GetAuthorArticlesResult>;
+  }
+}
+
+declare namespace BowmarkProvider_infor_cloudsuite {
+  // ── Infor CloudSuite HCM job boards — the unit's own declarations, verbatim ──
+interface InforCloudSuiteJob {
+  id: string; // requisition number, e.g. "94250"
+  title: string;
+  location: string | null; // e.g. "Fort Myers, FL"
+  category: string | null; // e.g. "Physician"
+  workType: string | null; // the board's code, e.g. "FT"
+  postedAt: string | null; // ISO day, e.g. "2026-06-11"
+  url: string; // the posting's own page
+}
+
+interface InforCloudSuiteBoard {
+  boardUrl: string; // the candidate job-search page
+  total: number; // jobs read: the board sends no count
+  jobs: InforCloudSuiteJob[];
+  warnings: string[];
+}
+
+interface InforCloudSuiteListOptions {
+  query?: string; // the board's fuzzy keyword filter; also returns near titles
+  maxJobs?: number; // default 200, at most 1000
+}
+
+  /**
+   * Open jobs on a hospital's Infor CloudSuite HCM job board
+   * (css-{tenant}-prd.inforcloudsuite.com, e.g. Lee Health, Lakeland Regional) — title,
+   * location, category, work type, posted day and posting link, live off the board's own JSON
+   * list, with its keyword filter.
+   */
+  interface Unit {
+    /**
+     * Open jobs on one Infor CloudSuite HCM job board, live, until `maxJobs` (default 200, at most
+     * 1000), 20 a page. `company` is the board URL
+     * ("https://css-leememorial-prd.inforcloudsuite.com/hcm/Jobs/form/JobBoard(1000,EXTERNAL).JobSearchCompositeForm?csk.JobBoard=EXTERNAL&csk.HROrganization=1000");
+     * `query` is the board's fuzzy keyword filter (it also returns near titles). The board sends
+     * no count, so `total` is the jobs read. Throws, caller-fixable, when the URL names no board.
+     */
+    listJobs(company: string, options: InforCloudSuiteListOptions): Promise<InforCloudSuiteBoard>;
   }
 }
 
@@ -107292,6 +107452,89 @@ interface PaypalServiceStatus {
   }
 }
 
+declare namespace BowmarkProvider_pcpartpicker {
+  // ── PCPartPicker — the unit's own declarations, verbatim ──
+interface PcppSearchHit {
+  id: string; // Part id, e.g. "BCGbt6"; pass it or url to getPart
+  name: string;
+  url: string;
+  imageUrl: string | null;
+  price: number | null; // Lowest listed price, USD
+  priceText: string | null;
+  merchant: string | null; // Retailer of that lowest price, e.g. "amazon"
+}
+
+interface PcppSearchResult {
+  query: string;
+  results: PcppSearchHit[];
+}
+
+interface PcppPartRow {
+  id: string;
+  name: string;
+  url: string;
+  imageUrl: string | null;
+  price: number | null;
+  priceText: string | null;
+  stars: number | null; // Star display, rounded to the half star
+  ratingCount: number | null;
+  specs: Record<string, string>; // Spec label → value, as the site prints it
+}
+
+interface PcppListResult {
+  category: string;
+  parts: PcppPartRow[];
+}
+
+interface PcppOffer {
+  merchant: string;
+  basePrice: number | null;
+  promo: string | null;
+  shipping: string | null;
+  tax: string | null;
+  availability: string | null;
+  inStock: boolean;
+  totalPrice: number | null;
+  totalPriceText: string | null;
+}
+
+interface PcppPart {
+  id: string;
+  name: string;
+  url: string;
+  category: string | null;
+  rating: number | null; // Average rating out of 5
+  ratingCount: number | null;
+  specs: Record<string, string>; // Spec label → value, as the site prints it
+  offers: PcppOffer[];
+  lowestPrice: number | null; // Lowest in-stock total price
+}
+
+  /**
+   * PC parts on PCPartPicker: search parts, list a category (GPU, CPU, RAM…) with specs and
+   * prices, and compare every retailer's price for one part.
+   */
+  interface Unit {
+    /**
+     * Reads one PCPartPicker part page: full specifications, rating, and every retailer's base,
+     * shipping and total price with stock status.
+     */
+    getPart(partUrlOrId: string): Promise<PcppPart>;
+
+    /**
+     * Lists the first page of a PCPartPicker part category (video-card, cpu, memory, …) with each
+     * part's key specs, price and rating.
+     */
+    listParts(category: string): Promise<PcppListResult>;
+
+    /**
+     * Searches PCPartPicker's parts catalog by keyword and returns matching parts with their
+     * lowest listed price.
+     */
+    searchParts(query: string): Promise<PcppSearchResult>;
+  }
+}
+
 declare namespace BowmarkProvider_peek {
   // ── Peek — the unit's own declarations, verbatim ──
 interface PeekSearchRegionsArgs {
@@ -137112,11 +137355,36 @@ interface teslaLocations {
   locations: teslaLocation[];
 }
 
+interface teslaModel {
+  code: string;
+  name: string;
+  designUrl: string;
+  newInStock: number;
+  fromPrice: number | null;
+  currency: string | null;
+  trims: string[];
+}
+
+interface teslaListModelsArgs {
+  zip: string;
+}
+
+interface teslaModels {
+  models: teslaModel[];
+}
+
   /**
    * Tesla: new and used inventory, configurator prices, Superchargers and stores, trip planning,
    * support, the Tesla Shop, and a signed-in owner's cars and orders.
    */
   interface Unit {
+    /**
+     * Lists the five Tesla models (Model 3, Y, S, X, Cybertruck) with their configurator code and
+     * design-page URL, plus what is new in stock near a US ZIP: count, cheapest price and the
+     * trims on hand.
+     */
+    listModels(args: teslaListModelsArgs): Promise<teslaModels>;
+
     /**
      * Finds Tesla Superchargers, stores, service and delivery centers nearest a US ZIP (the Find
      * Us map's own get-locations list), with distance in miles. Filter by type, e.g. supercharger,
@@ -635944,6 +636212,7 @@ interface BowmarkProviders {
   capitalone: BowmarkProvider_capitalone.Unit;
   capitaloneshopping: BowmarkProvider_capitaloneshopping.Unit;
   caraway: BowmarkProvider_caraway.Unit;
+  cardkingdom: BowmarkProvider_cardkingdom.Unit;
   cardratings: BowmarkProvider_cardratings.Unit;
   careem: BowmarkProvider_careem.Unit;
   carepatrol: BowmarkProvider_carepatrol.Unit;
@@ -636270,6 +636539,7 @@ interface BowmarkProviders {
   imgur: BowmarkProvider_imgur.Unit;
   indeed: BowmarkProvider_indeed.Unit;
   independent: BowmarkProvider_independent.Unit;
+  infor_cloudsuite: BowmarkProvider_infor_cloudsuite.Unit;
   inspirecommunities: BowmarkProvider_inspirecommunities.Unit;
   instacart: BowmarkProvider_instacart.Unit;
   instagram: BowmarkProvider_instagram.Unit;
@@ -636481,6 +636751,7 @@ interface BowmarkProviders {
   pausestudio: BowmarkProvider_pausestudio.Unit;
   pawsup: BowmarkProvider_pawsup.Unit;
   paypal: BowmarkProvider_paypal.Unit;
+  pcpartpicker: BowmarkProvider_pcpartpicker.Unit;
   peek: BowmarkProvider_peek.Unit;
   peerspace: BowmarkProvider_peerspace.Unit;
   people: BowmarkProvider_people.Unit;

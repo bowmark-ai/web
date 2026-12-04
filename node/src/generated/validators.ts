@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 44e1dad0b6b40e2b529c689cb3db3d9fd9f23aad74ff00702f3b20710dbefd80
-// 6800 checked, 20 unchecked.
+// Manifest version: dccdb59f861463b55d672944588340ec68c57b2d58a291cbb73f6c27d8c7cfad
+// 6808 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "44e1dad0b6b40e2b529c689cb3db3d9fd9f23aad74ff00702f3b20710dbefd80",
+  "version": "dccdb59f861463b55d672944588340ec68c57b2d58a291cbb73f6c27d8c7cfad",
   "units": {
     "address_validation": {
       "defs": {
@@ -4031,8 +4031,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "d6f3d0bafb187f06",
-        "atCompany": "cc37060dfac4e581"
+        "search": "fd874e75805dc46c",
+        "atCompany": "ea2c0de35f91966c"
       }
     },
     "kenya_fuel_prices": {
@@ -39276,6 +39276,139 @@ export const VALIDATORS: ValidatorTable = {
         "runCarawayQuiz": "1d370e4a8d82e9ec"
       }
     },
+    "providers.cardkingdom": {
+      "defs": {
+        "CardKingdomCardSearch": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "edition",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "foil",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "inStockOnly",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "CardKingdomSealedSearch": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "edition",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "inStockOnly",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchCards": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "CardKingdomCardSearch"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchSealed": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "CardKingdomSealedSearch"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchCards": "05cba2eb2a35a9e2",
+        "searchSealed": "7179f2ca335293b8"
+      }
+    },
     "providers.cardratings": {
       "defs": {
         "CardratingsCardRef": {
@@ -68805,6 +68938,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "SearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "SuggestArgs": {
           "k": "object",
           "props": [
@@ -68888,6 +69040,16 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchArgs"
+            },
+            "optional": false
+          }
+        ],
         "getImpactCounters": [],
         "suggest": [
           {
@@ -68951,13 +69113,14 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getImpactCounters": "56341022fb40e303",
-        "suggest": "b18cc223071c0191",
-        "listTreeUpdates": "627465ae81bc586c",
-        "getWeather": "7b8f056fabd5e1e9",
-        "listPlantingProjects": "92bef8a90fc5abc4",
-        "listFinancialReports": "a00fb7d2c612dc13",
-        "getFinancialReport": "bca3c105f454ce56"
+        "search": "1deebfd3579fd233",
+        "getImpactCounters": "ee3341a3375678d1",
+        "suggest": "5423332880254ac3",
+        "listTreeUpdates": "d7380ff8af8415b8",
+        "getWeather": "fd2c7241be662d82",
+        "listPlantingProjects": "2981e269fc27a408",
+        "listFinancialReports": "6eab2ddc4bae9b5c",
+        "getFinancialReport": "2f58ff7509bc2517"
       }
     },
     "providers.edmunds": {
@@ -106214,6 +106377,51 @@ export const VALIDATORS: ValidatorTable = {
         "getTopicArticles": "15e5449a227fd07a",
         "listAuthors": "b2699867fa8ad353",
         "getAuthorArticles": "fe850006122f77dc"
+      }
+    },
+    "providers.infor_cloudsuite": {
+      "defs": {
+        "InforCloudSuiteListOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxJobs",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listJobs": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "InforCloudSuiteListOptions"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listJobs": "8ae507eebca63996"
       }
     },
     "providers.inspirecommunities": {
@@ -152967,6 +153175,43 @@ export const VALIDATORS: ValidatorTable = {
         "getServiceStatus": "25c836146703cac5"
       }
     },
+    "providers.pcpartpicker": {
+      "defs": {},
+      "functions": {
+        "getPart": [
+          {
+            "name": "partUrlOrId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listParts": [
+          {
+            "name": "category",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "searchParts": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getPart": "6697049e0aa8b958",
+        "listParts": "2fc27392f697df66",
+        "searchParts": "fa213c47fec627f2"
+      }
+    },
     "providers.peek": {
       "defs": {
         "PeekGetAvailabilityArgs": {
@@ -197280,6 +197525,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "teslaListModelsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "teslaSearchInventoryArgs": {
           "k": "object",
           "props": [
@@ -197315,6 +197572,16 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "listModels": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "teslaListModelsArgs"
+            },
+            "optional": false
+          }
+        ],
         "findLocations": [
           {
             "name": "args",
@@ -197337,8 +197604,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findLocations": "b7fd36ff5712c025",
-        "searchInventory": "88a87e7f5e5b38b6"
+        "listModels": "cfb06ccd677976a5",
+        "findLocations": "b83acde5edd606df",
+        "searchInventory": "f3621b68d886e7ab"
       }
     },
     "providers.texas_lottery": {

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 44e1dad0b6b40e2b529c689cb3db3d9fd9f23aad74ff00702f3b20710dbefd80
-# 103 capabilities, 1089 providers, 6800 typed functions, 20 refused.
+# Manifest version: dccdb59f861463b55d672944588340ec68c57b2d58a291cbb73f6c27d8c7cfad
+# 103 capabilities, 1092 providers, 6808 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -19344,6 +19344,73 @@ class Prv_caraway_CarawayQuizArchetype_Out(TypedDict):
     description: str
     recommendedHandles: list[str]
 
+class Prv_cardkingdom_CardKingdomCardSearch_In(TypedDict):
+    query: str
+    edition: NotRequired[str]
+    foil: NotRequired[bool]
+    inStockOnly: NotRequired[bool]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_cardkingdom_CardKingdomCardPage_Out(TypedDict):
+    results: list[Prv_cardkingdom_CardKingdomCard_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_cardkingdom_CardKingdomCard_Out(TypedDict):
+    id: float
+    sku: str
+    name: str
+    variation: str | None
+    edition: str
+    foil: bool
+    priceUsd: float | None
+    inStock: float
+    buylistPriceUsd: float | None
+    buylistQuantity: float
+    conditions: Prv_cardkingdom_CardKingdomCard_Out_conditions_u0_Out | None
+    scryfallId: str | None
+    url: str
+
+class Prv_cardkingdom_CardKingdomCard_Out_conditions_u0_Out(TypedDict):
+    nm: Prv_cardkingdom_CardKingdomConditionPrice_Out
+    ex: Prv_cardkingdom_CardKingdomConditionPrice_Out
+    vg: Prv_cardkingdom_CardKingdomConditionPrice_Out
+    g: Prv_cardkingdom_CardKingdomConditionPrice_Out
+
+class Prv_cardkingdom_CardKingdomConditionPrice_Out(TypedDict):
+    price: float | None
+    quantity: float
+
+class Prv_cardkingdom_CardKingdomSealedSearch_In(TypedDict):
+    query: str
+    edition: NotRequired[str]
+    inStockOnly: NotRequired[bool]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_cardkingdom_CardKingdomSealedPage_Out(TypedDict):
+    results: list[Prv_cardkingdom_CardKingdomSealed_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_cardkingdom_CardKingdomSealed_Out(TypedDict):
+    id: float
+    name: str
+    edition: str
+    priceUsd: float | None
+    inStock: float
+    buylistPriceUsd: float | None
+    buylistQuantity: float
+    shipsInternationally: bool
+    url: str
+
 class Prv_cardratings_CardratingsSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -32767,6 +32834,23 @@ class Prv_eclinicalworks_eclinicalworksPage_Out(TypedDict):
 class Prv_eclinicalworks_eclinicalworksHeading_Out(TypedDict):
     level: float
     text: str
+
+class Prv_ecosia_SearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_ecosia_SearchResults_Out(TypedDict):
+    query: str
+    page: float
+    results: list[Prv_ecosia_SearchResult_Out]
+    hasMore: bool
+
+class Prv_ecosia_SearchResult_Out(TypedDict):
+    position: float
+    title: str
+    url: str
+    site: str | None
+    snippet: str | None
 
 class Prv_ecosia_ImpactCounters_Out(TypedDict):
     treesPlanted: float
@@ -49920,6 +50004,25 @@ class Prv_independent_GetAuthorArticlesResult_Out(TypedDict):
     total: float
     articles: list[Prv_independent_IndependentCard_Out]
     warnings: list[str]
+
+class Prv_infor_cloudsuite_InforCloudSuiteListOptions_In(TypedDict):
+    query: NotRequired[str]
+    maxJobs: NotRequired[float]
+
+class Prv_infor_cloudsuite_InforCloudSuiteBoard_Out(TypedDict):
+    boardUrl: str
+    total: float
+    jobs: list[Prv_infor_cloudsuite_InforCloudSuiteJob_Out]
+    warnings: list[str]
+
+class Prv_infor_cloudsuite_InforCloudSuiteJob_Out(TypedDict):
+    id: str
+    title: str
+    location: str | None
+    category: str | None
+    workType: str | None
+    postedAt: str | None
+    url: str
 
 class Prv_inspirecommunities_InspirecommunitiesSearchHomesArgs_In(TypedDict):
     state: NotRequired[str]
@@ -69488,6 +69591,56 @@ class Prv_paypal_PaypalServiceComponent_Out(TypedDict):
     category: str
     production: str | None
     sandbox: str | None
+
+class Prv_pcpartpicker_PcppPart_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    category: str | None
+    rating: float | None
+    ratingCount: float | None
+    specs: Mapping[str, str]
+    offers: list[Prv_pcpartpicker_PcppOffer_Out]
+    lowestPrice: float | None
+
+class Prv_pcpartpicker_PcppOffer_Out(TypedDict):
+    merchant: str
+    basePrice: float | None
+    promo: str | None
+    shipping: str | None
+    tax: str | None
+    availability: str | None
+    inStock: bool
+    totalPrice: float | None
+    totalPriceText: str | None
+
+class Prv_pcpartpicker_PcppListResult_Out(TypedDict):
+    category: str
+    parts: list[Prv_pcpartpicker_PcppPartRow_Out]
+
+class Prv_pcpartpicker_PcppPartRow_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    imageUrl: str | None
+    price: float | None
+    priceText: str | None
+    stars: float | None
+    ratingCount: float | None
+    specs: Mapping[str, str]
+
+class Prv_pcpartpicker_PcppSearchResult_Out(TypedDict):
+    query: str
+    results: list[Prv_pcpartpicker_PcppSearchHit_Out]
+
+class Prv_pcpartpicker_PcppSearchHit_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    imageUrl: str | None
+    price: float | None
+    priceText: str | None
+    merchant: str | None
 
 class Prv_peek_PeekSearchRegionsArgs_In(TypedDict):
     query: str
@@ -89940,6 +90093,21 @@ class Prv_teneohg_TeneohgHotelDetail_Out(TypedDict):
 class Prv_teneohg_TeneohgRfpHandoff_Out(TypedDict):
     url: str
     hotelsOfInterestValue: str
+
+class Prv_tesla_teslaListModelsArgs_In(TypedDict):
+    zip: str
+
+class Prv_tesla_teslaModels_Out(TypedDict):
+    models: list[Prv_tesla_teslaModel_Out]
+
+class Prv_tesla_teslaModel_Out(TypedDict):
+    code: str
+    name: str
+    designUrl: str
+    newInStock: float
+    fromPrice: float | None
+    currency: str | None
+    trims: list[str]
 
 class Prv_tesla_teslaFindLocationsArgs_In(TypedDict):
     zip: str
@@ -116436,6 +116604,24 @@ class Prv_caraway(Protocol):
         catalogue.
         """
 
+class Prv_cardkingdom(Protocol):
+    """Card Kingdom's Magic: The Gathering prices: search singles and sealed product for retail
+    price, stock, per-condition prices and what its buylist pays.
+    """
+
+    async def searchCards(self, args: str | Prv_cardkingdom_CardKingdomCardSearch_In, /) -> Prv_cardkingdom_CardKingdomCardPage_Out:
+        """Searches every Magic: The Gathering single Card Kingdom sells by card name, optionally
+        narrowed by edition, foil and in-stock. Each result has the edition, foil flag, retail
+        price and stock, NM/EX/VG/G condition prices and stock, the buylist price Card Kingdom
+        pays and how many it wants, the Scryfall id and the product URL.
+        """
+
+    async def searchSealed(self, args: str | Prv_cardkingdom_CardKingdomSealedSearch_In, /) -> Prv_cardkingdom_CardKingdomSealedPage_Out:
+        """Searches Card Kingdom's sealed Magic: The Gathering products (booster boxes, packs,
+        bundles, decks) by name, with retail price, stock, buylist price and quantity wanted,
+        and the product URL.
+        """
+
 class Prv_cardratings(Protocol):
     """CardRatings' reviewed credit cards: fees, welcome offers, earn rates, APR and star
     rating.
@@ -123359,6 +123545,11 @@ class Prv_ecosia(Protocol):
     web, image, news and video search, AI Chat, weather and the tree-planting reports are
     queued).
     """
+
+    async def search(self, args: Prv_ecosia_SearchArgs_In, /) -> Prv_ecosia_SearchResults_Out:
+        """Ecosia web search: ranked results (title, link, site, snippet) for a query, 10 per page.
+        A real browser load, so expect 20-50 s.
+        """
 
     async def getImpactCounters(self, /) -> Prv_ecosia_ImpactCounters_Out:
         """Ecosia's live homepage counters: total trees planted and euros dedicated to climate
@@ -131834,6 +132025,22 @@ class Prv_independent(Protocol):
     async def getAuthorArticles(self, args: Prv_independent_GetAuthorArticlesArgs_In, /) -> Prv_independent_GetAuthorArticlesResult_Out:
         """Gets one writer's name and their latest articles from their profile page. Takes a
         listAuthors slug.
+        """
+
+class Prv_infor_cloudsuite(Protocol):
+    """Open jobs on a hospital's Infor CloudSuite HCM job board
+    (css-{tenant}-prd.inforcloudsuite.com, e.g. Lee Health, Lakeland Regional) — title,
+    location, category, work type, posted day and posting link, live off the board's own
+    JSON list, with its keyword filter.
+    """
+
+    async def listJobs(self, company: str, options: Prv_infor_cloudsuite_InforCloudSuiteListOptions_In, /) -> Prv_infor_cloudsuite_InforCloudSuiteBoard_Out:
+        """Open jobs on one Infor CloudSuite HCM job board, live, until `maxJobs` (default 200, at
+        most 1000), 20 a page. `company` is the board URL
+        ("https://css-leememorial-prd.inforcloudsuite.com/hcm/Jobs/form/JobBoard(1000,EXTERNAL).JobSearchCompositeForm?csk.JobBoard=EXTERNAL&csk.HROrganization=1000");
+        `query` is the board's fuzzy keyword filter (it also returns near titles). The board
+        sends no count, so `total` is the jobs read. Throws, caller-fixable, when the URL names
+        no board.
         """
 
 class Prv_inspirecommunities(Protocol):
@@ -141883,6 +142090,26 @@ class Prv_paypal(Protocol):
         or brand, case-insensitive.
         """
 
+class Prv_pcpartpicker(Protocol):
+    """PC parts on PCPartPicker: search parts, list a category (GPU, CPU, RAM…) with specs and
+    prices, and compare every retailer's price for one part.
+    """
+
+    async def getPart(self, partUrlOrId: str, /) -> Prv_pcpartpicker_PcppPart_Out:
+        """Reads one PCPartPicker part page: full specifications, rating, and every retailer's
+        base, shipping and total price with stock status.
+        """
+
+    async def listParts(self, category: str, /) -> Prv_pcpartpicker_PcppListResult_Out:
+        """Lists the first page of a PCPartPicker part category (video-card, cpu, memory, …) with
+        each part's key specs, price and rating.
+        """
+
+    async def searchParts(self, query: str, /) -> Prv_pcpartpicker_PcppSearchResult_Out:
+        """Searches PCPartPicker's parts catalog by keyword and returns matching parts with their
+        lowest listed price.
+        """
+
 class Prv_peek(Protocol):
     """Peek (peek.com), the tours and activities marketplace: find a region, search experiences
     by place, keyword, tag and date, read an experience and its reviews, check sessions and
@@ -151475,6 +151702,12 @@ class Prv_tesla(Protocol):
     planning, support, the Tesla Shop, and a signed-in owner's cars and orders.
     """
 
+    async def listModels(self, args: Prv_tesla_teslaListModelsArgs_In, /) -> Prv_tesla_teslaModels_Out:
+        """Lists the five Tesla models (Model 3, Y, S, X, Cybertruck) with their configurator code
+        and design-page URL, plus what is new in stock near a US ZIP: count, cheapest price and
+        the trims on hand.
+        """
+
     async def findLocations(self, args: Prv_tesla_teslaFindLocationsArgs_In, /) -> Prv_tesla_teslaLocations_Out:
         """Finds Tesla Superchargers, stores, service and delivery centers nearest a US ZIP (the
         Find Us map's own get-locations list), with distance in miles. Filter by type, e.g.
@@ -160071,6 +160304,7 @@ class BowmarkProviders(Protocol):
     capitalone: Prv_capitalone
     capitaloneshopping: Prv_capitaloneshopping
     caraway: Prv_caraway
+    cardkingdom: Prv_cardkingdom
     cardratings: Prv_cardratings
     careem: Prv_careem
     carepatrol: Prv_carepatrol
@@ -160397,6 +160631,7 @@ class BowmarkProviders(Protocol):
     imgur: Prv_imgur
     indeed: Prv_indeed
     independent: Prv_independent
+    infor_cloudsuite: Prv_infor_cloudsuite
     inspirecommunities: Prv_inspirecommunities
     instacart: Prv_instacart
     instagram: Prv_instagram
@@ -160608,6 +160843,7 @@ class BowmarkProviders(Protocol):
     pausestudio: Prv_pausestudio
     pawsup: Prv_pawsup
     paypal: Prv_paypal
+    pcpartpicker: Prv_pcpartpicker
     peek: Prv_peek
     peerspace: Prv_peerspace
     people: Prv_people
