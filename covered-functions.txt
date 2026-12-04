@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 155,980 sites, generated 2026-12-04.
+# Every website Bowmark covers and the functions it has: 155,985 sites, generated 2026-12-04.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -533,6 +533,7 @@
 = 2c3d2079 query_docs_filesystem_bland#1c279d62 search_bland#58af85d0 submit_feedback#7fd329e5
 = 2c6c859c borrow_markets#0cb7f7f3 categories#f397da7d chain_fees#eeb168be chain_metrics#fbd55c92 chains#fd0f8b6e dao_holdings_history#34df7520 dao_treasuries#87a76358 dao_treasury#3cb160c2 dao_treasury_history#344fb7b1 dao_treasury_snapshot#f52aa467 fees#e7e0f73a fees_history#8bc76e9c find_projects#77d62371 forks#c07ed2bf grants#a4ec377f investor_profile#0d626d00 project_community#09e7e95d project_funding#7eeb79fb project_metrics#7eeb79fb project_tvl_history#ac419a34 rank_projects#4e06d3ae recent_funding_rounds#db6b8d36 space#d33f72b2 spaces#01b4acb5 stablecoin_chains#f5f5afad stablecoin_history#3f49b7af stablecoins#89f0ccc8 token_price_history#e3ce6e1c token_prices#53e12aef token_unlocks#dd06d600 top_investors#e42976a0 treasury_companies#2733991e upcoming_projects#f1805607 upcoming_tges#235e7f47 volume_history#365e55ff volumes#3c3d2b35 yield_pool#393c3a01 yield_pools#2f594b29
 = 2c7485c8 get_highlight_or_most_watched_videos#c6d5154d jove_browse_content_hierarchy#08fac9e4 jove_lookup_account_eligibility#42d99a8f jove_search_chapters#b34687b7 jove_search_content_hierarchy#e21f550e jove_search_keyword-filters-aggregations#a0b8f239 jove_search_semantic#03a04721 jove_search_support#ee057113
+= 2ca3e558 getCharity getFundraiser listFundraiserDonations searchFundraisers
 = 2ca440ff ifixit.add_item#0e287a49 ifixit.choose_device#b2f471da ifixit.create_task#f2864ada ifixit.get_device#b2f471da ifixit.get_device_parts#ab2c55c1 ifixit.get_guide#48dfc11d ifixit.get_history#8fcabc49 ifixit.get_item#88c21e11 ifixit.get_maintenance#b2f471da ifixit.get_task#a810202a ifixit.get_troubleshooting#149d59f4 ifixit.get_troubleshooting_by_id#9c84d950 ifixit.list_categories#bdb4a91f ifixit.list_items#5eb1ce9b ifixit.list_problems#9faff742 ifixit.list_tasks#706cbcd0 ifixit.record_reading#d11416b2 ifixit.resolve_task#3ae39c75 ifixit.search#d7ee15ce ifixit.update_item#12d820fa ifixit.update_task#7f6d66a0
 = 2cad3db2 get_page#6e683a2e list_models#1f3bd9d9 search_catalogue#d134c03d
 = 2cb71bd3 getCandidate listCandidates
@@ -1048,11 +1049,9 @@
 = 54b2983e get_tool_requirements#3053e77e interactive_assistant#fe90370d interactive_tenant_lookup#15532002
 = 54c8891a answer_stock_market_question#ec76ef0c
 = 54e4b5f1 get_content#4c1c84cd list_content#d3a3eccb list_content_types#a6449078 list_events#21d8a4b5
-= 54f9149f getFundraiser listFundraiserDonations searchFundraisers
 = 5501a8cf get_item#156a3c95 get_prices#e0b3ddcd search_catalog#eda2602f
 = 5514f6a4 addLinks#36b78e87 banAddress#78dbe09c cancelContestMetadata#1093bcd2 createComment#d0d8f598 createCommentReaction#126a3cb5 createCommunity#2e045199 createContestMetadata#c1d46ebf createGroup#59a5ccd6 createPoll#79d9d64b createPollVote#a0ae7322 createThread#39291201 createThreadReaction#f46e4b77 createThreadToken#08d167e2 createThreadTokenTrade#cc0df96a createToken#28928cb0 createTopic#333fb014 createTrade#668708d4 deleteComment#b955b20d deleteContestMetadata#e7efa897 deleteGroup#e2018e8e deleteLinks#6e430993 deletePoll#ea499f09 deleteReaction#14a4b678 deleteThread#d572d580 getAllContests#a534b05a getComments#b4b05284 getCommunities#ca7f4377 getCommunity#3906addd getGlobalActivity#c53cc482 getLaunchpadTrades#80ec7f6e getLinks#844b9159 getMembers#416e847a getNewContent#dc5bb877 getPollVotes#1a7d69a5 getPolls#5c77fcc3 getThreadTokenHolders#41efac84 getThreads#055ee3fb getTokenInfoAlchemy#fcf62c12 getTokens#5928045d getTopics#25b6773f getUser#3de0dee8 getUserActivity#46f53a5b joinCommunity#e076f74d launchTokenBot#5d4006b4 toggleArchiveTopic#11e68589 toggleCommentSpam#b74aaff2 updateComment#e75e55d8 updateCommunity#2859049f updateContestMetadata#2ae1a0da updateGroup#d1fb6252 updateRole#5f9be922 updateThread#9f65be4d updateTopic#435da476
 = 559efc61 categories images item offers search
-= 55a112af define findRhymes findWords getExampleSentences getWordOfTheDay listWordsOfTheDay thesaurus
 = 55b1e456 get_case#04201ac4 get_case_docket#208e9fa0 get_company#378b30cb get_company_cases#7c9a6ebf get_document#0949e4c9 search_cases#3afbb382
 = 55b99323 calc_exercise_training#9a123251 calc_imbue_cost#28200d90 calc_level#4f834bb9 compare_routes#8ed52fdc get_about_tibiaroute#f5f4dd10 get_boosted#f5f4dd10 get_boosted_history#046039a2 get_boss#190e4651 get_delivery_task_item#69ae7a80 get_events#89c7543e get_item#3381e121 get_latest_news#32e616a4 get_monster#f83adb34 get_route#6149ee90 recommend_equipment#9e2f48d2 recommend_routes#f4e881c9 search#b5b921c8 search_bosses#f30eb398 search_charm_places#395c7b7e search_routes#5a3b3e6e split_loot#12713503
 = 55bc045e filter-paths-by-locale#0ae46577 get-breadcrumbs#f5bcc729 get-category-content#fe4a5191 get-content#f7b8bd41 get-content-all-locales#4975b83f get-content-batch#de28062c get-content-tree#446e5f4a get-path-locales#302fd06e get-related-paths#6f78c9de list-locales#6579a11e list-paths#6579a11e search-content#7f56bf15 validate-path-locale#7255bbf3
@@ -1346,10 +1345,12 @@
 = 6de6e9f2 get_transcript#d67bf447 list_countries#d9873742 search_videos#e811ba54
 = 6dec75e4 convert_model#5e3653da find_formats#12d11215 upload_file#d2e44690 view_model#44b84c15
 = 6df01431 get_daily_history#27d14f9c get_entity#20f0e923 get_live_data#4803ba01 get_schedule#f0c6fb0f refresh_wait_board#4d0393f0 search#234fd028 show_wait_board#4d0393f0 show_wait_history#46865c56
+= 6e0b1de4 exploreTabs getArtist getChordDiagram getTab getTabComments getTopTabs getUserProfile listNews listTabVersions search
 = 6e15c119 findNearbyRetailers getProduct listProducts
 = 6e31198d cancelBooking cancelMembership findStudio getAppointmentAvailability getClass getClassSpots getMyProfile listAppointmentTypes listClasses listGiftCards listInstructors listMyBookings listMyMemberships listMyPurchases listPricing listProducts listScheduleFilters pauseMembership updateMyProfile
 = 6e3719b5 ai_create_document#033a76fa ai_edit_document#8fab488e ai_rewrite_document#8fab488e create_document#0baec5c5 get_document#8578f394 get_document_generation#c1faefd6 get_public_template#5396e4df get_user_profile#fc4ff621 list_chats#c6c66613 list_documents#d27427ca list_organization_documents#7cc94939 list_project_documents#d922bb73 list_projects#48410141 list_public_templates#fc4ff621 list_templates#44262ba1 list_user_organizations#fbf8dfed search_chats#ec8ea30e search_documents#9829d22c update_document#66309ab8
 = 6e7430fc get_cinento_guide#daea6ffc
+= 6e76b5b1 define findRhymes findWords getExampleSentences getWordOfTheDay listWordsOfTheDay suggestWords thesaurus
 = 6e94a511 ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getConfigurator get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listBlindStyles lookup_catalog#1b7541e7 priceConfiguration search_catalog#00f04bbe update_cart#e19c1555 update_checkout#7c15eb83
 = 6e96fb94 fetch#8518ff77 get_city_rankings#daea6ffc get_collections#daea6ffc get_coverage#daea6ffc get_methodology#daea6ffc hotels_near#5b154490 search#176ab611
 = 6ea73f91 aggregate#ef0e36f7 authenticate#544ef628 count#fcb4699d describe_collection#bb96e2bc distinct#97755d02 get#d3291c9a get_learner_profile#1cdb78f0 get_learning_progress#f652a1e3 get_lesson_history#bbcad326 get_recent_activity#4717709d get_search_history#d6bb36bc get_vocabulary#9eac031e get_vocabulary_decks#1cdb78f0 list_collections#1cdb78f0 lookup_dictionary#e83dd28a query#d6f14c16 search_lessons#57c897ea send_email#d5bc9e67
@@ -2441,7 +2442,6 @@
 = c82cf8f7 add-to-cart#f2a499c4 categories#01fe0df6 product-properties#a6449078 product-search#60cccda8 products#19b48331 store-info#a6449078 variants#370f99d6
 = c8334e4c check_availability#7a4693c8 get_wellness_business#3b41bd51 list_wellness_categories#429cfebc request_booking#cf0ed5bf search_wellness_businesses#e040464b
 = c83c7a99 get_catalog_items#3aa7e716 get_page#f0f25e7d list_catalog_filters#87585276 search_catalog#cf4905cc search_content#b3a2863e
-= c848672d exploreTabs getArtist getTab getTabComments getTopTabs getUserProfile listTabVersions search
 = c891bb20 create_manual_entry#acad09c5 delete_manual_entry#c7700100 get_account#fc4ff621 get_all_calendars#61cf13c1 get_events#31fee536 get_imported_calendars#8400c069 get_meeting_analytics#90960ce5 get_properties#786ead1f get_teams#77bb8d53 query_analytics#3c647a7f update_manual_entry#238c24c7
 = c8951ab5 subscribe_newsletter#8d257519
 = c8a71cfe findAgent getRentersQuote listDiscounts listPartnerCompanies
@@ -52187,6 +52187,7 @@ arcticcomputershop.com	bb34c1bd
 arcticcool.com	4479a458
 arcticfox.com	4479a458
 arcticfoxhaircolor.com	37007769
+arctichunter-eg.com	da39a3ee
 arctichunter.lk	bb34c1bd
 arcticmonkeys.com	4479a458
 arcticoutfit.com	bb34c1bd
@@ -53971,6 +53972,7 @@ autelco.myshopify.com	a9af6443
 auteurgraph.com	dff332f6
 authentic-beef.myshopify.com	a9af6443
 authentic.com	4479a458
+authentic8.com	da39a3ee
 authenticartsandmedia.myshopify.com	a9af6443
 authenticchemicals.com	bb34c1bd
 authenticglambags.com	bb34c1bd
@@ -62678,6 +62680,7 @@ camgrow.com	bb34c1bd
 camidecavalls360.com	bb34c1bd
 camie-liz.myshopify.com	a9af6443
 camila-tulum.com	da39a3ee
+camileandstone.com.au	da39a3ee
 camilisboutique1.myshopify.com	a9af6443
 camilla.com	4479a458
 camillaandmarc.com	4479a458
@@ -86158,7 +86161,7 @@ gofor360.it	da39a3ee
 goforsmurf.com	bb34c1bd
 goforzero.com.au	8b50d914
 gofreewheel.com	da39a3ee
-gofundme.com	54f9149f
+gofundme.com	2ca3e558
 goga.si	bb34c1bd
 goget-glow.com	a9af6443
 gogetcomputers.myshopify.com	a9af6443
@@ -90713,6 +90716,7 @@ hkarmy.com	37007769
 hkbp.or.id	2ddfafaf
 hkexpress.com	a835f856
 hkfrancfranc.myshopify.com	a9af6443
+hkhcosmetics.com	da39a3ee
 hkhomeplus-maple.myshopify.com	a9af6443
 hkhthgpartsandpanels.com.au	bb34c1bd
 hkis-dragon-shop.myshopify.com	a9af6443
@@ -108405,6 +108409,7 @@ mediadvicepharmacy.com	bb34c1bd
 mediagear.ee	bb34c1bd
 mediahoek.nl	a9af6443
 mediamarkt.lu	4479a458
+mediapark.uz	da39a3ee
 mediashop.tv	4479a458
 mediaspace.mu	bb34c1bd
 mediastrone.com	bb34c1bd
@@ -109079,7 +109084,7 @@ merrell.com.tr	4479a458
 merrell.com.uy	4479a458
 merrell.jp	da39a3ee
 merriam-books.myshopify.com	a9af6443
-merriam-webster.com	55a112af
+merriam-webster.com	6e76b5b1
 merrickdesign-store.myshopify.com	a9af6443
 merrimanshawaii.myshopify.com	a9af6443
 merrimow.co.za	bb34c1bd
@@ -150298,7 +150303,7 @@ ultimate-bundles-store.myshopify.com	61e64875
 ultimate-confetti-store.myshopify.com	a9af6443
 ultimate-equipment.myshopify.com	a9af6443
 ultimate-gainz.com	4479a458
-ultimate-guitar.com	c848672d
+ultimate-guitar.com	6e0b1de4
 ultimate-holsters.myshopify.com	a9af6443
 ultimate-mortgage-swag-shop.myshopify.com	a9af6443
 ultimate-sales-trigger.myshopify.com	61e64875

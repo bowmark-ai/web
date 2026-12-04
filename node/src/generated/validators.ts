@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: c57e10d7bf4d02aad4f58f4f7dbb210bcc7926feae7ebd07cc83c7fc3696b16b
-// 6685 checked, 20 unchecked.
+// Manifest version: 66e0ece7471c9b273448092538d01c8fef1c3dd4744e2a908ff357cc722b68c3
+// 6691 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "c57e10d7bf4d02aad4f58f4f7dbb210bcc7926feae7ebd07cc83c7fc3696b16b",
+  "version": "66e0ece7471c9b273448092538d01c8fef1c3dd4744e2a908ff357cc722b68c3",
   "units": {
     "address_validation": {
       "defs": {
@@ -58841,6 +58841,33 @@ export const VALIDATORS: ValidatorTable = {
         "getProductDrivers": "7029cc1e109a51bb"
       }
     },
+    "providers.deltaairlines": {
+      "defs": {},
+      "functions": {
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "signup": "a96c888c1df78eb8",
+        "confirmSignup": "2f753165bb7bac5c"
+      }
+    },
     "providers.deltadentalins": {
       "defs": {
         "deltadentalinsFindDentistArgs": {
@@ -91158,6 +91185,15 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getCharity": [
+          {
+            "name": "ref",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
         "getFundraiser": [
           {
             "name": "ref",
@@ -91179,9 +91215,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchFundraisers": "82e04c760199e12a",
-        "getFundraiser": "ed3dcd57b5bda233",
-        "listFundraiserDonations": "0038b11694bd5bdd"
+        "searchFundraisers": "2732d95f5121785b",
+        "getCharity": "ea5884fe0b3151b4",
+        "getFundraiser": "f7357409350be6db",
+        "listFundraiserDonations": "71d1719167e1e7f2"
       }
     },
     "providers.golf_com": {
@@ -129533,6 +129570,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "suggestWords": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MerriamWebsterWordArgs"
+            },
+            "optional": false
+          }
+        ],
         "getExampleSentences": [
           {
             "name": "args",
@@ -129575,13 +129622,14 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "define": "6bf80ba5cc6cf00b",
-        "findRhymes": "9af6e2f6c8f63c12",
-        "findWords": "45ac475d20cbf468",
-        "getExampleSentences": "def8f18bcf1567d4",
-        "getWordOfTheDay": "bdbe75d5da29de4c",
-        "listWordsOfTheDay": "414db532e5850d62",
-        "thesaurus": "ece24beced30ff2a"
+        "define": "c99e8647a8b9376e",
+        "findRhymes": "54239974557fc671",
+        "findWords": "5f824f9391997823",
+        "suggestWords": "b9cde75af67d12f0",
+        "getExampleSentences": "c74bbb4c9e4c186f",
+        "getWordOfTheDay": "9c393e60f23023e0",
+        "listWordsOfTheDay": "1eb5ff5209b5a388",
+        "thesaurus": "a0744513e542bba3"
       }
     },
     "providers.metlife": {
@@ -207735,17 +207783,53 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "listNews": [],
+        "getChordDiagram": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "url",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "chord",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "search": "2b6719c33d74e045",
-        "getTab": "e2667cb7d6e04be7",
-        "getArtist": "46a31614f384450e",
-        "getTopTabs": "8f580d2622910e06",
-        "exploreTabs": "fd03101354b84340",
-        "listTabVersions": "4ca826568a845170",
-        "getTabComments": "c5d9cc966b97e6b2",
-        "getUserProfile": "994f97db87cd7dc1"
+        "search": "9fcfa4667bb7cf14",
+        "getTab": "f8a774dfee47086f",
+        "getArtist": "a8eff2d2abb597f0",
+        "getTopTabs": "4bd6243169b46ce0",
+        "exploreTabs": "5c4e2b17b92cb26b",
+        "listTabVersions": "2977007433e03d07",
+        "getTabComments": "3bfbbc951a20e5ab",
+        "getUserProfile": "630bb6e16652f536",
+        "listNews": "8c0f5bf7b564db96",
+        "getChordDiagram": "f27e86fcc82ad54f"
       }
     },
     "providers.unihomes_co_uk": {

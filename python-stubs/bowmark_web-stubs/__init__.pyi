@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c57e10d7bf4d02aad4f58f4f7dbb210bcc7926feae7ebd07cc83c7fc3696b16b
-# 103 capabilities, 1071 providers, 6685 typed functions, 20 refused.
+# Manifest version: 66e0ece7471c9b273448092538d01c8fef1c3dd4744e2a908ff357cc722b68c3
+# 103 capabilities, 1072 providers, 6691 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -28106,6 +28106,46 @@ class Prv_dell_DellDriverFile_Out(TypedDict):
     sha1: str | None
     sha256: str | None
 
+class Prv_deltaairlines_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_deltaairlines_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_deltaairlines_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_deltaairlines_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_deltaairlines_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_deltaairlines_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_deltaairlines_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_deltaairlines_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_deltadentalins_deltadentalinsFindDentistArgs_In(TypedDict):
     zip: str
     network: NotRequired[str]
@@ -42483,6 +42523,45 @@ class Prv_gofundme_GofundmeFundraiserHit_Out(TypedDict):
 class Prv_gofundme_GofundmeMoney_Out(TypedDict):
     amount: float
     currency: str
+
+class Prv_gofundme_GofundmeCharity_Out(TypedDict):
+    id: str
+    slug: str
+    url: str
+    name: str | None
+    description: str | None
+    mission: str | None
+    ein: str | None
+    category: str | None
+    nteeDescription: str | None
+    rulingYear: float | None
+    address: Prv_gofundme_GofundmeCharity_Out_address_Out
+    totalDonated: Prv_gofundme_GofundmeMoney_Out | None
+    donationCount: float | None
+    activeFundraisers: float | None
+    totalFundraisers: float | None
+    impact: list[Prv_gofundme_GofundmeCharity_Out_impact_item_Out]
+    fundraisers: list[Prv_gofundme_GofundmeCharity_Out_fundraisers_item_Out]
+
+class Prv_gofundme_GofundmeCharity_Out_address_Out(TypedDict):
+    line1: str | None
+    city: str | None
+    state: str | None
+    country: str | None
+
+class Prv_gofundme_GofundmeCharity_Out_impact_item_Out(TypedDict):
+    value: str | None
+    text: str | None
+
+class Prv_gofundme_GofundmeCharity_Out_fundraisers_item_Out(TypedDict):
+    id: str
+    slug: str
+    url: str
+    title: str | None
+    raised: Prv_gofundme_GofundmeMoney_Out | None
+    goal: Prv_gofundme_GofundmeMoney_Out | None
+    donorCount: float | None
+    organizerName: str | None
 
 class Prv_gofundme_GofundmeFundraiser_Out(TypedDict):
     id: str
@@ -59228,6 +59307,17 @@ class Prv_merriam_webster_MerriamWebsterWordFinderResult_Out(TypedDict):
     total: float | None
     page: float
     pages: float
+
+class Prv_merriam_webster_MerriamWebsterSpellingSuggestions_Out(TypedDict):
+    word: str
+    inDictionary: bool
+    url: str
+    suggestions: list[Prv_merriam_webster_MerriamWebsterSpellingSuggestions_Out_suggestions_item_Out]
+
+class Prv_merriam_webster_MerriamWebsterSpellingSuggestions_Out_suggestions_item_Out(TypedDict):
+    word: str
+    section: str
+    url: str
 
 class Prv_merriam_webster_MerriamWebsterExampleSentences_Out(TypedDict):
     word: str
@@ -94426,6 +94516,37 @@ class Prv_ultimate_guitar_ultimate_guitarUserProfile_Out_contributions_item_Out(
     title: str | None
     count: float | None
 
+class Prv_ultimate_guitar_ultimate_guitarNews_Out(TypedDict):
+    articles: list[Prv_ultimate_guitar_ultimate_guitarNews_Out_articles_item_Out]
+
+class Prv_ultimate_guitar_ultimate_guitarNews_Out_articles_item_Out(TypedDict):
+    id: float | None
+    title: str
+    url: str
+    category: str | None
+    summary: str | None
+    age: str | None
+    comments: float | None
+
+class Prv_ultimate_guitar_getChordDiagram_args_u1_In(TypedDict):
+    url: str
+    chord: NotRequired[str]
+
+class Prv_ultimate_guitar_ultimate_guitarChordDiagrams_Out(TypedDict):
+    chords: list[Prv_ultimate_guitar_ultimate_guitarChordDiagrams_Out_chords_item_Out]
+    note: str
+
+class Prv_ultimate_guitar_ultimate_guitarChordDiagrams_Out_chords_item_Out(TypedDict):
+    chord: str
+    fingerings: list[Prv_ultimate_guitar_ultimate_guitarChordDiagrams_Out_chords_item_Out_fingerings_item_Out]
+
+class Prv_ultimate_guitar_ultimate_guitarChordDiagrams_Out_chords_item_Out_fingerings_item_Out(TypedDict):
+    id: str | None
+    frets: list[float | None]
+    fingers: list[float | None]
+    baseFret: float | None
+    type: str | None
+
 class Prv_unihomes_co_uk_UniHomesListing_Out(TypedDict):
     id: str
     title: str
@@ -119171,6 +119292,23 @@ class Prv_dell(Protocol):
         one operating system — each row carries the download URL and checksums.
         """
 
+class Prv_deltaairlines(Protocol):
+    """Delta Air Lines — SkyMiles sign-up (signup.ts, stops at the required phone step until a
+    phone is handed over). getLoyaltyAccount is a stub.
+    """
+
+    async def signup(self, args: Any, /) -> Prv_deltaairlines_signup_return_u0_Out | Prv_deltaairlines_signup_return_u1_Out | Prv_deltaairlines_signup_return_u2_Out | Prv_deltaairlines_signup_return_u3_Out:
+        """Makes a NEW Delta Air Lines account with the person's own email and password, in a
+        session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only
+        the person has; continue with `confirmSignup` in the same session. Ends `signed_up` with
+        the login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_deltaairlines_confirmSignup_return_u0_Out | Prv_deltaairlines_confirmSignup_return_u1_Out | Prv_deltaairlines_confirmSignup_return_u2_Out | Prv_deltaairlines_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_deltadentalins(Protocol):
     """Delta Dental's public Find a Dentist (deltadentalins.com): in-network dentists near a
     ZIP, filtered by network (PPO, Premier, DeltaCare USA) and specialty, with address,
@@ -125947,6 +126085,12 @@ class Prv_gofundme(Protocol):
     async def searchFundraisers(self, args: Prv_gofundme_GofundmeSearchArgs_In, /) -> Prv_gofundme_GofundmeSearchResult_Out:
         """Searches public fundraisers by words, with an optional category id and paging. Returns
         each one's title, slug, goal, amount raised, donation count and location.
+        """
+
+    async def getCharity(self, ref: str, /) -> Prv_gofundme_GofundmeCharity_Out:
+        """Reads a charity's public page by its slug or gofundme.com/charity/ url: name, mission,
+        EIN, address, totals, impact statistics and the first page of fundraisers raising for
+        it.
         """
 
     async def getFundraiser(self, ref: str, /) -> Prv_gofundme_GofundmeFundraiser_Out:
@@ -135073,6 +135217,11 @@ class Prv_merriam_webster(Protocol):
     async def findWords(self, args: Prv_merriam_webster_MerriamWebsterWordFinderArgs_In, /) -> Prv_merriam_webster_MerriamWebsterWordFinderResult_Out:
         """Finds words by pattern for word games: words that start with, end with or contain given
         letters, optionally of a given length.
+        """
+
+    async def suggestWords(self, args: Prv_merriam_webster_MerriamWebsterWordArgs_In, /) -> Prv_merriam_webster_MerriamWebsterSpellingSuggestions_Out:
+        """Suggests dictionary headwords for a misspelled or partial word, so a caller can find the
+        right entry to define.
         """
 
     async def getExampleSentences(self, args: Prv_merriam_webster_MerriamWebsterWordArgs_In, /) -> Prv_merriam_webster_MerriamWebsterExampleSentences_Out:
@@ -151776,6 +151925,16 @@ class Prv_ultimate_guitar(Protocol):
         and their tabs
         """
 
+    async def listNews(self, /) -> Prv_ultimate_guitar_ultimate_guitarNews_Out:
+        """Lists the latest articles on Ultimate Guitar's news and features page, with category,
+        summary, age and comment count
+        """
+
+    async def getChordDiagram(self, args: str | Prv_ultimate_guitar_getChordDiagram_args_u1_In, /) -> Prv_ultimate_guitar_ultimate_guitarChordDiagrams_Out:
+        """Reads the fingering diagrams (frets and fingers, each chord's alternative voicings) for
+        the chords a tab uses, by tab URL; pass chord to pick one
+        """
+
 class Prv_unihomes_co_uk(Protocol):
     """Read a public UniHomes UK student-housing listing by URL or property reference —
     availability, weekly rent, bills and features.
@@ -157408,6 +157567,7 @@ class BowmarkProviders(Protocol):
     defillama: Prv_defillama
     delaware_corps: Prv_delaware_corps
     dell: Prv_dell
+    deltaairlines: Prv_deltaairlines
     deltadentalins: Prv_deltadentalins
     deltadentalma: Prv_deltadentalma
     dentalplans: Prv_dentalplans

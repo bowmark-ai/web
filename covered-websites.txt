@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 155,980 sites, generated 2026-12-04.
+# Every website Bowmark covers: 155,985 sites, generated 2026-12-04.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -49133,6 +49133,7 @@ arcticcomputershop.com	Arctic Computer Shop	6
 arcticcool.com	arcticcool.com	14
 arcticfox.com	arcticfox.com	14
 arcticfoxhaircolor.com	arcticfoxhaircolor.com	16
+arctichunter-eg.com	arctichunter-eg.com	14
 arctichunter.lk	Arctic Hunter Sri Lanka Official	6
 arcticmonkeys.com	arcticmonkeys.com	14
 arcticoutfit.com	ArcticOutfits	6
@@ -50917,6 +50918,7 @@ autelco.myshopify.com	Autelco Ireland Ltd	10
 auteurgraph.com	auteurgraph.com	4
 authentic-beef.myshopify.com	Authentic Beef	10
 authentic.com	authentic.com	14
+authentic8.com	authentic8.com	66
 authenticartsandmedia.myshopify.com	Authentic Arts & Media	10
 authenticchemicals.com	High-Purity Research Chemicals for Professional Research	6
 authenticglambags.com	Authentic Glam Bags	6
@@ -59624,6 +59626,7 @@ camgrow.com	Camgrow	6
 camidecavalls360.com	Camí de Cavalls 360º Shop	6
 camie-liz.myshopify.com	Camie Liz	10
 camila-tulum.com	camila-tulum.com	14
+camileandstone.com.au	camileandstone.com.au	14
 camilisboutique1.myshopify.com	Camilis Boutique	10
 camilla.com	camilla.com	14
 camillaandmarc.com	camillaandmarc.com	14
@@ -63646,7 +63649,7 @@ cluckandsqueal.myshopify.com	Cluck & Squeal Seasonings and BBQ Rubs.	10
 cludo.com	cludo.com	88
 clue.eg	clue.eg	14
 cluerecords.myshopify.com	Clue Records	10
-clueso.io	clueso.io	64
+clueso.io	clueso.io	65
 clueysolutions.com.au	Cluey Solutions	6
 clumsyorc.com	ClumsyOrc	6
 clumsyoutdoors.com	clumsyoutdoors.com	16
@@ -66599,7 +66602,7 @@ ctwotest.myshopify.com	Vince Jewelers	10
 ctxt.io	ctxt.io	3
 cu3jzu-0q.myshopify.com	Kidsplayscreen	10
 cuadra.com.mx	cuadra.com.mx	1
-cuadrashop.com	cuadrashop.com	16
+cuadrashop.com	cuadrashop.com	1
 cuatxtack.myshopify.com	C U at X Tack	10
 cubadoroag.myshopify.com	Cuba d'Oro - Fine Artisanal Cigars	10
 cubatargets.com	CubaTargets Travel Agency	6
@@ -83104,7 +83107,7 @@ gofor360.it	gofor360.it	14
 goforsmurf.com	GoForSmurF	6
 goforzero.com.au	goforzero.com.au	16
 gofreewheel.com	gofreewheel.com	10
-gofundme.com	GoFundMe	3
+gofundme.com	GoFundMe	4
 goga.si	Založba Goga	6
 goget-glow.com	goget-glow.com	10
 gogetcomputers.myshopify.com	GoGetComputers	10
@@ -87659,6 +87662,7 @@ hkarmy.com	hkarmy.com	16
 hkbp.or.id	hkbp.or.id	5
 hkexpress.com	HK Express	2
 hkfrancfranc.myshopify.com	Francfranc Hong Kong	10
+hkhcosmetics.com	hkhcosmetics.com	14
 hkhomeplus-maple.myshopify.com	HK Homeplus - Maple	10
 hkhthgpartsandpanels.com.au	HK HT HG Parts & Panels	6
 hkis-dragon-shop.myshopify.com	HKIS Dragon Shop	10
@@ -101539,7 +101543,7 @@ lorynbrantz.myshopify.com	LORYN BRANTZ	10
 los-compadres-distributor.myshopify.com	Los Compadres Distributor	10
 los-gusanos.myshopify.com	LOS GUSANOS	10
 los-secretos-de-ro.myshopify.com	Los secretos de Ro	10
-losangelesapparel.net	losangelesapparel.net	1
+losangelesapparel.net	losangelesapparel.net	16
 losangeleswindowfilm.com	Los Angeles Window Film	6
 loserbrand-941.myshopify.com	Basement Couch	10
 losha.pk	losha.pk	14
@@ -105351,6 +105355,7 @@ mediadvicepharmacy.com	MediAdvice Pharmacy Earlwood	6
 mediagear.ee	MediaGear	6
 mediahoek.nl	Mediahoek.nl	10
 mediamarkt.lu	mediamarkt.lu	14
+mediapark.uz	mediapark.uz	5
 mediashop.tv	mediashop.tv	14
 mediaspace.mu	MediaSpace	6
 mediastrone.com	mediastrone	6
@@ -106025,7 +106030,7 @@ merrell.com.tr	merrell.com.tr	14
 merrell.com.uy	merrell.com.uy	14
 merrell.jp	merrell.jp	14
 merriam-books.myshopify.com	Merriam Books	10
-merriam-webster.com	Merriam-Webster	7
+merriam-webster.com	Merriam-Webster	8
 merrickdesign-store.myshopify.com	Merrick Design Store	10
 merrimanshawaii.myshopify.com	MERRIMAN'S COOKBOOK	10
 merrimow.co.za	Offering a wide variety of professional forest and garden equipment to the KZN M	6
@@ -108568,7 +108573,7 @@ morsecodetranslator.com	morsecodetranslator.com	4
 mortadella-head.myshopify.com	Mortadella Head	10
 mortal-media-store-2.myshopify.com	Mortal Media Store	10
 mortaltemple.com	Mortal Temple	6
-mortantra.com	mortantra.com	1
+mortantra.com	mortantra.com	14
 mortemiasirenia.myshopify.com	Mortemia & Sirenia store	10
 mortenschokoladewebshop.myshopify.com	Mortens Chokolade - Webshop	10
 mortiers-ceylon-tea.myshopify.com	Mortier's Ceylon Tea	10
@@ -118824,7 +118829,7 @@ picky-piglet.myshopify.com	Picky Piglet	10
 pickyourapp.com	pickyourapp.com	1
 picmondoo.com	picmondoo.com	1
 picmondoo.de	picmondoo.de	14
-picmood.com	picmood.com	7
+picmood.com	picmood.com	12
 picnictime.com	picnictime.com	14
 pico-bioscience.myshopify.com	PICO BioScience GmbH	10
 picoarmor.com	Pico Armor	6
@@ -119289,7 +119294,7 @@ pjgarment.com	PJGarment China Pajama Factory	6
 pjhifi.co.uk	PJ HiFi Cinema Smart Home	6
 pjmhv4-nb.myshopify.com	Stratford Animal Care	10
 pjoutdoors.co.uk	pjoutdoors.co.uk	16
-pjsalvage.com	pjsalvage.com	1
+pjsalvage.com	pjsalvage.com	14
 pjsfinebamboo.com	PJ's Fine Bamboo Rods	6
 pjsmith.me.uk	Random thoughts	6
 pjt.com	pjt.com	16
@@ -147244,7 +147249,7 @@ ultimate-bundles-store.myshopify.com	Ultimate Bundles Store	8
 ultimate-confetti-store.myshopify.com	Ultimate Confetti	10
 ultimate-equipment.myshopify.com	Ultimate Equipment	10
 ultimate-gainz.com	ultimate-gainz.com	14
-ultimate-guitar.com	Ultimate Guitar	8
+ultimate-guitar.com	Ultimate Guitar	10
 ultimate-holsters.myshopify.com	Ultimate Holsters	10
 ultimate-mortgage-swag-shop.myshopify.com	Ultimate Mortgage Swag Shop	10
 ultimate-sales-trigger.myshopify.com	ultimate-sales-trigger	8

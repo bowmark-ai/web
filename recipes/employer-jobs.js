@@ -1,78 +1,162 @@
 // Recipe: employer-jobs
 //
 // Every open job at a list of employers, read live off each one's own careers site
-// (Workday, iCIMS, Phenom, Taleo, Greenhouse, Lever and more) and returned in ONE
-// schema. Built for hiring feeds: a hospital system's nurse openings, a franchise's
-// store jobs. Nothing is cached: each call reads the sites at that moment, and every
+// (Workday, iCIMS, Phenom, Taleo, Apploi, Greenhouse, Lever and more) and returned in ONE
+// schema. Built for hiring feeds: a hospital system's nurse openings, a nursing-home
+// chain's shifts. Nothing is cached: each call reads the sites at that moment, and every
 // job carries `fetchedAt`.
 //
 // Input (the `input` global). Only `employers` is required:
-//   employers   string[]  required — each employer's careers site, careers page or
-//                         domain, e.g. ["https://houstonmethodist.wd12.myworkdayjobs.com/GTI",
-//                         "https://ehccareers-emory.icims.com/jobs/search"]. A careers-site
-//                         link is faster and surer than a bare domain
+//   employers   string[]  required — each one is an employer from the directory below,
+//                         written as its name and state ("Houston Methodist (TX)"; the bare
+//                         name works too), or any careers-site link or domain
+//                         ("https://ehccareers-emory.icims.com/jobs/search"). A name that is
+//                         not in the directory is looked up by name, and the result says so
 //   query       string?   keep jobs whose title or department has every word, e.g. "nurse"
 //   location    string?   keep jobs whose location text contains this, e.g. "Atlanta"
 //   details     boolean?  also read each job's own page to fill a blank posted date,
 //                         job type and hours. Slower; capped at 100 jobs per employer
-//   pay         boolean?  fill a blank pay range from the same employer's Indeed
-//                         listing when title and city match; `paySource` says so
+//   list        boolean?  return the directory instead of reading any site. Narrow it
+//                         with `search` (words in the name, a state code works: "GA") and
+//                         `page` (50 a page)
 //
 // Run it through the recipe endpoint:
 //   POST https://api.bowmark.ai/v1/recipes/employer-jobs
-//   { "employers": ["https://ehccareers-emory.icims.com/jobs/search"], "query": "nurse" }
+//   { "employers": ["Houston Methodist", "Emory Healthcare"], "query": "nurse" }
 //
 // What comes back:
 //   jobs       one row per open job:
-//              { employer, ats, id, title, location, department, shift[], employmentType,
-//                postedAt, payMin, payMax, payPeriod, payCurrency, paySource,
-//                applyUrl, requiresAccountToApply, fetchedAt }
+//              { employer, ats, id, title, location, city, state, department, shift[],
+//                employmentType, postedAt, payMin, payMax, payPeriod, payCurrency,
+//                applyUrl, requiresAccountToApply, fetchedAt }. Pay is only what the
+//                employer posted on its board; the job-pay recipe looks up the rest
 //   employers  one row per employer you asked about, including the ones that failed:
 //              { employer, ok, ats, boardUrl, total, returned, seconds, error, warnings }
 //   warnings   everything that made the answer less than whole, named by employer
 
+// The directory: employers whose careers site has been read end to end. `apploi` rows are
+// nursing-home operators that post on Apploi under their own name.
+const DIRECTORY = [
+  { name: "Emory Healthcare", state: "GA", url: "https://ehccareers-emory.icims.com/jobs/search" },
+  { name: "Piedmont Healthcare", state: "GA", url: "https://careers-piedmont.icims.com/jobs/search" },
+  { name: "Wellstar Health System", state: "GA", url: "wellstar.org" },
+  { name: "Northside Hospital", state: "GA", url: "https://careers-northside.icims.com/jobs/search" },
+  { name: "Children's Healthcare of Atlanta", state: "GA", url: "choa.org" },
+  { name: "Northeast Georgia Health System", state: "GA", url: "https://nghs.wd1.myworkdayjobs.com/External" },
+  { name: "Grady Health System", state: "GA", url: "https://careers.gradyhealth.org/us/en" },
+  { name: "Phoebe Putney Health System", state: "GA", url: "https://phoebehealth.wd503.myworkdayjobs.com/phoebehealth" },
+  { name: "Harborview Health Systems", state: "GA", apploi: { state: "Georgia", employer: "Harborview" } },
+  { name: "Houston Methodist", state: "TX", url: "https://houstonmethodist.wd12.myworkdayjobs.com/GTI" },
+  { name: "Memorial Hermann", state: "TX", url: "https://memorialhermann.wd5.myworkdayjobs.com/External" },
+  { name: "Baylor Scott & White Health", state: "TX", url: "bswhealth.com" },
+  { name: "Texas Health Resources", state: "TX", url: "https://texashealth.taleo.net/careersection/ex3/jobsearch.ftl" },
+  { name: "UT Southwestern Medical Center", state: "TX", url: "utsouthwestern.edu" },
+  { name: "Methodist Health System", state: "TX", url: "https://methodisthealthsystem.wd1.myworkdayjobs.com/MHS_Careers" },
+  { name: "Cook Children's", state: "TX", url: "https://cookchildrens.wd1.myworkdayjobs.com/Cook_Childrens_Careers" },
+  { name: "Driscoll Children's Hospital", state: "TX", url: "https://driscoll.wd1.myworkdayjobs.com/DHS" },
+  { name: "Avir Health Group", state: "TX", apploi: { state: "Texas", employer: "Avir" } },
+];
+
+const idOf = (d) => `${d.name} (${d.state})`;
+
+if (input.list === true) {
+  const PAGE = 50;
+  const words = (typeof input.search === "string" ? input.search : "").toLowerCase().split(/\s+/).filter(Boolean);
+  const rows = DIRECTORY.map(idOf)
+    .filter((id) => words.every((w) => id.toLowerCase().includes(w)))
+    .sort((a, b) => a.localeCompare(b));
+  const pages = Math.max(1, Math.ceil(rows.length / PAGE));
+  const page = Math.min(Math.max(1, Number.parseInt(String(input.page ?? "1"), 10) || 1), pages);
+  return { directory: rows.slice((page - 1) * PAGE, page * PAGE), total: rows.length, page, pages };
+}
+
 const text = (v) => (typeof v === "string" ? v.trim() : "");
 const employers = Array.isArray(input.employers) ? input.employers.map(text).filter(Boolean) : [];
 if (employers.length === 0) {
-  throw new Error('input.employers is required: a list of careers sites, e.g. { "employers": ["emoryhealthcare.org"] }');
+  throw new Error('input.employers is required: names from the directory or careers sites, e.g. { "employers": ["Houston Methodist"] }. Send { "list": true } for the directory.');
 }
 if (employers.length > 50) throw new Error(`input.employers has ${employers.length} entries; send at most 50 per call.`);
 const query = text(input.query);
 const location = text(input.location);
 const details = input.details === true;
-const pay = input.pay === true;
+
+const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const byName = new Map(DIRECTORY.flatMap((d) => [[norm(idOf(d)), d], [norm(d.name), d]]));
+const looksLikeSite = (s) => /^https?:\/\//i.test(s) || /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/|$)/i.test(s);
+
+// "Johns Creek, GA, 30097", "US-GA-Martinez", "Clayton, Georgia", "Texas-Dallas-4855 Harry
+// Hines Blvd", "Vernon, Texas": the city and two-letter state where the text names them,
+// null where it does not (a campus name like "TMC/Children's Hospital").
+const STATES = {
+  alabama: "AL", alaska: "AK", arizona: "AZ", arkansas: "AR", california: "CA", colorado: "CO",
+  connecticut: "CT", delaware: "DE", florida: "FL", georgia: "GA", hawaii: "HI", idaho: "ID",
+  illinois: "IL", indiana: "IN", iowa: "IA", kansas: "KS", kentucky: "KY", louisiana: "LA",
+  maine: "ME", maryland: "MD", massachusetts: "MA", michigan: "MI", minnesota: "MN",
+  mississippi: "MS", missouri: "MO", montana: "MT", nebraska: "NE", nevada: "NV",
+  "new hampshire": "NH", "new jersey": "NJ", "new mexico": "NM", "new york": "NY",
+  "north carolina": "NC", "north dakota": "ND", ohio: "OH", oklahoma: "OK", oregon: "OR",
+  pennsylvania: "PA", "rhode island": "RI", "south carolina": "SC", "south dakota": "SD",
+  tennessee: "TN", texas: "TX", utah: "UT", vermont: "VT", virginia: "VA", washington: "WA",
+  "west virginia": "WV", wisconsin: "WI", wyoming: "WY", "district of columbia": "DC",
+};
+const CODES = new Set(Object.values(STATES));
+const stateOf = (s) => {
+  const t = s.trim();
+  if (CODES.has(t.toUpperCase()) && t.length === 2) return t.toUpperCase();
+  return STATES[t.toLowerCase()] ?? null;
+};
+const cityState = (loc) => {
+  if (!loc) return { city: null, state: null };
+  const us = loc.match(/^US-([A-Z]{2})-(.+)$/);
+  if (us) return { city: us[2].trim(), state: us[1] };
+  const dashed = loc.match(/^([A-Za-z ]+)-([A-Za-z .'-]+?)-/);
+  if (dashed && stateOf(dashed[1])) return { city: dashed[2].trim(), state: stateOf(dashed[1]) };
+  const parts = loc.split(",").map((p) => p.trim()).filter(Boolean);
+  for (let i = 1; i < parts.length; i++) {
+    const st = stateOf(parts[i].replace(/\s+\d{5}(-\d{4})?$/, ""));
+    if (st) return { city: parts[i - 1], state: st };
+  }
+  // A bare town ("Denton"), as some boards write it: a city, with the state left to the
+  // employer's own. A campus or building name carries a dash, a slash or a digit.
+  if (/^[A-Za-z][A-Za-z .']{1,30}$/.test(loc.trim()) && loc.trim().split(/\s+/).length <= 3) {
+    return { city: loc.trim(), state: null };
+  }
+  return { city: null, state: null };
+};
 
 // Employers are read side by side, a few at a time, so one slow site does not hold the rest.
 const AT_ONCE = 6;
+const secondsSince = (t) => Math.round((Date.now() - t) / 100) / 10;
 
-const readOne = async (employer) => {
-  const started = Date.now();
-  const args = { url: employer, maxJobs: 2000 };
+const readBoard = async (label, entry) => {
+  const args = { maxJobs: 2000 };
+  if (entry) args.url = entry.url;
+  else if (looksLikeSite(label)) args.url = label;
+  else args.company = label;
   if (query) args.query = query;
   if (location) args.location = location;
   if (details) args.details = 100;
-  if (pay) args.payFromIndeed = true;
-  try {
-    const board = await bowmark.job_search.atCompany(args, { timeoutMs: 55000 });
-    const fetchedAt = new Date().toISOString();
-    return {
-      status: {
-        employer,
-        ok: true,
-        ats: board.ats,
-        boardUrl: board.boardUrl,
-        total: board.total,
-        returned: board.jobs.length,
-        seconds: Math.round((Date.now() - started) / 100) / 10,
-        error: null,
-        warnings: board.warnings,
-      },
-      jobs: board.jobs.map((j) => ({
-        employer: board.company ?? employer,
+  const board = await bowmark.job_search.atCompany(args, { timeoutMs: 55000 });
+  const fetchedAt = new Date().toISOString();
+  const warnings = [...board.warnings];
+  if (args.company && board.detectedBy === "name") {
+    warnings.unshift(`"${label}" is not in the directory and was matched by name to ${board.boardUrl}; check it is the right employer.`);
+  }
+  return {
+    ats: board.ats,
+    boardUrl: board.boardUrl,
+    total: board.total,
+    warnings,
+    jobs: board.jobs.map((j) => {
+      const place = cityState(j.location);
+      return {
+        employer: entry ? entry.name : (board.company ?? label),
         ats: j.source,
         id: j.id,
         title: j.title,
         location: j.location,
+        city: place.city,
+        state: place.state ?? (entry ? entry.state : null),
         department: j.department,
         shift: j.shift,
         employmentType: j.employmentType,
@@ -81,22 +165,82 @@ const readOne = async (employer) => {
         payMax: j.salaryMax,
         payPeriod: j.salaryPeriod,
         payCurrency: j.salaryCurrency,
-        paySource: j.salarySource,
         applyUrl: j.url,
         requiresAccountToApply: j.requiresAccountToApply,
         fetchedAt,
-      })),
+      };
+    }),
+  };
+};
+
+const readApploi = async (entry) => {
+  const args = { state: entry.apploi.state, employer: entry.apploi.employer, maxJobs: 1000 };
+  if (query) args.query = query;
+  const res = await bowmark.providers.apploi.searchJobs(args);
+  const fetchedAt = new Date().toISOString();
+  const want = location.toLowerCase();
+  const rows = want ? res.jobs.filter((j) => (j.location ?? "").toLowerCase().includes(want)) : res.jobs;
+  return {
+    ats: "apploi",
+    boardUrl: null,
+    total: res.total,
+    warnings: res.warnings,
+    jobs: rows.map((j) => {
+      const place = cityState(j.location);
+      const unit = j.pay ? j.pay.unit : null;
+      return {
+        employer: j.employer ?? entry.name,
+        ats: "apploi",
+        id: j.id,
+        title: j.title,
+        location: j.address ?? j.location,
+        city: place.city,
+        state: place.state ?? entry.state,
+        department: null,
+        shift: [],
+        employmentType: j.jobType,
+        postedAt: j.postedDate,
+        payMin: j.pay ? j.pay.min : null,
+        payMax: j.pay ? j.pay.max : null,
+        payPeriod: unit === "PER_HOUR" ? "HOURLY" : unit === "PER_YEAR" ? "YEARLY" : unit,
+        payCurrency: j.pay ? "USD" : null,
+        applyUrl: j.url,
+        requiresAccountToApply: false,
+        fetchedAt,
+      };
+    }),
+  };
+};
+
+const readOne = async (label) => {
+  const started = Date.now();
+  const entry = byName.get(norm(label)) ?? null;
+  try {
+    const r = entry && entry.apploi ? await readApploi(entry) : await readBoard(label, entry);
+    return {
+      status: {
+        employer: entry ? idOf(entry) : label,
+        ok: true,
+        ats: r.ats,
+        boardUrl: r.boardUrl,
+        total: r.total,
+        returned: r.jobs.length,
+        seconds: secondsSince(started),
+        error: null,
+        warnings: r.warnings,
+      },
+      jobs: r.jobs,
     };
   } catch (err) {
     return {
       status: {
-        employer,
+        employer: entry ? idOf(entry) : label,
         ok: false,
         ats: null,
         boardUrl: null,
         total: null,
         returned: 0,
-        seconds: Math.round((Date.now() - started) / 100) / 10,
+        seconds: secondsSince(started),
         error: String(err && err.message ? err.message : err),
         warnings: [],
       },
@@ -110,8 +254,11 @@ for (let i = 0; i < employers.length; i += AT_ONCE) {
   results.push(...(await Promise.all(employers.slice(i, i + AT_ONCE).map(readOne))));
 }
 
+// A line about which network address a request left from says nothing about the jobs.
+const aboutAnAddress = (w) => /\b\d{1,3}(\.\d{1,3}){3}(:\d+)?\b/.test(w);
 const warnings = [];
 for (const r of results) {
+  r.status.warnings = r.status.warnings.filter((w) => !aboutAnAddress(w));
   if (!r.status.ok) warnings.push(`${r.status.employer}: not read. ${r.status.error}`);
   for (const w of r.status.warnings) warnings.push(`${r.status.employer}: ${w}`);
 }

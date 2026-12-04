@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c57e10d7bf4d02aad4f58f4f7dbb210bcc7926feae7ebd07cc83c7fc3696b16b
-// 103 capabilities, 1071 providers, 6713 typed functions, 20 refused.
+// Manifest version: 66e0ece7471c9b273448092538d01c8fef1c3dd4744e2a908ff357cc722b68c3
+// 103 capabilities, 1072 providers, 6719 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -44231,6 +44231,31 @@ interface DellDriver {
   }
 }
 
+declare namespace BowmarkProvider_deltaairlines {
+  // ── Delta Air Lines — the unit's own declarations, verbatim ──
+
+
+  /**
+   * Delta Air Lines — SkyMiles sign-up (signup.ts, stops at the required phone step until a
+   * phone is handed over). getLoyaltyAccount is a stub.
+   */
+  interface Unit {
+    /**
+     * Makes a NEW Delta Air Lines account with the person's own email and password, in a session.
+     * Pauses with `needs_code` / `needs_phone` whenever the site wants something only the person
+     * has; continue with `confirmSignup` in the same session. Ends `signed_up` with the login
+     * saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+  }
+}
+
 declare namespace BowmarkProvider_deltadentalins {
   // ── Delta Dental (deltadentalins.com) — the unit's own declarations, verbatim ──
 // Delta Dental's (deltadentalins.com) OWN shapes — not a capability contract.
@@ -65194,6 +65219,26 @@ interface GofundmeSearchResult {
   fundraisers: GofundmeFundraiserHit[];
 }
 
+interface GofundmeCharity {
+  id: string;
+  slug: string;
+  url: string;
+  name: string | null;
+  description: string | null;
+  mission: string | null;
+  ein: string | null; // US tax id, e.g. 53-0196605
+  category: string | null;
+  nteeDescription: string | null;
+  rulingYear: number | null;
+  address: { line1: string | null; city: string | null; state: string | null; country: string | null };
+  totalDonated: GofundmeMoney | null;
+  donationCount: number | null;
+  activeFundraisers: number | null;
+  totalFundraisers: number | null;
+  impact: { value: string | null; text: string | null }[];
+  fundraisers: { id: string; slug: string; url: string; title: string | null; raised: GofundmeMoney | null; goal: GofundmeMoney | null; donorCount: number | null; organizerName: string | null }[]; // the first page the charity page shows
+}
+
   /**
    * GoFundMe, the US crowdfunding site: search public fundraisers and read their goal, progress,
    * updates and donors. Stub list only until the build lands.
@@ -65204,6 +65249,12 @@ interface GofundmeSearchResult {
      * one's title, slug, goal, amount raised, donation count and location.
      */
     searchFundraisers(args: GofundmeSearchArgs): Promise<GofundmeSearchResult>;
+
+    /**
+     * Reads a charity's public page by its slug or gofundme.com/charity/ url: name, mission, EIN,
+     * address, totals, impact statistics and the first page of fundraisers raising for it.
+     */
+    getCharity(ref: string): Promise<GofundmeCharity>;
 
     /**
      * Reads one public fundraiser by its URL slug or gofundme.com/f/ url: title, story, goal,
@@ -91702,6 +91753,13 @@ interface MerriamWebsterRhymes {
   groups: MerriamWebsterRhymeGroup[];
 }
 
+interface MerriamWebsterSpellingSuggestions {
+  word: string;
+  inDictionary: boolean;
+  url: string;
+  suggestions: { word: string; section: string; url: string }[];
+}
+
 interface MerriamWebsterWordFinderArgs {
   letters: string;
   match?: "begins" | "ends" | "contains";
@@ -91740,6 +91798,12 @@ interface MerriamWebsterWordFinderResult {
      * letters, optionally of a given length.
      */
     findWords(args: MerriamWebsterWordFinderArgs): Promise<MerriamWebsterWordFinderResult>;
+
+    /**
+     * Suggests dictionary headwords for a misspelled or partial word, so a caller can find the
+     * right entry to define.
+     */
+    suggestWords(args: MerriamWebsterWordArgs): Promise<MerriamWebsterSpellingSuggestions>;
 
     /**
      * Returns example sentences that use a word, from Merriam-Webster's sentence pages, with their
@@ -143694,6 +143758,15 @@ interface ultimate_guitarUserProfile {
   tabs: ultimate_guitarTabRow[];
 }
 
+interface ultimate_guitarNews {
+  articles: { id: number | null; title: string; url: string; category: string | null /* general_music_news, tab_spotlight, … */; summary: string | null; age: string | null /* As the site words it, e.g. "a day ago". */; comments: number | null }[];
+}
+
+interface ultimate_guitarChordDiagrams {
+  chords: { chord: string; fingerings: { id: string | null; frets: (number | null)[]; fingers: (number | null)[]; baseFret: number | null; type: string | null }[] }[];
+  note: string;
+}
+
   /**
    * Ultimate Guitar: search songs and read their guitar chords and tabs, artist pages and top
    * charts.
@@ -143745,6 +143818,18 @@ interface ultimate_guitarUserProfile {
      * their tabs
      */
     getUserProfile(username: string | {username: string}): Promise<ultimate_guitarUserProfile>;
+
+    /**
+     * Lists the latest articles on Ultimate Guitar's news and features page, with category,
+     * summary, age and comment count
+     */
+    listNews(): Promise<ultimate_guitarNews>;
+
+    /**
+     * Reads the fingering diagrams (frets and fingers, each chord's alternative voicings) for the
+     * chords a tab uses, by tab URL; pass chord to pick one
+     */
+    getChordDiagram(args: string | {url: string, chord?: string}): Promise<ultimate_guitarChordDiagrams>;
   }
 }
 
@@ -633456,6 +633541,7 @@ interface BowmarkProviders {
   defillama: BowmarkProvider_defillama.Unit;
   delaware_corps: BowmarkProvider_delaware_corps.Unit;
   dell: BowmarkProvider_dell.Unit;
+  deltaairlines: BowmarkProvider_deltaairlines.Unit;
   deltadentalins: BowmarkProvider_deltadentalins.Unit;
   deltadentalma: BowmarkProvider_deltadentalma.Unit;
   dentalplans: BowmarkProvider_dentalplans.Unit;
