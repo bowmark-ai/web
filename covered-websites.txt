@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,374 sites, generated 2026-12-04.
+# Every website Bowmark covers: 156,372 sites, generated 2026-12-04.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -47236,7 +47236,7 @@ amctheatres.com	AMC Theatres — movie showtimes	2
 amctheatresshop.com	amctheatresshop.com	14
 amdaconciencia.myshopify.com	AmadaConciencia	10
 amdhouse.pk	AMD House - PC Gaming products, Computer parts & peripherals	6
-amdiscountfurniture.com	amdiscountfurniture.com	16
+amdiscountfurniture.com	amdiscountfurniture.com	1
 amdpak.com	AMD Pakistan	6
 ame-gallery.myshopify.com	Ame Gallery	10
 amealiancas.com.br	amealiancas.com.br	8
@@ -49411,7 +49411,7 @@ armsafesupply.com	Arm Safe Supply	6
 armsdealer.com.au	ArmsDealer.com.au	6
 armsofeve.com	armsofeve.com	1
 armstrong-eagle-store.myshopify.com	Armstrong Eagle Store	10
-armstrongfineart.com	armstrongfineart.com	1
+armstrongfineart.com	armstrongfineart.com	14
 armstrongrockwell.myshopify.com	Armstrong Rockwell	10
 armstrongs-furniture.myshopify.com	Armstrong's Home Furnishings	10
 armwave.myshopify.com	Arm Wave	10
@@ -62529,7 +62529,6 @@ choiceboutique.com	choiceboutique.com	1
 choicefineart.com	choicefineart.com	16
 choiceflowersuae.com	ChoiceFlowers UAE	6
 choicelegacy.com.bd	choicelegacy.com.bd	14
-choicely.com	choicely.com	47
 choicemetalbuildings.com	Choice Metal Buildings	6
 choicemusicla.com	choicemusicla.com	14
 choicespittsburgh.myshopify.com	Choices Pittsburgh	10
@@ -80910,7 +80909,7 @@ gahanejewellry.com	GAHANE	6
 gahof2023.myshopify.com	Georgia Aquatic Hall of Fame	10
 gai-lisva.de	gai-lisva.de	10
 gaia-center.com	GAIA CENTER CYPRUS	6
-gaiacom.ie	gaiacom.ie	1
+gaiacom.ie	gaiacom.ie	14
 gaiadesign.com.mx	gaiadesign.com.mx	16
 gaiaesmaltes.com.br	gaiaesmaltes.com.br	8
 gaiaflow-whisky-port-v2.myshopify.com	GAIAFLOW WHISKY PORT V2	10
@@ -81909,7 +81908,7 @@ gersons-liquidators-building-materials-and-paint.myshopify.com	Gersons Building 
 gerspach-fuer-auge-ohr.myshopify.com	Gerspach für Auge&Ohr	10
 geruestexpress.de	geruestexpress.de	14
 gescabs.com	gescabs.com	10
-geschenke-online.de	geschenke-online.de	24
+geschenke-online.de	geschenke-online.de	10
 geschenkidee.ch	Geschenkidee.ch	10
 gesdate-hat-shop.myshopify.com	GESDATE Gear Shop	10
 geshopify.myshopify.com	GeShopify	10
@@ -86149,7 +86148,6 @@ hatihatipro.myshopify.com	HATIHATI PRODUCTS	10
 hatikvaproject.myshopify.com	My Store	10
 hatjecantz.com	hatjecantz.com	14
 hatjecantz.de	hatjecantz.de	1
-hatley.com	hatley.com	16
 hatopla.com	hatopla.com	10
 hatopress.myshopify.com	Hato Store	10
 hats-by-felicity.myshopify.com	Hats by Felicity	10
@@ -87408,6 +87406,7 @@ high-powered-fitness.myshopify.com	High Powered Fitness®	10
 high-roller-monster-truck.myshopify.com	High Roller Monster Truck	10
 high-stick-vodka.myshopify.com	High Stick Vodka	10
 highbrow-inc.com	highbrow-inc.com	10
+highbrow.com	highbrow.com	10
 highbury-library.myshopify.com	Highbury Library	10
 highcalibercreations.com	High Caliber Creations	6
 highcaliberproducts.com	High Caliber Products	6
@@ -92156,7 +92155,7 @@ iv4gar-md.myshopify.com	TV Wehrda	10
 ivakastore.com	ivakastore.com	16
 ivalinmabia.com	ivalinmabia.com	14
 ivalo.com	ivalo.com	14
-ivan.tw	ivan.tw	1
+ivan.tw	ivan.tw	14
 ivanajewels.com	ivanajewels.com	14
 ivananthony.myshopify.com	Ivan Anthony	10
 ivanhoe-group.myshopify.com	Ivanhoe Group	10
@@ -93691,7 +93690,7 @@ joesjeans.com	joesjeans.com	14
 joeskc.com	joeskc.com	14
 joessportinggoods.com	joessportinggoods.com	16
 joesusa.com	joesusa.com	14
-joetlc.com	joetlc.com	1
+joetlc.com	joetlc.com	14
 joewilcoxsedona.com	Joe Wilcox Indian Den	6
 joey-babylon.myshopify.com	Joey Babylon	10
 joeycan.myshopify.com	Joeycan	10
@@ -95845,7 +95844,7 @@ ketabejam.com	ketabejam.com	11
 ketchproducts.com	Ketch Products	6
 ketergroup.com.au	ketergroup.com.au	14
 keterhayofi.myshopify.com	Keter Hayofi Mitpachot	10
-ketlmtn.com	ketlmtn.com	1
+ketlmtn.com	ketlmtn.com	14
 keto-brainz.myshopify.com	Keto Brainz Nootropics	10
 keto-kamp.myshopify.com	Keto Kamp	10
 keto-lifestyle-diet.myshopify.com	Keto Lifestyle Diet	10
@@ -106238,7 +106237,7 @@ merrimow.co.za	Offering a wide variety of professional forest and garden equipme
 merrycosmetic.co.th	บริษัท เมอร์รี่ คอสเมติก แลบบอราทอรีส์ จำกัด,โรงงานรับผลิตเครื่องสำอาง โรงงานรับ	6
 merryderma.com.pk	MerryDerma	6
 merrymelee.myshopify.com	MerryMelee	10
-merrypeople.com	merrypeople.com	1
+merrypeople.com	merrypeople.com	16
 mertra.com	mertra.com	14
 merzantiques.com	Merz Antique Firearms	6
 merzbschwanen.com	merzbschwanen.com	16
@@ -110255,7 +110254,7 @@ myg2en-yv.myshopify.com	VLNビジョン	10
 mygaiastyle.myshopify.com	MyGaiaStyle	10
 mygame.is	MY GAME	6
 mygamesroom.com.au	My Games Room	6
-mygametables.com	mygametables.com	1
+mygametables.com	mygametables.com	14
 mygaragesupplies.com	mygaragesupplies.com	14
 mygardenflag.com	mygardenflag.com	14
 mygardyn.com	mygardyn.com	14
@@ -116710,7 +116709,7 @@ painted-pepper-farm.myshopify.com	Painted Pepper Farm	10
 painted-vein.myshopify.com	Painted Vein	10
 painted.co	painted.co	14
 paintedbyjaiabright.myshopify.com	Paintingonthebrightside	10
-paintedpaper.com	paintedpaper.com	1
+paintedpaper.com	paintedpaper.com	14
 painterssolutions.com	painterssolutions.com	14
 paintexpert.co.za	Paint Expert SA	6
 paintinglulu.myshopify.com	Flycatcher Toys	10
@@ -117230,7 +117229,7 @@ parish-supply.com	Parish Supply	6
 parishausdesigns.myshopify.com	parishausdesigns	10
 parishay.pk	parishay.pk	14
 parishiapharma.com	parishiapharma.com	14
-parishilton.com	parishilton.com	1
+parishilton.com	parishilton.com	14
 parisiennefarmgirl.myshopify.com	Parisienne Farmgirl's Everyday Château	10
 parisjetaime.com	parisjetaime.com	5
 parism.myshopify.com	PARISM	10
@@ -117537,7 +117536,7 @@ path-to-light-store.myshopify.com	Path to Light Store	10
 pathe-shipping.myshopify.com	Pathe Shipping NYC	10
 pathfactory.com	pathfactory.com	18
 pathfactoryeu.com	pathfactoryeu.com	18
-pathfinderpress.com	pathfinderpress.com	1
+pathfinderpress.com	pathfinderpress.com	14
 pathlesspedaled.myshopify.com	pathlesspedaled	10
 pathostheatre.com	Pathostheatre Store	6
 pathprojects.com	pathprojects.com	14
@@ -125358,7 +125357,7 @@ rhino-pools.com	Rhino Pools	6
 rhino4x4.co.za	Rhino 4x4	6
 rhinogram.com	rhinogram.com	10
 rhinorack.com	rhinorack.com	14
-rhinousainc.com	rhinousainc.com	1
+rhinousainc.com	rhinousainc.com	14
 rhinowalk.com	rhinowalk.com	14
 rhizacoffee.myshopify.com	RhizaCoffee	10
 rhizorich.myshopify.com	rhizorich	10
@@ -133105,7 +133104,7 @@ skincare-home.myshopify.com	Skincare@home	10
 skincare-lisa-bosmans.myshopify.com	Lisa Bosmans Skincare	10
 skincareavenue.co.za	SkincareAvenue	6
 skincarebyalana.com	skincarebyalana.com	14
-skincareessentials.com	skincareessentials.com	1
+skincareessentials.com	skincareessentials.com	14
 skincaremarket.net	skincaremarket.net	14
 skincarepersonaltouch.com	skincarepersonaltouch.com	14
 skincaretoday.co	skincaretoday.co	14
@@ -133431,7 +133430,7 @@ sleepyhammock.co.uk	Sleepy Hammock	6
 sleepymangocoffee.myshopify.com	Sleepy Mango Coffee Company	10
 sleepytimetracks.com	SleepyTime Tracks	6
 sleepytroll.myshopify.com	Sleepytroll	10
-sleequipment.com	sleequipment.com	1
+sleequipment.com	sleequipment.com	14
 sleeve-stars.myshopify.com	Sleeve Stars	10
 sleevechief.de	sleevechief.de	14
 sleevsaver.myshopify.com	AbleMotion	10
@@ -142491,7 +142490,7 @@ thefutureheads.myshopify.com	The Futureheads shop	10
 thegadgetgarage.co	Thegadgetgarage.co	10
 thegadgetrend.com	The Gadget Trend	6
 thegallerist.co	thegallerist.co	14
-thegamecaps.com	thegamecaps.com	1
+thegamecaps.com	thegamecaps.com	16
 thegamecave.co.uk	The Game Cave Telford	6
 thegamechamber.com	thegamechamber.com	14
 thegamechangeracademywellnessshop.myshopify.com	The Game Changer Academy	10
@@ -153138,7 +153137,7 @@ willieduggan.com	Willie Duggan	6
 willienelson.com	willienelson.com	14
 williepetesbaits.myshopify.com	Willie Pete's Custom Baits	10
 willies-woodcraft-usa.myshopify.com	Willie's Woodcraft USA	10
-willies.com	willies.com	1
+willies.com	willies.com	14
 willingandable.myshopify.com	kath-a-porter	10
 willingfaucet.com	Wiiling Faucet	6
 willis-3d-druck.myshopify.com	Willi's 3D-Druck	10
@@ -153462,7 +153461,6 @@ witch-baby-soap.myshopify.com	Witch Baby Soap	10
 witch-way-magazine.myshopify.com	WW Mag	10
 witchantiques.com	witchantiques.com	6
 witchery.co.nz	witchery.co.nz	16
-witchery.com.au	witchery.com.au	16
 witchesofscotland.myshopify.com	Witches of Scotland	10
 witching-hour-baby.myshopify.com	Witching Hour Baby	10
 witchz.myshopify.com	Witchz	10
