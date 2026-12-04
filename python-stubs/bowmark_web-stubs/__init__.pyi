@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7f5dc0e68229cc007ee7c7dcd07bc797565cbba90a63e7c61729cf5d2d4aeb3c
-# 103 capabilities, 1087 providers, 6781 typed functions, 20 refused.
+# Manifest version: cf9a1c5d34c2443ad79c875970f6d5c29e299ca97dbc90f681f766a097117b4b
+# 103 capabilities, 1087 providers, 6782 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -46879,6 +46879,28 @@ class Prv_hltv_HltvMatch_Out(TypedDict):
     bestOf: str | None
     stars: float
     title: str | None
+
+class Prv_hltv_HltvGetNewsArticleArgs_In(TypedDict):
+    news: str
+
+class Prv_hltv_HltvNewsArticle_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    author: str | None
+    date: str | None
+    event: str | None
+    eventId: str | None
+    summary: str | None
+    body: list[str]
+    teams: list[Prv_hltv_HltvNewsLink_Out]
+    players: list[Prv_hltv_HltvNewsLink_Out]
+    matches: list[Prv_hltv_HltvNewsLink_Out]
+
+class Prv_hltv_HltvNewsLink_Out(TypedDict):
+    id: str
+    name: NotRequired[str]
+    url: str
 
 class Prv_hltv_HltvListNewsArgs_In(TypedDict):
     year: NotRequired[float]
@@ -130166,6 +130188,11 @@ class Prv_hltv(Protocol):
     async def listMatches(self, args: Prv_hltv_HltvListMatchesArgs_In, /) -> Prv_hltv_HltvListMatchesResult_Out:
         """List live and upcoming Counter-Strike matches from HLTV /matches: teams, start time,
         event, best-of and star rating. The door for getMatch.
+        """
+
+    async def getNewsArticle(self, args: Prv_hltv_HltvGetNewsArticleArgs_In, /) -> Prv_hltv_HltvNewsArticle_Out:
+        """Read one HLTV news article by id: headline, author, date, event, summary, body
+        paragraphs and the teams, players and matches it links.
         """
 
     async def listNews(self, args: Prv_hltv_HltvListNewsArgs_In, /) -> Prv_hltv_HltvListNewsResult_Out:

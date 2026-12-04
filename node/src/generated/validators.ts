@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 7f5dc0e68229cc007ee7c7dcd07bc797565cbba90a63e7c61729cf5d2d4aeb3c
-// 6781 checked, 20 unchecked.
+// Manifest version: cf9a1c5d34c2443ad79c875970f6d5c29e299ca97dbc90f681f766a097117b4b
+// 6782 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "7f5dc0e68229cc007ee7c7dcd07bc797565cbba90a63e7c61729cf5d2d4aeb3c",
+  "version": "cf9a1c5d34c2443ad79c875970f6d5c29e299ca97dbc90f681f766a097117b4b",
   "units": {
     "address_validation": {
       "defs": {
@@ -99618,6 +99618,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "HltvGetNewsArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "news",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "HltvGetPlayerArgs": {
           "k": "object",
           "props": [
@@ -99825,6 +99837,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getNewsArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvGetNewsArticleArgs"
+            },
+            "optional": false
+          }
+        ],
         "listNews": [
           {
             "name": "args",
@@ -99867,16 +99889,17 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getMatch": "6d3d4dce39a7bd7a",
-        "getEvent": "ef24afd8d9be4078",
-        "getPlayer": "234d055f6d9d89e7",
-        "getTeam": "aedee75a45e35ce1",
-        "listEvents": "66d07892113cb2a7",
-        "listMatches": "d3868c72bf6bc938",
-        "listNews": "dbdcae4975bff65c",
-        "listResults": "e886ab302d3b2a4b",
-        "getTeamRanking": "8fe56d7a2f12b42b",
-        "search": "fca32b9f8c2933a8"
+        "getMatch": "b7b713aa388328f2",
+        "getEvent": "22816eb3843e45e5",
+        "getPlayer": "2d00ab327d3c4f7d",
+        "getTeam": "4fae2b4dd3d077cb",
+        "listEvents": "5512c37af1a27787",
+        "listMatches": "7bf32c721e154db2",
+        "getNewsArticle": "86768b9ee17044a9",
+        "listNews": "ca09aa0212e34aab",
+        "listResults": "33984f7701aa4086",
+        "getTeamRanking": "e4db7d810d922a1e",
+        "search": "6a36f3cf0f433070"
       }
     },
     "providers.hobbylobby": {

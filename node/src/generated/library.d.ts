@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 7f5dc0e68229cc007ee7c7dcd07bc797565cbba90a63e7c61729cf5d2d4aeb3c
-// 103 capabilities, 1087 providers, 6809 typed functions, 20 refused.
+// Manifest version: cf9a1c5d34c2443ad79c875970f6d5c29e299ca97dbc90f681f766a097117b4b
+// 103 capabilities, 1087 providers, 6810 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -72334,6 +72334,31 @@ interface HltvListNewsResult {
   news: HltvNewsItem[];
 }
 
+interface HltvGetNewsArticleArgs {
+  news: string;
+}
+
+interface HltvNewsLink {
+  id: string;
+  name?: string;
+  url: string;
+}
+
+interface HltvNewsArticle {
+  id: string;
+  title: string;
+  url: string;
+  author: string | null;
+  date: string | null;
+  event: string | null;
+  eventId: string | null;
+  summary: string | null;
+  body: string[];
+  teams: HltvNewsLink[];
+  players: HltvNewsLink[];
+  matches: HltvNewsLink[];
+}
+
   /**
    * HLTV.org, professional Counter-Strike: upcoming and live matches, results with map scores
    * and player stats, team rankings, teams, players, events, news, forums, and a signed-in
@@ -72376,6 +72401,12 @@ interface HltvListNewsResult {
      * best-of and star rating. The door for getMatch.
      */
     listMatches(args: HltvListMatchesArgs): Promise<HltvListMatchesResult>;
+
+    /**
+     * Read one HLTV news article by id: headline, author, date, event, summary, body paragraphs
+     * and the teams, players and matches it links.
+     */
+    getNewsArticle(args: HltvGetNewsArticleArgs): Promise<HltvNewsArticle>;
 
     /**
      * List HLTV news headlines from the news archive, the latest or one month: title, date,
