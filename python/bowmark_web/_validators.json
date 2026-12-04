@@ -1,5 +1,5 @@
 {
-  "version": "0c7c0d6db7b53b0a784cb7d8c31b932756fd63107f39f23a866286f8a0a86f3d",
+  "version": "99ecc59375c83698fab5d340cd528de30743fa04b37b9bb980e37a0447daaaad",
   "units": {
     "address_validation": {
       "defs": {
@@ -4019,8 +4019,8 @@
         ]
       },
       "digests": {
-        "search": "e06cb17262386703",
-        "atCompany": "c997b488a33a0762"
+        "search": "c3c5d493a4a1d4e7",
+        "atCompany": "52f999ad9c113a3e"
       }
     },
     "kenya_fuel_prices": {
@@ -9359,12 +9359,32 @@
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
         "getFlightStatus": "a36a3b68b39ba90b",
         "getBaggageAllowance": "241a8a49a92d0c1f",
-        "retrieveBooking": "c742812326f67b11"
+        "retrieveBooking": "c742812326f67b11",
+        "signup": "3dfb53f9274faa23",
+        "confirmSignup": "1e953eee5d7b1299"
       }
     },
     "providers.aarp": {
@@ -55469,6 +55489,44 @@
             }
           ]
         },
+        "PostCommentArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "articleId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "message",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "ReplyToCommentArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "commentId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "message",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "SearchArticlesArgs": {
           "k": "object",
           "props": [
@@ -55506,6 +55564,43 @@
                 ]
               },
               "optional": true
+            }
+          ]
+        },
+        "VoteOnCommentArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "commentId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "vote",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "up"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "down"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "remove-up"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "remove-down"
+                  }
+                ]
+              },
+              "optional": false
             }
           ]
         }
@@ -55705,27 +55800,108 @@
             },
             "optional": true
           }
+        ],
+        "postComment": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PostCommentArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "replyToComment": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ReplyToCommentArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "voteOnComment": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "VoteOnCommentArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "listSections": "bd721a74d588b175",
-        "browseSection": "0d70918e82208560",
-        "listLatest": "db772425e3a90296",
-        "getArticle": "2542c56b1549acdf",
-        "getArticleComments": "9f3f52201ba1ac2c",
-        "getCommentReplies": "c6dbe9bfa7b09ee0",
-        "searchArticles": "0737993acc3ffe5e",
-        "listVideos": "8aef18760161ac27",
-        "getVideo": "578b754adb0397f4",
-        "getAuthor": "2daf1516959fe64b",
-        "listTopics": "1f15ca86941be4fb",
-        "browseTopic": "ba653cbe0e96b28b",
-        "getHoroscope": "37091a9db8ac59d6",
-        "listGames": "e94842ec3bed2505",
-        "getCurrentUser": "963b87f194030468",
-        "listMyComments": "5f8a973942f597ee",
-        "listColumnists": "a5264cc16ac32068",
-        "listPodcasts": "66bbaabe6fd8cd46"
+        "listSections": "a25508e5d330507d",
+        "browseSection": "cac0ab7c26986269",
+        "listLatest": "b069102ad4f9ec37",
+        "getArticle": "e9ee41c9094f2d29",
+        "getArticleComments": "5204df11816edc5c",
+        "getCommentReplies": "243fd72c90122a20",
+        "searchArticles": "3e83caf4097bf483",
+        "listVideos": "5355f9b594cf5a6e",
+        "getVideo": "a72b1ffc901cb29a",
+        "getAuthor": "5ff189f3949a725d",
+        "listTopics": "60abe2d054f4fa87",
+        "browseTopic": "1df4fd80ae72b3cb",
+        "getHoroscope": "9c94643ec5efa5de",
+        "listGames": "ab04bec1252efd7a",
+        "getCurrentUser": "cbd9f1095b1bb735",
+        "listMyComments": "da8a45896ac92242",
+        "listColumnists": "94121510cd2ae05e",
+        "listPodcasts": "7f837d85139a7963",
+        "postComment": "858ed92310af5298",
+        "replyToComment": "33337611950105c6",
+        "voteOnComment": "d0398151f6ec6f2b"
       }
     },
     "providers.dailymotion": {
@@ -98228,6 +98404,51 @@
         "findLocalHelp": "ddc38c3e4a07bbab"
       }
     },
+    "providers.healthcaresource": {
+      "defs": {
+        "HealthcareSourceListOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxJobs",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listJobs": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "HealthcareSourceListOptions"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listJobs": "c7a9d6954ef32b07"
+      }
+    },
     "providers.heatherwood": {
       "defs": {},
       "functions": {
@@ -110753,6 +110974,33 @@
       "digests": {
         "getGiftCardOptions": "05b5380154194d4b",
         "buildGiftCardLink": "4a1935a789da179f"
+      }
+    },
+    "providers.jetblue": {
+      "defs": {},
+      "functions": {
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "signup": "a96c888c1df78eb8",
+        "confirmSignup": "2f753165bb7bac5c"
       }
     },
     "providers.jibe": {
@@ -231317,23 +231565,23 @@
         ]
       },
       "digests": {
-        "listSavedHomes": "4997267777616515",
-        "getAccount": "4997267777616515",
-        "listSavedSearches": "4997267777616515",
-        "listConversations": "4997267777616515",
-        "searchLocations": "6a57510408308dc8",
-        "searchHomes": "483abd68b1d5c64d",
-        "getHome": "e065aade9d44590c",
-        "getZestimate": "d40b694edab9f3df",
-        "getMarketOverview": "8eaaa858fec7b930",
-        "searchAgents": "53cbdc5ab567af7d",
-        "getAgent": "baac0213f7bb14f2",
-        "getBuilding": "81abdec5779e36ff",
-        "getMortgageRates": "35d820653103952b",
-        "calculateMortgagePayment": "f596a7c3bfeeff05",
-        "calculateAffordability": "39ba794e63bd45dc",
-        "signup": "c314380bed776198",
-        "confirmSignup": "ee06791142013046"
+        "listSavedHomes": "ab82ffbbdcea9b2e",
+        "getAccount": "ab82ffbbdcea9b2e",
+        "listSavedSearches": "ab82ffbbdcea9b2e",
+        "listConversations": "ab82ffbbdcea9b2e",
+        "searchLocations": "8bed5c189d51f50d",
+        "searchHomes": "99fce9d94baf2259",
+        "getHome": "52780b78eaeb7194",
+        "getZestimate": "37043397ff1369d5",
+        "getMarketOverview": "025645bf1b3975df",
+        "searchAgents": "2228cc587afb8480",
+        "getAgent": "6dab9ecb1b0949da",
+        "getBuilding": "352b53edb121a341",
+        "getMortgageRates": "289328fcd63afac2",
+        "calculateMortgagePayment": "a49fdf708a903979",
+        "calculateAffordability": "c873a7f2d71d47ac",
+        "signup": "61b79fb7929671e7",
+        "confirmSignup": "d7ecb6d7f6cb3214"
       }
     },
     "providers.zoom": {

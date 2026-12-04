@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 0c7c0d6db7b53b0a784cb7d8c31b932756fd63107f39f23a866286f8a0a86f3d
-# 103 capabilities, 1076 providers, 6708 typed functions, 20 refused.
+# Manifest version: 99ecc59375c83698fab5d340cd528de30743fa04b37b9bb980e37a0447daaaad
+# 103 capabilities, 1078 providers, 6716 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -4432,6 +4432,46 @@ class Prv_aa_aaReservationLeg_Out(TypedDict):
     originCity: str | None
     destinationAirportCode: str | None
     destinationCity: str | None
+
+class Prv_aa_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_aa_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_aa_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_aa_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_aa_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_aa_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_aa_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_aa_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_aarp_search_args_In(TypedDict):
     query: str
@@ -26930,6 +26970,23 @@ class Prv_dailymail_DailymailPodcast_Out(TypedDict):
     url: str
     image: str | None
 
+class Prv_dailymail_PostCommentArgs_In(TypedDict):
+    articleId: str
+    message: str
+
+class Prv_dailymail_DailymailWriteResult_Out(TypedDict):
+    ok: Literal[True]
+    commentId: str | None
+    status: float
+
+class Prv_dailymail_ReplyToCommentArgs_In(TypedDict):
+    commentId: str
+    message: str
+
+class Prv_dailymail_VoteOnCommentArgs_In(TypedDict):
+    commentId: str
+    vote: Literal["up"] | Literal["down"] | Literal["remove-up"] | Literal["remove-down"]
+
 class Prv_dailymotion_SearchVideosArgs_In(TypedDict):
     query: str
     sort: NotRequired[Literal["relevance"] | Literal["recent"] | Literal["visited"] | Literal["trending"] | Literal["old"]]
@@ -45921,6 +45978,24 @@ class Prv_healthcare_gov_healthcare_govSepAssessment_Out_matches_item_Out(TypedD
     windowEndsOn: str
     daysLeft: float
 
+class Prv_healthcaresource_HealthcareSourceListOptions_In(TypedDict):
+    query: NotRequired[str]
+    maxJobs: NotRequired[float]
+
+class Prv_healthcaresource_HealthcareSourceBoard_Out(TypedDict):
+    boardUrl: str
+    total: float
+    jobs: list[Prv_healthcaresource_HealthcareSourceJob_Out]
+    warnings: list[str]
+
+class Prv_healthcaresource_HealthcareSourceJob_Out(TypedDict):
+    id: str
+    title: str
+    location: str | None
+    postedAt: str | None
+    facility: str | None
+    url: str
+
 class Prv_heatherwood_HeatherwoodFloorplanSummary_Out(TypedDict):
     id: str
     name: str
@@ -51661,6 +51736,46 @@ class Prv_jennikayne_GiftCardLink_Out(TypedDict):
     cartUrl: str
     checkoutUrl: str
     deliveryTimeLeftToShopper: Literal[True]
+
+class Prv_jetblue_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_jetblue_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_jetblue_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_jetblue_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_jetblue_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_jetblue_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_jetblue_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_jetblue_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_jibe_JibeListOptions_In(TypedDict):
     query: NotRequired[str]
@@ -104348,6 +104463,7 @@ class Prv_zillow_ZillowHomeDetail_Out(TypedDict):
     latitude: float | None
     longitude: float | None
     brokerageName: str | None
+    listingAgentName: str | None
     mlsId: str | None
     mlsName: str | None
     listingContactPhone: str | None
@@ -107539,6 +107655,18 @@ class Prv_aa(Protocol):
         American's own client code and has not been observed on the wire, since no consenting
         real booking was available to test it — see `retrieve-booking.ts` for what that means
         for field accuracy.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_aa_signup_return_u0_Out | Prv_aa_signup_return_u1_Out | Prv_aa_signup_return_u2_Out | Prv_aa_signup_return_u3_Out:
+        """Makes a NEW American Airlines account with the person's own email and password, in a
+        session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only
+        the person has; continue with `confirmSignup` in the same session. Ends `signed_up` with
+        the login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_aa_confirmSignup_return_u0_Out | Prv_aa_confirmSignup_return_u1_Out | Prv_aa_confirmSignup_return_u2_Out | Prv_aa_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_aarp(Protocol):
@@ -118933,6 +119061,24 @@ class Prv_dailymail(Protocol):
         Optional limit, 1–100, default 50.
         """
 
+    async def postComment(self, args: Prv_dailymail_PostCommentArgs_In, opts: ConnectionOption | None = None, /) -> Prv_dailymail_DailymailWriteResult_Out:
+        """Posts a reader comment on a Daily Mail article as the signed-in caller, given a numeric
+        article id or url and the text (1–2000 characters). Sent once per article and text
+        (needs the caller signed in).
+        """
+
+    async def replyToComment(self, args: Prv_dailymail_ReplyToCommentArgs_In, opts: ConnectionOption | None = None, /) -> Prv_dailymail_DailymailWriteResult_Out:
+        """Replies to one reader comment on a Daily Mail article as the signed-in caller, given a
+        comment id from getArticleComments and the text (1–2000 characters). Sent once per
+        comment and text (needs the caller signed in).
+        """
+
+    async def voteOnComment(self, args: Prv_dailymail_VoteOnCommentArgs_In, opts: ConnectionOption | None = None, /) -> Prv_dailymail_DailymailWriteResult_Out:
+        """Votes on one Daily Mail reader comment as the signed-in caller: vote "up" or "down", or
+        "remove-up" / "remove-down" to take a vote back. Takes a comment id from
+        getArticleComments (needs the caller signed in).
+        """
+
 class Prv_dailymotion(Protocol):
     """Search Dailymotion videos by keyword and read one video's title, channel, duration,
     views and watch URL — off Dailymotion's own keyless public API.
@@ -128501,6 +128647,19 @@ class Prv_healthcare_gov(Protocol):
     # It is CALLABLE at runtime; `bowmark.providers.healthcare_gov.findLocalHelp` is a checker error here on purpose.
     # An `(*args: Any) -> Any` stand-in would pass and tell you nothing.
 
+class Prv_healthcaresource(Protocol):
+    """Open jobs on a hospital's HealthcareSource career portal (the {name}.hctsportals.com
+    boards, e.g. UMC El Paso) — title, location, posted day, facility and apply link, live
+    off the portal's own search page.
+    """
+
+    async def listJobs(self, company: str, options: Prv_healthcaresource_HealthcareSourceListOptions_In, /) -> Prv_healthcaresource_HealthcareSourceBoard_Out:
+        """Open jobs on one HealthcareSource portal, live, 25 a page until `maxJobs` (default 500).
+        `company` is the portal URL ("https://umcelpasocareers.hctsportals.com/jobs/search");
+        `query` is the portal's keyword search. Throws, caller-fixable, when the host is not a
+        hctsportals.com portal.
+        """
+
 class Prv_heatherwood(Protocol):
     """Reads Heritage Westminster's (a Heatherwood property) own floor-plan search: every
     floor-plan type it currently publishes with its available-unit count and rent range, and
@@ -131296,6 +131455,23 @@ class Prv_jennikayne(Protocol):
         TIME and pay. THROWS on an unknown amount, an invalid email, a malformed date, or a
         timezone the store does not offer — call getGiftCardOptions first to see the live
         choices. Builds the link only; nothing is purchased or charged here.
+        """
+
+class Prv_jetblue(Protocol):
+    """JetBlue — TrueBlue sign-up (signup.ts, stops at the required phone step until a phone is
+    handed over). getLoyaltyAccount is a stub.
+    """
+
+    async def signup(self, args: Any, /) -> Prv_jetblue_signup_return_u0_Out | Prv_jetblue_signup_return_u1_Out | Prv_jetblue_signup_return_u2_Out | Prv_jetblue_signup_return_u3_Out:
+        """Makes a NEW JetBlue account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_jetblue_confirmSignup_return_u0_Out | Prv_jetblue_confirmSignup_return_u1_Out | Prv_jetblue_confirmSignup_return_u2_Out | Prv_jetblue_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_jibe(Protocol):
@@ -158184,6 +158360,7 @@ class BowmarkProviders(Protocol):
     haydenhomes: Prv_haydenhomes
     hccts: Prv_hccts
     healthcare_gov: Prv_healthcare_gov
+    healthcaresource: Prv_healthcaresource
     heatherwood: Prv_heatherwood
     hellofresh: Prv_hellofresh
     hellotend: Prv_hellotend
@@ -158236,6 +158413,7 @@ class BowmarkProviders(Protocol):
     jasmine_dilucci: Prv_jasmine_dilucci
     jcrew: Prv_jcrew
     jennikayne: Prv_jennikayne
+    jetblue: Prv_jetblue
     jibe: Prv_jibe
     joinhoney: Prv_joinhoney
     joybird: Prv_joybird

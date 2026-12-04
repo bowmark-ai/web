@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 0c7c0d6db7b53b0a784cb7d8c31b932756fd63107f39f23a866286f8a0a86f3d
-// 103 capabilities, 1076 providers, 6736 typed functions, 20 refused.
+// Manifest version: 99ecc59375c83698fab5d340cd528de30743fa04b37b9bb980e37a0447daaaad
+// 103 capabilities, 1078 providers, 6744 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -3329,7 +3329,7 @@ interface CompanyJob {
   id: string | null;
   shift: string[]; // shifts the title or department names: "day" | "night" | "evening" | "rotating" | "weekend" | "prn" | "part-time"; [] when none
   requiresAccountToApply: boolean | null; // true for Workday and Taleo apply links; null when the posting does not say, never false
-  source: string; // which ATS: "greenhouse" | "lever" | "ashby" | "workable" | "smartrecruiters" | "recruitee" | "workday" | "teamtailor" | "bamboohr" | "rippling" | "personio" | "breezyhq" | "phenom" | "taleo" | "icims" | "oracle_recruiting"
+  source: string; // which ATS: "greenhouse" | "lever" | "ashby" | "workable" | "smartrecruiters" | "recruitee" | "workday" | "teamtailor" | "bamboohr" | "rippling" | "personio" | "breezyhq" | "phenom" | "taleo" | "icims" | "oracle_recruiting" | "jibe" | "healthcaresource"
 }
 
 interface CompanyJobsResult {
@@ -7733,6 +7733,20 @@ interface aaMaxCheckedBagsRule {
      * — see `retrieve-booking.ts` for what that means for field accuracy.
      */
     retrieveBooking(arg0: aaRetrieveBookingArgs): Promise<aaReservation>;
+
+    /**
+     * Makes a NEW American Airlines account with the person's own email and password, in a
+     * session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+     * person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+     * login saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -41954,6 +41968,27 @@ interface DailymailMyComments {
   warnings: string[];
 }
 
+interface PostCommentArgs {
+  articleId: string;
+  message: string;
+}
+
+interface ReplyToCommentArgs {
+  commentId: string;
+  message: string;
+}
+
+interface VoteOnCommentArgs {
+  commentId: string;
+  vote: "up" | "down" | "remove-up" | "remove-down";
+}
+
+interface DailymailWriteResult {
+  ok: true;
+  commentId: string | null;
+  status: number;
+}
+
   /**
    * Daily Mail (MailOnline) — news, showbiz and sport articles, section fronts, search, reader
    * comments and video.
@@ -42081,6 +42116,27 @@ interface DailymailMyComments {
      * Optional limit, 1–100, default 50.
      */
     listPodcasts(args?: ListPodcastsArgs): Promise<DailymailPodcast[]>;
+
+    /**
+     * Posts a reader comment on a Daily Mail article as the signed-in caller, given a numeric
+     * article id or url and the text (1–2000 characters). Sent once per article and text (needs
+     * the caller signed in).
+     */
+    postComment(args: PostCommentArgs, opts?: ConnectionOption): Promise<DailymailWriteResult>;
+
+    /**
+     * Replies to one reader comment on a Daily Mail article as the signed-in caller, given a
+     * comment id from getArticleComments and the text (1–2000 characters). Sent once per comment
+     * and text (needs the caller signed in).
+     */
+    replyToComment(args: ReplyToCommentArgs, opts?: ConnectionOption): Promise<DailymailWriteResult>;
+
+    /**
+     * Votes on one Daily Mail reader comment as the signed-in caller: vote "up" or "down", or
+     * "remove-up" / "remove-down" to take a vote back. Takes a comment id from getArticleComments
+     * (needs the caller signed in).
+     */
+    voteOnComment(args: VoteOnCommentArgs, opts?: ConnectionOption): Promise<DailymailWriteResult>;
   }
 }
 
@@ -70868,6 +70924,45 @@ interface healthcare_govLocalHelpResult {
   }
 }
 
+declare namespace BowmarkProvider_healthcaresource {
+  // ── HealthcareSource career portals — the unit's own declarations, verbatim ──
+interface HealthcareSourceJob {
+  id: string; // posting id from its URL, e.g. "2229506"
+  title: string;
+  location: string | null; // e.g. "El Paso, TX, United States"
+  postedAt: string | null; // ISO day the posting went up, e.g. "2026-09-23"
+  facility: string | null; // the facility the posting is at
+  url: string; // the posting's own page
+}
+
+interface HealthcareSourceBoard {
+  boardUrl: string; // e.g. "https://umcelpasocareers.hctsportals.com/jobs/search"
+  total: number; // jobs read: the portal prints no match count
+  jobs: HealthcareSourceJob[];
+  warnings: string[];
+}
+
+interface HealthcareSourceListOptions {
+  query?: string; // the portal's keyword search
+  maxJobs?: number; // default 500, at most 2000
+}
+
+  /**
+   * Open jobs on a hospital's HealthcareSource career portal (the {name}.hctsportals.com boards,
+   * e.g. UMC El Paso) — title, location, posted day, facility and apply link, live off the
+   * portal's own search page.
+   */
+  interface Unit {
+    /**
+     * Open jobs on one HealthcareSource portal, live, 25 a page until `maxJobs` (default 500).
+     * `company` is the portal URL ("https://umcelpasocareers.hctsportals.com/jobs/search");
+     * `query` is the portal's keyword search. Throws, caller-fixable, when the host is not a
+     * hctsportals.com portal.
+     */
+    listJobs(company: string, options: HealthcareSourceListOptions): Promise<HealthcareSourceBoard>;
+  }
+}
+
 declare namespace BowmarkProvider_heatherwood {
   // ── Heatherwood — Heritage Westminster — the unit's own declarations, verbatim ──
 // Heatherwood's OWN shapes — not a capability contract.
@@ -79614,6 +79709,31 @@ interface GiftCardLink {
      * link only; nothing is purchased or charged here.
      */
     buildGiftCardLink(config: GiftCardConfig): Promise<GiftCardLink>;
+  }
+}
+
+declare namespace BowmarkProvider_jetblue {
+  // ── JetBlue — the unit's own declarations, verbatim ──
+
+
+  /**
+   * JetBlue — TrueBlue sign-up (signup.ts, stops at the required phone step until a phone is
+   * handed over). getLoyaltyAccount is a stub.
+   */
+  interface Unit {
+    /**
+     * Makes a NEW JetBlue account with the person's own email and password, in a session. Pauses
+     * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+     * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
+     * the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -158462,12 +158582,12 @@ interface ZillowHome {
   lotSizeSqft: number | null; // The lot in square feet whatever unit Zillow used (1 acre = 43,560 sqft).
   latitude: number | null;
   longitude: number | null;
-  zestimate: number | null;
-  rentZestimate: number | null;
+  zestimate: number | null; // Zillow's estimated value. Null when zillow.com shows none for the home ("$-- Zestimate"), never a guess.
+  rentZestimate: number | null; // Zillow's estimated monthly rent. Null when zillow.com shows none.
   taxAssessedValue: number | null;
   daysOnZillow: number | null;
   priceReduction: string | null;
-  brokerName: string | null;
+  brokerName: string | null; // The listing brokerage as the search card names it. Null where the MLS shows only its logo on the card; getHome's brokerageName reads it off the home's own page.
   url: string | null;
   imageUrl: string | null;
   units: { beds: number | null; price: string | null }[]; // Rental buildings list their unit types here.
@@ -158516,7 +158636,8 @@ interface ZillowHomeDetail {
   neighborhood: string | null;
   latitude: number | null;
   longitude: number | null;
-  brokerageName: string | null;
+  brokerageName: string | null; // The listing brokerage, on a showcase listing and an ordinary MLS listing alike.
+  listingAgentName: string | null; // The listing agent, when Zillow names one.
   mlsId: string | null;
   mlsName: string | null;
   listingContactPhone: string | null;
@@ -634121,6 +634242,7 @@ interface BowmarkProviders {
   haydenhomes: BowmarkProvider_haydenhomes.Unit;
   hccts: BowmarkProvider_hccts.Unit;
   healthcare_gov: BowmarkProvider_healthcare_gov.Unit;
+  healthcaresource: BowmarkProvider_healthcaresource.Unit;
   heatherwood: BowmarkProvider_heatherwood.Unit;
   hellofresh: BowmarkProvider_hellofresh.Unit;
   hellotend: BowmarkProvider_hellotend.Unit;
@@ -634173,6 +634295,7 @@ interface BowmarkProviders {
   jasmine_dilucci: BowmarkProvider_jasmine_dilucci.Unit;
   jcrew: BowmarkProvider_jcrew.Unit;
   jennikayne: BowmarkProvider_jennikayne.Unit;
+  jetblue: BowmarkProvider_jetblue.Unit;
   jibe: BowmarkProvider_jibe.Unit;
   joinhoney: BowmarkProvider_joinhoney.Unit;
   joybird: BowmarkProvider_joybird.Unit;

@@ -7,6 +7,132 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.68.0 (2026-12-04)
+
+**Websites**
+
+- +97 websites, +1,253 functions, -7 websites, -17 functions. 156,093 websites and 1,552,832 functions in all.
+
+Added:
+
+- 94 websites, functions not listed yet:
+  - ballerdistrict.com
+  - blessedperformance.com
+  - charry.com.br
+  - chechos.co
+  - cheekee.in
+  - chemistdirect.pk
+  - childrengoods.com
+  - chinyereintl.com
+  - ciglissime.com
+  - cipherspaces.com
+  - cjmdigitales.cl
+  - clefbeauty.com
+  - cliosilks.com
+  - clubllondon.es
+  - cocosalvaje.co
+  - code27.jp
+  - columbuspercussion.com
+  - dagsmejan.com
+  - darscover.com
+  - dirtcheep.com
+  - entrepotdelareno.com
+  - faucetexpress.ca
+  - garagistic.com
+  - golfdirectnow.com
+  - halloweenhallway.com
+  - hjchelmets.eu
+  - houseofhuntington.com
+  - illumecandles.com
+  - insectlore.com
+  - kirtsey.com
+  - kitchensupplywholesale.com
+  - lafiestadeolivia.com
+  - lorenzo.world
+  - lovelemonade.com
+  - luckykiddo.si
+  - manatorsk.com
+  - marketcrossjewellers.com
+  - mavosten.it
+  - maximilianojabugo.com
+  - maximomoto.pt
+  - maxxxmoveis.com.br
+  - maxzoneclothing.com
+  - mayabyshrus.com
+  - mayafreya.dk
+  - mayahenrys.co.uk
+  - mayasilk.in
+  - mayaverra.com
+  - maybella.pl
+  - mayrashop365.com
+  - mbzverse.com
+  - medi-band.nl
+  - medifeetcare.com
+  - medineeds.in
+  - mediteranshop.com
+  - melopetandgarden.com
+  - memy.co.in
+  - metaintro.com
+  - milkymotorsports.com
+  - mrucha.com
+  - nlbn.com
+  - nouhome.es
+  - nsnparts.shop
+  - onetigris.com
+  - optikajovovic.com
+  - orangehardwares.com
+  - parklandmusic.online
+  - powerinblack.com
+  - primepointstore.com
+  - rabatta.app
+  - redawning.com
+  - republiccustomsstore.com
+  - rodeohome.com
+  - sahibas.com
+  - shirtup.com
+  - shopvida.com
+  - sonarrr.app
+  - sprecherbrewery.com
+  - studyqa.com
+  - suvenir.bg
+  - swyfthome.de
+  - tacticalworldstore.co.uk
+  - thehydrobros.com
+  - therecordhub.com
+  - thesleepbetterstorepueblo.com
+  - tomlinsons.com
+  - unfocussed.com
+  - valunore.com
+  - wamdenim.com
+  - wearechief.com
+  - wesmyle.com
+  - wildwoodguitars.com
+  - wondeea.com
+  - yuxus.com
+  - zestal.store
+- cifar.ca: `getPage`, `listNews`, `searchContent`
+- hctsportals.com: `listJobs`
+- pointsyeah.com: `searchAwardFlights`, `searchAwardHotels`, `searchInsiderGuides`
+
+Changed:
+
+- ihg.com: added `getLoyaltyAccount`
+- huggingface.co: added `listOrganizationMembers`, `listRepoLikers`, `listUserFollowers`, `listUserFollowing`
+- dailymail.com: added `postComment`, `replyToComment`, `voteOnComment`
+
+Removed:
+
+- 5 websites, functions not listed yet:
+  - awd.tech
+  - emineaydin.com.tr
+  - laboutiquedujetable.fr
+  - racethere.com
+  - sintra.rs
+- zojirushi.com: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+- anta.ph: `testcheckoutmcp20250101`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.67.0 (2026-12-04)
 
 **Websites**
