@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 155,973 sites, generated 2026-12-03.
+# Every website Bowmark covers and the functions it has: 155,980 sites, generated 2026-12-04.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -2581,7 +2581,6 @@
 = d62d898c book_ad_campaign#6c4b699a complete_pro_purchase#8c928f36 get_ad_package#99a82ecf get_advertising_policy#99a82ecf get_ai_frontier#3a28661b get_ai_frontier_record#8823cf42 get_article#dbbf5179 get_benchmark_index#f7dbd25c get_campaign_status#b2611b60 get_data_capabilities#99a82ecf get_head_to_head#bb782707 get_head_to_head_leaderboard#436e12f4 get_licensing_catalog#0c59c1db get_licensing_instructions#99a82ecf get_model#bee1c482 get_pro_checkout_status#79eb7df8 get_pro_membership#99a82ecf get_pro_status#99a82ecf get_tech_index#bc751ea0 get_tech_index_evidence#8a466d84 latest_headlines#746b8f1a search_articles#9bae2fea search_head_to_heads#530391e9 search_models#fb8d7fa3 start_pro_checkout#171bcb1a top_stories#99a82ecf
 = d62efe5d cancel_shipment#7d56a6d0 confirm_shipment_delivery#1429bfef confirm_shipment_pickup#1429bfef count_shipment_requests#31aa7d41 create_customs_invoice_line_referential#73fc6978 create_shipment#b308b37b create_shipment_metadata_requests#7c2eaeb0 create_shipment_tracking_points#c683b302 galaxy_search#d829a830 get_attachment_types#84086307 get_carriers#dfa4e358 get_causes#c6a992bc get_content_types#0a881095 get_dangerous_goods#86b83dcd get_document_download_link#32da8764 get_location#d3d2e89a get_metadata_prototypes#f49c176e get_order#e9c23edb get_proof_of_delivery#c941f8d4 get_shipment#684ca6c1 get_shipment_modes#c6a992bc get_shipment_request#a4980f32 get_shipment_tracking#205f4360 get_specificities#bd2c25be list_documents#b32fa165 list_orders#f8892961 list_shipment_metadata#205f4360 list_shipments#ce8de40d replan_shipment_delivery#28b8dd0f replan_shipment_pickup#28b8dd0f search_locations#79368905 search_objects#e3afc7ed send_shipment_message#8505d0a2 set_shipment_driver_truck#af730c20 set_shipment_temperature_range#d4e0a80f update_shipment_metadata#01576e1e upload_shipment_attachments#76a15e76
 = d63ade1d describe_purple#daea6ffc search_purple_content#fc7262c1
-= d63f55ab get_context_from_link#4294ba09 get_visual_canvas_context#afddf2f6 get_visual_document_context#df864063
 = d6a829f1 madkudu-account-activities#23cea753 madkudu-account-brief-instructions#3b099400 madkudu-account-details#3b099400 madkudu-account-news-deep-search#3b099400 madkudu-account-top-persons#3b099400 madkudu-discover-persons#d94928d2 madkudu-enrich-person#8c732fed madkudu-person-activities#5cbec011 madkudu-person-details#64939e17 madkudu-search-accounts#d4cdbcc8 madkudu-search-job-postings#5ceb76a4 madkudu-search-persons#3c626c31 madkudu-sourcing-providers#6579a11e madkudu-value-prop#6579a11e
 = d6c70325 create_support_ticket#5b9f1679 get_content_detail#7a8903dc get_statistics_content_rank#b5dab261 get_statistics_summary_daily#5894cc44 list_docs_index#3383fb1c list_media_contents#f85edbb4 search_docs#4cecaeaa vod_category_list#9d31b6f1 vod_channel_list#359f7e95 vod_encoding_profile_list#bfc26f2f
 = d6cc3da6 event search
@@ -54438,7 +54437,6 @@ axminstertools.com	37007769
 axorhelmets.com	4479a458
 axparis.com	4479a458
 axtempl.pro	bb34c1bd
-axure.cloud	d63f55ab
 axx1ay-gb.myshopify.com	a9af6443
 ay-el-ay-en.myshopify.com	a9af6443
 aya.africa	bb34c1bd
@@ -61560,6 +61558,7 @@ bunniesthatbinky.myshopify.com	a9af6443
 bunny-workshop.myshopify.com	a9af6443
 bunny.net	35194109
 bunnybennett.com	a9af6443
+bunnyhop.de	da39a3ee
 bunnys-bite.myshopify.com	a9af6443
 bunnysbath.myshopify.com	a9af6443
 bunsters.myshopify.com	a9af6443
@@ -71371,6 +71370,7 @@ deadgirlclaws.myshopify.com	a9af6443
 deadgrooveband.myshopify.com	a9af6443
 deadguyrocks.myshopify.com	a9af6443
 deadheadchemistusa.com	bb34c1bd
+deadishstudios.com	da39a3ee
 deadkingbread.myshopify.com	a9af6443
 deadlast.run	da39a3ee
 deadly-prey-gallery.myshopify.com	a9af6443
@@ -95349,6 +95349,7 @@ jafraqa.myshopify.com	a9af6443
 jagabeauty-world.myshopify.com	a9af6443
 jagdundtrachten.de	da39a3ee
 jagermeister.com	4479a458
+jaggad.com	da39a3ee
 jaghardware.in	bb34c1bd
 jagmac.myshopify.com	a9af6443
 jagnext.com	bb34c1bd
@@ -95497,6 +95498,7 @@ jamtracksguitar.myshopify.com	a9af6443
 jan-o-designs.myshopify.com	a9af6443
 jana-reinhardt.myshopify.com	a9af6443
 janaab.in	bb34c1bd
+janado.de	da39a3ee
 janaelston.myshopify.com	a9af6443
 janaki-foods.myshopify.com	a9af6443
 janakilarsen-com.myshopify.com	a9af6443
@@ -95855,6 +95857,7 @@ jdljewellery.myshopify.com	a9af6443
 jdlstreetart.myshopify.com	a9af6443
 jdm-alliance.myshopify.com	a9af6443
 jdm-parts.co.nz	bb34c1bd
+jdmbuysell.com	da39a3ee
 jdmcarboy.myshopify.com	a9af6443
 jdmfishing.com	bb34c1bd
 jdmfsm.info	b0a54240
@@ -109686,6 +109689,7 @@ mihomeuk.com	bb34c1bd
 mihyar.com	37007769
 mii.ie	bb34c1bd
 miiego-active-lifestyle-audio.myshopify.com	a9af6443
+miik.ca	da39a3ee
 miikoreanaesthetics.myshopify.com	a9af6443
 miiori-new-york.myshopify.com	a9af6443
 mij-factory-harajuku.myshopify.com	a9af6443
@@ -111971,6 +111975,7 @@ mozaracing.com	4479a458
 mozipo.ro	685e74a3
 moziwash.com	4479a458
 mozli.sk	da39a3ee
+moznaim.com	da39a3ee
 mp-garment-store.myshopify.com	a9af6443
 mp-store-credits.myshopify.com	61e64875
 mp3car.com	4479a458
@@ -135962,6 +135967,7 @@ skqhng-1h.myshopify.com	a9af6443
 skrapcomic.com	bb34c1bd
 skratchbastidstore.myshopify.com	a9af6443
 skratchlabs.com	4479a458
+skre.ca	da39a3ee
 skregear.com	37007769
 skribe-designs.myshopify.com	a9af6443
 skribe-music.myshopify.com	a9af6443
@@ -136398,7 +136404,6 @@ smashburtonuniform.myshopify.com	a9af6443
 smashed-lemon.com	8b50d914
 smasheddrynks.myshopify.com	a9af6443
 smashitsports.com	37007769
-smashtess.com	4479a458
 smata.com	da39a3ee
 smathersandbranson.com	4479a458
 smattex.de	4479a458
@@ -147237,6 +147242,7 @@ timbertown.ca	bb34c1bd
 timbertoys.co.za	bb34c1bd
 timberustic.com	da39a3ee
 timbery.at	a9af6443
+timboc.com	da39a3ee
 timbreartloft.myshopify.com	a9af6443
 timbren.com	4479a458
 timbuk2.com	4479a458
