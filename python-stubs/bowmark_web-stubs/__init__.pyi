@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: cf9a1c5d34c2443ad79c875970f6d5c29e299ca97dbc90f681f766a097117b4b
+# Manifest version: 6244b87e09378c6135f56396003ad53b3b012bb02f4011086493a1308cd7a3c3
 # 103 capabilities, 1087 providers, 6782 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -82598,6 +82598,7 @@ class Prv_snapchat_SnapchatProfileSpotlights_Out(TypedDict):
     username: str
     videos: list[Prv_snapchat_SnapchatSpotlightVideo_Out]
     cursor: NotRequired[str]
+    warnings: NotRequired[list[str]]
 
 class Prv_snapchat_SnapchatProfileLenses_Out(TypedDict):
     username: str

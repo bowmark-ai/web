@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: cf9a1c5d34c2443ad79c875970f6d5c29e299ca97dbc90f681f766a097117b4b
+// Manifest version: 6244b87e09378c6135f56396003ad53b3b012bb02f4011086493a1308cd7a3c3
 // 103 capabilities, 1087 providers, 6810 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -126519,6 +126519,7 @@ interface SnapchatProfileSpotlights {
   username: string;
   videos: SnapchatSpotlightVideo[];
   cursor?: string; // the site's next-page token; only the first page is read
+  warnings?: string[]; // says so when the list is partial (a cursor is set)
 }
 
 interface SnapchatProfileLens {

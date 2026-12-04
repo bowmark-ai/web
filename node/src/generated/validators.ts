@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: cf9a1c5d34c2443ad79c875970f6d5c29e299ca97dbc90f681f766a097117b4b
+// Manifest version: 6244b87e09378c6135f56396003ad53b3b012bb02f4011086493a1308cd7a3c3
 // 6782 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "cf9a1c5d34c2443ad79c875970f6d5c29e299ca97dbc90f681f766a097117b4b",
+  "version": "6244b87e09378c6135f56396003ad53b3b012bb02f4011086493a1308cd7a3c3",
   "units": {
     "address_validation": {
       "defs": {
@@ -182913,29 +182913,29 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchSnapchat": "69689021801516d9",
-        "getProfile": "3f47362d7b8b3822",
-        "listProfileStory": "45269b3c9b72ab22",
-        "listSpotlightFeed": "0ff8131ad6a1d4dd",
-        "listTopicSpotlights": "a2baa7684cde673f",
-        "getSpotlightVideo": "531b32f706b6f029",
-        "listDiscoverStories": "f71a89083af49145",
-        "listLenses": "8e3aac76b1e04975",
-        "getLens": "2bbf3eeec6742b6d",
-        "listProfileSpotlights": "9fe527bd77b45402",
-        "listProfileLenses": "5f870f8b4b8b4f78",
-        "listSpotlightComments": "8f2a51d0d4b7adea",
-        "listProfileHighlights": "7265714bc9d3a990",
-        "listLocalCities": "6e242b9428250874",
-        "getLocalGuide": "a3a44a3afb066d7e",
-        "getMyProfile": "c0c9154e2f45f81c",
-        "listFriendStories": "03f02edd66413247",
-        "listFriends": "e4e14f327a359eef",
-        "addFriend": "7bb466b68a20ff18",
-        "removeFriend": "7200dd34f4341302",
-        "blockUser": "7200dd34f4341302",
-        "unblockUser": "7200dd34f4341302",
-        "updateDisplayName": "a51636ca67d807cb"
+        "searchSnapchat": "d3f81896f75a8df7",
+        "getProfile": "f07112771fa39b90",
+        "listProfileStory": "7b5e5765d17ecaac",
+        "listSpotlightFeed": "71e0baf50fa6d157",
+        "listTopicSpotlights": "34a6e77484b20a74",
+        "getSpotlightVideo": "037b32abc1368250",
+        "listDiscoverStories": "f455def8d1af9624",
+        "listLenses": "91f6f48b3f260ab1",
+        "getLens": "44bb16cd83878f66",
+        "listProfileSpotlights": "bb09237e57adcff9",
+        "listProfileLenses": "ec7a2019659e0581",
+        "listSpotlightComments": "1cd7d0fc45ff76ec",
+        "listProfileHighlights": "2e7b7642ee593e67",
+        "listLocalCities": "a88e3322c39d5925",
+        "getLocalGuide": "848bdebc92d98cff",
+        "getMyProfile": "1a01b09375391485",
+        "listFriendStories": "519cb8c47494785c",
+        "listFriends": "d5d6f51dd80084c3",
+        "addFriend": "d2981ee929ed602e",
+        "removeFriend": "14a980b280781632",
+        "blockUser": "14a980b280781632",
+        "unblockUser": "14a980b280781632",
+        "updateDisplayName": "4b325a5a1751af37"
       }
     },
     "providers.solidcore": {
