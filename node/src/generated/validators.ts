@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 66e0ece7471c9b273448092538d01c8fef1c3dd4744e2a908ff357cc722b68c3
-// 6691 checked, 20 unchecked.
+// Manifest version: 2f48e34f7d4c847e0825cac8b973cd751cd1766ab7192749957b30786736a4b5
+// 6692 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "66e0ece7471c9b273448092538d01c8fef1c3dd4744e2a908ff357cc722b68c3",
+  "version": "2f48e34f7d4c847e0825cac8b973cd751cd1766ab7192749957b30786736a4b5",
   "units": {
     "address_validation": {
       "defs": {
@@ -4031,8 +4031,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "8ce924491760b78d",
-        "atCompany": "0f7f847b68c70824"
+        "search": "e06cb17262386703",
+        "atCompany": "c997b488a33a0762"
       }
     },
     "kenya_fuel_prices": {
@@ -147415,6 +147415,51 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "listPages": "ce4b18e95666af00",
         "getPage": "373e7a669af9ca72"
+      }
+    },
+    "providers.oracle_recruiting": {
+      "defs": {
+        "OracleRecruitingListOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxJobs",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listJobs": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "OracleRecruitingListOptions"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listJobs": "feb2fea5d3d13529"
       }
     },
     "providers.oreilly": {

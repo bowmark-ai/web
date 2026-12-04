@@ -7,6 +7,223 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.67.0 (2026-12-04)
+
+**Websites**
+
+- +157 websites, +2,097 functions, -22 websites, -169 functions. 156,003 websites and 1,551,483 functions in all.
+
+Added:
+
+- 147 websites, functions not listed yet:
+  - 34heritage.com
+  - activepoolsupply.com
+  - almuftahcenter.com
+  - alpenpower.com
+  - alwaysalice.com.au
+  - aptronixindia.com
+  - arctichunter-eg.com
+  - artandcraftfurniture.com
+  - authentic8.com
+  - becausemarket.com
+  - bedstu.com
+  - bellablunashville.com
+  - bunnyhop.de
+  - calmahouse.com
+  - camileandstone.com.au
+  - casiobytimesquare.co
+  - catextecidos.com.br
+  - catlifestyle.com.uy
+  - cheesegrotto.com
+  - danyberd.com
+  - deadishstudios.com
+  - decoexchange.com
+  - deepdiscountcd.com
+  - digg.com
+  - economik.com
+  - endemicworld.com
+  - ethnasia.com
+  - evtolhot.com
+  - fairgame.shop
+  - fitkissen.de
+  - fourdco.com
+  - fritzhansen.com
+  - genkysneakers.nl
+  - glam-moda.com
+  - graymalin.com
+  - hkhcosmetics.com
+  - homephase.co.za
+  - hub.co.za
+  - immodraft.de
+  - ironmongerydirect.co.uk
+  - jaggad.com
+  - janado.de
+  - jaquishbiomedical.com
+  - jdmbuysell.com
+  - jessartdecoration.com.au
+  - jmrhousetohome.ie
+  - kleverlicht.de
+  - mediapark.uz
+  - miik.ca
+  - moznaim.com
+  - mrmuffinstrains.com
+  - murci.co.uk
+  - myvink.be
+  - nayomi.com
+  - nsn-parts.com
+  - plastmodel.es
+  - prepmyfuture.com
+  - profusioncosmetics.com
+  - pupakiotti.com
+  - quickshipkeys.com
+  - shesbirdie.com
+  - skre.ca
+  - stanventures.com
+  - thephoolpatti.com
+  - thetrackr.com
+  - thetrailerpartsoutlet.com
+  - thymes.com
+  - timboc.com
+  - tomsoffroad.com
+  - tonysfurnitureandmattressatl.com
+  - torquefitness.com
+  - twindis.com
+  - uptownie.com
+  - urapra.com
+  - urbanbeauty.pk
+  - urbancherry.jp
+  - urbandrift.in
+  - urbangabru.in
+  - urbanjungle.shop
+  - urbanplatter.com
+  - urbanyog.com
+  - urbnworld.com
+  - urbranloot.com
+  - urjalanmakeistukku.fi
+  - urturms.com
+  - urvasiladiesnovelty.com
+  - urvasionline.com
+  - urx.co.in
+  - usasoma.com
+  - useblumi.com
+  - usebob.com.br
+  - uselinus.com.br
+  - utilityhub.store
+  - utkarshagro.com
+  - utopie.co.jp
+  - uwears.store
+  - v-gummies.com
+  - vaaradhifarms.com
+  - vaaro.in
+  - vahdam.in
+  - vaistoa.com
+  - valamcreation.com
+  - valdegracemexico.com
+  - valdezbaluarte.mx
+  - valencifit.com
+  - vallila.fi
+  - valmenti.com
+  - viauno.com.br
+  - vicolo.com
+  - viconisdz.com
+  - victor.com.co
+  - victoria.com.co
+  - vidalibros.cl
+  - vidalibros.com.pe
+  - vidalibros.es
+  - vigneto.in
+  - viharna.com
+  - vijayaartjewellery.com
+  - vijodhya.com
+  - vikib.it
+  - viktashop.com
+  - villagedecor.in
+  - villain.in
+  - vinesmarket.com
+  - vintageaksesuar.com
+  - vintageclosetofkamali.com
+  - vintageofficial.pk
+  - vintagevelvetonline.com
+  - vintedresells.com
+  - vishalprints.in
+  - vismay.com
+  - vissconext.com
+  - visual-click.pt
+  - vitabiotics.in
+  - vitalplus.com.co
+  - vitaly-chile.com
+  - vitapur-home.ro
+  - vitapur.hu
+  - vitrine-furniture.com
+  - vitrohogar.com.mx
+  - waseeh.com
+  - wentworthlondon.com
+  - wosadobeauty.com
+  - xn--duschrckwand-platten-uec.de
+  - yarinde.nl
+  - yeeyee.com
+  - zenzuri.com
+- 3 websites, each with `getCreditCard`, `listCreditCards`:
+  - bankrate.com
+  - creditcards.com
+  - wallethub.com
+- 2 websites, each with `searchAwards`:
+  - point.me
+  - roame.travel
+- grainfather.com: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- swagbucks.com: `getStoreRate`, `searchStores`
+- coupons.com: `listCoupons`, `searchCoupons`
+- oraclecloud.com: `listJobs`
+- datalix.eu: `listPlans`, `listProducts`
+
+Changed:
+
+- lichess.org: added `exploreMastersOpening`, `getCloudEval`, `getTablebase`, `getTeam`, `getTournament`, `getTournamentResults`, `listTournaments`, `searchTeams`
+- t-mobile.com: added `findStores`
+- gofundme.com: added `getCharity`, `listFundraiserDonations`
+- ultimate-guitar.com: added `getChordDiagram`, `getTabComments`, `getUserProfile`, `listNews`, `listTabVersions`
+- theatlantic.com: added `getCrossword`
+- jw.org: added `getDailyText`, `getMeetingWorkbook`, `getWatchtowerStudy`
+- huggingface.co: added `getDiscussion`, `getOrganization`, `getUser`, `listDiscussions`
+- seats.aero: added `getRouteAvailability`, `searchAwardSpace`
+- xfinity.com: added `listDeals`, `listInternetPlans`
+- hltv.org: added `listEvents`
+- irs.gov: added `listInteractiveTaxAssistantTopics`, `searchExemptOrganizations`
+- nypost.com: added `listPodcasts`, `listVideos`
+- rakuten.com: added `listStoreCoupons`
+- merriam-webster.com: added `suggestWords`
+
+Removed:
+
+- 7 websites, functions not listed yet:
+  - abp.org.br
+  - cibo.hk
+  - cltragmart.com
+  - inspectshop.com
+  - musicworldbrilon.de
+  - slooxyy.com
+  - xcom-shop.ru
+- 3 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - ahmedalmaghribi.co.in
+  - rhinoshield.de
+  - smashtess.com
+- 2 websites, each with `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`:
+  - fokkio.com
+  - myhomepropertymarketing.com
+- 2 websites, each with `get_product`, `list_filters`, `search_products`:
+  - spartoo.de
+  - spartoo.se
+- acrit-studio.ru: `acrit_articles_search`, `acrit_module_details`, `acrit_modules_search`, `acrit_order_link`, `acrit_service_details`, `acrit_services_search`, `acrit_studio_contacts`
+- hairhousenigeria.com: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+- clerk.dev: `check_domain_dns`, `check_mcp_server`, `clerk_sdk_snippet`, `configure_mcp_server`, `create_android_application`, `create_application`, `create_browser_session`, `create_ios_application`, `create_production_instance`, `create_redirect_url`, `create_support_ticket`, `create_test_session`, `create_user`, `enable_native_api`, `get_application`, `get_deploy_oauth_providers`, `get_domain_status`, `get_instance_config`, `get_instance_config_schema`, `get_organization`, `get_support_ticket`, `get_user`, `list_application_feedback`, `list_applications`, `list_clerk_sdk_snippets`, `list_domains`, `list_log_group_events`, `list_logs`, `list_native_applications`, `list_organization_memberships`, `list_organizations`, `list_redirect_urls`, `list_support_tickets`, `list_user_organization_memberships`, `list_users`, `patch_instance_config`, `put_instance_config`, `reply_to_support_ticket`, `submit_feedback`, `update_application`, `update_user`, `update_user_metadata`, `whoami`
+- axure.cloud: `get_context_from_link`, `get_visual_canvas_context`, `get_visual_document_context`
+- pickeringtest.com: `get_event_availability`, `get_homepage`, `get_legal`, `get_my_account`, `get_product_by_code`, `get_store_info`, `list_featured_categories`, `list_featured_products`, `list_locales`, `list_my_addresses`, `list_my_downloads`, `list_my_invoices`, `list_my_orders`, `list_my_reviews`, `list_my_wishlist`, `list_product_reviews`, `list_products_in_category`, `list_upcoming_events`, `read_resource`, `search`, `search_blog_posts`, `search_categories`, `search_pages`, `search_products`
+- morada.ai: `query_docs_filesystem_morada_ai`, `search_morada_ai`, `submit_feedback`
+- unimat.ro: `search_products`
+- westend61.de: `westend61_info`, `westend61_like`, `westend61_search`, `westend61_total`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.66.0 (2026-12-03)
 
 **Websites**

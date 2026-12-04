@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 155,985 sites, generated 2026-12-04.
+# Every website Bowmark covers and the functions it has: 156,003 sites, generated 2026-12-04.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1288,7 +1288,6 @@
 = 68d163a8 addToPlaylist addToWatchLater createPlaylist deletePlaylist deleteVideo followChannel getChannel getMyProfile getPlayback getPlaylist getTranscript getVideo likeVideo listCaptionTracks listCategories listCategoryVideos listChannelPlaylists listChannelVideos listFollowedChannels listFollowingFeed listHashtagVideos listLiveStreams listMyLikedVideos listMyPlaylists listMyVideos listPlaylistVideos listRelatedVideos listStreamFormats listTrendingVideos listWatchHistory listWatchLater searchChannels searchPlaylists searchVideos updateProfile updateVideo uploadVideo
 = 68e9794c rootz_about#a6449078 rootz_apply#f4c3a62e rootz_capabilities#0dfcab02 rootz_check_identity#96998ef6 rootz_project_note#16d75e30 rootz_start_project#33339758 rootz_verify_email#caa48ea6
 = 68f0b0f7 findAgent
-= 68f70c9f get_event_availability#45068fcd get_homepage#daea6ffc get_legal#daea6ffc get_my_account#daea6ffc get_product_by_code#b0b296c5 get_store_info#daea6ffc list_featured_categories#daea6ffc list_featured_products#daea6ffc list_locales#daea6ffc list_my_addresses#daea6ffc list_my_downloads#daea6ffc list_my_invoices#daea6ffc list_my_orders#daea6ffc list_my_reviews#daea6ffc list_my_wishlist#daea6ffc list_product_reviews#35e6a6b7 list_products_in_category#02f99308 list_upcoming_events#f16d1a24 read_resource#d2cb0ed6 search#59c19a19 search_blog_posts#851245b5 search_categories#a04bab4f search_pages#542194b7 search_products#9f085e81
 = 690e44b6 dailyList
 = 690f66f5 bookAppointment bookClass cancelAppointment cancelClassBooking confirmAppointment getAppointment getAvailability getAvailableDates getClassBooking getClassDates getClassSession getMerchant listClassSessions listRegions listServices listStaff requestAppointment searchMerchants
 = 69136901 job search
@@ -34641,6 +34640,7 @@
 34fe7d-64.myshopify.com	a9af6443
 34fe8c-2c.myshopify.com	a9af6443
 34heritage-ca.myshopify.com	a9af6443
+34heritage.com	da39a3ee
 34heritage.myshopify.com	a9af6443
 34jxxq-w4.myshopify.com	a9af6443
 34kdke-vm.myshopify.com	a9af6443
@@ -51898,6 +51898,7 @@ apto.com.pk	bb34c1bd
 apto.vc	1353ab76
 aptoide.com	fd03867c
 aptologia.com	2967ee4e
+aptronixindia.com	da39a3ee
 apus-koolshop.myshopify.com	a9af6443
 aputure.com	4479a458
 aputure.myshopify.com	a9af6443
@@ -52630,6 +52631,7 @@ artadventure.co.uk	bb34c1bd
 artagia.myshopify.com	a9af6443
 artakedowntool.com	4479a458
 artand.cn	da39a3ee
+artandcraftfurniture.com	da39a3ee
 artandlanguageclub.myshopify.com	a9af6443
 artandlighting.com	bb34c1bd
 artarium.com	8b50d914
@@ -56459,6 +56461,7 @@ because-jitsu.myshopify.com	a9af6443
 because-music-store.myshopify.com	a9af6443
 because.tv	a9af6443
 becauseinternational.org	da39a3ee
+becausemarket.com	da39a3ee
 becauseofalice.com	da39a3ee
 becausetees.com	4479a458
 beccabowen.myshopify.com	a9af6443
@@ -63798,6 +63801,7 @@ casia-joy-art.myshopify.com	a9af6443
 casicreativo.myshopify.com	a9af6443
 casida.com	8b50d914
 casijoy.myshopify.com	a9af6443
+casiobytimesquare.co	da39a3ee
 casiostorehn.com	da39a3ee
 caskata-wholesale.myshopify.com	a9af6443
 caskcartel.com	4479a458
@@ -63930,6 +63934,7 @@ catertrax.com	685e74a3
 caterware.co.za	bb34c1bd
 caterwize.co.za	bb34c1bd
 catex.ie	bb34c1bd
+catextecidos.com.br	da39a3ee
 cateyom.com	bb34c1bd
 catfatindia.com	da39a3ee
 catffeinated.myshopify.com	a9af6443
@@ -63967,6 +63972,7 @@ cathys-creatives.myshopify.com	a9af6443
 catiesorganics.com	bb34c1bd
 catiki.com	bb34c1bd
 catlifestyle.co	4479a458
+catlifestyle.com.uy	da39a3ee
 catodezorra.com	a9af6443
 catricecosmetics.com	4479a458
 catronhuaso.cl	29b8746c
@@ -65070,6 +65076,7 @@ cheesebros.com	4479a458
 cheeseclub.hk	bb34c1bd
 cheeseclub.sg	bb34c1bd
 cheesegarden.jp	4479a458
+cheesegrotto.com	da39a3ee
 cheesemaking.co.uk	bb34c1bd
 cheesemaking.com	4479a458
 cheeseshopwilliamsburg.myshopify.com	a9af6443
@@ -71546,6 +71553,7 @@ decocuir.com	4479a458
 decode.rs	bb34c1bd
 decodeage.com	4479a458
 decoestil.com	a9af6443
+decoexchange.com	da39a3ee
 decofrogart.com	bb34c1bd
 decofurnsa.co.za	8b50d914
 decogoodiesstore.myshopify.com	a9af6443
@@ -78263,6 +78271,7 @@ ethicspress.com	da39a3ee
 ethiimo.myshopify.com	a9af6443
 ethikonline.com	da39a3ee
 ethique.com	a9af6443
+ethnasia.com	da39a3ee
 ethnc.com	8b50d914
 ethnic-earrings.myshopify.com	a9af6443
 ethnicmusicalinstruments.myshopify.com	a9af6443
@@ -81182,6 +81191,7 @@ fitgymwear.com	bb34c1bd
 fitindia.shop	da39a3ee
 fitjarislands.com	bb34c1bd
 fitjeans.com	4479a458
+fitkissen.de	da39a3ee
 fitliciousmealprep.com	bb34c1bd
 fitlighttraining.myshopify.com	a9af6443
 fitlot.myshopify.com	a9af6443
@@ -93234,6 +93244,7 @@ immersion-health.myshopify.com	a9af6443
 immersivelink.myshopify.com	a9af6443
 immfly.com	685e74a3
 immodestea.myshopify.com	a9af6443
+immodraft.de	da39a3ee
 immoos.ch	bb34c1bd
 immoralinfluence.myshopify.com	a9af6443
 immortals.com	8b50d914
@@ -113526,6 +113537,7 @@ myvelo.de	da39a3ee
 myvibrationality.com	bb34c1bd
 myview-cardiac-wellness-program.myshopify.com	a9af6443
 myvillagegreen.com	da39a3ee
+myvink.be	da39a3ee
 myvitaminstore.pk	4479a458
 myvseebox.net	4479a458
 mywage.de	a3d5992c
@@ -118404,6 +118416,7 @@ ora.ai	e6586131
 orabelca.myshopify.com	a9af6443
 orabio-oralcare.myshopify.com	a9af6443
 oracle-training-consultants-ltd.myshopify.com	a9af6443
+oraclecloud.com	f039f727
 oraclelights.com	4479a458
 oracletrading.ca	bb34c1bd
 oraclewares.myshopify.com	a9af6443
@@ -121859,7 +121872,6 @@ pick-fit-3.myshopify.com	a9af6443
 pickaposeclothing.myshopify.com	a9af6443
 pickcrest.com	f054d0ed
 pickenonlinesore.myshopify.com	a9af6443
-pickeringtest.com	68f70c9f
 pickfishpets.com	bb34c1bd
 picking-daisies-media.myshopify.com	61e64875
 pickle-me-pete.myshopify.com	a9af6443
@@ -122532,6 +122544,7 @@ plasticproducts.pk	bb34c1bd
 plasticsdirect.co.za	bb34c1bd
 plastmodel.com	4479a458
 plastmodel.de	4479a458
+plastmodel.es	da39a3ee
 plastmodel.pl	4479a458
 plastruct.myshopify.com	a9af6443
 platadepalo.com	da39a3ee
@@ -128131,7 +128144,6 @@ rhino-pools.com	bb34c1bd
 rhino4x4.co.za	bb34c1bd
 rhinogram.com	685e74a3
 rhinorack.com	4479a458
-rhinoshield.de	4479a458
 rhinousainc.com	4479a458
 rhinowalk.com	4479a458
 rhizacoffee.myshopify.com	a9af6443
@@ -147915,6 +147927,7 @@ tonyjoewhite.myshopify.com	a9af6443
 tonymoly.us	37007769
 tonypark.net	bb34c1bd
 tonyschocolonely.com	b1550f0a
+tonysfurnitureandmattressatl.com	da39a3ee
 tonyslypottery.myshopify.com	a9af6443
 tonyspowertools.myshopify.com	a9af6443
 tonyvergara.myshopify.com	a9af6443
@@ -153161,6 +153174,7 @@ vistaverderanch.myshopify.com	a9af6443
 visual-automation.myshopify.com	a9af6443
 visual-click.com	4479a458
 visual-click.it	4479a458
+visual-click.pt	da39a3ee
 visual-mass-2.myshopify.com	61e64875
 visual-mood.myshopify.com	a9af6443
 visualantics-5485.myshopify.com	a9af6443
@@ -154227,6 +154241,7 @@ warzee-sa.com	bb34c1bd
 wasabigear.com	a9af6443
 wasaca.myshopify.com	a9af6443
 wasdroom.com	da39a3ee
+waseeh.com	da39a3ee
 wasgau-weinshop.de	da39a3ee
 wash-and-dry.eu	da39a3ee
 wash-u.myshopify.com	a9af6443
@@ -155016,6 +155031,7 @@ wenourish-ph.myshopify.com	a9af6443
 wenproducts.com	4479a458
 wenta-pottery.myshopify.com	a9af6443
 wentworth-garden-centre.myshopify.com	a9af6443
+wentworthlondon.com	da39a3ee
 weorango.com	bb34c1bd
 weownnow.myshopify.com	a9af6443
 weowntv.myshopify.com	a9af6443
@@ -157526,6 +157542,7 @@ yardleyart-store.myshopify.com	a9af6443
 yardsigns.com	a9af6443
 yaremehraban.eu	bb34c1bd
 yargitay.gov.tr	16989631
+yarinde.nl	da39a3ee
 yarlung.de	bb34c1bd
 yarn-adventure-llc.myshopify.com	a9af6443
 yarn-dragon-fibers.myshopify.com	a9af6443

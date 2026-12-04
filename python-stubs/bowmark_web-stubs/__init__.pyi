@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 66e0ece7471c9b273448092538d01c8fef1c3dd4744e2a908ff357cc722b68c3
-# 103 capabilities, 1072 providers, 6691 typed functions, 20 refused.
+# Manifest version: 2f48e34f7d4c847e0825cac8b973cd751cd1766ab7192749957b30786736a4b5
+# 103 capabilities, 1073 providers, 6692 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -66666,6 +66666,25 @@ class Prv_ophanimus_com_ophanimus_comPage_Out(TypedDict):
     title: str | None
     description: str | None
     text: str
+
+class Prv_oracle_recruiting_OracleRecruitingListOptions_In(TypedDict):
+    query: NotRequired[str]
+    maxJobs: NotRequired[float]
+
+class Prv_oracle_recruiting_OracleRecruitingBoard_Out(TypedDict):
+    boardUrl: str
+    total: float
+    jobs: list[Prv_oracle_recruiting_OracleRecruitingJob_Out]
+    warnings: list[str]
+
+class Prv_oracle_recruiting_OracleRecruitingJob_Out(TypedDict):
+    id: str
+    title: str
+    location: str | None
+    postedAt: str | None
+    workplaceType: str | None
+    summary: str | None
+    url: str
 
 class Prv_oreilly_getContentMetadata_args_In(TypedDict):
     ourns: Sequence[str]
@@ -138780,6 +138799,20 @@ class Prv_ophanimus_com(Protocol):
         exist (404) or names another host.
         """
 
+class Prv_oracle_recruiting(Protocol):
+    """Open jobs on a company's Oracle Recruiting Cloud career site (Texas Children's, UT
+    Health San Antonio, Ascension and others) — title, location, posted date and posting
+    link, live off the site's own public search route.
+    """
+
+    async def listJobs(self, company: str, options: Prv_oracle_recruiting_OracleRecruitingListOptions_In, /) -> Prv_oracle_recruiting_OracleRecruitingBoard_Out:
+        """Open jobs on one Oracle Recruiting Cloud career site, live, 50 a page until `maxJobs`
+        (default 500). `company` is the career-site URL
+        ("https://eohh.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"); `query`
+        is Oracle's keyword search. Throws, caller-fixable, when the URL is not an Oracle
+        Recruiting host.
+        """
+
 class Prv_oreilly(Protocol):
     """O'Reilly Learning (learning.oreilly.com), the technical book and video library. Search
     its catalog of books, videos and courses, and read any title's metadata (authors,
@@ -152319,10 +152352,12 @@ class Prv_usps(Protocol):
         """
 
     async def findPostOffices(self, args: Prv_usps_FindPostOfficesArgs_In, /) -> list[Prv_usps_uspsLocation_Out]:
-        """Post Offices near a ZIP, or a city and state, from USPS's Post Office locator: name,
-        address, phone, distance in miles, parking, service codes and hours by service, nearest
-        first. Optional street `address`, `radiusMiles` (default 10) and `limit` (default 20).
-        Needs no key; reads through a real browser page load because USPS refuses a plain POST.
+        """Post Offices near a 5-digit ZIP, from USPS's Post Office locator: name, address, phone,
+        distance in miles, parking, service codes and hours by service, nearest first. Optional
+        `radiusMiles` (default 10, applied to the distances returned) and `limit` (default 20).
+        ZIP only for now: city/state and street-address searches are refused until built. Needs
+        no key; the search is typed into the locator page in a real browser, and USPS answers it
+        on some loads only, so a call can fail after several fresh browsers.
         """
 
     async def findCitiesByZip(self, args: Prv_usps_findCitiesByZip_args_In, /) -> Prv_usps_uspsCitiesByZip_Out:
@@ -157949,6 +157984,7 @@ class BowmarkProviders(Protocol):
     openstreetmap: Prv_openstreetmap
     opentable: Prv_opentable
     ophanimus_com: Prv_ophanimus_com
+    oracle_recruiting: Prv_oracle_recruiting
     oreilly: Prv_oreilly
     originenergy_com_au: Prv_originenergy_com_au
     osu: Prv_osu

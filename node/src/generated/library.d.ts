@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 66e0ece7471c9b273448092538d01c8fef1c3dd4744e2a908ff357cc722b68c3
-// 103 capabilities, 1072 providers, 6719 typed functions, 20 refused.
+// Manifest version: 2f48e34f7d4c847e0825cac8b973cd751cd1766ab7192749957b30786736a4b5
+// 103 capabilities, 1073 providers, 6720 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -3329,7 +3329,7 @@ interface CompanyJob {
   id: string | null;
   shift: string[]; // shifts the title or department names: "day" | "night" | "evening" | "rotating" | "weekend" | "prn" | "part-time"; [] when none
   requiresAccountToApply: boolean | null; // true for Workday and Taleo apply links; null when the posting does not say, never false
-  source: string; // which ATS: "greenhouse" | "lever" | "ashby" | "workable" | "smartrecruiters" | "recruitee" | "workday" | "teamtailor" | "bamboohr" | "rippling" | "personio" | "breezyhq" | "phenom" | "taleo" | "icims"
+  source: string; // which ATS: "greenhouse" | "lever" | "ashby" | "workable" | "smartrecruiters" | "recruitee" | "workday" | "teamtailor" | "bamboohr" | "rippling" | "personio" | "breezyhq" | "phenom" | "taleo" | "icims" | "oracle_recruiting"
 }
 
 interface CompanyJobsResult {
@@ -103240,6 +103240,47 @@ interface ophanimus_comPage {
   }
 }
 
+declare namespace BowmarkProvider_oracle_recruiting {
+  // ── Oracle Recruiting Cloud career sites — the unit's own declarations, verbatim ──
+interface OracleRecruitingJob {
+  id: string; // Oracle requisition number from the posting link, e.g. "475822"
+  title: string;
+  location: string | null; // the posting's primary location, e.g. "Houston, TX, United States"
+  postedAt: string | null; // ISO date the posting went up, e.g. "2026-12-03"
+  workplaceType: string | null; // e.g. "On-site", "Hybrid", "Remote"
+  summary: string | null; // the posting's short description, plain text
+  url: string; // the posting page
+}
+
+interface OracleRecruitingBoard {
+  boardUrl: string; // e.g. "https://eohh.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
+  total: number; // jobs matching the query, as the site counts them
+  jobs: OracleRecruitingJob[];
+  warnings: string[];
+}
+
+interface OracleRecruitingListOptions {
+  query?: string; // Oracle's keyword search
+  maxJobs?: number; // default 500, at most 2000
+}
+
+  /**
+   * Open jobs on a company's Oracle Recruiting Cloud career site (Texas Children's, UT Health
+   * San Antonio, Ascension and others) — title, location, posted date and posting link, live off
+   * the site's own public search route.
+   */
+  interface Unit {
+    /**
+     * Open jobs on one Oracle Recruiting Cloud career site, live, 50 a page until `maxJobs`
+     * (default 500). `company` is the career-site URL
+     * ("https://eohh.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"); `query` is
+     * Oracle's keyword search. Throws, caller-fixable, when the URL is not an Oracle Recruiting
+     * host.
+     */
+    listJobs(company: string, options: OracleRecruitingListOptions): Promise<OracleRecruitingBoard>;
+  }
+}
+
 declare namespace BowmarkProvider_oreilly {
   // ── O'Reilly Learning — the unit's own declarations, verbatim ──
 interface OreillySearchArgs {
@@ -145181,10 +145222,12 @@ interface uspsAddressZip {
     findEddmRoutes(args: {zip: string}): Promise<uspsEddmRoutes>;
 
     /**
-     * Post Offices near a ZIP, or a city and state, from USPS's Post Office locator: name,
-     * address, phone, distance in miles, parking, service codes and hours by service, nearest
-     * first. Optional street `address`, `radiusMiles` (default 10) and `limit` (default 20). Needs
-     * no key; reads through a real browser page load because USPS refuses a plain POST.
+     * Post Offices near a 5-digit ZIP, from USPS's Post Office locator: name, address, phone,
+     * distance in miles, parking, service codes and hours by service, nearest first. Optional
+     * `radiusMiles` (default 10, applied to the distances returned) and `limit` (default 20). ZIP
+     * only for now: city/state and street-address searches are refused until built. Needs no key;
+     * the search is typed into the locator page in a real browser, and USPS answers it on some
+     * loads only, so a call can fail after several fresh browsers.
      */
     findPostOffices(args: FindPostOfficesArgs): Promise<uspsLocation[]>;
 
@@ -633923,6 +633966,7 @@ interface BowmarkProviders {
   openstreetmap: BowmarkProvider_openstreetmap.Unit;
   opentable: BowmarkProvider_opentable.Unit;
   ophanimus_com: BowmarkProvider_ophanimus_com.Unit;
+  oracle_recruiting: BowmarkProvider_oracle_recruiting.Unit;
   oreilly: BowmarkProvider_oreilly.Unit;
   originenergy_com_au: BowmarkProvider_originenergy_com_au.Unit;
   osu: BowmarkProvider_osu.Unit;
