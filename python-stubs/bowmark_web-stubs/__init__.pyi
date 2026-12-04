@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3e408d09bb862423c9d882b00334792c5a870003fa7e50264d88c632494a0564
-# 103 capabilities, 1083 providers, 6761 typed functions, 20 refused.
+# Manifest version: 135987a2add59f44b5bc4e805602d648102cd93e7f24b7c7f45089fd22c0607d
+# 103 capabilities, 1085 providers, 6771 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -46673,6 +46673,46 @@ class Prv_hkexpress_HkexpressRoute_Out(TypedDict):
     lowestFare: Prv_hkexpress_HkexpressFare_Out | None
     bookingUrl: str
 
+class Prv_hltv_HltvGetMatchArgs_In(TypedDict):
+    match: str
+
+class Prv_hltv_HltvMatchDetail_Out(TypedDict):
+    matchId: str | None
+    url: str | None
+    team1: Prv_hltv_HltvMatchTeam_Out
+    team2: Prv_hltv_HltvMatchTeam_Out
+    startTime: str | None
+    status: str | None
+    event: Prv_hltv_HltvMatchDetail_Out_event_u0_Out | None
+    format: str | None
+    veto: list[str]
+    maps: list[Prv_hltv_HltvMatchDetail_Out_maps_item_Out]
+    lineups: list[Prv_hltv_HltvMatchDetail_Out_lineups_item_Out]
+
+class Prv_hltv_HltvMatchTeam_Out(TypedDict):
+    name: str
+    id: str | None
+    score: float | None
+
+class Prv_hltv_HltvMatchDetail_Out_event_u0_Out(TypedDict):
+    id: str | None
+    name: str
+
+class Prv_hltv_HltvMatchDetail_Out_maps_item_Out(TypedDict):
+    map: str
+    team1Score: float | None
+    team2Score: float | None
+    halves: str | None
+    mapStatsId: str | None
+
+class Prv_hltv_HltvMatchDetail_Out_lineups_item_Out(TypedDict):
+    team: str
+    players: list[Prv_hltv_HltvMatchDetail_Out_lineups_item_Out_players_item_Out]
+
+class Prv_hltv_HltvMatchDetail_Out_lineups_item_Out_players_item_Out(TypedDict):
+    nick: str
+    id: str | None
+
 class Prv_hltv_HltvGetEventArgs_In(TypedDict):
     event: str
 
@@ -47029,6 +47069,44 @@ class Prv_holidaybuilders_HolidaybuildersHome_Out(TypedDict):
     status: str
     imageUrl: str | None
     url: str
+
+class Prv_homebay_HomebayProject_Out(TypedDict):
+    slug: str
+    name: str
+    status: str | None
+    summary: str | None
+    apartmentCount: float | None
+    rooms: str | None
+    url: str
+
+class Prv_homebay_HomebayApartmentList_Out(TypedDict):
+    apartments: list[Prv_homebay_HomebayApartment_Out]
+    projectsChecked: list[str]
+    note: str | None
+
+class Prv_homebay_HomebayApartment_Out(TypedDict):
+    project: str
+    id: str
+    status: str
+    availableFrom: str | None
+    floor: str | None
+    rooms: float | None
+    areaM2: float | None
+    balconyM2: float | None
+    cellarM2: float | None
+    rentChf: float | None
+    priceNote: str | None
+    planUrl: str | None
+    inquiryUrl: str | None
+    applyUrl: str | None
+
+class Prv_homebay_HomebayProjectDetail_Out(TypedDict):
+    slug: str
+    title: str
+    description: str | None
+    text: str
+    url: str
+    apartmentsUrl: str
 
 class Prv_hottopic_search_arg_In(TypedDict):
     query: str
@@ -52767,6 +52845,24 @@ class Prv_jw_org_JwSearchHit_Out(TypedDict):
     wolUrl: str
     key: str
 
+class Prv_jw_org_JwLibrarySearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_jw_org_JwLibrarySearch_Out(TypedDict):
+    query: str
+    page: float
+    hasMore: bool
+    hits: list[Prv_jw_org_JwLibraryHit_Out]
+
+class Prv_jw_org_JwLibraryHit_Out(TypedDict):
+    title: str
+    url: str
+    publication: str
+    occurrences: float | None
+    snippets: list[str]
+    kind: Literal["document"] | Literal["topic"]
+
 class Prv_jw_org_JwLanguage_Out(TypedDict):
     code: str
     locale: str
@@ -58263,6 +58359,74 @@ class Prv_mangomint_MangomintPastServices_Out(TypedDict):
 class Prv_mangomint_MangomintPastServices_Out_business_Out(TypedDict):
     companyId: float
     name: str
+
+class Prv_manufact_com_ManufactSearchArgs_In(TypedDict):
+    query: NotRequired[str]
+    category: NotRequired[str]
+    limit: NotRequired[float]
+    skip: NotRequired[float]
+
+class Prv_manufact_com_ManufactSearchResult_Out(TypedDict):
+    total: float
+    servers: list[Prv_manufact_com_ManufactServerRow_Out]
+
+class Prv_manufact_com_ManufactServerRow_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    score: float | None
+    categories: list[str]
+    curated: bool
+    claimed: bool
+    lastReviewedAt: str | None
+
+class Prv_manufact_com_ManufactGetServerArgs_In(TypedDict):
+    slug: str
+
+class Prv_manufact_com_ManufactServer_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    score: float | None
+    categories: list[str]
+    curated: bool
+    claimed: bool
+    lastReviewedAt: str | None
+    description: str | None
+    version: str | None
+    protocolVersion: str | None
+    instructions: str | None
+    readyForChatgpt: bool | None
+    readyForClaude: bool | None
+    documentationScore: float | None
+    tools: list[Prv_manufact_com_ManufactTool_Out]
+    failedChecks: list[Prv_manufact_com_ManufactFailedCheck_Out]
+
+class Prv_manufact_com_ManufactTool_Out(TypedDict):
+    name: str
+    title: str | None
+    description: str | None
+
+class Prv_manufact_com_ManufactFailedCheck_Out(TypedDict):
+    id: str
+    name: str
+    message: str | None
+
+class Prv_manufact_com_ManufactListPlansArgs_In(TypedDict):
+    pass
+
+class Prv_manufact_com_ManufactPlansResult_Out(TypedDict):
+    plans: list[Prv_manufact_com_ManufactPlan_Out]
+
+class Prv_manufact_com_ManufactPlan_Out(TypedDict):
+    tier: str
+    name: str
+    description: str
+    monthlyUsd: float | None
+    yearlyUsd: float | None
+    includedUsage: str
+    limits: Mapping[str, Any]
+    features: list[str]
 
 class Prv_marianatek_marianatekFindStudioArgs_In(TypedDict):
     studio: str
@@ -63920,6 +64084,64 @@ class Prv_newyorkpost_NypostGame_Out(TypedDict):
     title: str
     slug: str
     url: str
+
+class Prv_newyorkpost_GetCrosswordArgs_In(TypedDict):
+    date: NotRequired[str]
+    includeSolution: NotRequired[bool]
+
+class Prv_newyorkpost_NypostCrossword_Out(TypedDict):
+    puzzleId: str
+    title: str
+    url: str
+    publishedAt: str | None
+    width: float
+    height: float
+    grid: list[str]
+    solution: list[str] | None
+    across: list[Prv_newyorkpost_NypostCrosswordClue_Out]
+    down: list[Prv_newyorkpost_NypostCrosswordClue_Out]
+
+class Prv_newyorkpost_NypostCrosswordClue_Out(TypedDict):
+    number: float
+    clue: str
+    length: float
+    row: float
+    col: float
+
+class Prv_newyorkpost_GetArticleCommentsArgs_In(TypedDict):
+    url: NotRequired[str]
+    postId: NotRequired[str]
+    sort: NotRequired[Literal["best"] | Literal["newest"] | Literal["oldest"]]
+    offset: NotRequired[float]
+    count: NotRequired[float]
+
+class Prv_newyorkpost_NypostComments_Out(TypedDict):
+    postId: str
+    sort: str
+    totalMessages: float
+    totalComments: float
+    readOnly: bool
+    hasNext: bool
+    nextOffset: float | None
+    comments: list[Prv_newyorkpost_NypostComment_Out]
+
+class Prv_newyorkpost_NypostComment_Out(TypedDict):
+    id: str
+    author: str
+    text: str
+    postedAt: str | None
+    upvotes: float
+    downvotes: float
+    replyCount: float
+    replies: list[Prv_newyorkpost_NypostReply_Out]
+
+class Prv_newyorkpost_NypostReply_Out(TypedDict):
+    id: str
+    author: str
+    text: str
+    postedAt: str | None
+    upvotes: float
+    downvotes: float
 
 class Prv_newyorkpost_GetHoroscopeArgs_In(TypedDict):
     sign: str
@@ -129772,6 +129994,11 @@ class Prv_hltv(Protocol):
     signed-in member's comments, Fantasy and pick'ems.
     """
 
+    async def getMatch(self, args: Prv_hltv_HltvGetMatchArgs_In, /) -> Prv_hltv_HltvMatchDetail_Out:
+        """Read an HLTV match page by id: teams and score, start time, event, format, the map veto,
+        each map's score with halves and the lineups.
+        """
+
     async def getEvent(self, args: Prv_hltv_HltvGetEventArgs_In, /) -> Prv_hltv_HltvEventDetail_Out:
         """Read an HLTV event page by id: dates, prize pool, location, the teams attending with
         their HLTV and Valve ranks, and the stages of the same tournament.
@@ -129908,6 +130135,29 @@ class Prv_holidaybuilders(Protocol):
         """Reads one home's own listing page — full specs, description, and whether the site's
         Contact Us Today / Request a Tour forms are present. `url` is a listing URL from a
         `searchAvailableHomes` result.
+        """
+
+class Prv_homebay(Protocol):
+    """homebay.ch — Swiss developer-landlord. Its rental developments, and each one's
+    apartments with status, rooms, m², floor and CHF rent, read off the live site.
+    """
+
+    async def listProjects(self, /) -> list[Prv_homebay_HomebayProject_Out]:
+        """Lists homebay's rental developments (Münchwilen, Regensdorf, Neuhausen, Sulgen,
+        Amriswil, Sirnach, Frauenfeld, Gerlafingen, Rebstein) as the homepage shows them: name,
+        rental status, apartment count and room range.
+        """
+
+    async def listApartments(self, project: str | None = None, /) -> Prv_homebay_HomebayApartmentList_Out:
+        """Lists apartments currently shown on homebay's 'Wohnungen und Preise' pages: id, status,
+        rooms, m², floor, balcony, rent in CHF, floor-plan and inquiry links. Pass a project
+        slug (from listProjects) to read one development, or nothing to read all of them. A
+        development with nothing listed returns no rows.
+        """
+
+    async def getProject(self, slug: str, /) -> Prv_homebay_HomebayProjectDetail_Out:
+        """Reads one homebay development's main page by slug (from listProjects): title,
+        description and the page's readable text (equipment, location, contact).
         """
 
 class Prv_hottopic(Protocol):
@@ -132577,6 +132827,11 @@ class Prv_jw_org(Protocol):
     async def search(self, args: Prv_jw_org_JwSearchArgs_In, /) -> Prv_jw_org_JwSearchPage_Out:
         """Search jw.org: articles, publications, videos, audio and Bible text for a word or quoted
         phrase, with the matching snippet and links. Pageable and filterable.
+        """
+
+    async def searchOnlineLibrary(self, args: Prv_jw_org_JwLibrarySearchArgs_In, /) -> Prv_jw_org_JwLibrarySearch_Out:
+        """Search the Watchtower Online Library (wol.jw.org): every publication back to 1950, the
+        Research Guide and the Insight books, with each hit's passage and link.
         """
 
     async def listLanguages(self, /) -> list[Prv_jw_org_JwLanguage_Out]:
@@ -135758,6 +136013,22 @@ class Prv_mangomint(Protocol):
         sends them.
         """
 
+class Prv_manufact_com(Protocol):
+    """Manufact (MCP hosting platform): search its public leaderboard of scored MCP servers,
+    read one server's quality audit and tools, and list its pricing plans.
+    """
+
+    async def searchServers(self, args: Prv_manufact_com_ManufactSearchArgs_In, /) -> Prv_manufact_com_ManufactSearchResult_Out:
+        """Search Manufact's public leaderboard of MCP servers by name or category, with quality
+        score.
+        """
+
+    async def getServer(self, args: Prv_manufact_com_ManufactGetServerArgs_In, /) -> Prv_manufact_com_ManufactServer_Out:
+        """One MCP server's quality audit: score, tools, ChatGPT/Claude readiness, failed checks."""
+
+    async def listPlans(self, args: Prv_manufact_com_ManufactListPlansArgs_In, /) -> Prv_manufact_com_ManufactPlansResult_Out:
+        """Manufact's pricing plans: monthly price, included usage, limits and features."""
+
 class Prv_marianatek(Protocol):
     """Mariana Tek studio booking (Barry's, Body Temp Yoga and other boutique fitness brands,
     one tenant per brand): find a studio, read its locations, class schedule, spot maps,
@@ -138512,6 +138783,18 @@ class Prv_newyorkpost(Protocol):
     async def listGames(self, /) -> Prv_newyorkpost_NypostGames_Out:
         """The games on the Post's games page (crosswords, sudoku, word games): title, slug and
         URL.
+        """
+
+    async def getCrossword(self, args: Prv_newyorkpost_GetCrosswordArgs_In, /) -> Prv_newyorkpost_NypostCrossword_Out:
+        """The Post's daily crossword from its Amuse Labs host: title, the blank grid, and numbered
+        across and down clues with lengths and start cells. date (YYYY-MM-DD) picks a recent
+        day, default the latest; includeSolution:true adds the filled grid.
+        """
+
+    async def getArticleComments(self, args: Prv_newyorkpost_GetArticleCommentsArgs_In, /) -> Prv_newyorkpost_NypostComments_Out:
+        """A page of an article's reader comments (OpenWeb), each with author, text, time, votes
+        and its first replies. Takes the article url (or its postId), sort best, newest or
+        oldest, and offset/count to page.
         """
 
     async def getHoroscope(self, args: Prv_newyorkpost_GetHoroscopeArgs_In, /) -> Prv_newyorkpost_NypostHoroscope_Out:
@@ -159372,6 +159655,7 @@ class BowmarkProviders(Protocol):
     hobie: Prv_hobie
     hodjapasha: Prv_hodjapasha
     holidaybuilders: Prv_holidaybuilders
+    homebay: Prv_homebay
     hottopic: Prv_hottopic
     hub_docker_com: Prv_hub_docker_com
     hubspot: Prv_hubspot
@@ -159477,6 +159761,7 @@ class BowmarkProviders(Protocol):
     mailchimp: Prv_mailchimp
     mango: Prv_mango
     mangomint: Prv_mangomint
+    manufact_com: Prv_manufact_com
     marianatek: Prv_marianatek
     marketplace_visualstudio: Prv_marketplace_visualstudio
     marks: Prv_marks

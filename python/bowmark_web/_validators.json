@@ -1,5 +1,5 @@
 {
-  "version": "3e408d09bb862423c9d882b00334792c5a870003fa7e50264d88c632494a0564",
+  "version": "135987a2add59f44b5bc4e805602d648102cd93e7f24b7c7f45089fd22c0607d",
   "units": {
     "address_validation": {
       "defs": {
@@ -99547,6 +99547,18 @@
             }
           ]
         },
+        "HltvGetMatchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "match",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "HltvGetPlayerArgs": {
           "k": "object",
           "props": [
@@ -99694,6 +99706,16 @@
         }
       },
       "functions": {
+        "getMatch": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvGetMatchArgs"
+            },
+            "optional": false
+          }
+        ],
         "getEvent": [
           {
             "name": "args",
@@ -99786,15 +99808,16 @@
         ]
       },
       "digests": {
-        "getEvent": "7c97d00dafc7d2be",
-        "getPlayer": "3200cc374558f8c5",
-        "getTeam": "49a50e8749dc36dd",
-        "listEvents": "d3a57a8b53d52573",
-        "listMatches": "f7b8c3aac2a09a70",
-        "listNews": "717414921127d945",
-        "listResults": "5d08f4a51abe38ac",
-        "getTeamRanking": "785e2d58bbfc11bc",
-        "search": "4aa6393f83aa5b83"
+        "getMatch": "6d3d4dce39a7bd7a",
+        "getEvent": "ef24afd8d9be4078",
+        "getPlayer": "234d055f6d9d89e7",
+        "getTeam": "aedee75a45e35ce1",
+        "listEvents": "66d07892113cb2a7",
+        "listMatches": "d3868c72bf6bc938",
+        "listNews": "dbdcae4975bff65c",
+        "listResults": "e886ab302d3b2a4b",
+        "getTeamRanking": "8fe56d7a2f12b42b",
+        "search": "fca32b9f8c2933a8"
       }
     },
     "providers.hobbylobby": {
@@ -100038,6 +100061,35 @@
       "digests": {
         "searchAvailableHomes": "c3cd02d27c37349f",
         "getHomeDetail": "5049b39c7af1f07f"
+      }
+    },
+    "providers.homebay": {
+      "defs": {},
+      "functions": {
+        "listProjects": [],
+        "listApartments": [
+          {
+            "name": "project",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
+          }
+        ],
+        "getProject": [
+          {
+            "name": "slug",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listProjects": "1fa6b236f7a96c91",
+        "listApartments": "f95d1bb97a6ccb71",
+        "getProject": "4f16fb17162985aa"
       }
     },
     "providers.hottopic": {
@@ -112929,6 +112981,25 @@
             }
           ]
         },
+        "JwLibrarySearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "JwMediaKeyArgs": {
           "k": "object",
           "props": [
@@ -113257,31 +113328,42 @@
             "optional": false
           }
         ],
+        "searchOnlineLibrary": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "JwLibrarySearchArgs"
+            },
+            "optional": false
+          }
+        ],
         "listLanguages": []
       },
       "digests": {
-        "listNews": "293fec74863d86c7",
-        "listWhatsNew": "5637e61b85e0ec65",
-        "listBethelTours": "ca33e8e5863a5c5c",
-        "findMeetings": "1ce869ab49ab6e9b",
-        "getMemorialInfo": "50f5944c486fb23e",
-        "findCongregations": "e35eff91009ca246",
-        "getCongregation": "f128dc3d6c89f343",
-        "listPublications": "4738d949a9567f30",
-        "getDailyText": "e6eb67beec13469a",
-        "getMeetingWorkbook": "98a4e797e15287f4",
-        "getWatchtowerStudy": "f1436038f1625300",
-        "getPublicationDownloads": "206139f58f24be98",
-        "getArticle": "23a8ed14d1b94a6f",
-        "getTranscript": "62fe44d5cc14a5d2",
-        "getStudyNotes": "fbe0adfe01b98dd6",
-        "getBibleVerses": "889f895608803f3f",
-        "listBibleBooks": "efa070f021c9b08d",
-        "getMediaItem": "37b19d3de6f62cc0",
-        "listMedia": "0c10e5f0944ad42d",
-        "listMediaCategories": "351a69bb746ca910",
-        "search": "5d7881809dde3a5d",
-        "listLanguages": "7adba673ef68ddc3"
+        "listNews": "cfb75a0326bdaa55",
+        "listWhatsNew": "89b15584f378158f",
+        "listBethelTours": "42ccc63f84289d52",
+        "findMeetings": "d657663aeeedfd3e",
+        "getMemorialInfo": "35ccb70018135691",
+        "findCongregations": "865f1a5d3c7f6a18",
+        "getCongregation": "251c37a531d07b6c",
+        "listPublications": "b04c374af89cefeb",
+        "getDailyText": "2239fdf38db2784e",
+        "getMeetingWorkbook": "7689213e4f6512df",
+        "getWatchtowerStudy": "abc8fff28fd9ae59",
+        "getPublicationDownloads": "413c92d25e490123",
+        "getArticle": "1fd021db27606902",
+        "getTranscript": "621c09f060c8d5dc",
+        "getStudyNotes": "436dae2197fee8d9",
+        "getBibleVerses": "f9a4306bdd629848",
+        "listBibleBooks": "4cbdb53530e6a0bc",
+        "getMediaItem": "0b1c85100da0752e",
+        "listMedia": "1bcef639c4016f2c",
+        "listMediaCategories": "0a472be7b8b01dac",
+        "search": "7fde625f9215872d",
+        "searchOnlineLibrary": "ab7b4c8baced5ef0",
+        "listLanguages": "6d15306fc377477a"
       }
     },
     "providers.kaggle_com": {
@@ -126914,6 +126996,96 @@
         "listPastServices": "26783b39986e2ec2"
       }
     },
+    "providers.manufact_com": {
+      "defs": {
+        "ManufactGetServerArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "ManufactListPlansArgs": {
+          "k": "object",
+          "props": []
+        },
+        "ManufactSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "skip",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchServers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ManufactSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getServer": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ManufactGetServerArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listPlans": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ManufactListPlansArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchServers": "8373760151bcf541",
+        "getServer": "42b7ced7003ed57e",
+        "listPlans": "b4365b8d60937c6a"
+      }
+    },
     "providers.marianatek": {
       "defs": {
         "marianatekBookAppointmentArgs": {
@@ -140495,6 +140667,60 @@
             }
           ]
         },
+        "GetArticleCommentsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "postId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "best"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "oldest"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "count",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "GetAuthorArgs": {
           "k": "object",
           "props": [
@@ -140509,6 +140735,25 @@
               "name": "page",
               "schema": {
                 "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GetCrosswordArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "includeSolution",
+              "schema": {
+                "k": "boolean"
               },
               "optional": true
             }
@@ -140626,6 +140871,26 @@
         ],
         "listPodcasts": [],
         "listGames": [],
+        "getCrossword": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetCrosswordArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getArticleComments": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetArticleCommentsArgs"
+            },
+            "optional": false
+          }
+        ],
         "getHoroscope": [
           {
             "name": "args",
@@ -140638,17 +140903,19 @@
         ]
       },
       "digests": {
-        "listHeadlines": "7a1dc53fb2ba3f62",
-        "getArticle": "8792e8b9322390f1",
-        "searchArticles": "70fe592982e08d2f",
-        "listSectionArticles": "36a7a7a8fca62a21",
-        "listSections": "8a360987488635e4",
-        "listLatestArticles": "5bfda600d7d65db9",
-        "getAuthor": "0995896290c59b86",
-        "listVideos": "3f10bf27dba66bb4",
-        "listPodcasts": "838ae038e637f94c",
-        "listGames": "618f22b2c0c8801e",
-        "getHoroscope": "2f000d6989745ad5"
+        "listHeadlines": "118c1bc69099cc7a",
+        "getArticle": "ea1d0d0a4ad6db9b",
+        "searchArticles": "7990dd39efb26300",
+        "listSectionArticles": "b29c3dd83796f165",
+        "listSections": "feff262b567d8b76",
+        "listLatestArticles": "3f8611263cc1b948",
+        "getAuthor": "ab79fd19267d6356",
+        "listVideos": "9bde857b8e71bad7",
+        "listPodcasts": "7f832af540215364",
+        "listGames": "e56acfc9b9f71e6b",
+        "getCrossword": "3486cfb7eee6c800",
+        "getArticleComments": "6916f3f69683ca1c",
+        "getHoroscope": "8788f24afcd9ab59"
       }
     },
     "providers.nfa_futures_org": {

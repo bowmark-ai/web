@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 3e408d09bb862423c9d882b00334792c5a870003fa7e50264d88c632494a0564
-// 103 capabilities, 1083 providers, 6789 typed functions, 20 refused.
+// Manifest version: 135987a2add59f44b5bc4e805602d648102cd93e7f24b7c7f45089fd22c0607d
+// 103 capabilities, 1085 providers, 6799 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -72223,6 +72223,30 @@ interface HltvEventDetail {
   groupedEvents: { id: string | null; name: string; url: string }[];
 }
 
+interface HltvGetMatchArgs {
+  match: string;
+}
+
+interface HltvMatchTeam {
+  name: string;
+  id: string | null;
+  score: number | null;
+}
+
+interface HltvMatchDetail {
+  matchId: string | null;
+  url: string | null;
+  team1: HltvMatchTeam;
+  team2: HltvMatchTeam;
+  startTime: string | null;
+  status: string | null;
+  event: { id: string | null; name: string } | null;
+  format: string | null;
+  veto: string[];
+  maps: { map: string; team1Score: number | null; team2Score: number | null; halves: string | null; mapStatsId: string | null }[];
+  lineups: { team: string; players: { nick: string; id: string | null }[] }[];
+}
+
 interface HltvGetPlayerArgs {
   player: string;
 }
@@ -72295,6 +72319,12 @@ interface HltvListNewsResult {
    * member's comments, Fantasy and pick'ems.
    */
   interface Unit {
+    /**
+     * Read an HLTV match page by id: teams and score, start time, event, format, the map veto,
+     * each map's score with halves and the lineups.
+     */
+    getMatch(args: HltvGetMatchArgs): Promise<HltvMatchDetail>;
+
     /**
      * Read an HLTV event page by id: dates, prize pool, location, the teams attending with their
      * HLTV and Valve ranks, and the stages of the same tournament.
@@ -72633,6 +72663,78 @@ interface HolidaybuildersSearchFilters {
      * `searchAvailableHomes` result.
      */
     getHomeDetail(url: string): Promise<HolidaybuildersHomeDetail>;
+  }
+}
+
+declare namespace BowmarkProvider_homebay {
+  // ── homebay — the unit's own declarations, verbatim ──
+interface HomebayProject {
+  slug: string;
+  name: string;
+  status: string | null; // The site's own tag, e.g. IN VERMIETUNG
+  summary: string | null;
+  apartmentCount: number | null; // Total apartments, from the site's '46 Whg' fact
+  rooms: string | null;
+  url: string;
+}
+
+interface HomebayApartment {
+  project: string;
+  id: string;
+  status: string; // frei = free to rent
+  availableFrom: string | null;
+  floor: string | null;
+  rooms: number | null;
+  areaM2: number | null;
+  balconyM2: number | null;
+  cellarM2: number | null;
+  rentChf: number | null; // Monthly gross rent incl. Nebenkosten, CHF
+  priceNote: string | null; // e.g. Nettomiete: CHF 2'380 | Nebenkosten: CHF 230
+  planUrl: string | null;
+  inquiryUrl: string | null;
+  applyUrl: string | null;
+}
+
+interface HomebayApartmentList {
+  apartments: HomebayApartment[];
+  projectsChecked: string[];
+  note: string | null; // Set when nothing is listed
+}
+
+interface HomebayProjectDetail {
+  slug: string;
+  title: string;
+  description: string | null;
+  text: string; // The page's readable text, scripts stripped
+  url: string;
+  apartmentsUrl: string;
+}
+
+  /**
+   * homebay.ch — Swiss developer-landlord. Its rental developments, and each one's apartments
+   * with status, rooms, m², floor and CHF rent, read off the live site.
+   */
+  interface Unit {
+    /**
+     * Lists homebay's rental developments (Münchwilen, Regensdorf, Neuhausen, Sulgen, Amriswil,
+     * Sirnach, Frauenfeld, Gerlafingen, Rebstein) as the homepage shows them: name, rental status,
+     * apartment count and room range.
+     */
+    listProjects(): Promise<HomebayProject[]>;
+
+    /**
+     * Lists apartments currently shown on homebay's 'Wohnungen und Preise' pages: id, status,
+     * rooms, m², floor, balcony, rent in CHF, floor-plan and inquiry links. Pass a project slug
+     * (from listProjects) to read one development, or nothing to read all of them. A development
+     * with nothing listed returns no rows.
+     */
+    listApartments(project?: string): Promise<HomebayApartmentList>;
+
+    /**
+     * Reads one homebay development's main page by slug (from listProjects): title, description
+     * and the page's readable text (equipment, location, contact).
+     */
+    getProject(slug: string): Promise<HomebayProjectDetail>;
   }
 }
 
@@ -81095,6 +81197,27 @@ interface JwMemorialInfo {
   availabilityDays: number; // days until lookup opens
 }
 
+interface JwLibrarySearchArgs {
+  query: string; // e.g. "love"
+  page?: number; // 1-based result page, default 1
+}
+
+interface JwLibrarySearch {
+  query: string;
+  page: number;
+  hasMore: boolean;
+  hits: JwLibraryHit[];
+}
+
+interface JwLibraryHit {
+  title: string;
+  url: string; // wol.jw.org document link
+  publication: string; // the publication the passage is from
+  occurrences: number | null; // matches in the document; null for a topic
+  snippets: string[];
+  kind: "document" | "topic";
+}
+
 interface JwBethelToursArgs {
   country?: string; // slug from locations, e.g. united-states-america
 }
@@ -81277,6 +81400,12 @@ interface JwParentArgs {
      * phrase, with the matching snippet and links. Pageable and filterable.
      */
     search(args: JwSearchArgs): Promise<JwSearchPage>;
+
+    /**
+     * Search the Watchtower Online Library (wol.jw.org): every publication back to 1950, the
+     * Research Guide and the Insight books, with each hit's passage and link.
+     */
+    searchOnlineLibrary(args: JwLibrarySearchArgs): Promise<JwLibrarySearch>;
 
     /**
      * The languages jw.org publishes in (about 310 for media): code, name in English and in the
@@ -89704,6 +89833,102 @@ interface MangomintPastServices {
      * them.
      */
     listPastServices(args: MangomintBusinessArgs, opts?: ConnectionOption): Promise<MangomintPastServices>;
+  }
+}
+
+declare namespace BowmarkProvider_manufact_com {
+  // ── Manufact — the unit's own declarations, verbatim ──
+interface ManufactServerRow {
+  slug: string;
+  name: string;
+  url: string;
+  score: number | null;
+  categories: string[];
+  curated: boolean;
+  claimed: boolean; // an owner has claimed the listing
+  lastReviewedAt: string | null;
+}
+
+interface ManufactSearchArgs {
+  query?: string;
+  category?: string;
+  limit?: number;
+  skip?: number;
+}
+
+interface ManufactSearchResult {
+  total: number; // matches before limit
+  servers: ManufactServerRow[];
+}
+
+interface ManufactTool {
+  name: string;
+  title: string | null;
+  description: string | null;
+}
+
+interface ManufactFailedCheck {
+  id: string;
+  name: string;
+  message: string | null;
+}
+
+interface ManufactGetServerArgs {
+  slug: string;
+}
+
+interface ManufactServer {
+  slug: string;
+  name: string;
+  url: string;
+  score: number | null;
+  categories: string[];
+  curated: boolean;
+  claimed: boolean; // an owner has claimed the listing
+  lastReviewedAt: string | null;
+  description: string | null;
+  version: string | null;
+  protocolVersion: string | null;
+  instructions: string | null;
+  readyForChatgpt: boolean | null;
+  readyForClaude: boolean | null;
+  documentationScore: number | null;
+  tools: ManufactTool[];
+  failedChecks: ManufactFailedCheck[];
+}
+
+interface ManufactPlan {
+  tier: string;
+  name: string;
+  description: string;
+  monthlyUsd: number | null; // null = contact sales
+  yearlyUsd: number | null; // per month, billed yearly; null = contact sales
+  includedUsage: string;
+  limits: Record<string, unknown>;
+  features: string[];
+}
+
+interface ManufactListPlansArgs { // no arguments; pass {}
+
+}
+
+interface ManufactPlansResult {
+  plans: ManufactPlan[];
+}
+
+  /**
+   * Manufact (MCP hosting platform): search its public leaderboard of scored MCP servers, read
+   * one server's quality audit and tools, and list its pricing plans.
+   */
+  interface Unit {
+    /** Search Manufact's public leaderboard of MCP servers by name or category, with quality score. */
+    searchServers(args: ManufactSearchArgs): Promise<ManufactSearchResult>;
+
+    /** One MCP server's quality audit: score, tools, ChatGPT/Claude readiness, failed checks. */
+    getServer(args: ManufactGetServerArgs): Promise<ManufactServer>;
+
+    /** Manufact's pricing plans: monthly price, included usage, limits and features. */
+    listPlans(args: ManufactListPlansArgs): Promise<ManufactPlansResult>;
   }
 }
 
@@ -98737,6 +98962,71 @@ interface NypostHoroscope {
   yesterday?: string;
 }
 
+interface GetCrosswordArgs {
+  date?: string; // A recent day as YYYY-MM-DD. Default: the latest puzzle.
+  includeSolution?: boolean; // Add the filled grid as `solution`.
+}
+
+interface NypostCrosswordClue {
+  number: number;
+  clue: string;
+  length: number;
+  row: number; // Start row, from 0 at the top.
+  col: number; // Start column, from 0 at the left.
+}
+
+interface NypostCrossword {
+  puzzleId: string;
+  title: string;
+  url: string;
+  publishedAt: string | null;
+  width: number;
+  height: number;
+  grid: string[]; // One string per row: "#" a black square, "." a blank.
+  solution: string[] | null;
+  across: NypostCrosswordClue[];
+  down: NypostCrosswordClue[];
+}
+
+interface GetArticleCommentsArgs {
+  url?: string; // A nypost.com article URL. Give this or postId.
+  postId?: string; // The postId getArticle returns.
+  sort?: "best" | "newest" | "oldest"; // Default best.
+  offset?: number; // Top-level comments to skip. Default 0.
+  count?: number; // Top-level comments to return, 1-50. Default 20.
+}
+
+interface NypostReply {
+  id: string;
+  author: string; // Display name; empty when the commenter set none.
+  text: string;
+  postedAt: string | null;
+  upvotes: number;
+  downvotes: number;
+}
+
+interface NypostComment {
+  id: string;
+  author: string; // Display name; empty when the commenter set none.
+  text: string;
+  postedAt: string | null;
+  upvotes: number;
+  downvotes: number;
+  replyCount: number; // All replies; `replies` holds the first few.
+  replies: NypostReply[];
+}
+
+interface NypostComments {
+  postId: string;
+  sort: string;
+  totalMessages: number; // Comments plus replies.
+  totalComments: number; // Top-level comments.
+  readOnly: boolean;
+  hasNext: boolean;
+  nextOffset: number | null; // Pass as offset for the next page.
+  comments: NypostComment[];
+}
+
 interface ListVideosArgs {
   page?: number; // Page number from 1. Default 1.
 }
@@ -98793,6 +99083,20 @@ interface ListVideosArgs {
 
     /** The games on the Post's games page (crosswords, sudoku, word games): title, slug and URL. */
     listGames(): Promise<NypostGames>;
+
+    /**
+     * The Post's daily crossword from its Amuse Labs host: title, the blank grid, and numbered
+     * across and down clues with lengths and start cells. date (YYYY-MM-DD) picks a recent day,
+     * default the latest; includeSolution:true adds the filled grid.
+     */
+    getCrossword(args: GetCrosswordArgs): Promise<NypostCrossword>;
+
+    /**
+     * A page of an article's reader comments (OpenWeb), each with author, text, time, votes and
+     * its first replies. Takes the article url (or its postId), sort best, newest or oldest, and
+     * offset/count to page.
+     */
+    getArticleComments(args: GetArticleCommentsArgs): Promise<NypostComments>;
 
     /**
      * One zodiac sign's daily horoscope by sign name (for example aries): its date range, today's
@@ -635283,6 +635587,7 @@ interface BowmarkProviders {
   hobie: BowmarkProvider_hobie.Unit;
   hodjapasha: BowmarkProvider_hodjapasha.Unit;
   holidaybuilders: BowmarkProvider_holidaybuilders.Unit;
+  homebay: BowmarkProvider_homebay.Unit;
   hottopic: BowmarkProvider_hottopic.Unit;
   hub_docker_com: BowmarkProvider_hub_docker_com.Unit;
   hubspot: BowmarkProvider_hubspot.Unit;
@@ -635388,6 +635693,7 @@ interface BowmarkProviders {
   mailchimp: BowmarkProvider_mailchimp.Unit;
   mango: BowmarkProvider_mango.Unit;
   mangomint: BowmarkProvider_mangomint.Unit;
+  manufact_com: BowmarkProvider_manufact_com.Unit;
   marianatek: BowmarkProvider_marianatek.Unit;
   marketplace_visualstudio: BowmarkProvider_marketplace_visualstudio.Unit;
   marks: BowmarkProvider_marks.Unit;
