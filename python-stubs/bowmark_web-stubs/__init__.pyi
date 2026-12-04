@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 135987a2add59f44b5bc4e805602d648102cd93e7f24b7c7f45089fd22c0607d
-# 103 capabilities, 1085 providers, 6771 typed functions, 20 refused.
+# Manifest version: cd2c267a132282e6e7d11f6804c1d9f76395582bb208c48f5d9ff61f5eba6804
+# 103 capabilities, 1085 providers, 6774 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -55446,6 +55446,23 @@ class Prv_letterboxd_LetterboxdWatchlistChange_Out(TypedDict):
 
 class Prv_letterboxd_removeFromWatchlist_args_In(TypedDict):
     slug: str
+
+class Prv_letterboxd_setFilmLike_args_In(TypedDict):
+    slug: str
+    liked: NotRequired[bool]
+
+class Prv_letterboxd_LetterboxdFilmChange_Out(TypedDict):
+    filmSlug: str
+    field: Literal["liked"] | Literal["watched"] | Literal["rating"]
+    value: bool | float | None
+
+class Prv_letterboxd_markWatched_args_In(TypedDict):
+    slug: str
+    watched: NotRequired[bool]
+
+class Prv_letterboxd_rateFilm_args_In(TypedDict):
+    slug: str
+    rating: float | None
 
 class Prv_letterboxd_LetterboxdAccount_Out(TypedDict):
     username: str
@@ -134030,6 +134047,23 @@ class Prv_letterboxd(Protocol):
     async def removeFromWatchlist(self, args: Prv_letterboxd_removeFromWatchlist_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdWatchlistChange_Out:
         """Removes a film from the signed-in caller's own Letterboxd watchlist — { slug:
         "parasite-2019" }. Signed-in only (it pauses the run for a sign-in when there is none).
+        """
+
+    async def setFilmLike(self, args: Prv_letterboxd_setFilmLike_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdFilmChange_Out:
+        """Likes or unlikes a film on the signed-in caller's account — { slug, liked? } (liked
+        defaults to true). Signed-in only (it pauses the run for a sign-in when there is none).
+        """
+
+    async def markWatched(self, args: Prv_letterboxd_markWatched_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdFilmChange_Out:
+        """Marks or unmarks a film as watched on the signed-in caller's account — { slug, watched?
+        } (watched defaults to true). Signed-in only (it pauses the run for a sign-in when there
+        is none).
+        """
+
+    async def rateFilm(self, args: Prv_letterboxd_rateFilm_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdFilmChange_Out:
+        """Sets or clears the signed-in caller's star rating on a film without a diary entry — {
+        slug, rating } with rating 0.5 to 5 in half steps, or null to clear. Signed-in only (it
+        pauses the run for a sign-in when there is none).
         """
 
     async def getOwnAccount(self, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdAccount_Out:

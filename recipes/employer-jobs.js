@@ -133,6 +133,8 @@ const DIRECTORY = [
   { name: "Enloe Health", state: "CA", url: "https://enloe.wd12.myworkdayjobs.com/EnloeHealth", verified: "2026-12-04" },
   { name: "Kaweah Health", state: "CA", url: "https://kaweahhealth.wd1.myworkdayjobs.com/Careers", verified: "2026-12-04" },
   { name: "Huntington Health", state: "CA", url: "https://huntingtonhospital.wd5.myworkdayjobs.com/HuntingtonHospitalCareers", verified: "2026-12-04" },
+  { name: "Community Medical Centers", state: "CA", url: "https://careers-communitymedical.icims.com/jobs/search", verified: "2026-12-04" },
+  { name: "Albany Medical Center", state: "NY", url: "https://albanymed.wd5.myworkdayjobs.com/Albany_Med", verified: "2026-12-04" },
   { name: "Dayton Children's Hospital", state: "OH", url: "https://daytonchildrens.wd1.myworkdayjobs.com/dayton_childrens_career_site", verified: "2026-12-04" },
   { name: "Wyandot Memorial Hospital", state: "OH", url: "https://wyandotmemorial.wd1.myworkdayjobs.com/WMH_Careers", verified: "2026-12-04" },
   { name: "WellSpan Health", state: "PA", url: "https://fa-evzu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1", verified: "2026-12-04" },
@@ -144,6 +146,14 @@ const DIRECTORY = [
   { name: "Mary Washington Healthcare", state: "VA", url: "https://marywashingtonhealthcare.wd5.myworkdayjobs.com/Externalcareers", verified: "2026-12-04" },
   { name: "UVA Community Health", state: "VA", url: "https://fa-euzb-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1", verified: "2026-12-04" },
   { name: "VHC Health", state: "VA", url: "https://careers-vhchealth.icims.com/jobs/search", verified: "2026-12-04" },
+  { name: "Catawba Valley Health System", state: "NC", url: "https://fa-eveq-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1", verified: "2026-12-04" },
+  { name: "CarolinaEast Health System", state: "NC", url: "https://enpu.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001", verified: "2026-12-04" },
+  { name: "Genesis HealthCare System", state: "OH", url: "https://genesishcs.wd1.myworkdayjobs.com/GenesisHCS", verified: "2026-12-04" },
+  { name: "Adena Health", state: "OH", url: "https://eord.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001", verified: "2026-12-04" },
+  { name: "The Christ Hospital Health Network", state: "OH", url: "https://fa-etxt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_5", verified: "2026-12-04" },
+  { name: "Hamilton Health Care System", state: "GA", url: "https://vitruvian.wd108.myworkdayjobs.com/vitruviancareers", verified: "2026-12-04" },
+  { name: "United Regional Health Care System", state: "TX", url: "https://iaoxqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1", verified: "2026-12-04" },
+  { name: "Baptist Neighborhood Hospital", state: "TX", url: "https://careers-baptistneighborhoodhospital.icims.com/jobs/search", verified: "2026-12-04" },
 ];
 
 const idOf = (d) => `${d.name} (${d.state})`;

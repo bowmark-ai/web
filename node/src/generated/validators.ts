@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 135987a2add59f44b5bc4e805602d648102cd93e7f24b7c7f45089fd22c0607d
-// 6771 checked, 20 unchecked.
+// Manifest version: cd2c267a132282e6e7d11f6804c1d9f76395582bb208c48f5d9ff61f5eba6804
+// 6774 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "135987a2add59f44b5bc4e805602d648102cd93e7f24b7c7f45089fd22c0607d",
+  "version": "cd2c267a132282e6e7d11f6804c1d9f76395582bb208c48f5d9ff61f5eba6804",
   "units": {
     "address_validation": {
       "defs": {
@@ -120095,6 +120095,137 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "setFilmLike": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "slug",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "liked",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "markWatched": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "slug",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "watched",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "rateFilm": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "slug",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "rating",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "null"
+                      }
+                    ]
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "getOwnAccount": [
           {
             "name": "opts",
@@ -120211,31 +120342,34 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "film": "08682f4ddad169b0",
-        "memberFilms": "6998ca813129b5ca",
-        "searchFilms": "8c707490ac75357c",
-        "searchMembers": "94fddadceaf99b4c",
-        "searchLists": "df11f17dcfc1723d",
-        "getList": "fbfbe40787be04d4",
-        "getFilmReviews": "4b3b319b8085c28f",
-        "listMemberReviews": "552e5b5e9ef99fcb",
-        "listMemberLists": "37fcc1004bfbf377",
-        "getReview": "6c3ef296d71ef57b",
-        "getFilmStats": "7526c3c079bd0495",
-        "getPerson": "70fe703a096c1a26",
-        "listFollowers": "0c387a79b631f7c6",
-        "listFollowing": "0c387a79b631f7c6",
-        "browseFilms": "21300591fb2eb1ca",
-        "listMemberLikes": "62b8d25adc78c8b8",
-        "getWatchlist": "62b8d25adc78c8b8",
-        "memberDiary": "5a9df0bbaab5bfb4",
-        "listFriendsActivity": "a9a37df8d57d9906",
-        "addToWatchlist": "24f8ab14da62400c",
-        "removeFromWatchlist": "24f8ab14da62400c",
-        "getOwnAccount": "51fc99b3b90383a3",
-        "login": "d3a1470a650cf853",
-        "signup": "f052893e0f4ff42b",
-        "confirmSignup": "211f6f24808c1ea0"
+        "film": "9f4c875c8378a67e",
+        "memberFilms": "b2380e8f188bbb8c",
+        "searchFilms": "4f67809c4dd8df6d",
+        "searchMembers": "40cad3e7d15b198e",
+        "searchLists": "7d3f8bf6e27fdc4d",
+        "getList": "ec4fb0df41db3fe0",
+        "getFilmReviews": "4d9ac60141e4fb66",
+        "listMemberReviews": "3d722a5ae388cc07",
+        "listMemberLists": "1685d91a165ea970",
+        "getReview": "84dd17eb184d5bc8",
+        "getFilmStats": "f13c1cf74a033df3",
+        "getPerson": "68318e70cf86add1",
+        "listFollowers": "1db3ab8bd6e70983",
+        "listFollowing": "1db3ab8bd6e70983",
+        "browseFilms": "e34506c89688efef",
+        "listMemberLikes": "20b1e796aee1cd55",
+        "getWatchlist": "20b1e796aee1cd55",
+        "memberDiary": "d193d7fabad949a7",
+        "listFriendsActivity": "9e8ca6cf4af882aa",
+        "addToWatchlist": "0ee991982dc58c91",
+        "removeFromWatchlist": "0ee991982dc58c91",
+        "setFilmLike": "de7dc80819673600",
+        "markWatched": "43e294e5d614e164",
+        "rateFilm": "a380c784aaed8e4e",
+        "getOwnAccount": "eb2de3936091f7ca",
+        "login": "3fdb4c8cfb6af36c",
+        "signup": "d950ab099da22c81",
+        "confirmSignup": "f0f3a1b99a08208e"
       }
     },
     "providers.lever": {

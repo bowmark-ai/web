@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 135987a2add59f44b5bc4e805602d648102cd93e7f24b7c7f45089fd22c0607d
-// 103 capabilities, 1085 providers, 6799 typed functions, 20 refused.
+// Manifest version: cd2c267a132282e6e7d11f6804c1d9f76395582bb208c48f5d9ff61f5eba6804
+// 103 capabilities, 1085 providers, 6802 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -85073,6 +85073,12 @@ interface LetterboxdWatchlistChange {
   action: "added" | "removed";
 }
 
+interface LetterboxdFilmChange {
+  filmSlug: string;
+  field: "liked" | "watched" | "rating";
+  value: boolean | number | null;
+}
+
 interface LetterboxdFilmStats {
   slug: string;
   url: string;
@@ -85260,6 +85266,26 @@ interface LetterboxdFilmStats {
      * "parasite-2019" }. Signed-in only (it pauses the run for a sign-in when there is none).
      */
     removeFromWatchlist(args: {slug: string}, opts?: ConnectionOption): Promise<LetterboxdWatchlistChange>;
+
+    /**
+     * Likes or unlikes a film on the signed-in caller's account — { slug, liked? } (liked defaults
+     * to true). Signed-in only (it pauses the run for a sign-in when there is none).
+     */
+    setFilmLike(args: {slug: string, liked?: boolean}, opts?: ConnectionOption): Promise<LetterboxdFilmChange>;
+
+    /**
+     * Marks or unmarks a film as watched on the signed-in caller's account — { slug, watched? }
+     * (watched defaults to true). Signed-in only (it pauses the run for a sign-in when there is
+     * none).
+     */
+    markWatched(args: {slug: string, watched?: boolean}, opts?: ConnectionOption): Promise<LetterboxdFilmChange>;
+
+    /**
+     * Sets or clears the signed-in caller's star rating on a film without a diary entry — { slug,
+     * rating } with rating 0.5 to 5 in half steps, or null to clear. Signed-in only (it pauses the
+     * run for a sign-in when there is none).
+     */
+    rateFilm(args: {slug: string, rating: number | null}, opts?: ConnectionOption): Promise<LetterboxdFilmChange>;
 
     /**
      * Reads WHO is signed in on the saved letterboxd login: the account's username, its membership
