@@ -1,5 +1,5 @@
 {
-  "version": "16151049e224be71aedca87980d6aed34fbde0ec875c8742a30e9c2cb9c59c18",
+  "version": "c57e10d7bf4d02aad4f58f4f7dbb210bcc7926feae7ebd07cc83c7fc3696b16b",
   "units": {
     "address_validation": {
       "defs": {
@@ -94927,24 +94927,24 @@
         ]
       },
       "digests": {
-        "translate": "38c47eafba3ad7b3",
-        "detectLanguage": "4b8ebf41c58fa36b",
-        "listLanguages": "b2b1e744f3f3d7c5",
-        "lookupWord": "9d67cd3668226c93",
-        "getDefinitions": "ae8ad6f0502baeff",
-        "getSynonyms": "1e9e5c3b01620472",
-        "getAlternativeTranslations": "dd8f655136ce0367",
-        "checkSpelling": "777aa46cae05fb7d",
-        "romanize": "fa95c86e99b96c69",
-        "speak": "a2c9be28d6cd513c",
-        "translateWebPage": "48f8f5f723383bab",
-        "translateDocument": "117fa9ae7491da31",
-        "translateImage": "5a7efec0c7730de6",
-        "listSavedPhrases": "0915c9594bc577f0",
-        "savePhrase": "b40a18386ccfcc06",
-        "unsavePhrase": "b40a18386ccfcc06",
-        "listHistory": "0915c9594bc577f0",
-        "deleteHistory": "59beb693df34efd5"
+        "translate": "7b5f7b2db40ff917",
+        "detectLanguage": "64ed0cf51bf614cd",
+        "listLanguages": "eac8365781dc622d",
+        "lookupWord": "379b3d20b6a35bf8",
+        "getDefinitions": "910ef452217ec7e1",
+        "getSynonyms": "739537561bb39eea",
+        "getAlternativeTranslations": "0843a6e4ef87badc",
+        "checkSpelling": "138ca5ad2dd2505d",
+        "romanize": "dd05ac461914efd8",
+        "speak": "ad545db86af02f26",
+        "translateWebPage": "0d9edfd2c69003a2",
+        "translateDocument": "0ae8053046552233",
+        "translateImage": "318f14f2c10b64ec",
+        "listSavedPhrases": "1c3f49e76829d98e",
+        "savePhrase": "92eea9475c70503b",
+        "unsavePhrase": "92eea9475c70503b",
+        "listHistory": "1c3f49e76829d98e",
+        "deleteHistory": "5cfa9d5b28d45911"
       }
     },
     "providers.google_trends": {
@@ -109369,6 +109369,39 @@
             "optional": false
           }
         ],
+        "searchExemptOrganizations": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "query",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "page",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getPublication": [
           {
             "name": "args",
@@ -109426,18 +109459,19 @@
         ]
       },
       "digests": {
-        "listTaxTopics": "f50a8ae18fccd02c",
-        "listInteractiveTaxAssistantTopics": "65f8f5d8e3aeb5a6",
-        "listNewsReleases": "da8ee54e696cd67a",
-        "getNewsRelease": "b826bcc8a29eac76",
-        "listPriorYearForms": "f9c50da42257b46f",
-        "searchForms": "78d2c85dedb6fe91",
-        "searchSite": "1022be70a056b974",
-        "getPublication": "fb401bee6f5b37bc",
-        "getTaxTopic": "3dd694db996be926",
-        "getTaxBrackets": "e09101539a46e311",
-        "getStandardMileageRates": "cdd23331a2825457",
-        "getFormInfo": "a56fcf8d12dd5457"
+        "listTaxTopics": "14178f7ebbcb369f",
+        "listInteractiveTaxAssistantTopics": "9856a08e1cf993c9",
+        "listNewsReleases": "042392f18220e497",
+        "getNewsRelease": "94261ebf45d95458",
+        "listPriorYearForms": "923d0eee78d1c29a",
+        "searchForms": "4ba9833c493a686d",
+        "searchSite": "04f7324d2fe2f5be",
+        "searchExemptOrganizations": "7f0d12448325d131",
+        "getPublication": "1133500f4cbf7735",
+        "getTaxTopic": "bf3509accccb978c",
+        "getTaxBrackets": "c45af9a99421d49a",
+        "getStandardMileageRates": "50ba848443a98568",
+        "getFormInfo": "bf214757e5b57128"
       }
     },
     "providers.islllc": {
@@ -118764,11 +118798,42 @@
             }
           ]
         },
+        "SearchTeamsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "TablebaseArgs": {
           "k": "object",
           "props": [
             {
               "name": "fen",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "TeamIdArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
               "schema": {
                 "k": "string"
               },
@@ -118839,6 +118904,37 @@
                 ]
               },
               "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "TournamentIdArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "TournamentResultsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
             },
             {
               "name": "limit",
@@ -118933,6 +119029,46 @@
           }
         ],
         "listTournaments": [],
+        "getTournament": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TournamentIdArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getTournamentResults": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TournamentResultsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchTeams": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchTeamsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getTeam": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TeamIdArgs"
+            },
+            "optional": false
+          }
+        ],
         "getRandomPuzzle": [
           {
             "name": "args",
@@ -119046,24 +119182,28 @@
         ]
       },
       "digests": {
-        "getUserPerformance": "db6bd914bdd478a5",
-        "getUserActivity": "a3651540da58edf4",
-        "getCloudEval": "a41525991f77a806",
-        "exploreMastersOpening": "b4296657aae53bd7",
-        "getTablebase": "13d5a4e32c667a0c",
-        "listTournaments": "473b993f2850af31",
-        "getRandomPuzzle": "5642191c0feb0e3e",
-        "getPuzzle": "5fdb23a17e9a467e",
-        "getCurrentGame": "6ef82e7ca9015fe5",
-        "getOnlineStatus": "432187e6627f1eff",
-        "getUserRatingHistory": "86f3e03c0efe8a2b",
-        "listUserGames": "105a398dcddb886a",
-        "searchPlayers": "45d46cacf8268dce",
-        "getUser": "ae883c7fd1ca3259",
-        "topPlayers": "423d144605a41b57",
-        "exportGame": "fe1f50418532a96a",
-        "getDailyPuzzle": "9c97b9d61e8ae775",
-        "getCrosstable": "2a61d0703b2a0841"
+        "getUserPerformance": "b5fe6dd9b851ec26",
+        "getUserActivity": "8c5816e98c77c077",
+        "getCloudEval": "2cff6321abaf9f88",
+        "exploreMastersOpening": "e7c58978b22940b6",
+        "getTablebase": "c8c82cd0d3015cab",
+        "listTournaments": "b31d824e9cb1f94b",
+        "getTournament": "80ed7336aaefb525",
+        "getTournamentResults": "bcd851881319ab16",
+        "searchTeams": "21b387d669f0d842",
+        "getTeam": "783e5afd9db90032",
+        "getRandomPuzzle": "34af5ed257cff0d9",
+        "getPuzzle": "afd85d9c5b2fc29e",
+        "getCurrentGame": "4ad3d38ca93864f0",
+        "getOnlineStatus": "4dd2969d5f153e56",
+        "getUserRatingHistory": "15cce2a6eed93848",
+        "listUserGames": "cf1ec48d0b4aadb6",
+        "searchPlayers": "2c76879877aff5fe",
+        "getUser": "ecf5ad7a4464b422",
+        "topPlayers": "ded4bf39ce415373",
+        "exportGame": "77adebf2df205db2",
+        "getDailyPuzzle": "19da01e7901a9aa6",
+        "getCrosstable": "08c30ddd33ed4756"
       }
     },
     "providers.lime": {
@@ -191233,6 +191373,67 @@
         "listSurveys": "cb6590cb5285ca79",
         "listTemplates": "7c647b8a08baa7fb",
         "shareSurvey": "7aa32905446ba841"
+      }
+    },
+    "providers.swagbucks": {
+      "defs": {
+        "SwagbucksGetStoreRateArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "store",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "SwagbucksSearchStoresArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getStoreRate": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SwagbucksGetStoreRateArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchStores": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SwagbucksSearchStoresArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getStoreRate": "5ef9911ec333298d",
+        "searchStores": "654f1249e61ca495"
       }
     },
     "providers.sweathouz": {

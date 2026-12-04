@@ -123,6 +123,7 @@
 = 0b7f200b blockUser createPost deletePost followUser getActivity getCustomFeed getHomeFeed getMe getPost getProfile getProfileMedia getProfilePosts getProfileReplies getProfileReposts getRelatedPosts getSavedPosts likePost listCustomFeeds muteUser quotePost replyToPost repostPost searchAccounts searchPosts searchTopics unblockUser unfollowUser unlikePost unmuteUser unrepostPost updateProfile
 = 0b88ebda cancel_pending_action#692db128 compare_ai_performance#fffaf50b diagnose_page_for_ai#3758bf4e find_authority_opportunities#e5c3ba67 find_content_opportunities#e5c3ba67 get_action_status#692db128 get_ai_referrals#da463526 get_bot_traffic#5927ff54 get_brand_mentions#aa0e4826 get_next_actions#eb2e52cc get_page_ai_performance#76be3a51 get_pages#170177c6 get_prompt_performance#a8bad6c3 get_recommendations#66060958 get_site_summary#1abe68c1 get_what_works#daea6ffc list_sites#daea6ffc propose_action#5fc6f41a
 = 0b9954de check_stock#5883e9b6 get_categories#a6449078 get_product#17d122d5 get_recommendations#6977b47e search_products#131c8914
+= 0b9e2d80 getFormInfo getNewsRelease getPublication getStandardMileageRates getTaxBrackets getTaxTopic listInteractiveTaxAssistantTopics listNewsReleases listPriorYearForms listTaxTopics searchExemptOrganizations searchForms searchSite
 = 0bacb810 findCommercialProviders findProviders getGroupHealthQuote
 = 0baf4bf8 calculate_finance_payment#e33eb211 check_vehicle_recalls#3c471599 dealer_info#cef81f2c decode_vin#d3f37bb9 estimate_trade_in#233ed5dc inventory_facets#be70eb9c inventory_search#16c74674 lead_prepare#e1b426ee lead_submit#2d1ea6f7 lookup_dealer_transparency#79ac677f quote_out_the_door#e6ad5609 stores_list#4f428d25 vehicle_compare#8ab49c5f vehicle_get#5e40aafc
 = 0bb88de6 count_jobs#7c0e6369 get_category_by_slug#43253502 get_company_by_slug#966c235e get_job_by_id#5892e231 get_job_by_slug#fe449f6a get_location_by_slug#ed41e914 get_similar_jobs#3df24b47 get_site_stats#a6449078 list_top_categories#19a6cc63 list_top_companies#19a6cc63 list_top_locations#19a6cc63 search_jobs#3fde8d9b
@@ -1728,6 +1729,7 @@
 = 8cc96cfe search_products#245a64fc
 = 8cd6bd61 compareHomes getHome searchHomes
 = 8cfc42a3 freeserp_get#16506a4f freeserp_help#a6449078 freeserp_list_endpoints#a6449078 freeserp_search#7b2da831 freeserp_stats#a6449078
+= 8d0d4f14 exploreMastersOpening exportGame getCloudEval getCrosstable getCurrentGame getDailyPuzzle getOnlineStatus getPuzzle getRandomPuzzle getTablebase getTeam getTournament getTournamentResults getUser getUserActivity getUserPerformance getUserRatingHistory listTournaments listUserGames searchPlayers searchTeams topPlayers
 = 8d0d8510 buscar_pelicula#28121869 cartelera#0e4aef62 cines#a95f5222
 = 8d29bdc7 get_motorbike_rental_details#86c8b290 search_motorbike_rentals#e3372d97
 = 8d2f19e3 get_doc#79938b0c list_incidents#6579a11e search_api#4c43e393 search_docs#a4d5c7f8 send_feedback#079ea5c8
@@ -2169,7 +2171,6 @@
 = b0d191f7 create_plan#cde6d29d estimate_plan#d487f042 get_plan#85d76497 get_plan_report#817f180c get_profile#a6449078 list_plans#5a345c6a search_inventory#33d291e2 share_plan#85d76497 suggest_inventory_for_budget#68d3463e update_plan#636a414a
 = b0df9b9a getPricing
 = b13041db get_erc20_balance#f66cb5db get_evm_balance#fb04479e get_evm_block#13600b70 get_evm_transaction#c6f7af62 get_network_status#eb54b783 get_zero_account#f553c6ea get_zero_table_rows#74833777
-= b152f633 exploreMastersOpening exportGame getCloudEval getCrosstable getCurrentGame getDailyPuzzle getOnlineStatus getPuzzle getRandomPuzzle getTablebase getUser getUserActivity getUserPerformance getUserRatingHistory listTournaments listUserGames searchPlayers topPlayers
 = b1550f0a addToCart ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getCart getCollection getProduct getProducts getSetEvidence get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listCollections listProducts lookup_catalog#1b7541e7 resolveProductUrl search search_catalog#00f04bbe update_cart#e19c1555 update_checkout#7c15eb83
 = b170dae2 get_category#c36c3914 get_product#1f352092 get_store_info#c717a67c list_categories#c717a67c list_products#599adc4a search_policies#c01c4cdf search_products#6621508d
 = b17270f3 ask_chatgpt#efbf9f8d ask_gemini#ca4ca0f4 extract_page_data#ce0d9e6c fast_search#2f52602b get_amazon_pricing#92027539 get_amazon_product_details#fa064c4d get_amazon_search_results#5c012c57 get_file#f4255205 get_google_search_results#e7ed5704 get_page_html#7a6c53a5 get_page_text#188a9630 get_scrapingbee_usage#daea6ffc get_screenshot#0ab87d47 get_walmart_product_details#94994507 get_walmart_search_results#45ce2340 get_youtube_search_results#cabd9c67 get_youtube_video_metadata#a311af79 get_youtube_video_subtitles#efddb3fc
@@ -2724,7 +2725,6 @@
 = e36fd1b3 compare_charities#14076563 fetch#4e2b8c2a find_connected_charities#fcfbca63 find_nearby_charities#491635c3 get_charity#1ff28959 get_charity_finances#a4c0bcc2 get_dataset_status#daea6ffc get_trustee#dca4013b list_charity_documents#0babe2a9 list_charity_website_pages#20e1dab4 list_filter_values#2940b934 read_charity_document#76038655 read_charity_website_page#916c59c2 search#a3b99b67 search_charities#800d3c17 search_documents#ffa4b012 search_trustees#4dc8b058 search_websites#fa5a44bc send_feedback#5ab63967
 = e38ac152 listings
 = e3b79e2a addSaunaToCart ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getPersonalizedSaunaMatches getSaunaFinderQuestions get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 search_catalog#00f04bbe update_cart#e19c1555 update_checkout#7c15eb83
-= e3bb93ef getFormInfo getNewsRelease getPublication getStandardMileageRates getTaxBrackets getTaxTopic listInteractiveTaxAssistantTopics listNewsReleases listPriorYearForms listTaxTopics searchForms searchSite
 = e3d57d5e query_docs_filesystem_tavrn_enterprise_api#1c279d62 search_tavrn_enterprise_api#d5bf627d submit_feedback#7fd329e5
 = e3e880dc getMedia searchImages
 = e3ea7ba9 browseSection browseTopic getArticle getArticleComments getAuthor getCommentReplies getCurrentUser getHoroscope getVideo listColumnists listGames listLatest listMyComments listPodcasts listSections listTopics listVideos searchArticles
@@ -94650,7 +94650,7 @@ irresistibleme.com	8b50d914
 irreverentnaturalist.myshopify.com	a9af6443
 irrigationexpress.co.nz	bb34c1bd
 irrland.myshopify.com	a9af6443
-irs.gov	e3bb93ef
+irs.gov	0b9e2d80
 irss.ca	bb34c1bd
 irtqat-cp.myshopify.com	a9af6443
 irukka.com	bb34c1bd
@@ -102902,7 +102902,7 @@ licentepc.ro	da39a3ee
 licentiepromo.be	bb34c1bd
 lichcards.nl	4479a458
 lichenwoodgames.myshopify.com	a9af6443
-lichess.org	b152f633
+lichess.org	8d0d4f14
 lichtbild.com	da39a3ee
 lichttechnik24.de	4479a458
 liciabeads.myshopify.com	a9af6443
@@ -141062,6 +141062,7 @@ swag-merchandisers.myshopify.com	a9af6443
 swag-shop.eu	bb34c1bd
 swag.golf	37007769
 swagandtassel.com	bb34c1bd
+swagbucks.com	136b5301
 swagg-boutique-llc.myshopify.com	a9af6443
 swagiwear.com	4479a458
 swagman.myshopify.com	a9af6443
@@ -157112,7 +157113,6 @@ xclothesy.myshopify.com	a9af6443
 xclusive.lk	bb34c1bd
 xclusivebrandsbd.com	bb34c1bd
 xcmfrs.com	bb34c1bd
-xcom-shop.ru	da39a3ee
 xcraft-uav.myshopify.com	a9af6443
 xcvi.com	4479a458
 xcvi.myshopify.com	a9af6443

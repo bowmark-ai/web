@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 16151049e224be71aedca87980d6aed34fbde0ec875c8742a30e9c2cb9c59c18
-// 103 capabilities, 1070 providers, 6706 typed functions, 20 refused.
+// Manifest version: c57e10d7bf4d02aad4f58f4f7dbb210bcc7926feae7ebd07cc83c7fc3696b16b
+// 103 capabilities, 1071 providers, 6713 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -67509,6 +67509,8 @@ interface GoogleTranslateResult {
   detected: boolean;
   genderAlternatives?: { gender: string; translated: string }[];
   model?: "classic" | "advanced";
+  chunkCount?: number;
+  warnings?: string[];
 }
 
 interface DetectLanguageArgs {
@@ -67697,6 +67699,7 @@ interface GoogleTranslateWebPage {
   sourceLanguage: string;
   detected: boolean;
   segments: GoogleTranslateWebPageSegment[];
+  warnings?: string[];
 }
 
 interface TranslateDocumentArgs {
@@ -67738,12 +67741,18 @@ interface GoogleTranslateImageResult {
      * one request, in order; `args.to` names the target language by name ("Spanish") or code
      * ("es", "pt-BR"); `args.from` is optional and, left out, the source is detected per string,
      * with `detected: true` and the detected code coming back on each result. Returns one
-     * `GoogleTranslateResult` per input string, aligned by position. A gendered sentence ("I am
-     * tired and the doctor is late." → Spanish) also carries `genderAlternatives: [{ gender:
-     * "feminine", translated }, { gender: "masculine", translated }]`, the site's own
-     * gender-specific pair, for calls of up to 10 strings. `args.model: "advanced"` asks for the
-     * site's Gemini model (its web default: idiomatic where the default classic model is literal)
-     * for ONE string, through a real browser (~30 s); the result's `model` says which answered.
+     * `GoogleTranslateResult` per input string, aligned by position. A long string (an article, a
+     * book chapter: tested to 6,000+ Chinese characters) comes back WHOLE in one call: it is split
+     * at paragraph breaks and sentence ends, translated in parallel, and rejoined in order with
+     * its paragraph breaks kept; `chunkCount` says how many pieces. A piece the site would not
+     * translate is left in its original language and named in that result's `warnings`, never
+     * dropped. `args.from` accepts Traditional Chinese ("zh-TW", "Chinese (Traditional)") as well
+     * as "zh-CN". A gendered sentence ("I am tired and the doctor is late." → Spanish) also
+     * carries `genderAlternatives: [{ gender: "feminine", translated }, { gender: "masculine",
+     * translated }]`, the site's own gender-specific pair, for calls of up to 10 strings.
+     * `args.model: "advanced"` asks for the site's Gemini model (its web default: idiomatic where
+     * the default classic model is literal) for ONE string, through a real browser (~30 s); the
+     * result's `model` says which answered.
      */
     translate(args: TranslateArgs): Promise<GoogleTranslateResult[]>;
 
@@ -78425,6 +78434,25 @@ interface IrsSiteResultPage {
   warnings: string[];
 }
 
+interface IrsExemptOrganization {
+  ein: string;
+  name: string;
+  city: string | null;
+  state: string | null;
+  country: string | null;
+  dba: string | null;
+  records: string[];
+}
+
+interface IrsExemptOrganizationPage {
+  results: IrsExemptOrganization[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
 interface IrsPublication {
   number: string;
   title: string;
@@ -78519,6 +78547,13 @@ type IrsTopicRef = string;
      * the ranked result titles, urls and snippets, with the result count.
      */
     searchSite(args: string | {query: string, page?: number}): Promise<IrsSiteResultPage>;
+
+    /**
+     * Searches the IRS Tax Exempt Organization Search (TEOS) by organization name or EIN and
+     * returns matching charities and other exempt organizations: EIN, name, city, state, and which
+     * TEOS records exist for each, 25 per page.
+     */
+    searchExemptOrganizations(args: string | {query: string, page?: number}): Promise<IrsExemptOrganizationPage>;
 
     /**
      * Reads an IRS publication's HTML edition (Pub 17, 501, 463…) by number or url: title, tax
@@ -84314,6 +84349,63 @@ interface LichessTournament {
   winner: string | null;
 }
 
+interface TournamentIdArgs {
+  id: string;
+}
+
+interface TournamentResultsArgs {
+  id: string;
+  limit?: number;
+}
+
+interface LichessTournamentPlayer {
+  username: string;
+  title: string | null;
+  rank: number;
+  rating: number | null;
+  score: number | null;
+  performance: number | null;
+}
+
+interface LichessTournamentDetail {
+  id: string;
+  url: string;
+  name: string;
+  system: string | null;
+  variant: string | null;
+  rated: boolean;
+  minutes: number | null;
+  clockSeconds: number | null;
+  clockIncrement: number | null;
+  players: number;
+  startsAt: string | null;
+  finished: boolean;
+  games: number | null;
+  averageRating: number | null;
+  podium: LichessTournamentPlayer[];
+  standings: LichessTournamentPlayer[];
+}
+
+interface SearchTeamsArgs {
+  query: string;
+  page?: number;
+}
+
+interface TeamIdArgs {
+  id: string;
+}
+
+interface LichessTeam {
+  id: string;
+  url: string;
+  name: string;
+  description: string | null;
+  open: boolean;
+  members: number;
+  leader: string | null;
+  leaders: string[];
+}
+
 interface RandomPuzzleArgs {
   theme?: string;
   difficulty?: "easiest" | "easier" | "normal" | "harder" | "hardest";
@@ -84397,6 +84489,30 @@ interface LichessActivityDay {
      * finished, each with name, time control, variant, players, start and end time and the winner.
      */
     listTournaments(): Promise<{ created: LichessTournament[]; started: LichessTournament[]; finished: LichessTournament[] }>;
+
+    /**
+     * One Lichess arena tournament by id or URL: clock, player count, stats, podium and the first
+     * page of standings. tournament is null when the id does not exist.
+     */
+    getTournament(args: TournamentIdArgs): Promise<{ tournament: LichessTournamentDetail | null }>;
+
+    /**
+     * The final ranking of a Lichess arena tournament: each player's rank, score, rating and
+     * performance, best first.
+     */
+    getTournamentResults(args: TournamentResultsArgs): Promise<{ results: LichessTournamentPlayer[] }>;
+
+    /**
+     * Finds Lichess teams by name or topic, 15 per page: id, name, description, leader and member
+     * count. Pass a result's id to getTeam.
+     */
+    searchTeams(args: SearchTeamsArgs): Promise<{ teams: LichessTeam[]; page: number; nextPage: number | null }>;
+
+    /**
+     * One Lichess team: description, leaders, member count and whether it is open to join. team is
+     * null when the id does not exist.
+     */
+    getTeam(args: TeamIdArgs): Promise<{ team: LichessTeam | null }>;
 
     /**
      * A fresh Lichess puzzle, optionally of one theme (mateIn2, fork, endgame...) and difficulty
@@ -132717,6 +132833,64 @@ interface SurveyMonkeyListTemplatesArgs {
      * in.
      */
     shareSurvey(args: SurveyMonkeyShareSurveyArgs, opts?: ConnectionOption): Promise<SurveyMonkeyShareSurveyResult>;
+  }
+}
+
+declare namespace BowmarkProvider_swagbucks {
+  // ── Swagbucks — the unit's own declarations, verbatim ──
+interface SwagbucksStoreRate {
+  store: string; // the store's name as CashbackMonitor lists it
+  slug: string; // CashbackMonitor's slug; pass it back to getStoreRate
+  offered: boolean; // false = Swagbucks has no offer for this store today
+  rateText: string | null; // as printed; null when not offered
+  ratePercent: number | null; // first percentage in rateText
+  sbPerDollar: number | null; // SB points per dollar (1 SB = 1 cent), when stated
+  upTo: boolean; // true = 'up to': the best category's rate, not every purchase's
+  promo: boolean; // true = the rate carries a promo / new-member * mark
+  asOf: string | null; // when CashbackMonitor last refreshed the rates
+  swagbucksUrl: string | null; // CashbackMonitor's click-through to the Swagbucks store page
+  sourceUrl: string; // the CashbackMonitor page the rate was read from
+  source: string; // always cashbackmonitor.com: a third party's reading, not Swagbucks' own page
+}
+
+interface SwagbucksStoreSearch {
+  query: string;
+  stores: SwagbucksStoreRate[]; // matches Swagbucks has an offer for, in search order
+  notOffered: string[]; // matches checked that have no Swagbucks offer today
+  totalMatches: number; // stores CashbackMonitor matched; only the first `limit` are checked
+  warnings: string[]; // matching stores whose page could not be read; empty when none
+}
+
+interface SwagbucksGetStoreRateArgs {
+  store: string; // a store name or CashbackMonitor slug
+}
+
+interface SwagbucksSearchStoresArgs {
+  query: string;
+  limit?: number; // stores to check, 1-10 (default 5); each is one page read
+}
+
+  /**
+   * Swagbucks cash-back rates by store (percent and SB points per dollar), read from
+   * CashbackMonitor's public portal comparison, since Swagbucks shows rates only to signed-in
+   * members. Read-only, no account.
+   */
+  interface Unit {
+    /**
+     * Gets Swagbucks' current cash-back rate for one store (percent, SB points per dollar, up-to
+     * and promo marks), read from CashbackMonitor's public portal comparison because Swagbucks
+     * shows rates only to members. offered: false when Swagbucks has no offer for the store. Takes
+     * a store name or CashbackMonitor slug.
+     */
+    getStoreRate(args: SwagbucksGetStoreRateArgs): Promise<SwagbucksStoreRate>;
+
+    /**
+     * Searches stores by name and returns Swagbucks' cash-back rate for each match it offers (up
+     * to 10 stores checked), read from CashbackMonitor's public portal comparison because
+     * Swagbucks shows rates only to members; matches without a Swagbucks offer are named in
+     * notOffered.
+     */
+    searchStores(args: SwagbucksSearchStoresArgs): Promise<SwagbucksStoreSearch>;
   }
 }
 
@@ -633872,6 +634046,7 @@ interface BowmarkProviders {
   sunlighten: BowmarkProvider_sunlighten.Unit;
   surfshark: BowmarkProvider_surfshark.Unit;
   surveymonkey: BowmarkProvider_surveymonkey.Unit;
+  swagbucks: BowmarkProvider_swagbucks.Unit;
   sweathouz: BowmarkProvider_sweathouz.Unit;
   szukajwarchiwach_gov_pl: BowmarkProvider_szukajwarchiwach_gov_pl.Unit;
   tableau_public: BowmarkProvider_tableau_public.Unit;

@@ -50318,7 +50318,7 @@ atakdomain.com	atakdomain.com	1
 atamazingthing.myshopify.com	AMAZINGTHING	10
 ataoland.com	ataoland.com	14
 atara.com.br	atara.com.br	14
-atari.com	atari.com	1
+atari.com	atari.com	14
 atarisbridalboutique.co.za	Atari's House of Bridals	6
 atatus.com	atatus.com	81
 ataware.myshopify.com	ATAware	10
@@ -90895,7 +90895,7 @@ innovativetackleaustralia.myshopify.com	Innovative Tackle Australia	10
 innovel.net	Innovel	6
 innovelabs.com	innovelabs.com	1
 innoventerprise.com	Innov Enterprise	6
-innovist.com	innovist.com	1
+innovist.com	innovist.com	14
 innoway.co.nz	Innoway	6
 innsight-ada-tray-shop.myshopify.com	INNsight Ada Tray Shop	8
 innxo.com	innxo.com	14
@@ -91596,7 +91596,7 @@ irresistibleme.com	irresistibleme.com	1
 irreverentnaturalist.myshopify.com	The Irreverent Naturalist	10
 irrigationexpress.co.nz	Just a moment...	6
 irrland.myshopify.com	Irrland Onlineshop	10
-irs.gov	IRS	12
+irs.gov	IRS	13
 irss.ca	IR Supplies and Services	6
 irtqat-cp.myshopify.com	Kracherladen	10
 irukka.com	Irukka Online Music	6
@@ -92733,7 +92733,7 @@ jbdevents.myshopify.com	JBD Events	10
 jbextension.com	jbextension.com	14
 jbfnowreadingoaks.myshopify.com	JBF NOW	10
 jbhifi.co.nz	jbhifi.co.nz	1
-jbhifi.com.au	jbhifi.com.au	1
+jbhifi.com.au	jbhifi.com.au	14
 jbj-soul-kitchen.myshopify.com	JBJ Soul Kitchen	10
 jbk-designs.myshopify.com	JBK Designs	10
 jblstore.co.id	jblstore.co.id	14
@@ -94191,7 +94191,7 @@ jumpstartrobotics.myshopify.com	Jumpstart Initiative	10
 jumpstartstyle.myshopify.com	Jump Start Style	8
 jumpthegunn.co.uk	Jump the Gunn	6
 jumpusa.myshopify.com	Jump USA	10
-junaidjamshed.com	junaidjamshed.com	1
+junaidjamshed.com	junaidjamshed.com	14
 juncouture.myshopify.com	Jun Couture	10
 junction-farmers-market.myshopify.com	Junction Farmers Market	10
 june-hunt.myshopify.com	Esperanza Para El Corazón - Librería seleccionada	10
@@ -99848,7 +99848,7 @@ licentepc.ro	licentepc.ro	1
 licentiepromo.be	LicentiePromo	6
 lichcards.nl	lichcards.nl	14
 lichenwoodgames.myshopify.com	Lichenwood Games	10
-lichess.org	Lichess	18
+lichess.org	Lichess	22
 lichtbild.com	lichtbild.com	7
 lichttechnik24.de	lichttechnik24.de	14
 liciabeads.myshopify.com	LiciaBeads	10
@@ -102746,7 +102746,7 @@ macbella.com	Macbella	6
 macboot.com.br	macboot.com.br	14
 maccannandbyrne.com	MacCann & Byrne Ltd	6
 maccosmetics.co.uk	maccosmetics.co.uk	14
-maccosmetics.com	MAC Cosmetics	11
+maccosmetics.com	MAC Cosmetics	26
 macduggal.com	macduggal.com	14
 macedoniajewelspiercing.com	macedoniajewelspiercing.com	14
 maceengineering.com.au	maceengineering.com.au	14
@@ -110780,7 +110780,7 @@ nanialiving.com	Nania Living	6
 naniandco.nz	naniandco.nz	10
 nanimarquina.com	nanimarquina.com	14
 naniswimwear.com	naniswimwear.com	16
-nanit.com	nanit.com	1
+nanit.com	nanit.com	14
 nankatrathu.in	nankatrathu.in	14
 nankinhobby.com	nankinhobby.com	14
 nannuo-shan.myshopify.com	Nannuoshan	10
@@ -110795,7 +110795,7 @@ nanopep.net	Nanopep Store	6
 nanorh.com	Nanorh	6
 nanosubs.myshopify.com	Nano Subscriptions	10
 nanps.org	NANPS	6
-nansen.ai	nansen.ai	42
+nansen.ai	nansen.ai	41
 nanso.com	nanso.com	16
 nantelmusique.ca	nantelmusique.ca	16
 nantucket-coffee-roasters.myshopify.com	Nantucket Coffee Roasters	10
@@ -111013,7 +111013,7 @@ nationwideflags.com	Nation Wide Flags	6
 nativa-boutique.myshopify.com	nativa boutique	10
 nativa-de-corazon.myshopify.com	Nativa de Corazón	10
 native-garden-nursery.myshopify.com	Native Garden Nursery	10
-native-instruments.com	native-instruments.com	1
+native-instruments.com	native-instruments.com	14
 native-legacy-tree-perennial-nursery.myshopify.com	Native Legacy Tree and Perennial Nursery, L.L.C.	10
 native-oklahoma-store.myshopify.com	Native Oklahoma Store	10
 native-oz-bushfoods.myshopify.com	Native Oz Bushfoods	10
@@ -112461,7 +112461,7 @@ nisargalaya.myshopify.com	Nisargalaya	10
 nisekosmokemanship.myshopify.com	Smokemanship NISEKO	10
 nishatcreative.com	nishatcreative.com	14
 nishathome.com	nishathome.com	14
-nishatlinen.com	nishatlinen.com	1
+nishatlinen.com	nishatlinen.com	14
 nishatlinenfps.com	nishatlinenfps.com	1
 nishatlinenuae.com	nishatlinenuae.com	14
 nishatlinenuk.com	nishatlinenuk.com	14
@@ -117971,7 +117971,7 @@ pentax.eu	pentax.eu	1
 pentecostal-assemblies-of-canada.myshopify.com	PAOC Mission Global	10
 pentecostalpublishing.com	pentecostalpublishing.com	16
 pentel.com	pentel.com	16
-pentik.com	pentik.com	1
+pentik.com	pentik.com	14
 pentire-usa-trade.myshopify.com	Pentire USA Trade	10
 pentonuk.co.uk	Penton UK	6
 penworld.com.pk	PenWorld	6
@@ -128537,7 +128537,7 @@ saxxunderwear.com	saxxunderwear.com	14
 saxy-keith.myshopify.com	Saxy Keith	10
 say-it-mean-it.myshopify.com	Say It Mean It	10
 say-love-for-hair.myshopify.com	Say Love For Hair	10
-saya.pk	saya.pk	1
+saya.pk	saya.pk	14
 sayabirmingham.com	Birmingham Indian Vegetarian Caterers	6
 sayadnajd.com	sayadnajd.com	16
 sayalirajadhyakshasarees.com	sayalirajadhyakshasarees.com	16
@@ -129652,7 +129652,7 @@ sensesrock.myshopify.com	senses	10
 sensible-object-na.myshopify.com	Modern Games - North America	10
 sensible-object.myshopify.com	Modern Games UK	10
 sensibly-armed.myshopify.com	Sensibly Armed	10
-sensibo.com	sensibo.com	1
+sensibo.com	sensibo.com	14
 sensingnature.myshopify.com	Sensing Nature® LLC	10
 sensitiva.it	Sensitiva.it	10
 sensitively-yours.com	Sensitively Yours	6
@@ -133802,7 +133802,7 @@ society-a.com	societyA	6
 society-archive.myshopify.com	The Society Archive	10
 society-beauty-club.myshopify.com	Society Beauty Club	10
 society-of-plastics-engineers-automotive-division.myshopify.com	SPE Automotive Division	10
-society6.com	society6.com	1
+society6.com	society6.com	14
 societyofgenealogists-shop.myshopify.com	Society of Genealogists	10
 societytea.com	societytea.com	14
 sociocratie.nl	Sociocratisch Centrum Nederland	6
@@ -138008,6 +138008,7 @@ swag-merchandisers.myshopify.com	S'Wag Shop by Smokin' Sleddog Records	10
 swag-shop.eu	Swag Shop	6
 swag.golf	swag.golf	16
 swagandtassel.com	Swag And Tassel	6
+swagbucks.com	Swagbucks	2
 swagg-boutique-llc.myshopify.com	Swagg Boutique	10
 swagiwear.com	swagiwear.com	14
 swagman.myshopify.com	The Swagmans Daughter	10
@@ -142439,7 +142440,7 @@ thejughandlemerch.myshopify.com	JUG HANDLE INN MERCH STORE	10
 thejuicingcompany.co.uk	The Juicing Company	6
 thejuliaset.myshopify.com	The Julia Set	10
 thejunkparlor.com	The Junk Parlor	6
-thekansascitybbqstore.com	thekansascitybbqstore.com	16
+thekansascitybbqstore.com	thekansascitybbqstore.com	1
 thekeep.myshopify.com	The Keep Store	10
 thekeepersden.myshopify.com	The Den	10
 thekellyclinic.myshopify.com	The Kelly Clinic	10
@@ -154058,7 +154059,6 @@ xclothesy.myshopify.com	flaamonstore	10
 xclusive.lk	Xclusive	6
 xclusivebrandsbd.com	Xclusive Brands	6
 xcmfrs.com	Henan Xincheng Machinery Equipment Co., Ltd.	6
-xcom-shop.ru	xcom-shop.ru	6
 xcraft-uav.myshopify.com	xCraft	10
 xcvi.com	xcvi.com	14
 xcvi.myshopify.com	XCVI	10
@@ -154290,7 +154290,7 @@ xthings.com	xthings.com	1
 xtistore.com	xtistore.com	14
 xtmotorsports.com	xtmotorsports.com	14
 xtnsnpro.myshopify.com	xtnsnpro	8
-xtool.com	xtool.com	1
+xtool.com	xtool.com	14
 xtool.eu	xtool.eu	14
 xtoolglobal.com	xtoolglobal.com	1
 xtra-wholesale.myshopify.com	Theme Xtra - Vault	10

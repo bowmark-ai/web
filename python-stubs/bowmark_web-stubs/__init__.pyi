@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 16151049e224be71aedca87980d6aed34fbde0ec875c8742a30e9c2cb9c59c18
-# 103 capabilities, 1070 providers, 6678 typed functions, 20 refused.
+# Manifest version: c57e10d7bf4d02aad4f58f4f7dbb210bcc7926feae7ebd07cc83c7fc3696b16b
+# 103 capabilities, 1071 providers, 6685 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -43926,6 +43926,8 @@ class Prv_google_translate_GoogleTranslateResult_Out(TypedDict):
     detected: bool
     genderAlternatives: NotRequired[list[Prv_google_translate_GoogleTranslateResult_Out_genderAlternatives_item_Out]]
     model: NotRequired[Literal["classic"] | Literal["advanced"]]
+    chunkCount: NotRequired[float]
+    warnings: NotRequired[list[str]]
 
 class Prv_google_translate_GoogleTranslateResult_Out_genderAlternatives_item_Out(TypedDict):
     gender: str
@@ -44103,6 +44105,7 @@ class Prv_google_translate_GoogleTranslateWebPage_Out(TypedDict):
     sourceLanguage: str
     detected: bool
     segments: list[Prv_google_translate_GoogleTranslateWebPageSegment_Out]
+    warnings: NotRequired[list[str]]
 
 class Prv_google_translate_GoogleTranslateWebPageSegment_Out(TypedDict):
     original: str
@@ -50875,6 +50878,27 @@ class Prv_irs_IrsSiteResult_Out(TypedDict):
     snippet: str
     category: str | None
 
+class Prv_irs_searchExemptOrganizations_args_u1_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_irs_IrsExemptOrganizationPage_Out(TypedDict):
+    results: list[Prv_irs_IrsExemptOrganization_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_irs_IrsExemptOrganization_Out(TypedDict):
+    ein: str
+    name: str
+    city: str | None
+    state: str | None
+    country: str | None
+    dba: str | None
+    records: list[str]
+
 class Prv_irs_getPublication_args_u1_In(TypedDict):
     publication: str
     section: NotRequired[str]
@@ -54765,6 +54789,70 @@ class Prv_lichess_LichessTournament_Out(TypedDict):
     frequency: str | None
     speed: str | None
     winner: str | None
+
+class Prv_lichess_TournamentIdArgs_In(TypedDict):
+    id: str
+
+class Prv_lichess_getTournament_return_Out(TypedDict):
+    tournament: Prv_lichess_LichessTournamentDetail_Out | None
+
+class Prv_lichess_LichessTournamentDetail_Out(TypedDict):
+    id: str
+    url: str
+    name: str
+    system: str | None
+    variant: str | None
+    rated: bool
+    minutes: float | None
+    clockSeconds: float | None
+    clockIncrement: float | None
+    players: float
+    startsAt: str | None
+    finished: bool
+    games: float | None
+    averageRating: float | None
+    podium: list[Prv_lichess_LichessTournamentPlayer_Out]
+    standings: list[Prv_lichess_LichessTournamentPlayer_Out]
+
+class Prv_lichess_LichessTournamentPlayer_Out(TypedDict):
+    username: str
+    title: str | None
+    rank: float
+    rating: float | None
+    score: float | None
+    performance: float | None
+
+class Prv_lichess_TournamentResultsArgs_In(TypedDict):
+    id: str
+    limit: NotRequired[float]
+
+class Prv_lichess_getTournamentResults_return_Out(TypedDict):
+    results: list[Prv_lichess_LichessTournamentPlayer_Out]
+
+class Prv_lichess_SearchTeamsArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_lichess_searchTeams_return_Out(TypedDict):
+    teams: list[Prv_lichess_LichessTeam_Out]
+    page: float
+    nextPage: float | None
+
+class Prv_lichess_LichessTeam_Out(TypedDict):
+    id: str
+    url: str
+    name: str
+    description: str | None
+    open: bool
+    members: float
+    leader: str | None
+    leaders: list[str]
+
+class Prv_lichess_TeamIdArgs_In(TypedDict):
+    id: str
+
+class Prv_lichess_getTeam_return_Out(TypedDict):
+    team: Prv_lichess_LichessTeam_Out | None
 
 class Prv_lichess_RandomPuzzleArgs_In(TypedDict):
     theme: NotRequired[str]
@@ -86826,6 +86914,34 @@ class Prv_surveymonkey_SurveyMonkeyShareSurveyResult_Out(TypedDict):
     surveyId: str
     collaboratorId: str
     access: str
+
+class Prv_swagbucks_SwagbucksGetStoreRateArgs_In(TypedDict):
+    store: str
+
+class Prv_swagbucks_SwagbucksStoreRate_Out(TypedDict):
+    store: str
+    slug: str
+    offered: bool
+    rateText: str | None
+    ratePercent: float | None
+    sbPerDollar: float | None
+    upTo: bool
+    promo: bool
+    asOf: str | None
+    swagbucksUrl: str | None
+    sourceUrl: str
+    source: str
+
+class Prv_swagbucks_SwagbucksSearchStoresArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+
+class Prv_swagbucks_SwagbucksStoreSearch_Out(TypedDict):
+    query: str
+    stores: list[Prv_swagbucks_SwagbucksStoreRate_Out]
+    notOffered: list[str]
+    totalMatches: float
+    warnings: list[str]
 
 class Prv_sweathouz_SweathouzListStudiosArgs_In(TypedDict):
     query: NotRequired[str]
@@ -126831,13 +126947,18 @@ class Prv_google_translate(Protocol):
         in one request, in order; `args.to` names the target language by name ("Spanish") or
         code ("es", "pt-BR"); `args.from` is optional and, left out, the source is detected per
         string, with `detected: true` and the detected code coming back on each result. Returns
-        one `GoogleTranslateResult` per input string, aligned by position. A gendered sentence
-        ("I am tired and the doctor is late." → Spanish) also carries `genderAlternatives: [{
-        gender: "feminine", translated }, { gender: "masculine", translated }]`, the site's own
-        gender-specific pair, for calls of up to 10 strings. `args.model: "advanced"` asks for
-        the site's Gemini model (its web default: idiomatic where the default classic model is
-        literal) for ONE string, through a real browser (~30 s); the result's `model` says which
-        answered.
+        one `GoogleTranslateResult` per input string, aligned by position. A long string (an
+        article, a book chapter: tested to 6,000+ Chinese characters) comes back WHOLE in one
+        call: it is split at paragraph breaks and sentence ends, translated in parallel, and
+        rejoined in order with its paragraph breaks kept; `chunkCount` says how many pieces. A
+        piece the site would not translate is left in its original language and named in that
+        result's `warnings`, never dropped. `args.from` accepts Traditional Chinese ("zh-TW",
+        "Chinese (Traditional)") as well as "zh-CN". A gendered sentence ("I am tired and the
+        doctor is late." → Spanish) also carries `genderAlternatives: [{ gender: "feminine",
+        translated }, { gender: "masculine", translated }]`, the site's own gender-specific
+        pair, for calls of up to 10 strings. `args.model: "advanced"` asks for the site's Gemini
+        model (its web default: idiomatic where the default classic model is literal) for ONE
+        string, through a real browser (~30 s); the result's `model` says which answered.
         """
 
     async def detectLanguage(self, args: Prv_google_translate_DetectLanguageArgs_In, /) -> Prv_google_translate_GoogleTranslateLanguageDetection_Out:
@@ -130380,6 +130501,12 @@ class Prv_irs(Protocol):
         returns the ranked result titles, urls and snippets, with the result count.
         """
 
+    async def searchExemptOrganizations(self, args: str | Prv_irs_searchExemptOrganizations_args_u1_In, /) -> Prv_irs_IrsExemptOrganizationPage_Out:
+        """Searches the IRS Tax Exempt Organization Search (TEOS) by organization name or EIN and
+        returns matching charities and other exempt organizations: EIN, name, city, state, and
+        which TEOS records exist for each, 25 per page.
+        """
+
     async def getPublication(self, args: str | Prv_irs_getPublication_args_u1_In, /) -> Prv_irs_IrsPublication_Out:
         """Reads an IRS publication's HTML edition (Pub 17, 501, 463…) by number or url: title, tax
         year, the table of contents with section anchors, and optionally the text of one
@@ -132117,6 +132244,26 @@ class Prv_lichess(Protocol):
         """Lichess arena tournaments right now: created (about to start), started (running) and
         finished, each with name, time control, variant, players, start and end time and the
         winner.
+        """
+
+    async def getTournament(self, args: Prv_lichess_TournamentIdArgs_In, /) -> Prv_lichess_getTournament_return_Out:
+        """One Lichess arena tournament by id or URL: clock, player count, stats, podium and the
+        first page of standings. tournament is null when the id does not exist.
+        """
+
+    async def getTournamentResults(self, args: Prv_lichess_TournamentResultsArgs_In, /) -> Prv_lichess_getTournamentResults_return_Out:
+        """The final ranking of a Lichess arena tournament: each player's rank, score, rating and
+        performance, best first.
+        """
+
+    async def searchTeams(self, args: Prv_lichess_SearchTeamsArgs_In, /) -> Prv_lichess_searchTeams_return_Out:
+        """Finds Lichess teams by name or topic, 15 per page: id, name, description, leader and
+        member count. Pass a result's id to getTeam.
+        """
+
+    async def getTeam(self, args: Prv_lichess_TeamIdArgs_In, /) -> Prv_lichess_getTeam_return_Out:
+        """One Lichess team: description, leaders, member count and whether it is open to join.
+        team is null when the id does not exist.
         """
 
     async def getRandomPuzzle(self, args: Prv_lichess_RandomPuzzleArgs_In, /) -> Prv_lichess_getRandomPuzzle_return_Out:
@@ -148044,6 +148191,26 @@ class Prv_surveymonkey(Protocol):
         signed in.
         """
 
+class Prv_swagbucks(Protocol):
+    """Swagbucks cash-back rates by store (percent and SB points per dollar), read from
+    CashbackMonitor's public portal comparison, since Swagbucks shows rates only to
+    signed-in members. Read-only, no account.
+    """
+
+    async def getStoreRate(self, args: Prv_swagbucks_SwagbucksGetStoreRateArgs_In, /) -> Prv_swagbucks_SwagbucksStoreRate_Out:
+        """Gets Swagbucks' current cash-back rate for one store (percent, SB points per dollar,
+        up-to and promo marks), read from CashbackMonitor's public portal comparison because
+        Swagbucks shows rates only to members. offered: false when Swagbucks has no offer for
+        the store. Takes a store name or CashbackMonitor slug.
+        """
+
+    async def searchStores(self, args: Prv_swagbucks_SwagbucksSearchStoresArgs_In, /) -> Prv_swagbucks_SwagbucksStoreSearch_Out:
+        """Searches stores by name and returns Swagbucks' cash-back rate for each match it offers
+        (up to 10 stores checked), read from CashbackMonitor's public portal comparison because
+        Swagbucks shows rates only to members; matches without a Swagbucks offer are named in
+        notOffered.
+        """
+
 class Prv_sweathouz(Protocol):
     """SWTHZ (sweathouz.com) private contrast-therapy suites (sauna, cold plunge, shower)
     booked as timed 60-minute appointments: read studios, open suite times and pricing, and
@@ -157831,6 +157998,7 @@ class BowmarkProviders(Protocol):
     sunlighten: Prv_sunlighten
     surfshark: Prv_surfshark
     surveymonkey: Prv_surveymonkey
+    swagbucks: Prv_swagbucks
     sweathouz: Prv_sweathouz
     szukajwarchiwach_gov_pl: Prv_szukajwarchiwach_gov_pl
     tableau_public: Prv_tableau_public
