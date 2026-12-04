@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: cd2c267a132282e6e7d11f6804c1d9f76395582bb208c48f5d9ff61f5eba6804
-// 6774 checked, 20 unchecked.
+// Manifest version: 6069feb5df5eb96bce9030bc0ca187699e3eca7d4bf7d9647f3129404e938339
+// 6778 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "cd2c267a132282e6e7d11f6804c1d9f76395582bb208c48f5d9ff61f5eba6804",
+  "version": "6069feb5df5eb96bce9030bc0ca187699e3eca7d4bf7d9647f3129404e938339",
   "units": {
     "address_validation": {
       "defs": {
@@ -68707,6 +68707,42 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "WeatherArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "units",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "metric"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "imperial"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "language",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -68726,6 +68762,16 @@ export const VALIDATORS: ValidatorTable = {
             "schema": {
               "k": "ref",
               "name": "TreeUpdatesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getWeather": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "WeatherArgs"
             },
             "optional": false
           }
@@ -68762,11 +68808,12 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "suggest": "eb88411260bffc3b",
-        "listTreeUpdates": "a8d365da2643ddcb",
-        "listPlantingProjects": "f2acab41a94186d5",
-        "listFinancialReports": "dcc3964b11ce6e76",
-        "getFinancialReport": "99ab51f86f76da12"
+        "suggest": "098d8ec0aa2d56a1",
+        "listTreeUpdates": "e2e29680bd8e2a0a",
+        "getWeather": "98df3ceb23998355",
+        "listPlantingProjects": "beb8034bb876407b",
+        "listFinancialReports": "f821701234d9b992",
+        "getFinancialReport": "1f222687c1b22e99"
       }
     },
     "providers.edmunds": {
@@ -143708,6 +143755,57 @@ export const VALIDATORS: ValidatorTable = {
         "listSeriesStories": "e6ff4e9dfd6efedf",
         "listNewsletters": "9488e7215f91d243",
         "getAuthorStories": "edcbd5a11312c3a9"
+      }
+    },
+    "providers.nuget": {
+      "defs": {},
+      "functions": {
+        "searchPackages": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "take",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          },
+          {
+            "name": "includePrerelease",
+            "schema": {
+              "k": "boolean"
+            },
+            "optional": true
+          }
+        ],
+        "getPackage": [
+          {
+            "name": "id",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listVersions": [
+          {
+            "name": "id",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchPackages": "5af412666c542b3d",
+        "getPackage": "1c2b80e9906cac34",
+        "listVersions": "472ced054588ef98"
       }
     },
     "providers.nurturelife": {

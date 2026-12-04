@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: cd2c267a132282e6e7d11f6804c1d9f76395582bb208c48f5d9ff61f5eba6804
-// 103 capabilities, 1085 providers, 6802 typed functions, 20 refused.
+// Manifest version: 6069feb5df5eb96bce9030bc0ca187699e3eca7d4bf7d9647f3129404e938339
+// 103 capabilities, 1086 providers, 6806 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -50436,6 +50436,21 @@ interface TreeUpdates {
   updates: TreeUpdate[]; // Newest first
 }
 
+interface WeatherArgs {
+  query: string;
+  units?: "metric" | "imperial";
+  language?: string;
+}
+
+interface Weather {
+  location: { key: string; name: string | null; area: string | null; country: string | null; timezone: string | null };
+  units: "metric" | "imperial";
+  current: { observedAt: string | null; summary: string | null; isDaytime: boolean; hasPrecipitation: boolean; precipitationType: string | null; temperature: number | null; feelsLike: number | null; humidityPercent: number | null; windSpeed: number | null; windDirection: string | null; uvIndex: number | null; cloudCoverPercent: number | null; pressure: number | null };
+  headline: string | null; // Ecosia's one-line outlook
+  daily: { date: string | null; min: number | null; max: number | null; day: string | null; night: string | null; rainExpected: boolean }[];
+  hourly: { time: string | null; summary: string | null; temperature: number | null; precipitationProbabilityPercent: number | null }[];
+}
+
 interface PlantingProjectsArgs {
   page?: number;
 }
@@ -50500,6 +50515,12 @@ interface FinancialReport {
      * language.
      */
     listTreeUpdates(args: TreeUpdatesArgs): Promise<TreeUpdates>;
+
+    /**
+     * Ecosia's weather for a place name: current conditions plus the 24-hour and 10-day forecast,
+     * metric or imperial.
+     */
+    getWeather(args: WeatherArgs): Promise<Weather>;
 
     /**
      * Ecosia's tree-planting projects by country (title, summary, link, image) from its blog, 12
@@ -100929,6 +100950,73 @@ interface NprSeriesStories {
      * numeric id. Pass before: "YYYY-MM-DD" (a page's nextBefore) for older stories, 15 a page.
      */
     getAuthorStories(args: GetAuthorStoriesArgs): Promise<NprAuthorStories>;
+  }
+}
+
+declare namespace BowmarkProvider_nuget {
+  // ── NuGet Gallery — the unit's own declarations, verbatim ──
+interface nugetPackage {
+  id: string;
+  version: string; // latest version in the search index
+  title: string | null;
+  description: string | null;
+  authors: string[];
+  owners: string[];
+  tags: string[];
+  totalDownloads: number | null;
+  verified: boolean; // id prefix is reserved and verified
+  projectUrl: string | null;
+  licenseUrl: string | null;
+  iconUrl: string | null;
+  url: string; // the package page on nuget.org
+  versions: { version: string; downloads: number | null }[]; // every listed version with its download count
+}
+
+interface nugetPackagePage {
+  results: nugetPackage[];
+  total: number | null; // the site's own count
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface nugetVersionPage {
+  results: string[];
+  total: number | null; // the site's own count
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * nuget.org, the .NET package registry — find packages by keyword, read one package's metadata
+   * and download counts, and list every published version.
+   */
+  interface Unit {
+    /**
+     * Finds .NET packages on nuget.org by keyword through its v3 search service. Returns the rows
+     * the search carried in `results` (id, latest version, description, authors, owners, tags,
+     * total downloads, verified flag, project/license URLs and per-version download counts) with
+     * the site's own `total`. `take` defaults to 20 (1–100); `includePrerelease` defaults to
+     * false.
+     */
+    searchPackages(query: string, take?: number, includePrerelease?: boolean): Promise<nugetPackagePage>;
+
+    /**
+     * One nuget.org package by exact id (e.g. `Newtonsoft.Json`): latest version, description,
+     * authors, owners, tags, total downloads, verified flag, URLs and every version with its
+     * download count.
+     */
+    getPackage(id: string): Promise<nugetPackage>;
+
+    /**
+     * Every published version string of a nuget.org package id, oldest first, in `results`, from
+     * the registry's flat container (one response carries the whole list, so `total` equals
+     * `returned`). Unlisted versions are included, so the last entry may be a prerelease.
+     */
+    listVersions(id: string): Promise<nugetVersionPage>;
   }
 }
 
@@ -635798,6 +635886,7 @@ interface BowmarkProviders {
   npi_registry: BowmarkProvider_npi_registry.Unit;
   npmjs: BowmarkProvider_npmjs.Unit;
   npr: BowmarkProvider_npr.Unit;
+  nuget: BowmarkProvider_nuget.Unit;
   nurturelife: BowmarkProvider_nurturelife.Unit;
   nutrafol: BowmarkProvider_nutrafol.Unit;
   nvisioncenters: BowmarkProvider_nvisioncenters.Unit;

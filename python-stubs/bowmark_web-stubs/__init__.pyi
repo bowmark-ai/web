@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: cd2c267a132282e6e7d11f6804c1d9f76395582bb208c48f5d9ff61f5eba6804
-# 103 capabilities, 1085 providers, 6774 typed functions, 20 refused.
+# Manifest version: 6069feb5df5eb96bce9030bc0ca187699e3eca7d4bf7d9647f3129404e938339
+# 103 capabilities, 1086 providers, 6778 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -32708,6 +32708,55 @@ class Prv_ecosia_TreeUpdate_Out(TypedDict):
     imageUrl: str | None
     language: str | None
 
+class Prv_ecosia_WeatherArgs_In(TypedDict):
+    query: str
+    units: NotRequired[Literal["metric"] | Literal["imperial"]]
+    language: NotRequired[str]
+
+class Prv_ecosia_Weather_Out(TypedDict):
+    location: Prv_ecosia_Weather_Out_location_Out
+    units: Literal["metric"] | Literal["imperial"]
+    current: Prv_ecosia_Weather_Out_current_Out
+    headline: str | None
+    daily: list[Prv_ecosia_Weather_Out_daily_item_Out]
+    hourly: list[Prv_ecosia_Weather_Out_hourly_item_Out]
+
+class Prv_ecosia_Weather_Out_location_Out(TypedDict):
+    key: str
+    name: str | None
+    area: str | None
+    country: str | None
+    timezone: str | None
+
+class Prv_ecosia_Weather_Out_current_Out(TypedDict):
+    observedAt: str | None
+    summary: str | None
+    isDaytime: bool
+    hasPrecipitation: bool
+    precipitationType: str | None
+    temperature: float | None
+    feelsLike: float | None
+    humidityPercent: float | None
+    windSpeed: float | None
+    windDirection: str | None
+    uvIndex: float | None
+    cloudCoverPercent: float | None
+    pressure: float | None
+
+class Prv_ecosia_Weather_Out_daily_item_Out(TypedDict):
+    date: str | None
+    min: float | None
+    max: float | None
+    day: str | None
+    night: str | None
+    rainExpected: bool
+
+class Prv_ecosia_Weather_Out_hourly_item_Out(TypedDict):
+    time: str | None
+    summary: str | None
+    temperature: float | None
+    precipitationProbabilityPercent: float | None
+
 class Prv_ecosia_PlantingProjectsArgs_In(TypedDict):
     page: NotRequired[float]
 
@@ -65392,6 +65441,42 @@ class Prv_npr_NprAuthorStories_Out(TypedDict):
     url: str
     stories: list[Prv_npr_NprSeriesStory_Out]
     nextBefore: str | None
+
+class Prv_nuget_nugetPackagePage_Out(TypedDict):
+    results: list[Prv_nuget_nugetPackage_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_nuget_nugetPackage_Out(TypedDict):
+    id: str
+    version: str
+    title: str | None
+    description: str | None
+    authors: list[str]
+    owners: list[str]
+    tags: list[str]
+    totalDownloads: float | None
+    verified: bool
+    projectUrl: str | None
+    licenseUrl: str | None
+    iconUrl: str | None
+    url: str
+    versions: list[Prv_nuget_nugetPackage_Out_versions_item_Out]
+
+class Prv_nuget_nugetPackage_Out_versions_item_Out(TypedDict):
+    version: str
+    downloads: float | None
+
+class Prv_nuget_nugetVersionPage_Out(TypedDict):
+    results: list[str]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
 
 class Prv_nurturelife_GetMealPlansResult_Out(TypedDict):
     plans: list[Prv_nurturelife_NurtureLifeMealPlan_Out]
@@ -122846,6 +122931,11 @@ class Prv_ecosia(Protocol):
         language.
         """
 
+    async def getWeather(self, args: Prv_ecosia_WeatherArgs_In, /) -> Prv_ecosia_Weather_Out:
+        """Ecosia's weather for a place name: current conditions plus the 24-hour and 10-day
+        forecast, metric or imperial.
+        """
+
     async def listPlantingProjects(self, args: Prv_ecosia_PlantingProjectsArgs_In, /) -> Prv_ecosia_PlantingProjects_Out:
         """Ecosia's tree-planting projects by country (title, summary, link, image) from its blog,
         12 per page.
@@ -139435,6 +139525,32 @@ class Prv_npr(Protocol):
         newest first. author is a www.npr.org/people/ byline URL, "127410674/carrie-johnson", or
         the numeric id. Pass before: "YYYY-MM-DD" (a page's nextBefore) for older stories, 15 a
         page.
+        """
+
+class Prv_nuget(Protocol):
+    """nuget.org, the .NET package registry — find packages by keyword, read one package's
+    metadata and download counts, and list every published version.
+    """
+
+    async def searchPackages(self, query: str, take: float | None = None, includePrerelease: bool | None = None, /) -> Prv_nuget_nugetPackagePage_Out:
+        """Finds .NET packages on nuget.org by keyword through its v3 search service. Returns the
+        rows the search carried in `results` (id, latest version, description, authors, owners,
+        tags, total downloads, verified flag, project/license URLs and per-version download
+        counts) with the site's own `total`. `take` defaults to 20 (1–100); `includePrerelease`
+        defaults to false.
+        """
+
+    async def getPackage(self, id: str, /) -> Prv_nuget_nugetPackage_Out:
+        """One nuget.org package by exact id (e.g. `Newtonsoft.Json`): latest version, description,
+        authors, owners, tags, total downloads, verified flag, URLs and every version with its
+        download count.
+        """
+
+    async def listVersions(self, id: str, /) -> Prv_nuget_nugetVersionPage_Out:
+        """Every published version string of a nuget.org package id, oldest first, in `results`,
+        from the registry's flat container (one response carries the whole list, so `total`
+        equals `returned`). Unlisted versions are included, so the last entry may be a
+        prerelease.
         """
 
 class Prv_nurturelife(Protocol):
@@ -159874,6 +159990,7 @@ class BowmarkProviders(Protocol):
     npi_registry: Prv_npi_registry
     npmjs: Prv_npmjs
     npr: Prv_npr
+    nuget: Prv_nuget
     nurturelife: Prv_nurturelife
     nutrafol: Prv_nutrafol
     nvisioncenters: Prv_nvisioncenters

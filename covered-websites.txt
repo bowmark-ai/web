@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,293 sites, generated 2026-12-04.
+# Every website Bowmark covers: 156,294 sites, generated 2026-12-04.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -72796,7 +72796,7 @@ ecosac.co	Ecosac	6
 ecosand.ro	ecosand.ro	14
 ecosense.io	ecosense.io	1
 ecoshower.com.au	E-Co shower	6
-ecosia.org	Ecosia	5
+ecosia.org	Ecosia	6
 ecosmos.store	ecosmos.store	14
 ecosolutions.myshopify.com	EcoSolutions	10
 ecostiks.myshopify.com	EcoStiks	10
@@ -113590,6 +113590,7 @@ nuforafoods.com	Nufora Foods	6
 nufsedsticker.com	Nufsed Sticker	6
 nufun-activities.myshopify.com	NuFun Activities	10
 nugensci.com	NuGen Science Co., Ltd.	6
+nuget.org	NuGet Gallery	3
 nuggetcomfort.com	nuggetcomfort.com	14
 nugnes1920.com	nugnes1920.com	14
 nugosu.gg	nugosu.gg	6
@@ -120061,7 +120062,7 @@ pokemania.ro	pokemania.ro	1
 pokemonlore.com	pokemonlore.com	6
 pokemonplug.com	pokemonplug.com	14
 pokeninjapan.store	pokeninjapan.store	14
-pokeorder.com	pokeorder.com	1
+pokeorder.com	pokeorder.com	14
 pokercardsstud.com	pokercardsstud_	6
 pokermerchant.com	pokermerchant.com	14
 pokerrrrapp.com	pokerrrrapp.com	10
