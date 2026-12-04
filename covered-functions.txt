@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,287 sites, generated 2026-12-04.
+# Every website Bowmark covers and the functions it has: 156,289 sites, generated 2026-12-04.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -79015,6 +79015,7 @@ explorebh.myshopify.com	a9af6443
 explorelearning.myshopify.com	a9af6443
 explorelibertykyshopping.myshopify.com	a9af6443
 explorerseries.ca	bb34c1bd
+explorescientific.com	da39a3ee
 exploreslovenia.si	bb34c1bd
 exploretock.com	ec15d7fd
 exploringmeerkats.com	bb34c1bd
@@ -81390,6 +81391,7 @@ fixed.zone	4479a458
 fixedbykg.myshopify.com	a9af6443
 fixero.com	da39a3ee
 fixfactor.co.uk	bb34c1bd
+fixgo.com	da39a3ee
 fixitparts.net	4479a458
 fixmantool.com	bb34c1bd
 fixmyblinds.com	4479a458
@@ -86345,7 +86347,6 @@ goldengirlcosmetics.com	4479a458
 goldenglitter.in	da39a3ee
 goldengrip.com	da39a3ee
 goldenhandjewellery.ca	bb34c1bd
-goldenhome.gr	da39a3ee
 goldenhomee.myshopify.com	a9af6443
 goldenhomefurniture.com	4479a458
 goldenhomeoh.com	da39a3ee
@@ -119654,6 +119655,7 @@ paesanos-2.myshopify.com	a9af6443
 paese-mexico.myshopify.com	a9af6443
 pafosbuses.com	da39a3ee
 pagan-cider-cellar-door.myshopify.com	a9af6443
+paganidesign.com	da39a3ee
 paganiofnashville.myshopify.com	a9af6443
 paganrebels.com	bb34c1bd
 pagazzi.com	da39a3ee
