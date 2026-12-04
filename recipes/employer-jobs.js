@@ -185,6 +185,8 @@ const DIRECTORY = [
   { name: "Pacifica Hospital of the Valley", state: "CA", url: "https://pm.healthcaresource.com/CS/pacificahospital", verified: "2026-12-04" },
   { name: "St. John's Riverside Hospital", state: "NY", url: "https://careers-riversidehealth.icims.com/jobs/search", verified: "2026-12-04" },
   { name: "AHMC Healthcare", state: "CA", url: "https://careers-ahmchealth.icims.com/jobs/search", verified: "2026-12-04" },
+  { name: "PIH Health", state: "CA", url: "https://jobs.pihhealth.org/us/en", verified: "2026-12-04" },
+  { name: "Stanford Medicine Children's Health", state: "CA", url: "https://careers.stanfordchildrens.org/search-jobs", verified: "2026-12-04" },
   { name: "Cayuga Health", state: "NY", url: "https://cayugahealth.wd12.myworkdayjobs.com/CentralusH", verified: "2026-12-04" },
   { name: "Samaritan Medical Center", state: "NY", url: "https://samaritanhealth.wd12.myworkdayjobs.com/shsny", verified: "2026-12-04" },
   { name: "Blythedale Children's Hospital", state: "NY", url: "https://careers-blythedale.icims.com/jobs/search", verified: "2026-12-04" },

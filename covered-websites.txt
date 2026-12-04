@@ -87637,7 +87637,7 @@ hirakihimi-japan.myshopify.com	一般社団法人everybody tempo	10
 hiraltest.myshopify.com	hiraltest	10
 hiraten.myshopify.com	HiraTen	10
 hire-virtue-llc.myshopify.com	Hire Virtue LLC	10
-hireahelper.com	hireahelper.com	14
+hireahelper.com	hireahelper.com	22
 hiredstyle.com.au	HIRED STYLE	6
 hirefrequencies.co.uk	Hire Frequencies	6
 hiretaxijapan.com	Japan Private Taxi & Transfer Service	6
@@ -96135,7 +96135,7 @@ kiflayn.com	Kiflayn	6
 kifumaru.myshopify.com	輝風丸商店	10
 kigalismartsolutions.com	kigali smart solutions	6
 kigi.pl	kigi	6
-kigili.com	kigili.com	1
+kigili.com	kigili.com	14
 kigtropinpro.com	Kigtropin online shop	6
 kigumiau.myshopify.com	Ki-Gu-Mi Australia online store	10
 kih00j-w4.myshopify.com	Always Biting	10
@@ -100526,7 +100526,7 @@ linkhamson.com	Link Hamson	6
 linkjewellery.gr	Link Jewellery	6
 linklyhq.com	linklyhq.com	25
 linkmejor.com	linkmejor.com	14
-linkrunner.io	linkrunner.io	84
+linkrunner.io	linkrunner.io	86
 links-to-heritage.myshopify.com	Links To Heritage	10
 linksys.com	linksys.com	14
 linkwareint.com	Linkware Australia	6
@@ -112802,7 +112802,7 @@ noakoutofficial.net	noakoutofficial.net	14
 noamhorev.myshopify.com	noamhorev	10
 noar.rs	noar.rs	16
 nobelpeacecenter.org	Nobels Fredssenter	6
-nobero.com	nobero.com	1
+nobero.com	nobero.com	14
 nobi.ai	nobi.ai	7
 nobiasjp.myshopify.com	nobias	10
 nobigdyl.myshopify.com	nobigdyl.	10
@@ -118846,7 +118846,7 @@ philpetter.myshopify.com	PHIL PETTER Knitwear	10
 philunas.com	Philunas Pet Supplies and Accessories Trading	6
 philwithlove.myshopify.com	Phil With Love Foundation	10
 phishdestroy.io	phishdestroy.io	1
-phitku.com	phitku.com	14
+phitku.com	phitku.com	1
 phixclothing.com	phixclothing.com	14
 phlegmcomic.myshopify.com	Phlegm Comic	10
 phlexx60.myshopify.com	Phlexx	10
@@ -121096,7 +121096,7 @@ pridekitty.myshopify.com	Pride Kitty	10
 prideshop.co.nz	Pride Shop NZ	6
 priestess-crystals.myshopify.com	Priestess Crystals	10
 prigela.myshopify.com	PRIGELA(プリジェラ)	10
-priklaer.com.au	priklaer.com.au	1
+priklaer.com.au	priklaer.com.au	14
 priklertaschen.myshopify.com	PriklerTaschen, Prikler GmbH	10
 prikpot.com	PrikPot	6
 prima-prillan.myshopify.com	Prima Prillan	10
@@ -148112,7 +148112,7 @@ unverfalscht.myshopify.com	Unverfaelscht Naturkosmetik	10
 unwrapped-oxfam.myshopify.com	Oxfam Ireland Uwrapped	10
 unwritten-co.myshopify.com	District One Atelier	10
 unwrittenrulesofwork.myshopify.com	Unwritten Rules of Work Store	10
-unze.com.pk	unze.com.pk	1
+unze.com.pk	unze.com.pk	14
 uooverse.myshopify.com	freeacy	10
 uooyaa.com	uooyaa.com	14
 uoozee.com	uoozee.com	14
