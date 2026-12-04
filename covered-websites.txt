@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,018 sites, generated 2026-12-04.
+# Every website Bowmark covers: 156,019 sites, generated 2026-12-04.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -137967,6 +137967,7 @@ suumer.com	suumer.com	2
 suus.es	SUUS	6
 suvarnved.com	Suvarnved	6
 suvene.de	suvene.de	14
+suvenir.bg	suvenir.bg	2
 suvidhastores.com	Suvidha Stores	6
 suvikastudio.com	suvikastudio.com	14
 suwasthi.com	suwasthi.com	14

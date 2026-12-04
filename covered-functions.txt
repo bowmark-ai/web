@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,018 sites, generated 2026-12-04.
+# Every website Bowmark covers and the functions it has: 156,019 sites, generated 2026-12-04.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -141021,6 +141021,7 @@ suumer.com	da39a3ee
 suus.es	bb34c1bd
 suvarnved.com	bb34c1bd
 suvene.de	4479a458
+suvenir.bg	da39a3ee
 suvidhastores.com	bb34c1bd
 suvikastudio.com	da39a3ee
 suwasthi.com	da39a3ee
