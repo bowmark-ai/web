@@ -94,6 +94,8 @@ const DIRECTORY = [
   { name: "Riverside Health System", state: "VA", url: "https://rivhs.wd1.myworkdayjobs.com/Non-ProviderRHS", verified: "2026-12-03" },
   { name: "Rochester Regional Health", state: "NY", url: "https://rrhs.wd5.myworkdayjobs.com/RRH", verified: "2026-12-03" },
   { name: "FirstHealth of the Carolinas", state: "NC", url: "https://employees-firsthealth.icims.com/jobs/search", verified: "2026-12-03" },
+  { name: "Texas Children's Hospital", state: "TX", url: "https://eohh.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1", verified: "2026-12-03" },
+  { name: "UT Health San Antonio", state: "TX", url: "https://fa-eomf-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1", verified: "2026-12-03" },
 ];
 
 const idOf = (d) => `${d.name} (${d.state})`;

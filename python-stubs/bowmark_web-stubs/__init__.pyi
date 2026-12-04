@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7c5a169185672b83d20b6bf1a26b560627ff0fa489b716341c5159f2c8c06ef1
-# 103 capabilities, 1075 providers, 6704 typed functions, 20 refused.
+# Manifest version: 0c7c0d6db7b53b0a784cb7d8c31b932756fd63107f39f23a866286f8a0a86f3d
+# 103 capabilities, 1076 providers, 6708 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -22454,6 +22454,55 @@ class Prv_chromium_googlesource_com_chromium_googlesource_comRepo_Out(TypedDict)
     name: str
     cloneUrl: str
     description: str | None
+
+class Prv_cifar_ca_cifar_caSearchContentArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_cifar_ca_cifar_caHitPage_Out(TypedDict):
+    results: list[Prv_cifar_ca_cifar_caHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_cifar_ca_cifar_caHit_Out(TypedDict):
+    id: float
+    title: str
+    url: str
+    type: str
+
+class Prv_cifar_ca_cifar_caListNewsArgs_In(TypedDict):
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_cifar_ca_cifar_caNewsPage_Out(TypedDict):
+    results: list[Prv_cifar_ca_cifar_caNewsRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_cifar_ca_cifar_caNewsRow_Out(TypedDict):
+    id: float
+    title: str
+    url: str
+    date: str
+    excerpt: str
+
+class Prv_cifar_ca_cifar_caGetPageArgs_u1_In(TypedDict):
+    url: str
+
+class Prv_cifar_ca_cifar_caPage_Out(TypedDict):
+    id: float
+    type: str
+    title: str
+    url: str
+    date: str | None
+    text: str
 
 class Prv_cigna_directory_findProviders_query_u1_In(TypedDict):
     zip: str
@@ -47586,6 +47635,22 @@ class Prv_ihg_ihgRow_Out_lowestCashOnlyCost_u0_Out(TypedDict):
 class Prv_ihg_ihgRow_Out_highestCashOnlyCost_u0_Out(TypedDict):
     baseAmount: str
     ratePlanType: str | None
+
+class Prv_ihg_ihgLoyaltyAccount_Out(TypedDict):
+    programName: str
+    memberNumber: str | None
+    pointsBalance: float | None
+    pointsUnit: str
+    pointsExpiration: str | None
+    pointsExpirationRule: str
+    eliteStatus: str | None
+    nextTier: str | None
+    progressToNextTier: Prv_ihg_ihgLoyaltyAccount_Out_progressToNextTier_u0_Out | None
+
+class Prv_ihg_ihgLoyaltyAccount_Out_progressToNextTier_u0_Out(TypedDict):
+    unit: str | None
+    current: float | None
+    required: float | None
 
 class Prv_ihg_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -116400,6 +116465,26 @@ class Prv_chromium_googlesource_com(Protocol):
         chromium/src, v8/v8, depot_tools, infra …) with its clone url and description.
         """
 
+class Prv_cifar_ca(Protocol):
+    """CIFAR (cifar.ca), the Canadian Institute for Advanced Research: search its news,
+    programs, researcher bios and pages, list the latest news, and read any page as text.
+    """
+
+    async def searchContent(self, args: Prv_cifar_ca_cifar_caSearchContentArgs_In, /) -> Prv_cifar_ca_cifar_caHitPage_Out:
+        """Searches everything cifar.ca publishes (news, programs, researcher bios, pages) by
+        keyword. Returns a page: `results` holds { id, title, url, type } per hit, `total` is
+        the site's own match count, and `warnings` says how to fetch the next page. Default
+        limit 20. Read one with getPage.
+        """
+
+    async def listNews(self, args: Prv_cifar_ca_cifar_caListNewsArgs_In | None = None, /) -> Prv_cifar_ca_cifar_caNewsPage_Out:
+        """Lists CIFAR's newest news posts, one page at a time. Returns `results` with date, title
+        and excerpt, plus the site's own `total` and `warnings`. Default limit 10.
+        """
+
+    async def getPage(self, args: str | Prv_cifar_ca_cifar_caGetPageArgs_u1_In, /) -> Prv_cifar_ca_cifar_caPage_Out:
+        """Reads one cifar.ca page, news post or bio by URL: title, date and clean body text."""
+
 class Prv_cigna_directory(Protocol):
     """Doctors and other practitioners in Cigna's network near a US ZIP code, from Cigna's
     public CMS provider directory: name, specialty, office address, phone and NPI
@@ -129340,6 +129425,12 @@ class Prv_ihg(Protocol):
         check-in/check-out dates. Returns IHG's hotel mnemonic, brand code, availability status,
         cash-price range, currency and distance; IHG's availability endpoint does not include
         display names.
+        """
+
+    async def getLoyaltyAccount(self, opts: ConnectionOption | None = None, /) -> Prv_ihg_ihgLoyaltyAccount_Out:
+        """Reads the signed-in caller's own IHG One Rewards account: points balance, elite tier,
+        next tier and progress toward it. The caller signs in through the relay or a persona
+        signup.
         """
 
     async def signup(self, args: Any, /) -> Prv_ihg_signup_return_u0_Out | Prv_ihg_signup_return_u1_Out | Prv_ihg_signup_return_u2_Out | Prv_ihg_signup_return_u3_Out:
@@ -157850,6 +157941,7 @@ class BowmarkProviders(Protocol):
     christianbrothersauto: Prv_christianbrothersauto
     christydawn: Prv_christydawn
     chromium_googlesource_com: Prv_chromium_googlesource_com
+    cifar_ca: Prv_cifar_ca
     cigna_directory: Prv_cigna_directory
     circl: Prv_circl
     citi: Prv_citi

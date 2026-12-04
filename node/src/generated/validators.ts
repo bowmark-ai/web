@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 7c5a169185672b83d20b6bf1a26b560627ff0fa489b716341c5159f2c8c06ef1
-// 6704 checked, 20 unchecked.
+// Manifest version: 0c7c0d6db7b53b0a784cb7d8c31b932756fd63107f39f23a866286f8a0a86f3d
+// 6708 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "7c5a169185672b83d20b6bf1a26b560627ff0fa489b716341c5159f2c8c06ef1",
+  "version": "0c7c0d6db7b53b0a784cb7d8c31b932756fd63107f39f23a866286f8a0a86f3d",
   "units": {
     "address_validation": {
       "defs": {
@@ -45626,6 +45626,112 @@ export const VALIDATORS: ValidatorTable = {
         "getFile": "a6b42f9785db38ac",
         "listDirectory": "18579d7317e03af9",
         "listRepos": "07c8200f9cd722c5"
+      }
+    },
+    "providers.cifar_ca": {
+      "defs": {
+        "cifar_caGetPageArgs": {
+          "k": "union",
+          "of": [
+            {
+              "k": "string"
+            },
+            {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            }
+          ]
+        },
+        "cifar_caListNewsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "cifar_caSearchContentArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchContent": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "cifar_caSearchContentArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listNews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "cifar_caListNewsArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getPage": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "cifar_caGetPageArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchContent": "addfd3a7c40533e7",
+        "listNews": "240164edab8a9979",
+        "getPage": "957c6054b8a05723"
       }
     },
     "providers.cigna_directory": {
@@ -101216,6 +101322,24 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getLoyaltyAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -101236,9 +101360,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "c7189d97a996d52a",
-        "signup": "3ad849fa31c86794",
-        "confirmSignup": "15c196076bac3018"
+        "search": "092cd80ae387c562",
+        "getLoyaltyAccount": "8a7d878f542429ce",
+        "signup": "151f5e9f55285177",
+        "confirmSignup": "122f6fff841e4728"
       }
     },
     "providers.ikea": {

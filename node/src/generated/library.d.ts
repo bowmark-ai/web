@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 7c5a169185672b83d20b6bf1a26b560627ff0fa489b716341c5159f2c8c06ef1
-// 103 capabilities, 1075 providers, 6732 typed functions, 20 refused.
+// Manifest version: 0c7c0d6db7b53b0a784cb7d8c31b932756fd63107f39f23a866286f8a0a86f3d
+// 103 capabilities, 1076 providers, 6736 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -35142,6 +35142,87 @@ interface chromium_googlesource_comRepo {
      * v8/v8, depot_tools, infra …) with its clone url and description.
      */
     listRepos(): Promise<chromium_googlesource_comRepo[]>;
+  }
+}
+
+declare namespace BowmarkProvider_cifar_ca {
+  // ── CIFAR — the unit's own declarations, verbatim ──
+interface cifar_caHit {
+  id: number;
+  title: string;
+  url: string;
+  type: string;
+}
+
+interface cifar_caNewsRow {
+  id: number;
+  title: string;
+  url: string;
+  date: string;
+  excerpt: string;
+}
+
+interface cifar_caPage {
+  id: number;
+  type: string;
+  title: string;
+  url: string;
+  date: string | null;
+  text: string;
+}
+
+interface cifar_caHitPage {
+  results: cifar_caHit[];
+  total: number | null; // the site's own match count (X-WP-Total), null when it sent none
+  page: number; // the page this is, 1-based
+  pageCount: number | null; // the last page the site offers (X-WP-TotalPages), null when unknown
+  returned: number; // results.length
+  warnings: string[]; // empty when results is the whole answer; otherwise says how to get more
+}
+
+interface cifar_caNewsPage {
+  results: cifar_caNewsRow[];
+  total: number | null; // the site's own match count (X-WP-Total), null when it sent none
+  page: number; // the page this is, 1-based
+  pageCount: number | null; // the last page the site offers (X-WP-TotalPages), null when unknown
+  returned: number; // results.length
+  warnings: string[]; // empty when results is the whole answer; otherwise says how to get more
+}
+
+interface cifar_caSearchContentArgs {
+  query: string;
+  limit?: number;
+  page?: number; // 1-based; pass the number a warning names
+}
+
+interface cifar_caListNewsArgs {
+  limit?: number;
+  page?: number; // 1-based; pass the number a warning names
+}
+
+type cifar_caGetPageArgs = string | { url: string };
+
+  /**
+   * CIFAR (cifar.ca), the Canadian Institute for Advanced Research: search its news, programs,
+   * researcher bios and pages, list the latest news, and read any page as text.
+   */
+  interface Unit {
+    /**
+     * Searches everything cifar.ca publishes (news, programs, researcher bios, pages) by keyword.
+     * Returns a page: `results` holds { id, title, url, type } per hit, `total` is the site's own
+     * match count, and `warnings` says how to fetch the next page. Default limit 20. Read one with
+     * getPage.
+     */
+    searchContent(args: cifar_caSearchContentArgs): Promise<cifar_caHitPage>;
+
+    /**
+     * Lists CIFAR's newest news posts, one page at a time. Returns `results` with date, title and
+     * excerpt, plus the site's own `total` and `warnings`. Default limit 10.
+     */
+    listNews(args?: cifar_caListNewsArgs): Promise<cifar_caNewsPage>;
+
+    /** Reads one cifar.ca page, news post or bio by URL: title, date and clean body text. */
+    getPage(args: cifar_caGetPageArgs): Promise<cifar_caPage>;
   }
 }
 
@@ -73615,6 +73696,18 @@ interface ihgRow {
   distanceKm: number | null;
 }
 
+interface ihgLoyaltyAccount {
+  programName: string;
+  memberNumber: string | null;
+  pointsBalance: number | null;
+  pointsUnit: string;
+  pointsExpiration: string | null;
+  pointsExpirationRule: string;
+  eliteStatus: string | null;
+  nextTier: string | null;
+  progressToNextTier: { unit: string | null; current: number | null; required: number | null } | null;
+}
+
   /** IHG live hotel availability search across its brand portfolio. */
   interface Unit {
     /**
@@ -73624,6 +73717,12 @@ interface ihgRow {
      * display names.
      */
     search(args: {destination: string, checkIn: string, checkOut: string, adults?: number, rooms?: number, radius?: number}): Promise<ihgRow[]>;
+
+    /**
+     * Reads the signed-in caller's own IHG One Rewards account: points balance, elite tier, next
+     * tier and progress toward it. The caller signs in through the relay or a persona signup.
+     */
+    getLoyaltyAccount(opts?: ConnectionOption): Promise<ihgLoyaltyAccount>;
 
     /**
      * Makes a NEW IHG Hotels & Resorts account with the person's own email and password, in a
@@ -633779,6 +633878,7 @@ interface BowmarkProviders {
   christianbrothersauto: BowmarkProvider_christianbrothersauto.Unit;
   christydawn: BowmarkProvider_christydawn.Unit;
   chromium_googlesource_com: BowmarkProvider_chromium_googlesource_com.Unit;
+  cifar_ca: BowmarkProvider_cifar_ca.Unit;
   cigna_directory: BowmarkProvider_cigna_directory.Unit;
   circl: BowmarkProvider_circl.Unit;
   citi: BowmarkProvider_citi.Unit;
