@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 3b53f6c91b92035dd9ff900293b0d8d39d145715a303be0b855a9de7276776de
-// 103 capabilities, 1088 providers, 6824 typed functions, 20 refused.
+// Manifest version: 44e1dad0b6b40e2b529c689cb3db3d9fd9f23aad74ff00702f3b20710dbefd80
+// 103 capabilities, 1089 providers, 6828 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -30402,6 +30402,101 @@ interface CarePatrolFindLocalAdvisorResult {
      * senior-care advisor office(s), with owner, phone and consultation link.
      */
     findLocalAdvisor(arg: {zipCode: string}): Promise<CarePatrolFindLocalAdvisorResult>;
+  }
+}
+
+declare namespace BowmarkProvider_carfax {
+  // ── CARFAX — the unit's own declarations, verbatim ──
+interface CarfaxMake {
+  id: number; // carfax's make id
+  name: string;
+  slug: string;
+  url: string;
+}
+
+interface MakeArgs {
+  make: string;
+}
+
+interface CarfaxModel {
+  make: string;
+  name: string;
+  id: number;
+  url: string;
+  listings: number | null; // how many are for sale nationwide
+}
+
+interface SearchUsedCarsArgs {
+  make: string;
+  model?: string;
+}
+
+interface CarfaxListing {
+  vin: string;
+  title: string;
+  year: number | null;
+  make: string | null;
+  model: string | null;
+  trim: string | null;
+  price: number | null; // USD, current asking price
+  listPrice: number | null;
+  mileage: number | null;
+  priceBadge: string | null; // CARFAX value badge: GREAT, GOOD, FAIR…
+  listingStatus: string | null; // e.g. PRICE DROP
+  bodyType: string | null;
+  drivetrain: string | null;
+  fuel: string | null;
+  engine: string | null;
+  transmission: string | null;
+  exteriorColor: string | null;
+  interiorColor: string | null;
+  mpgCity: number | null;
+  mpgHighway: number | null;
+  history: string[]; // CARFAX history summary lines, e.g. 'No Accident or Damage Reported'
+  oneOwner: boolean | null;
+  firstSeen: string | null; // date first listed, YYYY-MM-DD
+  topFeatures: string | null;
+  dealer: { name: string | null; phone: string | null; address: string | null; city: string | null; state: string | null; zip: string | null; rating: number | null; reviewCount: number | null; website: string | null } | null;
+  photo: string | null;
+  url: string;
+}
+
+interface CarfaxSearchResult {
+  make: string;
+  model: string | null;
+  totalListings: number | null; // nationwide count
+  sort: string;
+  scope: string;
+  searchUrl: string;
+  listings: CarfaxListing[]; // up to 24, carfax's best-match order
+}
+
+interface GetListingArgs {
+  vin: string;
+}
+
+  /**
+   * CARFAX (carfax.com) used cars for sale: makes and models, listings by make/model with price,
+   * mileage, price badge, accident/owner history summary and dealer, and one listing by VIN.
+   */
+  interface Unit {
+    /**
+     * Reads one carfax.com used-car listing by VIN: price, mileage, specs, history summary and
+     * dealer.
+     */
+    getListing(args: GetListingArgs): Promise<CarfaxListing>;
+
+    /** Lists the car makes carfax.com carries, with the id each search page uses. */
+    listMakes(): Promise<CarfaxMake[]>;
+
+    /** Lists one make's models on carfax.com with how many are listed for sale. */
+    listModels(args: MakeArgs): Promise<CarfaxModel[]>;
+
+    /**
+     * Searches carfax.com used cars for sale by make and optional model: price, mileage, CARFAX
+     * price badge, accident/owner history, dealer. Nationwide, first 24.
+     */
+    searchUsedCars(args: SearchUsedCarsArgs): Promise<CarfaxSearchResult>;
   }
 }
 
@@ -635852,6 +635947,7 @@ interface BowmarkProviders {
   cardratings: BowmarkProvider_cardratings.Unit;
   careem: BowmarkProvider_careem.Unit;
   carepatrol: BowmarkProvider_carepatrol.Unit;
+  carfax: BowmarkProvider_carfax.Unit;
   carlsgolfland: BowmarkProvider_carlsgolfland.Unit;
   carmelrealtycompany: BowmarkProvider_carmelrealtycompany.Unit;
   carolefabrics: BowmarkProvider_carolefabrics.Unit;

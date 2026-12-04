@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 3b53f6c91b92035dd9ff900293b0d8d39d145715a303be0b855a9de7276776de
-// 6796 checked, 20 unchecked.
+// Manifest version: 44e1dad0b6b40e2b529c689cb3db3d9fd9f23aad74ff00702f3b20710dbefd80
+// 6800 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "3b53f6c91b92035dd9ff900293b0d8d39d145715a303be0b855a9de7276776de",
+  "version": "44e1dad0b6b40e2b529c689cb3db3d9fd9f23aad74ff00702f3b20710dbefd80",
   "units": {
     "address_validation": {
       "defs": {
@@ -39481,6 +39481,92 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "findLocalAdvisor": "2220d8d174e2c95b"
+      }
+    },
+    "providers.carfax": {
+      "defs": {
+        "GetListingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "vin",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "MakeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "make",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "SearchUsedCarsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "make",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "model",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getListing": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetListingArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listMakes": [],
+        "listModels": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MakeArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchUsedCars": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchUsedCarsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getListing": "cacda03154216a4b",
+        "listMakes": "753c420896a508ec",
+        "listModels": "a25c257e2fc632ed",
+        "searchUsedCars": "2ccc3cfc16b955be"
       }
     },
     "providers.carlsgolfland": {

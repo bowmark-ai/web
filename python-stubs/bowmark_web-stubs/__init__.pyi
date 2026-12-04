@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3b53f6c91b92035dd9ff900293b0d8d39d145715a303be0b855a9de7276776de
-# 103 capabilities, 1088 providers, 6796 typed functions, 20 refused.
+# Manifest version: 44e1dad0b6b40e2b529c689cb3db3d9fd9f23aad74ff00702f3b20710dbefd80
+# 103 capabilities, 1089 providers, 6800 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -19430,6 +19430,78 @@ class Prv_carepatrol_CarePatrolOffice_Out(TypedDict):
     teamMembersUrl: str
     servicesUrl: str
     distanceMiles: float | None
+
+class Prv_carfax_GetListingArgs_In(TypedDict):
+    vin: str
+
+class Prv_carfax_CarfaxListing_Out(TypedDict):
+    vin: str
+    title: str
+    year: float | None
+    make: str | None
+    model: str | None
+    trim: str | None
+    price: float | None
+    listPrice: float | None
+    mileage: float | None
+    priceBadge: str | None
+    listingStatus: str | None
+    bodyType: str | None
+    drivetrain: str | None
+    fuel: str | None
+    engine: str | None
+    transmission: str | None
+    exteriorColor: str | None
+    interiorColor: str | None
+    mpgCity: float | None
+    mpgHighway: float | None
+    history: list[str]
+    oneOwner: bool | None
+    firstSeen: str | None
+    topFeatures: str | None
+    dealer: Prv_carfax_CarfaxListing_Out_dealer_u0_Out | None
+    photo: str | None
+    url: str
+
+class Prv_carfax_CarfaxListing_Out_dealer_u0_Out(TypedDict):
+    name: str | None
+    phone: str | None
+    address: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    rating: float | None
+    reviewCount: float | None
+    website: str | None
+
+class Prv_carfax_CarfaxMake_Out(TypedDict):
+    id: float
+    name: str
+    slug: str
+    url: str
+
+class Prv_carfax_MakeArgs_In(TypedDict):
+    make: str
+
+class Prv_carfax_CarfaxModel_Out(TypedDict):
+    make: str
+    name: str
+    id: float
+    url: str
+    listings: float | None
+
+class Prv_carfax_SearchUsedCarsArgs_In(TypedDict):
+    make: str
+    model: NotRequired[str]
+
+class Prv_carfax_CarfaxSearchResult_Out(TypedDict):
+    make: str
+    model: str | None
+    totalListings: float | None
+    sort: str
+    scope: str
+    searchUrl: str
+    listings: list[Prv_carfax_CarfaxListing_Out]
 
 class Prv_carlsgolfland_CglProductSummary_Out(TypedDict):
     urlKey: str
@@ -116413,6 +116485,28 @@ class Prv_carepatrol(Protocol):
         senior-care advisor office(s), with owner, phone and consultation link.
         """
 
+class Prv_carfax(Protocol):
+    """CARFAX (carfax.com) used cars for sale: makes and models, listings by make/model with
+    price, mileage, price badge, accident/owner history summary and dealer, and one listing
+    by VIN.
+    """
+
+    async def getListing(self, args: Prv_carfax_GetListingArgs_In, /) -> Prv_carfax_CarfaxListing_Out:
+        """Reads one carfax.com used-car listing by VIN: price, mileage, specs, history summary and
+        dealer.
+        """
+
+    async def listMakes(self, /) -> list[Prv_carfax_CarfaxMake_Out]:
+        """Lists the car makes carfax.com carries, with the id each search page uses."""
+
+    async def listModels(self, args: Prv_carfax_MakeArgs_In, /) -> list[Prv_carfax_CarfaxModel_Out]:
+        """Lists one make's models on carfax.com with how many are listed for sale."""
+
+    async def searchUsedCars(self, args: Prv_carfax_SearchUsedCarsArgs_In, /) -> Prv_carfax_CarfaxSearchResult_Out:
+        """Searches carfax.com used cars for sale by make and optional model: price, mileage,
+        CARFAX price badge, accident/owner history, dealer. Nationwide, first 24.
+        """
+
 class Prv_carlsgolfland(Protocol):
     """Carl's Golfland's golf-equipment catalog — search live inventory, read one product's
     real configurable options (hand, loft, shaft) with each combination's exact price and
@@ -159980,6 +160074,7 @@ class BowmarkProviders(Protocol):
     cardratings: Prv_cardratings
     careem: Prv_careem
     carepatrol: Prv_carepatrol
+    carfax: Prv_carfax
     carlsgolfland: Prv_carlsgolfland
     carmelrealtycompany: Prv_carmelrealtycompany
     carolefabrics: Prv_carolefabrics

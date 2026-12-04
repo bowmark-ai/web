@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,349 sites, generated 2026-12-04.
+# Every website Bowmark covers and the functions it has: 156,363 sites, generated 2026-12-04.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -2056,6 +2056,7 @@
 = a8616d82 compare_places#96c664ca fetch#e8d033af get_place#fd701082 get_ranking#5f47edb6 lookup_postcode#8e1e8c01 search#5b5f4dd2 search_places#3023a2ca
 = a89913c6 genshin_bulk_builds_export#03690cf0 genshin_character_build#465a1c97 genshin_character_tierlist#99a82ecf genshin_team_builder#465a1c97 hsr_character_build#0bc7e7e8 priority_data_snapshot#99a82ecf search_site#fcc4f666 tof_character_info#637454e3 wuthering_waves_character_build#42777fdf zenless_character_build#adaa6829
 = a89d59a3 getRentalDetail getRentalQuote searchRentals
+= a8c2390b search_telegram_directory#7fa68658
 = a8c2fb8d list_docs#99a82ecf read_doc#e4c793f0 search_docs#0a3028af
 = a8d75b88 browse_collections#cb43e8c8 get_product#16b05aeb get_water_analysis#0c13fd1e search_products#2ac245af search_similar_products#9ebe6778
 = a8e677e2 fetch#70507b29 flyra_add_conversation_note#cc947ac3 flyra_add_customer_contact#59763dc4 flyra_add_customer_note#d5da8248 flyra_add_customer_property#0d09613a flyra_add_employee_file#d02674b9 flyra_add_employees_to_onboarding#95851102 flyra_add_lead_note#e9184a83 flyra_add_review#3a8ec514 flyra_add_tag_to_customer#1effdd71 flyra_approve_estimate#488c4302 flyra_attach_customer_photo#8ef0afa9 flyra_attach_estimate_photo#8f1385e7 flyra_attach_file#d6d33a8c flyra_attach_job_photo#85f9b7ca flyra_book_appointment#c0d66661 flyra_bulk_delete#163e2c10 flyra_bulk_tag_customers#c5d5d476 flyra_bulk_update#6928b020 flyra_cancel_appointment#bc7b7d78 flyra_cancel_job#2909a759 flyra_cancel_job_series#ed1a2d61 flyra_cancel_scheduled_message#e3ae930c flyra_cancel_subscription#88460570 flyra_change_subscription_template#68933381 flyra_check_availability#bad0f2ad flyra_convert_customer_to_lead#f2bb1074 flyra_convert_estimate_to_invoice#78dda8e3 flyra_convert_lead#45f7044f flyra_create_customer#52c6225d flyra_create_customer_followup#88433c66 flyra_create_discount#84b1ebe9 flyra_create_equipment#efbd9b52 flyra_create_estimate#79e2e436 flyra_create_estimate_mockup#81693819 flyra_create_hour_preset#106c5824 flyra_create_invoice#c3e8826c flyra_create_job#243e4abb flyra_create_lead#fff846b2 flyra_create_quick_reply#3e1cf7fe flyra_create_subscription#d17715a8 flyra_create_subscription_plan#3f6d0503 flyra_deactivate_employee#4e263e96 flyra_decline_estimate#9a0c457d flyra_delete_conversation_note#ef93ec00 flyra_delete_customer_followup#2d3b2963 flyra_delete_customer_tag#53cc3ec8 flyra_delete_estimate#7ab3c79d flyra_delete_hour_preset#ecdbb0ab flyra_delete_invoice#68158be3 flyra_delete_job#7a7ae2d0 flyra_delete_quick_reply#f97b91a6 flyra_delete_subscription#8ea61341 flyra_disconnect_stripe#e8aa4574 flyra_edit_invoice#077bcdce flyra_edit_job_line_items#0a709732 flyra_edit_job_series#bcae979f flyra_export_conversation#5b35fb07 flyra_export_customers#20fce7aa flyra_export_estimates#6d75d306 flyra_export_jobs#5bb2f444 flyra_export_leads#a9460092 flyra_export_map_pins#28853770 flyra_export_payments#1411c3b8 flyra_export_reviews#0bf57d7c flyra_export_subscriptions#d50b0cd5 flyra_export_unpaid#20fce7aa flyra_find_open_slot#e9751a8c flyra_get_customer#d946fb95 flyra_get_customer_activity#9f306fef flyra_get_customer_balance#106799d3 flyra_get_employee_availability#6f64a500 flyra_get_employee_live_location#4e263e96 flyra_get_employee_stats#d3a7b899 flyra_get_estimate#7ab3c79d flyra_get_estimate_link#78dda8e3 flyra_get_invoice#68158be3 flyra_get_invoice_link#c3026518 flyra_get_job#44be2a9f flyra_get_job_series_scope#5f796e8e flyra_get_lead#45f7044f flyra_get_notification_preferences#f64c592b flyra_get_onboarding_progress#382b6100 flyra_get_payment_reminder_run#6984ff2b flyra_get_review#b276cf27 flyra_get_schedule#25f338eb flyra_get_sms_credits#f64c592b flyra_get_subscription_link#1327cbc8 flyra_get_thread#5a491261 flyra_import_customers#aeb0d03c flyra_import_jobs#c58c862c flyra_invite_employee#4940866e flyra_job_assign_employee#9d6cd11c flyra_job_unassign_employee#9ae22712 flyra_jobs_by_technician#62af6fdb flyra_lead_for_customer#6e4cebb8 flyra_link_lead_to_customer#b1248c1a flyra_list_appointments#d7d0c684 flyra_list_conversation_notes#b0ce9dcf flyra_list_conversations#09639773 flyra_list_customer_contacts#4a246947 flyra_list_customer_followups#4a246947 flyra_list_customer_properties#4a246947 flyra_list_customer_service_agreements#70f17c3d flyra_list_discounts#9e714f03 flyra_list_employee_files#f7c6fe54 flyra_list_employees#2582268d flyra_list_equipment#9e714f03 flyra_list_estimates#9a2a3b79 flyra_list_hour_presets#f64c592b flyra_list_invoices#bfb7fcdc flyra_list_job_photos#1904b9ba flyra_list_lead_sources#f64c592b flyra_list_leads#cf6d36f0 flyra_list_lines#f64c592b flyra_list_onboarding_progress#f64c592b flyra_list_organizations#99a82ecf flyra_list_pipelines#f64c592b flyra_list_quick_replies#f64c592b flyra_list_record_files#02eae0ea flyra_list_reviews#30f3c6ff flyra_list_services#f64c592b flyra_list_subscription_templates#6265c7e2 flyra_list_subscriptions#32947a7e flyra_list_tags#f64c592b flyra_list_unseen_conversation_notes#6994d261 flyra_list_voice_memos#57da2c24 flyra_log_job_complaint#4bb59e91 flyra_make_job_recurring#70fe386f flyra_mark_conversation_notes_seen#1844d408 flyra_mark_invoice_paid#1370c4eb flyra_mark_job_on_the_way#e056351e flyra_mark_thread_read#16fc1231 flyra_metrics#a3a15eb7 flyra_pause_subscription#5d57ff36 flyra_preview_payment_reminders#1808f036 flyra_reactivate_employee#4e263e96 flyra_reactivate_subscription#ec247407 flyra_remove_customer_contact#31f5ff50 flyra_remove_customer_property#31b34bbf flyra_remove_tag_from_customer#bc336630 flyra_repeat_employee_week#de0208d1 flyra_reply_to_thread#3dc1a8ed flyra_report#035b0ec4 flyra_report_gap#ef01c4a5 flyra_reschedule_appointment#44c966fb flyra_reschedule_job_series#ba9e2d89 flyra_resend_employee_invite#281a90b0 flyra_restore_job#42f02e71 flyra_resume_subscription#161929fe flyra_run_lead_automations#087c0d45 flyra_save_employee_hours#a183be2b flyra_schedule_callback#da1836ed flyra_search_customers#d5c2bf78 flyra_search_jobs#54a12cd1 flyra_search_messages#9d2a3d2c flyra_send_estimate#7ab3c79d flyra_send_estimate_to_customer#663d04a3 flyra_send_invoice#68158be3 flyra_send_invoice_to_customer#33376758 flyra_send_payment_reminders#51891b4b flyra_send_review_request#0b288484 flyra_send_sms#1c20fce5 flyra_send_subscription#a2ca66d1 flyra_set_employee_availability#6c574877 flyra_set_employee_bio#8d010b8b flyra_set_employee_email#39e3837e flyra_set_employee_file_expiry#408c34fc flyra_set_employee_live_location#16812e80 flyra_set_employee_name_and_color#6c54ed1d flyra_set_employee_phone#c74acc5e flyra_set_employee_photo#22fed0d5 flyra_set_employee_role#653e88be flyra_set_invoice_split_payment#fe803589 flyra_set_job_line_item_taxable#10a5bc9e flyra_set_job_line_item_upsell#0d925e01 flyra_set_notification_preference#f98d1b8c flyra_set_subscription_auto_charge#778e5e92 flyra_set_subscription_crew#c88feb3e flyra_set_subscription_salespeople#4394a805 flyra_transition_job_status#aa70012c flyra_undo_customer_import#4f511377 flyra_update_conversation_note#3d0053ea flyra_update_customer#b07728ed flyra_update_customer_contact#9f8a1e2e flyra_update_customer_followup#bc823cde flyra_update_customer_property#9d83f51a flyra_update_customer_tag#4b171bcc flyra_update_estimate#198503fd flyra_update_job#e66cecde flyra_update_lead_stage#878edab5 flyra_update_quick_reply#1336eeb4 flyra_update_subscription_agreement#5d4acfda flyra_update_subscription_amount#733be5d2 flyra_update_subscription_frequency#221c251b flyra_update_subscription_item_tax#0d343255 flyra_update_subscription_items#2c3540bf flyra_update_subscription_requirements#2274581e flyra_update_subscription_schedule#8dbae098 search#5dbc7eb6
@@ -2439,7 +2440,6 @@
 = c891bb20 create_manual_entry#acad09c5 delete_manual_entry#c7700100 get_account#fc4ff621 get_all_calendars#61cf13c1 get_events#31fee536 get_imported_calendars#8400c069 get_meeting_analytics#90960ce5 get_properties#786ead1f get_teams#77bb8d53 query_analytics#3c647a7f update_manual_entry#238c24c7
 = c8951ab5 subscribe_newsletter#8d257519
 = c8a71cfe findAgent getRentersQuote listDiscounts listPartnerCompanies
-= c8c499fd form_8da294c#3662fa16
 = c8d121d9 get_fix_suggestions#e06ce9dd get_issue#5248e5b2 get_plan_summary#a1fc30b2 get_solution_status#3f9be23a get_trend#2bb629ed list_issues#23864eb7 list_occurrences#c9769265 list_pages#c2ba9a2d list_plans#fa78c692 submit_solution#95daddaa
 = c8d3067d list_services#a6449078 show_case_studies#97c24883 show_contact_form#a6449078 show_services#a6449078
 = c9062aa2 estimate_sales_tax#c41286f2 estimate_sell#f0cf331f find_bullion#e1f15d6f find_gift#3be99ca7 get_buyback_price#b9b02850 get_deals#f8f52e56 get_market_news#24a8b68a get_mint_info#666465b4 get_policies#dafe75dc get_premiums#c3c7656a get_price_history#8f53ec31 get_product#466db10c get_spot_prices#7e50c2de get_store_info#c1f72b67 list_best_sellers#f8f52e56 list_new_arrivals#f8f52e56 plan_budget#fc4ef9b5 prepare_checkout_link#a165bf3d ratio_swap#fcd8ed62 search_products#d1951d14
@@ -2875,6 +2875,7 @@
 = ef79b916 analyze_price#31d75491 compare_products#651a1bf9 find_category#6bb4cc5c get_brand_products#1e3b7450 get_category_products#c549af94 get_deals#ca941aa7 get_price_history#35740164 get_product#38a4084f get_product_offers#f902ddf9 get_promo_codes#4cc00d4a get_similar_products#94930167 get_store#ded83899 get_store_deals#965f244d search_products#470befa0
 = ef9652e9 commerce_capabilities_read#daea6ffc commerce_cart_link_create#c1a4fafd commerce_catalog_search#ca98599e commerce_delivery_read#35950886 commerce_product_read#0517bcb7 commerce_routine_read#18a861db
 = ef9c1c69 casrai_ask#ca41db2e casrai_get_dictionary_term#35f5c264 casrai_get_nikolai_element#8fc1a90c casrai_lookup_credit_role#341ddc10 casrai_search_dictionary#f11ad212 casrai_search_nikolai#abbff6a4
+= efd55c95 getListing listMakes listModels searchUsedCars
 = f0022408 searchWebsite#e4decf9b
 = f039f727 listJobs
 = f054d0ed match_selective_feeder#caa8d1bd search_pickcrest#29ff3eb7
@@ -48729,6 +48730,7 @@ airgun-india.com	bb34c1bd
 airgun.at	a9af6443
 airgunexpress.co.uk	bb34c1bd
 airgunsource.ca	37007769
+airgunsource.com	da39a3ee
 airguntactical.com	4479a458
 airheadzllc.myshopify.com	a9af6443
 airifarm.myshopify.com	a9af6443
@@ -53574,6 +53576,7 @@ atlusmusic.myshopify.com	a9af6443
 atly.com	d815c918
 atlys.com	b4564743
 atlysmusic.myshopify.com	a9af6443
+atmakitchenware.com	da39a3ee
 atmakitchenware.fr	4479a458
 atmgsmtool.net	bb34c1bd
 atmoph-jp.myshopify.com	a9af6443
@@ -54838,6 +54841,7 @@ babyfashionindia.myshopify.com	a9af6443
 babyfoodestore.myshopify.com	a9af6443
 babyfoot.com.au	bb34c1bd
 babyforest.in	4479a458
+babyfresh.co	da39a3ee
 babygold.com	4479a458
 babygooutlet.com.br	da39a3ee
 babygorillacomics.myshopify.com	a9af6443
@@ -63386,6 +63390,7 @@ caretolearnstore.myshopify.com	a9af6443
 carews.ie	a9af6443
 carex.com	4479a458
 carezonex.com	da39a3ee
+carfax.com	efd55c95
 carfraefarm.com	bb34c1bd
 carfurnisher.com	4479a458
 cargen.com	bb34c1bd
@@ -74415,6 +74420,7 @@ drinkncbeer.myshopify.com	a9af6443
 drinknectar.com	da39a3ee
 drinkolipop.com	134ddf07
 drinkpanda.myshopify.com	a9af6443
+drinkprime.com	da39a3ee
 drinksanddeceptions.myshopify.com	a9af6443
 drinksasa.com	bb34c1bd
 drinksdrinks.lv	a9af6443
@@ -76800,6 +76806,7 @@ elitemoto.co.uk	bb34c1bd
 elitenutritionalproducts.com	bb34c1bd
 eliteperformanceaus.com	bb34c1bd
 eliteperfumes.cl	4479a458
+elitepipeiraq.com	da39a3ee
 eliteplanify.com	bb34c1bd
 eliteracefab.com	4479a458
 eliterahair.com	bb34c1bd
@@ -79894,6 +79901,7 @@ fareastflora.com	4479a458
 faredice.com	adfb8fef
 fareharbor.com	1bbdefaf
 farei-kennels.myshopify.com	a9af6443
+farer.com	da39a3ee
 farewellnachomamas.myshopify.com	a9af6443
 farfalla.ch	37007769
 farfalla.eu	da39a3ee
@@ -83901,6 +83909,7 @@ gabrielle-laroche.com	bb34c1bd
 gabrielletest.myshopify.com	61e64875
 gabrielsantiago.myshopify.com	a9af6443
 gabs.it	4479a458
+gabsbags.com	da39a3ee
 gabycharbachy.com	bb34c1bd
 gabydtsoft.myshopify.com	a9af6443
 gacbookstore.myshopify.com	a9af6443
@@ -85657,7 +85666,6 @@ gladys-flowers.myshopify.com	a9af6443
 glam-air.myshopify.com	a9af6443
 glam-box-vi.myshopify.com	a9af6443
 glam-fit-club.myshopify.com	a9af6443
-glam-moda.com	da39a3ee
 glam-out-clothes.myshopify.com	a9af6443
 glam42.co.il	4479a458
 glama.ai	3559d7ac
@@ -87299,7 +87307,6 @@ greatnessofoud.com	bb34c1bd
 greatoutdoors.ie	4479a458
 greatoutdoorsva.myshopify.com	a9af6443
 greatpassionplay.myshopify.com	a9af6443
-greatplacetowork.in	c8c499fd
 greatplainslandcompany.myshopify.com	a9af6443
 greats.com	da39a3ee
 greatshalom.org	bb34c1bd
@@ -88465,6 +88472,7 @@ haizcoffee.myshopify.com	a9af6443
 hajarafa.com	4479a458
 hajjandumrahguide.myshopify.com	a9af6443
 hajo-mode.com	da39a3ee
+hajo.app	da39a3ee
 hajverysolar.com	bb34c1bd
 hak4kidz.myshopify.com	a9af6443
 hak5.org	4479a458
@@ -99845,6 +99853,7 @@ klockor4you.nu	4479a458
 kloiadka.com	e029e283
 klondike-creek.myshopify.com	a9af6443
 klonescents.com	4479a458
+klopotek.com	da39a3ee
 klopotek.de	da39a3ee
 klosk.myshopify.com	a9af6443
 klosterfelde-edition.myshopify.com	a9af6443
@@ -116499,6 +116508,7 @@ novisono.myshopify.com	a9af6443
 novita.ai	4ea95a1f
 novita.com	4479a458
 novitagifts.com.au	bb34c1bd
+novitasceviri.com	da39a3ee
 novitastranslations.com	da39a3ee
 novitaswines.co.uk	bb34c1bd
 novo-sales.myshopify.com	a9af6443
@@ -117782,6 +117792,7 @@ olivemountantiques.co.uk	bb34c1bd
 olivenorma.com	4479a458
 olivenzauber.de	37007769
 oliveoillovers.com	4479a458
+oliveplanet.in	da39a3ee
 oliver-friends.myshopify.com	a9af6443
 oliver-furniture.myshopify.com	a9af6443
 oliveragro.com	bb34c1bd
@@ -125024,6 +125035,7 @@ psychologieetserenite.com	da39a3ee
 psychology-junkie.myshopify.com	a9af6443
 psychologymelbourne.myshopify.com	a9af6443
 psychonauticsplug.com	bb34c1bd
+psychopathicrecords.com	da39a3ee
 psychopathicvault.com	da39a3ee
 psychoskull.co.za	bb34c1bd
 psychprep.com	685e74a3
@@ -142512,6 +142524,7 @@ tastyrecords.co.uk	bb34c1bd
 tastythc.ca	bb34c1bd
 tatamifightwear.com	4479a458
 tatamiya-kanai.myshopify.com	a9af6443
+tatanutrikorner.com	da39a3ee
 tatasimplybetter.com	4479a458
 tatcha.com	9cc975fe
 tate-17283.myshopify.com	a9af6443
@@ -143078,6 +143091,7 @@ telecom4good.org	bb34c1bd
 telecominfraproject.com	685e74a3
 telefonika.com	8b50d914
 telefunken-elektroakustik.com	da39a3ee
+telegram-groups.com	a8c2390b
 telegrama-cultural.myshopify.com	a9af6443
 telegramme.myshopify.com	a9af6443
 telegramvpn.org	723823cc
@@ -158952,6 +158966,7 @@ zerezes.com.br	4479a458
 zerico.myshopify.com	a9af6443
 zero-clothing-music.myshopify.com	a9af6443
 zero-energyplans.com	bb34c1bd
+zero-g.co.uk	da39a3ee
 zero-knowledge-infinite-trust.myshopify.com	a9af6443
 zero-potential.com	da39a3ee
 zero-restriction-ltd.myshopify.com	a9af6443
