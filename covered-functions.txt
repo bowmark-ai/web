@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,158 sites, generated 2026-12-04.
+# Every website Bowmark covers and the functions it has: 156,163 sites, generated 2026-12-04.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -61988,7 +61988,6 @@ by-marlena.myshopify.com	a9af6443
 by-martha-sierra.myshopify.com	a9af6443
 by-mary-with-love.myshopify.com	a9af6443
 by-milash.myshopify.com	a9af6443
-by-night.fr	da39a3ee
 by-t-spruill.myshopify.com	a9af6443
 by-the-cup.myshopify.com	a9af6443
 by-the-sea-salt.myshopify.com	a9af6443
@@ -74825,6 +74824,7 @@ dungeonsanddice.nl	bb34c1bd
 dunia.com.bd	bb34c1bd
 duniaalosra.com	da39a3ee
 duniaorganic.com	bb34c1bd
+dunked.com	da39a3ee
 dunkelreeds.myshopify.com	a9af6443
 dunkinrunsonmerch.com	4479a458
 dunlaphatcherypoultry.com	bb34c1bd
@@ -76899,6 +76899,7 @@ ellusionist.com	4479a458
 ellyrose.com	4479a458
 elma-lingerie.myshopify.com	a9af6443
 elmasryaitaly.com	bb34c1bd
+elmbiosciences.com	da39a3ee
 elmeco-shop.myshopify.com	a9af6443
 elmercadomx.com	e029e283
 elmerguitar.myshopify.com	a9af6443
@@ -101663,6 +101664,7 @@ latercase.com	4479a458
 latest-revival.myshopify.com	a9af6443
 latestbuy.at	4479a458
 latestbuy.be	4479a458
+latestbuy.ch	da39a3ee
 latestbuy.com	4479a458
 latestbuy.com.au	4479a458
 latestbuy.de	4479a458
@@ -111235,6 +111237,7 @@ momo-taos.myshopify.com	a9af6443
 momohand.myshopify.com	a9af6443
 momondo.com	44b29086
 momosports.ca	37007769
+momotarojeans.com	da39a3ee
 momoxbooks.com	8b50d914
 momoxfashion.com	4479a458
 moms-across-america.myshopify.com	a9af6443
@@ -120307,6 +120310,7 @@ partsology.com	4479a458
 partsonly.ca	bb34c1bd
 partsphoenix.com	4479a458
 partspick.in	a9af6443
+partspioneer.ca	da39a3ee
 partspluguk.co.uk	bb34c1bd
 partspro.ph	da39a3ee
 partstoday.com	4479a458
@@ -129858,6 +129862,7 @@ rstore.it	37007769
 rsua.org.uk	bb34c1bd
 rsufbi-sw.myshopify.com	a9af6443
 rsvlts.com	8b50d914
+rsvp-paris.com	da39a3ee
 rsvp.com	bb34c1bd
 rsvpparty.com	bb34c1bd
 rszevar.com	da39a3ee

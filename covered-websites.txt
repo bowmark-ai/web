@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,158 sites, generated 2026-12-04.
+# Every website Bowmark covers: 156,163 sites, generated 2026-12-04.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -58933,7 +58933,6 @@ by-marlena.myshopify.com	BY MARLENA	10
 by-martha-sierra.myshopify.com	Martha Sierra Terre & Beauté	10
 by-mary-with-love.myshopify.com	By Mary With Love	10
 by-milash.myshopify.com	Milash	10
-by-night.fr	by-night.fr	3
 by-t-spruill.myshopify.com	By T. Spruill	10
 by-the-cup.myshopify.com	By The Cup	10
 by-the-sea-salt.myshopify.com	By The Sea Salt LLC	10
@@ -71770,6 +71769,7 @@ dungeonsanddice.nl	Dungeons & Dice	6
 dunia.com.bd	Dunia.com.BD	6
 duniaalosra.com	duniaalosra.com	16
 duniaorganic.com	Dunia Organic	6
+dunked.com	dunked.com	7
 dunkelreeds.myshopify.com	Dunkel Reeds	10
 dunkinrunsonmerch.com	dunkinrunsonmerch.com	14
 dunlaphatcherypoultry.com	Dunlap Hatchery Poultry	6
@@ -73844,6 +73844,7 @@ ellusionist.com	ellusionist.com	14
 ellyrose.com	ellyrose.com	14
 elma-lingerie.myshopify.com	Elma Lingerie	10
 elmasryaitaly.com	EL MASRYA ITALY STORE	6
+elmbiosciences.com	elmbiosciences.com	14
 elmeco-shop.myshopify.com	Elmeco E-Shop	10
 elmercadomx.com	elmercadomx.com	1
 elmerguitar.myshopify.com	Elmer Guitar	10
@@ -77212,7 +77213,7 @@ fear-not-merch.myshopify.com	Legin Brand	10
 fear-scream-park.myshopify.com	FEAR Scream Park	10
 fearless-nfluence.myshopify.com	The Fearless Shop	10
 fearlessfibers.com	Fearless Fibers	6
-fearnottarantulas.com	fearnottarantulas.com	1
+fearnottarantulas.com	fearnottarantulas.com	16
 fearofgod.com	fearofgod.com	16
 fearrington.com	fearrington.com	14
 fearrington.myshopify.com	Fearrington Village	10
@@ -80544,7 +80545,7 @@ furnituremanila.com.ph	Furniture Manila	6
 furnituremaxx.myshopify.com	Furnituremaxx	10
 furniturenewshop.myshopify.com	furniturenewshop	10
 furniturenlighting.com.au	Furniture 'n Lighting	6
-furnitureone.net	furnitureone.net	1
+furnitureone.net	furnitureone.net	14
 furnitureonlineshop.myshopify.com	Furnitureonlineshop	10
 furniturepeople.ro	Furniture People	6
 furnitureplaceusa.com	furnitureplaceusa.com	14
@@ -95193,7 +95194,7 @@ kate-obrien-art.myshopify.com	Kate O'Brien Art	10
 kate-sydney-jewelry.myshopify.com	Kate Sydney Jewelry	10
 kate-warby-designs-5783.myshopify.com	Kate Warby Designs	10
 kateandwendy.com	kateandwendy.com	14
-katebackdrop.com	katebackdrop.com	1
+katebackdrop.com	katebackdrop.com	14
 katebackdrop.de	katebackdrop.de	14
 katebackdrop.fr	katebackdrop.fr	14
 katedowneyart.myshopify.com	Kate Downey Art	10
@@ -97150,7 +97151,7 @@ kossdesign.com	kossdesign.com	1
 kostazul.com	kostazul.com	14
 kosterkeunen.com	Koster Keunen	6
 kosthafoods.com	KosthaFoods	6
-kostuempalast.de	kostuempalast.de	1
+kostuempalast.de	kostuempalast.de	14
 kosuron.myshopify.com	丸五産業株式会社	10
 kosyachts.myshopify.com	Kosyachts	10
 kotaronukaga.myshopify.com	kotaronukaga	10
@@ -98608,6 +98609,7 @@ latercase.com	latercase.com	14
 latest-revival.myshopify.com	Latest Revival	10
 latestbuy.at	latestbuy.at	14
 latestbuy.be	latestbuy.be	14
+latestbuy.ch	latestbuy.ch	14
 latestbuy.com	latestbuy.com	14
 latestbuy.com.au	latestbuy.com.au	14
 latestbuy.de	latestbuy.de	14
@@ -108180,6 +108182,7 @@ momo-taos.myshopify.com	Momo Taos	10
 momohand.myshopify.com	momohand	10
 momondo.com	Momondo	3
 momosports.ca	momosports.ca	16
+momotarojeans.com	momotarojeans.com	14
 momoxbooks.com	momoxbooks.com	1
 momoxfashion.com	momoxfashion.com	14
 moms-across-america.myshopify.com	Moms Across America	10
@@ -117252,6 +117255,7 @@ partsology.com	partsology.com	14
 partsonly.ca	PARTS ONLY CANADA	6
 partsphoenix.com	partsphoenix.com	14
 partspick.in	PARTSPICK.IN	10
+partspioneer.ca	partspioneer.ca	14
 partspluguk.co.uk	Parts Plug UK LTD	6
 partspro.ph	partspro.ph	14
 partstoday.com	partstoday.com	14
@@ -126803,6 +126807,7 @@ rstore.it	rstore.it	16
 rsua.org.uk	Royal Society of Ulster Architects	6
 rsufbi-sw.myshopify.com	My Store	10
 rsvlts.com	rsvlts.com	16
+rsvp-paris.com	rsvp-paris.com	16
 rsvp.com	RSVP	6
 rsvpparty.com	RSVP Party Rentals	6
 rszevar.com	rszevar.com	14
@@ -133435,7 +133440,7 @@ smartitnetwork.com	Smart it network	6
 smartiv.com.au	Smartiv	6
 smartkhareedar.com	smartkhareedar.com	14
 smartkioskitaly.com	Smartkiosk Italy	6
-smartkoshk.com	smartkoshk.com	1
+smartkoshk.com	smartkoshk.com	16
 smartlagning-butik.myshopify.com	Smartlagning AB	10
 smartless.com	smartless.com	10
 smartline-shop24.myshopify.com	Smartline 24 Shop	10
@@ -143295,7 +143300,7 @@ thesaltpressshop.myshopify.com	The Salt Press	10
 thesaltworkscompany.com	thesaltworkscompany.com	14
 thesaltyheifer.myshopify.com	The Salty Heifer, Co.	10
 thesansasyonel.com	thesansasyonel.com	32
-thesapphirerow.com	thesapphirerow.com	1
+thesapphirerow.com	thesapphirerow.com	14
 thesarkycow.myshopify.com	TheSarkyCow	8
 thesassystitch.myshopify.com	The Sassy Stitch	10
 thesatanictemple.com	thesatanictemple.com	1
