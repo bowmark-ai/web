@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,159 sites, generated 2026-12-04.
+# Every website Bowmark covers and the functions it has: 156,158 sites, generated 2026-12-04.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -51,6 +51,7 @@
 = 04607aef getPreorderMenu listPickupSlots
 = 047590ea analyze_token_risk#f035ea0d api_get#776f8dec cancel_job#a4a0efe1 check_domain#20b5b01a check_scam#b36ce12d decode_xrpl#9ef6966e delete_note#56ba2d57 describe_bot_activity#f2261cbb explain_result_code#fce19465 find_arb_pairs#f035ea0d find_sandwich_attacks#8142a2d9 find_snipers#1046bd25 find_wallets#0fbd5fe8 fund_testnet_account#73f6007b get_account_ancestry#f303696b get_account_info#b36ce12d get_account_nfts#b36ce12d get_account_objects#40a72837 get_account_transactions#8c4eac38 get_account_trustlines#6845db7d get_amm_pools#ce2f1c30 get_api_docs#13173235 get_cex_cashouts#727b363f get_creator_activity#f035ea0d get_crypto_market#4f6dc343 get_escrows#237e3149 get_exit_liquidity#561ee877 get_fear_greed_index#cba54f13 get_frozen_lines#f035ea0d get_funding_rates#b74ef83e get_global_stats#a6449078 get_holder_clusters#d12fa798 get_holder_cohorts#32240b0c get_holder_graph#795fc437 get_holder_overlap#70174ce0 get_holders#5f746e5e get_issuer_actions#7bfcc90e get_job#2d6d9071 get_liquidations#31c29a90 get_lp_positions#b36ce12d get_macro_indicators#2c3d6857 get_network_activity#7c0cb54e get_new_launches#f2fc5a0a get_news#91fb61d1 get_nft_activity#00e36af6 get_nft_collection#f6848890 get_nft_offers#b36ce12d get_offramp#f2261cbb get_ohlc#eb566c63 get_oracle_prices#72f9cbce get_orderbook#25bbc0ed get_payment_flows#727b363f get_prediction_markets#6af1bdf3 get_protocol_rules#2d3c1292 get_related_projects#f035ea0d get_social_mentions#bba4d940 get_swap_quote#f1d4cf41 get_testnet#a6449078 get_token#62eb75af get_token_analytics#f035ea0d get_token_flow#f035ea0d get_token_pairs#f035ea0d get_tokens_by_category#1268c0de get_top_movers#ab48d148 get_top_traders#6f3af4f5 get_trade_brief#64e3e486 get_trader_rotations#78e8c050 get_trades#f1b683c5 get_transaction#9aa8b3ed get_trending_tokens#c8bf46c6 get_validators#06f2c2f8 get_wallet_pnl#b36ce12d get_wallet_risk#b36ce12d get_wash_trading#b24fb37f get_whale_activity#21e547fe get_xrp_distribution#13bfe2cd identify_token_operator#f035ea0d identify_wallet_owner#153d88b4 pick_giveaway_winners#e5b31db6 recall_notes#641d61df run_script#75110fea save_note#fce3d977 scan_tweet_addresses#d148986d search_forum_posts#f8cee852 search_rippled_source#b66185ee search_tokens#d75fc3cb search_x#2f0bdf1b search_xrpl_docs#de59a984 xrpl_command#3bad0ae7
 = 0476c260 getFond searchFonds
+= 04c67fe6 findCongregations findMeetings getArticle getBibleVerses getCongregation getDailyText getMediaItem getMeetingWorkbook getMemorialInfo getPublicationDownloads getStudyNotes getTranscript getWatchtowerStudy listBethelTours listBibleBooks listLanguages listMedia listMediaCategories listNews listPublications listWhatsNew search
 = 04e4243b get_product#1a87d403 get_product_reviews#67c9bff0 get_products#0fafc767 search_product_analogs#35b4ee04 search_products#f4fcd250 submit_request_summary#8cf0b238
 = 04f1e4e6 query_docs_filesystem_site_gpt_docs#1c279d62 search_site_gpt_docs#d5bf627d submit_feedback#7fd329e5
 = 05084f2a search_products#bd5c6647 subscribe_newsletter#83f7a07f
@@ -928,7 +929,6 @@
 = 4b40a767 search#720884fe
 = 4b5ca653 gravity_ad_report#a2c14e08 gravity_create_app#60741cb2 gravity_creative_report#d0967946 gravity_open_app_list#4e208a26 gravity_search_ad_metrics#9838ec64 gravity_search_creative_metrics#8671d52e gravity_search_user_information_fields#c908caf2 gravity_user_information_report#012438bd gravity_user_order_report#5e546f10
 = 4b604bb4 get_recipe#967c7d45 list_allergens#daea6ffc list_tags#9e5a4e67 random_recipe#a11baa83 scale_recipe#7d84ab67 search_recipes#e97e5b71 suggest_recipe#bc1faa5a videos_wanted#7e017df6 what_can_i_make#bfa7b94c
-= 4b853190 browseFilms film getFilmReviews getFilmStats getList getOwnAccount getPerson getReview getWatchlist listFollowers listFollowing listFriendsActivity listMemberLikes listMemberLists listMemberReviews memberDiary memberFilms searchFilms searchLists searchMembers
 = 4ba573b2 create_checkout#bc1e288e get_checkout#635df1c4 list_products#daea6ffc read_page#e842e3f3 search_pages#a453b59c site_info#daea6ffc
 = 4baead79 get_listing#42770d8a get_shop#bf836e67 list_categories#b08309d6 search_listings#808a7f27 search_videos#d5b0c532 trending#5b36569c
 = 4baffd30 search_catalog#1aaa11f1
@@ -1899,7 +1899,6 @@
 = 9b785071 listCategories searchProducts
 = 9b8a7dad checkStock getFrame priceLensConfig searchFrames
 = 9b8ad363 ask_business#34ea17b9 check_compatibility#105b93a0 find_by_space#8fd388a3 find_compatible#432eda3b get_order_status#03bb30bd get_product#5a823c22 lookup_catalog#8bc76cd8 search_catalog#20ccfffa
-= 9be78c12 findCongregations getArticle getBibleVerses getCongregation getDailyText getMediaItem getMeetingWorkbook getPublicationDownloads getStudyNotes getTranscript getWatchtowerStudy listBibleBooks listLanguages listMedia listMediaCategories listNews listPublications listWhatsNew search
 = 9bfb6800 query_docs_filesystem_nango_docs#1c279d62 search_nango_docs#58af85d0 submit_feedback#7fd329e5
 = 9c1e7d6a browseTag favouriteDeviation getComments getDailyDeviations getDeviation getNotifications getRelatedDeviations getUserFavourites getUserGallery getUserPosts getUserProfile getUserWatchers getWatchFeed listGalleryFolders listNotes postComment searchDeviations searchShop sendNote submitDeviation suggestTags unfavouriteDeviation unwatchUser updateDeviation updateProfile watchUser
 = 9c28700a check_availability#44e05795 get_booking_link#56a51bb4 register_fare_alert#ca8869ea search_routes#617a1862
@@ -2139,7 +2138,6 @@
 = aec25863 getSparePartsDocuments searchPlaygroundSpareParts searchProduct
 = af275302 enrich_by_email#c5bb0e4e enrich_by_linkedin#03b28935 validate_email#64b098fc
 = af2d3272 get_driving_route#bd4d4002
-= af32c904 analyze_tickets#70ff5cd6 generate_machine_report#89d8542d generate_ticket_list_report#36510f16 generate_ticket_report#11ebcc1c get_asset_details#88ac38fd get_machine_details#89d8542d get_machines_outdated_agent#fbec2b03 get_my_ticket_details#869c27b1 get_my_tickets#f3774089 get_recent_machines#be18062e get_recent_tickets#4e7eaedf get_ticket_details#1490d376 search_assets#a3732d64 search_machines#fe1dafb8 search_tickets#872c4696
 = af389e99 get_adverse_findings#b5f18624 get_budget_exposure#b5f18624 get_company#98c69261 get_coverage#b5f18624 get_defense_budget#b7c40ef5 get_financials#b5f18624 get_ownership_and_control#b5f18624 get_past_performance#b5f18624 search_companies#5d7fae62
 = af501afe ask_business#5c396c6f buildPackHandoff cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getPackOptions get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listBundlePacks lookup_catalog#1b7541e7 lookup_locations#bcfc1803 search_catalog#00f04bbe search_locations#461c84b1 update_cart#e19c1555 update_checkout#7c15eb83
 = af6dfd8f get_company#5de2481f get_company_filings#b2a77adf get_company_officers#d0d2f38e search_companies#653f3241 search_officers#393875a4
@@ -2440,6 +2438,7 @@
 = c83c7a99 get_catalog_items#3aa7e716 get_page#f0f25e7d list_catalog_filters#87585276 search_catalog#cf4905cc search_content#b3a2863e
 = c891bb20 create_manual_entry#acad09c5 delete_manual_entry#c7700100 get_account#fc4ff621 get_all_calendars#61cf13c1 get_events#31fee536 get_imported_calendars#8400c069 get_meeting_analytics#90960ce5 get_properties#786ead1f get_teams#77bb8d53 query_analytics#3c647a7f update_manual_entry#238c24c7
 = c8951ab5 subscribe_newsletter#8d257519
+= c8971f72 addToWatchlist browseFilms film getFilmReviews getFilmStats getList getOwnAccount getPerson getReview getWatchlist listFollowers listFollowing listFriendsActivity listMemberLikes listMemberLists listMemberReviews memberDiary memberFilms removeFromWatchlist searchFilms searchLists searchMembers
 = c8a71cfe findAgent getRentersQuote listDiscounts listPartnerCompanies
 = c8c499fd form_8da294c#3662fa16
 = c8d121d9 get_fix_suggestions#e06ce9dd get_issue#5248e5b2 get_plan_summary#a1fc30b2 get_solution_status#3f9be23a get_trend#2bb629ed list_issues#23864eb7 list_occurrences#c9769265 list_pages#c2ba9a2d list_plans#fa78c692 submit_solution#95daddaa
@@ -97567,7 +97566,7 @@ jvzshop.com	4479a458
 jw-macklin.myshopify.com	a9af6443
 jw-oomiya.co.jp	4479a458
 jw-shirtworks.myshopify.com	a9af6443
-jw.org	9be78c12
+jw.org	04c67fe6
 jw02g9-ss.myshopify.com	a9af6443
 jw1qvq-z5.myshopify.com	a9af6443
 jwanderson.com	37007769
@@ -102743,7 +102742,7 @@ letstalkshit.myshopify.com	a9af6443
 letstikitiki.myshopify.com	a9af6443
 lettashopping.myshopify.com	a9af6443
 letterboards-uk.myshopify.com	a9af6443
-letterboxd.com	4b853190
+letterboxd.com	c8971f72
 letterdrop.com	da39a3ee
 lettered-glass.myshopify.com	a9af6443
 letterfest.com	4479a458
@@ -141469,7 +141468,6 @@ swissherb.myshopify.com	a9af6443
 swissklip.com	bb34c1bd
 swissknifeshop.com	4479a458
 swissmadison.com	4479a458
-swissmem.ch	af32c904
 swissmilitaryindia.com	4479a458
 swissmiss.pk	da39a3ee
 swissoneshop.myshopify.com	a9af6443

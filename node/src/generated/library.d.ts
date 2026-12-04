@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 78e2d1aa3088d8eb4b3c83ab58fb029dbb23ccbfe6861b4423ca604a14223b50
-// 103 capabilities, 1083 providers, 6780 typed functions, 20 refused.
+// Manifest version: 30e74b4389e1aaea50ab6dc952c1d5c3cd433327e868bb1b2def2c15434f47c1
+// 103 capabilities, 1083 providers, 6785 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -71169,7 +71169,7 @@ interface HealthcareSourceJob {
 
 interface HealthcareSourceBoard {
   boardUrl: string; // e.g. "https://umcelpasocareers.hctsportals.com/jobs/search"
-  total: number; // jobs read: the portal prints no match count
+  total: number; // matches: the Position Manager count; jobs read on a hctsportals.com portal
   jobs: HealthcareSourceJob[];
   warnings: string[];
 }
@@ -71181,15 +71181,17 @@ interface HealthcareSourceListOptions {
 
   /**
    * Open jobs on a hospital's HealthcareSource career portal (the {name}.hctsportals.com boards,
-   * e.g. UMC El Paso) — title, location, posted day, facility and apply link, live off the
-   * portal's own search page.
+   * e.g. UMC El Paso, and the older pm.healthcaresource.com/CS/{name} Position Manager boards,
+   * e.g. CaroMont Health) — title, location, posted day, facility and apply link, live off the
+   * portal's own search page or search API.
    */
   interface Unit {
     /**
-     * Open jobs on one HealthcareSource portal, live, 25 a page until `maxJobs` (default 500).
-     * `company` is the portal URL ("https://umcelpasocareers.hctsportals.com/jobs/search");
-     * `query` is the portal's keyword search. Throws, caller-fixable, when the host is not a
-     * hctsportals.com portal.
+     * Open jobs on one HealthcareSource portal, live, until `maxJobs` (default 500). `company` is
+     * the portal URL: a {tenant}.hctsportals.com portal
+     * ("https://umcelpasocareers.hctsportals.com/jobs/search", 25 a page) or an older Position
+     * Manager one ("https://pm.healthcaresource.com/CS/caromont", one search call); `query` is the
+     * portal's keyword search. Throws, caller-fixable, when the URL is neither.
      */
     listJobs(company: string, options: HealthcareSourceListOptions): Promise<HealthcareSourceBoard>;
   }
@@ -81061,6 +81063,60 @@ interface JwNewsArgs {
   region?: string; // region slug from a story url, e.g. russia
 }
 
+interface JwFindMeetingsArgs {
+  latitude: number;
+  longitude: number;
+  radiusKm?: number; // 1-50, default 5
+}
+
+interface JwMeetingPlace {
+  id: string;
+  latitude: number;
+  longitude: number;
+  distanceMeters: number | null;
+  meetings: JwMeeting[]; // congregations meeting at this place
+}
+
+interface JwMeeting {
+  id: string;
+  name: string; // the congregation, e.g. South Brooklyn Spanish - New York NY (USA)
+  address: string;
+  phone: string;
+  isPrivateHome: boolean;
+  midweekDay: number | null; // 0 = Sunday … 6 = Saturday
+  midweekTime: string; // 24-hour HH:MM
+  weekendDay: number | null; // 0 = Sunday … 6 = Saturday
+  weekendTime: string; // 24-hour HH:MM
+}
+
+interface JwMemorialInfo {
+  memorialDate: string; // YYYY-MM-DD
+  isAvailable: boolean; // whether Memorial locations can be looked up yet
+  availabilityDays: number; // days until lookup opens
+}
+
+interface JwBethelToursArgs {
+  country?: string; // slug from locations, e.g. united-states-america
+}
+
+interface JwBethelTours {
+  locations: JwTourLocation[];
+  tour: JwTourPage | null; // null unless country was given
+}
+
+interface JwTourLocation {
+  name: string;
+  slug: string; // pass as country to listBethelTours
+  url: string;
+}
+
+interface JwTourPage {
+  country: string;
+  questions: { question: string; answer: string }[]; // the tour FAQ: reservations, arrival time, changes
+  reservationLinks: { label: string; url: string }[];
+  sites: { name: string; address: string; phone: string; mapUrl: string }[]; // each branch or visitor site in the country
+}
+
 interface JwCongregationSearchArgs {
   name: string; // part of the congregation name, 2-80 characters
 }
@@ -81098,6 +81154,26 @@ interface JwParentArgs {
      * label, teaser and link.
      */
     listWhatsNew(): Promise<JwStory[]>;
+
+    /**
+     * Locations that offer Bethel (branch office) tours. With a country slug it also returns that
+     * country's tour questions and answers, reservation links, and each site's address, phone and
+     * map link.
+     */
+    listBethelTours(args: JwBethelToursArgs): Promise<JwBethelTours>;
+
+    /**
+     * Find congregation meetings near coordinates: places with each congregation's name, address,
+     * phone and midweek and weekend meeting day and time. Takes latitude, longitude and an
+     * optional radiusKm (1-50, default 5).
+     */
+    findMeetings(args: JwFindMeetingsArgs): Promise<JwMeetingPlace[]>;
+
+    /**
+     * The date of the next annual Memorial of Jesus' death, and whether finding a local Memorial
+     * location is open yet.
+     */
+    getMemorialInfo(): Promise<JwMemorialInfo>;
 
     /**
      * Search the meeting finder for congregations by name (e.g. Brooklyn): id, name and
@@ -84863,6 +84939,11 @@ interface LetterboxdActivity {
   isReview: boolean;
 }
 
+interface LetterboxdWatchlistChange {
+  filmSlug: string;
+  action: "added" | "removed";
+}
+
 interface LetterboxdFilmStats {
   slug: string;
   url: string;
@@ -85037,6 +85118,19 @@ interface LetterboxdFilmStats {
      * pauses the run for a sign-in when there is none); { limit } caps rows (default 30, max 100).
      */
     listFriendsActivity(args: {limit?: number}, opts?: ConnectionOption): Promise<{ results: LetterboxdActivity[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+
+    /**
+     * Adds a film to the signed-in caller's own Letterboxd watchlist — { slug: "parasite-2019" }
+     * (the slug `film` and the search functions return). Signed-in only (it pauses the run for a
+     * sign-in when there is none); adding a film already on the list is not an error.
+     */
+    addToWatchlist(args: {slug: string}, opts?: ConnectionOption): Promise<LetterboxdWatchlistChange>;
+
+    /**
+     * Removes a film from the signed-in caller's own Letterboxd watchlist — { slug:
+     * "parasite-2019" }. Signed-in only (it pauses the run for a sign-in when there is none).
+     */
+    removeFromWatchlist(args: {slug: string}, opts?: ConnectionOption): Promise<LetterboxdWatchlistChange>;
 
     /**
      * Reads WHO is signed in on the saved letterboxd login: the account's username, its membership

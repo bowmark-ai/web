@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 78e2d1aa3088d8eb4b3c83ab58fb029dbb23ccbfe6861b4423ca604a14223b50
-// 6752 checked, 20 unchecked.
+// Manifest version: 30e74b4389e1aaea50ab6dc952c1d5c3cd433327e868bb1b2def2c15434f47c1
+// 6757 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "78e2d1aa3088d8eb4b3c83ab58fb029dbb23ccbfe6861b4423ca604a14223b50",
+  "version": "30e74b4389e1aaea50ab6dc952c1d5c3cd433327e868bb1b2def2c15434f47c1",
   "units": {
     "address_validation": {
       "defs": {
@@ -98811,7 +98811,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listJobs": "c7a9d6954ef32b07"
+        "listJobs": "ca733941f3ab6f03"
       }
     },
     "providers.heatherwood": {
@@ -112836,6 +112836,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "JwBethelToursArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "country",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "JwCategoryArgs": {
           "k": "object",
           "props": [
@@ -112879,6 +112891,32 @@ export const VALIDATORS: ValidatorTable = {
               "name": "date",
               "schema": {
                 "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "JwFindMeetingsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "latitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "longitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "radiusKm",
+              "schema": {
+                "k": "number"
               },
               "optional": true
             }
@@ -113059,6 +113097,27 @@ export const VALIDATORS: ValidatorTable = {
           }
         ],
         "listWhatsNew": [],
+        "listBethelTours": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "JwBethelToursArgs"
+            },
+            "optional": false
+          }
+        ],
+        "findMeetings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "JwFindMeetingsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getMemorialInfo": [],
         "findCongregations": [
           {
             "name": "args",
@@ -113213,25 +113272,28 @@ export const VALIDATORS: ValidatorTable = {
         "listLanguages": []
       },
       "digests": {
-        "listNews": "87ef01da892d51f7",
-        "listWhatsNew": "55c055912f6cb4b5",
-        "findCongregations": "5cdc12f969f6509b",
-        "getCongregation": "123b6f983647fee9",
-        "listPublications": "91556ce083a738ad",
-        "getDailyText": "f3bb2475c4bed3a6",
-        "getMeetingWorkbook": "fb8244e18b762b71",
-        "getWatchtowerStudy": "d38ce30afa757228",
-        "getPublicationDownloads": "f2ca2eca1dca3d28",
-        "getArticle": "8bb7607e63ecbf41",
-        "getTranscript": "08ea84f2bf072309",
-        "getStudyNotes": "9b5b854116d7b01f",
-        "getBibleVerses": "0eea59bd181ebc79",
-        "listBibleBooks": "2ad5d4cca7532552",
-        "getMediaItem": "a4b35d313d6952a6",
-        "listMedia": "8b566de238544d85",
-        "listMediaCategories": "912e0227a660bf8a",
-        "search": "9e4b35146115c746",
-        "listLanguages": "28c7f3506b5da699"
+        "listNews": "293fec74863d86c7",
+        "listWhatsNew": "5637e61b85e0ec65",
+        "listBethelTours": "ca33e8e5863a5c5c",
+        "findMeetings": "1ce869ab49ab6e9b",
+        "getMemorialInfo": "50f5944c486fb23e",
+        "findCongregations": "e35eff91009ca246",
+        "getCongregation": "f128dc3d6c89f343",
+        "listPublications": "4738d949a9567f30",
+        "getDailyText": "e6eb67beec13469a",
+        "getMeetingWorkbook": "98a4e797e15287f4",
+        "getWatchtowerStudy": "f1436038f1625300",
+        "getPublicationDownloads": "206139f58f24be98",
+        "getArticle": "23a8ed14d1b94a6f",
+        "getTranscript": "62fe44d5cc14a5d2",
+        "getStudyNotes": "fbe0adfe01b98dd6",
+        "getBibleVerses": "889f895608803f3f",
+        "listBibleBooks": "efa070f021c9b08d",
+        "getMediaItem": "37b19d3de6f62cc0",
+        "listMedia": "0c10e5f0944ad42d",
+        "listMediaCategories": "351a69bb746ca910",
+        "search": "5d7881809dde3a5d",
+        "listLanguages": "7adba673ef68ddc3"
       }
     },
     "providers.kaggle_com": {
@@ -119883,6 +119945,74 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "addToWatchlist": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "slug",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "removeFromWatchlist": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "slug",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "getOwnAccount": [
           {
             "name": "opts",
@@ -119999,29 +120129,31 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "film": "717daea5056b1baf",
-        "memberFilms": "da02b44faac8e8ad",
-        "searchFilms": "78b0e1289e51524c",
-        "searchMembers": "0821c887de8a4a8e",
-        "searchLists": "c09f5d1f2c95f916",
-        "getList": "1840075739f5e389",
-        "getFilmReviews": "c29c036ef81cc06d",
-        "listMemberReviews": "a0eebf15f3a891c4",
-        "listMemberLists": "5dc743f161fb3729",
-        "getReview": "d77795c7adfcdf31",
-        "getFilmStats": "2027a941fef1b665",
-        "getPerson": "bf49ac2c47d17195",
-        "listFollowers": "d34a6a43352e3fcf",
-        "listFollowing": "d34a6a43352e3fcf",
-        "browseFilms": "62d07a06d719bb71",
-        "listMemberLikes": "fca10566de9a709c",
-        "getWatchlist": "fca10566de9a709c",
-        "memberDiary": "c2e182a0b48e3c8e",
-        "listFriendsActivity": "c2f3c4eb61f702a2",
-        "getOwnAccount": "34306a82d6eb39d4",
-        "login": "5ae61722da099309",
-        "signup": "5f3da6c4185abe45",
-        "confirmSignup": "923d963d0801c275"
+        "film": "08682f4ddad169b0",
+        "memberFilms": "6998ca813129b5ca",
+        "searchFilms": "8c707490ac75357c",
+        "searchMembers": "94fddadceaf99b4c",
+        "searchLists": "df11f17dcfc1723d",
+        "getList": "fbfbe40787be04d4",
+        "getFilmReviews": "4b3b319b8085c28f",
+        "listMemberReviews": "552e5b5e9ef99fcb",
+        "listMemberLists": "37fcc1004bfbf377",
+        "getReview": "6c3ef296d71ef57b",
+        "getFilmStats": "7526c3c079bd0495",
+        "getPerson": "70fe703a096c1a26",
+        "listFollowers": "0c387a79b631f7c6",
+        "listFollowing": "0c387a79b631f7c6",
+        "browseFilms": "21300591fb2eb1ca",
+        "listMemberLikes": "62b8d25adc78c8b8",
+        "getWatchlist": "62b8d25adc78c8b8",
+        "memberDiary": "5a9df0bbaab5bfb4",
+        "listFriendsActivity": "a9a37df8d57d9906",
+        "addToWatchlist": "24f8ab14da62400c",
+        "removeFromWatchlist": "24f8ab14da62400c",
+        "getOwnAccount": "51fc99b3b90383a3",
+        "login": "d3a1470a650cf853",
+        "signup": "f052893e0f4ff42b",
+        "confirmSignup": "211f6f24808c1ea0"
       }
     },
     "providers.lever": {

@@ -116,6 +116,17 @@ const DIRECTORY = [
   { name: "BronxCare Health System", state: "NY", url: "https://careers-bronxcare.icims.com/jobs/search", verified: "2026-12-03" },
   { name: "UT Health East Texas", state: "TX", url: "https://jobs.ardenthealth.com/careers-home/jobs?brand=UT%20Health%20East%20Texas", verified: "2026-12-04" },
   { name: "BSA Health System", state: "TX", url: "https://jobs.ardenthealth.com/careers-home/jobs?brand=BSA%20Health%20System", verified: "2026-12-04" },
+  { name: "Parkland Health", state: "TX", url: "https://parklandhospital.wd12.myworkdayjobs.com/Parkland_Careers", verified: "2026-12-04" },
+  { name: "Houston Healthcare", state: "GA", url: "https://hhc.wd5.myworkdayjobs.com/HHC", verified: "2026-12-04" },
+  { name: "St. Luke's University Health Network", state: "PA", url: "https://sluhn.wd1.myworkdayjobs.com/Nursing-Recruiting", verified: "2026-12-04" },
+  { name: "Jefferson Health", state: "PA", url: "https://jeffersonhealth.wd5.myworkdayjobs.com/ThomasJeffersonExternal", verified: "2026-12-04" },
+  { name: "Sentara Health", state: "VA", url: "https://sentara.wd1.myworkdayjobs.com/SCS", verified: "2026-12-04" },
+  { name: "Montefiore Health System", state: "NY", url: "https://montefiore.wd12.myworkdayjobs.com/MMC", verified: "2026-12-04" },
+  { name: "Enloe Health", state: "CA", url: "https://enloe.wd12.myworkdayjobs.com/EnloeHealth", verified: "2026-12-04" },
+  { name: "Kaweah Health", state: "CA", url: "https://kaweahhealth.wd1.myworkdayjobs.com/Careers", verified: "2026-12-04" },
+  { name: "Huntington Health", state: "CA", url: "https://huntingtonhospital.wd5.myworkdayjobs.com/HuntingtonHospitalCareers", verified: "2026-12-04" },
+  { name: "Dayton Children's Hospital", state: "OH", url: "https://daytonchildrens.wd1.myworkdayjobs.com/dayton_childrens_career_site", verified: "2026-12-04" },
+  { name: "Wyandot Memorial Hospital", state: "OH", url: "https://wyandotmemorial.wd1.myworkdayjobs.com/WMH_Careers", verified: "2026-12-04" },
 ];
 
 const idOf = (d) => `${d.name} (${d.state})`;

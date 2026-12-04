@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 78e2d1aa3088d8eb4b3c83ab58fb029dbb23ccbfe6861b4423ca604a14223b50
-# 103 capabilities, 1083 providers, 6752 typed functions, 20 refused.
+# Manifest version: 30e74b4389e1aaea50ab6dc952c1d5c3cd433327e868bb1b2def2c15434f47c1
+# 103 capabilities, 1083 providers, 6757 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -52470,6 +52470,66 @@ class Prv_jw_org_JwStory_Out(TypedDict):
     url: str
     image: str
 
+class Prv_jw_org_JwBethelToursArgs_In(TypedDict):
+    country: NotRequired[str]
+
+class Prv_jw_org_JwBethelTours_Out(TypedDict):
+    locations: list[Prv_jw_org_JwTourLocation_Out]
+    tour: Prv_jw_org_JwTourPage_Out | None
+
+class Prv_jw_org_JwTourLocation_Out(TypedDict):
+    name: str
+    slug: str
+    url: str
+
+class Prv_jw_org_JwTourPage_Out(TypedDict):
+    country: str
+    questions: list[Prv_jw_org_JwTourPage_Out_questions_item_Out]
+    reservationLinks: list[Prv_jw_org_JwTourPage_Out_reservationLinks_item_Out]
+    sites: list[Prv_jw_org_JwTourPage_Out_sites_item_Out]
+
+class Prv_jw_org_JwTourPage_Out_questions_item_Out(TypedDict):
+    question: str
+    answer: str
+
+class Prv_jw_org_JwTourPage_Out_reservationLinks_item_Out(TypedDict):
+    label: str
+    url: str
+
+class Prv_jw_org_JwTourPage_Out_sites_item_Out(TypedDict):
+    name: str
+    address: str
+    phone: str
+    mapUrl: str
+
+class Prv_jw_org_JwFindMeetingsArgs_In(TypedDict):
+    latitude: float
+    longitude: float
+    radiusKm: NotRequired[float]
+
+class Prv_jw_org_JwMeetingPlace_Out(TypedDict):
+    id: str
+    latitude: float
+    longitude: float
+    distanceMeters: float | None
+    meetings: list[Prv_jw_org_JwMeeting_Out]
+
+class Prv_jw_org_JwMeeting_Out(TypedDict):
+    id: str
+    name: str
+    address: str
+    phone: str
+    isPrivateHome: bool
+    midweekDay: float | None
+    midweekTime: str
+    weekendDay: float | None
+    weekendTime: str
+
+class Prv_jw_org_JwMemorialInfo_Out(TypedDict):
+    memorialDate: str
+    isAvailable: bool
+    availabilityDays: float
+
 class Prv_jw_org_JwCongregationSearchArgs_In(TypedDict):
     name: str
 
@@ -55280,6 +55340,16 @@ class Prv_letterboxd_LetterboxdActivity_Out(TypedDict):
     filmYear: float | None
     rating: float | None
     isReview: bool
+
+class Prv_letterboxd_addToWatchlist_args_In(TypedDict):
+    slug: str
+
+class Prv_letterboxd_LetterboxdWatchlistChange_Out(TypedDict):
+    filmSlug: str
+    action: Literal["added"] | Literal["removed"]
+
+class Prv_letterboxd_removeFromWatchlist_args_In(TypedDict):
+    slug: str
 
 class Prv_letterboxd_LetterboxdAccount_Out(TypedDict):
     username: str
@@ -129317,15 +129387,17 @@ class Prv_healthcare_gov(Protocol):
 
 class Prv_healthcaresource(Protocol):
     """Open jobs on a hospital's HealthcareSource career portal (the {name}.hctsportals.com
-    boards, e.g. UMC El Paso) — title, location, posted day, facility and apply link, live
-    off the portal's own search page.
+    boards, e.g. UMC El Paso, and the older pm.healthcaresource.com/CS/{name} Position
+    Manager boards, e.g. CaroMont Health) — title, location, posted day, facility and apply
+    link, live off the portal's own search page or search API.
     """
 
     async def listJobs(self, company: str, options: Prv_healthcaresource_HealthcareSourceListOptions_In, /) -> Prv_healthcaresource_HealthcareSourceBoard_Out:
-        """Open jobs on one HealthcareSource portal, live, 25 a page until `maxJobs` (default 500).
-        `company` is the portal URL ("https://umcelpasocareers.hctsportals.com/jobs/search");
-        `query` is the portal's keyword search. Throws, caller-fixable, when the host is not a
-        hctsportals.com portal.
+        """Open jobs on one HealthcareSource portal, live, until `maxJobs` (default 500). `company`
+        is the portal URL: a {tenant}.hctsportals.com portal
+        ("https://umcelpasocareers.hctsportals.com/jobs/search", 25 a page) or an older Position
+        Manager one ("https://pm.healthcaresource.com/CS/caromont", one search call); `query` is
+        the portal's keyword search. Throws, caller-fixable, when the URL is neither.
         """
 
 class Prv_heatherwood(Protocol):
@@ -132356,6 +132428,23 @@ class Prv_jw_org(Protocol):
         section label, teaser and link.
         """
 
+    async def listBethelTours(self, args: Prv_jw_org_JwBethelToursArgs_In, /) -> Prv_jw_org_JwBethelTours_Out:
+        """Locations that offer Bethel (branch office) tours. With a country slug it also returns
+        that country's tour questions and answers, reservation links, and each site's address,
+        phone and map link.
+        """
+
+    async def findMeetings(self, args: Prv_jw_org_JwFindMeetingsArgs_In, /) -> list[Prv_jw_org_JwMeetingPlace_Out]:
+        """Find congregation meetings near coordinates: places with each congregation's name,
+        address, phone and midweek and weekend meeting day and time. Takes latitude, longitude
+        and an optional radiusKm (1-50, default 5).
+        """
+
+    async def getMemorialInfo(self, /) -> Prv_jw_org_JwMemorialInfo_Out:
+        """The date of the next annual Memorial of Jesus' death, and whether finding a local
+        Memorial location is open yet.
+        """
+
     async def findCongregations(self, args: Prv_jw_org_JwCongregationSearchArgs_In, /) -> list[Prv_jw_org_JwCongregation_Out]:
         """Search the meeting finder for congregations by name (e.g. Brooklyn): id, name and
         congregation number. The finder for getCongregation.
@@ -133630,6 +133719,17 @@ class Prv_letterboxd(Protocol):
         which film, newest first, with the star rating where the row has one. Signed-in only (it
         pauses the run for a sign-in when there is none); { limit } caps rows (default 30, max
         100).
+        """
+
+    async def addToWatchlist(self, args: Prv_letterboxd_addToWatchlist_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdWatchlistChange_Out:
+        """Adds a film to the signed-in caller's own Letterboxd watchlist — { slug: "parasite-2019"
+        } (the slug `film` and the search functions return). Signed-in only (it pauses the run
+        for a sign-in when there is none); adding a film already on the list is not an error.
+        """
+
+    async def removeFromWatchlist(self, args: Prv_letterboxd_removeFromWatchlist_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdWatchlistChange_Out:
+        """Removes a film from the signed-in caller's own Letterboxd watchlist — { slug:
+        "parasite-2019" }. Signed-in only (it pauses the run for a sign-in when there is none).
         """
 
     async def getOwnAccount(self, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdAccount_Out:

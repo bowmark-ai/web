@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,159 sites, generated 2026-12-04.
+# Every website Bowmark covers: 156,158 sites, generated 2026-12-04.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -94511,7 +94511,7 @@ jvzshop.com	jvzshop.com	14
 jw-macklin.myshopify.com	JW MACKLIN	10
 jw-oomiya.co.jp	jw-oomiya.co.jp	14
 jw-shirtworks.myshopify.com	JW Shirtworks	10
-jw.org	JW.ORG	19
+jw.org	JW.ORG	22
 jw02g9-ss.myshopify.com	Centre d’histoire et d’archéologie de la Métabetchouane (CHAM)	10
 jw1qvq-z5.myshopify.com	Waldport KOA	10
 jwanderson.com	jwanderson.com	16
@@ -99687,7 +99687,7 @@ letstalkshit.myshopify.com	Progenabiome	10
 letstikitiki.myshopify.com	Tiki Tiki	10
 lettashopping.myshopify.com	November	10
 letterboards-uk.myshopify.com	Letter boards UK	10
-letterboxd.com	Letterboxd	20
+letterboxd.com	Letterboxd	22
 letterdrop.com	letterdrop.com	5
 lettered-glass.myshopify.com	Story Wild Studios	10
 letterfest.com	letterfest.com	14
@@ -138413,7 +138413,6 @@ swissherb.myshopify.com	Swissherb	10
 swissklip.com	Swissklip	6
 swissknifeshop.com	swissknifeshop.com	14
 swissmadison.com	swissmadison.com	14
-swissmem.ch	swissmem.ch	15
 swissmilitaryindia.com	swissmilitaryindia.com	14
 swissmiss.pk	swissmiss.pk	14
 swissoneshop.myshopify.com	Swissone Online	10
