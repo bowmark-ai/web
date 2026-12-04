@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,289 sites, generated 2026-12-04.
+# Every website Bowmark covers and the functions it has: 156,291 sites, generated 2026-12-04.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -80834,6 +80834,7 @@ filohevis.in	4479a458
 filomena-mx.myshopify.com	a9af6443
 filomilo-7879.myshopify.com	a9af6443
 filoslabs.com	bb34c1bd
+filovent.com	da39a3ee
 filserundgraefshop.myshopify.com	a9af6443
 filson.com	4479a458
 filson.eu	4479a458
@@ -142948,6 +142949,7 @@ teekkarikuoro.fi	bb34c1bd
 teeliesfairygarden.com	bb34c1bd
 teelisst.com	bb34c1bd
 teem-maquillaje-para-ti-sapi-de-cv.myshopify.com	a9af6443
+teemdrop.com	da39a3ee
 teemoody.com	bb34c1bd
 teemoonley.com	bb34c1bd
 teen-mortgage.myshopify.com	a9af6443

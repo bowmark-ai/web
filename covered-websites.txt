@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,289 sites, generated 2026-12-04.
+# Every website Bowmark covers: 156,291 sites, generated 2026-12-04.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -50726,7 +50726,7 @@ august-avenue-apparel.myshopify.com	August Avenue Apparel	10
 august-lashes-supplies.myshopify.com	August Lashes	10
 august-publications.myshopify.com	August Publications	10
 august-vintage-inc.myshopify.com	Distinctive Gem Inc.	10
-august.com	august.com	1
+august.com	august.com	14
 augustacoop.com	Augusta Cooperative Farm Bureau, Inc.	6
 augustafurnitureoutlet.com	augustafurnitureoutlet.com	14
 augustapparel.com	Robert August	6
@@ -56307,7 +56307,7 @@ bodyboardshop.com.au	bodyboardshop.com.au	16
 bodybonbon.com.au	Body Bonbon	6
 bodybonbondiy.com	Body Bonbon DIY	6
 bodybrite-cooper-city.myshopify.com	BodyBrite Cooper City	10
-bodybuilding.com	bodybuilding.com	1
+bodybuilding.com	bodybuilding.com	14
 bodybuilding.lk	Bodybuilding.lk	6
 bodybuildingreviews.com	Body Building Reviews	6
 bodybuildingwarehouse.co.uk	bodybuildingwarehouse.co.uk	14
@@ -60737,7 +60737,7 @@ casedboujie.myshopify.com	Cased Boujie	10
 caseface.ie	Caseface	6
 casegear.in	casegear.in	1
 caseintegrativehealth.myshopify.com	Case Integrative Health	10
-casekaro.com	casekaro.com	1
+casekaro.com	casekaro.com	14
 caseknives.com	caseknives.com	16
 casela-akino.myshopify.com	casela	10
 caseland.com.ar	caseland.com.ar	8
@@ -65649,7 +65649,7 @@ cozy-video-gallery.myshopify.com	Cozy-Video-Gallery	10
 cozycabinandco.myshopify.com	Cozy Cabin & Co	10
 cozycomfortplus.com	Cozy Comfort Plus	6
 cozydots.com	Cozydots.com	6
-cozyearth.com	cozyearth.com	1
+cozyearth.com	cozyearth.com	16
 cozyfireplacespace.com	Cozy Fireplace	6
 cozyfragrances.myshopify.com	Cozy Fragrances	10
 cozykarma.com	Cozy Karma	6
@@ -68162,7 +68162,7 @@ dawn-slideshow.myshopify.com	dawn-slideshow	8
 dawnbrothertonauthor.com	Dawn Brotherton	6
 dawnjoint.com	HoneyDryBag	6
 dawntown.co.in	dawntown.co.in	14
-dawooddesigners.com	dawooddesigners.com	1
+dawooddesigners.com	dawooddesigners.com	14
 dawparts-gb.myshopify.com	Dawson E&E Parts (Europe) Ltd. (GB)	10
 dawsonsgardenworld.com.au	Dawson's Garden World	6
 daxpoo.com	DAXPOO--Make chargers easy!	6
@@ -72022,7 +72022,7 @@ e-carnavalskleding.nl	e-carnavalskleding.nl	14
 e-conolight.com	e-conolight.com	14
 e-dega.com	E-dega.com	6
 e-dermaelle.com	e-dermaelle.com	14
-e-earphone.jp	e-earphone.jp	1
+e-earphone.jp	e-earphone.jp	14
 e-glampot.com	e-glampot.com	14
 e-glasspandoor.ro	e-glasspandoor.ro	1
 e-hairdressing.myshopify.com	E-Hairdressing	8
@@ -76928,7 +76928,7 @@ farrah-b.myshopify.com	Farrah B	10
 farringdonsjewellery.com	Farringdons Jewellery	6
 farsali.myshopify.com	FARSÁLI	10
 farsiunlibro.it	Farsiunlibro.it	10
-fas-bee.com	fas-bee.com	1
+fas-bee.com	fas-bee.com	14
 fas-by-okuma.myshopify.com	FAS BY OKUMA	10
 fasalus.com	Fasalus	6
 fasarms.com	FAS Firearms	6
@@ -77779,6 +77779,7 @@ filohevis.in	filohevis.in	14
 filomena-mx.myshopify.com	Filomena	10
 filomilo-7879.myshopify.com	Filomilo	10
 filoslabs.com	Shop Our Lab Tests Filos Health Laboratory	6
+filovent.com	filovent.com	7
 filserundgraefshop.myshopify.com	Galerie Filser & Gräf	10
 filson.com	filson.com	14
 filson.eu	filson.eu	14
@@ -77853,7 +77854,7 @@ findmcp.app	FindMCP	1
 findrarewhisky.com	FindRarewhisky.com	10
 findsbysteve.myshopify.com	FindsBySteve	10
 findsclothing.com	Finds Clothing	6
-findstack.com	findstack.com	8
+findstack.com	findstack.com	9
 findtap.myshopify.com	Tap	8
 findurbook.in	Findurbook	6
 findyakind.myshopify.com	Find Ya Kind	10
@@ -80199,7 +80200,7 @@ frontrunnerau.com	frontrunnerau.com	14
 frontstepforge.com	frontstepforge.com	14
 frost-flame-games.myshopify.com	Frost Flame Games	10
 frostandco.com.au	Frost & Co.	6
-frostbuddy.com	frostbuddy.com	1
+frostbuddy.com	frostbuddy.com	14
 frosted-kitchen-2.myshopify.com	Frosted Kitchen	10
 frostfarmssyrups.myshopify.com	Frost Farms	10
 frostingagency.myshopify.com	FrostingAgency	8
@@ -92850,7 +92851,7 @@ jbcseeds.com	JBC Seeds	6
 jbdevents.myshopify.com	JBD Events	10
 jbextension.com	jbextension.com	14
 jbfnowreadingoaks.myshopify.com	JBF NOW	10
-jbhifi.co.nz	jbhifi.co.nz	1
+jbhifi.co.nz	jbhifi.co.nz	14
 jbhifi.com.au	jbhifi.com.au	14
 jbj-soul-kitchen.myshopify.com	JBJ Soul Kitchen	10
 jbk-designs.myshopify.com	JBK Designs	10
@@ -96131,7 +96132,7 @@ kigili.com	kigili.com	1
 kigtropinpro.com	Kigtropin online shop	6
 kigumiau.myshopify.com	Ki-Gu-Mi Australia online store	10
 kih00j-w4.myshopify.com	Always Biting	10
-kiichin.com	kiichin.com	1
+kiichin.com	kiichin.com	14
 kiichin.tw	kiichin.tw	1
 kiierr.com	kiierr.com	14
 kiierrhealth.com	kiierrhealth.com	14
@@ -99801,7 +99802,7 @@ levi.co.za	levi.co.za	14
 levi.com.my	levi.com.my	14
 levi.com.ph	levi.com.ph	14
 levi.com.sg	levi.com.sg	14
-levi.in	levi.in	1
+levi.in	levi.in	14
 levi.jp	levi.jp	14
 levian.com	levian.com	14
 levijacobs.myshopify.com	Levi Jacobs - Author Store	10
@@ -100809,7 +100810,7 @@ littleblackcatjewellery.com	Little Black Cat Jewellery	6
 littleblockshop.co.uk	littleblockshop.co.uk	14
 littlebloomsbabygifts.co.uk	Little Blooms Baby Gifts UK	6
 littlebowco.com.au	Little Bow Co	6
-littleboxindia.com	littleboxindia.com	1
+littleboxindia.com	littleboxindia.com	14
 littlebrushclub.myshopify.com	handrawndesigns	10
 littlebunnyofficial.myshopify.com	HOUSE OF LITTLEBUNNY	10
 littleburrowcreative.myshopify.com	Little Burrow Creative	10
@@ -122591,7 +122592,7 @@ qikify-boosterkit.myshopify.com	qikify boosterkit (pw: 123)	8
 qikify-quickview.myshopify.com	qikify quickview	10
 qikify-salekit.myshopify.com	Sales Pop up & Social Proof by qikify	10
 qikify-stickycart.myshopify.com	qikify stickycart	10
-qikify.com	qikify.com	1
+qikify.com	qikify.com	14
 qimati.in	qimati.in	14
 qimoxa.myshopify.com	QiMoxa	10
 qimp7i-pm.myshopify.com	Birrunga Online	10
@@ -124291,7 +124292,7 @@ redstick-gallery.myshopify.com	Redstick Gallery	10
 redstoneresort.com	Redstone Resort	6
 redstreetrecords.myshopify.com	Red Street Records	10
 redtailparagliding.com	Red Tail Paragliding	6
-redtape.com	redtape.com	1
+redtape.com	redtape.com	14
 redtigercam.com	redtigercam.com	14
 redtrack.io	redtrack.io	53
 reducations.myshopify.com	Reducations	10
@@ -134491,7 +134492,7 @@ sonnyangelusa.com	sonnyangelusa.com	14
 sonnybarger.myshopify.com	Sonny Barger Productions	10
 sonnyboxbreaks.com	Sonny Box Breaks Trading Cards & Collectibles	6
 sonofastag.com	sonofastag.com	1
-sonoff.tech	sonoff.tech	1
+sonoff.tech	sonoff.tech	14
 sonofresco.com	Coffee Roasters Green Coffee Beans Sonofresco	6
 sonologymusic.com	Sonology Music	6
 sonoma-gifts.myshopify.com	North Bay Made	10
@@ -139893,6 +139894,7 @@ teekkarikuoro.fi	Teekkarikuoro	6
 teeliesfairygarden.com	Teelie's Fairy Garden	6
 teelisst.com	Tee List	6
 teem-maquillaje-para-ti-sapi-de-cv.myshopify.com	Evie	10
+teemdrop.com	teemdrop.com	33
 teemoody.com	Welcome To Teemoody	6
 teemoonley.com	TeeMoonley – Cool T-Shirts Online Store For Every Occasion	6
 teen-mortgage.myshopify.com	Teen Mortgage	10
@@ -155831,7 +155833,7 @@ zeppomerch.com	Zeppo Merchandisers, Inc.	6
 zepto.com	Zepto	2
 zer4u.co.il	zer4u.co.il	14
 zeraki.app	zeraki.app	10
-zerakijewels.com	zerakijewels.com	1
+zerakijewels.com	zerakijewels.com	14
 zerance-131.myshopify.com	zerance-131	8
 zerelam.com	Zerelam	6
 zerezes.com.br	zerezes.com.br	14
