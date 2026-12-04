@@ -10,10 +10,12 @@
 //                       company that posted it; `location` a city and state ("Atlanta, GA");
 //                       `url` the posting itself, echoed back
 //   sources   string[]? which sites to check, any of:
+//                         "posting"   the pay written on the job's own page (needs `url`)
 //                         "indeed"    the employer's own posted pay on Indeed for this role
 //                         "linkedin"  the employer's own published range on LinkedIn
 //                         "market"    salary reports for the role in that city (an estimate)
-//                       Default: all three
+//                         "government" official wage statistics for the occupation in that state (an estimate)
+//                       Default: all
 //
 // Run it through the recipe endpoint:
 //   POST https://api.bowmark.ai/v1/recipes/job-pay
@@ -28,7 +30,7 @@
 //          checked which sources were asked for this job
 //   warnings everything that made the answer less than whole
 
-const SOURCES = ["indeed", "linkedin", "market"];
+const SOURCES = ["posting", "indeed", "linkedin", "market", "government"];
 const text = (v) => (typeof v === "string" ? v.trim() : "");
 const jobs = Array.isArray(input.jobs) ? input.jobs : [];
 if (jobs.length === 0) {
@@ -96,9 +98,45 @@ const ROLES = [
   [/charge nurse/i, "Charge Nurse"],
   [/\b(rn|bsn)\b|registered nurse|staff nurse/i, "Registered Nurse"],
 ];
+// Titles that name only a rank: "Manager, Software Engineering" is asked as "Software Engineering Manager".
+const RANK_ONLY = /^(manager|director|vp|vice president|head|lead|supervisor|executive|president|coordinator|specialist|analyst|associate)$/i;
+// Level, schedule and shift words salary reports do not index on.
+const LEVEL = /\b(senior|sr\.?|junior|jr\.?|staff|principal|distinguished|level \d+|(?:full|part)[- ]time|seasonal|temporary|temp|apprentice)\b\.?/gi;
 const roleOf = (title) => {
   for (const [re, role] of ROLES) if (re.test(title)) return role;
-  return title.replace(/\s*[-|(/].*$/, "").trim() || title;
+  let t = title
+    .replace(/\([^)]*\)/g, " ")
+    .replace(LEVEL, " ")
+    .replace(/\s+(?:i{1,3}|iv|v|\d)\b/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  // Segments split on " - ", a dash or a pipe: the first one that is a role, not a schedule or a place.
+  const segs = t.split(/\s+[-–|]\s*|\s*[-–|]\s+/).map((x) => x.trim()).filter(Boolean);
+  t = segs[0] ?? t;
+  if (segs[1] && RANK_ONLY.test(t)) t = `${segs[1]} ${t}`;
+  const [head, ...rest] = t.split(/\s*,\s*/);
+  if (rest.length > 0) t = RANK_ONLY.test(head) || head.split(" ").length === 1 ? `${rest.join(" ")} ${head}` : head;
+  t = t.replace(/\s+(or|and)\s+.*$/i, "").replace(/\s+/g, " ").trim();
+  return t || title.replace(/\s*[-|(/].*$/, "").trim() || title;
+};
+
+// The pay the employer wrote on the job's own page: structured salary data, else the pay range
+// in the description. The period comes back exactly as the page states it.
+const fromPosting = (job) => {
+  if (!job.url) return Promise.resolve([]);
+  return once(`posting|${job.url}`, async () => {
+    const r = await bowmark.providers.job_posting.readPay(job.url);
+    if (!r.pay) return [];
+    return [{
+      source: "posting",
+      kind: "posted",
+      min: round(r.pay.min),
+      max: round(r.pay.max),
+      period: r.pay.period,
+      currency: r.pay.currency,
+      url: r.url,
+    }];
+  });
 };
 
 const fromIndeed = (job) =>
@@ -180,7 +218,32 @@ const fromMarket = (job) => {
   });
 };
 
-const READERS = { indeed: fromIndeed, linkedin: fromLinkedin, market: fromMarket };
+// Official wage survey for the occupation and state: the 10th to 90th percentile range, in the
+// period people in that occupation are usually quoted in. An estimate for the occupation.
+const fromGovernment = (job) =>
+  once(`government|${norm(job.title)}|${norm(job.location)}`, async () => {
+    const d = await bowmark.providers.bls.getOccupationWages(job.title, job.location || undefined);
+    if (!d) return [];
+    const order = d.usualPeriod === "YEARLY" ? ["yearly", "hourly"] : ["hourly", "yearly"];
+    for (const key of order) {
+      const w = d[key];
+      if (w.p10 == null || w.p90 == null) continue;
+      return [{
+        source: "government",
+        kind: "estimate",
+        min: round(w.p10),
+        max: round(w.p90),
+        median: round(w.median),
+        period: key === "yearly" ? "YEARLY" : "HOURLY",
+        currency: "USD",
+        role: d.occupation,
+        location: d.area === "US" ? "United States" : d.area,
+      }];
+    }
+    return [];
+  });
+
+const READERS = { posting: fromPosting, indeed: fromIndeed, linkedin: fromLinkedin, market: fromMarket, government: fromGovernment };
 
 const one = async (raw, i) => {
   const job = {

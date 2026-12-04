@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e53cf2559566e872f2091949dc724c66a68f087f32d89f8788105d090368d846
-# 103 capabilities, 1082 providers, 6750 typed functions, 20 refused.
+# Manifest version: 78e2d1aa3088d8eb4b3c83ab58fb029dbb23ccbfe6861b4423ca604a14223b50
+# 103 capabilities, 1083 providers, 6752 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -14132,6 +14132,21 @@ class Prv_blenderseyewear_BlendersEyewearPriceResult_Out(TypedDict):
     variantId: float
     price: float
     available: bool
+
+class Prv_bls_occupationWages_Out(TypedDict):
+    occupation: str
+    soc: str
+    area: str
+    year: float
+    usualPeriod: Literal["HOURLY"] | Literal["YEARLY"]
+    hourly: Prv_bls_oewsWage_Out
+    yearly: Prv_bls_oewsWage_Out
+    seriesIds: list[str]
+
+class Prv_bls_oewsWage_Out(TypedDict):
+    p10: float | None
+    median: float | None
+    p90: float | None
 
 class Prv_bls_blsSeriesRef_Out(TypedDict):
     seriesId: str
@@ -52118,6 +52133,20 @@ class Prv_jibe_JibeJob_Out(TypedDict):
     employmentType: str | None
     summary: str | None
     url: str
+
+class Prv_job_posting_jobPostingPay_Out(TypedDict):
+    url: str
+    via: Literal["workday"] | Literal["page"]
+    pay: Prv_job_posting_postedPay_Out | None
+    warnings: list[str]
+
+class Prv_job_posting_postedPay_Out(TypedDict):
+    min: float
+    max: float
+    period: Literal["HOURLY"] | Literal["DAILY"] | Literal["WEEKLY"] | Literal["MONTHLY"] | Literal["YEARLY"]
+    currency: str
+    basis: Literal["structured"] | Literal["text"]
+    evidence: str | None
 
 class Prv_joinhoney_HoneyGetStoreCouponsArgs_In(TypedDict):
     store: str
@@ -113080,6 +113109,13 @@ class Prv_bls(Protocol):
     any series (CPI, unemployment rate, payrolls, wages)
     """
 
+    async def getOccupationWages(self, title: str, location: str, /) -> Prv_bls_occupationWages_Out | None:
+        """What a job title is paid in a US state, from the government OEWS survey: 10th
+        percentile, median and 90th percentile, hourly and yearly, e.g. ("Registered Nurse",
+        "Atlanta, GA"). An ESTIMATE for the occupation, not one employer's pay. Falls back to
+        the national figure when the state has none; null when the title maps to no occupation.
+        """
+
     async def findSeries(self, query: str, /) -> list[Prv_bls_blsSeriesRef_Out]:
         """Turn words ("CPI", "unemployment rate", "job openings") into BLS series ids from BLS's
         own headline list; the door to getLatest and getSeries
@@ -132166,6 +132202,18 @@ class Prv_jibe(Protocol):
         a site.
         """
 
+class Prv_job_posting(Protocol):
+    """The pay an employer wrote on a job posting's own page: structured salary data when
+    present, else the pay range in the description. Takes the posting's link.
+    """
+
+    async def readPay(self, posting: str, /) -> Prv_job_posting_jobPostingPay_Out:
+        """The pay stated on one job posting's own page, live. `url` is the posting's link (a
+        Workday, Greenhouse, Lever, iCIMS, SmartRecruiters or any careers page). Returns `{ pay
+        }` with min, max, period (as the page states it, never converted) and where on the page
+        it was read, or `pay: null` when the page states none.
+        """
+
 class Prv_joinhoney(Protocol):
     """PayPal Honey's public store pages: the promo codes and sales Honey lists for a store,
     with how many members used each, plus the store's Honey Gold cash-back rate.
@@ -150705,8 +150753,9 @@ class Prv_thehartford(Protocol):
         `assumed` (every Yes/No question defaulted to No). Takes the business type exactly as
         findBusinessTypes lists it; class questions with no 'none' option must be passed in
         `answers`; a quote with property or a BOP also needs answers keyed by Business Personal
-        Property, e.g. 50000 (the contents limit). A property walk takes about 3 minutes. Reads
-        a price and stops; nothing is bought or bound.
+        Property, e.g. 50000 (the contents limit). A property walk takes about 3 minutes, so
+        start the enclosing run with maxSeconds: 180. Reads a price and stops; nothing is bought
+        or bound.
         """
 
 class Prv_thepointsguy(Protocol):
@@ -159199,6 +159248,7 @@ class BowmarkProviders(Protocol):
     jennikayne: Prv_jennikayne
     jetblue: Prv_jetblue
     jibe: Prv_jibe
+    job_posting: Prv_job_posting
     joinhoney: Prv_joinhoney
     joybird: Prv_joybird
     joycefactorydirect: Prv_joycefactorydirect

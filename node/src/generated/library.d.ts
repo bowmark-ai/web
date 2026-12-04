@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: e53cf2559566e872f2091949dc724c66a68f087f32d89f8788105d090368d846
-// 103 capabilities, 1082 providers, 6778 typed functions, 20 refused.
+// Manifest version: 78e2d1aa3088d8eb4b3c83ab58fb029dbb23ccbfe6861b4423ca604a14223b50
+// 103 capabilities, 1083 providers, 6780 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -22620,11 +22620,36 @@ interface blsSeries {
   points: blsPoint[];
 }
 
+interface oewsWage {
+  p10: number | null;
+  median: number | null;
+  p90: number | null;
+}
+
+interface occupationWages {
+  occupation: string;
+  soc: string;
+  area: string;
+  year: number;
+  usualPeriod: "HOURLY" | "YEARLY";
+  hourly: oewsWage;
+  yearly: oewsWage;
+  seriesIds: string[];
+}
+
   /**
    * Official US labor and price statistics from BLS: the latest value or recent history of any
    * series (CPI, unemployment rate, payrolls, wages)
    */
   interface Unit {
+    /**
+     * What a job title is paid in a US state, from the government OEWS survey: 10th percentile,
+     * median and 90th percentile, hourly and yearly, e.g. ("Registered Nurse", "Atlanta, GA"). An
+     * ESTIMATE for the occupation, not one employer's pay. Falls back to the national figure when
+     * the state has none; null when the title maps to no occupation.
+     */
+    getOccupationWages(title: string, location: string): Promise<occupationWages | null>;
+
     /**
      * Turn words ("CPI", "unemployment rate", "job openings") into BLS series ids from BLS's own
      * headline list; the door to getLatest and getSeries
@@ -80224,6 +80249,39 @@ interface JibeListOptions {
   }
 }
 
+declare namespace BowmarkProvider_job_posting {
+  // ── Job posting page — the unit's own declarations, verbatim ──
+interface postedPay {
+  min: number;
+  max: number;
+  period: "HOURLY" | "DAILY" | "WEEKLY" | "MONTHLY" | "YEARLY"; // As the page states it, never converted
+  currency: string;
+  basis: "structured" | "text"; // structured = the page's JobPosting baseSalary; text = a range in the description
+  evidence: string | null; // The words the figure came from, for text figures
+}
+
+interface jobPostingPay {
+  url: string;
+  via: "workday" | "page";
+  pay: postedPay | null; // null when the page states no pay
+  warnings: string[];
+}
+
+  /**
+   * The pay an employer wrote on a job posting's own page: structured salary data when present,
+   * else the pay range in the description. Takes the posting's link.
+   */
+  interface Unit {
+    /**
+     * The pay stated on one job posting's own page, live. `url` is the posting's link (a Workday,
+     * Greenhouse, Lever, iCIMS, SmartRecruiters or any careers page). Returns `{ pay }` with min,
+     * max, period (as the page states it, never converted) and where on the page it was read, or
+     * `pay: null` when the page states none.
+     */
+    readPay(posting: string): Promise<jobPostingPay>;
+  }
+}
+
 declare namespace BowmarkProvider_joinhoney {
   // ── PayPal Honey — the unit's own declarations, verbatim ──
 interface HoneyCoupon {
@@ -137374,8 +137432,8 @@ interface HartfordBusinessTypes {
      * question defaulted to No). Takes the business type exactly as findBusinessTypes lists it;
      * class questions with no 'none' option must be passed in `answers`; a quote with property or
      * a BOP also needs answers keyed by Business Personal Property, e.g. 50000 (the contents
-     * limit). A property walk takes about 3 minutes. Reads a price and stops; nothing is bought or
-     * bound.
+     * limit). A property walk takes about 3 minutes, so start the enclosing run with maxSeconds:
+     * 180. Reads a price and stops; nothing is bought or bound.
      */
     getSmallBusinessQuote(args: HartfordQuoteArgs): Promise<HartfordQuote>;
   }
@@ -635098,6 +635156,7 @@ interface BowmarkProviders {
   jennikayne: BowmarkProvider_jennikayne.Unit;
   jetblue: BowmarkProvider_jetblue.Unit;
   jibe: BowmarkProvider_jibe.Unit;
+  job_posting: BowmarkProvider_job_posting.Unit;
   joinhoney: BowmarkProvider_joinhoney.Unit;
   joybird: BowmarkProvider_joybird.Unit;
   joycefactorydirect: BowmarkProvider_joycefactorydirect.Unit;

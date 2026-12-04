@@ -55853,7 +55853,7 @@ bloxels.myshopify.com	The Bloxels Store	10
 bloxxer.gg	bloxxer.gg	14
 bloxypirates.com	bloxypirates.com	14
 blp.com	BLP Racing Products	6
-bls.gov	U.S. Bureau of Labor Statistics	3
+bls.gov	U.S. Bureau of Labor Statistics	4
 blu-auto-parts-llc.myshopify.com	Blu Auto Parts	10
 blu-jam-cafe.myshopify.com	Blu Jam Cafe Gift Cards	10
 blu-lily-boutique-valdosta.myshopify.com	Blu Lily Boutique	10
@@ -56787,7 +56787,7 @@ boostshoplimited.myshopify.com	boostshoplimited	8
 boosttreadmills.com	boosttreadmills.com	14
 boosty-cart.myshopify.com	boosty cart	8
 boota.pk	Boota.pk	6
-bootcamp.com.ph	bootcamp.com.ph	14
+bootcamp.com.ph	bootcamp.com.ph	1
 bootcampdigital.com	Boot Camp Digital	6
 boothyliciousrentals.myshopify.com	Boothylicious	10
 boothype.com	BOOTHYPE	6
@@ -93225,7 +93225,7 @@ jewelrykeepsakes.com	jewelrykeepsakes.com	14
 jewelrynetworkinc.com	Jewelry Network Inc	6
 jewelryrider.com	JewelryRider	6
 jewelryshopnew.myshopify.com	jewelryshopnew	10
-jewelryshopping.com	jewelryshopping.com	9
+jewelryshopping.com	jewelryshopping.com	10
 jewelrystoresnetwork.com	jewelrystoresnetwork.com	14
 jewelrysuppliesbyaboli.myshopify.com	Jewelry Supplies	10
 jewelrysuppliez.com	Jewelry SupplieZ	6
@@ -110597,7 +110597,7 @@ mywildlifesa.com	My Wildlife SA	6
 mywishcare.com	mywishcare.com	1
 mywoof.com	mywoof.com	14
 mywordsandimages.myshopify.com	Words & Images	10
-myworkdayjobs.com	Workday	1
+myworkdayjobs.com	Job posting page	2
 myxprs.com	myxprs.com	14
 myxtur.com	myxtur.com	14
 myyardsy.com	myyardsy.com	14
@@ -139195,7 +139195,7 @@ tarot.boutique	TAROT.BOUTIQUE	10
 tarotap.com	tarotap.com	2
 tarotarts.com	tarotarts.com	16
 tarotpuoti.com	tarotpuoti.com	16
-tarotpuoti.fi	tarotpuoti.fi	16
+tarotpuoti.fi	tarotpuoti.fi	1
 tarotworld.com	Tarotworld	6
 tarox.co.uk	TAROX Online Store	6
 taroxbrakes.eu	TAROX European Online Store	6

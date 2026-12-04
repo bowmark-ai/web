@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: e53cf2559566e872f2091949dc724c66a68f087f32d89f8788105d090368d846
-// 6750 checked, 20 unchecked.
+// Manifest version: 78e2d1aa3088d8eb4b3c83ab58fb029dbb23ccbfe6861b4423ca604a14223b50
+// 6752 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "e53cf2559566e872f2091949dc724c66a68f087f32d89f8788105d090368d846",
+  "version": "78e2d1aa3088d8eb4b3c83ab58fb029dbb23ccbfe6861b4423ca604a14223b50",
   "units": {
     "address_validation": {
       "defs": {
@@ -28702,6 +28702,22 @@ export const VALIDATORS: ValidatorTable = {
     "providers.bls": {
       "defs": {},
       "functions": {
+        "getOccupationWages": [
+          {
+            "name": "title",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "location",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
         "findSeries": [
           {
             "name": "query",
@@ -28731,9 +28747,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findSeries": "fd4489c28f9fe596",
-        "getLatest": "9bfafbf05b2c9e23",
-        "getSeries": "1c9c884c0e10dc4b"
+        "getOccupationWages": "12bb23d2069bebf8",
+        "findSeries": "20ae88e8ec07f6c8",
+        "getLatest": "b3d2662cd542c1c2",
+        "getSeries": "453802022f573886"
       }
     },
     "providers.bluehaven": {
@@ -111697,6 +111714,23 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "listJobs": "d8992c041dc00a23"
+      }
+    },
+    "providers.job_posting": {
+      "defs": {},
+      "functions": {
+        "readPay": [
+          {
+            "name": "posting",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "readPay": "b4b7e9e9c6bc200a"
       }
     },
     "providers.joinhoney": {
