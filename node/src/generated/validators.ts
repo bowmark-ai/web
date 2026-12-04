@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 99ecc59375c83698fab5d340cd528de30743fa04b37b9bb980e37a0447daaaad
-// 6716 checked, 20 unchecked.
+// Manifest version: 3be101f43c45cadd4bb91023f616d4da72cb9dbd5bd29af5b068d8d13b8d4bcd
+// 6720 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "99ecc59375c83698fab5d340cd528de30743fa04b37b9bb980e37a0447daaaad",
+  "version": "3be101f43c45cadd4bb91023f616d4da72cb9dbd5bd29af5b068d8d13b8d4bcd",
   "units": {
     "address_validation": {
       "defs": {
@@ -68463,6 +68463,112 @@ export const VALIDATORS: ValidatorTable = {
         "getMyListings": "1ec962984334f455"
       }
     },
+    "providers.eclinicalworks": {
+      "defs": {
+        "eclinicalworksGetPageArgs": {
+          "k": "union",
+          "of": [
+            {
+              "k": "string"
+            },
+            {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            }
+          ]
+        },
+        "eclinicalworksListPagesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "section",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "eclinicalworksSearchPagesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "section",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listPages": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "eclinicalworksListPagesArgs"
+            },
+            "optional": true
+          }
+        ],
+        "searchPages": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "eclinicalworksSearchPagesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getPage": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "eclinicalworksGetPageArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listPages": "83f65f907c211598",
+        "searchPages": "b430129ac017e7c0",
+        "getPage": "fbe1fec0ed4775ab"
+      }
+    },
     "providers.ecosia": {
       "defs": {
         "FinancialReportArgs": {
@@ -79139,6 +79245,25 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.fidelity": {
       "defs": {
+        "AddToWatchlistArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "symbol",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "watchlistName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "FindBranchArgs": {
           "k": "object",
           "props": [
@@ -79361,6 +79486,32 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "addToWatchlist": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AddToWatchlistArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "listWatchlist": [
           {
             "name": "opts",
@@ -79382,21 +79533,22 @@ export const VALIDATORS: ValidatorTable = {
         "getTradingCommissions": []
       },
       "digests": {
-        "screenFunds": "84efbf7c7401914a",
-        "getFund": "35c755a6d190ff89",
-        "searchArticles": "4cb6c824edd70ab4",
-        "getArticle": "502807f7f9ba913a",
-        "getQuoteNews": "a2eab2a3d1027e7c",
-        "searchSymbols": "614fe4ea2fff0470",
-        "getQuote": "74039eb153ed5491",
-        "listFidelityFunds": "6f6e874d2e24f416",
-        "listCalculators": "ebcbf88df6f37250",
-        "findBranch": "e4ecce6ada47aea0",
-        "getCdRates": "b210e7725af019e3",
-        "searchBonds": "1d077eaf305a55b0",
-        "getAccountSummary": "f328872dcdd55432",
-        "listWatchlist": "f328872dcdd55432",
-        "getTradingCommissions": "df804184ef1d76c3"
+        "screenFunds": "45651a5b0d4c9a3e",
+        "getFund": "f01dec2bf033b6fe",
+        "searchArticles": "02300659b59a1e91",
+        "getArticle": "0ed13597400e48d9",
+        "getQuoteNews": "7484635e6e4b02b8",
+        "searchSymbols": "c2367998a997542f",
+        "getQuote": "d405a7b3fe594b59",
+        "listFidelityFunds": "abfbc607cac6a04b",
+        "listCalculators": "a25d17298ccf1d54",
+        "findBranch": "cd6c799ed4b613d4",
+        "getCdRates": "a5f2e370d958c71e",
+        "searchBonds": "fb7cce2afbc7b2ca",
+        "getAccountSummary": "597abbc3f889482b",
+        "addToWatchlist": "a38adb87aab1266a",
+        "listWatchlist": "597abbc3f889482b",
+        "getTradingCommissions": "1ea9d86970d123a1"
       }
     },
     "providers.fieldstonehomes": {

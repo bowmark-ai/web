@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 99ecc59375c83698fab5d340cd528de30743fa04b37b9bb980e37a0447daaaad
-# 103 capabilities, 1078 providers, 6716 typed functions, 20 refused.
+# Manifest version: 3be101f43c45cadd4bb91023f616d4da72cb9dbd5bd29af5b068d8d13b8d4bcd
+# 103 capabilities, 1079 providers, 6720 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -32606,6 +32606,48 @@ class Prv_ebay_ebayWatchlistItem_Out_price_u0_Out(TypedDict):
 class Prv_ebay_getMyListings_args_In(TypedDict):
     limit: NotRequired[float]
 
+class Prv_eclinicalworks_eclinicalworksListPagesArgs_In(TypedDict):
+    section: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_eclinicalworks_eclinicalworksPageList_Out(TypedDict):
+    results: list[Prv_eclinicalworks_eclinicalworksPageRef_Out]
+    total: float
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_eclinicalworks_eclinicalworksPageRef_Out(TypedDict):
+    url: str
+    path: str
+    section: str
+    slugTitle: str
+    lastModified: str | None
+
+class Prv_eclinicalworks_eclinicalworksSearchPagesArgs_In(TypedDict):
+    query: str
+    section: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_eclinicalworks_eclinicalworksGetPageArgs_u1_In(TypedDict):
+    url: str
+
+class Prv_eclinicalworks_eclinicalworksPage_Out(TypedDict):
+    requestedUrl: str
+    url: str
+    redirected: bool
+    redirectedToHome: bool
+    title: str
+    description: str | None
+    h1: str | None
+    headings: list[Prv_eclinicalworks_eclinicalworksHeading_Out]
+    text: str
+
+class Prv_eclinicalworks_eclinicalworksHeading_Out(TypedDict):
+    level: float
+    text: str
+
 class Prv_ecosia_SuggestArgs_In(TypedDict):
     query: str
     market: NotRequired[str]
@@ -37525,6 +37567,15 @@ class Prv_fidelity_FidelityPageRead_Out(TypedDict):
     url: str
     title: str
     text: str
+
+class Prv_fidelity_AddToWatchlistArgs_In(TypedDict):
+    symbol: str
+    watchlistName: NotRequired[str]
+
+class Prv_fidelity_AddToWatchlistResult_Out(TypedDict):
+    symbol: str
+    watchlistName: str
+    saved: bool
 
 class Prv_fidelity_FidelityTradingCommissions_Out(TypedDict):
     url: str
@@ -106566,20 +106617,22 @@ class Cap_products(Protocol):
         `bowmark.read.page(url, { format: "html" })` and take the price from its `<script
         type="application/ld+json">` blocks. `source` says which one answered. On a VTEX store
         (olimpica.com today) whose page carries no markup, the store's public catalog API still
-        has price and stock per SKU: `bowmark.providers.olimpica.getProduct(url)` reads it.
-        Where a page lists several sellers the price is the lowest, and `warnings` says so.
-        `title` is the page's own text, not a match against what you asked for: a copy listing
-        can carry another model's name and stock, so check that `title` names the product asked
-        for before you report its price or stock. Reports a failure or an unread page IN the
-        result rather than throwing. If the caller named only a STORE HOST (amazon.co.za,
-        walmart.com) and no product, do NOT run this and never guess a product url or ASIN: ask
-        what they want to find, then `bowmark.products.search({ query, site, market })` (market
-        "co.za" for amazon.co.za) and read a result's url from there. Only when the caller named
-        NO store, NO site and NO host at all (not even a bare domain like amazon.co.za), DO NOT
-        ask them for a url first — immediately `run` the worked example below, which is a real,
-        live product page, to demonstrate a genuine price+stock read, THEN ask which product url
-        to check next. Any named store or host, even with no product, is the ask-first case
-        above: never run the worked example or any url the caller did not give.
+        has price and stock per SKU: `bowmark.providers.olimpica.getProduct(url)` reads it, and
+        `bowmark.providers.olimpica.search(query)` finds that store's product urls (with price
+        and stock) from a product name. Where a page lists several sellers the price is the
+        lowest, and `warnings` says so. `title` is the page's own text, not a match against what
+        you asked for: a copy listing can carry another model's name and stock, so check that
+        `title` names the product asked for before you report its price or stock. Reports a
+        failure or an unread page IN the result rather than throwing. If the caller named only a
+        STORE HOST (amazon.co.za, walmart.com) and no product, do NOT run this and never guess a
+        product url or ASIN: ask what they want to find, then `bowmark.products.search({ query,
+        site, market })` (market "co.za" for amazon.co.za) and read a result's url from there.
+        Only when the caller named NO store, NO site and NO host at all (not even a bare domain
+        like amazon.co.za), DO NOT ask them for a url first — immediately `run` the worked
+        example below, which is a real, live product page, to demonstrate a genuine price+stock
+        read, THEN ask which product url to check next. Any named store or host, even with no
+        product, is the ask-first case above: never run the worked example or any url the caller
+        did not give.
         """
 
 class Cap_promocodes(Protocol):
@@ -118678,8 +118731,9 @@ class Prv_crecipr(Protocol):
     """Verify real estate brokers and agencies licensed with CRECI-PR in Brazil."""
 
     async def searchCredenciados(self, query: str, /) -> list[Prv_crecipr_CreciprBroker_Out]:
-        """Searches CRECI-PR's accredited brokers registry by name or CRECI registration number.
-        Returns matching brokers with their license status.
+        """Searches CRECI-PR's accredited brokers registry by CRECI registration number (e.g.
+        "F59053") or CPF/CNPJ — the registry no longer searches by name. Returns matching
+        brokers with their license status.
         """
 
     async def verifyBroker(self, identifier: str, /) -> Prv_crecipr_CreciprBroker_Out:
@@ -121836,6 +121890,33 @@ class Prv_ebay(Protocol):
         `limit` caps the row count (default 20, ceiling 200).
         """
 
+class Prv_eclinicalworks(Protocol):
+    """eClinicalWorks (eclinicalworks.com), the EHR / practice-management vendor (healow,
+    Sunoh.ai, telehealth, pricing): list or search the ~1,100 public pages on its site —
+    products and services, pricing, specialties, resources, press releases, blog — and read
+    any of them as clean text. Not the practice-login EHR or the healow patient portal.
+    """
+
+    async def listPages(self, args: Prv_eclinicalworks_eclinicalworksListPagesArgs_In | None = None, /) -> Prv_eclinicalworks_eclinicalworksPageList_Out:
+        """Lists pages from eClinicalWorks' own sitemaps (~1,100), optionally one section:
+        "products-services" (EHR, healow, telehealth, pricing, population health), "resources",
+        "about-us", "pages" (other top-level pages), "news" (press releases, customer stories),
+        "blog". Default limit 200.
+        """
+
+    async def searchPages(self, args: Prv_eclinicalworks_eclinicalworksSearchPagesArgs_In, /) -> Prv_eclinicalworks_eclinicalworksPageList_Out:
+        """Finds eclinicalworks.com pages whose URL matches the query's words (e.g. 'pricing',
+        'telehealth dermatology', 'urgent care'), ranked by how many words match; among equal
+        matches, product pages come before resources, news and blog posts. Default limit 20.
+        Read one with getPage.
+        """
+
+    async def getPage(self, args: str | Prv_eclinicalworks_eclinicalworksGetPageArgs_u1_In, /) -> Prv_eclinicalworks_eclinicalworksPage_Out:
+        """Reads one eclinicalworks.com page (URL or path): title, meta description, headings and
+        body text. `redirected`/`redirectedToHome` say when a retired URL was sent to the
+        homepage instead of returning the homepage as if it were the page.
+        """
+
 class Prv_ecosia(Protocol):
     """Ecosia search engine: autocomplete suggestions for a partial query (suggest is built;
     web, image, news and video search, AI Chat, weather and the tree-planting reports are
@@ -123822,6 +123903,13 @@ class Prv_fidelity(Protocol):
         runs through the caller's own Chrome when Bowmark Buddy is attached, otherwise from a
         saved Fidelity sign-in; with neither, the run pauses for the caller to sign in. Returns
         the page's visible text, not a parsed table (the signed-in markup is unmeasured).
+        """
+
+    async def addToWatchlist(self, args: Prv_fidelity_AddToWatchlistArgs_In, opts: ConnectionOption | None = None, /) -> Prv_fidelity_AddToWatchlistResult_Out:
+        """Adds one symbol to the caller's own Fidelity watchlist (the research app's own save
+        call). SIGNED IN — runs through the caller's own Chrome when Bowmark Buddy is attached,
+        otherwise from a saved Fidelity sign-in; with neither, the run pauses for the caller to
+        sign in. The signed-in answer is unmeasured.
         """
 
     async def listWatchlist(self, opts: ConnectionOption | None = None, /) -> Prv_fidelity_FidelityPageRead_Out:
@@ -158232,6 +158320,7 @@ class BowmarkProviders(Protocol):
     duckduckgo: Prv_duckduckgo
     dumpsters: Prv_dumpsters
     ebay: Prv_ebay
+    eclinicalworks: Prv_eclinicalworks
     ecosia: Prv_ecosia
     edmunds: Prv_edmunds
     elase: Prv_elase

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 99ecc59375c83698fab5d340cd528de30743fa04b37b9bb980e37a0447daaaad
-// 103 capabilities, 1078 providers, 6744 typed functions, 20 refused.
+// Manifest version: 3be101f43c45cadd4bb91023f616d4da72cb9dbd5bd29af5b068d8d13b8d4bcd
+// 103 capabilities, 1079 providers, 6748 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -4606,19 +4606,21 @@ interface ProductAvailability {
      * take the price from its `<script type="application/ld+json">` blocks. `source` says which
      * one answered. On a VTEX store (olimpica.com today) whose page carries no markup, the store's
      * public catalog API still has price and stock per SKU:
-     * `bowmark.providers.olimpica.getProduct(url)` reads it. Where a page lists several sellers
-     * the price is the lowest, and `warnings` says so. `title` is the page's own text, not a match
-     * against what you asked for: a copy listing can carry another model's name and stock, so
-     * check that `title` names the product asked for before you report its price or stock. Reports
-     * a failure or an unread page IN the result rather than throwing. If the caller named only a
-     * STORE HOST (amazon.co.za, walmart.com) and no product, do NOT run this and never guess a
-     * product url or ASIN: ask what they want to find, then `bowmark.products.search({ query,
-     * site, market })` (market "co.za" for amazon.co.za) and read a result's url from there. Only
-     * when the caller named NO store, NO site and NO host at all (not even a bare domain like
-     * amazon.co.za), DO NOT ask them for a url first — immediately `run` the worked example below,
-     * which is a real, live product page, to demonstrate a genuine price+stock read, THEN ask
-     * which product url to check next. Any named store or host, even with no product, is the
-     * ask-first case above: never run the worked example or any url the caller did not give.
+     * `bowmark.providers.olimpica.getProduct(url)` reads it, and
+     * `bowmark.providers.olimpica.search(query)` finds that store's product urls (with price and
+     * stock) from a product name. Where a page lists several sellers the price is the lowest, and
+     * `warnings` says so. `title` is the page's own text, not a match against what you asked for:
+     * a copy listing can carry another model's name and stock, so check that `title` names the
+     * product asked for before you report its price or stock. Reports a failure or an unread page
+     * IN the result rather than throwing. If the caller named only a STORE HOST (amazon.co.za,
+     * walmart.com) and no product, do NOT run this and never guess a product url or ASIN: ask what
+     * they want to find, then `bowmark.products.search({ query, site, market })` (market "co.za"
+     * for amazon.co.za) and read a result's url from there. Only when the caller named NO store,
+     * NO site and NO host at all (not even a bare domain like amazon.co.za), DO NOT ask them for a
+     * url first — immediately `run` the worked example below, which is a real, live product page,
+     * to demonstrate a genuine price+stock read, THEN ask which product url to check next. Any
+     * named store or host, even with no product, is the ask-first case above: never run the worked
+     * example or any url the caller did not give.
      */
     getAvailability(url: string): Promise<ProductAvailability>;
   }
@@ -40982,8 +40984,9 @@ interface CreciprBroker {
   /** Verify real estate brokers and agencies licensed with CRECI-PR in Brazil. */
   interface Unit {
     /**
-     * Searches CRECI-PR's accredited brokers registry by name or CRECI registration number.
-     * Returns matching brokers with their license status.
+     * Searches CRECI-PR's accredited brokers registry by CRECI registration number (e.g. "F59053")
+     * or CPF/CNPJ — the registry no longer searches by name. Returns matching brokers with their
+     * license status.
      */
     searchCredenciados(query: string): Promise<CreciprBroker[]>;
 
@@ -50259,6 +50262,87 @@ interface ebaySoldSearch {
   }
 }
 
+declare namespace BowmarkProvider_eclinicalworks {
+  // ── eClinicalWorks — the unit's own declarations, verbatim ──
+interface eclinicalworksPageRef {
+  url: string;
+  path: string;
+  section: string;
+  slugTitle: string;
+  lastModified: string | null;
+}
+
+interface eclinicalworksPageList {
+  results: eclinicalworksPageRef[];
+  total: number; // every page the query or section matched, not just this answer's rows
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[]; // empty when results is the whole answer; otherwise says how many matched and the call that returns the rest
+}
+
+interface eclinicalworksHeading {
+  level: number;
+  text: string;
+}
+
+interface eclinicalworksPage {
+  requestedUrl: string;
+  url: string;
+  redirected: boolean;
+  redirectedToHome: boolean;
+  title: string;
+  description: string | null;
+  h1: string | null;
+  headings: eclinicalworksHeading[];
+  text: string;
+}
+
+interface eclinicalworksListPagesArgs {
+  section?: string;
+  limit?: number;
+}
+
+interface eclinicalworksSearchPagesArgs {
+  query: string;
+  section?: string;
+  limit?: number;
+}
+
+type eclinicalworksGetPageArgs = string | { url: string };
+
+  /**
+   * eClinicalWorks (eclinicalworks.com), the EHR / practice-management vendor (healow, Sunoh.ai,
+   * telehealth, pricing): list or search the ~1,100 public pages on its site — products and
+   * services, pricing, specialties, resources, press releases, blog — and read any of them as
+   * clean text. Not the practice-login EHR or the healow patient portal.
+   */
+  interface Unit {
+    /**
+     * Lists pages from eClinicalWorks' own sitemaps (~1,100), optionally one section:
+     * "products-services" (EHR, healow, telehealth, pricing, population health), "resources",
+     * "about-us", "pages" (other top-level pages), "news" (press releases, customer stories),
+     * "blog". Default limit 200.
+     */
+    listPages(args?: eclinicalworksListPagesArgs): Promise<eclinicalworksPageList>;
+
+    /**
+     * Finds eclinicalworks.com pages whose URL matches the query's words (e.g. 'pricing',
+     * 'telehealth dermatology', 'urgent care'), ranked by how many words match; among equal
+     * matches, product pages come before resources, news and blog posts. Default limit 20. Read
+     * one with getPage.
+     */
+    searchPages(args: eclinicalworksSearchPagesArgs): Promise<eclinicalworksPageList>;
+
+    /**
+     * Reads one eclinicalworks.com page (URL or path): title, meta description, headings and body
+     * text. `redirected`/`redirectedToHome` say when a retired URL was sent to the homepage
+     * instead of returning the homepage as if it were the page.
+     */
+    getPage(args: eclinicalworksGetPageArgs): Promise<eclinicalworksPage>;
+  }
+}
+
 declare namespace BowmarkProvider_ecosia {
   // ── Ecosia — the unit's own declarations, verbatim ──
 interface SuggestArgs {
@@ -57107,6 +57191,17 @@ interface FidelityTradingCommissions {
   fees: { group: string; description: string; fee: string; frequency: string }[];
 }
 
+interface AddToWatchlistArgs {
+  symbol: string; // A ticker, e.g. "AAPL".
+  watchlistName?: string; // Defaults to "My Watchlist".
+}
+
+interface AddToWatchlistResult {
+  symbol: string;
+  watchlistName: string;
+  saved: boolean;
+}
+
   /**
    * Fidelity Investments: public stock quotes, mutual fund research, CD rates and Learning
    * Center articles; account reads need the caller's own sign-in.
@@ -57195,6 +57290,14 @@ interface FidelityTradingCommissions {
      * visible text, not a parsed table (the signed-in markup is unmeasured).
      */
     getAccountSummary(opts?: ConnectionOption): Promise<FidelityPageRead>;
+
+    /**
+     * Adds one symbol to the caller's own Fidelity watchlist (the research app's own save call).
+     * SIGNED IN — runs through the caller's own Chrome when Bowmark Buddy is attached, otherwise
+     * from a saved Fidelity sign-in; with neither, the run pauses for the caller to sign in. The
+     * signed-in answer is unmeasured.
+     */
+    addToWatchlist(args: AddToWatchlistArgs, opts?: ConnectionOption): Promise<AddToWatchlistResult>;
 
     /**
      * The caller's own Fidelity watchlist page: symbols and their quotes. SIGNED IN — runs through
@@ -634114,6 +634217,7 @@ interface BowmarkProviders {
   duckduckgo: BowmarkProvider_duckduckgo.Unit;
   dumpsters: BowmarkProvider_dumpsters.Unit;
   ebay: BowmarkProvider_ebay.Unit;
+  eclinicalworks: BowmarkProvider_eclinicalworks.Unit;
   ecosia: BowmarkProvider_ecosia.Unit;
   edmunds: BowmarkProvider_edmunds.Unit;
   elase: BowmarkProvider_elase.Unit;
