@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: fcf99198b2f759f9a4ad38c1d0f5b4e82d1e4f0b8b6146fa11ee7e79be6f2459
-// 103 capabilities, 1079 providers, 6751 typed functions, 20 refused.
+// Manifest version: 97617519335fe1c222796b6d3467f30fea0f5af6fcb0c7b032ddfe6493fc4b9a
+// 103 capabilities, 1081 providers, 6763 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -3329,7 +3329,7 @@ interface CompanyJob {
   id: string | null;
   shift: string[]; // shifts the title or department names: "day" | "night" | "evening" | "rotating" | "weekend" | "prn" | "part-time"; [] when none
   requiresAccountToApply: boolean | null; // true for Workday and Taleo apply links; null when the posting does not say, never false
-  source: string; // which ATS: "greenhouse" | "lever" | "ashby" | "workable" | "smartrecruiters" | "recruitee" | "workday" | "teamtailor" | "bamboohr" | "rippling" | "personio" | "breezyhq" | "phenom" | "taleo" | "icims" | "oracle_recruiting" | "jibe" | "healthcaresource"
+  source: string; // which ATS: "greenhouse" | "lever" | "ashby" | "workable" | "smartrecruiters" | "recruitee" | "workday" | "teamtailor" | "bamboohr" | "rippling" | "personio" | "breezyhq" | "phenom" | "taleo" | "icims" | "oracle_recruiting" | "jibe" | "healthcaresource" | "radancy"
 }
 
 interface CompanyJobsResult {
@@ -62689,6 +62689,73 @@ interface GeniusUserAnnotations {
   }
 }
 
+declare namespace BowmarkProvider_geo_so_ch {
+  // ── Geoportal Kanton Solothurn (geo.so.ch) — the unit's own declarations, verbatim ──
+interface geo_so_chPlace {
+  label: string; // e.g. "Baselstrasse 20, 4532 Feldbrunnen (Adresse)"
+  kind: string | null; // the portal's own type word, e.g. "Adresse"
+  dataproductId: string; // pass with featureId to getFeature
+  featureId: string;
+  bbox: number[] | null; // [minE, minN, maxE, maxN] in srid
+  srid: string | null; // e.g. "EPSG:2056" (Swiss LV95)
+}
+
+interface geo_so_chLayer {
+  dataproductId: string;
+  title: string;
+  type: string | null; // "layergroup" or "singleactor"
+  sublayers: { dataproductId: string; title: string }[];
+}
+
+interface geo_so_chSearchResult {
+  query: string;
+  places: geo_so_chPlace[]; // addresses, parcels, municipalities, names
+  layers: geo_so_chLayer[]; // map layers (dataproducts) matching the query
+  counts: { dataproductId: string; kind: string | null; count: number }[];
+}
+
+interface geo_so_chFeature {
+  dataproductId: string;
+  featureId: string;
+  properties: Record<string, unknown>; // the layer's attributes
+  geometry: { type: string; coordinates: unknown } | null; // GeoJSON geometry in srid
+  bbox: number[] | null;
+  srid: string | null;
+}
+
+interface geo_so_chSearchArgs {
+  query: string; // address, parcel, place or topic, e.g. "Baselstrasse 20"
+  limit?: number; // default 20, max 100
+}
+
+interface geo_so_chGetFeatureArgs {
+  dataproductId: string; // from a search() place
+  featureId: string; // from a search() place
+}
+
+  /**
+   * Search the canton of Solothurn's geoportal (addresses, parcels, municipalities, map layers)
+   * and read one feature's attributes and LV95 geometry.
+   */
+  interface Unit {
+    /**
+     * Read one geo.so.ch feature by the dataproductId and featureId a search() place returned: all
+     * its attributes (e.g. street, house number, postcode, locality for an address) and its
+     * GeoJSON geometry in Swiss LV95 (EPSG:2056).
+     */
+    getFeature(args: geo_so_chGetFeatureArgs | geo_so_chPlace): Promise<geo_so_chFeature>;
+
+    /**
+     * Start here: search("Baselstrasse 20 Feldbrunnen") searches geo.so.ch, the geoportal of the
+     * Swiss canton of Solothurn (SO!MAP), in one box: addresses, parcels (Grundstücke),
+     * municipalities and place names come back as places (label, kind, dataproductId, featureId,
+     * LV95 bbox), and matching map layers (e.g. "Wanderwege", "Strassenlärm") come back as layers
+     * with their sublayers.
+     */
+    search(args: string | geo_so_chSearchArgs): Promise<geo_so_chSearchResult>;
+  }
+}
+
 declare namespace BowmarkProvider_github {
   // ── GitHub — the unit's own declarations, verbatim ──
 interface GithubWorkflowRun {
@@ -78913,6 +78980,46 @@ interface IrsExemptOrganizationPage {
   warnings: string[];
 }
 
+interface IrsExemptOrganizationDetail {
+  ein: string;
+  name: string;
+  city: string | null;
+  state: string | null;
+  country: string | null;
+  dba: string | null;
+  records: string[];
+  deductibleCharity: boolean;
+  revoked: boolean;
+  hasDeterminationLetters: boolean;
+  filesEPostcard: boolean;
+  hasReturnCopies: boolean;
+  url: string;
+}
+
+interface IrsOffice {
+  id: string;
+  name: string;
+  address: string | null;
+  city: string | null;
+  state: string | null;
+  zip: string | null;
+  phone: string | null;
+  hours: string | null;
+  notes: string[];
+  virtual: boolean;
+  lat: number | null;
+  lng: number | null;
+  servicesCode: string | null;
+  miles: number | null;
+}
+
+interface IrsOfficeResult {
+  scope: string;
+  total: number;
+  offices: IrsOffice[];
+  warnings: string[];
+}
+
 interface IrsPublication {
   number: string;
   title: string;
@@ -79014,6 +79121,21 @@ type IrsTopicRef = string;
      * TEOS records exist for each, 25 per page.
      */
     searchExemptOrganizations(args: string | {query: string, page?: number}): Promise<IrsExemptOrganizationPage>;
+
+    /**
+     * Reads one tax-exempt organization by 9-digit EIN from the IRS Tax Exempt Organization
+     * Search: legal name, city and state, and whether it is a Publication 78 deductible charity,
+     * has had its exemption revoked, has determination letters, files the 990-N e-Postcard or has
+     * 990 return copies online.
+     */
+    getExemptOrganization(args: string | {ein: string}): Promise<IrsExemptOrganizationDetail>;
+
+    /**
+     * Finds IRS Taxpayer Assistance Centers near a ZIP code or address (nearest first, within
+     * 10-500 miles) or in a state: office name, street address, phone, weekday hours, closure
+     * notes, whether it is virtual, coordinates and distance.
+     */
+    findLocalOffices(args: string | {query?: string, state?: string, rangeMiles?: number}): Promise<IrsOfficeResult>;
 
     /**
      * Reads an IRS publication's HTML edition (Pub 17, 501, 463…) by number or url: title, tax
@@ -80615,6 +80737,23 @@ interface JwPublicationSummary {
   image: string;
 }
 
+interface JwStory {
+  docId: number | null;
+  title: string;
+  date: string; // YYYY-MM-DD
+  section: string; // the card's label, e.g. RUSSIA or a series name
+  summary: string;
+  url: string; // pass to getArticle
+  image: string;
+}
+
+interface JwCongregation {
+  id: string; // congregation guid for getCongregation
+  name: string;
+  number: string; // the congregation number shown after its name
+  formattedName: string;
+}
+
 interface JwDailyText {
   date: string; // the day asked for, YYYY-MM-DD
   publication: string; // the year's daily-text book symbol, e.g. es26
@@ -80668,6 +80807,18 @@ interface JwDailyTextArgs {
   date?: string; // YYYY-MM-DD, default today (UTC)
 }
 
+interface JwNewsArgs {
+  region?: string; // region slug from a story url, e.g. russia
+}
+
+interface JwCongregationSearchArgs {
+  name: string; // part of the congregation name, 2-80 characters
+}
+
+interface JwCongregationArgs {
+  id: string; // congregation guid from findCongregations
+}
+
 interface JwShelfArgs {
   category?: string; // shelf, default books
 }
@@ -80686,6 +80837,30 @@ interface JwParentArgs {
    * and finding a congregation or meeting place.
    */
   interface Unit {
+    /**
+     * The latest news reports from jw.org's newsroom, optionally for one region, with title, date,
+     * region and link.
+     */
+    listNews(args: JwNewsArgs): Promise<JwStory[]>;
+
+    /**
+     * jw.org's What's New feed: the newest articles, videos and publications with date, section
+     * label, teaser and link.
+     */
+    listWhatsNew(): Promise<JwStory[]>;
+
+    /**
+     * Search the meeting finder for congregations by name (e.g. Brooklyn): id, name and
+     * congregation number. The finder for getCongregation.
+     */
+    findCongregations(args: JwCongregationSearchArgs): Promise<JwCongregation[]>;
+
+    /**
+     * One congregation from the meeting finder by the id findCongregations returns: name and
+     * congregation number.
+     */
+    getCongregation(args: JwCongregationArgs): Promise<JwCongregation>;
+
     /**
      * Browse one library shelf: books, brochures, magazines, tracts, jw-meeting-workbook,
      * kingdom-ministry, indexes or guidelines. Returns each publication's title, link and symbol
@@ -84427,6 +84602,17 @@ interface LetterboxdAccount {
   signedIn: true;
 }
 
+interface LetterboxdActivity {
+  activityId: string;
+  member: string;
+  action: string;
+  filmSlug: string | null;
+  filmTitle: string | null;
+  filmYear: number | null;
+  rating: number | null;
+  isReview: boolean;
+}
+
 interface LetterboxdFilmStats {
   slug: string;
   url: string;
@@ -84594,6 +84780,13 @@ interface LetterboxdFilmStats {
      * activity is skipped.
      */
     memberDiary(args: {member: string, limit?: number}): Promise<LetterboxdDiaryEntry[]>;
+
+    /**
+     * Reads the signed-in caller's friends activity feed: who logged, rated, reviewed or liked
+     * which film, newest first, with the star rating where the row has one. Signed-in only (it
+     * pauses the run for a sign-in when there is none); { limit } caps rows (default 30, max 100).
+     */
+    listFriendsActivity(args: {limit?: number}, opts?: ConnectionOption): Promise<{ results: LetterboxdActivity[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
 
     /**
      * Reads WHO is signed in on the saved letterboxd login: the account's username, its membership
@@ -106434,11 +106627,28 @@ interface PeopleVideoDetail {
   mp4: { width: number; height: number; url: string }[];
 }
 
+interface PeopleAccountField {
+  name: string;
+  value: string;
+  checked: boolean | null;
+}
+
+interface PeopleAccount {
+  url: string;
+  fields: PeopleAccountField[];
+}
+
   /**
    * People (people.com): celebrity, royals, entertainment, crime and human-interest news —
    * latest stories, full articles, search, section and celebrity topic pages, and galleries.
    */
   interface Unit {
+    /**
+     * Reads the signed-in caller's People account settings page (/account/settings): its form
+     * fields such as email, name and newsletter choices.
+     */
+    getAccount(opts?: ConnectionOption): Promise<PeopleAccount>;
+
     /** Lists the stories on the people.com homepage right now: headline, URL and image. */
     listLatestNews(): Promise<PeopleStoryList>;
 
@@ -113957,6 +114167,42 @@ interface RaadvanstateRuling {
   }
 }
 
+declare namespace BowmarkProvider_radancy {
+  // ── Radancy TalentBrew career sites — the unit's own declarations, verbatim ──
+interface RadancyJob {
+  id: string; // posting id from its URL, e.g. "102908627536"
+  title: string;
+  location: string | null; // e.g. "Akron, OH"
+  url: string; // the posting's own page
+}
+
+interface RadancyBoard {
+  boardUrl: string; // e.g. "https://careers.akronchildrens.org/search-jobs"
+  total: number; // the site's own match count, else the number read
+  jobs: RadancyJob[];
+  warnings: string[];
+}
+
+interface RadancyListOptions {
+  query?: string; // the site's keyword search
+  maxJobs?: number; // default 500, at most 2000
+}
+
+  /**
+   * Open jobs on a company's Radancy TalentBrew careers site (careers.akronchildrens.org and the
+   * like) — title, location and apply link, live off the site's own search page.
+   */
+  interface Unit {
+    /**
+     * Open jobs on one TalentBrew careers site, live, 15 a page until `maxJobs` (default 500).
+     * `company` is the site URL ("https://careers.akronchildrens.org/search-jobs"); `query` is the
+     * site's keyword search. Throws, caller-fixable, when the host does not answer the TalentBrew
+     * search page.
+     */
+    listJobs(company: string, options: RadancyListOptions): Promise<RadancyBoard>;
+  }
+}
+
 declare namespace BowmarkProvider_raisingcanes {
   // ── Raising Cane's — the unit's own declarations, verbatim ──
 interface LocationsArgs {
@@ -119600,6 +119846,9 @@ interface SamsclubClub {
     // "Grocery Pickup and Delivery". Note the CURLY apostrophe (U+2019) — a filter written
     // with a straight one matches nothing. Read the values off a result, never guess from prose.
   geoPoint: { latitude: number; longitude: number } | null;
+  detail?: "live" | "directory"; // "live": hours and services read from the club's own page this call. "directory": that page
+    // could not be read, so hours/services are EMPTY (unknown, not closed) and name/address/phone
+    // come from the club directory snapshot.
 }
 
 interface SamsclubMembershipBenefit {
@@ -154459,6 +154708,19 @@ interface XfinityInternetPlans {
   total: number;
 }
 
+interface XfinityMobilePlan {
+  name: string;
+  introPriceUsdPerMonth: number;
+  introTerm: string | null;
+  priceWithInternetUsdPerMonth: number | null;
+  includes: string[];
+}
+
+interface XfinityMobilePlans {
+  plans: XfinityMobilePlan[];
+  total: number;
+}
+
   /**
    * Xfinity (Comcast) home internet, TV, mobile and home phone: plans and prices, whether
    * service reaches an address, channel lineups, phones, deals, stores and support articles
@@ -154477,6 +154739,12 @@ interface XfinityInternetPlans {
      * its price-guarantee term, as shown nationally on the internet page.
      */
     listInternetPlans(): Promise<XfinityInternetPlans>;
+
+    /**
+     * Lists Xfinity Mobile plans (Mobile Select, Mobile Plus) with the first-year price, the price
+     * with Xfinity Internet, and what each includes, as shown nationally.
+     */
+    listMobilePlans(): Promise<XfinityMobilePlans>;
 
     /**
      * Reads Xfinity Mobile rates by country: roaming minutes, texts and data, international
@@ -634359,6 +634627,7 @@ interface BowmarkProviders {
   gazelle: BowmarkProvider_gazelle.Unit;
   geico: BowmarkProvider_geico.Unit;
   genius: BowmarkProvider_genius.Unit;
+  geo_so_ch: BowmarkProvider_geo_so_ch.Unit;
   github: BowmarkProvider_github.Unit;
   gitlab: BowmarkProvider_gitlab.Unit;
   glama: BowmarkProvider_glama.Unit;
@@ -634711,6 +634980,7 @@ interface BowmarkProviders {
   quotes_toscrape: BowmarkProvider_quotes_toscrape.Unit;
   qvc: BowmarkProvider_qvc.Unit;
   raadvanstate_nl: BowmarkProvider_raadvanstate_nl.Unit;
+  radancy: BowmarkProvider_radancy.Unit;
   raisingcanes: BowmarkProvider_raisingcanes.Unit;
   rakuten: BowmarkProvider_rakuten.Unit;
   recreation_gov: BowmarkProvider_recreation_gov.Unit;

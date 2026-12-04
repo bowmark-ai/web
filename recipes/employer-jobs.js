@@ -66,6 +66,9 @@ const DIRECTORY = [
   { name: "UMC Health System", state: "TX", url: "https://umchealthsystem.wd1.myworkdayjobs.com/External", verified: "2026-12-03" },
   { name: "Hendrick Health", state: "TX", url: "https://careers.hendrickhealth.org/us/en", verified: "2026-12-03" },
   { name: "Avir Health Group", state: "TX", apploi: { state: "Texas", employer: "Avir" }, verified: "2026-12-03" },
+  { name: "Tanner Health System", state: "GA", url: "https://careers.tanner.org/careers-home", verified: "2026-12-03" },
+  { name: "WakeMed", state: "NC", url: "https://jobs.wakemed.org/careers-home", verified: "2026-12-03" },
+  { name: "UC Irvine Health", state: "CA", url: "https://jobs.uci.edu/careers-home", verified: "2026-12-03" },
   { name: "Jackson Health System", state: "FL", url: "https://jobs.jacksonhealth.org/us/en", verified: "2026-12-03" },
   { name: "Memorial Healthcare System", state: "FL", url: "https://memorialhealthcare.wd1.myworkdayjobs.com/MHS_Careers", verified: "2026-12-03" },
   { name: "Halifax Health", state: "FL", url: "https://halifaxhealth.wd12.myworkdayjobs.com/HalifaxHealth", verified: "2026-12-03" },
@@ -104,6 +107,8 @@ const DIRECTORY = [
   { name: "FirstHealth of the Carolinas", state: "NC", url: "https://employees-firsthealth.icims.com/jobs/search", verified: "2026-12-03" },
   { name: "Texas Children's Hospital", state: "TX", url: "https://eohh.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1", verified: "2026-12-03" },
   { name: "UT Health San Antonio", state: "TX", url: "https://fa-eomf-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1", verified: "2026-12-03" },
+  { name: "University Medical Center of El Paso", state: "TX", url: "https://umcelpasocareers.hctsportals.com/jobs/search", verified: "2026-12-03" },
+  { name: "BronxCare Health System", state: "NY", url: "https://careers-bronxcare.icims.com/jobs/search", verified: "2026-12-03" },
 ];
 
 const idOf = (d) => `${d.name} (${d.state})`;

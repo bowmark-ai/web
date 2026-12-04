@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: fcf99198b2f759f9a4ad38c1d0f5b4e82d1e4f0b8b6146fa11ee7e79be6f2459
-# 103 capabilities, 1079 providers, 6723 typed functions, 20 refused.
+# Manifest version: 97617519335fe1c222796b6d3467f30fea0f5af6fcb0c7b032ddfe6493fc4b9a
+# 103 capabilities, 1081 providers, 6735 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -40940,6 +40940,63 @@ class Prv_genius_confirmSignup_return_u3_Out(TypedDict):
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
 
+class Prv_geo_so_ch_geo_so_chGetFeatureArgs_In(TypedDict):
+    dataproductId: str
+    featureId: str
+
+class Prv_geo_so_ch_geo_so_chPlace_In(TypedDict):
+    label: str
+    kind: str | None
+    dataproductId: str
+    featureId: str
+    bbox: Sequence[float] | None
+    srid: str | None
+
+class Prv_geo_so_ch_geo_so_chFeature_Out(TypedDict):
+    dataproductId: str
+    featureId: str
+    properties: Mapping[str, Any]
+    geometry: Prv_geo_so_ch_geo_so_chFeature_Out_geometry_u0_Out | None
+    bbox: list[float] | None
+    srid: str | None
+
+class Prv_geo_so_ch_geo_so_chFeature_Out_geometry_u0_Out(TypedDict):
+    type: str
+    coordinates: Any
+
+class Prv_geo_so_ch_geo_so_chSearchArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+
+class Prv_geo_so_ch_geo_so_chSearchResult_Out(TypedDict):
+    query: str
+    places: list[Prv_geo_so_ch_geo_so_chPlace_Out]
+    layers: list[Prv_geo_so_ch_geo_so_chLayer_Out]
+    counts: list[Prv_geo_so_ch_geo_so_chSearchResult_Out_counts_item_Out]
+
+class Prv_geo_so_ch_geo_so_chPlace_Out(TypedDict):
+    label: str
+    kind: str | None
+    dataproductId: str
+    featureId: str
+    bbox: list[float] | None
+    srid: str | None
+
+class Prv_geo_so_ch_geo_so_chLayer_Out(TypedDict):
+    dataproductId: str
+    title: str
+    type: str | None
+    sublayers: list[Prv_geo_so_ch_geo_so_chLayer_Out_sublayers_item_Out]
+
+class Prv_geo_so_ch_geo_so_chLayer_Out_sublayers_item_Out(TypedDict):
+    dataproductId: str
+    title: str
+
+class Prv_geo_so_ch_geo_so_chSearchResult_Out_counts_item_Out(TypedDict):
+    dataproductId: str
+    kind: str | None
+    count: float
+
 class Prv_github_GithubListWorkflowRunsOptions_In(TypedDict):
     branch: NotRequired[str]
     event: NotRequired[str]
@@ -51299,6 +51356,51 @@ class Prv_irs_IrsExemptOrganization_Out(TypedDict):
     dba: str | None
     records: list[str]
 
+class Prv_irs_getExemptOrganization_args_u1_In(TypedDict):
+    ein: str
+
+class Prv_irs_IrsExemptOrganizationDetail_Out(TypedDict):
+    ein: str
+    name: str
+    city: str | None
+    state: str | None
+    country: str | None
+    dba: str | None
+    records: list[str]
+    deductibleCharity: bool
+    revoked: bool
+    hasDeterminationLetters: bool
+    filesEPostcard: bool
+    hasReturnCopies: bool
+    url: str
+
+class Prv_irs_findLocalOffices_args_u1_In(TypedDict):
+    query: NotRequired[str]
+    state: NotRequired[str]
+    rangeMiles: NotRequired[float]
+
+class Prv_irs_IrsOfficeResult_Out(TypedDict):
+    scope: str
+    total: float
+    offices: list[Prv_irs_IrsOffice_Out]
+    warnings: list[str]
+
+class Prv_irs_IrsOffice_Out(TypedDict):
+    id: str
+    name: str
+    address: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    phone: str | None
+    hours: str | None
+    notes: list[str]
+    virtual: bool
+    lat: float | None
+    lng: float | None
+    servicesCode: str | None
+    miles: float | None
+
 class Prv_irs_getPublication_args_u1_In(TypedDict):
     publication: str
     section: NotRequired[str]
@@ -52181,6 +52283,30 @@ class Prv_justinwine_JustinwineClubPriceRange_Out(TypedDict):
     min: float
     max: float
     checkoutUrl: str
+
+class Prv_jw_org_JwNewsArgs_In(TypedDict):
+    region: NotRequired[str]
+
+class Prv_jw_org_JwStory_Out(TypedDict):
+    docId: float | None
+    title: str
+    date: str
+    section: str
+    summary: str
+    url: str
+    image: str
+
+class Prv_jw_org_JwCongregationSearchArgs_In(TypedDict):
+    name: str
+
+class Prv_jw_org_JwCongregation_Out(TypedDict):
+    id: str
+    name: str
+    number: str
+    formattedName: str
+
+class Prv_jw_org_JwCongregationArgs_In(TypedDict):
+    id: str
 
 class Prv_jw_org_JwShelfArgs_In(TypedDict):
     category: NotRequired[str]
@@ -54959,6 +55085,27 @@ class Prv_letterboxd_LetterboxdDiaryEntry_Out(TypedDict):
     liked: bool
     publishedAt: str | None
     reviewText: str | None
+
+class Prv_letterboxd_listFriendsActivity_args_In(TypedDict):
+    limit: NotRequired[float]
+
+class Prv_letterboxd_listFriendsActivity_return_Out(TypedDict):
+    results: list[Prv_letterboxd_LetterboxdActivity_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_letterboxd_LetterboxdActivity_Out(TypedDict):
+    activityId: str
+    member: str
+    action: str
+    filmSlug: str | None
+    filmTitle: str | None
+    filmYear: float | None
+    rating: float | None
+    isReview: bool
 
 class Prv_letterboxd_LetterboxdAccount_Out(TypedDict):
     username: str
@@ -68766,6 +68913,15 @@ class Prv_peerspace_PeerspaceListing_Out(TypedDict):
     reviewCount: float
     minimumDurationHours: float
 
+class Prv_people_PeopleAccount_Out(TypedDict):
+    url: str
+    fields: list[Prv_people_PeopleAccountField_Out]
+
+class Prv_people_PeopleAccountField_Out(TypedDict):
+    name: str
+    value: str
+    checked: bool | None
+
 class Prv_people_PeopleStoryList_Out(TypedDict):
     articles: list[Prv_people_PeopleStory_Out]
 
@@ -73912,6 +74068,22 @@ class Prv_raadvanstate_nl_RaadvanstateRuling_Out(TypedDict):
     text: str
     url: str
 
+class Prv_radancy_RadancyListOptions_In(TypedDict):
+    query: NotRequired[str]
+    maxJobs: NotRequired[float]
+
+class Prv_radancy_RadancyBoard_Out(TypedDict):
+    boardUrl: str
+    total: float
+    jobs: list[Prv_radancy_RadancyJob_Out]
+    warnings: list[str]
+
+class Prv_radancy_RadancyJob_Out(TypedDict):
+    id: str
+    title: str
+    location: str | None
+    url: str
+
 class Prv_raisingcanes_LocationsArgs_In(TypedDict):
     state: NotRequired[str]
     city: NotRequired[str]
@@ -77935,6 +78107,7 @@ class Prv_samsclub_SamsclubClub_Out(TypedDict):
     hours: list[Prv_samsclub_SamsclubClubHours_Out]
     services: list[str]
     geoPoint: Prv_samsclub_SamsclubClub_Out_geoPoint_u0_Out | None
+    detail: NotRequired[Literal["live"] | Literal["directory"]]
 
 class Prv_samsclub_SamsclubClub_Out_address_Out(TypedDict):
     addressLine1: str | None
@@ -101761,6 +101934,17 @@ class Prv_xfinity_XfinityInternetPlan_Out(TypedDict):
     tagline: str | None
     priceUsdPerMonth: float
     term: str | None
+
+class Prv_xfinity_XfinityMobilePlans_Out(TypedDict):
+    plans: list[Prv_xfinity_XfinityMobilePlan_Out]
+    total: float
+
+class Prv_xfinity_XfinityMobilePlan_Out(TypedDict):
+    name: str
+    introPriceUsdPerMonth: float
+    introTerm: str | None
+    priceWithInternetUsdPerMonth: float | None
+    includes: list[str]
 
 class Prv_xfinity_getMobileRoamingRates_arg_In(TypedDict):
     country: NotRequired[str]
@@ -125829,6 +126013,25 @@ class Prv_genius(Protocol):
         `code`, the email's verification `link`, or the person's `phone`.
         """
 
+class Prv_geo_so_ch(Protocol):
+    """Search the canton of Solothurn's geoportal (addresses, parcels, municipalities, map
+    layers) and read one feature's attributes and LV95 geometry.
+    """
+
+    async def getFeature(self, args: Prv_geo_so_ch_geo_so_chGetFeatureArgs_In | Prv_geo_so_ch_geo_so_chPlace_In, /) -> Prv_geo_so_ch_geo_so_chFeature_Out:
+        """Read one geo.so.ch feature by the dataproductId and featureId a search() place returned:
+        all its attributes (e.g. street, house number, postcode, locality for an address) and
+        its GeoJSON geometry in Swiss LV95 (EPSG:2056).
+        """
+
+    async def search(self, args: str | Prv_geo_so_ch_geo_so_chSearchArgs_In, /) -> Prv_geo_so_ch_geo_so_chSearchResult_Out:
+        """Start here: search("Baselstrasse 20 Feldbrunnen") searches geo.so.ch, the geoportal of
+        the Swiss canton of Solothurn (SO!MAP), in one box: addresses, parcels (Grundstücke),
+        municipalities and place names come back as places (label, kind, dataproductId,
+        featureId, LV95 bbox), and matching map layers (e.g. "Wanderwege", "Strassenlärm") come
+        back as layers with their sublayers.
+        """
+
 class Prv_github(Protocol):
     """GitHub's own REST API, keyless. Built: a public repo's commit log (sha, author, date,
     message), paged and windowed; a public repo's release history (tag, name, dates, release
@@ -131332,6 +131535,19 @@ class Prv_irs(Protocol):
         which TEOS records exist for each, 25 per page.
         """
 
+    async def getExemptOrganization(self, args: str | Prv_irs_getExemptOrganization_args_u1_In, /) -> Prv_irs_IrsExemptOrganizationDetail_Out:
+        """Reads one tax-exempt organization by 9-digit EIN from the IRS Tax Exempt Organization
+        Search: legal name, city and state, and whether it is a Publication 78 deductible
+        charity, has had its exemption revoked, has determination letters, files the 990-N
+        e-Postcard or has 990 return copies online.
+        """
+
+    async def findLocalOffices(self, args: str | Prv_irs_findLocalOffices_args_u1_In, /) -> Prv_irs_IrsOfficeResult_Out:
+        """Finds IRS Taxpayer Assistance Centers near a ZIP code or address (nearest first, within
+        10-500 miles) or in a state: office name, street address, phone, weekday hours, closure
+        notes, whether it is virtual, coordinates and distance.
+        """
+
     async def getPublication(self, args: str | Prv_irs_getPublication_args_u1_In, /) -> Prv_irs_IrsPublication_Out:
         """Reads an IRS publication's HTML edition (Pub 17, 501, 463…) by number or url: title, tax
         year, the table of contents with section anchors, and optionally the text of one
@@ -131755,6 +131971,26 @@ class Prv_jw_org(Protocol):
     notes, articles, publication downloads, the daily text, meeting workbooks, videos and
     audio, news, and finding a congregation or meeting place.
     """
+
+    async def listNews(self, args: Prv_jw_org_JwNewsArgs_In, /) -> list[Prv_jw_org_JwStory_Out]:
+        """The latest news reports from jw.org's newsroom, optionally for one region, with title,
+        date, region and link.
+        """
+
+    async def listWhatsNew(self, /) -> list[Prv_jw_org_JwStory_Out]:
+        """jw.org's What's New feed: the newest articles, videos and publications with date,
+        section label, teaser and link.
+        """
+
+    async def findCongregations(self, args: Prv_jw_org_JwCongregationSearchArgs_In, /) -> list[Prv_jw_org_JwCongregation_Out]:
+        """Search the meeting finder for congregations by name (e.g. Brooklyn): id, name and
+        congregation number. The finder for getCongregation.
+        """
+
+    async def getCongregation(self, args: Prv_jw_org_JwCongregationArgs_In, /) -> Prv_jw_org_JwCongregation_Out:
+        """One congregation from the meeting finder by the id findCongregations returns: name and
+        congregation number.
+        """
 
     async def listPublications(self, args: Prv_jw_org_JwShelfArgs_In, /) -> list[Prv_jw_org_JwPublicationSummary_Out]:
         """Browse one library shelf: books, brochures, magazines, tracts, jw-meeting-workbook,
@@ -133013,6 +133249,13 @@ class Prv_letterboxd(Protocol):
         date they watched it, whether it was a rewatch, whether they liked it, and the full text
         of any review they wrote. The review prose is the part no listing page carries. List and
         like activity is skipped.
+        """
+
+    async def listFriendsActivity(self, args: Prv_letterboxd_listFriendsActivity_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_listFriendsActivity_return_Out:
+        """Reads the signed-in caller's friends activity feed: who logged, rated, reviewed or liked
+        which film, newest first, with the star rating where the row has one. Signed-in only (it
+        pauses the run for a sign-in when there is none); { limit } caps rows (default 30, max
+        100).
         """
 
     async def getOwnAccount(self, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdAccount_Out:
@@ -140282,6 +140525,11 @@ class Prv_people(Protocol):
     latest stories, full articles, search, section and celebrity topic pages, and galleries.
     """
 
+    async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_people_PeopleAccount_Out:
+        """Reads the signed-in caller's People account settings page (/account/settings): its form
+        fields such as email, name and newsletter choices.
+        """
+
     async def listLatestNews(self, /) -> Prv_people_PeopleStoryList_Out:
         """Lists the stories on the people.com homepage right now: headline, URL and image."""
 
@@ -142954,6 +143202,18 @@ class Prv_raadvanstate_nl(Protocol):
         """Reads one Raad van State ruling in full by its ECLI (e.g. "ECLI:NL:RVS:2026:5911", as
         returned by searchRulings) — case number, dates, procedure, area of law, the court's
         summary and the complete ruling text, from the Dutch judiciary's open-data service.
+        """
+
+class Prv_radancy(Protocol):
+    """Open jobs on a company's Radancy TalentBrew careers site (careers.akronchildrens.org and
+    the like) — title, location and apply link, live off the site's own search page.
+    """
+
+    async def listJobs(self, company: str, options: Prv_radancy_RadancyListOptions_In, /) -> Prv_radancy_RadancyBoard_Out:
+        """Open jobs on one TalentBrew careers site, live, 15 a page until `maxJobs` (default 500).
+        `company` is the site URL ("https://careers.akronchildrens.org/search-jobs"); `query` is
+        the site's keyword search. Throws, caller-fixable, when the host does not answer the
+        TalentBrew search page.
         """
 
 class Prv_raisingcanes(Protocol):
@@ -156237,6 +156497,11 @@ class Prv_xfinity(Protocol):
         and its price-guarantee term, as shown nationally on the internet page.
         """
 
+    async def listMobilePlans(self, /) -> Prv_xfinity_XfinityMobilePlans_Out:
+        """Lists Xfinity Mobile plans (Mobile Select, Mobile Plus) with the first-year price, the
+        price with Xfinity Internet, and what each includes, as shown nationally.
+        """
+
     async def getMobileRoamingRates(self, arg: Prv_xfinity_getMobileRoamingRates_arg_In, /) -> Prv_xfinity_XfinityRoamingRates_Out:
         """Reads Xfinity Mobile rates by country: roaming minutes, texts and data, international
         calling, and the Global Travel Pass price. Pass `country` to narrow by name. Rates are
@@ -158459,6 +158724,7 @@ class BowmarkProviders(Protocol):
     gazelle: Prv_gazelle
     geico: Prv_geico
     genius: Prv_genius
+    geo_so_ch: Prv_geo_so_ch
     github: Prv_github
     gitlab: Prv_gitlab
     glama: Prv_glama
@@ -158811,6 +159077,7 @@ class BowmarkProviders(Protocol):
     quotes_toscrape: Prv_quotes_toscrape
     qvc: Prv_qvc
     raadvanstate_nl: Prv_raadvanstate_nl
+    radancy: Prv_radancy
     raisingcanes: Prv_raisingcanes
     rakuten: Prv_rakuten
     recreation_gov: Prv_recreation_gov

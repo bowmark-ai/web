@@ -1,5 +1,5 @@
 {
-  "version": "fcf99198b2f759f9a4ad38c1d0f5b4e82d1e4f0b8b6146fa11ee7e79be6f2459",
+  "version": "97617519335fe1c222796b6d3467f30fea0f5af6fcb0c7b032ddfe6493fc4b9a",
   "units": {
     "address_validation": {
       "defs": {
@@ -4019,8 +4019,8 @@
         ]
       },
       "digests": {
-        "search": "c3c5d493a4a1d4e7",
-        "atCompany": "52f999ad9c113a3e"
+        "search": "d6f3d0bafb187f06",
+        "atCompany": "cc37060dfac4e581"
       }
     },
     "kenya_fuel_prices": {
@@ -86983,6 +86983,165 @@
         "confirmSignup": "f6eca90fcdd7eb96"
       }
     },
+    "providers.geo_so_ch": {
+      "defs": {
+        "geo_so_chGetFeatureArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "dataproductId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "featureId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "geo_so_chPlace": {
+          "k": "object",
+          "props": [
+            {
+              "name": "label",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "kind",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "dataproductId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "featureId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "bbox",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "number"
+                    }
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "srid",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": false
+            }
+          ]
+        },
+        "geo_so_chSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getFeature": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "ref",
+                  "name": "geo_so_chGetFeatureArgs"
+                },
+                {
+                  "k": "ref",
+                  "name": "geo_so_chPlace"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "geo_so_chSearchArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getFeature": "5ddab88bbad90100",
+        "search": "74f03e4016ce14ed"
+      }
+    },
     "providers.github": {
       "defs": {
         "GithubGetFileContentsOptions": {
@@ -110134,6 +110293,72 @@
             "optional": false
           }
         ],
+        "getExemptOrganization": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "ein",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "findLocalOffices": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "query",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "state",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "rangeMiles",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getPublication": [
           {
             "name": "args",
@@ -110191,19 +110416,21 @@
         ]
       },
       "digests": {
-        "listTaxTopics": "14178f7ebbcb369f",
-        "listInteractiveTaxAssistantTopics": "9856a08e1cf993c9",
-        "listNewsReleases": "042392f18220e497",
-        "getNewsRelease": "94261ebf45d95458",
-        "listPriorYearForms": "923d0eee78d1c29a",
-        "searchForms": "4ba9833c493a686d",
-        "searchSite": "04f7324d2fe2f5be",
-        "searchExemptOrganizations": "7f0d12448325d131",
-        "getPublication": "1133500f4cbf7735",
-        "getTaxTopic": "bf3509accccb978c",
-        "getTaxBrackets": "c45af9a99421d49a",
-        "getStandardMileageRates": "50ba848443a98568",
-        "getFormInfo": "bf214757e5b57128"
+        "listTaxTopics": "761c1386fe3d6028",
+        "listInteractiveTaxAssistantTopics": "97d9890ed06020b3",
+        "listNewsReleases": "4b9739229e375a24",
+        "getNewsRelease": "bd5b38cd45b532d7",
+        "listPriorYearForms": "fcf8eedc7eead97d",
+        "searchForms": "541be0d174194a4a",
+        "searchSite": "890ac6aeb7148977",
+        "searchExemptOrganizations": "eb86706ea8a80db9",
+        "getExemptOrganization": "4b641328a0cf3d76",
+        "findLocalOffices": "0a1a98e89cc033de",
+        "getPublication": "3faaa243adc883be",
+        "getTaxTopic": "de8da8ca62c27265",
+        "getTaxBrackets": "be0ce95ed38d76f4",
+        "getStandardMileageRates": "aa25cc48dc2c73b5",
+        "getFormInfo": "e4ad459ccff1a2ad"
       }
     },
     "providers.islllc": {
@@ -112338,6 +112565,30 @@
             }
           ]
         },
+        "JwCongregationArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "JwCongregationSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "JwDailyTextArgs": {
           "k": "object",
           "props": [
@@ -112378,6 +112629,18 @@
                 "k": "string"
               },
               "optional": false
+            }
+          ]
+        },
+        "JwNewsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "region",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -112502,6 +112765,37 @@
         }
       },
       "functions": {
+        "listNews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "JwNewsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listWhatsNew": [],
+        "findCongregations": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "JwCongregationSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getCongregation": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "JwCongregationArgs"
+            },
+            "optional": false
+          }
+        ],
         "listPublications": [
           {
             "name": "args",
@@ -112636,21 +112930,25 @@
         "listLanguages": []
       },
       "digests": {
-        "listPublications": "2c2db246bcf35687",
-        "getDailyText": "919114169e71e4c8",
-        "getMeetingWorkbook": "7e358c9341f909ca",
-        "getWatchtowerStudy": "a4ef78f98538aa26",
-        "getPublicationDownloads": "6f70d94cfed8985e",
-        "getArticle": "a74defbf625dd42d",
-        "getTranscript": "202451fbe718ec75",
-        "getStudyNotes": "abc893cd7f7df66f",
-        "getBibleVerses": "462264e4c11e1c01",
-        "listBibleBooks": "4dc25423825314d2",
-        "getMediaItem": "2bb1fa3b66f8fd87",
-        "listMedia": "9e500aa0a31f4d86",
-        "listMediaCategories": "e8a806fac39b2d2d",
-        "search": "2c963d9a2de7ee44",
-        "listLanguages": "c5de1cb3a3d261d1"
+        "listNews": "87ef01da892d51f7",
+        "listWhatsNew": "55c055912f6cb4b5",
+        "findCongregations": "5cdc12f969f6509b",
+        "getCongregation": "123b6f983647fee9",
+        "listPublications": "91556ce083a738ad",
+        "getDailyText": "f3bb2475c4bed3a6",
+        "getMeetingWorkbook": "fb8244e18b762b71",
+        "getWatchtowerStudy": "d38ce30afa757228",
+        "getPublicationDownloads": "f2ca2eca1dca3d28",
+        "getArticle": "8bb7607e63ecbf41",
+        "getTranscript": "08ea84f2bf072309",
+        "getStudyNotes": "9b5b854116d7b01f",
+        "getBibleVerses": "0eea59bd181ebc79",
+        "listBibleBooks": "2ad5d4cca7532552",
+        "getMediaItem": "a4b35d313d6952a6",
+        "listMedia": "8b566de238544d85",
+        "listMediaCategories": "912e0227a660bf8a",
+        "search": "9e4b35146115c746",
+        "listLanguages": "28c7f3506b5da699"
       }
     },
     "providers.kaggle_com": {
@@ -119268,6 +119566,40 @@
             "optional": false
           }
         ],
+        "listFriendsActivity": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "getOwnAccount": [
           {
             "name": "opts",
@@ -119384,28 +119716,29 @@
         ]
       },
       "digests": {
-        "film": "a9fa31c4be909e13",
-        "memberFilms": "b691b53a51829ff8",
-        "searchFilms": "dd7247682fcc1c1a",
-        "searchMembers": "37b4e4c709f32250",
-        "searchLists": "a99b71ee0d910605",
-        "getList": "9c83b0d3d74638ca",
-        "getFilmReviews": "540a039418b93a7e",
-        "listMemberReviews": "fd061ecf1e5d7a78",
-        "listMemberLists": "230d2da90b6d16ee",
-        "getReview": "3e66e1c5837573fc",
-        "getFilmStats": "1dc14bc450e073ca",
-        "getPerson": "42a97267df185c0f",
-        "listFollowers": "8babc013351b3ba3",
-        "listFollowing": "8babc013351b3ba3",
-        "browseFilms": "042fbdfe1f0e53d0",
-        "listMemberLikes": "4d97bef64a4c4093",
-        "getWatchlist": "4d97bef64a4c4093",
-        "memberDiary": "27269ae5443f9ea9",
-        "getOwnAccount": "3f62ab4e24c4249d",
-        "login": "a177019482f96704",
-        "signup": "eccaa126ff553237",
-        "confirmSignup": "9b13fbfe9f8d7474"
+        "film": "717daea5056b1baf",
+        "memberFilms": "da02b44faac8e8ad",
+        "searchFilms": "78b0e1289e51524c",
+        "searchMembers": "0821c887de8a4a8e",
+        "searchLists": "c09f5d1f2c95f916",
+        "getList": "1840075739f5e389",
+        "getFilmReviews": "c29c036ef81cc06d",
+        "listMemberReviews": "a0eebf15f3a891c4",
+        "listMemberLists": "5dc743f161fb3729",
+        "getReview": "d77795c7adfcdf31",
+        "getFilmStats": "2027a941fef1b665",
+        "getPerson": "bf49ac2c47d17195",
+        "listFollowers": "d34a6a43352e3fcf",
+        "listFollowing": "d34a6a43352e3fcf",
+        "browseFilms": "62d07a06d719bb71",
+        "listMemberLikes": "fca10566de9a709c",
+        "getWatchlist": "fca10566de9a709c",
+        "memberDiary": "c2e182a0b48e3c8e",
+        "listFriendsActivity": "c2f3c4eb61f702a2",
+        "getOwnAccount": "34306a82d6eb39d4",
+        "login": "5ae61722da099309",
+        "signup": "5f3da6c4185abe45",
+        "confirmSignup": "923d963d0801c275"
       }
     },
     "providers.lever": {
@@ -151799,6 +152132,24 @@
         }
       },
       "functions": {
+        "getAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "listLatestNews": [],
         "getArticle": [
           {
@@ -151875,17 +152226,18 @@
         ]
       },
       "digests": {
-        "listLatestNews": "2ab536a9104ca82f",
-        "getArticle": "fee49b0d1e0acb2d",
-        "listSectionArticles": "8087001f17a531a9",
-        "listScoopFeed": "2ab536a9104ca82f",
-        "listVideos": "1ef7df4c713e19a1",
-        "getVideo": "194a330da2a3e5a1",
-        "searchArticles": "da80ea6583c058e9",
-        "listSections": "7144109c1b416891",
-        "getCelebrity": "f082bc1f5a2712aa",
-        "searchCelebrities": "537d6d2e98a20e0b",
-        "getGallery": "d39ea1dc65109062"
+        "getAccount": "7ebf2fc63a4def7e",
+        "listLatestNews": "d8a35ddb2b206545",
+        "getArticle": "6d135bc6c438e154",
+        "listSectionArticles": "9e58ac7f9c3ba991",
+        "listScoopFeed": "d8a35ddb2b206545",
+        "listVideos": "cdde52d66d13245d",
+        "getVideo": "be712a5885f855e0",
+        "searchArticles": "9888f9a11693687a",
+        "listSections": "30ed632123a670a5",
+        "getCelebrity": "1e739ebd7d1432a7",
+        "searchCelebrities": "59ee3baaae2a0d41",
+        "getGallery": "b91f1b800addf194"
       }
     },
     "providers.perennialsandsutherland": {
@@ -163601,6 +163953,51 @@
         "getRuling": "eacc7b53dc05c19e"
       }
     },
+    "providers.radancy": {
+      "defs": {
+        "RadancyListOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxJobs",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listJobs": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "RadancyListOptions"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listJobs": "4de7306d0fd15394"
+      }
+    },
     "providers.raisingcanes": {
       "defs": {
         "LocationsArgs": {
@@ -173053,14 +173450,14 @@
         "getMembershipPlans": []
       },
       "digests": {
-        "search": "fe85f33caad921a4",
-        "getInstantSavings": "953d64e7b5ee7fed",
-        "browseCategory": "7bc192b16daf24f4",
-        "getFuelPrices": "05c28851cf4f3733",
-        "getProduct": "74e4f2aace8a5ff1",
-        "checkStock": "2f77aeed9e11e969",
-        "findClubs": "c78ad09a80989a08",
-        "getMembershipPlans": "bde25e9c3fe6585a"
+        "search": "b5e45c667291a477",
+        "getInstantSavings": "afcf5374026b3cac",
+        "browseCategory": "ca6aab6cbf11fe84",
+        "getFuelPrices": "92a8636d9886c745",
+        "getProduct": "b9aeba561a3a8d52",
+        "checkStock": "8260354a51e58284",
+        "findClubs": "086983a2f80c4b8c",
+        "getMembershipPlans": "6893dbb192419cfd"
       }
     },
     "providers.samsung": {
@@ -224880,6 +225277,7 @@
       "functions": {
         "listDeals": [],
         "listInternetPlans": [],
+        "listMobilePlans": [],
         "getMobileRoamingRates": [
           {
             "name": "arg",
@@ -224900,9 +225298,10 @@
         ]
       },
       "digests": {
-        "listDeals": "5d9670add11de92c",
-        "listInternetPlans": "757ff43b184f1b02",
-        "getMobileRoamingRates": "3dde720480f190dc"
+        "listDeals": "830d3267e7904a83",
+        "listInternetPlans": "a1cbe54290d96834",
+        "listMobilePlans": "4060d15d4b38c118",
+        "getMobileRoamingRates": "07c01180e8223bbd"
       }
     },
     "providers.xola": {
