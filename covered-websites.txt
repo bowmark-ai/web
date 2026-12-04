@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,351 sites, generated 2026-12-04.
+# Every website Bowmark covers: 156,349 sites, generated 2026-12-04.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -51969,7 +51969,7 @@ badmintonbollar.myshopify.com	badmintonbollar	10
 badmintonhq.co.uk	badmintonhq.co.uk	14
 badoujack.myshopify.com	BadouJack	10
 badshackmarketing.myshopify.com	BadShack Marketing Store	10
-badsheepyarn.com	badsheepyarn.com	14
+badsheepyarn.com	badsheepyarn.com	1
 badsneakersjp.com	badsneakersjp.com	14
 badwoodx-com.myshopify.com	Badwood	10
 bae-baa.myshopify.com	PyaraBaby	10
@@ -52380,7 +52380,7 @@ barbara-hagedorn-shop.myshopify.com	FutureWE Shop	10
 barbara-parkins.myshopify.com	Barbara Parkins	10
 barbara-stewart-interiors.myshopify.com	Barbara Stewart Interiors	10
 barbarabui.com	barbarabui.com	14
-barbaradever.com	barbaradever.com	1
+barbaradever.com	barbaradever.com	14
 barbaramilano.com	barbaramilano.com	14
 barbaraoneill.com	barbaraoneill.com	14
 barbarasofstandish.com	Barbaras of Standish	6
@@ -61986,7 +61986,7 @@ chaumet.com	chaumet.com	14
 chaussuresfillion.ca	chaussuresfillion.ca	14
 chavagneschrader.com	EMPORIUM	6
 chavda.com	chavda.com	14
-chavesnamao.com.br	chavesnamao.com.br	4
+chavesnamao.com.br	chavesnamao.com.br	3
 chavezcenterstore.myshopify.com	La Paz Store	10
 chavifashion.com	chavifashion.com	14
 chavis-performance.myshopify.com	Chavis Performance & Engineering	10
@@ -62394,6 +62394,7 @@ chimp-haven-merch.myshopify.com	Chimp Haven Merch	10
 chimp-haven.myshopify.com	Chimp Haven	10
 china-brush.myshopify.com	The Original China Brush	10
 china-live.myshopify.com	China Live	10
+chinaamc.com	chinaamc.com	28
 chinafirebrick.com	Home-Refractory Products Manufacturer-Refractory Factory	6
 chinagoldkylin.com	Gold Kirin	6
 chinagymclothes.com	Wholesale Fitness Clothing Manufacturer Workout Clothes Supplier	4
@@ -65834,7 +65835,7 @@ craiglawsonstudio.com	craiglawsonstudio.com	10
 craigmankelow.myshopify.com	craigmankelow	10
 craigmoreonline.co.uk	craigmoreonline.co.uk	16
 craigndave.org	Craig 'n' Dave	6
-craigslist.org	Craigslist	18
+craigslist.org	Craigslist	19
 craigsmunitions.com	craigsmunitions	6
 crama-villa-veche.myshopify.com	Crama Villa Veche	10
 crandalloffice.com	crandalloffice.com	1
@@ -65856,7 +65857,7 @@ crashdiet.myshopify.com	Crashdiet	10
 crashrecords.co.uk	crashrecords.co.uk	16
 crateandbarrel.com	Crate & Barrel	1
 cratedcreationsplus.ca	Crated Creations + Inc.	6
-cratejoy.com	cratejoy.com	14
+cratejoy.com	cratejoy.com	1
 crates.io	crates.io	2
 crathcoparts.myshopify.com	Crathco Parts	10
 cravecookies.com	cravecookies.com	14
@@ -78555,7 +78556,7 @@ flemings-engraving.myshopify.com	Fleming's Engraving	10
 flemisheye.myshopify.com	Flemish Eye Records	10
 flertility.io	Flertility	6
 fleshgod-apocalypse.myshopify.com	Fleshgod Apocalypse	10
-fleshlight.com	fleshlight.com	14
+fleshlight.com	fleshlight.com	1
 fleshlight.eu	fleshlight.eu	14
 fletcher-golf.myshopify.com	Fletcher Golf	10
 fleur-inc-chicago.myshopify.com	Fleur Inc Chicago	10
@@ -84962,7 +84963,7 @@ guitartecnica.com	GuitarTecnica	6
 guitarvillage.co.uk	Guitar Village	6
 guitla-panama.myshopify.com	Guitla	10
 guittard.com	Guittard & Co	10
-guja.it	guja.it	14
+guja.it	guja.it	1
 gulaal-creations.myshopify.com	Gulaal	10
 gulabchand.com	gulabchand.com	14
 gulaclassic.com	Gul A Classic	6
@@ -86270,7 +86271,7 @@ hayagrivassilkhouse.com	hayagrivassilkhouse.com	14
 haybossfeeders.com	Hayboss Feeders™	6
 hayburner-print.myshopify.com	Hayburner Print	10
 hayden-homes.com	Hayden Homes	1
-haydengirls.com	haydengirls.com	14
+haydengirls.com	haydengirls.com	1
 haydensbooks.myshopify.com	Hayden's Books	10
 hayes-cofell-performance-horses.myshopify.com	Hayes Cofell Performance Horses	10
 hayes-microbial-consulting.myshopify.com	Hayes Microbial Consulting	10
@@ -89785,7 +89786,7 @@ icos-cp.eu	icos-cp.eu	8
 icplindia.com	Interface	6
 icrasolutions.com	ICRA Solutions, LLC	6
 icreations.co.in	iCreations	6
-icrush.de	icrush.de	1
+icrush.de	icrush.de	14
 icscopiers.com	Integrated Copy Solutions	6
 icsofl.myshopify.com	ICSOFL	10
 ict-trade.com	ICT-Trade.com	10
@@ -92937,7 +92938,7 @@ jdamachining.myshopify.com	JDAMachining	10
 jdavisstudio.myshopify.com	J. Davis Studio	10
 jdccshop.myshopify.com	日本データセンター協会	10
 jdchouse.com	jdchouse.com	14
-jdcustomsusa.com	jdcustomsusa.com	1
+jdcustomsusa.com	jdcustomsusa.com	16
 jddennison.com	JD Dennison	6
 jddramapublishing.com	JD Drama Publishing	6
 jdfmhq-v1.myshopify.com	Street Child	10
@@ -97101,7 +97102,7 @@ konpak.com.tr	Konpak Ambalaj	6
 konsciousketo.com	konsciousketo.com	1
 konstantin.rs	konstantin.rs	14
 konstantina-1187.myshopify.com	Konstantina	10
-kontan.co.id	kontan.co.id	8
+kontan.co.id	kontan.co.id	13
 kontekst.io	kontekst.io	9
 kontenermart.com	KontenerMart	6
 kontentkonijn.myshopify.com	Kontent Konijn	10
@@ -100412,7 +100413,7 @@ limitededt.com	limitededt.com	14
 limitededt.in	limitededt.in	1
 limitedeportes.com	limitedeportes.com	8
 limitedgallery.ae	Limited Gallery	6
-limitedrungames.com	limitedrungames.com	1
+limitedrungames.com	limitedrungames.com	14
 limitedrunshop.myshopify.com	Limited Run	10
 limitedsupply.co.za	limitedsupply.co.za	14
 limitlesslightsandsound.com	Limitless Lights and Sound	6
@@ -101332,7 +101333,6 @@ loghomestore.com	Log Home Store Building Supplies and Tools	6
 logical-space-design.myshopify.com	Logical Space design	10
 logicalonegolf.com	LogicalOne Golf	6
 logicofenglish.com	logicofenglish.com	1
-logifoodcoach.com	logifoodcoach.com	1
 login-with-phone.myshopify.com	Login with Phone	8
 loginforprice.myshopify.com	loginforprice	8
 logishotels.com	logishotels.com	4
@@ -107484,7 +107484,7 @@ missbikinifitness.co.uk	Miss Bikini Fitness	6
 missblessed.com	missblessed.com	14
 missbossa.myshopify.com	Miss Bossa	10
 misschibiartist.myshopify.com	MissChibiArtist	10
-misscircle.com	misscircle.com	16
+misscircle.com	misscircle.com	1
 misscreator.myshopify.com	CREATOR BESTIE	10
 misscrochet.co.in	Miss crochet	6
 missdconcept.com	missdconcept.com	1
@@ -112225,7 +112225,6 @@ nextadventure.net	nextadventure.net	16
 nextagriwork.myshopify.com	NEXT AGRI WORK	10
 nextbatteries.com	nextbatteries.com	14
 nextcard.com	nextcard.com	23
-nextcart.co.in	nextcart.co.in	14
 nextcigar.com	nextcigar.com	14
 nextcigar.myshopify.com	nextCIGAR	10
 nextcomputing.com	NextComputing - Purpose-Built Computer Solutions	6
@@ -115002,7 +115001,7 @@ one90-smoked-meats.myshopify.com	One90 Smoked Meats	10
 oneal.eu	oneal.eu	14
 oneart.fr	oneart.fr	10
 oneavanue.com	Oneavanue Trading LLC	6
-onebioshop.com	onebioshop.com	1
+onebioshop.com	onebioshop.com	14
 onebit-adventure.myshopify.com	OneBit Adventure	10
 onebite.myshopify.com	OneBite	10
 oneblade.myshopify.com	OneBlade	10
@@ -120828,7 +120827,7 @@ pranasanayoga.com	Pranasana Yoga	6
 prank-2604.myshopify.com	prank-2604	10
 prantech.co.tz	prantech	6
 prao.com	prao.com	14
-prashantisarees.com	prashantisarees.com	1
+prashantisarees.com	prashantisarees.com	14
 prashnakundli.com	Prashna Kundli	6
 prasiddhisilks.in	Prasiddhi Silks	6
 prata-mastrale.myshopify.com	PRATA & MASTRALE	10
@@ -132407,7 +132406,7 @@ silverleafwellness.com	SilverleafWellness.com	6
 silverlinemarketplace.com	Silverline Marketplace	6
 silvermaharaja.com	Maharaja Arts Palace	6
 silvermansofficefurniture.co.uk	Silvermans Office Furniture	6
-silveroak.com	silveroak.com	16
+silveroak.com	silveroak.com	1
 silverpalaceinc.com	silverpalaceinc.com	14
 silverpalate.com	Silver Palate	6
 silverpear.co.uk	The Silver Pear	6
@@ -132970,7 +132969,6 @@ skatemate.com	SkateMate	6
 skateparkoftampa.com	skateparkoftampa.com	16
 skates.co.uk	skates.co.uk	14
 skates.guru	SKATE GURU INC	6
-skates.ro	skates.ro	1
 skateshop.com	SkateShop.com	10
 skatesusa.com	skatesusa.com	1
 skatewarehouse.co.uk	skatewarehouse.co.uk	16
@@ -136092,7 +136090,7 @@ starfiredirect.com	starfiredirect.com	14
 starfishlane.com.au	Starfish Lane Invitation Specialists	6
 starfishmagick.com	Starfish Magick	6
 starforged.com	starforged.com	14
-starforgesystems.com	starforgesystems.com	1
+starforgesystems.com	starforgesystems.com	14
 stargift.ro	stargift.ro	4
 starizona.com	starizona.com	1
 starizona.myshopify.com	Starizona	10
@@ -145602,7 +145600,7 @@ tough-viking.myshopify.com	Tough Viking	10
 toughautoparts.com	ToughAutoParts.com	10
 toughdecking.co.uk	Tough Decking Composite Decking	6
 toughtopawnings.myshopify.com	Tough Top Awnings	10
-toulemondebochart.com	toulemondebochart.com	14
+toulemondebochart.com	toulemondebochart.com	1
 toulonskincare.myshopify.com	TOULON Skincare	10
 toupsandco.com	toupsandco.com	14
 tourbus.myshopify.com	Tourbus	10

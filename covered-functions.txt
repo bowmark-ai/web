@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,351 sites, generated 2026-12-04.
+# Every website Bowmark covers and the functions it has: 156,349 sites, generated 2026-12-04.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1029,6 +1029,7 @@
 = 53870777 check_email_domain#b1fada3a check_mx_records#06da7e55 check_recipient#3961d266 confirm_domain_onboarding#b34c5489 confirm_sender_rule_change#beff500b find_messages#0c82de2c find_outbound_messages#6ee5c0fe get_billing_summary#3e7b9f94 get_domain_onboarding_status#7b3626b0 get_domain_support_snapshot#06da7e55 get_message_action_status#7b3626b0 get_message_delivery#d572d7b8 get_message_filter_trace#45116f1f get_outbound_status#6fba656e get_plan_and_usage#06da7e55 get_public_kb_article#8f0ceb5a get_quarantine_report_status#aacfb526 get_quarantined_message#45116f1f get_recent_account_changes#4cd63830 get_required_mx#06da7e55 get_sender_rule_change_status#7b3626b0 inspect_filtering_settings#10d2020c list_clean_messages#12de5e1f list_domains#14e10fef list_quarantined_messages#12de5e1f list_sender_rules#3dc528b9 mark_clean_message_spam#b4f01d52 prepare_domain_batch#a02a9427 prepare_domain_onboarding#c8c53568 prepare_message_action#3e661842 prepare_sender_rule_change#fe863ea4 release_quarantined_message#b4f01d52 resell_account_contact_status#7b3626b0 resell_add_account_contact#b34c5489 resell_onboarding_account#15142065 resell_prepare_account_contact#81901284 resell_prepare_domain_batch#19cd9f3b resell_prepare_domain_onboarding#ed23555c search_public_kb#9dbd16c8 spamhero_connection#daea6ffc spamhero_onboarding_account#daea6ffc troubleshoot_message#e36ebbdb
 = 539990fa abrir_painel_de_envios#daea6ffc adicionar_conexao#89d9aba2 adicionar_na_fila#7e44745f ativar_automacao#841291da buscar_no_catalogo#31257fe6 cadastrar_grupo#54aa21ba cancelar_envio#d52bf8cc carteira_de_creditos#daea6ffc cliques_e_membros#daea6ffc codigo_de_pareamento#7d9e8e6b conectar_whatsapp#92d95d2c confirmar_envio_instagram#5c451830 criar_agente_vendas#d763a450 criar_automacao_instagram#ff5125f2 criar_buscador#3735c7e4 criar_divulgacao#fa81706d criar_divulgador#ef223a09 criar_fila#2e167931 criar_monitoramento#4f5bc845 criar_oferta_do_link_instagram#24b72514 criar_roteador#0f53f95b definir_texto_divulgacao#f08c9231 desligar_automacao_instagram#5c451830 detalhar_automacao#c1443f7a detalhar_envio#d52bf8cc diagnosticar_automacao#c1443f7a diagnosticar_instagram#c99bd73d disparar_mensagem#ee00e8e5 divulgar_do_catalogo#f9a1bb0a editar_agente_vendas#4640db07 editar_automacao_instagram#0ab8f3fa editar_buscador#2b603bdf editar_divulgador#ba0357f1 editar_fila#15e51b84 editar_monitoramento#055fe312 editar_roteador#62cd1b0a enviar_divulgacao#6de6ed59 estatisticas_de_envio#cbda885d excluir_automacao#841291da excluir_automacao_instagram#5c451830 excluir_categoria_de_grupos#0529d27c excluir_cta#93f0c250 excluir_cupom#667a304b excluir_divulgacao#353a6e7f excluir_grupo#41ddb947 excluir_texto#a3342200 importar_imagem_por_url#ff526e39 importar_video_por_url#01e17056 instagram_status#daea6ffc ligar_automacao_instagram#5c451830 limpar_fila_da_conexao#92d95d2c links_em_processamento#c52a1fd0 listar_automacoes#a2ec3935 listar_automacoes_instagram#4a6e2e32 listar_conexoes#daea6ffc listar_divulgacoes#e6c98b2a listar_divulgacoes_para_instagram#15d53d7c listar_envios#c7e35692 listar_grupos#9552ba81 listar_grupos_da_conexao#92d95d2c listar_grupos_de_origem#a95f5222 listar_midias_instagram#65d65991 listar_publicacoes_instagram#15d53d7c lojas_e_credenciais#daea6ffc mostrar_divulgacoes#8c775b2f pausar_automacao#841291da preparar_envio_de_midia#c3132623 preparar_item_carrossel#21e50c9c preparar_link_do_direct#dbb0999e previa_imagem_instagram#22909584 previa_oferta_instagram#d36561b2 publicar_carrossel_instagram#439cfbb2 publicar_imagem_instagram#4dc933ce publicar_oferta_instagram#6c34fea5 publicar_video_instagram#c0a64dd8 qr_da_conexao#34627dd8 quem_sou_eu#daea6ffc remover_da_fila#7e44745f renomear_conexao#34d32d46 reordenar_fila#7e44745f resetar_conexao#92d95d2c resultados_grupos_automaticos#cd340739 salvar_categoria_de_grupos#ae85c9da salvar_cta#fcfa5474 salvar_cupom#c5bd30ac salvar_texto#ab976285 ver_midias_enviadas#dda2388b visao_geral#cbda885d
 = 53a4268a cancel_cart#525c41b4 create_cart#06fecffb get_cart#525c41b4 get_product#17370e62 lookup_catalog#ebf1c37e search_catalog#5439c0b7 update_cart#e8cfa12e
+= 53babccb addFavorite deletePosting editPosting getAccountHome getListing getListingImages getListingMap listAreas listCategories listFavorites listSavedSearches renewPosting repostPosting saveSearch searchForSale searchHousing searchJobs searchListings searchNearby
 = 53bf5172 addToCart ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getCart getCollection getProduct getProducts getSetEvidence get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listCollections listProducts lookup_catalog#1b7541e7 lookup_locations#bcfc1803 resolveProductUrl search search_catalog#00f04bbe search_locations#461c84b1 update_cart#e19c1555 update_checkout#7c15eb83
 = 53c386f1 fetch#35a8d219 search#d519ffa1
 = 53ce2c09 getProductOverview
@@ -1526,7 +1527,6 @@
 = 7d4cc656 consultar_catalogo#a6449078 enviar_encomenda#5a4f9800 montar_encomenda#e76d1302
 = 7d50de14 search#d6b9215e
 = 7d65a8f8 get_article#da6c1902 get_guide#74e400af get_latest_news#d9c6cbee list_guides#daea6ffc list_sections#3c15a1fc search_news#ebfbdfd5
-= 7d6f7876 glycemic_index_lookup#e1da6805
 = 7d85e8db findCenters getAvailability
 = 7d8b69a3 getProduct listCategory search
 = 7d9a63a6 find_locations#f8481f11 find_movies#4a29094a list_features#1a6a0773 search_showtimes#5667036f
@@ -1630,7 +1630,6 @@
 = 85fe268d find_artwork_in_catalog#0c0e8052 get_artwork_availability#eba7ee20 get_custom_reproduction_quotation#711c9025 get_detail_article#a71ed5f5 get_detail_artist#a71ed5f5 get_detail_artwork#a71ed5f5 get_detail_museum#a71ed5f5 get_quotation#14eaa679 get_ranked_list#59b69fdd get_similar_artworks#1f41f612 search_articles#4f767188 search_artists#b23535bf search_artworks#aab9b79a search_fts#72f02917 search_museums#5ebdac05 search_objects_semantically#ccbf83fc search_sections_semantically#6b00e0be
 = 861a1871 analytics#29f22649 automate_lane#3595c33f automation_receipts#d834f46b batch_book#0ba8519d batch_quote#2863860f book#7061ad28 box_truck_quote#7971f51b compare_freight_costs#f5891b86 compare_modes#5290c1bd consolidate#a568860d delete_load_template#bcdebc20 events#70effa51 freight_workflow#88fddca5 ftl_quote#b9e96415 get_documents#c2830088 get_invoice#5ab0b416 hs_code_search#e32c58bb international_book#f113727f international_customs#6dbc2d10 international_duty_estimate#fd85cac1 international_quote#693bd2ab international_settings#e85e40cf lane_history#99a82ecf list_bookings#091c6d1e load_templates#99a82ecf locations#99a82ecf ltl_market_options#b5a06b9e ltl_quote#b5a06b9e manage_automation#142d0e97 multistop_book#f50db5b7 multistop_quote#3e42cfe8 parcel_book#10c203ac parcel_quote#e61e2a59 payment_status#99a82ecf price_check#bb9552bf quote_history#99a82ecf report_issue#be7be16a save_load_template#02a012f1 shipper_profile#0b10ba2d status#99a82ecf track#8b92f6f1 van_quote#093aaeec
 = 86305adc get_site_content#27448929 list_sources#fc4ff621 search_site_content#b81e3620
-= 8640fb5d addFavorite deletePosting getAccountHome getListing getListingImages getListingMap listAreas listCategories listFavorites listSavedSearches renewPosting repostPosting saveSearch searchForSale searchHousing searchJobs searchListings searchNearby
 = 865ca07d getAdmissionCalendar priceAdmission
 = 866c21b1 search_experts#30c8aaca
 = 86a112a0 search_flights#5e0eb03b
@@ -65450,6 +65449,7 @@ chimp-haven-merch.myshopify.com	a9af6443
 chimp-haven.myshopify.com	a9af6443
 china-brush.myshopify.com	a9af6443
 china-live.myshopify.com	a9af6443
+chinaamc.com	da39a3ee
 chinafirebrick.com	bb34c1bd
 chinagoldkylin.com	bb34c1bd
 chinagymclothes.com	05a9bb9e
@@ -68890,7 +68890,7 @@ craiglawsonstudio.com	a9af6443
 craigmankelow.myshopify.com	a9af6443
 craigmoreonline.co.uk	da39a3ee
 craigndave.org	bb34c1bd
-craigslist.org	8640fb5d
+craigslist.org	53babccb
 craigsmunitions.com	bb34c1bd
 crama-villa-veche.myshopify.com	a9af6443
 crandalloffice.com	8b50d914
@@ -104388,7 +104388,6 @@ loghomestore.com	bb34c1bd
 logical-space-design.myshopify.com	a9af6443
 logicalonegolf.com	bb34c1bd
 logicofenglish.com	4479a458
-logifoodcoach.com	7d6f7876
 login-with-phone.myshopify.com	61e64875
 loginforprice.myshopify.com	61e64875
 logishotels.com	2097419d
@@ -115281,7 +115280,6 @@ nextadventure.net	37007769
 nextagriwork.myshopify.com	a9af6443
 nextbatteries.com	da39a3ee
 nextcard.com	5e9eb778
-nextcart.co.in	4479a458
 nextcigar.com	da39a3ee
 nextcigar.myshopify.com	a9af6443
 nextcomputing.com	bb34c1bd
@@ -136026,7 +136024,6 @@ skatemate.com	bb34c1bd
 skateparkoftampa.com	8b50d914
 skates.co.uk	4479a458
 skates.guru	bb34c1bd
-skates.ro	357f4ac8
 skateshop.com	a9af6443
 skatesusa.com	8b50d914
 skatewarehouse.co.uk	8b50d914

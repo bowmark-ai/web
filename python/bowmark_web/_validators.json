@@ -1,5 +1,5 @@
 {
-  "version": "8c545e61de167df6d4a72efca27f7969c30aa18f7361f7f2f7aa5d282b8eed0b",
+  "version": "3b53f6c91b92035dd9ff900293b0d8d39d145715a303be0b855a9de7276776de",
   "units": {
     "address_validation": {
       "defs": {
@@ -54099,6 +54099,61 @@
             "optional": true
           }
         ],
+        "editPosting": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "posting",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "title",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "body",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "price",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "deletePosting": [
           {
             "name": "posting",
@@ -54435,26 +54490,27 @@
         ]
       },
       "digests": {
-        "getListing": "c4d5aa9a3bad3b2a",
-        "getAccountHome": "3c11f1587fa3ca75",
-        "listFavorites": "fb5e7d90b336cee9",
-        "listSavedSearches": "b5bc7063815193dd",
-        "addFavorite": "5068bcae34f79136",
-        "deletePosting": "793d5c049b37be3a",
-        "renewPosting": "793d5c049b37be3a",
-        "repostPosting": "793d5c049b37be3a",
-        "saveSearch": "5f56cba44e3bfca6",
-        "getListingImages": "4f7c554738f64694",
-        "getListingMap": "19bb8628c3e098ee",
-        "listAreas": "d20b62fdce3121a1",
-        "listCategories": "966023f77d46a9c6",
-        "searchForSale": "629b6d75568054d9",
-        "searchHousing": "0138bae7d3153fd7",
-        "searchNearby": "23280d0474a06585",
-        "searchJobs": "1b9793a87f29a4a4",
-        "searchListings": "629b6d75568054d9",
-        "signup": "55ffe7cd7aa79e53",
-        "confirmSignup": "c945ba503776a2ac"
+        "getListing": "a84483ebeab6cab4",
+        "getAccountHome": "e9f520f0596c2b7b",
+        "listFavorites": "045a8ac8a6ee41d3",
+        "listSavedSearches": "054a28da93e3f371",
+        "addFavorite": "ba67f0d6ed1895a4",
+        "editPosting": "a936c1c95e05a577",
+        "deletePosting": "5189bdb3da5f1089",
+        "renewPosting": "5189bdb3da5f1089",
+        "repostPosting": "5189bdb3da5f1089",
+        "saveSearch": "549d986070591c03",
+        "getListingImages": "3f0cbdd1d6063f5d",
+        "getListingMap": "67ecbf9718510db1",
+        "listAreas": "3841fae9403a1d95",
+        "listCategories": "5f78fe4aa603cbd6",
+        "searchForSale": "def3cad18d25af18",
+        "searchHousing": "fdf4e157f6633459",
+        "searchNearby": "e453befc02a56b95",
+        "searchJobs": "39ae91375bd3965f",
+        "searchListings": "def3cad18d25af18",
+        "signup": "86827148b19febb9",
+        "confirmSignup": "afd392f768e095e0"
       }
     },
     "providers.crateandbarrel": {

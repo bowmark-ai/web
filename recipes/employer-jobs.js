@@ -183,6 +183,7 @@ const DIRECTORY = [
   { name: "Shannon Health", state: "TX", url: "https://pm.healthcaresource.com/CS/shannonhealth", verified: "2026-12-04" },
   { name: "Lima Memorial Health System", state: "OH", url: "https://pm.healthcaresource.com/CS/limamemorial", verified: "2026-12-04" },
   { name: "Holzer Health System", state: "OH", url: "https://pm.healthcaresource.com/CS/holzer", verified: "2026-12-04" },
+  { name: "Ashtabula County Medical Center", state: "OH", url: "https://pm.healthcaresource.com/CS/ashtabula", verified: "2026-12-04" },
   { name: "Aultman Hospital", state: "OH", url: "https://pm.healthcaresource.com/CS/aultman", verified: "2026-12-04" },
   { name: "Southwest General", state: "OH", url: "https://pm.healthcaresource.com/CS/southwestgeneral", verified: "2026-12-04" },
   { name: "Children's Hospital of The King's Daughters", state: "VA", url: "https://pm.healthcaresource.com/CS/kingsdaughters", verified: "2026-12-04" },

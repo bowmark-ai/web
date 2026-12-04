@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 8c545e61de167df6d4a72efca27f7969c30aa18f7361f7f2f7aa5d282b8eed0b
-# 103 capabilities, 1088 providers, 6795 typed functions, 20 refused.
+# Manifest version: 3b53f6c91b92035dd9ff900293b0d8d39d145715a303be0b855a9de7276776de
+# 103 capabilities, 1088 providers, 6796 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -26126,6 +26126,18 @@ class Prv_craigslist_CraigslistSavedSearches_Out_searches_item_Out(TypedDict):
 class Prv_craigslist_CraigslistAddFavoriteResult_Out(TypedDict):
     url: str
     favorited: bool
+    warnings: list[str]
+
+class Prv_craigslist_editPosting_args_In(TypedDict):
+    posting: str
+    title: NotRequired[str]
+    body: NotRequired[str]
+    price: NotRequired[float]
+
+class Prv_craigslist_CraigslistEditResult_Out(TypedDict):
+    postingId: str
+    changed: list[Literal["title"] | Literal["body"] | Literal["price"]]
+    done: bool
     warnings: list[str]
 
 class Prv_craigslist_CraigslistManageResult_Out(TypedDict):
@@ -119932,6 +119944,12 @@ class Prv_craigslist(Protocol):
         """Adds one Craigslist listing (a URL a search returned) to the signed-in caller's
         favourites, then reads the favourites tab back to confirm it is listed. Needs the caller
         signed in; a dead sign-in throws.
+        """
+
+    async def editPosting(self, args: Prv_craigslist_editPosting_args_In, opts: ConnectionOption | None = None, /) -> Prv_craigslist_CraigslistEditResult_Out:
+        """Edits the title, body or price of one of the signed-in caller's own Craigslist postings
+        (an id or manage URL from getAccountHome). Needs the caller signed in; a dead sign-in
+        throws.
         """
 
     async def deletePosting(self, posting: str, opts: ConnectionOption | None = None, /) -> Prv_craigslist_CraigslistManageResult_Out:
