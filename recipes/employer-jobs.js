@@ -140,6 +140,7 @@ const DIRECTORY = [
   { name: "WellSpan Health", state: "PA", url: "https://fa-evzu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1", verified: "2026-12-04" },
   { name: "Mount Nittany Health", state: "PA", url: "https://mnh-ibosjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/MountNittanyHealthCareers", verified: "2026-12-04" },
   { name: "Tower Health", state: "PA", url: "https://www.towercareers.org/careers-home/jobs", verified: "2026-12-04" },
+  { name: "Scotland Health Care System", state: "NC", url: "https://aah.wd115.myworkdayjobs.com/Scotland-External", verified: "2026-12-04" },
   { name: "AHN Neighborhood Hospitals", state: "PA", url: "https://careers-ahnneighborhood.icims.com/jobs/search", verified: "2026-12-04" },
   { name: "Guthrie", state: "PA", url: "https://elfw.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001", verified: "2026-12-04" },
   { name: "Centra Health", state: "VA", url: "https://ejid.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001", verified: "2026-12-04" },
