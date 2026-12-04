@@ -165,6 +165,7 @@ const DIRECTORY = [
   { name: "Baptist Neighborhood Hospital", state: "TX", url: "https://careers-baptistneighborhoodhospital.icims.com/jobs/search", verified: "2026-12-04" },
   { name: "Tallahassee Memorial HealthCare", state: "FL", url: "https://careers-tmh.icims.com/jobs/search", verified: "2026-12-04" },
   { name: "Nicklaus Children's Health System", state: "FL", url: "https://mch.taleo.net/careersection/2/jobsearch.ftl", verified: "2026-12-04" },
+  { name: "Health First", state: "FL", url: "https://www.careers.hf.org/", verified: "2026-12-04" },
   { name: "Jupiter Medical Center", state: "FL", url: "https://jupitermed.wd1.myworkdayjobs.com/External", verified: "2026-12-04" },
   { name: "Baptist Health South Florida", state: "FL", url: "https://careers.baptisthealth.net/us/en", verified: "2026-12-04" },
   { name: "Broward Health", state: "FL", url: "https://careers.browardhealth.org/us/en", verified: "2026-12-04" },

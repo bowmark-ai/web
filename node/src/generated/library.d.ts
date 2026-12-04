@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 6244b87e09378c6135f56396003ad53b3b012bb02f4011086493a1308cd7a3c3
-// 103 capabilities, 1087 providers, 6810 typed functions, 20 refused.
+// Manifest version: 8c545e61de167df6d4a72efca27f7969c30aa18f7361f7f2f7aa5d282b8eed0b
+// 103 capabilities, 1088 providers, 6823 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -50451,6 +50451,12 @@ interface Weather {
   hourly: { time: string | null; summary: string | null; temperature: number | null; precipitationProbabilityPercent: number | null }[];
 }
 
+interface ImpactCounters {
+  treesPlanted: number; // Trees planted by Ecosia, all time, as the homepage counter shows it
+  climateActionEuros: number; // Euros dedicated to climate action, all time (EUR)
+  readAt: string; // ISO time the counters were read; they tick up live
+}
+
 interface PlantingProjectsArgs {
   page?: number;
 }
@@ -50507,6 +50513,12 @@ interface FinancialReport {
    * image, news and video search, AI Chat, weather and the tree-planting reports are queued).
    */
   interface Unit {
+    /**
+     * Ecosia's live homepage counters: total trees planted and euros dedicated to climate action.
+     * A real browser load, so expect 15-40 s.
+     */
+    getImpactCounters(): Promise<ImpactCounters>;
+
     /** Ecosia search-box autocomplete suggestions for a partial query, in a chosen market. */
     suggest(args: SuggestArgs): Promise<Suggestions>;
 
@@ -72359,6 +72371,25 @@ interface HltvNewsArticle {
   matches: HltvNewsLink[];
 }
 
+interface HltvListTransfersArgs {
+
+}
+
+interface HltvListTransfersResult {
+  transfers: HltvTransfer[];
+}
+
+interface HltvTransfer {
+  playerId: string | null;
+  player: string;
+  fromTeam: string | null;
+  fromTeamId: string | null;
+  toTeam: string | null;
+  toTeamId: string | null;
+  description: string;
+  date: string | null;
+}
+
   /**
    * HLTV.org, professional Counter-Strike: upcoming and live matches, results with map scores
    * and player stats, team rankings, teams, players, events, news, forums, and a signed-in
@@ -72407,6 +72438,12 @@ interface HltvNewsArticle {
      * and the teams, players and matches it links.
      */
     getNewsArticle(args: HltvGetNewsArticleArgs): Promise<HltvNewsArticle>;
+
+    /**
+     * List the latest Counter-Strike player transfers from HLTV: player, team left, team joined,
+     * what happened and the date.
+     */
+    listTransfers(args: HltvListTransfersArgs): Promise<HltvListTransfersResult>;
 
     /**
      * List HLTV news headlines from the news archive, the latest or one month: title, date,
@@ -85131,6 +85168,15 @@ interface LetterboxdFilmChange {
   value: boolean | number | null;
 }
 
+interface LetterboxdDiaryLog {
+  filmSlug: string;
+  date: string;
+  rating: number | null;
+  liked: boolean;
+  rewatch: boolean;
+  tags: string[];
+}
+
 interface LetterboxdFilmStats {
   slug: string;
   url: string;
@@ -85331,6 +85377,14 @@ interface LetterboxdFilmStats {
      * none).
      */
     markWatched(args: {slug: string, watched?: boolean}, opts?: ConnectionOption): Promise<LetterboxdFilmChange>;
+
+    /**
+     * Logs a film to the signed-in caller's diary — { slug, date? (YYYY-MM-DD, default today),
+     * rating? (0.5-5), liked?, rewatch?, review?, containsSpoilers?, tags? }. A review is public
+     * on the caller's profile. Signed-in only (it pauses the run for a sign-in when there is
+     * none).
+     */
+    logFilm(args: {slug: string, date?: string, rating?: number | null, liked?: boolean, rewatch?: boolean, review?: string, containsSpoilers?: boolean, tags?: string[]}, opts?: ConnectionOption): Promise<LetterboxdDiaryLog>;
 
     /**
      * Sets or clears the signed-in caller's star rating on a film without a diary entry — { slug,
@@ -107677,6 +107731,20 @@ interface UpdateAccountProfileArgs {
      * heading, image, caption and credit.
      */
     getGallery(args: GetGalleryArgs): Promise<PeopleGallery>;
+
+    /**
+     * Makes a NEW People account with the person's own email and password, in a session. Pauses
+     * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+     * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
+     * the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -155334,6 +155402,274 @@ interface wunderflatsListing {
      * and size; no address or availability date is published on this page.
      */
     search(args: {city: string}): Promise<wunderflatsListing[]>;
+  }
+}
+
+declare namespace BowmarkProvider_wunderground {
+  // ── Weather Underground — the unit's own declarations, verbatim ──
+type WundergroundUnits = "imperial" | "metric";
+
+interface WundergroundLatLon {
+  latitude: number;
+  longitude: number;
+}
+
+type WundergroundPlace = string | WundergroundLatLon;
+
+interface WundergroundUnitsOption {
+  units?: WundergroundUnits;
+}
+
+interface WundergroundLocation {
+  name: string;
+  type: string; // city · airport · postal · pws …
+  city: string | null;
+  region: string | null;
+  country: string | null;
+  countryCode: string | null;
+  postalCode: string | null;
+  latitude: number;
+  longitude: number;
+  timeZone: string | null;
+  airportCode: string | null; // ICAO code, for an airport row
+  nearestStationId: string | null;
+  url: string | null;
+}
+
+interface WundergroundStation {
+  stationId: string;
+  name: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  distanceKm: number | null;
+  distanceMi: number | null;
+  lastReportAt: string | null; // ISO time of its last report
+  qcStatus: number | null; // 1 passed quality control, 0 unchecked, -1 failed
+  dashboardUrl: string;
+}
+
+interface WundergroundStationReading { // the station's own fields, unit block flattened in
+  stationId: string | null;
+  observedAt: string | null; // ISO, UTC
+  observedAtLocal: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  humidity?: number | null;
+  winddir?: number | null;
+  temp?: number | null; // current readings use temp/dewpt/windSpeed…
+  tempHigh?: number | null; // history rows use tempHigh/tempLow/tempAvg…
+  tempLow?: number | null;
+  tempAvg?: number | null;
+  precipTotal?: number | null;
+  pressure?: number | null;
+  [key: string]: unknown;
+}
+
+interface WundergroundForecastDay {
+  date: string;
+  dayOfWeek: string | null;
+  narrative: string | null;
+  high: number | null;
+  low: number | null;
+  precipAmount: number | null;
+  snowAmount: number | null;
+  sunrise: string | null;
+  sunset: string | null;
+  moonPhase: string | null;
+  day: Record<string, unknown> | null;
+  night: Record<string, unknown> | null;
+}
+
+interface WundergroundAirportObservation {
+  observedAt: string | null;
+  conditions: string | null;
+  temperature: number | null;
+  dewPoint: number | null;
+  feelsLike: number | null;
+  humidity: number | null;
+  windSpeed: number | null;
+  windGust: number | null;
+  windDirection: string | null;
+  windDirectionDegrees: number | null;
+  pressure: number | null;
+  visibility: number | null;
+  precipHourly: number | null;
+  snowHourly: number | null;
+  uvIndex: number | null;
+  clouds: string | null;
+}
+
+interface WundergroundSearch {
+  query: string;
+  locations: WundergroundLocation[];
+}
+
+interface WundergroundNearby {
+  place: string | null;
+  latitude: number;
+  longitude: number;
+  stations: WundergroundStation[];
+}
+
+interface WundergroundStationNow {
+  stationId: string | null;
+  observedAt: string | null; // ISO, UTC
+  observedAtLocal: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  humidity?: number | null;
+  winddir?: number | null;
+  temp?: number | null; // current readings use temp/dewpt/windSpeed…
+  tempHigh?: number | null; // history rows use tempHigh/tempLow/tempAvg…
+  tempLow?: number | null;
+  tempAvg?: number | null;
+  precipTotal?: number | null;
+  pressure?: number | null;
+  units: WundergroundUnits;
+  dashboardUrl: string;
+  [key: string]: unknown;
+}
+
+interface WundergroundStationHistory {
+  stationId: string;
+  date: string;
+  granularity: "hourly" | "daily";
+  units: WundergroundUnits;
+  observations: WundergroundStationReading[];
+}
+
+interface WundergroundRecentDays {
+  stationId: string;
+  units: WundergroundUnits;
+  days: WundergroundStationReading[];
+}
+
+interface WundergroundAirportDay {
+  airport: string;
+  name: string | null;
+  city: string | null;
+  country: string | null;
+  date: string;
+  units: WundergroundUnits;
+  summary: { high: number | null; low: number | null; average: number | null; precipTotal: number | null; maxWindSpeed: number | null; observationCount: number };
+  observations: WundergroundAirportObservation[];
+  url: string;
+}
+
+interface WundergroundForecast {
+  place: string | null;
+  latitude: number;
+  longitude: number;
+  units: WundergroundUnits;
+  days: WundergroundForecastDay[];
+}
+
+interface WundergroundConditions {
+  place: string | null;
+  latitude: number;
+  longitude: number;
+  units: WundergroundUnits;
+  observedAt: string | null;
+  conditions: string | null;
+  temperature: number | null;
+  feelsLike: number | null;
+  dewPoint: number | null;
+  humidity: number | null;
+  windSpeed: number | null;
+  windGust: number | null;
+  windDirection: string | null;
+  pressure: number | null;
+  pressureTrend: string | null;
+  visibility: number | null;
+  uvIndex: number | null;
+  cloudCover: number | null;
+  precipLastHour: number | null;
+  precipLast24Hours: number | null;
+  high24Hours: number | null;
+  low24Hours: number | null;
+  sunrise: string | null;
+  sunset: string | null;
+}
+
+  /**
+   * Weather Underground: personal weather station readings and history, airport weather history,
+   * 10-day forecasts and current conditions for any place.
+   */
+  interface Unit {
+    /**
+     * Searches Weather Underground for a city, postal code, airport or personal weather station —
+     * e.g. `searchLocations("Boulder, CO")` or `searchLocations("KSFO")` — the lookup its search
+     * box runs. Each match carries its name, type (city / airport / postal / pws), region,
+     * country, coordinates, time zone, the airport ICAO code for an airport, and
+     * `nearestStationId`, the closest personal weather station.
+     */
+    searchLocations(query: string): Promise<WundergroundSearch>;
+
+    /**
+     * Lists the personal weather stations (PWS) Weather Underground shows nearest a place — e.g.
+     * `findNearbyStations("Mission District, San Francisco")` or `findNearbyStations({ latitude:
+     * 40.01, longitude: -105.27 })` — up to 10, nearest first. Each carries its `stationId`,
+     * neighbourhood name, coordinates, distance in km and miles, when it last reported, and its
+     * dashboard URL. Pass a `stationId` to getStationConditions / getStationHistory /
+     * getStationRecentDays.
+     */
+    findNearbyStations(place: WundergroundPlace, options: {limit?: number}): Promise<WundergroundNearby>;
+
+    /**
+     * Live readings from one personal weather station — e.g.
+     * `getStationConditions("KCASANFR2022")` — the numbers on its wunderground.com/dashboard/pws
+     * page: temperature, heat index, dew point, wind chill, humidity, wind speed/gust/direction,
+     * pressure, precipitation rate and today's total, solar radiation, UV and elevation, with the
+     * observation time. Units default to imperial (`{ units: "metric" }`). An offline or unknown
+     * station is a caller-fixable error.
+     */
+    getStationConditions(stationId: string, options: WundergroundUnitsOption): Promise<WundergroundStationNow>;
+
+    /**
+     * Recorded history for one personal weather station on one past day — e.g.
+     * `getStationHistory("KCASANFR2022", { date: "2026-12-01" })`. `granularity: "hourly"`
+     * (default) gives one row per hour with high/low/average temperature, dew point, humidity,
+     * wind, gust, pressure and precipitation; `"daily"` gives the day's single summary row. Units
+     * default to imperial.
+     */
+    getStationHistory(stationId: string, options: {date: string /* "YYYY-MM-DD", a past day */, granularity?: "hourly" | "daily", units?: WundergroundUnits}): Promise<WundergroundStationHistory>;
+
+    /**
+     * The last 7 days of daily summaries for one personal weather station — e.g.
+     * `getStationRecentDays("KCASANFR2022")` — each day's high/low/average temperature, humidity,
+     * wind, gust, pressure range and precipitation total, oldest first, as its dashboard's summary
+     * table shows.
+     */
+    getStationRecentDays(stationId: string, options: WundergroundUnitsOption): Promise<WundergroundRecentDays>;
+
+    /**
+     * Weather Underground's historical weather for an airport on one past day — e.g.
+     * `getAirportHistory("KSFO", { date: "2026-12-01" })` or `getAirportHistory("Denver", { date:
+     * "2025-07-04" })` (a place resolves to its airport) — the wunderground.com/history/daily
+     * page. Returns every observation (about one an hour: conditions, temperature, dew point,
+     * humidity, wind, gust, pressure, visibility, hourly precipitation) plus a `summary` with the
+     * high, low, average and precipitation total. Units default to imperial.
+     */
+    getAirportHistory(airport: string, options: {date: string /* "YYYY-MM-DD" */, units?: WundergroundUnits}): Promise<WundergroundAirportDay>;
+
+    /**
+     * Weather Underground's 10-day forecast for a place — e.g. `getForecast("Seattle, WA", { days:
+     * 5 })` or `getForecast({ latitude: 47.6, longitude: -122.3 })`. Each day carries the
+     * high/low, the narrative, precipitation and snow amounts, sunrise/sunset, moon phase, and a
+     * `day` and `night` part with conditions, chance and type of precipitation, cloud cover,
+     * humidity, wind and UV. `day` is null for today once the day part has passed. Units default
+     * to imperial.
+     */
+    getForecast(place: WundergroundPlace, options: {days?: number, units?: WundergroundUnits}): Promise<WundergroundForecast>;
+
+    /**
+     * Current conditions for a place as Weather Underground shows them — e.g.
+     * `getCurrentConditions("Chicago")` — temperature, feels-like, dew point, humidity, wind
+     * speed/gust/direction, pressure and its trend, visibility, UV, cloud cover, last-hour and
+     * 24-hour precipitation, 24-hour high/low and sunrise/sunset. For one neighbourhood's own
+     * station use findNearbyStations then getStationConditions. Units default to imperial.
+     */
+    getCurrentConditions(place: WundergroundPlace, options: WundergroundUnitsOption): Promise<WundergroundConditions>;
   }
 }
 
@@ -636374,6 +636710,7 @@ interface BowmarkProviders {
   wps: BowmarkProvider_wps.Unit;
   wsj: BowmarkProvider_wsj.Unit;
   wunderflats: BowmarkProvider_wunderflats.Unit;
+  wunderground: BowmarkProvider_wunderground.Unit;
   x: BowmarkProvider_x.Unit;
   xfinity: BowmarkProvider_xfinity.Unit;
   xola: BowmarkProvider_xola.Unit;

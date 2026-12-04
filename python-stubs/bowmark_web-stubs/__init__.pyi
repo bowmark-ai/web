@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 6244b87e09378c6135f56396003ad53b3b012bb02f4011086493a1308cd7a3c3
-# 103 capabilities, 1087 providers, 6782 typed functions, 20 refused.
+# Manifest version: 8c545e61de167df6d4a72efca27f7969c30aa18f7361f7f2f7aa5d282b8eed0b
+# 103 capabilities, 1088 providers, 6795 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -32684,6 +32684,11 @@ class Prv_eclinicalworks_eclinicalworksHeading_Out(TypedDict):
     level: float
     text: str
 
+class Prv_ecosia_ImpactCounters_Out(TypedDict):
+    treesPlanted: float
+    climateActionEuros: float
+    readAt: str
+
 class Prv_ecosia_SuggestArgs_In(TypedDict):
     query: str
     market: NotRequired[str]
@@ -46902,6 +46907,22 @@ class Prv_hltv_HltvNewsLink_Out(TypedDict):
     name: NotRequired[str]
     url: str
 
+class Prv_hltv_HltvListTransfersArgs_In(TypedDict):
+    pass
+
+class Prv_hltv_HltvListTransfersResult_Out(TypedDict):
+    transfers: list[Prv_hltv_HltvTransfer_Out]
+
+class Prv_hltv_HltvTransfer_Out(TypedDict):
+    playerId: str | None
+    player: str
+    fromTeam: str | None
+    fromTeamId: str | None
+    toTeam: str | None
+    toTeamId: str | None
+    description: str
+    date: str | None
+
 class Prv_hltv_HltvListNewsArgs_In(TypedDict):
     year: NotRequired[float]
     month: NotRequired[float]
@@ -55530,6 +55551,24 @@ class Prv_letterboxd_LetterboxdFilmChange_Out(TypedDict):
 class Prv_letterboxd_markWatched_args_In(TypedDict):
     slug: str
     watched: NotRequired[bool]
+
+class Prv_letterboxd_logFilm_args_In(TypedDict):
+    slug: str
+    date: NotRequired[str]
+    rating: NotRequired[float | None]
+    liked: NotRequired[bool]
+    rewatch: NotRequired[bool]
+    review: NotRequired[str]
+    containsSpoilers: NotRequired[bool]
+    tags: NotRequired[Sequence[str]]
+
+class Prv_letterboxd_LetterboxdDiaryLog_Out(TypedDict):
+    filmSlug: str
+    date: str
+    rating: float | None
+    liked: bool
+    rewatch: bool
+    tags: list[str]
 
 class Prv_letterboxd_rateFilm_args_In(TypedDict):
     slug: str
@@ -69717,6 +69756,46 @@ class Prv_people_PeopleGallerySlide_Out(TypedDict):
     alt: str | None
     caption: str | None
     credit: str | None
+
+class Prv_people_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_people_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_people_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_people_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_people_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_people_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_people_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_people_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_perennialsandsutherland_RugSearchResult_Out(TypedDict):
     sku: str
@@ -102401,6 +102480,193 @@ class Prv_wunderflats_wunderflatsListing_Out(TypedDict):
     furnished: bool
     url: str
 
+class Prv_wunderground_WundergroundSearch_Out(TypedDict):
+    query: str
+    locations: list[Prv_wunderground_WundergroundLocation_Out]
+
+class Prv_wunderground_WundergroundLocation_Out(TypedDict):
+    name: str
+    type: str
+    city: str | None
+    region: str | None
+    country: str | None
+    countryCode: str | None
+    postalCode: str | None
+    latitude: float
+    longitude: float
+    timeZone: str | None
+    airportCode: str | None
+    nearestStationId: str | None
+    url: str | None
+
+class Prv_wunderground_WundergroundLatLon_In(TypedDict):
+    latitude: float
+    longitude: float
+
+class Prv_wunderground_findNearbyStations_options_In(TypedDict):
+    limit: NotRequired[float]
+
+class Prv_wunderground_WundergroundNearby_Out(TypedDict):
+    place: str | None
+    latitude: float
+    longitude: float
+    stations: list[Prv_wunderground_WundergroundStation_Out]
+
+class Prv_wunderground_WundergroundStation_Out(TypedDict):
+    stationId: str
+    name: str | None
+    latitude: float | None
+    longitude: float | None
+    distanceKm: float | None
+    distanceMi: float | None
+    lastReportAt: str | None
+    qcStatus: float | None
+    dashboardUrl: str
+
+class Prv_wunderground_WundergroundUnitsOption_In(TypedDict):
+    units: NotRequired[Literal["imperial"] | Literal["metric"]]
+
+class Prv_wunderground_WundergroundStationNow_Out(TypedDict):
+    stationId: str | None
+    observedAt: str | None
+    observedAtLocal: str | None
+    latitude: float | None
+    longitude: float | None
+    humidity: NotRequired[float | None]
+    winddir: NotRequired[float | None]
+    temp: NotRequired[float | None]
+    tempHigh: NotRequired[float | None]
+    tempLow: NotRequired[float | None]
+    tempAvg: NotRequired[float | None]
+    precipTotal: NotRequired[float | None]
+    pressure: NotRequired[float | None]
+    units: Literal["imperial"] | Literal["metric"]
+    dashboardUrl: str
+
+class Prv_wunderground_getStationHistory_options_In(TypedDict):
+    date: str
+    granularity: NotRequired[Literal["hourly"] | Literal["daily"]]
+    units: NotRequired[Literal["imperial"] | Literal["metric"]]
+
+class Prv_wunderground_WundergroundStationHistory_Out(TypedDict):
+    stationId: str
+    date: str
+    granularity: Literal["hourly"] | Literal["daily"]
+    units: Literal["imperial"] | Literal["metric"]
+    observations: list[Prv_wunderground_WundergroundStationReading_Out]
+
+class Prv_wunderground_WundergroundStationReading_Out(TypedDict):
+    stationId: str | None
+    observedAt: str | None
+    observedAtLocal: str | None
+    latitude: float | None
+    longitude: float | None
+    humidity: NotRequired[float | None]
+    winddir: NotRequired[float | None]
+    temp: NotRequired[float | None]
+    tempHigh: NotRequired[float | None]
+    tempLow: NotRequired[float | None]
+    tempAvg: NotRequired[float | None]
+    precipTotal: NotRequired[float | None]
+    pressure: NotRequired[float | None]
+
+class Prv_wunderground_WundergroundRecentDays_Out(TypedDict):
+    stationId: str
+    units: Literal["imperial"] | Literal["metric"]
+    days: list[Prv_wunderground_WundergroundStationReading_Out]
+
+class Prv_wunderground_getAirportHistory_options_In(TypedDict):
+    date: str
+    units: NotRequired[Literal["imperial"] | Literal["metric"]]
+
+class Prv_wunderground_WundergroundAirportDay_Out(TypedDict):
+    airport: str
+    name: str | None
+    city: str | None
+    country: str | None
+    date: str
+    units: Literal["imperial"] | Literal["metric"]
+    summary: Prv_wunderground_WundergroundAirportDay_Out_summary_Out
+    observations: list[Prv_wunderground_WundergroundAirportObservation_Out]
+    url: str
+
+class Prv_wunderground_WundergroundAirportDay_Out_summary_Out(TypedDict):
+    high: float | None
+    low: float | None
+    average: float | None
+    precipTotal: float | None
+    maxWindSpeed: float | None
+    observationCount: float
+
+class Prv_wunderground_WundergroundAirportObservation_Out(TypedDict):
+    observedAt: str | None
+    conditions: str | None
+    temperature: float | None
+    dewPoint: float | None
+    feelsLike: float | None
+    humidity: float | None
+    windSpeed: float | None
+    windGust: float | None
+    windDirection: str | None
+    windDirectionDegrees: float | None
+    pressure: float | None
+    visibility: float | None
+    precipHourly: float | None
+    snowHourly: float | None
+    uvIndex: float | None
+    clouds: str | None
+
+class Prv_wunderground_getForecast_options_In(TypedDict):
+    days: NotRequired[float]
+    units: NotRequired[Literal["imperial"] | Literal["metric"]]
+
+class Prv_wunderground_WundergroundForecast_Out(TypedDict):
+    place: str | None
+    latitude: float
+    longitude: float
+    units: Literal["imperial"] | Literal["metric"]
+    days: list[Prv_wunderground_WundergroundForecastDay_Out]
+
+class Prv_wunderground_WundergroundForecastDay_Out(TypedDict):
+    date: str
+    dayOfWeek: str | None
+    narrative: str | None
+    high: float | None
+    low: float | None
+    precipAmount: float | None
+    snowAmount: float | None
+    sunrise: str | None
+    sunset: str | None
+    moonPhase: str | None
+    day: Mapping[str, Any] | None
+    night: Mapping[str, Any] | None
+
+class Prv_wunderground_WundergroundConditions_Out(TypedDict):
+    place: str | None
+    latitude: float
+    longitude: float
+    units: Literal["imperial"] | Literal["metric"]
+    observedAt: str | None
+    conditions: str | None
+    temperature: float | None
+    feelsLike: float | None
+    dewPoint: float | None
+    humidity: float | None
+    windSpeed: float | None
+    windGust: float | None
+    windDirection: str | None
+    pressure: float | None
+    pressureTrend: str | None
+    visibility: float | None
+    uvIndex: float | None
+    cloudCover: float | None
+    precipLastHour: float | None
+    precipLast24Hours: float | None
+    high24Hours: float | None
+    low24Hours: float | None
+    sunrise: str | None
+    sunset: str | None
+
 class Prv_x_UserTimelineArgs_In(TypedDict):
     handle: str
     limit: NotRequired[float]
@@ -122982,6 +123248,11 @@ class Prv_ecosia(Protocol):
     queued).
     """
 
+    async def getImpactCounters(self, /) -> Prv_ecosia_ImpactCounters_Out:
+        """Ecosia's live homepage counters: total trees planted and euros dedicated to climate
+        action. A real browser load, so expect 15-40 s.
+        """
+
     async def suggest(self, args: Prv_ecosia_SuggestArgs_In, /) -> Prv_ecosia_Suggestions_Out:
         """Ecosia search-box autocomplete suggestions for a partial query, in a chosen market."""
 
@@ -130196,6 +130467,11 @@ class Prv_hltv(Protocol):
         paragraphs and the teams, players and matches it links.
         """
 
+    async def listTransfers(self, args: Prv_hltv_HltvListTransfersArgs_In, /) -> Prv_hltv_HltvListTransfersResult_Out:
+        """List the latest Counter-Strike player transfers from HLTV: player, team left, team
+        joined, what happened and the date.
+        """
+
     async def listNews(self, args: Prv_hltv_HltvListNewsArgs_In, /) -> Prv_hltv_HltvListNewsResult_Out:
         """List HLTV news headlines from the news archive, the latest or one month: title, date,
         comment count, country and URL. The door for getNewsArticle.
@@ -134212,6 +134488,13 @@ class Prv_letterboxd(Protocol):
         """Marks or unmarks a film as watched on the signed-in caller's account — { slug, watched?
         } (watched defaults to true). Signed-in only (it pauses the run for a sign-in when there
         is none).
+        """
+
+    async def logFilm(self, args: Prv_letterboxd_logFilm_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdDiaryLog_Out:
+        """Logs a film to the signed-in caller's diary — { slug, date? (YYYY-MM-DD, default today),
+        rating? (0.5-5), liked?, rewatch?, review?, containsSpoilers?, tags? }. A review is
+        public on the caller's profile. Signed-in only (it pauses the run for a sign-in when
+        there is none).
         """
 
     async def rateFilm(self, args: Prv_letterboxd_rateFilm_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdFilmChange_Out:
@@ -141649,6 +141932,18 @@ class Prv_people(Protocol):
     async def getGallery(self, args: Prv_people_GetGalleryArgs_In, /) -> Prv_people_PeopleGallery_Out:
         """Reads one People photo gallery (a numbered 'of 30' story) by URL: title and each slide's
         heading, image, caption and credit.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_people_signup_return_u0_Out | Prv_people_signup_return_u1_Out | Prv_people_signup_return_u2_Out | Prv_people_signup_return_u3_Out:
+        """Makes a NEW People account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_people_confirmSignup_return_u0_Out | Prv_people_confirmSignup_return_u1_Out | Prv_people_confirmSignup_return_u2_Out | Prv_people_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_perennialsandsutherland(Protocol):
@@ -157412,6 +157707,79 @@ class Prv_wunderflats(Protocol):
         count and size; no address or availability date is published on this page.
         """
 
+class Prv_wunderground(Protocol):
+    """Weather Underground: personal weather station readings and history, airport weather
+    history, 10-day forecasts and current conditions for any place.
+    """
+
+    async def searchLocations(self, query: str, /) -> Prv_wunderground_WundergroundSearch_Out:
+        """Searches Weather Underground for a city, postal code, airport or personal weather
+        station — e.g. `searchLocations("Boulder, CO")` or `searchLocations("KSFO")` — the
+        lookup its search box runs. Each match carries its name, type (city / airport / postal /
+        pws), region, country, coordinates, time zone, the airport ICAO code for an airport, and
+        `nearestStationId`, the closest personal weather station.
+        """
+
+    async def findNearbyStations(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_findNearbyStations_options_In, /) -> Prv_wunderground_WundergroundNearby_Out:
+        """Lists the personal weather stations (PWS) Weather Underground shows nearest a place —
+        e.g. `findNearbyStations("Mission District, San Francisco")` or `findNearbyStations({
+        latitude: 40.01, longitude: -105.27 })` — up to 10, nearest first. Each carries its
+        `stationId`, neighbourhood name, coordinates, distance in km and miles, when it last
+        reported, and its dashboard URL. Pass a `stationId` to getStationConditions /
+        getStationHistory / getStationRecentDays.
+        """
+
+    async def getStationConditions(self, stationId: str, options: Prv_wunderground_WundergroundUnitsOption_In, /) -> Prv_wunderground_WundergroundStationNow_Out:
+        """Live readings from one personal weather station — e.g.
+        `getStationConditions("KCASANFR2022")` — the numbers on its
+        wunderground.com/dashboard/pws page: temperature, heat index, dew point, wind chill,
+        humidity, wind speed/gust/direction, pressure, precipitation rate and today's total,
+        solar radiation, UV and elevation, with the observation time. Units default to imperial
+        (`{ units: "metric" }`). An offline or unknown station is a caller-fixable error.
+        """
+
+    async def getStationHistory(self, stationId: str, options: Prv_wunderground_getStationHistory_options_In, /) -> Prv_wunderground_WundergroundStationHistory_Out:
+        """Recorded history for one personal weather station on one past day — e.g.
+        `getStationHistory("KCASANFR2022", { date: "2026-12-01" })`. `granularity: "hourly"`
+        (default) gives one row per hour with high/low/average temperature, dew point, humidity,
+        wind, gust, pressure and precipitation; `"daily"` gives the day's single summary row.
+        Units default to imperial.
+        """
+
+    async def getStationRecentDays(self, stationId: str, options: Prv_wunderground_WundergroundUnitsOption_In, /) -> Prv_wunderground_WundergroundRecentDays_Out:
+        """The last 7 days of daily summaries for one personal weather station — e.g.
+        `getStationRecentDays("KCASANFR2022")` — each day's high/low/average temperature,
+        humidity, wind, gust, pressure range and precipitation total, oldest first, as its
+        dashboard's summary table shows.
+        """
+
+    async def getAirportHistory(self, airport: str, options: Prv_wunderground_getAirportHistory_options_In, /) -> Prv_wunderground_WundergroundAirportDay_Out:
+        """Weather Underground's historical weather for an airport on one past day — e.g.
+        `getAirportHistory("KSFO", { date: "2026-12-01" })` or `getAirportHistory("Denver", {
+        date: "2025-07-04" })` (a place resolves to its airport) — the
+        wunderground.com/history/daily page. Returns every observation (about one an hour:
+        conditions, temperature, dew point, humidity, wind, gust, pressure, visibility, hourly
+        precipitation) plus a `summary` with the high, low, average and precipitation total.
+        Units default to imperial.
+        """
+
+    async def getForecast(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_getForecast_options_In, /) -> Prv_wunderground_WundergroundForecast_Out:
+        """Weather Underground's 10-day forecast for a place — e.g. `getForecast("Seattle, WA", {
+        days: 5 })` or `getForecast({ latitude: 47.6, longitude: -122.3 })`. Each day carries
+        the high/low, the narrative, precipitation and snow amounts, sunrise/sunset, moon phase,
+        and a `day` and `night` part with conditions, chance and type of precipitation, cloud
+        cover, humidity, wind and UV. `day` is null for today once the day part has passed.
+        Units default to imperial.
+        """
+
+    async def getCurrentConditions(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_WundergroundUnitsOption_In, /) -> Prv_wunderground_WundergroundConditions_Out:
+        """Current conditions for a place as Weather Underground shows them — e.g.
+        `getCurrentConditions("Chicago")` — temperature, feels-like, dew point, humidity, wind
+        speed/gust/direction, pressure and its trend, visibility, UV, cloud cover, last-hour and
+        24-hour precipitation, 24-hour high/low and sunrise/sunset. For one neighbourhood's own
+        station use findNearbyStations then getStationConditions. Units default to imperial.
+        """
+
 class Prv_x(Protocol):
     """Read public user timelines and post data from X (Twitter)."""
 
@@ -160465,6 +160833,7 @@ class BowmarkProviders(Protocol):
     wps: Prv_wps
     wsj: Prv_wsj
     wunderflats: Prv_wunderflats
+    wunderground: Prv_wunderground
     x: Prv_x
     xfinity: Prv_xfinity
     xola: Prv_xola

@@ -1,5 +1,5 @@
 {
-  "version": "6244b87e09378c6135f56396003ad53b3b012bb02f4011086493a1308cd7a3c3",
+  "version": "8c545e61de167df6d4a72efca27f7969c30aa18f7361f7f2f7aa5d282b8eed0b",
   "units": {
     "address_validation": {
       "defs": {
@@ -68734,6 +68734,7 @@
         }
       },
       "functions": {
+        "getImpactCounters": [],
         "suggest": [
           {
             "name": "args",
@@ -68796,12 +68797,13 @@
         ]
       },
       "digests": {
-        "suggest": "098d8ec0aa2d56a1",
-        "listTreeUpdates": "e2e29680bd8e2a0a",
-        "getWeather": "98df3ceb23998355",
-        "listPlantingProjects": "beb8034bb876407b",
-        "listFinancialReports": "f821701234d9b992",
-        "getFinancialReport": "1f222687c1b22e99"
+        "getImpactCounters": "56341022fb40e303",
+        "suggest": "b18cc223071c0191",
+        "listTreeUpdates": "627465ae81bc586c",
+        "getWeather": "7b8f056fabd5e1e9",
+        "listPlantingProjects": "92bef8a90fc5abc4",
+        "listFinancialReports": "a00fb7d2c612dc13",
+        "getFinancialReport": "bca3c105f454ce56"
       }
     },
     "providers.edmunds": {
@@ -99743,6 +99745,10 @@
             }
           ]
         },
+        "HltvListTransfersArgs": {
+          "k": "object",
+          "props": []
+        },
         "HltvSearchArgs": {
           "k": "union",
           "of": [
@@ -99835,6 +99841,16 @@
             "optional": false
           }
         ],
+        "listTransfers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvListTransfersArgs"
+            },
+            "optional": false
+          }
+        ],
         "listNews": [
           {
             "name": "args",
@@ -99877,17 +99893,18 @@
         ]
       },
       "digests": {
-        "getMatch": "b7b713aa388328f2",
-        "getEvent": "22816eb3843e45e5",
-        "getPlayer": "2d00ab327d3c4f7d",
-        "getTeam": "4fae2b4dd3d077cb",
-        "listEvents": "5512c37af1a27787",
-        "listMatches": "7bf32c721e154db2",
-        "getNewsArticle": "86768b9ee17044a9",
-        "listNews": "ca09aa0212e34aab",
-        "listResults": "33984f7701aa4086",
-        "getTeamRanking": "e4db7d810d922a1e",
-        "search": "6a36f3cf0f433070"
+        "getMatch": "9dd457bc4b877e01",
+        "getEvent": "a38bcf1daec38b77",
+        "getPlayer": "d1cfb693b0e4ab98",
+        "getTeam": "77be6bcf876b8b82",
+        "listEvents": "eb4db28baf6bda1e",
+        "listMatches": "0c82bf4f18f817df",
+        "getNewsArticle": "90f36b8f20b2cd2b",
+        "listTransfers": "9fb14ab2a189d845",
+        "listNews": "29f0ad96a701e0e2",
+        "listResults": "d5259df7fafa733a",
+        "getTeamRanking": "0856dc5ddd157b76",
+        "search": "3ff3f81d107064fb"
       }
     },
     "providers.hobbylobby": {
@@ -120235,6 +120252,100 @@
             "optional": true
           }
         ],
+        "logFilm": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "slug",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "date",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "rating",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "null"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "liked",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "rewatch",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "review",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "containsSpoilers",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "tags",
+                  "schema": {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "rateFilm": [
           {
             "name": "args",
@@ -120400,34 +120511,35 @@
         ]
       },
       "digests": {
-        "film": "9f4c875c8378a67e",
-        "memberFilms": "b2380e8f188bbb8c",
-        "searchFilms": "4f67809c4dd8df6d",
-        "searchMembers": "40cad3e7d15b198e",
-        "searchLists": "7d3f8bf6e27fdc4d",
-        "getList": "ec4fb0df41db3fe0",
-        "getFilmReviews": "4d9ac60141e4fb66",
-        "listMemberReviews": "3d722a5ae388cc07",
-        "listMemberLists": "1685d91a165ea970",
-        "getReview": "84dd17eb184d5bc8",
-        "getFilmStats": "f13c1cf74a033df3",
-        "getPerson": "68318e70cf86add1",
-        "listFollowers": "1db3ab8bd6e70983",
-        "listFollowing": "1db3ab8bd6e70983",
-        "browseFilms": "e34506c89688efef",
-        "listMemberLikes": "20b1e796aee1cd55",
-        "getWatchlist": "20b1e796aee1cd55",
-        "memberDiary": "d193d7fabad949a7",
-        "listFriendsActivity": "9e8ca6cf4af882aa",
-        "addToWatchlist": "0ee991982dc58c91",
-        "removeFromWatchlist": "0ee991982dc58c91",
-        "setFilmLike": "de7dc80819673600",
-        "markWatched": "43e294e5d614e164",
-        "rateFilm": "a380c784aaed8e4e",
-        "getOwnAccount": "eb2de3936091f7ca",
-        "login": "3fdb4c8cfb6af36c",
-        "signup": "d950ab099da22c81",
-        "confirmSignup": "f0f3a1b99a08208e"
+        "film": "a996a5df0098d807",
+        "memberFilms": "3c44690930e794ea",
+        "searchFilms": "a97e0f07dcfe0479",
+        "searchMembers": "b95e2afafeaf44fe",
+        "searchLists": "af291f56b8b2d802",
+        "getList": "c5157d0abcb6c350",
+        "getFilmReviews": "0a2c45e44254f7b9",
+        "listMemberReviews": "bc05f8fee976c9cd",
+        "listMemberLists": "e0ac0ad4582dce6a",
+        "getReview": "0601205dbaf030af",
+        "getFilmStats": "1b84a4e2553c84b1",
+        "getPerson": "7471c44411c224d2",
+        "listFollowers": "8a0c036f7d807755",
+        "listFollowing": "8a0c036f7d807755",
+        "browseFilms": "0426fce962756f1d",
+        "listMemberLikes": "e33058cae4f4b8a4",
+        "getWatchlist": "e33058cae4f4b8a4",
+        "memberDiary": "df03a4e58d9485bd",
+        "listFriendsActivity": "ffff793560fc7db9",
+        "addToWatchlist": "547b8543148aa9d1",
+        "removeFromWatchlist": "547b8543148aa9d1",
+        "setFilmLike": "35bbc0a758ecd241",
+        "markWatched": "40b6281afc422f1b",
+        "logFilm": "190765a1f5f2d42a",
+        "rateFilm": "2ca4295c01b777d4",
+        "getOwnAccount": "80549936d7aa907a",
+        "login": "df6b014177163072",
+        "signup": "b311d10ee1c99a36",
+        "confirmSignup": "57a266347a7808ba"
       }
     },
     "providers.levels_fyi": {
@@ -153376,6 +153488,24 @@
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -153392,7 +153522,9 @@
         "listSections": "3a805a7cd0861c81",
         "getCelebrity": "dfa704cdffa66c8c",
         "searchCelebrities": "63597103e3ce7423",
-        "getGallery": "64ac5b1f5c536979"
+        "getGallery": "64ac5b1f5c536979",
+        "signup": "413bc23eced39ce0",
+        "confirmSignup": "dec9d3b1b83a92de"
       }
     },
     "providers.perennialsandsutherland": {
@@ -225343,6 +225475,283 @@
       },
       "digests": {
         "search": "e9506396aa9f800e"
+      }
+    },
+    "providers.wunderground": {
+      "defs": {
+        "WundergroundLatLon": {
+          "k": "object",
+          "props": [
+            {
+              "name": "latitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "longitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "WundergroundPlace": {
+          "k": "union",
+          "of": [
+            {
+              "k": "string"
+            },
+            {
+              "k": "ref",
+              "name": "WundergroundLatLon"
+            }
+          ]
+        },
+        "WundergroundUnits": {
+          "k": "union",
+          "of": [
+            {
+              "k": "literal",
+              "v": "imperial"
+            },
+            {
+              "k": "literal",
+              "v": "metric"
+            }
+          ]
+        },
+        "WundergroundUnitsOption": {
+          "k": "object",
+          "props": [
+            {
+              "name": "units",
+              "schema": {
+                "k": "ref",
+                "name": "WundergroundUnits"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchLocations": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "findNearbyStations": [
+          {
+            "name": "place",
+            "schema": {
+              "k": "ref",
+              "name": "WundergroundPlace"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getStationConditions": [
+          {
+            "name": "stationId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "WundergroundUnitsOption"
+            },
+            "optional": false
+          }
+        ],
+        "getStationHistory": [
+          {
+            "name": "stationId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "date",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "granularity",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "hourly"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "daily"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "units",
+                  "schema": {
+                    "k": "ref",
+                    "name": "WundergroundUnits"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getStationRecentDays": [
+          {
+            "name": "stationId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "WundergroundUnitsOption"
+            },
+            "optional": false
+          }
+        ],
+        "getAirportHistory": [
+          {
+            "name": "airport",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "date",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "units",
+                  "schema": {
+                    "k": "ref",
+                    "name": "WundergroundUnits"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getForecast": [
+          {
+            "name": "place",
+            "schema": {
+              "k": "ref",
+              "name": "WundergroundPlace"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "days",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "units",
+                  "schema": {
+                    "k": "ref",
+                    "name": "WundergroundUnits"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getCurrentConditions": [
+          {
+            "name": "place",
+            "schema": {
+              "k": "ref",
+              "name": "WundergroundPlace"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "WundergroundUnitsOption"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchLocations": "f41f21d29593d3f2",
+        "findNearbyStations": "e132a2affd3c30be",
+        "getStationConditions": "bcefbea2b00b2742",
+        "getStationHistory": "632484ed804db679",
+        "getStationRecentDays": "21f38aab605fc6e9",
+        "getAirportHistory": "b6b709ddcc6bd8da",
+        "getForecast": "2f5ee6d27e803576",
+        "getCurrentConditions": "cbcf72e08fe72508"
       }
     },
     "providers.x": {
