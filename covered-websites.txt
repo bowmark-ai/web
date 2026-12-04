@@ -53181,7 +53181,7 @@ beargrease-2.myshopify.com	BearGrease	10
 bearhugs.in	bearhugs.in	14
 bearingscanada.com	bearingscanada.com	14
 bearland-outfitters.myshopify.com	Bearland Outfitters	10
-bearlifestyle.nl	bearlifestyle.nl	1
+bearlifestyle.nl	bearlifestyle.nl	16
 bearmanor-digital.myshopify.com	BearManor Media	10
 bearmattress.com	Bear Mattress	24
 bearonpaper.com	bearonpaper.com	14
@@ -61299,7 +61299,7 @@ cellier.gr	cellier.gr	14
 cellinfuse.com.au	Cell Infuse	4
 cellini.co.id	cellini.co.id	1
 cellink.com	CELLINK	6
-cellmeticsbeauty.com	cellmeticsbeauty.com	1
+cellmeticsbeauty.com	cellmeticsbeauty.com	14
 celloop.com	Celloop	6
 cellopoint.com	cellopoint.com	10
 cells-gamer.myshopify.com	Cells Gamer	8
@@ -79609,7 +79609,7 @@ fractanks.com	FracTanks.com	10
 fractel.net	fractel.net	3
 fractionalbrandmanagers.com	fractionalbrandmanagers.com	10
 fractureme.com	fractureme.com	14
-fradettesport.com	fradettesport.com	1
+fradettesport.com	fradettesport.com	16
 fraeternity.myshopify.com	FRAETERNITY	10
 fragab.de	fragab.de	8
 fragbox.ca	Frag Box Corals	6
@@ -87982,7 +87982,7 @@ holisticharmonysupplements.myshopify.com	Holistic Harmony	8
 holistichealthwakefield.com	Holistic Health Wakefield	6
 holistichem.com	Holistichem	6
 holistichoochie.myshopify.com	TheGodisCorner	10
-holisticnex.com	holisticnex.com	1
+holisticnex.com	holisticnex.com	14
 holladaycandleco.myshopify.com	Holladay Candle Company	10
 holland-road-yarn-company.myshopify.com	Holland Road Yarn Company	10
 hollandapt.com	Holland Applied Technologies	6
@@ -101365,7 +101365,7 @@ lolabean-yarn-co.myshopify.com	LolaBean Yarn Co.	10
 lolablankets.com	lolablankets.com	16
 lolacasademunt.com	lolacasademunt.com	14
 lolacompany.com	lolacompany.com	16
-lolacosmetics.com.br	lolacosmetics.com.br	14
+lolacosmetics.com.br	lolacosmetics.com.br	1
 lolaflora.com.mx	lolaflora.com.mx	14
 lolajeans.com.co	lolajeans.com.co	16
 lolamakeupspain.myshopify.com	lolamakeupspain	10
@@ -109489,7 +109489,7 @@ mum-and-you.myshopify.com	Mum & You	10
 mumberry.myshopify.com	Mumberry	10
 mumble-tease.myshopify.com	Mumble Tease	10
 mumbot.myshopify.com	mumbot	10
-mumit.com	mumit.com	14
+mumit.com	mumit.com	1
 mummyoffour.myshopify.com	MummyOfFour	10
 mumopins.myshopify.com	MuMoPins	10
 mumsmate.co.uk	Online Shop, Dolls Prams, Spanish Dolls in Bolton	6
@@ -109984,7 +109984,7 @@ myapothekeri-3.myshopify.com	Myapothekeri	10
 myapp-9194.myshopify.com	Elite Courses	8
 myappgurus.com	myappgurus.com	14
 myarmypublications.com	My Army Publications	6
-myart.pk	myart.pk	1
+myart.pk	myart.pk	14
 myartfuladventures.myshopify.com	My Artful Adventures	10
 myarthaus.com	myarthaus.com	14
 myartisreal.com	Myartisreal	6
@@ -121155,7 +121155,7 @@ prince-royce-shop.myshopify.com	Prince Royce	10
 princecastleauctions.myshopify.com	princecastleauctions	10
 princedaddy.myshopify.com	PRINCE DADDY WEBSTORE	10
 princedimitri.com	Prince Dimitri Jewellery	6
-princenprincess.in	princenprincess.in	1
+princenprincess.in	princenprincess.in	14
 princess-and-buck.myshopify.com	Princess & Buck	10
 princess-superstar.myshopify.com	Princess Superstar!	10
 princess-tuxie.myshopify.com	Princess & Tuxie Designs	10
@@ -124786,7 +124786,7 @@ replicarte.com.br	replicarte.com.br	14
 replicawatchco.com	ReplicaWatchCo	6
 replicawatchpro.to	buy best replica watches uk shop	6
 repliclassics.myshopify.com	Repliclassics Classic Truck Restoration Parts	10
-replo.app	replo.app	153
+replo.app	replo.app	154
 repmerch.au	REP Merchandise Solutions	6
 repomanuk.myshopify.com	repomanuk	10
 repone-strength.myshopify.com	RepOne Strength	10
@@ -131514,7 +131514,7 @@ shopmasakali.co	shopmasakali.co	14
 shopmashburn.com	shopmashburn.com	16
 shopmattd.myshopify.com	Matt Dibenedetto Racing	10
 shopmazdem.myshopify.com	Mazdem Merchandising	10
-shopmazton.com	shopmazton.com	1
+shopmazton.com	shopmazton.com	14
 shopme-30.myshopify.com	Shopme	10
 shopmedu.com	shopmedu.com	14
 shopmeko-com.myshopify.com	SHOP MĒKO	10
