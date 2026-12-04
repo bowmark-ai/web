@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 6069feb5df5eb96bce9030bc0ca187699e3eca7d4bf7d9647f3129404e938339
-// 103 capabilities, 1086 providers, 6806 typed functions, 20 refused.
+// Manifest version: f3d64c15512e32df62745ad98053ca06c7a69e69c309691691fadc22232b9ae8
+// 103 capabilities, 1086 providers, 6807 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -155661,6 +155661,20 @@ interface XUploadProfilePictureResult {
 
 declare namespace BowmarkProvider_xfinity {
   // ── Xfinity — the unit's own declarations, verbatim ──
+interface XfinityAvailabilityOffer {
+  speed: string;
+  listPriceUsdPerMonth: number | null;
+  promoPriceUsdPerMonth: number | null;
+  promoTerm: string | null;
+}
+
+interface XfinityAvailability {
+  address: string;
+  served: boolean;
+  message: string;
+  internetOffers: XfinityAvailabilityOffer[];
+}
+
 interface XfinityRoamingRate {
   id: string;
   country: string;
@@ -155730,6 +155744,13 @@ interface XfinityCallingRates {
    * logged out, and the caller's own bill, usage, equipment and appointments when they sign in.
    */
   interface Unit {
+    /**
+     * Checks whether Xfinity serves a street address and lists the internet speed tiers orderable
+     * there with list and promotional monthly prices, by driving the plan builder's address check
+     * in a browser.
+     */
+    checkServiceAvailability(arg: {address: string}): Promise<XfinityAvailability>;
+
     /**
      * Lists the current offers on Xfinity's deals page (internet, mobile, devices, TV) with each
      * offer's headline and its conditions. Only cards that state a price or reduction are

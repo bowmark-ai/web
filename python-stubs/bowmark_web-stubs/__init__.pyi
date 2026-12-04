@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 6069feb5df5eb96bce9030bc0ca187699e3eca7d4bf7d9647f3129404e938339
-# 103 capabilities, 1086 providers, 6778 typed functions, 20 refused.
+# Manifest version: f3d64c15512e32df62745ad98053ca06c7a69e69c309691691fadc22232b9ae8
+# 103 capabilities, 1086 providers, 6779 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -102660,6 +102660,21 @@ class Prv_x_login_return_Out(TypedDict):
     expiresAt: str
     warnings: NotRequired[list[str]]
 
+class Prv_xfinity_checkServiceAvailability_arg_In(TypedDict):
+    address: str
+
+class Prv_xfinity_XfinityAvailability_Out(TypedDict):
+    address: str
+    served: bool
+    message: str
+    internetOffers: list[Prv_xfinity_XfinityAvailabilityOffer_Out]
+
+class Prv_xfinity_XfinityAvailabilityOffer_Out(TypedDict):
+    speed: str
+    listPriceUsdPerMonth: float | None
+    promoPriceUsdPerMonth: float | None
+    promoTerm: str | None
+
 class Prv_xfinity_XfinityDeals_Out(TypedDict):
     deals: list[Prv_xfinity_XfinityDeal_Out]
     total: float
@@ -157496,6 +157511,12 @@ class Prv_xfinity(Protocol):
     logged out, and the caller's own bill, usage, equipment and appointments when they sign
     in.
     """
+
+    async def checkServiceAvailability(self, arg: Prv_xfinity_checkServiceAvailability_arg_In, /) -> Prv_xfinity_XfinityAvailability_Out:
+        """Checks whether Xfinity serves a street address and lists the internet speed tiers
+        orderable there with list and promotional monthly prices, by driving the plan builder's
+        address check in a browser.
+        """
 
     async def listDeals(self, /) -> Prv_xfinity_XfinityDeals_Out:
         """Lists the current offers on Xfinity's deals page (internet, mobile, devices, TV) with

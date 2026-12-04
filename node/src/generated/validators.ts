@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 6069feb5df5eb96bce9030bc0ca187699e3eca7d4bf7d9647f3129404e938339
-// 6778 checked, 20 unchecked.
+// Manifest version: f3d64c15512e32df62745ad98053ca06c7a69e69c309691691fadc22232b9ae8
+// 6779 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "6069feb5df5eb96bce9030bc0ca187699e3eca7d4bf7d9647f3129404e938339",
+  "version": "f3d64c15512e32df62745ad98053ca06c7a69e69c309691691fadc22232b9ae8",
   "units": {
     "address_validation": {
       "defs": {
@@ -226588,6 +226588,24 @@ export const VALIDATORS: ValidatorTable = {
     "providers.xfinity": {
       "defs": {},
       "functions": {
+        "checkServiceAvailability": [
+          {
+            "name": "arg",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "address",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listDeals": [],
         "listInternetPlans": [],
         "listMobilePlans": [],
@@ -226629,11 +226647,12 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listDeals": "33f2d20b5025b122",
-        "listInternetPlans": "c5e3a69fb80bade7",
-        "listMobilePlans": "dd486162680f99be",
-        "getInternationalCallingRates": "8053cf9000c66952",
-        "getMobileRoamingRates": "82e37d06e7181c9c"
+        "checkServiceAvailability": "0da528e6e2743ca5",
+        "listDeals": "b83f87f177a57163",
+        "listInternetPlans": "08b28b2ed356746c",
+        "listMobilePlans": "12f5c1270448a206",
+        "getInternationalCallingRates": "b68b3371614bbec0",
+        "getMobileRoamingRates": "f9f2d00f212f667d"
       }
     },
     "providers.xola": {

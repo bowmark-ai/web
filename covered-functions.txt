@@ -2,6 +2,7 @@
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
+= 002d0734 checkServiceAvailability getInternationalCallingRates getMobileRoamingRates listDeals listInternetPlans listMobilePlans
 = 0069b802 getAccount getArticle getAuthor getLiveStream getLiveUpdates getLocalWeather getVideo listArticlesByAuthor listLatestNews listLocalNews listLocalStations listNewsletterSubscriptions listNewsletters listPodcastEpisodes listPodcasts listRssFeeds listSectionArticles listSections listShowEpisodes listShows listTagArticles listVideos search unsubscribeFromNewsletter updateProfile
 = 008c0929 contact_email#daea6ffc contact_whatsapp#daea6ffc navigate_to_section#822d32b1 open_app_store_android#daea6ffc open_app_store_ios#daea6ffc submit_contact_form#95c992ae switch_language#45a2ccba
 = 008d9f22 get_course_details#b246b53f get_courses#5966bae8 get_episode#46f3e5e6 get_episodes#5966bae8 get_guest_by_id#29a359a2 get_guests#5966bae8 get_recent_episodes#c03cc3ce get_transcript_for_episode#acc16886 get_transcript_vtt#acc16886 search_courses#1aaa8dfe search_episodes#6887e0db search_guests#c470ce3d
@@ -2508,7 +2509,6 @@
 = cfdee321 getRuntimeEstimatorInputs listForkliftModels prepareQuoteRequest
 = cfdf3982 fetch_job#02ccfb8c search_jobs#1c574bb5
 = cfe63207 create_bug_report#239388a1 get_component_api_by_version#e1c47b86 get_directive_api_by_version#354e1f9f get_exposed_exports#a6449078 get_feature_guide#8bfaf7ef get_feature_guides#a6449078 get_frequently_asked_questions#a6449078 get_installation_guide#cebd55db get_migration_receipt_schema#a6449078 get_release_notes_by_version#16523139 get_upgrade_guide#91b1131c get_upgrade_plan#1e2b1f01 get_upgrade_rules#d9961da4 get_v2_to_v3_component_map#a6449078 get_v3_breaking_changes#dcaabf12 get_v3_upgrade_baseline_recipe#a6449078 get_v3_upgrade_playbook#a6449078 get_v4_breaking_changes#02bb6191 get_vuetify0_component_guide#5f1acd61 get_vuetify0_component_list#a6449078 get_vuetify0_composable_guide#d70402c7 get_vuetify0_composable_list#a6449078 get_vuetify0_exports_list#a6449078 get_vuetify0_installation_guide#a6449078 get_vuetify0_package_guide#a6449078 get_vuetify0_skill#a6449078 get_vuetify_api_by_version#752e3f39 get_vuetify_one_installation_guide#a6449078
-= cff88047 getInternationalCallingRates getMobileRoamingRates listDeals listInternetPlans listMobilePlans
 = d01f0206 app_get_host_profile#43cc2e93 app_get_listing#dd315072 get_host_profile#43cc2e93 get_listing#dd315072 search_listings#a601a5d8 show_host_profile#43cc2e93 show_listing#dd315072 show_listings#6ed98124
 = d02272ae csa_feedback#ac45f6c3 csa_get_caiq#3beae75c csa_get_controls#1778eb98 csa_get_coverage_summary#85e9c35e csa_get_mappings#59c5a061 csa_get_version#99a82ecf csa_presentation_get_description#e5ef30b6 csa_presentation_get_file#af8f3f03 csa_presentation_list#4487895d csa_search#65d94ad7 csa_search_controls#10873977 csa_search_get_artifact#92fd5cf5 csa_search_list_documents#80d2d90a csa_search_list_tags#99a82ecf
 = d0597f9e airport_search#2d641dd6 destination_detail#b0770e33 destination_search#cef67cd3 hotel_detail#2864b9a5 hotel_name_search#8d38ded1 hotel_region_detail#27009e59 hotel_region_search#e6386043 hotel_search#29483607 tour_detail#7499c045 tour_detail_calendar#5e192a1d tour_quotation#cf8b2ec7 tour_search#c28e7d78
@@ -157464,7 +157464,7 @@ xexymix.jp	da39a3ee
 xfafe0-0w.myshopify.com	a9af6443
 xfasten.myshopify.com	a9af6443
 xfcdsi-k3.myshopify.com	a9af6443
-xfinity.com	cff88047
+xfinity.com	002d0734
 xfit-supplements.myshopify.com	a9af6443
 xfun.it	da39a3ee
 xgamesmerch.myshopify.com	a9af6443

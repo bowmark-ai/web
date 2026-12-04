@@ -55404,7 +55404,7 @@ blackgranite.com	Black granite Suppliers Natural Stone Resources	6
 blackgumacres.myshopify.com	Black Gum Acres	10
 blackgunsmatter.myshopify.com	BlackGunsMatter	10
 blackhawk.com	blackhawk.com	14
-blackhawkjapan.com	blackhawkjapan.com	14
+blackhawkjapan.com	blackhawkjapan.com	1
 blackhawksupply.com	blackhawksupply.com	14
 blackheartrecords.myshopify.com	Blackheart Records	10
 blackhillsleather.com	Black Hills Leather Store	6
@@ -58199,7 +58199,7 @@ buca-boot.myshopify.com	Buca Boot	10
 bucciot.myshopify.com	#bucciovertimechallenge #cawlidgehawkey	10
 bucco.com.ar	bucco.com.ar	8
 buceplant.com	buceplant.com	14
-buchan.store	buchan.store	14
+buchan.store	buchan.store	1
 buche-energie.myshopify.com	Bûche Énergie	10
 buchhandlung-otz.ch	buchhandlung-otz.ch	10
 buchmaedchen.de	buchmaedchen.de	14
@@ -84999,7 +84999,7 @@ gunholster.in	Gunholster	6
 gunloaded.com	Gunloaded	6
 gunma-gokoku.myshopify.com	群馬護国オンライン授与所	10
 gunmansa.co.za	gunmansa.co.za	14
-gunnar.com	gunnar.com	14
+gunnar.com	gunnar.com	1
 gunner-solutions.myshopify.com	Gunner Solutions	10
 gunner.com	gunner.com	14
 gunns-hill-artisan-cheese.myshopify.com	Gunn's Hill Artisan Cheese	10
@@ -98540,7 +98540,7 @@ larosee-cosmetiques.com	larosee-cosmetiques.com	14
 larpdistribution.com	LARP Distribution	6
 larpon.com.ar	larpon.com.ar	8
 larroude-com.myshopify.com	Larroude	10
-larroude.com	larroude.com	1
+larroude.com	larroude.com	14
 larry-gashi.myshopify.com	Larry Gashi Merch	10
 larryalextaunton.myshopify.com	Fixed Point Foundation	10
 larrygmaguire.com	Larry G. Maguire Sunday Letters	6
@@ -115601,7 +115601,7 @@ order-2109.myshopify.com	VelvetVellum24	10
 order-confirm.myshopify.com	order-confirm	8
 order-of-malta-merchandise.myshopify.com	Order of Malta merchandise	10
 order-status-tracker.myshopify.com	Order Status Tracker	10
-order2india.com	order2india.com	14
+order2india.com	order2india.com	1
 orderbraided.myshopify.com	braided	10
 orderbudonline.io	Order Bud Online	6
 orderdeehergifts.com	orderdeehergifts.com	1
@@ -116032,7 +116032,7 @@ otterbox.eu	otterbox.eu	14
 otterdeals.com	Otter Deals	6
 ottermobilecaravanservices.co.uk	Otter Mobile Caravan Services	6
 otterspirit.com	otterspirit.com	14
-otticanet.com	otticanet.com	14
+otticanet.com	otticanet.com	1
 otticanet.it	otticanet.it	14
 otticariccio.it	otticariccio.it	14
 ottiva.ie	OTTIVA	6
@@ -117656,7 +117656,7 @@ paviliongift.com	paviliongift.com	14
 pavilionpaper.myshopify.com	Pavilion Paper	10
 pavithramjewels.com	pavithramjewels.com	14
 pavlikrecords.sk	Pavlik Records	6
-pavlok.com	pavlok.com	14
+pavlok.com	pavlok.com	1
 pavlok.myshopify.com	Pavlok Store	10
 pavo-real-metal-hecho-arte.myshopify.com	Pavo Real Metal Hecho Arte	10
 paw-perfect-shop.myshopify.com	Emson Direct	10
@@ -140151,7 +140151,7 @@ terache.myshopify.com	Terache	10
 teraclay.myshopify.com	Teraclay	10
 teradabijyutsu.myshopify.com	寺田美術	10
 teradek-store.myshopify.com	Teradek	10
-teradek.com	teradek.com	16
+teradek.com	teradek.com	1
 teradozz.com	Teradozz® - India	6
 teranicouture.com	teranicouture.com	14
 terapeuttimaribee.myshopify.com	MariBee	10
@@ -154408,7 +154408,7 @@ xexymix.jp	xexymix.jp	14
 xfafe0-0w.myshopify.com	Milly The Space	10
 xfasten.myshopify.com	XFasten	10
 xfcdsi-k3.myshopify.com	Had to Make it Weird	10
-xfinity.com	Xfinity	5
+xfinity.com	Xfinity	6
 xfit-supplements.myshopify.com	XFIT Supplements	10
 xfun.it	xfun.it	14
 xgamesmerch.myshopify.com	X Games Merch	10
