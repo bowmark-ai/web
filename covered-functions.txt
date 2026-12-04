@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,212 sites, generated 2026-12-04.
+# Every website Bowmark covers and the functions it has: 156,218 sites, generated 2026-12-04.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -79992,6 +79992,7 @@ fashion8.ae	bb34c1bd
 fashionablecanes.com	4479a458
 fashionbalance.myshopify.com	a9af6443
 fashionbarnshop.com	bb34c1bd
+fashionbrandcompany.com	da39a3ee
 fashionbystrand.com	4479a458
 fashionclinic.com	4479a458
 fashiondevevelopment.myshopify.com	61e64875
@@ -98202,6 +98203,7 @@ karta.com	873978df
 kartasupermall.com	bb34c1bd
 kartbox.eu	bb34c1bd
 karte.bayern	3066a6f2
+kartent.com	da39a3ee
 kartes.lv	bb34c1bd
 kartifyapp.myshopify.com	a9af6443
 kartotek-copenhagen.myshopify.com	a9af6443
@@ -124896,6 +124898,7 @@ psf.ca	bb34c1bd
 psi-prosense.myshopify.com	a9af6443
 psicoweb.com	685e74a3
 psillygoose.com	bb34c1bd
+psilocybin-research.com	da39a3ee
 psilocybindispensaryoregon.com	bb34c1bd
 psilocybinmushroomsdenver.com	bb34c1bd
 psilowave.com	bb34c1bd
@@ -126140,6 +126143,7 @@ racing71-store.myshopify.com	a9af6443
 racingcardraws.com	bb34c1bd
 racismstinks.myshopify.com	a9af6443
 rack-robo.myshopify.com	a9af6443
+rackattack.com	da39a3ee
 rackers-co.myshopify.com	a9af6443
 rackersequipment.com	bb34c1bd
 rackhunt.com	4479a458
@@ -140044,6 +140048,7 @@ structureresearch.net	bb34c1bd
 structurizr.com	b71c9250
 strungoutstore.myshopify.com	a9af6443
 strut-jewelry-2.myshopify.com	a9af6443
+strutmasters.com	da39a3ee
 strutnruthut.com	bb34c1bd
 strychnin-boutique.myshopify.com	a9af6443
 strydatest1.myshopify.com	a9af6443
@@ -142806,6 +142811,7 @@ techyall.com	da39a3ee
 techzephyrus.myshopify.com	a9af6443
 tecisoft.ca	8b50d914
 tecisoft.com	4479a458
+teckinhome.com	da39a3ee
 tecknicolor.myshopify.com	a9af6443
 teckpot.com	da39a3ee
 teckwrap-japan.myshopify.com	a9af6443

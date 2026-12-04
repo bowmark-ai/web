@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,212 sites, generated 2026-12-04.
+# Every website Bowmark covers: 156,218 sites, generated 2026-12-04.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -63518,7 +63518,7 @@ clivecoffee.com	clivecoffee.com	16
 clivesawyer.gallery	Clive Sawyer Gallery	6
 cliveshoes.com	cliveshoes.com	14
 clkprints.myshopify.com	Clkprints	10
-clksupplies.com	clksupplies.com	1
+clksupplies.com	clksupplies.com	14
 cllctivly.myshopify.com	CLLCTIVLY	10
 clmsleep.com	CLM Sleep Co.	6
 cln.com.ph	cln.com.ph	14
@@ -75538,7 +75538,7 @@ evercarats.com	evercarats.com	14
 evercrafter.shop	EverCrafter	6
 evercross.eu	evercross.eu	10
 everdion.com	everdion.com	14
-everdries.com	everdries.com	14
+everdries.com	everdries.com	1
 evererect.myshopify.com	JGLogic	10
 everest-02.myshopify.com	everest-02	10
 everest-instruments.com	Everest Instruments Store	6
@@ -76937,6 +76937,7 @@ fashion8.ae	Fashion8	6
 fashionablecanes.com	fashionablecanes.com	14
 fashionbalance.myshopify.com	FashionBalance	10
 fashionbarnshop.com	Fashionbarnshop	6
+fashionbrandcompany.com	fashionbrandcompany.com	14
 fashionbystrand.com	fashionbystrand.com	14
 fashionclinic.com	fashionclinic.com	14
 fashiondevevelopment.myshopify.com	fashiondevevelopment	8
@@ -80996,7 +80997,7 @@ galvinbrothers2020.myshopify.com	Galvin Brothers	8
 galvingreen.com	galvingreen.com	14
 galwayartsfestival.myshopify.com	Galway International Arts Festival	10
 galyafedotova.myshopify.com	Makeup Brushes by Galya Fedotova	10
-galyaofficiel.com	galyaofficiel.com	1
+galyaofficiel.com	galyaofficiel.com	14
 gama-dems.myshopify.com	Give America Morals Again	10
 gama4x4.com.br	gama4x4.com.br	8
 gamainc.com	GAMA Electronics Inc.	6
@@ -95147,6 +95148,7 @@ karta.com	karta.com	5
 kartasupermall.com	Karta Supermall	6
 kartbox.eu	KartBox	6
 karte.bayern	karte.bayern	21
+kartent.com	kartent.com	14
 kartes.lv	Jāņa sēta	6
 kartifyapp.myshopify.com	Delivery Timer	10
 kartotek-copenhagen.myshopify.com	Kartotek Copenhagen	10
@@ -102888,7 +102890,7 @@ mackenners.com	mackenners.com	14
 mackenzieltd.com	mackenzieltd.com	14
 mackeysgrows.com	mackeysgrows.com	16
 mackhose.ca	Mackenzie Hose & Fittings	6
-mackintosh.com	mackintosh.com	1
+mackintosh.com	mackintosh.com	16
 mackleapple.myshopify.com	mackleapple	10
 macklowegallery.myshopify.com	MackloweGallery	10
 mackly.com	mackly.com	14
@@ -109701,7 +109703,7 @@ musicnuts.sg	Musicnuts	4
 musicolor-method.myshopify.com	Musicolor Method	10
 musiconvinyl.com	musiconvinyl.com	1
 musicoshirt.myshopify.com	Musico T-Shirts Shop	10
-musicplaza.com	musicplaza.com	1
+musicplaza.com	musicplaza.com	16
 musicradiocreative.com	musicradiocreative.com	14
 musicredone.com	musicredone.com	16
 musicrhapsody.com	Lynn Kleiner's Music Rhapsody	6
@@ -117162,7 +117164,7 @@ parkermountainmachine.com	Parker Mountain Machine	6
 parkers-art-supplies.myshopify.com	Parkers Sydney Fine Art Supplies	10
 parkersperfectsoaps.myshopify.com	ParkersPerfectSoaps	10
 parkersplace.com.au	Parkers Place Nursery	6
-parkerthatch.com	parkerthatch.com	16
+parkerthatch.com	parkerthatch.com	1
 parkerwoodland.myshopify.com	ParkerWoodland	10
 parkes-visitor-information-centre.myshopify.com	PARKES ONLINE SHOP	10
 parkesburg.myshopify.com	Parkesburg Action Committee, Parkesburg, PA	10
@@ -121841,6 +121843,7 @@ psf.ca	Pacific Salmon Foundation	6
 psi-prosense.myshopify.com	PSI-ProSense	10
 psicoweb.com	psicoweb.com	10
 psillygoose.com	Psilly Goose	6
+psilocybin-research.com	psilocybin-research.com	9
 psilocybindispensaryoregon.com	Psilocybin Dispensary Oregon	6
 psilocybinmushroomsdenver.com	Psilocybin Mushrooms Denver	6
 psilowave.com	Psilowave Records	6
@@ -122615,7 +122618,7 @@ qrbangladeshswimmingpoolstore.com	Swimming Pool Company In Bangladesh	6
 qrcodecrafter.com	qrcodecrafter.com	2
 qrcodekit.com	qrcodekit.com	14
 qrec1e-qr.myshopify.com	Elgene	10
-qrioh.com	qrioh.com	14
+qrioh.com	qrioh.com	1
 qrmslimited.com	QRMS Ltd	6
 qronge.com	qronge.com	1
 qrs.health	QRS PEMF MAT	6
@@ -123085,6 +123088,7 @@ racing71-store.myshopify.com	Hudson O'Neal Apparel	10
 racingcardraws.com	Racing Car Draws	6
 racismstinks.myshopify.com	#racismstinks	10
 rack-robo.myshopify.com	Rack Robo	10
+rackattack.com	rackattack.com	16
 rackers-co.myshopify.com	Rackers Co	10
 rackersequipment.com	Rackers Equipment Company	6
 rackhunt.com	rackhunt.com	14
@@ -135470,7 +135474,7 @@ sportswear-dm.myshopify.com	sportswear-dm	10
 sportswear.sa	sportswear.sa	16
 sportswearmfg.com	Activewear manufacturer Sportswear Manufacturer HL	6
 sportswing.in	sportswing.in	1
-sportyandrich.com	sportyandrich.com	16
+sportyandrich.com	sportyandrich.com	1
 sportyfires.myshopify.com	Sportyfires	8
 sportysfishing.com.au	Sportys Fishing	6
 sportzone.co	sportzone.co	14
@@ -136989,6 +136993,7 @@ structureresearch.net	Structure Research Global Digital Infrastructure Market In
 structurizr.com	structurizr.com	6
 strungoutstore.myshopify.com	Strung Out	10
 strut-jewelry-2.myshopify.com	Strut Jewelry	10
+strutmasters.com	strutmasters.com	14
 strutnruthut.com	Funkit Boutique	6
 strychnin-boutique.myshopify.com	Strychnin Boutique	10
 strydatest1.myshopify.com	STRYDA	10
@@ -139751,6 +139756,7 @@ techyall.com	techyall.com	1
 techzephyrus.myshopify.com	techzephyrus	10
 tecisoft.ca	tecisoft.ca	1
 tecisoft.com	tecisoft.com	14
+teckinhome.com	teckinhome.com	14
 tecknicolor.myshopify.com	Tecknicolor	10
 teckpot.com	teckpot.com	14
 teckwrap-japan.myshopify.com	TeckWrap Japan	10
