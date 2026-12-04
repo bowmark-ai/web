@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 30e74b4389e1aaea50ab6dc952c1d5c3cd433327e868bb1b2def2c15434f47c1
-// 103 capabilities, 1083 providers, 6785 typed functions, 20 refused.
+// Manifest version: 3e408d09bb862423c9d882b00334792c5a870003fa7e50264d88c632494a0564
+// 103 capabilities, 1083 providers, 6789 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -92789,6 +92789,35 @@ interface MerriamWebsterGames {
   games: MerriamWebsterGame[];
 }
 
+interface MerriamWebsterArticle {
+  url: string;
+  title: string;
+  subtitle: string | null;
+  datePublished: string | null;
+  summary: string | null;
+  body: string;
+}
+
+interface MerriamWebsterArticleArgs {
+  url: string;
+}
+
+interface MerriamWebsterArticleListing {
+  title: string;
+  description: string | null;
+  section: "grammar" | "wordplay";
+  url: string;
+}
+
+interface MerriamWebsterArticleSearch {
+  articles: MerriamWebsterArticleListing[];
+}
+
+interface MerriamWebsterArticleSearchArgs {
+  query?: string;
+  section?: "grammar" | "wordplay";
+}
+
 interface MerriamWebsterSlangArgs {
   page?: number;
 }
@@ -92889,6 +92918,15 @@ interface MerriamWebsterWordFinderResult {
      * so getWordOfTheDay can open it.
      */
     listWordsOfTheDay(args?: MerriamWebsterNoArgs): Promise<MerriamWebsterWordOfTheDayListing[]>;
+
+    /** Reads one grammar, usage or wordplay article by its link: title, date and body text. */
+    getArticle(args: MerriamWebsterArticleArgs): Promise<MerriamWebsterArticle>;
+
+    /**
+     * Finds Merriam-Webster's grammar, usage and wordplay articles by topic, returning each
+     * article's title and link.
+     */
+    searchArticles(args?: MerriamWebsterArticleSearchArgs): Promise<MerriamWebsterArticleSearch>;
 
     /**
      * Lists Merriam-Webster's word games and quizzes (Quordle, Blossom, vocabulary quizzes and
@@ -106990,6 +107028,17 @@ interface PeopleCelebrityMatchList {
   celebrities: PeopleCelebrityMatch[];
 }
 
+interface SubscribeToNewsletterArgs {
+  email: string;
+  newsletters?: string[];
+}
+
+interface SubscribeToNewsletterResult {
+  email: string;
+  subscribed: string[];
+  confirmed: boolean;
+}
+
 interface PeopleGallerySlide {
   position: number;
   title: string | null;
@@ -107057,6 +107106,13 @@ interface PeopleAccount {
    * latest stories, full articles, search, section and celebrity topic pages, and galleries.
    */
   interface Unit {
+    /**
+     * Signs an email address up for People newsletters through the site's own sign-up dialog. Pass
+     * newsletters as titles (e.g. 'People News', 'Royals'); omit it for the dialog's defaults (all
+     * seven). A write: use an address you own.
+     */
+    subscribeToNewsletter(args: SubscribeToNewsletterArgs): Promise<SubscribeToNewsletterResult>;
+
     /**
      * Reads the signed-in caller's People account settings page (/account/settings): its form
      * fields such as email, name and newsletter choices.
@@ -125832,8 +125888,8 @@ declare namespace BowmarkProvider_snapchat {
   // ── Snapchat — the unit's own declarations, verbatim ──
 interface SnapchatProfileRow {
   username: string;
-  displayName: string;
-  snapcodeImageUrl: string;
+  displayName?: string;
+  snapcodeImageUrl?: string;
   kind: string; // the site's $case: "userInfo" for an ordinary account, "publicProfileInfo" for one with followers/bio/category
   bio?: string;
   websiteUrl?: string;
@@ -155239,6 +155295,17 @@ interface XfinityMobilePlans {
   total: number;
 }
 
+interface XfinityCallingRate {
+  country: string;
+  landlineUsdPerMinute: number;
+  mobileUsdPerMinute: number;
+}
+
+interface XfinityCallingRates {
+  rates: XfinityCallingRate[];
+  total: number;
+}
+
   /**
    * Xfinity (Comcast) home internet, TV, mobile and home phone: plans and prices, whether
    * service reaches an address, channel lineups, phones, deals, stores and support articles
@@ -155263,6 +155330,12 @@ interface XfinityMobilePlans {
      * with Xfinity Internet, and what each includes, as shown nationally.
      */
     listMobilePlans(): Promise<XfinityMobilePlans>;
+
+    /**
+     * Reads Xfinity Voice per-minute rates (US$) for calling a country from a home phone, to
+     * landlines and to mobiles. Pass `country` to narrow by name.
+     */
+    getInternationalCallingRates(arg: {country?: string}): Promise<XfinityCallingRates>;
 
     /**
      * Reads Xfinity Mobile rates by country: roaming minutes, texts and data, international

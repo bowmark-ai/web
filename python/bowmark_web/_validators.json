@@ -1,5 +1,5 @@
 {
-  "version": "30e74b4389e1aaea50ab6dc952c1d5c3cd433327e868bb1b2def2c15434f47c1",
+  "version": "3e408d09bb862423c9d882b00334792c5a870003fa7e50264d88c632494a0564",
   "units": {
     "address_validation": {
       "defs": {
@@ -130921,6 +130921,47 @@
     },
     "providers.merriam_webster": {
       "defs": {
+        "MerriamWebsterArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "MerriamWebsterArticleSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "section",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "grammar"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "wordplay"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
         "MerriamWebsterNoArgs": {
           "k": "object",
           "props": []
@@ -131132,6 +131173,26 @@
             "optional": true
           }
         ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MerriamWebsterArticleArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MerriamWebsterArticleSearchArgs"
+            },
+            "optional": true
+          }
+        ],
         "listGames": [
           {
             "name": "args",
@@ -131184,18 +131245,20 @@
         ]
       },
       "digests": {
-        "define": "f9933dbf15b122c4",
-        "findRhymes": "3228619360760f8e",
-        "findWords": "4d3568bada2f74fe",
-        "suggestWords": "058ffbc592f9c3b4",
-        "getExampleSentences": "1410ae8539425b8d",
-        "getWordOfTheDay": "7f86f39124614609",
-        "listWordsOfTheDay": "0076ca17422b0726",
-        "listGames": "5496f577f30a8a07",
-        "listSlang": "2eff73c3bad73428",
-        "listTrendingWords": "a79ed8e3516d9001",
-        "listWordsByYear": "462aef0e3a215aa6",
-        "thesaurus": "6d37c2629f3c8ffb"
+        "define": "a16750560e214590",
+        "findRhymes": "5b153c831f827398",
+        "findWords": "bbf29003536f228d",
+        "suggestWords": "02e0b7d67174a39f",
+        "getExampleSentences": "c6b3e9ba72ff13b9",
+        "getWordOfTheDay": "23e9b51f68647fa6",
+        "listWordsOfTheDay": "51a4318f5d3dbc50",
+        "getArticle": "2ac7b6f45ab0e228",
+        "searchArticles": "fcf5c6cfd682dd16",
+        "listGames": "5f86a7eecabcb48d",
+        "listSlang": "c71326b53e703b06",
+        "listTrendingWords": "e4f0367301808e5a",
+        "listWordsByYear": "35a9795382c8d3b6",
+        "thesaurus": "25714c089d8e3ea8"
       }
     },
     "providers.metlife": {
@@ -152600,9 +152663,41 @@
               "optional": false
             }
           ]
+        },
+        "SubscribeToNewsletterArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "email",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "newsletters",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
+        "subscribeToNewsletter": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SubscribeToNewsletterArgs"
+            },
+            "optional": false
+          }
+        ],
         "getAccount": [
           {
             "name": "opts",
@@ -152697,18 +152792,19 @@
         ]
       },
       "digests": {
-        "getAccount": "7ebf2fc63a4def7e",
-        "listLatestNews": "d8a35ddb2b206545",
-        "getArticle": "6d135bc6c438e154",
-        "listSectionArticles": "9e58ac7f9c3ba991",
-        "listScoopFeed": "d8a35ddb2b206545",
-        "listVideos": "cdde52d66d13245d",
-        "getVideo": "be712a5885f855e0",
-        "searchArticles": "9888f9a11693687a",
-        "listSections": "30ed632123a670a5",
-        "getCelebrity": "1e739ebd7d1432a7",
-        "searchCelebrities": "59ee3baaae2a0d41",
-        "getGallery": "b91f1b800addf194"
+        "subscribeToNewsletter": "de08e57ed59fa348",
+        "getAccount": "8d9e98219d5f4cbc",
+        "listLatestNews": "d691ab4e409b73d1",
+        "getArticle": "f73b788f703779b8",
+        "listSectionArticles": "f496ba040e9058c3",
+        "listScoopFeed": "d691ab4e409b73d1",
+        "listVideos": "5becf7aee48ef62b",
+        "getVideo": "44b726306bc12abf",
+        "searchArticles": "8a7a20eda0e14723",
+        "listSections": "e9cf97406507c0a5",
+        "getCelebrity": "7000c45e2d7f32bc",
+        "searchCelebrities": "c23f965cffd335c6",
+        "getGallery": "68c450f41e9ec985"
       }
     },
     "providers.perennialsandsutherland": {
@@ -182217,29 +182313,29 @@
         ]
       },
       "digests": {
-        "searchSnapchat": "12356e1123cb21d4",
-        "getProfile": "cb6bb3ac0f7f951c",
-        "listProfileStory": "a16423d510128306",
-        "listSpotlightFeed": "9328dc7e22deb657",
-        "listTopicSpotlights": "2114a45d14ffafcc",
-        "getSpotlightVideo": "17028bdc8c9a5edf",
-        "listDiscoverStories": "7b28367e5d67c181",
-        "listLenses": "9d31234fee6b91d1",
-        "getLens": "1f4af7b3528269cd",
-        "listProfileSpotlights": "61ce91c28eb2be2d",
-        "listProfileLenses": "9e8a5fa031d242c0",
-        "listSpotlightComments": "d10cb8442360d56d",
-        "listProfileHighlights": "f2e51318350ac94b",
-        "listLocalCities": "f74de495b8546e55",
-        "getLocalGuide": "651cf279599ac916",
-        "getMyProfile": "5c053301acbe27c9",
-        "listFriendStories": "edd665cbb97f22a1",
-        "listFriends": "5a47bd74399de743",
-        "addFriend": "86a333dd288596f9",
-        "removeFriend": "33d72aed29bcafd5",
-        "blockUser": "33d72aed29bcafd5",
-        "unblockUser": "33d72aed29bcafd5",
-        "updateDisplayName": "fd10c5ef832ea612"
+        "searchSnapchat": "69689021801516d9",
+        "getProfile": "3f47362d7b8b3822",
+        "listProfileStory": "45269b3c9b72ab22",
+        "listSpotlightFeed": "0ff8131ad6a1d4dd",
+        "listTopicSpotlights": "a2baa7684cde673f",
+        "getSpotlightVideo": "531b32f706b6f029",
+        "listDiscoverStories": "f71a89083af49145",
+        "listLenses": "8e3aac76b1e04975",
+        "getLens": "2bbf3eeec6742b6d",
+        "listProfileSpotlights": "9fe527bd77b45402",
+        "listProfileLenses": "5f870f8b4b8b4f78",
+        "listSpotlightComments": "8f2a51d0d4b7adea",
+        "listProfileHighlights": "7265714bc9d3a990",
+        "listLocalCities": "6e242b9428250874",
+        "getLocalGuide": "a3a44a3afb066d7e",
+        "getMyProfile": "c0c9154e2f45f81c",
+        "listFriendStories": "03f02edd66413247",
+        "listFriends": "e4e14f327a359eef",
+        "addFriend": "7bb466b68a20ff18",
+        "removeFriend": "7200dd34f4341302",
+        "blockUser": "7200dd34f4341302",
+        "unblockUser": "7200dd34f4341302",
+        "updateDisplayName": "a51636ca67d807cb"
       }
     },
     "providers.solidcore": {
@@ -225984,6 +226080,24 @@
         "listDeals": [],
         "listInternetPlans": [],
         "listMobilePlans": [],
+        "getInternationalCallingRates": [
+          {
+            "name": "arg",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "country",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getMobileRoamingRates": [
           {
             "name": "arg",
@@ -226004,10 +226118,11 @@
         ]
       },
       "digests": {
-        "listDeals": "830d3267e7904a83",
-        "listInternetPlans": "a1cbe54290d96834",
-        "listMobilePlans": "4060d15d4b38c118",
-        "getMobileRoamingRates": "07c01180e8223bbd"
+        "listDeals": "33f2d20b5025b122",
+        "listInternetPlans": "c5e3a69fb80bade7",
+        "listMobilePlans": "dd486162680f99be",
+        "getInternationalCallingRates": "8053cf9000c66952",
+        "getMobileRoamingRates": "82e37d06e7181c9c"
       }
     },
     "providers.xola": {

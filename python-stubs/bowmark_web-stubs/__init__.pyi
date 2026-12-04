@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 30e74b4389e1aaea50ab6dc952c1d5c3cd433327e868bb1b2def2c15434f47c1
-# 103 capabilities, 1083 providers, 6757 typed functions, 20 refused.
+# Manifest version: 3e408d09bb862423c9d882b00334792c5a870003fa7e50264d88c632494a0564
+# 103 capabilities, 1083 providers, 6761 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -60124,6 +60124,30 @@ class Prv_merriam_webster_MerriamWebsterWordOfTheDayListing_Out(TypedDict):
     date: str | None
     url: str
 
+class Prv_merriam_webster_MerriamWebsterArticleArgs_In(TypedDict):
+    url: str
+
+class Prv_merriam_webster_MerriamWebsterArticle_Out(TypedDict):
+    url: str
+    title: str
+    subtitle: str | None
+    datePublished: str | None
+    summary: str | None
+    body: str
+
+class Prv_merriam_webster_MerriamWebsterArticleSearchArgs_In(TypedDict):
+    query: NotRequired[str]
+    section: NotRequired[Literal["grammar"] | Literal["wordplay"]]
+
+class Prv_merriam_webster_MerriamWebsterArticleSearch_Out(TypedDict):
+    articles: list[Prv_merriam_webster_MerriamWebsterArticleListing_Out]
+
+class Prv_merriam_webster_MerriamWebsterArticleListing_Out(TypedDict):
+    title: str
+    description: str | None
+    section: Literal["grammar"] | Literal["wordplay"]
+    url: str
+
 class Prv_merriam_webster_MerriamWebsterGames_Out(TypedDict):
     url: str
     games: list[Prv_merriam_webster_MerriamWebsterGame_Out]
@@ -69196,6 +69220,15 @@ class Prv_peerspace_PeerspaceListing_Out(TypedDict):
     reviewStars: float | None
     reviewCount: float
     minimumDurationHours: float
+
+class Prv_people_SubscribeToNewsletterArgs_In(TypedDict):
+    email: str
+    newsletters: NotRequired[Sequence[str]]
+
+class Prv_people_SubscribeToNewsletterResult_Out(TypedDict):
+    email: str
+    subscribed: list[str]
+    confirmed: bool
 
 class Prv_people_PeopleAccount_Out(TypedDict):
     url: str
@@ -82073,8 +82106,8 @@ class Prv_snapchat_SnapchatSearchItem_Out(TypedDict):
 
 class Prv_snapchat_SnapchatProfileRow_Out(TypedDict):
     username: str
-    displayName: str
-    snapcodeImageUrl: str
+    displayName: NotRequired[str]
+    snapcodeImageUrl: NotRequired[str]
     kind: str
     bio: NotRequired[str]
     websiteUrl: NotRequired[str]
@@ -102331,6 +102364,18 @@ class Prv_xfinity_XfinityMobilePlan_Out(TypedDict):
     introTerm: str | None
     priceWithInternetUsdPerMonth: float | None
     includes: list[str]
+
+class Prv_xfinity_getInternationalCallingRates_arg_In(TypedDict):
+    country: NotRequired[str]
+
+class Prv_xfinity_XfinityCallingRates_Out(TypedDict):
+    rates: list[Prv_xfinity_XfinityCallingRate_Out]
+    total: float
+
+class Prv_xfinity_XfinityCallingRate_Out(TypedDict):
+    country: str
+    landlineUsdPerMinute: float
+    mobileUsdPerMinute: float
 
 class Prv_xfinity_getMobileRoamingRates_arg_In(TypedDict):
     country: NotRequired[str]
@@ -136674,6 +136719,14 @@ class Prv_merriam_webster(Protocol):
         date so getWordOfTheDay can open it.
         """
 
+    async def getArticle(self, args: Prv_merriam_webster_MerriamWebsterArticleArgs_In, /) -> Prv_merriam_webster_MerriamWebsterArticle_Out:
+        """Reads one grammar, usage or wordplay article by its link: title, date and body text."""
+
+    async def searchArticles(self, args: Prv_merriam_webster_MerriamWebsterArticleSearchArgs_In | None = None, /) -> Prv_merriam_webster_MerriamWebsterArticleSearch_Out:
+        """Finds Merriam-Webster's grammar, usage and wordplay articles by topic, returning each
+        article's title and link.
+        """
+
     async def listGames(self, args: Prv_merriam_webster_MerriamWebsterNoArgs_In | None = None, /) -> Prv_merriam_webster_MerriamWebsterGames_Out:
         """Lists Merriam-Webster's word games and quizzes (Quordle, Blossom, vocabulary quizzes and
         more), with a description and link for each.
@@ -141018,6 +141071,12 @@ class Prv_people(Protocol):
     """People (people.com): celebrity, royals, entertainment, crime and human-interest news —
     latest stories, full articles, search, section and celebrity topic pages, and galleries.
     """
+
+    async def subscribeToNewsletter(self, args: Prv_people_SubscribeToNewsletterArgs_In, /) -> Prv_people_SubscribeToNewsletterResult_Out:
+        """Signs an email address up for People newsletters through the site's own sign-up dialog.
+        Pass newsletters as titles (e.g. 'People News', 'Royals'); omit it for the dialog's
+        defaults (all seven). A write: use an address you own.
+        """
 
     async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_people_PeopleAccount_Out:
         """Reads the signed-in caller's People account settings page (/account/settings): its form
@@ -157019,6 +157078,11 @@ class Prv_xfinity(Protocol):
     async def listMobilePlans(self, /) -> Prv_xfinity_XfinityMobilePlans_Out:
         """Lists Xfinity Mobile plans (Mobile Select, Mobile Plus) with the first-year price, the
         price with Xfinity Internet, and what each includes, as shown nationally.
+        """
+
+    async def getInternationalCallingRates(self, arg: Prv_xfinity_getInternationalCallingRates_arg_In, /) -> Prv_xfinity_XfinityCallingRates_Out:
+        """Reads Xfinity Voice per-minute rates (US$) for calling a country from a home phone, to
+        landlines and to mobiles. Pass `country` to narrow by name.
         """
 
     async def getMobileRoamingRates(self, arg: Prv_xfinity_getMobileRoamingRates_arg_In, /) -> Prv_xfinity_XfinityRoamingRates_Out:

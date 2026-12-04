@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,214 sites, generated 2026-12-04.
+# Every website Bowmark covers and the functions it has: 156,212 sites, generated 2026-12-04.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1148,7 +1148,6 @@
 = 5d92d991 bookClass bookPrivateSession cancelBooking enrollWorkshop findStudio getClass getMyProfile getPrivateSessionAvailability joinWaitlist listClassCategories listClasses listInstructors listLocations listMyBookings listMyPasses listMyPurchases listOnDemandVideos listPricing listPrivateSessions listWorkshops requestMembershipCancellation updateMyProfile
 = 5db602a7 afs_delete#5a00ecb1 afs_exec#28ea2c61 afs_explain#4ddb4078 afs_list#8b2a0aa1 afs_read#1df53815 afs_search#50903657 afs_stat#4ddb4078 afs_write#2ba3f98c get_content#cdf337d6 list_content#71c76f15 search_content#2c8d9402
 = 5dcac3a4 get_folder_metadata#6bf25081 get_item_annotations#07a83279 get_item_metadata#3d6f7271 get_project_metadata#d38c0502 list_folders#e3e1b336 list_items#996ed9ab list_projects#a5ae9302 list_workflow_statuses#da5f8a7a set_item_annotations#37aa4122 set_item_status#e8e335c2
-= 5de6dd8d getMobileRoamingRates listDeals listInternetPlans listMobilePlans
 = 5e092e6c Aeza_account_info#b6b3a363 Aeza_domains_search#c1e6e27d Aeza_locations#fc4ff621 Aeza_products_list#49177692 Aeza_wiki_search#eedb15b3 healthCheck#f8bb5435
 = 5e1bb9bf string_all_interaction_partners#8ff98616 string_create_file#3ee557ff string_enrichment#d1314c89 string_enrichment_image_url#196be29b string_functional_annotation#4c78fe62 string_help#f00ea7a8 string_homology#0e6f4771 string_interaction_evidence#e4c92b67 string_interactions_query_set#f47f6663 string_network_clustering#b285b3e0 string_network_link#963d871e string_ppi_enrichment#c2c8f1d3 string_proteins_for_term#227d23a2 string_query_species#a7044391 string_resolve_proteins#2180be64 string_sequence_search#15472dea string_visual_network#37a7ffab
 = 5e256198 authenticate#4c8039bb create_inference#5b8d3e6d create_user_style#ef339e31 delete_lowpoly_animation#291ece4c delete_user_style#7c5fb15f estimate_edit_tool_cost#60050faf estimate_inference_cost#8c2cd517 estimate_lowpoly_cost#79a9082e export_lowpoly_model#b42f66e5 fix_pixel_art#d41b48df get_balance#84682186 get_inference_job#3e48b4aa get_inference_result#73afb531 get_lowpoly_job#3e48b4aa get_lowpoly_model#988907f9 get_lowpoly_pricing#84682186 get_service_status#a6449078 get_style_usage#4b09a16c list_available_models#84682186 list_available_styles#0f82e7ba list_edit_tools#84682186 list_inference_jobs#11e4080f list_lowpoly_models#396fc322 logout#a6449078 recolor_lowpoly_model#65225d31 run_edit_tool#8f1c401b start_inference_job#5b8d3e6d start_lowpoly_animate#1df51250 start_lowpoly_generate#0ce4a6b3 start_lowpoly_rerig#62009afa start_lowpoly_revise#fe841681 start_lowpoly_split#6b15a697 update_user_style#5779501a
@@ -1410,7 +1409,6 @@
 = 73cc5b88 contracts.detail#d00aaa18 contracts.search#798054e8 contragent.byInn#225a9da4 contragent.contacts#225a9da4 detail#8ff37bc7 docs.search#798054e8 ru.contractByNum#070cfd92 ru.detail#897702e3 ru.izm#070cfd92 ru.search#798054e8 search#798054e8 torgi.detail#b5f3d553 torgi.search#b09e09e3 world.detail#a1965ffc world.search#98636ff5
 = 73e29b15 get_day_appointments#89ad87b3
 = 73f511f4 buscar_atividade#17dc05f7 buscar_cidade#825d9c7a buscar_empresas#b880e20e consultar_cnpj#e48f3b22 consultar_lote#f365e969 contar_empresas#7504e5f2 grupo_economico#e48f3b22
-= 74067093 define findRhymes findWords getExampleSentences getWordOfTheDay listGames listSlang listTrendingWords listWordsByYear listWordsOfTheDay suggestWords thesaurus
 = 740bca80 addAddress addToCart addToWishlist followStore getCart getCheckoutSummary getOrder getPoints getProduct getProfile getSizeGuide getStore listAddresses listCategories listFlashSale listFollowedStores listMyCoupons listNewArrivals listOrders listProductsByCategory listStoreProducts listTrendingSearches listWishlist removeFromCart removeFromWishlist search updateCartItem updateProfile
 = 740d6223 get_affordability_index#2eed5eb7 get_listing#4cdea4a6 search_listings#a795dec9
 = 740fabcd fetch#9eed3d52 obter_empreendimento#ab8e99b4 obter_imovel#ed441f86 obter_loja#cfe59333 pesquisar_imoveis#dbad109d pesquisar_lojas#42a4a26d search#ac4a6660 sugerir_localizacoes#ae65eac4
@@ -1702,6 +1700,7 @@
 = 8b5467bd browse_educational_levels#752d642a browse_resource_types#f6a8833c browse_subjects#bff5ea9f find_community#2297109b get_resource#98700547 list_calendar_authors#c1f72b67 list_known_authors#c1f72b67 list_relays#c1f72b67 relay_list_get#52f50b61 relay_stats#c1f72b67 resolve_author#ce3bc751 resolve_publisher#e725895c search_calendar_events#4a9873fd search_content#e88c8915 search_passages#34ed45c7 search_resources#02037576 skos_get_concept#44f196a7 skos_get_vocabulary#185c341f skos_search#359bbdd7
 = 8b814f32 get_booking#0fae3461 get_booking_financials#1e6b284a get_vehicle_handover#b0b16c54 search_bookings#d485b890
 = 8b8c6245 getSampleClosetEstimate
+= 8b990716 getAccount getArticle getCelebrity getGallery getVideo listLatestNews listScoopFeed listSectionArticles listSections listVideos searchArticles searchCelebrities subscribeToNewsletter
 = 8b99ec7d audit_brand_assets#99a82ecf create_generation_prompt#690b5d10 create_quote_post#b6322289 create_social_svg#5cc7bae9 get_brand_guidelines#bf5a47cd get_mcp_status#99a82ecf qa_social_layout#6804267a validate_design_spec#bfd9826c validate_illustrator_svg#f8358e58 validate_one_pager_svg#7bec303d validate_svg_artifact#199b7a45
 = 8bce95f3 account_get_profile#daea6ffc catalog_get_listing#17de948f catalog_list_categories#daea6ffc catalog_search_listings#0918911b delivery_quote_listing#46c64fda listing_add_photos#19a38533 listing_create#ad304b22 listing_crosslist_draft#bbacc6a8 listing_discard_draft#71e46201 listing_resolve_category#6891d319 mark_sold_elsewhere#c8347b91 pricing_get_guide#28d46047 pricing_quote_crosslist#e4688a2d pricing_quote_payout#779f976d seller_list_listings#b2b44b1e seller_list_offers#da0887ff seller_list_sales#daea6ffc seller_relist_listing#ea608715 seller_remove_listing#ea608715 seller_respond_offer#c16d5526 seller_update_listing#97693343 support_create_ticket#e0e7ac53 support_search_help#c69347f2
 = 8bf518bc bookAppointment cancelMyMembership findBusiness getAvailability getBookingRequirements getBusiness getGiftCardOptions getMyProfile joinWaitlist listLocations listMemberships listMyCards listMyMemberships listMyOrders listPackages listReviews listServices listTeam updateMyProfile
@@ -2351,7 +2350,6 @@
 = c0f2d75f addFavorite addToCart checkSizeAvailability checkStoreAvailability findStores getCart getLaunch getMemberProfile getOrder getProduct getProductReviews getSizeChart listCategories listCategoryProducts listFavorites listOrders lookupGuestOrder removeFavorite removeFromCart searchProducts upcomingLaunches updateMemberProfile
 = c0f3cb8f create_order#0a9beb6d get_order#4adeb674 get_payment_status#4adeb674 get_product#68a65b3a list_filters#6c8a8df8 list_np_cities#dd8b4d61 list_np_departments#59798ef0 list_orders#21c5bb7b list_payment_methods#188ce636 list_pickup_points#11bed867 logout#818226dc pay_order#d2955f0e quote_order#bf6446eb request_login_code#201f95c5 search_products#eba092dd send_payment_link_sms#4adeb674 verify_login_code#3836bc1f
 = c0fcf571 get_account_usage#daea6ffc get_category_details#0ec0e344 get_technology_details#d6e0a90c list_categories#daea6ffc lookup_website_technologies#d1b53c08
-= c1146026 getAccount getArticle getCelebrity getGallery getVideo listLatestNews listScoopFeed listSectionArticles listSections listVideos searchArticles searchCelebrities
 = c11907a4 getObituary searchObituaries
 = c129f58a lookup search
 = c139189e checkDrugCoverage checkEnrollmentEligibility checkProviderCoverage estimateEligibility estimateOutOfPocketCosts findLocalHelp getPlan searchDentalPlans searchPlans
@@ -2510,6 +2508,7 @@
 = cfdee321 getRuntimeEstimatorInputs listForkliftModels prepareQuoteRequest
 = cfdf3982 fetch_job#02ccfb8c search_jobs#1c574bb5
 = cfe63207 create_bug_report#239388a1 get_component_api_by_version#e1c47b86 get_directive_api_by_version#354e1f9f get_exposed_exports#a6449078 get_feature_guide#8bfaf7ef get_feature_guides#a6449078 get_frequently_asked_questions#a6449078 get_installation_guide#cebd55db get_migration_receipt_schema#a6449078 get_release_notes_by_version#16523139 get_upgrade_guide#91b1131c get_upgrade_plan#1e2b1f01 get_upgrade_rules#d9961da4 get_v2_to_v3_component_map#a6449078 get_v3_breaking_changes#dcaabf12 get_v3_upgrade_baseline_recipe#a6449078 get_v3_upgrade_playbook#a6449078 get_v4_breaking_changes#02bb6191 get_vuetify0_component_guide#5f1acd61 get_vuetify0_component_list#a6449078 get_vuetify0_composable_guide#d70402c7 get_vuetify0_composable_list#a6449078 get_vuetify0_exports_list#a6449078 get_vuetify0_installation_guide#a6449078 get_vuetify0_package_guide#a6449078 get_vuetify0_skill#a6449078 get_vuetify_api_by_version#752e3f39 get_vuetify_one_installation_guide#a6449078
+= cff88047 getInternationalCallingRates getMobileRoamingRates listDeals listInternetPlans listMobilePlans
 = d01f0206 app_get_host_profile#43cc2e93 app_get_listing#dd315072 get_host_profile#43cc2e93 get_listing#dd315072 search_listings#a601a5d8 show_host_profile#43cc2e93 show_listing#dd315072 show_listings#6ed98124
 = d02272ae csa_feedback#ac45f6c3 csa_get_caiq#3beae75c csa_get_controls#1778eb98 csa_get_coverage_summary#85e9c35e csa_get_mappings#59c5a061 csa_get_version#99a82ecf csa_presentation_get_description#e5ef30b6 csa_presentation_get_file#af8f3f03 csa_presentation_list#4487895d csa_search#65d94ad7 csa_search_controls#10873977 csa_search_get_artifact#92fd5cf5 csa_search_list_documents#80d2d90a csa_search_list_tags#99a82ecf
 = d0597f9e airport_search#2d641dd6 destination_detail#b0770e33 destination_search#cef67cd3 hotel_detail#2864b9a5 hotel_name_search#8d38ded1 hotel_region_detail#27009e59 hotel_region_search#e6386043 hotel_search#29483607 tour_detail#7499c045 tour_detail_calendar#5e192a1d tour_quotation#cf8b2ec7 tour_search#c28e7d78
@@ -2738,6 +2737,7 @@
 = e4e04849 accept-deploy#6e120902 cancel-cloud-agent-task#d7a32ad8 check-cloud-agent-task#6a0f017b connect-service-source#3cde45d0 create-bucket#b741cb01 create-deployment#cfaed64e create-function#07f799f0 create-monitor#6d25c35d create-project#71a42aa5 create-service#cf329461 create-tcp-proxy#aab0a07c create-volume#f37da039 create-webhook#995eb9f6 delete-bucket#9d88c43c delete-domain#d4192c3f delete-feature-flag#d3cb96f2 delete-monitor#cf64dc23 delete-service#efd49261 delete-tcp-proxy#590d0aa5 delete-volume#7a902c01 delete-webhook#26a301a2 deploy-template#fc8c46e6 describe-environment#bafe2a72 describe-service#9499f71d describe-template#2b80b962 discard-staged-changes#bff6864c domain-status#5e5ebb40 environment-status#bf03496b fetch-docs#fde9d67d fork-create#3e31857a fork-exec#014a0689 fork-list#0469b03a fork-push#3a7cc2aa fork-status#ddcfdc2d generate-domain#71aee02a get-bucket-credentials#5944b5cb get-cloud-agent-transcript#1bb3de48 get-deployment-diagnosis#9aaf3719 get-feature-flag#1e52100e get-function-source-code#210a87c0 get-logs#277d2256 get-service-config#9499f71d get-service-metrics#fa305b49 get-staged-changes#90e8f8cc get-status#ef3ce7d0 get-trace#4f98c221 get-tracing#7d79b05a get-tracing-coverage#992e1188 http-error-rate#caa01aed http-requests#caa01aed http-response-time#0ecdcac3 list-beta-features#a6449078 list-cloud-agent-models#db556b33 list-cloud-agent-tasks#1a10b52b list-dashboard-items#3b3a5cc1 list-deployments#b9bf7099 list-domains#9499f71d list-feature-flags#1b138131 list-projects#a6449078 list-services#2083ae42 list-tcp-proxies#76d5a2d4 list-traces#45069053 list-variables#9499f71d list-webhooks#0469b03a list-workspaces#a6449078 purge-cdn-cache#8ed9a224 railway-agent#3700426a redeploy#48ad9c1b release-fork#5896a3e4 rename-service#7634566d reset-bucket-credentials#55d7698d respond-cloud-agent-task#bdfb6835 restart-service#9bb98cb5 retry-domain-certificate#943668f1 run-cloud-agent-task#59a6d3a6 search-docs#55baba37 search-templates#e7088f35 set-beta-feature#fcf7257a set-feature-flag#34106968 set-service-tracing#84ecb9f5 set-variables#796ade70 test-webhook#d0d34b49 update-bucket#30636a34 update-domain#afbdc778 update-function-source-code#e9e1c6c8 update-monitor#a8a03f4d update-service#ff319e36 update-volume#bfd2be84 update-webhook#b3a5d981 whoami#a6449078
 = e4e6bd97 getClientRelease getGameOptions
 = e4f19e50 audit_palette#6f243529 build_system#b3e27769 check_contrast#eb653a6e check_gamut#b9cc6d41 compare_colors#80838fe9 convert_color#67b4a2bd export_tokens#7ee52210 find_colors#25114cdd fix_contrast#0d036a14 generate_palette#0ee8e178 generate_scale#b9cc6d41 harmonies#c17be625 make_gradient#2767c05b mix_colors#170ed10c nearest_names#cbbbe566 parse_color#5c32f0b4 simulate_cvd#c1205c6a tints_shades#895d9eef
+= e514d473 define findRhymes findWords getArticle getExampleSentences getWordOfTheDay listGames listSlang listTrendingWords listWordsByYear listWordsOfTheDay searchArticles suggestWords thesaurus
 = e51b3f3f get_test_info#317cb5f7 search_tests#76badeee
 = e52f50da get_game#bc2c6e71 search_games#e7ed8912
 = e52f57df create-loan-quote#3fe31f63 get-loan-offers#e9415c64 tarif-loan#384797ef tarif-voyage#89e75f3e
@@ -73237,7 +73237,6 @@ diverse-web.com	8b50d914
 diversejobsmatter.co.uk	fd0eea3a
 diverseoutdoors.au	bb34c1bd
 diversified-farm.myshopify.com	a9af6443
-diversioncolsubsidio.com	da39a3ee
 diversions-online.myshopify.com	a9af6443
 diversity-gallery.myshopify.com	a9af6443
 diversity.pk	da39a3ee
@@ -107812,7 +107811,6 @@ masterthemontessorilife.com	bb34c1bd
 masterwallpro.com	bb34c1bd
 masterwholesale.com	da39a3ee
 masteryourcraftmerch.myshopify.com	a9af6443
-masterzoo.ua	da39a3ee
 masterzxnutrition.es	bb34c1bd
 mastgeneralstore.com	8b50d914
 mastimart.com	da39a3ee
@@ -109207,7 +109205,7 @@ merrell.com.tr	4479a458
 merrell.com.uy	4479a458
 merrell.jp	da39a3ee
 merriam-books.myshopify.com	a9af6443
-merriam-webster.com	74067093
+merriam-webster.com	e514d473
 merrickdesign-store.myshopify.com	a9af6443
 merrimanshawaii.myshopify.com	a9af6443
 merrimow.co.za	bb34c1bd
@@ -121192,7 +121190,7 @@ peonygarden-and-flowerboutique.myshopify.com	a9af6443
 people-in-print.myshopify.com	a9af6443
 people-loving-nashville.myshopify.com	a9af6443
 people-of-prints.myshopify.com	a9af6443
-people.com	c1146026
+people.com	8b990716
 peopledancing.myshopify.com	a9af6443
 peoplefluent.myshopify.com	a9af6443
 peopleforbikes.myshopify.com	a9af6443
@@ -157382,7 +157380,7 @@ xexymix.jp	da39a3ee
 xfafe0-0w.myshopify.com	a9af6443
 xfasten.myshopify.com	a9af6443
 xfcdsi-k3.myshopify.com	a9af6443
-xfinity.com	5de6dd8d
+xfinity.com	cff88047
 xfit-supplements.myshopify.com	a9af6443
 xfun.it	da39a3ee
 xgamesmerch.myshopify.com	a9af6443

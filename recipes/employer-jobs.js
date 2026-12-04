@@ -135,6 +135,15 @@ const DIRECTORY = [
   { name: "Huntington Health", state: "CA", url: "https://huntingtonhospital.wd5.myworkdayjobs.com/HuntingtonHospitalCareers", verified: "2026-12-04" },
   { name: "Dayton Children's Hospital", state: "OH", url: "https://daytonchildrens.wd1.myworkdayjobs.com/dayton_childrens_career_site", verified: "2026-12-04" },
   { name: "Wyandot Memorial Hospital", state: "OH", url: "https://wyandotmemorial.wd1.myworkdayjobs.com/WMH_Careers", verified: "2026-12-04" },
+  { name: "WellSpan Health", state: "PA", url: "https://fa-evzu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1", verified: "2026-12-04" },
+  { name: "Mount Nittany Health", state: "PA", url: "https://mnh-ibosjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/MountNittanyHealthCareers", verified: "2026-12-04" },
+  { name: "AHN Neighborhood Hospitals", state: "PA", url: "https://careers-ahnneighborhood.icims.com/jobs/search", verified: "2026-12-04" },
+  { name: "Guthrie", state: "PA", url: "https://elfw.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001", verified: "2026-12-04" },
+  { name: "Centra Health", state: "VA", url: "https://ejid.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001", verified: "2026-12-04" },
+  { name: "Valley Health", state: "VA", url: "https://valleyhealthlink.wd115.myworkdayjobs.com/valleyhealthcareers", verified: "2026-12-04" },
+  { name: "Mary Washington Healthcare", state: "VA", url: "https://marywashingtonhealthcare.wd5.myworkdayjobs.com/Externalcareers", verified: "2026-12-04" },
+  { name: "UVA Community Health", state: "VA", url: "https://fa-euzb-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1", verified: "2026-12-04" },
+  { name: "VHC Health", state: "VA", url: "https://careers-vhchealth.icims.com/jobs/search", verified: "2026-12-04" },
 ];
 
 const idOf = (d) => `${d.name} (${d.state})`;

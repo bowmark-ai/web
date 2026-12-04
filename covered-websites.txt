@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,214 sites, generated 2026-12-04.
+# Every website Bowmark covers: 156,212 sites, generated 2026-12-04.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -44626,7 +44626,7 @@ acupress.myshopify.com	ACU Press & Leafwood Publishers	10
 acuratedthriftshop.myshopify.com	A Curated Thrift	10
 acuren-group-inc.myshopify.com	Acuren Group Inc	10
 acurite-chaney.myshopify.com	AcuRite	10
-acurite.com	acurite.com	1
+acurite.com	acurite.com	14
 acurweight.com	ACUR Weighing Solutions - Hong Kong	6
 acustomshop.com	A Custom Shop	6
 acusupplies.net	MAC Co. Welcome	6
@@ -45191,7 +45191,7 @@ afcatusa.com	AFCAT USA	6
 afcindustries.com	AFC Industries	6
 afcroscoestore.myshopify.com	AFC Roscoe	10
 afellis.com.mt	A. F. Ellis	6
-afends.com	afends.com	1
+afends.com	afends.com	16
 aferiy.com	aferiy.com	14
 afettodesign.com	afettodesign.com	14
 affdcc-79.myshopify.com	Twitch Elements	10
@@ -52203,7 +52203,7 @@ balthazarlondon.com	Balthazar London	3
 baltic-athletics.myshopify.com	Baltic Athletics	10
 baltic-mermaid.myshopify.com	Baltic Mermaid	10
 baltic-square.com	Baltic Square	6
-baltic-watches.com	baltic-watches.com	16
+baltic-watches.com	baltic-watches.com	1
 balticborn.com	balticborn.com	16
 balticcustoms.myshopify.com	balticcustoms	10
 baltichottubs.co.uk	Baltic Hot Tubs	6
@@ -55758,7 +55758,7 @@ bloodborne.shop	Bloodborne Shop	6
 bloodbrothersmoto.myshopify.com	Blood Brothers Inc Moto Shop	10
 bloodcode.myshopify.com	BLOOD CODE	10
 bloodimary.myshopify.com	Quick-Market	10
-bloodontheclocktower.com	bloodontheclocktower.com	1
+bloodontheclocktower.com	bloodontheclocktower.com	14
 bloodthirstea.myshopify.com	Bloodthirstea	10
 bloodybens.myshopify.com	BloodyBens	10
 bloodyvapes.co.uk	Bloody Vapes	6
@@ -64880,7 +64880,7 @@ converted.co.nz	Converted Makes your bike electric.	6
 converter.app	converter.app	8
 convertiblecenter.fr	convertiblecenter.fr	14
 convertopia-smart-search.myshopify.com	Convertopia Smart Search	8
-convex.dev	convex.dev	4
+convex.dev	convex.dev	5
 convexmirrorshop.co.uk	Convex Mirror Shop	6
 convey-your-message.myshopify.com	Convey Your Message	10
 convicaustralia.com.au	Convic Australia	6
@@ -70182,7 +70182,6 @@ diverse-web.com	diverse-web.com	1
 diversejobsmatter.co.uk	diversejobsmatter.co.uk	4
 diverseoutdoors.au	Just a moment...	6
 diversified-farm.myshopify.com	Diversified Farm	10
-diversioncolsubsidio.com	diversioncolsubsidio.com	47
 diversions-online.myshopify.com	Diversions Online	10
 diversity-gallery.myshopify.com	Diversity Gallery	10
 diversity.pk	diversity.pk	14
@@ -76527,7 +76526,7 @@ fairfieldcheese.com	fairfieldcheese.com	14
 fairfieldpharmacy.co.nz	Fairfield Pharmacy	6
 fairgame.shop	fairgame.shop	14
 fairgamewildlife.myshopify.com	Fairgame Wildlife	10
-fairharborclothing.com	fairharborclothing.com	14
+fairharborclothing.com	fairharborclothing.com	1
 fairhope-notes.myshopify.com	FairHope Direct	10
 fairindigo.com	fairindigo.com	14
 fairlatterdaysaints.myshopify.com	FAIR Bookstore	10
@@ -88740,7 +88739,7 @@ housedumonde.com	housedumonde.com	10
 householdandgift.com	Household and Gifts	6
 houseindanang.com.vn	House In Da Nang	6
 houseofalyssasmith.com	House of Alyssa Smith	6
-houseofanansi.com	houseofanansi.com	1
+houseofanansi.com	houseofanansi.com	14
 houseofandar.myshopify.com	House of Andar	10
 houseofase.com	House of Àṣẹ	6
 houseofavid.myshopify.com	HouseofAvid	10
@@ -91308,7 +91307,7 @@ internetbusinessschool.co.uk	Internet Business School	6
 internetfinds.in	internetfinds.in	14
 internetkabel.nl	Internetkabel.nl	10
 internetknjizara.rs	internetknjizara.rs	1
-internetwines.com	internetwines.com	1
+internetwines.com	internetwines.com	14
 internext-entertainment.myshopify.com	Internext Entertainment	10
 internistore.com	Interni Store	6
 internjohnstore.myshopify.com	InternJohnStore	10
@@ -98363,7 +98362,7 @@ landvergnuegen.com	landvergnuegen.com	14
 landwaterskystudio.com	Land Water Sky Studio	6
 landwirt.com	landwirt.com	1
 lane-creating.myshopify.com	Lane Creating	10
-lane201.com	lane201.com	1
+lane201.com	lane201.com	16
 lanelinen.com	lanelinen.com	14
 lanemclaughlin.com	Lane and McLaughlin Manufacturing, Inc.	6
 laneperfumy.pl	laneperfumy.pl	14
@@ -104757,7 +104756,6 @@ masterthemontessorilife.com	Master the Montessori Life Shop	6
 masterwallpro.com	MasterWallPro – Professional Wall Panel Solutions	6
 masterwholesale.com	masterwholesale.com	5
 masteryourcraftmerch.myshopify.com	My Store	10
-masterzoo.ua	masterzoo.ua	1
 masterzxnutrition.es	Master ZX Nutrition	6
 mastgeneralstore.com	mastgeneralstore.com	14
 mastimart.com	mastimart.com	14
@@ -106152,7 +106150,7 @@ merrell.com.tr	merrell.com.tr	14
 merrell.com.uy	merrell.com.uy	14
 merrell.jp	merrell.jp	14
 merriam-books.myshopify.com	Merriam Books	10
-merriam-webster.com	Merriam-Webster	12
+merriam-webster.com	Merriam-Webster	14
 merrickdesign-store.myshopify.com	Merrick Design Store	10
 merrimanshawaii.myshopify.com	MERRIMAN'S COOKBOOK	10
 merrimow.co.za	Offering a wide variety of professional forest and garden equipment to the KZN M	6
@@ -111565,7 +111563,7 @@ nebulapc.com.au	nebulapc.com.au	14
 nebuleusebijoux.com	nebuleusebijoux.com	1
 nebulosadelgranchio.myshopify.com	Nebulosa del Granchio	10
 necesit.ro	necesit.ro	1
-necessaire.com	Nécessaire	11
+necessaire.com	Nécessaire	24
 necessary-comforts.myshopify.com	Necessary Comforts	10
 necessary-nutrition-inc.myshopify.com	Necessary Nutrition, Inc	10
 necessityestore.in	Necessity eStore	6
@@ -118137,7 +118135,7 @@ peonygarden-and-flowerboutique.myshopify.com	Peony Garden and Flower Boutique	10
 people-in-print.myshopify.com	PIP Den Haag	10
 people-loving-nashville.myshopify.com	People Loving Nashville	10
 people-of-prints.myshopify.com	people of prints	10
-people.com	People	12
+people.com	People	13
 peopledancing.myshopify.com	People Dancing Training Store	10
 peoplefluent.myshopify.com	PeopleFluent, Inc.	10
 peopleforbikes.myshopify.com	PeopleForBikes Store	10
@@ -127070,7 +127068,7 @@ rugsofsweden.com	Rugs Of Sweden - vintage rag rugs	6
 rugsoriginal.co.za	rugsoriginal.co.za	14
 rugssupermarket.com	Rugs Supermarket	6
 rugsusa.com	rugsusa.com	14
-rugtales.com	rugtales.com	14
+rugtales.com	rugtales.com	1
 rugvedcollection.com	Rugved Collection	6
 rugzar.com	rugzar.com	14
 ruheindia.com	ruheindia.com	14
@@ -136477,7 +136475,7 @@ stinkydog-com.myshopify.com	Stinky Dog	10
 stinkypaws.myshopify.com	Postal Happy!!	10
 stinsonleathers.com	Stinson Leathers	6
 stio.com	stio.com	16
-stiooo.ru	stiooo.ru	14
+stiooo.ru	stiooo.ru	16
 stipo.myshopify.com	STIPO	10
 stiptpolishpointshop.nl	stiptpolishpointshop.nl	14
 stirlingkit.com	stirlingkit.com	14
@@ -141648,7 +141646,7 @@ theartneon.com	theartneon.com	14
 theartoflauren.myshopify.com	The Art of Lauren	10
 theartofservice.com	theartofservice.com	35
 theartofshaving.com	theartofshaving.com	14
-theartofstitch.com	theartofstitch.com	1
+theartofstitch.com	theartofstitch.com	14
 theartzoo.co.uk	TheArtZoo	6
 theashbourneshoecompany.co.uk	The Ashbourne Shoe Company	6
 theaslshop.myshopify.com	The ASL Shop	10
@@ -154327,7 +154325,7 @@ xexymix.jp	xexymix.jp	14
 xfafe0-0w.myshopify.com	Milly The Space	10
 xfasten.myshopify.com	XFasten	10
 xfcdsi-k3.myshopify.com	Had to Make it Weird	10
-xfinity.com	Xfinity	4
+xfinity.com	Xfinity	5
 xfit-supplements.myshopify.com	XFIT Supplements	10
 xfun.it	xfun.it	14
 xgamesmerch.myshopify.com	X Games Merch	10
