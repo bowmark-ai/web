@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,003 sites, generated 2026-12-04.
+# Every website Bowmark covers and the functions it has: 156,004 sites, generated 2026-12-04.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -90713,6 +90713,7 @@ hiyatoys.com	8b50d914
 hiyoriko.myshopify.com	a9af6443
 hizenkiriminngei33.myshopify.com	a9af6443
 hj7gwy-z9.myshopify.com	a9af6443
+hjchelmets.eu	da39a3ee
 hjemhavn.myshopify.com	a9af6443
 hjemplus-dk.myshopify.com	a9af6443
 hjgstore.com	a9af6443

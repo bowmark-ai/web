@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,003 sites, generated 2026-12-04.
+# Every website Bowmark covers: 156,004 sites, generated 2026-12-04.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -52118,7 +52118,7 @@ baldusmedical.myshopify.com	Baldus Medical	10
 baldwin-belts-2021.myshopify.com	Baldwin Belts Inc.	10
 baldwin.co.uk	Baldwin's	6
 baldwins.co.uk	baldwins.co.uk	14
-baleaf.com	baleaf.com	14
+baleaf.com	baleaf.com	1
 baleband-it.myshopify.com	BaleBand-It	10
 baledoneen.myshopify.com	baledoneen	10
 balega.com	balega.com	14
@@ -66996,7 +66996,7 @@ cutmycabinets-co-uk.myshopify.com	Skirting Board Super Store	10
 cutoutandkeep.net	cutoutandkeep.net	4
 cutoutme.co.uk	cutoutme.co.uk	6
 cutpricepk.com	Cutpricepk	6
-cutratebatteries.com	cutratebatteries.com	1
+cutratebatteries.com	cutratebatteries.com	14
 cutsclothing.com	Cuts	11
 cutshutcloset.com	Cut Shut Closet	6
 cutterandsquidge.com	cutterandsquidge.com	16
@@ -77730,7 +77730,7 @@ filzsattel.de	Filzsattel.de	10
 fin-and-feather-resort.myshopify.com	Fin and Feather Resort / Soda Steve's online store	10
 fin-lit-kids-box.myshopify.com	Fin Lit Kids	10
 final-flight-calls.myshopify.com	Final Flight Calls	10
-final-inc.com	final-inc.com	1
+final-inc.com	final-inc.com	14
 final-inc.myshopify.com	final 公式ストア	10
 final-straw-co.myshopify.com	Pride Palace	10
 finalbosssour.com	finalbosssour.com	14
@@ -87660,6 +87660,7 @@ hiyatoys.com	hiyatoys.com	1
 hiyoriko.myshopify.com	陽より子	10
 hizenkiriminngei33.myshopify.com	肥前桐民芸	10
 hj7gwy-z9.myshopify.com	IMIKI	10
+hjchelmets.eu	hjchelmets.eu	1
 hjemhavn.myshopify.com	Hjemhavn	10
 hjemplus-dk.myshopify.com	hjemplus-dk	10
 hjgstore.com	HJGstore.com	10
@@ -87822,7 +87823,7 @@ hofburg.it	hofburg.it	10
 hofcknboken.myshopify.com	HOFCKNBOKEN	10
 hofensanitary.com	Hofen Drain	6
 hoffa-beans.myshopify.com	HOFFA Beans	10
-hoffmann-germany.de	hoffmann-germany.de	1
+hoffmann-germany.de	hoffmann-germany.de	14
 hoffmann-und-campe.de	hoffmann-und-campe.de	14
 hoffmannstringsltd.com	Hoffmann Strings, Ltd.	6
 hofgrapes.com	House of Grapes	6
@@ -104148,7 +104149,7 @@ mariehelenedetaillac-jp-com.myshopify.com	Marie Helene de Taillac - JP	10
 mariekegouda.myshopify.com	Marieke Gouda	10
 mariella-bliss.myshopify.com	Mariella Bliss	10
 marielouise-paris.com	marielouise-paris.com	14
-marielove.de	marielove.de	1
+marielove.de	marielove.de	14
 mariemur.com	mariemur.com	14
 marienicoleclothing.com	marienicoleclothing.com	14
 marierusselshop.myshopify.com	Marie Russel Shop	10
@@ -129883,7 +129884,7 @@ seton-hall-prep-official-online-store.myshopify.com	Seton Hall Prep Official Onl
 setshopandsmile.com	setshopandsmile.com	14
 settersfurniture.myshopify.com	Setters Furniture	10
 setur.com.tr	setur.com.tr	6
-seucondominio.com.br	seucondominio.com.br	93
+seucondominio.com.br	seucondominio.com.br	99
 seuda.myshopify.com	Seuda Foods	10
 seura.com	seura.com	14
 seure.co	seure.co	14
@@ -148973,7 +148974,7 @@ vedicarpan.com	VedicArpan.com	6
 vedicline.com	Vedicline	6
 vedicsmudge.com	Vedic Smudge	6
 vedit.myshopify.com	VEDIT, Inc.	10
-vedix.com	vedix.com	1
+vedix.com	vedix.com	16
 vedlist.com	vedlist.com	1
 vedress.com	vedress.com	14
 vedsanjeevani.com	vedsanjeevani.com	14
@@ -151552,7 +151553,7 @@ wearableartnow.com	WearableArtNow	6
 wearadhd.com	wearadhd.com	14
 wearavenue.com	Wearavenue	6
 wearcomet.com	wearcomet.com	14
-wearcommando.com	wearcommando.com	14
+wearcommando.com	wearcommando.com	1
 weare365.io	weare365.io	10
 weareattaboy.myshopify.com	Atta Boy	10
 weareaxis.myshopify.com	AXiS Official Store	10
@@ -152492,7 +152493,7 @@ whyte.org	whyte.org	10
 whyzqe-hc.myshopify.com	ARGENTOMOTO	10
 wiac.myshopify.com	Wrapped In A Cloud	10
 wiae0f-p2.myshopify.com	ClarityMD	10
-wiberlux.com	wiberlux.com	15
+wiberlux.com	wiberlux.com	6
 wibi.com.kw	wibi.com.kw	16
 wibocosmetics.eu	Wibo	6
 wiccancenter.com	wiccancenter.com	14
