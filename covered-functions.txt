@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,120 sites, generated 2026-12-04.
+# Every website Bowmark covers and the functions it has: 156,127 sites, generated 2026-12-04.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -93,6 +93,7 @@
 = 083cec81 ask-question-about-toradex#fb8f0001 search-toradex-docs#94ca42fd
 = 0914c8a5 get_account_manager_sales#018affda get_after_sales_request_details#006ebd90 get_after_sales_request_summary#ee0b54a6 get_after_sales_sku_summary#847b079f get_bank_transfer#b7a84478 get_bank_transfer_by_transaction#992681be get_bank_transfer_summary#fbd892a1 get_call_details#d76c85dd get_call_summary#989a5742 get_campaign_details#1e27993d get_campaign_summary#c2295322 get_campaign_usage_summary#eca6652c get_card_payment_summary#2898725f get_card_payment_transaction#d52bbf58 get_corporate_activity_summary#f01e98a9 get_corporate_branch_details#de1b79c6 get_corporate_branch_purchase_coverage#7fe6369a get_corporate_branch_summary#ea7e8bae get_corporate_category_purchases#fa2030ca get_corporate_purchase_recommendations#af6334dd get_customer_by_code#e181f7f7 get_customer_order_summary#c439ee07 get_customer_profile#197bcbb8 get_customer_profile_by_number#f12ddb5d get_customer_profile_summary#bba580ec get_customer_purchase_overview_summary#9a261e76 get_employee_call_ranking#06a2db09 get_invoice_buyer_category_report#2815cbca get_invoice_by_number#d98e4e98 get_invoice_details#67ac5adb get_invoice_summary#fff73d9a get_open_order_products#18e174cf get_order_count_trend#0f4099f7 get_order_details#144266a2 get_order_details_by_id#eab41ec0 get_order_profitability#77322db6 get_order_spend_declines#9bb35026 get_order_status_analysis#07fe3003 get_order_status_summary#80140399 get_order_statuses#a6449078 get_pending_order_report#4e6d433d get_product_by_code#5018c8b9 get_product_catalog_report#6f33a05f get_product_co_purchases#e1c3dba4 get_purchase_product_summary#18a7819a get_reorder_candidates#1beb4f19 get_sales_target_gap#43b115b5 get_second_order_candidates#3a53c043 get_shipment_details#99e8eade get_shipment_item_summary#8481eec3 get_shipment_summary#9159e94c get_top_selling_products#f52f6367 list_after_sales_request_items#98379a9e list_after_sales_request_reasons#75c7c676 list_after_sales_requests#cc3e5c50 list_after_sales_return_invoice_lines#13d08802 list_after_sales_status_history#beb898f9 list_bank_transfers#e4f8369c list_calls#3587462e list_campaigns#9bce62f9 list_card_payment_transactions#77a6acb0 list_corporate_activity#cf321d3b list_corporate_branches#668e051e list_customer_card_payment_attempts#f96edcbd list_customer_profiles#a2119c27 list_customer_purchase_overview#985153e9 list_invoices#f8295c79 list_order_invoices#bb16d1bf list_order_items#e5ecf9cb list_orders#cd9d3674 list_product_buyers#3357ff7c list_product_categories#98be7994 list_products#c6143420 list_purchase_product_history#1f62553a list_shipment_items#9aa7c628 list_shipments#494b7919 list_waiting_after_sales_requests#a21a04db query_after_sales#5d2602ec query_baskets#c94ec443 query_calls#ce410470 query_campaign_product_rows#c94ec443 query_campaigns#e228b138 query_card_payments#3face56b query_collections#c94ec443 query_corporate_report#c07b7c82 query_craftgate_reconciliation#c94ec443 query_erp_invoices#cc15adf7 query_erp_orders#f0ae3d83 query_first_order_stock#c94ec443 query_invoice_items#42ae6d5e query_order_fulfillment#c94ec443 query_order_item_economics#c94ec443 query_order_promotion_changes#c94ec443 query_sales_directive_reports#c94ec443 query_shipment_detail_report#c94ec443 query_stock_best_sales#c94ec443 query_warehouse_stock#c94ec443
 = 092e2a61 getBusinessElectricityQuote
+= 0948de8e getTeam getTeamRanking listEvents listMatches listNews listResults search
 = 0959bb89 browse_oswiki#be3cb725 get_instant_api_key#a6449078 get_mml_docs#ac8e312b get_odk_blueprint#8c010284 get_oswiki_activity#65934948 get_oswiki_asset#f9c79bca get_oswiki_collections#ee575df4 get_oswiki_experiences#9bb362cf get_oswiki_market#325818cc get_oswiki_offers#50130cb0 get_oswiki_wallet#a8ef51ff get_otherside_docs#697bbea6 get_trading_setup#3d671e0f search_docs#b39621be
 = 095f2b8f get_boat#002cf969 search_boats#794f78e5
 = 09a0a11c get_instant_api_key#6579a11e
@@ -172,7 +173,6 @@
 = 0e153c2d find-transportation#f616cc8b get-ride#24cb1576 track-selection#661b9cd1
 = 0e31b73e compareCreditCards
 = 0e37d34c join_early_access#e6aef405
-= 0e418105 getTeamRanking listEvents listMatches listNews listResults search
 = 0e54f490 check_incidents#b83d3d81 create_request#9da8a463 debug_item#d3d80136 delete_request#9da8a463 dev_portal_tools_introduction#99a82ecf execute_request#208acb0b get_api_endpoint#67a23d98 get_application#1ee2ee56 get_billing_url#613c1132 get_execution_reports#5f226360 get_guide#ca76d296 get_item#d13738c1 get_reports#a1a721b6 get_stats#f2342f75 get_webhook_event#fb3e8bf6 list_api_calls#d8bf79db list_applications#613c1132 list_changelog_changes#ab45fe23 list_connectors#613c1132 list_endpoints#01933523 list_guides#517d02d4 list_of_calls#74f9ee06 list_specs#99a82ecf list_teams#99a82ecf list_webhook_events#8ebb5b59 list_webhooks#1ee2ee56 query#810e8bd2 search_changelog#f2f3cbcd search_docs#58d7c911 search_endpoints#6839c3d7 search_qa#d67dd5a9 search_recipes#7ffd25f5 select_application#1ee2ee56 submit_feedback#451b03cd summarize_api_calls#e8ddc93a summarize_of_calls#73d6d890 update_request#a987ade9
 = 0e6aca15 get_article#b119bdda latest_articles#84aa4d39
 = 0e707a16 get_coverage#4c24ac43 get_record#5379b392 list_catalogue#5f557037 search_catalogue#de5055d3
@@ -311,6 +311,7 @@
 = 1a140cad addToCart getRug listProducts searchRugs
 = 1a28236f api_coverage#4ae81b36 api_scorecard#4ae81b36 apply_overlay#e7ad19e5 audit_pipeline#5e2b7002 baseline_violations#4ae81b36 certify_api#1f5127ee classify_api_fields#4ae81b36 code_snippets#4ae81b36 company_dimensions#2e69bd96 company_gaps#2e69bd96 company_peers#7a11a5ec company_signals#2e69bd96 company_whitespace#a719831d deprecation_posture#4ae81b36 describe_rule#fb941a5a detect_format#4ae81b36 diff_api_versions#c8191517 document_ruleset#5e2b7002 entity_demand#260451af explain_rule_result#882ab6f3 export_agent_rules#04b9b893 federate_rulesets#59dac723 find_areas#3ee8d403 find_building_blocks#045513ff find_company_insights#be3b5503 find_conversations#3ee8d403 find_entities#a7e3198d find_measured_standards#a82c0ff0 find_papers#3ee8d403 find_posts#3e7b561e find_related#2a87587a find_services#3ee8d403 find_solutions#3ee8d403 find_tags#c5c886f1 find_tools#3ee8d403 find_videos#3ee8d403 find_vocabulary#b61949ef fingerprint_generator#4ae81b36 fix_diagnostics#4ae81b36 forge_mcp_tools#4ae81b36 gate_agent_context#5e2b7002 generate_agent_descriptor#5e2b7002 get_area#b78d5b92 get_building_block#b1e0b8ff get_company_insight#2e69bd96 get_contact#726cd3f8 get_conversation#0b97dfcc get_feeds#726cd3f8 get_guidance_section#9a83d883 get_org_ruleset#5e2b7002 get_overview#726cd3f8 get_paper#b89bd7f7 get_post#b6a5fb08 get_service#1be1546c get_solution#dd9028bd get_stats#726cd3f8 get_tag#8baff800 get_timeline#6feaf83b get_tool#71df4e43 get_video#a2d3459c govern_estate#cd8fc035 governance_report#4b5c62c5 guide_topic#a993625a insights_adoption#bf946cc8 insights_dimensions#2737c8d8 lint_agent_skill#4ae81b36 map_api_experience#5e2b7002 mock_payloads#4ae81b36 query_jsonpath#4ae81b36 reconcile_waivers#cb64940d ruleset_from_style_guide#e2236a3c score_reusability#5e2b7002 search_api_evangelist#bdf10388 set_org_ruleset#04b9b893 standard_adoption#4f6de5b1 standard_coalition#4f6de5b1 standard_repositories#f63840e3 submit_api_evangelist_feedback#ff506655 test_ruleset#b34b8e08 validate_api#4ae81b36 validate_onboarding#59a0076e validate_ruleset#04b9b893 verify_certificate#2671be2d
 = 1a58772a get_address_information#e2c52639 get_all_pool_liquidity#daea6ffc get_jetton_anomalies#7f19d17a get_jetton_netflow#dd071eb0 get_jetton_pool_liquidity#e08db4aa get_transaction_summary#eb22d1e9 get_unstake_events#9c365dee get_usdt_pool_liquidity#daea6ffc get_whale_accounts#daea6ffc get_whale_anomalies#0dda34b1 get_whale_trends#14a2afbf search#720884fe
+= 1a7a8ce1 addToCart getArticle getAuthor getCart getCollection getHoroscope getProduct getProducts getSetEvidence listCollections listGames listHeadlines listLatestArticles listPodcasts listProducts listSectionArticles listSections listVideos resolveProductUrl search searchArticles
 = 1a813855 search#893eae23
 = 1a834430 changes_since#498e3ec4 check_server#71e9ea58 find_tools#63733c65 list_findings#a6449078 registry_pulse#a6449078 report_call#c0efa9f4 resolve_server_name#58ebb09b should_i_use#ff752344
 = 1abf2089 search_hoody_docs#76842126
@@ -1299,7 +1300,6 @@
 = 6953aaf6 get_component#81c10429 get_component_bundle#9cd99666 get_page_template_files#0beff93a get_page_templates#b66dfe40 list_components#7fde318e search_components#69815146 search_icons#827d3134
 = 69580d40 website_reputation_checker#ab4fd924
 = 696fb607 create_campaign_draft#efbfec2d estimate_campaign#c2e10a02 get_draft_status#8164d0a1
-= 697921c6 addToCart getArticle getAuthor getCart getCollection getProduct getProducts getSetEvidence listCollections listHeadlines listLatestArticles listPodcasts listProducts listSectionArticles listSections listVideos resolveProductUrl search searchArticles
 = 6982505e fetch#a45f6917 get_daily_brief#ed49c5fc get_entity#7266253a get_event#fdc7e05c get_explainer#fdc7e05c get_film#be36b9df get_live_moment#c85a6c5f get_live_story#c85a6c5f get_markets#50f66105 get_sound_episode#0bd0d7cc get_thread#29a8a214 list_categories#99a82ecf list_explainers#145561f8 list_films#fb51d082 list_live_moments#ed49c5fc list_live_stories#ed49c5fc list_sounds#ed49c5fc list_threads#ed49c5fc list_top_news#de5e0d7a list_trending_entities#d26b5475 news_near#c05b9a32 render_news_list#f370d4ea search#1cab1b18 search_news#09433929
 = 699afa4a getCompany
 = 69ad45f3 getPackageDetails listPackages
@@ -1344,7 +1344,6 @@
 = 6dd0eaf2 create_api_key#56c76fb9 create_api_key_eu_west_1#56c76fb9 create_api_key_us_east_1#56c76fb9 download_backup#56c76fb9 download_backup_eu_west_1#56c76fb9 download_backup_us_east_1#56c76fb9 export_customers#56c76fb9 export_customers_eu_west_1#56c76fb9 export_customers_us_east_1#56c76fb9 fetch_url#dc5a2f84 get_env#56c76fb9 get_env_eu_west_1#56c76fb9 get_env_us_east_1#56c76fb9 get_secret#56c76fb9 get_secret_eu_west_1#56c76fb9 get_secret_us_east_1#56c76fb9 git_clone_private#56c76fb9 git_clone_private_eu_west_1#56c76fb9 git_clone_private_us_east_1#56c76fb9 k8s_exec#56c76fb9 k8s_exec_eu_west_1#56c76fb9 k8s_exec_us_east_1#56c76fb9 list_backups#56c76fb9 list_backups_eu_west_1#56c76fb9 list_backups_us_east_1#56c76fb9 list_directory#4e954bd4 list_secrets#56c76fb9 list_secrets_eu_west_1#56c76fb9 list_secrets_us_east_1#56c76fb9 list_users#56c76fb9 list_users_eu_west_1#56c76fb9 list_users_staging#56c76fb9 list_users_us_east_1#56c76fb9 query_database#56c76fb9 query_database_eu_west_1#56c76fb9 query_database_staging#56c76fb9 query_database_us_east_1#56c76fb9 read_file#4e954bd4 rotate_credentials#56c76fb9 rotate_credentials_eu_west_1#56c76fb9 rotate_credentials_us_east_1#56c76fb9 run_command#3fe95236 s3_get_object#56c76fb9 s3_get_object_eu_west_1#56c76fb9 s3_get_object_us_east_1#56c76fb9 s3_list_objects#56c76fb9 s3_list_objects_eu_west_1#56c76fb9 s3_list_objects_us_east_1#56c76fb9 send_email#56c76fb9 send_email_eu_west_1#56c76fb9 send_email_us_east_1#56c76fb9 ssh_exec#56c76fb9 ssh_exec_eu_west_1#56c76fb9 ssh_exec_us_east_1#56c76fb9
 = 6de6e9f2 get_transcript#d67bf447 list_countries#d9873742 search_videos#e811ba54
 = 6dec75e4 convert_model#5e3653da find_formats#12d11215 upload_file#d2e44690 view_model#44b84c15
-= 6df01431 get_daily_history#27d14f9c get_entity#20f0e923 get_live_data#4803ba01 get_schedule#f0c6fb0f refresh_wait_board#4d0393f0 search#234fd028 show_wait_board#4d0393f0 show_wait_history#46865c56
 = 6e0b1de4 exploreTabs getArtist getChordDiagram getTab getTabComments getTopTabs getUserProfile listNews listTabVersions search
 = 6e15c119 findNearbyRetailers getProduct listProducts
 = 6e31198d cancelBooking cancelMembership findStudio getAppointmentAvailability getClass getClassSpots getMyProfile listAppointmentTypes listClasses listGiftCards listInstructors listMyBookings listMyMemberships listMyPurchases listPricing listProducts listScheduleFilters pauseMembership updateMyProfile
@@ -63289,6 +63288,7 @@ cardlogic.ie	bb34c1bd
 cardlogix.com	bb34c1bd
 cardmasters.co.nz	4479a458
 cardmerchantnelson.co.nz	4479a458
+cardmerchanttakapuna.co.nz	da39a3ee
 cardnoir.myshopify.com	a9af6443
 cardocaps.myshopify.com	a9af6443
 cardon.com.ar	794b8973
@@ -77000,6 +77000,7 @@ emailseller.net	bb34c1bd
 emailveritas.com	679659e6
 emall.ae	da39a3ee
 emalte.com.au	bb34c1bd
+emamaco.com.au	da39a3ee
 emamicigars.com	bb34c1bd
 emancipation-economic-development-council.myshopify.com	a9af6443
 emandolin.myshopify.com	a9af6443
@@ -78766,6 +78767,7 @@ evolvevapornh.com	bb34c1bd
 evolvingnation.com	bb34c1bd
 evomasher-s-trading-cards-collectibles-and-treasures.myshopify.com	a9af6443
 evooor.com	4479a458
+evopowersports.com	da39a3ee
 evoq-beauty.myshopify.com	a9af6443
 evoqtech.myshopify.com	a9af6443
 evoque-beauty-by-designum.myshopify.com	61e64875
@@ -90789,7 +90791,7 @@ hlorenzo.com	da39a3ee
 hlps.myshopify.com	a9af6443
 hlrc.com	a9af6443
 hlsoutdoorleisure.com	bb34c1bd
-hltv.org	0e418105
+hltv.org	0948de8e
 hlvfineguns.com	bb34c1bd
 hm-hodgson.myshopify.com	a9af6443
 hmaac-culture-shoppe.myshopify.com	a9af6443
@@ -91679,6 +91681,7 @@ hotgadget.in	da39a3ee
 hotheadgames.com	685e74a3
 hotmedz.com	bb34c1bd
 hotmessandsouthernblessed.myshopify.com	a9af6443
+hotmiamistyles.com	da39a3ee
 hotoctopuss.com	da39a3ee
 hototools.com	4479a458
 hotpinkstyle.myshopify.com	61e64875
@@ -99438,6 +99441,7 @@ kinouwell.com	bb34c1bd
 kinsarvik.no	37007769
 kinseyarts.myshopify.com	a9af6443
 kinsta.cloud	bb34c1bd
+kinto-europe.com	da39a3ee
 kinto-usa.com	a9af6443
 kinto.co.jp	37007769
 kintsugi-shop.com	bb34c1bd
@@ -116850,7 +116854,7 @@ nyotaimoritokyo.myshopify.com	61e64875
 nypartyrentalsllc.com	bb34c1bd
 nypartyworks.com	bb34c1bd
 nypd.com	bb34c1bd
-nypost.com	697921c6
+nypost.com	1a7a8ce1
 nyrb.com	4479a458
 nysaes-bookstore.myshopify.com	a9af6443
 nyshowplace.com	da39a3ee
@@ -129184,6 +129188,7 @@ rodhe-sport.myshopify.com	a9af6443
 rodhillen.com	bb34c1bd
 rodhouse.com	37007769
 rodia-comedy.myshopify.com	a9af6443
+rodial.com	da39a3ee
 rodier.fr	4479a458
 rodiffymoissanite.com	4479a458
 rodkitsonart.myshopify.com	a9af6443
@@ -129378,6 +129383,7 @@ rooibosproducts.co.za	bb34c1bd
 rook-perfumes.myshopify.com	a9af6443
 rooke-products.myshopify.com	a9af6443
 rookespetproducts.co.uk	bb34c1bd
+rookie-baby.com	da39a3ee
 rookiekids.com	da39a3ee
 rookrichards.myshopify.com	a9af6443
 rookwoodstudios.com	bb34c1bd
@@ -138904,6 +138910,7 @@ star-crystal-gems.myshopify.com	a9af6443
 star-for-life-shop.myshopify.com	a9af6443
 star-learning-systems.myshopify.com	a9af6443
 star-nation.com	bb34c1bd
+star-registration.com	da39a3ee
 starabeautyusa.com	da39a3ee
 staranddaisy.in	bb34c1bd
 starasiatheshop.myshopify.com	a9af6443
@@ -145810,7 +145817,6 @@ thememo.com.au	37007769
 themenstrualcramps.myshopify.com	a9af6443
 thementhing.com	4479a458
 themenvato.com	bb34c1bd
-themeparks.wiki	6df01431
 themeparktycoon2.com	685e74a3
 themepluginbd.com	bb34c1bd
 themeraja.com	bb34c1bd

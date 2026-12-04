@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 3be101f43c45cadd4bb91023f616d4da72cb9dbd5bd29af5b068d8d13b8d4bcd
-// 103 capabilities, 1079 providers, 6748 typed functions, 20 refused.
+// Manifest version: fcf99198b2f759f9a4ad38c1d0f5b4e82d1e4f0b8b6146fa11ee7e79be6f2459
+// 103 capabilities, 1079 providers, 6751 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -72043,6 +72043,30 @@ interface HltvListMatchesResult {
   matches: HltvMatch[];
 }
 
+interface HltvGetTeamArgs {
+  team: string;
+}
+
+interface HltvTeamPlayer {
+  nick: string;
+  id: string | null;
+  url: string | null;
+  igl: boolean;
+}
+
+interface HltvTeam {
+  teamId: string | null;
+  name: string;
+  region: string | null;
+  url: string | null;
+  players: HltvTeamPlayer[];
+  coach: { nick: string; id: string | null } | null;
+  worldRank: number | null;
+  valveRank: number | null;
+  weeksInTop30: number | null;
+  averagePlayerAge: number | null;
+}
+
 interface HltvGetTeamRankingArgs {
   date?: string;
   country?: string;
@@ -72097,6 +72121,12 @@ interface HltvListNewsResult {
    * member's comments, Fantasy and pick'ems.
    */
   interface Unit {
+    /**
+     * Read an HLTV team page by id: current five-player lineup (with the in-game leader), coach,
+     * world and Valve ranking, weeks in the top 30 and average player age.
+     */
+    getTeam(args: HltvGetTeamArgs): Promise<HltvTeam>;
+
     /**
      * List ongoing and upcoming Counter-Strike events from HLTV /events: name, dates, location,
      * prize pool, team count and LAN or online. The door for getEvent.
@@ -98039,6 +98069,29 @@ interface NypostPodcasts {
   warnings: string[];
 }
 
+interface NypostGame {
+  title: string;
+  slug: string;
+  url: string;
+}
+
+interface NypostGames {
+  games: NypostGame[];
+  warnings: string[];
+}
+
+interface GetHoroscopeArgs {
+  sign: string; // Zodiac sign, lowercase: aries, taurus, gemini, cancer, leo, virgo, libra, scorpio, sagittarius, capricorn, aquarius or pisces.
+}
+
+interface NypostHoroscope {
+  sign: string;
+  url: string;
+  dates: string; // The sign's date range, e.g. "March 21 - April 19".
+  today: string;
+  yesterday?: string;
+}
+
 interface ListVideosArgs {
   page?: number; // Page number from 1. Default 1.
 }
@@ -98092,6 +98145,15 @@ interface ListVideosArgs {
 
     /** The podcast shows the Post publishes, with each show's title and its page URL. */
     listPodcasts(): Promise<NypostPodcasts>;
+
+    /** The games on the Post's games page (crosswords, sudoku, word games): title, slug and URL. */
+    listGames(): Promise<NypostGames>;
+
+    /**
+     * One zodiac sign's daily horoscope by sign name (for example aries): its date range, today's
+     * reading and yesterday's.
+     */
+    getHoroscope(args: GetHoroscopeArgs): Promise<NypostHoroscope>;
   }
 }
 

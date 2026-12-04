@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3be101f43c45cadd4bb91023f616d4da72cb9dbd5bd29af5b068d8d13b8d4bcd
-# 103 capabilities, 1079 providers, 6720 typed functions, 20 refused.
+# Manifest version: fcf99198b2f759f9a4ad38c1d0f5b4e82d1e4f0b8b6146fa11ee7e79be6f2459
+# 103 capabilities, 1079 providers, 6723 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -46580,6 +46580,31 @@ class Prv_hkexpress_HkexpressRoute_Out(TypedDict):
     lowestFare: Prv_hkexpress_HkexpressFare_Out | None
     bookingUrl: str
 
+class Prv_hltv_HltvGetTeamArgs_In(TypedDict):
+    team: str
+
+class Prv_hltv_HltvTeam_Out(TypedDict):
+    teamId: str | None
+    name: str
+    region: str | None
+    url: str | None
+    players: list[Prv_hltv_HltvTeamPlayer_Out]
+    coach: Prv_hltv_HltvTeam_Out_coach_u0_Out | None
+    worldRank: float | None
+    valveRank: float | None
+    weeksInTop30: float | None
+    averagePlayerAge: float | None
+
+class Prv_hltv_HltvTeamPlayer_Out(TypedDict):
+    nick: str
+    id: str | None
+    url: str | None
+    igl: bool
+
+class Prv_hltv_HltvTeam_Out_coach_u0_Out(TypedDict):
+    nick: str
+    id: str | None
+
 class Prv_hltv_HltvListEventsArgs_In(TypedDict):
     pass
 
@@ -63431,6 +63456,25 @@ class Prv_newyorkpost_NypostPodcasts_Out(TypedDict):
 class Prv_newyorkpost_NypostPodcastShow_Out(TypedDict):
     title: str
     url: str
+
+class Prv_newyorkpost_NypostGames_Out(TypedDict):
+    games: list[Prv_newyorkpost_NypostGame_Out]
+    warnings: list[str]
+
+class Prv_newyorkpost_NypostGame_Out(TypedDict):
+    title: str
+    slug: str
+    url: str
+
+class Prv_newyorkpost_GetHoroscopeArgs_In(TypedDict):
+    sign: str
+
+class Prv_newyorkpost_NypostHoroscope_Out(TypedDict):
+    sign: str
+    url: str
+    dates: str
+    today: str
+    yesterday: NotRequired[str]
 
 class Prv_nfa_futures_org_NfaEntity_Out(TypedDict):
     nfaId: str
@@ -129075,6 +129119,11 @@ class Prv_hltv(Protocol):
     signed-in member's comments, Fantasy and pick'ems.
     """
 
+    async def getTeam(self, args: Prv_hltv_HltvGetTeamArgs_In, /) -> Prv_hltv_HltvTeam_Out:
+        """Read an HLTV team page by id: current five-player lineup (with the in-game leader),
+        coach, world and Valve ranking, weeks in the top 30 and average player age.
+        """
+
     async def listEvents(self, args: Prv_hltv_HltvListEventsArgs_In, /) -> Prv_hltv_HltvListEventsResult_Out:
         """List ongoing and upcoming Counter-Strike events from HLTV /events: name, dates,
         location, prize pool, team count and LAN or online. The door for getEvent.
@@ -137669,6 +137718,16 @@ class Prv_newyorkpost(Protocol):
 
     async def listPodcasts(self, /) -> Prv_newyorkpost_NypostPodcasts_Out:
         """The podcast shows the Post publishes, with each show's title and its page URL."""
+
+    async def listGames(self, /) -> Prv_newyorkpost_NypostGames_Out:
+        """The games on the Post's games page (crosswords, sudoku, word games): title, slug and
+        URL.
+        """
+
+    async def getHoroscope(self, args: Prv_newyorkpost_GetHoroscopeArgs_In, /) -> Prv_newyorkpost_NypostHoroscope_Out:
+        """One zodiac sign's daily horoscope by sign name (for example aries): its date range,
+        today's reading and yesterday's.
+        """
 
 class Prv_nfa_futures_org(Protocol):
     """NFA's own BASIC registry — search a firm or individual by name, or look one up by NFA

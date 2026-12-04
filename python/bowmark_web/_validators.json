@@ -1,5 +1,5 @@
 {
-  "version": "3be101f43c45cadd4bb91023f616d4da72cb9dbd5bd29af5b068d8d13b8d4bcd",
+  "version": "fcf99198b2f759f9a4ad38c1d0f5b4e82d1e4f0b8b6146fa11ee7e79be6f2459",
   "units": {
     "address_validation": {
       "defs": {
@@ -99334,6 +99334,18 @@
     },
     "providers.hltv": {
       "defs": {
+        "HltvGetTeamArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "team",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "HltvGetTeamRankingArgs": {
           "k": "object",
           "props": [
@@ -99457,6 +99469,16 @@
         }
       },
       "functions": {
+        "getTeam": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvGetTeamArgs"
+            },
+            "optional": false
+          }
+        ],
         "listEvents": [
           {
             "name": "args",
@@ -99519,12 +99541,13 @@
         ]
       },
       "digests": {
-        "listEvents": "e69d49c95948cb7b",
-        "listMatches": "72793b7afb8ee24a",
-        "listNews": "7a00ff7c32f7f2f9",
-        "listResults": "8307553518a242f7",
-        "getTeamRanking": "967abf9c9088dc42",
-        "search": "ded5318238681606"
+        "getTeam": "879f1c012b9f70aa",
+        "listEvents": "00c507c5f8e018d2",
+        "listMatches": "75b7c2cdb850981a",
+        "listNews": "33d4c301f0b3b5b8",
+        "listResults": "225ea4b29e5a6cfb",
+        "getTeamRanking": "50b1e7a34e93d448",
+        "search": "967443403f3f901c"
       }
     },
     "providers.hobbylobby": {
@@ -139624,6 +139647,18 @@
             }
           ]
         },
+        "GetHoroscopeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "sign",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "ListSectionArticlesArgs": {
           "k": "object",
           "props": [
@@ -139722,18 +139757,31 @@
             "optional": false
           }
         ],
-        "listPodcasts": []
+        "listPodcasts": [],
+        "listGames": [],
+        "getHoroscope": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetHoroscopeArgs"
+            },
+            "optional": false
+          }
+        ]
       },
       "digests": {
-        "listHeadlines": "b8ec2b6ae5059fec",
-        "getArticle": "a450508d2bb59f0f",
-        "searchArticles": "dd023e407c0ecce5",
-        "listSectionArticles": "39329fa11da5fffb",
-        "listSections": "ebb5301f79cb01ab",
-        "listLatestArticles": "7c63a3329416585a",
-        "getAuthor": "12bbfcaf64d91b04",
-        "listVideos": "63168f6ea4153cb8",
-        "listPodcasts": "5e39b5c82854c23e"
+        "listHeadlines": "7a1dc53fb2ba3f62",
+        "getArticle": "8792e8b9322390f1",
+        "searchArticles": "70fe592982e08d2f",
+        "listSectionArticles": "36a7a7a8fca62a21",
+        "listSections": "8a360987488635e4",
+        "listLatestArticles": "5bfda600d7d65db9",
+        "getAuthor": "0995896290c59b86",
+        "listVideos": "3f10bf27dba66bb4",
+        "listPodcasts": "838ae038e637f94c",
+        "listGames": "618f22b2c0c8801e",
+        "getHoroscope": "2f000d6989745ad5"
       }
     },
     "providers.nfa_futures_org": {
