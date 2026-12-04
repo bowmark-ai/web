@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 2f48e34f7d4c847e0825cac8b973cd751cd1766ab7192749957b30786736a4b5
-// 103 capabilities, 1073 providers, 6720 typed functions, 20 refused.
+// Manifest version: 7c5a169185672b83d20b6bf1a26b560627ff0fa489b716341c5159f2c8c06ef1
+// 103 capabilities, 1075 providers, 6732 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -11250,6 +11250,20 @@ interface AlaskaListAirportsArgs {
      * alaskaair.com matched nothing.
      */
     searchCities(args: AlaskaSearchCitiesArgs): Promise<AlaskaCity[]>;
+
+    /**
+     * Makes a NEW Alaska Airlines account with the person's own email and password, in a session.
+     * Pauses with `needs_code` / `needs_phone` whenever the site wants something only the person
+     * has; continue with `confirmSignup` in the same session. Ends `signed_up` with the login
+     * saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -18371,6 +18385,20 @@ interface AvisLocationDetail extends AvisLocationRow {
      * self-service kiosk, corporate, free pickup, truck, Avis First).
      */
     getLocation(args: AvisGetLocationArgs): Promise<AvisLocationDetail>;
+
+    /**
+     * Makes a NEW Avis account with the person's own email and password, in a session. Pauses with
+     * `needs_code` / `needs_phone` whenever the site wants something only the person has; continue
+     * with `confirmSignup` in the same session. Ends `signed_up` with the login saved and the
+     * credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -72720,6 +72748,35 @@ interface HuggingFaceProfile {
   url: string;
 }
 
+interface HuggingFacePerson {
+  name: string;
+  kind: string;
+  fullname: string | null;
+  avatarUrl: string | null;
+  isPro: boolean | null;
+  url: string;
+}
+
+interface HuggingFacePeopleList {
+  subject: string;
+  total: number | null;
+  people: HuggingFacePerson[];
+  nextCursor: string | null;
+  truncated: boolean;
+}
+
+interface HuggingFaceRepoPeopleArgs {
+  id: string;
+  type?: "model" | "dataset" | "space";
+  limit?: number;
+}
+
+interface HuggingFaceNamePeopleArgs {
+  name: string;
+  limit?: number;
+  cursor?: string;
+}
+
   /**
    * Hugging Face (huggingface.co) — the trending models and datasets on the Hub right now,
    * keyword search over every public model and dataset (by name, author or task, sorted by
@@ -72886,6 +72943,31 @@ interface HuggingFaceProfile {
      * getOrganization("huggingface").
      */
     getOrganization(args: string | HuggingFaceProfileArgs): Promise<HuggingFaceProfile>;
+
+    /**
+     * The users who liked a model, dataset or Space, in one list (no paging; `limit` up to 5000,
+     * default 500, `truncated` says more were cut). Example: listRepoLikers({ id:
+     * "openai-community/gpt2", limit: 100 }).
+     */
+    listRepoLikers(args: HuggingFaceRepoPeopleArgs): Promise<HuggingFacePeopleList>;
+
+    /**
+     * The public members of an organisation. Example: listOrganizationMembers({ name:
+     * "huggingface" }).
+     */
+    listOrganizationMembers(args: string | HuggingFaceNamePeopleArgs): Promise<HuggingFacePeopleList>;
+
+    /**
+     * A user's followers, 500 a page; pass the returned `nextCursor` as `cursor` for the next
+     * page. Example: listUserFollowers({ name: "julien-c", limit: 100 }).
+     */
+    listUserFollowers(args: string | HuggingFaceNamePeopleArgs): Promise<HuggingFacePeopleList>;
+
+    /**
+     * The users a user follows, 500 a page; pass `nextCursor` as `cursor` for the next page.
+     * Example: listUserFollowing("julien-c").
+     */
+    listUserFollowing(args: string | HuggingFaceNamePeopleArgs): Promise<HuggingFacePeopleList>;
   }
 }
 
@@ -79433,6 +79515,46 @@ interface GiftCardLink {
      * link only; nothing is purchased or charged here.
      */
     buildGiftCardLink(config: GiftCardConfig): Promise<GiftCardLink>;
+  }
+}
+
+declare namespace BowmarkProvider_jibe {
+  // ── iCIMS Universal Careers sites (Jibe) — the unit's own declarations, verbatim ──
+interface JibeJob {
+  id: string; // requisition id, e.g. "32682"
+  title: string;
+  location: string | null; // e.g. "Raleigh, North Carolina"
+  postedAt: string | null; // ISO timestamp the posting went up, e.g. "2026-09-04T21:18:00+0000"
+  employmentType: string | null; // e.g. "FULL_TIME"
+  summary: string | null; // description, plain text, cut to 600 chars
+  url: string; // where to apply
+}
+
+interface JibeBoard {
+  boardUrl: string; // e.g. "https://jobs.wakemed.org/careers-home/jobs"
+  total: number; // jobs matching the query, as the site counts them
+  jobs: JibeJob[];
+  warnings: string[];
+}
+
+interface JibeListOptions {
+  query?: string; // the site's keyword search
+  maxJobs?: number; // default 500, at most 2000
+}
+
+  /**
+   * Open jobs on a company's own iCIMS Universal Careers site (WakeMed, Tanner, UC Irvine,
+   * FirstHealth and others, the pages under /careers-home) — title, location, posted date and
+   * apply link, live off the site's own public JSON route.
+   */
+  interface Unit {
+    /**
+     * Open jobs on one iCIMS Universal Careers site, live, 100 a page until `maxJobs` (default
+     * 500). `company` is the careers-site URL ("https://jobs.wakemed.org/careers-home/jobs");
+     * `query` is the site's keyword search. Throws, caller-fixable, when the host is not such a
+     * site.
+     */
+    listJobs(company: string, options: JibeListOptions): Promise<JibeBoard>;
   }
 }
 
@@ -91530,16 +91652,17 @@ interface meowdbGame {
 
 interface meowdbGamePage {
   url: string; // pass to getPage
-  section: string | null; // null for the game's home page
+  section: string | null; // the path under the game; null for the game's home page
   lastModified: string | null;
 }
 
 interface meowdbPage {
-  url: string;
+  url: string; // the page actually read
+  resolvedFrom: string | null; // the url asked for, when getPage resolved it to another one; null otherwise
   title: string | null;
   description: string | null;
   headings: string[];
-  text: string; // the page's visible text, capped at 20,000 characters
+  text: string; // the page's main-content text (no site navigation), capped at 20,000 characters
   truncated: boolean;
 }
 
@@ -91556,16 +91679,22 @@ interface meowdbPage {
     listGames(): Promise<meowdbGame[]>;
 
     /**
-     * Lists the pages of one game's database on meowdb.com (e.g. game "dave-the-diver": fish,
-     * dishes, codes, …) from the site's own /db/sitemap.xml, each with its url and section. Pass a
-     * game slug from listGames; the url feeds getPage.
+     * Lists every page of one game's database on meowdb.com from the site's own sitemap, each with
+     * its url and section — for MapleStory Classic ("msclassic") that is ~8,600 pages: items,
+     * monsters, maps, NPCs, quests, classes, every skill ("skills/thief/lucky-seven"), formulas
+     * and guides. Pass a slug from listGames and, optionally, a section to keep only it and its
+     * sub-pages ("skills", "guides"). The url feeds getPage.
      */
-    listGamePages(game: string): Promise<meowdbGamePage[]>;
+    listGamePages(game: string, section: string): Promise<meowdbGamePage[]>;
 
     /**
-     * Reads one meowdb.com page by url or path (e.g. "/db/dave-the-diver/fish") and returns its
-     * title, meta description, headings and body text (capped at 20,000 characters). THROWS if the
-     * page does not exist or names another host.
+     * Reads one meowdb.com page by url or path (e.g. "/msclassic/skills/thief/lucky-seven",
+     * "/db/dave-the-diver/fish") and returns its title, meta description, headings and
+     * main-content text (capped at 20,000 characters). Forgiving about the path: "/db/msclassic/…"
+     * and "/msclassic/…" both work, a skill without its class ("/msclassic/skills/lucky-seven") or
+     * by meowdb's own skill id ("/msclassic/skills/4001003") resolves to its page, and
+     * `resolvedFrom` says when it did. THROWS only when the site answers "Page not found" on every
+     * route tried, or the url names another host.
      */
     getPage(url: string): Promise<meowdbPage>;
   }
@@ -108327,6 +108456,150 @@ interface PointmeAwardSearch {
      * knows) returns cached: false. Dates from today to 60 days ahead. Read-only, one passenger.
      */
     searchAwards(args: PointmeSearchAwardsArgs): Promise<PointmeAwardSearch>;
+  }
+}
+
+declare namespace BowmarkProvider_pointsyeah {
+  // ── PointsYeah — the unit's own declarations, verbatim ──
+interface PointsYeahGuideLink {
+  title: string;
+  category: string | null;
+  url: string;
+}
+
+interface PointsYeahFlightDeal {
+  route: string; // "SFO -> NRT"
+  from: string; // IATA
+  to: string; // IATA
+  originCity: string | null;
+  destinationCity: string | null;
+  cabin: string;
+  points: number; // miles/points, one way, one passenger
+  taxUsd: number | null;
+  stops: number | null;
+  program: string; // the program whose miles book it, e.g. "United MileagePlus"
+  transferPartners: string[]; // e.g. "Chase Ultimate Rewards"
+  travelMonth: string | null; // "Jan 2027"; not an exact date
+  url: string; // pointsyeah.com search revealing exact dates and flights
+}
+
+interface PointsYeahFlightSearch {
+  resolvedOrigin: string | null;
+  resolvedDestination: string | null;
+  totalMatches: number; // cached deals matched; at most 3 come back
+  deals: PointsYeahFlightDeal[];
+  referenceWindow: boolean; // true when the asked window had none and a reference window is shown
+  note: string | null; // the site's caveat: cached, not live availability
+  searchUrl: string | null;
+  relatedGuides: PointsYeahGuideLink[];
+}
+
+interface PointsYeahHotel {
+  name: string;
+  brand: string | null;
+  city: string | null;
+  program: string | null;
+  pointsPerNight: number | null; // lowest seen; null on a cash-only FHR/THC row
+  cashPriceUsd: number | null; // reference cash rate per night
+  transferPartners: string[];
+  roomType: string | null;
+  fhr: boolean; // Amex Fine Hotels + Resorts
+  calendarUrl: string | null; // the property's PointsYeah award calendar
+  listUrl: string | null;
+}
+
+interface PointsYeahHotelSearch {
+  resolvedDestination: string | null;
+  totalMatches: number;
+  hotels: PointsYeahHotel[];
+  referenceWindow: boolean;
+  note: string | null;
+  searchUrl: string | null;
+  relatedGuides: PointsYeahGuideLink[];
+}
+
+interface PointsYeahGuide {
+  title: string;
+  category: string | null;
+  published: string | null; // "Nov 13, 2026"
+  teaser: string | null;
+  url: string;
+}
+
+interface PointsYeahGuideSearch {
+  query: string;
+  totalMatches: number;
+  guides: PointsYeahGuide[];
+  fallbackRecommendations: boolean; // nothing matched; these are the site's picks
+  searchUrl: string | null;
+}
+
+interface PointsYeahFlightArgs {
+  to: string; // airport "HND", metro "TYO", city, country, continent or "Anywhere"
+  from?: string; // same forms; defaults to "US"
+  month?: string; // YYYY-MM
+  startDate?: string; // YYYY-MM-DD, with endDate
+  endDate?: string;
+  date?: string; // YYYY-MM-DD preferred day; picks the month
+  cabin?: "Economy" | "Premium Economy" | "Business" | "First" | ("Economy" | "Premium Economy" | "Business" | "First")[];
+  programs?: string[]; // airline program codes: "UA","AA","AC","DL","AS","B6","VS","KL","EK","QF","TK","LH",…
+  transferBank?: "Amex" | "Bilt" | "Capital One" | "Chase" | "Citi" | "WF" | "US Bank" | ("Amex" | "Bilt" | "Capital One" | "Chase" | "Citi" | "WF" | "US Bank")[]; // the bank whose points you hold
+  nonstopOnly?: boolean;
+  maxPoints?: number;
+  maxTaxUsd?: number;
+  sort?: "miles" | "tax" | "departure_date" | "-updated_at";
+}
+
+interface PointsYeahHotelArgs {
+  destination: string; // city, airport, landmark or country, e.g. "Maui"
+  month?: string; // YYYY-MM
+  startDate?: string;
+  endDate?: string;
+  programs?: ("hyatt" | "ihg" | "hilton" | "marriott" | "wyndhamhotels" | "choicehotels")[];
+  transferBank?: "Amex" | "Bilt" | "Capital One" | "Chase" | "Citi" | "WF" | "US Bank" | ("Amex" | "Bilt" | "Capital One" | "Chase" | "Citi" | "WF" | "US Bank")[];
+  fhrOnly?: boolean;
+  suiteOnly?: boolean;
+  maxPoints?: number; // per night
+  sort?: "points" | "cash" | "cpp" | "distance";
+}
+
+interface PointsYeahGuideArgs {
+  query: string; // e.g. "Chase transfer bonus"
+  category?: "deals" | "news" | "credit-cards" | "education" | "travel" | "product" | "airlines" | "hotels" | "perspective" | "mailbag";
+}
+
+  /**
+   * PointsYeah — award travel search: which miles/points programs (40+ airline and hotel loyalty
+   * programs, transferable from Chase, Amex, Citi, Capital One, Bilt…) book a flight or hotel
+   * and for how many points, plus Points Insider guides. Read-only cached previews through
+   * PointsYeah's own MCP; each row links to pointsyeah.com for exact dates.
+   */
+  interface Unit {
+    /**
+     * Award flights with miles/points: the cheapest cached award prices from `from` to `to`
+     * (airport, metro, city, country, continent or "Anywhere"), optionally for a `month` (YYYY-MM)
+     * or `startDate`/`endDate`, `cabin`, loyalty `programs` (airline codes like "UA", "AC") or the
+     * `transferBank` whose points you hold. Returns up to 3 deals (points, taxes, program,
+     * transfer partners, month) and the total match count, each with a pointsyeah.com link for
+     * exact dates. Cached previews, not live seat availability.
+     */
+    searchAwardFlights(args: PointsYeahFlightArgs): Promise<PointsYeahFlightSearch>;
+
+    /**
+     * Hotel award nights with points: the lowest cached points-per-night (and reference cash rate)
+     * at a `destination`, optionally filtered by hotel `programs` (hyatt, ihg, hilton, marriott,
+     * wyndhamhotels, choicehotels), `transferBank`, `month` or dates, Amex FHR only, or a points
+     * ceiling. Returns up to 3 hotels and the total match count, each with its PointsYeah
+     * award-calendar link.
+     */
+    searchAwardHotels(args: PointsYeahHotelArgs): Promise<PointsYeahHotelSearch>;
+
+    /**
+     * Searches PointsYeah's Points Insider articles — transfer bonuses, award charts, redemption
+     * sweet spots, credit card offers, loyalty news — by `query` (e.g. "Chase transfer bonus"),
+     * optionally in one `category`. Returns up to 3 articles with date, teaser and link.
+     */
+    searchInsiderGuides(args: PointsYeahGuideArgs): Promise<PointsYeahGuideSearch>;
   }
 }
 
@@ -633800,6 +634073,7 @@ interface BowmarkProviders {
   jasmine_dilucci: BowmarkProvider_jasmine_dilucci.Unit;
   jcrew: BowmarkProvider_jcrew.Unit;
   jennikayne: BowmarkProvider_jennikayne.Unit;
+  jibe: BowmarkProvider_jibe.Unit;
   joinhoney: BowmarkProvider_joinhoney.Unit;
   joybird: BowmarkProvider_joybird.Unit;
   joycefactorydirect: BowmarkProvider_joycefactorydirect.Unit;
@@ -634004,6 +634278,7 @@ interface BowmarkProviders {
   planning_inspectorate_ni: BowmarkProvider_planning_inspectorate_ni.Unit;
   platform_claude_com: BowmarkProvider_platform_claude_com.Unit;
   pointme: BowmarkProvider_pointme.Unit;
+  pointsyeah: BowmarkProvider_pointsyeah.Unit;
   polymarket: BowmarkProvider_polymarket.Unit;
   polytex: BowmarkProvider_polytex.Unit;
   poshmark: BowmarkProvider_poshmark.Unit;

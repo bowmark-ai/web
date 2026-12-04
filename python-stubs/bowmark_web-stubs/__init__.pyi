@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 2f48e34f7d4c847e0825cac8b973cd751cd1766ab7192749957b30786736a4b5
-# 103 capabilities, 1073 providers, 6692 typed functions, 20 refused.
+# Manifest version: 7c5a169185672b83d20b6bf1a26b560627ff0fa489b716341c5159f2c8c06ef1
+# 103 capabilities, 1075 providers, 6704 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -6838,6 +6838,46 @@ class Prv_alaskaair_AlaskaCity_Out(TypedDict):
     code: str
     stations: list[Prv_alaskaair_AlaskaCity_Out]
 
+class Prv_alaskaair_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_alaskaair_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_alaskaair_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_alaskaair_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_alaskaair_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_alaskaair_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_alaskaair_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_alaskaair_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_albertsons_AlbertsonsFindStoresArgs_In(TypedDict):
     zipcode: str
     radiusMiles: NotRequired[float]
@@ -11453,6 +11493,46 @@ class Prv_avis_AvisLocationDetail_Out_holidays_item_Out(TypedDict):
 class Prv_avis_AvisLocationDetail_Out_associatedLocation_u0_Out(TypedDict):
     mnemonic: str | None
     name: str | None
+
+class Prv_avis_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_avis_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_avis_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_avis_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_avis_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_avis_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_avis_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_avis_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_avocatparis_org_AvocatParisSearchQuery_In(TypedDict):
     name: NotRequired[str]
@@ -47100,6 +47180,31 @@ class Prv_huggingface_HuggingFaceProfile_Out_organizations_item_Out(TypedDict):
     name: str
     fullname: str | None
 
+class Prv_huggingface_HuggingFaceRepoPeopleArgs_In(TypedDict):
+    id: str
+    type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"]]
+    limit: NotRequired[float]
+
+class Prv_huggingface_HuggingFacePeopleList_Out(TypedDict):
+    subject: str
+    total: float | None
+    people: list[Prv_huggingface_HuggingFacePerson_Out]
+    nextCursor: str | None
+    truncated: bool
+
+class Prv_huggingface_HuggingFacePerson_Out(TypedDict):
+    name: str
+    kind: str
+    fullname: str | None
+    avatarUrl: str | None
+    isPro: bool | None
+    url: str
+
+class Prv_huggingface_HuggingFaceNamePeopleArgs_In(TypedDict):
+    name: str
+    limit: NotRequired[float]
+    cursor: NotRequired[str]
+
 class Prv_humana_directory_findProviders_query_u1_In(TypedDict):
     zip: str
     specialty: NotRequired[str]
@@ -51491,6 +51596,25 @@ class Prv_jennikayne_GiftCardLink_Out(TypedDict):
     cartUrl: str
     checkoutUrl: str
     deliveryTimeLeftToShopper: Literal[True]
+
+class Prv_jibe_JibeListOptions_In(TypedDict):
+    query: NotRequired[str]
+    maxJobs: NotRequired[float]
+
+class Prv_jibe_JibeBoard_Out(TypedDict):
+    boardUrl: str
+    total: float
+    jobs: list[Prv_jibe_JibeJob_Out]
+    warnings: list[str]
+
+class Prv_jibe_JibeJob_Out(TypedDict):
+    id: str
+    title: str
+    location: str | None
+    postedAt: str | None
+    employmentType: str | None
+    summary: str | None
+    url: str
 
 class Prv_joinhoney_HoneyGetStoreCouponsArgs_In(TypedDict):
     store: str
@@ -59196,6 +59320,7 @@ class Prv_meowdb_meowdbGamePage_Out(TypedDict):
 
 class Prv_meowdb_meowdbPage_Out(TypedDict):
     url: str
+    resolvedFrom: str | None
     title: str | None
     description: str | None
     headings: list[str]
@@ -70236,6 +70361,111 @@ class Prv_pointme_PointmeTransfer_Out(TypedDict):
     program: str
     programKey: str
     points: float
+
+Prv_pointsyeah_PointsYeahFlightArgs_In = TypedDict(
+    "Prv_pointsyeah_PointsYeahFlightArgs_In",
+    {
+    "to": str,
+    "from": NotRequired[str],
+    "month": NotRequired[str],
+    "startDate": NotRequired[str],
+    "endDate": NotRequired[str],
+    "date": NotRequired[str],
+    "cabin": NotRequired[Literal["Economy"] | Literal["Premium Economy"] | Literal["Business"] | Literal["First"] | Sequence[Literal["Economy"] | Literal["Premium Economy"] | Literal["Business"] | Literal["First"]]],
+    "programs": NotRequired[Sequence[str]],
+    "transferBank": NotRequired[Literal["Amex"] | Literal["Bilt"] | Literal["Capital One"] | Literal["Chase"] | Literal["Citi"] | Literal["WF"] | Literal["US Bank"] | Sequence[Literal["Amex"] | Literal["Bilt"] | Literal["Capital One"] | Literal["Chase"] | Literal["Citi"] | Literal["WF"] | Literal["US Bank"]]],
+    "nonstopOnly": NotRequired[bool],
+    "maxPoints": NotRequired[float],
+    "maxTaxUsd": NotRequired[float],
+    "sort": NotRequired[Literal["miles"] | Literal["tax"] | Literal["departure_date"] | Literal["-updated_at"]],
+    },
+)
+
+class Prv_pointsyeah_PointsYeahFlightSearch_Out(TypedDict):
+    resolvedOrigin: str | None
+    resolvedDestination: str | None
+    totalMatches: float
+    deals: list[Prv_pointsyeah_PointsYeahFlightDeal_Out]
+    referenceWindow: bool
+    note: str | None
+    searchUrl: str | None
+    relatedGuides: list[Prv_pointsyeah_PointsYeahGuideLink_Out]
+
+Prv_pointsyeah_PointsYeahFlightDeal_Out = TypedDict(
+    "Prv_pointsyeah_PointsYeahFlightDeal_Out",
+    {
+    "route": str,
+    "from": str,
+    "to": str,
+    "originCity": str | None,
+    "destinationCity": str | None,
+    "cabin": str,
+    "points": float,
+    "taxUsd": float | None,
+    "stops": float | None,
+    "program": str,
+    "transferPartners": list[str],
+    "travelMonth": str | None,
+    "url": str,
+    },
+)
+
+class Prv_pointsyeah_PointsYeahGuideLink_Out(TypedDict):
+    title: str
+    category: str | None
+    url: str
+
+class Prv_pointsyeah_PointsYeahHotelArgs_In(TypedDict):
+    destination: str
+    month: NotRequired[str]
+    startDate: NotRequired[str]
+    endDate: NotRequired[str]
+    programs: NotRequired[Sequence[Literal["hyatt"] | Literal["ihg"] | Literal["hilton"] | Literal["marriott"] | Literal["wyndhamhotels"] | Literal["choicehotels"]]]
+    transferBank: NotRequired[Literal["Amex"] | Literal["Bilt"] | Literal["Capital One"] | Literal["Chase"] | Literal["Citi"] | Literal["WF"] | Literal["US Bank"] | Sequence[Literal["Amex"] | Literal["Bilt"] | Literal["Capital One"] | Literal["Chase"] | Literal["Citi"] | Literal["WF"] | Literal["US Bank"]]]
+    fhrOnly: NotRequired[bool]
+    suiteOnly: NotRequired[bool]
+    maxPoints: NotRequired[float]
+    sort: NotRequired[Literal["points"] | Literal["cash"] | Literal["cpp"] | Literal["distance"]]
+
+class Prv_pointsyeah_PointsYeahHotelSearch_Out(TypedDict):
+    resolvedDestination: str | None
+    totalMatches: float
+    hotels: list[Prv_pointsyeah_PointsYeahHotel_Out]
+    referenceWindow: bool
+    note: str | None
+    searchUrl: str | None
+    relatedGuides: list[Prv_pointsyeah_PointsYeahGuideLink_Out]
+
+class Prv_pointsyeah_PointsYeahHotel_Out(TypedDict):
+    name: str
+    brand: str | None
+    city: str | None
+    program: str | None
+    pointsPerNight: float | None
+    cashPriceUsd: float | None
+    transferPartners: list[str]
+    roomType: str | None
+    fhr: bool
+    calendarUrl: str | None
+    listUrl: str | None
+
+class Prv_pointsyeah_PointsYeahGuideArgs_In(TypedDict):
+    query: str
+    category: NotRequired[Literal["deals"] | Literal["news"] | Literal["credit-cards"] | Literal["education"] | Literal["travel"] | Literal["product"] | Literal["airlines"] | Literal["hotels"] | Literal["perspective"] | Literal["mailbag"]]
+
+class Prv_pointsyeah_PointsYeahGuideSearch_Out(TypedDict):
+    query: str
+    totalMatches: float
+    guides: list[Prv_pointsyeah_PointsYeahGuide_Out]
+    fallbackRecommendations: bool
+    searchUrl: str | None
+
+class Prv_pointsyeah_PointsYeahGuide_Out(TypedDict):
+    title: str
+    category: str | None
+    published: str | None
+    teaser: str | None
+    url: str
 
 class Prv_polymarket_polymarketMarket_Out(TypedDict):
     slug: str
@@ -108405,6 +108635,18 @@ class Prv_alaskaair(Protocol):
         array means alaskaair.com matched nothing.
         """
 
+    async def signup(self, args: Any, /) -> Prv_alaskaair_signup_return_u0_Out | Prv_alaskaair_signup_return_u1_Out | Prv_alaskaair_signup_return_u2_Out | Prv_alaskaair_signup_return_u3_Out:
+        """Makes a NEW Alaska Airlines account with the person's own email and password, in a
+        session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only
+        the person has; continue with `confirmSignup` in the same session. Ends `signed_up` with
+        the login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_alaskaair_confirmSignup_return_u0_Out | Prv_alaskaair_confirmSignup_return_u1_Out | Prv_alaskaair_confirmSignup_return_u2_Out | Prv_alaskaair_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_albertsons(Protocol):
     """Albertsons grocery (US): find a store by ZIP, read its weekly ad, and list every deal
     across its live flyers. Same platform as Safeway.
@@ -110701,6 +110943,18 @@ class Prv_avis(Protocol):
         holiday schedule, the after-hours sibling (`associatedLocation`), and the full set of
         service flags (24h drop-off, key drop, self-service kiosk, corporate, free pickup,
         truck, Avis First).
+        """
+
+    async def signup(self, args: Any, /) -> Prv_avis_signup_return_u0_Out | Prv_avis_signup_return_u1_Out | Prv_avis_signup_return_u2_Out | Prv_avis_signup_return_u3_Out:
+        """Makes a NEW Avis account with the person's own email and password, in a session. Pauses
+        with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+        continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved
+        and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_avis_confirmSignup_return_u0_Out | Prv_avis_confirmSignup_return_u1_Out | Prv_avis_confirmSignup_return_u2_Out | Prv_avis_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_avocatparis_org(Protocol):
@@ -128842,6 +129096,27 @@ class Prv_huggingface(Protocol):
         getOrganization("huggingface").
         """
 
+    async def listRepoLikers(self, args: Prv_huggingface_HuggingFaceRepoPeopleArgs_In, /) -> Prv_huggingface_HuggingFacePeopleList_Out:
+        """The users who liked a model, dataset or Space, in one list (no paging; `limit` up to
+        5000, default 500, `truncated` says more were cut). Example: listRepoLikers({ id:
+        "openai-community/gpt2", limit: 100 }).
+        """
+
+    async def listOrganizationMembers(self, args: str | Prv_huggingface_HuggingFaceNamePeopleArgs_In, /) -> Prv_huggingface_HuggingFacePeopleList_Out:
+        """The public members of an organisation. Example: listOrganizationMembers({ name:
+        "huggingface" }).
+        """
+
+    async def listUserFollowers(self, args: str | Prv_huggingface_HuggingFaceNamePeopleArgs_In, /) -> Prv_huggingface_HuggingFacePeopleList_Out:
+        """A user's followers, 500 a page; pass the returned `nextCursor` as `cursor` for the next
+        page. Example: listUserFollowers({ name: "julien-c", limit: 100 }).
+        """
+
+    async def listUserFollowing(self, args: str | Prv_huggingface_HuggingFaceNamePeopleArgs_In, /) -> Prv_huggingface_HuggingFacePeopleList_Out:
+        """The users a user follows, 500 a page; pass `nextCursor` as `cursor` for the next page.
+        Example: listUserFollowing("julien-c").
+        """
+
 class Prv_humana_directory(Protocol):
     """Doctors and other practitioners in Humana's network near a US ZIP code, from Humana's
     public CMS provider directory: name, specialty, office address, phone and NPI
@@ -130930,6 +131205,19 @@ class Prv_jennikayne(Protocol):
         TIME and pay. THROWS on an unknown amount, an invalid email, a malformed date, or a
         timezone the store does not offer — call getGiftCardOptions first to see the live
         choices. Builds the link only; nothing is purchased or charged here.
+        """
+
+class Prv_jibe(Protocol):
+    """Open jobs on a company's own iCIMS Universal Careers site (WakeMed, Tanner, UC Irvine,
+    FirstHealth and others, the pages under /careers-home) — title, location, posted date
+    and apply link, live off the site's own public JSON route.
+    """
+
+    async def listJobs(self, company: str, options: Prv_jibe_JibeListOptions_In, /) -> Prv_jibe_JibeBoard_Out:
+        """Open jobs on one iCIMS Universal Careers site, live, 100 a page until `maxJobs` (default
+        500). `company` is the careers-site URL ("https://jobs.wakemed.org/careers-home/jobs");
+        `query` is the site's keyword search. Throws, caller-fixable, when the host is not such
+        a site.
         """
 
 class Prv_joinhoney(Protocol):
@@ -135175,16 +135463,23 @@ class Prv_meowdb(Protocol):
         slug feeds listGamePages.
         """
 
-    async def listGamePages(self, game: str, /) -> list[Prv_meowdb_meowdbGamePage_Out]:
-        """Lists the pages of one game's database on meowdb.com (e.g. game "dave-the-diver": fish,
-        dishes, codes, …) from the site's own /db/sitemap.xml, each with its url and section.
-        Pass a game slug from listGames; the url feeds getPage.
+    async def listGamePages(self, game: str, section: str, /) -> list[Prv_meowdb_meowdbGamePage_Out]:
+        """Lists every page of one game's database on meowdb.com from the site's own sitemap, each
+        with its url and section — for MapleStory Classic ("msclassic") that is ~8,600 pages:
+        items, monsters, maps, NPCs, quests, classes, every skill ("skills/thief/lucky-seven"),
+        formulas and guides. Pass a slug from listGames and, optionally, a section to keep only
+        it and its sub-pages ("skills", "guides"). The url feeds getPage.
         """
 
     async def getPage(self, url: str, /) -> Prv_meowdb_meowdbPage_Out:
-        """Reads one meowdb.com page by url or path (e.g. "/db/dave-the-diver/fish") and returns
-        its title, meta description, headings and body text (capped at 20,000 characters).
-        THROWS if the page does not exist or names another host.
+        """Reads one meowdb.com page by url or path (e.g. "/msclassic/skills/thief/lucky-seven",
+        "/db/dave-the-diver/fish") and returns its title, meta description, headings and
+        main-content text (capped at 20,000 characters). Forgiving about the path:
+        "/db/msclassic/…" and "/msclassic/…" both work, a skill without its class
+        ("/msclassic/skills/lucky-seven") or by meowdb's own skill id
+        ("/msclassic/skills/4001003") resolves to its page, and `resolvedFrom` says when it did.
+        THROWS only when the site answers "Page not found" on every route tried, or the url
+        names another host.
         """
 
 class Prv_mercari(Protocol):
@@ -140539,6 +140834,37 @@ class Prv_pointme(Protocol):
         that route (its date is returned); a route with no cached search (not searched lately,
         or not a route it knows) returns cached: false. Dates from today to 60 days ahead.
         Read-only, one passenger.
+        """
+
+class Prv_pointsyeah(Protocol):
+    """PointsYeah — award travel search: which miles/points programs (40+ airline and hotel
+    loyalty programs, transferable from Chase, Amex, Citi, Capital One, Bilt…) book a flight
+    or hotel and for how many points, plus Points Insider guides. Read-only cached previews
+    through PointsYeah's own MCP; each row links to pointsyeah.com for exact dates.
+    """
+
+    async def searchAwardFlights(self, args: Prv_pointsyeah_PointsYeahFlightArgs_In, /) -> Prv_pointsyeah_PointsYeahFlightSearch_Out:
+        """Award flights with miles/points: the cheapest cached award prices from `from` to `to`
+        (airport, metro, city, country, continent or "Anywhere"), optionally for a `month`
+        (YYYY-MM) or `startDate`/`endDate`, `cabin`, loyalty `programs` (airline codes like
+        "UA", "AC") or the `transferBank` whose points you hold. Returns up to 3 deals (points,
+        taxes, program, transfer partners, month) and the total match count, each with a
+        pointsyeah.com link for exact dates. Cached previews, not live seat availability.
+        """
+
+    async def searchAwardHotels(self, args: Prv_pointsyeah_PointsYeahHotelArgs_In, /) -> Prv_pointsyeah_PointsYeahHotelSearch_Out:
+        """Hotel award nights with points: the lowest cached points-per-night (and reference cash
+        rate) at a `destination`, optionally filtered by hotel `programs` (hyatt, ihg, hilton,
+        marriott, wyndhamhotels, choicehotels), `transferBank`, `month` or dates, Amex FHR only,
+        or a points ceiling. Returns up to 3 hotels and the total match count, each with its
+        PointsYeah award-calendar link.
+        """
+
+    async def searchInsiderGuides(self, args: Prv_pointsyeah_PointsYeahGuideArgs_In, /) -> Prv_pointsyeah_PointsYeahGuideSearch_Out:
+        """Searches PointsYeah's Points Insider articles — transfer bonuses, award charts,
+        redemption sweet spots, credit card offers, loyalty news — by `query` (e.g. "Chase
+        transfer bonus"), optionally in one `category`. Returns up to 3 articles with date,
+        teaser and link.
         """
 
 class Prv_polymarket(Protocol):
@@ -157818,6 +158144,7 @@ class BowmarkProviders(Protocol):
     jasmine_dilucci: Prv_jasmine_dilucci
     jcrew: Prv_jcrew
     jennikayne: Prv_jennikayne
+    jibe: Prv_jibe
     joinhoney: Prv_joinhoney
     joybird: Prv_joybird
     joycefactorydirect: Prv_joycefactorydirect
@@ -158022,6 +158349,7 @@ class BowmarkProviders(Protocol):
     planning_inspectorate_ni: Prv_planning_inspectorate_ni
     platform_claude_com: Prv_platform_claude_com
     pointme: Prv_pointme
+    pointsyeah: Prv_pointsyeah
     polymarket: Prv_polymarket
     polytex: Prv_polytex
     poshmark: Prv_poshmark

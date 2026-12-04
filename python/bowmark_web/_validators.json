@@ -1,5 +1,5 @@
 {
-  "version": "2f48e34f7d4c847e0825cac8b973cd751cd1766ab7192749957b30786736a4b5",
+  "version": "7c5a169185672b83d20b6bf1a26b560627ff0fa489b716341c5159f2c8c06ef1",
   "units": {
     "address_validation": {
       "defs": {
@@ -13951,13 +13951,33 @@
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
         "getFeatures": "1925fb8f349bf397",
         "getTravelAdvisories": "d401739425eff2c9",
         "listAirports": "afa7efe184d0a90a",
-        "searchCities": "e4b5fb5b90f17cb6"
+        "searchCities": "e4b5fb5b90f17cb6",
+        "signup": "5dde17a2b99d001c",
+        "confirmSignup": "8b97da98c20db736"
       }
     },
     "providers.albertsons": {
@@ -24084,11 +24104,31 @@
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
         "searchLocations": "f06d45d956c23808",
-        "getLocation": "5da1c23d2610b658"
+        "getLocation": "5da1c23d2610b658",
+        "signup": "c5c8f08d3a7517c2",
+        "confirmSignup": "9a20d3c825298b91"
       }
     },
     "providers.avocatparis_org": {
@@ -99772,6 +99812,32 @@
             }
           ]
         },
+        "HuggingFaceNamePeopleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "cursor",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "HuggingFaceProfileArgs": {
           "k": "object",
           "props": [
@@ -99881,6 +99947,46 @@
               "name": "recursive",
               "schema": {
                 "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HuggingFaceRepoPeopleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "model"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "dataset"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "space"
+                  }
+                ]
               },
               "optional": true
             },
@@ -100433,30 +100539,98 @@
             },
             "optional": false
           }
+        ],
+        "listRepoLikers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFaceRepoPeopleArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listOrganizationMembers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "HuggingFaceNamePeopleArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listUserFollowers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "HuggingFaceNamePeopleArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listUserFollowing": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "HuggingFaceNamePeopleArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "listTrendingModels": "123f0d5179ab746e",
-        "searchModels": "58f097ded4b712dd",
-        "getModel": "ffcba90f60a3d3a0",
-        "searchDatasets": "96009eff6250b088",
-        "listTrendingDatasets": "450b847a21b75247",
-        "getDataset": "5cb4c61e236b6947",
-        "listDatasetSplits": "f707692dfc6da2c8",
-        "previewDatasetRows": "b715916db2b76871",
-        "searchDatasetRows": "67e3873b8e683cef",
-        "searchSpaces": "34539760ac60c34e",
-        "listTrendingSpaces": "06a75fdb727d1934",
-        "getSpace": "728dff1928867891",
-        "quickSearch": "3a0df62a2b8bf09b",
-        "listTasks": "0dcf8fc00fcfa955",
-        "listRepoFiles": "feca8a9a8bb4f9fc",
-        "getRepoFile": "df8c08f9199c9e05",
-        "listRepoCommits": "fb8d4721d283da67",
-        "listDiscussions": "79c3c0b29b229274",
-        "getDiscussion": "17cab75bd94414f4",
-        "getUser": "5001715c49cf18d6",
-        "getOrganization": "5001715c49cf18d6"
+        "listTrendingModels": "97d69e1f761f1b0a",
+        "searchModels": "630d41ff18525aec",
+        "getModel": "c0a8c7939f3f9084",
+        "searchDatasets": "bee6c7199d8421a8",
+        "listTrendingDatasets": "5ff26ec3d91e673d",
+        "getDataset": "37439f5f66f50d0f",
+        "listDatasetSplits": "0ab308af513a80d3",
+        "previewDatasetRows": "7b1dcfce9e169eb6",
+        "searchDatasetRows": "f79209111975382c",
+        "searchSpaces": "40781900f2e306fe",
+        "listTrendingSpaces": "bf5fb7b596a915ef",
+        "getSpace": "af2095ccbe9d969b",
+        "quickSearch": "4f93955d293d1f8d",
+        "listTasks": "602c8dfb6bf8441e",
+        "listRepoFiles": "e68ca8c4533e3671",
+        "getRepoFile": "b00f4a0f26d29a53",
+        "listRepoCommits": "0ff7d7aee3434436",
+        "listDiscussions": "91d6945d3f089baa",
+        "getDiscussion": "04f9559f69457c8a",
+        "getUser": "7316769c91787239",
+        "getOrganization": "7316769c91787239",
+        "listRepoLikers": "570bcafc0668b5e0",
+        "listOrganizationMembers": "e7b31770657e1f57",
+        "listUserFollowers": "e7b31770657e1f57",
+        "listUserFollowing": "e7b31770657e1f57"
       }
     },
     "providers.humana_directory": {
@@ -110454,6 +110628,51 @@
       "digests": {
         "getGiftCardOptions": "05b5380154194d4b",
         "buildGiftCardLink": "4a1935a789da179f"
+      }
+    },
+    "providers.jibe": {
+      "defs": {
+        "JibeListOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxJobs",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listJobs": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "JibeListOptions"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listJobs": "d8992c041dc00a23"
       }
     },
     "providers.joinhoney": {
@@ -129298,6 +129517,13 @@
               "k": "string"
             },
             "optional": false
+          },
+          {
+            "name": "section",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
           }
         ],
         "getPage": [
@@ -129311,9 +129537,9 @@
         ]
       },
       "digests": {
-        "listGames": "0351a39639d15268",
-        "listGamePages": "d8a1c2e078c1321c",
-        "getPage": "3c9361a4989a6e7d"
+        "listGames": "b9a6fbe7f7670a80",
+        "listGamePages": "615b2c150ea93090",
+        "getPage": "a2921ac311220683"
       }
     },
     "providers.mercari": {
@@ -154456,6 +154682,521 @@
       },
       "digests": {
         "searchAwards": "bcf3449bb0d98169"
+      }
+    },
+    "providers.pointsyeah": {
+      "defs": {
+        "PointsYeahFlightArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "to",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "from",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "month",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "startDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "endDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "cabin",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "Economy"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Premium Economy"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Business"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "First"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "union",
+                      "of": [
+                        {
+                          "k": "literal",
+                          "v": "Economy"
+                        },
+                        {
+                          "k": "literal",
+                          "v": "Premium Economy"
+                        },
+                        {
+                          "k": "literal",
+                          "v": "Business"
+                        },
+                        {
+                          "k": "literal",
+                          "v": "First"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "programs",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "transferBank",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "Amex"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Bilt"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Capital One"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Chase"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Citi"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "WF"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "US Bank"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "union",
+                      "of": [
+                        {
+                          "k": "literal",
+                          "v": "Amex"
+                        },
+                        {
+                          "k": "literal",
+                          "v": "Bilt"
+                        },
+                        {
+                          "k": "literal",
+                          "v": "Capital One"
+                        },
+                        {
+                          "k": "literal",
+                          "v": "Chase"
+                        },
+                        {
+                          "k": "literal",
+                          "v": "Citi"
+                        },
+                        {
+                          "k": "literal",
+                          "v": "WF"
+                        },
+                        {
+                          "k": "literal",
+                          "v": "US Bank"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "nonstopOnly",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPoints",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxTaxUsd",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "miles"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "tax"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "departure_date"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "-updated_at"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
+        "PointsYeahGuideArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "deals"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "news"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "credit-cards"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "education"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "travel"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "product"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "airlines"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "hotels"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "perspective"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "mailbag"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
+        "PointsYeahHotelArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "destination",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "month",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "startDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "endDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "programs",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "union",
+                  "of": [
+                    {
+                      "k": "literal",
+                      "v": "hyatt"
+                    },
+                    {
+                      "k": "literal",
+                      "v": "ihg"
+                    },
+                    {
+                      "k": "literal",
+                      "v": "hilton"
+                    },
+                    {
+                      "k": "literal",
+                      "v": "marriott"
+                    },
+                    {
+                      "k": "literal",
+                      "v": "wyndhamhotels"
+                    },
+                    {
+                      "k": "literal",
+                      "v": "choicehotels"
+                    }
+                  ]
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "transferBank",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "Amex"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Bilt"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Capital One"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Chase"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Citi"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "WF"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "US Bank"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "union",
+                      "of": [
+                        {
+                          "k": "literal",
+                          "v": "Amex"
+                        },
+                        {
+                          "k": "literal",
+                          "v": "Bilt"
+                        },
+                        {
+                          "k": "literal",
+                          "v": "Capital One"
+                        },
+                        {
+                          "k": "literal",
+                          "v": "Chase"
+                        },
+                        {
+                          "k": "literal",
+                          "v": "Citi"
+                        },
+                        {
+                          "k": "literal",
+                          "v": "WF"
+                        },
+                        {
+                          "k": "literal",
+                          "v": "US Bank"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "fhrOnly",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "suiteOnly",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPoints",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "points"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "cash"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "cpp"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "distance"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchAwardFlights": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PointsYeahFlightArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchAwardHotels": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PointsYeahHotelArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchInsiderGuides": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PointsYeahGuideArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchAwardFlights": "26d3005d2ac998ea",
+        "searchAwardHotels": "2a90b61858fc5932",
+        "searchInsiderGuides": "ab45fd0e6fb68a39"
       }
     },
     "providers.polymarket": {
