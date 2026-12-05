@@ -1,5 +1,5 @@
 {
-  "version": "276e938ee416dacb8812f6833bfdc7d3c83214501ce0484862d880486e379e17",
+  "version": "66fe3f73359f23757e2f846d1809388a9666599c5a6089ceba94bd8b461d5be7",
   "units": {
     "address_validation": {
       "defs": {
@@ -67933,6 +67933,185 @@
         "confirmSignup": "00ae054654a14605"
       }
     },
+    "providers.dropcatch": {
+      "defs": {
+        "GetBidHistoryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "auctionId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "size",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GetDomainArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "auctionId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchAuctionsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "recordType",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "Pending Delete"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "PreRelease"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "PrivateSeller"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Dropped"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "tld",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "withBids",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "endingToday",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "sortBy",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "descending",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "size",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchAuctions": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchAuctionsArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getDomain": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetDomainArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getBidHistory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetBidHistoryArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchAuctions": "ac9e989b285c1c70",
+        "getDomain": "5c9f8e2c66995625",
+        "getBidHistory": "05cda483b48ad0bd"
+      }
+    },
     "providers.druni": {
       "defs": {},
       "functions": {
@@ -116749,6 +116928,93 @@
             }
           ]
         },
+        "KenkoBookAppointmentArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "urlPrefix",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "regionId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "centerId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "appointmentId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "facilityId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "appointmentName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "startsAt",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "KenkoBookClassArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "urlPrefix",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "regionId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "className",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "startsAt",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "KenkoBookingsQuery": {
           "k": "object",
           "props": [
@@ -117264,6 +117530,36 @@
             "optional": true
           }
         ],
+        "bookClass": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "KenkoBookClassArgs"
+            },
+            "optional": false
+          }
+        ],
+        "joinWaitlist": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "KenkoBookClassArgs"
+            },
+            "optional": false
+          }
+        ],
+        "bookAppointment": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "KenkoBookAppointmentArgs"
+            },
+            "optional": false
+          }
+        ],
         "cancelBooking": [
           {
             "name": "booking",
@@ -117422,25 +117718,28 @@
         ]
       },
       "digests": {
-        "findStudio": "162951fe66129a10",
-        "listClasses": "615a6dec9a6febde",
-        "listInstructors": "6ba983a4047dbacc",
-        "listScheduleFilters": "ee5e28d4586e33f6",
-        "getClassSpots": "4755515395fcb824",
-        "getClass": "6aa0f62321219a11",
-        "listPricing": "c8625c09e8849d2f",
-        "listGiftCards": "07cbbaf95b27a196",
-        "listAppointmentTypes": "cb52743608020d93",
-        "getAppointmentAvailability": "edb88f0d0050ed3e",
-        "listProducts": "bbeb8ca1f11f09b9",
-        "getMyProfile": "937850211ad76a08",
-        "updateMyProfile": "4bcf046a8623c80d",
-        "cancelBooking": "5322627d464fa8cc",
-        "cancelMembership": "78676ba66558ef9d",
-        "pauseMembership": "4860df440caf3de3",
-        "listMyBookings": "428956608b37592e",
-        "listMyMemberships": "bcbd48ff9e1395f4",
-        "listMyPurchases": "bcbd48ff9e1395f4"
+        "findStudio": "f006b50194fb7954",
+        "listClasses": "b5ae2935f46e3582",
+        "listInstructors": "59fd7f0112772006",
+        "listScheduleFilters": "c5fb6b495c093ad8",
+        "getClassSpots": "f95935404c0accdc",
+        "getClass": "496ac78522c25331",
+        "listPricing": "72f3d7613a6fb0c1",
+        "listGiftCards": "5d1900f5f3755f83",
+        "listAppointmentTypes": "bb794e5d4bd8423e",
+        "getAppointmentAvailability": "639521364205de04",
+        "listProducts": "f11a60b5ee05adb6",
+        "getMyProfile": "0db0deaf5003bb6a",
+        "updateMyProfile": "b41ffc7da7365e01",
+        "bookClass": "c77c1372d47f42a7",
+        "joinWaitlist": "c77c1372d47f42a7",
+        "bookAppointment": "011ed79a549a2ecb",
+        "cancelBooking": "2973409361fc4825",
+        "cancelMembership": "376a4aded2d1cf2e",
+        "pauseMembership": "c73ba486d489da1a",
+        "listMyBookings": "5b22a56106d4f3a5",
+        "listMyMemberships": "e50713d08b5c6bdc",
+        "listMyPurchases": "e50713d08b5c6bdc"
       }
     },
     "providers.kick": {
@@ -221246,6 +221545,16 @@
             "optional": false
           }
         ],
+        "getDiscounts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "WellnesslivingListLocationsArgs"
+            },
+            "optional": false
+          }
+        ],
         "getPromotions": [
           {
             "name": "args",
@@ -221288,18 +221597,19 @@
         ]
       },
       "digests": {
-        "listKnownBusinesses": "e35f0fbcd50316fc",
-        "listLocations": "e27da78231724a76",
-        "getLocationDetails": "f59ccfc0f70ac221",
-        "listScheduleClasses": "b743040c772a2c7c",
-        "searchClasses": "9ba982ee1d7f005e",
-        "getLocationInfo": "e02fe1e607b93bb2",
-        "getLocationSchedule": "e87cae516289ee49",
-        "getInstructors": "f0133c4fffe53162",
-        "getPromotions": "bda0b4d656e17e67",
-        "getClassTypes": "a9c3a89febf8d3c0",
-        "getClassDetails": "dd64e8744220e150",
-        "getClassCapacity": "6d005cee73368667"
+        "listKnownBusinesses": "12d16755ac432744",
+        "listLocations": "3b175df1ac7c7ac4",
+        "getLocationDetails": "df3f8b02d1702cb0",
+        "listScheduleClasses": "505fb2afcaa190d1",
+        "searchClasses": "d72e40c52a57a6e0",
+        "getLocationInfo": "75797a72a2f9f567",
+        "getLocationSchedule": "cc0b38b79429b684",
+        "getInstructors": "3ebaf55d8ba47511",
+        "getDiscounts": "bd723e07747db010",
+        "getPromotions": "baec4f6fdba1cbac",
+        "getClassTypes": "c297d819691afec1",
+        "getClassDetails": "ba7dda0d9c9cd287",
+        "getClassCapacity": "c3f17cb58ee20979"
       }
     },
     "providers.wellsfargo": {

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,760 sites, generated 2026-12-05.
+# Every website Bowmark covers and the functions it has: 156,767 sites, generated 2026-12-05.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -649,6 +649,7 @@
 = 3572cd45 getQuoteOptions listLuggageTypes
 = 357f4ac8 search_products#b13c099f
 = 35886517 subscribe-newsletter#d3a6102c
+= 35a25173 getBidHistory getDomain searchAuctions
 = 35ae4319 agenda#6d6d0310 anadir_al_carrito#182a0325 buscar_libros#aa9f181a carrito#daea6ffc enlace_de_pago#daea6ffc ficha_libro#7e0d75bc librerias#daea6ffc mas_vendidos#167414f5 mi_cuenta#daea6ffc mis_pedidos#daea6ffc quitar_del_carrito#415c5252 recomendaciones_libreras#8cb77a5f
 = 35b8a661 get_elioplus_overview#284d9314 get_prometheon_company#df8d7b09 get_prometheon_partner_deal#50617c95 get_prometheon_tender#b2fbf210 search_elioplus_directory#d4b35639 search_prometheon_companies#076ec347 search_prometheon_partner_deals#fbfd29cc search_prometheon_tenders#6c1d358a
 = 35ca38bf help#6579a11e
@@ -1334,7 +1335,6 @@
 = 6dec75e4 convert_model#5e3653da find_formats#12d11215 upload_file#d2e44690 view_model#44b84c15
 = 6e15c119 findNearbyRetailers getProduct listProducts
 = 6e163dc5 browseCategory browseSection browseTopic getArticle getAuthor getBracketCity getCrossword getMagazineIssue getNewsletter getNewsletterIssue getPodcast getProject getRabbithole getRelatedArticles listComments listEvents listGames listHeadlines listLatestArticles listMagazineIssues listMostPopular listNarratedArticles listNewsletters listPhotoStories listPodcasts listProjects listSections searchArticles searchAuthors
-= 6e31198d cancelBooking cancelMembership findStudio getAppointmentAvailability getClass getClassSpots getMyProfile listAppointmentTypes listClasses listGiftCards listInstructors listMyBookings listMyMemberships listMyPurchases listPricing listProducts listScheduleFilters pauseMembership updateMyProfile
 = 6e3719b5 ai_create_document#033a76fa ai_edit_document#8fab488e ai_rewrite_document#8fab488e create_document#0baec5c5 get_document#8578f394 get_document_generation#c1faefd6 get_public_template#5396e4df get_user_profile#fc4ff621 list_chats#c6c66613 list_documents#d27427ca list_organization_documents#7cc94939 list_project_documents#d922bb73 list_projects#48410141 list_public_templates#fc4ff621 list_templates#44262ba1 list_user_organizations#fbf8dfed search_chats#ec8ea30e search_documents#9829d22c update_document#66309ab8
 = 6e7430fc get_cinento_guide#daea6ffc
 = 6e94a511 ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getConfigurator get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listBlindStyles lookup_catalog#1b7541e7 priceConfiguration search_catalog#00f04bbe update_cart#e19c1555 update_checkout#7c15eb83
@@ -1533,6 +1533,7 @@
 = 7df7ea48 read_public_profile#9eb55ab7 read_public_profiles_batch#f6807f4f search_public_profiles#ee1da4d8
 = 7e02970b get_job_details#0bac0fae search_jobs#da886cbb
 = 7e15f171 findHotels getDeals getHonorsPrograms getHotelDetails getHotelReviews getReservation search
+= 7e1e9c1f bookAppointment bookClass cancelBooking cancelMembership findStudio getAppointmentAvailability getClass getClassSpots getMyProfile joinWaitlist listAppointmentTypes listClasses listGiftCards listInstructors listMyBookings listMyMemberships listMyPurchases listPricing listProducts listScheduleFilters pauseMembership updateMyProfile
 = 7e71b395 list_pages#a6449078 read_page#b2814ef5 search_docs#da495242
 = 7ed6471d create_view#914c26ce export_to_excalidraw#4f15a097 read_checkpoint#5a61920f read_me#a6449078 save_checkpoint#9c38b7e4
 = 7efad58b direct_from_midrex_signup_11d14c1#ce8629cd
@@ -1754,7 +1755,6 @@
 = 900d2fe0 search_vehicles_cruz#e69841db
 = 9020e68a clone_voice_tts#d8aa4b9e colorize_photo#63ec303d convert_text_style#72d0e020 convert_to_markdown#551ae273 count_text#7419afa1 decode_blind_watermark#469b7c25 detect_language#7d44b6fb embed_blind_watermark#17f87e5f extract_tables#5af480f8 generate_subtitles#24e2526e ocr_image#5af480f8 pdf_to_markdown_then_translate#3bbfc8cb separate_stems#b17e8ae8 text_to_sound_effect#b8ae5383 text_to_speech#4356b1dc transcribe_audio#34a83dcb translate_document#4ab9bec6 translate_image#feff4d46 translate_subtitle#561001ac translate_text#78c9f5d9 upscale_image#3f34b316
 = 90457b45 getAvailableSlots getStoreAppointmentTypes listStores
-= 904e5adb getClassCapacity getClassDetails getClassTypes getInstructors getLocationDetails getLocationInfo getLocationSchedule getPromotions listKnownBusinesses listLocations listScheduleClasses searchClasses
 = 9051f72b add_to_cart#1ddeb8a6 create_guest_cart#08fce1e8 get_cart#08fce1e8 get_product#4164768d list_payment_methods#08fce1e8 list_shipping_methods#08fce1e8 place_order#08fce1e8 remove_from_cart#b80410ab search_products#586e0167 set_billing_address#81fc6272 set_guest_email#f973368f set_shipping_address#81fc6272 set_shipping_method#34f41e94 set_shop_context#08fce1e8
 = 905cc588 addToCart addToFavorites bookPlanningAppointment findStores getAccessoryRecommendations getCart getDeliveryOptions getFamilyMembership getProduct getProductAvailability getProductDocuments getProductRatings getProductReviews getProfile getPurchase listCategories listCategoryProducts listFamilyOffers listFavorites listInspiration listNewProducts listOffers listPurchases lookupOrder removeFromCart removeFromFavorites searchProducts searchSupportArticles suggestSearchTerms updateCartItem updateProfile
 = 9090fd90 add_to_cart#b2761fa8 get_cart#d5b3137a get_deal#e577354f get_local_listing#e577354f get_local_listing_categories#66d89d16 get_local_listing_filters#8feb2b6d get_menu_item#2e87d419 get_my_order#fc69ef00 get_my_profile#daea6ffc get_restaurant#734c1f6b list_menu_items#239eaa1e list_my_addresses#3c1ef227 list_my_coupons#add19a40 list_my_orders#9f2ca640 publish_ui_events#db2487bc remove_cart_item#631cd5c3 search_deals#8c287634 search_local_listings#2df9cb47 search_restaurants#3fbd2193 select_market_context#21d0abcb show_cart#d5b3137a show_menu_item#2e87d419 show_menu_items#239eaa1e show_my_addresses#3c1ef227 show_my_coupons#add19a40 show_my_order#fc69ef00 show_my_orders#9f2ca640 show_my_profile#daea6ffc show_restaurant#734c1f6b show_restaurants#3fbd2193 update_cart_item_quantity#f85d7eb4
@@ -2555,6 +2555,7 @@
 = d5389507 getDoc getExtensionStats listDocPages searchExtensions
 = d53d6024 getDoc listDocPages
 = d557387f search_services#0500393d
+= d561c3dd getClassCapacity getClassDetails getClassTypes getDiscounts getInstructors getLocationDetails getLocationInfo getLocationSchedule getPromotions listKnownBusinesses listLocations listScheduleClasses searchClasses
 = d56bec39 get_entity#bc67adab get_relations#5323e3fe list_entities#297335d7 list_kinds#99a82ecf search#b14f8dc7
 = d58adbfb meli_category_detail#44ff5fce meli_category_explorer#e576eda8 meli_market_rankings#d6781f13 meli_publication_explorer#74a38f9c meli_search_trends_rankings#0858f904 nubi_category_forecast#c3d0c35a nubi_category_market_size#71bb4e06 nubi_category_market_structure#71bb4e06 nubi_competition_publication_detail#4f25c510 nubi_competition_publication_evolution#3a55bbee nubi_competition_publication_group_members#d7885e7d nubi_competition_publication_group_metrics#9c3dba52 nubi_competition_publication_groups#3182fd08 nubi_competition_publication_log#f179489a nubi_competition_seller_evolution#d1da3c87 nubi_competition_seller_group_members#506dc059 nubi_competition_seller_group_metrics#c40e84ba nubi_competition_seller_groups#3182fd08 nubi_competition_seller_items#e147a467 nubi_competition_seller_metrics#bc97120c nubi_evaluate_categories#ab07374c nubi_seller_growth#8f7ae7a0 nubi_seller_info#e7d63dd6 nubi_seller_publications#8040df0e nubi_seller_ranking#5d232905 nubi_user_feedback#6484771a nubi_user_info#baf82062
 = d5a339f9 aggregate_funding_by_tags#bf30881d analyze_closed_company_cohort#4737e03d count_closed_companies#5b6faaa0 count_companies#2e3a85da get_company_funding_events#fb34257f get_company_profile#27079053 get_investor_profile#4ba9908a get_lookup_options#97889f90 get_person_profile#5ae47c4b rank_companies_by_funding#d347aaa4 resolve_companies#5a5065bb search_closed_companies#e28fd734 search_companies#262aec84 search_company_investment_cases#25d27a9f search_events#95b60d12 search_fa_cases#ecb18754 search_investor_cases#ab57ee51 search_investors#e033500f search_newsletters#339660a8 search_people#f0541301 search_person_investment_cases#75770e9c search_tags#a33aa10f
@@ -51882,6 +51883,7 @@ appsimo6.myshopify.com	61e64875
 appsimo9.myshopify.com	61e64875
 appso.myshopify.com	a9af6443
 appsonrent-1.myshopify.com	a9af6443
+appstro.dev	da39a3ee
 appsumo-merch.myshopify.com	a9af6443
 apptechstudios.com	bb34c1bd
 apptest-44.myshopify.com	61e64875
@@ -57887,6 +57889,7 @@ bijouxcarmelle.myshopify.com	a9af6443
 bijouxdemimi.com	8b50d914
 bijula.ro	a9af6443
 bijuteriiplacate.ro	da39a3ee
+bikanervala.com	da39a3ee
 bike-addict.co.za	da39a3ee
 bike-boom.myshopify.com	a9af6443
 bike-mailorder.com	4479a458
@@ -74629,6 +74632,7 @@ drop-n-fill.myshopify.com	a9af6443
 drop-shop.mx	37007769
 dropbox.com	8fac2017
 dropbucket.myshopify.com	a9af6443
+dropcatch.com	35a25173
 dropclockclub.com	bb34c1bd
 dropcommerce-pets.myshopify.com	a9af6443
 dropcowboy.com	9cd54212
@@ -86443,7 +86447,7 @@ goji.ma	4479a458
 gojira.co.uk	bb34c1bd
 gojute.myshopify.com	a9af6443
 gokartsusa.biz	4479a458
-gokenko.com	6e31198d
+gokenko.com	7e1e9c1f
 goklanitrader.com	bb34c1bd
 gokrazywireless-store.myshopify.com	a9af6443
 gokulsantol.com	da39a3ee
@@ -92064,6 +92068,7 @@ houseofniav.com	da39a3ee
 houseofniche.nl	da39a3ee
 houseofnomigifts.myshopify.com	a9af6443
 houseofolsha.com	bb34c1bd
+houseofpepsico.com	da39a3ee
 houseofpistachios.com	bb34c1bd
 houseofplatinumshop.myshopify.com	a9af6443
 houseofpmo.com	bb34c1bd
@@ -121554,6 +121559,7 @@ pepemorenostudio.myshopify.com	a9af6443
 peperski.myshopify.com	a9af6443
 peperuja.myshopify.com	a9af6443
 pepetools.com	da39a3ee
+pepinapastel.es	da39a3ee
 pepiniere.ca	4479a458
 pepper-home.com	4479a458
 pepper-spray-store.myshopify.com	a9af6443
@@ -121671,6 +121677,7 @@ perfumania.com	4479a458
 perfumara-oficial.myshopify.com	a9af6443
 perfume-bt.com	bb34c1bd
 perfume-parlour.co.uk	37007769
+perfume-parlour.pk	da39a3ee
 perfume-skincare-company.myshopify.com	a9af6443
 perfume-store-4.myshopify.com	a9af6443
 perfume24x7.com	da39a3ee
@@ -138844,6 +138851,7 @@ splitset.com.au	bb34c1bd
 splitsuit.myshopify.com	a9af6443
 splives.org	bb34c1bd
 splocks-toys.myshopify.com	a9af6443
+spluss.com	da39a3ee
 spnsfurniture.com	05a9bb9e
 spnutrition-us.com	4479a458
 spocal.xyz	64f56036
@@ -155677,7 +155685,7 @@ wellnesscoachingaustralia.com.au	bb34c1bd
 wellnessconnectzone.myshopify.com	a9af6443
 wellnessextract-au.myshopify.com	a9af6443
 wellnessgifted.com	05a9bb9e
-wellnessliving.com	904e5adb
+wellnessliving.com	d561c3dd
 wellnesspatince.sk	bb34c1bd
 wellnessresources.com	37007769
 wellnesstraininginstitute.com	bb34c1bd

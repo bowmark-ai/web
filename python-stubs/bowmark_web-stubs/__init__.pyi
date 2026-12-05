@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 276e938ee416dacb8812f6833bfdc7d3c83214501ce0484862d880486e379e17
-# 103 capabilities, 1098 providers, 6883 typed functions, 20 refused.
+# Manifest version: 66fe3f73359f23757e2f846d1809388a9666599c5a6089ceba94bd8b461d5be7
+# 103 capabilities, 1099 providers, 6890 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -32404,6 +32404,71 @@ class Prv_dropbox_confirmSignup_return_u3_Out(TypedDict):
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
 
+class Prv_dropcatch_SearchAuctionsArgs_In(TypedDict):
+    query: NotRequired[str]
+    recordType: NotRequired[Literal["Pending Delete"] | Literal["PreRelease"] | Literal["PrivateSeller"] | Literal["Dropped"]]
+    tld: NotRequired[str]
+    withBids: NotRequired[bool]
+    endingToday: NotRequired[bool]
+    sortBy: NotRequired[str]
+    descending: NotRequired[bool]
+    page: NotRequired[float]
+    size: NotRequired[float]
+
+class Prv_dropcatch_searchAuctions_return_Out(TypedDict):
+    total: float
+    page: float
+    size: float
+    auctions: list[Prv_dropcatch_DropcatchAuction_Out]
+
+class Prv_dropcatch_DropcatchAuction_Out(TypedDict):
+    id: float | None
+    name: str | None
+    recordType: str | None
+    highBid: float | None
+    nextValidBid: float | None
+    numberOfBids: float | None
+    numberOfBidders: float | None
+    highBidderAlias: str | None
+    expirationDate: str | None
+    backorderOpensAt: str | None
+
+class Prv_dropcatch_GetDomainArgs_In(TypedDict):
+    name: str
+    auctionId: NotRequired[float]
+
+class Prv_dropcatch_DropcatchDomain_Out(TypedDict):
+    name: str
+    view: str | None
+    dropDate: str | None
+    backorderOpensAt: str | None
+    ownedBy: str | None
+    auction: Prv_dropcatch_DropcatchAuction_Out | None
+    priorAuctions: list[Prv_dropcatch_DropcatchDomain_Out_priorAuctions_item_Out]
+
+class Prv_dropcatch_DropcatchDomain_Out_priorAuctions_item_Out(TypedDict):
+    id: float | None
+    expirationDate: str | None
+    highBid: float | None
+    numberOfBids: float | None
+
+class Prv_dropcatch_GetBidHistoryArgs_In(TypedDict):
+    name: str
+    auctionId: float
+    page: NotRequired[float]
+    size: NotRequired[float]
+
+class Prv_dropcatch_getBidHistory_return_Out(TypedDict):
+    total: float
+    bids: list[Prv_dropcatch_DropcatchBid_Out]
+
+class Prv_dropcatch_DropcatchBid_Out(TypedDict):
+    bidder: str | None
+    amount: float | None
+    isProxy: bool | None
+    isHighBid: bool | None
+    placedAt: str | None
+
 class Prv_druni_findProducts_return_Out(TypedDict):
     results: list[Prv_druni_DruniListing_Out]
     total: float | None
@@ -54508,6 +54573,55 @@ class Prv_kenko_KenkoProfileUpdate_In(TypedDict):
     email: NotRequired[str]
     phone: NotRequired[str]
     phonePrefix: NotRequired[str]
+
+class Prv_kenko_KenkoBookClassArgs_In(TypedDict):
+    urlPrefix: str
+    regionId: float
+    className: str
+    startsAt: NotRequired[str]
+
+class Prv_kenko_KenkoCheckout_Out(TypedDict):
+    status: Literal["ready_to_checkout"] | Literal["needs_login"] | Literal["unavailable"]
+    url: str
+    urlKind: NotRequired[Literal["carries_items"] | Literal["signed_in_cart"] | Literal["product_page"]]
+    account: Prv_kenko_KenkoCheckout_Out_account_Out
+    summary: Prv_kenko_KenkoCheckout_Out_summary_u0_Out | None
+    warnings: list[str]
+
+class Prv_kenko_KenkoCheckout_Out_account_Out(TypedDict):
+    site: str
+    hint: str
+    signedInAs: NotRequired[str]
+    signInUrl: NotRequired[str]
+
+class Prv_kenko_KenkoCheckout_Out_summary_u0_Out(TypedDict):
+    items: list[Prv_kenko_KenkoCheckout_Out_summary_u0_Out_items_item_Out]
+    total: str | None
+    currency: str
+    dates: NotRequired[Prv_kenko_KenkoCheckout_Out_summary_u0_Out_dates_Out]
+    guests: NotRequired[float]
+
+class Prv_kenko_KenkoCheckout_Out_summary_u0_Out_items_item_Out(TypedDict):
+    title: str
+    variant: str | None
+    quantity: float
+    unitPrice: str | None
+    lineTotal: str | None
+    url: NotRequired[str]
+    id: NotRequired[str]
+
+class Prv_kenko_KenkoCheckout_Out_summary_u0_Out_dates_Out(TypedDict):
+    start: str
+    end: NotRequired[str]
+
+class Prv_kenko_KenkoBookAppointmentArgs_In(TypedDict):
+    urlPrefix: str
+    regionId: float
+    centerId: float
+    appointmentId: float
+    facilityId: float
+    appointmentName: NotRequired[str]
+    startsAt: NotRequired[str]
 
 class Prv_kenko_KenkoCancelBookingArgs_In(TypedDict):
     urlPrefix: str
@@ -101694,6 +101808,13 @@ class Prv_wellnessliving_WellnesslivingInstructor_Out(TypedDict):
     isAppointmentProvider: bool
     isEventInstructor: bool
 
+class Prv_wellnessliving_WellnesslivingDiscount_Out(TypedDict):
+    id: str
+    title: str
+    isActive: bool
+    typeCode: float | None
+    restrictionCode: float | None
+
 class Prv_wellnessliving_WellnesslivingPromotion_Out(TypedDict):
     id: str
     title: str
@@ -124502,6 +124623,30 @@ class Prv_dropbox(Protocol):
         `code`, the email's verification `link`, or the person's `phone`.
         """
 
+class Prv_dropcatch(Protocol):
+    """DropCatch expiring-domain auctions: search current auctions and pending-delete names,
+    read a domain's high bid, end time and bid history; saved searches, backorders and bids
+    need the caller's own sign-in.
+    """
+
+    async def searchAuctions(self, args: Prv_dropcatch_SearchAuctionsArgs_In | None = None, /) -> Prv_dropcatch_searchAuctions_return_Out:
+        """Searches DropCatch's current auctions and pending-delete names by keyword, with filters
+        (record type, TLD, with bids, ending today), sort and paging. Each row has the high bid,
+        next valid bid (USD), bid counts, end time and record type. Pass a row's name and id to
+        getDomain or getBidHistory.
+        """
+
+    async def getDomain(self, args: Prv_dropcatch_GetDomainArgs_In, /) -> Prv_dropcatch_DropcatchDomain_Out:
+        """One domain's DropCatch page: auction state (view), high bid, next valid bid, drop date,
+        when backorders open, and prior auctions. auction is null when the name is not in an
+        auction.
+        """
+
+    async def getBidHistory(self, args: Prv_dropcatch_GetBidHistoryArgs_In, /) -> Prv_dropcatch_getBidHistory_return_Out:
+        """The bids placed in one auction (auctionId from searchAuctions or getDomain), with bidder
+        alias, amount, proxy flag and time.
+        """
+
 class Prv_druni(Protocol):
     """Druni (Spanish perfume and beauty retailer): find a product by name, read its price and
     stock per size.
@@ -135368,6 +135513,24 @@ class Prv_kenko(Protocol):
         """Changes the signed-in member's own name, email or phone at a Bookee/Kenko studio and
         returns the saved profile. Pass only the fields to change. Needs the caller signed in.
         Takes { urlPrefix, regionId, centerId } from findStudio.
+        """
+
+    async def bookClass(self, args: Prv_kenko_KenkoBookClassArgs_In, /) -> Prv_kenko_KenkoCheckout_Out:
+        """Hands the person the studio's own Bookee schedule page to book one class: returns a
+        checkout handoff (the link, which account, the class named). Never books; the person
+        signs in and confirms there. Takes { urlPrefix, regionId, className, startsAt? }.
+        """
+
+    async def joinWaitlist(self, args: Prv_kenko_KenkoBookClassArgs_In, /) -> Prv_kenko_KenkoCheckout_Out:
+        """Hands the person the studio's own Bookee schedule page to join a full class's waitlist:
+        returns a checkout handoff. Never joins; the person signs in and confirms there. Takes {
+        urlPrefix, regionId, className, startsAt? }.
+        """
+
+    async def bookAppointment(self, args: Prv_kenko_KenkoBookAppointmentArgs_In, /) -> Prv_kenko_KenkoCheckout_Out:
+        """Hands the person one appointment type's own Bookee booking page (private session,
+        consultation): returns a checkout handoff. Never books; the person picks a slot and
+        confirms there. appointmentId and facilityId come from listAppointmentTypes.
         """
 
     async def cancelBooking(self, booking: Prv_kenko_KenkoCancelBookingArgs_In, opts: ConnectionOption | None = None, /) -> Prv_kenko_KenkoWriteResult_Out:
@@ -158272,6 +158435,12 @@ class Prv_wellnessliving(Protocol):
         `listScheduleClasses`'s `staffIds` to find who teaches what this week.
         """
 
+    async def getDiscounts(self, args: Prv_wellnessliving_WellnesslivingListLocationsArgs_In, /) -> list[Prv_wellnessliving_WellnesslivingDiscount_Out]:
+        """Lists the discount codes and gift certificates a business offers in its online store —
+        title, active flag and WellnessLiving's type/restriction codes. An empty list is a real
+        answer for a store that lists none.
+        """
+
     async def getPromotions(self, args: Prv_wellnessliving_WellnesslivingListLocationsArgs_In, /) -> list[Prv_wellnessliving_WellnesslivingPromotion_Out]:
         """Lists what a business sells in its online store — passes, memberships, retail products
         and gift cards — with kind, price (null for passes and memberships, which are priced per
@@ -162118,6 +162287,7 @@ class BowmarkProviders(Protocol):
     drafthouse: Prv_drafthouse
     drive_google: Prv_drive_google
     dropbox: Prv_dropbox
+    dropcatch: Prv_dropcatch
     druni: Prv_druni
     duckduckgo: Prv_duckduckgo
     dumpsters: Prv_dumpsters

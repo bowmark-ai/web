@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 276e938ee416dacb8812f6833bfdc7d3c83214501ce0484862d880486e379e17
-// 103 capabilities, 1098 providers, 6911 typed functions, 20 refused.
+// Manifest version: 66fe3f73359f23757e2f846d1809388a9666599c5a6089ceba94bd8b461d5be7
+// 103 capabilities, 1099 providers, 6918 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -49941,6 +49941,95 @@ interface DropboxSaveResult {
   }
 }
 
+declare namespace BowmarkProvider_dropcatch {
+  // ── DropCatch — the unit's own declarations, verbatim ──
+interface dropcatchRow {
+  id: string;
+}
+
+interface DropcatchAuction {
+  id: number | null;
+  name: string | null;
+  recordType: string | null;
+  highBid: number | null; // USD
+  nextValidBid: number | null; // USD
+  numberOfBids: number | null;
+  numberOfBidders: number | null;
+  highBidderAlias: string | null;
+  expirationDate: string | null;
+  backorderOpensAt: string | null;
+}
+
+interface DropcatchDomain {
+  name: string;
+  view: string | null;
+  dropDate: string | null;
+  backorderOpensAt: string | null;
+  ownedBy: string | null;
+  auction: DropcatchAuction | null;
+  priorAuctions: { id: number | null; expirationDate: string | null; highBid: number | null; numberOfBids: number | null }[];
+}
+
+interface DropcatchBid {
+  bidder: string | null;
+  amount: number | null;
+  isProxy: boolean | null;
+  isHighBid: boolean | null;
+  placedAt: string | null;
+}
+
+interface SearchAuctionsArgs {
+  query?: string;
+  recordType?: "Pending Delete" | "PreRelease" | "PrivateSeller" | "Dropped";
+  tld?: string;
+  withBids?: boolean;
+  endingToday?: boolean;
+  sortBy?: string;
+  descending?: boolean;
+  page?: number;
+  size?: number;
+}
+
+interface GetDomainArgs {
+  name: string;
+  auctionId?: number;
+}
+
+interface GetBidHistoryArgs {
+  name: string;
+  auctionId: number;
+  page?: number;
+  size?: number;
+}
+
+  /**
+   * DropCatch expiring-domain auctions: search current auctions and pending-delete names, read a
+   * domain's high bid, end time and bid history; saved searches, backorders and bids need the
+   * caller's own sign-in.
+   */
+  interface Unit {
+    /**
+     * Searches DropCatch's current auctions and pending-delete names by keyword, with filters
+     * (record type, TLD, with bids, ending today), sort and paging. Each row has the high bid,
+     * next valid bid (USD), bid counts, end time and record type. Pass a row's name and id to
+     * getDomain or getBidHistory.
+     */
+    searchAuctions(args?: SearchAuctionsArgs): Promise<{ total: number; page: number; size: number; auctions: DropcatchAuction[] }>;
+
+    /**
+     * One domain's DropCatch page: auction state (view), high bid, next valid bid, drop date, when
+     * backorders open, and prior auctions. auction is null when the name is not in an auction.
+     */
+    getDomain(args: GetDomainArgs): Promise<DropcatchDomain>;
+
+    /**
+     * The bids placed in one auction (auctionId from searchAuctions or getDomain), with bidder
+     * alias, amount, proxy flag and time.
+     */
+    getBidHistory(args: GetBidHistoryArgs): Promise<{ total: number; bids: DropcatchBid[] }>;
+  }
+}
+
 declare namespace BowmarkProvider_druni {
   // ── Druni — the unit's own declarations, verbatim ──
 interface DruniListing {
@@ -83606,6 +83695,33 @@ interface KenkoWriteResult {
   raw: unknown;
 }
 
+/** Where the PERSON finishes the booking, in their own browser. Bowmark never books. A status you do not know: show the person `url` and stop. */
+interface KenkoCheckout {
+  status: "ready_to_checkout" | "needs_login" | "unavailable";
+  url: string; // Always https, on the studio's own <urlPrefix>.onbookee.com page.
+  urlKind?: "carries_items" | "signed_in_cart" | "product_page"; // product_page opens the studio's booking page, where the person picks the same class or slot again.
+  account: { site: string; hint: string; signedInAs?: string; signInUrl?: string };
+  summary: { items: { title: string; variant: string | null; quantity: number; unitPrice: string | null; lineTotal: string | null; url?: string; id?: string }[]; total: string | null; currency: string; dates?: { start: string; end?: string }; guests?: number } | null;
+  warnings: string[];
+}
+
+interface KenkoBookClassArgs {
+  urlPrefix: string;
+  regionId: number;
+  className: string; // The class's name, from listClasses or getClassSpots.
+  startsAt?: string; // The session time the person wants, shown back to them.
+}
+
+interface KenkoBookAppointmentArgs {
+  urlPrefix: string;
+  regionId: number;
+  centerId: number;
+  appointmentId: number; // From listAppointmentTypes.
+  facilityId: number; // From listAppointmentTypes' facilities[].
+  appointmentName?: string;
+  startsAt?: string;
+}
+
   /**
    * Kenko AI / Bookee studio booking widgets (yoga, pilates, aerial): find a studio, read its
    * class schedule, pricing and instructors, and (signed in) book, waitlist and cancel classes.
@@ -83700,6 +83816,27 @@ interface KenkoWriteResult {
      * urlPrefix, regionId, centerId } from findStudio.
      */
     updateMyProfile(changes: KenkoProfileUpdate, opts?: ConnectionOption): Promise<KenkoMyProfile>;
+
+    /**
+     * Hands the person the studio's own Bookee schedule page to book one class: returns a checkout
+     * handoff (the link, which account, the class named). Never books; the person signs in and
+     * confirms there. Takes { urlPrefix, regionId, className, startsAt? }.
+     */
+    bookClass(args: KenkoBookClassArgs): Promise<KenkoCheckout>;
+
+    /**
+     * Hands the person the studio's own Bookee schedule page to join a full class's waitlist:
+     * returns a checkout handoff. Never joins; the person signs in and confirms there. Takes {
+     * urlPrefix, regionId, className, startsAt? }.
+     */
+    joinWaitlist(args: KenkoBookClassArgs): Promise<KenkoCheckout>;
+
+    /**
+     * Hands the person one appointment type's own Bookee booking page (private session,
+     * consultation): returns a checkout handoff. Never books; the person picks a slot and confirms
+     * there. appointmentId and facilityId come from listAppointmentTypes.
+     */
+    bookAppointment(args: KenkoBookAppointmentArgs): Promise<KenkoCheckout>;
 
     /**
      * Cancels one of the signed-in member's class bookings (eventId and bookingId from
@@ -153794,6 +153931,14 @@ interface WellnesslivingPromotion {
   locationIds: string[];
 }
 
+interface WellnesslivingDiscount {
+  id: string;
+  title: string;
+  isActive: boolean;
+  typeCode: number | null;
+  restrictionCode: number | null;
+}
+
 interface WellnesslivingGetClassDetailsArgs {
   scheduleUrl: string;
   classPeriodId: string;
@@ -153905,6 +154050,13 @@ interface WellnesslivingClassCapacity {
      * `staffIds` to find who teaches what this week.
      */
     getInstructors(args: WellnesslivingListLocationsArgs): Promise<WellnesslivingInstructor[]>;
+
+    /**
+     * Lists the discount codes and gift certificates a business offers in its online store —
+     * title, active flag and WellnessLiving's type/restriction codes. An empty list is a real
+     * answer for a store that lists none.
+     */
+    getDiscounts(args: WellnesslivingListLocationsArgs): Promise<WellnesslivingDiscount[]>;
 
     /**
      * Lists what a business sells in its online store — passes, memberships, retail products and
@@ -637998,6 +638150,7 @@ interface BowmarkProviders {
   drafthouse: BowmarkProvider_drafthouse.Unit;
   drive_google: BowmarkProvider_drive_google.Unit;
   dropbox: BowmarkProvider_dropbox.Unit;
+  dropcatch: BowmarkProvider_dropcatch.Unit;
   druni: BowmarkProvider_druni.Unit;
   duckduckgo: BowmarkProvider_duckduckgo.Unit;
   dumpsters: BowmarkProvider_dumpsters.Unit;
