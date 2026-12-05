@@ -1,5 +1,5 @@
 {
-  "version": "88d3b3843d5447a0585db5399d8350915bc168a44a1623956f931263a7a2f77b",
+  "version": "a00d38375092eed222eb1241b49fc56c2cdfac86057ecb11bed798534787f3e1",
   "units": {
     "address_validation": {
       "defs": {
@@ -120593,9 +120593,65 @@
               "optional": true
             }
           ]
+        },
+        "UnsubscribeFromNewsletterArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
         }
       },
       "functions": {
+        "listMyNewsletters": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "unsubscribeFromNewsletter": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "UnsubscribeFromNewsletterArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "listSections": [],
         "getAuthor": [
           {
@@ -120746,28 +120802,30 @@
         ]
       },
       "digests": {
-        "listSections": "30c2c02f15513eea",
-        "getAuthor": "6ffe694f456d2a57",
-        "listHeadlines": "c1883ca12c7d631c",
-        "browseSection": "5b736acd8133f3aa",
-        "searchArticles": "1534b3a6916c83e1",
-        "getArticle": "6bd9a0bfb2ab2aad",
-        "listLatestArticles": "04f8b6a05d2cc613",
-        "listTopics": "1b355a94e068654d",
-        "browseTopic": "c4808f41c975de2f",
-        "searchRecipes": "f2ddcfe7ee13fe11",
-        "getRecipe": "4b7eff9627238acc",
-        "listGuides": "0b7ff3eaaae2f2fe",
-        "getGuide": "f70757563fd23eba",
-        "listVideos": "1dc03a34d94df80e",
-        "getVideo": "70894e903b86eba9",
-        "listPodcasts": "16705cc68d9b5535",
-        "getPodcast": "76b73400b4ede83a",
-        "listNewsletters": "452239e6fa9055b5",
-        "subscribeToNewsletter": "6c62d83797772f34",
-        "listNewsroomContacts": "3a71936268a8bb57",
-        "listPuzzles": "8d4b3a33741f3525",
-        "getCrossword": "9490a07d10644b1c"
+        "listMyNewsletters": "4645670084902c44",
+        "unsubscribeFromNewsletter": "d4ed6a2fd79e7702",
+        "listSections": "e8ae436b334e70d9",
+        "getAuthor": "31c71a2d8b7983cf",
+        "listHeadlines": "90d61650e836525d",
+        "browseSection": "0deca771e1dd366f",
+        "searchArticles": "356c933450ae3d40",
+        "getArticle": "205884988238cd67",
+        "listLatestArticles": "2e2058e847669557",
+        "listTopics": "921fbea85cad14b7",
+        "browseTopic": "d76149aac52efb6e",
+        "searchRecipes": "3d70e8c97c698f08",
+        "getRecipe": "d6502bf4ad94cbc7",
+        "listGuides": "65da243454a38110",
+        "getGuide": "b1d7edbb368a9e5e",
+        "listVideos": "220f2b8c680d3636",
+        "getVideo": "aaf94b754c11697b",
+        "listPodcasts": "f029f3c12db24746",
+        "getPodcast": "3bd96d005a59414a",
+        "listNewsletters": "4b04ab43705bee5f",
+        "subscribeToNewsletter": "3930ab8dd6325498",
+        "listNewsroomContacts": "59ce4bacd8cc06f7",
+        "listPuzzles": "c1f114bfcdf412bb",
+        "getCrossword": "305930c1e2c805d9"
       }
     },
     "providers.launchpad": {

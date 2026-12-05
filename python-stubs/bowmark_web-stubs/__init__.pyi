@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 88d3b3843d5447a0585db5399d8350915bc168a44a1623956f931263a7a2f77b
-# 103 capabilities, 1098 providers, 6876 typed functions, 20 refused.
+# Manifest version: a00d38375092eed222eb1241b49fc56c2cdfac86057ecb11bed798534787f3e1
+# 103 capabilities, 1098 providers, 6878 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -55584,6 +55584,20 @@ class Prv_lasikplus_LasikPlusCenterInfo_Out(TypedDict):
 class Prv_lasikplus_LasikPlusDaySlots_Out(TypedDict):
     date: str
     times: list[str]
+
+class Prv_latimes_MyNewsletters_Out(TypedDict):
+    subscribed: list[Prv_latimes_MyNewsletters_Out_subscribed_item_Out]
+
+class Prv_latimes_MyNewsletters_Out_subscribed_item_Out(TypedDict):
+    id: str
+    name: str | None
+
+class Prv_latimes_UnsubscribeFromNewsletterArgs_In(TypedDict):
+    id: str
+
+class Prv_latimes_UnsubscribeResult_Out(TypedDict):
+    id: str
+    unsubscribed: bool
 
 class Prv_latimes_SectionList_Out(TypedDict):
     sections: list[Prv_latimes_NavSection_Out]
@@ -135771,6 +135785,16 @@ class Prv_latimes(Protocol):
     restaurant guides, crosswords, newsletters (browseSection, listSections, listHeadlines,
     getAuthor, searchArticles and getArticle are built; the rest is queued).
     """
+
+    async def listMyNewsletters(self, opts: ConnectionOption | None = None, /) -> Prv_latimes_MyNewsletters_Out:
+        """SIGNED IN: lists the newsletters the caller's own L.A. Times account is subscribed to
+        (id, name). Pauses for the caller to sign in when no session is saved.
+        """
+
+    async def unsubscribeFromNewsletter(self, args: Prv_latimes_UnsubscribeFromNewsletterArgs_In, opts: ConnectionOption | None = None, /) -> Prv_latimes_UnsubscribeResult_Out:
+        """SIGNED IN: removes one of the caller's own newsletter subscriptions by its id from
+        listMyNewsletters.
+        """
 
     async def listSections(self, /) -> Prv_latimes_SectionList_Out:
         """Lists the site's navigation: every section and topic with its name and path (pass a path

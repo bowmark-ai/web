@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 88d3b3843d5447a0585db5399d8350915bc168a44a1623956f931263a7a2f77b
-// 103 capabilities, 1098 providers, 6904 typed functions, 20 refused.
+// Manifest version: a00d38375092eed222eb1241b49fc56c2cdfac86057ecb11bed798534787f3e1
+// 103 capabilities, 1098 providers, 6906 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -85469,6 +85469,19 @@ interface NewsletterList {
   newsletters: Newsletter[];
 }
 
+interface MyNewsletters {
+  subscribed: { id: string; name: string | null }[];
+}
+
+interface UnsubscribeFromNewsletterArgs {
+  id: string;
+}
+
+interface UnsubscribeResult {
+  id: string;
+  unsubscribed: boolean;
+}
+
 interface SubscribeToNewsletterArgs {
   email: string;
   newsletters?: string[];
@@ -85671,6 +85684,18 @@ interface BrowseTopicArgs {
    * getAuthor, searchArticles and getArticle are built; the rest is queued).
    */
   interface Unit {
+    /**
+     * SIGNED IN: lists the newsletters the caller's own L.A. Times account is subscribed to (id,
+     * name). Pauses for the caller to sign in when no session is saved.
+     */
+    listMyNewsletters(opts?: ConnectionOption): Promise<MyNewsletters>;
+
+    /**
+     * SIGNED IN: removes one of the caller's own newsletter subscriptions by its id from
+     * listMyNewsletters.
+     */
+    unsubscribeFromNewsletter(args: UnsubscribeFromNewsletterArgs, opts?: ConnectionOption): Promise<UnsubscribeResult>;
+
     /**
      * Lists the site's navigation: every section and topic with its name and path (pass a path to
      * browseSection).

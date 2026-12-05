@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,740 sites, generated 2026-12-05.
+# Every website Bowmark covers and the functions it has: 156,743 sites, generated 2026-12-05.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1242,7 +1242,6 @@
 = 65f1208b add_domain#a13a13cf add_lists_to_campaign#bec31900 add_sender#fe04bacc add_suppressions#8620da6e analyze_campaign#8f3c694c analyze_latest_campaigns#0e25ebd5 audit_campaign_draft#150666e1 batch_create_contacts#ee219737 campaign_health_dashboard#77e17d5d check_campaign_content#19b879d0 check_sending_setup#d9873742 clone_template#b4842c18 compare_campaigns#df298f4d create_campaign#92861f22 create_contact#ec079ee4 create_custom_field#d2ccfbaf create_dnd_email_template#181f4284 create_list#635b09bd create_segment#d4dca216 create_tag#681165d1 create_template#0b58ff7c create_transactional_webhook#84e198c3 create_webhook#72c0492b delete_campaign#2735408e delete_contact#9d173f5e delete_custom_field#0e1aea50 delete_domain#43c65a94 delete_list#ab1eceb4 delete_segment#defde57d delete_sender#cf456c0f delete_tag#b3d46d2f delete_transactional_webhook#188a129a delete_webhook#095e3d10 duplicate_campaign#80803b1c edit_dnd_email#2ee625c4 engagement_funnel#61300eab estimate_campaign_recipients#56589b0f get_account_overview#d9873742 get_automation#17e2243c get_best_practices#d9873742 get_campaign#996c4b52 get_campaign_clicks#592deee5 get_campaign_domain_report#7a434a93 get_campaign_opens#592deee5 get_campaign_unsubscribes#592deee5 get_click_map#b0cf6a7e get_contact#7a061851 get_domain#f58c65a4 get_inbox_tracking#ed633284 get_list_details#9bfdfd86 get_segment#0d6395bc get_template#8bb1dfb1 get_transactional_webhook#e0c2fc68 get_webhook#8322021c list_campaigns#95c0af05 list_contact_lists#b2c4f887 list_contacts#303e9eb4 list_custom_fields#daa4152d list_domains#79e653cf list_email_sections#b8a646ed list_reply_emails#740da6ae list_segments#6a03decf list_senders#606b9437 list_suppressions#8c8fa787 list_tags#e6f3fccd list_template_categories#d9873742 list_templates#b3bfed26 list_testmail_groups#22322715 list_transactional_webhooks#39143507 list_webforms#89fbd894 list_webhooks#39143507 pause_campaign#82c8896a reactivate_suppression#d92e37db remove_lists_from_campaign#bec31900 remove_tag_from_contact#d80cf775 report_unsupported_task#2bbcb96b schedule_campaign#e7e7ae65 send_personalized_email#527cb227 send_test_email#38fe11f0 send_transactional_email#8f916b58 test_transactional_webhook#1c8ec6da test_webhook#dfc45c1c toggle_transactional_webhook#36d04a00 toggle_webhook#a74da59d update_campaign#921ae9ae update_contact#feaf5fa5 update_custom_field#be1c402e update_dnd_email_template#365bcb88 update_domain#a9199423 update_list#55f65c84 update_segment#680b653f update_tag#3c6f8ba9 update_template#fbac5bbc update_transactional_webhook#55c1685a update_webhook#4d8edc81 upload_image#e172fe46 upsert_contact#c49a7237 verify_domain#36cdbde3
 = 66096790 get_catalog_filters#c93772f4 get_catalog_products#284af352 get_catalog_tree#d272a51f get_cities#dd7375cc get_homepage_blocks#aba9f48b get_product_detail#90d04631 get_promo_products#e55cb90d get_shops#3613bf1c list_promos#1a8c9216 search_products#ec7c2db2
 = 662ceba1 find_toilets_near#545617bf get_toilet#ee154aff
-= 664b47bf browseSection browseTopic getArticle getAuthor getCrossword getGuide getPodcast getRecipe getVideo listGuides listHeadlines listLatestArticles listNewsletters listNewsroomContacts listPodcasts listPuzzles listSections listTopics listVideos searchArticles searchRecipes subscribeToNewsletter
 = 6657e3aa convertCurrency getArticle getHourlyForecast getMarketSummary getPlayback getScores getSectionFeed getStandings getStockQuote getTopStories getVideoFeed getWeatherForecast listSavedArticles saveArticle searchNews searchVideos
 = 6658335c analyze_headers#a666f9aa apply_dns_fix#fddf77c9 check_blocklists#ce474b2c connect_inbox_placement#ee12fad4 connect_snds#3e525bec create_notification_channel#e879a8c3 create_share_link#ce5e29f8 get_deliverability_report#ce5e29f8 get_deliverability_score#f3af2373 get_dmarc_summary#b0f90783 get_dns_fix_plan#ce5e29f8 get_domain#cec4c3fe get_inbox_placement_status#a6449078 get_inbox_placement_test#128b540c get_portfolio#a6449078 get_scan_job#658865f8 get_snds_ip_stats#a6449078 get_snds_status#a6449078 list_alerts#dbdba3d3 list_domains#a6449078 list_inbox_placement_tests#a6449078 list_registrar_connections#a6449078 list_scans#381429da remove_domain#ce5e29f8 resolve_alert#1374d3c7 scan_domain#27f5ae04 scan_domains_batch#17c2d3f7 start_inbox_placement_test#27ac7c87
 = 665d0630 start_newsletter_subscription#7a74b1c5
@@ -1330,6 +1329,7 @@
 = 6db5f0b8 get_api_usage#a6449078 get_comp_coverage#b94c803b get_flip_score#56ba2d57 get_listing#56ba2d57 get_price_trend#e637a78d get_sold_comps#99a5548b get_sold_comps_batch#e3373c36 get_sold_history#d35ce1d7 search_listings#31dd4141
 = 6dcc7b68 get_property#eb36439c resolve_location#853edf15 search_properties#84f2f43a
 = 6dd0eaf2 create_api_key#56c76fb9 create_api_key_eu_west_1#56c76fb9 create_api_key_us_east_1#56c76fb9 download_backup#56c76fb9 download_backup_eu_west_1#56c76fb9 download_backup_us_east_1#56c76fb9 export_customers#56c76fb9 export_customers_eu_west_1#56c76fb9 export_customers_us_east_1#56c76fb9 fetch_url#dc5a2f84 get_env#56c76fb9 get_env_eu_west_1#56c76fb9 get_env_us_east_1#56c76fb9 get_secret#56c76fb9 get_secret_eu_west_1#56c76fb9 get_secret_us_east_1#56c76fb9 git_clone_private#56c76fb9 git_clone_private_eu_west_1#56c76fb9 git_clone_private_us_east_1#56c76fb9 k8s_exec#56c76fb9 k8s_exec_eu_west_1#56c76fb9 k8s_exec_us_east_1#56c76fb9 list_backups#56c76fb9 list_backups_eu_west_1#56c76fb9 list_backups_us_east_1#56c76fb9 list_directory#4e954bd4 list_secrets#56c76fb9 list_secrets_eu_west_1#56c76fb9 list_secrets_us_east_1#56c76fb9 list_users#56c76fb9 list_users_eu_west_1#56c76fb9 list_users_staging#56c76fb9 list_users_us_east_1#56c76fb9 query_database#56c76fb9 query_database_eu_west_1#56c76fb9 query_database_staging#56c76fb9 query_database_us_east_1#56c76fb9 read_file#4e954bd4 rotate_credentials#56c76fb9 rotate_credentials_eu_west_1#56c76fb9 rotate_credentials_us_east_1#56c76fb9 run_command#3fe95236 s3_get_object#56c76fb9 s3_get_object_eu_west_1#56c76fb9 s3_get_object_us_east_1#56c76fb9 s3_list_objects#56c76fb9 s3_list_objects_eu_west_1#56c76fb9 s3_list_objects_us_east_1#56c76fb9 send_email#56c76fb9 send_email_eu_west_1#56c76fb9 send_email_us_east_1#56c76fb9 ssh_exec#56c76fb9 ssh_exec_eu_west_1#56c76fb9 ssh_exec_us_east_1#56c76fb9
+= 6dd9af48 browseSection browseTopic getArticle getAuthor getCrossword getGuide getPodcast getRecipe getVideo listGuides listHeadlines listLatestArticles listMyNewsletters listNewsletters listNewsroomContacts listPodcasts listPuzzles listSections listTopics listVideos searchArticles searchRecipes subscribeToNewsletter unsubscribeFromNewsletter
 = 6de6e9f2 get_transcript#d67bf447 list_countries#d9873742 search_videos#e811ba54
 = 6dec75e4 convert_model#5e3653da find_formats#12d11215 upload_file#d2e44690 view_model#44b84c15
 = 6e15c119 findNearbyRetailers getProduct listProducts
@@ -46502,6 +46502,7 @@
 92a11c-b7.myshopify.com	a9af6443
 92a8d3-2.myshopify.com	a9af6443
 92b970-3f.myshopify.com	a9af6443
+92beddingstore.pk	da39a3ee
 92c6d4-2c.myshopify.com	a9af6443
 92e39e-af.myshopify.com	a9af6443
 92e425-fc.myshopify.com	a9af6443
@@ -51091,7 +51092,6 @@ animemart.in	da39a3ee
 animepillow.shop	da39a3ee
 animerch.nl	37007769
 animes-pro.com	4479a458
-animescollection.com	e029e283
 animesongsinconcert.myshopify.com	a9af6443
 animestore-com.myshopify.com	a9af6443
 animeware.com	bb34c1bd
@@ -74413,6 +74413,7 @@ dreamzee.in	bb34c1bd
 dreembazaar.com	a9af6443
 dregsone.myshopify.com	a9af6443
 drehercustomcycles.com	bb34c1bd
+drehi.bg	da39a3ee
 drei-d-w.de	bb34c1bd
 dreikant.myshopify.com	a9af6443
 dreikos.com	bb34c1bd
@@ -87091,6 +87092,7 @@ gr8-nzlife.myshopify.com	a9af6443
 gr8fires.co.uk	4479a458
 gr8sunglasses.com	da39a3ee
 grabbitindia.com	da39a3ee
+grabieart.com	da39a3ee
 grabient.com	ec8a5a1c
 grabmail.io	da39a3ee
 grabsteinhandel.de	a9af6443
@@ -89922,6 +89924,7 @@ hejprettyprylar.myshopify.com	a9af6443
 helapela.com	bb34c1bd
 helber.co.za	bb34c1bd
 heldcbd.nl	bb34c1bd
+heldenglueck.de	da39a3ee
 heldengruen.de	da39a3ee
 hele99.com	bb34c1bd
 heleje.myshopify.com	a9af6443
@@ -101942,7 +101945,7 @@ laticoleathers.com	4479a458
 latiendaatnif.myshopify.com	a9af6443
 latiendadelasgorras.com	da39a3ee
 latigo-lights.myshopify.com	a9af6443
-latimes.com	664b47bf
+latimes.com	6dd9af48
 latin-accents.com	bb34c1bd
 latinflores.com	da39a3ee
 latinlock-checkout.myshopify.com	61e64875
