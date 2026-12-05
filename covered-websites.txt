@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,530 sites, generated 2026-12-05.
+# Every website Bowmark covers: 156,535 sites, generated 2026-12-05.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -63094,7 +63094,7 @@ cityspacecreative.com	Cityspace	6
 citysports19.myshopify.com	CITY SPORTS	10
 cityspringstheatre.myshopify.com	CSTC Shop	10
 citystationerygroup.com	City Stationery Group SAL	6
-citysuper.com.hk	citysuper.com.hk	1
+citysuper.com.hk	citysuper.com.hk	14
 citysupplygroup.com	citysupplygroup.com	14
 citytech.co.ke	City Tech	6
 citytilesandbathrooms.ie	City Tiles & Bathrooms	6
@@ -71552,6 +71552,7 @@ drorthooil.com	drorthooil.com	14
 drosiba.lv	drosiba.lv	14
 drosolutions.com	Dr. O. Solutions for Natural Health	6
 drou-electronics-store.myshopify.com	Drou - Electronics Store Shopify 2.0 Theme	10
+drownedworldrecords.com	drownedworldrecords.com	14
 drownfire.in	Drown Fire	6
 drowwear.com	DROW Wear	6
 drozeandthedrift.myshopify.com	Droze & the Drift Online Merch	10
@@ -74858,6 +74859,7 @@ erabydjzinhle.com	erabydjzinhle.com	14
 erail.in	erail.in	13
 eraldo.com	eraldo.com	14
 eraofartists.myshopify.com	Era of Artists	10
+eraofecom.org	eraofecom.org	14
 erasedtapes.com	Erasedtapes	8
 erasmus-hotel.myshopify.com	Erasmus-Shop	10
 eratimepieces.myshopify.com	ERA Timepieces | Certified Millionaire Tourbillon Watches	10
@@ -100286,6 +100288,7 @@ lightburnsoftware.com	lightburnsoftware.com	14
 lightcellar.myshopify.com	Light Cellar	10
 lightdezign.myshopify.com	lightdezign	10
 lightdrawingpad.com	LightDrawingPad.com	10
+lightelegance.com	lightelegance.com	16
 lighten-up-therapy-and-wellness.myshopify.com	Lighten Up Shop	10
 lightercharms.myshopify.com	Twisted Foot	10
 lightestry.myshopify.com	lightestry	10
@@ -124421,6 +124424,7 @@ redlineathletics.myshopify.com	Redline Athletics	10
 redlinefresh.com	Redline Fresh	6
 redlionbooks.co.uk	Red Lion Books	6
 redlodgetransition.org	Red Lodge Transition Services	6
+redmagic.gg	redmagic.gg	14
 redmagic.tech	redmagic.tech	1
 redmanshop.com	redmanshop.com	14
 redmark.co.za	Redmark	6
@@ -155386,6 +155390,7 @@ yoshie-moriuchi-store.myshopify.com	Yoshie Moriuchi ARTWORKS	10
 yoshihiro-knives.myshopify.com	Yoshihiro Cutlery	10
 yoshimura-jp.myshopify.com	ヨシムラ オンラインショップ	10
 yoshimura-rd.com	yoshimura-rd.com	1
+yosmart.com	yosmart.com	14
 yosrypharmacy.com	Yosry Pharmacy	6
 yost-hegmann-and-ullrich2101.myshopify.com	Swatches	10
 yostar.store	yostar.store	14

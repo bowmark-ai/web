@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,530 sites, generated 2026-12-05.
+# Every website Bowmark covers and the functions it has: 156,535 sites, generated 2026-12-05.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -74606,6 +74606,7 @@ drorthooil.com	4479a458
 drosiba.lv	4479a458
 drosolutions.com	bb34c1bd
 drou-electronics-store.myshopify.com	a9af6443
+drownedworldrecords.com	da39a3ee
 drownfire.in	bb34c1bd
 drowwear.com	bb34c1bd
 drozeandthedrift.myshopify.com	a9af6443
@@ -77912,6 +77913,7 @@ erabydjzinhle.com	da39a3ee
 erail.in	da39a3ee
 eraldo.com	8b50d914
 eraofartists.myshopify.com	a9af6443
+eraofecom.org	da39a3ee
 erasedtapes.com	61e64875
 erasmus-hotel.myshopify.com	a9af6443
 eratimepieces.myshopify.com	a9af6443
@@ -103340,6 +103342,7 @@ lightburnsoftware.com	4479a458
 lightcellar.myshopify.com	a9af6443
 lightdezign.myshopify.com	a9af6443
 lightdrawingpad.com	a9af6443
+lightelegance.com	da39a3ee
 lighten-up-therapy-and-wellness.myshopify.com	a9af6443
 lightercharms.myshopify.com	a9af6443
 lightestry.myshopify.com	a9af6443
@@ -127475,6 +127478,7 @@ redlineathletics.myshopify.com	a9af6443
 redlinefresh.com	bb34c1bd
 redlionbooks.co.uk	bb34c1bd
 redlodgetransition.org	bb34c1bd
+redmagic.gg	4479a458
 redmagic.tech	8b50d914
 redmanshop.com	4479a458
 redmark.co.za	bb34c1bd
@@ -158440,6 +158444,7 @@ yoshie-moriuchi-store.myshopify.com	a9af6443
 yoshihiro-knives.myshopify.com	a9af6443
 yoshimura-jp.myshopify.com	a9af6443
 yoshimura-rd.com	4479a458
+yosmart.com	da39a3ee
 yosrypharmacy.com	bb34c1bd
 yost-hegmann-and-ullrich2101.myshopify.com	a9af6443
 yostar.store	da39a3ee
