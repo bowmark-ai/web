@@ -46,24 +46,26 @@ const unknown = asked.filter((s) => !SOURCES.includes(s));
 if (unknown.length > 0) throw new Error(`input.sources has ${unknown.map((s) => `"${s}"`).join(", ")}; it takes ${SOURCES.map((s) => `"${s}"`).join(", ")}.`);
 const sources = SOURCES.filter((s) => asked.includes(s));
 
-// Everything runs side by side, PARALLEL requests at a time across the whole call.
-const PARALLEL = 10;
-let inFlight = 0;
-const waiting = [];
-const limited = async (fn) => {
-  if (inFlight >= PARALLEL) await new Promise((resolve) => waiting.push(resolve));
-  inFlight++;
+// Everything runs side by side, one pool per source: a source that throttles under load (indeed: 25 at once
+// took 89 s, 13 took 21-35 s) gets its own smaller pool and never holds up the others.
+const POOL = { indeed: 13 };
+const PARALLEL = 25;
+const pools = {};
+const limited = async (fn, name = "other") => {
+  const pool = (pools[name] ??= { inFlight: 0, waiting: [] });
+  if (pool.inFlight >= (POOL[name] ?? PARALLEL)) await new Promise((resolve) => pool.waiting.push(resolve));
+  pool.inFlight++;
   try {
     return await fn();
   } finally {
-    inFlight--;
-    waiting.shift()?.();
+    pool.inFlight--;
+    pool.waiting.shift()?.();
   }
 };
 // One request per distinct question, shared by every job that asks it.
 const memo = new Map();
 const once = (key, fn) => {
-  if (!memo.has(key)) memo.set(key, limited(fn));
+  if (!memo.has(key)) memo.set(key, limited(fn, key.split("|")[0]));
   return memo.get(key);
 };
 

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 7373014a2f531df585e73fd05044f22c97dcf2bc077be0b3ff5d1fef095036ba
-// 6845 checked, 20 unchecked.
+// Manifest version: f59c5f72bde224e66d3b0bdd9c6369ca3f0bf661d3babddafa900ca97f19aed3
+// 6847 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "7373014a2f531df585e73fd05044f22c97dcf2bc077be0b3ff5d1fef095036ba",
+  "version": "f59c5f72bde224e66d3b0bdd9c6369ca3f0bf661d3babddafa900ca97f19aed3",
   "units": {
     "address_validation": {
       "defs": {
@@ -92704,6 +92704,18 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "GofundmeUpdatesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
         }
       },
       "functions": {
@@ -92744,13 +92756,24 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "listFundraiserUpdates": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GofundmeUpdatesArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchFundraisers": "2732d95f5121785b",
-        "getCharity": "ea5884fe0b3151b4",
-        "getFundraiser": "f7357409350be6db",
-        "listFundraiserDonations": "71d1719167e1e7f2"
+        "searchFundraisers": "4a42ec4be006befa",
+        "getCharity": "0b028007c31cacfe",
+        "getFundraiser": "f1c357f7c06b6ea8",
+        "listFundraiserDonations": "29dc21aad6c20a45",
+        "listFundraiserUpdates": "b7d7e5d01aae8c7b"
       }
     },
     "providers.golf_com": {
@@ -102970,6 +102993,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "IdmeGovServicesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "tag",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "IdmeGroupDiscountArgs": {
           "k": "object",
           "props": [
@@ -103169,6 +103211,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listGovernmentServices": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IdmeGovServicesArgs"
+            },
+            "optional": true
+          }
+        ],
         "searchOffers": [
           {
             "name": "args",
@@ -103181,18 +103233,19 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getServiceStatus": "6ccab559297d8f05",
-        "searchStores": "7b7ede8c40b1b46a",
-        "listIncidents": "c813b26bf098efc3",
-        "getStore": "b8644eb68dde6861",
-        "getStoreGroupDiscount": "7657cf922ec6da7b",
-        "listCategories": "96223b8947ed3b07",
-        "listTrendingOffers": "a338e65ec667f7a4",
-        "listFeaturedDeals": "0489e612d37f9b5a",
-        "listCategoryStores": "15cae54a9bd9c080",
-        "getPromotion": "7f1889ca0765bc28",
-        "listStoreOffers": "4bb52829957e284e",
-        "searchOffers": "a8cb4bb973a02d23"
+        "getServiceStatus": "9c6ddcf1d8856247",
+        "searchStores": "6614c75bbaf746b4",
+        "listIncidents": "cf926373bc2ca782",
+        "getStore": "b04a1f436a2ce02e",
+        "getStoreGroupDiscount": "3a3fb581c8a75ba9",
+        "listCategories": "09bb439078ae74bb",
+        "listTrendingOffers": "0eaf107623dfb553",
+        "listFeaturedDeals": "0f1cecec85086a9e",
+        "listCategoryStores": "4cb50c1a3c573911",
+        "getPromotion": "fad5bef13bfbf37e",
+        "listStoreOffers": "01ee436dfa4a1300",
+        "listGovernmentServices": "74836da0d83f5c0d",
+        "searchOffers": "747cfeba5bd5aa85"
       }
     },
     "providers.ihg": {
@@ -154622,7 +154675,6 @@ export const VALIDATORS: ValidatorTable = {
           }
         ],
         "listScoopFeed": [],
-        "listVideos": [],
         "getVideo": [
           {
             "name": "args",
@@ -154701,7 +154753,6 @@ export const VALIDATORS: ValidatorTable = {
         "getArticle": "17cbc11fe6012883",
         "listSectionArticles": "437f25400224bc34",
         "listScoopFeed": "276324892f318f1e",
-        "listVideos": "8872fc90416d2cae",
         "getVideo": "4fdf83992e3896f1",
         "searchArticles": "0f3fe0bd40dca188",
         "listSections": "3a805a7cd0861c81",
@@ -212540,6 +212591,24 @@ export const VALIDATORS: ValidatorTable = {
           }
         ],
         "listNews": [],
+        "listFavorites": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "getChordDiagram": [
           {
             "name": "args",
@@ -212575,16 +212644,17 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "9fcfa4667bb7cf14",
-        "getTab": "f8a774dfee47086f",
-        "getArtist": "a8eff2d2abb597f0",
-        "getTopTabs": "4bd6243169b46ce0",
-        "exploreTabs": "5c4e2b17b92cb26b",
-        "listTabVersions": "2977007433e03d07",
-        "getTabComments": "3bfbbc951a20e5ab",
-        "getUserProfile": "630bb6e16652f536",
-        "listNews": "8c0f5bf7b564db96",
-        "getChordDiagram": "f27e86fcc82ad54f"
+        "search": "220169d12db7e33a",
+        "getTab": "0119929a6a98bee1",
+        "getArtist": "99122a63514f0226",
+        "getTopTabs": "7964cc34b30dece5",
+        "exploreTabs": "59a3f141d119a568",
+        "listTabVersions": "350e000ebc1a9b91",
+        "getTabComments": "502b797bf2370d60",
+        "getUserProfile": "b5b4aa1bcfab7c5b",
+        "listNews": "7be3c40fc40650e2",
+        "listFavorites": "24d677fdf1177111",
+        "getChordDiagram": "2d8d6950ea2cadd1"
       }
     },
     "providers.unihomes_co_uk": {

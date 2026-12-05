@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7373014a2f531df585e73fd05044f22c97dcf2bc077be0b3ff5d1fef095036ba
-# 103 capabilities, 1097 providers, 6845 typed functions, 20 refused.
+# Manifest version: f59c5f72bde224e66d3b0bdd9c6369ca3f0bf661d3babddafa900ca97f19aed3
+# 103 capabilities, 1097 providers, 6847 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -43431,6 +43431,23 @@ class Prv_gofundme_GofundmeDonation_Out(TypedDict):
     isOffline: bool
     isRecurring: bool
 
+class Prv_gofundme_GofundmeUpdatesArgs_In(TypedDict):
+    slug: str
+
+class Prv_gofundme_GofundmeUpdatesResult_Out(TypedDict):
+    slug: str
+    updates: list[Prv_gofundme_GofundmeFundraiserUpdate_Out]
+    hasMore: bool
+
+class Prv_gofundme_GofundmeFundraiserUpdate_Out(TypedDict):
+    id: str
+    createdAt: str | None
+    text: str | None
+    authorName: str | None
+    authorType: str | None
+    photoUrls: list[str]
+    youtubeVideoId: str | None
+
 class Prv_golf_com_GolfComCourse_Out(TypedDict):
     id: str
     name: str
@@ -48680,6 +48697,26 @@ class Prv_idme_IdmeStoreOffersPage_Out(TypedDict):
 class Prv_idme_IdmeStoreOffersPage_Out_offers_item_Out(TypedDict):
     offerId: float
     title: str
+    url: str
+
+class Prv_idme_IdmeGovServicesArgs_In(TypedDict):
+    tag: NotRequired[str]
+    query: NotRequired[str]
+
+class Prv_idme_IdmeGovServices_Out(TypedDict):
+    total: float
+    services: list[Prv_idme_IdmeGovServices_Out_services_item_Out]
+    tags: list[str]
+    warnings: list[str]
+
+class Prv_idme_IdmeGovServices_Out_services_item_Out(TypedDict):
+    key: str
+    agencyKey: str | None
+    name: str
+    agency: str | None
+    description: str | None
+    tags: list[str]
+    featured: bool
     url: str
 
 class Prv_idme_IdmeOfferSearchArgs_In(TypedDict):
@@ -70355,17 +70392,6 @@ class Prv_people_PeopleArticle_Out(TypedDict):
 
 class Prv_people_ListSectionArticlesArgs_In(TypedDict):
     section: str
-
-class Prv_people_PeopleVideoList_Out(TypedDict):
-    featuredTitle: str | None
-    featuredDuration: str | None
-    videos: list[Prv_people_PeopleVideo_Out]
-
-class Prv_people_PeopleVideo_Out(TypedDict):
-    id: str
-    title: str
-    thumbnailUrl: str
-    mediaUrl: str
 
 class Prv_people_GetVideoArgs_In(TypedDict):
     id: str
@@ -97002,6 +97028,10 @@ class Prv_ultimate_guitar_ultimate_guitarNews_Out_articles_item_Out(TypedDict):
     summary: str | None
     age: str | None
     comments: float | None
+
+class Prv_ultimate_guitar_ultimate_guitarFavorites_Out(TypedDict):
+    total: float
+    favorites: list[Prv_ultimate_guitar_ultimate_guitarTabRow_Out]
 
 class Prv_ultimate_guitar_getChordDiagram_args_u1_In(TypedDict):
     url: str
@@ -129130,6 +129160,11 @@ class Prv_gofundme(Protocol):
         and time, newest or largest first. One page of about 20; no paging yet.
         """
 
+    async def listFundraiserUpdates(self, args: Prv_gofundme_GofundmeUpdatesArgs_In, /) -> Prv_gofundme_GofundmeUpdatesResult_Out:
+        """Lists the organiser's updates on a public fundraiser: text, date, author, photos and
+        video id. The latest 20 only.
+        """
+
 class Prv_golf_com(Protocol):
     """GOLF.com's Course Finder: search real courses by name, city or ZIP, then read a course's
     address, phone and its own tee-time or trip-booking handoff. This provider discovers
@@ -132198,6 +132233,11 @@ class Prv_idme(Protocol):
     async def listStoreOffers(self, args: Prv_idme_IdmeStoreOffersArgs_In, /) -> Prv_idme_IdmeStoreOffersPage_Out:
         """Every current offer at one ID.me Shop store, paged about two dozen at a time: offer id,
         title and link
+        """
+
+    async def listGovernmentServices(self, args: Prv_idme_IdmeGovServicesArgs_In | None = None, /) -> Prv_idme_IdmeGovServices_Out:
+        """The government services ID.me signs you in to (IRS, Social Security, VA ...): name,
+        agency, description, category tags and connect link, optionally filtered by tag or words
         """
 
     async def searchOffers(self, args: Prv_idme_IdmeOfferSearchArgs_In, /) -> Prv_idme_IdmeOfferSearchPage_Out:
@@ -143076,11 +143116,6 @@ class Prv_people(Protocol):
     async def listScoopFeed(self, /) -> Prv_people_PeopleStoryList_Out:
         """Reads 'The Scoop', People's rolling feed of short celebrity updates
         (/people-the-scoop-feed), in the order the feed lists them.
-        """
-
-    async def listVideos(self, /) -> Prv_people_PeopleVideoList_Out:
-        """Lists the videos in People's /video hub playlist: title, JW Player id, thumbnail and the
-        JSON URL carrying the stream.
         """
 
     async def getVideo(self, args: Prv_people_GetVideoArgs_In, /) -> Prv_people_PeopleVideoDetail_Out:
@@ -155596,6 +155631,11 @@ class Prv_ultimate_guitar(Protocol):
     async def listNews(self, /) -> Prv_ultimate_guitar_ultimate_guitarNews_Out:
         """Lists the latest articles on Ultimate Guitar's news and features page, with category,
         summary, age and comment count
+        """
+
+    async def listFavorites(self, opts: ConnectionOption | None = None, /) -> Prv_ultimate_guitar_ultimate_guitarFavorites_Out:
+        """Lists the signed-in caller's saved tabs (My Tabs) with artist, song, type, rating and
+        tab URL. Pauses for sign-in when the caller has none
         """
 
     async def getChordDiagram(self, args: str | Prv_ultimate_guitar_getChordDiagram_args_u1_In, /) -> Prv_ultimate_guitar_ultimate_guitarChordDiagrams_Out:

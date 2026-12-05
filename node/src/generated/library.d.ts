@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 7373014a2f531df585e73fd05044f22c97dcf2bc077be0b3ff5d1fef095036ba
-// 103 capabilities, 1097 providers, 6873 typed functions, 20 refused.
+// Manifest version: f59c5f72bde224e66d3b0bdd9c6369ca3f0bf661d3babddafa900ca97f19aed3
+// 103 capabilities, 1097 providers, 6875 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -66157,6 +66157,22 @@ interface GofundmeDonationsResult {
   donations: GofundmeDonation[];
 }
 
+interface GofundmeFundraiserUpdate {
+  id: string;
+  createdAt: string | null;
+  text: string | null;
+  authorName: string | null;
+  authorType: string | null; // e.g. ORGANIZER
+  photoUrls: string[];
+  youtubeVideoId: string | null;
+}
+
+interface GofundmeUpdatesResult {
+  slug: string;
+  updates: GofundmeFundraiserUpdate[];
+  hasMore: boolean; // older updates exist beyond the 20 returned
+}
+
 interface GofundmeFundraiser {
   id: string;
   slug: string; // current slug; a retired one redirects to it
@@ -66216,6 +66232,10 @@ interface GofundmeSearchResult {
   fundraisers: GofundmeFundraiserHit[];
 }
 
+interface GofundmeUpdatesArgs {
+  slug: string;
+}
+
 interface GofundmeCharity {
   id: string;
   slug: string;
@@ -66264,6 +66284,12 @@ interface GofundmeCharity {
      * time, newest or largest first. One page of about 20; no paging yet.
      */
     listFundraiserDonations(args: GofundmeDonationsArgs): Promise<GofundmeDonationsResult>;
+
+    /**
+     * Lists the organiser's updates on a public fundraiser: text, date, author, photos and video
+     * id. The latest 20 only.
+     */
+    listFundraiserUpdates(args: GofundmeUpdatesArgs): Promise<GofundmeUpdatesResult>;
   }
 }
 
@@ -74977,6 +75003,18 @@ interface IdmeOfferSearchRow {
   url: string;
 }
 
+interface IdmeGovServicesArgs {
+  tag?: string; // exact badge label, e.g. Individual or Accounting; the result's tags lists them
+  query?: string; // words in the service name, agency or description
+}
+
+interface IdmeGovServices {
+  total: number; // services on the hub before filtering
+  services: { key: string; agencyKey: string | null; name: string; agency: string | null; description: string | null; tags: string[]; featured: boolean; url: string /* ID.me's connect link; it redirects to the agency */ }[];
+  tags: string[];
+  warnings: string[];
+}
+
 interface IdmeCategoryPage {
   category: string;
   featuredStores: { storeId: number; slug: string | null; name: string; cashBack: string | null; offerCount: number | null; storeUrl: string }[]; // the category's featured stores; the site shows them on page 1 only
@@ -75069,6 +75107,12 @@ interface __schema0 {
      * title and link
      */
     listStoreOffers(args: IdmeStoreOffersArgs): Promise<IdmeStoreOffersPage>;
+
+    /**
+     * The government services ID.me signs you in to (IRS, Social Security, VA ...): name, agency,
+     * description, category tags and connect link, optionally filtered by tag or words
+     */
+    listGovernmentServices(args?: IdmeGovServicesArgs): Promise<IdmeGovServices>;
 
     /**
      * Search ID.me Shop deals by keyword: each offer's title, store, cash-back and link, with the
@@ -108601,12 +108645,6 @@ interface UpdateAccountProfileArgs {
      * (/people-the-scoop-feed), in the order the feed lists them.
      */
     listScoopFeed(): Promise<PeopleStoryList>;
-
-    /**
-     * Lists the videos in People's /video hub playlist: title, JW Player id, thumbnail and the
-     * JSON URL carrying the stream.
-     */
-    listVideos(): Promise<PeopleVideoList>;
 
     /**
      * Reads one People video by its JW Player id (from listVideos): title, description, duration,
@@ -147068,6 +147106,11 @@ interface ultimate_guitarNews {
   articles: { id: number | null; title: string; url: string; category: string | null /* general_music_news, tab_spotlight, … */; summary: string | null; age: string | null /* As the site words it, e.g. "a day ago". */; comments: number | null }[];
 }
 
+interface ultimate_guitarFavorites {
+  total: number;
+  favorites: ultimate_guitarTabRow[];
+}
+
 interface ultimate_guitarChordDiagrams {
   chords: { chord: string; fingerings: { id: string | null; frets: (number | null)[]; fingers: (number | null)[]; baseFret: number | null; type: string | null }[] }[];
   note: string;
@@ -147130,6 +147173,12 @@ interface ultimate_guitarChordDiagrams {
      * summary, age and comment count
      */
     listNews(): Promise<ultimate_guitarNews>;
+
+    /**
+     * Lists the signed-in caller's saved tabs (My Tabs) with artist, song, type, rating and tab
+     * URL. Pauses for sign-in when the caller has none
+     */
+    listFavorites(opts?: ConnectionOption): Promise<ultimate_guitarFavorites>;
 
     /**
      * Reads the fingering diagrams (frets and fingers, each chord's alternative voicings) for the
