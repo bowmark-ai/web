@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 66fe3f73359f23757e2f846d1809388a9666599c5a6089ceba94bd8b461d5be7
-// 103 capabilities, 1099 providers, 6918 typed functions, 20 refused.
+// Manifest version: 73fc6ec47550a8e54a9db6162a322212b662b736a129b588ee189a5c9713874f
+// 103 capabilities, 1099 providers, 6922 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -9278,6 +9278,12 @@ interface AcuityPrice {
      * (the `waitlistEntryId=` query parameter). Returns Acuity's answer for it.
      */
     getWaitlistStatus(query: string, waitlistEntryId: string): Promise<AcuityWaitlistResult>;
+
+    /**
+     * Cancels one waitlist entry, by the `waitlistEntryId` in the offer link Acuity emailed.
+     * Acuity's waitlist needs no sign-in. Refuses an id Acuity does not know.
+     */
+    leaveWaitlist(query: string, waitlistEntryId: string): Promise<AcuityWaitlistResult>;
   }
 }
 
@@ -76855,6 +76861,9 @@ declare namespace BowmarkProvider_indeed {
 interface IndeedSearchJobsArgs {
   query: string;
   location?: string;
+  country?: string; // Indeed's regional site, e.g. "CA", "NL"; default "US"
+  limit?: number; // listings to collect, paging the site's own results; omitted reads one page; capped at 500
+  postedWithinDays?: number; // only listings posted in the last N days (Indeed's own filter)
 }
 
 interface GetJobDetailsArgs {
@@ -76898,6 +76907,7 @@ interface IndeedJobResult {
   remote: boolean;
   salary: IndeedSalary | null;
   postedRelative: string | null;
+  postedAt: string | null; // ISO timestamp off the card's own publication date
   snippet: string | null;
   url: string;
 }
@@ -77007,10 +77017,14 @@ interface IndeedSalaryDetails {
   interface Unit {
     /**
      * Runs Indeed's own job search and returns each listing's title, company, location, extracted
-     * salary (when the card carries one) and posted-date, off the site's own results page.
-     * `location` is optional free text (e.g. "New York, NY", "Remote"); omitting it searches
-     * everywhere. `salary` is null when Indeed's own listing carries none — that is the site's
-     * answer, not a gap.
+     * salary (when the card carries one), posted age and ISO `postedAt`, off the site's own
+     * results page. `location` is optional free text (e.g. "New York, NY", "Remote"); omitting it
+     * searches everywhere. One page (about 25-60 listings) by default; pass `limit` to page the
+     * site's own results by its own next-page link, deduped by job key, until `limit`, the last
+     * page, or a page that only repeats (capped at 500). A later page that no route answers ends
+     * paging with the rows already read and a warning naming the page. `postedWithinDays` is
+     * Indeed's own posted-within filter. `salary` is null when Indeed's own listing carries none —
+     * that is the site's answer, not a gap; `salary.max` is null on a "From $16" card.
      */
     searchJobs(args: IndeedSearchJobsArgs): Promise<IndeedJobResult[]>;
 
@@ -125622,6 +125636,27 @@ interface ModifyReservationArgs {
   actualId: string; // The reservation id — reservationId from bookReservation / getReservation.
 }
 
+interface SubmitRequestArgs {
+  venue: string; // Venue slug or any sevenrooms.com URL.
+  date: string; // YYYY-MM-DD.
+  partySize: number; // Guests, at least 1.
+  startTime: string; // 24-hour HH:MM, start of the window the guest will take.
+  endTime: string; // 24-hour HH:MM, end of that window.
+  firstName: string;
+  lastName: string;
+  email: string;
+  phoneNumber: string; // National number, digits only.
+  phoneDialCode?: string; // Dial code without the plus. Default "1".
+  countryCode?: string; // Two-letter country code. Default "us".
+  experienceId?: string; // An experience id from the venue's availability, when the request is for one.
+}
+
+interface SevenroomsSubmittedRequest {
+  requestId: string; // Pass to getRequest or cancelRequest.
+  venue: string;
+  raw: unknown; // The site's own answer, untouched.
+}
+
 interface CancelRequestArgs {
   id: string; // The request id submitRequest answers with.
 }
@@ -125876,6 +125911,13 @@ type SevenroomsPromoValidation = { status: "VALID"; promoCode: SevenroomsPromoCo
      * charges a card stops before payment and returns booked: false. Keeps the same reservation.
      */
     modifyReservation(args: ModifyReservationArgs): Promise<SevenroomsBooking>;
+
+    /**
+     * When no slot fits, sends the venue a booking request for a date, a time window and a party
+     * size, with the guest's name, email and phone. The venue answers by hand. Returns the request
+     * id for getRequest and cancelRequest. No sign-in.
+     */
+    submitRequest(args: SubmitRequestArgs): Promise<SevenroomsSubmittedRequest>;
 
     /**
      * Withdraws a booking request or turns off a priority alert from its id (the one submitRequest
@@ -143106,6 +143148,17 @@ interface ToastRestaurantLocations {
   locations: ToastLocation[];
 }
 
+interface ToastLoyaltyProgram {
+  restaurantGuid: string;
+  hasProgram: boolean; // false when the restaurant runs no loyalty program
+  name: string | null;
+  description: string | null; // how points are earned and what they unlock, in the restaurant's words
+  rewardType: string | null; // e.g. CASHBACK
+  accrualType: string | null; // e.g. CHECK_TOTAL: points per dollar of the check
+  signupMethod: string | null; // PHONE_NUMBER or EMAIL
+  redemptionAllowed: boolean | null;
+}
+
 interface ToastReview {
   id: string;
   rating: number | null; // 1-5 stars
@@ -143300,6 +143353,13 @@ interface ToastReservationPage {
      * included), each with its guid, slug, toast.app URL, address, phone and coordinates.
      */
     getRestaurantLocations(ref: ToastRestaurantRef): Promise<ToastRestaurantLocations>;
+
+    /**
+     * Reads a restaurant's loyalty program as a guest sees it before joining: its name, how points
+     * are earned and what they unlock, the reward type, the sign-up method and whether points can
+     * be redeemed online. hasProgram: false means the restaurant runs none.
+     */
+    getLoyaltyProgram(ref: ToastRestaurantRef): Promise<ToastLoyaltyProgram>;
 
     /**
      * Reads the Google reviews a restaurant's Toast site shows, newest first: the average rating,
@@ -158284,6 +158344,24 @@ interface XfinityCallingRates {
   total: number;
 }
 
+interface XfinityDevice {
+  id: string;
+  name: string;
+  brand: string;
+  status: string;
+  colors: string[];
+  outrightPriceUsd: number | null;
+  monthlyPriceUsd: number | null;
+  monthlyPromoPriceUsd: number | null;
+  monthlyTermMonths: number | null;
+  maxTradeInPromoUsd: number | null;
+}
+
+interface XfinityDevices {
+  devices: XfinityDevice[];
+  total: number;
+}
+
   /**
    * Xfinity (Comcast) home internet, TV, mobile and home phone: plans and prices, whether
    * service reaches an address, channel lineups, phones, deals, stores and support articles
@@ -158296,6 +158374,13 @@ interface XfinityCallingRates {
      * in a browser.
      */
     checkServiceAvailability(arg: {address: string}): Promise<XfinityAvailability>;
+
+    /**
+     * Searches the phones and devices Xfinity Mobile sells by name or brand (`query`, `brand`):
+     * outright and monthly price, promo price, colors and the id getDevice takes. Pass nothing for
+     * the whole catalog.
+     */
+    searchDevices(arg: {query?: string, brand?: string}): Promise<XfinityDevices>;
 
     /**
      * Lists the current offers on Xfinity's deals page (internet, mobile, devices, TV) with each

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 66fe3f73359f23757e2f846d1809388a9666599c5a6089ceba94bd8b461d5be7
-# 103 capabilities, 1099 providers, 6890 typed functions, 20 refused.
+# Manifest version: 73fc6ec47550a8e54a9db6162a322212b662b736a129b588ee189a5c9713874f
+# 103 capabilities, 1099 providers, 6894 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -50158,6 +50158,9 @@ class Prv_imgur_confirmSignup_return_u3_Out(TypedDict):
 class Prv_indeed_IndeedSearchJobsArgs_In(TypedDict):
     query: str
     location: NotRequired[str]
+    country: NotRequired[str]
+    limit: NotRequired[float]
+    postedWithinDays: NotRequired[float]
 
 class Prv_indeed_IndeedJobResult_Out(TypedDict):
     jobkey: str
@@ -50167,6 +50170,7 @@ class Prv_indeed_IndeedJobResult_Out(TypedDict):
     remote: bool
     salary: Prv_indeed_IndeedSalary_Out | None
     postedRelative: str | None
+    postedAt: str | None
     snippet: str | None
     url: str
 
@@ -82292,6 +82296,25 @@ class Prv_sevenrooms_ModifyReservationArgs_In(TypedDict):
     notes: NotRequired[str]
     actualId: str
 
+class Prv_sevenrooms_SubmitRequestArgs_In(TypedDict):
+    venue: str
+    date: str
+    partySize: float
+    startTime: str
+    endTime: str
+    firstName: str
+    lastName: str
+    email: str
+    phoneNumber: str
+    phoneDialCode: NotRequired[str]
+    countryCode: NotRequired[str]
+    experienceId: NotRequired[str]
+
+class Prv_sevenrooms_SevenroomsSubmittedRequest_Out(TypedDict):
+    requestId: str
+    venue: str
+    raw: Any
+
 class Prv_sevenrooms_CancelRequestArgs_In(TypedDict):
     id: str
 
@@ -94186,6 +94209,16 @@ class Prv_toast_ToastLocation_Out(TypedDict):
     address: Prv_toast_ToastAddress_Out
     phone: str | None
 
+class Prv_toast_ToastLoyaltyProgram_Out(TypedDict):
+    restaurantGuid: str
+    hasProgram: bool
+    name: str | None
+    description: str | None
+    rewardType: str | None
+    accrualType: str | None
+    signupMethod: str | None
+    redemptionAllowed: bool | None
+
 class Prv_toast_ToastReviews_Out(TypedDict):
     restaurantGuid: str
     averageRating: float | None
@@ -104540,6 +104573,26 @@ class Prv_xfinity_XfinityAvailabilityOffer_Out(TypedDict):
     promoPriceUsdPerMonth: float | None
     promoTerm: str | None
 
+class Prv_xfinity_searchDevices_arg_In(TypedDict):
+    query: NotRequired[str]
+    brand: NotRequired[str]
+
+class Prv_xfinity_XfinityDevices_Out(TypedDict):
+    devices: list[Prv_xfinity_XfinityDevice_Out]
+    total: float
+
+class Prv_xfinity_XfinityDevice_Out(TypedDict):
+    id: str
+    name: str
+    brand: str
+    status: str
+    colors: list[str]
+    outrightPriceUsd: float | None
+    monthlyPriceUsd: float | None
+    monthlyPromoPriceUsd: float | None
+    monthlyTermMonths: float | None
+    maxTradeInPromoUsd: float | None
+
 class Prv_xfinity_XfinityDeals_Out(TypedDict):
     deals: list[Prv_xfinity_XfinityDeal_Out]
     total: float
@@ -111089,6 +111142,11 @@ class Prv_acuityscheduling(Protocol):
     async def getWaitlistStatus(self, query: str, waitlistEntryId: str, /) -> Prv_acuityscheduling_AcuityWaitlistResult_Out:
         """Reads one waitlist entry by the `waitlistEntryId` Acuity put in the offer link it
         emailed (the `waitlistEntryId=` query parameter). Returns Acuity's answer for it.
+        """
+
+    async def leaveWaitlist(self, query: str, waitlistEntryId: str, /) -> Prv_acuityscheduling_AcuityWaitlistResult_Out:
+        """Cancels one waitlist entry, by the `waitlistEntryId` in the offer link Acuity emailed.
+        Acuity's waitlist needs no sign-in. Refuses an id Acuity does not know.
         """
 
 class Prv_adobe(Protocol):
@@ -133380,10 +133438,15 @@ class Prv_indeed(Protocol):
 
     async def searchJobs(self, args: Prv_indeed_IndeedSearchJobsArgs_In, /) -> list[Prv_indeed_IndeedJobResult_Out]:
         """Runs Indeed's own job search and returns each listing's title, company, location,
-        extracted salary (when the card carries one) and posted-date, off the site's own results
-        page. `location` is optional free text (e.g. "New York, NY", "Remote"); omitting it
-        searches everywhere. `salary` is null when Indeed's own listing carries none — that is
-        the site's answer, not a gap.
+        extracted salary (when the card carries one), posted age and ISO `postedAt`, off the
+        site's own results page. `location` is optional free text (e.g. "New York, NY",
+        "Remote"); omitting it searches everywhere. One page (about 25-60 listings) by default;
+        pass `limit` to page the site's own results by its own next-page link, deduped by job
+        key, until `limit`, the last page, or a page that only repeats (capped at 500). A later
+        page that no route answers ends paging with the rows already read and a warning naming
+        the page. `postedWithinDays` is Indeed's own posted-within filter. `salary` is null when
+        Indeed's own listing carries none — that is the site's answer, not a gap; `salary.max`
+        is null on a "From $16" card.
         """
 
     async def getJobDetails(self, args: Prv_indeed_GetJobDetailsArgs_In, /) -> Prv_indeed_IndeedJobDetails_Out:
@@ -149505,6 +149568,12 @@ class Prv_sevenrooms(Protocol):
         reservation.
         """
 
+    async def submitRequest(self, args: Prv_sevenrooms_SubmitRequestArgs_In, /) -> Prv_sevenrooms_SevenroomsSubmittedRequest_Out:
+        """When no slot fits, sends the venue a booking request for a date, a time window and a
+        party size, with the guest's name, email and phone. The venue answers by hand. Returns
+        the request id for getRequest and cancelRequest. No sign-in.
+        """
+
     async def cancelRequest(self, args: Prv_sevenrooms_CancelRequestArgs_In, /) -> Prv_sevenrooms_SevenroomsRequestCancellation_Out:
         """Withdraws a booking request or turns off a priority alert from its id (the one
         submitRequest returns).
@@ -154936,6 +155005,12 @@ class Prv_toast(Protocol):
         coordinates.
         """
 
+    async def getLoyaltyProgram(self, ref: str, /) -> Prv_toast_ToastLoyaltyProgram_Out:
+        """Reads a restaurant's loyalty program as a guest sees it before joining: its name, how
+        points are earned and what they unlock, the reward type, the sign-up method and whether
+        points can be redeemed online. hasProgram: false means the restaurant runs none.
+        """
+
     async def getReviews(self, ref: str, limit: float, pageToken: str, /) -> Prv_toast_ToastReviews_Out:
         """Reads the Google reviews a restaurant's Toast site shows, newest first: the average
         rating, the total count and a page of reviews (stars, comment, reviewer, date, the
@@ -160107,6 +160182,12 @@ class Prv_xfinity(Protocol):
         """Checks whether Xfinity serves a street address and lists the internet speed tiers
         orderable there with list and promotional monthly prices, by driving the plan builder's
         address check in a browser.
+        """
+
+    async def searchDevices(self, arg: Prv_xfinity_searchDevices_arg_In, /) -> Prv_xfinity_XfinityDevices_Out:
+        """Searches the phones and devices Xfinity Mobile sells by name or brand (`query`,
+        `brand`): outright and monthly price, promo price, colors and the id getDevice takes.
+        Pass nothing for the whole catalog.
         """
 
     async def listDeals(self, /) -> Prv_xfinity_XfinityDeals_Out:

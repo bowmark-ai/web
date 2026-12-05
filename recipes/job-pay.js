@@ -18,6 +18,13 @@
 //                         "levels"    what employees report being paid in tech, finance and business roles, at that employer when it has reports (an estimate)
 //                       Default: every one except "linkedin", which answered nothing on a 200-job
 //                       benchmark and takes 20 to 65 s a batch; ask for it by name
+//   compare   boolean?  also answer "how does this pay compare with other employers hiring for
+//                       the same job in the same area?" Needs the job's `location`. Default false
+//   compareLimit number? with `compare`: how many listings to read per job site for that
+//                       comparison. Default 50
+//   estimateFromNearby boolean? when a job has no posted pay, estimate it from what 3+ other
+//                       employers nearby post for the same job (their p25 to p75, source
+//                       "competitors"). Turns `compare` on. Default false
 //
 // Run it through the recipe endpoint:
 //   POST https://api.bowmark.ai/v1/recipes/job-pay
@@ -26,12 +33,26 @@
 // What comes back:
 //   jobs   one row per job you sent, in order:
 //          { job, pay, found[], checked[], warnings[] }
-//          pay     the best figure: posted pay first (the employer's own), else the market
-//                  estimate; { min, max, period, currency, kind: "posted" | "estimate", source, url } or null
+//          pay     the best figure: posted pay first (the employer's own); else, with
+//                  `estimateFromNearby`, what similar jobs nearby post (source "competitors": their middle half, p25 to
+//                  p75, from 3+ other employers); else the market estimate;
+//                  { min, max, period, currency, kind: "posted" | "estimate", source, url } or null
 //          found   every figure found: { source, kind, min, max, median?, period, currency, url?, reports? }
 //                  period is always one of HOURLY, DAILY, WEEKLY, MONTHLY, YEARLY; currency an ISO code;
 //                  a posted figure always carries the url it was read from
 //          checked which sources were asked for this job
+//          market  only with `compare`: the pay other employers post for the same role in the
+//                  same area, or null when the job has no location or nothing answered:
+//                  { role, location, period, n, p25, median, p75, min, max, competitors[], position }
+//                  competitors  one row per other employer (the job's own employer is left out):
+//                               { employer, min, max, period, converted, source, url, title, postings },
+//                               highest midpoint first, at most 25. `converted` is true when a figure
+//                               was posted in another period and rescaled (2,080 work hours a year)
+//                  n, p25, median, p75, min, max  over every competitor's midpoint, in `period`
+//                               (the job's own pay period, else the one most competitors post in);
+//                               the percentiles are null when fewer than 3 competitors post pay
+//                  position     where this job's `pay` sits among them, or null when it has no pay:
+//                               { percentile, vsMedian: "above" | "at" | "below", diff }
 //   warnings everything that made the answer less than whole
 
 const SOURCES = ["posting", "indeed", "linkedin", "market", "government", "levels"];
@@ -45,6 +66,11 @@ const asked = Array.isArray(input.sources) && input.sources.length > 0 ? input.s
 const unknown = asked.filter((s) => !SOURCES.includes(s));
 if (unknown.length > 0) throw new Error(`input.sources has ${unknown.map((s) => `"${s}"`).join(", ")}; it takes ${SOURCES.map((s) => `"${s}"`).join(", ")}.`);
 const sources = SOURCES.filter((s) => asked.includes(s));
+const estimateFromNearby = input.estimateFromNearby === true;
+const compare = input.compare === true || estimateFromNearby;
+const compareLimit = Number.isFinite(Number(input.compareLimit)) && Number(input.compareLimit) >= 1
+  ? Math.min(Math.floor(Number(input.compareLimit)), 200)
+  : 50;
 
 // Everything runs side by side, one pool per source: a source that throttles under load (indeed: 25 at once
 // took 89 s, 13 took 21-35 s) gets its own smaller pool and never holds up the others.
@@ -284,6 +310,177 @@ const fromLevels = (job) =>
     }];
   });
 
+// ── Competitor pay (input.compare) ──────────────────────────────────────────────────────────
+// The same role in the same area, read once per (role, location) and shared by every job that
+// asks it; each job then leaves out its own employer.
+const HOURS = { HOURLY: 1, DAILY: 8, WEEKLY: 40, MONTHLY: 2080 / 12, YEARLY: 2080 };
+const rescale = (n, from, to) => (n == null || !HOURS[from] || !HOURS[to] ? null : (n / HOURS[from]) * HOURS[to]);
+// A listing is the same job when its title reads as the same role: the same mapped role name, or
+// most of the role's words in its title (titleMatch alone lets "Sales Associate" pass for "Warehouse Associate").
+const covers = (title, role) => {
+  const r = titleWords(role);
+  if (r.size === 0) return 0;
+  const t = titleWords(title);
+  let common = 0;
+  for (const w of r) if (t.has(w)) common++;
+  return common / r.size;
+};
+const sameRole = (title, role) =>
+  norm(roleOf(text(title))) === norm(role) || (titleMatch(title, role) >= 0.5 && covers(title, role) >= 0.75);
+// How many postings LinkedIn is opened for, to read a pay range its search card does not carry.
+const LINKEDIN_READS = 15;
+
+const competitorRows = new Map();
+const competitorsFor = (role, location) => {
+  const key = `${norm(role)}|${norm(location)}`;
+  if (competitorRows.has(key)) return competitorRows.get(key);
+  const p = (async () => {
+    const warnings = [];
+    const note = (s) => (err) => {
+      warnings.push(`${s}: not checked. ${String(err && err.message ? err.message : err).slice(0, 240)}`);
+      return null;
+    };
+    const [indeedRows, linkedinRows] = await Promise.all([
+      once(`compare-indeed|${key}`, () => bowmark.providers.indeed.searchJobs({ query: role, location, limit: compareLimit })).catch(note("indeed")),
+      once(`compare-linkedin|${key}`, () => bowmark.providers.linkedin.searchJobs({ keywords: role, location, limit: compareLimit })).catch(note("linkedin")),
+    ]);
+    const rows = [];
+    for (const r of (Array.isArray(indeedRows) ? indeedRows : []).slice(0, compareLimit)) {
+      if (!r.salary || !text(r.company) || !sameRole(r.title, role)) continue;
+      const lo = amount(r.salary.min) ?? amount(r.salary.max);
+      const hi = amount(r.salary.max) ?? amount(r.salary.min);
+      if (lo == null || !text(r.url)) continue;
+      rows.push({ employer: text(r.company), min: lo, max: hi, period: r.salary.type, source: "indeed", url: r.url, title: r.title });
+    }
+    // LinkedIn's search card carries no pay, so a posting is opened only for an employer Indeed
+    // gave no pay for, one posting per employer, at most LINKEDIN_READS.
+    const li = Array.isArray(linkedinRows) ? linkedinRows : linkedinRows?.jobs ?? linkedinRows?.results ?? [];
+    const toRead = [];
+    for (const r of li) {
+      const employer = text(r.company ?? r.employer);
+      if (!employer || !sameRole(r.title, role)) continue;
+      if (rows.some((x) => sameEmployer(x.employer, employer)) || toRead.some((x) => sameEmployer(text(x.company ?? x.employer), employer))) continue;
+      toRead.push(r);
+      if (toRead.length >= LINKEDIN_READS) break;
+    }
+    let unread = 0;
+    const read = await Promise.all(
+      toRead.map((r) =>
+        once(`compare-linkedin-job|${r.id ?? r.url}`, () => bowmark.providers.linkedin.getJob(r.id ?? r.url)).catch(() => {
+          unread++;
+          return null;
+        }),
+      ),
+    );
+    if (unread > 0) warnings.push(`linkedin: ${unread} of ${toRead.length} postings could not be opened to read their pay.`);
+    read.forEach((p, i) => {
+      if (!p || !p.salaryRange) return;
+      const [lo, hi] = money(p.salaryRange);
+      if (lo == null) return;
+      const r = toRead[i];
+      rows.push({ employer: text(p.company ?? r.company ?? r.employer), min: lo, max: hi ?? lo, period: p.salaryPeriod, source: "linkedin", url: p.url ?? r.url, title: p.title ?? r.title });
+    });
+    // A figure whose period cannot be read is not comparable, and is never guessed.
+    const kept = [];
+    let unreadable = 0;
+    for (const r of rows) {
+      const period = r.period == null || r.period === "" ? periodBySize(r) : periodOf(r.period);
+      if (!PERIODS.has(period)) {
+        unreadable++;
+        continue;
+      }
+      kept.push({ ...r, period });
+    }
+    if (unreadable > 0) warnings.push(`${unreadable} competitor figures had a pay period we cannot read and were left out.`);
+    return { rows: kept, warnings, answered: indeedRows != null || linkedinRows != null };
+  })();
+  competitorRows.set(key, p);
+  return p;
+};
+
+const percentile = (sorted, q) => {
+  const at = (sorted.length - 1) * q;
+  const lo = Math.floor(at);
+  const hi = Math.ceil(at);
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (at - lo);
+};
+
+const marketFor = async (job, pay, warnings) => {
+  if (!job.location) {
+    warnings.push("compare: skipped, the job has no location to compare within.");
+    return null;
+  }
+  const role = roleOf(job.title);
+  const { rows, warnings: w, answered } = await competitorsFor(role, job.location);
+  for (const x of w) warnings.push(`compare ${x}`);
+  if (!answered) return null;
+  // With no employer named, the job's own pay may have come from one of these same listings:
+  // that employer is the job, not a competitor.
+  const self = job.employer || (pay?.url ? rows.find((r) => r.url === pay.url)?.employer : null);
+  const others = rows.filter((r) => !self || !sameEmployer(r.employer, self));
+  // Compare in the job's own pay period; with no pay, in the period most competitors post in.
+  const counts = {};
+  for (const r of others) counts[r.period] = (counts[r.period] ?? 0) + 1;
+  const period = pay?.period && HOURS[pay.period]
+    ? pay.period
+    : Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] ?? "HOURLY";
+  // One row per competitor employer: its postings' lowest min to highest max.
+  const byEmployer = [];
+  for (const r of others) {
+    const min = rescale(r.min, r.period, period);
+    const max = rescale(r.max, r.period, period);
+    const converted = r.period !== period;
+    const g = byEmployer.find((x) => sameEmployer(x.employer, r.employer));
+    if (!g) {
+      byEmployer.push({ employer: r.employer, min, max, period, converted, source: r.source, url: r.url, title: r.title, postings: 1 });
+      continue;
+    }
+    g.min = Math.min(g.min, min);
+    g.max = Math.max(g.max, max);
+    g.converted = g.converted || converted;
+    g.postings++;
+  }
+  const competitors = byEmployer
+    .map((c) => ({ ...c, min: round(c.min), max: round(c.max) }))
+    .sort((a, b) => b.min + b.max - (a.min + a.max));
+  const mids = competitors.map((c) => (c.min + c.max) / 2).sort((a, b) => a - b);
+  const n = mids.length;
+  const enough = n >= 3;
+  if (!enough) {
+    warnings.push(`compare: only ${n} other employer${n === 1 ? "" : "s"} posted pay for ${role} in ${job.location}, too few for percentiles.`);
+  }
+  const median = enough ? percentile(mids, 0.5) : null;
+  let position = null;
+  if (pay) {
+    const lo = rescale(pay.min ?? pay.max, pay.period, period);
+    const hi = rescale(pay.max ?? pay.min, pay.period, period);
+    const mid = lo == null ? null : (lo + hi) / 2;
+    if (mid != null) {
+      const below = mids.filter((m) => m < mid).length;
+      const equal = mids.filter((m) => m === mid).length;
+      const diff = median == null ? null : mid - median;
+      position = {
+        percentile: enough ? Math.round(((below + equal / 2) / n) * 100) : null,
+        vsMedian: diff == null ? null : Math.abs(diff) <= median * 0.01 ? "at" : diff > 0 ? "above" : "below",
+        diff: diff == null ? null : Math.round(diff * 100) / 100,
+      };
+    }
+  }
+  return {
+    role,
+    location: job.location,
+    period,
+    n,
+    p25: enough ? round(percentile(mids, 0.25)) : null,
+    median: round(median),
+    p75: enough ? round(percentile(mids, 0.75)) : null,
+    min: n > 0 ? round(Math.min(...competitors.map((c) => c.min))) : null,
+    max: n > 0 ? round(Math.max(...competitors.map((c) => c.max))) : null,
+    competitors: competitors.slice(0, 25),
+    position,
+  };
+};
+
 const READERS = { posting: fromPosting, indeed: fromIndeed, linkedin: fromLinkedin, market: fromMarket, government: fromGovernment, levels: fromLevels };
 
 // No per-source deadline: the script isolate has no timers (no setTimeout), so a slow source holds
@@ -296,7 +493,8 @@ const one = async (raw, i) => {
     url: text(raw?.url) || null,
   };
   if (!job.title) {
-    return { job, pay: null, found: [], checked: [], warnings: [`jobs[${i}] has no title, so nothing was looked up.`] };
+    const none = { job, pay: null, found: [], checked: [], warnings: [`jobs[${i}] has no title, so nothing was looked up.`] };
+    return compare ? { ...none, market: null } : none;
   }
   const warnings = [];
   let failed = 0;
@@ -334,16 +532,23 @@ const one = async (raw, i) => {
   // An estimate built from that employer's own reports beats one for the role in general.
   const estimate = found.find((f) => f.kind === "estimate" && f.employer) ?? found.find((f) => f.kind === "estimate");
   const best = posted ?? estimate ?? null;
-  return {
-    job,
-    pay: best
-      ? { min: best.min, max: best.max, period: best.period, currency: best.currency, kind: best.kind, source: best.source, url: best.url ?? null }
-      : null,
-    found,
-    checked: sources,
-    warnings,
-    failed,
-  };
+  const pay = best
+    ? { min: best.min, max: best.max, period: best.period, currency: best.currency, kind: best.kind, source: best.source, url: best.url ?? null }
+    : null;
+  const out = { job, pay, found, checked: sources, warnings, failed };
+  if (compare) out.market = await marketFor(job, pay, warnings);
+  // With no posted pay, the posted pay of the same job at 3+ other employers nearby is a better
+  // estimate than a salary report for the role in general: it is live, local and posted. An
+  // estimate from this employer's own reports still wins, since it is about the employer.
+  const m = out.market;
+  if (estimateFromNearby && !posted && !(estimate && estimate.employer) && m && m.n >= 3 && m.p25 != null && m.p75 != null) {
+    const nearby = { source: "competitors", kind: "estimate", min: m.p25, max: m.p75, median: m.median, period: m.period, currency: "USD", reports: m.n };
+    found.push(nearby);
+    out.pay = { min: nearby.min, max: nearby.max, period: nearby.period, currency: "USD", kind: "estimate", source: "competitors", url: null };
+    // The job's pay is now read off this same market, so placing it there would say nothing.
+    m.position = null;
+  }
+  return out;
 };
 
 const results = await Promise.all(jobs.map(one));

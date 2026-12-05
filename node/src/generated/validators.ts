@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 66fe3f73359f23757e2f846d1809388a9666599c5a6089ceba94bd8b461d5be7
-// 6890 checked, 20 unchecked.
+// Manifest version: 73fc6ec47550a8e54a9db6162a322212b662b736a129b588ee189a5c9713874f
+// 6894 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "66fe3f73359f23757e2f846d1809388a9666599c5a6089ceba94bd8b461d5be7",
+  "version": "73fc6ec47550a8e54a9db6162a322212b662b736a129b588ee189a5c9713874f",
   "units": {
     "address_validation": {
       "defs": {
@@ -11261,6 +11261,22 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "leaveWaitlist": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "waitlistEntryId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -11278,7 +11294,8 @@ export const VALIDATORS: ValidatorTable = {
         "cancelAppointment": "29ac4fd9625563a5",
         "rescheduleAppointment": "9ca18503141cfcad",
         "requestWaitlistSpot": "ce84e564d8271aa3",
-        "getWaitlistStatus": "e59c8cd7d5f2b12b"
+        "getWaitlistStatus": "e59c8cd7d5f2b12b",
+        "leaveWaitlist": "e59c8cd7d5f2b12b"
       }
     },
     "providers.adobe": {
@@ -106703,6 +106720,27 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": true
+            },
+            {
+              "name": "country",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "postedWithinDays",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
             }
           ]
         },
@@ -106789,12 +106827,12 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchJobs": "d7febef0041177f7",
-        "getJobDetails": "d867169e42a40fb9",
-        "searchCompanies": "bf67bc77f10e4b1e",
-        "getCompanyDetails": "444184097691a1c4",
-        "searchSalaries": "67f2fec170660e19",
-        "getSalaryDetails": "32cd6e543f0d6117"
+        "searchJobs": "91117fc5e293e7ac",
+        "getJobDetails": "234cb87aa56e65cb",
+        "searchCompanies": "30004f43c6c240db",
+        "getCompanyDetails": "7e2702c57cc10490",
+        "searchSalaries": "f81db8338980da22",
+        "getSalaryDetails": "0ef4ea0aeb57697e"
       }
     },
     "providers.independent": {
@@ -181217,6 +181255,95 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "SubmitRequestArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "venue",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "partySize",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "startTime",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "endTime",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "firstName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "lastName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "email",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "phoneNumber",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "phoneDialCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "countryCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "experienceId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "UpdateReservationPreferencesArgs": {
           "k": "object",
           "props": [
@@ -181446,6 +181573,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "submitRequest": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SubmitRequestArgs"
+            },
+            "optional": false
+          }
+        ],
         "cancelRequest": [
           {
             "name": "args",
@@ -181478,20 +181615,21 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getVenue": "c706d56e66655dac",
-        "getAvailableDates": "2958c96864328267",
-        "getAvailability": "4c73b2df3962602c",
-        "getBookingTerms": "401fe0999acebf0d",
-        "listUpgrades": "593dea4c825e3f12",
-        "listMyReservations": "33e4c3935efa3be5",
-        "validatePromoCode": "48ac4712460595e4",
-        "bookReservation": "1b5b6a05905a4396",
-        "getReservation": "ffe6a4c3999fcaab",
-        "getRequest": "821cbc36633500c0",
-        "modifyReservation": "9eaaaf4932973b0b",
-        "cancelRequest": "e51fa0bd8252d5e0",
-        "updateReservationPreferences": "ced9f3f18552c219",
-        "cancelReservation": "c306179355fb4e6c"
+        "getVenue": "147db00f23678230",
+        "getAvailableDates": "d985740add309ed6",
+        "getAvailability": "52b4aa9420cafe45",
+        "getBookingTerms": "c101d9824f84d60e",
+        "listUpgrades": "1d378c147f2643ae",
+        "listMyReservations": "425085a7964c67a9",
+        "validatePromoCode": "14433d89f3c2d41f",
+        "bookReservation": "b2b28edf312089a1",
+        "getReservation": "c6b91061c0668c86",
+        "getRequest": "a150b4c58feb928c",
+        "modifyReservation": "57c45c013790af4f",
+        "submitRequest": "4623751c9d8dee16",
+        "cancelRequest": "603d67ad34071b77",
+        "updateReservationPreferences": "35fb155d68b36d7e",
+        "cancelReservation": "b1c4dbd00e07f65b"
       }
     },
     "providers.shein": {
@@ -206475,6 +206613,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getLoyaltyProgram": [
+          {
+            "name": "ref",
+            "schema": {
+              "k": "ref",
+              "name": "ToastRestaurantRef"
+            },
+            "optional": false
+          }
+        ],
         "getReviews": [
           {
             "name": "ref",
@@ -206574,23 +206722,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "read": "4ce33efa2a52e82b",
-        "getRestaurant": "b199d460ae0c7ddc",
-        "searchRestaurants": "d32c2380db58d0f8",
-        "listCities": "8f44178c35ee5507",
-        "listCityRestaurants": "8e16663ed6d07ef9",
-        "getOrderingOptions": "ab5c2c7823a67db9",
-        "getMenu": "6324eab3dc10239a",
-        "getMenuItem": "a622fe125adf363c",
-        "searchMenu": "9e4a5e8cc46046f5",
-        "getPopularItems": "0a049e55cdd7235b",
-        "getRestaurantLocations": "63e70b8bef781af1",
-        "getReviews": "e39dad62f7d8cea4",
-        "getRestaurantOffers": "4d2695a1b286ca22",
-        "checkDeliveryAddress": "21dbc13aca63296d",
-        "getWaitlistEstimate": "25a7a067ab8717ab",
-        "getReservationAvailability": "b176ccdae670f5b7",
-        "searchReservations": "aad155c349486369"
+        "read": "7ebff17dc83c3561",
+        "getRestaurant": "559be1be5b7a4719",
+        "searchRestaurants": "92085d5fabed88d7",
+        "listCities": "4661a0aca82fc309",
+        "listCityRestaurants": "1f14150eed414c66",
+        "getOrderingOptions": "6e044fa2261a0104",
+        "getMenu": "262751a5d77d8d4e",
+        "getMenuItem": "0a12269372394f9b",
+        "searchMenu": "33e3f02a85e368e0",
+        "getPopularItems": "883dd08878de0314",
+        "getRestaurantLocations": "41a0b3fd2ccbf717",
+        "getLoyaltyProgram": "2d0e81bda07731a1",
+        "getReviews": "5aca541badab4fc2",
+        "getRestaurantOffers": "f4a4c2cd394bf770",
+        "checkDeliveryAddress": "31a0a2e1df34a9bb",
+        "getWaitlistEstimate": "6ba6788af9a1ae04",
+        "getReservationAvailability": "cc8cd5f086913c73",
+        "searchReservations": "a233db845502e3bb"
       }
     },
     "providers.tock": {
@@ -229827,6 +229976,31 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "searchDevices": [
+          {
+            "name": "arg",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "brand",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listDeals": [],
         "listInternetPlans": [],
         "listMobilePlans": [],
@@ -229868,12 +230042,13 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "checkServiceAvailability": "0da528e6e2743ca5",
-        "listDeals": "b83f87f177a57163",
-        "listInternetPlans": "08b28b2ed356746c",
-        "listMobilePlans": "12f5c1270448a206",
-        "getInternationalCallingRates": "b68b3371614bbec0",
-        "getMobileRoamingRates": "f9f2d00f212f667d"
+        "checkServiceAvailability": "31786c2d2017ea49",
+        "searchDevices": "5c01544895e21de2",
+        "listDeals": "0be1f4b130f77b13",
+        "listInternetPlans": "b3bf108c324984d1",
+        "listMobilePlans": "073718cea727a3d2",
+        "getInternationalCallingRates": "b4842708e582e90e",
+        "getMobileRoamingRates": "4a68cfc853802281"
       }
     },
     "providers.xola": {
