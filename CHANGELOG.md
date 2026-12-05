@@ -7,6 +7,166 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.71.0 (2026-12-05)
+
+**Websites**
+
+- +109 websites, +1,385 functions, -23 websites, -179 functions. 156,616 websites and 1,564,007 functions in all.
+
+Added:
+
+- 102 websites, functions not listed yet:
+  - 360lamps.com.cn
+  - acasaplin.com
+  - accufixcosmetics.com
+  - ae.com.gt
+  - ahw.store
+  - ainclothing.pk
+  - applix.com.br
+  - artdesigna.com
+  - atestudiostr.com
+  - atldiesel.com
+  - atoamotos.com
+  - autoledtech.com
+  - awesure.co
+  - beyondskate.com.au
+  - bootjack.com
+  - cakeworthystore.com
+  - capulet.de
+  - chaophrayaexpressboat.com
+  - dasports.com.br
+  - davidshuttle.com
+  - decanter.fi
+  - derneueweglabel.com
+  - designbysi.dk
+  - drownedworldrecords.com
+  - e-upgames.com
+  - edition-lempertz.de
+  - enluzia.com
+  - eraofecom.org
+  - evibell.com
+  - fcmatchworn.nl
+  - fiberondecking.com
+  - fieldsheer.com
+  - flisekompagniet.dk
+  - flormar.pk
+  - fun-puzzle.com
+  - g-lab.com
+  - gebotools.gr
+  - greenora.com
+  - hardheadveterans.com
+  - hertie.de
+  - hispanoa.com
+  - hobbycity.nz
+  - intmarble.com
+  - isto.pt
+  - jyusetu.com
+  - k2-industries.com
+  - kite-hill.com
+  - kreuzfahrten-zentrale.de
+  - lelesadoughi.com
+  - leminimacaron.eu
+  - lemoritz.com.br
+  - lennies.com
+  - lightelegance.com
+  - marblebee.com
+  - maxiferramentas.com.br
+  - mechastore.co
+  - meewancollection.pk
+  - mightytravels.com
+  - moreau-lyon.fr
+  - morenutrition.ch
+  - muji.com.au
+  - naturalvitality.com
+  - norquve.com
+  - norrheim.se
+  - norvyna.com
+  - notbranded.it
+  - notch.io
+  - numbersea.com
+  - ocularsounds.com
+  - offcutsshoes.co.uk
+  - omarabrand.com
+  - palmcraft.co
+  - pastclimate.com
+  - pedalcommander.ca
+  - pedigreetech.io
+  - pharmacareonline.qa
+  - planethair.it
+  - predictstats.com
+  - prodirectsport.it
+  - prologo.it
+  - re-like.jp
+  - regal-fermierul.ro
+  - ringofhonor.com
+  - schwesterherzundkuechenliebe.de
+  - shopsbt.com
+  - skandishop.com
+  - smartpressshopping.com.br
+  - stargazer-products.com
+  - theramenbae.com
+  - therealmccoys.com
+  - tokyogamesrgh.com
+  - tryvamoose.com
+  - tsprof.us
+  - tvmon33.com
+  - valrhona-collection.com
+  - vanity.com.mx
+  - wacoal.co.th
+  - watchfaces.co
+  - wizardofbarge.com
+  - wonderme.com
+  - xn--9l4b13jhta851a.com
+  - yosmart.com
+- 3 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - piercingxxl.de
+  - redmagic.gg
+  - speed-engineering.com
+- expireddomains.com: `getKnowledgebaseArticle`, `listKnowledgebaseArticles`
+- wps.com: `getTemplate`, `listTemplateCategories`, `searchTemplates`
+- ultipro.com: `listJobs`
+- unitedbyblue.com: `search_shop_policies_and_faqs`
+
+Changed:
+
+- lichess.org: added `exportBroadcastGames`, `getBroadcast`, `listBroadcasts`, `listLiveStreamers`, `listSimuls`, `listTvChannels`, `searchBroadcasts`
+- avis.com: added `getLoyaltyAccount`
+- huggingface.co: added `getPaper`, `listDailyPapers`, `listPosts`, `searchPapers`
+- ultimate-guitar.com: added `listFavorites`
+- gofundme.com: added `listFundraiserUpdates`
+- id.me: added `listGovernmentServices`
+- people.com: removed `listVideos`
+
+Removed:
+
+- 8 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - 3bears.de
+  - incerunmen.com
+  - intellisys.it
+  - lardesports.com
+  - novarioficial.com
+  - sewessential.co.uk
+  - visual-click.it
+  - woxer.com
+- 3 websites, each with `search_shop_policies_and_faqs`:
+  - backbone.com
+  - she-ra-jewelry.com
+  - wisdomdentalsupply.com
+- tophat.com
+- clcboats.com: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+- certifiedfasting.com: `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`
+- riolasvegas.com: `cancelBooking`, `createBellDeskRequest`, `createBillingRequest`, `createBooking`, `createEarlyCheckInLateCheckOutRequest`, `createHousekeepingRequest`, `createRioRewardsRequest`, `getProperty`, `getRates`, `listBookableUnits`, `showImages`
+- neptunecigar.com: `check_shipping`, `get_cigar_line`, `search_cigars`, `search_products`, `similar_cigars`
+- uscodex.org: `citations`, `compare`, `fetch`, `history`, `search`
+- bgfretail.com: `find_nearby_cu_stores`, `search_products`, `search_promotions`, `search_store_stocks`
+- thegrid.id: `find`, `get-tgs`, `query`
+- webtic.it: `get_event_details`, `get_event_venues`, `get_venue_program`, `search_events`, `search_venues`
+- hibob.com: `request_demo_927679_0`, `watch_demo_935980_1`
+- roco-parts.com: `search_products`
+- flywoo.net: `testcheckoutmcp20250101`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.70.0 (2026-12-05)
 
 **Websites**

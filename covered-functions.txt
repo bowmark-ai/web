@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,612 sites, generated 2026-12-05.
+# Every website Bowmark covers and the functions it has: 156,616 sites, generated 2026-12-05.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -2486,6 +2486,7 @@
 = cdeb9c19 add_origin#c0e77e7e create_project#69dec368 create_variant#7dd6ff6c define_goal#fc51565d delete_variant_draft#1f43dfc0 generate_cell#ce292bc2 get_agent_access#e489f724 get_agent_legibility#e489f724 get_agent_traffic#f595740e get_audiences#e489f724 get_cell_detail#ce292bc2 get_cell_matrix#e489f724 get_funnel_report#62da173e get_goal_funnel#f595740e get_insights#47be9404 get_integration_guide#99a82ecf get_internal_traffic_rules#e489f724 get_known_people#f595740e get_layout_stats#e489f724 get_main_funnel#f595740e get_needs_you#e489f724 get_page_elements#1ab8659e get_page_groups#f595740e get_persona_breakdown#e489f724 get_plan#e489f724 get_project_stats#e489f724 get_region_history#efd56459 get_retargeting_report#dd008000 get_site_areas#e489f724 get_site_styles#e489f724 get_stage_breakdown#f595740e get_test#424bc75a get_test_brief#80b948e2 get_traffic_breakdown#27240d62 get_variant_brief#6b6deccf get_variant_performance#233980b6 list_campaigns#6582a0e7 list_cell_reviews#e489f724 list_components#c4f54549 list_funnels#e489f724 list_goals#e489f724 list_guardrail_events#20435dfb list_projects#99a82ecf manage_approvals#2f0b2843 manage_campaigns#e8f02b1e manage_generation#93b6e174 manage_goals#eaaf77d2 manage_settings#4e1276d3 manage_tests#c29ef3d8 pause_variant#65d4c3a2 refresh_insights#e489f724 restore_variant#da3be695 resume_variant#8db805a0 retire_variant#503925d7 review_cell#7a4a2439 review_cell_from_view#7a4a2439 update_variant#b85d7b97
 = ce1c272a checkWarrantyStatus compareProducts findStore getOrderStatus getProduct getRewardsBalance getTradeInQuote listCarrierOffers listCategories listCategoryProducts listDeals listMyProducts listOrders listSupportArticles search
 = ce346798 search_products#bd5c6647
+= ce5d2dde getTemplate listTemplateCategories searchTemplates
 = ce68529f add_company_perk#4c655e81 add_education#7d79e77e add_experience#e5e36408 check_job_payment_status#a284f0a1 create_company_job#8012b230 delete_company_job#5c56e6a6 delete_conversation#8f3cbf7a delete_document#70e1e5c4 delete_education#90496614 delete_experience#a8c143da delete_saved_answer#e6dc1dea generate_application_documents#8841c6f3 get_apply_link#51c43780 get_billing_portal_link#fc4ff621 get_coach_chat#9e402e77 get_companies#44ec9985 get_company_details#6519fb7e get_company_perks#fc4ff621 get_company_profile#fc4ff621 get_conversation#c47375e5 get_correct_country_name#c71cd73a get_document#70e1e5c4 get_headshots_link#fc4ff621 get_interview_practice_link#ac9befea get_interview_results#a52f7f26 get_job_details#822b5b99 get_jobs#ef002f16 get_my_conversation#4c35e4e8 get_my_profile#fc4ff621 get_new_matches#fc4ff621 get_plus_checkout_link#c6e4e80c get_related_jobs#3dc179f9 get_remote_work_statistics#e0ac609e get_salary_data#bc0bf73e get_saved_jobs#fc4ff621 get_talent_profile#0bc5e716 get_verification_link#fc4ff621 import_profile#1f41382e join_radar_waitlist#fc4ff621 list_coach_chats#fc4ff621 list_company_jobs#29549e58 list_conversations#fc4ff621 list_documents#ad997401 list_headshots#fc4ff621 list_interviews#fc4ff621 list_my_conversations#fc4ff621 list_notifications#fc4ff621 list_saved_answers#fc4ff621 mark_message_read#e71b7559 mark_my_message_read#c72d9bce mark_notifications_read#f5f0dcbe purchase_job_extras#81049755 remove_company_perk#65898cc6 remove_saved_job#a2927038 reply_to_message#c838bf98 save_job#fac30449 search_companies#b5e8a600 search_jobs#e52fa08f search_talent#6b38fde1 send_message#913e79c2 show_company_job#a8e2a78c skip_job#0a62fc67 start_conversation#5d030f03 submit_feedback#b15027e5 update_account#95a3bad9 update_company_job#ad36f422 update_company_profile#c1a6d8d0 update_company_tech_stack#956d1b17 update_document#074a28e5 update_education#9a83edd9 update_email_preferences#757754ec update_experience#8bf57470 update_job_status#9d7c92af update_profile#39859a5b update_profile_photo#9918daad update_saved_answer#5987643d update_tech_stack#20e85050 use_headshot_as_profile_photo#f636e0dd
 = ce7812ff realistimo_deal_cost#4f4a89b2 realistimo_estimate_price#16c478f2 realistimo_market_index#cd38eb20 realistimo_market_stats#ab630cf3 realistimo_neighbourhood_profile#271868d0
 = cea30b3c browseStores findAddress getMenu getMenuItem getRetailStore getStore getStoreReviews listCuisines listOrders search searchDishes searchStoreProducts
@@ -71098,6 +71099,7 @@ dasmituns.myshopify.com	a9af6443
 daso-entertainment.myshopify.com	a9af6443
 dasoulinc.myshopify.com	a9af6443
 daspasvintage.be	bb34c1bd
+dasports.com.br	da39a3ee
 dastoorcollection.com	4479a458
 dasung-tech.myshopify.com	a9af6443
 dat.com	b9d55e36
@@ -77636,6 +77638,7 @@ enlivenmedia.myshopify.com	a9af6443
 enloe-farms-and-cattle-co-beef.myshopify.com	a9af6443
 enltn.myshopify.com	a9af6443
 enluaze.com.br	4479a458
+enluzia.com	da39a3ee
 enmanji.myshopify.com	a9af6443
 enmeiin.myshopify.com	a9af6443
 ennap.com	4479a458
@@ -122007,6 +122010,7 @@ pharma.co.bw	bb34c1bd
 pharmabeast.is	bb34c1bd
 pharmaboardroom.myshopify.com	a9af6443
 pharmabrand.sa	da39a3ee
+pharmacareonline.qa	da39a3ee
 pharmaceutical-vessel-engineering-inc.myshopify.com	a9af6443
 pharmaceuticalpowders.com	bb34c1bd
 pharmaclick.uz	948cb11a
@@ -157388,6 +157392,7 @@ wpnulledplugins.com	bb34c1bd
 wpqh0r-wf.myshopify.com	a9af6443
 wpradiant.net	4479a458
 wps-uniform-shop.myshopify.com	a9af6443
+wps.com	ce5d2dde
 wpsix.com	bb34c1bd
 wpstest.myshopify.com	a9af6443
 wpstore.com	4479a458

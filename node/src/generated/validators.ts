@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 5056437e2317aa78efdb58bbf876f56d71dbce4dc0d48e57fa0a6a173618a011
-// 6862 checked, 20 unchecked.
+// Manifest version: bd36f563cfcb4937d2e12ad6824d95314e005e871307046c51e5479ee64a9f28
+// 6865 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "5056437e2317aa78efdb58bbf876f56d71dbce4dc0d48e57fa0a6a173618a011",
+  "version": "bd36f563cfcb4937d2e12ad6824d95314e005e871307046c51e5479ee64a9f28",
   "units": {
     "address_validation": {
       "defs": {
@@ -226893,6 +226893,48 @@ export const VALIDATORS: ValidatorTable = {
     "providers.wps": {
       "defs": {},
       "functions": {
+        "listTemplateCategories": [],
+        "searchTemplates": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getTemplate": [
+          {
+            "name": "urlOrSlug",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -226913,8 +226955,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "signup": "a96c888c1df78eb8",
-        "confirmSignup": "2f753165bb7bac5c"
+        "listTemplateCategories": "54c15c89822dd990",
+        "searchTemplates": "51094512c21bb84b",
+        "getTemplate": "41a6faf72ee668ec",
+        "signup": "d554917e15e98c89",
+        "confirmSignup": "883d582988ac015d"
       }
     },
     "providers.wsj": {

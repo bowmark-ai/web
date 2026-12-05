@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 5056437e2317aa78efdb58bbf876f56d71dbce4dc0d48e57fa0a6a173618a011
-# 103 capabilities, 1098 providers, 6862 typed functions, 20 refused.
+# Manifest version: bd36f563cfcb4937d2e12ad6824d95314e005e871307046c51e5479ee64a9f28
+# 103 capabilities, 1098 providers, 6865 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -103432,6 +103432,46 @@ class Prv_workday_WorkdayPosting_Out(TypedDict):
     requisitionId: str | None
     url: str
 
+class Prv_wps_WpsListTemplateCategoriesResult_Out(TypedDict):
+    categories: list[Prv_wps_WpsTemplateCategory_Out]
+
+class Prv_wps_WpsTemplateCategory_Out(TypedDict):
+    name: str
+    path: str
+    url: str
+
+class Prv_wps_searchTemplates_args_In(TypedDict):
+    query: NotRequired[str]
+    category: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_wps_WpsSearchTemplatesResult_Out(TypedDict):
+    templates: list[Prv_wps_WpsTemplateRow_Out]
+    page: float
+    hasMore: bool
+    url: str
+
+class Prv_wps_WpsTemplateRow_Out(TypedDict):
+    title: str
+    url: str
+    templateId: str
+    kind: str
+    access: str
+
+class Prv_wps_WpsTemplate_Out(TypedDict):
+    title: str
+    url: str
+    description: NotRequired[str]
+    access: NotRequired[str]
+    format: NotRequired[str]
+    categories: list[Prv_wps_WpsTemplate_Out_categories_item_Out]
+    attributes: Mapping[str, str]
+    image: NotRequired[str]
+
+class Prv_wps_WpsTemplate_Out_categories_item_Out(TypedDict):
+    name: str
+    path: NotRequired[str]
+
 class Prv_wps_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
     channel: Literal["email"] | Literal["sms"]
@@ -159199,6 +159239,24 @@ class Prv_wps(Protocol):
     documents and WPS Cloud storage for signed-in accounts. Its template and document
     functions are not built yet; an account can already be made here through `signup`.
     """
+
+    async def listTemplateCategories(self, /) -> Prv_wps_WpsListTemplateCategoriesResult_Out:
+        """The categories of WPS Office's free template library (Resume, Cover Letter, Gantt Chart,
+        …) plus the Word / Excel / PowerPoint roots, each with the path searchTemplates takes as
+        `category`.
+        """
+
+    async def searchTemplates(self, args: Prv_wps_searchTemplates_args_In, /) -> Prv_wps_WpsSearchTemplatesResult_Out:
+        """Searches WPS Office's template library by keyword, or lists one category's templates, 32
+        a page. Each row has a title, kind, plan access and the detail URL getTemplate takes.
+        Pass `query`, `category` (a path from listTemplateCategories), or both.
+        """
+
+    async def getTemplate(self, urlOrSlug: str, /) -> Prv_wps_WpsTemplate_Out:
+        """One WPS template as data: title, description, plan access, download format, categories
+        and its attribute list (pages, audience, scene, author). Takes a detail URL or slug from
+        searchTemplates.
+        """
 
     async def signup(self, args: Any, /) -> Prv_wps_signup_return_u0_Out | Prv_wps_signup_return_u1_Out | Prv_wps_signup_return_u2_Out | Prv_wps_signup_return_u3_Out:
         """Makes a NEW WPS Office account with the person's own email and password, in a session.

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 5056437e2317aa78efdb58bbf876f56d71dbce4dc0d48e57fa0a6a173618a011
-// 103 capabilities, 1098 providers, 6890 typed functions, 20 refused.
+// Manifest version: bd36f563cfcb4937d2e12ad6824d95314e005e871307046c51e5479ee64a9f28
+// 103 capabilities, 1098 providers, 6893 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -156613,7 +156613,41 @@ interface WorkdayListOptions {
 
 declare namespace BowmarkProvider_wps {
   // ── WPS Office — the unit's own declarations, verbatim ──
+interface WpsTemplateCategory {
+  name: string;
+  path: string; // site-relative, e.g. "/templates/cover-letter/" — what searchTemplates takes as `category`
+  url: string;
+}
 
+interface WpsListTemplateCategoriesResult {
+  categories: WpsTemplateCategory[]; // the template library's categories, in the site's order
+}
+
+interface WpsTemplateRow {
+  title: string;
+  url: string; // the detail page — what getTemplate takes
+  templateId: string; // the site's short id, the last part of the url slug
+  kind: string; // what the row is, e.g. "Word", "Excel", "PowerPoint", "Fonts"; "" when the card names none
+  access: string; // who may use it: "free", "pro" (Pro+ plan) or "" when the card says none
+}
+
+interface WpsSearchTemplatesResult {
+  templates: WpsTemplateRow[]; // up to 32 rows a page, the site's own order
+  page: number;
+  hasMore: boolean; // true when the page links a next page
+  url: string;
+}
+
+interface WpsTemplate {
+  title: string;
+  url: string;
+  description?: string;
+  access?: string; // the plan badge, e.g. "Pro+"; absent when the page shows none
+  format?: string; // the file the Download button gives, e.g. "PPTX"
+  categories: { name: string; path?: string }[];
+  attributes: Record<string, string>; // the detail list as label → value, e.g. { Pages: "12", Audience: "Consultants" }
+  image?: string;
+}
 
   /**
    * WPS Office (Kingsoft), a free office suite with a template library, DocShare's public
@@ -156621,6 +156655,27 @@ declare namespace BowmarkProvider_wps {
    * are not built yet; an account can already be made here through `signup`.
    */
   interface Unit {
+    /**
+     * The categories of WPS Office's free template library (Resume, Cover Letter, Gantt Chart, …)
+     * plus the Word / Excel / PowerPoint roots, each with the path searchTemplates takes as
+     * `category`.
+     */
+    listTemplateCategories(): Promise<WpsListTemplateCategoriesResult>;
+
+    /**
+     * Searches WPS Office's template library by keyword, or lists one category's templates, 32 a
+     * page. Each row has a title, kind, plan access and the detail URL getTemplate takes. Pass
+     * `query`, `category` (a path from listTemplateCategories), or both.
+     */
+    searchTemplates(args: {query?: string, category?: string, page?: number}): Promise<WpsSearchTemplatesResult>;
+
+    /**
+     * One WPS template as data: title, description, plan access, download format, categories and
+     * its attribute list (pages, audience, scene, author). Takes a detail URL or slug from
+     * searchTemplates.
+     */
+    getTemplate(urlOrSlug: string): Promise<WpsTemplate>;
+
     /**
      * Makes a NEW WPS Office account with the person's own email and password, in a session.
      * Pauses with `needs_code` / `needs_phone` whenever the site wants something only the person

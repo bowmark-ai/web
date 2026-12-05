@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,612 sites, generated 2026-12-05.
+# Every website Bowmark covers: 156,616 sites, generated 2026-12-05.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -52481,7 +52481,7 @@ bareminerals.co.uk	bareminerals.co.uk	14
 bareminerals.com	bareminerals.com	14
 barenakedbakery-shirley.myshopify.com	BareNakedBakery-Shirley	10
 barenecessities.com	barenecessities.com	14
-bareperformancenutrition.com	bareperformancenutrition.com	1
+bareperformancenutrition.com	bareperformancenutrition.com	14
 barerahfabrics.store	barerahfabrics.store	14
 bareskin.lt	bareskin.lt	10
 baretraps.com	baretraps.com	14
@@ -68050,6 +68050,7 @@ dasmituns.myshopify.com	Laboro Consulting GmbH & Co. KG	10
 daso-entertainment.myshopify.com	PIRAGUA SHOP	10
 dasoulinc.myshopify.com	DASOUL UNDERWEAR	10
 daspasvintage.be	DasPasVintage	6
+dasports.com.br	dasports.com.br	14
 dastoorcollection.com	dastoorcollection.com	14
 dasung-tech.myshopify.com	DASUNG	10
 dat.com	DAT Trendlines	3
@@ -74588,6 +74589,7 @@ enlivenmedia.myshopify.com	EnlivenMedia	10
 enloe-farms-and-cattle-co-beef.myshopify.com	Enloe Farms and Cattle Co. Beef	10
 enltn.myshopify.com	ENLTN	10
 enluaze.com.br	enluaze.com.br	14
+enluzia.com	enluzia.com	14
 enmanji.myshopify.com	常光円満寺 オンライン授与所	10
 enmeiin.myshopify.com	延命院 ネットショップ	10
 ennap.com	ennap.com	14
@@ -113972,7 +113974,7 @@ nutrulux.ca	Nutrulux.ca	6
 nuts-2132.myshopify.com	MotoExperience	10
 nuts-about-life.myshopify.com	Nuts About Life	10
 nuts-and-bolts-of-fishing-boating.myshopify.com	Nuts and Bolts of Fishing & Boating	10
-nuts.com	Nuts.com	10
+nuts.com	Nuts.com	24
 nutsac.com	nutsac.com	14
 nutskala.com	بازار محصولات خرما	6
 nutstop.com	NutStop	6
@@ -118959,6 +118961,7 @@ pharma.co.bw	Pharma Group Botswana	6
 pharmabeast.is	PharmaBeast	6
 pharmaboardroom.myshopify.com	PharmaBoardroom	10
 pharmabrand.sa	pharmabrand.sa	16
+pharmacareonline.qa	pharmacareonline.qa	16
 pharmaceutical-vessel-engineering-inc.myshopify.com	Pharmaceutical Vessel Engineering, Inc.	10
 pharmaceuticalpowders.com	Pharmaceutical Chemicals Lab	6
 pharmaclick.uz	pharmaclick.uz	3
@@ -125079,7 +125082,7 @@ replicarte.com.br	replicarte.com.br	14
 replicawatchco.com	ReplicaWatchCo	6
 replicawatchpro.to	buy best replica watches uk shop	6
 repliclassics.myshopify.com	Repliclassics Classic Truck Restoration Parts	10
-replo.app	replo.app	154
+replo.app	replo.app	159
 repmerch.au	REP Merchandise Solutions	6
 repomanuk.myshopify.com	repomanuk	10
 repone-strength.myshopify.com	RepOne Strength	10
@@ -154340,6 +154343,7 @@ wpnulledplugins.com	WP NULLED PLUGINS	6
 wpqh0r-wf.myshopify.com	Vima Dilip	10
 wpradiant.net	wpradiant.net	14
 wps-uniform-shop.myshopify.com	WPS Uniform Shop	10
+wps.com	WPS Office	3
 wpsix.com	Origin	6
 wpstest.myshopify.com	ShopWP Sandbox	10
 wpstore.com	wpstore.com	14
