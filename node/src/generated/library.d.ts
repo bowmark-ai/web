@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 0747e15da3b474118bf778c001ea6d83ed3f4faca5793e255b16565308cf8118
-// 103 capabilities, 1096 providers, 6866 typed functions, 20 refused.
+// Manifest version: 010fa438098f8918cdfe093798a2c0f9282abad52e5d11cc64639cb803def5e3
+// 103 capabilities, 1096 providers, 6867 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -74932,6 +74932,30 @@ interface IdmeStoreOffersPage {
   lastPage: number;
 }
 
+interface IdmeOfferSearchArgs {
+  query: string; // search words, e.g. nike
+  page?: number; // page from 1, default 1
+}
+
+interface IdmeOfferSearchPage {
+  query: string;
+  total: number | null; // the site's own results count
+  offers: IdmeOfferSearchRow[];
+  page: number;
+  lastPage: number;
+  warnings: string[];
+}
+
+interface IdmeOfferSearchRow {
+  offerId: number;
+  title: string;
+  store: string;
+  storeId: number | null;
+  storeSlug: string | null;
+  cashBack: string | null;
+  url: string;
+}
+
 interface IdmeCategoryPage {
   category: string;
   featuredStores: { storeId: number; slug: string | null; name: string; cashBack: string | null; offerCount: number | null; storeUrl: string }[]; // the category's featured stores; the site shows them on page 1 only
@@ -75024,6 +75048,12 @@ interface __schema0 {
      * title and link
      */
     listStoreOffers(args: IdmeStoreOffersArgs): Promise<IdmeStoreOffersPage>;
+
+    /**
+     * Search ID.me Shop deals by keyword: each offer's title, store, cash-back and link, with the
+     * site's results count and the last page
+     */
+    searchOffers(args: IdmeOfferSearchArgs): Promise<IdmeOfferSearchPage>;
   }
 }
 
@@ -159131,8 +159161,9 @@ interface YelpNearbyArgs {
   categories?: string[] | string; // category ALIASES (listCategories), e.g. ["pizza", "thai"] — any of them
   term?: string; // e.g. "coffee" — Yelp's own find_desc
   sortBy?: "distance" | "best_match"; // default "distance", or "best_match" when a term is given
-  limit?: number; // default 10, clamped to [1, 10] (one Yelp page)
+  limit?: number; // default 10, clamped to [1, 20] (20 reads two Yelp pages together)
   offset?: number; // pass nextOffset for the next page
+  details?: boolean; // default true. false skips the business-detail request: rows keep id, alias, name, category titles, rating, reviewCount, price and address, with null coordinates, distance, phone and imageUrl
 }
 
 interface YelpNearbyBusiness {
@@ -159441,11 +159472,12 @@ interface YelpOwnCollections {
     /**
      * Lists businesses near a latitude/longitude, the way Yelp Fusion's businesses/search does:
      * within a radius in meters, optionally narrowed by category aliases (e.g. pizza, thai) and a
-     * search term, sorted by distance or Yelp's best match, one page of up to 10 with an offset to
-     * page on. Every row carries Yelp's own business id (getBusiness takes it), alias, name,
-     * categories (alias and title), coordinates, address (street, city, state, ZIP, country,
-     * display lines), distance in meters from the point, a closed flag, rating, review count,
-     * price, phone, photo and url, all from one call. Read-only.
+     * search term, sorted by distance or Yelp's best match, up to 20 per call (two Yelp pages read
+     * together) with an offset to page on, and `details: false` for a lighter, faster answer
+     * without coordinates and distance. Every row carries Yelp's own business id (getBusiness
+     * takes it), alias, name, categories (alias and title), coordinates, address (street, city,
+     * state, ZIP, country, display lines), distance in meters from the point, a closed flag,
+     * rating, review count, price, phone, photo and url, all from one call. Read-only.
      */
     searchNearby(args: YelpNearbyArgs): Promise<YelpNearbyPage>;
 

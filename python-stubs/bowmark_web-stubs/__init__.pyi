@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 0747e15da3b474118bf778c001ea6d83ed3f4faca5793e255b16565308cf8118
-# 103 capabilities, 1096 providers, 6838 typed functions, 20 refused.
+# Manifest version: 010fa438098f8918cdfe093798a2c0f9282abad52e5d11cc64639cb803def5e3
+# 103 capabilities, 1096 providers, 6839 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -48668,6 +48668,27 @@ class Prv_idme_IdmeStoreOffersPage_Out(TypedDict):
 class Prv_idme_IdmeStoreOffersPage_Out_offers_item_Out(TypedDict):
     offerId: float
     title: str
+    url: str
+
+class Prv_idme_IdmeOfferSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_idme_IdmeOfferSearchPage_Out(TypedDict):
+    query: str
+    total: float | None
+    offers: list[Prv_idme_IdmeOfferSearchRow_Out]
+    page: float
+    lastPage: float
+    warnings: list[str]
+
+class Prv_idme_IdmeOfferSearchRow_Out(TypedDict):
+    offerId: float
+    title: str
+    store: str
+    storeId: float | None
+    storeSlug: str | None
+    cashBack: str | None
     url: str
 
 class Prv_ihg_search_args_In(TypedDict):
@@ -104964,6 +104985,7 @@ class Prv_yelp_YelpNearbyArgs_In(TypedDict):
     sortBy: NotRequired[Literal["distance"] | Literal["best_match"]]
     limit: NotRequired[float]
     offset: NotRequired[float]
+    details: NotRequired[bool]
 
 class Prv_yelp_YelpNearbyPage_Out(TypedDict):
     businesses: list[Prv_yelp_YelpNearbyBusiness_Out]
@@ -132051,6 +132073,11 @@ class Prv_idme(Protocol):
     async def listStoreOffers(self, args: Prv_idme_IdmeStoreOffersArgs_In, /) -> Prv_idme_IdmeStoreOffersPage_Out:
         """Every current offer at one ID.me Shop store, paged about two dozen at a time: offer id,
         title and link
+        """
+
+    async def searchOffers(self, args: Prv_idme_IdmeOfferSearchArgs_In, /) -> Prv_idme_IdmeOfferSearchPage_Out:
+        """Search ID.me Shop deals by keyword: each offer's title, store, cash-back and link, with
+        the site's results count and the last page
         """
 
 class Prv_ihg(Protocol):
@@ -159640,11 +159667,13 @@ class Prv_yelp(Protocol):
     async def searchNearby(self, args: Prv_yelp_YelpNearbyArgs_In, /) -> Prv_yelp_YelpNearbyPage_Out:
         """Lists businesses near a latitude/longitude, the way Yelp Fusion's businesses/search
         does: within a radius in meters, optionally narrowed by category aliases (e.g. pizza,
-        thai) and a search term, sorted by distance or Yelp's best match, one page of up to 10
-        with an offset to page on. Every row carries Yelp's own business id (getBusiness takes
-        it), alias, name, categories (alias and title), coordinates, address (street, city,
-        state, ZIP, country, display lines), distance in meters from the point, a closed flag,
-        rating, review count, price, phone, photo and url, all from one call. Read-only.
+        thai) and a search term, sorted by distance or Yelp's best match, up to 20 per call (two
+        Yelp pages read together) with an offset to page on, and `details: false` for a lighter,
+        faster answer without coordinates and distance. Every row carries Yelp's own business id
+        (getBusiness takes it), alias, name, categories (alias and title), coordinates, address
+        (street, city, state, ZIP, country, display lines), distance in meters from the point, a
+        closed flag, rating, review count, price, phone, photo and url, all from one call.
+        Read-only.
         """
 
     async def suggest(self, args: Prv_yelp_YelpSuggestArgs_In, /) -> list[Prv_yelp_YelpSuggestion_Out]:

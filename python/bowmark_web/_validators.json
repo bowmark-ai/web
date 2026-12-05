@@ -1,5 +1,5 @@
 {
-  "version": "0747e15da3b474118bf778c001ea6d83ed3f4faca5793e255b16565308cf8118",
+  "version": "010fa438098f8918cdfe093798a2c0f9282abad52e5d11cc64639cb803def5e3",
   "units": {
     "address_validation": {
       "defs": {
@@ -102952,6 +102952,25 @@
             }
           ]
         },
+        "IdmeOfferSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "IdmePromotionArgs": {
           "k": "object",
           "props": [
@@ -103100,20 +103119,31 @@
             },
             "optional": false
           }
+        ],
+        "searchOffers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IdmeOfferSearchArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "getServiceStatus": "2626f16b3e0f3e74",
-        "searchStores": "03edb682bd818c10",
-        "listIncidents": "39a84f95c8719f0b",
-        "getStore": "09eb0042ab3b52ba",
-        "getStoreGroupDiscount": "bd645d65e17c0edd",
-        "listCategories": "12a9bb12f75d9c60",
-        "listTrendingOffers": "1fd2e118ef227342",
-        "listFeaturedDeals": "c890be3b8bf1c118",
-        "listCategoryStores": "84a4639a01d72c81",
-        "getPromotion": "651ebc87f6261aaa",
-        "listStoreOffers": "79c8ad27056710d8"
+        "getServiceStatus": "6ccab559297d8f05",
+        "searchStores": "7b7ede8c40b1b46a",
+        "listIncidents": "c813b26bf098efc3",
+        "getStore": "b8644eb68dde6861",
+        "getStoreGroupDiscount": "7657cf922ec6da7b",
+        "listCategories": "96223b8947ed3b07",
+        "listTrendingOffers": "a338e65ec667f7a4",
+        "listFeaturedDeals": "0489e612d37f9b5a",
+        "listCategoryStores": "15cae54a9bd9c080",
+        "getPromotion": "7f1889ca0765bc28",
+        "listStoreOffers": "4bb52829957e284e",
+        "searchOffers": "a8cb4bb973a02d23"
       }
     },
     "providers.ihg": {
@@ -230736,6 +230766,13 @@
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "details",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
             }
           ]
         },
@@ -231229,25 +231266,25 @@
         ]
       },
       "digests": {
-        "search": "9ae0ea7dcfee1cdf",
-        "getBusiness": "1ab25fe9fbaf82bc",
-        "searchNearby": "99ef060a5a56c2ff",
-        "suggest": "261f589dd837a1c2",
-        "getReviews": "4d4cad1f5c96f184",
-        "getMenu": "bce39ee23204638a",
-        "getPhotos": "9c1d45de42709e0b",
-        "getQuestions": "8bc5e2981da5c6b0",
-        "getUser": "80e7f6e2ae440224",
-        "getCollection": "c18235189b9af697",
-        "getWaitlist": "3e945b027b91e9e4",
-        "searchEvents": "975b24a31543e3b8",
-        "listCategories": "8054b9b8b6f4eee7",
-        "getOwnProfile": "9bcc303dc3d61b8d",
-        "getCollections": "a37976e1a855bbcd",
-        "getMessages": "5c7458001ddf2dc7",
-        "saveBusiness": "03c27c1491ffcd2f",
-        "addToCollection": "445647c7d09e1c72",
-        "getBookmarks": "03b3c6b491503bdf"
+        "search": "54f29dcb3458a1b0",
+        "getBusiness": "5f771c8ba0fddcc3",
+        "searchNearby": "2ee813ef80560c36",
+        "suggest": "36990889c95d785c",
+        "getReviews": "f4eb5c730d9ca9d1",
+        "getMenu": "cb4de134457fb228",
+        "getPhotos": "1ac4ebd0d234618c",
+        "getQuestions": "2dcd4f09c787c4f7",
+        "getUser": "752809f10178c08e",
+        "getCollection": "81cd2c2932435e5b",
+        "getWaitlist": "df654a788f6d4036",
+        "searchEvents": "f4d9acda82f5bbb2",
+        "listCategories": "6f92b6d84d7bcb71",
+        "getOwnProfile": "95f8fbf0d0d70183",
+        "getCollections": "99e5b64543b96092",
+        "getMessages": "4239242afc950eae",
+        "saveBusiness": "96d8b26839bc7fcf",
+        "addToCollection": "3853a350981cda88",
+        "getBookmarks": "6135930a20225930"
       }
     },
     "providers.yogatreecollective": {
