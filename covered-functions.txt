@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,616 sites, generated 2026-12-05.
+# Every website Bowmark covers and the functions it has: 156,629 sites, generated 2026-12-05.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -49235,6 +49235,7 @@ alexkyzamerch.myshopify.com	a9af6443
 alexlambert.myshopify.com	a9af6443
 alexmill.com	37007769
 alexmonroe.com	8b50d914
+alexoo.it	da39a3ee
 alexreade.net	da39a3ee
 alexrossart.com	4479a458
 alexsander.co.il	4479a458
@@ -56116,6 +56117,7 @@ bdnt8p-vg.myshopify.com	a9af6443
 bdodb.wiki	0e707a16
 bdonix.com	bb34c1bd
 bdpswholesale.com.au	bb34c1bd
+bdraddy.com	da39a3ee
 bdrocks.com	4479a458
 bds-suspension.com	4479a458
 bdsmtoyshop.com	bb34c1bd
@@ -64598,6 +64600,7 @@ ceriello-fine-foods.myshopify.com	a9af6443
 cermepos.com	bb34c1bd
 cernucci.com	4479a458
 cero-magazine.myshopify.com	a9af6443
+cerolauto.com	da39a3ee
 cerqular.com	4479a458
 cerqular.hk	da39a3ee
 cerruti.com	4479a458
@@ -65191,6 +65194,7 @@ chefs-edge.com.au	37007769
 chefs-meal.myshopify.com	a9af6443
 chefsac.com	4479a458
 chefsarufoods.com	bb34c1bd
+chefshat.com.au	da39a3ee
 chefshouse.ie	bb34c1bd
 chefstop.ca	4479a458
 chefstoys.com	da39a3ee
@@ -65199,6 +65203,7 @@ cheiasdecharmejoias.com.br	794b8973
 cheimantea.myshopify.com	a9af6443
 chekich.co.za	37007769
 chelinh.myshopify.com	a9af6443
+chelino.co.za	da39a3ee
 chelisbookazine.com	bb34c1bd
 chelsea-collette-collections.myshopify.com	a9af6443
 chelsea-de-luca-jewellery.myshopify.com	a9af6443
@@ -72954,6 +72959,7 @@ diingu.app	da39a3ee
 dijkmansmuziek.myshopify.com	a9af6443
 dikasports.com	4479a458
 dilaru-boutique.myshopify.com	a9af6443
+dildodave.de	da39a3ee
 dildowarehouse.co.uk	bb34c1bd
 dilemma-jp.myshopify.com	a9af6443
 diligencehealthcare.com	4479a458
@@ -77538,6 +77544,7 @@ energyhousefresno.com	bb34c1bd
 energymuse.com	4479a458
 energyrxusa.myshopify.com	a9af6443
 energysaversfireplaces.com	bb34c1bd
+energysistem.com	da39a3ee
 energysporteg.com	bb34c1bd
 enerrashop.com	da39a3ee
 enersavesolutions.com	37007769
@@ -82165,6 +82172,7 @@ fobsite.com	bb34c1bd
 fobya.com	da39a3ee
 focal-giveat.myshopify.com	a9af6443
 focal-point-gallery.myshopify.com	a9af6443
+focalbeadshop.com	da39a3ee
 focallure.com.pk	bb34c1bd
 focallurepakistan.com	bb34c1bd
 focalpointhardware.com	8b50d914
@@ -106323,6 +106331,7 @@ madhatco.myshopify.com	a9af6443
 madhattersjokeshop.com	bb34c1bd
 madhatterteashop.com.au	bb34c1bd
 madhaustoys.com	bb34c1bd
+madhippie.com	da39a3ee
 madhubani.co.in	bb34c1bd
 madhurikaattires.com	37007769
 madilane.com	bb34c1bd
@@ -114593,6 +114602,7 @@ naturellement-bio.com	4479a458
 naturelovegift.com	bb34c1bd
 naturemade.com	4479a458
 naturenest-house.myshopify.com	a9af6443
+naturepedic.ca	da39a3ee
 naturepedic.com	37007769
 naturepharma-wellness.myshopify.com	a9af6443
 natureplays.com	bb34c1bd
@@ -119195,6 +119205,7 @@ oslo-hair-and-beauty.myshopify.com	a9af6443
 oslo-records.myshopify.com	a9af6443
 osm2cdr.com	da39a3ee
 osm2cdr.ru	da39a3ee
+osmanlidogaltas.com	da39a3ee
 osmaperfumes.com	fde950fe
 osmbattery.com	bb34c1bd
 osmeperfumery.myshopify.com	a9af6443
@@ -127256,6 +127267,7 @@ realvideostore.com	bb34c1bd
 realwatersports.com	8b50d914
 realworks.nl	685e74a3
 realworldwildlifeproducts.com	bb34c1bd
+reana.pk	da39a3ee
 reapermini.eu	37007769
 rearmechhanger.com	bb34c1bd
 rearviz-int.myshopify.com	a9af6443
@@ -141169,6 +141181,7 @@ superdeal-7.myshopify.com	a9af6443
 superdeal-9.myshopify.com	a9af6443
 superdenteducation.ro	bb34c1bd
 superdokan.com	37007769
+superdry.com.au	da39a3ee
 superemofriends-2708.myshopify.com	a9af6443
 superette.co.nz	37007769
 superfan.in	da39a3ee
