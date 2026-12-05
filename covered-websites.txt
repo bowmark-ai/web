@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,416 sites, generated 2026-12-05.
+# Every website Bowmark covers: 156,423 sites, generated 2026-12-05.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -36358,6 +36358,7 @@
 3dp-depot.myshopify.com	3DP Depot	10
 3dp-design.myshopify.com	3dp Design	10
 3dp-moto.myshopify.com	3DP Moto	10
+3dpany.com	3dpany.com	14
 3dpart.se	3Dpart.se (3Dpart Nordic AB)	10
 3dpeppy.myshopify.com	Peppy	10
 3dplanetprops.myshopify.com	3D Planet Props	10
@@ -45537,7 +45538,7 @@ ahujasons.com	ahujasons.com	14
 ahume.co.uk	ahume.co.uk	16
 ahuva.com	ahuva.com	14
 ahw-studio.myshopify.com	AHW Studio	10
-ai-ark.com	ai-ark.com	12
+ai-ark.com	ai-ark.com	13
 ai-auto-blogger.myshopify.com	AI Auto Blogger	8
 ai-chat-support.myshopify.com	ai-chat-support	8
 ai-could-never.myshopify.com	AI Could Never	10
@@ -55157,7 +55158,7 @@ birthcenterequity.myshopify.com	BirthCenterEquity	10
 birthdayadjp.shop	birthdayadjp.shop	14
 birthdaycufflinks.com	Handmade Coin Cufflinks	6
 birthdaywinegifts.co.uk	Birthday Wine Gifts	6
-birthstonecompany.com	birthstonecompany.com	1
+birthstonecompany.com	birthstonecompany.com	14
 birthsupplies.com	Baby Birth and Beyond	6
 birthtime.myshopify.com	Birth Time	10
 birumeshi-mealdelivery.myshopify.com	BIRUMESHI	8
@@ -71567,7 +71568,7 @@ druids.com	druids.com	14
 drum-flip.myshopify.com	Drum Flip	10
 drumagog.myshopify.com	LabWorld Bio	10
 drumaq.myshopify.com	Drumaq	10
-drumcenternh.com	drumcenternh.com	1
+drumcenternh.com	drumcenternh.com	16
 drumheller-dragons.myshopify.com	Drumheller Dragons	10
 drumland.com	drumland.com	14
 drummondgolf.com.au	drummondgolf.com.au	14
@@ -75337,6 +75338,7 @@ etmcpr.myshopify.com	Power Up CPR LLC	10
 etmcprtraining.myshopify.com	CRM	10
 etniabarcelona.com	etniabarcelona.com	14
 etnies.com	etnies.com	14
+etodoors.com	etodoors.com	14
 etoile-du-souvenir.myshopify.com	Étoile du Souvenir	10
 etoilefilante.myshopify.com	Étoile Filante	10
 etoilefurniture.com	etoilefurniture.com	16
@@ -97454,7 +97456,6 @@ kroknit.myshopify.com	KroKnit	10
 krokstyl.com	krokstyl.com	14
 krolabz.com	kromega	6
 kromkendama.com	kromkendama.com	14
-kronan.is	kronan.is	2
 kroneukltd-merchandise.myshopify.com	Krone UK Merchandise	10
 kronometry.id	kronometry.id	10
 kronostiwatch.com	kronostiwatch.com	10
@@ -100444,6 +100445,7 @@ liminalfern.myshopify.com	Liminal Fern	10
 liminhub.com	Limin Hub	6
 limited-run-games.myshopify.com	Limited Run Games	10
 limited2art.com	Limited 2 Art	6
+limitededitionmania.com	limitededitionmania.com	14
 limitededt.com	limitededt.com	14
 limitededt.in	limitededt.in	1
 limitedeportes.com	limitedeportes.com	8
@@ -105885,6 +105887,7 @@ melanie-penn.myshopify.com	Melanie Penn	10
 melaniebenetier.myshopify.com	Mélanie Benetier	10
 melaniebong.myshopify.com	Melanie Nini Bong	10
 melaniebonitabooks.myshopify.com	Melanie Bonita Books	10
+melaniecasey.com	melaniecasey.com	14
 melaniehelena.com	Melanie Helena	6
 melanielyne.com	melanielyne.com	16
 melaniemowinski.com	Melanie Mowinski	6
@@ -123432,6 +123435,7 @@ rainsisters.com	rainsisters.com	1
 rainsquad.com	RAINSQUAD	6
 rainsticktrading.com	Rainstick Trading Ltd	6
 raintaps.com	RainTaps - Umbrellas, Tap Handles, and Beer Gifts	6
+raintreenursery.com	raintreenursery.com	14
 rainwaterharvesting.co.uk	Rainwater Harvesting	6
 rainwellness.ca	Rain Wellness	6
 rainydaymum.co.uk	Rainy Day Mum Shop	6
@@ -137934,6 +137938,7 @@ superbherb.co.nz	Superb Herb	6
 superbooks.com.pk	SuperBooks Pakistan	6
 superbottoms.com	superbottoms.com	14
 superbrandtools.com	superbrandtools.com	14
+superbreakers.com	superbreakers.com	14
 superbutcher.com.au	superbutcher.com.au	14
 superbuy.com.ng	Superbuy Nigeria	6
 supercarshowcase.myshopify.com	Gear Threads	10
@@ -146093,6 +146098,7 @@ trazos-transfers.myshopify.com	Trazos Props	10
 trb-creation.com	trb-creation.com	14
 trbdev.myshopify.com	Travel Beauty	10
 trc-tractors.myshopify.com	TRC Tractors	10
+trcelectronics.com	trcelectronics.com	14
 tre-4x4-bc.myshopify.com	TRE 4x4 BC	10
 tread-lightly-art.myshopify.com	Tread Lightly Art	10
 treadeddesigns.myshopify.com	Treaded Designs	10
@@ -147716,6 +147722,7 @@ ultraskins.co.uk	ULTRAskins	6
 ultratextile.cn	Ultratex Textile fabrics	6
 ultrawhiteclinic.myshopify.com	UltraWhite Clinic	10
 ultrazo-webibazaar.myshopify.com	Ultrazo-webibazaar	10
+ultros.app	ultros.app	11
 ultumnaturesystems.myshopify.com	Ultum Nature Systems	10
 ulu-yoga.myshopify.com	Ulu Yoga	10
 ulupna.myshopify.com	Ulupna Winery	10
@@ -148068,7 +148075,7 @@ unitedluxurywatch.com	United Luxury	6
 unitedmedzshop.com	United Medz Shop	6
 unitednude.com	unitednude.com	14
 unitednude.eu	unitednude.eu	16
-unitedpetclub.com	unitedpetclub.com	112
+unitedpetclub.com	unitedpetclub.com	116
 unitedproductsllc.com	United Products, LLC	6
 unitedrvparts.com	unitedrvparts.com	16
 unitedsign.com	unitedsign.com	14
@@ -151196,7 +151203,7 @@ wackycompany.com	The Wacky Company	6
 waco-running-company.myshopify.com	Waco Running Company	10
 waco-shoe-company.myshopify.com	Waco Shoe Company	10
 waco-social.myshopify.com	Waco Social	10
-wacoal-america.com	wacoal-america.com	1
+wacoal-america.com	wacoal-america.com	14
 wacoal.ca	wacoal.ca	14
 wacoalindia.com	wacoalindia.com	14
 wacoins.com.au	WA Coins - Quality Numismatics	6

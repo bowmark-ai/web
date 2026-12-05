@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,416 sites, generated 2026-12-05.
+# Every website Bowmark covers and the functions it has: 156,423 sites, generated 2026-12-05.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1275,7 +1275,6 @@
 = 6874f49e getAutoQuotes getCarrierReview getCarrierUserReviews getCityRates getHomeQuotes getRentersQuotes getStateRates getVehicleRates get_quote_results#fa680340 listInsightsReports rankCarriers request_quote_consent#e353ffe3 submit_home_quote_application#6336bb56 submit_quote_application#c87f6fa8
 = 6883f066 callejear_compare_streets#1e903ff8 callejear_get_coverage#a5f02f76 callejear_get_street_context#d389bf15 callejear_search_communes#7e119a26 callejear_search_streets#f4b7ae5b
 = 6895e654 check_offer_url#0278c64b get_offer_history#de7c27b7 get_product_offers#b71adebc open_precioreal#99a82ecf search_products#5dcfd2f7
-= 689815c5 fetch_product#848166e8 search_products#1bed3403
 = 689d2928 job_search#ef459e73
 = 68bffda0 get_french_company_ademe_grants#7b92c4e8 get_french_company_announcements#c6f28810 get_french_company_financials#7b92c4e8 get_french_company_officers_insolvencies#7b92c4e8 get_french_company_state_aid#7b92c4e8 get_french_company_timeline#7b92c4e8 get_french_insolvency_barometer#ab29e306
 = 68c7696e getFitGuide getProduct listProducts searchProducts search_shop_policies_and_faqs#42db55b0
@@ -39416,6 +39415,7 @@
 3dp-depot.myshopify.com	a9af6443
 3dp-design.myshopify.com	a9af6443
 3dp-moto.myshopify.com	a9af6443
+3dpany.com	da39a3ee
 3dpart.se	a9af6443
 3dpeppy.myshopify.com	a9af6443
 3dplanetprops.myshopify.com	a9af6443
@@ -78395,6 +78395,7 @@ etmcpr.myshopify.com	a9af6443
 etmcprtraining.myshopify.com	a9af6443
 etniabarcelona.com	4479a458
 etnies.com	4479a458
+etodoors.com	da39a3ee
 etoile-du-souvenir.myshopify.com	a9af6443
 etoilefilante.myshopify.com	a9af6443
 etoilefurniture.com	da39a3ee
@@ -100512,7 +100513,6 @@ kroknit.myshopify.com	a9af6443
 krokstyl.com	8b50d914
 krolabz.com	bb34c1bd
 kromkendama.com	4479a458
-kronan.is	689815c5
 kroneukltd-merchandise.myshopify.com	a9af6443
 kronometry.id	a9af6443
 kronostiwatch.com	a9af6443
@@ -103502,6 +103502,7 @@ liminalfern.myshopify.com	a9af6443
 liminhub.com	bb34c1bd
 limited-run-games.myshopify.com	a9af6443
 limited2art.com	bb34c1bd
+limitededitionmania.com	da39a3ee
 limitededt.com	4479a458
 limitededt.in	37007769
 limitedeportes.com	da39a3ee
@@ -108943,6 +108944,7 @@ melanie-penn.myshopify.com	a9af6443
 melaniebenetier.myshopify.com	a9af6443
 melaniebong.myshopify.com	a9af6443
 melaniebonitabooks.myshopify.com	a9af6443
+melaniecasey.com	da39a3ee
 melaniehelena.com	bb34c1bd
 melanielyne.com	37007769
 melaniemowinski.com	bb34c1bd
@@ -126490,6 +126492,7 @@ rainsisters.com	4479a458
 rainsquad.com	bb34c1bd
 rainsticktrading.com	bb34c1bd
 raintaps.com	bb34c1bd
+raintreenursery.com	4479a458
 rainwaterharvesting.co.uk	bb34c1bd
 rainwellness.ca	bb34c1bd
 rainydaymum.co.uk	bb34c1bd
@@ -140992,6 +140995,7 @@ superbherb.co.nz	bb34c1bd
 superbooks.com.pk	bb34c1bd
 superbottoms.com	4479a458
 superbrandtools.com	da39a3ee
+superbreakers.com	4479a458
 superbutcher.com.au	4479a458
 superbuy.com.ng	bb34c1bd
 supercarshowcase.myshopify.com	a9af6443
@@ -149151,6 +149155,7 @@ trazos-transfers.myshopify.com	a9af6443
 trb-creation.com	4479a458
 trbdev.myshopify.com	a9af6443
 trc-tractors.myshopify.com	a9af6443
+trcelectronics.com	8b50d914
 tre-4x4-bc.myshopify.com	a9af6443
 tread-lightly-art.myshopify.com	a9af6443
 treadeddesigns.myshopify.com	a9af6443
@@ -150774,6 +150779,7 @@ ultraskins.co.uk	bb34c1bd
 ultratextile.cn	bb34c1bd
 ultrawhiteclinic.myshopify.com	a9af6443
 ultrazo-webibazaar.myshopify.com	a9af6443
+ultros.app	da39a3ee
 ultumnaturesystems.myshopify.com	a9af6443
 ulu-yoga.myshopify.com	a9af6443
 ulupna.myshopify.com	a9af6443
