@@ -189,6 +189,7 @@ const DIRECTORY = [
   { name: "Aultman Hospital", state: "OH", url: "https://pm.healthcaresource.com/CS/aultman", verified: "2026-12-04" },
   { name: "Southwest General", state: "OH", url: "https://pm.healthcaresource.com/CS/southwestgeneral", verified: "2026-12-04" },
   { name: "Children's Hospital of The King's Daughters", state: "VA", url: "https://pm.healthcaresource.com/CS/kingsdaughters", verified: "2026-12-04" },
+  { name: "Ballad Health", state: "VA", url: "https://www.balladhealth.org/careers", verified: "2026-12-04" },
   { name: "St. Clair Hospital", state: "PA", url: "https://pm.healthcaresource.com/CS/stclair", verified: "2026-12-04" },
   { name: "Holy Redeemer Health System", state: "PA", url: "https://careers.redeemerhealth.org/careers-home", verified: "2026-12-04" },
   { name: "Pacifica Hospital of the Valley", state: "CA", url: "https://pm.healthcaresource.com/CS/pacificahospital", verified: "2026-12-04" },
