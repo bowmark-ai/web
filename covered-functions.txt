@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,560 sites, generated 2026-12-05.
+# Every website Bowmark covers and the functions it has: 156,566 sites, generated 2026-12-05.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -35199,6 +35199,7 @@
 360idtag.myshopify.com	a9af6443
 360invisible.myshopify.com	a9af6443
 360jeezy.myshopify.com	a9af6443
+360lamps.com.cn	da39a3ee
 360lamps.myshopify.com	a9af6443
 360leisure.myshopify.com	a9af6443
 360mart.com.my	bb34c1bd
@@ -64594,7 +64595,6 @@ certex.com	bb34c1bd
 certified-ceo-clothing.myshopify.com	a9af6443
 certifiedcartridges.ca	37007769
 certifiedcultivators.myshopify.com	a9af6443
-certifiedfasting.com	685e74a3
 certifiedradio.ca	bb34c1bd
 certiprof.com	4479a458
 certiv.ai	64d05d78
@@ -71218,6 +71218,7 @@ davidscookies.com	4479a458
 davidshaw.co.nz	bb34c1bd
 davidshingler.myshopify.com	a9af6443
 davidshrigley.myshopify.com	a9af6443
+davidshuttle.com	da39a3ee
 davidson-films.myshopify.com	a9af6443
 davidson-galleries.myshopify.com	a9af6443
 davidsonhomes.com	20e35a43
@@ -81750,6 +81751,7 @@ fliqa-online.myshopify.com	a9af6443
 flirc.tv	4479a458
 flirtcloset.myshopify.com	a9af6443
 flirty-kitty.myshopify.com	a9af6443
+flisekompagniet.dk	da39a3ee
 flisscosmetics.com	bb34c1bd
 fliteboard.com	4479a458
 flitetest.com	8b50d914
@@ -87536,6 +87538,7 @@ greenmountaindiapers.com	da39a3ee
 greenmountaingardening.myshopify.com	a9af6443
 greenmybusiness.co.uk	bb34c1bd
 greennessmusic.myshopify.com	a9af6443
+greenora.com	da39a3ee
 greenox.myshopify.com	a9af6443
 greenpan.store	da39a3ee
 greenpan.us	4479a458
@@ -90265,6 +90268,7 @@ herstorywriters.myshopify.com	a9af6443
 herteenandstockerjewelers.com	bb34c1bd
 hertexhaus.co.za	4479a458
 herth-mutabilis.myshopify.com	a9af6443
+hertie.de	da39a3ee
 hertrove.com	4479a458
 hertsfasd.org.uk	bb34c1bd
 hertunba.myshopify.com	a9af6443
@@ -116838,6 +116842,7 @@ numberella-usa.myshopify.com	a9af6443
 numberingstar.myshopify.com	a9af6443
 numberplatedesign.com	bb34c1bd
 numbers-skin-care.myshopify.com	a9af6443
+numbersea.com	da39a3ee
 numbthc.myshopify.com	a9af6443
 numeracyteachersacademy.myshopify.com	a9af6443
 numerisfootwear.com	4479a458
@@ -122307,6 +122312,7 @@ piercefurnituregallery.com	4479a458
 pierceoff.com.au	da39a3ee
 pierceyparcels.myshopify.com	a9af6443
 piercingxxl.com	da39a3ee
+piercingxxl.de	4479a458
 piercingxxl.pl	4479a458
 piermont.club	bb34c1bd
 pierpaolomarotta.it	da39a3ee
@@ -122788,6 +122794,7 @@ planetecommunications.myshopify.com	a9af6443
 planetee.fr	4479a458
 planetgiza.myshopify.com	a9af6443
 planetgoku.myshopify.com	a9af6443
+planethair.it	da39a3ee
 planethelix.myshopify.com	a9af6443
 planetjunior.pk	4479a458
 planetlucid.myshopify.com	a9af6443
@@ -133439,7 +133446,6 @@ sewcraftyshop.co.uk	bb34c1bd
 sewdivineboutique.myshopify.com	a9af6443
 sewelldirect.com	4479a458
 sewers-club.myshopify.com	a9af6443
-sewessential.co.uk	4479a458
 sewfreshie.myshopify.com	a9af6443
 sewing-party-fabric.myshopify.com	a9af6443
 sewingforsouls.org	bb34c1bd
@@ -133822,7 +133828,6 @@ shazamis.myshopify.com	a9af6443
 shbtc.myshopify.com	a9af6443
 shcollection.pk	da39a3ee
 she-or-he-beauty.myshopify.com	61e64875
-she-ra-jewelry.com	8b50d914
 she-selected.myshopify.com	a9af6443
 she-tris-sprint-triathlon-retail.myshopify.com	a9af6443
 she-wants-the-decals-vinyl-expressions.myshopify.com	a9af6443
@@ -150342,6 +150347,7 @@ tvguru.co.ke	bb34c1bd
 tvhalterungen.de	4479a458
 tvlenspro.com	bb34c1bd
 tvmeubelshop.com	da39a3ee
+tvmon33.com	da39a3ee
 tvmons.org	da39a3ee
 tvojehrnecky.cz	a9af6443
 tvolearn.com	da39a3ee

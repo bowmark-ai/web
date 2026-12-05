@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,560 sites, generated 2026-12-05.
+# Every website Bowmark covers: 156,566 sites, generated 2026-12-05.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -32149,6 +32149,7 @@
 360idtag.myshopify.com	360 ID Tag	10
 360invisible.myshopify.com	360invisible	10
 360jeezy.myshopify.com	360Jeezy	10
+360lamps.com.cn	360lamps.com.cn	14
 360lamps.myshopify.com	三六零兰普	10
 360leisure.myshopify.com	360leisure	10
 360mart.com.my	360Mart	6
@@ -60195,7 +60196,7 @@ car-wrap-old-car-rescuer.myshopify.com	Car Wrap Store	10
 car101.in	car101.in	14
 caraanchoa.myshopify.com	caraanchoa	10
 carabelatienda.myshopify.com	Carabelatienda	10
-carac.com.au	carac.com.au	1
+carac.com.au	carac.com.au	16
 caracole.com	caracole.com	14
 caraconkledecorativefinishes.myshopify.com	Cara Conkle Decorative Finishes	10
 caraghnurseries.ie	Caragh Nurseries	6
@@ -61544,7 +61545,6 @@ certex.com	CERTEX USA	6
 certified-ceo-clothing.myshopify.com	Certified CEO Clothing	10
 certifiedcartridges.ca	certifiedcartridges.ca	16
 certifiedcultivators.myshopify.com	CERTIFIED SHOP	10
-certifiedfasting.com	certifiedfasting.com	10
 certifiedradio.ca	Certified Radio	6
 certiprof.com	certiprof.com	14
 certiv.ai	certiv.ai	1
@@ -65597,7 +65597,7 @@ courtois-creations.myshopify.com	Courtois' Creations |Boutique|	10
 courtyardbooksglastonbury.co.uk	Courtyard Books	6
 cousin-boudreauxs.myshopify.com	Cousin Boudreaux's Cajun Foods	10
 couteaux-morta.com	Couteaux Morta	6
-couteauxduchef.com	couteauxduchef.com	1
+couteauxduchef.com	couteauxduchef.com	16
 coutr.com	coutr.com	14
 couture-lamps.myshopify.com	Couture Lamps	10
 couture-room-store.myshopify.com	couture-room-store	10
@@ -68168,6 +68168,7 @@ davidscookies.com	davidscookies.com	14
 davidshaw.co.nz	David Shaw	6
 davidshingler.myshopify.com	ART OF DAVID SHINGLER	10
 davidshrigley.myshopify.com	David Shrigley's Studio	10
+davidshuttle.com	davidshuttle.com	14
 davidson-films.myshopify.com	Davidson Films	10
 davidson-galleries.myshopify.com	Nº85	10
 davidsonhomes.com	Davidson Homes	4
@@ -72949,7 +72950,7 @@ eden-mobility.co.uk	eden-mobility.co.uk	14
 edenai.co	edenai.co	3
 edenandom.com	edenandom.com	14
 edenaurelia.myshopify.com	Art by Eden Aurelia	10
-edenbrothers.com	edenbrothers.com	1
+edenbrothers.com	edenbrothers.com	14
 edencinemas.com.mt	edencinemas.com.mt	1
 edenfreshmeats.co.uk	Eden Fresh	6
 edengrows.myshopify.com	EdengrowS	10
@@ -74707,7 +74708,7 @@ epharma.co.il	epharma.co.il	14
 epharmacyke.com	ePharmacy Kenya	6
 ephedraoutlet.com	Ephedra Outlet	6
 ephemeradesign.com	ephemera: invitations stationery gifts	6
-ephemeraobscura.com	ephemeraobscura.com	1
+ephemeraobscura.com	ephemeraobscura.com	14
 ephemeris.academy	Academy by Ephemeris	6
 ephesusjewelry.com	ephesusjewelry.com	6
 ephraimpottery.com	Ephraim Pottery	6
@@ -77822,7 +77823,7 @@ filgoal.com	filgoal.com	13
 filia.design	FILIA	6
 filieforme.eu	filieforme.eu	14
 filigreejewelers.com	filigreejewelers.com	16
-filimin.com	filimin.com	1
+filimin.com	filimin.com	14
 filimprimante3d.fr	filimprimante3d.fr	14
 filippoloretiwatches.com	filippoloretiwatches.com	16
 filippomarchesani.com	filippomarchesani.com	14
@@ -78700,6 +78701,7 @@ fliqa-online.myshopify.com	Fliqa Online	10
 flirc.tv	flirc.tv	14
 flirtcloset.myshopify.com	Flirt Boutique	10
 flirty-kitty.myshopify.com	FK	10
+flisekompagniet.dk	flisekompagniet.dk	14
 flisscosmetics.com	Fliss Cosmetics	6
 fliteboard.com	fliteboard.com	14
 flitetest.com	flitetest.com	14
@@ -83956,7 +83958,7 @@ gppro.in	GP Pro	6
 gpracingapparels.com	gpracingapparels.com	14
 gproegypt.com	General Pro - Arkadia Mall	6
 gps-t.ru	gps-t.ru	2
-gps.ie	gps.ie	1
+gps.ie	gps.ie	14
 gpsbow.myshopify.com	The Bow @ GPS	10
 gpsdigitalrpd.com	GPS Digital RPD	6
 gpsr-compliance.myshopify.com	GPSR-Compliance	8
@@ -84486,6 +84488,7 @@ greenmountaindiapers.com	greenmountaindiapers.com	14
 greenmountaingardening.myshopify.com	Green Mountain Greenery	10
 greenmybusiness.co.uk	Green My Business	6
 greennessmusic.myshopify.com	Store | Greenness	10
+greenora.com	greenora.com	1
 greenox.myshopify.com	GreenOx - Feinstes Weidefleisch aus Deutschland	10
 greenpan.store	greenpan.store	14
 greenpan.us	greenpan.us	14
@@ -87215,6 +87218,7 @@ herstorywriters.myshopify.com	Herstory Writers Network	10
 herteenandstockerjewelers.com	Herteen & Stocker Jewelers	6
 hertexhaus.co.za	hertexhaus.co.za	1
 herth-mutabilis.myshopify.com	HERTH mutabilis	10
+hertie.de	hertie.de	14
 hertrove.com	hertrove.com	14
 hertsfasd.org.uk	Hertfordshire FASD Support	6
 hertunba.myshopify.com	Hertunba	10
@@ -113788,6 +113792,7 @@ numberella-usa.myshopify.com	Numberella World	10
 numberingstar.myshopify.com	NumberingStar	10
 numberplatedesign.com	NPD NumberPlateDesign.com	6
 numbers-skin-care.myshopify.com	NUMBERS SKINCARE	10
+numbersea.com	numbersea.com	14
 numbthc.myshopify.com	NUMB STORE	10
 numeracyteachersacademy.myshopify.com	Numeracy Teachers Academy	10
 numerisfootwear.com	numerisfootwear.com	14
@@ -119257,6 +119262,7 @@ piercefurnituregallery.com	piercefurnituregallery.com	14
 pierceoff.com.au	pierceoff.com.au	14
 pierceyparcels.myshopify.com	Piercey Parcels	10
 piercingxxl.com	piercingxxl.com	14
+piercingxxl.de	piercingxxl.de	14
 piercingxxl.pl	piercingxxl.pl	14
 piermont.club	Turning Point Cafe	6
 pierpaolomarotta.it	pierpaolomarotta.it	14
@@ -119738,6 +119744,7 @@ planetecommunications.myshopify.com	Planet E Communications	10
 planetee.fr	planetee.fr	14
 planetgiza.myshopify.com	Giza Store	10
 planetgoku.myshopify.com	PlanetGoku	10
+planethair.it	planethair.it	14
 planethelix.myshopify.com	Planet Helix Merch	10
 planetjunior.pk	planetjunior.pk	14
 planetlucid.myshopify.com	planetlucid	10
@@ -130389,7 +130396,6 @@ sewcraftyshop.co.uk	Sew Crafty	6
 sewdivineboutique.myshopify.com	Sew Divine Boutique	10
 sewelldirect.com	sewelldirect.com	14
 sewers-club.myshopify.com	Sewers Club	10
-sewessential.co.uk	sewessential.co.uk	14
 sewfreshie.myshopify.com	Sew Freshie	10
 sewing-party-fabric.myshopify.com	Sewing Party	10
 sewingforsouls.org	Sewing for Souls	6
@@ -130772,7 +130778,6 @@ shazamis.myshopify.com	Shazami's $#!%	10
 shbtc.myshopify.com	My Store	10
 shcollection.pk	shcollection.pk	14
 she-or-he-beauty.myshopify.com	She or He Beauty	8
-she-ra-jewelry.com	she-ra-jewelry.com	1
 she-selected.myshopify.com	She Selected	10
 she-tris-sprint-triathlon-retail.myshopify.com	She Tris Sprint Triathlon Retail	10
 she-wants-the-decals-vinyl-expressions.myshopify.com	The Craft Boutique STL	10
@@ -131913,7 +131918,7 @@ shoprebecatiago.myshopify.com	Rebeca Tiago	10
 shopredone.com	shopredone.com	16
 shopredtail.myshopify.com	The Find Moab	10
 shoprelove.myshopify.com	ShopRelove	10
-shopremi.com	shopremi.com	14
+shopremi.com	shopremi.com	1
 shoprepja.myshopify.com	RepJA	10
 shoprescuespa.com	shoprescuespa.com	14
 shopretro-golfstore.myshopify.com	ShopRetro WorkDo	8
@@ -136891,7 +136896,7 @@ stokeflame.com	Stoke Flame	6
 stokeshoes.com	stokeshoes.com	14
 stoketimber.com	Stoke Timber	6
 stoko.com	stoko.com	14
-stokomani.fr	stokomani.fr	1
+stokomani.fr	stokomani.fr	14
 stokton-italy.myshopify.com	Stokton	10
 stoli.ch	stoli.ch	10
 stolzle-glassware.myshopify.com	Stölzle Lausitz USA	10
@@ -147292,6 +147297,7 @@ tvguru.co.ke	TV GURU	6
 tvhalterungen.de	tvhalterungen.de	14
 tvlenspro.com	TV Lens Pro	6
 tvmeubelshop.com	tvmeubelshop.com	14
+tvmon33.com	tvmon33.com	10
 tvmons.org	tvmons.org	10
 tvojehrnecky.cz	tvojehrnecky.cz	10
 tvolearn.com	tvolearn.com	14
