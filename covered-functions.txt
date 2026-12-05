@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,584 sites, generated 2026-12-05.
+# Every website Bowmark covers and the functions it has: 156,600 sites, generated 2026-12-05.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -47341,6 +47341,7 @@ acandlestore.com	a9af6443
 acanthus-floral-botanical-ltd.myshopify.com	a9af6443
 acanthus.com	bb34c1bd
 acaqti-b7.myshopify.com	a9af6443
+acasaplin.com	da39a3ee
 acasis.com	4479a458
 acazainc.myshopify.com	a9af6443
 acc-motion-solutions.myshopify.com	a9af6443
@@ -47409,6 +47410,7 @@ accteklaser.com	bb34c1bd
 accu-auto.com	bb34c1bd
 accubat01.myshopify.com	a9af6443
 accueil476-129.myshopify.com	a9af6443
+accufixcosmetics.com	da39a3ee
 acculock.com	bb34c1bd
 accumaxglobal.com.au	bb34c1bd
 accumaxlab.com	bb34c1bd
@@ -48075,6 +48077,7 @@ advx.co.il	bb34c1bd
 adwurk.com	bb34c1bd
 adzgaming.com	bb34c1bd
 ae-trading.nl	da39a3ee
+ae.com.gt	da39a3ee
 ae01f5-2.myshopify.com	a9af6443
 ae1fb8-2.myshopify.com	a9af6443
 ae44e8-e9.myshopify.com	a9af6443
@@ -48588,6 +48591,7 @@ ahujasons.com	4479a458
 ahume.co.uk	da39a3ee
 ahuva.com	da39a3ee
 ahw-studio.myshopify.com	a9af6443
+ahw.store	da39a3ee
 ai-ark.com	da39a3ee
 ai-auto-blogger.myshopify.com	61e64875
 ai-chat-support.myshopify.com	61e64875
@@ -48670,6 +48674,7 @@ aimsindustrial.com.au	4479a458
 ain-soph.jp	da39a3ee
 ain-wr.myshopify.com	a9af6443
 ainative.studio	da39a3ee
+ainclothing.pk	da39a3ee
 aines-en-mouvement.myshopify.com	a9af6443
 ainidoll.com	bb34c1bd
 ainlina.com	bb34c1bd
@@ -53457,6 +53462,7 @@ atepac.com	bb34c1bd
 atera.de	da39a3ee
 aterra-green-earth.myshopify.com	a9af6443
 aterriblesite.myshopify.com	a9af6443
+atestudiostr.com	da39a3ee
 atexdirect.jp	da39a3ee
 atexpa.myshopify.com	a9af6443
 ateyotestingenvironment.myshopify.com	a9af6443
@@ -53591,6 +53597,7 @@ atmosphere-tattoo-gallery.myshopify.com	a9af6443
 atmospherefurniture.com.au	bb34c1bd
 atmparthub.com	da39a3ee
 atnndesign.myshopify.com	a9af6443
+atoamotos.com	da39a3ee
 atobritain.myshopify.com	a9af6443
 atol-bs.com	685e74a3
 atolea.co	da39a3ee
@@ -75171,6 +75178,7 @@ e-tattoo.gr	bb34c1bd
 e-top-online-store.myshopify.com	a9af6443
 e-trailer.nl	bb34c1bd
 e-tzikas.gr	4479a458
+e-upgames.com	da39a3ee
 e-z-pack.myshopify.com	a9af6443
 e-zthings.com	da39a3ee
 e01191-2.myshopify.com	a9af6443
@@ -76094,6 +76102,7 @@ edith-kanakaole-foundation.myshopify.com	a9af6443
 edithpatisserie.com	da39a3ee
 edition-delor.myshopify.com	a9af6443
 edition-et.myshopify.com	a9af6443
+edition-lempertz.de	da39a3ee
 edition-steiermark.myshopify.com	a9af6443
 editions-hurlevent.myshopify.com	a9af6443
 editions-memo.myshopify.com	a9af6443
@@ -81899,6 +81908,7 @@ floristpickeringdurham.com	bb34c1bd
 floristrie.com	bb34c1bd
 florists-of-america-inc.myshopify.com	a9af6443
 floriwish.in	bb34c1bd
+flormar.pk	da39a3ee
 florriestore.myshopify.com	a9af6443
 florsheim-rep-dominicana.myshopify.com	a9af6443
 flory.ro	a9af6443
@@ -82100,7 +82110,6 @@ flyslaps.com	bb34c1bd
 flysportsuk.com	4479a458
 flytex.fr	da39a3ee
 flytrapking.myshopify.com	a9af6443
-flywoo.net	e029e283
 fm-womens-fashion.myshopify.com	a9af6443
 fm11jq-zc.myshopify.com	a9af6443
 fmagazine.myshopify.com	a9af6443
@@ -89018,6 +89027,7 @@ hardfloorrestoration.co.uk	bb34c1bd
 hardgamers.com.ar	50a49aa9
 hardgraft.com	da39a3ee
 hardhathire.co.za	bb34c1bd
+hardheadveterans.com	da39a3ee
 hardjewelry.com	4479a458
 hardlyeverwornit.com	4479a458
 hardlystrictlybluegrass.myshopify.com	a9af6443
@@ -91013,6 +91023,7 @@ hobbii.no	4479a458
 hobbii.se	8b50d914
 hobbitontours.com	0cf1a7a8
 hobbybobbins.myshopify.com	a9af6443
+hobbycity.nz	da39a3ee
 hobbyco.com.au	37007769
 hobbyexpert.ca	8b50d914
 hobbygames.pl	bb34c1bd
@@ -102641,6 +102652,7 @@ lemberg-kaviar.de	4479a458
 lembuonline.com	bb34c1bd
 lemella-japan.myshopify.com	a9af6443
 lemieuxstore.myshopify.com	a9af6443
+leminimacaron.eu	da39a3ee
 leminkgallery.myshopify.com	a9af6443
 lemis.pk	4479a458
 lemkininstitute.com	685e74a3
@@ -102662,6 +102674,7 @@ lemonpark.com	4479a458
 lemonsalt.co.uk	4479a458
 lemonsheaders.com	bb34c1bd
 lemonyfizz.com	bb34c1bd
+lemoritz.com.br	da39a3ee
 lemsshoes.com	4479a458
 lemsshoes.myshopify.com	a9af6443
 lemubdi1.myshopify.com	a9af6443
@@ -109987,6 +110000,7 @@ mightymrs.myshopify.com	a9af6443
 mightynetworks.com	16459ebf
 mightynutrition.in	bb34c1bd
 mightysetups.com	bb34c1bd
+mightytravels.com	da39a3ee
 mightyyell.myshopify.com	a9af6443
 migoomigoo.myshopify.com	a9af6443
 migooshopp.myshopify.com	a9af6443
@@ -135010,6 +135024,7 @@ shopsalmonriverbrewery.myshopify.com	a9af6443
 shopsantaclarasporting.myshopify.com	a9af6443
 shopsavvy.com	9a073ed5
 shopsbb1.myshopify.com	a9af6443
+shopsbt.com	da39a3ee
 shopsbuy.in	da39a3ee
 shopschoolgirlstyle.com	da39a3ee
 shopscottsdalenights.myshopify.com	a9af6443
@@ -154407,6 +154422,7 @@ waco-shoe-company.myshopify.com	a9af6443
 waco-social.myshopify.com	a9af6443
 wacoal-america.com	4479a458
 wacoal.ca	da39a3ee
+wacoal.co.th	da39a3ee
 wacoalindia.com	da39a3ee
 wacoins.com.au	bb34c1bd
 wacoms-store.myshopify.com	a9af6443
