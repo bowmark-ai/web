@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 73fc6ec47550a8e54a9db6162a322212b662b736a129b588ee189a5c9713874f
-# 103 capabilities, 1099 providers, 6894 typed functions, 20 refused.
+# Manifest version: 94c3def7e40047f50d5999748e4436aa95a30b5a2b608229529e3b7b1a8ad56c
+# 103 capabilities, 1099 providers, 6899 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -27269,6 +27269,12 @@ class Prv_dailymail_DailymailPodcast_Out(TypedDict):
     url: str
     image: str | None
 
+class Prv_dailymail_DailymailNewsletter_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    url: str
+
 class Prv_dailymail_PostCommentArgs_In(TypedDict):
     articleId: str
     message: str
@@ -36101,6 +36107,52 @@ class Prv_expedia_confirmSignup_return_u3_Out(TypedDict):
     connection: str | None
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
+
+class Prv_expireddomains_SearchDomainsArgs_In(TypedDict):
+    limit: NotRequired[float]
+    query: NotRequired[str]
+    tld: NotRequired[str]
+    source: NotRequired[str]
+    maxLength: NotRequired[float]
+    maxPriceUsd: NotRequired[float]
+    minAgeYears: NotRequired[float]
+
+class Prv_expireddomains_DomainSearchResult_Out(TypedDict):
+    domains: list[Prv_expireddomains_DomainListing_Out]
+    catalogueSize: float
+    windowSize: float
+    updatedAt: str | None
+
+class Prv_expireddomains_DomainListing_Out(TypedDict):
+    domain: str
+    tld: str
+    source: str
+    ageYears: float
+    length: float
+    priceUsd: float
+    minBidUsd: float
+    endDate: str | None
+    auctionEnd: str | None
+    dropDate: str | None
+    registrar: str | None
+    mozDomainAuthority: float
+    backlinks: float
+    referringDomains: float
+    ahrefsDomainRating: float
+    cpcUsd: float
+
+class Prv_expireddomains_GetDomainArgs_In(TypedDict):
+    domain: str
+
+class Prv_expireddomains_DomainPage_Out(TypedDict):
+    domain: str
+    title: str
+    description: str
+    ageYears: float | None
+    referringDomains: float | None
+    currentPriceUsd: float | None
+    text: str
+    url: str
 
 class Prv_expireddomains_KnowledgebaseArticle_Out(TypedDict):
     slug: str
@@ -70266,6 +70318,16 @@ class Prv_pausestudio_ServiceCredit_Out(TypedDict):
     name: str
     credits: float
 
+class Prv_pausestudio_MembershipTier_Out(TypedDict):
+    name: str
+    description: str
+    creditsPerMonth: float
+    savingsPercent: float | None
+    perks: list[str]
+    guestPassesPerMonth: float
+    sharedMembershipPricePerMonth: float | None
+    price: float | None
+
 class Prv_pausestudio_GetServiceDetailsArgs_In(TypedDict):
     locationId: str
     serviceName: str
@@ -94457,6 +94519,12 @@ class Prv_tock_TockExperienceLocation_Out(TypedDict):
     country: str
 
 class Prv_tock_getAvailableTimes_return_item_Out(TypedDict):
+    time: str
+    partySize: float
+    priceCents: float
+
+class Prv_tock_searchVenueTimes_return_item_Out(TypedDict):
+    experienceId: float
     time: str
     partySize: float
     priceCents: float
@@ -122170,6 +122238,12 @@ class Prv_dailymail(Protocol):
         Optional limit, 1–100, default 50.
         """
 
+    async def listNewsletters(self, /) -> list[Prv_dailymail_DailymailNewsletter_Out]:
+        """Lists Daily Mail's email newsletters from its live newsletter hub, with the newsletter
+        slug, name, description and detail page url. The slug is the id used by the future
+        signed-in subscription flow.
+        """
+
     async def postComment(self, args: Prv_dailymail_PostCommentArgs_In, opts: ConnectionOption | None = None, /) -> Prv_dailymail_DailymailWriteResult_Out:
         """Posts a reader comment on a Daily Mail article as the signed-in caller, given a numeric
         article id or url and the text (1–2000 characters). Sent once per article and text
@@ -126249,6 +126323,16 @@ class Prv_expireddomains(Protocol):
     and drop alerts for signed-in accounts. Its search and watchlist functions are not built
     yet; an account can already be made here through `signup`.
     """
+
+    async def searchDomains(self, args: Prv_expireddomains_SearchDomainsArgs_In, /) -> Prv_expireddomains_DomainSearchResult_Out:
+        """Searches ExpiredDomains.com's table of expired, expiring and auction domains by name,
+        TLD, source, length, price and age.
+        """
+
+    async def getDomain(self, args: Prv_expireddomains_GetDomainArgs_In, /) -> Prv_expireddomains_DomainPage_Out:
+        """Reads one catalogue domain's ExpiredDomains.com listing: age, referring domains and
+        current price.
+        """
 
     async def listKnowledgebaseArticles(self, /) -> list[Prv_expireddomains_KnowledgebaseArticle_Out]:
         """Lists ExpiredDomains.com's knowledgebase guides by topic."""
@@ -143650,6 +143734,11 @@ class Prv_pausestudio(Protocol):
         by the id listLocations() returns
         """
 
+    async def listMembershipTiers(self, /) -> list[Prv_pausestudio_MembershipTier_Out]:
+        """Lists the public membership tiers (credits a month, perks, the shared Plus One add-on)
+        from pausestudio.com/membership — no per-tier price is published, so price is null
+        """
+
     async def getServiceDetails(self, args: Prv_pausestudio_GetServiceDetailsArgs_In, /) -> Prv_pausestudio_ServiceDetails_Out:
         """Gets one service's duration, recovery time and description at a location, by a name
         listServices() returns — the price only where the webstore itself shows one
@@ -155088,6 +155177,13 @@ class Prv_tock(Protocol):
         business slug, the experience's numeric id from listExperiences, a YYYY-MM-DD date from
         getAvailableDates and a party size, e.g. ("onsenurbanbathandrestaurant", 607201,
         "2026-12-05", 2). Empty means nothing is open that day for that party size.
+        """
+
+    async def searchVenueTimes(self, businessSlug: str, date: str, partySize: float, /) -> list[Prv_tock_searchVenueTimes_return_item_Out]:
+        """Open times across every experience at one Tock venue on one date, each as {
+        experienceId, time, partySize, priceCents }, for a business slug, a YYYY-MM-DD date and
+        a party size, e.g. ("onsenurbanbathandrestaurant", "2026-12-12", 2). Empty means nothing
+        is open that day for that party size.
         """
 
     async def listCities(self, /) -> list[Prv_tock_TockCity_Out]:

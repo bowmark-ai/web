@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 73fc6ec47550a8e54a9db6162a322212b662b736a129b588ee189a5c9713874f
-// 6894 checked, 20 unchecked.
+// Manifest version: 94c3def7e40047f50d5999748e4436aa95a30b5a2b608229529e3b7b1a8ad56c
+// 6899 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "73fc6ec47550a8e54a9db6162a322212b662b736a129b588ee189a5c9713874f",
+  "version": "94c3def7e40047f50d5999748e4436aa95a30b5a2b608229529e3b7b1a8ad56c",
   "units": {
     "address_validation": {
       "defs": {
@@ -56414,6 +56414,7 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "listNewsletters": [],
         "postComment": [
           {
             "name": "args",
@@ -56494,27 +56495,28 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listSections": "a25508e5d330507d",
-        "browseSection": "cac0ab7c26986269",
-        "listLatest": "b069102ad4f9ec37",
-        "getArticle": "e9ee41c9094f2d29",
-        "getArticleComments": "5204df11816edc5c",
-        "getCommentReplies": "243fd72c90122a20",
-        "searchArticles": "3e83caf4097bf483",
-        "listVideos": "5355f9b594cf5a6e",
-        "getVideo": "a72b1ffc901cb29a",
-        "getAuthor": "5ff189f3949a725d",
-        "listTopics": "60abe2d054f4fa87",
-        "browseTopic": "1df4fd80ae72b3cb",
-        "getHoroscope": "9c94643ec5efa5de",
-        "listGames": "ab04bec1252efd7a",
-        "getCurrentUser": "cbd9f1095b1bb735",
-        "listMyComments": "da8a45896ac92242",
-        "listColumnists": "94121510cd2ae05e",
-        "listPodcasts": "7f837d85139a7963",
-        "postComment": "858ed92310af5298",
-        "replyToComment": "33337611950105c6",
-        "voteOnComment": "d0398151f6ec6f2b"
+        "listSections": "a98ac3628050d762",
+        "browseSection": "de5d7a82ad8f572a",
+        "listLatest": "bac45f2d734f3511",
+        "getArticle": "286c1c6b7dc696e2",
+        "getArticleComments": "2c89415fae38b944",
+        "getCommentReplies": "e63edc7284d09280",
+        "searchArticles": "91091bda9368caac",
+        "listVideos": "b56715e72c6ecf4b",
+        "getVideo": "a628721882b7c4ed",
+        "getAuthor": "c8dfa5acc4c2adad",
+        "listTopics": "5726ae5eecbb3999",
+        "browseTopic": "095bfecc8182867f",
+        "getHoroscope": "cdd4abe5d9851123",
+        "listGames": "81a26d00cedec877",
+        "getCurrentUser": "a557009c77e84bfb",
+        "listMyComments": "d7d7be6d8a6f67d9",
+        "listColumnists": "b02ab5f624aeb7d0",
+        "listPodcasts": "2c269911618b3ff4",
+        "listNewsletters": "e8ca8ab0c120200a",
+        "postComment": "a81f4dbf3ea42ad4",
+        "replyToComment": "fd2fc6a780cb3f69",
+        "voteOnComment": "17dccd7112a48c9d"
       }
     },
     "providers.dailymotion": {
@@ -75018,6 +75020,18 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.expireddomains": {
       "defs": {
+        "GetDomainArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "domain",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "GetKnowledgebaseArticleArgs": {
           "k": "object",
           "props": [
@@ -75029,9 +75043,83 @@ export const VALIDATORS: ValidatorTable = {
               "optional": false
             }
           ]
+        },
+        "SearchDomainsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "tld",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "source",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxLength",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPriceUsd",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "minAgeYears",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
+        "searchDomains": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchDomainsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getDomain": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetDomainArgs"
+            },
+            "optional": false
+          }
+        ],
         "listKnowledgebaseArticles": [],
         "getKnowledgebaseArticle": [
           {
@@ -75063,10 +75151,12 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listKnowledgebaseArticles": "cb3f6cc80e8eed3b",
-        "getKnowledgebaseArticle": "ae559f5974d7193a",
-        "signup": "21dae0741ef6ff8a",
-        "confirmSignup": "80b71d911d5cc241"
+        "searchDomains": "3d03d457a6863b19",
+        "getDomain": "91d5bfa8c76f1891",
+        "listKnowledgebaseArticles": "f33a0b73c80c9743",
+        "getKnowledgebaseArticle": "1b3c85a697b0454c",
+        "signup": "94289c11a4c4cb77",
+        "confirmSignup": "9116187189e021c0"
       }
     },
     "providers.extraspace": {
@@ -154452,6 +154542,7 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listMembershipTiers": [],
         "getServiceDetails": [
           {
             "name": "args",
@@ -154672,18 +154763,19 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listLocations": "17136ae77b1a81dc",
-        "getLocationInfo": "c9f88a585e193d06",
-        "listServices": "38dd53a6137f1c26",
-        "getServiceDetails": "a0d36f8b783e740e",
-        "listAvailableSlots": "4679c8a9d5d7b29a",
-        "bookAppointment": "2b96268be1c132fc",
-        "cancelBooking": "2af6e12cce207ee1",
-        "listMyBookings": "720ba78fa21a25b2",
-        "joinWaitlist": "88e08d5e7cced645",
-        "modifyBooking": "cc18a325a9f08780",
-        "listWaitlistedSlots": "a416d9ec825aaac0",
-        "listMyMemberships": "e41ae9cb16b322d0"
+        "listLocations": "6af436f6951dd82c",
+        "getLocationInfo": "7265c103a3530276",
+        "listServices": "1e9c964f90245b1c",
+        "listMembershipTiers": "b91ee1be518d60a2",
+        "getServiceDetails": "f3f4b33713c2c56d",
+        "listAvailableSlots": "eda99dc9e065fdde",
+        "bookAppointment": "f4feaa1b95aba172",
+        "cancelBooking": "c927283f16d09482",
+        "listMyBookings": "9b0d23631375f1bd",
+        "joinWaitlist": "145772d8931632b1",
+        "modifyBooking": "d80130db9f2adfe9",
+        "listWaitlistedSlots": "e4d2885916973dce",
+        "listMyMemberships": "1a2f5947a0d4163d"
       }
     },
     "providers.pawsup": {
@@ -206841,6 +206933,29 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "searchVenueTimes": [
+          {
+            "name": "businessSlug",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "date",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "partySize",
+            "schema": {
+              "k": "number"
+            },
+            "optional": false
+          }
+        ],
         "listCities": [],
         "searchBusinesses": [
           {
@@ -206859,6 +206974,7 @@ export const VALIDATORS: ValidatorTable = {
         "getExperience": "646be09f99c56949",
         "getAvailableDates": "ad8bca8e8559d6c5",
         "getAvailableTimes": "f8e954bbf5924ca4",
+        "searchVenueTimes": "d1318b3d136dd06b",
         "listCities": "d4d9c57f984b0e4e",
         "searchBusinesses": "d39c602355a65fc1"
       }

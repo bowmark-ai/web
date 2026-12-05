@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 73fc6ec47550a8e54a9db6162a322212b662b736a129b588ee189a5c9713874f
-// 103 capabilities, 1099 providers, 6922 typed functions, 20 refused.
+// Manifest version: 94c3def7e40047f50d5999748e4436aa95a30b5a2b608229529e3b7b1a8ad56c
+// 103 capabilities, 1099 providers, 6927 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -42329,6 +42329,13 @@ interface DailymailPodcast {
   image: string | null;
 }
 
+interface DailymailNewsletter {
+  id: string; // the newsletter slug, pass to subscribeToNewsletter
+  name: string;
+  description: string | null;
+  url: string; // the newsletter's detail and signup page
+}
+
 interface ListVideosArgs {
   channel?: string;
   limit?: number;
@@ -42555,6 +42562,13 @@ interface DailymailWriteResult {
      * Optional limit, 1–100, default 50.
      */
     listPodcasts(args?: ListPodcastsArgs): Promise<DailymailPodcast[]>;
+
+    /**
+     * Lists Daily Mail's email newsletters from its live newsletter hub, with the newsletter slug,
+     * name, description and detail page url. The slug is the id used by the future signed-in
+     * subscription flow.
+     */
+    listNewsletters(): Promise<DailymailNewsletter[]>;
 
     /**
      * Posts a reader comment on a Daily Mail article as the signed-in caller, given a numeric
@@ -55095,12 +55109,75 @@ interface GetKnowledgebaseArticleArgs {
   slug: string;
 }
 
+interface SearchDomainsArgs {
+  limit?: number;
+  query?: string;
+  tld?: string;
+  source?: string;
+  maxLength?: number;
+  maxPriceUsd?: number;
+  minAgeYears?: number;
+}
+
+interface DomainListing {
+  domain: string;
+  tld: string;
+  source: string; // the marketplace or drop list the row comes from
+  ageYears: number;
+  length: number;
+  priceUsd: number;
+  minBidUsd: number;
+  endDate: string | null;
+  auctionEnd: string | null;
+  dropDate: string | null;
+  registrar: string | null;
+  mozDomainAuthority: number;
+  backlinks: number;
+  referringDomains: number;
+  ahrefsDomainRating: number;
+  cpcUsd: number;
+}
+
+interface DomainSearchResult {
+  domains: DomainListing[];
+  catalogueSize: number; // rows the site's table holds in total
+  windowSize: number; // rows fetched, before the filters
+  updatedAt: string | null;
+}
+
+interface GetDomainArgs {
+  domain: string;
+}
+
+interface DomainPage {
+  domain: string;
+  title: string;
+  description: string;
+  ageYears: number | null;
+  referringDomains: number | null;
+  currentPriceUsd: number | null;
+  text: string; // the listing page as plain text, truncated to 6000 characters
+  url: string;
+}
+
   /**
    * ExpiredDomains.com, a search over expired, expiring and auction domains with a watchlist and
    * drop alerts for signed-in accounts. Its search and watchlist functions are not built yet; an
    * account can already be made here through `signup`.
    */
   interface Unit {
+    /**
+     * Searches ExpiredDomains.com's table of expired, expiring and auction domains by name, TLD,
+     * source, length, price and age.
+     */
+    searchDomains(args: SearchDomainsArgs): Promise<DomainSearchResult>;
+
+    /**
+     * Reads one catalogue domain's ExpiredDomains.com listing: age, referring domains and current
+     * price.
+     */
+    getDomain(args: GetDomainArgs): Promise<DomainPage>;
+
     /** Lists ExpiredDomains.com's knowledgebase guides by topic. */
     listKnowledgebaseArticles(): Promise<KnowledgebaseArticle[]>;
 
@@ -108288,6 +108365,17 @@ interface WaitlistedSlot {
   dateRanges: { startDate: string | null; endDate: string | null; startTime: string | null; endTime: string | null }[];
 }
 
+interface MembershipTier {
+  name: string; // e.g. "Core", "Signature", "Premium", "VIP"
+  description: string;
+  creditsPerMonth: number;
+  savingsPercent: number | null; // the page's own savings claim, e.g. 40
+  perks: string[]; // the tier's perks as the page lists them, e.g. "1x sauna/contrast guest pass per month"
+  guestPassesPerMonth: number; // sauna/contrast guest passes a month
+  sharedMembershipPricePerMonth: number | null; // the Plus One add-on in dollars a month; null when the tier cannot share
+  price: number | null; // null: the page publishes no per-tier price, it varies by location
+}
+
   /** Recovery and wellness studio with float, cryo, sauna, and IV therapy bookings. */
   interface Unit {
     /** Lists all Pause Studio recovery/wellness locations */
@@ -108304,6 +108392,12 @@ interface WaitlistedSlot {
      * the id listLocations() returns
      */
     listServices(id: string): Promise<ServiceCredit[]>;
+
+    /**
+     * Lists the public membership tiers (credits a month, perks, the shared Plus One add-on) from
+     * pausestudio.com/membership — no per-tier price is published, so price is null
+     */
+    listMembershipTiers(): Promise<MembershipTier[]>;
 
     /**
      * Gets one service's duration, recovery time and description at a location, by a name
@@ -143554,6 +143648,14 @@ interface TockCity {
      * "2026-12-05", 2). Empty means nothing is open that day for that party size.
      */
     getAvailableTimes(businessSlug: string, experienceId: string, date: string, partySize: number): Promise<{ time: string /* venue-local 24-hour HH:MM */; partySize: number; priceCents: number /* per guest, in cents; 0 when the slot shows none */ }[]>;
+
+    /**
+     * Open times across every experience at one Tock venue on one date, each as { experienceId,
+     * time, partySize, priceCents }, for a business slug, a YYYY-MM-DD date and a party size, e.g.
+     * ("onsenurbanbathandrestaurant", "2026-12-12", 2). Empty means nothing is open that day for
+     * that party size.
+     */
+    searchVenueTimes(businessSlug: string, date: string, partySize: number): Promise<{ experienceId: number /* the id listExperiences returns */; time: string /* venue-local 24-hour HH:MM */; partySize: number; priceCents: number /* per guest, in cents; 0 when the slot shows none */ }[]>;
 
     /**
      * Every city or metro area where Tock has active venues, with venue count and time zone, most
