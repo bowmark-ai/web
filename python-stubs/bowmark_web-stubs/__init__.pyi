@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 20431a2c745c85fb8cdbf90ae44a4077556e6bbad2d18e82291b0ef171fa1c70
-# 103 capabilities, 1096 providers, 6837 typed functions, 20 refused.
+# Manifest version: 0747e15da3b474118bf778c001ea6d83ed3f4faca5793e255b16565308cf8118
+# 103 capabilities, 1096 providers, 6838 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -48654,6 +48654,21 @@ class Prv_idme_IdmePromotion_Out_sections_item_Out_offers_item_Out(TypedDict):
     title: str
     cashBack: str | None
     group: str | None
+
+class Prv_idme_IdmeStoreOffersArgs_In(TypedDict):
+    store: str
+    page: NotRequired[float]
+
+class Prv_idme_IdmeStoreOffersPage_Out(TypedDict):
+    store: str
+    offers: list[Prv_idme_IdmeStoreOffersPage_Out_offers_item_Out]
+    page: float
+    lastPage: float
+
+class Prv_idme_IdmeStoreOffersPage_Out_offers_item_Out(TypedDict):
+    offerId: float
+    title: str
+    url: str
 
 class Prv_ihg_search_args_In(TypedDict):
     destination: str
@@ -132031,6 +132046,11 @@ class Prv_idme(Protocol):
     async def getPromotion(self, args: Prv_idme_IdmePromotionArgs_In | None = None, /) -> Prv_idme_IdmePromotion_Out:
         """A seasonal ID.me Shop sales event page (e.g. Cyber Monday): headline, description and
         its offers grouped by section
+        """
+
+    async def listStoreOffers(self, args: Prv_idme_IdmeStoreOffersArgs_In, /) -> Prv_idme_IdmeStoreOffersPage_Out:
+        """Every current offer at one ID.me Shop store, paged about two dozen at a time: offer id,
+        title and link
         """
 
 class Prv_ihg(Protocol):

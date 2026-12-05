@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 20431a2c745c85fb8cdbf90ae44a4077556e6bbad2d18e82291b0ef171fa1c70
-// 6837 checked, 20 unchecked.
+// Manifest version: 0747e15da3b474118bf778c001ea6d83ed3f4faca5793e255b16565308cf8118
+// 6838 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "20431a2c745c85fb8cdbf90ae44a4077556e6bbad2d18e82291b0ef171fa1c70",
+  "version": "0747e15da3b474118bf778c001ea6d83ed3f4faca5793e255b16565308cf8118",
   "units": {
     "address_validation": {
       "defs": {
@@ -102988,6 +102988,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "IdmeStoreOffersArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "store",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "IdmeTrendingArgs": {
           "k": "object",
           "props": [
@@ -103083,19 +103102,30 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": true
           }
+        ],
+        "listStoreOffers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IdmeStoreOffersArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "getServiceStatus": "ccc9c91569836bb5",
-        "searchStores": "d9e7fd465d1c6100",
-        "listIncidents": "4470d17c343bddca",
-        "getStore": "915408bb0bd5df20",
-        "getStoreGroupDiscount": "6fa63c676579f8a1",
-        "listCategories": "43135161ee127d9d",
-        "listTrendingOffers": "e752393e84e87d49",
-        "listFeaturedDeals": "ff8b230b7353dab5",
-        "listCategoryStores": "4fcbe774d39eaeb7",
-        "getPromotion": "c54e218c85c9672a"
+        "getServiceStatus": "2626f16b3e0f3e74",
+        "searchStores": "03edb682bd818c10",
+        "listIncidents": "39a84f95c8719f0b",
+        "getStore": "09eb0042ab3b52ba",
+        "getStoreGroupDiscount": "bd645d65e17c0edd",
+        "listCategories": "12a9bb12f75d9c60",
+        "listTrendingOffers": "1fd2e118ef227342",
+        "listFeaturedDeals": "c890be3b8bf1c118",
+        "listCategoryStores": "84a4639a01d72c81",
+        "getPromotion": "651ebc87f6261aaa",
+        "listStoreOffers": "79c8ad27056710d8"
       }
     },
     "providers.ihg": {

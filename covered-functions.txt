@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,442 sites, generated 2026-12-05.
+# Every website Bowmark covers and the functions it has: 156,449 sites, generated 2026-12-05.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -280,7 +280,6 @@
 = 17286781 estimate_shipping#b05212b3 get_product#ed5e07c1 get_store_policies#ecc13f99 list_brands#71aab0d0 list_categories#71aab0d0 search_products#5ed00537
 = 173e24ea available-categories-tool#0a59768c available-suppliers-tool#12f9d38b
 = 174b7ea5 get_industry#6a382bf2 get_mrr_report#1dd7b014 get_pcr_report#c0838bdf get_product_pcr#0e24805f get_product_price_trend#523fad33 list_industries#0eb9b4a1 list_mrr_reports#473c1edf list_pcr_reports#473c1edf list_products#0805d9f6
-= 17aafec8 getPromotion getServiceStatus getStore getStoreGroupDiscount listCategories listCategoryStores listFeaturedDeals listIncidents listTrendingOffers searchStores
 = 17ac0d8d adresse_envoi_visuel#06a7113c choisir_adresses#010658f1 decrire_produit#aa083933 preparer_commande#1f8907d5 rechercher_produits#31c77400
 = 17ba06e3 addToBasket applyCoupon checkOrderAvailability findBrand getBasket getLocation getMenu getOrderStatus getProductOptions listOrderDays listRegions listTimeSlots removeBasketItem searchLocations setHandoff startCheckout startGroupOrder startOrder updateBasketItem
 = 17bfe76a ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getHairRecommendation get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 search_catalog#00f04bbe update_cart#e19c1555 update_checkout#7c15eb83
@@ -997,6 +996,7 @@
 = 511bba27 ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getCarawayProduct get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listCarawayProducts lookup_catalog#1b7541e7 runCarawayQuiz search_catalog#00f04bbe update_cart#e19c1555 update_checkout#7c15eb83
 = 511ea9a9 calculate_price#714d8259 get_cargo_status#38a29279 get_nearest_department#13b6b1e2
 = 51266670 add_activity_content#13571f92 add_collaborator_to_class#43f9c2f7 add_students_to_class#3f338dc9 admin_query#580df762 audit_content_patterns#991fb280 bind_class_curriculum#e834d33e build_extension_material#d46b3bae build_reteach_material#ba2089f0 copy_class#3b35db2a create_assignment#28a6ace7 create_class#041c2d6c create_classroom_calendar_assignment#9b8e9449 create_diagram#9cdab237 create_in_app_hyperlinks#daea6ffc create_lesson_personalization#2856f30f create_lesson_plan_overlay#17823ce9 create_teacher_activity#ddcb9c54 create_teacher_document#817c18a0 delete_activity_content#8c3d91ac delete_assignment#b7a29594 delete_generated_content#69c2991f delete_personalization#50e98651 draft_student_feedback#4694d61e fetch_lesson_context#fcef0544 fetch_lesson_contexts#74bbbe5e find_attachments#9dd74512 get_all_curriculum#daea6ffc get_all_lesson_components#34131e01 get_assignment#f5b66ddf get_assignment_feed#6df33539 get_assignment_feedback#2803b4ed get_assignment_insight#e70f6adc get_assignment_report#dc40f97d get_assignment_scores#c4c66633 get_assignment_skills#20b4a3ae get_assignment_tree#20b4a3ae get_atlas_cooldown#3080db41 get_atlas_instructional_coach_guide#daea6ffc get_atlas_standalone_coach_guide#daea6ffc get_attempt_feedback#ef7fea1d get_authoring_context#6d1d3502 get_bindable_curricula#499cd42e get_class_assignments#7bc13f80 get_class_assignments_timeline#2752ee1b get_class_details#0259d9dc get_class_grade_history#fbcca36f get_class_gradebook#5c989213 get_class_mastery#b2b322f5 get_class_mastery_buckets#871ca6d5 get_class_pacing#0ae4a175 get_class_performance#04bf1e99 get_class_report#c3c01273 get_class_settings#ad29ec28 get_class_students#61436559 get_classes_list#285098f1 get_coach_enabled_curricula#daea6ffc get_component_spec#e2a22a56 get_course_overview_markdown#93d6b5de get_curriculum_assignables#a7308e38 get_curriculum_authoring_capabilities#daea6ffc get_curriculum_meta_data#a7308e38 get_curriculum_nodes_grouped#888ee637 get_curriculum_nodes_paginated#c67d841d get_curriculum_products#0d8ab69e get_curriculum_source_context#2086c6b8 get_curriculum_toc#eea523f0 get_curriculum_tree#a7308e38 get_curriculum_tree_legacy#bf806798 get_full_tree#38ffc68c get_generated_content#5b38e9e6 get_generated_content_for_edit#cca21c3c get_generated_content_navigation#0d7a3534 get_grades#daea6ffc get_grading_queue#a88afab2 get_latest_exit_ticket_misconceptions#408c0a3e get_lesson_assignables#8468bb11 get_lesson_clipper_features_s3#60f5a0e4 get_lesson_components#c6c54d41 get_lesson_compression_view#2bcd927b get_lesson_review_context#200ccc96 get_lesson_text_content#c2ac2949 get_mobile_pairing_navigation#20cc5570 get_mobile_pairing_status#daea6ffc get_node_attachments#ce3b1d7a get_node_leaves#037e06ea get_node_standards#99138189 get_node_tool#e39ce3af get_node_with_version#a8fabebc get_onboarding_checklist#daea6ffc get_practice_question_features_s3#60f5a0e4 get_preceding_questions#ac2dec39 get_print_navigation#450ddb2c get_product_info#5144ab71 get_report_export#b5fb78e3 get_response_grading_context#31618992 get_single_tree_node#a3b552ac get_standard_record#d46b3bae get_standards#2adbf28d get_standards_alignment#4ebcd5ae get_standards_coverage#d8291019 get_student_details#d99d18ab get_student_invitations#ad29ec28 get_student_performance_insights#70dff3ba get_student_profile#1b093707 get_student_report#1d0f43df get_student_responses#f2bc5581 get_students_performance_buckets#ad29ec28 get_teaching_guidance#3ece38c4 get_toc#dd389373 get_today_date#91b6c5c9 get_tree_by_id_link#c44ce8a1 get_user_document_ids#daea6ffc get_user_document_nodes#6f52b344 invite_students_to_class#f5c9479c is_atlas_enabled_for_class_course#c8a25bd7 list_atlas_activities#5b70bc7a list_class_choices#91c12e22 list_class_curriculum_bindings#c261bd81 list_components#6853c8c8 list_diagram_types#e4cda164 list_generated_content#789bdc06 list_lesson_personalizations#328a7ed6 list_skills#daea6ffc mark_assignment_started#20b4a3ae mark_assignment_viewed#20b4a3ae mark_multiple_students_graded#5844af12 mark_student_graded#6df33539 parse_app_path#63ca54ba post_student_feedback#356a50a3 preview_curriculum_change#6492ba1a read_attachment#9bebd98a read_skill#713faca8 remove_collaborator_from_class#8337a79d remove_students_from_assignment#7e66cf9e reorder_activity_content#81167621 resolve_curriculum_link_context#7b2de857 score_assignment_question#ee2e8820 score_student_assignment#11d43f82 search_attachments#ab2cdfe8 search_by_standard_code#957b1206 search_components#bd3a4f8f search_curriculum#44c59d7b search_curriculum_tool#31565a2c search_within_curriculum#18be48ff set_onboarding_reference#d24307ea submit_assignment#dfedf513 update_activity_content#e6271573 update_activity_question#1ab34e6c update_assignment#39792998 update_assignment_students#d2e29dec update_class#eb171f80 update_class_settings#75c87f84 update_class_weights#90d3477c update_collaborator_role#16367eeb update_multipart_question#385aa282 update_personalization#8069b157 update_student#19877238 web_fetch#fcf6c3cf web_search#88434730
+= 517da206 getPromotion getServiceStatus getStore getStoreGroupDiscount listCategories listCategoryStores listFeaturedDeals listIncidents listStoreOffers listTrendingOffers searchStores
 = 519a61bf getProduct getProductAttributes getProducts getReviews getSimilarProducts getSizeGuide search
 = 51a58a87 check_affected#5ab6bb56 check_sbom#2f5c5390 cve_exposure#cc6e9da0 cve_intel#d9289f89 cve_remediation#173a52f0 cve_summary#1664558d epss_history#cc6e9da0 exposure_radar#1664558d get_cve#3bdbc1a8 get_cwe#7596e179 get_vendor_advisory#d8123b2c kev_recent#5cddda09 scan_manifest#192810ff search_cves#4ffec793 search_vendor_advisories#69297138 vendor_advisories_for_cve#a043f6d1
 = 51babf6d cancelRegistration contactOrganizer createEvent followOrganizer getEvent getEventAttendees getFollowedOrganizers getOrderHistory getOrganizer getOwnProfile getSavedEvents getVenue joinWaitlist listMyOrganizedEvents listNearbyCities listTicketClasses registerForEvent saveEvent searchEvents unfollowOrganizer unsaveEvent
@@ -92901,7 +92901,7 @@ icyconsulting.com	bb34c1bd
 icymbeauty.com	bb34c1bd
 icyssblu.myshopify.com	a9af6443
 id-wear-that-store.myshopify.com	a9af6443
-id.me	17aafec8
+id.me	517da206
 id071w-gs.myshopify.com	a9af6443
 id0vgn-xz.myshopify.com	a9af6443
 idaeo.ai	da39a3ee
@@ -93786,6 +93786,7 @@ industrialprovision.com	bb34c1bd
 industrialpumpparts.com	4479a458
 industrialresell.de	a9af6443
 industrialrope.com	bb34c1bd
+industrialshed.net.au	da39a3ee
 industrialsuppliesaustralia.com.au	bb34c1bd
 industrialsuppliesni.co.uk	bb34c1bd
 industrialsupply4less.com	bb34c1bd
@@ -97202,7 +97203,6 @@ jp-art-emporium.myshopify.com	a9af6443
 jp-clothing.com	da39a3ee
 jp-killman.myshopify.com	a9af6443
 jp-musical.myshopify.com	a9af6443
-jp-superstore.de	da39a3ee
 jpbookstore.com	4479a458
 jpcdirect.com	bb34c1bd
 jpcmobileaccessories.com.au	37007769
@@ -106103,6 +106103,7 @@ macstore.com.pa	da39a3ee
 mact.au	bb34c1bd
 mactalk-3196.myshopify.com	a9af6443
 mactechstore.co.uk	bb34c1bd
+mactools.ca	da39a3ee
 mactools.com	4479a458
 mactronic.pl	bb34c1bd
 macuniversity.edu	bb34c1bd
@@ -116488,6 +116489,7 @@ nottinghamhearing.co.uk	bb34c1bd
 nottinghamjanitorialsupplies.co.uk	bb34c1bd
 nottyboy.com	bb34c1bd
 nottyboy.in	bb34c1bd
+notubes.com	da39a3ee
 notyetbyus.in	4479a458
 notyouraverageprofessional.com	bb34c1bd
 notyourmothers.com	da39a3ee
@@ -123530,6 +123532,7 @@ popyunckers.myshopify.com	a9af6443
 por15.com	4479a458
 porada.it	bb34c1bd
 poraodosquadros.com.br	4479a458
+porapoparam.com	da39a3ee
 porcelain.gallery	bb34c1bd
 porcelainsuperstore.co.uk	4479a458
 porch-merchanidse.myshopify.com	a9af6443
@@ -131439,6 +131442,7 @@ sandy-s-playroom.myshopify.com	a9af6443
 sandy-toes-boutique.myshopify.com	a9af6443
 sandysculpts.myshopify.com	a9af6443
 sandyskincareproducts.com	bb34c1bd
+sanearbrasil.com.br	da39a3ee
 sanemotionmoto.com	bb34c1bd
 saneshoppe.com	37007769
 sanfe.in	4479a458
@@ -149789,6 +149793,7 @@ trustbuilt-store.myshopify.com	a9af6443
 trusted-lantern-brand.myshopify.com	a9af6443
 trustedtechteam.com	4479a458
 trustfire.myshopify.com	a9af6443
+trustguruglobal.com	da39a3ee
 trusthealth.myshopify.com	a9af6443
 trustio-smart-google-reviews.myshopify.com	61e64875
 trustlex.myshopify.com	a9af6443
@@ -152092,6 +152097,7 @@ vand-xenon.ro	da39a3ee
 vandaelectronics.myshopify.com	a9af6443
 vandale.nl	8b50d914
 vandalia.com.ar	da39a3ee
+vandanasarees.com	da39a3ee
 vanddelectricbikes.myshopify.com	a9af6443
 vandecart.com	da39a3ee
 vanderbergfurniture.com	bb34c1bd
@@ -156606,6 +156612,7 @@ withfaithandlove.com	bb34c1bd
 withfreedomcoaching.com.au	bb34c1bd
 withh-uk.myshopify.com	a9af6443
 within-temptation.com	4479a458
+withings.com	4479a458
 withinmood.com	37007769
 withjean.com	4479a458
 withjoy.com	8d6ca431

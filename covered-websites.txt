@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,442 sites, generated 2026-12-05.
+# Every website Bowmark covers: 156,449 sites, generated 2026-12-05.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -69963,7 +69963,7 @@ direct-textile-imports.myshopify.com	Direct Textile Imports	10
 direct-value-dispense.myshopify.com	Direct Value Dispense	10
 direct2gardens.myshopify.com	Silica Lodge Garden Centre	10
 directcedarsupplies.com	Direct Cedar and Roofing Supplies	6
-directchemistoutlet.com.au	directchemistoutlet.com.au	14
+directchemistoutlet.com.au	directchemistoutlet.com.au	16
 directd.com.my	directd.com.my	16
 directdoors.com	directdoors.com	14
 directfactoryfurniture.com	directfactoryfurniture.com	16
@@ -73221,7 +73221,7 @@ egoiste-main.myshopify.com	Egoiste	10
 egoniine.myshopify.com	E.G.Smith	10
 egorip.co.za	Egorip Online	6
 egoss.in	egoss.in	14
-egozaru.jp	egozaru.jp	16
+egozaru.jp	egozaru.jp	1
 egps-solutions-inc.myshopify.com	eGPS Solutions Inc.	10
 egretlakebooks.myshopify.com	Egret Lake Books Store	10
 egrperformance.com	egrperformance.com	14
@@ -89846,7 +89846,7 @@ icyconsulting.com	ICY CONSULTING	6
 icymbeauty.com	icymbeauty.com	6
 icyssblu.myshopify.com	ICYSS BLU LLC	10
 id-wear-that-store.myshopify.com	I'd Wear That	10
-id.me	ID.me	10
+id.me	ID.me	11
 id071w-gs.myshopify.com	belfdesign	10
 id0vgn-xz.myshopify.com	Rio Ceramics - Tiles & Bathrooms	10
 idaeo.ai	idaeo.ai	5
@@ -90731,6 +90731,7 @@ industrialprovision.com	IndustrialProvision Official	6
 industrialpumpparts.com	industrialpumpparts.com	14
 industrialresell.de	Industrialresell.de	10
 industrialrope.com	Industrial Rope	6
+industrialshed.net.au	industrialshed.net.au	14
 industrialsuppliesaustralia.com.au	Industrial Supplies Australia	6
 industrialsuppliesni.co.uk	Industrial Supplies NI Ltd	6
 industrialsupply4less.com	Industrial Supply 4 Less	6
@@ -94147,7 +94148,6 @@ jp-art-emporium.myshopify.com	JP Art Emporium	10
 jp-clothing.com	jp-clothing.com	14
 jp-killman.myshopify.com	All American Art glass supply	10
 jp-musical.myshopify.com	JP Musical	10
-jp-superstore.de	jp-superstore.de	14
 jpbookstore.com	jpbookstore.com	14
 jpcdirect.com	JPC Direct	6
 jpcmobileaccessories.com.au	jpcmobileaccessories.com.au	16
@@ -103048,6 +103048,7 @@ macstore.com.pa	macstore.com.pa	1
 mact.au	MACt	6
 mactalk-3196.myshopify.com	JVL Software	10
 mactechstore.co.uk	MacTech Store	6
+mactools.ca	mactools.ca	14
 mactools.com	mactools.com	14
 mactronic.pl	Mactronic	6
 macuniversity.edu	Mid-Atlantic Christian University	6
@@ -106113,7 +106114,7 @@ menthobes.co.uk	Men Thobes UK	6
 mentholatum.com.hk	mentholatum.com.hk	14
 mentionsiq.myshopify.com	mentionsIQ	8
 menu-extra.myshopify.com	Menu Extra	10
-menvault.com	menvault.com	1
+menvault.com	menvault.com	14
 menworks.in	menworks.in	14
 meow-thats-hot.myshopify.com	Meow! That's Hot.	10
 meow.com	meow.com	38
@@ -113433,6 +113434,7 @@ nottinghamhearing.co.uk	The Nottingham Hearing Practice	6
 nottinghamjanitorialsupplies.co.uk	Nottingham Janitorial Supplies	6
 nottyboy.com	NottyBoy®	6
 nottyboy.in	NottyBoy	6
+notubes.com	notubes.com	16
 notyetbyus.in	notyetbyus.in	14
 notyouraverageprofessional.com	NotYourAverageProfessional	6
 notyourmothers.com	notyourmothers.com	14
@@ -120475,6 +120477,7 @@ popyunckers.myshopify.com	Pop Yuncker's Farmstead	10
 por15.com	por15.com	14
 porada.it	Porada	6
 poraodosquadros.com.br	poraodosquadros.com.br	14
+porapoparam.com	porapoparam.com	25
 porcelain.gallery	Porcelain Gallery	6
 porcelainsuperstore.co.uk	porcelainsuperstore.co.uk	14
 porch-merchanidse.myshopify.com	Porch Merchanidse	10
@@ -128384,6 +128387,7 @@ sandy-s-playroom.myshopify.com	Sandy’s Playroom	10
 sandy-toes-boutique.myshopify.com	Sandy Toes Boutique	10
 sandysculpts.myshopify.com	Sandy Sculpts	10
 sandyskincareproducts.com	Sandy Skin Care Products	6
+sanearbrasil.com.br	sanearbrasil.com.br	16
 sanemotionmoto.com	Custom Motorcycle Parts Canada Sane Motion Moto	6
 saneshoppe.com	saneshoppe.com	16
 sanfe.in	sanfe.in	14
@@ -130173,7 +130177,7 @@ serpentine-galleries.myshopify.com	Serpentine Galleries	10
 serper.dev	Serper	3
 serracatholicspiritstore.myshopify.com	SerraCatholicSpiritStore	10
 serrarpharma.com	SerrarPharma	6
-serremo.com	serremo.com	1
+serremo.com	serremo.com	14
 serryshop.myshopify.com	Serry Store	10
 serta.com	serta.com	14
 sertmineral.myshopify.com	sertmineral	10
@@ -143406,7 +143410,7 @@ thepurestsolutions.com	thepurestsolutions.com	14
 thepurewood.co.uk	Purewood UK	6
 thepurplefantastic.com	The Purple Fantastic	6
 thepurpleplumstudio.com	The Purple Plum Studio	6
-thepurplepony.com	thepurplepony.com	1
+thepurplepony.com	thepurplepony.com	14
 theqcollectionpalmsprings.myshopify.com	The Q Collection	10
 theqiinstitute.com	TheQiInstitute	6
 thequalis.com	thequalis.com	16
@@ -144176,7 +144180,7 @@ thompsonslighting.co.uk	Thompsons Lighting	6
 thompsonsquare.myshopify.com	ThompsonSquare	10
 thompsontee.com	thompsontee.com	14
 thomsoloshoes.myshopify.com	THOM SOLO	10
-thomsoncarter.com	thomsoncarter.com	1
+thomsoncarter.com	thomsoncarter.com	14
 thomsonls.com.au	Thomson Landscape Supplies	6
 thomsontong.myshopify.com	Tzone	8
 thomvale.co	thomvale.co	14
@@ -146734,6 +146738,7 @@ trustbuilt-store.myshopify.com	TrustBuilt™	10
 trusted-lantern-brand.myshopify.com	Trusted Lantern Brand	10
 trustedtechteam.com	trustedtechteam.com	14
 trustfire.myshopify.com	TrustFire®	10
+trustguruglobal.com	trustguruglobal.com	2
 trusthealth.myshopify.com	Trust	10
 trustio-smart-google-reviews.myshopify.com	Trustio Smart Google Reviews	8
 trustlex.myshopify.com	TRUSTLEX	10
@@ -149037,6 +149042,7 @@ vand-xenon.ro	vand-xenon.ro	1
 vandaelectronics.myshopify.com	Vanda Electronics	10
 vandale.nl	vandale.nl	14
 vandalia.com.ar	vandalia.com.ar	8
+vandanasarees.com	vandanasarees.com	14
 vanddelectricbikes.myshopify.com	V&D Electric Bikes	10
 vandecart.com	vandecart.com	14
 vanderbergfurniture.com	Vander Berg Furniture and Flooring	6
@@ -153551,6 +153557,7 @@ withfaithandlove.com	With Faith & Love	6
 withfreedomcoaching.com.au	with Freedom Coaching	6
 withh-uk.myshopify.com	withhuk	10
 within-temptation.com	within-temptation.com	14
+withings.com	withings.com	14
 withinmood.com	withinmood.com	16
 withjean.com	withjean.com	14
 withjoy.com	withjoy.com	86

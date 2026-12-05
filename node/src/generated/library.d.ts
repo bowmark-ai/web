@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 20431a2c745c85fb8cdbf90ae44a4077556e6bbad2d18e82291b0ef171fa1c70
-// 103 capabilities, 1096 providers, 6865 typed functions, 20 refused.
+// Manifest version: 0747e15da3b474118bf778c001ea6d83ed3f4faca5793e255b16565308cf8118
+// 103 capabilities, 1096 providers, 6866 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -74920,6 +74920,18 @@ interface IdmeCategoryArgs {
   page?: number; // page from 1, default 1
 }
 
+interface IdmeStoreOffersArgs {
+  store: string; // store id or id-slug from searchStores, e.g. 2313-nike
+  page?: number; // page from 1, default 1; about 24 offers a page
+}
+
+interface IdmeStoreOffersPage {
+  store: string;
+  offers: { offerId: number; title: string; url: string }[];
+  page: number;
+  lastPage: number;
+}
+
 interface IdmeCategoryPage {
   category: string;
   featuredStores: { storeId: number; slug: string | null; name: string; cashBack: string | null; offerCount: number | null; storeUrl: string }[]; // the category's featured stores; the site shows them on page 1 only
@@ -75006,6 +75018,12 @@ interface __schema0 {
      * offers grouped by section
      */
     getPromotion(args?: IdmePromotionArgs): Promise<IdmePromotion>;
+
+    /**
+     * Every current offer at one ID.me Shop store, paged about two dozen at a time: offer id,
+     * title and link
+     */
+    listStoreOffers(args: IdmeStoreOffersArgs): Promise<IdmeStoreOffersPage>;
   }
 }
 
