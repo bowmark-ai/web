@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: d959453d85fc7cf71fc97ebac436a5dfc7e37b129f6c47fb023a5ea278df3e26
-# 103 capabilities, 1098 providers, 6856 typed functions, 20 refused.
+# Manifest version: 5056437e2317aa78efdb58bbf876f56d71dbce4dc0d48e57fa0a6a173618a011
+# 103 capabilities, 1098 providers, 6862 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -36030,6 +36030,21 @@ class Prv_expedia_confirmSignup_return_u3_Out(TypedDict):
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
 
+class Prv_expireddomains_KnowledgebaseArticle_Out(TypedDict):
+    slug: str
+    title: str
+    topic: str
+    url: str
+
+class Prv_expireddomains_GetKnowledgebaseArticleArgs_In(TypedDict):
+    slug: str
+
+class Prv_expireddomains_KnowledgebaseGuide_Out(TypedDict):
+    slug: str
+    title: str
+    url: str
+    text: str
+
 class Prv_expireddomains_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
     channel: Literal["email"] | Literal["sms"]
@@ -56929,6 +56944,59 @@ class Prv_lichess_exportGame_return_Out(TypedDict):
 
 class Prv_lichess_getDailyPuzzle_return_Out(TypedDict):
     puzzle: Prv_lichess_LichessDailyPuzzle_Out
+
+class Prv_lichess_listBroadcasts_return_Out(TypedDict):
+    active: list[Prv_lichess_LichessBroadcast_Out]
+    upcoming: list[Prv_lichess_LichessBroadcast_Out]
+    past: list[Prv_lichess_LichessBroadcast_Out]
+
+class Prv_lichess_LichessBroadcast_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    description: str | None
+    location: str | None
+    format: str | None
+    timeControl: str | None
+    players: str | None
+    website: str | None
+    tier: float | None
+    startsAt: str | None
+    endsAt: str | None
+    image: str | None
+    round: Prv_lichess_LichessBroadcastRound_Out | None
+
+class Prv_lichess_LichessBroadcastRound_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    startsAt: str | None
+    finishedAt: str | None
+    finished: bool
+
+class Prv_lichess_SearchBroadcastsArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_lichess_searchBroadcasts_return_Out(TypedDict):
+    broadcasts: list[Prv_lichess_LichessBroadcast_Out]
+    page: float
+    hasNext: bool
+
+class Prv_lichess_BroadcastIdArgs_In(TypedDict):
+    id: str
+
+class Prv_lichess_getBroadcast_return_Out(TypedDict):
+    broadcast: Prv_lichess_LichessBroadcast_Out | None
+    rounds: list[Prv_lichess_LichessBroadcastRound_Out]
+
+class Prv_lichess_ExportBroadcastGamesArgs_In(TypedDict):
+    id: str
+    kind: NotRequired[Literal["tournament"] | Literal["round"]]
+
+class Prv_lichess_exportBroadcastGames_return_Out(TypedDict):
+    pgn: str | None
+    games: float
 
 class Prv_lichess_CrosstableArgs_In(TypedDict):
     user1: str
@@ -125735,6 +125803,12 @@ class Prv_expireddomains(Protocol):
     yet; an account can already be made here through `signup`.
     """
 
+    async def listKnowledgebaseArticles(self, /) -> list[Prv_expireddomains_KnowledgebaseArticle_Out]:
+        """Lists ExpiredDomains.com's knowledgebase guides by topic."""
+
+    async def getKnowledgebaseArticle(self, args: Prv_expireddomains_GetKnowledgebaseArticleArgs_In, /) -> Prv_expireddomains_KnowledgebaseGuide_Out:
+        """Reads one ExpiredDomains.com knowledgebase guide by its slug."""
+
     async def signup(self, args: Any, /) -> Prv_expireddomains_signup_return_u0_Out | Prv_expireddomains_signup_return_u1_Out | Prv_expireddomains_signup_return_u2_Out | Prv_expireddomains_signup_return_u3_Out:
         """Makes a NEW ExpiredDomains.com account with the person's own email and password, in a
         session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only
@@ -136099,6 +136173,26 @@ class Prv_lichess(Protocol):
     async def getDailyPuzzle(self, /) -> Prv_lichess_getDailyPuzzle_return_Out:
         """Today's Lichess daily puzzle: id and URL, rating, plays, the starting FEN, the solution
         moves in UCI, themes, and the source game's PGN.
+        """
+
+    async def listBroadcasts(self, /) -> Prv_lichess_listBroadcasts_return_Out:
+        """Live and upcoming broadcasts of real over-the-board chess events (world championships,
+        opens) plus the latest finished ones, most watched first. Pass an id to getBroadcast.
+        """
+
+    async def searchBroadcasts(self, args: Prv_lichess_SearchBroadcastsArgs_In, /) -> Prv_lichess_searchBroadcasts_return_Out:
+        """Searches past and current Lichess event broadcasts by name, 24 per page. Pass a result's
+        id to getBroadcast.
+        """
+
+    async def getBroadcast(self, args: Prv_lichess_BroadcastIdArgs_In, /) -> Prv_lichess_getBroadcast_return_Out:
+        """One Lichess broadcast event by id or URL: description, venue, format and every round
+        with its start time and round id. broadcast is null when the id does not exist.
+        """
+
+    async def exportBroadcastGames(self, args: Prv_lichess_ExportBroadcastGamesArgs_In, /) -> Prv_lichess_exportBroadcastGames_return_Out:
+        """The games of a broadcast event (kind "tournament", the default) or one of its rounds
+        (kind "round") as PGN. pgn is null when the id does not exist.
         """
 
     async def getCrosstable(self, args: Prv_lichess_CrosstableArgs_In, /) -> Prv_lichess_getCrosstable_return_Out:

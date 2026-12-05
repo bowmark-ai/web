@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: d959453d85fc7cf71fc97ebac436a5dfc7e37b129f6c47fb023a5ea278df3e26
-// 6856 checked, 20 unchecked.
+// Manifest version: 5056437e2317aa78efdb58bbf876f56d71dbce4dc0d48e57fa0a6a173618a011
+// 6862 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "d959453d85fc7cf71fc97ebac436a5dfc7e37b129f6c47fb023a5ea278df3e26",
+  "version": "5056437e2317aa78efdb58bbf876f56d71dbce4dc0d48e57fa0a6a173618a011",
   "units": {
     "address_validation": {
       "defs": {
@@ -74802,8 +74802,32 @@ export const VALIDATORS: ValidatorTable = {
       }
     },
     "providers.expireddomains": {
-      "defs": {},
+      "defs": {
+        "GetKnowledgebaseArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
       "functions": {
+        "listKnowledgebaseArticles": [],
+        "getKnowledgebaseArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetKnowledgebaseArticleArgs"
+            },
+            "optional": false
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -74824,8 +74848,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "signup": "a96c888c1df78eb8",
-        "confirmSignup": "2f753165bb7bac5c"
+        "listKnowledgebaseArticles": "cb3f6cc80e8eed3b",
+        "getKnowledgebaseArticle": "ae559f5974d7193a",
+        "signup": "21dae0741ef6ff8a",
+        "confirmSignup": "80b71d911d5cc241"
       }
     },
     "providers.extraspace": {
@@ -121905,6 +121931,18 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.lichess": {
       "defs": {
+        "BroadcastIdArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "CloudEvalArgs": {
           "k": "object",
           "props": [
@@ -121940,6 +121978,35 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": false
+            }
+          ]
+        },
+        "ExportBroadcastGamesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "kind",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "tournament"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "round"
+                  }
+                ]
+              },
+              "optional": true
             }
           ]
         },
@@ -122063,6 +122130,25 @@ export const VALIDATORS: ValidatorTable = {
                     "v": "hardest"
                   }
                 ]
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchBroadcastsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
               },
               "optional": true
             }
@@ -122506,6 +122592,37 @@ export const VALIDATORS: ValidatorTable = {
           }
         ],
         "getDailyPuzzle": [],
+        "listBroadcasts": [],
+        "searchBroadcasts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchBroadcastsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getBroadcast": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BroadcastIdArgs"
+            },
+            "optional": false
+          }
+        ],
+        "exportBroadcastGames": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ExportBroadcastGamesArgs"
+            },
+            "optional": false
+          }
+        ],
         "getCrosstable": [
           {
             "name": "args",
@@ -122518,33 +122635,37 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getUserPerformance": "1dc29d11b5393328",
-        "getUserActivity": "4de415106a78cd9e",
-        "getCloudEval": "4220152cb9b56a2a",
-        "exploreMastersOpening": "ad51028e461732d3",
-        "getTablebase": "c9519fbdb078b5fd",
-        "listTournaments": "7f9bd480fa7aa5d1",
-        "getTournament": "9af58ee0a156fc35",
-        "getTournamentResults": "11a89b46a90bac10",
-        "searchTeams": "510c0e00ba409c0e",
-        "listTvChannels": "855c31420027a5dc",
-        "listSimuls": "4d21b2db31f749d7",
-        "listLiveStreamers": "889ad410a2f7aaa5",
-        "listTeamTournaments": "c662a9625be14105",
-        "getSwissTournament": "0bc9c74ee0d2b536",
-        "getTeam": "7366885b4508160d",
-        "getRandomPuzzle": "d73fd35d064e2b5d",
-        "getPuzzle": "02793e549a62a260",
-        "getCurrentGame": "79ecd87221582a46",
-        "getOnlineStatus": "bba0c1da0a0abcc4",
-        "getUserRatingHistory": "4f1342ab37797348",
-        "listUserGames": "e241d819e0be7043",
-        "searchPlayers": "871add9a448dd1a6",
-        "getUser": "0361fdfd0bde87f3",
-        "topPlayers": "7e54d0f45f121dde",
-        "exportGame": "ead2376d5725ba9f",
-        "getDailyPuzzle": "3107c62f8c7acaf7",
-        "getCrosstable": "190c28b2f950274c"
+        "getUserPerformance": "89ebf3e4dab3dadb",
+        "getUserActivity": "e71fb4f014587c76",
+        "getCloudEval": "9cbf2139aecf2199",
+        "exploreMastersOpening": "cc7903ad2ac5cf1f",
+        "getTablebase": "b35132f009e6334c",
+        "listTournaments": "0270b94d160775df",
+        "getTournament": "c68f37dd3970af6d",
+        "getTournamentResults": "40787e143fd9a667",
+        "searchTeams": "2aee78557ca1e0fa",
+        "listTvChannels": "18074f20158b12ff",
+        "listSimuls": "9545605a66b823da",
+        "listLiveStreamers": "c5b1943ffb76cb61",
+        "listTeamTournaments": "8e66c58ff810ab92",
+        "getSwissTournament": "704d93103d3a2cb9",
+        "getTeam": "2956bee6a069f0d4",
+        "getRandomPuzzle": "22a37a3aca07141a",
+        "getPuzzle": "b43949cc491899fe",
+        "getCurrentGame": "3a93780e0d2ea72c",
+        "getOnlineStatus": "71a4eac25510f648",
+        "getUserRatingHistory": "3ee0f8eedd072a7a",
+        "listUserGames": "c8a60d52ab321626",
+        "searchPlayers": "4d58613fef6a357f",
+        "getUser": "13dc5a26510c426a",
+        "topPlayers": "bd4deff693c8bd58",
+        "exportGame": "bfb906f96f65987f",
+        "getDailyPuzzle": "d863a101ca56fdf8",
+        "listBroadcasts": "a42fc4ce02ca8b28",
+        "searchBroadcasts": "53f1b3fa2b57a605",
+        "getBroadcast": "85e1213a03694f00",
+        "exportBroadcastGames": "edce3a4cade7f02f",
+        "getCrosstable": "3092a4a0d7259b92"
       }
     },
     "providers.lime": {

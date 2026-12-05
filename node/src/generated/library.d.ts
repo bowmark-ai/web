@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: d959453d85fc7cf71fc97ebac436a5dfc7e37b129f6c47fb023a5ea278df3e26
-// 103 capabilities, 1098 providers, 6884 typed functions, 20 refused.
+// Manifest version: 5056437e2317aa78efdb58bbf876f56d71dbce4dc0d48e57fa0a6a173618a011
+// 103 capabilities, 1098 providers, 6890 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -54966,7 +54966,23 @@ interface ExpediaCalendarPrice {
 
 declare namespace BowmarkProvider_expireddomains {
   // ── ExpiredDomains.com — the unit's own declarations, verbatim ──
+interface KnowledgebaseArticle {
+  slug: string; // the guide's URL slug; pass it to getKnowledgebaseArticle
+  title: string;
+  topic: string; // the index heading the guide sits under
+  url: string;
+}
 
+interface KnowledgebaseGuide {
+  slug: string;
+  title: string;
+  url: string;
+  text: string; // the article body as plain text
+}
+
+interface GetKnowledgebaseArticleArgs {
+  slug: string;
+}
 
   /**
    * ExpiredDomains.com, a search over expired, expiring and auction domains with a watchlist and
@@ -54974,6 +54990,12 @@ declare namespace BowmarkProvider_expireddomains {
    * account can already be made here through `signup`.
    */
   interface Unit {
+    /** Lists ExpiredDomains.com's knowledgebase guides by topic. */
+    listKnowledgebaseArticles(): Promise<KnowledgebaseArticle[]>;
+
+    /** Reads one ExpiredDomains.com knowledgebase guide by its slug. */
+    getKnowledgebaseArticle(args: GetKnowledgebaseArticleArgs): Promise<KnowledgebaseGuide>;
+
     /**
      * Makes a NEW ExpiredDomains.com account with the person's own email and password, in a
      * session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
@@ -86794,6 +86816,46 @@ interface SwissIdArgs {
   id: string;
 }
 
+interface LichessBroadcastRound {
+  id: string;
+  name: string;
+  url: string;
+  startsAt: string | null;
+  finishedAt: string | null;
+  finished: boolean;
+}
+
+interface LichessBroadcast {
+  id: string;
+  name: string;
+  url: string;
+  description: string | null;
+  location: string | null;
+  format: string | null;
+  timeControl: string | null;
+  players: string | null;
+  website: string | null;
+  tier: number | null;
+  startsAt: string | null;
+  endsAt: string | null;
+  image: string | null;
+  round: LichessBroadcastRound | null;
+}
+
+interface SearchBroadcastsArgs {
+  query: string;
+  page?: number;
+}
+
+interface BroadcastIdArgs {
+  id: string;
+}
+
+interface ExportBroadcastGamesArgs {
+  id: string;
+  kind?: "tournament" | "round";
+}
+
 interface LichessTeam {
   id: string;
   url: string;
@@ -87011,6 +87073,30 @@ interface LichessActivityDay {
      * moves in UCI, themes, and the source game's PGN.
      */
     getDailyPuzzle(): Promise<{ puzzle: LichessDailyPuzzle }>;
+
+    /**
+     * Live and upcoming broadcasts of real over-the-board chess events (world championships,
+     * opens) plus the latest finished ones, most watched first. Pass an id to getBroadcast.
+     */
+    listBroadcasts(): Promise<{ active: LichessBroadcast[]; upcoming: LichessBroadcast[]; past: LichessBroadcast[] }>;
+
+    /**
+     * Searches past and current Lichess event broadcasts by name, 24 per page. Pass a result's id
+     * to getBroadcast.
+     */
+    searchBroadcasts(args: SearchBroadcastsArgs): Promise<{ broadcasts: LichessBroadcast[]; page: number; hasNext: boolean }>;
+
+    /**
+     * One Lichess broadcast event by id or URL: description, venue, format and every round with
+     * its start time and round id. broadcast is null when the id does not exist.
+     */
+    getBroadcast(args: BroadcastIdArgs): Promise<{ broadcast: LichessBroadcast | null; rounds: LichessBroadcastRound[] }>;
+
+    /**
+     * The games of a broadcast event (kind "tournament", the default) or one of its rounds (kind
+     * "round") as PGN. pgn is null when the id does not exist.
+     */
+    exportBroadcastGames(args: ExportBroadcastGamesArgs): Promise<{ pgn: string | null; games: number }>;
 
     /**
      * The all-time head-to-head record between two Lichess players: games played and points each

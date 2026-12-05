@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,600 sites, generated 2026-12-05.
+# Every website Bowmark covers and the functions it has: 156,612 sites, generated 2026-12-05.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1156,7 +1156,6 @@
 = 5ea81b68 link___create#33f55729 link___get#02c69732 link___list#de187c87 link___update#24f679cd
 = 5ead7418 check_availability#37057069 convert_bitcoin_amount#b6cd0310 get_bitcoin_price#3809aede get_bull_guide#bcb322a2 get_price_history#87fe0967
 = 5eaddb59 advocacy-requests-create#d9c7eb1e advocacy-requests-fetch#85788c04 advocacy-requests-search#87d85184 advocacy-requests-shares#85788c04 advocacy-requests-update#8cae13d6 audio-fetch#e45cb26d audio-import#86bccbf4 audio-search#ff6ed7e8 compositions-create#e14ba834 compositions-fetch#f01729ca compositions-search#c82e2f25 compositions-update#598fb56a documents-capture#f0ca8a20 documents-fetch#937d9a71 documents-import#8897bbbb documents-preview#f0842600 documents-search#f45be9e0 fetch#0f928ff0 images-base64#5a92a3ad images-capture#0debea20 images-fetch#0d960e7d images-import#ff2c1e3c images-preview#8cb90c89 images-search#bc813320 playlists-create#5b0b6340 playlists-fetch#855e5e3a playlists-relabel#8873faee playlists-search#ed368515 playlists-update#6b4eee5c projects-create#39da2b33 projects-fetch#f5940a97 projects-items#c859cc03 projects-link#e9a716a3 projects-search#96ebaf2b projects-unlink#971b9f74 projects-update#c6158dda requests-convert#29228079 requests-create#b2076aac requests-fetch#daee545a requests-highlights#96490009 requests-keywords#bf133717 requests-responses#16243482 requests-search#55c1b003 requests-update#a905619e results-fetch#0dafc42a search#8ef93b5c syncs-create#8cb6fcf6 syncs-fetch#78430a6c syncs-search#665fba5c syncs-update#c353447e tags-apply#a0806d8f tags-remove#1b62eefe videos-details#028ca0a2 videos-fetch#749e93f4 videos-import#d78d950a videos-record#14b48366 videos-search#0b9180ab vouch-mcp-details#6579a11e workspace-branding#6579a11e workspace-details#6579a11e workspace-tags#6579a11e workspace-templates#8b5bf1ba workspace-users#6579a11e
-= 5eafadcd exploreMastersOpening exportGame getCloudEval getCrosstable getCurrentGame getDailyPuzzle getOnlineStatus getPuzzle getRandomPuzzle getSwissTournament getTablebase getTeam getTournament getTournamentResults getUser getUserActivity getUserPerformance getUserRatingHistory listLiveStreamers listSimuls listTeamTournaments listTournaments listTvChannels listUserGames searchPlayers searchTeams topPlayers
 = 5ee4030b add_app_bucket#ea3b6397 add_app_database#2e9656d4 annotate_screenshot#998e37c9 apply_fix#9f887a2c assign_app_scenario#6430b353 attach_internal_repository#8765f1c7 authenticate_tester#76974510 build_image#8834c416 call_phone#14664822 cancel_app_test_group#24e8bb58 check_image_inputs#9da5e34f check_messages#86d94669 check_walk_regression#f9c525b8 clear_walk_baseline#06e89f9d close_finding#40b31bae configure_lab_network#ab5dbdec connect_cloud_provider#69f831b8 create_app#d94c92ef create_app_from_prompt#8a3d9c30 create_app_scenario#829082b4 create_build#11517057 create_build_from_prompt#9072e3a6 create_checkpoint#e6933419 create_internal_repository#8ff118e3 create_lab#f8e1beba create_lab_node#8bdbc64f create_recipe_from_template#13cd1925 create_vm#9e56d30a delete_app_scenario#7b063aa1 delete_checkpoint#25319f25 delete_lab#3050c6a6 delete_lab_network#2b012505 delete_lab_node#ec11e6d5 delete_lab_secret#2b850c9e delete_vm#f5b3953b deliver_lab_secret#9814708f deploy_app#8849f6fe deploy_lab_services#45668ebc desktop_click#f462a10a desktop_close_tab#4a57dd28 desktop_drag#8508335e desktop_interact#3dfe80a2 desktop_key#cfc23778 desktop_listen#70f457f9 desktop_open_url#2dd0c2e7 desktop_read_region#4e72888a desktop_screenshot#f50e878d desktop_speak#11c31adf desktop_start_recording#147a43e8 desktop_stop_recording#77242bb0 desktop_type#44b0ed82 diff_walks#9bebb736 disable_app_auth#92f8bd23 disable_app_ide#c038f9ea disconnect_cloud_provider#188971be enable_app_auth#5b6f6108 enable_app_ide#ea3b6397 ensure_lab_tester#61ab4404 ensure_tester_vm#3e048a44 enumerate_dom_links#e8bcab41 finalize_build_plan#49d4df4a finish_app_test#24bda566 finish_verification_session#2fa7084f generate_lab_secret#2b850c9e get_app#cca05247 get_app_auth_status#c038f9ea get_app_build_status#55d6c77a get_app_deploy_status#ef2c302d get_app_ide_status#c038f9ea get_app_scenario#09ad4cc9 get_app_template#cc43bb0e get_app_test_group#24e8bb58 get_app_test_run#3c8ac67b get_app_walk#bcc87028 get_browser_diagnostics#5f663651 get_build#a8d11086 get_build_evidence#f72d22a5 get_build_group#353a667b get_build_status#903dbfd3 get_checkpoint#1ae3eb6d get_compute_allocation#3d11ab22 get_feature_reference#ba494e45 get_fix_intent#9d241f8f get_harness_skill#d9647a8b get_iso_download_url#6bdd509e get_lab#61d5e5ec get_lab_deployment#ec11e6d5 get_obs_package_log#9c168d22 get_obs_package_status#ab20c5ea get_pending_checkpoint#08879d63 get_platform_fix#f26b86ed get_recipe#f5821987 get_recording#db2a7377 get_test_evidence#a6b9469e get_test_results#69dbe9fc get_test_run_screenshot#0e9110a4 get_verification_session#fbba10c4 get_vm_console_url#953b0697 get_vm_hardware#b5f1c2c3 get_vm_install_status#ba1c78f5 get_walk_baseline#6e94f694 get_walk_summary#eb51c4e6 guest_command#ad7a7c90 inspect_boot_sequence#fc81a446 inspect_installed_disk#d013e15c instantiate_app_template#922ec383 iterate_app#54acf02f land_platform_fix#044fdfac list_account_env#2b9f0c47 list_app_buckets#c038f9ea list_app_databases#c038f9ea list_app_env#ea3b6397 list_app_scenarios#3405fd20 list_app_templates#04210ac5 list_app_test_runs#0e85ebd0 list_app_walks#64ead6fb list_apps#2b9f0c47 list_build_config#c7b92318 list_builds#abf0ddf4 list_checkpoints#c038f9ea list_cloud_instances#6ecd0e9c list_cloud_providers#2b9f0c47 list_fix_intents#88962bec list_internal_repositories#daea6ffc list_lab_secrets#61d5e5ec list_labs#3d11ab22 list_recipe_categories#1efbe0c4 list_recipes#3f80595b list_recordings#d58dbf0a list_test_runs#50aa5d1c list_vms#45aca441 list_walk_baselines#2b9f0c47 pause_lab#61d5e5ec pin_checkpoint#f3780a80 platform_fix_start#99e85518 prepare_harness_build#d5c6f460 propose_fix#f00b359d propose_vm_access_recovery#d61ce320 propose_vm_hardware_change#5ddabf14 publish_internal_repository#1ce91251 query_build_knowledge#16ab96ab read_build_config#52d95f40 read_email_otp#7079a92a record_app_test_step#5c59593c record_verification_step#236023b4 remix_app#67a98ff6 request_user_decision#a1d8b651 resume_lab#61d5e5ec resume_test_environment#5b7fad16 retry_build#6bacb590 reveal_account_env#c47b52b2 reveal_app_env#346029e8 revise_verification_checklist#2fed93bd rollback_app#58900a6c rotate_app_auth_secret#c038f9ea run_all_app_scenarios#b1c149b5 run_app_scenario#698f2025 run_app_test_group#74734c60 run_fix_cycle#9e2ff05b scale_tester_pool#c13d2cfe seal_walk_baseline#5baf31cb send_sms#1c269fd5 set_account_env#d7bf9702 set_app_env#a92b19be set_app_remixable#df07e547 set_app_test_report_visibility#086056e9 set_lab_secret#c5297266 set_vm_keep_running#75b9001e set_walk_baseline#7fff4f1e ssh_test_identity#1a76148a stage_platform_fix#6dd9d2be start_app_test#27da817c start_build_group_node#66d13866 start_cloud_instance#ec2accda start_verification_session#d6be80df start_vm#5eb267e8 stop_app_walk#25d82286 stop_cloud_instance#fa8d17ad stop_vm#a3986659 submit_obs_package#94703d8a submit_scenario_checkpoint#62784c74 terminate_cloud_instance#73aac99f test_cloud_provider#188971be test_workflow#559a6c59 update_build_recipe#693360f6 validate_recipe#50f68faa walk_app#d13dfd55 walk_findings_to_tickets#944697b1 walk_recursive_report#aeb321df walk_site#57689d11 write_build_config#16919659 write_internal_repository#b17a1bea
 = 5ef22e54 contact_chainstack#7e726c45 create_node#be3d4beb create_node_access_rule#c0e62792 create_project#98e31f23 delete_node#fc73a1cf delete_node_access_rule#7f451cdf delete_project#1b28e9d2 get_chainstack_pricing#daea6ffc get_deployment_options#daea6ffc get_doc_page#3602ad33 get_node#fc73a1cf get_organization#daea6ffc get_platform_status#ed064c4b get_project#1b28e9d2 list_node_access_rules#af9a5941 list_nodes#541b1e51 list_projects#daea6ffc request_testnet_funds#5f2df925 search_docs#79106be9 set_node_access_rules_status#b1ef3800 update_node#78af631a update_node_access_rule#fd5ff8f3 update_project#9ab95d27
 = 5f291990 calculate_quote#32af64fc check_domain#1626d60f create_hosting_database#6d3d47d8 create_hosting_subdomain#f0d37722 create_hosting_user#4292388a create_order#3c56ab1f list_services#c18010d3 panel_change_php_version#5aa62ab0 panel_create_users#175a111b panel_delete_user#bcf3b40e panel_get_dns_and_antispam#6fd776a9 panel_get_domain_status#6fd776a9 panel_get_user_info#aec6e8c2 panel_list_databases#6fd776a9 panel_list_subdomains_and_pointers#6fd776a9 panel_list_users#6fd776a9 panel_manage_compat_php#059577da panel_manage_database#56767326 panel_manage_dns#e88a5b1d panel_manage_group_alias#b14eda03 panel_manage_htaccess#26dca9f7 panel_manage_pointer#08ca5e1e panel_manage_snapshots#9ae1328b panel_manage_subdomain#69e6b66f panel_run_installer#11277e32 panel_send_recoverpass#6cd98ffd panel_suspend_or_unsuspend_user#8aede766 panel_update_antispam#5b4edd3d panel_update_domain_contact#9a588748 panel_update_user#77d44d7d provision_paid_hosting#e0f274f2 recommend_plan#bfca4a5d resume_order#46b43d44 send_feedback_or_contact#b9e12808
@@ -1778,6 +1777,7 @@
 = 91a82c97 browseSection browseTopic getArticle getArticleComments getAuthor getCommentReplies getCurrentUser getHoroscope getVideo listColumnists listGames listLatest listMyComments listPodcasts listSections listTopics listVideos postComment replyToComment searchArticles voteOnComment
 = 91ad7b0f create_user#5dba71d0 get_lei_record#5e8e7d61 get_lei_renewal_offer#10de36e4 get_prices#a6449078 get_ui_labels#4701a71f lookup_legal_form#83155c58 order_lei_renewal#6e876db9 search_lei_by_company_name#2e80c94b
 = 91b6f76d get_public_tender#0d18024d get_public_tender_facets#2c914fb1 get_zephior_document#09484bdb get_zephior_overview#08e6302a list_public_tender_changes#703b484e list_public_tender_sources#daea6ffc search_public_tenders#ba81ebd4 search_zephior_resources#61cd8311
+= 91bcbe90 getKnowledgebaseArticle listKnowledgebaseArticles
 = 91c15480 close_poll#1e94460b create_poll#41985f17 duplicate_poll#a6bc4e57 get_poll#4d6403aa get_poll_results#4d6403aa list_polls#7c52a2be publish_poll#4d6403aa update_poll#3fd649c6
 = 91d6418a approve_task#ff155fc2 create_issue#91d8ff91 create_project#9b91b6bd create_schedule#852c3f7c create_task#8212b692 export_issues#79645e94 get_agent#57fe5838 get_file#14ff9822 get_issue#2d54c1e5 get_issue_stats#cf4a12f3 get_issues#784d3deb get_project#488dc868 get_pull_request#1e6b344f get_repo_security_overview#35731975 get_schedule#2d23c3b3 get_task#2e25cce3 install_agent#9e6c9d24 issue_config#5e31b2ad list_capabilities#20d8ca70 list_files#ebb3b1b2 list_pull_requests#d62e48ad list_repos#3947b9b6 list_schedules#75ed3d31 list_tasks#9f14e099 manage_file#31819524 manage_file_share#80afa813 manage_issue#b7143161 manage_issue_assets#c393dd81 manage_project#65c28355 manage_schedule#e1a56337 manage_task#cdf8f51e review_pull_request#7e446c25 search_agents#b2b1656a send_task_input#4b009e7c upload_file#f9edfd53
 = 91e0b137 calculate#707784a6 geocode#c7f55b10 request-quote#c2fd0d7d timestamp#fbbdf793
@@ -1935,6 +1935,7 @@
 = 9e9c092e convert_date_to_timestamp#a892e3c9 get_candlestick_data#2421eaf2 get_historical_price#a1bcdd66 get_latest_price#47c7f98d get_price_range#d98b2369 get_symbols#1ea6a423
 = 9ea40af1 getPriorAuthorizations
 = 9ec11d82 search_templates#854df264
+= 9ecdd695 exploreMastersOpening exportBroadcastGames exportGame getBroadcast getCloudEval getCrosstable getCurrentGame getDailyPuzzle getOnlineStatus getPuzzle getRandomPuzzle getSwissTournament getTablebase getTeam getTournament getTournamentResults getUser getUserActivity getUserPerformance getUserRatingHistory listBroadcasts listLiveStreamers listSimuls listTeamTournaments listTournaments listTvChannels listUserGames searchBroadcasts searchPlayers searchTeams topPlayers
 = 9ed78d8c add_approvals#d77a1540 add_update_salary#871fd291 approve_approvals#5e2f6588 business_branch_list#97a7f0bd compute_payroll_list#3293bcbb create_catalog#eb630476 create_contact#13fd52b3 create_employee#f484b329 create_journal#dd463f00 create_or_update_holiday#5a515978 create_purchase_invoice#0879f333 create_purchase_order#5d93216b create_sales_creditnote#e12cba9a create_sales_invoice#b06d0546 create_sales_quote#1a642614 create_sales_receipt#a7c3bd43 create_vocuher#f2d52013 generate_evc_otp#b0f303ac get_business_name_list#0a3064ea get_catalog#a4629fd0 get_contact#2451f1b9 get_employee_details#4124e5b3 get_gst_connection_otp#62ede84f get_gst_return_status#4d4f3702 get_gstin_list#6a191c59 get_journal#4c5660d9 get_purchase_invoice#2760b9f2 get_purchase_order#c8fea7a6 get_sales_creditnote#c1ed6c36 get_sales_invoice#122b4753 get_sales_quote#40c694dc get_sales_receipt#77f19ff1 get_voucher#3c60b71f gstr1_sync_from_ledgers#8bb2bde9 list_approvals#2481f7d9 list_attendance#746e594f list_catalog#8733d61a list_coa#09935547 list_coa_transaction#a6a594bb list_contact#5614b75f list_employee#c35331a3 list_holiday#09f7fc4e list_hrms_branch#d7d9c5d2 list_journal#61cb2bcc list_purchase_invoice#522dd8fa list_purchase_order#d9173f70 list_sales_creditnote#a436c5e6 list_sales_invoice#c3fb0e30 list_sales_quote#bdc65647 list_sales_receipt#f5b87a86 list_voucher#77a4e6b7 no_salary_setup_list#f39321c6 payslip_download_link#2e94a059 proceed_to_file_gst#0bb6c238 review_payroll#37a4dc81 run_payroll#6a2b821a salary_setup#a2778117 send_email_notification#cdb81f90 track_return_status#d7a34f5d update_catalog#4303c56b update_contact#b7bcc2f4 update_employee#0288b43e update_journal#f0eebe43 update_purchase_invoice#01b3b799 update_purchase_order#3a083c38 update_sales_creditnote#540f256c update_sales_invoice#e38dd6af update_sales_quote#bc6596af update_sales_receipt#3411d1c9 update_voucher#c8127a3d verify_gst_connection_otp#418ee274 verify_gstr1_file_return_evc_otp#84585149
 = 9ef20945 count_bi_dashboards#32497de6 count_bi_tools#32497de6 count_check_settings#32497de6 count_compliance_settings#32497de6 count_custom_data_types#32497de6 count_data_assets#32497de6 count_data_checks#32497de6 count_data_flows#32497de6 count_data_observability_settings#32497de6 count_data_pipelines#32497de6 count_data_products#32497de6 count_data_reconciliations#32497de6 count_data_security_identities#32497de6 count_data_security_issues#32497de6 count_data_security_scans#32497de6 count_data_security_settings#32497de6 count_data_store_access_entries#32497de6 count_data_store_findings#32497de6 count_data_stores#32497de6 count_labels#32497de6 count_monitors#32497de6 count_on_call_duty_policies#32497de6 count_residency_rules#32497de6 count_security_case_evidence#32497de6 count_security_case_notes#32497de6 count_security_case_priorities#32497de6 count_security_case_statuses#32497de6 count_security_case_tasks#32497de6 count_security_cases#32497de6 count_security_detections#32497de6 count_security_playbooks#32497de6 count_status_pages#32497de6 count_teams#32497de6 count_warehouse_jobs#32497de6 create_bi_dashboard#a95f5222 create_bi_tool#65d37151 create_check_setting#a4a92c3d create_compliance_setting#fe485585 create_custom_data_type#794b650f create_data_asset#db85b490 create_data_check#5925b506 create_data_flow#a95f5222 create_data_observability_setting#b50ea083 create_data_pipeline#a95f5222 create_data_product#d087b8f1 create_data_reconciliation#cfa2fe93 create_data_security_identity#a95f5222 create_data_security_issue#a95f5222 create_data_security_scan#a95f5222 create_data_security_setting#2ae8bba5 create_data_store#a380dcc7 create_data_store_access_entry#a95f5222 create_data_store_finding#a95f5222 create_label#213b7c02 create_monitor#8e32527c create_monitor_status#15331c78 create_on_call_policy#95e3dbd8 create_residency_rule#a38e0e3e create_security_case#c7c91678 create_security_case_evidence#68fc5377 create_security_case_note#43a323de create_security_case_priority#d8ba501d create_security_case_status#33280d33 create_security_case_task#2677a410 create_security_detection#a95f5222 create_security_playbook#c1401832 create_status_page#c23fd242 create_team#766fb987 create_warehouse_job#a95f5222 delete_bi_dashboard#9a46c0d7 delete_bi_tool#9a46c0d7 delete_check_setting#9a46c0d7 delete_compliance_setting#9a46c0d7 delete_custom_data_type#9a46c0d7 delete_data_asset#9a46c0d7 delete_data_check#9a46c0d7 delete_data_flow#9a46c0d7 delete_data_observability_setting#9a46c0d7 delete_data_pipeline#9a46c0d7 delete_data_product#9a46c0d7 delete_data_reconciliation#9a46c0d7 delete_data_security_identity#9a46c0d7 delete_data_security_issue#9a46c0d7 delete_data_security_scan#9a46c0d7 delete_data_security_setting#9a46c0d7 delete_data_store#9a46c0d7 delete_data_store_access_entry#9a46c0d7 delete_data_store_finding#9a46c0d7 delete_label#9a46c0d7 delete_monitor#9a46c0d7 delete_on_call_policy#9a46c0d7 delete_residency_rule#9a46c0d7 delete_security_case#9a46c0d7 delete_security_case_evidence#9a46c0d7 delete_security_case_note#9a46c0d7 delete_security_case_priority#9a46c0d7 delete_security_case_status#9a46c0d7 delete_security_case_task#9a46c0d7 delete_security_detection#9a46c0d7 delete_security_playbook#9a46c0d7 delete_status_page#9a46c0d7 delete_team#9a46c0d7 delete_warehouse_job#9a46c0d7 get_bi_dashboard#fa467b5c get_bi_tool#da580c9a get_check_setting#14873568 get_compliance_setting#14873568 get_custom_data_type#bf6af1a4 get_data_asset#52ac97b7 get_data_check#66609c35 get_data_flow#d991fd4b get_data_observability_setting#14873568 get_data_pipeline#f955532d get_data_product#3aa45dd2 get_data_reconciliation#424c2e52 get_data_security_identity#d991fd4b get_data_security_issue#c7bd2ae1 get_data_security_scan#a106de56 get_data_security_setting#ea4f8c36 get_data_store#f81ae920 get_data_store_access_entry#14873568 get_data_store_finding#bad46fee get_label#14873568 get_monitor#db5fdcf5 get_monitor_status#14873568 get_on_call_policy#0bae97b1 get_residency_rule#32316fcb get_security_case#8cbb7f4f get_security_case_evidence#174880bb get_security_case_note#14873568 get_security_case_priority#14873568 get_security_case_status#14873568 get_security_case_task#14873568 get_security_detection#15dcd5c6 get_security_playbook#c555eac7 get_status_page#2954d2cd get_team#0bae97b1 get_warehouse_job#5f5a9b47 list_bi_dashboards#fb787203 list_bi_tools#848f47ad list_check_settings#f5956af6 list_compliance_settings#f5956af6 list_custom_data_types#9e927c60 list_data_assets#2b90fcde list_data_checks#9526fb25 list_data_flows#c1dbecb2 list_data_observability_settings#f5956af6 list_data_pipelines#39c2f23e list_data_products#be13b21e list_data_reconciliations#9ae0d614 list_data_security_identities#c1dbecb2 list_data_security_issues#875e8278 list_data_security_scans#5e482e8e list_data_security_settings#63506a24 list_data_store_access_entries#f5956af6 list_data_store_findings#c9935898 list_data_stores#1dc01ddc list_labels#f5956af6 list_monitor_statuses#f5956af6 list_monitors#ee89fb99 list_on_call_duty_policies#e6e01b69 list_residency_rules#62bd34a2 list_security_case_evidence#e26050f7 list_security_case_notes#f5956af6 list_security_case_priorities#f5956af6 list_security_case_statuses#f5956af6 list_security_case_tasks#f5956af6 list_security_cases#74e147fd list_security_detections#e24c1711 list_security_playbooks#3b592eda list_status_pages#6103bc99 list_teams#e6e01b69 list_warehouse_jobs#40ac33c7 update_bi_tool#e6b6a262 update_check_setting#36da06b1 update_compliance_setting#46b2397c update_custom_data_type#cb272924 update_data_asset#94c4759c update_data_check#e81b06ec update_data_observability_setting#9a4e4c3d update_data_pipeline#f99e07be update_data_product#55b889d2 update_data_reconciliation#333767aa update_data_security_issue#baa9f0b5 update_data_security_setting#6f21ebdc update_data_store#48ca0b6a update_data_store_finding#46301bd3 update_label#b79968fd update_monitor#b4f73c97 update_on_call_policy#010a42c7 update_residency_rule#160de35d update_security_case#65fdd22c update_security_case_evidence#32d935f3 update_security_case_note#f8c5ddad update_security_case_priority#0ba3a2a0 update_security_case_status#b12e9bf0 update_security_case_task#80dc74cd update_security_playbook#40581a49 update_status_page#fab41772 update_team#1ef76005
 = 9f0c4635 lookup_medical_code#3e2abe38 search_medical_codes#57bc7c8c
@@ -53574,6 +53575,7 @@ atlastrading.it	bb34c1bd
 atlastrax.com	bb34c1bd
 atlbrick.com	37007769
 atlcproduction.myshopify.com	a9af6443
+atldiesel.com	da39a3ee
 atletica.de	37007769
 atleticodallasyouth.myshopify.com	a9af6443
 atletikka.com	bb34c1bd
@@ -54094,6 +54096,7 @@ autoinstruct.com.au	bb34c1bd
 autoketing-currency.myshopify.com	a9af6443
 autoketing-sales-pop.myshopify.com	a9af6443
 autoknitter.com	bb34c1bd
+autoledtech.com	da39a3ee
 autologuedesign.com	da39a3ee
 automagicmx.myshopify.com	a9af6443
 automatedclientsystem.myshopify.com	a9af6443
@@ -54407,6 +54410,7 @@ awesomeauslan.com.au	bb34c1bd
 awesomediecast.com	37007769
 awesomejupitershopquality.myshopify.com	61e64875
 awesomeshoes.com	da39a3ee
+awesure.co	da39a3ee
 awful-cloth.myshopify.com	a9af6443
 awful-tears.myshopify.com	a9af6443
 awidy.com	da39a3ee
@@ -79092,6 +79096,7 @@ expertmarketresearch.com	7bb3a1b1
 expertphotography.com	30b48dc8
 experts4.myshopify.com	a9af6443
 experttrucks.ie	bb34c1bd
+expireddomains.com	91bcbe90
 expiry-inventory-tracker.myshopify.com	61e64875
 explodinggalaxies.myshopify.com	a9af6443
 explodingkittens.com	b1550f0a
@@ -80795,6 +80800,7 @@ fieldnotesshop.myshopify.com	a9af6443
 fieldofarmortanks.com	da39a3ee
 fields-of-fiber.myshopify.com	a9af6443
 fields-stations.myshopify.com	a9af6443
+fieldsheer.com	da39a3ee
 fieldsofgreenforall.org.za	bb34c1bd
 fieldsofmistria.shop	bb34c1bd
 fieldstonehomes.com	f6a71786
@@ -103183,7 +103189,7 @@ licentepc.ro	da39a3ee
 licentiepromo.be	bb34c1bd
 lichcards.nl	4479a458
 lichenwoodgames.myshopify.com	a9af6443
-lichess.org	5eafadcd
+lichess.org	9ecdd695
 lichtbild.com	da39a3ee
 lichttechnik24.de	4479a458
 liciabeads.myshopify.com	a9af6443
@@ -108894,6 +108900,7 @@ meetlocks-bike-rider-accesories-store.myshopify.com	a9af6443
 meetonetrike.com	da39a3ee
 meetsupplyjet.com	bb34c1bd
 meetup.com	579dec2b
+meewancollection.pk	da39a3ee
 mefiberoptic.com	bb34c1bd
 mefirstliving.myshopify.com	a9af6443
 mefishwildlife.myshopify.com	a9af6443
@@ -114530,6 +114537,7 @@ naturalstoneconsulting.co.uk	bb34c1bd
 naturalstonetiles.com.au	bb34c1bd
 naturaltech-global.myshopify.com	a9af6443
 naturaltein.in	4479a458
+naturalvitality.com	da39a3ee
 naturalwartfix.myshopify.com	a9af6443
 naturalwaxstore.myshopify.com	a9af6443
 naturalweigh.co.uk	bb34c1bd
@@ -116523,6 +116531,7 @@ notationcentral.com	bb34c1bd
 notbranded.com	37007769
 notbranded.de	37007769
 notbranded.it	da39a3ee
+notch.io	da39a3ee
 notdmerch.myshopify.com	a9af6443
 notdrones.com	4479a458
 notebooktherapy.com	4479a458
@@ -116618,7 +116627,6 @@ novaplas.com.au	bb34c1bd
 novaquantifyhealth.com	da39a3ee
 novareels.com	bb34c1bd
 novarelibrary.com	bb34c1bd
-novarioficial.com	4479a458
 novastarrnelsonshop.myshopify.com	a9af6443
 novastoretienda.myshopify.com	a9af6443
 novasub.com	bb34c1bd
@@ -118026,6 +118034,7 @@ omam-uk.myshopify.com	a9af6443
 omamoriyasan.myshopify.com	a9af6443
 omanimalsupplies.myshopify.com	a9af6443
 omanmobility.com	bb34c1bd
+omarabrand.com	da39a3ee
 omax3m.myshopify.com	a9af6443
 omaze.co.uk	4479a458
 omaze.de	4479a458
@@ -120673,6 +120682,7 @@ password-protected-pages.myshopify.com	a9af6443
 past-present-science-and-nature-store.myshopify.com	a9af6443
 pastaevangelists.com	da39a3ee
 pastcart.com	bb34c1bd
+pastclimate.com	da39a3ee
 pastef-usa-store.myshopify.com	a9af6443
 pasteiners.com	bb34c1bd
 pastel-pixels.myshopify.com	a9af6443
@@ -136878,6 +136888,7 @@ smartphonesnairobi.co.ke	bb34c1bd
 smartphonevrij-opgroeien-nederland.myshopify.com	a9af6443
 smartpicksworld.com	da39a3ee
 smartpress.com	f9b0fb9c
+smartpressshopping.com.br	da39a3ee
 smartpunk.com	da39a3ee
 smartrecruiters.com	f039f727
 smartregalia.com	bb34c1bd
@@ -138468,6 +138479,7 @@ speechlanguageillustrated.co.nz	bb34c1bd
 speechware-store.myshopify.com	a9af6443
 speechymusings.com	bb34c1bd
 speed-academy.myshopify.com	a9af6443
+speed-engineering.com	4479a458
 speed-of-light-3246.myshopify.com	a9af6443
 speed-skating-canada-patinage-de-vitesse-canada.myshopify.com	a9af6443
 speedandkulture.myshopify.com	a9af6443
@@ -151275,6 +151287,7 @@ united-vintage.com	8b50d914
 united-way-winnipeg.myshopify.com	a9af6443
 united.com	65362587
 united4respect.myshopify.com	a9af6443
+unitedbyblue.com	8b50d914
 unitedequipment.com.au	bb34c1bd
 unitedesd.com	bb34c1bd
 unitedfiltration.com	bb34c1bd
@@ -156675,7 +156688,6 @@ wiscorusticroots.myshopify.com	a9af6443
 wisdom-7392.myshopify.com	a9af6443
 wisdom-cafe.myshopify.com	a9af6443
 wisdom-wear-by-ameera.myshopify.com	a9af6443
-wisdomdentalsupply.com	8b50d914
 wisdomisyours.co.nz	bb34c1bd
 wise-arms.myshopify.com	a9af6443
 wise-woman-wellness-llc.myshopify.com	a9af6443
@@ -156977,6 +156989,7 @@ wonderlandbookshop.co.uk	bb34c1bd
 wonderlandbylilian.com	4479a458
 wonderlandceramics.myshopify.com	a9af6443
 wonderlandgeekery.myshopify.com	a9af6443
+wonderme.com	da39a3ee
 wondermural.com	4479a458
 wondernoah.com	da39a3ee
 wonderoral.com	da39a3ee
