@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: bd36f563cfcb4937d2e12ad6824d95314e005e871307046c51e5479ee64a9f28
-// 103 capabilities, 1098 providers, 6893 typed functions, 20 refused.
+// Manifest version: 64f91bef5d5bdb015a50c01b58c1bb1f7337adc4a1abf8d53a6ca194e9478bf8
+// 103 capabilities, 1098 providers, 6895 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -69350,6 +69350,16 @@ interface GoteamupBooking {
   class: GoteamupClass | null; // The booked class.
 }
 
+interface GoteamupMyMembership {
+  id: string;
+  name: string | null;
+  status: string | null; // The site's own status label, verbatim.
+  startsAt: string | null;
+  endsAt: string | null;
+  sessionsUsed: number | null;
+  sessionsRemaining: number | null;
+}
+
 interface GoteamupEligibility {
   eligible: boolean;
   reason: string | null; // Why not, in the site's own words — null when eligible or when the site gave no reason.
@@ -69427,6 +69437,18 @@ interface GoteamupWaitlistResult {
      * booked class. Pauses the run for the caller to sign in at goteamup.com.
      */
     listMyBookings(studio: string | number, opts?: ConnectionOption): Promise<{ bookings: GoteamupBooking[]; warnings: string[] }>;
+
+    /**
+     * Signed in: the caller's own memberships and class packs at one studio, with status, dates
+     * and sessions used and left. Pauses the run for the caller to sign in at goteamup.com.
+     */
+    listMyMemberships(studio: string | number, opts?: ConnectionOption): Promise<{ memberships: GoteamupMyMembership[]; warnings: string[] }>;
+
+    /**
+     * Signed in: sessions used and left on one of the caller's memberships, by the id
+     * listMyMemberships returned. Pauses the run for the caller to sign in at goteamup.com.
+     */
+    getMyMembershipUsage(studio: string | number, membershipId: string | number, opts?: ConnectionOption): Promise<GoteamupMyMembership>;
 
     /**
      * Signed in: the caller's own customer profile at one studio — name, email, phone. Pauses the

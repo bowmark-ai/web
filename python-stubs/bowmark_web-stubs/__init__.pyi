@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: bd36f563cfcb4937d2e12ad6824d95314e005e871307046c51e5479ee64a9f28
-# 103 capabilities, 1098 providers, 6865 typed functions, 20 refused.
+# Manifest version: 64f91bef5d5bdb015a50c01b58c1bb1f7337adc4a1abf8d53a6ca194e9478bf8
+# 103 capabilities, 1098 providers, 6867 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -45352,6 +45352,19 @@ Prv_goteamup_classes_GoteamupBooking_Out = TypedDict(
     "class": Prv_goteamup_classes_GoteamupClass_Out | None,
     },
 )
+
+class Prv_goteamup_classes_listMyMemberships_return_Out(TypedDict):
+    memberships: list[Prv_goteamup_classes_GoteamupMyMembership_Out]
+    warnings: list[str]
+
+class Prv_goteamup_classes_GoteamupMyMembership_Out(TypedDict):
+    id: str
+    name: str | None
+    status: str | None
+    startsAt: str | None
+    endsAt: str | None
+    sessionsUsed: float | None
+    sessionsRemaining: float | None
 
 class Prv_goteamup_classes_GoteamupMyProfile_Out(TypedDict):
     id: str
@@ -130731,6 +130744,17 @@ class Prv_goteamup_classes(Protocol):
     async def listMyBookings(self, studio: str | float, opts: ConnectionOption | None = None, /) -> Prv_goteamup_classes_listMyBookings_return_Out:
         """Signed in: the caller's own class bookings at one studio, each with its status and the
         booked class. Pauses the run for the caller to sign in at goteamup.com.
+        """
+
+    async def listMyMemberships(self, studio: str | float, opts: ConnectionOption | None = None, /) -> Prv_goteamup_classes_listMyMemberships_return_Out:
+        """Signed in: the caller's own memberships and class packs at one studio, with status,
+        dates and sessions used and left. Pauses the run for the caller to sign in at
+        goteamup.com.
+        """
+
+    async def getMyMembershipUsage(self, studio: str | float, membershipId: str | float, opts: ConnectionOption | None = None, /) -> Prv_goteamup_classes_GoteamupMyMembership_Out:
+        """Signed in: sessions used and left on one of the caller's memberships, by the id
+        listMyMemberships returned. Pauses the run for the caller to sign in at goteamup.com.
         """
 
     async def getMyProfile(self, studio: str | float, opts: ConnectionOption | None = None, /) -> Prv_goteamup_classes_GoteamupMyProfile_Out:

@@ -1,5 +1,5 @@
 {
-  "version": "bd36f563cfcb4937d2e12ad6824d95314e005e871307046c51e5479ee64a9f28",
+  "version": "64f91bef5d5bdb015a50c01b58c1bb1f7337adc4a1abf8d53a6ca194e9478bf8",
   "units": {
     "address_validation": {
       "defs": {
@@ -97021,6 +97021,87 @@
             "optional": true
           }
         ],
+        "listMyMemberships": [
+          {
+            "name": "studio",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "number"
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getMyMembershipUsage": [
+          {
+            "name": "studio",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "number"
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "membershipId",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "number"
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "getMyProfile": [
           {
             "name": "studio",
@@ -97314,24 +97395,26 @@
         ]
       },
       "digests": {
-        "findStudio": "0af8b8e602dcc0c2",
-        "getStudio": "8fecc204d2b9d8cd",
-        "listSchedule": "7f0d8adf5353bfce",
-        "getClass": "687b634962902a13",
-        "listClassTypes": "b939aa5c43622414",
-        "listMemberships": "40d274c394be00c4",
-        "getMembership": "80f9865bc95703b2",
-        "listVenues": "12c06a5c348705f8",
-        "listInstructors": "e47129ad8d531a1e",
-        "listMyBookings": "ea19e588b0a0fe7f",
-        "getMyProfile": "28010bf847dd110e",
-        "checkBookingEligibility": "ab0fd6e65c74668a",
-        "bookClass": "0fe29a22594eb524",
-        "cancelClass": "db05c78246a90b9c",
-        "joinWaitlist": "49decdffd0244126",
-        "leaveWaitlist": "d2b7a867b5aaebbb",
-        "signup": "aa9cbee65850a27f",
-        "confirmSignup": "3f547e3d9b179a5a"
+        "findStudio": "c47f4e2d92e8b439",
+        "getStudio": "533de0e6599f351f",
+        "listSchedule": "bf10752637a921a3",
+        "getClass": "9e57aedc2c648ed6",
+        "listClassTypes": "e96d32a98fd02085",
+        "listMemberships": "c0d75bab23dd604e",
+        "getMembership": "2187176dba7e3f64",
+        "listVenues": "02c980b64373ea04",
+        "listInstructors": "76516f5241260320",
+        "listMyBookings": "156871d029d4ca01",
+        "listMyMemberships": "3ac5db1bc702715d",
+        "getMyMembershipUsage": "17752c5964e3e424",
+        "getMyProfile": "3cd5f816558ca778",
+        "checkBookingEligibility": "26f66c204f1d8500",
+        "bookClass": "f2181f39be776a81",
+        "cancelClass": "c72d4dd1ba2cbe1f",
+        "joinWaitlist": "e7e6e295623b3ad0",
+        "leaveWaitlist": "32d364db9ced500b",
+        "signup": "a8dd1abe2adc8d8e",
+        "confirmSignup": "6609f11829a33e93"
       }
     },
     "providers.grainger": {
