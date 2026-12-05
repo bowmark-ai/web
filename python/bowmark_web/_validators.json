@@ -1,5 +1,5 @@
 {
-  "version": "f5c762fd76e3d37ec18889d4c8ec2640f6f73ac83d96199af8ec19376758c4fc",
+  "version": "d959453d85fc7cf71fc97ebac436a5dfc7e37b129f6c47fb023a5ea278df3e26",
   "units": {
     "address_validation": {
       "defs": {
@@ -4019,8 +4019,8 @@
         ]
       },
       "digests": {
-        "search": "fd874e75805dc46c",
-        "atCompany": "ea2c0de35f91966c"
+        "search": "5284ca9dd8feabdc",
+        "atCompany": "b0d1fef56f03f064"
       }
     },
     "kenya_fuel_prices": {
@@ -24150,6 +24150,24 @@
             "optional": false
           }
         ],
+        "getLoyaltyAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -24170,10 +24188,11 @@
         ]
       },
       "digests": {
-        "searchLocations": "f06d45d956c23808",
-        "getLocation": "5da1c23d2610b658",
-        "signup": "c5c8f08d3a7517c2",
-        "confirmSignup": "9a20d3c825298b91"
+        "searchLocations": "96b0063c20426b3d",
+        "getLocation": "2beac16a3a6e2da6",
+        "getLoyaltyAccount": "ebfb9bd6d83ce71d",
+        "signup": "f9d0aa899a2f9e39",
+        "confirmSignup": "c903e456a0036a7f"
       }
     },
     "providers.avocatparis_org": {
@@ -122341,6 +122360,9 @@
             "optional": false
           }
         ],
+        "listTvChannels": [],
+        "listSimuls": [],
+        "listLiveStreamers": [],
         "listTeamTournaments": [
           {
             "name": "args",
@@ -122484,30 +122506,33 @@
         ]
       },
       "digests": {
-        "getUserPerformance": "eb4fd6283b90de10",
-        "getUserActivity": "cbb365675252cce2",
-        "getCloudEval": "42e4f35bf70cbc92",
-        "exploreMastersOpening": "00f0bfe959e0bc3b",
-        "getTablebase": "814e28d427d67d8e",
-        "listTournaments": "2a5e8f2b4547f577",
-        "getTournament": "2211181d49b4d6a3",
-        "getTournamentResults": "2966d39916c206a5",
-        "searchTeams": "ac01cd4fd1eff687",
-        "listTeamTournaments": "a9de95bc44f76a0c",
-        "getSwissTournament": "a6f7f6ab0981e8e1",
-        "getTeam": "38899ee95276b8e3",
-        "getRandomPuzzle": "a722a397867a448f",
-        "getPuzzle": "47a3c56ea1324aca",
-        "getCurrentGame": "80e725d355b7010d",
-        "getOnlineStatus": "98b20f638bbdb7f3",
-        "getUserRatingHistory": "b87545465b3a34d9",
-        "listUserGames": "ab44e7436f7f2703",
-        "searchPlayers": "dd77598a93b7ceeb",
-        "getUser": "18c4cec0b0b7a738",
-        "topPlayers": "12ef49490d3a7392",
-        "exportGame": "54087e55eaec0a7f",
-        "getDailyPuzzle": "102e51b3c381ba45",
-        "getCrosstable": "95d7a5d10619126a"
+        "getUserPerformance": "1dc29d11b5393328",
+        "getUserActivity": "4de415106a78cd9e",
+        "getCloudEval": "4220152cb9b56a2a",
+        "exploreMastersOpening": "ad51028e461732d3",
+        "getTablebase": "c9519fbdb078b5fd",
+        "listTournaments": "7f9bd480fa7aa5d1",
+        "getTournament": "9af58ee0a156fc35",
+        "getTournamentResults": "11a89b46a90bac10",
+        "searchTeams": "510c0e00ba409c0e",
+        "listTvChannels": "855c31420027a5dc",
+        "listSimuls": "4d21b2db31f749d7",
+        "listLiveStreamers": "889ad410a2f7aaa5",
+        "listTeamTournaments": "c662a9625be14105",
+        "getSwissTournament": "0bc9c74ee0d2b536",
+        "getTeam": "7366885b4508160d",
+        "getRandomPuzzle": "d73fd35d064e2b5d",
+        "getPuzzle": "02793e549a62a260",
+        "getCurrentGame": "79ecd87221582a46",
+        "getOnlineStatus": "bba0c1da0a0abcc4",
+        "getUserRatingHistory": "4f1342ab37797348",
+        "listUserGames": "e241d819e0be7043",
+        "searchPlayers": "871add9a448dd1a6",
+        "getUser": "0361fdfd0bde87f3",
+        "topPlayers": "7e54d0f45f121dde",
+        "exportGame": "ead2376d5725ba9f",
+        "getDailyPuzzle": "3107c62f8c7acaf7",
+        "getCrosstable": "190c28b2f950274c"
       }
     },
     "providers.lime": {
@@ -212205,6 +212230,51 @@
       },
       "digests": {
         "getGroupHealthQuote": "c37fec908f101b04"
+      }
+    },
+    "providers.ukg_recruiting": {
+      "defs": {
+        "UkgRecruitingListOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxJobs",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listJobs": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "UkgRecruitingListOptions"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listJobs": "9d204df1482b59ee"
       }
     },
     "providers.ukstudenthouses": {

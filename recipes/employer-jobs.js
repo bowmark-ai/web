@@ -213,6 +213,11 @@ const DIRECTORY = [
   { name: "Samaritan Medical Center", state: "NY", url: "https://samaritanhealth.wd12.myworkdayjobs.com/shsny", verified: "2026-12-04" },
   { name: "Blythedale Children's Hospital", state: "NY", url: "https://careers-blythedale.icims.com/jobs/search", verified: "2026-12-04" },
   { name: "White Plains Hospital", state: "NY", url: "https://montefiore.wd12.myworkdayjobs.com/WP", verified: "2026-12-04" },
+  { name: "Novant Health", state: "NC", url: "https://jobs.novanthealth.org/careers-home/jobs", verified: "2026-12-05" },
+  { name: "Grand Lake Health System", state: "OH", url: "https://grandlakehealth.wd10.myworkdayjobs.com/Grandlakehealth", verified: "2026-12-05" },
+  { name: "Children's Health (Dallas)", state: "TX", url: "https://jobsearch.childrens.com", verified: "2026-12-05" },
+  { name: "Stony Brook Medicine", state: "NY", url: "https://stonybrooku.taleo.net/careersection/11external/jobsearch.ftl", verified: "2026-12-05" },
+  { name: "One Brooklyn Health", state: "NY", url: "https://careers.onebrooklynhealth.org/careers-home/jobs", verified: "2026-12-05" },
   { name: "Lee Health", state: "FL", url: "https://jobs.leehealth.org/", verified: "2026-12-04" },
   { name: "Lakeland Regional Health", state: "FL", url: "https://careers.mylrh.org/", verified: "2026-12-04" },
 ];

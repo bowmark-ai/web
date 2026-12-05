@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: f5c762fd76e3d37ec18889d4c8ec2640f6f73ac83d96199af8ec19376758c4fc
-// 103 capabilities, 1097 providers, 6879 typed functions, 20 refused.
+// Manifest version: d959453d85fc7cf71fc97ebac436a5dfc7e37b129f6c47fb023a5ea278df3e26
+// 103 capabilities, 1098 providers, 6884 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -3329,7 +3329,7 @@ interface CompanyJob {
   id: string | null;
   shift: string[]; // shifts the title or department names: "day" | "night" | "evening" | "rotating" | "weekend" | "prn" | "part-time"; [] when none
   requiresAccountToApply: boolean | null; // true for Workday and Taleo apply links; null when the posting does not say, never false
-  source: string; // which ATS: "greenhouse" | "lever" | "ashby" | "workable" | "smartrecruiters" | "recruitee" | "workday" | "teamtailor" | "bamboohr" | "rippling" | "personio" | "breezyhq" | "phenom" | "taleo" | "icims" | "oracle_recruiting" | "jibe" | "healthcaresource" | "radancy" | "infor_cloudsuite"
+  source: string; // which ATS: "greenhouse" | "lever" | "ashby" | "workable" | "smartrecruiters" | "recruitee" | "workday" | "teamtailor" | "bamboohr" | "rippling" | "personio" | "breezyhq" | "phenom" | "taleo" | "icims" | "oracle_recruiting" | "jibe" | "healthcaresource" | "radancy" | "infor_cloudsuite" | "ukg_recruiting"
 }
 
 interface CompanyJobsResult {
@@ -18414,9 +18414,24 @@ interface AvisLocationDetail extends AvisLocationRow {
   locationVehicleCategory: string | null;
 }
 
+interface AvisLoyaltyAccount {
+  programName: string;
+  memberNumber: string | null; // The Avis Wizard number (profileNumber).
+  membershipStatus: string | null; // Avis's own label, e.g. "My Avis Member".
+  enrolledInPoints: boolean; // Whether the member has opted in to Avis Preferred points.
+  pointsBalance: number | null; // Null when the member has not opted in to points.
+  pointsUnit: string;
+  pointsExpiration: string | null;
+  pointsExpirationRule: string;
+  eliteStatus: string | null;
+  nextTier: string | null;
+  progressToNextTier: { unit: string | null; current: number | null; required: number | null } | null;
+}
+
   /**
    * Car rental — availability search, existing-reservation lookup and location directory on
-   * avis.com. searchLocations and getLocation are live; the rest are stubs.
+   * avis.com. searchLocations, getLocation and the signed-in getLoyaltyAccount are live; the
+   * rest are stubs.
    */
   interface Unit {
     /**
@@ -18438,6 +18453,15 @@ interface AvisLocationDetail extends AvisLocationRow {
      * self-service kiosk, corporate, free pickup, truck, Avis First).
      */
     getLocation(args: AvisGetLocationArgs): Promise<AvisLocationDetail>;
+
+    /**
+     * Reads the signed-in caller's own Avis account: Wizard number (memberNumber), membership
+     * status, whether the member has opted in to Avis Preferred points, and the points balance,
+     * tier and progress when they have. A member who has not opted in returns enrolledInPoints
+     * false and a null balance, never a guessed 0. The caller signs in through the relay or a
+     * persona signup.
+     */
+    getLoyaltyAccount(opts?: ConnectionOption): Promise<AvisLoyaltyAccount>;
 
     /**
      * Makes a NEW Avis account with the person's own email and password, in a session. Pauses with
@@ -86727,6 +86751,40 @@ interface LichessSwiss {
   players: number;
 }
 
+interface LichessTvChannel {
+  channel: string;
+  player: string;
+  title: string | null;
+  rating: number | null;
+  color: string | null;
+  gameId: string;
+  url: string;
+}
+
+interface LichessSimul {
+  id: string;
+  url: string;
+  name: string;
+  host: string;
+  hostTitle: string | null;
+  hostRating: number | null;
+  variants: string[];
+  applicants: number;
+  pairings: number;
+  startedAt: string | null;
+}
+
+interface LichessStreamer {
+  username: string;
+  title: string | null;
+  service: string | null;
+  status: string | null;
+  lang: string | null;
+  streamerName: string | null;
+  headline: string | null;
+  channelUrl: string | null;
+}
+
 interface TeamTournamentsArgs {
   id: string;
   limit?: number;
@@ -86848,6 +86906,24 @@ interface LichessActivityDay {
      * count. Pass a result's id to getTeam.
      */
     searchTeams(args: SearchTeamsArgs): Promise<{ teams: LichessTeam[]; page: number; nextPage: number | null }>;
+
+    /**
+     * The games on Lichess TV right now, one per channel (best, bullet, blitz, rapid, classical,
+     * variants, bots), with the player on show, rating and game id.
+     */
+    listTvChannels(): Promise<{ channels: LichessTvChannel[] }>;
+
+    /**
+     * Lichess simultaneous exhibitions: pending, open for entry, running and finished, each with
+     * its host, variants and player counts.
+     */
+    listSimuls(): Promise<{ pending: LichessSimul[]; created: LichessSimul[]; started: LichessSimul[]; finished: LichessSimul[] }>;
+
+    /**
+     * Lichess streamers live on Twitch or YouTube right now, with stream title, language and
+     * channel link.
+     */
+    listLiveStreamers(): Promise<{ streamers: LichessStreamer[] }>;
 
     /**
      * A Lichess team's arena and Swiss tournaments, newest first (default 20 of each, max 50).
@@ -146951,6 +147027,49 @@ interface UhcSmallbusinessQuote {
      * array, and that is a real answer, not a failure.
      */
     getGroupHealthQuote(zip: string, employeeCount: number): Promise<UhcSmallbusinessQuote>;
+  }
+}
+
+declare namespace BowmarkProvider_ukg_recruiting {
+  // ── UKG Pro Recruiting job boards — the unit's own declarations, verbatim ──
+interface UkgRecruitingJob {
+  id: string; // the opportunity's own id (a GUID)
+  requisition: string | null; // the employer's number, e.g. "NURSE004735"
+  title: string;
+  location: string | null; // e.g. "Meadville, PA"
+  category: string | null; // e.g. "NURSING"
+  workType: string | null; // "Full time" or "Part time"
+  postedAt: string | null; // ISO day, e.g. "2026-12-04"
+  url: string; // the posting's own page
+}
+
+interface UkgRecruitingBoard {
+  boardUrl: string; // the board's own page
+  total: number; // jobs the board holds for the query
+  jobs: UkgRecruitingJob[];
+  warnings: string[];
+}
+
+interface UkgRecruitingListOptions {
+  query?: string; // the board's fuzzy keyword filter; also returns near titles
+  maxJobs?: number; // default 200, at most 1000
+}
+
+  /**
+   * Open jobs on an employer's UKG Pro Recruiting (UltiPro) job board
+   * (recruiting.ultipro.com/{tenant}/JobBoard/{guid}, e.g. Meadville Medical Center, Indiana
+   * Regional Medical Center) — title, location, category, full/part time, posted day and posting
+   * link, live off the board's own JSON search, with its keyword filter.
+   */
+  interface Unit {
+    /**
+     * Open jobs on one UKG Pro Recruiting job board, live, until `maxJobs` (default 200, at most
+     * 1000), 50 a request. `company` is the board URL
+     * ("https://recruiting.ultipro.com/MEA1004MEVM/JobBoard/d561e1d3-aa5e-4c1b-bcf5-5319c6abdcac");
+     * `query` is the board's fuzzy keyword filter (it also returns near titles). `total` is the
+     * board's own count for the query. Throws, caller-fixable, when the URL names no board.
+     */
+    listJobs(company: string, options: UkgRecruitingListOptions): Promise<UkgRecruitingBoard>;
   }
 }
 
@@ -638107,6 +638226,7 @@ interface BowmarkProviders {
   uhaul: BowmarkProvider_uhaul.Unit;
   uhc_directory: BowmarkProvider_uhc_directory.Unit;
   uhc_smallbusiness: BowmarkProvider_uhc_smallbusiness.Unit;
+  ukg_recruiting: BowmarkProvider_ukg_recruiting.Unit;
   ukstudenthouses: BowmarkProvider_ukstudenthouses.Unit;
   ulrichlifestyle: BowmarkProvider_ulrichlifestyle.Unit;
   ultimate_guitar: BowmarkProvider_ultimate_guitar.Unit;

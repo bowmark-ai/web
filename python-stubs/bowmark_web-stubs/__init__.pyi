@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: f5c762fd76e3d37ec18889d4c8ec2640f6f73ac83d96199af8ec19376758c4fc
-# 103 capabilities, 1097 providers, 6851 typed functions, 20 refused.
+# Manifest version: d959453d85fc7cf71fc97ebac436a5dfc7e37b129f6c47fb023a5ea278df3e26
+# 103 capabilities, 1098 providers, 6856 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -11554,6 +11554,24 @@ class Prv_avis_AvisLocationDetail_Out_holidays_item_Out(TypedDict):
 class Prv_avis_AvisLocationDetail_Out_associatedLocation_u0_Out(TypedDict):
     mnemonic: str | None
     name: str | None
+
+class Prv_avis_AvisLoyaltyAccount_Out(TypedDict):
+    programName: str
+    memberNumber: str | None
+    membershipStatus: str | None
+    enrolledInPoints: bool
+    pointsBalance: float | None
+    pointsUnit: str
+    pointsExpiration: str | None
+    pointsExpirationRule: str
+    eliteStatus: str | None
+    nextTier: str | None
+    progressToNextTier: Prv_avis_AvisLoyaltyAccount_Out_progressToNextTier_u0_Out | None
+
+class Prv_avis_AvisLoyaltyAccount_Out_progressToNextTier_u0_Out(TypedDict):
+    unit: str | None
+    current: float | None
+    required: float | None
 
 class Prv_avis_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -56682,6 +56700,49 @@ class Prv_lichess_LichessTeam_Out(TypedDict):
     leader: str | None
     leaders: list[str]
 
+class Prv_lichess_listTvChannels_return_Out(TypedDict):
+    channels: list[Prv_lichess_LichessTvChannel_Out]
+
+class Prv_lichess_LichessTvChannel_Out(TypedDict):
+    channel: str
+    player: str
+    title: str | None
+    rating: float | None
+    color: str | None
+    gameId: str
+    url: str
+
+class Prv_lichess_listSimuls_return_Out(TypedDict):
+    pending: list[Prv_lichess_LichessSimul_Out]
+    created: list[Prv_lichess_LichessSimul_Out]
+    started: list[Prv_lichess_LichessSimul_Out]
+    finished: list[Prv_lichess_LichessSimul_Out]
+
+class Prv_lichess_LichessSimul_Out(TypedDict):
+    id: str
+    url: str
+    name: str
+    host: str
+    hostTitle: str | None
+    hostRating: float | None
+    variants: list[str]
+    applicants: float
+    pairings: float
+    startedAt: str | None
+
+class Prv_lichess_listLiveStreamers_return_Out(TypedDict):
+    streamers: list[Prv_lichess_LichessStreamer_Out]
+
+class Prv_lichess_LichessStreamer_Out(TypedDict):
+    username: str
+    title: str | None
+    service: str | None
+    status: str | None
+    lang: str | None
+    streamerName: str | None
+    headline: str | None
+    channelUrl: str | None
+
 class Prv_lichess_TeamTournamentsArgs_In(TypedDict):
     id: str
     limit: NotRequired[float]
@@ -96828,6 +96889,26 @@ class Prv_uhc_smallbusiness_UhcSmallbusinessPlan_Out(TypedDict):
     primaryCareVisit: str | None
     findYourDoctorUrl: str | None
 
+class Prv_ukg_recruiting_UkgRecruitingListOptions_In(TypedDict):
+    query: NotRequired[str]
+    maxJobs: NotRequired[float]
+
+class Prv_ukg_recruiting_UkgRecruitingBoard_Out(TypedDict):
+    boardUrl: str
+    total: float
+    jobs: list[Prv_ukg_recruiting_UkgRecruitingJob_Out]
+    warnings: list[str]
+
+class Prv_ukg_recruiting_UkgRecruitingJob_Out(TypedDict):
+    id: str
+    requisition: str | None
+    title: str
+    location: str | None
+    category: str | None
+    workType: str | None
+    postedAt: str | None
+    url: str
+
 class Prv_ukstudenthouses_UkshCity_Out(TypedDict):
     name: str
     slug: str
@@ -113553,7 +113634,8 @@ class Prv_avenuehealthcare(Protocol):
 
 class Prv_avis(Protocol):
     """Car rental — availability search, existing-reservation lookup and location directory on
-    avis.com. searchLocations and getLocation are live; the rest are stubs.
+    avis.com. searchLocations, getLocation and the signed-in getLoyaltyAccount are live; the
+    rest are stubs.
     """
 
     async def searchLocations(self, args: Prv_avis_AvisSearchLocationsArgs_In, /) -> list[Prv_avis_AvisLocationRow_Out]:
@@ -113573,6 +113655,14 @@ class Prv_avis(Protocol):
         holiday schedule, the after-hours sibling (`associatedLocation`), and the full set of
         service flags (24h drop-off, key drop, self-service kiosk, corporate, free pickup,
         truck, Avis First).
+        """
+
+    async def getLoyaltyAccount(self, opts: ConnectionOption | None = None, /) -> Prv_avis_AvisLoyaltyAccount_Out:
+        """Reads the signed-in caller's own Avis account: Wizard number (memberNumber), membership
+        status, whether the member has opted in to Avis Preferred points, and the points
+        balance, tier and progress when they have. A member who has not opted in returns
+        enrolledInPoints false and a null balance, never a guessed 0. The caller signs in
+        through the relay or a persona signup.
         """
 
     async def signup(self, args: Any, /) -> Prv_avis_signup_return_u0_Out | Prv_avis_signup_return_u1_Out | Prv_avis_signup_return_u2_Out | Prv_avis_signup_return_u3_Out:
@@ -135922,6 +136012,21 @@ class Prv_lichess(Protocol):
         member count. Pass a result's id to getTeam.
         """
 
+    async def listTvChannels(self, /) -> Prv_lichess_listTvChannels_return_Out:
+        """The games on Lichess TV right now, one per channel (best, bullet, blitz, rapid,
+        classical, variants, bots), with the player on show, rating and game id.
+        """
+
+    async def listSimuls(self, /) -> Prv_lichess_listSimuls_return_Out:
+        """Lichess simultaneous exhibitions: pending, open for entry, running and finished, each
+        with its host, variants and player counts.
+        """
+
+    async def listLiveStreamers(self, /) -> Prv_lichess_listLiveStreamers_return_Out:
+        """Lichess streamers live on Twitch or YouTube right now, with stream title, language and
+        channel link.
+        """
+
     async def listTeamTournaments(self, args: Prv_lichess_TeamTournamentsArgs_In, /) -> Prv_lichess_listTeamTournaments_return_Out:
         """A Lichess team's arena and Swiss tournaments, newest first (default 20 of each, max 50).
         Pass an arena id to getTournament or a swiss id to getSwissTournament.
@@ -155647,6 +155752,22 @@ class Prv_uhc_smallbusiness(Protocol):
         back with an empty `plans` array, and that is a real answer, not a failure.
         """
 
+class Prv_ukg_recruiting(Protocol):
+    """Open jobs on an employer's UKG Pro Recruiting (UltiPro) job board
+    (recruiting.ultipro.com/{tenant}/JobBoard/{guid}, e.g. Meadville Medical Center, Indiana
+    Regional Medical Center) — title, location, category, full/part time, posted day and
+    posting link, live off the board's own JSON search, with its keyword filter.
+    """
+
+    async def listJobs(self, company: str, options: Prv_ukg_recruiting_UkgRecruitingListOptions_In, /) -> Prv_ukg_recruiting_UkgRecruitingBoard_Out:
+        """Open jobs on one UKG Pro Recruiting job board, live, until `maxJobs` (default 200, at
+        most 1000), 50 a request. `company` is the board URL
+        ("https://recruiting.ultipro.com/MEA1004MEVM/JobBoard/d561e1d3-aa5e-4c1b-bcf5-5319c6abdcac");
+        `query` is the board's fuzzy keyword filter (it also returns near titles). `total` is
+        the board's own count for the query. Throws, caller-fixable, when the URL names no
+        board.
+        """
+
 class Prv_ukstudenthouses(Protocol):
     """UK Student Houses (ukstudenthouses.com) — list its cities, search the student houses let
     room by room in a city, and read one listing in full: availability, bedrooms, bathrooms
@@ -162206,6 +162327,7 @@ class BowmarkProviders(Protocol):
     uhaul: Prv_uhaul
     uhc_directory: Prv_uhc_directory
     uhc_smallbusiness: Prv_uhc_smallbusiness
+    ukg_recruiting: Prv_ukg_recruiting
     ukstudenthouses: Prv_ukstudenthouses
     ulrichlifestyle: Prv_ulrichlifestyle
     ultimate_guitar: Prv_ultimate_guitar

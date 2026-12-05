@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,566 sites, generated 2026-12-05.
+# Every website Bowmark covers and the functions it has: 156,579 sites, generated 2026-12-05.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -182,7 +182,6 @@
 = 0ea1bd65 acp_checkout#6c422dd6 api_call#5a95e375 api_catalog#3c982469 bind_payment_card#b0d5aa0f charge_saved_card#1c83fec2 create_topup_card#c6ad71fa create_topup_crypto#7bd6d782 get_pricing#b0d5aa0f register_agent#9a5f75d5
 = 0eb3fcf7 compare_versions#d247d5fc get_book_overview#fe420c86 get_church_fathers#93eb75e9 get_commentary_section#90e6ff99 get_cross_references#12a00bb3 get_matthew_henry#5ffdfc2f get_person#9626be2e get_site_help#c785703a get_strongs_detail#192181a5 get_strongs_for_verse#5aaae398 get_strongs_occurrences#d0af44d4 get_verse_text#4ac11223 get_word_origin#192181a5 keyword_search#0855db91 search_fathers#79711bab search_topic_verses#83ab1b5d
 = 0ec8ad3e find_path#da56ea70 get_artist#485f9001 get_proposal_status#c7654d9d get_release#fb642326 get_review_item#a6e2e7b1 get_scene#6cd5e3e0 list_review_assignments#a45b54f2 neighbors#d03f155c propose_edit#fa48e429 propose_new#5d9079f2 propose_profile_photo#9f2e1624 search#cadd2b2c submit_review#22143161
-= 0ed43526 getLocation searchLocations
 = 0ed4fd5e best_deals#3483f1a8 compare_prices#cd7a031a find_by_code#3a2fed16 get_guide#e9800008 get_product#cd7a031a get_toplist#e566adbb list_brands#02b6968f list_categories#137d4989 list_guides#137d4989 list_shops#a62a08f3 list_toplists#137d4989 price_history#18b47245 search_products#1257d8b3 shop_products#1dbc2281 tools#bb6f61e8
 = 0ef4adde browse_topics#4699c762 catalogue_film#0b0eb855 catalogue_related#8de2c949 catalogue_search#bd1cc754 catalogue_sync#415578e0 fetch#a7e86fbc get_article#d601da36 get_documentary#9fb32903 get_person#46985bc6 get_service_info#44a6e630 open_catalogue#17db76e9 recommend_documentaries#b61c2fb2 search#85462139 search_articles#b5c013eb search_documentaries#c1775599 search_people#d4fe0256
 = 0f2f01f5 search_nyayvidhan#bd5c6647
@@ -613,7 +612,6 @@
 = 3229194c do#ad0a796c get_doml#7a5d875f list_domls#5c38ce7e
 = 322a4c4a getBulkUploadTemplateGuide getZipFileGuide
 = 322e95c7 searchEntity
-= 323acaf3 exploreMastersOpening exportGame getCloudEval getCrosstable getCurrentGame getDailyPuzzle getOnlineStatus getPuzzle getRandomPuzzle getSwissTournament getTablebase getTeam getTournament getTournamentResults getUser getUserActivity getUserPerformance getUserRatingHistory listTeamTournaments listTournaments listUserGames searchPlayers searchTeams topPlayers
 = 32cb93f7 get_status#a6449078 list_resets#596e476a
 = 32cd642f cancel_grading_subscription#d48438bd change_grading_plan#9eff1a55 check_credits#dcc4a568 get_grade_result#9da89981 get_pricing#a6449078 grade_card#c86a4527 manage_api_billing#d48438bd register_agent#c138524e start_grading_trial#ba5dcf3c subscribe_grading#9eff1a55
 = 32d49a9e getContentMetadata getMetadataByUrls search
@@ -1159,6 +1157,7 @@
 = 5ea81b68 link___create#33f55729 link___get#02c69732 link___list#de187c87 link___update#24f679cd
 = 5ead7418 check_availability#37057069 convert_bitcoin_amount#b6cd0310 get_bitcoin_price#3809aede get_bull_guide#bcb322a2 get_price_history#87fe0967
 = 5eaddb59 advocacy-requests-create#d9c7eb1e advocacy-requests-fetch#85788c04 advocacy-requests-search#87d85184 advocacy-requests-shares#85788c04 advocacy-requests-update#8cae13d6 audio-fetch#e45cb26d audio-import#86bccbf4 audio-search#ff6ed7e8 compositions-create#e14ba834 compositions-fetch#f01729ca compositions-search#c82e2f25 compositions-update#598fb56a documents-capture#f0ca8a20 documents-fetch#937d9a71 documents-import#8897bbbb documents-preview#f0842600 documents-search#f45be9e0 fetch#0f928ff0 images-base64#5a92a3ad images-capture#0debea20 images-fetch#0d960e7d images-import#ff2c1e3c images-preview#8cb90c89 images-search#bc813320 playlists-create#5b0b6340 playlists-fetch#855e5e3a playlists-relabel#8873faee playlists-search#ed368515 playlists-update#6b4eee5c projects-create#39da2b33 projects-fetch#f5940a97 projects-items#c859cc03 projects-link#e9a716a3 projects-search#96ebaf2b projects-unlink#971b9f74 projects-update#c6158dda requests-convert#29228079 requests-create#b2076aac requests-fetch#daee545a requests-highlights#96490009 requests-keywords#bf133717 requests-responses#16243482 requests-search#55c1b003 requests-update#a905619e results-fetch#0dafc42a search#8ef93b5c syncs-create#8cb6fcf6 syncs-fetch#78430a6c syncs-search#665fba5c syncs-update#c353447e tags-apply#a0806d8f tags-remove#1b62eefe videos-details#028ca0a2 videos-fetch#749e93f4 videos-import#d78d950a videos-record#14b48366 videos-search#0b9180ab vouch-mcp-details#6579a11e workspace-branding#6579a11e workspace-details#6579a11e workspace-tags#6579a11e workspace-templates#8b5bf1ba workspace-users#6579a11e
+= 5eafadcd exploreMastersOpening exportGame getCloudEval getCrosstable getCurrentGame getDailyPuzzle getOnlineStatus getPuzzle getRandomPuzzle getSwissTournament getTablebase getTeam getTournament getTournamentResults getUser getUserActivity getUserPerformance getUserRatingHistory listLiveStreamers listSimuls listTeamTournaments listTournaments listTvChannels listUserGames searchPlayers searchTeams topPlayers
 = 5ee4030b add_app_bucket#ea3b6397 add_app_database#2e9656d4 annotate_screenshot#998e37c9 apply_fix#9f887a2c assign_app_scenario#6430b353 attach_internal_repository#8765f1c7 authenticate_tester#76974510 build_image#8834c416 call_phone#14664822 cancel_app_test_group#24e8bb58 check_image_inputs#9da5e34f check_messages#86d94669 check_walk_regression#f9c525b8 clear_walk_baseline#06e89f9d close_finding#40b31bae configure_lab_network#ab5dbdec connect_cloud_provider#69f831b8 create_app#d94c92ef create_app_from_prompt#8a3d9c30 create_app_scenario#829082b4 create_build#11517057 create_build_from_prompt#9072e3a6 create_checkpoint#e6933419 create_internal_repository#8ff118e3 create_lab#f8e1beba create_lab_node#8bdbc64f create_recipe_from_template#13cd1925 create_vm#9e56d30a delete_app_scenario#7b063aa1 delete_checkpoint#25319f25 delete_lab#3050c6a6 delete_lab_network#2b012505 delete_lab_node#ec11e6d5 delete_lab_secret#2b850c9e delete_vm#f5b3953b deliver_lab_secret#9814708f deploy_app#8849f6fe deploy_lab_services#45668ebc desktop_click#f462a10a desktop_close_tab#4a57dd28 desktop_drag#8508335e desktop_interact#3dfe80a2 desktop_key#cfc23778 desktop_listen#70f457f9 desktop_open_url#2dd0c2e7 desktop_read_region#4e72888a desktop_screenshot#f50e878d desktop_speak#11c31adf desktop_start_recording#147a43e8 desktop_stop_recording#77242bb0 desktop_type#44b0ed82 diff_walks#9bebb736 disable_app_auth#92f8bd23 disable_app_ide#c038f9ea disconnect_cloud_provider#188971be enable_app_auth#5b6f6108 enable_app_ide#ea3b6397 ensure_lab_tester#61ab4404 ensure_tester_vm#3e048a44 enumerate_dom_links#e8bcab41 finalize_build_plan#49d4df4a finish_app_test#24bda566 finish_verification_session#2fa7084f generate_lab_secret#2b850c9e get_app#cca05247 get_app_auth_status#c038f9ea get_app_build_status#55d6c77a get_app_deploy_status#ef2c302d get_app_ide_status#c038f9ea get_app_scenario#09ad4cc9 get_app_template#cc43bb0e get_app_test_group#24e8bb58 get_app_test_run#3c8ac67b get_app_walk#bcc87028 get_browser_diagnostics#5f663651 get_build#a8d11086 get_build_evidence#f72d22a5 get_build_group#353a667b get_build_status#903dbfd3 get_checkpoint#1ae3eb6d get_compute_allocation#3d11ab22 get_feature_reference#ba494e45 get_fix_intent#9d241f8f get_harness_skill#d9647a8b get_iso_download_url#6bdd509e get_lab#61d5e5ec get_lab_deployment#ec11e6d5 get_obs_package_log#9c168d22 get_obs_package_status#ab20c5ea get_pending_checkpoint#08879d63 get_platform_fix#f26b86ed get_recipe#f5821987 get_recording#db2a7377 get_test_evidence#a6b9469e get_test_results#69dbe9fc get_test_run_screenshot#0e9110a4 get_verification_session#fbba10c4 get_vm_console_url#953b0697 get_vm_hardware#b5f1c2c3 get_vm_install_status#ba1c78f5 get_walk_baseline#6e94f694 get_walk_summary#eb51c4e6 guest_command#ad7a7c90 inspect_boot_sequence#fc81a446 inspect_installed_disk#d013e15c instantiate_app_template#922ec383 iterate_app#54acf02f land_platform_fix#044fdfac list_account_env#2b9f0c47 list_app_buckets#c038f9ea list_app_databases#c038f9ea list_app_env#ea3b6397 list_app_scenarios#3405fd20 list_app_templates#04210ac5 list_app_test_runs#0e85ebd0 list_app_walks#64ead6fb list_apps#2b9f0c47 list_build_config#c7b92318 list_builds#abf0ddf4 list_checkpoints#c038f9ea list_cloud_instances#6ecd0e9c list_cloud_providers#2b9f0c47 list_fix_intents#88962bec list_internal_repositories#daea6ffc list_lab_secrets#61d5e5ec list_labs#3d11ab22 list_recipe_categories#1efbe0c4 list_recipes#3f80595b list_recordings#d58dbf0a list_test_runs#50aa5d1c list_vms#45aca441 list_walk_baselines#2b9f0c47 pause_lab#61d5e5ec pin_checkpoint#f3780a80 platform_fix_start#99e85518 prepare_harness_build#d5c6f460 propose_fix#f00b359d propose_vm_access_recovery#d61ce320 propose_vm_hardware_change#5ddabf14 publish_internal_repository#1ce91251 query_build_knowledge#16ab96ab read_build_config#52d95f40 read_email_otp#7079a92a record_app_test_step#5c59593c record_verification_step#236023b4 remix_app#67a98ff6 request_user_decision#a1d8b651 resume_lab#61d5e5ec resume_test_environment#5b7fad16 retry_build#6bacb590 reveal_account_env#c47b52b2 reveal_app_env#346029e8 revise_verification_checklist#2fed93bd rollback_app#58900a6c rotate_app_auth_secret#c038f9ea run_all_app_scenarios#b1c149b5 run_app_scenario#698f2025 run_app_test_group#74734c60 run_fix_cycle#9e2ff05b scale_tester_pool#c13d2cfe seal_walk_baseline#5baf31cb send_sms#1c269fd5 set_account_env#d7bf9702 set_app_env#a92b19be set_app_remixable#df07e547 set_app_test_report_visibility#086056e9 set_lab_secret#c5297266 set_vm_keep_running#75b9001e set_walk_baseline#7fff4f1e ssh_test_identity#1a76148a stage_platform_fix#6dd9d2be start_app_test#27da817c start_build_group_node#66d13866 start_cloud_instance#ec2accda start_verification_session#d6be80df start_vm#5eb267e8 stop_app_walk#25d82286 stop_cloud_instance#fa8d17ad stop_vm#a3986659 submit_obs_package#94703d8a submit_scenario_checkpoint#62784c74 terminate_cloud_instance#73aac99f test_cloud_provider#188971be test_workflow#559a6c59 update_build_recipe#693360f6 validate_recipe#50f68faa walk_app#d13dfd55 walk_findings_to_tickets#944697b1 walk_recursive_report#aeb321df walk_site#57689d11 write_build_config#16919659 write_internal_repository#b17a1bea
 = 5ef22e54 contact_chainstack#7e726c45 create_node#be3d4beb create_node_access_rule#c0e62792 create_project#98e31f23 delete_node#fc73a1cf delete_node_access_rule#7f451cdf delete_project#1b28e9d2 get_chainstack_pricing#daea6ffc get_deployment_options#daea6ffc get_doc_page#3602ad33 get_node#fc73a1cf get_organization#daea6ffc get_platform_status#ed064c4b get_project#1b28e9d2 list_node_access_rules#af9a5941 list_nodes#541b1e51 list_projects#daea6ffc request_testnet_funds#5f2df925 search_docs#79106be9 set_node_access_rules_status#b1ef3800 update_node#78af631a update_node_access_rule#fd5ff8f3 update_project#9ab95d27
 = 5f291990 calculate_quote#32af64fc check_domain#1626d60f create_hosting_database#6d3d47d8 create_hosting_subdomain#f0d37722 create_hosting_user#4292388a create_order#3c56ab1f list_services#c18010d3 panel_change_php_version#5aa62ab0 panel_create_users#175a111b panel_delete_user#bcf3b40e panel_get_dns_and_antispam#6fd776a9 panel_get_domain_status#6fd776a9 panel_get_user_info#aec6e8c2 panel_list_databases#6fd776a9 panel_list_subdomains_and_pointers#6fd776a9 panel_list_users#6fd776a9 panel_manage_compat_php#059577da panel_manage_database#56767326 panel_manage_dns#e88a5b1d panel_manage_group_alias#b14eda03 panel_manage_htaccess#26dca9f7 panel_manage_pointer#08ca5e1e panel_manage_snapshots#9ae1328b panel_manage_subdomain#69e6b66f panel_run_installer#11277e32 panel_send_recoverpass#6cd98ffd panel_suspend_or_unsuspend_user#8aede766 panel_update_antispam#5b4edd3d panel_update_domain_contact#9a588748 panel_update_user#77d44d7d provision_paid_hosting#e0f274f2 recommend_plan#bfca4a5d resume_order#46b43d44 send_feedback_or_contact#b9e12808
@@ -1329,6 +1328,7 @@
 = 6cf83686 getModelPricing matchSauna
 = 6cf8e40b add_flag_target_user#3fcdf86b archive_feature_flag#6919205d create_environment#44312707 create_feature_flag#99874f72 create_project#479ce8e9 evaluate_feature_flags#a5d3ba0c get_audit_logs#d1d4bb2c get_feature_flag#6919205d get_feature_flag_audit_logs#51c8f770 get_feature_flags#16120211 get_project#d0e6089e get_project_feature_flags#f827d83c get_projects#a6449078 toggle_feature_flag#e55c9eed update_feature_flag_rollout#0f53cf1a
 = 6cfb65b7 subscribe_newsletter#57348882
+= 6d060399 getLocation getLoyaltyAccount searchLocations
 = 6d065df7 get_context#3d868776 search_docs#9e779ddd view_skill#32b0932d
 = 6d51e68b find_similar_vectors#c18f1b05 get_account#d9873742 get_download_url#575f35f8 get_purchase_options#a270d2ce get_vector#a270d2ce license_vector#a270d2ce search_vectors#bab4a95c
 = 6daf2457 form_dc6ffd3#3fadf040
@@ -1916,7 +1916,6 @@
 = 9d30bb52 find_cinemas#833f7d68 get_cinema#58bb6f2a get_showtimes#b6e8e1fd search_catalog#6fb0ce36
 = 9d3e8057 getGame getRecommendations getUsersLibrary listPopularGames searchGames
 = 9d3f4b8c catalog_contract#daea6ffc get_product#f6f13032 list_products#d8c6bf80
-= 9d451b75 request_demo_927679_0#bfa45d1c watch_demo_935980_1#e9d9799d
 = 9d5737a9 contactSupplier getAttachment getCart getOrder getProduct getProductReviews getProfile getSuggestions getSupplier getThread listCategories listConversations listMessages listOrders listSavedItems listSupplierProducts listSuppliers replyToThread searchProducts
 = 9d89195b get_author#bf26f3d5 get_paper#fe09d75b get_paper_key_findings#fe09d75b get_popular_papers#94cbb896 list_categories#a6449078 search_authors#50df3c3e search_papers#0dcdcb0c
 = 9da286a1 compare_copies#24204ee4 get_item#55e7b281 search_inventory#65a61680 search_titles#b11c9f0d
@@ -2267,7 +2266,6 @@
 = baafe3e9 authorize#a6449078 cancel_notebook_session#411834d0 create_benchmark_arena_settings#e677b3a3 create_benchmark_task_from_prompt#1f81b594 create_code_competition_submission#d06c3ea2 create_model#79ac8451 create_notebook_session#65d762d2 download_competition_data_file#b4a89c30 download_competition_data_files#51d44016 download_competition_leaderboard#51d44016 download_competition_submission#e2d212ed download_dataset#c70fedfb download_hackathon_write_ups#6c638386 download_model_variation_version#c0fb775a download_notebook_output#d88570f0 download_notebook_output_zip#411834d0 getBenchmark getBenchmarkLeaderboard getBenchmarkLeaderboard2 getCompetition getCompetitionLeaderboard getDatasetBasics getForumMessages getForumTopic getKernel getKernelListDetails getModel getSearchAutocomplete getTrendingSearches get_accelerator_quota#51891e24 get_benchmark_arena_settings#986e979d get_benchmark_leaderboard#986e979d get_competition#51d44016 get_competition_data_files_summary#51d44016 get_competition_leaderboard#e9f8beaa get_competition_submission#9c0348ae get_dataset_files_summary#92c8595d get_dataset_info#0e556ea7 get_dataset_metadata#0e556ea7 get_dataset_status#0e556ea7 get_episode_agent_logs#4b88612c get_episode_replay#151749a0 get_forum#27933877 get_forum_topic#a00b769a get_hackathon_overview#51d44016 get_hackathon_write_up#a4e36c30 get_model#b8dc7fd1 get_model_variation#9e082c76 get_notebook_info#707b4ad8 get_notebook_session_status#707b4ad8 get_resolved_writeup_links#30e8bcdf get_user_profile#b9f8628f get_writeup#ee4ed3ed get_writeup_by_slug#d4a8ac3f get_writeup_by_topic#3f3a1df8 listCompetitions listModels listPopularTags list_benchmark_arena_combinations#986e979d list_competition_data_files#2f36c199 list_competition_data_tree_files#fb66dda2 list_competition_pages#e5f36560 list_competition_topics#1a3e320a list_dataset_files#d6a884c1 list_dataset_tree_files#e62be310 list_forum_topics#60a13027 list_forums#51891e24 list_hackathon_tracks#51d44016 list_hackathon_write_ups#ee4d6af8 list_model_variation_version_files#d2e934cb list_model_variation_versions#49c3ad4f list_model_variations#339c1216 list_models#f2ea70d2 list_notebook_files#af35d16d list_notebook_session_output#af35d16d list_submission_episodes#e2d212ed list_team_public_submissions#ce157cfb list_topic_messages#e07cdb76 save_notebook#1b645823 searchAll searchDatasets searchKernels searchSuggestions search_competition_submissions#f0fc1e09 search_competitions#40cfe9af search_content#d38fc03f search_datasets#bac429e1 search_notebooks#9205f5c3 start_competition_submission_upload#9cb6af66 submit_to_competition#b40c2c34 update_benchmark_arena_combinations#bcca44c4 update_benchmark_arena_settings#842317f8 update_dataset_metadata#90739634 update_model#66488b76 update_model_variation#1983e724 upload_dataset_file#692e42e0
 = babc1f4c yubhub_search#27d1fa58
 = babf4df2 calculateRollsNeeded
-= bac279d8 find_nearby_cu_stores#46a06fc7 search_products#508a686f search_promotions#3303b379 search_store_stocks#b52c8e3f
 = bac5e8e8 query_docs_filesystem_1_password_developer#1c279d62 search_1_password_developer#58af85d0 submit_feedback#7fd329e5
 = bac724d8 get_company#57030b19 search_companies#b954d6bb
 = bb0a4e89 getApplicationPage getDentalPlan getDentalShopPage getPlanDocuments getQuotePage listDentalPlans
@@ -52680,6 +52678,7 @@ artcuts.co.uk	bb34c1bd
 artdeco.com	4479a458
 artdeco.de	8b50d914
 artdeshine.ca	bb34c1bd
+artdesigna.com	da39a3ee
 artdirectorsguild.myshopify.com	a9af6443
 arte-antwerp.com	da39a3ee
 arte-birklaus.myshopify.com	a9af6443
@@ -54317,7 +54316,7 @@ avinet-avian-research-supplies.myshopify.com	a9af6443
 avintageaddress.com	bb34c1bd
 aviotonlinemall.myshopify.com	a9af6443
 avirex.com	4479a458
-avis.com	0ed43526
+avis.com	6d060399
 avisbedlinen.com	bb34c1bd
 avishaicohenshop.com	bb34c1bd
 avitale.de	bb34c1bd
@@ -57559,7 +57558,6 @@ bgamarine.com	da39a3ee
 bgc-greater-fredericton.myshopify.com	a9af6443
 bgcopper.com	da39a3ee
 bge-pto.myshopify.com	a9af6443
-bgfretail.com	bac279d8
 bghdse-an.myshopify.com	a9af6443
 bgify-video-background.myshopify.com	61e64875
 bgleatherbags.com	bb34c1bd
@@ -59888,6 +59886,7 @@ bootcamp.com.ph	da39a3ee
 bootcampdigital.com	bb34c1bd
 boothyliciousrentals.myshopify.com	a9af6443
 boothype.com	bb34c1bd
+bootjack.com	da39a3ee
 bootleggersfootwear.com	bb34c1bd
 bootlegrascal.myshopify.com	a9af6443
 bootmakers.myshopify.com	a9af6443
@@ -63234,6 +63233,7 @@ capturedincrystal.ca	bb34c1bd
 capturefit.myshopify.com	a9af6443
 capucinequeminillustrations.myshopify.com	a9af6443
 capucinne.com	da39a3ee
+capulet.de	da39a3ee
 caputo-store.myshopify.com	a9af6443
 caputos.com	bb34c1bd
 capyac.myshopify.com	a9af6443
@@ -66398,7 +66398,6 @@ claytonitalia.com	da39a3ee
 clazzey.com	4479a458
 clb23.com	37007769
 clboyd.com	652cbf48
-clcboats.com	37007769
 clcmustangmerch.myshopify.com	a9af6443
 cleair-solution.myshopify.com	a9af6443
 clean-espresso.myshopify.com	61e64875
@@ -72176,6 +72175,7 @@ dermotiendashopping.com	da39a3ee
 dermsilk.com	a9af6443
 dermstreet.com	4479a458
 dermtek.myshopify.com	a9af6443
+derneueweglabel.com	da39a3ee
 deromausa.myshopify.com	a9af6443
 derpycards.ca	da39a3ee
 derrick-hodge.myshopify.com	a9af6443
@@ -80337,6 +80337,7 @@ fcf068-30.myshopify.com	a9af6443
 fcg0w1-tj.myshopify.com	a9af6443
 fck.fm	a9af6443
 fckfc.myshopify.com	a9af6443
+fcmatchworn.nl	da39a3ee
 fcmedical.co.za	bb34c1bd
 fcmendrisio.myshopify.com	a9af6443
 fcobermais.myshopify.com	a9af6443
@@ -90432,7 +90433,6 @@ hibernation-textiles.myshopify.com	a9af6443
 hibiscus-stitch.myshopify.com	a9af6443
 hiblends.myshopify.com	a9af6443
 hibm.myshopify.com	a9af6443
-hibob.com	9d451b75
 hibobbie.com	b1550f0a
 hibobi.com	da39a3ee
 hiboy.com	4479a458
@@ -95102,6 +95102,7 @@ istd-shop.myshopify.com	a9af6443
 istelanutrition.com	bb34c1bd
 istituto-antonioni.myshopify.com	a9af6443
 istitutodelsonno.it	da39a3ee
+isto.pt	da39a3ee
 istokley.myshopify.com	a9af6443
 istore.co.na	37007769
 istore.pt	4479a458
@@ -97796,6 +97797,7 @@ k0p6y0-kw.myshopify.com	a9af6443
 k1-speed-retail-merchandise.myshopify.com	a9af6443
 k12savings.com	da39a3ee
 k18hair.com	b1550f0a
+k2-industries.com	da39a3ee
 k2-medical-care.myshopify.com	a9af6443
 k2-road-sports.myshopify.com	a9af6443
 k2-tattoo.myshopify.com	a9af6443
@@ -103165,7 +103167,7 @@ licentepc.ro	da39a3ee
 licentiepromo.be	bb34c1bd
 lichcards.nl	4479a458
 lichenwoodgames.myshopify.com	a9af6443
-lichess.org	323acaf3
+lichess.org	5eafadcd
 lichtbild.com	da39a3ee
 lichttechnik24.de	4479a458
 liciabeads.myshopify.com	a9af6443
@@ -108247,6 +108249,7 @@ maxi-cash.com	bb34c1bd
 maxi-matic.myshopify.com	a9af6443
 maxi-pet.ro	8b50d914
 maxicosi.com	4479a458
+maxiferramentas.com.br	da39a3ee
 maxiloc.com.au	bb34c1bd
 maxiloudesigns.myshopify.com	a9af6443
 maxima.solar	bb34c1bd
@@ -111856,6 +111859,7 @@ morenaturalwine.com	da39a3ee
 morenobhlv.myshopify.com	a9af6443
 morenosfurniture.com	bb34c1bd
 morentz-nl.myshopify.com	a9af6443
+morenutrition.ch	da39a3ee
 morenutrition.de	8b50d914
 morenzio.com	4479a458
 moreporksnewzealand.com	bb34c1bd
@@ -117378,6 +117382,7 @@ octopusgarden.mx	bb34c1bd
 octopushold.myshopify.com	a9af6443
 octspace-store-locator.myshopify.com	61e64875
 ocular-migraine-productions.myshopify.com	a9af6443
+ocularsounds.com	da39a3ee
 oculoslindamenina.com	794b8973
 oculosmeninaflor.com.br	f3d439c4
 ocwellnesssolutions.com	bb34c1bd
@@ -121207,6 +121212,7 @@ peculiarppl.com	bb34c1bd
 pedal-power-association.myshopify.com	a9af6443
 pedal-valves-inc.myshopify.com	a9af6443
 pedal.ly	bb34c1bd
+pedalcommander.ca	da39a3ee
 pedalcommander.com	37007769
 pedaled.com	4479a458
 pedalindustries.myshopify.com	a9af6443
@@ -121223,6 +121229,7 @@ pedegoelectricbikes.com	4479a458
 pedestal.com	da39a3ee
 pediatric-congenital-heart-association.myshopify.com	a9af6443
 pedicurian-com.myshopify.com	a9af6443
+pedigreetech.io	da39a3ee
 pedigreetechnologies.com	685e74a3
 pediment.com	4479a458
 pediped.com	da39a3ee
@@ -124876,6 +124883,7 @@ prolissusa-com.myshopify.com	a9af6443
 prolite-lamps.co.uk	bb34c1bd
 proliteexplorer.co.uk	bb34c1bd
 prologix-percussion.myshopify.com	a9af6443
+prologo.it	da39a3ee
 prolon-aus.myshopify.com	a9af6443
 prolonlife.com	4479a458
 prolook.com	92bad78f
@@ -146614,6 +146622,7 @@ there-is-no-us.myshopify.com	a9af6443
 thereadingroom.ie	bb34c1bd
 thereadystore.com	4479a458
 therealdeal.myshopify.com	a9af6443
+therealmccoys.com	da39a3ee
 thereaworldshop.myshopify.com	a9af6443
 thereceptionist.myshopify.com	a9af6443
 thereconnected.myshopify.com	a9af6443
@@ -150031,6 +150040,7 @@ tsny-shop.myshopify.com	61e64875
 tsolakisbooks.gr	bb34c1bd
 tsportline.com	4479a458
 tsprof.asia	8b50d914
+tsprof.us	da39a3ee
 tssco.com	bb34c1bd
 tsskincare.com	bb34c1bd
 tssprofessionals.com	4479a458
@@ -150871,6 +150881,7 @@ ultimatify.myshopify.com	a9af6443
 ultimax.ae	bb34c1bd
 ultimea.com	4479a458
 ultimojackets.com	bb34c1bd
+ultipro.com	f039f727
 ultisystem.myshopify.com	a9af6443
 ultra-challenge-shop.myshopify.com	a9af6443
 ultra-coat.myshopify.com	a9af6443
@@ -153712,7 +153723,6 @@ vistashoes.myshopify.com	61e64875
 vistaverderanch.myshopify.com	a9af6443
 visual-automation.myshopify.com	a9af6443
 visual-click.com	4479a458
-visual-click.it	4479a458
 visual-click.pt	da39a3ee
 visual-mass-2.myshopify.com	61e64875
 visual-mood.myshopify.com	a9af6443
@@ -156765,6 +156775,7 @@ wixstor.com	fde950fe
 wizard-tattoo.myshopify.com	a9af6443
 wizardalliance.co.uk	bb34c1bd
 wizardi.myshopify.com	a9af6443
+wizardofbarge.com	da39a3ee
 wizardthieffighter.myshopify.com	a9af6443
 wize-choice-creations.myshopify.com	a9af6443
 wizio-bundle-new-v2.myshopify.com	61e64875
@@ -157325,7 +157336,6 @@ wownippon.com	da39a3ee
 wowowfaucet.com	bb34c1bd
 wowstampa.com	da39a3ee
 wowvastra.com	bb34c1bd
-woxer.com	4479a458
 wp-inspired.com	bb34c1bd
 wp-premium.org	bb34c1bd
 wp-stone.myshopify.com	a9af6443
@@ -157793,6 +157803,7 @@ xmusic.ie	bb34c1bd
 xn--12car5caeq1e6hhn9etecf8hd3b.com	05a9bb9e
 xn--2j1b43k3tas5rd2ectgwzme8b.com	da39a3ee
 xn--82c5dra8a2c.xyz	da39a3ee
+xn--9l4b13jhta851a.com	da39a3ee
 xn--9l4ba428cba352f.org	da39a3ee
 xn--duschrckwand-platten-uec.de	da39a3ee
 xn--fleur-fsa.com	da39a3ee
