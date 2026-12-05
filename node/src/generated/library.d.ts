@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: d752ede20e665ab4da0d9481168fb7c4d35fe9cf87d4b49d3d73403011354cf5
-// 103 capabilities, 1092 providers, 6838 typed functions, 20 refused.
+// Manifest version: 48c2448205c15249c4e9ce8f8d1ec52742b9cbaeff525c6ec63df35cd13ce9aa
+// 103 capabilities, 1095 providers, 6852 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -57207,7 +57207,100 @@ interface GetCandidateResult {
   committees: FecCommittee[];
 }
 
-  /** Look up US federal candidates and their campaign committees' contact details */
+interface ListCommitteesArgs {
+  registeredSince?: string; // YYYY-MM-DD, first filing (Form 1) on or after
+  registeredBefore?: string; // YYYY-MM-DD, first filing on or before
+  committeeType?: string | string[]; // one code or a list: "H" House, "S" Senate, "P" Presidential, "N"/"Q" PAC, "O" Super PAC, "V"/"W" hybrid PAC, "X"/"Y" party
+  party?: string; // FEC party code, e.g. "DEM", "REP"
+  state?: string; // two-letter code, e.g. "GA"
+  name?: string;
+  cycle?: number; // even election year, e.g. 2028
+  limit?: number; // 1-100, default 20
+  page?: number;
+}
+
+interface FecCommitteeSummary {
+  committeeId: string;
+  name: string;
+  type: string | null; // FEC type code, see committeeType
+  typeLabel: string | null;
+  designation: string | null;
+  party: string | null;
+  state: string | null;
+  treasurer: string | null;
+  organizationType: string | null;
+  filingFrequency: string | null;
+  firstFiledDate: string | null; // YYYY-MM-DD, when it registered
+  lastFiledDate: string | null;
+  cycles: number[];
+  candidateIds: string[];
+  affiliatedCommittee: string | null;
+  fecUrl: string; // its page on fec.gov
+}
+
+interface ListCommitteesResult {
+  committees: FecCommitteeSummary[];
+  page: number;
+  totalPages: number;
+  totalRows: number;
+}
+
+interface GetCommitteeFinancialsArgs {
+  committeeIds: string | string[]; // one id or up to 100, e.g. ["C00000935"]
+  since?: string; // YYYY-MM-DD, only reports whose period ends on or after
+}
+
+interface FecCommitteeFinancials {
+  committeeId: string;
+  name: string | null;
+  reports: number; // financial reports summed (latest amendment of each)
+  receipts: number; // dollars raised across those reports
+  disbursements: number;
+  individualContributions: number;
+  cashOnHand: number | null; // at the end of the latest report
+  debts: number | null;
+  latestReport: { type: string | null; coverageStart: string | null; coverageEnd: string | null; filed: string | null; pdfUrl: string | null } | null;
+  fecUrl: string;
+}
+
+interface GetCommitteeFinancialsResult {
+  committees: FecCommitteeFinancials[]; // most raised first
+  noReports: string[]; // ids with no financial report yet (often only a Form 1)
+  warnings: string[];
+}
+
+interface ListDisbursementsArgs {
+  committeeIds?: string | string[]; // whose spending, up to 100
+  recipientName?: string; // who was paid, e.g. a vendor name "Tatango"
+  since?: string; // YYYY-MM-DD; with no since/until, the current two-year cycle
+  until?: string;
+  minAmount?: number;
+  limit?: number; // 1-500, default 100
+}
+
+interface FecDisbursement {
+  committeeId: string;
+  committeeName: string | null;
+  recipientName: string | null;
+  recipientCity: string | null;
+  recipientState: string | null;
+  description: string | null; // the filer's own words, e.g. "DIGITAL CONSULTING"
+  purposeCategory: string | null;
+  amount: number;
+  date: string | null;
+  pdfUrl: string | null;
+}
+
+interface ListDisbursementsResult {
+  disbursements: FecDisbursement[]; // newest first
+  totalRows: number; // FEC's own count of matches
+  warnings: string[];
+}
+
+  /**
+   * US federal campaign finance from the FEC: candidates and their committees' contact details,
+   * newly registered committees, what each committee raised, spent and holds, and who it paid
+   */
   interface Unit {
     /**
      * Lists US federal election candidates (FEC filings) by election year, party, office, state,
@@ -57221,6 +57314,25 @@ interface GetCandidateResult {
      * treasurer and address
      */
     getCandidate(args: GetCandidateArgs): Promise<GetCandidateResult>;
+
+    /**
+     * Lists FEC-registered political committees (campaigns, PACs, Super PACs, party committees) by
+     * registration date, type, party, state or name, newest first, each with treasurer, filing
+     * frequency and its fec.gov page
+     */
+    listCommittees(args: ListCommitteesArgs): Promise<ListCommitteesResult>;
+
+    /**
+     * Money raised, spent and cash on hand for up to 100 FEC committees in one call, summed over
+     * their filed reports (latest amendment of each), with the latest report's period and PDF
+     */
+    getCommitteeFinancials(args: GetCommitteeFinancialsArgs): Promise<GetCommitteeFinancialsResult>;
+
+    /**
+     * Itemized FEC disbursements (Schedule B) newest first, by committee ids and/or recipient name
+     * (e.g. every committee paying a given vendor), with amount, date, purpose and the filing PDF
+     */
+    listDisbursements(args: ListDisbursementsArgs): Promise<ListDisbursementsResult>;
   }
 }
 
@@ -108302,6 +108414,180 @@ interface PexelsSearchResult {
   }
 }
 
+declare namespace BowmarkProvider_pgatour {
+  // ── PGA TOUR — the unit's own declarations, verbatim ──
+interface PgaTourLeaderboardArgs {
+  tournamentId?: string; // e.g. "R2025014" from getSchedule; omit for this week's event
+}
+
+interface PgaTourLeaderboardRow {
+  playerId: string;
+  name: string;
+  country: string | null;
+  position: string | null; // "1", "T5", "CUT"
+  total: string | null; // total to par, e.g. "-10", "E"
+  thru: string | null; // holes completed today, "F" when finished
+  today: string | null; // today's round to par
+  rounds: (number | null)[]; // strokes per round, null if unplayed
+  totalStrokes: number | null;
+  status: string | null;
+}
+
+interface PgaTourLeaderboard {
+  tournamentId: string;
+  tournamentName: string | null;
+  location: string | null;
+  status: string | null; // "IN_PROGRESS", "COMPLETED", …
+  roundStatus: string | null;
+  url: string;
+  players: PgaTourLeaderboardRow[];
+}
+
+interface PgaTourScheduleArgs {
+  season?: number; // e.g. 2025; omit for the current season
+}
+
+interface PgaTourTournament {
+  tournamentId: string;
+  name: string;
+  displayDate: string | null;
+  month: string | null;
+  status: string | null;
+  purse: string | null;
+  champions: string[];
+  championEarnings: string | null;
+  course: string | null;
+  city: string | null;
+  state: string | null;
+  country: string | null;
+}
+
+interface PgaTourSchedule {
+  season: number;
+  tournaments: PgaTourTournament[];
+}
+
+interface PgaTourSearchArgs {
+  query: string; // a player name
+  limit?: number;
+}
+
+interface PgaTourPlayerHit {
+  playerId: string;
+  name: string;
+  country: string | null;
+  isActive: boolean;
+  url: string;
+}
+
+interface PgaTourPlayerArgs {
+  playerId: string; // from searchPlayers, e.g. "46046"
+}
+
+interface PgaTourPlayer {
+  playerId: string;
+  name: string;
+  country: string | null;
+  born: string | null;
+  age: string | null;
+  birthplace: string | null;
+  college: string | null;
+  turnedPro: string | null;
+  highlights: { title: string; value: string; detail: string | null }[];
+  url: string;
+}
+
+interface PgaTourListStatsArgs {
+  query?: string; // filter, e.g. "putting"
+}
+
+interface PgaTourStat {
+  statId: string;
+  title: string;
+  category: string;
+  group: string | null;
+}
+
+interface PgaTourStatArgs {
+  statId: string; // from listStats, e.g. "02675" (SG: Total)
+  limit?: number; // default 50
+}
+
+interface PgaTourStatLeader {
+  rank: number | null;
+  playerId: string;
+  name: string;
+  country: string | null;
+  values: { name: string; value: string }[];
+}
+
+interface PgaTourStatLeaders {
+  statId: string;
+  title: string | null;
+  description: string | null;
+  season: string | null;
+  tourAverage: string | null;
+  url: string;
+  leaders: PgaTourStatLeader[];
+}
+
+interface PgaTourPlayerEnvelope {
+  results: PgaTourPlayerHit[]; // the first `limit` matches, in the site's order
+  total: number | null; // every directory match for the name, before `limit`
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[]; // empty when results is the whole answer; otherwise says `limit` cut it short
+}
+
+  /**
+   * pgatour.com: live and past tournament leaderboards, the season schedule with winners and
+   * purses, player search and profiles, and the official stat leaderboards (strokes gained,
+   * driving distance…).
+   */
+  interface Unit {
+    /**
+     * Reads the PGA TOUR leaderboard — this week's event by default, or any past tournament by id
+     * from getSchedule — with each player's position, score to par, thru, round scores and total
+     * strokes.
+     */
+    getLeaderboard(args?: PgaTourLeaderboardArgs): Promise<PgaTourLeaderboard>;
+
+    /**
+     * Reads a PGA TOUR player's profile by id (from searchPlayers): country, birth date, age,
+     * birthplace, college, year turned pro, and career highlights such as wins, top 10s and
+     * FedExCup standing.
+     */
+    getPlayer(args: PgaTourPlayerArgs): Promise<PgaTourPlayer>;
+
+    /**
+     * Lists the PGA TOUR season schedule (current season by default, or a year): every
+     * tournament's id, dates, course and city, status, purse, and the champion with winner's
+     * earnings.
+     */
+    getSchedule(args?: PgaTourScheduleArgs): Promise<PgaTourSchedule>;
+
+    /**
+     * Reads one official PGA TOUR stat leaderboard by stat id (from listStats), e.g. SG: Total or
+     * Driving Distance: each player's rank and the stat's values, plus the tour average.
+     */
+    getStatLeaders(args: PgaTourStatArgs): Promise<PgaTourStatLeaders>;
+
+    /**
+     * Lists the PGA TOUR's official stats (strokes gained, driving, approach, putting, scoring,
+     * money) with their stat ids, optionally filtered by a word in the stat's name.
+     */
+    listStats(args?: PgaTourListStatsArgs): Promise<PgaTourStat[]>;
+
+    /**
+     * Finds PGA TOUR players by name in the site's own player directory. Returns `results` (each
+     * match's player id, name, country, whether active, and profile URL), the directory's `total`
+     * match count, and a warning when `limit` cut the list short.
+     */
+    searchPlayers(args: PgaTourSearchArgs): Promise<PgaTourPlayerEnvelope>;
+  }
+}
+
 declare namespace BowmarkProvider_phenom {
   // ── Phenom career sites — the unit's own declarations, verbatim ──
 interface PhenomJob {
@@ -137801,6 +138087,28 @@ interface AtlanticCrossword {
   url: string;
 }
 
+interface AtlanticCommentPage {
+  storyUrl: string;
+  total: number | null; // Coral's published-comment count
+  results: AtlanticComment[];
+  returned: number;
+  nextCursor: string | null; // pass as cursor for the next page
+  isClosed: boolean;
+  warnings: string[];
+}
+
+interface AtlanticComment {
+  id: string;
+  parentId: string | null; // null for a top-level comment
+  depth: number; // 0 top level, 1 reply, ...
+  author: string | null;
+  html: string;
+  text: string;
+  createdAt: string | null;
+  reactions: number;
+  replyCount: number;
+}
+
   /**
    * The Atlantic magazine: read stories in full, browse sections, writers, magazine issues,
    * newsletters, podcasts and the daily games; saved stories, followed topics, gift links,
@@ -137852,6 +138160,12 @@ interface AtlanticCrossword {
      * Optional date (YYYY-MM-DD, default latest) and includeSolution.
      */
     getCrossword(args: {date?: string, includeSolution?: boolean}): Promise<AtlanticCrossword>;
+
+    /**
+     * Lists the reader comments on one article (its theatlantic.com URL), newest first, with
+     * replies flattened under parentId. Optional cursor and limit page through.
+     */
+    listComments(args: string | {url: string, cursor?: string, limit?: number}): Promise<AtlanticCommentPage>;
 
     /** Reads a Rabbithole trivia puzzle (today's, or by id): its questions, answers and hints. */
     getRabbithole(id: string | {id: string}): Promise<AtlanticRabbithole>;
@@ -141084,6 +141398,20 @@ interface TmobilePlanList {
   warnings: string[];
 }
 
+interface TmobilePrepaidPlan {
+  name: string;
+  monthlyPriceAutopay: number;
+  firstMonthPrice: number | null;
+  description: string;
+  detailsUrl: string | null;
+}
+
+interface TmobilePrepaidPlanList {
+  plans: TmobilePrepaidPlan[];
+  total: number;
+  warnings: string[];
+}
+
 interface TmobileDeal {
   section: string;
   brand: string | null;
@@ -141146,6 +141474,13 @@ interface TmobileStoreList {
      * fills them in with its own script.
      */
     listPlans(arg: {category?: string, lines?: number}): Promise<TmobilePlanList>;
+
+    /**
+     * Lists T-Mobile Prepaid's monthly plans from t-mobile.com/prepaid (Starter, Unlimited,
+     * Unlimited Plus) with the AutoPay monthly price, the first-month price and the plan
+     * description.
+     */
+    listPrepaidPlans(): Promise<TmobilePrepaidPlanList>;
 
     /**
      * Lists T-Mobile's current deals from its offers page (phones, smartwatches, tablets,
@@ -147473,6 +147808,35 @@ interface uscisCaseStatus {
   }
 }
 
+declare namespace BowmarkProvider_usda_gov {
+  // ── USDA — the unit's own declarations, verbatim ──
+interface usda_govSearchResult {
+  title: string;
+  url: string;
+  date?: string;
+  tags: string[];
+}
+
+interface usda_govSearchPage {
+  query: string;
+  page: number; // zero-based
+  total: number; // matches the site reports for the query
+  results: usda_govSearchResult[];
+}
+
+  /**
+   * U.S. Department of Agriculture — search usda.gov for news releases, reports, programs and
+   * pages across its agencies.
+   */
+  interface Unit {
+    /**
+     * Searches usda.gov by keyword — returns the site's results (title, url, date, tags) with the
+     * total match count, 10 per page.
+     */
+    search(query: string, page?: number): Promise<usda_govSearchPage>;
+  }
+}
+
 declare namespace BowmarkProvider_usps {
   // ── USPS — the unit's own declarations, verbatim ──
 interface uspsRateOption {
@@ -148102,6 +148466,47 @@ interface va_govGiProgramArgs {
      * system: "boston-health-care" }): title, occurrences, location, description and link
      */
     listEvents(args: string | {system?: string}): Promise<va_govEventList>;
+  }
+}
+
+declare namespace BowmarkProvider_vacationstogo {
+  // ── Vacations To Go — the unit's own declarations, verbatim ──
+interface VtgShip {
+  name: string;
+  cruiseLine: string;
+  cruiseLineUrl: string; // the cruise line's page on vacationstogo.com
+  url: string; // the ship's page on vacationstogo.com
+  yearBuilt: number | null;
+  yearRefurbished: number | null; // null when never refit
+  passengers: number | null; // double-occupancy capacity
+  rating: number | null; // the site's own rating, 0-6 in halves
+}
+
+interface VtgCruiseLine {
+  name: string;
+  url: string;
+  shipCount: number;
+}
+
+  /**
+   * vacationstogo.com's cruise ships table — every ship by cruise line with year built, refit,
+   * passenger count and the site's own star rating — and the cruise lines it sells. Its
+   * sailing-deal search needs an email sign-in and is not covered.
+   */
+  interface Unit {
+    /**
+     * Every cruise ship vacationstogo.com lists, with cruise line, year built, year refurbished,
+     * passenger capacity and the site's 6-star rating. A query narrows by words in the ship or
+     * line name ("viking", "royal caribbean oasis"); none returns all. THROWS when a query matches
+     * nothing.
+     */
+    listShips(query?: string): Promise<VtgShip[]>;
+
+    /**
+     * The cruise lines vacationstogo.com sells, with each line's page URL and how many ships it
+     * lists.
+     */
+    listCruiseLines(): Promise<VtgCruiseLine[]>;
   }
 }
 
@@ -636788,6 +637193,7 @@ interface BowmarkProviders {
   perfumesclub: BowmarkProvider_perfumesclub.Unit;
   personio: BowmarkProvider_personio.Unit;
   pexels: BowmarkProvider_pexels.Unit;
+  pgatour: BowmarkProvider_pgatour.Unit;
   phenom: BowmarkProvider_phenom.Unit;
   pike13: BowmarkProvider_pike13.Unit;
   pilotprotocol: BowmarkProvider_pilotprotocol.Unit;
@@ -637067,8 +637473,10 @@ interface BowmarkProviders {
   usatoday: BowmarkProvider_usatoday.Unit;
   usbank: BowmarkProvider_usbank.Unit;
   uscis: BowmarkProvider_uscis.Unit;
+  usda_gov: BowmarkProvider_usda_gov.Unit;
   usps: BowmarkProvider_usps.Unit;
   va_gov: BowmarkProvider_va_gov.Unit;
+  vacationstogo: BowmarkProvider_vacationstogo.Unit;
   vagaro: BowmarkProvider_vagaro.Unit;
   vbt: BowmarkProvider_vbt.Unit;
   vercel: BowmarkProvider_vercel.Unit;

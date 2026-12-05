@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: d752ede20e665ab4da0d9481168fb7c4d35fe9cf87d4b49d3d73403011354cf5
-# 103 capabilities, 1092 providers, 6810 typed functions, 20 refused.
+# Manifest version: 48c2448205c15249c4e9ce8f8d1ec52742b9cbaeff525c6ec63df35cd13ce9aa
+# 103 capabilities, 1095 providers, 6824 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -37545,6 +37545,94 @@ class Prv_fec_FecCommittee_Out(TypedDict):
     website: str | None
     address: str | None
 
+class Prv_fec_ListCommitteesArgs_In(TypedDict):
+    registeredSince: NotRequired[str]
+    registeredBefore: NotRequired[str]
+    committeeType: NotRequired[str | Sequence[str]]
+    party: NotRequired[str]
+    state: NotRequired[str]
+    name: NotRequired[str]
+    cycle: NotRequired[float]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_fec_ListCommitteesResult_Out(TypedDict):
+    committees: list[Prv_fec_FecCommitteeSummary_Out]
+    page: float
+    totalPages: float
+    totalRows: float
+
+class Prv_fec_FecCommitteeSummary_Out(TypedDict):
+    committeeId: str
+    name: str
+    type: str | None
+    typeLabel: str | None
+    designation: str | None
+    party: str | None
+    state: str | None
+    treasurer: str | None
+    organizationType: str | None
+    filingFrequency: str | None
+    firstFiledDate: str | None
+    lastFiledDate: str | None
+    cycles: list[float]
+    candidateIds: list[str]
+    affiliatedCommittee: str | None
+    fecUrl: str
+
+class Prv_fec_GetCommitteeFinancialsArgs_In(TypedDict):
+    committeeIds: str | Sequence[str]
+    since: NotRequired[str]
+
+class Prv_fec_GetCommitteeFinancialsResult_Out(TypedDict):
+    committees: list[Prv_fec_FecCommitteeFinancials_Out]
+    noReports: list[str]
+    warnings: list[str]
+
+class Prv_fec_FecCommitteeFinancials_Out(TypedDict):
+    committeeId: str
+    name: str | None
+    reports: float
+    receipts: float
+    disbursements: float
+    individualContributions: float
+    cashOnHand: float | None
+    debts: float | None
+    latestReport: Prv_fec_FecCommitteeFinancials_Out_latestReport_u0_Out | None
+    fecUrl: str
+
+class Prv_fec_FecCommitteeFinancials_Out_latestReport_u0_Out(TypedDict):
+    type: str | None
+    coverageStart: str | None
+    coverageEnd: str | None
+    filed: str | None
+    pdfUrl: str | None
+
+class Prv_fec_ListDisbursementsArgs_In(TypedDict):
+    committeeIds: NotRequired[str | Sequence[str]]
+    recipientName: NotRequired[str]
+    since: NotRequired[str]
+    until: NotRequired[str]
+    minAmount: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_fec_ListDisbursementsResult_Out(TypedDict):
+    disbursements: list[Prv_fec_FecDisbursement_Out]
+    totalRows: float
+    warnings: list[str]
+
+class Prv_fec_FecDisbursement_Out(TypedDict):
+    committeeId: str
+    committeeName: str | None
+    recipientName: str | None
+    recipientCity: str | None
+    recipientState: str | None
+    description: str | None
+    purposeCategory: str | None
+    amount: float
+    date: str | None
+    pdfUrl: str | None
+
 class Prv_fedex_getRate_args_In(TypedDict):
     fromZip: str
     toZip: str
@@ -70149,6 +70237,123 @@ class Prv_pexels_PexelsPhoto_Out(TypedDict):
     thumbnailUrl: str
     pageUrl: str
 
+class Prv_pgatour_PgaTourLeaderboardArgs_In(TypedDict):
+    tournamentId: NotRequired[str]
+
+class Prv_pgatour_PgaTourLeaderboard_Out(TypedDict):
+    tournamentId: str
+    tournamentName: str | None
+    location: str | None
+    status: str | None
+    roundStatus: str | None
+    url: str
+    players: list[Prv_pgatour_PgaTourLeaderboardRow_Out]
+
+class Prv_pgatour_PgaTourLeaderboardRow_Out(TypedDict):
+    playerId: str
+    name: str
+    country: str | None
+    position: str | None
+    total: str | None
+    thru: str | None
+    today: str | None
+    rounds: list[float | None]
+    totalStrokes: float | None
+    status: str | None
+
+class Prv_pgatour_PgaTourPlayerArgs_In(TypedDict):
+    playerId: str
+
+class Prv_pgatour_PgaTourPlayer_Out(TypedDict):
+    playerId: str
+    name: str
+    country: str | None
+    born: str | None
+    age: str | None
+    birthplace: str | None
+    college: str | None
+    turnedPro: str | None
+    highlights: list[Prv_pgatour_PgaTourPlayer_Out_highlights_item_Out]
+    url: str
+
+class Prv_pgatour_PgaTourPlayer_Out_highlights_item_Out(TypedDict):
+    title: str
+    value: str
+    detail: str | None
+
+class Prv_pgatour_PgaTourScheduleArgs_In(TypedDict):
+    season: NotRequired[float]
+
+class Prv_pgatour_PgaTourSchedule_Out(TypedDict):
+    season: float
+    tournaments: list[Prv_pgatour_PgaTourTournament_Out]
+
+class Prv_pgatour_PgaTourTournament_Out(TypedDict):
+    tournamentId: str
+    name: str
+    displayDate: str | None
+    month: str | None
+    status: str | None
+    purse: str | None
+    champions: list[str]
+    championEarnings: str | None
+    course: str | None
+    city: str | None
+    state: str | None
+    country: str | None
+
+class Prv_pgatour_PgaTourStatArgs_In(TypedDict):
+    statId: str
+    limit: NotRequired[float]
+
+class Prv_pgatour_PgaTourStatLeaders_Out(TypedDict):
+    statId: str
+    title: str | None
+    description: str | None
+    season: str | None
+    tourAverage: str | None
+    url: str
+    leaders: list[Prv_pgatour_PgaTourStatLeader_Out]
+
+class Prv_pgatour_PgaTourStatLeader_Out(TypedDict):
+    rank: float | None
+    playerId: str
+    name: str
+    country: str | None
+    values: list[Prv_pgatour_PgaTourStatLeader_Out_values_item_Out]
+
+class Prv_pgatour_PgaTourStatLeader_Out_values_item_Out(TypedDict):
+    name: str
+    value: str
+
+class Prv_pgatour_PgaTourListStatsArgs_In(TypedDict):
+    query: NotRequired[str]
+
+class Prv_pgatour_PgaTourStat_Out(TypedDict):
+    statId: str
+    title: str
+    category: str
+    group: str | None
+
+class Prv_pgatour_PgaTourSearchArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+
+class Prv_pgatour_PgaTourPlayerEnvelope_Out(TypedDict):
+    results: list[Prv_pgatour_PgaTourPlayerHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_pgatour_PgaTourPlayerHit_Out(TypedDict):
+    playerId: str
+    name: str
+    country: str | None
+    isActive: bool
+    url: str
+
 class Prv_phenom_PhenomListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
@@ -90412,6 +90617,31 @@ class Prv_theatlantic_AtlanticCrosswordClue_Out(TypedDict):
     row: float
     col: float
 
+class Prv_theatlantic_listComments_args_u1_In(TypedDict):
+    url: str
+    cursor: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_theatlantic_AtlanticCommentPage_Out(TypedDict):
+    storyUrl: str
+    total: float | None
+    results: list[Prv_theatlantic_AtlanticComment_Out]
+    returned: float
+    nextCursor: str | None
+    isClosed: bool
+    warnings: list[str]
+
+class Prv_theatlantic_AtlanticComment_Out(TypedDict):
+    id: str
+    parentId: str | None
+    depth: float
+    author: str | None
+    html: str
+    text: str
+    createdAt: str | None
+    reactions: float
+    replyCount: float
+
 class Prv_theatlantic_getRabbithole_id_u1_In(TypedDict):
     id: str
 
@@ -92498,6 +92728,18 @@ class Prv_tmobile_TmobilePlan_Out(TypedDict):
     billingSoc: str
     tagline: str | None
     highlights: list[str]
+
+class Prv_tmobile_TmobilePrepaidPlanList_Out(TypedDict):
+    plans: list[Prv_tmobile_TmobilePrepaidPlan_Out]
+    total: float
+    warnings: list[str]
+
+class Prv_tmobile_TmobilePrepaidPlan_Out(TypedDict):
+    name: str
+    monthlyPriceAutopay: float
+    firstMonthPrice: float | None
+    description: str
+    detailsUrl: str | None
 
 class Prv_tmobile_listDeals_arg_In(TypedDict):
     section: NotRequired[str]
@@ -97255,6 +97497,18 @@ class Prv_uscis_uscisCaseStatus_Out(TypedDict):
     raw: Any
     source: Literal["callerBrowser"]
 
+class Prv_usda_gov_usda_govSearchPage_Out(TypedDict):
+    query: str
+    page: float
+    total: float
+    results: list[Prv_usda_gov_usda_govSearchResult_Out]
+
+class Prv_usda_gov_usda_govSearchResult_Out(TypedDict):
+    title: str
+    url: str
+    date: NotRequired[str]
+    tags: list[str]
+
 class Prv_usps_findEddmRoutes_args_In(TypedDict):
     zip: str
 
@@ -97730,6 +97984,21 @@ class Prv_va_gov_va_govEvent_Out(TypedDict):
 class Prv_va_gov_va_govEvent_Out_occurrences_item_Out(TypedDict):
     startsAt: str | None
     endsAt: str | None
+
+class Prv_vacationstogo_VtgShip_Out(TypedDict):
+    name: str
+    cruiseLine: str
+    cruiseLineUrl: str
+    url: str
+    yearBuilt: float | None
+    yearRefurbished: float | None
+    passengers: float | None
+    rating: float | None
+
+class Prv_vacationstogo_VtgCruiseLine_Out(TypedDict):
+    name: str
+    url: str
+    shipCount: float
 
 class Prv_vagaro_BusinessArgs_In(TypedDict):
     business: str
@@ -125439,7 +125708,10 @@ class Prv_fbsappliance(Protocol):
         """
 
 class Prv_fec(Protocol):
-    """Look up US federal candidates and their campaign committees' contact details"""
+    """US federal campaign finance from the FEC: candidates and their committees' contact
+    details, newly registered committees, what each committee raised, spent and holds, and
+    who it paid
+    """
 
     async def listCandidates(self, args: Prv_fec_ListCandidatesArgs_In, /) -> Prv_fec_ListCandidatesResult_Out:
         """Lists US federal election candidates (FEC filings) by election year, party, office,
@@ -125450,6 +125722,24 @@ class Prv_fec(Protocol):
     async def getCandidate(self, args: Prv_fec_GetCandidateArgs_In, /) -> Prv_fec_GetCandidateResult_Out:
         """One FEC candidate's mailing address plus each principal campaign committee's website,
         email, treasurer and address
+        """
+
+    async def listCommittees(self, args: Prv_fec_ListCommitteesArgs_In, /) -> Prv_fec_ListCommitteesResult_Out:
+        """Lists FEC-registered political committees (campaigns, PACs, Super PACs, party
+        committees) by registration date, type, party, state or name, newest first, each with
+        treasurer, filing frequency and its fec.gov page
+        """
+
+    async def getCommitteeFinancials(self, args: Prv_fec_GetCommitteeFinancialsArgs_In, /) -> Prv_fec_GetCommitteeFinancialsResult_Out:
+        """Money raised, spent and cash on hand for up to 100 FEC committees in one call, summed
+        over their filed reports (latest amendment of each), with the latest report's period and
+        PDF
+        """
+
+    async def listDisbursements(self, args: Prv_fec_ListDisbursementsArgs_In, /) -> Prv_fec_ListDisbursementsResult_Out:
+        """Itemized FEC disbursements (Schedule B) newest first, by committee ids and/or recipient
+        name (e.g. every committee paying a given vendor), with amount, date, purpose and the
+        filing PDF
         """
 
 class Prv_fedex(Protocol):
@@ -142382,6 +142672,46 @@ class Prv_pexels(Protocol):
         source-page URLs.
         """
 
+class Prv_pgatour(Protocol):
+    """pgatour.com: live and past tournament leaderboards, the season schedule with winners and
+    purses, player search and profiles, and the official stat leaderboards (strokes gained,
+    driving distance…).
+    """
+
+    async def getLeaderboard(self, args: Prv_pgatour_PgaTourLeaderboardArgs_In | None = None, /) -> Prv_pgatour_PgaTourLeaderboard_Out:
+        """Reads the PGA TOUR leaderboard — this week's event by default, or any past tournament by
+        id from getSchedule — with each player's position, score to par, thru, round scores and
+        total strokes.
+        """
+
+    async def getPlayer(self, args: Prv_pgatour_PgaTourPlayerArgs_In, /) -> Prv_pgatour_PgaTourPlayer_Out:
+        """Reads a PGA TOUR player's profile by id (from searchPlayers): country, birth date, age,
+        birthplace, college, year turned pro, and career highlights such as wins, top 10s and
+        FedExCup standing.
+        """
+
+    async def getSchedule(self, args: Prv_pgatour_PgaTourScheduleArgs_In | None = None, /) -> Prv_pgatour_PgaTourSchedule_Out:
+        """Lists the PGA TOUR season schedule (current season by default, or a year): every
+        tournament's id, dates, course and city, status, purse, and the champion with winner's
+        earnings.
+        """
+
+    async def getStatLeaders(self, args: Prv_pgatour_PgaTourStatArgs_In, /) -> Prv_pgatour_PgaTourStatLeaders_Out:
+        """Reads one official PGA TOUR stat leaderboard by stat id (from listStats), e.g. SG: Total
+        or Driving Distance: each player's rank and the stat's values, plus the tour average.
+        """
+
+    async def listStats(self, args: Prv_pgatour_PgaTourListStatsArgs_In | None = None, /) -> list[Prv_pgatour_PgaTourStat_Out]:
+        """Lists the PGA TOUR's official stats (strokes gained, driving, approach, putting,
+        scoring, money) with their stat ids, optionally filtered by a word in the stat's name.
+        """
+
+    async def searchPlayers(self, args: Prv_pgatour_PgaTourSearchArgs_In, /) -> Prv_pgatour_PgaTourPlayerEnvelope_Out:
+        """Finds PGA TOUR players by name in the site's own player directory. Returns `results`
+        (each match's player id, name, country, whether active, and profile URL), the
+        directory's `total` match count, and a warning when `limit` cut the list short.
+        """
+
 class Prv_phenom(Protocol):
     """Open jobs on a company's Phenom-powered careers site (Baylor Scott & White, Children's
     Healthcare of Atlanta and others) — title, location, category, shift, posted date and
@@ -151845,6 +152175,11 @@ class Prv_theatlantic(Protocol):
         Optional date (YYYY-MM-DD, default latest) and includeSolution.
         """
 
+    async def listComments(self, args: str | Prv_theatlantic_listComments_args_u1_In, /) -> Prv_theatlantic_AtlanticCommentPage_Out:
+        """Lists the reader comments on one article (its theatlantic.com URL), newest first, with
+        replies flattened under parentId. Optional cursor and limit page through.
+        """
+
     async def getRabbithole(self, id: str | Prv_theatlantic_getRabbithole_id_u1_In, /) -> Prv_theatlantic_AtlanticRabbithole_Out:
         """Reads a Rabbithole trivia puzzle (today's, or by id): its questions, answers and hints."""
 
@@ -153115,6 +153450,12 @@ class Prv_tmobile(Protocol):
         First Responder or Student, the number of lines the card covers, billing SOC, tagline
         and highlights), narrowed by category and line count. Monthly prices are not returned:
         the page fills them in with its own script.
+        """
+
+    async def listPrepaidPlans(self, /) -> Prv_tmobile_TmobilePrepaidPlanList_Out:
+        """Lists T-Mobile Prepaid's monthly plans from t-mobile.com/prepaid (Starter, Unlimited,
+        Unlimited Plus) with the AutoPay monthly price, the first-month price and the plan
+        description.
         """
 
     async def listDeals(self, arg: Prv_tmobile_listDeals_arg_In, /) -> Prv_tmobile_TmobileDealList_Out:
@@ -155107,6 +155448,16 @@ class Prv_uscis(Protocol):
         throws naming the extension when none is connected.
         """
 
+class Prv_usda_gov(Protocol):
+    """U.S. Department of Agriculture — search usda.gov for news releases, reports, programs
+    and pages across its agencies.
+    """
+
+    async def search(self, query: str, page: float | None = None, /) -> Prv_usda_gov_usda_govSearchPage_Out:
+        """Searches usda.gov by keyword — returns the site's results (title, url, date, tags) with
+        the total match count, 10 per page.
+        """
+
 class Prv_usps(Protocol):
     """USPS's own Retail Postage Price Calculator (postcalc.usps.com) — prices a domestic
     package across every USPS Mail Service that quotes it for a ZIP-to-ZIP move, weight and
@@ -155281,6 +155632,24 @@ class Prv_va_gov(Protocol):
     async def listEvents(self, args: str | Prv_va_gov_listEvents_args_u1_In, /) -> Prv_va_gov_va_govEventList_Out:
         """Upcoming VA outreach events nationally, or for one facility system (no argument, or {
         system: "boston-health-care" }): title, occurrences, location, description and link
+        """
+
+class Prv_vacationstogo(Protocol):
+    """vacationstogo.com's cruise ships table — every ship by cruise line with year built,
+    refit, passenger count and the site's own star rating — and the cruise lines it sells.
+    Its sailing-deal search needs an email sign-in and is not covered.
+    """
+
+    async def listShips(self, query: str | None = None, /) -> list[Prv_vacationstogo_VtgShip_Out]:
+        """Every cruise ship vacationstogo.com lists, with cruise line, year built, year
+        refurbished, passenger capacity and the site's 6-star rating. A query narrows by words
+        in the ship or line name ("viking", "royal caribbean oasis"); none returns all. THROWS
+        when a query matches nothing.
+        """
+
+    async def listCruiseLines(self, /) -> list[Prv_vacationstogo_VtgCruiseLine_Out]:
+        """The cruise lines vacationstogo.com sells, with each line's page URL and how many ships
+        it lists.
         """
 
 class Prv_vagaro(Protocol):
@@ -160888,6 +161257,7 @@ class BowmarkProviders(Protocol):
     perfumesclub: Prv_perfumesclub
     personio: Prv_personio
     pexels: Prv_pexels
+    pgatour: Prv_pgatour
     phenom: Prv_phenom
     pike13: Prv_pike13
     pilotprotocol: Prv_pilotprotocol
@@ -161167,8 +161537,10 @@ class BowmarkProviders(Protocol):
     usatoday: Prv_usatoday
     usbank: Prv_usbank
     uscis: Prv_uscis
+    usda_gov: Prv_usda_gov
     usps: Prv_usps
     va_gov: Prv_va_gov
+    vacationstogo: Prv_vacationstogo
     vagaro: Prv_vagaro
     vbt: Prv_vbt
     vercel: Prv_vercel

@@ -1,5 +1,5 @@
 {
-  "version": "d752ede20e665ab4da0d9481168fb7c4d35fe9cf87d4b49d3d73403011354cf5",
+  "version": "48c2448205c15249c4e9ce8f8d1ec52742b9cbaeff525c6ec63df35cd13ce9aa",
   "units": {
     "address_validation": {
       "defs": {
@@ -79445,6 +79445,36 @@
             }
           ]
         },
+        "GetCommitteeFinancialsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "committeeIds",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "since",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "ListCandidatesArgs": {
           "k": "object",
           "props": [
@@ -79505,6 +79535,143 @@
               "optional": true
             }
           ]
+        },
+        "ListCommitteesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "registeredSince",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "registeredBefore",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "committeeType",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "party",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "cycle",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListDisbursementsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "committeeIds",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "recipientName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "since",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "until",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "minAmount",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -79527,11 +79694,44 @@
             },
             "optional": false
           }
+        ],
+        "listCommittees": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListCommitteesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getCommitteeFinancials": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetCommitteeFinancialsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listDisbursements": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListDisbursementsArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "listCandidates": "116aa3ea2dc8a982",
-        "getCandidate": "31ae37abe758f38e"
+        "listCandidates": "61490d73f92801a7",
+        "getCandidate": "e65ab888a2e4dc8d",
+        "listCommittees": "b57c9326b76e2b2e",
+        "getCommitteeFinancials": "29abedea778b6bbb",
+        "listDisbursements": "1f53cd07d28c4ab4"
       }
     },
     "providers.fedex": {
@@ -154107,6 +154307,166 @@
         "search": "c45cc8ab9e9d1e73"
       }
     },
+    "providers.pgatour": {
+      "defs": {
+        "PgaTourLeaderboardArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "tournamentId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "PgaTourListStatsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "PgaTourPlayerArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "playerId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "PgaTourScheduleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "season",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "PgaTourSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "PgaTourStatArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "statId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getLeaderboard": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PgaTourLeaderboardArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getPlayer": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PgaTourPlayerArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getSchedule": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PgaTourScheduleArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getStatLeaders": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PgaTourStatArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listStats": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PgaTourListStatsArgs"
+            },
+            "optional": true
+          }
+        ],
+        "searchPlayers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PgaTourSearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getLeaderboard": "75ab838c9e651e69",
+        "getPlayer": "47271b20c16711aa",
+        "getSchedule": "1b21eb7a403d03aa",
+        "getStatLeaders": "b0950186d7bf8f2e",
+        "listStats": "1028bc72cc34bae3",
+        "searchPlayers": "82d06f0918a06c27"
+      }
+    },
     "providers.phenom": {
       "defs": {
         "PhenomListOptions": {
@@ -198203,6 +198563,46 @@
             "optional": false
           }
         ],
+        "listComments": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "url",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "cursor",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "limit",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getRabbithole": [
           {
             "name": "id",
@@ -198791,33 +199191,34 @@
         ]
       },
       "digests": {
-        "searchArticles": "1d90d7cfc0e025a6",
-        "getArticle": "020da135d9656b5e",
-        "getNewsletterIssue": "f8ba0afaf7a68a03",
-        "listNarratedArticles": "3e9e2a60a1f83396",
-        "listPhotoStories": "3e9e2a60a1f83396",
-        "listGames": "3f2fc2178ec324c1",
-        "getBracketCity": "823433ad535e8416",
-        "getCrossword": "1d2380909a6b509b",
-        "getRabbithole": "bd486aa67d792b37",
-        "getProject": "83174c5b3e1429ef",
-        "listProjects": "c1935509fec4bbff",
-        "listHeadlines": "09b652954215d59a",
-        "listLatestArticles": "3e9e2a60a1f83396",
-        "listSections": "e09ab72bfe86274d",
-        "browseSection": "1f188f4ea09e248a",
-        "searchAuthors": "902192ab32e09dd8",
-        "getAuthor": "540475ade003a2ec",
-        "listMostPopular": "3e9e2a60a1f83396",
-        "browseTopic": "f8f8c089f8754129",
-        "browseCategory": "690bc3a2184cd3f3",
-        "getRelatedArticles": "af60a06eee1e86e0",
-        "listMagazineIssues": "5d6cfe2afe04ca1a",
-        "getMagazineIssue": "7fb91303db10e307",
-        "listNewsletters": "41175afdc0438f5b",
-        "getNewsletter": "73f35a0abb0201e9",
-        "listPodcasts": "1649b54c9598593a",
-        "getPodcast": "4ac0be69f7ddd4bd"
+        "searchArticles": "f32c07c76dfd931b",
+        "getArticle": "0c1bd8fe17486d7c",
+        "getNewsletterIssue": "ecb1f7b66e38ca8c",
+        "listNarratedArticles": "bcffb10787c7ca41",
+        "listPhotoStories": "bcffb10787c7ca41",
+        "listGames": "6f377815607a8342",
+        "getBracketCity": "735e372152c4ef0f",
+        "getCrossword": "6dd99c326c2b1b67",
+        "listComments": "7c78c04034b4519a",
+        "getRabbithole": "c1074713cf2a09fc",
+        "getProject": "5ebb6b0a4f43c674",
+        "listProjects": "c0bf5ee4a2d7a3c6",
+        "listHeadlines": "7dbd0f18092b3a42",
+        "listLatestArticles": "bcffb10787c7ca41",
+        "listSections": "6fcf1a8875807c01",
+        "browseSection": "626a7c66379276aa",
+        "searchAuthors": "4df53debc29ff200",
+        "getAuthor": "c69dc2a2f30b23c1",
+        "listMostPopular": "bcffb10787c7ca41",
+        "browseTopic": "6e21647788e56520",
+        "browseCategory": "02786acbe5bb42f0",
+        "getRelatedArticles": "fbe99aca14c983f0",
+        "listMagazineIssues": "53454206b3e46c74",
+        "getMagazineIssue": "183b47655f814c0c",
+        "listNewsletters": "0605615a60365a9d",
+        "getNewsletter": "de22d89133faf8d6",
+        "listPodcasts": "4251fbac3945f815",
+        "getPodcast": "f2ba608499a459e0"
       }
     },
     "providers.thefork": {
@@ -203166,6 +203567,7 @@
             "optional": false
           }
         ],
+        "listPrepaidPlans": [],
         "listDeals": [
           {
             "name": "arg",
@@ -203254,14 +203656,15 @@
         ]
       },
       "digests": {
-        "findDevices": "d6d312c0558cdc51",
-        "getDevice": "69dc139f9569d424",
-        "listPlans": "0228fcc651cca060",
-        "listDeals": "49a5a51afd0ed138",
-        "findStores": "753d5a5f3920eb33",
-        "getUpgradeOffer": "fd45fb0f99a37e65",
-        "signup": "eef7ec74a2be3e24",
-        "confirmSignup": "530001177f92cb4c"
+        "findDevices": "664c38f35a3427a5",
+        "getDevice": "031ec06fcce2756e",
+        "listPlans": "8d889ee3266ddd10",
+        "listPrepaidPlans": "f42e8fff08fa839b",
+        "listDeals": "76d40f06f3a64a4b",
+        "findStores": "d00c961377c95b0f",
+        "getUpgradeOffer": "f0834e6628d7cb61",
+        "signup": "c93cdfc8298df1f3",
+        "confirmSignup": "5760a854b9d2d448"
       }
     },
     "providers.tmz": {
@@ -213335,6 +213738,30 @@
         "caseStatus": "e64f8c0ec4f119b8"
       }
     },
+    "providers.usda_gov": {
+      "defs": {},
+      "functions": {
+        "search": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "page",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "search": "faa7cc2291502095"
+      }
+    },
     "providers.usps": {
       "defs": {
         "FindPostOfficesArgs": {
@@ -214143,6 +214570,25 @@
         "findAccreditedRepresentatives": "b5e74b5559654c71",
         "getBenefitPage": "16b31f7b25ddc630",
         "listEvents": "49fdf738bc567153"
+      }
+    },
+    "providers.vacationstogo": {
+      "defs": {},
+      "functions": {
+        "listShips": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
+          }
+        ],
+        "listCruiseLines": []
+      },
+      "digests": {
+        "listShips": "f9b60d9456a2a557",
+        "listCruiseLines": "cbe19b6bc6fc131e"
       }
     },
     "providers.vagaro": {

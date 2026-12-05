@@ -86,6 +86,7 @@ const DIRECTORY = [
   { name: "Cleveland Clinic", state: "OH", url: "https://ccf.wd1.myworkdayjobs.com/ClevelandClinicCareers", verified: "2026-12-04" },
   { name: "Mercy Health (Ohio)", state: "OH", url: "https://easyservice.wd5.myworkdayjobs.com/MercyHealthCareers", verified: "2026-12-04" },
   { name: "Orlando Health", state: "FL", url: "https://careers.orlandohealth.com/careers-home/jobs", verified: "2026-12-03" },
+  { name: "AdventHealth", state: "FL", url: "https://adventhealth.wd12.myworkdayjobs.com/AH_External_Career_Site", verified: "2026-12-04" },
   { name: "Garnet Health", state: "NY", url: "https://careers.garnethealth.org/careers-home/jobs", verified: "2026-12-03" },
   { name: "Bassett Healthcare Network", state: "NY", url: "https://jobs.bassett.org/careers-home/jobs", verified: "2026-12-03" },
   { name: "University Hospitals", state: "OH", url: "https://uhhospitals.taleo.net/careersection/2/jobsearch.ftl", verified: "2026-12-03" },
