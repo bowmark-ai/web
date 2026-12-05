@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: cb4980c8bc21583f22ffbb359bcfdcb82aafa658e2662ea0f4411ca26db2b388
-# 103 capabilities, 1095 providers, 6828 typed functions, 20 refused.
+# Manifest version: dab32ee74a9dc837ae95f7690d7f3d862322dfb5ba241263513a919261bb2a17
+# 103 capabilities, 1095 providers, 6831 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -26279,6 +26279,30 @@ class Prv_craigslist_CraigslistEditResult_Out(TypedDict):
     done: bool
     warnings: list[str]
 
+class Prv_craigslist_createPosting_args_In(TypedDict):
+    area: str
+    title: str
+    body: str
+    postal: NotRequired[str]
+    price: NotRequired[float]
+    category: NotRequired[str]
+
+class Prv_craigslist_CraigslistCreatePostingResult_Out(TypedDict):
+    created: bool
+    steps: float
+    manageUrl: str | None
+    warnings: list[str]
+
+class Prv_craigslist_replyToListing_args_In(TypedDict):
+    url: str
+    message: str
+
+class Prv_craigslist_CraigslistReplyResult_Out(TypedDict):
+    listing: str
+    sent: bool
+    relay: str | None
+    warnings: list[str]
+
 class Prv_craigslist_updateAccountSettings_args_In(TypedDict):
     settings: Mapping[str, str | float | bool]
 
@@ -48482,6 +48506,35 @@ class Prv_idme_IdmeFeaturedPage_Out_deals_item_Out(TypedDict):
     title: str
     group: str | None
     imageUrl: str | None
+    storeUrl: str | None
+
+class Prv_idme_IdmeCategoryArgs_In(TypedDict):
+    category: str
+    page: NotRequired[float]
+
+class Prv_idme_IdmeCategoryPage_Out(TypedDict):
+    category: str
+    featuredStores: list[Prv_idme_IdmeCategoryPage_Out_featuredStores_item_Out]
+    offers: list[Prv_idme_IdmeCategoryPage_Out_offers_item_Out]
+    totalOffers: float | None
+    page: float
+    lastPage: float
+
+class Prv_idme_IdmeCategoryPage_Out_featuredStores_item_Out(TypedDict):
+    storeId: float
+    slug: str | None
+    name: str
+    cashBack: str | None
+    offerCount: float | None
+    storeUrl: str
+
+class Prv_idme_IdmeCategoryPage_Out_offers_item_Out(TypedDict):
+    offerId: float
+    storeId: float | None
+    storeSlug: str | None
+    store: str
+    title: str
+    group: str | None
     storeUrl: str | None
 
 class Prv_ihg_search_args_In(TypedDict):
@@ -120581,6 +120634,18 @@ class Prv_craigslist(Protocol):
         throws.
         """
 
+    async def createPosting(self, args: Prv_craigslist_createPosting_args_In, opts: ConnectionOption | None = None, /) -> Prv_craigslist_CraigslistCreatePostingResult_Out:
+        """Posts a new free-category Craigslist ad (title, body, optional price, postal code) by
+        walking the post.craigslist.org wizard as the signed-in caller; returns the manage link
+        when Craigslist shows one. Needs the caller signed in.
+        """
+
+    async def replyToListing(self, args: Prv_craigslist_replyToListing_args_In, opts: ConnectionOption | None = None, /) -> Prv_craigslist_CraigslistReplyResult_Out:
+        """Sends a message to a Craigslist listing's poster through the anonymised reply relay, as
+        the signed-in caller; when the reply page offers only a relay address, returns it
+        instead. Needs the caller signed in.
+        """
+
     async def updateAccountSettings(self, args: Prv_craigslist_updateAccountSettings_args_In, opts: ConnectionOption | None = None, /) -> Prv_craigslist_CraigslistSettingsResult_Out:
         """Changes the signed-in caller's Craigslist account settings by form field name, then
         reads the settings tab back to confirm the values stuck. Needs the caller signed in; a
@@ -131794,6 +131859,11 @@ class Prv_idme(Protocol):
     async def listFeaturedDeals(self, args: Prv_idme_IdmeFeaturedArgs_In | None = None, /) -> Prv_idme_IdmeFeaturedPage_Out:
         """The popular member deals on ID.me Shop's home page, paged: offer id, store, deal title,
         member group and store link
+        """
+
+    async def listCategoryStores(self, args: Prv_idme_IdmeCategoryArgs_In, /) -> Prv_idme_IdmeCategoryPage_Out:
+        """One ID.me Shop category: its featured stores (cash-back rate, offer count) and a page of
+        its member offers
         """
 
 class Prv_ihg(Protocol):

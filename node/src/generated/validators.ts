@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: cb4980c8bc21583f22ffbb359bcfdcb82aafa658e2662ea0f4411ca26db2b388
-// 6828 checked, 20 unchecked.
+// Manifest version: dab32ee74a9dc837ae95f7690d7f3d862322dfb5ba241263513a919261bb2a17
+// 6831 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "cb4980c8bc21583f22ffbb359bcfdcb82aafa658e2662ea0f4411ca26db2b388",
+  "version": "dab32ee74a9dc837ae95f7690d7f3d862322dfb5ba241263513a919261bb2a17",
   "units": {
     "address_validation": {
       "defs": {
@@ -54385,6 +54385,116 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "createPosting": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "area",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "title",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "body",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "postal",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "price",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "replyToListing": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "message",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "updateAccountSettings": [
           {
             "name": "args",
@@ -54769,28 +54879,30 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getListing": "84c4b3da1b3d4396",
-        "getAccountHome": "d1b557ec7fe6409c",
-        "listFavorites": "6208a4ad4bc0dc52",
-        "listSavedSearches": "c8fc7a5b9e37f2e0",
-        "addFavorite": "dd0eb096532ebd38",
-        "editPosting": "e36aef3715a4abfd",
-        "updateAccountSettings": "72de8c55f9d5348a",
-        "deletePosting": "5c7a5f87d1cb7e4e",
-        "renewPosting": "5c7a5f87d1cb7e4e",
-        "repostPosting": "5c7a5f87d1cb7e4e",
-        "saveSearch": "023e87206080b75b",
-        "getListingImages": "c51bb495d8edf6d2",
-        "getListingMap": "629370b3230ac3b0",
-        "listAreas": "0d14a169f25938b6",
-        "listCategories": "e1bcdf4463a9a8e0",
-        "searchForSale": "15074bab43236c76",
-        "searchHousing": "96064203358fbb27",
-        "searchNearby": "98f37f90e63501c2",
-        "searchJobs": "658a8e73f749aa9b",
-        "searchListings": "15074bab43236c76",
-        "signup": "448de60374934405",
-        "confirmSignup": "9c65aaa5fe6dea49"
+        "getListing": "ffc22ca5146cbb19",
+        "getAccountHome": "4b59419c9225ccf9",
+        "listFavorites": "deedcf7c2fd1efb7",
+        "listSavedSearches": "34e9479803a3ff95",
+        "addFavorite": "3149c93f649764dc",
+        "editPosting": "48ddce17c4890bc9",
+        "createPosting": "f46bbbd382fc1c28",
+        "replyToListing": "68fc98538b6d81e0",
+        "updateAccountSettings": "c196ff8825ba38f4",
+        "deletePosting": "c804ccd697e5b4ae",
+        "renewPosting": "c804ccd697e5b4ae",
+        "repostPosting": "c804ccd697e5b4ae",
+        "saveSearch": "f884a81b6d118732",
+        "getListingImages": "9a6fea60f59b1b15",
+        "getListingMap": "b0bdee5df11fc8a7",
+        "listAreas": "ff50c579db4ad521",
+        "listCategories": "71b22d2e3ba68b94",
+        "searchForSale": "2c542cce8d7ffa82",
+        "searchHousing": "518775a63bb14cf1",
+        "searchNearby": "812d4564f84d9289",
+        "searchJobs": "46fedf60e5f5efb5",
+        "searchListings": "2c542cce8d7ffa82",
+        "signup": "22247bfb76c68d5f",
+        "confirmSignup": "0d2e98f4efa14f41"
       }
     },
     "providers.crateandbarrel": {
@@ -102690,6 +102802,25 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.idme": {
       "defs": {
+        "IdmeCategoryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "IdmeFeaturedArgs": {
           "k": "object",
           "props": [
@@ -102832,17 +102963,28 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": true
           }
+        ],
+        "listCategoryStores": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IdmeCategoryArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "getServiceStatus": "e88e3630940b7065",
-        "searchStores": "20cc88c92da66198",
-        "listIncidents": "6f43e54036d15c5e",
-        "getStore": "9b59a6bed75e363b",
-        "getStoreGroupDiscount": "e720df2093650e59",
-        "listCategories": "cba700d95a2b91d4",
-        "listTrendingOffers": "ad9771e59f8fd25a",
-        "listFeaturedDeals": "5052a40092bc7bce"
+        "getServiceStatus": "f76d3cdff0f96461",
+        "searchStores": "c3175efc63bd7e43",
+        "listIncidents": "80289f9de1603b42",
+        "getStore": "cf994bf1ba550a3e",
+        "getStoreGroupDiscount": "463c3cd0d15dbc33",
+        "listCategories": "c4accf2df8d7fc70",
+        "listTrendingOffers": "405d2034b7655ac6",
+        "listFeaturedDeals": "651ed3768413966a",
+        "listCategoryStores": "c206e5b4676494f7"
       }
     },
     "providers.ihg": {

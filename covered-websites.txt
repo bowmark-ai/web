@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,423 sites, generated 2026-12-05.
+# Every website Bowmark covers: 156,424 sites, generated 2026-12-05.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -47843,6 +47843,7 @@ aneelascollection.com	aneelascollection.com	14
 anejo-mexican-bistro-tequila-bar.myshopify.com	Anejo Mexican Bistro	10
 anek-designs.myshopify.com	Anek Designs	10
 anekatusma.com	Aneka Tusma	6
+anekke.com	anekke.com	14
 anekke.de	anekke.de	14
 anekke.es	anekke.es	14
 anekke.fr	anekke.fr	14
@@ -49651,6 +49652,7 @@ artepluralgaleria.myshopify.com	artepluralgaleria	10
 artepublicopress.com	Arte Publico Press	6
 arterfakproject.com	Arterfak Project	6
 artesanodemexico.com	Artesano de Mexico Webshop	6
+artesanou.com.br	artesanou.com.br	3
 artescape-shop.myshopify.com	Artescape Shop	10
 artesintonia.com.br	artesintonia.com.br	14
 artevaris.com	artevaris.com	14
@@ -57022,6 +57024,7 @@ bottoms-nursery.myshopify.com	Bottoms Nursery	10
 bottos-italian-line.myshopify.com	Botto's Italian Line Restaurant	10
 bottumz-up-lingerie.myshopify.com	BOTTUMZ UP	10
 botun-okologisk-markedshage-og-smabruk.myshopify.com	Bøtun	10
+bouchara.com	bouchara.com	14
 boucheriedroux.ch	Droux l’Essentiel	6
 bouchier-official.myshopify.com	Boochier	10
 bouchonprg.myshopify.com	Maison Bouchon	10
@@ -64802,6 +64805,7 @@ consolatio.com.br	consolatio.com.br	1
 consoletronics.com	Consoletronics	6
 consolidatedfitnessequipment.com	Consolidated Fitness Equipment	6
 consolto-videochat.myshopify.com	Consolto VideoChat	10
+consort-spirit.org	consort-spirit.org	10
 consort-statement.org	consort-statement.org	10
 consortiumasc.myshopify.com	Consortium	10
 consortiumbo.nl	consortiumbo.nl	10
@@ -65845,7 +65849,7 @@ craiglawsonstudio.com	craiglawsonstudio.com	10
 craigmankelow.myshopify.com	craigmankelow	10
 craigmoreonline.co.uk	craigmoreonline.co.uk	16
 craigndave.org	Craig 'n' Dave	6
-craigslist.org	Craigslist	20
+craigslist.org	Craigslist	22
 craigsmunitions.com	craigsmunitions	6
 crama-villa-veche.myshopify.com	Crama Villa Veche	10
 crandalloffice.com	crandalloffice.com	1
@@ -70102,7 +70106,7 @@ disensors.com	Durham Instruments	6
 disfit.com.ar	disfit.com.ar	8
 disfracesjarana.com	disfracesjarana.com	16
 disfracessimon.com	disfracessimon.com	14
-disfragancias.com	disfragancias.com	1
+disfragancias.com	disfragancias.com	14
 disfrazzes.com	disfrazzes.com	14
 disfrazzes.pt	disfrazzes.pt	14
 disfrutame-tapachula.myshopify.com	Disfrutame Arreglos Frutales	10
@@ -71587,7 +71591,6 @@ drvaidyas.com	drvaidyas.com	14
 drveda.in	drveda.in	14
 drvegan.com	drvegan.com	14
 drvernetta.myshopify.com	Dr. Vernetta Cirugia y Medicina Estética	10
-drvims.com	drvims.com	14
 drwatsoncbd.myshopify.com	Dr Watson® UK	10
 drwellhausen.myshopify.com	Wellhausen Institute of Functional Medicine	10
 drwellnesstherapy.com	Dr Wellness Therapy	6
@@ -82625,6 +82628,7 @@ gladys-flowers.myshopify.com	Gladys Flowers	10
 glam-air.myshopify.com	Glam Air	10
 glam-box-vi.myshopify.com	Glam Box VI	10
 glam-fit-club.myshopify.com	Glam Fit Club	10
+glam-moda.com	glam-moda.com	14
 glam-out-clothes.myshopify.com	Glam-Out	10
 glam42.co.il	glam42.co.il	14
 glama.ai	Glama	1
@@ -84157,7 +84161,7 @@ gravestonerubbing.myshopify.com	Gravestone Rubbing Supplies	10
 graveyard-vineyards.myshopify.com	Graveyard Vineyards	10
 graveyardperformance.com	graveyardperformance.com	14
 gravia.trade	gravia.trade	6
-gravidtid.dk	gravidtid.dk	1
+gravidtid.dk	gravidtid.dk	14
 gravite.net	gravite.net	10
 gravity-engine.com	gravity-engine.com	9
 gravity-gear-2.myshopify.com	Gravity Gear	10
@@ -85995,7 +85999,7 @@ harmar.com	Harmar Mobility	4
 harmlessharvest.com	harmlessharvest.com	14
 harmoniaoils.myshopify.com	Harmonia Anointing Oils	10
 harmonica123store.myshopify.com	Harmonica123	10
-harmonie.design	harmonie.design	1
+harmonie.design	harmonie.design	14
 harmonioussocietyevents.myshopify.com	HARMONIOUS SOCIETY EVENTS	10
 harmony-in-the-hustle.myshopify.com	Harmony in the Hustle	10
 harmony-surgical-designs.myshopify.com	Harmony Surgical Designs	10
@@ -89831,7 +89835,7 @@ icyconsulting.com	ICY CONSULTING	6
 icymbeauty.com	icymbeauty.com	6
 icyssblu.myshopify.com	ICYSS BLU LLC	10
 id-wear-that-store.myshopify.com	I'd Wear That	10
-id.me	ID.me	8
+id.me	ID.me	9
 id071w-gs.myshopify.com	belfdesign	10
 id0vgn-xz.myshopify.com	Rio Ceramics - Tiles & Bathrooms	10
 idaeo.ai	idaeo.ai	5
@@ -96418,7 +96422,6 @@ kingjime.com	KingJime Machine Limited	6
 kingkardpf.com	KingKar	6
 kingkingmerch.myshopify.com	King King	10
 kingklave.com	KING KLAVÉ	6
-kinglouie.com	kinglouie.com	14
 kingmac.co.za	King Mac	6
 kingmcneal.com	kingmcneal.com	14
 kingmin.org	Kingdom Ministries, Inc.	6
@@ -107078,7 +107081,6 @@ milton-market-ct-2019.myshopify.com	Milton Market	10
 milton.in	milton.in	14
 miltonandking.com	Milton & King	6
 miltonandking.eu	Milton & King Europe	6
-miltonindustries.com	miltonindustries.com	14
 miltonjmusic.myshopify.com	My Store	10
 miltonkeynescleaningsupplies.co.uk	Milton Keynes Cleaning Supplies	6
 miltons.com	miltons.com	14
@@ -117811,6 +117813,7 @@ paysoproductions-179.myshopify.com	Payso Productions	10
 paystore.com.br	paystore.com.br	10
 paysverco.myshopify.com	Paysverco	10
 paytel.com	paytel.com	10
+payter.com	payter.com	10
 payter.nl	payter.nl	10
 paytons.com.au	Payton's	6
 paytowin.cl	paytowin.cl	14
@@ -118521,7 +118524,6 @@ peruvianconnection.com	peruvianconnection.com	16
 pes-jump-shop.myshopify.com	PES Jump Shop	10
 pesca-sete.myshopify.com	Pesca Sete by Mag'S divers	10
 pescafacil.mx	pescafacil.mx	8
-pescar-expert.ro	pescar-expert.ro	1
 peserico.com	peserico.com	14
 peshawarichappalstore.pk	Peshawari Chappal Store	6
 peshta.de	peshta.de	14
@@ -123063,6 +123065,7 @@ quotewise.io	quotewise.io	21
 quotilio.myshopify.com	Quotilio	10
 quotron-7591.myshopify.com	‎ Quotron	10
 quran.is	quran.is	9
+qurangallery.com	qurangallery.com	15
 quranpedia.net	quranpedia.net	43
 quranwahadith.com	Quran wa Hadith	6
 quranx.com	quranx.com	13
@@ -124339,7 +124342,6 @@ redlineathletics.myshopify.com	Redline Athletics	10
 redlinefresh.com	Redline Fresh	6
 redlionbooks.co.uk	Red Lion Books	6
 redlodgetransition.org	Red Lodge Transition Services	6
-redmagic.gg	redmagic.gg	14
 redmagic.tech	redmagic.tech	1
 redmanshop.com	redmanshop.com	14
 redmark.co.za	Redmark	6
@@ -148760,7 +148762,6 @@ uwowocosplay.com	uwowocosplay.com	14
 uwskenshikai.myshopify.com	UWS Kenshikai Karate & BJJ	10
 ux-gear.myshopify.com	Flying Octopus Design Co.	10
 ux-tree.com	Ux-tree	4
-ux4g.gov.in	ux4g.gov.in	6
 uyaf9f-hp.myshopify.com	Parker Zinn	10
 uycollection.com	uycollection.com	14
 uycollection.myshopify.com	UY Collection	10
@@ -148806,7 +148807,7 @@ v8roadsters.com	V8 Roadsters	6
 v91-winter-session.myshopify.com	v91-winter session	8
 va-be-2.myshopify.com	va:bè	10
 va-blade.myshopify.com	VA Blade	10
-va-imaging.com	va-imaging.com	1
+va-imaging.com	va-imaging.com	14
 va-revolution.myshopify.com	VA Revolution	10
 va-spirit-gear.myshopify.com	Virginia Spirit Gear	10
 va.gov	VA.gov — find VA facilities	13

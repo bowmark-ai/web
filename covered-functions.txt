@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,423 sites, generated 2026-12-05.
+# Every website Bowmark covers and the functions it has: 156,424 sites, generated 2026-12-05.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -284,7 +284,6 @@
 = 17ba06e3 addToBasket applyCoupon checkOrderAvailability findBrand getBasket getLocation getMenu getOrderStatus getProductOptions listOrderDays listRegions listTimeSlots removeBasketItem searchLocations setHandoff startCheckout startGroupOrder startOrder updateBasketItem
 = 17bfe76a ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getHairRecommendation get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 search_catalog#00f04bbe update_cart#e19c1555 update_checkout#7c15eb83
 = 17ed909f addToWishlist autocompleteDestination checkPrice getAccountProfile getBooking getProperty getReviewBreakdown listAvailability listBookings listFilterOptions listPropertyPhotos listPropertyReviews listWishlist removeFromWishlist search
-= 181ac8f0 getServiceStatus getStore getStoreGroupDiscount listCategories listFeaturedDeals listIncidents listTrendingOffers searchStores
 = 181fb91d explain_job_match#d8f51a2e get_job_details#2140ca1b get_search_history#99a82ecf search_jobs_manual#aa4205b2 search_jobs_with_cv#d33ab92e search_jobs_with_profile#99a82ecf
 = 183b9665 checkAvailability getFittings listFitters listStudios
 = 18828b53 get_forum_list#a6449078 get_recent_posts#211d2f49 get_topic#78034c04 search_forum_posts#8c2060c6
@@ -330,6 +329,7 @@
 = 1ba5a21b show-taxi-summary#bc5920be
 = 1bbdefaf createBooking getAvailabilitySlot getItem listAvailability quoteBooking searchItems
 = 1bd7b583 count_jobs#2c20429d get_total_jobs#daea6ffc search_jobs#2c6afa28
+= 1bd83199 getServiceStatus getStore getStoreGroupDiscount listCategories listCategoryStores listFeaturedDeals listIncidents listTrendingOffers searchStores
 = 1c0d3b1f get_document#d917fbf2 list_documents#99a82ecf search_knowledge#a23f3850
 = 1c215567 getDownloads getPackageInfo search
 = 1c230ac6 config_changes#1f1afab7 explain_code#ac4b527f find_setting#9757f79d get_endpoint_config#9452bcfd get_manual_page#2a7d6f7e hourly_changes#ac543d97 list_endpoints#80e48133 list_manual_pages#a6449078 list_tables#a6449078 run_query#951fbae1 search_manual#8de864fb today#a6449078
@@ -853,7 +853,6 @@
 = 457f1d96 list_skills#679ca56f read_skill#33689b9e read_skill_file#38d06c23
 = 458cf8aa allergen#633d0ba6 article#633d0ba6 company#09356d94 diet#3b4c250c exercise#633d0ba6 food#b4112a75 food-world#52165f36 knowledge#e89cf038 management_account#2a4f5c9c management_allergen#f969baf9 management_article#4c1de4b8 management_calendar#6d95fe22 management_company#737a30dc management_diet#4abbe0bd management_ebook#5c3ebd80 management_exercise#8e5d5598 management_exercise_bundle#8d6daa06 management_food#7db2c8c8 management_medication#0fea895a management_patient#81a8af92 management_recipe#30c04aef management_supplement#94cfb4e6 management_training#6c5518a9 medication#633d0ba6 recipe#2bbbcf22 search_allergen#633d0ba6 search_article#633d0ba6 search_company#09356d94 search_diet#3b4c250c search_exercise#633d0ba6 search_food#b4112a75 search_food-world#52165f36 search_food_world#52165f36 search_knowledge#e89cf038 search_medication#633d0ba6 search_recipe#2bbbcf22 search_supplement#ae0e3999 search_user#633d0ba6 supplement#ae0e3999 user#633d0ba6
 = 45a2afd3 createCalendarEvent createContact createFolder deleteCalendarEvent deleteFile deleteMail forwardMail getCalendarEvents getContact getFile getMail listContacts listFiles listFolders listMailFolders moveMail readMailFolder replyToMail respondToEventInvite searchMail sendMail shareFile updateCalendarEvent uploadFile
-= 45acb408 addFavorite deletePosting editPosting getAccountHome getListing getListingImages getListingMap listAreas listCategories listFavorites listSavedSearches renewPosting repostPosting saveSearch searchForSale searchHousing searchJobs searchListings searchNearby updateAccountSettings
 = 45bbacf2 listAffiliates
 = 45c0924d list_available_languages#99a82ecf list_content_at_page#43bc1924 read_page_content#90d7f300 search_knowledge_base#3662ee4c
 = 45dab884 convert_units#dce51619 get_calculator_schema#e652b221 run_calculator#d115bde3 search_calculators#517636c8 solve_math#0b734d8c
@@ -1393,6 +1392,7 @@
 = 72808281 get_space_detail#3e56ec99 search_spaces#ee5027bb
 = 7293a356 addToWatchlist browseFilms film getFilmReviews getFilmStats getList getOwnAccount getPerson getReview getWatchlist listFollowers listFollowing listFriendsActivity listMemberLikes listMemberLists listMemberReviews logFilm markWatched memberDiary memberFilms rateFilm removeFromWatchlist searchFilms searchLists searchMembers setFilmLike
 = 729b969e verifyRegistration
+= 72ae19e0 addFavorite createPosting deletePosting editPosting getAccountHome getListing getListingImages getListingMap listAreas listCategories listFavorites listSavedSearches renewPosting replyToListing repostPosting saveSearch searchForSale searchHousing searchJobs searchListings searchNearby updateAccountSettings
 = 72b2fcd8 autocomplete#3262d74c compare_words#727e3432 etymology#f852fbb9 examples#f852fbb9 find_words#b1a2e242 frequency#f852fbb9 lookup_word#9d14c309 pronunciation#f852fbb9 quiz#9ee84b40 random_word#19a9b573 reverse_translate#81cc336e rhymes#460b305c slang#d5e040e9 sounds_like#1f594c41 synonyms#f852fbb9 translate#fd54e659 unscramble#ea2914df usage_guide#f852fbb9 word_faqs#f852fbb9 word_forms#f852fbb9 word_of_the_day#4ced2598
 = 72ba1d5a getFacilityUnits getMoveInCost listFacilities
 = 72d02414 compare_offers#24ec5476 get_price_history#f25efdd1 get_product#a38701c2 get_product_by_gtin#f0166451 get_product_offers#0b9361be list_product_categories#ec9504ae search_brands#ec9504ae search_products#c9a32560
@@ -2042,7 +2042,6 @@
 = a7746365 ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getCollection getProduct getProducts getSetEvidence get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listCollections listProducts lookup_catalog#1b7541e7 resolveProductUrl search search_catalog#00f04bbe update_cart#e19c1555 update_checkout#7c15eb83
 = a77947ca getAvailability getBookingQuote getSearchSuggestions getVenue getVenuePhotos getVenueReviews searchVenues
 = a791524d get_page#84680fca get_post#fd253a1f list_gear_categories#daea6ffc list_pages#daea6ffc list_photo_sets#daea6ffc list_recent_posts#ea0191dc recent_photos#29466bd9 search_gear#51bfec20 search_posts#fb81c8b2 send_contact_message#4b62f748
-= a7a85948 ux4g_get_component#e89be331 ux4g_get_install#70388fc7 ux4g_get_token#6c3f448c ux4g_list_versions#99a82ecf ux4g_overview#99a82ecf ux4g_search#0e78eb55
 = a7bf6c5e compare_products#d0fe2590 fetch_product_reviews#8ae4a39c get_product_profile#2ca07823 get_report#930a3ec8 list_categories#6a68c6bf show_category#3269c54c
 = a7c3792d about_carsearch#34c9bf15 check_availability#a56e0971 compare_listings#f1f3ee68 dealer_details#6e26834e find_dealers#12e66ba2 get_page_context#b71424a8 price_check#a56e0971 results_on_page#2d1e8172 search_stock#a684a0c7 vehicle_details#a56e0971
 = a8033a83 calculate_print_bleed#544ba1ab calculate_print_resolution#51f48cfa compare_products#17b8c35c configure_product#6c87c985 convert_paper_weight#e89b9b19 create_checkout#03febdc9 daily_deals#a6449078 delivery_by_zip#c351deea find_matching_print_products#c49540d0 find_similar_products#992c00ab get_cart#a6449078 get_my_coins#a6449078 get_my_orders#b83a256e get_my_profile#18a2e6e1 get_order_cancel_link#9abe294e get_order_details#72a2a6fc get_print_file_setup#120ac9a7 list_categories#a6449078 loyalty_tasks#a4c0e7a9 marketing_kit#97846857 price_breaks#64865135 recommend#05154217 search_content#87ffbc64 search_knowledge#445e1e32 show_products#4ac90771 talk_to_human#d4ca011c
@@ -50900,6 +50899,7 @@ aneelascollection.com	4479a458
 anejo-mexican-bistro-tequila-bar.myshopify.com	a9af6443
 anek-designs.myshopify.com	a9af6443
 anekatusma.com	bb34c1bd
+anekke.com	da39a3ee
 anekke.de	4479a458
 anekke.es	da39a3ee
 anekke.fr	da39a3ee
@@ -52708,6 +52708,7 @@ artepluralgaleria.myshopify.com	a9af6443
 artepublicopress.com	bb34c1bd
 arterfakproject.com	bb34c1bd
 artesanodemexico.com	bb34c1bd
+artesanou.com.br	da39a3ee
 artescape-shop.myshopify.com	a9af6443
 artesintonia.com.br	4479a458
 artevaris.com	4479a458
@@ -60079,6 +60080,7 @@ bottoms-nursery.myshopify.com	a9af6443
 bottos-italian-line.myshopify.com	a9af6443
 bottumz-up-lingerie.myshopify.com	a9af6443
 botun-okologisk-markedshage-og-smabruk.myshopify.com	a9af6443
+bouchara.com	da39a3ee
 boucheriedroux.ch	bb34c1bd
 bouchier-official.myshopify.com	a9af6443
 bouchonprg.myshopify.com	a9af6443
@@ -67859,6 +67861,7 @@ consolatio.com.br	da39a3ee
 consoletronics.com	bb34c1bd
 consolidatedfitnessequipment.com	bb34c1bd
 consolto-videochat.myshopify.com	a9af6443
+consort-spirit.org	da39a3ee
 consort-statement.org	685e74a3
 consortiumasc.myshopify.com	a9af6443
 consortiumbo.nl	685e74a3
@@ -68902,7 +68905,7 @@ craiglawsonstudio.com	a9af6443
 craigmankelow.myshopify.com	a9af6443
 craigmoreonline.co.uk	da39a3ee
 craigndave.org	bb34c1bd
-craigslist.org	45acb408
+craigslist.org	72ae19e0
 craigsmunitions.com	bb34c1bd
 crama-villa-veche.myshopify.com	a9af6443
 crandalloffice.com	8b50d914
@@ -74644,7 +74647,6 @@ drvaidyas.com	4479a458
 drveda.in	4479a458
 drvegan.com	4479a458
 drvernetta.myshopify.com	a9af6443
-drvims.com	4479a458
 drwatsoncbd.myshopify.com	a9af6443
 drwellhausen.myshopify.com	a9af6443
 drwellnesstherapy.com	bb34c1bd
@@ -85682,6 +85684,7 @@ gladys-flowers.myshopify.com	a9af6443
 glam-air.myshopify.com	a9af6443
 glam-box-vi.myshopify.com	a9af6443
 glam-fit-club.myshopify.com	a9af6443
+glam-moda.com	da39a3ee
 glam-out-clothes.myshopify.com	a9af6443
 glam42.co.il	4479a458
 glama.ai	3559d7ac
@@ -92888,7 +92891,7 @@ icyconsulting.com	bb34c1bd
 icymbeauty.com	bb34c1bd
 icyssblu.myshopify.com	a9af6443
 id-wear-that-store.myshopify.com	a9af6443
-id.me	181ac8f0
+id.me	1bd83199
 id071w-gs.myshopify.com	a9af6443
 id0vgn-xz.myshopify.com	a9af6443
 idaeo.ai	da39a3ee
@@ -99475,7 +99478,6 @@ kingjime.com	bb34c1bd
 kingkardpf.com	bb34c1bd
 kingkingmerch.myshopify.com	a9af6443
 kingklave.com	bb34c1bd
-kinglouie.com	4479a458
 kingmac.co.za	bb34c1bd
 kingmcneal.com	4479a458
 kingmin.org	bb34c1bd
@@ -110135,7 +110137,6 @@ milton-market-ct-2019.myshopify.com	a9af6443
 milton.in	4479a458
 miltonandking.com	bb34c1bd
 miltonandking.eu	bb34c1bd
-miltonindustries.com	4479a458
 miltonjmusic.myshopify.com	a9af6443
 miltonkeynescleaningsupplies.co.uk	bb34c1bd
 miltons.com	da39a3ee
@@ -120868,6 +120869,7 @@ paysoproductions-179.myshopify.com	a9af6443
 paystore.com.br	685e74a3
 paysverco.myshopify.com	a9af6443
 paytel.com	685e74a3
+payter.com	da39a3ee
 payter.nl	685e74a3
 paytons.com.au	bb34c1bd
 paytowin.cl	da39a3ee
@@ -121578,7 +121580,6 @@ peruvianconnection.com	37007769
 pes-jump-shop.myshopify.com	a9af6443
 pesca-sete.myshopify.com	a9af6443
 pescafacil.mx	da39a3ee
-pescar-expert.ro	357f4ac8
 peserico.com	da39a3ee
 peshawarichappalstore.pk	bb34c1bd
 peshta.de	da39a3ee
@@ -126120,6 +126121,7 @@ quotewise.io	71828c3a
 quotilio.myshopify.com	a9af6443
 quotron-7591.myshopify.com	a9af6443
 quran.is	da39a3ee
+qurangallery.com	da39a3ee
 quranpedia.net	da39a3ee
 quranwahadith.com	bb34c1bd
 quranx.com	281be1dd
@@ -127396,7 +127398,6 @@ redlineathletics.myshopify.com	a9af6443
 redlinefresh.com	bb34c1bd
 redlionbooks.co.uk	bb34c1bd
 redlodgetransition.org	bb34c1bd
-redmagic.gg	4479a458
 redmagic.tech	8b50d914
 redmanshop.com	4479a458
 redmark.co.za	bb34c1bd
@@ -151817,7 +151818,6 @@ uwowocosplay.com	4479a458
 uwskenshikai.myshopify.com	a9af6443
 ux-gear.myshopify.com	a9af6443
 ux-tree.com	05a9bb9e
-ux4g.gov.in	a7a85948
 uyaf9f-hp.myshopify.com	a9af6443
 uycollection.com	da39a3ee
 uycollection.myshopify.com	a9af6443

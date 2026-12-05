@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: cb4980c8bc21583f22ffbb359bcfdcb82aafa658e2662ea0f4411ca26db2b388
-// 103 capabilities, 1095 providers, 6856 typed functions, 20 refused.
+// Manifest version: dab32ee74a9dc837ae95f7690d7f3d862322dfb5ba241263513a919261bb2a17
+// 103 capabilities, 1095 providers, 6859 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -40958,6 +40958,20 @@ interface CraigslistSettingsResult {
   warnings: string[];
 }
 
+interface CraigslistCreatePostingResult {
+  created: boolean;
+  steps: number;
+  manageUrl: string | null;
+  warnings: string[];
+}
+
+interface CraigslistReplyResult {
+  listing: string;
+  sent: boolean;
+  relay: string | null;
+  warnings: string[];
+}
+
 interface CraigslistAccountPosting {
   id: string;
   title: string;
@@ -41006,6 +41020,20 @@ interface CraigslistAccountPosting {
      * id or manage URL from getAccountHome). Needs the caller signed in; a dead sign-in throws.
      */
     editPosting(args: {posting: string, title?: string, body?: string, price?: number}, opts?: ConnectionOption): Promise<CraigslistEditResult>;
+
+    /**
+     * Posts a new free-category Craigslist ad (title, body, optional price, postal code) by
+     * walking the post.craigslist.org wizard as the signed-in caller; returns the manage link when
+     * Craigslist shows one. Needs the caller signed in.
+     */
+    createPosting(args: {area: string, title: string, body: string, postal?: string, price?: number, category?: string}, opts?: ConnectionOption): Promise<CraigslistCreatePostingResult>;
+
+    /**
+     * Sends a message to a Craigslist listing's poster through the anonymised reply relay, as the
+     * signed-in caller; when the reply page offers only a relay address, returns it instead. Needs
+     * the caller signed in.
+     */
+    replyToListing(args: {url: string, message: string}, opts?: ConnectionOption): Promise<CraigslistReplyResult>;
 
     /**
      * Changes the signed-in caller's Craigslist account settings by form field name, then reads
@@ -74786,6 +74814,20 @@ interface IdmeFeaturedPage {
   lastPage: number;
 }
 
+interface IdmeCategoryArgs {
+  category: string; // category slug from listCategories, e.g. accessories
+  page?: number; // page from 1, default 1
+}
+
+interface IdmeCategoryPage {
+  category: string;
+  featuredStores: { storeId: number; slug: string | null; name: string; cashBack: string | null; offerCount: number | null; storeUrl: string }[]; // the category's featured stores; the site shows them on page 1 only
+  offers: { offerId: number; storeId: number | null; storeSlug: string | null; store: string; title: string; group: string | null; storeUrl: string | null }[];
+  totalOffers: number | null;
+  page: number;
+  lastPage: number;
+}
+
 interface __schema0 {
   name: string;
   slug: string | null; // pass to the category functions; null when the node has no page
@@ -74839,6 +74881,12 @@ interface __schema0 {
      * member group and store link
      */
     listFeaturedDeals(args?: IdmeFeaturedArgs): Promise<IdmeFeaturedPage>;
+
+    /**
+     * One ID.me Shop category: its featured stores (cash-back rate, offer count) and a page of its
+     * member offers
+     */
+    listCategoryStores(args: IdmeCategoryArgs): Promise<IdmeCategoryPage>;
   }
 }
 
