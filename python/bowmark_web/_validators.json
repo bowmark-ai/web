@@ -1,5 +1,5 @@
 {
-  "version": "09e12946a481194bbbe6d2d506ed742216b505a7e0f9c679245254f021245b79",
+  "version": "88d3b3843d5447a0585db5399d8350915bc168a44a1623956f931263a7a2f77b",
   "units": {
     "address_validation": {
       "defs": {
@@ -53469,6 +53469,24 @@
             "optional": true
           }
         ],
+        "listSavedPayments": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "listMilestones": [
           {
             "name": "opts",
@@ -53514,31 +53532,32 @@
         ]
       },
       "digests": {
-        "listStudios": "6c7ee943600241db",
-        "getStudio": "6cc34c362754dbda",
-        "getSchedule": "0ca179d1945203c6",
-        "listSchedules": "e3174e5d5893f6a7",
-        "listClasses": "44e8630178ca2db6",
-        "getClass": "74db06a77651f18c",
-        "listMembershipPrices": "b755b718ca5299e5",
-        "listClassPackPrices": "af5294cb395de86d",
-        "listTeachers": "bb0e002403b7326f",
-        "getTeacher": "80264c5e4167892a",
-        "listWorkshops": "7fa87df297b45191",
-        "getWorkshop": "779447e79d25efe7",
-        "listOnDemandVideos": "32a06dfb81d8bb34",
-        "getOnDemandVideo": "94843393d277f6fb",
-        "listChallenges": "e7e0f416a0697122",
-        "getChallenge": "0f8e7eb2aaf25fee",
-        "getProfile": "1e676d88c1595060",
-        "listMyBookings": "a6e93170db5bb81b",
-        "listMyVisits": "911f9e72953c59bb",
-        "listMyMemberships": "a90dcace9a092887",
-        "listMyClassPacks": "e790f63d357061d6",
-        "getMembership": "8e62b08cbea33ae8",
-        "listFavoriteTeachers": "cc728e75198aaf16",
-        "listMilestones": "53ac418de28dee4f",
-        "getClassPack": "c089d40e726bb1c6"
+        "listStudios": "cbc16b9d81b7a309",
+        "getStudio": "80eb2329f487f40e",
+        "getSchedule": "6303bf2985af01bd",
+        "listSchedules": "7e43f3009e27e0e7",
+        "listClasses": "6740ace91972dc47",
+        "getClass": "16403b466527cfdf",
+        "listMembershipPrices": "4188e0acca64e9be",
+        "listClassPackPrices": "7940529bd484ac2c",
+        "listTeachers": "cbfa90ff4a8aba18",
+        "getTeacher": "bc0a44fc35c893c2",
+        "listWorkshops": "03c5c9765d98f7e5",
+        "getWorkshop": "713cbd3548e37c6e",
+        "listOnDemandVideos": "da14f575ff342a53",
+        "getOnDemandVideo": "27728e7736c0f2b6",
+        "listChallenges": "e18e2fed20fba974",
+        "getChallenge": "406ded0ffeec0f32",
+        "getProfile": "686949d8b23afee1",
+        "listMyBookings": "81e3b38bc2824fb2",
+        "listMyVisits": "f7796c0853d6b0be",
+        "listMyMemberships": "41b7f8e45cfe8d0c",
+        "listMyClassPacks": "4fb567352f35ab1d",
+        "getMembership": "d7dc86c1f960e917",
+        "listFavoriteTeachers": "1914ecfd506dcbaa",
+        "listSavedPayments": "78b655c453ba9129",
+        "listMilestones": "79018847b7c87805",
+        "getClassPack": "24e95518917ed4ed"
       }
     },
     "providers.cosign": {
@@ -122093,6 +122112,25 @@
             }
           ]
         },
+        "ExportStudyArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "chapterId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "FidePlayerIdArgs": {
           "k": "object",
           "props": [
@@ -122100,6 +122138,18 @@
               "name": "id",
               "schema": {
                 "k": "number"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "ImportGameArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "pgn",
+              "schema": {
+                "k": "string"
               },
               "optional": false
             }
@@ -122828,6 +122878,26 @@
             "optional": false
           }
         ],
+        "exportStudy": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ExportStudyArgs"
+            },
+            "optional": false
+          }
+        ],
+        "importGame": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ImportGameArgs"
+            },
+            "optional": false
+          }
+        ],
         "getCrosstable": [
           {
             "name": "args",
@@ -122840,43 +122910,45 @@
         ]
       },
       "digests": {
-        "getUserPerformance": "272c6bcc98cbef1b",
-        "getUserActivity": "690205b07d55f244",
-        "getCloudEval": "0c7b3375d07c9998",
-        "exploreMastersOpening": "469e20f7c044d319",
-        "getTablebase": "124b59a8cc02bb1e",
-        "listTournaments": "793f060b01affdd2",
-        "getTournament": "8767b5215cb61292",
-        "getTournamentResults": "cab816ca7acc9ea4",
-        "searchTeams": "9abe7134539b58f2",
-        "listTvChannels": "bb7ab5ce0c3bc99f",
-        "listSimuls": "b5e5f16b0873e4e1",
-        "listLiveStreamers": "e24d9b5f3c6eb85b",
-        "listTeamTournaments": "267b0247a9fef770",
-        "getSwissTournament": "2b283f73812a6b61",
-        "getTeam": "3e1f43214091d8bd",
-        "getRandomPuzzle": "f067fa5d0fd87174",
-        "getPuzzle": "16d8197370f5fe52",
-        "getCurrentGame": "17c1e33425e6cd28",
-        "getOnlineStatus": "85304ceb935fde12",
-        "getUserRatingHistory": "65a23624718a7a62",
-        "listUserGames": "9e50561349af3b8e",
-        "searchPlayers": "629797f3b5aec95c",
-        "getUser": "9fe2203eeaa96dd4",
-        "topPlayers": "85051316988b641a",
-        "exportGame": "2a89f7902f11274e",
-        "getDailyPuzzle": "d54e75ffd48569a2",
-        "listBroadcasts": "34c19a5e6b9b4f7c",
-        "searchBroadcasts": "c938da27a79a1112",
-        "getBroadcast": "64a372c619aa33f3",
-        "exportBroadcastGames": "451b2562f647a0da",
-        "searchFidePlayers": "a8646b7119479057",
-        "getFidePlayer": "f40ed5c8301863e9",
-        "listBroadcastPlayers": "7db7ceb57815cc5d",
-        "listTeamMembers": "3a91e12bac3be205",
-        "getTvGame": "9bc59b657f18e38d",
-        "listUserStudies": "6456ad28eb98a6e8",
-        "getCrosstable": "160684a2c4f20784"
+        "getUserPerformance": "70d1e2ffdf1146ea",
+        "getUserActivity": "009e9a29667b36d2",
+        "getCloudEval": "8d62c2bf0f5e466d",
+        "exploreMastersOpening": "fee3b2d185bb56d0",
+        "getTablebase": "d203d88593cb88f4",
+        "listTournaments": "a358cc6bf893335b",
+        "getTournament": "9a216b1fae30377f",
+        "getTournamentResults": "20beda7efb4b41f6",
+        "searchTeams": "05500581093a7504",
+        "listTvChannels": "ae9ad1fd9ecc9c06",
+        "listSimuls": "e9762e1609f2fca9",
+        "listLiveStreamers": "826dcaba84f46c85",
+        "listTeamTournaments": "4768246d86ba3079",
+        "getSwissTournament": "3cb62eca27d8b9b4",
+        "getTeam": "447af50216403532",
+        "getRandomPuzzle": "7a6ee0582eebef67",
+        "getPuzzle": "46cd5780b8451b65",
+        "getCurrentGame": "c5a0e9b2d183d8c4",
+        "getOnlineStatus": "3df69ab52d4db1b6",
+        "getUserRatingHistory": "afe89f0853dcce2e",
+        "listUserGames": "8a42be58ab6a5639",
+        "searchPlayers": "90de5799d4ce11b1",
+        "getUser": "ec765b802fa4c6d7",
+        "topPlayers": "181157bcda3464f3",
+        "exportGame": "bb10afe188054170",
+        "getDailyPuzzle": "3835126e7129d8f2",
+        "listBroadcasts": "45c94cdaba639a48",
+        "searchBroadcasts": "4625c988c5c56ff9",
+        "getBroadcast": "ad5834c318c72582",
+        "exportBroadcastGames": "a5acf65645bfb973",
+        "searchFidePlayers": "b0b877ff17239f70",
+        "getFidePlayer": "822b1d1dc5792b1c",
+        "listBroadcastPlayers": "4f5b4a11534e1826",
+        "listTeamMembers": "77d4788349e1882f",
+        "getTvGame": "4441a63e970ea56a",
+        "listUserStudies": "6036b01d980fa3e1",
+        "exportStudy": "4c02c98de828d001",
+        "importGame": "446c220c4399a743",
+        "getCrosstable": "0b74c90fc8df7eda"
       }
     },
     "providers.lime": {
@@ -170425,6 +170497,13 @@
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
             }
           ]
         }
@@ -170452,8 +170531,8 @@
         ]
       },
       "digests": {
-        "searchProducts": "8b906332ec9c9ead",
-        "getProduct": "9416555fb1908b6b"
+        "searchProducts": "b2e0fc15fa4785b1",
+        "getProduct": "db98799e4133be77"
       }
     },
     "providers.reliancepartners": {

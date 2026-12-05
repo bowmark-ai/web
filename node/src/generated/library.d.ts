@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 09e12946a481194bbbe6d2d506ed742216b505a7e0f9c679245254f021245b79
-// 103 capabilities, 1098 providers, 6901 typed functions, 20 refused.
+// Manifest version: 88d3b3843d5447a0585db5399d8350915bc168a44a1623956f931263a7a2f77b
+// 103 capabilities, 1098 providers, 6904 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -40309,6 +40309,14 @@ interface CorePowerYogaMilestone {
   achievedAt: string | null;
 }
 
+interface CorePowerYogaSavedPayment {
+  id: string | null;
+  brand: string | null;
+  last4: string | null;
+  expiry: string | null;
+  isDefault: boolean | null;
+}
+
 interface CorePowerYogaBooking {
   id: string | null;
   sessionId: string | null;
@@ -40507,6 +40515,14 @@ interface CorePowerYogaBooking {
      * sorted by name. Requires a caller session. Empty list when none are favorited.
      */
     listFavoriteTeachers(opts?: ConnectionOption): Promise<CorePowerYogaFavoriteTeacher[]>;
+
+    /**
+     * Lists the signed-in caller's saved payment methods — id, card brand, last four digits and
+     * expiry, never the full number. Requires a caller session. The signed-in response shape has
+     * never been observed, so every field is read defensively and the list is empty rather than
+     * thrown if the site's shape differs.
+     */
+    listSavedPayments(opts?: ConnectionOption): Promise<CorePowerYogaSavedPayment[]>;
 
     /**
      * Lists the signed-in caller's achievements and milestones. Requires a caller session. The
@@ -86933,6 +86949,15 @@ interface LichessStudy {
   updatedAt: string | null;
 }
 
+interface ExportStudyArgs {
+  id: string;
+  chapterId?: string;
+}
+
+interface ImportGameArgs {
+  pgn: string;
+}
+
 interface SearchFidePlayersArgs {
   query: string;
 }
@@ -87229,6 +87254,18 @@ interface LichessActivityDay {
      * name, created and updated times.
      */
     listUserStudies(args: UserStudiesArgs): Promise<{ studies: LichessStudy[] }>;
+
+    /**
+     * Exports a public study (or one chapter with chapterId) as PGN with comments and variations.
+     * pgn is null when the study does not exist.
+     */
+    exportStudy(args: ExportStudyArgs): Promise<{ pgn: string | null; chapters: number }>;
+
+    /**
+     * Imports one game from PGN anonymously and returns its id and analysis-board URL. The game is
+     * public but linked to no account.
+     */
+    importGame(args: ImportGameArgs): Promise<{ id: string; url: string }>;
 
     /**
      * The all-time head-to-head record between two Lichess players: games played and points each
@@ -118334,7 +118371,6 @@ declare namespace BowmarkProvider_reichelt_de {
 interface ReicheltProduct {
   articleNumber: string;
   title: string;
-  description: string | null;
   price: number | null;
   currency: string;
   inStock: boolean | null;
@@ -118344,6 +118380,7 @@ interface ReicheltProduct {
 }
 
 interface ReicheltProductDetail extends ReicheltProduct {
+  description: string | null;
   manufacturer: string | null;
   gtin: string | null;
 }
@@ -118351,12 +118388,16 @@ interface ReicheltProductDetail extends ReicheltProduct {
 interface ReicheltSearchArgs {
   query: string;
   limit?: number;
+  page?: number;
 }
 
 interface ReicheltSearchResult {
   query: string;
   total: number | null;
+  page: number;
+  pageSize: number;
   products: ReicheltProduct[];
+  warnings: string[];
 }
 
 interface ReicheltGetProductArgs {
@@ -118369,8 +118410,9 @@ interface ReicheltGetProductArgs {
    */
   interface Unit {
     /**
-     * Search reichelt.de by keyword or part number; returns the total hit count and rows with
-     * article number, title, EUR price, stock and listing properties.
+     * Search reichelt.de by keyword or part number, one page at a time; returns the site's total,
+     * raw page size, rows with article number, title, EUR price, stock and listing properties, and
+     * warnings for partial results.
      */
     searchProducts(args: ReicheltSearchArgs): Promise<ReicheltSearchResult>;
 

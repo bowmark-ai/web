@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 09e12946a481194bbbe6d2d506ed742216b505a7e0f9c679245254f021245b79
-# 103 capabilities, 1098 providers, 6873 typed functions, 20 refused.
+# Manifest version: 88d3b3843d5447a0585db5399d8350915bc168a44a1623956f931263a7a2f77b
+# 103 capabilities, 1098 providers, 6876 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -26015,6 +26015,13 @@ class Prv_corepoweryoga_CorePowerYogaClassPack_Out(TypedDict):
 class Prv_corepoweryoga_CorePowerYogaFavoriteTeacher_Out(TypedDict):
     id: str | None
     displayName: str | None
+
+class Prv_corepoweryoga_CorePowerYogaSavedPayment_Out(TypedDict):
+    id: str | None
+    brand: str | None
+    last4: str | None
+    expiry: str | None
+    isDefault: bool | None
 
 class Prv_corepoweryoga_CorePowerYogaMilestone_Out(TypedDict):
     id: str | None
@@ -57096,6 +57103,21 @@ class Prv_lichess_LichessStudy_Out(TypedDict):
     createdAt: str | None
     updatedAt: str | None
 
+class Prv_lichess_ExportStudyArgs_In(TypedDict):
+    id: str
+    chapterId: NotRequired[str]
+
+class Prv_lichess_exportStudy_return_Out(TypedDict):
+    pgn: str | None
+    chapters: float
+
+class Prv_lichess_ImportGameArgs_In(TypedDict):
+    pgn: str
+
+class Prv_lichess_importGame_return_Out(TypedDict):
+    id: str
+    url: str
+
 class Prv_lichess_CrosstableArgs_In(TypedDict):
     user1: str
     user2: str
@@ -77282,16 +77304,19 @@ class Prv_rei_ReiStockVariant_Out(TypedDict):
 class Prv_reichelt_de_ReicheltSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    page: NotRequired[float]
 
 class Prv_reichelt_de_ReicheltSearchResult_Out(TypedDict):
     query: str
     total: float | None
+    page: float
+    pageSize: float
     products: list[Prv_reichelt_de_ReicheltProduct_Out]
+    warnings: list[str]
 
 class Prv_reichelt_de_ReicheltProduct_Out(TypedDict):
     articleNumber: str
     title: str
-    description: str | None
     price: float | None
     currency: str
     inStock: bool | None
@@ -77305,13 +77330,13 @@ class Prv_reichelt_de_ReicheltGetProductArgs_In(TypedDict):
 class Prv_reichelt_de_ReicheltProductDetail_Out(TypedDict):
     articleNumber: str
     title: str
-    description: str | None
     price: float | None
     currency: str
     inStock: bool | None
     availabilityText: str | None
     url: str
     properties: Mapping[str, str]
+    description: str | None
     manufacturer: str | None
     gtin: str | None
 
@@ -121162,6 +121187,13 @@ class Prv_corepoweryoga(Protocol):
         sorted by name. Requires a caller session. Empty list when none are favorited.
         """
 
+    async def listSavedPayments(self, opts: ConnectionOption | None = None, /) -> list[Prv_corepoweryoga_CorePowerYogaSavedPayment_Out]:
+        """Lists the signed-in caller's saved payment methods — id, card brand, last four digits
+        and expiry, never the full number. Requires a caller session. The signed-in response
+        shape has never been observed, so every field is read defensively and the list is empty
+        rather than thrown if the site's shape differs.
+        """
+
     async def listMilestones(self, opts: ConnectionOption | None = None, /) -> list[Prv_corepoweryoga_CorePowerYogaMilestone_Out]:
         """Lists the signed-in caller's achievements and milestones. Requires a caller session. The
         signed-in response shape has never been observed, so every field is read defensively and
@@ -136372,6 +136404,16 @@ class Prv_lichess(Protocol):
         id, name, created and updated times.
         """
 
+    async def exportStudy(self, args: Prv_lichess_ExportStudyArgs_In, /) -> Prv_lichess_exportStudy_return_Out:
+        """Exports a public study (or one chapter with chapterId) as PGN with comments and
+        variations. pgn is null when the study does not exist.
+        """
+
+    async def importGame(self, args: Prv_lichess_ImportGameArgs_In, /) -> Prv_lichess_importGame_return_Out:
+        """Imports one game from PGN anonymously and returns its id and analysis-board URL. The
+        game is public but linked to no account.
+        """
+
     async def getCrosstable(self, args: Prv_lichess_CrosstableArgs_In, /) -> Prv_lichess_getCrosstable_return_Out:
         """The all-time head-to-head record between two Lichess players: games played and points
         each (a draw is half a point). crosstable is null when either account does not exist.
@@ -146920,8 +146962,9 @@ class Prv_reichelt_de(Protocol):
     """
 
     async def searchProducts(self, args: Prv_reichelt_de_ReicheltSearchArgs_In, /) -> Prv_reichelt_de_ReicheltSearchResult_Out:
-        """Search reichelt.de by keyword or part number; returns the total hit count and rows with
-        article number, title, EUR price, stock and listing properties.
+        """Search reichelt.de by keyword or part number, one page at a time; returns the site's
+        total, raw page size, rows with article number, title, EUR price, stock and listing
+        properties, and warnings for partial results.
         """
 
     async def getProduct(self, args: Prv_reichelt_de_ReicheltGetProductArgs_In, /) -> Prv_reichelt_de_ReicheltProductDetail_Out:
