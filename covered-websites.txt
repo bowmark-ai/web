@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,720 sites, generated 2026-12-05.
+# Every website Bowmark covers: 156,721 sites, generated 2026-12-05.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -50500,7 +50500,7 @@ atlantic-rose.myshopify.com	Atlantic Rose	10
 atlantic-seeds.myshopify.com	ATLANTIC SEEDS	10
 atlantic-white-shark-conservancy.myshopify.com	Atlantic White Shark Conservancy	10
 atlantic-wildfowl-heritage-museum.myshopify.com	Atlantic Wildfowl Heritage Museum	10
-atlanticbooks.com	atlanticbooks.com	1
+atlanticbooks.com	atlanticbooks.com	14
 atlanticfoodbars.com	Atlantic Food Bars	6
 atlanticfurnitureco.com	atlanticfurnitureco.com	14
 atlanticknife.com	atlanticknife.com	14
@@ -85019,7 +85019,7 @@ guernicaargentina.com.ar	guernicaargentina.com.ar	8
 guernseyproshop.myshopify.com	GuernseyProShop	8
 guerralampadari.it	guerralampadari.it	14
 guerteltier.eu	guerteltier.eu	14
-guess.co.th	guess.co.th	1
+guess.co.th	guess.co.th	14
 guess.co.za	Guess	6
 guess.com.au	guess.com.au	16
 guess.id	guess.id	14
@@ -90264,6 +90264,7 @@ ilacsizyasam.com	ilacsizyasam.com	14
 ilahuiperu.com	ilahuiperu.com	16
 ilana-jivago.myshopify.com	JIVAGO Brands	10
 ilashqueen.myshopify.com	MyTeethWhiteningStore.Com- Teeth Whitening Products that Work!	10
+ilc.org	ilc.org	14
 ilca-50-years.myshopify.com	ILCA North America	10
 ilcamerinoshop.com	ilcamerinoshop.com	14
 ilcapitanosantafe.com.ar	ilcapitanosantafe.com.ar	8
@@ -130002,7 +130003,7 @@ seforimdeals.com	seforimdeals.com	14
 segafredo.co.nz	Segafredo Zanetti New Zealand	6
 segers.com	segers.com	14
 segle.es	segle.es	14
-segoexperience.com	segoexperience.com	14
+segoexperience.com	segoexperience.com	1
 segroup.com.ph	SEGroup	6
 segurohealthandsafety.co.uk	Seguro H&S Management	6
 sehatdawakhana.com	sehatdawakhana.com	14
@@ -142570,7 +142571,7 @@ thedesitech.com	thedesitech.com	14
 thedeslondes.myshopify.com	The Deslondes	10
 thedestinationslopeandsurf.myshopify.com	The Destination Slope and Surf Outfitters	10
 thedetoxmarket.ca	thedetoxmarket.ca	16
-thedetoxmarket.com	thedetoxmarket.com	1
+thedetoxmarket.com	thedetoxmarket.com	16
 thedevilofdublinshop.myshopify.com	The Devil of Dublin	10
 thedhanmill.com	thedhanmill	6
 thediakonosclub.org	The Diakonos Club	6

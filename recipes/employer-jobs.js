@@ -224,6 +224,21 @@ const DIRECTORY = [
   { name: "One Brooklyn Health", state: "NY", url: "https://careers.onebrooklynhealth.org/careers-home/jobs", verified: "2026-12-05" },
   { name: "Lee Health", state: "FL", url: "https://jobs.leehealth.org/", verified: "2026-12-04" },
   { name: "Lakeland Regional Health", state: "FL", url: "https://careers.mylrh.org/", verified: "2026-12-04" },
+  { name: "Meadville Medical Center", state: "PA", url: "https://recruiting.ultipro.com/MEA1004MEVM/JobBoard/d561e1d3-aa5e-4c1b-bcf5-5319c6abdcac", verified: "2026-12-05" },
+  { name: "Indiana Regional Medical Center", state: "PA", url: "https://recruiting.ultipro.com/IND1019INDI/JobBoard/2dbb7a3a-54b7-4c82-9c18-a0260627136b", verified: "2026-12-05" },
+  { name: "Heritage Valley Health System", state: "PA", url: "https://recruiting.ultipro.com/HER1004HERIT/JobBoard/68189271-8c8d-4634-bb50-bd2edf375278", verified: "2026-12-05" },
+  { name: "Independence Health System", state: "PA", url: "https://recruiting.ultipro.com/EXC1005EXCEH/JobBoard/a00363e2-39d4-4408-a790-fbd62f4846d8", verified: "2026-12-05" },
+  { name: "Firelands Regional Medical Center", state: "OH", url: "https://recruiting.ultipro.com/FIR1028FRMC/JobBoard/aa965d38-1509-43d7-9a00-c84a96ce1cb9", verified: "2026-12-05" },
+  { name: "Southern Ohio Medical Center", state: "OH", url: "https://mysomc.rec.pro.ukg.net/SOU1068SOMC/JobBoard/1735eb8a-40b2-43d2-89aa-99eea075dc4f", verified: "2026-12-05" },
+  { name: "Augusta Health", state: "VA", url: "https://recruiting.ultipro.com/aug1000aug/JobBoard/02a29cd6-e7aa-4501-96be-6336647e3184", verified: "2026-12-05" },
+  { name: "Erie County Medical Center", state: "NY", url: "https://ecmc462.rec.pro.ukg.net/ERI1003ECMC/JobBoard/4d1858fb-5b2a-499b-a320-4f1f4e5bcb06", verified: "2026-12-05" },
+  { name: "Southeast Georgia Health System", state: "GA", url: "https://sghsukg.rec.pro.ukg.net/SOU1076SOUG/JobBoard/2de20fad-cb3f-4525-87cd-7bd1d3c2a720", verified: "2026-12-05" },
+  { name: "Wyckoff Heights Medical Center", state: "NY", url: "https://recruiting.ultipro.com/WYC1000WHMC/JobBoard/5e6bf310-55e9-45dd-8252-85e4c670f433", verified: "2026-12-05" },
+  { name: "Chesapeake Regional Healthcare", state: "VA", url: "https://crhukg.rec.pro.ukg.net/CHE1503CHPE/JobBoard/09584b08-b32f-4882-8c7b-223bbd8e3851", verified: "2026-12-05" },
+  { name: "Colquitt Regional Medical Center", state: "GA", url: "https://recruiting.ultipro.com/COL1042CRME/JobBoard/5ac3f35f-7e01-49ff-ad53-0acc27b4cee7", verified: "2026-12-05" },
+  { name: "Crisp Regional Hospital", state: "GA", url: "https://recruiting.ultipro.com/CRI1005CRISP/JobBoard/c74342f0-7984-4858-8545-16e720353c82", verified: "2026-12-05" },
+  { name: "Barton Health", state: "CA", url: "https://recruiting2.ultipro.com/BAR1023BTHS/JobBoard/22edf9a1-6621-4bec-9730-f5384a308c49", verified: "2026-12-05" },
+  { name: "OSS Health", state: "PA", url: "https://recruiting.ultipro.com/OSS1000OSSH/JobBoard/29d6cd00-310d-59ec-f3dc-321e71ce1992", verified: "2026-12-05" },
 ];
 
 const idOf = (d) => `${d.name} (${d.state})`;
