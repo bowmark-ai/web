@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: dab32ee74a9dc837ae95f7690d7f3d862322dfb5ba241263513a919261bb2a17
-# 103 capabilities, 1095 providers, 6831 typed functions, 20 refused.
+# Manifest version: 20431a2c745c85fb8cdbf90ae44a4077556e6bbad2d18e82291b0ef171fa1c70
+# 103 capabilities, 1096 providers, 6837 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -22737,6 +22737,61 @@ class Prv_cigna_directory_cigna_directoryProvider_Out(TypedDict):
     organization: str | None
     acceptingNewPatients: bool | None
 
+class Prv_cinemark_CinemarkFindTheatresArgs_In(TypedDict):
+    zipCode: str
+    radiusMiles: NotRequired[float]
+
+class Prv_cinemark_CinemarkFindTheatresResult_Out(TypedDict):
+    zipCode: str
+    radiusMiles: float
+    theatres: list[Prv_cinemark_CinemarkTheatre_Out]
+
+class Prv_cinemark_CinemarkTheatre_Out(TypedDict):
+    theaterId: float
+    name: str
+    status: str | None
+    address: str
+    city: str | None
+    state: str | None
+    zipCode: str | None
+    phone: str | None
+    timeZone: str | None
+    latitude: float | None
+    longitude: float | None
+    amenities: list[str]
+    url: str
+
+class Prv_cinemark_CinemarkGetShowtimesArgs_In(TypedDict):
+    theaterId: float
+    date: NotRequired[str]
+
+class Prv_cinemark_CinemarkGetShowtimesResult_Out(TypedDict):
+    theatre: Prv_cinemark_CinemarkTheatre_Out
+    date: str
+    availableDates: list[str]
+    movies: list[Prv_cinemark_CinemarkMovieShowtimes_Out]
+
+class Prv_cinemark_CinemarkMovieShowtimes_Out(TypedDict):
+    movieId: float
+    title: str
+    rating: str | None
+    runtimeMinutes: float | None
+    genre: str | None
+    releaseDate: str | None
+    url: str | None
+    posterUrl: str | None
+    showtimes: list[Prv_cinemark_CinemarkShowtime_Out]
+
+class Prv_cinemark_CinemarkShowtime_Out(TypedDict):
+    showtimeId: float
+    startTime: str
+    localTime: str | None
+    format: str
+    experiences: list[str]
+    seatsAvailable: float | None
+    totalSeats: float | None
+    soldOut: bool
+
 class Prv_circl_circlCve_Out(TypedDict):
     id: str
     state: str
@@ -33078,6 +33133,46 @@ class Prv_ecosia_FinancialReport_Out_expenses_item_Out(TypedDict):
 class Prv_ecosia_FinancialReport_Out_expenses_item_Out_items_item_Out(TypedDict):
     type: str
     amount: float | None
+
+class Prv_ecosia_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_ecosia_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_ecosia_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_ecosia_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_ecosia_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_ecosia_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_ecosia_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_ecosia_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_edmunds_EdmundsDiscussionArgs_In(TypedDict):
     discussionId: float
@@ -48536,6 +48631,29 @@ class Prv_idme_IdmeCategoryPage_Out_offers_item_Out(TypedDict):
     title: str
     group: str | None
     storeUrl: str | None
+
+class Prv_idme_IdmePromotionArgs_In(TypedDict):
+    slug: NotRequired[str]
+
+class Prv_idme_IdmePromotion_Out(TypedDict):
+    slug: str
+    title: str
+    description: str | None
+    sections: list[Prv_idme_IdmePromotion_Out_sections_item_Out]
+    url: str
+
+class Prv_idme_IdmePromotion_Out_sections_item_Out(TypedDict):
+    title: str
+    offers: list[Prv_idme_IdmePromotion_Out_sections_item_Out_offers_item_Out]
+
+class Prv_idme_IdmePromotion_Out_sections_item_Out_offers_item_Out(TypedDict):
+    offerId: float
+    storeId: float | None
+    storeSlug: str | None
+    store: str
+    title: str
+    cashBack: str | None
+    group: str | None
 
 class Prv_ihg_search_args_In(TypedDict):
     destination: str
@@ -69859,9 +69977,6 @@ class Prv_pcpartpicker_PcppSearchHit_Out(TypedDict):
     name: str
     url: str
     imageUrl: str | None
-    price: float | None
-    priceText: str | None
-    merchant: str | None
 
 class Prv_peek_PeekSearchRegionsArgs_In(TypedDict):
     query: str
@@ -90748,6 +90863,22 @@ class Prv_theatlantic_AtlanticComment_Out(TypedDict):
     createdAt: str | None
     reactions: float
     replyCount: float
+
+class Prv_theatlantic_AtlanticEventList_Out(TypedDict):
+    nextStop: Prv_theatlantic_AtlanticEventList_Out_nextStop_u0_Out | None
+    results: list[Prv_theatlantic_AtlanticEvent_Out]
+    returned: float
+    warnings: list[str]
+
+class Prv_theatlantic_AtlanticEventList_Out_nextStop_u0_Out(TypedDict):
+    city: str
+    date: str
+
+class Prv_theatlantic_AtlanticEvent_Out(TypedDict):
+    city: str
+    dates: str
+    status: Literal["upcoming"] | Literal["past"]
+    url: str | None
 
 class Prv_theatlantic_getRabbithole_id_u1_In(TypedDict):
     id: str
@@ -118695,6 +118826,25 @@ class Prv_cigna_directory(Protocol):
         words ("family medicine", "dentist"); limit defaults to 20, max 100
         """
 
+class Prv_cinemark(Protocol):
+    """Cinemark movie theatres (US): find Cinemark theatres near a ZIP code, and read a
+    theatre's movie showtimes for a date — movies playing, formats (XD, D-BOX, IMAX,
+    standard), start times and seats left.
+    """
+
+    async def findTheatres(self, args: Prv_cinemark_CinemarkFindTheatresArgs_In, /) -> Prv_cinemark_CinemarkFindTheatresResult_Out:
+        """Cinemark theatres near a US ZIP code (`{ zipCode: "75024", radiusMiles?: 50 }`), nearest
+        first, from the site's own theatre finder: theatre id, name, address, phone, time zone,
+        coordinates, open/closed status and amenities. Pass a `theaterId` to getShowtimes.
+        """
+
+    async def getShowtimes(self, args: Prv_cinemark_CinemarkGetShowtimesArgs_In, /) -> Prv_cinemark_CinemarkGetShowtimesResult_Out:
+        """Movie times at one Cinemark theatre for a date (`{ theaterId: 231, date?: "2026-12-06"
+        }`, default today in the theatre's time zone): every movie playing with rating, runtime
+        and genre, and each showtime's start (UTC and the theatre's local time), format, seats
+        available and sold-out flag. Also lists the dates the theatre has showtimes for.
+        """
+
 class Prv_circl(Protocol):
     """Look up a CVE (description, CVSS score and severity, affected products, references) or
     search CVEs by keyword, from CIRCL Vulnerability-Lookup
@@ -124022,6 +124172,18 @@ class Prv_ecosia(Protocol):
     async def getFinancialReport(self, args: Prv_ecosia_FinancialReportArgs_In, /) -> Prv_ecosia_FinancialReport_Out:
         """One month of Ecosia's financial report: income, trees financed, planting payments by
         country and project, and expenses.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_ecosia_signup_return_u0_Out | Prv_ecosia_signup_return_u1_Out | Prv_ecosia_signup_return_u2_Out | Prv_ecosia_signup_return_u3_Out:
+        """Makes a NEW Ecosia account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_ecosia_confirmSignup_return_u0_Out | Prv_ecosia_confirmSignup_return_u1_Out | Prv_ecosia_confirmSignup_return_u2_Out | Prv_ecosia_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_edmunds(Protocol):
@@ -131864,6 +132026,11 @@ class Prv_idme(Protocol):
     async def listCategoryStores(self, args: Prv_idme_IdmeCategoryArgs_In, /) -> Prv_idme_IdmeCategoryPage_Out:
         """One ID.me Shop category: its featured stores (cash-back rate, offer count) and a page of
         its member offers
+        """
+
+    async def getPromotion(self, args: Prv_idme_IdmePromotionArgs_In | None = None, /) -> Prv_idme_IdmePromotion_Out:
+        """A seasonal ID.me Shop sales event page (e.g. Cyber Monday): headline, description and
+        its offers grouped by section
         """
 
 class Prv_ihg(Protocol):
@@ -142577,8 +142744,8 @@ class Prv_pcpartpicker(Protocol):
         """
 
     async def searchParts(self, query: str, /) -> Prv_pcpartpicker_PcppSearchResult_Out:
-        """Searches PCPartPicker's parts catalog by keyword and returns matching parts with their
-        lowest listed price.
+        """Searches PCPartPicker's parts catalog by keyword and returns matching parts (name, id,
+        url, image). Search rows carry no price: call getPart for prices.
         """
 
 class Prv_peek(Protocol):
@@ -152324,6 +152491,11 @@ class Prv_theatlantic(Protocol):
         replies flattened under parentId. Optional cursor and limit page through.
         """
 
+    async def listEvents(self, /) -> Prv_theatlantic_AtlanticEventList_Out:
+        """Lists The Atlantic Across America tour: the next stop, the announced upcoming cities by
+        month, and past stops with their detail links. Reads the page through a browser.
+        """
+
     async def getRabbithole(self, id: str | Prv_theatlantic_getRabbithole_id_u1_In, /) -> Prv_theatlantic_AtlanticRabbithole_Out:
         """Reads a Rabbithole trivia puzzle (today's, or by id): its questions, answers and hints."""
 
@@ -160902,6 +161074,7 @@ class BowmarkProviders(Protocol):
     chromium_googlesource_com: Prv_chromium_googlesource_com
     cifar_ca: Prv_cifar_ca
     cigna_directory: Prv_cigna_directory
+    cinemark: Prv_cinemark
     circl: Prv_circl
     citi: Prv_citi
     classichome: Prv_classichome

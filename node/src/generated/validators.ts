@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: dab32ee74a9dc837ae95f7690d7f3d862322dfb5ba241263513a919261bb2a17
-// 6831 checked, 20 unchecked.
+// Manifest version: 20431a2c745c85fb8cdbf90ae44a4077556e6bbad2d18e82291b0ef171fa1c70
+// 6837 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "dab32ee74a9dc837ae95f7690d7f3d862322dfb5ba241263513a919261bb2a17",
+  "version": "20431a2c745c85fb8cdbf90ae44a4077556e6bbad2d18e82291b0ef171fa1c70",
   "units": {
     "address_validation": {
       "defs": {
@@ -46063,6 +46063,74 @@ export const VALIDATORS: ValidatorTable = {
         "findProviders": "781e561b3b94cd4a"
       }
     },
+    "providers.cinemark": {
+      "defs": {
+        "CinemarkFindTheatresArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "zipCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "radiusMiles",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "CinemarkGetShowtimesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "theaterId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "findTheatres": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CinemarkFindTheatresArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getShowtimes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CinemarkGetShowtimesArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "findTheatres": "220331cb2b0db643",
+        "getShowtimes": "78988bb34d0fbae2"
+      }
+    },
     "providers.circl": {
       "defs": {
         "circlSearchArgs": {
@@ -69321,6 +69389,24 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -69335,7 +69421,9 @@ export const VALIDATORS: ValidatorTable = {
         "getWeather": "86ce4d6d9866f250",
         "listPlantingProjects": "56c72bd7df48c02d",
         "listFinancialReports": "e376e6642192b63a",
-        "getFinancialReport": "8912d2df9805b7b5"
+        "getFinancialReport": "8912d2df9805b7b5",
+        "signup": "59a66d6eeedac171",
+        "confirmSignup": "cd8b03be5f6a2741"
       }
     },
     "providers.edmunds": {
@@ -102876,6 +102964,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "IdmePromotionArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "IdmeSearchStoresArgs": {
           "k": "object",
           "props": [
@@ -102973,18 +103073,29 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "getPromotion": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IdmePromotionArgs"
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "getServiceStatus": "f76d3cdff0f96461",
-        "searchStores": "c3175efc63bd7e43",
-        "listIncidents": "80289f9de1603b42",
-        "getStore": "cf994bf1ba550a3e",
-        "getStoreGroupDiscount": "463c3cd0d15dbc33",
-        "listCategories": "c4accf2df8d7fc70",
-        "listTrendingOffers": "405d2034b7655ac6",
-        "listFeaturedDeals": "651ed3768413966a",
-        "listCategoryStores": "c206e5b4676494f7"
+        "getServiceStatus": "ccc9c91569836bb5",
+        "searchStores": "d9e7fd465d1c6100",
+        "listIncidents": "4470d17c343bddca",
+        "getStore": "915408bb0bd5df20",
+        "getStoreGroupDiscount": "6fa63c676579f8a1",
+        "listCategories": "43135161ee127d9d",
+        "listTrendingOffers": "e752393e84e87d49",
+        "listFeaturedDeals": "ff8b230b7353dab5",
+        "listCategoryStores": "4fcbe774d39eaeb7",
+        "getPromotion": "c54e218c85c9672a"
       }
     },
     "providers.ihg": {
@@ -153675,9 +153786,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getPart": "6697049e0aa8b958",
-        "listParts": "2fc27392f697df66",
-        "searchParts": "fa213c47fec627f2"
+        "getPart": "df956e4350e3a72d",
+        "listParts": "9e1b7b7b15c88f20",
+        "searchParts": "1fb70240b65202cb"
       }
     },
     "providers.peek": {
@@ -198811,6 +198922,7 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listEvents": [],
         "getRabbithole": [
           {
             "name": "id",
@@ -199399,34 +199511,35 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchArticles": "f32c07c76dfd931b",
-        "getArticle": "0c1bd8fe17486d7c",
-        "getNewsletterIssue": "ecb1f7b66e38ca8c",
-        "listNarratedArticles": "bcffb10787c7ca41",
-        "listPhotoStories": "bcffb10787c7ca41",
-        "listGames": "6f377815607a8342",
-        "getBracketCity": "735e372152c4ef0f",
-        "getCrossword": "6dd99c326c2b1b67",
-        "listComments": "7c78c04034b4519a",
-        "getRabbithole": "c1074713cf2a09fc",
-        "getProject": "5ebb6b0a4f43c674",
-        "listProjects": "c0bf5ee4a2d7a3c6",
-        "listHeadlines": "7dbd0f18092b3a42",
-        "listLatestArticles": "bcffb10787c7ca41",
-        "listSections": "6fcf1a8875807c01",
-        "browseSection": "626a7c66379276aa",
-        "searchAuthors": "4df53debc29ff200",
-        "getAuthor": "c69dc2a2f30b23c1",
-        "listMostPopular": "bcffb10787c7ca41",
-        "browseTopic": "6e21647788e56520",
-        "browseCategory": "02786acbe5bb42f0",
-        "getRelatedArticles": "fbe99aca14c983f0",
-        "listMagazineIssues": "53454206b3e46c74",
-        "getMagazineIssue": "183b47655f814c0c",
-        "listNewsletters": "0605615a60365a9d",
-        "getNewsletter": "de22d89133faf8d6",
-        "listPodcasts": "4251fbac3945f815",
-        "getPodcast": "f2ba608499a459e0"
+        "searchArticles": "90d1a55bee7f4e12",
+        "getArticle": "17f7e0787d67ad85",
+        "getNewsletterIssue": "35ece45093f2efff",
+        "listNarratedArticles": "60a29ec3a71254bd",
+        "listPhotoStories": "60a29ec3a71254bd",
+        "listGames": "d4e693d8b44d73bb",
+        "getBracketCity": "91fe5bd3fafc3938",
+        "getCrossword": "001263fd9282abdb",
+        "listComments": "2e0569d438b19350",
+        "listEvents": "8a53bf71f1add6bc",
+        "getRabbithole": "fe2c8bbb8190c6c2",
+        "getProject": "f8d870ce1164bb77",
+        "listProjects": "7351d495ff1d7547",
+        "listHeadlines": "4ee62e3323b69506",
+        "listLatestArticles": "60a29ec3a71254bd",
+        "listSections": "0b51228ad584b45a",
+        "browseSection": "d4eeb963010432e2",
+        "searchAuthors": "82967ed3f30d0241",
+        "getAuthor": "2b9576350844d5d7",
+        "listMostPopular": "60a29ec3a71254bd",
+        "browseTopic": "1a4e80d237eebbda",
+        "browseCategory": "ac39f1a591312857",
+        "getRelatedArticles": "b2c2f11ac660d0ab",
+        "listMagazineIssues": "dedb2b59491db9a2",
+        "getMagazineIssue": "ad375dfc8fd7f661",
+        "listNewsletters": "e62418e3db81debd",
+        "getNewsletter": "edde212e57fc3976",
+        "listPodcasts": "0fee7a67a128c9fe",
+        "getPodcast": "619e451bde15cc75"
       }
     },
     "providers.thefork": {

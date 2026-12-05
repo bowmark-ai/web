@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: dab32ee74a9dc837ae95f7690d7f3d862322dfb5ba241263513a919261bb2a17
-// 103 capabilities, 1095 providers, 6859 typed functions, 20 refused.
+// Manifest version: 20431a2c745c85fb8cdbf90ae44a4077556e6bbad2d18e82291b0ef171fa1c70
+// 103 capabilities, 1096 providers, 6865 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -35521,6 +35521,93 @@ interface cigna_directoryProviderSearch {
   }
 }
 
+declare namespace BowmarkProvider_cinemark {
+  // ── Cinemark — the unit's own declarations, verbatim ──
+interface CinemarkTheatre {
+  theaterId: number;
+  name: string;
+  status: string | null; // "Open", "Closed Permanently", …
+  address: string;
+  city: string | null;
+  state: string | null;
+  zipCode: string | null;
+  phone: string | null;
+  timeZone: string | null; // IANA zone, e.g. America/Chicago
+  latitude: number | null;
+  longitude: number | null;
+  amenities: string[]; // e.g. Cinemark XD, D-BOX, Luxury Loungers
+  url: string; // the theatre's page on cinemark.com
+}
+
+interface CinemarkShowtime {
+  showtimeId: number;
+  startTime: string; // ISO instant, UTC
+  localTime: string | null; // the theatre's wall clock, "YYYY-MM-DD HH:MM"
+  format: string; // the site's print type, e.g. "Luxury Lounger", "Cinemark XD"
+  experiences: string[]; // auditorium and accessibility features
+  seatsAvailable: number | null;
+  totalSeats: number | null;
+  soldOut: boolean;
+}
+
+interface CinemarkMovieShowtimes {
+  movieId: number;
+  title: string;
+  rating: string | null;
+  runtimeMinutes: number | null;
+  genre: string | null;
+  releaseDate: string | null;
+  url: string | null;
+  posterUrl: string | null;
+  showtimes: CinemarkShowtime[];
+}
+
+interface CinemarkFindTheatresArgs {
+  zipCode: string;
+  radiusMiles?: number; // 1-200, default 50
+}
+
+interface CinemarkFindTheatresResult {
+  zipCode: string;
+  radiusMiles: number;
+  theatres: CinemarkTheatre[];
+}
+
+interface CinemarkGetShowtimesArgs {
+  theaterId: number;
+  date?: string; // "YYYY-MM-DD"; default today in the theatre's time zone
+}
+
+interface CinemarkGetShowtimesResult {
+  theatre: CinemarkTheatre;
+  date: string;
+  availableDates: string[]; // every date this theatre has showtimes for
+  movies: CinemarkMovieShowtimes[];
+}
+
+  /**
+   * Cinemark movie theatres (US): find Cinemark theatres near a ZIP code, and read a theatre's
+   * movie showtimes for a date — movies playing, formats (XD, D-BOX, IMAX, standard), start
+   * times and seats left.
+   */
+  interface Unit {
+    /**
+     * Cinemark theatres near a US ZIP code (`{ zipCode: "75024", radiusMiles?: 50 }`), nearest
+     * first, from the site's own theatre finder: theatre id, name, address, phone, time zone,
+     * coordinates, open/closed status and amenities. Pass a `theaterId` to getShowtimes.
+     */
+    findTheatres(args: CinemarkFindTheatresArgs): Promise<CinemarkFindTheatresResult>;
+
+    /**
+     * Movie times at one Cinemark theatre for a date (`{ theaterId: 231, date?: "2026-12-06" }`,
+     * default today in the theatre's time zone): every movie playing with rating, runtime and
+     * genre, and each showtime's start (UTC and the theatre's local time), format, seats available
+     * and sold-out flag. Also lists the dates the theatre has showtimes for.
+     */
+    getShowtimes(args: CinemarkGetShowtimesArgs): Promise<CinemarkGetShowtimesResult>;
+  }
+}
+
 declare namespace BowmarkProvider_circl {
   // ── CIRCL Vulnerability-Lookup — the unit's own declarations, verbatim ──
 interface circlAffected {
@@ -50905,6 +50992,20 @@ interface FinancialReport {
      * and project, and expenses.
      */
     getFinancialReport(args: FinancialReportArgs): Promise<FinancialReport>;
+
+    /**
+     * Makes a NEW Ecosia account with the person's own email and password, in a session. Pauses
+     * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+     * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
+     * the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -74828,6 +74929,18 @@ interface IdmeCategoryPage {
   lastPage: number;
 }
 
+interface IdmePromotionArgs {
+  slug?: string; // promotion slug, e.g. cyber-monday; omitted reads the event the home banner links to
+}
+
+interface IdmePromotion {
+  slug: string;
+  title: string;
+  description: string | null;
+  sections: { title: string /* e.g. Trending deals, Technology & Office */; offers: { offerId: number; storeId: number | null; storeSlug: string | null; store: string; title: string; cashBack: string | null; group: string | null }[] }[];
+  url: string;
+}
+
 interface __schema0 {
   name: string;
   slug: string | null; // pass to the category functions; null when the node has no page
@@ -74887,6 +75000,12 @@ interface __schema0 {
      * member offers
      */
     listCategoryStores(args: IdmeCategoryArgs): Promise<IdmeCategoryPage>;
+
+    /**
+     * A seasonal ID.me Shop sales event page (e.g. Cyber Monday): headline, description and its
+     * offers grouped by section
+     */
+    getPromotion(args?: IdmePromotionArgs): Promise<IdmePromotion>;
   }
 }
 
@@ -107735,9 +107854,6 @@ interface PcppSearchHit {
   name: string;
   url: string;
   imageUrl: string | null;
-  price: number | null; // Lowest listed price, USD
-  priceText: string | null;
-  merchant: string | null; // Retailer of that lowest price, e.g. "amazon"
 }
 
 interface PcppSearchResult {
@@ -107804,8 +107920,8 @@ interface PcppPart {
     listParts(category: string): Promise<PcppListResult>;
 
     /**
-     * Searches PCPartPicker's parts catalog by keyword and returns matching parts with their
-     * lowest listed price.
+     * Searches PCPartPicker's parts catalog by keyword and returns matching parts (name, id, url,
+     * image). Search rows carry no price: call getPart for prices.
      */
     searchParts(query: string): Promise<PcppSearchResult>;
   }
@@ -137983,6 +138099,20 @@ interface AtlanticAuthor {
   slug: string; // author page slug
 }
 
+interface AtlanticEvent {
+  city: string;
+  dates: string; // as the page writes them, e.g. 'January 13, 2026'
+  status: "upcoming" | "past";
+  url: string | null; // the event's details page, when it has one
+}
+
+interface AtlanticEventList {
+  nextStop: { city: string; date: string } | null;
+  results: AtlanticEvent[];
+  returned: number;
+  warnings: string[];
+}
+
 interface AtlanticArticleRow {
   id: string; // bare article number; feed it to getArticle
   url: string;
@@ -138301,6 +138431,12 @@ interface AtlanticComment {
      * replies flattened under parentId. Optional cursor and limit page through.
      */
     listComments(args: string | {url: string, cursor?: string, limit?: number}): Promise<AtlanticCommentPage>;
+
+    /**
+     * Lists The Atlantic Across America tour: the next stop, the announced upcoming cities by
+     * month, and past stops with their detail links. Reads the page through a browser.
+     */
+    listEvents(): Promise<AtlanticEventList>;
 
     /** Reads a Rabbithole trivia puzzle (today's, or by id): its questions, answers and hints. */
     getRabbithole(id: string | {id: string}): Promise<AtlanticRabbithole>;
@@ -636829,6 +636965,7 @@ interface BowmarkProviders {
   chromium_googlesource_com: BowmarkProvider_chromium_googlesource_com.Unit;
   cifar_ca: BowmarkProvider_cifar_ca.Unit;
   cigna_directory: BowmarkProvider_cigna_directory.Unit;
+  cinemark: BowmarkProvider_cinemark.Unit;
   circl: BowmarkProvider_circl.Unit;
   citi: BowmarkProvider_citi.Unit;
   classichome: BowmarkProvider_classichome.Unit;

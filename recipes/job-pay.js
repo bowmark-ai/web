@@ -16,7 +16,8 @@
 //                         "market"    salary reports for the role in that city (an estimate)
 //                         "government" official wage statistics for the occupation in that state (an estimate)
 //                         "levels"    what employees report being paid in tech, finance and business roles, at that employer when it has reports (an estimate)
-//                       Default: all
+//                       Default: every one except "linkedin", which answered nothing on a 200-job
+//                       benchmark and takes 20 to 65 s a batch; ask for it by name
 //
 // Run it through the recipe endpoint:
 //   POST https://api.bowmark.ai/v1/recipes/job-pay
@@ -40,7 +41,7 @@ if (jobs.length === 0) {
   throw new Error('input.jobs is required, e.g. { "jobs": [{ "title": "Registered Nurse", "employer": "Emory Healthcare", "location": "Atlanta, GA" }] }');
 }
 if (jobs.length > 25) throw new Error(`input.jobs has ${jobs.length} entries; send at most 25 per call.`);
-const asked = Array.isArray(input.sources) && input.sources.length > 0 ? input.sources.map((s) => text(s).toLowerCase()) : SOURCES;
+const asked = Array.isArray(input.sources) && input.sources.length > 0 ? input.sources.map((s) => text(s).toLowerCase()) : SOURCES.filter((s) => s !== "linkedin");
 const unknown = asked.filter((s) => !SOURCES.includes(s));
 if (unknown.length > 0) throw new Error(`input.sources has ${unknown.map((s) => `"${s}"`).join(", ")}; it takes ${SOURCES.map((s) => `"${s}"`).join(", ")}.`);
 const sources = SOURCES.filter((s) => asked.includes(s));
