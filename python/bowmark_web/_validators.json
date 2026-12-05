@@ -1,5 +1,5 @@
 {
-  "version": "a00d38375092eed222eb1241b49fc56c2cdfac86057ecb11bed798534787f3e1",
+  "version": "276e938ee416dacb8812f6833bfdc7d3c83214501ce0484862d880486e379e17",
   "units": {
     "address_validation": {
       "defs": {
@@ -81111,6 +81111,38 @@
             "optional": true
           }
         ],
+        "getSpotMap": [
+          {
+            "name": "fitspotId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "classId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "listMyNotifications": [
           {
             "name": "fitspotId",
@@ -81254,29 +81286,30 @@
         ]
       },
       "digests": {
-        "findStudio": "b131f6280634d2a6",
-        "getStudio": "e9c94761c1ef1303",
-        "listClasses": "d5aa8bc243993564",
-        "getClass": "60bb434f864e6264",
-        "listInstructors": "810360eea39ec77a",
-        "getInstructor": "9e2d07d0c93156d3",
-        "listLocations": "eb8814d07acfb402",
-        "listScheduleDates": "1d114228235f201f",
-        "listMemberships": "4287057997f3bee1",
-        "getCancellationPolicy": "a499f65f2afb1849",
-        "listEvents": "2389c437f38d6439",
-        "listIntroOffers": "2e9b34c72bfdd338",
-        "listSeries": "b2e9f792db8de551",
-        "listAnnouncements": "f5a22c42aac7845f",
-        "listPrivateSessionTypes": "79b0e8752d178bf1",
-        "getMyProfile": "46d4332e8345545b",
-        "listMyBookings": "1e6284e12feca79e",
-        "listMyNotifications": "9cacba17657b767a",
-        "listMyPasses": "64601f76abd3b391",
-        "listWaiversToSign": "414c23776d816dd0",
-        "getMembershipPricing": "1d7f9882d881c3e5",
-        "signup": "667729ad26217d97",
-        "confirmSignup": "8086ee99e786c552"
+        "findStudio": "3d8352d1fbd098f3",
+        "getStudio": "15f2b1fb1fa01e10",
+        "listClasses": "a11a9d4ceb60e898",
+        "getClass": "25ab07aa08965ca6",
+        "listInstructors": "2a82a20d961f8ea8",
+        "getInstructor": "ea6849a77acae367",
+        "listLocations": "c1ce87594608ced1",
+        "listScheduleDates": "2c2f8595b4522af1",
+        "listMemberships": "a8924e85fa1212a8",
+        "getCancellationPolicy": "c522a085b6175036",
+        "listEvents": "b027513b6259afdd",
+        "listIntroOffers": "8c00a3324ef4f98b",
+        "listSeries": "54d4fc2c1e5fa7c8",
+        "listAnnouncements": "c18f148352b12627",
+        "listPrivateSessionTypes": "f365cc05833f328b",
+        "getMyProfile": "fdd5470289ab08d3",
+        "listMyBookings": "f8aba60b92c94711",
+        "getSpotMap": "a8b4b40011ec196c",
+        "listMyNotifications": "770968fc82111c38",
+        "listMyPasses": "0d439b91d6184743",
+        "listWaiversToSign": "8d440e430e82ecfb",
+        "getMembershipPricing": "5f9dc266b93fd83c",
+        "signup": "2566aededc11f8d3",
+        "confirmSignup": "aec0b8141fd87b62"
       }
     },
     "providers.fitness1440": {
@@ -122110,6 +122143,25 @@
             }
           ]
         },
+        "CreateOpenChallengeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "clockLimit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "clockIncrement",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "CrosstableArgs": {
           "k": "object",
           "props": [
@@ -122936,6 +122988,16 @@
             "optional": false
           }
         ],
+        "createOpenChallenge": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CreateOpenChallengeArgs"
+            },
+            "optional": false
+          }
+        ],
         "exportStudy": [
           {
             "name": "args",
@@ -122968,45 +123030,46 @@
         ]
       },
       "digests": {
-        "getUserPerformance": "70d1e2ffdf1146ea",
-        "getUserActivity": "009e9a29667b36d2",
-        "getCloudEval": "8d62c2bf0f5e466d",
-        "exploreMastersOpening": "fee3b2d185bb56d0",
-        "getTablebase": "d203d88593cb88f4",
-        "listTournaments": "a358cc6bf893335b",
-        "getTournament": "9a216b1fae30377f",
-        "getTournamentResults": "20beda7efb4b41f6",
-        "searchTeams": "05500581093a7504",
-        "listTvChannels": "ae9ad1fd9ecc9c06",
-        "listSimuls": "e9762e1609f2fca9",
-        "listLiveStreamers": "826dcaba84f46c85",
-        "listTeamTournaments": "4768246d86ba3079",
-        "getSwissTournament": "3cb62eca27d8b9b4",
-        "getTeam": "447af50216403532",
-        "getRandomPuzzle": "7a6ee0582eebef67",
-        "getPuzzle": "46cd5780b8451b65",
-        "getCurrentGame": "c5a0e9b2d183d8c4",
-        "getOnlineStatus": "3df69ab52d4db1b6",
-        "getUserRatingHistory": "afe89f0853dcce2e",
-        "listUserGames": "8a42be58ab6a5639",
-        "searchPlayers": "90de5799d4ce11b1",
-        "getUser": "ec765b802fa4c6d7",
-        "topPlayers": "181157bcda3464f3",
-        "exportGame": "bb10afe188054170",
-        "getDailyPuzzle": "3835126e7129d8f2",
-        "listBroadcasts": "45c94cdaba639a48",
-        "searchBroadcasts": "4625c988c5c56ff9",
-        "getBroadcast": "ad5834c318c72582",
-        "exportBroadcastGames": "a5acf65645bfb973",
-        "searchFidePlayers": "b0b877ff17239f70",
-        "getFidePlayer": "822b1d1dc5792b1c",
-        "listBroadcastPlayers": "4f5b4a11534e1826",
-        "listTeamMembers": "77d4788349e1882f",
-        "getTvGame": "4441a63e970ea56a",
-        "listUserStudies": "6036b01d980fa3e1",
-        "exportStudy": "4c02c98de828d001",
-        "importGame": "446c220c4399a743",
-        "getCrosstable": "0b74c90fc8df7eda"
+        "getUserPerformance": "2b04afedb6353bd9",
+        "getUserActivity": "69ad65388c2ec631",
+        "getCloudEval": "9cbdb1eb8878c056",
+        "exploreMastersOpening": "029dd4d11bb286ce",
+        "getTablebase": "3b26055832fc4470",
+        "listTournaments": "55768137043dd921",
+        "getTournament": "1391ea48fe8fa3d3",
+        "getTournamentResults": "8e4b7a38684be8e9",
+        "searchTeams": "e1a70579a69fe86f",
+        "listTvChannels": "4e7416ad6f16a662",
+        "listSimuls": "2d2c9aca4a1bc7e6",
+        "listLiveStreamers": "356f40bcfa5ad932",
+        "listTeamTournaments": "576699297a4c261a",
+        "getSwissTournament": "ede2d22bedc04fce",
+        "getTeam": "06560ef7f595581e",
+        "getRandomPuzzle": "c1d8037402890985",
+        "getPuzzle": "ec7494f606d67af7",
+        "getCurrentGame": "5dfb9c9fcb3cc5a3",
+        "getOnlineStatus": "ee73df6406013d27",
+        "getUserRatingHistory": "76d49952de62ce4c",
+        "listUserGames": "2a7841ad21d70a56",
+        "searchPlayers": "8f12f91fe8fb76d0",
+        "getUser": "7a5678df45f2300b",
+        "topPlayers": "8b96e780dba3a341",
+        "exportGame": "a1ca9b86839647b8",
+        "getDailyPuzzle": "2ac93fd088a69e20",
+        "listBroadcasts": "3d663086fc57fa81",
+        "searchBroadcasts": "d8df27646616fc50",
+        "getBroadcast": "0f58cd05bf77a35d",
+        "exportBroadcastGames": "2822bdb20bd1b10c",
+        "searchFidePlayers": "6db14781effb5ab2",
+        "getFidePlayer": "6bc5b4acbbc7e38d",
+        "listBroadcastPlayers": "a15a3f7552efe4d3",
+        "listTeamMembers": "9ab37af796f73c56",
+        "getTvGame": "ff8197774a0b5869",
+        "listUserStudies": "8e560217abb5222b",
+        "createOpenChallenge": "814052f4843e9052",
+        "exportStudy": "898e7b35d2e3ed3d",
+        "importGame": "91f876d7cad84c1a",
+        "getCrosstable": "b60b559cf298b4ed"
       }
     },
     "providers.lime": {
@@ -216303,6 +216366,16 @@
             "optional": false
           }
         ],
+        "listGiftCardOptions": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BusinessArgs"
+            },
+            "optional": false
+          }
+        ],
         "listClasses": [
           {
             "name": "args",
@@ -216325,23 +216398,24 @@
         ]
       },
       "digests": {
-        "findBusiness": "2eba022a24c65137",
-        "getBusiness": "79b2b604dee10026",
-        "listServices": "8b1c7513174af9f7",
-        "getService": "7072b0c5ed36332e",
-        "listStaff": "31f109c630312c56",
-        "getAvailableDates": "31fccd2ea25e6b10",
-        "getOpenTimes": "a2748ba48f09bfb7",
-        "searchBusinesses": "977e0f153a3cd729",
-        "listAddOns": "22d3f73a284a9a30",
-        "getStaffMember": "ebfe125637718527",
-        "listReviews": "95c7265dd066c7a8",
-        "listPromotions": "96245b1d97c03c4e",
-        "getCancellationPolicy": "23130590fe392e00",
-        "listPhotos": "b56e7cc1f0ebbed3",
-        "listProducts": "341eed955fe5eec0",
-        "listClasses": "bfa5f289710b7428",
-        "getClass": "3ec53c531899c7d8"
+        "findBusiness": "39bc6c4a20a6e10c",
+        "getBusiness": "99c55d1b0bd06c9d",
+        "listServices": "74597ceeaf711d51",
+        "getService": "bf8addf6920b0c0b",
+        "listStaff": "b7173b9379850bd7",
+        "getAvailableDates": "20ccf8e27337bb82",
+        "getOpenTimes": "5fb9d889d9df1531",
+        "searchBusinesses": "92d91584d30d6e33",
+        "listAddOns": "6d056d452456f615",
+        "getStaffMember": "56458f49d06892a9",
+        "listReviews": "e7f9239d2e171c6b",
+        "listPromotions": "b449aad82abb1e4b",
+        "getCancellationPolicy": "b3a8cc8e552442ac",
+        "listPhotos": "87129d3231d739b2",
+        "listProducts": "824f81b82b9811f5",
+        "listGiftCardOptions": "bd1d7a00205ddb74",
+        "listClasses": "334167d6ee111e6d",
+        "getClass": "c6ff9199f7375ab0"
       }
     },
     "providers.vbt": {
@@ -235510,22 +235584,102 @@
             },
             "optional": true
           }
+        ],
+        "listGiftCards": [
+          {
+            "name": "tenant",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "centerId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "updateMyProfile": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "tenant",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "firstName",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "lastName",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "phone",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "marketingEmail",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "findTenant": "16f8934e2d19f554",
-        "listCenters": "3feb8c3fa796e7d5",
-        "searchServices": "5c9788b4d036fc89",
-        "listServiceCategories": "9b46be36b11c5444",
-        "getService": "8df31572a944c016",
-        "listProviders": "70634bf1801e8263",
-        "listClassSessions": "a32b3885f6c7dc05",
-        "getAvailableTimes": "7f88d12984c5244d",
-        "getMyProfile": "5534e65a26abfdf7",
-        "listMyAppointments": "d81e260e60c81924",
-        "bookAppointment": "b9f8a0fb0ee2f807",
-        "cancelAppointment": "630ee0e807782ac1",
-        "rescheduleAppointment": "a8ca19c30ba4033b"
+        "findTenant": "332b9fe152f9ba48",
+        "listCenters": "785cf4a19e213c8a",
+        "searchServices": "b4dea120c2af5d3e",
+        "listServiceCategories": "54ffa3d1786abafe",
+        "getService": "c336d9547958d0ee",
+        "listProviders": "b8f4797dda6b30cf",
+        "listClassSessions": "c2bacacbdedcf66f",
+        "getAvailableTimes": "35421f0457ad9fa5",
+        "getMyProfile": "ead857cced61b519",
+        "listMyAppointments": "805522cc3a4ddb85",
+        "bookAppointment": "d2385166b0666dea",
+        "cancelAppointment": "1eb1a8e71e8745ee",
+        "rescheduleAppointment": "e77b0ba63f77456e",
+        "listGiftCards": "dfff14ac8843cad1",
+        "updateMyProfile": "8f0fd837fb0f3035"
       }
     },
     "providers.zepto": {

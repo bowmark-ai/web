@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a00d38375092eed222eb1241b49fc56c2cdfac86057ecb11bed798534787f3e1
-# 103 capabilities, 1098 providers, 6878 typed functions, 20 refused.
+# Manifest version: 276e938ee416dacb8812f6833bfdc7d3c83214501ce0484862d880486e379e17
+# 103 capabilities, 1098 providers, 6883 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -38669,6 +38669,18 @@ Prv_fitdegree_FitdegreeMyBooking_Out = TypedDict(
     },
 )
 
+class Prv_fitdegree_FitdegreeSpotMap_Out(TypedDict):
+    classId: str
+    spots: list[Prv_fitdegree_FitdegreeSpot_Out]
+    openCount: float
+    filledCount: float
+
+class Prv_fitdegree_FitdegreeSpot_Out(TypedDict):
+    equipmentItemId: str
+    filled: bool
+    registrationId: NotRequired[str]
+    mine: bool
+
 class Prv_fitdegree_FitdegreeNotificationPage_Out(TypedDict):
     results: list[Prv_fitdegree_FitdegreeNotification_Out]
     total: float | None
@@ -57116,6 +57128,17 @@ class Prv_lichess_LichessStudy_Out(TypedDict):
     url: str
     createdAt: str | None
     updatedAt: str | None
+
+class Prv_lichess_CreateOpenChallengeArgs_In(TypedDict):
+    clockLimit: NotRequired[float]
+    clockIncrement: NotRequired[float]
+
+class Prv_lichess_createOpenChallenge_return_Out(TypedDict):
+    id: str
+    url: str
+    urlWhite: str | None
+    urlBlack: str | None
+    timeControl: str
 
 class Prv_lichess_ExportStudyArgs_In(TypedDict):
     id: str
@@ -99109,6 +99132,26 @@ class Prv_vagaro_VagaroProduct_Out(TypedDict):
     imageUrl: str | None
     hasVariants: bool
 
+class Prv_vagaro_VagaroGiftCardOptions_Out(TypedDict):
+    businessId: str
+    slug: str
+    categories: list[Prv_vagaro_VagaroGiftCardCategory_Out]
+    designs: list[Prv_vagaro_VagaroGiftCardDesign_Out]
+    purchaseLimitNote: str | None
+
+class Prv_vagaro_VagaroGiftCardCategory_Out(TypedDict):
+    categoryId: str
+    name: str
+    imageUrl: str | None
+    businessCreated: bool
+
+class Prv_vagaro_VagaroGiftCardDesign_Out(TypedDict):
+    designId: str
+    categoryId: str | None
+    categoryName: str | None
+    imageUrl: str | None
+    isDefault: bool
+
 class Prv_vagaro_VagaroClassList_Out(TypedDict):
     businessId: str
     slug: str
@@ -107008,6 +107051,23 @@ class Prv_zenoti_ZenotiReschedule_Out(TypedDict):
     bookingId: str | None
     cancellationCharges: float
     amountDue: float
+
+class Prv_zenoti_ZenotiGiftCard_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    kind: Literal["amount"] | Literal["service"] | Literal["package"]
+    price: float | None
+    value: float | None
+    validityDays: float | None
+    canBeSold: bool
+
+class Prv_zenoti_updateMyProfile_args_In(TypedDict):
+    tenant: str
+    firstName: NotRequired[str]
+    lastName: NotRequired[str]
+    phone: NotRequired[str]
+    marketingEmail: NotRequired[bool]
 
 class Prv_zepto_search_args_In(TypedDict):
     query: str
@@ -127004,6 +127064,12 @@ class Prv_fitdegree(Protocol):
         itself — sorted by class start.
         """
 
+    async def getSpotMap(self, fitspotId: str, classId: str, opts: ConnectionOption | None = None, /) -> Prv_fitdegree_FitdegreeSpotMap_Out:
+        """Signed in: returns the spot map for one class at a spot-booking studio — each spot's
+        equipmentItemId, whether it is taken and whether it is the caller's — with open and
+        filled counts.
+        """
+
     async def listMyNotifications(self, fitspotId: str, page: float, opts: ConnectionOption | None = None, /) -> Prv_fitdegree_FitdegreeNotificationPage_Out:
         """Signed in: lists the caller's FitDegree notifications, 30 per page (booking
         confirmations, waitlist promotions, studio messages) with title, text, read state and
@@ -136426,6 +136492,12 @@ class Prv_lichess(Protocol):
     async def listUserStudies(self, args: Prv_lichess_UserStudiesArgs_In, /) -> Prv_lichess_listUserStudies_return_Out:
         """A player's public studies, most recently updated first (limit default 20, at most 100):
         id, name, created and updated times.
+        """
+
+    async def createOpenChallenge(self, args: Prv_lichess_CreateOpenChallengeArgs_In, /) -> Prv_lichess_createOpenChallenge_return_Out:
+        """Creates an unrated open challenge link (clockLimit seconds, default 600, plus
+        clockIncrement) that any two people can open to play each other. Invites nobody; it
+        expires unused.
         """
 
     async def exportStudy(self, args: Prv_lichess_ExportStudyArgs_In, /) -> Prv_lichess_exportStudy_return_Out:
@@ -156876,6 +156948,11 @@ class Prv_vagaro(Protocol):
         price range and image.
         """
 
+    async def listGiftCardOptions(self, args: Prv_vagaro_BusinessArgs_In, /) -> Prv_vagaro_VagaroGiftCardOptions_Out:
+        """Lists the gift-card designs a business offers: design categories, each design's image,
+        and the daily purchase limit note. Buying one is not offered.
+        """
+
     async def listClasses(self, args: Prv_vagaro_BusinessArgs_In, /) -> Prv_vagaro_VagaroClassList_Out:
         """Lists a business's group classes and workshops by category: id, name, description, price
         (null when hidden online), duration, promotion discount, and which staff teach each at
@@ -161387,6 +161464,20 @@ class Prv_zenoti(Protocol):
         the business's own webstore reschedules. Returns "rescheduled", or "fee_required" /
         "payment_required" when the old time carries a cancellation fee or the new one wants
         payment -- in both cases nothing changed. With no sign-in the run pauses for one.
+        """
+
+    async def listGiftCards(self, tenant: str, centerId: str, /) -> list[Prv_zenoti_ZenotiGiftCard_Out]:
+        """Lists a location's gift-card options as its webstore's gift-card page offers them: fixed
+        amounts, service gift cards and package gift cards, each with price, value and validity.
+        Read only -- nothing is bought.
+        """
+
+    async def updateMyProfile(self, args: Prv_zenoti_updateMyProfile_args_In, opts: ConnectionOption | None = None, /) -> Prv_zenoti_ZenotiProfile_Out:
+        """Changes the signed-in caller's own first name, last name, phone number or
+        marketing-email preference at one business (at least one; email address and birthday are
+        not touched). Accounts are per business: the caller signs in at that tenant's own
+        webstore; with no sign-in the run pauses for one. Returns the profile as re-read after
+        the change.
         """
 
 class Prv_zepto(Protocol):

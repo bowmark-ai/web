@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: a00d38375092eed222eb1241b49fc56c2cdfac86057ecb11bed798534787f3e1
-// 103 capabilities, 1098 providers, 6906 typed functions, 20 refused.
+// Manifest version: 276e938ee416dacb8812f6833bfdc7d3c83214501ce0484862d880486e379e17
+// 103 capabilities, 1098 providers, 6911 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -58642,6 +58642,20 @@ interface FitdegreeNotificationPage {
   warnings: string[];
 }
 
+interface FitdegreeSpot {
+  equipmentItemId: string;
+  filled: boolean;
+  registrationId?: string;
+  mine: boolean;
+}
+
+interface FitdegreeSpotMap {
+  classId: string;
+  spots: FitdegreeSpot[];
+  openCount: number;
+  filledCount: number;
+}
+
 interface FitdegreeWaiverToSign {
   requestedSignatureId?: string;
   waiverId: string;
@@ -58777,6 +58791,13 @@ interface FitdegreeMembershipPricing {
      * sorted by class start.
      */
     listMyBookings(fitspotId: string, opts?: ConnectionOption): Promise<FitdegreeMyBooking[]>;
+
+    /**
+     * Signed in: returns the spot map for one class at a spot-booking studio — each spot's
+     * equipmentItemId, whether it is taken and whether it is the caller's — with open and filled
+     * counts.
+     */
+    getSpotMap(fitspotId: string, classId: string, opts?: ConnectionOption): Promise<FitdegreeSpotMap>;
 
     /**
      * Signed in: lists the caller's FitDegree notifications, 30 per page (booking confirmations,
@@ -86983,6 +87004,11 @@ interface ImportGameArgs {
   pgn: string;
 }
 
+interface CreateOpenChallengeArgs {
+  clockLimit?: number;
+  clockIncrement?: number;
+}
+
 interface SearchFidePlayersArgs {
   query: string;
 }
@@ -87279,6 +87305,13 @@ interface LichessActivityDay {
      * name, created and updated times.
      */
     listUserStudies(args: UserStudiesArgs): Promise<{ studies: LichessStudy[] }>;
+
+    /**
+     * Creates an unrated open challenge link (clockLimit seconds, default 600, plus
+     * clockIncrement) that any two people can open to play each other. Invites nobody; it expires
+     * unused.
+     */
+    createOpenChallenge(args: CreateOpenChallengeArgs): Promise<{ id: string; url: string; urlWhite: string | null; urlBlack: string | null; timeControl: string }>;
 
     /**
      * Exports a public study (or one chapter with chapterId) as PGN with comments and variations.
@@ -149739,6 +149772,29 @@ interface VagaroProductList {
   products: VagaroProduct[];
 }
 
+interface VagaroGiftCardCategory {
+  categoryId: string;
+  name: string;
+  imageUrl: string | null;
+  businessCreated: boolean; // True for the business's own uploaded designs.
+}
+
+interface VagaroGiftCardDesign {
+  designId: string;
+  categoryId: string | null;
+  categoryName: string | null;
+  imageUrl: string | null;
+  isDefault: boolean;
+}
+
+interface VagaroGiftCardOptions {
+  businessId: string;
+  slug: string;
+  categories: VagaroGiftCardCategory[];
+  designs: VagaroGiftCardDesign[];
+  purchaseLimitNote: string | null;
+}
+
 interface VagaroClass {
   classId: string;
   name: string;
@@ -149909,6 +149965,12 @@ interface VagaroStaffProfile {
      * price range and image.
      */
     listProducts(args: BusinessArgs): Promise<VagaroProductList>;
+
+    /**
+     * Lists the gift-card designs a business offers: design categories, each design's image, and
+     * the daily purchase limit note. Buying one is not offered.
+     */
+    listGiftCardOptions(args: BusinessArgs): Promise<VagaroGiftCardOptions>;
 
     /**
      * Lists a business's group classes and workshops by category: id, name, description, price
@@ -161993,6 +162055,17 @@ interface ZenotiServiceCategory {
   sortOrder: number | null;
 }
 
+interface ZenotiGiftCard {
+  id: string;
+  name: string;
+  description: string | null;
+  kind: "amount" | "service" | "package";
+  price: number | null;
+  value: number | null;
+  validityDays: number | null;
+  canBeSold: boolean;
+}
+
 interface ZenotiServiceDetail extends ZenotiService {
   categoryId: string | null;
   categoryName: string | null;
@@ -162189,6 +162262,21 @@ interface ZenotiProfile {
      * -- in both cases nothing changed. With no sign-in the run pauses for one.
      */
     rescheduleAppointment(args: {tenant: string, appointmentId: string, time: string, providerId?: string}, opts?: ConnectionOption): Promise<ZenotiReschedule>;
+
+    /**
+     * Lists a location's gift-card options as its webstore's gift-card page offers them: fixed
+     * amounts, service gift cards and package gift cards, each with price, value and validity.
+     * Read only -- nothing is bought.
+     */
+    listGiftCards(tenant: string, centerId: string): Promise<ZenotiGiftCard[]>;
+
+    /**
+     * Changes the signed-in caller's own first name, last name, phone number or marketing-email
+     * preference at one business (at least one; email address and birthday are not touched).
+     * Accounts are per business: the caller signs in at that tenant's own webstore; with no
+     * sign-in the run pauses for one. Returns the profile as re-read after the change.
+     */
+    updateMyProfile(args: {tenant: string, firstName?: string, lastName?: string, phone?: string, marketingEmail?: boolean}, opts?: ConnectionOption): Promise<ZenotiProfile>;
   }
 }
 
