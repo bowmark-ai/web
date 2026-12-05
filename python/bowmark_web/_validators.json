@@ -1,5 +1,5 @@
 {
-  "version": "48c2448205c15249c4e9ce8f8d1ec52742b9cbaeff525c6ec63df35cd13ce9aa",
+  "version": "cb4980c8bc21583f22ffbb359bcfdcb82aafa658e2662ea0f4411ca26db2b388",
   "units": {
     "address_validation": {
       "defs": {
@@ -68963,6 +68963,25 @@
             }
           ]
         },
+        "MediaSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "PlantingProjectsArgs": {
           "k": "object",
           "props": [
@@ -69087,6 +69106,37 @@
             "optional": false
           }
         ],
+        "searchImages": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MediaSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchNews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MediaSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchVideos": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MediaSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listMarkets": [],
         "getImpactCounters": [],
         "suggest": [
           {
@@ -69150,14 +69200,18 @@
         ]
       },
       "digests": {
-        "search": "1deebfd3579fd233",
-        "getImpactCounters": "ee3341a3375678d1",
-        "suggest": "5423332880254ac3",
-        "listTreeUpdates": "d7380ff8af8415b8",
-        "getWeather": "fd2c7241be662d82",
-        "listPlantingProjects": "2981e269fc27a408",
-        "listFinancialReports": "6eab2ddc4bae9b5c",
-        "getFinancialReport": "2f58ff7509bc2517"
+        "search": "6b36019e48079ac7",
+        "searchImages": "0ba5b3f9123be0b9",
+        "searchNews": "2e096c56ae120996",
+        "searchVideos": "598821af71680d5f",
+        "listMarkets": "8031a725ff59f560",
+        "getImpactCounters": "46e5998412bcf9c5",
+        "suggest": "31b61028be164c3e",
+        "listTreeUpdates": "867105be6595eafb",
+        "getWeather": "86ce4d6d9866f250",
+        "listPlantingProjects": "56c72bd7df48c02d",
+        "listFinancialReports": "e376e6642192b63a",
+        "getFinancialReport": "8912d2df9805b7b5"
       }
     },
     "providers.edmunds": {
@@ -79727,11 +79781,11 @@
         ]
       },
       "digests": {
-        "listCandidates": "61490d73f92801a7",
-        "getCandidate": "e65ab888a2e4dc8d",
-        "listCommittees": "b57c9326b76e2b2e",
-        "getCommitteeFinancials": "29abedea778b6bbb",
-        "listDisbursements": "1f53cd07d28c4ab4"
+        "listCandidates": "3f6b6840d605ba6e",
+        "getCandidate": "a31a62f095dc0cff",
+        "listCommittees": "2481bbf10d02fb18",
+        "getCommitteeFinancials": "2525309aa3785e5f",
+        "listDisbursements": "5353f0aa9286ec7f"
       }
     },
     "providers.fedex": {

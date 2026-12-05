@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 48c2448205c15249c4e9ce8f8d1ec52742b9cbaeff525c6ec63df35cd13ce9aa
-# 103 capabilities, 1095 providers, 6824 typed functions, 20 refused.
+# Manifest version: cb4980c8bc21583f22ffbb359bcfdcb82aafa658e2662ea0f4411ca26db2b388
+# 103 capabilities, 1095 providers, 6828 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -32859,6 +32859,60 @@ class Prv_ecosia_SearchResult_Out(TypedDict):
     url: str
     site: str | None
     snippet: str | None
+
+class Prv_ecosia_MediaSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_ecosia_ImageResults_Out(TypedDict):
+    query: str
+    page: float
+    results: list[Prv_ecosia_ImageResult_Out]
+
+class Prv_ecosia_ImageResult_Out(TypedDict):
+    position: float
+    title: str
+    imageUrl: str
+    thumbnailUrl: str | None
+    pageUrl: str | None
+    source: str | None
+    width: float | None
+    height: float | None
+
+class Prv_ecosia_NewsResults_Out(TypedDict):
+    query: str
+    page: float
+    results: list[Prv_ecosia_NewsResult_Out]
+
+class Prv_ecosia_NewsResult_Out(TypedDict):
+    position: float
+    title: str
+    url: str
+    source: str | None
+    publishedAt: str | None
+    age: str | None
+    snippet: str | None
+
+class Prv_ecosia_VideoResults_Out(TypedDict):
+    query: str
+    page: float
+    results: list[Prv_ecosia_VideoResult_Out]
+
+class Prv_ecosia_VideoResult_Out(TypedDict):
+    position: float
+    title: str
+    url: str
+    source: str | None
+    duration: str | None
+    publishedAt: str | None
+    snippet: str | None
+
+class Prv_ecosia_Markets_Out(TypedDict):
+    markets: list[Prv_ecosia_Market_Out]
+
+class Prv_ecosia_Market_Out(TypedDict):
+    code: str
+    name: str
 
 class Prv_ecosia_ImpactCounters_Out(TypedDict):
     treesPlanted: float
@@ -123850,6 +123904,26 @@ class Prv_ecosia(Protocol):
     async def search(self, args: Prv_ecosia_SearchArgs_In, /) -> Prv_ecosia_SearchResults_Out:
         """Ecosia web search: ranked results (title, link, site, snippet) for a query, 10 per page.
         A real browser load, so expect 20-50 s.
+        """
+
+    async def searchImages(self, args: Prv_ecosia_MediaSearchArgs_In, /) -> Prv_ecosia_ImageResults_Out:
+        """Ecosia image search: title, full-size URL, thumbnail, source page and size per image. A
+        real browser load, so expect 20-50 s.
+        """
+
+    async def searchNews(self, args: Prv_ecosia_MediaSearchArgs_In, /) -> Prv_ecosia_NewsResults_Out:
+        """Ecosia news search: headline, outlet, date and snippet per story. A real browser load,
+        so expect 20-50 s.
+        """
+
+    async def searchVideos(self, args: Prv_ecosia_MediaSearchArgs_In, /) -> Prv_ecosia_VideoResults_Out:
+        """Ecosia video search: title, duration, source, date and snippet per video. A real browser
+        load, so expect 20-50 s.
+        """
+
+    async def listMarkets(self, /) -> Prv_ecosia_Markets_Out:
+        """Lists the search regions Ecosia offers (language-country codes like en-us, de-de) with
+        display names. A real browser load, so expect 20-50 s.
         """
 
     async def getImpactCounters(self, /) -> Prv_ecosia_ImpactCounters_Out:

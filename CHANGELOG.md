@@ -7,6 +7,490 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.69.0 (2026-12-05)
+
+**Websites**
+
+- +379 websites, +4,951 functions, -56 websites, -513 functions. 156,416 websites and 1,559,373 functions in all.
+
+Added:
+
+- 362 websites, functions not listed yet:
+  - 4akc.com
+  - 4endurance.fr
+  - aerofoils.com
+  - afigureworld.com
+  - airgunsource.com
+  - allhearts-mall.jp
+  - alpinehearingprotection.com
+  - amencollection.com
+  - and1.com
+  - anuans.com
+  - anybuddyapp.com
+  - apollooffroad.com
+  - apoorvastore.com
+  - applygateway.com
+  - april-international.com
+  - apro.cl
+  - arenaprints.com
+  - argimo.com
+  - artem.care
+  - atlantaluxurybags.com
+  - atmakitchenware.com
+  - autosonshow.com
+  - baanisuitcollection.com
+  - babeth.be
+  - babli.in
+  - babobotanicals.com
+  - babupearlskakinada.com
+  - baby-star.co.il
+  - babyfresh.co
+  - bargainblinds.co.nz
+  - baumguitars.com
+  - beautybakerie.com
+  - becamcosmetics.com
+  - beckiowensliving.com
+  - beckmiller.com
+  - bedjanssen.com
+  - beechtreebargains.pk
+  - beejwala.com
+  - beeo.com.tr
+  - beesplantshub.com
+  - belavital.com
+  - betterstack.com
+  - bisan.com.tr
+  - bkns.vn
+  - blogsport.com
+  - borneneskartel.dk
+  - bru.shop
+  - bunatatidelaginabradea.ro
+  - buttahskin.com
+  - cabbagepatchkids.com
+  - cardmerchanttakapuna.co.nz
+  - catalogomibp.com
+  - cattles.net
+  - chinaamc.com
+  - cibo.hk
+  - clevelandhomeoutlet.com
+  - clubedaborracha.com.br
+  - cmfpu.com
+  - craftculinaryconcepts.com
+  - dandasha.co.il
+  - decodo.com
+  - dermaexpress.com.mx
+  - descaler.co.uk
+  - designerwear.co.uk
+  - deskhero.ca
+  - dialogagroup.com
+  - dimehouse.nl
+  - discexpress.eu
+  - disneylandparis.com
+  - doraever.jp
+  - dosey.com
+  - doujin.com.tw
+  - drhoelter.de
+  - drinkprime.com
+  - drjudymorgan.com
+  - dunked.com
+  - egyptra.pro
+  - elitepipeiraq.com
+  - elmbiosciences.com
+  - emamaco.com.au
+  - embryolisse.fr
+  - enzzo.gr
+  - equineexchangestore.com
+  - essensedesigns.com
+  - essopshome.co.za
+  - evangelistasports.com
+  - evisu.com.au
+  - evolution-motorcycles.com
+  - evolutionbikes.com
+  - evopowersports.com
+  - explorescientific.com
+  - eyda.dk
+  - fabricpandit.com
+  - faithfullthebrand.com
+  - farer.com
+  - farfalla.eu
+  - farmafine.com.br
+  - fashionbrandcompany.com
+  - fashiondream.co.in
+  - fast-car.se
+  - fcastores.com
+  - ferflex.fr
+  - fernanda.jp
+  - fgear.in
+  - filovent.com
+  - finfunmermaid.com
+  - fishracingdistribution.com
+  - fixgo.com
+  - flagandbanner.com
+  - flawluxe.co
+  - foodeist.com
+  - funinusa.net
+  - gabsbags.com
+  - gameongames.com
+  - gensace.de
+  - geopoll.com
+  - goodnotes.no
+  - greypottery.com
+  - gusti-leder.pl
+  - hajo.app
+  - hanco.pk
+  - happyhowl.com
+  - hardwaresource.com
+  - harperandneyer.com
+  - hashboosh.com
+  - heliostreetwear.com
+  - hellobubble.com
+  - hiendaccents.com
+  - highbrow.com
+  - hitway.eu
+  - hoatieu.vn
+  - homebasketbali.com
+  - homegardentrend.com
+  - homereserve.com
+  - horizonfitness.ca
+  - hotmiamistyles.com
+  - houseofkari.in
+  - hugedomains.com
+  - hwkwatch.com
+  - ieccolleges.com
+  - iface.com
+  - impakto.in
+  - incapto.com
+  - infanti.cl
+  - insigneartdesign.com
+  - inspiredgo.com
+  - instashop.com
+  - iperbimbo.it
+  - islamenc.com
+  - jelly-beansshop.com
+  - jockey.eu
+  - joiipetcare.com
+  - kakimori.com
+  - kartent.com
+  - kidichic.eu
+  - kinto-europe.com
+  - klintensiv.ro
+  - klopotek.com
+  - korbmayer.de
+  - krinner.com
+  - krystynaandrzej-krakow.pl
+  - lamaisonconvertible.com
+  - latestbuy.ch
+  - lavaligiapois.it
+  - leconi.de
+  - libertymaniacs.com
+  - libraltraders.com
+  - libsodium.gitbook.io
+  - lockin.com
+  - lorierwatches.com
+  - lubanastore.com
+  - lucacarmods.com
+  - lugz.com
+  - luksusbaby.no
+  - luvlink.com
+  - lynxpi.io
+  - mainstreetexchangeapparel.com
+  - mayoreoenlinea.mx
+  - meetanshi.com
+  - metercube.com
+  - metroswimshop.com
+  - mindtecstore.com
+  - momotarojeans.com
+  - motorhomerepublic.com
+  - motorize.fr
+  - muckbootcompany.co.uk
+  - mystylebags.it
+  - nakordoni.eu
+  - nameadvisor.com
+  - ndlprohealth.com
+  - nelmondodialice.com
+  - neoavant.com.br
+  - neow-kids.com
+  - neroli.hu
+  - neurogumindia.com
+  - newyorkpuzzlecompany.com
+  - nirmalaya.com
+  - nishatlinenbd.com
+  - nivo-club.com
+  - nora-energy.ro
+  - northoutdoor.com
+  - novitasceviri.com
+  - nutriland.ro
+  - oddalerts.com
+  - oliveplanet.in
+  - onboard.mx
+  - onecondoms.ca
+  - ottawavalleymeats.com
+  - oudarabiadubai.com
+  - oway.com
+  - packandstick.com.au
+  - padmam.com
+  - paganidesign.com
+  - paireyewear.ca
+  - partspioneer.ca
+  - pawpeerless.com
+  - pelniamody.com
+  - perfumesbogota.com.co
+  - perfumistta.com.br
+  - pergolux.it
+  - periodically.de
+  - persebayastore.com
+  - personalize.pt
+  - pestshieldx.com
+  - piaparis.com
+  - pinkflashbd.com
+  - pinnaclecase.in
+  - pinzo.pk
+  - platinumtherapylights.ca
+  - plie.com.br
+  - plurzy.com
+  - poderiofatimamarquez.com
+  - popuptee.com
+  - portretart.pl
+  - potsandpans.in
+  - poundfun.com
+  - powerfuluk.com
+  - ppddesigns.com
+  - pressfire.com
+  - psilocybin-research.com
+  - psychopathicrecords.com
+  - pureoud.nl
+  - qhiam.com.my
+  - qualitywatertreatment.com
+  - quitci.com
+  - qvesarum.se
+  - qwertycases.com
+  - raajraani.com
+  - rackattack.com
+  - radestreet.com
+  - radheshyam.es
+  - radiancefilms.co.uk
+  - rafini.ro
+  - raisinglittle.ph
+  - rajkamalnxjewellery.com
+  - ralakde.ca
+  - refreshoes.com
+  - reprodukt.com
+  - researchhub.com
+  - retrogamingshop.it
+  - rockmans.com.au
+  - rockstarenergy.com
+  - rockytalkie.com
+  - rodial.com
+  - rolifeonline.com
+  - rookie-baby.com
+  - roomix.ai
+  - rsvp-paris.com
+  - ruggedbooks.com
+  - sadhna.co
+  - saferazor.com.ar
+  - sagapo.it
+  - saharonline.pk
+  - sakurajapan.com.ar
+  - samgarage.in
+  - sammvaad.com
+  - samtronixguyana.com
+  - samurai-jeans.com
+  - sanas.pk
+  - sandstormkenya.com
+  - sanjo.pt
+  - sansalife.pk
+  - sansclassicparts.com
+  - santafedeportes.com
+  - santamadonna1891.com
+  - santiago.ma
+  - schattenfreude.shop
+  - schoollocker.com.au
+  - scoot-motion.com
+  - sealagom.com
+  - sebago.com.tr
+  - secretskin.co.za
+  - setantabooks.com
+  - sharbatly.club
+  - shiftcam.com
+  - shopelvis.com
+  - shopschoolgirlstyle.com
+  - shoptrivana.com
+  - shopvitalia.co
+  - shysilk.com
+  - sidejeans.com
+  - since74.com
+  - sistrow.co.uk
+  - sisuvaate.com
+  - six5six.in
+  - sizzthebrand.com
+  - skblooms.com
+  - skblooms.store
+  - skechers.com.ar
+  - skiip.in
+  - skinbae.in
+  - skincarepersonaltouch.com
+  - skincela.com
+  - skindeepintl.com
+  - skineralifesciences.com
+  - skinfactor.pk
+  - skininspired.in
+  - skinjoy.pk
+  - skinkit.pk
+  - skinners.cz
+  - skinpopessentiel.com
+  - skinstorepakistan.com
+  - smg4.store
+  - smoke-king.co.uk
+  - sockwellusa.com
+  - sourceit.com.sg
+  - star-registration.com
+  - stil-ambiente.de
+  - stitchcloset.shop
+  - storytelleroverland.com
+  - strutmasters.com
+  - tajimasoftware.com
+  - tasteray.com
+  - tatanutrikorner.com
+  - teckinhome.com
+  - teemdrop.com
+  - theamethyststore.com
+  - thedieseldudes.ca
+  - theposterdepot.com
+  - theuroots.com
+  - thewatchpages.com
+  - tnewties.com
+  - tpstech.in
+  - treadlabs.com
+  - tryauri.com
+  - tvwikilnk4.org
+  - u2mjersey.net
+  - ukvapeworld.com
+  - usefulcharts.com
+  - veiligheids-sloten.nl
+  - vinlighting.com
+  - wellnessbetter.com
+  - westcoastinternet.com
+  - windowhardwaredirect.com
+  - woodsandwaves.co
+  - xn--9l4ba428cba352f.org
+  - xn--o39an5bm3j1rdbmh8p83kl1hqoi65q.com
+  - zapateriaguadalajara.com
+  - zayoom.com
+  - zenpark.com
+  - zero-g.co.uk
+  - zipzappa.com
+- 2 websites, each with `listJobs`:
+  - inforcloudsuite.com
+  - talentbrew.com
+- zojirushi.com: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+- wunderground.com: `findNearbyStations`, `getAirportHistory`, `getCurrentConditions`, `getForecast`, `getStationConditions`, `getStationHistory`, `getStationRecentDays`, `searchLocations`
+- axure.cloud: `get_context_from_link`, `get_visual_canvas_context`, `get_visual_document_context`
+- so.ch: `getFeature`, `search`
+- statcan.gc.ca: `getLatestValues`, `getTable`, `searchTables`
+- pgatour.com: `getLeaderboard`, `getPlayer`, `getSchedule`, `getStatLeaders`, `listStats`, `searchPlayers`
+- carfax.com: `getListing`, `listMakes`, `listModels`, `searchUsedCars`
+- nuget.org: `getPackage`, `listVersions`, `searchPackages`
+- eclinicalworks.com: `getPage`, `listPages`, `searchPages`
+- pcpartpicker.com: `getPart`, `listParts`, `searchParts`
+- homebay.ch: `getProject`, `listApartments`, `listProjects`
+- manufact.com: `getServer`, `listPlans`, `searchServers`
+- vacationstogo.com: `listCruiseLines`, `listShips`
+- usda.gov: `search`
+- cardkingdom.com: `searchCards`, `searchSealed`
+
+Changed:
+
+- fidelity.com: added `addToWatchlist`
+- letterboxd.com: added `addToWatchlist`, `listFriendsActivity`, `logFilm`, `markWatched`, `rateFilm`, `removeFromWatchlist`, `setFilmLike`
+- coinmarketcap.com: added `altcoin_deep_analysis`, `altcoin_price_move_attribution`, `btc_deep_analysis`, `btc_price_move_attribution`, `crypto_upcoming_event_calendar`, `daily_market_overview`, `execute_skill`, `find_skill`, `get_crypto_info`, `get_crypto_latest_news`, `get_crypto_marketcap_technical_analysis`, `get_crypto_metrics`, `get_crypto_quotes_latest`, `get_crypto_technical_analysis`, `get_global_crypto_derivatives_metrics`, `get_global_metrics_latest`, `get_upcoming_macro_events`, `majors_deep_analysis`, `perp_contract_analysis`, `search_crypto_info`, `search_cryptos`, `trending_crypto_narratives`, `us_equity_upcoming_event_calendar`
+- pike13.com: added `bookAppointment`
+- xfinity.com: added `checkServiceAvailability`, `getInternationalCallingRates`, `listMobilePlans`
+- craigslist.org: added `editPosting`, `updateAccountSettings`
+- jw.org: added `findCongregations`, `findMeetings`, `getCongregation`, `getMemorialInfo`, `listBethelTours`, `listNews`, `listWhatsNew`, `searchOnlineLibrary`
+- irs.gov: added `findLocalOffices`, `getExemptOrganization`
+- people.com: added `getAccount`, `subscribeToNewsletter`, `updateAccountProfile`
+- merriam-webster.com: added `getArticle`, `listGames`, `listSlang`, `listTrendingWords`, `listWordsByYear`, `searchArticles`
+- nypost.com: added `getArticleComments`, `getCrossword`, `getHoroscope`, `listGames`
+- ancestry.com: added `getCollection`, `listDnaProducts`
+- huggingface.co: added `getCollection`, `listUserActivity`, `searchCollections`
+- fec.gov: added `getCommitteeFinancials`, `listCommittees`, `listDisbursements`
+- levels.fyi: added `getCompanyPay`
+- hltv.org: added `getEvent`, `getMatch`, `getNewsArticle`, `getPlayer`, `getTeam`, `listTransfers`
+- ecosia.org: added `getImpactCounters`, `getWeather`, `listMarkets`, `search`, `searchImages`, `searchNews`, `searchVideos`
+- bls.gov: added `getOccupationWages`
+- theatlantic.com: added `listComments`
+- id.me: added `listFeaturedDeals`
+- tesla.com: added `listModels`
+- t-mobile.com: added `listPrepaidPlans`
+- myworkdayjobs.com: added `readPay`
+- geschenke-online.de: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+
+Removed:
+
+- 19 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - ambrosia.ca
+  - campchef.com
+  - colnago.com
+  - europacosmetica.com
+  - feestkleding365.nl
+  - hausoftools.com
+  - ifi-audio.com
+  - mobilcovers.dk
+  - nextcart.co.in
+  - olivetreepeople.com
+  - orlybeauty.com
+  - partypacks.co.uk
+  - pennfishing.com
+  - raintreenursery.com
+  - readerswarehouse.co.za
+  - scottevest.com
+  - superbreakers.com
+  - taggrading.com
+  - womensbest.com
+- 12 websites, functions not listed yet:
+  - by-night.fr
+  - diversioncolsubsidio.com
+  - glam-moda.com
+  - goldenhome.gr
+  - herrwert.de
+  - inkteelab.com
+  - k2-industries.com
+  - luponmedia.com
+  - masterzoo.ua
+  - rs2i.fr
+  - sonsofsamhorn.net
+  - v-comply.com
+- 5 websites, each with `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`:
+  - designerkennelclub.com
+  - eleonor.mx
+  - opguid.com
+  - pressfire.games
+  - teltonika-gps.com
+- 4 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - baer-schuhe.de
+  - hatley.com
+  - springstepshoes.com
+  - witchery.com.au
+- 2 websites, each with `search_products`:
+  - denisnetwork.com
+  - skates.ro
+- 2 websites, each with `search_shop_policies_and_faqs`:
+  - afloral.com
+  - fittaste.com
+- choicely.com: `account_billing`, `account_credits`, `accounts_ready_to_build`, `app_links`, `app_preview`, `app_templates`, `app_tweak_options`, `apply_template`, `blueprint_templates`, `build_app`, `build_from_site`, `check_platform_update`, `create_account`, `create_app`, `delete_app_documentation`, `delete_app_integration`, `design_brief`, `get_app_content`, `get_app_source`, `get_app_sources`, `get_app_strings`, `get_app_stylesheets`, `get_build_status`, `get_component_screenshots`, `get_pricing`, `leave_app`, `list_accounts`, `list_app_components`, `list_app_content`, `list_app_integrations`, `list_app_source_files`, `list_app_strings`, `list_app_stylesheets`, `list_apps`, `open_studio`, `patch_app_content`, `patch_app_strings`, `patch_app_stylesheets`, `read_app_documentation`, `recolor_app`, `rename_page`, `select_app`, `set_app_options`, `set_app_text`, `site_preview`, `start_platform_update`, `write_app_documentation`
+- dig.ua: `account_info`, `appraise_domain`, `billing_history`, `check_domain`, `logout`, `my_contacts`, `my_domain_details`, `my_domains`, `register_domain_confirm`, `register_domain_quote`, `renew_domain_confirm`, `renew_domain_quote`, `request_verification_code`, `saved_domains`, `search_domains`, `set_auto_renew`, `set_nameservers`, `submit_verification_code`, `whois_lookup`
+- swissmem.ch: `analyze_tickets`, `generate_machine_report`, `generate_ticket_list_report`, `generate_ticket_report`, `get_asset_details`, `get_machine_details`, `get_machines_outdated_agent`, `get_my_ticket_details`, `get_my_tickets`, `get_recent_machines`, `get_recent_tickets`, `get_ticket_details`, `search_assets`, `search_machines`, `search_tickets`
+- yoo-ai.com: `build_ppt`, `build_ppt_by_file`, `classic_template`, `download_ppt`, `drawing_template`, `editor_ppt`, `outline_build_ppt`, `ppt_result`
+- sonares.org: `calculate_sciencefact`, `get_sciencefact`, `search_sciencefacts`
+- imagetostl.com: `create_upload_link`, `delete_conversion`, `get_conversion`, `list_formats`, `start_conversion`
+- greatplacetowork.in: `form_8da294c`
+- aptoide.com: `get_app`, `search_apps`
+- themeparks.wiki: `get_daily_history`, `get_entity`, `get_live_data`, `get_schedule`, `refresh_wait_board`, `search`, `show_wait_board`, `show_wait_history`
+- logifoodcoach.com: `glycemic_index_lookup`
+- skillmd.com: `skillmd_download`, `skillmd_get`, `skillmd_recommend`, `skillmd_search`, `skillmd_trending`
+- manlykicks.com: `testcheckoutmcp20250101`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.68.0 (2026-12-04)
 
 **Websites**

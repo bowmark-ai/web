@@ -190,15 +190,22 @@ const DIRECTORY = [
   { name: "Southwest General", state: "OH", url: "https://pm.healthcaresource.com/CS/southwestgeneral", verified: "2026-12-04" },
   { name: "Children's Hospital of The King's Daughters", state: "VA", url: "https://pm.healthcaresource.com/CS/kingsdaughters", verified: "2026-12-04" },
   { name: "St. Clair Hospital", state: "PA", url: "https://pm.healthcaresource.com/CS/stclair", verified: "2026-12-04" },
+  { name: "Holy Redeemer Health System", state: "PA", url: "https://careers.redeemerhealth.org/careers-home", verified: "2026-12-04" },
   { name: "Pacifica Hospital of the Valley", state: "CA", url: "https://pm.healthcaresource.com/CS/pacificahospital", verified: "2026-12-04" },
   { name: "St. John's Riverside Hospital", state: "NY", url: "https://careers-riversidehealth.icims.com/jobs/search", verified: "2026-12-04" },
   { name: "AHMC Healthcare", state: "CA", url: "https://careers-ahmchealth.icims.com/jobs/search", verified: "2026-12-04" },
+  { name: "Prime Healthcare", state: "CA", url: "https://careers-primehealthcare.icims.com/jobs/search", verified: "2026-12-04" },
   { name: "PIH Health", state: "CA", url: "https://jobs.pihhealth.org/us/en", verified: "2026-12-04" },
   { name: "Stanford Medicine Children's Health", state: "CA", url: "https://careers.stanfordchildrens.org/search-jobs", verified: "2026-12-04" },
+  { name: "NorthBay Healthcare", state: "CA", url: "https://erou.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1", verified: "2026-12-04" },
+  { name: "Emanate Health", state: "CA", url: "https://cvhp.wd5.myworkdayjobs.com/EmanateHealth", verified: "2026-12-04" },
+  { name: "Madera Community Hospital", state: "CA", url: "https://maderach.bamboohr.com/careers", verified: "2026-12-04" },
   { name: "Cayuga Health", state: "NY", url: "https://cayugahealth.wd12.myworkdayjobs.com/CentralusH", verified: "2026-12-04" },
   { name: "Samaritan Medical Center", state: "NY", url: "https://samaritanhealth.wd12.myworkdayjobs.com/shsny", verified: "2026-12-04" },
   { name: "Blythedale Children's Hospital", state: "NY", url: "https://careers-blythedale.icims.com/jobs/search", verified: "2026-12-04" },
   { name: "White Plains Hospital", state: "NY", url: "https://montefiore.wd12.myworkdayjobs.com/WP", verified: "2026-12-04" },
+  { name: "Lee Health", state: "FL", url: "https://jobs.leehealth.org/", verified: "2026-12-04" },
+  { name: "Lakeland Regional Health", state: "FL", url: "https://careers.mylrh.org/", verified: "2026-12-04" },
 ];
 
 const idOf = (d) => `${d.name} (${d.state})`;

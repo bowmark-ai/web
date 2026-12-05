@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 48c2448205c15249c4e9ce8f8d1ec52742b9cbaeff525c6ec63df35cd13ce9aa
-// 103 capabilities, 1095 providers, 6852 typed functions, 20 refused.
+// Manifest version: cb4980c8bc21583f22ffbb359bcfdcb82aafa658e2662ea0f4411ca26db2b388
+// 103 capabilities, 1095 providers, 6856 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -50690,6 +50690,69 @@ interface SearchResults {
   hasMore: boolean; // A Next button is offered
 }
 
+interface Market {
+  code: string; // language-country code, e.g. en-us
+  name: string; // Display name, e.g. Argentina
+}
+
+interface Markets {
+  markets: Market[];
+}
+
+interface MediaSearchArgs {
+  query: string;
+  page?: number;
+}
+
+interface ImageResult {
+  position: number;
+  title: string;
+  imageUrl: string; // Full-size image URL
+  thumbnailUrl: string | null;
+  pageUrl: string | null; // The page the image appears on
+  source: string | null; // Host of the source page
+  width: number | null;
+  height: number | null;
+}
+
+interface ImageResults {
+  query: string;
+  page: number;
+  results: ImageResult[];
+}
+
+interface NewsResult {
+  position: number;
+  title: string;
+  url: string;
+  source: string | null; // Outlet name
+  publishedAt: string | null; // ISO datetime as Ecosia prints it
+  age: string | null; // Relative age, e.g. 'yesterday'
+  snippet: string | null;
+}
+
+interface NewsResults {
+  query: string;
+  page: number;
+  results: NewsResult[];
+}
+
+interface VideoResult {
+  position: number;
+  title: string;
+  url: string;
+  source: string | null; // Hosting site, e.g. YouTube
+  duration: string | null; // As printed, e.g. 01:09:02
+  publishedAt: string | null;
+  snippet: string | null;
+}
+
+interface VideoResults {
+  query: string;
+  page: number;
+  results: VideoResult[];
+}
+
 interface PlantingProjectsArgs {
   page?: number;
 }
@@ -50751,6 +50814,30 @@ interface FinancialReport {
      * real browser load, so expect 20-50 s.
      */
     search(args: SearchArgs): Promise<SearchResults>;
+
+    /**
+     * Ecosia image search: title, full-size URL, thumbnail, source page and size per image. A real
+     * browser load, so expect 20-50 s.
+     */
+    searchImages(args: MediaSearchArgs): Promise<ImageResults>;
+
+    /**
+     * Ecosia news search: headline, outlet, date and snippet per story. A real browser load, so
+     * expect 20-50 s.
+     */
+    searchNews(args: MediaSearchArgs): Promise<NewsResults>;
+
+    /**
+     * Ecosia video search: title, duration, source, date and snippet per video. A real browser
+     * load, so expect 20-50 s.
+     */
+    searchVideos(args: MediaSearchArgs): Promise<VideoResults>;
+
+    /**
+     * Lists the search regions Ecosia offers (language-country codes like en-us, de-de) with
+     * display names. A real browser load, so expect 20-50 s.
+     */
+    listMarkets(): Promise<Markets>;
 
     /**
      * Ecosia's live homepage counters: total trees planted and euros dedicated to climate action.
@@ -57270,12 +57357,12 @@ interface GetCommitteeFinancialsResult {
 }
 
 interface ListDisbursementsArgs {
-  committeeIds?: string | string[]; // whose spending, up to 100
+  committeeIds?: string | string[]; // whose spending, up to 10 (the FEC caps Schedule B at 10 per request)
   recipientName?: string; // who was paid, e.g. a vendor name "Tatango"
   since?: string; // YYYY-MM-DD; with no since/until, the current two-year cycle
   until?: string;
   minAmount?: number;
-  limit?: number; // 1-500, default 100
+  limit?: number; // 1-1000, default 100
 }
 
 interface FecDisbursement {
