@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,535 sites, generated 2026-12-05.
+# Every website Bowmark covers: 156,537 sites, generated 2026-12-05.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -80832,6 +80832,7 @@ g-case.myshopify.com	G-Case - Official Store!	10
 g-form.com	g-form.com	14
 g-g-quality-case.myshopify.com	G&G Quality Case	10
 g-heat.com	g-heat.com	14
+g-lab.com	g-lab.com	14
 g-ro-cycles.myshopify.com	G!RO	10
 g-schoepfer-inc-2.myshopify.com	G Schoepfer Inc Eyes for Dolls	10
 g-shop-5372.myshopify.com	Urban Street Vibes	10
@@ -81576,6 +81577,7 @@ geb-cultural-exchange-shop.myshopify.com	Geb Cultural Exchange Shop	10
 gebb-roma.myshopify.com	GEBB	10
 gebnegozionline.com	gebnegozionline.com	14
 geborgengebunden.myshopify.com	Geborgen Gebunden	10
+gebotools.gr	gebotools.gr	14
 gebotools.it	gebotools.it	14
 gebotools.ro	gebotools.ro	1
 gebrueder-goetz.de	gebrueder-goetz.de	14
@@ -99583,7 +99585,7 @@ lemmelive.com	lemmelive.com	14
 lemmofuture.com	lemmofuture.com	16
 lemohairdupetitfaiteau.myshopify.com	Le Mohair du Petit Faiteau	10
 lemon-and-ash-apparel.myshopify.com	Lemon & Ash Apparel	10
-lemon.io	lemon.io	8
+lemon.io	lemon.io	11
 lemonadah.myshopify.com	lemonadah	10
 lemonadedolls.com	lemonadedolls.com	14
 lemongrass-aubergine.myshopify.com	Lemongrass & Aubergine	10
@@ -140687,7 +140689,7 @@ thailanwhen.myshopify.com	Thailan When	10
 thaimeasuring.com	THAI MEASURING INSTRUMENT	6
 thaimui.co.th	ไทยมุ้ย THMUI - ผู้เชี่ยวชาญลวดสลิง อุปกรณ์ยกหิ้วมาตรฐานสากล	6
 thaipoolsupplies.in.th	Thai pool supplies	6
-thaipropertiesnetwork.com	thaipropertiesnetwork.com	17
+thaipropertiesnetwork.com	thaipropertiesnetwork.com	21
 thaisamulet.com	Thaisamulet	6
 thaiweed.io	High Thai Weed Bangkok	6
 thaliacapos.com	ThaliaCapos.com	10
@@ -144396,7 +144398,7 @@ thunderpowerrc.com	Thunderpowerrc.com	10
 thundershirt.com	thundershirt.com	14
 thunderstruck-bookstore.myshopify.com	Thunderstruck Bookstore	10
 thursday-plantation-canada.myshopify.com	Thursday Plantation	10
-thursdayboots.com	Thursday Boot Company	11
+thursdayboots.com	Thursday Boot Company	26
 thurston-and-lovey.myshopify.com	thurston and lovey	10
 thuxem.com	Bright Buy	12
 thuya.com	Thuya Professional	6
@@ -147736,7 +147738,7 @@ ulaanbaatar-ryogoku.myshopify.com	MON COST 通販サイト	10
 ulanka.com	ulanka.com	14
 ulanzi.com	ulanzi.com	14
 uldshop.myshopify.com	ULD Shop	10
-ulefone.com	ulefone.com	1
+ulefone.com	ulefone.com	14
 ulike.com	ulike.com	14
 ulingers-maple-farm.myshopify.com	Ulingers Maple Farm	10
 ullahirvasshop.myshopify.com	Ulla Hirvas Shop	10

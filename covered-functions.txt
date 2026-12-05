@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,535 sites, generated 2026-12-05.
+# Every website Bowmark covers and the functions it has: 156,537 sites, generated 2026-12-05.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -83886,6 +83886,7 @@ g-case.myshopify.com	a9af6443
 g-form.com	da39a3ee
 g-g-quality-case.myshopify.com	a9af6443
 g-heat.com	4479a458
+g-lab.com	da39a3ee
 g-ro-cycles.myshopify.com	a9af6443
 g-schoepfer-inc-2.myshopify.com	a9af6443
 g-shop-5372.myshopify.com	a9af6443
@@ -84630,6 +84631,7 @@ geb-cultural-exchange-shop.myshopify.com	a9af6443
 gebb-roma.myshopify.com	a9af6443
 gebnegozionline.com	4479a458
 geborgengebunden.myshopify.com	a9af6443
+gebotools.gr	da39a3ee
 gebotools.it	4479a458
 gebotools.ro	4479a458
 gebrueder-goetz.de	4479a458
