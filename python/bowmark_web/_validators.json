@@ -1,5 +1,5 @@
 {
-  "version": "010fa438098f8918cdfe093798a2c0f9282abad52e5d11cc64639cb803def5e3",
+  "version": "1d6417b90257479e7eec583b80d3e50f5745a51072a246248f95515d05c21a9d",
   "units": {
     "address_validation": {
       "defs": {
@@ -118601,6 +118601,30 @@
         "visualizeKitchen": "ddb9727cb128e3b2"
       }
     },
+    "providers.kohls": {
+      "defs": {},
+      "functions": {
+        "search": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "search": "4855bbdeef47314f"
+      }
+    },
     "providers.kompan": {
       "defs": {
         "KompanRegion": {
@@ -120157,6 +120181,28 @@
               "optional": true
             }
           ]
+        },
+        "SubscribeToNewsletterArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "email",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "newsletters",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -120286,6 +120332,16 @@
           }
         ],
         "listNewsletters": [],
+        "subscribeToNewsletter": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SubscribeToNewsletterArgs"
+            },
+            "optional": false
+          }
+        ],
         "listNewsroomContacts": [],
         "listPuzzles": [],
         "getCrossword": [
@@ -120300,27 +120356,28 @@
         ]
       },
       "digests": {
-        "listSections": "8a0af3f6cf36b857",
-        "getAuthor": "d7068b388d21afd5",
-        "listHeadlines": "6ef4d108b3a8fce9",
-        "browseSection": "b11fa7ae934a1568",
-        "searchArticles": "bfa199e4e2467631",
-        "getArticle": "db2fdebad53cd431",
-        "listLatestArticles": "58de5da4fe38d891",
-        "listTopics": "758f527efc4542b6",
-        "browseTopic": "3f261fcf418213ce",
-        "searchRecipes": "472a5b624c930fca",
-        "getRecipe": "2e23bc7dd043f2c5",
-        "listGuides": "0e532548b5a321ff",
-        "getGuide": "4aa7597ed14a3f5e",
-        "listVideos": "32af898dc32dd6dc",
-        "getVideo": "e4515ab80762c3eb",
-        "listPodcasts": "9326bc36e96fc7a8",
-        "getPodcast": "1c4076027dd33232",
-        "listNewsletters": "eb3df49fc934e87e",
-        "listNewsroomContacts": "0bda7de3005b71f4",
-        "listPuzzles": "9b59383c78c57002",
-        "getCrossword": "c6683515469ada4b"
+        "listSections": "30c2c02f15513eea",
+        "getAuthor": "6ffe694f456d2a57",
+        "listHeadlines": "c1883ca12c7d631c",
+        "browseSection": "5b736acd8133f3aa",
+        "searchArticles": "1534b3a6916c83e1",
+        "getArticle": "6bd9a0bfb2ab2aad",
+        "listLatestArticles": "04f8b6a05d2cc613",
+        "listTopics": "1b355a94e068654d",
+        "browseTopic": "c4808f41c975de2f",
+        "searchRecipes": "f2ddcfe7ee13fe11",
+        "getRecipe": "4b7eff9627238acc",
+        "listGuides": "0b7ff3eaaae2f2fe",
+        "getGuide": "f70757563fd23eba",
+        "listVideos": "1dc03a34d94df80e",
+        "getVideo": "70894e903b86eba9",
+        "listPodcasts": "16705cc68d9b5535",
+        "getPodcast": "76b73400b4ede83a",
+        "listNewsletters": "452239e6fa9055b5",
+        "subscribeToNewsletter": "6c62d83797772f34",
+        "listNewsroomContacts": "3a71936268a8bb57",
+        "listPuzzles": "8d4b3a33741f3525",
+        "getCrossword": "9490a07d10644b1c"
       }
     },
     "providers.launchpad": {

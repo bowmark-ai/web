@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 010fa438098f8918cdfe093798a2c0f9282abad52e5d11cc64639cb803def5e3
-# 103 capabilities, 1096 providers, 6839 typed functions, 20 refused.
+# Manifest version: 1d6417b90257479e7eec583b80d3e50f5745a51072a246248f95515d05c21a9d
+# 103 capabilities, 1097 providers, 6841 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -54896,6 +54896,30 @@ class Prv_kitchentuneup_KitchentuneupVisualization_Out(TypedDict):
     resultImageUrl: str
     appliedFeatureIds: list[float]
 
+class Prv_kohls_KohlsSearchResult_Out(TypedDict):
+    query: str
+    totalResults: float | None
+    products: list[Prv_kohls_KohlsProduct_Out]
+
+class Prv_kohls_KohlsProduct_Out(TypedDict):
+    webId: str
+    title: str
+    price: float | None
+    regularPrice: float | None
+    yourPrice: float | None
+    priceText: str | None
+    regularPriceText: str | None
+    yourPriceText: str | None
+    onSale: bool
+    rating: float | None
+    reviewCount: float | None
+    imageUrl: str | None
+    url: str
+    colors: list[str]
+    shippable: bool
+    pickup: bool
+    sponsored: bool
+
 class Prv_kompan_KompanSearchResult_Out(TypedDict):
     productNo: str
     region: Literal["region_america"] | Literal["region_europe_middleeast"] | Literal["region_asia_newzealand"] | Literal["region_australia"]
@@ -55582,6 +55606,18 @@ class Prv_latimes_Newsletter_Out(TypedDict):
     description: str | None
     frequency: str | None
     image: str | None
+
+class Prv_latimes_SubscribeToNewsletterArgs_In(TypedDict):
+    email: str
+    newsletters: NotRequired[Sequence[str]]
+
+class Prv_latimes_NewsletterSubscription_Out(TypedDict):
+    email: str
+    subscribed: list[Prv_latimes_NewsletterSubscription_Out_subscribed_item_Out]
+
+class Prv_latimes_NewsletterSubscription_Out_subscribed_item_Out(TypedDict):
+    id: str
+    name: str | None
 
 class Prv_latimes_NewsroomDirectory_Out(TypedDict):
     emailFormat: str | None
@@ -134942,6 +134978,18 @@ class Prv_kitchentuneup(Protocol):
         behalf') and bounces the user back to the site.
         """
 
+class Prv_kohls(Protocol):
+    """Search Kohl's (kohls.com) department-store catalog — apparel, shoes, home, bedding,
+    bath, kitchen, toys — and get each listing's regular, sale and Kohl's "Your Price",
+    rating, review count, colors and link.
+    """
+
+    async def search(self, query: str, limit: float | None = None, /) -> Prv_kohls_KohlsSearchResult_Out:
+        """Searches Kohl's product catalog for a shopper's query (e.g. "bath towels") and returns
+        listings with current, regular and Kohl's "Your Price", sale flag, rating, review count,
+        colors, image and product link.
+        """
+
 class Prv_kompan(Protocol):
     """KOMPAN's own spare-parts / TÜV-certificate / maintenance-manual lookup (KOMPAN Master) —
     search a KOMPAN playground product number for its real installed variants, then read the
@@ -135221,6 +135269,12 @@ class Prv_latimes(Protocol):
         """Lists the L.A. Times email newsletters from the membership service (Essential
         California, This Evening's Big Stories, Food Bowl…): id, name, category, description and
         send frequency.
+        """
+
+    async def subscribeToNewsletter(self, args: Prv_latimes_SubscribeToNewsletterArgs_In, /) -> Prv_latimes_NewsletterSubscription_Out:
+        """Signs an email address up to one or more L.A. Times newsletters by id (from
+        listNewsletters), as the site's own sign-up box does, with no account. The site mails
+        the address; use only an inbox you own.
         """
 
     async def listNewsroomContacts(self, /) -> Prv_latimes_NewsroomDirectory_Out:
@@ -161448,6 +161502,7 @@ class BowmarkProviders(Protocol):
     kilimall: Prv_kilimall
     kingsdown: Prv_kingsdown
     kitchentuneup: Prv_kitchentuneup
+    kohls: Prv_kohls
     kompan: Prv_kompan
     kroger: Prv_kroger
     kuiu: Prv_kuiu

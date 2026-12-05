@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,540 sites, generated 2026-12-05.
+# Every website Bowmark covers: 156,541 sites, generated 2026-12-05.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -97091,6 +97091,7 @@ kohepets.com.sg	kohepets.com.sg	14
 kohinoormunich.de	Kohinoor Gbr	6
 kohler-ups.co.uk	Rehlko	6
 kohlersbakery.myshopify.com	Kohler's Bakery	10
+kohls.com	Kohl's	1
 kohrbros.myshopify.com	Kohr Brothers	10
 kohs-kids.myshopify.com	Kohs kids	10
 koichi-takada-architects.myshopify.com	Koichi Takada Architects	10
@@ -98808,7 +98809,7 @@ laticoleathers.com	laticoleathers.com	14
 latiendaatnif.myshopify.com	La Tienda @ The National Institute of Flamenco	10
 latiendadelasgorras.com	latiendadelasgorras.com	16
 latigo-lights.myshopify.com	Alchemy Lights, LLC	10
-latimes.com	Los Angeles Times	21
+latimes.com	Los Angeles Times	22
 latin-accents.com	Traditional Artisan Tiles - Latin Accents	6
 latinflores.com	latinflores.com	14
 latinlock-checkout.myshopify.com	LatinLock Checkout	8
