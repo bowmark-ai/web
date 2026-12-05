@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,715 sites, generated 2026-12-05.
+# Every website Bowmark covers and the functions it has: 156,720 sites, generated 2026-12-05.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -51680,6 +51680,7 @@ apex.ai	da39a3ee
 apex.lu	bb34c1bd
 apexauraband.myshopify.com	a9af6443
 apexbookcompany.com	8b50d914
+apexcharts.com	da39a3ee
 apexcomputing.myshopify.com	a9af6443
 apexdiscgolf.com	bb34c1bd
 apexdisplay.com.au	bb34c1bd
@@ -63020,6 +63021,7 @@ candyfunhouse.ca	4479a458
 candyhouse.co	4479a458
 candyinbulk.com	4479a458
 candykittens.co.uk	a9af6443
+candymachines.com	da39a3ee
 candymail.co.uk	4479a458
 candymix.fr	da39a3ee
 candyniche.com	fde950fe
@@ -73316,6 +73318,7 @@ dithya.in	4479a458
 dittbags.myshopify.com	a9af6443
 dittmerss.myshopify.com	a9af6443
 ditto-dancewear.myshopify.com	a9af6443
+ditto-holic.com	da39a3ee
 ditto-press.myshopify.com	a9af6443
 ditto-style.com	4479a458
 dittocc.co.uk	bb34c1bd
@@ -102953,6 +102956,7 @@ letanneur.myshopify.com	a9af6443
 letanneur.us	4479a458
 letasiug.myshopify.com	a9af6443
 lethal-gym-wear.myshopify.com	61e64875
+lethal.gg	da39a3ee
 lethalauto.ca	da39a3ee
 lethalcosmetics.com	4479a458
 lethalperformance.com	37007769
@@ -106733,6 +106737,7 @@ mainlinefashionista.myshopify.com	a9af6443
 mainly-ministries-australia.myshopify.com	a9af6443
 mainlymedieval.com	bb34c1bd
 mainmarketonline.com	bb34c1bd
+mainstreet.co.in	da39a3ee
 mainstreeter.myshopify.com	a9af6443
 mainstreetexchangeapparel.com	da39a3ee
 mainstreetliquor-com.myshopify.com	a9af6443
@@ -116707,7 +116712,6 @@ novelty.co.ke	bb34c1bd
 noveria-official-merch.myshopify.com	a9af6443
 noverly.shop	4479a458
 novetech.co.ke	bb34c1bd
-novethery.com	e029e283
 novilify.myshopify.com	a9af6443
 novillashop.com	da39a3ee
 novis.com.au	bb34c1bd
@@ -156449,6 +156453,7 @@ wildwestcity-9532.myshopify.com	a9af6443
 wildwestjerky.myshopify.com	a9af6443
 wildwestoutfitters.myshopify.com	a9af6443
 wildwholistic.myshopify.com	a9af6443
+wildwings.com	da39a3ee
 wildwood-home-co.myshopify.com	a9af6443
 wildwood.express	37007769
 wildwoodglampingco.com	bb34c1bd

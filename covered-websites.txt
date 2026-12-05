@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,715 sites, generated 2026-12-05.
+# Every website Bowmark covers: 156,720 sites, generated 2026-12-05.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -48631,6 +48631,7 @@ apex.ai	apex.ai	10
 apex.lu	apex catalogue	6
 apexauraband.myshopify.com	Apex Aura	10
 apexbookcompany.com	apexbookcompany.com	14
+apexcharts.com	apexcharts.com	23
 apexcomputing.myshopify.com	Apex Gaming PCs	10
 apexdiscgolf.com	Apex Disc Golf	6
 apexdisplay.com.au	Apex Display	6
@@ -59971,6 +59972,7 @@ candyfunhouse.ca	candyfunhouse.ca	14
 candyhouse.co	candyhouse.co	14
 candyinbulk.com	candyinbulk.com	14
 candykittens.co.uk	Candy Kittens	10
+candymachines.com	candymachines.com	14
 candymail.co.uk	candymail.co.uk	14
 candymix.fr	candymix.fr	14
 candyniche.com	candyniche.com	16
@@ -66754,7 +66756,7 @@ cubavera.com	cubavera.com	16
 cubavisa.net	Cubavisa.net	10
 cubbie.com	cubbie.com	6
 cube-design.dk	Cube Design	6
-cube-store-goettingen.de	cube-store-goettingen.de	14
+cube-store-goettingen.de	cube-store-goettingen.de	1
 cube-store-hameln.de	cube-store-hameln.de	6
 cubecultureusa.com	Cube Culture USA	6
 cubeex.co.il	קיוביקס מחשבים בעמ	6
@@ -70267,6 +70269,7 @@ dithya.in	dithya.in	14
 dittbags.myshopify.com	DITT Bags - Shop	10
 dittmerss.myshopify.com	Dittmer's Gourmet Meats & Wurst-Haus Inc	10
 ditto-dancewear.myshopify.com	Ditto Dancewear	10
+ditto-holic.com	ditto-holic.com	14
 ditto-press.myshopify.com	DITTO NATION	10
 ditto-style.com	ditto-style.com	14
 dittocc.co.uk	Ditto Custom Clothing (P&PS Group)	6
@@ -99904,6 +99907,7 @@ letanneur.myshopify.com	Le Tanneur	10
 letanneur.us	letanneur.us	14
 letasiug.myshopify.com	Letasi Design Studio	10
 lethal-gym-wear.myshopify.com	Lethal Clothing	8
+lethal.gg	lethal.gg	14
 lethalauto.ca	lethalauto.ca	14
 lethalcosmetics.com	lethalcosmetics.com	14
 lethalperformance.com	lethalperformance.com	16
@@ -102495,7 +102499,7 @@ luke-ranieri.myshopify.com	Luke Ranieri Video Courses, Zoom Classes, & Audiobook
 luke1977.com	luke1977.com	14
 lukeblackmusic.myshopify.com	lukeblackmusic	10
 lukemitchellbooks.com	lukemitchellbooks.com	14
-lukes.store	lukes.store	1
+lukes.store	lukes.store	16
 lukeslobster.com	lukeslobster.com	14
 lukesolve.com	LukeSolve.com	24
 lukevicious.com	lukevicious.com	10
@@ -103684,6 +103688,7 @@ mainlinefashionista.myshopify.com	Mainlinefashionista	10
 mainly-ministries-australia.myshopify.com	mainly Ministries Australia	10
 mainlymedieval.com	Mainly Medieval	6
 mainmarketonline.com	Main Market Online	6
+mainstreet.co.in	mainstreet.co.in	16
 mainstreeter.myshopify.com	The Mainstreeter Community Gift Shop	10
 mainstreetexchangeapparel.com	mainstreetexchangeapparel.com	16
 mainstreetliquor-com.myshopify.com	Main Street Liquor	10
@@ -113658,7 +113663,6 @@ novelty.co.ke	Novelty Technologies	6
 noveria-official-merch.myshopify.com	Noveria Official Merch	10
 noverly.shop	noverly.shop	14
 novetech.co.ke	Novetech Computers - Laptop Parts, Computer Accessories & Repair Services	6
-novethery.com	novethery.com	1
 novilify.myshopify.com	Novilify	10
 novillashop.com	novillashop.com	14
 novis.com.au	Novis	6
@@ -123562,7 +123566,7 @@ rageragerage.myshopify.com	RAGE RAGE RAGE	10
 ragesa.co.za	ragesa.co.za	1
 ragged-mountain-running-shop.myshopify.com	Ragged Mountain Running & Walking Shop	10
 raghadorganics.com	Raghad Organics Jordan	6
-raghouse.com	raghouse.com	1
+raghouse.com	raghouse.com	14
 ragno.com	ragno.com	14
 ragofabrication.com	ragofabrication.com	14
 ragousa.myshopify.com	ragousa	10
@@ -125966,7 +125970,7 @@ ripndip.com	ripndip.com	14
 ripndipclothing.com	ripndipclothing.com	14
 rippedupnutrition.com	rippedupnutrition.com	14
 ripperdenresources.com	Ripperden Resources, LLC	6
-rippingitoutdoors.com	rippingitoutdoors.com	1
+rippingitoutdoors.com	rippingitoutdoors.com	14
 ripple-3-for-2.myshopify.com	Ripple 3 for 2	8
 ripple-tiers.myshopify.com	Ripple Tiers	8
 ripple-yoga-wear.myshopify.com	rippleyogawear	10
@@ -138709,7 +138713,7 @@ swdh.myshopify.com	SWDH	10
 swdiscountfurniture.com	swdiscountfurniture.com	14
 sweat2beat.myshopify.com	Sweat2Beat	10
 sweatband.com	sweatband.com	1
-sweatershop.com	sweatershop.com	1
+sweatershop.com	sweatershop.com	14
 sweathouz.com	SWTHZ (Sweathouz)	12
 sweatnet.com	Altitude Wellness	6
 sweatshopind.myshopify.com	sweatshopind	10
@@ -153400,6 +153404,7 @@ wildwestcity-9532.myshopify.com	WildWestCity	10
 wildwestjerky.myshopify.com	wildwestjerky	10
 wildwestoutfitters.myshopify.com	Wild West Outfitters	10
 wildwholistic.myshopify.com	Wild Wholistic	10
+wildwings.com	wildwings.com	14
 wildwood-home-co.myshopify.com	S.W. Home	10
 wildwood.express	wildwood.express	1
 wildwoodglampingco.com	Wildwood Glamping Co.	6
@@ -154877,7 +154882,7 @@ xlbadcompany.myshopify.com	Falvey's Bad Company	10
 xleep.de	xleep.de	10
 xlncperfumery.com	xlncperfumery.com	14
 xlrd.org	xlrd.org	4
-xmart.jo	xmart.jo	1
+xmart.jo	xmart.jo	14
 xmgt.net	xmgt.net	6
 xmiles.co.uk	xmiles.co.uk	14
 xmine23.com	XMine23.com	10
