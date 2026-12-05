@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 1d6417b90257479e7eec583b80d3e50f5745a51072a246248f95515d05c21a9d
-# 103 capabilities, 1097 providers, 6841 typed functions, 20 refused.
+# Manifest version: 7373014a2f531df585e73fd05044f22c97dcf2bc077be0b3ff5d1fef095036ba
+# 103 capabilities, 1097 providers, 6845 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -47007,6 +47007,18 @@ class Prv_hilton_HiltonReview_Out(TypedDict):
     author: str | None
     url: str | None
 
+class Prv_hilton_HiltonReservationArgs_In(TypedDict):
+    confirmationNumber: str
+    lastName: str
+    arrivalDate: str
+
+class Prv_hilton_HiltonReservation_Out(TypedDict):
+    found: bool
+    confirmationNumber: str
+    message: str | None
+    reservation: Mapping[str, Any] | None
+    pageText: str | None
+
 class Prv_hilton_HiltonHonorsPrograms_Out(TypedDict):
     tiers: list[Prv_hilton_HiltonHonorsTier_Out]
     benefits: list[Prv_hilton_HiltonHonorsBenefit_Out]
@@ -56536,6 +56548,35 @@ class Prv_lichess_LichessTeam_Out(TypedDict):
     members: float
     leader: str | None
     leaders: list[str]
+
+class Prv_lichess_TeamTournamentsArgs_In(TypedDict):
+    id: str
+    limit: NotRequired[float]
+
+class Prv_lichess_listTeamTournaments_return_Out(TypedDict):
+    arenas: list[Prv_lichess_LichessTournament_Out]
+    swiss: list[Prv_lichess_LichessSwiss_Out]
+
+class Prv_lichess_LichessSwiss_Out(TypedDict):
+    id: str
+    url: str
+    name: str
+    createdBy: str | None
+    startsAt: str | None
+    status: str | None
+    variant: str | None
+    rated: bool
+    clockSeconds: float | None
+    clockIncrement: float | None
+    round: float | None
+    rounds: float | None
+    players: float
+
+class Prv_lichess_SwissIdArgs_In(TypedDict):
+    id: str
+
+class Prv_lichess_getSwissTournament_return_Out(TypedDict):
+    swiss: Prv_lichess_LichessSwiss_Out | None
 
 class Prv_lichess_TeamIdArgs_In(TypedDict):
     id: str
@@ -76589,6 +76630,47 @@ class Prv_reddit_confirmSignup_return_u3_Out(TypedDict):
     connection: str | None
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
+
+class Prv_redfin_listOpenHouses_query_u1_In(TypedDict):
+    url: NotRequired[str]
+    regionId: NotRequired[float]
+    regionType: NotRequired[float]
+    minBeds: NotRequired[float]
+    limit: NotRequired[float]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    propertyType: NotRequired[str]
+
+class Prv_redfin_RedfinOpenHouseList_Out(TypedDict):
+    regionId: float
+    regionType: float
+    scanned: float
+    total: float
+    homes: list[Prv_redfin_RedfinOpenHouse_Out]
+    warnings: list[str]
+
+class Prv_redfin_RedfinOpenHouse_Out(TypedDict):
+    propertyId: str
+    listingId: str | None
+    address: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    price: float | None
+    beds: float | None
+    baths: float | None
+    sqft: float | None
+    lotSqft: float | None
+    yearBuilt: float | None
+    propertyType: str | None
+    status: str | None
+    latitude: float | None
+    longitude: float | None
+    remarks: str | None
+    url: str
+    openHouseStart: str
+    openHouseEnd: str | None
+    openHouseText: str | None
 
 class Prv_redfin_getMarketData_query_u1_In(TypedDict):
     url: NotRequired[str]
@@ -131346,6 +131428,13 @@ class Prv_hilton(Protocol):
         latest reviews its page embeds (no browser), for a hilton.com property slug.
         """
 
+    async def getReservation(self, args: Prv_hilton_HiltonReservationArgs_In, /) -> Prv_hilton_HiltonReservation_Out:
+        """Looks up a Hilton booking the caller already holds, the way the site's Find Your
+        Reservation form does: confirmation number, last name and arrival date. Returns
+        found:false only when Hilton itself says it cannot find it. Read only; never modifies or
+        cancels.
+        """
+
     async def getHonorsPrograms(self, /) -> Prv_hilton_HiltonHonorsPrograms_Out:
         """Reads the published Hilton Honors tiers (Member, Silver, Gold, Diamond, Diamond Reserve)
         with each tier's qualification and which tiers include each benefit, as the public
@@ -135674,6 +135763,16 @@ class Prv_lichess(Protocol):
     async def searchTeams(self, args: Prv_lichess_SearchTeamsArgs_In, /) -> Prv_lichess_searchTeams_return_Out:
         """Finds Lichess teams by name or topic, 15 per page: id, name, description, leader and
         member count. Pass a result's id to getTeam.
+        """
+
+    async def listTeamTournaments(self, args: Prv_lichess_TeamTournamentsArgs_In, /) -> Prv_lichess_listTeamTournaments_return_Out:
+        """A Lichess team's arena and Swiss tournaments, newest first (default 20 of each, max 50).
+        Pass an arena id to getTournament or a swiss id to getSwissTournament.
+        """
+
+    async def getSwissTournament(self, args: Prv_lichess_SwissIdArgs_In, /) -> Prv_lichess_getSwissTournament_return_Out:
+        """One Lichess Swiss tournament by id or URL: status, clock, rounds played, player count
+        and start time. swiss is null when the id does not exist.
         """
 
     async def getTeam(self, args: Prv_lichess_TeamIdArgs_In, /) -> Prv_lichess_getTeam_return_Out:
@@ -146210,6 +146309,13 @@ class Prv_redfin(Protocol):
     """Homes for sale on Redfin in a city, neighborhood or county — price, beds, baths, square
     feet, status and link — live off Redfin's own map-search JSON.
     """
+
+    async def listOpenHouses(self, query: str | Prv_redfin_listOpenHouses_query_u1_In, /) -> Prv_redfin_RedfinOpenHouseList_Out:
+        """Homes with an upcoming open house on Redfin in one region, soonest first, with the
+        open-house start, end and Redfin's label, plus price, beds, baths and link. Takes the
+        same city / neighborhood / county URL or { regionId, regionType } as search, plus
+        optional minPrice, maxPrice, minBeds, propertyType and limit.
+        """
 
     async def getMarketData(self, query: str | Prv_redfin_getMarketData_query_u1_In, /) -> Prv_redfin_RedfinMarket_Out:
         """A city's housing-market figures from its redfin.com housing-market page: median sale

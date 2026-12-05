@@ -7,6 +7,243 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.70.0 (2026-12-05)
+
+**Websites**
+
+- +160 websites, +2,052 functions, -46 websites, -454 functions. 156,530 websites and 1,561,664 functions in all.
+
+Added:
+
+- 152 websites, functions not listed yet:
+  - 1asol.de
+  - 3dpany.com
+  - 7camicie.com
+  - acrylicosvallejo.com
+  - addiceinc.com
+  - afew-store.com
+  - alertwest.org
+  - anekke.com
+  - apigenericpharmacy.in
+  - artesanou.com.br
+  - aspcom.com.au
+  - be-en.co.jp
+  - beezy.nl
+  - bigazine.com.br
+  - blagsvetor.com
+  - bnbpickleball.com
+  - bouchara.com
+  - campjellystone.com
+  - candymix.fr
+  - capucinne.com
+  - caravane.com
+  - caronboutique.com
+  - caseys.ie
+  - chaisdoeuvre.fr
+  - chatcrawler.app
+  - classicalbot.com
+  - clausporto.com
+  - cloakbrand.com
+  - colibriskincare.de
+  - consort-spirit.org
+  - coracijunior.com
+  - cothirtysix.com
+  - crossroadsguitarfestival.com
+  - cufurniturewarehouse.com
+  - cyclite.cc
+  - dataplicity.com
+  - datitia.com.br
+  - dchica.in
+  - deepbluesub.com
+  - dermalogica.co.uk
+  - dieselfixneuss.de
+  - dipy.cl
+  - discountfilterstore.com
+  - drinkspindrift.com
+  - edgechat.ai
+  - elmox.de
+  - espres.so
+  - espwaterproducts.com
+  - etodoors.com
+  - frenzoo.com
+  - freyalingerie.com
+  - furniturebykr.com
+  - furnituregallerystore.com
+  - gesundheit-fokus.de
+  - glam-moda.com
+  - globalpharmacy.it
+  - godisabove.com
+  - hardtunedstore.com
+  - heisemarketing.lv
+  - hejholger.dk
+  - hifasdaterra.com
+  - hunkmenswear.ca
+  - ichika-wasou.jp
+  - industrialshed.net.au
+  - istyle.iq
+  - jobsglitch.com
+  - jsindustries.com
+  - karinsanat.com
+  - kaufmansfurniturega.com
+  - khayest.pk
+  - kimirica.shop
+  - kojitusanso.co.jp
+  - labesny.com
+  - lakpura.com
+  - lebaroudeurduvin.com
+  - libratone.com
+  - limitededitionmania.com
+  - littlebansi.com
+  - lostdutchmanleather.com
+  - mactools.ca
+  - mailsecurity.ai
+  - mas1brand.com
+  - masterinvest.info
+  - meblemakarowski.pl
+  - melaniecasey.com
+  - mikaandsammys.com
+  - mizanthemes.com
+  - mophones.co
+  - moyou.co.uk
+  - neueve.com
+  - notubes.com
+  - onmighty.com
+  - orifuture.com
+  - orlando-furnitureoutlet.com
+  - ornotbike.com
+  - palladiumboots.fr
+  - paris64.com
+  - pastaevangelists.com
+  - pavwerly.com
+  - payter.com
+  - peakflowfitness.com
+  - peepultree.world
+  - plusoutdoor.com.au
+  - pope-furniture.com
+  - poppin.com
+  - porapoparam.com
+  - pubklemo.com
+  - qurangallery.com
+  - radioviainternet.nl
+  - radiumauto.com
+  - ralica.bg
+  - recambiosyaccesoriosperformance.com
+  - reef.ca
+  - rehairsystem.com
+  - rockem.com
+  - salamander-tools.jp
+  - sanearbrasil.com.br
+  - soho-scarves.com
+  - sportdigital.de
+  - staractionfigures.co.uk
+  - summoraft.com
+  - supersports.com.vn
+  - tapeproviders.com
+  - tempo.co.il
+  - teqcustoms.com
+  - thebeeskneesbritishimports.com
+  - thecollegiatelineup.com
+  - themagicscent.com
+  - thepurseaffair.com
+  - thewinfieldcollection.com
+  - tidyhq.com
+  - trailberg.com
+  - treehouseschoolhouse.com
+  - trustguruglobal.com
+  - tucann.com
+  - ultros.app
+  - unimetro.edu.hn
+  - universaltraveller.com
+  - vandanasarees.com
+  - vape-shop-dubai.com
+  - vapetm.com
+  - velocityactivewear.com.au
+  - viacertapromotora.com.br
+  - vipertecknives.com
+  - wagenbau-grabs.ch
+  - weasy.com.br
+  - whatisblik.com
+  - winbox88my17.com
+  - xn--fleur-fsa.com
+  - zenpergolas.com
+  - zeraeyewear.com
+  - zumo-international.com
+- 4 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - magimix.com
+  - raintreenursery.com
+  - superbreakers.com
+  - withings.com
+- hatley.com: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+- cinemark.com: `findTheatres`, `getShowtimes`
+- trcelectronics.com: `search_shop_policies_and_faqs`
+- kohls.com: `search`
+
+Changed:
+
+- craigslist.org: added `createPosting`, `replyToListing`
+- id.me: added `getPromotion`, `listCategoryStores`, `listStoreOffers`, `searchOffers`
+- hilton.com: added `getReservation`
+- lichess.org: added `getSwissTournament`, `listTeamTournaments`
+- magicmadhouse.co.uk: added `inspect_image_c2pa`, `scan_images_c2pa`
+- theatlantic.com: added `listEvents`
+- redfin.com: added `listOpenHouses`
+- latimes.com: added `subscribeToNewsletter`
+
+Removed:
+
+- 24 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - amairaskincare.com.au
+  - aquamarise.com
+  - battlesports.com
+  - databazaar.com
+  - drvims.com
+  - edubini.com
+  - factorydirectparty.com
+  - feministpress.org
+  - gyroorboard.com
+  - helvetus.com
+  - hurtta.com
+  - kinglouie.com
+  - labedpost.com
+  - lights4fun.de
+  - miltonindustries.com
+  - nitecorestore.com
+  - onecompress.com
+  - piercingxxl.de
+  - redmagic.gg
+  - retrosoccerkit.com
+  - shape-curve.com
+  - stringberry.com
+  - ufseeds.com
+  - waragod.de
+- 6 websites, functions not listed yet:
+  - dig4i.com
+  - jp-superstore.de
+  - lisezo.com
+  - med-pro.ro
+  - tokyomommy.com
+  - zestal.store
+- 6 websites, each with `search_shop_policies_and_faqs`:
+  - 80eighty.com
+  - bikerringshop.com
+  - harveynorman.co.uk
+  - tu-hacci.co.jp
+  - wonderprintshop.com
+  - worldsuperstorez.com
+- 4 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - chromeindustries.com
+  - lorenacanals.com
+  - snugglebugz.ca
+  - wonderpens.ca
+- aeza.net: `Aeza_account_info`, `Aeza_domains_search`, `Aeza_locations`, `Aeza_products_list`, `Aeza_wiki_search`, `healthCheck`
+- patenthub.cn: `api_usage`, `debug_headers`, `enterprise_portrait`, `patent_analysis`, `patent_base`, `patent_citing`, `patent_claims`, `patent_description`, `patent_detail`, `patent_drawing_image`, `patent_drawings`, `patent_family`, `patent_image`, `patent_legal`, `patent_legal_status`, `patent_pdf`, `patent_search`, `patent_similar`, `trademark_detect`, `world_design_search`, `world_trademark_graphic_search`, `world_trademark_text_batch_search`, `world_trademark_text_search`
+- ssemble.com: `create_short`, `delete_request`, `get_shorts`, `get_status`, `list_game_videos`, `list_meme_hooks`, `list_music`, `list_posts`, `list_requests`, `list_templates`
+- kronan.is: `fetch_product`, `search_products`
+- pescar-expert.ro: `search_products`
+- ux4g.gov.in: `ux4g_get_component`, `ux4g_get_install`, `ux4g_get_token`, `ux4g_list_versions`, `ux4g_overview`, `ux4g_search`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.69.0 (2026-12-05)
 
 **Websites**

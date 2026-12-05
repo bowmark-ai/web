@@ -1,5 +1,5 @@
 {
-  "version": "1d6417b90257479e7eec583b80d3e50f5745a51072a246248f95515d05c21a9d",
+  "version": "7373014a2f531df585e73fd05044f22c97dcf2bc077be0b3ff5d1fef095036ba",
   "units": {
     "address_validation": {
       "defs": {
@@ -100113,6 +100113,32 @@
             }
           ]
         },
+        "HiltonReservationArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "confirmationNumber",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "lastName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "arrivalDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "HiltonSearchArgs": {
           "k": "object",
           "props": [
@@ -100189,6 +100215,16 @@
             "optional": false
           }
         ],
+        "getReservation": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HiltonReservationArgs"
+            },
+            "optional": false
+          }
+        ],
         "getHonorsPrograms": [],
         "signup": [
           {
@@ -100210,14 +100246,15 @@
         ]
       },
       "digests": {
-        "search": "2b6c09c2bafe8621",
-        "getDeals": "d18ab6f75b5a60b4",
-        "getHotelDetails": "abd72fd25e7b28af",
-        "findHotels": "7f9a1ab34f8abdba",
-        "getHotelReviews": "c80773115d6293d2",
-        "getHonorsPrograms": "a36d6034ad5e3fb9",
-        "signup": "c07fb526606bc955",
-        "confirmSignup": "9549ed8b7ca7b270"
+        "search": "3671347e1d3db2b8",
+        "getDeals": "9b99cad5bdaef792",
+        "getHotelDetails": "08b91ef3811f4ca9",
+        "findHotels": "19c098c28ada92b5",
+        "getHotelReviews": "2245489e65798a36",
+        "getReservation": "01ff8090b336dd76",
+        "getHonorsPrograms": "a7264349cab40ec4",
+        "signup": "25a7cdb728aeea8a",
+        "confirmSignup": "241187427f77455b"
       }
     },
     "providers.hipcamp": {
@@ -121825,6 +121862,18 @@
             }
           ]
         },
+        "SwissIdArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "TablebaseArgs": {
           "k": "object",
           "props": [
@@ -121846,6 +121895,25 @@
                 "k": "string"
               },
               "optional": false
+            }
+          ]
+        },
+        "TeamTournamentsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
             }
           ]
         },
@@ -122067,6 +122135,26 @@
             "optional": false
           }
         ],
+        "listTeamTournaments": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TeamTournamentsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getSwissTournament": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SwissIdArgs"
+            },
+            "optional": false
+          }
+        ],
         "getTeam": [
           {
             "name": "args",
@@ -122190,28 +122278,30 @@
         ]
       },
       "digests": {
-        "getUserPerformance": "b5fe6dd9b851ec26",
-        "getUserActivity": "8c5816e98c77c077",
-        "getCloudEval": "2cff6321abaf9f88",
-        "exploreMastersOpening": "e7c58978b22940b6",
-        "getTablebase": "c8c82cd0d3015cab",
-        "listTournaments": "b31d824e9cb1f94b",
-        "getTournament": "80ed7336aaefb525",
-        "getTournamentResults": "bcd851881319ab16",
-        "searchTeams": "21b387d669f0d842",
-        "getTeam": "783e5afd9db90032",
-        "getRandomPuzzle": "34af5ed257cff0d9",
-        "getPuzzle": "afd85d9c5b2fc29e",
-        "getCurrentGame": "4ad3d38ca93864f0",
-        "getOnlineStatus": "4dd2969d5f153e56",
-        "getUserRatingHistory": "15cce2a6eed93848",
-        "listUserGames": "cf1ec48d0b4aadb6",
-        "searchPlayers": "2c76879877aff5fe",
-        "getUser": "ecf5ad7a4464b422",
-        "topPlayers": "ded4bf39ce415373",
-        "exportGame": "77adebf2df205db2",
-        "getDailyPuzzle": "19da01e7901a9aa6",
-        "getCrosstable": "08c30ddd33ed4756"
+        "getUserPerformance": "eb4fd6283b90de10",
+        "getUserActivity": "cbb365675252cce2",
+        "getCloudEval": "42e4f35bf70cbc92",
+        "exploreMastersOpening": "00f0bfe959e0bc3b",
+        "getTablebase": "814e28d427d67d8e",
+        "listTournaments": "2a5e8f2b4547f577",
+        "getTournament": "2211181d49b4d6a3",
+        "getTournamentResults": "2966d39916c206a5",
+        "searchTeams": "ac01cd4fd1eff687",
+        "listTeamTournaments": "a9de95bc44f76a0c",
+        "getSwissTournament": "a6f7f6ab0981e8e1",
+        "getTeam": "38899ee95276b8e3",
+        "getRandomPuzzle": "a722a397867a448f",
+        "getPuzzle": "47a3c56ea1324aca",
+        "getCurrentGame": "80e725d355b7010d",
+        "getOnlineStatus": "98b20f638bbdb7f3",
+        "getUserRatingHistory": "b87545465b3a34d9",
+        "listUserGames": "ab44e7436f7f2703",
+        "searchPlayers": "dd77598a93b7ceeb",
+        "getUser": "18c4cec0b0b7a738",
+        "topPlayers": "12ef49490d3a7392",
+        "exportGame": "54087e55eaec0a7f",
+        "getDailyPuzzle": "102e51b3c381ba45",
+        "getCrosstable": "95d7a5d10619126a"
       }
     },
     "providers.lime": {
@@ -169222,6 +169312,81 @@
     "providers.redfin": {
       "defs": {},
       "functions": {
+        "listOpenHouses": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "url",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "regionId",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "regionType",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "minBeds",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "limit",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "minPrice",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "maxPrice",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "propertyType",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getMarketData": [
           {
             "name": "query",
@@ -169493,12 +169658,13 @@
         ]
       },
       "digests": {
-        "getMarketData": "e2be367ee0cdcbc8",
-        "searchSold": "138a61ac5e21c1e0",
-        "searchRentals": "f44b6c864d848e7c",
-        "search": "32655bafc14ce7e5",
-        "signup": "7dda95b205868945",
-        "confirmSignup": "cd6c6d330f6b8769"
+        "listOpenHouses": "13dbd150a3958d7f",
+        "getMarketData": "fff61e2bb1fbeb33",
+        "searchSold": "0941cce46cdcf908",
+        "searchRentals": "91848aa7c16c7346",
+        "search": "fd99df2dcf73848b",
+        "signup": "d1f14df249406dbb",
+        "confirmSignup": "35fbf3ffcd3a231b"
       }
     },
     "providers.rei": {

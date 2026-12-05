@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 1d6417b90257479e7eec583b80d3e50f5745a51072a246248f95515d05c21a9d
-// 103 capabilities, 1097 providers, 6869 typed functions, 20 refused.
+// Manifest version: 7373014a2f531df585e73fd05044f22c97dcf2bc077be0b3ff5d1fef095036ba
+// 103 capabilities, 1097 providers, 6873 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -72421,6 +72421,20 @@ interface HiltonReview {
   url: string | null; // The review on TripAdvisor.
 }
 
+interface HiltonReservationArgs {
+  confirmationNumber: string; // The booking's confirmation number.
+  lastName: string; // The guest's last name on the booking.
+  arrivalDate: string; // Arrival date, YYYY-MM-DD.
+}
+
+interface HiltonReservation {
+  found: boolean; // False only when the site itself says it cannot find the booking.
+  confirmationNumber: string;
+  message: string | null;
+  reservation: Record<string, unknown> | null; // The site's own reservation payload, unmodified.
+  pageText: string | null; // Visible text of the reservation page.
+}
+
   /** Hilton-family hotel search, award availability, reservation lookup and property details. */
   interface Unit {
     /**
@@ -72462,6 +72476,13 @@ interface HiltonReview {
      * reviews its page embeds (no browser), for a hilton.com property slug.
      */
     getHotelReviews(args: HiltonHotelDetailsArgs): Promise<HiltonHotelReviews>;
+
+    /**
+     * Looks up a Hilton booking the caller already holds, the way the site's Find Your Reservation
+     * form does: confirmation number, last name and arrival date. Returns found:false only when
+     * Hilton itself says it cannot find it. Read only; never modifies or cancels.
+     */
+    getReservation(args: HiltonReservationArgs): Promise<HiltonReservation>;
 
     /**
      * Reads the published Hilton Honors tiers (Member, Silver, Gold, Diamond, Diamond Reserve)
@@ -86528,6 +86549,31 @@ interface TeamIdArgs {
   id: string;
 }
 
+interface LichessSwiss {
+  id: string;
+  url: string;
+  name: string;
+  createdBy: string | null;
+  startsAt: string | null;
+  status: string | null;
+  variant: string | null;
+  rated: boolean;
+  clockSeconds: number | null;
+  clockIncrement: number | null;
+  round: number | null;
+  rounds: number | null;
+  players: number;
+}
+
+interface TeamTournamentsArgs {
+  id: string;
+  limit?: number;
+}
+
+interface SwissIdArgs {
+  id: string;
+}
+
 interface LichessTeam {
   id: string;
   url: string;
@@ -86640,6 +86686,18 @@ interface LichessActivityDay {
      * count. Pass a result's id to getTeam.
      */
     searchTeams(args: SearchTeamsArgs): Promise<{ teams: LichessTeam[]; page: number; nextPage: number | null }>;
+
+    /**
+     * A Lichess team's arena and Swiss tournaments, newest first (default 20 of each, max 50).
+     * Pass an arena id to getTournament or a swiss id to getSwissTournament.
+     */
+    listTeamTournaments(args: TeamTournamentsArgs): Promise<{ arenas: LichessTournament[]; swiss: LichessSwiss[] }>;
+
+    /**
+     * One Lichess Swiss tournament by id or URL: status, clock, rounds played, player count and
+     * start time. swiss is null when the id does not exist.
+     */
+    getSwissTournament(args: SwissIdArgs): Promise<{ swiss: LichessSwiss | null }>;
 
     /**
      * One Lichess team: description, leaders, member count and whether it is open to join. team is
@@ -117552,6 +117610,39 @@ interface RedfinSoldSearch {
   warnings: string[];
 }
 
+interface RedfinOpenHouse {
+  propertyId: string;
+  listingId: string | null;
+  address: string | null;
+  city: string | null;
+  state: string | null;
+  zip: string | null;
+  price: number | null;
+  beds: number | null;
+  baths: number | null;
+  sqft: number | null;
+  lotSqft: number | null;
+  yearBuilt: number | null;
+  propertyType: string | null; // house, condo, townhouse, multi-family, land, …
+  status: string | null; // MLS status: "Active", "Coming Soon", "Pending"
+  latitude: number | null;
+  longitude: number | null;
+  remarks: string | null; // the listing description
+  url: string; // the home's redfin.com page
+  openHouseStart: string; // ISO start of the next open house
+  openHouseEnd: string | null; // ISO end of the next open house
+  openHouseText: string | null; // Redfin's label, OPEN SAT, 11AM TO 1PM
+}
+
+interface RedfinOpenHouseList {
+  regionId: number;
+  regionType: number;
+  scanned: number; // rows Redfin returned (max 350) before filters
+  total: number; // open houses after filters
+  homes: RedfinOpenHouse[];
+  warnings: string[];
+}
+
 interface RedfinRental {
   propertyId: string;
   name: string | null; // the building or community name
@@ -117605,6 +117696,14 @@ interface RedfinMarket {
    * feet, status and link — live off Redfin's own map-search JSON.
    */
   interface Unit {
+    /**
+     * Homes with an upcoming open house on Redfin in one region, soonest first, with the
+     * open-house start, end and Redfin's label, plus price, beds, baths and link. Takes the same
+     * city / neighborhood / county URL or { regionId, regionType } as search, plus optional
+     * minPrice, maxPrice, minBeds, propertyType and limit.
+     */
+    listOpenHouses(query: string | {url?: string, regionId?: number, regionType?: number, minBeds?: number, limit?: number, minPrice?: number, maxPrice?: number, propertyType?: string}): Promise<RedfinOpenHouseList>;
+
     /**
      * A city's housing-market figures from its redfin.com housing-market page: median sale price
      * and list price, sale price per square foot, sale-to-list percent, year-over-year sale price
