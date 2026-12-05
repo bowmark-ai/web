@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,579 sites, generated 2026-12-05.
+# Every website Bowmark covers: 156,584 sites, generated 2026-12-05.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -44914,7 +44914,7 @@ adrikojp.myshopify.com	「CASETONYA」スマホケース問屋・卸し・仕入
 adrithereiki.myshopify.com	ADRI THE REIKI	10
 adrn-merchandise.myshopify.com	ADRN Merchandise	10
 adro.com	adro.com	14
-adro.in	adro.in	1
+adro.in	adro.in	14
 adroitswim.com	Adroit Swim	6
 adroittheory.myshopify.com	Adroit Theory Brewing Company	10
 adsgram.ai	adsgram.ai	3
@@ -52746,7 +52746,7 @@ bathsofamerica.com	bathsofamerica.com	14
 bathstation.myshopify.com	Bathstation	10
 bathu.co.za	bathu.co.za	16
 bathwaredirect.com.au	bathwaredirect.com.au	14
-batik.com.pk	batik.com.pk	1
+batik.com.pk	batik.com.pk	14
 batmaid.myshopify.com	Batmaid Club	10
 batohem.com	batohem.com	14
 batonia.com	batonia.com	16
@@ -54835,7 +54835,7 @@ bikemage.myshopify.com	BikeMage Suspension and Upgrades	10
 bikeman.jp	bikeman.jp	14
 bikemarket24.de	bikemarket24.de	16
 bikematrix.io	bikematrix.io	10
-bikepart.eu	bikepart.eu	1
+bikepart.eu	bikepart.eu	14
 bikeparts.co.uk	bikeparts.co.uk	14
 bikepartsbd.com	Professional Motorcycle Parts & Accessories Store in Bangladesh	6
 bikepartsfarm.myshopify.com	Bikepartsfarm	10
@@ -75754,6 +75754,7 @@ eveswish.myshopify.com	Eveswish	10
 evezone.com.au	evezone.com.au	16
 evgenygrinko.myshopify.com	Evgeny Grinko	10
 evibbf-s4.myshopify.com	My-Race	10
+evibell.com	evibell.com	14
 evideco.com	Evideco.com	6
 evidence-based-birth.myshopify.com	Evidence Based Birth®	10
 evidentwellness.co	evidentwellness.co	14
@@ -77677,6 +77678,7 @@ fiatdirectparts.co.uk	Fiat Direct Parts	6
 fiatpecas.com.br	fiatpecas.com.br	8
 fiaz.com.pk	Fiaz Electrical Solutions	6
 fibercore.myshopify.com	FiberCore	10
+fiberondecking.com	fiberondecking.com	14
 fiberopticstools.com	Fiber Optics Tools	6
 fibfa.myshopify.com	FIBFA™	10
 fibflx.com	fibflx.com	14
@@ -87778,6 +87780,7 @@ hisholyface.com	His Holy Face	6
 hismileteeth.com	Hismile Australia	24
 hisnhershandcrafted.myshopify.com	His N Hers Handcrafted	10
 hisolimade.myshopify.com	th.Solimade	10
+hispanoa.com	hispanoa.com	10
 hispec.co.uk	Hispec	6
 histaminikus.de	histaminikus.de	1
 histoires-de-parfums.myshopify.com	Histoires de Parfums	10
@@ -91512,6 +91515,7 @@ intisarfoundation.org	Intisar Foundation	6
 intiwildwear.com	INTI WILD WEAR	6
 intl-outdoor.com	Nanjing YaoQi Photoelectric technology Co., LTD	6
 intlanthem.com	International Anthem	10
+intmarble.com	intmarble.com	14
 intmarktech.com	InterMarket Technology	6
 into-indo-toko.myshopify.com	Into Indo Toko	10
 intotheam.com	intotheam.com	14
@@ -116375,7 +116379,7 @@ outerbloom-sg.myshopify.com	bitbybit VIP	10
 outerbloom.com	outerbloom.com	14
 outerdisk.myshopify.com	OUTERDISK	10
 outerheavenjjclub.myshopify.com	Outer Heaven Jiu Jitsu Club	10
-outerknown.com	outerknown.com	1
+outerknown.com	outerknown.com	16
 outerlimits.co.jp	outerlimits.co.jp	16
 outermust.myshopify.com	OuterMust	10
 outerspaceprints.myshopify.com	outerspaceprints	8
@@ -124043,6 +124047,7 @@ re-find-store.myshopify.com	re-find Store	10
 re-formstore.myshopify.com	re.formstore	10
 re-kyoto.myshopify.com	わくわくリサイクル アールイー	10
 re-lieved.myshopify.com	Re-Lieved, Inc.	10
+re-like.jp	re-like.jp	14
 re-markivo-fsu.myshopify.com	Markivo Free Shipping Upsell	8
 re-muse-online.myshopify.com	Re.muse	10
 re-newflooringtools.co.uk	Re-new Flooring Tools	6
@@ -124659,6 +124664,7 @@ refurbi.com.co	refurbi.com.co	14
 refybeauty.com	REFY	11
 regal-boats-parts.myshopify.com	Regal Boats Parts	10
 regal-boats.myshopify.com	Regal Boats	10
+regal-fermierul.ro	regal-fermierul.ro	1
 regalacalblay.myshopify.com	calblay	10
 regalahotelfontdelacanya.myshopify.com	Regala Hotel Boutique Font de la Canya	10
 regalbling.com	Regal Bling	6
@@ -125838,7 +125844,6 @@ rio-wild.myshopify.com	Rio Wild	10
 riocarwash.net	riocarwash.net	10
 riogiftshop.com	Rio Gift Shop Gifts for Him Gifts for Her Personalized gifts Corporate gifts in 	6
 riograndebpsi.com	bpsi	6
-riolasvegas.com	riolasvegas.com	11
 riomejor.com.ar	riomejor.com.ar	8
 rionative.com	Rio Native	6
 rioperfumes.co.za	rioperfumes.co.za	14
