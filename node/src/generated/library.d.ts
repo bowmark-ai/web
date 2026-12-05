@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 64f91bef5d5bdb015a50c01b58c1bb1f7337adc4a1abf8d53a6ca194e9478bf8
-// 103 capabilities, 1098 providers, 6895 typed functions, 20 refused.
+// Manifest version: 09e12946a481194bbbe6d2d506ed742216b505a7e0f9c679245254f021245b79
+// 103 capabilities, 1098 providers, 6901 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -86864,6 +86864,83 @@ interface LichessBroadcast {
   round: LichessBroadcastRound | null;
 }
 
+interface LichessFidePlayer {
+  id: number;
+  name: string;
+  url: string;
+  federation: string | null;
+  birthYear: number | null;
+  title: string | null;
+  standard: number | null;
+  rapid: number | null;
+  blitz: number | null;
+  photo: string | null;
+}
+
+interface LichessBroadcastPlayer {
+  name: string;
+  title: string | null;
+  rating: number | null;
+  fideId: number | null;
+  federation: string | null;
+  played: number | null;
+  score: number | null;
+  rank: number | null;
+}
+
+interface LichessTeamMember {
+  id: string;
+  name: string;
+  url: string;
+  joinedAt: string | null;
+}
+
+interface TeamMembersArgs {
+  id: string;
+  limit?: number;
+}
+
+interface TvGameArgs {
+  channel?: string;
+}
+
+interface LichessTvGame {
+  id: string;
+  url: string;
+  channel: string;
+  speed: string | null;
+  variant: string | null;
+  rated: boolean;
+  white: string | null;
+  whiteRating: number | null;
+  black: string | null;
+  blackRating: number | null;
+  moves: string;
+  clockSeconds: number | null;
+  clockIncrement: number | null;
+}
+
+interface UserStudiesArgs {
+  username: string;
+  limit?: number;
+}
+
+interface LichessStudy {
+  id: string;
+  name: string;
+  url: string;
+  createdAt: string | null;
+  updatedAt: string | null;
+}
+
+interface SearchFidePlayersArgs {
+  query: string;
+}
+
+interface FidePlayerIdArgs {
+  id: number;
+}
+
 interface SearchBroadcastsArgs {
   query: string;
   page?: number;
@@ -87119,6 +87196,39 @@ interface LichessActivityDay {
      * "round") as PGN. pgn is null when the id does not exist.
      */
     exportBroadcastGames(args: ExportBroadcastGamesArgs): Promise<{ pgn: string | null; games: number }>;
+
+    /**
+     * Searches FIDE-rated players by name (surname first, as in "carlsen"): FIDE id, federation,
+     * title and standard, rapid and blitz ratings. Pass an id to getFidePlayer.
+     */
+    searchFidePlayers(args: SearchFidePlayersArgs): Promise<{ players: LichessFidePlayer[] }>;
+
+    /**
+     * One FIDE player by FIDE id: federation, birth year, title, standard, rapid and blitz ratings
+     * and a photo. player is null when the id does not exist.
+     */
+    getFidePlayer(args: FidePlayerIdArgs): Promise<{ player: LichessFidePlayer | null }>;
+
+    /**
+     * The players of a broadcast event, ranked, with FIDE id, federation, rating, games played and
+     * score. players is empty when the id does not exist.
+     */
+    listBroadcastPlayers(args: BroadcastIdArgs): Promise<{ players: LichessBroadcastPlayer[] }>;
+
+    /** A team's members, most recently joined first (up to limit, default 50, at most 200). */
+    listTeamMembers(args: TeamMembersArgs): Promise<{ members: LichessTeamMember[] }>;
+
+    /**
+     * The game being shown on one Lichess TV channel right now (channel defaults to "best"), with
+     * players, ratings and moves so far. game is null for an unknown channel.
+     */
+    getTvGame(args: TvGameArgs): Promise<{ game: LichessTvGame | null }>;
+
+    /**
+     * A player's public studies, most recently updated first (limit default 20, at most 100): id,
+     * name, created and updated times.
+     */
+    listUserStudies(args: UserStudiesArgs): Promise<{ studies: LichessStudy[] }>;
 
     /**
      * The all-time head-to-head record between two Lichess players: games played and points each

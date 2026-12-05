@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 64f91bef5d5bdb015a50c01b58c1bb1f7337adc4a1abf8d53a6ca194e9478bf8
-# 103 capabilities, 1098 providers, 6867 typed functions, 20 refused.
+# Manifest version: 09e12946a481194bbbe6d2d506ed742216b505a7e0f9c679245254f021245b79
+# 103 capabilities, 1098 providers, 6873 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -57010,6 +57010,91 @@ class Prv_lichess_ExportBroadcastGamesArgs_In(TypedDict):
 class Prv_lichess_exportBroadcastGames_return_Out(TypedDict):
     pgn: str | None
     games: float
+
+class Prv_lichess_SearchFidePlayersArgs_In(TypedDict):
+    query: str
+
+class Prv_lichess_searchFidePlayers_return_Out(TypedDict):
+    players: list[Prv_lichess_LichessFidePlayer_Out]
+
+class Prv_lichess_LichessFidePlayer_Out(TypedDict):
+    id: float
+    name: str
+    url: str
+    federation: str | None
+    birthYear: float | None
+    title: str | None
+    standard: float | None
+    rapid: float | None
+    blitz: float | None
+    photo: str | None
+
+class Prv_lichess_FidePlayerIdArgs_In(TypedDict):
+    id: float
+
+class Prv_lichess_getFidePlayer_return_Out(TypedDict):
+    player: Prv_lichess_LichessFidePlayer_Out | None
+
+class Prv_lichess_listBroadcastPlayers_return_Out(TypedDict):
+    players: list[Prv_lichess_LichessBroadcastPlayer_Out]
+
+class Prv_lichess_LichessBroadcastPlayer_Out(TypedDict):
+    name: str
+    title: str | None
+    rating: float | None
+    fideId: float | None
+    federation: str | None
+    played: float | None
+    score: float | None
+    rank: float | None
+
+class Prv_lichess_TeamMembersArgs_In(TypedDict):
+    id: str
+    limit: NotRequired[float]
+
+class Prv_lichess_listTeamMembers_return_Out(TypedDict):
+    members: list[Prv_lichess_LichessTeamMember_Out]
+
+class Prv_lichess_LichessTeamMember_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    joinedAt: str | None
+
+class Prv_lichess_TvGameArgs_In(TypedDict):
+    channel: NotRequired[str]
+
+class Prv_lichess_getTvGame_return_Out(TypedDict):
+    game: Prv_lichess_LichessTvGame_Out | None
+
+class Prv_lichess_LichessTvGame_Out(TypedDict):
+    id: str
+    url: str
+    channel: str
+    speed: str | None
+    variant: str | None
+    rated: bool
+    white: str | None
+    whiteRating: float | None
+    black: str | None
+    blackRating: float | None
+    moves: str
+    clockSeconds: float | None
+    clockIncrement: float | None
+
+class Prv_lichess_UserStudiesArgs_In(TypedDict):
+    username: str
+    limit: NotRequired[float]
+
+class Prv_lichess_listUserStudies_return_Out(TypedDict):
+    studies: list[Prv_lichess_LichessStudy_Out]
+
+class Prv_lichess_LichessStudy_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    createdAt: str | None
+    updatedAt: str | None
 
 class Prv_lichess_CrosstableArgs_In(TypedDict):
     user1: str
@@ -136257,6 +136342,34 @@ class Prv_lichess(Protocol):
     async def exportBroadcastGames(self, args: Prv_lichess_ExportBroadcastGamesArgs_In, /) -> Prv_lichess_exportBroadcastGames_return_Out:
         """The games of a broadcast event (kind "tournament", the default) or one of its rounds
         (kind "round") as PGN. pgn is null when the id does not exist.
+        """
+
+    async def searchFidePlayers(self, args: Prv_lichess_SearchFidePlayersArgs_In, /) -> Prv_lichess_searchFidePlayers_return_Out:
+        """Searches FIDE-rated players by name (surname first, as in "carlsen"): FIDE id,
+        federation, title and standard, rapid and blitz ratings. Pass an id to getFidePlayer.
+        """
+
+    async def getFidePlayer(self, args: Prv_lichess_FidePlayerIdArgs_In, /) -> Prv_lichess_getFidePlayer_return_Out:
+        """One FIDE player by FIDE id: federation, birth year, title, standard, rapid and blitz
+        ratings and a photo. player is null when the id does not exist.
+        """
+
+    async def listBroadcastPlayers(self, args: Prv_lichess_BroadcastIdArgs_In, /) -> Prv_lichess_listBroadcastPlayers_return_Out:
+        """The players of a broadcast event, ranked, with FIDE id, federation, rating, games played
+        and score. players is empty when the id does not exist.
+        """
+
+    async def listTeamMembers(self, args: Prv_lichess_TeamMembersArgs_In, /) -> Prv_lichess_listTeamMembers_return_Out:
+        """A team's members, most recently joined first (up to limit, default 50, at most 200)."""
+
+    async def getTvGame(self, args: Prv_lichess_TvGameArgs_In, /) -> Prv_lichess_getTvGame_return_Out:
+        """The game being shown on one Lichess TV channel right now (channel defaults to "best"),
+        with players, ratings and moves so far. game is null for an unknown channel.
+        """
+
+    async def listUserStudies(self, args: Prv_lichess_UserStudiesArgs_In, /) -> Prv_lichess_listUserStudies_return_Out:
+        """A player's public studies, most recently updated first (limit default 20, at most 100):
+        id, name, created and updated times.
         """
 
     async def getCrosstable(self, args: Prv_lichess_CrosstableArgs_In, /) -> Prv_lichess_getCrosstable_return_Out:
