@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: f59c5f72bde224e66d3b0bdd9c6369ca3f0bf661d3babddafa900ca97f19aed3
-# 103 capabilities, 1097 providers, 6847 typed functions, 20 refused.
+# Manifest version: f5c762fd76e3d37ec18889d4c8ec2640f6f73ac83d96199af8ec19376758c4fc
+# 103 capabilities, 1097 providers, 6851 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -48257,6 +48257,102 @@ class Prv_huggingface_HuggingFaceActivity_Out(TypedDict):
     likes: float | None
     downloads: float | None
     url: str | None
+
+class Prv_huggingface_HuggingFaceDailyPapersArgs_In(TypedDict):
+    date: NotRequired[str]
+    sort: NotRequired[Literal["publishedAt"] | Literal["trending"]]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_huggingface_HuggingFaceDailyPapers_Out(TypedDict):
+    papers: list[Prv_huggingface_HuggingFacePaperRow_Out]
+    nextPage: float | None
+
+class Prv_huggingface_HuggingFacePaperRow_Out(TypedDict):
+    id: str
+    title: str
+    summary: str | None
+    aiSummary: str | None
+    authors: list[str]
+    publishedAt: str | None
+    submittedOnDailyAt: str | None
+    upvotes: float | None
+    numComments: float | None
+    githubRepo: str | None
+    githubStars: float | None
+    projectPage: str | None
+    submittedBy: Prv_huggingface_HuggingFacePaperRow_Out_submittedBy_u0_Out | None
+    url: str | None
+    arxivUrl: str | None
+
+class Prv_huggingface_HuggingFacePaperRow_Out_submittedBy_u0_Out(TypedDict):
+    name: str
+    fullname: str | None
+    url: str
+
+class Prv_huggingface_HuggingFacePaperSearchArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+
+class Prv_huggingface_HuggingFacePaperSearchResult_Out(TypedDict):
+    papers: list[Prv_huggingface_HuggingFacePaperRow_Out]
+
+class Prv_huggingface_HuggingFacePaperArgs_In(TypedDict):
+    id: str
+
+class Prv_huggingface_HuggingFacePaper_Out(TypedDict):
+    id: str
+    title: str
+    summary: str | None
+    aiSummary: str | None
+    aiKeywords: list[str]
+    authors: list[str]
+    publishedAt: str | None
+    upvotes: float | None
+    githubRepo: str | None
+    projectPage: str | None
+    linkedModels: list[Prv_huggingface_HuggingFacePaperLinkedRepo_Out]
+    numLinkedModels: float | None
+    linkedDatasets: list[Prv_huggingface_HuggingFacePaperLinkedRepo_Out]
+    numLinkedDatasets: float | None
+    linkedSpaces: list[Prv_huggingface_HuggingFacePaperLinkedRepo_Out]
+    numLinkedSpaces: float | None
+    url: str | None
+    arxivUrl: str | None
+
+class Prv_huggingface_HuggingFacePaperLinkedRepo_Out(TypedDict):
+    id: str
+    likes: float | None
+    downloads: float | None
+    url: str
+
+class Prv_huggingface_HuggingFacePostsArgs_In(TypedDict):
+    limit: NotRequired[float]
+    skip: NotRequired[float]
+
+class Prv_huggingface_HuggingFacePosts_Out(TypedDict):
+    posts: list[Prv_huggingface_HuggingFacePost_Out]
+    total: float | None
+    nextSkip: float | None
+
+class Prv_huggingface_HuggingFacePost_Out(TypedDict):
+    slug: str
+    text: str
+    author: Prv_huggingface_HuggingFacePost_Out_author_u0_Out | None
+    publishedAt: str | None
+    numComments: float | None
+    reactions: list[Prv_huggingface_HuggingFacePost_Out_reactions_item_Out]
+    attachments: list[str]
+    url: str | None
+
+class Prv_huggingface_HuggingFacePost_Out_author_u0_Out(TypedDict):
+    name: str
+    fullname: str | None
+    url: str
+
+class Prv_huggingface_HuggingFacePost_Out_reactions_item_Out(TypedDict):
+    reaction: str | None
+    count: float | None
 
 class Prv_humana_directory_findProviders_query_u1_In(TypedDict):
     zip: str
@@ -131998,6 +132094,27 @@ class Prv_huggingface(Protocol):
         """A user's or organisation's recent Hub activity (repos created, updated, liked), newest
         first; pass `nextCursor` as `cursor` for older rows (`limit` 1-100, default 30).
         Example: listUserActivity({ name: "julien-c", limit: 20 }).
+        """
+
+    async def listDailyPapers(self, args: Prv_huggingface_HuggingFaceDailyPapersArgs_In, /) -> Prv_huggingface_HuggingFaceDailyPapers_Out:
+        """The Hub's Daily Papers feed: AI papers with upvotes, comments and code links, for a date
+        (`date` "YYYY-MM-DD"), newest first or `sort: "trending"`; `nextPage` is the next
+        `page`. Example: listDailyPapers({ date: "2026-12-01", limit: 10 }).
+        """
+
+    async def searchPapers(self, args: str | Prv_huggingface_HuggingFacePaperSearchArgs_In, /) -> Prv_huggingface_HuggingFacePaperSearchResult_Out:
+        """Search papers on the Hub by title or topic (`limit` 1-50, default 20). Example:
+        searchPapers("attention is all you need").
+        """
+
+    async def getPaper(self, args: str | Prv_huggingface_HuggingFacePaperArgs_In, /) -> Prv_huggingface_HuggingFacePaper_Out:
+        """One paper by arXiv id or url: abstract, AI summary and keywords, authors, upvotes, and
+        the models, datasets and Spaces that cite it. Example: getPaper("1706.03762").
+        """
+
+    async def listPosts(self, args: Prv_huggingface_HuggingFacePostsArgs_In, /) -> Prv_huggingface_HuggingFacePosts_Out:
+        """The Hub's social posts feed, newest first (`limit` 1-10, default 10); pass `nextSkip` as
+        `skip` for older posts. Example: listPosts({ limit: 10 }).
         """
 
 class Prv_humana_directory(Protocol):

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: f59c5f72bde224e66d3b0bdd9c6369ca3f0bf661d3babddafa900ca97f19aed3
-// 103 capabilities, 1097 providers, 6875 typed functions, 20 refused.
+// Manifest version: f5c762fd76e3d37ec18889d4c8ec2640f6f73ac83d96199af8ec19376758c4fc
+// 103 capabilities, 1097 providers, 6879 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -74156,6 +74156,99 @@ interface HuggingFaceActivityList {
   nextCursor: string | null;
 }
 
+interface HuggingFacePaperRow {
+  id: string;
+  title: string;
+  summary: string | null;
+  aiSummary: string | null;
+  authors: string[];
+  publishedAt: string | null;
+  submittedOnDailyAt: string | null;
+  upvotes: number | null;
+  numComments: number | null;
+  githubRepo: string | null;
+  githubStars: number | null;
+  projectPage: string | null;
+  submittedBy: { name: string; fullname: string | null; url: string } | null;
+  url: string | null;
+  arxivUrl: string | null;
+}
+
+interface HuggingFaceDailyPapersArgs {
+  date?: string;
+  sort?: "publishedAt" | "trending";
+  limit?: number;
+  page?: number;
+}
+
+interface HuggingFaceDailyPapers {
+  papers: HuggingFacePaperRow[];
+  nextPage: number | null;
+}
+
+interface HuggingFacePaperSearchArgs {
+  query: string;
+  limit?: number;
+}
+
+interface HuggingFacePaperSearchResult {
+  papers: HuggingFacePaperRow[];
+}
+
+interface HuggingFacePaperArgs {
+  id: string;
+}
+
+interface HuggingFacePaperLinkedRepo {
+  id: string;
+  likes: number | null;
+  downloads: number | null;
+  url: string;
+}
+
+interface HuggingFacePaper {
+  id: string;
+  title: string;
+  summary: string | null;
+  aiSummary: string | null;
+  aiKeywords: string[];
+  authors: string[];
+  publishedAt: string | null;
+  upvotes: number | null;
+  githubRepo: string | null;
+  projectPage: string | null;
+  linkedModels: HuggingFacePaperLinkedRepo[];
+  numLinkedModels: number | null;
+  linkedDatasets: HuggingFacePaperLinkedRepo[];
+  numLinkedDatasets: number | null;
+  linkedSpaces: HuggingFacePaperLinkedRepo[];
+  numLinkedSpaces: number | null;
+  url: string | null;
+  arxivUrl: string | null;
+}
+
+interface HuggingFacePost {
+  slug: string;
+  text: string;
+  author: { name: string; fullname: string | null; url: string } | null;
+  publishedAt: string | null;
+  numComments: number | null;
+  reactions: { reaction: string | null; count: number | null }[];
+  attachments: string[];
+  url: string | null;
+}
+
+interface HuggingFacePostsArgs {
+  limit?: number;
+  skip?: number;
+}
+
+interface HuggingFacePosts {
+  posts: HuggingFacePost[];
+  total: number | null;
+  nextSkip: number | null;
+}
+
   /**
    * Hugging Face (huggingface.co) — the trending models and datasets on the Hub right now,
    * keyword search over every public model and dataset (by name, author or task, sorted by
@@ -74368,6 +74461,31 @@ interface HuggingFaceActivityList {
      * listUserActivity({ name: "julien-c", limit: 20 }).
      */
     listUserActivity(args: string | HuggingFaceActivityArgs): Promise<HuggingFaceActivityList>;
+
+    /**
+     * The Hub's Daily Papers feed: AI papers with upvotes, comments and code links, for a date
+     * (`date` "YYYY-MM-DD"), newest first or `sort: "trending"`; `nextPage` is the next `page`.
+     * Example: listDailyPapers({ date: "2026-12-01", limit: 10 }).
+     */
+    listDailyPapers(args: HuggingFaceDailyPapersArgs): Promise<HuggingFaceDailyPapers>;
+
+    /**
+     * Search papers on the Hub by title or topic (`limit` 1-50, default 20). Example:
+     * searchPapers("attention is all you need").
+     */
+    searchPapers(args: string | HuggingFacePaperSearchArgs): Promise<HuggingFacePaperSearchResult>;
+
+    /**
+     * One paper by arXiv id or url: abstract, AI summary and keywords, authors, upvotes, and the
+     * models, datasets and Spaces that cite it. Example: getPaper("1706.03762").
+     */
+    getPaper(args: string | HuggingFacePaperArgs): Promise<HuggingFacePaper>;
+
+    /**
+     * The Hub's social posts feed, newest first (`limit` 1-10, default 10); pass `nextSkip` as
+     * `skip` for older posts. Example: listPosts({ limit: 10 }).
+     */
+    listPosts(args: HuggingFacePostsArgs): Promise<HuggingFacePosts>;
   }
 }
 

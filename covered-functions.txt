@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,558 sites, generated 2026-12-05.
+# Every website Bowmark covers and the functions it has: 156,560 sites, generated 2026-12-05.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -2074,7 +2074,6 @@
 = aaaba7c6 dev_get_skill#38f3f7d2 dev_search_board_api#65e7fe0a dev_search_skills#a539a8a2 submit_feedback#e946bc5c
 = aaac8565 add-smart-table-rows#e73c51b8 cancel-smart-table-operation#dbcbed5b configure-smart-table-score#87f5d157 create-folder#c05dfb9d create-prompt-label#fe1ec333 create-skill-collection#12cf8878 create-smart-table#a2be5153 create-smart-table-column#911bc2ea create-smart-table-operation#d453b58c create-smart-table-sheet#48016688 create-smart-table-version#a21f0b0b create-spans-bulk#456e479d create-tool-env-var#8238e7c4 create-tool-registry#5cb1fe75 create-tool-version#28724fa1 create-workflow#ee51203e create-workspace-env-var#560000f9 delete-folder-entities#70e30704 delete-prompt-label#e1cff2f3 delete-smart-table#3b7e99a6 delete-smart-table-column#e38dc101 delete-smart-table-sheet#39174a85 edit-folder#9c8e78ba get-folder-entities#fd9b17c7 get-legacy-smart-table-migration-job#786310d1 get-prompt-template#d1796102 get-prompt-template-raw#e84b20f2 get-request#7806eed0 get-request-analytics#4672dde4 get-request-analytics-custom-analytics#891b29f5 get-request-search-suggestions#61fe75fb get-skill-collection#5b398c6b get-smart-table#8417c725 get-smart-table-cell#0d6e4996 get-smart-table-operation#dbcbed5b get-smart-table-score#6142e7b7 get-smart-table-score-history#d7ac9a72 get-smart-table-sheet#6142e7b7 get-smart-table-sheet-import-operation#f9bbafcc get-smart-table-version#575a46c0 get-snippet-usage#bb4e88bd get-tool-registry#5d209976 get-trace#39f37048 get-trace-analytics-custom-analytics#6028676b get-workflow#33dfc713 get-workflow-labels#41711c10 get-workflow-version-execution-results#95f6a732 import-smart-table-sheet-file#0577d39a import-smart-table-sheet-request-logs#317c2fb6 list-legacy-smart-table-migrations#1c96b3cb list-prompt-template-labels#1057da70 list-prompt-templates#48edb2a6 list-skill-collections#44624ae1 list-smart-table-columns#0508797d list-smart-table-operations#6142e7b7 list-smart-table-rows#ebb878dd list-smart-table-sheets#aec05af9 list-smart-table-versions#d3c529f0 list-smart-tables#050e2c5d list-tool-env-vars#c4683af2 list-tool-registries#44624ae1 list-workflows#f5ce06bd list-workspace-env-vars#44624ae1 log-request#2b652b1e migrate-legacy-to-smart-table#a14741f9 move-folder-entities#acf99a25 move-prompt-label#5a5024d5 patch-prompt-template-version#de831a90 patch-workflow#7cd1a9a4 preview-legacy-smart-table-migration#770aa695 publish-prompt-template#847edff6 recalculate-smart-table-cell#0d6e4996 recalculate-smart-table-cells#b2348edf recalculate-smart-table-score#6142e7b7 resolve-folder-id#889b4aaf run-workflow#95c1f5b6 save-skill-collection-version#aa4ffa58 search-request-logs#e41841c5 test-execute-tool-registry#6f8592de update-skill-collection#7ba28913 update-smart-table#a5a2d0a9 update-smart-table-cell#59fd07c0 update-smart-table-column#0d11976e update-smart-table-sheet#a401c8be
 = aab548e7 daoeval_question#95b2e92d daoist_answer#39a6c646 daoist_cite#e9a798e4 daoist_search#19ca502a
-= aab7150a getCollection getDataset getDiscussion getModel getOrganization getRepoFile getSpace getUser hf_fs#730d1e06 hf_whoami#fc4ff621 hub_repo_details#38b8b7a7 hub_repo_search#1a5935f6 listDatasetSplits listDiscussions listOrganizationMembers listRepoCommits listRepoFiles listRepoLikers listTasks listTrendingDatasets listTrendingModels listTrendingSpaces listUserActivity listUserFollowers listUserFollowing previewDatasetRows quickSearch searchCollections searchDatasetRows searchDatasets searchModels searchSpaces
 = aadf5418 listMattresses recommendMattress
 = aae352d9 tche_check_availability#6b47ad4b tche_get_offer_details#6b47ad4b tche_list_categories#a6449078 tche_list_cities#a6449078 tche_search_offers#a7e6652d
 = aafb36a3 getServer searchServers
@@ -2536,6 +2535,7 @@
 = d2f34f8a describe-tools#b891ca7c execute#f51eee66 submit-feedback#ca3c626d
 = d3142d61 check_credit#a6449078 erase_watermark#1e4bce91
 = d314e4e6 findDealers listBuildingStyles priceBuilding
+= d326cc64 getCollection getDataset getDiscussion getModel getOrganization getPaper getRepoFile getSpace getUser hf_fs#730d1e06 hf_whoami#fc4ff621 hub_repo_details#38b8b7a7 hub_repo_search#1a5935f6 listDailyPapers listDatasetSplits listDiscussions listOrganizationMembers listPosts listRepoCommits listRepoFiles listRepoLikers listTasks listTrendingDatasets listTrendingModels listTrendingSpaces listUserActivity listUserFollowers listUserFollowing previewDatasetRows quickSearch searchCollections searchDatasetRows searchDatasets searchModels searchPapers searchSpaces
 = d34041ed search_site#996ff951
 = d3abe69f findNearbyDealers search_shop_policies_and_faqs#42db55b0
 = d3cb4816 coverage_momentum#aa7af738 get_story#e02fab71 instrument_news#9634d3bd on_this_day#52e291db resolve_instrument#0019e374 search_stories#f9fe6aa5 source_profile#f430fbc0 story_timeline#e02fab71 topic_feed#ad1331fa trending_now#9882a6b0 unusual_coverage#435fc46f why_in_the_news#75884a19
@@ -38184,7 +38184,6 @@
 3bea52.myshopify.com	a9af6443
 3bea64-39.myshopify.com	a9af6443
 3beadb.myshopify.com	a9af6443
-3bears.de	4479a458
 3bears.myshopify.com	a9af6443
 3bearsprints.myshopify.com	a9af6443
 3beb03.myshopify.com	a9af6443
@@ -57510,6 +57509,7 @@ beyondmystic.net	bb34c1bd
 beyondpolish.com	8b50d914
 beyondpositivethinking.org	bb34c1bd
 beyondroots.net	bb34c1bd
+beyondskate.com.au	da39a3ee
 beyondsolar.com.au	bb34c1bd
 beyondsquare.co.in	bb34c1bd
 beyondsteps.myshopify.com	a9af6443
@@ -92236,7 +92236,7 @@ hugesupplements.com	da39a3ee
 hugezone-sa.com	da39a3ee
 huggermugger.com	4479a458
 huggingbay.xyz	da39a3ee
-huggingface.co	aab7150a
+huggingface.co	d326cc64
 hughcampbellhairgroup.com	bb34c1bd
 hughculloty.ie	bb34c1bd
 hughesp1.myshopify.com	a9af6443
@@ -112665,6 +112665,7 @@ muir-way.com	4479a458
 muitacalmasports.myshopify.com	a9af6443
 mujerradiante.shop	da39a3ee
 muji.ca	8b50d914
+muji.com.au	da39a3ee
 muji.us	b1550f0a
 mujiph.com	685e74a3
 muk-luks.com	4479a458
@@ -149981,6 +149982,7 @@ trystrawberry.com	da39a3ee
 trysuna.myshopify.com	a9af6443
 trysuri.com	b1550f0a
 tryuvola.com	4479a458
+tryvamoose.com	da39a3ee
 tryvenwell.com	a9af6443
 trywellbe.de	da39a3ee
 trywellbe.hr	da39a3ee

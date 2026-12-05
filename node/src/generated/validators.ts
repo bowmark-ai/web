@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: f59c5f72bde224e66d3b0bdd9c6369ca3f0bf661d3babddafa900ca97f19aed3
-// 6847 checked, 20 unchecked.
+// Manifest version: f5c762fd76e3d37ec18889d4c8ec2640f6f73ac83d96199af8ec19376758c4fc
+// 6851 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "f59c5f72bde224e66d3b0bdd9c6369ca3f0bf661d3babddafa900ca97f19aed3",
+  "version": "f5c762fd76e3d37ec18889d4c8ec2640f6f73ac83d96199af8ec19376758c4fc",
   "units": {
     "address_validation": {
       "defs": {
@@ -101559,6 +101559,49 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "HuggingFaceDailyPapersArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "publishedAt"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "trending"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "HuggingFaceDatasetSearchArgs": {
           "k": "object",
           "props": [
@@ -101710,6 +101753,56 @@ export const VALIDATORS: ValidatorTable = {
               "name": "cursor",
               "schema": {
                 "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HuggingFacePaperArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "HuggingFacePaperSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HuggingFacePostsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "skip",
+              "schema": {
+                "k": "number"
               },
               "optional": true
             }
@@ -102534,37 +102627,97 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "listDailyPapers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFaceDailyPapersArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchPapers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "HuggingFacePaperSearchArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getPaper": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "HuggingFacePaperArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listPosts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFacePostsArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "listTrendingModels": "b7e02bcd24282525",
-        "searchModels": "ee9a2ba3f1debaa4",
-        "getModel": "daa3f72404f1004b",
-        "searchDatasets": "fc9764dc8eb3269d",
-        "listTrendingDatasets": "aa2d4a5050bbea9d",
-        "getDataset": "dd88547d0658be86",
-        "listDatasetSplits": "a55c63951453c983",
-        "previewDatasetRows": "59ee1ba6788a1a6c",
-        "searchDatasetRows": "81f8c83f70fc3d8b",
-        "searchSpaces": "b140bc96d95273c5",
-        "listTrendingSpaces": "4b1ee5d6a74af909",
-        "getSpace": "dce436195bd9be79",
-        "quickSearch": "4063b702bf2510e9",
-        "listTasks": "1d7f140584c64d69",
-        "listRepoFiles": "01434a79191b7e13",
-        "getRepoFile": "ddd34c184035edc5",
-        "listRepoCommits": "509671c6652dae7c",
-        "listDiscussions": "501df679d8d71acd",
-        "getDiscussion": "eb9d10f929578439",
-        "getUser": "3133601f8ab93fe9",
-        "getOrganization": "3133601f8ab93fe9",
-        "listRepoLikers": "d1a11677cd2e7653",
-        "listOrganizationMembers": "7db5768171d7e975",
-        "listUserFollowers": "7db5768171d7e975",
-        "listUserFollowing": "7db5768171d7e975",
-        "searchCollections": "3e9260fd5342eb36",
-        "getCollection": "cca766cf31a28fb4",
-        "listUserActivity": "4ad5e712f0b1166c"
+        "listTrendingModels": "6cb5ac2b7596e9eb",
+        "searchModels": "c034aac03a037e57",
+        "getModel": "aabca1a5e38cbd24",
+        "searchDatasets": "aebe8bd3a2316861",
+        "listTrendingDatasets": "73f96b79cbc3f6ce",
+        "getDataset": "e43c0e7ef51918eb",
+        "listDatasetSplits": "0d3d0e10fef91ff0",
+        "previewDatasetRows": "3a465e3990a79277",
+        "searchDatasetRows": "0603be9f7d842b9f",
+        "searchSpaces": "d099b4e95e2690ac",
+        "listTrendingSpaces": "706978e1fc7fff9e",
+        "getSpace": "97cf59ddd5808ed4",
+        "quickSearch": "cdecb4da2b8ef478",
+        "listTasks": "c9b090570617e889",
+        "listRepoFiles": "941d3b2d5e1be47a",
+        "getRepoFile": "4c18fb364ea5ab78",
+        "listRepoCommits": "e0e23edddb453dcc",
+        "listDiscussions": "5089aefb9526b589",
+        "getDiscussion": "a3d4a1d17bd4e40e",
+        "getUser": "02f0b0d667f4a170",
+        "getOrganization": "02f0b0d667f4a170",
+        "listRepoLikers": "b9f641f0d6860f13",
+        "listOrganizationMembers": "f5f040aa86a3ac4f",
+        "listUserFollowers": "f5f040aa86a3ac4f",
+        "listUserFollowing": "f5f040aa86a3ac4f",
+        "searchCollections": "559b07f4c0f50d1b",
+        "getCollection": "89e140aea911fc58",
+        "listUserActivity": "90dac1dabfa100eb",
+        "listDailyPapers": "0937ee2e59f82e3e",
+        "searchPapers": "3e5aa920026f8392",
+        "getPaper": "ab9164fdbafeacd3",
+        "listPosts": "7a5be5e23d078153"
       }
     },
     "providers.humana_directory": {

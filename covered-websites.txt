@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,558 sites, generated 2026-12-05.
+# Every website Bowmark covers: 156,560 sites, generated 2026-12-05.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -35134,7 +35134,6 @@
 3bea52.myshopify.com	International Fire Protection	10
 3bea64-39.myshopify.com	Enhance You	10
 3beadb.myshopify.com	Glow Medispa	10
-3bears.de	3bears.de	14
 3bears.myshopify.com	3Bears	10
 3bearsprints.myshopify.com	ThreeBearsPrints	10
 3beb03.myshopify.com	Friedas Hofmanufaktur	10
@@ -54460,6 +54459,7 @@ beyondmystic.net	Beyond Mystic	6
 beyondpolish.com	beyondpolish.com	1
 beyondpositivethinking.org	Beyond Positive Thinking	6
 beyondroots.net	Beyond Roots - Afro Cuban Culture Trip Planning & Experiences	6
+beyondskate.com.au	beyondskate.com.au	14
 beyondsolar.com.au	Beyond Solar	6
 beyondsquare.co.in	Beyond Square	6
 beyondsteps.myshopify.com	Beyond Steps	10
@@ -89186,7 +89186,7 @@ hugesupplements.com	hugesupplements.com	14
 hugezone-sa.com	hugezone-sa.com	16
 huggermugger.com	huggermugger.com	14
 huggingbay.xyz	huggingbay.xyz	6
-huggingface.co	Hugging Face	32
+huggingface.co	Hugging Face	36
 hughcampbellhairgroup.com	Hugh Campbell Hair Group	6
 hughculloty.ie	Hugh Culloty, Tralee, Kerry	6
 hughesp1.myshopify.com	hughesp1	10
@@ -109615,6 +109615,7 @@ muir-way.com	muir-way.com	14
 muitacalmasports.myshopify.com	MC SPORTS	10
 mujerradiante.shop	mujerradiante.shop	14
 muji.ca	muji.ca	14
+muji.com.au	muji.com.au	14
 muji.us	MUJI USA	24
 mujiph.com	mujiph.com	10
 muk-luks.com	muk-luks.com	14
@@ -110067,7 +110068,7 @@ mxprostoreparts.com	mxprostoreparts.com	16
 mxpx-merch-arsenal.myshopify.com	MxPx Merch Arsenal	10
 mxrady.com	MxRady	6
 mxrmotorsports.myshopify.com	MXR MOTORSPORTS AUSTRALIA	10
-mxwraps.us	mxwraps.us	1
+mxwraps.us	mxwraps.us	14
 mxzegt-0w.myshopify.com	Grace & Garment	10
 my-4-tees.myshopify.com	My 4 Tees	10
 my-anime-figure.myshopify.com	My Anime Figure	10
@@ -146931,6 +146932,7 @@ trystrawberry.com	trystrawberry.com	14
 trysuna.myshopify.com	My Store	10
 trysuri.com	SURI	24
 tryuvola.com	tryuvola.com	14
+tryvamoose.com	tryvamoose.com	14
 tryvenwell.com	TryVenwell.com	10
 trywellbe.de	trywellbe.de	14
 trywellbe.hr	trywellbe.hr	14
