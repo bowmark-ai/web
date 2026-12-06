@@ -1,5 +1,5 @@
 {
-  "version": "2f1a975e6535f2462f66c74e2bcdc05b2cb2cbaa8fbb33df8bc91948f1e62783",
+  "version": "043b6f75685bacc42b107faac1123e6d712ecdf554e5678b8664938dd7af60ee",
   "units": {
     "address_validation": {
       "defs": {
@@ -15180,6 +15180,10 @@
             {
               "k": "literal",
               "v": "co.za"
+            },
+            {
+              "k": "literal",
+              "v": "co.jp"
             }
           ]
         },
@@ -15965,26 +15969,26 @@
         ]
       },
       "digests": {
-        "searchProducts": "6e62a5a28e6f6fc2",
-        "searchWholeFoods": "5a127df8bfb1f4eb",
-        "listCategoryProducts": "990542ec33c02067",
-        "suggestKeywords": "2522530ba0cca256",
-        "listBestSellerCategories": "5126271707bd1234",
-        "getProduct": "13705fdee89aa1e2",
-        "listVariations": "6ccfc6ebc0fb0ea2",
-        "listReviews": "902599cdd739debd",
-        "getReviewSummary": "744d8fc8d6c8139e",
-        "listRelatedProducts": "c42f081fd0ad254d",
-        "listBestSellers": "8ba6b61431450324",
-        "listNewReleases": "8ba6b61431450324",
-        "listMostWishedFor": "53de423900e13508",
-        "listDeals": "91e76998313c65e3",
-        "getSeller": "dc29a05c3949a655",
-        "getDeliveryEstimate": "56aab43c9daf5c16",
-        "listSellerOffers": "9d846461bb2ab56d",
-        "getCart": "c372abd979ba4b8a",
-        "addToCart": "68f9a7297f1bacf8",
-        "listOrders": "3ef466dd2a4f2640"
+        "searchProducts": "be0cd157c19bcea0",
+        "searchWholeFoods": "efe0a1077c6d7c4f",
+        "listCategoryProducts": "4ce9f410fc8ab385",
+        "suggestKeywords": "d509a00984881b09",
+        "listBestSellerCategories": "5c262ae9fbb74134",
+        "getProduct": "506a5f07a116bdf4",
+        "listVariations": "8ca710a9979288bc",
+        "listReviews": "201c19b1a3732523",
+        "getReviewSummary": "d08ca7b7e41f2340",
+        "listRelatedProducts": "b05be64ba8f8ad7a",
+        "listBestSellers": "d03de70591d4cdb9",
+        "listNewReleases": "d03de70591d4cdb9",
+        "listMostWishedFor": "e952709f4a26ac17",
+        "listDeals": "ac00e8e74de54aff",
+        "getSeller": "0a4e6c600e53b690",
+        "getDeliveryEstimate": "d018112ca91c4147",
+        "listSellerOffers": "ace9211a4f676691",
+        "getCart": "eae9e2f724769721",
+        "addToCart": "941647993007eaee",
+        "listOrders": "985fa1abe26cde61"
       }
     },
     "providers.amazon_br": {
@@ -205807,6 +205811,38 @@
             "optional": false
           }
         ],
+        "getTradeInValue": [
+          {
+            "name": "arg",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "brand",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "model",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "storageGb",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getUpgradeOffer": [
           {
             "name": "arg",
@@ -205852,17 +205888,18 @@
         ]
       },
       "digests": {
-        "findDevices": "cdcf506c12df32e0",
-        "getDevice": "4e82324ab541835e",
-        "listPlans": "9db2790244684fe7",
-        "listPrepaidPlans": "00340db348f24fe4",
-        "listHomeInternetPlans": "f8b6d896f0bd263c",
-        "listDeals": "9463c6483c45acaa",
-        "findStores": "26a787857a87f5b5",
-        "checkHomeInternetAvailability": "0472fd62f6ae864e",
-        "getUpgradeOffer": "ea4ba2480b757c0d",
-        "signup": "35f882663a718f8a",
-        "confirmSignup": "d2be783ab5c735de"
+        "findDevices": "16da9475e0543b23",
+        "getDevice": "6a217eadd9da9986",
+        "listPlans": "ffc65e9c1324a79c",
+        "listPrepaidPlans": "a39cc579dbaf5c58",
+        "listHomeInternetPlans": "b5564a9682a6262b",
+        "listDeals": "88b5576712dab184",
+        "findStores": "67dca3f84f5d4891",
+        "checkHomeInternetAvailability": "cb9e524394d4a429",
+        "getTradeInValue": "76f4f20a83c0dc64",
+        "getUpgradeOffer": "a18f4129df6134f1",
+        "signup": "dbb7e8e84a855959",
+        "confirmSignup": "4a8099fcf53b7268"
       }
     },
     "providers.tmz": {

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 2f1a975e6535f2462f66c74e2bcdc05b2cb2cbaa8fbb33df8bc91948f1e62783
-// 103 capabilities, 1099 providers, 6944 typed functions, 20 refused.
+// Manifest version: 043b6f75685bacc42b107faac1123e6d712ecdf554e5678b8664938dd7af60ee
+// 103 capabilities, 1099 providers, 6945 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -12003,7 +12003,7 @@ interface AlphavantageSignUpResult {
 
 declare namespace BowmarkProvider_amazon {
   // ── Amazon — the unit's own declarations, verbatim ──
-type AmazonMarket = "com" | "in" | "com.br" | "ca" | "co.uk" | "de" | "fr" | "com.mx" | "co.za";
+type AmazonMarket = "com" | "in" | "com.br" | "ca" | "co.uk" | "de" | "fr" | "com.mx" | "co.za" | "co.jp";
 
 interface AmazonMarketOptions {
   market?: AmazonMarket; // which Amazon store to ask; amazon.com when omitted. A product URL on another store's host selects it by itself
@@ -12032,7 +12032,7 @@ interface AmazonSearchResult {
 }
 
 // `query` is the same field as `keywords`: the runtime reads either, so the type admits either.
-// `market` picks which Amazon store: "com" (default), "in", "com.br", "ca", "co.uk", "de", "fr", "com.mx", "co.za".
+// `market` picks which Amazon store: "com" (default), "in", "com.br", "ca", "co.uk", "de", "fr", "com.mx", "co.za", "co.jp".
 type SearchProductsArgs = { market?: AmazonMarket; keywords: string; department?: string; sort?: string; priceMin?: number; priceMax?: number; brand?: string; page?: number } | { market?: AmazonMarket; query: string; department?: string; sort?: string; priceMin?: number; priceMax?: number; brand?: string; page?: number };
 
 interface SearchWholeFoodsArgs {
@@ -12042,7 +12042,7 @@ interface SearchWholeFoodsArgs {
 }
 
 interface ListCategoryProductsArgs {
-  market?: AmazonMarket; // which Amazon store: "com" (default), "in", "com.br", "ca", "co.uk", "de", "fr", "com.mx", "co.za"
+  market?: AmazonMarket; // which Amazon store: "com" (default), "in", "com.br", "ca", "co.uk", "de", "fr", "com.mx", "co.za", "co.jp"
   department: string;
   sort?: string;
   page?: number;
@@ -12064,7 +12064,7 @@ interface AmazonBestSellerCategory {
 }
 
 interface ListBestSellersArgs {
-  market?: AmazonMarket; // which Amazon store: "com" (default), "in", "com.br", "ca", "co.uk", "de", "fr", "com.mx", "co.za"
+  market?: AmazonMarket; // which Amazon store: "com" (default), "in", "com.br", "ca", "co.uk", "de", "fr", "com.mx", "co.za", "co.jp"
   department: string;
   page?: number;
 }
@@ -142970,6 +142970,15 @@ interface TmobileStoreList {
   warnings: string[];
 }
 
+interface TmobileTradeInValue {
+  brand: string;
+  model: string;
+  storageGb: number;
+  goodConditionUsd: number | null;
+  damagedConditionUsd: number | null;
+  note: string | null;
+}
+
 interface TmobileHomeInternetAvailability {
   address: string;
   status: string;
@@ -143044,6 +143053,13 @@ interface TmobileHomeInternetAvailability {
      * is a business address.
      */
     checkHomeInternetAvailability(arg: {address: string}): Promise<TmobileHomeInternetAvailability>;
+
+    /**
+     * Estimates what T-Mobile pays for a trade-in phone by driving t-mobile.com/trade-in: brand,
+     * exact model name as the site spells it (e.g. "iPhone 15 Pro"), and storage in GB. Returns
+     * the good-condition and damaged-condition estimates for any colour and carrier.
+     */
+    getTradeInValue(arg: {brand: string, model: string, storageGb: number}): Promise<TmobileTradeInValue>;
 
     /**
      * Reads one t-mobile.com device page's own pricing call (list price, monthly financing, and

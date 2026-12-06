@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 2f1a975e6535f2462f66c74e2bcdc05b2cb2cbaa8fbb33df8bc91948f1e62783
-# 103 capabilities, 1099 providers, 6916 typed functions, 20 refused.
+# Manifest version: 043b6f75685bacc42b107faac1123e6d712ecdf554e5678b8664938dd7af60ee
+# 103 capabilities, 1099 providers, 6917 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -7430,7 +7430,7 @@ class Prv_alphavantage_AlphavantageSignUpResult_Out(TypedDict):
     message: str
 
 class Prv_amazon_SearchProductsArgs_u0_In(TypedDict):
-    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"]]
+    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"]]
     keywords: str
     department: NotRequired[str]
     sort: NotRequired[str]
@@ -7440,7 +7440,7 @@ class Prv_amazon_SearchProductsArgs_u0_In(TypedDict):
     page: NotRequired[float]
 
 class Prv_amazon_SearchProductsArgs_u1_In(TypedDict):
-    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"]]
+    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"]]
     query: str
     department: NotRequired[str]
     sort: NotRequired[str]
@@ -7472,7 +7472,7 @@ class Prv_amazon_SearchWholeFoodsArgs_In(TypedDict):
     page: NotRequired[float]
 
 class Prv_amazon_ListCategoryProductsArgs_In(TypedDict):
-    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"]]
+    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"]]
     department: str
     sort: NotRequired[str]
     page: NotRequired[float]
@@ -7483,7 +7483,7 @@ class Prv_amazon_AmazonCategoryListing_Out(TypedDict):
     products: list[Prv_amazon_AmazonProduct_Out]
 
 class Prv_amazon_AmazonMarketOptions_In(TypedDict):
-    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"]]
+    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"]]
 
 class Prv_amazon_AmazonKeywordSuggestion_Out(TypedDict):
     value: str
@@ -7581,7 +7581,7 @@ class Prv_amazon_AmazonRelatedProduct_Out(TypedDict):
     ratingCount: float | None
 
 class Prv_amazon_ListBestSellersArgs_In(TypedDict):
-    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"]]
+    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"]]
     department: str
     page: NotRequired[float]
 
@@ -7665,7 +7665,7 @@ class Prv_amazon_AmazonSellerOffer_Out(TypedDict):
 
 class Prv_amazon_getCart_opts_In(TypedDict):
     connection: NotRequired[str]
-    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"]]
+    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"]]
 
 class Prv_amazon_AmazonCart_Out(TypedDict):
     itemCount: float
@@ -7712,7 +7712,7 @@ class Prv_amazon_addToCart_asinOrUrl_u3_In(TypedDict):
 
 class Prv_amazon_addToCart_opts_In(TypedDict):
     connection: NotRequired[str]
-    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"]]
+    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"]]
 
 class Prv_amazon_listOrders_args_In(TypedDict):
     limit: NotRequired[float]
@@ -93952,6 +93952,19 @@ class Prv_tmobile_TmobileHomeInternetAvailability_Out(TypedDict):
     liteEligible: bool | None
     businessAddress: bool | None
 
+class Prv_tmobile_getTradeInValue_arg_In(TypedDict):
+    brand: str
+    model: str
+    storageGb: float
+
+class Prv_tmobile_TmobileTradeInValue_Out(TypedDict):
+    brand: str
+    model: str
+    storageGb: float
+    goodConditionUsd: float | None
+    damagedConditionUsd: float | None
+    note: str | None
+
 class Prv_tmobile_getUpgradeOffer_arg_In(TypedDict):
     devicePath: str
     tradeInModel: NotRequired[str]
@@ -155298,6 +155311,12 @@ class Prv_tmobile(Protocol):
         into t-mobile.com/home-internet and reading the page's own address check: the
         eligibility status and code, the plan categories the address is eligible for or
         waitlisted on, and whether it is a business address.
+        """
+
+    async def getTradeInValue(self, arg: Prv_tmobile_getTradeInValue_arg_In, /) -> Prv_tmobile_TmobileTradeInValue_Out:
+        """Estimates what T-Mobile pays for a trade-in phone by driving t-mobile.com/trade-in:
+        brand, exact model name as the site spells it (e.g. "iPhone 15 Pro"), and storage in GB.
+        Returns the good-condition and damaged-condition estimates for any colour and carrier.
         """
 
     async def getUpgradeOffer(self, arg: Prv_tmobile_getUpgradeOffer_arg_In, /) -> Prv_tmobile_TmobileUpgradeOffer_Out:
