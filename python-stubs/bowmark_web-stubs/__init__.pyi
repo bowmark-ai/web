@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c4726d92cbd69ceb027b54dda570854773c56307023af450d2345853fa9c337f
-# 103 capabilities, 1102 providers, 6927 typed functions, 20 refused.
+# Manifest version: 12c664047eb87385f039acb59f7d7d053cc1662bf0736b7bd77a14feea5866d8
+# 103 capabilities, 1102 providers, 6930 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -60519,6 +60519,18 @@ class Prv_marketplace_visualstudio_marketplaceSearchResult_Out(TypedDict):
     averageRating: float | None
     ratingCount: float
 
+class Prv_marketwatch_ListArticlesArgs_In(TypedDict):
+    section: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_marketwatch_ArticleRow_Out(TypedDict):
+    title: str
+    url: str
+    summary: str | None
+    author: str | None
+    publishedEt: str | None
+    source: str
+
 class Prv_marketwatch_ListHeadlinesArgs_In(TypedDict):
     feed: NotRequired[Literal["topstories"] | Literal["realtimeheadlines"] | Literal["marketpulse"] | Literal["bulletins"]]
     limit: NotRequired[float]
@@ -65601,6 +65613,23 @@ class Prv_newsweek_NewsweekStory_Out(TypedDict):
     url: str
     summary: str | None
     publishedAt: str | None
+
+class Prv_newsweek_NewsweekTopicArgs_In(TypedDict):
+    slug: str
+    page: NotRequired[float]
+
+class Prv_newsweek_NewsweekTopic_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    stories: list[Prv_newsweek_NewsweekStory_Out]
+
+class Prv_newsweek_NewsweekSearchArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+
+class Prv_newsweek_NewsweekSearchResult_Out(TypedDict):
+    stories: list[Prv_newsweek_NewsweekStory_Out]
 
 class Prv_newyorkpost_NypostHeadlines_Out(TypedDict):
     headlines: list[Prv_newyorkpost_NypostStory_Out]
@@ -139488,6 +139517,11 @@ class Prv_marketwatch(Protocol):
     not yet built.
     """
 
+    async def listArticles(self, args: Prv_marketwatch_ListArticlesArgs_In, /) -> list[Prv_marketwatch_ArticleRow_Out]:
+        """Lists the articles on one MarketWatch section front, newest first, with headline, URL,
+        byline and time — the finder for getArticle.
+        """
+
     async def listHeadlines(self, args: Prv_marketwatch_ListHeadlinesArgs_In, /) -> list[Prv_marketwatch_Headline_Out]:
         """Lists MarketWatch's latest headlines from a named feed (top stories, real-time
         headlines, market pulse, bulletins) with title, link, summary and publish time.
@@ -141933,6 +141967,17 @@ class Prv_newsweek(Protocol):
 
     async def listLatestNews(self, args: Prv_newsweek_NewsweekLatestArgs_In, /) -> Prv_newsweek_NewsweekLatestNews_Out:
         """Lists Newsweek's latest stories, newest first."""
+
+    async def getTopic(self, args: Prv_newsweek_NewsweekTopicArgs_In, /) -> Prv_newsweek_NewsweekTopic_Out:
+        """Returns one Newsweek topic page (/topic/<slug>, e.g. donald-trump): its name and the
+        article cards on that page, page 1 by default.
+        """
+
+    async def searchArticles(self, args: Prv_newsweek_NewsweekSearchArgs_In, /) -> Prv_newsweek_NewsweekSearchResult_Out:
+        """Finds recent Newsweek headlines containing every word you give (word starts, no
+        substring), newest first. Searches only the newest ~170 articles in Newsweek's
+        Google-News feed; older articles are not searched.
+        """
 
 class Prv_newyorkpost(Protocol):
     """New York Post's news, read logged out: headlines, sections, search, articles,

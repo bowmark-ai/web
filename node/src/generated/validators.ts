@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: c4726d92cbd69ceb027b54dda570854773c56307023af450d2345853fa9c337f
-// 6927 checked, 20 unchecked.
+// Manifest version: 12c664047eb87385f039acb59f7d7d053cc1662bf0736b7bd77a14feea5866d8
+// 6930 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "c4726d92cbd69ceb027b54dda570854773c56307023af450d2345853fa9c337f",
+  "version": "12c664047eb87385f039acb59f7d7d053cc1662bf0736b7bd77a14feea5866d8",
   "units": {
     "address_validation": {
       "defs": {
@@ -131916,6 +131916,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "ListArticlesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "section",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "ListHeadlinesArgs": {
           "k": "object",
           "props": [
@@ -131970,6 +131989,16 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "listArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListArticlesArgs"
+            },
+            "optional": false
+          }
+        ],
         "listHeadlines": [
           {
             "name": "args",
@@ -132002,9 +132031,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listHeadlines": "3e41e3d63dbc981a",
-        "getQuote": "6c5396e8449c2ba4",
-        "listQuotes": "c85372360843c293"
+        "listArticles": "246045b4d7c2bb99",
+        "listHeadlines": "4262f28897cb0744",
+        "getQuote": "9466bcd2767d0c1d",
+        "listQuotes": "d69526a876eb7cb0"
       }
     },
     "providers.marks": {
@@ -143768,6 +143798,44 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "NewsweekSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "NewsweekTopicArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -143789,11 +143857,33 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "getTopic": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "NewsweekTopicArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "NewsweekSearchArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "getArticle": "98c8e6feba34bc1e",
-        "listLatestNews": "ed51a88930c358d6"
+        "getArticle": "93a686435c806ed3",
+        "listLatestNews": "7f04caaaa783aaff",
+        "getTopic": "bd5c58daeae406b5",
+        "searchArticles": "b459691a1ed60e63"
       }
     },
     "providers.newyorkpost": {

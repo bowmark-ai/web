@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,228 sites, generated 2026-12-06.
+# Every website Bowmark covers and the functions it has: 157,241 sites, generated 2026-12-06.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -50,7 +50,6 @@
 = 042ed66f directory_stats#fc4ff621 fetch#b9a9ff29 get_content#3203aee3 get_provider#60372813 list_categories#dc922584 search#c630d5e9 search_content#3385c3a7 search_providers#7407525a similar_providers#7a5f4b1f site_guide#fc4ff621
 = 044c2e86 getLot searchLots
 = 04607aef getPreorderMenu listPickupSlots
-= 0465a3e1 getQuote listHeadlines listQuotes
 = 047590ea analyze_token_risk#f035ea0d api_get#776f8dec cancel_job#a4a0efe1 check_domain#20b5b01a check_scam#b36ce12d decode_xrpl#9ef6966e delete_note#56ba2d57 describe_bot_activity#f2261cbb explain_result_code#fce19465 find_arb_pairs#f035ea0d find_sandwich_attacks#8142a2d9 find_snipers#1046bd25 find_wallets#0fbd5fe8 fund_testnet_account#73f6007b get_account_ancestry#f303696b get_account_info#b36ce12d get_account_nfts#b36ce12d get_account_objects#40a72837 get_account_transactions#8c4eac38 get_account_trustlines#6845db7d get_amm_pools#ce2f1c30 get_api_docs#13173235 get_cex_cashouts#727b363f get_creator_activity#f035ea0d get_crypto_market#4f6dc343 get_escrows#237e3149 get_exit_liquidity#561ee877 get_fear_greed_index#cba54f13 get_frozen_lines#f035ea0d get_funding_rates#b74ef83e get_global_stats#a6449078 get_holder_clusters#d12fa798 get_holder_cohorts#32240b0c get_holder_graph#795fc437 get_holder_overlap#70174ce0 get_holders#5f746e5e get_issuer_actions#7bfcc90e get_job#2d6d9071 get_liquidations#31c29a90 get_lp_positions#b36ce12d get_macro_indicators#2c3d6857 get_network_activity#7c0cb54e get_new_launches#f2fc5a0a get_news#91fb61d1 get_nft_activity#00e36af6 get_nft_collection#f6848890 get_nft_offers#b36ce12d get_offramp#f2261cbb get_ohlc#eb566c63 get_oracle_prices#72f9cbce get_orderbook#25bbc0ed get_payment_flows#727b363f get_prediction_markets#6af1bdf3 get_protocol_rules#2d3c1292 get_related_projects#f035ea0d get_social_mentions#bba4d940 get_swap_quote#f1d4cf41 get_testnet#a6449078 get_token#62eb75af get_token_analytics#f035ea0d get_token_flow#f035ea0d get_token_pairs#f035ea0d get_tokens_by_category#1268c0de get_top_movers#ab48d148 get_top_traders#6f3af4f5 get_trade_brief#64e3e486 get_trader_rotations#78e8c050 get_trades#f1b683c5 get_transaction#9aa8b3ed get_trending_tokens#c8bf46c6 get_validators#06f2c2f8 get_wallet_pnl#b36ce12d get_wallet_risk#b36ce12d get_wash_trading#b24fb37f get_whale_activity#21e547fe get_xrp_distribution#13bfe2cd identify_token_operator#f035ea0d identify_wallet_owner#153d88b4 pick_giveaway_winners#e5b31db6 recall_notes#641d61df run_script#75110fea save_note#fce3d977 scan_tweet_addresses#d148986d search_forum_posts#f8cee852 search_rippled_source#b66185ee search_tokens#d75fc3cb search_x#2f0bdf1b search_xrpl_docs#de59a984 xrpl_command#3bad0ae7
 = 0476c260 getFond searchFonds
 = 04e4243b get_product#1a87d403 get_product_reviews#67c9bff0 get_products#0fafc767 search_product_analogs#35b4ee04 search_products#f4fcd250 submit_request_summary#8cf0b238
@@ -1763,6 +1762,7 @@
 = 909cfd87 auth_complete#b027a7a6 auth_start#4db43520 card_collect_v1#da44542b card_enter#da44542b card_task_start#9de37e13 deal_claim#2584dac6 environment_prepare#da44542b feedback_send#e3d00b8e user_details_clear#fc0a20da user_details_save#82780537
 = 90a9f2ea bike_finder_quiz#863870bd find_stores#5b8d35a8 search_products#b84a4dcb
 = 90ad77a7 storefront_cart_link_create#46b5c3c6 storefront_categories#6174cb6d storefront_product_details#9f9c15b4 storefront_products_search#4e965d0e storefront_resolve_store#f88c9c76 storefront_stores_list#ae46dd78 storefront_user_profile#fe90370d
+= 90c4b381 getQuote listArticles listHeadlines listQuotes
 = 90d9081f get_hotel#27c814c8 search_hotels#c411aa1d
 = 90dc83cb getTicketPrice
 = 90dd4e5e compare_homes#6d195be3 get_area_guide#2a5496e1 get_home#d50b25b0 search_homes#bd6f09d7
@@ -1944,6 +1944,7 @@
 = 9f9f9d4e domain_availability_check#8ad84367
 = 9fa6bfcf ask_site#0157756c find_case_studies#c4a05ce5 get_service_details#155bf931 list_services#c4650a5a
 = 9fc4adb6 get_provider#fb03e694 get_provider_plan#b2e51be1 get_yab#8226d985 list_provider_plans#b5e7f3b1 list_providers#6dbf6c92 list_yabs#e953442b
+= 9fca2fa8 getArticle getTopic listLatestNews searchArticles
 = 9fe94bcf find_showrooms_near#47bfee6f get_product#a194bd5d list_categories#99a82ecf search_products#96460784
 = 9ff596c3 get_page#4a9bc066 list_themes#daea6ffc search_site#c64bdc11
 = 9ffa9674 addToCart bookItems findOperator getAvailability getAvailabilityCalendar getBookingForm getCart getItem getMyBookings getOperator listCategories listGiftCertificates listItems updateCart
@@ -2732,7 +2733,6 @@
 = e52f57df create-loan-quote#3fe31f63 get-loan-offers#e9415c64 tarif-loan#384797ef tarif-voyage#89e75f3e
 = e52f66f6 billiger_categories#c7b92377 billiger_product_offers#9dbcc6c3 billiger_search#def60fe2 billiger_suggest#172d0303
 = e546e50b create_checkout#eaec9dfd get_checkout#635df1c4 list_products#daea6ffc read_page#e842e3f3 search_pages#a453b59c site_info#daea6ffc
-= e5503086 getArticle listLatestNews
 = e5570526 ask_tax_question#812f7594 compare_filing_costs#b54e5520 connect_with_expert#00811eb9 estimate_taxes#04c487a2 explain_tax_document#cdab7df8 find_interview_topic#274dde7d tax_deadlines#34fb2f6c tax_document_checklist#60b7f194
 = e56ae667 findCitiesByZip findEddmRoutes findPostOffices findZipsByCityState getInternationalRate getPostOfficeDetails getPriceList getRate getServiceAlerts listStoreProducts lookupZipByAddress searchFaq trackPackage
 = e5ad66c9 find_teachers#bb559d1c get_my_learning_context#a1a2d7c1 get_my_learning_profile#daea6ffc load_teacher#d1d50db6 record_qa_assessment#15c3eef7 update_my_learning_profile#d01878a8
@@ -50569,6 +50569,7 @@ amos-flava-barbeque-sauce.myshopify.com	a9af6443
 amosebundle.myshopify.com	61e64875
 amoseeds.com	4479a458
 amoseeds.it	da39a3ee
+amoslighting.co.uk	da39a3ee
 amote.app	4479a458
 amotopart.com	4479a458
 amouage.com	134ddf07
@@ -52828,6 +52829,7 @@ artisansbench.com	da39a3ee
 artisansofmtdora.myshopify.com	a9af6443
 artisanssantacruz.com	da39a3ee
 artisantg.com	0f593c30
+artisantilecompany.co.uk	da39a3ee
 artisanvaporcompany.com	bb34c1bd
 artisav-house.myshopify.com	a9af6443
 artisbetter.com	4479a458
@@ -55680,6 +55682,7 @@ barrettblade777.myshopify.com	a9af6443
 barretts-christmas-tree-farm.myshopify.com	a9af6443
 barrie-colts.myshopify.com	a9af6443
 barriebotox.myshopify.com	a9af6443
+barrierbossusa.com	da39a3ee
 barrierjackets.com	bb34c1bd
 barringtonhousecigars.com	bb34c1bd
 barrio-queen-mercado.myshopify.com	a9af6443
@@ -56488,7 +56491,6 @@ beautylia.store	bb34c1bd
 beautymarket.ma	37007769
 beautymastermind.myshopify.com	a9af6443
 beautymasterz.myshopify.com	a9af6443
-beautynetkorea.com	da39a3ee
 beautynewstore.myshopify.com	a9af6443
 beautynx.com	a9af6443
 beautyofjoseon.com	134ddf07
@@ -58615,6 +58617,7 @@ blacksheepapperal.myshopify.com	a9af6443
 blacksheepcoffee.co.uk	4479a458
 blacksheepcoffee2020.myshopify.com	a9af6443
 blacksheepskateshop.com	37007769
+blacksheepstore.co.uk	da39a3ee
 blacksheepstudiosnj.myshopify.com	a9af6443
 blacksheepwools.com	da39a3ee
 blacksmith-cycle.myshopify.com	a9af6443
@@ -63775,6 +63778,7 @@ carthook.com	4479a458
 carthusia.it	bb34c1bd
 cartinlife.myshopify.com	a9af6443
 cartme-2.myshopify.com	61e64875
+cartoleriavarzi.com	da39a3ee
 cartooncollections.myshopify.com	a9af6443
 cartoonsfordemocracy.myshopify.com	a9af6443
 cartop.myshopify.com	a9af6443
@@ -73721,6 +73725,7 @@ dockerills.myshopify.com	a9af6443
 dockers.cl	da39a3ee
 dockers.com	4479a458
 docketnexus.com	55b1e456
+docklandet.co.uk	da39a3ee
 docklandet.com	4479a458
 docklandet.de	4479a458
 docklandet.es	da39a3ee
@@ -73906,7 +73911,6 @@ dolphinlifts.co.uk	bb34c1bd
 dolphinstartemple.org	bb34c1bd
 doma-lifestyle.myshopify.com	a9af6443
 doma.xyz	652e5e86
-domaedoll.com	48b8cb2b
 domahomefurnishings.com	bb34c1bd
 domain-forward.com	da39a3ee
 domaincoasters.com	da39a3ee
@@ -77271,7 +77275,6 @@ embarouge.in	da39a3ee
 embassylondon.co.uk	37007769
 embe-company.myshopify.com	a9af6443
 embed-products-in-blog.myshopify.com	61e64875
-embelleze.com	4479a458
 embellish-away.myshopify.com	a9af6443
 embellishgift.myshopify.com	a9af6443
 ember-wax.myshopify.com	61e64875
@@ -84131,6 +84134,7 @@ g8ma5e-fg.myshopify.com	a9af6443
 ga-collectibles.myshopify.com	a9af6443
 ga.gov	490d19c3
 gaa-museum-shop.myshopify.com	a9af6443
+gaacal.com	da39a3ee
 gaahleri.com	4479a458
 gaala.com	37007769
 gaastrastore.com	4479a458
@@ -84204,6 +84208,7 @@ gadgetwear.co.uk	4479a458
 gadgetworld.co.ke	bb34c1bd
 gaelhillion.myshopify.com	a9af6443
 gaelle.it	4479a458
+gafascanarias.com	da39a3ee
 gafasdeoptica.com	4479a458
 gaffgaff-2.myshopify.com	a9af6443
 gaffincreative.com	bb34c1bd
@@ -90990,6 +90995,7 @@ hipcjewelbox.com	bb34c1bd
 hipeac.net	65e4cc62
 hipettos.com	4479a458
 hiphip.ro	4479a458
+hiphopbling.com	da39a3ee
 hiphopbooks.com	a9af6443
 hiphopdrumsamples.myshopify.com	a9af6443
 hiphoplebt.myshopify.com	a9af6443
@@ -106087,6 +106093,7 @@ lux.mx	4479a458
 luxadorn.com	bb34c1bd
 luxah.com.au	bb34c1bd
 luxalgo.com	4e9716f0
+luxarmonie.com	da39a3ee
 luxarmy.store	4479a458
 luxarva.de	da39a3ee
 luxbeautibylashay.myshopify.com	a9af6443
@@ -107971,7 +107978,7 @@ marketstash.myshopify.com	61e64875
 marketstreetnorth.myshopify.com	a9af6443
 markettaiwan.com.tw	4479a458
 markettamerch.myshopify.com	a9af6443
-marketwatch.com	0465a3e1
+marketwatch.com	90c4b381
 markgempage.myshopify.com	61e64875
 markharrod.com	bb34c1bd
 markhayes.com	bb34c1bd
@@ -109319,6 +109326,7 @@ megirl.com	da39a3ee
 megjewels.myshopify.com	a9af6443
 meglachef.myshopify.com	a9af6443
 megmedius.com	bb34c1bd
+megnificent.co	da39a3ee
 megshops-canada.myshopify.com	a9af6443
 megturney.myshopify.com	a9af6443
 meguiars.co.za	bb34c1bd
@@ -110804,6 +110812,7 @@ ministryprinting.com	bb34c1bd
 ministrytoyouth.myshopify.com	a9af6443
 minitruckimports.com	bb34c1bd
 miniverse.pl	4479a458
+miniversos.pt	da39a3ee
 miniwesst.com	4479a458
 minizayn.pk	4479a458
 minkchair-fosi.myshopify.com	a9af6443
@@ -112382,6 +112391,7 @@ mother-of-merch.myshopify.com	a9af6443
 mother-sheep-organics.myshopify.com	a9af6443
 motherboard.lk	bb34c1bd
 mothercare.com.cy	bb34c1bd
+mothercare.com.my	da39a3ee
 mothercharm.myshopify.com	a9af6443
 motherdaughtersoaps.myshopify.com	a9af6443
 motherdenim.com	4479a458
@@ -115740,7 +115750,7 @@ newsongshop.myshopify.com	a9af6443
 newstandardelite.myshopify.com	a9af6443
 newsunshinetanning.com	bb34c1bd
 newsvips.com	da39a3ee
-newsweek.com	e5503086
+newsweek.com	9fca2fa8
 newt.net	d0597f9e
 newtechireland.com	bb34c1bd
 newton-microbial-laboratory.myshopify.com	a9af6443
@@ -117713,6 +117723,7 @@ ocean-mist-matunuck-ri.myshopify.com	a9af6443
 ocean163.myshopify.com	a9af6443
 ocean67.com	da39a3ee
 oceanairuk.com	8b50d914
+oceanandearth.com.au	da39a3ee
 oceanbeachbrands.myshopify.com	a9af6443
 oceanblissjourneys.com	bb34c1bd
 oceanbottle.co	4479a458
@@ -132724,6 +132735,7 @@ scentworku.com	4479a458
 scepterpublishers.org	4479a458
 scfhardware.co.uk	bb34c1bd
 scgarageworks.com	bb34c1bd
+schaefchen.at	da39a3ee
 schaferssmokedfish.com	bb34c1bd
 schaffer-the-darklord.myshopify.com	a9af6443
 schalling.se	bb34c1bd
@@ -141203,6 +141215,7 @@ succulentsbox.com	37007769
 succulentsdepot.com	4479a458
 such-such.myshopify.com	a9af6443
 suckadelic.myshopify.com	a9af6443
+sucofindo.co.id	da39a3ee
 sucray.ca	a9af6443
 sucray.com	a9af6443
 sucreabeille.com	4479a458

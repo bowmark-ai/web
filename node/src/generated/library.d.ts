@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c4726d92cbd69ceb027b54dda570854773c56307023af450d2345853fa9c337f
-// 103 capabilities, 1102 providers, 6955 typed functions, 20 refused.
+// Manifest version: 12c664047eb87385f039acb59f7d7d053cc1662bf0736b7bd77a14feea5866d8
+// 103 capabilities, 1102 providers, 6958 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -92861,6 +92861,20 @@ interface marketplaceSearchResult {
 
 declare namespace BowmarkProvider_marketwatch {
   // ── MarketWatch — the unit's own declarations, verbatim ──
+interface ArticleRow {
+  title: string;
+  url: string;
+  summary: string | null;
+  author: string | null;
+  publishedEt: string | null;
+  source: string;
+}
+
+interface ListArticlesArgs {
+  section?: string; // Section path on marketwatch.com; default "markets".
+  limit?: number; // Max rows; default 50.
+}
+
 interface Headline {
   title: string;
   url: string;
@@ -92901,6 +92915,12 @@ interface ListQuotesArgs {
    * yet built.
    */
   interface Unit {
+    /**
+     * Lists the articles on one MarketWatch section front, newest first, with headline, URL,
+     * byline and time — the finder for getArticle.
+     */
+    listArticles(args: ListArticlesArgs): Promise<ArticleRow[]>;
+
     /**
      * Lists MarketWatch's latest headlines from a named feed (top stories, real-time headlines,
      * market pulse, bulletins) with title, link, summary and publish time.
@@ -100960,6 +100980,27 @@ interface NewsweekLatestArgs {
   limit?: number;
 }
 
+interface NewsweekSearchArgs {
+  query: string;
+  limit?: number;
+}
+
+interface NewsweekSearchResult {
+  stories: NewsweekStory[];
+}
+
+interface NewsweekTopicArgs {
+  slug: string;
+  page?: number;
+}
+
+interface NewsweekTopic {
+  slug: string;
+  name: string;
+  url: string;
+  stories: NewsweekStory[];
+}
+
   /**
    * Newsweek news — latest stories, full article text, sections, topics, authors, rankings and
    * comments — article text and the latest-news feed built; the rest queued.
@@ -100970,6 +101011,19 @@ interface NewsweekLatestArgs {
 
     /** Lists Newsweek's latest stories, newest first. */
     listLatestNews(args: NewsweekLatestArgs): Promise<NewsweekLatestNews>;
+
+    /**
+     * Returns one Newsweek topic page (/topic/<slug>, e.g. donald-trump): its name and the article
+     * cards on that page, page 1 by default.
+     */
+    getTopic(args: NewsweekTopicArgs): Promise<NewsweekTopic>;
+
+    /**
+     * Finds recent Newsweek headlines containing every word you give (word starts, no substring),
+     * newest first. Searches only the newest ~170 articles in Newsweek's Google-News feed; older
+     * articles are not searched.
+     */
+    searchArticles(args: NewsweekSearchArgs): Promise<NewsweekSearchResult>;
   }
 }
 
