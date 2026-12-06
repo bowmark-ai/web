@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 157,302 sites, generated 2026-12-06.
+# Every website Bowmark covers: 157,307 sites, generated 2026-12-06.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -55212,6 +55212,7 @@ birdymerch.myshopify.com	Birdy Merch	10
 birgittaskoek.myshopify.com	birgittaskoek	10
 birgitte-tan.myshopify.com	Birgitte Tan	10
 birgublue.com	Birgu Blue Rendez-Vous Malta	6
+birite.com.au	birite.com.au	14
 birjob.com	birjob.com	15
 birkenstock.com.au	birkenstock.com.au	14
 birkenstock.in	birkenstock.in	14
@@ -62395,6 +62396,7 @@ chez-sylva.myshopify.com	CHEZ SYLVA	10
 chezathome.myshopify.com	Chez Foushee Restaurant & Bar	10
 chezjeanclaudepatisserie.com.au	Chez Jean-Claude Patisserie	6
 chhabra555.com	chhabra555.com	14
+chhajedgarden.com	chhajedgarden.com	14
 chhappanbhog.com	ChhappanBhog	6
 chhs-books-online.myshopify.com	CHHS Books Online	10
 chhspc.myshopify.com	CHHS P&C Uniform Shop	10
@@ -64861,6 +64863,7 @@ confederate-motorcycles.myshopify.com	Confederate Motorcycles	10
 confessions-of-a-traitor.myshopify.com	Confessions Of A Traitor	10
 confetti-kids-setx.myshopify.com	Confetti Kids	10
 confettiflair.com	Confetti Flair	6
+confettigifts.in	confettigifts.in	14
 confettilondon.co.uk	Confetti London	6
 confia.net.br	confia.net.br	10
 confident-woman-merch.myshopify.com	Confident Woman Co. Shop	10
@@ -71928,6 +71931,7 @@ dubruitdanslacuisine.fr	dubruitdanslacuisine.fr	1
 dubstepworld.com	dubstepworld.com	14
 dubtraprecords.myshopify.com	Dubtrap Records	10
 dubunne-day-spa.myshopify.com	DuBunne Day Spa	10
+dubuypk.com	dubuypk.com	14
 duccio.co.uk	Duccio	6
 ducett.myshopify.com	DUCETT	10
 ducfarm.ro	ducfarm.ro	1
@@ -72449,6 +72453,7 @@ eaglewools.com.au	Eagle Wools	6
 ealwero.com	ealwero.com	14
 eam-shop.myshopify.com	EAM Shop	10
 eamonharrington.myshopify.com	eamon harrington	10
+eamtijewelry.com	eamtijewelry.com	14
 eanbe01.myshopify.com	Eanbe	8
 eangee.com	Eangee Products	6
 eap-heat-2.myshopify.com	EAP Heat	10
@@ -72870,6 +72875,7 @@ echocommunity.myshopify.com	Echo Community	10
 echoes-store.myshopify.com	Echoes Store	10
 echoesintheattic.myshopify.com	ECHOES in the attic	10
 echoloungedallas.myshopify.com	Echo Lounge Dallas Merch Store	10
+echome.it	echome.it	14
 echoneutra.com	echoneutra.com	14
 echosofantiquity.com	echosofantiquity.com	14
 echostoneholds.com	Echo Stone Holds	6
@@ -77596,7 +77602,7 @@ feelits.com	feelits.com	14
 feelreformed.com	feelreformed.com	14
 feelthepemf.myshopify.com	FEELthePEMF	10
 feelthiskincare.com	Feel This	6
-feelworld.ltd	feelworld.ltd	1
+feelworld.ltd	feelworld.ltd	14
 feelyou.eu	feelyou.eu	14
 feenturm.de	feenturm.de	14
 feestartikelen.nl	feestartikelen.nl	14
@@ -80384,7 +80390,7 @@ frfr.myshopify.com	Coaching for Calm and Confidence, with Dr. Brigette A. Erwin	
 frictionlabs.myshopify.com	Friction Labs	10
 frida-hallqvist.myshopify.com	Frida Hallqvist	10
 frida-sweden.myshopify.com	Frida Sweden	10
-frida.com	Frida | The fuss stops here.	11
+frida.com	Frida | The fuss stops here.	24
 fridas-wollhaus.de	fridas-wollhaus.de	14
 fridastore.com.ar	fridastore.com.ar	8
 friday-flowers-gilroy.myshopify.com	Friday Flowers Gilroy	10
@@ -88848,6 +88854,7 @@ hookandirons.myshopify.com	Hook & Irons Co.	10
 hookbone.myshopify.com	HOOKBONE	10
 hooke.com	hooke.com	16
 hooked-coolers.myshopify.com	Hooked Coolers	10
+hookedonpickin.com	hookedonpickin.com	14
 hookok.com	Hookok	6
 hooksinker.myshopify.com	Hook Sinker	10
 hooksounds.com	hooksounds.com	10
@@ -89660,7 +89667,6 @@ huntley-berry-farm.myshopify.com	Huntley Berry Farm	10
 huntproof.myshopify.com	Goltine	10
 huntsmansavilerow.com	huntsmansavilerow.com	16
 huntsportsmerch.myshopify.com	Hunt Sports Merch	10
-huntthenight.com.au	huntthenight.com.au	16
 huntwalletshop.myshopify.com	HUNTwallet	10
 hunza-valley-beverages.myshopify.com	Hunza Valley Beverages	10
 hunzag.com	hunzag.com	14
@@ -90982,7 +90988,7 @@ indianasset.com	Indian Asset	6
 indiandcold.com	indiandcold.com	14
 indiandigitizer.com	Indian Digitizer Flat-rate Custom Embroidery Digitizing & Vectorization with qui	6
 indianelegance.in	indianelegance.in	14
-indianewsnetwork.com	indianewsnetwork.com	7
+indianewsnetwork.com	indianewsnetwork.com	56
 indianfolkart.org	International Indian Folk Art Gallery	6
 indiangoods.shop	indiangoods.shop	14
 indianhandloomsandtextile.com	indianhandloomsandtextile.com	16
@@ -101472,7 +101478,6 @@ livebearded.com	livebearded.com	16
 livebeauty.in	livebeauty.in	14
 livebest.info	LiveBest	6
 livebustimes.org	livebustimes.org	5
-livechat-integrations.com	livechat-integrations.com	10
 livecoins.com.br	livecoins.com.br	5
 liveconferences.com	Hand Therapy Education LiveConferences.com	6
 liveconformdie.myshopify.com	liveconformdie	10
@@ -104884,7 +104889,6 @@ marinskincare.com	marinskincare.com	14
 marinsupply.myshopify.com	Marin Supply	10
 marintransit.myshopify.com	marintransit	10
 mario-tarantino-photography-shop.myshopify.com	Mario Tarantino Photography	10
-mariobadescu.com	mariobadescu.com	14
 mariocruzstudio.myshopify.com	mariocruzstudio	10
 marionberriesbaseball.myshopify.com	Marion Berries Baseball	10
 marionblackwood.myshopify.com	Marion Blackwood	10
@@ -109713,7 +109717,7 @@ mqs.co.uk	mqs.co.uk	14
 mquan-studio.myshopify.com	MQuan Studio	10
 mr-bara-02.myshopify.com	mr.bara-02	10
 mr-beam.org	mr-beam.org	14
-mr-blue.com	mr-blue.com	1
+mr-blue.com	mr-blue.com	16
 mr-bones-pumpkin-patch.myshopify.com	Mr. Bones Pumpkin Patch	10
 mr-bounty.com	mr-bounty.com	16
 mr-brog.myshopify.com	Mr. Brog	10
@@ -110322,6 +110326,7 @@ musicncamera.com	Music N Camera	6
 musicnotesplay.com	Sheet Music for All Levels Piano, Guitar, Vocal, and More	6
 musicnuts.sg	Musicnuts	4
 musicolor-method.myshopify.com	Musicolor Method	10
+musiconvinyl.com	musiconvinyl.com	14
 musicoshirt.myshopify.com	Musico T-Shirts Shop	10
 musicplaza.com	musicplaza.com	16
 musicradiocreative.com	musicradiocreative.com	14
@@ -126986,6 +126991,7 @@ rocobourbon.com	Roco Bourbon	6
 rococo-floral.myshopify.com	Rococo Floral co.	10
 rocoparts.de	rocoparts.de	1
 rocorescue.com	Roco Rescue	6
+rocos.ro	rocos.ro	14
 rocoshop.hu	rocoshop.hu	1
 rocquette-cider-online.myshopify.com	Rocquette Cider Online	10
 rocskincare.com	rocskincare.com	14
@@ -138548,7 +138554,6 @@ sunoph.com	Sunshine Ophthalmic	6
 sunora-bacanora.myshopify.com	Sunora Bacanora	10
 sunpan.com	sunpan.com	14
 sunpower-australia.myshopify.com	SunPower	10
-sunprotectionclothing.co.uk	sunprotectionclothing.co.uk	14
 sunrafashion.com	Hangzhou Sunra Fashion Co.,Ltd	6
 sunrentalcenter.com	Sun Rental Center	6
 sunres.myshopify.com	Sunres	10
@@ -139128,7 +139133,6 @@ swag.golf	swag.golf	16
 swagandtassel.com	Swag And Tassel	6
 swagbucks.com	Swagbucks	2
 swagg-boutique-llc.myshopify.com	Swagg Boutique	10
-swagiwear.com	swagiwear.com	14
 swagman.myshopify.com	The Swagmans Daughter	10
 swagminted.myshopify.com	SWAGMINT	10
 swagstore.pt	swagstore.pt	14
@@ -139260,7 +139264,6 @@ sweethitchhikernyc.com	Sweet Hitchhiker NYC	6
 sweethome-prod.myshopify.com	Sweet Home	10
 sweethoneyclothing.com	sweethoneyclothing.com	14
 sweethoneyco.co.uk	Sweet Honey Co.. Polish Honey And Bee Products Sold In UK	6
-sweetkaramcoffee.in	sweetkaramcoffee.in	14
 sweetlegs.ca	sweetlegs.ca	16
 sweetlenabows.com	sweetlenabows.com	6
 sweetliving.ie	Sweet Living Kilkenny	6
@@ -155585,6 +155588,7 @@ xtra.dog	Xtra Dog: Soft, Fleece Dog Harnesses, Spiffy Dog Collars, Dexas Bowls E
 xtractair.com.au	Xtractair	6
 xtracycle.com	xtracycle.com	16
 xtrafurniture.com	Leading Designer Brands for Kitchen, Furniture, Wardrobe, Office & Lighting	6
+xtrasure.store	xtrasure.store	14
 xtratime215.myshopify.com	Xtratime215	10
 xtratuf.com	xtratuf.com	14
 xtrawine.com	xtrawine.com	14
@@ -155861,6 +155865,7 @@ yegmall.myshopify.com	未来共創市場	10
 yegtee.myshopify.com	Pepper & Dylan	10
 yegua-creek-farms.myshopify.com	Yegua Creek Farms	10
 yehwala.com	YEHWALA	6
+yeisonjimenez.com.co	yeisonjimenez.com.co	14
 yejyvx-kw.myshopify.com	パティスリーエス	10
 yekekeberlin.myshopify.com	yekeke	10
 yeksdisplay.com	Yeks Display	6

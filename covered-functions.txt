@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,302 sites, generated 2026-12-06.
+# Every website Bowmark covers and the functions it has: 157,307 sites, generated 2026-12-06.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -58250,6 +58250,7 @@ birdymerch.myshopify.com	a9af6443
 birgittaskoek.myshopify.com	a9af6443
 birgitte-tan.myshopify.com	a9af6443
 birgublue.com	bb34c1bd
+birite.com.au	da39a3ee
 birjob.com	da39a3ee
 birkenstock.com.au	4479a458
 birkenstock.in	4479a458
@@ -65433,6 +65434,7 @@ chez-sylva.myshopify.com	a9af6443
 chezathome.myshopify.com	a9af6443
 chezjeanclaudepatisserie.com.au	bb34c1bd
 chhabra555.com	4479a458
+chhajedgarden.com	da39a3ee
 chhappanbhog.com	bb34c1bd
 chhs-books-online.myshopify.com	a9af6443
 chhspc.myshopify.com	a9af6443
@@ -67899,6 +67901,7 @@ confederate-motorcycles.myshopify.com	a9af6443
 confessions-of-a-traitor.myshopify.com	a9af6443
 confetti-kids-setx.myshopify.com	a9af6443
 confettiflair.com	bb34c1bd
+confettigifts.in	da39a3ee
 confettilondon.co.uk	bb34c1bd
 confia.net.br	685e74a3
 confident-woman-merch.myshopify.com	a9af6443
@@ -74966,6 +74969,7 @@ dubruitdanslacuisine.fr	37007769
 dubstepworld.com	4479a458
 dubtraprecords.myshopify.com	a9af6443
 dubunne-day-spa.myshopify.com	a9af6443
+dubuypk.com	da39a3ee
 duccio.co.uk	bb34c1bd
 ducett.myshopify.com	a9af6443
 ducfarm.ro	357f4ac8
@@ -75487,6 +75491,7 @@ eaglewools.com.au	bb34c1bd
 ealwero.com	4479a458
 eam-shop.myshopify.com	a9af6443
 eamonharrington.myshopify.com	a9af6443
+eamtijewelry.com	da39a3ee
 eanbe01.myshopify.com	61e64875
 eangee.com	bb34c1bd
 eap-heat-2.myshopify.com	a9af6443
@@ -75908,6 +75913,7 @@ echocommunity.myshopify.com	a9af6443
 echoes-store.myshopify.com	a9af6443
 echoesintheattic.myshopify.com	a9af6443
 echoloungedallas.myshopify.com	a9af6443
+echome.it	da39a3ee
 echoneutra.com	4479a458
 echosofantiquity.com	da39a3ee
 echostoneholds.com	bb34c1bd
@@ -91886,6 +91892,7 @@ hookandirons.myshopify.com	a9af6443
 hookbone.myshopify.com	a9af6443
 hooke.com	37007769
 hooked-coolers.myshopify.com	a9af6443
+hookedonpickin.com	da39a3ee
 hookok.com	bb34c1bd
 hooksinker.myshopify.com	a9af6443
 hooksounds.com	7bca8254
@@ -92698,7 +92705,6 @@ huntley-berry-farm.myshopify.com	a9af6443
 huntproof.myshopify.com	a9af6443
 huntsmansavilerow.com	da39a3ee
 huntsportsmerch.myshopify.com	a9af6443
-huntthenight.com.au	37007769
 huntwalletshop.myshopify.com	a9af6443
 hunza-valley-beverages.myshopify.com	a9af6443
 hunzag.com	4479a458
@@ -104510,7 +104516,6 @@ livebearded.com	37007769
 livebeauty.in	da39a3ee
 livebest.info	bb34c1bd
 livebustimes.org	da39a3ee
-livechat-integrations.com	685e74a3
 livecoins.com.br	1b84f281
 liveconferences.com	bb34c1bd
 liveconformdie.myshopify.com	a9af6443
@@ -107922,7 +107927,6 @@ marinskincare.com	da39a3ee
 marinsupply.myshopify.com	a9af6443
 marintransit.myshopify.com	a9af6443
 mario-tarantino-photography-shop.myshopify.com	a9af6443
-mariobadescu.com	4479a458
 mariocruzstudio.myshopify.com	a9af6443
 marionberriesbaseball.myshopify.com	a9af6443
 marionblackwood.myshopify.com	a9af6443
@@ -113360,6 +113364,7 @@ musicncamera.com	bb34c1bd
 musicnotesplay.com	bb34c1bd
 musicnuts.sg	05a9bb9e
 musicolor-method.myshopify.com	a9af6443
+musiconvinyl.com	8b50d914
 musicoshirt.myshopify.com	a9af6443
 musicplaza.com	8b50d914
 musicradiocreative.com	4479a458
@@ -130024,6 +130029,7 @@ rocobourbon.com	bb34c1bd
 rococo-floral.myshopify.com	a9af6443
 rocoparts.de	357f4ac8
 rocorescue.com	bb34c1bd
+rocos.ro	da39a3ee
 rocoshop.hu	357f4ac8
 rocquette-cider-online.myshopify.com	a9af6443
 rocskincare.com	4479a458
@@ -141586,7 +141592,6 @@ sunoph.com	bb34c1bd
 sunora-bacanora.myshopify.com	a9af6443
 sunpan.com	4479a458
 sunpower-australia.myshopify.com	a9af6443
-sunprotectionclothing.co.uk	4479a458
 sunrafashion.com	bb34c1bd
 sunrentalcenter.com	bb34c1bd
 sunres.myshopify.com	a9af6443
@@ -142166,7 +142171,6 @@ swag.golf	37007769
 swagandtassel.com	bb34c1bd
 swagbucks.com	136b5301
 swagg-boutique-llc.myshopify.com	a9af6443
-swagiwear.com	4479a458
 swagman.myshopify.com	a9af6443
 swagminted.myshopify.com	a9af6443
 swagstore.pt	da39a3ee
@@ -142298,7 +142302,6 @@ sweethitchhikernyc.com	bb34c1bd
 sweethome-prod.myshopify.com	a9af6443
 sweethoneyclothing.com	da39a3ee
 sweethoneyco.co.uk	bb34c1bd
-sweetkaramcoffee.in	4479a458
 sweetlegs.ca	37007769
 sweetlenabows.com	bb34c1bd
 sweetliving.ie	bb34c1bd
@@ -158623,6 +158626,7 @@ xtra.dog	bb34c1bd
 xtractair.com.au	bb34c1bd
 xtracycle.com	da39a3ee
 xtrafurniture.com	bb34c1bd
+xtrasure.store	da39a3ee
 xtratime215.myshopify.com	a9af6443
 xtratuf.com	4479a458
 xtrawine.com	4479a458
@@ -158899,6 +158903,7 @@ yegmall.myshopify.com	a9af6443
 yegtee.myshopify.com	a9af6443
 yegua-creek-farms.myshopify.com	a9af6443
 yehwala.com	bb34c1bd
+yeisonjimenez.com.co	da39a3ee
 yejyvx-kw.myshopify.com	a9af6443
 yekekeberlin.myshopify.com	a9af6443
 yeksdisplay.com	bb34c1bd
