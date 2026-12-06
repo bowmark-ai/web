@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 157,270 sites, generated 2026-12-06.
+# Every website Bowmark covers: 157,272 sites, generated 2026-12-06.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -68594,7 +68594,7 @@ dealersedge.com	dealersedge.com	10
 dealersupply.com	Dealers Supply Company	6
 dealhub.lk	Dealhub.lk	6
 dealiciousbakery.myshopify.com	Dealicious Bakery	10
-dealmachine.com	dealmachine.com	130
+dealmachine.com	dealmachine.com	48
 dealmerch.com	DealMerch.com	8
 dealmirror.com	DealMirror	6
 dealnews.com	DealNews	2
@@ -70800,7 +70800,7 @@ dogs-with-jobs-book.myshopify.com	Dogs With Jobs Book	10
 dogs.dk	Dogs.dk	10
 dogsense.co.nz	Dog Sense New Zealand	6
 dogsfuns.com	DogsFuns	6
-dogshood.com	dogshood.com	1
+dogshood.com	dogshood.com	14
 dogsht.com.au	dogsht.com.au	16
 dogsthat.com	DogsThat	6
 dogwoodcanyonaudubon.myshopify.com	Dogwood Canyon Audubon Center	10
@@ -87564,6 +87564,7 @@ heyholy.com	heyholy.com	14
 heyjunehandmade.com	Hey June Handmade	6
 heylo-cannabis.myshopify.com	Heylo Create	10
 heym-9898.myshopify.com	HEYM	10
+heymarly.com	heymarly.com	16
 heymilktruck.myshopify.com	Milk Truck	10
 heymu.com.br	heymu.com.br	8
 heynori.com	heynori.com	1
@@ -91455,7 +91456,7 @@ inos.in	INOS	6
 inossem-times.myshopify.com	Inossem Times	10
 inovelli.com	inovelli.com	14
 inovo.com.sg	INOVO Singapore	6
-inpexopcion.com	inpexopcion.com	1
+inpexopcion.com	inpexopcion.com	14
 inplaymatrix.com	inplaymatrix.com	10
 inpost-integracja.myshopify.com	InPost Integracja	8
 inpowerimports.com	Inpowerimports.com	10
@@ -93846,7 +93847,6 @@ jimpescott.com	Jim Pescott Artist	6
 jimrussellart.myshopify.com	Jim Russell Art	10
 jims-machineworkx.myshopify.com	Jim's Machineworx	10
 jimsflyco.com	JimsFlyCo	6
-jimshore.com	jimshore.com	14
 jimsnookstudio.myshopify.com	Jim Snook Studio	10
 jimsspaghetti.myshopify.com	Jim's Steak and Spaghetti	10
 jimswings.myshopify.com	Jim's Wings	10
@@ -103998,6 +103998,7 @@ mainlinefashionista.myshopify.com	Mainlinefashionista	10
 mainly-ministries-australia.myshopify.com	mainly Ministries Australia	10
 mainlymedieval.com	Mainly Medieval	6
 mainmarketonline.com	Main Market Online	6
+mainstreet.co.in	mainstreet.co.in	16
 mainstreeter.myshopify.com	The Mainstreeter Community Gift Shop	10
 mainstreetexchangeapparel.com	mainstreetexchangeapparel.com	16
 mainstreetliquor-com.myshopify.com	Main Street Liquor	10
@@ -106060,7 +106061,7 @@ mediatechlb.com	Mediatech Lb	6
 mediatunes.com	Mediatunes Inc	6
 mediavg-2.myshopify.com	Media Village, Inc.	10
 mediawelt-shop.myshopify.com	Eyepress Fachmedien	10
-mediaworld.co.jp	mediaworld.co.jp	14
+mediaworld.co.jp	mediaworld.co.jp	1
 medic-art.myshopify.com	Medic Art	10
 medicaid.gov	Medicaid Data (data.medicaid.gov)	3
 medical-aesthetics-au.myshopify.com	Future Skin	10
@@ -115919,7 +115920,7 @@ ookoodook.myshopify.com	Ookoodook	10
 oolabe.myshopify.com	Oolabe	10
 ooliganpress.com	Ooligan Press	4
 oolios.myshopify.com	OOLiOS Frozen Asian Food Online Shop	10
-oomiay.com	oomiay.com	14
+oomiay.com	oomiay.com	1
 oomium.com	oomium.com	6
 ooni.com	Ooni USA	24
 oonique.com	oonique.com	14
@@ -119254,7 +119255,7 @@ petpassages.com	Pet Passages Commerce	6
 petpawsabilities.myshopify.com	PetPawsabilities	10
 petpawz.com.au	petpawz.com.au	14
 petplace.pk	petplace.pk	6
-petplanet.co.uk	petplanet.co.uk	14
+petplanet.co.uk	petplanet.co.uk	1
 petpoint.pk	PetPoint.PK	6
 petprinted.de	petprinted.de	14
 petra-gut-gallery.myshopify.com	Petra Gut Contemporary AG	10
@@ -122198,7 +122199,7 @@ prodyne.com	Prodyne	6
 proenzaschouler.com	proenzaschouler.com	16
 prof-defitness.myshopify.com	Prof DeFitness	10
 prof-dr-steinkraus.myshopify.com	Prof. Dr. Steinkraus	10
-profantasy.com	profantasy.com	14
+profantasy.com	profantasy.com	1
 professional-secrets.myshopify.com	Professional Secrets	10
 professionalawesome.com	Professional Awesome Racing	6
 professionalbotanicals.myshopify.com	Professional Botanicals	10
@@ -135009,7 +135010,7 @@ soiltechcorp.com	Soil Technologies Corp.	6
 soinederm.myshopify.com	Soine Dermatology & Aesthetics	10
 sojafarm.myshopify.com	Sojafarm	10
 sok-it.com	sok-it.com	14
-sokamal.com	sokamal.com	1
+sokamal.com	sokamal.com	14
 soke.myshopify.com	SoKe	10
 sokeksolutions.com	Sokek Solutions	6
 sokichi.myshopify.com	THE GLASS GIFT SHOP SOKICHI	10
@@ -149602,6 +149603,7 @@ vacanza.ro	vacanza.ro	1
 vacarme.myshopify.com	Vacarme	10
 vacation-races-merchandise.myshopify.com	Vacation Races Merchandise	10
 vacation.inc	Vacation®	10
+vacationgrabs.com	vacationgrabs.com	14
 vacationgrabs.myshopify.com	VacationGrabs	10
 vacationshirts.com	VacationShirts.com	6
 vacationstogo.com	Vacations To Go	2
@@ -151771,7 +151773,7 @@ votto-purse.myshopify.com	votto-purse	8
 vottovines.com	Votto Vines Family-Owned Wine Importer and Wholesaler	6
 voucelle.myshopify.com	Voucelle	10
 vouchfor.com	vouchfor.com	63
-voukbrasil.com	voukbrasil.com	1
+voukbrasil.com	voukbrasil.com	14
 voviabags.com	voviabags.com	14
 vovocorp.com	vovocorp.com	14
 vovopip.com	Buy Automotive Engine Oil & Parts	6
@@ -153933,7 +153935,7 @@ wildwestcity-9532.myshopify.com	WildWestCity	10
 wildwestjerky.myshopify.com	wildwestjerky	10
 wildwestoutfitters.myshopify.com	Wild West Outfitters	10
 wildwholistic.myshopify.com	Wild Wholistic	10
-wildwings.com	wildwings.com	14
+wildwings.com	wildwings.com	1
 wildwood-home-co.myshopify.com	S.W. Home	10
 wildwood.express	wildwood.express	1
 wildwoodglampingco.com	Wildwood Glamping Co.	6

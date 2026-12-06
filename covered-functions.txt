@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,270 sites, generated 2026-12-06.
+# Every website Bowmark covers and the functions it has: 157,272 sites, generated 2026-12-06.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -90606,6 +90606,7 @@ heyholy.com	da39a3ee
 heyjunehandmade.com	bb34c1bd
 heylo-cannabis.myshopify.com	a9af6443
 heym-9898.myshopify.com	a9af6443
+heymarly.com	da39a3ee
 heymilktruck.myshopify.com	a9af6443
 heymu.com.br	da39a3ee
 heynori.com	8b50d914
@@ -96888,7 +96889,6 @@ jimpescott.com	bb34c1bd
 jimrussellart.myshopify.com	a9af6443
 jims-machineworkx.myshopify.com	a9af6443
 jimsflyco.com	bb34c1bd
-jimshore.com	4479a458
 jimsnookstudio.myshopify.com	a9af6443
 jimsspaghetti.myshopify.com	a9af6443
 jimswings.myshopify.com	a9af6443
@@ -107040,6 +107040,7 @@ mainlinefashionista.myshopify.com	a9af6443
 mainly-ministries-australia.myshopify.com	a9af6443
 mainlymedieval.com	bb34c1bd
 mainmarketonline.com	bb34c1bd
+mainstreet.co.in	da39a3ee
 mainstreeter.myshopify.com	a9af6443
 mainstreetexchangeapparel.com	da39a3ee
 mainstreetliquor-com.myshopify.com	a9af6443
@@ -152644,6 +152645,7 @@ vacanza.ro	10a4b716
 vacarme.myshopify.com	a9af6443
 vacation-races-merchandise.myshopify.com	a9af6443
 vacation.inc	a9af6443
+vacationgrabs.com	da39a3ee
 vacationgrabs.myshopify.com	a9af6443
 vacationshirts.com	bb34c1bd
 vacationstogo.com	7aa43fbc
