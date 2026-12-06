@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: d14ea1dbaacef512571fa8e906ad7e776d0429acf33345a43bf085911c3d7925
-# 103 capabilities, 1105 providers, 6995 typed functions, 20 refused.
+# Manifest version: 011b0e3af4874dc6d83b6c28bde9ef9abdb99784d66101c75f95266191c43ea1
+# 103 capabilities, 1105 providers, 7000 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -4172,6 +4172,7 @@ class Cap_web_form_fields_FormOptions_In(TypedDict):
     open: NotRequired[str]
     timeoutMs: NotRequired[float]
     egress: NotRequired[Literal["default"] | Literal["direct"] | Literal["us-datacenter"] | Literal["static-residential"]]
+    connection: NotRequired[str]
 
 class Cap_web_form_fields_FormInspectionResult_Out(TypedDict):
     url: str
@@ -4184,6 +4185,7 @@ class Cap_web_form_fields_FormInspectionResult_Out(TypedDict):
     stepLabel: str | None
     wall: Cap_web_form_fields_FormInspectionResult_Out_wall_u0_Out | None
     needsLogin: bool
+    signedIn: NotRequired[bool]
     warnings: list[str]
     readFailure: Cap_web_form_fields_ReadFailure_Out | None
 
@@ -4221,6 +4223,7 @@ class Cap_web_form_fields_FormFillOptions_In(TypedDict):
     egress: NotRequired[Literal["default"] | Literal["direct"] | Literal["us-datacenter"] | Literal["static-residential"]]
     advance: NotRequired[bool]
     submit: NotRequired[bool]
+    connection: NotRequired[str]
 
 class Cap_web_form_fields_FormFillResult_Out(TypedDict):
     url: str
@@ -4235,6 +4238,8 @@ class Cap_web_form_fields_FormFillResult_Out(TypedDict):
     resultContent: str | None
     wall: Cap_web_form_fields_FormFillResult_Out_wall_u0_Out | None
     needsLogin: bool
+    signedIn: NotRequired[bool]
+    stoppedFor: NotRequired[str]
     warnings: list[str]
     readFailure: Cap_web_form_fields_ReadFailure_Out | None
 
@@ -38316,6 +38321,21 @@ class Prv_fedex_fedexRetailQuote_Out_surcharges_item_Out(TypedDict):
     description: str
     amount: float
 
+class Prv_fedex_searchHelp_args_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+
+class Prv_fedex_fedexHelpSearch_Out(TypedDict):
+    articles: list[Prv_fedex_fedexHelpArticle_Out]
+    totalResults: float
+    warnings: list[str]
+
+class Prv_fedex_fedexHelpArticle_Out(TypedDict):
+    title: str
+    url: str
+    excerpt: str | None
+    section: str | None
+
 class Prv_fedex_getRate_args_In(TypedDict):
     fromZip: str
     toZip: str
@@ -40867,6 +40887,25 @@ class Prv_fresha_FreshaVenueServicePreview_Out(TypedDict):
     caption: str
     formattedRetailPrice: str | None
 
+class Prv_fresha_FreshaSearchProfessionalsResult_Out(TypedDict):
+    professionals: list[Prv_fresha_FreshaProfessionalSummary_Out]
+    totalCount: float
+    endCursor: str | None
+    hasMore: bool
+    warnings: list[str]
+
+class Prv_fresha_FreshaProfessionalSummary_Out(TypedDict):
+    slug: str
+    userAccountId: str | None
+    name: str
+    headline: str | None
+    locality: str | None
+    distance: str | None
+    rating: float | None
+    serviceCount: float | None
+    avatarUrl: str | None
+    venueSlugs: list[str]
+
 class Prv_fresha_FreshaSearchSuggestions_Out(TypedDict):
     venues: list[Prv_fresha_FreshaVenueSuggestion_Out]
     professionals: list[Prv_fresha_FreshaProfessionalSuggestion_Out]
@@ -41190,6 +41229,31 @@ class Prv_fresha_FreshaProfessionalService_Out(TypedDict):
     duration: str | None
     price: str | None
     variantIds: list[str]
+
+class Prv_fresha_GetProfessionalReviewsArgs_In(TypedDict):
+    slug: str
+    sort: NotRequired[Literal["relevance"] | Literal["latest"] | Literal["best"] | Literal["worst"]]
+    ratings: NotRequired[Sequence[float]]
+    search: NotRequired[str]
+    withReplyOnly: NotRequired[bool]
+
+class Prv_fresha_FreshaProfessionalReviews_Out(TypedDict):
+    professionalSlug: str
+    total: float | None
+    ratingCounts: Prv_fresha_FreshaProfessionalReviews_Out_ratingCounts_Out
+    reviews: list[Prv_fresha_FreshaReview_Out]
+    hasMore: bool
+
+Prv_fresha_FreshaProfessionalReviews_Out_ratingCounts_Out = TypedDict(
+    "Prv_fresha_FreshaProfessionalReviews_Out_ratingCounts_Out",
+    {
+    "1": float | None,
+    "2": float | None,
+    "3": float | None,
+    "4": float | None,
+    "5": float | None,
+    },
+)
 
 class Prv_fresha_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -47651,6 +47715,44 @@ class Prv_hilton_HiltonReservation_Out(TypedDict):
     message: str | None
     reservation: Mapping[str, Any] | None
     pageText: str | None
+
+class Prv_hilton_HiltonLoyaltyAccount_Out(TypedDict):
+    programName: str
+    memberNumber: str
+    pointsBalance: float | None
+    pointsUnit: str
+    pointsExpiration: str | None
+    pointsExpirationRule: str
+    eliteStatus: str | None
+    eliteStatusCode: str | None
+    tierExpiration: str | None
+    nextTier: str | None
+    progressToNextTier: Prv_hilton_HiltonLoyaltyAccount_Out_progressToNextTier_u0_Out | None
+    freeNightCertificates: Prv_hilton_HiltonLoyaltyAccount_Out_freeNightCertificates_Out
+    upcomingStaysCount: float
+
+class Prv_hilton_HiltonLoyaltyAccount_Out_progressToNextTier_u0_Out(TypedDict):
+    nights: Prv_hilton_HiltonLoyaltyAccount_Out_progressToNextTier_u0_Out_nights_Out
+    stays: Prv_hilton_HiltonLoyaltyAccount_Out_progressToNextTier_u0_Out_stays_Out
+    spend: Prv_hilton_HiltonLoyaltyAccount_Out_progressToNextTier_u0_Out_spend_Out
+
+class Prv_hilton_HiltonLoyaltyAccount_Out_progressToNextTier_u0_Out_nights_Out(TypedDict):
+    current: float | None
+    required: float | None
+
+class Prv_hilton_HiltonLoyaltyAccount_Out_progressToNextTier_u0_Out_stays_Out(TypedDict):
+    current: float | None
+    required: float | None
+
+class Prv_hilton_HiltonLoyaltyAccount_Out_progressToNextTier_u0_Out_spend_Out(TypedDict):
+    current: float | None
+    required: float | None
+    currency: str
+
+class Prv_hilton_HiltonLoyaltyAccount_Out_freeNightCertificates_Out(TypedDict):
+    available: float
+    held: float
+    used: float
 
 class Prv_hilton_HiltonHonorsPrograms_Out(TypedDict):
     tiers: list[Prv_hilton_HiltonHonorsTier_Out]
@@ -66170,6 +66272,19 @@ class Prv_newsweek_NewsweekNewsletter_Out(TypedDict):
     frequency: str | None
     description: str | None
     sampleUrl: str | None
+
+class Prv_newsweek_NewsweekComments_Out(TypedDict):
+    url: str
+    comments: list[Prv_newsweek_NewsweekComment_Out]
+    moreAvailable: bool
+
+class Prv_newsweek_NewsweekComment_Out(TypedDict):
+    id: str
+    text: str
+    postedAt: str | None
+    likes: float
+    replies: float
+    state: str
 
 class Prv_newsweek_NewsweekByDateArgs_In(TypedDict):
     date: str
@@ -107363,6 +107478,9 @@ class Prv_yelp_YelpLocation_Out(TypedDict):
     country: str | None
     displayAddress: list[str]
 
+class Prv_yelp_getBusiness_options_In(TypedDict):
+    light: NotRequired[bool]
+
 class Prv_yelp_YelpBusiness_Out(TypedDict):
     id: str | None
     isClosed: bool | None
@@ -112075,28 +112193,30 @@ class Cap_weather(Protocol):
 class Cap_web_form_fields(Protocol):
     """Inventories every field a web form asks for — label, name, type, choices and
     required-ness — including a booking or quote widget that only appears after a click and
-    mounts in its own iframe. **Three limitations up front, before the rest:** it takes no
-    saved login (`connection`) — a form on a signed-in site needs that site's typed
-    provider; a saved login is for `bowmark.read.page` only. It cannot see a field
-    controlled by client-side JS/React — a page whose fields never appear in the fetched
-    HTML needs `bowmark.browser_agent` instead. And on a form with session-based field
-    naming (Oracle ADF Faces, JSF — fresh `jsessionid`/`jfwid`-bound ids per page load),
-    `getFields` and `fillForm` make separate requests and can see DIFFERENT ids for the same
-    field; if `getFields` finds a field `fillForm` then reports in `notFound`, that mismatch
-    is why — try `bowmark.read.page` or a direct API/export instead. On any form reveal — a
-    button, checkbox or other control — pass the same `open` text to `getFields` and
-    `fillForm`. Each `fillForm` call starts from a fresh page load, so on a multi-step form
-    resupply every earlier answer along with the new one. The result's `openedWith` says
-    which control was clicked; that same control can also be the one that submits the form,
-    so pass `submit: true` when you want to commit it. `getFields` is read-only. `fillForm`
-    writes answers into those same fields and can click 'Next'/'Continue' to advance a
-    multi-step flow, or the control that finally commits it — one call, one step; call it
-    again for the next step. When a CAPTCHA appears, common kinds are solved automatically
-    (reCAPTCHA v2/v3, Cloudflare, Turnstile, hCaptcha, DataDome, AWS WAF, image);
-    unsupported kinds return `needs_input` and wait for a person to solve at `watchUrl`.
-    **This is for a form — a booking widget, a quote calculator, an application — not for
-    reading a static page.** A product listing, a search-results page, an article: those
-    already show what you need, so `bowmark.read.page` is the right call, not this one.
+    mounts in its own iframe. **Three limitations up front, before the rest:** a saved login
+    (`connection`, an id from GET /v1/connections) is accepted, and the call then acts
+    signed in on that login's site, on one exit — but a binding step (payment, booking,
+    application, acceptance of terms) is never clicked: the result carries `stoppedFor`. It
+    cannot see a field controlled by client-side JS/React — a page whose fields never appear
+    in the fetched HTML needs `bowmark.browser_agent` instead. And on a form with
+    session-based field naming (Oracle ADF Faces, JSF — fresh `jsessionid`/`jfwid`-bound ids
+    per page load), `getFields` and `fillForm` make separate requests and can see DIFFERENT
+    ids for the same field; if `getFields` finds a field `fillForm` then reports in
+    `notFound`, that mismatch is why — try `bowmark.read.page` or a direct API/export
+    instead. On any form reveal — a button, checkbox or other control — pass the same `open`
+    text to `getFields` and `fillForm`. Each `fillForm` call starts from a fresh page load,
+    so on a multi-step form resupply every earlier answer along with the new one. The
+    result's `openedWith` says which control was clicked; that same control can also be the
+    one that submits the form, so pass `submit: true` when you want to commit it.
+    `getFields` is read-only. `fillForm` writes answers into those same fields and can click
+    'Next'/'Continue' to advance a multi-step flow, or the control that finally commits it —
+    one call, one step; call it again for the next step. When a CAPTCHA appears, common
+    kinds are solved automatically (reCAPTCHA v2/v3, Cloudflare, Turnstile, hCaptcha,
+    DataDome, AWS WAF, image); unsupported kinds return `needs_input` and wait for a person
+    to solve at `watchUrl`. **This is for a form — a booking widget, a quote calculator, an
+    application — not for reading a static page.** A product listing, a search-results page,
+    an article: those already show what you need, so `bowmark.read.page` is the right call,
+    not this one.
     """
 
     async def getFields(self, url: str, options: Cap_web_form_fields_FormOptions_In | None = None, /) -> Cap_web_form_fields_FormInspectionResult_Out:
@@ -128686,6 +128806,12 @@ class Prv_fedex(Protocol):
         answer. For your own negotiated rates use getRate with a key.
         """
 
+    async def searchHelp(self, args: Prv_fedex_searchHelp_args_In, /) -> Prv_fedex_fedexHelpSearch_Out:
+        """Searches FedEx's customer support and FAQ articles for a question (change a delivery
+        address, claims, holiday schedules, packaging) and returns matching articles with title,
+        link and excerpt. No account or key needed. `limit` defaults to 10 (1-50).
+        """
+
     async def getRate(self, args: Prv_fedex_getRate_args_In, /) -> list[Prv_fedex_fedexRatedShipment_Out]:
         """**Needs your own FedEx developer API key, and US 5-digit ZIP Codes only** — this is
         FedEx's keyed Rating API, not its public rate calculator. Prices a domestic shipment
@@ -130197,6 +130323,12 @@ class Prv_fresha(Protocol):
         the venue's headline services with prices. Paged by cursor.
         """
 
+    async def searchProfessionals(self, args: Prv_fresha_SearchVenuesArgs_In, /) -> Prv_fresha_FreshaSearchProfessionalsResult_Out:
+        """Searches Fresha's individual professionals (stylists, barbers, lash techs...) near a
+        place or coordinates: profile slug, name, headline, locality, distance, rating, service
+        count, avatar and the slugs of the venues they work at. Paged by cursor.
+        """
+
     async def getSearchSuggestions(self, query: str, /) -> Prv_fresha_FreshaSearchSuggestions_Out:
         """Turns what a caller typed ("balayage", a venue name, a stylist's name) into Fresha's own
         suggestions: matching venues with their slugs, professionals with their profile slugs,
@@ -130252,6 +130384,13 @@ class Prv_fresha(Protocol):
         location, about, languages, rating and review count, appointments and clients served,
         the venues they work at (with venue slugs) and their services with prices and variant
         ids.
+        """
+
+    async def getProfessionalReviews(self, args: Prv_fresha_GetProfessionalReviewsArgs_In, /) -> Prv_fresha_FreshaProfessionalReviews_Out:
+        """Lists the first 5 customer reviews of a Fresha professional from their slug or URL:
+        rating, text, date, service, any reply and photos, plus the total and 1-5 star
+        breakdown. Sort by relevance, latest, best or worst; filter by stars, words or
+        replied-to. Fresha offers no way to read past the first 5.
         """
 
     async def signup(self, args: Any, /) -> Prv_fresha_signup_return_u0_Out | Prv_fresha_signup_return_u1_Out | Prv_fresha_signup_return_u2_Out | Prv_fresha_signup_return_u3_Out:
@@ -133955,6 +134094,14 @@ class Prv_hilton(Protocol):
         Reservation form does: confirmation number, last name and arrival date. Returns
         found:false only when Hilton itself says it cannot find it. Read only; never modifies or
         cancels.
+        """
+
+    async def getLoyaltyAccount(self, opts: ConnectionOption | None = None, /) -> Prv_hilton_HiltonLoyaltyAccount_Out:
+        """Reads the signed-in caller's own Hilton Honors account: Honors number (memberNumber),
+        points balance, the points-expiry rule, tier (eliteStatus), next tier and the site's own
+        counters toward it (nights, stays, spend), plus free-night certificate counts and how
+        many upcoming stays are booked. The caller signs in through the relay or a persona
+        signup.
         """
 
     async def getHonorsPrograms(self, /) -> Prv_hilton_HiltonHonorsPrograms_Out:
@@ -143204,6 +143351,11 @@ class Prv_newsweek(Protocol):
     async def listNewsletters(self, /) -> Prv_newsweek_NewsweekNewsletters_Out:
         """Lists Newsweek's newsletters from the preference center: title, frequency, description
         and sample URL where the card has one.
+        """
+
+    async def listComments(self, url: str, /) -> Prv_newsweek_NewsweekComments_Out:
+        """Lists the first page (up to 20) of reader comments under one Newsweek article, with
+        text, post time, likes, replies and the site's moderation state.
         """
 
     async def listArticlesByDate(self, args: Prv_newsweek_NewsweekByDateArgs_In, /) -> Prv_newsweek_NewsweekByDate_Out:
@@ -162910,12 +163062,13 @@ class Prv_yelp(Protocol):
         use searchNearby for coordinates and distance). Read-only.
         """
 
-    async def getBusiness(self, ref: str, /) -> Prv_yelp_YelpBusiness_Out:
+    async def getBusiness(self, ref: str, options: Prv_yelp_getBusiness_options_In | None = None, /) -> Prv_yelp_YelpBusiness_Out:
         """Reads one business's own schema.org listing off its /biz/ page: Yelp's own business id,
         name, phone, address, coordinates, whether Yelp reports it permanently closed, Yelp's
         own rating and review count, price tier, category path, hours, amenities, accepted
         payment and the main photo. Takes a /biz/ url, a bare alias, or a Yelp business id from
-        searchNearby or search. Read-only.
+        searchNearby or search; with a business id, `{ light: true }` skips the page for the
+        core fields. Read-only.
         """
 
     async def searchNearby(self, args: Prv_yelp_YelpNearbyArgs_In, /) -> Prv_yelp_YelpNearbyPage_Out:
@@ -162923,11 +163076,11 @@ class Prv_yelp(Protocol):
         does: within a radius in meters, optionally narrowed by category aliases (e.g. pizza,
         thai) and a search term, sorted by distance or Yelp's best match, up to 20 per call (two
         Yelp pages read together) with an offset to page on, and `details: false` for a lighter,
-        faster answer without coordinates and distance. Every row carries Yelp's own business id
-        (getBusiness takes it), alias, name, categories (alias and title), coordinates, address
-        (street, city, state, ZIP, country, display lines), distance in meters from the point, a
-        closed flag, rating, review count, price, phone, photo and url, all from one call.
-        Read-only.
+        faster answer (~1 s) that keeps coordinates and distance but drops phone and street
+        address. Every row carries Yelp's own business id (getBusiness takes it), alias, name,
+        categories (alias and title), coordinates, address (street, city, state, ZIP, country,
+        display lines), distance in meters from the point, a closed flag, rating, review count,
+        price, phone, photo and url, all from one call. Read-only.
         """
 
     async def suggest(self, args: Prv_yelp_YelpSuggestArgs_In, /) -> list[Prv_yelp_YelpSuggestion_Out]:

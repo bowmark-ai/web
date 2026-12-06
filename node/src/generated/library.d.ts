@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: d14ea1dbaacef512571fa8e906ad7e776d0429acf33345a43bf085911c3d7925
-// 103 capabilities, 1105 providers, 7023 typed functions, 20 refused.
+// Manifest version: 011b0e3af4874dc6d83b6c28bde9ef9abdb99784d66101c75f95266191c43ea1
+// 103 capabilities, 1105 providers, 7028 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -7177,6 +7177,11 @@ interface FormOptions {
     // route, and another egress will not help). "direct" is
     // honoured as "static-residential" (our own address is
     // never an exit)
+  connection?: string; // act SIGNED IN with one of your saved logins: its id from
+    // GET /v1/connections. The url must be on that login's site, or the
+    // call is refused. A login the site no longer accepts comes back
+    // needsLogin:true. A binding step (payment, booking, application,
+    // acceptance of terms) is never clicked: stoppedFor says why
 }
 
 interface FormInspectionResult {
@@ -7193,6 +7198,7 @@ interface FormInspectionResult {
   needsLogin: boolean; // the form is behind the site's sign-in: the page, or the control
     // that opens it, landed on a login screen. fieldCount 0 beside it
     // means "members only", not "no form"
+  signedIn?: boolean; // true when the call ran with a saved login
   warnings: string[];
   readFailure: ReadFailure | null; // the page could not be read at all, or answered an HTTP error
     // status — null exactly when the page was read, even with zero
@@ -7208,6 +7214,11 @@ interface FormFillOptions {
     // our default route
   advance?: boolean; // click "Next"/"Continue" once values are written. default false
   submit?: boolean; // click the control that COMMITS the form. default false. wins over advance
+  connection?: string; // act SIGNED IN with one of your saved logins: its id from
+    // GET /v1/connections. The url must be on that login's site, or the
+    // call is refused. A login the site no longer accepts comes back
+    // needsLogin:true. A binding step (payment, booking, application,
+    // acceptance of terms) is never clicked: stoppedFor says why
 }
 
 interface FormFillResult {
@@ -7226,6 +7237,9 @@ interface FormFillResult {
   resultContent: string | null; // what the site answered back, read after submit/advance — null otherwise
   wall: { vendor: string; cleared: boolean } | null; // a bot challenge this call saw on the page, if any
   needsLogin: boolean; // opening the form landed on the site's sign-in, so nothing was filled
+  signedIn?: boolean; // true when the call ran with a saved login
+  stoppedFor?: string; // with a saved login: why the submit/advance click was NOT made (a
+    // binding step). The form is filled and left as it stands
   warnings: string[];
   readFailure: ReadFailure | null; // the page could not be opened at all, or answered an HTTP error
     // status, so nothing was filled
@@ -7234,27 +7248,28 @@ interface FormFillResult {
   /**
    * Inventories every field a web form asks for — label, name, type, choices and required-ness —
    * including a booking or quote widget that only appears after a click and mounts in its own
-   * iframe. **Three limitations up front, before the rest:** it takes no saved login
-   * (`connection`) — a form on a signed-in site needs that site's typed provider; a saved login
-   * is for `bowmark.read.page` only. It cannot see a field controlled by client-side JS/React —
-   * a page whose fields never appear in the fetched HTML needs `bowmark.browser_agent` instead.
-   * And on a form with session-based field naming (Oracle ADF Faces, JSF — fresh
-   * `jsessionid`/`jfwid`-bound ids per page load), `getFields` and `fillForm` make separate
-   * requests and can see DIFFERENT ids for the same field; if `getFields` finds a field
-   * `fillForm` then reports in `notFound`, that mismatch is why — try `bowmark.read.page` or a
-   * direct API/export instead. On any form reveal — a button, checkbox or other control — pass
-   * the same `open` text to `getFields` and `fillForm`. Each `fillForm` call starts from a fresh
-   * page load, so on a multi-step form resupply every earlier answer along with the new one. The
-   * result's `openedWith` says which control was clicked; that same control can also be the one
-   * that submits the form, so pass `submit: true` when you want to commit it. `getFields` is
-   * read-only. `fillForm` writes answers into those same fields and can click 'Next'/'Continue'
-   * to advance a multi-step flow, or the control that finally commits it — one call, one step;
-   * call it again for the next step. When a CAPTCHA appears, common kinds are solved
-   * automatically (reCAPTCHA v2/v3, Cloudflare, Turnstile, hCaptcha, DataDome, AWS WAF, image);
-   * unsupported kinds return `needs_input` and wait for a person to solve at `watchUrl`. **This
-   * is for a form — a booking widget, a quote calculator, an application — not for reading a
-   * static page.** A product listing, a search-results page, an article: those already show what
-   * you need, so `bowmark.read.page` is the right call, not this one.
+   * iframe. **Three limitations up front, before the rest:** a saved login (`connection`, an id
+   * from GET /v1/connections) is accepted, and the call then acts signed in on that login's
+   * site, on one exit — but a binding step (payment, booking, application, acceptance of terms)
+   * is never clicked: the result carries `stoppedFor`. It cannot see a field controlled by
+   * client-side JS/React — a page whose fields never appear in the fetched HTML needs
+   * `bowmark.browser_agent` instead. And on a form with session-based field naming (Oracle ADF
+   * Faces, JSF — fresh `jsessionid`/`jfwid`-bound ids per page load), `getFields` and `fillForm`
+   * make separate requests and can see DIFFERENT ids for the same field; if `getFields` finds a
+   * field `fillForm` then reports in `notFound`, that mismatch is why — try `bowmark.read.page`
+   * or a direct API/export instead. On any form reveal — a button, checkbox or other control —
+   * pass the same `open` text to `getFields` and `fillForm`. Each `fillForm` call starts from a
+   * fresh page load, so on a multi-step form resupply every earlier answer along with the new
+   * one. The result's `openedWith` says which control was clicked; that same control can also be
+   * the one that submits the form, so pass `submit: true` when you want to commit it.
+   * `getFields` is read-only. `fillForm` writes answers into those same fields and can click
+   * 'Next'/'Continue' to advance a multi-step flow, or the control that finally commits it — one
+   * call, one step; call it again for the next step. When a CAPTCHA appears, common kinds are
+   * solved automatically (reCAPTCHA v2/v3, Cloudflare, Turnstile, hCaptcha, DataDome, AWS WAF,
+   * image); unsupported kinds return `needs_input` and wait for a person to solve at `watchUrl`.
+   * **This is for a form — a booking widget, a quote calculator, an application — not for
+   * reading a static page.** A product listing, a search-results page, an article: those already
+   * show what you need, so `bowmark.read.page` is the right call, not this one.
    */
   interface Unit {
     /**
@@ -58139,6 +58154,19 @@ interface fedexRetailQuoteResult {
   warnings: string[];
 }
 
+interface fedexHelpArticle {
+  title: string;
+  url: string;
+  excerpt: string | null;
+  section: string | null;
+}
+
+interface fedexHelpSearch {
+  articles: fedexHelpArticle[];
+  totalResults: number;
+  warnings: string[];
+}
+
   /**
    * FedEx's own documented Rates and Transit Times API (apis.fedex.com) — prices a domestic
    * shipment across FedEx's service levels for a ZIP-to-ZIP move and weight, including FedEx's
@@ -58169,6 +58197,13 @@ interface fedexRetailQuoteResult {
      * negotiated rates use getRate with a key.
      */
     getRetailRateQuote(args: {fromZip: string, toZip: string, weightLb: number}): Promise<fedexRetailQuoteResult>;
+
+    /**
+     * Searches FedEx's customer support and FAQ articles for a question (change a delivery
+     * address, claims, holiday schedules, packaging) and returns matching articles with title,
+     * link and excerpt. No account or key needed. `limit` defaults to 10 (1-50).
+     */
+    searchHelp(args: {query: string, limit?: number}): Promise<fedexHelpSearch>;
 
     /**
      * **Needs your own FedEx developer API key, and US 5-digit ZIP Codes only** — this is FedEx's
@@ -62446,6 +62481,27 @@ interface FreshaSearchVenuesResult {
   warnings: string[];
 }
 
+interface FreshaProfessionalSummary {
+  slug: string;
+  userAccountId: string | null;
+  name: string;
+  headline: string | null;
+  locality: string | null;
+  distance: string | null;
+  rating: number | null;
+  serviceCount: number | null;
+  avatarUrl: string | null;
+  venueSlugs: string[];
+}
+
+interface FreshaSearchProfessionalsResult {
+  professionals: FreshaProfessionalSummary[];
+  totalCount: number;
+  endCursor: string | null;
+  hasMore: boolean;
+  warnings: string[];
+}
+
 interface FreshaVenueSuggestion {
   id: string;
   slug: string;
@@ -62672,6 +62728,22 @@ interface FreshaVenueReviews {
   hasMore: boolean;
 }
 
+interface GetProfessionalReviewsArgs {
+  slug: string; // A professional slug or its fresha.com/p/... URL; getSearchSuggestions returns them under professionals.
+  sort?: "relevance" | "latest" | "best" | "worst"; // Fresha's own orders.
+  ratings?: number[]; // Only these star ratings, e.g. [1, 2].
+  search?: string; // Words the review text must match.
+  withReplyOnly?: boolean; // Only reviews with a reply.
+}
+
+interface FreshaProfessionalReviews {
+  professionalSlug: string;
+  total: number | null; // Reviews matching the filters.
+  ratingCounts: { 1: number | null; 2: number | null; 3: number | null; 4: number | null; 5: number | null };
+  reviews: FreshaReview[]; // The first 5 matching reviews; Fresha gives no cursor to read further.
+  hasMore: boolean;
+}
+
 interface FreshaBusinessTypes {
   businessTypes: FreshaBusinessType[];
 }
@@ -62733,6 +62805,13 @@ interface FreshaProfessionalService {
      * venue's headline services with prices. Paged by cursor.
      */
     searchVenues(args: SearchVenuesArgs): Promise<FreshaSearchVenuesResult>;
+
+    /**
+     * Searches Fresha's individual professionals (stylists, barbers, lash techs...) near a place
+     * or coordinates: profile slug, name, headline, locality, distance, rating, service count,
+     * avatar and the slugs of the venues they work at. Paged by cursor.
+     */
+    searchProfessionals(args: SearchVenuesArgs): Promise<FreshaSearchProfessionalsResult>;
 
     /**
      * Turns what a caller typed ("balayage", a venue name, a stylist's name) into Fresha's own
@@ -62798,6 +62877,14 @@ interface FreshaProfessionalService {
      * work at (with venue slugs) and their services with prices and variant ids.
      */
     getProfessional(args: GetProfessionalArgs): Promise<FreshaProfessional>;
+
+    /**
+     * Lists the first 5 customer reviews of a Fresha professional from their slug or URL: rating,
+     * text, date, service, any reply and photos, plus the total and 1-5 star breakdown. Sort by
+     * relevance, latest, best or worst; filter by stars, words or replied-to. Fresha offers no way
+     * to read past the first 5.
+     */
+    getProfessionalReviews(args: GetProfessionalReviewsArgs): Promise<FreshaProfessionalReviews>;
 
     /**
      * Makes a NEW Fresha account with the person's own email and password, in a session. Pauses
@@ -73180,6 +73267,22 @@ interface HiltonHotelSearch {
   returned: number;
 }
 
+interface HiltonLoyaltyAccount {
+  programName: string;
+  memberNumber: string; // The Hilton Honors number.
+  pointsBalance: number | null;
+  pointsUnit: string;
+  pointsExpiration: string | null; // A date when Hilton states one; null otherwise (see pointsExpirationRule).
+  pointsExpirationRule: string;
+  eliteStatus: string | null; // Hilton's tier name, e.g. "Member", "Silver".
+  eliteStatusCode: string | null; // Hilton's one-letter tier code, e.g. "B", "S", "G", "D".
+  tierExpiration: string | null; // Null when the tier never lapses (Hilton's 4000-12-31 placeholder).
+  nextTier: string | null;
+  progressToNextTier: { nights: { current: number | null; required: number | null }; stays: { current: number | null; required: number | null }; spend: { current: number | null; required: number | null; currency: string } } | null; // Hilton's own qualification counters; any ONE of nights, stays or spend reaching its required value earns nextTier.
+  freeNightCertificates: { available: number; held: number; used: number };
+  upcomingStaysCount: number;
+}
+
 interface HiltonHotelReviews {
   slug: string;
   source: "TripAdvisor";
@@ -73261,6 +73364,14 @@ interface HiltonReservation {
      * Hilton itself says it cannot find it. Read only; never modifies or cancels.
      */
     getReservation(args: HiltonReservationArgs): Promise<HiltonReservation>;
+
+    /**
+     * Reads the signed-in caller's own Hilton Honors account: Honors number (memberNumber), points
+     * balance, the points-expiry rule, tier (eliteStatus), next tier and the site's own counters
+     * toward it (nights, stays, spend), plus free-night certificate counts and how many upcoming
+     * stays are booked. The caller signs in through the relay or a persona signup.
+     */
+    getLoyaltyAccount(opts?: ConnectionOption): Promise<HiltonLoyaltyAccount>;
 
     /**
      * Reads the published Hilton Honors tiers (Member, Silver, Gold, Diamond, Diamond Reserve)
@@ -101620,6 +101731,21 @@ interface NewsweekNewsletters {
   newsletters: NewsweekNewsletter[];
 }
 
+interface NewsweekComment {
+  id: string;
+  text: string;
+  postedAt: string | null;
+  likes: number;
+  replies: number;
+  state: string;
+}
+
+interface NewsweekComments {
+  url: string;
+  comments: NewsweekComment[];
+  moreAvailable: boolean;
+}
+
 interface NewsweekPodcast {
   slug: string;
   title: string;
@@ -101712,6 +101838,12 @@ interface NewsweekNewsletter {
      * sample URL where the card has one.
      */
     listNewsletters(): Promise<NewsweekNewsletters>;
+
+    /**
+     * Lists the first page (up to 20) of reader comments under one Newsweek article, with text,
+     * post time, likes, replies and the site's moderation state.
+     */
+    listComments(url: string): Promise<NewsweekComments>;
 
     /**
      * Lists the Newsweek articles in one day's sitemap (id, URL, last-modified time), for any past
@@ -162395,12 +162527,12 @@ interface YelpNearbyArgs {
   latitude: number;
   longitude: number;
   radius?: number; // meters, default 1000, clamped to [100, 40000]
-  categories?: string[] | string; // category ALIASES (listCategories), e.g. ["pizza", "thai"] — any of them
+  categories?: string[] | string; // category ALIASES (listCategories), e.g. ["pizza", "thai"] — any of them; every row is in one of them or a category under it (gas stations are "servicestations"; an unknown alias is searched as text, unfiltered, with a warning)
   term?: string; // e.g. "coffee" — Yelp's own find_desc
   sortBy?: "distance" | "best_match"; // default "distance", or "best_match" when a term is given
   limit?: number; // default 10, clamped to [1, 20] (20 reads two Yelp pages together)
   offset?: number; // pass nextOffset for the next page
-  details?: boolean; // default true. false skips the business-detail request: rows keep id, alias, name, category titles, rating, reviewCount, price and address, with null coordinates, distance, phone and imageUrl
+  details?: boolean; // default true. false answers faster (~1 s) from Yelp's search alone: rows keep id, name, categories (alias + title), coordinates, distance, rating, reviewCount, city and photo, with null phone and street address. Only the rare browser fallback also leaves coordinates and distance null
 }
 
 interface YelpNearbyBusiness {
@@ -162702,19 +162834,20 @@ interface YelpOwnCollections {
      * name, phone, address, coordinates, whether Yelp reports it permanently closed, Yelp's own
      * rating and review count, price tier, category path, hours, amenities, accepted payment and
      * the main photo. Takes a /biz/ url, a bare alias, or a Yelp business id from searchNearby or
-     * search. Read-only.
+     * search; with a business id, `{ light: true }` skips the page for the core fields. Read-only.
      */
-    getBusiness(ref: string): Promise<YelpBusiness>;
+    getBusiness(ref: string, options?: {light?: boolean /* true + a business id: answers in well under a second without loading the page; amenities, paymentAccepted and videoCount come back empty and isClosed null */}): Promise<YelpBusiness>;
 
     /**
      * Lists businesses near a latitude/longitude, the way Yelp Fusion's businesses/search does:
      * within a radius in meters, optionally narrowed by category aliases (e.g. pizza, thai) and a
      * search term, sorted by distance or Yelp's best match, up to 20 per call (two Yelp pages read
-     * together) with an offset to page on, and `details: false` for a lighter, faster answer
-     * without coordinates and distance. Every row carries Yelp's own business id (getBusiness
-     * takes it), alias, name, categories (alias and title), coordinates, address (street, city,
-     * state, ZIP, country, display lines), distance in meters from the point, a closed flag,
-     * rating, review count, price, phone, photo and url, all from one call. Read-only.
+     * together) with an offset to page on, and `details: false` for a lighter, faster answer (~1
+     * s) that keeps coordinates and distance but drops phone and street address. Every row carries
+     * Yelp's own business id (getBusiness takes it), alias, name, categories (alias and title),
+     * coordinates, address (street, city, state, ZIP, country, display lines), distance in meters
+     * from the point, a closed flag, rating, review count, price, phone, photo and url, all from
+     * one call. Read-only.
      */
     searchNearby(args: YelpNearbyArgs): Promise<YelpNearbyPage>;
 
