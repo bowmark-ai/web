@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 9cdf49b822e4e0eccafed6cdaf286367bfcd57579af16b688961611850e02661
-// 6912 checked, 20 unchecked.
+// Manifest version: 43f2d2e09f85180633b0e5052312b59a26cce2653abd3c8aaf36c23a420e1fb1
+// 6915 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "9cdf49b822e4e0eccafed6cdaf286367bfcd57579af16b688961611850e02661",
+  "version": "43f2d2e09f85180633b0e5052312b59a26cce2653abd3c8aaf36c23a420e1fb1",
   "units": {
     "address_validation": {
       "defs": {
@@ -101130,6 +101130,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "HltvGetUserProfileArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "user",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "HltvGetValveRankingArgs": {
           "k": "object",
           "props": []
@@ -101198,6 +101210,28 @@ export const VALIDATORS: ValidatorTable = {
               "name": "event",
               "schema": {
                 "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HltvListMvpAwardsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "kind",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "mvp"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "evp"
+                  }
+                ]
               },
               "optional": true
             }
@@ -101430,6 +101464,26 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getUserProfile": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvGetUserProfileArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listMvpAwards": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvListMvpAwardsArgs"
+            },
+            "optional": false
+          }
+        ],
         "getValveRanking": [
           {
             "name": "args",
@@ -101462,22 +101516,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getMatch": "7b97e0f1b867aade",
-        "getEvent": "40b2d6751231b9ff",
-        "getPlayer": "bb67bf535e04ba12",
-        "getTeam": "2671bd75dc049846",
-        "listEvents": "8329433aca2eb270",
-        "listMatches": "f66bd3e0cf1181b1",
-        "getNewsArticle": "f96a714ccfbcdf02",
-        "listForumThreads": "22f7cfe7eb7c6958",
-        "listComments": "b8d087a68d869368",
-        "listTransfers": "6e380ce012f2536d",
-        "listNews": "07b42b55215fac67",
-        "listResults": "82608c857bddf1f4",
-        "listTop20Players": "be432bc07112b8bc",
-        "getValveRanking": "b4724576711a2bf1",
-        "getTeamRanking": "4a9acaa6783a3d62",
-        "search": "68e5750c180dd480"
+        "getMatch": "07430a46634a263c",
+        "getEvent": "de7160acb6fa7965",
+        "getPlayer": "122fb62fe31b995d",
+        "getTeam": "8ebc7b809e1dfecd",
+        "listEvents": "9118fa5264c5146f",
+        "listMatches": "3910619f10397a92",
+        "getNewsArticle": "481523e0f24acd68",
+        "listForumThreads": "ab8608ccccde384c",
+        "listComments": "8f33c77ea8cd40bd",
+        "listTransfers": "b55330251bd4e62c",
+        "listNews": "65cf4ed5e27aac70",
+        "listResults": "a78e0b3d6ea12002",
+        "listTop20Players": "0f1d8273ebe8cce9",
+        "getUserProfile": "e8b9f8628d054454",
+        "listMvpAwards": "92206068745ce2d8",
+        "getValveRanking": "afb24dcae9f7764f",
+        "getTeamRanking": "237a38f8c03b68dd",
+        "search": "5ed177bab4304e2e"
       }
     },
     "providers.hobbylobby": {
@@ -205744,6 +205800,24 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "checkHomeInternetAvailability": [
+          {
+            "name": "arg",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "address",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getUpgradeOffer": [
           {
             "name": "arg",
@@ -205789,15 +205863,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findDevices": "664c38f35a3427a5",
-        "getDevice": "031ec06fcce2756e",
-        "listPlans": "8d889ee3266ddd10",
-        "listPrepaidPlans": "f42e8fff08fa839b",
-        "listDeals": "76d40f06f3a64a4b",
-        "findStores": "d00c961377c95b0f",
-        "getUpgradeOffer": "f0834e6628d7cb61",
-        "signup": "c93cdfc8298df1f3",
-        "confirmSignup": "5760a854b9d2d448"
+        "findDevices": "fbdbb8c3c71c1095",
+        "getDevice": "3a19c14c666666ef",
+        "listPlans": "03dc2d436e38a726",
+        "listPrepaidPlans": "9330d965d53e23fa",
+        "listDeals": "b5c9a4b1638f81eb",
+        "findStores": "c3ddf484a3c411fd",
+        "checkHomeInternetAvailability": "1bdab0c87203852c",
+        "getUpgradeOffer": "ba69b64e6be45637",
+        "signup": "d6379de7ad2c6f07",
+        "confirmSignup": "829a61d8f7e23008"
       }
     },
     "providers.tmz": {

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 9cdf49b822e4e0eccafed6cdaf286367bfcd57579af16b688961611850e02661
-# 103 capabilities, 1099 providers, 6912 typed functions, 20 refused.
+# Manifest version: 43f2d2e09f85180633b0e5052312b59a26cce2653abd3c8aaf36c23a420e1fb1
+# 103 capabilities, 1099 providers, 6915 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -47700,6 +47700,56 @@ class Prv_hltv_HltvTop20Player_Out(TypedDict):
     teamId: str | None
     articleUrl: str | None
 
+class Prv_hltv_HltvGetUserProfileArgs_In(TypedDict):
+    user: str
+
+class Prv_hltv_HltvUserProfile_Out(TypedDict):
+    id: str
+    nick: str
+    country: str | None
+    signedUp: str | None
+    comments: float | None
+    upvotes: float | None
+    authoredThreads: list[Prv_hltv_HltvProfileThread_Out]
+    recentPosts: list[Prv_hltv_HltvProfilePost_Out]
+
+class Prv_hltv_HltvProfileThread_Out(TypedDict):
+    threadId: str | None
+    url: str
+    title: str
+    upvotes: float | None
+
+class Prv_hltv_HltvProfilePost_Out(TypedDict):
+    url: str
+    postId: str | None
+    headline: str
+    excerpt: str
+    upvotes: float | None
+
+class Prv_hltv_HltvListMvpAwardsArgs_In(TypedDict):
+    kind: NotRequired[Literal["mvp"] | Literal["evp"]]
+
+class Prv_hltv_HltvMvpAwardsResult_Out(TypedDict):
+    kind: Literal["mvp"] | Literal["evp"]
+    players: list[Prv_hltv_HltvAwardPlayer_Out]
+
+class Prv_hltv_HltvAwardPlayer_Out(TypedDict):
+    nick: str
+    playerId: str | None
+    name: str | None
+    total: float | None
+    awards: list[Prv_hltv_HltvAward_Out]
+
+class Prv_hltv_HltvAward_Out(TypedDict):
+    eventId: str | None
+    event: str | None
+    team: str | None
+    teamId: str | None
+    location: str | None
+    rating: float | None
+    ratingVersion: str | None
+    year: float | None
+
 class Prv_hltv_HltvGetValveRankingArgs_In(TypedDict):
     pass
 
@@ -93876,6 +93926,20 @@ class Prv_tmobile_TmobileStore_Out(TypedDict):
     hoursToday: Mapping[str, str]
     services: list[str]
 
+class Prv_tmobile_checkHomeInternetAvailability_arg_In(TypedDict):
+    address: str
+
+class Prv_tmobile_TmobileHomeInternetAvailability_Out(TypedDict):
+    address: str
+    status: str
+    meta: str | None
+    code: str | None
+    geosegment: str | None
+    eligibleCategories: list[str]
+    waitlistCategories: list[str]
+    liteEligible: bool | None
+    businessAddress: bool | None
+
 class Prv_tmobile_getUpgradeOffer_arg_In(TypedDict):
     devicePath: str
     tradeInModel: NotRequired[str]
@@ -132629,6 +132693,17 @@ class Prv_hltv(Protocol):
         country, team and HLTV's write-up.
         """
 
+    async def getUserProfile(self, args: Prv_hltv_HltvGetUserProfileArgs_In, /) -> Prv_hltv_HltvUserProfile_Out:
+        """Read an HLTV member's public profile (/profile/<id>): nickname, flag, sign-up date,
+        comment and upvote totals, the threads they started and their recent forum posts.
+        """
+
+    async def listMvpAwards(self, args: Prv_hltv_HltvListMvpAwardsArgs_In, /) -> Prv_hltv_HltvMvpAwardsResult_Out:
+        """List HLTV's event MVP (or, with kind evp, event valuable player) awards per player from
+        /players/mvp or /players/evp: the total, and each event the award was given at with
+        team, location, rating and year.
+        """
+
     async def getValveRanking(self, args: Prv_hltv_HltvGetValveRankingArgs_In, /) -> Prv_hltv_HltvValveRankingResult_Out:
         """Read Valve's global team standings (VRS) as HLTV publishes them at /valve-ranking/teams:
         rank, team, Valve points and lineup, every ranked team.
@@ -155198,6 +155273,13 @@ class Prv_tmobile(Protocol):
     async def findStores(self, arg: Prv_tmobile_findStores_arg_In, /) -> Prv_tmobile_TmobileStoreList_Out:
         """Finds T-Mobile stores in a city (first 20, by distance from the city centre) with
         address, phone, hours, coordinates and services.
+        """
+
+    async def checkHomeInternetAvailability(self, arg: Prv_tmobile_checkHomeInternetAvailability_arg_In, /) -> Prv_tmobile_TmobileHomeInternetAvailability_Out:
+        """Checks whether T-Mobile Home Internet is available at a US street address by typing it
+        into t-mobile.com/home-internet and reading the page's own address check: the
+        eligibility status and code, the plan categories the address is eligible for or
+        waitlisted on, and whether it is a business address.
         """
 
     async def getUpgradeOffer(self, arg: Prv_tmobile_getUpgradeOffer_arg_In, /) -> Prv_tmobile_TmobileUpgradeOffer_Out:

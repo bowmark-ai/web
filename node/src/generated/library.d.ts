@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 9cdf49b822e4e0eccafed6cdaf286367bfcd57579af16b688961611850e02661
-// 103 capabilities, 1099 providers, 6940 typed functions, 20 refused.
+// Manifest version: 43f2d2e09f85180633b0e5052312b59a26cce2653abd3c8aaf36c23a420e1fb1
+// 103 capabilities, 1099 providers, 6943 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -73288,6 +73288,64 @@ interface HltvTop20Result {
   players: HltvTop20Player[];
 }
 
+interface HltvListMvpAwardsArgs {
+  kind?: "mvp" | "evp";
+}
+
+interface HltvGetUserProfileArgs {
+  user: string;
+}
+
+interface HltvUserProfile {
+  id: string;
+  nick: string;
+  country: string | null;
+  signedUp: string | null;
+  comments: number | null;
+  upvotes: number | null;
+  authoredThreads: HltvProfileThread[];
+  recentPosts: HltvProfilePost[];
+}
+
+interface HltvProfileThread {
+  threadId: string | null;
+  url: string;
+  title: string;
+  upvotes: number | null;
+}
+
+interface HltvProfilePost {
+  url: string;
+  postId: string | null;
+  headline: string;
+  excerpt: string;
+  upvotes: number | null;
+}
+
+interface HltvAward {
+  eventId: string | null;
+  event: string | null;
+  team: string | null;
+  teamId: string | null;
+  location: string | null;
+  rating: number | null;
+  ratingVersion: string | null;
+  year: number | null;
+}
+
+interface HltvAwardPlayer {
+  nick: string;
+  playerId: string | null;
+  name: string | null;
+  total: number | null;
+  awards: HltvAward[];
+}
+
+interface HltvMvpAwardsResult {
+  kind: "mvp" | "evp";
+  players: HltvAwardPlayer[];
+}
+
 interface HltvListNewsArgs {
   year?: number;
   month?: number;
@@ -73479,6 +73537,19 @@ interface HltvTransfer {
      * team and HLTV's write-up.
      */
     listTop20Players(args: HltvListTop20PlayersArgs): Promise<HltvTop20Result>;
+
+    /**
+     * Read an HLTV member's public profile (/profile/<id>): nickname, flag, sign-up date, comment
+     * and upvote totals, the threads they started and their recent forum posts.
+     */
+    getUserProfile(args: HltvGetUserProfileArgs): Promise<HltvUserProfile>;
+
+    /**
+     * List HLTV's event MVP (or, with kind evp, event valuable player) awards per player from
+     * /players/mvp or /players/evp: the total, and each event the award was given at with team,
+     * location, rating and year.
+     */
+    listMvpAwards(args: HltvListMvpAwardsArgs): Promise<HltvMvpAwardsResult>;
 
     /**
      * Read Valve's global team standings (VRS) as HLTV publishes them at /valve-ranking/teams:
@@ -142885,6 +142956,18 @@ interface TmobileStoreList {
   warnings: string[];
 }
 
+interface TmobileHomeInternetAvailability {
+  address: string;
+  status: string;
+  meta: string | null;
+  code: string | null;
+  geosegment: string | null;
+  eligibleCategories: string[];
+  waitlistCategories: string[];
+  liteEligible: boolean | null;
+  businessAddress: boolean | null;
+}
+
   /**
    * t-mobile.com's own device-page pricing call — real list price, real monthly financing, and
    * the site's own per-trade-in-device credit tiers, read through a real browser session (the
@@ -142932,6 +143015,14 @@ interface TmobileStoreList {
      * phone, hours, coordinates and services.
      */
     findStores(arg: {state: string, city: string}): Promise<TmobileStoreList>;
+
+    /**
+     * Checks whether T-Mobile Home Internet is available at a US street address by typing it into
+     * t-mobile.com/home-internet and reading the page's own address check: the eligibility status
+     * and code, the plan categories the address is eligible for or waitlisted on, and whether it
+     * is a business address.
+     */
+    checkHomeInternetAvailability(arg: {address: string}): Promise<TmobileHomeInternetAvailability>;
 
     /**
      * Reads one t-mobile.com device page's own pricing call (list price, monthly financing, and
