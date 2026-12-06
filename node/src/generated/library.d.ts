@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 043b6f75685bacc42b107faac1123e6d712ecdf554e5678b8664938dd7af60ee
-// 103 capabilities, 1099 providers, 6945 typed functions, 20 refused.
+// Manifest version: 4c751845b1fbfcb6900a93fa95c888efd794efa5ecb4b90e145c605286fac1ef
+// 103 capabilities, 1100 providers, 6948 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -92813,6 +92813,58 @@ interface marketplaceSearchResult {
   }
 }
 
+declare namespace BowmarkProvider_marketwatch {
+  // ── MarketWatch — the unit's own declarations, verbatim ──
+interface Headline {
+  title: string;
+  url: string;
+  summary: string | null;
+  author: string | null;
+  publishedAt: string | null;
+}
+
+interface ListHeadlinesArgs {
+  feed?: "topstories" | "realtimeheadlines" | "marketpulse" | "bulletins"; // Which feed; default topstories.
+  limit?: number; // Max rows; default 50.
+}
+
+interface Quote {
+  symbol: string;
+  name: string;
+  exchange: string | null;
+  price: number;
+  change: number;
+  changePercent: number;
+  open: number;
+  high: number;
+  low: number;
+  volume: number | null;
+  asOf: string | null;
+}
+
+interface GetQuoteArgs {
+  symbol: string; // A US stock ticker.
+}
+
+  /**
+   * MarketWatch (Dow Jones) market news, headlines and stock quotes — surveyed, functions not
+   * yet built.
+   */
+  interface Unit {
+    /**
+     * Lists MarketWatch's latest headlines from a named feed (top stories, real-time headlines,
+     * market pulse, bulletins) with title, link, summary and publish time.
+     */
+    listHeadlines(args: ListHeadlinesArgs): Promise<Headline[]>;
+
+    /**
+     * Gets a live/delayed quote for one symbol: last price, change, percent change, open, high,
+     * low, volume and as-of time.
+     */
+    getQuote(args: GetQuoteArgs): Promise<Quote>;
+  }
+}
+
 declare namespace BowmarkProvider_marks {
   // ── Mark's — the unit's own declarations, verbatim ──
 interface MarksSearchArgs {
@@ -139159,6 +139211,35 @@ interface teslaLocations {
   locations: teslaLocation[];
 }
 
+interface teslaGetLocationArgs {
+  slug: string;
+  type?: string;
+}
+
+interface teslaLocationDetail {
+  slug: string;
+  type: string;
+  name: string;
+  siteName: string | null;
+  brand: string | null;
+  address: string[];
+  latitude: number | null;
+  longitude: number | null;
+  directionsUrl: string | null;
+  hours: { days: string; times: string[] }[];
+  stallCount: number | null;
+  maxPowerKw: number | null;
+  openToNonTeslas: boolean | null;
+  accessType: string | null;
+  amenities: string[];
+  phone: string | null;
+  email: string | null;
+  roadsidePhone: string | null;
+  trailerFriendly: boolean | null;
+  pricing: { label: string; idleFee: string | null; rates: { window: string; rate: string }[] }[];
+  url: string;
+}
+
 interface teslaModel {
   code: string;
   name: string;
@@ -139188,6 +139269,13 @@ interface teslaModels {
      * trims on hand.
      */
     listModels(args: teslaListModelsArgs): Promise<teslaModels>;
+
+    /**
+     * Reads one Tesla location from its Find Us page: address, access hours, stall count, max
+     * power, amenities, phone numbers and the published charging rates by time window. Takes the
+     * slug and type findLocations returns.
+     */
+    getLocation(args: teslaGetLocationArgs): Promise<teslaLocationDetail>;
 
     /**
      * Finds Tesla Superchargers, stores, service and delivery centers nearest a US ZIP (the Find
@@ -638978,6 +639066,7 @@ interface BowmarkProviders {
   manufact_com: BowmarkProvider_manufact_com.Unit;
   marianatek: BowmarkProvider_marianatek.Unit;
   marketplace_visualstudio: BowmarkProvider_marketplace_visualstudio.Unit;
+  marketwatch: BowmarkProvider_marketwatch.Unit;
   marks: BowmarkProvider_marks.Unit;
   marriott: BowmarkProvider_marriott.Unit;
   maurices: BowmarkProvider_maurices.Unit;

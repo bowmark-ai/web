@@ -7,6 +7,108 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.74.0 (2026-12-06)
+
+**Websites**
+
+- +63 websites, +911 functions, -16 websites, -148 functions. 157,160 websites and 1,574,706 functions in all.
+
+Added:
+
+- 61 websites, functions not listed yet:
+  - a3industries.com
+  - acuscomplementos.com
+  - alpenherz.de
+  - andcollar.com
+  - bennettandlowe.com
+  - black-line.co
+  - bridgeprops.com
+  - bryananthonys.com
+  - burnt.co.za
+  - buythermopro.com
+  - chairus.com
+  - classic45s.com
+  - diekleineschnullerbacke.de
+  - dunlopboots-uk.com
+  - elcontainer.cl
+  - elevenparis.com
+  - falegnameriacisoni.it
+  - hagiharaseizosho.shop
+  - hillyridge.com
+  - hirafragrances.com
+  - hitpointpress.com
+  - hobbycorner.in
+  - hokosport.com
+  - hollyandivy.com.au
+  - holyfoods.com.br
+  - homebakersmart.co.in
+  - homecollection.com.ar
+  - homegame-tokyo.com
+  - homeland.ie
+  - homelyfeelgardens.com
+  - homemonde.in
+  - homestrap.com
+  - homeva.store
+  - homfert.com
+  - homiix.store
+  - honda-fun-shop.com
+  - honeypotfurniture.co.uk
+  - inhomefurniturewholesale.com
+  - jjmalibu.ca
+  - jjmalibu.com
+  - kilow.com
+  - laboutiqueducollier.com
+  - ledtechnologies.co.uk
+  - luxurykids.it
+  - menschenskinder-shop.de
+  - o-stores.me
+  - omni.pet
+  - orttu.com
+  - pscallme.com
+  - rubiconwatches.com
+  - sabah.am
+  - scta.info
+  - sustainablesupply.com
+  - thecakedecoratingcompany.co.uk
+  - tulio.com.au
+  - ukcrimestats.com
+  - usuals.be
+  - venroy.com.au
+  - whenever.dev
+  - wntrtravel.com
+  - zoomagazin.eu
+- riolasvegas.com: `cancelBooking`, `createBellDeskRequest`, `createBillingRequest`, `createBooking`, `createEarlyCheckInLateCheckOutRequest`, `createHousekeepingRequest`, `createRioRewardsRequest`, `getProperty`, `getRates`, `listBookableUnits`, `showImages`
+- marketwatch.com: `getQuote`, `listHeadlines`
+
+Changed:
+
+- tesla.com: added `getLocation`
+- t-mobile.com: added `getTradeInValue`
+
+Removed:
+
+- 8 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - attaquercycling.com
+  - backroad-goods.com
+  - chocolatblu.com
+  - koriderm.com
+  - myfdnv.com
+  - pdfeducationsupplies.com.au
+  - serax.com
+  - wolbrook.com
+- 4 websites, functions not listed yet:
+  - dancegrove.com
+  - mdi.lu
+  - pro-era.ro
+  - zansail.com
+- 2 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - laboratory-k.com
+  - sigmasports.com
+- spartoo.eu: `get_product`, `list_filters`, `search_products`
+- neveneyewear.com: `search_shop_policies_and_faqs`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.73.0 (2026-12-06)
 
 **Websites**

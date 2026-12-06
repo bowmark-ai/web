@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 043b6f75685bacc42b107faac1123e6d712ecdf554e5678b8664938dd7af60ee
-# 103 capabilities, 1099 providers, 6917 typed functions, 20 refused.
+# Manifest version: 4c751845b1fbfcb6900a93fa95c888efd794efa5ecb4b90e145c605286fac1ef
+# 103 capabilities, 1100 providers, 6920 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -60481,6 +60481,33 @@ class Prv_marketplace_visualstudio_marketplaceSearchResult_Out(TypedDict):
     averageRating: float | None
     ratingCount: float
 
+class Prv_marketwatch_ListHeadlinesArgs_In(TypedDict):
+    feed: NotRequired[Literal["topstories"] | Literal["realtimeheadlines"] | Literal["marketpulse"] | Literal["bulletins"]]
+    limit: NotRequired[float]
+
+class Prv_marketwatch_Headline_Out(TypedDict):
+    title: str
+    url: str
+    summary: str | None
+    author: str | None
+    publishedAt: str | None
+
+class Prv_marketwatch_GetQuoteArgs_In(TypedDict):
+    symbol: str
+
+class Prv_marketwatch_Quote_Out(TypedDict):
+    symbol: str
+    name: str
+    exchange: str | None
+    price: float
+    change: float
+    changePercent: float
+    open: float
+    high: float
+    low: float
+    volume: float | None
+    asOf: str | None
+
 class Prv_marks_MarksSearchArgs_In(TypedDict):
     query: str
     storeId: NotRequired[str | float]
@@ -91470,6 +91497,46 @@ class Prv_tesla_teslaModel_Out(TypedDict):
     fromPrice: float | None
     currency: str | None
     trims: list[str]
+
+class Prv_tesla_teslaGetLocationArgs_In(TypedDict):
+    slug: str
+    type: NotRequired[str]
+
+class Prv_tesla_teslaLocationDetail_Out(TypedDict):
+    slug: str
+    type: str
+    name: str
+    siteName: str | None
+    brand: str | None
+    address: list[str]
+    latitude: float | None
+    longitude: float | None
+    directionsUrl: str | None
+    hours: list[Prv_tesla_teslaLocationDetail_Out_hours_item_Out]
+    stallCount: float | None
+    maxPowerKw: float | None
+    openToNonTeslas: bool | None
+    accessType: str | None
+    amenities: list[str]
+    phone: str | None
+    email: str | None
+    roadsidePhone: str | None
+    trailerFriendly: bool | None
+    pricing: list[Prv_tesla_teslaLocationDetail_Out_pricing_item_Out]
+    url: str
+
+class Prv_tesla_teslaLocationDetail_Out_hours_item_Out(TypedDict):
+    days: str
+    times: list[str]
+
+class Prv_tesla_teslaLocationDetail_Out_pricing_item_Out(TypedDict):
+    label: str
+    idleFee: str | None
+    rates: list[Prv_tesla_teslaLocationDetail_Out_pricing_item_Out_rates_item_Out]
+
+class Prv_tesla_teslaLocationDetail_Out_pricing_item_Out_rates_item_Out(TypedDict):
+    window: str
+    rate: str
 
 class Prv_tesla_teslaFindLocationsArgs_In(TypedDict):
     zip: str
@@ -139257,6 +139324,21 @@ class Prv_marketplace_visualstudio(Protocol):
         and last-updated date.
         """
 
+class Prv_marketwatch(Protocol):
+    """MarketWatch (Dow Jones) market news, headlines and stock quotes — surveyed, functions
+    not yet built.
+    """
+
+    async def listHeadlines(self, args: Prv_marketwatch_ListHeadlinesArgs_In, /) -> list[Prv_marketwatch_Headline_Out]:
+        """Lists MarketWatch's latest headlines from a named feed (top stories, real-time
+        headlines, market pulse, bulletins) with title, link, summary and publish time.
+        """
+
+    async def getQuote(self, args: Prv_marketwatch_GetQuoteArgs_In, /) -> Prv_marketwatch_Quote_Out:
+        """Gets a live/delayed quote for one symbol: last price, change, percent change, open,
+        high, low, volume and as-of time.
+        """
+
 class Prv_marks(Protocol):
     """Mark's (marks.com), Canada's clothing and workwear chain (Canada only, prices in CAD).
     Searches the live catalog (men's/women's, on-sale), reads one product's every size and
@@ -153901,6 +153983,12 @@ class Prv_tesla(Protocol):
         the trims on hand.
         """
 
+    async def getLocation(self, args: Prv_tesla_teslaGetLocationArgs_In, /) -> Prv_tesla_teslaLocationDetail_Out:
+        """Reads one Tesla location from its Find Us page: address, access hours, stall count, max
+        power, amenities, phone numbers and the published charging rates by time window. Takes
+        the slug and type findLocations returns.
+        """
+
     async def findLocations(self, args: Prv_tesla_teslaFindLocationsArgs_In, /) -> Prv_tesla_teslaLocations_Out:
         """Finds Tesla Superchargers, stores, service and delivery centers nearest a US ZIP (the
         Find Us map's own get-locations list), with distance in miles. Filter by type, e.g.
@@ -163092,6 +163180,7 @@ class BowmarkProviders(Protocol):
     manufact_com: Prv_manufact_com
     marianatek: Prv_marianatek
     marketplace_visualstudio: Prv_marketplace_visualstudio
+    marketwatch: Prv_marketwatch
     marks: Prv_marks
     marriott: Prv_marriott
     maurices: Prv_maurices

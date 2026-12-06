@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 043b6f75685bacc42b107faac1123e6d712ecdf554e5678b8664938dd7af60ee
-// 6917 checked, 20 unchecked.
+// Manifest version: 4c751845b1fbfcb6900a93fa95c888efd794efa5ecb4b90e145c605286fac1ef
+// 6920 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "043b6f75685bacc42b107faac1123e6d712ecdf554e5678b8664938dd7af60ee",
+  "version": "4c751845b1fbfcb6900a93fa95c888efd794efa5ecb4b90e145c605286fac1ef",
   "units": {
     "address_validation": {
       "defs": {
@@ -131875,6 +131875,85 @@ export const VALIDATORS: ValidatorTable = {
         "searchExtensions": "c21ff35ac7e48bdc"
       }
     },
+    "providers.marketwatch": {
+      "defs": {
+        "GetQuoteArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "symbol",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "ListHeadlinesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "feed",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "topstories"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "realtimeheadlines"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "marketpulse"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "bulletins"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listHeadlines": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListHeadlinesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getQuote": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetQuoteArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listHeadlines": "a544a2b3200eb255",
+        "getQuote": "81c1829aaec8bc33"
+      }
+    },
     "providers.marks": {
       "defs": {
         "MarksFindStoresArgs": {
@@ -200136,6 +200215,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "teslaGetLocationArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "teslaListModelsArgs": {
           "k": "object",
           "props": [
@@ -200193,6 +200291,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getLocation": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "teslaGetLocationArgs"
+            },
+            "optional": false
+          }
+        ],
         "findLocations": [
           {
             "name": "args",
@@ -200215,9 +200323,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listModels": "cfb06ccd677976a5",
-        "findLocations": "b83acde5edd606df",
-        "searchInventory": "f3621b68d886e7ab"
+        "listModels": "bf2b7da15646ecf7",
+        "getLocation": "eb836dd9877193ae",
+        "findLocations": "a71b8f8f57288ffe",
+        "searchInventory": "ae68ae85b0e70f47"
       }
     },
     "providers.texas_lottery": {
