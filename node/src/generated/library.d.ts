@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 011b0e3af4874dc6d83b6c28bde9ef9abdb99784d66101c75f95266191c43ea1
-// 103 capabilities, 1105 providers, 7028 typed functions, 20 refused.
+// Manifest version: 4668c720a454d79d2d374e9ee5cda209d3ea4947b9ef08f135775472a3488992
+// 103 capabilities, 1105 providers, 7030 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -7208,7 +7208,7 @@ interface FormInspectionResult {
 interface FormFillOptions {
   open?: string; // the control that opens the form, if you already know it; pass the SAME value to getFields and fillForm
   strategy?: "browser"; // fillForm always does the full page load; accepted for symmetry with getFields so both can be called the same way
-  timeoutMs?: number; // default 30000
+  timeoutMs?: number; // default 60000
   egress?: "default" | "direct" | "us-datacenter" | "static-residential"; // same meaning as
     // FormOptions.egress — use a specific exit IP for a site that refuses
     // our default route
@@ -20793,6 +20793,8 @@ interface BeatthebombMission {
   enabled: boolean;
 }
 
+type BeatthebombMissionReference = string | BeatthebombMission;
+
 interface BeatthebombAvailability {
   location: string;
   productType: string;
@@ -20841,7 +20843,7 @@ interface BeatthebombPriceQuote {
      * slug from listMissions() — see zeroPriceIsBundleSku for the site's own bundle-SKU codes that
      * price at $0.
      */
-    priceMission(location: string, product: string, date: string, time: string, quantity: number): Promise<BeatthebombPriceQuote>;
+    priceMission(location: string, product: BeatthebombMissionReference, date: string, time: string, quantity: number): Promise<BeatthebombPriceQuote>;
   }
 }
 
@@ -102609,6 +102611,8 @@ interface NicholasHumphreysListing {
 
 declare namespace BowmarkProvider_nike {
   // ── Nike SNKRS — the unit's own declarations, verbatim ──
+type NikeProductReference = string | { url: string } | { styleColor: string } | { productCode: string }; // a product URL or style-colour code, or a row returned by searchProducts/listCategoryProducts
+
 interface NikeCheckoutAccount {
   site: string;
   hint: string;
@@ -102904,7 +102908,7 @@ interface NikeStoreAvailability {
      * description, features, price and sale price, status, every size, images and every other
      * colourway with its price.
      */
-    getProduct(product: string): Promise<NikeProduct>;
+    getProduct(product: NikeProductReference): Promise<NikeProduct>;
 
     /**
      * Customer reviews of one nike.com product (URL, style-colour code "DC0774-101" or style code
@@ -103000,7 +103004,7 @@ interface NikeStoreAvailability {
      * Which sizes of one nike.com US product (URL or style-colour code) can be bought online right
      * now, each with Nike's stock level (HIGH, MEDIUM, LOW).
      */
-    checkSizeAvailability(product: string): Promise<NikeSizeAvailability>;
+    checkSizeAvailability(product: NikeProductReference): Promise<NikeSizeAvailability>;
 
     /**
      * The sub-categories and every filter (gender, sport, colour, price, size, brand) of one
@@ -135433,6 +135437,8 @@ interface StatcanLatestResult {
 
 declare namespace BowmarkProvider_state_gov {
   // ── U.S. Department of State — the unit's own declarations, verbatim ──
+type state_govUrlReference = string | { url: string }; // a page URL or a row returned by the matching list
+
 interface state_govAdvisoryRow {
   country: string; // Country name as the advisory titles it
   countryCode: string; // ISO country code
@@ -135598,7 +135604,7 @@ interface state_govVisaPage {
      * Returns one press release or statement in full: title, type, author, date, tags and text, by
      * its state.gov URL.
      */
-    getPressRelease(url: string): Promise<state_govPressRelease>;
+    getPressRelease(url: state_govUrlReference): Promise<state_govPressRelease>;
 
     /**
      * Lists the department's press briefings, newest first: title, date and link. Pass { limit }
@@ -135610,7 +135616,7 @@ interface state_govVisaPage {
      * Returns one press briefing transcript: its date, speakers, location and full text, by its
      * state.gov URL.
      */
-    getBriefing(url: string): Promise<state_govBriefing>;
+    getBriefing(url: state_govUrlReference): Promise<state_govBriefing>;
 
     /**
      * Lists the officials who have a biography page on state.gov: name, page kind and link. Pass {
@@ -135622,14 +135628,14 @@ interface state_govVisaPage {
      * Returns one official's biography page: name, role lines, tenure, tags and biography, by its
      * state.gov URL.
      */
-    getOfficial(url: string): Promise<state_govOfficial>;
+    getOfficial(url: state_govUrlReference): Promise<state_govOfficial>;
 
     /**
      * Returns one travel.state.gov visa page (for example the Visitor Visa page): its title,
      * breadcrumb, text and links, by its URL. Loads in a headed browser and can take about a
      * minute.
      */
-    getVisaInformation(url: string): Promise<state_govVisaPage>;
+    getVisaInformation(url: state_govUrlReference): Promise<state_govVisaPage>;
 
     /**
      * Lists the department's bureaus and offices: name, parent office and link. Pass { query,
@@ -135641,7 +135647,7 @@ interface state_govVisaPage {
      * Returns one bureau or office page: its name, mission and the leaders shown on it, by its
      * state.gov URL.
      */
-    getBureau(url: string): Promise<state_govBureau>;
+    getBureau(url: state_govUrlReference): Promise<state_govBureau>;
 
     /**
      * Lists published department reports (the first 1,000 on the site's report sitemap): title,
@@ -135653,7 +135659,7 @@ interface state_govVisaPage {
      * Returns one report page: title, description, PDF link, section titles and the page text
      * (capped at 100,000 characters), by its state.gov URL.
      */
-    getReport(url: string): Promise<state_govReport>;
+    getReport(url: state_govUrlReference): Promise<state_govReport>;
   }
 }
 
@@ -160143,6 +160149,20 @@ interface WundergroundConditions {
      * station use findNearbyStations then getStationConditions. Units default to imperial.
      */
     getCurrentConditions(place: WundergroundPlace, options: WundergroundUnitsOption): Promise<WundergroundConditions>;
+
+    /**
+     * Makes a NEW Weather Underground account with the person's own email and password, in a
+     * session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+     * person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+     * login saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 

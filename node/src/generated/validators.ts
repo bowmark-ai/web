@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 011b0e3af4874dc6d83b6c28bde9ef9abdb99784d66101c75f95266191c43ea1
-// 7000 checked, 20 unchecked.
+// Manifest version: 4668c720a454d79d2d374e9ee5cda209d3ea4947b9ef08f135775472a3488992
+// 7002 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "011b0e3af4874dc6d83b6c28bde9ef9abdb99784d66101c75f95266191c43ea1",
+  "version": "4668c720a454d79d2d374e9ee5cda209d3ea4947b9ef08f135775472a3488992",
   "units": {
     "address_validation": {
       "defs": {
@@ -9173,8 +9173,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getFields": "9e5d23bc6b2e4926",
-        "fillForm": "b4600cb34ee9027b"
+        "getFields": "07dc839eaf787bce",
+        "fillForm": "c87f3851607c3452"
       }
     },
     "wireless": {
@@ -26669,7 +26669,81 @@ export const VALIDATORS: ValidatorTable = {
       }
     },
     "providers.beatthebomb": {
-      "defs": {},
+      "defs": {
+        "BeatthebombMission": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "displayName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "priceLabel",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "minPlayers",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "maxPlayers",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "enabled",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "BeatthebombMissionReference": {
+          "k": "union",
+          "of": [
+            {
+              "k": "string"
+            },
+            {
+              "k": "ref",
+              "name": "BeatthebombMission"
+            }
+          ]
+        }
+      },
       "functions": {
         "listMissions": [
           {
@@ -26717,7 +26791,8 @@ export const VALIDATORS: ValidatorTable = {
           {
             "name": "product",
             "schema": {
-              "k": "string"
+              "k": "ref",
+              "name": "BeatthebombMissionReference"
             },
             "optional": false
           },
@@ -26745,9 +26820,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listMissions": "7b7b5026975cf57e",
-        "checkAvailability": "2e67492a97f5dc4d",
-        "priceMission": "a87d015bae48204f"
+        "listMissions": "3d31d99df3055856",
+        "checkAvailability": "b30fc9c19d634be4",
+        "priceMission": "9b2643c5a4036fc6"
       }
     },
     "providers.bedbathandbeyond": {
@@ -145642,6 +145717,50 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "NikeProductReference": {
+          "k": "union",
+          "of": [
+            {
+              "k": "string"
+            },
+            {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            {
+              "k": "object",
+              "props": [
+                {
+                  "name": "styleColor",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            {
+              "k": "object",
+              "props": [
+                {
+                  "name": "productCode",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            }
+          ]
+        },
         "NikeReviewArgs": {
           "k": "object",
           "props": [
@@ -145875,7 +145994,8 @@ export const VALIDATORS: ValidatorTable = {
           {
             "name": "product",
             "schema": {
-              "k": "string"
+              "k": "ref",
+              "name": "NikeProductReference"
             },
             "optional": false
           }
@@ -146262,7 +146382,8 @@ export const VALIDATORS: ValidatorTable = {
           {
             "name": "product",
             "schema": {
-              "k": "string"
+              "k": "ref",
+              "name": "NikeProductReference"
             },
             "optional": false
           }
@@ -146306,28 +146427,28 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "upcomingLaunches": "789ed58958fbe9ba",
-        "findStores": "96379ad81bb19acd",
-        "checkStoreAvailability": "aa317f66fc8dda12",
-        "getLaunch": "0a82eae98b34609c",
-        "getProduct": "448734f71b41cc69",
-        "getProductReviews": "7eba2da17d93c18d",
-        "getSizeChart": "0e9ae783e032d8a5",
-        "getMemberProfile": "9ee4c846cb1d3d5c",
-        "listFavorites": "9ee4c846cb1d3d5c",
-        "addFavorite": "762aad9c3486299f",
-        "removeFavorite": "85b31cabef76c5f8",
-        "addToCart": "f1094ac60236d9ee",
-        "updateMemberProfile": "8c6063b8287c16b6",
-        "removeFromCart": "9dc7a6730c845f96",
-        "getCart": "9ee4c846cb1d3d5c",
-        "listOrders": "e9347730b1eebbc4",
-        "getOrder": "835f1c8df0a58530",
-        "lookupGuestOrder": "a54163da659ddbfe",
-        "checkSizeAvailability": "99be59a587c0391b",
-        "listCategories": "3e9cb539650f9e8a",
-        "listCategoryProducts": "a920fba27683ed4a",
-        "searchProducts": "446fe2c554905b73"
+        "upcomingLaunches": "fbc7ce8fb716135b",
+        "findStores": "48b264e0d8f6186f",
+        "checkStoreAvailability": "3649e9be9a6d6bea",
+        "getLaunch": "7192fcccf590eaa3",
+        "getProduct": "2a3e469a7122003e",
+        "getProductReviews": "7d0352917f985ff0",
+        "getSizeChart": "3946fdce4a3891a8",
+        "getMemberProfile": "4e9085d975047354",
+        "listFavorites": "4e9085d975047354",
+        "addFavorite": "f00356642b6325fe",
+        "removeFavorite": "b8bc16058cc5672e",
+        "addToCart": "12d4c12858b466b9",
+        "updateMemberProfile": "9bd7c9e3be6be06a",
+        "removeFromCart": "f393ce61ebf0e1fb",
+        "getCart": "4e9085d975047354",
+        "listOrders": "b2a1e49934f7783e",
+        "getOrder": "70026cef41007519",
+        "lookupGuestOrder": "42edf05d7a61e61a",
+        "checkSizeAvailability": "bc1b1f254c2284d9",
+        "listCategories": "849711825367a1a1",
+        "listCategoryProducts": "38815f88764b4d26",
+        "searchProducts": "243bbc46c2a002e8"
       }
     },
     "providers.nintendo": {
@@ -194523,7 +194644,28 @@ export const VALIDATORS: ValidatorTable = {
       }
     },
     "providers.state_gov": {
-      "defs": {},
+      "defs": {
+        "state_govUrlReference": {
+          "k": "union",
+          "of": [
+            {
+              "k": "string"
+            },
+            {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            }
+          ]
+        }
+      },
       "functions": {
         "listTravelAdvisories": [
           {
@@ -194616,7 +194758,8 @@ export const VALIDATORS: ValidatorTable = {
           {
             "name": "url",
             "schema": {
-              "k": "string"
+              "k": "ref",
+              "name": "state_govUrlReference"
             },
             "optional": false
           }
@@ -194643,7 +194786,8 @@ export const VALIDATORS: ValidatorTable = {
           {
             "name": "url",
             "schema": {
-              "k": "string"
+              "k": "ref",
+              "name": "state_govUrlReference"
             },
             "optional": false
           }
@@ -194677,7 +194821,8 @@ export const VALIDATORS: ValidatorTable = {
           {
             "name": "url",
             "schema": {
-              "k": "string"
+              "k": "ref",
+              "name": "state_govUrlReference"
             },
             "optional": false
           }
@@ -194686,7 +194831,8 @@ export const VALIDATORS: ValidatorTable = {
           {
             "name": "url",
             "schema": {
-              "k": "string"
+              "k": "ref",
+              "name": "state_govUrlReference"
             },
             "optional": false
           }
@@ -194720,7 +194866,8 @@ export const VALIDATORS: ValidatorTable = {
           {
             "name": "url",
             "schema": {
-              "k": "string"
+              "k": "ref",
+              "name": "state_govUrlReference"
             },
             "optional": false
           }
@@ -194754,29 +194901,30 @@ export const VALIDATORS: ValidatorTable = {
           {
             "name": "url",
             "schema": {
-              "k": "string"
+              "k": "ref",
+              "name": "state_govUrlReference"
             },
             "optional": false
           }
         ]
       },
       "digests": {
-        "listTravelAdvisories": "a80771f761e0f280",
-        "getTravelAdvisory": "ceb56e77e716d12b",
-        "listCountries": "f9d8dc2fbb453564",
-        "getCountry": "7bfe187c714891b2",
-        "listPressReleases": "5849b419d2081421",
-        "searchPressReleases": "361cb5ac762a407b",
-        "getPressRelease": "4c7efed7babbd562",
-        "listBriefings": "d21a490d98aff951",
-        "getBriefing": "c2072e2d51cca675",
-        "listOfficials": "5e321534150a7baa",
-        "getOfficial": "2e4a7c24ff0c27ba",
-        "getVisaInformation": "55f22514e6d46c78",
-        "listBureaus": "6b5a8f94b359d36a",
-        "getBureau": "ba1222975f14f09f",
-        "listReports": "38045a65303846e6",
-        "getReport": "3dfd1a27f1668516"
+        "listTravelAdvisories": "65d80abeaafc2b12",
+        "getTravelAdvisory": "f5bd4bc82fa4a641",
+        "listCountries": "dff4b419aec0f2e1",
+        "getCountry": "6689d9f315f2c052",
+        "listPressReleases": "5bb8fe4f971d0b68",
+        "searchPressReleases": "fc5504a8ae59f966",
+        "getPressRelease": "4669a9a5c0d3360d",
+        "listBriefings": "7152a085b60a94ac",
+        "getBriefing": "de547a4be3e9c7c4",
+        "listOfficials": "e0d6b5aad8afe28f",
+        "getOfficial": "7c33d6224b3708d5",
+        "getVisaInformation": "5e966a34b64e0911",
+        "listBureaus": "2fcd00f014724a7b",
+        "getBureau": "d1c23df29556ea0d",
+        "listReports": "3558a3af15f6d67c",
+        "getReport": "b7b3a30b3a798a21"
       }
     },
     "providers.statefarm": {
@@ -231246,6 +231394,24 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -231256,7 +231422,9 @@ export const VALIDATORS: ValidatorTable = {
         "getStationRecentDays": "21f38aab605fc6e9",
         "getAirportHistory": "b6b709ddcc6bd8da",
         "getForecast": "2f5ee6d27e803576",
-        "getCurrentConditions": "cbcf72e08fe72508"
+        "getCurrentConditions": "cbcf72e08fe72508",
+        "signup": "81f38ab82bde3fc5",
+        "confirmSignup": "b774224e9a054983"
       }
     },
     "providers.x": {

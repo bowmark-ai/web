@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 011b0e3af4874dc6d83b6c28bde9ef9abdb99784d66101c75f95266191c43ea1
-# 103 capabilities, 1105 providers, 7000 typed functions, 20 refused.
+# Manifest version: 4668c720a454d79d2d374e9ee5cda209d3ea4947b9ef08f135775472a3488992
+# 103 capabilities, 1105 providers, 7002 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -13081,6 +13081,16 @@ class Prv_beatthebomb_BeatthebombAvailability_Out(TypedDict):
     location: str
     productType: str
     levels: Mapping[str, str]
+
+class Prv_beatthebomb_BeatthebombMission_In(TypedDict):
+    id: float
+    slug: str
+    displayName: str
+    priceLabel: str
+    minPlayers: float
+    maxPlayers: float
+    category: str
+    enabled: bool
 
 class Prv_beatthebomb_BeatthebombPriceQuote_Out(TypedDict):
     location: str
@@ -66921,6 +66931,15 @@ class Prv_nike_NikeStoreAvailability_Out_stores_item_Out(TypedDict):
     available: bool
     readyBy: str | None
 
+class Prv_nike_NikeProductReference_u1_In(TypedDict):
+    url: str
+
+class Prv_nike_NikeProductReference_u2_In(TypedDict):
+    styleColor: str
+
+class Prv_nike_NikeProductReference_u3_In(TypedDict):
+    productCode: str
+
 class Prv_nike_NikeProduct_Out(TypedDict):
     styleColor: str
     styleCode: str
@@ -89340,6 +89359,9 @@ class Prv_state_gov_searchPressReleases_args_In(TypedDict):
     query: str
     limit: NotRequired[float]
 
+class Prv_state_gov_state_govUrlReference_u1_In(TypedDict):
+    url: str
+
 class Prv_state_gov_state_govPressRelease_Out(TypedDict):
     title: str
     type: str
@@ -106009,6 +106031,46 @@ class Prv_wunderground_WundergroundConditions_Out(TypedDict):
     sunrise: str | None
     sunset: str | None
 
+class Prv_wunderground_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_wunderground_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_wunderground_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_wunderground_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_wunderground_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_wunderground_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_wunderground_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_wunderground_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_x_UserTimelineArgs_In(TypedDict):
     handle: str
     limit: NotRequired[float]
@@ -116621,7 +116683,7 @@ class Prv_beatthebomb(Protocol):
         calendar runs.
         """
 
-    async def priceMission(self, location: str, product: str, date: str, time: str, quantity: float, /) -> Prv_beatthebomb_BeatthebombPriceQuote_Out:
+    async def priceMission(self, location: str, product: str | Prv_beatthebomb_BeatthebombMission_In, date: str, time: str, quantity: float, /) -> Prv_beatthebomb_BeatthebombPriceQuote_Out:
         """Runs the site's own real pricing calculation for a party of `quantity` on a given
         city/date/time and returns the actual per-person price plus a checkout handoff URL into
         that city's booking flow — no reservation is made. `product` is a PRICING code
@@ -143627,7 +143689,7 @@ class Prv_nike(Protocol):
         with release time, entry method, price and availability.
         """
 
-    async def getProduct(self, product: str, /) -> Prv_nike_NikeProduct_Out:
+    async def getProduct(self, product: str | Prv_nike_NikeProductReference_u1_In | Prv_nike_NikeProductReference_u2_In | Prv_nike_NikeProductReference_u3_In, /) -> Prv_nike_NikeProduct_Out:
         """One nike.com US product by its URL or style-colour code (e.g. "IB1873-105") — name,
         description, features, price and sale price, status, every size, images and every other
         colourway with its price.
@@ -143711,7 +143773,7 @@ class Prv_nike(Protocol):
         "Order Not Found".
         """
 
-    async def checkSizeAvailability(self, product: str, /) -> Prv_nike_NikeSizeAvailability_Out:
+    async def checkSizeAvailability(self, product: str | Prv_nike_NikeProductReference_u1_In | Prv_nike_NikeProductReference_u2_In | Prv_nike_NikeProductReference_u3_In, /) -> Prv_nike_NikeSizeAvailability_Out:
         """Which sizes of one nike.com US product (URL or style-colour code) can be bought online
         right now, each with Nike's stock level (HIGH, MEDIUM, LOW).
         """
@@ -154105,7 +154167,7 @@ class Prv_state_gov(Protocol):
         updated releases the site lists. Pass { query, limit } (limit defaults to 20).
         """
 
-    async def getPressRelease(self, url: str, /) -> Prv_state_gov_state_govPressRelease_Out:
+    async def getPressRelease(self, url: str | Prv_state_gov_state_govUrlReference_u1_In, /) -> Prv_state_gov_state_govPressRelease_Out:
         """Returns one press release or statement in full: title, type, author, date, tags and
         text, by its state.gov URL.
         """
@@ -154115,7 +154177,7 @@ class Prv_state_gov(Protocol):
         } to narrow.
         """
 
-    async def getBriefing(self, url: str, /) -> Prv_state_gov_state_govBriefing_Out:
+    async def getBriefing(self, url: str | Prv_state_gov_state_govUrlReference_u1_In, /) -> Prv_state_gov_state_govBriefing_Out:
         """Returns one press briefing transcript: its date, speakers, location and full text, by
         its state.gov URL.
         """
@@ -154125,12 +154187,12 @@ class Prv_state_gov(Protocol):
         Pass { query, limit } to narrow by name.
         """
 
-    async def getOfficial(self, url: str, /) -> Prv_state_gov_state_govOfficial_Out:
+    async def getOfficial(self, url: str | Prv_state_gov_state_govUrlReference_u1_In, /) -> Prv_state_gov_state_govOfficial_Out:
         """Returns one official's biography page: name, role lines, tenure, tags and biography, by
         its state.gov URL.
         """
 
-    async def getVisaInformation(self, url: str, /) -> Prv_state_gov_state_govVisaPage_Out:
+    async def getVisaInformation(self, url: str | Prv_state_gov_state_govUrlReference_u1_In, /) -> Prv_state_gov_state_govVisaPage_Out:
         """Returns one travel.state.gov visa page (for example the Visitor Visa page): its title,
         breadcrumb, text and links, by its URL. Loads in a headed browser and can take about a
         minute.
@@ -154141,7 +154203,7 @@ class Prv_state_gov(Protocol):
         limit } to narrow by name.
         """
 
-    async def getBureau(self, url: str, /) -> Prv_state_gov_state_govBureau_Out:
+    async def getBureau(self, url: str | Prv_state_gov_state_govUrlReference_u1_In, /) -> Prv_state_gov_state_govBureau_Out:
         """Returns one bureau or office page: its name, mission and the leaders shown on it, by its
         state.gov URL.
         """
@@ -154151,7 +154213,7 @@ class Prv_state_gov(Protocol):
         title, series and link. Pass { query, limit } to narrow by title or series.
         """
 
-    async def getReport(self, url: str, /) -> Prv_state_gov_state_govReport_Out:
+    async def getReport(self, url: str | Prv_state_gov_state_govUrlReference_u1_In, /) -> Prv_state_gov_state_govReport_Out:
         """Returns one report page: title, description, PDF link, section titles and the page text
         (capped at 100,000 characters), by its state.gov URL.
         """
@@ -162292,6 +162354,18 @@ class Prv_wunderground(Protocol):
         speed/gust/direction, pressure and its trend, visibility, UV, cloud cover, last-hour and
         24-hour precipitation, 24-hour high/low and sunrise/sunset. For one neighbourhood's own
         station use findNearbyStations then getStationConditions. Units default to imperial.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_wunderground_signup_return_u0_Out | Prv_wunderground_signup_return_u1_Out | Prv_wunderground_signup_return_u2_Out | Prv_wunderground_signup_return_u3_Out:
+        """Makes a NEW Weather Underground account with the person's own email and password, in a
+        session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only
+        the person has; continue with `confirmSignup` in the same session. Ends `signed_up` with
+        the login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_wunderground_confirmSignup_return_u0_Out | Prv_wunderground_confirmSignup_return_u1_Out | Prv_wunderground_confirmSignup_return_u2_Out | Prv_wunderground_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_x(Protocol):
