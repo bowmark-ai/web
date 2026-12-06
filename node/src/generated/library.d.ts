@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 8f9d63bcf1ebffdfd6c6a802c4e44329323051b33e1b36649c2fc78f60c6146a
-// 103 capabilities, 1105 providers, 6993 typed functions, 20 refused.
+// Manifest version: d14ea1dbaacef512571fa8e906ad7e776d0429acf33345a43bf085911c3d7925
+// 103 capabilities, 1105 providers, 7023 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -27957,11 +27957,109 @@ interface BuzzfeedNoArgs {
 
 }
 
+interface BuzzfeedTagArgs {
+  tag: string;
+}
+
+interface BuzzfeedAuthorArgs {
+  username: string;
+}
+
+interface BuzzfeedAuthorPost {
+  id: string;
+  title: string;
+  description: string | null;
+  url: string;
+  imageUrl: string | null;
+  publishedAt: string | null;
+  updatedAt: string | null;
+  author: { name: string | null; username: string | null };
+}
+
+interface BuzzfeedAuthor {
+  username: string;
+  displayName: string;
+  bio: string | null;
+  imageUrl: string | null;
+  memberSince: string | null;
+  buzzCount: number | null;
+  recentPosts: BuzzfeedAuthorPost[];
+}
+
+interface BuzzfeedGame {
+  title: string;
+  url: string;
+  section: string;
+  imageUrl: string | null;
+  author: string | null;
+}
+
+interface BuzzfeedGameList {
+  games: BuzzfeedGame[];
+}
+
+interface BuzzfeedShoppingGuide {
+  id: string;
+  title: string;
+  description: string | null;
+  url: string;
+  imageUrl: string | null;
+  section: string;
+}
+
+interface BuzzfeedShoppingGuideList {
+  guides: BuzzfeedShoppingGuide[];
+}
+
+interface BuzzfeedNewsletter {
+  key: string;
+  title: string;
+  description: string | null;
+  frequency: string | null;
+  category: string | null;
+  slug: string | null;
+  editions: string[];
+}
+
+interface BuzzfeedNewsletterList {
+  newsletters: BuzzfeedNewsletter[];
+}
+
+interface BuzzfeedVideo {
+  id: string;
+  title: string;
+  url: string;
+  imageUrl: string | null;
+  duration: string | null;
+}
+
+interface BuzzfeedVideoList {
+  videos: BuzzfeedVideo[];
+}
+
   /**
    * BuzzFeed (buzzfeed.com): search posts, read articles, listicles and quizzes, and see
    * trending, sections, authors and comments.
    */
   interface Unit {
+    /** Lists the posts on one BuzzFeed tag page (for example marvel). */
+    listTagPosts(args: BuzzfeedTagArgs): Promise<BuzzfeedCardList>;
+
+    /** Returns a BuzzFeed author's or community member's profile and recent posts, by username. */
+    getAuthor(args: BuzzfeedAuthorArgs): Promise<BuzzfeedAuthor>;
+
+    /** Lists BuzzFeed's daily games (word, trivia) with today's puzzle link. */
+    listGames(): Promise<BuzzfeedGameList>;
+
+    /** Lists BuzzFeed's email newsletters with what each covers and how often it sends. */
+    listNewsletters(): Promise<BuzzfeedNewsletterList>;
+
+    /** Lists the latest BuzzFeed videos with title, link and thumbnail. */
+    listVideos(): Promise<BuzzfeedVideoList>;
+
+    /** Lists BuzzFeed Shopping's product guides and deals, grouped by shelf. */
+    listShoppingGuides(): Promise<BuzzfeedShoppingGuideList>;
+
     /** Lists the latest BuzzFeed quizzes, optionally within one category. */
     listQuizzes(args?: BuzzfeedQuizListArgs): Promise<BuzzfeedQuizList>;
 
@@ -57989,12 +58087,89 @@ interface fedexRatedShipment {
   transitTime: string | null;
 }
 
+interface fedexLocation {
+  id: string;
+  name: string;
+  type: string | null;
+  address: { streetLines: string[]; city: string | null; state: string | null; postalCode: string | null; country: string | null };
+  phone: string | null;
+  locationInProperty: string | null;
+  distanceMiles: number | null;
+  latitude: number | null;
+  longitude: number | null;
+  hours: { day: string; type: string | null; opens: string | null; closes: string | null }[];
+}
+
+interface fedexLocationSearch {
+  locations: fedexLocation[];
+  totalResults: number;
+  warnings: string[];
+}
+
+interface fedexLocationDetail {
+  id: string;
+  name: string;
+  type: string | null;
+  address: { streetLines: string[]; city: string | null; state: string | null; postalCode: string | null; country: string | null };
+  phone: string | null;
+  locationInProperty: string | null;
+  distanceMiles: number | null;
+  latitude: number | null;
+  longitude: number | null;
+  hours: { day: string; type: string | null; opens: string | null; closes: string | null }[];
+  maxPackage: { weightLb: number | null; lengthIn: number | null; widthIn: number | null; heightIn: number | null };
+  lockerAvailable: boolean;
+  latestDropoffs: { carrier: string; service: string | null; day: string; time: string }[];
+  services: { carrier: string; service: string | null; kind: string; days: string[] }[];
+}
+
+interface fedexRetailQuote {
+  serviceType: string;
+  serviceName: string;
+  price: number;
+  currency: string;
+  basePrice: number | null;
+  surcharges: { type: string; description: string; amount: number }[];
+  rateZone: string | null;
+  billingWeightLb: number | null;
+}
+
+interface fedexRetailQuoteResult {
+  quotes: fedexRetailQuote[];
+  warnings: string[];
+}
+
   /**
    * FedEx's own documented Rates and Transit Times API (apis.fedex.com) — prices a domestic
    * shipment across FedEx's service levels for a ZIP-to-ZIP move and weight, including FedEx's
    * own delivery-date estimate. No browser, no scraping.
    */
   interface Unit {
+    /**
+     * Finds FedEx drop-off points, FedEx Office stores, Walgreens/Dollar General FedEx counters
+     * and ship centers near a ZIP or postal code: name, address, phone, distance in miles,
+     * coordinates and opening hours by day. No account or key needed. `radiusMiles` defaults to 5
+     * (1-100), `limit` to 25 (1-100), `countryCode` to US.
+     */
+    findLocations(args: {postalCode: string, countryCode?: string, radiusMiles?: number, limit?: number}): Promise<fedexLocationSearch>;
+
+    /**
+     * Gets one FedEx location's full detail by the `locationId` findLocations returned: hours by
+     * day, latest drop-off time per carrier and day, services (drop-off, Hold at Location) with
+     * their days, locker availability and the largest package it takes. Also pass the `postalCode`
+     * you searched with; `countryCode` defaults to US. No account or key needed.
+     */
+    getLocation(args: {locationId: string, postalCode: string, countryCode?: string}): Promise<fedexLocationDetail>;
+
+    /**
+     * Quotes FedEx's published retail price for one package between two US ZIP Codes and a weight
+     * in pounds, for every service that prices it (Ground, Express Saver, 2Day, Overnight...):
+     * list price with fuel and other surcharges itemised, base charge, rate zone and billed
+     * weight. No FedEx account or key needed; delivery dates are not in this answer. For your own
+     * negotiated rates use getRate with a key.
+     */
+    getRetailRateQuote(args: {fromZip: string, toZip: string, weightLb: number}): Promise<fedexRetailQuoteResult>;
+
     /**
      * **Needs your own FedEx developer API key, and US 5-digit ZIP Codes only** — this is FedEx's
      * keyed Rating API, not its public rate calculator. Prices a domestic shipment across every
@@ -62497,6 +62672,55 @@ interface FreshaVenueReviews {
   hasMore: boolean;
 }
 
+interface FreshaBusinessTypes {
+  businessTypes: FreshaBusinessType[];
+}
+
+interface FreshaBusinessType {
+  name: string;
+  slug: string; // The /lp/en/bt/<slug> segment.
+  url: string;
+}
+
+interface GetProfessionalArgs {
+  slug: string; // A professional slug or its fresha.com/p/... URL; getSearchSuggestions returns them under professionals.
+}
+
+interface FreshaProfessional {
+  slug: string;
+  name: string;
+  headline: string | null;
+  locality: string | null;
+  about: string | null;
+  languages: string[];
+  avatarUrl: string | null;
+  rating: number | null;
+  reviewCount: number | null;
+  appointmentsCompleted: string | null;
+  clientsServed: string | null;
+  memberSince: string | null;
+  venues: FreshaProfessionalVenue[];
+  servicesCount: number | null;
+  services: FreshaProfessionalService[];
+  url: string;
+}
+
+interface FreshaProfessionalVenue {
+  id: string;
+  slug: string; // A venue slug, for getVenue.
+  name: string | null;
+  address: string | null;
+  businessType: string | null;
+}
+
+interface FreshaProfessionalService {
+  id: string;
+  name: string | null;
+  duration: string | null;
+  price: string | null;
+  variantIds: string[]; // For getAvailability.
+}
+
   /**
    * Fresha marketplace for salons, barbers, spas, nail, lash and wellness venues: search venues
    * near a place, a venue's services, team, prices, hours and reviews, open appointment times
@@ -62561,6 +62785,19 @@ interface FreshaVenueReviews {
      * amounts and the custom range). Empty when the venue offers none.
      */
     listVenueOffers(args: ListVenueOffersArgs): Promise<FreshaVenueOffers>;
+
+    /**
+     * Lists the kinds of business Fresha lists (hair salons, barbers, nail salons, lashes and
+     * brows, massage, medspas, spas, tattoo, fitness...) with each type's landing page URL.
+     */
+    listBusinessTypes(): Promise<FreshaBusinessTypes>;
+
+    /**
+     * Returns a Fresha professional's public profile from their slug or URL: headline, location,
+     * about, languages, rating and review count, appointments and clients served, the venues they
+     * work at (with venue slugs) and their services with prices and variant ids.
+     */
+    getProfessional(args: GetProfessionalArgs): Promise<FreshaProfessional>;
 
     /**
      * Makes a NEW Fresha account with the person's own email and password, in a session. Pauses
@@ -74950,6 +75187,18 @@ interface HuggingFaceBlogPosts {
   nextPage: number | null;
 }
 
+interface HuggingFaceRunSpaceArgs {
+  space: string;
+  endpoint: string;
+  data?: unknown[];
+}
+
+interface HuggingFaceSpaceRun {
+  space: string;
+  endpoint: string;
+  data: unknown[];
+}
+
   /**
    * Hugging Face (huggingface.co) — the trending models and datasets on the Hub right now,
    * keyword search over every public model and dataset (by name, author or task, sorted by
@@ -75187,6 +75436,15 @@ interface HuggingFaceBlogPosts {
      * `skip` for older posts. Example: listPosts({ limit: 10 }).
      */
     listPosts(args: HuggingFacePostsArgs): Promise<HuggingFacePosts>;
+
+    /**
+     * Calls a running public Gradio Space's own API the way its Submit button does and returns the
+     * outputs. `endpoint` is the Space's api_name ("generate"), `data` its inputs in order. THROWS
+     * on a paused or non-Gradio Space and on an app error; a ZeroGPU Space may refuse an anonymous
+     * call for GPU quota. Example: runSpace({ space: "baidu/Unlimited-SVG", endpoint: "generate"
+     * }).
+     */
+    runSpace(args: HuggingFaceRunSpaceArgs): Promise<HuggingFaceSpaceRun>;
 
     /**
      * Hugging Face's blog, newest first, 14 a page (`page` from 0); pass `nextPage` as `page` for
@@ -101324,6 +101582,59 @@ interface NewsweekCardPage {
   stories: NewsweekStory[];
 }
 
+interface NewsweekLiveBlog {
+  id: string;
+  url: string;
+  title: string;
+  description: string | null;
+  startedAt: string | null;
+  endedAt: string | null;
+  updates: { id: string; headline: string; publishedAt: string | null; text: string }[];
+}
+
+interface NewsweekRankings {
+  rankings: { title: string; url: string; imageUrl: string | null }[];
+}
+
+interface NewsweekRankingTable {
+  title: string;
+  url: string;
+  columns: string[];
+  rows: Record<string, string>[];
+}
+
+interface NewsweekByDateArgs {
+  date: string;
+}
+
+interface NewsweekByDate {
+  date: string;
+  articles: { id: string; url: string; updatedAt: string | null }[];
+}
+
+interface NewsweekPodcasts {
+  podcasts: NewsweekPodcast[];
+}
+
+interface NewsweekNewsletters {
+  newsletters: NewsweekNewsletter[];
+}
+
+interface NewsweekPodcast {
+  slug: string;
+  title: string;
+  url: string;
+  description: string | null;
+}
+
+interface NewsweekNewsletter {
+  slug: string;
+  title: string;
+  frequency: string | null;
+  description: string | null;
+  sampleUrl: string | null;
+}
+
   /**
    * Newsweek news — latest stories, full article text, sections, topics, authors, rankings and
    * comments — article text and the latest-news feed built; the rest queued.
@@ -101371,6 +101682,42 @@ interface NewsweekCardPage {
 
     /** Lists the current live blogs from /live-blog: the article cards on that page. */
     listLiveBlogs(): Promise<NewsweekCardPage>;
+
+    /**
+     * Returns one Newsweek live blog by URL (from listLiveBlogs): its coverage times and every
+     * update, newest first.
+     */
+    getLiveBlog(url: string): Promise<NewsweekLiveBlog>;
+
+    /**
+     * Lists the ranking lists Newsweek currently features (best hospitals, top colleges, …) on
+     * rankings.newsweek.com, with their URLs.
+     */
+    listRankings(): Promise<NewsweekRankings>;
+
+    /**
+     * Returns one Newsweek ranking (a URL from listRankings): its title and table rows keyed by
+     * column. The page's first rows only (about 50).
+     */
+    getRanking(url: string): Promise<NewsweekRankingTable>;
+
+    /**
+     * Lists Newsweek's podcast shows (title, URL, description) from /podcasts. Episodes are not
+     * included: the page loads them in the browser.
+     */
+    listPodcasts(): Promise<NewsweekPodcasts>;
+
+    /**
+     * Lists Newsweek's newsletters from the preference center: title, frequency, description and
+     * sample URL where the card has one.
+     */
+    listNewsletters(): Promise<NewsweekNewsletters>;
+
+    /**
+     * Lists the Newsweek articles in one day's sitemap (id, URL, last-modified time), for any past
+     * date.
+     */
+    listArticlesByDate(args: NewsweekByDateArgs): Promise<NewsweekByDate>;
   }
 }
 
@@ -103706,6 +104053,32 @@ interface NpsPasses {
   passes: NpsFee[];
 }
 
+interface NpsListSearchArgs {
+  parkCode?: string; // four-letter park code; omit for nationwide
+  limit?: number; // 0-50, default 20
+  start?: number; // offset for the next page
+  query?: string; // search words
+}
+
+interface NpsNewsReleases {
+  total: number;
+  start: number;
+  newsReleases: NpsNewsRelease[];
+}
+
+interface NpsArticles {
+  total: number;
+  start: number;
+  articles: NpsArticle[];
+}
+
+interface NpsPage {
+  url: string;
+  title: string;
+  text: string | null;
+  releaseDate?: string | null;
+}
+
 interface NpsListPagingArgs {
   limit?: number; // 0-50, default 50
   start?: number;
@@ -103726,6 +104099,204 @@ interface NpsTopics {
   total: number;
   start: number;
   topics: NpsNamedId[];
+}
+
+interface NpsListPlacesArgs {
+  parkCode?: string; // four-letter park code; omit for nationwide
+  limit?: number; // 0-50, default 20
+  start?: number; // offset for the next page
+}
+
+interface NpsPlace {
+  id: string;
+  title: string;
+  description: string | null;
+  url: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  parkCodes: string[];
+}
+
+interface NpsPlaces {
+  total: number;
+  start: number;
+  places: NpsPlace[];
+}
+
+interface NpsListAmenitiesArgs {
+  parkCode?: string; // four-letter park code; omit for nationwide
+  limit?: number; // 0-50, default 20
+  start?: number; // offset for the next page
+}
+
+interface NpsAmenity {
+  id: string;
+  name: string;
+  category: string | null;
+  parkCode: string | null;
+  latitude: number | null;
+  longitude: number | null;
+}
+
+interface NpsAmenities {
+  total: number;
+  start: number;
+  amenities: NpsAmenity[];
+}
+
+interface NpsListParkingLotsArgs {
+  parkCode?: string; // four-letter park code; omit for nationwide
+  limit?: number; // 0-50, default 20
+  start?: number; // offset for the next page
+}
+
+interface NpsParkingLot {
+  id: string;
+  name: string;
+  parkCode: string | null;
+  description: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  closedTemporarily: boolean;
+  closureNote: string | null;
+  wheelchairAccess: string | null;
+}
+
+interface NpsParkingLots {
+  total: number;
+  start: number;
+  parkingLots: NpsParkingLot[];
+}
+
+interface NpsListToursArgs {
+  parkCode?: string; // four-letter park code; omit for nationwide
+  limit?: number; // 0-50, default 20
+  start?: number; // offset for the next page
+}
+
+interface NpsTourStop {
+  title: string | null;
+  description: string | null;
+}
+
+interface NpsTour {
+  id: string;
+  title: string;
+  parkCodes: string[];
+  description: string | null;
+  duration: string | null;
+  stops: NpsTourStop[];
+}
+
+interface NpsTours {
+  total: number;
+  start: number;
+  tours: NpsTour[];
+}
+
+interface NpsListPassportStampLocationsArgs {
+  parkCode?: string; // four-letter park code; omit for nationwide
+  limit?: number; // 0-50, default 20
+  start?: number; // offset for the next page
+}
+
+interface NpsPassportStampLocation {
+  id: string;
+  label: string;
+  parkCodes: string[];
+  latitude: number | null;
+  longitude: number | null;
+  url: string | null;
+}
+
+interface NpsPassportStampLocations {
+  total: number;
+  start: number;
+  stampLocations: NpsPassportStampLocation[];
+}
+
+interface NpsListPeopleArgs {
+  parkCode?: string; // four-letter park code; omit for nationwide
+  limit?: number; // 0-50, default 20
+  start?: number; // offset for the next page
+}
+
+interface NpsPerson {
+  id: string;
+  name: string;
+  title: string | null;
+  description: string | null;
+  parkCodes: string[];
+  url: string | null;
+}
+
+interface NpsPeople {
+  total: number;
+  start: number;
+  people: NpsPerson[];
+}
+
+interface NpsListLessonPlansArgs {
+  parkCode?: string; // four-letter park code; omit for nationwide
+  limit?: number; // 0-50, default 20
+  start?: number; // offset for the next page
+}
+
+interface NpsLessonPlan {
+  id: string;
+  title: string;
+  objective: string | null;
+  gradeLevel: string | null;
+  duration: string | null;
+  parkCodes: string[];
+  subjects: string[];
+  url: string | null;
+}
+
+interface NpsLessonPlans {
+  total: number;
+  start: number;
+  lessonPlans: NpsLessonPlan[];
+}
+
+interface NpsListVideosArgs {
+  parkCode?: string; // four-letter park code; omit for nationwide
+  limit?: number; // 0-50, default 20
+  start?: number; // offset for the next page
+}
+
+interface NpsVideo {
+  id: string;
+  title: string;
+  description: string | null;
+  durationMs: number | null;
+  parkCodes: string[];
+  url: string | null;
+}
+
+interface NpsVideos {
+  total: number;
+  start: number;
+  videos: NpsVideo[];
+}
+
+interface NpsNewsRelease {
+  id: string;
+  parkCodes: string[];
+  title: string;
+  abstract: string | null;
+  releaseDate: string | null;
+  url: string | null;
+  imageUrl: string | null;
+}
+
+interface NpsArticle {
+  id: string;
+  parkCodes: string[];
+  title: string;
+  summary: string | null;
+  url: string | null;
+  imageUrl: string | null;
 }
 
   /**
@@ -103792,6 +104363,51 @@ interface NpsTopics {
 
     /** Lists the topics parks are tagged with (Civil War, glaciers) with their ids. */
     listTopics(args: NpsListPagingArgs): Promise<NpsTopics>;
+
+    /**
+     * Lists news releases (optionally one park's, or by search words), newest first: title, date,
+     * abstract and link.
+     */
+    listNewsReleases(args: string | NpsListSearchArgs): Promise<NpsNewsReleases>;
+
+    /** Returns one news release's full text and date, by its nps.gov URL. */
+    getNewsRelease(args: string | {url: string}): Promise<NpsPage>;
+
+    /**
+     * Lists articles about a park or a topic (history, nature, science) with title, summary and
+     * link.
+     */
+    listArticles(args: string | NpsListSearchArgs): Promise<NpsArticles>;
+
+    /** Returns one nps.gov article's full text, by its URL. */
+    getArticle(args: string | {url: string}): Promise<NpsPage>;
+
+    /**
+     * Lists notable places inside parks (landmarks, trails, buildings) with description and
+     * coordinates.
+     */
+    listPlaces(args: string | NpsListPlacesArgs): Promise<NpsPlaces>;
+
+    /** Lists the amenities at parks (restrooms, food, Wi-Fi, EV charging) and where each is. */
+    listAmenities(args: string | NpsListAmenitiesArgs): Promise<NpsAmenities>;
+
+    /** Lists parks' parking lots with location, wheelchair access and any closure. */
+    listParkingLots(args: string | NpsListParkingLotsArgs): Promise<NpsParkingLots>;
+
+    /** Lists self-guided tours at parks with their stops and duration. */
+    listTours(args: string | NpsListToursArgs): Promise<NpsTours>;
+
+    /** Lists where a park's Passport To Your National Parks stamps are kept. */
+    listPassportStampLocations(args: string | NpsListPassportStampLocationsArgs): Promise<NpsPassportStampLocations>;
+
+    /** Lists notable people associated with parks, with a short description and link. */
+    listPeople(args: string | NpsListPeopleArgs): Promise<NpsPeople>;
+
+    /** Lists educator lesson plans for parks, with grade level and duration. */
+    listLessonPlans(args: string | NpsListLessonPlansArgs): Promise<NpsLessonPlans>;
+
+    /** Lists parks' videos with title, length and URL. */
+    listVideos(args: string | NpsListVideosArgs): Promise<NpsVideos>;
   }
 }
 

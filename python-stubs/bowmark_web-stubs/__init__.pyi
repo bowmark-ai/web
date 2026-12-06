@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 8f9d63bcf1ebffdfd6c6a802c4e44329323051b33e1b36649c2fc78f60c6146a
-# 103 capabilities, 1105 providers, 6965 typed functions, 20 refused.
+# Manifest version: d14ea1dbaacef512571fa8e906ad7e776d0429acf33345a43bf085911c3d7925
+# 103 capabilities, 1105 providers, 6995 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -17645,6 +17645,86 @@ class Prv_businessinsider_com_BusinessInsiderPostedComment_Out(TypedDict):
     createdAt: NotRequired[str]
     parentId: NotRequired[str]
 
+class Prv_buzzfeed_BuzzfeedTagArgs_In(TypedDict):
+    tag: str
+
+class Prv_buzzfeed_BuzzfeedCardList_Out(TypedDict):
+    posts: list[Prv_buzzfeed_BuzzfeedCard_Out]
+
+class Prv_buzzfeed_BuzzfeedCard_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+
+class Prv_buzzfeed_BuzzfeedAuthorArgs_In(TypedDict):
+    username: str
+
+class Prv_buzzfeed_BuzzfeedAuthor_Out(TypedDict):
+    username: str
+    displayName: str
+    bio: str | None
+    imageUrl: str | None
+    memberSince: str | None
+    buzzCount: float | None
+    recentPosts: list[Prv_buzzfeed_BuzzfeedAuthorPost_Out]
+
+class Prv_buzzfeed_BuzzfeedAuthorPost_Out(TypedDict):
+    id: str
+    title: str
+    description: str | None
+    url: str
+    imageUrl: str | None
+    publishedAt: str | None
+    updatedAt: str | None
+    author: Prv_buzzfeed_BuzzfeedAuthorPost_Out_author_Out
+
+class Prv_buzzfeed_BuzzfeedAuthorPost_Out_author_Out(TypedDict):
+    name: str | None
+    username: str | None
+
+class Prv_buzzfeed_BuzzfeedGameList_Out(TypedDict):
+    games: list[Prv_buzzfeed_BuzzfeedGame_Out]
+
+class Prv_buzzfeed_BuzzfeedGame_Out(TypedDict):
+    title: str
+    url: str
+    section: str
+    imageUrl: str | None
+    author: str | None
+
+class Prv_buzzfeed_BuzzfeedNewsletterList_Out(TypedDict):
+    newsletters: list[Prv_buzzfeed_BuzzfeedNewsletter_Out]
+
+class Prv_buzzfeed_BuzzfeedNewsletter_Out(TypedDict):
+    key: str
+    title: str
+    description: str | None
+    frequency: str | None
+    category: str | None
+    slug: str | None
+    editions: list[str]
+
+class Prv_buzzfeed_BuzzfeedVideoList_Out(TypedDict):
+    videos: list[Prv_buzzfeed_BuzzfeedVideo_Out]
+
+class Prv_buzzfeed_BuzzfeedVideo_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    imageUrl: str | None
+    duration: str | None
+
+class Prv_buzzfeed_BuzzfeedShoppingGuideList_Out(TypedDict):
+    guides: list[Prv_buzzfeed_BuzzfeedShoppingGuide_Out]
+
+class Prv_buzzfeed_BuzzfeedShoppingGuide_Out(TypedDict):
+    id: str
+    title: str
+    description: str | None
+    url: str
+    imageUrl: str | None
+    section: str
+
 class Prv_buzzfeed_BuzzfeedQuizListArgs_In(TypedDict):
     category: NotRequired[str]
 
@@ -17667,11 +17747,6 @@ class Prv_buzzfeed_BuzzfeedSectionPosts_Out(TypedDict):
     section: str
     posts: list[Prv_buzzfeed_BuzzfeedCard_Out]
 
-class Prv_buzzfeed_BuzzfeedCard_Out(TypedDict):
-    id: str
-    title: str
-    url: str
-
 class Prv_buzzfeed_BuzzfeedSections_Out(TypedDict):
     sections: list[Prv_buzzfeed_BuzzfeedSections_Out_sections_item_Out]
 
@@ -17679,9 +17754,6 @@ class Prv_buzzfeed_BuzzfeedSections_Out_sections_item_Out(TypedDict):
     slug: str
     name: str
     url: str
-
-class Prv_buzzfeed_BuzzfeedCardList_Out(TypedDict):
-    posts: list[Prv_buzzfeed_BuzzfeedCard_Out]
 
 class Prv_buzzfeed_BuzzfeedPost_Out(TypedDict):
     id: str
@@ -38132,6 +38204,118 @@ class Prv_fec_FecDisbursement_Out(TypedDict):
     date: str | None
     pdfUrl: str | None
 
+class Prv_fedex_findLocations_args_In(TypedDict):
+    postalCode: str
+    countryCode: NotRequired[str]
+    radiusMiles: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_fedex_fedexLocationSearch_Out(TypedDict):
+    locations: list[Prv_fedex_fedexLocation_Out]
+    totalResults: float
+    warnings: list[str]
+
+class Prv_fedex_fedexLocation_Out(TypedDict):
+    id: str
+    name: str
+    type: str | None
+    address: Prv_fedex_fedexLocation_Out_address_Out
+    phone: str | None
+    locationInProperty: str | None
+    distanceMiles: float | None
+    latitude: float | None
+    longitude: float | None
+    hours: list[Prv_fedex_fedexLocation_Out_hours_item_Out]
+
+class Prv_fedex_fedexLocation_Out_address_Out(TypedDict):
+    streetLines: list[str]
+    city: str | None
+    state: str | None
+    postalCode: str | None
+    country: str | None
+
+class Prv_fedex_fedexLocation_Out_hours_item_Out(TypedDict):
+    day: str
+    type: str | None
+    opens: str | None
+    closes: str | None
+
+class Prv_fedex_getLocation_args_In(TypedDict):
+    locationId: str
+    postalCode: str
+    countryCode: NotRequired[str]
+
+class Prv_fedex_fedexLocationDetail_Out(TypedDict):
+    id: str
+    name: str
+    type: str | None
+    address: Prv_fedex_fedexLocationDetail_Out_address_Out
+    phone: str | None
+    locationInProperty: str | None
+    distanceMiles: float | None
+    latitude: float | None
+    longitude: float | None
+    hours: list[Prv_fedex_fedexLocationDetail_Out_hours_item_Out]
+    maxPackage: Prv_fedex_fedexLocationDetail_Out_maxPackage_Out
+    lockerAvailable: bool
+    latestDropoffs: list[Prv_fedex_fedexLocationDetail_Out_latestDropoffs_item_Out]
+    services: list[Prv_fedex_fedexLocationDetail_Out_services_item_Out]
+
+class Prv_fedex_fedexLocationDetail_Out_address_Out(TypedDict):
+    streetLines: list[str]
+    city: str | None
+    state: str | None
+    postalCode: str | None
+    country: str | None
+
+class Prv_fedex_fedexLocationDetail_Out_hours_item_Out(TypedDict):
+    day: str
+    type: str | None
+    opens: str | None
+    closes: str | None
+
+class Prv_fedex_fedexLocationDetail_Out_maxPackage_Out(TypedDict):
+    weightLb: float | None
+    lengthIn: float | None
+    widthIn: float | None
+    heightIn: float | None
+
+class Prv_fedex_fedexLocationDetail_Out_latestDropoffs_item_Out(TypedDict):
+    carrier: str
+    service: str | None
+    day: str
+    time: str
+
+class Prv_fedex_fedexLocationDetail_Out_services_item_Out(TypedDict):
+    carrier: str
+    service: str | None
+    kind: str
+    days: list[str]
+
+class Prv_fedex_getRetailRateQuote_args_In(TypedDict):
+    fromZip: str
+    toZip: str
+    weightLb: float
+
+class Prv_fedex_fedexRetailQuoteResult_Out(TypedDict):
+    quotes: list[Prv_fedex_fedexRetailQuote_Out]
+    warnings: list[str]
+
+class Prv_fedex_fedexRetailQuote_Out(TypedDict):
+    serviceType: str
+    serviceName: str
+    price: float
+    currency: str
+    basePrice: float | None
+    surcharges: list[Prv_fedex_fedexRetailQuote_Out_surcharges_item_Out]
+    rateZone: str | None
+    billingWeightLb: float | None
+
+class Prv_fedex_fedexRetailQuote_Out_surcharges_item_Out(TypedDict):
+    type: str
+    description: str
+    amount: float
+
 class Prv_fedex_getRate_args_In(TypedDict):
     fromZip: str
     toZip: str
@@ -40963,6 +41147,49 @@ class Prv_fresha_FreshaGiftCardOffer_Out(TypedDict):
 class Prv_fresha_FreshaGiftCardOffer_Out_amounts_item_Out(TypedDict):
     value: float | None
     price: str | None
+
+class Prv_fresha_FreshaBusinessTypes_Out(TypedDict):
+    businessTypes: list[Prv_fresha_FreshaBusinessType_Out]
+
+class Prv_fresha_FreshaBusinessType_Out(TypedDict):
+    name: str
+    slug: str
+    url: str
+
+class Prv_fresha_GetProfessionalArgs_In(TypedDict):
+    slug: str
+
+class Prv_fresha_FreshaProfessional_Out(TypedDict):
+    slug: str
+    name: str
+    headline: str | None
+    locality: str | None
+    about: str | None
+    languages: list[str]
+    avatarUrl: str | None
+    rating: float | None
+    reviewCount: float | None
+    appointmentsCompleted: str | None
+    clientsServed: str | None
+    memberSince: str | None
+    venues: list[Prv_fresha_FreshaProfessionalVenue_Out]
+    servicesCount: float | None
+    services: list[Prv_fresha_FreshaProfessionalService_Out]
+    url: str
+
+class Prv_fresha_FreshaProfessionalVenue_Out(TypedDict):
+    id: str
+    slug: str
+    name: str | None
+    address: str | None
+    businessType: str | None
+
+class Prv_fresha_FreshaProfessionalService_Out(TypedDict):
+    id: str
+    name: str | None
+    duration: str | None
+    price: str | None
+    variantIds: list[str]
 
 class Prv_fresha_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -48851,6 +49078,16 @@ class Prv_huggingface_HuggingFacePost_Out_author_u0_Out(TypedDict):
 class Prv_huggingface_HuggingFacePost_Out_reactions_item_Out(TypedDict):
     reaction: str | None
     count: float | None
+
+class Prv_huggingface_HuggingFaceRunSpaceArgs_In(TypedDict):
+    space: str
+    endpoint: str
+    data: NotRequired[Sequence[Any]]
+
+class Prv_huggingface_HuggingFaceSpaceRun_Out(TypedDict):
+    space: str
+    endpoint: str
+    data: list[Any]
 
 class Prv_huggingface_HuggingFaceBlogArgs_In(TypedDict):
     page: NotRequired[float]
@@ -65886,6 +66123,66 @@ class Prv_newsweek_NewsweekCardPage_Out(TypedDict):
     url: str
     stories: list[Prv_newsweek_NewsweekStory_Out]
 
+class Prv_newsweek_NewsweekLiveBlog_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    description: str | None
+    startedAt: str | None
+    endedAt: str | None
+    updates: list[Prv_newsweek_NewsweekLiveBlog_Out_updates_item_Out]
+
+class Prv_newsweek_NewsweekLiveBlog_Out_updates_item_Out(TypedDict):
+    id: str
+    headline: str
+    publishedAt: str | None
+    text: str
+
+class Prv_newsweek_NewsweekRankings_Out(TypedDict):
+    rankings: list[Prv_newsweek_NewsweekRankings_Out_rankings_item_Out]
+
+class Prv_newsweek_NewsweekRankings_Out_rankings_item_Out(TypedDict):
+    title: str
+    url: str
+    imageUrl: str | None
+
+class Prv_newsweek_NewsweekRankingTable_Out(TypedDict):
+    title: str
+    url: str
+    columns: list[str]
+    rows: list[Mapping[str, str]]
+
+class Prv_newsweek_NewsweekPodcasts_Out(TypedDict):
+    podcasts: list[Prv_newsweek_NewsweekPodcast_Out]
+
+class Prv_newsweek_NewsweekPodcast_Out(TypedDict):
+    slug: str
+    title: str
+    url: str
+    description: str | None
+
+class Prv_newsweek_NewsweekNewsletters_Out(TypedDict):
+    newsletters: list[Prv_newsweek_NewsweekNewsletter_Out]
+
+class Prv_newsweek_NewsweekNewsletter_Out(TypedDict):
+    slug: str
+    title: str
+    frequency: str | None
+    description: str | None
+    sampleUrl: str | None
+
+class Prv_newsweek_NewsweekByDateArgs_In(TypedDict):
+    date: str
+
+class Prv_newsweek_NewsweekByDate_Out(TypedDict):
+    date: str
+    articles: list[Prv_newsweek_NewsweekByDate_Out_articles_item_Out]
+
+class Prv_newsweek_NewsweekByDate_Out_articles_item_Out(TypedDict):
+    id: str
+    url: str
+    updatedAt: str | None
+
 class Prv_newyorkpost_NypostHeadlines_Out(TypedDict):
     headlines: list[Prv_newyorkpost_NypostStory_Out]
     warnings: list[str]
@@ -67583,6 +67880,205 @@ class Prv_nps_NpsTopics_Out(TypedDict):
     total: float
     start: float
     topics: list[Prv_nps_NpsNamedId_Out]
+
+class Prv_nps_NpsListSearchArgs_In(TypedDict):
+    parkCode: NotRequired[str]
+    limit: NotRequired[float]
+    start: NotRequired[float]
+    query: NotRequired[str]
+
+class Prv_nps_NpsNewsReleases_Out(TypedDict):
+    total: float
+    start: float
+    newsReleases: list[Prv_nps_NpsNewsRelease_Out]
+
+class Prv_nps_NpsNewsRelease_Out(TypedDict):
+    id: str
+    parkCodes: list[str]
+    title: str
+    abstract: str | None
+    releaseDate: str | None
+    url: str | None
+    imageUrl: str | None
+
+class Prv_nps_getNewsRelease_args_u1_In(TypedDict):
+    url: str
+
+class Prv_nps_NpsPage_Out(TypedDict):
+    url: str
+    title: str
+    text: str | None
+    releaseDate: NotRequired[str | None]
+
+class Prv_nps_NpsArticles_Out(TypedDict):
+    total: float
+    start: float
+    articles: list[Prv_nps_NpsArticle_Out]
+
+class Prv_nps_NpsArticle_Out(TypedDict):
+    id: str
+    parkCodes: list[str]
+    title: str
+    summary: str | None
+    url: str | None
+    imageUrl: str | None
+
+class Prv_nps_getArticle_args_u1_In(TypedDict):
+    url: str
+
+class Prv_nps_NpsListPlacesArgs_In(TypedDict):
+    parkCode: NotRequired[str]
+    limit: NotRequired[float]
+    start: NotRequired[float]
+
+class Prv_nps_NpsPlaces_Out(TypedDict):
+    total: float
+    start: float
+    places: list[Prv_nps_NpsPlace_Out]
+
+class Prv_nps_NpsPlace_Out(TypedDict):
+    id: str
+    title: str
+    description: str | None
+    url: str | None
+    latitude: float | None
+    longitude: float | None
+    parkCodes: list[str]
+
+class Prv_nps_NpsListAmenitiesArgs_In(TypedDict):
+    parkCode: NotRequired[str]
+    limit: NotRequired[float]
+    start: NotRequired[float]
+
+class Prv_nps_NpsAmenities_Out(TypedDict):
+    total: float
+    start: float
+    amenities: list[Prv_nps_NpsAmenity_Out]
+
+class Prv_nps_NpsAmenity_Out(TypedDict):
+    id: str
+    name: str
+    category: str | None
+    parkCode: str | None
+    latitude: float | None
+    longitude: float | None
+
+class Prv_nps_NpsListParkingLotsArgs_In(TypedDict):
+    parkCode: NotRequired[str]
+    limit: NotRequired[float]
+    start: NotRequired[float]
+
+class Prv_nps_NpsParkingLots_Out(TypedDict):
+    total: float
+    start: float
+    parkingLots: list[Prv_nps_NpsParkingLot_Out]
+
+class Prv_nps_NpsParkingLot_Out(TypedDict):
+    id: str
+    name: str
+    parkCode: str | None
+    description: str | None
+    latitude: float | None
+    longitude: float | None
+    closedTemporarily: bool
+    closureNote: str | None
+    wheelchairAccess: str | None
+
+class Prv_nps_NpsListToursArgs_In(TypedDict):
+    parkCode: NotRequired[str]
+    limit: NotRequired[float]
+    start: NotRequired[float]
+
+class Prv_nps_NpsTours_Out(TypedDict):
+    total: float
+    start: float
+    tours: list[Prv_nps_NpsTour_Out]
+
+class Prv_nps_NpsTour_Out(TypedDict):
+    id: str
+    title: str
+    parkCodes: list[str]
+    description: str | None
+    duration: str | None
+    stops: list[Prv_nps_NpsTourStop_Out]
+
+class Prv_nps_NpsTourStop_Out(TypedDict):
+    title: str | None
+    description: str | None
+
+class Prv_nps_NpsListPassportStampLocationsArgs_In(TypedDict):
+    parkCode: NotRequired[str]
+    limit: NotRequired[float]
+    start: NotRequired[float]
+
+class Prv_nps_NpsPassportStampLocations_Out(TypedDict):
+    total: float
+    start: float
+    stampLocations: list[Prv_nps_NpsPassportStampLocation_Out]
+
+class Prv_nps_NpsPassportStampLocation_Out(TypedDict):
+    id: str
+    label: str
+    parkCodes: list[str]
+    latitude: float | None
+    longitude: float | None
+    url: str | None
+
+class Prv_nps_NpsListPeopleArgs_In(TypedDict):
+    parkCode: NotRequired[str]
+    limit: NotRequired[float]
+    start: NotRequired[float]
+
+class Prv_nps_NpsPeople_Out(TypedDict):
+    total: float
+    start: float
+    people: list[Prv_nps_NpsPerson_Out]
+
+class Prv_nps_NpsPerson_Out(TypedDict):
+    id: str
+    name: str
+    title: str | None
+    description: str | None
+    parkCodes: list[str]
+    url: str | None
+
+class Prv_nps_NpsListLessonPlansArgs_In(TypedDict):
+    parkCode: NotRequired[str]
+    limit: NotRequired[float]
+    start: NotRequired[float]
+
+class Prv_nps_NpsLessonPlans_Out(TypedDict):
+    total: float
+    start: float
+    lessonPlans: list[Prv_nps_NpsLessonPlan_Out]
+
+class Prv_nps_NpsLessonPlan_Out(TypedDict):
+    id: str
+    title: str
+    objective: str | None
+    gradeLevel: str | None
+    duration: str | None
+    parkCodes: list[str]
+    subjects: list[str]
+    url: str | None
+
+class Prv_nps_NpsListVideosArgs_In(TypedDict):
+    parkCode: NotRequired[str]
+    limit: NotRequired[float]
+    start: NotRequired[float]
+
+class Prv_nps_NpsVideos_Out(TypedDict):
+    total: float
+    start: float
+    videos: list[Prv_nps_NpsVideo_Out]
+
+class Prv_nps_NpsVideo_Out(TypedDict):
+    id: str
+    title: str
+    description: str | None
+    durationMs: float | None
+    parkCodes: list[str]
+    url: str | None
 
 class Prv_nuget_nugetPackagePage_Out(TypedDict):
     results: list[Prv_nuget_nugetPackage_Out]
@@ -118349,6 +118845,24 @@ class Prv_buzzfeed(Protocol):
     trending, sections, authors and comments.
     """
 
+    async def listTagPosts(self, args: Prv_buzzfeed_BuzzfeedTagArgs_In, /) -> Prv_buzzfeed_BuzzfeedCardList_Out:
+        """Lists the posts on one BuzzFeed tag page (for example marvel)."""
+
+    async def getAuthor(self, args: Prv_buzzfeed_BuzzfeedAuthorArgs_In, /) -> Prv_buzzfeed_BuzzfeedAuthor_Out:
+        """Returns a BuzzFeed author's or community member's profile and recent posts, by username."""
+
+    async def listGames(self, /) -> Prv_buzzfeed_BuzzfeedGameList_Out:
+        """Lists BuzzFeed's daily games (word, trivia) with today's puzzle link."""
+
+    async def listNewsletters(self, /) -> Prv_buzzfeed_BuzzfeedNewsletterList_Out:
+        """Lists BuzzFeed's email newsletters with what each covers and how often it sends."""
+
+    async def listVideos(self, /) -> Prv_buzzfeed_BuzzfeedVideoList_Out:
+        """Lists the latest BuzzFeed videos with title, link and thumbnail."""
+
+    async def listShoppingGuides(self, /) -> Prv_buzzfeed_BuzzfeedShoppingGuideList_Out:
+        """Lists BuzzFeed Shopping's product guides and deals, grouped by shelf."""
+
     async def listQuizzes(self, args: Prv_buzzfeed_BuzzfeedQuizListArgs_In | None = None, /) -> Prv_buzzfeed_BuzzfeedQuizList_Out:
         """Lists the latest BuzzFeed quizzes, optionally within one category."""
 
@@ -128150,6 +128664,28 @@ class Prv_fedex(Protocol):
     FedEx's own delivery-date estimate. No browser, no scraping.
     """
 
+    async def findLocations(self, args: Prv_fedex_findLocations_args_In, /) -> Prv_fedex_fedexLocationSearch_Out:
+        """Finds FedEx drop-off points, FedEx Office stores, Walgreens/Dollar General FedEx
+        counters and ship centers near a ZIP or postal code: name, address, phone, distance in
+        miles, coordinates and opening hours by day. No account or key needed. `radiusMiles`
+        defaults to 5 (1-100), `limit` to 25 (1-100), `countryCode` to US.
+        """
+
+    async def getLocation(self, args: Prv_fedex_getLocation_args_In, /) -> Prv_fedex_fedexLocationDetail_Out:
+        """Gets one FedEx location's full detail by the `locationId` findLocations returned: hours
+        by day, latest drop-off time per carrier and day, services (drop-off, Hold at Location)
+        with their days, locker availability and the largest package it takes. Also pass the
+        `postalCode` you searched with; `countryCode` defaults to US. No account or key needed.
+        """
+
+    async def getRetailRateQuote(self, args: Prv_fedex_getRetailRateQuote_args_In, /) -> Prv_fedex_fedexRetailQuoteResult_Out:
+        """Quotes FedEx's published retail price for one package between two US ZIP Codes and a
+        weight in pounds, for every service that prices it (Ground, Express Saver, 2Day,
+        Overnight...): list price with fuel and other surcharges itemised, base charge, rate
+        zone and billed weight. No FedEx account or key needed; delivery dates are not in this
+        answer. For your own negotiated rates use getRate with a key.
+        """
+
     async def getRate(self, args: Prv_fedex_getRate_args_In, /) -> list[Prv_fedex_fedexRatedShipment_Out]:
         """**Needs your own FedEx developer API key, and US 5-digit ZIP Codes only** — this is
         FedEx's keyed Rating API, not its public rate calculator. Prices a domestic shipment
@@ -129704,6 +130240,18 @@ class Prv_fresha(Protocol):
         """Lists what a Fresha venue sells besides appointments, from its slug or URL: packages
         (price, what they include), memberships (price, billing period, benefits) and the gift
         card (fixed amounts and the custom range). Empty when the venue offers none.
+        """
+
+    async def listBusinessTypes(self, /) -> Prv_fresha_FreshaBusinessTypes_Out:
+        """Lists the kinds of business Fresha lists (hair salons, barbers, nail salons, lashes and
+        brows, massage, medspas, spas, tattoo, fitness...) with each type's landing page URL.
+        """
+
+    async def getProfessional(self, args: Prv_fresha_GetProfessionalArgs_In, /) -> Prv_fresha_FreshaProfessional_Out:
+        """Returns a Fresha professional's public profile from their slug or URL: headline,
+        location, about, languages, rating and review count, appointments and clients served,
+        the venues they work at (with venue slugs) and their services with prices and variant
+        ids.
         """
 
     async def signup(self, args: Any, /) -> Prv_fresha_signup_return_u0_Out | Prv_fresha_signup_return_u1_Out | Prv_fresha_signup_return_u2_Out | Prv_fresha_signup_return_u3_Out:
@@ -133989,6 +134537,14 @@ class Prv_huggingface(Protocol):
     async def listPosts(self, args: Prv_huggingface_HuggingFacePostsArgs_In, /) -> Prv_huggingface_HuggingFacePosts_Out:
         """The Hub's social posts feed, newest first (`limit` 1-10, default 10); pass `nextSkip` as
         `skip` for older posts. Example: listPosts({ limit: 10 }).
+        """
+
+    async def runSpace(self, args: Prv_huggingface_HuggingFaceRunSpaceArgs_In, /) -> Prv_huggingface_HuggingFaceSpaceRun_Out:
+        """Calls a running public Gradio Space's own API the way its Submit button does and returns
+        the outputs. `endpoint` is the Space's api_name ("generate"), `data` its inputs in
+        order. THROWS on a paused or non-Gradio Space and on an app error; a ZeroGPU Space may
+        refuse an anonymous call for GPU quota. Example: runSpace({ space:
+        "baidu/Unlimited-SVG", endpoint: "generate" }).
         """
 
     async def listBlogPosts(self, args: Prv_huggingface_HuggingFaceBlogArgs_In, /) -> Prv_huggingface_HuggingFaceBlogPosts_Out:
@@ -142625,6 +143181,36 @@ class Prv_newsweek(Protocol):
     async def listLiveBlogs(self, /) -> Prv_newsweek_NewsweekCardPage_Out:
         """Lists the current live blogs from /live-blog: the article cards on that page."""
 
+    async def getLiveBlog(self, url: str, /) -> Prv_newsweek_NewsweekLiveBlog_Out:
+        """Returns one Newsweek live blog by URL (from listLiveBlogs): its coverage times and every
+        update, newest first.
+        """
+
+    async def listRankings(self, /) -> Prv_newsweek_NewsweekRankings_Out:
+        """Lists the ranking lists Newsweek currently features (best hospitals, top colleges, …) on
+        rankings.newsweek.com, with their URLs.
+        """
+
+    async def getRanking(self, url: str, /) -> Prv_newsweek_NewsweekRankingTable_Out:
+        """Returns one Newsweek ranking (a URL from listRankings): its title and table rows keyed
+        by column. The page's first rows only (about 50).
+        """
+
+    async def listPodcasts(self, /) -> Prv_newsweek_NewsweekPodcasts_Out:
+        """Lists Newsweek's podcast shows (title, URL, description) from /podcasts. Episodes are
+        not included: the page loads them in the browser.
+        """
+
+    async def listNewsletters(self, /) -> Prv_newsweek_NewsweekNewsletters_Out:
+        """Lists Newsweek's newsletters from the preference center: title, frequency, description
+        and sample URL where the card has one.
+        """
+
+    async def listArticlesByDate(self, args: Prv_newsweek_NewsweekByDateArgs_In, /) -> Prv_newsweek_NewsweekByDate_Out:
+        """Lists the Newsweek articles in one day's sitemap (id, URL, last-modified time), for any
+        past date.
+        """
+
 class Prv_newyorkpost(Protocol):
     """New York Post's news, read logged out: headlines, sections, search, articles,
     columnists, videos, podcasts and horoscopes. Comments and newsletters need a caller
@@ -143354,6 +143940,48 @@ class Prv_nps(Protocol):
 
     async def listTopics(self, args: Prv_nps_NpsListPagingArgs_In, /) -> Prv_nps_NpsTopics_Out:
         """Lists the topics parks are tagged with (Civil War, glaciers) with their ids."""
+
+    async def listNewsReleases(self, args: str | Prv_nps_NpsListSearchArgs_In, /) -> Prv_nps_NpsNewsReleases_Out:
+        """Lists news releases (optionally one park's, or by search words), newest first: title,
+        date, abstract and link.
+        """
+
+    async def getNewsRelease(self, args: str | Prv_nps_getNewsRelease_args_u1_In, /) -> Prv_nps_NpsPage_Out:
+        """Returns one news release's full text and date, by its nps.gov URL."""
+
+    async def listArticles(self, args: str | Prv_nps_NpsListSearchArgs_In, /) -> Prv_nps_NpsArticles_Out:
+        """Lists articles about a park or a topic (history, nature, science) with title, summary
+        and link.
+        """
+
+    async def getArticle(self, args: str | Prv_nps_getArticle_args_u1_In, /) -> Prv_nps_NpsPage_Out:
+        """Returns one nps.gov article's full text, by its URL."""
+
+    async def listPlaces(self, args: str | Prv_nps_NpsListPlacesArgs_In, /) -> Prv_nps_NpsPlaces_Out:
+        """Lists notable places inside parks (landmarks, trails, buildings) with description and
+        coordinates.
+        """
+
+    async def listAmenities(self, args: str | Prv_nps_NpsListAmenitiesArgs_In, /) -> Prv_nps_NpsAmenities_Out:
+        """Lists the amenities at parks (restrooms, food, Wi-Fi, EV charging) and where each is."""
+
+    async def listParkingLots(self, args: str | Prv_nps_NpsListParkingLotsArgs_In, /) -> Prv_nps_NpsParkingLots_Out:
+        """Lists parks' parking lots with location, wheelchair access and any closure."""
+
+    async def listTours(self, args: str | Prv_nps_NpsListToursArgs_In, /) -> Prv_nps_NpsTours_Out:
+        """Lists self-guided tours at parks with their stops and duration."""
+
+    async def listPassportStampLocations(self, args: str | Prv_nps_NpsListPassportStampLocationsArgs_In, /) -> Prv_nps_NpsPassportStampLocations_Out:
+        """Lists where a park's Passport To Your National Parks stamps are kept."""
+
+    async def listPeople(self, args: str | Prv_nps_NpsListPeopleArgs_In, /) -> Prv_nps_NpsPeople_Out:
+        """Lists notable people associated with parks, with a short description and link."""
+
+    async def listLessonPlans(self, args: str | Prv_nps_NpsListLessonPlansArgs_In, /) -> Prv_nps_NpsLessonPlans_Out:
+        """Lists educator lesson plans for parks, with grade level and duration."""
+
+    async def listVideos(self, args: str | Prv_nps_NpsListVideosArgs_In, /) -> Prv_nps_NpsVideos_Out:
+        """Lists parks' videos with title, length and URL."""
 
 class Prv_nuget(Protocol):
     """nuget.org, the .NET package registry — find packages by keyword, read one package's

@@ -1,5 +1,5 @@
 {
-  "version": "8f9d63bcf1ebffdfd6c6a802c4e44329323051b33e1b36649c2fc78f60c6146a",
+  "version": "d14ea1dbaacef512571fa8e906ad7e776d0429acf33345a43bf085911c3d7925",
   "units": {
     "address_validation": {
       "defs": {
@@ -36906,6 +36906,18 @@
     },
     "providers.buzzfeed": {
       "defs": {
+        "BuzzfeedAuthorArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "username",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "BuzzfeedQuizListArgs": {
           "k": "object",
           "props": [
@@ -36981,9 +36993,45 @@
               "optional": false
             }
           ]
+        },
+        "BuzzfeedTagArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "tag",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
         }
       },
       "functions": {
+        "listTagPosts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BuzzfeedTagArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getAuthor": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BuzzfeedAuthorArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listGames": [],
+        "listNewsletters": [],
+        "listVideos": [],
+        "listShoppingGuides": [],
         "listQuizzes": [
           {
             "name": "args",
@@ -37046,14 +37094,20 @@
         ]
       },
       "digests": {
-        "listQuizzes": "60530a2bf94869b1",
-        "listSectionPosts": "c23010b5f801eb79",
-        "listSections": "72470524afad6663",
-        "listTrending": "8c0852c7922f0e5e",
-        "getPost": "82cfe7b5d68fd7cd",
-        "getQuiz": "672074a14a90da02",
-        "searchPosts": "27dd0aae84b514bd",
-        "suggestSearch": "b149fb43eadd0dad"
+        "listTagPosts": "43dc9c94f94fe2d3",
+        "getAuthor": "bfa295c37d4346bc",
+        "listGames": "bde25cecb6e2a91c",
+        "listNewsletters": "1145152fdd6225ef",
+        "listVideos": "81c78cd8dbb1e462",
+        "listShoppingGuides": "d595bc4960401dfb",
+        "listQuizzes": "f13421893b24b3ee",
+        "listSectionPosts": "1943465c37bf8108",
+        "listSections": "39322c61524f32a9",
+        "listTrending": "7ea93c42ddea58fb",
+        "getPost": "f2ba957eab294d0d",
+        "getQuiz": "840b68f26764bb54",
+        "searchPosts": "659c909271eae4c7",
+        "suggestSearch": "74446eb093c9000e"
       }
     },
     "providers.bykoket": {
@@ -80622,6 +80676,109 @@
     "providers.fedex": {
       "defs": {},
       "functions": {
+        "findLocations": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "postalCode",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "countryCode",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "radiusMiles",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getLocation": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "locationId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "postalCode",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "countryCode",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getRetailRateQuote": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "fromZip",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "toZip",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "weightLb",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getRate": [
           {
             "name": "args",
@@ -80681,9 +80838,12 @@
         ]
       },
       "digests": {
-        "getRate": "29804a6d0fa15a72",
-        "signup": "ea7063514ce5b2ca",
-        "confirmSignup": "7bcd2d4b48974c44"
+        "findLocations": "6a7d9152db7c3946",
+        "getLocation": "c238735079aaca56",
+        "getRetailRateQuote": "4f33c0a513b25626",
+        "getRate": "274b026614bd1e2b",
+        "signup": "8da85e0def534ef2",
+        "confirmSignup": "a2efab22f69bdb87"
       }
     },
     "providers.ferguson": {
@@ -86115,6 +86275,18 @@
             }
           ]
         },
+        "GetProfessionalArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "GetVenuePhotosArgs": {
           "k": "object",
           "props": [
@@ -86327,6 +86499,17 @@
             "optional": false
           }
         ],
+        "listBusinessTypes": [],
+        "getProfessional": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetProfessionalArgs"
+            },
+            "optional": false
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -86347,16 +86530,18 @@
         ]
       },
       "digests": {
-        "searchVenues": "90fec82e16c6c37b",
-        "getSearchSuggestions": "05b9f538fe9a4aca",
-        "getVenue": "9bc182608ab9c722",
-        "getAvailability": "0a61892966e0fc03",
-        "getBookingQuote": "11b06b8870a9b863",
-        "getVenueReviews": "37bed3b5d2cf0632",
-        "getVenuePhotos": "1f0410fe2c195be8",
-        "listVenueOffers": "35e47c5fce4038fb",
-        "signup": "dbc36fa65a874061",
-        "confirmSignup": "6c9dac41ea55db48"
+        "searchVenues": "c68eb4701b4d35be",
+        "getSearchSuggestions": "fb3920327fa320d3",
+        "getVenue": "dd8fd16da9c2675d",
+        "getAvailability": "5851ba53079a518a",
+        "getBookingQuote": "797f32c9dcfceb95",
+        "getVenueReviews": "b691aca33814b3ca",
+        "getVenuePhotos": "081947ca131f53b8",
+        "listVenueOffers": "680eb752c3145b9e",
+        "listBusinessTypes": "cee3c0f1cd60c19a",
+        "getProfessional": "a35367574beb0729",
+        "signup": "2407399580486fec",
+        "confirmSignup": "cee6f3b8fcc95403"
       }
     },
     "providers.frontiersin": {
@@ -102988,6 +103173,35 @@
             }
           ]
         },
+        "HuggingFaceRunSpaceArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "space",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "endpoint",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "data",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "any"
+                }
+              },
+              "optional": true
+            }
+          ]
+        },
         "HuggingFaceSearchArgs": {
           "k": "object",
           "props": [
@@ -103616,6 +103830,16 @@
             "optional": false
           }
         ],
+        "runSpace": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFaceRunSpaceArgs"
+            },
+            "optional": false
+          }
+        ],
         "listBlogPosts": [
           {
             "name": "args",
@@ -103628,39 +103852,40 @@
         ]
       },
       "digests": {
-        "listTrendingModels": "a31eebc249552b9b",
-        "searchModels": "1f486286d44e98be",
-        "getModel": "978ed2ee282491f0",
-        "searchDatasets": "c3525685f7415334",
-        "listTrendingDatasets": "cfc305e2efaaead4",
-        "getDataset": "872ee4c7ce4689ea",
-        "listDatasetSplits": "605f6e657b2c954e",
-        "previewDatasetRows": "d3738aa2fe8d7b5f",
-        "searchDatasetRows": "705d813645f78db2",
-        "searchSpaces": "9abc4836ad01cdae",
-        "listTrendingSpaces": "aba7de8eb0fb0f96",
-        "getSpace": "76e37de5138c588f",
-        "quickSearch": "a80b25d5f16d0058",
-        "listTasks": "0337981a03d662ca",
-        "listRepoFiles": "ae5dde9ce7674af5",
-        "getRepoFile": "15a0e1767f306ffe",
-        "listRepoCommits": "43cba356af75337f",
-        "listDiscussions": "b1d38896e11a2f97",
-        "getDiscussion": "41f13359ad04318e",
-        "getUser": "75157a1019604369",
-        "getOrganization": "75157a1019604369",
-        "listRepoLikers": "c860adc3ec888e8d",
-        "listOrganizationMembers": "751cadd0a6ef35a8",
-        "listUserFollowers": "751cadd0a6ef35a8",
-        "listUserFollowing": "751cadd0a6ef35a8",
-        "searchCollections": "8e04c9f2049f073f",
-        "getCollection": "b914335011d95ed0",
-        "listUserActivity": "5670bc68240214f5",
-        "listDailyPapers": "5ce5a3bcecb46a79",
-        "searchPapers": "a93484a3138c60be",
-        "getPaper": "a7a069fb24bebbef",
-        "listPosts": "0b91688db8ae8069",
-        "listBlogPosts": "9ed09ecc1ca7e7cb"
+        "listTrendingModels": "ff68c143c6d2a56f",
+        "searchModels": "f3fea8b330b2d0cd",
+        "getModel": "a5960b4b0a7e7ad0",
+        "searchDatasets": "0b199e3f07bca2c1",
+        "listTrendingDatasets": "1feb7595d08eb64d",
+        "getDataset": "2722d6346b6e4374",
+        "listDatasetSplits": "9f775562832a3127",
+        "previewDatasetRows": "caea4cd5a8e4bf5d",
+        "searchDatasetRows": "8a9fe5b9ba855b5e",
+        "searchSpaces": "2f6c67e1a1c03117",
+        "listTrendingSpaces": "67bae1179d5f750b",
+        "getSpace": "0bf06abcb52e0503",
+        "quickSearch": "c1dd8455f37bd04c",
+        "listTasks": "434471db16b67a56",
+        "listRepoFiles": "598cb65f28813b3a",
+        "getRepoFile": "83ab02b747784824",
+        "listRepoCommits": "1833fd7309d69c23",
+        "listDiscussions": "201eff67ff1400ce",
+        "getDiscussion": "5a34ecd5d28cfe7c",
+        "getUser": "35ddf14de0f56427",
+        "getOrganization": "35ddf14de0f56427",
+        "listRepoLikers": "743194ff109c3389",
+        "listOrganizationMembers": "b119274a8c9fee07",
+        "listUserFollowers": "b119274a8c9fee07",
+        "listUserFollowing": "b119274a8c9fee07",
+        "searchCollections": "6545b81242600427",
+        "getCollection": "b2b6359f2851888d",
+        "listUserActivity": "012120bd340284cc",
+        "listDailyPapers": "20695e27cb19c51a",
+        "searchPapers": "9a03e9bc12ef72f8",
+        "getPaper": "c7ca0702194a1db0",
+        "listPosts": "1a6c4429a8a7dfbe",
+        "runSpace": "89eddbc00358f7cd",
+        "listBlogPosts": "8462ad8f40e36966"
       }
     },
     "providers.humana_directory": {
@@ -144063,6 +144288,18 @@
             }
           ]
         },
+        "NewsweekByDateArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "NewsweekLatestArgs": {
           "k": "object",
           "props": [
@@ -144195,18 +144432,55 @@
           }
         ],
         "listFactChecks": [],
-        "listLiveBlogs": []
+        "listLiveBlogs": [],
+        "getLiveBlog": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listRankings": [],
+        "getRanking": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listPodcasts": [],
+        "listNewsletters": [],
+        "listArticlesByDate": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "NewsweekByDateArgs"
+            },
+            "optional": false
+          }
+        ]
       },
       "digests": {
-        "getArticle": "309e684eb5335d2f",
-        "listLatestNews": "29d1d04f895c2e33",
-        "getTopic": "d87cb2d105e73f38",
-        "searchArticles": "26f1e69c23e77d82",
-        "listSections": "484013b3d33e3c47",
-        "listSection": "da69731482732d09",
-        "getAuthor": "65ff313ff0467c32",
-        "listFactChecks": "293eb033d7037be7",
-        "listLiveBlogs": "293eb033d7037be7"
+        "getArticle": "6a85d4f144ce1ea3",
+        "listLatestNews": "ad90080ace909204",
+        "getTopic": "03027b315ef4dcd3",
+        "searchArticles": "686a37afaa4be639",
+        "listSections": "147eb48fda46fcc8",
+        "listSection": "8f72521d86b36c31",
+        "getAuthor": "cf5a7956736f5004",
+        "listFactChecks": "f61148b2c3527652",
+        "listLiveBlogs": "f61148b2c3527652",
+        "getLiveBlog": "10fa1c99df8e4b4c",
+        "listRankings": "f8c3acde916c8169",
+        "getRanking": "9a8d733107382578",
+        "listPodcasts": "2925687d3e663222",
+        "listNewsletters": "031ef70682713e99",
+        "listArticlesByDate": "f9349853444834a5"
       }
     },
     "providers.newyorkpost": {
@@ -147162,6 +147436,32 @@
             }
           ]
         },
+        "NpsListAmenitiesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "parkCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "start",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "NpsListCampgroundsArgs": {
           "k": "object",
           "props": [
@@ -147228,9 +147528,139 @@
             }
           ]
         },
+        "NpsListLessonPlansArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "parkCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "start",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "NpsListPagingArgs": {
           "k": "object",
           "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "start",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "NpsListParkingLotsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "parkCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "start",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "NpsListPassportStampLocationsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "parkCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "start",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "NpsListPeopleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "parkCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "start",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "NpsListPlacesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "parkCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
             {
               "name": "limit",
               "schema": {
@@ -147273,7 +147703,92 @@
             }
           ]
         },
+        "NpsListSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "parkCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "start",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "NpsListThingsToDoArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "parkCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "start",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "NpsListToursArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "parkCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "start",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "NpsListVideosArgs": {
           "k": "object",
           "props": [
             {
@@ -147551,23 +148066,267 @@
             },
             "optional": false
           }
+        ],
+        "listNewsReleases": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "NpsListSearchArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getNewsRelease": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "url",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "NpsListSearchArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "url",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listPlaces": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "NpsListPlacesArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listAmenities": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "NpsListAmenitiesArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listParkingLots": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "NpsListParkingLotsArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listTours": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "NpsListToursArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listPassportStampLocations": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "NpsListPassportStampLocationsArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listPeople": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "NpsListPeopleArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listLessonPlans": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "NpsListLessonPlansArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listVideos": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "NpsListVideosArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "findParks": "65e7f27ec4f8c83a",
-        "getPark": "46f8c03500653251",
-        "listAlerts": "441ee600f0ead4a8",
-        "listCampgrounds": "d336153316e95701",
-        "listEvents": "92654ab9ebbe9edf",
-        "listThingsToDo": "7f07d0792bbabda3",
-        "getCampground": "4cd511abe1ff1750",
-        "getThingToDo": "1441e6497fc3db52",
-        "listVisitorCenters": "9aa15d1779ed701d",
-        "listRoadEvents": "049dcdb418c6ee53",
-        "listWebcams": "4c2023abd0db1206",
-        "getPasses": "5083a879c4f1cb01",
-        "listActivities": "ff8f1a1ffed37f1f",
-        "listTopics": "426abff4e8be52f7"
+        "findParks": "64c3933787fd6725",
+        "getPark": "04e7a27da57255b2",
+        "listAlerts": "bbacef5bf2b8d7c6",
+        "listCampgrounds": "5455ed308ffb10d2",
+        "listEvents": "3d310b604ac0cbce",
+        "listThingsToDo": "931aaa0aee1b8e9f",
+        "getCampground": "5e30e10ccb506440",
+        "getThingToDo": "852a3e7edfccd2ae",
+        "listVisitorCenters": "c648502ec5a83e78",
+        "listRoadEvents": "ed29b9ca2367b0f4",
+        "listWebcams": "afbb9285222ef497",
+        "getPasses": "42c714ae9e584c6e",
+        "listActivities": "6fdbed5408cfaeed",
+        "listTopics": "009ee25006c223fd",
+        "listNewsReleases": "ef202bb02493e7c4",
+        "getNewsRelease": "3828eec166f18465",
+        "listArticles": "951ab5b532df9b81",
+        "getArticle": "3828eec166f18465",
+        "listPlaces": "e8355ad406b83374",
+        "listAmenities": "156c578b2b10dbee",
+        "listParkingLots": "33f7d639823feb88",
+        "listTours": "8a1236c8185f0ccf",
+        "listPassportStampLocations": "8546ddf772ff8966",
+        "listPeople": "b5414b756fad657b",
+        "listLessonPlans": "9967c96c8ec4d994",
+        "listVideos": "378929d67a5433dc"
       }
     },
     "providers.nuget": {

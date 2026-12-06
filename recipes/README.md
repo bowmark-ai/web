@@ -1,7 +1,18 @@
 # Bowmark recipes
 
-Ready-made scripts for common jobs. Call one by name with your API key and get JSON
-back, or read the script here and run (or change) it yourself.
+Ready-made scripts for common jobs, including a job postings API, an employer job
+listings API, a careers page scraper API and a job pay API. Call one by name with your
+API key and get JSON back, or read the script here and run (or change) it yourself.
+
+- **Job postings and employer job listings:** [`employer-jobs`](employer-jobs.js) returns every
+  open job at the employers you name, read live off each one's own careers site, in one schema.
+  [`hiring-employers`](hiring-employers.js) lists who is hiring for a job type in a city.
+- **Job pay and salary data:** [`job-pay`](job-pay.js) returns the pay the employer posted
+  and market estimates for a job, each with where it was found.
+- **Sales and outreach:** [`find-booking-links`](find-booking-links.js) and
+  [`find-business-owner`](find-business-owner.js).
+
+Docs for each: https://bowmark.ai/docs/recipes
 
 **You need an API key.** Sign up at https://bowmark.ai/sign-up and create a key at
 https://bowmark.ai/dashboard/keys.
