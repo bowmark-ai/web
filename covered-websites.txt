@@ -88163,7 +88163,7 @@ hoardingmarmot.myshopify.com	The Hoarding Marmot	10
 hoatieu.vn	hoatieu.vn	1
 hobaorc.myshopify.com	HoBao Enterprising	10
 hobbees-2.myshopify.com	Hobbees	10
-hobbiesville.com	hobbiesville.com	16
+hobbiesville.com	hobbiesville.com	1
 hobbietat.myshopify.com	Hawaii Fishing Tackle	10
 hobbii.co.uk	hobbii.co.uk	14
 hobbii.com	hobbii.com	14
@@ -93137,7 +93137,7 @@ javsh.com	Javsh Co	6
 javvycoffee.com	javvycoffee.com	14
 jawahir-ksa.com	jawahir-ksa.com	16
 jawapaints.com	Jawa Paints	6
-jawayezdimotorcycles.com	jawayezdimotorcycles.com	14
+jawayezdimotorcycles.com	jawayezdimotorcycles.com	1
 jawbreaker.se	Jawbreaker Records	6
 jawedonlineshop.com	Jawed Online Shop	6
 jawel-tools.co.uk	Sealey Tools UK Jawel Tools	6
@@ -146793,7 +146793,7 @@ treeoflifenutrition.com.au	Tree Of Life Nutrition	6
 treepoetry.us	treepoetry.us	14
 trees-and-more.myshopify.com	Scout Hockey Christmas Tree & Holiday Greens Sale	10
 trees-mountain-apparel.myshopify.com	TREES Mountain Apparel	10
-trees.com	trees.com	1
+trees.com	trees.com	14
 treescapes.com	TreeScapes & PlantWorks	6
 treeshrubquote.com	TreeShrubQuote.com	10
 treeskin.com.my	Treeskin	6

@@ -451,8 +451,11 @@ for (const r of results) {
   if (!r.status.ok) warnings.push(`${r.status.employer}: not read. ${r.status.error}`);
   for (const w of r.status.warnings) warnings.push(`${r.status.employer}: ${w}`);
 }
-if (results.every((r) => !r.status.ok)) {
-  throw new Error(`No employer could be read. ${warnings.join(" ")}`);
+// Every employer failing is still an answer: the per-employer rows say which name was not
+// found and why, and a caller checking a list of names needs exactly that. Throwing here
+// made the run `error` with `result: null`, so the caller lost every row.
+if (results.length > 0 && results.every((r) => !r.status.ok)) {
+  warnings.unshift(`No employer could be read, so there are no jobs. Each row in \`employers\` says why.`);
 }
 
 return {
