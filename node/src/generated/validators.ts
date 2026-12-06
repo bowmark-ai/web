@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 2d72baf12d4ae18b7be4325023a6c1c4c2f890286cdbe694bec6c22ecfb1210a
-// 6961 checked, 20 unchecked.
+// Manifest version: 8f9d63bcf1ebffdfd6c6a802c4e44329323051b33e1b36649c2fc78f60c6146a
+// 6965 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "2d72baf12d4ae18b7be4325023a6c1c4c2f890286cdbe694bec6c22ecfb1210a",
+  "version": "8f9d63bcf1ebffdfd6c6a802c4e44329323051b33e1b36649c2fc78f60c6146a",
   "units": {
     "address_validation": {
       "defs": {
@@ -104400,19 +104400,19 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getServiceStatus": "9c6ddcf1d8856247",
-        "searchStores": "6614c75bbaf746b4",
-        "listIncidents": "cf926373bc2ca782",
-        "getStore": "b04a1f436a2ce02e",
-        "getStoreGroupDiscount": "3a3fb581c8a75ba9",
-        "listCategories": "09bb439078ae74bb",
-        "listTrendingOffers": "0eaf107623dfb553",
-        "listFeaturedDeals": "0f1cecec85086a9e",
-        "listCategoryStores": "4cb50c1a3c573911",
-        "getPromotion": "fad5bef13bfbf37e",
-        "listStoreOffers": "01ee436dfa4a1300",
-        "listGovernmentServices": "74836da0d83f5c0d",
-        "searchOffers": "747cfeba5bd5aa85"
+        "getServiceStatus": "689f59d0d7edfe5d",
+        "searchStores": "c693fa21d80b909b",
+        "listIncidents": "493012727cfb8f5f",
+        "getStore": "527110210ea2d8ea",
+        "getStoreGroupDiscount": "37ddf0cc9dc82b5e",
+        "listCategories": "681ef4091236ab94",
+        "listTrendingOffers": "ef00f9351d9a4f61",
+        "listFeaturedDeals": "50e3792c7cd1e065",
+        "listCategoryStores": "6f12c8ea929b49e8",
+        "getPromotion": "1d9815d7b373753d",
+        "listStoreOffers": "0a891bf109e2a642",
+        "listGovernmentServices": "198e786f1d408133",
+        "searchOffers": "d502270fad88cf74"
       }
     },
     "providers.ihg": {
@@ -132148,6 +132148,18 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.marketwatch": {
       "defs": {
+        "GetArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "GetQuoteArgs": {
           "k": "object",
           "props": [
@@ -132244,6 +132256,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetArticleArgs"
+            },
+            "optional": false
+          }
+        ],
         "listHeadlines": [
           {
             "name": "args",
@@ -132276,11 +132298,12 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listSections": "7e4e1e3b33d24020",
-        "listArticles": "f3d11e93e285bb03",
-        "listHeadlines": "b8b3f580fa2f1952",
-        "getQuote": "7d3d450f417465d9",
-        "listQuotes": "f92df09e201056fe"
+        "listSections": "be8a3089ad3f334a",
+        "listArticles": "8d6274ce6ae2c98b",
+        "getArticle": "7ca519854f036c9b",
+        "listHeadlines": "3812042ec7334acd",
+        "getQuote": "d33dea77a65b7fd2",
+        "listQuotes": "ba4a3412203df170"
       }
     },
     "providers.marks": {
@@ -144182,16 +144205,20 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
-        ]
+        ],
+        "listFactChecks": [],
+        "listLiveBlogs": []
       },
       "digests": {
-        "getArticle": "737a050fc3896fa1",
-        "listLatestNews": "9c687120e0792cbf",
-        "getTopic": "ccacce432de6f174",
-        "searchArticles": "cc60565c88984195",
-        "listSections": "e25a7b190e3b5ef1",
-        "listSection": "d785761f468425d1",
-        "getAuthor": "dbd6aed74067e80c"
+        "getArticle": "309e684eb5335d2f",
+        "listLatestNews": "29d1d04f895c2e33",
+        "getTopic": "d87cb2d105e73f38",
+        "searchArticles": "26f1e69c23e77d82",
+        "listSections": "484013b3d33e3c47",
+        "listSection": "da69731482732d09",
+        "getAuthor": "65ff313ff0467c32",
+        "listFactChecks": "293eb033d7037be7",
+        "listLiveBlogs": "293eb033d7037be7"
       }
     },
     "providers.newyorkpost": {
@@ -154411,6 +154438,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "getSimilarTitlesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "getTrendingArgs": {
           "k": "object",
           "props": [
@@ -154511,6 +154550,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getSimilarTitles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "getSimilarTitlesArgs"
+            },
+            "optional": false
+          }
+        ],
         "getShow": [
           {
             "name": "args",
@@ -154571,16 +154620,17 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "browseByGenre": "4a5756b22f763f6f",
-        "listCollections": "123b772e06e3d8db",
-        "getCollection": "277ffcf48217dd45",
-        "getTrending": "08b6ae88e43c371c",
-        "getShow": "fe7556943809c7c4",
-        "getMovie": "dbb27fe5e39512f2",
-        "getEpisodes": "67499d06745d396c",
-        "searchTitles": "b59c09e4ac719a31",
-        "signup": "ff3db59c05f96415",
-        "confirmSignup": "5f5ac2d6af6be14f"
+        "browseByGenre": "460fda77b92560b5",
+        "listCollections": "f31e23f4f3bb5b46",
+        "getCollection": "dfee3f3dd7a3878d",
+        "getTrending": "d7fcfdcf873b13c3",
+        "getSimilarTitles": "bff48d7c7b8a8778",
+        "getShow": "e0ce0ab8eefc92e8",
+        "getMovie": "45eb6c0e9b34ad9c",
+        "getEpisodes": "3ca46d852900f96d",
+        "searchTitles": "9cde3234617bd4a5",
+        "signup": "21c44c405d169929",
+        "confirmSignup": "2f7b9994e3b3b505"
       }
     },
     "providers.partiful": {

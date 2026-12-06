@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 2d72baf12d4ae18b7be4325023a6c1c4c2f890286cdbe694bec6c22ecfb1210a
-# 103 capabilities, 1105 providers, 6961 typed functions, 20 refused.
+# Manifest version: 8f9d63bcf1ebffdfd6c6a802c4e44329323051b33e1b36649c2fc78f60c6146a
+# 103 capabilities, 1105 providers, 6965 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -49243,6 +49243,7 @@ class Prv_idme_IdmeTrendingPage_Out(TypedDict):
     results: list[Prv_idme_IdmeTrendingPage_Out_results_item_Out]
     offset: float
     returned: float
+    warnings: list[str]
 
 class Prv_idme_IdmeTrendingPage_Out_results_item_Out(TypedDict):
     offerId: float
@@ -60736,6 +60737,20 @@ class Prv_marketwatch_ArticleRow_Out(TypedDict):
     publishedEt: str | None
     source: str
 
+class Prv_marketwatch_GetArticleArgs_In(TypedDict):
+    url: str
+
+class Prv_marketwatch_Article_Out(TypedDict):
+    title: str
+    url: str
+    summary: str | None
+    authors: list[str]
+    publishedAt: str | None
+    section: str | None
+    paragraphs: list[str]
+    body: str
+    isPreview: bool
+
 class Prv_marketwatch_ListHeadlinesArgs_In(TypedDict):
     feed: NotRequired[Literal["topstories"] | Literal["realtimeheadlines"] | Literal["marketpulse"] | Literal["bulletins"]]
     limit: NotRequired[float]
@@ -65866,6 +65881,11 @@ class Prv_newsweek_NewsweekAuthor_Out(TypedDict):
     bio: str | None
     stories: list[Prv_newsweek_NewsweekStory_Out]
 
+class Prv_newsweek_NewsweekCardPage_Out(TypedDict):
+    name: str
+    url: str
+    stories: list[Prv_newsweek_NewsweekStory_Out]
+
 class Prv_newyorkpost_NypostHeadlines_Out(TypedDict):
     headlines: list[Prv_newyorkpost_NypostStory_Out]
     warnings: list[str]
@@ -70505,6 +70525,19 @@ class Prv_paramountplus_trendingTitle_Out(TypedDict):
     description: str | None
     genre: str | None
     brand: str | None
+    image: str | None
+
+class Prv_paramountplus_getSimilarTitlesArgs_In(TypedDict):
+    slug: str
+
+class Prv_paramountplus_getSimilarTitlesResult_Out(TypedDict):
+    titles: list[Prv_paramountplus_similarTitle_Out]
+
+class Prv_paramountplus_similarTitle_Out(TypedDict):
+    position: float
+    title: str
+    slug: str
+    url: str
     image: str | None
 
 class Prv_paramountplus_getShowArgs_In(TypedDict):
@@ -140109,6 +140142,11 @@ class Prv_marketwatch(Protocol):
         byline and time — the finder for getArticle.
         """
 
+    async def getArticle(self, args: Prv_marketwatch_GetArticleArgs_In, /) -> Prv_marketwatch_Article_Out:
+        """Gets one MarketWatch article's headline, byline, dek, publish time and body; reports
+        whether the body is a subscriber-only preview.
+        """
+
     async def listHeadlines(self, args: Prv_marketwatch_ListHeadlinesArgs_In, /) -> list[Prv_marketwatch_Headline_Out]:
         """Lists MarketWatch's latest headlines from a named feed (top stories, real-time
         headlines, market pulse, bulletins) with title, link, summary and publish time.
@@ -142581,6 +142619,12 @@ class Prv_newsweek(Protocol):
         author URL).
         """
 
+    async def listFactChecks(self, /) -> Prv_newsweek_NewsweekCardPage_Out:
+        """Lists Newsweek's fact-checks from /fact-check: the article cards on that page."""
+
+    async def listLiveBlogs(self, /) -> Prv_newsweek_NewsweekCardPage_Out:
+        """Lists the current live blogs from /live-blog: the article cards on that page."""
+
 class Prv_newyorkpost(Protocol):
     """New York Post's news, read logged out: headlines, sections, search, articles,
     columnists, videos, podcasts and horoscopes. Comments and newsletters need a caller
@@ -144768,6 +144812,11 @@ class Prv_paramountplus(Protocol):
     async def getTrending(self, args: Prv_paramountplus_getTrendingArgs_In, /) -> Prv_paramountplus_getTrendingResult_Out:
         """Lists what is trending on Paramount+ right now, in the site's own order, with each
         title's slug, genre and brand. Takes an optional `limit`.
+        """
+
+    async def getSimilarTitles(self, args: Prv_paramountplus_getSimilarTitlesArgs_In, /) -> Prv_paramountplus_getSimilarTitlesResult_Out:
+        """Lists the shows Paramount+ shows under You May Also Like on one show's page, in the
+        site's order. Takes the show `slug` from searchTitles or getShow.
         """
 
     async def getShow(self, args: Prv_paramountplus_getShowArgs_In, /) -> Prv_paramountplus_getShowResult_Out:

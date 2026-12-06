@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 2d72baf12d4ae18b7be4325023a6c1c4c2f890286cdbe694bec6c22ecfb1210a
-// 103 capabilities, 1105 providers, 6989 typed functions, 20 refused.
+// Manifest version: 8f9d63bcf1ebffdfd6c6a802c4e44329323051b33e1b36649c2fc78f60c6146a
+// 103 capabilities, 1105 providers, 6993 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -75813,6 +75813,7 @@ interface IdmeTrendingPage {
   results: { offerId: number; store: string; title: string; imageUrl: string | null; benefit: string | null /* the site's own cash-back label */; url: string | null /* affiliate click-out link; do not open it as a write */ }[];
   offset: number;
   returned: number;
+  warnings: string[];
 }
 
 interface IdmeFeaturedArgs {
@@ -93122,6 +93123,22 @@ interface ArticleRow {
   source: string;
 }
 
+interface Article {
+  title: string;
+  url: string;
+  summary: string | null;
+  authors: string[];
+  publishedAt: string | null;
+  section: string | null;
+  paragraphs: string[];
+  body: string;
+  isPreview: boolean;
+}
+
+interface GetArticleArgs {
+  url: string;
+}
+
 interface ListArticlesArgs {
   section?: string; // Section path on marketwatch.com; default "markets".
   limit?: number; // Max rows; default 50.
@@ -93178,6 +93195,12 @@ interface ListQuotesArgs {
      * byline and time — the finder for getArticle.
      */
     listArticles(args: ListArticlesArgs): Promise<ArticleRow[]>;
+
+    /**
+     * Gets one MarketWatch article's headline, byline, dek, publish time and body; reports whether
+     * the body is a subscriber-only preview.
+     */
+    getArticle(args: GetArticleArgs): Promise<Article>;
 
     /**
      * Lists MarketWatch's latest headlines from a named feed (top stories, real-time headlines,
@@ -101295,6 +101318,12 @@ interface NewsweekAuthor {
   stories: NewsweekStory[];
 }
 
+interface NewsweekCardPage {
+  name: string;
+  url: string;
+  stories: NewsweekStory[];
+}
+
   /**
    * Newsweek news — latest stories, full article text, sections, topics, authors, rankings and
    * comments — article text and the latest-news feed built; the rest queued.
@@ -101336,6 +101365,12 @@ interface NewsweekAuthor {
      * author URL).
      */
     getAuthor(args: NewsweekAuthorArgs): Promise<NewsweekAuthor>;
+
+    /** Lists Newsweek's fact-checks from /fact-check: the article cards on that page. */
+    listFactChecks(): Promise<NewsweekCardPage>;
+
+    /** Lists the current live blogs from /live-blog: the article cards on that page. */
+    listLiveBlogs(): Promise<NewsweekCardPage>;
   }
 }
 
@@ -108419,6 +108454,22 @@ interface getShowResult {
   episodes: showEpisode[];
 }
 
+interface getSimilarTitlesArgs {
+  slug: string;
+}
+
+interface similarTitle {
+  position: number;
+  title: string;
+  slug: string; // pass to getShow / getEpisodes
+  url: string;
+  image: string | null;
+}
+
+interface getSimilarTitlesResult {
+  titles: similarTitle[];
+}
+
 interface getEpisodesArgs {
   slug: string;
   season?: number;
@@ -108572,6 +108623,12 @@ interface getCollectionResult {
      * slug, genre and brand. Takes an optional `limit`.
      */
     getTrending(args: getTrendingArgs): Promise<getTrendingResult>;
+
+    /**
+     * Lists the shows Paramount+ shows under You May Also Like on one show's page, in the site's
+     * order. Takes the show `slug` from searchTitles or getShow.
+     */
+    getSimilarTitles(args: getSimilarTitlesArgs): Promise<getSimilarTitlesResult>;
 
     /**
      * Reads one Paramount+ show page by its url slug: title, description and the episodes the page

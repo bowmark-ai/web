@@ -7,6 +7,415 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.76.0 (2026-12-06)
+
+**Websites**
+
+- +229 websites, +2,919 functions, -149 websites, -1,939 functions. 157,290 websites and 1,577,538 functions in all.
+
+Added:
+
+- 220 websites, functions not listed yet:
+  - 100carati.com
+  - 7man.co.in
+  - acefurnitureanddecor.com
+  - administrator.de
+  - adornthenorm.com
+  - alfatah.com.pk
+  - alpineastro.com
+  - amoslighting.co.uk
+  - antkeepingdepot.com
+  - antler.com.au
+  - apinebula.ai
+  - appinformatica.com
+  - aprasi.com
+  - artisantilecompany.co.uk
+  - asiamnaturally.com
+  - awd.tech
+  - axl.tech
+  - banditostore.com
+  - barrierbossusa.com
+  - bauzaar.it
+  - belleza-no.com
+  - beyondthevines.co.id
+  - bigbudpress.com
+  - bigfrogsupply.com
+  - bizcochodeyogurshop.com
+  - blackcamels.com.pk
+  - blacksheepstore.co.uk
+  - blkboxfitness.com
+  - bluemoonfabrics.com
+  - booksvilla.com.pk
+  - boomnow.com
+  - boutiqueluck.com
+  - brandiautry.com
+  - bravoconcealment.com
+  - brindisa.com
+  - brunswickbilliards.com
+  - cabezadealfiler.cl
+  - campstar.com
+  - capelrugs.com
+  - carlazampatti.com.au
+  - cartoleriavarzi.com
+  - ceba.com.co
+  - champion.com.au
+  - cherriebaby.com.au
+  - chuckpalahniuk.net
+  - chupps.com
+  - clips-haarspelden.be
+  - condehouse.co.jp
+  - cornercart.com
+  - creative-cables.it
+  - danskfliselager.dk
+  - decorduniya.com
+  - docklandet.co.uk
+  - dremc.com.au
+  - dubinik.com
+  - elahe.in
+  - ellementry.com
+  - emirecords.com
+  - emstore.com
+  - essentialutensil.au
+  - ethnicelement.in
+  - etoile.com
+  - evbandit.com
+  - farbenmix.de
+  - farmaciasdirect.gr
+  - ferrazi.com.br
+  - ferreflex.mx
+  - finefoodspecialist.co.uk
+  - finmodelslab.myshopify.com
+  - fish-candy.de
+  - footwearetc.com
+  - foxsox.com
+  - freebirdstores.com
+  - fumoshop.com
+  - funagain.com
+  - furnified.de
+  - gaacal.com
+  - gafascanarias.com
+  - gelaskins.com
+  - geniusparts.co.uk
+  - glowempire.co.uk
+  - goldensteer.com
+  - gorillasports.nl
+  - havenmercantilemo.com
+  - hiphopbling.com
+  - hjh-office.co.uk
+  - hofmanns-shop.de
+  - homeeleganceusa.com
+  - honestpaws.com
+  - innovaredenim.com
+  - interfashion.co.il
+  - jimmylion.com
+  - jobboardsearch.com
+  - jpatricksfurniture.com
+  - judaicaplaza.com
+  - junioredition.com
+  - karatecatapp.com
+  - karmanepalcrafts.com
+  - kasemedesign.ca
+  - kawa.club
+  - keepthatpump.com
+  - kikiskitchen.de
+  - kite-clothing.co.uk
+  - koelln.de
+  - kopk.dk
+  - laboutiquedujetable.fr
+  - ledspace.co.uk
+  - leheriya.com
+  - liquimolystore.com
+  - litmethod.com
+  - littlegadget.club
+  - loicia.com
+  - lojaprestigecalcados.com.br
+  - londonarrangements.com
+  - lovelyfloraworld.com
+  - luxarmonie.com
+  - mamian-online.com
+  - marlowmarketco.com
+  - marstekenergy.com
+  - megnificent.co
+  - mesdemoisellesparis.com
+  - metronomemusic.com
+  - michaelstewart.co.uk
+  - miniversos.pt
+  - monasterevmc.org
+  - mothercare.com.my
+  - mylittlewardrobe.com.au
+  - mzwallace.com
+  - nanuk.eu
+  - natureshealthbox.co.uk
+  - neptuneblanket.com.au
+  - nielasher.com
+  - noldus.com
+  - nothingprojector.com
+  - numb-wear.it
+  - oceanandearth.com.au
+  - orchidhotel.com
+  - outofthesandbox.com
+  - oyocycle.com
+  - packlinq.com
+  - palmers.co.nz
+  - papenbreer.com
+  - partywinkel.de
+  - physiosupplies.ie
+  - pokeunlimited.com
+  - ponsquintana.com
+  - popmarket.com
+  - prooutdoor.com.tw
+  - purepathshop.co
+  - rastah.co
+  - redvanly.com
+  - revco.ca
+  - rmtoys.co.uk
+  - rokronline.com
+  - safecourtkitchen.com
+  - sasmediationsolution-conso.fr
+  - scangoal.ru
+  - schaefchen.at
+  - scholarschoice.ca
+  - senior.market
+  - sergejs-soap.com
+  - sevenfive.co.th
+  - sharonsfurnituredbq.com
+  - shop-justforgames.us
+  - shoplucine.com
+  - simon.com
+  - simplerhaircolor.com
+  - sinunapteekki.fi
+  - sixty61.com
+  - skyshelf.eu
+  - snugglymonkey.com
+  - sorbino.com
+  - spalding-basketball.com
+  - spares-2-go.com
+  - spiraluk.com
+  - sport365.cz
+  - stelton.com
+  - sucofindo.co.id
+  - sumeetcookware.in
+  - sundae.flowers
+  - supersod.com
+  - tapee.in
+  - tchao-tchao.com
+  - teacurry.com
+  - tego.fit
+  - theargentino.com
+  - thebookclubb.com
+  - theinsightsolutions.com
+  - timecenter.jo
+  - tirelli.com.au
+  - toolsvoordelig.nl
+  - tovessentials.com
+  - truckspares365.co.uk
+  - tryloindia.com
+  - ttracing.my
+  - ultrabrightlightz.com
+  - valenti.nl
+  - vallejocolors.com
+  - valtools.com
+  - varmilo.com
+  - viavaishoes.com
+  - vitaform.com
+  - vitamindwiki.com
+  - vreeken.nl
+  - wakemakers.com
+  - watery.de
+  - watts-team.com
+  - whiteningessence.com
+  - xtremepc.com.mx
+  - yards.pk
+  - yashstencilstore.in
+  - yazhlicollection.com
+  - yera.com
+  - yesbabu.in
+  - yeti.co.jp
+  - yloshoes.com
+  - yoggies.cz
+  - yumibio.com
+  - zarashahjahan.com
+  - zeesy.pk
+- 5 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - drvims.com
+  - incerunmen.com
+  - partypacks.co.uk
+  - ufseeds.com
+  - womensbest.com
+- woodyjobs.com: `get_job`, `job_alert_link`, `list_filters`, `salary_benchmark`, `search_jobs`
+- scaletowin.com: `getBlogPost`, `getPricing`, `listBlogPosts`
+- hustle.com: `getPage`, `listPages`
+- buzzfeed.com: `getPost`, `getQuiz`, `listQuizzes`, `listSectionPosts`, `listSections`, `listTrending`, `searchPosts`, `suggestSearch`
+
+Changed:
+
+- redfin.com: added `getAgent`
+- marketwatch.com: added `getArticle`, `listArticles`, `listSections`
+- newsweek.com: added `getAuthor`, `getTopic`, `listFactChecks`, `listLiveBlogs`, `listSection`, `listSections`, `searchArticles`
+- nps.gov: added `getCampground`, `getPasses`, `getThingToDo`, `listActivities`, `listCampgrounds`, `listEvents`, `listRoadEvents`, `listThingsToDo`, `listTopics`, `listVisitorCenters`, `listWebcams`
+- kohls.com: added `getProduct`
+- paramountplus.com: added `getSimilarTitles`
+- huggingface.co: added `listBlogPosts`
+- cstrecords.com: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+
+Removed:
+
+- 103 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - 99store.co.in
+  - absorbmore.com
+  - aco.cl
+  - alienarts.co
+  - amaliabergamo.it
+  - aqueria.co
+  - arabianaroma.in
+  - automotopart.co.uk
+  - autotuner.com
+  - azaleawang.com
+  - bakehouse.pk
+  - banarasee.in
+  - bbshop.app
+  - bebesit.cl
+  - bellafootwears.com
+  - binilyas.com
+  - blaircandy.com
+  - blaklader.com
+  - bonnemaman.us
+  - breakin.pk
+  - bugatti-fashion.com
+  - buyindusvalley.in
+  - c2cfabrication.com
+  - cardbard.co.nz
+  - carhartt-wip.jp
+  - clicktofournisseur.com
+  - cln.com.ph
+  - cushionaire.com
+  - dashingdiva.com
+  - doughguy.co
+  - dryrobe.com
+  - easybreathe.com
+  - ekouaer.com
+  - embelleze.com
+  - faithheart-jewelry.com
+  - flexaworld.com
+  - flexomaq.com
+  - flyingtiger.com.tr
+  - fuegodance.com
+  - gafasdeoptica.com
+  - gameforce.ie
+  - ghost-bikes.com
+  - goodsstores.com
+  - happygira.com
+  - holyclothing.com
+  - horse.com
+  - hydraulicsstores.co.za
+  - iflo.com
+  - inscale-scales.co.uk
+  - intersport.com.au
+  - intimica.pl
+  - ivyandhope.com
+  - jdsports.co.th
+  - johnderian.com
+  - lambertvetsupply.com
+  - laparisienne-officielle.com
+  - master-rax.com
+  - matchfishing.hr
+  - maybellindia.com
+  - minimalcompany.com
+  - monolith-shop.eu
+  - montessorigeneration.com
+  - myscentsofarabia.com
+  - naturecan.com
+  - nordicexpatshop.com
+  - oatsovernight.com
+  - ottostore.com
+  - parkaveappliance.com
+  - pitstopusa.com
+  - planetmissy.com
+  - powerslide.com
+  - printworksmarket.com
+  - prxperformance.com
+  - revive.de
+  - rguitars.co.uk
+  - ricebyrice.com
+  - rollingrabbitbooks.com
+  - santhionlineplants.com
+  - scarpa.co.uk
+  - schilderopnr.nl
+  - shockwarehouse.com
+  - shopgoldenwarm.com
+  - slip.com
+  - smiffys.com
+  - sportguru.lt
+  - spyoptic.com
+  - stockyardx.com
+  - synchro-diffusion.com
+  - tasteythreads.com
+  - teleties.com
+  - thatssofetch.com
+  - thetrolltrader.com
+  - thomas-earnshaw.com
+  - tomleemusic.com.hk
+  - totallifechanges.com
+  - treehutshea.com
+  - utopiadeals.com
+  - vibholm.dk
+  - voromotors.com
+  - washigang.com
+  - wearebraindead.com
+  - wellwithlife.com
+  - woodsen.co
+- 26 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - bamaoverstock.com
+  - bamers.cl
+  - blueowl.us
+  - bont.com
+  - chefs-edge.com.au
+  - christy.co.uk
+  - condorcycles.com
+  - dahlias.com
+  - emmyundpepe.com
+  - fuselenses.com
+  - guess.com.au
+  - halfdays.com
+  - idshop.ca
+  - intersport.dk
+  - ladyblacktie.com
+  - lockhatters.com
+  - lookycosmetics.com
+  - lucyd.co
+  - milbshop.com
+  - mobility2you.com
+  - moremoneymorelove.de
+  - paragonsports.com
+  - purple-brand.com
+  - tjinstoko.eu
+  - wildcoastflowerpreservation.com
+  - withnothingunderneath.com
+- 8 websites, functions not listed yet:
+  - artsdot.com
+  - autoledtech.com
+  - beautynetkorea.com
+  - cakeworthystore.com
+  - k2-industries.com
+  - lelesadoughi.com
+  - momotarojeans.com
+  - wearehome.com.ar
+- 4 websites, each with `search_shop_policies_and_faqs`:
+  - decofurnsa.co.za
+  - fixderma.com
+  - magicshine.com
+  - wohngartenwelt.de
+- iskibris.com: `add_applicant_comment`, `get_application_detail`, `get_application_evaluation`, `get_application_summary_context`, `get_employer_job_detail`, `get_job_applications`, `get_server_status`, `get_top_relevant_candidates`, `list_applicant_comments`, `list_employer_jobs`, `ping`, `update_applicant_rating`, `update_applicant_stage`
+- je-renove.net: `analyze_dimensions`, `explain_decision`, `get_best_performance`, `get_daily_trends`, `get_funnel_analysis`, `get_keyword_performance`, `get_landing_diff`, `get_statistics`, `get_test_details`, `get_traffic_sources`, `get_variation_comparison`, `get_web_vitals`, `list_tests`, `query_database`, `query_visits`, `verify_aggregates`
+- arriba420.com: `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`
+- domaedoll.com: `cancel-unpaid-order`, `create-checkout-url`, `search-customer-order-detail`, `search-customer-orders`, `search-products`, `search-products-detail`
+- bedrocknews.com: `get_article`, `get_extraction_graph`, `get_related`, `get_site_info`, `list_categories`, `list_stories`
+- tamililquran.com: `get_hadith`, `get_surah_info`, `get_tafsir`, `get_verses`, `search_hadith`, `search_quran`, `search_tafsir`
+- spartoo.hu: `get_product`, `list_filters`, `search_products`
+- bileier.app: `lookup_vehicle`, `mcp_health`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.75.0 (2026-12-06)
 
 **Websites**
