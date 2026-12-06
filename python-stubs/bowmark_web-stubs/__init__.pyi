@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 43f2d2e09f85180633b0e5052312b59a26cce2653abd3c8aaf36c23a420e1fb1
-# 103 capabilities, 1099 providers, 6915 typed functions, 20 refused.
+# Manifest version: 2f1a975e6535f2462f66c74e2bcdc05b2cb2cbaa8fbb33df8bc91948f1e62783
+# 103 capabilities, 1099 providers, 6916 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -93888,6 +93888,18 @@ class Prv_tmobile_TmobilePrepaidPlan_Out(TypedDict):
     description: str
     detailsUrl: str | None
 
+class Prv_tmobile_TmobileHomeInternetPlanList_Out(TypedDict):
+    plans: list[Prv_tmobile_TmobileHomeInternetPlan_Out]
+    total: float
+    warnings: list[str]
+
+class Prv_tmobile_TmobileHomeInternetPlan_Out(TypedDict):
+    name: str
+    tagline: str | None
+    description: str
+    offer: str | None
+    plansUrl: str
+
 class Prv_tmobile_listDeals_arg_In(TypedDict):
     section: NotRequired[str]
 
@@ -155262,6 +155274,12 @@ class Prv_tmobile(Protocol):
         """Lists T-Mobile Prepaid's monthly plans from t-mobile.com/prepaid (Starter, Unlimited,
         Unlimited Plus) with the AutoPay monthly price, the first-month price and the plan
         description.
+        """
+
+    async def listHomeInternetPlans(self, /) -> Prv_tmobile_TmobileHomeInternetPlanList_Out:
+        """Lists T-Mobile 5G Home Internet's plan tiers (Rely, Amplified, All-In) from
+        t-mobile.com/home-internet with each tier's tagline, description and current offer.
+        Monthly prices are not returned: the page fills them in with its own signed script call.
         """
 
     async def listDeals(self, arg: Prv_tmobile_listDeals_arg_In, /) -> Prv_tmobile_TmobileDealList_Out:

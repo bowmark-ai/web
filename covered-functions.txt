@@ -1638,7 +1638,6 @@
 = 872d6edf add_to_cart#7f106a65 confirm_order#0c17390b get_cart#a95f5222 get_checkout_profile#a95f5222 get_my_construction#3867e015 get_my_order#2734f8f9 get_product#72c7a5d6 list_attributes#a95f5222 list_categories#6570149e list_my_constructions#bd80a39c list_my_favorites#b6d7e16d list_my_feedback#b70bd147 list_my_orders#c488dc90 list_my_viewed_products#b6d7e16d list_variations#ba227ad3 prepare_checkout#936a56d7 search_np_cities#16eb7c06 search_np_warehouses#5e40a54e search_products#360ffd4f update_cart_item#978673c8
 = 873978df cat_name#a6449078 listing_details#91f2a92c listing_rates#bad1baad mcp_guide#a6449078 stays_search#227ab1a0
 = 87528653 find_fliplet_case_studies#447cd756 find_fliplet_solution_pages#4ef35646 get_fliplet_commercial_path#42e90a91 get_fliplet_page#d2222b88 search_fliplet_site#6807d889
-= 8762932b checkHomeInternetAvailability findDevices findStores getDevice getUpgradeOffer listDeals listPlans listPrepaidPlans
 = 87692506 mb_create_post#d13bfd60 mb_delete_post#89e54287 mb_find_post#e909220f mb_get_posts#f33659cf mb_list_channels#90b5eba1
 = 876c1a6c query_docs_filesystem_prefect#1c279d62 search_prefect#58af85d0 submit_feedback#7fd329e5
 = 877659c8 usage_policy#daea6ffc
@@ -2427,6 +2426,7 @@
 = c8a71cfe findAgent getRentersQuote listDiscounts listPartnerCompanies
 = c8d121d9 get_fix_suggestions#e06ce9dd get_issue#5248e5b2 get_plan_summary#a1fc30b2 get_solution_status#3f9be23a get_trend#2bb629ed list_issues#23864eb7 list_occurrences#c9769265 list_pages#c2ba9a2d list_plans#fa78c692 submit_solution#95daddaa
 = c8d3067d list_services#a6449078 show_case_studies#97c24883 show_contact_form#a6449078 show_services#a6449078
+= c8f37d61 checkHomeInternetAvailability findDevices findStores getDevice getUpgradeOffer listDeals listHomeInternetPlans listPlans listPrepaidPlans
 = c9062aa2 estimate_sales_tax#c41286f2 estimate_sell#f0cf331f find_bullion#e1f15d6f find_gift#3be99ca7 get_buyback_price#b9b02850 get_deals#f8f52e56 get_market_news#24a8b68a get_mint_info#666465b4 get_policies#dafe75dc get_premiums#c3c7656a get_price_history#8f53ec31 get_product#466db10c get_spot_prices#7e50c2de get_store_info#c1f72b67 list_best_sellers#f8f52e56 list_new_arrivals#f8f52e56 plan_budget#fc4ef9b5 prepare_checkout_link#a165bf3d ratio_swap#fcd8ed62 search_products#d1951d14
 = c93fa614 ask-api#0d8531be ask-api-json#4c6958fb change-api#3bf419a7 company-to-url#a578918f domain-api#eb870d58 domain-api-json#eb870d58 domain-lookup#acb740bb free-api#eb870d58 keywords-api#eb870d58 keywords-search-api#27907549 list-api#1a930484 mcp-list-api#22360556 mcp-list-categories#99a82ecf mpp-catalog#99a82ecf mpp-data#b82ff0f8 mpp-purchase#1651483f payment-balance#f3572226 payment-config#f3572226 payment-purchase#a9a12420 product-api#b2479050 recommendations-api#eb870d58 redirects-api#eb870d58 relationships-api#eb870d58 tags-api#eb870d58 trends-api#0c9c75f8 trust-api#eb870d58 usage-api#99a82ecf vat-api#ee55a560 vat-types-api#99a82ecf vector-api#9b802eec whoami-api#99a82ecf x402-ask-api#3e1f7496 x402-change-api#fa5442e5 x402-company-to-url#83924ee3 x402-credit-balance#1d08c5e7 x402-credit-purchase#3437b0bf x402-domain-api#d4828ae6 x402-domain-api-json#d4828ae6 x402-domain-lookup#2ade9c5d x402-keywords-api#d4828ae6 x402-keywords-search-api#dd57a474 x402-list-api#bc477369 x402-list-pass-purchase#a4ecaa08 x402-pricing#ee09f045 x402-recommendations-api#d4828ae6 x402-redirects-api#d4828ae6 x402-relationships-api#d4828ae6 x402-tags-api#d4828ae6 x402-trust-api#d4828ae6 x402-vat-api#d4828ae6 x402-vector-api#989c6488
 = c958a008 dafontstyle_search_fonts#27b6b827
@@ -142491,7 +142491,7 @@ t-heritage-art-gallery.myshopify.com	a9af6443
 t-is-for-tot.myshopify.com	a9af6443
 t-karn-imports.myshopify.com	a9af6443
 t-labz.com	bb34c1bd
-t-mobile.com	8762932b
+t-mobile.com	c8f37d61
 t-nb.com	da39a3ee
 t-o-academy.myshopify.com	a9af6443
 t-power.myshopify.com	a9af6443

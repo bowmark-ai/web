@@ -139447,7 +139447,7 @@ t-heritage-art-gallery.myshopify.com	T. Heritage Art Gallery	10
 t-is-for-tot.myshopify.com	T is for Tot	10
 t-karn-imports.myshopify.com	T.Karn	10
 t-labz.com	T-Labz Technologies Computers & IT Solutions	6
-t-mobile.com	T-Mobile	8
+t-mobile.com	T-Mobile	9
 t-nb.com	t-nb.com	14
 t-o-academy.myshopify.com	T&O Group Österreich GmbH	10
 t-power.myshopify.com	T-Power	10

@@ -7,6 +7,129 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.73.0 (2026-12-06)
+
+**Websites**
+
+- +96 websites, +1,288 functions, -6 websites, -54 functions. 157,113 websites and 1,573,624 functions in all.
+
+Added:
+
+- 96 websites, functions not listed yet:
+  - aquariumfish.com
+  - aurencove.com
+  - bdkparfums.com
+  - bellalana.de
+  - biltwellinc.com
+  - bonjourretail.com
+  - burga.ph
+  - calimodstore.com
+  - carbethplants.co.uk
+  - carpediemplanners.com
+  - chocolate.com.mx
+  - cresc.dev
+  - curvyfaja.com
+  - dierks.com
+  - donnacattiva.com
+  - eatiqbar.com
+  - edenart.com
+  - essencial-airsoft.fr
+  - esteban.ro
+  - estellabartlett.com
+  - etechmobility.co.uk
+  - ethnicboutique.in
+  - ethopdanslapoche.net
+  - etzmaleh.co.il
+  - evoon.store
+  - fflirtygo.com
+  - fieldbar.co.za
+  - forrestfoods.com
+  - foxxusa.com
+  - fragrancehub.co.uk
+  - fragrancekorner.com
+  - frato.in
+  - freekidsmontessori.com
+  - friendshiplamps.com
+  - gesundheitsvergleich-deutschland.de
+  - go24bottles.com
+  - goamen.com
+  - goertz.de
+  - goodseeco.com
+  - hapins-online.com
+  - happypainting.nl
+  - hardollenterprises.com
+  - haribadairyfarm.com
+  - haroldelectricals.com
+  - harper-logan.com
+  - hasanoud.com
+  - hashimfabricspk.com
+  - healthybackbag.jp
+  - healthybonesco.com
+  - hitcolombia.co
+  - homehop.in
+  - imperialfurniturelasvegas.com
+  - in-love-with-paper.de
+  - inhomefurnituregallery.com
+  - innstintus.com
+  - jewelcloud.com
+  - la-petite-epicerie.fr
+  - lavoyage.ru
+  - lenmark.com
+  - lioreoficial.com.br
+  - litslink.com
+  - mdttac.ca
+  - meditations.jp
+  - myfamily.it
+  - mylvera.com
+  - naschnatur.de
+  - nazarjanssupermarket.com
+  - nygiftloft.com
+  - oliviamay.org
+  - pfotenmond.de
+  - pixalot.co.za
+  - popsplanet.it
+  - pyrrha.com
+  - rafaelinteriors.com
+  - revupsports.com
+  - schminkspecialist.nl
+  - shoplerose.com
+  - spadaroma.com
+  - sundek.it
+  - tennisexpress.com
+  - thecatspjs.com
+  - thefreezepipe.com
+  - thegametree.co.nz
+  - thegulman.com
+  - thehealthfactory.in
+  - thehificat.com
+  - thesleepstore.com.au
+  - traditionalmedicinals.ca
+  - truto.one
+  - twirlaroundworld.com
+  - twistylocks.in
+  - uniforms4healthcare.com
+  - walkerandhall.co.nz
+  - walkerandhall.com
+  - wunderbad.com
+  - yetch.studio
+
+Changed:
+
+- t-mobile.com: added `checkHomeInternetAvailability`, `listHomeInternetPlans`
+- hltv.org: added `getUserProfile`, `listMvpAwards`, `listTop20Players`
+
+Removed:
+
+- 3 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - morilee.com
+  - sidelinesportsupply.com
+  - zop.in
+- almajed4oud.com
+- dynamicbusiness.com: `get_article`, `get_categories`, `get_job`, `get_latest`, `list_ad_products`, `list_latest`, `register_agent`, `related_articles`, `search_articles`, `search_jobs`, `subscribe_newsletter`
+- momoxbooks.com: `search_shop_policies_and_faqs`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.72.0 (2026-12-06)
 
 **Websites**

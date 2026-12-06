@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 43f2d2e09f85180633b0e5052312b59a26cce2653abd3c8aaf36c23a420e1fb1
-// 103 capabilities, 1099 providers, 6943 typed functions, 20 refused.
+// Manifest version: 2f1a975e6535f2462f66c74e2bcdc05b2cb2cbaa8fbb33df8bc91948f1e62783
+// 103 capabilities, 1099 providers, 6944 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -142907,6 +142907,20 @@ interface TmobilePlanList {
   warnings: string[];
 }
 
+interface TmobileHomeInternetPlan {
+  name: string;
+  tagline: string | null;
+  description: string;
+  offer: string | null;
+  plansUrl: string;
+}
+
+interface TmobileHomeInternetPlanList {
+  plans: TmobileHomeInternetPlan[];
+  total: number;
+  warnings: string[];
+}
+
 interface TmobilePrepaidPlan {
   name: string;
   monthlyPriceAutopay: number;
@@ -143002,6 +143016,13 @@ interface TmobileHomeInternetAvailability {
      * description.
      */
     listPrepaidPlans(): Promise<TmobilePrepaidPlanList>;
+
+    /**
+     * Lists T-Mobile 5G Home Internet's plan tiers (Rely, Amplified, All-In) from
+     * t-mobile.com/home-internet with each tier's tagline, description and current offer. Monthly
+     * prices are not returned: the page fills them in with its own signed script call.
+     */
+    listHomeInternetPlans(): Promise<TmobileHomeInternetPlanList>;
 
     /**
      * Lists T-Mobile's current deals from its offers page (phones, smartwatches, tablets,
