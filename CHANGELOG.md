@@ -7,6 +7,540 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.72.0 (2026-12-06)
+
+**Websites**
+
+- +448 websites, +6,201 functions, -41 websites, -512 functions. 157,023 websites and 1,572,304 functions in all.
+
+Added:
+
+- 441 websites, functions not listed yet:
+  - 19wiki.com
+  - 360dcs.com
+  - 92beddingstore.pk
+  - absolutpet.in
+  - afrohairboutique.com
+  - afteractioncigars.com
+  - agentdomains.co
+  - agradi.fr
+  - airestech.com
+  - airmedscrubs.com.au
+  - albertsjewelers.com
+  - alessandrodesign.ro
+  - alexoo.it
+  - allofbeauty.co
+  - almondmuse.com
+  - altierbeauty.com
+  - alvapersonalcare.com.br
+  - anarkalicrafting.pk
+  - andagain.co.nz
+  - andre.fr
+  - andrea-co.jp
+  - anodefactory.nl
+  - apexcharts.com
+  - apexi-usa.com
+  - appsfactory.de
+  - appstro.dev
+  - armtec.ch
+  - artsyfartsy.es
+  - artynov.com
+  - attackshark.ca
+  - australian-bodycare.de
+  - automicgold.com
+  - ayuwara.com
+  - bambuhome.com
+  - barbellapparel.com
+  - baskoniaalavesstore.com
+  - batpower.com
+  - bbqkitchenpros.com
+  - bdraddy.com
+  - beautydechk.com
+  - beddinginn.com
+  - bellamiacollections.com
+  - belugakids.ch
+  - bikanervala.com
+  - billcost.com
+  - binni.co.in
+  - bitdefender.com
+  - blackwhiteroasters.com
+  - bloomperfume.co.uk
+  - blueskyclayworks.com
+  - blusss.com
+  - bm-distribution.shop
+  - boatworld.co.uk
+  - bogartman.com
+  - bonlook.ca
+  - bopied.com
+  - britishretro.co.uk
+  - brookingsfurnitureco.com
+  - brother-and-sisters.com
+  - butlerschocolates.com
+  - bxxyshoe.in
+  - bypias.com
+  - byterry.com
+  - calvinharris.com
+  - cameramarket.es
+  - candymachines.com
+  - caratlondon.com
+  - cardoso-furniture.com
+  - careshop.de
+  - carlab.be
+  - carmelvacuum.com
+  - carpetplanet.in
+  - cavegamers.com
+  - cecle.net
+  - celeno.ma
+  - celliniluggage.co.za
+  - cerolauto.com
+  - chefshat.com.au
+  - chelino.co.za
+  - chl-store.com
+  - chowdaheadz.com
+  - cliceyewear.com
+  - cliziashoes.it
+  - concordand9th.com
+  - consultant.net.ua
+  - crocs.com.vn
+  - ctadigital.com
+  - cyclingfrog.com
+  - daceweb.com
+  - daely-shop.com
+  - dangerfield.co.nz
+  - danier.com
+  - digitalsignage.com
+  - dildodave.de
+  - dillysocks.com
+  - dinkumdolls.com
+  - dipdrip.de
+  - discountstore.pk
+  - districtcamera.com
+  - ditto-holic.com
+  - dogfriendlyco.ca
+  - doorsuppliesonline.co.uk
+  - doverjewelry.com
+  - dreamtours.pl
+  - drehi.bg
+  - driftelement.com
+  - drogueriatacuba.com
+  - drwoofapparel.com
+  - dseequestrianoutfitters.ie
+  - earthrunners.com
+  - efavormart.com
+  - electricalsonline.co.uk
+  - emilyspillow.com
+  - emmi-dent.de
+  - energysistem.com
+  - equipment.express
+  - eurekafurniture.com.au
+  - exoforma.com
+  - fantasium.com
+  - fashioninprint.com
+  - fassmotorsports.com
+  - fatelares.com.co
+  - filmecompressor.com
+  - filterfinder.be
+  - fkofficial.it
+  - flatma.com
+  - flexpatio.com
+  - flyingtomato.com
+  - focalbeadshop.com
+  - fortela.com
+  - forzasports.com
+  - fragrancevault.net
+  - framily.de
+  - furiafuria.com
+  - furnweave.com
+  - gabriellesvault.com
+  - gesundheit-im-alltag.com
+  - getknit.dev
+  - getprimefish.com
+  - gioyel.com
+  - glerups.com
+  - golfsociety.ca
+  - grabieart.com
+  - gracerosefarm.com
+  - grill-bude.ch
+  - gum.ag
+  - gunamuna.com
+  - gurkistan.shop
+  - hamptonhomedinettes.com
+  - happyology.cn
+  - headbangersports.com
+  - healthytraditions.com
+  - heathotsauce.com
+  - heimkino.de
+  - heldenglueck.de
+  - heldengruen.de
+  - helena.bio
+  - herbsandheal.com.pk
+  - hey-honey.com
+  - hiddenhillsclothing.com
+  - hillviewfarms.com.au
+  - hobbymarket.cl
+  - hogarymoda.com
+  - homecoffeesolutions.com
+  - homeideas.pk
+  - homestyle.co.il
+  - hometownfurniture.com
+  - houseofchingasos.com
+  - houseofem5.com
+  - houseofkoyomi.com
+  - houseofpepsico.com
+  - houseplantshop.com
+  - hqickey.com
+  - htdelectronics.ca
+  - iamimber.com
+  - iberimo.com
+  - ilc.org
+  - imadeya.co.jp
+  - impactmouthguards.com
+  - innovv.com
+  - intertex.parts
+  - isilent.ro
+  - isinwheel.de
+  - jackednutrition.pk
+  - jewelemarket.com
+  - jewellerybox.co.uk
+  - jhpfashion.nl
+  - joffreys.com
+  - johku.fi
+  - justaddbuoy.com
+  - kainoteka.lt
+  - kaninchenkiste.de
+  - kettlewellcolours.com
+  - khudabaksh.com
+  - kiesmotorsports.com
+  - killdevildiesel.com
+  - kiwichemist.co.nz
+  - koihappiness.com
+  - koinshop.com
+  - kolibrin.de
+  - komodromos.gr
+  - kossonutrition.nl
+  - kubaola.com
+  - kyberswap.com
+  - laboratorioechevarne.com
+  - lacomet.com
+  - lajuana.cl
+  - lammles.com
+  - landonorris.store
+  - latiendadefrida.com
+  - laxag.com
+  - layaalankara.in
+  - leathersatchel.com
+  - legea.com
+  - leonieandco.com
+  - lethal.gg
+  - liverton.com
+  - londonward.co
+  - londonword.com
+  - looplabb.com
+  - lovintage.com
+  - lumenled.fi
+  - lunchmoney.app
+  - luxlair.com
+  - maddentalcare.com
+  - madhippie.com
+  - mahadhya.in
+  - mainstreet.co.in
+  - maisondeluxeonline.com
+  - makeriebyhand.com
+  - marburger.de
+  - mariesbeautysupplies.com
+  - masongenie.com
+  - maxtrixkids.com
+  - meistermix.de
+  - millrockeast.com
+  - mindsparkl.com
+  - minifigco.com
+  - mintme.com
+  - mirai-skin.com
+  - mmrbikes.com
+  - moka.ro
+  - moonhairs.com
+  - moorer.clothing
+  - motionraceworks.com
+  - multani.org
+  - mustafacomputers.pk
+  - myequa.com
+  - mylittlethieves.com
+  - nailcissist.com
+  - nativoarts.com
+  - naturepedic.ca
+  - netzerotools.com
+  - niluscollection.com
+  - njswingsets.com
+  - nkm-atelier.de
+  - nomadlane.com
+  - noororganicfood.com
+  - nym-store.com
+  - obws.com
+  - oldorc.com.br
+  - orchardcorset.com
+  - originalsaopaulo.com.br
+  - orthocrin.com.br
+  - osakiusa.com
+  - osmanlidogaltas.com
+  - outdoorzees.com
+  - paneshoes.com
+  - paperstraight.com
+  - parfumexquis.com
+  - partisanandco.com
+  - partsource.ca
+  - pashionfootwear.com
+  - patoys.in
+  - paulmiandharsh.com
+  - pbselfcare.com
+  - peaksaunas.com
+  - pedealgodao.com.br
+  - pepinapastel.es
+  - pepinieraromaniei.ro
+  - peppyforall.com
+  - per4mbetter.com
+  - perdixwildlifesupplies.com
+  - perfume-parlour.pk
+  - perfumeriasavenida.com
+  - perfumesteal.in
+  - periskopi.com
+  - personsoul.com
+  - petinsurancereview.com
+  - phonelectrics.com
+  - pickaclass.com
+  - piedrabruja.cl
+  - pielcuero.com
+  - pilchil.com
+  - pineconeindia.in
+  - pininaonline.com
+  - pinkjelly.in
+  - pinupgirlclothing.com
+  - piperloucollection.com
+  - pixyls-us.com
+  - playerscandc.com
+  - pondprodirect.com
+  - popchart.co
+  - porronet.es
+  - portomenaje.cl
+  - poseidonbogota.com
+  - poshakvilla.pk
+  - positiveco.com.br
+  - potiershome.com.ar
+  - pourchet.com
+  - powercutclothing.com
+  - powersports.in
+  - pr3.in
+  - prajaktaraj.in
+  - prathasarees.com
+  - prdgy.in
+  - preppybeach.cl
+  - presidentsbible.com
+  - priganindia.com
+  - primeres.com
+  - prodirectsport.ie
+  - qlifebike.com
+  - quietlab.com
+  - rafarada.com
+  - ramelow.com
+  - rapoly.com
+  - reana.pk
+  - reddyannanofficial.com
+  - redtoolstore.com
+  - remulia.shop
+  - rev.co.th
+  - rocklove.com
+  - rosyday.co.uk
+  - rotimshop.nl
+  - rustichomeoutlet.com
+  - sacredweaves.com
+  - sail.ca
+  - samadhiliving.com
+  - sandandsky.com
+  - savadeck-bike.com
+  - seabags.com
+  - seedsnsuch.com
+  - sefinni.ro
+  - serenawilliams.com
+  - sevendust.com
+  - shapero.com
+  - shopdiva.com
+  - shopethnos.com
+  - shopexclusivekeys.com
+  - shopintertex.com
+  - shopmoco.ca
+  - skechers.com.hk
+  - skomani.no
+  - smartfit.gr
+  - solarway.shop
+  - somsoc.jp
+  - sourismini.com
+  - sparkpaws.ca
+  - spluss.com
+  - standardgifts.co.za
+  - stanley1913.pe
+  - starlet.pk
+  - stat.gov.lv
+  - stationerywalebhaiya.com
+  - sterlinghome.co.uk
+  - stf.tech
+  - strap-on-me.de
+  - stx.com
+  - styleherworld.com
+  - suburban.com.hk
+  - superdry.com.au
+  - swiftronicsinc.com
+  - swishembassy.ca
+  - tamaraflamenco.com
+  - tannergoods.com
+  - taskers-angling.co.uk
+  - tasteline.com
+  - techable.com
+  - tentsile.com
+  - tftools.com
+  - thearsenale.com
+  - theattico.com
+  - theculinarium.co.za
+  - thegreetery.com
+  - thehealthyhousehold.com.au
+  - theladcollective.com
+  - thelotusfab.in
+  - theraggedpriest.com
+  - thomasnelson.com.br
+  - threadsmuse.com
+  - threadz.com
+  - timbecon.com.au
+  - timberland.com.ar
+  - timmcgraw.com
+  - tinytags.com
+  - tipitapi.lt
+  - topoakoverland.com
+  - totaldiabetessupply.com
+  - totallythomastown.com
+  - trimpeks.com
+  - tungsten.com
+  - tupperware.com.mx
+  - u-niform.com.ua
+  - umamiparis.com
+  - uniqueboutiquelakewood.com
+  - unitedcellars.com.au
+  - urbanlockers.com
+  - urbansales.co.nz
+  - us-elitegear.com
+  - ussportshq.com.au
+  - vapeonlinestore.co.uk
+  - vedeera.com
+  - vegasteamstore.com
+  - veteranscup.org
+  - vinpublic.com
+  - vivitar.com
+  - vossberg.de
+  - voyageursoapandcandle.com
+  - walldecordelights.com
+  - wallsneedlove.com
+  - wearisum.com
+  - wearochre.com
+  - wefix.co.za
+  - weightworld.es
+  - wheat.de
+  - whimsical.com
+  - whipmats.com
+  - wildwings.com
+  - windandsea.jp
+  - worldwidetattoo.com
+  - worthwrap.in
+  - xi-mobility.co.il
+  - xposedlondon.com
+  - yourmelody.org
+  - zecblock.com
+  - zeloswatches.com
+  - zemletes.lv
+  - zerow.it
+  - zillymonkey.com
+  - zishta.com
+  - zoyaonline.co.il
+- 3 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - colnago.com
+  - feestkleding365.nl
+  - hausoftools.com
+- wonderpens.ca: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+- imagetostl.com: `create_upload_link`, `delete_conversion`, `get_conversion`, `list_formats`, `start_conversion`
+- dropcatch.com: `downloadDomainList`, `getBidHistory`, `getDomain`, `listBackorderPrices`, `listSearchFilters`, `searchAuctions`
+- hibob.com: `request_demo_927679_0`, `watch_demo_935980_1`
+
+Changed:
+
+- gokenko.com: added `bookAppointment`, `bookClass`, `joinWaitlist`
+- lichess.org: added `createOpenChallenge`, `exportStudy`, `getFidePlayer`, `getTvGame`, `importGame`, `listBroadcastPlayers`, `listTeamMembers`, `listUserStudies`, `searchFidePlayers`
+- wellnessliving.com: added `getDiscounts`
+- expireddomains.com: added `getDomain`, `searchDomains`
+- toasttab.com: added `getLoyaltyProgram`
+- goteamup.com: added `getMyMembershipUsage`, `listMyMemberships`
+- wps.com: added `getSharedDocument`, `listSharedCategories`, `searchAcademyTutorials`, `searchSharedDocuments`
+- fitdegree.com: added `getSpotMap`
+- hltv.org: added `getValveRanking`, `listComments`, `listForumThreads`
+- joinblvd.com: added `joinWaitlist`
+- acuityscheduling.com: added `leaveWaitlist`
+- vagaro.com: added `listCategories`, `listGiftCardOptions`
+- zenoti.com: added `listGiftCards`, `updateMyProfile`
+- pausestudio.com: added `listMembershipTiers`
+- latimes.com: added `listMyNewsletters`, `unsubscribeFromNewsletter`
+- dailymail.com: added `listNewsletters`
+- corepoweryoga.com: added `listSavedPayments`
+- xfinity.com: added `searchDevices`
+- exploretock.com: added `searchVenueTimes`
+- sevenrooms.com: added `submitRequest`
+
+Removed:
+
+- 14 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - breakingt.com
+  - drmower.ca
+  - envisiontuning.com
+  - famme.no
+  - gtrauto.ca
+  - gusti-leder.de
+  - heavys.com
+  - ievilenergy.com
+  - mexx.com
+  - mobileleb.com
+  - plazashoestore.com
+  - preppersshop.co.uk
+  - rebelcopenhagen.dk
+  - todestrieb.co.uk
+- 9 websites, functions not listed yet:
+  - bocha.cn
+  - fragrancebuy.ca
+  - lojastemperare.com.br
+  - nawabishoesbd.com
+  - newtimespace.com
+  - nora-energy.ro
+  - qdrant.tech
+  - sharphyy.com
+  - wosb.online
+- 3 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - cpapsupply.co.uk
+  - cyberdog.net
+  - relaxmedic.com.br
+- 3 websites, each with `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`:
+  - camaracomercioexterior.org
+  - pgtc.com
+  - pulsemicro.com
+- 3 websites, each with `search_shop_policies_and_faqs`:
+  - britelighting.co.za
+  - ctek.com
+  - megadealmarts.in
+- 2 websites, each with `testcheckoutmcp20250101`:
+  - animescollection.com
+  - novethery.com
+- booked.net: `activities`, `api_city_data`, `api_hotel_data`, `api_hotel_search`, `bcom_reviews`, `events`, `filter_hotels`, `health_check`, `hotel_filters`, `hotel_rooms`
+- prayk.com: `add-bot-blocked-phone`, `add-favorite`, `adjust-balance`, `admin-account-deletion-done`, `admin-account-deletion-requests`, `admin-ai-assign-categories`, `admin-ai-bot-logs`, `admin-ai-bot-reengage`, `admin-ai-fix-bulk`, `admin-ai-fix-bulk-cancel`, `admin-ai-fix-bulk-status`, `admin-ai-fix-now`, `admin-ai-fix-queue-cancel`, `admin-ai-fix-queue-status`, `admin-ai-fix-status`, `admin-ai-moderate-listing`, `admin-ai-moderation-create-example`, `admin-ai-moderation-decision`, `admin-ai-moderation-delete-example`, `admin-ai-moderation-examples`, `admin-ai-moderation-fix`, `admin-ai-moderation-get-config`, `admin-ai-moderation-logs`, `admin-ai-moderation-models`, `admin-ai-moderation-pending`, `admin-ai-moderation-put-config`, `admin-app-analytics`, `admin-assign-store-categories`, `admin-backfill-attributes`, `admin-banner-orders`, `admin-banner-zones`, `admin-banners`, `admin-bots-claim-fetch-requests`, `admin-bots-complete-fetch-request`, `admin-bots-detach-shared-listings`, `admin-bots-known-ids`, `admin-bots-mark-gone`, `admin-bots-refetch-pending`, `admin-bots-stale-listings`, `admin-bulk-attribute-options`, `admin-category-attributes`, `admin-change-email`, `admin-chat-get`, `admin-chat-list`, `admin-chat-messages`, `admin-chat-reply`, `admin-claim-bulk-status`, `admin-claim-candidates`, `admin-claim-removals`, `admin-claim-transfer`, `admin-claim-transfer-bulk`, `admin-claim-welcome-backfill`, `admin-client-errors`, `admin-complex-merge`, `admin-complex-patch`, `admin-complexes`, `admin-contact-request-ai-run`, `admin-contact-request-reply`, `admin-contact-request-update`, `admin-contact-requests`, `admin-contact-requests-ai-backfill`, `admin-create-attribute`, `admin-create-attribute-option`, `admin-create-reels`, `admin-cv-candidate-set`, `admin-cv-candidates`, `admin-cv-meta`, `admin-cv-stats`, `admin-cv-template`, `admin-cv-template-create`, `admin-cv-template-delete`, `admin-cv-template-duplicate`, `admin-cv-template-preview`, `admin-cv-template-thumb`, `admin-cv-template-update`, `admin-cv-templates`, `admin-cv-templates-restore`, `admin-delete-attribute`, `admin-delete-attribute-option`, `admin-delete-banner`, `admin-delete-review`, `admin-digest-run`, `admin-digest-status`, `admin-dup-clusters`, `admin-embed-relay-claim`, `admin-embed-relay-result`, `admin-forum-topic-status`, `admin-forum-topics`, `admin-geo-landmarks-stats`, `admin-geo-landmarks-sync`, `admin-get-attribute`, `admin-gsc-inspect`, `admin-gsc-search-analytics`, `admin-gsc-sitemaps-sync`, `admin-intent-zero-results`, `admin-list-attribute-options`, `admin-list-attributes`, `admin-list-plates`, `admin-list-reels`, `admin-list-reviews`, `admin-listing-view-stats`, `admin-online-time-flush`, `admin-patch-plate`, `admin-patch-wholesale-store`, `admin-price-drop-digest-preview`, `admin-promotion-plans`, `admin-public-complaint-claim-patch`, `admin-public-complaint-claims`, `admin-public-complaint-objection-patch`, `admin-public-complaint-objections`, `admin-public-complaint-patch`, `admin-public-complaints`, `admin-put-category-attributes`, `admin-rebuild-attribute-index`, `admin-reco-stats`, `admin-reco-training-data`, `admin-reconcile-attribute-index`, `admin-reel-posted`, `admin-reel-retry`, `admin-reel-telegram`, `admin-referrals`, `admin-reindex-search`, `admin-reocr-plate`, `admin-risk-list`, `admin-risk-recompute`, `admin-scrape-suspects`, `admin-search-synonyms-delete`, `admin-search-synonyms-list`, `admin-search-synonyms-upsert`, `admin-send-sms`, `admin-sms-campaign`, `admin-sms-campaign-cancel`, `admin-sms-campaigns`, `admin-sms-funnel`, `admin-sms-messages`, `admin-sms-optout-add`, `admin-sms-optout-remove`, `admin-sms-optouts`, `admin-sms-send`, `admin-store-plans`, `admin-support-ai`, `admin-support-list`, `admin-support-messages`, `admin-support-read-all`, `admin-support-reply`, `admin-support-start`, `admin-support-summary`, `admin-support-users`, `admin-telegram-check`, `admin-telegram-config-get`, `admin-telegram-config-put`, `admin-telegram-run`, `admin-trust-recompute`, `admin-update-attribute`, `admin-update-attribute-option`, `admin-upsert-banner`, `admin-user-ai-no-edit-get`, `admin-user-ai-no-edit-set`, `admin-user-login-history`, `admin-user-merge`, `admin-user-merge-list`, `admin-user-merge-lookup`, `admin-user-merge-preview`, `admin-user-online-time`, `admin-valuation-accuracy`, `admin-valuation-coefficients`, `admin-valuation-photo-stats`, `admin-valuation-refit`, `admin-valuation-repair-rate-delete`, `admin-valuation-repair-rate-upsert`, `admin-valuation-repair-rates`, `admin-valuation-requests`, `admin-wanted-bidders`, `admin-wanted-fee-plans`, `admin-wanted-offers`, `admin-wanted-patch-bidder`, `admin-wanted-patch-fee-plan`, `admin-wanted-requests`, `admin-wanted-stats`, `admin-wholesale-overview`, `admin-wholesale-stores`, `ai-add-favorite`, `ai-book-slot`, `ai-bulk-my-listings`, `ai-category-search`, `ai-check-listing`, `ai-confirm-my-listing-actual`, `ai-contact-support`, `ai-create-listing-draft`, `ai-create-price-alert`, `ai-create-public-complaint`, `ai-create-wanted-ad`, `ai-currency-convert`, `ai-delete-my-account`, `ai-delete-my-chat`, `ai-delete-my-listing`, `ai-delete-price-alert`, `ai-delete-saved-search`, `ai-draft-listing`, `ai-import-listing-from-link`
+- games-island.eu: `check_availability`, `get_category_products`, `get_product`, `list_categories`, `search_products`, `subscribe_events`
+- ful.io: `get_account_usage`, `get_category_details`, `get_technology_details`, `list_categories`, `lookup_website_technologies`
+- globkurier.pl: `get_countries`, `get_product_addons`, `get_search_url`, `get_shipment_status`, `search_products`
+- sparklayer.io: `get_openapi_spec`, `get_operation`, `get_page`, `list_operations`, `list_pages`, `search_docs`
+- belpunto.ro: `search_products`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.71.0 (2026-12-05)
 
 **Websites**

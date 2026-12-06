@@ -1,5 +1,5 @@
 {
-  "version": "94c3def7e40047f50d5999748e4436aa95a30b5a2b608229529e3b7b1a8ad56c",
+  "version": "2b192144f930779486ab7fc0d5f77e44b4fafa7b66b24e892aa172b82d2a7450",
   "units": {
     "address_validation": {
       "defs": {
@@ -35704,6 +35704,43 @@
             "optional": false
           }
         ],
+        "joinWaitlist": [
+          {
+            "name": "business",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "locationId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "serviceId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "from",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "to",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
         "reserveTime": [
           {
             "name": "business",
@@ -35786,6 +35823,7 @@
         "listStaffForTime": "26e87b228d7be470",
         "bookAppointment": "2e8e13e6924f20ce",
         "applyOfferCode": "815422177a039c5e",
+        "joinWaitlist": "8e9561c1962f9081",
         "reserveTime": "e943197198217bd9",
         "listBookingQuestions": "441f1b173f66b177",
         "listPackagesAndMemberships": "6a9da668b8bcb684"
@@ -67954,6 +67992,74 @@
     },
     "providers.dropcatch": {
       "defs": {
+        "DownloadDomainListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "list",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "AllAuctions"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "DroppedAuctions"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "PreRelease"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "PrivateSeller"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "DroppingAllDays"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Dropping0"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Dropping1"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Dropping2"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Dropping3"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Dropping4"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "GetBidHistoryArgs": {
           "k": "object",
           "props": [
@@ -68123,12 +68229,27 @@
             },
             "optional": false
           }
+        ],
+        "listSearchFilters": [],
+        "listBackorderPrices": [],
+        "downloadDomainList": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DownloadDomainListArgs"
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "searchAuctions": "ac9e989b285c1c70",
-        "getDomain": "5c9f8e2c66995625",
-        "getBidHistory": "05cda483b48ad0bd"
+        "searchAuctions": "0d3463997b4a5fe3",
+        "getDomain": "23015d6ea3619729",
+        "getBidHistory": "9b192be9c8564a31",
+        "listSearchFilters": "ca1ec1085a3c2609",
+        "listBackorderPrices": "63edb1f5cdbe9c12",
+        "downloadDomainList": "209aa99da28db44e"
       }
     },
     "providers.druni": {
@@ -100997,9 +101118,59 @@
             }
           ]
         },
+        "HltvGetValveRankingArgs": {
+          "k": "object",
+          "props": []
+        },
+        "HltvListCommentsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "threadId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "HltvListEventsArgs": {
           "k": "object",
           "props": []
+        },
+        "HltvListForumThreadsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "forum",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "counterstrike"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "fantasy"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "betting"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "hardware"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "bugs"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
         },
         "HltvListMatchesArgs": {
           "k": "object",
@@ -101175,6 +101346,26 @@
             "optional": false
           }
         ],
+        "listForumThreads": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvListForumThreadsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listComments": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvListCommentsArgs"
+            },
+            "optional": false
+          }
+        ],
         "listTransfers": [
           {
             "name": "args",
@@ -101205,6 +101396,16 @@
             "optional": false
           }
         ],
+        "getValveRanking": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvGetValveRankingArgs"
+            },
+            "optional": false
+          }
+        ],
         "getTeamRanking": [
           {
             "name": "args",
@@ -101227,18 +101428,21 @@
         ]
       },
       "digests": {
-        "getMatch": "9dd457bc4b877e01",
-        "getEvent": "a38bcf1daec38b77",
-        "getPlayer": "d1cfb693b0e4ab98",
-        "getTeam": "77be6bcf876b8b82",
-        "listEvents": "eb4db28baf6bda1e",
-        "listMatches": "0c82bf4f18f817df",
-        "getNewsArticle": "90f36b8f20b2cd2b",
-        "listTransfers": "9fb14ab2a189d845",
-        "listNews": "29f0ad96a701e0e2",
-        "listResults": "d5259df7fafa733a",
-        "getTeamRanking": "0856dc5ddd157b76",
-        "search": "3ff3f81d107064fb"
+        "getMatch": "3f92762fc607ed1a",
+        "getEvent": "d29ecc815e46b48f",
+        "getPlayer": "b3c86ab667e1959e",
+        "getTeam": "4b9abf786752e7ec",
+        "listEvents": "746922d433e3a098",
+        "listMatches": "a77cae5e4022d365",
+        "getNewsArticle": "9c4f2f0a23428d50",
+        "listForumThreads": "bfe3223e031721b1",
+        "listComments": "fa71e6f6f2eeb7a9",
+        "listTransfers": "c835aebaeee31b2b",
+        "listNews": "2fa45dabb46bfb9b",
+        "listResults": "d7f697fcf2192ee3",
+        "getValveRanking": "b2c278e0a1cd4988",
+        "getTeamRanking": "5b1d9d6e48055f46",
+        "search": "c2517b64b92628f5"
       }
     },
     "providers.hobbylobby": {
@@ -171496,8 +171700,8 @@
         ]
       },
       "digests": {
-        "getApplicationSchema": "6c1b5cb59ab9fe56",
-        "assembleApplication": "f8997dea047b054a"
+        "getApplicationSchema": "e5ed91da1557022c",
+        "assembleApplication": "0cf81609e444665e"
       }
     },
     "providers.rentmanager": {
@@ -216860,6 +217064,7 @@
             "optional": false
           }
         ],
+        "listCategories": [],
         "listAddOns": [
           {
             "name": "args",
@@ -216962,24 +217167,25 @@
         ]
       },
       "digests": {
-        "findBusiness": "39bc6c4a20a6e10c",
-        "getBusiness": "99c55d1b0bd06c9d",
-        "listServices": "74597ceeaf711d51",
-        "getService": "bf8addf6920b0c0b",
-        "listStaff": "b7173b9379850bd7",
-        "getAvailableDates": "20ccf8e27337bb82",
-        "getOpenTimes": "5fb9d889d9df1531",
-        "searchBusinesses": "92d91584d30d6e33",
-        "listAddOns": "6d056d452456f615",
-        "getStaffMember": "56458f49d06892a9",
-        "listReviews": "e7f9239d2e171c6b",
-        "listPromotions": "b449aad82abb1e4b",
-        "getCancellationPolicy": "b3a8cc8e552442ac",
-        "listPhotos": "87129d3231d739b2",
-        "listProducts": "824f81b82b9811f5",
-        "listGiftCardOptions": "bd1d7a00205ddb74",
-        "listClasses": "334167d6ee111e6d",
-        "getClass": "c6ff9199f7375ab0"
+        "findBusiness": "dbc3fca279d93d8d",
+        "getBusiness": "d137104f5e5713ea",
+        "listServices": "0f34a59ca50592ff",
+        "getService": "535b510ccb6d731f",
+        "listStaff": "3f98437b9b9c95ca",
+        "getAvailableDates": "c569ef7d204e71ed",
+        "getOpenTimes": "596e64cad968cff3",
+        "searchBusinesses": "dd1e16011a0db51a",
+        "listCategories": "ea7028c57ae4766b",
+        "listAddOns": "8ba1726c6b915de8",
+        "getStaffMember": "be55fbbbf2210834",
+        "listReviews": "348cee3e03ea98b6",
+        "listPromotions": "91ce075f93a7e936",
+        "getCancellationPolicy": "125874a2394904e1",
+        "listPhotos": "825e96f8e425ea49",
+        "listProducts": "ea8238913aa7481e",
+        "listGiftCardOptions": "1e81fad8ce0ca020",
+        "listClasses": "6cf678c2c62ff8f5",
+        "getClass": "66690768f0c6f82c"
       }
     },
     "providers.vbt": {
@@ -227932,6 +228138,97 @@
             "optional": false
           }
         ],
+        "listSharedCategories": [],
+        "searchSharedDocuments": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "kind",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "document"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "template"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "fileType",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchAcademyTutorials": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getSharedDocument": [
+          {
+            "name": "docId",
+            "schema": {
+              "k": "number"
+            },
+            "optional": false
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -227952,11 +228249,15 @@
         ]
       },
       "digests": {
-        "listTemplateCategories": "54c15c89822dd990",
-        "searchTemplates": "51094512c21bb84b",
-        "getTemplate": "41a6faf72ee668ec",
-        "signup": "d554917e15e98c89",
-        "confirmSignup": "883d582988ac015d"
+        "listTemplateCategories": "762456917d9eeaa1",
+        "searchTemplates": "65402ed3a6df3963",
+        "getTemplate": "9e9de3a3ad58d70d",
+        "listSharedCategories": "9454749f51abc8c3",
+        "searchSharedDocuments": "2600d64ac4572742",
+        "searchAcademyTutorials": "04826e36d3d19ec1",
+        "getSharedDocument": "2c6502a0593310cc",
+        "signup": "5416b014854e5189",
+        "confirmSignup": "00902492a788601f"
       }
     },
     "providers.wsj": {

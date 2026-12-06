@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 94c3def7e40047f50d5999748e4436aa95a30b5a2b608229529e3b7b1a8ad56c
-// 103 capabilities, 1099 providers, 6927 typed functions, 20 refused.
+// Manifest version: 2b192144f930779486ab7fc0d5f77e44b4fafa7b66b24e892aa172b82d2a7450
+// 103 capabilities, 1099 providers, 6939 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -26841,6 +26841,13 @@ interface BoulevardPackagesAndMemberships {
     applyOfferCode(business: string, locationId: string, serviceId: string, offerCode: string): Promise<BoulevardOfferResult>;
 
     /**
+     * Checks that a service can be booked at a location and hands the person the business's own
+     * booking page to join its waitlist for a date range (never joins one itself, never books).
+     * `from` and `to` are YYYY-MM-DD.
+     */
+    joinWaitlist(business: string, locationId: string, serviceId: string, from: string, to: string): Promise<BoulevardCheckoutHandoff>;
+
+    /**
      * Checks that an open time can really be held (puts a service and `timeId` on a throwaway cart
      * of our own, reads the held start and end, releases it) and hands the person the business's
      * own booking page to reserve it. Never touches a client's booking and never books. `timeId`
@@ -49998,6 +50005,20 @@ interface DropcatchBid {
   placedAt: string | null;
 }
 
+interface DropcatchFilterItem {
+  value: string | null;
+  count: number | null;
+  min: number | null;
+  max: number | null;
+}
+
+interface DropcatchBackorderPrice {
+  tld: string | null;
+  plan: string | null; // Standard or DiscountClub
+  minPrice: number | null; // USD
+  maxPrice: number | null; // USD
+}
+
 interface SearchAuctionsArgs {
   query?: string;
   recordType?: "Pending Delete" | "PreRelease" | "PrivateSeller" | "Dropped";
@@ -50020,6 +50041,12 @@ interface GetBidHistoryArgs {
   auctionId: number;
   page?: number;
   size?: number;
+}
+
+interface DownloadDomainListArgs {
+  list?: "AllAuctions" | "DroppedAuctions" | "PreRelease" | "PrivateSeller" | "DroppingAllDays" | "Dropping0" | "Dropping1" | "Dropping2" | "Dropping3" | "Dropping4"; // default AllAuctions; DroppingN = names dropping N days out
+  offset?: number;
+  limit?: number; // 1-5000, default 500
 }
 
   /**
@@ -50047,6 +50074,22 @@ interface GetBidHistoryArgs {
      * alias, amount, proxy flag and time.
      */
     getBidHistory(args: GetBidHistoryArgs): Promise<{ total: number; bids: DropcatchBid[] }>;
+
+    /**
+     * The filters searchAuctions can use, with live counts: record types, TLDs (with how many
+     * names each), length and price ranges.
+     */
+    listSearchFilters(): Promise<{ filters: { name: string | null; type: string | null; items: DropcatchFilterItem[] }[] }>;
+
+    /** DropCatch's minimum backorder price per TLD and plan (Standard or DiscountClub), USD. */
+    listBackorderPrices(): Promise<{ prices: DropcatchBackorderPrice[] }>;
+
+    /**
+     * One of DropCatch's daily name lists (all auctions, dropped, pre-release, private-seller, or
+     * names dropping today to four days out) as rows, paged with offset and limit; total is the
+     * full list size.
+     */
+    downloadDomainList(args?: DownloadDomainListArgs): Promise<{ list: string; fileName: string | null; total: number; offset: number; columns: string[]; rows: Record<string, string>[] }>;
   }
 }
 
@@ -73217,6 +73260,15 @@ interface HltvTeamRankingResult {
   teams: HltvRankedTeam[];
 }
 
+interface HltvGetValveRankingArgs {
+
+}
+
+interface HltvValveRankingResult {
+  date: string | null;
+  teams: HltvRankedTeam[];
+}
+
 interface HltvListNewsArgs {
   year?: number;
   month?: number;
@@ -73260,6 +73312,48 @@ interface HltvNewsArticle {
   teams: HltvNewsLink[];
   players: HltvNewsLink[];
   matches: HltvNewsLink[];
+}
+
+interface HltvListForumThreadsArgs {
+  forum?: "counterstrike" | "fantasy" | "betting" | "hardware" | "bugs";
+}
+
+interface HltvListForumThreadsResult {
+  forum: string;
+  threads: HltvForumThread[];
+}
+
+interface HltvForumThread {
+  threadId: string;
+  title: string;
+  url: string;
+  replies: number | null;
+  author: string | null;
+  authorId: string | null;
+  activity: string | null;
+  sticky: boolean;
+}
+
+interface HltvListCommentsArgs {
+  threadId: string;
+}
+
+interface HltvListCommentsResult {
+  threadId: string;
+  title: string;
+  comments: HltvComment[];
+}
+
+interface HltvComment {
+  commentId: string;
+  number: number | null;
+  parentId: string | null;
+  author: string | null;
+  authorId: string | null;
+  country: string | null;
+  text: string;
+  postedAt: string | null;
+  upvotes: number | null;
 }
 
 interface HltvListTransfersArgs {
@@ -73331,6 +73425,18 @@ interface HltvTransfer {
     getNewsArticle(args: HltvGetNewsArticleArgs): Promise<HltvNewsArticle>;
 
     /**
+     * List the threads in one HLTV forum (Counter-Strike, fantasy, betting, hardware, bugs):
+     * title, author, reply count and last activity. The door for listComments.
+     */
+    listForumThreads(args: HltvListForumThreadsArgs): Promise<HltvListForumThreadsResult>;
+
+    /**
+     * List every comment on one HLTV forum thread (the whole thread is one page), in order, with
+     * author, country, time, upvotes and the comment each replies to.
+     */
+    listComments(args: HltvListCommentsArgs): Promise<HltvListCommentsResult>;
+
+    /**
      * List the latest Counter-Strike player transfers from HLTV: player, team left, team joined,
      * what happened and the date.
      */
@@ -73348,6 +73454,12 @@ interface HltvTransfer {
      * range. The door for getMatch.
      */
     listResults(args: HltvListResultsArgs): Promise<HltvListResultsResult>;
+
+    /**
+     * Read Valve's global team standings (VRS) as HLTV publishes them at /valve-ranking/teams:
+     * rank, team, Valve points and lineup, every ranked team.
+     */
+    getValveRanking(args: HltvGetValveRankingArgs): Promise<HltvValveRankingResult>;
 
     /**
      * Read HLTV's world team ranking for the latest or a given week, optionally for one region or
@@ -118738,7 +118850,7 @@ interface ReliancePartnersAssembleApplicationArgs {
   yearsInBusiness?: number;
   truckCount: number; // Number of trucks, 0 or more.
   trailerCount: number; // Number of trailers, 0 or more.
-  targetEffectiveDate: string; // mm/dd/yyyy, e.g. "01/01/2027".
+  targetEffectiveDate: string; // YYYY-MM-DD or mm/dd/yyyy, e.g. "2027-01-01" or "01/01/2027".
   address: { line1: string; line2?: string; city: string; state: string /* The full US state name (e.g. "Tennessee"), matching an option of the form's "State" field in getApplicationSchema(). */; zip: string };
   contact: { name: string; email: string; phone: string; fax?: string };
   coverage: ReliancePartnersCoverageSelection[]; // At least one line is required.
@@ -150167,6 +150279,17 @@ interface VagaroStaffProfile {
   recentReviews: VagaroReview[]; // Their 10 newest reviews; page further with listReviews({ staffId }).
 }
 
+interface VagaroCategory {
+  group: string; // The master group the nav files it under: "Beauty", "Wellness", "Fitness" or "Other".
+  slug: string; // The category slug searchBusinesses takes as `category`, e.g. "skin-care".
+  name: string;
+  url: string;
+}
+
+interface VagaroCategoryList {
+  categories: VagaroCategory[];
+}
+
   /**
    * Vagaro salon, spa and studio booking (and old Schedulicity links): search businesses, read
    * services, staff, reviews and open times, book, and manage the caller's own appointments.
@@ -150221,6 +150344,13 @@ interface VagaroStaffProfile {
      * city, returning name, booking page, phone, price range, address and rating for each.
      */
     searchBusinesses(args: SearchBusinessesArgs): Promise<VagaroSearchResults>;
+
+    /**
+     * Lists the service categories Vagaro's search is organized by (Beauty, Wellness, Fitness,
+     * Other; then haircuts, facials, massage, waxing and the rest), each with the slug
+     * searchBusinesses takes as its category.
+     */
+    listCategories(): Promise<VagaroCategoryList>;
 
     /**
      * Lists the optional add-ons a business offers on top of its services, with category, price
@@ -157224,6 +157354,78 @@ interface WpsTemplate {
   image?: string;
 }
 
+interface WpsSharedCategory {
+  name: string; // what searchSharedDocuments takes as `category`
+  slug: string;
+  kind: "document" | "template";
+}
+
+interface WpsListSharedCategoriesResult {
+  categories: WpsSharedCategory[];
+}
+
+interface WpsSharedDocumentRow {
+  docId: number; // what getSharedDocument takes
+  title: string;
+  description: string;
+  fileType: string; // e.g. "pdf", "docx"
+  category: string;
+  kind: "document" | "template";
+  pageCount?: number;
+  viewCount?: number;
+  author?: string;
+  updatedAt?: string; // ISO instant
+  url?: string; // the document's share link
+}
+
+interface WpsSearchSharedDocumentsResult {
+  documents: WpsSharedDocumentRow[]; // up to 20 a page
+  page: number;
+  hasMore: boolean;
+}
+
+interface WpsSharedDocument {
+  docId: number; // what getSharedDocument takes
+  title: string;
+  description: string;
+  fileType: string; // e.g. "pdf", "docx"
+  category: string;
+  kind: "document" | "template";
+  pageCount?: number;
+  viewCount?: number;
+  author?: string;
+  updatedAt?: string; // ISO instant
+  url?: string; // the document's share link
+  text?: string; // the document's extracted text
+  tableOfContents?: string;
+  language?: string;
+  fileSize?: number; // bytes
+  downloadable: boolean;
+  previewImages: string[];
+  pageUrl: string;
+}
+
+interface WpsAcademyTutorial {
+  id: number;
+  title: string;
+  url: string;
+  excerpt: string;
+  keywords: string[];
+  category?: string; // e.g. "pdf", "excel-spreadsheet"
+  views?: number;
+  likes?: number;
+  publishedAt?: string; // ISO instant
+  videoSeconds?: number;
+  thumbnail?: string;
+}
+
+interface WpsSearchAcademyTutorialsResult {
+  tutorials: WpsAcademyTutorial[]; // up to 8 a page
+  total: number;
+  page: number;
+  hasMore: boolean;
+}
+
   /**
    * WPS Office (Kingsoft), a free office suite with a template library, DocShare's public
    * documents and WPS Cloud storage for signed-in accounts. Its template and document functions
@@ -157250,6 +157452,30 @@ interface WpsTemplate {
      * searchTemplates.
      */
     getTemplate(urlOrSlug: string): Promise<WpsTemplate>;
+
+    /**
+     * Lists DocShare's document and template categories (Story & Novel, Exam, Literature …); a
+     * name is what searchSharedDocuments takes as `category`.
+     */
+    listSharedCategories(): Promise<WpsListSharedCategoriesResult>;
+
+    /**
+     * Searches WPS DocShare, the public library of documents and templates people have shared, by
+     * keyword or category, 20 a page. Each row carries the docId getSharedDocument takes.
+     */
+    searchSharedDocuments(args: {query?: string, category?: string, kind?: "document" | "template", fileType?: string, page?: number}): Promise<WpsSearchSharedDocumentsResult>;
+
+    /**
+     * Searches WPS Academy's free tutorials (Writer, Spreadsheet, Presentation, PDF) by keyword, 8
+     * a page. Each row has the title, excerpt, keywords, views, likes and the tutorial URL.
+     */
+    searchAcademyTutorials(args: {query: string, page?: number}): Promise<WpsSearchAcademyTutorialsResult>;
+
+    /**
+     * Reads one DocShare document by docId: title, author, page count, extracted text, table of
+     * contents, preview images and the share link.
+     */
+    getSharedDocument(docId: number): Promise<WpsSharedDocument>;
 
     /**
      * Makes a NEW WPS Office account with the person's own email and password, in a session.

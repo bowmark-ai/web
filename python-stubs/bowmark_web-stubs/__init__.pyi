@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 94c3def7e40047f50d5999748e4436aa95a30b5a2b608229529e3b7b1a8ad56c
-# 103 capabilities, 1099 providers, 6899 typed functions, 20 refused.
+# Manifest version: 2b192144f930779486ab7fc0d5f77e44b4fafa7b66b24e892aa172b82d2a7450
+# 103 capabilities, 1099 providers, 6911 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -32475,6 +32475,42 @@ class Prv_dropcatch_DropcatchBid_Out(TypedDict):
     isHighBid: bool | None
     placedAt: str | None
 
+class Prv_dropcatch_listSearchFilters_return_Out(TypedDict):
+    filters: list[Prv_dropcatch_listSearchFilters_return_Out_filters_item_Out]
+
+class Prv_dropcatch_listSearchFilters_return_Out_filters_item_Out(TypedDict):
+    name: str | None
+    type: str | None
+    items: list[Prv_dropcatch_DropcatchFilterItem_Out]
+
+class Prv_dropcatch_DropcatchFilterItem_Out(TypedDict):
+    value: str | None
+    count: float | None
+    min: float | None
+    max: float | None
+
+class Prv_dropcatch_listBackorderPrices_return_Out(TypedDict):
+    prices: list[Prv_dropcatch_DropcatchBackorderPrice_Out]
+
+class Prv_dropcatch_DropcatchBackorderPrice_Out(TypedDict):
+    tld: str | None
+    plan: str | None
+    minPrice: float | None
+    maxPrice: float | None
+
+class Prv_dropcatch_DownloadDomainListArgs_In(TypedDict):
+    list: NotRequired[Literal["AllAuctions"] | Literal["DroppedAuctions"] | Literal["PreRelease"] | Literal["PrivateSeller"] | Literal["DroppingAllDays"] | Literal["Dropping0"] | Literal["Dropping1"] | Literal["Dropping2"] | Literal["Dropping3"] | Literal["Dropping4"]]
+    offset: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_dropcatch_downloadDomainList_return_Out(TypedDict):
+    list: str
+    fileName: str | None
+    total: float
+    offset: float
+    columns: list[str]
+    rows: list[Mapping[str, str]]
+
 class Prv_druni_findProducts_return_Out(TypedDict):
     results: list[Prv_druni_DruniListing_Out]
     total: float | None
@@ -47555,6 +47591,42 @@ class Prv_hltv_HltvNewsLink_Out(TypedDict):
     name: NotRequired[str]
     url: str
 
+class Prv_hltv_HltvListForumThreadsArgs_In(TypedDict):
+    forum: NotRequired[Literal["counterstrike"] | Literal["fantasy"] | Literal["betting"] | Literal["hardware"] | Literal["bugs"]]
+
+class Prv_hltv_HltvListForumThreadsResult_Out(TypedDict):
+    forum: str
+    threads: list[Prv_hltv_HltvForumThread_Out]
+
+class Prv_hltv_HltvForumThread_Out(TypedDict):
+    threadId: str
+    title: str
+    url: str
+    replies: float | None
+    author: str | None
+    authorId: str | None
+    activity: str | None
+    sticky: bool
+
+class Prv_hltv_HltvListCommentsArgs_In(TypedDict):
+    threadId: str
+
+class Prv_hltv_HltvListCommentsResult_Out(TypedDict):
+    threadId: str
+    title: str
+    comments: list[Prv_hltv_HltvComment_Out]
+
+class Prv_hltv_HltvComment_Out(TypedDict):
+    commentId: str
+    number: float | None
+    parentId: str | None
+    author: str | None
+    authorId: str | None
+    country: str | None
+    text: str
+    postedAt: str | None
+    upvotes: float | None
+
 class Prv_hltv_HltvListTransfersArgs_In(TypedDict):
     pass
 
@@ -47612,13 +47684,11 @@ class Prv_hltv_HltvResult_Out(TypedDict):
     event: str | None
     bestOf: str | None
 
-class Prv_hltv_HltvGetTeamRankingArgs_In(TypedDict):
-    date: NotRequired[str]
-    country: NotRequired[str]
+class Prv_hltv_HltvGetValveRankingArgs_In(TypedDict):
+    pass
 
-class Prv_hltv_HltvTeamRankingResult_Out(TypedDict):
+class Prv_hltv_HltvValveRankingResult_Out(TypedDict):
     date: str | None
-    country: str | None
     teams: list[Prv_hltv_HltvRankedTeam_Out]
 
 class Prv_hltv_HltvRankedTeam_Out(TypedDict):
@@ -47635,6 +47705,15 @@ class Prv_hltv_HltvRankedPlayer_Out(TypedDict):
     id: str | None
     country: str | None
     url: str | None
+
+class Prv_hltv_HltvGetTeamRankingArgs_In(TypedDict):
+    date: NotRequired[str]
+    country: NotRequired[str]
+
+class Prv_hltv_HltvTeamRankingResult_Out(TypedDict):
+    date: str | None
+    country: str | None
+    teams: list[Prv_hltv_HltvRankedTeam_Out]
 
 class Prv_hltv_HltvSearchArgs_u1_In(TypedDict):
     term: str
@@ -99219,6 +99298,15 @@ class Prv_vagaro_VagaroSearchResult_Out_address_Out(TypedDict):
     state: str | None
     zip: str | None
 
+class Prv_vagaro_VagaroCategoryList_Out(TypedDict):
+    categories: list[Prv_vagaro_VagaroCategory_Out]
+
+class Prv_vagaro_VagaroCategory_Out(TypedDict):
+    group: str
+    slug: str
+    name: str
+    url: str
+
 class Prv_vagaro_VagaroAddOnList_Out(TypedDict):
     businessId: str
     slug: str
@@ -103873,6 +103961,82 @@ class Prv_wps_WpsTemplate_Out(TypedDict):
 class Prv_wps_WpsTemplate_Out_categories_item_Out(TypedDict):
     name: str
     path: NotRequired[str]
+
+class Prv_wps_WpsListSharedCategoriesResult_Out(TypedDict):
+    categories: list[Prv_wps_WpsSharedCategory_Out]
+
+class Prv_wps_WpsSharedCategory_Out(TypedDict):
+    name: str
+    slug: str
+    kind: Literal["document"] | Literal["template"]
+
+class Prv_wps_searchSharedDocuments_args_In(TypedDict):
+    query: NotRequired[str]
+    category: NotRequired[str]
+    kind: NotRequired[Literal["document"] | Literal["template"]]
+    fileType: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_wps_WpsSearchSharedDocumentsResult_Out(TypedDict):
+    documents: list[Prv_wps_WpsSharedDocumentRow_Out]
+    page: float
+    hasMore: bool
+
+class Prv_wps_WpsSharedDocumentRow_Out(TypedDict):
+    docId: float
+    title: str
+    description: str
+    fileType: str
+    category: str
+    kind: Literal["document"] | Literal["template"]
+    pageCount: NotRequired[float]
+    viewCount: NotRequired[float]
+    author: NotRequired[str]
+    updatedAt: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_wps_searchAcademyTutorials_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_wps_WpsSearchAcademyTutorialsResult_Out(TypedDict):
+    tutorials: list[Prv_wps_WpsAcademyTutorial_Out]
+    total: float
+    page: float
+    hasMore: bool
+
+class Prv_wps_WpsAcademyTutorial_Out(TypedDict):
+    id: float
+    title: str
+    url: str
+    excerpt: str
+    keywords: list[str]
+    category: NotRequired[str]
+    views: NotRequired[float]
+    likes: NotRequired[float]
+    publishedAt: NotRequired[str]
+    videoSeconds: NotRequired[float]
+    thumbnail: NotRequired[str]
+
+class Prv_wps_WpsSharedDocument_Out(TypedDict):
+    docId: float
+    title: str
+    description: str
+    fileType: str
+    category: str
+    kind: Literal["document"] | Literal["template"]
+    pageCount: NotRequired[float]
+    viewCount: NotRequired[float]
+    author: NotRequired[str]
+    updatedAt: NotRequired[str]
+    url: NotRequired[str]
+    text: NotRequired[str]
+    tableOfContents: NotRequired[str]
+    language: NotRequired[str]
+    fileSize: NotRequired[float]
+    downloadable: bool
+    previewImages: list[str]
+    pageUrl: str
 
 class Prv_wps_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -116952,6 +117116,12 @@ class Prv_boulevard(Protocol):
         books anything. `serviceId` is listServices().categories[].services[].id.
         """
 
+    async def joinWaitlist(self, business: str, locationId: str, serviceId: str, from_: str, to: str, /) -> Prv_boulevard_BoulevardCheckoutHandoff_Out:
+        """Checks that a service can be booked at a location and hands the person the business's
+        own booking page to join its waitlist for a date range (never joins one itself, never
+        books). `from` and `to` are YYYY-MM-DD.
+        """
+
     async def reserveTime(self, business: str, locationId: str, serviceId: str, timeId: str, /) -> Prv_boulevard_BoulevardCheckoutHandoff_Out:
         """Checks that an open time can really be held (puts a service and `timeId` on a throwaway
         cart of our own, reads the held start and end, releases it) and hands the person the
@@ -124779,6 +124949,20 @@ class Prv_dropcatch(Protocol):
         alias, amount, proxy flag and time.
         """
 
+    async def listSearchFilters(self, /) -> Prv_dropcatch_listSearchFilters_return_Out:
+        """The filters searchAuctions can use, with live counts: record types, TLDs (with how many
+        names each), length and price ranges.
+        """
+
+    async def listBackorderPrices(self, /) -> Prv_dropcatch_listBackorderPrices_return_Out:
+        """DropCatch's minimum backorder price per TLD and plan (Standard or DiscountClub), USD."""
+
+    async def downloadDomainList(self, args: Prv_dropcatch_DownloadDomainListArgs_In | None = None, /) -> Prv_dropcatch_downloadDomainList_return_Out:
+        """One of DropCatch's daily name lists (all auctions, dropped, pre-release, private-seller,
+        or names dropping today to four days out) as rows, paged with offset and limit; total is
+        the full list size.
+        """
+
 class Prv_druni(Protocol):
     """Druni (Spanish perfume and beauty retailer): find a product by name, read its price and
     stock per size.
@@ -132398,6 +132582,16 @@ class Prv_hltv(Protocol):
         paragraphs and the teams, players and matches it links.
         """
 
+    async def listForumThreads(self, args: Prv_hltv_HltvListForumThreadsArgs_In, /) -> Prv_hltv_HltvListForumThreadsResult_Out:
+        """List the threads in one HLTV forum (Counter-Strike, fantasy, betting, hardware, bugs):
+        title, author, reply count and last activity. The door for listComments.
+        """
+
+    async def listComments(self, args: Prv_hltv_HltvListCommentsArgs_In, /) -> Prv_hltv_HltvListCommentsResult_Out:
+        """List every comment on one HLTV forum thread (the whole thread is one page), in order,
+        with author, country, time, upvotes and the comment each replies to.
+        """
+
     async def listTransfers(self, args: Prv_hltv_HltvListTransfersArgs_In, /) -> Prv_hltv_HltvListTransfersResult_Out:
         """List the latest Counter-Strike player transfers from HLTV: player, team left, team
         joined, what happened and the date.
@@ -132412,6 +132606,11 @@ class Prv_hltv(Protocol):
         """List finished Counter-Strike matches from HLTV /results, newest first: teams, final
         score, winner, event, date and best-of, 100 per page by offset; filter by team, event or
         date range. The door for getMatch.
+        """
+
+    async def getValveRanking(self, args: Prv_hltv_HltvGetValveRankingArgs_In, /) -> Prv_hltv_HltvValveRankingResult_Out:
+        """Read Valve's global team standings (VRS) as HLTV publishes them at /valve-ranking/teams:
+        rank, team, Valve points and lineup, every ranked team.
         """
 
     async def getTeamRanking(self, args: Prv_hltv_HltvGetTeamRankingArgs_In, /) -> Prv_hltv_HltvTeamRankingResult_Out:
@@ -157246,6 +157445,12 @@ class Prv_vagaro(Protocol):
         and city, returning name, booking page, phone, price range, address and rating for each.
         """
 
+    async def listCategories(self, /) -> Prv_vagaro_VagaroCategoryList_Out:
+        """Lists the service categories Vagaro's search is organized by (Beauty, Wellness, Fitness,
+        Other; then haircuts, facials, massage, waxing and the rest), each with the slug
+        searchBusinesses takes as its category.
+        """
+
     async def listAddOns(self, args: Prv_vagaro_BusinessArgs_In, /) -> Prv_vagaro_VagaroAddOnList_Out:
         """Lists the optional add-ons a business offers on top of its services, with category,
         price (null when hidden online), duration and the serviceIds each add-on attaches to.
@@ -159877,6 +160082,27 @@ class Prv_wps(Protocol):
         """One WPS template as data: title, description, plan access, download format, categories
         and its attribute list (pages, audience, scene, author). Takes a detail URL or slug from
         searchTemplates.
+        """
+
+    async def listSharedCategories(self, /) -> Prv_wps_WpsListSharedCategoriesResult_Out:
+        """Lists DocShare's document and template categories (Story & Novel, Exam, Literature …); a
+        name is what searchSharedDocuments takes as `category`.
+        """
+
+    async def searchSharedDocuments(self, args: Prv_wps_searchSharedDocuments_args_In, /) -> Prv_wps_WpsSearchSharedDocumentsResult_Out:
+        """Searches WPS DocShare, the public library of documents and templates people have shared,
+        by keyword or category, 20 a page. Each row carries the docId getSharedDocument takes.
+        """
+
+    async def searchAcademyTutorials(self, args: Prv_wps_searchAcademyTutorials_args_In, /) -> Prv_wps_WpsSearchAcademyTutorialsResult_Out:
+        """Searches WPS Academy's free tutorials (Writer, Spreadsheet, Presentation, PDF) by
+        keyword, 8 a page. Each row has the title, excerpt, keywords, views, likes and the
+        tutorial URL.
+        """
+
+    async def getSharedDocument(self, docId: float, /) -> Prv_wps_WpsSharedDocument_Out:
+        """Reads one DocShare document by docId: title, author, page count, extracted text, table
+        of contents, preview images and the share link.
         """
 
     async def signup(self, args: Any, /) -> Prv_wps_signup_return_u0_Out | Prv_wps_signup_return_u1_Out | Prv_wps_signup_return_u2_Out | Prv_wps_signup_return_u3_Out:
