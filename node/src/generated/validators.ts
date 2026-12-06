@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 2b192144f930779486ab7fc0d5f77e44b4fafa7b66b24e892aa172b82d2a7450
-// 6911 checked, 20 unchecked.
+// Manifest version: 9cdf49b822e4e0eccafed6cdaf286367bfcd57579af16b688961611850e02661
+// 6912 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "2b192144f930779486ab7fc0d5f77e44b4fafa7b66b24e892aa172b82d2a7450",
+  "version": "9cdf49b822e4e0eccafed6cdaf286367bfcd57579af16b688961611850e02661",
   "units": {
     "address_validation": {
       "defs": {
@@ -101262,6 +101262,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "HltvListTop20PlayersArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "HltvListTransfersArgs": {
           "k": "object",
           "props": []
@@ -101408,6 +101420,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listTop20Players": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HltvListTop20PlayersArgs"
+            },
+            "optional": false
+          }
+        ],
         "getValveRanking": [
           {
             "name": "args",
@@ -101440,21 +101462,22 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getMatch": "3f92762fc607ed1a",
-        "getEvent": "d29ecc815e46b48f",
-        "getPlayer": "b3c86ab667e1959e",
-        "getTeam": "4b9abf786752e7ec",
-        "listEvents": "746922d433e3a098",
-        "listMatches": "a77cae5e4022d365",
-        "getNewsArticle": "9c4f2f0a23428d50",
-        "listForumThreads": "bfe3223e031721b1",
-        "listComments": "fa71e6f6f2eeb7a9",
-        "listTransfers": "c835aebaeee31b2b",
-        "listNews": "2fa45dabb46bfb9b",
-        "listResults": "d7f697fcf2192ee3",
-        "getValveRanking": "b2c278e0a1cd4988",
-        "getTeamRanking": "5b1d9d6e48055f46",
-        "search": "c2517b64b92628f5"
+        "getMatch": "7b97e0f1b867aade",
+        "getEvent": "40b2d6751231b9ff",
+        "getPlayer": "bb67bf535e04ba12",
+        "getTeam": "2671bd75dc049846",
+        "listEvents": "8329433aca2eb270",
+        "listMatches": "f66bd3e0cf1181b1",
+        "getNewsArticle": "f96a714ccfbcdf02",
+        "listForumThreads": "22f7cfe7eb7c6958",
+        "listComments": "b8d087a68d869368",
+        "listTransfers": "6e380ce012f2536d",
+        "listNews": "07b42b55215fac67",
+        "listResults": "82608c857bddf1f4",
+        "listTop20Players": "be432bc07112b8bc",
+        "getValveRanking": "b4724576711a2bf1",
+        "getTeamRanking": "4a9acaa6783a3d62",
+        "search": "68e5750c180dd480"
       }
     },
     "providers.hobbylobby": {

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,023 sites, generated 2026-12-06.
+# Every website Bowmark covers and the functions it has: 157,038 sites, generated 2026-12-06.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1742,7 +1742,6 @@
 = 8e732967 get_location_rent_trends#f8938cd2 get_market_widget#ddd27343 get_new_project_details_by_projectid#e7de8133 get_project_rent_price#067514fd get_project_rera_details#a76889b3 get_project_transactions#94f78b5e get_rental_detail_by_propertyid#ea7cf55e get_resale_details_by_propertyid#f6f768bb get_similar_projects#dbbcff82 get_similar_projects_by_project_id#c3f3091f resolve_amenity_id#e1c7a818 resolve_project_identity#15cc0d6d search_faq#7eb726ed search_google_fallback#b31cbedf search_new_projects#c0f1d419 search_rent_listings#d35c619f search_resale_listings#d9c83536
 = 8e8f0802 create_app_user#719cbd15 create_app_user_session#9f44e508 create_collection#9c14866e create_project#99a82ecf create_record#1a45dc8d delete_record#0bdd3b27 get_record#0bdd3b27 list_collections#3f9c5c20 list_logs#836ce71f list_records#8d2bf9d5 patch_record#f3940406 update_record#1b90a472
 = 8eb0a689 get_game#3169d4fe get_site_info#a6449078 list_installed_games#f64ddb68 list_live_games#06697b78
-= 8eb7774f getEvent getMatch getNewsArticle getPlayer getTeam getTeamRanking getValveRanking listComments listEvents listForumThreads listMatches listNews listResults listTransfers search
 = 8f100436 solicitarCotizacionProyecto#fa8b90aa
 = 8f16b364 get_bracket_details#b6987ee6 get_content_item#f45f5491 get_contest_with_sources#c6cf04ed get_contests_with_streaming_links#5ddf1852 get_detailed_school_overview#c6c196c3 get_organization_schools#8fc754dc get_organization_standings#58979263 get_organization_teams#2a152844 get_school_overview#c6c196c3 get_school_stories#07ca1273 get_state_overview#71a28285 get_team_rankings#89d64a54 get_team_stories#8ef0e4dc health_check#6579a11e load_sblive_info#6579a11e search_brackets#525e46a2 search_content_items#5cc654a8 search_contests#f83a395a search_organizations#2d8bb44d search_rankings#f183a3af search_schools#4da86bce search_standings#94d640fe search_teams#ccdee0bf
 = 8f3c4ccf assinar_newsletter#9a071568
@@ -2682,6 +2681,7 @@
 = dffce5cc cancel_order#3729d0d2 get_aave_guide#779f83d6 get_apy_history#50571edf get_asset_history#981e4ea8 get_chains#4f3389de get_emode_categories#69003fd8 get_governance_proposal#9ab3e584 get_hub_assets#c430b939 get_hubs#fdeed0aa get_interest_rate_model#ee815b79 get_leverage_quote#d29b96c2 get_market_history#514c37a1 get_markets#5897c10d get_multichain_asset#182051a3 get_order_status#57cdb457 get_pending_orders#4271c781 get_position_items#f0ed87ae get_position_swap_quote#b825de21 get_proposal_payloads#23f71e67 get_proposal_votes#382f5ea8 get_protocol_history#248d00e0 get_repay_with_supply_quote#202d9846 get_reserve_details#c51334fa get_reserve_holders#4a8a6e8e get_risk_premium#fe2a819d get_safety_module#7e11d420 get_sgho_preview#b45f3631 get_sgho_vault#585b9eec get_spoke_configs#903c9493 get_started#daea6ffc get_swap_quote#cb41dc5e get_swappable_tokens#79950cd9 get_transaction_processed#d50c4df0 get_user_activity#afd98579 get_user_positions#13d20e4a get_user_rewards#13d20e4a get_user_summary#13d20e4a get_user_summary_history#097e3036 get_user_vote#dc443a7c get_vault_activity#5d881fb0 get_vault_preview#e19a927f get_vaults#092cc526 get_wallet_balances#3d772b5e prepare_action#08725197 prepare_cancel_order#d192b49a prepare_claim_rewards#79143e33 prepare_liquidation#e9397ce4 prepare_order#ee5b2868 prepare_set_collateral#c4b9eeec prepare_set_emode#c895d64d prepare_sgho_action#bf1a99c9 prepare_stkgho_migrate#e8cc459e prepare_vault_action#ec211fce preview_action#0fd6c121 search_governance_proposals#0ba1cc79 submit_signed_order#67bb6d64
 = e0298936 get_article#57838e32 get_editorial_set#57838e32 get_product#57838e32 get_vetting_criteria#99a82ecf list_editorial_sets#19bf3278 search_articles#243d18d5 search_products#fbc720d9
 = e029e283 testcheckoutmcp20250101#271f81b3
+= e08c2de6 getEvent getMatch getNewsArticle getPlayer getTeam getTeamRanking getValveRanking listComments listEvents listForumThreads listMatches listNews listResults listTop20Players listTransfers search
 = e08e1242 bookAppointment cancelBooking cancelMyBooking findSite getBookingForm getMyProfile getOpenTimes getService listCategories listLocations listMyBookings listServices listStaff rescheduleBooking rescheduleMyBooking searchServices
 = e097806f getConfigurator listConfigurators priceBuild
 = e099b2f7 getFacilityUnits listFacilities
@@ -52011,6 +52011,7 @@ aquariatech.eu	bb34c1bd
 aquaristiconline.com.au	da39a3ee
 aquariumconnection.com	bb34c1bd
 aquariumcoop.com	37007769
+aquariumfish.com	da39a3ee
 aquariumfishonline.com.au	bb34c1bd
 aquariumhobby.in	bb34c1bd
 aquariuminlebanon.com	bb34c1bd
@@ -65660,6 +65661,7 @@ chocolate-franceschi.myshopify.com	a9af6443
 chocolate-hangover.myshopify.com	a9af6443
 chocolate-moose-2.myshopify.com	a9af6443
 chocolate.com	8b50d914
+chocolate.com.mx	da39a3ee
 chocolatealchemy.myshopify.com	a9af6443
 chocolatealchemy2.myshopify.com	a9af6443
 chocolatebarbv.com	bb34c1bd
@@ -69247,6 +69249,7 @@ creomc.myshopify.com	a9af6443
 crepdogcrew.com	4479a458
 crepic.myshopify.com	a9af6443
 crepprotect.com	4479a458
+cresc.dev	da39a3ee
 crescendo-bags.myshopify.com	a9af6443
 crescendoresearch.myshopify.com	a9af6443
 crescentbookshop.qa	bb34c1bd
@@ -75698,6 +75701,7 @@ eatfishwife.com	b1550f0a
 eathawkers.myshopify.com	a9af6443
 eating-by-v.myshopify.com	a9af6443
 eatingwinsraces.com	bb34c1bd
+eatiqbar.com	da39a3ee
 eato-network.myshopify.com	a9af6443
 eaton-industries-canada.myshopify.com	a9af6443
 eatopiaworld.com	4479a458
@@ -76109,6 +76113,7 @@ eden-boutique.myshopify.com	a9af6443
 eden-mobility.co.uk	da39a3ee
 edenai.co	3b39f96f
 edenandom.com	4479a458
+edenart.com	da39a3ee
 edenaurelia.myshopify.com	a9af6443
 edenbrothers.com	4479a458
 edencinemas.com.mt	2698f356
@@ -86871,6 +86876,7 @@ goodrxmedicins.us	bb34c1bd
 goodrxuse.com	bb34c1bd
 goodsania.com	da39a3ee
 goodsbazaar.in	4479a458
+goodseeco.com	da39a3ee
 goodsfromjapan.com	da39a3ee
 goodshop-canada.myshopify.com	a9af6443
 goodshub247.com	a9af6443
@@ -91109,7 +91115,7 @@ hlorenzo.com	da39a3ee
 hlps.myshopify.com	a9af6443
 hlrc.com	a9af6443
 hlsoutdoorleisure.com	bb34c1bd
-hltv.org	8eb7774f
+hltv.org	e08c2de6
 hlvfineguns.com	bb34c1bd
 hm-hodgson.myshopify.com	a9af6443
 hmaac-culture-shoppe.myshopify.com	a9af6443
@@ -104153,6 +104159,7 @@ litko.net	4479a458
 litla-hestabudin.myshopify.com	a9af6443
 litlookzstudio.com	4479a458
 litographs.com	da39a3ee
+litslink.com	da39a3ee
 littera.co.za	bb34c1bd
 litterboy.com	a9af6443
 littishswarts.myshopify.com	a9af6443
@@ -108818,6 +108825,7 @@ mdseedlings.co.za	bb34c1bd
 mdskinlab.ca	4479a458
 mdsolarsciences.myshopify.com	a9af6443
 mdtouchfl.com	bb34c1bd
+mdttac.ca	da39a3ee
 mdttac.com	4479a458
 mdzpxi-9k.myshopify.com	a9af6443
 me-greeneryexport.com	bb34c1bd
@@ -114517,6 +114525,7 @@ nasa.gov	e3e880dc
 nasalden.myshopify.com	a9af6443
 nasarean.org	a9af6443
 nascere-boutique.myshopify.com	a9af6443
+naschnatur.de	da39a3ee
 naseemperfume.in	4479a458
 naseiorganic.com	4479a458
 naseiorganic.myshopify.com	a9af6443
@@ -118212,6 +118221,7 @@ oliviaderivaz.com	bb34c1bd
 oliviagarden.com	da39a3ee
 oliviajewelry.com	4479a458
 oliviakate.nl	37007769
+oliviamay.org	da39a3ee
 oliviamccullough.myshopify.com	a9af6443
 olivianewyork.com	4479a458
 oliviarosebridal.co.nz	bb34c1bd
@@ -123899,6 +123909,7 @@ popscornernj.myshopify.com	a9af6443
 popsewing.com	4479a458
 popsicles.myshopify.com	61e64875
 popsnippettest.myshopify.com	a9af6443
+popsplanet.it	da39a3ee
 popstockphoto.com	bb34c1bd
 popstop.co.nz	37007769
 popsyclothing.co.uk	37007769
@@ -137204,7 +137215,6 @@ smartmarket-01.myshopify.com	a9af6443
 smartmoms.uk	da39a3ee
 smartora.co.uk	bb34c1bd
 smartoys.co.uk	bb34c1bd
-smartpastrychef.com	357f4ac8
 smartphoneskenya.co.ke	bb34c1bd
 smartphonesnairobi.co.ke	bb34c1bd
 smartphonevrij-opgroeien-nederland.myshopify.com	a9af6443
@@ -138594,6 +138604,7 @@ spacestationinvestments.myshopify.com	a9af6443
 spacetalk.co	da39a3ee
 spacetime-surfboards-ie1s5fpu.myshopify.com	a9af6443
 spacetouch.myshopify.com	a9af6443
+spadaroma.com	da39a3ee
 spadeandco.com	4479a458
 spadepot.com	37007769
 spaenaur.com	4479a458
@@ -145675,6 +145686,7 @@ thecasius.com	da39a3ee
 thecasselman.myshopify.com	a9af6443
 thecatcade.myshopify.com	a9af6443
 thecatsmeow.com	bb34c1bd
+thecatspjs.com	da39a3ee
 thecatspjs.myshopify.com	a9af6443
 thecausecollection.myshopify.com	a9af6443
 thecbdboxes.com	bb34c1bd
@@ -146103,6 +146115,7 @@ thegamechangeracademywellnessshop.myshopify.com	a9af6443
 thegamecollection.net	4479a458
 thegamehubstore.myshopify.com	61e64875
 thegamesteward.com	8b50d914
+thegametree.co.nz	da39a3ee
 thegamezone.net	bb34c1bd
 thegammonpress.com	bb34c1bd
 thegardenleague.co.uk	bb34c1bd
@@ -146193,6 +146206,7 @@ theguildedlilytradingcompany.co.uk	bb34c1bd
 theguildottawa.myshopify.com	61e64875
 theguitarfabrik.com	4479a458
 theguitargallery.co.nz	bb34c1bd
+thegulman.com	da39a3ee
 thegutinstitute.com	a9af6443
 theguushop.com	4479a458
 thegymking.com	8b50d914
@@ -146225,6 +146239,7 @@ thehauntband.myshopify.com	a9af6443
 thehauntedmuseum.myshopify.com	a9af6443
 thehealingcompany.co.nz	bb34c1bd
 thehealth.co.nz	bb34c1bd
+thehealthfactory.in	da39a3ee
 thehealthhealerpk.co	4479a458
 thehealthinstitute.com	4479a458
 thehealthsuite.co.uk	bb34c1bd

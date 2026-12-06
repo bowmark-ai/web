@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 2b192144f930779486ab7fc0d5f77e44b4fafa7b66b24e892aa172b82d2a7450
-# 103 capabilities, 1099 providers, 6911 typed functions, 20 refused.
+# Manifest version: 9cdf49b822e4e0eccafed6cdaf286367bfcd57579af16b688961611850e02661
+# 103 capabilities, 1099 providers, 6912 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -47683,6 +47683,22 @@ class Prv_hltv_HltvResult_Out(TypedDict):
     winner: str | None
     event: str | None
     bestOf: str | None
+
+class Prv_hltv_HltvListTop20PlayersArgs_In(TypedDict):
+    year: NotRequired[float]
+
+class Prv_hltv_HltvTop20Result_Out(TypedDict):
+    year: float | None
+    players: list[Prv_hltv_HltvTop20Player_Out]
+
+class Prv_hltv_HltvTop20Player_Out(TypedDict):
+    rank: float
+    nick: str
+    name: str | None
+    country: str | None
+    team: str | None
+    teamId: str | None
+    articleUrl: str | None
 
 class Prv_hltv_HltvGetValveRankingArgs_In(TypedDict):
     pass
@@ -132606,6 +132622,11 @@ class Prv_hltv(Protocol):
         """List finished Counter-Strike matches from HLTV /results, newest first: teams, final
         score, winner, event, date and best-of, 100 per page by offset; filter by team, event or
         date range. The door for getMatch.
+        """
+
+    async def listTop20Players(self, args: Prv_hltv_HltvListTop20PlayersArgs_In, /) -> Prv_hltv_HltvTop20Result_Out:
+        """Read HLTV's yearly Top 20 players list (/players/top20/<year>): placement, player,
+        country, team and HLTV's write-up.
         """
 
     async def getValveRanking(self, args: Prv_hltv_HltvGetValveRankingArgs_In, /) -> Prv_hltv_HltvValveRankingResult_Out:

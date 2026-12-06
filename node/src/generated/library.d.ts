@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 2b192144f930779486ab7fc0d5f77e44b4fafa7b66b24e892aa172b82d2a7450
-// 103 capabilities, 1099 providers, 6939 typed functions, 20 refused.
+// Manifest version: 9cdf49b822e4e0eccafed6cdaf286367bfcd57579af16b688961611850e02661
+// 103 capabilities, 1099 providers, 6940 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -73269,6 +73269,25 @@ interface HltvValveRankingResult {
   teams: HltvRankedTeam[];
 }
 
+interface HltvListTop20PlayersArgs {
+  year?: number;
+}
+
+interface HltvTop20Player {
+  rank: number;
+  nick: string;
+  name: string | null;
+  country: string | null;
+  team: string | null;
+  teamId: string | null;
+  articleUrl: string | null;
+}
+
+interface HltvTop20Result {
+  year: number | null;
+  players: HltvTop20Player[];
+}
+
 interface HltvListNewsArgs {
   year?: number;
   month?: number;
@@ -73454,6 +73473,12 @@ interface HltvTransfer {
      * range. The door for getMatch.
      */
     listResults(args: HltvListResultsArgs): Promise<HltvListResultsResult>;
+
+    /**
+     * Read HLTV's yearly Top 20 players list (/players/top20/<year>): placement, player, country,
+     * team and HLTV's write-up.
+     */
+    listTop20Players(args: HltvListTop20PlayersArgs): Promise<HltvTop20Result>;
 
     /**
      * Read Valve's global team standings (VRS) as HLTV publishes them at /valve-ranking/teams:
