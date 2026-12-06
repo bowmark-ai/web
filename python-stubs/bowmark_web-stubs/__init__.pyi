@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 4c751845b1fbfcb6900a93fa95c888efd794efa5ecb4b90e145c605286fac1ef
-# 103 capabilities, 1100 providers, 6920 typed functions, 20 refused.
+# Manifest version: c4726d92cbd69ceb027b54dda570854773c56307023af450d2345853fa9c337f
+# 103 capabilities, 1102 providers, 6927 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -2726,7 +2726,7 @@ class Cap_product_map_ProductMap_Out_sources_Out(TypedDict):
 class Cap_products_search_args_In(TypedDict):
     query: str
     site: NotRequired[Literal["walmart"] | Literal["target"] | Literal["bestbuy"] | Literal["amazon"]]
-    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"]]
+    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"]]
     limit: NotRequired[float]
 
 class Cap_products_ProductSearchResult_Out(TypedDict):
@@ -40793,6 +40793,44 @@ class Prv_fresha_FreshaPortfolioPhoto_Out_service_u0_Out(TypedDict):
     name: str | None
     displayPrice: str | None
 
+class Prv_fresha_ListVenueOffersArgs_In(TypedDict):
+    venue: str
+
+class Prv_fresha_FreshaVenueOffers_Out(TypedDict):
+    venueSlug: str
+    packages: list[Prv_fresha_FreshaPackageOffer_Out]
+    memberships: list[Prv_fresha_FreshaMembershipOffer_Out]
+    giftCard: Prv_fresha_FreshaGiftCardOffer_Out | None
+    warnings: list[str]
+
+class Prv_fresha_FreshaPackageOffer_Out(TypedDict):
+    id: str
+    name: str | None
+    category: str | None
+    description: str | None
+    price: str | None
+    priceBeforeDiscount: str | None
+    includes: list[str]
+
+class Prv_fresha_FreshaMembershipOffer_Out(TypedDict):
+    id: str
+    name: str | None
+    category: str | None
+    price: str | None
+    priceBeforeDiscount: str | None
+    billing: str | None
+    benefits: list[str]
+
+class Prv_fresha_FreshaGiftCardOffer_Out(TypedDict):
+    amounts: list[Prv_fresha_FreshaGiftCardOffer_Out_amounts_item_Out]
+    customMin: float | None
+    customMax: float | None
+    expiry: str | None
+
+class Prv_fresha_FreshaGiftCardOffer_Out_amounts_item_Out(TypedDict):
+    value: float | None
+    price: str | None
+
 class Prv_fresha_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
     channel: Literal["email"] | Literal["sms"]
@@ -60508,6 +60546,9 @@ class Prv_marketwatch_Quote_Out(TypedDict):
     volume: float | None
     asOf: str | None
 
+class Prv_marketwatch_ListQuotesArgs_In(TypedDict):
+    symbols: Sequence[str]
+
 class Prv_marks_MarksSearchArgs_In(TypedDict):
     query: str
     storeId: NotRequired[str | float]
@@ -65530,6 +65571,37 @@ class Prv_newegg_StoreStock_Out(TypedDict):
     currency: str
     checkedAt: str
 
+class Prv_newsweek_NewsweekArticle_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    description: str | None
+    authors: list[Prv_newsweek_NewsweekArticle_Out_authors_item_Out]
+    publishedAt: str | None
+    modifiedAt: str | None
+    section: str | None
+    topics: list[str]
+    imageUrl: str | None
+    body: str
+    wordCount: float
+
+class Prv_newsweek_NewsweekArticle_Out_authors_item_Out(TypedDict):
+    name: str
+    url: str | None
+
+class Prv_newsweek_NewsweekLatestArgs_In(TypedDict):
+    limit: NotRequired[float]
+
+class Prv_newsweek_NewsweekLatestNews_Out(TypedDict):
+    stories: list[Prv_newsweek_NewsweekStory_Out]
+
+class Prv_newsweek_NewsweekStory_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    summary: str | None
+    publishedAt: str | None
+
 class Prv_newyorkpost_NypostHeadlines_Out(TypedDict):
     headlines: list[Prv_newyorkpost_NypostStory_Out]
     warnings: list[str]
@@ -66920,6 +66992,86 @@ class Prv_npr_NprAuthorStories_Out(TypedDict):
     url: str
     stories: list[Prv_npr_NprSeriesStory_Out]
     nextBefore: str | None
+
+class Prv_nps_NpsFindParksArgs_In(TypedDict):
+    query: NotRequired[str]
+    state: NotRequired[str]
+    parkCode: NotRequired[str]
+    limit: NotRequired[float]
+    start: NotRequired[float]
+
+class Prv_nps_NpsFindParksResult_Out(TypedDict):
+    total: float
+    start: float
+    parks: list[Prv_nps_NpsParkSummary_Out]
+
+class Prv_nps_NpsParkSummary_Out(TypedDict):
+    parkCode: str
+    name: str
+    designation: str | None
+    states: list[str]
+    description: str | None
+    latitude: float | None
+    longitude: float | None
+    url: str | None
+
+class Prv_nps_NpsPark_Out(TypedDict):
+    parkCode: str
+    name: str
+    designation: str | None
+    states: list[str]
+    description: str | None
+    latitude: float | None
+    longitude: float | None
+    url: str | None
+    directions: str | None
+    directionsUrl: str | None
+    weather: str | None
+    entranceFees: list[Prv_nps_NpsPark_Out_entranceFees_item_Out]
+    operatingHours: list[Prv_nps_NpsPark_Out_operatingHours_item_Out]
+    phoneNumbers: list[Prv_nps_NpsPark_Out_phoneNumbers_item_Out]
+    emailAddresses: list[str]
+    addresses: list[Prv_nps_NpsPark_Out_addresses_item_Out]
+    images: list[Prv_nps_NpsPark_Out_images_item_Out]
+
+class Prv_nps_NpsPark_Out_entranceFees_item_Out(TypedDict):
+    title: str | None
+    cost: float | None
+    description: str | None
+
+class Prv_nps_NpsPark_Out_operatingHours_item_Out(TypedDict):
+    name: str | None
+    description: str | None
+    standardHours: Mapping[str, str]
+
+class Prv_nps_NpsPark_Out_phoneNumbers_item_Out(TypedDict):
+    number: str
+    type: str | None
+
+class Prv_nps_NpsPark_Out_addresses_item_Out(TypedDict):
+    type: str | None
+    line1: str | None
+    city: str | None
+    stateCode: str | None
+    postalCode: str | None
+
+class Prv_nps_NpsPark_Out_images_item_Out(TypedDict):
+    url: str
+    title: str | None
+    altText: str | None
+
+class Prv_nps_NpsAlerts_Out(TypedDict):
+    parkCode: str
+    total: float
+    alerts: list[Prv_nps_NpsAlert_Out]
+
+class Prv_nps_NpsAlert_Out(TypedDict):
+    id: str
+    title: str
+    category: str | None
+    description: str | None
+    url: str | None
+    lastIndexedDate: str | None
 
 class Prv_nuget_nugetPackagePage_Out(TypedDict):
     results: list[Prv_nuget_nugetPackage_Out]
@@ -109931,10 +110083,11 @@ class Cap_products(Protocol):
         name callers guess first. The default fan-out does NOT include Amazon; to search Amazon,
         pass `site: 'amazon'` (any `site` searches that one store only); Amazon answers from
         amazon.com unless you pass `market` (`'fr'` is amazon.fr in EUR, `'co.za'` is
-        amazon.co.za in ZAR; `site: 'amazon.fr'` means the same). A caller who names only a
-        store host such as amazon.co.za gave no product: search it first, e.g. `search({ query:
-        'usb c cable', site: 'amazon', market: 'co.za' })`, and never guess a product URL or
-        ASIN they did not give. `market` with any other site is refused because those stores are
+        amazon.co.za in ZAR, `'co.jp'` is amazon.co.jp in JPY; `site: 'amazon.fr'` means the
+        same). A caller who names only a store host such as amazon.co.za or amazon.co.jp gave no
+        product: search it first, e.g. `search({ query: 'usb c cable', site: 'amazon', market:
+        'co.za' })` (`market: 'co.jp'` for amazon.co.jp), and never guess a product URL or ASIN
+        they did not give. `market` with any other site is refused because those stores are
         US-only. Every row carries its `currency`, and `market` on the answer names the store
         that answered. `limit` caps the rows while preserving one result from each answering
         store when possible; if it cannot, `warnings` names the stores whose rows did not fit.
@@ -109949,13 +110102,13 @@ class Cap_products(Protocol):
         with its variants, or a Product wrapped in a BuyAction; no browser, no per-site
         adapter), and otherwise, for a handful of stores this library already has a provider for
         (today: Walmart, Target, Amazon, Best Buy, lululemon, Zepto), by reading that store's
-        own product-detail function instead of reporting "no data". That list is the whole
-        fallback: any other page with no schema.org markup comes back `ok: false`, `source:
-        "none"`, with no price or stock. For such a page, read the page itself with
-        `bowmark.read.page(url, { format: "html" })` and take the price from its `<script
-        type="application/ld+json">` blocks. `source` says which one answered. On a VTEX store
-        (olimpica.com today) whose page carries no markup, the store's public catalog API still
-        has price and stock per SKU: `bowmark.providers.olimpica.getProduct(url)` reads it, and
+        own product-detail function instead of reporting "no data". Any VTEX storefront
+        (detected from its `vtex.render-server` generator tag) is also read through the store's
+        own public catalog API, `source: "vtex-catalog"`. Beyond those, any other page with no
+        schema.org markup comes back `ok: false`, `source: "none"`, with no price or stock. For
+        such a page, read the page itself with `bowmark.read.page(url, { format: "html" })` and
+        take the price from its `<script type="application/ld+json">` blocks. `source` says
+        which one answered. For olimpica.com (a VTEX store),
         `bowmark.providers.olimpica.search(query)` finds that store's product urls (with price
         and stock) from a product name. Where a page lists several sellers the price is the
         lowest, and `warnings` says so. `title` is the page's own text, not a match against what
@@ -128931,6 +129084,12 @@ class Prv_fresha(Protocol):
         and the bookable service it shows, plus the portfolio total and whether more exist).
         """
 
+    async def listVenueOffers(self, args: Prv_fresha_ListVenueOffersArgs_In, /) -> Prv_fresha_FreshaVenueOffers_Out:
+        """Lists what a Fresha venue sells besides appointments, from its slug or URL: packages
+        (price, what they include), memberships (price, billing period, benefits) and the gift
+        card (fixed amounts and the custom range). Empty when the venue offers none.
+        """
+
     async def signup(self, args: Any, /) -> Prv_fresha_signup_return_u0_Out | Prv_fresha_signup_return_u1_Out | Prv_fresha_signup_return_u2_Out | Prv_fresha_signup_return_u3_Out:
         """Makes a NEW Fresha account with the person's own email and password, in a session.
         Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
@@ -139339,6 +139498,11 @@ class Prv_marketwatch(Protocol):
         high, low, volume and as-of time.
         """
 
+    async def listQuotes(self, args: Prv_marketwatch_ListQuotesArgs_In, /) -> list[Prv_marketwatch_Quote_Out]:
+        """Gets quotes for up to 25 symbols in one call; tickers the door does not know are omitted
+        from the result.
+        """
+
 class Prv_marks(Protocol):
     """Mark's (marks.com), Canada's clothing and workwear chain (Canada only, prices in CAD).
     Searches the live catalog (men's/women's, on-sale), reads one product's every size and
@@ -141759,6 +141923,17 @@ class Prv_newegg(Protocol):
         mistaken for bad news.
         """
 
+class Prv_newsweek(Protocol):
+    """Newsweek news — latest stories, full article text, sections, topics, authors, rankings
+    and comments — article text and the latest-news feed built; the rest queued.
+    """
+
+    async def getArticle(self, url: str, /) -> Prv_newsweek_NewsweekArticle_Out:
+        """Returns one Newsweek article by URL with its full body text."""
+
+    async def listLatestNews(self, args: Prv_newsweek_NewsweekLatestArgs_In, /) -> Prv_newsweek_NewsweekLatestNews_Out:
+        """Lists Newsweek's latest stories, newest first."""
+
 class Prv_newyorkpost(Protocol):
     """New York Post's news, read logged out: headlines, sections, search, articles,
     columnists, videos, podcasts and horoscopes. Comments and newsletters need a caller
@@ -142427,6 +142602,24 @@ class Prv_npr(Protocol):
         the numeric id. Pass before: "YYYY-MM-DD" (a page's nextBefore) for older stories, 15 a
         page.
         """
+
+class Prv_nps(Protocol):
+    """National Park Service (nps.gov): find parks and read their hours, fees, alerts,
+    campgrounds, events and things to do.
+    """
+
+    async def findParks(self, args: str | Prv_nps_NpsFindParksArgs_In, /) -> Prv_nps_NpsFindParksResult_Out:
+        """Finds national parks, monuments and historic sites by name, keyword, state or park code,
+        with a total and paging by `start`.
+        """
+
+    async def getPark(self, parkCode: str, /) -> Prv_nps_NpsPark_Out:
+        """Returns one park by park code: description, hours, entrance fees, directions, contacts,
+        addresses, weather and images.
+        """
+
+    async def listAlerts(self, parkCode: str, /) -> Prv_nps_NpsAlerts_Out:
+        """Lists a park's current alerts and closures by park code."""
 
 class Prv_nuget(Protocol):
     """nuget.org, the .NET package registry — find packages by keyword, read one package's
@@ -163245,6 +163438,7 @@ class BowmarkProviders(Protocol):
     netflix: Prv_netflix
     newageproducts: Prv_newageproducts
     newegg: Prv_newegg
+    newsweek: Prv_newsweek
     newyorkpost: Prv_newyorkpost
     nfa_futures_org: Prv_nfa_futures_org
     nhc: Prv_nhc
@@ -163257,6 +163451,7 @@ class BowmarkProviders(Protocol):
     npi_registry: Prv_npi_registry
     npmjs: Prv_npmjs
     npr: Prv_npr
+    nps: Prv_nps
     nuget: Prv_nuget
     nurturelife: Prv_nurturelife
     nutrafol: Prv_nutrafol

@@ -7,6 +7,109 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.75.0 (2026-12-06)
+
+**Websites**
+
+- +65 websites, +838 functions, -15 websites, -132 functions. 157,210 websites and 1,575,714 functions in all.
+
+Added:
+
+- 61 websites, functions not listed yet:
+  - aeza.ru
+  - articture.com
+  - benchmarkabrasives.com
+  - biomazing.ch
+  - blackandbarhe.com
+  - cannabivo.com
+  - casadatoalha.com.br
+  - chojiro.com
+  - classicshapewear.com
+  - clickfrenzy.com.au
+  - criobru.com
+  - culturehustle.com
+  - dtwtools.co.uk
+  - exoticautoparts.co
+  - fishseddy.com
+  - gethommey.com.au
+  - gogocurry.com
+  - highwoodmusic.co.uk
+  - hiproof.com
+  - holylandmarket.com
+  - homespice.com
+  - hunterboots.co.jp
+  - ilbisonte.com
+  - innoventum.fi
+  - jemsystems.co.uk
+  - kenanddanadesign.com
+  - kiabi.cy
+  - knittingforolive.com
+  - longleyfarm.com
+  - longwellco.com
+  - lumanutrition.com
+  - lytes.com.au
+  - maeving.com
+  - marsupialgear.com
+  - measure-mart.sa
+  - medisave.eu
+  - netdc.net
+  - otterbox.ca
+  - pristine.jp
+  - readywise.com
+  - ridebackwoods.com
+  - roguecreamery.com
+  - roseonsix.com
+  - samita.io
+  - santory.com.mx
+  - shirtstore.se
+  - sorehit.com
+  - speedupperformance.com.au
+  - stoolgroup.ru
+  - tattydevine.com
+  - tek4life.pt
+  - thegoodshirts.com
+  - thelaststep.fr
+  - theosterling.com
+  - thewarehouseutah.com
+  - tijdschriftnu.nl
+  - titleys.co
+  - ucuzacebinde.com
+  - vapor95.com
+  - zena.online
+  - zenido.nl
+- rebelcopenhagen.dk: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- nps.gov: `findParks`, `getPark`, `listAlerts`
+- newsweek.com: `getArticle`, `listLatestNews`
+- worldsuperstorez.com: `search_shop_policies_and_faqs`
+
+Changed:
+
+- marketwatch.com: added `listQuotes`
+- fresha.com: added `listVenueOffers`
+
+Removed:
+
+- 7 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - casatextil.com.co
+  - econea.sk
+  - exclusivefurniture.com
+  - floraltrip.com
+  - groceryeshop.us
+  - pigment.tokyo
+  - qbedding.com
+- 2 websites, each with `cancel-unpaid-order`, `create-checkout-url`, `search-customer-order-detail`, `search-customer-orders`, `search-products`, `search-products-detail`:
+  - comics-art.co.kr
+  - gyobokmall.co.kr
+- 2 websites, each with `search_shop_policies_and_faqs`:
+  - montura.com
+  - safajewelers.com
+- sanvort.com
+- expedition33.com: `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`
+- pkgdex.org: `find_by_file`, `find_by_provides`, `get_package`, `get_stats`, `list_distros`, `search_packages`
+- goantiques.com: `get_item`, `get_storefront`, `list_categories`, `search_items`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.74.0 (2026-12-06)
 
 **Websites**

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 4c751845b1fbfcb6900a93fa95c888efd794efa5ecb4b90e145c605286fac1ef
-// 103 capabilities, 1100 providers, 6948 typed functions, 20 refused.
+// Manifest version: c4726d92cbd69ceb027b54dda570854773c56307023af450d2345853fa9c337f
+// 103 capabilities, 1102 providers, 6955 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -4581,18 +4581,19 @@ interface ProductAvailability {
      * equal matches — the same fan-out as `bowmark.retail.search`, reachable under the name
      * callers guess first. The default fan-out does NOT include Amazon; to search Amazon, pass
      * `site: 'amazon'` (any `site` searches that one store only); Amazon answers from amazon.com
-     * unless you pass `market` (`'fr'` is amazon.fr in EUR, `'co.za'` is amazon.co.za in ZAR;
-     * `site: 'amazon.fr'` means the same). A caller who names only a store host such as
-     * amazon.co.za gave no product: search it first, e.g. `search({ query: 'usb c cable', site:
-     * 'amazon', market: 'co.za' })`, and never guess a product URL or ASIN they did not give.
-     * `market` with any other site is refused because those stores are US-only. Every row carries
-     * its `currency`, and `market` on the answer names the store that answered. `limit` caps the
-     * rows while preserving one result from each answering store when possible; if it cannot,
+     * unless you pass `market` (`'fr'` is amazon.fr in EUR, `'co.za'` is amazon.co.za in ZAR,
+     * `'co.jp'` is amazon.co.jp in JPY; `site: 'amazon.fr'` means the same). A caller who names
+     * only a store host such as amazon.co.za or amazon.co.jp gave no product: search it first,
+     * e.g. `search({ query: 'usb c cable', site: 'amazon', market: 'co.za' })` (`market: 'co.jp'`
+     * for amazon.co.jp), and never guess a product URL or ASIN they did not give. `market` with
+     * any other site is refused because those stores are US-only. Every row carries its
+     * `currency`, and `market` on the answer names the store that answered. `limit` caps the rows
+     * while preserving one result from each answering store when possible; if it cannot,
      * `warnings` names the stores whose rows did not fit. The answer is `{ results, warnings }`,
      * not a bare array. Rows are each store's own keyword results, so filter on `title` before
      * reading a price off the top row. `warnings` also names any store that did not answer.
      */
-    search(args: {query: string, site?: "walmart" | "target" | "bestbuy" | "amazon", market?: "com" | "in" | "com.br" | "ca" | "co.uk" | "de" | "fr" | "com.mx" | "co.za", limit?: number}): Promise<ProductSearchResult>;
+    search(args: {query: string, site?: "walmart" | "target" | "bestbuy" | "amazon", market?: "com" | "in" | "com.br" | "ca" | "co.uk" | "de" | "fr" | "com.mx" | "co.za" | "co.jp", limit?: number}): Promise<ProductSearchResult>;
 
     /**
      * Reads one product page and returns its price and stock status — from the page's own
@@ -4600,27 +4601,26 @@ interface ProductAvailability {
      * its variants, or a Product wrapped in a BuyAction; no browser, no per-site adapter), and
      * otherwise, for a handful of stores this library already has a provider for (today: Walmart,
      * Target, Amazon, Best Buy, lululemon, Zepto), by reading that store's own product-detail
-     * function instead of reporting "no data". That list is the whole fallback: any other page
-     * with no schema.org markup comes back `ok: false`, `source: "none"`, with no price or stock.
-     * For such a page, read the page itself with `bowmark.read.page(url, { format: "html" })` and
-     * take the price from its `<script type="application/ld+json">` blocks. `source` says which
-     * one answered. On a VTEX store (olimpica.com today) whose page carries no markup, the store's
-     * public catalog API still has price and stock per SKU:
-     * `bowmark.providers.olimpica.getProduct(url)` reads it, and
-     * `bowmark.providers.olimpica.search(query)` finds that store's product urls (with price and
-     * stock) from a product name. Where a page lists several sellers the price is the lowest, and
-     * `warnings` says so. `title` is the page's own text, not a match against what you asked for:
-     * a copy listing can carry another model's name and stock, so check that `title` names the
-     * product asked for before you report its price or stock. Reports a failure or an unread page
-     * IN the result rather than throwing. If the caller named only a STORE HOST (amazon.co.za,
-     * walmart.com) and no product, do NOT run this and never guess a product url or ASIN: ask what
-     * they want to find, then `bowmark.products.search({ query, site, market })` (market "co.za"
-     * for amazon.co.za) and read a result's url from there. Only when the caller named NO store,
-     * NO site and NO host at all (not even a bare domain like amazon.co.za), DO NOT ask them for a
-     * url first — immediately `run` the worked example below, which is a real, live product page,
-     * to demonstrate a genuine price+stock read, THEN ask which product url to check next. Any
-     * named store or host, even with no product, is the ask-first case above: never run the worked
-     * example or any url the caller did not give.
+     * function instead of reporting "no data". Any VTEX storefront (detected from its
+     * `vtex.render-server` generator tag) is also read through the store's own public catalog API,
+     * `source: "vtex-catalog"`. Beyond those, any other page with no schema.org markup comes back
+     * `ok: false`, `source: "none"`, with no price or stock. For such a page, read the page itself
+     * with `bowmark.read.page(url, { format: "html" })` and take the price from its `<script
+     * type="application/ld+json">` blocks. `source` says which one answered. For olimpica.com (a
+     * VTEX store), `bowmark.providers.olimpica.search(query)` finds that store's product urls
+     * (with price and stock) from a product name. Where a page lists several sellers the price is
+     * the lowest, and `warnings` says so. `title` is the page's own text, not a match against what
+     * you asked for: a copy listing can carry another model's name and stock, so check that
+     * `title` names the product asked for before you report its price or stock. Reports a failure
+     * or an unread page IN the result rather than throwing. If the caller named only a STORE HOST
+     * (amazon.co.za, walmart.com) and no product, do NOT run this and never guess a product url or
+     * ASIN: ask what they want to find, then `bowmark.products.search({ query, site, market })`
+     * (market "co.za" for amazon.co.za) and read a result's url from there. Only when the caller
+     * named NO store, NO site and NO host at all (not even a bare domain like amazon.co.za), DO
+     * NOT ask them for a url first — immediately `run` the worked example below, which is a real,
+     * live product page, to demonstrate a genuine price+stock read, THEN ask which product url to
+     * check next. Any named store or host, even with no product, is the ask-first case above:
+     * never run the worked example or any url the caller did not give.
      */
     getAvailability(url: string): Promise<ProductAvailability>;
   }
@@ -62279,6 +62279,45 @@ interface FreshaVenuePhotos {
   portfolioHasMore: boolean;
 }
 
+interface ListVenueOffersArgs {
+  venue: string; // A venue slug or its fresha.com/a/... URL.
+}
+
+interface FreshaPackageOffer {
+  id: string;
+  name: string | null;
+  category: string | null;
+  description: string | null;
+  price: string | null;
+  priceBeforeDiscount: string | null;
+  includes: string[];
+}
+
+interface FreshaMembershipOffer {
+  id: string;
+  name: string | null;
+  category: string | null;
+  price: string | null;
+  priceBeforeDiscount: string | null;
+  billing: string | null; // e.g. "every month".
+  benefits: string[];
+}
+
+interface FreshaGiftCardOffer {
+  amounts: { value: number | null; price: string | null }[];
+  customMin: number | null;
+  customMax: number | null;
+  expiry: string | null;
+}
+
+interface FreshaVenueOffers {
+  venueSlug: string;
+  packages: FreshaPackageOffer[];
+  memberships: FreshaMembershipOffer[];
+  giftCard: FreshaGiftCardOffer | null;
+  warnings: string[];
+}
+
 interface GetVenueReviewsArgs {
   venue: string; // Venue slug from searchVenues, or its fresha.com/a/... URL.
   cursor?: string; // cursor from a previous call's result, for the next 5 reviews.
@@ -62366,6 +62405,13 @@ interface FreshaVenueReviews {
      * bookable service it shows, plus the portfolio total and whether more exist).
      */
     getVenuePhotos(args: GetVenuePhotosArgs): Promise<FreshaVenuePhotos>;
+
+    /**
+     * Lists what a Fresha venue sells besides appointments, from its slug or URL: packages (price,
+     * what they include), memberships (price, billing period, benefits) and the gift card (fixed
+     * amounts and the custom range). Empty when the venue offers none.
+     */
+    listVenueOffers(args: ListVenueOffersArgs): Promise<FreshaVenueOffers>;
 
     /**
      * Makes a NEW Fresha account with the person's own email and password, in a session. Pauses
@@ -92846,6 +92892,10 @@ interface GetQuoteArgs {
   symbol: string; // A US stock ticker.
 }
 
+interface ListQuotesArgs {
+  symbols: string[]; // 1 to 25 US tickers.
+}
+
   /**
    * MarketWatch (Dow Jones) market news, headlines and stock quotes — surveyed, functions not
    * yet built.
@@ -92862,6 +92912,12 @@ interface GetQuoteArgs {
      * low, volume and as-of time.
      */
     getQuote(args: GetQuoteArgs): Promise<Quote>;
+
+    /**
+     * Gets quotes for up to 25 symbols in one call; tickers the door does not know are omitted
+     * from the result.
+     */
+    listQuotes(args: ListQuotesArgs): Promise<Quote[]>;
   }
 }
 
@@ -100871,6 +100927,52 @@ interface StoreStock {
   }
 }
 
+declare namespace BowmarkProvider_newsweek {
+  // ── Newsweek — the unit's own declarations, verbatim ──
+interface NewsweekStory {
+  id: string;
+  title: string;
+  url: string;
+  summary: string | null;
+  publishedAt: string | null;
+}
+
+interface NewsweekArticle {
+  id: string;
+  url: string;
+  title: string;
+  description: string | null;
+  authors: { name: string; url: string | null }[];
+  publishedAt: string | null;
+  modifiedAt: string | null;
+  section: string | null;
+  topics: string[];
+  imageUrl: string | null;
+  body: string;
+  wordCount: number;
+}
+
+interface NewsweekLatestNews {
+  stories: NewsweekStory[];
+}
+
+interface NewsweekLatestArgs {
+  limit?: number;
+}
+
+  /**
+   * Newsweek news — latest stories, full article text, sections, topics, authors, rankings and
+   * comments — article text and the latest-news feed built; the rest queued.
+   */
+  interface Unit {
+    /** Returns one Newsweek article by URL with its full body text. */
+    getArticle(url: string): Promise<NewsweekArticle>;
+
+    /** Lists Newsweek's latest stories, newest first. */
+    listLatestNews(args: NewsweekLatestArgs): Promise<NewsweekLatestNews>;
+  }
+}
+
 declare namespace BowmarkProvider_newyorkpost {
   // ── New York Post — the unit's own declarations, verbatim ──
 interface NypostAuthor {
@@ -102942,6 +103044,90 @@ interface NprSeriesStories {
      * numeric id. Pass before: "YYYY-MM-DD" (a page's nextBefore) for older stories, 15 a page.
      */
     getAuthorStories(args: GetAuthorStoriesArgs): Promise<NprAuthorStories>;
+  }
+}
+
+declare namespace BowmarkProvider_nps {
+  // ── National Park Service — the unit's own declarations, verbatim ──
+interface NpsParkSummary {
+  parkCode: string;
+  name: string;
+  designation: string | null;
+  states: string[];
+  description: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  url: string | null;
+}
+
+interface NpsFindParksArgs {
+  query?: string; // name or keyword
+  state?: string; // two-letter code or comma list, e.g. "CA,NV"
+  parkCode?: string;
+  limit?: number; // 0-50, default 20
+  start?: number; // offset for the next page
+}
+
+interface NpsFindParksResult {
+  total: number;
+  start: number;
+  parks: NpsParkSummary[];
+}
+
+interface NpsPark {
+  parkCode: string;
+  name: string;
+  designation: string | null;
+  states: string[];
+  description: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  url: string | null;
+  directions: string | null;
+  directionsUrl: string | null;
+  weather: string | null;
+  entranceFees: { title: string | null; cost: number | null; description: string | null }[];
+  operatingHours: { name: string | null; description: string | null; standardHours: Record<string, string> }[];
+  phoneNumbers: { number: string; type: string | null }[];
+  emailAddresses: string[];
+  addresses: { type: string | null; line1: string | null; city: string | null; stateCode: string | null; postalCode: string | null }[];
+  images: { url: string; title: string | null; altText: string | null }[];
+}
+
+interface NpsAlert {
+  id: string;
+  title: string;
+  category: string | null;
+  description: string | null;
+  url: string | null;
+  lastIndexedDate: string | null;
+}
+
+interface NpsAlerts {
+  parkCode: string;
+  total: number;
+  alerts: NpsAlert[];
+}
+
+  /**
+   * National Park Service (nps.gov): find parks and read their hours, fees, alerts, campgrounds,
+   * events and things to do.
+   */
+  interface Unit {
+    /**
+     * Finds national parks, monuments and historic sites by name, keyword, state or park code,
+     * with a total and paging by `start`.
+     */
+    findParks(args: string | NpsFindParksArgs): Promise<NpsFindParksResult>;
+
+    /**
+     * Returns one park by park code: description, hours, entrance fees, directions, contacts,
+     * addresses, weather and images.
+     */
+    getPark(parkCode: string): Promise<NpsPark>;
+
+    /** Lists a park's current alerts and closures by park code. */
+    listAlerts(parkCode: string): Promise<NpsAlerts>;
   }
 }
 
@@ -639131,6 +639317,7 @@ interface BowmarkProviders {
   netflix: BowmarkProvider_netflix.Unit;
   newageproducts: BowmarkProvider_newageproducts.Unit;
   newegg: BowmarkProvider_newegg.Unit;
+  newsweek: BowmarkProvider_newsweek.Unit;
   newyorkpost: BowmarkProvider_newyorkpost.Unit;
   nfa_futures_org: BowmarkProvider_nfa_futures_org.Unit;
   nhc: BowmarkProvider_nhc.Unit;
@@ -639143,6 +639330,7 @@ interface BowmarkProviders {
   npi_registry: BowmarkProvider_npi_registry.Unit;
   npmjs: BowmarkProvider_npmjs.Unit;
   npr: BowmarkProvider_npr.Unit;
+  nps: BowmarkProvider_nps.Unit;
   nuget: BowmarkProvider_nuget.Unit;
   nurturelife: BowmarkProvider_nurturelife.Unit;
   nutrafol: BowmarkProvider_nutrafol.Unit;

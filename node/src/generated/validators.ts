@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 4c751845b1fbfcb6900a93fa95c888efd794efa5ecb4b90e145c605286fac1ef
-// 6920 checked, 20 unchecked.
+// Manifest version: c4726d92cbd69ceb027b54dda570854773c56307023af450d2345853fa9c337f
+// 6927 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "4c751845b1fbfcb6900a93fa95c888efd794efa5ecb4b90e145c605286fac1ef",
+  "version": "c4726d92cbd69ceb027b54dda570854773c56307023af450d2345853fa9c337f",
   "units": {
     "address_validation": {
       "defs": {
@@ -5570,6 +5570,10 @@ export const VALIDATORS: ValidatorTable = {
                       {
                         "k": "literal",
                         "v": "co.za"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "co.jp"
                       }
                     ]
                   },
@@ -5598,7 +5602,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "4b311f6f89602992",
+        "search": "9f00f8d9c588df54",
         "getAvailability": "349e9ae30ccd7b8f"
       }
     },
@@ -86051,6 +86055,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "ListVenueOffersArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "venue",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "SearchVenuesArgs": {
           "k": "object",
           "props": [
@@ -86161,6 +86177,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listVenueOffers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListVenueOffersArgs"
+            },
+            "optional": false
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -86181,15 +86207,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchVenues": "ddfb32b0c4884a79",
-        "getSearchSuggestions": "9e099b8cc095048a",
-        "getVenue": "18b1cc286a424f7d",
-        "getAvailability": "898a1a74ee9bbfe0",
-        "getBookingQuote": "fbe6729d03fc5ab0",
-        "getVenueReviews": "fa166f7930a4cf8c",
-        "getVenuePhotos": "20f4fbfc344573ab",
-        "signup": "798323c4e6813d65",
-        "confirmSignup": "18ab85f324d169b4"
+        "searchVenues": "90fec82e16c6c37b",
+        "getSearchSuggestions": "05b9f538fe9a4aca",
+        "getVenue": "9bc182608ab9c722",
+        "getAvailability": "0a61892966e0fc03",
+        "getBookingQuote": "11b06b8870a9b863",
+        "getVenueReviews": "37bed3b5d2cf0632",
+        "getVenuePhotos": "1f0410fe2c195be8",
+        "listVenueOffers": "35e47c5fce4038fb",
+        "signup": "dbc36fa65a874061",
+        "confirmSignup": "6c9dac41ea55db48"
       }
     },
     "providers.frontiersin": {
@@ -131925,6 +131952,21 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "ListQuotesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "symbols",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": false
+            }
+          ]
         }
       },
       "functions": {
@@ -131947,11 +131989,22 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "listQuotes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListQuotesArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "listHeadlines": "a544a2b3200eb255",
-        "getQuote": "81c1829aaec8bc33"
+        "listHeadlines": "3e41e3d63dbc981a",
+        "getQuote": "6c5396e8449c2ba4",
+        "listQuotes": "c85372360843c293"
       }
     },
     "providers.marks": {
@@ -143702,6 +143755,47 @@ export const VALIDATORS: ValidatorTable = {
         "checkStock": "33092f53ce9cf387"
       }
     },
+    "providers.newsweek": {
+      "defs": {
+        "NewsweekLatestArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getArticle": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listLatestNews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "NewsweekLatestArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getArticle": "98c8e6feba34bc1e",
+        "listLatestNews": "ed51a88930c358d6"
+      }
+    },
     "providers.newyorkpost": {
       "defs": {
         "GetArticleArgs": {
@@ -146611,6 +146705,93 @@ export const VALIDATORS: ValidatorTable = {
         "listSeriesStories": "e6ff4e9dfd6efedf",
         "listNewsletters": "9488e7215f91d243",
         "getAuthorStories": "edcbd5a11312c3a9"
+      }
+    },
+    "providers.nps": {
+      "defs": {
+        "NpsFindParksArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "parkCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "start",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "findParks": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "NpsFindParksArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getPark": [
+          {
+            "name": "parkCode",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listAlerts": [
+          {
+            "name": "parkCode",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "findParks": "25500fea6171ede5",
+        "getPark": "e5987126cebaf2e4",
+        "listAlerts": "e8b6873429dddc0d"
       }
     },
     "providers.nuget": {
