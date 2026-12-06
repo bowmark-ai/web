@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 12c664047eb87385f039acb59f7d7d053cc1662bf0736b7bd77a14feea5866d8
-# 103 capabilities, 1102 providers, 6930 typed functions, 20 refused.
+# Manifest version: 2d72baf12d4ae18b7be4325023a6c1c4c2f890286cdbe694bec6c22ecfb1210a
+# 103 capabilities, 1105 providers, 6961 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -17644,6 +17644,139 @@ class Prv_businessinsider_com_BusinessInsiderPostedComment_Out(TypedDict):
     status: NotRequired[str]
     createdAt: NotRequired[str]
     parentId: NotRequired[str]
+
+class Prv_buzzfeed_BuzzfeedQuizListArgs_In(TypedDict):
+    category: NotRequired[str]
+
+class Prv_buzzfeed_BuzzfeedQuizList_Out(TypedDict):
+    quizzes: list[Prv_buzzfeed_BuzzfeedQuizRow_Out]
+
+class Prv_buzzfeed_BuzzfeedQuizRow_Out(TypedDict):
+    id: str
+    title: str
+    description: str | None
+    url: str
+    category: str | None
+    author: str | None
+    commentCount: float | None
+
+class Prv_buzzfeed_BuzzfeedSectionArgs_In(TypedDict):
+    section: str
+
+class Prv_buzzfeed_BuzzfeedSectionPosts_Out(TypedDict):
+    section: str
+    posts: list[Prv_buzzfeed_BuzzfeedCard_Out]
+
+class Prv_buzzfeed_BuzzfeedCard_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+
+class Prv_buzzfeed_BuzzfeedSections_Out(TypedDict):
+    sections: list[Prv_buzzfeed_BuzzfeedSections_Out_sections_item_Out]
+
+class Prv_buzzfeed_BuzzfeedSections_Out_sections_item_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+
+class Prv_buzzfeed_BuzzfeedCardList_Out(TypedDict):
+    posts: list[Prv_buzzfeed_BuzzfeedCard_Out]
+
+class Prv_buzzfeed_BuzzfeedPost_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    description: str | None
+    category: str | None
+    authors: list[Prv_buzzfeed_BuzzfeedPost_Out_authors_item_Out]
+    publishedAt: str | None
+    updatedAt: str | None
+    imageUrl: str | None
+    tags: list[str]
+    isQuiz: bool
+    items: list[Prv_buzzfeed_BuzzfeedPostItem_Out]
+
+class Prv_buzzfeed_BuzzfeedPost_Out_authors_item_Out(TypedDict):
+    name: str | None
+    username: str | None
+
+class Prv_buzzfeed_BuzzfeedPostItem_Out(TypedDict):
+    number: str | None
+    kind: str | None
+    title: str | None
+    text: str | None
+    productName: str | None
+    price: str | None
+    link: str | None
+
+class Prv_buzzfeed_BuzzfeedQuiz_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    description: str | None
+    category: str | None
+    authors: list[Prv_buzzfeed_BuzzfeedQuiz_Out_authors_item_Out]
+    publishedAt: str | None
+    updatedAt: str | None
+    imageUrl: str | None
+    tags: list[str]
+    quizType: Literal["trivia"] | Literal["personality"] | Literal["other"]
+    questions: list[Prv_buzzfeed_BuzzfeedQuiz_Out_questions_item_Out]
+    results: list[Prv_buzzfeed_BuzzfeedQuiz_Out_results_item_Out]
+
+class Prv_buzzfeed_BuzzfeedQuiz_Out_authors_item_Out(TypedDict):
+    name: str | None
+    username: str | None
+
+class Prv_buzzfeed_BuzzfeedQuiz_Out_questions_item_Out(TypedDict):
+    id: str
+    text: str | None
+    answers: list[Prv_buzzfeed_BuzzfeedQuiz_Out_questions_item_Out_answers_item_Out]
+
+class Prv_buzzfeed_BuzzfeedQuiz_Out_questions_item_Out_answers_item_Out(TypedDict):
+    id: str
+    text: str | None
+    resultIds: list[str]
+
+class Prv_buzzfeed_BuzzfeedQuiz_Out_results_item_Out(TypedDict):
+    id: str
+    title: str | None
+    description: str | None
+    imageUrl: str | None
+
+class Prv_buzzfeed_BuzzfeedSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    type: NotRequired[Literal["quiz"] | Literal["buzz"] | Literal["video"]]
+
+class Prv_buzzfeed_BuzzfeedSearchResult_Out(TypedDict):
+    posts: list[Prv_buzzfeed_BuzzfeedSearchHit_Out]
+    nextPage: float | None
+
+class Prv_buzzfeed_BuzzfeedSearchHit_Out(TypedDict):
+    id: str
+    title: str
+    description: str | None
+    url: str
+    imageUrl: str | None
+    dateText: str | None
+    author: Prv_buzzfeed_BuzzfeedSearchHit_Out_author_Out
+
+class Prv_buzzfeed_BuzzfeedSearchHit_Out_author_Out(TypedDict):
+    name: str | None
+    username: str | None
+
+class Prv_buzzfeed_BuzzfeedSuggestArgs_In(TypedDict):
+    query: str
+
+class Prv_buzzfeed_BuzzfeedSuggestions_Out(TypedDict):
+    suggestions: list[str]
+    topics: list[Prv_buzzfeed_BuzzfeedSuggestions_Out_topics_item_Out]
+
+class Prv_buzzfeed_BuzzfeedSuggestions_Out_topics_item_Out(TypedDict):
+    name: str
+    url: str
 
 class Prv_bykoket_KoketProductSummary_Out(TypedDict):
     id: str
@@ -48719,6 +48852,29 @@ class Prv_huggingface_HuggingFacePost_Out_reactions_item_Out(TypedDict):
     reaction: str | None
     count: float | None
 
+class Prv_huggingface_HuggingFaceBlogArgs_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_huggingface_HuggingFaceBlogPosts_Out(TypedDict):
+    posts: list[Prv_huggingface_HuggingFaceBlogPost_Out]
+    total: float | None
+    nextPage: float | None
+
+class Prv_huggingface_HuggingFaceBlogPost_Out(TypedDict):
+    slug: str
+    title: str
+    publishedAt: str | None
+    upvotes: float | None
+    numCoauthors: float | None
+    authors: list[Prv_huggingface_HuggingFaceBlogPost_Out_authors_item_Out]
+    thumbnail: str | None
+    url: str | None
+
+class Prv_huggingface_HuggingFaceBlogPost_Out_authors_item_Out(TypedDict):
+    name: str
+    fullname: str | None
+    url: str
+
 class Prv_humana_directory_findProviders_query_u1_In(TypedDict):
     zip: str
     specialty: NotRequired[str]
@@ -48753,6 +48909,27 @@ class Prv_hunter_hunterDomainEmailCount_Out(TypedDict):
     total: float | None
     name: str | None
     otherDomains: list[Prv_hunter_hunterDomainCandidate_Out]
+
+class Prv_hustle_listPages_args_In(TypedDict):
+    query: NotRequired[str]
+    section: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_hustle_HustlePage_Out(TypedDict):
+    title: str
+    url: str
+    section: str
+    description: str | None
+
+class Prv_hustle_getPage_args_In(TypedDict):
+    url: str
+
+class Prv_hustle_HustlePageContent_Out(TypedDict):
+    url: str
+    title: str
+    description: str | None
+    headings: list[str]
+    text: str
 
 class Prv_iberia_SearchLocationsArgs_In(TypedDict):
     query: NotRequired[str]
@@ -55483,6 +55660,27 @@ class Prv_kohls_KohlsProduct_Out(TypedDict):
     pickup: bool
     sponsored: bool
 
+class Prv_kohls_KohlsProductDetail_Out(TypedDict):
+    webId: str
+    title: str
+    brand: str | None
+    description: str | None
+    imageUrl: str | None
+    url: str
+    rating: float | None
+    reviewCount: float | None
+    price: float | None
+    offers: list[Prv_kohls_KohlsOffer_Out]
+    inStock: bool
+    warnings: list[str]
+
+class Prv_kohls_KohlsOffer_Out(TypedDict):
+    sku: str | None
+    price: float | None
+    priceCurrency: str | None
+    availability: str | None
+    url: str | None
+
 class Prv_kompan_KompanSearchResult_Out(TypedDict):
     productNo: str
     region: Literal["region_america"] | Literal["region_europe_middleeast"] | Literal["region_asia_newzealand"] | Literal["region_australia"]
@@ -60518,6 +60716,13 @@ class Prv_marketplace_visualstudio_marketplaceSearchResult_Out(TypedDict):
     installCount: float
     averageRating: float | None
     ratingCount: float
+
+class Prv_marketwatch_SectionRow_Out(TypedDict):
+    name: str
+    url: str
+    path: str
+    level: float
+    parent: str | None
 
 class Prv_marketwatch_ListArticlesArgs_In(TypedDict):
     section: NotRequired[str]
@@ -65631,6 +65836,36 @@ class Prv_newsweek_NewsweekSearchArgs_In(TypedDict):
 class Prv_newsweek_NewsweekSearchResult_Out(TypedDict):
     stories: list[Prv_newsweek_NewsweekStory_Out]
 
+class Prv_newsweek_NewsweekSections_Out(TypedDict):
+    sections: list[Prv_newsweek_NewsweekSection_Out]
+
+class Prv_newsweek_NewsweekSection_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    parent: str | None
+
+class Prv_newsweek_NewsweekSectionArgs_In(TypedDict):
+    slug: str
+    page: NotRequired[float]
+
+class Prv_newsweek_NewsweekSectionPage_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    stories: list[Prv_newsweek_NewsweekStory_Out]
+
+class Prv_newsweek_NewsweekAuthorArgs_In(TypedDict):
+    slug: str
+    page: NotRequired[float]
+
+class Prv_newsweek_NewsweekAuthor_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    bio: str | None
+    stories: list[Prv_newsweek_NewsweekStory_Out]
+
 class Prv_newyorkpost_NypostHeadlines_Out(TypedDict):
     headlines: list[Prv_newyorkpost_NypostStory_Out]
     warnings: list[str]
@@ -67101,6 +67336,233 @@ class Prv_nps_NpsAlert_Out(TypedDict):
     description: str | None
     url: str | None
     lastIndexedDate: str | None
+
+class Prv_nps_NpsListCampgroundsArgs_In(TypedDict):
+    parkCode: NotRequired[str]
+    limit: NotRequired[float]
+    start: NotRequired[float]
+
+class Prv_nps_NpsCampgrounds_Out(TypedDict):
+    total: float
+    start: float
+    campgrounds: list[Prv_nps_NpsCampground_Out]
+
+class Prv_nps_NpsCampground_Out(TypedDict):
+    id: str
+    parkCode: str
+    name: str
+    description: str | None
+    totalSites: float | None
+    reservationInfo: str | None
+    reservationUrl: str | None
+    fees: list[Prv_nps_NpsCampground_Out_fees_item_Out]
+    url: str | None
+
+class Prv_nps_NpsCampground_Out_fees_item_Out(TypedDict):
+    title: str | None
+    cost: float | None
+    description: str | None
+
+class Prv_nps_NpsListEventsArgs_In(TypedDict):
+    parkCode: NotRequired[str]
+    limit: NotRequired[float]
+    start: NotRequired[float]
+    dateStart: NotRequired[str]
+    dateEnd: NotRequired[str]
+
+class Prv_nps_NpsEvents_Out(TypedDict):
+    total: float
+    start: float
+    events: list[Prv_nps_NpsEvent_Out]
+
+class Prv_nps_NpsEvent_Out(TypedDict):
+    id: str
+    title: str
+    parkCode: str | None
+    parkName: str | None
+    description: str | None
+    location: str | None
+    dateStart: str | None
+    dateEnd: str | None
+    times: list[Prv_nps_NpsEvent_Out_times_item_Out]
+    isFree: bool
+    feeInfo: str | None
+    category: str | None
+
+class Prv_nps_NpsEvent_Out_times_item_Out(TypedDict):
+    start: str | None
+    end: str | None
+
+class Prv_nps_NpsListThingsToDoArgs_In(TypedDict):
+    parkCode: NotRequired[str]
+    limit: NotRequired[float]
+    start: NotRequired[float]
+
+class Prv_nps_NpsThingsToDo_Out(TypedDict):
+    total: float
+    start: float
+    things: list[Prv_nps_NpsThingToDo_Out]
+
+class Prv_nps_NpsThingToDo_Out(TypedDict):
+    id: str
+    title: str
+    shortDescription: str | None
+    url: str | None
+    parkCodes: list[str]
+    duration: str | None
+    season: list[str]
+    activities: list[str]
+    petsPermitted: str | None
+    reservationRequired: bool
+    feeDescription: str | None
+
+class Prv_nps_getCampground_args_u1_In(TypedDict):
+    id: str
+
+class Prv_nps_NpsCampgroundDetail_Out(TypedDict):
+    id: str
+    parkCode: str
+    name: str
+    description: str | None
+    totalSites: float | None
+    reservationInfo: str | None
+    reservationUrl: str | None
+    fees: list[Prv_nps_NpsCampgroundDetail_Out_fees_item_Out]
+    url: str | None
+    directions: str | None
+    weatherOverview: str | None
+    accessibility: str | None
+    wheelchairAccess: str | None
+    amenities: list[Prv_nps_NpsCampgroundDetail_Out_amenities_item_Out]
+    operatingHours: list[Prv_nps_NpsCampgroundDetail_Out_operatingHours_item_Out]
+
+class Prv_nps_NpsCampgroundDetail_Out_fees_item_Out(TypedDict):
+    title: str | None
+    cost: float | None
+    description: str | None
+
+class Prv_nps_NpsCampgroundDetail_Out_amenities_item_Out(TypedDict):
+    name: str
+    value: str
+
+class Prv_nps_NpsCampgroundDetail_Out_operatingHours_item_Out(TypedDict):
+    name: str | None
+    description: str | None
+    standardHours: Mapping[str, str]
+
+class Prv_nps_getThingToDo_args_u1_In(TypedDict):
+    id: str
+
+class Prv_nps_NpsThingToDoDetail_Out(TypedDict):
+    id: str
+    title: str
+    shortDescription: str | None
+    url: str | None
+    parkCodes: list[str]
+    duration: str | None
+    season: list[str]
+    activities: list[str]
+    petsPermitted: str | None
+    reservationRequired: bool
+    feeDescription: str | None
+    longDescription: str | None
+    accessibilityInformation: str | None
+    location: str | None
+    petsDescription: str | None
+    whatToBring: str | None
+    durationDescription: str | None
+
+class Prv_nps_NpsListVisitorCentersArgs_In(TypedDict):
+    parkCode: NotRequired[str]
+    limit: NotRequired[float]
+    start: NotRequired[float]
+
+class Prv_nps_NpsVisitorCenters_Out(TypedDict):
+    total: float
+    start: float
+    visitorCenters: list[Prv_nps_NpsVisitorCenter_Out]
+
+class Prv_nps_NpsVisitorCenter_Out(TypedDict):
+    id: str
+    parkCode: str
+    name: str
+    description: str | None
+    directions: str | None
+    url: str | None
+    operatingHours: list[Prv_nps_NpsVisitorCenter_Out_operatingHours_item_Out]
+    phoneNumbers: list[str]
+    emailAddresses: list[str]
+
+class Prv_nps_NpsVisitorCenter_Out_operatingHours_item_Out(TypedDict):
+    name: str | None
+    description: str | None
+    standardHours: Mapping[str, str]
+
+class Prv_nps_NpsListRoadEventsArgs_In(TypedDict):
+    parkCode: NotRequired[str]
+    limit: NotRequired[float]
+    start: NotRequired[float]
+
+class Prv_nps_NpsRoadEvents_Out(TypedDict):
+    total: float
+    start: float
+    roadEvents: list[Prv_nps_NpsRoadEvent_Out]
+
+class Prv_nps_NpsRoadEvent_Out(TypedDict):
+    id: str
+    parkCode: str | None
+    title: str
+    description: str | None
+    type: str | None
+    status: str | None
+    startDate: str | None
+    endDate: str | None
+    url: str | None
+
+class Prv_nps_NpsWebcams_Out(TypedDict):
+    total: float
+    start: float
+    webcams: list[Prv_nps_NpsWebcam_Out]
+
+class Prv_nps_NpsWebcam_Out(TypedDict):
+    id: str
+    parkCodes: list[str]
+    title: str
+    description: str | None
+    url: str | None
+    streaming: bool
+    status: str | None
+    imageUrl: str | None
+
+class Prv_nps_NpsPasses_Out(TypedDict):
+    parkCode: str
+    entranceFees: list[Prv_nps_NpsFee_Out]
+    entrancePasses: list[Prv_nps_NpsFee_Out]
+    otherFees: list[Prv_nps_NpsFee_Out]
+    passes: list[Prv_nps_NpsFee_Out]
+
+class Prv_nps_NpsFee_Out(TypedDict):
+    title: str | None
+    cost: float | None
+    description: str | None
+
+class Prv_nps_NpsListPagingArgs_In(TypedDict):
+    limit: NotRequired[float]
+    start: NotRequired[float]
+
+class Prv_nps_NpsActivities_Out(TypedDict):
+    total: float
+    start: float
+    activities: list[Prv_nps_NpsNamedId_Out]
+
+class Prv_nps_NpsNamedId_Out(TypedDict):
+    id: str
+    name: str
+
+class Prv_nps_NpsTopics_Out(TypedDict):
+    total: float
+    start: float
+    topics: list[Prv_nps_NpsNamedId_Out]
 
 class Prv_nuget_nugetPackagePage_Out(TypedDict):
     results: list[Prv_nuget_nugetPackage_Out]
@@ -77572,6 +78034,28 @@ class Prv_reddit_confirmSignup_return_u3_Out(TypedDict):
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
 
+class Prv_redfin_getAgent_agent_u1_In(TypedDict):
+    url: NotRequired[str]
+    slug: NotRequired[str]
+
+class Prv_redfin_RedfinAgent_Out(TypedDict):
+    url: str
+    name: str
+    title: str | None
+    description: str | None
+    phone: str | None
+    imageUrl: str | None
+    rating: float | None
+    reviewCount: float | None
+    reviews: list[Prv_redfin_RedfinAgentReview_Out]
+    warnings: list[str]
+
+class Prv_redfin_RedfinAgentReview_Out(TypedDict):
+    author: str | None
+    rating: float | None
+    date: str | None
+    text: str | None
+
 class Prv_redfin_listOpenHouses_query_u1_In(TypedDict):
     url: NotRequired[str]
     regionId: NotRequired[float]
@@ -80917,6 +81401,47 @@ class Prv_samsung_SupportArticle_Out(TypedDict):
     url: str | None
     type: Literal["answer"] | Literal["troubleshooting_guide"] | Literal["faq"]
     snippet: str | None
+
+class Prv_scaletowin_ScaleToWinPricing_Out(TypedDict):
+    summary: str
+    sections: list[Prv_scaletowin_ScaleToWinPricingSection_Out]
+    bulkPricing: str | None
+    url: str
+
+class Prv_scaletowin_ScaleToWinPricingSection_Out(TypedDict):
+    platform: str
+    plans: list[Prv_scaletowin_ScaleToWinPlan_Out]
+    notes: list[str]
+
+class Prv_scaletowin_ScaleToWinPlan_Out(TypedDict):
+    product: str
+    rates: list[str]
+    description: str | None
+
+class Prv_scaletowin_ScaleToWinPostPage_Out(TypedDict):
+    results: list[Prv_scaletowin_ScaleToWinPostSummary_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_scaletowin_ScaleToWinPostSummary_Out(TypedDict):
+    title: str
+    url: str
+    category: str | None
+    summary: str | None
+    tags: list[str]
+
+class Prv_scaletowin_ScaleToWinPost_Out(TypedDict):
+    title: str
+    url: str
+    category: str | None
+    summary: str | None
+    tags: list[str]
+    publishedOn: str | None
+    description: str | None
+    body: str
 
 class Prv_scentbird_ScentbirdCatalogueResult_Out(TypedDict):
     catalogue: Literal["perfumes"] | Literal["colognes"]
@@ -117786,6 +118311,35 @@ class Prv_businessinsider_com(Protocol):
         the caller's Business Insider sign-in).
         """
 
+class Prv_buzzfeed(Protocol):
+    """BuzzFeed (buzzfeed.com): search posts, read articles, listicles and quizzes, and see
+    trending, sections, authors and comments.
+    """
+
+    async def listQuizzes(self, args: Prv_buzzfeed_BuzzfeedQuizListArgs_In | None = None, /) -> Prv_buzzfeed_BuzzfeedQuizList_Out:
+        """Lists the latest BuzzFeed quizzes, optionally within one category."""
+
+    async def listSectionPosts(self, args: Prv_buzzfeed_BuzzfeedSectionArgs_In, /) -> Prv_buzzfeed_BuzzfeedSectionPosts_Out:
+        """Lists the latest posts in one BuzzFeed section."""
+
+    async def listSections(self, /) -> Prv_buzzfeed_BuzzfeedSections_Out:
+        """Lists BuzzFeed's sections (Celebrity, Food, Pets and so on) with their slugs."""
+
+    async def listTrending(self, /) -> Prv_buzzfeed_BuzzfeedCardList_Out:
+        """Lists the posts BuzzFeed currently shows as trending."""
+
+    async def getPost(self, url: str, /) -> Prv_buzzfeed_BuzzfeedPost_Out:
+        """Returns one BuzzFeed post in full: byline, dates, tags and every item."""
+
+    async def getQuiz(self, url: str, /) -> Prv_buzzfeed_BuzzfeedQuiz_Out:
+        """Returns a BuzzFeed quiz's questions, answers and possible results."""
+
+    async def searchPosts(self, args: Prv_buzzfeed_BuzzfeedSearchArgs_In, /) -> Prv_buzzfeed_BuzzfeedSearchResult_Out:
+        """Searches BuzzFeed posts, quizzes and articles, 50 per page."""
+
+    async def suggestSearch(self, args: Prv_buzzfeed_BuzzfeedSuggestArgs_In, /) -> Prv_buzzfeed_BuzzfeedSuggestions_Out:
+        """Returns BuzzFeed's search autocomplete suggestions and matching topics."""
+
 class Prv_bykoket(Protocol):
     """Reads KOKET's public furniture, lighting and textiles storefront (bykoket.com/shop) —
     search the catalog, read a product's live price, stock and description, and get the
@@ -133404,6 +133958,11 @@ class Prv_huggingface(Protocol):
         `skip` for older posts. Example: listPosts({ limit: 10 }).
         """
 
+    async def listBlogPosts(self, args: Prv_huggingface_HuggingFaceBlogArgs_In, /) -> Prv_huggingface_HuggingFaceBlogPosts_Out:
+        """Hugging Face's blog, newest first, 14 a page (`page` from 0); pass `nextPage` as `page`
+        for older posts. Example: listBlogPosts({ page: 0 }).
+        """
+
 class Prv_humana_directory(Protocol):
     """Doctors and other practitioners in Humana's network near a US ZIP code, from Humana's
     public CMS provider directory: name, specialty, office address, phone and NPI
@@ -133450,6 +134009,23 @@ class Prv_hunter(Protocol):
         2207 on both — but only the total: the personal/generic, department and seniority
         BREAKDOWN that endpoint also returns is not served on this route, and is declared
         separately as `getEmailBreakdown`.
+        """
+
+class Prv_hustle(Protocol):
+    """Hustle (hustle.com) peer-to-peer texting vendor: list and read its public product,
+    pricing and customer-story pages.
+    """
+
+    async def listPages(self, args: Prv_hustle_listPages_args_In | None = None, /) -> list[Prv_hustle_HustlePage_Out]:
+        """Lists Hustle's public pages (products, pricing, customer stories, audience pages,
+        guides, press) from its own llms.txt, optionally filtered by a query word and section.
+        Called with no arguments it returns the whole list, so a bare site name such as
+        hustle.com means listPages().
+        """
+
+    async def getPage(self, args: Prv_hustle_getPage_args_In, /) -> Prv_hustle_HustlePageContent_Out:
+        """Reads one hustle.com page (pricing, a product or customer story): title, meta
+        description, headings and body text.
         """
 
 class Prv_iberia(Protocol):
@@ -136546,6 +137122,12 @@ class Prv_kohls(Protocol):
         colors, image and product link.
         """
 
+    async def getProduct(self, url: str, /) -> Prv_kohls_KohlsProductDetail_Out:
+        """Reads one Kohl's product page from the product url search returns: title, brand,
+        description, rating and review count, price, and each SKU's offer with availability.
+        Sizes and colours are not included yet.
+        """
+
 class Prv_kompan(Protocol):
     """KOMPAN's own spare-parts / TÜV-certificate / maintenance-manual lookup (KOMPAN Master) —
     search a KOMPAN playground product number for its real installed variants, then read the
@@ -139517,6 +140099,11 @@ class Prv_marketwatch(Protocol):
     not yet built.
     """
 
+    async def listSections(self, /) -> list[Prv_marketwatch_SectionRow_Out]:
+        """Lists MarketWatch's site sections and subsections (Markets, Economy, Investing …) with
+        URLs and a path to pass to listArticles.
+        """
+
     async def listArticles(self, args: Prv_marketwatch_ListArticlesArgs_In, /) -> list[Prv_marketwatch_ArticleRow_Out]:
         """Lists the articles on one MarketWatch section front, newest first, with headline, URL,
         byline and time — the finder for getArticle.
@@ -141979,6 +142566,21 @@ class Prv_newsweek(Protocol):
         Google-News feed; older articles are not searched.
         """
 
+    async def listSections(self, /) -> Prv_newsweek_NewsweekSections_Out:
+        """Lists Newsweek's navigation: sections (us, world, politics…) and topic links, with their
+        parent menu.
+        """
+
+    async def listSection(self, args: Prv_newsweek_NewsweekSectionArgs_In, /) -> Prv_newsweek_NewsweekSectionPage_Out:
+        """Lists the article cards on one Newsweek section front (a slug from listSections), page 1
+        by default.
+        """
+
+    async def getAuthor(self, args: Prv_newsweek_NewsweekAuthorArgs_In, /) -> Prv_newsweek_NewsweekAuthor_Out:
+        """Returns a Newsweek author's name, bio and recent article cards (slug from getArticle's
+        author URL).
+        """
+
 class Prv_newyorkpost(Protocol):
     """New York Post's news, read logged out: headlines, sections, search, articles,
     columnists, videos, podcasts and horoscopes. Comments and newsletters need a caller
@@ -142665,6 +143267,49 @@ class Prv_nps(Protocol):
 
     async def listAlerts(self, parkCode: str, /) -> Prv_nps_NpsAlerts_Out:
         """Lists a park's current alerts and closures by park code."""
+
+    async def listCampgrounds(self, args: str | Prv_nps_NpsListCampgroundsArgs_In, /) -> Prv_nps_NpsCampgrounds_Out:
+        """Lists campgrounds (optionally one park's) with site counts, fees and the reservation
+        link.
+        """
+
+    async def listEvents(self, args: str | Prv_nps_NpsListEventsArgs_In, /) -> Prv_nps_NpsEvents_Out:
+        """Lists upcoming events (optionally one park's, within a date range) with dates, times,
+        location and fees.
+        """
+
+    async def listThingsToDo(self, args: str | Prv_nps_NpsListThingsToDoArgs_In, /) -> Prv_nps_NpsThingsToDo_Out:
+        """Lists suggested things to do (optionally one park's) with duration, season, activities
+        and fees.
+        """
+
+    async def getCampground(self, args: str | Prv_nps_getCampground_args_u1_In, /) -> Prv_nps_NpsCampgroundDetail_Out:
+        """Returns one campground in full by id: site counts, amenities, accessibility, fees, hours
+        and how to reserve.
+        """
+
+    async def getThingToDo(self, args: str | Prv_nps_getThingToDo_args_u1_In, /) -> Prv_nps_NpsThingToDoDetail_Out:
+        """Returns one thing to do in full by id: description, duration, season, fees, pets and
+        accessibility.
+        """
+
+    async def listVisitorCenters(self, args: str | Prv_nps_NpsListVisitorCentersArgs_In, /) -> Prv_nps_NpsVisitorCenters_Out:
+        """Lists visitor centers (optionally one park's) with hours, directions and contacts."""
+
+    async def listRoadEvents(self, args: str | Prv_nps_NpsListRoadEventsArgs_In, /) -> Prv_nps_NpsRoadEvents_Out:
+        """Lists current road closures and incidents (optionally one park's)."""
+
+    async def listWebcams(self, args: str | Prv_nps_NpsListRoadEventsArgs_In, /) -> Prv_nps_NpsWebcams_Out:
+        """Lists a park's webcams (optionally by park code) with their link and current image."""
+
+    async def getPasses(self, parkCode: str, /) -> Prv_nps_NpsPasses_Out:
+        """Returns a park's entrance fees and the passes accepted there, by park code."""
+
+    async def listActivities(self, args: Prv_nps_NpsListPagingArgs_In, /) -> Prv_nps_NpsActivities_Out:
+        """Lists the activities parks offer (hiking, camping, stargazing) with their ids."""
+
+    async def listTopics(self, args: Prv_nps_NpsListPagingArgs_In, /) -> Prv_nps_NpsTopics_Out:
+        """Lists the topics parks are tagged with (Civil War, glaciers) with their ids."""
 
 class Prv_nuget(Protocol):
     """nuget.org, the .NET package registry — find packages by keyword, read one package's
@@ -147931,6 +148576,13 @@ class Prv_redfin(Protocol):
     feet, status and link — live off Redfin's own map-search JSON.
     """
 
+    async def getAgent(self, agent: str | Prv_redfin_getAgent_agent_u1_In, /) -> Prv_redfin_RedfinAgent_Out:
+        """One Redfin agent's public profile: name, bio, phone, photo, rating, review count and the
+        reviews printed on the page. Takes the profile URL
+        ("https://www.redfin.com/real-estate-agents/shauna-rumel") or the slug ("shauna-rumel"),
+        as found on a city page's agent carousel.
+        """
+
     async def listOpenHouses(self, query: str | Prv_redfin_listOpenHouses_query_u1_In, /) -> Prv_redfin_RedfinOpenHouseList_Out:
         """Homes with an upcoming open house on Redfin in one region, soonest first, with the
         open-house start, end and Redfin's label, plus price, beds, baths and link. Takes the
@@ -149442,6 +150094,22 @@ class Prv_samsung(Protocol):
         manuals, repair guides — off its support hub's search. Takes a free-text query the way a
         person holding a device would ask, e.g. 'galaxy s25 ultra battery'.
         """
+
+class Prv_scaletowin(Protocol):
+    """Scale to Win (peer-to-peer texting and dialer for progressive campaigns): pay-as-you-go
+    pricing, blog posts and case studies.
+    """
+
+    async def getPricing(self, /) -> Prv_scaletowin_ScaleToWinPricing_Out:
+        """Scale to Win's published pay-as-you-go rates for its Text (long and short code) and
+        Dialer products.
+        """
+
+    async def listBlogPosts(self, /) -> Prv_scaletowin_ScaleToWinPostPage_Out:
+        """Scale to Win's blog and case-study index: title, url, category, summary, tags."""
+
+    async def getBlogPost(self, url: str, /) -> Prv_scaletowin_ScaleToWinPost_Out:
+        """One Scale to Win blog post or case study by url: title, date, tags and full text."""
 
 class Prv_scentbird(Protocol):
     """Scentbird's own live perfume/cologne subscription catalogue — real per-item name, brand,
@@ -162979,6 +163647,7 @@ class BowmarkProviders(Protocol):
     bulletproof: Prv_bulletproof
     bungalow: Prv_bungalow
     businessinsider_com: Prv_businessinsider_com
+    buzzfeed: Prv_buzzfeed
     bykoket: Prv_bykoket
     byltbasics: Prv_byltbasics
     ca_gov: Prv_ca_gov
@@ -163314,6 +163983,7 @@ class BowmarkProviders(Protocol):
     huggingface: Prv_huggingface
     humana_directory: Prv_humana_directory
     hunter: Prv_hunter
+    hustle: Prv_hustle
     iberia: Prv_iberia
     ibuypower: Prv_ibuypower
     icims: Prv_icims
@@ -163653,6 +164323,7 @@ class BowmarkProviders(Protocol):
     saltandstone: Prv_saltandstone
     samsclub: Prv_samsclub
     samsung: Prv_samsung
+    scaletowin: Prv_scaletowin
     scentbird: Prv_scentbird
     scheels: Prv_scheels
     scottfraser_co_uk: Prv_scottfraser_co_uk

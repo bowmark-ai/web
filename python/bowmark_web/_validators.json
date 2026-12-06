@@ -1,5 +1,5 @@
 {
-  "version": "12c664047eb87385f039acb59f7d7d053cc1662bf0736b7bd77a14feea5866d8",
+  "version": "2d72baf12d4ae18b7be4325023a6c1c4c2f890286cdbe694bec6c22ecfb1210a",
   "units": {
     "address_validation": {
       "defs": {
@@ -36902,6 +36902,158 @@
         "listTrendingArticles": "468e720947a33fd6",
         "getArticleComments": "c59962f0612e8fa3",
         "postComment": "ad9aa4d08134b8c7"
+      }
+    },
+    "providers.buzzfeed": {
+      "defs": {
+        "BuzzfeedQuizListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "BuzzfeedSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "quiz"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "buzz"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "video"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
+        "BuzzfeedSectionArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "section",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "BuzzfeedSuggestArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listQuizzes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BuzzfeedQuizListArgs"
+            },
+            "optional": true
+          }
+        ],
+        "listSectionPosts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BuzzfeedSectionArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listSections": [],
+        "listTrending": [],
+        "getPost": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getQuiz": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "searchPosts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BuzzfeedSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "suggestSearch": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BuzzfeedSuggestArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listQuizzes": "60530a2bf94869b1",
+        "listSectionPosts": "c23010b5f801eb79",
+        "listSections": "72470524afad6663",
+        "listTrending": "8c0852c7922f0e5e",
+        "getPost": "82cfe7b5d68fd7cd",
+        "getQuiz": "672074a14a90da02",
+        "searchPosts": "27dd0aae84b514bd",
+        "suggestSearch": "b149fb43eadd0dad"
       }
     },
     "providers.bykoket": {
@@ -102261,6 +102413,18 @@
             }
           ]
         },
+        "HuggingFaceBlogArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "HuggingFaceCollectionArgs": {
           "k": "object",
           "props": [
@@ -103451,41 +103615,52 @@
             },
             "optional": false
           }
+        ],
+        "listBlogPosts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFaceBlogArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "listTrendingModels": "6cb5ac2b7596e9eb",
-        "searchModels": "c034aac03a037e57",
-        "getModel": "aabca1a5e38cbd24",
-        "searchDatasets": "aebe8bd3a2316861",
-        "listTrendingDatasets": "73f96b79cbc3f6ce",
-        "getDataset": "e43c0e7ef51918eb",
-        "listDatasetSplits": "0d3d0e10fef91ff0",
-        "previewDatasetRows": "3a465e3990a79277",
-        "searchDatasetRows": "0603be9f7d842b9f",
-        "searchSpaces": "d099b4e95e2690ac",
-        "listTrendingSpaces": "706978e1fc7fff9e",
-        "getSpace": "97cf59ddd5808ed4",
-        "quickSearch": "cdecb4da2b8ef478",
-        "listTasks": "c9b090570617e889",
-        "listRepoFiles": "941d3b2d5e1be47a",
-        "getRepoFile": "4c18fb364ea5ab78",
-        "listRepoCommits": "e0e23edddb453dcc",
-        "listDiscussions": "5089aefb9526b589",
-        "getDiscussion": "a3d4a1d17bd4e40e",
-        "getUser": "02f0b0d667f4a170",
-        "getOrganization": "02f0b0d667f4a170",
-        "listRepoLikers": "b9f641f0d6860f13",
-        "listOrganizationMembers": "f5f040aa86a3ac4f",
-        "listUserFollowers": "f5f040aa86a3ac4f",
-        "listUserFollowing": "f5f040aa86a3ac4f",
-        "searchCollections": "559b07f4c0f50d1b",
-        "getCollection": "89e140aea911fc58",
-        "listUserActivity": "90dac1dabfa100eb",
-        "listDailyPapers": "0937ee2e59f82e3e",
-        "searchPapers": "3e5aa920026f8392",
-        "getPaper": "ab9164fdbafeacd3",
-        "listPosts": "7a5be5e23d078153"
+        "listTrendingModels": "a31eebc249552b9b",
+        "searchModels": "1f486286d44e98be",
+        "getModel": "978ed2ee282491f0",
+        "searchDatasets": "c3525685f7415334",
+        "listTrendingDatasets": "cfc305e2efaaead4",
+        "getDataset": "872ee4c7ce4689ea",
+        "listDatasetSplits": "605f6e657b2c954e",
+        "previewDatasetRows": "d3738aa2fe8d7b5f",
+        "searchDatasetRows": "705d813645f78db2",
+        "searchSpaces": "9abc4836ad01cdae",
+        "listTrendingSpaces": "aba7de8eb0fb0f96",
+        "getSpace": "76e37de5138c588f",
+        "quickSearch": "a80b25d5f16d0058",
+        "listTasks": "0337981a03d662ca",
+        "listRepoFiles": "ae5dde9ce7674af5",
+        "getRepoFile": "15a0e1767f306ffe",
+        "listRepoCommits": "43cba356af75337f",
+        "listDiscussions": "b1d38896e11a2f97",
+        "getDiscussion": "41f13359ad04318e",
+        "getUser": "75157a1019604369",
+        "getOrganization": "75157a1019604369",
+        "listRepoLikers": "c860adc3ec888e8d",
+        "listOrganizationMembers": "751cadd0a6ef35a8",
+        "listUserFollowers": "751cadd0a6ef35a8",
+        "listUserFollowing": "751cadd0a6ef35a8",
+        "searchCollections": "8e04c9f2049f073f",
+        "getCollection": "b914335011d95ed0",
+        "listUserActivity": "5670bc68240214f5",
+        "listDailyPapers": "5ce5a3bcecb46a79",
+        "searchPapers": "a93484a3138c60be",
+        "getPaper": "a7a069fb24bebbef",
+        "listPosts": "0b91688db8ae8069",
+        "listBlogPosts": "9ed09ecc1ca7e7cb"
       }
     },
     "providers.humana_directory": {
@@ -103568,6 +103743,65 @@
       "digests": {
         "findDomain": "832312e979c50d2e",
         "countEmails": "8fcadf73561d0fd4"
+      }
+    },
+    "providers.hustle": {
+      "defs": {},
+      "functions": {
+        "listPages": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "section",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getPage": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listPages": "2eaf7a958e19b298",
+        "getPage": "531f0465c12ddf31"
       }
     },
     "providers.iberia": {
@@ -119783,10 +120017,20 @@
             },
             "optional": true
           }
+        ],
+        "getProduct": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "search": "4855bbdeef47314f"
+        "search": "470033826ce8bf7f",
+        "getProduct": "b9a93e31c0386542"
       }
     },
     "providers.kompan": {
@@ -131977,6 +132221,7 @@
         }
       },
       "functions": {
+        "listSections": [],
         "listArticles": [
           {
             "name": "args",
@@ -132019,10 +132264,11 @@
         ]
       },
       "digests": {
-        "listArticles": "246045b4d7c2bb99",
-        "listHeadlines": "4262f28897cb0744",
-        "getQuote": "9466bcd2767d0c1d",
-        "listQuotes": "d69526a876eb7cb0"
+        "listSections": "7e4e1e3b33d24020",
+        "listArticles": "f3d11e93e285bb03",
+        "listHeadlines": "b8b3f580fa2f1952",
+        "getQuote": "7d3d450f417465d9",
+        "listQuotes": "f92df09e201056fe"
       }
     },
     "providers.marks": {
@@ -143775,6 +144021,25 @@
     },
     "providers.newsweek": {
       "defs": {
+        "NewsweekAuthorArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "NewsweekLatestArgs": {
           "k": "object",
           "props": [
@@ -143799,6 +144064,25 @@
             },
             {
               "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "NewsweekSectionArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
               "schema": {
                 "k": "number"
               },
@@ -143865,13 +144149,37 @@
             },
             "optional": false
           }
+        ],
+        "listSections": [],
+        "listSection": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "NewsweekSectionArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getAuthor": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "NewsweekAuthorArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "getArticle": "93a686435c806ed3",
-        "listLatestNews": "7f04caaaa783aaff",
-        "getTopic": "bd5c58daeae406b5",
-        "searchArticles": "b459691a1ed60e63"
+        "getArticle": "737a050fc3896fa1",
+        "listLatestNews": "9c687120e0792cbf",
+        "getTopic": "ccacce432de6f174",
+        "searchArticles": "cc60565c88984195",
+        "listSections": "e25a7b190e3b5ef1",
+        "listSection": "d785761f468425d1",
+        "getAuthor": "dbd6aed74067e80c"
       }
     },
     "providers.newyorkpost": {
@@ -146826,6 +147134,169 @@
               "optional": true
             }
           ]
+        },
+        "NpsListCampgroundsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "parkCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "start",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "NpsListEventsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "parkCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "start",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "dateStart",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "dateEnd",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "NpsListPagingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "start",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "NpsListRoadEventsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "parkCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "start",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "NpsListThingsToDoArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "parkCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "start",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "NpsListVisitorCentersArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "parkCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "start",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -146864,12 +147335,212 @@
             },
             "optional": false
           }
+        ],
+        "listCampgrounds": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "NpsListCampgroundsArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listEvents": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "NpsListEventsArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listThingsToDo": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "NpsListThingsToDoArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getCampground": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "id",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getThingToDo": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "id",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listVisitorCenters": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "NpsListVisitorCentersArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listRoadEvents": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "NpsListRoadEventsArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listWebcams": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "NpsListRoadEventsArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getPasses": [
+          {
+            "name": "parkCode",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listActivities": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "NpsListPagingArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listTopics": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "NpsListPagingArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "findParks": "25500fea6171ede5",
-        "getPark": "e5987126cebaf2e4",
-        "listAlerts": "e8b6873429dddc0d"
+        "findParks": "65e7f27ec4f8c83a",
+        "getPark": "46f8c03500653251",
+        "listAlerts": "441ee600f0ead4a8",
+        "listCampgrounds": "d336153316e95701",
+        "listEvents": "92654ab9ebbe9edf",
+        "listThingsToDo": "7f07d0792bbabda3",
+        "getCampground": "4cd511abe1ff1750",
+        "getThingToDo": "1441e6497fc3db52",
+        "listVisitorCenters": "9aa15d1779ed701d",
+        "listRoadEvents": "049dcdb418c6ee53",
+        "listWebcams": "4c2023abd0db1206",
+        "getPasses": "5083a879c4f1cb01",
+        "listActivities": "ff8f1a1ffed37f1f",
+        "listTopics": "426abff4e8be52f7"
       }
     },
     "providers.nuget": {
@@ -171144,6 +171815,39 @@
     "providers.redfin": {
       "defs": {},
       "functions": {
+        "getAgent": [
+          {
+            "name": "agent",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "url",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "slug",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listOpenHouses": [
           {
             "name": "query",
@@ -171490,13 +172194,14 @@
         ]
       },
       "digests": {
-        "listOpenHouses": "13dbd150a3958d7f",
-        "getMarketData": "fff61e2bb1fbeb33",
-        "searchSold": "0941cce46cdcf908",
-        "searchRentals": "91848aa7c16c7346",
-        "search": "fd99df2dcf73848b",
-        "signup": "d1f14df249406dbb",
-        "confirmSignup": "35fbf3ffcd3a231b"
+        "getAgent": "36262ef9b34140a5",
+        "listOpenHouses": "2e74b73e785f1939",
+        "getMarketData": "4c8fb3f67e405752",
+        "searchSold": "710524a13e340c5d",
+        "searchRentals": "09e91d91f562fa6c",
+        "search": "8f0ee5446731dce9",
+        "signup": "24c7d9ddfdb93b0e",
+        "confirmSignup": "842ca3512dff5e42"
       }
     },
     "providers.rei": {
@@ -178452,6 +179157,27 @@
         "getRewardsBalance": "19be2664f6851c91",
         "checkWarrantyStatus": "f570e3e4a4330602",
         "listSupportArticles": "2d1e3a9203d27590"
+      }
+    },
+    "providers.scaletowin": {
+      "defs": {},
+      "functions": {
+        "getPricing": [],
+        "listBlogPosts": [],
+        "getBlogPost": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getPricing": "73719f4022e496cd",
+        "listBlogPosts": "07413e01cdcfb269",
+        "getBlogPost": "cc46eb891084dc64"
       }
     },
     "providers.scentbird": {

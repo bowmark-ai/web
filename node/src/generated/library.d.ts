@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 12c664047eb87385f039acb59f7d7d053cc1662bf0736b7bd77a14feea5866d8
-// 103 capabilities, 1102 providers, 6958 typed functions, 20 refused.
+// Manifest version: 2d72baf12d4ae18b7be4325023a6c1c4c2f890286cdbe694bec6c22ecfb1210a
+// 103 capabilities, 1105 providers, 6989 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -27836,6 +27836,155 @@ interface BusinessInsiderCryptoQuote {
      * caller's Business Insider sign-in).
      */
     postComment(args: PostCommentArgs, opts?: ConnectionOption): Promise<BusinessInsiderPostedComment>;
+  }
+}
+
+declare namespace BowmarkProvider_buzzfeed {
+  // ── BuzzFeed — the unit's own declarations, verbatim ──
+interface BuzzfeedSearchHit {
+  id: string;
+  title: string;
+  description: string | null;
+  url: string;
+  imageUrl: string | null;
+  dateText: string | null;
+  author: { name: string | null; username: string | null };
+}
+
+interface BuzzfeedSearchResult {
+  posts: BuzzfeedSearchHit[];
+  nextPage: number | null;
+}
+
+interface BuzzfeedSearchArgs {
+  query: string;
+  page?: number;
+  type?: "quiz" | "buzz" | "video";
+}
+
+interface BuzzfeedSuggestArgs {
+  query: string;
+}
+
+interface BuzzfeedSuggestions {
+  suggestions: string[];
+  topics: { name: string; url: string }[];
+}
+
+interface BuzzfeedPostItem {
+  number: string | null;
+  kind: string | null;
+  title: string | null;
+  text: string | null;
+  productName: string | null;
+  price: string | null;
+  link: string | null;
+}
+
+interface BuzzfeedPost {
+  id: string;
+  url: string;
+  title: string;
+  description: string | null;
+  category: string | null;
+  authors: { name: string | null; username: string | null }[];
+  publishedAt: string | null;
+  updatedAt: string | null;
+  imageUrl: string | null;
+  tags: string[];
+  isQuiz: boolean;
+  items: BuzzfeedPostItem[];
+}
+
+interface BuzzfeedQuiz {
+  id: string;
+  url: string;
+  title: string;
+  description: string | null;
+  category: string | null;
+  authors: { name: string | null; username: string | null }[];
+  publishedAt: string | null;
+  updatedAt: string | null;
+  imageUrl: string | null;
+  tags: string[];
+  quizType: "trivia" | "personality" | "other";
+  questions: { id: string; text: string | null; answers: { id: string; text: string | null; resultIds: string[] }[] }[];
+  results: { id: string; title: string | null; description: string | null; imageUrl: string | null }[];
+}
+
+interface BuzzfeedCard {
+  id: string;
+  title: string;
+  url: string;
+}
+
+interface BuzzfeedCardList {
+  posts: BuzzfeedCard[];
+}
+
+interface BuzzfeedSectionPosts {
+  section: string;
+  posts: BuzzfeedCard[];
+}
+
+interface BuzzfeedSections {
+  sections: { slug: string; name: string; url: string }[];
+}
+
+interface BuzzfeedQuizRow {
+  id: string;
+  title: string;
+  description: string | null;
+  url: string;
+  category: string | null;
+  author: string | null;
+  commentCount: number | null;
+}
+
+interface BuzzfeedQuizList {
+  quizzes: BuzzfeedQuizRow[];
+}
+
+interface BuzzfeedQuizListArgs {
+  category?: string;
+}
+
+interface BuzzfeedSectionArgs {
+  section: string;
+}
+
+interface BuzzfeedNoArgs {
+
+}
+
+  /**
+   * BuzzFeed (buzzfeed.com): search posts, read articles, listicles and quizzes, and see
+   * trending, sections, authors and comments.
+   */
+  interface Unit {
+    /** Lists the latest BuzzFeed quizzes, optionally within one category. */
+    listQuizzes(args?: BuzzfeedQuizListArgs): Promise<BuzzfeedQuizList>;
+
+    /** Lists the latest posts in one BuzzFeed section. */
+    listSectionPosts(args: BuzzfeedSectionArgs): Promise<BuzzfeedSectionPosts>;
+
+    /** Lists BuzzFeed's sections (Celebrity, Food, Pets and so on) with their slugs. */
+    listSections(): Promise<BuzzfeedSections>;
+
+    /** Lists the posts BuzzFeed currently shows as trending. */
+    listTrending(): Promise<BuzzfeedCardList>;
+
+    /** Returns one BuzzFeed post in full: byline, dates, tags and every item. */
+    getPost(url: string): Promise<BuzzfeedPost>;
+
+    /** Returns a BuzzFeed quiz's questions, answers and possible results. */
+    getQuiz(url: string): Promise<BuzzfeedQuiz>;
+
+    /** Searches BuzzFeed posts, quizzes and articles, 50 per page. */
+    searchPosts(args: BuzzfeedSearchArgs): Promise<BuzzfeedSearchResult>;
+
+    /** Returns BuzzFeed's search autocomplete suggestions and matching topics. */
+    suggestSearch(args: BuzzfeedSuggestArgs): Promise<BuzzfeedSuggestions>;
   }
 }
 
@@ -74780,6 +74929,27 @@ interface HuggingFacePosts {
   nextSkip: number | null;
 }
 
+interface HuggingFaceBlogPost {
+  slug: string;
+  title: string;
+  publishedAt: string | null;
+  upvotes: number | null;
+  numCoauthors: number | null;
+  authors: { name: string; fullname: string | null; url: string }[];
+  thumbnail: string | null;
+  url: string | null;
+}
+
+interface HuggingFaceBlogArgs {
+  page?: number;
+}
+
+interface HuggingFaceBlogPosts {
+  posts: HuggingFaceBlogPost[];
+  total: number | null;
+  nextPage: number | null;
+}
+
   /**
    * Hugging Face (huggingface.co) — the trending models and datasets on the Hub right now,
    * keyword search over every public model and dataset (by name, author or task, sorted by
@@ -75017,6 +75187,12 @@ interface HuggingFacePosts {
      * `skip` for older posts. Example: listPosts({ limit: 10 }).
      */
     listPosts(args: HuggingFacePostsArgs): Promise<HuggingFacePosts>;
+
+    /**
+     * Hugging Face's blog, newest first, 14 a page (`page` from 0); pass `nextPage` as `page` for
+     * older posts. Example: listBlogPosts({ page: 0 }).
+     */
+    listBlogPosts(args: HuggingFaceBlogArgs): Promise<HuggingFaceBlogPosts>;
   }
 }
 
@@ -75110,6 +75286,44 @@ interface hunterDomainEmailCount {
      * declared separately as `getEmailBreakdown`.
      */
     countEmails(domain: string): Promise<hunterDomainEmailCount>;
+  }
+}
+
+declare namespace BowmarkProvider_hustle {
+  // ── Hustle — the unit's own declarations, verbatim ──
+interface HustlePage {
+  title: string;
+  url: string;
+  section: string;
+  description: string | null;
+}
+
+interface HustlePageContent {
+  url: string;
+  title: string;
+  description: string | null;
+  headings: string[];
+  text: string; // Visible body text, truncated to 20000 characters
+}
+
+  /**
+   * Hustle (hustle.com) peer-to-peer texting vendor: list and read its public product, pricing
+   * and customer-story pages.
+   */
+  interface Unit {
+    /**
+     * Lists Hustle's public pages (products, pricing, customer stories, audience pages, guides,
+     * press) from its own llms.txt, optionally filtered by a query word and section. Called with
+     * no arguments it returns the whole list, so a bare site name such as hustle.com means
+     * listPages().
+     */
+    listPages(args?: {query?: string /* words matched against title, description, url */, section?: string /* section name substring, e.g. stories */, limit?: number /* max rows, default 50 */}): Promise<HustlePage[]>;
+
+    /**
+     * Reads one hustle.com page (pricing, a product or customer story): title, meta description,
+     * headings and body text.
+     */
+    getPage(args: {url: string}): Promise<HustlePageContent>;
   }
 }
 
@@ -85116,6 +85330,29 @@ interface KohlsSearchResult {
   products: KohlsProduct[];
 }
 
+interface KohlsOffer {
+  sku: string | null;
+  price: number | null;
+  priceCurrency: string | null;
+  availability: string | null;
+  url: string | null;
+}
+
+interface KohlsProductDetail {
+  webId: string;
+  title: string;
+  brand: string | null;
+  description: string | null;
+  imageUrl: string | null;
+  url: string;
+  rating: number | null;
+  reviewCount: number | null;
+  price: number | null;
+  offers: KohlsOffer[];
+  inStock: boolean;
+  warnings: string[];
+}
+
   /**
    * Search Kohl's (kohls.com) department-store catalog — apparel, shoes, home, bedding, bath,
    * kitchen, toys — and get each listing's regular, sale and Kohl's "Your Price", rating, review
@@ -85128,6 +85365,13 @@ interface KohlsSearchResult {
      * colors, image and product link.
      */
     search(query: string, limit?: number): Promise<KohlsSearchResult>;
+
+    /**
+     * Reads one Kohl's product page from the product url search returns: title, brand,
+     * description, rating and review count, price, and each SKU's offer with availability. Sizes
+     * and colours are not included yet.
+     */
+    getProduct(url: string): Promise<KohlsProductDetail>;
   }
 }
 
@@ -92861,6 +93105,14 @@ interface marketplaceSearchResult {
 
 declare namespace BowmarkProvider_marketwatch {
   // ── MarketWatch — the unit's own declarations, verbatim ──
+interface SectionRow {
+  name: string;
+  url: string;
+  path: string;
+  level: number;
+  parent: string | null;
+}
+
 interface ArticleRow {
   title: string;
   url: string;
@@ -92915,6 +93167,12 @@ interface ListQuotesArgs {
    * yet built.
    */
   interface Unit {
+    /**
+     * Lists MarketWatch's site sections and subsections (Markets, Economy, Investing …) with URLs
+     * and a path to pass to listArticles.
+     */
+    listSections(): Promise<SectionRow[]>;
+
     /**
      * Lists the articles on one MarketWatch section front, newest first, with headline, URL,
      * byline and time — the finder for getArticle.
@@ -101001,6 +101259,42 @@ interface NewsweekTopic {
   stories: NewsweekStory[];
 }
 
+interface NewsweekSection {
+  slug: string;
+  name: string;
+  url: string;
+  parent: string | null;
+}
+
+interface NewsweekSections {
+  sections: NewsweekSection[];
+}
+
+interface NewsweekSectionArgs {
+  slug: string;
+  page?: number;
+}
+
+interface NewsweekSectionPage {
+  slug: string;
+  name: string;
+  url: string;
+  stories: NewsweekStory[];
+}
+
+interface NewsweekAuthorArgs {
+  slug: string;
+  page?: number;
+}
+
+interface NewsweekAuthor {
+  slug: string;
+  name: string;
+  url: string;
+  bio: string | null;
+  stories: NewsweekStory[];
+}
+
   /**
    * Newsweek news — latest stories, full article text, sections, topics, authors, rankings and
    * comments — article text and the latest-news feed built; the rest queued.
@@ -101024,6 +101318,24 @@ interface NewsweekTopic {
      * articles are not searched.
      */
     searchArticles(args: NewsweekSearchArgs): Promise<NewsweekSearchResult>;
+
+    /**
+     * Lists Newsweek's navigation: sections (us, world, politics…) and topic links, with their
+     * parent menu.
+     */
+    listSections(): Promise<NewsweekSections>;
+
+    /**
+     * Lists the article cards on one Newsweek section front (a slug from listSections), page 1 by
+     * default.
+     */
+    listSection(args: NewsweekSectionArgs): Promise<NewsweekSectionPage>;
+
+    /**
+     * Returns a Newsweek author's name, bio and recent article cards (slug from getArticle's
+     * author URL).
+     */
+    getAuthor(args: NewsweekAuthorArgs): Promise<NewsweekAuthor>;
   }
 }
 
@@ -103163,6 +103475,224 @@ interface NpsAlerts {
   alerts: NpsAlert[];
 }
 
+interface NpsListCampgroundsArgs {
+  parkCode?: string; // four-letter park code; omit for nationwide
+  limit?: number; // 0-50, default 20
+  start?: number; // offset for the next page
+}
+
+interface NpsListEventsArgs {
+  parkCode?: string; // four-letter park code; omit for nationwide
+  limit?: number; // 0-50, default 20
+  start?: number; // offset for the next page
+  dateStart?: string; // YYYY-MM-DD
+  dateEnd?: string; // YYYY-MM-DD
+}
+
+interface NpsListThingsToDoArgs {
+  parkCode?: string; // four-letter park code; omit for nationwide
+  limit?: number; // 0-50, default 20
+  start?: number; // offset for the next page
+}
+
+interface NpsCampground {
+  id: string;
+  parkCode: string;
+  name: string;
+  description: string | null;
+  totalSites: number | null;
+  reservationInfo: string | null;
+  reservationUrl: string | null;
+  fees: { title: string | null; cost: number | null; description: string | null }[];
+  url: string | null;
+}
+
+interface NpsCampgrounds {
+  total: number;
+  start: number;
+  campgrounds: NpsCampground[];
+}
+
+interface NpsEvent {
+  id: string;
+  title: string;
+  parkCode: string | null;
+  parkName: string | null;
+  description: string | null;
+  location: string | null;
+  dateStart: string | null;
+  dateEnd: string | null;
+  times: { start: string | null; end: string | null }[];
+  isFree: boolean;
+  feeInfo: string | null;
+  category: string | null;
+}
+
+interface NpsEvents {
+  total: number;
+  start: number;
+  events: NpsEvent[];
+}
+
+interface NpsThingToDo {
+  id: string;
+  title: string;
+  shortDescription: string | null;
+  url: string | null;
+  parkCodes: string[];
+  duration: string | null;
+  season: string[];
+  activities: string[];
+  petsPermitted: string | null;
+  reservationRequired: boolean;
+  feeDescription: string | null;
+}
+
+interface NpsThingsToDo {
+  total: number;
+  start: number;
+  things: NpsThingToDo[];
+}
+
+interface NpsCampgroundDetail {
+  id: string;
+  parkCode: string;
+  name: string;
+  description: string | null;
+  totalSites: number | null;
+  reservationInfo: string | null;
+  reservationUrl: string | null;
+  fees: { title: string | null; cost: number | null; description: string | null }[];
+  url: string | null;
+  directions: string | null;
+  weatherOverview: string | null;
+  accessibility: string | null;
+  wheelchairAccess: string | null;
+  amenities: { name: string; value: string }[];
+  operatingHours: { name: string | null; description: string | null; standardHours: Record<string, string> }[];
+}
+
+interface NpsThingToDoDetail {
+  id: string;
+  title: string;
+  shortDescription: string | null;
+  url: string | null;
+  parkCodes: string[];
+  duration: string | null;
+  season: string[];
+  activities: string[];
+  petsPermitted: string | null;
+  reservationRequired: boolean;
+  feeDescription: string | null;
+  longDescription: string | null;
+  accessibilityInformation: string | null;
+  location: string | null;
+  petsDescription: string | null;
+  whatToBring: string | null;
+  durationDescription: string | null;
+}
+
+interface NpsListVisitorCentersArgs {
+  parkCode?: string; // four-letter park code; omit for nationwide
+  limit?: number; // 0-50, default 20
+  start?: number; // offset for the next page
+}
+
+interface NpsListRoadEventsArgs {
+  parkCode?: string; // four-letter park code; omit for nationwide
+  limit?: number; // 0-50, default 20
+  start?: number; // offset for the next page
+}
+
+interface NpsVisitorCenter {
+  id: string;
+  parkCode: string;
+  name: string;
+  description: string | null;
+  directions: string | null;
+  url: string | null;
+  operatingHours: { name: string | null; description: string | null; standardHours: Record<string, string> }[];
+  phoneNumbers: string[];
+  emailAddresses: string[];
+}
+
+interface NpsVisitorCenters {
+  total: number;
+  start: number;
+  visitorCenters: NpsVisitorCenter[];
+}
+
+interface NpsRoadEvent {
+  id: string;
+  parkCode: string | null;
+  title: string;
+  description: string | null;
+  type: string | null;
+  status: string | null;
+  startDate: string | null;
+  endDate: string | null;
+  url: string | null;
+}
+
+interface NpsRoadEvents {
+  total: number;
+  start: number;
+  roadEvents: NpsRoadEvent[];
+}
+
+interface NpsWebcam {
+  id: string;
+  parkCodes: string[];
+  title: string;
+  description: string | null;
+  url: string | null;
+  streaming: boolean;
+  status: string | null;
+  imageUrl: string | null;
+}
+
+interface NpsWebcams {
+  total: number;
+  start: number;
+  webcams: NpsWebcam[];
+}
+
+interface NpsFee {
+  title: string | null;
+  cost: number | null;
+  description: string | null;
+}
+
+interface NpsPasses {
+  parkCode: string;
+  entranceFees: NpsFee[];
+  entrancePasses: NpsFee[];
+  otherFees: NpsFee[];
+  passes: NpsFee[];
+}
+
+interface NpsListPagingArgs {
+  limit?: number; // 0-50, default 50
+  start?: number;
+}
+
+interface NpsNamedId {
+  id: string;
+  name: string;
+}
+
+interface NpsActivities {
+  total: number;
+  start: number;
+  activities: NpsNamedId[];
+}
+
+interface NpsTopics {
+  total: number;
+  start: number;
+  topics: NpsNamedId[];
+}
+
   /**
    * National Park Service (nps.gov): find parks and read their hours, fees, alerts, campgrounds,
    * events and things to do.
@@ -103182,6 +103712,51 @@ interface NpsAlerts {
 
     /** Lists a park's current alerts and closures by park code. */
     listAlerts(parkCode: string): Promise<NpsAlerts>;
+
+    /** Lists campgrounds (optionally one park's) with site counts, fees and the reservation link. */
+    listCampgrounds(args: string | NpsListCampgroundsArgs): Promise<NpsCampgrounds>;
+
+    /**
+     * Lists upcoming events (optionally one park's, within a date range) with dates, times,
+     * location and fees.
+     */
+    listEvents(args: string | NpsListEventsArgs): Promise<NpsEvents>;
+
+    /**
+     * Lists suggested things to do (optionally one park's) with duration, season, activities and
+     * fees.
+     */
+    listThingsToDo(args: string | NpsListThingsToDoArgs): Promise<NpsThingsToDo>;
+
+    /**
+     * Returns one campground in full by id: site counts, amenities, accessibility, fees, hours and
+     * how to reserve.
+     */
+    getCampground(args: string | {id: string}): Promise<NpsCampgroundDetail>;
+
+    /**
+     * Returns one thing to do in full by id: description, duration, season, fees, pets and
+     * accessibility.
+     */
+    getThingToDo(args: string | {id: string}): Promise<NpsThingToDoDetail>;
+
+    /** Lists visitor centers (optionally one park's) with hours, directions and contacts. */
+    listVisitorCenters(args: string | NpsListVisitorCentersArgs): Promise<NpsVisitorCenters>;
+
+    /** Lists current road closures and incidents (optionally one park's). */
+    listRoadEvents(args: string | NpsListRoadEventsArgs): Promise<NpsRoadEvents>;
+
+    /** Lists a park's webcams (optionally by park code) with their link and current image. */
+    listWebcams(args: string | NpsListRoadEventsArgs): Promise<NpsWebcams>;
+
+    /** Returns a park's entrance fees and the passes accepted there, by park code. */
+    getPasses(parkCode: string): Promise<NpsPasses>;
+
+    /** Lists the activities parks offer (hiking, camping, stargazing) with their ids. */
+    listActivities(args: NpsListPagingArgs): Promise<NpsActivities>;
+
+    /** Lists the topics parks are tagged with (Civil War, glaciers) with their ids. */
+    listTopics(args: NpsListPagingArgs): Promise<NpsTopics>;
   }
 }
 
@@ -118981,11 +119556,39 @@ interface RedfinMarket {
   warnings: string[];
 }
 
+interface RedfinAgent {
+  url: string; // the agent's redfin.com profile
+  name: string;
+  title: string | null; // the page title, e.g. 'City, ST Real Estate Agent'
+  description: string | null;
+  phone: string | null;
+  imageUrl: string | null;
+  rating: number | null;
+  reviewCount: number | null;
+  reviews: RedfinAgentReview[]; // the reviews Redfin prints on the page
+  warnings: string[];
+}
+
+interface RedfinAgentReview {
+  author: string | null;
+  rating: number | null;
+  date: string | null;
+  text: string | null;
+}
+
   /**
    * Homes for sale on Redfin in a city, neighborhood or county — price, beds, baths, square
    * feet, status and link — live off Redfin's own map-search JSON.
    */
   interface Unit {
+    /**
+     * One Redfin agent's public profile: name, bio, phone, photo, rating, review count and the
+     * reviews printed on the page. Takes the profile URL
+     * ("https://www.redfin.com/real-estate-agents/shauna-rumel") or the slug ("shauna-rumel"), as
+     * found on a city page's agent carousel.
+     */
+    getAgent(agent: string | {url?: string, slug?: string}): Promise<RedfinAgent>;
+
     /**
      * Homes with an upcoming open house on Redfin in one region, soonest first, with the
      * open-house start, end and Redfin's label, plus price, beds, baths and link. Takes the same
@@ -123766,6 +124369,74 @@ interface ListSupportArticlesResponse {
      * person holding a device would ask, e.g. 'galaxy s25 ultra battery'.
      */
     listSupportArticles(args: ListSupportArticlesArgs): Promise<ListSupportArticlesResponse>;
+  }
+}
+
+declare namespace BowmarkProvider_scaletowin {
+  // ── Scale to Win — the unit's own declarations, verbatim ──
+interface ScaleToWinPlan {
+  product: string;
+  rates: string[]; // Rate lines as published
+  description: string | null;
+}
+
+interface ScaleToWinPricingSection {
+  platform: string;
+  plans: ScaleToWinPlan[];
+  notes: string[]; // Footnotes, e.g. what an SMS segment is
+}
+
+interface ScaleToWinPricing {
+  summary: string;
+  sections: ScaleToWinPricingSection[];
+  bulkPricing: string | null;
+  url: string;
+}
+
+interface ScaleToWinPostSummary {
+  title: string;
+  url: string;
+  category: string | null;
+  summary: string | null;
+  tags: string[];
+}
+
+interface ScaleToWinPost {
+  title: string;
+  url: string;
+  category: string | null;
+  summary: string | null;
+  tags: string[];
+  publishedOn: string | null; // As the page prints it
+  description: string | null;
+  body: string; // Full text, blocks separated by newlines
+}
+
+interface ScaleToWinPostPage {
+  results: ScaleToWinPostSummary[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Scale to Win (peer-to-peer texting and dialer for progressive campaigns): pay-as-you-go
+   * pricing, blog posts and case studies.
+   */
+  interface Unit {
+    /**
+     * Scale to Win's published pay-as-you-go rates for its Text (long and short code) and Dialer
+     * products.
+     */
+    getPricing(): Promise<ScaleToWinPricing>;
+
+    /** Scale to Win's blog and case-study index: title, url, category, summary, tags. */
+    listBlogPosts(): Promise<ScaleToWinPostPage>;
+
+    /** One Scale to Win blog post or case study by url: title, date, tags and full text. */
+    getBlogPost(url: string): Promise<ScaleToWinPost>;
   }
 }
 
@@ -638867,6 +639538,7 @@ interface BowmarkProviders {
   bulletproof: BowmarkProvider_bulletproof.Unit;
   bungalow: BowmarkProvider_bungalow.Unit;
   businessinsider_com: BowmarkProvider_businessinsider_com.Unit;
+  buzzfeed: BowmarkProvider_buzzfeed.Unit;
   bykoket: BowmarkProvider_bykoket.Unit;
   byltbasics: BowmarkProvider_byltbasics.Unit;
   ca_gov: BowmarkProvider_ca_gov.Unit;
@@ -639202,6 +639874,7 @@ interface BowmarkProviders {
   huggingface: BowmarkProvider_huggingface.Unit;
   humana_directory: BowmarkProvider_humana_directory.Unit;
   hunter: BowmarkProvider_hunter.Unit;
+  hustle: BowmarkProvider_hustle.Unit;
   iberia: BowmarkProvider_iberia.Unit;
   ibuypower: BowmarkProvider_ibuypower.Unit;
   icims: BowmarkProvider_icims.Unit;
@@ -639541,6 +640214,7 @@ interface BowmarkProviders {
   saltandstone: BowmarkProvider_saltandstone.Unit;
   samsclub: BowmarkProvider_samsclub.Unit;
   samsung: BowmarkProvider_samsung.Unit;
+  scaletowin: BowmarkProvider_scaletowin.Unit;
   scentbird: BowmarkProvider_scentbird.Unit;
   scheels: BowmarkProvider_scheels.Unit;
   scottfraser_co_uk: BowmarkProvider_scottfraser_co_uk.Unit;
