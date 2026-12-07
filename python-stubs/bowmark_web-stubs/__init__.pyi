@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: bdc264cd3aa3efc773ea676e4c982d33dd957e8809996188b1ee61b84cd3d05a
-# 103 capabilities, 1107 providers, 7018 typed functions, 20 refused.
+# Manifest version: 57604983e11486882b90d959aea4531f6f83ebf173c3698d8e481035c9079ded
+# 103 capabilities, 1107 providers, 7024 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -49302,6 +49302,70 @@ class Prv_hulu_huluEpisode_Out(TypedDict):
     durationSeconds: float | None
     rating: str | None
     availableFrom: str | None
+
+class Prv_hulu_listGenres_args_In(TypedDict):
+    limit: NotRequired[float]
+
+class Prv_hulu_huluGenreList_Out(TypedDict):
+    total: float
+    genres: list[Prv_hulu_huluBrowseEntry_Out]
+
+class Prv_hulu_huluBrowseEntry_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+
+class Prv_hulu_listNetworks_args_In(TypedDict):
+    limit: NotRequired[float]
+
+class Prv_hulu_huluNetworkList_Out(TypedDict):
+    total: float
+    networks: list[Prv_hulu_huluBrowseEntry_Out]
+
+class Prv_hulu_listGenreTitles_args_In(TypedDict):
+    genre: str
+
+class Prv_hulu_huluGenreTitles_Out(TypedDict):
+    genre: str
+    url: str
+    collections: list[Prv_hulu_huluHubCollection_Out]
+
+class Prv_hulu_huluHubCollection_Out(TypedDict):
+    name: str
+    titles: list[Prv_hulu_huluHubTitle_Out]
+
+class Prv_hulu_huluHubTitle_Out(TypedDict):
+    id: str
+    type: str
+    name: str
+    description: str | None
+    rating: str | None
+    genres: list[str]
+    premiereDate: str | None
+    url: str
+
+class Prv_hulu_huluPlanList_Out(TypedDict):
+    url: str
+    tabs: list[Prv_hulu_huluPlanTab_Out]
+
+class Prv_hulu_huluPlanTab_Out(TypedDict):
+    id: str
+    name: str
+    plans: list[Prv_hulu_huluPlan_Out]
+
+class Prv_hulu_huluPlan_Out(TypedDict):
+    slug: str
+    name: str
+    price: str | None
+    badge: str | None
+
+class Prv_hulu_listNetworkTitles_args_In(TypedDict):
+    network: str
+
+class Prv_hulu_huluNetworkTitles_Out(TypedDict):
+    network: str
+    url: str
+    collections: list[Prv_hulu_huluHubCollection_Out]
 
 class Prv_humana_directory_findProviders_query_u1_In(TypedDict):
     zip: str
@@ -106386,6 +106450,30 @@ class Prv_wunderground_WundergroundPrecipitation_Out_intervals_item_Out(TypedDic
     conditions: str | None
     temperature: float | None
 
+class Prv_wunderground_getAlmanac_options_In(TypedDict):
+    date: NotRequired[str]
+    units: NotRequired[Literal["imperial"] | Literal["metric"]]
+
+class Prv_wunderground_WundergroundAlmanac_Out(TypedDict):
+    place: str | None
+    latitude: float
+    longitude: float
+    units: Literal["imperial"] | Literal["metric"]
+    month: float
+    day: float
+    stationId: str | None
+    stationName: str | None
+    averageHigh: float | None
+    averageLow: float | None
+    meanTemperature: float | None
+    recordHigh: float | None
+    recordLow: float | None
+    recordHighYear: float | None
+    recordLowYear: float | None
+    averagePrecipitation: float | None
+    averageSnowfall: float | None
+    recordPeriodYears: float | None
+
 class Prv_wunderground_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
     channel: Literal["email"] | Literal["sms"]
@@ -135144,6 +135232,31 @@ class Prv_hulu(Protocol):
         availability. Takes a series id from searchTitles and a season number (default 1).
         """
 
+    async def listGenres(self, args: Prv_hulu_listGenres_args_In, /) -> Prv_hulu_huluGenreList_Out:
+        """Hulu's browse genres (from the genres sitemap): slug, name and page URL. Feed a slug to
+        listGenreTitles.
+        """
+
+    async def listNetworks(self, args: Prv_hulu_listNetworks_args_In, /) -> Prv_hulu_huluNetworkList_Out:
+        """The networks and channels Hulu carries (from the networks sitemap): slug, name derived
+        from the slug, and page URL. Feed a slug to listNetworkTitles.
+        """
+
+    async def listGenreTitles(self, args: Prv_hulu_listGenreTitles_args_In, /) -> Prv_hulu_huluGenreTitles_Out:
+        """The series and movies on a Hulu genre page, grouped by the page's own rows (Popular, New
+        on Hulu, A-Z …). Takes a genre slug from listGenres.
+        """
+
+    async def listPlans(self, /) -> Prv_hulu_huluPlanList_Out:
+        """Hulu's plans and bundles from the plan comparison chart: each tab (Hulu, Hulu + Live TV,
+        Disney+ bundles) with its plans and monthly price text.
+        """
+
+    async def listNetworkTitles(self, args: Prv_hulu_listNetworkTitles_args_In, /) -> Prv_hulu_huluNetworkTitles_Out:
+        """The series and movies on a Hulu network page, grouped by the page's own tabs. Takes a
+        network slug from listNetworks.
+        """
+
 class Prv_humana_directory(Protocol):
     """Doctors and other practitioners in Humana's network near a US ZIP code, from Humana's
     public CMS provider directory: name, specialty, office address, phone and NPI
@@ -162812,6 +162925,13 @@ class Prv_wunderground(Protocol):
         `getPrecipitationForecast("Portland, OR")`: a plain `summary` of whether rain or snow is
         expected in the next ~7 hours, when it starts and stops, and per 15-minute interval the
         type (`none`, `rain`, `snow`), rate and chance. Units default to imperial.
+        """
+
+    async def getAlmanac(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_getAlmanac_options_In, /) -> Prv_wunderground_WundergroundAlmanac_Out:
+        """The almanac for a place and calendar day — e.g. `getAlmanac("Chicago", { date: "12-25"
+        })` (default today): the average high and low, the record high and low with the years
+        they were set, average precipitation and snowfall, and the station the normals come
+        from. Units default to imperial.
         """
 
     async def signup(self, args: Any, /) -> Prv_wunderground_signup_return_u0_Out | Prv_wunderground_signup_return_u1_Out | Prv_wunderground_signup_return_u2_Out | Prv_wunderground_signup_return_u3_Out:

@@ -1,5 +1,5 @@
 {
-  "version": "bdc264cd3aa3efc773ea676e4c982d33dd957e8809996188b1ee61b84cd3d05a",
+  "version": "57604983e11486882b90d959aea4531f6f83ebf173c3698d8e481035c9079ded",
   "units": {
     "address_validation": {
       "defs": {
@@ -104213,13 +104213,91 @@
             },
             "optional": false
           }
+        ],
+        "listGenres": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listNetworks": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listGenreTitles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "genre",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listPlans": [],
+        "listNetworkTitles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "network",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchTitles": "0f5eae983be2c5e3",
-        "getSeries": "b9957986c685766e",
-        "getMovie": "b9957986c685766e",
-        "listEpisodes": "70254c39fe8df81a"
+        "searchTitles": "61695905fe0ab28d",
+        "getSeries": "646456eccbce43ac",
+        "getMovie": "646456eccbce43ac",
+        "listEpisodes": "a6e10c57abe6d334",
+        "listGenres": "9e21cd103ae7abe8",
+        "listNetworks": "a6b05a08ce535caf",
+        "listGenreTitles": "d5912d7eb82c2826",
+        "listPlans": "dd196c578a4fa3f5",
+        "listNetworkTitles": "2b1823b95decbd48"
       }
     },
     "providers.humana_directory": {
@@ -231760,6 +231838,40 @@
             "optional": false
           }
         ],
+        "getAlmanac": [
+          {
+            "name": "place",
+            "schema": {
+              "k": "ref",
+              "name": "WundergroundPlace"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "date",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "units",
+                  "schema": {
+                    "k": "ref",
+                    "name": "WundergroundUnits"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -231780,21 +231892,22 @@
         ]
       },
       "digests": {
-        "searchLocations": "786fab326b3f2cc9",
-        "findNearbyStations": "7b76d9b287f57931",
-        "getStationConditions": "ed0df554d2e7fea3",
-        "getStationHistory": "4d74de641e38482d",
-        "getStationRecentDays": "7d2a1b99a1325f7b",
-        "getAirportHistory": "033100683ec5879a",
-        "getForecast": "faf1a9ef5ca14fbb",
-        "getCurrentConditions": "454e82a79f84d4a2",
-        "getHourlyForecast": "cbf23c60ea3832f0",
-        "getWeatherAlerts": "479085154900a96d",
-        "getAirportHistoryRange": "6e5540f0f7b2196c",
-        "getAirQuality": "a6866df60f338a3e",
-        "getPrecipitationForecast": "dca1028263387d8b",
-        "signup": "890cee136cfa0332",
-        "confirmSignup": "3fc4a7bbc3aea389"
+        "searchLocations": "a077722a40d9fbde",
+        "findNearbyStations": "2fec2a6871f03b48",
+        "getStationConditions": "596352466511591b",
+        "getStationHistory": "1c81747f3979bb9a",
+        "getStationRecentDays": "072b001d6e7dc8b9",
+        "getAirportHistory": "59c9e5f349c5c43c",
+        "getForecast": "40d4dc272d6e377b",
+        "getCurrentConditions": "b66996d646498fef",
+        "getHourlyForecast": "c6e6b8d8e696ba1d",
+        "getWeatherAlerts": "357b3b3b06927ffa",
+        "getAirportHistoryRange": "b7bc826c0436c13e",
+        "getAirQuality": "41ebac99f75d8d02",
+        "getPrecipitationForecast": "3e678c513716aafd",
+        "getAlmanac": "6531da121459361b",
+        "signup": "31a923c8d3974a62",
+        "confirmSignup": "2ec60f9cfaec8b1c"
       }
     },
     "providers.x": {

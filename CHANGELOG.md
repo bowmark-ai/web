@@ -7,6 +7,251 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.78.0 (2026-12-07)
+
+**Websites**
+
+- +98 websites, +1,388 functions, -119 websites, -1,430 functions. 157,281 websites and 1,578,690 functions in all.
+
+Added:
+
+- 90 websites, functions not listed yet:
+  - aeo.com.pe
+  - believeentertainment.com
+  - bin-b.com
+  - binimranfabrics.com
+  - birite.com.au
+  - biscred.com
+  - boogzelclothing.com
+  - carhartt-wip.com.my
+  - carvers.co.uk
+  - ceramichecaltagirone.com
+  - chhajedgarden.com
+  - chianesestore.it
+  - co-mo.net
+  - comoconnect.com
+  - confettigifts.in
+  - crunchi.com
+  - dasai.com.au
+  - dermotienda.cl
+  - dr-emiskin.de
+  - dubuypk.com
+  - e-bikeshop.co.uk
+  - eamtijewelry.com
+  - eargasm.com
+  - echome.it
+  - elo.ad
+  - emiratesoud.co.uk
+  - enemproducts.com
+  - fashionica.com
+  - ferragro.com
+  - ferreteriavca.cl
+  - fieldforce-ec.jp
+  - flytanium.com
+  - freesoul.com
+  - getkuna.com
+  - ghomesmart.com
+  - gtplayer.com
+  - hiddenhybridholsters.com
+  - himalayarudraksh.online
+  - hobbii.be
+  - hookedonpickin.com
+  - houseplant.com
+  - ironside.com.mx
+  - jotaja.com
+  - junieandco.com
+  - kanochile.cl
+  - kingsqueens.dk
+  - kzmusicstore.com
+  - laazo80.com
+  - layero.ru
+  - lesgrappes.com
+  - li-vy.com
+  - liberthos.com
+  - liymc.com
+  - lonelykidsclub.com
+  - memberstack.com
+  - mightyskins.com
+  - morphyrichards.com
+  - myclusiv.de
+  - mywayup.com
+  - novaraparis.fr
+  - novyshopec.lat
+  - nummeals.com
+  - nurepublic.co
+  - nurserystickers.co
+  - onecountry.com
+  - onesportglobal.com
+  - otterbox.co.uk
+  - prideandpinion.com
+  - quyastyle.com
+  - raascreation.com
+  - rabitat.com
+  - realityofficial.com
+  - rocos.ro
+  - scentdecant.com
+  - shoefresh.eu
+  - shopluvilea.com
+  - shopwithstyle.in
+  - solavea.in
+  - tacticalworldstore.com
+  - takoutny.com
+  - thebaerry.com
+  - thesweetdesignsshoppe.com
+  - unze.co.uk
+  - valeforever.com
+  - wallartistanbul.com
+  - whytebikes.com
+  - xlfeet.com
+  - xtrasure.store
+  - yeisonjimenez.com.co
+  - zeyland.com.tr
+- 3 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - holior.com
+  - nove25.net
+  - raceface.com
+- 2 websites, each with `search_shop_policies_and_faqs`:
+  - musiconvinyl.com
+  - primetimepaint.ca
+- pkgdex.org: `find_by_file`, `find_by_provides`, `get_package`, `get_stats`, `list_distros`, `search_packages`
+- ign.com: `getArticle`, `getGame`, `getReview`, `listNews`, `listReviews`, `search`
+- hulu.com: `getMovie`, `getSeries`, `listEpisodes`, `listGenreTitles`, `listGenres`, `listNetworkTitles`, `listNetworks`, `listPlans`, `searchTitles`
+
+Changed:
+
+- exploretock.com: added `getAccolades`
+- wunderground.com: added `getAirQuality`, `getAirportHistoryRange`, `getAlmanac`, `getHourlyForecast`, `getPrecipitationForecast`, `getWeatherAlerts`
+- cocokind.com: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+
+Removed:
+
+- 79 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - alimed.com
+  - allensswimwear.co.uk
+  - artprinta.com
+  - asmia.in
+  - barndominiumplans.com
+  - beeline.co
+  - bendavis.com
+  - bestdigit.it
+  - bklynsoap.com
+  - bondno9.com
+  - chemistwarehouse.ae
+  - craftifyx.com
+  - cytekbio.com
+  - davidaustinroses.co.uk
+  - dipyourcar.com
+  - drink-trip.com
+  - duux.com
+  - dwhome.com
+  - earthhero.com
+  - easylounge.com
+  - eiotclub.com
+  - elansports.com
+  - ellamila.com
+  - ergobaby.com
+  - eulenschnitt.de
+  - expandfurniture.com
+  - fayrouztileandstone.com
+  - ferplast.com
+  - fictionary-world.de
+  - getfreewrite.com
+  - getrecipekit.com
+  - giraffetools.com
+  - goldenapplecomics.com
+  - gorillasports.de
+  - gosun.co
+  - grainwoodfurniture.com
+  - gratsi.com
+  - hardjewelry.com
+  - heelys.com
+  - hudsonjeans.com
+  - inairspace.com
+  - indiabazaar.co.za
+  - kef.com
+  - koraorganics.com
+  - lawrencepur.com
+  - leds.de
+  - leonboutique.co
+  - liewood.com
+  - livom.de
+  - lornajane.nz
+  - magnatiles.com
+  - maisonsarahlavoine.com
+  - mariobadescu.com
+  - mdskinlab.ca
+  - mymense.com
+  - niftypackage.co
+  - odla.nu
+  - paynesgray.com
+  - perfumeclearancecentre.com.au
+  - pixibeauty.com
+  - qualityliquorstore.com
+  - respshop.com
+  - rta.com
+  - sandmarc.com
+  - secretnature.com
+  - shopflamingo.com
+  - sivanaspirit.com
+  - slumberland.com
+  - star-board.com
+  - sugoimart.com
+  - sunprotectionclothing.co.uk
+  - swagiwear.com
+  - sweetkaramcoffee.in
+  - totencarry.com
+  - tozandoshop.com
+  - villagevitaminstore.ca
+  - vingino.com
+  - vitafant.com
+  - wlmouse.com
+- 15 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - av86.com
+  - bbbranded.com
+  - brushwoodtoys.co.uk
+  - cncpts.com
+  - dadasport.it
+  - darkfoxtcg.com
+  - dirtydieselcustom.ca
+  - folkclothing.com
+  - globalpetfoods.com
+  - hatsinthebelfry.com
+  - huntthenight.com.au
+  - marketsquarejewelers.com
+  - revendo.ch
+  - riddlesjewelry.com
+  - sugarshape.de
+- 9 websites, functions not listed yet:
+  - anua.kr
+  - birjob.com
+  - fashioninprint.com
+  - getknit.dev
+  - hellobubble.com
+  - litslink.com
+  - retroswear.com
+  - rozee.pk
+  - worldracecalendar.com
+- 7 websites, each with `search_shop_policies_and_faqs`:
+  - krakencorals.co.uk
+  - nocompromisegaming.com
+  - pyleusa.com
+  - seavees.com
+  - sprinklr.co
+  - traditiondesvosges.com
+  - ultimapeak.com
+- 3 websites, each with `cancel-unpaid-order`, `create-checkout-url`, `search-customer-order-detail`, `search-customer-orders`, `search-products`, `search-products-detail`:
+  - chic-line.com
+  - hera.com
+  - wiberlux.com
+- tray.net.br: `add-to-cart`, `categories`, `product-properties`, `product-search`, `products`, `store-info`, `variants`
+- livechat-integrations.com: `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`
+- apto.vc: `buscar_imoveis`, `cobertura_apto`, `detalhar_imovel`, `mostrar_fotos`, `mostrar_imoveis`
+- smartis.bi: `crm_custom_field_get_list`, `crm_custom_field_groups_get`, `reports_get_ads`, `reports_get_campaigns`, `reports_get_channels`, `reports_get_filters`, `reports_get_filters_options`, `reports_get_groupings`, `reports_get_keywords`, `reports_get_model_attributions`, `reports_get_placements`, `reports_get_report`, `smartis_metrics_get_list`, `smartis_projects_get_list`, `smartis_sites_get_list`
+- spartoo.co.uk: `get_product`, `list_filters`, `search_products`
+- voopter.com.br: `load_search_results`, `search_flexible_dates`, `search_flights`, `search_upcoming_destinations`, `search_upcoming_flights`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.77.0 (2026-12-06)
 
 **Websites**

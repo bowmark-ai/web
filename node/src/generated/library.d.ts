@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: bdc264cd3aa3efc773ea676e4c982d33dd957e8809996188b1ee61b84cd3d05a
-// 103 capabilities, 1107 providers, 7046 typed functions, 20 refused.
+// Manifest version: 57604983e11486882b90d959aea4531f6f83ebf173c3698d8e481035c9079ded
+// 103 capabilities, 1107 providers, 7052 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -75643,6 +75643,68 @@ interface huluEpisodeList {
   episodes: huluEpisode[];
 }
 
+interface huluBrowseEntry {
+  slug: string; // pass to listGenreTitles / listNetworkTitles
+  name: string; // derived from the slug
+  url: string;
+}
+
+interface huluHubTitle {
+  id: string;
+  type: string; // "series" or "movie"
+  name: string;
+  description: string | null;
+  rating: string | null;
+  genres: string[];
+  premiereDate: string | null;
+  url: string;
+}
+
+interface huluHubCollection {
+  name: string;
+  titles: huluHubTitle[];
+}
+
+interface huluGenreList {
+  total: number;
+  genres: huluBrowseEntry[];
+}
+
+interface huluNetworkList {
+  total: number;
+  networks: huluBrowseEntry[];
+}
+
+interface huluGenreTitles {
+  genre: string;
+  url: string;
+  collections: huluHubCollection[];
+}
+
+interface huluNetworkTitles {
+  network: string;
+  url: string;
+  collections: huluHubCollection[];
+}
+
+interface huluPlanList {
+  url: string;
+  tabs: huluPlanTab[];
+}
+
+interface huluPlanTab {
+  id: string;
+  name: string;
+  plans: huluPlan[];
+}
+
+interface huluPlan {
+  slug: string;
+  name: string;
+  price: string | null;
+  badge: string | null;
+}
+
   /**
    * Hulu streaming: search the catalog, read series, movies, episodes, genres, networks and plan
    * prices; the caller's watchlist and profiles.
@@ -75671,6 +75733,36 @@ interface huluEpisodeList {
      * Takes a series id from searchTitles and a season number (default 1).
      */
     listEpisodes(args: {id: string, season?: number}): Promise<huluEpisodeList>;
+
+    /**
+     * Hulu's browse genres (from the genres sitemap): slug, name and page URL. Feed a slug to
+     * listGenreTitles.
+     */
+    listGenres(args: {limit?: number}): Promise<huluGenreList>;
+
+    /**
+     * The networks and channels Hulu carries (from the networks sitemap): slug, name derived from
+     * the slug, and page URL. Feed a slug to listNetworkTitles.
+     */
+    listNetworks(args: {limit?: number}): Promise<huluNetworkList>;
+
+    /**
+     * The series and movies on a Hulu genre page, grouped by the page's own rows (Popular, New on
+     * Hulu, A-Z …). Takes a genre slug from listGenres.
+     */
+    listGenreTitles(args: {genre: string}): Promise<huluGenreTitles>;
+
+    /**
+     * Hulu's plans and bundles from the plan comparison chart: each tab (Hulu, Hulu + Live TV,
+     * Disney+ bundles) with its plans and monthly price text.
+     */
+    listPlans(): Promise<huluPlanList>;
+
+    /**
+     * The series and movies on a Hulu network page, grouped by the page's own tabs. Takes a
+     * network slug from listNetworks.
+     */
+    listNetworkTitles(args: {network: string}): Promise<huluNetworkTitles>;
   }
 }
 
@@ -160391,6 +160483,27 @@ interface WundergroundPrecipitation {
   intervals: { timeLocal: string | null; precipitation: "none" | "rain" | "snow" | "sleet" | "precip" | string; rate: number; chance: number | null; conditions: string | null; temperature: number | null }[];
 }
 
+interface WundergroundAlmanac {
+  place: string | null;
+  latitude: number;
+  longitude: number;
+  units: WundergroundUnits;
+  month: number;
+  day: number;
+  stationId: string | null;
+  stationName: string | null;
+  averageHigh: number | null;
+  averageLow: number | null;
+  meanTemperature: number | null;
+  recordHigh: number | null;
+  recordLow: number | null;
+  recordHighYear: number | null;
+  recordLowYear: number | null;
+  averagePrecipitation: number | null;
+  averageSnowfall: number | null;
+  recordPeriodYears: number | null;
+}
+
 interface WundergroundHourly {
   place: string | null;
   latitude: number;
@@ -160526,6 +160639,14 @@ interface WundergroundAlerts {
      * (`none`, `rain`, `snow`), rate and chance. Units default to imperial.
      */
     getPrecipitationForecast(place: WundergroundPlace, options: WundergroundUnitsOption): Promise<WundergroundPrecipitation>;
+
+    /**
+     * The almanac for a place and calendar day — e.g. `getAlmanac("Chicago", { date: "12-25" })`
+     * (default today): the average high and low, the record high and low with the years they were
+     * set, average precipitation and snowfall, and the station the normals come from. Units
+     * default to imperial.
+     */
+    getAlmanac(place: WundergroundPlace, options: {date?: string /* "MM-DD" or "YYYY-MM-DD"; default today */, units?: WundergroundUnits}): Promise<WundergroundAlmanac>;
 
     /**
      * Makes a NEW Weather Underground account with the person's own email and password, in a
