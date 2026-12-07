@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 157,220 sites, generated 2026-12-07.
+# Every website Bowmark covers: 157,218 sites, generated 2026-12-07.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -52130,7 +52130,7 @@ bakentukka.myshopify.com	BakeNTukka	10
 bakeoffcakes.in	Bakeoff A Boutique Bakery	6
 baker-garden-and-gift.myshopify.com	Baker Garden and Gift	10
 bakerbm.com	BakerBM	6
-bakerbookhouse.com	bakerbookhouse.com	14
+bakerbookhouse.com	bakerbookhouse.com	1
 bakermat.net	Bakermat	6
 bakerpublishinggroup.com	bakerpublishinggroup.com	14
 bakers-table-co.myshopify.com	Baker's Table Co.	10
@@ -68579,7 +68579,7 @@ dealersedge.com	dealersedge.com	10
 dealersupply.com	Dealers Supply Company	6
 dealhub.lk	Dealhub.lk	6
 dealiciousbakery.myshopify.com	Dealicious Bakery	10
-dealmachine.com	dealmachine.com	48
+dealmachine.com	dealmachine.com	130
 dealmerch.com	DealMerch.com	8
 dealmirror.com	DealMirror	6
 dealnews.com	DealNews	2
@@ -95764,7 +95764,6 @@ katwalkstyle.myshopify.com	KatwalkStyle	10
 katwijkseapotheek.myshopify.com	De Katwijkse Apotheek	10
 katy-marie-design.myshopify.com	BrightArc Strategies	10
 katyamaker.com	katyamaker	6
-katyayanikrishidirect.com	katyayanikrishidirect.com	1
 katysuedesigns.com	katysuedesigns.com	14
 katzberry.com	Katzberry	6
 katzenworld.shop	Katzenworld Shop	6
@@ -103972,7 +103971,7 @@ mainlinefashionista.myshopify.com	Mainlinefashionista	10
 mainly-ministries-australia.myshopify.com	mainly Ministries Australia	10
 mainlymedieval.com	Mainly Medieval	6
 mainmarketonline.com	Main Market Online	6
-mainstreet.co.in	mainstreet.co.in	16
+mainstreet.co.in	mainstreet.co.in	1
 mainstreeter.myshopify.com	The Mainstreeter Community Gift Shop	10
 mainstreetexchangeapparel.com	mainstreetexchangeapparel.com	16
 mainstreetliquor-com.myshopify.com	Main Street Liquor	10
@@ -115889,7 +115888,7 @@ ookoodook.myshopify.com	Ookoodook	10
 oolabe.myshopify.com	Oolabe	10
 ooliganpress.com	Ooligan Press	4
 oolios.myshopify.com	OOLiOS Frozen Asian Food Online Shop	10
-oomiay.com	oomiay.com	1
+oomiay.com	oomiay.com	14
 oomium.com	oomium.com	6
 ooni.com	Ooni USA	24
 oonique.com	oonique.com	14
@@ -119226,7 +119225,7 @@ petpassages.com	Pet Passages Commerce	6
 petpawsabilities.myshopify.com	PetPawsabilities	10
 petpawz.com.au	petpawz.com.au	14
 petplace.pk	petplace.pk	6
-petplanet.co.uk	petplanet.co.uk	1
+petplanet.co.uk	petplanet.co.uk	14
 petpoint.pk	PetPoint.PK	6
 petprinted.de	petprinted.de	14
 petra-gut-gallery.myshopify.com	Petra Gut Contemporary AG	10
@@ -120637,7 +120636,6 @@ pocket-wheel.myshopify.com	Pocket Wheel	10
 pocketcasts.com	pocketcasts.com	9
 pocketfinder.myshopify.com	PocketFinder	10
 pocketful-of-brushes-paints-and-pens.myshopify.com	Pocketful of Brushes, Paints, and Pens.	10
-pocketgames.nl	pocketgames.nl	14
 pocketlifepro.myshopify.com	Pocket Life	10
 pocketofpreschool.com	Pocket of Preschool	6
 pocketpath.myshopify.com	Pocket Path	10
@@ -122172,7 +122170,7 @@ prodyne.com	Prodyne	6
 proenzaschouler.com	proenzaschouler.com	16
 prof-defitness.myshopify.com	Prof DeFitness	10
 prof-dr-steinkraus.myshopify.com	Prof. Dr. Steinkraus	10
-profantasy.com	profantasy.com	1
+profantasy.com	profantasy.com	14
 professional-secrets.myshopify.com	Professional Secrets	10
 professionalawesome.com	Professional Awesome Racing	6
 professionalbotanicals.myshopify.com	Professional Botanicals	10

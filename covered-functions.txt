@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,220 sites, generated 2026-12-07.
+# Every website Bowmark covers and the functions it has: 157,218 sites, generated 2026-12-07.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -98801,7 +98801,6 @@ katwalkstyle.myshopify.com	a9af6443
 katwijkseapotheek.myshopify.com	a9af6443
 katy-marie-design.myshopify.com	a9af6443
 katyamaker.com	bb34c1bd
-katyayanikrishidirect.com	8b50d914
 katysuedesigns.com	4479a458
 katzberry.com	bb34c1bd
 katzenworld.shop	bb34c1bd
@@ -123674,7 +123673,6 @@ pocket-wheel.myshopify.com	a9af6443
 pocketcasts.com	2f304ec9
 pocketfinder.myshopify.com	a9af6443
 pocketful-of-brushes-paints-and-pens.myshopify.com	a9af6443
-pocketgames.nl	4479a458
 pocketlifepro.myshopify.com	a9af6443
 pocketofpreschool.com	bb34c1bd
 pocketpath.myshopify.com	a9af6443
