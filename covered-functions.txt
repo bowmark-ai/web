@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,280 sites, generated 2026-12-07.
+# Every website Bowmark covers and the functions it has: 157,265 sites, generated 2026-12-07.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -48965,7 +48965,6 @@ alafeefkitchens.com	bb34c1bd
 alafone.com	bb34c1bd
 alagooffice.myshopify.com	a9af6443
 alagua.myshopify.com	a9af6443
-alaindupetit.com	4479a458
 alaisebreizh.com	da39a3ee
 alajmo.it	4479a458
 alakazam.co.uk	37007769
@@ -49051,7 +49050,6 @@ alberta-food-tours.myshopify.com	a9af6443
 alberta-native-friendship-centres-association.myshopify.com	a9af6443
 alberta-premium-apparel.myshopify.com	a9af6443
 alberta-whiteails.myshopify.com	a9af6443
-albertaferretti.com	4479a458
 albertareformer.myshopify.com	a9af6443
 alberto-leon-clothing.myshopify.com	a9af6443
 alberto.com.ph	4479a458
@@ -50018,7 +50016,6 @@ alternazero.com	794b8973
 alternitone.com	da39a3ee
 alterpacks.myshopify.com	a9af6443
 alterrealloja.myshopify.com	a9af6443
-alteserien.de	4479a458
 altestore.com	8b50d914
 altex-paint-shop.myshopify.com	a9af6443
 altfragrances.com	8b50d914
@@ -55741,7 +55738,6 @@ bashfashion.store	8b50d914
 bashiri.com.au	bb34c1bd
 bashsmusic.com.au	bb34c1bd
 basically-books-co.myshopify.com	a9af6443
-basicallybows.com	37007769
 basicearthessentials.com	bb34c1bd
 basicequinenutrition.ca	bb34c1bd
 basiclook.com	4479a458
@@ -70284,7 +70280,6 @@ cuttinupnew.myshopify.com	a9af6443
 cuttsgallery.myshopify.com	a9af6443
 cutwgold.myshopify.com	a9af6443
 cuun-ec.myshopify.com	a9af6443
-cuurt.com	4479a458
 cuyana.com	37007769
 cuz876-2022.myshopify.com	a9af6443
 cv-deal-club.myshopify.com	a9af6443
@@ -74705,7 +74700,6 @@ dromoland-castle-golf-shop.myshopify.com	a9af6443
 drone-13.myshopify.com	a9af6443
 drone-parts-center.com	bb34c1bd
 dronelions.academy	bb34c1bd
-dronenerds.com	4479a458
 droneplacebd.com	bb34c1bd
 dronesample.myshopify.com	a9af6443
 dronstore-delroy.myshopify.com	a9af6443
@@ -77035,7 +77029,6 @@ elizabeth-rhodes-studio.myshopify.com	a9af6443
 elizabeth-street.myshopify.com	a9af6443
 elizabeth-waterman-photography.myshopify.com	a9af6443
 elizabethapril.com	bb34c1bd
-elizabetharden.co.uk	4479a458
 elizabetharden.com	4479a458
 elizabethbfit.myshopify.com	a9af6443
 elizabethclt.myshopify.com	a9af6443
@@ -85385,7 +85378,6 @@ getsitecontrol-popups.myshopify.com	61e64875
 getsoul.com	4479a458
 getspeks.com	4479a458
 getspin360.myshopify.com	61e64875
-getsprints.com	4479a458
 getsquire.com	d791b454
 getsquirrel.co	f0e318eb
 getstepwise.myshopify.com	a9af6443
@@ -87347,7 +87339,6 @@ grammaslittlehelper.myshopify.com	a9af6443
 grammys-attic-design.myshopify.com	a9af6443
 grampa-dubs-signature-seasonings.myshopify.com	a9af6443
 grampsasia.com	bb34c1bd
-grams28.com	4479a458
 granarelli.com	37007769
 grancaffelaquila.myshopify.com	a9af6443
 grand-1.myshopify.com	a9af6443
@@ -95570,7 +95561,6 @@ itvantix.com	424e1118
 itvbarbastro.com	ec117483
 itxmedical.com	bb34c1bd
 itzaparty-stores.myshopify.com	a9af6443
-itzoo.eu	4479a458
 itzoo.sk	da39a3ee
 itzyritzy.com	4479a458
 iulabs.de	da39a3ee
@@ -114984,7 +114974,6 @@ natures-own-beverages.myshopify.com	a9af6443
 natures-pantry-aus.myshopify.com	a9af6443
 natures-walk-2.myshopify.com	a9af6443
 naturesask.myshopify.com	a9af6443
-naturesbest.co.uk	4479a458
 naturesbounty.com	4479a458
 naturesfieldng.com	bb34c1bd
 naturesfinest.ie	bb34c1bd
@@ -122000,7 +121989,6 @@ performance-store.gr	bb34c1bd
 performanceaudio.com	4479a458
 performancebyie.com	4479a458
 performancechiptuning.com	da39a3ee
-performancelab.com	4479a458
 performancepartscanada.ca	da39a3ee
 performancespeedshop.com	4479a458
 performancesupply.co	4479a458
@@ -127963,6 +127951,7 @@ redbullshopus.com	a9af6443
 redcaard.com	4479a458
 redcandy.co.uk	4479a458
 redcapdev.myshopify.com	a9af6443
+redcarpetoptics.com	da39a3ee
 redcastheritage.com	37007769
 redcatracing.com	4479a458
 redchief.in	4479a458
@@ -133504,7 +133493,6 @@ seizoenstunter.myshopify.com	a9af6443
 sejlershoppen.myshopify.com	a9af6443
 sejr-copenhagen.myshopify.com	a9af6443
 sekaiichi.myshopify.com	a9af6443
-sekelskifte.com	4479a458
 sekiedge.co.uk	bb34c1bd
 sekigaharashop.myshopify.com	a9af6443
 sekikagu-shop.jp	da39a3ee
@@ -140855,7 +140843,6 @@ striderite.com	4479a458
 stridexclothing.com	da39a3ee
 striiike-online.myshopify.com	a9af6443
 strike-king-apparel.myshopify.com	a9af6443
-strikegently.co	4479a458
 striker-force-7.myshopify.com	a9af6443
 strikers-soccer.myshopify.com	a9af6443
 strikerstylesoccer.com	bb34c1bd
@@ -154934,7 +154921,6 @@ vtwinmania.co.uk	bb34c1bd
 vu-shop.nl	bb34c1bd
 vuarnet.com	8b50d914
 vubiz.com	4479a458
-vuca.co.kr	da39a3ee
 vucedol.myshopify.com	a9af6443
 vuduperformance.com	4479a458
 vue-on-halcyon.myshopify.com	a9af6443
@@ -159926,7 +159912,6 @@ zfurniture.com	da39a3ee
 zfxflying.myshopify.com	a9af6443
 zgallerie.com	e029e283
 zgoperfumery.com	da39a3ee
-zgrills.com	4479a458
 zgsummitshop.myshopify.com	a9af6443
 zh-costume-design.myshopify.com	a9af6443
 zhangqing.myshopify.com	a9af6443
