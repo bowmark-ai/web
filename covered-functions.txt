@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,208 sites, generated 2026-12-07.
+# Every website Bowmark covers and the functions it has: 157,220 sites, generated 2026-12-07.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -552,6 +552,7 @@
 = 2da14d41 get_product#db07c9ce get_shipping_info#dd984ee8 list_categories#bdfc4811 search_products#f8a41792
 = 2da83c10 findRadarStations findStations findZones getActiveAlerts getAlert getAlertCounts getCurrentConditions getForecast getForecastDiscussion getGridpointData getHourlyForecast getMarineForecast getObservationHistory getOffice getOfficeHeadlines getPoint getTaf getTextProduct getWeatherRadio getWeatherStories getZoneForecast listAlertTypes listSigmets listTextProducts lookupGlossary searchAlerts searchLocation
 = 2dbe392b kea_recommend_feed#6eee791b kea_recommend_models#bd760bdb kea_recommend_similar#5dd16a29 kea_search#7be2cf8c kea_visual_search#1d3f0951
+= 2dd4b319 getRace searchRaces
 = 2ddfafaf almanak_hari_ini#ed815948 berita_terbaru#1fe62e19 cari_huria#6ed9135b tautan_alkitab#6b4b532c tautan_lagu#9b6ed28e
 = 2df4eff9 tool_api__find_advisor#8067ed23 tool_api__find_advisor_team#c66bf656 tool_api__find_office#5d59d272 tool_api__get_faqs#320db73c tool_api__get_firm_overview#daea6ffc tool_api__get_meeting_info#daea6ffc tool_api__get_pricing_overview#daea6ffc tool_api__list_services#daea6ffc tool_api__list_specialties#daea6ffc
 = 2df73743 download_model#4987c709 get_model_card#483d93cd search_models#56fcad0e
@@ -1987,6 +1988,7 @@
 = a3d07002 compare_suppliers#26fd9de0 draft_rfq#bc7801d2 find_and_brief#04c6a369 find_suppliers_by_country#3b08a04f find_suppliers_by_hs_code#5bde5ef8 get_red_flags#dcc17ed7 get_similar_suppliers#99b8c624 get_supplier#ff975ed0 match_suppliers_by_brief#ecd11502 request_introduction#5692ab8d request_supplier_listing#e898b3fb resend_supplier_listing_code#82c29dab search_suppliers#8853568c verify_supplier_listing#24a7337c
 = a3d12940 scanStoreUpsells#94d4a97b testPageSpeed#61112214
 = a3d5992c get_application_status#e59f9fea get_credit_card_offer#6579a11e start_registration#5c3b3081 submit_credit_card_application#cc8827f4 validate_credit_card_application#e5bdd90c
+= a3d64f1e define findRhymes findWords getArticle getExampleSentences getWordOfTheDay listGames listSavedWords listSlang listTrendingWords listWordsByYear listWordsOfTheDay searchArticles suggestWords thesaurus
 = a3e143b2 AddPortfolioLot#abd9035f AnalyzeOptionStrategy#893eee8f ClosePortfolioLot#4bf722d7 CompareFinancialFact#3e4c5aa8 CompareInstitutionPortfolios#e06ac37d CreateMyPortfolio#0af545d9 DeleteMyPortfolio#fd924f55 FindInReader#32a085ed GetAllHolders#d82c145b GetAnalystEstimates#c5de77df GetAtmPrograms#e03ad392 GetAverageTrueRange#7e871f66 GetBeneficialOwnership#a7670a7e GetBollingerBands#7af43b48 GetBrazilianFilings#f3f507e2 GetBrazilianFundHoldings#13167954 GetBrazilianFundPortfolio#c63e5ff8 GetBrazilianInsiderTrading#9bc05088 GetBrazilianManagement#32c8e4fe GetBrazilianShareholders#32c8e4fe GetBuybackPrograms#11b169e2 GetCanadianFilings#ea8ba52c GetCanadianFundHoldings#88a05b2d GetCanadianInsiderTransactions#af555284 GetCanadianShortPositions#59643ba8 GetCftcPositioning#3d421eef GetCompanyKpis#2080f7d7 GetCongressionalTrades#f9fae10d GetCorrelatedStocks#68067463 GetCryptoIntradayPrices#01ecbaf4 GetCryptoPrices#ce63cf8c GetCryptoQuote#8e3fbf00 GetCustomerConcentration#a2022f47 GetDebtInstrument#ea7c3525 GetDebtProfile#4431e321 GetDividendHistory#068940d4 GetEarningsBrief#97d10a57 GetEarningsCallEvent#2e283e4c GetEarningsCallQuestions#178c701f GetEarningsCallThemeHistory#3123058e GetEarningsCallToneAndThemes#d07445e3 GetEarningsCallTranscript#0196f0b9 GetEconomicCalendar#8d97b5d4 GetEconomicIndicator#625a7c9e GetEtfHoldings#d8cc29f4 GetEtfProfile#8f7a50a6 GetEuropeanDirectorTransactions#8bee246d GetEuropeanFundHoldings#d86b734b GetEuropeanShortPositions#ed4cbdb9 GetExecutiveChanges#60f09a0e GetExecutiveCompensation#aca7641b GetFailsToDeliver#a69aa374 GetFdaAdvisoryCommitteeMeetings#369abd8f GetFinancialFact#55e171c3 GetFinancialStatement#7e8772df GetForexIntradayPrices#21c74d1d GetForexPrices#6058e74a GetForexQuote#8ac8b52d GetForm144ProposedSales#366bf1e9 GetFormDOfferings#0e3097c4 GetFundNcenReports#04187f9c GetFundProfile#c83ceffd GetFundsHoldingStock#d0f987d3 GetGoingConcernStatus#e03ad392 GetGovernmentContracts#59c9d2e0 GetGuidance#f34ccbff GetHolderMix#31b48a53 GetHolderTargets#0668eaf8 GetHolderTypeFlows#8ee5623b GetIndexChanges#69bd1379 GetIndexComposition#715cf3d8 GetIndexForecast#11089929 GetIndexFundFlows#84e793fe GetInsiderOwnership#125d4a2d GetInsiderSentimentScores#57f5f2da GetInsiderTransactions#f8310e8d GetInstitutionBeneficialOwnership#31832a2f GetInstitutionCloneBacktest#dc834265 GetInstitutionConsensusHoldings#4569a6f9 GetInstitutionPortfolio#024220b2 GetInstitutionQuarterlyActivity#02d27e71 GetInstitutionSectorAllocation#6be913c7 GetInstitutionStyleHistory#f22ba9f7 GetInstitutionSummary#18b91930 GetInstitutionalOwnershipHistory#a5a6c61c GetIntradayStockPrices#a2919dde GetInvestmentAdviser#148c657c GetInvestorEventSlideMetadata#f3fdc3ab GetInvestorEventTranscript#c70673ab GetInvestorRelationsNews#8cb69e9d GetIpoDetails#ff898f20 GetIpoFeed#c90e6f6d GetLargestShortVolume#5f1b97d8 GetLatest13FFilings#a169a2c2 GetLatestCftcPositioning#adedc24a GetLatestClosingPrices#1dc9a2f0 GetLatestEconomicIndicators#cd646385 GetLiveQuote#e265f22d GetMajorShareholdings#be785d2c GetMarketHolidayCalendar#67a1aac4 GetMarketStatus#a6449078 GetMarketWide13FActivity#8df6863f GetMarketWideCongressionalActivity#ddca1511 GetMemberNetWorth#37605866 GetMemberTrades#35c2a8c6 GetMostHeldStocks#5509a735 GetMyPortfolio#dd06770e GetNonGaapBridge#7a34678b GetOffExchangeVolume#f40a50a8 GetOnBalanceVolume#7bcc4787 GetOptionChain#6faf35d0 GetOptionChainSession#85cf8e17 GetOptionChainSummary#938ca89f GetOptionContract#a3f84543 GetOptionContractHistory#b71b7fea GetOptionExpirations#d01bd8e1 GetOptionTermStructure#45d2a40f GetOptionTrades#fd735744 GetOptionVolatilityHistory#9ee24d1f GetOrganization#5012802c GetOwnerEarnings#7202dc46 GetOwnershipSignals#b0a3351b GetOwnershipSummary#85a1c778 GetPutCallRatios#2715e94a GetRevenueBreakdown#ab479a57 GetShareholderVoteResults#d7de86d7 GetShortInterest#67ff1d7b GetShortInterestSnapshot#912f209b GetShortSqueezeScores#4b2bf55b GetShortVolume#3dc89ed8 GetStochasticOscillator#d90dc9e2 GetStockPrices#10483562 GetStockProfile#50fcf179 GetStockSplits#64f12e5c GetSuperInvestors#a6449078 GetSupplyChain#288a56af GetSupplyChainOverlap#33938e94 GetTopGovernmentContractors#a9f00086 GetTopHolders#984af521 GetTopInstitutionalBuyersSellers#6586b615 GetTranscriptPhraseTrend#ac7f6d02 GetUpcomingInvestorEvents#f47014a7 GetValuationMultiples#8e677ff4 GetValuationMultiplesHistory#482bf2e3 GetVixHistory#c0fbf9d5 GetWebDataFeed#8d22b419 ListCryptoAssets#93cc7215 ListExchanges#a6449078 ListFilings#bb1e6fdc ListForexPairs#fa81d417 ListInvestorEvents#650bb889 ListWebDataFeeds#a6449078 LoadReaderPart#72ee5cb0 ReadDocumentLines#1119821b RefreshCard#d6943efb RemovePortfolioLot#66071fa9 ReportProblem#3447278f ScreenStocks#8d6a1ba9 SearchBrazilianFunds#d7f23080 SearchCftcMarkets#7131e0cb SearchCongressMembers#bec47316 SearchDocument#eb92487d SearchDocuments#98ce67ff SearchEconomicIndicators#092cace4 SearchEtfs#6cebba31 SearchFunds#5cbad66f SearchInsiders#287f149c SearchInstitutions#afa15046 SearchInvestmentAdvisers#3da4cd58 SearchListings#58ec82b5 ShowEarningsCall#7f88d7af ShowEconomicChart#deef9c6b ShowFiling#3d705819 ShowFinancialMetric#9c7c14ec ShowFinancialStatement#a41acd7e ShowInstitutionPortfolio#b5049d8c ShowInstitutionalBuyersSellers#727e24ef ShowOptionChain#63f93735 ShowPriceChart#d595e582 ShowScreenerResults#a9942bb3 ShowSlideDeck#a6e076e2 ShowTopHolders#727e24ef ShowUsageLimit#a6449078 SuggestToolImprovement#b6ae2450 UnwatchInstrument#e7a04f42 UpdatePortfolioLot#fbc1a322 WatchInstrument#2f9b9e37
 = a417f1fe ask-question-about-clickhouse#fb8f0001 search-clickhouse-docs#94ca42fd
 = a461ebfb creer_societe#e2d7d738 devis_creation#8a481ef2 guide_creation#99a82ecf lien_paiement#0f073f8f lister_centres#99a82ecf modifier_dossier#b861e876 rechercher_activites#eaebbd61 schema_dossier#ceebd1cf statut_dossier#94671646 valider_dossier#44d16953
@@ -2718,7 +2720,6 @@
 = e4e04849 accept-deploy#6e120902 cancel-cloud-agent-task#d7a32ad8 check-cloud-agent-task#6a0f017b connect-service-source#3cde45d0 create-bucket#b741cb01 create-deployment#cfaed64e create-function#07f799f0 create-monitor#6d25c35d create-project#71a42aa5 create-service#cf329461 create-tcp-proxy#aab0a07c create-volume#f37da039 create-webhook#995eb9f6 delete-bucket#9d88c43c delete-domain#d4192c3f delete-feature-flag#d3cb96f2 delete-monitor#cf64dc23 delete-service#efd49261 delete-tcp-proxy#590d0aa5 delete-volume#7a902c01 delete-webhook#26a301a2 deploy-template#fc8c46e6 describe-environment#bafe2a72 describe-service#9499f71d describe-template#2b80b962 discard-staged-changes#bff6864c domain-status#5e5ebb40 environment-status#bf03496b fetch-docs#fde9d67d fork-create#3e31857a fork-exec#014a0689 fork-list#0469b03a fork-push#3a7cc2aa fork-status#ddcfdc2d generate-domain#71aee02a get-bucket-credentials#5944b5cb get-cloud-agent-transcript#1bb3de48 get-deployment-diagnosis#9aaf3719 get-feature-flag#1e52100e get-function-source-code#210a87c0 get-logs#277d2256 get-service-config#9499f71d get-service-metrics#fa305b49 get-staged-changes#90e8f8cc get-status#ef3ce7d0 get-trace#4f98c221 get-tracing#7d79b05a get-tracing-coverage#992e1188 http-error-rate#caa01aed http-requests#caa01aed http-response-time#0ecdcac3 list-beta-features#a6449078 list-cloud-agent-models#db556b33 list-cloud-agent-tasks#1a10b52b list-dashboard-items#3b3a5cc1 list-deployments#b9bf7099 list-domains#9499f71d list-feature-flags#1b138131 list-projects#a6449078 list-services#2083ae42 list-tcp-proxies#76d5a2d4 list-traces#45069053 list-variables#9499f71d list-webhooks#0469b03a list-workspaces#a6449078 purge-cdn-cache#8ed9a224 railway-agent#3700426a redeploy#48ad9c1b release-fork#5896a3e4 rename-service#7634566d reset-bucket-credentials#55d7698d respond-cloud-agent-task#bdfb6835 restart-service#9bb98cb5 retry-domain-certificate#943668f1 run-cloud-agent-task#59a6d3a6 search-docs#55baba37 search-templates#e7088f35 set-beta-feature#fcf7257a set-feature-flag#34106968 set-service-tracing#84ecb9f5 set-variables#796ade70 test-webhook#d0d34b49 update-bucket#30636a34 update-domain#afbdc778 update-function-source-code#e9e1c6c8 update-monitor#a8a03f4d update-service#ff319e36 update-volume#bfd2be84 update-webhook#b3a5d981 whoami#a6449078
 = e4e6bd97 getClientRelease getGameOptions
 = e4f19e50 audit_palette#6f243529 build_system#b3e27769 check_contrast#eb653a6e check_gamut#b9cc6d41 compare_colors#80838fe9 convert_color#67b4a2bd export_tokens#7ee52210 find_colors#25114cdd fix_contrast#0d036a14 generate_palette#0ee8e178 generate_scale#b9cc6d41 harmonies#c17be625 make_gradient#2767c05b mix_colors#170ed10c nearest_names#cbbbe566 parse_color#5c32f0b4 simulate_cvd#c1205c6a tints_shades#895d9eef
-= e514d473 define findRhymes findWords getArticle getExampleSentences getWordOfTheDay listGames listSlang listTrendingWords listWordsByYear listWordsOfTheDay searchArticles suggestWords thesaurus
 = e51b3f3f get_test_info#317cb5f7 search_tests#76badeee
 = e52f50da get_game#bc2c6e71 search_games#e7ed8912
 = e52f57df create-loan-quote#3fe31f63 get-loan-offers#e9415c64 tarif-loan#384797ef tarif-voyage#89e75f3e
@@ -47239,6 +47240,7 @@ abs-building-and-diy.myshopify.com	a9af6443
 absaroka.myshopify.com	a9af6443
 absarokatuff.myshopify.com	a9af6443
 abscents.com.mx	4479a458
+absentify.com	da39a3ee
 absinth-alandia.de	da39a3ee
 absinthkit.myshopify.com	a9af6443
 absmetals.co.uk	bb34c1bd
@@ -55727,6 +55729,7 @@ baseusofficialstore.com	bb34c1bd
 bashfashion.co.uk	4479a458
 bashfashion.store	8b50d914
 bashiri.com.au	bb34c1bd
+bashitihardware.com	da39a3ee
 bashsmusic.com.au	bb34c1bd
 basically-books-co.myshopify.com	a9af6443
 basicearthessentials.com	bb34c1bd
@@ -55966,7 +55969,6 @@ bazien-1.myshopify.com	a9af6443
 bazien-2.myshopify.com	a9af6443
 bazien-5.myshopify.com	a9af6443
 bazza-alzouman-shop.myshopify.com	a9af6443
-bazzar.ba	da39a3ee
 bb-crawfish-festival.myshopify.com	a9af6443
 bb-king-museum.myshopify.com	a9af6443
 bb-store-9970.myshopify.com	a9af6443
@@ -60805,6 +60807,7 @@ bridge-the-gap-punk.myshopify.com	a9af6443
 bridgeartsinstitute.myshopify.com	a9af6443
 bridgebooksdromore.co.uk	bb34c1bd
 bridgeclassiccars.co.uk	bb34c1bd
+bridgecomsystems.com	da39a3ee
 bridgelinks.myshopify.com	a9af6443
 bridgeliquors.com	bb34c1bd
 bridgendgardencentre.co.uk	bb34c1bd
@@ -66384,6 +66387,7 @@ classathlete.myshopify.com	a9af6443
 classdojo.myshopify.com	a9af6443
 classecohub.org	bb34c1bd
 classecouro.com.br	4479a458
+classeworld.com	da39a3ee
 classexpress.com.ar	794b8973
 classful.com	bb34c1bd
 classic-auto-restoration.myshopify.com	a9af6443
@@ -86763,6 +86767,7 @@ gomez-westernwear.myshopify.com	a9af6443
 gomilaintersole.pk	4479a458
 gomilitar.com	4479a458
 gomlacenter.com	bb34c1bd
+gommsi.com	da39a3ee
 gomobility.ie	bb34c1bd
 gomotomn.myshopify.com	a9af6443
 gomototrip.com	bb34c1bd
@@ -95914,6 +95919,7 @@ jakobshandmade.se	a9af6443
 jakosport.is	bb34c1bd
 jaktstil.se	da39a3ee
 jala-life-next-generation-plant-extract.myshopify.com	a9af6443
+jalan.com.br	da39a3ee
 jalie.com	4479a458
 jallowfoods.myshopify.com	a9af6443
 jalopyjournal.myshopify.com	a9af6443
@@ -109740,7 +109746,7 @@ merrell.com.tr	4479a458
 merrell.com.uy	4479a458
 merrell.jp	da39a3ee
 merriam-books.myshopify.com	a9af6443
-merriam-webster.com	e514d473
+merriam-webster.com	a3d64f1e
 merrickdesign-store.myshopify.com	a9af6443
 merrimanshawaii.myshopify.com	a9af6443
 merrimow.co.za	bb34c1bd
@@ -112619,6 +112625,7 @@ movieposter.com	4479a458
 movieposters.com	8b50d914
 moviesleatherjacket.com	bb34c1bd
 moviesunlimited.com	4479a458
+movieweb.com	ee78ce6a
 moviezyng.com	4479a458
 movina-shop.com	4479a458
 movinairshoes.com	bb34c1bd
@@ -125005,6 +125012,7 @@ prism-lens-fx.myshopify.com	a9af6443
 prism-trading-co.myshopify.com	a9af6443
 prismembroidery.co.uk	bb34c1bd
 prismfitnessgroup.com	bb34c1bd
+prismix.dev	da39a3ee
 prismplus.my	4479a458
 prismplus.sg	4479a458
 prismskincare.myshopify.com	a9af6443
@@ -128264,6 +128272,7 @@ reidasmultimidias.com.br	794b8973
 reidenterprises.myshopify.com	a9af6443
 reidnlearn.com	bb34c1bd
 reifenshop-landshut.de	4479a458
+reifentiefpreis.de	da39a3ee
 reign-and-shine.myshopify.com	a9af6443
 reigningchamp.com	4479a458
 reikawheels.com	bb34c1bd
@@ -129438,6 +129447,7 @@ ritahair-salon.myshopify.com	a9af6443
 ritani.com	91469d12
 ritarugshome.co.uk	bb34c1bd
 ritelite.co.uk	bb34c1bd
+riterug.com	da39a3ee
 ritexsports.com	bb34c1bd
 ritfitsports.com	37007769
 ritherdon.myshopify.com	a9af6443
@@ -130950,6 +130960,7 @@ runpacers.com	da39a3ee
 runpacers.myshopify.com	a9af6443
 runpod.io	da39a3ee
 runrug.com	da39a3ee
+runsignup.com	2dd4b319
 runsip.myshopify.com	a9af6443
 runte-schmuck.com	da39a3ee
 runtheedge.com	4479a458
@@ -142989,6 +143000,7 @@ tangos-shoes.myshopify.com	a9af6443
 tangotube.tv	da39a3ee
 tangzu.net	da39a3ee
 taniaplamondon.myshopify.com	a9af6443
+tanie-loty.com.pl	da39a3ee
 taninautoelectronix.com	bb34c1bd
 taninihome.com	da39a3ee
 tanitamese.myshopify.com	a9af6443
@@ -158174,6 +158186,7 @@ wychwood-buys.myshopify.com	a9af6443
 wyckam.com	bb34c1bd
 wyconcosmetics.com	4479a458
 wydaleplastics.co.uk	bb34c1bd
+wydrstudios.com	da39a3ee
 wyecliffe.com	4479a458
 wyettswestern.myshopify.com	a9af6443
 wyk-web-solutions-calgary-seo.myshopify.com	a9af6443

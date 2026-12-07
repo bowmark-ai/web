@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 7346eafbad877788d680e620e9210bbc160c15f43a2b5cf72ecb2bcf0f0d4130
-// 103 capabilities, 1110 providers, 7089 typed functions, 20 refused.
+// Manifest version: f4f76ad6b2fd8e6c4e80a6b9f393c72518fef75745d7e4000fcb9b1d160b4972
+// 103 capabilities, 1112 providers, 7094 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -96310,6 +96310,16 @@ interface MerriamWebsterGames {
   games: MerriamWebsterGame[];
 }
 
+interface MerriamWebsterSavedWord {
+  word: string;
+  url: string;
+}
+
+interface MerriamWebsterSavedWords {
+  url: string;
+  words: MerriamWebsterSavedWord[];
+}
+
 interface MerriamWebsterArticle {
   url: string;
   title: string;
@@ -96398,6 +96408,9 @@ interface MerriamWebsterWordFinderResult {
    * pronunciation) or its thesaurus (synonyms and antonyms).
    */
   interface Unit {
+    /** Lists the words the signed-in caller saved to 'My Words'. */
+    listSavedWords(args?: MerriamWebsterNoArgs, opts?: ConnectionOption): Promise<MerriamWebsterSavedWords>;
+
     /**
      * Looks a word up in the Merriam-Webster dictionary and returns each entry's headword, part of
      * speech, pronunciations and definitions.
@@ -99607,6 +99620,59 @@ interface MossyoakCheckoutLink {
      * names it when the requested productType matched nothing.
      */
     searchProducts(opts?: {productType?: string, limit?: number}): Promise<MossyoakCatalogue>;
+  }
+}
+
+declare namespace BowmarkProvider_movieweb {
+  // ── MovieWeb — the unit's own declarations, verbatim ──
+interface MoviewebSearchArgs {
+  query: string; // Keywords to search movieweb.com for.
+}
+
+interface MoviewebSearchHit {
+  title: string;
+  url: string; // The article URL; pass it to getArticle.
+  author?: string;
+  published?: string; // The site's own text, e.g. "6 days ago" or "Nov 30, 2026".
+  image?: string;
+}
+
+interface MoviewebSearchResult {
+  results: MoviewebSearchHit[];
+  warnings: string[];
+}
+
+interface MoviewebGetArticleArgs {
+  url: string; // A movieweb.com article URL, from search or a link.
+}
+
+interface MoviewebArticle {
+  title: string;
+  url: string;
+  description?: string;
+  author?: string;
+  publishedAt?: string; // ISO 8601.
+  modifiedAt?: string;
+  sections: string[];
+  body: string[]; // The article's paragraphs in reading order.
+}
+
+  /**
+   * Search MovieWeb (movieweb.com) movie and TV news, reviews and features by keyword, then read
+   * one article's full text.
+   */
+  interface Unit {
+    /**
+     * Search movieweb.com articles by keyword: title, URL, author, relative or dated publish text
+     * and image for each hit.
+     */
+    search(args: MoviewebSearchArgs): Promise<MoviewebSearchResult>;
+
+    /**
+     * One movieweb.com article read by its URL: headline, description, author, publish and
+     * modified time, sections and the body paragraphs.
+     */
+    getArticle(args: MoviewebGetArticleArgs): Promise<MoviewebArticle>;
   }
 }
 
@@ -111719,19 +111785,6 @@ interface PeopleGallery {
 
 interface GetGalleryArgs {
   url: string;
-}
-
-interface PeopleVideo {
-  id: string;
-  title: string;
-  thumbnailUrl: string;
-  mediaUrl: string;
-}
-
-interface PeopleVideoList {
-  featuredTitle: string | null;
-  featuredDuration: string | null;
-  videos: PeopleVideo[];
 }
 
 interface GetVideoArgs {
@@ -124649,6 +124702,80 @@ interface RumbleListedVideo {
      * returns its title, channel, duration, size, thumbnail and embed URL.
      */
     video(args: RumbleVideoArgs): Promise<RumbleVideo>;
+  }
+}
+
+declare namespace BowmarkProvider_runsignup {
+  // ── RunSignup — the unit's own declarations, verbatim ──
+interface RunsignupFee {
+  opens: string | null;
+  closes: string | null;
+  raceFee: string | null; // e.g. "$35.00"
+  processingFee: string | null;
+}
+
+interface RunsignupEvent {
+  eventId: number;
+  name: string;
+  distance: string | null; // e.g. "5K"
+  eventType: string | null;
+  startTime: string | null;
+  registrationOpens: string | null;
+  participantCap: number | null;
+  fees: RunsignupFee[];
+}
+
+interface RunsignupRace {
+  raceId: number;
+  name: string;
+  url: string;
+  city: string | null;
+  state: string | null;
+  zipcode: string | null;
+  country: string | null;
+  nextDate: string | null; // M/D/YYYY
+  nextEndDate: string | null;
+  lastDate: string | null;
+  registrationOpen: boolean;
+  events: RunsignupEvent[];
+}
+
+interface RunsignupSearchArgs {
+  query?: string; // race name words
+  state?: string; // 2-letter state
+  city?: string;
+  zipcode?: string;
+  radius?: number; // miles around zipcode
+  startDate?: string; // YYYY-MM-DD, default today
+  limit?: number; // rows per page, 1-100, default 25
+  page?: number; // 1-based page, default 1
+}
+
+interface RunsignupSearchPage {
+  results: RunsignupRace[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Find upcoming races (5Ks, marathons, triathlons, fun runs) on RunSignup by name, state, city
+   * or zip, and read a race's events, dates and registration fees.
+   */
+  interface Unit {
+    /**
+     * Searches RunSignup's public race listings by name, state, city, zip or radius and returns
+     * upcoming races with dates, location, registration status and each event's distance and fees.
+     */
+    searchRaces(args: RunsignupSearchArgs): Promise<RunsignupSearchPage>;
+
+    /**
+     * Returns one RunSignup race by raceId (from searchRaces): its dates, location, events,
+     * participant caps and registration fee periods.
+     */
+    getRace(args: {raceId: number}): Promise<RunsignupRace>;
   }
 }
 
@@ -163793,7 +163920,7 @@ interface YelpNearbyArgs {
   radius?: number; // meters, default 1000, clamped to [100, 40000]
   categories?: string[] | string; // category ALIASES (listCategories), e.g. ["pizza", "thai"] — any of them; every row is in one of them or a category under it (gas stations are "servicestations"; an unknown alias is searched as text, unfiltered, with a warning)
   term?: string; // e.g. "coffee" — Yelp's own find_desc
-  sortBy?: "distance" | "best_match"; // default "distance", or "best_match" when a term is given
+  sortBy?: "distance" | "best_match"; // default "distance", or "best_match" when a term is given. "distance" returns the nearest matches within the radius, nearest first, and pages (offset) through the ~100 nearest it found
   limit?: number; // default 10, clamped to [1, 20] (20 reads two Yelp pages together)
   offset?: number; // pass nextOffset for the next page
   details?: boolean; // default true. false answers faster (~1 s) from Yelp's search alone: rows keep id, name, categories (alias + title), coordinates, distance, rating, reviewCount, city and photo, with null phone and street address. Only the rare browser fallback also leaves coordinates and distance null
@@ -642095,6 +642222,7 @@ interface BowmarkProviders {
   momondo: BowmarkProvider_momondo.Unit;
   monotaro: BowmarkProvider_monotaro.Unit;
   mossyoak: BowmarkProvider_mossyoak.Unit;
+  movieweb: BowmarkProvider_movieweb.Unit;
   ms_now: BowmarkProvider_ms_now.Unit;
   msc: BowmarkProvider_msc.Unit;
   msc_fema: BowmarkProvider_msc_fema.Unit;
@@ -642279,6 +642407,7 @@ interface BowmarkProviders {
   ruggable: BowmarkProvider_ruggable.Unit;
   rules_nebraska_gov: BowmarkProvider_rules_nebraska_gov.Unit;
   rumble: BowmarkProvider_rumble.Unit;
+  runsignup: BowmarkProvider_runsignup.Unit;
   rvshare: BowmarkProvider_rvshare.Unit;
   ryanair: BowmarkProvider_ryanair.Unit;
   saatva: BowmarkProvider_saatva.Unit;

@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 157,208 sites, generated 2026-12-07.
+# Every website Bowmark covers: 157,220 sites, generated 2026-12-07.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -44203,6 +44203,7 @@ abs-building-and-diy.myshopify.com	ABS BUILDING AND DIY STORE	10
 absaroka.myshopify.com	Absaroka	10
 absarokatuff.myshopify.com	Absaroka	10
 abscents.com.mx	abscents.com.mx	14
+absentify.com	absentify.com	3
 absinth-alandia.de	absinth-alandia.de	14
 absinthkit.myshopify.com	AbsinthKit	10
 absmetals.co.uk	ABS Metals	6
@@ -49027,7 +49028,7 @@ arachnid-studios.myshopify.com	Arachnid Studios	10
 aradas.lt	Aradas	6
 aradiyatoys.myshopify.com	AradiyaToys	10
 aradon.com.au	Aradon Gemstones and Pewter Australia	6
-arafastores.com	arafastores.com	14
+arafastores.com	arafastores.com	1
 aragon-research.myshopify.com	Aragon Research	10
 aragroup.com.au	ARA Safety & ID Supplies	6
 arahbrand.com.ng	ARAH BRAND	6
@@ -52691,6 +52692,7 @@ baseusofficialstore.com	Baseus Official Store	6
 bashfashion.co.uk	bashfashion.co.uk	14
 bashfashion.store	bashfashion.store	1
 bashiri.com.au	Bashiri	6
+bashitihardware.com	bashitihardware.com	14
 bashsmusic.com.au	Bashs Music	6
 basically-books-co.myshopify.com	Basically Books	10
 basicearthessentials.com	Basic Earth Essentials	6
@@ -52930,7 +52932,6 @@ bazien-1.myshopify.com	BAZIEN - Globo Software Solution., JSC	10
 bazien-2.myshopify.com	bazien-2	10
 bazien-5.myshopify.com	bazien-5	10
 bazza-alzouman-shop.myshopify.com	Bazza Alzouman	10
-bazzar.ba	bazzar.ba	4
 bb-crawfish-festival.myshopify.com	BB Crawfish Festival	10
 bb-king-museum.myshopify.com	B.B. King Museum	10
 bb-store-9970.myshopify.com	BB store	10
@@ -57769,6 +57770,7 @@ bridge-the-gap-punk.myshopify.com	Bridge The Gap Merch	10
 bridgeartsinstitute.myshopify.com	The Bridge Arts Institute	10
 bridgebooksdromore.co.uk	Bridge Books	6
 bridgeclassiccars.co.uk	Bridge Classic Cars	6
+bridgecomsystems.com	bridgecomsystems.com	16
 bridgelinks.myshopify.com	BRIDGELINKS	10
 bridgeliquors.com	Bridge Liquors	6
 bridgendgardencentre.co.uk	Bridgend Garden Centre	6
@@ -63348,6 +63350,7 @@ classathlete.myshopify.com	Class Athlete	10
 classdojo.myshopify.com	ClassDojo Shop	10
 classecohub.org	C.L.A.S.S.	6
 classecouro.com.br	classecouro.com.br	14
+classeworld.com	classeworld.com	10
 classexpress.com.ar	classexpress.com.ar	8
 classful.com	Classful	6
 classic-auto-restoration.myshopify.com	Classic Auto Restoration Parts	10
@@ -63495,7 +63498,7 @@ cleansourceinc.com	Retail Shop CleanSource Inc.	6
 cleanupfashion.ch	cleanupfashion.ch	10
 cleanwaterpools.com	Clean Water Pools	6
 cleanwhale.de	cleanwhale.de	6
-cleanwhale.pl	cleanwhale.pl	11
+cleanwhale.pl	cleanwhale.pl	13
 cleanyangstore.com	Clean Yang Store	6
 cleapetglobal.com	Cleapet	6
 clear-creek-adventure-ranch-rescue-education.myshopify.com	Clear Creek Adventure Ranch - Rescue & Education	10
@@ -69219,7 +69222,7 @@ dermal-divas.myshopify.com	Dermal Divas	10
 dermal-vitality.myshopify.com	Dermal Vitality	10
 dermalcosmetics.com	Dermal Cosmetics	6
 dermalogica.co.uk	dermalogica.co.uk	14
-dermalogica.com	Dermalogica	24
+dermalogica.com	Dermalogica	11
 dermalogica.de	dermalogica.de	14
 dermalshop.in	Dermal Shop	6
 dermalure.com	Dermalure	6
@@ -69774,7 +69777,7 @@ diamondshopbd.com	Diamond Shop Bangladesh	6
 diamondshruumz.us	Diamond Shruumz Shop	6
 diamondstudio.com	diamondstudio.com	14
 diamondtoolsireland.com	Diamond Tools and Wood Working Machinery Ireland	6
-diamondtoolstore.com	diamondtoolstore.com	16
+diamondtoolstore.com	diamondtoolstore.com	1
 diana-candelejo.myshopify.com	Diana Candelejo	10
 diana-francis-art.myshopify.com	Diana Francis Art	10
 diana-mahrach-couture.myshopify.com	Diana Mahrach Couture	10
@@ -83727,6 +83730,7 @@ gomez-westernwear.myshopify.com	Gomez Western Wear	10
 gomilaintersole.pk	gomilaintersole.pk	14
 gomilitar.com	gomilitar.com	14
 gomlacenter.com	gomlacenter.com	6
+gommsi.com	gommsi.com	10
 gomobility.ie	Go Mobility	6
 gomotomn.myshopify.com	Go Moto of Minnesota	10
 gomototrip.com	GoMotoTrip	6
@@ -83986,7 +83990,7 @@ gorilladogbeds.com	Chew Proof Dog Beds	6
 gorilladragonfly.myshopify.com	Gorilla Strength and Fitness Apparel	10
 gorillahustle.com	Gorilla Hustle	6
 gorillajackd-sand-anchors.myshopify.com	Gorilla Jack'd® Sand Anchors	10
-gorillamind.com	gorillamind.com	14
+gorillamind.com	gorillamind.com	1
 gorillaoffroadcompany.myshopify.com	Gorilla Offroad Company	10
 gorillashield.in	Gorilla Shield	6
 gorillasports.es	gorillasports.es	14
@@ -92878,6 +92882,7 @@ jakobshandmade.se	jakobshandmade.se	10
 jakosport.is	JakoSport.is	6
 jaktstil.se	jaktstil.se	16
 jala-life-next-generation-plant-extract.myshopify.com	Jala-Life	10
+jalan.com.br	jalan.com.br	10
 jalie.com	jalie.com	14
 jallowfoods.myshopify.com	Jallos	10
 jalopyjournal.myshopify.com	The Jalopy Journal	10
@@ -93093,7 +93098,7 @@ japijane.cl	japijane.cl	16
 japmotors.co.za	Japan Low Mileage Engines	6
 japon-yamamotoningyou-bcn.myshopify.com	YAMAMOTO NINGYOU	10
 japonesa-official.myshopify.com	Japonesa Official	10
-japonista.com	japonista.com	14
+japonista.com	japonista.com	8
 japrace.myshopify.com	Japanese Race Supplies	10
 japsambooks.myshopify.com	Jap Sam Books	10
 japsgraincleaners.co.za	JAPS Grain Cleaners	6
@@ -106704,7 +106709,7 @@ merrell.com.tr	merrell.com.tr	14
 merrell.com.uy	merrell.com.uy	14
 merrell.jp	merrell.jp	14
 merriam-books.myshopify.com	Merriam Books	10
-merriam-webster.com	Merriam-Webster	14
+merriam-webster.com	Merriam-Webster	15
 merrickdesign-store.myshopify.com	Merrick Design Store	10
 merrimanshawaii.myshopify.com	MERRIMAN'S COOKBOOK	10
 merrimow.co.za	Offering a wide variety of professional forest and garden equipment to the KZN M	6
@@ -109583,6 +109588,7 @@ movieposter.com	movieposter.com	14
 movieposters.com	movieposters.com	14
 moviesleatherjacket.com	Buy Movie Leather Jackets & Celebrity Outfits	6
 moviesunlimited.com	moviesunlimited.com	14
+movieweb.com	MovieWeb	2
 moviezyng.com	moviezyng.com	14
 movina-shop.com	movina-shop.com	14
 movinairshoes.com	Movin Air Shoes	6
@@ -113741,7 +113747,7 @@ northern-monk-brew-co.myshopify.com	Northern Monk	10
 northern-ri-conservation-district.myshopify.com	Northern RI Conservation District	10
 northern-roots-boutique-grand-forks.myshopify.com	Northern Roots Boutique	10
 northernboutiquemt.myshopify.com	Northern Boutique	10
-northernbrewer.com	northernbrewer.com	14
+northernbrewer.com	northernbrewer.com	1
 northernceramicsociety.org	Northern Ceramic Society	6
 northerngiftswholesale.myshopify.com	northerngiftswholesale	10
 northerngymequipment.com	northerngymequipment.com	14
@@ -118605,7 +118611,7 @@ peddlers-son.myshopify.com	peddler's-son	10
 peddlers-trunk.myshopify.com	Peddlers Trunk	10
 pedealgodao.com.br	pedealgodao.com.br	14
 peded.ca	PEDEd	6
-pedegoelectricbikes.com	pedegoelectricbikes.com	1
+pedegoelectricbikes.com	pedegoelectricbikes.com	14
 pedestal.com	pedestal.com	14
 pediatric-congenital-heart-association.myshopify.com	Conquering CHD	10
 pedicurian-com.myshopify.com	Pedicurian	10
@@ -121969,6 +121975,7 @@ prism-lens-fx.myshopify.com	Prism Lens Fx	10
 prism-trading-co.myshopify.com	Platinum Visions LLC	10
 prismembroidery.co.uk	Prism Embroidery	6
 prismfitnessgroup.com	Prism Fitness	6
+prismix.dev	prismix.dev	3
 prismplus.my	prismplus.my	14
 prismplus.sg	prismplus.sg	14
 prismskincare.myshopify.com	PRISM Aesthetics	10
@@ -125228,6 +125235,7 @@ reidasmultimidias.com.br	reidasmultimidias.com.br	8
 reidenterprises.myshopify.com	ReidEnterprises	10
 reidnlearn.com	Reid n' Learn	6
 reifenshop-landshut.de	reifenshop-landshut.de	14
+reifentiefpreis.de	reifentiefpreis.de	9
 reign-and-shine.myshopify.com	Reign and Shine	10
 reigningchamp.com	reigningchamp.com	14
 reikawheels.com	Reika Wheels	6
@@ -126402,6 +126410,7 @@ ritahair-salon.myshopify.com	リタヘアー	10
 ritani.com	Ritani	2
 ritarugshome.co.uk	Rita Rugs Home	6
 ritelite.co.uk	Ritelite	6
+riterug.com	riterug.com	14
 ritexsports.com	RITEX Sports	6
 ritfitsports.com	ritfitsports.com	16
 ritherdon.myshopify.com	Ritherdon	10
@@ -127158,7 +127167,7 @@ roomare.ru	roomare.ru	1
 roomconcepts.com	Room Concepts	6
 roomeditinc.com	Room Edit	6
 roomeo.ie	Roomeo	6
-roomix.ai	roomix.ai	26
+roomix.ai	roomix.ai	27
 roomsaint.com	roomsaint.com	4
 roomundo.com	roomundo.com	2
 rooneywheel.com	ROONEY WHEELS CO,.LTD	6
@@ -127914,6 +127923,7 @@ runpacers.com	runpacers.com	16
 runpacers.myshopify.com	Pacers Running	10
 runpod.io	runpod.io	3
 runrug.com	runrug.com	14
+runsignup.com	RunSignup	2
 runsip.myshopify.com	Runsip® Flex	10
 runte-schmuck.com	runte-schmuck.com	16
 runtheedge.com	runtheedge.com	14
@@ -136196,7 +136206,7 @@ sport-amplify.myshopify.com	Sport Amplify	10
 sport-car-2.myshopify.com	Sport Car	10
 sport-drink.com	sport-drink.com	14
 sport-parkour-league.myshopify.com	Sport Parkour League	10
-sport-schindele.de	sport-schindele.de	14
+sport-schindele.de	sport-schindele.de	16
 sport-wheels.myshopify.com	Sport Wheels	10
 sport365.cz	sport365.cz	7
 sportabella.myshopify.com	Sportabella	10
@@ -139953,6 +139963,7 @@ tangos-shoes.myshopify.com	Tango's Shoes	10
 tangotube.tv	tangotube.tv	47
 tangzu.net	tangzu.net	14
 taniaplamondon.myshopify.com	Tania Plamondon - Écrivaine	10
+tanie-loty.com.pl	tanie-loty.com.pl	1
 taninautoelectronix.com	Tanin Auto Electronix	6
 taninihome.com	taninihome.com	1
 tanitamese.myshopify.com	Tanitamese	10
@@ -155138,6 +155149,7 @@ wychwood-buys.myshopify.com	Wychwood Forest Trust	10
 wyckam.com	Wyckam	6
 wyconcosmetics.com	wyconcosmetics.com	14
 wydaleplastics.co.uk	Wydale Plastics Limited	6
+wydrstudios.com	wydrstudios.com	14
 wyecliffe.com	wyecliffe.com	14
 wyettswestern.myshopify.com	Wyett's Western	10
 wyk-web-solutions-calgary-seo.myshopify.com	WYK Web Solutions | Calgary SEO	10

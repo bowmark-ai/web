@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7346eafbad877788d680e620e9210bbc160c15f43a2b5cf72ecb2bcf0f0d4130
-# 103 capabilities, 1110 providers, 7061 typed functions, 20 refused.
+# Manifest version: f4f76ad6b2fd8e6c4e80a6b9f393c72518fef75745d7e4000fcb9b1d160b4972
+# 103 capabilities, 1112 providers, 7066 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -62754,6 +62754,17 @@ class Prv_mergify_mergifyConfigError_Out(TypedDict):
     message: str
     keyword: str
 
+class Prv_merriam_webster_MerriamWebsterNoArgs_In(TypedDict):
+    pass
+
+class Prv_merriam_webster_MerriamWebsterSavedWords_Out(TypedDict):
+    url: str
+    words: list[Prv_merriam_webster_MerriamWebsterSavedWord_Out]
+
+class Prv_merriam_webster_MerriamWebsterSavedWord_Out(TypedDict):
+    word: str
+    url: str
+
 class Prv_merriam_webster_MerriamWebsterWordArgs_In(TypedDict):
     word: str
 
@@ -62831,9 +62842,6 @@ class Prv_merriam_webster_MerriamWebsterWordOfTheDay_Out(TypedDict):
     meaning: str
     examples: list[str]
     didYouKnow: str
-
-class Prv_merriam_webster_MerriamWebsterNoArgs_In(TypedDict):
-    pass
 
 class Prv_merriam_webster_MerriamWebsterWordOfTheDayListing_Out(TypedDict):
     word: str
@@ -65122,6 +65130,33 @@ class Prv_mossyoak_searchProducts_opts_In(TypedDict):
 class Prv_mossyoak_MossyoakCatalogue_Out(TypedDict):
     products: list[Prv_mossyoak_MossyoakProduct_Out]
     warnings: list[str]
+
+class Prv_movieweb_MoviewebSearchArgs_In(TypedDict):
+    query: str
+
+class Prv_movieweb_MoviewebSearchResult_Out(TypedDict):
+    results: list[Prv_movieweb_MoviewebSearchHit_Out]
+    warnings: list[str]
+
+class Prv_movieweb_MoviewebSearchHit_Out(TypedDict):
+    title: str
+    url: str
+    author: NotRequired[str]
+    published: NotRequired[str]
+    image: NotRequired[str]
+
+class Prv_movieweb_MoviewebGetArticleArgs_In(TypedDict):
+    url: str
+
+class Prv_movieweb_MoviewebArticle_Out(TypedDict):
+    title: str
+    url: str
+    description: NotRequired[str]
+    author: NotRequired[str]
+    publishedAt: NotRequired[str]
+    modifiedAt: NotRequired[str]
+    sections: list[str]
+    body: list[str]
 
 class Prv_ms_now_MsNowSearchArgs_In(TypedDict):
     query: str
@@ -81815,6 +81850,57 @@ class Prv_rumble_RumbleVideo_Out(TypedDict):
     embedUrl: str | None
     embedId: str | None
     url: str
+
+class Prv_runsignup_RunsignupSearchArgs_In(TypedDict):
+    query: NotRequired[str]
+    state: NotRequired[str]
+    city: NotRequired[str]
+    zipcode: NotRequired[str]
+    radius: NotRequired[float]
+    startDate: NotRequired[str]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_runsignup_RunsignupSearchPage_Out(TypedDict):
+    results: list[Prv_runsignup_RunsignupRace_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_runsignup_RunsignupRace_Out(TypedDict):
+    raceId: float
+    name: str
+    url: str
+    city: str | None
+    state: str | None
+    zipcode: str | None
+    country: str | None
+    nextDate: str | None
+    nextEndDate: str | None
+    lastDate: str | None
+    registrationOpen: bool
+    events: list[Prv_runsignup_RunsignupEvent_Out]
+
+class Prv_runsignup_RunsignupEvent_Out(TypedDict):
+    eventId: float
+    name: str
+    distance: str | None
+    eventType: str | None
+    startTime: str | None
+    registrationOpens: str | None
+    participantCap: float | None
+    fees: list[Prv_runsignup_RunsignupFee_Out]
+
+class Prv_runsignup_RunsignupFee_Out(TypedDict):
+    opens: str | None
+    closes: str | None
+    raceFee: str | None
+    processingFee: str | None
+
+class Prv_runsignup_getRace_args_In(TypedDict):
+    raceId: float
 
 class Prv_rvshare_RvshareListing_Out(TypedDict):
     sku: str
@@ -142689,6 +142775,9 @@ class Prv_merriam_webster(Protocol):
     pronunciation) or its thesaurus (synonyms and antonyms).
     """
 
+    async def listSavedWords(self, args: Prv_merriam_webster_MerriamWebsterNoArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_merriam_webster_MerriamWebsterSavedWords_Out:
+        """Lists the words the signed-in caller saved to 'My Words'."""
+
     async def define(self, args: Prv_merriam_webster_MerriamWebsterWordArgs_In, /) -> Prv_merriam_webster_MerriamWebsterDefinition_Out:
         """Looks a word up in the Merriam-Webster dictionary and returns each entry's headword,
         part of speech, pronunciations and definitions.
@@ -143657,6 +143746,21 @@ class Prv_mossyoak(Protocol):
         before applying the limit — so a caller asking for one category does not have to fetch
         and filter the whole storefront themselves. In-stock products first, then by handle.
         `warnings` names it when the requested productType matched nothing.
+        """
+
+class Prv_movieweb(Protocol):
+    """Search MovieWeb (movieweb.com) movie and TV news, reviews and features by keyword, then
+    read one article's full text.
+    """
+
+    async def search(self, args: Prv_movieweb_MoviewebSearchArgs_In, /) -> Prv_movieweb_MoviewebSearchResult_Out:
+        """Search movieweb.com articles by keyword: title, URL, author, relative or dated publish
+        text and image for each hit.
+        """
+
+    async def getArticle(self, args: Prv_movieweb_MoviewebGetArticleArgs_In, /) -> Prv_movieweb_MoviewebArticle_Out:
+        """One movieweb.com article read by its URL: headline, description, author, publish and
+        modified time, sections and the body paragraphs.
         """
 
 class Prv_ms_now(Protocol):
@@ -151769,6 +151873,22 @@ class Prv_rumble(Protocol):
     async def video(self, args: Prv_rumble_RumbleVideoArgs_In, /) -> Prv_rumble_RumbleVideo_Out:
         """Looks up a Rumble video by its watch or embed URL through Rumble's oEmbed endpoint and
         returns its title, channel, duration, size, thumbnail and embed URL.
+        """
+
+class Prv_runsignup(Protocol):
+    """Find upcoming races (5Ks, marathons, triathlons, fun runs) on RunSignup by name, state,
+    city or zip, and read a race's events, dates and registration fees.
+    """
+
+    async def searchRaces(self, args: Prv_runsignup_RunsignupSearchArgs_In, /) -> Prv_runsignup_RunsignupSearchPage_Out:
+        """Searches RunSignup's public race listings by name, state, city, zip or radius and
+        returns upcoming races with dates, location, registration status and each event's
+        distance and fees.
+        """
+
+    async def getRace(self, args: Prv_runsignup_getRace_args_In, /) -> Prv_runsignup_RunsignupRace_Out:
+        """Returns one RunSignup race by raceId (from searchRaces): its dates, location, events,
+        participant caps and registration fee periods.
         """
 
 class Prv_rvshare(Protocol):
@@ -166376,6 +166496,7 @@ class BowmarkProviders(Protocol):
     momondo: Prv_momondo
     monotaro: Prv_monotaro
     mossyoak: Prv_mossyoak
+    movieweb: Prv_movieweb
     ms_now: Prv_ms_now
     msc: Prv_msc
     msc_fema: Prv_msc_fema
@@ -166560,6 +166681,7 @@ class BowmarkProviders(Protocol):
     ruggable: Prv_ruggable
     rules_nebraska_gov: Prv_rules_nebraska_gov
     rumble: Prv_rumble
+    runsignup: Prv_runsignup
     rvshare: Prv_rvshare
     ryanair: Prv_ryanair
     saatva: Prv_saatva

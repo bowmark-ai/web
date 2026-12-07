@@ -1,5 +1,5 @@
 {
-  "version": "7346eafbad877788d680e620e9210bbc160c15f43a2b5cf72ecb2bcf0f0d4130",
+  "version": "f4f76ad6b2fd8e6c4e80a6b9f393c72518fef75745d7e4000fcb9b1d160b4972",
   "units": {
     "address_validation": {
       "defs": {
@@ -135587,6 +135587,32 @@
         }
       },
       "functions": {
+        "listSavedWords": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MerriamWebsterNoArgs"
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "define": [
           {
             "name": "args",
@@ -135729,20 +135755,21 @@
         ]
       },
       "digests": {
-        "define": "a16750560e214590",
-        "findRhymes": "5b153c831f827398",
-        "findWords": "bbf29003536f228d",
-        "suggestWords": "02e0b7d67174a39f",
-        "getExampleSentences": "c6b3e9ba72ff13b9",
-        "getWordOfTheDay": "23e9b51f68647fa6",
-        "listWordsOfTheDay": "51a4318f5d3dbc50",
-        "getArticle": "2ac7b6f45ab0e228",
-        "searchArticles": "fcf5c6cfd682dd16",
-        "listGames": "5f86a7eecabcb48d",
-        "listSlang": "c71326b53e703b06",
-        "listTrendingWords": "e4f0367301808e5a",
-        "listWordsByYear": "35a9795382c8d3b6",
-        "thesaurus": "25714c089d8e3ea8"
+        "listSavedWords": "3dbcde975d1317bc",
+        "define": "de0149a14d6f9415",
+        "findRhymes": "576c528ff667f54f",
+        "findWords": "e59a398039974377",
+        "suggestWords": "0fbc837af18340e8",
+        "getExampleSentences": "681c30c047b899ed",
+        "getWordOfTheDay": "120abfa287b4738e",
+        "listWordsOfTheDay": "585e201ce5f0b4ab",
+        "getArticle": "beaa87597e565fef",
+        "searchArticles": "b0c1946e6fa84869",
+        "listGames": "6c4bd5ebfd864115",
+        "listSlang": "5bd542050a7593b9",
+        "listTrendingWords": "f59aefcccbde21c2",
+        "listWordsByYear": "cf844d36ab6bd424",
+        "thesaurus": "2f3d9f02e1a870b7"
       }
     },
     "providers.metlife": {
@@ -141922,6 +141949,60 @@
         "getMossyoakProduct": "532794de85bc2b50",
         "getMossyoakCheckoutLink": "6b8df4c1edd59e62",
         "searchProducts": "35b4cbb56a9297ee"
+      }
+    },
+    "providers.movieweb": {
+      "defs": {
+        "MoviewebGetArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "MoviewebSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MoviewebSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MoviewebGetArticleArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "4876f31120987915",
+        "getArticle": "c1989374ed4db56a"
       }
     },
     "providers.ms_now": {
@@ -158753,21 +158834,21 @@
         ]
       },
       "digests": {
-        "subscribeToNewsletter": "2d1de4ac768cdf15",
-        "updateAccountProfile": "78ab4232ad420fea",
-        "getAccount": "354b848b5ac5cc64",
-        "listLatestNews": "276324892f318f1e",
-        "getArticle": "17cbc11fe6012883",
-        "listSectionArticles": "437f25400224bc34",
-        "listScoopFeed": "276324892f318f1e",
-        "getVideo": "4fdf83992e3896f1",
-        "searchArticles": "0f3fe0bd40dca188",
-        "listSections": "3a805a7cd0861c81",
-        "getCelebrity": "dfa704cdffa66c8c",
-        "searchCelebrities": "63597103e3ce7423",
-        "getGallery": "64ac5b1f5c536979",
-        "signup": "413bc23eced39ce0",
-        "confirmSignup": "dec9d3b1b83a92de"
+        "subscribeToNewsletter": "2d481ca197dc2660",
+        "updateAccountProfile": "3d5ba930a69f6461",
+        "getAccount": "c263703a7eedf450",
+        "listLatestNews": "d0ec1acf2aede6a4",
+        "getArticle": "3eff837db021b57b",
+        "listSectionArticles": "122932dcd3dd7eb1",
+        "listScoopFeed": "d0ec1acf2aede6a4",
+        "getVideo": "c937249fc841dfb4",
+        "searchArticles": "4b0df475b46daa8e",
+        "listSections": "475123c32e8babfc",
+        "getCelebrity": "4aab493874179e88",
+        "searchCelebrities": "9f8c68fe1a7b1e9b",
+        "getGallery": "ff3bb96ef70352ef",
+        "signup": "ebef8e01dbf70889",
+        "confirmSignup": "56a108f26b405f35"
       }
     },
     "providers.perennialsandsutherland": {
@@ -179526,6 +179607,105 @@
       "digests": {
         "editorPicks": "faa776ebc6c853a1",
         "video": "9674de9e515d6679"
+      }
+    },
+    "providers.runsignup": {
+      "defs": {
+        "RunsignupSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "zipcode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "radius",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "startDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchRaces": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RunsignupSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getRace": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "raceId",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchRaces": "3492ef4ad8f9bf51",
+        "getRace": "64b0a87b1c9f9bd9"
       }
     },
     "providers.rvshare": {
@@ -236925,25 +237105,25 @@
         ]
       },
       "digests": {
-        "search": "69f8c99add2e77aa",
-        "getBusiness": "189f91c4e2ad325c",
-        "searchNearby": "eb87cb6d40befe72",
-        "suggest": "63f7dcf31774e91b",
-        "getReviews": "3390c4ee9a54405d",
-        "getMenu": "ea0ac4700a4eb695",
-        "getPhotos": "bdb7cd68dceb4f0f",
-        "getQuestions": "1c853887dc6fda81",
-        "getUser": "042d54d524244014",
-        "getCollection": "d44ca0849c4dccb5",
-        "getWaitlist": "4bdb5846092352c6",
-        "searchEvents": "7ffd8ff8ea8affcf",
-        "listCategories": "27725b504c80c743",
-        "getOwnProfile": "bc05dd41c1127aca",
-        "getCollections": "83e8b54b9ed99eba",
-        "getMessages": "deab1cd07f583e42",
-        "saveBusiness": "0b78482e90c2e63b",
-        "addToCollection": "72829e5c8c3b6c24",
-        "getBookmarks": "3b4b3c2ad4533ee9"
+        "search": "56c957c97c393f65",
+        "getBusiness": "53dc3a6bfc2159b3",
+        "searchNearby": "13f951a4fd3b33f7",
+        "suggest": "29169160382ead68",
+        "getReviews": "d931fcca0a2d3142",
+        "getMenu": "01a97c2db1296a41",
+        "getPhotos": "3e10cb426fdfae1b",
+        "getQuestions": "01a0eb3d331e8003",
+        "getUser": "2debc95c5e4294c1",
+        "getCollection": "c5bf2b3eac142dbd",
+        "getWaitlist": "0a650c7be0e7b758",
+        "searchEvents": "dcec2164b624eb18",
+        "listCategories": "41f7f233009b000a",
+        "getOwnProfile": "0543d3a90686bcfb",
+        "getCollections": "f77d21aafb19cb5c",
+        "getMessages": "c8c2458bfc2d1944",
+        "saveBusiness": "52db336e235dcc05",
+        "addToCollection": "ae94e7ad6f201fb8",
+        "getBookmarks": "d422c500c21e9b1c"
       }
     },
     "providers.yogatreecollective": {
