@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: faaccf3b6c09d6c203017b69fb0ee9b4d937ea932e74ec9baa060ddde6f7c77c
-// 103 capabilities, 1108 providers, 7068 typed functions, 20 refused.
+// Manifest version: c71013d9fcff2bb5e164d4ff652d580111bd5f3728e45289558943864959909f
+// 103 capabilities, 1108 providers, 7069 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -160738,6 +160738,12 @@ interface WundergroundCat6Articles {
   articles: { slug: string /* pass to getCat6Article */; title: string; section: string | null; author: string | null; publishedAt: string | null /* ISO 8601 */; url: string }[];
 }
 
+interface WundergroundVideos {
+  playlist: string | null;
+  count: number;
+  videos: { slug: string | null /* null for the featured video */; title: string; durationSeconds: number | null; duration: string | null; thumbnail: string | null; url: string | null; playbackUrl: string | null /* mp4; featured video only */; description: string | null; publishedAt: string | null /* ISO 8601; featured video only */; featured: boolean }[];
+}
+
 interface WundergroundCat6Article {
   slug: string;
   title: string;
@@ -160916,6 +160922,13 @@ interface WundergroundAlerts {
      * paragraphs.
      */
     getCat6Article(slug: string): Promise<WundergroundCat6Article>;
+
+    /**
+     * Weather Underground's weather videos — e.g. `listVideos()`: the featured video (with its
+     * playback URL, description and date) and the playlist's other videos, each with title,
+     * duration, thumbnail and page URL.
+     */
+    listVideos(): Promise<WundergroundVideos>;
 
     /**
      * The almanac for a place and calendar day — e.g. `getAlmanac("Chicago", { date: "12-25" })`

@@ -56170,7 +56170,7 @@ blunko.myshopify.com	Blunko	10
 bluno-ec.myshopify.com	Bluno	10
 bluntcases.com	bluntcases.com	14
 bluraffe-entertainment.myshopify.com	Bluraffe Entertainment Group	10
-blurams.com	blurams.com	1
+blurams.com	blurams.com	14
 blurgvillage.com	blurgvillage.com	14
 blusafesolutions.eu	blusafesolutions.eu	14
 blush-and-bloom-skin-and-beauty.myshopify.com	Blush & Bloom Skin and Beauty	10
@@ -155064,7 +155064,7 @@ wull-3452.myshopify.com	wull-3452	10
 wunderbad.com	wunderbad.com	14
 wunderfix.io	wunderfix.io	10
 wunderflats.com	Wunderflats	1
-wunderground.com	Weather Underground	18
+wunderground.com	Weather Underground	19
 wunderle.com	wunderle.com	14
 wundermix.de	wundermix.de	16
 wunders.co.za	Wunders	6

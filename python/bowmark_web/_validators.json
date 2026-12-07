@@ -1,5 +1,5 @@
 {
-  "version": "faaccf3b6c09d6c203017b69fb0ee9b4d937ea932e74ec9baa060ddde6f7c77c",
+  "version": "c71013d9fcff2bb5e164d4ff652d580111bd5f3728e45289558943864959909f",
   "units": {
     "address_validation": {
       "defs": {
@@ -232127,6 +232127,7 @@
             "optional": false
           }
         ],
+        "listVideos": [],
         "getAlmanac": [
           {
             "name": "place",
@@ -232181,26 +232182,27 @@
         ]
       },
       "digests": {
-        "searchLocations": "f05ef81b35449aa8",
-        "findNearbyStations": "1d1f838028c5f88c",
-        "getStationConditions": "20966f7b46317b48",
-        "getStationHistory": "01bfa26b2efa9062",
-        "getStationRecentDays": "47bc41680ac515f2",
-        "getStationHistoryRange": "1f2ee30f321e5da4",
-        "getStationInfo": "3c521515b6d1adf1",
-        "getAirportHistory": "547ef46a89564150",
-        "getForecast": "53606813932e023a",
-        "getCurrentConditions": "08322e9653fb3f4a",
-        "getHourlyForecast": "1831094e927334e9",
-        "getWeatherAlerts": "d9e28ef6ce487538",
-        "getAirportHistoryRange": "41212965f6af8bb9",
-        "getAirQuality": "f486e337417012ff",
-        "getPrecipitationForecast": "7c77e4fe2e51b3fe",
-        "listCat6Articles": "e74fa5931638ab4c",
-        "getCat6Article": "235feeebc2010a5c",
-        "getAlmanac": "f0c68e82005f57d5",
-        "signup": "e4c1477b2faa6fc1",
-        "confirmSignup": "66c654f1c8c08e14"
+        "searchLocations": "e380ae39d7d28f1a",
+        "findNearbyStations": "0bfcdd00cfb01c6b",
+        "getStationConditions": "9db1e07985a8991a",
+        "getStationHistory": "ba08e8571122ae30",
+        "getStationRecentDays": "74ab79aa247e54d4",
+        "getStationHistoryRange": "ecdbb45373fa02cc",
+        "getStationInfo": "53964dbad410c64c",
+        "getAirportHistory": "ac3c38c3a1c332ef",
+        "getForecast": "614033016e6d75e4",
+        "getCurrentConditions": "dbbc46e942fbc6b7",
+        "getHourlyForecast": "44485b3329acc0fd",
+        "getWeatherAlerts": "ce122f5f123be5ba",
+        "getAirportHistoryRange": "dba6477e73f5a846",
+        "getAirQuality": "12ac320169566353",
+        "getPrecipitationForecast": "e11c2378618e4dec",
+        "listCat6Articles": "5a5052472b893427",
+        "getCat6Article": "55f002291449d26f",
+        "listVideos": "6a4d581ba2168ccf",
+        "getAlmanac": "92104af33291f6ed",
+        "signup": "0bb3a8d89233bd3c",
+        "confirmSignup": "dcdca3bdf4d3428c"
       }
     },
     "providers.x": {

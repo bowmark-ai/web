@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: faaccf3b6c09d6c203017b69fb0ee9b4d937ea932e74ec9baa060ddde6f7c77c
-# 103 capabilities, 1108 providers, 7040 typed functions, 20 refused.
+# Manifest version: c71013d9fcff2bb5e164d4ff652d580111bd5f3728e45289558943864959909f
+# 103 capabilities, 1108 providers, 7041 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -106636,6 +106636,23 @@ class Prv_wunderground_WundergroundCat6Article_Out(TypedDict):
     body: str
     paragraphs: float
 
+class Prv_wunderground_WundergroundVideos_Out(TypedDict):
+    playlist: str | None
+    count: float
+    videos: list[Prv_wunderground_WundergroundVideos_Out_videos_item_Out]
+
+class Prv_wunderground_WundergroundVideos_Out_videos_item_Out(TypedDict):
+    slug: str | None
+    title: str
+    durationSeconds: float | None
+    duration: str | None
+    thumbnail: str | None
+    url: str | None
+    playbackUrl: str | None
+    description: str | None
+    publishedAt: str | None
+    featured: bool
+
 class Prv_wunderground_getAlmanac_options_In(TypedDict):
     date: NotRequired[str]
     units: NotRequired[Literal["imperial"] | Literal["metric"]]
@@ -163201,6 +163218,12 @@ class Prv_wunderground(Protocol):
         `getCat6Article("category-6-sets-its-sights-over-the-rainbow")` (a slug from
         listCat6Articles, or its URL): title, author, publish date, section and the body as
         plain paragraphs.
+        """
+
+    async def listVideos(self, /) -> Prv_wunderground_WundergroundVideos_Out:
+        """Weather Underground's weather videos — e.g. `listVideos()`: the featured video (with its
+        playback URL, description and date) and the playlist's other videos, each with title,
+        duration, thumbnail and page URL.
         """
 
     async def getAlmanac(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_getAlmanac_options_In, /) -> Prv_wunderground_WundergroundAlmanac_Out:
