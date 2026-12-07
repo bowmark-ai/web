@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,297 sites, generated 2026-12-07.
+# Every website Bowmark covers and the functions it has: 157,296 sites, generated 2026-12-07.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1594,7 +1594,6 @@
 = 83849339 listSections#a6449078 search#c036ef55 viewCategoriesForSection#e68cf208
 = 83879865 get_registration_link#f77bf0b5 lookup_microchip#dface521 start_found_pet_report#23a2ab55
 = 839c5ee7 get_credits#99a82ecf get_google_product#ad67d395 list_countries#7b040c79 list_states#d5969ec1 resolve_google_redirect#ee1be2dc scrape_bing#0d7e5873 scrape_bing_aimode#d3408d71 scrape_chatgpt#ce8c0bc5 scrape_gemini#39166f0d scrape_google#7af0a392 scrape_google_ai_mode#37e9537a scrape_google_news#62861952
-= 83c027aa getGame search
 = 83ec696f get_astronomy#39e71c38 get_conditions#6e2cedec get_history#e77df7de get_marine#5ed0a9cb get_observations#0be6dbb8 get_radar#156c1d39 get_tides#015b9899 get_weather#5ed0a9cb list_countries#a6449078 search_ports#7138edfe
 = 8439f9b0 battle_report#b3178a16 capsuleer_dossier#0110ce7a character_history#75562d44 coalition_graph#7b4e92fd compare#2cdb7390 doctrine_detect#39169659 dogma_eval#84db252d entity_kills#4b646d0b entity_overview#990fc2e0 entity_timeline#cedc24a5 entity_top#7a248124 expensive_losses#a44a0a2b find_battles#a715047d fit_compare#9f24c4c5 flies_with#e943110a global_pulse#f73cabd4 hunted_by#e943110a hunts_in#e943110a item_info#8787874d killmail#89043bc6 killmail_fitting#5da90bcd killmail_forensics#89043bc6 killmail_story#89043bc6 kills_with#b7eabc36 me_dossier#1e1053a3 me_flies_with#2978e233 me_hunted_by#2978e233 me_hunts_in#2978e233 me_kills#740104cf me_kills_with#e0273bff me_overview#1e1053a3 me_preys_on#2978e233 me_ships_used#7751cfab me_timeline#fb508a34 meta_pulse#38179d19 pilot_efficiency#769fdc70 preys_on#e943110a route_danger#7d40a17a search#786e594d ship_compare#566e284c ship_info#95298aef ships_used#0f0decb2 system_info#a26c2030 system_pulse#fca25d19 war_report#b1946d44
 = 843d0c5a get_place#2e19e1ec search_places#0489b858 show_place#2e19e1ec show_place_search#0489b858
@@ -2527,6 +2526,7 @@
 = d3ffc9c8 ab_test_significance#bd9cbb12 calculate_arr#bacc8287 calculate_arr_bridge#d46302ae calculate_churn#b4e8d337 calculate_nps#d10b34ed calculate_nrr#f54ea193 check_backlink#d0060996 check_badge#40f320ea check_launch_readiness#7f4e019d find_alternatives#c3627198 find_launch_directories#224acc4b get_launch_directory#b0550192 get_launch_weeks#a6449078 get_leaderboard#26044184 get_listing#72bcb90f get_offers#a6449078 get_submission_status#6c124662 markup_margin#b9f64573 recommend_launch_directories#3a41efc2 rule_of_40#4596ea03 search_listings#7439911f submit_project#5337c386 uptime_downtime#860d8907
 = d40e8228 ask_polars#720884fe
 = d41fea84 check_nhs_orthodontic_eligibility#67fe900f estimate_orthodontic_cost#bbaa5885 get_nhs_orthodontic_funding#2faa8cfe get_orthodontic_access_data#1978b76d get_orthodontic_cost_ranges#a6449078 how_to_get_an_orthodontic_quote#a6449078 request_orthodontic_quote#ba90d581 search_orthodontic_practices#14433689
+= d43a22c2 getArticle getGame getReview listNews listReviews search
 = d440771f compare_listings#874cbbc6 read_page#53c04a20 request_contact#b018cc8a search_agents#f07c66c3 search_listings#95ef1e15 search_projects#bb9a8fe3
 = d4486038 searchCommunities
 = d450decb compare_prices#735ca60f find_products#2bec92b0 refresh_prices#bd494078
@@ -93409,7 +93409,7 @@ iglooflowers.com	a9af6443
 igloosurfaces.com	bb34c1bd
 iglow.pk	bb34c1bd
 ign-joseph.com	bb34c1bd
-ign.com	83c027aa
+ign.com	d43a22c2
 igneous-products-inc.myshopify.com	a9af6443
 ignigma.myshopify.com	a9af6443
 ignite-arts-academy.myshopify.com	a9af6443
@@ -99067,7 +99067,6 @@ keepyourdaydream.myshopify.com	a9af6443
 keers-technologies.com	bb34c1bd
 keerthifashionstore.com	8b50d914
 keetuppublishing.myshopify.com	a9af6443
-kef.com	4479a458
 kefircn.com	bb34c1bd
 keforma.com	da39a3ee
 kegandesignjewelry.com	bb34c1bd
@@ -104619,6 +104618,7 @@ livwatches.com	37007769
 livways.com	da39a3ee
 livwell.co.za	bb34c1bd
 liya.ge	a9af6443
+liymc.com	da39a3ee
 liyoga.myshopify.com	a9af6443
 liz-on-call-designs.myshopify.com	a9af6443
 liz-willis-jewellery.myshopify.com	a9af6443
@@ -122024,7 +122024,6 @@ perfume24x7.com	da39a3ee
 perfumeandbliss.com	bb34c1bd
 perfumebays.com	bb34c1bd
 perfumebox.com	4479a458
-perfumeclearancecentre.com.au	4479a458
 perfumedirect.com	4479a458
 perfumegyaan.com	4479a458
 perfumenetwork.in	4479a458
@@ -124837,6 +124836,7 @@ pricklyprairiedesigns.myshopify.com	a9af6443
 pricon.co.in	bb34c1bd
 pride-of-india.myshopify.com	a9af6443
 prideamrhein.myshopify.com	a9af6443
+prideandpinion.com	da39a3ee
 pridecup.myshopify.com	a9af6443
 pridekitty.myshopify.com	a9af6443
 prideshop.co.nz	bb34c1bd
@@ -138902,7 +138902,6 @@ spartanunderwear.myshopify.com	a9af6443
 spartina449.com	37007769
 spartoo.be	3fef4aaa
 spartoo.cn	3fef4aaa
-spartoo.co.uk	3fef4aaa
 spartoo.com	3fef4aaa
 spartoo.cz	3fef4aaa
 spartoo.es	da39a3ee

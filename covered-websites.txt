@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 157,297 sites, generated 2026-12-07.
+# Every website Bowmark covers: 157,296 sites, generated 2026-12-07.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -90372,7 +90372,7 @@ iglooflowers.com	iglooflowers.com	10
 igloosurfaces.com	Igloo Surfaces	6
 iglow.pk	iGlow Cosmetics	6
 ign-joseph.com	IGN Joseph - Luxury Handmade Italian Clothing & Accessories	6
-ign.com	IGN	2
+ign.com	IGN	6
 igneous-products-inc.myshopify.com	Igneous Products Inc.	10
 ignigma.myshopify.com	ignigma Publishing LLC	10
 ignite-arts-academy.myshopify.com	Ignite Arts Academy	10
@@ -96030,7 +96030,6 @@ keepyourdaydream.myshopify.com	Keep Your Daydream	10
 keers-technologies.com	Keers Technologies	6
 keerthifashionstore.com	keerthifashionstore.com	14
 keetuppublishing.myshopify.com	Keetup Publishing House	10
-kef.com	kef.com	14
 kefircn.com	Kefir-China High Quality Filter Manufacturer	6
 keforma.com	keforma.com	14
 kegandesignjewelry.com	Custom & Personalized Jewelry: Unique Designs Crafted Just for You	6
@@ -101582,6 +101581,7 @@ livwatches.com	livwatches.com	16
 livways.com	livways.com	14
 livwell.co.za	Livwell	6
 liya.ge	LIYA.GE	10
+liymc.com	liymc.com	14
 liyoga.myshopify.com	LIYOGA公式サイト通販	10
 liz-on-call-designs.myshopify.com	Liz on Call Designs	10
 liz-willis-jewellery.myshopify.com	Liz Willis Jewellery	10
@@ -118987,7 +118987,6 @@ perfume24x7.com	perfume24x7.com	14
 perfumeandbliss.com	perfumeandbliss	6
 perfumebays.com	PerfumeBays	6
 perfumebox.com	perfumebox.com	14
-perfumeclearancecentre.com.au	perfumeclearancecentre.com.au	14
 perfumedirect.com	perfumedirect.com	14
 perfumegyaan.com	perfumegyaan.com	14
 perfumenetwork.in	perfumenetwork.in	14
@@ -121800,6 +121799,7 @@ pricklyprairiedesigns.myshopify.com	PricklyPrairieDesigns	10
 pricon.co.in	ISCON	6
 pride-of-india.myshopify.com	Pride Of India	10
 prideamrhein.myshopify.com	Pride am Rhein e.V.	10
+prideandpinion.com	prideandpinion.com	14
 pridecup.myshopify.com	Pridecup	10
 pridekitty.myshopify.com	Pride Kitty	10
 prideshop.co.nz	Pride Shop NZ	6
@@ -135865,7 +135865,6 @@ spartanunderwear.myshopify.com	HAVN	10
 spartina449.com	spartina449.com	16
 spartoo.be	spartoo.be	3
 spartoo.cn	spartoo.cn	3
-spartoo.co.uk	spartoo.co.uk	3
 spartoo.com	spartoo.com	3
 spartoo.cz	spartoo.cz	3
 spartoo.es	spartoo.es	3
@@ -151951,7 +151950,7 @@ vw1pgg-nf.myshopify.com	MERCH	10
 vwani.co.ke	Vwani	6
 vwshowcase.myshopify.com	vwshowcase	10
 vwt0ie-ic.myshopify.com	Stitches & Sweet Tea	10
-vwthemes.com	vwthemes.com	1
+vwthemes.com	vwthemes.com	14
 vwvanpartsdirect.co.uk	VW Van Parts Direct	6
 vwyqzy-6s.myshopify.com	Samuel Wilkinson shop	10
 vx-3.com	vx-3.com	14

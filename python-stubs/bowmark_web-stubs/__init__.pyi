@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 326855280faa1054b75287ac4df140dc47f770257a619e7ddc8fbf8ea346e4f2
-# 103 capabilities, 1107 providers, 7014 typed functions, 20 refused.
+# Manifest version: bdc264cd3aa3efc773ea676e4c982d33dd957e8809996188b1ee61b84cd3d05a
+# 103 capabilities, 1107 providers, 7018 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -49806,6 +49806,64 @@ class Prv_idme_IdmeOfferSearchRow_Out(TypedDict):
     storeSlug: str | None
     cashBack: str | None
     url: str
+
+class Prv_ign_IgnArticleArgs_In(TypedDict):
+    slug: str
+
+class Prv_ign_IgnArticle_Out(TypedDict):
+    id: str
+    type: str
+    title: str
+    subtitle: str | None
+    slug: str
+    url: str
+    excerpt: str | None
+    publishedAt: str | None
+    imageUrl: str | None
+    authors: list[str]
+    game: Prv_ign_IgnArticle_Out_game_u0_Out | None
+    score: float | None
+    updatedAt: str | None
+    text: str
+    review: Prv_ign_IgnArticle_Out_review_u0_Out | None
+
+class Prv_ign_IgnArticle_Out_game_u0_Out(TypedDict):
+    id: str
+    name: str | None
+    slug: str | None
+
+class Prv_ign_IgnArticle_Out_review_u0_Out(TypedDict):
+    score: float | None
+    scoreText: str | None
+    verdict: str | None
+    summary: str | None
+    editorsChoice: bool
+
+class Prv_ign_IgnNoArgs_In(TypedDict):
+    pass
+
+class Prv_ign_IgnFeed_Out(TypedDict):
+    total: float
+    items: list[Prv_ign_IgnArticleRow_Out]
+
+class Prv_ign_IgnArticleRow_Out(TypedDict):
+    id: str
+    type: str
+    title: str
+    subtitle: str | None
+    slug: str
+    url: str
+    excerpt: str | None
+    publishedAt: str | None
+    imageUrl: str | None
+    authors: list[str]
+    game: Prv_ign_IgnArticleRow_Out_game_u0_Out | None
+    score: float | None
+
+class Prv_ign_IgnArticleRow_Out_game_u0_Out(TypedDict):
+    id: str
+    name: str | None
+    slug: str | None
 
 class Prv_ign_IgnSearchArgs_In(TypedDict):
     query: str
@@ -135353,6 +135411,22 @@ class Prv_ign(Protocol):
     scores, reviews, news, upcoming releases, wiki guides and maps, videos, Playlist lists;
     the caller's Playlist library, lists and reviews.
     """
+
+    async def getArticle(self, args: Prv_ign_IgnArticleArgs_In, /) -> Prv_ign_IgnArticle_Out:
+        """Reads any IGN article (/articles/<slug>): headline, authors, publish date, tagged game
+        and body text; carries the review block when the article is a review.
+        """
+
+    async def getReview(self, args: Prv_ign_IgnArticleArgs_In, /) -> Prv_ign_IgnArticle_Out:
+        """Reads one IGN review (/articles/<slug>): score, score label, verdict, summary, reviewer,
+        publish date and body text.
+        """
+
+    async def listReviews(self, args: Prv_ign_IgnNoArgs_In, /) -> Prv_ign_IgnFeed_Out:
+        """Lists IGN's ten latest reviews with score, excerpt, game and link, newest first."""
+
+    async def listNews(self, args: Prv_ign_IgnNoArgs_In, /) -> Prv_ign_IgnFeed_Out:
+        """Lists IGN's ten latest news stories with excerpt, authors, game and link, newest first."""
 
     async def search(self, args: Prv_ign_IgnSearchArgs_In, /) -> Prv_ign_IgnSearchResult_Out:
         """Searches IGN across games, movies, shows, news, reviews, wiki guides and videos and

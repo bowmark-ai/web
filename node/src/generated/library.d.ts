@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 326855280faa1054b75287ac4df140dc47f770257a619e7ddc8fbf8ea346e4f2
-// 103 capabilities, 1107 providers, 7042 typed functions, 20 refused.
+// Manifest version: bdc264cd3aa3efc773ea676e4c982d33dd957e8809996188b1ee61b84cd3d05a
+// 103 capabilities, 1107 providers, 7046 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -76522,12 +76522,76 @@ interface IgnSearchResult {
   hits: IgnSearchHit[];
 }
 
+interface IgnArticleRow {
+  id: string;
+  type: string; // "Article" | "Video" ...
+  title: string;
+  subtitle: string | null;
+  slug: string; // Feed to getArticle / getReview
+  url: string;
+  excerpt: string | null;
+  publishedAt: string | null; // ISO time
+  imageUrl: string | null;
+  authors: string[];
+  game: { id: string; name: string | null; slug: string | null } | null;
+  score: number | null; // IGN review score, null unless a review
+}
+
+interface IgnArticle {
+  id: string;
+  type: string; // "Article" | "Video" ...
+  title: string;
+  subtitle: string | null;
+  slug: string; // Feed to getArticle / getReview
+  url: string;
+  excerpt: string | null;
+  publishedAt: string | null; // ISO time
+  imageUrl: string | null;
+  authors: string[];
+  game: { id: string; name: string | null; slug: string | null } | null;
+  score: number | null; // IGN review score, null unless a review
+  updatedAt: string | null;
+  text: string; // Body as plain text, paragraphs separated by a blank line
+  review: { score: number | null; scoreText: string | null; verdict: string | null; summary: string | null; editorsChoice: boolean } | null;
+}
+
+interface IgnFeed {
+  total: number; // Items IGN has in the feed overall
+  items: IgnArticleRow[];
+}
+
+interface IgnArticleArgs {
+  slug: string;
+}
+
+interface IgnNoArgs {
+
+}
+
   /**
    * IGN video game and entertainment coverage: search, game pages with review and community
    * scores, reviews, news, upcoming releases, wiki guides and maps, videos, Playlist lists; the
    * caller's Playlist library, lists and reviews.
    */
   interface Unit {
+    /**
+     * Reads any IGN article (/articles/<slug>): headline, authors, publish date, tagged game and
+     * body text; carries the review block when the article is a review.
+     */
+    getArticle(args: IgnArticleArgs): Promise<IgnArticle>;
+
+    /**
+     * Reads one IGN review (/articles/<slug>): score, score label, verdict, summary, reviewer,
+     * publish date and body text.
+     */
+    getReview(args: IgnArticleArgs): Promise<IgnArticle>;
+
+    /** Lists IGN's ten latest reviews with score, excerpt, game and link, newest first. */
+    listReviews(args: IgnNoArgs): Promise<IgnFeed>;
+
+    /** Lists IGN's ten latest news stories with excerpt, authors, game and link, newest first. */
+    listNews(args: IgnNoArgs): Promise<IgnFeed>;
+
     /**
      * Searches IGN across games, movies, shows, news, reviews, wiki guides and videos and returns
      * typed hits with slugs and URLs.

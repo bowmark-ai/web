@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 326855280faa1054b75287ac4df140dc47f770257a619e7ddc8fbf8ea346e4f2
-// 7014 checked, 20 unchecked.
+// Manifest version: bdc264cd3aa3efc773ea676e4c982d33dd957e8809996188b1ee61b84cd3d05a
+// 7018 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "326855280faa1054b75287ac4df140dc47f770257a619e7ddc8fbf8ea346e4f2",
+  "version": "bdc264cd3aa3efc773ea676e4c982d33dd957e8809996188b1ee61b84cd3d05a",
   "units": {
     "address_validation": {
       "defs": {
@@ -104976,6 +104976,18 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.ign": {
       "defs": {
+        "IgnArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "IgnGameArgs": {
           "k": "object",
           "props": [
@@ -104987,6 +104999,10 @@ export const VALIDATORS: ValidatorTable = {
               "optional": false
             }
           ]
+        },
+        "IgnNoArgs": {
+          "k": "object",
+          "props": []
         },
         "IgnSearchArgs": {
           "k": "object",
@@ -105002,6 +105018,46 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnArticleArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getReview": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnArticleArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listReviews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnNoArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listNews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnNoArgs"
+            },
+            "optional": false
+          }
+        ],
         "search": [
           {
             "name": "args",
@@ -105024,8 +105080,12 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "2f7f10dee6feca26",
-        "getGame": "d5f89600f6c63a88"
+        "getArticle": "9301cedb0fd45bc7",
+        "getReview": "9301cedb0fd45bc7",
+        "listReviews": "78da4601abbb0512",
+        "listNews": "78da4601abbb0512",
+        "search": "f9a26b6bbbe09f03",
+        "getGame": "d4b7f1643bf12838"
       }
     },
     "providers.ihg": {
