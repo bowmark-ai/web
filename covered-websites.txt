@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 157,251 sites, generated 2026-12-07.
+# Every website Bowmark covers: 157,254 sites, generated 2026-12-07.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -44097,7 +44097,7 @@ abeerkayani.com	Abeer Kayani	6
 abeewhipzz.myshopify.com	Abeewhipzz	10
 abejainc.com	abejainc.com	10
 abeleartdesign.myshopify.com	Bettina Abele Art & Design	10
-abelini.com	abelini.com	16
+abelini.com	abelini.com	1
 abelini.com.au	abelini.com.au	14
 abella-eyewear.myshopify.com	Abella Eyewear	10
 abenaqui-cc-professional-shop.myshopify.com	Abenaqui CC Professional Shop	10
@@ -61559,7 +61559,7 @@ central-smith-ice-cream.myshopify.com	Central Smith Ice Cream	10
 central-wines.myshopify.com	Central Wines	10
 central.com.ph	Centralbooks	6
 centrala-cafe-shop.myshopify.com	Centrala Cafe & Shop	10
-centralbanks.app	centralbanks.app	43
+centralbanks.app	centralbanks.app	47
 centralcitychorus.myshopify.com	Central City Chorus	10
 centraldistrictscricket.myshopify.com	Central Districts Cricket	10
 centralfurniturechino.com	centralfurniturechino.com	14
@@ -62685,6 +62685,7 @@ choominaturals.com	Choomi Naturals	6
 choose-a-brick.com	www.choose-a-brick.com	24
 choose-evolution.myshopify.com	Choose Evolution Coaching Solutions	10
 choose-joy-spread-love-be-awesome.myshopify.com	Choose Joy. Spread Love. Be Awesome	10
+chooseataxpreparer.com	chooseataxpreparer.com	6
 choosebase.jp	choosebase.jp	14
 choosehelp.com	choosehelp.com	9
 chooselovemerchandise.myshopify.com	Choose Love	10
@@ -65883,6 +65884,7 @@ crackedpolish.com	crackedpolish.com	14
 crackerjackcrafts.myshopify.com	Crackerjack Contemporary Crafts	10
 craco.com.ar	craco.com.ar	8
 cradiac.com	cradiac.com	1
+cradle.app	cradle.app	14
 cradlednz.myshopify.com	Cradled	10
 cradleoffilth.com	cradleoffilth.com	10
 crae-home.myshopify.com	crae.	10
@@ -81791,7 +81793,7 @@ gebnegozionline.com	gebnegozionline.com	14
 geborgengebunden.myshopify.com	Geborgen Gebunden	10
 gebotools.gr	gebotools.gr	14
 gebotools.it	gebotools.it	14
-gebotools.ro	gebotools.ro	1
+gebotools.ro	gebotools.ro	14
 gebrueder-goetz.de	gebrueder-goetz.de	14
 gec-store.myshopify.com	GreenEarth Cleaning Store	10
 gecarco.myshopify.com	GECARCO - Geeraerd's Car Company	10
@@ -93839,6 +93841,7 @@ jimpescott.com	Jim Pescott Artist	6
 jimrussellart.myshopify.com	Jim Russell Art	10
 jims-machineworkx.myshopify.com	Jim's Machineworx	10
 jimsflyco.com	JimsFlyCo	6
+jimshore.com	jimshore.com	14
 jimsnookstudio.myshopify.com	Jim Snook Studio	10
 jimsspaghetti.myshopify.com	Jim's Steak and Spaghetti	10
 jimswings.myshopify.com	Jim's Wings	10
@@ -114375,7 +114378,7 @@ nuudcare.com	EN nuud | fresh armpits worldwide	10
 nuuk.in	nuuk.in	14
 nuunlife.com	nuunlife.com	14
 nuunlife.myshopify.com	Nuun Hydration	10
-nuuuuuut.com	nuuuuuut.com	12
+nuuuuuut.com	nuuuuuut.com	13
 nuvanis.in	nuvanis.in	14
 nuvari.pk	nuvari.pk	14
 nuvelloia.com	nuvelloia.com	14
@@ -114471,7 +114474,7 @@ nyotaimoritokyo.myshopify.com	nyotaimoritokyo	8
 nypartyrentalsllc.com	Party Rentals NYC New York Party Rentals LLC	6
 nypartyworks.com	New York Party Rentals & Entertainment in Suffolk County, NY	6
 nypd.com	NYPD.COM	6
-nypost.com	New York Post	24
+nypost.com	New York Post	27
 nyrb.com	nyrb.com	14
 nysaes-bookstore.myshopify.com	NYSAES Bookstore	10
 nyshowplace.com	nyshowplace.com	14
@@ -115069,6 +115072,7 @@ oio-clothing.myshopify.com	OiO Clothing	10
 oioi.com.au	oioi.com.au	14
 oipolloi.com	oipolloi.com	14
 oiselle.com	oiselle.com	14
+oiselle.mom	oiselle.mom	14
 oishii-berry.myshopify.com	Oishii	10
 oishiiseinikuten.myshopify.com	おいしい精肉店｜Official Online Store	10
 oito-atelier.myshopify.com	Oito.Atelier	10
@@ -125024,7 +125028,6 @@ redsuncollectables.com	redsuncollectables.com	16
 redtailparagliding.com	Red Tail Paragliding	6
 redtape.com	redtape.com	14
 redtigercam.com	redtigercam.com	14
-redtoolstore.com	redtoolstore.com	14
 redtrack.io	redtrack.io	53
 reducations.myshopify.com	Reducations	10
 reducedtoclearonline.co.nz	reducedtoclearonline.co.nz	1
@@ -150291,7 +150294,6 @@ velvetmusic.nl	velvetmusic.nl	14
 velvetpuffslounge.myshopify.com	VelvetPuffslounge	10
 velvetqueen.co.uk	Velvetqueen.co.uk	6
 velvetvino.myshopify.com	Velvetvino Asia	10
-velvetvog.com	velvetvog.com	1
 velvetvowsbookstore.myshopify.com	Velvet Vows	10
 velvety-sole-boutique.myshopify.com	Velvety Sole Boutique	10
 velvil.com	Velvil.com	10
@@ -150666,6 +150668,7 @@ vianney.cr	vianney.cr	14
 vianney.mx	vianney.mx	14
 viasox.com	viasox.com	14
 viaterragear.com	viaterragear.com	14
+viatomtech.com	viatomtech.com	10
 viatravelers.com	viatravelers.com	2
 viauno.com.br	viauno.com.br	14
 viaunochile.cl	viaunochile.cl	1

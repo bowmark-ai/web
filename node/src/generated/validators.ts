@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 0e9510a02252e0b4278a913454dbece28ffa5f554d7f4fe0567cbedf021b1eac
-// 7083 checked, 20 unchecked.
+// Manifest version: 788eed24f5898390bf022f0d03d290fb19138d4c1486ec5cefab959f0c2b6229
+// 7086 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "0e9510a02252e0b4278a913454dbece28ffa5f554d7f4fe0567cbedf021b1eac",
+  "version": "788eed24f5898390bf022f0d03d290fb19138d4c1486ec5cefab959f0c2b6229",
   "units": {
     "address_validation": {
       "defs": {
@@ -145663,6 +145663,93 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "NypostNewsletterArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "newsletter",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "subscribed",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "NypostProfileUpdateArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "fullName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "firstName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "lastName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "bio",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "location",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "gender",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "ageGroup",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "onboarded",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "privateProfile",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        },
         "SearchArticlesArgs": {
           "k": "object",
           "props": [
@@ -145678,6 +145765,76 @@ export const VALIDATORS: ValidatorTable = {
       },
       "functions": {
         "getMyProfile": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "listMyNewsletters": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "setNewsletterSubscription": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "NypostNewsletterArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "updateMyProfile": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "NypostProfileUpdateArgs"
+            },
+            "optional": false
+          },
           {
             "name": "opts",
             "schema": {
@@ -145782,20 +145939,23 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getMyProfile": "84ae9d21030c5832",
-        "listHeadlines": "9cc23f33df702045",
-        "getArticle": "9a75c229b9d7790e",
-        "searchArticles": "7b9c5697d7e45d54",
-        "listSectionArticles": "35fd833380b4b868",
-        "listSections": "769bb8b239bb2317",
-        "listLatestArticles": "a6e87d140d3e729c",
-        "getAuthor": "aa3d909932c1188f",
-        "listVideos": "ea4e95659d66c7b6",
-        "listPodcasts": "5253c41cd2d4625f",
-        "listGames": "67f7101fe3a717e7",
-        "getCrossword": "c3739b6107337732",
-        "getArticleComments": "a518a1438ea26005",
-        "getHoroscope": "5f671519d0fb9e27"
+        "getMyProfile": "bc65b753427eb95d",
+        "listMyNewsletters": "59908bd323d6f1bf",
+        "setNewsletterSubscription": "cc9101f273ca5b1d",
+        "updateMyProfile": "39a847adbc052e9c",
+        "listHeadlines": "dab4cf600c653566",
+        "getArticle": "2d95c59959addbf0",
+        "searchArticles": "39f578dfadc76912",
+        "listSectionArticles": "9aaab794e8c2ae30",
+        "listSections": "1930867e91a24ff1",
+        "listLatestArticles": "a85e4f360f628af5",
+        "getAuthor": "cf04070e4fcaeec8",
+        "listVideos": "cef1e97f8bc35f05",
+        "listPodcasts": "be7162c338024e8d",
+        "listGames": "e515c4a752fad046",
+        "getCrossword": "45396669fc1d775b",
+        "getArticleComments": "38e7b78cb07fee09",
+        "getHoroscope": "ce7e919c4c9f1e37"
       }
     },
     "providers.nfa_futures_org": {

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,251 sites, generated 2026-12-07.
+# Every website Bowmark covers and the functions it has: 157,254 sites, generated 2026-12-07.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1631,6 +1631,7 @@
 = 872d6edf add_to_cart#7f106a65 confirm_order#0c17390b get_cart#a95f5222 get_checkout_profile#a95f5222 get_my_construction#3867e015 get_my_order#2734f8f9 get_product#72c7a5d6 list_attributes#a95f5222 list_categories#6570149e list_my_constructions#bd80a39c list_my_favorites#b6d7e16d list_my_feedback#b70bd147 list_my_orders#c488dc90 list_my_viewed_products#b6d7e16d list_variations#ba227ad3 prepare_checkout#936a56d7 search_np_cities#16eb7c06 search_np_warehouses#5e40a54e search_products#360ffd4f update_cart_item#978673c8
 = 873978df cat_name#a6449078 listing_details#91f2a92c listing_rates#bad1baad mcp_guide#a6449078 stays_search#227ab1a0
 = 87528653 find_fliplet_case_studies#447cd756 find_fliplet_solution_pages#4ef35646 get_fliplet_commercial_path#42e90a91 get_fliplet_page#d2222b88 search_fliplet_site#6807d889
+= 875b0b12 addToCart getArticle getArticleComments getAuthor getCart getCollection getCrossword getHoroscope getMyProfile getProduct getProducts getSetEvidence listCollections listGames listHeadlines listLatestArticles listMyNewsletters listPodcasts listProducts listSectionArticles listSections listVideos resolveProductUrl search searchArticles setNewsletterSubscription updateMyProfile
 = 87692506 mb_create_post#d13bfd60 mb_delete_post#89e54287 mb_find_post#e909220f mb_get_posts#f33659cf mb_list_channels#90b5eba1
 = 876c1a6c query_docs_filesystem_prefect#1c279d62 search_prefect#58af85d0 submit_feedback#7fd329e5
 = 87780a37 find_commission_listings#80c61142 get_artist#04b5138f search_artists#71621603 search_artwork#2db64a63 search_characters#8516ade4 search_locations#de57bb45 search_species#9e3af502 search_tags#ee88b38c similar_artwork#d97f0087 site_stats#d9873742
@@ -2308,7 +2309,6 @@
 = bef3a33d fetch_generic_url_content#04e31334 fetch_mcp_documentation#fe90370d search_mcp_code#03b5e6b7 search_mcp_documentation#ddd644e2
 = bf132808 start_free_trial#0d2f3388
 = bf3237c8 cdp_get_page#521553ce cdp_search#1d3516ab
-= bf5e80d9 addToCart getArticle getArticleComments getAuthor getCart getCollection getCrossword getHoroscope getMyProfile getProduct getProducts getSetEvidence listCollections listGames listHeadlines listLatestArticles listPodcasts listProducts listSectionArticles listSections listVideos resolveProductUrl search searchArticles
 = bf6baa24 get_latest_news_articles#1c7d711e get_news_article_details#e6efa4e8 get_today_summary#a6449078 get_top_news_articles#bb3f91cb get_top_referrers#3b37d8d3 get_top_trains#af27a3db get_website_overview#18ec1ccd
 = bf6c39eb experience_availability#246aee83 experience_details#666b2775 list_tags#a6449078 render_activity_tiles#818e54ad search_experiences#21869ed1 search_regions#74b2a8dd
 = bf7ea6d3 asn_classify_check#11892af7 asn_evidence#c390adbb asn_lookup#01cc1c3a asn_reputation#d8e54568 asn_search#5a27884b asn_sweep_probe#55c4103e blocking_advice#081cde22 dataset_status#99a82ecf ip_context#8a811320 ip_triage#28edd7c2 ip_triage_bulk#b744184e irr_as_set#a7f4d67f irr_as_set_prefixes#9ab5c50b irr_prefix#e567bf57 prefix_lookup#e011c2d7 prefix_routing#bf25baad rpki_asn#05361eed rpki_validate#16964c5e threat_intel#68b47590
@@ -65725,6 +65725,7 @@ choominaturals.com	bb34c1bd
 choose-a-brick.com	b1550f0a
 choose-evolution.myshopify.com	a9af6443
 choose-joy-spread-love-be-awesome.myshopify.com	a9af6443
+chooseataxpreparer.com	da39a3ee
 choosebase.jp	4479a458
 choosehelp.com	22df9f45
 chooselovemerchandise.myshopify.com	a9af6443
@@ -68923,6 +68924,7 @@ crackedpolish.com	4479a458
 crackerjackcrafts.myshopify.com	a9af6443
 craco.com.ar	794b8973
 cradiac.com	da39a3ee
+cradle.app	4479a458
 cradlednz.myshopify.com	a9af6443
 cradleoffilth.com	685e74a3
 crae-home.myshopify.com	a9af6443
@@ -96879,6 +96881,7 @@ jimpescott.com	bb34c1bd
 jimrussellart.myshopify.com	a9af6443
 jims-machineworkx.myshopify.com	a9af6443
 jimsflyco.com	bb34c1bd
+jimshore.com	4479a458
 jimsnookstudio.myshopify.com	a9af6443
 jimsspaghetti.myshopify.com	a9af6443
 jimswings.myshopify.com	a9af6443
@@ -117511,7 +117514,7 @@ nyotaimoritokyo.myshopify.com	61e64875
 nypartyrentalsllc.com	bb34c1bd
 nypartyworks.com	bb34c1bd
 nypd.com	bb34c1bd
-nypost.com	bf5e80d9
+nypost.com	875b0b12
 nyrb.com	4479a458
 nysaes-bookstore.myshopify.com	a9af6443
 nyshowplace.com	da39a3ee
@@ -118109,6 +118112,7 @@ oio-clothing.myshopify.com	a9af6443
 oioi.com.au	4479a458
 oipolloi.com	4479a458
 oiselle.com	4479a458
+oiselle.mom	4479a458
 oishii-berry.myshopify.com	a9af6443
 oishiiseinikuten.myshopify.com	a9af6443
 oito-atelier.myshopify.com	a9af6443
@@ -128064,7 +128068,6 @@ redsuncollectables.com	da39a3ee
 redtailparagliding.com	bb34c1bd
 redtape.com	4479a458
 redtigercam.com	4479a458
-redtoolstore.com	da39a3ee
 redtrack.io	95616a85
 reducations.myshopify.com	a9af6443
 reducedtoclearonline.co.nz	4479a458
@@ -153331,7 +153334,6 @@ velvetmusic.nl	4479a458
 velvetpuffslounge.myshopify.com	a9af6443
 velvetqueen.co.uk	bb34c1bd
 velvetvino.myshopify.com	a9af6443
-velvetvog.com	da39a3ee
 velvetvowsbookstore.myshopify.com	a9af6443
 velvety-sole-boutique.myshopify.com	a9af6443
 velvil.com	a9af6443
@@ -153706,6 +153708,7 @@ vianney.cr	da39a3ee
 vianney.mx	da39a3ee
 viasox.com	4479a458
 viaterragear.com	4479a458
+viatomtech.com	da39a3ee
 viatravelers.com	da39a3ee
 viauno.com.br	da39a3ee
 viaunochile.cl	da39a3ee

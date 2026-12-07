@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 0e9510a02252e0b4278a913454dbece28ffa5f554d7f4fe0567cbedf021b1eac
-# 103 capabilities, 1118 providers, 7083 typed functions, 20 refused.
+# Manifest version: 788eed24f5898390bf022f0d03d290fb19138d4c1486ec5cefab959f0c2b6229
+# 103 capabilities, 1118 providers, 7086 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -66967,6 +66967,33 @@ class Prv_newyorkpost_NypostMyProfile_Out(TypedDict):
     onboarded: bool
     privateProfile: bool
     signedInWith: list[str]
+
+class Prv_newyorkpost_NypostNewsletters_Out(TypedDict):
+    newsletters: list[Prv_newyorkpost_NypostNewsletter_Out]
+
+class Prv_newyorkpost_NypostNewsletter_Out(TypedDict):
+    id: str
+    title: str
+    subscribed: bool
+
+class Prv_newyorkpost_NypostNewsletterArgs_In(TypedDict):
+    newsletter: str
+    subscribed: bool
+
+class Prv_newyorkpost_NypostProfileUpdateArgs_In(TypedDict):
+    fullName: NotRequired[str]
+    firstName: NotRequired[str]
+    lastName: NotRequired[str]
+    bio: NotRequired[str]
+    location: NotRequired[str]
+    gender: NotRequired[str]
+    ageGroup: NotRequired[str]
+    onboarded: NotRequired[bool]
+    privateProfile: NotRequired[bool]
+
+class Prv_newyorkpost_NypostProfileUpdate_Out(TypedDict):
+    updated: Literal[True]
+    fields: list[str]
 
 class Prv_newyorkpost_NypostHeadlines_Out(TypedDict):
     headlines: list[Prv_newyorkpost_NypostStory_Out]
@@ -145083,6 +145110,15 @@ class Prv_newyorkpost(Protocol):
 
     async def getMyProfile(self, opts: ConnectionOption | None = None, /) -> Prv_newyorkpost_NypostMyProfile_Out:
         """The signed-in account's profile: its name fields and the email on the account."""
+
+    async def listMyNewsletters(self, opts: ConnectionOption | None = None, /) -> Prv_newyorkpost_NypostNewsletters_Out:
+        """Lists the New York Post newsletters and which ones the signed-in account receives."""
+
+    async def setNewsletterSubscription(self, args: Prv_newyorkpost_NypostNewsletterArgs_In, opts: ConnectionOption | None = None, /) -> Prv_newyorkpost_NypostNewsletter_Out:
+        """Subscribes or unsubscribes the signed-in account from one New York Post newsletter."""
+
+    async def updateMyProfile(self, args: Prv_newyorkpost_NypostProfileUpdateArgs_In, opts: ConnectionOption | None = None, /) -> Prv_newyorkpost_NypostProfileUpdate_Out:
+        """Changes fields on the signed-in account's own New York Post profile."""
 
     async def listHeadlines(self, /) -> Prv_newyorkpost_NypostHeadlines_Out:
         """The headlines the nypost.com homepage leads with: title, URL, section, byline and time,

@@ -7,6 +7,106 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.82.0 (2026-12-07)
+
+**Websites**
+
+- +53 websites, +610 functions, -22 websites, -172 functions. 157,254 websites and 1,577,700 functions in all.
+
+Added:
+
+- 42 websites, functions not listed yet:
+  - afterlight.co
+  - asonjewelry.com
+  - beerhunter.co.uk
+  - bigcanvasartprints.com
+  - binaandbino.com
+  - chooseataxpreparer.com
+  - divan.by
+  - englishteastore.com
+  - farmacia24.com
+  - formulatorsampleshop.com
+  - foundrlist.com
+  - fragaholic.in
+  - gnomowear.cl
+  - grabgobags.com
+  - guavaskin.com
+  - healthcompany.co
+  - healthfarmnutrition.com
+  - hemiblurr.com
+  - hippoblue.com.au
+  - homeschoolinthewoods.com
+  - iplantbased.ae
+  - katemcenroeny.com
+  - lolabeauty.com
+  - masterpiecesinc.com
+  - maupets.com
+  - modaz.co.uk
+  - netmantosfc.com
+  - nutterie.com
+  - play-ascend.com
+  - purauto.com
+  - qrl.ro
+  - redsuncollectables.com
+  - revitalash.com
+  - somewhereofficial.com
+  - speechify.ai
+  - stikwood.com
+  - subtel.dk
+  - thewoodveneerhub.co.uk
+  - vetopia.com.hk
+  - viatomtech.com
+  - viberate.com
+  - voslee.com
+- 4 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - cradle.app
+  - jimshore.com
+  - oiselle.mom
+  - trustico.com
+- smartis.bi: `crm_custom_field_get_list`, `crm_custom_field_groups_get`, `reports_get_ads`, `reports_get_campaigns`, `reports_get_channels`, `reports_get_filters`, `reports_get_filters_options`, `reports_get_groupings`, `reports_get_keywords`, `reports_get_model_attributions`, `reports_get_placements`, `reports_get_report`, `smartis_metrics_get_list`, `smartis_projects_get_list`, `smartis_sites_get_list`
+- hyatt.com: `findHotels`, `getAwardChart`, `getHotelDetails`
+- spartoo.co.uk: `get_product`, `list_filters`, `search_products`
+- powerball.com: `getDraw`, `getJackpot`, `listDraws`
+- lemlist.com: `getLead`, `listCampaigns`
+- fandango.com: `getShowtimes`, `listMoviesInTheaters`, `searchMovies`
+- petco.com: `searchProducts`
+
+Changed:
+
+- nypost.com: added `getMyProfile`, `listMyNewsletters`, `setNewsletterSubscription`, `updateMyProfile`
+- pixabay.com: added `listMediaComments`
+- gisou.com: removed `search_shop_policies_and_faqs`
+
+Removed:
+
+- 9 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - cosori.com
+  - dressmezee.com
+  - ferruccicomfort.net
+  - gamersdream.shop
+  - glyderapparel.com
+  - greatbharatspares.com
+  - naturya.com
+  - uscargocontrol.com
+  - xbloom.com
+- 5 websites, functions not listed yet:
+  - cars-data.com
+  - cibo.hk
+  - cmfpu.com
+  - redtoolstore.com
+  - velvetvog.com
+- 2 websites, each with `search_shop_policies_and_faqs`:
+  - irresistibleme.com
+  - nido-magico.it
+- laminat-shop24.com: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+- chargebig.com: `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`
+- loqal.com.br: `check_coverage`, `compare_providers`, `estimate_job`, `estimate_price`, `find_providers`, `get_provider`, `get_request`, `list_categories`, `rate_service`, `search_demand`, `search_services`
+- lianlianpay.com: `close_payment`, `confirm_bankcard_payment`, `create_payment`, `query_payment`
+- remediumfarm.ro: `search_products`
+- xxl.se: `search.execute`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.81.0 (2026-12-07)
 
 **Websites**

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 0e9510a02252e0b4278a913454dbece28ffa5f554d7f4fe0567cbedf021b1eac
-// 103 capabilities, 1118 providers, 7111 typed functions, 20 refused.
+// Manifest version: 788eed24f5898390bf022f0d03d290fb19138d4c1486ec5cefab959f0c2b6229
+// 103 capabilities, 1118 providers, 7114 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -102768,6 +102768,38 @@ interface NypostMyProfile {
   signedInWith: string[]; // Social sign-ins linked to the account: any of "google", "facebook", "apple".
 }
 
+interface NypostNewsletter {
+  id: string;
+  title: string;
+  subscribed: boolean;
+}
+
+interface NypostNewsletters {
+  newsletters: NypostNewsletter[];
+}
+
+interface NypostNewsletterArgs {
+  newsletter: string;
+  subscribed: boolean;
+}
+
+interface NypostProfileUpdateArgs {
+  fullName?: string;
+  firstName?: string;
+  lastName?: string;
+  bio?: string;
+  location?: string;
+  gender?: string;
+  ageGroup?: string;
+  onboarded?: boolean;
+  privateProfile?: boolean;
+}
+
+interface NypostProfileUpdate {
+  updated: true;
+  fields: string[];
+}
+
 interface NypostStory {
   title: string;
   url: string;
@@ -102966,6 +102998,15 @@ interface ListVideosArgs {
   interface Unit {
     /** The signed-in account's profile: its name fields and the email on the account. */
     getMyProfile(opts?: ConnectionOption): Promise<NypostMyProfile>;
+
+    /** Lists the New York Post newsletters and which ones the signed-in account receives. */
+    listMyNewsletters(opts?: ConnectionOption): Promise<NypostNewsletters>;
+
+    /** Subscribes or unsubscribes the signed-in account from one New York Post newsletter. */
+    setNewsletterSubscription(args: NypostNewsletterArgs, opts?: ConnectionOption): Promise<NypostNewsletter>;
+
+    /** Changes fields on the signed-in account's own New York Post profile. */
+    updateMyProfile(args: NypostProfileUpdateArgs, opts?: ConnectionOption): Promise<NypostProfileUpdate>;
 
     /**
      * The headlines the nypost.com homepage leads with: title, URL, section, byline and time, in
