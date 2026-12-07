@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,281 sites, generated 2026-12-07.
+# Every website Bowmark covers and the functions it has: 157,280 sites, generated 2026-12-07.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1954,6 +1954,7 @@
 = a0e0a9c7 check_availability#c63036bb create_booking_checkout#e236b86e create_inquiry#3ee341b7 find_places#3c2f6beb get_booking_status#708c8598 get_item_detail#077a2d13 list_destinations#a6449078 search_catalog#436d9ece submit_passengers#4884566b
 = a0e2d26c disponibilites_nouveau_patient#b2d7cd0a rechercher_kines#d91e31a6 rechercher_kines_autour#2a095ebd
 = a0ef7662 adicionar_implementacao_pizza#3a7ecaea adicionar_sabor_pizza#8bd2f8c5 adicionar_tamanho_pizza#f00b17b0 atualizar_complementos_pizza#975c93b3 atualizar_produto#6b5e2b95 buscar_imagem_produto#d067985d buscar_prompt#85fa52a1 buscar_prompts#384fb203 checar_usuario#094917a3 criar_categoria#78394bdf criar_produto#a8b22409 criar_usuario#162a514c criar_usuario_anual_credito#e13a2741 criar_usuario_anual_pix#e13a2741 liberacao_emergencial#f6927d35 listar_categorias#dd7ca389 listar_categorias_imagens#99a82ecf listar_imagens_por_categoria#8c103ead listar_pizzas_complementos#c2b5d097 listar_produtos#45be8316 listar_prompts#6ed8c742 menu_busca_imagens_buscar_prompt#4534e647 menu_busca_imagens_buscar_prompts#45f6ec88 menu_busca_imagens_listar_prompts#33d92bd1 menu_listagem_buscar_prompt#2af16c2a menu_listagem_buscar_prompts#5b0d5c26 menu_listagem_listar_prompts#2696cd0a menu_orquestrador_buscar_prompt#932bb032 menu_orquestrador_buscar_prompts#5e35e4dc menu_orquestrador_listar_prompts#ffdc985a menu_produtos_padrao_buscar_prompt#57c9ff51 menu_produtos_padrao_buscar_prompts#d337ff29 menu_produtos_padrao_listar_prompts#239fa2ae menu_produtos_pizza_buscar_prompt#e5f4e71d menu_produtos_pizza_buscar_prompts#a7ced6e8 menu_produtos_pizza_listar_prompts#81fce056 menu_web_crawler_buscar_prompt#7b466fa8 menu_web_crawler_buscar_prompts#79ccaabe menu_web_crawler_listar_prompts#a8ffb8ff registrar_tokens#e40097df verificar_pagamento#d3fc0484
+= a1105ce3 getArticle getGame getReview getWiki getWikiPage listNews listReviews listUpcomingReleases search
 = a1360dc7 create_support_ticket#5aa57a96 get_article#0c12f2f5 get_article_feedback#8afd9573 get_categories#5966bae8 get_faqs#dea5f969 get_full_faqs#1aa99367 get_knowledge_metrics_external#eaaad227 get_knowledge_metrics_internal#804af39f get_livechat_metrics#2fe9b0c2 get_metrics_dashboard#5966bae8 get_user_metrics#81f8a2e2 get_webhook_metrics#81f8a2e2 list_application_keys#c0bc6a40 list_channels#5966bae8 list_skills#5966bae8 list_support_tickets#6fe28ca1 list_support_topics#5966bae8 search_articles#3617c232
 = a144067b copy_food_entries#289cd6d8 create_custom_exercise#8a417c58 create_custom_food#2528dff3 create_custom_split#c9edc7bd create_workout#ba88451e create_workout_template#e8232114 delete_custom_split#379a8c5b delete_food_entry#f362c56f delete_memory#a3af8bf8 delete_workout#d7858505 delete_workout_template#ae311dee get_all_settings#99a82ecf get_body_metrics#be82c046 get_custom_split#379a8c5b get_exercise#00198ca2 get_exercise_history#23acc918 get_food_log#4be13811 get_mcp_options#99a82ecf get_memory#99a82ecf get_nutrition_profile#4c10bc47 get_nutrition_summary#be82c046 get_related_exercises#00198ca2 get_strength_scores#fec27d2b get_system_splits#99a82ecf get_training_summary#a87b30b8 get_water#4be13811 get_workout#d7858505 get_workout_template#ae311dee list_custom_splits#99a82ecf list_equipment#99a82ecf list_exercises#89ea57d7 list_gym_profiles#99a82ecf list_measurements#93a08949 list_my_foods#99a82ecf list_personal_records#c4dd1f6d list_routines#89d92d52 list_workout_templates#99a82ecf list_workouts#3639d68d log_food#9457fa1e log_measurements#2afeed9b log_routine#4ff91e9b log_water#96bb164f log_weight#2e170fe8 patch_user_settings#322dc8f6 patch_workout_settings#f660368e replace_workout_template#030bb8cf resolve_exercises#1058dec7 save_memory#e13f04cc search_foods#5e4b4be3 select_training_mode#d2090e15 set_fasting_day#4270417e set_goal_weight#296cc50e update_custom_split#1fa4fad0 update_food_entry#1bd8c320 update_memory#28d02528
 = a14c0e5a createCollector createSurvey deleteCollector deleteSurvey editSurvey getAccountInfo getCollectorStatus getSurvey getSurveyResults listCollectors listSurveys listTemplates shareSurvey
@@ -2526,7 +2527,6 @@
 = d3ffc9c8 ab_test_significance#bd9cbb12 calculate_arr#bacc8287 calculate_arr_bridge#d46302ae calculate_churn#b4e8d337 calculate_nps#d10b34ed calculate_nrr#f54ea193 check_backlink#d0060996 check_badge#40f320ea check_launch_readiness#7f4e019d find_alternatives#c3627198 find_launch_directories#224acc4b get_launch_directory#b0550192 get_launch_weeks#a6449078 get_leaderboard#26044184 get_listing#72bcb90f get_offers#a6449078 get_submission_status#6c124662 markup_margin#b9f64573 recommend_launch_directories#3a41efc2 rule_of_40#4596ea03 search_listings#7439911f submit_project#5337c386 uptime_downtime#860d8907
 = d40e8228 ask_polars#720884fe
 = d41fea84 check_nhs_orthodontic_eligibility#67fe900f estimate_orthodontic_cost#bbaa5885 get_nhs_orthodontic_funding#2faa8cfe get_orthodontic_access_data#1978b76d get_orthodontic_cost_ranges#a6449078 how_to_get_an_orthodontic_quote#a6449078 request_orthodontic_quote#ba90d581 search_orthodontic_practices#14433689
-= d43a22c2 getArticle getGame getReview listNews listReviews search
 = d440771f compare_listings#874cbbc6 read_page#53c04a20 request_contact#b018cc8a search_agents#f07c66c3 search_listings#95ef1e15 search_projects#bb9a8fe3
 = d4486038 searchCommunities
 = d450decb compare_prices#735ca60f find_products#2bec92b0 refresh_prices#bd494078
@@ -53075,7 +53075,6 @@ ashacart.in	bb34c1bd
 ashampoo.myshopify.com	a9af6443
 ashandantler.com	da39a3ee
 ashandemberoutdoors.com	da39a3ee
-ashanderie.com	4479a458
 ashanti-cosmetics-ltd.myshopify.com	a9af6443
 ashantinaturals.myshopify.com	a9af6443
 asharysdesign.com	bb34c1bd
@@ -93400,7 +93399,7 @@ iglooflowers.com	a9af6443
 igloosurfaces.com	bb34c1bd
 iglow.pk	bb34c1bd
 ign-joseph.com	bb34c1bd
-ign.com	d43a22c2
+ign.com	a1105ce3
 igneous-products-inc.myshopify.com	a9af6443
 ignigma.myshopify.com	a9af6443
 ignite-arts-academy.myshopify.com	a9af6443

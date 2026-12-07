@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 57604983e11486882b90d959aea4531f6f83ebf173c3698d8e481035c9079ded
-# 103 capabilities, 1107 providers, 7024 typed functions, 20 refused.
+# Manifest version: f211d0ed3af597b36e680f139065b58ffd6acb3676af76eca7348efd977029b9
+# 103 capabilities, 1107 providers, 7027 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -49928,6 +49928,47 @@ class Prv_ign_IgnArticleRow_Out_game_u0_Out(TypedDict):
     id: str
     name: str | None
     slug: str | None
+
+class Prv_ign_IgnUpcoming_Out(TypedDict):
+    total: float
+    items: list[Prv_ign_IgnUpcomingRelease_Out]
+
+class Prv_ign_IgnUpcomingRelease_Out(TypedDict):
+    id: str
+    name: str
+    slug: str
+    url: str
+    releaseDate: str | None
+    genres: list[str]
+    platforms: list[str]
+    imageUrl: str | None
+
+class Prv_ign_IgnWikiArgs_In(TypedDict):
+    slug: str
+
+class Prv_ign_IgnWiki_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    pages: list[Prv_ign_IgnWikiNav_Out]
+
+class Prv_ign_IgnWikiNav_Out(TypedDict):
+    label: str
+    page: str
+    children: list[Prv_ign_IgnWikiNav_Out]
+
+class Prv_ign_IgnWikiPageArgs_In(TypedDict):
+    slug: str
+    page: str
+
+class Prv_ign_IgnWikiPage_Out(TypedDict):
+    wiki: str
+    title: str
+    url: str
+    updatedAt: str | None
+    text: str
+    previousPage: str | None
+    nextPage: str | None
 
 class Prv_ign_IgnSearchArgs_In(TypedDict):
     query: str
@@ -135540,6 +135581,17 @@ class Prv_ign(Protocol):
 
     async def listNews(self, args: Prv_ign_IgnNoArgs_In, /) -> Prv_ign_IgnFeed_Out:
         """Lists IGN's ten latest news stories with excerpt, authors, game and link, newest first."""
+
+    async def listUpcomingReleases(self, args: Prv_ign_IgnNoArgs_In, /) -> Prv_ign_IgnUpcoming_Out:
+        """Lists the games IGN's release calendar shows as upcoming, with release date, genres and
+        platforms.
+        """
+
+    async def getWiki(self, args: Prv_ign_IgnWikiArgs_In, /) -> Prv_ign_IgnWiki_Out:
+        """Reads a game's IGN wiki guide: its name and the full page tree to pass to getWikiPage."""
+
+    async def getWikiPage(self, args: Prv_ign_IgnWikiPageArgs_In, /) -> Prv_ign_IgnWikiPage_Out:
+        """Reads one page of an IGN wiki guide (a walkthrough chapter, boss, item) as plain text."""
 
     async def search(self, args: Prv_ign_IgnSearchArgs_In, /) -> Prv_ign_IgnSearchResult_Out:
         """Searches IGN across games, movies, shows, news, reviews, wiki guides and videos and

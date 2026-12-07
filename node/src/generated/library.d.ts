@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 57604983e11486882b90d959aea4531f6f83ebf173c3698d8e481035c9079ded
-// 103 capabilities, 1107 providers, 7052 typed functions, 20 refused.
+// Manifest version: f211d0ed3af597b36e680f139065b58ffd6acb3676af76eca7348efd977029b9
+// 103 capabilities, 1107 providers, 7055 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -76660,6 +76660,54 @@ interface IgnNoArgs {
 
 }
 
+interface IgnUpcomingRelease {
+  id: string;
+  name: string;
+  slug: string;
+  url: string;
+  releaseDate: string | null;
+  genres: string[];
+  platforms: string[];
+  imageUrl: string | null;
+}
+
+interface IgnUpcoming {
+  total: number;
+  items: IgnUpcomingRelease[];
+}
+
+interface IgnWikiNav {
+  label: string;
+  page: string; // pass as getWikiPage.page; empty = the guide's front page
+  children: IgnWikiNav[];
+}
+
+interface IgnWiki {
+  slug: string;
+  name: string;
+  url: string;
+  pages: IgnWikiNav[];
+}
+
+interface IgnWikiArgs {
+  slug: string;
+}
+
+interface IgnWikiPageArgs {
+  slug: string;
+  page: string;
+}
+
+interface IgnWikiPage {
+  wiki: string;
+  title: string;
+  url: string;
+  updatedAt: string | null;
+  text: string;
+  previousPage: string | null;
+  nextPage: string | null;
+}
+
   /**
    * IGN video game and entertainment coverage: search, game pages with review and community
    * scores, reviews, news, upcoming releases, wiki guides and maps, videos, Playlist lists; the
@@ -76683,6 +76731,18 @@ interface IgnNoArgs {
 
     /** Lists IGN's ten latest news stories with excerpt, authors, game and link, newest first. */
     listNews(args: IgnNoArgs): Promise<IgnFeed>;
+
+    /**
+     * Lists the games IGN's release calendar shows as upcoming, with release date, genres and
+     * platforms.
+     */
+    listUpcomingReleases(args: IgnNoArgs): Promise<IgnUpcoming>;
+
+    /** Reads a game's IGN wiki guide: its name and the full page tree to pass to getWikiPage. */
+    getWiki(args: IgnWikiArgs): Promise<IgnWiki>;
+
+    /** Reads one page of an IGN wiki guide (a walkthrough chapter, boss, item) as plain text. */
+    getWikiPage(args: IgnWikiPageArgs): Promise<IgnWikiPage>;
 
     /**
      * Searches IGN across games, movies, shows, news, reviews, wiki guides and videos and returns

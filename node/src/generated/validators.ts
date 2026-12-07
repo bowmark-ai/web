@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 57604983e11486882b90d959aea4531f6f83ebf173c3698d8e481035c9079ded
-// 7024 checked, 20 unchecked.
+// Manifest version: f211d0ed3af597b36e680f139065b58ffd6acb3676af76eca7348efd977029b9
+// 7027 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "57604983e11486882b90d959aea4531f6f83ebf173c3698d8e481035c9079ded",
+  "version": "f211d0ed3af597b36e680f139065b58ffd6acb3676af76eca7348efd977029b9",
   "units": {
     "address_validation": {
       "defs": {
@@ -105093,6 +105093,37 @@ export const VALIDATORS: ValidatorTable = {
               "optional": false
             }
           ]
+        },
+        "IgnWikiArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "IgnWikiPageArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
         }
       },
       "functions": {
@@ -105136,6 +105167,36 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listUpcomingReleases": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnNoArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getWiki": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnWikiArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getWikiPage": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnWikiPageArgs"
+            },
+            "optional": false
+          }
+        ],
         "search": [
           {
             "name": "args",
@@ -105158,12 +105219,15 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getArticle": "9301cedb0fd45bc7",
-        "getReview": "9301cedb0fd45bc7",
-        "listReviews": "78da4601abbb0512",
-        "listNews": "78da4601abbb0512",
-        "search": "f9a26b6bbbe09f03",
-        "getGame": "d4b7f1643bf12838"
+        "getArticle": "003a2753e8d44673",
+        "getReview": "003a2753e8d44673",
+        "listReviews": "b7d97b7127284498",
+        "listNews": "b7d97b7127284498",
+        "listUpcomingReleases": "9ac4c96cb2b8f67a",
+        "getWiki": "4075e4027af4303b",
+        "getWikiPage": "959d08e646a27903",
+        "search": "4847b72cf7e98de4",
+        "getGame": "6e3ea5348b5cf471"
       }
     },
     "providers.ihg": {
