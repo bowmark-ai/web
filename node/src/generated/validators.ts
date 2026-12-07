@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 8e72a2b878f8e94ffacf7d2c72115347851bece1946db859a3eccb63968ff949
-// 7002 checked, 20 unchecked.
+// Manifest version: 326855280faa1054b75287ac4df140dc47f770257a619e7ddc8fbf8ea346e4f2
+// 7014 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "8e72a2b878f8e94ffacf7d2c72115347851bece1946db859a3eccb63968ff949",
+  "version": "326855280faa1054b75287ac4df140dc47f770257a619e7ddc8fbf8ea346e4f2",
   "units": {
     "address_validation": {
       "defs": {
@@ -43708,6 +43708,26 @@ export const VALIDATORS: ValidatorTable = {
             {
               "k": "literal",
               "v": "ca"
+            },
+            {
+              "k": "literal",
+              "v": "com.hk"
+            },
+            {
+              "k": "literal",
+              "v": "in"
+            },
+            {
+              "k": "literal",
+              "v": "co.za"
+            },
+            {
+              "k": "literal",
+              "v": "com.my"
+            },
+            {
+              "k": "literal",
+              "v": "com.au"
             }
           ]
         },
@@ -44044,10 +44064,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "057983b6c2ca2c23",
-        "getBookingOptions": "34ae1a29d254ff13",
-        "searchHotels": "44532dca686ab2e2",
-        "searchCars": "6161718e10d7e8f7"
+        "search": "52d382fd766535fe",
+        "getBookingOptions": "f57d8b85036ca797",
+        "searchHotels": "99d55340d33290d4",
+        "searchCars": "6ae2c7c743a0e49a"
       }
     },
     "providers.checkatrade": {
@@ -104117,6 +104137,103 @@ export const VALIDATORS: ValidatorTable = {
         "listBlogPosts": "8462ad8f40e36966"
       }
     },
+    "providers.hulu": {
+      "defs": {},
+      "functions": {
+        "searchTitles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getSeries": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "id",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getMovie": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "id",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listEpisodes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "id",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "season",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchTitles": "0f5eae983be2c5e3",
+        "getSeries": "b9957986c685766e",
+        "getMovie": "b9957986c685766e",
+        "listEpisodes": "70254c39fe8df81a"
+      }
+    },
     "providers.humana_directory": {
       "defs": {},
       "functions": {
@@ -104855,6 +104972,60 @@ export const VALIDATORS: ValidatorTable = {
         "listStoreOffers": "0a891bf109e2a642",
         "listGovernmentServices": "198e786f1d408133",
         "searchOffers": "d502270fad88cf74"
+      }
+    },
+    "providers.ign": {
+      "defs": {
+        "IgnGameArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "IgnSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getGame": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnGameArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "2f7f10dee6feca26",
+        "getGame": "d5f89600f6c63a88"
       }
     },
     "providers.ihg": {
@@ -117683,6 +117854,26 @@ export const VALIDATORS: ValidatorTable = {
             {
               "k": "literal",
               "v": "de"
+            },
+            {
+              "k": "literal",
+              "v": "co.id"
+            },
+            {
+              "k": "literal",
+              "v": "ie"
+            },
+            {
+              "k": "literal",
+              "v": "it"
+            },
+            {
+              "k": "literal",
+              "v": "com.mx"
+            },
+            {
+              "k": "literal",
+              "v": "nl"
             }
           ]
         }
@@ -117915,10 +118106,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "ffbc509ef19ce4ec",
-        "getBookingOptions": "818d2a288d68139a",
-        "searchHotels": "b286910f04dccdfe",
-        "searchCars": "cf0aa1e8cbe6c80c"
+        "search": "85ffa3222eb87faf",
+        "getBookingOptions": "ce9c0e8820ec0296",
+        "searchHotels": "80d7b4fcfdd00345",
+        "searchCars": "5976ab4b1187787a"
       }
     },
     "providers.kbb": {
@@ -141105,6 +141296,10 @@ export const VALIDATORS: ValidatorTable = {
             {
               "k": "literal",
               "v": "de"
+            },
+            {
+              "k": "literal",
+              "v": "com.co"
             }
           ]
         }
@@ -141283,9 +141478,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "699077eeaa0349dc",
-        "getBookingOptions": "739fd6643620eaa0",
-        "searchCars": "5ac9413b62642df2"
+        "search": "b6d481667f31ad67",
+        "getBookingOptions": "c59248b7335fbd42",
+        "searchCars": "098f5cd25f936491"
       }
     },
     "providers.monotaro": {
@@ -209512,6 +209707,15 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getAccolades": [
+          {
+            "name": "slug",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
         "listCities": [],
         "searchBusinesses": [
           {
@@ -209524,15 +209728,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findBusiness": "6191ea6cec352fb0",
-        "getBusiness": "0eb24830dca67595",
-        "listExperiences": "0791a21343ec638a",
-        "getExperience": "646be09f99c56949",
-        "getAvailableDates": "ad8bca8e8559d6c5",
-        "getAvailableTimes": "f8e954bbf5924ca4",
-        "searchVenueTimes": "d1318b3d136dd06b",
-        "listCities": "d4d9c57f984b0e4e",
-        "searchBusinesses": "d39c602355a65fc1"
+        "findBusiness": "cd8616c92d20c507",
+        "getBusiness": "dd4ae40e28b3f19d",
+        "listExperiences": "90f9c97d5cbfc20a",
+        "getExperience": "d6464980e2a414f2",
+        "getAvailableDates": "8d91b1f24f0642a1",
+        "getAvailableTimes": "a2242ac120bfc5de",
+        "searchVenueTimes": "7b15dd10a7f6b8a9",
+        "getAccolades": "6e9d5a241a2da3af",
+        "listCities": "2af4e6e630303f6f",
+        "searchBusinesses": "a3c76769790ab264"
       }
     },
     "providers.tokstok": {
@@ -231395,6 +231600,118 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getHourlyForecast": [
+          {
+            "name": "place",
+            "schema": {
+              "k": "ref",
+              "name": "WundergroundPlace"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "hours",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "units",
+                  "schema": {
+                    "k": "ref",
+                    "name": "WundergroundUnits"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getWeatherAlerts": [
+          {
+            "name": "place",
+            "schema": {
+              "k": "ref",
+              "name": "WundergroundPlace"
+            },
+            "optional": false
+          }
+        ],
+        "getAirportHistoryRange": [
+          {
+            "name": "airport",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "from",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "to",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "units",
+                  "schema": {
+                    "k": "ref",
+                    "name": "WundergroundUnits"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getAirQuality": [
+          {
+            "name": "place",
+            "schema": {
+              "k": "ref",
+              "name": "WundergroundPlace"
+            },
+            "optional": false
+          }
+        ],
+        "getPrecipitationForecast": [
+          {
+            "name": "place",
+            "schema": {
+              "k": "ref",
+              "name": "WundergroundPlace"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "WundergroundUnitsOption"
+            },
+            "optional": false
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -231415,16 +231732,21 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchLocations": "f41f21d29593d3f2",
-        "findNearbyStations": "e132a2affd3c30be",
-        "getStationConditions": "bcefbea2b00b2742",
-        "getStationHistory": "632484ed804db679",
-        "getStationRecentDays": "21f38aab605fc6e9",
-        "getAirportHistory": "b6b709ddcc6bd8da",
-        "getForecast": "2f5ee6d27e803576",
-        "getCurrentConditions": "cbcf72e08fe72508",
-        "signup": "81f38ab82bde3fc5",
-        "confirmSignup": "b774224e9a054983"
+        "searchLocations": "786fab326b3f2cc9",
+        "findNearbyStations": "7b76d9b287f57931",
+        "getStationConditions": "ed0df554d2e7fea3",
+        "getStationHistory": "4d74de641e38482d",
+        "getStationRecentDays": "7d2a1b99a1325f7b",
+        "getAirportHistory": "033100683ec5879a",
+        "getForecast": "faf1a9ef5ca14fbb",
+        "getCurrentConditions": "454e82a79f84d4a2",
+        "getHourlyForecast": "cbf23c60ea3832f0",
+        "getWeatherAlerts": "479085154900a96d",
+        "getAirportHistoryRange": "6e5540f0f7b2196c",
+        "getAirQuality": "a6866df60f338a3e",
+        "getPrecipitationForecast": "dca1028263387d8b",
+        "signup": "890cee136cfa0332",
+        "confirmSignup": "3fc4a7bbc3aea389"
       }
     },
     "providers.x": {

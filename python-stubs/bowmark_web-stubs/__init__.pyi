@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 8e72a2b878f8e94ffacf7d2c72115347851bece1946db859a3eccb63968ff949
-# 103 capabilities, 1105 providers, 7002 typed functions, 20 refused.
+# Manifest version: 326855280faa1054b75287ac4df140dc47f770257a619e7ddc8fbf8ea346e4f2
+# 103 capabilities, 1107 providers, 7014 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -21487,7 +21487,7 @@ Prv_cheapflights_search_query_In = TypedDict(
     "return": NotRequired[str],
     "cabin": NotRequired[Literal["economy"] | Literal["premium"] | Literal["business"] | Literal["first"]],
     "stops": NotRequired[Literal["any"] | Literal["nonstop"] | Literal["1"]],
-    "market": NotRequired[Literal["com"] | Literal["co.uk"] | Literal["ca"]],
+    "market": NotRequired[Literal["com"] | Literal["co.uk"] | Literal["ca"] | Literal["com.hk"] | Literal["in"] | Literal["co.za"] | Literal["com.my"] | Literal["com.au"]],
     },
 )
 
@@ -21570,7 +21570,7 @@ class Prv_cheapflights_searchHotels_query_In(TypedDict):
     checkOut: str
     adults: NotRequired[float]
     rooms: NotRequired[float]
-    market: NotRequired[Literal["com"] | Literal["co.uk"] | Literal["ca"]]
+    market: NotRequired[Literal["com"] | Literal["co.uk"] | Literal["ca"] | Literal["com.hk"] | Literal["in"] | Literal["co.za"] | Literal["com.my"] | Literal["com.au"]]
 
 class Prv_cheapflights_KayakHotel_Out(TypedDict):
     id: str
@@ -21629,7 +21629,7 @@ class Prv_cheapflights_searchCars_query_In(TypedDict):
     pickupHour: NotRequired[float]
     dropoffHour: NotRequired[float]
     driverAge: NotRequired[float]
-    market: NotRequired[Literal["com"] | Literal["co.uk"] | Literal["ca"]]
+    market: NotRequired[Literal["com"] | Literal["co.uk"] | Literal["ca"] | Literal["com.hk"] | Literal["in"] | Literal["co.za"] | Literal["com.my"] | Literal["com.au"]]
 
 class Prv_cheapflights_KayakCar_Out(TypedDict):
     id: str
@@ -49236,6 +49236,73 @@ class Prv_huggingface_HuggingFaceBlogPost_Out_authors_item_Out(TypedDict):
     fullname: str | None
     url: str
 
+class Prv_hulu_searchTitles_args_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+
+class Prv_hulu_huluSearchResult_Out(TypedDict):
+    query: str
+    titles: list[Prv_hulu_huluSearchHit_Out]
+
+class Prv_hulu_huluSearchHit_Out(TypedDict):
+    id: str
+    type: str
+    name: str
+    description: str | None
+    network: str | None
+    kind: str | None
+    genres: list[str]
+    premiereDate: str | None
+    rating: str | None
+    url: str
+
+class Prv_hulu_getSeries_args_In(TypedDict):
+    id: str
+
+class Prv_hulu_huluTitle_Out(TypedDict):
+    id: str
+    type: Literal["series"] | Literal["movie"]
+    name: str
+    description: str | None
+    network: str | None
+    rating: str | None
+    premiereDate: str | None
+    year: float | None
+    genres: list[Prv_hulu_huluTitle_Out_genres_item_Out]
+    cast: list[str]
+    creators: list[str]
+    isHuluOriginal: bool
+    seasons: float | None
+    episodes: float | None
+    url: str
+
+class Prv_hulu_huluTitle_Out_genres_item_Out(TypedDict):
+    name: str
+    hubPath: str | None
+
+class Prv_hulu_getMovie_args_In(TypedDict):
+    id: str
+
+class Prv_hulu_listEpisodes_args_In(TypedDict):
+    id: str
+    season: NotRequired[float]
+
+class Prv_hulu_huluEpisodeList_Out(TypedDict):
+    seriesId: str
+    season: float
+    total: float
+    episodes: list[Prv_hulu_huluEpisode_Out]
+
+class Prv_hulu_huluEpisode_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    season: float | None
+    number: float | None
+    durationSeconds: float | None
+    rating: str | None
+    availableFrom: str | None
+
 class Prv_humana_directory_findProviders_query_u1_In(TypedDict):
     zip: str
     specialty: NotRequired[str]
@@ -49739,6 +49806,63 @@ class Prv_idme_IdmeOfferSearchRow_Out(TypedDict):
     storeSlug: str | None
     cashBack: str | None
     url: str
+
+class Prv_ign_IgnSearchArgs_In(TypedDict):
+    query: str
+
+class Prv_ign_IgnSearchResult_Out(TypedDict):
+    query: str
+    hits: list[Prv_ign_IgnSearchHit_Out]
+
+class Prv_ign_IgnSearchHit_Out(TypedDict):
+    id: str
+    type: str
+    title: str
+    slug: str
+    url: str
+    thumbnailUrl: str | None
+    publishedAt: str | None
+
+class Prv_ign_IgnGameArgs_In(TypedDict):
+    slug: str
+
+class Prv_ign_IgnGame_Out(TypedDict):
+    id: str
+    slug: str
+    url: str
+    name: str
+    description: str | None
+    genres: list[Prv_ign_IgnNamed_Out]
+    developers: list[Prv_ign_IgnNamed_Out]
+    publishers: list[Prv_ign_IgnNamed_Out]
+    franchises: list[Prv_ign_IgnNamed_Out]
+    releases: list[Prv_ign_IgnGame_Out_releases_item_Out]
+    wikiSlug: str | None
+    review: Prv_ign_IgnReview_Out | None
+    community: Prv_ign_IgnGame_Out_community_u0_Out | None
+
+class Prv_ign_IgnNamed_Out(TypedDict):
+    name: str
+    slug: str
+
+class Prv_ign_IgnGame_Out_releases_item_Out(TypedDict):
+    region: str
+    date: str | None
+    estimated: bool
+    platforms: list[str]
+
+class Prv_ign_IgnReview_Out(TypedDict):
+    score: float | None
+    scoreText: str | None
+    verdict: str | None
+    editorsChoice: bool
+    url: str | None
+
+class Prv_ign_IgnGame_Out_community_u0_Out(TypedDict):
+    score: float | None
+    ratings: float
+    liked: float
+    disliked: float
 
 class Prv_ihg_search_args_In(TypedDict):
     destination: str
@@ -54926,7 +55050,7 @@ Prv_kayak_search_query_In = TypedDict(
     "return": NotRequired[str],
     "cabin": NotRequired[Literal["economy"] | Literal["premium"] | Literal["business"] | Literal["first"]],
     "stops": NotRequired[Literal["any"] | Literal["nonstop"] | Literal["1"]],
-    "market": NotRequired[Literal["com"] | Literal["co.uk"] | Literal["de"]],
+    "market": NotRequired[Literal["com"] | Literal["co.uk"] | Literal["de"] | Literal["co.id"] | Literal["ie"] | Literal["it"] | Literal["com.mx"] | Literal["nl"]],
     },
 )
 
@@ -55009,7 +55133,7 @@ class Prv_kayak_searchHotels_query_In(TypedDict):
     checkOut: str
     adults: NotRequired[float]
     rooms: NotRequired[float]
-    market: NotRequired[Literal["com"] | Literal["co.uk"] | Literal["de"]]
+    market: NotRequired[Literal["com"] | Literal["co.uk"] | Literal["de"] | Literal["co.id"] | Literal["ie"] | Literal["it"] | Literal["com.mx"] | Literal["nl"]]
 
 class Prv_kayak_KayakHotel_Out(TypedDict):
     id: str
@@ -55068,7 +55192,7 @@ class Prv_kayak_searchCars_query_In(TypedDict):
     pickupHour: NotRequired[float]
     dropoffHour: NotRequired[float]
     driverAge: NotRequired[float]
-    market: NotRequired[Literal["com"] | Literal["co.uk"] | Literal["de"]]
+    market: NotRequired[Literal["com"] | Literal["co.uk"] | Literal["de"] | Literal["co.id"] | Literal["ie"] | Literal["it"] | Literal["com.mx"] | Literal["nl"]]
 
 class Prv_kayak_KayakCar_Out(TypedDict):
     id: str
@@ -64494,7 +64618,7 @@ Prv_momondo_search_query_In = TypedDict(
     "return": NotRequired[str],
     "cabin": NotRequired[Literal["economy"] | Literal["premium"] | Literal["business"] | Literal["first"]],
     "stops": NotRequired[Literal["any"] | Literal["nonstop"] | Literal["1"]],
-    "market": NotRequired[Literal["com"] | Literal["co.uk"] | Literal["de"]],
+    "market": NotRequired[Literal["com"] | Literal["co.uk"] | Literal["de"] | Literal["com.co"]],
     },
 )
 
@@ -64579,7 +64703,7 @@ class Prv_momondo_searchCars_query_In(TypedDict):
     pickupHour: NotRequired[float]
     dropoffHour: NotRequired[float]
     driverAge: NotRequired[float]
-    market: NotRequired[Literal["com"] | Literal["co.uk"] | Literal["de"]]
+    market: NotRequired[Literal["com"] | Literal["co.uk"] | Literal["de"] | Literal["com.co"]]
 
 class Prv_momondo_KayakCar_Out(TypedDict):
     id: str
@@ -96173,6 +96297,11 @@ class Prv_tock_searchVenueTimes_return_item_Out(TypedDict):
     partySize: float
     priceCents: float
 
+class Prv_tock_TockAccolade_Out(TypedDict):
+    accolade: str
+    year: str
+    rating: float | None
+
 class Prv_tock_TockCity_Out(TypedDict):
     id: float
     slug: str
@@ -106060,6 +106189,144 @@ class Prv_wunderground_WundergroundConditions_Out(TypedDict):
     low24Hours: float | None
     sunrise: str | None
     sunset: str | None
+
+class Prv_wunderground_getHourlyForecast_options_In(TypedDict):
+    hours: NotRequired[float]
+    units: NotRequired[Literal["imperial"] | Literal["metric"]]
+
+class Prv_wunderground_WundergroundHourly_Out(TypedDict):
+    place: str | None
+    latitude: float
+    longitude: float
+    units: Literal["imperial"] | Literal["metric"]
+    hours: list[Prv_wunderground_WundergroundHourly_Out_hours_item_Out]
+
+class Prv_wunderground_WundergroundHourly_Out_hours_item_Out(TypedDict):
+    time: str | None
+    timeLocal: str | None
+    conditions: str | None
+    temperature: float | None
+    feelsLike: float | None
+    dewPoint: float | None
+    humidity: float | None
+    precipChance: float | None
+    precipType: str | None
+    precipAmount: float | None
+    snowAmount: float | None
+    cloudCover: float | None
+    windSpeed: float | None
+    windGust: float | None
+    windDirection: str | None
+    pressure: float | None
+    uvIndex: float | None
+    isDay: bool
+
+class Prv_wunderground_WundergroundAlerts_Out(TypedDict):
+    place: str | None
+    latitude: float
+    longitude: float
+    count: float
+    alerts: list[Prv_wunderground_WundergroundAlerts_Out_alerts_item_Out]
+    warnings: NotRequired[list[str]]
+
+class Prv_wunderground_WundergroundAlerts_Out_alerts_item_Out(TypedDict):
+    id: str | None
+    event: str | None
+    headline: str | None
+    summary: str | None
+    severity: str | None
+    urgency: str | None
+    certainty: str | None
+    source: str | None
+    office: str | None
+    area: str | None
+    issuedAt: str | None
+    effectiveAt: str | None
+    expiresAt: str | None
+    text: str | None
+    instruction: str | None
+
+Prv_wunderground_getAirportHistoryRange_options_In = TypedDict(
+    "Prv_wunderground_getAirportHistoryRange_options_In",
+    {
+    "from": str,
+    "to": NotRequired[str],
+    "units": NotRequired[Literal["imperial"] | Literal["metric"]],
+    },
+)
+
+Prv_wunderground_WundergroundAirportRange_Out = TypedDict(
+    "Prv_wunderground_WundergroundAirportRange_Out",
+    {
+    "airport": str,
+    "name": str | None,
+    "city": str | None,
+    "country": str | None,
+    "from": str,
+    "to": str,
+    "units": Literal["imperial"] | Literal["metric"],
+    "summary": Prv_wunderground_WundergroundAirportRange_Out_summary_Out,
+    "days": list[Prv_wunderground_WundergroundAirportRange_Out_days_item_Out],
+    "url": str,
+    },
+)
+
+class Prv_wunderground_WundergroundAirportRange_Out_summary_Out(TypedDict):
+    high: float | None
+    low: float | None
+    precipTotal: float | None
+    dayCount: float
+
+class Prv_wunderground_WundergroundAirportRange_Out_days_item_Out(TypedDict):
+    date: str
+    high: float | None
+    low: float | None
+    average: float | None
+    precipTotal: float | None
+    maxWindSpeed: float | None
+    observationCount: float
+    averageDewPoint: float | None
+    averageHumidity: float | None
+    averagePressure: float | None
+
+class Prv_wunderground_WundergroundAirQuality_Out(TypedDict):
+    place: str | None
+    latitude: float
+    longitude: float
+    aqi: float | None
+    category: str | None
+    primaryPollutant: str | None
+    pollutants: list[Prv_wunderground_WundergroundAirQuality_Out_pollutants_item_Out]
+    guidance: str | None
+    sensitiveGroupGuidance: str | None
+    url: str
+
+class Prv_wunderground_WundergroundAirQuality_Out_pollutants_item_Out(TypedDict):
+    code: str | None
+    name: str | None
+    amount: float | None
+    unit: str | None
+    category: str | None
+    index: float | None
+
+class Prv_wunderground_WundergroundPrecipitation_Out(TypedDict):
+    place: str | None
+    latitude: float
+    longitude: float
+    units: Literal["imperial"] | Literal["metric"]
+    precipitationExpected: bool
+    summary: str
+    firstPrecipitationAt: str | None
+    lastPrecipitationAt: str | None
+    intervals: list[Prv_wunderground_WundergroundPrecipitation_Out_intervals_item_Out]
+
+class Prv_wunderground_WundergroundPrecipitation_Out_intervals_item_Out(TypedDict):
+    timeLocal: str | None
+    precipitation: Literal["none"] | Literal["rain"] | Literal["snow"] | Literal["sleet"] | Literal["precip"] | str
+    rate: float
+    chance: float | None
+    conditions: str | None
+    temperature: float | None
 
 class Prv_wunderground_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -120984,10 +121251,10 @@ class Prv_chatgpt(Protocol):
 
 class Prv_cheapflights(Protocol):
     """Cheapflights (cheapflights.com) — metasearch flight results, cheapest-first, read
-    directly from the result cards. Also answers for Cheapflights' UK and Canadian sites:
-    pass `market: "co.uk"` or `market: "ca"` to search, searchHotels or searchCars and
-    prices come back in GBP or CAD with links on that site; getBookingOptions follows the
-    row's own site.
+    directly from the result cards. Also answers for Cheapflights' country sites: pass
+    `market` (`"co.uk"`, `"ca"` or any other key the `market` type lists) to search,
+    searchHotels or searchCars and prices come back in that site's own currency with links
+    on that site; getBookingOptions follows the row's own site.
     """
 
     async def search(self, query: Prv_cheapflights_search_query_In, /) -> list[Prv_cheapflights_KayakFlight_Out]:
@@ -134794,6 +135061,31 @@ class Prv_huggingface(Protocol):
         for older posts. Example: listBlogPosts({ page: 0 }).
         """
 
+class Prv_hulu(Protocol):
+    """Hulu streaming: search the catalog, read series, movies, episodes, genres, networks and
+    plan prices; the caller's watchlist and profiles.
+    """
+
+    async def searchTitles(self, args: Prv_hulu_searchTitles_args_In, /) -> Prv_hulu_huluSearchResult_Out:
+        """Search Hulu's catalog for a series or movie by name: id, type, network, genres, rating
+        and premiere date per hit.
+        """
+
+    async def getSeries(self, args: Prv_hulu_getSeries_args_In, /) -> Prv_hulu_huluTitle_Out:
+        """A Hulu series page: description, network, rating, premiere date, genres, cast, creators,
+        season and episode counts. Takes an id from searchTitles.
+        """
+
+    async def getMovie(self, args: Prv_hulu_getMovie_args_In, /) -> Prv_hulu_huluTitle_Out:
+        """A Hulu movie page: description, network, rating, release date, genres, cast, director.
+        Takes an id from searchTitles.
+        """
+
+    async def listEpisodes(self, args: Prv_hulu_listEpisodes_args_In, /) -> Prv_hulu_huluEpisodeList_Out:
+        """One season of a Hulu series: episode name, description, number, runtime and
+        availability. Takes a series id from searchTitles and a season number (default 1).
+        """
+
 class Prv_humana_directory(Protocol):
     """Doctors and other practitioners in Humana's network near a US ZIP code, from Humana's
     public CMS provider directory: name, specialty, office address, phone and NPI
@@ -135054,6 +135346,22 @@ class Prv_idme(Protocol):
     async def searchOffers(self, args: Prv_idme_IdmeOfferSearchArgs_In, /) -> Prv_idme_IdmeOfferSearchPage_Out:
         """Search ID.me Shop deals by keyword: each offer's title, store, cash-back and link, with
         the site's results count and the last page
+        """
+
+class Prv_ign(Protocol):
+    """IGN video game and entertainment coverage: search, game pages with review and community
+    scores, reviews, news, upcoming releases, wiki guides and maps, videos, Playlist lists;
+    the caller's Playlist library, lists and reviews.
+    """
+
+    async def search(self, args: Prv_ign_IgnSearchArgs_In, /) -> Prv_ign_IgnSearchResult_Out:
+        """Searches IGN across games, movies, shows, news, reviews, wiki guides and videos and
+        returns typed hits with slugs and URLs.
+        """
+
+    async def getGame(self, args: Prv_ign_IgnGameArgs_In, /) -> Prv_ign_IgnGame_Out:
+        """Reads a game page: description, genres, developers, publishers, releases by region and
+        platform, IGN review score and verdict, community score and counts, wiki slug.
         """
 
 class Prv_ihg(Protocol):
@@ -137489,9 +137797,10 @@ class Prv_katzsdelicatessen(Protocol):
 
 class Prv_kayak(Protocol):
     """Kayak (kayak.com) — metasearch flight results, cheapest-first, read directly from the
-    result cards. Also answers for Kayak's UK and German sites: pass `market: "co.uk"` or
-    `market: "de"` to search, searchHotels or searchCars and prices come back in GBP or EUR
-    with links on that site; getBookingOptions follows the row's own site.
+    result cards. Also answers for Kayak's country sites: pass `market` (`"co.uk"`, `"de"`
+    or any other key the `market` type lists) to search, searchHotels or searchCars and
+    prices come back in that site's own currency with links on that site; getBookingOptions
+    follows the row's own site.
     """
 
     async def search(self, query: Prv_kayak_search_query_In, /) -> list[Prv_kayak_KayakFlight_Out]:
@@ -142485,9 +142794,10 @@ class Prv_momence(Protocol):
 
 class Prv_momondo(Protocol):
     """Momondo (momondo.com) — metasearch flight results, cheapest-first, read directly from
-    the result cards. Also answers for Momondo's UK and German sites: pass `market: "co.uk"`
-    or `market: "de"` to search or searchCars and prices come back in GBP or EUR with links
-    on that site; getBookingOptions follows the row's own site.
+    the result cards. Also answers for Momondo's country sites: pass `market` (`"co.uk"`,
+    `"de"` or any other key the `market` type lists) to search or searchCars and prices come
+    back in that site's own currency with links on that site; getBookingOptions follows the
+    row's own site.
     """
 
     async def search(self, query: Prv_momondo_search_query_In, /) -> list[Prv_momondo_KayakFlight_Out]:
@@ -157443,6 +157753,11 @@ class Prv_tock(Protocol):
         is open that day for that party size.
         """
 
+    async def getAccolades(self, slug: str, /) -> list[Prv_tock_TockAccolade_Out]:
+        """Awards a Tock venue lists — Michelin, World's 50 Best, James Beard — as { accolade,
+        year, rating }, for a business slug, e.g. "alinea". Empty means the venue lists none.
+        """
+
     async def listCities(self, /) -> list[Prv_tock_TockCity_Out]:
         """Every city or metro area where Tock has active venues, with venue count and time zone,
         most venues first. Pass a `name` to searchBusinesses.
@@ -162390,6 +162705,41 @@ class Prv_wunderground(Protocol):
         station use findNearbyStations then getStationConditions. Units default to imperial.
         """
 
+    async def getHourlyForecast(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_getHourlyForecast_options_In, /) -> Prv_wunderground_WundergroundHourly_Out:
+        """Weather Underground's hour-by-hour forecast for a place — the /hourly page — e.g.
+        `getHourlyForecast("Chicago", { hours: 48 })` (1 to 240 hours, default 48): per hour the
+        temperature, feels-like, conditions, chance, type and amount of precipitation, cloud
+        cover, humidity, dew point, wind and pressure. Units default to imperial.
+        """
+
+    async def getWeatherAlerts(self, place: str | Prv_wunderground_WundergroundLatLon_In, /) -> Prv_wunderground_WundergroundAlerts_Out:
+        """The active watches, warnings and advisories for a place — the alerts bar and /severe
+        page — e.g. `getWeatherAlerts("Buffalo, NY")`: each alert's event, headline, severity,
+        issuing office, issue and expiry times and full text. `count: 0` and an empty list mean
+        none are in effect.
+        """
+
+    async def getAirportHistoryRange(self, airport: str, options: Prv_wunderground_getAirportHistoryRange_options_In, /) -> Prv_wunderground_WundergroundAirportRange_Out:
+        """An airport's observed weather over a custom date range of up to 31 days — the
+        /history/weekly, /monthly and /custom pages — e.g. `getAirportHistoryRange("KSFO", {
+        from: "2026-11-01", to: "2026-11-30" })`: one row per day (high/low/average temperature,
+        dew point, humidity, wind, pressure, precipitation) and the range's summary.
+        """
+
+    async def getAirQuality(self, place: str | Prv_wunderground_WundergroundLatLon_In, /) -> Prv_wunderground_WundergroundAirQuality_Out:
+        """Air quality for a place — e.g. `getAirQuality("Denver")`: the US EPA AQI with its
+        category and primary pollutant, per-pollutant readings (CO, NO2, O3, PM10, PM2.5, SO2
+        with amount, unit and category) and the health guidance for the general public and
+        sensitive groups.
+        """
+
+    async def getPrecipitationForecast(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_WundergroundUnitsOption_In, /) -> Prv_wunderground_WundergroundPrecipitation_Out:
+        """The short-range precipitation outlook for a place — e.g.
+        `getPrecipitationForecast("Portland, OR")`: a plain `summary` of whether rain or snow is
+        expected in the next ~7 hours, when it starts and stops, and per 15-minute interval the
+        type (`none`, `rain`, `snow`), rate and chance. Units default to imperial.
+        """
+
     async def signup(self, args: Any, /) -> Prv_wunderground_signup_return_u0_Out | Prv_wunderground_signup_return_u1_Out | Prv_wunderground_signup_return_u2_Out | Prv_wunderground_signup_return_u3_Out:
         """Makes a NEW Weather Underground account with the person's own email and password, in a
         session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only
@@ -164919,6 +165269,7 @@ class BowmarkProviders(Protocol):
     hubspot: Prv_hubspot
     huffpost: Prv_huffpost
     huggingface: Prv_huggingface
+    hulu: Prv_hulu
     humana_directory: Prv_humana_directory
     hunter: Prv_hunter
     hustle: Prv_hustle
@@ -164928,6 +165279,7 @@ class BowmarkProviders(Protocol):
     idealista: Prv_idealista
     identitygroup: Prv_identitygroup
     idme: Prv_idme
+    ign: Prv_ign
     ihg: Prv_ihg
     ikea: Prv_ikea
     illinois_lottery: Prv_illinois_lottery

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 8e72a2b878f8e94ffacf7d2c72115347851bece1946db859a3eccb63968ff949
-// 103 capabilities, 1105 providers, 7030 typed functions, 20 refused.
+// Manifest version: 326855280faa1054b75287ac4df140dc47f770257a619e7ddc8fbf8ea346e4f2
+// 103 capabilities, 1107 providers, 7042 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -33783,20 +33783,21 @@ interface KayakCar {
   checkout: { status: string; url: string; urlKind: string; account: { site: string; hint: string }; summary: { items: { title: string; variant: string | null; quantity: number; unitPrice: string | null; lineTotal: string | null }[]; total: string | null; currency: string; dates?: { start: string; end?: string }; guests?: number }; warnings: string[] } | null;
 }
 
-type CheapflightsMarket = "com" | "co.uk" | "ca";
+type CheapflightsMarket = "com" | "co.uk" | "ca" | "com.hk" | "in" | "co.za" | "com.my" | "com.au";
 
 // Add to any search, searchHotels or searchCars query: { ...query, market: "co.uk" }.
-// Omitted → cheapflights.com. cheapflights.co.uk prices in GBP, cheapflights.ca in CAD.
-// An undeclared storefront is refused by name.
+// Omitted → cheapflights.com. Every other key is that country's own Cheapflights site, and prices come
+// back in that site's own currency with links on it. An undeclared storefront is refused by name.
 interface CheapflightsMarketOption {
   market?: CheapflightsMarket;
 }
 
   /**
    * Cheapflights (cheapflights.com) — metasearch flight results, cheapest-first, read directly
-   * from the result cards. Also answers for Cheapflights' UK and Canadian sites: pass `market:
-   * "co.uk"` or `market: "ca"` to search, searchHotels or searchCars and prices come back in GBP
-   * or CAD with links on that site; getBookingOptions follows the row's own site.
+   * from the result cards. Also answers for Cheapflights' country sites: pass `market`
+   * (`"co.uk"`, `"ca"` or any other key the `market` type lists) to search, searchHotels or
+   * searchCars and prices come back in that site's own currency with links on that site;
+   * getBookingOptions follows the row's own site.
    */
   interface Unit {
     /**
@@ -75582,6 +75583,97 @@ interface HuggingFaceSpaceRun {
   }
 }
 
+declare namespace BowmarkProvider_hulu {
+  // ── Hulu — the unit's own declarations, verbatim ──
+interface huluRow {
+  id: string;
+}
+
+interface huluSearchHit {
+  id: string;
+  type: string; // "series" or "movie"
+  name: string;
+  description: string | null;
+  network: string | null;
+  kind: string | null; // e.g. "Drama Series"
+  genres: string[];
+  premiereDate: string | null;
+  rating: string | null;
+  url: string;
+}
+
+interface huluSearchResult {
+  query: string;
+  titles: huluSearchHit[];
+}
+
+interface huluTitle {
+  id: string;
+  type: "series" | "movie";
+  name: string;
+  description: string | null;
+  network: string | null;
+  rating: string | null;
+  premiereDate: string | null;
+  year: number | null;
+  genres: { name: string; hubPath: string | null }[];
+  cast: string[];
+  creators: string[];
+  isHuluOriginal: boolean;
+  seasons: number | null; // series only
+  episodes: number | null; // series only
+  url: string;
+}
+
+interface huluEpisode {
+  id: string;
+  name: string;
+  description: string | null;
+  season: number | null;
+  number: number | null;
+  durationSeconds: number | null;
+  rating: string | null;
+  availableFrom: string | null;
+}
+
+interface huluEpisodeList {
+  seriesId: string;
+  season: number;
+  total: number; // episodes in this season
+  episodes: huluEpisode[];
+}
+
+  /**
+   * Hulu streaming: search the catalog, read series, movies, episodes, genres, networks and plan
+   * prices; the caller's watchlist and profiles.
+   */
+  interface Unit {
+    /**
+     * Search Hulu's catalog for a series or movie by name: id, type, network, genres, rating and
+     * premiere date per hit.
+     */
+    searchTitles(args: {query: string, limit?: number}): Promise<huluSearchResult>;
+
+    /**
+     * A Hulu series page: description, network, rating, premiere date, genres, cast, creators,
+     * season and episode counts. Takes an id from searchTitles.
+     */
+    getSeries(args: {id: string}): Promise<huluTitle>;
+
+    /**
+     * A Hulu movie page: description, network, rating, release date, genres, cast, director. Takes
+     * an id from searchTitles.
+     */
+    getMovie(args: {id: string}): Promise<huluTitle>;
+
+    /**
+     * One season of a Hulu series: episode name, description, number, runtime and availability.
+     * Takes a series id from searchTitles and a season number (default 1).
+     */
+    listEpisodes(args: {id: string, season?: number}): Promise<huluEpisodeList>;
+  }
+}
+
 declare namespace BowmarkProvider_humana_directory {
   // ── Humana — provider directory — the unit's own declarations, verbatim ──
 interface humana_directoryProvider {
@@ -76369,6 +76461,84 @@ interface __schema0 {
      * site's results count and the last page
      */
     searchOffers(args: IdmeOfferSearchArgs): Promise<IdmeOfferSearchPage>;
+  }
+}
+
+declare namespace BowmarkProvider_ign {
+  // ── IGN — the unit's own declarations, verbatim ──
+interface ignRow {
+  id: string;
+}
+
+interface IgnNamed {
+  name: string;
+  slug: string;
+}
+
+interface IgnReview {
+  score: number | null; // IGN's 0-10 score
+  scoreText: string | null; // e.g. "masterpiece"
+  verdict: string | null;
+  editorsChoice: boolean;
+  url: string | null;
+}
+
+interface IgnGame {
+  id: string;
+  slug: string;
+  url: string;
+  name: string;
+  description: string | null;
+  genres: IgnNamed[];
+  developers: IgnNamed[];
+  publishers: IgnNamed[];
+  franchises: IgnNamed[];
+  releases: { region: string /* "US" | "UK" | "AU" ... */; date: string | null; estimated: boolean; platforms: string[] }[];
+  wikiSlug: string | null;
+  review: IgnReview | null;
+  community: { score: number | null; ratings: number; liked: number; disliked: number } | null;
+}
+
+interface IgnGameArgs {
+  slug: string;
+}
+
+interface IgnSearchArgs {
+  query: string;
+}
+
+interface IgnSearchHit {
+  id: string;
+  type: string; // "Games" | "Movies" | "Shows" | "News" | "Reviews" | "Guides" | "Videos" | "Shorts"
+  title: string;
+  slug: string; // Last path segment; feed a Games slug to getGame
+  url: string;
+  thumbnailUrl: string | null;
+  publishedAt: string | null; // ISO time; null for games, movies and shows
+}
+
+interface IgnSearchResult {
+  query: string;
+  hits: IgnSearchHit[];
+}
+
+  /**
+   * IGN video game and entertainment coverage: search, game pages with review and community
+   * scores, reviews, news, upcoming releases, wiki guides and maps, videos, Playlist lists; the
+   * caller's Playlist library, lists and reviews.
+   */
+  interface Unit {
+    /**
+     * Searches IGN across games, movies, shows, news, reviews, wiki guides and videos and returns
+     * typed hits with slugs and URLs.
+     */
+    search(args: IgnSearchArgs): Promise<IgnSearchResult>;
+
+    /**
+     * Reads a game page: description, genres, developers, publishers, releases by region and
+     * platform, IGN review score and verdict, community score and counts, wiki slug.
+     */
+    getGame(args: IgnGameArgs): Promise<IgnGame>;
   }
 }
 
@@ -84254,20 +84424,21 @@ interface KayakCar {
   checkout: { status: string; url: string; urlKind: string; account: { site: string; hint: string }; summary: { items: { title: string; variant: string | null; quantity: number; unitPrice: string | null; lineTotal: string | null }[]; total: string | null; currency: string; dates?: { start: string; end?: string }; guests?: number }; warnings: string[] } | null;
 }
 
-type KayakMarket = "com" | "co.uk" | "de";
+type KayakMarket = "com" | "co.uk" | "de" | "co.id" | "ie" | "it" | "com.mx" | "nl";
 
 // Add to any search, searchHotels or searchCars query: { ...query, market: "co.uk" }.
-// Omitted → kayak.com. kayak.co.uk prices in GBP, kayak.de in EUR. An undeclared
-// storefront (kayak.fr, kayak.com.au) is refused by name.
+// Omitted → kayak.com. Every other key is that country's own Kayak site, and prices come
+// back in that site's own currency with links on it. An undeclared storefront is refused by name.
 interface KayakMarketOption {
   market?: KayakMarket;
 }
 
   /**
    * Kayak (kayak.com) — metasearch flight results, cheapest-first, read directly from the result
-   * cards. Also answers for Kayak's UK and German sites: pass `market: "co.uk"` or `market:
-   * "de"` to search, searchHotels or searchCars and prices come back in GBP or EUR with links on
-   * that site; getBookingOptions follows the row's own site.
+   * cards. Also answers for Kayak's country sites: pass `market` (`"co.uk"`, `"de"` or any other
+   * key the `market` type lists) to search, searchHotels or searchCars and prices come back in
+   * that site's own currency with links on that site; getBookingOptions follows the row's own
+   * site.
    */
   interface Unit {
     /**
@@ -98876,20 +99047,20 @@ interface KayakCar {
   checkout: { status: string; url: string; urlKind: string; account: { site: string; hint: string }; summary: { items: { title: string; variant: string | null; quantity: number; unitPrice: string | null; lineTotal: string | null }[]; total: string | null; currency: string; dates?: { start: string; end?: string }; guests?: number }; warnings: string[] } | null;
 }
 
-type MomondoMarket = "com" | "co.uk" | "de";
+type MomondoMarket = "com" | "co.uk" | "de" | "com.co";
 
 // Add to any search or searchCars query: { ...query, market: "co.uk" }.
-// Omitted → momondo.com. momondo.co.uk prices in GBP, momondo.de in EUR. An undeclared
-// storefront (momondo.fr) is refused by name.
+// Omitted → momondo.com. Every other key is that country's own Momondo site, and prices come
+// back in that site's own currency with links on it. An undeclared storefront is refused by name.
 interface MomondoMarketOption {
   market?: MomondoMarket;
 }
 
   /**
    * Momondo (momondo.com) — metasearch flight results, cheapest-first, read directly from the
-   * result cards. Also answers for Momondo's UK and German sites: pass `market: "co.uk"` or
-   * `market: "de"` to search or searchCars and prices come back in GBP or EUR with links on that
-   * site; getBookingOptions follows the row's own site.
+   * result cards. Also answers for Momondo's country sites: pass `market` (`"co.uk"`, `"de"` or
+   * any other key the `market` type lists) to search or searchCars and prices come back in that
+   * site's own currency with links on that site; getBookingOptions follows the row's own site.
    */
   interface Unit {
     /**
@@ -145694,6 +145865,12 @@ interface TockCityVenue {
   businessType: string; // e.g. "Restaurant"
 }
 
+interface TockAccolade {
+  accolade: string; // Tock's award code, e.g. "MichelinGuide"
+  year: string;
+  rating: number | null; // stars, rank or rating; null when none
+}
+
 interface TockCity {
   id: number;
   slug: string;
@@ -145756,6 +145933,12 @@ interface TockCity {
      * that party size.
      */
     searchVenueTimes(businessSlug: string, date: string, partySize: number): Promise<{ experienceId: number /* the id listExperiences returns */; time: string /* venue-local 24-hour HH:MM */; partySize: number; priceCents: number /* per guest, in cents; 0 when the slot shows none */ }[]>;
+
+    /**
+     * Awards a Tock venue lists — Michelin, World's 50 Best, James Beard — as { accolade, year,
+     * rating }, for a business slug, e.g. "alinea". Empty means the venue lists none.
+     */
+    getAccolades(slug: string): Promise<TockAccolade[]>;
 
     /**
      * Every city or metro area where Tock has active venues, with venue count and time zone, most
@@ -160106,6 +160289,61 @@ interface WundergroundConditions {
   sunset: string | null;
 }
 
+interface WundergroundAirportRange {
+  airport: string;
+  name: string | null;
+  city: string | null;
+  country: string | null;
+  from: string;
+  to: string;
+  units: WundergroundUnits;
+  summary: { high: number | null; low: number | null; precipTotal: number | null; dayCount: number };
+  days: { date: string; high: number | null; low: number | null; average: number | null; precipTotal: number | null; maxWindSpeed: number | null; observationCount: number; averageDewPoint: number | null; averageHumidity: number | null; averagePressure: number | null }[];
+  url: string;
+}
+
+interface WundergroundAirQuality {
+  place: string | null;
+  latitude: number;
+  longitude: number;
+  aqi: number | null;
+  category: string | null;
+  primaryPollutant: string | null;
+  pollutants: { code: string | null; name: string | null; amount: number | null; unit: string | null; category: string | null; index: number | null }[];
+  guidance: string | null;
+  sensitiveGroupGuidance: string | null;
+  url: string;
+}
+
+interface WundergroundPrecipitation {
+  place: string | null;
+  latitude: number;
+  longitude: number;
+  units: WundergroundUnits;
+  precipitationExpected: boolean;
+  summary: string;
+  firstPrecipitationAt: string | null;
+  lastPrecipitationAt: string | null;
+  intervals: { timeLocal: string | null; precipitation: "none" | "rain" | "snow" | "sleet" | "precip" | string; rate: number; chance: number | null; conditions: string | null; temperature: number | null }[];
+}
+
+interface WundergroundHourly {
+  place: string | null;
+  latitude: number;
+  longitude: number;
+  units: WundergroundUnits;
+  hours: { time: string | null; timeLocal: string | null; conditions: string | null; temperature: number | null; feelsLike: number | null; dewPoint: number | null; humidity: number | null; precipChance: number | null; precipType: string | null; precipAmount: number | null; snowAmount: number | null; cloudCover: number | null; windSpeed: number | null; windGust: number | null; windDirection: string | null; pressure: number | null; uvIndex: number | null; isDay: boolean }[];
+}
+
+interface WundergroundAlerts {
+  place: string | null;
+  latitude: number;
+  longitude: number;
+  count: number;
+  alerts: { id: string | null; event: string | null; headline: string | null; summary: string | null; severity: string | null; urgency: string | null; certainty: string | null; source: string | null; office: string | null; area: string | null; issuedAt: string | null; effectiveAt: string | null; expiresAt: string | null; text: string | null; instruction: string | null }[];
+  warnings?: string[];
+}
+
   /**
    * Weather Underground: personal weather station readings and history, airport weather history,
    * 10-day forecasts and current conditions for any place.
@@ -160185,6 +160423,45 @@ interface WundergroundConditions {
      * station use findNearbyStations then getStationConditions. Units default to imperial.
      */
     getCurrentConditions(place: WundergroundPlace, options: WundergroundUnitsOption): Promise<WundergroundConditions>;
+
+    /**
+     * Weather Underground's hour-by-hour forecast for a place — the /hourly page — e.g.
+     * `getHourlyForecast("Chicago", { hours: 48 })` (1 to 240 hours, default 48): per hour the
+     * temperature, feels-like, conditions, chance, type and amount of precipitation, cloud cover,
+     * humidity, dew point, wind and pressure. Units default to imperial.
+     */
+    getHourlyForecast(place: WundergroundPlace, options: {hours?: number, units?: WundergroundUnits}): Promise<WundergroundHourly>;
+
+    /**
+     * The active watches, warnings and advisories for a place — the alerts bar and /severe page —
+     * e.g. `getWeatherAlerts("Buffalo, NY")`: each alert's event, headline, severity, issuing
+     * office, issue and expiry times and full text. `count: 0` and an empty list mean none are in
+     * effect.
+     */
+    getWeatherAlerts(place: WundergroundPlace): Promise<WundergroundAlerts>;
+
+    /**
+     * An airport's observed weather over a custom date range of up to 31 days — the
+     * /history/weekly, /monthly and /custom pages — e.g. `getAirportHistoryRange("KSFO", { from:
+     * "2026-11-01", to: "2026-11-30" })`: one row per day (high/low/average temperature, dew
+     * point, humidity, wind, pressure, precipitation) and the range's summary.
+     */
+    getAirportHistoryRange(airport: string, options: {from: string /* "YYYY-MM-DD" */, to?: string /* "YYYY-MM-DD", at most 31 days after from */, units?: WundergroundUnits}): Promise<WundergroundAirportRange>;
+
+    /**
+     * Air quality for a place — e.g. `getAirQuality("Denver")`: the US EPA AQI with its category
+     * and primary pollutant, per-pollutant readings (CO, NO2, O3, PM10, PM2.5, SO2 with amount,
+     * unit and category) and the health guidance for the general public and sensitive groups.
+     */
+    getAirQuality(place: WundergroundPlace): Promise<WundergroundAirQuality>;
+
+    /**
+     * The short-range precipitation outlook for a place — e.g.
+     * `getPrecipitationForecast("Portland, OR")`: a plain `summary` of whether rain or snow is
+     * expected in the next ~7 hours, when it starts and stops, and per 15-minute interval the type
+     * (`none`, `rain`, `snow`), rate and chance. Units default to imperial.
+     */
+    getPrecipitationForecast(place: WundergroundPlace, options: WundergroundUnitsOption): Promise<WundergroundPrecipitation>;
 
     /**
      * Makes a NEW Weather Underground account with the person's own email and password, in a
@@ -640734,6 +641011,7 @@ interface BowmarkProviders {
   hubspot: BowmarkProvider_hubspot.Unit;
   huffpost: BowmarkProvider_huffpost.Unit;
   huggingface: BowmarkProvider_huggingface.Unit;
+  hulu: BowmarkProvider_hulu.Unit;
   humana_directory: BowmarkProvider_humana_directory.Unit;
   hunter: BowmarkProvider_hunter.Unit;
   hustle: BowmarkProvider_hustle.Unit;
@@ -640743,6 +641021,7 @@ interface BowmarkProviders {
   idealista: BowmarkProvider_idealista.Unit;
   identitygroup: BowmarkProvider_identitygroup.Unit;
   idme: BowmarkProvider_idme.Unit;
+  ign: BowmarkProvider_ign.Unit;
   ihg: BowmarkProvider_ihg.Unit;
   ikea: BowmarkProvider_ikea.Unit;
   illinois_lottery: BowmarkProvider_illinois_lottery.Unit;
