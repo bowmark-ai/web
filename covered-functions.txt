@@ -135,7 +135,6 @@
 = 0be3a259 checkAvailability listMissions priceMission
 = 0bebb2a5 get_listing_details#03bdb839 get_market_trends#3aae25cb get_search_url#c70a4170 search_rentals#8e75ef85
 = 0c07fd33 getBathCalculatorOptions getWindowCalculatorOptions
-= 0c218e70 listFeeds listHeadlines
 = 0c26a827 application_system_facts#93922b03 employer_facts#db2f1686 get_job#88032120 search_jobs#d773013f
 = 0c2cad30 get_skill#212575b7 get_thesis_session#0edf8751 list_skills#b2126fec list_thesis_sessions#c6ab263c public_feed_tool#9a4aeeda public_get_post_tool#8106d172 public_search_tool#a9be7865 story_chapter_tool#82331262 story_overview_tool#a6449078
 = 0c32dd28 companyFacts findCompany listFilings
@@ -2472,6 +2471,7 @@
 = cdeb9c19 add_origin#c0e77e7e create_project#69dec368 create_variant#7dd6ff6c define_goal#fc51565d delete_variant_draft#1f43dfc0 generate_cell#ce292bc2 get_agent_access#e489f724 get_agent_legibility#e489f724 get_agent_traffic#f595740e get_audiences#e489f724 get_cell_detail#ce292bc2 get_cell_matrix#e489f724 get_funnel_report#62da173e get_goal_funnel#f595740e get_insights#47be9404 get_integration_guide#99a82ecf get_internal_traffic_rules#e489f724 get_known_people#f595740e get_layout_stats#e489f724 get_main_funnel#f595740e get_needs_you#e489f724 get_page_elements#1ab8659e get_page_groups#f595740e get_persona_breakdown#e489f724 get_plan#e489f724 get_project_stats#e489f724 get_region_history#efd56459 get_retargeting_report#dd008000 get_site_areas#e489f724 get_site_styles#e489f724 get_stage_breakdown#f595740e get_test#424bc75a get_test_brief#80b948e2 get_traffic_breakdown#27240d62 get_variant_brief#6b6deccf get_variant_performance#233980b6 list_campaigns#6582a0e7 list_cell_reviews#e489f724 list_components#c4f54549 list_funnels#e489f724 list_goals#e489f724 list_guardrail_events#20435dfb list_projects#99a82ecf manage_approvals#2f0b2843 manage_campaigns#e8f02b1e manage_generation#93b6e174 manage_goals#eaaf77d2 manage_settings#4e1276d3 manage_tests#c29ef3d8 pause_variant#65d4c3a2 refresh_insights#e489f724 restore_variant#da3be695 resume_variant#8db805a0 retire_variant#503925d7 review_cell#7a4a2439 review_cell_from_view#7a4a2439 update_variant#b85d7b97
 = ce1c272a checkWarrantyStatus compareProducts findStore getOrderStatus getProduct getRewardsBalance getTradeInQuote listCarrierOffers listCategories listCategoryProducts listDeals listMyProducts listOrders listSupportArticles search
 = ce346798 search_products#bd5c6647
+= ce391562 getArticle listFeeds listHeadlines
 = ce68529f add_company_perk#4c655e81 add_education#7d79e77e add_experience#e5e36408 check_job_payment_status#a284f0a1 create_company_job#8012b230 delete_company_job#5c56e6a6 delete_conversation#8f3cbf7a delete_document#70e1e5c4 delete_education#90496614 delete_experience#a8c143da delete_saved_answer#e6dc1dea generate_application_documents#8841c6f3 get_apply_link#51c43780 get_billing_portal_link#fc4ff621 get_coach_chat#9e402e77 get_companies#44ec9985 get_company_details#6519fb7e get_company_perks#fc4ff621 get_company_profile#fc4ff621 get_conversation#c47375e5 get_correct_country_name#c71cd73a get_document#70e1e5c4 get_headshots_link#fc4ff621 get_interview_practice_link#ac9befea get_interview_results#a52f7f26 get_job_details#822b5b99 get_jobs#ef002f16 get_my_conversation#4c35e4e8 get_my_profile#fc4ff621 get_new_matches#fc4ff621 get_plus_checkout_link#c6e4e80c get_related_jobs#3dc179f9 get_remote_work_statistics#e0ac609e get_salary_data#bc0bf73e get_saved_jobs#fc4ff621 get_talent_profile#0bc5e716 get_verification_link#fc4ff621 import_profile#1f41382e join_radar_waitlist#fc4ff621 list_coach_chats#fc4ff621 list_company_jobs#29549e58 list_conversations#fc4ff621 list_documents#ad997401 list_headshots#fc4ff621 list_interviews#fc4ff621 list_my_conversations#fc4ff621 list_notifications#fc4ff621 list_saved_answers#fc4ff621 mark_message_read#e71b7559 mark_my_message_read#c72d9bce mark_notifications_read#f5f0dcbe purchase_job_extras#81049755 remove_company_perk#65898cc6 remove_saved_job#a2927038 reply_to_message#c838bf98 save_job#fac30449 search_companies#b5e8a600 search_jobs#e52fa08f search_talent#6b38fde1 send_message#913e79c2 show_company_job#a8e2a78c skip_job#0a62fc67 start_conversation#5d030f03 submit_feedback#b15027e5 update_account#95a3bad9 update_company_job#ad36f422 update_company_profile#c1a6d8d0 update_company_tech_stack#956d1b17 update_document#074a28e5 update_education#9a83edd9 update_email_preferences#757754ec update_experience#8bf57470 update_job_status#9d7c92af update_profile#39859a5b update_profile_photo#9918daad update_saved_answer#5987643d update_tech_stack#20e85050 use_headshot_as_profile_photo#f636e0dd
 = ce7812ff realistimo_deal_cost#4f4a89b2 realistimo_estimate_price#16c478f2 realistimo_market_index#cd38eb20 realistimo_market_stats#ab630cf3 realistimo_neighbourhood_profile#271868d0
 = cea30b3c browseStores findAddress getMenu getMenuItem getRetailStore getStore getStoreReviews listCuisines listOrders search searchDishes searchStoreProducts
@@ -3010,7 +3010,6 @@
 = fd4578f9 listJobs readPay
 = fd613cc2 about_shrivu#909f7669 get_coffee_chat_link#750fd1af get_post#cecb1f82 get_project#eecb3931 latest_posts#fae3341e search_posts#f9427f5d search_projects#36995790
 = fd7556b2 add_to_checkout#285ed13f create_order#5bb649a9 get_checkout#89b7c58b get_experience_details#472d0ca2 get_experience_schedule#2771d6ff request_availability#861ecd8c search_experiences#fd6a32b2
-= fd99017e get_offer#f9d0af9b list_categories#837a0dc3 search_offers#eea0afbb
 = fdaa2293 get_content_details#98c2b0a2 get_slide_deep_dive#5921630e get_topic_details#ddc6aca0 list_topics#5966bae8 search_content#1672a901
 = fde24aa7 cancel_cart#5bca627a cancel_checkout#9468f8a3 complete_checkout#805efe94 create_cart#815070a3 create_checkout#db2673ad get_cart#5bca627a get_checkout#697dc55f get_product#db42c1ea get_store_info#d9873742 list_categories#43a568b3 lookup_catalog#3e02cf03 search_catalog#6522a2ab update_cart#058286f2 update_checkout#17af1c91
 = fde950fe catalog-brand-list#99a82ecf catalog-brand-retrieve#15e1159b catalog-category-list#78cec2f3 catalog-category-retrieve#0969fadc catalog-product-list#49d34d99 catalog-product-retrieve#3c546fa0 catalog-product-search#89fbd2ec checkout-assign#9de05c8e checkout-coupon-apply#3552df85 checkout-coupon-remove#79e25961 checkout-generate#f7c6f683 checkout-item-add#78e4804b checkout-item-remove#18598fda checkout-item-update#85fa52b9 checkout-proceed#062a5990 checkout-retrieve#62bba38a
@@ -18432,7 +18431,7 @@
 19da9c-5.myshopify.com	a9af6443
 19dacd.myshopify.com	a9af6443
 19daf0-2.myshopify.com	a9af6443
-19damoa.org	685e74a3
+19damoa.org	da39a3ee
 19db97-2.myshopify.com	a9af6443
 19dcc6-3.myshopify.com	a9af6443
 19dcdf-4.myshopify.com	a9af6443
@@ -57790,6 +57789,7 @@ bigelowtea.com	4479a458
 bigenergybrand.myshopify.com	61e64875
 bigfatphids.myshopify.com	a9af6443
 bigfestival.in	37007769
+bigfigmattress.com	4479a458
 bigfishideas-com.myshopify.com	61e64875
 bigfloetoli.com	4479a458
 bigfoot-4x4.myshopify.com	a9af6443
@@ -59739,7 +59739,6 @@ bonos-juweeltjes.myshopify.com	a9af6443
 bonparfumeur.com	da39a3ee
 bonpoint.com	4479a458
 bonprix.hr	4479a458
-bonprix.si	4479a458
 bonprixoutlet.com	4479a458
 bonrichacademy.com	bb34c1bd
 bonsai.co.uk	bb34c1bd
@@ -60989,6 +60988,7 @@ broadway-up-close.myshopify.com	a9af6443
 broadway-vanities.myshopify.com	a9af6443
 broadwaydirect.com	53780510
 broadwaylifestyle.com	4479a458
+broadwaylive.in	da39a3ee
 broadwaymerchandiseshop.com	da39a3ee
 broadwaysupplies.com	bb34c1bd
 broc-cellars.myshopify.com	a9af6443
@@ -61318,7 +61318,6 @@ bubblemuffin.com	bb34c1bd
 bubblepopparties.myshopify.com	a9af6443
 bubbleroom.dk	4479a458
 bubbleroom.fi	4479a458
-bubbleroom.no	4479a458
 bubbleroom.se	4479a458
 bubbles-and-books-shop.myshopify.com	a9af6443
 bubbles-bliss-bombs.myshopify.com	a9af6443
@@ -66949,7 +66948,7 @@ cmrdisegni.com	bb34c1bd
 cms.gov	dafb2dea
 cmsgraphicprints.myshopify.com	a9af6443
 cmsigames.myshopify.com	a9af6443
-cmsinter.net	685e74a3
+cmsinter.net	da39a3ee
 cmsinternet.com	da39a3ee
 cmt-imaging.myshopify.com	a9af6443
 cmtcwc-cc.myshopify.com	a9af6443
@@ -68994,6 +68993,7 @@ craftstorebyharshu.com	da39a3ee
 craftsupply.co	bb34c1bd
 craftsway.com	bb34c1bd
 crafttaproom.myshopify.com	61e64875
+craftup.ro	da39a3ee
 craftwear-equestrian.myshopify.com	a9af6443
 craftwithsarah.com	bb34c1bd
 craftwoodcreations.co.uk	bb34c1bd
@@ -73377,7 +73377,6 @@ distrimedellinn.com	4479a458
 distrio-marketing.myshopify.com	a9af6443
 distripsandmoreapparel.myshopify.com	a9af6443
 distritoblanco.com.ar	794b8973
-distritomax.com	8b50d914
 distritoperfume.co	4479a458
 distro-y-distro.myshopify.com	a9af6443
 disturb.fi	4479a458
@@ -111664,6 +111663,7 @@ mohsinsaeedfabrics.pk	da39a3ee
 mohsintextiles.com	37007769
 moi-et-marie.com	da39a3ee
 moi-ko.myshopify.com	a9af6443
+moiatakozmetika.com	da39a3ee
 moidaus.com	da39a3ee
 moika-naturalcosmetics.myshopify.com	a9af6443
 moikoo.myshopify.com	a9af6443
@@ -117667,6 +117667,7 @@ obtainhigh.com	bb34c1bd
 obtusejewellery.myshopify.com	a9af6443
 obuca.net	357f4ac8
 obucagazela.rs	357f4ac8
+obudget.org	da39a3ee
 obvious-plant.myshopify.com	a9af6443
 obws.com	da39a3ee
 obxbeachcabanaservices.com	bb34c1bd
@@ -123817,7 +123818,7 @@ polishpotteryoutlet.com	da39a3ee
 polishup.com.au	bb34c1bd
 poliskart.com	8b50d914
 politicalplaylist.myshopify.com	a9af6443
-politico.com	0c218e70
+politico.com	ce391562
 politics-girl.myshopify.com	a9af6443
 politishield.myshopify.com	a9af6443
 politix.com.au	8b50d914
@@ -126094,7 +126095,6 @@ purvari.myshopify.com	a9af6443
 purvival.com	da39a3ee
 purwell.com	bb34c1bd
 puryfier.myshopify.com	61e64875
-purzelheld.de	4479a458
 pusatpelancongan.com	bb34c1bd
 push-private-fitness.myshopify.com	a9af6443
 pushas.com	4479a458
@@ -141394,7 +141394,6 @@ sun-sure-estates.com	bb34c1bd
 sun-valley-community-school.myshopify.com	a9af6443
 sun-valley.com	da39a3ee
 sun.io	1487434a
-sun.store	fd99017e
 suna-cottons.myshopify.com	a9af6443
 sunaho.myshopify.com	a9af6443
 sunandmooncouture.myshopify.com	a9af6443

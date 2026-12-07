@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 6b0eb4ef825a767f927f673099ecd231314ca44a3314d275d98c9d1c1a72861e
-// 103 capabilities, 1108 providers, 7067 typed functions, 20 refused.
+// Manifest version: faaccf3b6c09d6c203017b69fb0ee9b4d937ea932e74ec9baa060ddde6f7c77c
+// 103 capabilities, 1108 providers, 7068 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -114498,6 +114498,22 @@ interface ListHeadlinesArgs {
   limit?: number; // How many headlines, default 30 (a feed carries 30).
 }
 
+interface PoliticoArticle {
+  url: string;
+  headline: string;
+  dek: string | null;
+  authors: { name: string; url: string | null }[];
+  published: string | null;
+  modified: string | null;
+  image: string | null;
+  body: string | null;
+  bodyIsPartial: boolean; // true when the page paywalls the rest
+}
+
+interface GetArticleArgs {
+  url: string; // Article URL or path, e.g. /news/2026/12/06/schumer-to-retire-01195030
+}
+
   /**
    * POLITICO political news: latest headlines by section and RSS feed, articles, site search,
    * Playbook and other newsletter issues, live-update blogs, authors, tags, polls, podcasts and
@@ -114512,6 +114528,12 @@ interface ListHeadlinesArgs {
 
     /** Lists the RSS feeds rss.politico.com publishes, with the slug listHeadlines takes. */
     listFeeds(): Promise<{ feeds: PoliticoFeed[] }>;
+
+    /**
+     * Reads one article by URL or path (/news/YYYY/MM/DD/<slug>): headline, dek, authors, publish
+     * and update times, image and body text (partial when paywalled).
+     */
+    getArticle(args: GetArticleArgs): Promise<PoliticoArticle>;
   }
 }
 
@@ -144175,7 +144197,8 @@ interface EventDetails {
   venue?: string;
   date?: string;
   availability?: "InStock" | "SoldOut" | "PreOrder" | "unknown";
-  priceRange?: { minPrice?: number; maxPrice?: number };
+  priceRange?: { minPrice?: number; maxPrice?: number; currency?: string };
+  priceNote?: string;
   description?: string;
   image?: string;
 }

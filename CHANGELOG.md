@@ -7,6 +7,71 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.80.0 (2026-12-07)
+
+**Websites**
+
+- +15 websites, +197 functions, -28 websites, -337 functions. 157,228 websites and 1,578,010 functions in all.
+
+Added:
+
+- 14 websites, functions not listed yet:
+  - broadwaylive.in
+  - craftup.ro
+  - dermalogica.de
+  - hanrousa.com
+  - hypeelixir.com
+  - lecoqsportif.com.co
+  - moiatakozmetika.com
+  - movino.com
+  - nowfound.app
+  - obudget.org
+  - saxshop.com
+  - swanndri.co.nz
+  - tgtluxe.com
+  - vincentwatch.com.sg
+- bigfigmattress.com: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+
+Changed:
+
+- politico.com: added `getArticle`
+
+Removed:
+
+- 19 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - angrila.com
+  - bonprix.si
+  - bubbleroom.no
+  - byoma.com
+  - decocuir.com
+  - deqalli.nl
+  - em-power.it
+  - heattrak.com
+  - levelxblack.com
+  - maxizoo.dk
+  - mazenonline.com
+  - nautikalazer.com.br
+  - newburycomics.com
+  - purzelheld.de
+  - signsonline.com
+  - touredge.com
+  - valusis.com
+  - velo-orange.com
+  - virtual-college.co.uk
+- 4 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - rollersnakes.co.uk
+  - sundaybazar.com.pk
+  - woodbrass.nl
+  - yellowrabbit.mx
+- 4 websites, each with `search_shop_policies_and_faqs`:
+  - bangbang.com.hk
+  - distritomax.com
+  - ebebek.co.uk
+  - strictlylimitedgames.com
+- sun.store: `get_offer`, `list_categories`, `search_offers`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.79.0 (2026-12-07)
 
 **Websites**

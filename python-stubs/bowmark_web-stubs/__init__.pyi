@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 6b0eb4ef825a767f927f673099ecd231314ca44a3314d275d98c9d1c1a72861e
-# 103 capabilities, 1108 providers, 7039 typed functions, 20 refused.
+# Manifest version: faaccf3b6c09d6c203017b69fb0ee9b4d937ea932e74ec9baa060ddde6f7c77c
+# 103 capabilities, 1108 providers, 7040 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -74935,6 +74935,24 @@ class Prv_politico_PoliticoFeed_Out(TypedDict):
     title: str
     url: str
 
+class Prv_politico_GetArticleArgs_In(TypedDict):
+    url: str
+
+class Prv_politico_PoliticoArticle_Out(TypedDict):
+    url: str
+    headline: str
+    dek: str | None
+    authors: list[Prv_politico_PoliticoArticle_Out_authors_item_Out]
+    published: str | None
+    modified: str | None
+    image: str | None
+    body: str | None
+    bodyIsPartial: bool
+
+class Prv_politico_PoliticoArticle_Out_authors_item_Out(TypedDict):
+    name: str
+    url: str | None
+
 class Prv_polymarket_polymarketMarket_Out(TypedDict):
     slug: str
     question: str
@@ -95004,12 +95022,14 @@ class Prv_ticketmaster_mx_EventDetails_Out(TypedDict):
     date: NotRequired[str]
     availability: NotRequired[Literal["InStock"] | Literal["SoldOut"] | Literal["PreOrder"] | Literal["unknown"]]
     priceRange: NotRequired[Prv_ticketmaster_mx_EventDetails_Out_priceRange_Out]
+    priceNote: NotRequired[str]
     description: NotRequired[str]
     image: NotRequired[str]
 
 class Prv_ticketmaster_mx_EventDetails_Out_priceRange_Out(TypedDict):
     minPrice: NotRequired[float]
     maxPrice: NotRequired[float]
+    currency: NotRequired[str]
 
 class Prv_ticketmaster_nl_search_args_In(TypedDict):
     query: str
@@ -148016,6 +148036,11 @@ class Prv_politico(Protocol):
 
     async def listFeeds(self, /) -> Prv_politico_listFeeds_return_Out:
         """Lists the RSS feeds rss.politico.com publishes, with the slug listHeadlines takes."""
+
+    async def getArticle(self, args: Prv_politico_GetArticleArgs_In, /) -> Prv_politico_PoliticoArticle_Out:
+        """Reads one article by URL or path (/news/YYYY/MM/DD/<slug>): headline, dek, authors,
+        publish and update times, image and body text (partial when paywalled).
+        """
 
 class Prv_polymarket(Protocol):
     """Polymarket's own prediction markets — search by keyword or browse the newest, and read

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 6b0eb4ef825a767f927f673099ecd231314ca44a3314d275d98c9d1c1a72861e
-// 7039 checked, 20 unchecked.
+// Manifest version: faaccf3b6c09d6c203017b69fb0ee9b4d937ea932e74ec9baa060ddde6f7c77c
+// 7040 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "6b0eb4ef825a767f927f673099ecd231314ca44a3314d275d98c9d1c1a72861e",
+  "version": "faaccf3b6c09d6c203017b69fb0ee9b4d937ea932e74ec9baa060ddde6f7c77c",
   "units": {
     "address_validation": {
       "defs": {
@@ -162905,6 +162905,18 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.politico": {
       "defs": {
+        "GetArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "ListHeadlinesArgs": {
           "k": "object",
           "props": [
@@ -162936,11 +162948,22 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
-        "listFeeds": []
+        "listFeeds": [],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetArticleArgs"
+            },
+            "optional": false
+          }
+        ]
       },
       "digests": {
-        "listHeadlines": "a37f4ad889659916",
-        "listFeeds": "da2068fd8a04c602"
+        "listHeadlines": "1b85ca0a2cb796b1",
+        "listFeeds": "3350ec9c3c301bca",
+        "getArticle": "d67cbaffac749ec1"
       }
     },
     "providers.polymarket": {
@@ -206839,8 +206862,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "c9f0295132aabbe8",
-        "getEvent": "6e1c911cd7912b28"
+        "search": "8190ee8fed88c867",
+        "getEvent": "922e6a1a247efcf7"
       }
     },
     "providers.ticketmaster_nl": {

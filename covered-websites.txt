@@ -54754,6 +54754,7 @@ bigelowtea.com	bigelowtea.com	14
 bigenergybrand.myshopify.com	Bigenergybrand	8
 bigfatphids.myshopify.com	BigFATPhids	10
 bigfestival.in	bigfestival.in	16
+bigfigmattress.com	bigfigmattress.com	14
 bigfishideas-com.myshopify.com	Bigfishideascom	8
 bigfloetoli.com	bigfloetoli.com	14
 bigfoot-4x4.myshopify.com	Bigfoot 4X4	10
@@ -56703,7 +56704,6 @@ bonos-juweeltjes.myshopify.com	Bono's Juweeltjes	10
 bonparfumeur.com	bonparfumeur.com	16
 bonpoint.com	bonpoint.com	14
 bonprix.hr	bonprix.hr	14
-bonprix.si	bonprix.si	14
 bonprixoutlet.com	bonprixoutlet.com	14
 bonrichacademy.com	Bonrich Academy	6
 bonsai.co.uk	Greenwood Bonsai Studio	6
@@ -57953,6 +57953,7 @@ broadway-up-close.myshopify.com	Broadway Up Close	10
 broadway-vanities.myshopify.com	Broadway Vanities	10
 broadwaydirect.com	broadwaydirect.com	4
 broadwaylifestyle.com	broadwaylifestyle.com	14
+broadwaylive.in	broadwaylive.in	14
 broadwaymerchandiseshop.com	broadwaymerchandiseshop.com	14
 broadwaysupplies.com	Broadway Industrial Supplies	6
 broc-cellars.myshopify.com	Broc Cellars	10
@@ -58282,7 +58283,6 @@ bubblemuffin.com	Bubble Muffin	6
 bubblepopparties.myshopify.com	bubblepopparties	10
 bubbleroom.dk	bubbleroom.dk	14
 bubbleroom.fi	bubbleroom.fi	14
-bubbleroom.no	bubbleroom.no	14
 bubbleroom.se	bubbleroom.se	14
 bubbles-and-books-shop.myshopify.com	Bubbles and Books	10
 bubbles-bliss-bombs.myshopify.com	Bubbles Bliss & Bombs	10
@@ -65958,6 +65958,7 @@ craftstorebyharshu.com	craftstorebyharshu.com	14
 craftsupply.co	Craft Supply Co	6
 craftsway.com	CraftsWay.,LLC Artificial Flowers & Crafts Items	6
 crafttaproom.myshopify.com	BlackCatLiverpool	8
+craftup.ro	craftup.ro	14
 craftwear-equestrian.myshopify.com	Craftwear Equestrian	10
 craftwithsarah.com	Craft with Sarah	6
 craftwoodcreations.co.uk	Button-It & Craftwood Creations	6
@@ -69086,7 +69087,7 @@ dempsey-jewelry.myshopify.com	Jillian Dempsey	10
 demun-jones-merchandise.myshopify.com	Demun Jones Merchandise	10
 den-lille-sybutikken.myshopify.com	Den Lille Sybutikken	10
 den-living.co.uk	Den Living	6
-denalielectronics.com	denalielectronics.com	1
+denalielectronics.com	denalielectronics.com	14
 denalipaint.myshopify.com	Hometown Farm and Supply	10
 denateljee.myshopify.com	Den Ateljee	10
 denbeste-motorsports.myshopify.com	DenBeste Motorsports	10
@@ -70341,7 +70342,6 @@ distrimedellinn.com	distrimedellinn.com	14
 distrio-marketing.myshopify.com	Distrio Marketing Canada	10
 distripsandmoreapparel.myshopify.com	DisMornings Apparel	10
 distritoblanco.com.ar	distritoblanco.com.ar	8
-distritomax.com	distritomax.com	1
 distritoperfume.co	distritoperfume.co	14
 distro-y-distro.myshopify.com	Distrotable	10
 disturb.fi	disturb.fi	1
@@ -108628,6 +108628,7 @@ mohsinsaeedfabrics.pk	mohsinsaeedfabrics.pk	14
 mohsintextiles.com	mohsintextiles.com	16
 moi-et-marie.com	moi-et-marie.com	14
 moi-ko.myshopify.com	MOIANDKO	10
+moiatakozmetika.com	moiatakozmetika.com	14
 moidaus.com	moidaus.com	14
 moika-naturalcosmetics.myshopify.com	MOIKA NaturalCosmetics	10
 moikoo.myshopify.com	moikoo	10
@@ -114631,6 +114632,7 @@ obtainhigh.com	OBTAIN HIGH	6
 obtusejewellery.myshopify.com	Obtuse Jewellery	10
 obuca.net	obuca.net	1
 obucagazela.rs	obucagazela.rs	1
+obudget.org	obudget.org	3
 obvious-plant.myshopify.com	Obvious Plant	10
 obws.com	obws.com	14
 obxbeachcabanaservices.com	obxBeachCabanaServices.com	6
@@ -120781,7 +120783,7 @@ polishpotteryoutlet.com	polishpotteryoutlet.com	16
 polishup.com.au	Polishup	6
 poliskart.com	poliskart.com	14
 politicalplaylist.myshopify.com	Political Playlist	10
-politico.com	POLITICO	2
+politico.com	POLITICO	3
 politics-girl.myshopify.com	PoliticsGirl	10
 politishield.myshopify.com	Politishield	10
 politix.com.au	politix.com.au	1
@@ -123058,7 +123060,6 @@ purvari.myshopify.com	Purvari	10
 purvival.com	purvival.com	14
 purwell.com	Purwell	6
 puryfier.myshopify.com	puryfier	8
-purzelheld.de	purzelheld.de	14
 pusatpelancongan.com	Pusat Pelancongan	6
 push-private-fitness.myshopify.com	Chad's Tees	10
 pushas.com	pushas.com	1
@@ -138358,7 +138359,6 @@ sun-sure-estates.com	Sun Sure Estates	6
 sun-valley-community-school.myshopify.com	Sun Valley Community School	10
 sun-valley.com	sun-valley.com	14
 sun.io	sun.io	36
-sun.store	sun.store	3
 suna-cottons.myshopify.com	Suna Cotton	10
 sunaho.myshopify.com	sunaho ONLINE Store	10
 sunandmooncouture.myshopify.com	Sun and Moon Couture	10
@@ -141278,7 +141278,7 @@ thailanwhen.myshopify.com	Thailan When	10
 thaimeasuring.com	THAI MEASURING INSTRUMENT	6
 thaimui.co.th	ไทยมุ้ย THMUI - ผู้เชี่ยวชาญลวดสลิง อุปกรณ์ยกหิ้วมาตรฐานสากล	6
 thaipoolsupplies.in.th	Thai pool supplies	6
-thaipropertiesnetwork.com	thaipropertiesnetwork.com	21
+thaipropertiesnetwork.com	thaipropertiesnetwork.com	25
 thaisamulet.com	Thaisamulet	6
 thaiweed.io	High Thai Weed Bangkok	6
 thaliacapos.com	ThaliaCapos.com	10
@@ -151506,7 +151506,7 @@ vjuuau-j1.myshopify.com	Vytadose	10
 vkbsimcontrollers.com	vkbsimcontrollers.com	14
 vkdveronikdesign.myshopify.com	VKD VeroniKDesign	10
 vkgy.myshopify.com	vkgy	10
-vkngjewelry.com	vkngjewelry.com	1
+vkngjewelry.com	vkngjewelry.com	14
 vktry.com	vktry.com	16
 vkttye-kh.myshopify.com	Lieselot Engelen	10
 vkv36g-yr.myshopify.com	Rocket Bins	10
