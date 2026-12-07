@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 4668c720a454d79d2d374e9ee5cda209d3ea4947b9ef08f135775472a3488992
+// Manifest version: 8e72a2b878f8e94ffacf7d2c72115347851bece1946db859a3eccb63968ff949
 // 103 capabilities, 1105 providers, 7030 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -5473,6 +5473,9 @@ interface SourceLimit {
   found: number;
   available: number | null;
   cappedBy: ("limit" | "source")[];
+  partial: boolean | null;
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown";
+  nextCursor: string | null;
 }
 
 interface G2Summary {
@@ -5768,7 +5771,9 @@ interface CallOptions {
      * — measured 2026-09-12, an answerable query repeats identically while an unanswerable one
      * returns a fresh unrelated set every time. A partially-relevant substitution is still not
      * caught. When every engine fails this THROWS rather than returning zero rows, because no
-     * engine reached is not the same as nothing found.
+     * engine reached is not the same as nothing found. A Google zero is asked twice before it is
+     * believed, then Bing and DuckDuckGo are asked; zero rows that still stand carry a warning
+     * saying to retry, because a Google zero has been measured to be transient.
      */
     web(query: string | {query: string, limit?: number}, limit?: number, options?: CallOptions): Promise<SearchWebResult>;
 
@@ -63078,6 +63083,7 @@ interface G2ReviewList {
   product: { slug: string; name: string; url: string };
   reviews: G2Review[];
   warnings?: string[]; // when G2 holds more than came back, or a bucket's feed failed
+  coverage?: ListCoverage; // how much of G2's list came back. `available` is always null (G2's own total is behind its bot wall; getProduct reads it); `partial` is null when no feed came back full, because G2's feed does not publish every review. No continuation: `nextCursor` is null
 }
 
 interface G2Review {
@@ -63092,6 +63098,15 @@ interface G2Review {
   problemsSolved: string | null;
   recommendations: string | null;
   answers: { question: string; answer: string }[]; // every question/answer pair on the review, in G2's order
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -119469,6 +119484,16 @@ interface RedditThread {
   sort: "confidence" | "top" | "new" | "controversial" | "old" | "qa";
   comments: RedditComment[]; // nested
   moreComments: { count: number; ids: string[] } | null; // top-level comments still folded once limit was reached; ids empty
+  coverage: ListCoverage; // how much of the thread's comments came back: `available` is the post's comment count (it counts removed comments, so reaching the end reads "complete" below it); folded replies this door does not unfold read "source-cap"; no continuation, `nextCursor` is null
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
 interface RedditUserInfo {
@@ -147558,10 +147583,20 @@ interface TrustpilotCompany {
   countryCode: string | null;
   recentReviews: TrustpilotReview[];
   warnings: string[];
+  coverage: ListCoverage; // how much of the company's reviews came back: `available` is Trustpilot's own count; the first page only, so `nextCursor` is null
 }
 
 interface TrustpilotGetCompanyArgs {
   domain: string;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -147576,7 +147611,8 @@ interface TrustpilotGetCompanyArgs {
      * TrustScore (out of 5), star rating, total review count, reviews in the last 12 months, the
      * 1-5 star breakdown, category, whether the profile is claimed, and the latest reviews on the
      * first page, each with its own Trustpilot review id and url and the company's reply.
-     * `warnings` says how many came back of the total.
+     * `warnings` says how many came back of the total, and `coverage` says the same as fields
+     * (returned, available, partial, stopReason).
      */
     getCompany(args: TrustpilotGetCompanyArgs | string): Promise<TrustpilotCompany>;
   }

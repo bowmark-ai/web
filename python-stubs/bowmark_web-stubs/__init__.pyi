@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 4668c720a454d79d2d374e9ee5cda209d3ea4947b9ef08f135775472a3488992
+# Manifest version: 8e72a2b878f8e94ffacf7d2c72115347851bece1946db859a3eccb63968ff949
 # 103 capabilities, 1105 providers, 7002 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -3299,6 +3299,9 @@ class Cap_reviews_SourceLimit_Out(TypedDict):
     found: float
     available: float | None
     cappedBy: list[Literal["limit"] | Literal["source"]]
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Cap_school_shopping_basket_priceList_args_In(TypedDict):
     items: Sequence[str]
@@ -41439,6 +41442,7 @@ class Prv_g2_G2ReviewList_Out(TypedDict):
     product: Prv_g2_G2ReviewList_Out_product_Out
     reviews: list[Prv_g2_G2Review_Out]
     warnings: NotRequired[list[str]]
+    coverage: NotRequired[Prv_g2_ListCoverage_Out]
 
 class Prv_g2_G2ReviewList_Out_product_Out(TypedDict):
     slug: str
@@ -41467,6 +41471,14 @@ class Prv_g2_G2Review_Out_reviewer_Out(TypedDict):
 class Prv_g2_G2Review_Out_answers_item_Out(TypedDict):
     question: str
     answer: str
+
+class Prv_g2_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_gap_GapSearchArgs_In(TypedDict):
     query: str
@@ -78011,6 +78023,7 @@ class Prv_reddit_RedditThread_Out(TypedDict):
     sort: Literal["confidence"] | Literal["top"] | Literal["new"] | Literal["controversial"] | Literal["old"] | Literal["qa"]
     comments: list[Prv_reddit_RedditComment_Out]
     moreComments: Prv_reddit_RedditThread_Out_moreComments_u0_Out | None
+    coverage: Prv_reddit_ListCoverage_Out
 
 class Prv_reddit_RedditComment_Out(TypedDict):
     id: str
@@ -78042,6 +78055,14 @@ class Prv_reddit_RedditComment_Out_viewer_u0_Out(TypedDict):
 class Prv_reddit_RedditThread_Out_moreComments_u0_Out(TypedDict):
     count: float
     ids: list[str]
+
+class Prv_reddit_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_reddit_getSubredditPosts_input_u1_In(TypedDict):
     subreddit: str
@@ -97555,6 +97576,7 @@ class Prv_trustpilot_TrustpilotCompany_Out(TypedDict):
     countryCode: str | None
     recentReviews: list[Prv_trustpilot_TrustpilotReview_Out]
     warnings: list[str]
+    coverage: Prv_trustpilot_ListCoverage_Out
 
 class Prv_trustpilot_TrustpilotCompany_Out_ratingDistribution_u0_Out(TypedDict):
     one: float
@@ -97576,6 +97598,14 @@ class Prv_trustpilot_TrustpilotReview_Out(TypedDict):
 class Prv_trustpilot_TrustpilotReview_Out_reply_u0_Out(TypedDict):
     text: str
     publishedDate: str | None
+
+class Prv_trustpilot_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_tryalma_com_SearchResponse_Out(TypedDict):
     results: list[Prv_tryalma_com_SearchResult_Out]
@@ -111787,7 +111817,10 @@ class Cap_search(Protocol):
         rather than a bad ranking — measured 2026-09-12, an answerable query repeats identically
         while an unanswerable one returns a fresh unrelated set every time. A partially-relevant
         substitution is still not caught. When every engine fails this THROWS rather than
-        returning zero rows, because no engine reached is not the same as nothing found.
+        returning zero rows, because no engine reached is not the same as nothing found. A
+        Google zero is asked twice before it is believed, then Bing and DuckDuckGo are asked;
+        zero rows that still stand carry a warning saying to retry, because a Google zero has
+        been measured to be transient.
         """
 
     async def news(self, query: str | Cap_search_news_query_u1_In, limit: float | None = None, options: Cap_search_CallOptions_In | None = None, /) -> Cap_search_SearchNewsResult_Out:
@@ -158012,7 +158045,8 @@ class Prv_trustpilot(Protocol):
         works). Returns the TrustScore (out of 5), star rating, total review count, reviews in
         the last 12 months, the 1-5 star breakdown, category, whether the profile is claimed,
         and the latest reviews on the first page, each with its own Trustpilot review id and url
-        and the company's reply. `warnings` says how many came back of the total.
+        and the company's reply. `warnings` says how many came back of the total, and `coverage`
+        says the same as fields (returned, available, partial, stopReason).
         """
 
 class Prv_tryalma_com(Protocol):
