@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 157,230 sites, generated 2026-12-07.
+# Every website Bowmark covers: 157,228 sites, generated 2026-12-07.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -50317,7 +50317,7 @@ astria.ai	astria.ai	57
 astriafarm.com	astriafarm.com	14
 astridandmiyu.com	astridandmiyu.com	16
 astridweigel.com	Astrid Weigel	6
-astrina.io	astrina.io	27
+astrina.io	astrina.io	2
 astro-treats.myshopify.com	Astro Treats	10
 astrobiscuit.myshopify.com	astrobiscuit	10
 astrobotic.myshopify.com	Astrobotic	10
@@ -72729,7 +72729,6 @@ ebbymagazine.com	Ebby Magazine	6
 ebcf11-81.myshopify.com	Windhorse - Online Storefront	10
 ebcollection.online	Pakistani Designer Dresses	6
 ebeanstalk.myshopify.com	eBeanstalk	10
-ebebek.co.uk	ebebek.co.uk	1
 ebellemy.myshopify.com	EBELLE	10
 ebematsu.myshopify.com	江部松商事	10
 ebenezer-ame-church-online-store.myshopify.com	Ebenezer AME Church Online Store	10
@@ -74178,7 +74177,6 @@ elyuna-fine-jewellery-3.myshopify.com	Elyuna Jewellery	10
 elyunquecreationsllc.myshopify.com	El Yunque Creations LLC	10
 elzbietabutikwarszawa.com	elzbietabutikwarszawa.com	14
 em-boutique-succulents-pots.myshopify.com	EM Boutique	10
-em-power.it	em-power.it	14
 em-sexton.myshopify.com	Emily Grey	10
 ema7al.com	Ema7al.com	10
 emaanadeel.com	emaanadeel.com	14
@@ -111989,7 +111987,6 @@ nauticalboatclubshop.myshopify.com	Shop Nautical Boat Club	10
 nauticaltropical.com	Nautical Tropical	6
 nauticoconut.myshopify.com	Nauti Coconut	10
 nautigirl-brands.myshopify.com	NautiGirl Brands	10
-nautikalazer.com.br	nautikalazer.com.br	14
 nautilus.com	nautilus.com	14
 nautimessage.myshopify.com	nautiMessage	10
 nauvoowinery.myshopify.com	Baxter’s Winery & Vineyards	10
@@ -114007,6 +114004,7 @@ nowandthencollectibles.com	Now And Then Collectibles	6
 nowastecoffeeshop.com	nowastecoffeeshop.com	10
 nowasteliving.co.uk	No Waste Living	6
 nowayhooks.myshopify.com	No Way! Hooks	10
+nowfound.app	nowfound.app	5
 nowframes.com	NowFrames	6
 nowherenl.myshopify.com	飛地·荷蘭 Nowhere Netherlands	10
 nowhereskateboards.myshopify.com	Nowhere Skateboards	10
@@ -120443,7 +120441,7 @@ playseat.com	playseat.com	14
 playshorts.myshopify.com	PlayShorts - Démo	10
 playstationworld.pk	Buy Xbox game pass Ultimate, Xbox pass PC ,PSN Cards Pakistan	6
 playtech.lk	PLAYTECH	6
-playtex.fr	playtex.fr	14
+playtex.fr	playtex.fr	1
 playtex.it	playtex.it	14
 playtherapytrainingresources.com	Play Therapy Training Resources	6
 playtrailmakers.com	playtrailmakers.com	10
@@ -129507,6 +129505,7 @@ saxon-kent-photography.myshopify.com	Saxon Kent	10
 saxon-london.myshopify.com	Saxon London	10
 saxon747.com	saxon747.com	10
 saxondrilling.com	Saxon Rig Equipment	6
+saxshop.com	saxshop.com	16
 saxtetpublications.com	Saxtet Publications	6
 saxxunderwear.ca	saxxunderwear.ca	14
 saxxunderwear.com	saxxunderwear.com	14
@@ -151189,7 +151188,6 @@ viridian-nutrition.com	viridian-nutrition.com	14
 viridianeclection.com	viridianeclection.com	16
 viriya.co.id	VIRIYA COMPUTAMA	6
 virtu-digital.myshopify.com	Virtu Digital	10
-virtual-college.co.uk	virtual-college.co.uk	14
 virtualbookworm.myshopify.com	Virtualbookworm Publishing	10
 virtualcathy.com	Virtual Cathy	6
 virtualconsultant.online	virtualconsultant.online	8
