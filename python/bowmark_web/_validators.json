@@ -1,5 +1,5 @@
 {
-  "version": "1ea18a7694da5876987f41cf38c9b6d36f565ba526e2f5a0d745cb0a0920577e",
+  "version": "0e9510a02252e0b4278a913454dbece28ffa5f554d7f4fe0567cbedf021b1eac",
   "units": {
     "address_validation": {
       "defs": {
@@ -104617,6 +104617,76 @@
         "getPage": "531f0465c12ddf31"
       }
     },
+    "providers.hyatt": {
+      "defs": {
+        "HyattFindHotelsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "brand",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HyattGetHotelDetailsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "findHotels": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HyattFindHotelsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getHotelDetails": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HyattGetHotelDetailsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getAwardChart": []
+      },
+      "digests": {
+        "findHotels": "603ca991a453d67d",
+        "getHotelDetails": "88541cdc779ea2a0",
+        "getAwardChart": "17c750337003fc42"
+      }
+    },
     "providers.iberia": {
       "defs": {
         "SearchLocationsArgs": {
@@ -123129,6 +123199,25 @@
       },
       "digests": {
         "getBill": "8bd86c34b95b7d5b"
+      }
+    },
+    "providers.lemlist": {
+      "defs": {},
+      "functions": {
+        "listCampaigns": [],
+        "getLead": [
+          {
+            "name": "email",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listCampaigns": "a16cea1a90a410f8",
+        "getLead": "5c9e31bb84b2e13f"
       }
     },
     "providers.letterboxd": {

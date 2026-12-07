@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 157,260 sites, generated 2026-12-07.
+# Every website Bowmark covers: 157,251 sites, generated 2026-12-07.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -60684,7 +60684,6 @@ carryom.com	carryom.com	14
 carryproof.com	carryproof.com	14
 carrythefire.shop	carrythefire.shop	14
 carryyourbottle.myshopify.com	Carry Your Bottle	10
-cars-data.com	cars-data.com	10
 cars.co.za	cars.co.za	8
 cars.com	Cars.com	4
 carshinesystem.co.uk	Car Shine Systems	6
@@ -61954,7 +61953,6 @@ charcrust.myshopify.com	charcrust	10
 chards-blend.myshopify.com	Chards Blend	10
 charge-me-later-wholesale.myshopify.com	charge me later wholesale	10
 chargebar.de	Chargebar	6
-chargebig.com	chargebig.com	10
 chargehub.com	chargehub.com	3
 chargerarms.com	Charger Arms	6
 chargergogo.myshopify.com	ChargerGoGo	10
@@ -63898,7 +63896,6 @@ cmdstore.ca	cmdstore.ca	14
 cmdstore.com	cmdstore.com	14
 cmesserceramics.myshopify.com	CMesser Ceramics	10
 cmffly.co.za	CMF Fly Tying and Fly Fishing	6
-cmfpu.com	cmfpu.com	1
 cmfrt-jeans.myshopify.com	COMFORT JEANS	10
 cmhf.myshopify.com	CMHF Official Store	10
 cmhprecision.co.za	CMH Precision	6
@@ -65511,7 +65508,6 @@ cosmoslayers.in	cosmoslayers.in	14
 cosmotogether.com	cosmotogether.com	14
 cosmowholesalepk.com	Cosmo Wholesale	6
 coso.org	coso.org	10
-cosori.com	cosori.com	14
 cosori.de	cosori.de	14
 cosori.es	cosori.es	14
 cospartyco.com	cospartyco.com	14
@@ -71483,7 +71479,6 @@ dressesstore.myshopify.com	dressesstore	10
 dressforanight.com.au	dressforanight.com.au	14
 dressforsuccess.dk	dressforsuccess.dk	14
 dressmcx.com	dressmcx.com	16
-dressmezee.com	dressmezee.com	14
 dressr.be	dressr	6
 dressthepopulation.com	dressthepopulation.com	14
 dressuron.com	dressuron.com	14
@@ -82793,7 +82788,7 @@ gisela.com	gisela.com	14
 giselle-jewelry-ch.myshopify.com	GISELLE	10
 giselle-kolb-jewelry.myshopify.com	Giselle Kolb Jewelry	10
 gishinkai.com	gishinkai.com	10
-gisou.com	Gisou EU	11
+gisou.com	Gisou EU	10
 gita-8223.myshopify.com	GITA STUDIOS	10
 gitanarosa.com	Gitana Rosa Gallery	6
 gitanocollection.com	Gitano Collection	6
@@ -83254,7 +83249,6 @@ glutenfreepalace.com	glutenfreepalace.com	14
 glutenfrei.shop	Glutenfrei.shop	10
 glutone.in	glutone.in	14
 glycinewatches.com	glycinewatches.com	14
-glyderapparel.com	glyderapparel.com	14
 glygen.org	glygen.org	54
 glyholt-grafisk.myshopify.com	Glyholt Grafisk	10
 glyn-macey-studio.myshopify.com	Glyn Macey Studio	10
@@ -84504,7 +84498,6 @@ greatamericancookies.com	Great American Cookies	6
 greatamericansleepstore.com	greatamericansleepstore.com	14
 greataustralianstore.com	Great Australian Store	6
 greatbeanbags.com	greatbeanbags.com	14
-greatbharatspares.com	greatbharatspares.com	14
 greatbiblerace.myshopify.com	GreatBibleRace	10
 greatbritishflorist.co.uk	Great British Florist	6
 greatcbdshop.com	Great CBD Shop	6
@@ -87975,6 +87968,7 @@ hippieshop.com	hippieshop.com	14
 hippieuniversity.com	hippieuniversity.com	10
 hippo-denmark.myshopify.com	HIPPO DENMARK	8
 hippo-stick.myshopify.com	HIPPOSTICK PADDLE COMPANY	10
+hippoblue.com.au	hippoblue.com.au	14
 hippolyte.fi	Valokuvataiteen verkkokauppa	6
 hippus-shop-au.myshopify.com	Hippus horse bits - Australia	10
 hippychickibiza.myshopify.com	PASSION 2 CREATE	10
@@ -89730,6 +89724,7 @@ hy00rd-cd.myshopify.com	笑足屋	10
 hyaku-pa.myshopify.com	HYAKU-PA NO BREW OCHA 日本茶	10
 hyakusyun.myshopify.com	小坂酒造場	10
 hyandmikespawnslcut.myshopify.com	Hy & Mike's North	10
+hyatt.com	Hyatt	3
 hybird-energy.myshopify.com	Hybird Energy	10
 hybr-games.myshopify.com	HYBR Games GmbH	10
 hybrid-medical-solution.myshopify.com	hybrid-medical-solution	10
@@ -98785,7 +98780,6 @@ lamgat.co.za	LAM-GAT	6
 lamilagrosalab.com	La Milagrosa Lab	6
 lamimigb.com	lamimigb.com	16
 laminaatenparket.nl	laminaatenparket.nl	14
-laminat-shop24.com	laminat-shop24.com	16
 laminatedoor.com.sg	HDB Laminate Main Door, Metal Gate and Bedroom Door Supplier in Singapore	6
 lamior.com	lamior.com	14
 lammeuld.dk	lammeuld.dk	14
@@ -99944,6 +99938,7 @@ lemis.pk	lemis.pk	14
 lemkininstitute.com	lemkininstitute.com	10
 lemkus.com	lemkus.com	16
 lemlem.com	lemlem.com	16
+lemlist.com	lemlist	2
 lemmelive.com	lemmelive.com	14
 lemmofuture.com	lemmofuture.com	16
 lemohairdupetitfaiteau.myshopify.com	Le Mohair du Petit Faiteau	10
@@ -100393,7 +100388,6 @@ liamm1.myshopify.com	Liamm1	8
 liamolly.myshopify.com	Liamolly	10
 lianardos-trunk.myshopify.com	LiaNardo's Trunk	10
 liandli.in	liandli.in	14
-lianlianpay.com	lianlianpay.com	4
 lianwilson.com	artisan jewelry ~ bespoke designs	6
 liaorganic-t.myshopify.com	Liaorganic.T	10
 liarnoise.myshopify.com	liarnoise	10
@@ -111987,7 +111981,6 @@ naturtreu.de	naturtreu.de	1
 naturu.sk	Naturu.sk	10
 naturvibes.de	naturvibes.de	14
 naturxheal.com	NatuRxHeal.com	10
-naturya.com	naturya.com	14
 naturylbynbk.myshopify.com	NATURYL	10
 natuurlijkespeelmaterialen.myshopify.com	Natuurlijk Spelen	10
 natvbasics.com	natvbasics.com	14
@@ -125391,7 +125384,6 @@ rembeshaessentials.co.ke	Rembesha Essentials	6
 rembrandt.co.nz	rembrandt.co.nz	14
 remedi.care	remedi.care	10
 remediovet.com	remediovet.com	14
-remediumfarm.ro	remediumfarm.ro	1
 remedycenter.com	Remedy	6
 remedykart.in	remedykart.in	6
 remedyliquor.com	remedyliquor.com	14
@@ -125880,6 +125872,7 @@ reviled.myshopify.com	Reviled	10
 revinto.in	Revinto	6
 revisionskincare.com	Revision Skincare	16
 revistarelampago.myshopify.com	Revista Relâmpago	10
+revitalash.com	revitalash.com	14
 revitalize-medical-spa.myshopify.com	Revitalize Medical Spa	10
 revitalizemedispa.myshopify.com	Revitalize Medi Spa	10
 revitsport.com	revitsport.com	14
@@ -149343,7 +149336,6 @@ usatuan.myshopify.com	USATUAN	10
 usaviptours.com	usaviptours.com	6
 usbank.com	U.S. Bank	2
 usbathstore.com	usbathstore.com	14
-uscargocontrol.com	uscargocontrol.com	14
 usccb-lmfly.myshopify.com	USCCB-LMFLY	10
 usceshonn.com	usceshonn.com	1
 uscfsales.com	uscfsales.com	14
@@ -155279,7 +155271,6 @@ xb-wishlist.myshopify.com	XB Wishlist	8
 xbagsstore.myshopify.com	xbagsstore	8
 xbegsf-9u.myshopify.com	Metro St. Louis Millionaire's Club	10
 xbfqrn-7f.myshopify.com	McCormick Jam Co	10
-xbloom.com	xbloom.com	14
 xbotgo.com	xbotgo.com	14
 xbotgo.myshopify.com	Y's Factory	10
 xbundler.myshopify.com	XBundler	8

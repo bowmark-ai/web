@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,260 sites, generated 2026-12-07.
+# Every website Bowmark covers and the functions it has: 157,251 sites, generated 2026-12-07.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -707,6 +707,7 @@
 = 3ad1ba60 answer_application#88e70c8a apply_to_jobs#6f55415e apply_with_url#5b097209 find_matches#65219a08 get_account_status#fc4ff621 get_application_questions#37426893 get_application_status#cbd2cf56 get_onboarding#fc4ff621 get_profile#fc4ff621 list_my_applications#0a2193b7 save_onboarding_step#7bc1dd2c save_profile#d5d174bc search_jobs#a40ee990
 = 3ad6ef02 browse_by_topic#ac6b799c get_article#2860c454 get_site_info#99a82ecf list_courses#99a82ecf search_happiness_content#a0cd3351
 = 3ae22491 findLocalOffice
+= 3b290e9a getLead listCampaigns
 = 3b339fc6 get_page#1845798d list_events#2af92037 list_news#6391b871 list_training#761e53a3 search_blog#42f7968b
 = 3b343a1d check_ip#943e5287
 = 3b39f96f query_docs_filesystem_eden_ai_documentation#1c279d62 search_eden_ai_documentation#d5bf627d submit_feedback#7fd329e5
@@ -1472,7 +1473,6 @@
 = 794321d7 addToCart getCart getDeliveryEstimate getProduct getReviewSummary getSeller listBestSellerCategories listBestSellers listCategoryProducts listDeals listMostWishedFor listNewReleases listOrders listRelatedProducts listReviews listSellerOffers listVariations searchProducts searchWholeFoods suggestKeywords
 = 794a97cb get_icon_png#2740f5d2 get_icon_svg#36d267b3 get_icon_svg_bulk#7956723f get_popular_icons#87cf3c54 get_related_icons#de523d21 list_categories#96dc650d search_icons#941804aa search_uicons#51e174d9
 = 794b8973 get_cart#1f3203e2 get_free_shipping_promotions#628f963f get_payment_methods#2a88179c get_promotions#0aa82f7b get_shipping_methods#c632ced6 order_tracking#aee28126 search_products#55a9f92d update_cart#01d2084d
-= 7950cb62 close_payment#cd2d80e1 confirm_bankcard_payment#fdaeb13f create_payment#069d5c25 query_payment#cd2d80e1
 = 79583e79 gmgn-trend#062b83ed token-info#2ab2c59f
 = 797467c0 ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f cartCreate cartLinesAdd cartLinesRemove cartLinesUpdate complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getProduct get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listPromotions lookup_catalog#1b7541e7 read search search_catalog#00f04bbe update_cart#e19c1555 update_checkout#7c15eb83
 = 79b68113 get_case#91bbf966 get_court_reports#0d1b05ef list_cases_for_party#a0268eca monitor_case#1196015a search_parties#04efcad3
@@ -1969,6 +1969,7 @@
 = a25c62de search_xsolla_sources#df460d18
 = a2685e95 findSeller getAvailability getExperience getPriceQuote listExperiences listWaivers
 = a2834d06 browseCategory browseDesigner search
+= a2a513fb findHotels getAwardChart getHotelDetails
 = a2bae834 get_api_reference#005e35b6 get_feature_guide#e6585ed7 get_latest_sdk_version#70d6f843 get_release_notes#99844644 search_knowledge#eff22528
 = a2c4df5d docsumo_add_doctype_fields#96c7dcb3 docsumo_add_record#0e582f1a docsumo_add_records_table_column#95518c61 docsumo_agents_hub_check_model_status#24b38a6f docsumo_agents_hub_create_custom_model#bfbd9c2b docsumo_agents_hub_duplicate_model#737bcc16 docsumo_agents_hub_enable_model#7065afc8 docsumo_agents_hub_list_models#d4ac7aa9 docsumo_agents_hub_validate_title#2dc466bb docsumo_apply_router_conditions#d1a10ec4 docsumo_autosplit_download#aef18a8d docsumo_cancel_workflow_execution#dfc86e25 docsumo_check_doctype_schema#d06cd4d2 docsumo_check_workflow_publishable#50e56e1d docsumo_configure_delete_doctype#1da5d8f6 docsumo_configure_disable_doctype#a2a2d054 docsumo_configure_download_samples#423e3297 docsumo_configure_get#ba3d463f docsumo_configure_get_auto_classify_status#f8745d85 docsumo_configure_get_custom_code_version#312c3092 docsumo_configure_get_model_options#c08d840d docsumo_configure_list_auto_classify_versions#2fe5c5f4 docsumo_configure_list_custom_code_versions#85a183de docsumo_configure_reset_custom_code#f4c01e44 docsumo_configure_reset_doctype#83c5692f docsumo_configure_restore_custom_code#18574883 docsumo_configure_start_auto_classify_training#89c5b9a1 docsumo_configure_validate_custom_code#a0543339 docsumo_create_case#88168bf6 docsumo_create_case_list_tab#dfdbab8f docsumo_create_casetype#1aac9c73 docsumo_create_file_upload#ed0e54ce docsumo_create_records_table#7e6b0f8b docsumo_create_workflow#ce913299 docsumo_create_workflow_from_template#1c987e41 docsumo_delete_case_list_tab#15ebd4ba docsumo_delete_cases#5b5ea49f docsumo_delete_casetype#919c94d8 docsumo_delete_doctype_fields#859449dd docsumo_delete_record#9fc719a4 docsumo_delete_records_table#2db77030 docsumo_delete_records_table_column#c811221f docsumo_delete_workflow#de815c9a docsumo_doctype_calculate_document_credits#f298c9d5 docsumo_doctype_change_document_type#03e7272d docsumo_doctype_change_document_user#a16e2f1a docsumo_doctype_create_folder#dc6c7eef docsumo_doctype_delete_documents_and_folders#3ad9306b docsumo_doctype_export_documents#80eef4f0 docsumo_doctype_get_document_counts#4ccea62b docsumo_doctype_get_folder_detail#3da0a5f7 docsumo_doctype_move_documents#609cbd40 docsumo_doctype_rename_file_or_folder#877b526f docsumo_doctype_retry_documents#3277a78e docsumo_doctype_wait_for_documents#88a284ef docsumo_download_case_validations#46a4459e docsumo_download_document#0e3b7f2f docsumo_duplicate_casetype#f63c8101 docsumo_duplicate_workflow#96feb42c docsumo_edit_workflow_graph#19da8b7d docsumo_field_setup_add_field#026cf2c5 docsumo_field_setup_add_section#4d002823 docsumo_field_setup_cancel#2ee9f4cd docsumo_field_setup_change_field_type#b41c259a docsumo_field_setup_delete#7af4ce76 docsumo_field_setup_generate_code#8bbc943d docsumo_field_setup_get#82ae0909 docsumo_field_setup_get_data_types#3de09f62 docsumo_field_setup_get_edit_field_bboxes#df6cb65e docsumo_field_setup_get_field_settings#bea44d52 docsumo_field_setup_get_lookup_fields#0ec0fc11 docsumo_field_setup_get_settings_options#2ce7245a docsumo_field_setup_rename_field#0f220578 docsumo_field_setup_rename_section#22cee45b docsumo_field_setup_reorder_fields#0d8a69b3 docsumo_field_setup_save#d6da7394 docsumo_field_setup_set_visibility#c29aeb70 docsumo_field_setup_start_session#88ea3d29 docsumo_field_setup_update_field_settings#f4004b96 docsumo_get_account_config#36f16cfd docsumo_get_account_usage#e977ae9d docsumo_get_account_user#a07629ef docsumo_get_activity_log_counts#f1cdfa6f docsumo_get_block_code#388bfa53 docsumo_get_block_references#d83652b6 docsumo_get_block_schema#f78e5914 docsumo_get_case_configuration#e5136a60 docsumo_get_case_counts#e2ad8a0d docsumo_get_case_dropdown_options#ab605481 docsumo_get_case_linked_records#f6a98b63 docsumo_get_case_overview#ef4498c0 docsumo_get_case_validations#15fc463d docsumo_get_case_view#2b42ddf5 docsumo_get_casetype_schema#a5b3d644 docsumo_get_doctype_analytics#80780f75 docsumo_get_doctype_schema_and_fields#8d5aa883 docsumo_get_document_data#e6f26e0c docsumo_get_document_types#a7e44a9c docsumo_get_execution_dag#7748ad67 docsumo_get_record#92b323bb docsumo_get_records#2a6e0ae1 docsumo_get_validation_code_version#51974eb4 docsumo_get_validation_refresh_status#21503e11 docsumo_get_webhook_config#ba2fb8e0 docsumo_get_workflow#61afcea4 docsumo_get_workflow_execution_history#3678ca7c docsumo_get_workflow_version#d0d8dc15 docsumo_import_records#8b0942b2 docsumo_link_case_record#0bb5883d docsumo_list_account_members#43676940 docsumo_list_activity_logs#0855f59d docsumo_list_block_code_versions#18920563 docsumo_list_case_documents#a905e0e5 docsumo_list_case_list_tabs#d872a609 docsumo_list_case_templates#1db6346a docsumo_list_cases#99d87c7e docsumo_list_casetypes#14352774 docsumo_list_documents#781daa62 docsumo_list_integrations#8e48ad8e docsumo_list_llm_models#a632d46a docsumo_list_records_table_history#dd5bbe6b docsumo_list_records_tables#f74afc5f docsumo_list_validation_code_versions#4cea83ec docsumo_list_workflow_blocks#df2dd0d6 docsumo_list_workflow_executions#9b974055 docsumo_list_workflow_templates#db04041d docsumo_list_workflow_test_cases#7a27dd86 docsumo_list_workflow_versions#1d512b2a docsumo_list_workflows#d98a167c docsumo_pin_block_versions#0ad3d613 docsumo_preview_case_validations#ad93880b docsumo_publish_workflow#a0f3199d docsumo_reorder_records_table_columns#d787a63d docsumo_rerun_case#dc441b1b docsumo_resolve_block_inputs#408b4def docsumo_restore_workflow_draft#9e4543c8 docsumo_review_add_grid#3dccb0dc docsumo_review_add_rows#b85f5245 docsumo_review_apply_grids#1674cfee docsumo_review_assign_region#6e46d9e4 docsumo_review_clear_column#06074df8 docsumo_review_confirm#2623f429 docsumo_review_delete_all_rows#e3c0d562 docsumo_review_delete_rows#d4c6083c docsumo_review_extract_region#c6678629 docsumo_review_find_cells#76f47b88 docsumo_review_find_fields#b05c2811 docsumo_review_find_pages#6ddcd4d2 docsumo_review_force_confirm#8252dd53 docsumo_review_get_bboxes#c31c93cc docsumo_review_get_data#a3b46b72 docsumo_review_get_date_formats#062cd5a2 docsumo_review_get_document#6ac8ad30 docsumo_review_get_dropdown_options#589ecdc6 docsumo_review_get_field#c93223a7 docsumo_review_get_grids#2019e244 docsumo_review_get_lookup_options#c74de7cb docsumo_review_get_page_text#eaa23077 docsumo_review_get_references#49d9123b docsumo_review_get_split#0f11a4fa docsumo_review_get_table#0593fcc5 docsumo_review_get_worklist#ba2f5107 docsumo_review_replace_cells#e8ca72bd docsumo_review_rerun_validation#434ab790 docsumo_review_search_text#618237fc docsumo_review_set_reference_eligibility#96b711c9 docsumo_review_share#d90c81b9 docsumo_review_skip#6dc6767b docsumo_review_start#1b58a9f7 docsumo_review_update_cells#20db4e76 docsumo_review_update_date_format#dcfb9faf docsumo_review_update_fields#4800793d docsumo_review_update_year#4b8a9a06 docsumo_run_independent_workflow#8d6fbeeb docsumo_run_workflow_test#0ed189d1 docsumo_run_workflow_trigger#719354d5 docsumo_save_block_code#e4c74796 docsumo_save_field_setup_draft#c9d059c2 docsumo_search_records#a6af1709 docsumo_set_workflow_schedule_enabled#7f58378e docsumo_stop_all_test_runs#81cbeacf docsumo_transfer_cases_by_stage#1511834a docsumo_unlink_case_record#9b1175e7 docsumo_update_account_config#2fee915a docsumo_update_account_settings#a8d8d950 docsumo_update_case#f87acfa9 docsumo_update_case_configuration#d710815e docsumo_update_case_list_tab#916cb40b docsumo_update_casetype#12317f0b docsumo_update_doctype_configuration#1fabf201 docsumo_update_doctype_fields#92426c9b docsumo_update_record#1d024f53 docsumo_update_records_table#353da02b docsumo_update_records_table_column#7351ab54 docsumo_update_webhook_api_settings#37c93084 docsumo_update_webhook_url#2991b47d docsumo_update_workflow_approvals#56b7a513 docsumo_upload_case_document#92f71a81 docsumo_upload_document#86c0d63b docsumo_wait_for_workflow_runs#8015aa18
 = a2cb78f8 akashic_candidate_edge#782a67a2 akashic_candidate_profile#94090237 akashic_canvass_ledger#8bf128a0 akashic_compare_elections#0258e762 akashic_compare_geography#20237c49 akashic_election_overview#f7b32e2d akashic_places_lookup#7d4f3b10 akashic_political_twins#bf3b062a akashic_precinct_breakdown#c661c846 akashic_primary_geography#842f963b akashic_project_polygon#a2f4e48b akashic_race_results#f590a876 akashic_reach#ffe5dddc akashic_render_share_card#024ee300 akashic_state_context#a0276d3b akashic_state_legislature#dd09a818
@@ -63723,7 +63724,6 @@ carryom.com	da39a3ee
 carryproof.com	4479a458
 carrythefire.shop	4479a458
 carryyourbottle.myshopify.com	a9af6443
-cars-data.com	da39a3ee
 cars.co.za	080f6760
 cars.com	49a26528
 carshinesystem.co.uk	bb34c1bd
@@ -64993,7 +64993,6 @@ charcrust.myshopify.com	a9af6443
 chards-blend.myshopify.com	a9af6443
 charge-me-later-wholesale.myshopify.com	a9af6443
 chargebar.de	bb34c1bd
-chargebig.com	685e74a3
 chargehub.com	c9e3a2e0
 chargerarms.com	bb34c1bd
 chargergogo.myshopify.com	a9af6443
@@ -66937,7 +66936,6 @@ cmdstore.ca	4479a458
 cmdstore.com	4479a458
 cmesserceramics.myshopify.com	a9af6443
 cmffly.co.za	bb34c1bd
-cmfpu.com	da39a3ee
 cmfrt-jeans.myshopify.com	a9af6443
 cmhf.myshopify.com	a9af6443
 cmhprecision.co.za	bb34c1bd
@@ -68550,7 +68548,6 @@ cosmoslayers.in	4479a458
 cosmotogether.com	4479a458
 cosmowholesalepk.com	bb34c1bd
 coso.org	685e74a3
-cosori.com	4479a458
 cosori.de	4479a458
 cosori.es	8b50d914
 cospartyco.com	da39a3ee
@@ -74522,7 +74519,6 @@ dressesstore.myshopify.com	a9af6443
 dressforanight.com.au	da39a3ee
 dressforsuccess.dk	4479a458
 dressmcx.com	37007769
-dressmezee.com	4479a458
 dressr.be	bb34c1bd
 dressthepopulation.com	da39a3ee
 dressuron.com	4479a458
@@ -85832,7 +85828,7 @@ gisela.com	8b50d914
 giselle-jewelry-ch.myshopify.com	a9af6443
 giselle-kolb-jewelry.myshopify.com	a9af6443
 gishinkai.com	da39a3ee
-gisou.com	134ddf07
+gisou.com	a9af6443
 gita-8223.myshopify.com	a9af6443
 gitanarosa.com	bb34c1bd
 gitanocollection.com	bb34c1bd
@@ -86293,7 +86289,6 @@ glutenfreepalace.com	4479a458
 glutenfrei.shop	a9af6443
 glutone.in	da39a3ee
 glycinewatches.com	4479a458
-glyderapparel.com	4479a458
 glygen.org	f4289039
 glyholt-grafisk.myshopify.com	a9af6443
 glyn-macey-studio.myshopify.com	a9af6443
@@ -87543,7 +87538,6 @@ greatamericancookies.com	bb34c1bd
 greatamericansleepstore.com	da39a3ee
 greataustralianstore.com	bb34c1bd
 greatbeanbags.com	4479a458
-greatbharatspares.com	4479a458
 greatbiblerace.myshopify.com	a9af6443
 greatbritishflorist.co.uk	bb34c1bd
 greatcbdshop.com	bb34c1bd
@@ -91014,6 +91008,7 @@ hippieshop.com	da39a3ee
 hippieuniversity.com	a9af6443
 hippo-denmark.myshopify.com	61e64875
 hippo-stick.myshopify.com	a9af6443
+hippoblue.com.au	da39a3ee
 hippolyte.fi	bb34c1bd
 hippus-shop-au.myshopify.com	a9af6443
 hippychickibiza.myshopify.com	a9af6443
@@ -92769,6 +92764,7 @@ hy00rd-cd.myshopify.com	a9af6443
 hyaku-pa.myshopify.com	a9af6443
 hyakusyun.myshopify.com	a9af6443
 hyandmikespawnslcut.myshopify.com	a9af6443
+hyatt.com	a2a513fb
 hybird-energy.myshopify.com	a9af6443
 hybr-games.myshopify.com	a9af6443
 hybrid-medical-solution.myshopify.com	a9af6443
@@ -101824,7 +101820,6 @@ lamgat.co.za	bb34c1bd
 lamilagrosalab.com	bb34c1bd
 lamimigb.com	da39a3ee
 laminaatenparket.nl	da39a3ee
-laminat-shop24.com	37007769
 laminatedoor.com.sg	bb34c1bd
 lamior.com	4479a458
 lammeuld.dk	4479a458
@@ -102983,6 +102978,7 @@ lemis.pk	4479a458
 lemkininstitute.com	685e74a3
 lemkus.com	37007769
 lemlem.com	37007769
+lemlist.com	3b290e9a
 lemmelive.com	4479a458
 lemmofuture.com	37007769
 lemohairdupetitfaiteau.myshopify.com	a9af6443
@@ -103432,7 +103428,6 @@ liamm1.myshopify.com	61e64875
 liamolly.myshopify.com	a9af6443
 lianardos-trunk.myshopify.com	a9af6443
 liandli.in	da39a3ee
-lianlianpay.com	7950cb62
 lianwilson.com	bb34c1bd
 liaorganic-t.myshopify.com	a9af6443
 liarnoise.myshopify.com	a9af6443
@@ -115026,7 +115021,6 @@ naturtreu.de	4479a458
 naturu.sk	a9af6443
 naturvibes.de	4479a458
 naturxheal.com	a9af6443
-naturya.com	4479a458
 naturylbynbk.myshopify.com	a9af6443
 natuurlijkespeelmaterialen.myshopify.com	a9af6443
 natvbasics.com	4479a458
@@ -128430,7 +128424,6 @@ rembeshaessentials.co.ke	bb34c1bd
 rembrandt.co.nz	4479a458
 remedi.care	a9af6443
 remediovet.com	4479a458
-remediumfarm.ro	357f4ac8
 remedycenter.com	bb34c1bd
 remedykart.in	bb34c1bd
 remedyliquor.com	4479a458
@@ -128919,6 +128912,7 @@ reviled.myshopify.com	a9af6443
 revinto.in	bb34c1bd
 revisionskincare.com	921a9b18
 revistarelampago.myshopify.com	a9af6443
+revitalash.com	da39a3ee
 revitalize-medical-spa.myshopify.com	a9af6443
 revitalizemedispa.myshopify.com	a9af6443
 revitsport.com	4479a458
@@ -152382,7 +152376,6 @@ usatuan.myshopify.com	a9af6443
 usaviptours.com	bb34c1bd
 usbank.com	478c7c59
 usbathstore.com	da39a3ee
-uscargocontrol.com	4479a458
 usccb-lmfly.myshopify.com	a9af6443
 usceshonn.com	e029e283
 uscfsales.com	4479a458
@@ -158318,7 +158311,6 @@ xb-wishlist.myshopify.com	61e64875
 xbagsstore.myshopify.com	61e64875
 xbegsf-9u.myshopify.com	a9af6443
 xbfqrn-7f.myshopify.com	a9af6443
-xbloom.com	4479a458
 xbotgo.com	4479a458
 xbotgo.myshopify.com	a9af6443
 xbundler.myshopify.com	61e64875

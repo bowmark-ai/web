@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 1ea18a7694da5876987f41cf38c9b6d36f565ba526e2f5a0d745cb0a0920577e
-// 103 capabilities, 1116 providers, 7106 typed functions, 20 refused.
+// Manifest version: 0e9510a02252e0b4278a913454dbece28ffa5f554d7f4fe0567cbedf021b1eac
+// 103 capabilities, 1118 providers, 7111 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -76096,6 +76096,112 @@ interface HustlePageContent {
   }
 }
 
+declare namespace BowmarkProvider_hyatt {
+  // ── Hyatt — the unit's own declarations, verbatim ──
+interface HyattHotel {
+  id: string;
+  name: string;
+  brand: string | null; // "Hyatt Regency", "Park Hyatt", "Hyatt Place", ...
+  awardCategory: string | null; // "1"-"8" (hotels), "A"-"F" (all-inclusive); null where points do not apply
+  address: { line1: string | null; line2: string | null; city: string | null; stateProvince: string | null; stateCode: string | null; zipcode: string | null; country: string | null; countryCode: string | null };
+  region: string | null; // Hyatt's region, e.g. "United States & Canada"
+  latitude: number | null;
+  longitude: number | null;
+  rating: number | null; // guest rating out of 5
+  reviewCount: number | null;
+  openStatus: string | null; // "FULLY_BOOKABLE", "PRE_OPENING", ...
+  allInclusive: boolean;
+  adultsOnly: boolean;
+  url: string | null; // the hotel's page on hyatt.com
+}
+
+interface HyattHotelDetails {
+  id: string;
+  name: string;
+  brand: string | null; // "Hyatt Regency", "Park Hyatt", "Hyatt Place", ...
+  awardCategory: string | null; // "1"-"8" (hotels), "A"-"F" (all-inclusive); null where points do not apply
+  address: { line1: string | null; line2: string | null; city: string | null; stateProvince: string | null; stateCode: string | null; zipcode: string | null; country: string | null; countryCode: string | null };
+  region: string | null; // Hyatt's region, e.g. "United States & Canada"
+  latitude: number | null;
+  longitude: number | null;
+  rating: number | null; // guest rating out of 5
+  reviewCount: number | null;
+  openStatus: string | null; // "FULLY_BOOKABLE", "PRE_OPENING", ...
+  allInclusive: boolean;
+  adultsOnly: boolean;
+  url: string | null; // the hotel's page on hyatt.com
+  description: string | null;
+  timezone: string | null;
+  openDate: string | null;
+  propertyType: string | null;
+  amenities: string[];
+  awardTypes: string[]; // e.g. "Free Night Standard", "Dining"
+  image: string | null;
+}
+
+interface HyattAwardChart {
+  section: string; // "Free nights", "Points + Cash" or "Upgrades"
+  chart: string; // "Hotels", "All-inclusive resorts", "Miraval resorts", "Room upgrades on paid nights"
+  roomType: string | null; // "Standard room", "Club", "Standard suite", "Premium suite" (all-inclusive also "Additional points per person"); null when the chart has no tabs
+  plusCash: boolean; // true when each price is points plus a cash amount
+  columns: string[]; // "Lowest", "Low", "Moderate", "Upper", "Top"
+  rows: { label: string /* the category ("1"-"8", "A"-"F") or the award type */; points: (number | null)[] /* points per night, one per column */ }[];
+}
+
+interface HyattFindHotelsArgs {
+  query: string;
+  brand?: string; // only this brand, e.g. "Park Hyatt"
+  limit?: number; // 1-500, default 25
+}
+
+interface HyattFindHotelsResult {
+  query: string;
+  total: number; // matches before limit
+  hotels: HyattHotel[];
+}
+
+interface HyattGetHotelDetailsArgs {
+  id: string;
+}
+
+interface HyattGetAwardChartResult {
+  url: string;
+  charts: HyattAwardChart[];
+}
+
+  /**
+   * Hyatt's own site: find Hyatt hotels anywhere by city or name, read a hotel's details and
+   * World of Hyatt award category, and read the published World of Hyatt award charts.
+   */
+  interface Unit {
+    /**
+     * Hyatt hotels matching a city, state, country, region or hotel name (`{ query: "Chicago",
+     * brand?: "Park Hyatt", limit?: 25 }`), from Hyatt's own hotel directory (every property
+     * worldwide), best match first: hotel id, name, brand, World of Hyatt award category, address,
+     * coordinates, guest rating and the hotel page. Pass the `id` to getHotelDetails, and the
+     * category to getAwardChart to price a free night.
+     */
+    findHotels(args: HyattFindHotelsArgs): Promise<HyattFindHotelsResult>;
+
+    /**
+     * One Hyatt hotel in full (`{ id: "chirc" }`, the id from findHotels): everything findHotels
+     * returns plus its description, amenities (pool, free breakfast, pet friendly, ...), award
+     * types it accepts, time zone, open date and photo. No phone number or check-in policies:
+     * Hyatt's directory does not carry them.
+     */
+    getHotelDetails(args: HyattGetHotelDetailsArgs): Promise<HyattHotelDetails>;
+
+    /**
+     * World of Hyatt's published award charts, read from the program's own page: points per night
+     * for each hotel category (1-8) at the five pricing levels (Lowest, Low, Moderate, Upper,
+     * Top), for standard rooms, Club, standard suites and premium suites; the all-inclusive (A-F)
+     * and Miraval charts; the Points + Cash charts; and the points for room upgrades on paid
+     * nights.
+     */
+    getAwardChart(): Promise<HyattGetAwardChartResult>;
+  }
+}
+
 declare namespace BowmarkProvider_iberia {
   // ── Iberia — the unit's own declarations, verbatim ──
 // iberia.com's OWN shapes — not a capability contract.
@@ -87856,6 +87962,42 @@ interface CaBill {
      * text.
      */
     getBill(args: GetBillArgs): Promise<CaBill>;
+  }
+}
+
+declare namespace BowmarkProvider_lemlist {
+  // ── lemlist — the unit's own declarations, verbatim ──
+interface LemlistCampaign {
+  id: string;
+  name: string | null;
+  status: string | null;
+}
+
+interface LemlistCampaignList {
+  campaigns: LemlistCampaign[];
+}
+
+interface LemlistLead {
+  email: string;
+  firstName: string | null;
+  lastName: string | null;
+  companyName: string | null;
+  campaignId: string | null;
+}
+
+  /** List lemlist outreach campaigns and look up leads with the caller's own lemlist API key. */
+  interface Unit {
+    /**
+     * Lists the caller's lemlist outreach campaigns (id, name, status). Needs the caller's lemlist
+     * API key.
+     */
+    listCampaigns(): Promise<LemlistCampaignList>;
+
+    /**
+     * Looks up one lead by email across the caller's lemlist campaigns; for example
+     * getLead("jane@acme.com"). Needs the caller's lemlist API key.
+     */
+    getLead(email: string): Promise<LemlistLead>;
   }
 }
 
@@ -642393,6 +642535,7 @@ interface BowmarkProviders {
   humana_directory: BowmarkProvider_humana_directory.Unit;
   hunter: BowmarkProvider_hunter.Unit;
   hustle: BowmarkProvider_hustle.Unit;
+  hyatt: BowmarkProvider_hyatt.Unit;
   iberia: BowmarkProvider_iberia.Unit;
   ibuypower: BowmarkProvider_ibuypower.Unit;
   icims: BowmarkProvider_icims.Unit;
@@ -642467,6 +642610,7 @@ interface BowmarkProviders {
   leboncoin: BowmarkProvider_leboncoin.Unit;
   legacyhomesal: BowmarkProvider_legacyhomesal.Unit;
   leginfo_legislature_ca_gov: BowmarkProvider_leginfo_legislature_ca_gov.Unit;
+  lemlist: BowmarkProvider_lemlist.Unit;
   letterboxd: BowmarkProvider_letterboxd.Unit;
   levels_fyi: BowmarkProvider_levels_fyi.Unit;
   lever: BowmarkProvider_lever.Unit;

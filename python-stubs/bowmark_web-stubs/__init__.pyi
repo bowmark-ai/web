@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 1ea18a7694da5876987f41cf38c9b6d36f565ba526e2f5a0d745cb0a0920577e
-# 103 capabilities, 1116 providers, 7078 typed functions, 20 refused.
+# Manifest version: 0e9510a02252e0b4278a913454dbece28ffa5f554d7f4fe0567cbedf021b1eac
+# 103 capabilities, 1118 providers, 7083 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -49541,6 +49541,94 @@ class Prv_hustle_HustlePageContent_Out(TypedDict):
     headings: list[str]
     text: str
 
+class Prv_hyatt_HyattFindHotelsArgs_In(TypedDict):
+    query: str
+    brand: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_hyatt_HyattFindHotelsResult_Out(TypedDict):
+    query: str
+    total: float
+    hotels: list[Prv_hyatt_HyattHotel_Out]
+
+class Prv_hyatt_HyattHotel_Out(TypedDict):
+    id: str
+    name: str
+    brand: str | None
+    awardCategory: str | None
+    address: Prv_hyatt_HyattHotel_Out_address_Out
+    region: str | None
+    latitude: float | None
+    longitude: float | None
+    rating: float | None
+    reviewCount: float | None
+    openStatus: str | None
+    allInclusive: bool
+    adultsOnly: bool
+    url: str | None
+
+class Prv_hyatt_HyattHotel_Out_address_Out(TypedDict):
+    line1: str | None
+    line2: str | None
+    city: str | None
+    stateProvince: str | None
+    stateCode: str | None
+    zipcode: str | None
+    country: str | None
+    countryCode: str | None
+
+class Prv_hyatt_HyattGetHotelDetailsArgs_In(TypedDict):
+    id: str
+
+class Prv_hyatt_HyattHotelDetails_Out(TypedDict):
+    id: str
+    name: str
+    brand: str | None
+    awardCategory: str | None
+    address: Prv_hyatt_HyattHotelDetails_Out_address_Out
+    region: str | None
+    latitude: float | None
+    longitude: float | None
+    rating: float | None
+    reviewCount: float | None
+    openStatus: str | None
+    allInclusive: bool
+    adultsOnly: bool
+    url: str | None
+    description: str | None
+    timezone: str | None
+    openDate: str | None
+    propertyType: str | None
+    amenities: list[str]
+    awardTypes: list[str]
+    image: str | None
+
+class Prv_hyatt_HyattHotelDetails_Out_address_Out(TypedDict):
+    line1: str | None
+    line2: str | None
+    city: str | None
+    stateProvince: str | None
+    stateCode: str | None
+    zipcode: str | None
+    country: str | None
+    countryCode: str | None
+
+class Prv_hyatt_HyattGetAwardChartResult_Out(TypedDict):
+    url: str
+    charts: list[Prv_hyatt_HyattAwardChart_Out]
+
+class Prv_hyatt_HyattAwardChart_Out(TypedDict):
+    section: str
+    chart: str
+    roomType: str | None
+    plusCash: bool
+    columns: list[str]
+    rows: list[Prv_hyatt_HyattAwardChart_Out_rows_item_Out]
+
+class Prv_hyatt_HyattAwardChart_Out_rows_item_Out(TypedDict):
+    label: str
+    points: list[float | None]
+
 class Prv_iberia_SearchLocationsArgs_In(TypedDict):
     query: NotRequired[str]
     country: NotRequired[str]
@@ -57411,6 +57499,21 @@ class Prv_leginfo_legislature_ca_gov_CaBillVote_Out(TypedDict):
     ayes: float
     noes: float
     nvr: float
+
+class Prv_lemlist_LemlistCampaignList_Out(TypedDict):
+    campaigns: list[Prv_lemlist_LemlistCampaign_Out]
+
+class Prv_lemlist_LemlistCampaign_Out(TypedDict):
+    id: str
+    name: str | None
+    status: str | None
+
+class Prv_lemlist_LemlistLead_Out(TypedDict):
+    email: str
+    firstName: str | None
+    lastName: str | None
+    companyName: str | None
+    campaignId: str | None
 
 class Prv_letterboxd_film_args_In(TypedDict):
     slug: str
@@ -136242,6 +136345,34 @@ class Prv_hustle(Protocol):
         description, headings and body text.
         """
 
+class Prv_hyatt(Protocol):
+    """Hyatt's own site: find Hyatt hotels anywhere by city or name, read a hotel's details and
+    World of Hyatt award category, and read the published World of Hyatt award charts.
+    """
+
+    async def findHotels(self, args: Prv_hyatt_HyattFindHotelsArgs_In, /) -> Prv_hyatt_HyattFindHotelsResult_Out:
+        """Hyatt hotels matching a city, state, country, region or hotel name (`{ query: "Chicago",
+        brand?: "Park Hyatt", limit?: 25 }`), from Hyatt's own hotel directory (every property
+        worldwide), best match first: hotel id, name, brand, World of Hyatt award category,
+        address, coordinates, guest rating and the hotel page. Pass the `id` to getHotelDetails,
+        and the category to getAwardChart to price a free night.
+        """
+
+    async def getHotelDetails(self, args: Prv_hyatt_HyattGetHotelDetailsArgs_In, /) -> Prv_hyatt_HyattHotelDetails_Out:
+        """One Hyatt hotel in full (`{ id: "chirc" }`, the id from findHotels): everything
+        findHotels returns plus its description, amenities (pool, free breakfast, pet friendly,
+        ...), award types it accepts, time zone, open date and photo. No phone number or
+        check-in policies: Hyatt's directory does not carry them.
+        """
+
+    async def getAwardChart(self, /) -> Prv_hyatt_HyattGetAwardChartResult_Out:
+        """World of Hyatt's published award charts, read from the program's own page: points per
+        night for each hotel category (1-8) at the five pricing levels (Lowest, Low, Moderate,
+        Upper, Top), for standard rooms, Club, standard suites and premium suites; the
+        all-inclusive (A-F) and Miraval charts; the Points + Cash charts; and the points for
+        room upgrades on paid nights.
+        """
+
 class Prv_iberia(Protocol):
     """Iberia (iberia.com), the Spanish airline — look up the cities and airports Iberia flies
     from and to, with their IATA codes and countries.
@@ -139793,6 +139924,19 @@ class Prv_leginfo_legislature_ca_gov(Protocol):
         """Reads one California bill from leginfo.legislature.ca.gov by its number (AB 1, SB 79):
         authors, topic, status, version list, full action history, recorded votes and the latest
         text.
+        """
+
+class Prv_lemlist(Protocol):
+    """List lemlist outreach campaigns and look up leads with the caller's own lemlist API key."""
+
+    async def listCampaigns(self, /) -> Prv_lemlist_LemlistCampaignList_Out:
+        """Lists the caller's lemlist outreach campaigns (id, name, status). Needs the caller's
+        lemlist API key.
+        """
+
+    async def getLead(self, email: str, /) -> Prv_lemlist_LemlistLead_Out:
+        """Looks up one lead by email across the caller's lemlist campaigns; for example
+        getLead("jane@acme.com"). Needs the caller's lemlist API key.
         """
 
 class Prv_letterboxd(Protocol):
@@ -166668,6 +166812,7 @@ class BowmarkProviders(Protocol):
     humana_directory: Prv_humana_directory
     hunter: Prv_hunter
     hustle: Prv_hustle
+    hyatt: Prv_hyatt
     iberia: Prv_iberia
     ibuypower: Prv_ibuypower
     icims: Prv_icims
@@ -166742,6 +166887,7 @@ class BowmarkProviders(Protocol):
     leboncoin: Prv_leboncoin
     legacyhomesal: Prv_legacyhomesal
     leginfo_legislature_ca_gov: Prv_leginfo_legislature_ca_gov
+    lemlist: Prv_lemlist
     letterboxd: Prv_letterboxd
     levels_fyi: Prv_levels_fyi
     lever: Prv_lever
