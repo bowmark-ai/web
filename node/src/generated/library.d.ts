@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: f4f76ad6b2fd8e6c4e80a6b9f393c72518fef75745d7e4000fcb9b1d160b4972
-// 103 capabilities, 1112 providers, 7094 typed functions, 20 refused.
+// Manifest version: 61c24fd766ab45974afc158628c5a497db39b1bae8b977d16d77ee348c4d1fc9
+// 103 capabilities, 1113 providers, 7097 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -67131,6 +67131,52 @@ interface GofundmeCharity {
   }
 }
 
+declare namespace BowmarkProvider_goldin {
+  // ── Goldin — the unit's own declarations, verbatim ──
+// goldin.co's OWN shapes — not a capability contract.
+
+interface GoldinSoldLot {
+  title: string; // Goldin's lot title: year, set, player, card number, grade
+  price: number; // USD the winner paid, buyer's premium included
+  hammerPrice: number; // winning bid before the premium
+  buyerPremiumPercent: number; // e.g. 20
+  currency: "USD";
+  soldAt: string; // ISO timestamp the lot closed
+  bids: number;
+  lotNumber: number | null;
+  auctionType: string | null; // e.g. "Weekly", "Premium"
+  lotId: string;
+  url: string; // https://goldin.co/item/<slug>
+}
+
+interface GoldinSearchResultsArgs {
+  query: string; // card name and grade, as you would type it in Goldin's search
+  limit?: number; // 1-100, default 24
+  offset?: number; // skip this many results, for paging
+}
+
+interface GoldinSearchResults {
+  query: string;
+  total: number; // sold lots Goldin's index holds for this query
+  offset: number;
+  lots: GoldinSoldLot[];
+  source: "goldin.co";
+}
+
+  /**
+   * Goldin (goldin.co), the sports-card and collectibles auction house — search its closed, SOLD
+   * lots by card name and grade and get each sale price, close date and lot url.
+   */
+  interface Unit {
+    /**
+     * Searches Goldin's closed auction lots that SOLD (its own 'Sold only' filter) by card name,
+     * set and grade, returning each lot's sale price with buyer's premium, hammer price, close
+     * date, bid count and lot url.
+     */
+    searchResults(args: GoldinSearchResultsArgs | string): Promise<GoldinSearchResults>;
+  }
+}
+
 declare namespace BowmarkProvider_golf_com {
   // ── GOLF.com Course Finder — the unit's own declarations, verbatim ──
 interface GolfComCourse {
@@ -96488,6 +96534,20 @@ interface MerriamWebsterWordFinderResult {
      * synonyms and antonyms.
      */
     thesaurus(args: MerriamWebsterWordArgs): Promise<MerriamWebsterThesaurus>;
+
+    /**
+     * Makes a NEW Merriam-Webster account with the person's own email and password, in a session.
+     * Pauses with `needs_code` / `needs_phone` whenever the site wants something only the person
+     * has; continue with `confirmSignup` in the same session. Ends `signed_up` with the login
+     * saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -642009,6 +642069,7 @@ interface BowmarkProviders {
   gmail: BowmarkProvider_gmail.Unit;
   gobrightwing: BowmarkProvider_gobrightwing.Unit;
   gofundme: BowmarkProvider_gofundme.Unit;
+  goldin: BowmarkProvider_goldin.Unit;
   golf_com: BowmarkProvider_golf_com.Unit;
   goloadup: BowmarkProvider_goloadup.Unit;
   gomry: BowmarkProvider_gomry.Unit;

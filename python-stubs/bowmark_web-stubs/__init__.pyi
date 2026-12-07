@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: f4f76ad6b2fd8e6c4e80a6b9f393c72518fef75745d7e4000fcb9b1d160b4972
-# 103 capabilities, 1112 providers, 7066 typed functions, 20 refused.
+# Manifest version: 61c24fd766ab45974afc158628c5a497db39b1bae8b977d16d77ee348c4d1fc9
+# 103 capabilities, 1113 providers, 7069 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -44135,6 +44135,31 @@ class Prv_gofundme_GofundmeFundraiserUpdate_Out(TypedDict):
     photoUrls: list[str]
     youtubeVideoId: str | None
 
+class Prv_goldin_GoldinSearchResultsArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+
+class Prv_goldin_GoldinSearchResults_Out(TypedDict):
+    query: str
+    total: float
+    offset: float
+    lots: list[Prv_goldin_GoldinSoldLot_Out]
+    source: Literal["goldin.co"]
+
+class Prv_goldin_GoldinSoldLot_Out(TypedDict):
+    title: str
+    price: float
+    hammerPrice: float
+    buyerPremiumPercent: float
+    currency: Literal["USD"]
+    soldAt: str
+    bids: float
+    lotNumber: float | None
+    auctionType: str | None
+    lotId: str
+    url: str
+
 class Prv_golf_com_GolfComCourse_Out(TypedDict):
     id: str
     name: str
@@ -62922,6 +62947,46 @@ class Prv_merriam_webster_MerriamWebsterSense_Out(TypedDict):
     meaning: str | None
     synonyms: list[str]
     antonyms: list[str]
+
+class Prv_merriam_webster_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_merriam_webster_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_merriam_webster_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_merriam_webster_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_merriam_webster_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_merriam_webster_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_merriam_webster_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_merriam_webster_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_metlife_MetlifeFindDentistsArgs_In(TypedDict):
     zip: str
@@ -132920,6 +132985,17 @@ class Prv_gofundme(Protocol):
         video id. The latest 20 only.
         """
 
+class Prv_goldin(Protocol):
+    """Goldin (goldin.co), the sports-card and collectibles auction house — search its closed,
+    SOLD lots by card name and grade and get each sale price, close date and lot url.
+    """
+
+    async def searchResults(self, args: Prv_goldin_GoldinSearchResultsArgs_In | str, /) -> Prv_goldin_GoldinSearchResults_Out:
+        """Searches Goldin's closed auction lots that SOLD (its own 'Sold only' filter) by card
+        name, set and grade, returning each lot's sale price with buyer's premium, hammer price,
+        close date, bid count and lot url.
+        """
+
 class Prv_golf_com(Protocol):
     """GOLF.com's Course Finder: search real courses by name, city or ZIP, then read a course's
     address, phone and its own tee-time or trip-booking handoff. This provider discovers
@@ -142844,6 +142920,18 @@ class Prv_merriam_webster(Protocol):
     async def thesaurus(self, args: Prv_merriam_webster_MerriamWebsterWordArgs_In, /) -> Prv_merriam_webster_MerriamWebsterThesaurus_Out:
         """Looks a word up in the Merriam-Webster thesaurus and returns each sense's meaning with
         its synonyms and antonyms.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_merriam_webster_signup_return_u0_Out | Prv_merriam_webster_signup_return_u1_Out | Prv_merriam_webster_signup_return_u2_Out | Prv_merriam_webster_signup_return_u3_Out:
+        """Makes a NEW Merriam-Webster account with the person's own email and password, in a
+        session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only
+        the person has; continue with `confirmSignup` in the same session. Ends `signed_up` with
+        the login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_merriam_webster_confirmSignup_return_u0_Out | Prv_merriam_webster_confirmSignup_return_u1_Out | Prv_merriam_webster_confirmSignup_return_u2_Out | Prv_merriam_webster_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_metlife(Protocol):
@@ -166283,6 +166371,7 @@ class BowmarkProviders(Protocol):
     gmail: Prv_gmail
     gobrightwing: Prv_gobrightwing
     gofundme: Prv_gofundme
+    goldin: Prv_goldin
     golf_com: Prv_golf_com
     goloadup: Prv_goloadup
     gomry: Prv_gomry

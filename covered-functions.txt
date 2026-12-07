@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,218 sites, generated 2026-12-07.
+# Every website Bowmark covers and the functions it has: 157,223 sites, generated 2026-12-07.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -366,6 +366,7 @@
 = 1f971d13 find_jobs#3dbf5b87
 = 1fa3ff43 browseCategory checkStock findClubs getFuelPrices getInstantSavings getMembershipPlans getProduct search
 = 1fc59ff5 get_delivery_options#84c5fb6a get_product#523e0c88 list_categories#50b66f55 search_products#1969ecb6
+= 1fce43e9 searchResults
 = 1fd89b57 add_design_logo#65c55817 add_design_shape#c98c6f0c add_design_text#10a48c0c compose_design#49168d4d create_campaign#1e587e54 create_doc#53dcabb6 delete_scheduled_post#26b42ed2 draft_review_replies#2b288492 edit_scheduled_post#d9bac2b7 generate_image#8dfe2e81 generate_post#b9e32a1e get_brand_kit#170dca45 get_design_preview#39cc55e8 get_generated_image#d3e1ad3f get_generated_post#f0ca89e7 get_media_upload_urls#806564d6 get_performance_digest#c72eb362 get_scheduled_post#90336e75 get_workspace#378e9922 list_campaigns#e12a838a list_connected_accounts#9e0ba56b list_reviews_to_reply#f7fd7239 list_scheduled_posts#e35428c2 list_workspaces#a6449078 move_design_element#74d188c0 publish_post_now#d7355a4b recolor_design_element#9028d53b remove_design_element#1f5ada2a replace_design_image#fc11ea4b schedule_posts#c3b74fb3 search_fonts#5f5dcb11 search_media#7486210c send_review_reply#986f4762 set_design_background#ccfdb690 set_design_element_width#b9fb0651 set_design_font_size#381cd261 set_design_font_weight#29f4567d set_design_text#18393544 set_design_text_panel#3d7bad75
 = 1fddcf7d subscribeNewsletter#5f45ba79
 = 20017b46 get_company#ee401deb get_events#a6449078 get_news#a6449078 get_portfolio#f3205c74 search_companies#a263e5e4
@@ -870,7 +871,6 @@
 = 4746d180 getSystemCostEstimate
 = 474b5ac2 ask#e216f50d fetch#fc2f4dff search#8849f22f
 = 47513a84 check_stock_asset_availability#addd863e get_asset#addd863e get_asset_booked_dates#addd863e get_asset_custom_field_history#addd863e get_asset_history#addd863e get_asset_public_links#addd863e get_bundle#addd863e get_contract#addd863e get_depreciation_rate#addd863e get_group#addd863e get_inventory#addd863e get_inventory_custom_field_history#addd863e get_inventory_history#addd863e get_inventory_line_item_locations#addd863e get_inventory_location_thresholds#addd863e get_inventory_quantity_by_location#addd863e get_location#addd863e get_member#addd863e get_member_checked_out_items#addd863e get_member_checkin_checkout_history#addd863e get_member_inventory_reservations#addd863e get_member_reservation_requests#addd863e get_member_stock_history#addd863e get_package#addd863e get_project#addd863e get_purchase_order#addd863e get_stock_asset#addd863e get_stock_asset_current_checkouts#addd863e get_stock_asset_custom_field_history#addd863e get_stock_asset_history#addd863e get_stock_asset_line_item_locations#addd863e get_stock_asset_location_thresholds#addd863e get_stock_asset_quantity_by_location#addd863e get_subgroup#addd863e get_vendor#addd863e get_work_order#addd863e list_asset_reservations#addd863e list_assets#addd863e list_bundles#addd863e list_checklists#addd863e list_contracts#addd863e list_custom_roles#addd863e list_depreciation_methods#addd863e list_depreciation_rates#addd863e list_groups#addd863e list_inventory#addd863e list_inventory_reservations#addd863e list_item_custom_fields#addd863e list_linked_work_orders#addd863e list_locations#addd863e list_members#addd863e list_packages#addd863e list_project_linked_items#addd863e list_projects#addd863e list_purchase_orders#addd863e list_resource_documents#addd863e list_retire_reasons#addd863e list_stock_asset_reservations#addd863e list_stock_assets#addd863e list_subgroups#addd863e list_teams#addd863e list_user_listings#addd863e list_vendors#addd863e list_work_order_custom_fields#addd863e list_work_order_inventory#addd863e list_work_order_logs#addd863e list_work_orders#addd863e search_assets#addd863e search_inventory#addd863e search_stock_assets#addd863e search_work_orders#addd863e
-= 4760c430 buy_server#ad4bc112 check_connection#dc415c2f finish_sign_in#a95f5222 get_connection_check#37927a94 get_game#709e2f49 get_server#666ee010 get_server_config#666ee010 get_server_config_schema#666ee010 get_server_connection#666ee010 get_server_logs#18d11567 install_game#1aa74478 list_available_games#666ee010 list_games#a95f5222 list_regions#a95f5222 list_servers#a95f5222 restart_server#666ee010 send_console_command#1e4d6854 sign_in#9bb86c85 sign_out#a95f5222 start_server#666ee010 stop_server#666ee010 switch_game#cd4b1a8e update_server_config#adf097ee whoami#a95f5222
 = 47779b34 searchJobs
 = 477d68e5 bin_lookup#e908241c iban_validate#98cf1c3b luhn_check#4be84c6d mcc_lookup#db116603 swift_lookup#ebeb9e46
 = 4788111b findHotels
@@ -69454,6 +69454,7 @@ crossroadcues.com	bb34c1bd
 crossroads-boutique.myshopify.com	a9af6443
 crossroadsartcenter.com	da39a3ee
 crossroadsguitarfestival.com	da39a3ee
+crossrope.com	4479a458
 crossstitch.pk	4479a458
 crossstitchandmore.com.au	bb34c1bd
 crosster.com.br	794b8973
@@ -71493,6 +71494,7 @@ dcf323-5.myshopify.com	a9af6443
 dcfanalyst.com	4479a458
 dcfix.myshopify.com	a9af6443
 dcflesupply.myshopify.com	a9af6443
+dcfmodeling.com	da39a3ee
 dcfridge.myshopify.com	a9af6443
 dchica.in	da39a3ee
 dci-central.myshopify.com	a9af6443
@@ -86663,6 +86665,7 @@ goldia.ca	4479a458
 goldia.com	4479a458
 goldieblox.com	4479a458
 goldieenterprises.myshopify.com	a9af6443
+goldin.co	1fce43e9
 goldlolwa.com	fde950fe
 goldmanwines.com.au	bb34c1bd
 goldmarkart.com	da39a3ee
@@ -110305,6 +110308,7 @@ midwestestatebuyers.myshopify.com	a9af6443
 midwestmarinesupplies.com	bb34c1bd
 midwestregionfjmc.myshopify.com	a9af6443
 midwestsnips.com	bb34c1bd
+midwestsupplies.com	4479a458
 midwestsupplyus.com	da39a3ee
 midwestturkeycall.com	bb34c1bd
 midwifery-today.myshopify.com	a9af6443
@@ -133727,6 +133731,7 @@ seoulsend.com	4479a458
 seoulskin.in	4479a458
 seoulstation-berlin.myshopify.com	a9af6443
 seowebhub.myshopify.com	61e64875
+seowill.com	da39a3ee
 sepagrip.eu	bb34c1bd
 sephschlueter.myshopify.com	a9af6443
 sepiastories.in	bb34c1bd
@@ -141643,7 +141648,6 @@ superchargedfood.myshopify.com	a9af6443
 supercheapfabrics.com.au	4479a458
 superclassic.jp	da39a3ee
 supercolonial.com	37007769
-supercraft.host	4760c430
 supercrank.com	bb34c1bd
 supercruzesstore.com	a9af6443
 supercutedresses.com	da39a3ee
@@ -152002,6 +152006,7 @@ upayewala.com	bb34c1bd
 upbility.gr	da39a3ee
 upcirclebeauty.com	4479a458
 upco.com	bb34c1bd
+upcoach.com	da39a3ee
 upcomers.com	1291d08b
 upcrate.art	bb34c1bd
 upcycld.com.au	37007769

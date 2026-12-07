@@ -1,5 +1,5 @@
 {
-  "version": "f4f76ad6b2fd8e6c4e80a6b9f393c72518fef75745d7e4000fcb9b1d160b4972",
+  "version": "61c24fd766ab45974afc158628c5a497db39b1bae8b977d16d77ee348c4d1fc9",
   "units": {
     "address_validation": {
       "defs": {
@@ -93854,6 +93854,59 @@
         "listFundraiserUpdates": "b7d7e5d01aae8c7b"
       }
     },
+    "providers.goldin": {
+      "defs": {
+        "GoldinSearchResultsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchResults": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "ref",
+                  "name": "GoldinSearchResultsArgs"
+                },
+                {
+                  "k": "string"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchResults": "1bc4f3b3352a1ba8"
+      }
+    },
     "providers.golf_com": {
       "defs": {},
       "functions": {
@@ -135752,6 +135805,24 @@
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -135769,7 +135840,9 @@
         "listSlang": "5bd542050a7593b9",
         "listTrendingWords": "f59aefcccbde21c2",
         "listWordsByYear": "cf844d36ab6bd424",
-        "thesaurus": "2f3d9f02e1a870b7"
+        "thesaurus": "2f3d9f02e1a870b7",
+        "signup": "d6d447d301f71bfd",
+        "confirmSignup": "ad646e6c80ec260f"
       }
     },
     "providers.metlife": {

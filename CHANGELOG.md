@@ -7,6 +7,182 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.81.0 (2026-12-07)
+
+**Websites**
+
+- +71 websites, +779 functions, -76 websites, -998 functions. 157,223 websites and 1,577,423 functions in all.
+
+Added:
+
+- 61 websites, functions not listed yet:
+  - absentify.com
+  - adachikan.com
+  - anuschkaleather.ca
+  - aqua-assainissement.fr
+  - bashitihardware.com
+  - bikehouse.co
+  - bonitademas.co.il
+  - bridgecomsystems.com
+  - caperfume.com
+  - citylets.co.uk
+  - classeworld.com
+  - cs-recruiters.com
+  - dcfmodeling.com
+  - dedoles.it
+  - dedoles.ro
+  - dittools.eu
+  - doogee.cc
+  - drukkemamas.be
+  - filterfinder.es
+  - gameon.games
+  - gdcboutique.com
+  - gommsi.com
+  - jalan.com.br
+  - kowtowclothing.com
+  - kyun.li
+  - lightercapital.com
+  - loftie.com
+  - noanoa.com
+  - notcot.com
+  - nourishusnaturals.com
+  - pcpractic.rs
+  - pearlsbymangatrai.com
+  - perkbykate.com
+  - pregomesh.com
+  - prismix.dev
+  - prodirectsport.de
+  - reifentiefpreis.de
+  - rhinoshield.fr
+  - riterug.com
+  - rovelab.ca
+  - rowhouseyarn.com
+  - runclub4.com
+  - salme.pl
+  - seminte1.eu
+  - seowill.com
+  - shochering.com
+  - shopgardenalchemy.com
+  - skinnify.co
+  - snuscore.com
+  - subtel.de
+  - subtel.fr
+  - syntex.cz
+  - tanie-loty.com.pl
+  - testpapers.co.za
+  - timetta.com
+  - tokmuse.com
+  - tomauri.com
+  - upcoach.com
+  - vesperalisy.com
+  - wydrstudios.com
+  - zeromouse.com
+- 3 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - crossrope.com
+  - midwestsupplies.com
+  - parkaveappliance.com
+- theregister.com: `getArticle`, `listLatestArticles`
+- movieweb.com: `getArticle`, `search`
+- talbots.com: `getProduct`, `search`
+- runsignup.com: `getRace`, `searchRaces`
+- tokenomist.ai: `query_docs_filesystem_tokenomist`, `search_tokenomist`, `submit_feedback`
+- dames.ro: `search_products`
+- goldin.co: `searchResults`
+
+Changed:
+
+- timeanddate.com: added `addToDate`, `calculateDuration`, `findPlace`, `getDstChanges`, `getLocalTime`, `getSunTimes`, `getTimeZone`
+- redfin.com: added `findPlace`
+- kohls.com: added `findStores`, `listCategories`, `listDeals`
+- wunderground.com: added `getMap`, `listMaps`, `listVideos`
+- merriam-webster.com: added `listSavedWords`
+- politico.com: added `listSection`, `listSections`, `search`
+
+Removed:
+
+- 53 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - acasis.com
+  - amberjack.shop
+  - aquatalia.com
+  - babykindwelt.de
+  - bitchnewyork.com
+  - cheesegarden.jp
+  - cherryaffairs.com
+  - cinchjeans.com
+  - coastaltool.com
+  - collinesdeprovence.com
+  - easypestsupplies.com.au
+  - genshinfans.com
+  - haverhill.com
+  - hoover.com
+  - joyashoes.swiss
+  - kalabrand.com
+  - kanesfurniture.com
+  - kswiss.com
+  - la-canadienne.com
+  - leatheritaliano.com
+  - meltcosmetics.com
+  - misantoremedio.com
+  - neyer.de
+  - nolan-helmets.com
+  - oiselle.mom
+  - onceuponatee.net
+  - palmpals.com
+  - pawfy.com
+  - phyn.com
+  - playfulpromises.com
+  - pocketgames.nl
+  - professionalsupplementcenter.com
+  - roushperformance.com
+  - secretsdeloly.com
+  - shopmachete.com
+  - sinner.eu
+  - skalhuset.se
+  - solebliss.com
+  - spirithoods.com
+  - starforged.com
+  - streetelement.com.au
+  - sundried.com
+  - superstrokeusa.com
+  - sydneyevan.com
+  - theralogix.com
+  - theuzzle.com
+  - tierbedarf-pro.de
+  - tompetty.com
+  - toupsandco.com
+  - trainz.com
+  - truniagen.com
+  - waragod.pl
+  - zooyork.cl
+- 12 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - bludot.com
+  - bodybest.com
+  - cirrottola.it
+  - gornation.com
+  - leftonfriday.com
+  - miphai.com
+  - oliverjewellery.ca
+  - ourlum.com
+  - postera.art
+  - primalpastures.com
+  - skeinsisters.com.au
+  - zyn.ca
+- 4 websites, functions not listed yet:
+  - atldiesel.com
+  - bazzar.ba
+  - bosgamepc.com
+  - popmarket.com
+- 2 websites, each with `search_shop_policies_and_faqs`:
+  - katyayanikrishidirect.com
+  - yaleonline.in
+- buyme.co.il: `available-categories-tool`, `available-suppliers-tool`
+- ltstesting.com: `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`
+- supercraft.host: `buy_server`, `check_connection`, `finish_sign_in`, `get_connection_check`, `get_game`, `get_server`, `get_server_config`, `get_server_config_schema`, `get_server_connection`, `get_server_logs`, `install_game`, `list_available_games`, `list_games`, `list_regions`, `list_servers`, `restart_server`, `send_console_command`, `sign_in`, `sign_out`, `start_server`, `stop_server`, `switch_game`, `update_server_config`, `whoami`
+- qrcodekit.com: `create_file_upload_session`, `delete_link`, `get_link_stats`, `host_file`, `list_links`, `render_file_upload_qr_form`, `save_app_store_link`, `save_email_link`, `save_file_url_qr`, `save_html_file_qr`, `save_short_link`, `save_whatsapp_link`, `set_link_slug`, `show_links`
+- jobicy.com: `get_company`, `get_company_jobs`, `get_job`, `get_jobs`, `get_related_roles`, `get_role`, `get_similar_jobs`, `get_taxonomies`, `list_taxonomies`, `resolve_taxonomy`, `search_companies`, `search_jobs`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.80.0 (2026-12-07)
 
 **Websites**

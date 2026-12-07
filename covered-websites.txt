@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 157,218 sites, generated 2026-12-07.
+# Every website Bowmark covers: 157,223 sites, generated 2026-12-07.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -66417,6 +66417,7 @@ crossroadcues.com	Crossroad Cues	6
 crossroads-boutique.myshopify.com	Crossroads Boutique	10
 crossroadsartcenter.com	crossroadsartcenter.com	14
 crossroadsguitarfestival.com	crossroadsguitarfestival.com	14
+crossrope.com	crossrope.com	14
 crossstitch.pk	crossstitch.pk	14
 crossstitchandmore.com.au	Cross Stitch and More	6
 crosster.com.br	crosster.com.br	8
@@ -68456,6 +68457,7 @@ dcf323-5.myshopify.com	SchaloFit Shop	10
 dcfanalyst.com	dcfanalyst.com	14
 dcfix.myshopify.com	dcfix	10
 dcflesupply.myshopify.com	DCFLE. Supply	10
+dcfmodeling.com	dcfmodeling.com	14
 dcfridge.myshopify.com	DC Fridge	10
 dchica.in	dchica.in	14
 dci-central.myshopify.com	DCI-Central Online Store	10
@@ -77135,7 +77137,7 @@ farmhouse-artisan-market.myshopify.com	Farmhouse Artisan Market	10
 farmhouse-fibers.myshopify.com	Farmhouse Fibers	10
 farmhouse-fudge.myshopify.com	Farmhouse Fudge	10
 farmhousefreshgoods.com	farmhousefreshgoods.com	16
-farmhousekitchenandbath.com	farmhousekitchenandbath.com	16
+farmhousekitchenandbath.com	farmhousekitchenandbath.com	1
 farmhousetack.com	farmhousetack.com	16
 farminbroome.myshopify.com	Farm in Broome	10
 farming-supplies-direct.myshopify.com	Country Farm Supplies	10
@@ -83626,6 +83628,7 @@ goldia.ca	goldia.ca	14
 goldia.com	goldia.com	14
 goldieblox.com	goldieblox.com	14
 goldieenterprises.myshopify.com	Goldie Enterprises	10
+goldin.co	Goldin	1
 goldlolwa.com	goldlolwa.com	16
 goldmanwines.com.au	Goldman Wines	6
 goldmarkart.com	goldmarkart.com	14
@@ -104958,7 +104961,7 @@ marlboroughofengland.com	Marlborough of England	6
 marlenafrank.myshopify.com	marlenafrank	10
 marlenashop.com	marlenashop.com	14
 marlenespetshop.com	marlenespetshop.com	14
-marleylilly.com	marleylilly.com	14
+marleylilly.com	marleylilly.com	1
 marleymag.com	MARLEY Magazine	6
 marleymensgroomingco.com	Marley Men's Grooming Co	6
 marleyvalentine.myshopify.com	Marley Valentine	10
@@ -107268,6 +107271,7 @@ midwestestatebuyers.myshopify.com	MWEB	10
 midwestmarinesupplies.com	Midwest Marine Supplies	6
 midwestregionfjmc.myshopify.com	midwestregionfjmc	10
 midwestsnips.com	Midwest Tool	6
+midwestsupplies.com	midwestsupplies.com	14
 midwestsupplyus.com	midwestsupplyus.com	14
 midwestturkeycall.com	Midwest Turkey Call Supply	6
 midwifery-today.myshopify.com	Midwifery Today	10
@@ -114564,7 +114568,7 @@ oasis-organic.myshopify.com	Oasis Organic LLP	10
 oasis-restaurant-equipment.myshopify.com	Oasis Restaurant Equipment	10
 oasiscloud.co.uk	oasiscloud.co.uk	10
 oasisfacebar.myshopify.com	Oasis Face Bar	10
-oasishealth.app	oasishealth.app	8
+oasishealth.app	oasishealth.app	12
 oasismade.com	Oasismade	6
 oasisoflife.de	oasisoflife.de	14
 oasissavvy.com	Oasis Savvy	6
@@ -130690,6 +130694,7 @@ seoulsend.com	seoulsend.com	14
 seoulskin.in	seoulskin.in	14
 seoulstation-berlin.myshopify.com	SEOULSTATION berlin	10
 seowebhub.myshopify.com	SeoWebHub	8
+seowill.com	seowill.com	14
 sepagrip.eu	Sepagrip	6
 sephschlueter.myshopify.com	Seph Schlueter	10
 sepiastories.in	Sepia Stories	6
@@ -138606,7 +138611,6 @@ superchargedfood.myshopify.com	superchargedfood	10
 supercheapfabrics.com.au	supercheapfabrics.com.au	14
 superclassic.jp	superclassic.jp	14
 supercolonial.com	supercolonial.com	16
-supercraft.host	supercraft.host	24
 supercrank.com	Supercrank.com	6
 supercruzesstore.com	SuperCruzesStore.com	10
 supercutedresses.com	supercutedresses.com	14
@@ -140780,7 +140784,7 @@ tellenzi.myshopify.com	Tellenzi	10
 tellution.myshopify.com	Tellution	10
 tellyventure.myshopify.com	tellyventure	10
 telmov.mx	telmov.mx	8
-telnyx.com	telnyx.com	16
+telnyx.com	telnyx.com	6
 telofill.com	telofill.com	16
 telonline-us.myshopify.com	eCommerce	10
 telos.net	telos.net	7
@@ -147358,7 +147362,7 @@ truenorthgsd.myshopify.com	True North GSD Rescue	10
 truenutra.com	truenutra.com	14
 truenutrition.com	truenutrition.com	14
 truepathhealthcare.com	True Path	6
-trueprotein.com.au	trueprotein.com.au	1
+trueprotein.com.au	trueprotein.com.au	14
 truereflectionskinpros.myshopify.com	True Reflection-Skin Pro's by Nicole	10
 truereligion.mx	truereligion.mx	14
 truereligionsa.co.za	truereligionsa.co.za	14
@@ -148965,6 +148969,7 @@ upayewala.com	Upayewala	6
 upbility.gr	upbility.gr	14
 upcirclebeauty.com	upcirclebeauty.com	14
 upco.com	UPCO&reg; Pet Supplies	6
+upcoach.com	upcoach.com	63
 upcomers.com	upcomers.com	4
 upcrate.art	Upcrate – Art Supplies Subscription	6
 upcycld.com.au	upcycld.com.au	16
@@ -153883,7 +153888,7 @@ wildwestcity-9532.myshopify.com	WildWestCity	10
 wildwestjerky.myshopify.com	wildwestjerky	10
 wildwestoutfitters.myshopify.com	Wild West Outfitters	10
 wildwholistic.myshopify.com	Wild Wholistic	10
-wildwings.com	wildwings.com	1
+wildwings.com	wildwings.com	14
 wildwood-home-co.myshopify.com	S.W. Home	10
 wildwood.express	wildwood.express	1
 wildwoodglampingco.com	Wildwood Glamping Co.	6
