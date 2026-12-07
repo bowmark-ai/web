@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a4aefd1a39aa42300ae23545f4465bbca58f1c9cb7f2ec957e84d93c79193e6b
-# 103 capabilities, 1108 providers, 7053 typed functions, 20 refused.
+# Manifest version: 7346eafbad877788d680e620e9210bbc160c15f43a2b5cf72ecb2bcf0f0d4130
+# 103 capabilities, 1110 providers, 7061 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -56395,6 +56395,27 @@ class Prv_kohls_KohlsDeal_Out(TypedDict):
     savings: float
     percentOff: float | None
 
+class Prv_kohls_KohlsStore_Out(TypedDict):
+    storeNumber: str
+    name: str
+    address: str
+    city: str
+    state: str
+    postalCode: str
+    phone: str | None
+    latitude: float | None
+    longitude: float | None
+    distanceMiles: float | None
+    supportsPickup: bool
+    hoursToday: str | None
+    hours: list[Prv_kohls_KohlsStore_Out_hours_item_Out]
+
+class Prv_kohls_KohlsStore_Out_hours_item_Out(TypedDict):
+    date: str
+    day: str
+    open: str
+    close: str
+
 class Prv_kompan_KompanSearchResult_Out(TypedDict):
     productNo: str
     region: Literal["region_america"] | Literal["region_europe_middleeast"] | Literal["region_asia_newzealand"] | Literal["region_australia"]
@@ -74939,6 +74960,22 @@ class Prv_pointsyeah_PointsYeahGuide_Out(TypedDict):
     teaser: str | None
     url: str
 
+class Prv_politico_SearchArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+
+class Prv_politico_search_return_Out(TypedDict):
+    query: str
+    results: list[Prv_politico_PoliticoSearchResult_Out]
+
+class Prv_politico_PoliticoSearchResult_Out(TypedDict):
+    title: str
+    url: str
+    category: str | None
+    published: str | None
+    summary: str | None
+    image: str | None
+
 class Prv_politico_ListHeadlinesArgs_In(TypedDict):
     feed: NotRequired[str]
     limit: NotRequired[float]
@@ -92358,6 +92395,46 @@ class Prv_tagtrans_net_TagtransShipmentRateEmail_Out(TypedDict):
     subject: str
     body: str
 
+class Prv_talbots_search_opts_In(TypedDict):
+    limit: NotRequired[float]
+
+class Prv_talbots_TalbotsSearchResult_Out(TypedDict):
+    query: str
+    products: list[Prv_talbots_TalbotsProduct_Out]
+    categories: list[Prv_talbots_TalbotsSearchResult_Out_categories_item_Out]
+
+class Prv_talbots_TalbotsProduct_Out(TypedDict):
+    id: str
+    title: str
+    price: float | None
+    url: str
+    image: str | None
+
+class Prv_talbots_TalbotsSearchResult_Out_categories_item_Out(TypedDict):
+    name: str
+    path: str
+
+class Prv_talbots_TalbotsProductDetail_Out(TypedDict):
+    id: str
+    title: str
+    brand: str | None
+    url: str
+    image: str | None
+    currency: str | None
+    minPrice: float | None
+    maxPrice: float | None
+    inStock: bool
+    colors: list[str]
+    sizes: list[str]
+    variants: list[Prv_talbots_TalbotsVariant_Out]
+
+class Prv_talbots_TalbotsVariant_Out(TypedDict):
+    sku: str
+    color: str | None
+    size: str | None
+    price: float | None
+    inStock: bool
+
 class Prv_taleo_TaleoListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
@@ -94396,6 +94473,39 @@ class Prv_therabody_TherabodyRecommendation_Out(TypedDict):
     products: list[Prv_therabody_TherabodyProduct_Out]
     warnings: list[str]
 
+class Prv_theregister_ListLatestArticlesArgs_In(TypedDict):
+    section: NotRequired[str]
+
+class Prv_theregister_RegisterLatest_Out(TypedDict):
+    articles: list[Prv_theregister_RegisterFeedItem_Out]
+    warnings: list[str]
+
+class Prv_theregister_RegisterFeedItem_Out(TypedDict):
+    title: str
+    url: str
+    section: NotRequired[str]
+    publishedAt: NotRequired[str]
+    summary: NotRequired[str]
+    kicker: NotRequired[str]
+
+class Prv_theregister_GetArticleArgs_In(TypedDict):
+    url: str
+
+class Prv_theregister_RegisterArticle_Out(TypedDict):
+    title: str
+    url: str
+    subtitle: NotRequired[str]
+    section: NotRequired[str]
+    authors: list[Prv_theregister_RegisterAuthor_Out]
+    publishedAt: NotRequired[str]
+    keywords: list[str]
+    body: list[str]
+
+class Prv_theregister_RegisterAuthor_Out(TypedDict):
+    name: str
+    url: NotRequired[str]
+    jobTitle: NotRequired[str]
+
 class Prv_therowhouse_TheRowHouseLocationSummary_Out(TypedDict):
     slug: str
     url: str
@@ -95809,6 +95919,47 @@ class Prv_timeanddate_TimeanddateDstChange_Out(TypedDict):
     event: str
     direction: str | None
     when: str
+
+class Prv_timeanddate_TimeanddateAddToDateArgs_In(TypedDict):
+    date: str
+    add: NotRequired[Prv_timeanddate_TimeanddateAddToDateArgs_In_add_In]
+    operation: NotRequired[Literal["add"] | Literal["subtract"]]
+
+class Prv_timeanddate_TimeanddateAddToDateArgs_In_add_In(TypedDict):
+    years: NotRequired[float]
+    months: NotRequired[float]
+    weeks: NotRequired[float]
+    days: NotRequired[float]
+
+Prv_timeanddate_TimeanddateAddToDate_Out = TypedDict(
+    "Prv_timeanddate_TimeanddateAddToDate_Out",
+    {
+    "from": str,
+    "operation": Literal["add"] | Literal["subtract"],
+    "result": str,
+    "source": str,
+    },
+)
+
+Prv_timeanddate_TimeanddateDurationArgs_In = TypedDict(
+    "Prv_timeanddate_TimeanddateDurationArgs_In",
+    {
+    "from": str,
+    "to": str,
+    },
+)
+
+Prv_timeanddate_TimeanddateDuration_Out = TypedDict(
+    "Prv_timeanddate_TimeanddateDuration_Out",
+    {
+    "from": str,
+    "to": str,
+    "days": float,
+    "breakdown": str | None,
+    "weeks": str | None,
+    "source": str,
+    },
+)
 
 class Prv_titlenine_TitlenineBraMeasurements_In(TypedDict):
     chestInches: float
@@ -138891,6 +139042,11 @@ class Prv_kohls(Protocol):
         price, with savings and percent off. Takes an optional limit.
         """
 
+    async def findStores(self, query: str, limit: float | None = None, /) -> list[Prv_kohls_KohlsStore_Out]:
+        """Finds Kohl's stores near a ZIP or city: store number, address, phone, distance, pickup
+        support and the next days' opening hours.
+        """
+
 class Prv_kompan(Protocol):
     """KOMPAN's own spare-parts / TÜV-certificate / maintenance-manual lookup (KOMPAN Master) —
     search a KOMPAN playground product number for its real installed variants, then read the
@@ -148247,6 +148403,11 @@ class Prv_politico(Protocol):
     podcasts and video; the caller's newsletter subscriptions and account.
     """
 
+    async def search(self, args: Prv_politico_SearchArgs_In, /) -> Prv_politico_search_return_Out:
+        """Searches POLITICO's site for articles: title, url (for getArticle), category, publish
+        time, teaser, image.
+        """
+
     async def listHeadlines(self, args: Prv_politico_ListHeadlinesArgs_In, /) -> Prv_politico_listHeadlines_return_Out:
         """Latest headlines from a POLITICO RSS feed (politics-news by default; slugs from
         listFeeds): title, link, author, date, summary, categories.
@@ -156354,6 +156515,22 @@ class Prv_tagtrans_net(Protocol):
         does not send the email.
         """
 
+class Prv_talbots(Protocol):
+    """Talbots women's clothing: search the catalog for products and categories, and read one
+    product's price range, colors, sizes and stock.
+    """
+
+    async def search(self, query: str, opts: Prv_talbots_search_opts_In | None = None, /) -> Prv_talbots_TalbotsSearchResult_Out:
+        """Searches Talbots' own search-suggestion endpoint for `query`: up to ~5 matching products
+        (title, from-price, url, image) plus matching category pages. This is the site's
+        typeahead, not the full results grid.
+        """
+
+    async def getProduct(self, url: str, /) -> Prv_talbots_TalbotsProductDetail_Out:
+        """Reads one Talbots product page by the url search() returns (absolute or site-relative):
+        brand, price range, every color/size variant with its price and stock.
+        """
+
 class Prv_taleo(Protocol):
     """Open jobs on a company's Oracle Taleo career section (UT Southwestern, Texas Health
     Resources and others) — title, location, job field, posted date and posting link, live
@@ -157200,6 +157377,21 @@ class Prv_therabody(Protocol):
         publish a query or filter endpoint, so the function is local filtering on the catalogue
         listTheragunProducts already returns — the divide is what the function does with the
         data, not how it gets there.
+        """
+
+class Prv_theregister(Protocol):
+    """Read The Register (theregister.com) tech news: list the latest articles, or read one
+    article's full text by URL.
+    """
+
+    async def listLatestArticles(self, args: Prv_theregister_ListLatestArticlesArgs_In, /) -> Prv_theregister_RegisterLatest_Out:
+        """The newest ~50 The Register articles from its RSS feed: title, URL, section, publish
+        time and summary. section filters by feed category.
+        """
+
+    async def getArticle(self, args: Prv_theregister_GetArticleArgs_In, /) -> Prv_theregister_RegisterArticle_Out:
+        """One The Register article read by its URL: headline, subtitle, authors, section, publish
+        time, keywords and the body paragraphs.
         """
 
 class Prv_therowhouse(Protocol):
@@ -158156,6 +158348,18 @@ class Prv_timeanddate(Protocol):
         """Daylight saving time changes for a place — /time/change/<country>/<city> — e.g.
         `getDstChanges("London", { year: 2027 })`: when the clocks go forward and back, by how
         much, and the abbreviations before and after.
+        """
+
+    async def addToDate(self, args: Prv_timeanddate_TimeanddateAddToDateArgs_In, /) -> Prv_timeanddate_TimeanddateAddToDate_Out:
+        """Adds or subtracts years, months, weeks, days to a date — the Date Calculator,
+        /date/dateadded.html — e.g. `addToDate({ date: "2026-12-07", add: { days: 90 } })`: the
+        resulting date and weekday.
+        """
+
+    async def calculateDuration(self, args: Prv_timeanddate_TimeanddateDurationArgs_In, /) -> Prv_timeanddate_TimeanddateDuration_Out:
+        """Days between two dates — the Date to Date Calculator, /date/durationresult.html — e.g.
+        `calculateDuration({ from: "2026-01-01", to: "2026-12-25" })`: days, and the same in
+        months and days, and weeks.
         """
 
 class Prv_titlenine(Protocol):
@@ -166454,6 +166658,7 @@ class BowmarkProviders(Protocol):
     szukajwarchiwach_gov_pl: Prv_szukajwarchiwach_gov_pl
     tableau_public: Prv_tableau_public
     tagtrans_net: Prv_tagtrans_net
+    talbots: Prv_talbots
     taleo: Prv_taleo
     talkmezzo: Prv_talkmezzo
     tamarackidaho: Prv_tamarackidaho
@@ -166476,6 +166681,7 @@ class BowmarkProviders(Protocol):
     thehartford: Prv_thehartford
     thepointsguy: Prv_thepointsguy
     therabody: Prv_therabody
+    theregister: Prv_theregister
     therowhouse: Prv_therowhouse
     thestowcompany: Prv_thestowcompany
     thestreet: Prv_thestreet

@@ -1,5 +1,5 @@
 {
-  "version": "a4aefd1a39aa42300ae23545f4465bbca58f1c9cb7f2ec957e84d93c79193e6b",
+  "version": "7346eafbad877788d680e620e9210bbc160c15f43a2b5cf72ecb2bcf0f0d4130",
   "units": {
     "address_validation": {
       "defs": {
@@ -120930,13 +120930,30 @@
             },
             "optional": true
           }
+        ],
+        "findStores": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "search": "332fafdf5c79e5a3",
-        "getProduct": "44920c614b8aefa1",
-        "listCategories": "ae0895cae96e7e50",
-        "listDeals": "73bafd9267916897"
+        "search": "23ff4f001c43a7c0",
+        "getProduct": "72b6e29c3823eff8",
+        "listCategories": "27f02406136ef14e",
+        "listDeals": "d9b11ca1ebfe16e5",
+        "findStores": "631370604e8726ef"
       }
     },
     "providers.kompan": {
@@ -162954,9 +162971,38 @@
               "optional": true
             }
           ]
+        },
+        "SearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchArgs"
+            },
+            "optional": false
+          }
+        ],
         "listHeadlines": [
           {
             "name": "args",
@@ -162991,11 +163037,12 @@
         ]
       },
       "digests": {
-        "listHeadlines": "cc1b2e9a5546621f",
-        "listFeeds": "1b813c235c5577b6",
-        "getArticle": "21241719e2e57571",
-        "listSections": "01015ffc347a8096",
-        "listSection": "5e6057c528f3bd52"
+        "search": "692d4797e94eb9ab",
+        "listHeadlines": "5c2be28a7a54697d",
+        "listFeeds": "a4fe16f08e8f1f53",
+        "getArticle": "61913076aa6c7324",
+        "listSections": "08e4e91fb0acdbcf",
+        "listSection": "f41dafbff5cc9cb9"
       }
     },
     "providers.polymarket": {
@@ -201160,6 +201207,49 @@
         "createShipmentRateEmail": "7b75f3813c800aba"
       }
     },
+    "providers.talbots": {
+      "defs": {},
+      "functions": {
+        "search": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "c405f704e387ab24",
+        "getProduct": "76caecf179be3718"
+      }
+    },
     "providers.taleo": {
       "defs": {
         "TaleoListOptions": {
@@ -205158,6 +205248,60 @@
         "recommendTheragun": "3a71a63ea39f306e"
       }
     },
+    "providers.theregister": {
+      "defs": {
+        "GetArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "ListLatestArticlesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "section",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listLatestArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListLatestArticlesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetArticleArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listLatestArticles": "b5f5275166d67766",
+        "getArticle": "421612d21a4cc90e"
+      }
+    },
     "providers.therowhouse": {
       "defs": {},
       "functions": {
@@ -208387,6 +208531,72 @@
     },
     "providers.timeanddate": {
       "defs": {
+        "TimeanddateAddToDateArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "add",
+              "schema": {
+                "k": "object",
+                "props": [
+                  {
+                    "name": "years",
+                    "schema": {
+                      "k": "number"
+                    },
+                    "optional": true
+                  },
+                  {
+                    "name": "months",
+                    "schema": {
+                      "k": "number"
+                    },
+                    "optional": true
+                  },
+                  {
+                    "name": "weeks",
+                    "schema": {
+                      "k": "number"
+                    },
+                    "optional": true
+                  },
+                  {
+                    "name": "days",
+                    "schema": {
+                      "k": "number"
+                    },
+                    "optional": true
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "operation",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "add"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "subtract"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
         "TimeanddateDstChangesArgs": {
           "k": "object",
           "props": [
@@ -208403,6 +208613,25 @@
                 "k": "number"
               },
               "optional": true
+            }
+          ]
+        },
+        "TimeanddateDurationArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "from",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "to",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
             }
           ]
         },
@@ -208517,15 +208746,37 @@
             },
             "optional": false
           }
+        ],
+        "addToDate": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddateAddToDateArgs"
+            },
+            "optional": false
+          }
+        ],
+        "calculateDuration": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddateDurationArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "search": "893ad9df97458bb0",
-        "findPlace": "9ffea85d367fe2da",
-        "getLocalTime": "c11069ede2e02da7",
-        "getTimeZone": "c1ab468e1f583fdf",
-        "getSunTimes": "fadb641564fec677",
-        "getDstChanges": "6ed3895ce23f7ac8"
+        "search": "94d03e59f27dbe1b",
+        "findPlace": "1cc827eed6621437",
+        "getLocalTime": "4ce5cf42a7428384",
+        "getTimeZone": "47bad66824dac043",
+        "getSunTimes": "851aa7ad52f9d144",
+        "getDstChanges": "f1d60774e4a5a890",
+        "addToDate": "66d6ee22b4eb0af5",
+        "calculateDuration": "4e23d2417cac0fc8"
       }
     },
     "providers.titlenine": {

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: a4aefd1a39aa42300ae23545f4465bbca58f1c9cb7f2ec957e84d93c79193e6b
-// 103 capabilities, 1108 providers, 7081 typed functions, 20 refused.
+// Manifest version: 7346eafbad877788d680e620e9210bbc160c15f43a2b5cf72ecb2bcf0f0d4130
+// 103 capabilities, 1110 providers, 7089 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -86220,6 +86220,22 @@ interface KohlsDealsResult {
   warnings: string[];
 }
 
+interface KohlsStore {
+  storeNumber: string;
+  name: string;
+  address: string;
+  city: string;
+  state: string;
+  postalCode: string;
+  phone: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  distanceMiles: number | null;
+  supportsPickup: boolean;
+  hoursToday: string | null;
+  hours: { date: string; day: string; open: string; close: string }[];
+}
+
   /**
    * Search Kohl's (kohls.com) department-store catalog — apparel, shoes, home, bedding, bath,
    * kitchen, toys — and get each listing's regular, sale and Kohl's "Your Price", rating, review
@@ -86251,6 +86267,12 @@ interface KohlsDealsResult {
      * price, with savings and percent off. Takes an optional limit.
      */
     listDeals(limit?: number): Promise<KohlsDealsResult>;
+
+    /**
+     * Finds Kohl's stores near a ZIP or city: store number, address, phone, distance, pickup
+     * support and the next days' opening hours.
+     */
+    findStores(query: string, limit?: number): Promise<KohlsStore[]>;
   }
 }
 
@@ -114580,12 +114602,32 @@ interface PoliticoSectionStory {
   image: string | null;
 }
 
+interface SearchArgs {
+  query: string;
+  limit?: number; // How many results, default 20 (a page carries 20).
+}
+
+interface PoliticoSearchResult {
+  title: string;
+  url: string; // pass to getArticle
+  category: string | null; // e.g. "Canada Article"
+  published: string | null; // ISO 8601 with offset
+  summary: string | null;
+  image: string | null;
+}
+
   /**
    * POLITICO political news: latest headlines by section and RSS feed, articles, site search,
    * Playbook and other newsletter issues, live-update blogs, authors, tags, polls, podcasts and
    * video; the caller's newsletter subscriptions and account.
    */
   interface Unit {
+    /**
+     * Searches POLITICO's site for articles: title, url (for getArticle), category, publish time,
+     * teaser, image.
+     */
+    search(args: SearchArgs): Promise<{ query: string; results: PoliticoSearchResult[] }>;
+
     /**
      * Latest headlines from a POLITICO RSS feed (politics-news by default; slugs from listFeeds):
      * title, link, author, date, summary, categories.
@@ -140102,6 +140144,65 @@ interface TagtransShipmentRateEmail {
   }
 }
 
+declare namespace BowmarkProvider_talbots {
+  // ── Talbots — the unit's own declarations, verbatim ──
+interface TalbotsProduct {
+  id: string; // The site's style id, e.g. "P264121915".
+  title: string;
+  price: number | null; // The "from" price in USD.
+  url: string; // Absolute product-page URL — what getProduct takes.
+  image: string | null;
+}
+
+interface TalbotsSearchResult {
+  query: string;
+  products: TalbotsProduct[];
+  categories: { name: string; path: string }[]; // Matching category pages, as the site's own suggestions list them.
+}
+
+interface TalbotsVariant {
+  sku: string;
+  color: string | null;
+  size: string | null;
+  price: number | null;
+  inStock: boolean;
+}
+
+interface TalbotsProductDetail {
+  id: string;
+  title: string;
+  brand: string | null;
+  url: string;
+  image: string | null;
+  currency: string | null;
+  minPrice: number | null;
+  maxPrice: number | null;
+  inStock: boolean; // True when at least one color/size variant is in stock.
+  colors: string[];
+  sizes: string[];
+  variants: TalbotsVariant[];
+}
+
+  /**
+   * Talbots women's clothing: search the catalog for products and categories, and read one
+   * product's price range, colors, sizes and stock.
+   */
+  interface Unit {
+    /**
+     * Searches Talbots' own search-suggestion endpoint for `query`: up to ~5 matching products
+     * (title, from-price, url, image) plus matching category pages. This is the site's typeahead,
+     * not the full results grid.
+     */
+    search(query: string, opts?: {limit?: number}): Promise<TalbotsSearchResult>;
+
+    /**
+     * Reads one Talbots product page by the url search() returns (absolute or site-relative):
+     * brand, price range, every color/size variant with its price and stock.
+     */
+    getProduct(url: string): Promise<TalbotsProductDetail>;
+  }
+}
+
 declare namespace BowmarkProvider_taleo {
   // ── Taleo career sections — the unit's own declarations, verbatim ──
 interface TaleoJob {
@@ -142932,6 +143033,66 @@ interface TherabodyRecommendation {
   }
 }
 
+declare namespace BowmarkProvider_theregister {
+  // ── The Register — the unit's own declarations, verbatim ──
+interface RegisterFeedItem {
+  title: string;
+  url: string; // The article URL; pass it to getArticle.
+  section?: string; // The feed category, e.g. "security".
+  publishedAt?: string; // ISO 8601 publish time.
+  summary?: string;
+  kicker?: string;
+}
+
+interface ListLatestArticlesArgs {
+  section?: string; // Keep only items in this feed category, e.g. "security" or "ai-ml". Default all.
+}
+
+interface RegisterLatest {
+  articles: RegisterFeedItem[];
+  warnings: string[];
+}
+
+interface GetArticleArgs {
+  url: string; // A theregister.com article URL, from listLatestArticles or a link.
+}
+
+interface RegisterAuthor {
+  name: string;
+  url?: string;
+  jobTitle?: string;
+}
+
+interface RegisterArticle {
+  title: string;
+  url: string;
+  subtitle?: string;
+  section?: string;
+  authors: RegisterAuthor[];
+  publishedAt?: string;
+  keywords: string[];
+  body: string[]; // The article's paragraphs in reading order.
+}
+
+  /**
+   * Read The Register (theregister.com) tech news: list the latest articles, or read one
+   * article's full text by URL.
+   */
+  interface Unit {
+    /**
+     * The newest ~50 The Register articles from its RSS feed: title, URL, section, publish time
+     * and summary. section filters by feed category.
+     */
+    listLatestArticles(args: ListLatestArticlesArgs): Promise<RegisterLatest>;
+
+    /**
+     * One The Register article read by its URL: headline, subtitle, authors, section, publish
+     * time, keywords and the body paragraphs.
+     */
+    getArticle(args: GetArticleArgs): Promise<RegisterArticle>;
+  }
+}
+
 declare namespace BowmarkProvider_therowhouse {
   // ── Row House — the unit's own declarations, verbatim ──
 interface TheRowHouseLocationSummary {
@@ -145323,6 +145484,33 @@ interface TimeanddateSunTimesArgs {
   month?: string;
 }
 
+interface TimeanddateAddToDateArgs {
+  date: string;
+  add?: { years?: number; months?: number; weeks?: number; days?: number };
+  operation?: "add" | "subtract";
+}
+
+interface TimeanddateAddToDate {
+  from: string;
+  operation: "add" | "subtract";
+  result: string;
+  source: string;
+}
+
+interface TimeanddateDurationArgs {
+  from: string;
+  to: string;
+}
+
+interface TimeanddateDuration {
+  from: string;
+  to: string;
+  days: number;
+  breakdown: string | null;
+  weeks: string | null;
+  source: string;
+}
+
   /**
    * timeanddate.com: search for a city, country or time zone and get its world clock, weather,
    * time zone, DST change and sunrise/sunset pages.
@@ -145367,6 +145555,20 @@ interface TimeanddateSunTimesArgs {
      * and the abbreviations before and after.
      */
     getDstChanges(args: TimeanddateDstChangesArgs): Promise<TimeanddateDstChanges>;
+
+    /**
+     * Adds or subtracts years, months, weeks, days to a date — the Date Calculator,
+     * /date/dateadded.html — e.g. `addToDate({ date: "2026-12-07", add: { days: 90 } })`: the
+     * resulting date and weekday.
+     */
+    addToDate(args: TimeanddateAddToDateArgs): Promise<TimeanddateAddToDate>;
+
+    /**
+     * Days between two dates — the Date to Date Calculator, /date/durationresult.html — e.g.
+     * `calculateDuration({ from: "2026-01-01", to: "2026-12-25" })`: days, and the same in months
+     * and days, and weeks.
+     */
+    calculateDuration(args: TimeanddateDurationArgs): Promise<TimeanddateDuration>;
   }
 }
 
@@ -642175,6 +642377,7 @@ interface BowmarkProviders {
   szukajwarchiwach_gov_pl: BowmarkProvider_szukajwarchiwach_gov_pl.Unit;
   tableau_public: BowmarkProvider_tableau_public.Unit;
   tagtrans_net: BowmarkProvider_tagtrans_net.Unit;
+  talbots: BowmarkProvider_talbots.Unit;
   taleo: BowmarkProvider_taleo.Unit;
   talkmezzo: BowmarkProvider_talkmezzo.Unit;
   tamarackidaho: BowmarkProvider_tamarackidaho.Unit;
@@ -642197,6 +642400,7 @@ interface BowmarkProviders {
   thehartford: BowmarkProvider_thehartford.Unit;
   thepointsguy: BowmarkProvider_thepointsguy.Unit;
   therabody: BowmarkProvider_therabody.Unit;
+  theregister: BowmarkProvider_theregister.Unit;
   therowhouse: BowmarkProvider_therowhouse.Unit;
   thestowcompany: BowmarkProvider_thestowcompany.Unit;
   thestreet: BowmarkProvider_thestreet.Unit;
