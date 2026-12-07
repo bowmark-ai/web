@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 157,201 sites, generated 2026-12-07.
+# Every website Bowmark covers: 157,208 sites, generated 2026-12-07.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -46131,7 +46131,7 @@ alertwest.org	alertwest.org	10
 alesaei-aes.com	alesaei-aes.com	16
 alesartistry.com	Alesartistry.com	6
 alesouk.com	Alesouk	6
-alessandrodesign.ro	alessandrodesign.ro	1
+alessandrodesign.ro	alessandrodesign.ro	14
 alessi.com	alessi.com	16
 alessiasanti.com	alessiasanti.com	14
 alessio-vitelli.myshopify.com	alessio-vitelli	10
@@ -48903,6 +48903,7 @@ aqha-museum.myshopify.com	American Quarter Horse Hall of Fame and Museum	10
 aqn92k-si.myshopify.com	My Store	10
 aqpa-indonesia.com	AQPA INDONESIA	6
 aqsnooker.com	AQ Snooker	6
+aqua-assainissement.fr	aqua-assainissement.fr	14
 aqua-b-boutique.myshopify.com	Aqua B Boutique	10
 aqua-dragons.myshopify.com	Aqua Dragons	10
 aqua-essence-swim-academy.myshopify.com	Aqua Essence Swim Academy	10
@@ -51846,7 +51847,6 @@ babyhui.myshopify.com	BabyHui Hipseat	10
 babyjem.com.tr	Babyjem Anne Kadar Yakın	6
 babyken.myshopify.com	Babyken Singapore	10
 babykenza.myshopify.com	Babykenza	10
-babykindwelt.de	babykindwelt.de	14
 babykingdom.com.au	babykingdom.com.au	16
 babylandfife.co.uk	Babyland	6
 babyletto.com	babyletto.com	16
@@ -60175,6 +60175,7 @@ capellopoint.it	capellopoint.it	14
 capelrugs.com	capelrugs.com	1
 capelticinthebay.myshopify.com	Capeltic in the Bay Area	10
 capemadness.myshopify.com	CapeMadness	10
+caperfume.com	caperfume.com	14
 capesindia.com	capesindia.com	14
 capetools.co.za	Cape Tools Precision Tools & Equipment Cape Town, South Africa	6
 capezio.com	capezio.com	16
@@ -67020,7 +67021,7 @@ curious-intimacy.myshopify.com	Luminary	10
 curious-king-books.myshopify.com	Curious King Books	10
 curious-lions.myshopify.com	Curious Lions	10
 curiouscookie.myshopify.com	Curious Cookie Kids	10
-curiouselixirs.com	curiouselixirs.com	14
+curiouselixirs.com	curiouselixirs.com	1
 curisai.myshopify.com	Curis AI | Mixed Reality & Artificial Intelligence for Humans	8
 curisstaffing.com	Curis Staffing.com Healthcare Staffing Agency Healthcare Jobs Healthcare Careers	6
 curlee.myshopify.com	Curlee	10
@@ -70357,6 +70358,7 @@ ditto-holic.com	ditto-holic.com	14
 ditto-press.myshopify.com	DITTO NATION	10
 ditto-style.com	ditto-style.com	14
 dittocc.co.uk	Ditto Custom Clothing (P&PS Group)	6
+dittools.eu	dittools.eu	14
 dittvin.se	dittvin.se	14
 diva-accessories-n-more.myshopify.com	Diva Accessories N More	10
 diva.capetown	Diva Cuisine	6
@@ -78042,6 +78044,7 @@ filterfinder.asia	filterfinder.asia	14
 filterfinder.be	filterfinder.be	14
 filterfinder.ch	filterfinder.ch	14
 filterfinder.dk	filterfinder.dk	14
+filterfinder.es	filterfinder.es	14
 filterfinderonline.com	filterfinderonline.com	14
 filtergroup.co.in	Filter Group	6
 filterpro-2.myshopify.com	filterpro	8
@@ -113343,6 +113346,7 @@ noahshop.myshopify.com	NOAHshop	10
 noahthompson.myshopify.com	noah thompson	10
 noakoutofficial.net	noakoutofficial.net	14
 noamhorev.myshopify.com	noamhorev	10
+noanoa.com	noanoa.com	16
 noar.rs	noar.rs	16
 nobelpeacecenter.org	Nobels Fredssenter	6
 nobero.com	nobero.com	14
@@ -139465,6 +139469,7 @@ synoriq.in	synoriq.in	10
 synsnake.myshopify.com	SYNSNAKE MERCH STORE	10
 syntaxdesign.myshopify.com	syntaxdesign	8
 syntervention-inc.myshopify.com	Syntervention, Inc	10
+syntex.cz	syntex.cz	12
 synthetic-sensations.com	Synthetic Sensations	6
 syntheticrattanfurniture.com	Synthetic Rattan Furniture Indonesia	6
 synthetix.com	synthetix.com	18
@@ -145134,7 +145139,6 @@ tienxi.myshopify.com	TIENXI	10
 tier.cc	Métier.cc	10
 tier1.shop	tier1.shop	19
 tier1concealed.com	tier1concealed.com	14
-tierbedarf-pro.de	tierbedarf-pro.de	14
 tieredtravel.com	tieredtravel.com	4
 tierliebhaber.de	tierliebhaber.de	14
 tierra-del-sol-gallery.myshopify.com	Tierra del Sol Gallery	10
@@ -145846,6 +145850,7 @@ tomatgo.com	Tomatgo	4
 tomato-art-fest.myshopify.com	Tomato Art Fest	10
 tomato-bliss.myshopify.com	Tomato Bliss	10
 tomatostores.com	tomatostores.com	14
+tomauri.com	tomauri.com	14
 tombergbooks.myshopify.com	TOMBERGBOOKS	10
 tombihn.com	tombihn.com	16
 tomblaschko.com	Idyll Arbor	6
@@ -149173,7 +149178,7 @@ urbbann.myshopify.com	Urban	10
 urbn-chic.myshopify.com	URBN_CHC	10
 urbnworld.com	urbnworld.com	14
 urbranloot.com	urbranloot.com	14
-urco.cl	urco.cl	1
+urco.cl	urco.cl	14
 urd-collection.myshopify.com	URD	10
 urdigitalplanet.com	Urdigitalplanet	6
 urevo.com	urevo.com	14
@@ -150493,6 +150498,7 @@ veschwabstore.myshopify.com	V.E. Schwab Store	10
 veselakorpa.com	veselakorpa.com	14
 vesey.shop	vesey.shop	6
 vespacucine.myshopify.com	Vespa Kitchen	10
+vesperalisy.com	vesperalisy.com	14
 vesperroyale.com	Vesper Royale	6
 vespertine-handmade.myshopify.com	Vespertine Handmade	10
 vesremont.com	vesremont.com	22
@@ -156762,6 +156768,7 @@ zerohalliburton.jp	zerohalliburton.jp	14
 zeroinfy.in	zeroinfy.in	14
 zerolifestyle.co	zerolifestyle.co	14
 zerolivigno.myshopify.com	ZeroLivigno	10
+zeromouse.com	zeromouse.com	14
 zeroreasonswhy.myshopify.com	ZeroReasonsWhy by Overflow	10
 zerorestriction.com	zerorestriction.com	14
 zeroskateboards.com	zeroskateboards.com	1

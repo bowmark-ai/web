@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,201 sites, generated 2026-12-07.
+# Every website Bowmark covers and the functions it has: 157,208 sites, generated 2026-12-07.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -51940,6 +51940,7 @@ aqha-museum.myshopify.com	a9af6443
 aqn92k-si.myshopify.com	a9af6443
 aqpa-indonesia.com	bb34c1bd
 aqsnooker.com	bb34c1bd
+aqua-assainissement.fr	da39a3ee
 aqua-b-boutique.myshopify.com	a9af6443
 aqua-dragons.myshopify.com	a9af6443
 aqua-essence-swim-academy.myshopify.com	a9af6443
@@ -54883,7 +54884,6 @@ babyhui.myshopify.com	a9af6443
 babyjem.com.tr	bb34c1bd
 babyken.myshopify.com	a9af6443
 babykenza.myshopify.com	a9af6443
-babykindwelt.de	4479a458
 babykingdom.com.au	da39a3ee
 babylandfife.co.uk	bb34c1bd
 babyletto.com	8b50d914
@@ -63212,6 +63212,7 @@ capellopoint.it	4479a458
 capelrugs.com	da39a3ee
 capelticinthebay.myshopify.com	a9af6443
 capemadness.myshopify.com	a9af6443
+caperfume.com	da39a3ee
 capesindia.com	da39a3ee
 capetools.co.za	bb34c1bd
 capezio.com	37007769
@@ -73394,6 +73395,7 @@ ditto-holic.com	da39a3ee
 ditto-press.myshopify.com	a9af6443
 ditto-style.com	4479a458
 dittocc.co.uk	bb34c1bd
+dittools.eu	da39a3ee
 dittvin.se	4479a458
 diva-accessories-n-more.myshopify.com	a9af6443
 diva.capetown	bb34c1bd
@@ -81079,6 +81081,7 @@ filterfinder.asia	da39a3ee
 filterfinder.be	da39a3ee
 filterfinder.ch	da39a3ee
 filterfinder.dk	da39a3ee
+filterfinder.es	da39a3ee
 filterfinderonline.com	4479a458
 filtergroup.co.in	bb34c1bd
 filterpro-2.myshopify.com	61e64875
@@ -116380,6 +116383,7 @@ noahshop.myshopify.com	a9af6443
 noahthompson.myshopify.com	a9af6443
 noakoutofficial.net	da39a3ee
 noamhorev.myshopify.com	a9af6443
+noanoa.com	da39a3ee
 noar.rs	37007769
 nobelpeacecenter.org	bb34c1bd
 nobero.com	4479a458
@@ -142502,6 +142506,7 @@ synoriq.in	da39a3ee
 synsnake.myshopify.com	a9af6443
 syntaxdesign.myshopify.com	61e64875
 syntervention-inc.myshopify.com	a9af6443
+syntex.cz	da39a3ee
 synthetic-sensations.com	bb34c1bd
 syntheticrattanfurniture.com	bb34c1bd
 synthetix.com	a1360dc7
@@ -148171,7 +148176,6 @@ tienxi.myshopify.com	a9af6443
 tier.cc	a9af6443
 tier1.shop	1b3b4b5c
 tier1concealed.com	4479a458
-tierbedarf-pro.de	4479a458
 tieredtravel.com	da39a3ee
 tierliebhaber.de	8b50d914
 tierra-del-sol-gallery.myshopify.com	a9af6443
@@ -148883,6 +148887,7 @@ tomatgo.com	05a9bb9e
 tomato-art-fest.myshopify.com	a9af6443
 tomato-bliss.myshopify.com	a9af6443
 tomatostores.com	4479a458
+tomauri.com	da39a3ee
 tombergbooks.myshopify.com	a9af6443
 tombihn.com	37007769
 tomblaschko.com	bb34c1bd
@@ -153530,6 +153535,7 @@ veschwabstore.myshopify.com	a9af6443
 veselakorpa.com	da39a3ee
 vesey.shop	bb34c1bd
 vespacucine.myshopify.com	a9af6443
+vesperalisy.com	da39a3ee
 vesperroyale.com	bb34c1bd
 vespertine-handmade.myshopify.com	a9af6443
 vesremont.com	14721296
@@ -159799,6 +159805,7 @@ zerohalliburton.jp	4479a458
 zeroinfy.in	4479a458
 zerolifestyle.co	8b50d914
 zerolivigno.myshopify.com	a9af6443
+zeromouse.com	da39a3ee
 zeroreasonswhy.myshopify.com	a9af6443
 zerorestriction.com	4479a458
 zeroskateboards.com	da39a3ee
