@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c71013d9fcff2bb5e164d4ff652d580111bd5f3728e45289558943864959909f
-# 103 capabilities, 1108 providers, 7041 typed functions, 20 refused.
+# Manifest version: a4aefd1a39aa42300ae23545f4465bbca58f1c9cb7f2ec957e84d93c79193e6b
+# 103 capabilities, 1108 providers, 7053 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -56365,6 +56365,36 @@ class Prv_kohls_KohlsOffer_Out(TypedDict):
     availability: str | None
     url: str | None
 
+class Prv_kohls_KohlsCategory_Out(TypedDict):
+    name: str
+    url: str
+
+class Prv_kohls_KohlsDealsResult_Out(TypedDict):
+    totalListed: float | None
+    deals: list[Prv_kohls_KohlsDeal_Out]
+    warnings: list[str]
+
+class Prv_kohls_KohlsDeal_Out(TypedDict):
+    webId: str
+    title: str
+    price: float | None
+    regularPrice: float | None
+    yourPrice: float | None
+    priceText: str | None
+    regularPriceText: str | None
+    yourPriceText: str | None
+    onSale: bool
+    rating: float | None
+    reviewCount: float | None
+    imageUrl: str | None
+    url: str
+    colors: list[str]
+    shippable: bool
+    pickup: bool
+    sponsored: bool
+    savings: float
+    percentOff: float | None
+
 class Prv_kompan_KompanSearchResult_Out(TypedDict):
     productNo: str
     region: Literal["region_america"] | Literal["region_europe_middleeast"] | Literal["region_asia_newzealand"] | Literal["region_australia"]
@@ -74953,6 +74983,31 @@ class Prv_politico_PoliticoArticle_Out_authors_item_Out(TypedDict):
     name: str
     url: str | None
 
+class Prv_politico_listSections_return_Out(TypedDict):
+    sections: list[Prv_politico_PoliticoSection_Out]
+
+class Prv_politico_PoliticoSection_Out(TypedDict):
+    name: str
+    path: str
+    url: str
+
+class Prv_politico_ListSectionArgs_In(TypedDict):
+    section: str
+    limit: NotRequired[float]
+
+class Prv_politico_listSection_return_Out(TypedDict):
+    section: str
+    stories: list[Prv_politico_PoliticoSectionStory_Out]
+
+class Prv_politico_PoliticoSectionStory_Out(TypedDict):
+    title: str
+    url: str
+    author: str | None
+    authorUrl: str | None
+    published: str | None
+    summary: str | None
+    image: str | None
+
 class Prv_polymarket_polymarketMarket_Out(TypedDict):
     slug: str
     question: str
@@ -79083,6 +79138,22 @@ class Prv_reddit_confirmSignup_return_u3_Out(TypedDict):
     connection: str | None
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
+
+class Prv_redfin_findPlace_query_u1_In(TypedDict):
+    query: str
+
+class Prv_redfin_RedfinPlaces_Out(TypedDict):
+    query: str
+    places: list[Prv_redfin_RedfinPlace_Out]
+    warnings: list[str]
+
+class Prv_redfin_RedfinPlace_Out(TypedDict):
+    id: str
+    numericId: float | None
+    kind: str
+    name: str
+    subName: str | None
+    url: str | None
 
 class Prv_redfin_getAgent_agent_u1_In(TypedDict):
     url: NotRequired[str]
@@ -95646,6 +95717,99 @@ class Prv_timeanddate_TimeanddatePage_Out(TypedDict):
     breadcrumb: list[str]
     description: str | None
 
+class Prv_timeanddate_TimeanddatePlaceArgs_In(TypedDict):
+    place: str
+
+class Prv_timeanddate_TimeanddateFindPlaceResult_Out(TypedDict):
+    query: str
+    places: list[Prv_timeanddate_TimeanddatePlaceMatch_Out]
+
+class Prv_timeanddate_TimeanddatePlaceMatch_Out(TypedDict):
+    path: str
+    popularity: float
+    countryCode: str
+    regionCode: str | None
+    name: str
+    region: str | None
+    country: str | None
+    placeId: float | None
+
+class Prv_timeanddate_TimeanddateLocalTime_Out(TypedDict):
+    place: str
+    path: str
+    placeId: float | None
+    time: str
+    date: str
+    timeZoneAbbreviation: str | None
+    facts: Mapping[str, str]
+    source: str
+
+class Prv_timeanddate_TimeanddateTimeZone_Out(TypedDict):
+    place: str
+    path: str
+    timeZone: str
+    abbreviation: str | None
+    currentUtcOffset: str | None
+    offsetHours: float | None
+    observesDst: bool
+    standardOffset: str | None
+    daylightOffset: str | None
+    nextChange: str | None
+    differenceFromMe: str | None
+    source: str
+
+class Prv_timeanddate_TimeanddateSunTimesArgs_In(TypedDict):
+    place: str
+    month: NotRequired[str]
+
+class Prv_timeanddate_TimeanddateSunTimes_Out(TypedDict):
+    place: str
+    path: str
+    month: str
+    days: list[Prv_timeanddate_TimeanddateSunDay_Out]
+    source: str
+
+class Prv_timeanddate_TimeanddateSunDay_Out(TypedDict):
+    day: float
+    sunrise: str | None
+    sunset: str | None
+    daylength: str | None
+    daylengthChange: str | None
+    astronomicalTwilight: Prv_timeanddate_TimeanddateSunDay_Out_astronomicalTwilight_Out
+    nauticalTwilight: Prv_timeanddate_TimeanddateSunDay_Out_nauticalTwilight_Out
+    civilTwilight: Prv_timeanddate_TimeanddateSunDay_Out_civilTwilight_Out
+    solarNoon: str | None
+
+class Prv_timeanddate_TimeanddateSunDay_Out_astronomicalTwilight_Out(TypedDict):
+    start: str | None
+    end: str | None
+
+class Prv_timeanddate_TimeanddateSunDay_Out_nauticalTwilight_Out(TypedDict):
+    start: str | None
+    end: str | None
+
+class Prv_timeanddate_TimeanddateSunDay_Out_civilTwilight_Out(TypedDict):
+    start: str | None
+    end: str | None
+
+class Prv_timeanddate_TimeanddateDstChangesArgs_In(TypedDict):
+    place: str
+    year: NotRequired[float]
+
+class Prv_timeanddate_TimeanddateDstChanges_Out(TypedDict):
+    place: str
+    path: str
+    year: float | None
+    coveredYears: list[float]
+    changes: list[Prv_timeanddate_TimeanddateDstChange_Out]
+    source: str
+
+class Prv_timeanddate_TimeanddateDstChange_Out(TypedDict):
+    date: str
+    event: str
+    direction: str | None
+    when: str
+
 class Prv_titlenine_TitlenineBraMeasurements_In(TypedDict):
     chestInches: float
     bustInches: float
@@ -106652,6 +106816,33 @@ class Prv_wunderground_WundergroundVideos_Out_videos_item_Out(TypedDict):
     description: str | None
     publishedAt: str | None
     featured: bool
+
+class Prv_wunderground_listMaps_options_In(TypedDict):
+    category: NotRequired[str]
+
+class Prv_wunderground_WundergroundMaps_Out(TypedDict):
+    category: str | None
+    count: float
+    maps: list[Prv_wunderground_WundergroundMaps_Out_maps_item_Out]
+
+class Prv_wunderground_WundergroundMaps_Out_maps_item_Out(TypedDict):
+    category: str
+    map: str
+    title: str
+    description: str | None
+    url: str
+
+class Prv_wunderground_WundergroundMap_Out(TypedDict):
+    category: str
+    map: str
+    title: str | None
+    count: float
+    latestValidAt: str | None
+    frames: list[Prv_wunderground_WundergroundMap_Out_frames_item_Out]
+
+class Prv_wunderground_WundergroundMap_Out_frames_item_Out(TypedDict):
+    url: str
+    validAt: str
 
 class Prv_wunderground_getAlmanac_options_In(TypedDict):
     date: NotRequired[str]
@@ -138690,6 +138881,16 @@ class Prv_kohls(Protocol):
         Sizes and colours are not included yet.
         """
 
+    async def listCategories(self, /) -> list[Prv_kohls_KohlsCategory_Out]:
+        """Lists Kohl's top-level shopping departments (Women, Men, Kids, Home, Shoes and so on),
+        each with the catalog page url.
+        """
+
+    async def listDeals(self, limit: float | None = None, /) -> Prv_kohls_KohlsDealsResult_Out:
+        """Lists items on Kohl's deals page that show a real reduction: current price below regular
+        price, with savings and percent off. Takes an optional limit.
+        """
+
 class Prv_kompan(Protocol):
     """KOMPAN's own spare-parts / TÜV-certificate / maintenance-manual lookup (KOMPAN Master) —
     search a KOMPAN playground product number for its real installed variants, then read the
@@ -148059,6 +148260,16 @@ class Prv_politico(Protocol):
         publish and update times, image and body text (partial when paywalled).
         """
 
+    async def listSections(self, /) -> Prv_politico_listSections_return_Out:
+        """Lists POLITICO's sections, columnists and newsletter pages from its main menu, with the
+        path listSection takes.
+        """
+
+    async def listSection(self, args: Prv_politico_ListSectionArgs_In, /) -> Prv_politico_listSection_return_Out:
+        """Lists the stories on one POLITICO section page (path from listSections): title, url,
+        author, publish time, teaser, image.
+        """
+
 class Prv_polymarket(Protocol):
     """Polymarket's own prediction markets — search by keyword or browse the newest, and read
     one market's question, live outcome prices, volume and status by slug.
@@ -150250,6 +150461,12 @@ class Prv_redfin(Protocol):
     """Homes for sale on Redfin in a city, neighborhood or county — price, beds, baths, square
     feet, status and link — live off Redfin's own map-search JSON.
     """
+
+    async def findPlace(self, query: str | Prv_redfin_findPlace_query_u1_In, /) -> Prv_redfin_RedfinPlaces_Out:
+        """Turns a place typed in words (city, neighborhood, ZIP, county, school or street address)
+        into Redfin's region id and URL, and an address into its home id. Takes "Seattle",
+        "98101" or a street address.
+        """
 
     async def getAgent(self, agent: str | Prv_redfin_getAgent_agent_u1_In, /) -> Prv_redfin_RedfinAgent_Out:
         """One Redfin agent's public profile: name, bio, phone, photo, rating, review count and the
@@ -157913,6 +158130,34 @@ class Prv_timeanddate(Protocol):
         matching articles.
         """
 
+    async def findPlace(self, args: Prv_timeanddate_TimeanddatePlaceArgs_In, /) -> Prv_timeanddate_TimeanddateFindPlaceResult_Out:
+        """Resolves a place name to timeanddate.com's own place: path, numeric place id, region and
+        country.
+        """
+
+    async def getLocalTime(self, args: Prv_timeanddate_TimeanddatePlaceArgs_In, /) -> Prv_timeanddate_TimeanddateLocalTime_Out:
+        """The current local time, date, time-zone abbreviation and quick facts (coordinates,
+        currency, dialling code) for a place.
+        """
+
+    async def getTimeZone(self, args: Prv_timeanddate_TimeanddatePlaceArgs_In, /) -> Prv_timeanddate_TimeanddateTimeZone_Out:
+        """A place's time zone — /time/zone/<country>/<city> — e.g. `getTimeZone("Phoenix")`: zone
+        name and abbreviation, current UTC offset, whether the place observes DST and its
+        standard and daylight offsets.
+        """
+
+    async def getSunTimes(self, args: Prv_timeanddate_TimeanddateSunTimesArgs_In, /) -> Prv_timeanddate_TimeanddateSunTimes_Out:
+        """Sunrise, sunset and day length for a place — /sun/<country>/<city>?month=&year= — e.g.
+        `getSunTimes("Seattle", { month: "2027-06" })`: each day's sunrise, sunset, day length,
+        civil, nautical and astronomical twilight and solar noon.
+        """
+
+    async def getDstChanges(self, args: Prv_timeanddate_TimeanddateDstChangesArgs_In, /) -> Prv_timeanddate_TimeanddateDstChanges_Out:
+        """Daylight saving time changes for a place — /time/change/<country>/<city> — e.g.
+        `getDstChanges("London", { year: 2027 })`: when the clocks go forward and back, by how
+        much, and the abbreviations before and after.
+        """
+
 class Prv_titlenine(Protocol):
     """Title Nine's own bra-size calculator — real band + cup math off three measurements,
     computed exactly as the site computes it, including the extended cup range (up to "M
@@ -163224,6 +163469,18 @@ class Prv_wunderground(Protocol):
         """Weather Underground's weather videos — e.g. `listVideos()`: the featured video (with its
         playback URL, description and date) and the playlist's other videos, each with title,
         duration, thumbnail and page URL.
+        """
+
+    async def listMaps(self, options: Prv_wunderground_listMaps_options_In, /) -> Prv_wunderground_WundergroundMaps_Out:
+        """The weather maps Weather Underground publishes — the /maps catalog — e.g. `listMaps({
+        category: "satellite" })`: radar, satellite, convective outlook, temperature and other
+        maps with their regions and ids for getMap.
+        """
+
+    async def getMap(self, category: str, map: str, /) -> Prv_wunderground_WundergroundMap_Out:
+        """One map from the catalog as image frames — e.g. `getMap("convective-outlook", "today")`
+        — the latest image URL(s) with their valid times, as the /maps/<category>/<map> page
+        plays them.
         """
 
     async def getAlmanac(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_getAlmanac_options_In, /) -> Prv_wunderground_WundergroundAlmanac_Out:

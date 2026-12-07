@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c71013d9fcff2bb5e164d4ff652d580111bd5f3728e45289558943864959909f
-// 103 capabilities, 1108 providers, 7069 typed functions, 20 refused.
+// Manifest version: a4aefd1a39aa42300ae23545f4465bbca58f1c9cb7f2ec957e84d93c79193e6b
+// 103 capabilities, 1108 providers, 7081 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -86187,6 +86187,39 @@ interface KohlsProductDetail {
   warnings: string[];
 }
 
+interface KohlsCategory {
+  name: string;
+  url: string;
+}
+
+interface KohlsDeal {
+  webId: string;
+  title: string;
+  price: number | null;
+  regularPrice: number | null;
+  yourPrice: number | null;
+  priceText: string | null;
+  regularPriceText: string | null;
+  yourPriceText: string | null;
+  onSale: boolean;
+  rating: number | null;
+  reviewCount: number | null;
+  imageUrl: string | null;
+  url: string;
+  colors: string[];
+  shippable: boolean;
+  pickup: boolean;
+  sponsored: boolean;
+  savings: number;
+  percentOff: number | null;
+}
+
+interface KohlsDealsResult {
+  totalListed: number | null;
+  deals: KohlsDeal[];
+  warnings: string[];
+}
+
   /**
    * Search Kohl's (kohls.com) department-store catalog — apparel, shoes, home, bedding, bath,
    * kitchen, toys — and get each listing's regular, sale and Kohl's "Your Price", rating, review
@@ -86206,6 +86239,18 @@ interface KohlsProductDetail {
      * and colours are not included yet.
      */
     getProduct(url: string): Promise<KohlsProductDetail>;
+
+    /**
+     * Lists Kohl's top-level shopping departments (Women, Men, Kids, Home, Shoes and so on), each
+     * with the catalog page url.
+     */
+    listCategories(): Promise<KohlsCategory[]>;
+
+    /**
+     * Lists items on Kohl's deals page that show a real reduction: current price below regular
+     * price, with savings and percent off. Takes an optional limit.
+     */
+    listDeals(limit?: number): Promise<KohlsDealsResult>;
   }
 }
 
@@ -114514,6 +114559,27 @@ interface GetArticleArgs {
   url: string; // Article URL or path, e.g. /news/2026/12/06/schumer-to-retire-01195030
 }
 
+interface PoliticoSection {
+  name: string;
+  path: string; // pass to listSection
+  url: string;
+}
+
+interface ListSectionArgs {
+  section: string;
+  limit?: number;
+}
+
+interface PoliticoSectionStory {
+  title: string;
+  url: string;
+  author: string | null;
+  authorUrl: string | null;
+  published: string | null; // ISO local time as the page prints it
+  summary: string | null;
+  image: string | null;
+}
+
   /**
    * POLITICO political news: latest headlines by section and RSS feed, articles, site search,
    * Playbook and other newsletter issues, live-update blogs, authors, tags, polls, podcasts and
@@ -114534,6 +114600,18 @@ interface GetArticleArgs {
      * and update times, image and body text (partial when paywalled).
      */
     getArticle(args: GetArticleArgs): Promise<PoliticoArticle>;
+
+    /**
+     * Lists POLITICO's sections, columnists and newsletter pages from its main menu, with the path
+     * listSection takes.
+     */
+    listSections(): Promise<{ sections: PoliticoSection[] }>;
+
+    /**
+     * Lists the stories on one POLITICO section page (path from listSections): title, url, author,
+     * publish time, teaser, image.
+     */
+    listSection(args: ListSectionArgs): Promise<{ section: string; stories: PoliticoSectionStory[] }>;
   }
 }
 
@@ -120761,6 +120839,21 @@ interface RedditPlayback {
 
 declare namespace BowmarkProvider_redfin {
   // ── Redfin — the unit's own declarations, verbatim ──
+interface RedfinPlace {
+  id: string; // Redfin row id, e.g. "2_16163"
+  numericId: number | null; // region id (cities, ZIPs…) or home property id (addresses)
+  kind: string; // city, neighborhood, zipcode, county, school, address or other
+  name: string;
+  subName: string | null;
+  url: string | null;
+}
+
+interface RedfinPlaces {
+  query: string;
+  places: RedfinPlace[];
+  warnings: string[];
+}
+
 interface RedfinHome {
   propertyId: string;
   listingId: string | null;
@@ -120928,6 +121021,13 @@ interface RedfinAgentReview {
    * feet, status and link — live off Redfin's own map-search JSON.
    */
   interface Unit {
+    /**
+     * Turns a place typed in words (city, neighborhood, ZIP, county, school or street address)
+     * into Redfin's region id and URL, and an address into its home id. Takes "Seattle", "98101"
+     * or a street address.
+     */
+    findPlace(query: string | {query: string}): Promise<RedfinPlaces>;
+
     /**
      * One Redfin agent's public profile: name, bio, phone, photo, rating, review count and the
      * reviews printed on the page. Takes the profile URL
@@ -145131,6 +145231,98 @@ interface TimeanddateSearchArgs {
   page?: number;
 }
 
+interface TimeanddatePlaceMatch {
+  path: string;
+  popularity: number;
+  countryCode: string;
+  regionCode: string | null;
+  name: string;
+  region: string | null;
+  country: string | null;
+  placeId: number | null;
+}
+
+interface TimeanddateFindPlaceResult {
+  query: string;
+  places: TimeanddatePlaceMatch[];
+}
+
+interface TimeanddatePlaceArgs {
+  place: string;
+}
+
+interface TimeanddateLocalTime {
+  place: string;
+  path: string;
+  placeId: number | null;
+  time: string;
+  date: string;
+  timeZoneAbbreviation: string | null;
+  facts: Record<string, string>;
+  source: string;
+}
+
+interface TimeanddateTimeZone {
+  place: string;
+  path: string;
+  timeZone: string;
+  abbreviation: string | null;
+  currentUtcOffset: string | null;
+  offsetHours: number | null;
+  observesDst: boolean;
+  standardOffset: string | null;
+  daylightOffset: string | null;
+  nextChange: string | null;
+  differenceFromMe: string | null;
+  source: string;
+}
+
+interface TimeanddateDstChange {
+  date: string;
+  event: string;
+  direction: string | null;
+  when: string;
+}
+
+interface TimeanddateDstChanges {
+  place: string;
+  path: string;
+  year: number | null;
+  coveredYears: number[];
+  changes: TimeanddateDstChange[];
+  source: string;
+}
+
+interface TimeanddateDstChangesArgs {
+  place: string;
+  year?: number;
+}
+
+interface TimeanddateSunDay {
+  day: number;
+  sunrise: string | null;
+  sunset: string | null;
+  daylength: string | null;
+  daylengthChange: string | null;
+  astronomicalTwilight: { start: string | null; end: string | null };
+  nauticalTwilight: { start: string | null; end: string | null };
+  civilTwilight: { start: string | null; end: string | null };
+  solarNoon: string | null;
+}
+
+interface TimeanddateSunTimes {
+  place: string;
+  path: string;
+  month: string;
+  days: TimeanddateSunDay[];
+  source: string;
+}
+
+interface TimeanddateSunTimesArgs {
+  place: string;
+  month?: string;
+}
+
   /**
    * timeanddate.com: search for a city, country or time zone and get its world clock, weather,
    * time zone, DST change and sunrise/sunset pages.
@@ -145142,6 +145334,39 @@ interface TimeanddateSearchArgs {
      * articles.
      */
     search(args: TimeanddateSearchArgs): Promise<TimeanddateSearch>;
+
+    /**
+     * Resolves a place name to timeanddate.com's own place: path, numeric place id, region and
+     * country.
+     */
+    findPlace(args: TimeanddatePlaceArgs): Promise<TimeanddateFindPlaceResult>;
+
+    /**
+     * The current local time, date, time-zone abbreviation and quick facts (coordinates, currency,
+     * dialling code) for a place.
+     */
+    getLocalTime(args: TimeanddatePlaceArgs): Promise<TimeanddateLocalTime>;
+
+    /**
+     * A place's time zone — /time/zone/<country>/<city> — e.g. `getTimeZone("Phoenix")`: zone name
+     * and abbreviation, current UTC offset, whether the place observes DST and its standard and
+     * daylight offsets.
+     */
+    getTimeZone(args: TimeanddatePlaceArgs): Promise<TimeanddateTimeZone>;
+
+    /**
+     * Sunrise, sunset and day length for a place — /sun/<country>/<city>?month=&year= — e.g.
+     * `getSunTimes("Seattle", { month: "2027-06" })`: each day's sunrise, sunset, day length,
+     * civil, nautical and astronomical twilight and solar noon.
+     */
+    getSunTimes(args: TimeanddateSunTimesArgs): Promise<TimeanddateSunTimes>;
+
+    /**
+     * Daylight saving time changes for a place — /time/change/<country>/<city> — e.g.
+     * `getDstChanges("London", { year: 2027 })`: when the clocks go forward and back, by how much,
+     * and the abbreviations before and after.
+     */
+    getDstChanges(args: TimeanddateDstChangesArgs): Promise<TimeanddateDstChanges>;
   }
 }
 
@@ -160738,6 +160963,21 @@ interface WundergroundCat6Articles {
   articles: { slug: string /* pass to getCat6Article */; title: string; section: string | null; author: string | null; publishedAt: string | null /* ISO 8601 */; url: string }[];
 }
 
+interface WundergroundMaps {
+  category: string | null; // the category filter, or null for all
+  count: number;
+  maps: { category: string /* the /maps/<category> segment */; map: string /* the /maps/<category>/<map> segment; pass both to getMap */; title: string; description: string | null; url: string }[];
+}
+
+interface WundergroundMap {
+  category: string;
+  map: string;
+  title: string | null;
+  count: number;
+  latestValidAt: string | null; // ISO 8601 UTC, newest frame
+  frames: { url: string /* image URL (gif, jpg or png) */; validAt: string /* ISO 8601 UTC valid time of the frame */ }[];
+}
+
 interface WundergroundVideos {
   playlist: string | null;
   count: number;
@@ -160929,6 +161169,20 @@ interface WundergroundAlerts {
      * duration, thumbnail and page URL.
      */
     listVideos(): Promise<WundergroundVideos>;
+
+    /**
+     * The weather maps Weather Underground publishes — the /maps catalog — e.g. `listMaps({
+     * category: "satellite" })`: radar, satellite, convective outlook, temperature and other maps
+     * with their regions and ids for getMap.
+     */
+    listMaps(options: {category?: string /* a catalog category such as "satellite" or "radar" */}): Promise<WundergroundMaps>;
+
+    /**
+     * One map from the catalog as image frames — e.g. `getMap("convective-outlook", "today")` —
+     * the latest image URL(s) with their valid times, as the /maps/<category>/<map> page plays
+     * them.
+     */
+    getMap(category: string, map: string): Promise<WundergroundMap>;
 
     /**
      * The almanac for a place and calendar day — e.g. `getAlmanac("Chicago", { date: "12-25" })`

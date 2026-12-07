@@ -1,5 +1,5 @@
 {
-  "version": "c71013d9fcff2bb5e164d4ff652d580111bd5f3728e45289558943864959909f",
+  "version": "a4aefd1a39aa42300ae23545f4465bbca58f1c9cb7f2ec957e84d93c79193e6b",
   "units": {
     "address_validation": {
       "defs": {
@@ -120920,11 +120920,23 @@
             },
             "optional": false
           }
+        ],
+        "listCategories": [],
+        "listDeals": [
+          {
+            "name": "limit",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "search": "470033826ce8bf7f",
-        "getProduct": "b9a93e31c0386542"
+        "search": "332fafdf5c79e5a3",
+        "getProduct": "44920c614b8aefa1",
+        "listCategories": "ae0895cae96e7e50",
+        "listDeals": "73bafd9267916897"
       }
     },
     "providers.kompan": {
@@ -162923,6 +162935,25 @@
               "optional": true
             }
           ]
+        },
+        "ListSectionArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "section",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -162946,12 +162977,25 @@
             },
             "optional": false
           }
+        ],
+        "listSections": [],
+        "listSection": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListSectionArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "listHeadlines": "1b85ca0a2cb796b1",
-        "listFeeds": "3350ec9c3c301bca",
-        "getArticle": "d67cbaffac749ec1"
+        "listHeadlines": "cc1b2e9a5546621f",
+        "listFeeds": "1b813c235c5577b6",
+        "getArticle": "21241719e2e57571",
+        "listSections": "01015ffc347a8096",
+        "listSection": "5e6057c528f3bd52"
       }
     },
     "providers.polymarket": {
@@ -173416,6 +173460,32 @@
     "providers.redfin": {
       "defs": {},
       "functions": {
+        "findPlace": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "query",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getAgent": [
           {
             "name": "agent",
@@ -173795,14 +173865,15 @@
         ]
       },
       "digests": {
-        "getAgent": "36262ef9b34140a5",
-        "listOpenHouses": "2e74b73e785f1939",
-        "getMarketData": "4c8fb3f67e405752",
-        "searchSold": "710524a13e340c5d",
-        "searchRentals": "09e91d91f562fa6c",
-        "search": "8f0ee5446731dce9",
-        "signup": "24c7d9ddfdb93b0e",
-        "confirmSignup": "842ca3512dff5e42"
+        "findPlace": "a59576bf02deadd9",
+        "getAgent": "82d92fdfa7a9aa2d",
+        "listOpenHouses": "c9d0492aacdf754d",
+        "getMarketData": "42445401629b25e4",
+        "searchSold": "3c70d5daf827a6d1",
+        "searchRentals": "58dda3e1ad219648",
+        "search": "cd4f7ed692b49c97",
+        "signup": "829a2f6a4811e47c",
+        "confirmSignup": "359e2f0dda7f7246"
       }
     },
     "providers.rei": {
@@ -208316,6 +208387,37 @@
     },
     "providers.timeanddate": {
       "defs": {
+        "TimeanddateDstChangesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "place",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "TimeanddatePlaceArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "place",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "TimeanddateSearchArgs": {
           "k": "object",
           "props": [
@@ -208334,6 +208436,25 @@
               "optional": true
             }
           ]
+        },
+        "TimeanddateSunTimesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "place",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "month",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -208346,10 +208467,65 @@
             },
             "optional": false
           }
+        ],
+        "findPlace": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddatePlaceArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getLocalTime": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddatePlaceArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getTimeZone": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddatePlaceArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getSunTimes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddateSunTimesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getDstChanges": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddateDstChangesArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "search": "56a83619a0437f74"
+        "search": "893ad9df97458bb0",
+        "findPlace": "9ffea85d367fe2da",
+        "getLocalTime": "c11069ede2e02da7",
+        "getTimeZone": "c1ab468e1f583fdf",
+        "getSunTimes": "fadb641564fec677",
+        "getDstChanges": "6ed3895ce23f7ac8"
       }
     },
     "providers.titlenine": {
@@ -232128,6 +232304,40 @@
           }
         ],
         "listVideos": [],
+        "listMaps": [
+          {
+            "name": "options",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getMap": [
+          {
+            "name": "category",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "map",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
         "getAlmanac": [
           {
             "name": "place",
@@ -232182,27 +232392,29 @@
         ]
       },
       "digests": {
-        "searchLocations": "e380ae39d7d28f1a",
-        "findNearbyStations": "0bfcdd00cfb01c6b",
-        "getStationConditions": "9db1e07985a8991a",
-        "getStationHistory": "ba08e8571122ae30",
-        "getStationRecentDays": "74ab79aa247e54d4",
-        "getStationHistoryRange": "ecdbb45373fa02cc",
-        "getStationInfo": "53964dbad410c64c",
-        "getAirportHistory": "ac3c38c3a1c332ef",
-        "getForecast": "614033016e6d75e4",
-        "getCurrentConditions": "dbbc46e942fbc6b7",
-        "getHourlyForecast": "44485b3329acc0fd",
-        "getWeatherAlerts": "ce122f5f123be5ba",
-        "getAirportHistoryRange": "dba6477e73f5a846",
-        "getAirQuality": "12ac320169566353",
-        "getPrecipitationForecast": "e11c2378618e4dec",
-        "listCat6Articles": "5a5052472b893427",
-        "getCat6Article": "55f002291449d26f",
-        "listVideos": "6a4d581ba2168ccf",
-        "getAlmanac": "92104af33291f6ed",
-        "signup": "0bb3a8d89233bd3c",
-        "confirmSignup": "dcdca3bdf4d3428c"
+        "searchLocations": "6f16b43a1487b36c",
+        "findNearbyStations": "a67ecc8288a0f8ae",
+        "getStationConditions": "d6abc1b1ac4f8c90",
+        "getStationHistory": "2a59061e5870d9f3",
+        "getStationRecentDays": "5289ef5b470a945e",
+        "getStationHistoryRange": "169294b680736dcb",
+        "getStationInfo": "a16a9ae62472536c",
+        "getAirportHistory": "dd9b83772f0dc83a",
+        "getForecast": "ddd1ef83d31dc9f5",
+        "getCurrentConditions": "9e5338935925559e",
+        "getHourlyForecast": "3074f8b9c2edc7e1",
+        "getWeatherAlerts": "ce79eed7e43ecf19",
+        "getAirportHistoryRange": "36109f2a806b6456",
+        "getAirQuality": "4b6693165b66141a",
+        "getPrecipitationForecast": "8da3dedb88f49fd0",
+        "listCat6Articles": "49ea370d7bf8e61d",
+        "getCat6Article": "34e1fd8d5cc553d1",
+        "listVideos": "83c54d4a4e72b61b",
+        "listMaps": "0fbbfebe385d3c94",
+        "getMap": "498a94f97677f7b1",
+        "getAlmanac": "ba3d803ebd509539",
+        "signup": "c0006caaf5d9ac0e",
+        "confirmSignup": "16c15673db7b320c"
       }
     },
     "providers.x": {
