@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 0e0ff26eae2abcb1691c4d5636d7d3c54e1523a70d42067cd675d75f68441cb4
-# 103 capabilities, 1108 providers, 7038 typed functions, 20 refused.
+# Manifest version: 6b0eb4ef825a767f927f673099ecd231314ca44a3314d275d98c9d1c1a72861e
+# 103 capabilities, 1108 providers, 7039 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -106606,6 +106606,16 @@ class Prv_wunderground_WundergroundCat6Articles_Out_articles_item_Out(TypedDict)
     publishedAt: str | None
     url: str
 
+class Prv_wunderground_WundergroundCat6Article_Out(TypedDict):
+    slug: str
+    title: str
+    section: str | None
+    author: str | None
+    publishedAt: str | None
+    url: str
+    body: str
+    paragraphs: float
+
 class Prv_wunderground_getAlmanac_options_In(TypedDict):
     date: NotRequired[str]
     units: NotRequired[Literal["imperial"] | Literal["metric"]]
@@ -163159,6 +163169,13 @@ class Prv_wunderground(Protocol):
         `listCat6Articles({ page: 2 })`: 12 articles a page, each with its slug (pass it to
         getCat6Article), title, section, author and publish date. `nextPage` says whether a
         later page exists.
+        """
+
+    async def getCat6Article(self, slug: str, /) -> Prv_wunderground_WundergroundCat6Article_Out:
+        """One Category 6 article's full text — e.g.
+        `getCat6Article("category-6-sets-its-sights-over-the-rainbow")` (a slug from
+        listCat6Articles, or its URL): title, author, publish date, section and the body as
+        plain paragraphs.
         """
 
     async def getAlmanac(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_getAlmanac_options_In, /) -> Prv_wunderground_WundergroundAlmanac_Out:

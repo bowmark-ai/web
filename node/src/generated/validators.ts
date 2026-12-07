@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 0e0ff26eae2abcb1691c4d5636d7d3c54e1523a70d42067cd675d75f68441cb4
-// 7038 checked, 20 unchecked.
+// Manifest version: 6b0eb4ef825a767f927f673099ecd231314ca44a3314d275d98c9d1c1a72861e
+// 7039 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "0e0ff26eae2abcb1691c4d5636d7d3c54e1523a70d42067cd675d75f68441cb4",
+  "version": "6b0eb4ef825a767f927f673099ecd231314ca44a3314d275d98c9d1c1a72861e",
   "units": {
     "address_validation": {
       "defs": {
@@ -232107,6 +232107,15 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getCat6Article": [
+          {
+            "name": "slug",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
         "getAlmanac": [
           {
             "name": "place",
@@ -232161,25 +232170,26 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchLocations": "fb0cee86dd8a90b4",
-        "findNearbyStations": "ad162b98c4ed9bb6",
-        "getStationConditions": "453426990bb3a4cc",
-        "getStationHistory": "a81d280dd16e5280",
-        "getStationRecentDays": "9da1d6a08bf1fc5f",
-        "getStationHistoryRange": "9a7ae8ba7aeda704",
-        "getStationInfo": "5cb262a7d3121f8c",
-        "getAirportHistory": "daafc5874576657a",
-        "getForecast": "f07f4eade71ec99a",
-        "getCurrentConditions": "1a218fa2460121df",
-        "getHourlyForecast": "6deba3547b0acb2d",
-        "getWeatherAlerts": "589b0163352115b0",
-        "getAirportHistoryRange": "0aa3bc0785db9e25",
-        "getAirQuality": "e69b2c7c445e4fb6",
-        "getPrecipitationForecast": "1b3dee95b77f37f5",
-        "listCat6Articles": "46197ba52ec50dee",
-        "getAlmanac": "51e05705052b65d0",
-        "signup": "9d2d637e4e014a66",
-        "confirmSignup": "5674e80cadb83b0d"
+        "searchLocations": "f05ef81b35449aa8",
+        "findNearbyStations": "1d1f838028c5f88c",
+        "getStationConditions": "20966f7b46317b48",
+        "getStationHistory": "01bfa26b2efa9062",
+        "getStationRecentDays": "47bc41680ac515f2",
+        "getStationHistoryRange": "1f2ee30f321e5da4",
+        "getStationInfo": "3c521515b6d1adf1",
+        "getAirportHistory": "547ef46a89564150",
+        "getForecast": "53606813932e023a",
+        "getCurrentConditions": "08322e9653fb3f4a",
+        "getHourlyForecast": "1831094e927334e9",
+        "getWeatherAlerts": "d9e28ef6ce487538",
+        "getAirportHistoryRange": "41212965f6af8bb9",
+        "getAirQuality": "f486e337417012ff",
+        "getPrecipitationForecast": "7c77e4fe2e51b3fe",
+        "listCat6Articles": "e74fa5931638ab4c",
+        "getCat6Article": "235feeebc2010a5c",
+        "getAlmanac": "f0c68e82005f57d5",
+        "signup": "e4c1477b2faa6fc1",
+        "confirmSignup": "66c654f1c8c08e14"
       }
     },
     "providers.x": {

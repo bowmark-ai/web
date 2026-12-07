@@ -7,6 +7,127 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.79.0 (2026-12-07)
+
+**Websites**
+
+- +26 websites, +299 functions, -66 websites, -815 functions. 157,241 websites and 1,578,215 functions in all.
+
+Added:
+
+- 24 websites, functions not listed yet:
+  - arkeaultimchallengebrest.com
+  - beep.es
+  - bistromd.com
+  - blowbyracing.net
+  - devsunitedgames.com
+  - ettebiz.com
+  - event.pics
+  - fabareeze.com
+  - getfoundry.sh
+  - invisiblenetwork.ai
+  - jszbdf.com
+  - lolahealth.com
+  - machinehub.com
+  - mothersierra.com
+  - nf.video
+  - primeangling.co.uk
+  - probyte.com
+  - prodirectsport.es
+  - redcarpetoptics.com
+  - stediuk.com
+  - streetmachine.cl
+  - swap.com
+  - unikclothing.com
+  - vouchery.io
+- politico.com: `listFeeds`, `listHeadlines`
+- bileier.app: `lookup_vehicle`, `mcp_health`
+
+Changed:
+
+- exploretock.com: added `getBusinessFaqs`, `searchEvents`
+- wunderground.com: added `getCat6Article`, `getStationHistoryRange`, `getStationInfo`, `listCat6Articles`
+- hulu.com: added `getGuideArticle`, `getLiveTvPlan`, `listGuideArticles`, `listHubTitles`
+- ign.com: added `getWiki`, `getWikiPage`, `listUpcomingReleases`
+- wearetala.com: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+- bluetokaicoffee.com: removed `search_shop_policies_and_faqs`
+
+Removed:
+
+- 48 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - a-pachinko.store
+  - abcsecretsavings.com
+  - acemagic.com
+  - addiesdivewatches.com
+  - alaindupetit.com
+  - albertaferretti.com
+  - alteserien.de
+  - amawarehouse.com.au
+  - ashanderie.com
+  - bigfigmattress.com
+  - board.fun
+  - brunarosso.com
+  - cuurt.com
+  - dronenerds.com
+  - elcroquis.es
+  - elizabetharden.co.uk
+  - esther.com.au
+  - freshcutpaper.com
+  - getsprints.com
+  - grams28.com
+  - greengridiron.com
+  - itzoo.eu
+  - kiierrhealth.com
+  - michaelkors.jp
+  - movingthreadla.com
+  - mybeebalmco.com
+  - myevergreen.com
+  - naseiorganic.com
+  - naturesbest.co.uk
+  - notjustcollectibles.com
+  - nuuds.com
+  - performancelab.com
+  - pergoluxshop.com
+  - physicianschoice.com
+  - plumdeluxe.com
+  - sacheu.com
+  - sekelskifte.com
+  - shevibe.com
+  - strikegently.co
+  - tappwater.co
+  - thewarningband.com
+  - timbren.com
+  - toolmart.me
+  - tossware.com
+  - winmau.com
+  - wolftoothcomponents.com
+  - wtb.com
+  - zgrills.com
+- 6 websites, functions not listed yet:
+  - citybreeze.co.kr
+  - saintsatin.co.kr
+  - schoolguardian360.com
+  - supplyroute.co.kr
+  - vuca.co.kr
+  - xn--fleur-fsa.com
+- 4 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - basicallybows.com
+  - lenoise.ca
+  - spraygunner.com
+  - wondergifts.ae
+- 3 websites, each with `search_shop_policies_and_faqs`:
+  - electricfireplacesdirect.com
+  - solgaard.co
+  - valuebuds.com
+- 2 websites, each with `testcheckoutmcp20250101`:
+  - elmercadomx.com
+  - shushoe.com
+- gocheckin.net: `appointment_cancel`, `appointment_confirm`, `appointment_create`, `appointment_detail`, `appointment_list`, `appointment_update`, `get_customer_group`, `get_key_storage`, `list_customer_groups`, `report_activity`, `report_appointments`, `report_at_risk_customers`, `report_at_risk_customers_list`, `report_checkins`, `report_customers`, `report_daily_summary`, `report_orders`, `report_staff_performance`, `report_top_services`, `send_promotion`, `send_sms`, `service_list`, `settings_category_create`, `settings_category_delete`, `settings_category_detail`, `settings_category_list`, `settings_category_sort`, `settings_category_update`, `settings_service_create`, `settings_service_delete`, `settings_service_detail`, `settings_service_list`, `settings_service_set_addons`, `settings_service_sort`, `settings_service_update`, `settings_staff_create`, `settings_staff_delete`, `settings_staff_detail`, `settings_staff_list`, `settings_staff_set_services`, `settings_staff_set_work_hours`, `settings_staff_sort`, `settings_staff_update`, `staff_detail`, `staff_list`, `update_key_storage`
+- kqxs.vn: `check_ticket`, `get_results`
+- visitsaudi.com: `get_page`, `get_visa_requirements`, `get_weather`, `list_pages`, `search_experiences`, `search_faqs`, `search_offers`, `search_pages`, `search_things_to_do`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.78.0 (2026-12-07)
 
 **Websites**

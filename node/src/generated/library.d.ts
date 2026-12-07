@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 0e0ff26eae2abcb1691c4d5636d7d3c54e1523a70d42067cd675d75f68441cb4
-// 103 capabilities, 1108 providers, 7066 typed functions, 20 refused.
+// Manifest version: 6b0eb4ef825a767f927f673099ecd231314ca44a3314d275d98c9d1c1a72861e
+// 103 capabilities, 1108 providers, 7067 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -160715,6 +160715,17 @@ interface WundergroundCat6Articles {
   articles: { slug: string /* pass to getCat6Article */; title: string; section: string | null; author: string | null; publishedAt: string | null /* ISO 8601 */; url: string }[];
 }
 
+interface WundergroundCat6Article {
+  slug: string;
+  title: string;
+  section: string | null;
+  author: string | null;
+  publishedAt: string | null; // ISO 8601
+  url: string;
+  body: string; // plain text, paragraphs separated by a blank line
+  paragraphs: number;
+}
+
 interface WundergroundHourly {
   place: string | null;
   latitude: number;
@@ -160874,6 +160885,14 @@ interface WundergroundAlerts {
      * page exists.
      */
     listCat6Articles(options: {page?: number /* 1 = newest 12 articles; 2 = the next 12, and so on */}): Promise<WundergroundCat6Articles>;
+
+    /**
+     * One Category 6 article's full text — e.g.
+     * `getCat6Article("category-6-sets-its-sights-over-the-rainbow")` (a slug from
+     * listCat6Articles, or its URL): title, author, publish date, section and the body as plain
+     * paragraphs.
+     */
+    getCat6Article(slug: string): Promise<WundergroundCat6Article>;
 
     /**
      * The almanac for a place and calendar day — e.g. `getAlmanac("Chicago", { date: "12-25" })`
