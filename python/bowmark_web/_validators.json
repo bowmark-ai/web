@@ -1,5 +1,5 @@
 {
-  "version": "788eed24f5898390bf022f0d03d290fb19138d4c1486ec5cefab959f0c2b6229",
+  "version": "2c8e989db1108551859f0213abdcb922130b3af061e683e070417b460fbce5e5",
   "units": {
     "address_validation": {
       "defs": {
@@ -124036,6 +124036,187 @@
             "optional": true
           }
         ],
+        "createList": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "name",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "description",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "public",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "ranked",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "tags",
+                  "schema": {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "deleteList": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "listId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "addFilmToList": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "listId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "slug",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "notes",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "deleteDiaryEntry": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "entryId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "getOwnAccount": [
           {
             "name": "opts",
@@ -124152,35 +124333,39 @@
         ]
       },
       "digests": {
-        "film": "a996a5df0098d807",
-        "memberFilms": "3c44690930e794ea",
-        "searchFilms": "a97e0f07dcfe0479",
-        "searchMembers": "b95e2afafeaf44fe",
-        "searchLists": "af291f56b8b2d802",
-        "getList": "c5157d0abcb6c350",
-        "getFilmReviews": "0a2c45e44254f7b9",
-        "listMemberReviews": "bc05f8fee976c9cd",
-        "listMemberLists": "e0ac0ad4582dce6a",
-        "getReview": "0601205dbaf030af",
-        "getFilmStats": "1b84a4e2553c84b1",
-        "getPerson": "7471c44411c224d2",
-        "listFollowers": "8a0c036f7d807755",
-        "listFollowing": "8a0c036f7d807755",
-        "browseFilms": "0426fce962756f1d",
-        "listMemberLikes": "e33058cae4f4b8a4",
-        "getWatchlist": "e33058cae4f4b8a4",
-        "memberDiary": "df03a4e58d9485bd",
-        "listFriendsActivity": "ffff793560fc7db9",
-        "addToWatchlist": "547b8543148aa9d1",
-        "removeFromWatchlist": "547b8543148aa9d1",
-        "setFilmLike": "35bbc0a758ecd241",
-        "markWatched": "40b6281afc422f1b",
-        "logFilm": "190765a1f5f2d42a",
-        "rateFilm": "2ca4295c01b777d4",
-        "getOwnAccount": "80549936d7aa907a",
-        "login": "df6b014177163072",
-        "signup": "b311d10ee1c99a36",
-        "confirmSignup": "57a266347a7808ba"
+        "film": "d1761a683dea916a",
+        "memberFilms": "b8c692cb4e8a0cad",
+        "searchFilms": "6291fd44ec987796",
+        "searchMembers": "b330d91999bd53e1",
+        "searchLists": "546e4fb64f99d78a",
+        "getList": "d528b595f3156962",
+        "getFilmReviews": "1130ffa9e414284b",
+        "listMemberReviews": "6bd80b0dd3cdef60",
+        "listMemberLists": "7eb4ea59e9b1a708",
+        "getReview": "037bb9cbcadcae62",
+        "getFilmStats": "27fe7738d4c6e361",
+        "getPerson": "ec8ada997cfac232",
+        "listFollowers": "7b2b5ca8d4384163",
+        "listFollowing": "7b2b5ca8d4384163",
+        "browseFilms": "470b41e1acd923ba",
+        "listMemberLikes": "00908acedbc95692",
+        "getWatchlist": "00908acedbc95692",
+        "memberDiary": "7e6dfd674aa39ec9",
+        "listFriendsActivity": "1a3cc26cf658aadd",
+        "addToWatchlist": "37bebdeb178a616e",
+        "removeFromWatchlist": "37bebdeb178a616e",
+        "setFilmLike": "ff3338a4c6042510",
+        "markWatched": "84e07f44f8e965a3",
+        "logFilm": "81766f40781e951a",
+        "rateFilm": "4765c78436324a78",
+        "createList": "b55124a36f14616e",
+        "deleteList": "fb7d6bd4930e9d81",
+        "addFilmToList": "635c7ff1a62b4711",
+        "deleteDiaryEntry": "b242f85d33a55424",
+        "getOwnAccount": "afdbf4e06817037d",
+        "login": "2afab03ba3913c23",
+        "signup": "bde058c9cda90536",
+        "confirmSignup": "8cc218680950a2fb"
       }
     },
     "providers.levels_fyi": {
@@ -205025,6 +205210,24 @@
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -205056,7 +205259,9 @@
         "listNewsletters": "e62418e3db81debd",
         "getNewsletter": "edde212e57fc3976",
         "listPodcasts": "0fee7a67a128c9fe",
-        "getPodcast": "619e451bde15cc75"
+        "getPodcast": "619e451bde15cc75",
+        "signup": "d025a057f5cc997a",
+        "confirmSignup": "91356d53ab09454f"
       }
     },
     "providers.thefork": {

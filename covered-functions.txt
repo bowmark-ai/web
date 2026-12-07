@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,254 sites, generated 2026-12-07.
+# Every website Bowmark covers and the functions it has: 157,248 sites, generated 2026-12-07.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -794,6 +794,7 @@
 = 419f1234 execute_dj_control#69cb1274 get_browser_state#45b8f2ce get_mixer_state#45b8f2ce get_playlist_tracks#1cc3cc06 get_playlists#45b8f2ce get_search_results#c743b29e get_track_metadata#719d2820 launch_mixer#b031a493 list_dj_controls#daea6ffc load_track#ae628c5f search_tracks#ce8fb2ab set_cue#790f7c82 set_deck_params#daa98b99 set_loop#9d2b5882
 = 41a8965b get_card#87df338f get_set#ff1c80a0 most_valuable_cards#162c963b price_trends#d162cff5 search_cards#eb390e84 upcoming_releases#95950109
 = 41ba1630 changeForwardingAddress chatWithDuckAi convertCurrency createPrivateDuckAddress defineWord getEmailProtectionAccount getInstantAnswer getLocalTime getWeather listBangs listDuckAiModels listRegions resolveBang searchImages searchNews searchPlaces searchVideos searchWeb setPrivateDuckAddressActive suggestQueries translateText
+= 41c5bb9f addFilmToList addToWatchlist browseFilms createList deleteDiaryEntry deleteList film getFilmReviews getFilmStats getList getOwnAccount getPerson getReview getWatchlist listFollowers listFollowing listFriendsActivity listMemberLikes listMemberLists listMemberReviews logFilm markWatched memberDiary memberFilms rateFilm removeFromWatchlist searchFilms searchLists searchMembers setFilmLike
 = 41efa31e search-car-hire#5b1685b2 search-holidays#3bf56e09
 = 41ff26d9 my_account#baf429bf search_templates#ccb7c002
 = 423cfca9 myskinrecipes_get_capabilities#a95f5222 myskinrecipes_get_operation_status#055c5974 myskinrecipes_get_profile#a95f5222 shop_add_order_items_to_cart#65b4a930 shop_add_to_cart#53cde3af shop_add_wishlist_item#79821715 shop_add_wishlist_items#94b23c86 shop_add_wishlist_items_to_cart#0e6c08a5 shop_approve_organization_member#31c0c01d shop_cancel_unpaid_order#889d4aa5 shop_clear_cart#233e4727 shop_create_organization#996004cb shop_create_wishlist#1f2e47a4 shop_delete_organization#a8d86135 shop_delete_wishlist#fc053c8e shop_disconnect_line#18ff4947 shop_discover_research_organizations#60851987 shop_enable_wishlist_sharing#fc053c8e shop_export_product_presentation_pdf#4829dcdc shop_get_cart#94483b9f shop_get_cart_lead_time#94483b9f shop_get_cart_revision#a95f5222 shop_get_category#ebc56c7a shop_get_credit_account#c8f5262f shop_get_email_reminders#a95f5222 shop_get_export_destinations#06d4033e shop_get_lab_order#5993c3a4 shop_get_lab_report#5993c3a4 shop_get_line_connection#a95f5222 shop_get_machine_repair_status#aabf32e2 shop_get_notification#7141ce42 shop_get_order#91fa3a6b shop_get_order_billing_handoff#91fa3a6b shop_get_order_shipment_calendar#91fa3a6b shop_get_order_shipment_status#91fa3a6b shop_get_organization#a95f5222 shop_get_private_products#a122af12 shop_get_product#20e27fad shop_get_product_discussions#367e8569 shop_get_product_documents#20e27fad shop_get_product_editor_handoff#06d4033e shop_get_product_examples#367e8569 shop_get_product_formulas#06d4033e shop_get_product_information_pdf#06d4033e shop_get_product_presentation#06d4033e shop_get_product_research#03d639d3 shop_get_product_reviews#367e8569 shop_get_product_technical_data#20e27fad shop_get_publication_rewards#1ac897f6 shop_get_purchase_insights#e305c649 shop_get_purchased_machines#fc6e7036 shop_get_purchased_products#316395f0 shop_get_related_machines#06d4033e shop_get_reorder_eligibility#91fa3a6b shop_get_research_membership#a95f5222 shop_get_research_publication_reward_link#18ff4947 shop_get_reward_history#1ac897f6 shop_get_same_cas_products#20e27fad shop_get_secure_settings_handoff#a95f5222 shop_get_shared_wishlist#752e013b shop_get_spare_parts#c1d46fed shop_get_special_prices#256a77c2 shop_get_spf_report_actions#5993c3a4 shop_get_store_credit_history#1ac897f6 shop_get_support_handoff#4ae253b2 shop_get_timezone#a95f5222 shop_get_wishlist#e40750c3 shop_invite_organization_member#fbc12eac shop_list_categories#9f6c9622 shop_list_lab_orders#792e7a67 shop_list_machine_repairs#1ac897f6 shop_list_mailroom_items#1ac897f6 shop_list_notifications#074bcba3 shop_list_orders#3bd9b194 shop_list_organization_invitations#1ac897f6 shop_list_organization_join_requests#1ac897f6 shop_list_organization_orders#3bd9b194 shop_list_organization_pending_members#1ac897f6 shop_list_product_types#256a77c2 shop_list_products#6e23025a shop_list_quotations#3bd9b194 shop_list_research_publications#1ac897f6 shop_list_support_attachment_types#a95f5222 shop_list_support_conversations#843fd3cf shop_list_tagged_support_conversations#268a3ef2 shop_list_wishlists#a95f5222 shop_mark_notification_read#8de4816a shop_mark_notifications_seen#c770683e shop_mark_support_conversation_seen#c37197fc shop_read_support_messages#6db4a55e shop_reject_organization_member#31c0c01d shop_remove_cart_item#1e6898b4 shop_remove_organization_member#31c0c01d shop_remove_wishlist_item#57f4fd99 shop_rename_organization#996004cb shop_rename_wishlist#57bcace9 shop_replace_cart_package#9331ed26 shop_request_account_deletion#a8d86135 shop_request_organization_join#edd90427 shop_request_research_membership#5389afe0 shop_revoke_organization_invitation#5900e65e shop_revoke_wishlist_sharing#fc053c8e shop_search_grouped_products#eae28f16 shop_search_products#f1c6d342 shop_search_products_semantic#5a330684 shop_send_support_attachment#459f0515 shop_send_support_reply#c1d4b9d9 shop_set_cart_credit_preference#6b9a2402 shop_set_cart_currency#4976f580 shop_set_cart_item_label#1ef27af3 shop_set_cart_item_selection#b32fce57 shop_set_email_reminders#8750c458 shop_set_lab_report_name#b22c5fd4 shop_set_lab_sample_name#b22c5fd4 shop_set_timezone#21dc793c shop_update_cart_item#0787e7d7 shop_update_research_shared_note#b17a7126 shop_upload_product_logo#fe68fc23
@@ -1387,7 +1388,6 @@
 = 7251596e getProfile searchArticles
 = 72551d05 get_faq#fb57d068 search_content#5e1aebb5
 = 72808281 get_space_detail#3e56ec99 search_spaces#ee5027bb
-= 7293a356 addToWatchlist browseFilms film getFilmReviews getFilmStats getList getOwnAccount getPerson getReview getWatchlist listFollowers listFollowing listFriendsActivity listMemberLikes listMemberLists listMemberReviews logFilm markWatched memberDiary memberFilms rateFilm removeFromWatchlist searchFilms searchLists searchMembers setFilmLike
 = 729b969e verifyRegistration
 = 72ae19e0 addFavorite createPosting deletePosting editPosting getAccountHome getListing getListingImages getListingMap listAreas listCategories listFavorites listSavedSearches renewPosting replyToListing repostPosting saveSearch searchForSale searchHousing searchJobs searchListings searchNearby updateAccountSettings
 = 72b2fcd8 autocomplete#3262d74c compare_words#727e3432 etymology#f852fbb9 examples#f852fbb9 find_words#b1a2e242 frequency#f852fbb9 lookup_word#9d14c309 pronunciation#f852fbb9 quiz#9ee84b40 random_word#19a9b573 reverse_translate#81cc336e rhymes#460b305c slang#d5e040e9 sounds_like#1f594c41 synonyms#f852fbb9 translate#fd54e659 unscramble#ea2914df usage_guide#f852fbb9 word_faqs#f852fbb9 word_forms#f852fbb9 word_of_the_day#4ced2598
@@ -2583,7 +2583,6 @@
 = d7e7dc5d apex_player_stats#121baea9 apex_ranked_snapshot#daea6ffc find_lfg_communities#0c2860fc find_services#d61821c1 get_game_services#0c2860fc get_offer#cd3a8801 get_replies#e8cb6c7c list_games#daea6ffc list_pro_players#589f5063 my_orders#daea6ffc pay_offer#3073dd40 read_guide#e01287f1 search_guides#06d6c768 send_message#af60164c start_conversation#962abf80 talk_to_lfcarry#11f0b65b weekly_reset#8701405d whoami#daea6ffc
 = d7fc8064 aba_get_countries#a6449078 aba_get_rank_list#90a23a7a aba_get_word_detail#eb067842 aba_reverse_asin#a36791e8 aba_search_keywords#49fe382d amazon_get_image_url#f00a6a24 amazon_get_product_url#8399d771 google_trends_daily_trends#5de8deec google_trends_interest_by_region#4679bbed google_trends_interest_over_time#ac0018e4 google_trends_related_queries#a00ee0eb kmore_browse_deals#fa6ece33 kmore_category_lookup#94f53a30 kmore_category_search#68e33a1f kmore_get_best_sellers#f395e5a1 kmore_get_chart_url#8399d771 kmore_get_lightning_deals#66fd4c57 kmore_get_product#0205d84d kmore_get_quota#a6449078 kmore_get_seller#f17c9d0d kmore_get_seller_names#32618edf kmore_get_top_sellers#1fc6e759 kmore_get_variations#c9ecc337 kmore_graph_image#33c0761d kmore_product_finder#e8b2dfaa kmore_product_search#16a6abf0 kmore_seller_finder#76e167ca kmore_time_convert#933a58d9
 = d7fe4a6d getDeliveryTimes getItemAvailability getLoyaltyProgram getMenuItem getMyAccount getPickupTimes getSite listCategories listLocations listMenuItems listMyOrders listMySubscriptions listSubscriptionPlans
-= d815c918 get_api_key#6579a11e get_docs#6579a11e get_place#9142b7cc list_areas#28e2d408 list_categories#a383aaa0 search_places#66873c5f submit_feedback#3e7c4b14
 = d82e4b36 add_acme_challenge#36fa6cbf add_dns_record#c35330d7 attach_email#26cb7044 check_availability#9470cbfd claim_domain#b5bf6cae delegate_nameservers#c09ed116 delete_account#f42438f8 delete_domain#71ac4730 delete_record#65dd2d01 get_domain#71ac4730 get_visits#abf24ef0 list_domains#38e3e392 manage_billing#38e3e392 remove_forward#71ac4730 remove_proxy#71ac4730 set_forward#b8b9005f set_proxy#f4024a22 signup#a6449078 upgrade_to_pro#97cfea16 whoami#38e3e392
 = d83a4025 fridge_com_calculate_energy_cost#75eaa5f9 fridge_com_calculate_family_refrigerator_size#c414c480 fridge_com_calculate_refrigerator_size#a6a600b6 fridge_com_check_offer_records#e500622c fridge_com_check_recall#b6efeb6b fridge_com_check_retailer_policies#bdd46cb8 fridge_com_compare_appliances#e202e026 fridge_com_explain_appliance#d579d500 fridge_com_find_appliances_that_fit#b739b6d1 fridge_com_find_calculator#9c7de775 fridge_com_find_compatible_filter#bd515902 fridge_com_find_deals#161bd386 fridge_com_find_food_storage_guide#b0f65f79 fridge_com_find_rebates_and_recycling#40dac673 fridge_com_get_data_index#3898b69b fridge_com_lookup_location_score#1bb9b77e fridge_com_lookup_replacement_part#18305522 fridge_com_lookup_warranty#21d5a091 fridge_com_review_ownership_cost_factors#b701836a fridge_com_search_appliances#c7dc63e6 fridge_com_search_guides#d3f45415
 = d87e301c getMeasureData listReports read searchMeasures
@@ -2897,7 +2896,6 @@
 = f29bfc39 get_champion_build#87fab93d get_champion_stats#eae2deab get_event_standings#5b04c3dc get_leaderboard#e1b47310 get_persona#d765c92c get_player_live_game#d585de6d get_player_profile#d585de6d get_rank_cutoffs#ac82e959 list_events#9554296b list_live_streamers#326b385a search#153ed7f8
 = f2a17664 add_asset_playlist#f9781e33 analytics_aggregated_data#ed8221e3 analytics_breakdown_data#e83c6be8 asset_analytics#81bf656e asset_audio_upload#54965996 asset_status_history#40b2d827 assets_delete_many#bfb26ae7 assets_tag_many#aae2728d complete_audio_upload#41fd455e complete_live_stream#b4b9cff6 complete_multipart_upload#83589122 complete_subtitle_upload#4b9fddca create_asset#372bc6ee create_asset_direct_upload#a09c17aa create_folder#09045af7 create_image_source#6eb9e376 create_live_asset#1ba2bbf7 create_playlist#1013cd1c create_profile#79c8d510 create_update_chapter#142e8d1f create_webhook#e1fc4114 create_workspace#0090923f delete_asset#156939c8 delete_folder#37202424 delete_live_asset#6ac841ab delete_playlist#2511de9e delete_profile#bb83de53 delete_source#9690b71d delete_webhook#3d1761bb delete_workspace#cf563960 fetch_audit_logs#3d827b20 fetch_billing_details#5966bae8 fetch_org#5966bae8 fetch_upcoming_invoice#5966bae8 fetch_user#5966bae8 filter_live_assets#79a77b86 get_all_playlists#0f02bc35 get_asset_details#f55b5066 get_folder#37202424 get_image_sources_source_id#3c37abd5 get_live_asset_status#40b2d827 get_playlist_assets#4c3195ad get_profile#bccf8978 get_sdk#b500e48c get_workspace#cf563960 global_search#f9e9ab56 image_purge#286b0c5b import_from_vimeo#daea6ffc insights_aggregated_data#ed8221e3 insights_breakdown_data#e83c6be8 invite_channel_viewers#0abaea3f invite_channel_viewers_csv#ead49d2c list_assets#32115ee0 list_channel_subscribers#602c908c list_folders#6a722fd4 list_invoices#5966bae8 list_live_workspaces#5966bae8 list_profiles#0ea2af8b list_recycle_bin#06eec2ec list_sdks#daea6ffc list_sources#dbf1ecfa list_webhooks#5966bae8 list_workspaces#d7ad6fa6 live_usage_analytics#74eed22c live_workspace_create#e0e4b36f live_workspace_delete#5026fb84 live_workspace_update#943f6e29 multipart_upload_abort#1ae20c70 multipart_upload_list#1ae20c70 purge_image_cache#35db2012 recover#c22f59b3 remove_asset_playlist#de85546a remove_assets_folder#e748cca3 remove_channel_viewers#a346ffa1 reorder_asset_playlist#a6843ce3 retrieve_analytics#8b58de90 retrieve_image_analytics#dc25901b retrieve_part_url#bbd26a17 start_live#e4a6d696 thumbnail_select#9338aa84 thumbnail_upload#7e220daa thumbnail_upload_live#6c1b3383 top_assets#60f3aecc update_asset#43b4474e update_billing_details#0dfb3197 update_folder#6bd38780 update_image_source#cc9311d9 update_live_asset#d4354efe update_playlist#204ce30c update_profile#33630dbe update_webhook#f8ff5cdc update_workspace#37f56aaf upload_subtitles#5bdb878f viewer_analytics_data#c1b79667 webhook_history#00b32c9e
 = f2a3b6c6 getSign priceMountOption searchSigns
-= f2af7400 find_by_handle#639aad03 get_entries#2378886f get_entry#3de82072 get_entry_history#8da29630 search_entries#865e92d3
 = f2b58b91 getAttraction getDestination getHotel getHotelPrices getNearby getPhotos getQuestions getRestaurant getReview getReviews search searchAttractions searchHotels searchRestaurants
 = f2d9474e getRaceEntries listRaceCards
 = f31a3080 createAccount findStudio getMyProfile getRoom listAvailableSlots listGiftCards listLocations listRooms listStoreItems
@@ -53603,7 +53601,6 @@ atlife-online.myshopify.com	a9af6443
 atlslingshotstore.com	bb34c1bd
 atlungstad.myshopify.com	a9af6443
 atlusmusic.myshopify.com	a9af6443
-atly.com	d815c918
 atlys.com	b4564743
 atlysmusic.myshopify.com	a9af6443
 atmakitchenware.com	da39a3ee
@@ -58814,7 +58811,6 @@ blingshopkob.myshopify.com	a9af6443
 blingspot.pk	4479a458
 blingstrax.in	4479a458
 blink-basket.in	4479a458
-blink.com.kw	4479a458
 blink182.com	8b50d914
 blinkee.com	bb34c1bd
 blinkexperts.myshopify.com	a9af6443
@@ -66075,7 +66071,6 @@ cindyzell.myshopify.com	a9af6443
 cineamo.com	9d30bb52
 cinecanibal.myshopify.com	a9af6443
 cinegear.nl	bb34c1bd
-cinelli-milano.com	4479a458
 cinellounlimited.com	bb34c1bd
 cinema-city.co.il	685e74a3
 cinemacellar.com	da39a3ee
@@ -68774,7 +68769,6 @@ coventrysupplies.co.uk	bb34c1bd
 cover-discount.ch	4479a458
 cover-to-cover-mumbles.myshopify.com	a9af6443
 coveranything.com	a9af6443
-coverary.com	4479a458
 coverboutiquebd.com	bb34c1bd
 coverchord.com	4479a458
 covercompany.com.uy	da39a3ee
@@ -91290,7 +91284,6 @@ hockey-authentic.myshopify.com	a9af6443
 hockey-heroes-memorabilia.myshopify.com	a9af6443
 hockeyhouseofmass.myshopify.com	a9af6443
 hockeyshot.myshopify.com	a9af6443
-hockeystickman.ca	37007769
 hockeystickman.com	37007769
 hockeystickmancanada.myshopify.com	a9af6443
 hockeytape.co.nz	bb34c1bd
@@ -93070,7 +93063,6 @@ ibizaoasis.com	794b8973
 ibizaonestop.com	da39a3ee
 ibkbike.com	37007769
 ibkbike.de	37007769
-ibkbike.es	37007769
 ibkbike.eu	37007769
 ibkbike.fr	da39a3ee
 ibkbike.it	37007769
@@ -94221,7 +94213,6 @@ infinitydress.com	da39a3ee
 infinityflux.net	37007769
 infinityhoop.com	4479a458
 infinityleathers.com	da39a3ee
-infinitypiercing.com.br	37007769
 infinityprintsolutions.co.uk	bb34c1bd
 infinityproductsmx.myshopify.com	a9af6443
 infinityrose.com.au	bb34c1bd
@@ -98519,7 +98510,6 @@ kaptaingold.com	bb34c1bd
 kaptanscientific.com	4479a458
 kaqtu.ch	4479a458
 karabazaar.co.za	bb34c1bd
-karaca.co.uk	4479a458
 karachibookshop.com	4479a458
 karachibrandedcollection.com	8b50d914
 karachipansar.pk	bb34c1bd
@@ -103266,7 +103256,7 @@ letstalkshit.myshopify.com	a9af6443
 letstikitiki.myshopify.com	a9af6443
 lettashopping.myshopify.com	a9af6443
 letterboards-uk.myshopify.com	a9af6443
-letterboxd.com	7293a356
+letterboxd.com	41c5bb9f
 letterdrop.com	da39a3ee
 lettered-glass.myshopify.com	a9af6443
 letterfest.com	4479a458
@@ -116908,6 +116898,7 @@ notationcentral.com	bb34c1bd
 notbranded.com	37007769
 notbranded.de	37007769
 notbranded.it	da39a3ee
+notbranded.nl	da39a3ee
 notch.io	da39a3ee
 notcot.com	da39a3ee
 notdmerch.myshopify.com	a9af6443
@@ -118392,6 +118383,7 @@ ollyathletic.myshopify.com	a9af6443
 olmstedpleinair.myshopify.com	a9af6443
 olo.com	17ba06e3
 olospace.myshopify.com	a9af6443
+olostep.com	da39a3ee
 olsatools.com	da39a3ee
 olsbergsmse.myshopify.com	a9af6443
 olsc-queensland.myshopify.com	a9af6443
@@ -120935,6 +120927,7 @@ pars-planet.com	bb34c1bd
 parsec-ds.com	bb34c1bd
 parseea.com	da39a3ee
 parsef.com	bb34c1bd
+parsers.vc	da39a3ee
 parsifal.be	bb34c1bd
 parsonsatelier.myshopify.com	a9af6443
 parsonswreaths.com	bb34c1bd
@@ -121972,7 +121965,6 @@ perfectpoise.myshopify.com	a9af6443
 perfectpout.com.au	a9af6443
 perfectscottishgifts.co.uk	bb34c1bd
 perfectsnacks.com	4479a458
-perfectstranger.com.au	37007769
 perfectstrikesports.myshopify.com	a9af6443
 perfectsurfaces.ca	bb34c1bd
 perfectwatches.net	bb34c1bd
@@ -123176,7 +123168,6 @@ pixly.gg	b0587a80
 pixuswheresthatfrom.myshopify.com	a9af6443
 pixxett-estore.myshopify.com	a9af6443
 pixyls-us.com	da39a3ee
-pixyls.ca	4479a458
 pixylverse.com	da39a3ee
 piyonna.com	da39a3ee
 pizza-creare.myshopify.com	a9af6443
@@ -123493,7 +123484,6 @@ playpetbrands.com	4479a458
 playrematch.com	685e74a3
 playretro.shop	da39a3ee
 plays-on-word-gear.myshopify.com	a9af6443
-playseat.com	4479a458
 playshorts.myshopify.com	a9af6443
 playstationworld.pk	bb34c1bd
 playtech.lk	bb34c1bd
@@ -131663,7 +131653,6 @@ sakurandoseru.myshopify.com	a9af6443
 sal-and-be.myshopify.com	a9af6443
 sala-bookshop.myshopify.com	a9af6443
 sala.lk	bb34c1bd
-saladmarket.co.kr	48b8cb2b
 saladocreekantiques.com	bb34c1bd
 salaikarai.com	bb34c1bd
 salamander-technologies.myshopify.com	a9af6443
@@ -133806,6 +133795,7 @@ serendipitygourmet.com	bb34c1bd
 serendipityquilts.co.uk	bb34c1bd
 serenebymadilane.com	bb34c1bd
 sereneherbs.com	4479a458
+serenehilldress.com	da39a3ee
 sereneroots.com	bb34c1bd
 serenesurrey.myshopify.com	a9af6443
 serengetidelight.com	bb34c1bd
@@ -138537,6 +138527,7 @@ soundmasking.myshopify.com	a9af6443
 soundmass.com	bb34c1bd
 soundmatch.co.za	4479a458
 soundmedicalweightloss.myshopify.com	a9af6443
+soundnode.de	da39a3ee
 soundoguk.myshopify.com	a9af6443
 soundoracle-net.myshopify.com	a9af6443
 soundpeats.com	da39a3ee
@@ -147484,6 +147475,7 @@ thestylemafia.myshopify.com	a9af6443
 thestylenstuff.com	4479a458
 thesucostore.myshopify.com	61e64875
 thesuitdepot.com	da39a3ee
+thesungift.com	da39a3ee
 thesupercoolers.myshopify.com	a9af6443
 thesupermade.com	4479a458
 thesuperspace.myshopify.com	a9af6443
@@ -153467,7 +153459,6 @@ vergle.com	bb34c1bd
 veriatravel.com	4479a458
 veridreamy.myshopify.com	a9af6443
 verifera.co.uk	da39a3ee
-verifiedhandles.org	f2af7400
 verifiedinvesting.com	4479a458
 verillas.com	4479a458
 verilux.myshopify.com	a9af6443
@@ -157891,6 +157882,7 @@ worldofeezoes.myshopify.com	a9af6443
 worldofharmonymusic.com	bb34c1bd
 worldofmmj.myshopify.com	a9af6443
 worldofooeema.com	bb34c1bd
+worldofoorja.com	da39a3ee
 worldofpadel.co.za	bb34c1bd
 worldofprintables.com	bb34c1bd
 worldofseabattle.com	685e74a3
@@ -158008,6 +158000,7 @@ wqcparts.com	4479a458
 wqja2u-pv.myshopify.com	a9af6443
 wqwf.myshopify.com	a9af6443
 wraithesports.com	4479a458
+wrangler.cl	da39a3ee
 wrangler.com.br	da39a3ee
 wrangler.com.mx	da39a3ee
 wranglerjeans.co.il	bb34c1bd
@@ -158614,7 +158607,6 @@ xwrapshop.myshopify.com	a9af6443
 xwxvvm-zd.myshopify.com	a9af6443
 xx-xyathletics.com	8b50d914
 xxheartyou.myshopify.com	a9af6443
-xxl.fi	f53daddb
 xxl.no	f53daddb
 xxlfashion.ro	da39a3ee
 xxsxpj-nw.myshopify.com	a9af6443

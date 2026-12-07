@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 788eed24f5898390bf022f0d03d290fb19138d4c1486ec5cefab959f0c2b6229
-# 103 capabilities, 1118 providers, 7086 typed functions, 20 refused.
+# Manifest version: 2c8e989db1108551859f0213abdcb922130b3af061e683e070417b460fbce5e5
+# 103 capabilities, 1118 providers, 7092 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -57868,6 +57868,40 @@ class Prv_letterboxd_rateFilm_args_In(TypedDict):
     slug: str
     rating: float | None
 
+class Prv_letterboxd_createList_args_In(TypedDict):
+    name: str
+    description: NotRequired[str]
+    public: NotRequired[bool]
+    ranked: NotRequired[bool]
+    tags: NotRequired[Sequence[str]]
+
+class Prv_letterboxd_LetterboxdListRef_Out(TypedDict):
+    listId: str
+    url: str | None
+
+class Prv_letterboxd_deleteList_args_In(TypedDict):
+    listId: str
+
+class Prv_letterboxd_LetterboxdListDeleted_Out(TypedDict):
+    listId: str
+    deleted: Literal[True]
+
+class Prv_letterboxd_addFilmToList_args_In(TypedDict):
+    listId: str
+    slug: str
+    notes: NotRequired[str]
+
+class Prv_letterboxd_LetterboxdListFilmAdded_Out(TypedDict):
+    listId: str
+    filmSlug: str
+
+class Prv_letterboxd_deleteDiaryEntry_args_In(TypedDict):
+    entryId: str
+
+class Prv_letterboxd_LetterboxdDiaryEntryDeleted_Out(TypedDict):
+    entryId: str
+    deleted: Literal[True]
+
 class Prv_letterboxd_LetterboxdAccount_Out(TypedDict):
     username: str
     role: str
@@ -94483,6 +94517,46 @@ class Prv_theatlantic_AtlanticPodcastEpisode_Out(TypedDict):
     url: str
     dek: str | None
     datePublished: str | None
+
+class Prv_theatlantic_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_theatlantic_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_theatlantic_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_theatlantic_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_theatlantic_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_theatlantic_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_theatlantic_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_theatlantic_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_thefork_TheforkSearchArgs_In(TypedDict):
     query: str
@@ -140153,6 +140227,29 @@ class Prv_letterboxd(Protocol):
         pauses the run for a sign-in when there is none).
         """
 
+    async def createList(self, args: Prv_letterboxd_createList_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdListRef_Out:
+        """Creates a list on the signed-in caller's account — { name, description?, public?
+        (default false), ranked?, tags? }; returns { listId, url }. Add films with
+        addFilmToList. Signed-in only (it pauses the run for a sign-in when there is none).
+        """
+
+    async def deleteList(self, args: Prv_letterboxd_deleteList_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdListDeleted_Out:
+        """Deletes one of the signed-in caller's own lists — { listId } (the list's short id, e.g.
+        "2abC"). Cannot be undone. Signed-in only (it pauses the run for a sign-in when there is
+        none).
+        """
+
+    async def addFilmToList(self, args: Prv_letterboxd_addFilmToList_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdListFilmAdded_Out:
+        """Adds a film to one of the signed-in caller's own lists — { listId, slug, notes? }.
+        Signed-in only (it pauses the run for a sign-in when there is none).
+        """
+
+    async def deleteDiaryEntry(self, args: Prv_letterboxd_deleteDiaryEntry_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdDiaryEntryDeleted_Out:
+        """Deletes one of the signed-in caller's own diary entries, and its review — { entryId }
+        (the log entry's short id). Cannot be undone. Signed-in only (it pauses the run for a
+        sign-in when there is none).
+        """
+
     async def getOwnAccount(self, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdAccount_Out:
         """Reads WHO is signed in on the saved letterboxd login: the account's username, its
         membership role and its profile URL. Signed-in only (it pauses the run for a sign-in
@@ -157776,6 +157873,18 @@ class Prv_theatlantic(Protocol):
     async def getPodcast(self, podcast: str | Prv_theatlantic_getPodcast_podcast_u1_In, /) -> Prv_theatlantic_AtlanticPodcastDetail_Out:
         """Reads one podcast series and its latest episodes. Takes a slug like radio-atlantic from
         listPodcasts. Paged.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_theatlantic_signup_return_u0_Out | Prv_theatlantic_signup_return_u1_Out | Prv_theatlantic_signup_return_u2_Out | Prv_theatlantic_signup_return_u3_Out:
+        """Makes a NEW The Atlantic account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_theatlantic_confirmSignup_return_u0_Out | Prv_theatlantic_confirmSignup_return_u1_Out | Prv_theatlantic_confirmSignup_return_u2_Out | Prv_theatlantic_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_thefork(Protocol):

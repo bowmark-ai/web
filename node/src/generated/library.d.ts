@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 788eed24f5898390bf022f0d03d290fb19138d4c1486ec5cefab959f0c2b6229
-// 103 capabilities, 1118 providers, 7114 typed functions, 20 refused.
+// Manifest version: 2c8e989db1108551859f0213abdcb922130b3af061e683e070417b460fbce5e5
+// 103 capabilities, 1118 providers, 7120 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -88160,6 +88160,26 @@ interface LetterboxdFilmChange {
   value: boolean | number | null;
 }
 
+interface LetterboxdListRef {
+  listId: string;
+  url: string | null;
+}
+
+interface LetterboxdListDeleted {
+  listId: string;
+  deleted: true;
+}
+
+interface LetterboxdListFilmAdded {
+  listId: string;
+  filmSlug: string;
+}
+
+interface LetterboxdDiaryEntryDeleted {
+  entryId: string;
+  deleted: true;
+}
+
 interface LetterboxdDiaryLog {
   filmSlug: string;
   date: string;
@@ -88384,6 +88404,33 @@ interface LetterboxdFilmStats {
      * run for a sign-in when there is none).
      */
     rateFilm(args: {slug: string, rating: number | null}, opts?: ConnectionOption): Promise<LetterboxdFilmChange>;
+
+    /**
+     * Creates a list on the signed-in caller's account — { name, description?, public? (default
+     * false), ranked?, tags? }; returns { listId, url }. Add films with addFilmToList. Signed-in
+     * only (it pauses the run for a sign-in when there is none).
+     */
+    createList(args: {name: string, description?: string, public?: boolean, ranked?: boolean, tags?: string[]}, opts?: ConnectionOption): Promise<LetterboxdListRef>;
+
+    /**
+     * Deletes one of the signed-in caller's own lists — { listId } (the list's short id, e.g.
+     * "2abC"). Cannot be undone. Signed-in only (it pauses the run for a sign-in when there is
+     * none).
+     */
+    deleteList(args: {listId: string}, opts?: ConnectionOption): Promise<LetterboxdListDeleted>;
+
+    /**
+     * Adds a film to one of the signed-in caller's own lists — { listId, slug, notes? }. Signed-in
+     * only (it pauses the run for a sign-in when there is none).
+     */
+    addFilmToList(args: {listId: string, slug: string, notes?: string}, opts?: ConnectionOption): Promise<LetterboxdListFilmAdded>;
+
+    /**
+     * Deletes one of the signed-in caller's own diary entries, and its review — { entryId } (the
+     * log entry's short id). Cannot be undone. Signed-in only (it pauses the run for a sign-in
+     * when there is none).
+     */
+    deleteDiaryEntry(args: {entryId: string}, opts?: ConnectionOption): Promise<LetterboxdDiaryEntryDeleted>;
 
     /**
      * Reads WHO is signed in on the saved letterboxd login: the account's username, its membership
@@ -142944,6 +142991,20 @@ interface AtlanticComment {
      * listPodcasts. Paged.
      */
     getPodcast(podcast: string | {slug: string, limit?: number, cursor?: string, page?: number}): Promise<AtlanticPodcastDetail>;
+
+    /**
+     * Makes a NEW The Atlantic account with the person's own email and password, in a session.
+     * Pauses with `needs_code` / `needs_phone` whenever the site wants something only the person
+     * has; continue with `confirmSignup` in the same session. Ends `signed_up` with the login
+     * saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
