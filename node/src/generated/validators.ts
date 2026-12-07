@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 61c24fd766ab45974afc158628c5a497db39b1bae8b977d16d77ee348c4d1fc9
-// 7069 checked, 20 unchecked.
+// Manifest version: 1ea18a7694da5876987f41cf38c9b6d36f565ba526e2f5a0d745cb0a0920577e
+// 7078 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "61c24fd766ab45974afc158628c5a497db39b1bae8b977d16d77ee348c4d1fc9",
+  "version": "1ea18a7694da5876987f41cf38c9b6d36f565ba526e2f5a0d745cb0a0920577e",
   "units": {
     "address_validation": {
       "defs": {
@@ -77560,6 +77560,70 @@ export const VALIDATORS: ValidatorTable = {
         "getProduct": "c0f4b8af0867c37e"
       }
     },
+    "providers.fandango": {
+      "defs": {
+        "FandangoShowtimesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "movie",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getShowtimes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FandangoShowtimesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listMoviesInTheaters": [],
+        "searchMovies": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getShowtimes": "44b0f7fbe362c6ea",
+        "listMoviesInTheaters": "a3c6bf198794b681",
+        "searchMovies": "b7e85635c9464a8f"
+      }
+    },
     "providers.fandom": {
       "defs": {
         "CreatePageArgs": {
@@ -145524,6 +145588,24 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getMyProfile": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "listHeadlines": [],
         "getArticle": [
           {
@@ -145611,19 +145693,20 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listHeadlines": "118c1bc69099cc7a",
-        "getArticle": "ea1d0d0a4ad6db9b",
-        "searchArticles": "7990dd39efb26300",
-        "listSectionArticles": "b29c3dd83796f165",
-        "listSections": "feff262b567d8b76",
-        "listLatestArticles": "3f8611263cc1b948",
-        "getAuthor": "ab79fd19267d6356",
-        "listVideos": "9bde857b8e71bad7",
-        "listPodcasts": "7f832af540215364",
-        "listGames": "e56acfc9b9f71e6b",
-        "getCrossword": "3486cfb7eee6c800",
-        "getArticleComments": "6916f3f69683ca1c",
-        "getHoroscope": "8788f24afcd9ab59"
+        "getMyProfile": "84ae9d21030c5832",
+        "listHeadlines": "9cc23f33df702045",
+        "getArticle": "9a75c229b9d7790e",
+        "searchArticles": "7b9c5697d7e45d54",
+        "listSectionArticles": "35fd833380b4b868",
+        "listSections": "769bb8b239bb2317",
+        "listLatestArticles": "a6e87d140d3e729c",
+        "getAuthor": "aa3d909932c1188f",
+        "listVideos": "ea4e95659d66c7b6",
+        "listPodcasts": "5253c41cd2d4625f",
+        "listGames": "67f7101fe3a717e7",
+        "getCrossword": "c3739b6107337732",
+        "getArticleComments": "a518a1438ea26005",
+        "getHoroscope": "5f671519d0fb9e27"
       }
     },
     "providers.nfa_futures_org": {
@@ -159040,6 +159123,88 @@ export const VALIDATORS: ValidatorTable = {
         "listJobs": "c686be4af5fdca6d"
       }
     },
+    "providers.petco": {
+      "defs": {
+        "PetcoSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_ascending"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_descending"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "top_rated"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "most_popular"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "name_ascending"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PetcoSearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "1e11c8c9c4cd8def"
+      }
+    },
     "providers.pexels": {
       "defs": {},
       "functions": {
@@ -161833,6 +161998,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "ListMediaCommentsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "ListUserMediaArgs": {
           "k": "object",
           "props": [
@@ -161938,6 +162115,32 @@ export const VALIDATORS: ValidatorTable = {
               "name": "SearchImagesArgs"
             },
             "optional": false
+          }
+        ],
+        "listMediaComments": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListMediaCommentsArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
           }
         ],
         "getImage": [
@@ -162092,24 +162295,25 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchImages": "cfd710ab009b6779",
-        "getImage": "79ab4547ac23dbba",
-        "downloadImage": "f342b1d914300150",
-        "searchVideos": "28179212c7c09430",
-        "listPopularSearches": "077be05fe9b2e674",
-        "listCollections": "45558cff1c862ba4",
-        "getCollection": "f845e75033caf14f",
-        "search3dModels": "1114dc7e0e82aa5d",
-        "getVideo": "5040f6c8f74e1576",
-        "searchMusic": "f8cae2910d4ee0e2",
-        "searchSoundEffects": "f8cae2910d4ee0e2",
-        "getAudio": "3dc6ba90634c32b1",
-        "downloadVideo": "d95959cd61568a95",
-        "downloadAudio": "cb847b8fec8af923",
-        "listUserMedia": "c4a2f914ee5d686b",
-        "getUser": "d71cfea84aefcb0e",
-        "signup": "e7dd6a21967d11eb",
-        "confirmSignup": "1ca0c360cbd9091a"
+        "searchImages": "93d84c985757f863",
+        "listMediaComments": "92db2d9f961b71d1",
+        "getImage": "599968846e6c9d59",
+        "downloadImage": "298b29876998cce2",
+        "searchVideos": "e5c4eff6aeab845a",
+        "listPopularSearches": "f294e21f8000768d",
+        "listCollections": "ce064780eb1fed15",
+        "getCollection": "72031a675141877a",
+        "search3dModels": "a643cd08928ff064",
+        "getVideo": "6ecb174f39eae81d",
+        "searchMusic": "1b7a03f2caaf0700",
+        "searchSoundEffects": "1b7a03f2caaf0700",
+        "getAudio": "952490e96ee19a46",
+        "downloadVideo": "c8d6b1172ce6051d",
+        "downloadAudio": "9ecde53039b31365",
+        "listUserMedia": "fa4a4e3291bd6897",
+        "getUser": "08ec6b61cd65006e",
+        "signup": "2c36933611735e87",
+        "confirmSignup": "4c0efcfe5c154587"
       }
     },
     "providers.pizzahut": {
@@ -163576,6 +163780,62 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "searchProducts": "76bf3bce1dc6f22e"
+      }
+    },
+    "providers.powerball": {
+      "defs": {
+        "PowerballDrawArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "PowerballListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getDraw": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PowerballDrawArgs"
+            },
+            "optional": true
+          }
+        ],
+        "listDraws": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PowerballListArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getJackpot": []
+      },
+      "digests": {
+        "getDraw": "7dbe19af338e59d5",
+        "listDraws": "a7f4e73d01047042",
+        "getJackpot": "52a977ae97c637c0"
       }
     },
     "providers.premierbuildings": {
@@ -237190,25 +237450,25 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "56c957c97c393f65",
-        "getBusiness": "53dc3a6bfc2159b3",
-        "searchNearby": "13f951a4fd3b33f7",
-        "suggest": "29169160382ead68",
-        "getReviews": "d931fcca0a2d3142",
-        "getMenu": "01a97c2db1296a41",
-        "getPhotos": "3e10cb426fdfae1b",
-        "getQuestions": "01a0eb3d331e8003",
-        "getUser": "2debc95c5e4294c1",
-        "getCollection": "c5bf2b3eac142dbd",
-        "getWaitlist": "0a650c7be0e7b758",
-        "searchEvents": "dcec2164b624eb18",
-        "listCategories": "41f7f233009b000a",
-        "getOwnProfile": "0543d3a90686bcfb",
-        "getCollections": "f77d21aafb19cb5c",
-        "getMessages": "c8c2458bfc2d1944",
-        "saveBusiness": "52db336e235dcc05",
-        "addToCollection": "ae94e7ad6f201fb8",
-        "getBookmarks": "d422c500c21e9b1c"
+        "search": "d0bb44024201d95f",
+        "getBusiness": "52fb5e3d62eb5b67",
+        "searchNearby": "6602cb8e1f58335f",
+        "suggest": "b49d2ba18cddc1be",
+        "getReviews": "96ea4a3d1d5b1dab",
+        "getMenu": "8a701715c407c847",
+        "getPhotos": "20deedf4ea98cddb",
+        "getQuestions": "01cdb238251eea30",
+        "getUser": "e0f3f68636f472f5",
+        "getCollection": "a49560c954518098",
+        "getWaitlist": "166f67ff3dfac890",
+        "searchEvents": "47ebe82a60b4680a",
+        "listCategories": "39a63dee5ae655c5",
+        "getOwnProfile": "153837977d384173",
+        "getCollections": "dd6acd6629a93700",
+        "getMessages": "96bb1bf13b8c708a",
+        "saveBusiness": "45f1d5da0db95a58",
+        "addToCollection": "d3bc68b5ab7dd0f1",
+        "getBookmarks": "efc8ec3a5668f458"
       }
     },
     "providers.yogatreecollective": {

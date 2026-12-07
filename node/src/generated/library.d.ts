@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 61c24fd766ab45974afc158628c5a497db39b1bae8b977d16d77ee348c4d1fc9
-// 103 capabilities, 1113 providers, 7097 typed functions, 20 refused.
+// Manifest version: 1ea18a7694da5876987f41cf38c9b6d36f565ba526e2f5a0d745cb0a0920577e
+// 103 capabilities, 1116 providers, 7106 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -56620,6 +56620,99 @@ interface FamousFootwearProductDetail extends FamousFootwearProduct {
   }
 }
 
+declare namespace BowmarkProvider_fandango {
+  // ── Fandango — the unit's own declarations, verbatim ──
+interface FandangoMovie {
+  title: string;
+  url: string; // the movie's Fandango page
+  id: string | null;
+  releaseDate: string | null; // the site's own wording, e.g. "Friday, Dec 18, 2026"
+  rating: string | null;
+  genres: string[];
+  posterUrl: string | null;
+}
+
+interface FandangoShowtime {
+  time: string; // e.g. "7:00p"
+  startsAt: string; // "YYYY-MM-DD+HH:MM", theater-local
+  format: string; // e.g. "Standard", "IMAX"
+  amenities: string | null;
+  soldOut: boolean;
+  expired: boolean;
+  ticketUrl: string | null;
+}
+
+interface FandangoTheaterMovie {
+  id: string;
+  title: string;
+  rating: string | null;
+  runtimeMinutes: number | null;
+  url: string | null;
+  showtimes: FandangoShowtime[];
+}
+
+interface FandangoTheater {
+  id: string;
+  name: string;
+  chain: string | null;
+  address: string;
+  phone: string | null;
+  distanceMiles: number | null;
+  url: string | null;
+  amenities: string[];
+  movies: FandangoTheaterMovie[];
+}
+
+interface FandangoShowtimesResult {
+  zip: string;
+  date: string;
+  page: number;
+  totalPages: number;
+  theaters: FandangoTheater[];
+}
+
+interface FandangoShowtimesArgs {
+  zip: string;
+  date?: string; // YYYY-MM-DD; today when omitted
+  movie?: string; // keep only titles containing this text
+  page?: number; // 10 theaters a page, from 1
+}
+
+interface FandangoMoviePage {
+  results: FandangoMovie[];
+  total: number | null; // the site's own match count
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Fandango movie search, the list of movies now in theaters, and theaters near a US ZIP with
+   * each movie's showtimes and ticket links.
+   */
+  interface Unit {
+    /**
+     * Theaters near a US ZIP code on one date, each with the movies it is showing and every
+     * showtime (format, sold-out flag, Fandango ticket link). Pass `movie` to keep only titles
+     * containing that text. Ten theaters a page, nearest first; `totalPages` says how many more.
+     */
+    getShowtimes(args: FandangoShowtimesArgs): Promise<FandangoShowtimesResult>;
+
+    /**
+     * Every movie Fandango lists as now playing in theaters, with its Fandango page and release
+     * date.
+     */
+    listMoviesInTheaters(): Promise<FandangoMoviePage>;
+
+    /**
+     * Searches Fandango's movies by title text, returning each match's Fandango page, release
+     * date, MPAA rating and genres (up to 20).
+     */
+    searchMovies(query: string): Promise<FandangoMoviePage>;
+  }
+}
+
 declare namespace BowmarkProvider_fandom {
   // ── Fandom — the unit's own declarations, verbatim ──
 interface fandomRow {
@@ -102518,6 +102611,21 @@ interface NypostAuthor {
   url: string;
 }
 
+interface NypostMyProfile {
+  email: string | null; // The email on the account.
+  emailVerified: boolean;
+  fullName: string;
+  firstName: string;
+  lastName: string;
+  bio: string;
+  location: string;
+  gender: string;
+  ageGroup: string;
+  onboarded: boolean;
+  privateProfile: boolean;
+  signedInWith: string[]; // Social sign-ins linked to the account: any of "google", "facebook", "apple".
+}
+
 interface NypostStory {
   title: string;
   url: string;
@@ -102714,6 +102822,9 @@ interface ListVideosArgs {
    * videos, podcasts and horoscopes. Comments and newsletters need a caller login.
    */
   interface Unit {
+    /** The signed-in account's profile: its name fields and the email on the account. */
+    getMyProfile(opts?: ConnectionOption): Promise<NypostMyProfile>;
+
     /**
      * The headlines the nypost.com homepage leads with: title, URL, section, byline and time, in
      * the order the front page gives them.
@@ -112123,6 +112234,57 @@ interface PersonioBoard {
   }
 }
 
+declare namespace BowmarkProvider_petco {
+  // ── Petco — the unit's own declarations, verbatim ──
+interface PetcoSearchArgs {
+  query: string; // what Petco's own search box takes, e.g. "dog food", "cat litter"
+  sort?: "relevance" | "price_ascending" | "price_descending" | "top_rated" | "most_popular" | "newest" | "name_ascending";
+  page?: number; // from 1
+  limit?: number; // 1-100, default 24
+}
+
+interface PetcoProduct {
+  id: string; // Petco's item number, the last segment of the url
+  name: string; // e.g. 'Blue Buffalo Life Protection … Dry Dog Food, 30 lbs.'
+  brand: string | null;
+  url: string; // the product page on www.petco.com
+  price: number | null; // the price Petco charges now, USD
+  listPrice: number | null; // the list price, USD
+  repeatDeliveryPrice: number | null; // the price with Repeat Delivery (autoship), USD
+  rating: number | null; // 0-5
+  reviewCount: number | null;
+  sizes: number; // how many sizes/variants the product comes in
+  pickupInStore: boolean; // buy online, pick up in store
+  sameDayDelivery: boolean;
+  repeatDelivery: boolean; // eligible for Repeat Delivery autoship
+  inStoreOnly: boolean;
+  prescription: boolean; // a prescription diet
+  description: string;
+  imageUrl: string | null;
+}
+
+interface PetcoSearch {
+  products: PetcoProduct[];
+  total: number; // matches across all pages
+  page: number;
+  redirect: string | null; // Set when the store maps this term to a category page; products then come from its autocomplete and there is no next page.
+}
+
+  /**
+   * Petco (pet supplies, pet food and pet products for dogs, cats, fish, birds and small
+   * animals). Searches the catalog with price, list price, Repeat Delivery price, brand, rating,
+   * store pickup and same-day delivery flags, image and product link.
+   */
+  interface Unit {
+    /**
+     * Searches Petco's pet supplies catalog the way its own search box does ("dog food", "cat
+     * litter") and returns products with price, list price, Repeat Delivery price, brand, rating,
+     * review count, store pickup / same-day delivery flags, image and product-page link.
+     */
+    searchProducts(args: PetcoSearchArgs): Promise<PetcoSearch>;
+  }
+}
+
 declare namespace BowmarkProvider_pexels {
   // ── Pexels — the unit's own declarations, verbatim ──
 interface PexelsPhoto {
@@ -113660,6 +113822,15 @@ interface ImageDetail {
   relatedImages: { id: string; url: string; thumbnailUrl: string | null }[];
 }
 
+interface ListMediaCommentsArgs {
+  url: string;
+}
+
+interface MediaComments {
+  total: number;
+  items: { id: string | null; author: string; text: string; postedAt: string | null }[];
+}
+
 interface ImageDownload {
   id: string;
   title: string;
@@ -113941,6 +114112,12 @@ interface UserProfile {
      * hit with its creator, tags and posting date, plus the page count.
      */
     searchImages(args: SearchImagesArgs): Promise<ImageSearchResult>;
+
+    /**
+     * Lists the comments under an image, with each comment's author and date. Needs the caller
+     * signed in to Pixabay; logged out the site lists none.
+     */
+    listMediaComments(args: ListMediaCommentsArgs, opts?: ConnectionOption): Promise<MediaComments>;
 
     /**
      * Reads one image page: title, tags, creator, sizes, licence, views, downloads, likes and the
@@ -115147,6 +115324,86 @@ interface WsgcSearch {
      * description, image and product-page link.
      */
     searchProducts(args: WsgcSearchArgs): Promise<WsgcSearch>;
+  }
+}
+
+declare namespace BowmarkProvider_powerball {
+  // ── Powerball — the unit's own declarations, verbatim ──
+interface PowerballTier {
+  match: string; // e.g. "5+PB" or "4"
+  winners: number | null;
+  prize: string;
+  powerPlayWinners: number | null;
+  powerPlayPrize: string | null;
+}
+
+interface PowerballWinnerGroup {
+  tier: string;
+  prize: string;
+  location: string; // "None" when nobody won
+}
+
+interface PowerballDraw {
+  date: string; // YYYY-MM-DD
+  numbers: number[]; // the five white balls in drawn order
+  powerball: number;
+  powerPlay: number | null;
+  estimatedJackpot: string | null;
+  cashValue: string | null;
+  topWinners: PowerballWinnerGroup[];
+  tiers: PowerballTier[];
+  url: string;
+}
+
+interface PowerballDrawArgs {
+  date?: string; // YYYY-MM-DD; latest draw if omitted
+}
+
+interface PowerballListArgs {
+  limit?: number; // default 20
+}
+
+interface PowerballDrawDate {
+  date: string;
+  url: string;
+}
+
+interface PowerballDrawList {
+  results: PowerballDrawDate[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface PowerballJackpot {
+  nextDrawDate: string | null; // YYYY-MM-DD
+  nextDrawAtUtc: string | null;
+  estimatedJackpot: string | null;
+  cashValue: string | null;
+  latestDraw: { date: string; numbers: number[]; powerball: number; powerPlay: number | null };
+}
+
+  /**
+   * Powerball (powerball.com): the next drawing's estimated jackpot and cash value, and the
+   * winning numbers, Power Play, winners and prize at every tier for any past draw.
+   */
+  interface Unit {
+    /**
+     * Reads one Powerball draw: white balls, Powerball, Power Play, jackpot, and winners and prize
+     * at every tier. Latest draw when no date is given.
+     */
+    getDraw(args?: PowerballDrawArgs): Promise<PowerballDraw>;
+
+    /** Lists dates of recent Powerball draws, newest first, to pass to getDraw. */
+    listDraws(args?: PowerballListArgs): Promise<PowerballDrawList>;
+
+    /**
+     * Reads the next Powerball drawing date, estimated jackpot and cash value, plus the latest
+     * result.
+     */
+    getJackpot(): Promise<PowerballJackpot>;
   }
 }
 
@@ -163980,7 +164237,7 @@ interface YelpNearbyArgs {
   radius?: number; // meters, default 1000, clamped to [100, 40000]
   categories?: string[] | string; // category ALIASES (listCategories), e.g. ["pizza", "thai"] — any of them; every row is in one of them or a category under it (gas stations are "servicestations"; an unknown alias is searched as text, unfiltered, with a warning)
   term?: string; // e.g. "coffee" — Yelp's own find_desc
-  sortBy?: "distance" | "best_match"; // default "distance", or "best_match" when a term is given. "distance" returns the nearest matches within the radius, nearest first, and pages (offset) through the ~100 nearest it found
+  sortBy?: "distance" | "best_match"; // default "distance", or "best_match" when a term is given. "distance" returns the businesses Yelp itself lists for that distance (the square its own Distance filter searches, about 0.68 of the radius each side), each page sorted nearest first; offset pages through Yelp's own positions
   limit?: number; // default 10, clamped to [1, 20] (20 reads two Yelp pages together)
   offset?: number; // pass nextOffset for the next page
   details?: boolean; // default true. false answers faster (~1 s) from Yelp's search alone: rows keep id, name, categories (alias + title), coordinates, distance, rating, reviewCount, city and photo, with null phone and street address. Only the rare browser fallback also leaves coordinates and distance null
@@ -164285,7 +164542,8 @@ interface YelpOwnCollections {
      * name, phone, address, coordinates, whether Yelp reports it permanently closed, Yelp's own
      * rating and review count, price tier, category path, hours, amenities, accepted payment and
      * the main photo. Takes a /biz/ url, a bare alias, or a Yelp business id from searchNearby or
-     * search; with a business id, `{ light: true }` skips the page for the core fields. Read-only.
+     * search; `{ light: true }` skips the page for the core fields (a business id in ~0.3 s, an
+     * alias in ~1.5 s). Read-only.
      */
     getBusiness(ref: string, options?: {light?: boolean /* true + a business id: answers in well under a second without loading the page; amenities, paymentAccepted and videoCount come back empty and isClosed null */}): Promise<YelpBusiness>;
 
@@ -642011,6 +642269,7 @@ interface BowmarkProviders {
   faceforwardaesthetics: BowmarkProvider_faceforwardaesthetics.Unit;
   facerealityskincare: BowmarkProvider_facerealityskincare.Unit;
   famousfootwear: BowmarkProvider_famousfootwear.Unit;
+  fandango: BowmarkProvider_fandango.Unit;
   fandom: BowmarkProvider_fandom.Unit;
   fareharbor: BowmarkProvider_fareharbor.Unit;
   farmaciasdirect: BowmarkProvider_farmaciasdirect.Unit;
@@ -642372,6 +642631,7 @@ interface BowmarkProviders {
   perennialsandsutherland: BowmarkProvider_perennialsandsutherland.Unit;
   perfumesclub: BowmarkProvider_perfumesclub.Unit;
   personio: BowmarkProvider_personio.Unit;
+  petco: BowmarkProvider_petco.Unit;
   pexels: BowmarkProvider_pexels.Unit;
   pgatour: BowmarkProvider_pgatour.Unit;
   phenom: BowmarkProvider_phenom.Unit;
@@ -642394,6 +642654,7 @@ interface BowmarkProviders {
   postgresql: BowmarkProvider_postgresql.Unit;
   posthog: BowmarkProvider_posthog.Unit;
   potterybarn: BowmarkProvider_potterybarn.Unit;
+  powerball: BowmarkProvider_powerball.Unit;
   premierbuildings: BowmarkProvider_premierbuildings.Unit;
   premierinn: BowmarkProvider_premierinn.Unit;
   preppednplated: BowmarkProvider_preppednplated.Unit;

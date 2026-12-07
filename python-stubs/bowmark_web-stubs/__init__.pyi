@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 61c24fd766ab45974afc158628c5a497db39b1bae8b977d16d77ee348c4d1fc9
-# 103 capabilities, 1113 providers, 7069 typed functions, 20 refused.
+# Manifest version: 1ea18a7694da5876987f41cf38c9b6d36f565ba526e2f5a0d745cb0a0920577e
+# 103 capabilities, 1116 providers, 7078 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -37218,6 +37218,64 @@ class Prv_famousfootwear_FamousFootwearProductDetail_Out(TypedDict):
     couponExcluded: bool
     storePickupOnly: bool
 
+class Prv_fandango_FandangoShowtimesArgs_In(TypedDict):
+    zip: str
+    date: NotRequired[str]
+    movie: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_fandango_FandangoShowtimesResult_Out(TypedDict):
+    zip: str
+    date: str
+    page: float
+    totalPages: float
+    theaters: list[Prv_fandango_FandangoTheater_Out]
+
+class Prv_fandango_FandangoTheater_Out(TypedDict):
+    id: str
+    name: str
+    chain: str | None
+    address: str
+    phone: str | None
+    distanceMiles: float | None
+    url: str | None
+    amenities: list[str]
+    movies: list[Prv_fandango_FandangoTheaterMovie_Out]
+
+class Prv_fandango_FandangoTheaterMovie_Out(TypedDict):
+    id: str
+    title: str
+    rating: str | None
+    runtimeMinutes: float | None
+    url: str | None
+    showtimes: list[Prv_fandango_FandangoShowtime_Out]
+
+class Prv_fandango_FandangoShowtime_Out(TypedDict):
+    time: str
+    startsAt: str
+    format: str
+    amenities: str | None
+    soldOut: bool
+    expired: bool
+    ticketUrl: str | None
+
+class Prv_fandango_FandangoMoviePage_Out(TypedDict):
+    results: list[Prv_fandango_FandangoMovie_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_fandango_FandangoMovie_Out(TypedDict):
+    title: str
+    url: str
+    id: str | None
+    releaseDate: str | None
+    rating: str | None
+    genres: list[str]
+    posterUrl: str | None
+
 class Prv_fandom_WikiInfo_Out(TypedDict):
     name: str
     description: NotRequired[str]
@@ -66793,6 +66851,20 @@ class Prv_newsweek_NewsweekByDate_Out_articles_item_Out(TypedDict):
     url: str
     updatedAt: str | None
 
+class Prv_newyorkpost_NypostMyProfile_Out(TypedDict):
+    email: str | None
+    emailVerified: bool
+    fullName: str
+    firstName: str
+    lastName: str
+    bio: str
+    location: str
+    gender: str
+    ageGroup: str
+    onboarded: bool
+    privateProfile: bool
+    signedInWith: list[str]
+
 class Prv_newyorkpost_NypostHeadlines_Out(TypedDict):
     headlines: list[Prv_newyorkpost_NypostStory_Out]
     warnings: list[str]
@@ -73113,6 +73185,37 @@ class Prv_personio_PersonioJob_Out(TypedDict):
     url: str
     createdAt: str | None
 
+class Prv_petco_PetcoSearchArgs_In(TypedDict):
+    query: str
+    sort: NotRequired[Literal["relevance"] | Literal["price_ascending"] | Literal["price_descending"] | Literal["top_rated"] | Literal["most_popular"] | Literal["newest"] | Literal["name_ascending"]]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_petco_PetcoSearch_Out(TypedDict):
+    products: list[Prv_petco_PetcoProduct_Out]
+    total: float
+    page: float
+    redirect: str | None
+
+class Prv_petco_PetcoProduct_Out(TypedDict):
+    id: str
+    name: str
+    brand: str | None
+    url: str
+    price: float | None
+    listPrice: float | None
+    repeatDeliveryPrice: float | None
+    rating: float | None
+    reviewCount: float | None
+    sizes: float
+    pickupInStore: bool
+    sameDayDelivery: bool
+    repeatDelivery: bool
+    inStoreOnly: bool
+    prescription: bool
+    description: str
+    imageUrl: str | None
+
 class Prv_pexels_PexelsSearchResult_Out(TypedDict):
     photos: list[Prv_pexels_PexelsPhoto_Out]
 
@@ -74271,6 +74374,19 @@ class Prv_pixabay_ImageHit_Out_creator_u0_Out(TypedDict):
     username: str
     profileUrl: str | None
 
+class Prv_pixabay_ListMediaCommentsArgs_In(TypedDict):
+    url: str
+
+class Prv_pixabay_MediaComments_Out(TypedDict):
+    total: float
+    items: list[Prv_pixabay_MediaComments_Out_items_item_Out]
+
+class Prv_pixabay_MediaComments_Out_items_item_Out(TypedDict):
+    id: str | None
+    author: str
+    text: str
+    postedAt: str | None
+
 class Prv_pixabay_GetImageArgs_In(TypedDict):
     url: str
 
@@ -75309,6 +75425,60 @@ class Prv_potterybarn_WsgcProduct_Out(TypedDict):
     description: str
     imageUrl: str | None
     flags: list[str]
+
+class Prv_powerball_PowerballDrawArgs_In(TypedDict):
+    date: NotRequired[str]
+
+class Prv_powerball_PowerballDraw_Out(TypedDict):
+    date: str
+    numbers: list[float]
+    powerball: float
+    powerPlay: float | None
+    estimatedJackpot: str | None
+    cashValue: str | None
+    topWinners: list[Prv_powerball_PowerballWinnerGroup_Out]
+    tiers: list[Prv_powerball_PowerballTier_Out]
+    url: str
+
+class Prv_powerball_PowerballWinnerGroup_Out(TypedDict):
+    tier: str
+    prize: str
+    location: str
+
+class Prv_powerball_PowerballTier_Out(TypedDict):
+    match: str
+    winners: float | None
+    prize: str
+    powerPlayWinners: float | None
+    powerPlayPrize: str | None
+
+class Prv_powerball_PowerballListArgs_In(TypedDict):
+    limit: NotRequired[float]
+
+class Prv_powerball_PowerballDrawList_Out(TypedDict):
+    results: list[Prv_powerball_PowerballDrawDate_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_powerball_PowerballDrawDate_Out(TypedDict):
+    date: str
+    url: str
+
+class Prv_powerball_PowerballJackpot_Out(TypedDict):
+    nextDrawDate: str | None
+    nextDrawAtUtc: str | None
+    estimatedJackpot: str | None
+    cashValue: str | None
+    latestDraw: Prv_powerball_PowerballJackpot_Out_latestDraw_Out
+
+class Prv_powerball_PowerballJackpot_Out_latestDraw_Out(TypedDict):
+    date: str
+    numbers: list[float]
+    powerball: float
+    powerPlay: float | None
 
 class Prv_premierbuildings_PremierbuildingsStyle_Out(TypedDict):
     key: str
@@ -129596,6 +129766,28 @@ class Prv_famousfootwear(Protocol):
         images, a description, and whether it is final sale or excluded from coupons.
         """
 
+class Prv_fandango(Protocol):
+    """Fandango movie search, the list of movies now in theaters, and theaters near a US ZIP
+    with each movie's showtimes and ticket links.
+    """
+
+    async def getShowtimes(self, args: Prv_fandango_FandangoShowtimesArgs_In, /) -> Prv_fandango_FandangoShowtimesResult_Out:
+        """Theaters near a US ZIP code on one date, each with the movies it is showing and every
+        showtime (format, sold-out flag, Fandango ticket link). Pass `movie` to keep only titles
+        containing that text. Ten theaters a page, nearest first; `totalPages` says how many
+        more.
+        """
+
+    async def listMoviesInTheaters(self, /) -> Prv_fandango_FandangoMoviePage_Out:
+        """Every movie Fandango lists as now playing in theaters, with its Fandango page and
+        release date.
+        """
+
+    async def searchMovies(self, query: str, /) -> Prv_fandango_FandangoMoviePage_Out:
+        """Searches Fandango's movies by title text, returning each match's Fandango page, release
+        date, MPAA rating and genres (up to 20).
+        """
+
 class Prv_fandom(Protocol):
     """Read any Fandom wiki — the fan-written encyclopedia behind nearly every TV show, game
     and franchise community — without a browser: find the right wiki, search it, pull an
@@ -144745,6 +144937,9 @@ class Prv_newyorkpost(Protocol):
     login.
     """
 
+    async def getMyProfile(self, opts: ConnectionOption | None = None, /) -> Prv_newyorkpost_NypostMyProfile_Out:
+        """The signed-in account's profile: its name fields and the email on the account."""
+
     async def listHeadlines(self, /) -> Prv_newyorkpost_NypostHeadlines_Out:
         """The headlines the nypost.com homepage leads with: title, URL, section, byline and time,
         in the order the front page gives them.
@@ -147646,6 +147841,19 @@ class Prv_personio(Protocol):
         (`bowmark.job_search.atCompany` finds which).
         """
 
+class Prv_petco(Protocol):
+    """Petco (pet supplies, pet food and pet products for dogs, cats, fish, birds and small
+    animals). Searches the catalog with price, list price, Repeat Delivery price, brand,
+    rating, store pickup and same-day delivery flags, image and product link.
+    """
+
+    async def searchProducts(self, args: Prv_petco_PetcoSearchArgs_In, /) -> Prv_petco_PetcoSearch_Out:
+        """Searches Petco's pet supplies catalog the way its own search box does ("dog food", "cat
+        litter") and returns products with price, list price, Repeat Delivery price, brand,
+        rating, review count, store pickup / same-day delivery flags, image and product-page
+        link.
+        """
+
 class Prv_pexels(Protocol):
     """Free stock photos by keyword from Pexels, with image and source-page URLs."""
 
@@ -148305,6 +148513,11 @@ class Prv_pixabay(Protocol):
         each hit with its creator, tags and posting date, plus the page count.
         """
 
+    async def listMediaComments(self, args: Prv_pixabay_ListMediaCommentsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_pixabay_MediaComments_Out:
+        """Lists the comments under an image, with each comment's author and date. Needs the caller
+        signed in to Pixabay; logged out the site lists none.
+        """
+
     async def getImage(self, args: Prv_pixabay_GetImageArgs_In, /) -> Prv_pixabay_ImageDetail_Out:
         """Reads one image page: title, tags, creator, sizes, licence, views, downloads, likes and
         the related images.
@@ -148760,6 +148973,24 @@ class Prv_potterybarn(Protocol):
         """Searches Pottery Barn the way its own search box does ("sofa") and returns products with
         current and regular price, the price range across sizes and colours, an onSale flag,
         description, image and product-page link.
+        """
+
+class Prv_powerball(Protocol):
+    """Powerball (powerball.com): the next drawing's estimated jackpot and cash value, and the
+    winning numbers, Power Play, winners and prize at every tier for any past draw.
+    """
+
+    async def getDraw(self, args: Prv_powerball_PowerballDrawArgs_In | None = None, /) -> Prv_powerball_PowerballDraw_Out:
+        """Reads one Powerball draw: white balls, Powerball, Power Play, jackpot, and winners and
+        prize at every tier. Latest draw when no date is given.
+        """
+
+    async def listDraws(self, args: Prv_powerball_PowerballListArgs_In | None = None, /) -> Prv_powerball_PowerballDrawList_Out:
+        """Lists dates of recent Powerball draws, newest first, to pass to getDraw."""
+
+    async def getJackpot(self, /) -> Prv_powerball_PowerballJackpot_Out:
+        """Reads the next Powerball drawing date, estimated jackpot and cash value, plus the latest
+        result.
         """
 
 class Prv_premierbuildings(Protocol):
@@ -164687,8 +164918,8 @@ class Prv_yelp(Protocol):
         name, phone, address, coordinates, whether Yelp reports it permanently closed, Yelp's
         own rating and review count, price tier, category path, hours, amenities, accepted
         payment and the main photo. Takes a /biz/ url, a bare alias, or a Yelp business id from
-        searchNearby or search; with a business id, `{ light: true }` skips the page for the
-        core fields. Read-only.
+        searchNearby or search; `{ light: true }` skips the page for the core fields (a business
+        id in ~0.3 s, an alias in ~1.5 s). Read-only.
         """
 
     async def searchNearby(self, args: Prv_yelp_YelpNearbyArgs_In, /) -> Prv_yelp_YelpNearbyPage_Out:
@@ -166313,6 +166544,7 @@ class BowmarkProviders(Protocol):
     faceforwardaesthetics: Prv_faceforwardaesthetics
     facerealityskincare: Prv_facerealityskincare
     famousfootwear: Prv_famousfootwear
+    fandango: Prv_fandango
     fandom: Prv_fandom
     fareharbor: Prv_fareharbor
     farmaciasdirect: Prv_farmaciasdirect
@@ -166674,6 +166906,7 @@ class BowmarkProviders(Protocol):
     perennialsandsutherland: Prv_perennialsandsutherland
     perfumesclub: Prv_perfumesclub
     personio: Prv_personio
+    petco: Prv_petco
     pexels: Prv_pexels
     pgatour: Prv_pgatour
     phenom: Prv_phenom
@@ -166696,6 +166929,7 @@ class BowmarkProviders(Protocol):
     postgresql: Prv_postgresql
     posthog: Prv_posthog
     potterybarn: Prv_potterybarn
+    powerball: Prv_powerball
     premierbuildings: Prv_premierbuildings
     premierinn: Prv_premierinn
     preppednplated: Prv_preppednplated
