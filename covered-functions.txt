@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,205 sites, generated 2026-12-07.
+# Every website Bowmark covers and the functions it has: 157,208 sites, generated 2026-12-07.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -74779,6 +74779,7 @@ druid-city-games.myshopify.com	a9af6443
 druidcraft.com	bb34c1bd
 druidebio.com	bb34c1bd
 druids.com	4479a458
+drukkemamas.be	da39a3ee
 drum-flip.myshopify.com	a9af6443
 drumagog.myshopify.com	a9af6443
 drumaq.myshopify.com	a9af6443
@@ -100720,6 +100721,7 @@ kovkacom.com.ua	53a4268a
 kovparts.com	da39a3ee
 kowf.in	4479a458
 kowloon-gift-shop.myshopify.com	a9af6443
+kowtowclothing.com	da39a3ee
 koyothailand.com	bb34c1bd
 kozahome.com	4479a458
 kozeepk.com	4479a458
@@ -135196,6 +135198,7 @@ shopfurnitureoutletfl.com	da39a3ee
 shopfurnituretalks.com	37007769
 shopfw.myshopify.com	a9af6443
 shopgap.com	4479a458
+shopgardenalchemy.com	da39a3ee
 shopgarlanda.myshopify.com	a9af6443
 shopgarrisonkeillor.com	a9af6443
 shopgaui.com	da39a3ee

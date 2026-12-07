@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 157,205 sites, generated 2026-12-07.
+# Every website Bowmark covers: 157,208 sites, generated 2026-12-07.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -71743,6 +71743,7 @@ druid-city-games.myshopify.com	Druid City Games	10
 druidcraft.com	Druid Craft	6
 druidebio.com	Laboratoires Druide® Bio For Life	6
 druids.com	druids.com	14
+drukkemamas.be	drukkemamas.be	14
 drum-flip.myshopify.com	Drum Flip	10
 drumagog.myshopify.com	LabWorld Bio	10
 drumaq.myshopify.com	Drumaq	10
@@ -97684,6 +97685,7 @@ kovkacom.com.ua	kovkacom.com.ua	7
 kovparts.com	kovparts.com	14
 kowf.in	kowf.in	14
 kowloon-gift-shop.myshopify.com	Kowloon Gift Shop	10
+kowtowclothing.com	kowtowclothing.com	16
 koyothailand.com	KOYO Thailand เครื่องทำน้ำแข็ง เครื่องล้างจาน เช่า	6
 kozahome.com	kozahome.com	1
 kozeepk.com	kozeepk.com	14
@@ -132160,6 +132162,7 @@ shopfurnitureoutletfl.com	shopfurnitureoutletfl.com	14
 shopfurnituretalks.com	shopfurnituretalks.com	16
 shopfw.myshopify.com	FEW MODA	10
 shopgap.com	shopgap.com	14
+shopgardenalchemy.com	shopgardenalchemy.com	14
 shopgarlanda.myshopify.com	shopunagarlanda	10
 shopgarrisonkeillor.com	ShopGarrisonKeillor.com	10
 shopgaui.com	shopgaui.com	14
@@ -139891,7 +139894,7 @@ tamedparrotsfarm.co.uk	tamedparrotsfarm	6
 tameezsports.com	Tameez Sports	6
 tamegyfootwear.com	Tamegy Footwear	6
 tamesidetowbars.co.uk	Tameside Towbars & Roofracks	4
-tameson.com	tameson.com	14
+tameson.com	tameson.com	1
 tamex.mx	tamex.mx	14
 tamgannon.com	Tam Gannon	6
 tamiema-and-co.myshopify.com	Tamiema & Co.	10
