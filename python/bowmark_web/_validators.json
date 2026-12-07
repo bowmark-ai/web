@@ -1,5 +1,5 @@
 {
-  "version": "f211d0ed3af597b36e680f139065b58ffd6acb3676af76eca7348efd977029b9",
+  "version": "0e0ff26eae2abcb1691c4d5636d7d3c54e1523a70d42067cd675d75f68441cb4",
   "units": {
     "address_validation": {
       "defs": {
@@ -74913,8 +74913,8 @@
         ]
       },
       "digests": {
-        "listLocations": "d41bae013a344c37",
-        "getLocation": "84e8e7edb96ce6c9"
+        "listLocations": "64289d12529c426f",
+        "getLocation": "16c7f3b4402679f0"
       }
     },
     "providers.expedia": {
@@ -104269,6 +104269,61 @@
           }
         ],
         "listPlans": [],
+        "listHubTitles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "hub",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getLiveTvPlan": [],
+        "listGuideArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getGuideArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "slug",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listNetworkTitles": [
           {
             "name": "args",
@@ -104289,15 +104344,19 @@
         ]
       },
       "digests": {
-        "searchTitles": "61695905fe0ab28d",
-        "getSeries": "646456eccbce43ac",
-        "getMovie": "646456eccbce43ac",
-        "listEpisodes": "a6e10c57abe6d334",
-        "listGenres": "9e21cd103ae7abe8",
-        "listNetworks": "a6b05a08ce535caf",
-        "listGenreTitles": "d5912d7eb82c2826",
-        "listPlans": "dd196c578a4fa3f5",
-        "listNetworkTitles": "2b1823b95decbd48"
+        "searchTitles": "19f55ff02a8f3033",
+        "getSeries": "9c6433236b1cea1f",
+        "getMovie": "9c6433236b1cea1f",
+        "listEpisodes": "0508adcabc29082a",
+        "listGenres": "f1003be769e182f0",
+        "listNetworks": "b22023395333ee60",
+        "listGenreTitles": "4b7cf261fce75a6c",
+        "listPlans": "bc3af8fb9e3d6227",
+        "listHubTitles": "addaee157f88fb9b",
+        "getLiveTvPlan": "2438f700ec9812a7",
+        "listGuideArticles": "f8c8f86cd9493f78",
+        "getGuideArticle": "492e84074cedf296",
+        "listNetworkTitles": "e0e9ac2d075c1265"
       }
     },
     "providers.humana_directory": {
@@ -162832,6 +162891,46 @@
         "searchInsiderGuides": "ab45fd0e6fb68a39"
       }
     },
+    "providers.politico": {
+      "defs": {
+        "ListHeadlinesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "feed",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listHeadlines": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListHeadlinesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listFeeds": []
+      },
+      "digests": {
+        "listHeadlines": "a37f4ad889659916",
+        "listFeeds": "da2068fd8a04c602"
+      }
+    },
     "providers.polymarket": {
       "defs": {},
       "functions": {
@@ -209897,7 +209996,32 @@
             "optional": false
           }
         ],
+        "searchEvents": [
+          {
+            "name": "businessSlug",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
         "getAccolades": [
+          {
+            "name": "slug",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getBusinessFaqs": [
           {
             "name": "slug",
             "schema": {
@@ -209918,16 +210042,18 @@
         ]
       },
       "digests": {
-        "findBusiness": "cd8616c92d20c507",
-        "getBusiness": "dd4ae40e28b3f19d",
-        "listExperiences": "90f9c97d5cbfc20a",
-        "getExperience": "d6464980e2a414f2",
-        "getAvailableDates": "8d91b1f24f0642a1",
-        "getAvailableTimes": "a2242ac120bfc5de",
-        "searchVenueTimes": "7b15dd10a7f6b8a9",
-        "getAccolades": "6e9d5a241a2da3af",
-        "listCities": "2af4e6e630303f6f",
-        "searchBusinesses": "a3c76769790ab264"
+        "findBusiness": "ab3e182690cb5532",
+        "getBusiness": "92d35caf70876dd4",
+        "listExperiences": "4129e4d961b149b6",
+        "getExperience": "a9a90d55a80b1494",
+        "getAvailableDates": "9fb81bc49c704ccd",
+        "getAvailableTimes": "a38e59ac15a75060",
+        "searchVenueTimes": "cca135a268ed6499",
+        "searchEvents": "a8be1bb372613ce0",
+        "getAccolades": "86be7896ec19cf78",
+        "getBusinessFaqs": "f577a66eb1f2f9c9",
+        "listCities": "933fee33848c7ffe",
+        "searchBusinesses": "9ce13ab6808a34c7"
       }
     },
     "providers.tokstok": {
@@ -231705,6 +231831,55 @@
             "optional": false
           }
         ],
+        "getStationHistoryRange": [
+          {
+            "name": "stationId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "from",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "to",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "units",
+                  "schema": {
+                    "k": "ref",
+                    "name": "WundergroundUnits"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getStationInfo": [
+          {
+            "name": "stationId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
         "getAirportHistory": [
           {
             "name": "airport",
@@ -231902,6 +232077,24 @@
             "optional": false
           }
         ],
+        "listCat6Articles": [
+          {
+            "name": "options",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getAlmanac": [
           {
             "name": "place",
@@ -231956,22 +232149,25 @@
         ]
       },
       "digests": {
-        "searchLocations": "a077722a40d9fbde",
-        "findNearbyStations": "2fec2a6871f03b48",
-        "getStationConditions": "596352466511591b",
-        "getStationHistory": "1c81747f3979bb9a",
-        "getStationRecentDays": "072b001d6e7dc8b9",
-        "getAirportHistory": "59c9e5f349c5c43c",
-        "getForecast": "40d4dc272d6e377b",
-        "getCurrentConditions": "b66996d646498fef",
-        "getHourlyForecast": "c6e6b8d8e696ba1d",
-        "getWeatherAlerts": "357b3b3b06927ffa",
-        "getAirportHistoryRange": "b7bc826c0436c13e",
-        "getAirQuality": "41ebac99f75d8d02",
-        "getPrecipitationForecast": "3e678c513716aafd",
-        "getAlmanac": "6531da121459361b",
-        "signup": "31a923c8d3974a62",
-        "confirmSignup": "2ec60f9cfaec8b1c"
+        "searchLocations": "fb0cee86dd8a90b4",
+        "findNearbyStations": "ad162b98c4ed9bb6",
+        "getStationConditions": "453426990bb3a4cc",
+        "getStationHistory": "a81d280dd16e5280",
+        "getStationRecentDays": "9da1d6a08bf1fc5f",
+        "getStationHistoryRange": "9a7ae8ba7aeda704",
+        "getStationInfo": "5cb262a7d3121f8c",
+        "getAirportHistory": "daafc5874576657a",
+        "getForecast": "f07f4eade71ec99a",
+        "getCurrentConditions": "1a218fa2460121df",
+        "getHourlyForecast": "6deba3547b0acb2d",
+        "getWeatherAlerts": "589b0163352115b0",
+        "getAirportHistoryRange": "0aa3bc0785db9e25",
+        "getAirQuality": "e69b2c7c445e4fb6",
+        "getPrecipitationForecast": "1b3dee95b77f37f5",
+        "listCat6Articles": "46197ba52ec50dee",
+        "getAlmanac": "51e05705052b65d0",
+        "signup": "9d2d637e4e014a66",
+        "confirmSignup": "5674e80cadb83b0d"
       }
     },
     "providers.x": {

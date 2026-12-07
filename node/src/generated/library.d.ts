@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: f211d0ed3af597b36e680f139065b58ffd6acb3676af76eca7348efd977029b9
-// 103 capabilities, 1107 providers, 7055 typed functions, 20 refused.
+// Manifest version: 0e0ff26eae2abcb1691c4d5636d7d3c54e1523a70d42067cd675d75f68441cb4
+// 103 capabilities, 1108 providers, 7066 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -54927,10 +54927,12 @@ interface ExhaleLocationSummary {
   slug: string; // e.g. "midtown-atlanta"
   name: string; // e.g. "Midtown Atlanta"
   url: string;
-  address: string | null;
-  phone: string | null;
-  latitude: number | null;
-  longitude: number | null;
+  address: string | null; // null only when that location's page failed; warnings names it
+}
+
+interface ExhaleLocationList {
+  locations: ExhaleLocationSummary[];
+  warnings: string[]; // one per location whose page failed after a retry, e.g. "Midtown Atlanta (…/atlanta/): HTTP 503"; [] = every address came back
 }
 
 interface ExhaleLocation extends ExhaleLocationSummary {
@@ -54952,9 +54954,10 @@ interface GetLocationArgs {
   interface Unit {
     /**
      * Lists every physical exhale spa location — name and street address — off the site's own
-     * location list. The site no longer publishes phone numbers or coordinates.
+     * location list. A location whose page failed is still listed with address null, and warnings
+     * names it. The site no longer publishes phone numbers or coordinates.
      */
-    listLocations(): Promise<ExhaleLocationSummary[]>;
+    listLocations(): Promise<ExhaleLocationList>;
 
     /**
      * Resolves one exhale spa location from a slug or free text ("midtown atlanta") and reads its
@@ -75705,6 +75708,39 @@ interface huluPlan {
   badge: string | null;
 }
 
+interface huluHubList {
+  hub: string;
+  url: string;
+  collections: huluHubCollection[];
+}
+
+interface huluLiveChannelPlan {
+  url: string;
+  headline: string | null;
+  tabs: huluPlanTab[];
+  features: string[]; // feature rows of the default plan tab
+  channels: string[]; // channel names from the page's logo wall
+}
+
+interface huluGuideList {
+  total: number;
+  articles: huluGuideEntry[];
+}
+
+interface huluGuideEntry {
+  slug: string;
+  name: string; // derived from the slug
+  url: string;
+}
+
+interface huluGuideArticle {
+  slug: string;
+  url: string;
+  title: string;
+  published: string | null; // the page's publish-date text, as shown
+  paragraphs: string[];
+}
+
   /**
    * Hulu streaming: search the catalog, read series, movies, episodes, genres, networks and plan
    * prices; the caller's watchlist and profiles.
@@ -75757,6 +75793,30 @@ interface huluPlan {
      * Disney+ bundles) with its plans and monthly price text.
      */
     listPlans(): Promise<huluPlanList>;
+
+    /**
+     * The collections and titles on a Hulu browse hub (tv, movies, originals, kids), grouped by
+     * the page's own rows. Takes a hub name.
+     */
+    listHubTitles(args: {hub?: string}): Promise<huluHubList>;
+
+    /**
+     * Hulu + Live TV from its public page: the plan tabs with monthly price text, the feature
+     * rows, and the channel names on the logo wall.
+     */
+    getLiveTvPlan(): Promise<huluLiveChannelPlan>;
+
+    /**
+     * Hulu's editorial guide articles (what to watch, release schedules) from the guides sitemap:
+     * slug, name derived from the slug, and URL. Feed a slug to getGuideArticle.
+     */
+    listGuideArticles(args: {limit?: number}): Promise<huluGuideList>;
+
+    /**
+     * One Hulu guide article: title, publish date text and its body paragraphs and headings. Takes
+     * a slug from listGuideArticles.
+     */
+    getGuideArticle(args: {slug: string}): Promise<huluGuideArticle>;
 
     /**
      * The series and movies on a Hulu network page, grouped by the page's own tabs. Takes a
@@ -114411,6 +114471,50 @@ interface PointsYeahGuideArgs {
   }
 }
 
+declare namespace BowmarkProvider_politico {
+  // ── POLITICO — the unit's own declarations, verbatim ──
+interface politicoRow {
+  id: string;
+}
+
+interface PoliticoHeadline {
+  title: string;
+  url: string;
+  author: string | null;
+  published: string | null; // ISO-like, from the feed
+  summary: string | null;
+  categories: string[];
+  image: string | null;
+}
+
+interface PoliticoFeed {
+  slug: string;
+  title: string;
+  url: string;
+}
+
+interface ListHeadlinesArgs {
+  feed?: string; // A slug from listFeeds. Default "politics-news".
+  limit?: number; // How many headlines, default 30 (a feed carries 30).
+}
+
+  /**
+   * POLITICO political news: latest headlines by section and RSS feed, articles, site search,
+   * Playbook and other newsletter issues, live-update blogs, authors, tags, polls, podcasts and
+   * video; the caller's newsletter subscriptions and account.
+   */
+  interface Unit {
+    /**
+     * Latest headlines from a POLITICO RSS feed (politics-news by default; slugs from listFeeds):
+     * title, link, author, date, summary, categories.
+     */
+    listHeadlines(args: ListHeadlinesArgs): Promise<{ feed: string; title: string | null; headlines: PoliticoHeadline[] }>;
+
+    /** Lists the RSS feeds rss.politico.com publishes, with the slug listHeadlines takes. */
+    listFeeds(): Promise<{ feeds: PoliticoFeed[] }>;
+  }
+}
+
 declare namespace BowmarkProvider_polymarket {
   // ── Polymarket — the unit's own declarations, verbatim ──
 interface polymarketMarket {
@@ -146087,6 +146191,12 @@ interface TockAccolade {
   rating: number | null; // stars, rank or rating; null when none
 }
 
+interface TockFaq {
+  id: number;
+  question: string;
+  answer: string; // a section heading row carries "." as its answer
+}
+
 interface TockCity {
   id: number;
   slug: string;
@@ -146151,10 +146261,23 @@ interface TockCity {
     searchVenueTimes(businessSlug: string, date: string, partySize: number): Promise<{ experienceId: number /* the id listExperiences returns */; time: string /* venue-local 24-hour HH:MM */; partySize: number; priceCents: number /* per guest, in cents; 0 when the slot shows none */ }[]>;
 
     /**
+     * Ticketed one-off events a Tock venue lists (movie nights, dinners, benefits) with price and
+     * sold-out state, for a business slug and an optional text filter, e.g. ("bogle", "movie").
+     * Empty means the venue lists none.
+     */
+    searchEvents(businessSlug: string, query: string): Promise<TockExperience[]>;
+
+    /**
      * Awards a Tock venue lists — Michelin, World's 50 Best, James Beard — as { accolade, year,
      * rating }, for a business slug, e.g. "alinea". Empty means the venue lists none.
      */
     getAccolades(slug: string): Promise<TockAccolade[]>;
+
+    /**
+     * The questions and answers a Tock venue publishes on its page, as { id, question, answer },
+     * for a business slug, e.g. "alinea". Empty means the venue lists none.
+     */
+    getBusinessFaqs(slug: string): Promise<TockFaq[]>;
 
     /**
      * Every city or metro area where Tock has active venues, with venue count and time zone, most
@@ -160458,6 +160581,27 @@ interface WundergroundRecentDays {
   days: WundergroundStationReading[];
 }
 
+interface WundergroundStationRange {
+  stationId: string;
+  from: string;
+  to: string;
+  units: WundergroundUnits;
+  days: WundergroundStationReading[];
+}
+
+interface WundergroundStationInfo {
+  stationId: string;
+  neighborhood: string | null;
+  country: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  elevationMeters: number | null;
+  softwareType: string | null;
+  lastReportedAt: string | null;
+  online: boolean;
+  dashboardUrl: string;
+}
+
 interface WundergroundAirportDay {
   airport: string;
   name: string | null;
@@ -160564,6 +160708,13 @@ interface WundergroundAlmanac {
   recordPeriodYears: number | null;
 }
 
+interface WundergroundCat6Articles {
+  page: number;
+  count: number;
+  nextPage: boolean;
+  articles: { slug: string /* pass to getCat6Article */; title: string; section: string | null; author: string | null; publishedAt: string | null /* ISO 8601 */; url: string }[];
+}
+
 interface WundergroundHourly {
   place: string | null;
   latitude: number;
@@ -160633,6 +160784,22 @@ interface WundergroundAlerts {
     getStationRecentDays(stationId: string, options: WundergroundUnitsOption): Promise<WundergroundRecentDays>;
 
     /**
+     * Daily summaries for one personal weather station over a custom range of up to 31 days — e.g.
+     * `getStationHistoryRange("KCASANFR2022", { from: "2026-11-01", to: "2026-11-30" })` — each
+     * day's high/low/average temperature, dew point, humidity, wind, gust, pressure and
+     * precipitation total, oldest first. Units default to imperial.
+     */
+    getStationHistoryRange(stationId: string, options: {from: string /* "YYYY-MM-DD" */, to?: string /* "YYYY-MM-DD", default from; at most 31 days */, units?: WundergroundUnits}): Promise<WundergroundStationRange>;
+
+    /**
+     * A personal weather station's profile — the dashboard header — e.g.
+     * `getStationInfo("KCASANFR2022")`: its neighbourhood, country, coordinates, elevation in
+     * metres, software type, when it last reported and whether it is online (reported within the
+     * hour), with its dashboard URL.
+     */
+    getStationInfo(stationId: string): Promise<WundergroundStationInfo>;
+
+    /**
      * Weather Underground's historical weather for an airport on one past day — e.g.
      * `getAirportHistory("KSFO", { date: "2026-12-01" })` or `getAirportHistory("Denver", { date:
      * "2025-07-04" })` (a place resolves to its airport) — the wunderground.com/history/daily
@@ -160699,6 +160866,14 @@ interface WundergroundAlerts {
      * (`none`, `rain`, `snow`), rate and chance. Units default to imperial.
      */
     getPrecipitationForecast(place: WundergroundPlace, options: WundergroundUnitsOption): Promise<WundergroundPrecipitation>;
+
+    /**
+     * Weather Underground's Category 6 blog, newest first — e.g. `listCat6Articles()` or
+     * `listCat6Articles({ page: 2 })`: 12 articles a page, each with its slug (pass it to
+     * getCat6Article), title, section, author and publish date. `nextPage` says whether a later
+     * page exists.
+     */
+    listCat6Articles(options: {page?: number /* 1 = newest 12 articles; 2 = the next 12, and so on */}): Promise<WundergroundCat6Articles>;
 
     /**
      * The almanac for a place and calendar day — e.g. `getAlmanac("Chicago", { date: "12-25" })`
@@ -641510,6 +641685,7 @@ interface BowmarkProviders {
   platform_claude_com: BowmarkProvider_platform_claude_com.Unit;
   pointme: BowmarkProvider_pointme.Unit;
   pointsyeah: BowmarkProvider_pointsyeah.Unit;
+  politico: BowmarkProvider_politico.Unit;
   polymarket: BowmarkProvider_polymarket.Unit;
   polytex: BowmarkProvider_polytex.Unit;
   poshmark: BowmarkProvider_poshmark.Unit;

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: f211d0ed3af597b36e680f139065b58ffd6acb3676af76eca7348efd977029b9
-# 103 capabilities, 1107 providers, 7027 typed functions, 20 refused.
+# Manifest version: 0e0ff26eae2abcb1691c4d5636d7d3c54e1523a70d42067cd675d75f68441cb4
+# 103 capabilities, 1108 providers, 7038 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -35991,14 +35991,15 @@ class Prv_executivehomecare_ExecutivehomecareOffice_Out(TypedDict):
     streetAddress: str | None
     contactUrl: str | None
 
+class Prv_exhalespa_ExhaleLocationList_Out(TypedDict):
+    locations: list[Prv_exhalespa_ExhaleLocationSummary_Out]
+    warnings: list[str]
+
 class Prv_exhalespa_ExhaleLocationSummary_Out(TypedDict):
     slug: str
     name: str
     url: str
     address: str | None
-    phone: str | None
-    latitude: float | None
-    longitude: float | None
 
 class Prv_exhalespa_GetLocationArgs_In(TypedDict):
     location: str
@@ -36008,9 +36009,6 @@ class Prv_exhalespa_ExhaleLocation_Out(TypedDict):
     name: str
     url: str
     address: str | None
-    phone: str | None
-    latitude: float | None
-    longitude: float | None
     description: str | None
     hours: Mapping[str, list[str]]
     mindbodyStudioId: str | None
@@ -49358,6 +49356,43 @@ class Prv_hulu_huluPlan_Out(TypedDict):
     name: str
     price: str | None
     badge: str | None
+
+class Prv_hulu_listHubTitles_args_In(TypedDict):
+    hub: NotRequired[str]
+
+class Prv_hulu_huluHubList_Out(TypedDict):
+    hub: str
+    url: str
+    collections: list[Prv_hulu_huluHubCollection_Out]
+
+class Prv_hulu_huluLiveChannelPlan_Out(TypedDict):
+    url: str
+    headline: str | None
+    tabs: list[Prv_hulu_huluPlanTab_Out]
+    features: list[str]
+    channels: list[str]
+
+class Prv_hulu_listGuideArticles_args_In(TypedDict):
+    limit: NotRequired[float]
+
+class Prv_hulu_huluGuideList_Out(TypedDict):
+    total: float
+    articles: list[Prv_hulu_huluGuideEntry_Out]
+
+class Prv_hulu_huluGuideEntry_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+
+class Prv_hulu_getGuideArticle_args_In(TypedDict):
+    slug: str
+
+class Prv_hulu_huluGuideArticle_Out(TypedDict):
+    slug: str
+    url: str
+    title: str
+    published: str | None
+    paragraphs: list[str]
 
 class Prv_hulu_listNetworkTitles_args_In(TypedDict):
     network: str
@@ -74874,6 +74909,32 @@ class Prv_pointsyeah_PointsYeahGuide_Out(TypedDict):
     teaser: str | None
     url: str
 
+class Prv_politico_ListHeadlinesArgs_In(TypedDict):
+    feed: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_politico_listHeadlines_return_Out(TypedDict):
+    feed: str
+    title: str | None
+    headlines: list[Prv_politico_PoliticoHeadline_Out]
+
+class Prv_politico_PoliticoHeadline_Out(TypedDict):
+    title: str
+    url: str
+    author: str | None
+    published: str | None
+    summary: str | None
+    categories: list[str]
+    image: str | None
+
+class Prv_politico_listFeeds_return_Out(TypedDict):
+    feeds: list[Prv_politico_PoliticoFeed_Out]
+
+class Prv_politico_PoliticoFeed_Out(TypedDict):
+    slug: str
+    title: str
+    url: str
+
 class Prv_polymarket_polymarketMarket_Out(TypedDict):
     slug: str
     question: str
@@ -96465,6 +96526,11 @@ class Prv_tock_TockAccolade_Out(TypedDict):
     year: str
     rating: float | None
 
+class Prv_tock_TockFaq_Out(TypedDict):
+    id: float
+    question: str
+    answer: str
+
 class Prv_tock_TockCity_Out(TypedDict):
     id: float
     slug: str
@@ -106261,6 +106327,38 @@ class Prv_wunderground_WundergroundRecentDays_Out(TypedDict):
     units: Literal["imperial"] | Literal["metric"]
     days: list[Prv_wunderground_WundergroundStationReading_Out]
 
+Prv_wunderground_getStationHistoryRange_options_In = TypedDict(
+    "Prv_wunderground_getStationHistoryRange_options_In",
+    {
+    "from": str,
+    "to": NotRequired[str],
+    "units": NotRequired[Literal["imperial"] | Literal["metric"]],
+    },
+)
+
+Prv_wunderground_WundergroundStationRange_Out = TypedDict(
+    "Prv_wunderground_WundergroundStationRange_Out",
+    {
+    "stationId": str,
+    "from": str,
+    "to": str,
+    "units": Literal["imperial"] | Literal["metric"],
+    "days": list[Prv_wunderground_WundergroundStationReading_Out],
+    },
+)
+
+class Prv_wunderground_WundergroundStationInfo_Out(TypedDict):
+    stationId: str
+    neighborhood: str | None
+    country: str | None
+    latitude: float | None
+    longitude: float | None
+    elevationMeters: float | None
+    softwareType: str | None
+    lastReportedAt: str | None
+    online: bool
+    dashboardUrl: str
+
 class Prv_wunderground_getAirportHistory_options_In(TypedDict):
     date: str
     units: NotRequired[Literal["imperial"] | Literal["metric"]]
@@ -106490,6 +106588,23 @@ class Prv_wunderground_WundergroundPrecipitation_Out_intervals_item_Out(TypedDic
     chance: float | None
     conditions: str | None
     temperature: float | None
+
+class Prv_wunderground_listCat6Articles_options_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_wunderground_WundergroundCat6Articles_Out(TypedDict):
+    page: float
+    count: float
+    nextPage: bool
+    articles: list[Prv_wunderground_WundergroundCat6Articles_Out_articles_item_Out]
+
+class Prv_wunderground_WundergroundCat6Articles_Out_articles_item_Out(TypedDict):
+    slug: str
+    title: str
+    section: str | None
+    author: str | None
+    publishedAt: str | None
+    url: str
 
 class Prv_wunderground_getAlmanac_options_In(TypedDict):
     date: NotRequired[str]
@@ -128500,9 +128615,10 @@ class Prv_exhalespa(Protocol):
     Rung 6, no browser.
     """
 
-    async def listLocations(self, /) -> list[Prv_exhalespa_ExhaleLocationSummary_Out]:
+    async def listLocations(self, /) -> Prv_exhalespa_ExhaleLocationList_Out:
         """Lists every physical exhale spa location — name and street address — off the site's own
-        location list. The site no longer publishes phone numbers or coordinates.
+        location list. A location whose page failed is still listed with address null, and
+        warnings names it. The site no longer publishes phone numbers or coordinates.
         """
 
     async def getLocation(self, args: Prv_exhalespa_GetLocationArgs_In, /) -> Prv_exhalespa_ExhaleLocation_Out:
@@ -135291,6 +135407,26 @@ class Prv_hulu(Protocol):
     async def listPlans(self, /) -> Prv_hulu_huluPlanList_Out:
         """Hulu's plans and bundles from the plan comparison chart: each tab (Hulu, Hulu + Live TV,
         Disney+ bundles) with its plans and monthly price text.
+        """
+
+    async def listHubTitles(self, args: Prv_hulu_listHubTitles_args_In, /) -> Prv_hulu_huluHubList_Out:
+        """The collections and titles on a Hulu browse hub (tv, movies, originals, kids), grouped
+        by the page's own rows. Takes a hub name.
+        """
+
+    async def getLiveTvPlan(self, /) -> Prv_hulu_huluLiveChannelPlan_Out:
+        """Hulu + Live TV from its public page: the plan tabs with monthly price text, the feature
+        rows, and the channel names on the logo wall.
+        """
+
+    async def listGuideArticles(self, args: Prv_hulu_listGuideArticles_args_In, /) -> Prv_hulu_huluGuideList_Out:
+        """Hulu's editorial guide articles (what to watch, release schedules) from the guides
+        sitemap: slug, name derived from the slug, and URL. Feed a slug to getGuideArticle.
+        """
+
+    async def getGuideArticle(self, args: Prv_hulu_getGuideArticle_args_In, /) -> Prv_hulu_huluGuideArticle_Out:
+        """One Hulu guide article: title, publish date text and its body paragraphs and headings.
+        Takes a slug from listGuideArticles.
         """
 
     async def listNetworkTitles(self, args: Prv_hulu_listNetworkTitles_args_In, /) -> Prv_hulu_huluNetworkTitles_Out:
@@ -147857,6 +147993,20 @@ class Prv_pointsyeah(Protocol):
         teaser and link.
         """
 
+class Prv_politico(Protocol):
+    """POLITICO political news: latest headlines by section and RSS feed, articles, site
+    search, Playbook and other newsletter issues, live-update blogs, authors, tags, polls,
+    podcasts and video; the caller's newsletter subscriptions and account.
+    """
+
+    async def listHeadlines(self, args: Prv_politico_ListHeadlinesArgs_In, /) -> Prv_politico_listHeadlines_return_Out:
+        """Latest headlines from a POLITICO RSS feed (politics-news by default; slugs from
+        listFeeds): title, link, author, date, summary, categories.
+        """
+
+    async def listFeeds(self, /) -> Prv_politico_listFeeds_return_Out:
+        """Lists the RSS feeds rss.politico.com publishes, with the slug listHeadlines takes."""
+
 class Prv_polymarket(Protocol):
     """Polymarket's own prediction markets — search by keyword or browse the newest, and read
     one market's question, live outcome prices, volume and status by slug.
@@ -157992,9 +158142,20 @@ class Prv_tock(Protocol):
         is open that day for that party size.
         """
 
+    async def searchEvents(self, businessSlug: str, query: str, /) -> list[Prv_tock_TockExperience_Out]:
+        """Ticketed one-off events a Tock venue lists (movie nights, dinners, benefits) with price
+        and sold-out state, for a business slug and an optional text filter, e.g. ("bogle",
+        "movie"). Empty means the venue lists none.
+        """
+
     async def getAccolades(self, slug: str, /) -> list[Prv_tock_TockAccolade_Out]:
         """Awards a Tock venue lists — Michelin, World's 50 Best, James Beard — as { accolade,
         year, rating }, for a business slug, e.g. "alinea". Empty means the venue lists none.
+        """
+
+    async def getBusinessFaqs(self, slug: str, /) -> list[Prv_tock_TockFaq_Out]:
+        """The questions and answers a Tock venue publishes on its page, as { id, question, answer
+        }, for a business slug, e.g. "alinea". Empty means the venue lists none.
         """
 
     async def listCities(self, /) -> list[Prv_tock_TockCity_Out]:
@@ -162917,6 +163078,20 @@ class Prv_wunderground(Protocol):
         dashboard's summary table shows.
         """
 
+    async def getStationHistoryRange(self, stationId: str, options: Prv_wunderground_getStationHistoryRange_options_In, /) -> Prv_wunderground_WundergroundStationRange_Out:
+        """Daily summaries for one personal weather station over a custom range of up to 31 days —
+        e.g. `getStationHistoryRange("KCASANFR2022", { from: "2026-11-01", to: "2026-11-30" })`
+        — each day's high/low/average temperature, dew point, humidity, wind, gust, pressure and
+        precipitation total, oldest first. Units default to imperial.
+        """
+
+    async def getStationInfo(self, stationId: str, /) -> Prv_wunderground_WundergroundStationInfo_Out:
+        """A personal weather station's profile — the dashboard header — e.g.
+        `getStationInfo("KCASANFR2022")`: its neighbourhood, country, coordinates, elevation in
+        metres, software type, when it last reported and whether it is online (reported within
+        the hour), with its dashboard URL.
+        """
+
     async def getAirportHistory(self, airport: str, options: Prv_wunderground_getAirportHistory_options_In, /) -> Prv_wunderground_WundergroundAirportDay_Out:
         """Weather Underground's historical weather for an airport on one past day — e.g.
         `getAirportHistory("KSFO", { date: "2026-12-01" })` or `getAirportHistory("Denver", {
@@ -162977,6 +163152,13 @@ class Prv_wunderground(Protocol):
         `getPrecipitationForecast("Portland, OR")`: a plain `summary` of whether rain or snow is
         expected in the next ~7 hours, when it starts and stops, and per 15-minute interval the
         type (`none`, `rain`, `snow`), rate and chance. Units default to imperial.
+        """
+
+    async def listCat6Articles(self, options: Prv_wunderground_listCat6Articles_options_In, /) -> Prv_wunderground_WundergroundCat6Articles_Out:
+        """Weather Underground's Category 6 blog, newest first — e.g. `listCat6Articles()` or
+        `listCat6Articles({ page: 2 })`: 12 articles a page, each with its slug (pass it to
+        getCat6Article), title, section, author and publish date. `nextPage` says whether a
+        later page exists.
         """
 
     async def getAlmanac(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_getAlmanac_options_In, /) -> Prv_wunderground_WundergroundAlmanac_Out:
@@ -165769,6 +165951,7 @@ class BowmarkProviders(Protocol):
     platform_claude_com: Prv_platform_claude_com
     pointme: Prv_pointme
     pointsyeah: Prv_pointsyeah
+    politico: Prv_politico
     polymarket: Prv_polymarket
     polytex: Prv_polytex
     poshmark: Prv_poshmark
