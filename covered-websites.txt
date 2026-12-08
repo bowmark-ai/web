@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 157,203 sites, generated 2026-12-08.
+# Every website Bowmark covers: 157,201 sites, generated 2026-12-08.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -52540,7 +52540,7 @@ baristashop.co.uk	baristashop.co.uk	1
 baristaunderground.com	baristaunderground.com	14
 baristawarehouse.com.au	baristawarehouse.com.au	14
 barje.myshopify.com	Barje	10
-bark.co	bark.co	1
+bark.co	bark.co	14
 barkandbanter.com	Bark and Banter	6
 barkastore.com	barkastore.com	10
 barkaways.myshopify.com	Barkaways	10
@@ -58994,7 +58994,7 @@ buzzardreptile.co.uk	Buzzard Reptile & Aquatics	6
 buzzazi.com	buzzazi.com	14
 buzzbarstore.com	BUZZ BAR DISPOSABLE	6
 buzzbug1.myshopify.com	Buzzbug VW Parts	10
-buzzfeed.com	BuzzFeed	14
+buzzfeed.com	BuzzFeed	15
 buzzing-with-bonita-the-bumble-bee.myshopify.com	Buzzing with Bonita The Bumble Bee !!	10
 buzzly.art	buzzly.art	10
 buzzs-boards.myshopify.com	Buzz's Boards	10
@@ -60716,7 +60716,6 @@ cartoleriavarzi.com	cartoleriavarzi.com	16
 cartooncollections.myshopify.com	CartoonStock	10
 cartoonsfordemocracy.myshopify.com	Cartoons for Democracy	10
 cartop.myshopify.com	CarTop	10
-cartouchefashion.com	cartouchefashion.com	16
 cartouchescertifiees.com	cartouchescertifiees.com	16
 cartoys.com	cartoys.com	14
 cartpathfarm.myshopify.com	Cart Path Farm Honey	10
@@ -62439,7 +62438,6 @@ chicknlegs.com	chicknlegs.com	16
 chicks-and-caboodles.myshopify.com	Chicks and Caboodles	10
 chicks-flock-to-guac.myshopify.com	Chicks Flock To Guac	8
 chickswithtriggers.myshopify.com	Chicks With Triggers	10
-chiclara.com	chiclara.com	14
 chiclittlehaven.com	Chic Little Haven UK	6
 chiclody.com	chiclody.com	1
 chicme.com	chicme.com	14
@@ -64085,7 +64083,6 @@ cocomelody.com	cocomelody.com	14
 cocomelouie.myshopify.com	Coco Me Louie	10
 coconania.com	Coconania Online Toys and Action Figure Store	6
 coconut-lane.com	coconut-lane.com	14
-coconutcases.com	coconutcases.com	14
 coconutpaddles.myshopify.com	Coconut Paddles	10
 cocoon-by-elizabeth-geisler.myshopify.com	Cocoon by Elizabeth Geisler	10
 cocoon.pk	cocoon.pk	14
@@ -101578,6 +101575,7 @@ ll-co-therapeutics.myshopify.com	LL & Co. Therapeutics	10
 llama4x4.com	LLama 4x4	6
 llandafflaminates.co.uk	Llandaff Laminates LTD	6
 llandow.myshopify.com	Llandow Circuit Official Merchandise	10
+llbean.com	L.L.Bean	2
 llbmm.myshopify.com	lisaleighsbootlegmicheladamix	10
 llbrewco.myshopify.com	Lower Left Brewing	10
 llddiamonds.myshopify.com	Leviev	10
@@ -109825,7 +109823,6 @@ ms.codes	ms.codes	14
 ms.gov	Mississippi Secretary of State — Administrative Code	2
 ms.now	MS NOW	2
 ms1uny-f2.myshopify.com	Snunny Outdoor Gear	10
-msam.com.br	msam.com.br	5
 msb-galabau-werkzeuge.myshopify.com	MSB-Werkzeuge	10
 msbling.myshopify.com	Ms. Bling	10
 msbrownjewelers.com	M.S. Brown Jewelers	6
@@ -130376,6 +130373,7 @@ seforimdeals.com	seforimdeals.com	14
 segafredo.co.nz	Segafredo Zanetti New Zealand	6
 segers.com	segers.com	14
 segle.es	segle.es	14
+segmara.com	segmara.com	21
 segoexperience.com	segoexperience.com	1
 segroup.com.ph	SEGroup	6
 segurohealthandsafety.co.uk	Seguro H&S Management	6
@@ -148131,6 +148129,7 @@ uaepets.com	UAEpets	6
 uaestore.com	UAESTORE	6
 uaetechdubai.ae	Berjaya Electronics Trading LLC	6
 uaevalves.com	UAE Valves	6
+uallsolutions.com.br	uallsolutions.com.br	5
 uandcojewelry.myshopify.com	U&co.	10
 uandf.co.in	uandf.co.in	14
 uapis.cn	uapis.cn	115
@@ -150005,7 +150004,6 @@ vatrerpower.com	vatrerpower.com	14
 vatsntecnic.com	VatsnTecnic	6
 vattutaubien.vn	Vật Tư Tàu Biển	6
 vault.lk	Supplement Vault.Lk	10
-vaulteksafe.com	vaulteksafe.com	14
 vaultice.myshopify.com	Vault Ice	10
 vaultroom.shop	vaultroom.shop	14
 vaultx.com	vaultx.com	14

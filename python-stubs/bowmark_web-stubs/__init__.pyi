@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 24ba56771b7bd9e55e1c946ee7b0ed15ec1e7e17526173c53ff8693f5b28ac9b
-# 103 capabilities, 1119 providers, 7106 typed functions, 20 refused.
+# Manifest version: 465a79f4c05fb96e7be4907dd990eb1f090dad24cb261e0614f3bfb5df5081c6
+# 103 capabilities, 1120 providers, 7109 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -17799,6 +17799,18 @@ class Prv_buzzfeed_BuzzfeedPostItem_Out(TypedDict):
     productName: str | None
     price: str | None
     link: str | None
+
+class Prv_buzzfeed_BuzzfeedCommentList_Out(TypedDict):
+    total: float
+    comments: list[Prv_buzzfeed_BuzzfeedCommentList_Out_comments_item_Out]
+    complete: bool
+
+class Prv_buzzfeed_BuzzfeedCommentList_Out_comments_item_Out(TypedDict):
+    author: str | None
+    text: str
+    postedAt: str | None
+    upvotes: float | None
+    downvotes: float | None
 
 class Prv_buzzfeed_BuzzfeedQuiz_Out(TypedDict):
     id: str
@@ -59663,6 +59675,50 @@ class Prv_littlewordsproject_LittleWordsProjectCheckoutLink_Out(TypedDict):
     url: str
     variant: Prv_littlewordsproject_LittleWordsProjectVariant_Out
     product: Prv_littlewordsproject_LittleWordsProjectProduct_Out
+
+class Prv_llbean_llbeanProductPage_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    description: str | None
+    price: float | None
+    priceMax: float | None
+    currency: str | None
+    availability: str | None
+    colors: list[str]
+    sizes: list[str]
+    material: str | None
+    rating: float | None
+    reviewCount: float | None
+    images: list[str]
+
+class Prv_llbean_llbeanSearchQuery_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_llbean_llbeanSearchResult_Out(TypedDict):
+    query: str
+    totalCount: float
+    page: float
+    pageSize: float
+    products: list[Prv_llbean_llbeanProduct_Out]
+
+class Prv_llbean_llbeanProduct_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    price: float | None
+    maxPrice: float | None
+    fullPrice: float | None
+    onSale: bool
+    rating: float | None
+    reviewCount: float
+    color: str | None
+    colors: list[str]
+    features: list[str]
+    isNew: bool
+    image: str | None
 
 class Prv_lmstudio_lmstudioDoc_Out(TypedDict):
     url: str
@@ -120767,6 +120823,9 @@ class Prv_buzzfeed(Protocol):
     async def getPost(self, url: str, /) -> Prv_buzzfeed_BuzzfeedPost_Out:
         """Returns one BuzzFeed post in full: byline, dates, tags and every item."""
 
+    async def listComments(self, url: str, /) -> Prv_buzzfeed_BuzzfeedCommentList_Out:
+        """Returns the top comments BuzzFeed shows on a post, with the post's total count."""
+
     async def getQuiz(self, url: str, /) -> Prv_buzzfeed_BuzzfeedQuiz_Out:
         """Returns a BuzzFeed quiz's questions, answers and possible results."""
 
@@ -141932,6 +141991,27 @@ class Prv_littlewordsproject(Protocol):
         to exactly one in-stock variant, or if the word fails the product's own min/max-length
         or allowed-character rule — the error names the concrete options or the exact rule that
         failed.
+        """
+
+class Prv_llbean(Protocol):
+    """Search L.L.Bean's outdoor clothing, footwear and gear catalog by keyword, and read a
+    product page: price, sale price, colors, sizes, stock and ratings.
+    """
+
+    async def getProduct(self, product: str, /) -> Prv_llbean_llbeanProductPage_Out:
+        """Reads one L.L.Bean product page by url or id (from `search`) and returns its name,
+        description, price (range), currency, stock availability, colors, sizes, material,
+        rating, review count and image urls.
+        """
+
+    async def search(self, query: Prv_llbean_llbeanSearchQuery_In, /) -> Prv_llbean_llbeanSearchResult_Out:
+        """Searches L.L.Bean (llbean.com) for products by keyword and returns one page (48) of the
+        site's own results: name, product page `url`, current `price` / `maxPrice`, regular
+        `fullPrice`, `onSale`, star `rating` and `reviewCount`, the default `color` and every
+        colourway name, feature tags (e.g. Water-Resistant), `isNew`, and a thumbnail `image`.
+        `totalCount` is the site's own match total across all pages; pass `page` to move through
+        them. A query that matches nothing returns `products: []`; a page that answers without
+        its results THROWS rather than reporting an outage as zero hits.
         """
 
 class Prv_lmstudio(Protocol):
@@ -167313,6 +167393,7 @@ class BowmarkProviders(Protocol):
     liquiddeath: Prv_liquiddeath
     liquidspace: Prv_liquidspace
     littlewordsproject: Prv_littlewordsproject
+    llbean: Prv_llbean
     lmstudio: Prv_lmstudio
     lobehub_com: Prv_lobehub_com
     lobsters: Prv_lobsters

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 24ba56771b7bd9e55e1c946ee7b0ed15ec1e7e17526173c53ff8693f5b28ac9b
-// 7106 checked, 20 unchecked.
+// Manifest version: 465a79f4c05fb96e7be4907dd990eb1f090dad24cb261e0614f3bfb5df5081c6
+// 7109 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "24ba56771b7bd9e55e1c946ee7b0ed15ec1e7e17526173c53ff8693f5b28ac9b",
+  "version": "465a79f4c05fb96e7be4907dd990eb1f090dad24cb261e0614f3bfb5df5081c6",
   "units": {
     "address_validation": {
       "defs": {
@@ -37164,6 +37164,15 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listComments": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
         "getQuiz": [
           {
             "name": "url",
@@ -37195,20 +37204,21 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listTagPosts": "43dc9c94f94fe2d3",
-        "getAuthor": "bfa295c37d4346bc",
-        "listGames": "bde25cecb6e2a91c",
-        "listNewsletters": "1145152fdd6225ef",
-        "listVideos": "81c78cd8dbb1e462",
-        "listShoppingGuides": "d595bc4960401dfb",
-        "listQuizzes": "f13421893b24b3ee",
-        "listSectionPosts": "1943465c37bf8108",
-        "listSections": "39322c61524f32a9",
-        "listTrending": "7ea93c42ddea58fb",
-        "getPost": "f2ba957eab294d0d",
-        "getQuiz": "840b68f26764bb54",
-        "searchPosts": "659c909271eae4c7",
-        "suggestSearch": "74446eb093c9000e"
+        "listTagPosts": "dbda40f5fdbfa9e6",
+        "getAuthor": "ffbc87d40fd2d748",
+        "listGames": "77f93445d386f4ff",
+        "listNewsletters": "fa5eeb0955400891",
+        "listVideos": "f548c760aa1d92cf",
+        "listShoppingGuides": "eef8f79c9376227d",
+        "listQuizzes": "b9e104706061b461",
+        "listSectionPosts": "b76ae39663fe2528",
+        "listSections": "d1cafecac605316f",
+        "listTrending": "24c9f043e0b60653",
+        "getPost": "a4020a567ae29127",
+        "listComments": "b156d3c286b03e8b",
+        "getQuiz": "2480cf7b2746f6ee",
+        "searchPosts": "19052280d41e914f",
+        "suggestSearch": "dda9fae332ab57c4"
       }
     },
     "providers.bykoket": {
@@ -128448,6 +128458,61 @@ export const VALIDATORS: ValidatorTable = {
         "listLittleWordsProjectProducts": "209a8a9588d99fc3",
         "getLittleWordsProjectProduct": "f7189987542c99e0",
         "getLittleWordsProjectCheckoutLink": "9eddb1afe0c4de8b"
+      }
+    },
+    "providers.llbean": {
+      "defs": {
+        "llbeanSearchQuery": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getProduct": [
+          {
+            "name": "product",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "search": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "ref",
+              "name": "llbeanSearchQuery"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getProduct": "80eb3dc58a9d118f",
+        "search": "a1ee3c43a05e1bea"
       }
     },
     "providers.lmstudio": {

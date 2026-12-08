@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 24ba56771b7bd9e55e1c946ee7b0ed15ec1e7e17526173c53ff8693f5b28ac9b
-// 103 capabilities, 1119 providers, 7134 typed functions, 20 refused.
+// Manifest version: 465a79f4c05fb96e7be4907dd990eb1f090dad24cb261e0614f3bfb5df5081c6
+// 103 capabilities, 1120 providers, 7137 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -28059,6 +28059,12 @@ interface BuzzfeedVideoList {
   videos: BuzzfeedVideo[];
 }
 
+interface BuzzfeedCommentList {
+  total: number;
+  comments: { author: string | null; text: string; postedAt: string | null; upvotes: number | null; downvotes: number | null }[];
+  complete: boolean;
+}
+
   /**
    * BuzzFeed (buzzfeed.com): search posts, read articles, listicles and quizzes, and see
    * trending, sections, authors and comments.
@@ -28096,6 +28102,9 @@ interface BuzzfeedVideoList {
 
     /** Returns one BuzzFeed post in full: byline, dates, tags and every item. */
     getPost(url: string): Promise<BuzzfeedPost>;
+
+    /** Returns the top comments BuzzFeed shows on a post, with the post's total count. */
+    listComments(url: string): Promise<BuzzfeedCommentList>;
 
     /** Returns a BuzzFeed quiz's questions, answers and possible results. */
     getQuiz(url: string): Promise<BuzzfeedQuiz>;
@@ -91203,6 +91212,81 @@ interface LittleWordsProjectCheckoutLink {
      * allowed-character rule — the error names the concrete options or the exact rule that failed.
      */
     getLittleWordsProjectCheckoutLink(handle: string, selections: {options?: Record<string, string>, word?: string}, opts?: {quantity?: number}): Promise<LittleWordsProjectCheckoutLink>;
+  }
+}
+
+declare namespace BowmarkProvider_llbean {
+  // ── L.L.Bean — the unit's own declarations, verbatim ──
+interface llbeanSearchQuery {
+  query: string;
+  page?: number; // 1-based results page, 48 products per page. Default 1.
+  limit?: number; // Trim the rows returned from the page.
+}
+
+interface llbeanProduct {
+  id: string;
+  name: string;
+  url: string;
+  price: number | null; // Lowest current price in USD (sale price when on sale).
+  maxPrice: number | null;
+  fullPrice: number | null; // Lowest regular (pre-sale) price in USD.
+  onSale: boolean;
+  rating: number | null;
+  reviewCount: number;
+  color: string | null; // The default colourway shown on the grid.
+  colors: string[];
+  features: string[];
+  isNew: boolean;
+  image: string | null;
+}
+
+interface llbeanSearchResult {
+  query: string;
+  totalCount: number; // The site's own match total across all pages.
+  page: number;
+  pageSize: number;
+  products: llbeanProduct[];
+}
+
+interface llbeanProductPage {
+  id: string;
+  name: string;
+  url: string;
+  description: string | null;
+  price: number | null; // lowest offered price
+  priceMax: number | null; // highest offered price; equals price for one price
+  currency: string | null;
+  availability: string | null;
+  colors: string[];
+  sizes: string[];
+  material: string | null;
+  rating: number | null;
+  reviewCount: number | null;
+  images: string[];
+}
+
+  /**
+   * Search L.L.Bean's outdoor clothing, footwear and gear catalog by keyword, and read a product
+   * page: price, sale price, colors, sizes, stock and ratings.
+   */
+  interface Unit {
+    /**
+     * Reads one L.L.Bean product page by url or id (from `search`) and returns its name,
+     * description, price (range), currency, stock availability, colors, sizes, material, rating,
+     * review count and image urls.
+     */
+    getProduct(product: string): Promise<llbeanProductPage>;
+
+    /**
+     * Searches L.L.Bean (llbean.com) for products by keyword and returns one page (48) of the
+     * site's own results: name, product page `url`, current `price` / `maxPrice`, regular
+     * `fullPrice`, `onSale`, star `rating` and `reviewCount`, the default `color` and every
+     * colourway name, feature tags (e.g. Water-Resistant), `isNew`, and a thumbnail `image`.
+     * `totalCount` is the site's own match total across all pages; pass `page` to move through
+     * them. A query that matches nothing returns `products: []`; a page that answers without its
+     * results THROWS rather than reporting an outage as zero hits.
+     */
+    search(query: llbeanSearchQuery): Promise<llbeanSearchResult>;
   }
 }
 
@@ -642878,6 +642962,7 @@ interface BowmarkProviders {
   liquiddeath: BowmarkProvider_liquiddeath.Unit;
   liquidspace: BowmarkProvider_liquidspace.Unit;
   littlewordsproject: BowmarkProvider_littlewordsproject.Unit;
+  llbean: BowmarkProvider_llbean.Unit;
   lmstudio: BowmarkProvider_lmstudio.Unit;
   lobehub_com: BowmarkProvider_lobehub_com.Unit;
   lobsters: BowmarkProvider_lobsters.Unit;

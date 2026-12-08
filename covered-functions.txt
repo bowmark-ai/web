@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,203 sites, generated 2026-12-08.
+# Every website Bowmark covers and the functions it has: 157,201 sites, generated 2026-12-08.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -637,7 +637,6 @@
 = 34782a17 list_california_code_documents#305be385 lookup_california_code_section#b48a16fb search_california_codes#2435ed3b
 = 347efc3b getPublicProceeding listPublicProceedings
 = 34bd64d6 route_facts#f88a24bd search_flights#56d49378 search_locations#b275557c
-= 34c12407 getAuthor getPost getQuiz listGames listNewsletters listQuizzes listSectionPosts listSections listShoppingGuides listTagPosts listTrending listVideos searchPosts suggestSearch
 = 34ced698 create_short_upload_sas#0a419eed get_agenda#6bb59954 get_event#09ea3859 get_photos#09ea3859 get_recording#09ea3859 get_transcript#09ea3859 list_artifacts#09ea3859 save_short#4337389d search_events#90c5bd28
 = 34d59a37 submit_room_availability_search#46fc6ede
 = 34d8bbf6 compare_entities#3f95f29b describe_predicate#ea05f300 get_facts#cb1d393c get_source#1409f5f9 get_timeseries#12d7dbf6 list_templates#a6449078 lookup_entity#51cea105 mcp_server_history#1e0c1822 query_template#2a34357d search_facts#f43b5f46 verify_claim#e90aeb97
@@ -1715,6 +1714,7 @@
 = 8d29bdc7 get_motorbike_rental_details#86c8b290 search_motorbike_rentals#e3372d97
 = 8d2f19e3 get_doc#79938b0c list_incidents#6579a11e search_api#4c43e393 search_docs#a4d5c7f8 send_feedback#079ea5c8
 = 8d3f7cd6 all#247b405a lookup#d22c0af8 search#eab29295
+= 8d4fc331 getAuthor getPost getQuiz listComments listGames listNewsletters listQuizzes listSectionPosts listSections listShoppingGuides listTagPosts listTrending listVideos searchPosts suggestSearch
 = 8d613f37 search_articles#196daf6d subscribe_newsletter#ae27bee2
 = 8d6ca431 add_rsvp_question#bdc0d58c add_schedule_item#e1446cd4 advance_design_studio#1e61785f answer_rsvp_question#afc67c7d apply_guest_list#f2dd3bce apply_website_design#b1e24a47 archive_cash_fund#34329af1 auto_seat#d098814c browse_invitation_designs#c6cbdf8e browse_website_design#fdd728d5 cancel_scheduled_message#e54cad3d content_guide#87dd34a2 create_cash_fund#73d4aa9b create_invitation#daba0abe create_or_modify_event#4f57004d create_party#92c8784e create_photo_album#71c39830 create_plus_one#fce6a13c design_guide#e206bc9a draft_contact_collector_request#11052a6a draft_guest_message#539e2ddc edit_page_text#f5b058f2 find_event#99a82ecf get_contact_collector#c6cbdf8e get_event_schedule#c6cbdf8e get_guest_list#c6cbdf8e get_messaging_status#c6cbdf8e get_registry#c6cbdf8e get_rsvp_settings#c6cbdf8e get_rsvp_summary#3f462e43 get_seating_chart#c6cbdf8e get_website_link#3efa03e7 guest_reach_guide#99a82ecf list_cash_funds#dde8eb7d manage_accommodations#481ad98e manage_faq#a8270fca manage_page_photos#6388b220 manage_pages#58724ba1 manage_photo_album#cdacdfce manage_things_to_do#4e17a733 manage_travel#13e56769 manage_wedding_party#11f48e9e media_guide#c6cbdf8e open_design_studio#1cfe9419 planning_guide#c6cbdf8e preview_website#4fc83d6f publish_website#02862f25 reactivate_cash_fund#2c7e8284 read_collected_contacts#026c8e2c read_rsvp_form#c6cbdf8e read_website_content#4c4c199d read_website_design#c6cbdf8e read_website_settings#c6cbdf8e read_website_v2#9f1e288a remove_rsvp_question#cdd2212e remove_schedule_item#60ff0b9b remove_website_photos#c56071f1 research_venues#aef9220a restore_seating#9a1022cd search_design_catalog#3c2e1499 seat_guest#2c5fe77d send_guest_message#a246f4fe send_invitation#03236b45 set_guest_rsvp#2222624b set_page_visibility#a4610c93 set_rsvp_deadline#23bc66c3 set_up_contact_collector#e6daa488 set_website_address#229812aa set_website_page_photo#dd43b8ce settings_guide#06b5709d show_seating_chart#c6cbdf8e submit_feedback#91f8e658 unseat_guest#13c51624 update_cash_fund#d588c0c4 update_rsvp_question#4a1dcf4d update_rsvp_registration#dc8dacc0 update_schedule_item#9d127e5b update_website_settings#ae31ec4f upload_website_photo#17ebd83c venue_guide#4f2534a2 view_media_library#438d1e06
 = 8d6f32fc addAddress addToCart addToList clipCoupon compareStores createList deleteAddress favoriteProduct findLocation getCart getClosestStoreLocation getDeliveryEstimate getList getMyAccount getOrder getProduct getProductReviews getRecipe getStore getStoreHours getStoreLocation getWeeklyAd linkLoyaltyCard listBuyItAgain listCarts listCoupons listDeals listDepartmentProducts listDepartments listFavorites listMyAddresses listMyLists listOrders listStores removeFromCart reorder searchHelpArticles searchProducts suggestSearches updateAddress updateMyAccount
@@ -62031,7 +62031,7 @@ buzzardreptile.co.uk	bb34c1bd
 buzzazi.com	da39a3ee
 buzzbarstore.com	bb34c1bd
 buzzbug1.myshopify.com	a9af6443
-buzzfeed.com	34c12407
+buzzfeed.com	8d4fc331
 buzzing-with-bonita-the-bumble-bee.myshopify.com	a9af6443
 buzzly.art	87780a37
 buzzs-boards.myshopify.com	a9af6443
@@ -63753,7 +63753,6 @@ cartoleriavarzi.com	da39a3ee
 cartooncollections.myshopify.com	a9af6443
 cartoonsfordemocracy.myshopify.com	a9af6443
 cartop.myshopify.com	a9af6443
-cartouchefashion.com	37007769
 cartouchescertifiees.com	8b50d914
 cartoys.com	4479a458
 cartpathfarm.myshopify.com	a9af6443
@@ -65476,7 +65475,6 @@ chicknlegs.com	37007769
 chicks-and-caboodles.myshopify.com	a9af6443
 chicks-flock-to-guac.myshopify.com	61e64875
 chickswithtriggers.myshopify.com	a9af6443
-chiclara.com	4479a458
 chiclittlehaven.com	bb34c1bd
 chiclody.com	da39a3ee
 chicme.com	4479a458
@@ -67122,7 +67120,6 @@ cocomelody.com	4479a458
 cocomelouie.myshopify.com	a9af6443
 coconania.com	bb34c1bd
 coconut-lane.com	4479a458
-coconutcases.com	4479a458
 coconutpaddles.myshopify.com	a9af6443
 cocoon-by-elizabeth-geisler.myshopify.com	a9af6443
 cocoon.pk	da39a3ee
@@ -104615,6 +104612,7 @@ ll-co-therapeutics.myshopify.com	a9af6443
 llama4x4.com	bb34c1bd
 llandafflaminates.co.uk	bb34c1bd
 llandow.myshopify.com	a9af6443
+llbean.com	8346a363
 llbmm.myshopify.com	a9af6443
 llbrewco.myshopify.com	a9af6443
 llddiamonds.myshopify.com	a9af6443
@@ -112862,7 +112860,6 @@ ms.codes	da39a3ee
 ms.gov	76dc954a
 ms.now	ee78ce6a
 ms1uny-f2.myshopify.com	a9af6443
-msam.com.br	f3d439c4
 msb-galabau-werkzeuge.myshopify.com	a9af6443
 msbling.myshopify.com	a9af6443
 msbrownjewelers.com	bb34c1bd
@@ -133413,6 +133410,7 @@ seforimdeals.com	4479a458
 segafredo.co.nz	bb34c1bd
 segers.com	8b50d914
 segle.es	4479a458
+segmara.com	da39a3ee
 segoexperience.com	da39a3ee
 segroup.com.ph	bb34c1bd
 segurohealthandsafety.co.uk	bb34c1bd
@@ -151168,6 +151166,7 @@ uaepets.com	bb34c1bd
 uaestore.com	bb34c1bd
 uaetechdubai.ae	bb34c1bd
 uaevalves.com	bb34c1bd
+uallsolutions.com.br	da39a3ee
 uandcojewelry.myshopify.com	a9af6443
 uandf.co.in	da39a3ee
 uapis.cn	cefb71b4
@@ -153042,7 +153041,6 @@ vatrerpower.com	8b50d914
 vatsntecnic.com	bb34c1bd
 vattutaubien.vn	bb34c1bd
 vault.lk	a9af6443
-vaulteksafe.com	4479a458
 vaultice.myshopify.com	a9af6443
 vaultroom.shop	da39a3ee
 vaultx.com	8b50d914
