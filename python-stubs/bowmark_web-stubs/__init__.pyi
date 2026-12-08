@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 465a79f4c05fb96e7be4907dd990eb1f090dad24cb261e0614f3bfb5df5081c6
-# 103 capabilities, 1120 providers, 7109 typed functions, 20 refused.
+# Manifest version: 709877962ef1f03f627dd29363c3932dc06d2851683c5bb571805bcc6beb3acb
+# 103 capabilities, 1121 providers, 7116 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -24169,6 +24169,45 @@ class Prv_cleartrip_CleartripHotel_Out(TypedDict):
     countryCode: str | None
     description: str | None
     pageUrl: str
+
+class Prv_cleveland_clinic_GetHealthArticleArgs_In(TypedDict):
+    url: str
+
+class Prv_cleveland_clinic_HealthArticle_Out(TypedDict):
+    title: str
+    kind: Literal["diseases"] | Literal["symptoms"] | Literal["treatments"] | Literal["diagnostics"] | Literal["procedures"] | Literal["body"] | Literal["articles"] | Literal["drugs"] | None
+    id: str | None
+    url: str
+    summary: str | None
+    lastUpdated: str | None
+    sections: list[Prv_cleveland_clinic_HealthArticle_Out_sections_item_Out]
+
+class Prv_cleveland_clinic_HealthArticle_Out_sections_item_Out(TypedDict):
+    heading: str
+    text: str
+
+class Prv_cleveland_clinic_SearchHealthLibraryArgs_In(TypedDict):
+    query: str
+    kind: NotRequired[Literal["diseases"] | Literal["symptoms"] | Literal["treatments"] | Literal["diagnostics"] | Literal["procedures"] | Literal["body"] | Literal["articles"] | Literal["drugs"]]
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+
+class Prv_cleveland_clinic_HealthTopicPage_Out(TypedDict):
+    total: float
+    items: list[Prv_cleveland_clinic_HealthTopicRow_Out]
+
+class Prv_cleveland_clinic_HealthTopicRow_Out(TypedDict):
+    title: str
+    kind: Literal["diseases"] | Literal["symptoms"] | Literal["treatments"] | Literal["diagnostics"] | Literal["procedures"] | Literal["body"] | Literal["articles"] | Literal["drugs"]
+    id: str | None
+    slug: str
+    url: str
+    lastModified: str | None
+
+class Prv_cleveland_clinic_ListHealthTopicsArgs_In(TypedDict):
+    kind: Literal["diseases"] | Literal["symptoms"] | Literal["treatments"] | Literal["diagnostics"] | Literal["procedures"] | Literal["body"] | Literal["articles"] | Literal["drugs"]
+    limit: NotRequired[float]
+    offset: NotRequired[float]
 
 class Prv_cliniko_ClinikoPricing_Out(TypedDict):
     currency: str
@@ -54427,6 +54466,22 @@ class Prv_jennikayne_GiftCardLink_Out(TypedDict):
     checkoutUrl: str
     deliveryTimeLeftToShopper: Literal[True]
 
+class Prv_jetblue_jetblueLoyaltyAccount_Out(TypedDict):
+    programName: str
+    memberNumber: str | None
+    pointsBalance: float | None
+    pointsUnit: str
+    pointsExpiration: str | None
+    pointsExpirationRule: str
+    eliteStatus: str | None
+    nextTier: str | None
+    progressToNextTier: Prv_jetblue_jetblueLoyaltyAccount_Out_progressToNextTier_u0_Out | None
+
+class Prv_jetblue_jetblueLoyaltyAccount_Out_progressToNextTier_u0_Out(TypedDict):
+    unit: str | None
+    current: float | None
+    required: float | None
+
 class Prv_jetblue_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
     channel: Literal["email"] | Literal["sms"]
@@ -75585,6 +75640,39 @@ class Prv_pointsyeah_PointsYeahGuide_Out(TypedDict):
     published: str | None
     teaser: str | None
     url: str
+
+class Prv_politico_listNewsletters_return_Out(TypedDict):
+    newsletters: list[Prv_politico_PoliticoNewsletter_Out]
+
+class Prv_politico_PoliticoNewsletter_Out(TypedDict):
+    slug: str
+    name: str
+    schedule: str | None
+    description: str | None
+    url: str
+
+class Prv_politico_ListNewsletterIssuesArgs_In(TypedDict):
+    newsletter: str
+    limit: NotRequired[float]
+
+class Prv_politico_listNewsletterIssues_return_Out(TypedDict):
+    newsletter: str
+    issues: list[Prv_politico_PoliticoNewsletterIssue_Out]
+
+class Prv_politico_PoliticoNewsletterIssue_Out(TypedDict):
+    title: str
+    url: str
+    published: str | None
+
+class Prv_politico_GetNewsletterIssueArgs_In(TypedDict):
+    url: str
+
+class Prv_politico_PoliticoNewsletterIssueDetail_Out(TypedDict):
+    url: str
+    title: str
+    authors: list[str]
+    published: str | None
+    body: str
 
 class Prv_politico_SearchArgs_In(TypedDict):
     query: str
@@ -124070,6 +124158,24 @@ class Prv_cleartrip(Protocol):
         id, locality and public page, best match first.
         """
 
+class Prv_cleveland_clinic(Protocol):
+    """Cleveland Clinic: Health Library articles and drugs, Find a Doctor, locations and wait
+    times, clinical trials and the Health Essentials blog — all logged out.
+    """
+
+    async def getHealthArticle(self, args: Prv_cleveland_clinic_GetHealthArticleArgs_In, /) -> Prv_cleveland_clinic_HealthArticle_Out:
+        """Read one Cleveland Clinic Health Library page by url or path: title, summary,
+        last-updated date and every section's text.
+        """
+
+    async def searchHealthLibrary(self, args: Prv_cleveland_clinic_SearchHealthLibraryArgs_In, /) -> Prv_cleveland_clinic_HealthTopicPage_Out:
+        """Find Health Library topics by words, optionally within one kind; each row's url goes to
+        getHealthArticle.
+        """
+
+    async def listHealthTopics(self, args: Prv_cleveland_clinic_ListHealthTopicsArgs_In, /) -> Prv_cleveland_clinic_HealthTopicPage_Out:
+        """List every Health Library topic of one kind, A to Z, one page at a time."""
+
 class Prv_cliniko(Protocol):
     """Cliniko practice-management software: its per-practitioner pricing plans, and its blog
     (practice tips, how-tos, product news) — list and read posts.
@@ -138907,9 +139013,15 @@ class Prv_jennikayne(Protocol):
         """
 
 class Prv_jetblue(Protocol):
-    """JetBlue — TrueBlue sign-up (signup.ts, stops at the required phone step until a phone is
-    handed over). getLoyaltyAccount is a stub.
+    """JetBlue — TrueBlue sign-up (signup.ts) and the signed-in member's TrueBlue number,
+    points and Mosaic tile progress (getLoyaltyAccount).
     """
+
+    async def getLoyaltyAccount(self, opts: ConnectionOption | None = None, /) -> Prv_jetblue_jetblueLoyaltyAccount_Out:
+        """Reads the signed-in caller's own TrueBlue account: TrueBlue number, points balance, the
+        points-never-expire rule, Mosaic status and tiles toward the next Mosaic level. The
+        caller signs in through the relay or a persona signup.
+        """
 
     async def signup(self, args: Any, /) -> Prv_jetblue_signup_return_u0_Out | Prv_jetblue_signup_return_u1_Out | Prv_jetblue_signup_return_u2_Out | Prv_jetblue_signup_return_u3_Out:
         """Makes a NEW JetBlue account with the person's own email and password, in a session.
@@ -149435,6 +149547,19 @@ class Prv_politico(Protocol):
     search, Playbook and other newsletter issues, live-update blogs, authors, tags, polls,
     podcasts and video; the caller's newsletter subscriptions and account.
     """
+
+    async def listNewsletters(self, /) -> Prv_politico_listNewsletters_return_Out:
+        """Lists POLITICO's newsletters with slug, cadence and description; the finder for
+        listNewsletterIssues.
+        """
+
+    async def listNewsletterIssues(self, args: Prv_politico_ListNewsletterIssuesArgs_In, /) -> Prv_politico_listNewsletterIssues_return_Out:
+        """Lists recent issues of one newsletter (slug from listNewsletters) with dates and urls
+        for getNewsletterIssue.
+        """
+
+    async def getNewsletterIssue(self, args: Prv_politico_GetNewsletterIssueArgs_In, /) -> Prv_politico_PoliticoNewsletterIssueDetail_Out:
+        """Reads one newsletter issue by url or path: title, authors, publish time and full text."""
 
     async def search(self, args: Prv_politico_SearchArgs_In, /) -> Prv_politico_search_return_Out:
         """Searches POLITICO's site for articles: title, url (for getArticle), category, publish
@@ -167049,6 +167174,7 @@ class BowmarkProviders(Protocol):
     clboyd: Prv_clboyd
     cleanairlawncare: Prv_cleanairlawncare
     cleartrip: Prv_cleartrip
+    cleveland_clinic: Prv_cleveland_clinic
     cliniko: Prv_cliniko
     cloudbeds: Prv_cloudbeds
     cloudflare: Prv_cloudflare

@@ -7,6 +7,84 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.84.0 (2026-12-08)
+
+**Websites**
+
+- +15 websites, +152 functions, -36 websites, -416 functions. 157,189 websites and 1,577,025 functions in all.
+
+Added:
+
+- 10 websites, functions not listed yet:
+  - animalwiz.com
+  - autosensenh.com
+  - bradyhomefurnitureqc.com
+  - gns.co.za
+  - knottedroadpress.com
+  - nursinghomedatabase.com
+  - scentedparis.co.za
+  - segmara.com
+  - truebrowns.com
+  - uallsolutions.com.br
+- chalktalksports.com: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- kqxs.vn: `check_ticket`, `get_results`
+- clevelandclinic.org: `getHealthArticle`, `listHealthTopics`, `searchHealthLibrary`
+- jetblue.com: `getLoyaltyAccount`
+- llbean.com: `getProduct`, `search`
+
+Changed:
+
+- newsweek.com: added `getMyAccount`, `listMyNewsletters`
+- politico.com: added `getNewsletterIssue`, `listNewsletterIssues`, `listNewsletters`
+- buzzfeed.com: added `listComments`
+- marketwatch.com: added `listMarketIndices`
+
+Removed:
+
+- 20 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - chiclara.com
+  - coconutcases.com
+  - cometkartsales.com
+  - dancovershop.com
+  - danton.com
+  - demeterfragrance.com
+  - flagwix.com
+  - getbrick.com
+  - hatcountry.com
+  - intelligentchange.com
+  - luggageonline.com
+  - ordina2.com
+  - pallit.com
+  - robinlook.de
+  - rodier.fr
+  - skates.co.uk
+  - vaulteksafe.com
+  - viewyourdeal.com
+  - waxpoetics.com
+  - wooxstore.com
+- 4 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - cartouchefashion.com
+  - janewin.com
+  - select-living.de
+  - superlinewholesale.com
+- 3 websites, each with `search_shop_policies_and_faqs`:
+  - abwholesale.pk
+  - etwoodcrafts.com
+  - krewe.com
+- 2 websites, functions not listed yet:
+  - snaptrude.com
+  - sorvune.com
+- 2 websites, each with `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`:
+  - plotwbs.com
+  - poisonscripts.com
+- usglobalmail.com: `account_get`, `account_get_mailing_address`, `addresses_create`, `addresses_delete`, `addresses_get`, `addresses_get_default`, `addresses_list`, `addresses_set_default`, `addresses_update`, `bank_accounts_create`, `bank_accounts_delete`, `bank_accounts_get`, `bank_accounts_list`, `bank_accounts_update`, `folders_create`, `folders_delete`, `folders_get`, `folders_list`, `folders_update`, `mails_archive`, `mails_discard`, `mails_get`, `mails_list`, `mails_mark_read`, `mails_move_to_folder`, `mails_unarchive`, `mails_undiscard`, `scans_cancel`, `scans_create`, `scans_delete`, `scans_get`, `scans_get_file`, `scans_get_summary`, `scans_list`, `shipments_get`, `shipments_list`
+- msam.com.br: `add_products_to_cart`, `get_cart`, `remove_products_from_cart`, `search_product_attributes`, `search_products`
+- mvideo.ru: `blender_recommendations_similar_v1`, `cart_checkout_link_v1`, `cart_items_add_v1`, `cart_items_update_v1`, `listing_search_products_v1`
+- tenderdekho.com: `get_tender_details`, `search_tenders`
+- dukagjini.com: `search_articles`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.83.0 (2026-12-08)
 
 **Websites**

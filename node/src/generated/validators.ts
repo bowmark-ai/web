@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 465a79f4c05fb96e7be4907dd990eb1f090dad24cb261e0614f3bfb5df5081c6
-// 7109 checked, 20 unchecked.
+// Manifest version: 709877962ef1f03f627dd29363c3932dc06d2851683c5bb571805bcc6beb3acb
+// 7116 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "465a79f4c05fb96e7be4907dd990eb1f090dad24cb261e0614f3bfb5df5081c6",
+  "version": "709877962ef1f03f627dd29363c3932dc06d2851683c5bb571805bcc6beb3acb",
   "units": {
     "address_validation": {
       "defs": {
@@ -49504,6 +49504,186 @@ export const VALIDATORS: ValidatorTable = {
         "searchAirports": "723b918b809470d2",
         "searchFlights": "596e2816700b7e8f",
         "searchHotels": "cfaab387f775fb3a"
+      }
+    },
+    "providers.cleveland_clinic": {
+      "defs": {
+        "GetHealthArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "ListHealthTopicsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "kind",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "diseases"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "symptoms"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "treatments"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "diagnostics"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "procedures"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "body"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "articles"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "drugs"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchHealthLibraryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "kind",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "diseases"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "symptoms"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "treatments"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "diagnostics"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "procedures"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "body"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "articles"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "drugs"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getHealthArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetHealthArticleArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchHealthLibrary": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchHealthLibraryArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listHealthTopics": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListHealthTopicsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getHealthArticle": "a7b3685140667673",
+        "searchHealthLibrary": "181dc8d8ec987b5b",
+        "listHealthTopics": "52ce7913320fd0d6"
       }
     },
     "providers.cliniko": {
@@ -115250,6 +115430,24 @@ export const VALIDATORS: ValidatorTable = {
     "providers.jetblue": {
       "defs": {},
       "functions": {
+        "getLoyaltyAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -115270,8 +115468,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "signup": "a96c888c1df78eb8",
-        "confirmSignup": "2f753165bb7bac5c"
+        "getLoyaltyAccount": "1d352f8dca331bf5",
+        "signup": "2d54bf71b50250c7",
+        "confirmSignup": "ab83e76a273816fb"
       }
     },
     "providers.jibe": {
@@ -164045,6 +164244,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GetNewsletterIssueArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "ListHeadlinesArgs": {
           "k": "object",
           "props": [
@@ -164054,6 +164265,25 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListNewsletterIssuesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "newsletter",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
             },
             {
               "name": "limit",
@@ -164104,6 +164334,27 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "listNewsletters": [],
+        "listNewsletterIssues": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListNewsletterIssuesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getNewsletterIssue": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetNewsletterIssueArgs"
+            },
+            "optional": false
+          }
+        ],
         "search": [
           {
             "name": "args",
@@ -164148,12 +164399,15 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "692d4797e94eb9ab",
-        "listHeadlines": "5c2be28a7a54697d",
-        "listFeeds": "a4fe16f08e8f1f53",
-        "getArticle": "61913076aa6c7324",
-        "listSections": "08e4e91fb0acdbcf",
-        "listSection": "f41dafbff5cc9cb9"
+        "listNewsletters": "463bae7836d445be",
+        "listNewsletterIssues": "ffed480fbab95048",
+        "getNewsletterIssue": "ac3021a3d1bebce6",
+        "search": "dabe544d462dbe2c",
+        "listHeadlines": "b1ec48e5c2359246",
+        "listFeeds": "dbc3e9a69daec013",
+        "getArticle": "6b61315e39bac060",
+        "listSections": "a629f599a97a93c0",
+        "listSection": "fe826439a34a2a19"
       }
     },
     "providers.polymarket": {

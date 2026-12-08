@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 465a79f4c05fb96e7be4907dd990eb1f090dad24cb261e0614f3bfb5df5081c6
-// 103 capabilities, 1120 providers, 7137 typed functions, 20 refused.
+// Manifest version: 709877962ef1f03f627dd29363c3932dc06d2851683c5bb571805bcc6beb3acb
+// 103 capabilities, 1121 providers, 7144 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -37916,6 +37916,71 @@ interface CleartripHotelRates {
      * locality and public page, best match first.
      */
     searchHotels(args: CleartripHotelSearchArgs): Promise<CleartripHotelSearch>;
+  }
+}
+
+declare namespace BowmarkProvider_cleveland_clinic {
+  // ── Cleveland Clinic — the unit's own declarations, verbatim ──
+interface HealthTopicRow {
+  title: string; // The topic's name, read from its url slug (lower case)
+  kind: "diseases" | "symptoms" | "treatments" | "diagnostics" | "procedures" | "body" | "articles" | "drugs";
+  id: string | null; // Cleveland Clinic's numeric id, null for drugs and some tests
+  slug: string;
+  url: string;
+  lastModified: string | null; // The sitemap's lastmod
+}
+
+interface HealthTopicPage {
+  total: number;
+  items: HealthTopicRow[];
+}
+
+interface HealthArticle {
+  title: string;
+  kind: "diseases" | "symptoms" | "treatments" | "diagnostics" | "procedures" | "body" | "articles" | "drugs" | null;
+  id: string | null;
+  url: string;
+  summary: string | null;
+  lastUpdated: string | null; // YYYY-MM-DD, from 'Last updated on'
+  sections: { heading: string; text: string }[];
+}
+
+interface GetHealthArticleArgs {
+  url: string;
+}
+
+interface SearchHealthLibraryArgs {
+  query: string;
+  kind?: "diseases" | "symptoms" | "treatments" | "diagnostics" | "procedures" | "body" | "articles" | "drugs";
+  limit?: number; // 1-200, default 25
+  offset?: number;
+}
+
+interface ListHealthTopicsArgs {
+  kind: "diseases" | "symptoms" | "treatments" | "diagnostics" | "procedures" | "body" | "articles" | "drugs";
+  limit?: number; // 1-200, default 25
+  offset?: number;
+}
+
+  /**
+   * Cleveland Clinic: Health Library articles and drugs, Find a Doctor, locations and wait
+   * times, clinical trials and the Health Essentials blog — all logged out.
+   */
+  interface Unit {
+    /**
+     * Read one Cleveland Clinic Health Library page by url or path: title, summary, last-updated
+     * date and every section's text.
+     */
+    getHealthArticle(args: GetHealthArticleArgs): Promise<HealthArticle>;
+
+    /**
+     * Find Health Library topics by words, optionally within one kind; each row's url goes to
+     * getHealthArticle.
+     */
+    searchHealthLibrary(args: SearchHealthLibraryArgs): Promise<HealthTopicPage>;
+
+    /** List every Health Library topic of one kind, A to Z, one page at a time. */
+    listHealthTopics(args: ListHealthTopicsArgs): Promise<HealthTopicPage>;
   }
 }
 
@@ -83166,13 +83231,30 @@ interface GiftCardLink {
 
 declare namespace BowmarkProvider_jetblue {
   // ── JetBlue — the unit's own declarations, verbatim ──
-
+interface jetblueLoyaltyAccount {
+  programName: string;
+  memberNumber: string | null; // the TrueBlue number
+  pointsBalance: number | null;
+  pointsUnit: string;
+  pointsExpiration: string | null; // always null: TrueBlue points do not expire
+  pointsExpirationRule: string;
+  eliteStatus: string | null; // "TrueBlue", "Mosaic", or "Mosaic 1".."Mosaic 4"
+  nextTier: string | null;
+  progressToNextTier: { unit: string | null /* "tiles" */; current: number | null; required: number | null } | null;
+}
 
   /**
-   * JetBlue — TrueBlue sign-up (signup.ts, stops at the required phone step until a phone is
-   * handed over). getLoyaltyAccount is a stub.
+   * JetBlue — TrueBlue sign-up (signup.ts) and the signed-in member's TrueBlue number, points
+   * and Mosaic tile progress (getLoyaltyAccount).
    */
   interface Unit {
+    /**
+     * Reads the signed-in caller's own TrueBlue account: TrueBlue number, points balance, the
+     * points-never-expire rule, Mosaic status and tiles toward the next Mosaic level. The caller
+     * signs in through the relay or a persona signup.
+     */
+    getLoyaltyAccount(opts?: ConnectionOption): Promise<jetblueLoyaltyAccount>;
+
     /**
      * Makes a NEW JetBlue account with the person's own email and password, in a session. Pauses
      * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
@@ -115375,12 +115457,58 @@ interface PoliticoSearchResult {
   image: string | null;
 }
 
+interface PoliticoNewsletter {
+  slug: string; // pass to listNewsletterIssues
+  name: string;
+  schedule: string | null; // cadence as printed, e.g. "Mornings"
+  description: string | null;
+  url: string;
+}
+
+interface ListNewsletterIssuesArgs {
+  newsletter: string;
+  limit?: number;
+}
+
+interface PoliticoNewsletterIssue {
+  title: string; // the date label, e.g. "Monday, 12/7/26"
+  url: string; // pass to getNewsletterIssue
+  published: string | null; // ISO 8601, with offset when the page gives one
+}
+
+interface GetNewsletterIssueArgs {
+  url: string;
+}
+
+interface PoliticoNewsletterIssueDetail {
+  url: string;
+  title: string;
+  authors: string[];
+  published: string | null;
+  body: string; // paragraphs separated by blank lines
+}
+
   /**
    * POLITICO political news: latest headlines by section and RSS feed, articles, site search,
    * Playbook and other newsletter issues, live-update blogs, authors, tags, polls, podcasts and
    * video; the caller's newsletter subscriptions and account.
    */
   interface Unit {
+    /**
+     * Lists POLITICO's newsletters with slug, cadence and description; the finder for
+     * listNewsletterIssues.
+     */
+    listNewsletters(): Promise<{ newsletters: PoliticoNewsletter[] }>;
+
+    /**
+     * Lists recent issues of one newsletter (slug from listNewsletters) with dates and urls for
+     * getNewsletterIssue.
+     */
+    listNewsletterIssues(args: ListNewsletterIssuesArgs): Promise<{ newsletter: string; issues: PoliticoNewsletterIssue[] }>;
+
+    /** Reads one newsletter issue by url or path: title, authors, publish time and full text. */
+    getNewsletterIssue(args: GetNewsletterIssueArgs): Promise<PoliticoNewsletterIssueDetail>;
+
     /**
      * Searches POLITICO's site for articles: title, url (for getArticle), category, publish time,
      * teaser, image.
@@ -642618,6 +642746,7 @@ interface BowmarkProviders {
   clboyd: BowmarkProvider_clboyd.Unit;
   cleanairlawncare: BowmarkProvider_cleanairlawncare.Unit;
   cleartrip: BowmarkProvider_cleartrip.Unit;
+  cleveland_clinic: BowmarkProvider_cleveland_clinic.Unit;
   cliniko: BowmarkProvider_cliniko.Unit;
   cloudbeds: BowmarkProvider_cloudbeds.Unit;
   cloudflare: BowmarkProvider_cloudflare.Unit;
