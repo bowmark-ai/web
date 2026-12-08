@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,786 sites, generated 2026-12-08.
+# Every website Bowmark covers and the functions it has: 167,778 sites, generated 2026-12-08.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -2435,6 +2435,7 @@
 = ca50fc51 find_dealers#0f048d80 get_product_details#7e303017 search_bilstein_parts#1170231f search_universal_parts#de949d52
 = ca589b57 check_compatibility#b153157b get_store_info#daea6ffc search_products#5ea7a233
 = caafd10b flight_search_form#903b3001
+= cab6cee0 getCart getProduct searchProducts
 = cad0cc77 biggest_sba_banks#34ca7359 check_buyer_prequalification#501d16ce compare_deal_to_buyer_profile#f230d9bb complete_checkout#30b0c9f1 estimate_buyer_injection#0c062bf2 evaluate_franchise_sba_fit#38684b54 failure_rates#83efcdc3 find_franchise_sba_lenders#6c308f06 find_sba_lenders_for_purchase#9fa4b574 generate_lender_ready_packet#5817ea95 get_franchise#520098ce get_franchise_lender_report#83495679 get_lender_profile#e74001c6 industry_risk#34ca7359 match_lenders_to_buyer#3ad5991e prequalify_business_purchase#2ee13a53 preview_franchise_sba_fit#427e96f6 rank_sba_lenders#5881c23a request_lender_intro#8beee76c save_deal_watchlist#260f139b save_or_update_buyer_profile#e1ecf40f search_franchise_financing#c80f18de search_franchises#f443d5f3 search_public_funded_deals#0b8f23bc search_sba_rules#61e37429 unlock_franchise_lender_report#83495679 use_saved_buyer_profile#daea6ffc
 = cb05796f get_help#a6449078 legalzoom-all-product-descriptions#99a82ecf search-legalzoom-articles#569fc316 search-legalzoom-product-urls#2ce7f259
 = cb8a6730 check_ingredient_list#cc83f089 get_product#88dbc401 lookup_ingredient#52a6497e search_products#59fd251b
@@ -47779,7 +47780,6 @@ actionpro.in	bb34c1bd
 actionrides.com	bb34c1bd
 actionrpg.myshopify.com	a9af6443
 activ.eg	4479a458
-activaboualaa.com	4479a458
 activatehouseshop.myshopify.com	a9af6443
 activationswithjj.myshopify.com	a9af6443
 activator-jp.myshopify.com	a9af6443
@@ -56540,7 +56540,6 @@ bareperformancenutrition.com	a7746365
 barerahfabrics.store	da39a3ee
 bareskin.lt	a9af6443
 baretraps.com	a7746365
-barfers-wellfood.de	37007769
 barferslieblingsehnde.myshopify.com	a9af6443
 barfgold.com	a7746365
 barflyfishingbar.myshopify.com	a9af6443
@@ -59057,7 +59056,6 @@ bigshinyballs.com	da39a3ee
 bigshoes.com	da39a3ee
 bigskyentertainment.com.au	bb34c1bd
 bigskyorchestra.myshopify.com	a9af6443
-bigsonline.com	8b50d914
 bigstep.ro	357f4ac8
 bigstufftpm.com	bb34c1bd
 bigtags.myshopify.com	a9af6443
@@ -60122,7 +60120,6 @@ blissme-home.myshopify.com	a9af6443
 blissnatural.in	4479a458
 blisso.com	a7746365
 blissomshop.myshopify.com	a9af6443
-blissworld.com	4479a458
 blissy.com	4479a458
 blister-prevention.myshopify.com	a9af6443
 blisterhead.myshopify.com	a9af6443
@@ -72071,7 +72068,6 @@ cucshop.myshopify.com	a9af6443
 cucubuy.com	a9af6443
 cuddlduds.com	a7746365
 cuddle-barn-wholesale.myshopify.com	a9af6443
-cuddleandkind.com	4479a458
 cuddleclones.com	4479a458
 cuddlez.co.za	bb34c1bd
 cuddlingcorner.com	bb34c1bd
@@ -89921,7 +89917,6 @@ glos-organic-beauty.myshopify.com	61e64875
 glosarix.com	da39a3ee
 glosendas.net	05a9bb9e
 gloshop.mk	bb34c1bd
-gloskinbeauty.com	4479a458
 gloss-revija.myshopify.com	a9af6443
 glossandall.myshopify.com	61e64875
 glossarystore.myshopify.com	a9af6443
@@ -95739,7 +95734,7 @@ homecrushshop.myshopify.com	a9af6443
 homedecor-1604.myshopify.com	a9af6443
 homedefence-24.com	4479a458
 homedefensesitenj.com	bb34c1bd
-homedepot.com	fa32ea46
+homedepot.com	cab6cee0
 homedics.com	a7746365
 homediyer.com	da39a3ee
 homedock.com.br	a7746365
@@ -122595,7 +122590,6 @@ nightmarez-cafe.myshopify.com	a9af6443
 nightmodeapp.myshopify.com	a9af6443
 nightoperators.com	da39a3ee
 nightout.com	c792a930
-nightowlsp.com	4479a458
 nightshiftmerch.com	8b50d914
 nightsintodream.myshopify.com	a9af6443
 nightstripes.myshopify.com	a9af6443
@@ -126631,7 +126625,6 @@ ou.com.br	da39a3ee
 ouatedephoqueshop.com	4479a458
 oubaichmarrakech.com	61e64875
 oubruncher.myshopify.com	61e64875
-ouchcart.com	4479a458
 oud-almusk.com	da39a3ee
 oud-collection-bulk-buys.myshopify.com	a9af6443
 oud-shop.com	4479a458
@@ -145804,7 +145797,6 @@ slmpdstuff.com	a9af6443
 slnt.com	b1550f0a
 slo-mo-media.myshopify.com	a9af6443
 slochamber.org	05a9bb9e
-slofoodgroup.com	4479a458
 sloft-magazine.myshopify.com	a9af6443
 slogictic.myshopify.com	a9af6443
 slome.fr	a7746365
@@ -160673,6 +160665,7 @@ twdc.com.sg	bb34c1bd
 twdshop.co	bb34c1bd
 tweak-technologies.myshopify.com	a9af6443
 tweed-co.myshopify.com	a9af6443
+tweed-dress.com	da39a3ee
 tweensinvisifit.com	4479a458
 tweepi.myshopify.com	a9af6443
 tweethunter.io	9ccb920f

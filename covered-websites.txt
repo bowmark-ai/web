@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,786 sites, generated 2026-12-08.
+# Every website Bowmark covers: 167,778 sites, generated 2026-12-08.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -44744,7 +44744,6 @@ actionpro.in	Action Pro	6
 actionrides.com	Portable Rides, Mechanical, Inflatable, Water Shooting Carnival Games	6
 actionrpg.myshopify.com	Action RPG Merch Store	10
 activ.eg	activ.eg	14
-activaboualaa.com	activaboualaa.com	14
 activatehouseshop.myshopify.com	ActivateHouseShop	10
 activationswithjj.myshopify.com	activationswithjj	10
 activator-jp.myshopify.com	ACTIVATOR	10
@@ -53505,7 +53504,6 @@ bareperformancenutrition.com	Bare Performance Nutrition	22
 barerahfabrics.store	barerahfabrics.store	14
 bareskin.lt	bareskin.lt	10
 baretraps.com	Baretraps Shoes	22
-barfers-wellfood.de	barfers-wellfood.de	16
 barferslieblingsehnde.myshopify.com	Barfers Liebling Sehnde	10
 barfgold.com	BARFGOLD	22
 barflyfishingbar.myshopify.com	Bar Fly-drinking & fishing Company	10
@@ -56022,7 +56020,6 @@ bigshinyballs.com	bigshinyballs.com	14
 bigshoes.com	bigshoes.com	16
 bigskyentertainment.com.au	Big Sky Entertainment	6
 bigskyorchestra.myshopify.com	Big Sky Store	10
-bigsonline.com	bigsonline.com	1
 bigstep.ro	bigstep.ro	1
 bigstufftpm.com	BigStuff TPM - Drag Racing Total Power Management Systems	6
 bigtags.myshopify.com	BigTags	10
@@ -57087,7 +57084,6 @@ blissme-home.myshopify.com	Blissme Home	10
 blissnatural.in	blissnatural.in	14
 blisso.com	Blisso	22
 blissomshop.myshopify.com	BlissOm Shop	10
-blissworld.com	blissworld.com	14
 blissy.com	blissy.com	14
 blister-prevention.myshopify.com	Blister Prevention	10
 blisterhead.myshopify.com	Blisterhead	10
@@ -69036,7 +69032,6 @@ cucshop.myshopify.com	CUC chooseurcolor	10
 cucubuy.com	cucubuy.com	10
 cuddlduds.com	Cuddl Duds	22
 cuddle-barn-wholesale.myshopify.com	Cuddle Barn Wholesale	10
-cuddleandkind.com	cuddleandkind.com	14
 cuddleclones.com	cuddleclones.com	14
 cuddlez.co.za	Cuddlez n Flowers	6
 cuddlingcorner.com	Cuddling Corner	6
@@ -86886,7 +86881,6 @@ glos-organic-beauty.myshopify.com	glos-organic-beauty	8
 glosarix.com	glosarix.com	13
 glosendas.net	Glosendas	4
 gloshop.mk	GLO	6
-gloskinbeauty.com	gloskinbeauty.com	14
 gloss-revija.myshopify.com	gloss-revija	10
 glossandall.myshopify.com	Gloss And All	8
 glossarystore.myshopify.com	Glossarystore	10
@@ -92704,7 +92698,7 @@ homecrushshop.myshopify.com	Home Crush	10
 homedecor-1604.myshopify.com	homedecor-1604	10
 homedefence-24.com	homedefence-24.com	14
 homedefensesitenj.com	Home Defence SITE NJ.COM	6
-homedepot.com	The Home Depot	2
+homedepot.com	The Home Depot	3
 homedics.com	Homedics	22
 homediyer.com	homediyer.com	14
 homedock.com.br	HOMEDOCK	22
@@ -119560,7 +119554,6 @@ nightmarez-cafe.myshopify.com	Nightmarez Cafe'	10
 nightmodeapp.myshopify.com	nightmodeapp	10
 nightoperators.com	nightoperators.com	14
 nightout.com	nightout.com	7
-nightowlsp.com	nightowlsp.com	14
 nightshiftmerch.com	nightshiftmerch.com	1
 nightsintodream.myshopify.com	Nights Into Dream	10
 nightstripes.myshopify.com	NightStripes	10
@@ -123596,7 +123589,6 @@ ou.com.br	ou.com.br	14
 ouatedephoqueshop.com	ouatedephoqueshop.com	14
 oubaichmarrakech.com	Oubaich Marrakech	22
 oubruncher.myshopify.com	OuBruncher	8
-ouchcart.com	ouchcart.com	14
 oud-almusk.com	oud-almusk.com	16
 oud-collection-bulk-buys.myshopify.com	Oud Luxury Australia	10
 oud-shop.com	oud-shop.com	14
@@ -142769,7 +142761,6 @@ slmpdstuff.com	SLMPDSTUFF.COM	10
 slnt.com	SLNT®	24
 slo-mo-media.myshopify.com	Slo*Mo Media	10
 slochamber.org	Slochamber	4
-slofoodgroup.com	slofoodgroup.com	14
 sloft-magazine.myshopify.com	La Boutique Sloft	10
 slogictic.myshopify.com	Logistic Pro	10
 slome.fr	Slome	22
@@ -157638,6 +157629,7 @@ twdc.com.sg	TWDC The Wine Distribution Co	6
 twdshop.co	Weed Delivery Toronto	6
 tweak-technologies.myshopify.com	Tweak Technologies	10
 tweed-co.myshopify.com	Tweed Co.	10
+tweed-dress.com	tweed-dress.com	16
 tweensinvisifit.com	tweensinvisifit.com	14
 tweepi.myshopify.com	Tweepi	10
 tweethunter.io	Tweet Hunter	2

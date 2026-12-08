@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: eaf241576b61d1686f74bf993072db739c3d2d17c280e74d43522d9c6d32cb29
-# 103 capabilities, 1123 providers, 7145 typed functions, 20 refused.
+# Manifest version: 90b998f8bc69e9e15ce0fa7bac317a1077d6257182248d0b7a1449f38f33abdd
+# 103 capabilities, 1123 providers, 7146 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -48797,6 +48797,13 @@ class Prv_homebay_HomebayProjectDetail_Out(TypedDict):
     text: str
     url: str
     apartmentsUrl: str
+
+class Prv_homedepot_HomeDepotCart_Out(TypedDict):
+    items: tuple[()]
+    itemCount: Literal[0]
+    subtotal: Literal[0]
+    currency: Literal["USD"]
+    cartUrl: Literal["https://www.homedepot.com/cart"]
 
 class Prv_homedepot_HomeDepotGetProductArgs_In(TypedDict):
     itemId: NotRequired[str]
@@ -136865,6 +136872,11 @@ class Prv_homedepot(Protocol):
     """The Home Depot: product search, product details and reviews, store stock and
     fulfillment, guest cart, and the signed-in account's orders and lists.
     """
+
+    async def getCart(self, /) -> Prv_homedepot_HomeDepotCart_Out:
+        """Reads Home Depot's guest cart when it is empty. A populated cart is refused until its
+        rendered layout has been measured.
+        """
 
     async def getProduct(self, args: Prv_homedepot_HomeDepotGetProductArgs_In, /) -> Prv_homedepot_HomeDepotProduct_Out:
         """Reads one Home Depot product by item id or product URL: name, brand, model, current and

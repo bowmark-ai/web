@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: eaf241576b61d1686f74bf993072db739c3d2d17c280e74d43522d9c6d32cb29
-// 103 capabilities, 1123 providers, 7173 typed functions, 20 refused.
+// Manifest version: 90b998f8bc69e9e15ce0fa7bac317a1077d6257182248d0b7a1449f38f33abdd
+// 103 capabilities, 1123 providers, 7174 typed functions, 20 refused.
 // 143,775 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -74901,11 +74901,25 @@ interface HomeDepotSearchResult {
   products: HomeDepotSearchItem[];
 }
 
+interface HomeDepotCart {
+  items: []; // Empty until populated-cart parsing is measured.
+  itemCount: 0;
+  subtotal: 0;
+  currency: "USD";
+  cartUrl: "https://www.homedepot.com/cart";
+}
+
   /**
    * The Home Depot: product search, product details and reviews, store stock and fulfillment,
    * guest cart, and the signed-in account's orders and lists.
    */
   interface Unit {
+    /**
+     * Reads Home Depot's guest cart when it is empty. A populated cart is refused until its
+     * rendered layout has been measured.
+     */
+    getCart(): Promise<HomeDepotCart>;
+
     /**
      * Reads one Home Depot product by item id or product URL: name, brand, model, current and
      * regular price, availability, images and rating.
