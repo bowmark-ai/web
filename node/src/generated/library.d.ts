@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: ad8519897d4648c016f8e97915fb5d7ad0381af45bdd4b0033825c2d4fe438c8
-// 103 capabilities, 1121 providers, 7148 typed functions, 20 refused.
+// Manifest version: e0e75a3f92f10d17d0fc3aa06281919f4d5d66e80257dc2aede5fadd720d19e3
+// 103 capabilities, 1121 providers, 7163 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -28114,6 +28114,20 @@ interface BuzzfeedCommentList {
 
     /** Returns BuzzFeed's search autocomplete suggestions and matching topics. */
     suggestSearch(args: BuzzfeedSuggestArgs): Promise<BuzzfeedSuggestions>;
+
+    /**
+     * Makes a NEW BuzzFeed account with the person's own email and password, in a session. Pauses
+     * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+     * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
+     * the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -37968,11 +37982,122 @@ interface ListHealthTopicsArgs {
   offset?: number;
 }
 
+interface Location {
+  id: string;
+  name: string;
+  slug: string | null;
+  url: string;
+  address: { street: string | null; city: string | null; region: string | null; postalCode: string | null; country: string | null };
+  phone: string | null; // Digits only, as the site stores it
+  latitude: number | null;
+  longitude: number | null;
+  types: string[];
+  specialties: string[];
+  services: string[];
+  description: string | null;
+  image: string | null;
+  hours: { name: string; alwaysOpen: boolean; days: { day: string; opens: string | null; closes: string | null }[] }[];
+}
+
+interface LocationPage {
+  total: number;
+  items: Location[];
+}
+
+interface Doctor {
+  id: string;
+  npi: string | null;
+  name: string;
+  title: string | null; // Credential, e.g. MD, CNP
+  gender: string | null;
+  summary: string | null;
+  departments: string[];
+  institutes: string[];
+  specialtyInterests: string[];
+  languages: string[];
+  locations: { id: string | null; name: string; city: string | null; region: string | null }[];
+  phone: string | null;
+  rating: number | null; // Patient rating out of 5
+  ratingCount: number | null;
+  acceptsAppointments: boolean;
+  image: string | null;
+}
+
+interface DoctorPage {
+  total: number;
+  items: Doctor[];
+}
+
+interface SiteHit {
+  type: string | null; // diseases, treatments, symptoms, ...
+  title: string;
+  description: string | null;
+  url: string | null;
+}
+
+interface SiteHitPage {
+  total: number;
+  items: SiteHit[];
+}
+
+interface FindLocationsArgs {
+  limit?: number; // 1-100, default 20
+  page?: number; // 0 is the first page
+  query?: string; // name, city, ZIP or specialty; empty lists all
+}
+
+interface GetLocationArgs {
+  id: string;
+}
+
+interface FindDoctorsArgs {
+  limit?: number; // 1-100, default 20
+  page?: number; // 0 is the first page
+  query?: string; // name, specialty, condition or city
+}
+
+interface GetDoctorArgs {
+  id: string;
+}
+
+interface SearchSiteArgs {
+  limit?: number; // 1-100, default 20
+  page?: number; // 0 is the first page
+  query: string;
+}
+
   /**
    * Cleveland Clinic: Health Library articles and drugs, Find a Doctor, locations and wait
    * times, clinical trials and the Health Essentials blog — all logged out.
    */
   interface Unit {
+    /**
+     * Search the whole Cleveland Clinic site by words: health library pages, doctors, locations
+     * and departments, each with its url.
+     */
+    searchSite(args: SearchSiteArgs): Promise<SiteHitPage>;
+
+    /**
+     * Find Cleveland Clinic doctors and providers by name, specialty, condition or city; ids go to
+     * getDoctor.
+     */
+    findDoctors(args: FindDoctorsArgs): Promise<DoctorPage>;
+
+    /**
+     * Read one provider's profile by id: departments, languages, locations, rating and whether
+     * they take appointments.
+     */
+    getDoctor(args: GetDoctorArgs): Promise<Doctor>;
+
+    /**
+     * Find Cleveland Clinic hospitals, family health centers and other locations by name, city,
+     * ZIP or specialty; ids go to getLocation.
+     */
+    findLocations(args: FindLocationsArgs): Promise<LocationPage>;
+
+    /** Read one location by id: address, phone, hours, specialties and services. */
+    getLocation(args: GetLocationArgs): Promise<Location>;
+
     /**
      * Read one Cleveland Clinic Health Library page by url or path: title, summary, last-updated
      * date and every section's text.
@@ -46650,6 +46775,7 @@ interface DirectBookPolicies {
   name: string;
   policies: DirectBookPolicy[]; // Cancellation, deposit, check-in, child and pet terms, as the hotel wrote them.
   taxes: DirectBookTax[]; // The taxes the hotel adds to a stay. Often empty.
+  taxCount: number; // How many taxes the hotel adds, as a count beside `taxes` so an honest zero is an answer to a canary bar.
   policiesUrl: string; // The hotel's own policies page on direct-book.com.
 }
 
@@ -75571,6 +75697,43 @@ interface HuggingFaceLikeResult {
   liked: boolean;
 }
 
+interface HuggingFaceCreateCollectionArgs {
+  title: string;
+  description?: string;
+  namespace?: string;
+  private?: boolean;
+}
+
+interface HuggingFaceCollectionCreated {
+  slug: string;
+  title: string;
+  private: boolean;
+  url: string;
+}
+
+interface HuggingFaceAddToCollectionArgs {
+  slug: string;
+  id: string;
+  type?: "model" | "dataset" | "space" | "paper";
+  note?: string;
+}
+
+interface HuggingFaceCollectionItemAdded {
+  slug: string;
+  id: string;
+  type: string;
+  added: boolean;
+}
+
+interface HuggingFaceCollectionRef {
+  slug: string;
+}
+
+interface HuggingFaceCollectionDeleted {
+  slug: string;
+  deleted: boolean;
+}
+
   /**
    * Hugging Face (huggingface.co) — the trending models and datasets on the Hub right now,
    * keyword search over every public model and dataset (by name, author or task, sorted by
@@ -75841,6 +76004,26 @@ interface HuggingFaceLikeResult {
      * id: "openai-community/gpt2" }).
      */
     unlikeRepo(args: HuggingFaceLikeArgs, opts?: ConnectionOption): Promise<HuggingFaceLikeResult>;
+
+    /**
+     * Creates a collection on the signed-in caller's account (or `namespace`, an org they belong
+     * to); PRIVATE unless `private: false`. Returns its `slug`, the input to addToCollection.
+     * Example: createCollection({ title: "My reading list" }).
+     */
+    createCollection(args: HuggingFaceCreateCollectionArgs, opts?: ConnectionOption): Promise<HuggingFaceCollectionCreated>;
+
+    /**
+     * Adds a model, dataset, Space or paper (`type`, "model" by default) to a collection the
+     * signed-in caller owns; `slug` is from createCollection or searchCollections. Example:
+     * addToCollection({ slug: "me/my-reading-list-abc123", id: "openai-community/gpt2" }).
+     */
+    addToCollection(args: HuggingFaceAddToCollectionArgs, opts?: ConnectionOption): Promise<HuggingFaceCollectionItemAdded>;
+
+    /**
+     * Deletes a collection the signed-in caller owns. Cannot be undone. Example:
+     * deleteCollection({ slug: "me/my-reading-list-abc123" }).
+     */
+    deleteCollection(args: HuggingFaceCollectionRef, opts?: ConnectionOption): Promise<HuggingFaceCollectionDeleted>;
   }
 }
 
@@ -76288,6 +76471,19 @@ interface HyattGetAwardChartResult {
   charts: HyattAwardChart[];
 }
 
+interface HyattLoyaltyAccount {
+  programName: string; // "World of Hyatt"
+  memberNumber: string | null; // the World of Hyatt number
+  pointsBalance: number | null;
+  pointsUnit: string;
+  pointsExpiration: string | null; // null: the profile states no date
+  pointsExpirationRule: string;
+  eliteStatus: string | null; // "Member", "Discoverist", "Explorist", "Globalist"
+  nextTier: string | null;
+  progressToNextTier: { unit: string | null /* "qualifying nights" */; current: number | null; required: number | null } | null;
+  warnings: string[]; // empty unless the tier tracker did not answer (then the tier fields are null)
+}
+
   /**
    * Hyatt's own site: find Hyatt hotels anywhere by city or name, read a hotel's details and
    * World of Hyatt award category, and read the published World of Hyatt award charts.
@@ -76318,6 +76514,13 @@ interface HyattGetAwardChartResult {
      * nights.
      */
     getAwardChart(): Promise<HyattGetAwardChartResult>;
+
+    /**
+     * Reads the signed-in caller's own World of Hyatt account: member number, points balance, the
+     * 24-month points-expiry rule, elite tier, the next tier and qualifying nights toward it. The
+     * caller signs in through the relay or a persona signup.
+     */
+    getLoyaltyAccount(opts?: ConnectionOption): Promise<HyattLoyaltyAccount>;
 
     /**
      * Makes a NEW Hyatt account with the person's own email and password, in a session. Pauses
@@ -94656,6 +94859,38 @@ interface MarketIndex {
   changePercent: number;
 }
 
+interface SearchArticlesArgs {
+  query: string; // A MarketWatch news search term.
+  limit?: number; // Max rows; default 50.
+}
+
+interface MarketMover {
+  symbol: string;
+  name: string;
+  price: number;
+  change: number;
+  changePercent: number;
+  category: "gainer" | "loser" | "active";
+}
+
+interface ArticlePage {
+  results: ArticleRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface MarketMoverPage {
+  results: MarketMover[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
   /**
    * MarketWatch (Dow Jones) market news, headlines and stock quotes — surveyed, functions not
    * yet built.
@@ -94699,6 +94934,15 @@ interface MarketIndex {
 
     /** Lists MarketWatch's major market indices with level and change. */
     listMarketIndices(): Promise<MarketIndex[]>;
+
+    /**
+     * Searches MarketWatch news for a query and returns matching articles with headline, URL and
+     * date.
+     */
+    searchArticles(args: SearchArticlesArgs): Promise<ArticlePage>;
+
+    /** Lists today's top gainers, losers and most-active stocks. */
+    listMovers(): Promise<MarketMoverPage>;
 
     /**
      * Makes a NEW MarketWatch account with the person's own email and password, in a session.
@@ -94913,6 +95157,17 @@ interface MarriottHotelListing {
   place: string; // the resolved place slug, e.g. "usa-maryland"
 }
 
+interface MarriottLoyaltyAccount {
+  programName: string;
+  memberNumber: string | null;
+  pointsBalance: number | null;
+  pointsUnit: string;
+  pointsExpiration: string | null;
+  eliteStatus: string | null;
+  nextTier: string | null;
+  progressToNextTier: { unit: string | null; current: number | null; required: number | null } | null;
+}
+
   /** Marriott Bonvoy hotel search, award availability, reservations and property details. */
   interface Unit {
     /**
@@ -94923,6 +95178,12 @@ interface MarriottHotelListing {
      * not always carries a city. Returns each property's marsha id, name, brand and overview URL.
      */
     findHotels(args: {place: string, query?: string}): Promise<MarriottHotelListing[]>;
+
+    /**
+     * Reads the signed-in caller's own Marriott Bonvoy member number, points, expiry, elite status
+     * and next-tier progress.
+     */
+    getLoyaltyAccount(opts?: ConnectionOption): Promise<MarriottLoyaltyAccount>;
 
     /**
      * Makes a NEW Marriott account with the person's own email and password, in a session. Pauses
@@ -115492,6 +115753,24 @@ interface PoliticoNewsletterIssue {
   published: string | null; // ISO 8601, with offset when the page gives one
 }
 
+interface GetAuthorArgs {
+  author: string;
+}
+
+interface PoliticoAuthor {
+  name: string;
+  title: string | null; // e.g. Defense Reporter
+  bio: string | null; // paragraphs separated by blank lines
+  twitter: string | null;
+  image: string | null;
+  recentStories: PoliticoAuthorStory[];
+}
+
+interface PoliticoAuthorStory {
+  title: string;
+  url: string;
+}
+
 interface GetNewsletterIssueArgs {
   url: string;
 }
@@ -115545,6 +115824,9 @@ interface PoliticoNewsletterIssueDetail {
      * and update times, image and body text (partial when paywalled).
      */
     getArticle(args: GetArticleArgs): Promise<PoliticoArticle>;
+
+    /** Reads a staff page (/staff/<slug>): name, title, bio and the reporter's latest stories. */
+    getAuthor(args: GetAuthorArgs): Promise<PoliticoAuthor>;
 
     /**
      * Lists POLITICO's sections, columnists and newsletter pages from its main menu, with the path
@@ -156243,6 +156525,7 @@ interface walmartWeeklyAd {
   flyerId: number | null;
   validFrom: string | null;
   validTo: string | null;
+  flippFlyerCount: number | null;
   items: walmartWeeklyAdItem[];
   warnings: string[];
 }

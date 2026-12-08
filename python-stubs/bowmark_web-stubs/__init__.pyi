@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: ad8519897d4648c016f8e97915fb5d7ad0381af45bdd4b0033825c2d4fe438c8
-# 103 capabilities, 1121 providers, 7120 typed functions, 20 refused.
+# Manifest version: e0e75a3f92f10d17d0fc3aa06281919f4d5d66e80257dc2aede5fadd720d19e3
+# 103 capabilities, 1121 providers, 7135 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -17880,6 +17880,46 @@ class Prv_buzzfeed_BuzzfeedSuggestions_Out_topics_item_Out(TypedDict):
     name: str
     url: str
 
+class Prv_buzzfeed_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_buzzfeed_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_buzzfeed_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_buzzfeed_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_buzzfeed_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_buzzfeed_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_buzzfeed_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_buzzfeed_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_bykoket_KoketProductSummary_Out(TypedDict):
     id: str
     name: str
@@ -24176,6 +24216,102 @@ class Prv_cleartrip_CleartripHotel_Out(TypedDict):
     description: str | None
     pageUrl: str
 
+class Prv_cleveland_clinic_SearchSiteArgs_In(TypedDict):
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    query: str
+
+class Prv_cleveland_clinic_SiteHitPage_Out(TypedDict):
+    total: float
+    items: list[Prv_cleveland_clinic_SiteHit_Out]
+
+class Prv_cleveland_clinic_SiteHit_Out(TypedDict):
+    type: str | None
+    title: str
+    description: str | None
+    url: str | None
+
+class Prv_cleveland_clinic_FindDoctorsArgs_In(TypedDict):
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    query: NotRequired[str]
+
+class Prv_cleveland_clinic_DoctorPage_Out(TypedDict):
+    total: float
+    items: list[Prv_cleveland_clinic_Doctor_Out]
+
+class Prv_cleveland_clinic_Doctor_Out(TypedDict):
+    id: str
+    npi: str | None
+    name: str
+    title: str | None
+    gender: str | None
+    summary: str | None
+    departments: list[str]
+    institutes: list[str]
+    specialtyInterests: list[str]
+    languages: list[str]
+    locations: list[Prv_cleveland_clinic_Doctor_Out_locations_item_Out]
+    phone: str | None
+    rating: float | None
+    ratingCount: float | None
+    acceptsAppointments: bool
+    image: str | None
+
+class Prv_cleveland_clinic_Doctor_Out_locations_item_Out(TypedDict):
+    id: str | None
+    name: str
+    city: str | None
+    region: str | None
+
+class Prv_cleveland_clinic_GetDoctorArgs_In(TypedDict):
+    id: str
+
+class Prv_cleveland_clinic_FindLocationsArgs_In(TypedDict):
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    query: NotRequired[str]
+
+class Prv_cleveland_clinic_LocationPage_Out(TypedDict):
+    total: float
+    items: list[Prv_cleveland_clinic_Location_Out]
+
+class Prv_cleveland_clinic_Location_Out(TypedDict):
+    id: str
+    name: str
+    slug: str | None
+    url: str
+    address: Prv_cleveland_clinic_Location_Out_address_Out
+    phone: str | None
+    latitude: float | None
+    longitude: float | None
+    types: list[str]
+    specialties: list[str]
+    services: list[str]
+    description: str | None
+    image: str | None
+    hours: list[Prv_cleveland_clinic_Location_Out_hours_item_Out]
+
+class Prv_cleveland_clinic_Location_Out_address_Out(TypedDict):
+    street: str | None
+    city: str | None
+    region: str | None
+    postalCode: str | None
+    country: str | None
+
+class Prv_cleveland_clinic_Location_Out_hours_item_Out(TypedDict):
+    name: str
+    alwaysOpen: bool
+    days: list[Prv_cleveland_clinic_Location_Out_hours_item_Out_days_item_Out]
+
+class Prv_cleveland_clinic_Location_Out_hours_item_Out_days_item_Out(TypedDict):
+    day: str
+    opens: str | None
+    closes: str | None
+
+class Prv_cleveland_clinic_GetLocationArgs_In(TypedDict):
+    id: str
+
 class Prv_cleveland_clinic_GetHealthArticleArgs_In(TypedDict):
     url: str
 
@@ -29864,6 +30000,7 @@ class Prv_direct_book_DirectBookPolicies_Out(TypedDict):
     name: str
     policies: list[Prv_direct_book_DirectBookPolicy_Out]
     taxes: list[Prv_direct_book_DirectBookTax_Out]
+    taxCount: float
     policiesUrl: str
 
 class Prv_direct_book_DirectBookPolicy_Out(TypedDict):
@@ -49396,6 +49533,37 @@ class Prv_huggingface_HuggingFaceLikeResult_Out(TypedDict):
     type: Literal["model"] | Literal["dataset"] | Literal["space"]
     liked: bool
 
+class Prv_huggingface_HuggingFaceCreateCollectionArgs_In(TypedDict):
+    title: str
+    description: NotRequired[str]
+    namespace: NotRequired[str]
+    private: NotRequired[bool]
+
+class Prv_huggingface_HuggingFaceCollectionCreated_Out(TypedDict):
+    slug: str
+    title: str
+    private: bool
+    url: str
+
+class Prv_huggingface_HuggingFaceAddToCollectionArgs_In(TypedDict):
+    slug: str
+    id: str
+    type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"] | Literal["paper"]]
+    note: NotRequired[str]
+
+class Prv_huggingface_HuggingFaceCollectionItemAdded_Out(TypedDict):
+    slug: str
+    id: str
+    type: str
+    added: bool
+
+class Prv_huggingface_HuggingFaceCollectionRef_In(TypedDict):
+    slug: str
+
+class Prv_huggingface_HuggingFaceCollectionDeleted_Out(TypedDict):
+    slug: str
+    deleted: bool
+
 class Prv_hulu_searchTitles_args_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -49707,6 +49875,23 @@ class Prv_hyatt_HyattAwardChart_Out(TypedDict):
 class Prv_hyatt_HyattAwardChart_Out_rows_item_Out(TypedDict):
     label: str
     points: list[float | None]
+
+class Prv_hyatt_HyattLoyaltyAccount_Out(TypedDict):
+    programName: str
+    memberNumber: str | None
+    pointsBalance: float | None
+    pointsUnit: str
+    pointsExpiration: str | None
+    pointsExpirationRule: str
+    eliteStatus: str | None
+    nextTier: str | None
+    progressToNextTier: Prv_hyatt_HyattLoyaltyAccount_Out_progressToNextTier_u0_Out | None
+    warnings: list[str]
+
+class Prv_hyatt_HyattLoyaltyAccount_Out_progressToNextTier_u0_Out(TypedDict):
+    unit: str | None
+    current: float | None
+    required: float | None
 
 class Prv_hyatt_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -61930,6 +62115,34 @@ class Prv_marketwatch_MarketIndex_Out(TypedDict):
     change: float
     changePercent: float
 
+class Prv_marketwatch_SearchArticlesArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+
+class Prv_marketwatch_ArticlePage_Out(TypedDict):
+    results: list[Prv_marketwatch_ArticleRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_marketwatch_MarketMoverPage_Out(TypedDict):
+    results: list[Prv_marketwatch_MarketMover_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_marketwatch_MarketMover_Out(TypedDict):
+    symbol: str
+    name: str
+    price: float
+    change: float
+    changePercent: float
+    category: Literal["gainer"] | Literal["loser"] | Literal["active"]
+
 class Prv_marketwatch_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
     channel: Literal["email"] | Literal["sms"]
@@ -62121,6 +62334,21 @@ class Prv_marriott_MarriottHotelListing_Out(TypedDict):
     brand: str
     url: str
     place: str
+
+class Prv_marriott_MarriottLoyaltyAccount_Out(TypedDict):
+    programName: str
+    memberNumber: str | None
+    pointsBalance: float | None
+    pointsUnit: str
+    pointsExpiration: str | None
+    eliteStatus: str | None
+    nextTier: str | None
+    progressToNextTier: Prv_marriott_MarriottLoyaltyAccount_Out_progressToNextTier_u0_Out | None
+
+class Prv_marriott_MarriottLoyaltyAccount_Out_progressToNextTier_u0_Out(TypedDict):
+    unit: str | None
+    current: float | None
+    required: float | None
 
 class Prv_marriott_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -75745,6 +75973,21 @@ class Prv_politico_PoliticoArticle_Out(TypedDict):
 class Prv_politico_PoliticoArticle_Out_authors_item_Out(TypedDict):
     name: str
     url: str | None
+
+class Prv_politico_GetAuthorArgs_In(TypedDict):
+    author: str
+
+class Prv_politico_PoliticoAuthor_Out(TypedDict):
+    name: str
+    title: str | None
+    bio: str | None
+    twitter: str | None
+    image: str | None
+    recentStories: list[Prv_politico_PoliticoAuthorStory_Out]
+
+class Prv_politico_PoliticoAuthorStory_Out(TypedDict):
+    title: str
+    url: str
 
 class Prv_politico_listSections_return_Out(TypedDict):
     sections: list[Prv_politico_PoliticoSection_Out]
@@ -103772,6 +104015,7 @@ class Prv_walmart_walmartWeeklyAd_Out(TypedDict):
     flyerId: float | None
     validFrom: str | None
     validTo: str | None
+    flippFlyerCount: float | None
     items: list[Prv_walmart_walmartWeeklyAdItem_Out]
     warnings: list[str]
 
@@ -120980,6 +121224,18 @@ class Prv_buzzfeed(Protocol):
     async def suggestSearch(self, args: Prv_buzzfeed_BuzzfeedSuggestArgs_In, /) -> Prv_buzzfeed_BuzzfeedSuggestions_Out:
         """Returns BuzzFeed's search autocomplete suggestions and matching topics."""
 
+    async def signup(self, args: Any, /) -> Prv_buzzfeed_signup_return_u0_Out | Prv_buzzfeed_signup_return_u1_Out | Prv_buzzfeed_signup_return_u2_Out | Prv_buzzfeed_signup_return_u3_Out:
+        """Makes a NEW BuzzFeed account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_buzzfeed_confirmSignup_return_u0_Out | Prv_buzzfeed_confirmSignup_return_u1_Out | Prv_buzzfeed_confirmSignup_return_u2_Out | Prv_buzzfeed_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_bykoket(Protocol):
     """Reads KOKET's public furniture, lighting and textiles storefront (bykoket.com/shop) —
     search the catalog, read a product's live price, stock and description, and get the
@@ -124224,6 +124480,29 @@ class Prv_cleveland_clinic(Protocol):
     """Cleveland Clinic: Health Library articles and drugs, Find a Doctor, locations and wait
     times, clinical trials and the Health Essentials blog — all logged out.
     """
+
+    async def searchSite(self, args: Prv_cleveland_clinic_SearchSiteArgs_In, /) -> Prv_cleveland_clinic_SiteHitPage_Out:
+        """Search the whole Cleveland Clinic site by words: health library pages, doctors,
+        locations and departments, each with its url.
+        """
+
+    async def findDoctors(self, args: Prv_cleveland_clinic_FindDoctorsArgs_In, /) -> Prv_cleveland_clinic_DoctorPage_Out:
+        """Find Cleveland Clinic doctors and providers by name, specialty, condition or city; ids
+        go to getDoctor.
+        """
+
+    async def getDoctor(self, args: Prv_cleveland_clinic_GetDoctorArgs_In, /) -> Prv_cleveland_clinic_Doctor_Out:
+        """Read one provider's profile by id: departments, languages, locations, rating and whether
+        they take appointments.
+        """
+
+    async def findLocations(self, args: Prv_cleveland_clinic_FindLocationsArgs_In, /) -> Prv_cleveland_clinic_LocationPage_Out:
+        """Find Cleveland Clinic hospitals, family health centers and other locations by name,
+        city, ZIP or specialty; ids go to getLocation.
+        """
+
+    async def getLocation(self, args: Prv_cleveland_clinic_GetLocationArgs_In, /) -> Prv_cleveland_clinic_Location_Out:
+        """Read one location by id: address, phone, hours, specialties and services."""
 
     async def getHealthArticle(self, args: Prv_cleveland_clinic_GetHealthArticleArgs_In, /) -> Prv_cleveland_clinic_HealthArticle_Out:
         """Read one Cleveland Clinic Health Library page by url or path: title, summary,
@@ -136744,6 +137023,23 @@ class Prv_huggingface(Protocol):
         unlikeRepo({ id: "openai-community/gpt2" }).
         """
 
+    async def createCollection(self, args: Prv_huggingface_HuggingFaceCreateCollectionArgs_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceCollectionCreated_Out:
+        """Creates a collection on the signed-in caller's account (or `namespace`, an org they
+        belong to); PRIVATE unless `private: false`. Returns its `slug`, the input to
+        addToCollection. Example: createCollection({ title: "My reading list" }).
+        """
+
+    async def addToCollection(self, args: Prv_huggingface_HuggingFaceAddToCollectionArgs_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceCollectionItemAdded_Out:
+        """Adds a model, dataset, Space or paper (`type`, "model" by default) to a collection the
+        signed-in caller owns; `slug` is from createCollection or searchCollections. Example:
+        addToCollection({ slug: "me/my-reading-list-abc123", id: "openai-community/gpt2" }).
+        """
+
+    async def deleteCollection(self, args: Prv_huggingface_HuggingFaceCollectionRef_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceCollectionDeleted_Out:
+        """Deletes a collection the signed-in caller owns. Cannot be undone. Example:
+        deleteCollection({ slug: "me/my-reading-list-abc123" }).
+        """
+
 class Prv_hulu(Protocol):
     """Hulu streaming: search the catalog, read series, movies, episodes, genres, networks and
     plan prices; the caller's watchlist and profiles.
@@ -136905,6 +137201,12 @@ class Prv_hyatt(Protocol):
         Upper, Top), for standard rooms, Club, standard suites and premium suites; the
         all-inclusive (A-F) and Miraval charts; the Points + Cash charts; and the points for
         room upgrades on paid nights.
+        """
+
+    async def getLoyaltyAccount(self, opts: ConnectionOption | None = None, /) -> Prv_hyatt_HyattLoyaltyAccount_Out:
+        """Reads the signed-in caller's own World of Hyatt account: member number, points balance,
+        the 24-month points-expiry rule, elite tier, the next tier and qualifying nights toward
+        it. The caller signs in through the relay or a persona signup.
         """
 
     async def signup(self, args: Any, /) -> Prv_hyatt_signup_return_u0_Out | Prv_hyatt_signup_return_u1_Out | Prv_hyatt_signup_return_u2_Out | Prv_hyatt_signup_return_u3_Out:
@@ -143156,6 +143458,14 @@ class Prv_marketwatch(Protocol):
     async def listMarketIndices(self, /) -> list[Prv_marketwatch_MarketIndex_Out]:
         """Lists MarketWatch's major market indices with level and change."""
 
+    async def searchArticles(self, args: Prv_marketwatch_SearchArticlesArgs_In, /) -> Prv_marketwatch_ArticlePage_Out:
+        """Searches MarketWatch news for a query and returns matching articles with headline, URL
+        and date.
+        """
+
+    async def listMovers(self, /) -> Prv_marketwatch_MarketMoverPage_Out:
+        """Lists today's top gainers, losers and most-active stocks."""
+
     async def signup(self, args: Any, /) -> Prv_marketwatch_signup_return_u0_Out | Prv_marketwatch_signup_return_u1_Out | Prv_marketwatch_signup_return_u2_Out | Prv_marketwatch_signup_return_u3_Out:
         """Makes a NEW MarketWatch account with the person's own email and password, in a session.
         Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
@@ -143204,6 +143514,11 @@ class Prv_marriott(Protocol):
         the list by a case-insensitive substring match against each property's own display name,
         which often but not always carries a city. Returns each property's marsha id, name,
         brand and overview URL.
+        """
+
+    async def getLoyaltyAccount(self, opts: ConnectionOption | None = None, /) -> Prv_marriott_MarriottLoyaltyAccount_Out:
+        """Reads the signed-in caller's own Marriott Bonvoy member number, points, expiry, elite
+        status and next-tier progress.
         """
 
     async def signup(self, args: Any, /) -> Prv_marriott_signup_return_u0_Out | Prv_marriott_signup_return_u1_Out | Prv_marriott_signup_return_u2_Out | Prv_marriott_signup_return_u3_Out:
@@ -149645,6 +149960,9 @@ class Prv_politico(Protocol):
         """Reads one article by URL or path (/news/YYYY/MM/DD/<slug>): headline, dek, authors,
         publish and update times, image and body text (partial when paywalled).
         """
+
+    async def getAuthor(self, args: Prv_politico_GetAuthorArgs_In, /) -> Prv_politico_PoliticoAuthor_Out:
+        """Reads a staff page (/staff/<slug>): name, title, bio and the reporter's latest stories."""
 
     async def listSections(self, /) -> Prv_politico_listSections_return_Out:
         """Lists POLITICO's sections, columnists and newsletter pages from its main menu, with the
