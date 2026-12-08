@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,210 sites, generated 2026-12-08.
+# Every website Bowmark covers and the functions it has: 157,203 sites, generated 2026-12-08.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -717,7 +717,6 @@
 = 3b764bc8 get_hotel#0094d640 hotels_near_landmark#55e92f9c hotels_near_location#7490fac7 search_hotels#2421cbec
 = 3b819f4c get_component#54b29c48 list_components#daea6ffc
 = 3baae025 getEntity search sparql
-= 3bd04e5a getArticle getAuthor getLiveBlog getRanking getTopic listArticlesByDate listComments listFactChecks listLatestNews listLiveBlogs listNewsletters listPodcasts listRankings listSection listSections searchArticles
 = 3bddfb6e get_product#f3d106f8 get_store_info#a6449078 list_categories#5714502c search_products#a7acccfa
 = 3be299b7 listTags searchRepositories
 = 3bf3487d country_overview#233b5876 find_mountains_near#23008ed5 find_trails_near#446a87e4 get_trail#c05d6afd search_mountains#1453e725 search_trails#bb628537 upcoming_hikes#4a351abc
@@ -879,7 +878,6 @@
 = 477d68e5 bin_lookup#e908241c iban_validate#98cf1c3b luhn_check#4be84c6d mcc_lookup#db116603 swift_lookup#ebeb9e46
 = 4788111b findHotels
 = 478c7c59 getCreditCard listCreditCards
-= 47bddd3d get_tender_details#cf09e39f search_tenders#48494b2b
 = 47f7d71d address_counterparties#4a4f59a3 address_counterparties_batch#00934314 address_dex_trades#ed4ce333 address_first_funder#5549d185 address_historical_balances#6050b473 address_labels#835fc4d9 address_perp_positions#f8e65143 address_portfolio#8cc700e1 address_related_addresses#0f34d991 address_transactions#d4399553 entity_name_search#1df2dd26 fund_token_balances#4353afdc general_search#e537d92e get_feedback#1f1a9ab9 get_feedback_preferences#67d589cf growth_chain_rank#0e2f8b9b hyperliquid_leaderboard#33c3d04f nansen_score_top_tokens#1eb5ce0b smart_traders_and_funds_dcas#817119a1 smart_traders_and_funds_dex_trades#fb6b4a50 smart_traders_and_funds_historical_token_balances#f91a67f0 smart_traders_and_funds_netflow#68ae077f smart_traders_and_funds_perp_trades#5b9273b9 smart_traders_and_funds_pnl_leaderboard#dffbd153 smart_traders_and_funds_token_balances#c36dd47b submit_feedback#5d98ec7f token_current_top_holders#57124e05 token_dex_trades#c23fd038 token_discovery_screener#f6fe3615 token_flows#7069cf9d token_info#00c87f4e token_jup_dca#622954fd token_ohlcv#bcfbdbf6 token_pnl_leaderboard#a378eee9 token_quant_scores#d2ca4fe9 token_recent_flows_summary#a997f874 token_sectors#daea6ffc token_technical_indicators#3765998c token_transfers#0ef5b16b token_who_bought_sold#76d52678 transaction_lookup#cb988c16 wallet_pnl_for_token#bb56a726 wallet_pnl_summary#848ab7ee
 = 480fe5f9 get_scope#a6449078 get_usage#a6449078 search_airplay#9f536ab4
 = 48105479 contract_abi#1c576c17 contract_source#8d017f20 get_address#12effd2e get_block#7d6ed9ce get_logs#b0a13814 get_nft#665074b9 get_token#1c576c17 get_tx#bc825a52 read_docs#127537be search#da6a0c60 search_docs#e6ed83fb
@@ -2293,6 +2291,7 @@
 = bd7911a5 getDoc listDocs
 = bd91d582 check_domain_availability#8b27cea4 get_reseller_info#d9873742 get_tld_price#8f06fff3 whois_lookup#42e9aa66
 = bda02b59 code_execution#0e1f98eb connect_mcp_server#7ee893d3 delete_agent#b83bb268 delete_agent_skill#8af67662 delete_credential#b88ad4d3 delete_private_mcp_server#cc26c4e2 describe_tool#928b03f8 discover_mcp_servers#266da01f get_agents#9b7b501a get_workspace_usage#5966bae8 health_check#c63168c1 list_agent_runs#4c8646aa list_connected_mcp_servers#54701efc list_credentials#235bcd37 list_tool_executions#90661f32 remove_mcp_server_from_workspace#cc26c4e2 test_connected_mcp_server#ac5f5402 trigger_agent_run#ccd28303 turn_off_mcp_server#cc26c4e2 upsert_agent#3317e6d9 upsert_agent_skill#7eb881fc upsert_credential#4f33cf95
+= bdad1be4 getArticle getQuote listArticles listHeadlines listMarketIndices listQuotes listSections
 = bde988cd getTitle search
 = bdf2ce97 newsletter-subscription#a6449078 site-search#b586a259
 = be0106db getHotel searchHotels
@@ -2339,7 +2338,6 @@
 = c11907a4 getObituary searchObituaries
 = c129f58a lookup search
 = c139189e checkDrugCoverage checkEnrollmentEligibility checkProviderCoverage estimateEligibility estimateOutOfPocketCosts findLocalHelp getPlan searchDentalPlans searchPlans
-= c13a5839 getArticle getQuote listArticles listHeadlines listQuotes listSections
 = c13ac639 add_finding_link#093bc29f add_finding_relation#b8624d7e archive_notification#d0c41bbd bulk_set_finding_stage#7cfa59fe bulk_update_test_cases#c9353bf1 create_comment#7911c256 create_custom_letter#adfe8899 create_draft#d6c9dfb8 create_final_report#948fd500 create_finding#f16e5495 create_intake_finding#85c80ba7 delete_comment#abbae436 delete_custom_letter#61619b05 delete_draft#08063d0b delete_final_report#29b9da2c delete_finding#de03eb7d delete_finding_link#d9a50ba0 delete_test_case_suite#ea917225 delete_test_cases#f4a231e5 draft_client_update#013e0ae8 export_attestation_pdf#26990394 export_custom_letter_pdf#547487fb export_final_report_pdf#898f95bd export_finding_markdown#de03eb7d export_finding_pdf#de03eb7d get_asset#7824f304 get_custom_letter#61619b05 get_dark_web_analytics#b206ca7d get_dark_web_status#b39d5229 get_draft#08063d0b get_final_report#29b9da2c get_final_report_draft#013e0ae8 get_finding#de03eb7d get_finding_by_identifier#71bd8a2f get_progress_update_history#013e0ae8 get_project#013e0ae8 get_project_deadline#013e0ae8 get_project_summary#71a1aa26 get_test_case_auto_progress#013e0ae8 get_unread_notification_count#b39d5229 get_update_history_entry#8faf3316 hydrate_final_report#013e0ae8 list_activities#de03eb7d list_asset_changes#c29d7994 list_assets#38124019 list_comments#de03eb7d list_custom_letters#daea6ffc list_dark_web_leaks#449ca604 list_drafts#80af72eb list_final_reports#013e0ae8 list_finding_attachments#de03eb7d list_finding_links#de03eb7d list_finding_relations#de03eb7d list_findings#7eb20fba list_intake_findings#1dc65c68 list_labels#013e0ae8 list_members#013e0ae8 list_notifications#36743b2b list_projects#b39d5229 list_states#013e0ae8 list_test_case_checklists#daea6ffc list_test_case_suites#013e0ae8 list_test_cases#371ad5c0 list_update_history#f892f82e list_workspace_deadlines#b39d5229 list_workspace_members#b39d5229 list_workspaces#daea6ffc mark_all_notifications_read#86d8fab8 mark_notification_read#6b3c277f mark_test_cases_tested_percent#8d345b4e preview_custom_letter#7539b573 preview_final_report#c46b6507 publish_draft#41f4d28f request_retest#98cc54b1 save_final_report_draft#3fc2eac2 search_findings#e35ad0e2 seed_test_cases#155dcc42 send_client_update#ef19b390 send_progress_update#1a18ebc0 set_finding_stage#c048bc09 set_project_deadline#1e7d6659 triage_intake_finding#fe80e057 update_comment#0b7c1225 update_custom_letter#d9d919e2 update_dark_web_leak_status#da5f863d update_draft#6a19d9d8 update_final_report#647e02d0 update_finding#62aa0e1c update_test_case#67e34c38 update_test_case_auto_progress#28749336 update_test_case_suite#431ea7b8 whoami#daea6ffc
 = c1449fd9 steam_bans#c52e63bc steam_batch#bf2e6a55 steam_compare#a885c78d steam_convert#64fdc34c steam_faceit#c52e63bc steam_friends#bc50ceea steam_identity#c52e63bc steam_profile#c52e63bc steam_summary#7f083b03
 = c14a97a6 account_information#99a82ecf banks_balance_get#f85e708b banks_list#a0d05df8 banks_transactions#4193a400 clients_contacts_get#b288d9f1 clients_get#4a8e38c3 clients_list#2e35d116 invoices_get#4ed1b5d1 invoices_list#a732eff9 journals_get#6f67232c journals_list#bc916901 ledgers_list#58732aaf ledgers_transactions#15ed60d7 purchases_get#3859b079 purchases_list#924ea4c3 reports_ageing#d9e13d6d reports_balance_sheet#5799751c reports_chart_of_accounts#847a12a6 reports_profit_and_loss#06cafd30 reports_vat_obligations#5c6c5fbd suppliers_get#20960491 suppliers_list#641daf94
@@ -2391,6 +2389,7 @@
 = c677fd87 discover#6785787e execute#f51eee66 submit-feedback#ca3c626d
 = c67e58d0 archive_prompt#fa326f42 archive_reference#5141a0ff attach_prompt_media#0e5a765c attach_workspace_images#fecfd590 cancel_agent_run#44800618 classify_image#6c891768 compose_video_edit#a64caec0 create_reference#3d8425ff create_skill#7227b485 create_template#4d68fa18 create_upload#562fec4d create_workspace#4875ce82 detect_reference_regions#21601163 enhance_video#49498fa4 generate_images#4971a59d generate_lookbook_images#4971a59d generate_music#4a549f59 generate_video#8e93caaf get_agent_run#4f376d37 get_agent_run_view#ebb395fb get_profile#daea6ffc get_prompt#fb536d9a get_prompt_view#ebb395fb get_reference#4af085db get_template#aef5592c get_template_text#8d2f0ade get_video_inspection#0c623ab7 get_workspace#4af085db import_media#8fd49488 inspect_video#1d3328ee list_gallery_templates#e4e5d4a3 list_models#68cf2777 list_prompts#4b5dc35b list_references#614eb529 list_templates#7d1deb06 list_workspaces#a95f5222 open_astria#dac6f639 replace_prompt_media#6bf1579c reply_agent_run#0fdf9184 request_upload#3eab3152 run_template#6d763b7e save_media_as_prompt#33284cb2 search_astria_references#b51a900a update_prompt#576bf3b5 update_reference#d79e30cd update_skill#713570ba update_template#06525166 update_workspace#bbf48577 validate_generation#1c099779
 = c67ff48c get-companies-by-mrs#e37f5c29 get-company-case-studies#514686e5 get-company-details#514686e5 get-company-reviews#514686e5 get-market-research-specialties#6579a11e get-market-research-specialty-details#e37f5c29 search-directory#432fea39
+= c686791b getArticle getAuthor getLiveBlog getMyAccount getRanking getTopic listArticlesByDate listComments listFactChecks listLatestNews listLiveBlogs listMyNewsletters listNewsletters listPodcasts listRankings listSection listSections searchArticles
 = c68a7ed0 get_change#c908be1f get_pages#ea2c47b6 list_changes#be3a7dd9 list_pages#288fc1c0 search#d470a882
 = c69839ea create_checkout#d8eb60ea get_course#c49f358c search_courses#6a92c07a search_golf_area#dd4c6d13 search_tee_times#f993ac65
 = c69c13ff categories category product searchStores store
@@ -47288,7 +47287,6 @@ abundancegiftdesign.com	bb34c1bd
 abundantacres.myshopify.com	a9af6443
 abundantreturns.com	bb34c1bd
 abuv-da-klouds.myshopify.com	a9af6443
-abwholesale.pk	8b50d914
 abwholesalemarket.myshopify.com	a9af6443
 abyssaquatics.co.uk	bb34c1bd
 abyssgamestore.ca	da39a3ee
@@ -70884,7 +70882,6 @@ dancingleaffarm.myshopify.com	a9af6443
 dancingorchid.co.uk	bb34c1bd
 dancingspiritsherbs.myshopify.com	a9af6443
 dancingwolfgallery.com	bb34c1bd
-dancovershop.com	4479a458
 dancovershop.dk	da39a3ee
 dancy-hair-spa.myshopify.com	a9af6443
 dandan-milwaukee.myshopify.com	a9af6443
@@ -72081,7 +72078,6 @@ demellierlondon.com	8b50d914
 demello-designs.myshopify.com	a9af6443
 dememo-compass.myshopify.com	a9af6443
 demenzun-media.myshopify.com	a9af6443
-demeterfragrance.com	4479a458
 demeubelimporteur.nl	da39a3ee
 demeyerfurniture.com	bb34c1bd
 demi-marriner.myshopify.com	a9af6443
@@ -78603,7 +78599,6 @@ etty-boo.myshopify.com	a9af6443
 etu-nsw-merchandise.myshopify.com	a9af6443
 eturelmadrid.myshopify.com	a9af6443
 etusker.com	bb34c1bd
-etwoodcrafts.com	8b50d914
 etxekalte.myshopify.com	a9af6443
 etxkravmaga.myshopify.com	a9af6443
 etymotic.com	4479a458
@@ -85256,7 +85251,6 @@ getbizsavvy.com	bb34c1bd
 getbooster.myshopify.com	a9af6443
 getbotlens.com	e5d887db
 getbrick.app	da39a3ee
-getbrick.com	4479a458
 getbubududu.com	bb34c1bd
 getbudonline.com	bb34c1bd
 getbullish.myshopify.com	a9af6443
@@ -89458,7 +89452,6 @@ hatcher-art.myshopify.com	a9af6443
 hatchets-and-axes.myshopify.com	61e64875
 hatchie-store.myshopify.com	a9af6443
 hatclub.com	37007769
-hatcountry.com	4479a458
 hate-drugs.myshopify.com	a9af6443
 hated-co.myshopify.com	a9af6443
 hatfarm.myshopify.com	a9af6443
@@ -94698,7 +94691,6 @@ inteligencia-quantica.myshopify.com	a9af6443
 intelladapt.myshopify.com	a9af6443
 intellaname.com	bb34c1bd
 intellectualpower.myshopify.com	a9af6443
-intelligentchange.com	4479a458
 intelligenthorsemanship.co.uk	bb34c1bd
 intelligentsia.com	134ddf07
 intelligentsiacoffee.com	4479a458
@@ -100348,6 +100340,7 @@ knotjustwool.myshopify.com	a9af6443
 knotsandanchor.myshopify.com	a9af6443
 knotsoflove.myshopify.com	a9af6443
 knotsoneuclid.myshopify.com	a9af6443
+knottedroadpress.com	da39a3ee
 knottenwol.nl	4479a458
 knottooshabby.net	bb34c1bd
 knotty-girl-designs.myshopify.com	a9af6443
@@ -100820,7 +100813,6 @@ kreo-creaties.myshopify.com	a9af6443
 kreo-tech.com	4479a458
 kreuzfahrten-zentrale.de	da39a3ee
 krewe-of-centurions.myshopify.com	a9af6443
-krewe.com	8b50d914
 krewella-merch.myshopify.com	a9af6443
 kriebels-en-krabbels.myshopify.com	a9af6443
 krieghoff.com	bb34c1bd
@@ -107949,7 +107941,7 @@ marketstash.myshopify.com	61e64875
 marketstreetnorth.myshopify.com	a9af6443
 markettaiwan.com.tw	4479a458
 markettamerch.myshopify.com	a9af6443
-marketwatch.com	c13a5839
+marketwatch.com	bdad1be4
 markgempage.myshopify.com	61e64875
 markharrod.com	bb34c1bd
 markhayes.com	bb34c1bd
@@ -115715,7 +115707,7 @@ newsongshop.myshopify.com	a9af6443
 newstandardelite.myshopify.com	a9af6443
 newsunshinetanning.com	bb34c1bd
 newsvips.com	da39a3ee
-newsweek.com	3bd04e5a
+newsweek.com	c686791b
 newt.net	d0597f9e
 newtechireland.com	bb34c1bd
 newton-microbial-laboratory.myshopify.com	a9af6443
@@ -117280,6 +117272,7 @@ nurserymen.com	a9af6443
 nurserynisarga.in	bb34c1bd
 nurseryplant.net	bb34c1bd
 nurserystickers.co	da39a3ee
+nursinghomedatabase.com	da39a3ee
 nursingqueen.com	da39a3ee
 nursingtote.com	a9af6443
 nurtureand.myshopify.com	a9af6443
@@ -143877,7 +143870,6 @@ tendenzestore.com	4479a458
 tender-ghost.myshopify.com	a9af6443
 tender-loving-empire.myshopify.com	a9af6443
 tender-merch.myshopify.com	a9af6443
-tenderdekho.com	47bddd3d
 tenderguru.ru	73cc5b88
 tenders.go.ke	04242f63
 tendersgo.com	685e74a3

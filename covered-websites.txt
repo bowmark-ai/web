@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 157,210 sites, generated 2026-12-08.
+# Every website Bowmark covers: 157,203 sites, generated 2026-12-08.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -44250,7 +44250,6 @@ abundancegiftdesign.com	Abundance Gift Design	6
 abundantacres.myshopify.com	Abundant Acres	10
 abundantreturns.com	Abundant Returns	6
 abuv-da-klouds.myshopify.com	Abuv Da Kloudz	10
-abwholesale.pk	abwholesale.pk	1
 abwholesalemarket.myshopify.com	A&B Wholesale Market Inc	10
 abyssaquatics.co.uk	Abyss Aquatics UK	6
 abyssgamestore.ca	abyssgamestore.ca	16
@@ -66916,7 +66915,7 @@ cultivation-brew-co.myshopify.com	Cultivation Brewing Co.	10
 cultiver.com	cultiver.com	14
 cultizm.com	cultizm.com	14
 cultkits.com	cultkits.com	14
-cultmia.com	cultmia.com	1
+cultmia.com	cultmia.com	16
 cultneverdies.myshopify.com	CultNeverDies	10
 cultofficial.com	cultofficial.com	14
 cultofindividuality.com	cultofindividuality.com	14
@@ -67846,7 +67845,6 @@ dancingleaffarm.myshopify.com	Dancing Leaf Farm	10
 dancingorchid.co.uk	Dancing Orchid	6
 dancingspiritsherbs.myshopify.com	dancingspiritsherbs	10
 dancingwolfgallery.com	Dancing Wolf Gallery	6
-dancovershop.com	dancovershop.com	14
 dancovershop.dk	dancovershop.dk	14
 dancy-hair-spa.myshopify.com	Dancy Hair Care	10
 dandan-milwaukee.myshopify.com	Dandan Milwaukee	10
@@ -68341,7 +68339,7 @@ day12-patisserie-de-daytra.myshopify.com	Patisserie de Daytra	8
 day2daylifeshop.myshopify.com	Day2Day Life Store	10
 day4musicstore.myshopify.com	Day 4 Store	10
 daya-me-gifts.myshopify.com	Daya & Me Gifts	10
-dayalopticalsindia.com	dayalopticalsindia.com	14
+dayalopticalsindia.com	dayalopticalsindia.com	1
 dayana.co	Jewelry By Dayana.co	10
 dayandmood.myshopify.com	Dayandmood - USA	10
 daybetter.com	daybetter.com	14
@@ -69043,7 +69041,6 @@ demellierlondon.com	demellierlondon.com	16
 demello-designs.myshopify.com	DeMello.Designs	10
 dememo-compass.myshopify.com	Dememo	10
 demenzun-media.myshopify.com	Demenzun Media	10
-demeterfragrance.com	demeterfragrance.com	14
 demeubelimporteur.nl	demeubelimporteur.nl	14
 demeyerfurniture.com	DeMeyer Furniture	6
 demi-marriner.myshopify.com	Demi Marriner	10
@@ -75565,7 +75562,6 @@ etty-boo.myshopify.com	Etty&Boo	10
 etu-nsw-merchandise.myshopify.com	ETU NSW Merchandise	10
 eturelmadrid.myshopify.com	eturelmadrid	10
 etusker.com	eTusker	6
-etwoodcrafts.com	etwoodcrafts.com	1
 etxekalte.myshopify.com	Etxekalte - Denda	10
 etxkravmaga.myshopify.com	etxkravmaga	10
 etymotic.com	etymotic.com	14
@@ -82218,7 +82214,6 @@ getbizsavvy.com	Women's Business Resource Community	6
 getbooster.myshopify.com	getbooster	10
 getbotlens.com	getbotlens.com	6
 getbrick.app	getbrick.app	14
-getbrick.com	getbrick.com	14
 getbubududu.com	Get Bubu Dudu	6
 getbudonline.com	Get Bud Online USA	6
 getbullish.myshopify.com	The Bullish Store	10
@@ -86420,7 +86415,6 @@ hatcher-art.myshopify.com	Hatcher Art	10
 hatchets-and-axes.myshopify.com	Hatchets and Axes (DELETE)	8
 hatchie-store.myshopify.com	Hatchie	10
 hatclub.com	hatclub.com	16
-hatcountry.com	hatcountry.com	14
 hate-drugs.myshopify.com	HATE DRUGS	10
 hated-co.myshopify.com	StaticGarage	10
 hatfarm.myshopify.com	甲西陸運株式会社	10
@@ -91660,7 +91654,6 @@ inteligencia-quantica.myshopify.com	Inteligencia Quantica	10
 intelladapt.myshopify.com	intellAdapt	10
 intellaname.com	Smart Custom Company Naming	6
 intellectualpower.myshopify.com	Intellectual Power	10
-intelligentchange.com	intelligentchange.com	14
 intelligenthorsemanship.co.uk	Intelligent Horsemanship	6
 intelligentsia.com	Intelligentsia Coffee	24
 intelligentsiacoffee.com	intelligentsiacoffee.com	14
@@ -97310,6 +97303,7 @@ knotjustwool.myshopify.com	knot just wool	10
 knotsandanchor.myshopify.com	Knots and Anchor	10
 knotsoflove.myshopify.com	Knots of Love (OFFICIAL)	10
 knotsoneuclid.myshopify.com	knotsoneuclid	10
+knottedroadpress.com	knottedroadpress.com	14
 knottenwol.nl	knottenwol.nl	14
 knottooshabby.net	Knot Too Shabby Furnishings	6
 knotty-girl-designs.myshopify.com	Knotty Girl Swivel Ski Pro Shop	10
@@ -97782,7 +97776,6 @@ kreo-creaties.myshopify.com	StudioPNG	10
 kreo-tech.com	kreo-tech.com	14
 kreuzfahrten-zentrale.de	kreuzfahrten-zentrale.de	1
 krewe-of-centurions.myshopify.com	Krewe of Centurions	10
-krewe.com	krewe.com	1
 krewella-merch.myshopify.com	Krewella Merch	10
 kriebels-en-krabbels.myshopify.com	Kriebels en Krabbels - Annelies Vonk	10
 krieghoff.com	Krieghoff	12
@@ -100969,7 +100962,7 @@ lingsmoment.com	lingsmoment.com	14
 linguafranca.nyc	linguafranca.nyc	16
 linguaphone.co.uk	Linguaphone UK	6
 linguigo.org	Linguigo	6
-lining.studio	lining.studio	14
+lining.studio	lining.studio	1
 linisbites.com	linisbites.com	14
 linjer.co	linjer.co	14
 link-kitchen-s.myshopify.com	Link Kitchen.S®︎	10
@@ -104911,7 +104904,7 @@ marketstash.myshopify.com	Urban2Suburban	8
 marketstreetnorth.myshopify.com	MARKET STREET NORTH	10
 markettaiwan.com.tw	markettaiwan.com.tw	14
 markettamerch.myshopify.com	Marketta Merch Bar	10
-marketwatch.com	MarketWatch	6
+marketwatch.com	MarketWatch	7
 markgempage.myshopify.com	markgempage	8
 markharrod.com	Mark Harrod Ltd.	6
 markhayes.com	Mark Hayes Productions	6
@@ -105031,7 +105024,7 @@ marstar.ca	MARSTAR CANADA	6
 marstek.de	marstek.de	14
 marstekcloud.com	marstekcloud.com	14
 marstekenergy.com	marstekenergy.com	14
-marsthelabel.com	marsthelabel.com	14
+marsthelabel.com	marsthelabel.com	1
 marsupialgear.com	marsupialgear.com	16
 marsupialpapers.com	Marsupial Papers	6
 marsvenus.in	Mars and Venus	6
@@ -112677,7 +112670,7 @@ newsongshop.myshopify.com	Newsongshop	10
 newstandardelite.myshopify.com	NEW STANDARD ELITE	10
 newsunshinetanning.com	New Sunshine LLC	6
 newsvips.com	newsvips.com	14
-newsweek.com	Newsweek	16
+newsweek.com	Newsweek	18
 newt.net	newt.net	12
 newtechireland.com	New Tech Ireland	6
 newton-microbial-laboratory.myshopify.com	Newton Microbial Laboratory	10
@@ -114242,6 +114235,7 @@ nurserymen.com	Nurserymen.Com	10
 nurserynisarga.in	Nursery Nisarga	6
 nurseryplant.net	Nursery Plant - #1 Best Plant Nursery in USA	6
 nurserystickers.co	nurserystickers.co	14
+nursinghomedatabase.com	nursinghomedatabase.com	12
 nursingqueen.com	nursingqueen.com	14
 nursingtote.com	NursingTote.com	10
 nurtureand.myshopify.com	Nurture&	10
@@ -124531,7 +124525,7 @@ read-cursive-fast.myshopify.com	Read Cursive Fast	10
 read-e-z.myshopify.com	Read E-Z	10
 readability.myshopify.com	readability	8
 readbros.co.nz	Read Bros. Hardware	6
-readdy.ai	readdy.ai	14
+readdy.ai	readdy.ai	21
 readerleader.co.uk	The Reader Leader	6
 readers.com	readers.com	14
 readershub4u.myshopify.com	Reader Hub	10
@@ -133146,7 +133140,7 @@ simesy-faq.myshopify.com	Simesy FAQ	8
 simetrisasiarotan.com	Simetris Asia Rotan	6
 simfinland.co.uk	Sim Finland UK	6
 simfoniya.az	Simfoniya	6
-simgasm.com	simgasm.com	16
+simgasm.com	simgasm.com	1
 simhq.com	simhq.com	16
 simify.com	simify.com	14
 similar-images.myshopify.com	Similar Images	10
@@ -140839,7 +140833,6 @@ tendenzestore.com	tendenzestore.com	14
 tender-ghost.myshopify.com	Tender Ghost	10
 tender-loving-empire.myshopify.com	Tender Loving Empire	10
 tender-merch.myshopify.com	TENDER Merch	10
-tenderdekho.com	tenderdekho.com	2
 tenderguru.ru	tenderguru.ru	15
 tenders.go.ke	tenders.go.ke - Kenya Public Procurement Information Portal	2
 tendersgo.com	tendersgo.com	10

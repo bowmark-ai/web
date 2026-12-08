@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 8cdba1f2067893cdabd692f4633544592921ca46d85f61b72558b07d5e40f591
-# 103 capabilities, 1119 providers, 7099 typed functions, 20 refused.
+# Manifest version: 24ba56771b7bd9e55e1c946ee7b0ed15ec1e7e17526173c53ff8693f5b28ac9b
+# 103 capabilities, 1119 providers, 7106 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -61800,6 +61800,53 @@ class Prv_marketwatch_Quote_Out(TypedDict):
 class Prv_marketwatch_ListQuotesArgs_In(TypedDict):
     symbols: Sequence[str]
 
+class Prv_marketwatch_MarketIndex_Out(TypedDict):
+    name: str
+    symbol: str
+    price: float
+    change: float
+    changePercent: float
+
+class Prv_marketwatch_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_marketwatch_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_marketwatch_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_marketwatch_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_marketwatch_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_marketwatch_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_marketwatch_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_marketwatch_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_marks_MarksSearchArgs_In(TypedDict):
     query: str
     storeId: NotRequired[str | float]
@@ -61951,6 +61998,46 @@ class Prv_marriott_MarriottHotelListing_Out(TypedDict):
     brand: str
     url: str
     place: str
+
+class Prv_marriott_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_marriott_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_marriott_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_marriott_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_marriott_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_marriott_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_marriott_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_marriott_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_maurices_MauricesProductArgs_In(TypedDict):
     url: str
@@ -66934,6 +67021,24 @@ class Prv_newsweek_NewsweekArticle_Out(TypedDict):
 class Prv_newsweek_NewsweekArticle_Out_authors_item_Out(TypedDict):
     name: str
     url: str | None
+
+class Prv_newsweek_NewsweekMyAccount_Out(TypedDict):
+    account: Prv_newsweek_NewsweekAccount_Out
+    warnings: list[str]
+
+class Prv_newsweek_NewsweekAccount_Out(TypedDict):
+    name: str | None
+    email: str | None
+    subscription: str | None
+
+class Prv_newsweek_NewsweekMyNewsletters_Out(TypedDict):
+    newsletters: list[Prv_newsweek_NewsweekMyNewsletters_Out_newsletters_item_Out]
+    warnings: list[str]
+
+class Prv_newsweek_NewsweekMyNewsletters_Out_newsletters_item_Out(TypedDict):
+    slug: str
+    title: str
+    subscribed: bool
 
 class Prv_newsweek_NewsweekLatestArgs_In(TypedDict):
     limit: NotRequired[float]
@@ -142789,6 +142894,21 @@ class Prv_marketwatch(Protocol):
         from the result.
         """
 
+    async def listMarketIndices(self, /) -> list[Prv_marketwatch_MarketIndex_Out]:
+        """Lists MarketWatch's major market indices with level and change."""
+
+    async def signup(self, args: Any, /) -> Prv_marketwatch_signup_return_u0_Out | Prv_marketwatch_signup_return_u1_Out | Prv_marketwatch_signup_return_u2_Out | Prv_marketwatch_signup_return_u3_Out:
+        """Makes a NEW MarketWatch account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_marketwatch_confirmSignup_return_u0_Out | Prv_marketwatch_confirmSignup_return_u1_Out | Prv_marketwatch_confirmSignup_return_u2_Out | Prv_marketwatch_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_marks(Protocol):
     """Mark's (marks.com), Canada's clothing and workwear chain (Canada only, prices in CAD).
     Searches the live catalog (men's/women's, on-sale), reads one product's every size and
@@ -142825,6 +142945,18 @@ class Prv_marriott(Protocol):
         the list by a case-insensitive substring match against each property's own display name,
         which often but not always carries a city. Returns each property's marsha id, name,
         brand and overview URL.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_marriott_signup_return_u0_Out | Prv_marriott_signup_return_u1_Out | Prv_marriott_signup_return_u2_Out | Prv_marriott_signup_return_u3_Out:
+        """Makes a NEW Marriott account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_marriott_confirmSignup_return_u0_Out | Prv_marriott_confirmSignup_return_u1_Out | Prv_marriott_confirmSignup_return_u2_Out | Prv_marriott_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_maurices(Protocol):
@@ -145261,6 +145393,12 @@ class Prv_newsweek(Protocol):
 
     async def getArticle(self, url: str, /) -> Prv_newsweek_NewsweekArticle_Out:
         """Returns one Newsweek article by URL with its full body text."""
+
+    async def getMyAccount(self, opts: ConnectionOption | None = None, /) -> Prv_newsweek_NewsweekMyAccount_Out:
+        """Returns the signed-in caller's Newsweek account details."""
+
+    async def listMyNewsletters(self, opts: ConnectionOption | None = None, /) -> Prv_newsweek_NewsweekMyNewsletters_Out:
+        """Lists newsletters marked subscribed for the signed-in caller."""
 
     async def listLatestNews(self, args: Prv_newsweek_NewsweekLatestArgs_In, /) -> Prv_newsweek_NewsweekLatestNews_Out:
         """Lists Newsweek's latest stories, newest first."""

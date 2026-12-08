@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 8cdba1f2067893cdabd692f4633544592921ca46d85f61b72558b07d5e40f591
-// 103 capabilities, 1119 providers, 7127 typed functions, 20 refused.
+// Manifest version: 24ba56771b7bd9e55e1c946ee7b0ed15ec1e7e17526173c53ff8693f5b28ac9b
+// 103 capabilities, 1119 providers, 7134 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -94466,6 +94466,14 @@ interface ListQuotesArgs {
   symbols: string[]; // 1 to 25 US tickers.
 }
 
+interface MarketIndex {
+  name: string;
+  symbol: string;
+  price: number;
+  change: number;
+  changePercent: number;
+}
+
   /**
    * MarketWatch (Dow Jones) market news, headlines and stock quotes — surveyed, functions not
    * yet built.
@@ -94506,6 +94514,23 @@ interface ListQuotesArgs {
      * from the result.
      */
     listQuotes(args: ListQuotesArgs): Promise<Quote[]>;
+
+    /** Lists MarketWatch's major market indices with level and change. */
+    listMarketIndices(): Promise<MarketIndex[]>;
+
+    /**
+     * Makes a NEW MarketWatch account with the person's own email and password, in a session.
+     * Pauses with `needs_code` / `needs_phone` whenever the site wants something only the person
+     * has; continue with `confirmSignup` in the same session. Ends `signed_up` with the login
+     * saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -94716,6 +94741,20 @@ interface MarriottHotelListing {
      * not always carries a city. Returns each property's marsha id, name, brand and overview URL.
      */
     findHotels(args: {place: string, query?: string}): Promise<MarriottHotelListing[]>;
+
+    /**
+     * Makes a NEW Marriott account with the person's own email and password, in a session. Pauses
+     * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+     * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
+     * the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -102779,6 +102818,22 @@ interface NewsweekComments {
   moreAvailable: boolean;
 }
 
+interface NewsweekAccount {
+  name: string | null;
+  email: string | null;
+  subscription: string | null;
+}
+
+interface NewsweekMyAccount {
+  account: NewsweekAccount;
+  warnings: string[];
+}
+
+interface NewsweekMyNewsletters {
+  newsletters: { slug: string; title: string; subscribed: boolean }[];
+  warnings: string[];
+}
+
 interface NewsweekPodcast {
   slug: string;
   title: string;
@@ -102801,6 +102856,12 @@ interface NewsweekNewsletter {
   interface Unit {
     /** Returns one Newsweek article by URL with its full body text. */
     getArticle(url: string): Promise<NewsweekArticle>;
+
+    /** Returns the signed-in caller's Newsweek account details. */
+    getMyAccount(opts?: ConnectionOption): Promise<NewsweekMyAccount>;
+
+    /** Lists newsletters marked subscribed for the signed-in caller. */
+    listMyNewsletters(opts?: ConnectionOption): Promise<NewsweekMyNewsletters>;
 
     /** Lists Newsweek's latest stories, newest first. */
     listLatestNews(args: NewsweekLatestArgs): Promise<NewsweekLatestNews>;

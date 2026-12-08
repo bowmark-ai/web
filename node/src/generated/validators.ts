@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 8cdba1f2067893cdabd692f4633544592921ca46d85f61b72558b07d5e40f591
-// 7099 checked, 20 unchecked.
+// Manifest version: 24ba56771b7bd9e55e1c946ee7b0ed15ec1e7e17526173c53ff8693f5b28ac9b
+// 7106 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "8cdba1f2067893cdabd692f4633544592921ca46d85f61b72558b07d5e40f591",
+  "version": "24ba56771b7bd9e55e1c946ee7b0ed15ec1e7e17526173c53ff8693f5b28ac9b",
   "units": {
     "address_validation": {
       "defs": {
@@ -133754,15 +133754,37 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "listMarketIndices": [],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "listSections": "be8a3089ad3f334a",
-        "listArticles": "8d6274ce6ae2c98b",
-        "getArticle": "7ca519854f036c9b",
-        "listHeadlines": "3812042ec7334acd",
-        "getQuote": "d33dea77a65b7fd2",
-        "listQuotes": "ba4a3412203df170"
+        "listSections": "fd709728ffe02553",
+        "listArticles": "07f15a3e5ec769ea",
+        "getArticle": "c94051a15688c598",
+        "listHeadlines": "24850d5c80cc0122",
+        "getQuote": "d6a6fe1f498777fa",
+        "listQuotes": "fdab9508b267c0e2",
+        "listMarketIndices": "b53cf883b4d835d5",
+        "signup": "c9d1127bb0bb9746",
+        "confirmSignup": "58665cc73f88dfdc"
       }
     },
     "providers.marks": {
@@ -134002,10 +134024,30 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "findHotels": "761ff2f5cee6082d"
+        "findHotels": "761ff2f5cee6082d",
+        "signup": "2870f9a92c1f1732",
+        "confirmSignup": "39050d48076a5d04"
       }
     },
     "providers.maurices": {
@@ -145748,6 +145790,42 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getMyAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "listMyNewsletters": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "listLatestNews": [
           {
             "name": "args",
@@ -145843,22 +145921,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getArticle": "33b57cecd4256c81",
-        "listLatestNews": "826c59e82078ec44",
-        "getTopic": "cb73dc5248f7c3f6",
-        "searchArticles": "7492d5f6b27c32c2",
-        "listSections": "4adfd4c0c03e3a3f",
-        "listSection": "f138ee853dd6656c",
-        "getAuthor": "016635e04ddb6ffa",
-        "listFactChecks": "2b28e799bc700f3d",
-        "listLiveBlogs": "2b28e799bc700f3d",
-        "getLiveBlog": "76e495922b98a9d2",
-        "listRankings": "af54e2345645bbdd",
-        "getRanking": "16535bbb5b439450",
-        "listPodcasts": "587df78f9de046f9",
-        "listNewsletters": "0ce0fa756ebf86f5",
-        "listComments": "344c8eebd2fb3314",
-        "listArticlesByDate": "5a01392e5164ca36"
+        "getArticle": "2857deb28701e9b9",
+        "getMyAccount": "7497d3554b5e04d5",
+        "listMyNewsletters": "25aaf7af1395a0f9",
+        "listLatestNews": "221a3a55da4ff744",
+        "getTopic": "263d40cee61cb621",
+        "searchArticles": "ca72aac8394fca75",
+        "listSections": "32c9138e7782f40d",
+        "listSection": "1c2c0e40740792cc",
+        "getAuthor": "d24ae19fdb18259c",
+        "listFactChecks": "764cf07ff12367d0",
+        "listLiveBlogs": "764cf07ff12367d0",
+        "getLiveBlog": "c2e7b2c50e50c1f4",
+        "listRankings": "214816020e88a57d",
+        "getRanking": "e7c41ae06f31a2b9",
+        "listPodcasts": "03c237bc9d8ff137",
+        "listNewsletters": "d24b8dd86fc2c847",
+        "listComments": "94043e7195184c76",
+        "listArticlesByDate": "e1c13703c5ad2efa"
       }
     },
     "providers.newyorkpost": {
