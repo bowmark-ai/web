@@ -7,6 +7,107 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.86.0 (2026-12-08)
+
+**Websites**
+
+- +10 websites, +143 functions, -60 websites, -819 functions. 157,062 websites and 1,575,123 functions in all.
+
+Added:
+
+- 10 websites, functions not listed yet:
+  - agensi.io
+  - allies.shop
+  - ankr.com
+  - atozautopartsindia.com
+  - ecardwidget.com
+  - etilbudsavis.dk
+  - pixelfactorydc.com
+  - polygon.technology
+  - strategy.com
+  - technicalseo.com
+
+Changed:
+
+- 2 websites, each added `getLoyaltyAccount`:
+  - hyatt.com
+  - marriott.com
+- huggingface.co: added `addToCollection`, `createCollection`, `deleteCollection`
+- clevelandclinic.org: added `findDoctors`, `findLocations`, `getDoctor`, `getLocation`, `searchSite`
+- politico.com: added `getAuthor`
+- timeanddate.com: added `getHourlyForecast`, `planMeeting`
+- marketwatch.com: added `listMovers`, `searchArticles`
+- lichess.org: added `listUserTeams`
+- ipcam-shop.nl: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+
+Removed:
+
+- 45 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - artgraph.jp
+  - atotodirect.com
+  - beautyaffairs.cn
+  - cedarandtinco.com
+  - chosenfoods.com
+  - clouvou.com
+  - easypc.com.ph
+  - einszu64.de
+  - emporiamobile.com
+  - fyredwrld.com
+  - gymproluxestore.com
+  - historicimages.com
+  - inishpharmacy.com
+  - invisawear.com
+  - jisulife.com
+  - jw-oomiya.co.jp
+  - leslunes.de
+  - liverpoolstyle.com
+  - magimix.com
+  - makerflo.com
+  - missmrperfectoftheyear.com
+  - musicianhealthresource.com
+  - noeifevo.de
+  - offlimits.co.in
+  - organifishop.com
+  - peak.ag
+  - petivity.com
+  - poolweb.com
+  - popeia.de
+  - saba.com.au
+  - schmuck.ch
+  - senitaathletics.com
+  - shopbentley.com
+  - shopkarolg.com
+  - styxworld.com
+  - swissknifeshop.com
+  - tekeno.com
+  - tiendavitalica.com
+  - truetemper.com
+  - twl.com.au
+  - vans.cl
+  - vegdog.de
+  - vetslovepets.com.au
+  - volcom.eu
+  - wtaps.com
+- 9 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - compumarts.com
+  - creativemindsdubai.com
+  - discount-supplements.co.uk
+  - iamgia.com
+  - megagym.com.br
+  - omnes.com
+  - purenails.co.uk
+  - sipurpashut.com
+  - vomfass.de
+- 2 websites, functions not listed yet:
+  - librariaortodoxia.ro
+  - samita.io
+- even3.com: `checkin_attendees`, `checkin_sessions`, `create_attendee`, `get_attendee`, `get_certificate`, `get_event_page`, `get_payment`, `get_schedule`, `get_submission_settings`, `list_activities`, `list_attendees`, `list_certificates`, `list_event_tickets`, `list_events`, `list_payments`, `list_proceedings`, `list_speakers`, `list_submissions`
+- procurementresource.com: `get_industry`, `get_mrr_report`, `get_pcr_report`, `get_product_pcr`, `get_product_price_trend`, `list_industries`, `list_mrr_reports`, `list_pcr_reports`, `list_products`
+- fintoc.com: `query_docs_filesystem_fintoc`, `search_fintoc`, `submit_feedback`
+- edituradph.ro: `search_products`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.85.0 (2026-12-08)
 
 **Websites**

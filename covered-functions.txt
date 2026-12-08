@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,063 sites, generated 2026-12-08.
+# Every website Bowmark covers and the functions it has: 157,062 sites, generated 2026-12-08.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -281,7 +281,6 @@
 = 1712ace1 get_contacts#a6449078 get_process#a6449078 list_products#a6449078 list_services#a6449078 submit_request#d203f831
 = 171b6e17 check_ingredients#badf8f9e get_brand#9d571a0a get_categories#99a82ecf get_product#a9632ffd get_product_reviews#f9311c75 get_product_variants#44be7b06 get_rankings#2a0416ff render_product_carousel#ddeb2843 search_brands#c79f0a4c search_products#ee7ab312 search_reviews#f09a56bc
 = 17286781 estimate_shipping#b05212b3 get_product#ed5e07c1 get_store_policies#ecc13f99 list_brands#71aab0d0 list_categories#71aab0d0 search_products#5ed00537
-= 174b7ea5 get_industry#6a382bf2 get_mrr_report#1dd7b014 get_pcr_report#c0838bdf get_product_pcr#0e24805f get_product_price_trend#523fad33 list_industries#0eb9b4a1 list_mrr_reports#473c1edf list_pcr_reports#473c1edf list_products#0805d9f6
 = 17ac0d8d adresse_envoi_visuel#06a7113c choisir_adresses#010658f1 decrire_produit#aa083933 preparer_commande#1f8907d5 rechercher_produits#31c77400
 = 17ba06e3 addToBasket applyCoupon checkOrderAvailability findBrand getBasket getLocation getMenu getOrderStatus getProductOptions listOrderDays listRegions listTimeSlots removeBasketItem searchLocations setHandoff startCheckout startGroupOrder startOrder updateBasketItem
 = 17bfe76a ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getHairRecommendation get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 search_catalog#00f04bbe update_cart#e19c1555 update_checkout#7c15eb83
@@ -56398,7 +56397,6 @@ beauty-sleep-company.myshopify.com	a9af6443
 beauty-spa3.myshopify.com	a9af6443
 beauty-star.it	37007769
 beautya-list.com	bb34c1bd
-beautyaffairs.cn	4479a458
 beautyaffairs.com.au	4479a458
 beautyaffairs.hk	4479a458
 beautyandpinups.myshopify.com	a9af6443
@@ -75811,6 +75809,7 @@ ecad-emporium.myshopify.com	a9af6443
 ecal-store.myshopify.com	a9af6443
 ecali.com.au	bb34c1bd
 ecardsystems.com	bb34c1bd
+ecardwidget.com	da39a3ee
 ecardwidget.myshopify.com	61e64875
 ecaretpa.com	685e74a3
 ecartgallery.myshopify.com	a9af6443
@@ -78519,6 +78518,7 @@ ethosgroup.com	685e74a3
 eti-fotos.com.cy	bb34c1bd
 etikajewels.com	bb34c1bd
 etikora.com	bb34c1bd
+etilbudsavis.dk	da39a3ee
 etills.com	a9af6443
 etiquetanegra.us	794b8973
 etixxsports.com	da39a3ee
@@ -91001,7 +91001,6 @@ historic-newspapers.com	4479a458
 historicalboardgaming.com	4479a458
 historicalemporium.com	4479a458
 historicbeverly.net	bb34c1bd
-historicimages.com	4479a458
 historicireland.ie	bb34c1bd
 historicpictoric.com	da39a3ee
 historicships.com	bb34c1bd
@@ -103387,7 +103386,6 @@ libraltraders.com	da39a3ee
 libraria-artlibris.ro	da39a3ee
 libraria-digitala.myshopify.com	a9af6443
 librarialuiandrei.de	da39a3ee
-librariaortodoxia.ro	da39a3ee
 library-of-congress-shop.myshopify.com	a9af6443
 libraryofalexandria.com	da39a3ee
 librarytech-nz.myshopify.com	a9af6443
@@ -123740,6 +123738,7 @@ polycade.com	4479a458
 polycents.com	685e74a3
 polydor.co.uk	4479a458
 polyglot-publishing.com	da39a3ee
+polygon.technology	da39a3ee
 polylift.myshopify.com	a9af6443
 polymarket.com	3ee6f9cd
 polynesian-pride.com	4479a458
@@ -125012,7 +125011,6 @@ procosmetic.ro	357f4ac8
 procosmeticsuk.co.uk	bb34c1bd
 procrastinate-music-traitors.myshopify.com	a9af6443
 proctorsnursery.co.uk	bb34c1bd
-procurementresource.com	174b7ea5
 procyclingmaps.com	bb34c1bd
 prod-fixtest.myshopify.com	a9af6443
 prod-givebacks.myshopify.com	a9af6443
@@ -132336,6 +132334,7 @@ saveebox.myshopify.com	a9af6443
 savefamilygps.com	4479a458
 saveit.pk	bb34c1bd
 savelacougars.myshopify.com	a9af6443
+savelectro.ro	357f4ac8
 savelife-9681.myshopify.com	a9af6443
 savellireligious.com	4479a458
 saveme-jp.myshopify.com	a9af6443
@@ -142210,7 +142209,6 @@ swissformulation.com	bb34c1bd
 swissgear.com	8b50d914
 swissherb.myshopify.com	a9af6443
 swissklip.com	bb34c1bd
-swissknifeshop.com	4479a458
 swissmadison.com	4479a458
 swissmilitaryindia.com	4479a458
 swissmiss.pk	da39a3ee
@@ -143458,6 +143456,7 @@ techmatched.pk	bb34c1bd
 techmesto.com	bb34c1bd
 technicalbooks.co.za	bb34c1bd
 technicalhut.in	bb34c1bd
+technicalseo.com	da39a3ee
 techniche-australia.myshopify.com	a9af6443
 technicsaigon.myshopify.com	a9af6443
 technieye.com	bb34c1bd
@@ -154534,7 +154533,6 @@ voluspa.com	a2ce66c6
 volynskibrowar.ua	bb34c1bd
 vom-achterhof.de	4479a458
 vom.com.au	bb34c1bd
-vomfass.de	37007769
 vomkaff-besonderes-von-nebenan.myshopify.com	a9af6443
 von-hertzen-brothers.myshopify.com	a9af6443
 von-hippel.de	a9af6443

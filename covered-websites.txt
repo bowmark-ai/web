@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 157,063 sites, generated 2026-12-08.
+# Every website Bowmark covers: 157,062 sites, generated 2026-12-08.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -21327,7 +21327,7 @@
 226dcc-ea.myshopify.com	MoreTalks	10
 226e05-f7.myshopify.com	Audio Attire	10
 226e20-96.myshopify.com	Rei18k - Jóias Banhadas a Ouro 18k	10
-226ers.com	226ers.com	14
+226ers.com	226ers.com	1
 226erscom.myshopify.com	226ERS	10
 226f40.myshopify.com	iCraft asia	10
 226f97-2.myshopify.com	Wool-e	10
@@ -49803,7 +49803,7 @@ artists-for-humanity.myshopify.com	Artists For Humanity	10
 artists-writers-4392.myshopify.com	Artists+Writers	10
 artistsgiftgallery.ie	Artist Gift Gallery	6
 artistsimply.com	artistsimply.com	4
-artisul.com	artisul.com	1
+artisul.com	artisul.com	14
 artiteq.com	artiteq.com	14
 artitree.com	artitree.com	16
 artius-man.myshopify.com	Artius Man	10
@@ -53363,7 +53363,6 @@ beauty-sleep-company.myshopify.com	BeautySleep	10
 beauty-spa3.myshopify.com	Shahazama Shaikh	10
 beauty-star.it	beauty-star.it	16
 beautya-list.com	Beauty A-List	6
-beautyaffairs.cn	beautyaffairs.cn	14
 beautyaffairs.com.au	beautyaffairs.com.au	14
 beautyaffairs.hk	beautyaffairs.hk	14
 beautyandpinups.myshopify.com	beautyandpinups	10
@@ -62003,7 +62002,7 @@ charlottemorrismusic.myshopify.com	Charlotte Morris Music	10
 charlotterusse.com	charlotterusse.com	14
 charlottes-kitchen.myshopify.com	Charlotte's Kitchen	10
 charlottesimone.com	charlottesimone.com	14
-charlottesweb.com	charlottesweb.com	1
+charlottesweb.com	charlottesweb.com	14
 charlton-and-park.myshopify.com	Charlton and Park	10
 charltonpharmacycheltenham.com	Charlton Pharmacy	6
 charlyscakes.com	Charly's Cakes	6
@@ -72776,6 +72775,7 @@ ecad-emporium.myshopify.com	ECAD Emporium	10
 ecal-store.myshopify.com	ecaL store	10
 ecali.com.au	Ecali	6
 ecardsystems.com	eCard Systems	6
+ecardwidget.com	ecardwidget.com	5
 ecardwidget.myshopify.com	ecardwidget	8
 ecaretpa.com	ecaretpa.com	10
 ecartgallery.myshopify.com	Ellen Cornelis Gallery	10
@@ -75484,6 +75484,7 @@ ethosgroup.com	ethosgroup.com	10
 eti-fotos.com.cy	ETI FOTOS	6
 etikajewels.com	Etika Jewels	6
 etikora.com	Attention Required!	6
+etilbudsavis.dk	etilbudsavis.dk	8
 etills.com	Etills.com	10
 etiquetanegra.us	etiquetanegra.us	8
 etixxsports.com	etixxsports.com	14
@@ -76841,7 +76842,7 @@ falstaff.com	falstaff.com	6
 falstaffbooks.myshopify.com	Falstaff Books Online Bookstore	10
 faltenfreiimschlaf.myshopify.com	FaltenFreiImSchlaf	10
 fam-of-things.myshopify.com	Family of Things	10
-famcapstore.com	famcapstore.com	1
+famcapstore.com	famcapstore.com	14
 famcocorp.ae	FAMCO	6
 fameartgallery.com	fameartgallery.com	14
 fameoncentral.com	fameoncentral.com	16
@@ -87966,7 +87967,6 @@ historic-newspapers.com	historic-newspapers.com	14
 historicalboardgaming.com	historicalboardgaming.com	14
 historicalemporium.com	historicalemporium.com	14
 historicbeverly.net	Historic Beverly	6
-historicimages.com	historicimages.com	14
 historicireland.ie	Historic Ireland	6
 historicpictoric.com	historicpictoric.com	14
 historicships.com	Historic Ships	6
@@ -93702,7 +93702,7 @@ jigmakestore.myshopify.com	ジグメイクストア	10
 jigmasters.myshopify.com	JigMasters	10
 jigna-patel-art-studio.myshopify.com	Jigna Patel Art Studio	10
 jigsaw-entertainment.myshopify.com	Jigsaw Entertainment	10
-jigsaw-online.com	jigsaw-online.com	14
+jigsaw-online.com	jigsaw-online.com	1
 jigsawhealth.com	jigsawhealth.com	14
 jigsawpuzzleshut.com	Jigsaw Puzzles Hut	6
 jigsoar.co.uk	Jigsoar Ltd	6
@@ -100352,7 +100352,6 @@ libraltraders.com	libraltraders.com	14
 libraria-artlibris.ro	libraria-artlibris.ro	1
 libraria-digitala.myshopify.com	Libraria digitala	10
 librarialuiandrei.de	librarialuiandrei.de	14
-librariaortodoxia.ro	librariaortodoxia.ro	1
 library-of-congress-shop.myshopify.com	Library of Congress Store	10
 libraryofalexandria.com	libraryofalexandria.com	26
 librarytech-nz.myshopify.com	LibraryTech NZ	10
@@ -105996,7 +105995,7 @@ medicspro.myshopify.com	MedicsPro	10
 medicube.us	medicube.us	16
 mediderma-medical-spa.myshopify.com	Mediderma Medical Spa	10
 mediesstore.myshopify.com	MEDIESSTORE	10
-medieval-shop.co.uk	medieval-shop.co.uk	14
+medieval-shop.co.uk	medieval-shop.co.uk	1
 medievalcollectibles.com	Medieval Collectibles	6
 medifashion.ro	medifashion.ro	1
 medifeetcare.com	medifeetcare.com	14
@@ -120705,6 +120704,7 @@ polycade.com	polycade.com	14
 polycents.com	polycents.com	10
 polydor.co.uk	polydor.co.uk	14
 polyglot-publishing.com	polyglot-publishing.com	6
+polygon.technology	polygon.technology	3
 polylift.myshopify.com	Poly Lift	10
 polymarket.com	Polymarket	5
 polynesian-pride.com	polynesian-pride.com	14
@@ -121977,7 +121977,6 @@ procosmetic.ro	procosmetic.ro	1
 procosmeticsuk.co.uk	ProCosmeticsUK	6
 procrastinate-music-traitors.myshopify.com	Procrastinate Music Traitors	10
 proctorsnursery.co.uk	Proctors Nursery	6
-procurementresource.com	procurementresource.com	9
 procyclingmaps.com	Procyclingmaps	6
 prod-fixtest.myshopify.com	FIXTEST-Webshop	10
 prod-givebacks.myshopify.com	prod-givebacks	10
@@ -123870,7 +123869,7 @@ railsofsheffield.com	railsofsheffield.com	16
 railway-children.myshopify.com	Railway Children	10
 railway-city-brewing-company.myshopify.com	Railway City Brewing Company	10
 railway.app	railway.app	116
-railway.com	railway.com	114
+railway.com	railway.com	116
 railwayfreight.com	railwayfreight.com	14
 railwayhomefurnishings.com	railwayhomefurnishings.com	14
 raily.pro	raily.pro	10
@@ -129301,6 +129300,7 @@ saveebox.myshopify.com	savee Shop	10
 savefamilygps.com	savefamilygps.com	14
 saveit.pk	Saveit.pk	6
 savelacougars.myshopify.com	#SaveLACougars	10
+savelectro.ro	savelectro.ro	1
 savelife-9681.myshopify.com	savelife	10
 savellireligious.com	savellireligious.com	14
 saveme-jp.myshopify.com	Save ME STORE	10
@@ -139175,7 +139175,6 @@ swissformulation.com	Swiss Formulation	6
 swissgear.com	swissgear.com	14
 swissherb.myshopify.com	Swissherb	10
 swissklip.com	Swissklip	6
-swissknifeshop.com	swissknifeshop.com	14
 swissmadison.com	swissmadison.com	14
 swissmilitaryindia.com	swissmilitaryindia.com	14
 swissmiss.pk	swissmiss.pk	14
@@ -140423,6 +140422,7 @@ techmatched.pk	TechMatched	6
 techmesto.com	TechMesto Store	6
 technicalbooks.co.za	Technical Books	6
 technicalhut.in	Technical Hut	6
+technicalseo.com	technicalseo.com	2
 techniche-australia.myshopify.com	TECHNICHE ANZ - Cooling and Warming Apparel	10
 technicsaigon.myshopify.com	Technic Saigon	10
 technieye.com	Technieye	6
@@ -151499,7 +151499,6 @@ voluspa.com	Voluspa	17
 volynskibrowar.ua	Volynski Browar - craft beer	6
 vom-achterhof.de	vom-achterhof.de	14
 vom.com.au	Voice of the Martyrs	6
-vomfass.de	vomfass.de	16
 vomkaff-besonderes-von-nebenan.myshopify.com	VomKaff - Besonderes von Nebenan	10
 von-hertzen-brothers.myshopify.com	Von Hertzen Brothers	10
 von-hippel.de	von-Hippel.de	10
