@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 709877962ef1f03f627dd29363c3932dc06d2851683c5bb571805bcc6beb3acb
-# 103 capabilities, 1121 providers, 7116 typed functions, 20 refused.
+# Manifest version: 92afa6660275a4a5f736414f6f7390ddf745159042cea358be4199c12c4ba894
+# 103 capabilities, 1121 providers, 7117 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -96780,6 +96780,38 @@ class Prv_timeanddate_TimeanddateDstChange_Out(TypedDict):
     direction: str | None
     when: str
 
+class Prv_timeanddate_TimeanddateWeatherArgs_In(TypedDict):
+    place: str
+
+class Prv_timeanddate_TimeanddateWeather_Out(TypedDict):
+    place: str
+    path: str
+    location: str | None
+    currentTime: str | None
+    latestReport: str | None
+    temperature: str | None
+    condition: str | None
+    feelsLike: str | None
+    todayForecast: Prv_timeanddate_TimeanddateWeather_Out_todayForecast_u0_Out | None
+    wind: str | None
+    humidity: str | None
+    pressure: str | None
+    dewPoint: str | None
+    visibility: str | None
+    days: list[Prv_timeanddate_TimeanddateWeatherDay_Out]
+    source: str
+
+class Prv_timeanddate_TimeanddateWeather_Out_todayForecast_u0_Out(TypedDict):
+    high: str | None
+    low: str | None
+
+class Prv_timeanddate_TimeanddateWeatherDay_Out(TypedDict):
+    weekday: str
+    dayOfMonth: float
+    condition: str | None
+    high: str | None
+    low: str | None
+
 class Prv_timeanddate_TimeanddateAddToDateArgs_In(TypedDict):
     date: str
     add: NotRequired[Prv_timeanddate_TimeanddateAddToDateArgs_In_add_In]
@@ -159552,6 +159584,12 @@ class Prv_timeanddate(Protocol):
         """Daylight saving time changes for a place — /time/change/<country>/<city> — e.g.
         `getDstChanges("London", { year: 2027 })`: when the clocks go forward and back, by how
         much, and the abbreviations before and after.
+        """
+
+    async def getWeather(self, args: Prv_timeanddate_TimeanddateWeatherArgs_In, /) -> Prv_timeanddate_TimeanddateWeather_Out:
+        """Current weather and the 14-day forecast for a place — /weather/<country>/<city> — e.g.
+        `getWeather("Chicago")`: location, temperature, conditions, feels-like, today's high and
+        low, wind, humidity, pressure, dew point and visibility, plus the 14-day forecast.
         """
 
     async def addToDate(self, args: Prv_timeanddate_TimeanddateAddToDateArgs_In, /) -> Prv_timeanddate_TimeanddateAddToDate_Out:

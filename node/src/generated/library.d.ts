@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 709877962ef1f03f627dd29363c3932dc06d2851683c5bb571805bcc6beb3acb
-// 103 capabilities, 1121 providers, 7144 typed functions, 20 refused.
+// Manifest version: 92afa6660275a4a5f736414f6f7390ddf745159042cea358be4199c12c4ba894
+// 103 capabilities, 1121 providers, 7145 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -146540,6 +146540,37 @@ interface TimeanddateSunTimesArgs {
   month?: string;
 }
 
+interface TimeanddateWeatherArgs {
+  place: string;
+}
+
+interface TimeanddateWeather {
+  place: string;
+  path: string;
+  location: string | null;
+  currentTime: string | null;
+  latestReport: string | null;
+  temperature: string | null;
+  condition: string | null;
+  feelsLike: string | null;
+  todayForecast: { high: string | null; low: string | null } | null;
+  wind: string | null;
+  humidity: string | null;
+  pressure: string | null;
+  dewPoint: string | null;
+  visibility: string | null;
+  days: TimeanddateWeatherDay[];
+  source: string;
+}
+
+interface TimeanddateWeatherDay {
+  weekday: string;
+  dayOfMonth: number;
+  condition: string | null;
+  high: string | null;
+  low: string | null;
+}
+
 interface TimeanddateAddToDateArgs {
   date: string;
   add?: { years?: number; months?: number; weeks?: number; days?: number };
@@ -146611,6 +146642,13 @@ interface TimeanddateDuration {
      * and the abbreviations before and after.
      */
     getDstChanges(args: TimeanddateDstChangesArgs): Promise<TimeanddateDstChanges>;
+
+    /**
+     * Current weather and the 14-day forecast for a place — /weather/<country>/<city> — e.g.
+     * `getWeather("Chicago")`: location, temperature, conditions, feels-like, today's high and
+     * low, wind, humidity, pressure, dew point and visibility, plus the 14-day forecast.
+     */
+    getWeather(args: TimeanddateWeatherArgs): Promise<TimeanddateWeather>;
 
     /**
      * Adds or subtracts years, months, weeks, days to a date — the Date Calculator,

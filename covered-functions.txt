@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,189 sites, generated 2026-12-08.
+# Every website Bowmark covers and the functions it has: 157,177 sites, generated 2026-12-08.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -2172,7 +2172,6 @@
 = b322afd1 abort_agent_session#4d35e24f add_mcp_server#effe3569 apply_branding_to_site#0e3f1505 buy_domain#333a0be0 check_domain#750ad37d connect_custom_domain#ed412ce9 connect_replo_account#a6449078 create_api_key#d7ed4043 create_artifact#5ab5c031 create_comment_thread#7738356e create_file#2f66090a create_product#f0466df2 create_project#92780ed0 create_shared_preview#f387de84 create_site#aa7c9c62 create_site_page#53e23d2f create_task#74c8d1e3 delete_site_page#53e23d2f delete_skills#70a5ea2b delete_task#0249a938 edit_site_page#53e23d2f find_assets#1e094646 find_integrations#f3f73220 find_orders#73373e05 find_playbooks#68acaf68 find_products#afa4baed find_registry_items#4387dfbe get_agent_session#4d35e24f get_artifact_report_context#9a029381 get_artifact_view_access#c2ec454a get_branding#63bf0e7c get_comment_thread#1a6a09fb get_custom_domain_status#a37008b2 get_domain_registration#dfa75995 get_file#2aed6067 get_file_sharing#2aed6067 get_insights_report#21d9029c get_integration_status#ddb7dea1 get_order#4830a2fb get_plan_options#065990c7 get_playbook#74dde16f get_product#44d7ad63 get_project#d460a1bf get_task#6b42ffa5 get_task_run#a05add01 list_comment_threads#35c4eef6 list_files#59fcadae list_insights_reports#77caf905 list_projects#7ff72b25 list_sites#210767dd list_tasks#210767dd list_workspaces#a6449078 publish_site#723d3c43 query_insights_report#4ceb1bf9 query_replo_analytics#0643984a read_file#2aed6067 remove_mcp_server#0726bd86 replo_booking_schedules_create#36baae8c replo_booking_schedules_get#87c66c22 replo_booking_schedules_list#3e1690f3 replo_booking_schedules_update#49fc8b96 replo_booking_slots_list#ec8159ef replo_booking_staff_add#73c99875 replo_booking_staff_remove#c2e6af53 replo_booking_staff_update#16a69965 replo_bookings_cancel#008199ae replo_bookings_create#b9cca722 replo_bookings_get#008199ae replo_bookings_list#7dee4fc5 replo_bookings_reschedule#98e53f06 replo_bookings_update#211b2f7b replo_event_types_create#0ce2caa5 replo_event_types_get#f6780bb6 replo_event_types_list#3e1690f3 replo_event_types_update#b5e3c364 replo_form_contacts_get#d6871c35 replo_form_contacts_list#9378b2bb replo_form_responses_get#fd5fa65f replo_form_responses_list#94cb130e replo_form_summary_get#1868aba2 replo_forms_create#ea874177 replo_forms_get#1868aba2 replo_forms_list#3e1690f3 replo_forms_update#224303c3 replo_forms_webhook_secret_rotate#1868aba2 reply_to_comment_thread#c73d5232 report_bug#48fd2350 resolve_agent_interaction#0219fee5 resolve_comment_thread#5c5b29ab revoke_shared_preview#f108d204 run_artifact_chart#bfc00f82 run_playbook#74dde16f save_skills#8deb9332 search_domains#fd0e97b0 set_domain_owner#7e221a13 set_file_sharing#08c044e5 set_product_inventory#56b49b44 show_artifact#c2ec454a sightglass_arena_compare#a2ca1d06 sightglass_copy_creative_to_assets#435422c7 sightglass_create_board#d63507d3 sightglass_delete_board#339a1e13 sightglass_duplicate_ad#e2cafbfb sightglass_find_ads#81b62d2a sightglass_find_angles#219e3dc1 sightglass_find_campaigns#e36882ad sightglass_find_offers#d931186f sightglass_find_personas#0224bd6a sightglass_find_site_pages#473cce40 sightglass_find_technologies#e3342042 sightglass_find_top_angles#62d70919 sightglass_follow_companies#ebb83281 sightglass_get_access#dcf0d041 sightglass_get_ad#9b9864ef sightglass_get_ad_duplicate#7059aee4 sightglass_get_company#0224bd6a sightglass_get_company_activity#5362171a sightglass_get_rankings#16337aeb sightglass_get_site_page#e14008b9 sightglass_get_site_page_versions#e14008b9 sightglass_get_xray#1ace71de sightglass_list_saved#0c5e8bdb sightglass_research_company#d84690cb sightglass_search_companies#bd7a69bd sightglass_send_ad#7b0206b5 sightglass_show#fca3a821 sightglass_update_board#f3f45b76 sightglass_xray#264a3631 skills#689f28de submit_feature_request#ac4d816d update_artifact#e8619942 update_brand#172c63a3 update_file#58453032 update_product#643818cf update_project#dc0ce272 update_site#45bb6c82 update_site_metadata#0e3f1505 update_site_navigation#0e3f1505 update_site_tracking#0e3f1505 update_task#2798c2af upload_asset#65a1f7fb verify_custom_domain#a37008b2
 = b36266b9 deleteMeeting downloadRecording getContactInfo getContacts getDownloadLinks getHelpArticle getMarketplaceApp getMeeting getMeetingInfo getMeetingParticipants getPricing getProfile getRecording getRecordingTranscript getSystemStatus getWebinar getWebinarRegistration joinMeeting listMeetings listRecordingTranscripts listRecordings listWebinars scheduleMeeting searchContacts searchHelpArticles searchMarketplaceApps updateMeeting updateProfile updateProfilePicture
 = b379c3a3 check_availability#875ce565 contact_support#4ee06cec create_cart#2ce6b89d get_guide#fa613494 get_loyalty#36e67612 get_pickup_info#a6449078 get_product#846b3b41 get_recommendations#fe476a3e get_reviews#90fd0c9b get_shop_info#0cd43999 get_variants#29236d97 link_account#a6449078 list_bestsellers#5681a3db list_categories#a6449078 list_offers#e225ccc5 list_orders#02201d28 list_products#1d1df200 request_address_change#ec7832b8 search_guides#509cbd6f search_products#f6cdd235
-= b3838481 addToDate calculateDuration findPlace getDstChanges getLocalTime getSunTimes getTimeZone search
 = b385804f getDocPage listPosts readPost
 = b3c33e76 getNewageproductsProduct searchNewageproductsCatalog
 = b3f9c2d1 get_all_surf_spots#5966bae8 get_spot_forecast#4684fef2 get_spot_tides#4684fef2 get_spots_by_region#f7f02d3a get_surf_spot#6efd8cb0
@@ -2998,6 +2997,7 @@
 = fc2dd01d find_pigments#0e59b1a4 mix_paints#06572f29 mix_recipe#c963a531
 = fc5731db getEvent listEvents
 = fc73e6a5 getOverview listDocumentation
+= fc767a4e addToDate calculateDuration findPlace getDstChanges getLocalTime getSunTimes getTimeZone getWeather search
 = fc76a03a audit_incident_evidence#53c5521a create_incident_review_session#74baefd5 export_incident_review_cases#f702b2c3 find_area_incident_gaps#fc78246e get_area_incident_run#13cc9947 get_area_processing_status#afc93453 get_incident#53c5521a get_incident_review_results#f702b2c3 get_transmission#74c3a53d list_incident_review_sessions#daea6ffc list_unprocessed_transmissions#95fb973f propose_incident_review_expectation#51f8d3f5 search#57ac02bd search_areas#776aaee3 search_incidents#383c48fd search_transmissions#ca2b69e6
 = fca03383 check_companion_planting#70f63b6b get_plant_profile#fbcac600 get_seasonal_calendar#3fe10a76 search_crops#c430f99e search_planting_plans#6fe9cd3d
 = fcac6e51 add_event_comment#e22d81e0 create_event#a961550c create_event_instance#e47dabbe explore#285845a8 get_account_capabilities#b2aa815b get_event#683eacc4 get_profile#b2aa815b list_events#8d04d5c8 refine_event#1b455ade render_event_map#d814e11f render_recommendations#29e82058 set_event_participation#0226edf8 set_follow_state#71e779fb set_interest#64c5eddb update_profile#d7305623
@@ -53954,7 +53954,6 @@ aussiemobiletyreservices.com.au	bb34c1bd
 aussiemushroomsupplies.com.au	bb34c1bd
 aussieoutbacksupplies.com	bb34c1bd
 aussiepacific.com	4479a458
-aussiepacific.com.au	4479a458
 aussiespeedshop.com	bb34c1bd
 aussino-my.myshopify.com	a9af6443
 aussino-sg.myshopify.com	a9af6443
@@ -67295,7 +67294,6 @@ cold-moon-collective.myshopify.com	a9af6443
 cold-pressed-dog.myshopify.com	61e64875
 coldbloodedtees.com	a9af6443
 coldcultureworldwide.com	da39a3ee
-coldcutsmerch.com	4479a458
 coldest.com	4479a458
 coldie3d.myshopify.com	a9af6443
 coldjasmine.myshopify.com	a9af6443
@@ -83432,7 +83430,6 @@ frightdome.myshopify.com	61e64875
 frigipan.co.za	bb34c1bd
 frijoles-locos-costa-rica.myshopify.com	a9af6443
 fringesport.com	37007769
-frionline.com.br	685e74a3
 friosur.myshopify.com	a9af6443
 frisbeegolfradat.fi	da39a3ee
 frischblatt.com	da39a3ee
@@ -89314,7 +89311,6 @@ harperandneyer.com	da39a3ee
 harpercollins.co.in	bb34c1bd
 harpercollins.co.uk	4479a458
 harpercollins.com	4479a458
-harpercollins.com.au	4479a458
 harpercollins.de	4479a458
 harpers-east-lansing.myshopify.com	a9af6443
 harpershill.co.uk	bb34c1bd
@@ -97405,7 +97401,6 @@ joshweathers.myshopify.com	a9af6443
 josi-james.myshopify.com	a9af6443
 josiahqueenmusic.myshopify.com	a9af6443
 josidelonlinestores.com	bb34c1bd
-josiemaran.com	4479a458
 jospahcakes.co.ke	bb34c1bd
 josportsinc.com	4479a458
 josrepairshop.be	bb34c1bd
@@ -97440,7 +97435,6 @@ jovellee.com	da39a3ee
 jovensgenios.com	685e74a3
 jovensshop.myshopify.com	a9af6443
 jovialfoods.com	4479a458
-jovianarchive.com	4479a458
 joviesalon.com	bb34c1bd
 jovivestuario.myshopify.com	a9af6443
 jovonna-london.myshopify.com	a9af6443
@@ -115167,7 +115161,6 @@ nebraska.gov	f4ca89d6
 nebroo.com	da39a3ee
 nebulad.myshopify.com	a9af6443
 nebulapc.com.au	da39a3ee
-nebuleusebijoux.com	8b50d914
 nebulosadelgranchio.myshopify.com	a9af6443
 necesit.ro	946d3edb
 necessaire.com	b1550f0a
@@ -129676,7 +129669,6 @@ robb-report-singapore.myshopify.com	a9af6443
 robbadamatti.myshopify.com	a9af6443
 robbieconal.myshopify.com	a9af6443
 robbies-hope-2.myshopify.com	a9af6443
-robbiewilliams.com	4479a458
 robbydawkins.myshopify.com	a9af6443
 robbysrecords.myshopify.com	a9af6443
 robeanhood.com	bb34c1bd
@@ -133091,7 +133083,6 @@ seacoast-sport-cycle.myshopify.com	a9af6443
 seacomarine.myshopify.com	a9af6443
 seacraftgallery.com.au	bb34c1bd
 seacrateclub.myshopify.com	a9af6443
-seadwelling.com	4479a458
 seafolly.com	4479a458
 seafood-express-inc.myshopify.com	a9af6443
 seafoodfactoryoutlet.com.au	bb34c1bd
@@ -137668,7 +137659,6 @@ snoozeband.co.uk	4479a458
 snoozerpetproducts.com	bb34c1bd
 snoozle.nl	a9af6443
 snoqualmie-running.myshopify.com	a9af6443
-snorgtees.com	4479a458
 snouse-electric-company.myshopify.com	a9af6443
 snow-19.myshopify.com	a9af6443
 snow-pal.myshopify.com	61e64875
@@ -148327,7 +148317,7 @@ time2padel.com	4479a458
 time4learning.com	4479a458
 time4sleep.co.uk	4479a458
 timeaccess-store.com	37007769
-timeanddate.com	b3838481
+timeanddate.com	fc767a4e
 timebaggtllc.com	bb34c1bd
 timebandits.myshopify.com	a9af6443
 timebanks.org	685e74a3
@@ -153558,7 +153548,6 @@ vetgear.co.uk	bb34c1bd
 vetiq.co.uk	bb34c1bd
 vetirapp.com	89d13952
 vetiver-sans-frontieres.myshopify.com	a9af6443
-vetnique.com	4479a458
 vetnpetdirect.com.au	da39a3ee
 veto-nails.myshopify.com	a9af6443
 vetonek.com	4479a458
@@ -156732,7 +156721,6 @@ wigs-fetching.myshopify.com	61e64875
 wigs.com	b1550f0a
 wigstudio1.com	4479a458
 wigwam.com	4479a458
-wigyy.com	4479a458
 wihatools.com	37007769
 wii-vape.myshopify.com	a9af6443
 wiidglobal.myshopify.com	a9af6443

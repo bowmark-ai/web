@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 709877962ef1f03f627dd29363c3932dc06d2851683c5bb571805bcc6beb3acb
-// 7116 checked, 20 unchecked.
+// Manifest version: 92afa6660275a4a5f736414f6f7390ddf745159042cea358be4199c12c4ba894
+// 7117 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "709877962ef1f03f627dd29363c3932dc06d2851683c5bb571805bcc6beb3acb",
+  "version": "92afa6660275a4a5f736414f6f7390ddf745159042cea358be4199c12c4ba894",
   "units": {
     "address_validation": {
       "defs": {
@@ -210224,6 +210224,18 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "TimeanddateWeatherArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "place",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
         }
       },
       "functions": {
@@ -210287,6 +210299,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getWeather": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddateWeatherArgs"
+            },
+            "optional": false
+          }
+        ],
         "addToDate": [
           {
             "name": "args",
@@ -210309,14 +210331,15 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "94d03e59f27dbe1b",
-        "findPlace": "1cc827eed6621437",
-        "getLocalTime": "4ce5cf42a7428384",
-        "getTimeZone": "47bad66824dac043",
-        "getSunTimes": "851aa7ad52f9d144",
-        "getDstChanges": "f1d60774e4a5a890",
-        "addToDate": "66d6ee22b4eb0af5",
-        "calculateDuration": "4e23d2417cac0fc8"
+        "search": "534cf1841538eeed",
+        "findPlace": "a70efeff8678e097",
+        "getLocalTime": "98d97891df05f528",
+        "getTimeZone": "b9e60fdb44076e6b",
+        "getSunTimes": "eede7a72ef5eadfb",
+        "getDstChanges": "1575ad9c0c0ae2d4",
+        "getWeather": "15ffce74e89544a2",
+        "addToDate": "36352f833647eac4",
+        "calculateDuration": "3113d485b36e7a57"
       }
     },
     "providers.titlenine": {

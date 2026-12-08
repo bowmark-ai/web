@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 157,189 sites, generated 2026-12-08.
+# Every website Bowmark covers: 157,177 sites, generated 2026-12-08.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -50917,7 +50917,6 @@ aussiemobiletyreservices.com.au	Mobile Tyre Service Sydney	6
 aussiemushroomsupplies.com.au	Aussie Mushroom Supplies	6
 aussieoutbacksupplies.com	Aussie Outback Supplies	6
 aussiepacific.com	aussiepacific.com	14
-aussiepacific.com.au	aussiepacific.com.au	14
 aussiespeedshop.com	Aussiespeed Street & Racing Products Australia	6
 aussino-my.myshopify.com	Aussino Malaysia	10
 aussino-sg.myshopify.com	Aussino Singapore	10
@@ -55731,7 +55730,7 @@ blessedchoice.com.br	blessedchoice.com.br	14
 blessedheritagechronicles.com	THE BLESSED HERITAGE CHRONICLES: a bit of homeschooling encouragement, from our 	6
 blessedisshe.net	blessedisshe.net	16
 blessedkeepsakes.com	Blessed Keepsakes	6
-blessedperformance.com	blessedperformance.com	1
+blessedperformance.com	blessedperformance.com	14
 blessing-no1.myshopify.com	ブレッシングオンラインショップ	10
 blessingkidstore.com	Blessing Kid Store	6
 blessings-by-the-drop.myshopify.com	Blessings By The Drop	10
@@ -59412,7 +59411,7 @@ cadenceweapononlinemerch.myshopify.com	Cadence Weapon Online Merch	10
 cadenlane.com	cadenlane.com	16
 cadense.com	cadense.com	14
 cadenzza-romania.myshopify.com	Cadenzza Romania	10
-cadernointeligente.com.br	cadernointeligente.com.br	14
+cadernointeligente.com.br	cadernointeligente.com.br	1
 cadetmaker.myshopify.com	Cadet Maker	10
 cadillacaccessory.com	Crestaccessories	6
 cadirajo.it	Ca' di Rajo	6
@@ -64258,7 +64257,6 @@ cold-moon-collective.myshopify.com	Cold Moon Collective	10
 cold-pressed-dog.myshopify.com	Cold Pressed Dog	8
 coldbloodedtees.com	coldbloodedtees.com	10
 coldcultureworldwide.com	coldcultureworldwide.com	16
-coldcutsmerch.com	coldcutsmerch.com	14
 coldest.com	coldest.com	14
 coldie3d.myshopify.com	Coldie 3D Art	10
 coldjasmine.myshopify.com	Style By Stephanie	10
@@ -79962,7 +79960,7 @@ france-media-ltd.myshopify.com	France Media Shop	10
 france-tatouage.myshopify.com	Tatouagenkit	8
 france-ventilation.com	France Ventilation	6
 franceandson.com	franceandson.com	16
-franceluxe.com	franceluxe.com	14
+franceluxe.com	franceluxe.com	1
 frances-de-lourdes.myshopify.com	Frances de Lourdes	10
 frances-elle.myshopify.com	Frances Elle	10
 frances-stark.myshopify.com	Frances Stark Studio	10
@@ -80395,7 +80393,6 @@ frightdome.myshopify.com	frightdome	8
 frigipan.co.za	Frigipan	6
 frijoles-locos-costa-rica.myshopify.com	Frijoles Locos Costa Rica	10
 fringesport.com	fringesport.com	1
-frionline.com.br	frionline.com.br	10
 friosur.myshopify.com	Tienda Friosur	10
 frisbeegolfradat.fi	frisbeegolfradat.fi	66
 frischblatt.com	frischblatt.com	14
@@ -85730,7 +85727,7 @@ halfpricedrapes.com	halfpricedrapes.com	14
 halfpricefurniturestore.com	halfpricefurniturestore.com	14
 halfpricemattress.myshopify.com	Mattress Home	10
 halfsumo.com	halfsumo.com	14
-halibuyfashion.com	halibuyfashion.com	14
+halibuyfashion.com	halibuyfashion.com	1
 haliene.myshopify.com	HALIENE	10
 halite-clothing.myshopify.com	Halite Clothing	10
 hall-hill-farm-shop.myshopify.com	Hall Hill Farm	10
@@ -86277,7 +86274,6 @@ harperandneyer.com	harperandneyer.com	14
 harpercollins.co.in	HarperCollins	6
 harpercollins.co.uk	harpercollins.co.uk	14
 harpercollins.com	harpercollins.com	14
-harpercollins.com.au	harpercollins.com.au	14
 harpercollins.de	harpercollins.de	14
 harpers-east-lansing.myshopify.com	Harper's Restaurant & Brewpub	10
 harpershill.co.uk	Harper's Hill	6
@@ -94368,7 +94364,6 @@ joshweathers.myshopify.com	Josh Weathers Merch	10
 josi-james.myshopify.com	Josi James	10
 josiahqueenmusic.myshopify.com	Josiah Queen	10
 josidelonlinestores.com	JOSIDEL ONLINE STORES	6
-josiemaran.com	josiemaran.com	14
 jospahcakes.co.ke	Jospah Cakes	6
 josportsinc.com	josportsinc.com	14
 josrepairshop.be	Jo's Repairshop	6
@@ -94403,7 +94398,6 @@ jovellee.com	jovellee.com	14
 jovensgenios.com	jovensgenios.com	10
 jovensshop.myshopify.com	JOVENS	10
 jovialfoods.com	jovialfoods.com	14
-jovianarchive.com	jovianarchive.com	14
 joviesalon.com	Jovie Salon	6
 jovivestuario.myshopify.com	Jovi Vestuario	10
 jovonna-london.myshopify.com	Jovonna London	10
@@ -112130,7 +112124,6 @@ nebraska.gov	Nebraska Administrative Rules	8
 nebroo.com	nebroo.com	14
 nebulad.myshopify.com	Nebulad	10
 nebulapc.com.au	nebulapc.com.au	14
-nebuleusebijoux.com	nebuleusebijoux.com	1
 nebulosadelgranchio.myshopify.com	Nebulosa del Granchio	10
 necesit.ro	necesit.ro	1
 necessaire.com	Nécessaire	24
@@ -123902,7 +123895,7 @@ raezen.com	raezen.com	14
 raf-china.com	RAF	6
 rafa-building-products.myshopify.com	Rafa Building Products	10
 rafacollection.com	rafacollection.com	16
-rafaelinteriors.com	rafaelinteriors.com	14
+rafaelinteriors.com	rafaelinteriors.com	1
 rafaellasw.myshopify.com	Rafaella	10
 rafagamer.com	rafagamer.com	14
 rafalecalcados.com.br	rafalecalcados.com.br	8
@@ -126639,7 +126632,6 @@ robb-report-singapore.myshopify.com	Robb Report Singapore	10
 robbadamatti.myshopify.com	RobbaDaMatti	10
 robbieconal.myshopify.com	Robbie Conal's Art Attack	10
 robbies-hope-2.myshopify.com	Robbie's Hope	10
-robbiewilliams.com	robbiewilliams.com	14
 robbydawkins.myshopify.com	Robby Dawkins Ministries	10
 robbysrecords.myshopify.com	Robby's Records	10
 robeanhood.com	Robeanhood	6
@@ -127463,7 +127455,7 @@ royaldesignstudio.com	royaldesignstudio.com	14
 royaldistributing.com	royaldistributing.com	16
 royaleheritage.co.uk	Royale Heritage	6
 royalemobility.co.uk	Royale Mobility	6
-royalfans.com	royalfans.com	14
+royalfans.com	royalfans.com	1
 royalfurnitureandgift.com	royalfurnitureandgift.com	14
 royalfurniturephilly.com	royalfurniturephilly.com	14
 royalglenora.myshopify.com	RGC Pro Shop	10
@@ -130054,7 +130046,6 @@ seacoast-sport-cycle.myshopify.com	Seacoast Sport Cycle	10
 seacomarine.myshopify.com	Seaco Marine Inc.	10
 seacraftgallery.com.au	Seacraft Gallery	6
 seacrateclub.myshopify.com	SeaCrateClub	10
-seadwelling.com	seadwelling.com	14
 seafolly.com	seafolly.com	14
 seafood-express-inc.myshopify.com	Seafood Express	10
 seafoodfactoryoutlet.com.au	Seafood Factory Outlet	6
@@ -134631,7 +134622,6 @@ snoozeband.co.uk	snoozeband.co.uk	14
 snoozerpetproducts.com	Snoozer Pet Products	6
 snoozle.nl	Snoozle.nl	10
 snoqualmie-running.myshopify.com	Snoqualmie Running	10
-snorgtees.com	snorgtees.com	14
 snouse-electric-company.myshopify.com	Snouse Electric Company	10
 snow-19.myshopify.com	Bans - Coffee Store Shopify 2.0 Theme	10
 snow-pal.myshopify.com	Woolen	8
@@ -145290,7 +145280,7 @@ time2padel.com	time2padel.com	14
 time4learning.com	time4learning.com	14
 time4sleep.co.uk	time4sleep.co.uk	14
 timeaccess-store.com	timeaccess-store.com	16
-timeanddate.com	timeanddate.com	8
+timeanddate.com	timeanddate.com	9
 timebaggtllc.com	Time Bag	6
 timebandits.myshopify.com	TIMEBANDITS	10
 timebanks.org	timebanks.org	10
@@ -150521,7 +150511,6 @@ vetgear.co.uk	VET GEAR	6
 vetiq.co.uk	VETIQ Healthy+	6
 vetirapp.com	vetirapp.com	24
 vetiver-sans-frontieres.myshopify.com	vetiver sans frontieres	10
-vetnique.com	vetnique.com	14
 vetnpetdirect.com.au	vetnpetdirect.com.au	16
 veto-nails.myshopify.com	Veto Nails	10
 vetonek.com	vetonek.com	14
@@ -153695,7 +153684,6 @@ wigs-fetching.myshopify.com	Wigs Fetching	8
 wigs.com	WOW Wigs.com	24
 wigstudio1.com	wigstudio1.com	14
 wigwam.com	wigwam.com	14
-wigyy.com	wigyy.com	14
 wihatools.com	wihatools.com	16
 wii-vape.myshopify.com	Wii Vape	10
 wiidglobal.myshopify.com	WIID Global	10
