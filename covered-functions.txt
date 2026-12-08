@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,807 sites, generated 2026-12-08.
+# Every website Bowmark covers and the functions it has: 167,786 sites, generated 2026-12-08.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -56975,7 +56975,6 @@ bayusomerset.com	e7b8b954
 bayview-furniture.myshopify.com	a9af6443
 baywa-baustoffe.de	da39a3ee
 baywa.de	b1550f0a
-bazaar-bazaar.com	4479a458
 bazaardesi.com	bb34c1bd
 bazaari.in	4479a458
 bazaarlimited.com	bb34c1bd
@@ -63404,7 +63403,6 @@ butterflyaholic.com	bb34c1bd
 butterflynailssupply.myshopify.com	a9af6443
 butterflyrelease.com	bb34c1bd
 buttergoods.com	4479a458
-butterlondon.com	4479a458
 butternutbakery.myshopify.com	a9af6443
 butterpudding.myshopify.com	a9af6443
 butterrecord.myshopify.com	a9af6443
@@ -77498,7 +77496,6 @@ dt3.com	794b8973
 dt38foundation.myshopify.com	a9af6443
 dtacollectibles.com	05a9bb9e
 dtayhabit.com	05a9bb9e
-dtbrownseeds.co.uk	4479a458
 dtc-lb.com	05a9bb9e
 dtcchurch.myshopify.com	a9af6443
 dtcworld.com	bb34c1bd
@@ -78513,7 +78510,6 @@ ebookpot.com	bb34c1bd
 ebooks4you.eu	bb34c1bd
 ebooksdepository.com	871e985f
 eboutlet.com.br	4479a458
-eboy.com	4479a458
 ebprom.myshopify.com	a9af6443
 ebs-delites.myshopify.com	a9af6443
 ebsaddlery.co.uk	bb34c1bd
@@ -82790,7 +82786,6 @@ fabricmartfabrics.com	a7746365
 fabricmegastore.com	a7746365
 fabricmountain.co.uk	bb34c1bd
 fabrico.design	bb34c1bd
-fabricoftheuniverse.com	37007769
 fabriconlinestore.com	bb34c1bd
 fabricpandit.com	61e64875
 fabricroot.com	37007769
@@ -83784,7 +83779,6 @@ federconsumatori.it	05a9bb9e
 federicisofa.com	05a9bb9e
 feders-7030.myshopify.com	a9af6443
 fedex.com	0041c573
-fedfitness.com	4479a458
 fedisbest.co.za	bb34c1bd
 fedme.es	05a9bb9e
 fee-maison-2020.myshopify.com	a9af6443
@@ -84458,7 +84452,6 @@ fineartprofessional.it	a9af6443
 fineartsmaterial.pk	bb34c1bd
 fineautotransport.myshopify.com	a9af6443
 finebar.ro	05a9bb9e
-finebedding.co.uk	4479a458
 finebooks.myshopify.com	a9af6443
 finecardstock.com	bb34c1bd
 finecellwork.co.uk	da39a3ee
@@ -96650,7 +96643,6 @@ htd.com	37007769
 htdelectronics.ca	61e64875
 htdelectronics.com	da39a3ee
 htdoll.com	05a9bb9e
-htf-store.com	37007769
 htfmarketintelligence.com	031a05b5
 hth.co.tz	bb34c1bd
 hthughes.com	bb34c1bd
@@ -101530,7 +101522,6 @@ jhomedesignreno.com	bb34c1bd
 jhpfashion.nl	61e64875
 jhpusa.com	fc552df4
 jhr00q-ma.myshopify.com	a9af6443
-jhspedals.info	4479a458
 jhu-comic-books.myshopify.com	a9af6443
 jhubbardandson.co.uk	bb34c1bd
 jhustlenacollection.myshopify.com	a9af6443
@@ -103355,7 +103346,6 @@ kappa-usa.com	8b50d914
 kappa.com	4479a458
 kappa.fr	da39a3ee
 kappabashi-mikura.myshopify.com	a9af6443
-kappahobby.com	4479a458
 kappasa.co.za	da39a3ee
 kappastore.com.ar	4479a458
 kappodo.myshopify.com	a9af6443
@@ -108011,7 +108001,6 @@ ledgrow.co.nz	bb34c1bd
 ledhut.co.uk	4479a458
 ledialighting.com	bb34c1bd
 lediluminacoes.com.br	05a9bb9e
-ledisa.com	4479a458
 ledkungense.myshopify.com	61e64875
 ledlager.de	05a9bb9e
 ledlenser.co.uk	4479a458
@@ -108464,7 +108453,6 @@ lesablier.com	a7746365
 lesalimentsmm.com	a7746365
 lesalon21.myshopify.com	a9af6443
 lesaonline.org	bb34c1bd
-lesattachesrjm.com	4479a458
 lesbelles.co	da39a3ee
 lesbenjamins.com	a7746365
 lesbolsdelafontaine.myshopify.com	a9af6443
@@ -121494,7 +121482,6 @@ navimaps.co.uk	bb34c1bd
 navimow.com	a7746365
 navinclasses.com	05a9bb9e
 navissi.com	a7746365
-navitoworld.com	37007769
 navlife.com.au	bb34c1bd
 navneet.com	bb34c1bd
 navneetstore.com	da39a3ee
@@ -123201,7 +123188,6 @@ noob-nation.myshopify.com	61e64875
 noobru.com	da39a3ee
 noobslayer.org	05a9bb9e
 nood-australia.myshopify.com	a9af6443
-nood.co.nz	4479a458
 noodle-head.com	da39a3ee
 noodleandboo.myshopify.com	a9af6443
 noodlearmgarbage.myshopify.com	a9af6443
@@ -133095,7 +133081,6 @@ protidehealth.com	05a9bb9e
 protine.ma	05a9bb9e
 protiproud.info	ba279b14
 proto-pasta.com	a9af6443
-protoarc.com	4479a458
 protoje-store.myshopify.com	a9af6443
 proton-direct.co.uk	bb34c1bd
 proton.me	a9af6443
@@ -137378,7 +137363,6 @@ ripprintllc.myshopify.com	a9af6443
 ripskirthawaii.com	4479a458
 ripskirthawaii.com.au	4479a458
 ripstopbytheroll.com	a7746365
-riptonco.com	37007769
 ripvalley.myshopify.com	a9af6443
 riri-wood-signs.myshopify.com	a9af6443
 riribylily.myshopify.com	a9af6443
@@ -139581,7 +139565,6 @@ safestallbd.com	05a9bb9e
 safestlift.com	bb34c1bd
 safetag.ae	bb34c1bd
 safetatt.eu	4479a458
-safetrex.com.au	4479a458
 safety-harbor-resort-and-spa.myshopify.com	a9af6443
 safety-services-company-ssc.myshopify.com	a9af6443
 safety-tread.co.uk	bb34c1bd
@@ -143619,7 +143602,6 @@ shopdonghai.com	a7746365
 shopdonni.com	4479a458
 shopdop.in	da39a3ee
 shopdori.in	da39a3ee
-shopdressup.com	37007769
 shopdressup.myshopify.com	a9af6443
 shopdunns.com	bb34c1bd
 shopdyi-com.myshopify.com	a9af6443
@@ -145429,7 +145411,6 @@ skincupid.co.uk	37007769
 skincvre.com	bb34c1bd
 skindeepintl.com	da39a3ee
 skindynamics.in	05a9bb9e
-skinelite.com	37007769
 skinenvyaustin.myshopify.com	a9af6443
 skineralifesciences.com	da39a3ee
 skinerals.myshopify.com	a9af6443
@@ -149128,7 +149109,6 @@ stevenfry.myshopify.com	a9af6443
 stevenjordan.myshopify.com	a9af6443
 stevenjordanart.myshopify.com	a9af6443
 stevens-woodshop.myshopify.com	a9af6443
-stevensmagic.com	4479a458
 steves-outdoor-adventure-store.myshopify.com	a9af6443
 steves-snow-store.myshopify.com	a9af6443
 steveshallmark.com	da39a3ee
@@ -150265,6 +150245,7 @@ sukli.com	a7746365
 sukoon-online.myshopify.com	a9af6443
 sukoony-official.myshopify.com	a9af6443
 sukooon.com	4479a458
+sukoshi.com	da39a3ee
 sukworkwear.com.au	e7b8b954
 sulfurart.com	bb34c1bd
 sulkypup.myshopify.com	a9af6443
@@ -156860,7 +156841,6 @@ thespreadbylenwich.myshopify.com	a9af6443
 thesproutingcompany.com	61e64875
 thesquarepdx.org	05a9bb9e
 thesquirtproject.myshopify.com	a9af6443
-thestabledoor.com.au	37007769
 thestainlessdepotcompany.com	4479a458
 thestandardlab.com	a7746365
 thestartottawa.myshopify.com	a9af6443
@@ -168217,7 +168197,6 @@ worldpooltour.myshopify.com	a9af6443
 worldpossible.org	4479a458
 worldrepublic.org	da39a3ee
 worldronemarket.com	bb34c1bd
-worldrugbyshop.com	4479a458
 worldsbestsewingmachines.com	bb34c1bd
 worldsbestwines.eu	bb34c1bd
 worldseedsupply.com	bb34c1bd
