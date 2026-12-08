@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 157,135 sites, generated 2026-12-08.
+# Every website Bowmark covers: 157,133 sites, generated 2026-12-08.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -45577,7 +45577,7 @@ aiblifescience.com	AIB Lifescience	6
 aic-imagecentral.com	Advanced Imaging Concepts	6
 aiconbiotech.com	AICON-BIO	6
 aicq-cochleaire.myshopify.com	Boutique - Association des implantés cochléaires du Québec	10
-aicut.pro	aicut.pro	116
+aicut.pro	aicut.pro	117
 aid-coalition.myshopify.com	AID-Coalition Memorial Ceremony Commemorative Store	10
 aida-impact.myshopify.com	AIDA impact	10
 aidaautosale.com	Aida Auto Sale Limited	6
@@ -54643,6 +54643,7 @@ bibliotheca.myshopify.com	Bibliotheca	10
 bibliotheque-de-parfum.ua	bibliotheque-de-parfum.ua	14
 bibloo.com	bibloo.com	14
 bibloo.cz	bibloo.cz	14
+bibrave.com	bibrave.com	10
 bibsworld.com	bibsworld.com	14
 biccenter.org	BIC Center Store	6
 bicfurniture.com	Buy teakwood furniture online Mumbai	6
@@ -55789,7 +55790,6 @@ blissdiamond.com	blissdiamond.com	14
 blissed-out-skate-shop.myshopify.com	Blissed Out Skate Shop	10
 blissful-waters-online.myshopify.com	Blissful Waters Online	10
 blissfullight.com	blissfullight.com	14
-blisshre.com	blisshre.com	14
 blissme-home.myshopify.com	Blissme Home	10
 blissnatural.in	blissnatural.in	14
 blisso.com	blisso.com	14
@@ -73821,7 +73821,7 @@ elf-creek-games.myshopify.com	Elf Creek Games	10
 elfaleh.sa	elfaleh.sa	16
 elfbar.de	elfbar.de	14
 elfbardubai.ae	Elf Bar Dubai	6
-elfbarvape.in	elfbarvape.in	14
+elfbarvape.in	elfbarvape.in	1
 elfbeads-us.myshopify.com	Elfbeads	10
 elfcosmetics.co.uk	elfcosmetics.co.uk	14
 elfcosmetics.com	e.l.f. Cosmetics	24
@@ -85320,7 +85320,7 @@ gustopia.myshopify.com	Gusto TV Shop	10
 gustoso.myshopify.com	Gustoso	10
 gute-garne.de	gute-garne.de	14
 gutenbookpress.com	GutenBookPress	6
-gutenly.com	gutenly.com	17
+gutenly.com	gutenly.com	1
 gutentagit.myshopify.com	Gutentagit	10
 guter-geist.myshopify.com	Guter Geist	10
 gutsmafia.myshopify.com	GUTSMAFIA	10
@@ -123212,7 +123212,6 @@ qhdqpc-bq.myshopify.com	Unforeseen Confidence.	10
 qhiam.com.my	qhiam.com.my	14
 qi.com	qi.com	10
 qialum.com	FOSHAN QI ALUMINUM DECORATIVE MATERIALS CO.,LTD.	6
-qicaiye.com	qicaiye.com	1
 qidi3d.com	qidi3d.com	14
 qiditech3dprinter.com	qiditech3dprinter.com	14
 qie.digital	qie.digital	6
@@ -129919,7 +129918,7 @@ scseph.org	Southern California Society for Ericksonian Psychotherapy and Hypnosi
 scsfood.com	Scsfood Manufacturing Sdn Bhd Malaysia	6
 scskin.com.au	SunCoast Skin	6
 scssports.in	scssports.in	16
-scta.info	scta.info	7
+scta.info	scta.info	11
 sctb1.myshopify.com	SCTB1	10
 scuba-diving-scotland.myshopify.com	SCUBA DIVING SCOTLAND	10
 scuba-plus.com	Scuba Plus Diving Club	6
@@ -131420,7 +131419,6 @@ shikimonomnl.myshopify.com	Shikimono Comfort Mats	10
 shikiori.myshopify.com	SHIKIORI	10
 shikostore.com	shikostore.com	14
 shilav.co.il	shilav.co.il	14
-shilist.com	shilist.com	14
 shillingtonms.myshopify.com	The Medicine Shoppe Pharmacy Shillington	10
 shillsprofessional.com	shillsprofessional.com	14
 shilpaagarwal.myshopify.com	HAUNTING BOMBAY (Soho Press)	10

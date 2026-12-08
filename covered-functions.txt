@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,135 sites, generated 2026-12-08.
+# Every website Bowmark covers and the functions it has: 157,133 sites, generated 2026-12-08.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -57680,6 +57680,7 @@ bibliotheca.myshopify.com	a9af6443
 bibliotheque-de-parfum.ua	4479a458
 bibloo.com	4479a458
 bibloo.cz	4479a458
+bibrave.com	da39a3ee
 bibsworld.com	8b50d914
 biccenter.org	bb34c1bd
 bicfurniture.com	bb34c1bd
@@ -58826,7 +58827,6 @@ blissdiamond.com	4479a458
 blissed-out-skate-shop.myshopify.com	a9af6443
 blissful-waters-online.myshopify.com	a9af6443
 blissfullight.com	4479a458
-blisshre.com	da39a3ee
 blissme-home.myshopify.com	a9af6443
 blissnatural.in	4479a458
 blisso.com	4479a458
@@ -126249,7 +126249,6 @@ qhdqpc-bq.myshopify.com	a9af6443
 qhiam.com.my	da39a3ee
 qi.com	685e74a3
 qialum.com	bb34c1bd
-qicaiye.com	e029e283
 qidi3d.com	4479a458
 qiditech3dprinter.com	4479a458
 qie.digital	c01de5da
@@ -134457,7 +134456,6 @@ shikimonomnl.myshopify.com	a9af6443
 shikiori.myshopify.com	a9af6443
 shikostore.com	4479a458
 shilav.co.il	8b50d914
-shilist.com	4479a458
 shillingtonms.myshopify.com	a9af6443
 shillsprofessional.com	da39a3ee
 shilpaagarwal.myshopify.com	a9af6443
