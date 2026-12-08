@@ -1,5 +1,5 @@
 {
-  "version": "687a088e80a81126c3a6207ee76ddba1d5c26a27198df9256c2ad841292a9a52",
+  "version": "6441a3337dd30ef833b57bc79a9aeb311ee5ec30952665f0bcb675196e426e69",
   "units": {
     "address_validation": {
       "defs": {
@@ -125966,6 +125966,24 @@
             "optional": true
           }
         ],
+        "listOngoingGames": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "topPlayers": [
           {
             "name": "args",
@@ -126120,48 +126138,49 @@
         ]
       },
       "digests": {
-        "getUserPerformance": "0da543ddbe2594aa",
-        "getUserActivity": "b67f33df912cc630",
-        "getCloudEval": "4594e8e4f5382a75",
-        "exploreMastersOpening": "f3201d1b8cd8c57e",
-        "getTablebase": "b2ef1f7f61b9cb0a",
-        "listTournaments": "6c5b212ebf2bc962",
-        "getTournament": "1a19f4e431285ce4",
-        "getTournamentResults": "d921506036e70eca",
-        "searchTeams": "a39875fa3ec13e25",
-        "listTvChannels": "0b2baaa14aa3bb94",
-        "listSimuls": "ba66e41eae2bbe7b",
-        "listLiveStreamers": "5a8e6041723a34d1",
-        "listTeamTournaments": "7fa158a76605e81f",
-        "getSwissTournament": "aca23dceb20893d9",
-        "getTeam": "76558d9bcb2ac963",
-        "getRandomPuzzle": "76b93718aafd6550",
-        "getPuzzle": "8a3855ba7997dd66",
-        "getCurrentGame": "e55960c38ab6d038",
-        "getOnlineStatus": "157d099e905cb30b",
-        "getUserRatingHistory": "991d2e2fe9f9ea22",
-        "listUserGames": "5503efae2ee2f80c",
-        "searchPlayers": "adca94820163019f",
-        "getUser": "90b4480ecaec4ba4",
-        "getAccount": "afc65cf5f1cc1261",
-        "listUserTeams": "e52ee6174f6a86ff",
-        "topPlayers": "10a77dfa9749c207",
-        "exportGame": "fd3b5bcad9eaaba8",
-        "getDailyPuzzle": "4479b3ce1058aee3",
-        "listBroadcasts": "3bf0a0cf38007ecd",
-        "searchBroadcasts": "b5bc6ac2c5103a53",
-        "getBroadcast": "180fe11ced9d31fb",
-        "exportBroadcastGames": "f56090db915653ad",
-        "searchFidePlayers": "9d60a0eb207bcca5",
-        "getFidePlayer": "03879918b55d780c",
-        "listBroadcastPlayers": "b237cb774ad04e8b",
-        "listTeamMembers": "49684fab0f7f9870",
-        "getTvGame": "cdc0746e02d4fb9c",
-        "listUserStudies": "7928eca8c0cd5b84",
-        "createOpenChallenge": "791efe802306410a",
-        "exportStudy": "4597d13afb8faf2b",
-        "importGame": "34c2e06cedfebbde",
-        "getCrosstable": "74beb5c4d787c280"
+        "getUserPerformance": "fa60806d47cf2468",
+        "getUserActivity": "c8829e69b2a9cf4c",
+        "getCloudEval": "3765c82a2c16e7d8",
+        "exploreMastersOpening": "1342f9b573edcfc2",
+        "getTablebase": "654e54b53ba2c9d6",
+        "listTournaments": "84689d8934f78017",
+        "getTournament": "1147f6b48f42cb3a",
+        "getTournamentResults": "d3be4ed772384039",
+        "searchTeams": "f0b5996298759e65",
+        "listTvChannels": "2f2277f4edf7c89a",
+        "listSimuls": "9e91a1bd7b2f92a5",
+        "listLiveStreamers": "97a4e3fddca9e366",
+        "listTeamTournaments": "da8be2482229b952",
+        "getSwissTournament": "e405e7ca660d9cd7",
+        "getTeam": "1cf116d303b8dc47",
+        "getRandomPuzzle": "341103540fc31fd0",
+        "getPuzzle": "5e8117555c5f4093",
+        "getCurrentGame": "f119241811251447",
+        "getOnlineStatus": "158ffb3c34610769",
+        "getUserRatingHistory": "6b1ad41cc483b6fe",
+        "listUserGames": "5e04fb41af9c4f02",
+        "searchPlayers": "dd06d0e7bf9808f8",
+        "getUser": "7742d7aabcc3e4ee",
+        "getAccount": "3ce1c7d2b0cfbd28",
+        "listUserTeams": "4030aed5c44cf2aa",
+        "listOngoingGames": "954af317f243398d",
+        "topPlayers": "8f62a9d4f985b9d4",
+        "exportGame": "bd7b4da8ebec9366",
+        "getDailyPuzzle": "a1189ab11602277f",
+        "listBroadcasts": "56fdeaade27a352c",
+        "searchBroadcasts": "78ad4abb7444eae9",
+        "getBroadcast": "7bac4ab6b5026263",
+        "exportBroadcastGames": "3f94d7a54a1320f8",
+        "searchFidePlayers": "a5fe7b90a4744765",
+        "getFidePlayer": "41fc11367ee8fcce",
+        "listBroadcastPlayers": "3f519213a5dc82b9",
+        "listTeamMembers": "8b94e8526c4c8d0e",
+        "getTvGame": "32f9e490da111252",
+        "listUserStudies": "3de75052ba2a4e15",
+        "createOpenChallenge": "c3329d636a6cbeb8",
+        "exportStudy": "50bb0b7f8ac4a9ac",
+        "importGame": "92601cb4afc44582",
+        "getCrosstable": "0bd070b67a7a6e67"
       }
     },
     "providers.lime": {
@@ -164734,6 +164753,18 @@
             }
           ]
         },
+        "GetLiveUpdatesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "topic",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "GetNewsletterIssueArgs": {
           "k": "object",
           "props": [
@@ -164876,6 +164907,16 @@
             "optional": false
           }
         ],
+        "getLiveUpdates": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetLiveUpdatesArgs"
+            },
+            "optional": false
+          }
+        ],
         "getAuthor": [
           {
             "name": "args",
@@ -164899,16 +164940,17 @@
         ]
       },
       "digests": {
-        "listNewsletters": "631fb6adaf7089c2",
-        "listNewsletterIssues": "c4157943db2d02f0",
-        "getNewsletterIssue": "801d5f13801bb219",
-        "search": "ff13695663418898",
-        "listHeadlines": "d0c37491881b20ce",
-        "listFeeds": "af16538f1c75452e",
-        "getArticle": "09e674d3bba25ff8",
-        "getAuthor": "0aa9f0101e58ab85",
-        "listSections": "7d2cae2c06ef16db",
-        "listSection": "77e9d1904c140a09"
+        "listNewsletters": "507dde733e4cd1d4",
+        "listNewsletterIssues": "15cd3c725a820e0f",
+        "getNewsletterIssue": "5f47c31f1656f9f3",
+        "search": "842cc2da7f85a94a",
+        "listHeadlines": "a068d9c7bb029ff0",
+        "listFeeds": "4887fc5c3848ad06",
+        "getArticle": "57be605809275f14",
+        "getLiveUpdates": "eb379493cc5c6b5c",
+        "getAuthor": "0abe898180b571bb",
+        "listSections": "b2de68595cd66355",
+        "listSection": "dbdf96330a7db819"
       }
     },
     "providers.polymarket": {
@@ -206273,6 +206315,41 @@
             "optional": false
           }
         ],
+        "followAuthor": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "ids",
+                  "schema": {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "email",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "recaptchaToken",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listPodcasts": [],
         "getPodcast": [
           {
@@ -206369,6 +206446,7 @@
         "listNewsletters": "e62418e3db81debd",
         "getNewsletter": "edde212e57fc3976",
         "subscribeToNewsletter": "9a8ba5804843f0ba",
+        "followAuthor": "7b20b34ec7628aff",
         "listPodcasts": "0fee7a67a128c9fe",
         "getPodcast": "619e451bde15cc75",
         "signup": "d025a057f5cc997a",

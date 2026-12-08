@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 687a088e80a81126c3a6207ee76ddba1d5c26a27198df9256c2ad841292a9a52
-// 103 capabilities, 1121 providers, 7165 typed functions, 20 refused.
+// Manifest version: 6441a3337dd30ef833b57bc79a9aeb311ee5ec30952665f0bcb675196e426e69
+// 103 capabilities, 1121 providers, 7168 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -89350,6 +89350,21 @@ interface LichessTeam {
   leaders: string[];
 }
 
+interface LichessOngoingGame {
+  id: string;
+  url: string;
+  color: string | null;
+  opponent: string | null;
+  opponentRating: number | null;
+  speed: string | null;
+  variant: string | null;
+  rated: boolean;
+  isMyTurn: boolean;
+  secondsLeft: number | null;
+  lastMove: string | null;
+  fen: string | null;
+}
+
 interface ListUserTeamsArgs {
   username?: string;
 }
@@ -89553,6 +89568,13 @@ interface LichessActivityDay {
      * member count and leaders. Pass a team id to getTeam. Needs the caller's sign-in.
      */
     listUserTeams(args?: ListUserTeamsArgs, opts?: ConnectionOption): Promise<{ teams: LichessTeam[] }>;
+
+    /**
+     * The games the signed-in caller is playing right now (up to 50), each with id, colour,
+     * opponent, speed, whose turn it is and time left. Empty when none. Needs the caller's
+     * sign-in.
+     */
+    listOngoingGames(opts?: ConnectionOption): Promise<{ games: LichessOngoingGame[] }>;
 
     /**
      * The Lichess leaderboard for one time control or variant (default "blitz"), highest rated
@@ -115753,6 +115775,26 @@ interface PoliticoNewsletterIssue {
   published: string | null; // ISO 8601, with offset when the page gives one
 }
 
+interface GetLiveUpdatesArgs {
+  topic: string;
+}
+
+interface PoliticoLiveUpdates {
+  topic: string;
+  title: string;
+  updated: string | null;
+  posts: PoliticoLivePost[];
+}
+
+interface PoliticoLivePost {
+  title: string;
+  dek: string | null;
+  url: string;
+  published: string | null;
+  authors: string[];
+  body: string; // paragraphs separated by blank lines
+}
+
 interface GetAuthorArgs {
   author: string;
 }
@@ -115824,6 +115866,12 @@ interface PoliticoNewsletterIssueDetail {
      * and update times, image and body text (partial when paywalled).
      */
     getArticle(args: GetArticleArgs): Promise<PoliticoArticle>;
+
+    /**
+     * Reads a live-updates blog (topic slug, e.g. congress): the day's timestamped posts with
+     * author and full text.
+     */
+    getLiveUpdates(args: GetLiveUpdatesArgs): Promise<PoliticoLiveUpdates>;
 
     /** Reads a staff page (/staff/<slug>): name, title, bio and the reporter's latest stories. */
     getAuthor(args: GetAuthorArgs): Promise<PoliticoAuthor>;
@@ -143654,6 +143702,12 @@ interface AtlanticComment {
      * listNewsletters). Sends a real signup to that address; needs no sign-in.
      */
     subscribeToNewsletter(request: {email: string, newsletters: string | string[]}): Promise<{ email: string; subscribed: { slug: string; name: string }[]; existingUser: boolean | null }>;
+
+    /**
+     * Follows one or more Atlantic writers so their new stories arrive by email. Takes author ids
+     * and optionally the destination email.
+     */
+    followAuthor(args: {ids: string[], email?: string, recaptchaToken?: string}): Promise<{ ids: string[]; email: string | null; existingUser: boolean | null }>;
 
     /** Lists the Atlantic's active podcast series with where to listen, the door for getPodcast. */
     listPodcasts(): Promise<{ results: AtlanticPodcast[]; returned: number }>;

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 687a088e80a81126c3a6207ee76ddba1d5c26a27198df9256c2ad841292a9a52
-# 103 capabilities, 1121 providers, 7137 typed functions, 20 refused.
+# Manifest version: 6441a3337dd30ef833b57bc79a9aeb311ee5ec30952665f0bcb675196e426e69
+# 103 capabilities, 1121 providers, 7140 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -58802,6 +58802,23 @@ class Prv_lichess_ListUserTeamsArgs_In(TypedDict):
 class Prv_lichess_listUserTeams_return_Out(TypedDict):
     teams: list[Prv_lichess_LichessTeam_Out]
 
+class Prv_lichess_listOngoingGames_return_Out(TypedDict):
+    games: list[Prv_lichess_LichessOngoingGame_Out]
+
+class Prv_lichess_LichessOngoingGame_Out(TypedDict):
+    id: str
+    url: str
+    color: str | None
+    opponent: str | None
+    opponentRating: float | None
+    speed: str | None
+    variant: str | None
+    rated: bool
+    isMyTurn: bool
+    secondsLeft: float | None
+    lastMove: str | None
+    fen: str | None
+
 class Prv_lichess_TopPlayersArgs_In(TypedDict):
     perf: NotRequired[Literal["ultraBullet"] | Literal["bullet"] | Literal["blitz"] | Literal["rapid"] | Literal["classical"] | Literal["chess960"] | Literal["crazyhouse"] | Literal["antichess"] | Literal["atomic"] | Literal["horde"] | Literal["kingOfTheHill"] | Literal["racingKings"] | Literal["threeCheck"]]
     limit: NotRequired[float]
@@ -75973,6 +75990,23 @@ class Prv_politico_PoliticoArticle_Out(TypedDict):
 class Prv_politico_PoliticoArticle_Out_authors_item_Out(TypedDict):
     name: str
     url: str | None
+
+class Prv_politico_GetLiveUpdatesArgs_In(TypedDict):
+    topic: str
+
+class Prv_politico_PoliticoLiveUpdates_Out(TypedDict):
+    topic: str
+    title: str
+    updated: str | None
+    posts: list[Prv_politico_PoliticoLivePost_Out]
+
+class Prv_politico_PoliticoLivePost_Out(TypedDict):
+    title: str
+    dek: str | None
+    url: str
+    published: str | None
+    authors: list[str]
+    body: str
 
 class Prv_politico_GetAuthorArgs_In(TypedDict):
     author: str
@@ -95083,6 +95117,16 @@ class Prv_theatlantic_subscribeToNewsletter_return_Out(TypedDict):
 class Prv_theatlantic_subscribeToNewsletter_return_Out_subscribed_item_Out(TypedDict):
     slug: str
     name: str
+
+class Prv_theatlantic_followAuthor_args_In(TypedDict):
+    ids: Sequence[str]
+    email: NotRequired[str]
+    recaptchaToken: NotRequired[str]
+
+class Prv_theatlantic_followAuthor_return_Out(TypedDict):
+    ids: list[str]
+    email: str | None
+    existingUser: bool | None
 
 class Prv_theatlantic_listPodcasts_return_Out(TypedDict):
     results: list[Prv_theatlantic_AtlanticPodcast_Out]
@@ -141249,6 +141293,12 @@ class Prv_lichess(Protocol):
         name, member count and leaders. Pass a team id to getTeam. Needs the caller's sign-in.
         """
 
+    async def listOngoingGames(self, opts: ConnectionOption | None = None, /) -> Prv_lichess_listOngoingGames_return_Out:
+        """The games the signed-in caller is playing right now (up to 50), each with id, colour,
+        opponent, speed, whose turn it is and time left. Empty when none. Needs the caller's
+        sign-in.
+        """
+
     async def topPlayers(self, args: Prv_lichess_TopPlayersArgs_In | None = None, /) -> Prv_lichess_topPlayers_return_Out:
         """The Lichess leaderboard for one time control or variant (default "blitz"), highest rated
         first, limit 1-200 (default 10).
@@ -150006,6 +150056,11 @@ class Prv_politico(Protocol):
     async def getArticle(self, args: Prv_politico_GetArticleArgs_In, /) -> Prv_politico_PoliticoArticle_Out:
         """Reads one article by URL or path (/news/YYYY/MM/DD/<slug>): headline, dek, authors,
         publish and update times, image and body text (partial when paywalled).
+        """
+
+    async def getLiveUpdates(self, args: Prv_politico_GetLiveUpdatesArgs_In, /) -> Prv_politico_PoliticoLiveUpdates_Out:
+        """Reads a live-updates blog (topic slug, e.g. congress): the day's timestamped posts with
+        author and full text.
         """
 
     async def getAuthor(self, args: Prv_politico_GetAuthorArgs_In, /) -> Prv_politico_PoliticoAuthor_Out:
@@ -158776,6 +158831,11 @@ class Prv_theatlantic(Protocol):
     async def subscribeToNewsletter(self, request: Prv_theatlantic_subscribeToNewsletter_request_In, /) -> Prv_theatlantic_subscribeToNewsletter_return_Out:
         """Signs an email address up for one or more Atlantic newsletters by slug (from
         listNewsletters). Sends a real signup to that address; needs no sign-in.
+        """
+
+    async def followAuthor(self, args: Prv_theatlantic_followAuthor_args_In, /) -> Prv_theatlantic_followAuthor_return_Out:
+        """Follows one or more Atlantic writers so their new stories arrive by email. Takes author
+        ids and optionally the destination email.
         """
 
     async def listPodcasts(self, /) -> Prv_theatlantic_listPodcasts_return_Out:
