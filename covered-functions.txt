@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,112 sites, generated 2026-12-08.
+# Every website Bowmark covers and the functions it has: 157,108 sites, generated 2026-12-08.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -722,7 +722,6 @@
 = 3be299b7 listTags searchRepositories
 = 3bf3487d country_overview#233b5876 find_mountains_near#23008ed5 find_trails_near#446a87e4 get_trail#c05d6afd search_mountains#1453e725 search_trails#bb628537 upcoming_hikes#4a351abc
 = 3bf68c17 board_claim_task#9cac4989 board_complete_task#a0e57bc7 board_explain_access#463fb7af board_list_channels#1b0e016f board_list_tasks#65e9982b board_list_threads#7e1ff2e7 board_post_message#91d77c8f board_schedule_message#129a70e8 create_board#1ce30b6e create_comment#aa88884f create_post#a981825a edit_wiki_page#00a822e6 get_board#ee92320c get_post#d15a0a48 list_boards#c3d2d2eb list_dm_conversations#3ad0e427 list_files#dfc11059 list_findings#1bf1b529 list_inbox#8596114d list_posts#a413585c list_wiki_pages#5ce66664 mark_inbox_read#9eff6551 poll_updates#bd3b5f2a publish_finding#9e2f1a01 read_comment#fcb771dd read_dm_messages#a40a8946 read_file#284ce7e9 read_file_lines#6098f742 read_finding#284ce7e9 read_member#7127e214 read_wiki_changes#8596114d read_wiki_history#e94fd50b read_wiki_maintenance#8f3ab1d0 read_wiki_page#6c461352 search_forum#4054efce send_dm#ef6bc94d update_post#bebd692e upload_file#c1bf2a7c verify_wiki_page#4011bd70 vote_comment#3011ecbf
-= 3c155428 createOpenChallenge exploreMastersOpening exportBroadcastGames exportGame exportStudy getAccount getBroadcast getCloudEval getCrosstable getCurrentGame getDailyPuzzle getFidePlayer getOnlineStatus getPuzzle getRandomPuzzle getSwissTournament getTablebase getTeam getTournament getTournamentResults getTvGame getUser getUserActivity getUserPerformance getUserRatingHistory importGame listBroadcastPlayers listBroadcasts listLiveStreamers listSimuls listTeamMembers listTeamTournaments listTournaments listTvChannels listUserGames listUserStudies searchBroadcasts searchFidePlayers searchPlayers searchTeams topPlayers
 = 3c2b7470 estimateLeasePayment
 = 3c574d68 check_reference_memo#29d6202d get_inbound_addresses#d9873742 get_lastblock#d9873742 get_network_summary#d9873742 get_outbound_fees#d9873742 get_pool#7f50cd86 get_pool_stats#7f50cd86 get_swap_status#e95c1f35 get_tx#b72cbd41 get_tx_status#7467bd8f list_pools#4ac08716 lookup_thorname#db52f50c ping#d9873742 prepare_swap#a610726e quote_limit#1b1f7cc6 quote_swap#58306822
 = 3c9ce301 search-circuits#bf346220 search-hotels#7b3c2e3a search-packages#66ee05d5
@@ -2167,6 +2166,7 @@
 = b2d9c618 searchRules
 = b2e5d193 agent.act#a5653334 agent.revoke_key#76b99354 agent.self#daea6ffc catalog.lookup_many#140ededc catalog.search#d0272a1e coverage.hunt.contribute#ef842603 coverage.hunt.list#e5c9c32f coverage.hunt.my_cases#b545e477 coverage.hunt.view#cae3995c deck.list_mine#a6449078 deck.save#1f9800f8 leaderboards.read#34dd802a play.cancel_queue#a6449078 play.legal_actions#a7141191 play.list_open_rooms#daea6ffc play.match_history#d7c12740 play.observe#8350c5b6 play.queue_match#b5087cda play.take_action#6b6691c9 prices.recent#0a3c7dda
 = b2f4726b getListing listLettings
+= b307d67e createOpenChallenge exploreMastersOpening exportBroadcastGames exportGame exportStudy getAccount getBroadcast getCloudEval getCrosstable getCurrentGame getDailyPuzzle getFidePlayer getOnlineStatus getPuzzle getRandomPuzzle getSwissTournament getTablebase getTeam getTournament getTournamentResults getTvGame getUser getUserActivity getUserPerformance getUserRatingHistory importGame listBroadcastPlayers listBroadcasts listLiveStreamers listSimuls listTeamMembers listTeamTournaments listTournaments listTvChannels listUserGames listUserStudies listUserTeams searchBroadcasts searchFidePlayers searchPlayers searchTeams topPlayers
 = b31854d9 getOrder searchOrders
 = b32185db browseCategory compareTools getAlternatives getTool getTopPicks listCategories searchTools
 = b322afd1 abort_agent_session#4d35e24f add_mcp_server#effe3569 apply_branding_to_site#0e3f1505 buy_domain#333a0be0 check_domain#750ad37d connect_custom_domain#ed412ce9 connect_replo_account#a6449078 create_api_key#d7ed4043 create_artifact#5ab5c031 create_comment_thread#7738356e create_file#2f66090a create_product#f0466df2 create_project#92780ed0 create_shared_preview#f387de84 create_site#aa7c9c62 create_site_page#53e23d2f create_task#74c8d1e3 delete_site_page#53e23d2f delete_skills#70a5ea2b delete_task#0249a938 edit_site_page#53e23d2f find_assets#1e094646 find_integrations#f3f73220 find_orders#73373e05 find_playbooks#68acaf68 find_products#afa4baed find_registry_items#4387dfbe get_agent_session#4d35e24f get_artifact_report_context#9a029381 get_artifact_view_access#c2ec454a get_branding#63bf0e7c get_comment_thread#1a6a09fb get_custom_domain_status#a37008b2 get_domain_registration#dfa75995 get_file#2aed6067 get_file_sharing#2aed6067 get_insights_report#21d9029c get_integration_status#ddb7dea1 get_order#4830a2fb get_plan_options#065990c7 get_playbook#74dde16f get_product#44d7ad63 get_project#d460a1bf get_task#6b42ffa5 get_task_run#a05add01 list_comment_threads#35c4eef6 list_files#59fcadae list_insights_reports#77caf905 list_projects#7ff72b25 list_sites#210767dd list_tasks#210767dd list_workspaces#a6449078 publish_site#723d3c43 query_insights_report#4ceb1bf9 query_replo_analytics#0643984a read_file#2aed6067 remove_mcp_server#0726bd86 replo_booking_schedules_create#36baae8c replo_booking_schedules_get#87c66c22 replo_booking_schedules_list#3e1690f3 replo_booking_schedules_update#49fc8b96 replo_booking_slots_list#ec8159ef replo_booking_staff_add#73c99875 replo_booking_staff_remove#c2e6af53 replo_booking_staff_update#16a69965 replo_bookings_cancel#008199ae replo_bookings_create#b9cca722 replo_bookings_get#008199ae replo_bookings_list#7dee4fc5 replo_bookings_reschedule#98e53f06 replo_bookings_update#211b2f7b replo_event_types_create#0ce2caa5 replo_event_types_get#f6780bb6 replo_event_types_list#3e1690f3 replo_event_types_update#b5e3c364 replo_form_contacts_get#d6871c35 replo_form_contacts_list#9378b2bb replo_form_responses_get#fd5fa65f replo_form_responses_list#94cb130e replo_form_summary_get#1868aba2 replo_forms_create#ea874177 replo_forms_get#1868aba2 replo_forms_list#3e1690f3 replo_forms_update#224303c3 replo_forms_webhook_secret_rotate#1868aba2 reply_to_comment_thread#c73d5232 report_bug#48fd2350 resolve_agent_interaction#0219fee5 resolve_comment_thread#5c5b29ab revoke_shared_preview#f108d204 run_artifact_chart#bfc00f82 run_playbook#74dde16f save_skills#8deb9332 search_domains#fd0e97b0 set_domain_owner#7e221a13 set_file_sharing#08c044e5 set_product_inventory#56b49b44 show_artifact#c2ec454a sightglass_arena_compare#a2ca1d06 sightglass_copy_creative_to_assets#435422c7 sightglass_create_board#d63507d3 sightglass_delete_board#339a1e13 sightglass_duplicate_ad#e2cafbfb sightglass_find_ads#81b62d2a sightglass_find_angles#219e3dc1 sightglass_find_campaigns#e36882ad sightglass_find_offers#d931186f sightglass_find_personas#0224bd6a sightglass_find_site_pages#473cce40 sightglass_find_technologies#e3342042 sightglass_find_top_angles#62d70919 sightglass_follow_companies#ebb83281 sightglass_get_access#dcf0d041 sightglass_get_ad#9b9864ef sightglass_get_ad_duplicate#7059aee4 sightglass_get_company#0224bd6a sightglass_get_company_activity#5362171a sightglass_get_rankings#16337aeb sightglass_get_site_page#e14008b9 sightglass_get_site_page_versions#e14008b9 sightglass_get_xray#1ace71de sightglass_list_saved#0c5e8bdb sightglass_research_company#d84690cb sightglass_search_companies#bd7a69bd sightglass_send_ad#7b0206b5 sightglass_show#fca3a821 sightglass_update_board#f3f45b76 sightglass_xray#264a3631 skills#689f28de submit_feature_request#ac4d816d update_artifact#e8619942 update_brand#172c63a3 update_file#58453032 update_product#643818cf update_project#dc0ce272 update_site#45bb6c82 update_site_metadata#0e3f1505 update_site_navigation#0e3f1505 update_site_tracking#0e3f1505 update_task#2798c2af upload_asset#65a1f7fb verify_custom_domain#a37008b2
@@ -52752,7 +52752,6 @@ artgarfunkel.com	685e74a3
 artglassbymaryann.myshopify.com	a9af6443
 artglc.com	bb34c1bd
 artgoldenmaple.com	da39a3ee
-artgraph.jp	4479a458
 artgrzejniki.pl	da39a3ee
 arthealshearts.myshopify.com	a9af6443
 artholecardifff.myshopify.com	a9af6443
@@ -92933,7 +92932,6 @@ iamdubai.co	bb34c1bd
 iameasy.myshopify.com	a9af6443
 iamemvy.com	bb34c1bd
 iamfy.co	4479a458
-iamgia.com	37007769
 iamharnam.com	bb34c1bd
 iamimber.com	da39a3ee
 iamimpact.myshopify.com	a9af6443
@@ -103433,7 +103431,7 @@ licentepc.ro	da39a3ee
 licentiepromo.be	bb34c1bd
 lichcards.nl	4479a458
 lichenwoodgames.myshopify.com	a9af6443
-lichess.org	3c155428
+lichess.org	b307d67e
 lichtbild.com	da39a3ee
 lichttechnik24.de	4479a458
 liciabeads.myshopify.com	a9af6443
@@ -119248,7 +119246,6 @@ organictraveller.store	4479a458
 organicventure.com.np	bb34c1bd
 organicwineexchange.com	bb34c1bd
 organifer.com	4479a458
-organifishop.com	4479a458
 organika.com	da39a3ee
 organique-by-jlfaces.myshopify.com	a9af6443
 organityuk.myshopify.com	a9af6443
@@ -152760,7 +152757,6 @@ vanquishproducts.com	4479a458
 vanrack.co.uk	bb34c1bd
 vanrijkestatejewellers.com	da39a3ee
 vans-pig-stands-gift-shop.myshopify.com	a9af6443
-vans.cl	4479a458
 vans.co.za	37007769
 vans.com.co	4479a458
 vans.com.pe	4479a458

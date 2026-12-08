@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 5e20bfd7a5da4df913c841e755a6aef44f49029e707f0b135debf870381e2643
-// 7119 checked, 20 unchecked.
+// Manifest version: ad8519897d4648c016f8e97915fb5d7ad0381af45bdd4b0033825c2d4fe438c8
+// 7120 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "5e20bfd7a5da4df913c841e755a6aef44f49029e707f0b135debf870381e2643",
+  "version": "ad8519897d4648c016f8e97915fb5d7ad0381af45bdd4b0033825c2d4fe438c8",
   "units": {
     "address_validation": {
       "defs": {
@@ -124957,6 +124957,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "ListUserTeamsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "username",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "MastersExplorerArgs": {
           "k": "object",
           "props": [
@@ -125567,6 +125579,32 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "listUserTeams": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListUserTeamsArgs"
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "topPlayers": [
           {
             "name": "args",
@@ -125721,47 +125759,48 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getUserPerformance": "2b04afedb6353bd9",
-        "getUserActivity": "69ad65388c2ec631",
-        "getCloudEval": "9cbdb1eb8878c056",
-        "exploreMastersOpening": "029dd4d11bb286ce",
-        "getTablebase": "3b26055832fc4470",
-        "listTournaments": "55768137043dd921",
-        "getTournament": "1391ea48fe8fa3d3",
-        "getTournamentResults": "8e4b7a38684be8e9",
-        "searchTeams": "e1a70579a69fe86f",
-        "listTvChannels": "4e7416ad6f16a662",
-        "listSimuls": "2d2c9aca4a1bc7e6",
-        "listLiveStreamers": "356f40bcfa5ad932",
-        "listTeamTournaments": "576699297a4c261a",
-        "getSwissTournament": "ede2d22bedc04fce",
-        "getTeam": "06560ef7f595581e",
-        "getRandomPuzzle": "c1d8037402890985",
-        "getPuzzle": "ec7494f606d67af7",
-        "getCurrentGame": "5dfb9c9fcb3cc5a3",
-        "getOnlineStatus": "ee73df6406013d27",
-        "getUserRatingHistory": "76d49952de62ce4c",
-        "listUserGames": "2a7841ad21d70a56",
-        "searchPlayers": "8f12f91fe8fb76d0",
-        "getUser": "7a5678df45f2300b",
-        "getAccount": "3fcb1e69de24299a",
-        "topPlayers": "8b96e780dba3a341",
-        "exportGame": "a1ca9b86839647b8",
-        "getDailyPuzzle": "2ac93fd088a69e20",
-        "listBroadcasts": "3d663086fc57fa81",
-        "searchBroadcasts": "d8df27646616fc50",
-        "getBroadcast": "0f58cd05bf77a35d",
-        "exportBroadcastGames": "2822bdb20bd1b10c",
-        "searchFidePlayers": "6db14781effb5ab2",
-        "getFidePlayer": "6bc5b4acbbc7e38d",
-        "listBroadcastPlayers": "a15a3f7552efe4d3",
-        "listTeamMembers": "9ab37af796f73c56",
-        "getTvGame": "ff8197774a0b5869",
-        "listUserStudies": "8e560217abb5222b",
-        "createOpenChallenge": "814052f4843e9052",
-        "exportStudy": "898e7b35d2e3ed3d",
-        "importGame": "91f876d7cad84c1a",
-        "getCrosstable": "b60b559cf298b4ed"
+        "getUserPerformance": "0da543ddbe2594aa",
+        "getUserActivity": "b67f33df912cc630",
+        "getCloudEval": "4594e8e4f5382a75",
+        "exploreMastersOpening": "f3201d1b8cd8c57e",
+        "getTablebase": "b2ef1f7f61b9cb0a",
+        "listTournaments": "6c5b212ebf2bc962",
+        "getTournament": "1a19f4e431285ce4",
+        "getTournamentResults": "d921506036e70eca",
+        "searchTeams": "a39875fa3ec13e25",
+        "listTvChannels": "0b2baaa14aa3bb94",
+        "listSimuls": "ba66e41eae2bbe7b",
+        "listLiveStreamers": "5a8e6041723a34d1",
+        "listTeamTournaments": "7fa158a76605e81f",
+        "getSwissTournament": "aca23dceb20893d9",
+        "getTeam": "76558d9bcb2ac963",
+        "getRandomPuzzle": "76b93718aafd6550",
+        "getPuzzle": "8a3855ba7997dd66",
+        "getCurrentGame": "e55960c38ab6d038",
+        "getOnlineStatus": "157d099e905cb30b",
+        "getUserRatingHistory": "991d2e2fe9f9ea22",
+        "listUserGames": "5503efae2ee2f80c",
+        "searchPlayers": "adca94820163019f",
+        "getUser": "90b4480ecaec4ba4",
+        "getAccount": "afc65cf5f1cc1261",
+        "listUserTeams": "e52ee6174f6a86ff",
+        "topPlayers": "10a77dfa9749c207",
+        "exportGame": "fd3b5bcad9eaaba8",
+        "getDailyPuzzle": "4479b3ce1058aee3",
+        "listBroadcasts": "3bf0a0cf38007ecd",
+        "searchBroadcasts": "b5bc6ac2c5103a53",
+        "getBroadcast": "180fe11ced9d31fb",
+        "exportBroadcastGames": "f56090db915653ad",
+        "searchFidePlayers": "9d60a0eb207bcca5",
+        "getFidePlayer": "03879918b55d780c",
+        "listBroadcastPlayers": "b237cb774ad04e8b",
+        "listTeamMembers": "49684fab0f7f9870",
+        "getTvGame": "cdc0746e02d4fb9c",
+        "listUserStudies": "7928eca8c0cd5b84",
+        "createOpenChallenge": "791efe802306410a",
+        "exportStudy": "4597d13afb8faf2b",
+        "importGame": "34c2e06cedfebbde",
+        "getCrosstable": "74beb5c4d787c280"
       }
     },
     "providers.lime": {

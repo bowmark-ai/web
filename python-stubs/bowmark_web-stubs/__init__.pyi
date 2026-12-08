@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 5e20bfd7a5da4df913c841e755a6aef44f49029e707f0b135debf870381e2643
-# 103 capabilities, 1121 providers, 7119 typed functions, 20 refused.
+# Manifest version: ad8519897d4648c016f8e97915fb5d7ad0381af45bdd4b0033825c2d4fe438c8
+# 103 capabilities, 1121 providers, 7120 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -58610,6 +58610,12 @@ class Prv_lichess_LichessUser_Out_games_u0_Out(TypedDict):
 
 class Prv_lichess_getAccount_return_Out(TypedDict):
     account: Prv_lichess_LichessUser_Out
+
+class Prv_lichess_ListUserTeamsArgs_In(TypedDict):
+    username: NotRequired[str]
+
+class Prv_lichess_listUserTeams_return_Out(TypedDict):
+    teams: list[Prv_lichess_LichessTeam_Out]
 
 class Prv_lichess_TopPlayersArgs_In(TypedDict):
     perf: NotRequired[Literal["ultraBullet"] | Literal["bullet"] | Literal["blitz"] | Literal["rapid"] | Literal["classical"] | Literal["chess960"] | Literal["crazyhouse"] | Literal["antichess"] | Literal["atomic"] | Literal["horde"] | Literal["kingOfTheHill"] | Literal["racingKings"] | Literal["threeCheck"]]
@@ -140887,6 +140893,11 @@ class Prv_lichess(Protocol):
         """The signed-in caller's own Lichess account, in the same shape as getUser: username,
         ratings, games and join date. Needs the caller's sign-in; a run with no session halts
         for one.
+        """
+
+    async def listUserTeams(self, args: Prv_lichess_ListUserTeamsArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_lichess_listUserTeams_return_Out:
+        """The Lichess teams a player belongs to (default: the signed-in caller), each with id,
+        name, member count and leaders. Pass a team id to getTeam. Needs the caller's sign-in.
         """
 
     async def topPlayers(self, args: Prv_lichess_TopPlayersArgs_In | None = None, /) -> Prv_lichess_topPlayers_return_Out:

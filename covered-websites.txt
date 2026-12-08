@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 157,112 sites, generated 2026-12-08.
+# Every website Bowmark covers: 157,108 sites, generated 2026-12-08.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -49715,7 +49715,6 @@ artgarfunkel.com	artgarfunkel.com	10
 artglassbymaryann.myshopify.com	Art Glass by Mary Ann	10
 artglc.com	ArtGLC.com	6
 artgoldenmaple.com	artgoldenmaple.com	14
-artgraph.jp	artgraph.jp	14
 artgrzejniki.pl	artgrzejniki.pl	14
 arthealshearts.myshopify.com	Art Heals Hearts	10
 artholecardifff.myshopify.com	ArtHole	10
@@ -58779,7 +58778,7 @@ businessofprelovedfashion.com	businessofprelovedfashion.com	14
 businesspost.ie	Events	6
 businesstechguy.myshopify.com	GlobalRealEstateSchool	10
 businesstechninjas.com	Business Tech Ninjas Store	6
-busqy.app	busqy.app	88
+busqy.app	busqy.app	93
 busstees.myshopify.com	Busstees Printing	10
 busstopshop.myshopify.com	Bus Stop Shop	10
 bustedbleathertx.myshopify.com	Busted B Leather	10
@@ -89896,7 +89895,6 @@ iamdubai.co	IAMDubai	6
 iameasy.myshopify.com	iameasy	10
 iamemvy.com	OVER IT!	6
 iamfy.co	iamfy.co	14
-iamgia.com	iamgia.com	16
 iamharnam.com	I Am Harnam	6
 iamimber.com	iamimber.com	14
 iamimpact.myshopify.com	IAMIMPACT	10
@@ -100396,7 +100394,7 @@ licentepc.ro	licentepc.ro	1
 licentiepromo.be	LicentiePromo	6
 lichcards.nl	lichcards.nl	14
 lichenwoodgames.myshopify.com	Lichenwood Games	10
-lichess.org	Lichess	41
+lichess.org	Lichess	42
 lichtbild.com	lichtbild.com	7
 lichttechnik24.de	lichttechnik24.de	14
 liciabeads.myshopify.com	LiciaBeads	10
@@ -116211,7 +116209,6 @@ organictraveller.store	organictraveller.store	14
 organicventure.com.np	Organic Venture Nepal	6
 organicwineexchange.com	Organic Wine Exchange	6
 organifer.com	organifer.com	14
-organifishop.com	organifishop.com	14
 organika.com	organika.com	14
 organique-by-jlfaces.myshopify.com	Organique by JLFaces	10
 organityuk.myshopify.com	Organity	10
@@ -149723,7 +149720,6 @@ vanquishproducts.com	vanquishproducts.com	14
 vanrack.co.uk	VANRACK	6
 vanrijkestatejewellers.com	vanrijkestatejewellers.com	14
 vans-pig-stands-gift-shop.myshopify.com	Van's Pig Stands - Gift Shop	10
-vans.cl	vans.cl	14
 vans.co.za	vans.co.za	16
 vans.com.co	vans.com.co	14
 vans.com.pe	vans.com.pe	14

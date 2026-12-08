@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 5e20bfd7a5da4df913c841e755a6aef44f49029e707f0b135debf870381e2643
-// 103 capabilities, 1121 providers, 7147 typed functions, 20 refused.
+// Manifest version: ad8519897d4648c016f8e97915fb5d7ad0381af45bdd4b0033825c2d4fe438c8
+// 103 capabilities, 1121 providers, 7148 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -89147,6 +89147,10 @@ interface LichessTeam {
   leaders: string[];
 }
 
+interface ListUserTeamsArgs {
+  username?: string;
+}
+
 interface RandomPuzzleArgs {
   theme?: string;
   difficulty?: "easiest" | "easier" | "normal" | "harder" | "hardest";
@@ -89340,6 +89344,12 @@ interface LichessActivityDay {
      * games and join date. Needs the caller's sign-in; a run with no session halts for one.
      */
     getAccount(opts?: ConnectionOption): Promise<{ account: LichessUser }>;
+
+    /**
+     * The Lichess teams a player belongs to (default: the signed-in caller), each with id, name,
+     * member count and leaders. Pass a team id to getTeam. Needs the caller's sign-in.
+     */
+    listUserTeams(args?: ListUserTeamsArgs, opts?: ConnectionOption): Promise<{ teams: LichessTeam[] }>;
 
     /**
      * The Lichess leaderboard for one time control or variant (default "blitz"), highest rated
