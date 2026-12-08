@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,030 sites, generated 2026-12-08.
+# Every website Bowmark covers and the functions it has: 156,997 sites, generated 2026-12-08.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -626,7 +626,6 @@
 = 3351bbcb getActivePromotion getPhotoBookPriceTable getProductPrice priceCustomBook searchPhotoBookThemes
 = 33870389 get_breakthrough#eb8e6a7f get_company#3718b632 get_country#06f4a120 get_deal#39b1be78 get_device#0c4e024c get_event#9ddb3367 get_fundraise#1a9cac67 get_investor#e895c23a get_mcp#9222eb43 get_model#0117db78 get_news#1a0b6c60 get_organization#5930a06a get_paper#e9c1969a get_repository#12a813be get_robot#aac1bedd get_task#93cf1d7c get_tool#1fdb65df list_feature_models#6171ce58 list_feature_tools#bb42f971 list_features#fc001bd0 search_breakthroughs#cfe88724 search_companies#f06fdadb search_countries#39c25bf7 search_deals#5693876c search_devices#a06eb668 search_events#a71b17a4 search_fundraises#42063ee9 search_investors#a9a45c58 search_mcps#1b059c34 search_models#28eafa32 search_news#cfe88724 search_organizations#c5c11c45 search_papers#6e7cb677 search_repositories#426b0524 search_robots#16be5d04 search_tasks#b223f496 search_tools#f093fe91
 = 338bc101 getEvent getSponsorOffer gomry_search_events#bd5c6647 listEventProducts searchEvents
-= 33a896a8 findDoctors findLocations getDoctor getHealthArticle getLocation listHealthTopics searchHealthLibrary searchSite
 = 33aebc70 bookAppointment checkAvailability findBusiness getBusinessInfo getService getStaff joinWaitlist listLocations listMemberships listPackages listPastServices listServiceCategories listServices listStaff validateSlot
 = 33b33180 calculate_cable_route#e1a26a6a configure_mediahub#d0ed3bda configure_power#466645c3 describe_power_selector#6579a11e get_products#65ce9a29 search_product_analogs#4386b4ad search_products#8d483a2f search_site#8d483a2f
 = 33c32c84 jobs_perform_dns#9c43fe94 jobs_perform_hls#0db7da13 jobs_perform_http#121947f3 jobs_perform_icmp#1ed1fe29 jobs_perform_traceroute#25cfaca9 jobs_public_speed#a6449078 jobs_public_total#a6449078 jobs_public_usage#a6449078 my_api_usage#a6449078 nodes_asns#0efdddc8 nodes_avg_locations#a6449078 nodes_count#a6449078 nodes_locations#a6449078 nodes_search#11392ad0
@@ -2671,6 +2670,7 @@
 = dffce5cc cancel_order#3729d0d2 get_aave_guide#779f83d6 get_apy_history#50571edf get_asset_history#981e4ea8 get_chains#4f3389de get_emode_categories#69003fd8 get_governance_proposal#9ab3e584 get_hub_assets#c430b939 get_hubs#fdeed0aa get_interest_rate_model#ee815b79 get_leverage_quote#d29b96c2 get_market_history#514c37a1 get_markets#5897c10d get_multichain_asset#182051a3 get_order_status#57cdb457 get_pending_orders#4271c781 get_position_items#f0ed87ae get_position_swap_quote#b825de21 get_proposal_payloads#23f71e67 get_proposal_votes#382f5ea8 get_protocol_history#248d00e0 get_repay_with_supply_quote#202d9846 get_reserve_details#c51334fa get_reserve_holders#4a8a6e8e get_risk_premium#fe2a819d get_safety_module#7e11d420 get_sgho_preview#b45f3631 get_sgho_vault#585b9eec get_spoke_configs#903c9493 get_started#daea6ffc get_swap_quote#cb41dc5e get_swappable_tokens#79950cd9 get_transaction_processed#d50c4df0 get_user_activity#afd98579 get_user_positions#13d20e4a get_user_rewards#13d20e4a get_user_summary#13d20e4a get_user_summary_history#097e3036 get_user_vote#dc443a7c get_vault_activity#5d881fb0 get_vault_preview#e19a927f get_vaults#092cc526 get_wallet_balances#3d772b5e prepare_action#08725197 prepare_cancel_order#d192b49a prepare_claim_rewards#79143e33 prepare_liquidation#e9397ce4 prepare_order#ee5b2868 prepare_set_collateral#c4b9eeec prepare_set_emode#c895d64d prepare_sgho_action#bf1a99c9 prepare_stkgho_migrate#e8cc459e prepare_vault_action#ec211fce preview_action#0fd6c121 search_governance_proposals#0ba1cc79 submit_signed_order#67bb6d64
 = e0298936 get_article#57838e32 get_editorial_set#57838e32 get_product#57838e32 get_vetting_criteria#99a82ecf list_editorial_sets#19bf3278 search_articles#243d18d5 search_products#fbc720d9
 = e029e283 testcheckoutmcp20250101#271f81b3
+= e087896d findDoctors findLocations getDoctor getDrug getHealthArticle getLocation listHealthTopics searchDrugs searchHealthLibrary searchSite
 = e08e1242 bookAppointment cancelBooking cancelMyBooking findSite getBookingForm getMyProfile getOpenTimes getService listCategories listLocations listMyBookings listServices listStaff rescheduleBooking rescheduleMyBooking searchServices
 = e097806f getConfigurator listConfigurators priceBuild
 = e099b2f7 getFacilityUnits listFacilities
@@ -47582,7 +47582,6 @@ act2com.myshopify.com	a9af6443
 actan.com	fde950fe
 actandacre.com	da39a3ee
 actar.com	bb34c1bd
-actbestbike.com	4479a458
 actdeskai.myshopify.com	61e64875
 actech.com.au	bb34c1bd
 actergo.com	bb34c1bd
@@ -48443,6 +48442,7 @@ aghanim.com	64831642
 aghanoorbridal.com	da39a3ee
 aghasarkissian.com	bb34c1bd
 agi-automation.com	bb34c1bd
+agileb2b.com.br	da39a3ee
 agilebits.myshopify.com	a9af6443
 agileoffroad.com	37007769
 agilious.myshopify.com	a9af6443
@@ -50508,7 +50508,6 @@ ammanya.store	bb34c1bd
 ammashopj.myshopify.com	a9af6443
 ammc-2.myshopify.com	a9af6443
 ammoasap.com	4479a458
-ammocanman.com	4479a458
 ammohero.com	4479a458
 ammohive.co.uk	bb34c1bd
 ammolite-museum.myshopify.com	a9af6443
@@ -63924,7 +63923,6 @@ casiostorehn.com	da39a3ee
 caskata-wholesale.myshopify.com	a9af6443
 caskcartel.com	4479a458
 caskstore.myshopify.com	a9af6443
-casparionline.com	4479a458
 casper.com	53bf5172
 casperle.nl	bb34c1bd
 caspiana-catering.myshopify.com	a9af6443
@@ -64205,7 +64203,6 @@ cbdsense.co.uk	bb34c1bd
 cbdsense.com	bb34c1bd
 cbdwarehouseusa.com	bb34c1bd
 cbdwise.myshopify.com	a9af6443
-cbeautymall.com	4479a458
 cbel-skincare.com	bb34c1bd
 cbf48b-ed.myshopify.com	a9af6443
 cbfurn.com	37007769
@@ -65232,7 +65229,6 @@ chefknives-1104.myshopify.com	a9af6443
 cheflabkids.com	bb34c1bd
 cheflifefoods.myshopify.com	a9af6443
 cheflink.in	bb34c1bd
-chefman.com	4479a458
 chefpreserve.com	4479a458
 chefrandall-ca.myshopify.com	a9af6443
 chefs-cut-wholesale.myshopify.com	a9af6443
@@ -66568,7 +66564,7 @@ cleveland-clinic-canada.myshopify.com	a9af6443
 cleveland-institute-of-art.myshopify.com	a9af6443
 cleveland-kids-book-bank-swag-shop-2.myshopify.com	a9af6443
 cleveland-orchestra-store.myshopify.com	a9af6443
-clevelandclinic.org	33a896a8
+clevelandclinic.org	e087896d
 clevelandhomeoutlet.com	da39a3ee
 clevelandpunch.com	4479a458
 clever-dental-co.myshopify.com	a9af6443
@@ -68158,7 +68154,6 @@ cooltools.us	da39a3ee
 coolum-surf-club.myshopify.com	a9af6443
 coolvape.ca	a9af6443
 coolvita.id	da39a3ee
-coolwallet.io	4479a458
 coolwaters-fishing-products.myshopify.com	a9af6443
 coolwazoo.myshopify.com	a9af6443
 coolwick.com	bb34c1bd
@@ -70213,7 +70208,6 @@ cutpricepk.com	bb34c1bd
 cutratebatteries.com	4479a458
 cutsclothing.com	134ddf07
 cutshutcloset.com	bb34c1bd
-cutterandsquidge.com	37007769
 cutternation-shop.myshopify.com	a9af6443
 cuttersforclay.co.uk	bb34c1bd
 cutthecrap.me	bb34c1bd
@@ -72551,7 +72545,6 @@ devils-the-angel.myshopify.com	a9af6443
 devils-thumb-ranch-resort-spa.myshopify.com	a9af6443
 devilsatcradle.com	bb34c1bd
 devilstowerlodge.myshopify.com	a9af6443
-devilwalking.com	4479a458
 devineconsign.myshopify.com	a9af6443
 devinto.myshopify.com	a9af6443
 devious-drawings.myshopify.com	a9af6443
@@ -73336,7 +73329,6 @@ distritoperfume.co	4479a458
 distro-y-distro.myshopify.com	a9af6443
 disturb.fi	4479a458
 disturbia.co.uk	4479a458
-disturbia.de	4479a458
 disturbia.nl	4479a458
 disturbia.us	8b50d914
 dita.com	4479a458
@@ -74938,7 +74930,6 @@ duffelblog.myshopify.com	a9af6443
 dufferin-county-online-payments.myshopify.com	a9af6443
 duffreymerch.myshopify.com	a9af6443
 duffwood.com	a9af6443
-dufresne.ca	4479a458
 duftheld.com	da39a3ee
 duftundkultur.com	37007769
 dug-and-bitch.myshopify.com	a9af6443
@@ -74952,7 +74943,6 @@ dukaflag.myshopify.com	a9af6443
 dukan.me	fde950fe
 duke-16.myshopify.com	a9af6443
 duke-of-marlborough.myshopify.com	a9af6443
-dukeanddexter.com	4479a458
 dukecannon.com	b1550f0a
 dukehawkins.com	bb34c1bd
 dukeindia.com	4479a458
@@ -83389,11 +83379,9 @@ friteshop.com	a9af6443
 frith.com.au	bb34c1bd
 fritidvildmark.se	4479a458
 friton-design.myshopify.com	a9af6443
-fritz-kola.com	4479a458
 fritz-salomon.myshopify.com	a9af6443
 fritz.com	4479a458
 fritzhansen.com	da39a3ee
-fritziauspreussen.de	4479a458
 frizzlife.com	da39a3ee
 frls271store.myshopify.com	a9af6443
 frmshop.nl	4479a458
@@ -88556,7 +88544,6 @@ haga-welt.de	da39a3ee
 hagara.co.il	4479a458
 hagars-testing-site.myshopify.com	a9af6443
 hagblom.eu	bb34c1bd
-hagel-shop.at	4479a458
 hagel-shop.de	8b50d914
 hagelhagel.myshopify.com	a9af6443
 hagens-alley-books.myshopify.com	a9af6443
@@ -93024,7 +93011,6 @@ icecofreezer.com	4479a458
 iceconcept.ro	4479a458
 icecooldiamonds.com	bb34c1bd
 icecubedubai.myshopify.com	a9af6443
-icedistrictauthentics.com	4479a458
 icedout.cz	4479a458
 icedrinks.co.uk	bb34c1bd
 icedstuff.pl	4479a458
@@ -93159,7 +93145,6 @@ ideasbygullahmed.myshopify.com	a9af6443
 ideastogrow.us	bb34c1bd
 idee-eyewear.com	da39a3ee
 ideedistoffa.myshopify.com	a9af6443
-ideelart.com	4479a458
 identim.de	da39a3ee
 identitashoes.com	da39a3ee
 identity-midtown.myshopify.com	a9af6443
@@ -95036,7 +95021,6 @@ ironhorseequestriansupplies.co.uk	bb34c1bd
 ironhorsehobbies.co.nz	4479a458
 ironingpresscompany.eu	bb34c1bd
 ironlak.com	bb34c1bd
-ironman4x4.com	8b50d914
 ironman4x4.com.au	4479a458
 ironman4x4.sr	bb34c1bd
 ironman4x4malaysia.com	bb34c1bd
@@ -95597,7 +95581,6 @@ j-j-taylor-cattle-co.myshopify.com	a9af6443
 j-j-vending.myshopify.com	a9af6443
 j-k-house.myshopify.com	a9af6443
 j-lindeberg-usa.myshopify.com	a9af6443
-j-lounge.jp	4479a458
 j-n-prints.myshopify.com	a9af6443
 j-o-t-journals.myshopify.com	61e64875
 j-parker-ltd.myshopify.com	a9af6443
@@ -96864,7 +96847,6 @@ jlmlubricants.com	4479a458
 jlmmarine.com	4479a458
 jlobeauty.com	4479a458
 jlonbeautybar.com	da39a3ee
-jlood.com	37007769
 jlovewear.myshopify.com	a9af6443
 jlr-design.de	4479a458
 jlsmithco.com	bb34c1bd
@@ -99599,7 +99581,6 @@ kim-krause-schwalm-inc.myshopify.com	a9af6443
 kimandono.com	4479a458
 kimawellness.com	bb34c1bd
 kimball-electronics-inc.myshopify.com	61e64875
-kimberbell.com	4479a458
 kimbercurriculum.com	bb34c1bd
 kimberley-kitti.myshopify.com	a9af6443
 kimberleykampers.myshopify.com	a9af6443
@@ -104631,7 +104612,6 @@ lochby.com	4479a458
 lochlevenbrewery.myshopify.com	a9af6443
 lochleventabletcompany.co.uk	bb34c1bd
 lockandtrack.com	bb34c1bd
-lockenbox.com	4479a458
 lockerroomstore.co.za	4479a458
 lockersurplus.myshopify.com	a9af6443
 lockertek.co.uk	bb34c1bd
@@ -110616,7 +110596,6 @@ minibricks.com	4479a458
 minibrits.uk	8b50d914
 minicaremates.com.au	bb34c1bd
 miniclub.com.pk	8b50d914
-minicool.pt	4479a458
 minicoton.com	37007769
 minifig.ai	a9af6443
 minifigco.com	da39a3ee
@@ -116352,7 +116331,6 @@ noiseash.com	bb34c1bd
 noiseless.pt	a9af6443
 noisemerchants.com	bb34c1bd
 noisestore.eu	da39a3ee
-noisymay.com	4479a458
 noize.com	da39a3ee
 noizerecordclub.com.br	da39a3ee
 noizz.co.il	da39a3ee
@@ -116636,7 +116614,6 @@ northamericanschoolofpodology.com	bb34c1bd
 northamptonmotorsport.com	bb34c1bd
 northamptonwineanddine.com	bb34c1bd
 northandsouthjewelry.myshopify.com	a9af6443
-northantstrade.co.uk	4479a458
 northarm.co.il	bb34c1bd
 northarmknives.com	bb34c1bd
 northatlanticseed.com	bb34c1bd
@@ -124271,7 +124248,6 @@ ppcfittings.com	da39a3ee
 ppddesigns.com	da39a3ee
 ppdperformance.com.au	37007769
 ppeditoresebooks.myshopify.com	a9af6443
-ppepower.com	37007769
 ppfg.myshopify.com	a9af6443
 ppg4kids.co.uk	bb34c1bd
 ppinkydolls.com	bb34c1bd
@@ -124531,7 +124507,6 @@ prescott-college.myshopify.com	a9af6443
 prescottrally.myshopify.com	a9af6443
 prescription-eye-contact-lens.myshopify.com	61e64875
 prescriptionpoint.com	bb34c1bd
-presenca.pt	4479a458
 presence-from-innovation.myshopify.com	a9af6443
 presentcompany.com.au	bb34c1bd
 presentdrop.co.za	bb34c1bd
@@ -133339,7 +133314,6 @@ select-reserved.myshopify.com	a9af6443
 select-rugs-ca.myshopify.com	a9af6443
 select-sport.com	da39a3ee
 select-sport.myshopify.com	a9af6443
-selectanime.net	4479a458
 selectblinds.com	6e94a511
 selectbyshiva.com	da39a3ee
 selectedhomme.in	4479a458
@@ -147006,7 +146980,6 @@ thereaworldshop.myshopify.com	a9af6443
 thereceptionist.myshopify.com	a9af6443
 thereconnected.myshopify.com	a9af6443
 therecordhub.com	da39a3ee
-therecordscorner.com	357f4ac8
 theredheadedhostess.com	bb34c1bd
 theredoxshop.myshopify.com	a9af6443
 theredpen.in	bb34c1bd
@@ -148011,7 +147984,6 @@ tiento.com.au	bb34c1bd
 tienxi.myshopify.com	a9af6443
 tier.cc	a9af6443
 tier1.shop	1b3b4b5c
-tier1concealed.com	4479a458
 tieredtravel.com	da39a3ee
 tierliebhaber.de	8b50d914
 tierra-del-sol-gallery.myshopify.com	a9af6443
@@ -148418,7 +148390,6 @@ titanicitems.myshopify.com	a9af6443
 titanium22.ca	da39a3ee
 titaniumexclusive.com	bb34c1bd
 titaniumrings.com	4479a458
-titanmotorsports.com	4479a458
 titannepal.com	da39a3ee
 titanoffroadllc.com	bb34c1bd
 titanoxfrance.com	da39a3ee
@@ -150435,7 +150406,6 @@ tsuchiya-kaban-global.com	4479a458
 tsuchiya-kaban.com	4479a458
 tsuchiya-kaban.jp	37007769
 tsuchiya-randoseru.jp	37007769
-tsukico.jp	4479a458
 tsukinomegami.myshopify.com	a9af6443
 tsukushinoshima.myshopify.com	a9af6443
 tsukuyomi-list.com	980f717a
@@ -154499,7 +154469,6 @@ volunteer-ca.myshopify.com	a9af6443
 volunteerpawzforthought.myshopify.com	a9af6443
 voluspa.com	a2ce66c6
 volynskibrowar.ua	bb34c1bd
-vom-achterhof.de	4479a458
 vom.com.au	bb34c1bd
 vomkaff-besonderes-von-nebenan.myshopify.com	a9af6443
 von-hertzen-brothers.myshopify.com	a9af6443
@@ -154533,7 +154502,6 @@ vooks.com	73b00641
 voolt3d.com.br	da39a3ee
 voomisupply.com	4479a458
 voordeelgordijnen.nl	4479a458
-voordeelscooters.nl	37007769
 voorlinden.nl	bb34c1bd
 voormi.myshopify.com	a9af6443
 voorwood.com	bb34c1bd
@@ -158347,7 +158315,6 @@ xtmotorsports.com	4479a458
 xtnsnpro.myshopify.com	61e64875
 xtool.com	8b50d914
 xtool.eu	4479a458
-xtoolglobal.com	8b50d914
 xtra-wholesale.myshopify.com	a9af6443
 xtra.dog	bb34c1bd
 xtractair.com.au	bb34c1bd

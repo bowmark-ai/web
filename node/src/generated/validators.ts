@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 6441a3337dd30ef833b57bc79a9aeb311ee5ec30952665f0bcb675196e426e69
-// 7140 checked, 20 unchecked.
+// Manifest version: 870bb49dd6e31d19f811a85ecce06f702c8d5d8fa567ed568e7af5be93997da0
+// 7142 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "6441a3337dd30ef833b57bc79a9aeb311ee5ec30952665f0bcb675196e426e69",
+  "version": "870bb49dd6e31d19f811a85ecce06f702c8d5d8fa567ed568e7af5be93997da0",
   "units": {
     "address_validation": {
       "defs": {
@@ -49619,6 +49619,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GetDrugArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "GetHealthArticleArgs": {
           "k": "object",
           "props": [
@@ -49684,6 +49696,32 @@ export const VALIDATORS: ValidatorTable = {
                     "v": "drugs"
                   }
                 ]
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchDrugsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
               },
               "optional": false
             },
@@ -49808,6 +49846,26 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "searchDrugs": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchDrugsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getDrug": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetDrugArgs"
+            },
+            "optional": false
+          }
+        ],
         "findDoctors": [
           {
             "name": "args",
@@ -49880,14 +49938,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchSite": "706d16f7a3a1e268",
-        "findDoctors": "fa86a2a0e4490aec",
-        "getDoctor": "3149cefafde4d020",
-        "findLocations": "d0dec9b182f71715",
-        "getLocation": "dc0635202022f1e7",
-        "getHealthArticle": "39d650ba0e2dcac9",
-        "searchHealthLibrary": "b247bdcf7db7e2c8",
-        "listHealthTopics": "6cbacd51244d6ec8"
+        "searchSite": "3a84dd28bf4e1312",
+        "searchDrugs": "a02b328460b057a1",
+        "getDrug": "8023f3514653d08d",
+        "findDoctors": "1fb0124683cf3441",
+        "getDoctor": "4b0a66638e28a1c7",
+        "findLocations": "813665097d41830d",
+        "getLocation": "f77f8b129f1a4b4f",
+        "getHealthArticle": "2c6ff903153ef65d",
+        "searchHealthLibrary": "682b53e40d613f9c",
+        "listHealthTopics": "ee81b9d24ac62a72"
       }
     },
     "providers.cliniko": {

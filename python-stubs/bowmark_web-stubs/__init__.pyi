@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 6441a3337dd30ef833b57bc79a9aeb311ee5ec30952665f0bcb675196e426e69
-# 103 capabilities, 1121 providers, 7140 typed functions, 20 refused.
+# Manifest version: 870bb49dd6e31d19f811a85ecce06f702c8d5d8fa567ed568e7af5be93997da0
+# 103 capabilities, 1121 providers, 7142 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -24231,6 +24231,39 @@ class Prv_cleveland_clinic_SiteHit_Out(TypedDict):
     description: str | None
     url: str | None
 
+class Prv_cleveland_clinic_SearchDrugsArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+
+class Prv_cleveland_clinic_HealthTopicPage_Out(TypedDict):
+    total: float
+    items: list[Prv_cleveland_clinic_HealthTopicRow_Out]
+
+class Prv_cleveland_clinic_HealthTopicRow_Out(TypedDict):
+    title: str
+    kind: Literal["diseases"] | Literal["symptoms"] | Literal["treatments"] | Literal["diagnostics"] | Literal["procedures"] | Literal["body"] | Literal["articles"] | Literal["drugs"]
+    id: str | None
+    slug: str
+    url: str
+    lastModified: str | None
+
+class Prv_cleveland_clinic_GetDrugArgs_In(TypedDict):
+    url: str
+
+class Prv_cleveland_clinic_HealthArticle_Out(TypedDict):
+    title: str
+    kind: Literal["diseases"] | Literal["symptoms"] | Literal["treatments"] | Literal["diagnostics"] | Literal["procedures"] | Literal["body"] | Literal["articles"] | Literal["drugs"] | None
+    id: str | None
+    url: str
+    summary: str | None
+    lastUpdated: str | None
+    sections: list[Prv_cleveland_clinic_HealthArticle_Out_sections_item_Out]
+
+class Prv_cleveland_clinic_HealthArticle_Out_sections_item_Out(TypedDict):
+    heading: str
+    text: str
+
 class Prv_cleveland_clinic_FindDoctorsArgs_In(TypedDict):
     limit: NotRequired[float]
     page: NotRequired[float]
@@ -24315,36 +24348,11 @@ class Prv_cleveland_clinic_GetLocationArgs_In(TypedDict):
 class Prv_cleveland_clinic_GetHealthArticleArgs_In(TypedDict):
     url: str
 
-class Prv_cleveland_clinic_HealthArticle_Out(TypedDict):
-    title: str
-    kind: Literal["diseases"] | Literal["symptoms"] | Literal["treatments"] | Literal["diagnostics"] | Literal["procedures"] | Literal["body"] | Literal["articles"] | Literal["drugs"] | None
-    id: str | None
-    url: str
-    summary: str | None
-    lastUpdated: str | None
-    sections: list[Prv_cleveland_clinic_HealthArticle_Out_sections_item_Out]
-
-class Prv_cleveland_clinic_HealthArticle_Out_sections_item_Out(TypedDict):
-    heading: str
-    text: str
-
 class Prv_cleveland_clinic_SearchHealthLibraryArgs_In(TypedDict):
     query: str
     kind: NotRequired[Literal["diseases"] | Literal["symptoms"] | Literal["treatments"] | Literal["diagnostics"] | Literal["procedures"] | Literal["body"] | Literal["articles"] | Literal["drugs"]]
     limit: NotRequired[float]
     offset: NotRequired[float]
-
-class Prv_cleveland_clinic_HealthTopicPage_Out(TypedDict):
-    total: float
-    items: list[Prv_cleveland_clinic_HealthTopicRow_Out]
-
-class Prv_cleveland_clinic_HealthTopicRow_Out(TypedDict):
-    title: str
-    kind: Literal["diseases"] | Literal["symptoms"] | Literal["treatments"] | Literal["diagnostics"] | Literal["procedures"] | Literal["body"] | Literal["articles"] | Literal["drugs"]
-    id: str | None
-    slug: str
-    url: str
-    lastModified: str | None
 
 class Prv_cleveland_clinic_ListHealthTopicsArgs_In(TypedDict):
     kind: Literal["diseases"] | Literal["symptoms"] | Literal["treatments"] | Literal["diagnostics"] | Literal["procedures"] | Literal["body"] | Literal["articles"] | Literal["drugs"]
@@ -124575,6 +124583,16 @@ class Prv_cleveland_clinic(Protocol):
     async def searchSite(self, args: Prv_cleveland_clinic_SearchSiteArgs_In, /) -> Prv_cleveland_clinic_SiteHitPage_Out:
         """Search the whole Cleveland Clinic site by words: health library pages, doctors,
         locations and departments, each with its url.
+        """
+
+    async def searchDrugs(self, args: Prv_cleveland_clinic_SearchDrugsArgs_In, /) -> Prv_cleveland_clinic_HealthTopicPage_Out:
+        """Find drugs and supplements in the Cleveland Clinic drug library by name; each row's url
+        goes to getDrug.
+        """
+
+    async def getDrug(self, args: Prv_cleveland_clinic_GetDrugArgs_In, /) -> Prv_cleveland_clinic_HealthArticle_Out:
+        """Read one drug or supplement page by url, path or slug: uses, how to take it, side
+        effects and precautions.
         """
 
     async def findDoctors(self, args: Prv_cleveland_clinic_FindDoctorsArgs_In, /) -> Prv_cleveland_clinic_DoctorPage_Out:

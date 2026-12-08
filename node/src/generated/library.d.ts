@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 6441a3337dd30ef833b57bc79a9aeb311ee5ec30952665f0bcb675196e426e69
-// 103 capabilities, 1121 providers, 7168 typed functions, 20 refused.
+// Manifest version: 870bb49dd6e31d19f811a85ecce06f702c8d5d8fa567ed568e7af5be93997da0
+// 103 capabilities, 1121 providers, 7170 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -37976,6 +37976,16 @@ interface SearchHealthLibraryArgs {
   offset?: number;
 }
 
+interface SearchDrugsArgs {
+  query: string;
+  limit?: number; // 1-200, default 25
+  offset?: number;
+}
+
+interface GetDrugArgs {
+  url: string;
+}
+
 interface ListHealthTopicsArgs {
   kind: "diseases" | "symptoms" | "treatments" | "diagnostics" | "procedures" | "body" | "articles" | "drugs";
   limit?: number; // 1-200, default 25
@@ -38076,6 +38086,18 @@ interface SearchSiteArgs {
      * and departments, each with its url.
      */
     searchSite(args: SearchSiteArgs): Promise<SiteHitPage>;
+
+    /**
+     * Find drugs and supplements in the Cleveland Clinic drug library by name; each row's url goes
+     * to getDrug.
+     */
+    searchDrugs(args: SearchDrugsArgs): Promise<HealthTopicPage>;
+
+    /**
+     * Read one drug or supplement page by url, path or slug: uses, how to take it, side effects
+     * and precautions.
+     */
+    getDrug(args: GetDrugArgs): Promise<HealthArticle>;
 
     /**
      * Find Cleveland Clinic doctors and providers by name, specialty, condition or city; ids go to
