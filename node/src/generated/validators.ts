@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 870bb49dd6e31d19f811a85ecce06f702c8d5d8fa567ed568e7af5be93997da0
-// 7142 checked, 20 unchecked.
+// Manifest version: eaf241576b61d1686f74bf993072db739c3d2d17c280e74d43522d9c6d32cb29
+// 7145 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "870bb49dd6e31d19f811a85ecce06f702c8d5d8fa567ed568e7af5be93997da0",
+  "version": "eaf241576b61d1686f74bf993072db739c3d2d17c280e74d43522d9c6d32cb29",
   "units": {
     "address_validation": {
       "defs": {
@@ -102982,6 +102982,74 @@ export const VALIDATORS: ValidatorTable = {
         "listProjects": "1fa6b236f7a96c91",
         "listApartments": "f95d1bb97a6ccb71",
         "getProject": "4f16fb17162985aa"
+      }
+    },
+    "providers.homedepot": {
+      "defs": {
+        "HomeDepotGetProductArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "itemId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HomeDepotSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HomeDepotGetProductArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HomeDepotSearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getProduct": "c55c1f998337d935",
+        "searchProducts": "f641cd5e11f7c1d2"
       }
     },
     "providers.hottopic": {
@@ -209340,6 +209408,15 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "search": "a676e8f418bf8add",
         "event": "ecaa3081cb7be895"
+      }
+    },
+    "providers.tigernet_princeton": {
+      "defs": {},
+      "functions": {
+        "listEvents": []
+      },
+      "digests": {
+        "listEvents": "42505716e00df468"
       }
     },
     "providers.tiktok": {

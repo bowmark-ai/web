@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 870bb49dd6e31d19f811a85ecce06f702c8d5d8fa567ed568e7af5be93997da0
-# 103 capabilities, 1121 providers, 7142 typed functions, 20 refused.
+# Manifest version: eaf241576b61d1686f74bf993072db739c3d2d17c280e74d43522d9c6d32cb29
+# 103 capabilities, 1123 providers, 7145 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -48798,6 +48798,43 @@ class Prv_homebay_HomebayProjectDetail_Out(TypedDict):
     url: str
     apartmentsUrl: str
 
+class Prv_homedepot_HomeDepotGetProductArgs_In(TypedDict):
+    itemId: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_homedepot_HomeDepotProduct_Out(TypedDict):
+    itemId: str
+    sku: str | None
+    name: str
+    brand: str | None
+    model: str | None
+    description: str | None
+    url: str
+    images: list[str]
+    price: float | None
+    regularPrice: float | None
+    currency: str | None
+    availability: str | None
+    rating: float | None
+    reviewCount: float | None
+
+class Prv_homedepot_HomeDepotSearchArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+
+class Prv_homedepot_HomeDepotSearchResult_Out(TypedDict):
+    query: str
+    products: list[Prv_homedepot_HomeDepotSearchItem_Out]
+
+class Prv_homedepot_HomeDepotSearchItem_Out(TypedDict):
+    itemId: str
+    name: str
+    url: str
+    imageUrl: str | None
+    price: float | None
+    rating: float | None
+    reviewCount: float | None
+
 class Prv_hottopic_search_arg_In(TypedDict):
     query: str
 
@@ -96420,6 +96457,17 @@ class Prv_ticketmaster_nl_EventRow_Out(TypedDict):
     saleStatus: str
     url: str
 
+class Prv_tigernet_princeton_TigernetEvent_Out(TypedDict):
+    id: str | None
+    title: str
+    startsAt: str
+    endsAt: str | None
+    url: str
+    address: str | None
+    organizer: str | None
+    online: bool
+    cancelled: bool
+
 class Prv_tiktok_GetProfileArgs_In(TypedDict):
     username: str
 
@@ -136813,6 +136861,21 @@ class Prv_homebay(Protocol):
         description and the page's readable text (equipment, location, contact).
         """
 
+class Prv_homedepot(Protocol):
+    """The Home Depot: product search, product details and reviews, store stock and
+    fulfillment, guest cart, and the signed-in account's orders and lists.
+    """
+
+    async def getProduct(self, args: Prv_homedepot_HomeDepotGetProductArgs_In, /) -> Prv_homedepot_HomeDepotProduct_Out:
+        """Reads one Home Depot product by item id or product URL: name, brand, model, current and
+        regular price, availability, images and rating.
+        """
+
+    async def searchProducts(self, args: Prv_homedepot_HomeDepotSearchArgs_In, /) -> Prv_homedepot_HomeDepotSearchResult_Out:
+        """Searches Home Depot for shopper words and returns product item ids, names, prices,
+        images and ratings.
+        """
+
 class Prv_hottopic(Protocol):
     """Hot Topic's own storefront search (hottopic.com) — licensed pop-culture and
     entertainment merch (apparel, figures, accessories) across every property the store
@@ -141827,18 +141890,19 @@ class Prv_linkedin(Protocol):
         """
 
     async def listConversations(self, opts: ConnectionOption | None = None, /) -> Prv_linkedin_listConversations_return_Out:
-        """Lists the caller's LinkedIn message threads, most recent first, with the other
-        participants, unread count and the latest message in each. Signed in: acts as the
-        caller's own LinkedIn account; with no saved sign-in the run pauses and hands back a
-        link where they sign in. Paced per LinkedIn account across runs to keep the account
-        inside LinkedIn's own limits — 10 requests a minute after a burst of 5 (each wait
-        randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a burst of 10) and
-        100 in any 24 hours, and a reserve of 400 that refills about 17 an hour — and held 30
-        minutes after LinkedIn throttles it; a call over the pace waits its turn for as long as
-        the run has time (start a run of many LinkedIn calls with `maxSeconds`), and throws
-        LinkedinRateLimited saying when to retry only when its turn comes after the run ends.
-        The account owner may opt into faster pacing with { pacing: "fast" } as an extra last
-        argument; ask them first.
+        """Lists the caller's 20 most recent LinkedIn message threads, newest first, with the other
+        participants, unread count and the latest message in each. It does not reach older
+        threads: to message a person, call sendMessage with `member`, which finds their thread
+        at any age. Signed in: acts as the caller's own LinkedIn account; with no saved sign-in
+        the run pauses and hands back a link where they sign in. Paced per LinkedIn account
+        across runs to keep the account inside LinkedIn's own limits — 10 requests a minute
+        after a burst of 5 (each wait randomised 0.5x-1.5x), search result pages capped at 60 in
+        any hour (a burst of 10) and 100 in any 24 hours, and a reserve of 400 that refills
+        about 17 an hour — and held 30 minutes after LinkedIn throttles it; a call over the pace
+        waits its turn for as long as the run has time (start a run of many LinkedIn calls with
+        `maxSeconds`), and throws LinkedinRateLimited saying when to retry only when its turn
+        comes after the run ends. The account owner may opt into faster pacing with { pacing:
+        "fast" } as an extra last argument; ask them first.
         """
 
     async def getConversation(self, conversation: str, opts: ConnectionOption | None = None, /) -> Prv_linkedin_getConversation_return_Out:
@@ -142305,14 +142369,15 @@ class Prv_linkedin(Protocol):
     async def sendMessage(self, input: Prv_linkedin_sendMessage_input_In, opts: ConnectionOption | None = None, /) -> Prv_linkedin_sendMessage_return_Out:
         """Sends a LinkedIn message as the caller — into an existing thread (`conversation`, the
         id/urn/`/messaging/thread/` URL listConversations or getConversation returns), or to a
-        member as a new one (`member`, the numeric profile id a member record's `id` field
-        carries). Signed in: acts as the caller's own LinkedIn account; with no saved sign-in
-        the run pauses and hands back a link where they sign in. Paced per LinkedIn account
-        across runs to keep the account inside LinkedIn's own limits — 10 requests a minute
-        after a burst of 5 (each wait randomised 0.5x-1.5x), search result pages capped at 60 in
-        any hour (a burst of 10) and 100 in any 24 hours, and a reserve of 400 that refills
-        about 17 an hour — and held 30 minutes after LinkedIn throttles it; a call over the pace
-        waits its turn for as long as the run has time (start a run of many LinkedIn calls with
+        person (`member`: a member record's `id`, an /in/ profile URL or its slug), which finds
+        and reuses your existing thread with them at any age and starts a new one only when none
+        exists. Signed in: acts as the caller's own LinkedIn account; with no saved sign-in the
+        run pauses and hands back a link where they sign in. Paced per LinkedIn account across
+        runs to keep the account inside LinkedIn's own limits — 10 requests a minute after a
+        burst of 5 (each wait randomised 0.5x-1.5x), search result pages capped at 60 in any
+        hour (a burst of 10) and 100 in any 24 hours, and a reserve of 400 that refills about 17
+        an hour — and held 30 minutes after LinkedIn throttles it; a call over the pace waits
+        its turn for as long as the run has time (start a run of many LinkedIn calls with
         `maxSeconds`), and throws LinkedinRateLimited saying when to retry only when its turn
         comes after the run ends. The account owner may opt into faster pacing with { pacing:
         "fast" } as an extra last argument; ask them first.
@@ -159659,6 +159724,20 @@ class Prv_ticketmaster_nl(Protocol):
         ticketmaster.nl event page URL.
         """
 
+class Prv_tigernet_princeton(Protocol):
+    """Lists upcoming public events on Princeton's TigerNet alumni calendar. The rest of
+    TigerNet needs a Princeton login.
+    """
+
+    async def listEvents(self, /) -> list[Prv_tigernet_princeton_TigernetEvent_Out]:
+        """Lists the upcoming public events on Princeton's TigerNet alumni calendar (regional club
+        gatherings, TigerSide Chats, class events): title, start and end time with offset,
+        address, organizer and event URL. Takes no argument and needs no sign-in (the site's
+        ?page=2 returns a superset of page 1, so there is no paging). Everything else on
+        TigerNet (directory, groups, feeds, notifications) is behind a Princeton login and is
+        not built.
+        """
+
 class Prv_tiktok(Protocol):
     """Creator profiles, videos, transcripts and comments off TikTok's own logged-out pages —
     no login, no browser.
@@ -167960,6 +168039,7 @@ class BowmarkProviders(Protocol):
     hodjapasha: Prv_hodjapasha
     holidaybuilders: Prv_holidaybuilders
     homebay: Prv_homebay
+    homedepot: Prv_homedepot
     hottopic: Prv_hottopic
     hub_docker_com: Prv_hub_docker_com
     hubspot: Prv_hubspot
@@ -168443,6 +168523,7 @@ class BowmarkProviders(Protocol):
     ticketmaster: Prv_ticketmaster
     ticketmaster_mx: Prv_ticketmaster_mx
     ticketmaster_nl: Prv_ticketmaster_nl
+    tigernet_princeton: Prv_tigernet_princeton
     tiktok: Prv_tiktok
     tilsonhomes: Prv_tilsonhomes
     timeanddate: Prv_timeanddate
