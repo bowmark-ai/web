@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 156,891 sites, generated 2026-12-08.
+# Every website Bowmark covers and the functions it has: 156,890 sites, generated 2026-12-08.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -60483,7 +60483,6 @@ brandsourcett.com	bb34c1bd
 brandsriver.com	4479a458
 brandsslab.com	bb34c1bd
 brandstore.lk	bb34c1bd
-brandstreettokyo.com	4479a458
 brandstyle24.com	da39a3ee
 brandsyoulovetoshop.com	bb34c1bd
 brandtbox.com	bb34c1bd

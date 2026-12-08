@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 156,891 sites, generated 2026-12-08.
+# Every website Bowmark covers: 156,890 sites, generated 2026-12-08.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -57448,7 +57448,6 @@ brandsourcett.com	Brand Source	6
 brandsriver.com	brandsriver.com	14
 brandsslab.com	Brandsslab	6
 brandstore.lk	BrandStore.lk	6
-brandstreettokyo.com	brandstreettokyo.com	14
 brandstyle24.com	brandstyle24.com	14
 brandsyoulovetoshop.com	Brands You Love To Shop	6
 brandtbox.com	Brandt Box	6
@@ -89539,7 +89538,7 @@ hvacnearme.ca	HVAC near me	6
 hvaco.myshopify.com	HVACOnline	10
 hvacpartstore.myshopify.com	HVACpartstore	10
 hvacservice.am	HVAC SERVICE	6
-hvacstore.com	hvacstore.com	14
+hvacstore.com	hvacstore.com	1
 hviw0g-fy.myshopify.com	Nigel Wingrove	10
 hvoptics.com	hvoptics.com	14
 hvrealcortador.com	HVREAL CORTADOR	6
@@ -135906,7 +135905,7 @@ spokepencils.myshopify.com	Spoke Design	10
 spokerite.co.za	Spokerite	6
 spokesmancoffee.myshopify.com	Spokesman Coffee	10
 spokesmanreview.myshopify.com	The Spokesman-Review	10
-spoks.com	spoks.com	32
+spoks.com	spoks.com	33
 spongelle.com	spongelle.com	14
 spongeoutlet.com	Sponge Outlet	6
 spookyaction.games	Spooky Action Games - Table Top Role Playing Games	6
