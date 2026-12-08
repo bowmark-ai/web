@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 52f837e92b2993a7ffcc7c07d4580ac90845c1bcb60da1117b6be5fa6f38181c
-# 103 capabilities, 1118 providers, 7093 typed functions, 20 refused.
+# Manifest version: 8cdba1f2067893cdabd692f4633544592921ca46d85f61b72558b07d5e40f591
+# 103 capabilities, 1119 providers, 7099 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -49317,6 +49317,28 @@ class Prv_huggingface_HuggingFaceBlogPost_Out_authors_item_Out(TypedDict):
     fullname: str | None
     url: str
 
+class Prv_huggingface_HuggingFaceMyAccount_Out(TypedDict):
+    username: str
+    fullName: str | None
+    email: str | None
+    emailVerified: bool | None
+    plan: Literal["free"] | Literal["pro"]
+    organizations: list[Prv_huggingface_HuggingFaceMyAccount_Out_organizations_item_Out]
+    url: str
+
+class Prv_huggingface_HuggingFaceMyAccount_Out_organizations_item_Out(TypedDict):
+    name: str
+    role: str | None
+
+class Prv_huggingface_HuggingFaceLikeArgs_In(TypedDict):
+    id: str
+    type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"]]
+
+class Prv_huggingface_HuggingFaceLikeResult_Out(TypedDict):
+    id: str
+    type: Literal["model"] | Literal["dataset"] | Literal["space"]
+    liked: bool
+
 class Prv_hulu_searchTitles_args_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -49628,6 +49650,46 @@ class Prv_hyatt_HyattAwardChart_Out(TypedDict):
 class Prv_hyatt_HyattAwardChart_Out_rows_item_Out(TypedDict):
     label: str
     points: list[float | None]
+
+class Prv_hyatt_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_hyatt_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_hyatt_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_hyatt_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_hyatt_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_hyatt_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_hyatt_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_hyatt_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_iberia_SearchLocationsArgs_In(TypedDict):
     query: NotRequired[str]
@@ -66603,6 +66665,26 @@ class Prv_nbcnews_Author_Out(TypedDict):
     imageUrl: NotRequired[str]
     links: list[str]
 
+class Prv_nclottery_NclotteryGame_Out(TypedDict):
+    game: str
+    slug: str
+    url: str
+    jackpot: str | None
+    cashValue: str | None
+    powerPlay: str | None
+    nextDrawing: str | None
+    drawings: list[Prv_nclottery_NclotteryDrawing_Out]
+
+class Prv_nclottery_NclotteryDrawing_Out(TypedDict):
+    label: str
+    date: str | None
+    numbers: list[float]
+    bonus: Prv_nclottery_NclotteryDrawing_Out_bonus_u0_Out | None
+
+class Prv_nclottery_NclotteryDrawing_Out_bonus_u0_Out(TypedDict):
+    name: str
+    value: float
+
 class Prv_nerdwallet_NerdWalletCreditCardComparison_Out(TypedDict):
     cards: list[Prv_nerdwallet_NerdWalletCreditCard_Out]
     url: str
@@ -82270,6 +82352,7 @@ class Prv_runsignup_RunsignupSearchPage_Out(TypedDict):
     pageCount: float | None
     returned: float
     warnings: list[str]
+    startDate: str
 
 class Prv_runsignup_RunsignupRace_Out(TypedDict):
     raceId: float
@@ -136314,6 +136397,21 @@ class Prv_huggingface(Protocol):
         for older posts. Example: listBlogPosts({ page: 0 }).
         """
 
+    async def getMyAccount(self, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceMyAccount_Out:
+        """The signed-in caller's own Hugging Face account: username, email, plan and
+        organisations. Pauses the run for a sign-in when there is none. Example: getMyAccount().
+        """
+
+    async def likeRepo(self, args: Prv_huggingface_HuggingFaceLikeArgs_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceLikeResult_Out:
+        """Likes a model, dataset or Space on the signed-in caller's account (`type` "model" by
+        default). Example: likeRepo({ id: "openai-community/gpt2" }).
+        """
+
+    async def unlikeRepo(self, args: Prv_huggingface_HuggingFaceLikeArgs_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceLikeResult_Out:
+        """Removes the signed-in caller's like from a model, dataset or Space. Example:
+        unlikeRepo({ id: "openai-community/gpt2" }).
+        """
+
 class Prv_hulu(Protocol):
     """Hulu streaming: search the catalog, read series, movies, episodes, genres, networks and
     plan prices; the caller's watchlist and profiles.
@@ -136475,6 +136573,18 @@ class Prv_hyatt(Protocol):
         Upper, Top), for standard rooms, Club, standard suites and premium suites; the
         all-inclusive (A-F) and Miraval charts; the Points + Cash charts; and the points for
         room upgrades on paid nights.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_hyatt_signup_return_u0_Out | Prv_hyatt_signup_return_u1_Out | Prv_hyatt_signup_return_u2_Out | Prv_hyatt_signup_return_u3_Out:
+        """Makes a NEW Hyatt account with the person's own email and password, in a session. Pauses
+        with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+        continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved
+        and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_hyatt_confirmSignup_return_u0_Out | Prv_hyatt_confirmSignup_return_u1_Out | Prv_hyatt_confirmSignup_return_u2_Out | Prv_hyatt_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_iberia(Protocol):
@@ -144933,6 +145043,20 @@ class Prv_nbcnews(Protocol):
 
     async def getAuthor(self, args: Prv_nbcnews_GetAuthorArgs_In, /) -> Prv_nbcnews_Author_Out:
         """Read an NBC News journalist's page: name, title, bio, photo and profile links."""
+
+class Prv_nclottery(Protocol):
+    """North Carolina Education Lottery's latest winning numbers, jackpot estimates and next
+    drawing dates for Powerball, Mega Millions, Cash 5, Millionaire for Life, Pick 3 and
+    Pick 4.
+    """
+
+    async def getWinningNumbers(self, game: str | None = None, /) -> list[Prv_nclottery_NclotteryGame_Out]:
+        """The NC Education Lottery's latest winning numbers for every draw game it lists
+        (Powerball, Mega Millions, Cash 5, Millionaire for Life, Pick 3, Pick 4): numbers, bonus
+        ball, jackpot estimate and next drawing date. Pass a game name ("powerball", "pick 3")
+        to narrow; THROWS if no game matches. Keno, Fast Play and Cash POP are not returned (no
+        numbers on the page).
+        """
 
 class Prv_nerdwallet(Protocol):
     """NerdWallet's current best-credit-card picks, ratings, fees, rewards and APRs."""
@@ -167135,6 +167259,7 @@ class BowmarkProviders(Protocol):
     nasa: Prv_nasa
     nationalbusinessfurniture: Prv_nationalbusinessfurniture
     nbcnews: Prv_nbcnews
+    nclottery: Prv_nclottery
     nerdwallet: Prv_nerdwallet
     netflix: Prv_netflix
     newageproducts: Prv_newageproducts

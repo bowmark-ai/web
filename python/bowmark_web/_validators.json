@@ -1,5 +1,5 @@
 {
-  "version": "52f837e92b2993a7ffcc7c07d4580ac90845c1bcb60da1117b6be5fa6f38181c",
+  "version": "8cdba1f2067893cdabd692f4633544592921ca46d85f61b72558b07d5e40f591",
   "units": {
     "address_validation": {
       "defs": {
@@ -103203,6 +103203,39 @@
             }
           ]
         },
+        "HuggingFaceLikeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "model"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "dataset"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "space"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
         "HuggingFaceNamePeopleArgs": {
           "k": "object",
           "props": [
@@ -104203,43 +104236,116 @@
             },
             "optional": false
           }
+        ],
+        "getMyAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "likeRepo": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFaceLikeArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "unlikeRepo": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFaceLikeArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "listTrendingModels": "ff68c143c6d2a56f",
-        "searchModels": "f3fea8b330b2d0cd",
-        "getModel": "a5960b4b0a7e7ad0",
-        "searchDatasets": "0b199e3f07bca2c1",
-        "listTrendingDatasets": "1feb7595d08eb64d",
-        "getDataset": "2722d6346b6e4374",
-        "listDatasetSplits": "9f775562832a3127",
-        "previewDatasetRows": "caea4cd5a8e4bf5d",
-        "searchDatasetRows": "8a9fe5b9ba855b5e",
-        "searchSpaces": "2f6c67e1a1c03117",
-        "listTrendingSpaces": "67bae1179d5f750b",
-        "getSpace": "0bf06abcb52e0503",
-        "quickSearch": "c1dd8455f37bd04c",
-        "listTasks": "434471db16b67a56",
-        "listRepoFiles": "598cb65f28813b3a",
-        "getRepoFile": "83ab02b747784824",
-        "listRepoCommits": "1833fd7309d69c23",
-        "listDiscussions": "201eff67ff1400ce",
-        "getDiscussion": "5a34ecd5d28cfe7c",
-        "getUser": "35ddf14de0f56427",
-        "getOrganization": "35ddf14de0f56427",
-        "listRepoLikers": "743194ff109c3389",
-        "listOrganizationMembers": "b119274a8c9fee07",
-        "listUserFollowers": "b119274a8c9fee07",
-        "listUserFollowing": "b119274a8c9fee07",
-        "searchCollections": "6545b81242600427",
-        "getCollection": "b2b6359f2851888d",
-        "listUserActivity": "012120bd340284cc",
-        "listDailyPapers": "20695e27cb19c51a",
-        "searchPapers": "9a03e9bc12ef72f8",
-        "getPaper": "c7ca0702194a1db0",
-        "listPosts": "1a6c4429a8a7dfbe",
-        "runSpace": "89eddbc00358f7cd",
-        "listBlogPosts": "8462ad8f40e36966"
+        "listTrendingModels": "4ed0c320c1527512",
+        "searchModels": "dfefc9f50987c059",
+        "getModel": "942ae15dc7d91920",
+        "searchDatasets": "50119bb022ba533a",
+        "listTrendingDatasets": "11f6fa66b8f11b5f",
+        "getDataset": "0e2f58be54920d15",
+        "listDatasetSplits": "6b39a310e2007007",
+        "previewDatasetRows": "821c5f5fb439ca84",
+        "searchDatasetRows": "3047a58409376778",
+        "searchSpaces": "4ec1e90eccd2809e",
+        "listTrendingSpaces": "5683bacc412b7734",
+        "getSpace": "eb01d80bcc43aff8",
+        "quickSearch": "5b7241911ebe16d0",
+        "listTasks": "04acc35ae3b889d7",
+        "listRepoFiles": "a8d1aec6fcd8265b",
+        "getRepoFile": "adf40b3b8a1b2673",
+        "listRepoCommits": "67f29e7e35377cb3",
+        "listDiscussions": "1f75675871f7588b",
+        "getDiscussion": "681717b6a3cf7583",
+        "getUser": "caa36f3699226180",
+        "getOrganization": "caa36f3699226180",
+        "listRepoLikers": "e6e6d3694ad42947",
+        "listOrganizationMembers": "5101ca560ee10487",
+        "listUserFollowers": "5101ca560ee10487",
+        "listUserFollowing": "5101ca560ee10487",
+        "searchCollections": "5d1973c48078b595",
+        "getCollection": "58fa34372303d4fb",
+        "listUserActivity": "c8d7a26b2cf045ac",
+        "listDailyPapers": "268490023da489b3",
+        "searchPapers": "e9b70177dc6a021b",
+        "getPaper": "56d52791be098ee1",
+        "listPosts": "8f327b9163ce5315",
+        "runSpace": "efc73c2f3ac06354",
+        "listBlogPosts": "991c24f2dceeed14",
+        "getMyAccount": "49b3d8a281d3f7f7",
+        "likeRepo": "6261b68395745aef",
+        "unlikeRepo": "6261b68395745aef"
       }
     },
     "providers.hulu": {
@@ -104679,12 +104785,32 @@
             "optional": false
           }
         ],
-        "getAwardChart": []
+        "getAwardChart": [],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ]
       },
       "digests": {
         "findHotels": "603ca991a453d67d",
         "getHotelDetails": "88541cdc779ea2a0",
-        "getAwardChart": "17c750337003fc42"
+        "getAwardChart": "17c750337003fc42",
+        "signup": "616961b186671e30",
+        "confirmSignup": "99a4c0fc0eb128e1"
       }
     },
     "providers.iberia": {
@@ -145041,6 +145167,23 @@
         "getAuthor": "8269f5318fe71023"
       }
     },
+    "providers.nclottery": {
+      "defs": {},
+      "functions": {
+        "getWinningNumbers": [
+          {
+            "name": "game",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "getWinningNumbers": "c056fac052bf6a7f"
+      }
+    },
     "providers.nerdwallet": {
       "defs": {},
       "functions": {
@@ -180490,8 +180633,8 @@
         ]
       },
       "digests": {
-        "searchRaces": "3492ef4ad8f9bf51",
-        "getRace": "64b0a87b1c9f9bd9"
+        "searchRaces": "282b55ce3fa88f95",
+        "getRace": "ecbb017f5ab7613e"
       }
     },
     "providers.rvshare": {

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 52f837e92b2993a7ffcc7c07d4580ac90845c1bcb60da1117b6be5fa6f38181c
-// 103 capabilities, 1118 providers, 7121 typed functions, 20 refused.
+// Manifest version: 8cdba1f2067893cdabd692f4633544592921ca46d85f61b72558b07d5e40f591
+// 103 capabilities, 1119 providers, 7127 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -75470,6 +75470,27 @@ interface HuggingFaceSpaceRun {
   data: unknown[];
 }
 
+interface HuggingFaceMyAccount {
+  username: string;
+  fullName: string | null;
+  email: string | null;
+  emailVerified: boolean | null;
+  plan: "free" | "pro";
+  organizations: { name: string; role: string | null }[];
+  url: string;
+}
+
+interface HuggingFaceLikeArgs {
+  id: string;
+  type?: "model" | "dataset" | "space";
+}
+
+interface HuggingFaceLikeResult {
+  id: string;
+  type: "model" | "dataset" | "space";
+  liked: boolean;
+}
+
   /**
    * Hugging Face (huggingface.co) — the trending models and datasets on the Hub right now,
    * keyword search over every public model and dataset (by name, author or task, sorted by
@@ -75722,6 +75743,24 @@ interface HuggingFaceSpaceRun {
      * older posts. Example: listBlogPosts({ page: 0 }).
      */
     listBlogPosts(args: HuggingFaceBlogArgs): Promise<HuggingFaceBlogPosts>;
+
+    /**
+     * The signed-in caller's own Hugging Face account: username, email, plan and organisations.
+     * Pauses the run for a sign-in when there is none. Example: getMyAccount().
+     */
+    getMyAccount(opts?: ConnectionOption): Promise<HuggingFaceMyAccount>;
+
+    /**
+     * Likes a model, dataset or Space on the signed-in caller's account (`type` "model" by
+     * default). Example: likeRepo({ id: "openai-community/gpt2" }).
+     */
+    likeRepo(args: HuggingFaceLikeArgs, opts?: ConnectionOption): Promise<HuggingFaceLikeResult>;
+
+    /**
+     * Removes the signed-in caller's like from a model, dataset or Space. Example: unlikeRepo({
+     * id: "openai-community/gpt2" }).
+     */
+    unlikeRepo(args: HuggingFaceLikeArgs, opts?: ConnectionOption): Promise<HuggingFaceLikeResult>;
   }
 }
 
@@ -76199,6 +76238,20 @@ interface HyattGetAwardChartResult {
      * nights.
      */
     getAwardChart(): Promise<HyattGetAwardChartResult>;
+
+    /**
+     * Makes a NEW Hyatt account with the person's own email and password, in a session. Pauses
+     * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+     * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
+     * the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -102027,6 +102080,41 @@ interface SearchResult {
   }
 }
 
+declare namespace BowmarkProvider_nclottery {
+  // ── NC Education Lottery — the unit's own declarations, verbatim ──
+interface NclotteryDrawing {
+  label: string; // "Latest Drawing", "Double Play", "Latest Evening Drawing"
+  date: string | null; // as the site writes it, no year: "Sat, Dec 5"
+  numbers: number[]; // the main balls, in the order shown
+  bonus: { name: string; value: number } | null; // Powerball / Fireball / Millionaire ball, e.g. { name: "power", value: 7 }
+}
+
+interface NclotteryGame {
+  game: string; // "Powerball", "Pick 3", "Cash 5"
+  slug: string;
+  url: string;
+  jackpot: string | null; // estimate as written, e.g. "$110 Million"
+  cashValue: string | null;
+  powerPlay: string | null; // Powerball multiplier, e.g. "2x"
+  nextDrawing: string | null;
+  drawings: NclotteryDrawing[]; // latest drawing(s), incl. Double Play / day / evening
+}
+
+  /**
+   * North Carolina Education Lottery's latest winning numbers, jackpot estimates and next
+   * drawing dates for Powerball, Mega Millions, Cash 5, Millionaire for Life, Pick 3 and Pick 4.
+   */
+  interface Unit {
+    /**
+     * The NC Education Lottery's latest winning numbers for every draw game it lists (Powerball,
+     * Mega Millions, Cash 5, Millionaire for Life, Pick 3, Pick 4): numbers, bonus ball, jackpot
+     * estimate and next drawing date. Pass a game name ("powerball", "pick 3") to narrow; THROWS
+     * if no game matches. Keno, Fast Play and Cash POP are not returned (no numbers on the page).
+     */
+    getWinningNumbers(game?: string): Promise<NclotteryGame[]>;
+  }
+}
+
 declare namespace BowmarkProvider_nerdwallet {
   // ── NerdWallet — the unit's own declarations, verbatim ──
 interface NerdWalletCreditCard {
@@ -125295,7 +125383,7 @@ interface RunsignupRace {
 
 interface RunsignupSearchArgs {
   query?: string; // race name words
-  state?: string; // 2-letter state
+  state?: string; // state code or name
   city?: string;
   zipcode?: string;
   radius?: number; // miles around zipcode
@@ -125311,6 +125399,7 @@ interface RunsignupSearchPage {
   pageCount: number | null;
   returned: number;
   warnings: string[];
+  startDate: string; // as-of date used, YYYY-MM-DD; earlier races dropped
 }
 
   /**
@@ -642812,6 +642901,7 @@ interface BowmarkProviders {
   nasa: BowmarkProvider_nasa.Unit;
   nationalbusinessfurniture: BowmarkProvider_nationalbusinessfurniture.Unit;
   nbcnews: BowmarkProvider_nbcnews.Unit;
+  nclottery: BowmarkProvider_nclottery.Unit;
   nerdwallet: BowmarkProvider_nerdwallet.Unit;
   netflix: BowmarkProvider_netflix.Unit;
   newageproducts: BowmarkProvider_newageproducts.Unit;

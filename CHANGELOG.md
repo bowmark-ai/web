@@ -7,6 +7,118 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.83.0 (2026-12-08)
+
+**Websites**
+
+- +21 websites, +249 functions, -65 websites, -848 functions. 157,210 websites and 1,577,205 functions in all.
+
+Added:
+
+- 19 websites, functions not listed yet:
+  - agrispraydrones.com
+  - centercourt.de
+  - data2b.md
+  - drharveys.com
+  - ellemental.hu
+  - healthandbeauty.ro
+  - langfuse.com
+  - notbranded.nl
+  - o2.cz
+  - olostep.com
+  - parsers.vc
+  - remindinsoles.com
+  - serenehilldress.com
+  - soundnode.de
+  - subtel.ch
+  - thesungift.com
+  - usbest1.com
+  - worldofoorja.com
+  - wrangler.cl
+- visitsaudi.com: `get_page`, `get_visa_requirements`, `get_weather`, `list_pages`, `search_experiences`, `search_faqs`, `search_offers`, `search_pages`, `search_things_to_do`
+- nclottery.com: `getWinningNumbers`
+
+Changed:
+
+- letterboxd.com: added `addFilmToList`, `createList`, `deleteDiaryEntry`, `deleteList`
+- lichess.org: added `getAccount`
+- huggingface.co: added `getMyAccount`, `likeRepo`, `unlikeRepo`
+- classichome.com: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+
+Removed:
+
+- 43 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - 6gcontrols.com
+  - aparanjanparis.com
+  - barbarastewartinteriors.com
+  - baseballexpress.com
+  - blink.com.kw
+  - cinelli-milano.com
+  - cmdstore.com
+  - coverary.com
+  - duiko.guru
+  - elliosa.com
+  - fabiliciousfashion.com
+  - falcontech.com
+  - farmingparts.com
+  - franzkraler.com
+  - gimssine.com
+  - indofoodstore.com
+  - karaca.co.uk
+  - lanieri.com
+  - lgndsupplyco.com
+  - misumiskincare.com
+  - moonhaven.store
+  - muymucho.com
+  - naysbaits.com
+  - nudelucy.com.au
+  - ossiladen.de
+  - paperplane.shop
+  - pixyls.ca
+  - plainjane.com
+  - playseat.com
+  - plusotoha.shop
+  - rawganique.com
+  - royalfurniturefresno.com
+  - sabai.design
+  - skateboarding.com
+  - soundmatch.co.za
+  - stltones.com
+  - svahausa.com
+  - taanabaana.pk
+  - tentbox.com
+  - tisento-milano.com
+  - wigoutlet.com
+  - ybook.co.il
+  - zavonix.com
+- 13 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - bouldernordic.com
+  - deuscustoms.eu
+  - elkthelabel.com
+  - hockeystickman.ca
+  - ibkbike.es
+  - idream.pl
+  - infinitypiercing.com.br
+  - midwaysports.com
+  - monicarichkosann.com
+  - perfectstranger.com.au
+  - serica-watches.com
+  - upscaleaudio.com
+  - villagetoyshop.ca
+- 2 websites, functions not listed yet:
+  - esesjcluny.pt
+  - libertybuy365.com
+- 2 websites, each with `search_shop_policies_and_faqs`:
+  - flotte.fr
+  - quickjack.com
+- askscores.com: `ask`
+- saladmarket.co.kr: `cancel-unpaid-order`, `create-checkout-url`, `search-customer-order-detail`, `search-customer-orders`, `search-products`, `search-products-detail`
+- verifiedhandles.org: `find_by_handle`, `get_entries`, `get_entry`, `get_entry_history`, `search_entries`
+- atly.com: `get_api_key`, `get_docs`, `get_place`, `list_areas`, `list_categories`, `search_places`, `submit_feedback`
+- xxl.fi: `search.execute`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.82.0 (2026-12-07)
 
 **Websites**
