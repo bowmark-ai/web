@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 2c8e989db1108551859f0213abdcb922130b3af061e683e070417b460fbce5e5
-// 7092 checked, 20 unchecked.
+// Manifest version: 52f837e92b2993a7ffcc7c07d4580ac90845c1bcb60da1117b6be5fa6f38181c
+// 7093 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "2c8e989db1108551859f0213abdcb922130b3af061e683e070417b460fbce5e5",
+  "version": "52f837e92b2993a7ffcc7c07d4580ac90845c1bcb60da1117b6be5fa6f38181c",
   "units": {
     "address_validation": {
       "defs": {
@@ -125187,6 +125187,24 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "topPlayers": [
           {
             "name": "args",
@@ -125364,6 +125382,7 @@ export const VALIDATORS: ValidatorTable = {
         "listUserGames": "2a7841ad21d70a56",
         "searchPlayers": "8f12f91fe8fb76d0",
         "getUser": "7a5678df45f2300b",
+        "getAccount": "3fcb1e69de24299a",
         "topPlayers": "8b96e780dba3a341",
         "exportGame": "a1ca9b86839647b8",
         "getDailyPuzzle": "2ac93fd088a69e20",
@@ -237904,25 +237923,25 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "d0bb44024201d95f",
-        "getBusiness": "52fb5e3d62eb5b67",
-        "searchNearby": "6602cb8e1f58335f",
-        "suggest": "b49d2ba18cddc1be",
-        "getReviews": "96ea4a3d1d5b1dab",
-        "getMenu": "8a701715c407c847",
-        "getPhotos": "20deedf4ea98cddb",
-        "getQuestions": "01cdb238251eea30",
-        "getUser": "e0f3f68636f472f5",
-        "getCollection": "a49560c954518098",
-        "getWaitlist": "166f67ff3dfac890",
-        "searchEvents": "47ebe82a60b4680a",
-        "listCategories": "39a63dee5ae655c5",
-        "getOwnProfile": "153837977d384173",
-        "getCollections": "dd6acd6629a93700",
-        "getMessages": "96bb1bf13b8c708a",
-        "saveBusiness": "45f1d5da0db95a58",
-        "addToCollection": "d3bc68b5ab7dd0f1",
-        "getBookmarks": "efc8ec3a5668f458"
+        "search": "f774f22663498c09",
+        "getBusiness": "26885053bc19871b",
+        "searchNearby": "0dbb2d4656b97792",
+        "suggest": "30cac6b6aff3b254",
+        "getReviews": "c611206bbf523b81",
+        "getMenu": "d461affb183d3b9e",
+        "getPhotos": "389c645a04ee63ab",
+        "getQuestions": "17c5ed1f5e178a8b",
+        "getUser": "8751acf4033a4441",
+        "getCollection": "d8f930189d665167",
+        "getWaitlist": "b18497226397da4e",
+        "searchEvents": "f898eb8183764c77",
+        "listCategories": "3f06c233d6ec01d4",
+        "getOwnProfile": "f6c4a5455e986383",
+        "getCollections": "f571d2daa68c4d99",
+        "getMessages": "9026581b7efc5176",
+        "saveBusiness": "aee38267c05cdfbc",
+        "addToCollection": "1a400f2354871c40",
+        "getBookmarks": "3bf7b3907d05b29f"
       }
     },
     "providers.yogatreecollective": {

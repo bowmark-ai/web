@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 2c8e989db1108551859f0213abdcb922130b3af061e683e070417b460fbce5e5
-// 103 capabilities, 1118 providers, 7120 typed functions, 20 refused.
+// Manifest version: 52f837e92b2993a7ffcc7c07d4580ac90845c1bcb60da1117b6be5fa6f38181c
+// 103 capabilities, 1118 providers, 7121 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -89186,6 +89186,12 @@ interface LichessActivityDay {
     getUser(args: UsernameArgs): Promise<{ user: LichessUser | null }>;
 
     /**
+     * The signed-in caller's own Lichess account, in the same shape as getUser: username, ratings,
+     * games and join date. Needs the caller's sign-in; a run with no session halts for one.
+     */
+    getAccount(opts?: ConnectionOption): Promise<{ account: LichessUser }>;
+
+    /**
      * The Lichess leaderboard for one time control or variant (default "blitz"), highest rated
      * first, limit 1-200 (default 10).
      */
@@ -164483,7 +164489,7 @@ interface YelpNearbyArgs {
   term?: string; // e.g. "coffee" — Yelp's own find_desc
   sortBy?: "distance" | "best_match"; // default "distance", or "best_match" when a term is given. "distance" returns the businesses Yelp itself lists for that distance (the square its own Distance filter searches, about 0.68 of the radius each side), each page sorted nearest first; offset pages through Yelp's own positions
   limit?: number; // default 10, clamped to [1, 20] (20 reads two Yelp pages together)
-  offset?: number; // pass nextOffset for the next page
+  offset?: number; // pass nextOffset for the next page. Yelp reorders its list a little between calls, so a later page can repeat a few rows of an earlier one (measured 5 of 60 over 3 pages): dedupe by id
   details?: boolean; // default true. false answers faster (~1 s) from Yelp's search alone: rows keep id, name, categories (alias + title), coordinates, distance, rating, reviewCount, city and photo, with null phone and street address. Only the rare browser fallback also leaves coordinates and distance null
 }
 

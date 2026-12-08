@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 157,248 sites, generated 2026-12-07.
+# Every website Bowmark covers: 157,252 sites, generated 2026-12-08.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -44680,7 +44680,7 @@ adamheath.com.au	adamheath.com.au	14
 adammegastore.com	ADAM MEGASTORE - Unbeatable Prices	6
 adamnfineartist.com	adamnfineartist.com	14
 adamoda.ro	adamoda.ro	1
-adamoonline.com	adamoonline.com	1
+adamoonline.com	adamoonline.com	14
 adams-nest.myshopify.com	Adam's Nest	10
 adamsandrussell.co.uk	Adams & Russell Coffee Roasters	6
 adamsdc.co.za	Adams	6
@@ -45474,6 +45474,7 @@ agrihollandacademy.nl	AgriHolland Academy	6
 agrihub.store	agrihub.store	14
 agrilat.myshopify.com	PM Gourmet	10
 agriplexindia.com	agriplexindia.com	14
+agrispraydrones.com	agrispraydrones.com	14
 agriturismi.it	agriturismi.it	2
 agro-motorsports.myshopify.com	AGRO Motorsports	10
 agroforestry.co.uk	The Agroforestry Research Trust	6
@@ -50143,7 +50144,6 @@ askmelandscaping.ie	Ask Me Landscaping	6
 askmuellerconsulting.com	AskMueller Consulting LLC	6
 askmystore-ai.myshopify.com	askmystore-ai	8
 askovell.myshopify.com	AskOvell	10
-askscores.com	askscores.com	1
 asksoma.ai	asksoma.ai	5
 asksurf.ai	asksurf.ai	21
 askthebiller.myshopify.com	Ask The Biller®	10
@@ -68164,6 +68164,7 @@ dasung-tech.myshopify.com	DASUNG	10
 dat.com	DAT Trendlines	3
 data-link-west-sales.myshopify.com	Data-Link West Sales	10
 data.gouv.fr	data.gouv.fr	10
+data2b.md	data2b.md	2
 dataalchemy.com	dataalchemy.com	2
 dataart.com	dataart.com	3
 datablitz.com.ph	datablitz.com.ph	14
@@ -74031,6 +74032,7 @@ ellemaebooks.myshopify.com	Elle Mae Books	10
 elleme.com	elleme.com	14
 ellemental.de	ellemental.de	1
 ellemental.fr	ellemental.fr	1
+ellemental.hu	ellemental.hu	1
 ellemental.it	ellemental.it	1
 ellemental.pl	ellemental.pl	1
 ellementry.com	ellementry.com	14
@@ -75215,7 +75217,6 @@ esenziaclub.com	esenziaclub.com	16
 eseoese.com	eseoese.com	16
 esercitosportswear.it	esercitosportswear.it	14
 eserfitness.com	Eser Marketing Fitness (Pvt) Ltd	6
-esesjcluny.pt	esesjcluny.pt	10
 eseven-store.com	eseven-store.com	16
 esferos.com	esferos.com	14
 esftrw-qc.myshopify.com	My Store	10
@@ -86750,6 +86751,7 @@ health-over-wealth-benson.myshopify.com	Health Over Wealth Benson	10
 health-performance-institute.myshopify.com	Health Performance Institute	10
 health-restoration-technologies-llc.myshopify.com	Health Restoration Technologies, LLC	10
 healthandbass.myshopify.com	Health & Bass	10
+healthandbeauty.ro	healthandbeauty.ro	1
 healthandglowesthetics.myshopify.com	Health and Glow Esthetics	10
 healthandhygiene.co.za	F10 Products	6
 healthandwealthmall.com	Health And Wealth Mall	6
@@ -100412,7 +100414,6 @@ liberty-heritage-nursery-farm.myshopify.com	Liberty Heritage Nursery Farm	10
 liberty-ridge-farm-and-gardens.myshopify.com	Liberty Ridge Farm and Gardens	10
 liberty33rd.com	LIBERTY & 33RD	6
 libertybooks.com	libertybooks.com	14
-libertybuy365.com	libertybuy365.com	1
 libertycigars.com	Liberty Cigars	6
 libertycity.net	libertycity.net	4
 libertycity.ru	libertycity.ru	4
@@ -100462,7 +100463,7 @@ licentepc.ro	licentepc.ro	1
 licentiepromo.be	LicentiePromo	6
 lichcards.nl	lichcards.nl	14
 lichenwoodgames.myshopify.com	Lichenwood Games	10
-lichess.org	Lichess	40
+lichess.org	Lichess	41
 lichtbild.com	lichtbild.com	7
 lichttechnik24.de	lichttechnik24.de	14
 liciabeads.myshopify.com	LiciaBeads	10
@@ -106034,7 +106035,7 @@ mediagear.ee	MediaGear	6
 mediahoek.nl	Mediahoek.nl	10
 mediamarkt.lu	mediamarkt.lu	14
 mediapark.uz	mediapark.uz	5
-mediashop.tv	mediashop.tv	1
+mediashop.tv	mediashop.tv	14
 mediaspace.mu	MediaSpace	6
 mediastrone.com	mediastrone	6
 mediatechlb.com	Mediatech Lb	6
@@ -111006,7 +111007,7 @@ mypurvi.com	mypurvi.com	14
 myqnap.org	MyQNAP	6
 myquiltingloft.myshopify.com	My Quilting Loft	10
 myradiooutlet.com	myradiooutlet.com	14
-myragems.com	myragems.com	1
+myragems.com	myragems.com	14
 myraisedfloor.it	My Raised Floor	6
 myran.gr	Myran - Scandinavian Design	6
 myrandomthoughts.myshopify.com	My Random Thoughts	10
@@ -114518,6 +114519,7 @@ o-v-tasting-room.myshopify.com	O&V Tasting Room Elmira	10
 o-yaki.myshopify.com	O-Yaki	10
 o.international	o.international	2
 o106.myshopify.com	O 106	10
+o2.cz	o2.cz	1
 o2canada.com	O2Canada.com	10
 o2totes.myshopify.com	O2TOTES	10
 o2trainer.com	Bas Rutten - O2Trainer.com	10
@@ -116950,7 +116952,7 @@ owen-davey-illustration.myshopify.com	Owen Davey Illustration	10
 owenbarry.com	Owen Barry	6
 owenhomoeopathics.com.au	Owen Homoeopathics	6
 owenscustomrugs.myshopify.com	Owens Custom Rugs	10
-owenyoung.com	owenyoung.com	4
+owenyoung.com	owenyoung.com	5
 owiu-goods.myshopify.com	OWIU Goods	10
 owl-bot.myshopify.com	OWL BOT	10
 owl-goose-gifts.myshopify.com	Owl and Goose Gifts	10
@@ -123967,7 +123969,7 @@ ragofabrication.com	ragofabrication.com	14
 ragousa.myshopify.com	ragousa	10
 ragsandrichesmusic.myshopify.com	RAGS AND RICHES - Official Store	10
 ragsofhonor.myshopify.com	Rags of Honor	10
-ragstock.com	ragstock.com	1
+ragstock.com	ragstock.com	14
 ragtag.com.tw	ragtag.com.tw	16
 ragtailors.com	ragtailors.com	14
 ragweedforgestore.com	ragweedforgestore.com	14
@@ -125397,6 +125399,7 @@ remidy.co.uk	Remidy	6
 remina-libris.myshopify.com	REMINA LIBRIS	10
 reminded-designs.myshopify.com	Reminded Designs	10
 remindermedia.myshopify.com	ReminderMedia	10
+remindinsoles.com	remindinsoles.com	14
 remington.pk	remington.pk	14
 reminiscence-parfums.com	reminiscence-parfums.com	16
 remio.ai	remio.ai	10
@@ -138157,6 +138160,7 @@ subsect-skateshop.myshopify.com	Subsect Skateshop	10
 subsquare.io	subsquare.io	71
 substack.com	Substack	3
 subszone.com	SubsZone	6
+subtel.ch	subtel.ch	2
 subtel.de	subtel.de	2
 subtel.dk	subtel.dk	2
 subtel.fr	subtel.fr	2

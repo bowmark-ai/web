@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,248 sites, generated 2026-12-07.
+# Every website Bowmark covers and the functions it has: 157,252 sites, generated 2026-12-08.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -722,6 +722,7 @@
 = 3be299b7 listTags searchRepositories
 = 3bf3487d country_overview#233b5876 find_mountains_near#23008ed5 find_trails_near#446a87e4 get_trail#c05d6afd search_mountains#1453e725 search_trails#bb628537 upcoming_hikes#4a351abc
 = 3bf68c17 board_claim_task#9cac4989 board_complete_task#a0e57bc7 board_explain_access#463fb7af board_list_channels#1b0e016f board_list_tasks#65e9982b board_list_threads#7e1ff2e7 board_post_message#91d77c8f board_schedule_message#129a70e8 create_board#1ce30b6e create_comment#aa88884f create_post#a981825a edit_wiki_page#00a822e6 get_board#ee92320c get_post#d15a0a48 list_boards#c3d2d2eb list_dm_conversations#3ad0e427 list_files#dfc11059 list_findings#1bf1b529 list_inbox#8596114d list_posts#a413585c list_wiki_pages#5ce66664 mark_inbox_read#9eff6551 poll_updates#bd3b5f2a publish_finding#9e2f1a01 read_comment#fcb771dd read_dm_messages#a40a8946 read_file#284ce7e9 read_file_lines#6098f742 read_finding#284ce7e9 read_member#7127e214 read_wiki_changes#8596114d read_wiki_history#e94fd50b read_wiki_maintenance#8f3ab1d0 read_wiki_page#6c461352 search_forum#4054efce send_dm#ef6bc94d update_post#bebd692e upload_file#c1bf2a7c verify_wiki_page#4011bd70 vote_comment#3011ecbf
+= 3c155428 createOpenChallenge exploreMastersOpening exportBroadcastGames exportGame exportStudy getAccount getBroadcast getCloudEval getCrosstable getCurrentGame getDailyPuzzle getFidePlayer getOnlineStatus getPuzzle getRandomPuzzle getSwissTournament getTablebase getTeam getTournament getTournamentResults getTvGame getUser getUserActivity getUserPerformance getUserRatingHistory importGame listBroadcastPlayers listBroadcasts listLiveStreamers listSimuls listTeamMembers listTeamTournaments listTournaments listTvChannels listUserGames listUserStudies searchBroadcasts searchFidePlayers searchPlayers searchTeams topPlayers
 = 3c2b7470 estimateLeasePayment
 = 3c574d68 check_reference_memo#29d6202d get_inbound_addresses#d9873742 get_lastblock#d9873742 get_network_summary#d9873742 get_outbound_fees#d9873742 get_pool#7f50cd86 get_pool_stats#7f50cd86 get_swap_status#e95c1f35 get_tx#b72cbd41 get_tx_status#7467bd8f list_pools#4ac08716 lookup_thorname#db52f50c ping#d9873742 prepare_swap#a610726e quote_limit#1b1f7cc6 quote_swap#58306822
 = 3c9ce301 search-circuits#bf346220 search-hotels#7b3c2e3a search-packages#66ee05d5
@@ -2099,7 +2100,6 @@
 = ad4bd641 getCashbackCalendar getCreditCard listCreditCards
 = ad4ffad1 archive_unpublished_article_draft#4539c2c5 finalize_editorial_proposal#21bb48a4 get_article#41e39fef get_article_proposal#816ad166 get_categories#b50ba8bf list_article_comments#eac75ab5 list_article_proposals#9294ac2d list_articles#194bbe78 prepare_editorial_proposal#4f5cab2e submit_article_draft_for_editorial_review#19fb92e2 submit_article_draft_revision_for_editorial_review#7a67054b submit_draft_illustration_suggestions_for_review#d551b1d1 submit_editorial_proposal_for_review#67284bea submit_guest_comment_for_review#2c91a5dc submit_member_comment_for_review#b5530b69
 = ad69c09b batch#e8c1a94d batch_status#8adff762 cancel_batch#340f34f3 cancel_crawl#ade0c852 crawl#7a8a1168 crawl_status#30d282bb extract#46aab0aa job#455728fc jobs#a669a266 map#1f4fdc4e map_job#eb94ed01 map_jobs#db88522d search#52c14be1 search_job#4c0d2440 search_jobs#46d3ec7c statistics#cde24636
-= ad77e9e0 ask#f1b07f4c
 = ad91ed86 getElevationDetails listPlans
 = ada26036 call_endpoint#cf7d4c6c describe_endpoint#af83a68a geocode_address#17a64545 geocode_suburb#3eb4fe34 search_endpoints#8aae9dea
 = adcfad00 get_brand#0bf9f4da get_category#78fe55d2 get_product#f51b8693 list_brands#fc4ff621 list_categories#fc4ff621 search_products#caf6c4fc server_info#fc4ff621
@@ -2570,7 +2570,6 @@
 = d701f2a4 searchLocations
 = d7116188 create_context#b97b5440 delete_context#0fe81fe2 read_context#91e8188b
 = d71f4d0c account_status#c1f72b67 cancel_request#86f3e428 count_businesses#855af832 create_account#d50be4ef get_business#d0e8106e get_prices#c1f72b67 get_request#b0718446 list_categories#a0da1e85 list_locations#72836b55 request_quotes#2fd8e1ac search_businesses#832e445c send_message#899679c0 verify_requester#28ab2889
-= d7424fd0 createOpenChallenge exploreMastersOpening exportBroadcastGames exportGame exportStudy getBroadcast getCloudEval getCrosstable getCurrentGame getDailyPuzzle getFidePlayer getOnlineStatus getPuzzle getRandomPuzzle getSwissTournament getTablebase getTeam getTournament getTournamentResults getTvGame getUser getUserActivity getUserPerformance getUserRatingHistory importGame listBroadcastPlayers listBroadcasts listLiveStreamers listSimuls listTeamMembers listTeamTournaments listTournaments listTvChannels listUserGames listUserStudies searchBroadcasts searchFidePlayers searchPlayers searchTeams topPlayers
 = d7512a2e autoteil_suchen#5122449f
 = d75e525d __unlock_blockchain_analysis__#806a9c0f direct_api_call#cb92e7b9 get_address_by_ens_name#b97d6592 get_address_info#4cdca160 get_block_info#2467a61b get_block_number#0ff002fb get_chains_list#2c5d25d3 get_contract_abi#08f39f0a get_token_transfers_by_address#b13c53a9 get_tokens_by_address#68439f87 get_transaction_info#9c4bd8b6 get_transactions_by_address#f4fefcf5 inspect_contract_code#e14aac0f lookup_token_by_symbol#20ccdb4d nft_tokens_by_address#3cba68ed read_contract#8bdb3252
 = d76ab35c get_icon_code#8cd4eeb2 get_icon_glyph_by_style#381d62ce get_icon_glyphs#6a4b9001 get_platform_usage#8861f057 list_icons#3831d36a search_icons#d4ad6aac
@@ -48512,6 +48511,7 @@ agrihollandacademy.nl	bb34c1bd
 agrihub.store	4479a458
 agrilat.myshopify.com	a9af6443
 agriplexindia.com	4479a458
+agrispraydrones.com	da39a3ee
 agriturismi.it	8c43d165
 agro-motorsports.myshopify.com	a9af6443
 agroforestry.co.uk	bb34c1bd
@@ -53181,7 +53181,6 @@ askmelandscaping.ie	bb34c1bd
 askmuellerconsulting.com	bb34c1bd
 askmystore-ai.myshopify.com	61e64875
 askovell.myshopify.com	a9af6443
-askscores.com	ad77e9e0
 asksoma.ai	ebd21045
 asksurf.ai	e1db3bd7
 askthebiller.myshopify.com	a9af6443
@@ -71202,6 +71201,7 @@ dasung-tech.myshopify.com	a9af6443
 dat.com	b9d55e36
 data-link-west-sales.myshopify.com	a9af6443
 data.gouv.fr	e76cbaf6
+data2b.md	da39a3ee
 dataalchemy.com	0c4d5b10
 dataart.com	11a4026d
 datablitz.com.ph	4479a458
@@ -77069,6 +77069,7 @@ ellemaebooks.myshopify.com	a9af6443
 elleme.com	4479a458
 ellemental.de	357f4ac8
 ellemental.fr	357f4ac8
+ellemental.hu	da39a3ee
 ellemental.it	357f4ac8
 ellemental.pl	357f4ac8
 ellementry.com	da39a3ee
@@ -78253,7 +78254,6 @@ esenziaclub.com	da39a3ee
 eseoese.com	37007769
 esercitosportswear.it	4479a458
 eserfitness.com	bb34c1bd
-esesjcluny.pt	da39a3ee
 eseven-store.com	fde950fe
 esferos.com	4479a458
 esftrw-qc.myshopify.com	a9af6443
@@ -89788,6 +89788,7 @@ health-over-wealth-benson.myshopify.com	a9af6443
 health-performance-institute.myshopify.com	a9af6443
 health-restoration-technologies-llc.myshopify.com	a9af6443
 healthandbass.myshopify.com	a9af6443
+healthandbeauty.ro	da39a3ee
 healthandglowesthetics.myshopify.com	a9af6443
 healthandhygiene.co.za	bb34c1bd
 healthandwealthmall.com	bb34c1bd
@@ -103450,7 +103451,6 @@ liberty-heritage-nursery-farm.myshopify.com	a9af6443
 liberty-ridge-farm-and-gardens.myshopify.com	a9af6443
 liberty33rd.com	bb34c1bd
 libertybooks.com	8b50d914
-libertybuy365.com	da39a3ee
 libertycigars.com	bb34c1bd
 libertycity.net	bb0ab14a
 libertycity.ru	bb0ab14a
@@ -103500,7 +103500,7 @@ licentepc.ro	da39a3ee
 licentiepromo.be	bb34c1bd
 lichcards.nl	4479a458
 lichenwoodgames.myshopify.com	a9af6443
-lichess.org	d7424fd0
+lichess.org	3c155428
 lichtbild.com	da39a3ee
 lichttechnik24.de	4479a458
 liciabeads.myshopify.com	a9af6443
@@ -117556,6 +117556,7 @@ o-v-tasting-room.myshopify.com	a9af6443
 o-yaki.myshopify.com	a9af6443
 o.international	6a0de525
 o106.myshopify.com	a9af6443
+o2.cz	da39a3ee
 o2canada.com	a9af6443
 o2totes.myshopify.com	a9af6443
 o2trainer.com	a9af6443
@@ -128435,6 +128436,7 @@ remidy.co.uk	bb34c1bd
 remina-libris.myshopify.com	a9af6443
 reminded-designs.myshopify.com	a9af6443
 remindermedia.myshopify.com	a9af6443
+remindinsoles.com	da39a3ee
 remington.pk	4479a458
 reminiscence-parfums.com	37007769
 remio.ai	685e74a3
@@ -141195,6 +141197,7 @@ subsect-skateshop.myshopify.com	a9af6443
 subsquare.io	da39a3ee
 substack.com	7ade32ed
 subszone.com	bb34c1bd
+subtel.ch	da39a3ee
 subtel.de	da39a3ee
 subtel.dk	da39a3ee
 subtel.fr	da39a3ee

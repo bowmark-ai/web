@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 2c8e989db1108551859f0213abdcb922130b3af061e683e070417b460fbce5e5
-# 103 capabilities, 1118 providers, 7092 typed functions, 20 refused.
+# Manifest version: 52f837e92b2993a7ffcc7c07d4580ac90845c1bcb60da1117b6be5fa6f38181c
+# 103 capabilities, 1118 providers, 7093 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -58472,6 +58472,9 @@ class Prv_lichess_LichessUser_Out_games_u0_Out(TypedDict):
     win: float
     loss: float
     draw: float
+
+class Prv_lichess_getAccount_return_Out(TypedDict):
+    account: Prv_lichess_LichessUser_Out
 
 class Prv_lichess_TopPlayersArgs_In(TypedDict):
     perf: NotRequired[Literal["ultraBullet"] | Literal["bullet"] | Literal["blitz"] | Literal["rapid"] | Literal["classical"] | Literal["chess960"] | Literal["crazyhouse"] | Literal["antichess"] | Literal["atomic"] | Literal["horde"] | Literal["kingOfTheHill"] | Literal["racingKings"] | Literal["threeCheck"]]
@@ -140436,6 +140439,12 @@ class Prv_lichess(Protocol):
         """A Lichess player's public profile: title, ratings per time control/variant (only ones
         they have played, most-played first), win/loss/draw counts, join and last-seen dates,
         bio and flag. user is null when no such account exists.
+        """
+
+    async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_lichess_getAccount_return_Out:
+        """The signed-in caller's own Lichess account, in the same shape as getUser: username,
+        ratings, games and join date. Needs the caller's sign-in; a run with no session halts
+        for one.
         """
 
     async def topPlayers(self, args: Prv_lichess_TopPlayersArgs_In | None = None, /) -> Prv_lichess_topPlayers_return_Out:
