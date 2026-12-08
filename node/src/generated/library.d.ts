@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 353916e9288319dc4c7b048aec255139b03612bbb608d884b149231833446b16
-// 103 capabilities, 1121 providers, 7146 typed functions, 20 refused.
+// Manifest version: 5e20bfd7a5da4df913c841e755a6aef44f49029e707f0b135debf870381e2643
+// 103 capabilities, 1121 providers, 7147 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -143356,6 +143356,12 @@ interface AtlanticComment {
      * atlantic-daily from listNewsletters. Paged.
      */
     getNewsletter(newsletter: string | {slug: string, limit?: number, cursor?: string, page?: number}): Promise<AtlanticNewsletterDetail>;
+
+    /**
+     * Signs an email address up for one or more Atlantic newsletters by slug (from
+     * listNewsletters). Sends a real signup to that address; needs no sign-in.
+     */
+    subscribeToNewsletter(request: {email: string, newsletters: string | string[]}): Promise<{ email: string; subscribed: { slug: string; name: string }[]; existingUser: boolean | null }>;
 
     /** Lists the Atlantic's active podcast series with where to listen, the door for getPodcast. */
     listPodcasts(): Promise<{ results: AtlanticPodcast[]; returned: number }>;

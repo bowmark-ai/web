@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 353916e9288319dc4c7b048aec255139b03612bbb608d884b149231833446b16
-# 103 capabilities, 1121 providers, 7118 typed functions, 20 refused.
+# Manifest version: 5e20bfd7a5da4df913c841e755a6aef44f49029e707f0b135debf870381e2643
+# 103 capabilities, 1121 providers, 7119 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -94822,6 +94822,19 @@ class Prv_theatlantic_AtlanticNewsletterPost_Out(TypedDict):
     hook: str | None
     datePublished: str | None
 
+class Prv_theatlantic_subscribeToNewsletter_request_In(TypedDict):
+    email: str
+    newsletters: str | Sequence[str]
+
+class Prv_theatlantic_subscribeToNewsletter_return_Out(TypedDict):
+    email: str
+    subscribed: list[Prv_theatlantic_subscribeToNewsletter_return_Out_subscribed_item_Out]
+    existingUser: bool | None
+
+class Prv_theatlantic_subscribeToNewsletter_return_Out_subscribed_item_Out(TypedDict):
+    slug: str
+    name: str
+
 class Prv_theatlantic_listPodcasts_return_Out(TypedDict):
     results: list[Prv_theatlantic_AtlanticPodcast_Out]
     returned: float
@@ -158382,6 +158395,11 @@ class Prv_theatlantic(Protocol):
     async def getNewsletter(self, newsletter: str | Prv_theatlantic_getNewsletter_newsletter_u1_In, /) -> Prv_theatlantic_AtlanticNewsletterDetail_Out:
         """Reads one newsletter and its latest editions (title, hook, date). Takes a slug like
         atlantic-daily from listNewsletters. Paged.
+        """
+
+    async def subscribeToNewsletter(self, request: Prv_theatlantic_subscribeToNewsletter_request_In, /) -> Prv_theatlantic_subscribeToNewsletter_return_Out:
+        """Signs an email address up for one or more Atlantic newsletters by slug (from
+        listNewsletters). Sends a real signup to that address; needs no sign-in.
         """
 
     async def listPodcasts(self, /) -> Prv_theatlantic_listPodcasts_return_Out:

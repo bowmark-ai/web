@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,114 sites, generated 2026-12-08.
+# Every website Bowmark covers and the functions it has: 157,115 sites, generated 2026-12-08.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1333,7 +1333,6 @@
 = 6de6e9f2 get_transcript#d67bf447 list_countries#d9873742 search_videos#e811ba54
 = 6dec75e4 convert_model#5e3653da find_formats#12d11215 upload_file#d2e44690 view_model#44b84c15
 = 6e15c119 findNearbyRetailers getProduct listProducts
-= 6e163dc5 browseCategory browseSection browseTopic getArticle getAuthor getBracketCity getCrossword getMagazineIssue getNewsletter getNewsletterIssue getPodcast getProject getRabbithole getRelatedArticles listComments listEvents listGames listHeadlines listLatestArticles listMagazineIssues listMostPopular listNarratedArticles listNewsletters listPhotoStories listPodcasts listProjects listSections searchArticles searchAuthors
 = 6e3719b5 ai_create_document#033a76fa ai_edit_document#8fab488e ai_rewrite_document#8fab488e create_document#0baec5c5 get_document#8578f394 get_document_generation#c1faefd6 get_public_template#5396e4df get_user_profile#fc4ff621 list_chats#c6c66613 list_documents#d27427ca list_organization_documents#7cc94939 list_project_documents#d922bb73 list_projects#48410141 list_public_templates#fc4ff621 list_templates#44262ba1 list_user_organizations#fbf8dfed search_chats#ec8ea30e search_documents#9829d22c update_document#66309ab8
 = 6e7430fc get_cinento_guide#daea6ffc
 = 6e94a511 ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getConfigurator get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listBlindStyles lookup_catalog#1b7541e7 priceConfiguration search_catalog#00f04bbe update_cart#e19c1555 update_checkout#7c15eb83
@@ -2561,6 +2560,7 @@
 = d63ade1d describe_purple#daea6ffc search_purple_content#fc7262c1
 = d63f55ab get_context_from_link#4294ba09 get_visual_canvas_context#afddf2f6 get_visual_document_context#df864063
 = d6a829f1 madkudu-account-activities#23cea753 madkudu-account-brief-instructions#3b099400 madkudu-account-details#3b099400 madkudu-account-news-deep-search#3b099400 madkudu-account-top-persons#3b099400 madkudu-discover-persons#d94928d2 madkudu-enrich-person#8c732fed madkudu-person-activities#5cbec011 madkudu-person-details#64939e17 madkudu-search-accounts#d4cdbcc8 madkudu-search-job-postings#5ceb76a4 madkudu-search-persons#3c626c31 madkudu-sourcing-providers#6579a11e madkudu-value-prop#6579a11e
+= d6c3cf91 browseCategory browseSection browseTopic getArticle getAuthor getBracketCity getCrossword getMagazineIssue getNewsletter getNewsletterIssue getPodcast getProject getRabbithole getRelatedArticles listComments listEvents listGames listHeadlines listLatestArticles listMagazineIssues listMostPopular listNarratedArticles listNewsletters listPhotoStories listPodcasts listProjects listSections searchArticles searchAuthors subscribeToNewsletter
 = d6c70325 create_support_ticket#5b9f1679 get_content_detail#7a8903dc get_statistics_content_rank#b5dab261 get_statistics_summary_daily#5894cc44 list_docs_index#3383fb1c list_media_contents#f85edbb4 search_docs#4cecaeaa vod_category_list#9d31b6f1 vod_channel_list#359f7e95 vod_encoding_profile_list#bfc26f2f
 = d6cc3da6 event search
 = d6d29d71 getProperty searchProperties
@@ -52842,6 +52842,7 @@ artisul.com	4479a458
 artiteq.com	da39a3ee
 artitree.com	da39a3ee
 artius-man.myshopify.com	a9af6443
+artizanjoyeria.com	da39a3ee
 artknit-studios.com	da39a3ee
 artkosetka.myshopify.com	a9af6443
 artlead.net	bb34c1bd
@@ -145467,7 +145468,7 @@ theaslshop.myshopify.com	a9af6443
 theassayoffice.co.uk	bb34c1bd
 theater.xyz	37007769
 theathletesfoot.co.za	da39a3ee
-theatlantic.com	6e163dc5
+theatlantic.com	d6c3cf91
 theatre-complicite.myshopify.com	a9af6443
 theatre-sonoriku-of-vegetables-and-fruits.myshopify.com	a9af6443
 theatrecrafts.com	a9af6443

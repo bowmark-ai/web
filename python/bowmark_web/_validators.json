@@ -1,5 +1,5 @@
 {
-  "version": "353916e9288319dc4c7b048aec255139b03612bbb608d884b149231833446b16",
+  "version": "5e20bfd7a5da4df913c841e755a6aef44f49029e707f0b135debf870381e2643",
   "units": {
     "address_validation": {
       "defs": {
@@ -205751,6 +205751,42 @@
             "optional": false
           }
         ],
+        "subscribeToNewsletter": [
+          {
+            "name": "request",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "email",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "newsletters",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "string"
+                      },
+                      {
+                        "k": "array",
+                        "of": {
+                          "k": "string"
+                        }
+                      }
+                    ]
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listPodcasts": [],
         "getPodcast": [
           {
@@ -205846,6 +205882,7 @@
         "getMagazineIssue": "ad375dfc8fd7f661",
         "listNewsletters": "e62418e3db81debd",
         "getNewsletter": "edde212e57fc3976",
+        "subscribeToNewsletter": "9a8ba5804843f0ba",
         "listPodcasts": "0fee7a67a128c9fe",
         "getPodcast": "619e451bde15cc75",
         "signup": "d025a057f5cc997a",

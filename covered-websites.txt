@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 157,114 sites, generated 2026-12-08.
+# Every website Bowmark covers: 157,115 sites, generated 2026-12-08.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -49805,6 +49805,7 @@ artisul.com	artisul.com	1
 artiteq.com	artiteq.com	14
 artitree.com	artitree.com	16
 artius-man.myshopify.com	Artius Man	10
+artizanjoyeria.com	artizanjoyeria.com	14
 artknit-studios.com	artknit-studios.com	1
 artkosetka.myshopify.com	ArtKosetka	10
 artlead.net	artlead	6
@@ -92947,7 +92948,7 @@ jane-tipton-designs.myshopify.com	Jane Tipton Designs	10
 janeausten.co.uk	janeausten.co.uk	14
 janebetty.myshopify.com	Bensia	10
 janebrookwell.myshopify.com	Jane Brookwell	10
-janeiredale.com	janeiredale.com	1
+janeiredale.com	janeiredale.com	14
 janekgwizdala.myshopify.com	Janek Gwizdala Music Store	10
 janelle-imports.myshopify.com	Janelle Imports	10
 janellessoapsandsucculents.com.au	Janelle's Soaps and Succulents	6
@@ -142430,7 +142431,7 @@ theaslshop.myshopify.com	The ASL Shop	10
 theassayoffice.co.uk	Birmingham Assay Academy Training	6
 theater.xyz	theater.xyz	16
 theathletesfoot.co.za	theathletesfoot.co.za	16
-theatlantic.com	The Atlantic	29
+theatlantic.com	The Atlantic	30
 theatre-complicite.myshopify.com	Complicité	10
 theatre-sonoriku-of-vegetables-and-fruits.myshopify.com	warmerwarmer	10
 theatrecrafts.com	Theatrecrafts.com	10

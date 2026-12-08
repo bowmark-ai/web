@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 353916e9288319dc4c7b048aec255139b03612bbb608d884b149231833446b16
-// 7118 checked, 20 unchecked.
+// Manifest version: 5e20bfd7a5da4df913c841e755a6aef44f49029e707f0b135debf870381e2643
+// 7119 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "353916e9288319dc4c7b048aec255139b03612bbb608d884b149231833446b16",
+  "version": "5e20bfd7a5da4df913c841e755a6aef44f49029e707f0b135debf870381e2643",
   "units": {
     "address_validation": {
       "defs": {
@@ -205763,6 +205763,42 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "subscribeToNewsletter": [
+          {
+            "name": "request",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "email",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "newsletters",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "string"
+                      },
+                      {
+                        "k": "array",
+                        "of": {
+                          "k": "string"
+                        }
+                      }
+                    ]
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listPodcasts": [],
         "getPodcast": [
           {
@@ -205858,6 +205894,7 @@ export const VALIDATORS: ValidatorTable = {
         "getMagazineIssue": "ad375dfc8fd7f661",
         "listNewsletters": "e62418e3db81debd",
         "getNewsletter": "edde212e57fc3976",
+        "subscribeToNewsletter": "9a8ba5804843f0ba",
         "listPodcasts": "0fee7a67a128c9fe",
         "getPodcast": "619e451bde15cc75",
         "signup": "d025a057f5cc997a",
