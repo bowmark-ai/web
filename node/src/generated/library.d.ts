@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: e0e75a3f92f10d17d0fc3aa06281919f4d5d66e80257dc2aede5fadd720d19e3
-// 103 capabilities, 1121 providers, 7163 typed functions, 20 refused.
+// Manifest version: 687a088e80a81126c3a6207ee76ddba1d5c26a27198df9256c2ad841292a9a52
+// 103 capabilities, 1121 providers, 7165 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -146844,6 +146844,56 @@ interface TimeanddateSunTimesArgs {
   month?: string;
 }
 
+interface TimeanddatePlanMeetingArgs {
+  places: string[];
+  date?: string;
+}
+
+interface TimeanddateMeetingCell {
+  local: string;
+  period: "day" | "evening" | "night";
+}
+
+interface TimeanddateMeetingHour {
+  utc: string;
+  local: TimeanddateMeetingCell[];
+  allDaytime: boolean;
+}
+
+interface TimeanddatePlanMeeting {
+  date: string;
+  places: { name: string; path: string }[];
+  hours: TimeanddateMeetingHour[];
+  bestHours: string[];
+  source: string;
+}
+
+interface TimeanddateHourlyArgs {
+  place: string;
+  date?: string;
+}
+
+interface TimeanddateHourlyRow {
+  time: string;
+  day: string | null;
+  conditions: string | null;
+  temperature: string | null;
+  feelsLike: string | null;
+  wind: string | null;
+  windDirection: string | null;
+  humidity: string | null;
+  precipitationChance: string | null;
+  precipitationAmount: string | null;
+}
+
+interface TimeanddateHourlyForecast {
+  place: string;
+  path: string;
+  date: string | null;
+  hours: TimeanddateHourlyRow[];
+  source: string;
+}
+
 interface TimeanddateWeatherArgs {
   place: string;
 }
@@ -146953,6 +147003,22 @@ interface TimeanddateDuration {
      * low, wind, humidity, pressure, dew point and visibility, plus the 14-day forecast.
      */
     getWeather(args: TimeanddateWeatherArgs): Promise<TimeanddateWeather>;
+
+    /**
+     * The Meeting Planner — /worldclock/meetingtime.html — e.g. `planMeeting({ date: "2026-12-15",
+     * places: ["New York", "London", "Tokyo"] })`: one row per UTC hour with each place's local
+     * time and whether it is day, evening or night there, plus the UTC hours that are daytime for
+     * everyone.
+     */
+    planMeeting(args: TimeanddatePlanMeetingArgs): Promise<TimeanddatePlanMeeting>;
+
+    /**
+     * 'Hourly weather for a place — /weather/<country>/<city>/hourly — e.g.
+     * `getHourlyForecast("London")`: the next 24 hours, or a chosen day in the coming week with
+     * `date`; each hour\'s conditions, temperature, feels-like, wind, humidity and chance and
+     * amount of precipitation.'
+     */
+    getHourlyForecast(args: TimeanddateHourlyArgs): Promise<TimeanddateHourlyForecast>;
 
     /**
      * Adds or subtracts years, months, weeks, days to a date — the Date Calculator,

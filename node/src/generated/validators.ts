@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: e0e75a3f92f10d17d0fc3aa06281919f4d5d66e80257dc2aede5fadd720d19e3
-// 7135 checked, 20 unchecked.
+// Manifest version: 687a088e80a81126c3a6207ee76ddba1d5c26a27198df9256c2ad841292a9a52
+// 7137 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "e0e75a3f92f10d17d0fc3aa06281919f4d5d66e80257dc2aede5fadd720d19e3",
+  "version": "687a088e80a81126c3a6207ee76ddba1d5c26a27198df9256c2ad841292a9a52",
   "units": {
     "address_validation": {
       "defs": {
@@ -210725,6 +210725,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "TimeanddateHourlyArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "place",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "TimeanddatePlaceArgs": {
           "k": "object",
           "props": [
@@ -210734,6 +210753,28 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": false
+            }
+          ]
+        },
+        "TimeanddatePlanMeetingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "places",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": false
+            },
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -210859,6 +210900,26 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "planMeeting": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddatePlanMeetingArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getHourlyForecast": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddateHourlyArgs"
+            },
+            "optional": false
+          }
+        ],
         "addToDate": [
           {
             "name": "args",
@@ -210881,15 +210942,17 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "534cf1841538eeed",
-        "findPlace": "a70efeff8678e097",
-        "getLocalTime": "98d97891df05f528",
-        "getTimeZone": "b9e60fdb44076e6b",
-        "getSunTimes": "eede7a72ef5eadfb",
-        "getDstChanges": "1575ad9c0c0ae2d4",
-        "getWeather": "15ffce74e89544a2",
-        "addToDate": "36352f833647eac4",
-        "calculateDuration": "3113d485b36e7a57"
+        "search": "714c27ecc32e2928",
+        "findPlace": "3346a1d128427a00",
+        "getLocalTime": "4e5adf467ce7187e",
+        "getTimeZone": "b1f6000cf69331b9",
+        "getSunTimes": "9584ff2dd964eef4",
+        "getDstChanges": "330b4e8d97ecddd6",
+        "getWeather": "d52f4334400882a8",
+        "planMeeting": "46d6d1a003861b25",
+        "getHourlyForecast": "ad5804e468e6263d",
+        "addToDate": "407c9a4276d8a194",
+        "calculateDuration": "82e3dea4b1fd8962"
       }
     },
     "providers.titlenine": {

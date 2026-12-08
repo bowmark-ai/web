@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e0e75a3f92f10d17d0fc3aa06281919f4d5d66e80257dc2aede5fadd720d19e3
-# 103 capabilities, 1121 providers, 7135 typed functions, 20 refused.
+# Manifest version: 687a088e80a81126c3a6207ee76ddba1d5c26a27198df9256c2ad841292a9a52
+# 103 capabilities, 1121 providers, 7137 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -97080,6 +97080,53 @@ class Prv_timeanddate_TimeanddateWeatherDay_Out(TypedDict):
     high: str | None
     low: str | None
 
+class Prv_timeanddate_TimeanddatePlanMeetingArgs_In(TypedDict):
+    places: Sequence[str]
+    date: NotRequired[str]
+
+class Prv_timeanddate_TimeanddatePlanMeeting_Out(TypedDict):
+    date: str
+    places: list[Prv_timeanddate_TimeanddatePlanMeeting_Out_places_item_Out]
+    hours: list[Prv_timeanddate_TimeanddateMeetingHour_Out]
+    bestHours: list[str]
+    source: str
+
+class Prv_timeanddate_TimeanddatePlanMeeting_Out_places_item_Out(TypedDict):
+    name: str
+    path: str
+
+class Prv_timeanddate_TimeanddateMeetingHour_Out(TypedDict):
+    utc: str
+    local: list[Prv_timeanddate_TimeanddateMeetingCell_Out]
+    allDaytime: bool
+
+class Prv_timeanddate_TimeanddateMeetingCell_Out(TypedDict):
+    local: str
+    period: Literal["day"] | Literal["evening"] | Literal["night"]
+
+class Prv_timeanddate_TimeanddateHourlyArgs_In(TypedDict):
+    place: str
+    date: NotRequired[str]
+
+class Prv_timeanddate_TimeanddateHourlyForecast_Out(TypedDict):
+    place: str
+    path: str
+    date: str | None
+    hours: list[Prv_timeanddate_TimeanddateHourlyRow_Out]
+    source: str
+
+class Prv_timeanddate_TimeanddateHourlyRow_Out(TypedDict):
+    time: str
+    day: str | None
+    conditions: str | None
+    temperature: str | None
+    feelsLike: str | None
+    wind: str | None
+    windDirection: str | None
+    humidity: str | None
+    precipitationChance: str | None
+    precipitationAmount: str | None
+
 class Prv_timeanddate_TimeanddateAddToDateArgs_In(TypedDict):
     date: str
     add: NotRequired[Prv_timeanddate_TimeanddateAddToDateArgs_In_add_In]
@@ -159948,6 +159995,20 @@ class Prv_timeanddate(Protocol):
         """Current weather and the 14-day forecast for a place — /weather/<country>/<city> — e.g.
         `getWeather("Chicago")`: location, temperature, conditions, feels-like, today's high and
         low, wind, humidity, pressure, dew point and visibility, plus the 14-day forecast.
+        """
+
+    async def planMeeting(self, args: Prv_timeanddate_TimeanddatePlanMeetingArgs_In, /) -> Prv_timeanddate_TimeanddatePlanMeeting_Out:
+        """The Meeting Planner — /worldclock/meetingtime.html — e.g. `planMeeting({ date:
+        "2026-12-15", places: ["New York", "London", "Tokyo"] })`: one row per UTC hour with
+        each place's local time and whether it is day, evening or night there, plus the UTC
+        hours that are daytime for everyone.
+        """
+
+    async def getHourlyForecast(self, args: Prv_timeanddate_TimeanddateHourlyArgs_In, /) -> Prv_timeanddate_TimeanddateHourlyForecast_Out:
+        """'Hourly weather for a place — /weather/<country>/<city>/hourly — e.g.
+        `getHourlyForecast("London")`: the next 24 hours, or a chosen day in the coming week
+        with `date`; each hour\\'s conditions, temperature, feels-like, wind, humidity and
+        chance and amount of precipitation.'
         """
 
     async def addToDate(self, args: Prv_timeanddate_TimeanddateAddToDateArgs_In, /) -> Prv_timeanddate_TimeanddateAddToDate_Out:
