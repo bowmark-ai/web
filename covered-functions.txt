@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 157,115 sites, generated 2026-12-08.
+# Every website Bowmark covers and the functions it has: 157,112 sites, generated 2026-12-08.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -59258,7 +59258,6 @@ bna-brewing.myshopify.com	a9af6443
 bnb-fresh.myshopify.com	a9af6443
 bnbderma.com	4479a458
 bnbpickleball.com	da39a3ee
-bnbtobacco.com	4479a458
 bndshopmbym.myshopify.com	a9af6443
 bnet-tech.com	bb34c1bd
 bnetbazaar.com	bb34c1bd
@@ -62429,7 +62428,6 @@ cadb8n-11.myshopify.com	a9af6443
 caddbro.co.uk	bb34c1bd
 caddislife.com	37007769
 caddix.com	da39a3ee
-caddxfpv.com	4479a458
 caddysretail.myshopify.com	a9af6443
 cadeauplus.com	4479a458
 cadeaux-du-monde.myshopify.com	a9af6443
@@ -88059,7 +88057,6 @@ gsequestrian.com	4479a458
 gsf-promounts.eu	bb34c1bd
 gsg-custom-clothing.myshopify.com	a9af6443
 gsi-auto-group.myshopify.com	a9af6443
-gsioutdoors.com	4479a458
 gskeyae.com	bb34c1bd
 gsmart.pk	bb34c1bd
 gsmcfitnesslab.myshopify.com	a9af6443

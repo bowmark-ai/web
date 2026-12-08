@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 157,115 sites, generated 2026-12-08.
+# Every website Bowmark covers: 157,112 sites, generated 2026-12-08.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -44850,7 +44850,7 @@ admister.org	admister.org	2
 admitone.com.ar	admitone.com.ar	8
 admmerchbooth.myshopify.com	ADM Merch Store	10
 admon-machinery.myshopify.com	Admon Machinery	10
-admooh.com	admooh.com	10
+admooh.com	admooh.com	11
 admorelighting.com	AdMore Lighting Inc.	6
 admsport.com	admsport.com	14
 adnams.co.uk	adnams.co.uk	16
@@ -56221,7 +56221,6 @@ bna-brewing.myshopify.com	BNA Brewing	10
 bnb-fresh.myshopify.com	BNB Fresh	10
 bnbderma.com	bnbderma.com	14
 bnbpickleball.com	bnbpickleball.com	16
-bnbtobacco.com	bnbtobacco.com	14
 bndshopmbym.myshopify.com	BND Shop	10
 bnet-tech.com	BNET-TECH	6
 bnetbazaar.com	Online Bengali Book Store Buy Bengali Books and Others Item Bnetbazaar Online St	6
@@ -59392,7 +59391,6 @@ cadb8n-11.myshopify.com	Shyam Tattoo Care	10
 caddbro.co.uk	Caddbro	6
 caddislife.com	caddislife.com	16
 caddix.com	caddix.com	14
-caddxfpv.com	caddxfpv.com	14
 caddysretail.myshopify.com	Caddy's Retail	10
 cadeauplus.com	cadeauplus.com	14
 cadeaux-du-monde.myshopify.com	CADEAUX du MONDE	10
@@ -73532,7 +73530,7 @@ el-regalo-que-no-pedi.myshopify.com	el-regalo-que-no-pedi	10
 el-rey-court-shop.myshopify.com	El Rey Court Shop	10
 el-the-cook.myshopify.com	EL THE COOK®	10
 el-vino-3.myshopify.com	El Vino	10
-elaaf.com.pk	elaaf.com.pk	1
+elaaf.com.pk	elaaf.com.pk	14
 elaandearth.com.au	elaandearth.com.au	14
 elabbay.myshopify.com	eLabBay	10
 elaboratory.myshopify.com	The Medina Clinic	10
@@ -77738,7 +77736,7 @@ fettundschnell.com	Fett und Schnell	6
 feuilleshop.com	feuilleshop.com	16
 fevcse-rk.myshopify.com	Maddison Avenue	10
 fever-333.myshopify.com	Fever 333	10
-feverelectrics.com	feverelectrics.com	16
+feverelectrics.com	feverelectrics.com	1
 feversave.com	feversave.com	14
 few-of-a-kind-store.myshopify.com	Few of a Kind Store	10
 fewmoda.com	fewmoda.com	14
@@ -85022,7 +85020,6 @@ gsequestrian.com	gsequestrian.com	14
 gsf-promounts.eu	GSF Promounts EU	6
 gsg-custom-clothing.myshopify.com	CORNERVELO	10
 gsi-auto-group.myshopify.com	GSI Auto Group	10
-gsioutdoors.com	gsioutdoors.com	14
 gskeyae.com	Al-Najm Al-Thahabi	6
 gsmart.pk	Gsmart.Pk	6
 gsmcfitnesslab.myshopify.com	GSMC and FITNESS LAB	10
@@ -129853,7 +129850,7 @@ scratch-win.myshopify.com	scratch-win	10
 scratcher.io	scratcher.io	3
 scratchpad-publishing.myshopify.com	Scratchpad Publishing	10
 scratchpatch.co.za	Scratch Patch	6
-scratchrepaircar.co.uk	scratchrepaircar.co.uk	1
+scratchrepaircar.co.uk	scratchrepaircar.co.uk	14
 screamandwrithe.com	Scream & Writhe	6
 screaming-eagles-online-shop.myshopify.com	Screaming Eagles Online Shop	10
 screen-surgeons.myshopify.com	Screen Surgeons	10
@@ -130187,7 +130184,7 @@ secretserviceshop.myshopify.com	secret service fan shop	10
 secretskin.co.za	secretskin.co.za	16
 secretsocietyofbooks.com	Secret Society of Books	6
 secretspot.gr	SecretSpot	6
-secretstash.pk	secretstash.pk	14
+secretstash.pk	secretstash.pk	1
 secrettjewel.myshopify.com	Secrett Jewel Salon	10
 secretwish.in	secretwish.in	14
 section.store	section.store	44
@@ -146137,7 +146134,7 @@ torraslife.com	torraslife.com	14
 torrefaccion-mayor.myshopify.com	Torrefaccion Mayor	10
 torrelamx.myshopify.com	TORRELA Jewelry	10
 torrentialthrill.myshopify.com	TT Merch	10
-torresdelpaine.com	torresdelpaine.com	12
+torresdelpaine.com	torresdelpaine.com	9
 torresnovas.com	torresnovas.com	16
 torrinwilliams.myshopify.com	Torrin Williams	10
 torrow.net	torrow.net	5
@@ -151647,7 +151644,7 @@ voyabarefoot.com	voyabarefoot.com	14
 voyage-automation.myshopify.com	Voyage Automation	10
 voyage-swimwear.myshopify.com	Voyage Swimwear	10
 voyageeyewear.com	voyageeyewear.com	14
-voyageluggage.com	voyageluggage.com	16
+voyageluggage.com	voyageluggage.com	1
 voyager-les-yeux-fermes.myshopify.com	Voyager Les Yeux Fermés	10
 voyagerww.com	voyagerww.com	10
 voyagerx.com	voyagerx.com	10

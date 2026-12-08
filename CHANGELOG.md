@@ -7,6 +7,119 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.85.0 (2026-12-08)
+
+**Websites**
+
+- +5 websites, +56 functions, -82 websites, -1,024 functions. 157,112 websites and 1,575,742 functions in all.
+
+Added:
+
+- 4 websites, functions not listed yet:
+  - artizanjoyeria.com
+  - bibrave.com
+  - cochat.ai
+  - velitessport.com
+- remediumfarm.ro: `search_products`
+
+Changed:
+
+- timeanddate.com: added `getWeather`
+- chess.com: added `joinClub`
+- theatlantic.com: added `subscribeToNewsletter`
+
+Removed:
+
+- 54 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - americanclassicmotors.com
+  - ampedupmarine.com
+  - aussiepacific.com.au
+  - bnbtobacco.com
+  - bullringfabrics.co.uk
+  - buyhautesauce.com
+  - caddxfpv.com
+  - chilewich.com
+  - chitaliving.com
+  - coldcutsmerch.com
+  - crowdmade.com
+  - darkness.com.br
+  - dolitashoes.com
+  - earthwiseseed.com
+  - elationlighting.com
+  - f-minami.com
+  - firgelliauto.com
+  - freecultr.com
+  - gaastrastore.com
+  - garmont.com
+  - giannabellucci.com
+  - gsioutdoors.com
+  - harpercollins.com.au
+  - hultafors.com
+  - hummel.es
+  - hydratis.co
+  - josiemaran.com
+  - jovianarchive.com
+  - kailasgear.com
+  - luminancemilano.com
+  - lynchcreekwreaths.com
+  - myperfumeshop.com.au
+  - nexfoto.com
+  - obsidia-tcg.store
+  - oliverandblake.com
+  - onassiskrown.com
+  - otozen.net
+  - pospaper.com
+  - presentgivers.com
+  - redwoodskin.com
+  - robbiewilliams.com
+  - seadwelling.com
+  - semcostura.com
+  - shilist.com
+  - shopcapcity.com
+  - snorgtees.com
+  - solarmars.de
+  - songmics.de
+  - suspensionmoto.com
+  - thewutangclan.com
+  - trakracer.eu
+  - vetnique.com
+  - wigyy.com
+  - yogamatters.com
+- 15 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - alignerco.com
+  - atome3d.com
+  - bestperfume.store
+  - blenko.com
+  - cognitive-surplus.com
+  - dartscorner.co.uk
+  - evolt.eu
+  - glamaholiclifestyle.com
+  - herveleger.com
+  - marlasfashions.com
+  - minuman.com
+  - palomawool.com
+  - piercedco.com
+  - robertmondaviwinery.com
+  - sundayafternoons.com
+- 7 websites, each with `search_shop_policies_and_faqs`:
+  - auxito.com
+  - commonthreadco.com
+  - empress-clothing.com
+  - little-kingdom.uk
+  - nebuleusebijoux.com
+  - pioneerminisplit.com
+  - tistaminis.com
+- 3 websites, functions not listed yet:
+  - blisshre.com
+  - elcontainer.cl
+  - ettebiz.com
+- 2 websites, each with `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`:
+  - buchhandlung-otz.ch
+  - frionline.com.br
+- qicaiye.com: `testcheckoutmcp20250101`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.84.0 (2026-12-08)
 
 **Websites**
