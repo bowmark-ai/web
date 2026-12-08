@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 92afa6660275a4a5f736414f6f7390ddf745159042cea358be4199c12c4ba894
-// 103 capabilities, 1121 providers, 7145 typed functions, 20 refused.
+// Manifest version: 353916e9288319dc4c7b048aec255139b03612bbb608d884b149231833446b16
+// 103 capabilities, 1121 providers, 7146 typed functions, 20 refused.
 // 122,178 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -34813,6 +34813,12 @@ interface chess_comTeamPlayer {
    * public API.
    */
   interface Unit {
+    /**
+     * Joins a Chess.com club by its URL slug from the signed-in caller's account; needs a saved
+     * sign-in.
+     */
+    joinClub(args: chess_comClubArgs, opts?: ConnectionOption): Promise<{ club: string; clubId: string; joined: boolean; status: number }>;
+
     /**
      * Lists the signed-in caller's Chess.com message threads with their links; needs a saved
      * sign-in.

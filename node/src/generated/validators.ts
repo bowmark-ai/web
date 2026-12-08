@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 92afa6660275a4a5f736414f6f7390ddf745159042cea358be4199c12c4ba894
-// 7117 checked, 20 unchecked.
+// Manifest version: 353916e9288319dc4c7b048aec255139b03612bbb608d884b149231833446b16
+// 7118 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "92afa6660275a4a5f736414f6f7390ddf745159042cea358be4199c12c4ba894",
+  "version": "353916e9288319dc4c7b048aec255139b03612bbb608d884b149231833446b16",
   "units": {
     "address_validation": {
       "defs": {
@@ -45054,6 +45054,32 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "joinClub": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "chess_comClubArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "listMyMessages": [
           {
             "name": "opts",
@@ -45359,6 +45385,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
+        "joinClub": "ef7575390a0f0227",
         "listMyMessages": "705fda457fdc782b",
         "listMyFriends": "ce3b23fa0e191a52",
         "getMyProfile": "7714ef5ea0b8a261",

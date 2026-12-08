@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 92afa6660275a4a5f736414f6f7390ddf745159042cea358be4199c12c4ba894
-# 103 capabilities, 1121 providers, 7117 typed functions, 20 refused.
+# Manifest version: 353916e9288319dc4c7b048aec255139b03612bbb608d884b149231833446b16
+# 103 capabilities, 1121 providers, 7118 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -22052,6 +22052,15 @@ class Prv_chesmar_ChesmarQuickMoveInHome_Out(TypedDict):
     garage: str | None
     url: str
 
+class Prv_chess_com_chess_comClubArgs_In(TypedDict):
+    club: str
+
+class Prv_chess_com_joinClub_return_Out(TypedDict):
+    club: str
+    clubId: str
+    joined: bool
+    status: float
+
 class Prv_chess_com_listMyMessages_return_Out(TypedDict):
     threads: list[Prv_chess_com_listMyMessages_return_Out_threads_item_Out]
     total: float
@@ -22164,9 +22173,6 @@ class Prv_chess_com_chess_comClubMembers_Out_totals_Out(TypedDict):
     weekly: float
     monthly: float
     allTime: float
-
-class Prv_chess_com_chess_comClubArgs_In(TypedDict):
-    club: str
 
 class Prv_chess_com_chess_comClubMatches_Out(TypedDict):
     finished: list[Prv_chess_com_chess_comClubMatch_Out]
@@ -123031,6 +123037,11 @@ class Prv_chess_com(Protocol):
     PGN, clubs, tournaments, team matches, leaderboards and the daily puzzle, mostly from
     its keyless public API.
     """
+
+    async def joinClub(self, args: Prv_chess_com_chess_comClubArgs_In, opts: ConnectionOption | None = None, /) -> Prv_chess_com_joinClub_return_Out:
+        """Joins a Chess.com club by its URL slug from the signed-in caller's account; needs a
+        saved sign-in.
+        """
 
     async def listMyMessages(self, opts: ConnectionOption | None = None, /) -> Prv_chess_com_listMyMessages_return_Out:
         """Lists the signed-in caller's Chess.com message threads with their links; needs a saved
