@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,712 sites, generated 2026-12-09.
+# Every website Bowmark covers: 167,706 sites, generated 2026-12-09.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -53779,7 +53779,6 @@ bathmatedirect.com	Bathmate	22
 bathroom-cladding-centre.myshopify.com	Decor Walls & Flooring	10
 bathroom.co.za	Bathroom	4
 bathroombuildersuk.co.uk	Bathroombuildersuk	4
-bathroomsalesdirect.com.au	bathroomsalesdirect.com.au	14
 bathroomstore.co.za	Bathroom Shop	6
 bathshack.com	Bathshack	22
 bathshed.co.uk	Bathshed	6
@@ -59922,7 +59921,6 @@ build-station.com	build-station.com	16
 build-your-jacket.myshopify.com	Build Your Jacket	10
 build-your-own-box.myshopify.com	Build your own box	8
 build4less.co.uk	Build4less	22
-buildabear.com.au	buildabear.com.au	14
 buildabear.de	Build-A-Bear Workshop	24
 buildabear.no	buildabear.no	16
 buildabridle.com	Build a Bridle	6
@@ -60065,7 +60063,6 @@ bullybillows.eu	bullybillows.eu	14
 bullyboard.com	BullyBoard	6
 bullypulpitgames.com	bullypulpitgames.com	14
 bullysticks.ca	BullySticks.ca	6
-bultex99.com	bultex99.com	14
 bulwer-lytton.com	bulwer-lytton.com	10
 buly1803.com	buly1803.com	1
 buly1803.jp	buly1803.jp	14
@@ -66187,7 +66184,7 @@ coinguide.com	Guidance Corporation	6
 coinmarketcal.com	coinmarketcal.com	7
 coinmarketcap.com	CoinMarketCap	25
 coinotag.com	coinotag.com	15
-coinpaprika.com	coinpaprika.com	31
+coinpaprika.com	coinpaprika.com	29
 coinraritiesonline.com	Coin Rarities Online	6
 coinrush.store	coinrush.store	14
 coinsfolder.com	Coinsfolder	6
@@ -79078,7 +79075,6 @@ ewazbaraszewska.myshopify.com	ewazbaraszewska	10
 ewent-eminent.com	ewent-eminent.com	14
 ewesta.myshopify.com	eWesta	10
 ewf4vz-3j.myshopify.com	LANSEE BEAUTY	10
-ewheel.es	ewheel.es	14
 ewi-marketplace.myshopify.com	Our Village Gallery	10
 ewi-products.myshopify.com	EWI Products	10
 ewine.cl	ewine.cl	14
@@ -80982,7 +80978,6 @@ fetchllc.myshopify.com	Fetch	10
 fetchnbuy.in	fetchnbuy.in	1
 fetchshop.co.uk	fetchshop.co.uk	16
 fete-des-vendanges.ch	Fete-des-vendanges	4
-fete.com	fete.com	14
 fether.app	Fether Website	22
 fethiyetupludalismerkezi.com	fethiyetupludalismerkezi.com	10
 fethiyetupludalisturu.com	fethiyetupludalisturu.com	10
@@ -93067,7 +93062,6 @@ horden.ee	Horden.ee	10
 horeca-hotels-restaurants-caterers.myshopify.com	Growers Pay	10
 horecacentrumbrabant.com	Horecacentrum Brabant	6
 horecahut.ae	Horeca Hut	6
-horecazon.com	horecazon.com	14
 horefood.com	Horefood	4
 horekmalbd.com	Horekmal BD	6
 horelli.com	horelli.com	1
@@ -138209,7 +138203,7 @@ scrubdaddymx.myshopify.com	scrubdaddymx	10
 scrubsy.co.in	scrubsy.co.in	14
 scrumbles.co.uk	scrumbles.co.uk	14
 scrumptious-wicks.myshopify.com	Scrumptious Wicks	10
-scrums.com	scrums.com	2
+scrums.com	scrums.com	3
 scrunchybowsindia.com	scrunchybowsindia.com	14
 scruples-haircare-professional-salon-products.myshopify.com	Scruples Haircare Professional Salon Products	10
 scruz-ucrs.myshopify.com	MendKare Shop	10
@@ -154995,7 +154989,6 @@ titan-international-knive.myshopify.com	Titan International Knives	10
 titan-one.myshopify.com	Titan One	10
 titan-retention.myshopify.com	Titan Retention	10
 titan-turbo-service.myshopify.com	Titan Turbo Service	10
-titan.com.pa	titan.com.pa	14
 titan.exchange	titan.exchange	3
 titan.fitness	titan.fitness	14
 titan13toy.com	titan13toy.com	14
@@ -167069,6 +167062,7 @@ zeitgeisty-bio.myshopify.com	Shop zeitgeistY Bio-Permakulturhof	10
 zeitloschoen.de	zeitloschoen.de	16
 zeitloseliebe.de	zeitloseliebe.de	1
 zeitro.com	zeitro.com	5
+zeitstrom.com	zeitstrom.com	8
 zekescoffeemerchandise.myshopify.com	Zeke's Coffee	10
 zekeyou.myshopify.com	ZekeYou	10
 zekreation.myshopify.com	Ze'Kreation	10

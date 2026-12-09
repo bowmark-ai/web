@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,712 sites, generated 2026-12-09.
+# Every website Bowmark covers and the functions it has: 167,706 sites, generated 2026-12-09.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -56811,7 +56811,6 @@ bathmatedirect.com	a7746365
 bathroom-cladding-centre.myshopify.com	a9af6443
 bathroom.co.za	05a9bb9e
 bathroombuildersuk.co.uk	05a9bb9e
-bathroomsalesdirect.com.au	4479a458
 bathroomstore.co.za	bb34c1bd
 bathshack.com	fc552df4
 bathshed.co.uk	bb34c1bd
@@ -62954,7 +62953,6 @@ build-station.com	fde950fe
 build-your-jacket.myshopify.com	a9af6443
 build-your-own-box.myshopify.com	61e64875
 build4less.co.uk	a7746365
-buildabear.com.au	4479a458
 buildabear.de	e7b8b954
 buildabear.no	da39a3ee
 buildabridle.com	bb34c1bd
@@ -63097,7 +63095,6 @@ bullybillows.eu	4479a458
 bullyboard.com	bb34c1bd
 bullypulpitgames.com	da39a3ee
 bullysticks.ca	bb34c1bd
-bultex99.com	4479a458
 bulwer-lytton.com	685e74a3
 buly1803.com	8b50d914
 buly1803.jp	4479a458
@@ -82110,7 +82107,6 @@ ewazbaraszewska.myshopify.com	a9af6443
 ewent-eminent.com	da39a3ee
 ewesta.myshopify.com	a9af6443
 ewf4vz-3j.myshopify.com	a9af6443
-ewheel.es	4479a458
 ewi-marketplace.myshopify.com	a9af6443
 ewi-products.myshopify.com	a9af6443
 ewine.cl	da39a3ee
@@ -84014,7 +84010,6 @@ fetchllc.myshopify.com	a9af6443
 fetchnbuy.in	4479a458
 fetchshop.co.uk	da39a3ee
 fete-des-vendanges.ch	05a9bb9e
-fete.com	4479a458
 fether.app	a7746365
 fethiyetupludalismerkezi.com	da39a3ee
 fethiyetupludalisturu.com	da39a3ee
@@ -96099,7 +96094,6 @@ horden.ee	a9af6443
 horeca-hotels-restaurants-caterers.myshopify.com	a9af6443
 horecacentrumbrabant.com	bb34c1bd
 horecahut.ae	bb34c1bd
-horecazon.com	4479a458
 horefood.com	05a9bb9e
 horekmalbd.com	bb34c1bd
 horelli.com	e029e283
@@ -158027,7 +158021,6 @@ titan-international-knive.myshopify.com	a9af6443
 titan-one.myshopify.com	a9af6443
 titan-retention.myshopify.com	a9af6443
 titan-turbo-service.myshopify.com	a9af6443
-titan.com.pa	4479a458
 titan.exchange	80ff9fbc
 titan.fitness	4479a458
 titan13toy.com	4479a458
@@ -170101,6 +170094,7 @@ zeitgeisty-bio.myshopify.com	a9af6443
 zeitloschoen.de	37007769
 zeitloseliebe.de	e029e283
 zeitro.com	da39a3ee
+zeitstrom.com	da39a3ee
 zekescoffeemerchandise.myshopify.com	a9af6443
 zekeyou.myshopify.com	a9af6443
 zekreation.myshopify.com	a9af6443
