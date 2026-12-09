@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,319 sites, generated 2026-12-09.
+# Every website Bowmark covers and the functions it has: 167,320 sites, generated 2026-12-09.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -54820,6 +54820,7 @@ authorcaseymorales.myshopify.com	a9af6443
 authorcrimsonsyn.myshopify.com	a9af6443
 authorharkermcnair.myshopify.com	a9af6443
 authorized.by	22e4a64a
+authorizedtooloutlet.com	da39a3ee
 authorjones.myshopify.com	a9af6443
 authorljshen.myshopify.com	a9af6443
 authormariejames.myshopify.com	a9af6443
@@ -75633,6 +75634,7 @@ discounttoday.net	bb34c1bd
 discountyard-store.myshopify.com	61e64875
 discourseblog.myshopify.com	a9af6443
 discover.com	ad4bd641
+discovercars.com	da39a3ee
 discoverchania.gr	bb34c1bd
 discoveringdecor.eu	05a9bb9e
 discoveringegypt.com	05a9bb9e
@@ -84008,7 +84010,6 @@ fibre-4004.myshopify.com	a9af6443
 fibrebox.myshopify.com	a9af6443
 fibreglassroofingkits.co.uk	bb34c1bd
 fibreglast.com	b1550f0a
-fibremood.com	4479a458
 fibrenew.com	05a9bb9e
 fibromine-de.myshopify.com	61e64875
 fibropool.myshopify.com	a9af6443
@@ -106159,7 +106160,6 @@ l-l-design-by-two-chicks.myshopify.com	a9af6443
 l-l-hawaiian-barbecue.myshopify.com	a9af6443
 l-lab-club.myshopify.com	a9af6443
 l-m-engines.myshopify.com	a9af6443
-l-objet.com	37007769
 l-r-g.com	4479a458
 l-t.de	4479a458
 l-tomlinson-us.myshopify.com	a9af6443
@@ -128631,7 +128631,6 @@ pennyandivy.com	bb34c1bd
 pennyandpearldesign.myshopify.com	a9af6443
 pennydellpuzzles.com	05a9bb9e
 pennylanepublishing.myshopify.com	a9af6443
-pennylinn.com	37007769
 pennyrichardson.co.uk	bb34c1bd
 pennythomsonworks.myshopify.com	a9af6443
 penrite-hattah-desert-race-official-merchandise.myshopify.com	a9af6443
@@ -130738,6 +130737,7 @@ podt-rexstore.myshopify.com	a9af6443
 podtrait.myshopify.com	61e64875
 podunkliving.com	bb34c1bd
 podvibe.ae	bb34c1bd
+podwise.ai	da39a3ee
 poedagar.store	05a9bb9e
 poedagareco.com	da39a3ee
 poesispayne.myshopify.com	a9af6443
@@ -139379,6 +139379,7 @@ saintpaulsicons.com	bb34c1bd
 saintpeterthealeut.myshopify.com	a9af6443
 saintroastery.ro	bb34c1bd
 saints-of-saturn-shop.myshopify.com	a9af6443
+saintsass.com	da39a3ee
 saintsbepraised.myshopify.com	a9af6443
 saintschurch.myshopify.com	a9af6443
 saintsfair.myshopify.com	a9af6443

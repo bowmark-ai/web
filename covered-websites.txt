@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,319 sites, generated 2026-12-09.
+# Every website Bowmark covers: 167,320 sites, generated 2026-12-09.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -51794,6 +51794,7 @@ authorcaseymorales.myshopify.com	The Mangrove by Author Casey Morales	10
 authorcrimsonsyn.myshopify.com	Author Crimson Syn	10
 authorharkermcnair.myshopify.com	Harker McNair	10
 authorized.by	authorized.by	7
+authorizedtooloutlet.com	authorizedtooloutlet.com	1
 authorjones.myshopify.com	Milah Gold Collection	10
 authorljshen.myshopify.com	My Store	10
 authormariejames.myshopify.com	Author Marie James	10
@@ -72607,6 +72608,7 @@ discounttoday.net	DiscountToday Brand	6
 discountyard-store.myshopify.com	DiscountYard	8
 discourseblog.myshopify.com	Discourse Blog	10
 discover.com	Discover	3
+discovercars.com	discovercars.com	2
 discoverchania.gr	Discoverchania.gr	6
 discoveringdecor.eu	Discoveringdecor	4
 discoveringegypt.com	Discoveringegypt	4
@@ -80982,7 +80984,6 @@ fibre-4004.myshopify.com	All Points North Publications	10
 fibrebox.myshopify.com	Fibre Box Association	10
 fibreglassroofingkits.co.uk	Composite Roof Supplies GRP - Fibreglass Roofing Kits UK	6
 fibreglast.com	Fibre Glast	24
-fibremood.com	fibremood.com	14
 fibrenew.com	Fibrenew	4
 fibromine-de.myshopify.com	Fibromine DE	8
 fibropool.myshopify.com	FibroPool	10
@@ -103133,7 +103134,6 @@ l-l-design-by-two-chicks.myshopify.com	L&L Design By Two Chicks	10
 l-l-hawaiian-barbecue.myshopify.com	L & L Hawaiian Barbecue	10
 l-lab-club.myshopify.com	L LAB CLUB	10
 l-m-engines.myshopify.com	L&M Engines	10
-l-objet.com	l-objet.com	16
 l-r-g.com	l-r-g.com	14
 l-t.de	l-t.de	14
 l-tomlinson-us.myshopify.com	Louis Tomlinson US Store	10
@@ -125605,7 +125605,6 @@ pennyandivy.com	Penny & Ivy	6
 pennyandpearldesign.myshopify.com	Penny & Pearl Design	10
 pennydellpuzzles.com	Pennydellpuzzles	4
 pennylanepublishing.myshopify.com	Penny Lane Fine Art & Licensing	10
-pennylinn.com	pennylinn.com	16
 pennyrichardson.co.uk	Pet Portraits Paintings Picture Framing	6
 pennythomsonworks.myshopify.com	pennythomsonworks	10
 penrite-hattah-desert-race-official-merchandise.myshopify.com	Millewa Quarries Hattah Desert Race Official Merchandise	10
@@ -127712,6 +127711,7 @@ podt-rexstore.myshopify.com	DiverBubbles	10
 podtrait.myshopify.com	PODTRAIT	8
 podunkliving.com	Podunk Living	6
 podvibe.ae	PodVibe	6
+podwise.ai	podwise.ai	40
 poedagar.store	Poedagar	4
 poedagareco.com	poedagareco.com	14
 poesispayne.myshopify.com	Poesis	10
@@ -136353,6 +136353,7 @@ saintpaulsicons.com	Saint Paul's Icons	6
 saintpeterthealeut.myshopify.com	St. Peter the Aleut	10
 saintroastery.ro	Saint Roastery	6
 saints-of-saturn-shop.myshopify.com	Saints of Saturn Shop	10
+saintsass.com	saintsass.com	14
 saintsbepraised.myshopify.com	SaintsBePraised	10
 saintschurch.myshopify.com	Saints Church	10
 saintsfair.myshopify.com	Saints Fair	10
