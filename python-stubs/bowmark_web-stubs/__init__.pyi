@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 451240b6698f234f0c8180df8b4798fd527f786b05a34732529993a8b7590a70
+# Manifest version: 0efde02b43d7587401c8bf42fecce23ef87269b81af5ac0299e23cb254db73f1
 # 103 capabilities, 1127 providers, 7171 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -59236,6 +59236,15 @@ class Prv_linkedin_LinkedinPost_Out(TypedDict):
     postedDate: str | None
     likeCount: float | None
     commentCount: float | None
+
+class Prv_linkedin_listMemberPosts_profileUrlOrSlug_u1_In(TypedDict):
+    profile: str
+    count: NotRequired[float]
+
+class Prv_linkedin_LinkedinMemberPostList_Out(TypedDict):
+    posts: list[Prv_linkedin_LinkedinPost_Out]
+    readAs: Literal["anonymous"] | Literal["signed-in"]
+    warnings: list[str]
 
 class Prv_linkedin_LinkedinJobPosting_Out(TypedDict):
     id: str
@@ -142005,18 +142014,14 @@ class Prv_linkedin(Protocol):
         `getCompany` is what throws if the page itself does not render.
         """
 
-    async def listMemberPosts(self, profileUrlOrSlug: str, /) -> list[Prv_linkedin_LinkedinPost_Out]:
-        """Lists a member's own recent posts and reposts, as LinkedIn itself samples them on their
-        public profile page — each with its text, when it was published and the post URL that
-        `getPost` takes. The door to what a person has been saying; `getPost` alone needs an id
-        you already hold. Takes the profile URL (https://www.linkedin.com/in/williamhgates/) or
-        the bare slug ("williamhgates"). THIS IS A SAMPLE, NOT A FEED, the SAME shape
-        `listCompanyPosts` samples on a company page: no paging, no guarantee of completeness,
-        and `imageUrl`/`videoUrl`/`commentCount` always null — call `getPost` with a row's `id`
-        for the full post. Pulse long-form articles are excluded; see `getArticle`. Throws,
-        naming the wall, when LinkedIn refuses every anonymous read of this member — the same
-        per-member wall `getProfile` hits — rather than returning an empty list, which would
-        read as "this member has never posted".
+    async def listMemberPosts(self, profileUrlOrSlug: str | Prv_linkedin_listMemberPosts_profileUrlOrSlug_u1_In, /) -> Prv_linkedin_LinkedinMemberPostList_Out:
+        """Lists a member's own recent posts and reposts, with each post's text, publication time
+        and URL. Takes a profile URL or slug, or `{ profile, count }` to request up to 100
+        posts. The result includes `readAs` (`anonymous` or `signed-in`) and warnings when
+        LinkedIn returns fewer posts than requested. Anonymous reads use the public profile
+        sample; when that page is walled and the caller has a live LinkedIn sign-in, the
+        provider reads and pages the member's own updates endpoint instead. Pulse long-form
+        articles are excluded; see `getArticle`.
         """
 
     async def getJob(self, url: str, /) -> Prv_linkedin_LinkedinJobPosting_Out:
