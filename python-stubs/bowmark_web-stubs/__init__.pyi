@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 9d196d03f31a38220aff56faffff1fbe54a37b4b302a6a2bd63b3f551d373dc0
-# 103 capabilities, 1128 providers, 7172 typed functions, 20 refused.
+# Manifest version: 803a6b9c42cb14859715698f2b568519ff6704003361cf91429afb5469a5d489
+# 103 capabilities, 1128 providers, 7173 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -76975,6 +76975,34 @@ class Prv_producthunt_producthuntLaunch_Out(TypedDict):
     publishedAt: str | None
     updatedAt: str | None
 
+class Prv_producthunt_ListProductLaunchesArgs_In(TypedDict):
+    product: str
+    domain: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_producthunt_producthuntProductLaunches_Out(TypedDict):
+    product: Prv_producthunt_producthuntProductInfo_Out
+    launches: list[Prv_producthunt_producthuntProductLaunch_Out]
+    warnings: list[str]
+
+class Prv_producthunt_producthuntProductInfo_Out(TypedDict):
+    slug: str
+    name: str
+    tagline: str | None
+    url: str
+    websiteUrl: str | None
+    websiteDomain: str | None
+
+class Prv_producthunt_producthuntProductLaunch_Out(TypedDict):
+    id: str
+    name: str
+    tagline: str
+    url: str
+    launchedAt: str | None
+    commentsCount: float | None
+    dailyRank: float | None
+    weeklyRank: float | None
+
 class Prv_progressive_ProgressiveAgentQuery_In(TypedDict):
     zip: str
     product: NotRequired[Literal["auto"] | Literal["auto-snapshot"] | Literal["atv"] | Literal["boat"] | Literal["commercial-auto"] | Literal["commercial-truck"] | Literal["condo"] | Literal["dirt-bike"] | Literal["golf-cart"] | Literal["home"] | Literal["manufactured-home"] | Literal["moped"] | Literal["motorcycle"] | Literal["renters"] | Literal["rv"] | Literal["sand-and-gravel"] | Literal["segway"] | Literal["snowmobile"] | Literal["tow-truck"] | Literal["umbrella"]]
@@ -151278,7 +151306,8 @@ class Prv_printful(Protocol):
 
 class Prv_producthunt(Protocol):
     """Product Hunt — the latest product launches (name, tagline, Product Hunt page, website
-    link, hunter, launch time), optionally filtered by keyword.
+    link, hunter, launch time), optionally filtered by keyword, and one product's own launch
+    history with dates, comment counts and ranks.
     """
 
     async def listLaunches(self, args: Prv_producthunt_ListLaunchesArgs_In | None = None, /) -> list[Prv_producthunt_producthuntLaunch_Out]:
@@ -151286,7 +151315,18 @@ class Prv_producthunt(Protocol):
         Hunt's own Atom feed): each with `name`, `tagline`, `url` (its Product Hunt page),
         `websiteUrl`, `hunter` and `publishedAt`. Optional `query` keeps only launches whose
         name or tagline contains every word; `limit` caps the count. Vote and comment counts are
-        NOT in the feed and are not returned.
+        NOT in the feed and are not returned. Only recent launches across ALL products: for one
+        company's own launch history use `listProductLaunches`.
+        """
+
+    async def listProductLaunches(self, args: Prv_producthunt_ListProductLaunchesArgs_In, /) -> Prv_producthunt_producthuntProductLaunches_Out:
+        """Lists every launch of ONE Product Hunt product (a company's own launch history), newest
+        first: `{ product: { slug, name, tagline, url, websiteUrl, websiteDomain }, launches: [{
+        id, name, tagline, url, launchedAt, commentsCount, dailyRank, weeklyRank }], warnings
+        }`. `product` is the Product Hunt slug or its producthunt.com/products/<slug> URL. Slugs
+        are not company names (clay.com is `clay-6`; `clay-2` is a crypto wallet), so pass the
+        company's `domain` and check `product.websiteDomain`: a mismatch adds a warning. An
+        unknown slug throws a caller-fixable error.
         """
 
 class Prv_progressive(Protocol):

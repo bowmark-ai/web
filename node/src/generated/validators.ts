@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 9d196d03f31a38220aff56faffff1fbe54a37b4b302a6a2bd63b3f551d373dc0
-// 7172 checked, 20 unchecked.
+// Manifest version: 803a6b9c42cb14859715698f2b568519ff6704003361cf91429afb5469a5d489
+// 7173 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "9d196d03f31a38220aff56faffff1fbe54a37b4b302a6a2bd63b3f551d373dc0",
+  "version": "803a6b9c42cb14859715698f2b568519ff6704003361cf91429afb5469a5d489",
   "units": {
     "address_validation": {
       "defs": {
@@ -166570,6 +166570,32 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "ListProductLaunchesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "product",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "domain",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -166582,10 +166608,21 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": true
           }
+        ],
+        "listProductLaunches": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListProductLaunchesArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "listLaunches": "231ff63956b9dd28"
+        "listLaunches": "b201e1f5c6edaca3",
+        "listProductLaunches": "655b16e93b6accbb"
       }
     },
     "providers.progressive": {

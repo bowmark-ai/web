@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 9d196d03f31a38220aff56faffff1fbe54a37b4b302a6a2bd63b3f551d373dc0
-// 103 capabilities, 1128 providers, 7200 typed functions, 20 refused.
+// Manifest version: 803a6b9c42cb14859715698f2b568519ff6704003361cf91429afb5469a5d489
+// 103 capabilities, 1128 providers, 7201 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -117697,9 +117697,42 @@ interface ListLaunchesArgs {
   limit?: number;
 }
 
+interface producthuntProductLaunch {
+  id: string;
+  name: string;
+  tagline: string;
+  url: string;
+  launchedAt: string | null;
+  commentsCount: number | null;
+  dailyRank: number | null;
+  weeklyRank: number | null;
+}
+
+interface producthuntProductInfo {
+  slug: string;
+  name: string;
+  tagline: string | null;
+  url: string;
+  websiteUrl: string | null;
+  websiteDomain: string | null;
+}
+
+interface producthuntProductLaunches {
+  product: producthuntProductInfo;
+  launches: producthuntProductLaunch[];
+  warnings: string[];
+}
+
+interface ListProductLaunchesArgs {
+  product: string;
+  domain?: string;
+  limit?: number;
+}
+
   /**
    * Product Hunt — the latest product launches (name, tagline, Product Hunt page, website link,
-   * hunter, launch time), optionally filtered by keyword.
+   * hunter, launch time), optionally filtered by keyword, and one product's own launch history
+   * with dates, comment counts and ranks.
    */
   interface Unit {
     /**
@@ -117707,9 +117740,21 @@ interface ListLaunchesArgs {
      * own Atom feed): each with `name`, `tagline`, `url` (its Product Hunt page), `websiteUrl`,
      * `hunter` and `publishedAt`. Optional `query` keeps only launches whose name or tagline
      * contains every word; `limit` caps the count. Vote and comment counts are NOT in the feed and
-     * are not returned.
+     * are not returned. Only recent launches across ALL products: for one company's own launch
+     * history use `listProductLaunches`.
      */
     listLaunches(args?: ListLaunchesArgs): Promise<producthuntLaunch[]>;
+
+    /**
+     * Lists every launch of ONE Product Hunt product (a company's own launch history), newest
+     * first: `{ product: { slug, name, tagline, url, websiteUrl, websiteDomain }, launches: [{ id,
+     * name, tagline, url, launchedAt, commentsCount, dailyRank, weeklyRank }], warnings }`.
+     * `product` is the Product Hunt slug or its producthunt.com/products/<slug> URL. Slugs are not
+     * company names (clay.com is `clay-6`; `clay-2` is a crypto wallet), so pass the company's
+     * `domain` and check `product.websiteDomain`: a mismatch adds a warning. An unknown slug
+     * throws a caller-fixable error.
+     */
+    listProductLaunches(args: ListProductLaunchesArgs): Promise<producthuntProductLaunches>;
   }
 }
 
