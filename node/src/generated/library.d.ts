@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 803a6b9c42cb14859715698f2b568519ff6704003361cf91429afb5469a5d489
-// 103 capabilities, 1128 providers, 7201 typed functions, 20 refused.
+// Manifest version: ca62055b40fc10c49e465e8b7d41baec71c1f98c6e0445788468069b6d83b59c
+// 103 capabilities, 1136 providers, 7217 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -3329,7 +3329,7 @@ interface CompanyJob {
   id: string | null;
   shift: string[]; // shifts the title or department names: "day" | "night" | "evening" | "rotating" | "weekend" | "prn" | "part-time"; [] when none
   requiresAccountToApply: boolean | null; // true for Workday and Taleo apply links; null when the posting does not say, never false
-  source: string; // which ATS: "greenhouse" | "lever" | "ashby" | "workable" | "smartrecruiters" | "recruitee" | "workday" | "teamtailor" | "bamboohr" | "rippling" | "personio" | "breezyhq" | "phenom" | "taleo" | "icims" | "oracle_recruiting" | "jibe" | "healthcaresource" | "radancy" | "infor_cloudsuite" | "ukg_recruiting"
+  source: string; // which ATS: "greenhouse" | "lever" | "ashby" | "workable" | "smartrecruiters" | "recruitee" | "workday" | "teamtailor" | "bamboohr" | "rippling" | "personio" | "breezyhq" | "phenom" | "taleo" | "icims" | "oracle_recruiting" | "jibe" | "healthcaresource" | "radancy" | "infor_cloudsuite" | "ukg_recruiting" | "applicantpro" | "paycom" | "dayforce" | "adp_recruiting"
 }
 
 interface CompanyJobsResult {
@@ -9671,6 +9671,68 @@ interface AdoramaCategory {
      * sitemap.
      */
     listCategories(): Promise<AdoramaCategory[]>;
+  }
+}
+
+declare namespace BowmarkProvider_adp_recruiting {
+  // ── ADP career sites (Workforce Now and Recruiting Management) — the unit's own declarations, verbatim ──
+interface AdpRecruitingJob {
+  id: string; // ADP's own id for the requisition
+  requisitionId: string | null; // the employer's requisition number
+  title: string;
+  facilityName: string | null; // the location name the site gives the posting, e.g. "Greenville"
+  companyName: string | null; // the employer, when the site names it (MyJobs sites do)
+  location: string | null; // e.g. "Aitkin, MN"
+  address: string | null; // street, city, state and zip, as given
+  city: string | null;
+  state: string | null;
+  zip: string | null;
+  shift: string | null; // the posting's shift field ("Day", "Evening"), else a word in its title
+  employmentType: string | null; // "Full Time", "Part-time", "PRN", as the site writes it
+  payMin: number | null;
+  payMax: number | null;
+  payUnit: string | null; // "Hourly", "hour", "Salary", as the site writes it
+  payCurrency: string | null;
+  payText: string | null; // the pay as the site writes it, e.g. "19.15 to 22.50 (USD) Hourly"
+  postedAt: string | null; // ISO day, e.g. "2026-12-08"
+  url: string; // the posting's own page
+  applyUrl: string; // where applying starts (the posting page)
+}
+
+interface AdpRecruitingBoard {
+  boardUrl: string; // the career site's own page
+  platform: "workforcenow" | "myjobs"; // Workforce Now Career Center or ADP Recruiting Management (MyJobs)
+  companyName: string | null;
+  total: number; // jobs the site holds, before `query` filtered titles
+  jobs: AdpRecruitingJob[];
+  warnings: string[];
+}
+
+interface AdpRecruitingListOptions {
+  query?: string; // keeps jobs whose title has every word; ADP has no keyword search
+  maxJobs?: number; // default 200, at most 1000
+}
+
+  /**
+   * Open jobs on an employer's ADP career site — an ADP Workforce Now Career Center
+   * (workforcenow.adp.com/…/recruitment.html?cid={guid}, e.g. Riverwood Healthcare Center,
+   * Wagoner Community Hospital) or an ADP Recruiting Management site (myjobs.adp.com/{site},
+   * e.g. Hunt Regional Healthcare, Mountain Health Network) — title, requisition id, facility,
+   * address, city/state/zip, shift, full/part time, pay range and unit, posted day and posting
+   * link, live off the site's own public JSON.
+   */
+  interface Unit {
+    /**
+     * Open jobs on one ADP career site, live, until `maxJobs` (default 200, at most 1000).
+     * `company` is the career-site URL: a Workforce Now Career Center link
+     * ("https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=a7d85d0d-fc6b-44ce-9b96-3bcf63b801e7";
+     * a link with &jobId= works too) or a MyJobs link
+     * ("https://myjobs.adp.com/huntregional/cx/job-listing"). `query` keeps jobs whose title has
+     * every word (ADP's APIs have no keyword search). `total` is the site's own count before that
+     * filter; an empty site is zero jobs, not an error. Errors start with a code word: not_found,
+     * rate_limited, captcha_gate, login_required, source_down, schema_drift.
+     */
+    listJobs(company: string, options: AdpRecruitingListOptions): Promise<AdpRecruitingBoard>;
   }
 }
 
@@ -16072,6 +16134,68 @@ interface AppleRemoveFromBagResult {
      * output and the CSRF token from the bag page's meta tag. Returns success confirmation.
      */
     removeFromBag(request: AppleRemoveFromBagRequest): Promise<AppleRemoveFromBagResult>;
+  }
+}
+
+declare namespace BowmarkProvider_applicantpro {
+  // ── ApplicantPro career sites — the unit's own declarations, verbatim ──
+interface ApplicantProJob {
+  id: string; // ApplicantPro's job id, e.g. "4212435"
+  title: string;
+  companyName: string | null; // the employer that owns the career site
+  department: string | null; // the employer's org unit: a department or a facility, e.g. "Crest View Nursing"
+  location: string | null; // as the site writes it, e.g. "557 West Washington Street, Burns, OR, USA"
+  address: string | null; // street address, when given
+  city: string | null;
+  state: string | null; // two-letter, e.g. "OR"
+  zip: string | null; // from the posting's own page; null with details: false
+  country: string | null; // e.g. "USA"
+  shift: string | null; // always null: ApplicantPro has no shift field (a shift, when given, is in the title)
+  employmentType: string | null; // as the employer wrote it, e.g. "Full Time", "PRN"
+  workplaceType: string | null; // "Onsite", "Remote" or "Hybrid"
+  payMin: number | null;
+  payMax: number | null;
+  payUnit: string | null; // "hour" | "year" | "month" | "week" | "day"; null when the site gives no period
+  payType: string | null; // the site's own label, e.g. "Hourly"
+  payDetails: string | null; // the employer's free-text pay note
+  postedAt: string | null; // ISO day, e.g. "2026-11-22"
+  closesAt: string | null; // ISO day; null when open "until filled"
+  url: string; // the posting's own page
+  applyUrl: string; // where applying starts (the posting's page)
+}
+
+interface ApplicantProBoard {
+  boardUrl: string; // the career site's job list
+  companyName: string | null;
+  total: number; // jobs the site holds for the query
+  jobs: ApplicantProJob[];
+  warnings: string[];
+}
+
+interface ApplicantProListOptions {
+  query?: string; // the site's own keyword filter
+  maxJobs?: number; // default 200, at most 1000
+  details?: boolean; // default true: also read each posting's page for its ZIP code
+}
+
+  /**
+   * Open jobs on an employer's ApplicantPro career site (<employer>.applicantpro.com/jobs/, used
+   * by many small US hospitals and nursing homes, e.g. Harney District Hospital, Mile Bluff
+   * Medical Center) — title, department, street address, city, state, ZIP, employment type, pay
+   * range and its period, posted and closing day, and the posting link, live off the site's own
+   * JSON list, with its keyword filter.
+   */
+  interface Unit {
+    /**
+     * Open jobs on one ApplicantPro career site, live, until `maxJobs` (default 200, at most
+     * 1000). `company` is the career-site URL ("https://harneydh.applicantpro.com/jobs/"); `query`
+     * is the site's own keyword filter. The list is one request; `details` (default true) also
+     * reads each posting's page, four at a time, for its ZIP code — pass `details: false` for a
+     * faster list without it. `total` is the site's own count. No matching job returns `jobs: []`.
+     * Errors start with a code word: `not_found` (no career site at that address, caller-fixable),
+     * `source_down`, `rate_limited`, `captcha_gate`, `login_required`, `schema_drift`.
+     */
+    listJobs(company: string, options: ApplicantProListOptions): Promise<ApplicantProBoard>;
   }
 }
 
@@ -41199,11 +41323,33 @@ interface CostcoGasPrices {
   warnings: string[];
 }
 
+interface CostcoSignedInOrder {
+  id: string;
+  placedAt: string | null;
+  status: string;
+  total: number | null;
+  currency: string | null;
+  merchant: string | null;
+  itemCount: number | null;
+  url: string;
+}
+
+interface CostcoSignedInOrderPage {
+  orders: CostcoSignedInOrder[];
+  nextCursor: string | null;
+}
+
   /**
    * Costco's own search-bar autocomplete suggestions, and its discounted gift cards with brand,
    * face value and price.
    */
   interface Unit {
+    /**
+     * The signed-in member's own Costco.com orders, newest first — order number, date placed,
+     * status, total and the order's page. Pass back nextCursor for older orders.
+     */
+    listOrders(args?: {limit?: number, cursor?: string}, opts?: ConnectionOption): Promise<CostcoSignedInOrderPage>;
+
     /**
      * Costco's own search-bar autocomplete suggestions for a typed term — real phrases Costco's
      * search would suggest, not a product listing. The site's product-search and pricing door is
@@ -44488,6 +44634,66 @@ interface DavidsonhomesHomeDetail extends DavidsonhomesHomeSummary {
      * `getCommunity()` as the way to find current ones.
      */
     getHome(path: string): Promise<DavidsonhomesHomeDetail>;
+  }
+}
+
+declare namespace BowmarkProvider_dayforce {
+  // ── Dayforce career sites — the unit's own declarations, verbatim ──
+interface DayforceJob {
+  id: string; // the posting's own id, the number in its URL
+  requisitionId: string | null; // the employer's requisition number
+  title: string;
+  facilityName: string | null; // the facility named at the head of the posting's address, when written
+  companyName: string | null; // the board's employer name
+  location: string | null; // e.g. "Huntington, WV"
+  address: string | null; // the posting's whole address as written
+  city: string | null;
+  state: string | null;
+  zip: string | null;
+  shift: string | null; // the posting's shift attribute, else a shift word in its title
+  employmentType: string | null; // the posting's EmploymentIndicator, else full/part time or PRN from its title
+  payMin: number | null; // hiring minimum rate, when published
+  payMax: number | null; // hiring maximum rate, when published
+  payUnit: string | null; // "Hourly" or "Salary", as the posting says
+  payCurrency: string | null; // e.g. "USD", when a rate is published
+  postedAt: string | null; // ISO day, e.g. "2026-12-08"
+  url: string; // the posting's own page
+  applyUrl: string; // the posting's apply page
+}
+
+interface DayforceBoard {
+  boardUrl: string; // the career site's own page
+  companyName: string | null; // the employer, as the site names it
+  total: number; // jobs the site holds for the query
+  jobs: DayforceJob[];
+  warnings: string[];
+}
+
+interface DayforceListOptions {
+  query?: string; // the site's keyword search
+  maxJobs?: number; // default 100, at most 1000
+  details?: boolean; // default true: also read each posting's page for pay and employment type
+}
+
+  /**
+   * Open jobs on an employer's Dayforce (Ceridian) career site
+   * (jobs.dayforcehcm.com/en-US/{client}/{site}, e.g. Memorial Community Hospital & Health
+   * System, Marshall Health) — title, requisition id, facility, full address, city/state/zip,
+   * shift and employment type, hiring pay range and unit, posted day, posting and apply links,
+   * live off the site's own JSON search and posting pages.
+   */
+  interface Unit {
+    /**
+     * Open jobs on one Dayforce career site, live, until `maxJobs` (default 100, at most 1000), 25
+     * a request. `company` is the career-site URL
+     * ("https://jobs.dayforcehcm.com/en-US/mchhs/CANDIDATEPORTAL"; a posting link or an older
+     * usNN.dayforcehcm.com/CandidatePortal link works too); `query` is the site's keyword search.
+     * `details` (default true) also reads each posting's page for its pay range, pay unit and
+     * employment type. `total` is the site's own count for the query; an empty board is zero jobs,
+     * not an error. Errors start with a code word: not_found, rate_limited, captcha_gate,
+     * login_required, source_down, schema_drift.
+     */
+    listJobs(company: string, options: DayforceListOptions): Promise<DayforceBoard>;
   }
 }
 
@@ -54210,6 +54416,12 @@ interface EtsyCart {
   checkout: { url: string; note: string };
 }
 
+interface EtsyPurchases {
+  items: EtsyCartItem[];
+  empty: boolean;
+  url: string;
+}
+
 interface EtsyUserProfile {
   username: string;
   displayName: string;
@@ -54362,6 +54574,13 @@ interface EtsyShippingEstimate {
      * signed-out session is refused, never read as an empty cart.
      */
     getCart(opts?: ConnectionOption): Promise<EtsyCart>;
+
+    /**
+     * The listings in the signed-in caller's own Etsy purchase history (/your/purchases) — listing
+     * id, title and URL. Needs the caller's Etsy sign-in; a signed-out session is refused, never
+     * read as no purchases. Order totals, dates and shipping status are not read yet.
+     */
+    listPurchases(opts?: ConnectionOption): Promise<EtsyPurchases>;
 
     /**
      * The sales an Etsy shop has made, newest first, one page at a time (`page` from 1, 24 per
@@ -54967,6 +55186,49 @@ interface EventSourceInquiryContact {
 
     /** Reads who a showroom's Send Inquiry button emails, without submitting anything. */
     getShowroomInquiryContact(code: string): Promise<EventSourceInquiryContact>;
+  }
+}
+
+declare namespace BowmarkProvider_evite_com {
+  // ── Evite — the unit's own declarations, verbatim ──
+interface evite_comDesign {
+  id: string;
+  name: string;
+  kind: "invitation" | "card";
+  tier: string | null; // "Premium" or "Free" as the site labels it
+  url: string; // the design's create page
+  imageUrl: string | null;
+}
+
+interface evite_comCategory {
+  name: string;
+  path: string;
+  kind: "invitation" | "card";
+}
+
+  /**
+   * Evite's invitation and greeting-card design gallery: search designs by theme, list the
+   * site's categories, and list the designs in one category — each with its create-page link.
+   */
+  interface Unit {
+    /**
+     * Searches Evite's design gallery by words (e.g. "birthday", "baby shower", "thank you") and
+     * returns the matching invitation and card designs with name, kind, tier and create-page url.
+     * Pass kind "card" in the optional second argument to search greeting cards.
+     */
+    searchDesigns(query: string, kind: "invitation" | "card"): Promise<evite_comDesign[]>;
+
+    /**
+     * Lists the invitation and card categories in Evite's own site navigation, each with the path
+     * to hand to listCategoryDesigns.
+     */
+    listCategories(): Promise<evite_comCategory[]>;
+
+    /**
+     * Lists the designs in one Evite category page, given a path from listCategories (e.g.
+     * "/invites/baby-kids/baby/baby-shower/").
+     */
+    listCategoryDesigns(path: string): Promise<evite_comDesign[]>;
   }
 }
 
@@ -77031,6 +77293,76 @@ interface IdentitygroupMountOptionResult {
   }
 }
 
+declare namespace BowmarkProvider_idfpr_illinois_gov {
+  // ── Illinois IDFPR — Professional License Lookup — the unit's own declarations, verbatim ──
+interface IlDisciplineAction {
+  caseNumber: string | null;
+  action: string | null; // e.g. "Probation", "Voluntary Surrender".
+  startDate: string | null; // YYYY-MM-DD.
+  endDate: string | null; // YYYY-MM-DD.
+  reason: string | null; // IDFPR's own summary of the order.
+}
+
+interface IlLicense {
+  name: string; // As IDFPR prints it, e.g. "JOHN BUCHANAN SMITH MD".
+  firstName: string | null;
+  middleName: string | null;
+  lastName: string | null;
+  licenseNumber: string; // e.g. "041475587" (IDFPR prints "041.475587").
+  licenseType: string; // IDFPR's own text, e.g. "REGISTERED PROFESSIONAL NURSE".
+  profession: "RN" | "LPN" | "APRN" | "PA" | "MD/DO" | "MD" | "DO"; // MD or DO only where the record's title/suffix says so; otherwise MD/DO.
+  board: string; // e.g. "NURSING BOARD", "MEDICAL BOARD".
+  state: "IL"; // The licensing state.
+  status: string | null; // IDFPR's status, e.g. "ACTIVE", "NOT RENEWED", "INACTIVE", "SUSPENDED".
+  issueDate: string | null; // Original issue date, YYYY-MM-DD.
+  effectiveDate: string | null; // YYYY-MM-DD.
+  expirationDate: string | null; // YYYY-MM-DD.
+  disciplineFlag: boolean | null; // IDFPR's ever-disciplined flag; null when the record leaves it blank.
+  compactFlag: boolean | null; // Always null: IDFPR's record does not say (Illinois is not a Nurse Licensure Compact state).
+  city: string | null; // City of the address of record.
+  county: string | null; // County of record; for an out-of-state address IDFPR often records the state name here.
+  addressState: string | null; // State of the address of record.
+  specialty: string | null;
+  discipline: IlDisciplineAction[]; // Empty when none is published.
+  lastModified: string | null; // YYYY-MM-DD, the record's last change.
+  detailUrl: string; // This license's rows in IDFPR's dataset (JSON).
+}
+
+interface SearchIlLicensesArgs {
+  licenseNumber?: string; // e.g. "041475587" or "041.475587". Use this, or lastName.
+  lastName?: string; // Exact last name, any case.
+  firstName?: string; // First name or its beginning.
+  profession?: "RN" | "LPN" | "LVN" | "APRN" | "NP" | "PA" | "MD" | "DO" | "MD/DO"; // Omit to search all five. MD and DO are one IDFPR license.
+  limit?: number; // Licenses returned (default 50, max 200).
+  detailLimit?: number; // Accepted for parity with other license lookups and ignored: every license already carries full detail.
+}
+
+interface IlLicenseSearch {
+  total: number; // Licenses matched (0 = not found, not an error).
+  match: "not_found" | "single" | "multi_match"; // multi_match: several people; disambiguate by city, county and status.
+  licenses: IlLicense[];
+  sourceUrl: string; // The dataset query actually read.
+  fetchedAt: string; // ISO UTC time of the fetch.
+  dataUpdatedAt: string | null; // When IDFPR last refreshed the dataset (ISO UTC); daily.
+  warnings: string[];
+}
+
+  /**
+   * Illinois healthcare license verification (IDFPR): RN, LPN, APRN, PA and physician licenses
+   * by number or name, with status, dates, discipline, city and county.
+   */
+  interface Unit {
+    /**
+     * Looks up Illinois healthcare licenses (RN, LPN, APRN, physician assistant, physician MD/DO)
+     * issued by IDFPR, by license number or by last name (optional first-name prefix and
+     * profession), from IDFPR's own daily-refreshed public license dataset; returns every match
+     * with status, original issue, effective and expiration dates, the ever-disciplined flag,
+     * disciplinary actions, city and county, plus whether the name matched one person or several.
+     */
+    searchLicenses(args: SearchIlLicensesArgs): Promise<IlLicenseSearch>;
+  }
+}
+
 declare namespace BowmarkProvider_idme {
   // ── ID.me — the unit's own declarations, verbatim ──
 interface IdmeServiceStatus {
@@ -79553,6 +79885,24 @@ interface BookmarkResult {
   message: string | null;
 }
 
+interface PostCommentArgs {
+  url: string;
+  text: string;
+  replyTo?: string;
+}
+
+interface CommentWriteResult {
+  articleId: string;
+  commentId: string | null;
+  status: number;
+  ok: boolean;
+}
+
+interface DeleteCommentArgs {
+  url: string;
+  commentId: string;
+}
+
 interface ListBookmarksResult {
   raw: Record<string, unknown>;
 }
@@ -79670,6 +80020,12 @@ interface ListBookmarksResult {
 
     /** Removes an article from the signed-in caller's bookmarks. */
     removeBookmark(args: BookmarkArgs, opts?: ConnectionOption): Promise<BookmarkResult>;
+
+    /** Posts a comment (or a reply) on an article as the signed-in caller (Viafoura). */
+    postComment(args: PostCommentArgs, opts?: ConnectionOption): Promise<CommentWriteResult>;
+
+    /** Deletes one of the signed-in caller's own comments. */
+    deleteComment(args: DeleteCommentArgs, opts?: ConnectionOption): Promise<CommentWriteResult>;
 
     /** Lists the signed-in caller's bookmarked articles, from the site's Bookmarks page. */
     listBookmarks(opts?: ConnectionOption): Promise<ListBookmarksResult>;
@@ -99850,6 +100206,16 @@ interface MlbInjuryReport {
   warnings: string[];
 }
 
+interface MlbSubscribeToNewsletterArgs {
+  email: string; // e.g. "fan@example.com"
+}
+
+interface MlbNewsletterSubscription {
+  email: string;
+  subscribed: boolean;
+  submissionId: string | null;
+}
+
 interface MlbGetProspectRankingsArgs {
   team?: string; // A team's slug on mlb.com, e.g. "yankees". Omit for the overall Top 100.
   limit?: number; // 1 to 100.
@@ -100116,6 +100482,12 @@ interface MlbProspect {
      * or local, and whether it streams. Takes a gamePk from getSchedule().
      */
     getGameBroadcasts(args: MlbGameArgs): Promise<MlbGameBroadcasts>;
+
+    /**
+     * Subscribes an email address to MLB.com's own newsletter form. The form currently offers
+     * MLB.com email updates; this is a write and may require the site's reCAPTCHA check.
+     */
+    subscribeToNewsletter(args: MlbSubscribeToNewsletterArgs): Promise<MlbNewsletterSubscription>;
 
     /**
      * Makes a NEW MLB account with the person's own email and password, in a session. Pauses with
@@ -100917,6 +101289,62 @@ interface MoviewebArticle {
      * modified time, sections and the body paragraphs.
      */
     getArticle(args: MoviewebGetArticleArgs): Promise<MoviewebArticle>;
+  }
+}
+
+declare namespace BowmarkProvider_mqa_internet_doh_state_fl_us {
+  // ── Florida Department of Health — MQA License Verification — the unit's own declarations, verbatim ──
+interface FlLicense {
+  name: string; // As the site prints it: "SMITH, JOHN ALBERT" in a list, "JOHN ALBERT SMITH" on a single match.
+  licenseNumber: string; // With its profession prefix, e.g. "RN9297451".
+  licenseType: string; // "RN", "LPN", "APRN", "PA", "MD", "DO", "CNA" for those professions; otherwise the number's letter prefix (e.g. "PS" for a pharmacist).
+  profession: string; // The department's full profession name, e.g. "Registered Nurse".
+  state: "FL";
+  status: string | null; // e.g. "Clear/Active", "Null And Void", "Delinquent/Inactive", "Retired".
+  issueDate: string | null; // Original issue date, YYYY-MM-DD; null when not opened or not printed.
+  expirationDate: string | null; // YYYY-MM-DD; null when not opened.
+  disciplineFlag: boolean | null; // "Discipline on File": true = Yes. Null when the license page was not opened.
+  publicComplaintFlag: boolean | null; // "Public Complaint": true = Yes. Null when the license page was not opened.
+  compactFlag: boolean | null; // Nurse Licensure Compact: true = Multistate License, false = Single-state. Null when the page does not say (non-nurse professions, closed licenses) or was not opened.
+  qualification: string | null; // The page's "Qualifications" text, e.g. "Single-state License".
+  city: string | null; // City of record; null when CONFIDENTIAL.
+  county: null; // The site does not print a county; always null.
+  detailUrl: string; // The license's own verification page.
+  detailRead: boolean; // Whether the license page was opened (see detailLimit).
+}
+
+interface SearchLicensesArgs {
+  licenseNumber?: string; // e.g. "RN9297451". Digits alone work only with profession (RN→RN, LPN→PN, APRN→APRN, MD→ME, DO→OS, PA→PA, CNA→CNA).
+  lastName?: string; // Matched as a prefix ("Smith" also finds "Smithhart").
+  firstName?: string; // Matched as a prefix.
+  profession?: string; // RN, LPN, LVN, APRN, NP, PA, MD, DO or CNA, or the site's own profession name ("Pharmacist"). Omit for every profession.
+  limit?: number; // Most candidates to return (default 20, max 200; 20 per site page).
+  detailLimit?: number; // How many candidates get their license page opened for dates, discipline and compact status (default 3, max 25). One request each.
+}
+
+interface FlLicenseSearch {
+  outcome: "not_found" | "single" | "multi_match"; // not_found = the site matched nobody (proven against a sentinel search); multi_match = several candidates to pick from by name, city and status.
+  total: number; // Licenses the site matched (may exceed licenses.length).
+  licenses: FlLicense[];
+  sourceUrl: string; // The page actually read.
+  fetchedAt: string; // ISO UTC time of the fetch.
+  warnings: string[]; // Partial reads start with an error word: "source_down:", "rate_limited:", "schema_drift:".
+}
+
+  /**
+   * Florida healthcare license lookup (Florida DOH, mqa-internet.doh.state.fl.us): RN, LPN,
+   * APRN, PA, MD, DO, CNA and every other DOH profession by license number or name, with status,
+   * issue and expiry dates, discipline, public complaint and multistate (compact) status.
+   */
+  interface Unit {
+    /**
+     * Looks up Florida healthcare licenses (RN, LPN, APRN, PA, MD, DO, CNA and every other
+     * Department of Health profession) by license number, or by last name with optional first name
+     * and profession; returns each match's name, license number, profession, status and city, and
+     * for the first few opens the license page for issue and expiry dates, discipline on file,
+     * public complaint and multistate (compact) status.
+     */
+    searchLicenses(args: SearchLicensesArgs): Promise<FlLicenseSearch>;
   }
 }
 
@@ -112397,6 +112825,69 @@ interface AvailabilityResult {
      * larger than the biggest unit (9) is refused.
      */
     checkAvailability(args: {checkInDate: string, checkOutDate: string, guests?: number, children?: number}): Promise<AvailabilityResult>;
+  }
+}
+
+declare namespace BowmarkProvider_paycom {
+  // ── Paycom job boards — the unit's own declarations, verbatim ──
+interface PaycomJob {
+  id: string; // Paycom's job id, e.g. "397790"
+  title: string;
+  companyName: string | null; // the employer (Paycom client) that owns the board
+  facilityName: string | null; // the facility from the board's location line, e.g. "Amherst Manor"
+  location: string | null; // the board's location line, e.g. "Pagosa Springs Medical Center - PAGOSA SPRINGS, CO 81147"
+  address: string | null; // street address, from the posting (details)
+  city: string | null;
+  state: string | null; // two-letter, e.g. "CO"
+  zip: string | null;
+  shift: string | null; // "Day", "Night", "Any", "Varies", … (details); null when none is given
+  employmentType: string | null; // the board's position type, e.g. "Full Time", "PRN"
+  category: string | null; // e.g. "Nursing" (details)
+  payMin: number | null;
+  payMax: number | null;
+  payUnit: string | null; // "hour" | "year" | "month" | "week" | "day"; null when the posting gives no period
+  payText: string | null; // the posting's own pay text, e.g. "$19.10 - $22.92 Hourly"
+  postedAt: string | null; // ISO day, e.g. "2026-12-04" (details)
+  isHotJob: boolean; // Paycom's "hot job" flag
+  url: string; // the posting's own page
+  applyUrl: string; // where applying starts (the posting's page)
+}
+
+interface PaycomBoard {
+  boardUrl: string; // the board's own page
+  companyName: string | null;
+  total: number; // jobs the board holds for the query
+  jobs: PaycomJob[];
+  warnings: string[];
+}
+
+interface PaycomListOptions {
+  query?: string; // the board's own keyword filter
+  maxJobs?: number; // default 200, at most 1000
+  details?: boolean; // default true: also read each posting for pay, shift, category, address, posted day
+}
+
+  /**
+   * Open jobs on an employer's public Paycom job board
+   * (paycomonline.net/v4/ats/web.php/jobs?clientkey=…, used by many US hospitals and nursing
+   * homes, e.g. Onslow Memorial Hospital, Pagosa Springs Medical Center) — title, facility,
+   * city, state, ZIP, position type, shift, pay range and its period, posted day and the posting
+   * link, live off the board's own JSON API, with its keyword filter.
+   */
+  interface Unit {
+    /**
+     * Open jobs on one Paycom job board, live, until `maxJobs` (default 200, at most 1000), 100 a
+     * request. `company` is the board URL
+     * ("https://www.paycomonline.net/v4/ats/web.php/jobs?clientkey=FB1A890F98B1D3DDFF7273EC6DDED38E",
+     * or its /portal/<KEY>/career-page form); `query` is the board's own keyword filter. `details`
+     * (default true) also reads each posting, four at a time, for its pay, shift, category, street
+     * address and posted day — pass `details: false` for a faster list of title, facility, city,
+     * state, ZIP and position type. `total` is the board's own count. No matching job returns
+     * `jobs: []`. Errors start with a code word: `not_found` (no board for that client key,
+     * caller-fixable), `source_down`, `rate_limited`, `captcha_gate`, `login_required`,
+     * `schema_drift`.
+     */
+    listJobs(company: string, options: PaycomListOptions): Promise<PaycomBoard>;
   }
 }
 
@@ -128471,6 +128962,67 @@ interface SeakeeperNearestDealersResult {
      * it is.
      */
     findNearestDealers(zip: string, limit?: number): Promise<SeakeeperNearestDealersResult>;
+  }
+}
+
+declare namespace BowmarkProvider_search_dca_ca_gov {
+  // ── California DCA License Search (healthcare boards) — the unit's own declarations, verbatim ──
+interface DcaLicense {
+  name: string; // First, middle, last and suffix as the board writes them, e.g. "VICTORIA LUZ B CORDERO".
+  lastName: string;
+  firstName: string | null;
+  middleName: string | null;
+  licenseNumber: string; // As DCA shows it: digits ("702349"), with the type letter for a physician ("A 100000") or "20A" for a DO.
+  licenseType: string; // The file's type, e.g. "Registered Nurse", "Nurse Practitioner Furnishing", "Vocational Nurse".
+  profession: "RN" | "NP" | "CRNA" | "CNM" | "CNS" | "PHN" | "LVN" | "PT" | "PA" | "MD" | "DO"; // PT = psychiatric technician.
+  board: string; // e.g. "Board of Registered Nursing".
+  state: "CA"; // The issuing state.
+  status: string; // "Current", "Delinquent" (expired, not renewed) or "CurrentInactive".
+  statusCategory: "active" | "expired" | "inactive" | "other";
+  issueDate: string | null; // Original issue date, YYYY-MM-DD.
+  expirationDate: string | null; // YYYY-MM-DD.
+  disciplineFlag: boolean | null; // Always null: DCA's public files carry no discipline field. Check search.dca.ca.gov.
+  compactFlag: boolean | null; // Always null: the files do not say.
+  city: string | null; // City of the licensee's address of record.
+  county: string | null;
+  addressState: string | null; // State of the address of record (may be outside CA).
+  detailUrl: string | null; // Always null: search.dca.ca.gov detail pages only open after its Turnstile check.
+  verifyUrl: string; // Where a person can confirm the license by hand.
+}
+
+interface SearchLicensesArgs {
+  licenseNumber?: string; // e.g. "702349", or "A 100000" for a physician. Use this, or lastName.
+  lastName?: string; // Exact last name, any case.
+  firstName?: string; // Prefix of the first name, any case.
+  profession?: string; // RN, NP, APRN, CRNA, CNM, CNS, PHN, LVN (or LPN), PT, PA, MD, DO, PHYSICIAN. Omit for every one. CNA is CDPH's registry and is refused. A name search with a profession is much faster.
+  limit?: number; // Most licenses returned (default 50, max 500); total counts all.
+}
+
+interface DcaLicenseSearch {
+  total: number; // Licenses matched (0 = not found; see warnings).
+  match: "none" | "single" | "multiple"; // "multiple" = several candidates: disambiguate by city, county and status.
+  licenses: DcaLicense[];
+  sourceUrl: string; // The DCA public file actually read (Box endpoint).
+  sources: { board: string; file: string; url: string; updatedAt: string | null }[];
+  dataAsOf: string | null; // When DCA last refreshed the files read, YYYY-MM-DD (weekly).
+  fetchedAt: string; // ISO UTC time of this lookup.
+  warnings: string[]; // A no-match carries one starting "not_found:".
+}
+
+  /**
+   * California healthcare license lookup (DCA: Registered Nursing incl. NP/CRNA/CNM/CNS,
+   * Vocational Nursing (LVN) and Psych Techs, Physician Assistants, Medical Board (MD),
+   * Osteopathic Board (DO)) by license number or name, with status, issue and expiry dates, city
+   * and county, from DCA's weekly public license files.
+   */
+  interface Unit {
+    /**
+     * Looks up California healthcare licenses issued by DCA boards (RN, NP, CRNA, CNM, CNS, PHN,
+     * LVN, psychiatric technician, PA, MD, DO) by license number or by last name (optionally first
+     * name and profession), returning name, number, type, status, issue and expiry dates, city and
+     * county for every match, from DCA's weekly public information files.
+     */
+    searchLicenses(args: SearchLicensesArgs): Promise<DcaLicenseSearch>;
   }
 }
 
@@ -166255,6 +166807,23 @@ interface YelpWaitlist {
   bizName: string | null;
 }
 
+interface YelpReservationAvailabilityArgs {
+  business: string; // a /biz/ url or alias
+  date: string; // YYYY-MM-DD
+  time: string; // HH:MM, 24-hour
+  covers: number; // party size
+}
+
+interface YelpReservationAvailability {
+  available: boolean; // false = not on Yelp Reservations, or no slot for the request
+  slots: unknown[]; // Yelp's own slot rows, unmodified; their shape is unmeasured — read it off a result
+  note: string | null; // Yelp's own nudge line, when sent
+  bizId: string; // Yelp's encrypted business id
+  date: string;
+  time: string;
+  covers: number;
+}
+
 interface YelpCategoriesArgs {
   parent?: string; // a category alias — only its direct children, e.g. "japanese"
   query?: string; // case-insensitive match on title or alias, e.g. "ramen"
@@ -166436,6 +167005,14 @@ interface YelpOwnCollections {
      * review count, city, photo). Takes the share url or the bare id. Read-only.
      */
     getCollection(ref: string): Promise<YelpCollection>;
+
+    /**
+     * Reads the open reservation slots a restaurant offers through Yelp Reservations for a date
+     * (YYYY-MM-DD), time (HH:MM) and party size, taking a /biz/ url or alias from search.
+     * available is false when the restaurant is not on Yelp Reservations or has nothing for that
+     * request. Slot rows are Yelp's own, passed through. Read-only.
+     */
+    getReservationAvailability(args: YelpReservationAvailabilityArgs): Promise<YelpReservationAvailability>;
 
     /**
      * Reads a restaurant's Yelp Waitlist state off its business page: whether it is on Yelp
@@ -643723,6 +644300,7 @@ interface BowmarkProviders {
   adobe: BowmarkProvider_adobe.Unit;
   adoptapet: BowmarkProvider_adoptapet.Unit;
   adorama: BowmarkProvider_adorama.Unit;
+  adp_recruiting: BowmarkProvider_adp_recruiting.Unit;
   ads_google: BowmarkProvider_ads_google.Unit;
   adsmanager_facebook: BowmarkProvider_adsmanager_facebook.Unit;
   aetna_directory: BowmarkProvider_aetna_directory.Unit;
@@ -643775,6 +644353,7 @@ interface BowmarkProviders {
   app_store: BowmarkProvider_app_store.Unit;
   appfolio: BowmarkProvider_appfolio.Unit;
   apple: BowmarkProvider_apple.Unit;
+  applicantpro: BowmarkProvider_applicantpro.Unit;
   apploi: BowmarkProvider_apploi.Unit;
   aquaphoenixsci: BowmarkProvider_aquaphoenixsci.Unit;
   arajet: BowmarkProvider_arajet.Unit;
@@ -644011,6 +644590,7 @@ interface BowmarkProviders {
   datareportal: BowmarkProvider_datareportal.Unit;
   dati_lombardia: BowmarkProvider_dati_lombardia.Unit;
   davidsonhomes: BowmarkProvider_davidsonhomes.Unit;
+  dayforce: BowmarkProvider_dayforce.Unit;
   dblp: BowmarkProvider_dblp.Unit;
   dc_medicaid: BowmarkProvider_dc_medicaid.Unit;
   dealnews: BowmarkProvider_dealnews.Unit;
@@ -644079,6 +644659,7 @@ interface BowmarkProviders {
   eventbrite: BowmarkProvider_eventbrite.Unit;
   eventim: BowmarkProvider_eventim.Unit;
   eventsource: BowmarkProvider_eventsource.Unit;
+  evite_com: BowmarkProvider_evite_com.Unit;
   evolutionofsmooth: BowmarkProvider_evolutionofsmooth.Unit;
   evolvemedspa: BowmarkProvider_evolvemedspa.Unit;
   evreward: BowmarkProvider_evreward.Unit;
@@ -644222,6 +644803,7 @@ interface BowmarkProviders {
   icims: BowmarkProvider_icims.Unit;
   idealista: BowmarkProvider_idealista.Unit;
   identitygroup: BowmarkProvider_identitygroup.Unit;
+  idfpr_illinois_gov: BowmarkProvider_idfpr_illinois_gov.Unit;
   idme: BowmarkProvider_idme.Unit;
   ign: BowmarkProvider_ign.Unit;
   ihg: BowmarkProvider_ihg.Unit;
@@ -644372,6 +644954,7 @@ interface BowmarkProviders {
   monotaro: BowmarkProvider_monotaro.Unit;
   mossyoak: BowmarkProvider_mossyoak.Unit;
   movieweb: BowmarkProvider_movieweb.Unit;
+  mqa_internet_doh_state_fl_us: BowmarkProvider_mqa_internet_doh_state_fl_us.Unit;
   ms_now: BowmarkProvider_ms_now.Unit;
   msc: BowmarkProvider_msc.Unit;
   msc_fema: BowmarkProvider_msc_fema.Unit;
@@ -644454,6 +645037,7 @@ interface BowmarkProviders {
   paulgraham: BowmarkProvider_paulgraham.Unit;
   pausestudio: BowmarkProvider_pausestudio.Unit;
   pawsup: BowmarkProvider_pawsup.Unit;
+  paycom: BowmarkProvider_paycom.Unit;
   paypal: BowmarkProvider_paypal.Unit;
   pcpartpicker: BowmarkProvider_pcpartpicker.Unit;
   peek: BowmarkProvider_peek.Unit;
@@ -644576,6 +645160,7 @@ interface BowmarkProviders {
   scribd: BowmarkProvider_scribd.Unit;
   scryfall: BowmarkProvider_scryfall.Unit;
   seakeeper: BowmarkProvider_seakeeper.Unit;
+  search_dca_ca_gov: BowmarkProvider_search_dca_ca_gov.Unit;
   sears: BowmarkProvider_sears.Unit;
   seatgeek: BowmarkProvider_seatgeek.Unit;
   seats_aero: BowmarkProvider_seats_aero.Unit;

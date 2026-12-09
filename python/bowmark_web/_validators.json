@@ -1,5 +1,5 @@
 {
-  "version": "803a6b9c42cb14859715698f2b568519ff6704003361cf91429afb5469a5d489",
+  "version": "ca62055b40fc10c49e465e8b7d41baec71c1f98c6e0445788468069b6d83b59c",
   "units": {
     "address_validation": {
       "defs": {
@@ -4019,8 +4019,8 @@
         ]
       },
       "digests": {
-        "search": "5284ca9dd8feabdc",
-        "atCompany": "b0d1fef56f03f064"
+        "search": "8d1bb46753649a39",
+        "atCompany": "ff3ac5e36711e86f"
       }
     },
     "kenya_fuel_prices": {
@@ -11756,6 +11756,51 @@
       "digests": {
         "search": "4c2884c443dec30d",
         "listCategories": "88c33af508bc8369"
+      }
+    },
+    "providers.adp_recruiting": {
+      "defs": {
+        "AdpRecruitingListOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxJobs",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listJobs": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "AdpRecruitingListOptions"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listJobs": "37961e95478b8e51"
       }
     },
     "providers.ads_google": {
@@ -20910,6 +20955,58 @@
         "addToBag": "ac9d7469c086194f",
         "getBag": "8c511df8f4385880",
         "removeFromBag": "376c6c68ac1a2ab8"
+      }
+    },
+    "providers.applicantpro": {
+      "defs": {
+        "ApplicantProListOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxJobs",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "details",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listJobs": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "ApplicantProListOptions"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listJobs": "939c5c7bc1317bc0"
       }
     },
     "providers.apploi": {
@@ -54466,6 +54563,47 @@
     "providers.costco": {
       "defs": {},
       "functions": {
+        "listOrders": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "cursor",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "search": [
           {
             "name": "query",
@@ -54597,16 +54735,17 @@
         ]
       },
       "digests": {
-        "search": "3c0ce3ca8c8b19a0",
-        "findProducts": "3ca77e531bc13f1f",
-        "getProduct": "a71f9baad094edc3",
-        "listCategories": "cda81966e244622a",
-        "listGiftCards": "8c51ce93d00f42db",
-        "findWarehouses": "e2bb2172358df88a",
-        "getGasPrices": "55894c7ee383ed98",
-        "getMembershipPlans": "51f2398d224e6e49",
-        "signup": "e430a5cdabb024a6",
-        "confirmSignup": "29f186e88156f683"
+        "listOrders": "4b732c46115c82cb",
+        "search": "666e4d2a8aad25bc",
+        "findProducts": "cf46febf894072e6",
+        "getProduct": "0761eafc641209b7",
+        "listCategories": "85cd26f1c4ab9f0a",
+        "listGiftCards": "00234612506a1c01",
+        "findWarehouses": "4d0070bdee50ba0f",
+        "getGasPrices": "5eb4a2d6604cf7f8",
+        "getMembershipPlans": "f4fb3e7c9973e441",
+        "signup": "7b965bb5c31f9d5c",
+        "confirmSignup": "e9b7353762c44a6e"
       }
     },
     "providers.countycourt_vic_gov_au": {
@@ -59655,6 +59794,58 @@
         "getRegion": "52512469e6171026",
         "getCommunity": "92743a6d31c30efa",
         "getHome": "4906c02b69221f16"
+      }
+    },
+    "providers.dayforce": {
+      "defs": {
+        "DayforceListOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxJobs",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "details",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listJobs": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "DayforceListOptions"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listJobs": "f09267d8a322cf6b"
       }
     },
     "providers.dblp": {
@@ -73850,6 +74041,24 @@
             "optional": true
           }
         ],
+        "listPurchases": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "listShopSoldItems": [
           {
             "name": "nameOrUrl",
@@ -74110,24 +74319,25 @@
         ]
       },
       "digests": {
-        "search": "9fe05c7ca4a3c859",
-        "getListing": "199a41b0a98535e9",
-        "listListingReviews": "a0edff13999fcf44",
-        "getShop": "d9ddf811ce93dba5",
-        "listShopListings": "0a21bec73c3555f4",
-        "getCart": "2680cf97bb3604b8",
-        "listShopSoldItems": "a3e9cacdae68826c",
-        "listShopReviews": "fb3aa1306fd51255",
-        "searchShops": "530da087922322f1",
-        "getUserProfile": "623d2a5e1e65672e",
-        "listEditorsPicks": "52f4abd692bb6752",
-        "findRegistry": "519beb73e707c665",
-        "getRegistry": "c3b8fc1540b6d11f",
-        "listCategories": "32068f2faf52be24",
-        "browseCategory": "2e2a6b1e6caecd36",
-        "suggestSearches": "8a2c9faa13bca3c7",
-        "listTrendingSearches": "a561eb2118382d7c",
-        "estimateShipping": "e98e03be04eea7bd"
+        "search": "086aa6c1b3469759",
+        "getListing": "3344f91361dcdc54",
+        "listListingReviews": "c1ffa34db4574a48",
+        "getShop": "9f5a90fcc0798b9e",
+        "listShopListings": "0324ac46db5a1073",
+        "getCart": "c9000ef2037ca0c6",
+        "listPurchases": "d82c36c763761d83",
+        "listShopSoldItems": "3bfafd2eeb65f03f",
+        "listShopReviews": "5e5fa41f52c10e8b",
+        "searchShops": "baa4c23a5ceb5c39",
+        "getUserProfile": "9e24369bc1967f65",
+        "listEditorsPicks": "9d7e4476588c06cb",
+        "findRegistry": "262295c9cdbbbb92",
+        "getRegistry": "ef6cb1f5863be84e",
+        "listCategories": "80602bb90a90ef79",
+        "browseCategory": "b4b073d4c6d54b44",
+        "suggestSearches": "a8a1e2fd6ed7608c",
+        "listTrendingSearches": "3bb330d0e6f2aa58",
+        "estimateShipping": "5669402283e9a196"
       }
     },
     "providers.evag": {
@@ -75184,6 +75394,52 @@
         "getShowroom": "efcaecfd655899ca",
         "getShowroomVenue": "88bb5d40f5bf31c9",
         "getShowroomInquiryContact": "6fb73477e6ef0d4f"
+      }
+    },
+    "providers.evite_com": {
+      "defs": {},
+      "functions": {
+        "searchDesigns": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "kind",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "literal",
+                  "v": "invitation"
+                },
+                {
+                  "k": "literal",
+                  "v": "card"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listCategories": [],
+        "listCategoryDesigns": [
+          {
+            "name": "path",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchDesigns": "d193933f2650f708",
+        "listCategories": "16e77fa72642056a",
+        "listCategoryDesigns": "6769701cd0f3ac34"
       }
     },
     "providers.evolutionofsmooth": {
@@ -105851,6 +106107,110 @@
         "priceMountOption": "c3feea914c84b5d8"
       }
     },
+    "providers.idfpr_illinois_gov": {
+      "defs": {
+        "SearchIlLicensesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "licenseNumber",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "lastName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "firstName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "profession",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "RN"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "LPN"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "LVN"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "APRN"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "NP"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "PA"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "MD"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "DO"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "MD/DO"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "detailLimit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchLicenses": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchIlLicensesArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchLicenses": "bed138cb282b8d7e"
+      }
+    },
     "providers.idme": {
       "defs": {
         "IdmeCategoryArgs": {
@@ -109442,6 +109802,25 @@
             }
           ]
         },
+        "DeleteCommentArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "commentId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "GetArticleArgs": {
           "k": "object",
           "props": [
@@ -109817,6 +110196,32 @@
             }
           ]
         },
+        "PostCommentArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "text",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "replyTo",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "SearchArticlesArgs": {
           "k": "object",
           "props": [
@@ -110112,6 +110517,58 @@
             "optional": true
           }
         ],
+        "postComment": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PostCommentArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "deleteComment": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DeleteCommentArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "listBookmarks": [
           {
             "name": "opts",
@@ -110202,34 +110659,36 @@
         ]
       },
       "digests": {
-        "listSections": "3df4dc1a35a7e2a4",
-        "browseSection": "93d6c5069bea27f1",
-        "getHomepageHeadlines": "b50b381d1cd5c239",
-        "listLatestNews": "df3c69c77657a140",
-        "getArticle": "2ebaf49bddc6cf0d",
-        "getMostPopular": "0eb613e1b005a4f6",
-        "listArticlesByDate": "a00b337cffbf0149",
-        "getLiveBlog": "fc50da9ec0a77ce8",
-        "getArticleComments": "fb5f8eb26ff1ec27",
-        "getVideo": "ed70f7bf6de5788e",
-        "listVideos": "844e0df87a6811b5",
-        "listQuizzes": "e9c70f5d34125764",
-        "searchArticles": "b1424211228863d7",
-        "getQuiz": "ecdd63d2577def1f",
-        "listNewsletters": "b4da5afb9ad46038",
-        "listNewsletterSubscriptions": "0e0f25e47d1ff50f",
-        "unsubscribeFromNewsletter": "cb19c75ac1b87196",
-        "getAccount": "76c45f325ab7a250",
-        "bookmarkArticle": "71da318c0ab0ee8e",
-        "removeBookmark": "71da318c0ab0ee8e",
-        "listBookmarks": "dcf4be4681f340a0",
-        "listCompetitions": "1c53052f5404f6af",
-        "listVoucherStores": "b1292e7eddce59f1",
-        "getVoucherCodes": "0b914cbdc6ae7305",
-        "listTopics": "2820bddf0ea6bdee",
-        "getTopicArticles": "15e5449a227fd07a",
-        "listAuthors": "b2699867fa8ad353",
-        "getAuthorArticles": "fe850006122f77dc"
+        "listSections": "f139f2fead8b30a9",
+        "browseSection": "9b10d9ae49bafcb2",
+        "getHomepageHeadlines": "60664b792bb171a7",
+        "listLatestNews": "46c2c02f8b33392a",
+        "getArticle": "b6aaa9f36c57e064",
+        "getMostPopular": "b4ffcd32279cf48d",
+        "listArticlesByDate": "baf6c1a1bfa7ee77",
+        "getLiveBlog": "e90899ab1b774fe9",
+        "getArticleComments": "3499b99f2b3518a8",
+        "getVideo": "9b057389c15215ba",
+        "listVideos": "20653c532009afb7",
+        "listQuizzes": "1a9f25cb6b5c3865",
+        "searchArticles": "7c9246ec3fa6b290",
+        "getQuiz": "fcb98375c31c537c",
+        "listNewsletters": "69af2b7381c79f5b",
+        "listNewsletterSubscriptions": "7703a22094e7e985",
+        "unsubscribeFromNewsletter": "06a29b793e8cf6b4",
+        "getAccount": "fa247c532005cbe8",
+        "bookmarkArticle": "e4a5b140c945832b",
+        "removeBookmark": "e4a5b140c945832b",
+        "postComment": "cabcdfb5acd5471e",
+        "deleteComment": "7558e0c0812c4c09",
+        "listBookmarks": "646d41efe68a566a",
+        "listCompetitions": "575fc635506e139f",
+        "listVoucherStores": "5df8ae015c00e777",
+        "getVoucherCodes": "0179587bfb148d25",
+        "listTopics": "241f163dbed1c907",
+        "getTopicArticles": "3eb7c01d6298b055",
+        "listAuthors": "4cd9451b3a4e07fe",
+        "getAuthorArticles": "5807c92f0a2ba7ff"
       }
     },
     "providers.indiegogo": {
@@ -141977,6 +142436,18 @@
             }
           ]
         },
+        "MlbSubscribeToNewsletterArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "email",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "MlbSuggestedSearchesWhere": {
           "k": "object",
           "props": [
@@ -142438,6 +142909,16 @@
             "optional": false
           }
         ],
+        "subscribeToNewsletter": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MlbSubscribeToNewsletterArgs"
+            },
+            "optional": false
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -142458,46 +142939,47 @@
         ]
       },
       "digests": {
-        "read": "a7f8f367710a52f1",
-        "listTeams": "e7d1b151de06e920",
-        "searchPlayers": "9aea87ac973a0475",
-        "getSchedule": "9b1f98a70715cf52",
-        "getStandings": "830bece13f5b125a",
-        "getGame": "b066393557254b9c",
-        "getBoxScore": "2d4e291b8fbdc681",
-        "getPlayByPlay": "ff8377029f48da3a",
-        "getPlayer": "6ec6ea9e2445707e",
-        "getPlayerStats": "a40593ccd43a4d32",
-        "getStatLeaders": "c9a1ead16107943b",
-        "getRoster": "45e9203b04dbc78a",
-        "listNews": "bb77db0297275f63",
-        "getArticle": "c62caf508bc15a67",
-        "searchContent": "b79ad9af6504a324",
-        "searchVideos": "216437f70c6ef6e4",
-        "getVideo": "db2b76d61c2b337d",
-        "getPlayback": "08ceb5fd9175b223",
-        "getGameHighlights": "1677dc22c2908387",
-        "getTeam": "38c4ec2aea8eee03",
-        "getTeamStats": "e0469a07b23dec2a",
-        "getWinProbability": "6caf08fb3de1609f",
-        "getPostseasonBracket": "dfb5ab0b85ed07a5",
-        "getTeamLeaders": "31483d7c7b28e2ed",
-        "getPlayerGameLog": "4657c4f3dcb28644",
-        "listPlayerStats": "fc12f49edb10cb89",
-        "listTransactions": "7b0aa6ecdea0672b",
-        "getProbablePitchers": "76b200db4f3fbc42",
-        "getStartingLineups": "2ed0b549445f1c98",
-        "getDraft": "be00529ee457fe94",
-        "getAwards": "b72d9b36dad66c35",
-        "getProspectRankings": "39b3c3dac93383a9",
-        "listGlossaryTerms": "d4ab488d86d54f31",
-        "getGlossaryTerm": "c1cb66c19c778c53",
-        "getVenue": "f451480392a92aa9",
-        "listFreeAgents": "a10e553511ae7738",
-        "getInjuryReport": "81b39d05e283c0be",
-        "getGameBroadcasts": "1a86f6a299f2b97c",
-        "signup": "f22dbd233607fd4e",
-        "confirmSignup": "3ebafa0521e54743"
+        "read": "b80100dffbe61dd4",
+        "listTeams": "ff011a20869015de",
+        "searchPlayers": "d364edcdc95c3c7d",
+        "getSchedule": "4897c011c340fe62",
+        "getStandings": "a85f70071e33698e",
+        "getGame": "72f431d599655f1b",
+        "getBoxScore": "b032a7ad8df85796",
+        "getPlayByPlay": "aa78640daf7b6437",
+        "getPlayer": "deb1c6e2f21e1608",
+        "getPlayerStats": "67e82ce96be3ccf9",
+        "getStatLeaders": "a4324febae53e148",
+        "getRoster": "ca4f06af25d44659",
+        "listNews": "ba122432b896960e",
+        "getArticle": "d2c8fb6cb24472e2",
+        "searchContent": "83ad5b2a68a9f700",
+        "searchVideos": "bbbe1de061a6b30a",
+        "getVideo": "06f7be8956c92c1f",
+        "getPlayback": "283a8cb6b0a40dc8",
+        "getGameHighlights": "4733616354957453",
+        "getTeam": "8d37d91d3626e653",
+        "getTeamStats": "332f091969cb682d",
+        "getWinProbability": "d585117ce8ebaf7d",
+        "getPostseasonBracket": "adb973f5347a01d1",
+        "getTeamLeaders": "3ae261fa096b6a94",
+        "getPlayerGameLog": "e394b9d3e4368c9c",
+        "listPlayerStats": "c8f52c729ae722f4",
+        "listTransactions": "fbc0ff39e5e9df05",
+        "getProbablePitchers": "fd99246a9aa59930",
+        "getStartingLineups": "b83f6743a8e21637",
+        "getDraft": "d88b55a0b207d32b",
+        "getAwards": "36180f43f3dd546d",
+        "getProspectRankings": "d8523a3d39eab5b8",
+        "listGlossaryTerms": "85de2fa13cd38d97",
+        "getGlossaryTerm": "2488a6d755272ddb",
+        "getVenue": "51bbb05e314c9301",
+        "listFreeAgents": "9f15006b76950d77",
+        "getInjuryReport": "df64e872366d017b",
+        "getGameBroadcasts": "8da3c58000471a28",
+        "subscribeToNewsletter": "2714e88557689290",
+        "signup": "eb04db54cb1fdd6b",
+        "confirmSignup": "a83386ce32accc93"
       }
     },
     "providers.mobile_de": {
@@ -143853,6 +144335,72 @@
       "digests": {
         "search": "4876f31120987915",
         "getArticle": "c1989374ed4db56a"
+      }
+    },
+    "providers.mqa_internet_doh_state_fl_us": {
+      "defs": {
+        "SearchLicensesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "licenseNumber",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "lastName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "firstName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "profession",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "detailLimit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchLicenses": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchLicensesArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchLicenses": "0d345741c630dd9d"
       }
     },
     "providers.ms_now": {
@@ -159943,6 +160491,58 @@
       },
       "digests": {
         "checkAvailability": "962cf738fa68cb0d"
+      }
+    },
+    "providers.paycom": {
+      "defs": {
+        "PaycomListOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxJobs",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "details",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listJobs": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "PaycomListOptions"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listJobs": "7776a9aed18d0806"
       }
     },
     "providers.paypal": {
@@ -184591,6 +185191,65 @@
       "digests": {
         "listAllDealers": "c3dd62c0f7c1aa42",
         "findNearestDealers": "9a01d6fcb982703b"
+      }
+    },
+    "providers.search_dca_ca_gov": {
+      "defs": {
+        "SearchLicensesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "licenseNumber",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "lastName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "firstName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "profession",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchLicenses": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchLicensesArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchLicenses": "44bcf9228e970d8a"
       }
     },
     "providers.sears": {
@@ -239511,6 +240170,39 @@
             }
           ]
         },
+        "YelpReservationAvailabilityArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "business",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "time",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "covers",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            }
+          ]
+        },
         "YelpReviewsArgs": {
           "k": "object",
           "props": [
@@ -239807,6 +240499,16 @@
             "optional": false
           }
         ],
+        "getReservationAvailability": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "YelpReservationAvailabilityArgs"
+            },
+            "optional": false
+          }
+        ],
         "getWaitlist": [
           {
             "name": "ref",
@@ -239991,25 +240693,26 @@
         ]
       },
       "digests": {
-        "search": "f774f22663498c09",
-        "getBusiness": "26885053bc19871b",
-        "searchNearby": "0dbb2d4656b97792",
-        "suggest": "30cac6b6aff3b254",
-        "getReviews": "c611206bbf523b81",
-        "getMenu": "d461affb183d3b9e",
-        "getPhotos": "389c645a04ee63ab",
-        "getQuestions": "17c5ed1f5e178a8b",
-        "getUser": "8751acf4033a4441",
-        "getCollection": "d8f930189d665167",
-        "getWaitlist": "b18497226397da4e",
-        "searchEvents": "f898eb8183764c77",
-        "listCategories": "3f06c233d6ec01d4",
-        "getOwnProfile": "f6c4a5455e986383",
-        "getCollections": "f571d2daa68c4d99",
-        "getMessages": "9026581b7efc5176",
-        "saveBusiness": "aee38267c05cdfbc",
-        "addToCollection": "1a400f2354871c40",
-        "getBookmarks": "3bf7b3907d05b29f"
+        "search": "53759763485415ed",
+        "getBusiness": "40b8db21f7d8e30c",
+        "searchNearby": "85cfb0bdd14dd76a",
+        "suggest": "b0dd61faf562fd97",
+        "getReviews": "18ce639e0ba68c53",
+        "getMenu": "eb3ea862a872b66f",
+        "getPhotos": "bfbd3e76a35128c2",
+        "getQuestions": "51f3bc2868c4519f",
+        "getUser": "778f2b89281ebf44",
+        "getCollection": "6cc481365b7c0dcc",
+        "getReservationAvailability": "7506e8dc972f48d6",
+        "getWaitlist": "819f23baf73eea95",
+        "searchEvents": "8cb8a2b954c6e456",
+        "listCategories": "cb9148982cd6defa",
+        "getOwnProfile": "395f72dccefe38ae",
+        "getCollections": "27e53df7fdac38f1",
+        "getMessages": "2a6d4ed1ff75b955",
+        "saveBusiness": "3c68a8648d0a280c",
+        "addToCollection": "66729d2dee04003b",
+        "getBookmarks": "bbf2993520d61427"
       }
     },
     "providers.yogatreecollective": {

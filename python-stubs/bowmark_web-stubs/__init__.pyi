@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 803a6b9c42cb14859715698f2b568519ff6704003361cf91429afb5469a5d489
-# 103 capabilities, 1128 providers, 7173 typed functions, 20 refused.
+# Manifest version: ca62055b40fc10c49e465e8b7d41baec71c1f98c6e0445788468069b6d83b59c
+# 103 capabilities, 1136 providers, 7189 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -5689,6 +5689,40 @@ class Prv_adorama_AdoramaCategory_Out(TypedDict):
     path: list[str]
     url: str
 
+class Prv_adp_recruiting_AdpRecruitingListOptions_In(TypedDict):
+    query: NotRequired[str]
+    maxJobs: NotRequired[float]
+
+class Prv_adp_recruiting_AdpRecruitingBoard_Out(TypedDict):
+    boardUrl: str
+    platform: Literal["workforcenow"] | Literal["myjobs"]
+    companyName: str | None
+    total: float
+    jobs: list[Prv_adp_recruiting_AdpRecruitingJob_Out]
+    warnings: list[str]
+
+class Prv_adp_recruiting_AdpRecruitingJob_Out(TypedDict):
+    id: str
+    requisitionId: str | None
+    title: str
+    facilityName: str | None
+    companyName: str | None
+    location: str | None
+    address: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    shift: str | None
+    employmentType: str | None
+    payMin: float | None
+    payMax: float | None
+    payUnit: str | None
+    payCurrency: str | None
+    payText: str | None
+    postedAt: str | None
+    url: str
+    applyUrl: str
+
 class Prv_ads_google_GoogleAdsAccount_Out(TypedDict):
     customerId: str
     name: str | None
@@ -9943,6 +9977,42 @@ class Prv_apple_AppleRemoveFromBagRequest_In(TypedDict):
 class Prv_apple_AppleRemoveFromBagResult_Out(TypedDict):
     success: bool
     message: NotRequired[str]
+
+class Prv_applicantpro_ApplicantProListOptions_In(TypedDict):
+    query: NotRequired[str]
+    maxJobs: NotRequired[float]
+    details: NotRequired[bool]
+
+class Prv_applicantpro_ApplicantProBoard_Out(TypedDict):
+    boardUrl: str
+    companyName: str | None
+    total: float
+    jobs: list[Prv_applicantpro_ApplicantProJob_Out]
+    warnings: list[str]
+
+class Prv_applicantpro_ApplicantProJob_Out(TypedDict):
+    id: str
+    title: str
+    companyName: str | None
+    department: str | None
+    location: str | None
+    address: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    country: str | None
+    shift: str | None
+    employmentType: str | None
+    workplaceType: str | None
+    payMin: float | None
+    payMax: float | None
+    payUnit: str | None
+    payType: str | None
+    payDetails: str | None
+    postedAt: str | None
+    closesAt: str | None
+    url: str
+    applyUrl: str
 
 class Prv_apploi_ApploiSearchOptions_In(TypedDict):
     query: NotRequired[str]
@@ -26502,6 +26572,24 @@ class Prv_cosign_CosignJob_Out(TypedDict):
     description: str
     applyUrl: str | None
 
+class Prv_costco_listOrders_args_In(TypedDict):
+    limit: NotRequired[float]
+    cursor: NotRequired[str]
+
+class Prv_costco_CostcoSignedInOrderPage_Out(TypedDict):
+    orders: list[Prv_costco_CostcoSignedInOrder_Out]
+    nextCursor: str | None
+
+class Prv_costco_CostcoSignedInOrder_Out(TypedDict):
+    id: str
+    placedAt: str | None
+    status: str
+    total: float | None
+    currency: str | None
+    merchant: str | None
+    itemCount: float | None
+    url: str
+
 class Prv_costco_CostcoSearchSuggestion_Out(TypedDict):
     term: str
 
@@ -28563,6 +28651,39 @@ class Prv_davidsonhomes_DavidsonhomesHomeDetail_Out(TypedDict):
 class Prv_davidsonhomes_DavidsonhomesHomeDetail_Out_coordinates_u0_Out(TypedDict):
     lat: float
     lng: float
+
+class Prv_dayforce_DayforceListOptions_In(TypedDict):
+    query: NotRequired[str]
+    maxJobs: NotRequired[float]
+    details: NotRequired[bool]
+
+class Prv_dayforce_DayforceBoard_Out(TypedDict):
+    boardUrl: str
+    companyName: str | None
+    total: float
+    jobs: list[Prv_dayforce_DayforceJob_Out]
+    warnings: list[str]
+
+class Prv_dayforce_DayforceJob_Out(TypedDict):
+    id: str
+    requisitionId: str | None
+    title: str
+    facilityName: str | None
+    companyName: str | None
+    location: str | None
+    address: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    shift: str | None
+    employmentType: str | None
+    payMin: float | None
+    payMax: float | None
+    payUnit: str | None
+    payCurrency: str | None
+    postedAt: str | None
+    url: str
+    applyUrl: str
 
 class Prv_dblp_dblpSearchOptions_In(TypedDict):
     limit: NotRequired[float]
@@ -35466,6 +35587,11 @@ class Prv_etsy_EtsyCart_Out_checkout_Out(TypedDict):
     url: str
     note: str
 
+class Prv_etsy_EtsyPurchases_Out(TypedDict):
+    items: list[Prv_etsy_EtsyCartItem_Out]
+    empty: bool
+    url: str
+
 class Prv_etsy_listShopSoldItems_nameOrUrl_u1_In(TypedDict):
     shop: str
     page: NotRequired[float]
@@ -36096,6 +36222,19 @@ class Prv_eventsource_EventSourceInquiryContact_Out(TypedDict):
     inquiryRequestEmail: str
     ownerName: str
     ownerLogoUrl: str
+
+class Prv_evite_com_evite_comDesign_Out(TypedDict):
+    id: str
+    name: str
+    kind: Literal["invitation"] | Literal["card"]
+    tier: str | None
+    url: str
+    imageUrl: str | None
+
+class Prv_evite_com_evite_comCategory_Out(TypedDict):
+    name: str
+    path: str
+    kind: Literal["invitation"] | Literal["card"]
 
 class Prv_evolutionofsmooth_startShadeQuiz_return_Out(TypedDict):
     quizResponseId: str
@@ -50188,6 +50327,54 @@ class Prv_identitygroup_IdentitygroupMountOptionResult_Out(TypedDict):
     checkoutUrl: str | None
     message: str
 
+class Prv_idfpr_illinois_gov_SearchIlLicensesArgs_In(TypedDict):
+    licenseNumber: NotRequired[str]
+    lastName: NotRequired[str]
+    firstName: NotRequired[str]
+    profession: NotRequired[Literal["RN"] | Literal["LPN"] | Literal["LVN"] | Literal["APRN"] | Literal["NP"] | Literal["PA"] | Literal["MD"] | Literal["DO"] | Literal["MD/DO"]]
+    limit: NotRequired[float]
+    detailLimit: NotRequired[float]
+
+class Prv_idfpr_illinois_gov_IlLicenseSearch_Out(TypedDict):
+    total: float
+    match: Literal["not_found"] | Literal["single"] | Literal["multi_match"]
+    licenses: list[Prv_idfpr_illinois_gov_IlLicense_Out]
+    sourceUrl: str
+    fetchedAt: str
+    dataUpdatedAt: str | None
+    warnings: list[str]
+
+class Prv_idfpr_illinois_gov_IlLicense_Out(TypedDict):
+    name: str
+    firstName: str | None
+    middleName: str | None
+    lastName: str | None
+    licenseNumber: str
+    licenseType: str
+    profession: Literal["RN"] | Literal["LPN"] | Literal["APRN"] | Literal["PA"] | Literal["MD/DO"] | Literal["MD"] | Literal["DO"]
+    board: str
+    state: Literal["IL"]
+    status: str | None
+    issueDate: str | None
+    effectiveDate: str | None
+    expirationDate: str | None
+    disciplineFlag: bool | None
+    compactFlag: bool | None
+    city: str | None
+    county: str | None
+    addressState: str | None
+    specialty: str | None
+    discipline: list[Prv_idfpr_illinois_gov_IlDisciplineAction_Out]
+    lastModified: str | None
+    detailUrl: str
+
+class Prv_idfpr_illinois_gov_IlDisciplineAction_Out(TypedDict):
+    caseNumber: str | None
+    action: str | None
+    startDate: str | None
+    endDate: str | None
+    reason: str | None
+
 class Prv_idme_IdmeServiceStatus_Out(TypedDict):
     indicator: str
     description: str
@@ -52181,6 +52368,21 @@ class Prv_independent_BookmarkResult_Out(TypedDict):
     status: float
     ok: bool
     message: str | None
+
+class Prv_independent_PostCommentArgs_In(TypedDict):
+    url: str
+    text: str
+    replyTo: NotRequired[str]
+
+class Prv_independent_CommentWriteResult_Out(TypedDict):
+    articleId: str
+    commentId: str | None
+    status: float
+    ok: bool
+
+class Prv_independent_DeleteCommentArgs_In(TypedDict):
+    url: str
+    commentId: str
 
 class Prv_independent_ListBookmarksResult_Out(TypedDict):
     raw: Mapping[str, Any]
@@ -65528,6 +65730,14 @@ class Prv_mlb_MlbBroadcast_Out(TypedDict):
     availability: str | None
     availableForStreaming: bool
 
+class Prv_mlb_MlbSubscribeToNewsletterArgs_In(TypedDict):
+    email: str
+
+class Prv_mlb_MlbNewsletterSubscription_Out(TypedDict):
+    email: str
+    subscribed: bool
+    submissionId: str | None
+
 class Prv_mlb_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
     channel: Literal["email"] | Literal["sms"]
@@ -66165,6 +66375,40 @@ class Prv_movieweb_MoviewebArticle_Out(TypedDict):
     modifiedAt: NotRequired[str]
     sections: list[str]
     body: list[str]
+
+class Prv_mqa_internet_doh_state_fl_us_SearchLicensesArgs_In(TypedDict):
+    licenseNumber: NotRequired[str]
+    lastName: NotRequired[str]
+    firstName: NotRequired[str]
+    profession: NotRequired[str]
+    limit: NotRequired[float]
+    detailLimit: NotRequired[float]
+
+class Prv_mqa_internet_doh_state_fl_us_FlLicenseSearch_Out(TypedDict):
+    outcome: Literal["not_found"] | Literal["single"] | Literal["multi_match"]
+    total: float
+    licenses: list[Prv_mqa_internet_doh_state_fl_us_FlLicense_Out]
+    sourceUrl: str
+    fetchedAt: str
+    warnings: list[str]
+
+class Prv_mqa_internet_doh_state_fl_us_FlLicense_Out(TypedDict):
+    name: str
+    licenseNumber: str
+    licenseType: str
+    profession: str
+    state: Literal["FL"]
+    status: str | None
+    issueDate: str | None
+    expirationDate: str | None
+    disciplineFlag: bool | None
+    publicComplaintFlag: bool | None
+    compactFlag: bool | None
+    qualification: str | None
+    city: str | None
+    county: None
+    detailUrl: str
+    detailRead: bool
 
 class Prv_ms_now_MsNowSearchArgs_In(TypedDict):
     query: str
@@ -73482,6 +73726,40 @@ class Prv_pawsup_PawsUpStayOption_Out(TypedDict):
     stayBeforeTax: float | None
     stayWithTaxesAndFees: float | None
     cancellationText: str | None
+
+class Prv_paycom_PaycomListOptions_In(TypedDict):
+    query: NotRequired[str]
+    maxJobs: NotRequired[float]
+    details: NotRequired[bool]
+
+class Prv_paycom_PaycomBoard_Out(TypedDict):
+    boardUrl: str
+    companyName: str | None
+    total: float
+    jobs: list[Prv_paycom_PaycomJob_Out]
+    warnings: list[str]
+
+class Prv_paycom_PaycomJob_Out(TypedDict):
+    id: str
+    title: str
+    companyName: str | None
+    facilityName: str | None
+    location: str | None
+    address: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    shift: str | None
+    employmentType: str | None
+    category: str | None
+    payMin: float | None
+    payMax: float | None
+    payUnit: str | None
+    payText: str | None
+    postedAt: str | None
+    isHotJob: bool
+    url: str
+    applyUrl: str
 
 class Prv_paypal_PaypalEstimateFeeArgs_In(TypedDict):
     amount: float
@@ -84499,6 +84777,51 @@ class Prv_seakeeper_SeakeeperNearbyDealer_Out(TypedDict):
     tier: str
     tierLabel: str
     distanceMiles: float
+
+class Prv_search_dca_ca_gov_SearchLicensesArgs_In(TypedDict):
+    licenseNumber: NotRequired[str]
+    lastName: NotRequired[str]
+    firstName: NotRequired[str]
+    profession: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_search_dca_ca_gov_DcaLicenseSearch_Out(TypedDict):
+    total: float
+    match: Literal["none"] | Literal["single"] | Literal["multiple"]
+    licenses: list[Prv_search_dca_ca_gov_DcaLicense_Out]
+    sourceUrl: str
+    sources: list[Prv_search_dca_ca_gov_DcaLicenseSearch_Out_sources_item_Out]
+    dataAsOf: str | None
+    fetchedAt: str
+    warnings: list[str]
+
+class Prv_search_dca_ca_gov_DcaLicense_Out(TypedDict):
+    name: str
+    lastName: str
+    firstName: str | None
+    middleName: str | None
+    licenseNumber: str
+    licenseType: str
+    profession: Literal["RN"] | Literal["NP"] | Literal["CRNA"] | Literal["CNM"] | Literal["CNS"] | Literal["PHN"] | Literal["LVN"] | Literal["PT"] | Literal["PA"] | Literal["MD"] | Literal["DO"]
+    board: str
+    state: Literal["CA"]
+    status: str
+    statusCategory: Literal["active"] | Literal["expired"] | Literal["inactive"] | Literal["other"]
+    issueDate: str | None
+    expirationDate: str | None
+    disciplineFlag: bool | None
+    compactFlag: bool | None
+    city: str | None
+    county: str | None
+    addressState: str | None
+    detailUrl: str | None
+    verifyUrl: str
+
+class Prv_search_dca_ca_gov_DcaLicenseSearch_Out_sources_item_Out(TypedDict):
+    board: str
+    file: str
+    url: str
+    updatedAt: str | None
 
 class Prv_sears_SearsSearchQuery_In(TypedDict):
     query: str
@@ -110544,6 +110867,21 @@ class Prv_yelp_YelpCollectionBusiness_Out(TypedDict):
     region: str | None
     imageUrl: str | None
 
+class Prv_yelp_YelpReservationAvailabilityArgs_In(TypedDict):
+    business: str
+    date: str
+    time: str
+    covers: float
+
+class Prv_yelp_YelpReservationAvailability_Out(TypedDict):
+    available: bool
+    slots: list[Any]
+    note: str | None
+    bizId: str
+    date: str
+    time: str
+    covers: float
+
 class Prv_yelp_YelpWaitlist_Out(TypedDict):
     onWaitlist: bool
     open: bool | None
@@ -115858,6 +116196,26 @@ class Prv_adorama(Protocol):
         category sitemap.
         """
 
+class Prv_adp_recruiting(Protocol):
+    """Open jobs on an employer's ADP career site — an ADP Workforce Now Career Center
+    (workforcenow.adp.com/…/recruitment.html?cid={guid}, e.g. Riverwood Healthcare Center,
+    Wagoner Community Hospital) or an ADP Recruiting Management site (myjobs.adp.com/{site},
+    e.g. Hunt Regional Healthcare, Mountain Health Network) — title, requisition id,
+    facility, address, city/state/zip, shift, full/part time, pay range and unit, posted day
+    and posting link, live off the site's own public JSON.
+    """
+
+    async def listJobs(self, company: str, options: Prv_adp_recruiting_AdpRecruitingListOptions_In, /) -> Prv_adp_recruiting_AdpRecruitingBoard_Out:
+        """Open jobs on one ADP career site, live, until `maxJobs` (default 200, at most 1000).
+        `company` is the career-site URL: a Workforce Now Career Center link
+        ("https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=a7d85d0d-fc6b-44ce-9b96-3bcf63b801e7";
+        a link with &jobId= works too) or a MyJobs link
+        ("https://myjobs.adp.com/huntregional/cx/job-listing"). `query` keeps jobs whose title
+        has every word (ADP's APIs have no keyword search). `total` is the site's own count
+        before that filter; an empty site is zero jobs, not an error. Errors start with a code
+        word: not_found, rate_limited, captcha_gate, login_required, source_down, schema_drift.
+        """
+
 class Prv_ads_google(Protocol):
     """Read-only stats from the caller's OWN Google Ads account: accounts, and each campaign's
     cost, impressions, clicks, CTR, avg. CPC and conversions. Needs the caller signed in to
@@ -117945,6 +118303,25 @@ class Prv_apple(Protocol):
         """Remove an item from the shopping bag by its UUID. Takes the item's UUID from getBag's
         raw output and the CSRF token from the bag page's meta tag. Returns success
         confirmation.
+        """
+
+class Prv_applicantpro(Protocol):
+    """Open jobs on an employer's ApplicantPro career site (<employer>.applicantpro.com/jobs/,
+    used by many small US hospitals and nursing homes, e.g. Harney District Hospital, Mile
+    Bluff Medical Center) — title, department, street address, city, state, ZIP, employment
+    type, pay range and its period, posted and closing day, and the posting link, live off
+    the site's own JSON list, with its keyword filter.
+    """
+
+    async def listJobs(self, company: str, options: Prv_applicantpro_ApplicantProListOptions_In, /) -> Prv_applicantpro_ApplicantProBoard_Out:
+        """Open jobs on one ApplicantPro career site, live, until `maxJobs` (default 200, at most
+        1000). `company` is the career-site URL ("https://harneydh.applicantpro.com/jobs/");
+        `query` is the site's own keyword filter. The list is one request; `details` (default
+        true) also reads each posting's page, four at a time, for its ZIP code — pass `details:
+        false` for a faster list without it. `total` is the site's own count. No matching job
+        returns `jobs: []`. Errors start with a code word: `not_found` (no career site at that
+        address, caller-fixable), `source_down`, `rate_limited`, `captcha_gate`,
+        `login_required`, `schema_drift`.
         """
 
 class Prv_apploi(Protocol):
@@ -126174,6 +126551,11 @@ class Prv_costco(Protocol):
     brand, face value and price.
     """
 
+    async def listOrders(self, args: Prv_costco_listOrders_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_costco_CostcoSignedInOrderPage_Out:
+        """The signed-in member's own Costco.com orders, newest first — order number, date placed,
+        status, total and the order's page. Pass back nextCursor for older orders.
+        """
+
     async def search(self, query: str, /) -> list[Prv_costco_CostcoSearchSuggestion_Out]:
         """Costco's own search-bar autocomplete suggestions for a typed term — real phrases
         Costco's search would suggest, not a product listing. The site's product-search and
@@ -127318,6 +127700,25 @@ class Prv_davidsonhomes(Protocol):
         `getCommunity()` or `getRegion()`'s community list, e.g.
         "…/bailey-park/available-homes/28-aurora-circle". THROWS on an unknown path, naming
         `getCommunity()` as the way to find current ones.
+        """
+
+class Prv_dayforce(Protocol):
+    """Open jobs on an employer's Dayforce (Ceridian) career site
+    (jobs.dayforcehcm.com/en-US/{client}/{site}, e.g. Memorial Community Hospital & Health
+    System, Marshall Health) — title, requisition id, facility, full address,
+    city/state/zip, shift and employment type, hiring pay range and unit, posted day,
+    posting and apply links, live off the site's own JSON search and posting pages.
+    """
+
+    async def listJobs(self, company: str, options: Prv_dayforce_DayforceListOptions_In, /) -> Prv_dayforce_DayforceBoard_Out:
+        """Open jobs on one Dayforce career site, live, until `maxJobs` (default 100, at most
+        1000), 25 a request. `company` is the career-site URL
+        ("https://jobs.dayforcehcm.com/en-US/mchhs/CANDIDATEPORTAL"; a posting link or an older
+        usNN.dayforcehcm.com/CandidatePortal link works too); `query` is the site's keyword
+        search. `details` (default true) also reads each posting's page for its pay range, pay
+        unit and employment type. `total` is the site's own count for the query; an empty board
+        is zero jobs, not an error. Errors start with a code word: not_found, rate_limited,
+        captcha_gate, login_required, source_down, schema_drift.
         """
 
 class Prv_dblp(Protocol):
@@ -130466,6 +130867,13 @@ class Prv_etsy(Protocol):
         a signed-out session is refused, never read as an empty cart.
         """
 
+    async def listPurchases(self, opts: ConnectionOption | None = None, /) -> Prv_etsy_EtsyPurchases_Out:
+        """The listings in the signed-in caller's own Etsy purchase history (/your/purchases) —
+        listing id, title and URL. Needs the caller's Etsy sign-in; a signed-out session is
+        refused, never read as no purchases. Order totals, dates and shipping status are not
+        read yet.
+        """
+
     async def listShopSoldItems(self, nameOrUrl: str | Prv_etsy_listShopSoldItems_nameOrUrl_u1_In, /) -> Prv_etsy_EtsySoldPage_Out:
         """The sales an Etsy shop has made, newest first, one page at a time (`page` from 1, 24 per
         page) — listing id, title, image and listing URL. Each row is one sale, so a listing
@@ -130761,6 +131169,29 @@ class Prv_eventsource(Protocol):
 
     async def getShowroomInquiryContact(self, code: str, /) -> Prv_eventsource_EventSourceInquiryContact_Out:
         """Reads who a showroom's Send Inquiry button emails, without submitting anything."""
+
+class Prv_evite_com(Protocol):
+    """Evite's invitation and greeting-card design gallery: search designs by theme, list the
+    site's categories, and list the designs in one category — each with its create-page
+    link.
+    """
+
+    async def searchDesigns(self, query: str, kind: Literal["invitation"] | Literal["card"], /) -> list[Prv_evite_com_evite_comDesign_Out]:
+        """Searches Evite's design gallery by words (e.g. "birthday", "baby shower", "thank you")
+        and returns the matching invitation and card designs with name, kind, tier and
+        create-page url. Pass kind "card" in the optional second argument to search greeting
+        cards.
+        """
+
+    async def listCategories(self, /) -> list[Prv_evite_com_evite_comCategory_Out]:
+        """Lists the invitation and card categories in Evite's own site navigation, each with the
+        path to hand to listCategoryDesigns.
+        """
+
+    async def listCategoryDesigns(self, path: str, /) -> list[Prv_evite_com_evite_comDesign_Out]:
+        """Lists the designs in one Evite category page, given a path from listCategories (e.g.
+        "/invites/baby-kids/baby/baby-shower/").
+        """
 
 class Prv_evolutionofsmooth(Protocol):
     """eos's Dewy Lip Shine Shade Finder quiz (Octane AI) — walks the site's real 5-question
@@ -137980,6 +138411,20 @@ class Prv_identitygroup(Protocol):
         name, not an error.
         """
 
+class Prv_idfpr_illinois_gov(Protocol):
+    """Illinois healthcare license verification (IDFPR): RN, LPN, APRN, PA and physician
+    licenses by number or name, with status, dates, discipline, city and county.
+    """
+
+    async def searchLicenses(self, args: Prv_idfpr_illinois_gov_SearchIlLicensesArgs_In, /) -> Prv_idfpr_illinois_gov_IlLicenseSearch_Out:
+        """Looks up Illinois healthcare licenses (RN, LPN, APRN, physician assistant, physician
+        MD/DO) issued by IDFPR, by license number or by last name (optional first-name prefix
+        and profession), from IDFPR's own daily-refreshed public license dataset; returns every
+        match with status, original issue, effective and expiration dates, the ever-disciplined
+        flag, disciplinary actions, city and county, plus whether the name matched one person or
+        several.
+        """
+
 class Prv_idme(Protocol):
     """ID.me's public half, read logged out: ID.me Shop's member discounts and cash back
     (stores, offers, categories, which stores discount military, nurses, teachers and other
@@ -138698,6 +139143,12 @@ class Prv_independent(Protocol):
 
     async def removeBookmark(self, args: Prv_independent_BookmarkArgs_In, opts: ConnectionOption | None = None, /) -> Prv_independent_BookmarkResult_Out:
         """Removes an article from the signed-in caller's bookmarks."""
+
+    async def postComment(self, args: Prv_independent_PostCommentArgs_In, opts: ConnectionOption | None = None, /) -> Prv_independent_CommentWriteResult_Out:
+        """Posts a comment (or a reply) on an article as the signed-in caller (Viafoura)."""
+
+    async def deleteComment(self, args: Prv_independent_DeleteCommentArgs_In, opts: ConnectionOption | None = None, /) -> Prv_independent_CommentWriteResult_Out:
+        """Deletes one of the signed-in caller's own comments."""
 
     async def listBookmarks(self, opts: ConnectionOption | None = None, /) -> Prv_independent_ListBookmarksResult_Out:
         """Lists the signed-in caller's bookmarked articles, from the site's Bookmarks page."""
@@ -145562,6 +146013,11 @@ class Prv_mlb(Protocol):
         national or local, and whether it streams. Takes a gamePk from getSchedule().
         """
 
+    async def subscribeToNewsletter(self, args: Prv_mlb_MlbSubscribeToNewsletterArgs_In, /) -> Prv_mlb_MlbNewsletterSubscription_Out:
+        """Subscribes an email address to MLB.com's own newsletter form. The form currently offers
+        MLB.com email updates; this is a write and may require the site's reCAPTCHA check.
+        """
+
     async def signup(self, args: Any, /) -> Prv_mlb_signup_return_u0_Out | Prv_mlb_signup_return_u1_Out | Prv_mlb_signup_return_u2_Out | Prv_mlb_signup_return_u3_Out:
         """Makes a NEW MLB account with the person's own email and password, in a session. Pauses
         with `needs_code` / `needs_phone` whenever the site wants something only the person has;
@@ -145846,6 +146302,21 @@ class Prv_movieweb(Protocol):
     async def getArticle(self, args: Prv_movieweb_MoviewebGetArticleArgs_In, /) -> Prv_movieweb_MoviewebArticle_Out:
         """One movieweb.com article read by its URL: headline, description, author, publish and
         modified time, sections and the body paragraphs.
+        """
+
+class Prv_mqa_internet_doh_state_fl_us(Protocol):
+    """Florida healthcare license lookup (Florida DOH, mqa-internet.doh.state.fl.us): RN, LPN,
+    APRN, PA, MD, DO, CNA and every other DOH profession by license number or name, with
+    status, issue and expiry dates, discipline, public complaint and multistate (compact)
+    status.
+    """
+
+    async def searchLicenses(self, args: Prv_mqa_internet_doh_state_fl_us_SearchLicensesArgs_In, /) -> Prv_mqa_internet_doh_state_fl_us_FlLicenseSearch_Out:
+        """Looks up Florida healthcare licenses (RN, LPN, APRN, PA, MD, DO, CNA and every other
+        Department of Health profession) by license number, or by last name with optional first
+        name and profession; returns each match's name, license number, profession, status and
+        city, and for the first few opens the license page for issue and expiry dates,
+        discipline on file, public complaint and multistate (compact) status.
         """
 
 class Prv_ms_now(Protocol):
@@ -149330,6 +149801,27 @@ class Prv_pawsup(Protocol):
         party with its nightly rate and stay total, cheapest first. available: false means
         nothing is bookable for those dates: sold out, under the minimum stay, or past the
         booking horizon. A party larger than the biggest unit (9) is refused.
+        """
+
+class Prv_paycom(Protocol):
+    """Open jobs on an employer's public Paycom job board
+    (paycomonline.net/v4/ats/web.php/jobs?clientkey=…, used by many US hospitals and nursing
+    homes, e.g. Onslow Memorial Hospital, Pagosa Springs Medical Center) — title, facility,
+    city, state, ZIP, position type, shift, pay range and its period, posted day and the
+    posting link, live off the board's own JSON API, with its keyword filter.
+    """
+
+    async def listJobs(self, company: str, options: Prv_paycom_PaycomListOptions_In, /) -> Prv_paycom_PaycomBoard_Out:
+        """Open jobs on one Paycom job board, live, until `maxJobs` (default 200, at most 1000),
+        100 a request. `company` is the board URL
+        ("https://www.paycomonline.net/v4/ats/web.php/jobs?clientkey=FB1A890F98B1D3DDFF7273EC6DDED38E",
+        or its /portal/<KEY>/career-page form); `query` is the board's own keyword filter.
+        `details` (default true) also reads each posting, four at a time, for its pay, shift,
+        category, street address and posted day — pass `details: false` for a faster list of
+        title, facility, city, state, ZIP and position type. `total` is the board's own count.
+        No matching job returns `jobs: []`. Errors start with a code word: `not_found` (no board
+        for that client key, caller-fixable), `source_down`, `rate_limited`, `captcha_gate`,
+        `login_required`, `schema_drift`.
         """
 
 class Prv_paypal(Protocol):
@@ -154728,6 +155220,21 @@ class Prv_seakeeper(Protocol):
         """Ranks every real Seakeeper dealer by distance from a US zip and returns the nearest
         `limit` (default 20, matching the site's own displayed count), each with its real tier
         and how far it is.
+        """
+
+class Prv_search_dca_ca_gov(Protocol):
+    """California healthcare license lookup (DCA: Registered Nursing incl. NP/CRNA/CNM/CNS,
+    Vocational Nursing (LVN) and Psych Techs, Physician Assistants, Medical Board (MD),
+    Osteopathic Board (DO)) by license number or name, with status, issue and expiry dates,
+    city and county, from DCA's weekly public license files.
+    """
+
+    async def searchLicenses(self, args: Prv_search_dca_ca_gov_SearchLicensesArgs_In, /) -> Prv_search_dca_ca_gov_DcaLicenseSearch_Out:
+        """Looks up California healthcare licenses issued by DCA boards (RN, NP, CRNA, CNM, CNS,
+        PHN, LVN, psychiatric technician, PA, MD, DO) by license number or by last name
+        (optionally first name and profession), returning name, number, type, status, issue and
+        expiry dates, city and county for every match, from DCA's weekly public information
+        files.
         """
 
 class Prv_sears(Protocol):
@@ -166993,6 +167500,13 @@ class Prv_yelp(Protocol):
         id. Read-only.
         """
 
+    async def getReservationAvailability(self, args: Prv_yelp_YelpReservationAvailabilityArgs_In, /) -> Prv_yelp_YelpReservationAvailability_Out:
+        """Reads the open reservation slots a restaurant offers through Yelp Reservations for a
+        date (YYYY-MM-DD), time (HH:MM) and party size, taking a /biz/ url or alias from search.
+        available is false when the restaurant is not on Yelp Reservations or has nothing for
+        that request. Slot rows are Yelp's own, passed through. Read-only.
+        """
+
     async def getWaitlist(self, ref: str, /) -> Prv_yelp_YelpWaitlist_Out:
         """Reads a restaurant's Yelp Waitlist state off its business page: whether it is on Yelp
         Waitlist at all, whether it is taking parties right now, the quoted wait range in
@@ -168184,6 +168698,7 @@ class BowmarkProviders(Protocol):
     adobe: Prv_adobe
     adoptapet: Prv_adoptapet
     adorama: Prv_adorama
+    adp_recruiting: Prv_adp_recruiting
     ads_google: Prv_ads_google
     adsmanager_facebook: Prv_adsmanager_facebook
     aetna_directory: Prv_aetna_directory
@@ -168236,6 +168751,7 @@ class BowmarkProviders(Protocol):
     app_store: Prv_app_store
     appfolio: Prv_appfolio
     apple: Prv_apple
+    applicantpro: Prv_applicantpro
     apploi: Prv_apploi
     aquaphoenixsci: Prv_aquaphoenixsci
     arajet: Prv_arajet
@@ -168472,6 +168988,7 @@ class BowmarkProviders(Protocol):
     datareportal: Prv_datareportal
     dati_lombardia: Prv_dati_lombardia
     davidsonhomes: Prv_davidsonhomes
+    dayforce: Prv_dayforce
     dblp: Prv_dblp
     dc_medicaid: Prv_dc_medicaid
     dealnews: Prv_dealnews
@@ -168540,6 +169057,7 @@ class BowmarkProviders(Protocol):
     eventbrite: Prv_eventbrite
     eventim: Prv_eventim
     eventsource: Prv_eventsource
+    evite_com: Prv_evite_com
     evolutionofsmooth: Prv_evolutionofsmooth
     evolvemedspa: Prv_evolvemedspa
     evreward: Prv_evreward
@@ -168683,6 +169201,7 @@ class BowmarkProviders(Protocol):
     icims: Prv_icims
     idealista: Prv_idealista
     identitygroup: Prv_identitygroup
+    idfpr_illinois_gov: Prv_idfpr_illinois_gov
     idme: Prv_idme
     ign: Prv_ign
     ihg: Prv_ihg
@@ -168833,6 +169352,7 @@ class BowmarkProviders(Protocol):
     monotaro: Prv_monotaro
     mossyoak: Prv_mossyoak
     movieweb: Prv_movieweb
+    mqa_internet_doh_state_fl_us: Prv_mqa_internet_doh_state_fl_us
     ms_now: Prv_ms_now
     msc: Prv_msc
     msc_fema: Prv_msc_fema
@@ -168915,6 +169435,7 @@ class BowmarkProviders(Protocol):
     paulgraham: Prv_paulgraham
     pausestudio: Prv_pausestudio
     pawsup: Prv_pawsup
+    paycom: Prv_paycom
     paypal: Prv_paypal
     pcpartpicker: Prv_pcpartpicker
     peek: Prv_peek
@@ -169037,6 +169558,7 @@ class BowmarkProviders(Protocol):
     scribd: Prv_scribd
     scryfall: Prv_scryfall
     seakeeper: Prv_seakeeper
+    search_dca_ca_gov: Prv_search_dca_ca_gov
     sears: Prv_sears
     seatgeek: Prv_seatgeek
     seats_aero: Prv_seats_aero
