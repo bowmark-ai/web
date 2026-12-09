@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: a5de24ca53e3d0a7eb6a5b0fdbdc59c3e57c131c0b91686098698983664870b0
-// 103 capabilities, 1125 providers, 7191 typed functions, 20 refused.
+// Manifest version: 451240b6698f234f0c8180df8b4798fd527f786b05a34732529993a8b7590a70
+// 103 capabilities, 1127 providers, 7199 typed functions, 20 refused.
 // 143,775 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -79718,6 +79718,68 @@ interface ListBookmarksResult {
   }
 }
 
+declare namespace BowmarkProvider_indiegogo {
+  // ── Indiegogo — the unit's own declarations, verbatim ──
+interface IndiegogoSearchArgs {
+  query: string;
+  limit?: number;
+}
+
+interface IndiegogoProjectArgs {
+  url: string;
+}
+
+interface IndiegogoSearchResult {
+  title: string;
+  url: string;
+  creator: string | null;
+  phase: string | null;
+  funding: string | null;
+  backers: number | null;
+  followers: number | null;
+}
+
+interface IndiegogoSearchPage {
+  results: IndiegogoSearchResult[];
+  total: number | null; // always null: Indiegogo prints no match count
+  page: number; // always 1: the first page of 24 cards is read
+  pageCount: number | null; // null: the site does not say
+  returned: number; // results.length
+  warnings: string[]; // empty when results is the whole answer; otherwise names what was left out (more pages, gamefound.com-hosted cards)
+}
+
+interface IndiegogoProject {
+  title: string;
+  url: string;
+  creator: string | null;
+  tagline: string | null;
+  fundsGathered: number | null;
+  currencySymbol: string | null;
+  backers: number | null;
+  followers: number | null;
+  campaignEnd: string | null;
+}
+
+  /**
+   * Search Indiegogo crowdfunding projects and read a project's funds raised, backers, followers
+   * and campaign end date.
+   */
+  interface Unit {
+    /**
+     * Searches Indiegogo crowdfunding projects by keyword and returns a page: `results` holds each
+     * project's title, URL, creator, phase, funding total and backer count, and `warnings` says
+     * what was left out.
+     */
+    search(args: IndiegogoSearchArgs): Promise<IndiegogoSearchPage>;
+
+    /**
+     * Reads an Indiegogo project's creator, tagline, funds raised in the campaign's currency,
+     * backer and follower counts and campaign end date.
+     */
+    project(args: IndiegogoProjectArgs): Promise<IndiegogoProject>;
+  }
+}
+
 declare namespace BowmarkProvider_infor_cloudsuite {
   // ── Infor CloudSuite HCM job boards — the unit's own declarations, verbatim ──
 interface InforCloudSuiteJob {
@@ -94087,6 +94149,76 @@ interface ManufactPlansResult {
   }
 }
 
+declare namespace BowmarkProvider_maplestory_io {
+  // ── maplestory.io — the unit's own declarations, verbatim ──
+interface SearchOptions {
+  limit?: number; // 1-50, default 10
+}
+
+interface ItemRow {
+  id: number;
+  name: string;
+  description: string;
+  category: string;
+  subCategory: string;
+  requiredLevel: number | null;
+  isCash: boolean;
+}
+
+interface ItemDetail {
+  id: number;
+  name: string;
+  description: string;
+  category: string;
+  subCategory: string;
+  equipGroup: string; // empty for non-equipment
+  isCash: boolean;
+  sellPrice: number | null;
+  stats: Record<string, number>; // every numeric metaInfo field, e.g. incPAD, tuc, reqLevel
+}
+
+interface MobRow {
+  id: number;
+  name: string;
+  level: number | null;
+  mobType: string;
+  isBoss: boolean;
+}
+
+interface MapRow {
+  id: number;
+  name: string;
+  streetName: string;
+}
+
+  /**
+   * MapleStory game data from maplestory.io: search items, mobs (monsters) and maps by name, and
+   * read one item's stats.
+   */
+  interface Unit {
+    /**
+     * Searches MapleStory items (equipment, consumables, etc.) by name on maplestory.io; returns
+     * id, name, category and required level per row.
+     */
+    searchItems(query: string, options: SearchOptions): Promise<{ query: string; items: ItemRow[] }>;
+
+    /**
+     * Reads one MapleStory item by id (from searchItems): name, category, sell price and every
+     * numeric stat (attack, required stats, upgrade slots).
+     */
+    getItem(id: number): Promise<ItemDetail>;
+
+    /**
+     * Searches MapleStory mobs (monsters) by name; returns id, name, level and whether it is a
+     * boss.
+     */
+    searchMobs(query: string, options: SearchOptions): Promise<{ query: string; mobs: MobRow[] }>;
+
+    /** Searches MapleStory maps by name; returns map id, name and street (area) name. */
+    searchMaps(query: string, options: SearchOptions): Promise<{ query: string; maps: MapRow[] }>;
+  }
+}
+
 declare namespace BowmarkProvider_marianatek {
   // ── Mariana Tek — the unit's own declarations, verbatim ──
 interface marianatekRow {
@@ -99983,6 +100115,20 @@ interface MlbProspect {
      * or local, and whether it streams. Takes a gamePk from getSchedule().
      */
     getGameBroadcasts(args: MlbGameArgs): Promise<MlbGameBroadcasts>;
+
+    /**
+     * Makes a NEW MLB account with the person's own email and password, in a session. Pauses with
+     * `needs_code` / `needs_phone` whenever the site wants something only the person has; continue
+     * with `confirmSignup` in the same session. Ends `signed_up` with the login saved and the
+     * credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -643976,6 +644122,7 @@ interface BowmarkProviders {
   imgur: BowmarkProvider_imgur.Unit;
   indeed: BowmarkProvider_indeed.Unit;
   independent: BowmarkProvider_independent.Unit;
+  indiegogo: BowmarkProvider_indiegogo.Unit;
   infor_cloudsuite: BowmarkProvider_infor_cloudsuite.Unit;
   inspirecommunities: BowmarkProvider_inspirecommunities.Unit;
   instacart: BowmarkProvider_instacart.Unit;
@@ -644068,6 +644215,7 @@ interface BowmarkProviders {
   mango: BowmarkProvider_mango.Unit;
   mangomint: BowmarkProvider_mangomint.Unit;
   manufact_com: BowmarkProvider_manufact_com.Unit;
+  maplestory_io: BowmarkProvider_maplestory_io.Unit;
   marianatek: BowmarkProvider_marianatek.Unit;
   marketplace_visualstudio: BowmarkProvider_marketplace_visualstudio.Unit;
   marketwatch: BowmarkProvider_marketwatch.Unit;

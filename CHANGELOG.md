@@ -7,6 +7,273 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.90.0 (2026-12-09)
+
+**Websites**
+
+- +41 websites, +310 functions, -195 websites, -2,677 functions. 167,547 websites and 1,697,862 functions in all.
+
+Added:
+
+- 39 websites, functions not listed yet:
+  - aftershokz.com
+  - aoyaanew.com
+  - beautycos.ie
+  - boostapp.co.il
+  - brownskinbrunchin.com
+  - caspeco.com
+  - chooseatherapist.com
+  - classicedge.ca
+  - dimercom.mx
+  - ditur.se
+  - duckduckbaby.in
+  - ecddiesel.com
+  - empregandobrasil.com.br
+  - esheria.ai
+  - fmic.pl
+  - freeed.com
+  - geobezdan.com
+  - healthrx.com
+  - hudson-clarke.com
+  - kenmiso.com
+  - kgi.dk
+  - lavajoy.com
+  - luxurycandlesupplies.co.uk
+  - mockuuups.studio
+  - null-bar.de
+  - onlineklas.info
+  - pcbox.com
+  - petiteamelie.fr
+  - powerbulbs.com
+  - proudpoppyclothing.com.au
+  - proxies.sx
+  - remotehamradio.com
+  - rostmarket.com.ua
+  - sanjuandailystar.com
+  - simafri.com
+  - solva.kz
+  - thesexshed.com
+  - tudjukki.hu
+  - veterinarians.org
+- maplestory.io: `getItem`, `searchItems`, `searchMaps`, `searchMobs`
+- indiegogo.com: `project`, `search`
+
+Changed:
+
+- 5 websites, each removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - broadwaylifestyle.com
+  - coilovers.com
+  - luxurionworld.com
+  - sk-ii.com
+  - viacheff.com
+- merriam-webster.com: added `saveWord`
+- dsanddurga.com: removed `search_shop_policies_and_faqs`
+
+Removed:
+
+- 141 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - 032c.com
+  - adamans.com
+  - alanpaine.co.uk
+  - ambiendo.de
+  - andy-cooks.com
+  - antonioli.eu
+  - arkivmusic.com
+  - artisbetter.com
+  - artofthemovies.co.uk
+  - axesfemme-kawaii.com
+  - banoidea.com
+  - banyanbotanicals.com
+  - batela.com
+  - beautyblender.com
+  - bedrop.de
+  - blackforgegames.co.nz
+  - blendbunnycosmetics.com
+  - braceletsmartwatch.fr
+  - built-different.co
+  - camainbox.com.br
+  - cmdstore.ca
+  - code-wallets.com
+  - colescomputers.com
+  - corteszapaterias.com
+  - creativememories.com
+  - dansfish.com
+  - darntough.com.tw
+  - delicando.com
+  - designbysi.se
+  - digitalwalker.ph
+  - disfracessimon.com
+  - disfrazzes.com
+  - dodocase.com
+  - donslighthouse.ca
+  - drinktrade.com
+  - eagles.com
+  - eliesaab.com
+  - epetice.com
+  - epicurean.com
+  - essentiallynatural.co.za
+  - evannex.com
+  - faberindia.com
+  - fashioneyewear.com
+  - festive-lights.com
+  - firstwefeast.com
+  - fischer-wolle.de
+  - foom.id
+  - french-bandit.com
+  - fyl-shop.com
+  - gibbyselectronicsupermarket.ca
+  - girliegirloriginals.com
+  - glucora-lab.com
+  - grandshoes.com
+  - gripactive.com
+  - gym-side.de
+  - hoverair.com
+  - huntakiller.com
+  - icuracao.com
+  - includ.com
+  - iniushop.com
+  - intymipagunda.lt
+  - istorm.gr
+  - keautiful.com
+  - kipalohadamesmode.nl
+  - konnybaby.jp
+  - ksubi.com
+  - kwikpets.com
+  - langevinforest.com
+  - lansinoh.com
+  - lapetiteetoile.com
+  - latestbuy.at
+  - likebrands.gr
+  - liveaquaria.com
+  - lovable.it
+  - loveshackfancy.com
+  - lowbank.com.br
+  - madesa.mx
+  - maha.com.mx
+  - mahajanelectronics.com
+  - marcomarsano.com
+  - masterbuilt.com
+  - meowcafeshop.com
+  - metvmall.com
+  - miko.ai
+  - miumlab.com
+  - monsterpiercing.com
+  - mooseknucklescanada.com
+  - motorize-canada.com
+  - mottandbow.com
+  - mtckitchen.com
+  - munchkin.com
+  - musiclily.com
+  - myrollerstone.com
+  - nailsinc.com
+  - nativeseeds.org
+  - niazeb.com
+  - niviasports.com
+  - norqain.com
+  - norsegarde.com
+  - northspore.com
+  - numberartist.com
+  - onlinecyclinggear.com
+  - orgain.com
+  - pandaliebe.at
+  - pangolin.com
+  - peavey.com
+  - petkit.com
+  - poldderre.com
+  - primitiveskate.com
+  - printfresh.com
+  - radleylondon.com
+  - rawspiritual.com
+  - reneesgarden.com
+  - riiroo.com
+  - rutsubarefoot.com
+  - shinkansen-ticket.com
+  - shopflavcity.com
+  - simplybearings.co.uk
+  - singer-featherweight.com
+  - snakebiteco.com
+  - stgeorgeusa.com
+  - stiiizy.com
+  - stylemywall.com.au
+  - tallows.de
+  - thedoublef.com
+  - thermos.com
+  - timetimer.com
+  - titan13toy.com
+  - toraya-group.co.jp
+  - toynk.com
+  - toysnowman.com
+  - tribesigns.com
+  - unoallavolta.com
+  - uoozee.com
+  - ushadesigners.com
+  - vintagefootballarea.com
+  - vitacsolutions.com
+  - weratedogs.com
+  - wisetrack.cl
+  - wrestlingfiguredatabase.com
+  - yellowclothing.net
+- 35 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - albionfit.com
+  - ciganabeleza.com.br
+  - contenderbicycles.com
+  - culturekings.com
+  - danielleguiziony.com
+  - donajobrand.com
+  - eberlestock.com
+  - elitehubs.com
+  - feelgrounds.com
+  - growgood.beauty
+  - hillmalaya.com.hk
+  - hiveandhoneycandleco.com
+  - importbike.mx
+  - italianshoescompany.com
+  - ivonne.com
+  - krishnawatch.com
+  - ladylee.net
+  - lemaire.fr
+  - lilibee.com.br
+  - madhappy.com
+  - marais.com.au
+  - meerasplussizestore.com
+  - melindamaria.com
+  - moft.com
+  - rockandrolldenim.com
+  - rogersgardens.com
+  - rossellimac.es
+  - slickwillies.co.uk
+  - soarrunning.com
+  - solbeautyandcare.com.mx
+  - spikeprague.cz
+  - the-are.com
+  - vinevida.com
+  - woodbrass.it
+  - xiaomistore.pt
+- 7 websites, functions not listed yet:
+  - branderpromo.com
+  - burryme.com
+  - m365.fm
+  - regalgold.ro
+  - talaghesti.com
+  - youngrich.ro
+  - zonamimx.com
+- 6 websites, each with `search_shop_policies_and_faqs`:
+  - beyondpolish.com
+  - bonnieplants.com
+  - dandyworldwide.com
+  - gotailwind.com
+  - horze.de
+  - plateful.co
+- 2 websites, each with `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`:
+  - eyalsflowers.com
+  - neue-haut.com
+- myplate.food: `calculate_bmi`, `calculate_bmr`, `calculate_body_fat`, `calculate_body_metric`, `calculate_calorie_deficit`, `calculate_calorie_needs`, `calculate_dach_energy`, `calculate_dri`, `calculate_glp1_protein`, `calculate_ideal_weight`, `calculate_macros`, `calculate_myplate_plan`, `calculate_protein_target`, `calculate_tdee`, `get_recipe`, `search_recipes`
+- sinjimall.com: `cancel-unpaid-order`, `create-checkout-url`, `search-customer-order-detail`, `search-customer-orders`, `search-products`, `search-products-detail`
+- gps-t.ru: `request_callback`, `request_quote`
+- asksurf.ai: `surf_account`, `surf_dex`, `surf_equity`, `surf_exchange`, `surf_fund`, `surf_hyperliquid`, `surf_market`, `surf_news`, `surf_onchain`, `surf_portfolio`, `surf_prediction_market`, `surf_project`, `surf_rwa`, `surf_search`, `surf_signal`, `surf_smart_money`, `surf_social`, `surf_stablecoin`, `surf_token`, `surf_wallet`, `surf_web`, `surf_x`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.89.0 (2026-12-09)
 
 **Websites**

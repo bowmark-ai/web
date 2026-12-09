@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: a5de24ca53e3d0a7eb6a5b0fdbdc59c3e57c131c0b91686098698983664870b0
-// 7163 checked, 20 unchecked.
+// Manifest version: 451240b6698f234f0c8180df8b4798fd527f786b05a34732529993a8b7590a70
+// 7171 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "a5de24ca53e3d0a7eb6a5b0fdbdc59c3e57c131c0b91686098698983664870b0",
+  "version": "451240b6698f234f0c8180df8b4798fd527f786b05a34732529993a8b7590a70",
   "units": {
     "address_validation": {
       "defs": {
@@ -110244,6 +110244,67 @@ export const VALIDATORS: ValidatorTable = {
         "getAuthorArticles": "fe850006122f77dc"
       }
     },
+    "providers.indiegogo": {
+      "defs": {
+        "IndiegogoProjectArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "IndiegogoSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IndiegogoSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "project": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IndiegogoProjectArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "f70908db429359e5",
+        "project": "fa6e42d3e56a56dd"
+      }
+    },
     "providers.infor_cloudsuite": {
       "defs": {
         "InforCloudSuiteListOptions": {
@@ -132771,6 +132832,90 @@ export const VALIDATORS: ValidatorTable = {
         "listPlans": "b4365b8d60937c6a"
       }
     },
+    "providers.maplestory_io": {
+      "defs": {
+        "SearchOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchItems": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "SearchOptions"
+            },
+            "optional": false
+          }
+        ],
+        "getItem": [
+          {
+            "name": "id",
+            "schema": {
+              "k": "number"
+            },
+            "optional": false
+          }
+        ],
+        "searchMobs": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "SearchOptions"
+            },
+            "optional": false
+          }
+        ],
+        "searchMaps": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "SearchOptions"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchItems": "cc51cf84fc1d9ddf",
+        "getItem": "416be6d6e447813b",
+        "searchMobs": "484635abb76b9e68",
+        "searchMaps": "e59cbe88dde01c9d"
+      }
+    },
     "providers.marianatek": {
       "defs": {
         "marianatekBookAppointmentArgs": {
@@ -142280,6 +142425,24 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -142320,7 +142483,9 @@ export const VALIDATORS: ValidatorTable = {
         "getVenue": "f451480392a92aa9",
         "listFreeAgents": "a10e553511ae7738",
         "getInjuryReport": "81b39d05e283c0be",
-        "getGameBroadcasts": "1a86f6a299f2b97c"
+        "getGameBroadcasts": "1a86f6a299f2b97c",
+        "signup": "f22dbd233607fd4e",
+        "confirmSignup": "3ebafa0521e54743"
       }
     },
     "providers.mobile_de": {

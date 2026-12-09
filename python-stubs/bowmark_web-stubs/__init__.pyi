@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a5de24ca53e3d0a7eb6a5b0fdbdc59c3e57c131c0b91686098698983664870b0
-# 103 capabilities, 1125 providers, 7163 typed functions, 20 refused.
+# Manifest version: 451240b6698f234f0c8180df8b4798fd527f786b05a34732529993a8b7590a70
+# 103 capabilities, 1127 providers, 7171 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -52286,6 +52286,41 @@ class Prv_independent_GetAuthorArticlesResult_Out(TypedDict):
     articles: list[Prv_independent_IndependentCard_Out]
     warnings: list[str]
 
+class Prv_indiegogo_IndiegogoSearchArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+
+class Prv_indiegogo_IndiegogoSearchPage_Out(TypedDict):
+    results: list[Prv_indiegogo_IndiegogoSearchResult_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_indiegogo_IndiegogoSearchResult_Out(TypedDict):
+    title: str
+    url: str
+    creator: str | None
+    phase: str | None
+    funding: str | None
+    backers: float | None
+    followers: float | None
+
+class Prv_indiegogo_IndiegogoProjectArgs_In(TypedDict):
+    url: str
+
+class Prv_indiegogo_IndiegogoProject_Out(TypedDict):
+    title: str
+    url: str
+    creator: str | None
+    tagline: str | None
+    fundsGathered: float | None
+    currencySymbol: str | None
+    backers: float | None
+    followers: float | None
+    campaignEnd: str | None
+
 class Prv_infor_cloudsuite_InforCloudSuiteListOptions_In(TypedDict):
     query: NotRequired[str]
     maxJobs: NotRequired[float]
@@ -61619,6 +61654,53 @@ class Prv_manufact_com_ManufactPlan_Out(TypedDict):
     limits: Mapping[str, Any]
     features: list[str]
 
+class Prv_maplestory_io_SearchOptions_In(TypedDict):
+    limit: NotRequired[float]
+
+class Prv_maplestory_io_searchItems_return_Out(TypedDict):
+    query: str
+    items: list[Prv_maplestory_io_ItemRow_Out]
+
+class Prv_maplestory_io_ItemRow_Out(TypedDict):
+    id: float
+    name: str
+    description: str
+    category: str
+    subCategory: str
+    requiredLevel: float | None
+    isCash: bool
+
+class Prv_maplestory_io_ItemDetail_Out(TypedDict):
+    id: float
+    name: str
+    description: str
+    category: str
+    subCategory: str
+    equipGroup: str
+    isCash: bool
+    sellPrice: float | None
+    stats: Mapping[str, float]
+
+class Prv_maplestory_io_searchMobs_return_Out(TypedDict):
+    query: str
+    mobs: list[Prv_maplestory_io_MobRow_Out]
+
+class Prv_maplestory_io_MobRow_Out(TypedDict):
+    id: float
+    name: str
+    level: float | None
+    mobType: str
+    isBoss: bool
+
+class Prv_maplestory_io_searchMaps_return_Out(TypedDict):
+    query: str
+    maps: list[Prv_maplestory_io_MapRow_Out]
+
+class Prv_maplestory_io_MapRow_Out(TypedDict):
+    id: float
+    name: str
+    streetName: str
+
 class Prv_marianatek_marianatekFindStudioArgs_In(TypedDict):
     studio: str
 
@@ -65436,6 +65518,46 @@ class Prv_mlb_MlbBroadcast_Out(TypedDict):
     callSign: str | None
     availability: str | None
     availableForStreaming: bool
+
+class Prv_mlb_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_mlb_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_mlb_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_mlb_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_mlb_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_mlb_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_mlb_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_mlb_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_mobile_de_MobileDeSearchInput_In(TypedDict):
     url: NotRequired[str]
@@ -138538,6 +138660,22 @@ class Prv_independent(Protocol):
         listAuthors slug.
         """
 
+class Prv_indiegogo(Protocol):
+    """Search Indiegogo crowdfunding projects and read a project's funds raised, backers,
+    followers and campaign end date.
+    """
+
+    async def search(self, args: Prv_indiegogo_IndiegogoSearchArgs_In, /) -> Prv_indiegogo_IndiegogoSearchPage_Out:
+        """Searches Indiegogo crowdfunding projects by keyword and returns a page: `results` holds
+        each project's title, URL, creator, phase, funding total and backer count, and
+        `warnings` says what was left out.
+        """
+
+    async def project(self, args: Prv_indiegogo_IndiegogoProjectArgs_In, /) -> Prv_indiegogo_IndiegogoProject_Out:
+        """Reads an Indiegogo project's creator, tagline, funds raised in the campaign's currency,
+        backer and follower counts and campaign end date.
+        """
+
 class Prv_infor_cloudsuite(Protocol):
     """Open jobs on a hospital's Infor CloudSuite HCM job board
     (css-{tenant}-prd.inforcloudsuite.com, e.g. Lee Health, Lakeland Regional) — title,
@@ -143598,6 +143736,29 @@ class Prv_manufact_com(Protocol):
     async def listPlans(self, args: Prv_manufact_com_ManufactListPlansArgs_In, /) -> Prv_manufact_com_ManufactPlansResult_Out:
         """Manufact's pricing plans: monthly price, included usage, limits and features."""
 
+class Prv_maplestory_io(Protocol):
+    """MapleStory game data from maplestory.io: search items, mobs (monsters) and maps by name,
+    and read one item's stats.
+    """
+
+    async def searchItems(self, query: str, options: Prv_maplestory_io_SearchOptions_In, /) -> Prv_maplestory_io_searchItems_return_Out:
+        """Searches MapleStory items (equipment, consumables, etc.) by name on maplestory.io;
+        returns id, name, category and required level per row.
+        """
+
+    async def getItem(self, id: float, /) -> Prv_maplestory_io_ItemDetail_Out:
+        """Reads one MapleStory item by id (from searchItems): name, category, sell price and every
+        numeric stat (attack, required stats, upgrade slots).
+        """
+
+    async def searchMobs(self, query: str, options: Prv_maplestory_io_SearchOptions_In, /) -> Prv_maplestory_io_searchMobs_return_Out:
+        """Searches MapleStory mobs (monsters) by name; returns id, name, level and whether it is a
+        boss.
+        """
+
+    async def searchMaps(self, query: str, options: Prv_maplestory_io_SearchOptions_In, /) -> Prv_maplestory_io_searchMaps_return_Out:
+        """Searches MapleStory maps by name; returns map id, name and street (area) name."""
+
 class Prv_marianatek(Protocol):
     """Mariana Tek studio booking (Barry's, Body Temp Yoga and other boutique fitness brands,
     one tenant per brand): find a studio, read its locations, class schedule, spot maps,
@@ -145326,6 +145487,18 @@ class Prv_mlb(Protocol):
     async def getGameBroadcasts(self, args: Prv_mlb_MlbGameArgs_In, /) -> Prv_mlb_MlbGameBroadcasts_Out:
         """Lists where a game is on TV, radio and streaming: station, type, home or away feed,
         national or local, and whether it streams. Takes a gamePk from getSchedule().
+        """
+
+    async def signup(self, args: Any, /) -> Prv_mlb_signup_return_u0_Out | Prv_mlb_signup_return_u1_Out | Prv_mlb_signup_return_u2_Out | Prv_mlb_signup_return_u3_Out:
+        """Makes a NEW MLB account with the person's own email and password, in a session. Pauses
+        with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+        continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved
+        and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_mlb_confirmSignup_return_u0_Out | Prv_mlb_confirmSignup_return_u1_Out | Prv_mlb_confirmSignup_return_u2_Out | Prv_mlb_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_mobile_de(Protocol):
@@ -168420,6 +168593,7 @@ class BowmarkProviders(Protocol):
     imgur: Prv_imgur
     indeed: Prv_indeed
     independent: Prv_independent
+    indiegogo: Prv_indiegogo
     infor_cloudsuite: Prv_infor_cloudsuite
     inspirecommunities: Prv_inspirecommunities
     instacart: Prv_instacart
@@ -168512,6 +168686,7 @@ class BowmarkProviders(Protocol):
     mango: Prv_mango
     mangomint: Prv_mangomint
     manufact_com: Prv_manufact_com
+    maplestory_io: Prv_maplestory_io
     marianatek: Prv_marianatek
     marketplace_visualstudio: Prv_marketplace_visualstudio
     marketwatch: Prv_marketwatch
