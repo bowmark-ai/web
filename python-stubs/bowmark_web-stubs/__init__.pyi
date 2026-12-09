@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 8626f95562cb2483f48a818774d5f3a94aff7396695342d5899c993f4dcdbec6
-# 103 capabilities, 1125 providers, 7157 typed functions, 20 refused.
+# Manifest version: 296520a829d7dc9f70a623df48c8c37e6521ba1a08268a5dbce9be73bab0b190
+# 103 capabilities, 1125 providers, 7158 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -49616,6 +49616,20 @@ class Prv_huggingface_HuggingFaceCollectionDeleted_Out(TypedDict):
     slug: str
     deleted: bool
 
+class Prv_hulu_huluWatchlist_Out(TypedDict):
+    total: float
+    titles: list[Prv_hulu_huluHubTitle_Out]
+
+class Prv_hulu_huluHubTitle_Out(TypedDict):
+    id: str
+    type: str
+    name: str
+    description: str | None
+    rating: str | None
+    genres: list[str]
+    premiereDate: str | None
+    url: str
+
 class Prv_hulu_searchTitles_args_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -49713,16 +49727,6 @@ class Prv_hulu_huluGenreTitles_Out(TypedDict):
 class Prv_hulu_huluHubCollection_Out(TypedDict):
     name: str
     titles: list[Prv_hulu_huluHubTitle_Out]
-
-class Prv_hulu_huluHubTitle_Out(TypedDict):
-    id: str
-    type: str
-    name: str
-    description: str | None
-    rating: str | None
-    genres: list[str]
-    premiereDate: str | None
-    url: str
 
 class Prv_hulu_huluPlanList_Out(TypedDict):
     url: str
@@ -137388,6 +137392,11 @@ class Prv_hulu(Protocol):
     """Hulu streaming: search the catalog, read series, movies, episodes, genres, networks and
     plan prices; the caller's watchlist and profiles.
     """
+
+    async def getWatchlist(self, opts: ConnectionOption | None = None, /) -> Prv_hulu_huluWatchlist_Out:
+        """The caller's My Stuff / watchlist: saved series and movies, id, type, name, rating and
+        genres per title. Needs the caller signed in to Hulu.
+        """
 
     async def searchTitles(self, args: Prv_hulu_searchTitles_args_In, /) -> Prv_hulu_huluSearchResult_Out:
         """Search Hulu's catalog for a series or movie by name: id, type, network, genres, rating

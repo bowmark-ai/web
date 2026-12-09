@@ -1,5 +1,5 @@
 {
-  "version": "8626f95562cb2483f48a818774d5f3a94aff7396695342d5899c993f4dcdbec6",
+  "version": "296520a829d7dc9f70a623df48c8c37e6521ba1a08268a5dbce9be73bab0b190",
   "units": {
     "address_validation": {
       "defs": {
@@ -105052,6 +105052,24 @@
     "providers.hulu": {
       "defs": {},
       "functions": {
+        "getWatchlist": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "searchTitles": [
           {
             "name": "args",
@@ -105268,19 +105286,20 @@
         ]
       },
       "digests": {
-        "searchTitles": "19f55ff02a8f3033",
-        "getSeries": "9c6433236b1cea1f",
-        "getMovie": "9c6433236b1cea1f",
-        "listEpisodes": "0508adcabc29082a",
-        "listGenres": "f1003be769e182f0",
-        "listNetworks": "b22023395333ee60",
-        "listGenreTitles": "4b7cf261fce75a6c",
-        "listPlans": "bc3af8fb9e3d6227",
-        "listHubTitles": "addaee157f88fb9b",
-        "getLiveTvPlan": "2438f700ec9812a7",
-        "listGuideArticles": "f8c8f86cd9493f78",
-        "getGuideArticle": "492e84074cedf296",
-        "listNetworkTitles": "e0e9ac2d075c1265"
+        "getWatchlist": "52fc85b639cd4417",
+        "searchTitles": "153ac3caf8fcb07c",
+        "getSeries": "52d962142476ea2e",
+        "getMovie": "52d962142476ea2e",
+        "listEpisodes": "32cecf0b3ec32868",
+        "listGenres": "5205526a7cc37089",
+        "listNetworks": "53dc6edffc4233c7",
+        "listGenreTitles": "d8e1098a5f0c1ba2",
+        "listPlans": "777b4c93201f4528",
+        "listHubTitles": "c85c7a54903c4cab",
+        "getLiveTvPlan": "ec57c253dc5d24c0",
+        "listGuideArticles": "712495eb7197469c",
+        "getGuideArticle": "0a06697412423624",
+        "listNetworkTitles": "1161859fc4d7935c"
       }
     },
     "providers.humana_directory": {

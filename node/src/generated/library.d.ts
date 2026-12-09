@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 8626f95562cb2483f48a818774d5f3a94aff7396695342d5899c993f4dcdbec6
-// 103 capabilities, 1125 providers, 7185 typed functions, 20 refused.
+// Manifest version: 296520a829d7dc9f70a623df48c8c37e6521ba1a08268a5dbce9be73bab0b190
+// 103 capabilities, 1125 providers, 7186 typed functions, 20 refused.
 // 143,775 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -76230,6 +76230,11 @@ interface huluNetworkTitles {
   collections: huluHubCollection[];
 }
 
+interface huluWatchlist {
+  total: number;
+  titles: huluHubTitle[];
+}
+
 interface huluPlanList {
   url: string;
   tabs: huluPlanTab[];
@@ -76286,6 +76291,12 @@ interface huluGuideArticle {
    * prices; the caller's watchlist and profiles.
    */
   interface Unit {
+    /**
+     * The caller's My Stuff / watchlist: saved series and movies, id, type, name, rating and
+     * genres per title. Needs the caller signed in to Hulu.
+     */
+    getWatchlist(opts?: ConnectionOption): Promise<huluWatchlist>;
+
     /**
      * Search Hulu's catalog for a series or movie by name: id, type, network, genres, rating and
      * premiere date per hit.
