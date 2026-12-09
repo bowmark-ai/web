@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: aa02d8b5c24288dfd4eab05cda246628bbb41f79d24266c04be9d91f62931fed
-// 103 capabilities, 1123 providers, 7174 typed functions, 20 refused.
+// Manifest version: 8626f95562cb2483f48a818774d5f3a94aff7396695342d5899c993f4dcdbec6
+// 103 capabilities, 1125 providers, 7185 typed functions, 20 refused.
 // 143,775 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -77491,6 +77491,18 @@ interface IgnWikiPage {
     search(args: IgnSearchArgs): Promise<IgnSearchResult>;
 
     /**
+     * Reads a movie page (/movies/<slug>): description, genres, studios, release dates by region,
+     * IGN review score and community score.
+     */
+    getMovie(args: IgnGameArgs): Promise<IgnGame>;
+
+    /**
+     * Reads a TV show page (/tv/<slug>): description, genres, networks, release dates, IGN review
+     * score and community score.
+     */
+    getTvShow(args: IgnGameArgs): Promise<IgnGame>;
+
+    /**
      * Reads a game page: description, genres, developers, publishers, releases by region and
      * platform, IGN review score and verdict, community score and counts, wiki slug.
      */
@@ -83616,6 +83628,65 @@ interface JibeListOptions {
      * site.
      */
     listJobs(company: string, options: JibeListOptions): Promise<JibeBoard>;
+  }
+}
+
+declare namespace BowmarkProvider_jlcpcb {
+  // ── JLCPCB — the unit's own declarations, verbatim ──
+interface jlcpcbPriceTier {
+  minQty: number;
+  maxQty: number | null;
+  unitPriceUsd: number;
+}
+
+interface jlcpcbPart {
+  partNumber: string;
+  model: string | null;
+  brand: string | null;
+  category: string | null;
+  package: string | null;
+  description: string | null;
+  stock: number;
+  libraryType: "basic" | "extended" | "other";
+  preferred: boolean;
+  rohs: boolean;
+  priceTiers: jlcpcbPriceTier[];
+  unitPriceUsd: number | null;
+  datasheetUrl: string | null;
+  url: string;
+}
+
+interface jlcpcbSearchArgs {
+  query: string;
+  limit?: number;
+  page?: number;
+  inStockOnly?: boolean;
+  libraryType?: "basic" | "extended";
+}
+
+interface jlcpcbSearchResult {
+  total: number;
+  page: number;
+  parts: jlcpcbPart[];
+}
+
+interface jlcpcbGetPartArgs {
+  query: string;
+}
+
+  /**
+   * Search JLCPCB's SMT parts library (the LCSC-sourced catalog): part number, package, stock,
+   * basic/extended, price tiers.
+   */
+  interface Unit {
+    /**
+     * Search JLCPCB's SMT parts library by keyword, model or LCSC part number (C8734); returns
+     * part, package, stock, library type and quantity price tiers.
+     */
+    search(args: jlcpcbSearchArgs): Promise<jlcpcbSearchResult>;
+
+    /** Look up one part by its LCSC/JLCPCB part number (e.g. C8734); null when no such part exists. */
+    getPart(args: jlcpcbGetPartArgs): Promise<jlcpcbPart | null>;
   }
 }
 
@@ -122310,6 +122381,31 @@ interface RedfinPlaces {
   warnings: string[];
 }
 
+interface RedfinHomeDetail {
+  id: number; // Redfin property id
+  url: string | null;
+  address: string | null;
+  city: string | null;
+  state: string | null;
+  zip: string | null;
+  status: string | null; // e.g. "Off Market", "Active"
+  price: number | null;
+  priceLabel: string | null; // e.g. "Last Sold Price"
+  sqft: number | null;
+  lotSqft: number | null;
+  yearBuilt: number | null;
+  propertyType: string | null;
+  stories: number | null;
+  latitude: number | null;
+  longitude: number | null;
+  photos: string[];
+  taxesDue: number | null;
+  taxRollYear: number | null;
+  amenities: { group: string; name: string; values: string[] }[];
+  history: { date: string | null; event: string; price: number | null; source: string | null }[];
+  warnings: string[];
+}
+
 interface RedfinHome {
   propertyId: string;
   listingId: string | null;
@@ -122477,6 +122573,13 @@ interface RedfinAgentReview {
    * feet, status and link — live off Redfin's own map-search JSON.
    */
   interface Unit {
+    /**
+     * One home's details from Redfin by home id (from findPlace or search) or home URL: address,
+     * status, last price, square feet, lot, year built, type, coordinates, photos, tax, the full
+     * amenity list and the property history.
+     */
+    getHome(home: number | string | {id?: number, url?: string}): Promise<RedfinHomeDetail>;
+
     /**
      * Turns a place typed in words (city, neighborhood, ZIP, county, school or street address)
      * into Redfin's region id and URL, and an address into its home id. Takes "Seattle", "98101"
@@ -130181,6 +130284,120 @@ type SevenroomsPromoValidation = { status: "VALID"; promoCode: SevenroomsPromoCo
      * nothing; a late-cancel fee is the venue's, charged to a card already on file.
      */
     cancelReservation(args: CancelReservationArgs): Promise<SevenroomsCancellation>;
+  }
+}
+
+declare namespace BowmarkProvider_sf_courts_ca_gov {
+  // ── Superior Court of California, County of San Francisco — the unit's own declarations, verbatim ──
+interface SfCourtSearchResult {
+  title: string;
+  url: string;
+  path: string; // what getPage takes
+  language?: string; // "en", "es", "zh-hans", …
+  excerpt?: string;
+}
+
+interface SfCourtSearchPage {
+  query: string;
+  total: number | null; // the site's own result count
+  page: number;
+  results: SfCourtSearchResult[];
+}
+
+interface SfCourtSearchArgs {
+  query: string;
+  page?: number; // 1-based, default 1
+}
+
+interface SfCourtLocationRow {
+  id: string; // what getLocation takes, e.g. "hall-justice"
+  name: string;
+  url: string;
+  address?: string;
+  phone?: string;
+}
+
+interface SfCourtLocationService {
+  name: string; // an office in the building, e.g. "Traffic Division"
+  phone?: string;
+  fax?: string;
+  email?: string;
+  hours: string[];
+  notes?: string;
+}
+
+interface SfCourtLocation {
+  id: string;
+  name: string;
+  url: string;
+  address?: string;
+  buildingHours?: string;
+  casesServed: string[];
+  services: SfCourtLocationService[];
+}
+
+interface SfCourtNewsItem {
+  title: string;
+  url: string;
+  path: string;
+  type?: string; // "News Release", "Notice", …
+  date?: string; // as printed, e.g. "November 19, 2026"
+}
+
+interface SfCourtNewsPage {
+  page: number;
+  items: SfCourtNewsItem[];
+  hasMore: boolean;
+}
+
+interface SfCourtPage {
+  url: string;
+  path: string;
+  title: string;
+  breadcrumbs: string[];
+  headings: string[];
+  text: string; // plain text, capped at 20,000 characters
+  truncated: boolean;
+  links: { text: string; url: string }[];
+}
+
+  /**
+   * San Francisco Superior Court (sf.courts.ca.gov) — search the court's site, courthouse
+   * locations with office phones and hours, court news, and read any page (self-help, divisions,
+   * forms, holidays).
+   */
+  interface Unit {
+    /**
+     * Searches sf.courts.ca.gov (San Francisco Superior Court) with the court's own full-text
+     * search — self-help topics, divisions, forms, local rules, news — returning titles, paths and
+     * excerpts. Takes a query string or { query, page }.
+     */
+    searchSite(query: string | SfCourtSearchArgs): Promise<SfCourtSearchPage>;
+
+    /**
+     * Lists the San Francisco Superior Court's courthouses with address, main phone and the id
+     * getLocation takes.
+     */
+    listLocations(): Promise<SfCourtLocationRow[]>;
+
+    /**
+     * Reads one SF Superior Court courthouse — address, building hours, case types served, and
+     * each clerk's office there with phone, fax and hours. Takes an id from listLocations().
+     */
+    getLocation(id: string): Promise<SfCourtLocation>;
+
+    /**
+     * Lists the SF Superior Court's news releases and notices, newest first, with type and date.
+     * Optional 1-based page.
+     */
+    listNews(page?: number): Promise<SfCourtNewsPage>;
+
+    /**
+     * Reads any sf.courts.ca.gov page — a self-help topic (evictions, restraining orders,
+     * custody…), a division, a form list, court holidays — as title, headings, plain text and
+     * links. Takes a path (from searchSite) or full URL.
+     */
+    getPage(path: string): Promise<SfCourtPage>;
   }
 }
 
@@ -162830,6 +163047,12 @@ interface WundergroundMap {
   frames: { url: string /* image URL (gif, jpg or png) */; validAt: string /* ISO 8601 UTC valid time of the frame */ }[];
 }
 
+interface WundergroundActiveStorms {
+  count: number;
+  storms: { stormId: string; name: string; basin: string | null; category: string | null; maxWindMph: number | null; pressure: string | null; movement: string | null; latitude: number | null; longitude: number | null; updatedAt: string | null; url: string }[];
+  url: string;
+}
+
 interface WundergroundVideos {
   playlist: string | null;
   count: number;
@@ -163035,6 +163258,13 @@ interface WundergroundAlerts {
      * them.
      */
     getMap(category: string, map: string): Promise<WundergroundMap>;
+
+    /**
+     * The tropical storms and hurricanes active now — the /hurricane page — e.g.
+     * `listActiveStorms()`: each storm's name, basin, category, position, maximum winds, pressure,
+     * movement and its `stormId` for getStorm.
+     */
+    listActiveStorms(): Promise<WundergroundActiveStorms>;
 
     /**
      * The almanac for a place and calendar day — e.g. `getAlmanac("Chicago", { date: "12-25" })`
@@ -643637,6 +643867,7 @@ interface BowmarkProviders {
   jennikayne: BowmarkProvider_jennikayne.Unit;
   jetblue: BowmarkProvider_jetblue.Unit;
   jibe: BowmarkProvider_jibe.Unit;
+  jlcpcb: BowmarkProvider_jlcpcb.Unit;
   job_posting: BowmarkProvider_job_posting.Unit;
   joinhoney: BowmarkProvider_joinhoney.Unit;
   joybird: BowmarkProvider_joybird.Unit;
@@ -643974,6 +644205,7 @@ interface BowmarkProviders {
   sessionize: BowmarkProvider_sessionize.Unit;
   setmore: BowmarkProvider_setmore.Unit;
   sevenrooms: BowmarkProvider_sevenrooms.Unit;
+  sf_courts_ca_gov: BowmarkProvider_sf_courts_ca_gov.Unit;
   shein: BowmarkProvider_shein.Unit;
   shop_app: BowmarkProvider_shop_app.Unit;
   shopdisney: BowmarkProvider_shopdisney.Unit;

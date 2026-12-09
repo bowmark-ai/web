@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: aa02d8b5c24288dfd4eab05cda246628bbb41f79d24266c04be9d91f62931fed
-// 7146 checked, 20 unchecked.
+// Manifest version: 8626f95562cb2483f48a818774d5f3a94aff7396695342d5899c993f4dcdbec6
+// 7157 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "aa02d8b5c24288dfd4eab05cda246628bbb41f79d24266c04be9d91f62931fed",
+  "version": "8626f95562cb2483f48a818774d5f3a94aff7396695342d5899c993f4dcdbec6",
   "units": {
     "address_validation": {
       "defs": {
@@ -106299,6 +106299,26 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getMovie": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnGameArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getTvShow": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnGameArgs"
+            },
+            "optional": false
+          }
+        ],
         "getGame": [
           {
             "name": "args",
@@ -106319,6 +106339,8 @@ export const VALIDATORS: ValidatorTable = {
         "getWiki": "4075e4027af4303b",
         "getWikiPage": "959d08e646a27903",
         "search": "4847b72cf7e98de4",
+        "getMovie": "6e3ea5348b5cf471",
+        "getTvShow": "6e3ea5348b5cf471",
         "getGame": "6e3ea5348b5cf471"
       }
     },
@@ -116046,6 +116068,98 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "listJobs": "d8992c041dc00a23"
+      }
+    },
+    "providers.jlcpcb": {
+      "defs": {
+        "jlcpcbGetPartArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "jlcpcbSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "inStockOnly",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "libraryType",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "basic"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "extended"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "jlcpcbSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getPart": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "jlcpcbGetPartArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "c57a8671a47deb6c",
+        "getPart": "3d2511c381420320"
       }
     },
     "providers.job_posting": {
@@ -175613,6 +175727,42 @@ export const VALIDATORS: ValidatorTable = {
     "providers.redfin": {
       "defs": {},
       "functions": {
+        "getHome": [
+          {
+            "name": "home",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "number"
+                },
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "id",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "url",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "findPlace": [
           {
             "name": "query",
@@ -176018,15 +176168,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findPlace": "a59576bf02deadd9",
-        "getAgent": "82d92fdfa7a9aa2d",
-        "listOpenHouses": "c9d0492aacdf754d",
-        "getMarketData": "42445401629b25e4",
-        "searchSold": "3c70d5daf827a6d1",
-        "searchRentals": "58dda3e1ad219648",
-        "search": "cd4f7ed692b49c97",
-        "signup": "829a2f6a4811e47c",
-        "confirmSignup": "359e2f0dda7f7246"
+        "getHome": "2d6c5ac610fb16c0",
+        "findPlace": "39a055fe8866bb62",
+        "getAgent": "67e40e43151ccb80",
+        "listOpenHouses": "303557962f98e6dc",
+        "getMarketData": "fee58b4eb4b96a71",
+        "searchSold": "870fe3229609c2f6",
+        "searchRentals": "d247676e0b4ac15d",
+        "search": "57f0703c79873fb5",
+        "signup": "ba31531fc84e1456",
+        "confirmSignup": "12e593d2a378484e"
       }
     },
     "providers.rei": {
@@ -186997,6 +187148,84 @@ export const VALIDATORS: ValidatorTable = {
         "cancelRequest": "603d67ad34071b77",
         "updateReservationPreferences": "35fb155d68b36d7e",
         "cancelReservation": "b1c4dbd00e07f65b"
+      }
+    },
+    "providers.sf_courts_ca_gov": {
+      "defs": {
+        "SfCourtSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchSite": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "SfCourtSearchArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listLocations": [],
+        "getLocation": [
+          {
+            "name": "id",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listNews": [
+          {
+            "name": "page",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          }
+        ],
+        "getPage": [
+          {
+            "name": "path",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchSite": "851ac28238b22baf",
+        "listLocations": "8cd7aaa75203ffef",
+        "getLocation": "b2d18ac77d398eb8",
+        "listNews": "4b4273feb3245ac2",
+        "getPage": "76966be291b44405"
       }
     },
     "providers.shein": {
@@ -234982,6 +235211,7 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listActiveStorms": [],
         "getAlmanac": [
           {
             "name": "place",
@@ -235036,29 +235266,30 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchLocations": "6f16b43a1487b36c",
-        "findNearbyStations": "a67ecc8288a0f8ae",
-        "getStationConditions": "d6abc1b1ac4f8c90",
-        "getStationHistory": "2a59061e5870d9f3",
-        "getStationRecentDays": "5289ef5b470a945e",
-        "getStationHistoryRange": "169294b680736dcb",
-        "getStationInfo": "a16a9ae62472536c",
-        "getAirportHistory": "dd9b83772f0dc83a",
-        "getForecast": "ddd1ef83d31dc9f5",
-        "getCurrentConditions": "9e5338935925559e",
-        "getHourlyForecast": "3074f8b9c2edc7e1",
-        "getWeatherAlerts": "ce79eed7e43ecf19",
-        "getAirportHistoryRange": "36109f2a806b6456",
-        "getAirQuality": "4b6693165b66141a",
-        "getPrecipitationForecast": "8da3dedb88f49fd0",
-        "listCat6Articles": "49ea370d7bf8e61d",
-        "getCat6Article": "34e1fd8d5cc553d1",
-        "listVideos": "83c54d4a4e72b61b",
-        "listMaps": "0fbbfebe385d3c94",
-        "getMap": "498a94f97677f7b1",
-        "getAlmanac": "ba3d803ebd509539",
-        "signup": "c0006caaf5d9ac0e",
-        "confirmSignup": "16c15673db7b320c"
+        "searchLocations": "f954f5fd5ac0ed0c",
+        "findNearbyStations": "58bbd1ef3962b8ca",
+        "getStationConditions": "b1e56408053911d8",
+        "getStationHistory": "81a71091b679881e",
+        "getStationRecentDays": "7404563293dab6a7",
+        "getStationHistoryRange": "c684f40454a74736",
+        "getStationInfo": "f70ff54798b6e555",
+        "getAirportHistory": "57d78ab640f56240",
+        "getForecast": "8793400349d72577",
+        "getCurrentConditions": "9435aa9d5530b83f",
+        "getHourlyForecast": "19ae093a31f45820",
+        "getWeatherAlerts": "f46d7c780bbd5f0c",
+        "getAirportHistoryRange": "9dce6e383d3100a6",
+        "getAirQuality": "5aed8b52e53e3f5b",
+        "getPrecipitationForecast": "069b378010387684",
+        "listCat6Articles": "9def8a7a20b238f1",
+        "getCat6Article": "e75da505fd3d191f",
+        "listVideos": "aac999dc1fda62f2",
+        "listMaps": "b139fbfb6db303fd",
+        "getMap": "465ea7e9ce122c25",
+        "listActiveStorms": "e093731ed94acb1d",
+        "getAlmanac": "7bd0f77b673b9076",
+        "signup": "5d60acabc07a7ec3",
+        "confirmSignup": "0570f9b49aed3c1d"
       }
     },
     "providers.x": {

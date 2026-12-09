@@ -7,6 +7,199 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.88.0 (2026-12-09)
+
+**Websites**
+
+- +43 websites, +490 functions, -118 websites, -1,695 functions. 167,732 websites and 1,700,832 functions in all.
+
+Added:
+
+- 38 websites, functions not listed yet:
+  - acrit-studio.ru
+  - aimsairlinesoftware.com
+  - aromantic.com
+  - bahlt.org
+  - beanbox.com
+  - bossmoney.com
+  - bostongeneralstore.com
+  - bubblesplastics.co.za
+  - danielatombini.com.br
+  - doodyenterprises.net
+  - edengardenjewelry.com
+  - edgegap.com
+  - ekdesigns.com
+  - eleganthome.com.co
+  - farmersmarketcoalition.org
+  - ilovehopscotch.com
+  - krinein.com
+  - lightday.org
+  - lormacolleges.com
+  - measure-mart.com
+  - mitoq.com
+  - morleycompanies.com
+  - nakoa.fi
+  - nashai.ai
+  - novyqentra.com
+  - panuval.com
+  - playfultail.com
+  - pobo.space
+  - reverse.ro
+  - reycamping.ro
+  - sks-auto.ru
+  - subtel.es
+  - sukoshi.com
+  - synchtank.com
+  - synchtank.net
+  - tailoredmail.com
+  - tropicfeel.com
+  - tweed-dress.com
+- 3 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - bont.com
+  - cpapsupply.co.uk
+  - infinitypiercing.com.br
+- mvideo.ru: `blender_recommendations_similar_v1`, `cart_checkout_link_v1`, `cart_items_add_v1`, `cart_items_update_v1`, `listing_search_products_v1`
+- jlcpcb.com: `getPart`, `search`
+
+Changed:
+
+- homedepot.com: added `getCart`
+- redfin.com: added `getHome`
+- ca.gov: added `getLocation`, `getPage`, `listLocations`, `searchSite`
+- ign.com: added `getMovie`, `getTvShow`
+- wunderground.com: added `listActiveStorms`
+- cosrx.com: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- iproyal.com: removed `getAccountBalance`, `getCatalogue`, `getOrder`, `listOrders`, `quotePrice`
+
+Removed:
+
+- 76 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - activaboualaa.com
+  - allbrandsfurniture.net
+  - areyougame.com
+  - armra.com
+  - barkersonline.co.nz
+  - barmeister24.de
+  - bazaar-bazaar.com
+  - bitterkraft.com
+  - bk.nl
+  - blissworld.com
+  - butterlondon.com
+  - carex.com
+  - cg.no
+  - chambersstwines.com
+  - charmingandmain.com
+  - cho.co.uk
+  - cuddleandkind.com
+  - detectorhero.com
+  - drosiba.lv
+  - dtbrownseeds.co.uk
+  - eboy.com
+  - editorspick.com
+  - emarketpeople.com
+  - ems-tools.jp
+  - epharma.co.il
+  - fedfitness.com
+  - finebedding.co.uk
+  - flyclothing.com
+  - gcosplay.com
+  - gloryfy.com
+  - gloskinbeauty.com
+  - hodalump-ratschkatl.de
+  - holmwoodsfurniture.com
+  - hot-clay.com
+  - ibuyeg.com
+  - jhspedals.info
+  - kanseptknives.com
+  - kappahobby.com
+  - katvr.com
+  - kwikley.com
+  - ledisa.com
+  - legitgrails.com
+  - lesattachesrjm.com
+  - machinehead1.com
+  - merchloop.com
+  - metalomania.ca
+  - minibearings.com.au
+  - miskstoregermany.de
+  - moonstreefarm.com
+  - myvega.com
+  - neutralcurtains.com
+  - nightowlsp.com
+  - nood.co.nz
+  - ouchcart.com
+  - partsphoenix.com
+  - performancesupply.co
+  - poclink.com
+  - protoarc.com
+  - recollectibles.de
+  - recoveryforathletes.com
+  - safetrex.com.au
+  - sivara.de
+  - slofoodgroup.com
+  - solaro.ro
+  - spiritpieces.com
+  - stevensmagic.com
+  - sugoicollections.com
+  - teecommerce.shop
+  - titan3d.com
+  - turbosmart.com
+  - twohandspaperie.com
+  - ushopbd.com
+  - vosteed.com
+  - wallpics.com
+  - wellwise.ca
+  - worldrugbyshop.com
+- 23 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - barfers-wellfood.de
+  - basketballstore.net
+  - benetton.com
+  - charmia.de
+  - cherryrepublic.com
+  - fabricoftheuniverse.com
+  - fastracer.com
+  - franceandson.com
+  - gisada.com
+  - horizn-studios.com
+  - houseofgolf.com.au
+  - htf-store.com
+  - moonlightandsageshop.com
+  - navitoworld.com
+  - olivenzauber.de
+  - plapro.com
+  - riptonco.com
+  - shopdressup.com
+  - skinelite.com
+  - thegolfsocietyhk.com
+  - thestabledoor.com.au
+  - welcomebaby.com.tr
+  - wisemanswestern.com
+- 6 websites, functions not listed yet:
+  - funkey-project.com
+  - hostbraza.com.br
+  - motorhomerepublic.com
+  - nninc.com
+  - soundnode.de
+  - suprfit.com
+- 2 websites, each with `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`:
+  - 19yako.com
+  - avato.com.br
+- 2 websites, each with `search_products`:
+  - melkior.ro
+  - procosmetic.ro
+- 2 websites, each with `search_shop_policies_and_faqs`:
+  - bigsonline.com
+  - merino.tech
+- blaze.ai: `add_design_logo`, `add_design_shape`, `add_design_text`, `compose_design`, `create_campaign`, `create_doc`, `delete_scheduled_post`, `draft_review_replies`, `edit_scheduled_post`, `generate_image`, `generate_post`, `get_brand_kit`, `get_design_preview`, `get_generated_image`, `get_generated_post`, `get_media_upload_urls`, `get_performance_digest`, `get_scheduled_post`, `get_workspace`, `list_campaigns`, `list_connected_accounts`, `list_reviews_to_reply`, `list_scheduled_posts`, `list_workspaces`, `move_design_element`, `publish_post_now`, `recolor_design_element`, `remove_design_element`, `replace_design_image`, `schedule_posts`, `search_fonts`, `search_media`, `send_review_reply`, `set_design_background`, `set_design_element_width`, `set_design_font_size`, `set_design_font_weight`, `set_design_text`, `set_design_text_panel`
+- casadosaber.com.br: `add-internal-comment`, `get-active-courses`, `get-all-non-subscribers`, `get-all-subscribers`, `get-authors`, `get-brand-info`, `get-categories`, `get-churn-composition`, `get-churn-full-price-vs-discount`, `get-churn-monthly-rate`, `get-churn-rfm-correlation`, `get-courses`, `get-database-schema`, `get-new-support-tickets`, `get-nps-by-period`, `get-plans-and-offers`, `get-program-psychoanalysis-courses`, `get-roadmap`, `get-roadmap-areas`, `get-roadmap-frentes`, `get-support-ticket`, `get-user-onboarding-interests`, `get-user-rfm-status`, `get-user-subscription-and-content`, `search-logs-by-customer`, `search-service-logs`
+- bankregreports.com: `bank`, `bank_branch_map`, `bank_branches_counties`, `bank_branches_fdic`, `bank_branches_nic`, `bank_branches_rollup`, `bank_compare`, `bank_deep_dive`, `bank_events`, `bank_fdic_history`, `bank_fry15`, `bank_peer_ranking`, `bank_profile`, `bank_ranks`, `bank_sba_lending`, `bank_search_index`, `bank_trends`, `banks`, `branches`, `common_size`, `community_bank_derivatives`, `complaints`, `credit_quality`, `credit_union`, `credit_union_trends`, `credit_unions`, `cu_atms`, `cu_branches`, `cu_peer_benchmarks`, `dataset_catalog`, `dataset_detail`, `deposits`, `deposits_trends`, `enforcement`, `enforcement_actions`, `events`, `executive_comp`, `failures_by_year`, `failures_dashboard`, `failures_recent`, `fdic_demographics`, `fdic_financials`, `filer_history`, `filing_narratives`, `filing_sections`, `filing_velocity`, `filings_all`, `growth`, `high_risk_banks`, `hmda`, `holding_companies`, `holding_company`, `holding_company_trends`, `industry`, `industry_benchmarks`, `industry_cu_ratios`, `industry_dashboard`, `industry_macro`, `industry_securities_trends`, `industry_trends`, `insider_summary`, `liquidity_funding`, `loan_concentration`, `loan_portfolio`, `ma_screener`, `margin_analysis`, `metrics`, `model_performance`, `mortgage_performance`, `ncua_enforcement`, `nonbank_mortgage_states`, `officers_full`, `peer_analysis`, `peer_comparison`, `peer_groups`, `peers`, `prediction`, `profitability_analysis`, `ranks`, `rate_environment`, `rate_environment_trends`, `rate_positioning`, `rates_consumer`, `rates_deposit`, `rates_mortgage`, `rates_national`, `rates_real_yield`, `rates_treasury_bill`, `reference`, `reference_index`, `reference_mdrm`, `regulatory_capital`, `restatements`, `risk_dashboard`, `risk_overview`, `sba_lenders`, `scorecard`, `scorecard_composite`, `screener`, `sec_13dg`, `sec_8k_body`, `sec_8k_events`, `sec_cusip`, `sec_facts`, `sec_filings`, `sec_form_13f`, `sec_insider_txns`, `sec_ma_events`, `sec_officers`, `sec_peers`, `securities`, `securities_trends`, `structure`, `structure_full`, `treasury_backdrop`, `yield_curve`
+- hacoupian.net: `check_brand_usage`, `get_brand_asset`, `get_brand_guideline`, `get_brand_recommendation`, `list_brand_categories`, `search_brandbook`
+- tutu.ru: `create_checkout_link`, `fetch_resource`, `get_avia_instructions`, `get_bus_instructions`, `get_etrain_instructions`, `get_hotels_instructions`, `get_multitransport_instructions`, `get_offer_details`, `get_rail_instructions`, `get_rail_seatmap`, `register_checkout_passengers`, `search_avia`, `search_bus`, `search_etrain`, `search_hotels`, `search_multitransport`, `search_rail`
+- runonflux.io: `flux_build_spec`, `flux_cancel_app`, `flux_control_app`, `flux_deploy_app`, `flux_generate_keys`, `flux_get_app`, `flux_get_app_logs`, `flux_get_app_stats`, `flux_get_identity`, `flux_get_network_info`, `flux_get_pricing`, `flux_list_my_apps`, `flux_quote_app`, `flux_validate_spec`, `flux_wait_for_app`
+- fmshobby.com: `testcheckoutmcp20250101`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.87.0 (2026-12-08)
 
 **Websites**

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: aa02d8b5c24288dfd4eab05cda246628bbb41f79d24266c04be9d91f62931fed
-# 103 capabilities, 1123 providers, 7146 typed functions, 20 refused.
+# Manifest version: 8626f95562cb2483f48a818774d5f3a94aff7396695342d5899c993f4dcdbec6
+# 103 capabilities, 1125 providers, 7157 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -54784,6 +54784,42 @@ class Prv_jibe_JibeJob_Out(TypedDict):
     summary: str | None
     url: str
 
+class Prv_jlcpcb_jlcpcbSearchArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    inStockOnly: NotRequired[bool]
+    libraryType: NotRequired[Literal["basic"] | Literal["extended"]]
+
+class Prv_jlcpcb_jlcpcbSearchResult_Out(TypedDict):
+    total: float
+    page: float
+    parts: list[Prv_jlcpcb_jlcpcbPart_Out]
+
+class Prv_jlcpcb_jlcpcbPart_Out(TypedDict):
+    partNumber: str
+    model: str | None
+    brand: str | None
+    category: str | None
+    package: str | None
+    description: str | None
+    stock: float
+    libraryType: Literal["basic"] | Literal["extended"] | Literal["other"]
+    preferred: bool
+    rohs: bool
+    priceTiers: list[Prv_jlcpcb_jlcpcbPriceTier_Out]
+    unitPriceUsd: float | None
+    datasheetUrl: str | None
+    url: str
+
+class Prv_jlcpcb_jlcpcbPriceTier_Out(TypedDict):
+    minQty: float
+    maxQty: float | None
+    unitPriceUsd: float
+
+class Prv_jlcpcb_jlcpcbGetPartArgs_In(TypedDict):
+    query: str
+
 class Prv_job_posting_jobPostingPay_Out(TypedDict):
     url: str
     via: Literal["workday"] | Literal["page"]
@@ -80285,6 +80321,45 @@ class Prv_reddit_confirmSignup_return_u3_Out(TypedDict):
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
 
+class Prv_redfin_getHome_home_u2_In(TypedDict):
+    id: NotRequired[float]
+    url: NotRequired[str]
+
+class Prv_redfin_RedfinHomeDetail_Out(TypedDict):
+    id: float
+    url: str | None
+    address: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    status: str | None
+    price: float | None
+    priceLabel: str | None
+    sqft: float | None
+    lotSqft: float | None
+    yearBuilt: float | None
+    propertyType: str | None
+    stories: float | None
+    latitude: float | None
+    longitude: float | None
+    photos: list[str]
+    taxesDue: float | None
+    taxRollYear: float | None
+    amenities: list[Prv_redfin_RedfinHomeDetail_Out_amenities_item_Out]
+    history: list[Prv_redfin_RedfinHomeDetail_Out_history_item_Out]
+    warnings: list[str]
+
+class Prv_redfin_RedfinHomeDetail_Out_amenities_item_Out(TypedDict):
+    group: str
+    name: str
+    values: list[str]
+
+class Prv_redfin_RedfinHomeDetail_Out_history_item_Out(TypedDict):
+    date: str | None
+    event: str
+    price: float | None
+    source: str | None
+
 class Prv_redfin_findPlace_query_u1_In(TypedDict):
     query: str
 
@@ -85603,6 +85678,73 @@ class Prv_sevenrooms_SevenroomsCancellation_Out(TypedDict):
     cancelled: Literal[True]
     token: str
     raw: Any
+
+class Prv_sf_courts_ca_gov_SfCourtSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_sf_courts_ca_gov_SfCourtSearchPage_Out(TypedDict):
+    query: str
+    total: float | None
+    page: float
+    results: list[Prv_sf_courts_ca_gov_SfCourtSearchResult_Out]
+
+class Prv_sf_courts_ca_gov_SfCourtSearchResult_Out(TypedDict):
+    title: str
+    url: str
+    path: str
+    language: NotRequired[str]
+    excerpt: NotRequired[str]
+
+class Prv_sf_courts_ca_gov_SfCourtLocationRow_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    address: NotRequired[str]
+    phone: NotRequired[str]
+
+class Prv_sf_courts_ca_gov_SfCourtLocation_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    address: NotRequired[str]
+    buildingHours: NotRequired[str]
+    casesServed: list[str]
+    services: list[Prv_sf_courts_ca_gov_SfCourtLocationService_Out]
+
+class Prv_sf_courts_ca_gov_SfCourtLocationService_Out(TypedDict):
+    name: str
+    phone: NotRequired[str]
+    fax: NotRequired[str]
+    email: NotRequired[str]
+    hours: list[str]
+    notes: NotRequired[str]
+
+class Prv_sf_courts_ca_gov_SfCourtNewsPage_Out(TypedDict):
+    page: float
+    items: list[Prv_sf_courts_ca_gov_SfCourtNewsItem_Out]
+    hasMore: bool
+
+class Prv_sf_courts_ca_gov_SfCourtNewsItem_Out(TypedDict):
+    title: str
+    url: str
+    path: str
+    type: NotRequired[str]
+    date: NotRequired[str]
+
+class Prv_sf_courts_ca_gov_SfCourtPage_Out(TypedDict):
+    url: str
+    path: str
+    title: str
+    breadcrumbs: list[str]
+    headings: list[str]
+    text: str
+    truncated: bool
+    links: list[Prv_sf_courts_ca_gov_SfCourtPage_Out_links_item_Out]
+
+class Prv_sf_courts_ca_gov_SfCourtPage_Out_links_item_Out(TypedDict):
+    text: str
+    url: str
 
 class Prv_shein_sheinCategory_Out(TypedDict):
     id: str
@@ -108309,6 +108451,24 @@ class Prv_wunderground_WundergroundMap_Out(TypedDict):
 class Prv_wunderground_WundergroundMap_Out_frames_item_Out(TypedDict):
     url: str
     validAt: str
+
+class Prv_wunderground_WundergroundActiveStorms_Out(TypedDict):
+    count: float
+    storms: list[Prv_wunderground_WundergroundActiveStorms_Out_storms_item_Out]
+    url: str
+
+class Prv_wunderground_WundergroundActiveStorms_Out_storms_item_Out(TypedDict):
+    stormId: str
+    name: str
+    basin: str | None
+    category: str | None
+    maxWindMph: float | None
+    pressure: str | None
+    movement: str | None
+    latitude: float | None
+    longitude: float | None
+    updatedAt: str | None
+    url: str
 
 class Prv_wunderground_getAlmanac_options_In(TypedDict):
     date: NotRequired[str]
@@ -137640,6 +137800,16 @@ class Prv_ign(Protocol):
         returns typed hits with slugs and URLs.
         """
 
+    async def getMovie(self, args: Prv_ign_IgnGameArgs_In, /) -> Prv_ign_IgnGame_Out:
+        """Reads a movie page (/movies/<slug>): description, genres, studios, release dates by
+        region, IGN review score and community score.
+        """
+
+    async def getTvShow(self, args: Prv_ign_IgnGameArgs_In, /) -> Prv_ign_IgnGame_Out:
+        """Reads a TV show page (/tv/<slug>): description, genres, networks, release dates, IGN
+        review score and community score.
+        """
+
     async def getGame(self, args: Prv_ign_IgnGameArgs_In, /) -> Prv_ign_IgnGame_Out:
         """Reads a game page: description, genres, developers, publishers, releases by region and
         platform, IGN review score and verdict, community score and counts, wiki slug.
@@ -139594,6 +139764,21 @@ class Prv_jibe(Protocol):
         500). `company` is the careers-site URL ("https://jobs.wakemed.org/careers-home/jobs");
         `query` is the site's keyword search. Throws, caller-fixable, when the host is not such
         a site.
+        """
+
+class Prv_jlcpcb(Protocol):
+    """Search JLCPCB's SMT parts library (the LCSC-sourced catalog): part number, package,
+    stock, basic/extended, price tiers.
+    """
+
+    async def search(self, args: Prv_jlcpcb_jlcpcbSearchArgs_In, /) -> Prv_jlcpcb_jlcpcbSearchResult_Out:
+        """Search JLCPCB's SMT parts library by keyword, model or LCSC part number (C8734); returns
+        part, package, stock, library type and quantity price tiers.
+        """
+
+    async def getPart(self, args: Prv_jlcpcb_jlcpcbGetPartArgs_In, /) -> Prv_jlcpcb_jlcpcbPart_Out | None:
+        """Look up one part by its LCSC/JLCPCB part number (e.g. C8734); null when no such part
+        exists.
         """
 
 class Prv_job_posting(Protocol):
@@ -152381,6 +152566,12 @@ class Prv_redfin(Protocol):
     feet, status and link — live off Redfin's own map-search JSON.
     """
 
+    async def getHome(self, home: float | str | Prv_redfin_getHome_home_u2_In, /) -> Prv_redfin_RedfinHomeDetail_Out:
+        """One home's details from Redfin by home id (from findPlace or search) or home URL:
+        address, status, last price, square feet, lot, year built, type, coordinates, photos,
+        tax, the full amenity list and the property history.
+        """
+
     async def findPlace(self, query: str | Prv_redfin_findPlace_query_u1_In, /) -> Prv_redfin_RedfinPlaces_Out:
         """Turns a place typed in words (city, neighborhood, ZIP, county, school or street address)
         into Redfin's region id and URL, and an address into its home id. Takes "Seattle",
@@ -154814,6 +155005,39 @@ class Prv_sevenrooms(Protocol):
         guest's manage link) and returns cancelled: true with the site's own answer. Takes no
         card and pays nothing; a late-cancel fee is the venue's, charged to a card already on
         file.
+        """
+
+class Prv_sf_courts_ca_gov(Protocol):
+    """San Francisco Superior Court (sf.courts.ca.gov) — search the court's site, courthouse
+    locations with office phones and hours, court news, and read any page (self-help,
+    divisions, forms, holidays).
+    """
+
+    async def searchSite(self, query: str | Prv_sf_courts_ca_gov_SfCourtSearchArgs_In, /) -> Prv_sf_courts_ca_gov_SfCourtSearchPage_Out:
+        """Searches sf.courts.ca.gov (San Francisco Superior Court) with the court's own full-text
+        search — self-help topics, divisions, forms, local rules, news — returning titles, paths
+        and excerpts. Takes a query string or { query, page }.
+        """
+
+    async def listLocations(self, /) -> list[Prv_sf_courts_ca_gov_SfCourtLocationRow_Out]:
+        """Lists the San Francisco Superior Court's courthouses with address, main phone and the id
+        getLocation takes.
+        """
+
+    async def getLocation(self, id: str, /) -> Prv_sf_courts_ca_gov_SfCourtLocation_Out:
+        """Reads one SF Superior Court courthouse — address, building hours, case types served, and
+        each clerk's office there with phone, fax and hours. Takes an id from listLocations().
+        """
+
+    async def listNews(self, page: float | None = None, /) -> Prv_sf_courts_ca_gov_SfCourtNewsPage_Out:
+        """Lists the SF Superior Court's news releases and notices, newest first, with type and
+        date. Optional 1-based page.
+        """
+
+    async def getPage(self, path: str, /) -> Prv_sf_courts_ca_gov_SfCourtPage_Out:
+        """Reads any sf.courts.ca.gov page — a self-help topic (evictions, restraining orders,
+        custody…), a division, a form list, court holidays — as title, headings, plain text and
+        links. Takes a path (from searchSite) or full URL.
         """
 
 class Prv_shein(Protocol):
@@ -165517,6 +165741,12 @@ class Prv_wunderground(Protocol):
         plays them.
         """
 
+    async def listActiveStorms(self, /) -> Prv_wunderground_WundergroundActiveStorms_Out:
+        """The tropical storms and hurricanes active now — the /hurricane page — e.g.
+        `listActiveStorms()`: each storm's name, basin, category, position, maximum winds,
+        pressure, movement and its `stormId` for getStorm.
+        """
+
     async def getAlmanac(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_getAlmanac_options_In, /) -> Prv_wunderground_WundergroundAlmanac_Out:
         """The almanac for a place and calendar day — e.g. `getAlmanac("Chicago", { date: "12-25"
         })` (default today): the average high and low, the record high and low with the years
@@ -168097,6 +168327,7 @@ class BowmarkProviders(Protocol):
     jennikayne: Prv_jennikayne
     jetblue: Prv_jetblue
     jibe: Prv_jibe
+    jlcpcb: Prv_jlcpcb
     job_posting: Prv_job_posting
     joinhoney: Prv_joinhoney
     joybird: Prv_joybird
@@ -168434,6 +168665,7 @@ class BowmarkProviders(Protocol):
     sessionize: Prv_sessionize
     setmore: Prv_setmore
     sevenrooms: Prv_sevenrooms
+    sf_courts_ca_gov: Prv_sf_courts_ca_gov
     shein: Prv_shein
     shop_app: Prv_shop_app
     shopdisney: Prv_shopdisney
