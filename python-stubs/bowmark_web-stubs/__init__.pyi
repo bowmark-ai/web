@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c96e5023c1ca0c50e8150aed2ca227ffc0a89be310b38f27f97cc1dd08cfc5c6
-# 103 capabilities, 1127 providers, 7171 typed functions, 20 refused.
+# Manifest version: 9d196d03f31a38220aff56faffff1fbe54a37b4b302a6a2bd63b3f551d373dc0
+# 103 capabilities, 1128 providers, 7172 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -71736,6 +71736,46 @@ class Prv_onthemarket_OnTheMarketProperty_Out(TypedDict):
     bathrooms: NotRequired[float]
     description: NotRequired[str]
     url: NotRequired[str]
+
+class Prv_op_nysed_gov_SearchLicensesArgs_In(TypedDict):
+    licenseNumber: NotRequired[str]
+    lastName: NotRequired[str]
+    firstName: NotRequired[str]
+    profession: NotRequired[Literal["RN"] | Literal["LPN"] | Literal["NP"] | Literal["PA"] | Literal["MD"] | Literal["DO"]]
+    detailLimit: NotRequired[float]
+    maxResults: NotRequired[float]
+
+class Prv_op_nysed_gov_NyLicenseSearch_Out(TypedDict):
+    total: float
+    licenses: list[Prv_op_nysed_gov_NyLicense_Out]
+    sourceUrl: str
+    fetchedAt: str
+    warnings: list[str]
+
+class Prv_op_nysed_gov_NyLicense_Out(TypedDict):
+    name: str
+    licenseNumber: str
+    licenseType: str
+    profession: str
+    professionCode: str
+    state: Literal["NY"]
+    status: str | None
+    issueDate: str | None
+    expirationDate: str | None
+    disciplineFlag: bool | None
+    enforcementActions: list[Prv_op_nysed_gov_NyEnforcementAction_Out]
+    compactFlag: None
+    city: str | None
+    addressState: str | None
+    county: None
+    additionalLicenses: list[str]
+    detailUrl: str
+    detailFetched: bool
+
+class Prv_op_nysed_gov_NyEnforcementAction_Out(TypedDict):
+    date: str | None
+    action: str | None
+    summary: str | None
 
 class Prv_open_library_open_librarySearchOptions_In(TypedDict):
     limit: NotRequired[float]
@@ -148480,6 +148520,20 @@ class Prv_onthemarket(Protocol):
         district); a neighbourhood name errors and names the wider area to use.
         """
 
+class Prv_op_nysed_gov(Protocol):
+    """New York professional license verification (NYSED Office of the Professions): RN, LPN,
+    NP, PA and physician (MD/DO) licenses by license number or name, with registration
+    status, licensure date, registered-through date and enforcement actions.
+    """
+
+    async def searchLicenses(self, args: Prv_op_nysed_gov_SearchLicensesArgs_In, /) -> Prv_op_nysed_gov_NyLicenseSearch_Out:
+        """Looks up New York healthcare licenses (RN, LPN, NP, PA, MD/DO) in NYSED's public
+        verification search by license number or last name (optionally first name and
+        profession). Returns every matching candidate with license number, profession, city,
+        licensure date and, for the first `detailLimit`, registration status, registered-through
+        date and enforcement actions.
+        """
+
 class Prv_open_library(Protocol):
     """Open Library (Internet Archive) books — search works by title, author or subject, and
     read one work's description, authors, subjects and cover.
@@ -168792,6 +168846,7 @@ class BowmarkProviders(Protocol):
     olo: Prv_olo
     onlyfans: Prv_onlyfans
     onthemarket: Prv_onthemarket
+    op_nysed_gov: Prv_op_nysed_gov
     open_library: Prv_open_library
     openai: Prv_openai
     openai_com: Prv_openai_com

@@ -1,5 +1,5 @@
 {
-  "version": "c96e5023c1ca0c50e8150aed2ca227ffc0a89be310b38f27f97cc1dd08cfc5c6",
+  "version": "9d196d03f31a38220aff56faffff1fbe54a37b4b302a6a2bd63b3f551d373dc0",
   "units": {
     "address_validation": {
       "defs": {
@@ -156310,6 +156310,98 @@
       },
       "digests": {
         "search": "428628005bc440f0"
+      }
+    },
+    "providers.op_nysed_gov": {
+      "defs": {
+        "SearchLicensesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "licenseNumber",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "lastName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "firstName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "profession",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "RN"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "LPN"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "NP"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "PA"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "MD"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "DO"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "detailLimit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxResults",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchLicenses": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchLicensesArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchLicenses": "54faadccadfe15c9"
       }
     },
     "providers.open_library": {
