@@ -7,6 +7,143 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.91.0 (2026-12-09)
+
+**Websites**
+
+- +24 websites, +115 functions, -90 websites, -1,140 functions. 167,481 websites and 1,696,934 functions in all.
+
+Added:
+
+- 21 websites, functions not listed yet:
+  - babkis.com
+  - bauer-kompressoren.de
+  - convert3d.org
+  - create.xyz
+  - digitalasset.com
+  - ec-mall.com
+  - electricasbogota.com
+  - fitoagricola.es
+  - giftcampaign.it
+  - kybun.swiss
+  - lmd.co.id
+  - marcellise.com
+  - motifmedical.com
+  - mrm.org
+  - original-bootcamp.com
+  - ortopedio.ro
+  - owatrol.com
+  - rarrvintage.com
+  - serpac.com
+  - smmash.co.uk
+  - zoggs.com
+- 3 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - gcosplay.com
+  - luxurysouq.com
+  - stockyardx.com
+
+Changed:
+
+- books4people.co.uk: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+
+Removed:
+
+- 64 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - 5strands.com
+  - aistra.lt
+  - alisa.ua
+  - amctheatresshop.com
+  - andplants.jp
+  - astriafarm.com
+  - atomishine.com
+  - brainwavzaudio.com
+  - brookandyork.com
+  - builtathletics.com
+  - bullionknot.com
+  - burkerwatches.com
+  - candyclaws.com.au
+  - capyera.com
+  - chemmarkt.de
+  - choicelegacy.com.bd
+  - ciarraappliances.com
+  - comfofeet.com
+  - cyber-techwear.com
+  - cycletyres.fr
+  - diamondstudio.com
+  - dvsshoes.com
+  - ecwpress.com
+  - edgebyks.com
+  - fasciablaster.com
+  - flashlabel.com
+  - furniturebrosil.com
+  - getgrinds.com
+  - gilautomation.com
+  - hamra.com
+  - highstreettv.com
+  - humehealth.de
+  - hushglow.com
+  - icebox.com
+  - justoutdoors.com
+  - kipling-usa.com
+  - lilywish.com
+  - liveocare.de
+  - mattressdirectfortmyers.com
+  - megannielsen.com
+  - modernmemorydesign.com
+  - mrsaker.com
+  - myconcept.com.hk
+  - noororganicq8.com
+  - pupford.com
+  - raddishkids.com
+  - reway.nl
+  - sausagemaker.com
+  - shopsohobloo.com
+  - softprowatersystems.com
+  - soprata.com.br
+  - tabletcovers.dk
+  - tawakkalfabrics.co
+  - thejeepsterman.com
+  - theoodie.co.uk
+  - tiege.com
+  - tiendalego.cl
+  - tivoliaudio.com
+  - trickers.com
+  - verdi.ro
+  - vs.com.pk
+  - worldmusic.net
+  - yfood.com
+  - yvettesports.com
+- 13 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - 12thtribe.com
+  - almacenesla13.com
+  - augustine.co.nz
+  - cordaroys.com
+  - ctcarbon.co
+  - hogparts.co.uk
+  - kifaru.net
+  - naturalresources-sf.com
+  - pigletinbed.com
+  - smilebutiken.se
+  - superdokan.com
+  - under510.com
+  - voriagh.com
+- 9 websites, each with `search_shop_policies_and_faqs`:
+  - danielhouse.club
+  - dinkydoo.com
+  - farbenloewe.de
+  - floyd.no
+  - kattovit.com
+  - mkc.co
+  - silkfolks.com
+  - swederm.pl
+  - wanzar.com.my
+- kestarcoffee.com
+- tsukuyomi-list.com: `get_order_url`, `get_quote`, `search_areas`, `search_industries`
+- microlink.io: `microlink_audio`, `microlink_extract`, `microlink_insights`, `microlink_meta`, `microlink_palette`, `microlink_pdf`, `microlink_screenshot`, `microlink_video`
+- savelectro.ro: `search_products`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.90.0 (2026-12-09)
 
 **Websites**
