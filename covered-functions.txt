@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,502 sites, generated 2026-12-09.
+# Every website Bowmark covers and the functions it has: 167,500 sites, generated 2026-12-09.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1826,7 +1826,6 @@
 = 97dfc7cf findBranches findProducts
 = 97f19589 get_api_usage#a6449078 get_crime_data#5f2f8ec0 get_neighborhood_data#5f2f8ec0 search_offenders#42db1d9e
 = 980cf72a book_demo_class#befdfb22 check_demo_slots#99a82ecf get_free_resources#99a82ecf get_program_info#a2783286 request_callback#2d2fb7ad
-= 980f717a get_order_url#57421579 get_quote#57421579 search_areas#a53a4f55 search_industries#0920321f
 = 9811fd52 configureRing getProduct searchProducts
 = 981708b7 get_car_details#a9935583 get_filters#88c4f1d1 get_rental_terms#bc8180f6 search_cars#3879424f search_locations#0038876c
 = 9817c8ef get_event#990eff0c list_cities#daea6ffc list_events#966338ce
@@ -54585,7 +54584,6 @@ august.com	fc552df4
 augustacoop.com	bb34c1bd
 augustafurnitureoutlet.com	4479a458
 augustapparel.com	bb34c1bd
-augustine.co.nz	37007769
 augustinusbader.com	b1550f0a
 augustoabbigliamento.it	05a9bb9e
 augustponthier.myshopify.com	a9af6443
@@ -56866,6 +56864,7 @@ baucor.myshopify.com	a9af6443
 baucosmesi.it	da39a3ee
 baudville.com	a7746365
 bauer-inks-canada.myshopify.com	a9af6443
+bauer-kompressoren.de	da39a3ee
 bauer-media-group.myshopify.com	a9af6443
 bauer-prall.myshopify.com	a9af6443
 bauer.com	8b50d914
@@ -67477,7 +67476,6 @@ choicealpacaproducts.com	4479a458
 choiceboutique.com	da39a3ee
 choicefineart.com	e7b8b954
 choiceflowersuae.com	bb34c1bd
-choicelegacy.com.bd	4479a458
 choicemetalbuildings.com	bb34c1bd
 choicemusicla.com	a7746365
 choicespittsburgh.myshopify.com	a9af6443
@@ -75350,6 +75348,7 @@ digital02.com	bb34c1bd
 digital4gshoes.myshopify.com	a9af6443
 digitaladvertisinghub.com	05a9bb9e
 digitalartmaritim.myshopify.com	a9af6443
+digitalasset.com	da39a3ee
 digitalaudio.lt	bb34c1bd
 digitalbayshop.it	b1550f0a
 digitalbizplr.com	4479a458
@@ -85368,7 +85367,6 @@ flowplant.com	bb34c1bd
 flowproductsllc.myshopify.com	a9af6443
 flowthebag.myshopify.com	a9af6443
 flowyline.com	61e64875
-floyd.no	8b50d914
 floyd.one	da39a3ee
 floydhome.com	4479a458
 floydmendoza.myshopify.com	a9af6443
@@ -95340,7 +95338,6 @@ hogfurniture.co	05a9bb9e
 hoghogh.ai	da39a3ee
 hoghus-forlag.myshopify.com	a9af6443
 hogleverage.myshopify.com	a9af6443
-hogparts.co.uk	37007769
 hogsbreath.com.au	bb34c1bd
 hogslop-string-band.myshopify.com	a9af6443
 hogtown-pens.myshopify.com	a9af6443
@@ -126217,6 +126214,7 @@ ortopac-merida.myshopify.com	a9af6443
 ortopedia.bg	05a9bb9e
 ortopedicus.com	05a9bb9e
 ortopedio.it	da39a3ee
+ortopedio.ro	da39a3ee
 orttu.com	61e64875
 ortuvar.com	05a9bb9e
 orvellae.com	a7746365
@@ -141930,6 +141928,7 @@ serlinolab.com	4479a458
 serlinolab.it	da39a3ee
 sermilitar.store	e7b8b954
 sernes.com	4479a458
+serpac.com	da39a3ee
 serpapi.com	6ba34852
 serpentia-pet-supplies.uk	bb34c1bd
 serpentile-mosaics.myshopify.com	a9af6443
@@ -160038,7 +160037,6 @@ tsuchiya-randoseru.jp	37007769
 tsucosmeticos.com.ar	05a9bb9e
 tsukinomegami.myshopify.com	a9af6443
 tsukushinoshima.myshopify.com	a9af6443
-tsukuyomi-list.com	980f717a
 tsumagoi-mountain-resort.myshopify.com	a9af6443
 tsumikies.myshopify.com	a9af6443
 tsunagucraft.myshopify.com	a9af6443
@@ -167878,7 +167876,6 @@ worlditcenter.com	bb34c1bd
 worldlittoday.myshopify.com	a9af6443
 worldluggage.com	bb34c1bd
 worldmonitor.app	c9b736f7
-worldmusic.net	4479a458
 worldnineballtour.com	05a9bb9e
 worldnumismatics.com	bb34c1bd
 worldoceanseries.myshopify.com	a9af6443

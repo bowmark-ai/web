@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,502 sites, generated 2026-12-09.
+# Every website Bowmark covers: 167,500 sites, generated 2026-12-09.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -51557,7 +51557,6 @@ august.com	August Home	9
 augustacoop.com	Augusta Cooperative Farm Bureau, Inc.	6
 augustafurnitureoutlet.com	augustafurnitureoutlet.com	14
 augustapparel.com	Robert August	6
-augustine.co.nz	augustine.co.nz	16
 augustinusbader.com	Augustinus Bader	24
 augustoabbigliamento.it	Augustoabbigliamento	4
 augustponthier.myshopify.com	August Ponthier	10
@@ -53838,6 +53837,7 @@ baucor.myshopify.com	BAUCOR® USA	10
 baucosmesi.it	baucosmesi.it	1
 baudville.com	Baudville	22
 bauer-inks-canada.myshopify.com	Bauer Inks	10
+bauer-kompressoren.de	bauer-kompressoren.de	1
 bauer-media-group.myshopify.com	Magazine Shop US	10
 bauer-prall.myshopify.com	Bauer Prall	10
 bauer.com	bauer.com	14
@@ -57838,7 +57838,7 @@ boldkulture.com	Bold Kulture Beauty	6
 boldnotionquilting.com	Bold Notion Quilting	6
 boldpopulation.com	boldpopulation.com	14
 boldproducts.us	Bold-Products USA	6
-boldreports.com	boldreports.com	1
+boldreports.com	boldreports.com	72
 boldsign.com	boldsign.com	1
 bole-lig.myshopify.com	Bole Lig	10
 bolecucinaitaliana.co.za	Ital Deli	6
@@ -64449,7 +64449,6 @@ choicealpacaproducts.com	choicealpacaproducts.com	14
 choiceboutique.com	choiceboutique.com	1
 choicefineart.com	Choice Fine Art	24
 choiceflowersuae.com	ChoiceFlowers UAE	6
-choicelegacy.com.bd	choicelegacy.com.bd	14
 choicemetalbuildings.com	Choice Metal Buildings	6
 choicemusicla.com	Choice Music LA	22
 choicespittsburgh.myshopify.com	Choices Pittsburgh	10
@@ -72322,6 +72321,7 @@ digital02.com	digital02.com	6
 digital4gshoes.myshopify.com	Digital4gShoes	10
 digitaladvertisinghub.com	Digitaladvertisinghub	4
 digitalartmaritim.myshopify.com	Digital Art Maritim	10
+digitalasset.com	digitalasset.com	3
 digitalaudio.lt	Digital Audio	6
 digitalbayshop.it	digitalbayshop	24
 digitalbizplr.com	digitalbizplr.com	14
@@ -82340,7 +82340,6 @@ flowplant.com	Flowplant	6
 flowproductsllc.myshopify.com	fLOw Products LLC	10
 flowthebag.myshopify.com	flowthebag	10
 flowyline.com	Flowyline	22
-floyd.no	floyd.no	1
 floyd.one	floyd.one	14
 floydhome.com	floydhome.com	14
 floydmendoza.myshopify.com	Floyd Mendoza	10
@@ -92312,7 +92311,6 @@ hogfurniture.co	Hogfurniture	4
 hoghogh.ai	hoghogh.ai	23
 hoghus-forlag.myshopify.com	Höghus Förlag	10
 hogleverage.myshopify.com	hogleverage	10
-hogparts.co.uk	hogparts.co.uk	16
 hogsbreath.com.au	Hog's Breath Cafe	6
 hogslop-string-band.myshopify.com	THE HOGSHOP	10
 hogtown-pens.myshopify.com	Hogtown Pens	10
@@ -93945,7 +93943,7 @@ hypeandvice.com	hypeandvice.com	14
 hypearts.myshopify.com	Hype Artz	10
 hypebridge.pl	Hypebridge	4
 hypeclothingstore.com	HYPE	22
-hypeelixir.com	hypeelixir.com	1
+hypeelixir.com	hypeelixir.com	14
 hypell.myshopify.com	Hypell. All About Your LifeStyle	10
 hypeneedz.com	hypeneedz.com	14
 hyper-nexvo.myshopify.com	Hyper Nexvo	10
@@ -95180,7 +95178,7 @@ increasegear.myshopify.com	Increase Gear	10
 increaselifespan.net	Increase Lifespan	6
 incredible-cake-toppers.myshopify.com	Incredible Toppers	10
 incredible-dwellings.myshopify.com	Incredible Dwellings	10
-incrediblefi.com	incrediblefi.com	1
+incrediblefi.com	incrediblefi.com	4
 incrediblerugsanddecor.com	Incredible Rugs and Decor	22
 incrediblespoon.myshopify.com	incrEDIBLE eats inc	10
 incrediblevintage.com	Incredible Vintage	6
@@ -104777,7 +104775,7 @@ lecomptoirdugeek.com	lecomptoirdugeek.com	14
 leconcertextraordinaire.com	leconcertextraordinaire.com	10
 leconi.de	LECONI.DE	24
 lecoqsportif.com	lecoqsportif.com	16
-lecoqsportif.com.co	lecoqsportif.com.co	1
+lecoqsportif.com.co	lecoqsportif.com.co	14
 lecoupdegrace.ca	Lecoupdegrace	4
 lecrea-online.myshopify.com	CREA	10
 lectricebikes.com	Lectric eBikes®	26
@@ -115647,7 +115645,7 @@ movilstore.com	Movilstore	4
 movina-shop.com	Movina Deutschland	22
 movinairshoes.com	Movin Air Shoes	6
 moving-in-faith-inc.myshopify.com	Moving In Faith LLC.	10
-movino.com	movino.com	1
+movino.com	movino.com	14
 movo-free-shipping-upsell.myshopify.com	Movo Free Shipping Upsell	8
 movyor.com	movyor.com	6
 mowatches1.com	mowatches1.com	14
@@ -120314,7 +120312,7 @@ notgreymade.myshopify.com	notgreymade	10
 nothing-and-company.myshopify.com	Nothing And Company	10
 nothing-for-granite-3.myshopify.com	Nothing for Granite	10
 nothing.tech	Nothing	11
-nothingbutcanna.net	nothingbutcanna.net	1
+nothingbutcanna.net	nothingbutcanna.net	14
 nothingbuthemp.net	nothingbuthemp.net	14
 nothingbutstyle.com	nothingbutstyle.com	14
 nothingnaughty.kiwi.nz	nothingnaughty.kiwi.nz	16
@@ -123189,6 +123187,7 @@ ortopac-merida.myshopify.com	Ortopac Merida	10
 ortopedia.bg	Ortopedia	4
 ortopedicus.com	Ortopedicus	4
 ortopedio.it	ortopedio.it	1
+ortopedio.ro	ortopedio.ro	1
 orttu.com	ORTTU	22
 ortuvar.com	Ortuvar	4
 orvellae.com	Orvellae	22
@@ -138902,6 +138901,7 @@ serlinolab.com	serlinolab.com	14
 serlinolab.it	serlinolab.it	14
 sermilitar.store	SERMILITAR	24
 sernes.com	sernes.com	1
+serpac.com	serpac.com	1
 serpapi.com	serpapi.com	4
 serpentia-pet-supplies.uk	Serpentia Pet Supplies	6
 serpentile-mosaics.myshopify.com	Serpentile Mosaics	10
@@ -147858,7 +147858,7 @@ swankyfabrics.com	Swanky Fabrics	22
 swankys-fashion-boutique.myshopify.com	Swankys Boutique	10
 swankywank.com	Swanky Wank	6
 swann.com	Swann - Canada	22
-swanndri.co.nz	swanndri.co.nz	1
+swanndri.co.nz	swanndri.co.nz	14
 swanomerch.myshopify.com	Swanö Merch	10
 swanscout.com	swanscout.com	14
 swanseaprintworkshop.org.uk	Swansea Print Workshop	6
@@ -150249,7 +150249,7 @@ tgp-shop.com	tgp-shop.com	14
 tgs-car.myshopify.com	株式会社ＴＧＳ	10
 tgstore.ca	tgstore.ca	14
 tgsupplies.co.uk	TG Supplies - Your #1 Supplier of Polycarbonate Sheets and Pergolas	6
-tgtluxe.com	tgtluxe.com	1
+tgtluxe.com	tgtluxe.com	14
 tgvshop.org	TGV shop TGV Mini Trikes for sale	6
 tgwholesalestaging.myshopify.com	B2B Staging	10
 tgwjp.myshopify.com	テクノゲートウェイ Techno-gateway	10
@@ -157010,7 +157010,6 @@ tsuchiya-randoseru.jp	tsuchiya-randoseru.jp	16
 tsucosmeticos.com.ar	Tsucosmeticos	4
 tsukinomegami.myshopify.com	月の女神	10
 tsukushinoshima.myshopify.com	つくしのしま	10
-tsukuyomi-list.com	tsukuyomi-list.com	4
 tsumagoi-mountain-resort.myshopify.com	パルコール嬬恋リゾート	10
 tsumikies.myshopify.com	つみきーずのもり	10
 tsunagucraft.myshopify.com	Tsunagu Craft,Inc. Online Store	10
@@ -164850,7 +164849,6 @@ worlditcenter.com	World IT Center	6
 worldlittoday.myshopify.com	World Literature Today	10
 worldluggage.com	World Luggage	6
 worldmonitor.app	worldmonitor.app	108
-worldmusic.net	worldmusic.net	14
 worldnineballtour.com	Worldnineballtour	4
 worldnumismatics.com	World Numismatics LLC	6
 worldoceanseries.myshopify.com	Shaw and Partners World Ocean Series	10
