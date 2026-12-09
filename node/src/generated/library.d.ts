@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 2da83d67922f2e1a55ed7f865993dbaaca289ae04d3665104a00c78437b20d12
-// 103 capabilities, 1125 providers, 7189 typed functions, 20 refused.
+// Manifest version: e1e793328f65055720538431a574429a799c6b70d1e866907caed37252e91c16
+// 103 capabilities, 1125 providers, 7190 typed functions, 20 refused.
 // 143,775 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -143856,6 +143856,13 @@ interface AtlanticCrossword {
   url: string;
 }
 
+interface AtlanticAccount {
+  email: string | null;
+  firstName: string | null;
+  lastName: string | null;
+  fields: Record<string, string | number | boolean | null>; // every scalar field the account API returned, by its own name
+}
+
 interface AtlanticCommentPage {
   storyUrl: string;
   total: number | null; // Coral's published-comment count
@@ -144031,6 +144038,12 @@ interface AtlanticComment {
      * listNewsletters). Sends a real signup to that address; needs no sign-in.
      */
     subscribeToNewsletter(request: {email: string, newsletters: string | string[]}): Promise<{ email: string; subscribed: { slug: string; name: string }[]; existingUser: boolean | null }>;
+
+    /**
+     * Reads the signed-in caller's own Atlantic account: email, name and the account fields the
+     * site returns. Needs the caller's sign-in.
+     */
+    getAccount(opts?: ConnectionOption): Promise<AtlanticAccount>;
 
     /**
      * Follows one or more Atlantic writers so their new stories arrive by email. Takes author ids

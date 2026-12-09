@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 2da83d67922f2e1a55ed7f865993dbaaca289ae04d3665104a00c78437b20d12
-# 103 capabilities, 1125 providers, 7161 typed functions, 20 refused.
+# Manifest version: e1e793328f65055720538431a574429a799c6b70d1e866907caed37252e91c16
+# 103 capabilities, 1125 providers, 7162 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -95316,6 +95316,12 @@ class Prv_theatlantic_subscribeToNewsletter_return_Out_subscribed_item_Out(Typed
     slug: str
     name: str
 
+class Prv_theatlantic_AtlanticAccount_Out(TypedDict):
+    email: str | None
+    firstName: str | None
+    lastName: str | None
+    fields: Mapping[str, str | float | bool | None]
+
 class Prv_theatlantic_followAuthor_args_In(TypedDict):
     ids: Sequence[str]
     email: NotRequired[str]
@@ -159225,6 +159231,11 @@ class Prv_theatlantic(Protocol):
     async def subscribeToNewsletter(self, request: Prv_theatlantic_subscribeToNewsletter_request_In, /) -> Prv_theatlantic_subscribeToNewsletter_return_Out:
         """Signs an email address up for one or more Atlantic newsletters by slug (from
         listNewsletters). Sends a real signup to that address; needs no sign-in.
+        """
+
+    async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_AtlanticAccount_Out:
+        """Reads the signed-in caller's own Atlantic account: email, name and the account fields
+        the site returns. Needs the caller's sign-in.
         """
 
     async def followAuthor(self, args: Prv_theatlantic_followAuthor_args_In, /) -> Prv_theatlantic_followAuthor_return_Out:

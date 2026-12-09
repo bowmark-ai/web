@@ -7,6 +7,77 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.89.0 (2026-12-09)
+
+**Websites**
+
+- +8 websites, +99 functions, -39 websites, -486 functions. 167,701 websites and 1,700,505 functions in all.
+
+Added:
+
+- 7 websites, functions not listed yet:
+  - dr-johanna-budwig.de
+  - gameserverkings.com
+  - instantdm.com
+  - neomedia.ca
+  - nora-energy.ro
+  - realsee.ai
+  - zeitstrom.com
+- etwoodcrafts.com: `search_shop_policies_and_faqs`
+
+Changed:
+
+- theatlantic.com: added `getAccount`
+- timeanddate.com: added `getExtendedForecast`, `getMoonTimes`, `getPastWeather`
+- hulu.com: added `getWatchlist`
+
+Removed:
+
+- 31 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - aquavape.co.uk
+  - bathroomsalesdirect.com.au
+  - brinoa.com
+  - buildabear.com.au
+  - bultex99.com
+  - casaboavista.com.br
+  - contempee.com
+  - delmesaliquor.com
+  - dshop.com.au
+  - evergreen.ie
+  - everythingtruckparts.com
+  - ewheel.es
+  - fete.com
+  - forevernew.co.in
+  - givalli-lifestyle.com
+  - grandecosmetics.com
+  - guttergarbs.com
+  - horecazon.com
+  - hushpuppies.com.au
+  - jackrogersusa.com
+  - kasper.com
+  - kikwear.com
+  - medicinemangallery.com
+  - pipelinerscloud.com
+  - proteusdigitallab.com
+  - sexyhair.com
+  - swanandedgar.com
+  - theaudio.co
+  - theresacaputo.com
+  - titan.com.pa
+  - tripleclampmoto.ca
+- 4 websites, each with `search_shop_policies_and_faqs`:
+  - doto.com.mx
+  - hiyatoys.com
+  - houstonacrylic.com
+  - vivavoss.com
+- 3 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - kaikoshop.com
+  - keizers.nu
+  - labelrose.it
+- porapoparam.com
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.88.0 (2026-12-09)
 
 **Websites**

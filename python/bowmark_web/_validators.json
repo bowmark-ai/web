@@ -1,5 +1,5 @@
 {
-  "version": "2da83d67922f2e1a55ed7f865993dbaaca289ae04d3665104a00c78437b20d12",
+  "version": "e1e793328f65055720538431a574429a799c6b70d1e866907caed37252e91c16",
   "units": {
     "address_validation": {
       "defs": {
@@ -206693,6 +206693,24 @@
             "optional": false
           }
         ],
+        "getAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "followAuthor": [
           {
             "name": "args",
@@ -206796,39 +206814,40 @@
         ]
       },
       "digests": {
-        "searchArticles": "90d1a55bee7f4e12",
-        "getArticle": "17f7e0787d67ad85",
-        "getNewsletterIssue": "35ece45093f2efff",
-        "listNarratedArticles": "60a29ec3a71254bd",
-        "listPhotoStories": "60a29ec3a71254bd",
-        "listGames": "d4e693d8b44d73bb",
-        "getBracketCity": "91fe5bd3fafc3938",
-        "getCrossword": "001263fd9282abdb",
-        "listComments": "2e0569d438b19350",
-        "listEvents": "8a53bf71f1add6bc",
-        "getRabbithole": "fe2c8bbb8190c6c2",
-        "getProject": "f8d870ce1164bb77",
-        "listProjects": "7351d495ff1d7547",
-        "listHeadlines": "4ee62e3323b69506",
-        "listLatestArticles": "60a29ec3a71254bd",
-        "listSections": "0b51228ad584b45a",
-        "browseSection": "d4eeb963010432e2",
-        "searchAuthors": "82967ed3f30d0241",
-        "getAuthor": "2b9576350844d5d7",
-        "listMostPopular": "60a29ec3a71254bd",
-        "browseTopic": "1a4e80d237eebbda",
-        "browseCategory": "ac39f1a591312857",
-        "getRelatedArticles": "b2c2f11ac660d0ab",
-        "listMagazineIssues": "dedb2b59491db9a2",
-        "getMagazineIssue": "ad375dfc8fd7f661",
-        "listNewsletters": "e62418e3db81debd",
-        "getNewsletter": "edde212e57fc3976",
-        "subscribeToNewsletter": "9a8ba5804843f0ba",
-        "followAuthor": "7b20b34ec7628aff",
-        "listPodcasts": "0fee7a67a128c9fe",
-        "getPodcast": "619e451bde15cc75",
-        "signup": "d025a057f5cc997a",
-        "confirmSignup": "91356d53ab09454f"
+        "searchArticles": "5f672c071af30deb",
+        "getArticle": "cf0cce93e6b3faee",
+        "getNewsletterIssue": "20f393881eb2f62c",
+        "listNarratedArticles": "614cb9fe37680292",
+        "listPhotoStories": "614cb9fe37680292",
+        "listGames": "c520eef181de9c34",
+        "getBracketCity": "d37a5405f94d4ba6",
+        "getCrossword": "99d50919f247bc66",
+        "listComments": "788ef4b05901f492",
+        "listEvents": "3c3d018b8824f9bf",
+        "getRabbithole": "dd48471ae6854516",
+        "getProject": "b6bedde03f7d68f2",
+        "listProjects": "01b292124f1ebb1c",
+        "listHeadlines": "9bf3c3b2f8b7a469",
+        "listLatestArticles": "614cb9fe37680292",
+        "listSections": "e4735c16d4870d24",
+        "browseSection": "d7c7bb015d6fb4a1",
+        "searchAuthors": "4ce3990475983790",
+        "getAuthor": "49c6d9f1ccaff174",
+        "listMostPopular": "614cb9fe37680292",
+        "browseTopic": "6f610ff41357ebee",
+        "browseCategory": "912438abf745c718",
+        "getRelatedArticles": "33c81240131e0283",
+        "listMagazineIssues": "50ebafb7ee97b341",
+        "getMagazineIssue": "fc2f85a1f002fd0b",
+        "listNewsletters": "295e8663e37eab68",
+        "getNewsletter": "eeae4db8b85aaf36",
+        "subscribeToNewsletter": "0be87476e87527b9",
+        "getAccount": "973813e76a62efc9",
+        "followAuthor": "e31ff61cf4a7a032",
+        "listPodcasts": "e97ab391455c6ed0",
+        "getPodcast": "500ef6ae5301946f",
+        "signup": "fe64e945a2fed59d",
+        "confirmSignup": "646fabeb1ec7ac33"
       }
     },
     "providers.thefork": {

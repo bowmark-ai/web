@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,706 sites, generated 2026-12-09.
+# Every website Bowmark covers and the functions it has: 167,701 sites, generated 2026-12-09.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -2008,7 +2008,6 @@
 = a705a64c create_shipment#debe35a7 get_shipment_label#02510e80 get_shipment_tracking#428d62b5 get_shipping_prices#007947de
 = a715949c query_docs_filesystem_lago#1c279d62 search_lago#58af85d0 submit_feedback#7fd329e5
 = a727f0a7 compare-car-insurance#70f38363
-= a755ce52 browseCategory browseSection browseTopic followAuthor getArticle getAuthor getBracketCity getCrossword getMagazineIssue getNewsletter getNewsletterIssue getPodcast getProject getRabbithole getRelatedArticles listComments listEvents listGames listHeadlines listLatestArticles listMagazineIssues listMostPopular listNarratedArticles listNewsletters listPhotoStories listPodcasts listProjects listSections searchArticles searchAuthors subscribeToNewsletter
 = a767bc87 executar_consulta_fonte_dados#58a5af6e listar_fontes_dados#e894c6f2 obter_schema_fonte_dados#5ad83fe5 verificar_disponibilidade_api#ceaa0a7e
 = a76c9a49 get_job_details#64afd53c search_jobs#5fc1ef9e
 = a7746365 ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getCollection getProduct getProducts getSetEvidence get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listCollections listProducts lookup_catalog#1b7541e7 resolveProductUrl search search_catalog#00f04bbe update_cart#e19c1555 update_checkout#7c15eb83
@@ -2973,6 +2972,7 @@
 = fa3d43fe explore#1b663d5f
 = fa5db53e ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getScentProducts get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listScentFamilies lookup_catalog#1b7541e7 matchScent search_catalog#00f04bbe update_cart#e19c1555 update_checkout#7c15eb83
 = fa75b742 listBlogPosts listPublications
+= fa86cb47 browseCategory browseSection browseTopic followAuthor getAccount getArticle getAuthor getBracketCity getCrossword getMagazineIssue getNewsletter getNewsletterIssue getPodcast getProject getRabbithole getRelatedArticles listComments listEvents listGames listHeadlines listLatestArticles listMagazineIssues listMostPopular listNarratedArticles listNewsletters listPhotoStories listPodcasts listProjects listSections searchArticles searchAuthors subscribeToNewsletter
 = fadcdd73 browseCategory getSeriesInfo getSeriesObservations listReleases listSources searchSeries
 = fafaf33c tg_api#29c7685d tg_find_sample#b08f52bd tg_get#bfca0b8b tg_get_skill#8d82ae3f tg_index_stats#6579a11e tg_list_skills#6579a11e tg_search#84a6aff6
 = fb07c593 approveAgentLead listPendingAgentLeads rejectAgentLead
@@ -65468,7 +65468,6 @@ casabergan.com.br	f3d439c4
 casablancabridal.com	4479a458
 casablancaindia.com	bb34c1bd
 casablancaparis.com	4479a458
-casaboavista.com.br	4479a458
 casacapaz.myshopify.com	a9af6443
 casacastillo.com	bb34c1bd
 casacomostyle.myshopify.com	a9af6443
@@ -76847,6 +76846,7 @@ dr-guitar-music.myshopify.com	a9af6443
 dr-hassanrehab.myshopify.com	a9af6443
 dr-hurst-books.myshopify.com	a9af6443
 dr-increase.myshopify.com	a9af6443
+dr-johanna-budwig.de	da39a3ee
 dr-kirsty-seward.myshopify.com	a9af6443
 dr-lauren-aka-the-culinary-doctor-s-store.myshopify.com	a9af6443
 dr-louis-koster.myshopify.com	a9af6443
@@ -77446,7 +77446,6 @@ dsfantiquejewelry.com	a7746365
 dsflwear.myshopify.com	a9af6443
 dsgarageperformance.com	bb34c1bd
 dsgschool.myshopify.com	a9af6443
-dshop.com.au	4479a458
 dshoppersgang.com	bb34c1bd
 dsi-nj.com	bb34c1bd
 dsifootcandy.lk	4479a458
@@ -81613,6 +81612,7 @@ etty-boo.myshopify.com	a9af6443
 etu-nsw-merchandise.myshopify.com	a9af6443
 eturelmadrid.myshopify.com	a9af6443
 etusker.com	bb34c1bd
+etwoodcrafts.com	8b50d914
 etxekalte.myshopify.com	a9af6443
 etxkravmaga.myshopify.com	a9af6443
 etymotic.com	4479a458
@@ -81882,7 +81882,6 @@ evergreatproducts.com	bb34c1bd
 evergreen-6711.myshopify.com	a9af6443
 evergreen-archive.myshopify.com	a9af6443
 evergreen-skateboards-online.myshopify.com	a9af6443
-evergreen.ie	4479a458
 evergreenalliance.org	05a9bb9e
 evergreendirect.co.uk	bb34c1bd
 evergreenfurniture.ae	bb34c1bd
@@ -85957,7 +85956,6 @@ foreverkidz.in	a7746365
 forevermayfall.myshopify.com	a9af6443
 forevernatural.co.za	bb34c1bd
 forevernew-south-africa.myshopify.com	a9af6443
-forevernew.co.in	4479a458
 forevernew.co.nz	4479a458
 forevernew.co.za	e7b8b954
 forevernew.com.au	8b50d914
@@ -87945,6 +87943,7 @@ gamesandstuff-com.myshopify.com	a9af6443
 gamesandstuffonline.com	37007769
 gamesbyhyper.com	bb34c1bd
 gamescard.net	bb34c1bd
+gameserverkings.com	da39a3ee
 gamesgravity.net	bb34c1bd
 gameshort.in	bb34c1bd
 gameskeys.net	05a9bb9e
@@ -91104,7 +91103,6 @@ grandawood.myshopify.com	a9af6443
 grandbazaarist.com	05a9bb9e
 grandbendparasail.com	685e74a3
 grandcar.ua	05a9bb9e
-grandecosmetics.com	4479a458
 grandedesigns.myshopify.com	a9af6443
 grandel.com.pl	05a9bb9e
 grandemosqueedeparis.fr	685e74a3
@@ -92277,7 +92275,6 @@ gutsygarlic.myshopify.com	a9af6443
 gutta-gang-apparel-store.myshopify.com	a9af6443
 guttelus.no	4479a458
 gutterbookshop.com	05a9bb9e
-guttergarbs.com	4479a458
 guttershock-clothing.myshopify.com	a9af6443
 guud-benefits.myshopify.com	a9af6443
 guuglywuugly.com	da39a3ee
@@ -96902,7 +96899,6 @@ hushkit.net	05a9bb9e
 hushpuppies.cl	4479a458
 hushpuppies.co.id	4479a458
 hushpuppies.co.uk	4479a458
-hushpuppies.com.au	4479a458
 hushpuppies.com.pk	4479a458
 hushpuppies.com.uy	4479a458
 hushpuppies.pe	4479a458
@@ -99054,6 +99050,7 @@ instant-key.com	bb34c1bd
 instant-noise-productions.myshopify.com	a9af6443
 instant-price-match-store-prod.myshopify.com	61e64875
 instantdevice.co.ke	bb34c1bd
+instantdm.com	da39a3ee
 instantfigureinc.myshopify.com	a9af6443
 instantfinance24.com	bb34c1bd
 instantfityearmakemodel.myshopify.com	61e64875
@@ -131394,7 +131391,6 @@ popyunckers.myshopify.com	a9af6443
 por15.com	a7746365
 porada.it	bb34c1bd
 poraodosquadros.com.br	a7746365
-porapoparam.com	da39a3ee
 porcelain.gallery	bb34c1bd
 porcelainsuperstore.co.uk	4479a458
 porcelainwholesale.co.uk	05a9bb9e
@@ -135427,6 +135423,7 @@ realry.com	13720b9c
 realsafefirearms.com	05a9bb9e
 realsamplesonly.myshopify.com	a9af6443
 realsearch.com.au	d49ddda1
+realsee.ai	da39a3ee
 realshop.gr	bb34c1bd
 realtalkeducation.org	bb34c1bd
 realtap.app	ba0493a4
@@ -142296,7 +142293,6 @@ sexwow82.myshopify.com	a9af6443
 sexxytoyz.com	bb34c1bd
 sexybedroomfun.com	bb34c1bd
 sexyfightdreams.com	bb34c1bd
-sexyhair.com	4479a458
 sexyhaven.com	05a9bb9e
 sexyland.com.au	a7746365
 sexymenunderwear.com	4479a458
@@ -154761,7 +154757,7 @@ theaslshop.myshopify.com	a9af6443
 theassayoffice.co.uk	bb34c1bd
 theater.xyz	37007769
 theathletesfoot.co.za	da39a3ee
-theatlantic.com	a755ce52
+theatlantic.com	fa86cb47
 theatre-complicite.myshopify.com	a9af6443
 theatre-sonoriku-of-vegetables-and-fruits.myshopify.com	a9af6443
 theatrecrafts.com	a9af6443
@@ -156522,7 +156518,6 @@ therelosophy.myshopify.com	a9af6443
 theremedyforhealing.myshopify.com	a9af6443
 theremnantradio.myshopify.com	a9af6443
 therentalhouse.com	05a9bb9e
-theresacaputo.com	4479a458
 theresaforever.com	bb34c1bd
 theresanaiforthat.com	33870389
 therescuepaws.com	a7746365
