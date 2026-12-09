@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,701 sites, generated 2026-12-09.
+# Every website Bowmark covers: 167,702 sites, generated 2026-12-09.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -69001,7 +69001,7 @@ cubos2.myshopify.com	Bronze Decor	10
 cubot.mx	cubot.mx	14
 cubrodesign.com	CUBRO	22
 cucctv.co.uk	Dahua UK Authorised Partner CCTV & Alarm Distributors Manchester	6
-cucetta.com	cucetta.com	1
+cucetta.com	cucetta.com	18
 cuchillosdecampo.com.ar	cuchillosdecampo.com.ar	8
 cucinato-studio.myshopify.com	Cucinato Studio	10
 cucinella.de	Cucinella.de	10
@@ -74748,7 +74748,7 @@ duxbux.com	duxbux.com	14
 duxhumanhealth.com	duxhumanhealth.com	8
 duxotwatches.com	duxotwatches.com	14
 dv8jewelry.myshopify.com	Dv8	10
-dv8offroad.com	DV8 Offroad	22
+dv8offroad.com	DV8 Offroad	9
 dvcrentalstore.com	Dvcrentalstore	4
 dvelup-automotive-reconditioning-products-pro.myshopify.com	Dvelup Automotive Reconditioning Products Professional Shopify	10
 dvf.com	dvf.com	16
@@ -88185,7 +88185,7 @@ gratitude-group-publishing.myshopify.com	Gratitude Group Publishing - A division
 gratitudebeauty.myshopify.com	Azusa Life Design	10
 gratitudedriven.myshopify.com	GRATITUDE DRIVEN	10
 grau.art	grau.art	16
-grav.com	GRAV®	22
+grav.com	GRAV®	9
 gravastar-uk.myshopify.com	GravaStar UK	10
 gravastar.com	gravastar.com	14
 gravastar.de	GravaStar DE	22
@@ -112582,7 +112582,7 @@ merrell.com.tr	merrell.com.tr	14
 merrell.com.uy	merrell.com.uy	14
 merrell.jp	MERRELL 公式オンラインストア	22
 merriam-books.myshopify.com	Merriam Books	10
-merriam-webster.com	Merriam-Webster	15
+merriam-webster.com	Merriam-Webster	16
 merrickdesign-store.myshopify.com	Merrick Design Store	10
 merrimanshawaii.myshopify.com	MERRIMAN'S COOKBOOK	10
 merrimow.co.za	Offering a wide variety of professional forest and garden equipment to the KZN M	6
@@ -141588,6 +141588,7 @@ sim-pharmacy.myshopify.com	Seattle Integrative Medicine Pharmacy	10
 sim-skin.myshopify.com	SimSkin	10
 sim.floripa.br	sim.floripa.br	10
 sima.ai	SiMa.ai	10
+simafri.com	simafri.com	69
 simagic.com	simagic.com	14
 simalistone.co.uk	Simali Stone	6
 simaudio.com	MOON - Simaudio	6
@@ -143620,7 +143621,7 @@ solar-wilds.myshopify.com	Solar Wilds	10
 solar-xoxo.myshopify.com	SolarXoxo Sunglasses	10
 solar.com.bd	Solar	4
 solar4rvs.com.au	solar4rvs.com.au	14
-solara.in	solara.in	1
+solara.in	solara.in	14
 solaray.com	Solaray	9
 solarballs.store	solarballs.store	14
 solarcontractcarpet.myshopify.com	Solar Contract Carpet	10
@@ -146591,7 +146592,7 @@ stretchkinetics.myshopify.com	Stretch Kinetics	10
 stretchshop.nl	stretchshop.nl	16
 stretchtite.myshopify.com	stretch-tite	10
 stretchwell-pt-products.myshopify.com	Stretchwell® PT Products	10
-stretta-music.de	stretta-music.de	1
+stretta-music.de	stretta-music.de	14
 stretta-music.net	stretta-music.net	1
 stretta.org	Stretta Music GmbH	22
 stretto-cl.myshopify.com	Stretto Chile	10
@@ -150011,12 +150012,12 @@ tenney-mountain.myshopify.com	Tenney Mountain	10
 tenniix.ai	tenniix.ai	14
 tennis-de-table.com	Tennis-de-table	4
 tennis-happies.myshopify.com	Hit Happy Tennis	10
-tennis-point.at	Tennis-Point	22
+tennis-point.at	Tennis-Point	9
 tennis-point.be	tennis-point.be	14
 tennis-point.ch	tennis-point.ch	14
 tennis-point.co.uk	tennis-point.co.uk	14
 tennis-point.com	tennis-point.com	14
-tennis-point.de	tennis-point.de	1
+tennis-point.de	tennis-point.de	14
 tennis-point.es	tennis-point.es	14
 tennis-point.fr	tennis-point.fr	14
 tennis-point.it	tennis-point.it	14
@@ -155484,7 +155485,7 @@ toolpaw.com	Toolpaw	6
 toolpilot.ai	ToolPilot	22
 toolpoint.gr	Toolpoint	4
 toolradar.com	toolradar.com	32
-toolrango.com	toolrango.com	1
+toolrango.com	toolrango.com	21
 toolrebels.de	toolrebels.de	14
 tools-and-tiaras.myshopify.com	Tools & Tiaras Inc.	10
 tools.de	Tools.de TP Profishop GmbH	22

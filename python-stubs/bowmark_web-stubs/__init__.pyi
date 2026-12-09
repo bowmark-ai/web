@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e1e793328f65055720538431a574429a799c6b70d1e866907caed37252e91c16
-# 103 capabilities, 1125 providers, 7162 typed functions, 20 refused.
+# Manifest version: a5de24ca53e3d0a7eb6a5b0fdbdc59c3e57c131c0b91686098698983664870b0
+# 103 capabilities, 1125 providers, 7163 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -63599,6 +63599,11 @@ class Prv_merriam_webster_MerriamWebsterSavedWord_Out(TypedDict):
 
 class Prv_merriam_webster_MerriamWebsterWordArgs_In(TypedDict):
     word: str
+
+class Prv_merriam_webster_MerriamWebsterSaveResult_Out(TypedDict):
+    word: str
+    url: str
+    saved: bool
 
 class Prv_merriam_webster_MerriamWebsterDefinition_Out(TypedDict):
     word: str
@@ -144596,6 +144601,9 @@ class Prv_merriam_webster(Protocol):
 
     async def listSavedWords(self, args: Prv_merriam_webster_MerriamWebsterNoArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_merriam_webster_MerriamWebsterSavedWords_Out:
         """Lists the words the signed-in caller saved to 'My Words'."""
+
+    async def saveWord(self, args: Prv_merriam_webster_MerriamWebsterWordArgs_In, opts: ConnectionOption | None = None, /) -> Prv_merriam_webster_MerriamWebsterSaveResult_Out:
+        """Saves a word to the signed-in caller's 'My Words' list."""
 
     async def define(self, args: Prv_merriam_webster_MerriamWebsterWordArgs_In, /) -> Prv_merriam_webster_MerriamWebsterDefinition_Out:
         """Looks a word up in the Merriam-Webster dictionary and returns each entry's headword,

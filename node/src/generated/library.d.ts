@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: e1e793328f65055720538431a574429a799c6b70d1e866907caed37252e91c16
-// 103 capabilities, 1125 providers, 7190 typed functions, 20 refused.
+// Manifest version: a5de24ca53e3d0a7eb6a5b0fdbdc59c3e57c131c0b91686098698983664870b0
+// 103 capabilities, 1125 providers, 7191 typed functions, 20 refused.
 // 143,775 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -97394,6 +97394,12 @@ interface MerriamWebsterSavedWords {
   words: MerriamWebsterSavedWord[];
 }
 
+interface MerriamWebsterSaveResult {
+  word: string;
+  url: string;
+  saved: boolean;
+}
+
 interface MerriamWebsterArticle {
   url: string;
   title: string;
@@ -97484,6 +97490,9 @@ interface MerriamWebsterWordFinderResult {
   interface Unit {
     /** Lists the words the signed-in caller saved to 'My Words'. */
     listSavedWords(args?: MerriamWebsterNoArgs, opts?: ConnectionOption): Promise<MerriamWebsterSavedWords>;
+
+    /** Saves a word to the signed-in caller's 'My Words' list. */
+    saveWord(args: MerriamWebsterWordArgs, opts?: ConnectionOption): Promise<MerriamWebsterSaveResult>;
 
     /**
      * Looks a word up in the Merriam-Webster dictionary and returns each entry's headword, part of

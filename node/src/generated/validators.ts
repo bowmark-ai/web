@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: e1e793328f65055720538431a574429a799c6b70d1e866907caed37252e91c16
-// 7162 checked, 20 unchecked.
+// Manifest version: a5de24ca53e3d0a7eb6a5b0fdbdc59c3e57c131c0b91686098698983664870b0
+// 7163 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "e1e793328f65055720538431a574429a799c6b70d1e866907caed37252e91c16",
+  "version": "a5de24ca53e3d0a7eb6a5b0fdbdc59c3e57c131c0b91686098698983664870b0",
   "units": {
     "address_validation": {
       "defs": {
@@ -137239,6 +137239,32 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "saveWord": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MerriamWebsterWordArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "define": [
           {
             "name": "args",
@@ -137399,23 +137425,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listSavedWords": "3dbcde975d1317bc",
-        "define": "de0149a14d6f9415",
-        "findRhymes": "576c528ff667f54f",
-        "findWords": "e59a398039974377",
-        "suggestWords": "0fbc837af18340e8",
-        "getExampleSentences": "681c30c047b899ed",
-        "getWordOfTheDay": "120abfa287b4738e",
-        "listWordsOfTheDay": "585e201ce5f0b4ab",
-        "getArticle": "beaa87597e565fef",
-        "searchArticles": "b0c1946e6fa84869",
-        "listGames": "6c4bd5ebfd864115",
-        "listSlang": "5bd542050a7593b9",
-        "listTrendingWords": "f59aefcccbde21c2",
-        "listWordsByYear": "cf844d36ab6bd424",
-        "thesaurus": "2f3d9f02e1a870b7",
-        "signup": "d6d447d301f71bfd",
-        "confirmSignup": "ad646e6c80ec260f"
+        "listSavedWords": "ef49e19f9c10d569",
+        "saveWord": "6f32a18f2590addd",
+        "define": "76d96391a96752b7",
+        "findRhymes": "633a18215e8d393f",
+        "findWords": "7e7781170b3a1a66",
+        "suggestWords": "20204139258d95a3",
+        "getExampleSentences": "dc96599354af7e71",
+        "getWordOfTheDay": "133ac70fe852072e",
+        "listWordsOfTheDay": "b814b95aa4293bfb",
+        "getArticle": "4c86ba0cde63de83",
+        "searchArticles": "8e166bcbde3f9d92",
+        "listGames": "43c3a58ef560bc58",
+        "listSlang": "06b16b7c68f5726e",
+        "listTrendingWords": "c1b8f855ef7b6c71",
+        "listWordsByYear": "533fc19ebce8d088",
+        "thesaurus": "6318deea2379223b",
+        "signup": "806e9c5bdc641fc7",
+        "confirmSignup": "7423c2b5badbe41c"
       }
     },
     "providers.metlife": {
