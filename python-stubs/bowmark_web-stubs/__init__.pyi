@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 296520a829d7dc9f70a623df48c8c37e6521ba1a08268a5dbce9be73bab0b190
-# 103 capabilities, 1125 providers, 7158 typed functions, 20 refused.
+# Manifest version: 2da83d67922f2e1a55ed7f865993dbaaca289ae04d3665104a00c78437b20d12
+# 103 capabilities, 1125 providers, 7161 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -97380,6 +97380,72 @@ class Prv_timeanddate_TimeanddateHourlyRow_Out(TypedDict):
     precipitationChance: str | None
     precipitationAmount: str | None
 
+class Prv_timeanddate_TimeanddateExtendedForecast_Out(TypedDict):
+    place: str
+    path: str
+    days: list[Prv_timeanddate_TimeanddateExtendedDay_Out]
+    source: str
+
+class Prv_timeanddate_TimeanddateExtendedDay_Out(TypedDict):
+    day: str
+    date: str
+    conditions: str | None
+    temperature: str | None
+    feelsLike: str | None
+    wind: str | None
+    windDirection: str | None
+    humidity: str | None
+    precipitationChance: str | None
+    precipitationAmount: str | None
+    uv: str | None
+    sunrise: str | None
+    sunset: str | None
+
+class Prv_timeanddate_TimeanddatePastWeatherArgs_In(TypedDict):
+    place: str
+    date: NotRequired[str]
+
+class Prv_timeanddate_TimeanddatePastWeather_Out(TypedDict):
+    place: str
+    path: str
+    date: str | None
+    observations: list[Prv_timeanddate_TimeanddatePastObservation_Out]
+    source: str
+
+class Prv_timeanddate_TimeanddatePastObservation_Out(TypedDict):
+    time: str
+    day: str | None
+    conditions: str | None
+    temperature: str | None
+    wind: str | None
+    windDirection: str | None
+    humidity: str | None
+    barometer: str | None
+    visibility: str | None
+
+class Prv_timeanddate_TimeanddateMoonTimesArgs_In(TypedDict):
+    place: str
+    month: NotRequired[str]
+
+class Prv_timeanddate_TimeanddateMoonTimes_Out(TypedDict):
+    place: str
+    path: str
+    month: str | None
+    days: list[Prv_timeanddate_TimeanddateMoonDay_Out]
+    source: str
+
+class Prv_timeanddate_TimeanddateMoonDay_Out(TypedDict):
+    day: float
+    phase: str | None
+    moonrise: str | None
+    moonriseDirection: str | None
+    moonset: str | None
+    moonsetDirection: str | None
+    meridianTime: str | None
+    meridianAltitude: str | None
+    distanceMiles: str | None
+    illumination: str | None
+
 class Prv_timeanddate_TimeanddateAddToDateArgs_In(TypedDict):
     date: str
     add: NotRequired[Prv_timeanddate_TimeanddateAddToDateArgs_In_add_In]
@@ -160411,6 +160477,26 @@ class Prv_timeanddate(Protocol):
         `getHourlyForecast("London")`: the next 24 hours, or a chosen day in the coming week
         with `date`; each hour\\'s conditions, temperature, feels-like, wind, humidity and
         chance and amount of precipitation.'
+        """
+
+    async def getExtendedForecast(self, args: Prv_timeanddate_TimeanddatePlaceArgs_In, /) -> Prv_timeanddate_TimeanddateExtendedForecast_Out:
+        """The 14-day forecast for a place — /weather/<country>/<city>/ext — e.g.
+        `getExtendedForecast("London")`: each day's high and low, conditions, feels-like, wind,
+        humidity, chance and amount of precipitation, UV and sunrise and sunset.
+        """
+
+    async def getPastWeather(self, args: Prv_timeanddate_TimeanddatePastWeatherArgs_In, /) -> Prv_timeanddate_TimeanddatePastWeather_Out:
+        """Past weather for a place — /weather/<country>/<city>/historic — e.g.
+        `getPastWeather("London")`: the last day's observations (about one every half hour) with
+        conditions, temperature, wind, humidity, barometer and visibility; pass `date` for
+        another day in the last two weeks.
+        """
+
+    async def getMoonTimes(self, args: Prv_timeanddate_TimeanddateMoonTimesArgs_In, /) -> Prv_timeanddate_TimeanddateMoonTimes_Out:
+        """Moonrise, moonset and phase for a place — /moon/<country>/<city> — e.g.
+        `getMoonTimes("London", { month: "2027-01" })`: each day's moonrise, moonset with
+        compass directions, meridian passing, distance and illuminated fraction, and the phase
+        on days it changes.
         """
 
     async def addToDate(self, args: Prv_timeanddate_TimeanddateAddToDateArgs_In, /) -> Prv_timeanddate_TimeanddateAddToDate_Out:

@@ -921,7 +921,6 @@
 = 4b40a767 search#720884fe
 = 4b5ca653 gravity_ad_report#a2c14e08 gravity_create_app#60741cb2 gravity_creative_report#d0967946 gravity_open_app_list#4e208a26 gravity_search_ad_metrics#9838ec64 gravity_search_creative_metrics#8671d52e gravity_search_user_information_fields#c908caf2 gravity_user_information_report#012438bd gravity_user_order_report#5e546f10
 = 4b604bb4 get_recipe#967c7d45 list_allergens#daea6ffc list_tags#9e5a4e67 random_recipe#a11baa83 scale_recipe#7d84ab67 search_recipes#e97e5b71 suggest_recipe#bc1faa5a videos_wanted#7e017df6 what_can_i_make#bfa7b94c
-= 4b8fcc9c addToDate calculateDuration findPlace getDstChanges getHourlyForecast getLocalTime getSunTimes getTimeZone getWeather planMeeting search
 = 4ba573b2 create_checkout#bc1e288e get_checkout#635df1c4 list_products#daea6ffc read_page#e842e3f3 search_pages#a453b59c site_info#daea6ffc
 = 4baead79 get_listing#42770d8a get_shop#bf836e67 list_categories#b08309d6 search_listings#808a7f27 search_videos#d5b0c532 trending#5b36569c
 = 4baffd30 search_catalog#1aaa11f1
@@ -2675,6 +2674,7 @@
 = e0a7af12 getLocation listLocations
 = e0eea47a ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 findStores get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 search_catalog#00f04bbe update_cart#e19c1555 update_checkout#7c15eb83
 = e134bf3c getPage
+= e17bead0 addToDate calculateDuration findPlace getDstChanges getExtendedForecast getHourlyForecast getLocalTime getMoonTimes getPastWeather getSunTimes getTimeZone getWeather planMeeting search
 = e184b7a7 search_flights#588972b3 search_holidays#25eec0a3
 = e196639d searchSds
 = e1ce21a4 account_usage#99a82ecf batch_cancel#af6fc64d batch_content#f5e7b745 batch_create#c32eb2a4 batch_delete#af6fc64d batch_list#bf388a26 batch_pause#af6fc64d batch_rerun#93764729 batch_results#55397af2 batch_resume#af6fc64d batch_status#af6fc64d batch_wait#7d29833f browser_batch#14c0fdc7 browser_check#c608263a browser_clear_cookies#5ebdcc20 browser_clear_local_storage#5ebdcc20 browser_click#de31b6de browser_close#5ebdcc20 browser_drag#6060bc05 browser_evaluate#3ab1d0c5 browser_fill#95623971 browser_focus#6f76bf9e browser_generate_pdf#156a7fbb browser_get_accessibility_tree#5ebdcc20 browser_get_attribute#213dd2cb browser_get_cookies#5ebdcc20 browser_get_html#86b0eb9b browser_get_local_storage#447f07f4 browser_get_text#17b6b095 browser_get_title#5ebdcc20 browser_get_url#5ebdcc20 browser_go_back#5ebdcc20 browser_go_forward#5ebdcc20 browser_hover#197f9927 browser_navigate#847eb9da browser_new_tab#0e89603a browser_press_key#e04e4682 browser_query_selector_all#1989c0fc browser_reload#5ebdcc20 browser_screenshot#91eb5406 browser_scroll#87b0946c browser_select_option#1b755ada browser_set_cookies#0f332d70 browser_set_local_storage#af2e5d70 browser_switch_tab#0bc5d52b browser_type#6f20d499 browser_uncheck#0b5c5dce browser_wait#881ef975 browser_wait_for_navigation#99d40227 browser_wait_for_selector#fbe1f1ac crawl_content#2ab25f9f crawl_create#a8aebb98 crawl_download#495d5032 crawl_get#ddd2b591 crawl_list#d8fce5e5 crawl_results#82ea1b61 crawl_stop#69b36be5 crawl_wait#91264067 extract#2cd32a3e prepare_domain#89a0a21d prepared_domain_status#3e85a386 scrape#a81b9538
@@ -157782,7 +157782,7 @@ time2padel.com	a7746365
 time4learning.com	a7746365
 time4sleep.co.uk	b1550f0a
 timeaccess-store.com	37007769
-timeanddate.com	4b8fcc9c
+timeanddate.com	e17bead0
 timebaggtllc.com	bb34c1bd
 timebandits.myshopify.com	a9af6443
 timebanks.org	685e74a3

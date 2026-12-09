@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 296520a829d7dc9f70a623df48c8c37e6521ba1a08268a5dbce9be73bab0b190
-// 103 capabilities, 1125 providers, 7186 typed functions, 20 refused.
+// Manifest version: 2da83d67922f2e1a55ed7f865993dbaaca289ae04d3665104a00c78437b20d12
+// 103 capabilities, 1125 providers, 7189 typed functions, 20 refused.
 // 143,775 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -147311,6 +147311,80 @@ interface TimeanddateWeatherArgs {
   place: string;
 }
 
+interface TimeanddateExtendedDay {
+  day: string;
+  date: string;
+  conditions: string | null;
+  temperature: string | null;
+  feelsLike: string | null;
+  wind: string | null;
+  windDirection: string | null;
+  humidity: string | null;
+  precipitationChance: string | null;
+  precipitationAmount: string | null;
+  uv: string | null;
+  sunrise: string | null;
+  sunset: string | null;
+}
+
+interface TimeanddateExtendedForecast {
+  place: string;
+  path: string;
+  days: TimeanddateExtendedDay[];
+  source: string;
+}
+
+interface TimeanddatePastWeatherArgs {
+  place: string;
+  date?: string;
+}
+
+interface TimeanddatePastObservation {
+  time: string;
+  day: string | null;
+  conditions: string | null;
+  temperature: string | null;
+  wind: string | null;
+  windDirection: string | null;
+  humidity: string | null;
+  barometer: string | null;
+  visibility: string | null;
+}
+
+interface TimeanddatePastWeather {
+  place: string;
+  path: string;
+  date: string | null;
+  observations: TimeanddatePastObservation[];
+  source: string;
+}
+
+interface TimeanddateMoonTimesArgs {
+  place: string;
+  month?: string;
+}
+
+interface TimeanddateMoonDay {
+  day: number;
+  phase: string | null;
+  moonrise: string | null;
+  moonriseDirection: string | null;
+  moonset: string | null;
+  moonsetDirection: string | null;
+  meridianTime: string | null;
+  meridianAltitude: string | null;
+  distanceMiles: string | null;
+  illumination: string | null;
+}
+
+interface TimeanddateMoonTimes {
+  place: string;
+  path: string;
+  month: string | null;
+  days: TimeanddateMoonDay[];
+  source: string;
+}
+
 interface TimeanddateWeather {
   place: string;
   path: string;
@@ -147432,6 +147506,29 @@ interface TimeanddateDuration {
      * amount of precipitation.'
      */
     getHourlyForecast(args: TimeanddateHourlyArgs): Promise<TimeanddateHourlyForecast>;
+
+    /**
+     * The 14-day forecast for a place — /weather/<country>/<city>/ext — e.g.
+     * `getExtendedForecast("London")`: each day's high and low, conditions, feels-like, wind,
+     * humidity, chance and amount of precipitation, UV and sunrise and sunset.
+     */
+    getExtendedForecast(args: TimeanddatePlaceArgs): Promise<TimeanddateExtendedForecast>;
+
+    /**
+     * Past weather for a place — /weather/<country>/<city>/historic — e.g.
+     * `getPastWeather("London")`: the last day's observations (about one every half hour) with
+     * conditions, temperature, wind, humidity, barometer and visibility; pass `date` for another
+     * day in the last two weeks.
+     */
+    getPastWeather(args: TimeanddatePastWeatherArgs): Promise<TimeanddatePastWeather>;
+
+    /**
+     * Moonrise, moonset and phase for a place — /moon/<country>/<city> — e.g.
+     * `getMoonTimes("London", { month: "2027-01" })`: each day's moonrise, moonset with compass
+     * directions, meridian passing, distance and illuminated fraction, and the phase on days it
+     * changes.
+     */
+    getMoonTimes(args: TimeanddateMoonTimesArgs): Promise<TimeanddateMoonTimes>;
 
     /**
      * Adds or subtracts years, months, weeks, days to a date — the Date Calculator,
