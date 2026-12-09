@@ -48491,6 +48491,7 @@ affordableindicators.com	05a9bb9e
 affordablelaptopservices.com.sg	bb34c1bd
 affordablemac.co.uk	bb34c1bd
 afform.com	4479a458
+affpapa.org	da39a3ee
 affranchi.myshopify.com	a9af6443
 affulcrown.myshopify.com	a9af6443
 afg-designs.myshopify.com	a9af6443
@@ -72936,6 +72937,7 @@ dalliance-recordings.myshopify.com	a9af6443
 dalma.co	da39a3ee
 dalrossi.com	bb34c1bd
 dalstrong.com	4479a458
+dalvey.com	da39a3ee
 dalydress.com	4479a458
 dalyfindstx.myshopify.com	a9af6443
 dam-fancy-creations.myshopify.com	a9af6443
@@ -76665,6 +76667,7 @@ dove-india.com	61e64875
 dove.org	05a9bb9e
 dovea-genetics-irl.myshopify.com	a9af6443
 dovefragrance.com	da39a3ee
+doveonline.com	da39a3ee
 doveriver.myshopify.com	a9af6443
 doverjewelry.com	61e64875
 doveroc.myshopify.com	a9af6443
@@ -91802,7 +91805,6 @@ grumpy.jp	da39a3ee
 grumpyducksoapcompany.myshopify.com	a9af6443
 grumpygoat.com	bb34c1bd
 grundehrlich.myshopify.com	a9af6443
-grundens.com	4479a458
 grunderfully-delicious.myshopify.com	a9af6443
 grundtner-custom.myshopify.com	a9af6443
 grungemama.com	37007769
@@ -105444,7 +105446,6 @@ konosbog.com	bb34c1bd
 konouzalmustakbal.com	bb34c1bd
 konovo.rs	05a9bb9e
 konpak.com.tr	bb34c1bd
-konsciousketo.com	8b50d914
 konstantin.rs	4479a458
 konstantina-1187.myshopify.com	a9af6443
 kontan.co.id	da39a3ee
@@ -126981,7 +126982,6 @@ paddywax.com	da39a3ee
 padekhealth.com	bb34c1bd
 padekhealthng.com	bb34c1bd
 padel-point.de	a7746365
-padelcanaveral.shop	4479a458
 padelkiwi.com	4479a458
 padellab.com.ar	da39a3ee
 padellovers.myshopify.com	a9af6443
@@ -130322,7 +130322,6 @@ planetags.com	61e64875
 planetahuerto.es	4479a458
 planetahuerto.pt	da39a3ee
 planetaortopedico.com	b1550f0a
-planetbeauty.com	37007769
 planetbike.ro	05a9bb9e
 planetbox.com	4479a458
 planetcarcare.com	4479a458
@@ -134878,6 +134877,7 @@ ratboysband.myshopify.com	a9af6443
 ratchetclothing.co.uk	da39a3ee
 ratchetdirect.com	bb34c1bd
 ratcliffe-co.com	bb34c1bd
+rate-my-agent.com	da39a3ee
 ratedrparts.myshopify.com	a9af6443
 ratetell.myshopify.com	61e64875
 ratezip.com	da39a3ee
@@ -140454,6 +140454,7 @@ saveebox.myshopify.com	a9af6443
 savefamilygps.com	4479a458
 saveit.pk	bb34c1bd
 savelacougars.myshopify.com	a9af6443
+savelectro.ro	357f4ac8
 savelife-9681.myshopify.com	a9af6443
 savellireligious.com	a7746365
 saveme-jp.myshopify.com	a9af6443
@@ -141288,7 +141289,6 @@ seaworld-shop.myshopify.com	a9af6443
 seawrightmotorsports16.myshopify.com	a9af6443
 seazone.com.br	da39a3ee
 sebago.co.za	da39a3ee
-sebago.com	8b50d914
 sebago.com.tr	da39a3ee
 sebago.myshopify.com	a9af6443
 sebasspisso.com	da39a3ee

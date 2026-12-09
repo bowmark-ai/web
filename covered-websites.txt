@@ -45464,6 +45464,7 @@ affordableindicators.com	Affordableindicators	4
 affordablelaptopservices.com.sg	Affordable Laptop Services	6
 affordablemac.co.uk	Affordable Mac	6
 afform.com	afform.com	14
+affpapa.org	affpapa.org	6
 affranchi.myshopify.com	Fred Jourdain - Affranchi - Illustrations	10
 affulcrown.myshopify.com	Affulcrown	10
 afg-designs.myshopify.com	AFG Designs	10
@@ -69909,6 +69910,7 @@ dalliance-recordings.myshopify.com	Dalliance Recordings	10
 dalma.co	dalma.co	8
 dalrossi.com	Dal Rossi Italy	6
 dalstrong.com	dalstrong.com	14
+dalvey.com	dalvey.com	1
 dalydress.com	dalydress.com	14
 dalyfindstx.myshopify.com	Daly Finds	10
 dam-fancy-creations.myshopify.com	DAM Fancy Creations	10
@@ -73638,6 +73640,7 @@ dove-india.com	Dove-India	22
 dove.org	Dove	4
 dovea-genetics-irl.myshopify.com	Dovea Genetics IRL	10
 dovefragrance.com	dovefragrance.com	14
+doveonline.com	doveonline.com	1
 doveriver.myshopify.com	Pure Peony	10
 doverjewelry.com	Dover Jewelry & Diamonds	24
 doveroc.myshopify.com	DoveRoc	10
@@ -88775,7 +88778,6 @@ grumpy.jp	grumpy.jp	16
 grumpyducksoapcompany.myshopify.com	Grumpy Duck Soap Company LLC	10
 grumpygoat.com	Grumpy Goat Coffee	6
 grundehrlich.myshopify.com	grundehrlich	10
-grundens.com	grundens.com	14
 grunderfully-delicious.myshopify.com	Grunderfully Delicious	10
 grundtner-custom.myshopify.com	Grundtner	10
 grungemama.com	grungemama.com	16
@@ -102417,7 +102419,6 @@ konosbog.com	Konosbog	6
 konouzalmustakbal.com	Konouz AL Mustakbal	6
 konovo.rs	Konovo	4
 konpak.com.tr	Konpak Ambalaj	6
-konsciousketo.com	konsciousketo.com	1
 konstantin.rs	konstantin.rs	1
 konstantina-1187.myshopify.com	Konstantina	10
 kontan.co.id	kontan.co.id	13
@@ -121556,7 +121557,7 @@ ohbytaaniya.com	Ohbytaaniya	4
 ohcanvas.com	Oh Canvas	6
 ohdamn.online	Ohdamn	4
 ohdearbaby.no	Ohdearbaby	4
-ohelloclothing.com	Oh Hello Clothing	9
+ohelloclothing.com	Oh Hello Clothing	22
 ohhallsensor.com	OUZHUO Hall Sensor	6
 ohhbulldust.myshopify.com	OhhBulldust	10
 ohhhmhhh.myshopify.com	OhhhMhhh	10
@@ -123954,7 +123955,6 @@ paddywax.com	paddywax.com	14
 padekhealth.com	Padek Healthcare Pharmacy	6
 padekhealthng.com	Padek Health Pharmacy Nigeria	6
 padel-point.de	Padel-Point	22
-padelcanaveral.shop	padelcanaveral.shop	14
 padelkiwi.com	padelkiwi.com	14
 padellab.com.ar	padellab.com.ar	8
 padellovers.myshopify.com	PadelLovers	10
@@ -127295,7 +127295,6 @@ planetags.com	MotoArt PlaneTags	24
 planetahuerto.es	planetahuerto.es	14
 planetahuerto.pt	planetahuerto.pt	14
 planetaortopedico.com	Planeta Ortopédico	24
-planetbeauty.com	planetbeauty.com	16
 planetbike.ro	Planetbike	4
 planetbox.com	planetbox.com	14
 planetcarcare.com	planetcarcare.com	14
@@ -131851,6 +131850,7 @@ ratboysband.myshopify.com	Ratboys	10
 ratchetclothing.co.uk	ratchetclothing.co.uk	14
 ratchetdirect.com	Ratchet Straps Direct	6
 ratcliffe-co.com	Ratcliffe & Co Wines	6
+rate-my-agent.com	rate-my-agent.com	3
 ratedrparts.myshopify.com	ratedrparts	10
 ratetell.myshopify.com	ratetell	8
 ratezip.com	ratezip.com	10
@@ -137427,6 +137427,7 @@ saveebox.myshopify.com	savee Shop	10
 savefamilygps.com	savefamilygps.com	14
 saveit.pk	Saveit.pk	6
 savelacougars.myshopify.com	#SaveLACougars	10
+savelectro.ro	savelectro.ro	1
 savelife-9681.myshopify.com	savelife	10
 savellireligious.com	Savelli Religious	22
 saveme-jp.myshopify.com	Save ME STORE	10
@@ -138261,7 +138262,6 @@ seaworld-shop.myshopify.com	SeaWorld Parks & Entertainment Shop	10
 seawrightmotorsports16.myshopify.com	Seawright Motorsports	10
 seazone.com.br	seazone.com.br	6
 sebago.co.za	sebago.co.za	14
-sebago.com	sebago.com	1
 sebago.com.tr	sebago.com.tr	14
 sebago.myshopify.com	Sebago Brewing Company	10
 sebasspisso.com	sebasspisso.com	14
