@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: f028e46ffc3c2492e3f8b182e8a5cc80cc70b0cc32014c9d8029d05f766e3ad3
+# Manifest version: a6e2b8a59cf19adf59f85f2fdd854e04a94e18ddb4f51803bb05ccccd181e3bb
 # 103 capabilities, 1142 providers, 7211 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -167944,12 +167944,11 @@ class Prv_yelp(Protocol):
         """
 
     async def getBusiness(self, ref: str, options: Prv_yelp_getBusiness_options_In | None = None, /) -> Prv_yelp_YelpBusiness_Out:
-        """Reads one business's own schema.org listing off its /biz/ page: Yelp's own business id,
-        name, phone, address, coordinates, whether Yelp reports it permanently closed, Yelp's
-        own rating and review count, price tier, category path, hours, amenities, accepted
-        payment and the main photo. Takes a /biz/ url, a bare alias, or a Yelp business id from
-        searchNearby or search; `{ light: true }` skips the page for the core fields (a business
-        id in ~0.3 s, an alias in ~1.5 s). Read-only.
+        """Reads one business by /biz/ url, alias or Yelp business id. By default it uses Yelp's
+        browserless batch for core fields in well under three seconds; hours, amenities,
+        accepted payment and videoCount are empty and isClosed is null. Pass `{ light: false }`
+        only when those page-only fields are required; that path is slower and may meet Yelp's
+        bot wall. Read-only.
         """
 
     async def searchNearby(self, args: Prv_yelp_YelpNearbyArgs_In, /) -> Prv_yelp_YelpNearbyPage_Out:

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,263 sites, generated 2026-12-10.
+# Every website Bowmark covers and the functions it has: 167,259 sites, generated 2026-12-10.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1995,7 +1995,6 @@
 = a62d2de2 bookSlot findOperator getAvailability getPriceQuote getProduct listGroupOperators listMyBookings listProducts
 = a687e5aa convertCurrency
 = a69cb22c get_company#95675a09 get_company_financials#bbb46ffc search_companies#55cf57a7
-= a69f24da employer-search-widget#5966bae8 loan-balance#5966bae8 loan-next-payment#5966bae8 make-payment#5966bae8
 = a6b1eb53 paris_get_event_detail#4029d68b paris_get_events#2e46dec5 paris_get_stats#ba1c9d46 paris_get_top_events#85d1b258 paris_list_filters#5253080f
 = a6c21377 compare_brands#eb360d09 compare_products#9e6f0870 create_guest_cart_handoff#0eb89534 find_service_centers#13ff853e get_account#daea6ffc get_company_contacts#33b484d5 get_company_info#daea6ffc get_delivery_schedule#19667508 get_product_offers#383612c1 get_site_page#3e6e854c search_products#3c3f5c4b search_products_batch#916f0599 search_site_pages#80c4f536 server_info#daea6ffc
 = a6e4d474 getVoyage searchVoyages
@@ -77855,7 +77854,6 @@ e-leighs-2.myshopify.com	a9af6443
 e-liquid-concentrates.co.za	bb34c1bd
 e-liquids.com	da39a3ee
 e-litecigs.com	4479a458
-e-majestic.com	4479a458
 e-manual.com	a7746365
 e-martinez.eu	05a9bb9e
 e-maxim.co	05a9bb9e
@@ -103336,7 +103334,6 @@ kaselsports.com	bb34c1bd
 kasemedesign.ca	61e64875
 kasemeistercreamery.myshopify.com	a9af6443
 kasepridepo.com	05a9bb9e
-kashable.com	a69f24da
 kashaf.pk	8b50d914
 kashees.com	a7746365
 kashflow.com	05a9bb9e
@@ -111184,7 +111181,6 @@ lumibymari-0303.myshopify.com	a9af6443
 lumicks.com	bb34c1bd
 lumicoin.myshopify.com	a9af6443
 lumie.com	a7746365
-lumier.jp	4479a458
 lumierbywelden.myshopify.com	a9af6443
 lumiere-education.com	da39a3ee
 lumiere-shades.myshopify.com	a9af6443
@@ -118437,7 +118433,6 @@ motorize.be	4479a458
 motorize.ch	4479a458
 motorize.de	8b50d914
 motorize.fr	da39a3ee
-motorize.nl	4479a458
 motorize.uk	da39a3ee
 motorizedprecision.com	da39a3ee
 motorland.de	a7746365
@@ -140250,6 +140245,7 @@ sattaq.myshopify.com	a9af6443
 satterfield-pottery-ms.myshopify.com	a9af6443
 sattvic-path-neti-pots.myshopify.com	a9af6443
 satudental.com	05a9bb9e
+satur.it	da39a3ee
 saturdayclub.com	a7746365
 saturdayeveningpost.com	05a9bb9e
 saturdaygeneration.myshopify.com	a9af6443
@@ -150120,7 +150116,6 @@ sunsungogo.myshopify.com	a9af6443
 suntana.com	bb34c1bd
 suntimecolors.myshopify.com	a9af6443
 suntimes.co.uk	bb34c1bd
-suntransmissions.com	4479a458
 suntreeskincare.myshopify.com	a9af6443
 sunvalleyflower.com	bb34c1bd
 sunwatch.tokyo	4479a458
@@ -161575,7 +161570,6 @@ urbanstripmall.shop	bb34c1bd
 urbansupplyinc.com	da39a3ee
 urbansurfer.co.uk	fc552df4
 urbantextiles.co.ke	05a9bb9e
-urbanthreads.com	4479a458
 urbantransit.myshopify.com	a9af6443
 urbanunison.co.uk	bb34c1bd
 urbanvibe-2.myshopify.com	a9af6443
@@ -166239,6 +166233,7 @@ whitechemist.com	bb34c1bd
 whitecloudbrasil.com	05a9bb9e
 whitecolumnsny.myshopify.com	a9af6443
 whiteduckoutdoors.com	da39a3ee
+whitefalconpublishing.com	da39a3ee
 whitefalconug.com	bb34c1bd
 whitefeather.myshopify.com	a9af6443
 whiteflameart.myshopify.com	a9af6443

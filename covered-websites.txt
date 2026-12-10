@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,263 sites, generated 2026-12-10.
+# Every website Bowmark covers: 167,259 sites, generated 2026-12-10.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -74835,7 +74835,6 @@ e-leighs-2.myshopify.com	E.Leigh's	10
 e-liquid-concentrates.co.za	E-Liquid Concentrates	6
 e-liquids.com	e-liquids.com	1
 e-litecigs.com	e-litecigs.com	14
-e-majestic.com	e-majestic.com	14
 e-manual.com	e-Manual Online Workshop Manuals	22
 e-martinez.eu	E-martinez	4
 e-maxim.co	E-maxim	4
@@ -100316,7 +100315,6 @@ kaselsports.com	Kasel Sports	6
 kasemedesign.ca	KaseMe	24
 kasemeistercreamery.myshopify.com	Käsemeister Cheeses	10
 kasepridepo.com	Kasepridepo	4
-kashable.com	kashable.com	4
 kashaf.pk	kashaf.pk	1
 kashees.com	Kashees Cosmetics	22
 kashflow.com	Kashflow	4
@@ -108164,7 +108162,6 @@ lumibymari-0303.myshopify.com	Lumibymari	10
 lumicks.com	LUMICKS Store	6
 lumicoin.myshopify.com	lumicoin	10
 lumie.com	Lumie	22
-lumier.jp	lumier.jp	14
 lumierbywelden.myshopify.com	Lumier	10
 lumiere-education.com	lumiere-education.com	10
 lumiere-shades.myshopify.com	Lumiere Shades	10
@@ -115417,7 +115414,6 @@ motorize.be	motorize.be	14
 motorize.ch	motorize.ch	14
 motorize.de	motorize.de	14
 motorize.fr	motorize.fr	14
-motorize.nl	motorize.nl	14
 motorize.uk	motorize.uk	14
 motorizedprecision.com	motorizedprecision.com	10
 motorland.de	MotorLand.de	22
@@ -121502,7 +121498,7 @@ ohmynaze.myshopify.com	Oh My Naze!	10
 ohmyposh.dev	ohmyposh.dev	2
 ohmysweet.myshopify.com	OH MY SWEET	10
 ohmyvintagelux.myshopify.com	Vintage Lux	10
-ohnaif.com	Oh! Naif	9
+ohnaif.com	Oh! Naif	22
 ohora.co.jp	ohora.co.jp	1
 ohora.com.tr	ohora.com.tr	14
 ohpolly.com	Oh Polly UK	22
@@ -137230,6 +137226,7 @@ sattaq.myshopify.com	S'ATTAQ	10
 satterfield-pottery-ms.myshopify.com	Satterfield Pottery MS	10
 sattvic-path-neti-pots.myshopify.com	Sattvic Path Neti Pots	10
 satudental.com	Satudental	4
+satur.it	satur.it	1
 saturdayclub.com	SaturdayClub	22
 saturdayeveningpost.com	Saturdayeveningpost	4
 saturdaygeneration.myshopify.com	SATURDAY GENERATION	10
@@ -147100,7 +147097,6 @@ sunsungogo.myshopify.com	3355 sunsungogo	10
 suntana.com	Suntana Ukraine	12
 suntimecolors.myshopify.com	Suntimecolors	10
 suntimes.co.uk	Suntimes.co.uk	6
-suntransmissions.com	suntransmissions.com	14
 suntreeskincare.myshopify.com	SuntreeSkinCare	10
 sunvalleyflower.com	Sun Valley Flower	6
 sunwatch.tokyo	sunwatch.tokyo	14
@@ -158555,7 +158551,6 @@ urbanstripmall.shop	Urban StripMall	6
 urbansupplyinc.com	urbansupplyinc.com	14
 urbansurfer.co.uk	Urban Surfer	24
 urbantextiles.co.ke	Urbantextiles	4
-urbanthreads.com	urbanthreads.com	14
 urbantransit.myshopify.com	Urban Transit®	10
 urbanunison.co.uk	Urban Unison	6
 urbanvibe-2.myshopify.com	Urbanvibe	10
@@ -162807,7 +162802,7 @@ weltderbaeder.com	weltderbaeder.com	14
 welterstorage.com	Welter Storage	6
 weltmutfuehrer-de.myshopify.com	Weltmutführerin	10
 weltner.rs	weltner.rs	14
-weltpixel.com	WeltPixel	22
+weltpixel.com	WeltPixel	9
 welzo.com	welzo.com	14
 wemakecyclingeasy.com	We Make Cycling Easy	6
 wematik.de	Wematik Online Shop	26
@@ -163219,6 +163214,7 @@ whitechemist.com	White Chemist	6
 whitecloudbrasil.com	Whitecloudbrasil	4
 whitecolumnsny.myshopify.com	whitecolumnsny	10
 whiteduckoutdoors.com	whiteduckoutdoors.com	1
+whitefalconpublishing.com	whitefalconpublishing.com	14
 whitefalconug.com	White Falcon	6
 whitefeather.myshopify.com	White Feather	10
 whiteflameart.myshopify.com	white flame art	10

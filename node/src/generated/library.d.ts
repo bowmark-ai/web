@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: f028e46ffc3c2492e3f8b182e8a5cc80cc70b0cc32014c9d8029d05f766e3ad3
+// Manifest version: a6e2b8a59cf19adf59f85f2fdd854e04a94e18ddb4f51803bb05ccccd181e3bb
 // 103 capabilities, 1142 providers, 7239 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -167494,14 +167494,13 @@ interface YelpOwnCollections {
     search(args: YelpSearchArgs): Promise<YelpSearchResult[]>;
 
     /**
-     * Reads one business's own schema.org listing off its /biz/ page: Yelp's own business id,
-     * name, phone, address, coordinates, whether Yelp reports it permanently closed, Yelp's own
-     * rating and review count, price tier, category path, hours, amenities, accepted payment and
-     * the main photo. Takes a /biz/ url, a bare alias, or a Yelp business id from searchNearby or
-     * search; `{ light: true }` skips the page for the core fields (a business id in ~0.3 s, an
-     * alias in ~1.5 s). Read-only.
+     * Reads one business by /biz/ url, alias or Yelp business id. By default it uses Yelp's
+     * browserless batch for core fields in well under three seconds; hours, amenities, accepted
+     * payment and videoCount are empty and isClosed is null. Pass `{ light: false }` only when
+     * those page-only fields are required; that path is slower and may meet Yelp's bot wall.
+     * Read-only.
      */
-    getBusiness(ref: string, options?: {light?: boolean /* true + a business id: answers in well under a second without loading the page; amenities, paymentAccepted and videoCount come back empty and isClosed null */}): Promise<YelpBusiness>;
+    getBusiness(ref: string, options?: {light?: boolean /* defaults true: answers without loading the page; amenities, paymentAccepted and videoCount come back empty and isClosed null. Set false only for page-only details */}): Promise<YelpBusiness>;
 
     /**
      * Lists businesses near a latitude/longitude, the way Yelp Fusion's businesses/search does:
