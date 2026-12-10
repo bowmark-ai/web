@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,374 sites, generated 2026-12-10.
+# Every website Bowmark covers: 167,380 sites, generated 2026-12-10.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -50584,7 +50584,6 @@ artykwariat.pl	Artykwariat	4
 artylicious.co.uk	Artylicious Home & Gifts Personalised Gifts full of Fun	6
 artynov.com	Artynov	22
 artzena.eu	Artzena	4
-artzfolio.com	artzfolio.com	1
 artzmiami.com	artzmiami.com	14
 artzoostore.myshopify.com	ART-ZOO Store	10
 aru-coffee.myshopify.com	或る焙煎所	10
@@ -53322,7 +53321,7 @@ bangleup.myshopify.com	Bangle-Up	10
 bangmod.cloud	Bangmod	4
 bangonacan.org	Bangonacan	4
 bangslove.myshopify.com	Bangslove	10
-bangsshoes.com	bangsshoes.com	14
+bangsshoes.com	bangsshoes.com	16
 bangvapes.com	Bangvapes	4
 banishedmusic.myshopify.com	Banished Music	10
 banjaaran.in	banjaaran.in	14
@@ -56067,7 +56066,6 @@ bikekey.myshopify.com	Bikekey	10
 bikeleague.myshopify.com	Bike League | League of American Bicyclists	10
 bikemaestro.myshopify.com	Bikemaestro	10
 bikemage.myshopify.com	BikeMage Suspension and Upgrades	10
-bikeman.jp	bikeman.jp	14
 bikemarket24.de	www.bikemarket24.de	24
 bikematrix.io	bikematrix.io	10
 bikepart.eu	Bikepart	22
@@ -56166,7 +56164,6 @@ billybelt.com	billybelt.com	16
 billybobsbeds.com	Billy Bobs Beds Mattress Store San Antonio, Texas	6
 billybragg.co.uk	Billybragg	4
 billyebrim.org	Billye Brim Ministries	6
-billyfootwear.com	billyfootwear.com	14
 billyhicksshop.myshopify.com	Billy Hicks	10
 billyhydemusic.com.au	billyhydemusic.com.au	14
 billyj.com	Billy J	24
@@ -56483,6 +56480,7 @@ bisuteria888.com	Bisuteria888	4
 biswaroop.com	Biswaroop	4
 bit-to-be-square.myshopify.com	Bit to be Square Art	10
 bitbybitphoto.com	BitByBit Photo Store	6
+bitchnewyork.com	bitchnewyork.com	14
 bitcodes.co	Bitcodes	6
 bitcoin.com	bitcoin.com	13
 bitcoinbaytpa.myshopify.com	Bitcoin Bay	10
@@ -59515,6 +59513,7 @@ brothers-son.myshopify.com	Brothers & Son	8
 brothers4x4.myshopify.com	brothers4x4	10
 brothersarms.co.za	Brothersarms	4
 brotherscards.com	Brothers Cards	6
+brothersinarms.shop	brothersinarms.shop	14
 brothersmarshall-2.myshopify.com	Brothers Marshall	10
 brothersoutlet.com	brothersoutlet.com	14
 brothertiger.myshopify.com	Brothertiger	10
@@ -67862,7 +67861,7 @@ cpapstorelosangeles.com	CPAP Store Los Angeles	6
 cpapstoreusa.com	CPAP Store USA	6
 cpapsupply.co.uk	cpapsupply.co.uk	16
 cpapx.com	cpapx.com	14
-cparavano.com	cparavano.com	14
+cparavano.com	cparavano.com	1
 cpastore-2.myshopify.com	Chainsaw Parts Australia	10
 cpatrendlines.com	Cpatrendlines	4
 cpb-product-examples.myshopify.com	cpb-product-examples	8
@@ -72429,6 +72428,7 @@ dinarippercreations.myshopify.com	DinaripperCreations	10
 dinarit.com	Dinarit Buy Iraqi Dinar	6
 dinasaalisi.myshopify.com	Dina Saalisi	10
 dinco-d.myshopify.com	Dinco D	10
+dineamic.com.au	dineamic.com.au	16
 dineen-vineyards.myshopify.com	Dineen Vineyards	10
 dinegreen.com	dinegreen.com	10
 diners.com.pk	diners.com.pk	16
@@ -83650,6 +83650,7 @@ freshbazars.myshopify.com	FreshBazars	8
 freshbros.com	Freshbros	4
 freshcleantees.com	freshcleantees.com	14
 freshcollective.sg	Fresh Collective	6
+freshcutpaper.com	freshcutpaper.com	14
 freshdew.tv	Freshdew TV	6
 freshestkits.myshopify.com	freshestkits	8
 freshestpowder.myshopify.com	freshestpowder	8
@@ -84064,6 +84065,7 @@ fully-labelled.myshopify.com	UKWF	10
 fullyequipped.co.nz	Fully Equipped Ute Accessories, Canopies, Roof Racks, Bull Bars & More	6
 fullyfilmy.in	fullyfilmy.in	14
 fullypromoteddavie.com	fullypromoteddavie.com	14
+fultonandroark.com	fultonandroark.com	14
 fultonfishmarket.com	Fulton Fish Market	22
 fultsfamilyvineyards.myshopify.com	Fults Family Vineyards	10
 fulva-jea6fbit.myshopify.com	Fulva	8
@@ -91352,7 +91354,7 @@ herping.com	Herping.com	10
 herramientaspergamino.com	Herramientaspergamino	4
 herramientastotal.cl	herramientastotal.cl	16
 herrick.myshopify.com	HERRICK STORE	10
-herringshoes.co.uk	herringshoes.co.uk	1
+herringshoes.co.uk	herringshoes.co.uk	14
 herrington-teddy-bears-store.myshopify.com	Herrington Teddy Bears Store	10
 hersandfamily.com	Hersandfamily	4
 herscarf-yourscarf.myshopify.com	Her Scarf, Your Scarf	10
@@ -95721,6 +95723,7 @@ innova.com	Innova	22
 innovaart.com	Innova Art	6
 innovagizmo.com	innovagizmo.com	10
 innovaredenim.com	innovaredenim.com	1
+innovart.art	innovart.art	14
 innovashopping.store	innovashopping.store	14
 innovasia.com	innovasia.com	14
 innovassynth.com	Home -	6
@@ -108544,7 +108547,7 @@ lvitarvikkeet.fi	lvitarvikkeet.fi	14
 lviusa.com	lviusa.com	10
 lvjco.myshopify.com	Louisville Jerky Co.	10
 lvl99.in	lvl99.in	14
-lvlupgaming.co.uk	Lvl Up Gaming UK	24
+lvlupgaming.co.uk	Lvl Up Gaming UK	9
 lvlupvideogames.myshopify.com	Max Level Video Games	10
 lvpdepot.com	LVP Depot	6
 lvrusa.com	Liman Video Rental Inc.	6
@@ -114893,6 +114896,7 @@ monsteradapter.myshopify.com	MonsterAdapter	10
 monsterbaitdevelopment.myshopify.com	MONSTER BAIT DEVELOPMENT	10
 monsterbookstore.com	Monster Bookstore	6
 monstercoffee.com.au	Monster Coffee Roasters	6
+monsterdental.com	monsterdental.com	1
 monsterfest.com.au	Monster Fest	6
 monstermanrecords.myshopify.com	Von Frankenstein Records Merch	10
 monsterpetfood.myshopify.com	Monster Pet Food	10
@@ -124357,7 +124361,7 @@ papawai-press.myshopify.com	Papawai Media	10
 papaya.com.sg	Papaya.com.sg	6
 papcollective.com	P.A.P Collective	6
 papelaria.cl	papelaria.cl	14
-papelariaunicornio.com.br	Papelaria Unicórnio	24
+papelariaunicornio.com.br	Papelaria Unicórnio	11
 papeleraanipel.com.ar	papeleraanipel.com.ar	8
 papeleriadelpaseo.com	papeleriadelpaseo.com	16
 papelerias-bety.myshopify.com	Papelerías Bety	10
@@ -128511,6 +128515,7 @@ powerspel.nl	Powerspel	4
 powerspelling.com	powerspelling.com	10
 powerspoort.com	powerspoort.com	16
 powersports.in	PowerSports	24
+powersportsuperstore.com	powersportsuperstore.com	14
 powerssportsmemorabilia.com	powerssportsmemorabilia.com	14
 powerstep.com	PowerStep	22
 powerstoptargets.com	Power-Stop Archery Targets	6
@@ -129331,7 +129336,7 @@ processvalve.com	Process Valve & Equipment Co.	6
 prochoicenc.myshopify.com	The Pro-Choice NC Merch Shop	10
 prochoiceoh.myshopify.com	Abortion Forward Merch Shop	10
 procietyshop.com	procietyshop.com	1
-procircuit.cl	procircuit	22
+procircuit.cl	procircuit	9
 procivil.es	Procivil	4
 proclipusa.com	proclipusa.com	14
 proclubs.com	proclubs.com	16
@@ -133102,7 +133107,7 @@ rentonrugs.com	Renton Rugs	6
 rentrightstudents.co.uk	RentRight Students	2
 renttherunway.com	Rent the Runway	3
 renuar.co.il	renuar.co.il	14
-renude.co	Renude	22
+renude.co	Renude	9
 renuebyscience.com	renuebyscience.com	14
 renuzoral.myshopify.com	RENUzORAL	10
 renwil.com	renwil.com	14
@@ -141275,6 +141280,7 @@ silvachar.myshopify.com	Silvachar Environmental Inc.	10
 silvanafamilyclothing.ca	Silvanafamilyclothing	4
 silvara.co	silvara.co	14
 silvaredigonda.myshopify.com	Silva Redigonda	10
+silvasweden.com	silvasweden.com	14
 silvent.com	Silvent	6
 silver-bracelets-template.myshopify.com	silver-bracelets-template	10
 silver-circle-gmbh.myshopify.com	Silver Circle	10
@@ -157964,7 +157970,6 @@ uncledougsews.com	Domestic Bias - Hand Crafted Reversible Tote Bags and Aprons f
 unclek.com.br	unclek.com.br	5
 unclekracker.myshopify.com	Uncle Kracker	10
 unclesicecream.myshopify.com	Uncle's Spreadin' Aloha Shop	10
-unclestraps.com	unclestraps.com	14
 unclewang.net	unclewang.net	14
 unclewiener.com	unclewiener.com	16
 unclewulife.myshopify.com	UNCLE WU	10
@@ -164877,7 +164882,7 @@ wqcparts.com	WQC PARTS	22
 wqja2u-pv.myshopify.com	MOILUTIN-CYCLES	10
 wqwf.myshopify.com	WQW Merchandise Store	10
 wraithesports.com	Wraith Esports	22
-wrangler.cl	wrangler.cl	16
+wrangler.cl	wrangler.cl	1
 wrangler.com.br	wrangler.com.br	8
 wrangler.com.mx	Wrangler® México	22
 wranglerjeans.co.il	Wrangler Israel רנגלר ישראל	6
@@ -166586,6 +166591,7 @@ zapatos-obi-2.myshopify.com	Zapatos Obi | Obi Shoes	10
 zapatoscomodos.com.ar	Zapatoscomodos	4
 zapatosdebaileflamenco.com	zapatosdebaileflamenco.com	14
 zapatosmayka.es	zapatosmayka.es	14
+zapatosobi.com	zapatosobi.com	14
 zaphire-kuranda.myshopify.com	zaphire_kuranda	10
 zapiens.com.ar	zapiens.com.ar	8
 zapiet-and-express-blog.myshopify.com	California Taco Tuesday	10

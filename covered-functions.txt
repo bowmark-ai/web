@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,374 sites, generated 2026-12-10.
+# Every website Bowmark covers and the functions it has: 167,380 sites, generated 2026-12-10.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -53609,7 +53609,6 @@ artykwariat.pl	05a9bb9e
 artylicious.co.uk	bb34c1bd
 artynov.com	61e64875
 artzena.eu	05a9bb9e
-artzfolio.com	8b50d914
 artzmiami.com	4479a458
 artzoostore.myshopify.com	a9af6443
 aru-coffee.myshopify.com	a9af6443
@@ -59092,7 +59091,6 @@ bikekey.myshopify.com	a9af6443
 bikeleague.myshopify.com	a9af6443
 bikemaestro.myshopify.com	a9af6443
 bikemage.myshopify.com	a9af6443
-bikeman.jp	4479a458
 bikemarket24.de	e7b8b954
 bikematrix.io	685e74a3
 bikepart.eu	a7746365
@@ -59191,7 +59189,6 @@ billybelt.com	da39a3ee
 billybobsbeds.com	bb34c1bd
 billybragg.co.uk	05a9bb9e
 billyebrim.org	bb34c1bd
-billyfootwear.com	4479a458
 billyhicksshop.myshopify.com	a9af6443
 billyhydemusic.com.au	4479a458
 billyj.com	e7b8b954
@@ -59508,6 +59505,7 @@ bisuteria888.com	05a9bb9e
 biswaroop.com	05a9bb9e
 bit-to-be-square.myshopify.com	a9af6443
 bitbybitphoto.com	bb34c1bd
+bitchnewyork.com	4479a458
 bitcodes.co	bb34c1bd
 bitcoin.com	55bc045e
 bitcoinbaytpa.myshopify.com	a9af6443
@@ -62540,6 +62538,7 @@ brothers-son.myshopify.com	61e64875
 brothers4x4.myshopify.com	a9af6443
 brothersarms.co.za	05a9bb9e
 brotherscards.com	bb34c1bd
+brothersinarms.shop	da39a3ee
 brothersmarshall-2.myshopify.com	a9af6443
 brothersoutlet.com	4479a458
 brothertiger.myshopify.com	a9af6443
@@ -75454,6 +75453,7 @@ dinarippercreations.myshopify.com	a9af6443
 dinarit.com	bb34c1bd
 dinasaalisi.myshopify.com	a9af6443
 dinco-d.myshopify.com	a9af6443
+dineamic.com.au	da39a3ee
 dineen-vineyards.myshopify.com	a9af6443
 dinegreen.com	da39a3ee
 diners.com.pk	37007769
@@ -86675,6 +86675,7 @@ freshbazars.myshopify.com	61e64875
 freshbros.com	05a9bb9e
 freshcleantees.com	4479a458
 freshcollective.sg	bb34c1bd
+freshcutpaper.com	4479a458
 freshdew.tv	bb34c1bd
 freshestkits.myshopify.com	61e64875
 freshestpowder.myshopify.com	61e64875
@@ -87089,6 +87090,7 @@ fully-labelled.myshopify.com	a9af6443
 fullyequipped.co.nz	bb34c1bd
 fullyfilmy.in	4479a458
 fullypromoteddavie.com	4479a458
+fultonandroark.com	8b50d914
 fultonfishmarket.com	a7746365
 fultsfamilyvineyards.myshopify.com	a9af6443
 fulva-jea6fbit.myshopify.com	61e64875
@@ -98746,6 +98748,7 @@ innova.com	a7746365
 innovaart.com	bb34c1bd
 innovagizmo.com	a9af6443
 innovaredenim.com	da39a3ee
+innovart.art	da39a3ee
 innovashopping.store	da39a3ee
 innovasia.com	da39a3ee
 innovassynth.com	bb34c1bd
@@ -117918,6 +117921,7 @@ monsteradapter.myshopify.com	a9af6443
 monsterbaitdevelopment.myshopify.com	a9af6443
 monsterbookstore.com	bb34c1bd
 monstercoffee.com.au	bb34c1bd
+monsterdental.com	da39a3ee
 monsterfest.com.au	bb34c1bd
 monstermanrecords.myshopify.com	a9af6443
 monsterpetfood.myshopify.com	a9af6443
@@ -131536,6 +131540,7 @@ powerspel.nl	05a9bb9e
 powerspelling.com	685e74a3
 powerspoort.com	da39a3ee
 powersports.in	61e64875
+powersportsuperstore.com	da39a3ee
 powerssportsmemorabilia.com	4479a458
 powerstep.com	a7746365
 powerstoptargets.com	bb34c1bd
@@ -144300,6 +144305,7 @@ silvachar.myshopify.com	a9af6443
 silvanafamilyclothing.ca	05a9bb9e
 silvara.co	da39a3ee
 silvaredigonda.myshopify.com	a9af6443
+silvasweden.com	4479a458
 silvent.com	bb34c1bd
 silver-bracelets-template.myshopify.com	a9af6443
 silver-circle-gmbh.myshopify.com	a9af6443
@@ -160989,7 +160995,6 @@ uncledougsews.com	bb34c1bd
 unclek.com.br	da39a3ee
 unclekracker.myshopify.com	a9af6443
 unclesicecream.myshopify.com	a9af6443
-unclestraps.com	4479a458
 unclewang.net	da39a3ee
 unclewiener.com	37007769
 unclewulife.myshopify.com	a9af6443
@@ -169611,6 +169616,7 @@ zapatos-obi-2.myshopify.com	a9af6443
 zapatoscomodos.com.ar	05a9bb9e
 zapatosdebaileflamenco.com	da39a3ee
 zapatosmayka.es	8b50d914
+zapatosobi.com	da39a3ee
 zaphire-kuranda.myshopify.com	a9af6443
 zapiens.com.ar	da39a3ee
 zapiet-and-express-blog.myshopify.com	a9af6443
