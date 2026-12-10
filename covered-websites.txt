@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,168 sites, generated 2026-12-10.
+# Every website Bowmark covers: 167,175 sites, generated 2026-12-10.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -45672,7 +45672,7 @@ aggressive-soccer.myshopify.com	Aggressive Soccer	10
 aggronautix.com	AGGRONAUTIX	6
 aghabozorgshop.com	Aghabozorgshop	4
 aghanim.com	aghanim.com	4
-aghanoorbridal.com	Aghanoor Bridal	9
+aghanoorbridal.com	Aghanoor Bridal	22
 aghasarkissian.com	Aghasarkissian	6
 agi-automation.com	American Grippers Inc.	6
 agileb2b.com.br	agileb2b.com.br	200
@@ -56956,6 +56956,7 @@ blennyshop.myshopify.com	BlennyGiken-WebShop	10
 blericktreefarm.com.au	Blerick Tree Farm	6
 blerycosmetics.com	Blerycosmetics	4
 blesmashop.myshopify.com	Blesma	10
+bless-silver.com	bless-silver.com	14
 blessbuddha.com	Blessbuddha.com	10
 blessed-delivered.myshopify.com	Blessed & Delivered	10
 blessed-maine-herb-farm.myshopify.com	Blessed Maine Herb Farm	10
@@ -60395,6 +60396,7 @@ buykiwi.co.nz	Buy Kiwi	22
 buykratom.co.uk	Buy Kratom Online	6
 buykratombulkusa.com	Buy Kratom Bulk USA	6
 buykud.com	BUYKUD	22
+buylarine.com	buylarine.com	14
 buyledonline.com	buyledonline.com	14
 buylicensekeys.com	BuyLicenseKeys	6
 buylowgreen.com	Buy Low Green	6
@@ -100286,6 +100288,7 @@ kashmironlineshopping.com	Kashmir Online Shopping	6
 kasido.hk	Kasido.HK	10
 kaskeykids.com	Kaskey Kids	6
 kasontechnologies.com	Kasontechnologies	6
+kasper.com	kasper.com	14
 kasperi.com	kasperi.com	14
 kaspi.cl	Kaspi	4
 kassacentralen.se	Kassacentralen	4
@@ -113745,6 +113748,7 @@ mission503.myshopify.com	Reflective Edge - Mission503	10
 missionaries-of-the-sacred-heart-usa.myshopify.com	Missionaries of the Sacred Heart (USA)	10
 missionary-chocolates.myshopify.com	Missionary Chocolates	10
 missionbay.myshopify.com	Mission Bay	10
+missionbelt.com	missionbelt.com	16
 missionboardgames.myshopify.com	missionboardgames	10
 missioncontrol.myshopify.com	Mission Control Productivity, LLC	10
 missionerde.shop	missionerde.shop	14
@@ -117054,7 +117058,7 @@ myroidshop1.net	Myroidshop	6
 myrollerstone.com	myrollerstone.com	14
 myroyalmusk.com	myroyalmusk.com	16
 myroyals.co	myroyals.co	14
-myrqvist.com	myrqvist.com	1
+myrqvist.com	myrqvist.com	16
 myrsmr.myshopify.com	GR5HP Marketplace	10
 myrtle-me.myshopify.com	Myrtle & Me	10
 myrtlebeachconventioncenter.myshopify.com	Myrtle Beach Convention Center	10
@@ -136575,6 +136579,7 @@ samduo.com	samduo.com	14
 same-same-but-different-festival.myshopify.com	Same Same But Different Festival	10
 samedayhotwaterservice.com.au	Same Day Hot Water Service	6
 samedayprinting.com.au	Same Day Printing	6
+samedelman.hk	samedelman.hk	14
 samelosangeles.com	samelosangeles.com	16
 samena-stores.com	samena-stores.com	16
 samepagebookshop.myshopify.com	Same Page Bookshop	10
@@ -139870,6 +139875,7 @@ shop-our-herbal-regenesis-products.myshopify.com	Herbal Regenesis	10
 shop-ourkids.com	Ourkids	9
 shop-parker-house.myshopify.com	Shop Parker House	10
 shop-pawness.com	Pawness	6
+shop-peche.com	shop-peche.com	16
 shop-pennybrohn.myshopify.com	Penny Brohn Shop	10
 shop-perfect-timing.myshopify.com	Shop Perfect Timing	10
 shop-plugtalk.myshopify.com	Plug Talk Shop	10
@@ -149632,7 +149638,7 @@ tenq.ro	tenq.ro	14
 tenringarchery.com	Tenringarchery	4
 tenro-in.cloud	tenro-in.cloud	14
 tens-stationery-store.myshopify.com	ten's stationery store - Explore high-quality Japanese stationery	10
-tenseipearl.com	Tensei Pearl Online Store 天成真珠 公式通販ショップ	24
+tenseipearl.com	Tensei Pearl Online Store 天成真珠 公式通販ショップ	9
 tenseries.cl	tenseries.cl	1
 tensewatch-usa.myshopify.com	Tense Watches • Global	10
 tensid.myshopify.com	Tensid	10
@@ -152821,6 +152827,7 @@ thepathbikeshop.com	thepathbikeshop.com	14
 thepathoftea.com	The Path of Tea	6
 thepathwaystore.myshopify.com	Pathway Store	10
 thepattern.com	thepattern.com	10
+thepauselife.com	thepauselife.com	14
 thepavlovictoday.com	Thepavlovictoday	4
 thepawprint.store	thepawprint.store	14
 thepeachpatchshop.myshopify.com	The Peach Patch	10

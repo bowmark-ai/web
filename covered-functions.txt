@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,168 sites, generated 2026-12-10.
+# Every website Bowmark covers and the functions it has: 167,175 sites, generated 2026-12-10.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -59976,6 +59976,7 @@ blennyshop.myshopify.com	a9af6443
 blericktreefarm.com.au	bb34c1bd
 blerycosmetics.com	05a9bb9e
 blesmashop.myshopify.com	a9af6443
+bless-silver.com	4479a458
 blessbuddha.com	a9af6443
 blessed-delivered.myshopify.com	a9af6443
 blessed-maine-herb-farm.myshopify.com	a9af6443
@@ -63415,6 +63416,7 @@ buykiwi.co.nz	a7746365
 buykratom.co.uk	bb34c1bd
 buykratombulkusa.com	bb34c1bd
 buykud.com	fc552df4
+buylarine.com	4479a458
 buyledonline.com	4479a458
 buylicensekeys.com	bb34c1bd
 buylowgreen.com	bb34c1bd
@@ -103306,6 +103308,7 @@ kashmironlineshopping.com	bb34c1bd
 kasido.hk	a9af6443
 kaskeykids.com	bb34c1bd
 kasontechnologies.com	bb34c1bd
+kasper.com	4479a458
 kasperi.com	da39a3ee
 kaspi.cl	05a9bb9e
 kassacentralen.se	05a9bb9e
@@ -116765,6 +116768,7 @@ mission503.myshopify.com	a9af6443
 missionaries-of-the-sacred-heart-usa.myshopify.com	a9af6443
 missionary-chocolates.myshopify.com	a9af6443
 missionbay.myshopify.com	a9af6443
+missionbelt.com	da39a3ee
 missionboardgames.myshopify.com	a9af6443
 missioncontrol.myshopify.com	a9af6443
 missionerde.shop	da39a3ee
@@ -139595,6 +139599,7 @@ samduo.com	da39a3ee
 same-same-but-different-festival.myshopify.com	a9af6443
 samedayhotwaterservice.com.au	bb34c1bd
 samedayprinting.com.au	bb34c1bd
+samedelman.hk	da39a3ee
 samelosangeles.com	37007769
 samena-stores.com	da39a3ee
 samepagebookshop.myshopify.com	a9af6443
@@ -142890,6 +142895,7 @@ shop-our-herbal-regenesis-products.myshopify.com	a9af6443
 shop-ourkids.com	a7746365
 shop-parker-house.myshopify.com	a9af6443
 shop-pawness.com	bb34c1bd
+shop-peche.com	da39a3ee
 shop-pennybrohn.myshopify.com	a9af6443
 shop-perfect-timing.myshopify.com	a9af6443
 shop-plugtalk.myshopify.com	a9af6443
@@ -155841,6 +155847,7 @@ thepathbikeshop.com	da39a3ee
 thepathoftea.com	bb34c1bd
 thepathwaystore.myshopify.com	a9af6443
 thepattern.com	685e74a3
+thepauselife.com	4479a458
 thepavlovictoday.com	05a9bb9e
 thepawprint.store	4479a458
 thepeachpatchshop.myshopify.com	a9af6443
