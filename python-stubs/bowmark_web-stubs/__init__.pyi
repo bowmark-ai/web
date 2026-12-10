@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e1434c0388bf53ccf57ebe12499fc54308168a21bcef67d7446194c835694f07
-# 103 capabilities, 1139 providers, 7203 typed functions, 20 refused.
+# Manifest version: 46702083926e0430442898366732e38921915d1d86dd099769eb57cb2e88fe90
+# 103 capabilities, 1140 providers, 7204 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -66512,6 +66512,41 @@ class Prv_movieweb_MoviewebArticle_Out(TypedDict):
     sections: list[str]
     body: list[str]
 
+class Prv_movoto_MovotoSearchArgs_u1_In(TypedDict):
+    city: NotRequired[str]
+    state: NotRequired[str]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    minBeds: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_movoto_MovotoSearch_Out(TypedDict):
+    place: str
+    totalCount: float | None
+    listings: list[Prv_movoto_MovotoListing_Out]
+
+class Prv_movoto_MovotoListing_Out(TypedDict):
+    mlsNumber: str | None
+    address: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    price: float | None
+    beds: float | None
+    baths: float | None
+    sqft: float | None
+    lotSqft: float | None
+    yearBuilt: float | None
+    propertyType: str | None
+    status: str | None
+    listedOn: str | None
+    daysOnMarket: float | None
+    latitude: float | None
+    longitude: float | None
+    listingAgent: str | None
+    brokerage: str | None
+    url: str
+
 class Prv_mqa_internet_doh_state_fl_us_SearchLicensesArgs_In(TypedDict):
     licenseNumber: NotRequired[str]
     lastName: NotRequired[str]
@@ -96471,7 +96506,7 @@ class Prv_thepioneerwoman_PioneerWomanSearchResult_Out(TypedDict):
     isRecipe: bool
     description: str | None
     totalTime: str | None
-    ingredientCount: float | None
+    listedIngredientCount: float | None
     author: str | None
     imageUrl: str | None
     published: str | None
@@ -146596,6 +146631,16 @@ class Prv_movieweb(Protocol):
         modified time, sections and the body paragraphs.
         """
 
+class Prv_movoto(Protocol):
+    """Homes for sale on Movoto in a US city — price, beds, baths, square feet, status, agent
+    and link — read live from its own results page.
+    """
+
+    async def search(self, args: str | Prv_movoto_MovotoSearchArgs_u1_In, /) -> Prv_movoto_MovotoSearch_Out:
+        """Homes for sale on Movoto in one city: price, beds, baths, square feet, status, agent and
+        link.
+        """
+
 class Prv_mqa_internet_doh_state_fl_us(Protocol):
     """Florida healthcare license lookup (Florida DOH, mqa-internet.doh.state.fl.us): RN, LPN,
     APRN, PA, MD, DO, CNA and every other DOH profession by license number or name, with
@@ -162488,9 +162533,10 @@ class Prv_trophysignaturehomes(Protocol):
 
     async def getHome(self, id: str, /) -> Prv_trophysignaturehomes_TrophysignaturehomesHomeDetail_Out:
         """Reads one home's full detail: address, price, sqft, beds/baths, status, stories,
-        garages, move-in date and the site's own listing description. `id` is a home's `id` or
-        `uniqueName` from `searchHomes()`. THROWS on an unknown id, naming `searchHomes()` as
-        the way to find current ones.
+        garages, and the site's own listing description (the site no longer publishes a move-in
+        date, so `moveInDate` is null). `id` is a home's `id` or `uniqueName` from
+        `searchHomes()`. THROWS on an unknown id, naming `searchHomes()` as the way to find
+        current ones.
         """
 
     async def compareHomes(self, idA: str, idB: str, /) -> Prv_trophysignaturehomes_TrophysignaturehomesComparison_Out:
@@ -169681,6 +169727,7 @@ class BowmarkProviders(Protocol):
     monotaro: Prv_monotaro
     mossyoak: Prv_mossyoak
     movieweb: Prv_movieweb
+    movoto: Prv_movoto
     mqa_internet_doh_state_fl_us: Prv_mqa_internet_doh_state_fl_us
     ms_now: Prv_ms_now
     msc: Prv_msc

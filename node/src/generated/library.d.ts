@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: e1434c0388bf53ccf57ebe12499fc54308168a21bcef67d7446194c835694f07
-// 103 capabilities, 1139 providers, 7231 typed functions, 20 refused.
+// Manifest version: 46702083926e0430442898366732e38921915d1d86dd099769eb57cb2e88fe90
+// 103 capabilities, 1140 providers, 7232 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -101486,6 +101486,52 @@ interface MoviewebArticle {
   }
 }
 
+declare namespace BowmarkProvider_movoto {
+  // ── Movoto — the unit's own declarations, verbatim ──
+interface MovotoListing {
+  mlsNumber: string | null;
+  address: string | null;
+  city: string | null;
+  state: string | null;
+  zip: string | null;
+  price: number | null;
+  beds: number | null;
+  baths: number | null;
+  sqft: number | null;
+  lotSqft: number | null;
+  yearBuilt: number | null;
+  propertyType: string | null;
+  status: string | null;
+  listedOn: string | null;
+  daysOnMarket: number | null;
+  latitude: number | null;
+  longitude: number | null;
+  listingAgent: string | null;
+  brokerage: string | null;
+  url: string;
+}
+
+interface MovotoSearch {
+  place: string;
+  totalCount: number | null;
+  listings: MovotoListing[];
+}
+
+type MovotoSearchArgs = string | { city?: string; state?: string; minPrice?: number; maxPrice?: number; minBeds?: number; limit?: number };
+
+  /**
+   * Homes for sale on Movoto in a US city — price, beds, baths, square feet, status, agent and
+   * link — read live from its own results page.
+   */
+  interface Unit {
+    /**
+     * Homes for sale on Movoto in one city: price, beds, baths, square feet, status, agent and
+     * link.
+     */
+    search(args: MovotoSearchArgs): Promise<MovotoSearch>;
+  }
+}
+
 declare namespace BowmarkProvider_mqa_internet_doh_state_fl_us {
   // ── Florida Department of Health — MQA License Verification — the unit's own declarations, verbatim ──
 interface FlLicense {
@@ -145713,7 +145759,7 @@ interface PioneerWomanSearchResult {
   isRecipe: boolean;
   description: string | null;
   totalTime: string | null; // e.g. "40 min"
-  ingredientCount: number | null;
+  listedIngredientCount: number | null; // the site's own search-card count (its "14 Ingredients" label), not a count of getRecipe().ingredients, which can list more lines
   author: string | null;
   imageUrl: string | null;
   published: string | null; // ISO timestamp
@@ -151516,15 +151562,15 @@ interface TrophysignaturehomesAddress {
 }
 
 interface TrophysignaturehomesHomeSummary {
-  id: string; // the key getHome/compareHomes take
-  uniqueName: string; // the site's own slug, e.g. "181-hornet-street-elgin-tx"
+  id: string; // the site's listing id, e.g. "1783671" — the key getHome/compareHomes take
+  uniqueName: string; // street-city-state slug off the home's own URL, e.g. "31016-azure-waters-drive-huffman-tx"
   address: TrophysignaturehomesAddress;
   price: number | null;
   sqft: number;
   beds: number;
   bathsFull: number;
   bathsHalf: number;
-  status: string; // "Active", "Under Construction", "Sold"
+  status: string; // the site's label: "Move-In Ready" or "Under Construction"; the filter also takes "Active" = either
   communityId: string;
   communityName: string;
   city: string;
@@ -151570,9 +151616,9 @@ interface TrophysignaturehomesComparison {
 
     /**
      * Reads one home's full detail: address, price, sqft, beds/baths, status, stories, garages,
-     * move-in date and the site's own listing description. `id` is a home's `id` or `uniqueName`
-     * from `searchHomes()`. THROWS on an unknown id, naming `searchHomes()` as the way to find
-     * current ones.
+     * and the site's own listing description (the site no longer publishes a move-in date, so
+     * `moveInDate` is null). `id` is a home's `id` or `uniqueName` from `searchHomes()`. THROWS on
+     * an unknown id, naming `searchHomes()` as the way to find current ones.
      */
     getHome(id: string): Promise<TrophysignaturehomesHomeDetail>;
 
@@ -645301,6 +645347,7 @@ interface BowmarkProviders {
   monotaro: BowmarkProvider_monotaro.Unit;
   mossyoak: BowmarkProvider_mossyoak.Unit;
   movieweb: BowmarkProvider_movieweb.Unit;
+  movoto: BowmarkProvider_movoto.Unit;
   mqa_internet_doh_state_fl_us: BowmarkProvider_mqa_internet_doh_state_fl_us.Unit;
   ms_now: BowmarkProvider_ms_now.Unit;
   msc: BowmarkProvider_msc.Unit;

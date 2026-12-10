@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: e1434c0388bf53ccf57ebe12499fc54308168a21bcef67d7446194c835694f07
-// 7203 checked, 20 unchecked.
+// Manifest version: 46702083926e0430442898366732e38921915d1d86dd099769eb57cb2e88fe90
+// 7204 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "e1434c0388bf53ccf57ebe12499fc54308168a21bcef67d7446194c835694f07",
+  "version": "46702083926e0430442898366732e38921915d1d86dd099769eb57cb2e88fe90",
   "units": {
     "address_validation": {
       "defs": {
@@ -144610,6 +144610,80 @@ export const VALIDATORS: ValidatorTable = {
         "getArticle": "c1989374ed4db56a"
       }
     },
+    "providers.movoto": {
+      "defs": {
+        "MovotoSearchArgs": {
+          "k": "union",
+          "of": [
+            {
+              "k": "string"
+            },
+            {
+              "k": "object",
+              "props": [
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "state",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "minPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "maxPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "minBeds",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MovotoSearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "84cc13610a90acf3"
+      }
+    },
     "providers.mqa_internet_doh_state_fl_us": {
       "defs": {
         "SearchLicensesArgs": {
@@ -209011,8 +209085,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "2320f67a4805228e",
-        "getRecipe": "80973470f01d0851"
+        "search": "64469e02726fb84c",
+        "getRecipe": "703c2f6721f133d0"
       }
     },
     "providers.thepointsguy": {
@@ -216750,9 +216824,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchHomes": "a84287200fed0e75",
-        "getHome": "5caf2472ed429805",
-        "compareHomes": "5561fc335c589bfd"
+        "searchHomes": "6cdde6a7de1b08a1",
+        "getHome": "39e5c3a85d1f8eed",
+        "compareHomes": "04e93e50e848f761"
       }
     },
     "providers.truckstop": {
