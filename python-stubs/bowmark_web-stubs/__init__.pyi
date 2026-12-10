@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7f520b841143eb399673b9200bf6f589b273d4b5320d83474dfe4a8a4ac0d1cb
-# 103 capabilities, 1137 providers, 7194 typed functions, 20 refused.
+# Manifest version: c051077d08dd7b833a41cee562801747ef1f97eb00fb7eda090b7a038b9cfa50
+# 103 capabilities, 1137 providers, 7195 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -35604,6 +35604,15 @@ class Prv_etsy_EtsyPurchase_Out(TypedDict):
 class Prv_etsy_EtsyFavoriteItems_Out(TypedDict):
     items: list[Prv_etsy_EtsyCartItem_Out]
     empty: bool
+    url: str
+
+class Prv_etsy_EtsyCollections_Out(TypedDict):
+    collections: list[Prv_etsy_EtsyCollections_Out_collections_item_Out]
+    url: str
+
+class Prv_etsy_EtsyCollections_Out_collections_item_Out(TypedDict):
+    name: str
+    itemCount: float | None
     url: str
 
 class Prv_etsy_EtsyFavoriteShops_Out(TypedDict):
@@ -130954,6 +130963,12 @@ class Prv_etsy(Protocol):
     async def listFavoriteItems(self, opts: ConnectionOption | None = None, /) -> Prv_etsy_EtsyFavoriteItems_Out:
         """The listings the signed-in caller has favorited, newest first. Needs the caller's Etsy
         sign-in; a signed-out session is refused, never read as an empty favorites list.
+        """
+
+    async def listCollections(self, opts: ConnectionOption | None = None, /) -> Prv_etsy_EtsyCollections_Out:
+        """The signed-in caller's Etsy collections (the named lists they save favorites into) —
+        name, item count and URL. Needs the caller's Etsy sign-in; a signed-out session is
+        refused, never read as no collections.
         """
 
     async def listFavoriteShops(self, opts: ConnectionOption | None = None, /) -> Prv_etsy_EtsyFavoriteShops_Out:

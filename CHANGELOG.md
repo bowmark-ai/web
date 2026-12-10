@@ -7,6 +7,135 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.93.0 (2026-12-10)
+
+**Websites**
+
+- +54 websites, +654 functions, -52 websites, -766 functions. 167,374 websites and 1,692,739 functions in all.
+
+Added:
+
+- 43 websites, functions not listed yet:
+  - 9shineslabel.com
+  - allesxl.com
+  - anything.com
+  - arthbyemcure.com
+  - chess.co.uk
+  - collectorcenter.cl
+  - coucousuzette.com
+  - dkwuk.com
+  - dpmodellismo.it
+  - eifox.com
+  - elysianbrewing.com
+  - emotionalsupportstuffedanimals.com.au
+  - foxbc.ca
+  - fragrantnest.com
+  - geoplanete.fr
+  - gerspeed.com
+  - glamira.dk
+  - gtslivingfoods.com
+  - hiiker.app
+  - iaptglobal.org
+  - interactiveatlas.org
+  - jadeno.pk
+  - labera.pl
+  - londonrag.com
+  - lookdeparis.com
+  - motofix.gr
+  - naturalfactors.com
+  - osim.ca
+  - pleasurechest.com.au
+  - proshop.ae
+  - rockywoods.com
+  - roshcookwares.in
+  - sagex.life
+  - sahidukan.in
+  - shopabetteryou.com
+  - silverskin.it
+  - skullcandy.ca
+  - sportstop.com
+  - theseepcompany.com
+  - usfabricshop.com
+  - vionine.com
+  - westfeldberlin.com
+  - whitestone-gallery.com
+- 9 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - brantano.co.uk
+  - chemmarkt.de
+  - classicwhimsy.com
+  - gute-garne.de
+  - magicpaint.it
+  - mintra.eg
+  - myrollerstone.com
+  - smiffys.com
+  - teachabags.com
+- minus33.com: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+- horze.de: `search_shop_policies_and_faqs`
+
+Changed:
+
+- etsy.com: added `listCollections`
+- suspire.in: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+
+Removed:
+
+- 42 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - 7artisans.store
+  - aquaherbals.in
+  - artoftheroot.com
+  - bondandmason.com
+  - brikum.com
+  - complyfoam.com
+  - decathlon.cr
+  - ekadoya.com
+  - haymespaint.com.au
+  - hebronnutrition.com
+  - hellwoodoutfitters.com
+  - hexagona.com
+  - jbextension.com
+  - marcanthonyonline.com
+  - matrixwarehouse.co.za
+  - medishop.pk
+  - monportlaser.com
+  - pakar.com
+  - parts4engines.com
+  - pequignet.com
+  - pompea.com
+  - quandify.com
+  - scentira.in
+  - selecteyewear.com
+  - silvergoblin.cards
+  - skechers.co.il
+  - skinkraft.com
+  - sprattfireplaces.ie
+  - startsafety.uk
+  - staticnails.com
+  - subispeed.com
+  - tamex.mx
+  - the-rugs.com
+  - thecustomfy.com
+  - thehealthinstitute.com
+  - theodderside.com
+  - tptoys.com
+  - uhren4you.de
+  - veyesbeauty.com
+  - vinniesfinds.com.au
+  - xcvi.com
+  - yepposoonsoo.se
+- 9 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - aerre.co
+  - businessandpleasureco.com
+  - costanova.com
+  - greekroots.shop
+  - kantocards.com
+  - mihyar.com
+  - nextadventure.net
+  - secretimport.com
+  - thecombatcompany.com
+- sevbit.com: `attachment_create_attachment`, `attachment_delete_attachment`, `attachment_get_attachment`, `attachment_list_attachments`, `auth_get_current_user`, `memo_create_memo`, `memo_create_memo_comment`, `memo_delete_memo`, `memo_delete_memo_reaction`, `memo_get_memo`, `memo_list_memo_attachments`, `memo_list_memo_comments`, `memo_list_memo_reactions`, `memo_list_memo_relations`, `memo_list_memos`, `memo_set_memo_attachments`, `memo_set_memo_relations`, `memo_update_memo`, `memo_upsert_memo_reaction`, `shortcut_list_shortcuts`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.92.0 (2026-12-10)
 
 **Websites**

@@ -1,5 +1,5 @@
 {
-  "version": "7f520b841143eb399673b9200bf6f589b273d4b5320d83474dfe4a8a4ac0d1cb",
+  "version": "c051077d08dd7b833a41cee562801747ef1f97eb00fb7eda090b7a038b9cfa50",
   "units": {
     "address_validation": {
       "defs": {
@@ -74110,6 +74110,24 @@
             "optional": true
           }
         ],
+        "listCollections": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "listFavoriteShops": [
           {
             "name": "opts",
@@ -74388,28 +74406,29 @@
         ]
       },
       "digests": {
-        "search": "e06db7dcff804e1e",
-        "getListing": "1f1fae898b78ad59",
-        "listListingReviews": "2036773e5ec7aa3f",
-        "getShop": "3fc7dae1a18cde43",
-        "listShopListings": "15c7cdb916f56044",
-        "getCart": "70e7f2a7443c54cc",
-        "listPurchases": "8d12a472570f98ba",
-        "getPurchase": "6079656d0a132471",
-        "listFavoriteItems": "649674953b0186a7",
-        "listFavoriteShops": "8165e3b1164132a4",
-        "listShopSoldItems": "351229b8d0f64ec1",
-        "listShopReviews": "5b8cac10bcbae4af",
-        "searchShops": "8488d14ac2a07d84",
-        "getUserProfile": "d80cf650d9e5d33e",
-        "listEditorsPicks": "3db7f2ef92914f6b",
-        "findRegistry": "267874cd0c0ce864",
-        "getRegistry": "70813994d101566f",
-        "listCategories": "689ed3d145d6a961",
-        "browseCategory": "7c4399c173adf5bb",
-        "suggestSearches": "88574fec88b455d9",
-        "listTrendingSearches": "2fc26300201efac2",
-        "estimateShipping": "456b310367f31533"
+        "search": "c39c49df47f68d06",
+        "getListing": "cc3f3c7090982051",
+        "listListingReviews": "ce7436878dd115ab",
+        "getShop": "713ffe3bafc580cb",
+        "listShopListings": "4dfe2c778727ce22",
+        "getCart": "45e4dfe5f21a7899",
+        "listPurchases": "7c2b4be99c9cfa7c",
+        "getPurchase": "fc1f174a052bcee1",
+        "listFavoriteItems": "c5cb00b4b0b7e0bf",
+        "listCollections": "4c3101acb90b64e4",
+        "listFavoriteShops": "dd574ea58a108744",
+        "listShopSoldItems": "f3e80ef4a66f83e3",
+        "listShopReviews": "293a8bef67340f8c",
+        "searchShops": "c380a8a69d6cb82d",
+        "getUserProfile": "18d9bbac4fba4b24",
+        "listEditorsPicks": "b52fac02768970e9",
+        "findRegistry": "6d542a804421ab2a",
+        "getRegistry": "22a50316cf0ec1e4",
+        "listCategories": "5a2ff217151b1bca",
+        "browseCategory": "7b9b77ac78a24fdd",
+        "suggestSearches": "ad3662022f9426a0",
+        "listTrendingSearches": "c4dec078a3667649",
+        "estimateShipping": "e417395872003498"
       }
     },
     "providers.evag": {
@@ -240819,26 +240838,26 @@
         ]
       },
       "digests": {
-        "search": "53759763485415ed",
-        "getBusiness": "40b8db21f7d8e30c",
-        "searchNearby": "85cfb0bdd14dd76a",
-        "suggest": "b0dd61faf562fd97",
-        "getReviews": "18ce639e0ba68c53",
-        "getMenu": "eb3ea862a872b66f",
-        "getPhotos": "bfbd3e76a35128c2",
-        "getQuestions": "51f3bc2868c4519f",
-        "getUser": "778f2b89281ebf44",
-        "getCollection": "6cc481365b7c0dcc",
-        "getReservationAvailability": "7506e8dc972f48d6",
-        "getWaitlist": "819f23baf73eea95",
-        "searchEvents": "8cb8a2b954c6e456",
-        "listCategories": "cb9148982cd6defa",
-        "getOwnProfile": "395f72dccefe38ae",
-        "getCollections": "27e53df7fdac38f1",
-        "getMessages": "2a6d4ed1ff75b955",
-        "saveBusiness": "3c68a8648d0a280c",
-        "addToCollection": "66729d2dee04003b",
-        "getBookmarks": "bbf2993520d61427"
+        "search": "aa23e6c7c6fbd8c9",
+        "getBusiness": "803dd21b8bda4d4b",
+        "searchNearby": "c6ee798b99b1d183",
+        "suggest": "61fe0668b3a74eee",
+        "getReviews": "545c18c98570cbec",
+        "getMenu": "5cfbce69be70c541",
+        "getPhotos": "ea16da2fa34c6dec",
+        "getQuestions": "9b04fd3c13f2f394",
+        "getUser": "480df07a3a717b04",
+        "getCollection": "0c0e3ef240582f09",
+        "getReservationAvailability": "2cdfb10e24bc3049",
+        "getWaitlist": "e532857084ba0979",
+        "searchEvents": "e67f19faf21df8a4",
+        "listCategories": "5a028adaa9d91f81",
+        "getOwnProfile": "e19ddfb08a08de32",
+        "getCollections": "df155deb3c1ac459",
+        "getMessages": "3f3895f164fb2abc",
+        "saveBusiness": "d51c8701bf280c17",
+        "addToCollection": "a1352a132e72a0d2",
+        "getBookmarks": "f988c04cd78fa099"
       }
     },
     "providers.yogatreecollective": {

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 7f520b841143eb399673b9200bf6f589b273d4b5320d83474dfe4a8a4ac0d1cb
-// 103 capabilities, 1137 providers, 7222 typed functions, 20 refused.
+// Manifest version: c051077d08dd7b833a41cee562801747ef1f97eb00fb7eda090b7a038b9cfa50
+// 103 capabilities, 1137 providers, 7223 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -54444,6 +54444,11 @@ interface EtsyFavoriteShops {
   url: string;
 }
 
+interface EtsyCollections {
+  collections: { name: string; itemCount: number | null; url: string }[];
+  url: string;
+}
+
 interface EtsyUserProfile {
   username: string;
   displayName: string;
@@ -54616,6 +54621,13 @@ interface EtsyShippingEstimate {
      * sign-in; a signed-out session is refused, never read as an empty favorites list.
      */
     listFavoriteItems(opts?: ConnectionOption): Promise<EtsyFavoriteItems>;
+
+    /**
+     * The signed-in caller's Etsy collections (the named lists they save favorites into) — name,
+     * item count and URL. Needs the caller's Etsy sign-in; a signed-out session is refused, never
+     * read as no collections.
+     */
+    listCollections(opts?: ConnectionOption): Promise<EtsyCollections>;
 
     /**
      * The shops the signed-in caller has favorited. Needs the caller's Etsy sign-in; a signed-out
@@ -166720,7 +166732,7 @@ interface YelpNearbyArgs {
   term?: string; // e.g. "coffee" — Yelp's own find_desc
   sortBy?: "distance" | "best_match"; // default "distance", or "best_match" when a term is given. "distance" returns the businesses Yelp itself lists for that distance (the square its own Distance filter searches, about 0.68 of the radius each side), each page sorted nearest first; offset pages through Yelp's own positions
   limit?: number; // default 10, clamped to [1, 20] (20 reads two Yelp pages together)
-  offset?: number; // pass nextOffset for the next page. Yelp reorders its list a little between calls, so a later page can repeat a few rows of an earlier one (measured 5 of 60 over 3 pages): dedupe by id
+  offset?: number; // pass nextOffset for the next page. Yelp reorders its list a little between calls, so a later page can repeat a few rows of an earlier one (measured 5-11 of 60 over 3 pages): dedupe by id. Yelp lists at most 240 positions, so an offset of 240 or more answers an empty page. Several categories (or food, searched as its subcategories) answer offset 0 only: page each category with its own call
   details?: boolean; // default true. false answers faster (~1 s) from Yelp's search alone: rows keep id, name, categories (alias + title), coordinates, distance, rating, reviewCount, city and photo, with null phone and street address. Only the rare browser fallback also leaves coordinates and distance null
 }
 
