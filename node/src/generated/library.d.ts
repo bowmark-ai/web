@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 736b5fdf0030b2c313b5c82be521782744720483771c4dca4c53084bfbbc5a5e
-// 103 capabilities, 1137 providers, 7224 typed functions, 20 refused.
+// Manifest version: e1434c0388bf53ccf57ebe12499fc54308168a21bcef67d7446194c835694f07
+// 103 capabilities, 1139 providers, 7231 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -59364,6 +59364,103 @@ interface FieldstonehomesCheckoutHandoff {
   }
 }
 
+declare namespace BowmarkProvider_findagrave {
+  // ── Find a Grave — the unit's own declarations, verbatim ──
+interface FindAGraveMemorialRow {
+  memorialId: string;
+  name: string;
+  url: string;
+  lifespan: string | null; // birth – death as the site prints it; null when unknown
+  cemetery: string | null;
+  cemeteryId: string | null; // pass to getCemetery
+  cemeteryUrl: string | null;
+  location: string | null; // cemetery place
+  photoUrl: string | null;
+}
+
+interface FindAGraveSearchResult {
+  total: number | null; // matching records across all pages
+  page: number;
+  searchUrl: string;
+  results: FindAGraveMemorialRow[]; // up to 20 per page
+}
+
+interface FindAGraveRelative {
+  relation: string;
+  memorialId: string;
+  name: string;
+  url: string;
+  birthYear: string | null;
+  deathYear: string | null;
+}
+
+interface FindAGraveMemorial {
+  memorialId: string;
+  url: string;
+  name: string;
+  birthDate: string | null;
+  birthPlace: string | null;
+  deathDate: string | null;
+  deathPlace: string | null;
+  cemetery: string | null;
+  cemeteryId: string | null;
+  cemeteryUrl: string | null;
+  cemeteryLocation: string | null;
+  plot: string | null;
+  bio: string | null; // biography text, up to 20000 characters
+  famous: boolean;
+  veteran: boolean;
+  photoUrl: string | null;
+  family: FindAGraveRelative[]; // linked family memorials; empty when none are linked
+}
+
+interface FindAGraveCemetery {
+  cemeteryId: string;
+  url: string;
+  name: string;
+  locality: string | null;
+  region: string | null;
+  country: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  memorialCount: number | null;
+  photographedPercent: number | null;
+  description: string | null;
+  memorialSearchUrl: string;
+}
+
+interface FindAGraveRef {
+  id?: string; // numeric id
+  url?: string; // findagrave.com page url
+}
+
+  /**
+   * Find a Grave (findagrave.com): search grave and memorial records by name, read a memorial
+   * (dates, burial place, bio, family) and a cemetery.
+   */
+  interface Unit {
+    /**
+     * Searches Find a Grave's memorial (grave) records by a person's first and last name,
+     * optionally narrowed by birth year, death year, famous-only or one cemetery: name, lifespan,
+     * cemetery, place and memorial id per row, 20 rows per page, plus the total matching count.
+     */
+    searchMemorials(args: {firstName?: string, middleName?: string, lastName?: string /* firstName or lastName is required */, birthYear?: number /* exact year */, deathYear?: number /* exact year */, famous?: boolean /* famous memorials only */, cemeteryId?: string /* search inside one cemetery */, page?: number /* 1-based, 20 rows per page */}): Promise<FindAGraveSearchResult>;
+
+    /**
+     * Reads one Find a Grave memorial: name, birth and death date and place, burial cemetery and
+     * plot, biography, famous/veteran flags, photo and linked family members (parents, spouse,
+     * siblings, children).
+     */
+    getMemorial(ref: FindAGraveRef): Promise<FindAGraveMemorial>;
+
+    /**
+     * Reads one Find a Grave cemetery: name, locality, region, country, GPS coordinates, number of
+     * memorials, percent photographed and description.
+     */
+    getCemetery(ref: FindAGraveRef): Promise<FindAGraveCemetery>;
+  }
+}
+
 declare namespace BowmarkProvider_finders {
   // ── Finders Keepers — the unit's own declarations, verbatim ──
 type FindersStatus = "available" | "let_agreed" | "let" | "not_found";
@@ -75224,6 +75321,20 @@ interface HomeDepotCart {
   cartUrl: "https://www.homedepot.com/cart";
 }
 
+interface HomeDepotAddToCartArgs {
+  itemId: string; // The numeric item id, e.g. "204279858".
+}
+
+interface HomeDepotAddedCart {
+  itemId: string;
+  itemCount: number;
+  items: { brand: string | null; name: string }[];
+  subtotal: number | null; // Pre-savings subtotal.
+  total: number | null; // The cart's Total line, after savings.
+  currency: "USD";
+  cartUrl: "https://www.homedepot.com/cart";
+}
+
 interface HomeDepotStoreAvailabilityArgs {
   itemId: string; // The numeric item id, e.g. "100672804".
   storeId: string; // The four-digit Home Depot store id, e.g. "3646".
@@ -75247,6 +75358,12 @@ interface HomeDepotStoreAvailability {
    * guest cart, and the signed-in account's orders and lists.
    */
   interface Unit {
+    /**
+     * Adds one item to a fresh guest cart in a Kernel browser and returns the cart it then reads:
+     * brand, name, item count, subtotal and total. Never opens checkout.
+     */
+    addToCart(args: HomeDepotAddToCartArgs): Promise<HomeDepotAddedCart>;
+
     /**
      * Reads Home Depot's guest cart when it is empty. A populated cart is refused until its
      * rendered layout has been measured.
@@ -145746,6 +145863,91 @@ interface TherabodyRecommendation {
      * already returns — the divide is what the function does with the data, not how it gets there.
      */
     recommendTheragun(criteria: {audience?: string, features?: string[], inStockOnly?: boolean}): Promise<TherabodyRecommendation>;
+  }
+}
+
+declare namespace BowmarkProvider_therealreal {
+  // ── The RealReal — the unit's own declarations, verbatim ──
+interface TrrItem {
+  id: string;
+  sku: string | null;
+  name: string;
+  designer: string | null;
+  price: number | null; // USD, the current sale price
+  priceFormatted: string | null;
+  msrp: number | null; // USD, the original retail price, when known
+  availability: string | null; // "AVAILABLE", "SOLD", …
+  condition: string | null; // "Excellent", "Very Good", "Fair", …
+  url: string; // pass to getProduct
+  image: string | null;
+}
+
+interface TrrResults {
+  total: number | null; // matching items on the site
+  items: TrrItem[]; // up to 120 per page
+  nextCursor: string | null; // pass as `cursor` for the next page
+  url: string;
+}
+
+interface TrrProduct {
+  id: string;
+  sku: string | null;
+  name: string;
+  designer: string | null;
+  price: number | null; // USD, the current sale price
+  priceFormatted: string | null;
+  msrp: number | null; // USD, the original retail price, when known
+  availability: string | null; // "AVAILABLE", "SOLD", …
+  condition: string | null; // "Excellent", "Very Good", "Fair", …
+  url: string; // pass to getProduct
+  designerSlug: string | null; // pass to browse({ designer })
+  category: string | null;
+  categories: string[]; // taxon paths, e.g. "women/handbags" — pass to browse({ category })
+  description: string | null;
+  attributes: Record<string, string[]>; // Color, Material, Condition notes, …
+  measurements: Record<string, string[]>;
+  images: string[];
+  returnable: boolean | null;
+  returnPolicy: string | null;
+}
+
+interface TrrSearchArgs {
+  query: string;
+  sort?: "newest" | "price_asc" | "price_desc"; // default "newest"
+  cursor?: string; // nextCursor from the previous page
+  limit?: number; // 1-120
+}
+
+interface TrrBrowseArgs {
+  designer?: string; // designer slug, e.g. "chanel", "saint-laurent"
+  category?: string; // taxon path, e.g. "women/handbags", "men/shoes"
+  sort?: "newest" | "price_asc" | "price_desc"; // default "newest"
+  cursor?: string;
+  limit?: number; // 1-120
+}
+
+  /**
+   * The RealReal luxury consignment: search authenticated pre-owned designer items, browse by
+   * designer or category, and read one item's price, condition and details.
+   */
+  interface Unit {
+    /**
+     * Keyword search of The RealReal's pre-owned luxury listings (e.g. 'chanel flap bag'), with
+     * price, designer, condition and a cursor for the next page.
+     */
+    search(args: TrrSearchArgs): Promise<TrrResults>;
+
+    /**
+     * Lists The RealReal items for a designer (e.g. 'chanel') and/or a category path (e.g.
+     * 'women/handbags'), sortable by price or newest.
+     */
+    browse(args: TrrBrowseArgs): Promise<TrrResults>;
+
+    /**
+     * One The RealReal item by its url: price, MSRP, condition, availability, description,
+     * attributes, measurements, images and return policy.
+     */
+    getProduct(url: string): Promise<TrrProduct | null>;
   }
 }
 
@@ -644828,6 +645030,7 @@ interface BowmarkProviders {
   ferguson: BowmarkProvider_ferguson.Unit;
   fidelity: BowmarkProvider_fidelity.Unit;
   fieldstonehomes: BowmarkProvider_fieldstonehomes.Unit;
+  findagrave: BowmarkProvider_findagrave.Unit;
   finders: BowmarkProvider_finders.Unit;
   findmcp_app: BowmarkProvider_findmcp_app.Unit;
   firstamericahomes: BowmarkProvider_firstamericahomes.Unit;
@@ -645413,6 +645616,7 @@ interface BowmarkProviders {
   thepioneerwoman: BowmarkProvider_thepioneerwoman.Unit;
   thepointsguy: BowmarkProvider_thepointsguy.Unit;
   therabody: BowmarkProvider_therabody.Unit;
+  therealreal: BowmarkProvider_therealreal.Unit;
   theregister: BowmarkProvider_theregister.Unit;
   therowhouse: BowmarkProvider_therowhouse.Unit;
   thestowcompany: BowmarkProvider_thestowcompany.Unit;

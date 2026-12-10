@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 736b5fdf0030b2c313b5c82be521782744720483771c4dca4c53084bfbbc5a5e
-// 7196 checked, 20 unchecked.
+// Manifest version: e1434c0388bf53ccf57ebe12499fc54308168a21bcef67d7446194c835694f07
+// 7203 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "736b5fdf0030b2c313b5c82be521782744720483771c4dca4c53084bfbbc5a5e",
+  "version": "e1434c0388bf53ccf57ebe12499fc54308168a21bcef67d7446194c835694f07",
   "units": {
     "address_validation": {
       "defs": {
@@ -82381,6 +82381,123 @@ export const VALIDATORS: ValidatorTable = {
         "prepareAppointment": "ea320c45ac543ae5"
       }
     },
+    "providers.findagrave": {
+      "defs": {
+        "FindAGraveRef": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchMemorials": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "firstName",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "middleName",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "lastName",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "birthYear",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "deathYear",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "famous",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "cemeteryId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getMemorial": [
+          {
+            "name": "ref",
+            "schema": {
+              "k": "ref",
+              "name": "FindAGraveRef"
+            },
+            "optional": false
+          }
+        ],
+        "getCemetery": [
+          {
+            "name": "ref",
+            "schema": {
+              "k": "ref",
+              "name": "FindAGraveRef"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchMemorials": "e8b8e107c2d7abc9",
+        "getMemorial": "de4e881df28d270c",
+        "getCemetery": "d3d14507a09042dc"
+      }
+    },
     "providers.finders": {
       "defs": {
         "FindersSearchArgs": {
@@ -103333,6 +103450,18 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.homedepot": {
       "defs": {
+        "HomeDepotAddToCartArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "itemId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "HomeDepotGetProductArgs": {
           "k": "object",
           "props": [
@@ -103392,6 +103521,16 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "addToCart": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HomeDepotAddToCartArgs"
+            },
+            "optional": false
+          }
+        ],
         "getCart": [],
         "getProduct": [
           {
@@ -103425,10 +103564,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getCart": "7033027de5686af9",
-        "getProduct": "487e424b622500d2",
-        "getStoreAvailability": "f6c3a13645ac9351",
-        "searchProducts": "8c25c337438af6a1"
+        "addToCart": "9c8d67bcd0fe15a9",
+        "getCart": "a7b6802fb11bf093",
+        "getProduct": "acf0e629ec5240b0",
+        "getStoreAvailability": "6b722608cc2c57ef",
+        "searchProducts": "3559b8d6499dbd1e"
       }
     },
     "providers.hottopic": {
@@ -208990,6 +209130,147 @@ export const VALIDATORS: ValidatorTable = {
         "listTheragunProducts": "3cdabe4249b36921",
         "getTheragunProduct": "6569539ce35bce9c",
         "recommendTheragun": "3a71a63ea39f306e"
+      }
+    },
+    "providers.therealreal": {
+      "defs": {
+        "TrrBrowseArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "designer",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_asc"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_desc"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "cursor",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "TrrSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_asc"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_desc"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "cursor",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TrrSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "browse": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TrrBrowseArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "92753a64bc3f726a",
+        "browse": "2acc2d7b6e2a782a",
+        "getProduct": "0147ef2ae7fc7845"
       }
     },
     "providers.theregister": {

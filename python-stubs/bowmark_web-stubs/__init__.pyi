@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 736b5fdf0030b2c313b5c82be521782744720483771c4dca4c53084bfbbc5a5e
-# 103 capabilities, 1137 providers, 7196 typed functions, 20 refused.
+# Manifest version: e1434c0388bf53ccf57ebe12499fc54308168a21bcef67d7446194c835694f07
+# 103 capabilities, 1139 providers, 7203 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -39186,6 +39186,78 @@ class Prv_fieldstonehomes_FieldstonehomesCheckoutHandoff_Out_summary_u0_Out_item
     url: NotRequired[str]
     id: NotRequired[str]
 
+class Prv_findagrave_searchMemorials_args_In(TypedDict):
+    firstName: NotRequired[str]
+    middleName: NotRequired[str]
+    lastName: NotRequired[str]
+    birthYear: NotRequired[float]
+    deathYear: NotRequired[float]
+    famous: NotRequired[bool]
+    cemeteryId: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_findagrave_FindAGraveSearchResult_Out(TypedDict):
+    total: float | None
+    page: float
+    searchUrl: str
+    results: list[Prv_findagrave_FindAGraveMemorialRow_Out]
+
+class Prv_findagrave_FindAGraveMemorialRow_Out(TypedDict):
+    memorialId: str
+    name: str
+    url: str
+    lifespan: str | None
+    cemetery: str | None
+    cemeteryId: str | None
+    cemeteryUrl: str | None
+    location: str | None
+    photoUrl: str | None
+
+class Prv_findagrave_FindAGraveRef_In(TypedDict):
+    id: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_findagrave_FindAGraveMemorial_Out(TypedDict):
+    memorialId: str
+    url: str
+    name: str
+    birthDate: str | None
+    birthPlace: str | None
+    deathDate: str | None
+    deathPlace: str | None
+    cemetery: str | None
+    cemeteryId: str | None
+    cemeteryUrl: str | None
+    cemeteryLocation: str | None
+    plot: str | None
+    bio: str | None
+    famous: bool
+    veteran: bool
+    photoUrl: str | None
+    family: list[Prv_findagrave_FindAGraveRelative_Out]
+
+class Prv_findagrave_FindAGraveRelative_Out(TypedDict):
+    relation: str
+    memorialId: str
+    name: str
+    url: str
+    birthYear: str | None
+    deathYear: str | None
+
+class Prv_findagrave_FindAGraveCemetery_Out(TypedDict):
+    cemeteryId: str
+    url: str
+    name: str
+    locality: str | None
+    region: str | None
+    country: str | None
+    latitude: float | None
+    longitude: float | None
+    memorialCount: float | None
+    photographedPercent: float | None
+    description: str | None
+    memorialSearchUrl: str
+
 class Prv_finders_FindersListing_Out(TypedDict):
     propertyNumber: str
     url: str
@@ -48968,6 +49040,22 @@ class Prv_homebay_HomebayProjectDetail_Out(TypedDict):
     text: str
     url: str
     apartmentsUrl: str
+
+class Prv_homedepot_HomeDepotAddToCartArgs_In(TypedDict):
+    itemId: str
+
+class Prv_homedepot_HomeDepotAddedCart_Out(TypedDict):
+    itemId: str
+    itemCount: float
+    items: list[Prv_homedepot_HomeDepotAddedCart_Out_items_item_Out]
+    subtotal: float | None
+    total: float | None
+    currency: Literal["USD"]
+    cartUrl: Literal["https://www.homedepot.com/cart"]
+
+class Prv_homedepot_HomeDepotAddedCart_Out_items_item_Out(TypedDict):
+    brand: str | None
+    name: str
 
 class Prv_homedepot_HomeDepotCart_Out(TypedDict):
     items: tuple[()]
@@ -96472,6 +96560,59 @@ class Prv_therabody_TherabodyRecommendation_Out(TypedDict):
     products: list[Prv_therabody_TherabodyProduct_Out]
     warnings: list[str]
 
+class Prv_therealreal_TrrSearchArgs_In(TypedDict):
+    query: str
+    sort: NotRequired[Literal["newest"] | Literal["price_asc"] | Literal["price_desc"]]
+    cursor: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_therealreal_TrrResults_Out(TypedDict):
+    total: float | None
+    items: list[Prv_therealreal_TrrItem_Out]
+    nextCursor: str | None
+    url: str
+
+class Prv_therealreal_TrrItem_Out(TypedDict):
+    id: str
+    sku: str | None
+    name: str
+    designer: str | None
+    price: float | None
+    priceFormatted: str | None
+    msrp: float | None
+    availability: str | None
+    condition: str | None
+    url: str
+    image: str | None
+
+class Prv_therealreal_TrrBrowseArgs_In(TypedDict):
+    designer: NotRequired[str]
+    category: NotRequired[str]
+    sort: NotRequired[Literal["newest"] | Literal["price_asc"] | Literal["price_desc"]]
+    cursor: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_therealreal_TrrProduct_Out(TypedDict):
+    id: str
+    sku: str | None
+    name: str
+    designer: str | None
+    price: float | None
+    priceFormatted: str | None
+    msrp: float | None
+    availability: str | None
+    condition: str | None
+    url: str
+    designerSlug: str | None
+    category: str | None
+    categories: list[str]
+    description: str | None
+    attributes: Mapping[str, list[str]]
+    measurements: Mapping[str, list[str]]
+    images: list[str]
+    returnable: bool | None
+    returnPolicy: str | None
+
 class Prv_theregister_ListLatestArticlesArgs_In(TypedDict):
     section: NotRequired[str]
 
@@ -132420,6 +132561,29 @@ class Prv_fieldstonehomes(Protocol):
         handoff values. Never submits the POST.
         """
 
+class Prv_findagrave(Protocol):
+    """Find a Grave (findagrave.com): search grave and memorial records by name, read a
+    memorial (dates, burial place, bio, family) and a cemetery.
+    """
+
+    async def searchMemorials(self, args: Prv_findagrave_searchMemorials_args_In, /) -> Prv_findagrave_FindAGraveSearchResult_Out:
+        """Searches Find a Grave's memorial (grave) records by a person's first and last name,
+        optionally narrowed by birth year, death year, famous-only or one cemetery: name,
+        lifespan, cemetery, place and memorial id per row, 20 rows per page, plus the total
+        matching count.
+        """
+
+    async def getMemorial(self, ref: Prv_findagrave_FindAGraveRef_In, /) -> Prv_findagrave_FindAGraveMemorial_Out:
+        """Reads one Find a Grave memorial: name, birth and death date and place, burial cemetery
+        and plot, biography, famous/veteran flags, photo and linked family members (parents,
+        spouse, siblings, children).
+        """
+
+    async def getCemetery(self, ref: Prv_findagrave_FindAGraveRef_In, /) -> Prv_findagrave_FindAGraveCemetery_Out:
+        """Reads one Find a Grave cemetery: name, locality, region, country, GPS coordinates,
+        number of memorials, percent photographed and description.
+        """
+
 class Prv_finders(Protocol):
     """Oxford lettings from Finders Keepers (finders.co.uk), incl. student and shared houses:
     browse what is to let, then read one letting in full — rent, deposit, bedrooms,
@@ -137861,6 +138025,11 @@ class Prv_homedepot(Protocol):
     """The Home Depot: product search, product details and reviews, store stock and
     fulfillment, guest cart, and the signed-in account's orders and lists.
     """
+
+    async def addToCart(self, args: Prv_homedepot_HomeDepotAddToCartArgs_In, /) -> Prv_homedepot_HomeDepotAddedCart_Out:
+        """Adds one item to a fresh guest cart in a Kernel browser and returns the cart it then
+        reads: brand, name, item count, subtotal and total. Never opens checkout.
+        """
 
     async def getCart(self, /) -> Prv_homedepot_HomeDepotCart_Out:
         """Reads Home Depot's guest cart when it is empty. A populated cart is refused until its
@@ -160411,6 +160580,26 @@ class Prv_therabody(Protocol):
         data, not how it gets there.
         """
 
+class Prv_therealreal(Protocol):
+    """The RealReal luxury consignment: search authenticated pre-owned designer items, browse
+    by designer or category, and read one item's price, condition and details.
+    """
+
+    async def search(self, args: Prv_therealreal_TrrSearchArgs_In, /) -> Prv_therealreal_TrrResults_Out:
+        """Keyword search of The RealReal's pre-owned luxury listings (e.g. 'chanel flap bag'),
+        with price, designer, condition and a cursor for the next page.
+        """
+
+    async def browse(self, args: Prv_therealreal_TrrBrowseArgs_In, /) -> Prv_therealreal_TrrResults_Out:
+        """Lists The RealReal items for a designer (e.g. 'chanel') and/or a category path (e.g.
+        'women/handbags'), sortable by price or newest.
+        """
+
+    async def getProduct(self, url: str, /) -> Prv_therealreal_TrrProduct_Out | None:
+        """One The RealReal item by its url: price, MSRP, condition, availability, description,
+        attributes, measurements, images and return policy.
+        """
+
 class Prv_theregister(Protocol):
     """Read The Register (theregister.com) tech news: list the latest articles, or read one
     article's full text by URL.
@@ -169221,6 +169410,7 @@ class BowmarkProviders(Protocol):
     ferguson: Prv_ferguson
     fidelity: Prv_fidelity
     fieldstonehomes: Prv_fieldstonehomes
+    findagrave: Prv_findagrave
     finders: Prv_finders
     findmcp_app: Prv_findmcp_app
     firstamericahomes: Prv_firstamericahomes
@@ -169806,6 +169996,7 @@ class BowmarkProviders(Protocol):
     thepioneerwoman: Prv_thepioneerwoman
     thepointsguy: Prv_thepointsguy
     therabody: Prv_therabody
+    therealreal: Prv_therealreal
     theregister: Prv_theregister
     therowhouse: Prv_therowhouse
     thestowcompany: Prv_thestowcompany
