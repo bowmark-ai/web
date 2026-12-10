@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 46702083926e0430442898366732e38921915d1d86dd099769eb57cb2e88fe90
-// 103 capabilities, 1140 providers, 7232 typed functions, 20 refused.
+// Manifest version: f028e46ffc3c2492e3f8b182e8a5cc80cc70b0cc32014c9d8029d05f766e3ad3
+// 103 capabilities, 1142 providers, 7239 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -44794,6 +44794,113 @@ interface DcMedicaidProviderSearch {
      * patients, paged (`page`, `pageSize` up to 100; the site caps a search at 500 matches).
      */
     searchProviders(args: DcMedicaidSearchArgs): Promise<DcMedicaidProviderSearch>;
+  }
+}
+
+declare namespace BowmarkProvider_dcregs {
+  // ── DCRegs — the unit's own declarations, verbatim ──
+interface DcmrTitle {
+  title: string; // Title number, e.g. "29". Titles 11 and 12 appear twice (two editions).
+  heading: string; // e.g. "PUBLIC WELFARE".
+}
+
+interface DcmrTitleList {
+  titles: DcmrTitle[];
+}
+
+interface DcmrChapter {
+  chapter: string; // title-chapter, e.g. "29-9" or "10-A1".
+  heading: string;
+}
+
+interface DcmrChapterList {
+  title: string;
+  chapters: DcmrChapter[];
+  warnings: string[];
+}
+
+interface DcmrSectionRow {
+  section: string; // title-section, e.g. "29-997"; pass to getSection.
+  heading: string;
+  effectiveDate: string | null; // As the site prints it, e.g. "9/30/2022".
+  textUrl: string | null; // The site's Word (.doc) download of the adopted text.
+}
+
+interface DcmrSectionList {
+  chapter: string;
+  sections: DcmrSectionRow[];
+}
+
+interface DcmrRulemaking {
+  noticeId: string; // e.g. "N127323" (a DCR notice) or "R0052171" (the adopted rule).
+  category: string; // e.g. "Final Rulemaking", "Adopted Rule".
+  heading: string;
+  date: string | null;
+  registerIssue: string | null; // D.C. Register issue, e.g. "Vol 69/39".
+}
+
+interface DcmrSection {
+  citation: string; // e.g. "29 DCMR § 997".
+  section: string;
+  heading: string;
+  title: string | null; // e.g. "29 PUBLIC WELFARE".
+  chapter: string | null; // e.g. "29-9 MEDICAID PROGRAM".
+  effectiveDate: string | null;
+  authority: string | null;
+  source: string | null; // The rulemakings the text was published in.
+  editorsNote: string | null;
+  rulemakingHistory: DcmrRulemaking[];
+  url: string;
+  textUrl: string | null;
+  paragraphs: string[]; // The adopted text, one paragraph per entry, this page only.
+  totalParagraphs: number;
+  offset: number;
+  nextOffset: number | null; // Pass back as offset for the next page; null at the end.
+  warnings: string[];
+}
+
+interface DcmrTitleArgs {
+  title: string; // DCMR title number, e.g. "29".
+}
+
+interface DcmrChapterArgs {
+  chapter: string; // title-chapter, e.g. "29-9".
+}
+
+interface DcmrSectionArgs {
+  section: string; // title-section, e.g. "29-997" for 29 DCMR § 997 (a whole section, not 997.1). "29 DCMR 997" also works.
+  offset?: number; // First paragraph to return. Default 0.
+  limit?: number; // Paragraphs per call, 1-2000. Default 400.
+}
+
+  /**
+   * DCRegs (dcregs.dc.gov), the District of Columbia Municipal Regulations (DCMR). Browse titles
+   * -> chapters -> sections and read a section's adopted text with its effective date,
+   * authority, source and rulemaking history.
+   */
+  interface Unit {
+    /**
+     * The adopted text of one section of the D.C. Municipal Regulations (DCMR) from dcregs.dc.gov,
+     * e.g. { section: "29-997" }. Returns the citation, heading, title, chapter, effective date,
+     * authority, source, editor's note, the rulemaking history (DCR notices) and the text as
+     * paragraphs, paged with offset/limit/nextOffset.
+     */
+    getSection(args: DcmrSectionArgs): Promise<DcmrSection>;
+
+    /** The chapters of one DCMR title, e.g. { title: "29" } -> 29-1 … 29-9 MEDICAID PROGRAM …. */
+    listChapters(args: DcmrTitleArgs): Promise<DcmrChapterList>;
+
+    /**
+     * The sections of one DCMR chapter, e.g. { chapter: "29-9" }, with heading, effective date and
+     * the link to the adopted text.
+     */
+    listSections(args: DcmrChapterArgs): Promise<DcmrSectionList>;
+
+    /**
+     * Every title of the D.C. Municipal Regulations (DCMR), number and heading. Start here to
+     * browse.
+     */
+    listTitles(): Promise<DcmrTitleList>;
   }
 }
 
@@ -103588,6 +103695,73 @@ interface SearchResult {
 
     /** Read an NBC News journalist's page: name, title, bio, photo and profile links. */
     getAuthor(args: GetAuthorArgs): Promise<Author>;
+  }
+}
+
+declare namespace BowmarkProvider_nbcsports {
+  // ── NBC Sports — the unit's own declarations, verbatim ──
+interface NbcSportsCard {
+  title: string;
+  url: string; // an articles url goes to getArticle
+  kind: string; // article, video, team, player or section
+  summary?: string;
+}
+
+interface NbcSportsCardList {
+  total: number;
+  items: NbcSportsCard[];
+}
+
+interface NbcSportsSearchArgs {
+  query: string;
+  limit?: number; // at most this many rows (default 20, max 100)
+}
+
+interface NbcSportsSearchResult {
+  query: string;
+  total: number;
+  items: NbcSportsCard[];
+}
+
+interface NbcSportsListSectionArgs {
+  section: string; // a section path: "nfl", "nba", "college-football", "soccer/premier-league"
+  limit?: number; // at most this many articles (default 30, max 100)
+}
+
+interface NbcSportsSectionResult {
+  section: string;
+  total: number;
+  items: NbcSportsCard[];
+}
+
+interface NbcSportsGetArticleArgs {
+  url: string; // an https://www.nbcsports.com/<sport>/news/<slug> article URL
+}
+
+interface NbcSportsArticle {
+  url: string;
+  headline: string;
+  summary?: string;
+  publishedAt?: string; // ISO 8601
+  section?: string;
+  authors: string[]; // author page URLs
+  paragraphs: string[];
+  text: string; // the paragraphs joined by blank lines
+}
+
+  /**
+   * NBC Sports news: search teams, players and stories, list a sport section's latest articles,
+   * and read an article in full.
+   */
+  interface Unit {
+    /** Search NBC Sports for teams, players and stories. */
+    search(args: NbcSportsSearchArgs): Promise<NbcSportsSearchResult>;
+
+    /** List the latest articles on one NBC Sports section page (nfl, nba, college-football...). */
+    listSection(args: NbcSportsListSectionArgs): Promise<NbcSportsSectionResult>;
+
+    /** Read one NBC Sports article in full: headline, authors, publish time, section and body text. */
+    getArticle(args: NbcSportsGetArticleArgs): Promise<NbcSportsArticle>;
   }
 }
 
@@ -644985,6 +645159,7 @@ interface BowmarkProviders {
   dayforce: BowmarkProvider_dayforce.Unit;
   dblp: BowmarkProvider_dblp.Unit;
   dc_medicaid: BowmarkProvider_dc_medicaid.Unit;
+  dcregs: BowmarkProvider_dcregs.Unit;
   dealnews: BowmarkProvider_dealnews.Unit;
   deangroup: BowmarkProvider_deangroup.Unit;
   decked: BowmarkProvider_decked.Unit;
@@ -645366,6 +645541,7 @@ interface BowmarkProviders {
   nasa: BowmarkProvider_nasa.Unit;
   nationalbusinessfurniture: BowmarkProvider_nationalbusinessfurniture.Unit;
   nbcnews: BowmarkProvider_nbcnews.Unit;
+  nbcsports: BowmarkProvider_nbcsports.Unit;
   nclottery: BowmarkProvider_nclottery.Unit;
   nerdwallet: BowmarkProvider_nerdwallet.Unit;
   netflix: BowmarkProvider_netflix.Unit;

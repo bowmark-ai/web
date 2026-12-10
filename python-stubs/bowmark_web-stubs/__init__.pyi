@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 46702083926e0430442898366732e38921915d1d86dd099769eb57cb2e88fe90
-# 103 capabilities, 1140 providers, 7204 typed functions, 20 refused.
+# Manifest version: f028e46ffc3c2492e3f8b182e8a5cc80cc70b0cc32014c9d8029d05f766e3ad3
+# 103 capabilities, 1142 providers, 7211 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -28735,6 +28735,69 @@ class Prv_dc_medicaid_DcMedicaidProvider_Out(TypedDict):
     fax: str | None
     languages: str | None
     acceptingNewPatients: bool | None
+
+class Prv_dcregs_DcmrSectionArgs_In(TypedDict):
+    section: str
+    offset: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_dcregs_DcmrSection_Out(TypedDict):
+    citation: str
+    section: str
+    heading: str
+    title: str | None
+    chapter: str | None
+    effectiveDate: str | None
+    authority: str | None
+    source: str | None
+    editorsNote: str | None
+    rulemakingHistory: list[Prv_dcregs_DcmrRulemaking_Out]
+    url: str
+    textUrl: str | None
+    paragraphs: list[str]
+    totalParagraphs: float
+    offset: float
+    nextOffset: float | None
+    warnings: list[str]
+
+class Prv_dcregs_DcmrRulemaking_Out(TypedDict):
+    noticeId: str
+    category: str
+    heading: str
+    date: str | None
+    registerIssue: str | None
+
+class Prv_dcregs_DcmrTitleArgs_In(TypedDict):
+    title: str
+
+class Prv_dcregs_DcmrChapterList_Out(TypedDict):
+    title: str
+    chapters: list[Prv_dcregs_DcmrChapter_Out]
+    warnings: list[str]
+
+class Prv_dcregs_DcmrChapter_Out(TypedDict):
+    chapter: str
+    heading: str
+
+class Prv_dcregs_DcmrChapterArgs_In(TypedDict):
+    chapter: str
+
+class Prv_dcregs_DcmrSectionList_Out(TypedDict):
+    chapter: str
+    sections: list[Prv_dcregs_DcmrSectionRow_Out]
+
+class Prv_dcregs_DcmrSectionRow_Out(TypedDict):
+    section: str
+    heading: str
+    effectiveDate: str | None
+    textUrl: str | None
+
+class Prv_dcregs_DcmrTitleList_Out(TypedDict):
+    titles: list[Prv_dcregs_DcmrTitle_Out]
+
+class Prv_dcregs_DcmrTitle_Out(TypedDict):
+    title: str
+    heading: str
 
 class Prv_dealnews_DealnewsListDealsArgs_In(TypedDict):
     category: NotRequired[str]
@@ -67762,6 +67825,43 @@ class Prv_nbcnews_Author_Out(TypedDict):
     bio: NotRequired[str]
     imageUrl: NotRequired[str]
     links: list[str]
+
+class Prv_nbcsports_NbcSportsSearchArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+
+class Prv_nbcsports_NbcSportsSearchResult_Out(TypedDict):
+    query: str
+    total: float
+    items: list[Prv_nbcsports_NbcSportsCard_Out]
+
+class Prv_nbcsports_NbcSportsCard_Out(TypedDict):
+    title: str
+    url: str
+    kind: str
+    summary: NotRequired[str]
+
+class Prv_nbcsports_NbcSportsListSectionArgs_In(TypedDict):
+    section: str
+    limit: NotRequired[float]
+
+class Prv_nbcsports_NbcSportsSectionResult_Out(TypedDict):
+    section: str
+    total: float
+    items: list[Prv_nbcsports_NbcSportsCard_Out]
+
+class Prv_nbcsports_NbcSportsGetArticleArgs_In(TypedDict):
+    url: str
+
+class Prv_nbcsports_NbcSportsArticle_Out(TypedDict):
+    url: str
+    headline: str
+    summary: NotRequired[str]
+    publishedAt: NotRequired[str]
+    section: NotRequired[str]
+    authors: list[str]
+    paragraphs: list[str]
+    text: str
 
 class Prv_nclottery_NclotteryGame_Out(TypedDict):
     game: str
@@ -128026,6 +128126,32 @@ class Prv_dc_medicaid(Protocol):
         500 matches).
         """
 
+class Prv_dcregs(Protocol):
+    """DCRegs (dcregs.dc.gov), the District of Columbia Municipal Regulations (DCMR). Browse
+    titles -> chapters -> sections and read a section's adopted text with its effective
+    date, authority, source and rulemaking history.
+    """
+
+    async def getSection(self, args: Prv_dcregs_DcmrSectionArgs_In, /) -> Prv_dcregs_DcmrSection_Out:
+        """The adopted text of one section of the D.C. Municipal Regulations (DCMR) from
+        dcregs.dc.gov, e.g. { section: "29-997" }. Returns the citation, heading, title,
+        chapter, effective date, authority, source, editor's note, the rulemaking history (DCR
+        notices) and the text as paragraphs, paged with offset/limit/nextOffset.
+        """
+
+    async def listChapters(self, args: Prv_dcregs_DcmrTitleArgs_In, /) -> Prv_dcregs_DcmrChapterList_Out:
+        """The chapters of one DCMR title, e.g. { title: "29" } -> 29-1 … 29-9 MEDICAID PROGRAM …."""
+
+    async def listSections(self, args: Prv_dcregs_DcmrChapterArgs_In, /) -> Prv_dcregs_DcmrSectionList_Out:
+        """The sections of one DCMR chapter, e.g. { chapter: "29-9" }, with heading, effective date
+        and the link to the adopted text.
+        """
+
+    async def listTitles(self, /) -> Prv_dcregs_DcmrTitleList_Out:
+        """Every title of the D.C. Municipal Regulations (DCMR), number and heading. Start here to
+        browse.
+        """
+
 class Prv_dealnews(Protocol):
     """DealNews editorial deals: today's newest deals (optionally one category) or a keyword
     search, each with price, list price, store, posted and expiry dates.
@@ -147269,6 +147395,22 @@ class Prv_nbcnews(Protocol):
 
     async def getAuthor(self, args: Prv_nbcnews_GetAuthorArgs_In, /) -> Prv_nbcnews_Author_Out:
         """Read an NBC News journalist's page: name, title, bio, photo and profile links."""
+
+class Prv_nbcsports(Protocol):
+    """NBC Sports news: search teams, players and stories, list a sport section's latest
+    articles, and read an article in full.
+    """
+
+    async def search(self, args: Prv_nbcsports_NbcSportsSearchArgs_In, /) -> Prv_nbcsports_NbcSportsSearchResult_Out:
+        """Search NBC Sports for teams, players and stories."""
+
+    async def listSection(self, args: Prv_nbcsports_NbcSportsListSectionArgs_In, /) -> Prv_nbcsports_NbcSportsSectionResult_Out:
+        """List the latest articles on one NBC Sports section page (nfl, nba, college-football...)."""
+
+    async def getArticle(self, args: Prv_nbcsports_NbcSportsGetArticleArgs_In, /) -> Prv_nbcsports_NbcSportsArticle_Out:
+        """Read one NBC Sports article in full: headline, authors, publish time, section and body
+        text.
+        """
 
 class Prv_nclottery(Protocol):
     """North Carolina Education Lottery's latest winning numbers, jackpot estimates and next
@@ -169365,6 +169507,7 @@ class BowmarkProviders(Protocol):
     dayforce: Prv_dayforce
     dblp: Prv_dblp
     dc_medicaid: Prv_dc_medicaid
+    dcregs: Prv_dcregs
     dealnews: Prv_dealnews
     deangroup: Prv_deangroup
     decked: Prv_decked
@@ -169746,6 +169889,7 @@ class BowmarkProviders(Protocol):
     nasa: Prv_nasa
     nationalbusinessfurniture: Prv_nationalbusinessfurniture
     nbcnews: Prv_nbcnews
+    nbcsports: Prv_nbcsports
     nclottery: Prv_nclottery
     nerdwallet: Prv_nerdwallet
     netflix: Prv_netflix

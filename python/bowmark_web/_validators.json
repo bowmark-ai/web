@@ -1,5 +1,5 @@
 {
-  "version": "46702083926e0430442898366732e38921915d1d86dd099769eb57cb2e88fe90",
+  "version": "f028e46ffc3c2492e3f8b182e8a5cc80cc70b0cc32014c9d8029d05f766e3ad3",
   "units": {
     "address_validation": {
       "defs": {
@@ -59968,6 +59968,99 @@
       },
       "digests": {
         "searchProviders": "780a55657063b896"
+      }
+    },
+    "providers.dcregs": {
+      "defs": {
+        "DcmrChapterArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "chapter",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "DcmrSectionArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "section",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "DcmrTitleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "title",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getSection": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DcmrSectionArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listChapters": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DcmrTitleArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listSections": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DcmrChapterArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listTitles": []
+      },
+      "digests": {
+        "getSection": "ff695f45911bc905",
+        "listChapters": "d634e8748860266f",
+        "listSections": "25ad39841c179ee7",
+        "listTitles": "427282c5014d39ce"
       }
     },
     "providers.dealnews": {
@@ -147342,6 +147435,97 @@
         "searchArticles": "6ba1912fe5ae55c7",
         "listNewsletters": "dc2e533dd30e16f8",
         "getAuthor": "8269f5318fe71023"
+      }
+    },
+    "providers.nbcsports": {
+      "defs": {
+        "NbcSportsGetArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "NbcSportsListSectionArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "section",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "NbcSportsSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "NbcSportsSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listSection": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "NbcSportsListSectionArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "NbcSportsGetArticleArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "92b997713480a4cf",
+        "listSection": "e99216be2ae3369e",
+        "getArticle": "57ea49c716303131"
       }
     },
     "providers.nclottery": {
