@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c051077d08dd7b833a41cee562801747ef1f97eb00fb7eda090b7a038b9cfa50
-// 103 capabilities, 1137 providers, 7223 typed functions, 20 refused.
+// Manifest version: 736b5fdf0030b2c313b5c82be521782744720483771c4dca4c53084bfbbc5a5e
+// 103 capabilities, 1137 providers, 7224 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -75224,6 +75224,24 @@ interface HomeDepotCart {
   cartUrl: "https://www.homedepot.com/cart";
 }
 
+interface HomeDepotStoreAvailabilityArgs {
+  itemId: string; // The numeric item id, e.g. "100672804".
+  storeId: string; // The four-digit Home Depot store id, e.g. "3646".
+}
+
+interface HomeDepotStoreAvailability {
+  itemId: string;
+  storeId: string;
+  storeName: string;
+  availableForPickup: boolean;
+  pickupStatus: "in_stock" | "out_of_stock" | "ship_to_store" | "unavailable";
+  quantity: number | null;
+  pickupDate: string | null;
+  aisle: string | null;
+  bay: string | null;
+  fulfillmentText: string; // The exact selected-store fulfillment block.
+}
+
   /**
    * The Home Depot: product search, product details and reviews, store stock and fulfillment,
    * guest cart, and the signed-in account's orders and lists.
@@ -75240,6 +75258,12 @@ interface HomeDepotCart {
      * regular price, availability, images and rating.
      */
     getProduct(args: HomeDepotGetProductArgs): Promise<HomeDepotProduct>;
+
+    /**
+     * Selects an exact Home Depot store on a product page and reads pickup stock, quantity, date,
+     * aisle and bay from that store's fulfillment block.
+     */
+    getStoreAvailability(args: HomeDepotStoreAvailabilityArgs): Promise<HomeDepotStoreAvailability>;
 
     /**
      * Searches Home Depot for shopper words and returns product item ids, names, prices, images
@@ -166732,7 +166756,7 @@ interface YelpNearbyArgs {
   term?: string; // e.g. "coffee" — Yelp's own find_desc
   sortBy?: "distance" | "best_match"; // default "distance", or "best_match" when a term is given. "distance" returns the businesses Yelp itself lists for that distance (the square its own Distance filter searches, about 0.68 of the radius each side), each page sorted nearest first; offset pages through Yelp's own positions
   limit?: number; // default 10, clamped to [1, 20] (20 reads two Yelp pages together)
-  offset?: number; // pass nextOffset for the next page. Yelp reorders its list a little between calls, so a later page can repeat a few rows of an earlier one (measured 5-11 of 60 over 3 pages): dedupe by id. Yelp lists at most 240 positions, so an offset of 240 or more answers an empty page. Several categories (or food, searched as its subcategories) answer offset 0 only: page each category with its own call
+  offset?: number; // pass nextOffset for the next page. Yelp reorders its list a little between calls, so a later page can repeat a few rows of an earlier one (measured 5-11 of 60 over 3 pages): dedupe by id. Yelp lists at most 240 positions, so an offset of 240 or more answers an empty page. Several categories (or food, searched as its subcategories) page together, the offset counting rows served, to about offset 100 for two categories (40 for food) at a limit of 20; deeper, page each category with its own call
   details?: boolean; // default true. false answers faster (~1 s) from Yelp's search alone: rows keep id, name, categories (alias + title), coordinates, distance, rating, reviewCount, city and photo, with null phone and street address. Only the rare browser fallback also leaves coordinates and distance null
 }
 

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c051077d08dd7b833a41cee562801747ef1f97eb00fb7eda090b7a038b9cfa50
-# 103 capabilities, 1137 providers, 7195 typed functions, 20 refused.
+# Manifest version: 736b5fdf0030b2c313b5c82be521782744720483771c4dca4c53084bfbbc5a5e
+# 103 capabilities, 1137 providers, 7196 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -48995,6 +48995,22 @@ class Prv_homedepot_HomeDepotProduct_Out(TypedDict):
     availability: str | None
     rating: float | None
     reviewCount: float | None
+
+class Prv_homedepot_HomeDepotStoreAvailabilityArgs_In(TypedDict):
+    itemId: str
+    storeId: str
+
+class Prv_homedepot_HomeDepotStoreAvailability_Out(TypedDict):
+    itemId: str
+    storeId: str
+    storeName: str
+    availableForPickup: bool
+    pickupStatus: Literal["in_stock"] | Literal["out_of_stock"] | Literal["ship_to_store"] | Literal["unavailable"]
+    quantity: float | None
+    pickupDate: str | None
+    aisle: str | None
+    bay: str | None
+    fulfillmentText: str
 
 class Prv_homedepot_HomeDepotSearchArgs_In(TypedDict):
     query: str
@@ -137854,6 +137870,11 @@ class Prv_homedepot(Protocol):
     async def getProduct(self, args: Prv_homedepot_HomeDepotGetProductArgs_In, /) -> Prv_homedepot_HomeDepotProduct_Out:
         """Reads one Home Depot product by item id or product URL: name, brand, model, current and
         regular price, availability, images and rating.
+        """
+
+    async def getStoreAvailability(self, args: Prv_homedepot_HomeDepotStoreAvailabilityArgs_In, /) -> Prv_homedepot_HomeDepotStoreAvailability_Out:
+        """Selects an exact Home Depot store on a product page and reads pickup stock, quantity,
+        date, aisle and bay from that store's fulfillment block.
         """
 
     async def searchProducts(self, args: Prv_homedepot_HomeDepotSearchArgs_In, /) -> Prv_homedepot_HomeDepotSearchResult_Out:

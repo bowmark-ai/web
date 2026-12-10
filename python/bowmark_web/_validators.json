@@ -1,5 +1,5 @@
 {
-  "version": "c051077d08dd7b833a41cee562801747ef1f97eb00fb7eda090b7a038b9cfa50",
+  "version": "736b5fdf0030b2c313b5c82be521782744720483771c4dca4c53084bfbbc5a5e",
   "units": {
     "address_validation": {
       "defs": {
@@ -103358,6 +103358,25 @@
               "optional": true
             }
           ]
+        },
+        "HomeDepotStoreAvailabilityArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "itemId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "storeId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
         }
       },
       "functions": {
@@ -103368,6 +103387,16 @@
             "schema": {
               "k": "ref",
               "name": "HomeDepotGetProductArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getStoreAvailability": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HomeDepotStoreAvailabilityArgs"
             },
             "optional": false
           }
@@ -103384,9 +103413,10 @@
         ]
       },
       "digests": {
-        "getCart": "7bd322a26e7f6bd2",
-        "getProduct": "11da6e6efa4b1e3a",
-        "searchProducts": "d7f9b940456a1346"
+        "getCart": "7033027de5686af9",
+        "getProduct": "487e424b622500d2",
+        "getStoreAvailability": "f6c3a13645ac9351",
+        "searchProducts": "8c25c337438af6a1"
       }
     },
     "providers.hottopic": {
@@ -240838,26 +240868,26 @@
         ]
       },
       "digests": {
-        "search": "aa23e6c7c6fbd8c9",
-        "getBusiness": "803dd21b8bda4d4b",
-        "searchNearby": "c6ee798b99b1d183",
-        "suggest": "61fe0668b3a74eee",
-        "getReviews": "545c18c98570cbec",
-        "getMenu": "5cfbce69be70c541",
-        "getPhotos": "ea16da2fa34c6dec",
-        "getQuestions": "9b04fd3c13f2f394",
-        "getUser": "480df07a3a717b04",
-        "getCollection": "0c0e3ef240582f09",
-        "getReservationAvailability": "2cdfb10e24bc3049",
-        "getWaitlist": "e532857084ba0979",
-        "searchEvents": "e67f19faf21df8a4",
-        "listCategories": "5a028adaa9d91f81",
-        "getOwnProfile": "e19ddfb08a08de32",
-        "getCollections": "df155deb3c1ac459",
-        "getMessages": "3f3895f164fb2abc",
-        "saveBusiness": "d51c8701bf280c17",
-        "addToCollection": "a1352a132e72a0d2",
-        "getBookmarks": "f988c04cd78fa099"
+        "search": "1bed5aef52e2c95c",
+        "getBusiness": "893a87050e8d2219",
+        "searchNearby": "88a6020a2df57673",
+        "suggest": "98a799a8d3669061",
+        "getReviews": "59410e0aeebcb4cb",
+        "getMenu": "243489ecd2a7a60f",
+        "getPhotos": "9585c7ad14265ef2",
+        "getQuestions": "1527e21b10cb0b79",
+        "getUser": "af3dd9936ca0a794",
+        "getCollection": "230aa0de83d120ca",
+        "getReservationAvailability": "fbc16bc5a79aa74b",
+        "getWaitlist": "4ecddaa0dcc0209f",
+        "searchEvents": "92f28c56864a2eb2",
+        "listCategories": "c84f709760d61d1b",
+        "getOwnProfile": "28737cdf93b51b63",
+        "getCollections": "817a7d9ad8ac7e22",
+        "getMessages": "4667fee26806c041",
+        "saveBusiness": "d91371774f22cef2",
+        "addToCollection": "761a48ff1f9a5c78",
+        "getBookmarks": "49931307a169797f"
       }
     },
     "providers.yogatreecollective": {
