@@ -1,5 +1,5 @@
 {
-  "version": "ca62055b40fc10c49e465e8b7d41baec71c1f98c6e0445788468069b6d83b59c",
+  "version": "7f520b841143eb399673b9200bf6f589b273d4b5320d83474dfe4a8a4ac0d1cb",
   "units": {
     "address_validation": {
       "defs": {
@@ -74059,6 +74059,75 @@
             "optional": true
           }
         ],
+        "getPurchase": [
+          {
+            "name": "idOrUrl",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "number"
+                },
+                {
+                  "k": "string"
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "listFavoriteItems": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "listFavoriteShops": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "listShopSoldItems": [
           {
             "name": "nameOrUrl",
@@ -74319,25 +74388,28 @@
         ]
       },
       "digests": {
-        "search": "086aa6c1b3469759",
-        "getListing": "3344f91361dcdc54",
-        "listListingReviews": "c1ffa34db4574a48",
-        "getShop": "9f5a90fcc0798b9e",
-        "listShopListings": "0324ac46db5a1073",
-        "getCart": "c9000ef2037ca0c6",
-        "listPurchases": "d82c36c763761d83",
-        "listShopSoldItems": "3bfafd2eeb65f03f",
-        "listShopReviews": "5e5fa41f52c10e8b",
-        "searchShops": "baa4c23a5ceb5c39",
-        "getUserProfile": "9e24369bc1967f65",
-        "listEditorsPicks": "9d7e4476588c06cb",
-        "findRegistry": "262295c9cdbbbb92",
-        "getRegistry": "ef6cb1f5863be84e",
-        "listCategories": "80602bb90a90ef79",
-        "browseCategory": "b4b073d4c6d54b44",
-        "suggestSearches": "a8a1e2fd6ed7608c",
-        "listTrendingSearches": "3bb330d0e6f2aa58",
-        "estimateShipping": "5669402283e9a196"
+        "search": "e06db7dcff804e1e",
+        "getListing": "1f1fae898b78ad59",
+        "listListingReviews": "2036773e5ec7aa3f",
+        "getShop": "3fc7dae1a18cde43",
+        "listShopListings": "15c7cdb916f56044",
+        "getCart": "70e7f2a7443c54cc",
+        "listPurchases": "8d12a472570f98ba",
+        "getPurchase": "6079656d0a132471",
+        "listFavoriteItems": "649674953b0186a7",
+        "listFavoriteShops": "8165e3b1164132a4",
+        "listShopSoldItems": "351229b8d0f64ec1",
+        "listShopReviews": "5b8cac10bcbae4af",
+        "searchShops": "8488d14ac2a07d84",
+        "getUserProfile": "d80cf650d9e5d33e",
+        "listEditorsPicks": "3db7f2ef92914f6b",
+        "findRegistry": "267874cd0c0ce864",
+        "getRegistry": "70813994d101566f",
+        "listCategories": "689ed3d145d6a961",
+        "browseCategory": "7c4399c173adf5bb",
+        "suggestSearches": "88574fec88b455d9",
+        "listTrendingSearches": "2fc26300201efac2",
+        "estimateShipping": "456b310367f31533"
       }
     },
     "providers.evag": {
@@ -208686,6 +208758,60 @@
       "digests": {
         "findBusinessTypes": "d3f4f2c76e23ec9f",
         "getSmallBusinessQuote": "664dab726fe166e2"
+      }
+    },
+    "providers.thepioneerwoman": {
+      "defs": {
+        "PioneerWomanRecipeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "PioneerWomanSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PioneerWomanSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getRecipe": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PioneerWomanRecipeArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "2320f67a4805228e",
+        "getRecipe": "80973470f01d0851"
       }
     },
     "providers.thepointsguy": {

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: ca62055b40fc10c49e465e8b7d41baec71c1f98c6e0445788468069b6d83b59c
-# 103 capabilities, 1136 providers, 7189 typed functions, 20 refused.
+# Manifest version: 7f520b841143eb399673b9200bf6f589b273d4b5320d83474dfe4a8a4ac0d1cb
+# 103 capabilities, 1137 providers, 7194 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -35590,6 +35590,29 @@ class Prv_etsy_EtsyCart_Out_checkout_Out(TypedDict):
 class Prv_etsy_EtsyPurchases_Out(TypedDict):
     items: list[Prv_etsy_EtsyCartItem_Out]
     empty: bool
+    url: str
+
+class Prv_etsy_EtsyPurchase_Out(TypedDict):
+    purchaseId: str
+    items: list[Prv_etsy_EtsyCartItem_Out]
+    receiptTotal: str | None
+    shippingAddress: str | None
+    trackingNumber: str | None
+    trackingStatus: str | None
+    url: str
+
+class Prv_etsy_EtsyFavoriteItems_Out(TypedDict):
+    items: list[Prv_etsy_EtsyCartItem_Out]
+    empty: bool
+    url: str
+
+class Prv_etsy_EtsyFavoriteShops_Out(TypedDict):
+    shops: list[Prv_etsy_EtsyFavoriteShops_Out_shops_item_Out]
+    empty: bool
+    url: str
+
+class Prv_etsy_EtsyFavoriteShops_Out_shops_item_Out(TypedDict):
+    name: str | None
     url: str
 
 class Prv_etsy_listShopSoldItems_nameOrUrl_u1_In(TypedDict):
@@ -96320,6 +96343,54 @@ class Prv_thehartford_HartfordQuote_Out_assumed_item_Out(TypedDict):
     question: str
     answer: str
 
+class Prv_thepioneerwoman_PioneerWomanSearchArgs_In(TypedDict):
+    query: str
+
+class Prv_thepioneerwoman_PioneerWomanSearch_Out(TypedDict):
+    query: str
+    total: float
+    results: list[Prv_thepioneerwoman_PioneerWomanSearchResult_Out]
+
+class Prv_thepioneerwoman_PioneerWomanSearchResult_Out(TypedDict):
+    title: str
+    url: str
+    type: str
+    isRecipe: bool
+    description: str | None
+    totalTime: str | None
+    ingredientCount: float | None
+    author: str | None
+    imageUrl: str | None
+    published: str | None
+
+class Prv_thepioneerwoman_PioneerWomanRecipeArgs_In(TypedDict):
+    url: str
+
+Prv_thepioneerwoman_PioneerWomanRecipe_Out = TypedDict(
+    "Prv_thepioneerwoman_PioneerWomanRecipe_Out",
+    {
+    "name": str,
+    "url": str,
+    "description": str | None,
+    "author": str | None,
+    "imageUrl": str | None,
+    "prepTime": str | None,
+    "cookTime": str | None,
+    "totalTime": str | None,
+    "yield": str | None,
+    "categories": list[str],
+    "ingredients": list[str],
+    "instructions": list[str],
+    "rating": Prv_thepioneerwoman_PioneerWomanRecipe_Out_rating_u0_Out | None,
+    "nutrition": Mapping[str, str] | None,
+    "published": str | None,
+    },
+)
+
+class Prv_thepioneerwoman_PioneerWomanRecipe_Out_rating_u0_Out(TypedDict):
+    value: float
+    count: float
+
 class Prv_thepointsguy_ThepointsguyValuationsArgs_In(TypedDict):
     category: NotRequired[Literal["bank"] | Literal["airline"] | Literal["hotel"]]
 
@@ -130874,6 +130945,22 @@ class Prv_etsy(Protocol):
         read yet.
         """
 
+    async def getPurchase(self, idOrUrl: float | str, opts: ConnectionOption | None = None, /) -> Prv_etsy_EtsyPurchase_Out:
+        """One of the signed-in caller's Etsy purchases by its receipt id — listing items and any
+        receipt, address and tracking fields the page publishes. Needs the caller's Etsy
+        sign-in; a signed-out session is refused, never read as an absent order.
+        """
+
+    async def listFavoriteItems(self, opts: ConnectionOption | None = None, /) -> Prv_etsy_EtsyFavoriteItems_Out:
+        """The listings the signed-in caller has favorited, newest first. Needs the caller's Etsy
+        sign-in; a signed-out session is refused, never read as an empty favorites list.
+        """
+
+    async def listFavoriteShops(self, opts: ConnectionOption | None = None, /) -> Prv_etsy_EtsyFavoriteShops_Out:
+        """The shops the signed-in caller has favorited. Needs the caller's Etsy sign-in; a
+        signed-out session is refused, never read as an empty favorites list.
+        """
+
     async def listShopSoldItems(self, nameOrUrl: str | Prv_etsy_listShopSoldItems_nameOrUrl_u1_In, /) -> Prv_etsy_EtsySoldPage_Out:
         """The sales an Etsy shop has made, newest first, one page at a time (`page` from 1, 24 per
         page) — listing id, title, image and listing URL. Each row is one sale, so a listing
@@ -160233,6 +160320,22 @@ class Prv_thehartford(Protocol):
         or bound.
         """
 
+class Prv_thepioneerwoman(Protocol):
+    """Search The Pioneer Woman (Ree Drummond) recipes and read one recipe's ingredients,
+    steps, times, rating and nutrition.
+    """
+
+    async def search(self, args: Prv_thepioneerwoman_PioneerWomanSearchArgs_In, /) -> Prv_thepioneerwoman_PioneerWomanSearch_Out:
+        """Searches thepioneerwoman.com recipes and articles for a query, returning up to 40
+        matches (title, url, whether it is a recipe, total time, ingredient count, image) plus
+        the site's total hit count.
+        """
+
+    async def getRecipe(self, args: Prv_thepioneerwoman_PioneerWomanRecipeArgs_In, /) -> Prv_thepioneerwoman_PioneerWomanRecipe_Out:
+        """Reads one Pioneer Woman recipe by its url: ingredients, step-by-step instructions,
+        prep/cook/total time, servings, rating and nutrition.
+        """
+
 class Prv_thepointsguy(Protocol):
     """TPG's monthly points and miles valuations: cents per point for every bank, airline and
     hotel program.
@@ -169664,6 +169767,7 @@ class BowmarkProviders(Protocol):
     thefork: Prv_thefork
     theguardian_com: Prv_theguardian_com
     thehartford: Prv_thehartford
+    thepioneerwoman: Prv_thepioneerwoman
     thepointsguy: Prv_thepointsguy
     therabody: Prv_therabody
     theregister: Prv_theregister

@@ -7,6 +7,363 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.92.0 (2026-12-10)
+
+**Websites**
+
+- +132 websites, +1,501 functions, -191 websites, -2,604 functions. 167,372 websites and 1,692,587 functions in all.
+
+Added:
+
+- 103 websites, functions not listed yet:
+  - 12x12cardstock.shop
+  - 3-form.com
+  - 770motorsports.com
+  - 9fuda.com
+  - airback.store
+  - airbrushes.com
+  - alfrescooutdoorsandheating.com.au
+  - americanscreeningcorp.com
+  - ametron.com
+  - anyahindmarch.jp
+  - armortek.co.uk
+  - atiyaherbs.com
+  - babygear.dk
+  - barnettcrossbows.com
+  - bedrukken.nl
+  - bijouxmedusa.com
+  - bjj.space
+  - bloomstem.com
+  - brain-games.lv
+  - briefing-us.com
+  - brothersinarms.shop
+  - bulkcandystore.com
+  - bullseyeindustrialsales.com
+  - buyritebeauty.com
+  - catercentral.com.au
+  - chechia.co
+  - chefs-edge.com
+  - chongaik.com.sg
+  - craftoutlet.com
+  - creafa.com.co
+  - creatorhandicrafts.com
+  - crossoverint.co.za
+  - dealkhazana.com
+  - decone.net
+  - dermawear.co.in
+  - dineamic.com.au
+  - duallywheels.com
+  - edisastersystems.com
+  - emazzanti.net
+  - falconacoustics.co.uk
+  - fashionhomefurnitureny.com
+  - fatcat.online
+  - fillion.ca
+  - fosters-shoes.com
+  - fusioneat.it
+  - glamira.com.br
+  - glowid.se
+  - gymandfitness.com.au
+  - hadeco.co.za
+  - harrisonnevel.com
+  - herbano.com
+  - ibb.pl
+  - ihomi.com
+  - innovart.art
+  - iscooterglobal.eu
+  - jafferjees.com
+  - jasaco.be
+  - jeanjail.com
+  - karminecorp.fr
+  - kinderland.com.ar
+  - lensabl.com
+  - letssew.com
+  - lovetodream.co.uk
+  - lunellda.com
+  - mamiecocottes.com
+  - mantelmount.com
+  - matchajeans.com
+  - mondepars.com
+  - monsterdental.com
+  - muse-themes.com
+  - nitroapps.io
+  - nofaithstudios.com
+  - openmityromance.com
+  - otakuowlet.com
+  - persoenlicherkalender.de
+  - polette.com
+  - powersportsuperstore.com
+  - pulsarmeasurement.com
+  - qdstores.co.uk
+  - qualial.shop
+  - quatropi.com
+  - rees52.com
+  - ridgid.com
+  - rivetandhide.com
+  - routescan.io
+  - shopmurphy.in
+  - shopthebulkstore.com
+  - skateatsea.com
+  - skincupid.ca
+  - soleplayatl.com
+  - steelpantherrocks.com
+  - supercheapfabrics.com
+  - talktools.com
+  - terreseteaux.fr
+  - tevaonline.ca
+  - thegameexperts.com.au
+  - thestudiobagru.com
+  - timefactors.com
+  - tkees.com
+  - trikart.com
+  - wyastone.co.uk
+  - zapatosobi.com
+  - zoebaby.com
+- 18 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - 20x200.com
+  - bitchnewyork.com
+  - cardbard.co.nz
+  - ekanalabel.com
+  - forevernew.co.in
+  - freshcutpaper.com
+  - godofcards.com
+  - gray-nicolls.co.uk
+  - hausofmode.de
+  - latestbuy.mx
+  - niazeb.com
+  - planetmissy.com
+  - shop-rosemary.co.uk
+  - silvasweden.com
+  - snackfully.co.uk
+  - thisisunfolded.com
+  - titan13toy.com
+  - waragod.pl
+- 5 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - dharco.com
+  - lifeinteriors.com.au
+  - lilibee.com.br
+  - midwaysports.com
+  - rogersgardens.com
+- 5 websites, each with `search_shop_policies_and_faqs`:
+  - e3d-online.com
+  - floyd.no
+  - fultonandroark.com
+  - liquidaudio.com
+  - quickjack.com
+- thepioneerwoman.com: `getRecipe`, `search`
+
+Changed:
+
+- 4 websites, each removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - alaninu.com
+  - ghostlifestyle.com
+  - lolaflora.com.mx
+  - montane.com
+- 2 websites, each removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - grejfreak.dk
+  - patisserie-valerie.co.uk
+- etsy.com: added `getPurchase`, `listFavoriteItems`, `listFavoriteShops`
+
+Removed:
+
+- 136 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - 247lingerie.co
+  - 3wliners.com
+  - 70mai.store
+  - aeromotiveinc.com
+  - albayanperfumes.com
+  - andreferran.com
+  - apolisglobal.com
+  - arome.mx
+  - artiblend.com
+  - autopartsandstuff.com
+  - avirex.com
+  - azfinetime.com
+  - barebells.de
+  - bedre-inneklima.no
+  - belcasi.de
+  - belle-body.de
+  - bendpak.com
+  - bfdfurniture.com
+  - bigpharmacy.com.my
+  - bikeman.jp
+  - billyfootwear.com
+  - blackforestsupplements.com
+  - bukkitbow.com
+  - bustedtees.com
+  - caratbazaar.in
+  - chicfashionusa.com
+  - clementinaitaly.com
+  - cooperandco.com.au
+  - craneandcanopy.com
+  - cultivatewhatmatters.com
+  - curiositybox.com
+  - designastone.com
+  - differentdrips.com
+  - dowfurniture.com
+  - duxotwatches.com
+  - elettrovillage.it
+  - emmi-nail.de
+  - enginecomponents.com
+  - enlightenmentthangka.com
+  - eridepro.com
+  - esdofficial.com
+  - everstridesocks.com
+  - fancifuldoll.com
+  - fanletic.com
+  - flexa-systems.com
+  - ghostgolf.com
+  - gievesandhawkes.com
+  - gossamergear.com
+  - gsequestrian.co.uk
+  - gumotorsport.com
+  - guppyfriend.com
+  - habausa.com
+  - helmand.lv
+  - hoseshop.net
+  - hyerboots.com
+  - hypershop.com
+  - inlinetube.com
+  - irisleegallery.com
+  - itsokay.nl
+  - jmautosports.com
+  - jo-cell.com
+  - juniorscheesecake.com
+  - kaftanelegance.com
+  - kaybeauty.com
+  - koolseoul.com
+  - kydschoice.com
+  - lamejorfurniture.com
+  - littleseedfarm.com
+  - louilyjewelry.com
+  - louisstitch.com
+  - macedoniajewelspiercing.com
+  - madamsew.com
+  - magicpaint.it
+  - mailboxes.com
+  - maileg.com
+  - mantasleep.com
+  - masienda.com
+  - milanfashionista.com
+  - millstore.it
+  - modelmatic.uk
+  - motobilt.com
+  - moxboardinghouse.com
+  - nanasgreentea.com
+  - naturesplus.com
+  - naturewall.com
+  - needsquish.com
+  - nikestrength.com
+  - nimarahome.de
+  - nordland.shop
+  - nutcaseshop.com
+  - ocs.ca
+  - origoshoes.com
+  - otticanet.it
+  - ottocast.de
+  - patagonia.com.au
+  - pattersonperformanceparts.com
+  - pelletteriamarant.com
+  - plankhardware.com
+  - renpho.eu
+  - ricoma.com
+  - scanlantheodore.com
+  - seatosummit.eu
+  - seedtherapy.com
+  - senchateabar.com
+  - shopbeam.com
+  - shopthesoho.com
+  - simplyketo.de
+  - sirri.com
+  - snoozeband.co.uk
+  - stitchgolf.com
+  - sunnystore.es
+  - sweenly.com
+  - tabletopgamingcenter.com
+  - tailoredathlete.com
+  - takehiq.com
+  - tenlittle.com
+  - thedecorkart.com
+  - thedopestshop.com
+  - theengineerstore.in
+  - thefidgetgame.com
+  - theflamingcandle.com
+  - thegroovd.com
+  - thetrendytoddlers.com
+  - thinkempire.com
+  - tiger.media
+  - tommyguns.com
+  - toolrebels.de
+  - ullenboom-baby.de
+  - unclestraps.com
+  - urevo.com
+  - uvuclub.com
+  - vans.com.pe
+  - vbufurniture.com
+  - venalisa.com
+  - wildbalance.es
+  - yumo.ca
+- 33 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - acquabathrooms.com.au
+  - alansbmx.com
+  - belladinotte.com
+  - beveragefactory.com
+  - boardgamebliss.com
+  - canadianprotein.com
+  - cantripmtg.com
+  - classicalacademicpress.com
+  - coastcitycomics.com
+  - diamaura.com
+  - echt.com.au
+  - getrawnutrition.com
+  - huk.com
+  - kspaceproject.com
+  - macfixit.com.au
+  - madhurikaattires.com
+  - manitobah.ca
+  - nooworks.com
+  - odhni.com
+  - patyka.com
+  - perfumeriamillennio.com
+  - planetcomicsdirect.com
+  - ridgeandriver.com
+  - ronis.com.au
+  - saje.com
+  - sandcloud.com
+  - shopzuri.com
+  - sylviacrystals.com
+  - theglwshop.com
+  - transferkingdom.com
+  - tropicalglitz.net
+  - upwellness.com
+  - wokecollection.in
+- 16 websites, each with `search_shop_policies_and_faqs`:
+  - adventuremedicalkits.com
+  - artzfolio.com
+  - brooklynprojects.com
+  - brunton.com
+  - joyasdechina.com
+  - konner-sohnen.com
+  - leftlane-shop.de
+  - sizzlefish.com
+  - spykar.com
+  - steamcream.co.jp
+  - theflowerboutique.com.au
+  - thesculptsociety.com
+  - trudiamonds.com
+  - upandrunning.co.uk
+  - vintagelacharme.com
+  - weheartnutrition.com
+- 2 websites, functions not listed yet:
+  - agrispraydrones.com
+  - shopwithstyle.in
+- clueso.io: `add_article_media`, `add_audio`, `add_clips`, `add_comment`, `add_elements`, `add_sync_point`, `analyze_audio`, `auto_sync`, `captions`, `check_uploads`, `create_clueprint`, `create_folder`, `create_project`, `duplicate_clip`, `duplicate_project`, `edit_animation`, `edit_original_audio`, `export_project`, `extract_audio`, `find`, `generate_media`, `get_article`, `get_clip`, `get_clueprint`, `get_comments`, `get_design_guide`, `get_element_schema`, `get_embed`, `get_export`, `get_media_job`, `get_project`, `get_recording_activity`, `get_script_job`, `get_usage`, `manage_brand_kit`, `pronunciation`, `read_animation`, `record_screen`, `remove_clip`, `remove_elements`, `remove_from_project`, `remove_sync_point`, `reorder_elements`, `report_feedback`, `run_script`, `set_voice`, `split_clip`, `switch_workspace`, `toolbox`, `translation_glossary`, `update_article`, `update_article_media`, `update_audio`, `update_clips`, `update_clueprint`, `update_elements`, `update_groups`, `update_project`, `upload_file`, `voiceover_batch`
+- noclegowo.pl: `check_availability`, `get_offer_details`, `searchAccommodations`, `search_accommodations`
+- zesalovo.com: `testcheckoutmcp20250101`
+- yvision.kz: `yvision.get-post-markdown`, `yvision.post-url`, `yvision.search`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.91.2 (2026-12-09)
 
 **Websites**

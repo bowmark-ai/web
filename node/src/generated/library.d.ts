@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: ca62055b40fc10c49e465e8b7d41baec71c1f98c6e0445788468069b6d83b59c
-// 103 capabilities, 1136 providers, 7217 typed functions, 20 refused.
+// Manifest version: 7f520b841143eb399673b9200bf6f589b273d4b5320d83474dfe4a8a4ac0d1cb
+// 103 capabilities, 1137 providers, 7222 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -54422,6 +54422,28 @@ interface EtsyPurchases {
   url: string;
 }
 
+interface EtsyPurchase {
+  purchaseId: string;
+  items: EtsyCartItem[];
+  receiptTotal: string | null;
+  shippingAddress: string | null;
+  trackingNumber: string | null;
+  trackingStatus: string | null;
+  url: string;
+}
+
+interface EtsyFavoriteItems {
+  items: EtsyCartItem[];
+  empty: boolean;
+  url: string;
+}
+
+interface EtsyFavoriteShops {
+  shops: { name: string | null; url: string }[];
+  empty: boolean;
+  url: string;
+}
+
 interface EtsyUserProfile {
   username: string;
   displayName: string;
@@ -54581,6 +54603,25 @@ interface EtsyShippingEstimate {
      * read as no purchases. Order totals, dates and shipping status are not read yet.
      */
     listPurchases(opts?: ConnectionOption): Promise<EtsyPurchases>;
+
+    /**
+     * One of the signed-in caller's Etsy purchases by its receipt id — listing items and any
+     * receipt, address and tracking fields the page publishes. Needs the caller's Etsy sign-in; a
+     * signed-out session is refused, never read as an absent order.
+     */
+    getPurchase(idOrUrl: number | string, opts?: ConnectionOption): Promise<EtsyPurchase>;
+
+    /**
+     * The listings the signed-in caller has favorited, newest first. Needs the caller's Etsy
+     * sign-in; a signed-out session is refused, never read as an empty favorites list.
+     */
+    listFavoriteItems(opts?: ConnectionOption): Promise<EtsyFavoriteItems>;
+
+    /**
+     * The shops the signed-in caller has favorited. Needs the caller's Etsy sign-in; a signed-out
+     * session is refused, never read as an empty favorites list.
+     */
+    listFavoriteShops(opts?: ConnectionOption): Promise<EtsyFavoriteShops>;
 
     /**
      * The sales an Etsy shop has made, newest first, one page at a time (`page` from 1, 24 per
@@ -145503,6 +145544,73 @@ interface HartfordBusinessTypes {
      * 180. Reads a price and stops; nothing is bought or bound.
      */
     getSmallBusinessQuote(args: HartfordQuoteArgs): Promise<HartfordQuote>;
+  }
+}
+
+declare namespace BowmarkProvider_thepioneerwoman {
+  // ── The Pioneer Woman — the unit's own declarations, verbatim ──
+interface PioneerWomanSearchArgs {
+  query: string;
+}
+
+interface PioneerWomanSearchResult {
+  title: string;
+  url: string; // pass to getRecipe when isRecipe
+  type: string; // "Recipe", "Standard Article", …
+  isRecipe: boolean;
+  description: string | null;
+  totalTime: string | null; // e.g. "40 min"
+  ingredientCount: number | null;
+  author: string | null;
+  imageUrl: string | null;
+  published: string | null; // ISO timestamp
+}
+
+interface PioneerWomanSearch {
+  query: string;
+  total: number; // site-wide hit count; results holds the top 40
+  results: PioneerWomanSearchResult[];
+}
+
+interface PioneerWomanRecipeArgs {
+  url: string;
+}
+
+interface PioneerWomanRecipe {
+  name: string;
+  url: string;
+  description: string | null;
+  author: string | null;
+  imageUrl: string | null;
+  prepTime: string | null;
+  cookTime: string | null;
+  totalTime: string | null;
+  yield: string | null; // e.g. "4 serving(s)"
+  categories: string[];
+  ingredients: string[];
+  instructions: string[];
+  rating: { value: number; count: number } | null;
+  nutrition: Record<string, string> | null; // calories, fat, protein, …
+  published: string | null;
+}
+
+  /**
+   * Search The Pioneer Woman (Ree Drummond) recipes and read one recipe's ingredients, steps,
+   * times, rating and nutrition.
+   */
+  interface Unit {
+    /**
+     * Searches thepioneerwoman.com recipes and articles for a query, returning up to 40 matches
+     * (title, url, whether it is a recipe, total time, ingredient count, image) plus the site's
+     * total hit count.
+     */
+    search(args: PioneerWomanSearchArgs): Promise<PioneerWomanSearch>;
+
+    /**
+     * Reads one Pioneer Woman recipe by its url: ingredients, step-by-step instructions,
+     * prep/cook/total time, servings, rating and nutrition.
+     */
+    getRecipe(args: PioneerWomanRecipeArgs): Promise<PioneerWomanRecipe>;
   }
 }
 
@@ -645266,6 +645374,7 @@ interface BowmarkProviders {
   thefork: BowmarkProvider_thefork.Unit;
   theguardian_com: BowmarkProvider_theguardian_com.Unit;
   thehartford: BowmarkProvider_thehartford.Unit;
+  thepioneerwoman: BowmarkProvider_thepioneerwoman.Unit;
   thepointsguy: BowmarkProvider_thepointsguy.Unit;
   therabody: BowmarkProvider_therabody.Unit;
   theregister: BowmarkProvider_theregister.Unit;
