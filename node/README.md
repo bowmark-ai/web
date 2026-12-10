@@ -127,6 +127,58 @@ the rest. `egress` is forwarded the same way. Any other option key is refused
 (`run_unknown_option`): until 2026-11-30 `maxSeconds` was dropped silently and a long run was
 cut at 90 s with no error.
 
+### Sending a run's requests from your own machine: `egress: "local"`
+
+`run(script, { egress: "local" })` sends the run's web requests from the Node process that
+called `run()`, so a site sees your address instead of Bowmark's. While the run is out, this
+package holds a channel to Bowmark (authenticated with your API key) and Bowmark sends it each
+request: method, URL, headers and body. Your process makes the request and sends back the
+status, headers, every `Set-Cookie`, the final URL and the raw body. The function's own code
+stays on Bowmark's servers; only the HTTP requests reach your machine.
+
+```ts
+import { run } from "@bowmark/web";
+
+const res = await run("return await bowmark.read.page('https://example.com')", {
+  egress: "local",
+});
+res.egress;      // "local"
+res.localClient; // "node-fetch", or "fingerprint" with the add-on below
+```
+
+- **`"local"` is strict.** If the channel cannot open, `run()` throws `local_relay_unavailable`
+  and nothing runs. A request your process cannot make fails; it is never sent from Bowmark.
+- **`"local-first"` falls back.** With no channel the run goes out Bowmark's connection and the
+  envelope echoes `egress: "default"`. A request that never left your machine (refused before
+  sending, a name your machine could not resolve, a connection it could not open) is sent from
+  Bowmark's side, whatever its method. A request that may have reached the site (a failed
+  redirect hop, a dropped connection, a timeout) is sent again only when it is a read
+  (GET or HEAD), so a write is never repeated.
+- **It needs Node 22 or later** (a global `WebSocket`).
+- **Only the run's own requests reach your process.** The channel is named on that one run, and
+  it carries plain requests only: no browser page, no login.
+- **Your process refuses private addresses.** Loopback, private ranges, link-local, CGNAT and
+  cloud metadata addresses (IPv4 and IPv6) are refused after DNS and again on every redirect.
+  The connection goes to the checked address itself, so a name cannot answer one address for
+  the check and another for the connection. With the add-on that is done by a CONNECT proxy on
+  `127.0.0.1` inside your process, with a random credential, because the add-on resolves names
+  on its own and takes no resolver; plain `http` with the add-on goes through plain Node.
+  Only `http` and `https`. Redirects are followed by this package one hop at a time, at most 10.
+  A body is capped at 8 MiB and a request at 25 seconds.
+
+**Some sites refuse a client whose TLS handshake is not a browser's.** For those, install the
+optional add-on and this package uses it automatically:
+
+```sh
+npm i @bowmark/fingerprint
+```
+
+Without it, requests go out through plain Node, and the `sec-ch-ua*` headers and any Chrome
+user agent are removed, because a Chrome identity over a Node handshake is easy for a site to
+spot. A request Bowmark marks as needing the fingerprint then falls back to
+Bowmark's connection under `"local-first"`, and under `"local"` fails with a message telling
+you to install the add-on. See the add-on's own README for bundling and AWS Lambda.
+
 **`run()` is designed for agents, not for you.** If you're writing code in your editor,
 use `session()` instead, with one exception: **reading a page**. `read.page`, `read.pages`,
 `browser_agent` and `web_form_fields` cannot run inside a `session()` (each call there is

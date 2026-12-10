@@ -118,6 +118,12 @@ export interface RunEnvelope<T = unknown> {
    * not a reason for `partial`, which is what `incomplete` is for. */
   notes?: { path: string; notes: string[] }[];
   meta?: { handoff?: Handoff; wwwAuthenticate?: string };
+  /** The egress the run used, echoed when the request named one. */
+  egress?: RunEgress;
+  /** With `egress: "local"` or `"local-first"`: the HTTP client this process relayed with,
+   * `"fingerprint"` (the `@bowmark/fingerprint` add-on, a Chrome TLS fingerprint) or
+   * `"node-fetch"` (plain Node). Absent when no local channel served the run. */
+  localClient?: "fingerprint" | "node-fetch";
   /** Present when the account owner has not accepted Bowmark's current Terms or
    * Privacy Policy. The run is unaffected; `notice.message` is for your user. */
   notice?: {
@@ -140,15 +146,21 @@ export interface RunOptions extends ClientOptions {
    * The call still answers within about 80 seconds, with `status: "running"` and a
    * `runId`; collect the rest with `collect(runId)`, repeating while it says `running`. */
   maxSeconds?: number;
-  /** `"default"` (Bowmark's connection), `"link"` (only a person's Chrome with Bowmark
-   * Buddy) or `"link-first"`. Left out, Bowmark picks. Same as the HTTP body field. */
-  egress?: "default" | "link" | "link-first";
+  /** Where the run's web requests leave from. `"default"` (Bowmark's connection),
+   * `"link"` (only a person's Chrome with Bowmark Buddy), `"link-first"`, `"local"` (only
+   * this Node process, over a channel `run()` holds open while the run is out) or
+   * `"local-first"` (this process first, Bowmark's connection for what it cannot do).
+   * Left out, Bowmark picks. Same as the HTTP body field. `"local"` needs Node 22 or later. */
+  egress?: RunEgress;
 }
+
+/** Every `egress` value `run()` takes. */
+export type RunEgress = "default" | "link" | "link-first" | "local" | "local-first";
 
 /** The run-level fields `postRun` puts in the `/v1/run` body beside `script`. */
 export interface RunBodyFields {
   maxSeconds?: number;
-  egress?: "default" | "link" | "link-first";
+  egress?: RunEgress;
 }
 
 /** Which (capability, provider) pair has no live grant. */
@@ -749,12 +761,12 @@ export async function callSiteTool(
 export async function postRun<T>(
   client: ResolvedClient,
   script: string,
-  opts: { idempotent?: boolean } & RunBodyFields = {},
+  opts: { idempotent?: boolean; extraHeaders?: Record<string, string> } & RunBodyFields = {},
 ): Promise<RunEnvelope<T>> {
   const body: Record<string, unknown> = { script };
   if (opts.maxSeconds !== undefined) body.maxSeconds = opts.maxSeconds;
   if (opts.egress !== undefined) body.egress = opts.egress;
-  return postRunBody<T>(client, body, opts.idempotent === true);
+  return postRunBody<T>(client, body, opts.idempotent === true, opts.extraHeaders);
 }
 
 /** Collect a run that answered `status: "running"`. Waits under 90 seconds per call;
@@ -770,6 +782,7 @@ async function postRunBody<T>(
   client: ResolvedClient,
   body: Record<string, unknown>,
   idempotent: boolean,
+  extraHeaders?: Record<string, string>,
 ): Promise<RunEnvelope<T>> {
   // Retried on a transport reset ONLY when the caller says the script is safe to send
   // twice. The transport cannot tell from the text: a script that starts a billed
@@ -779,7 +792,7 @@ async function postRunBody<T>(
     client,
     "/v1/run",
     body,
-    undefined,
+    extraHeaders,
     idempotent,
   );
   if (client.onLog) for (const line of payload?.logs ?? []) client.onLog(line);

@@ -58,5 +58,6 @@ Point it at the hosted MCP server, `https://api.bowmark.ai/mcp`, or install the
 | [`node/`](node/) | `@bowmark/web` on npm |
 | [`python/`](python/) | `bowmark-web` on PyPI |
 | [`python-stubs/`](python-stubs/) | `bowmark-web-stubs`, the typed `.pyi` declarations |
+| [`fingerprint/`](fingerprint/) | `@bowmark/fingerprint` on npm, the optional add-on that gives `@bowmark/web`'s local requests a Chrome TLS fingerprint |
 
 MIT licensed.

@@ -16,12 +16,15 @@
 // running in an isolate on ours. The types are generated once and describe both, so
 // the two must stay in sync — see `packages/runtime/src/namespace.ts`.
 
+import { type LocalRelayHandle, openLocalRelay } from "./local-relay.js";
 import { client } from "./session.js";
 import {
   BowmarkError,
-  postRun,
-  postCollect,
   type ClientOptions,
+  postCollect,
+  postRun,
+  type ResolvedClient,
+  type RunEgress,
   type RunEnvelope,
   type RunOptions,
   resolveClient,
@@ -46,6 +49,7 @@ export {
   type FetchLike,
   type Handoff,
   type OpenedSession,
+  type RunEgress,
   type RunEnvelope,
   type RunOptions,
 } from "./transport.js";
@@ -103,11 +107,92 @@ export function run<T = unknown>(script: string, opts: RunOptions = {}): Promise
       ),
     );
   }
-  return postRun<T>(resolveClient(opts), script, {
+  const resolved = resolveClient(opts);
+  if (opts.egress === "local" || opts.egress === "local-first") {
+    return runWithLocalRelay<T>(resolved, script, opts, opts.egress);
+  }
+  return postRun<T>(resolved, script, {
     idempotent: opts.idempotent,
     maxSeconds: opts.maxSeconds,
     egress: opts.egress,
   });
+}
+
+/** The header naming the run's local relay channel. */
+const LOCAL_INSTALL_HEADER = "x-bowmark-link-install";
+
+/** Channels held open for a run that answered `running`, by run id, so `collect()` can
+ * close them when the run ends. Each also closes on its own after the run's longest life. */
+const openRelays = new Map<
+  string,
+  { handle: LocalRelayHandle; timer: ReturnType<typeof setTimeout> }
+>();
+
+/** `egress: "local"` / `"local-first"`: open the channel, send the run naming it, and keep
+ * it open exactly as long as the run is out. */
+async function runWithLocalRelay<T>(
+  resolved: ResolvedClient,
+  script: string,
+  opts: RunOptions,
+  egress: Extract<RunEgress, "local" | "local-first">,
+): Promise<RunEnvelope<T>> {
+  if (!resolved.apiKey) {
+    // postRun refuses with the full sign-up steps; reach it with nothing opened.
+    return postRun<T>(resolved, script, { egress });
+  }
+  let handle: LocalRelayHandle | null = null;
+  try {
+    handle = await openLocalRelay({
+      baseUrl: resolved.baseUrl,
+      apiKey: resolved.apiKey,
+      onLog: resolved.onLog,
+    });
+  } catch (err) {
+    const why = err instanceof Error ? err.message : String(err);
+    if (egress === "local") {
+      throw new BowmarkError(`egress "local" could not open its channel: ${why}`, {
+        code: "local_relay_unavailable",
+        cause: err instanceof Error ? err : undefined,
+      });
+    }
+    resolved.onLog?.(
+      `[bowmark] the local relay did not open (${why}); running on Bowmark's connection`,
+    );
+  }
+  let envelope: RunEnvelope<T>;
+  try {
+    envelope = await postRun<T>(resolved, script, {
+      idempotent: opts.idempotent,
+      maxSeconds: opts.maxSeconds,
+      egress,
+      ...(handle ? { extraHeaders: { [LOCAL_INSTALL_HEADER]: handle.install } } : {}),
+    });
+  } catch (err) {
+    handle?.close();
+    throw err;
+  }
+  if (handle && envelope.status === "running" && envelope.runId) {
+    keepRelayFor(envelope.runId, handle, opts.maxSeconds);
+  } else {
+    handle?.close();
+  }
+  return envelope;
+}
+
+function keepRelayFor(runId: string, handle: LocalRelayHandle, maxSeconds?: number): void {
+  // The run cannot outlive its own budget; a minute on top covers the last answer.
+  const lifeMs = ((maxSeconds ?? 900) + 60) * 1000;
+  const timer = setTimeout(() => releaseRelay(runId), lifeMs);
+  (timer as { unref?: () => void }).unref?.();
+  openRelays.set(runId, { handle, timer });
+}
+
+function releaseRelay(runId: string): void {
+  const held = openRelays.get(runId);
+  if (!held) return;
+  clearTimeout(held.timer);
+  held.handle.close();
+  openRelays.delete(runId);
 }
 
 const RUN_OPTION_KEYS = new Set([
@@ -142,7 +227,11 @@ export function collect<T = unknown>(
       ),
     );
   }
-  return postCollect<T>(resolveClient(opts), runId);
+  return postCollect<T>(resolveClient(opts), runId).then((envelope) => {
+    // The run ended, so a local relay channel held open for it closes.
+    if (envelope.status !== "running") releaseRelay(runId);
+    return envelope;
+  });
 }
 
 function describeValue(value: unknown): string {

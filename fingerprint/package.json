@@ -1,0 +1,54 @@
+{
+  "name": "@bowmark/fingerprint",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Optional add-on for @bowmark/web: lets egress \"local\" send requests with a Chrome TLS fingerprint from your own machine.",
+  "license": "MIT",
+  "homepage": "https://bowmark.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bowmark-ai/web.git",
+    "directory": "fingerprint"
+  },
+  "bugs": {
+    "url": "https://github.com/bowmark-ai/web/issues"
+  },
+  "keywords": [
+    "bowmark",
+    "tls-fingerprint",
+    "http-client"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "impit": "^0.14.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.19",
+    "typescript": "~7.0.2"
+  }
+}

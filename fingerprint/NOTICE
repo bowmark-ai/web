@@ -1,0 +1,7 @@
+@bowmark/fingerprint
+Copyright 2026 Bowmark AI
+
+This package depends on impit (https://github.com/apify/impit),
+Copyright Apify Technologies s.r.o., licensed under the Apache License, Version 2.0.
+impit is installed from npm as a dependency; its source is not copied into this package.
+See THIRD_PARTY_NOTICES.md.

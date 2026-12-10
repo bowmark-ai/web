@@ -44,6 +44,14 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build": "node scripts/build.mjs"
   },
+  "peerDependencies": {
+    "@bowmark/fingerprint": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@bowmark/fingerprint": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@types/node": "^22.19.19",
     "typescript": "~7.0.2"
