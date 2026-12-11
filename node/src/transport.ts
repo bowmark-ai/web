@@ -152,6 +152,49 @@ export interface RunOptions extends ClientOptions {
    * `"local-first"` (this process first, Bowmark's connection for what it cannot do).
    * Left out, Bowmark picks. Same as the HTTP body field. `"local"` needs Node 22 or later. */
   egress?: RunEgress;
+  /** Only with `egress: "local"` or `"local-first"` (any other egress is refused): the limits
+   * this process applies to the requests it performs. `timeoutMs` per request (default 25000,
+   * 1000 to 120000), `maxBodyBytes` per answer (default 8 MiB, at most 11 MiB), and
+   * `allowPrivate`, hosts and addresses on your own network the relay may reach
+   * (`"intranet.corp.example"`, `"*.corp.internal"`, `"10.0.0.0/8"`, `"fd00::/8"`). Cloud
+   * metadata and link-local addresses stay blocked even when listed. A value over a ceiling
+   * is clamped to it. The list never leaves this process. `secrets`, `session` and
+   * `cookieStore` keep credentials, cookies and session tokens on this machine: Bowmark sees
+   * markers and stand-ins, never values. */
+  local?: RunLocalOptions;
+}
+
+/** `run()`'s `local` option. See `RunOptions.local`. */
+export interface RunLocalOptions {
+  timeoutMs?: number;
+  maxBodyBytes?: number;
+  allowPrivate?: readonly string[];
+  /** Credentials this process fills in itself: `{ name: { value, hosts } }`. Bowmark learns
+   * only the names; `bowmark.secret("name")` in a script is a marker this process replaces
+   * with the value, and only on a request to one of `hosts` (`"login.example.com"`,
+   * `"*.example.com"`). A request taking it anywhere else is refused before it is sent. */
+  secrets?: Readonly<Record<string, { value: string; hosts: readonly string[] }>>;
+  /** Keep the run's cookies in this process; Bowmark sees each cookie's name with a stand-in
+   * value. Default: on when `secrets` is set. */
+  session?: boolean;
+  /** Load the cookie jar from here when the run starts and save its persistent cookies when
+   * it ends. Needs `session`. */
+  cookieStore?: {
+    get(): RunLocalCookie[] | null | undefined | Promise<RunLocalCookie[] | null | undefined>;
+    set(cookies: RunLocalCookie[]): void | Promise<void>;
+  };
+}
+
+/** One cookie in `local.cookieStore`. */
+export interface RunLocalCookie {
+  name: string;
+  value: string;
+  domain: string;
+  hostOnly: boolean;
+  path: string;
+  secure: boolean;
+  httpOnly: boolean;
+  expires?: number;
 }
 
 /** Every `egress` value `run()` takes. */

@@ -16,7 +16,13 @@
 // running in an isolate on ours. The types are generated once and describe both, so
 // the two must stay in sync — see `packages/runtime/src/namespace.ts`.
 
-import { type LocalRelayHandle, openLocalRelay } from "./local-relay.js";
+import {
+  type LocalLimits,
+  LocalOptionError,
+  type LocalRelayHandle,
+  openLocalRelay,
+  resolveLocalOptions,
+} from "./local-relay.js";
 import { client } from "./session.js";
 import {
   BowmarkError,
@@ -51,6 +57,8 @@ export {
   type OpenedSession,
   type RunEgress,
   type RunEnvelope,
+  type RunLocalCookie,
+  type RunLocalOptions,
   type RunOptions,
 } from "./transport.js";
 
@@ -107,9 +115,26 @@ export function run<T = unknown>(script: string, opts: RunOptions = {}): Promise
       ),
     );
   }
+  const isLocal = opts.egress === "local" || opts.egress === "local-first";
+  if (opts.local !== undefined && !isLocal) {
+    return Promise.reject(
+      new BowmarkError(
+        `run() takes "local" only with egress "local" or "local-first", and egress is ${opts.egress === undefined ? "not set" : `"${opts.egress}"`}. ` +
+          'Its limits apply to requests your own process performs; add egress: "local" or remove local.',
+        { code: "run_local_needs_local_egress" },
+      ),
+    );
+  }
   const resolved = resolveClient(opts);
   if (opts.egress === "local" || opts.egress === "local-first") {
-    return runWithLocalRelay<T>(resolved, script, opts, opts.egress);
+    let limits: LocalLimits;
+    try {
+      limits = resolveLocalOptions(opts.local, resolved.onLog);
+    } catch (err) {
+      if (!(err instanceof LocalOptionError)) throw err;
+      return Promise.reject(new BowmarkError(err.message, { code: "run_local_option_invalid" }));
+    }
+    return runWithLocalRelay<T>(resolved, script, opts, opts.egress, limits);
   }
   return postRun<T>(resolved, script, {
     idempotent: opts.idempotent,
@@ -135,6 +160,7 @@ async function runWithLocalRelay<T>(
   script: string,
   opts: RunOptions,
   egress: Extract<RunEgress, "local" | "local-first">,
+  limits: LocalLimits,
 ): Promise<RunEnvelope<T>> {
   if (!resolved.apiKey) {
     // postRun refuses with the full sign-up steps; reach it with nothing opened.
@@ -146,11 +172,17 @@ async function runWithLocalRelay<T>(
       baseUrl: resolved.baseUrl,
       apiKey: resolved.apiKey,
       onLog: resolved.onLog,
+      limits,
     });
   } catch (err) {
     const why = err instanceof Error ? err.message : String(err);
-    if (egress === "local") {
-      throw new BowmarkError(`egress "local" could not open its channel: ${why}`, {
+    // With an allowPrivate list, a run that falls back to Bowmark's connection would send
+    // the requests meant for your own network from Bowmark's servers, which cannot reach
+    // them and must not be handed their URLs. So it fails as `local` does.
+    // Likewise with local secrets or a local session: Bowmark's servers hold neither the
+    // values nor the cookies, and must never be handed them.
+    if (egress === "local" || limits.allow || limits.vault) {
+      throw new BowmarkError(`egress "${egress}" could not open its channel: ${why}`, {
         code: "local_relay_unavailable",
         cause: err instanceof Error ? err : undefined,
       });
@@ -205,6 +237,7 @@ const RUN_OPTION_KEYS = new Set([
   "idempotent",
   "maxSeconds",
   "egress",
+  "local",
 ]);
 
 /** Collect a run that answered `status: "running"` (a `run()` given `maxSeconds`).

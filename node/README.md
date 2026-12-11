@@ -164,7 +164,77 @@ res.localClient; // "node-fetch", or "fingerprint" with the add-on below
   `127.0.0.1` inside your process, with a random credential, because the add-on resolves names
   on its own and takes no resolver; plain `http` with the add-on goes through plain Node.
   Only `http` and `https`. Redirects are followed by this package one hop at a time, at most 10.
-  A body is capped at 8 MiB and a request at 25 seconds.
+  By default a body is capped at 8 MiB and a request at 25 seconds.
+- **`local` tunes the limits, and opens private hosts you name.** Accepted only with
+  `egress: "local"` or `"local-first"`; with any other egress `run()` throws
+  `run_local_needs_local_egress`, so a typo cannot drop your limits silently.
+
+  ```ts
+  await run(script, {
+    egress: "local",
+    local: { timeoutMs: 60_000, maxBodyBytes: 10 * 1024 * 1024, allowPrivate: ["wiki.corp.example"] },
+  });
+  ```
+
+  | Option | Default | Range |
+  |---|---|---|
+  | `timeoutMs` | 25 000 | 1 000 to 120 000 (the longest a run may take). Sent when the channel opens, and Bowmark clamps it again on its side |
+  | `maxBodyBytes` | 8 MiB | 1 to 11 MiB (an answer travels base64-encoded over a 16 MiB channel frame) |
+  | `allowPrivate` | none | up to 256 entries |
+
+  Over a ceiling is lowered to it with a logged line; under a minimum, a wrong type or an
+  unknown key throws `run_local_option_invalid`. The redirect cap stays 10.
+
+  `allowPrivate` entries are an exact name (`wiki.corp.example`), a wildcard (`*.corp.internal`,
+  subdomains only), or an IPv4/IPv6 address or CIDR range (`10.0.0.0/8`, `fd00::/8`, `127.0.0.1`,
+  `[::1]`). A name entry opens whatever private address that name resolves to; an address entry
+  opens that address whatever name led there. `localhost` opens only when listed by name. Every
+  resolved address must pass, on every redirect hop, and the connection is pinned to the checked
+  address exactly as above (also through the add-on's CONNECT proxy). **Cloud metadata and
+  link-local stay blocked even when listed** (`169.254.0.0/16`, `fd00:ec2::254`, `fe80::/10`, and
+  names such as `metadata.google.internal`); listing one throws, and a wide range like `0.0.0.0/0`
+  is accepted with those still blocked inside it. **The list never leaves your process**: it is not
+  in the channel's auth frame, and a command from Bowmark cannot widen it.
+
+  **A request the list opened never falls back.** Its failures start `private: ` and are never sent
+  from Bowmark under `"local-first"`, because Bowmark cannot reach your network and the URL would
+  leave your machine. A private address you did not list is still refused before sending and falls
+  back as before. With `allowPrivate` set, `"local-first"` also throws `local_relay_unavailable`
+  when the channel cannot open, rather than running on Bowmark's route.
+
+- **`local.secrets`, `local.session` and `local.cookieStore` keep credentials, cookies and session
+  tokens in your process** (`src/local-secrets.ts`). Bowmark's servers learn only the secret NAMES
+  (in the channel's auth frame) and whether the session is kept. A script's
+  `bowmark.secret("name")` resolves to a marker, `BOWMARK-SECRET.<name>.END`; this process swaps it
+  for the value just before sending, in the URL, the headers (Basic auth decoded and re-encoded)
+  and the body (form-encoded in a form body, JSON-escaped in a JSON one), and only when the
+  request's host and port match that secret's `hosts` AND the request is `https:`. A pattern with
+  no port (`*.hilton.com`) matches only the default port; `host:port` and `[v6]:port` name another.
+  Plain `http:` carries a value only to a host on the caller's `allowPrivate` list. Every redirect
+  hop is checked again, so an https → http downgrade refuses. An unknown or
+  malformed marker is refused, never sent literally. Answers are scrubbed back to markers in the
+  headers, the final URL and the body (raw, URL-encoded, form-encoded, base64, JSON-escaped and
+  HTML-escaped forms). With `session`, Set-Cookie stays in the jar and Bowmark sees
+  `BOWMARK-COOKIE.<id>.END` stand-ins; a stand-in sent to a host the cookie does not belong to, or
+  over plain http, is refused, and the jar attaches nothing to a plain http request. Captured
+  tokens are https-only too and bound to the port that answered them; a token hint may not name a
+  port. A provider can name tokens to keep with the `x-bowmark-local-tokens` request header
+  (stripped before sending), and response headers named like a session token are kept without one.
+  **A failure here starts `protected: ` and never falls back** under `"local-first"`, and with a
+  vault the channel failing to open throws `local_relay_unavailable`.
+
+  ```ts
+  await run(`return await bowmark.providers.hilton.getLoyaltyAccount()`, {
+    egress: "local",
+    local: { session: true, cookieStore: { get: loadCookies, set: saveCookies } },
+  });
+  ```
+
+  On the server side a kept session means no Bowmark grant or saved login rides the run: a unit's
+  `requireSession` gets an empty grant (connection id `local-session`) and the site refusing the
+  cookies is a plain error, never a sign-in pause. **The limit:** a token in a page or JSON body
+  that no hint names, in a field that does not look like one, passes through as page content.
+  Cookie values under 4 characters are not scrubbed (they would scrub ordinary words).
 
 **Some sites refuse a client whose TLS handshake is not a browser's.** For those, install the
 optional add-on and this package uses it automatically:

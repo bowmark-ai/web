@@ -11,27 +11,232 @@
 //   - its scheme is not http or https;
 //   - its host resolves to a loopback, private, link-local, CGNAT or cloud-metadata
 //     address. Checked AFTER DNS resolution, on the connection the request actually uses,
-//     and again on every redirect hop;
-//   - its answer is larger than `LOCAL_BODY_CAP_BYTES`, or it takes longer than
-//     `LOCAL_REQUEST_TIMEOUT_MS`.
+//     and again on every redirect hop. The caller's own `local.allowPrivate` list may open
+//     the private part of that (`address-policy.ts`); metadata and link-local never open;
+//   - its answer is larger than the body cap, or it takes longer than the timeout (both
+//     the caller's `local` options, clamped to `LOCAL_BODY_CAP_MAX_BYTES` and
+//     `LOCAL_REQUEST_TIMEOUT_MAX_MS`).
 // The channel authenticates with the run's own API key, and the server sends a channel only
-// the requests of the run that named it.
+// the requests of the run that named it. The allowlist is never sent on the channel, and
+// nothing the server sends is read as one.
+//
+// A request the allowlist touched (its host is listed, or a hop connected to an address the
+// list opened) fails as `private: …`, a prefix the server's `local-first` fallback does NOT
+// read: Bowmark's servers cannot reach the caller's intranet, and resending such a request
+// from them would hand its URL to the network route Bowmark uses.
 //
 // The module is reached only from Node (`egress: "local"` is a Node option), so every Node
 // builtin is loaded with a dynamic `import()` and typed locally: this package compiles with
 // no Node types, and a browser bundle that never sets the option never loads them.
 
+import {
+  hostListed,
+  isNeverReachable,
+  nameListed,
+  addressListed,
+  parseAllowPrivate,
+  parseIPv4,
+  parseIPv6,
+  type PrivateAllowlist,
+} from "./address-policy.js";
+import {
+  type LocalCookieStore,
+  type LocalSecretOption,
+  LOCAL_TOKENS_HEADER,
+  LocalVault,
+  parseCookieStore,
+  parseLocalSecrets,
+  SecretRefusal,
+} from "./local-secrets.js";
+
 /** The HTTP client this process reports when the channel opens. */
 export type LocalRelayClient = "fingerprint" | "node-fetch";
 
-/** The largest answer body the relay carries back, in bytes (after decoding). */
+/** The default largest answer body the relay carries back, in bytes (after decoding). */
 export const LOCAL_BODY_CAP_BYTES = 8 * 1024 * 1024;
-/** How long one request may take, redirects included. The server waits 30 s. */
+/** The largest websocket frame the api's hub accepts (`MAX_PAYLOAD` in
+ * `apps/api/src/link-hub.ts`). An answer over it closes the WHOLE channel, failing every
+ * other request of the run, so the relay refuses to send one. */
+export const LOCAL_FRAME_MAX_BYTES = 16 * 1024 * 1024;
+/** The highest body cap a caller may set. A body travels base64 in a JSON frame (4/3 its
+ * size), so 11 MiB is 14.67 MiB on the wire, leaving 1.33 MiB of the 16 MiB frame for the
+ * headers, the cookies and the final URL. */
+export const LOCAL_BODY_CAP_MAX_BYTES = 11 * 1024 * 1024;
+/** The default time one request may take, redirects included. */
 export const LOCAL_REQUEST_TIMEOUT_MS = 25_000;
-/** How many redirects one request may follow. */
+/** The shortest timeout a caller may set. */
+export const LOCAL_REQUEST_TIMEOUT_MIN_MS = 1_000;
+/** The longest timeout a caller may set: the executor's ordinary run ceiling
+ * (`RUN_TIMEOUT_MS`, 120 s). The hub waits this plus 5 s, clamped again on its side
+ * (`LOCAL_RELAY_TIMEOUT_MAX_MS` in `apps/api/src/link-hub.ts`). */
+export const LOCAL_REQUEST_TIMEOUT_MAX_MS = 120_000;
+/** How many redirects one request may follow. Fixed: not a caller option. */
 export const LOCAL_MAX_REDIRECTS = 10;
 /** How long the channel may take to open and be accepted. */
 export const LOCAL_CHANNEL_OPEN_MS = 10_000;
+
+/** `run()`'s `local` option, as a caller writes it. */
+export interface LocalOptions {
+  /** How long one request may take, redirects included. Default 25000, 1000 to 120000. */
+  timeoutMs?: number;
+  /** The largest answer body, in bytes after decoding. Default 8 MiB, at most 11 MiB. */
+  maxBodyBytes?: number;
+  /** Hosts and addresses on the caller's own network the relay may reach: exact names,
+   * `*.` wildcards, IP addresses or CIDR ranges. Metadata and link-local never open. */
+  allowPrivate?: readonly string[];
+  /** Credentials this process fills in itself, by name: `{ name: { value, hosts } }`. The
+   * server learns the names only; a script or provider holds `bowmark.secret("name")`, a
+   * marker. Each value is sent only to a host its `hosts` list matches (`local-secrets.ts`). */
+  secrets?: Readonly<Record<string, LocalSecretOption>>;
+  /** Keep the run's cookies in this process; the server sees stand-ins. Default: on when
+   * `secrets` is set, off otherwise. */
+  session?: boolean;
+  /** Where the cookie jar is loaded from at the start of a run and saved to at its end
+   * (persistent cookies only). Needs `session`. */
+  cookieStore?: LocalCookieStore;
+}
+
+/** The limits one channel applies to every request it performs. */
+export interface LocalLimits {
+  timeoutMs: number;
+  maxBodyBytes: number;
+  /** Null: the private block holds in full, as with no option. */
+  allow: PrivateAllowlist | null;
+  /** The run's secrets, tokens and cookie jar. Null: none (every request passes as sent). */
+  vault?: LocalVault | null;
+  /** The caller's cookie store, when `session` is on. */
+  cookieStore?: LocalCookieStore | null;
+}
+
+export const DEFAULT_LOCAL_LIMITS: LocalLimits = {
+  timeoutMs: LOCAL_REQUEST_TIMEOUT_MS,
+  maxBodyBytes: LOCAL_BODY_CAP_BYTES,
+  allow: null,
+  vault: null,
+  cookieStore: null,
+};
+
+/** A `local` option `run()` refuses, with the sentence saying why. */
+export class LocalOptionError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "LocalOptionError";
+  }
+}
+
+const LOCAL_OPTION_KEYS = [
+  "timeoutMs",
+  "maxBodyBytes",
+  "allowPrivate",
+  "secrets",
+  "session",
+  "cookieStore",
+] as const;
+
+/** Check `run()`'s `local` option and turn it into limits. A wrong type, a value under the
+ * floor, an unknown key or a bad `allowPrivate` entry throws `LocalOptionError`; a value
+ * over a ceiling is clamped to it, and said through `onLog`. */
+export function resolveLocalOptions(raw: unknown, onLog?: (line: string) => void): LocalLimits {
+  if (raw === undefined) return DEFAULT_LOCAL_LIMITS;
+  if (raw === null || typeof raw !== "object" || Array.isArray(raw)) {
+    throw new LocalOptionError(
+      `local must be an object like { timeoutMs: 60000, maxBodyBytes: 10485760, allowPrivate: ["intranet.corp.example"] }, and got ${raw === null ? "null" : Array.isArray(raw) ? "an array" : `a ${typeof raw}`}.`,
+    );
+  }
+  const o = raw as Record<string, unknown>;
+  const unknown = Object.keys(o).filter(
+    (k) => !(LOCAL_OPTION_KEYS as readonly string[]).includes(k),
+  );
+  if (unknown.length) {
+    throw new LocalOptionError(
+      `local does not take ${unknown.map((k) => `"${k}"`).join(", ")}. Its options are: ${LOCAL_OPTION_KEYS.join(", ")}. The redirect limit (${LOCAL_MAX_REDIRECTS}) is fixed.`,
+    );
+  }
+  const whole = (
+    key: string,
+    value: unknown,
+    min: number,
+    max: number,
+    dflt: number,
+    unit: string,
+  ): number => {
+    if (value === undefined) return dflt;
+    if (typeof value !== "number" || !Number.isInteger(value)) {
+      throw new LocalOptionError(
+        `local.${key} must be a whole number of ${unit}, and got ${typeof value === "number" ? String(value) : `a ${typeof value}`}.`,
+      );
+    }
+    if (value < min) {
+      throw new LocalOptionError(`local.${key} must be at least ${min} ${unit}, and got ${value}.`);
+    }
+    if (value > max) {
+      onLog?.(
+        `[bowmark] local.${key} ${value} is over its ceiling of ${max} ${unit}; using ${max}`,
+      );
+      return max;
+    }
+    return value;
+  };
+  let allow: PrivateAllowlist | null = null;
+  if (o.allowPrivate !== undefined) {
+    try {
+      const parsed = parseAllowPrivate(o.allowPrivate);
+      allow = parsed.entries.length ? parsed : null;
+    } catch (err) {
+      throw new LocalOptionError((err as Error).message);
+    }
+  }
+  let secrets: ReturnType<typeof parseLocalSecrets>;
+  let cookieStore: LocalCookieStore | null;
+  try {
+    secrets = parseLocalSecrets(o.secrets);
+    cookieStore = parseCookieStore(o.cookieStore);
+  } catch (err) {
+    throw new LocalOptionError((err as Error).message);
+  }
+  if (o.session !== undefined && typeof o.session !== "boolean") {
+    throw new LocalOptionError(
+      `local.session must be true or false, and got a ${typeof o.session}.`,
+    );
+  }
+  const session = o.session ?? secrets.size > 0;
+  if (cookieStore && !session) {
+    throw new LocalOptionError(
+      "local.cookieStore keeps the run's cookie jar, and local.session is off. Set session: true, or remove cookieStore.",
+    );
+  }
+  const plainList = allow;
+  const vault =
+    secrets.size > 0 || session
+      ? new LocalVault({
+          secrets,
+          session,
+          // Plain http carries a value only to a host the caller listed on allowPrivate.
+          plainHttpAllowed: (host) => plainList !== null && hostListed(plainList, host),
+        })
+      : null;
+  return {
+    timeoutMs: whole(
+      "timeoutMs",
+      o.timeoutMs,
+      LOCAL_REQUEST_TIMEOUT_MIN_MS,
+      LOCAL_REQUEST_TIMEOUT_MAX_MS,
+      LOCAL_REQUEST_TIMEOUT_MS,
+      "milliseconds",
+    ),
+    maxBodyBytes: whole(
+      "maxBodyBytes",
+      o.maxBodyBytes,
+      1,
+      LOCAL_BODY_CAP_MAX_BYTES,
+      LOCAL_BODY_CAP_BYTES,
+      "bytes",
+    ),
+    allow,
+    vault,
+    cookieStore,
+  };
+}
 
 /** One request the server asks this process to make. */
 export interface LocalFetchCommand {
@@ -71,6 +276,13 @@ export interface RawRequest {
   body?: Uint8Array;
   /** Milliseconds left for this hop. */
   timeoutMs: number;
+  /** The body cap. Default `LOCAL_BODY_CAP_BYTES`. */
+  maxBodyBytes?: number;
+  /** The caller's `allowPrivate` list. Absent: the private block holds in full. */
+  allow?: PrivateAllowlist | null;
+  /** Set by the sender when it connected (or was about to) to an address only the list
+   * opened, so a failure after that is never resent from Bowmark's servers. */
+  scope?: { private: boolean };
 }
 
 /** Sends one request with no redirect following. Each implementation checks the address
@@ -139,7 +351,8 @@ function asNotSent(err: unknown, host: string): unknown {
 /** A refusal or not-sent failure on a REDIRECT hop: the first hop already reached the site,
  * so it is no longer "never sent". Worded apart, so only a read may be retried elsewhere. */
 function afterRedirect(err: unknown): unknown {
-  if (err instanceof RelayRefusal) return new RelayFailure(`redirect ${err.message}`);
+  if (err instanceof RelayRefusal || err instanceof SecretRefusal)
+    return new RelayFailure(`redirect ${err.message}`);
   if (err instanceof RelayNotSent) return new RelayFailure(`redirect ${err.message}`);
   return err;
 }
@@ -188,61 +401,6 @@ function isBlockedV4([a, b]: number[]): boolean {
   return false;
 }
 
-function parseIPv4(s: string): number[] | null {
-  const parts = s.split(".");
-  if (parts.length !== 4) return null;
-  const out: number[] = [];
-  for (const p of parts) {
-    if (!/^\d{1,3}$/.test(p)) return null;
-    const n = Number(p);
-    if (n > 255) return null;
-    out.push(n);
-  }
-  return out;
-}
-
-function parseIPv6(input: string): number[] | null {
-  let s = input.startsWith("[") && input.endsWith("]") ? input.slice(1, -1) : input;
-  const zone = s.indexOf("%");
-  if (zone >= 0) s = s.slice(0, zone);
-  if (!s.includes(":")) return null;
-  // A trailing dotted IPv4 counts as two words.
-  let tail: number[] = [];
-  const lastColon = s.lastIndexOf(":");
-  const maybeV4 = s.slice(lastColon + 1);
-  if (maybeV4.includes(".")) {
-    const v4 = parseIPv4(maybeV4);
-    if (!v4) return null;
-    tail = [((v4[0] ?? 0) << 8) | (v4[1] ?? 0), ((v4[2] ?? 0) << 8) | (v4[3] ?? 0)];
-    s = `${s.slice(0, lastColon + 1)}0:0`;
-  }
-  const halves = s.split("::");
-  if (halves.length > 2) return null;
-  const parse = (part: string): number[] | null => {
-    if (part === "") return [];
-    const words: number[] = [];
-    for (const w of part.split(":")) {
-      if (!/^[0-9a-fA-F]{1,4}$/.test(w)) return null;
-      words.push(Number.parseInt(w, 16));
-    }
-    return words;
-  };
-  const head = parse(halves[0] ?? "");
-  const rest = halves.length === 2 ? parse(halves[1] ?? "") : [];
-  if (!head || !rest) return null;
-  let words: number[];
-  if (halves.length === 2) {
-    const fill = 8 - head.length - rest.length;
-    if (fill < 1) return null;
-    words = [...head, ...new Array<number>(fill).fill(0), ...rest];
-  } else {
-    words = head;
-  }
-  if (words.length !== 8) return null;
-  if (tail.length) words.splice(6, 2, ...tail);
-  return words;
-}
-
 /** The URL's host as an IP literal, or null when it is a name. */
 export function ipLiteral(url: URL): string | null {
   const host = url.hostname;
@@ -250,19 +408,55 @@ export function ipLiteral(url: URL): string | null {
   return parseIPv4(host) ? host : null;
 }
 
+/** What the relay does with one address it would connect to for `host`: `public` and
+ * `opened` (a private address the caller's list opens, by the host's name or a listed range)
+ * connect; `private` and `never` (metadata, link-local, reserved) are refused. */
+export type AddressKind = "public" | "opened" | "private" | "never";
+
+export function addressKind(
+  address: string,
+  host: string,
+  allow?: PrivateAllowlist | null,
+): AddressKind {
+  if (!isBlockedAddress(address)) return "public";
+  if (isNeverReachable(address)) return "never";
+  if (allow && (nameListed(allow, host) || addressListed(allow, address))) return "opened";
+  return "private";
+}
+
+/** The refusal for an address `addressKind` did not let through. */
+function addressRefusal(kind: "private" | "never", host: string, address: string): RelayRefusal {
+  if (kind === "never") {
+    const subject = host === address ? host : `${host} resolves to ${address}, which`;
+    return new RelayRefusal(
+      `${subject} is a private, loopback or metadata address; cloud metadata, link-local and reserved addresses stay blocked even when allowPrivate lists them`,
+    );
+  }
+  return host === address
+    ? new RelayRefusal(`${host} is a private, loopback or metadata address`)
+    : new RelayRefusal(`${host} resolves to a private, loopback or metadata address`);
+}
+
 /** Refuse a URL whose scheme or literal address is not allowed. Names are judged where
- * they resolve, by the sender. */
-export function assertAllowedUrl(url: URL): void {
+ * they resolve, by the sender. `allow` is the caller's own `allowPrivate` list. */
+export function assertAllowedUrl(url: URL, allow?: PrivateAllowlist | null): void {
   if (url.protocol !== "http:" && url.protocol !== "https:") {
     throw new RelayRefusal(`only http and https are allowed, not ${url.protocol.replace(":", "")}`);
   }
   if (url.username || url.password) throw new RelayRefusal("a URL carrying credentials");
   const literal = ipLiteral(url);
-  if (literal !== null && isBlockedAddress(literal)) {
-    throw new RelayRefusal(`${url.hostname} is a private, loopback or metadata address`);
+  if (literal !== null) {
+    const kind = addressKind(literal, literal, allow);
+    if (kind === "private" || kind === "never") throw addressRefusal(kind, literal, literal);
+    return;
   }
   const host = url.hostname.toLowerCase().replace(/\.$/, "");
-  if (host === "localhost" || host.endsWith(".localhost")) {
+  // A loopback NAME opens only by name: listing 127.0.0.1 opens http://127.0.0.1, not
+  // http://localhost, whose resolution this process does not control.
+  if (
+    (host === "localhost" || host.endsWith(".localhost")) &&
+    !(allow && nameListed(allow, host))
+  ) {
     throw new RelayRefusal(`${url.hostname} is a loopback name`);
   }
 }
@@ -313,14 +507,24 @@ class RelayFailure extends Error {}
 const REDIRECTS = new Set([301, 302, 303, 307, 308]);
 
 /** Perform one server request: check, send, follow redirects by hand (checking each hop),
- * and shape the answer. Never throws: every failure is an `{ ok: false, error }`. */
+ * and shape the answer. Never throws: every failure is an `{ ok: false, error }`. `limits`
+ * are the channel's (the caller's `local` option); absent, the defaults. */
 export async function performLocalFetch(
   command: LocalFetchCommand,
-  deps: { client: LocalRelayClient; send: Sender; now?: () => number },
+  deps: { client: LocalRelayClient; send: Sender; now?: () => number; limits?: LocalLimits },
 ): Promise<LocalFetchAnswer> {
   const now = deps.now ?? Date.now;
+  const limits = deps.limits ?? DEFAULT_LOCAL_LIMITS;
+  const allow = limits.allow;
+  const vault = limits.vault ?? null;
   const started = now();
   const ms = () => now() - started;
+  // The allowlist touched this request: its host is listed, or a hop connected to an
+  // address only the list opened. Then a failure is worded so `local-first` keeps it here.
+  let touched = false;
+  // The request carries a secret marker or a cookie stand-in, or the run keeps its session
+  // here. Then a failure is worded so `local-first` never resends it from Bowmark's servers.
+  let guarded = vault?.session === true;
   try {
     if (command.cmd !== "fetch")
       throw new RelayFailure(`refused: not a command this relay serves: ${String(command.cmd)}`);
@@ -332,6 +536,7 @@ export async function performLocalFetch(
     } catch {
       throw new RelayFailure("refused: the request URL does not parse");
     }
+    if (allow && hostListed(allow, url.hostname)) touched = true;
     if (command.fingerprint === true && deps.client === "node-fetch") {
       throw new RelayFailure(
         "refused: the request expects a Chrome TLS fingerprint and @bowmark/fingerprint is not installed",
@@ -339,39 +544,96 @@ export async function performLocalFetch(
     }
     const init = command.init ?? {};
     let method = typeof init.method === "string" ? init.method.toUpperCase() : "GET";
+    // `url`, `headers` and `body` stay as the server wrote them (markers and stand-ins in
+    // place) for every hop; each hop fills them in for ITS host just before sending.
     let headers = requestHeaders(init.headers, deps.client);
-    let body: Uint8Array | undefined =
+    let body: string | undefined =
       typeof init.body === "string" && method !== "GET" && method !== "HEAD"
-        ? new TextEncoder().encode(init.body)
+        ? init.body
         : undefined;
+    if (
+      LocalVault.carriesMarker(url.href) ||
+      Object.values(headers).some((v) => LocalVault.carriesMarker(v)) ||
+      (body !== undefined && LocalVault.carriesMarker(body)) ||
+      headers[LOCAL_TOKENS_HEADER] !== undefined
+    ) {
+      guarded = true;
+    }
+    const hints = vault ? LocalVault.tokenHints(headers, url) : [];
+    if (!vault) {
+      const { [LOCAL_TOKENS_HEADER]: _hint, ...rest } = headers;
+      headers = rest;
+    }
     for (let hop = 0; ; hop++) {
       let res: RawResponse;
+      const scope = { private: false };
+      let sentUrl = url;
       try {
-        assertAllowedUrl(url);
-        const left = LOCAL_REQUEST_TIMEOUT_MS - ms();
-        if (left <= 0) throw new RelayFailure(`timed out after ${LOCAL_REQUEST_TIMEOUT_MS}ms`);
+        if (allow && hostListed(allow, url.hostname)) touched = true;
+        assertAllowedUrl(url, allow);
+        const left = limits.timeoutMs - ms();
+        if (left <= 0) throw new RelayFailure(`timed out after ${limits.timeoutMs}ms`);
+        let sentHeaders = headers;
+        let sentBody = body;
+        if (vault) {
+          sentUrl = vault.fillUrl(url);
+          sentHeaders = vault.fillHeaders(headers, sentUrl);
+          if (body !== undefined) sentBody = vault.fillBody(body, headers, sentUrl);
+        } else if (
+          LocalVault.carriesMarker(url.href) ||
+          Object.values(headers).some((v) => LocalVault.carriesMarker(v)) ||
+          (body !== undefined && LocalVault.carriesMarker(body))
+        ) {
+          throw new SecretRefusal(
+            "the request carries a secret marker or a cookie stand-in, and this run was given no local.secrets or local.session, so it was not sent",
+          );
+        }
         res = await deps.send({
-          url,
+          url: sentUrl,
           method,
-          headers,
-          ...(body ? { body } : {}),
+          headers: sentHeaders,
+          ...(sentBody !== undefined ? { body: new TextEncoder().encode(sentBody) } : {}),
           timeoutMs: left,
+          maxBodyBytes: limits.maxBodyBytes,
+          allow,
+          scope,
         });
       } catch (err) {
+        if (scope.private) touched = true;
+        // A secret, token or cookie was involved, so the request stays local whatever it was.
+        if (err instanceof SecretRefusal) guarded = true;
         const shaped = asNotSent(err, url.hostname);
         throw hop > 0 ? afterRedirect(shaped) : shaped;
       }
-      const location = res.headers.find(([n]) => n.toLowerCase() === "location")?.[1];
+      if (scope.private) touched = true;
+      // Every hop's cookies go to the jar, so a login that sets its session on a redirect
+      // keeps it; the server sees stand-ins (or, with no session, the lines scrubbed).
+      const setCookies = vault ? vault.keepSetCookies(res.setCookies, sentUrl) : res.setCookies;
+      const rawLocation = res.headers.find(([n]) => n.toLowerCase() === "location")?.[1];
+      // A value the site echoed into a redirect is put back as its marker, so the next hop
+      // fills it in only if its host is one that value is bound to.
+      const location = rawLocation && vault ? vault.scrubText(rawLocation) : rawLocation;
       if (!REDIRECTS.has(res.status) || !location) {
-        return {
-          ok: true,
+        // Tokens first, so the scrub below already replaces each with its marker.
+        if (vault) vault.captureTokens(hints, res, sentUrl);
+        const answer = {
+          ok: true as const,
           status: res.status,
-          headers: answerHeaders(res.headers),
-          setCookies: res.setCookies,
-          finalUrl: url.href,
-          bodyBase64: toBase64(res.body),
+          headers: vault
+            ? scrubHeaders(answerHeaders(res.headers), vault)
+            : answerHeaders(res.headers),
+          setCookies,
+          finalUrl: vault ? vault.scrubText(url.href) : url.href,
+          bodyBase64: toBase64(vault ? vault.scrubBytes(res.body) : res.body),
           ms: ms(),
         };
+        const frame = frameBytes(answer);
+        if (frame > LOCAL_FRAME_MAX_BYTES - FRAME_SLACK_BYTES) {
+          throw new RelayFailure(
+            `answer too large: ${frame} bytes once encoded for the channel, over its ${LOCAL_FRAME_MAX_BYTES}-byte frame`,
+          );
+        }
+        return answer;
       }
       if (hop >= LOCAL_MAX_REDIRECTS) {
         throw new RelayFailure(`more than ${LOCAL_MAX_REDIRECTS} redirects`);
@@ -396,8 +658,46 @@ export async function performLocalFetch(
       url = next;
     }
   } catch (err) {
-    return { ok: false, error: failureText(err), ms: ms() };
+    let text = failureText(err, limits.timeoutMs);
+    if (vault) text = vault.scrubText(text);
+    return {
+      ok: false,
+      error: touched ? keptPrivate(text) : guarded ? keptLocal(text) : text,
+      ms: ms(),
+    };
   }
+}
+
+/** A failure of a request that carried a secret or a cookie this process keeps, or of any
+ * request on a run whose session lives here. Like `private:`, the `protected:` prefix is read
+ * by none of the server's `local-first` fallbacks, so it is never resent from Bowmark's
+ * servers, which hold neither the values nor the session. */
+export function keptLocal(text: string): string {
+  return `protected: ${text} (this request uses a credential or session your own process keeps, so it is never sent from Bowmark's servers instead)`;
+}
+
+function scrubHeaders(h: Record<string, string>, vault: LocalVault): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(h)) out[k] = vault.scrubText(v);
+  return out;
+}
+
+/** A failure of a request the allowlist touched. The `private:` prefix is read by none of
+ * the server's `local-first` fallbacks (`LINK_FIRST_FALLBACK` / `LINK_FIRST_READ_FALLBACK`
+ * in `packages/browser/src/caller-browser-route.ts`), so it is never resent from Bowmark's
+ * servers, which cannot reach the caller's network and must not be handed its URLs. */
+export function keptPrivate(text: string): string {
+  return `private: ${text} (this request is to a host or address your allowPrivate list opens, so it is never sent from Bowmark's servers instead)`;
+}
+
+/** Room left in a frame for the JSON around the fields `frameBytes` counts. */
+const FRAME_SLACK_BYTES = 64 * 1024;
+
+/** The bytes one answer takes as a websocket frame: the base64 body plus everything else
+ * the frame carries, measured in UTF-8. */
+function frameBytes(answer: { bodyBase64: string } & Record<string, unknown>): number {
+  const { bodyBase64, ...rest } = answer;
+  return bodyBase64.length + new TextEncoder().encode(JSON.stringify(rest)).length;
 }
 
 function withoutBodyHeaders(h: Record<string, string>): Record<string, string> {
@@ -424,8 +724,13 @@ function answerHeaders(raw: [string, string][]): Record<string, string> {
   return out;
 }
 
-function failureText(err: unknown): string {
-  if (err instanceof RelayRefusal || err instanceof RelayNotSent || err instanceof RelayFailure)
+function failureText(err: unknown, timeoutMs: number): string {
+  if (
+    err instanceof RelayRefusal ||
+    err instanceof RelayNotSent ||
+    err instanceof RelayFailure ||
+    err instanceof SecretRefusal
+  )
     return err.message;
   const e = err as {
     name?: string;
@@ -434,7 +739,7 @@ function failureText(err: unknown): string {
     cause?: { code?: string; message?: string };
   };
   if (e?.name === "TimeoutError" || e?.name === "AbortError") {
-    return `timed out after ${LOCAL_REQUEST_TIMEOUT_MS}ms`;
+    return `timed out after ${timeoutMs}ms`;
   }
   const code = e?.code ?? e?.cause?.code;
   const message = e?.message ?? String(err);
@@ -473,8 +778,15 @@ export async function defaultResolve(): Promise<Resolve> {
     });
 }
 
-/** Resolve `host` and refuse it if ANY of its addresses is blocked. */
-export async function checkedAddresses(host: string, resolve: Resolve): Promise<LookupResult[]> {
+/** Resolve `host` and refuse it if ANY of its addresses is not one the relay may reach.
+ * `allow` is the caller's own list; `scope.private` is set when one address is reachable only
+ * because the list opened it. */
+export async function checkedAddresses(
+  host: string,
+  resolve: Resolve,
+  allow?: PrivateAllowlist | null,
+  scope?: { private: boolean },
+): Promise<LookupResult[]> {
   let addrs: LookupResult[];
   try {
     addrs = await resolve(host);
@@ -485,9 +797,30 @@ export async function checkedAddresses(host: string, resolve: Resolve): Promise<
     );
   }
   if (!addrs.length) throw new RelayNotSent(`${host} did not resolve on this machine (no address)`);
-  const bad = addrs.find((a) => isBlockedAddress(a.address));
-  if (bad) throw new RelayRefusal(`${host} resolves to a private, loopback or metadata address`);
+  let opened = false;
+  for (const a of addrs) {
+    const kind = addressKind(a.address, host, allow);
+    if (kind === "never" || kind === "private") throw addressRefusal(kind, host, a.address);
+    if (kind === "opened") opened = true;
+  }
+  if (opened && scope) scope.private = true;
   return addrs;
+}
+
+/** The addresses one hop may connect to: an IP literal (checked again here, whatever the
+ * caller checked), or the checked resolution of a name. */
+async function pinnedAddresses(
+  url: URL,
+  resolve: Resolve,
+  allow?: PrivateAllowlist | null,
+  scope?: { private: boolean },
+): Promise<LookupResult[]> {
+  const literal = ipLiteral(url);
+  if (!literal) return checkedAddresses(url.hostname, resolve, allow, scope);
+  const kind = addressKind(literal, literal, allow);
+  if (kind === "never" || kind === "private") throw addressRefusal(kind, literal, literal);
+  if (kind === "opened" && scope) scope.private = true;
+  return [{ address: literal, family: literal.includes(":") ? 6 : 4 }];
 }
 
 /** The plain-Node sender: `node:http` / `node:https`, connecting ONLY to the address that
@@ -506,9 +839,8 @@ export async function nodeSender(
   return async (req) => {
     const literal = ipLiteral(req.url);
     const host = req.url.hostname;
-    const pinned = literal
-      ? [{ address: literal, family: literal.includes(":") ? 6 : 4 }]
-      : await checkedAddresses(host, lookupAll);
+    const cap = req.maxBodyBytes ?? LOCAL_BODY_CAP_BYTES;
+    const pinned = await pinnedAddresses(req.url, lookupAll, req.allow, req.scope);
     const lib = req.url.protocol === "https:" ? https : http;
     return new Promise<RawResponse>((resolveRes, reject) => {
       let settled = false;
@@ -542,10 +874,10 @@ export async function nodeSender(
           let size = 0;
           res.on("data", (c: Uint8Array) => {
             size += c.length;
-            if (size > LOCAL_BODY_CAP_BYTES) {
+            if (size > cap) {
               res.destroy();
               r.destroy();
-              done(() => reject(new RelayFailure(tooLarge())));
+              done(() => reject(new RelayFailure(tooLarge(cap))));
               return;
             }
             chunks.push(c);
@@ -558,7 +890,7 @@ export async function nodeSender(
                 const encoding = String(res.headers["content-encoding"] ?? "")
                   .toLowerCase()
                   .trim();
-                const bodyBytes = decode(zlib, raw, encoding);
+                const bodyBytes = decode(zlib, raw, encoding, cap);
                 const headers: [string, string][] = [];
                 const setCookies: string[] = [];
                 const list: string[] = res.rawHeaders ?? [];
@@ -578,7 +910,9 @@ export async function nodeSender(
       );
       const timer = setTimeout(() => {
         r.destroy();
-        done(() => reject(new RelayFailure(`timed out after ${LOCAL_REQUEST_TIMEOUT_MS}ms`)));
+        // Named like an abort, so the answer states the request's whole timeout.
+        const timedOut = Object.assign(new Error("timed out"), { name: "TimeoutError" });
+        done(() => reject(timedOut));
       }, req.timeoutMs);
       r.on("error", (e: unknown) => done(() => reject(e)));
       if (req.body) r.write(req.body);
@@ -587,8 +921,8 @@ export async function nodeSender(
   };
 }
 
-function tooLarge(): string {
-  return `answer too large: over ${LOCAL_BODY_CAP_BYTES} bytes`;
+function tooLarge(cap: number): string {
+  return `answer too large: over ${cap} bytes`;
 }
 
 function concat(chunks: Uint8Array[]): Uint8Array {
@@ -605,9 +939,9 @@ function concat(chunks: Uint8Array[]): Uint8Array {
 
 /** Decode a body by its content-encoding, capped at the body limit so a small compressed
  * answer cannot expand past it. */
-function decode(zlib: Any, raw: Uint8Array, encoding: string): Uint8Array {
+function decode(zlib: Any, raw: Uint8Array, encoding: string, cap: number): Uint8Array {
   if (!encoding || encoding === "identity" || raw.length === 0) return raw;
-  const opts = { maxOutputLength: LOCAL_BODY_CAP_BYTES };
+  const opts = { maxOutputLength: cap };
   let out = raw;
   // Several codings apply in the order listed, so they are undone in reverse.
   for (const coding of encoding
@@ -631,7 +965,7 @@ function decode(zlib: Any, raw: Uint8Array, encoding: string): Uint8Array {
     } catch (err) {
       if (err instanceof RelayFailure) throw err;
       if ((err as { code?: string }).code === "ERR_BUFFER_TOO_LARGE")
-        throw new RelayFailure(tooLarge());
+        throw new RelayFailure(tooLarge(cap));
       throw new RelayFailure(`the answer's ${coding} body did not decode`);
     }
   }
@@ -660,6 +994,8 @@ export async function startPinningProxy(
   resolve: Resolve,
   /** Test seam: stand-ins for `node:http` and `node:net`. */
   modules?: { http?: Any; net?: Any },
+  /** The caller's `allowPrivate` list, for a tunnel whose pin expired and is checked again. */
+  allow?: PrivateAllowlist | null,
 ): Promise<PinningProxy> {
   const http = modules?.http ?? (await nodeModule("node:http"));
   const net = modules?.net ?? (await nodeModule("node:net"));
@@ -699,11 +1035,11 @@ export async function startPinningProxy(
     try {
       const pinned = pins.get(target);
       if (pinned && Date.now() - pinned.at < PIN_TTL_MS) addrs = pinned.addrs;
-      else if (parseIPv4(host) || host.includes(":")) {
-        if (isBlockedAddress(host))
-          throw new RelayRefusal(`${host} is a private, loopback or metadata address`);
+      else if (parseIPv4(host) || parseIPv6(host)) {
+        const kind = addressKind(host, host, allow);
+        if (kind === "never" || kind === "private") throw addressRefusal(kind, host, host);
         addrs = [{ address: host, family: host.includes(":") ? 6 : 4 }];
-      } else addrs = await checkedAddresses(host, resolve);
+      } else addrs = await checkedAddresses(host, resolve, allow);
     } catch (err) {
       failures.set(target, { reason: (err as Error).message, at: Date.now() });
       refuse(client, "403 Forbidden");
@@ -760,10 +1096,8 @@ export function fingerprintSender(
 ): Sender {
   return async (req) => {
     if (req.url.protocol === "http:" && opts.plain) return opts.plain(req);
-    const literal = ipLiteral(req.url);
-    const addrs = literal
-      ? [{ address: literal, family: literal.includes(":") ? 6 : 4 }]
-      : await checkedAddresses(req.url.hostname, resolve);
+    const cap = req.maxBodyBytes ?? LOCAL_BODY_CAP_BYTES;
+    const addrs = await pinnedAddresses(req.url, resolve, req.allow, req.scope);
     const port = req.url.port || (req.url.protocol === "https:" ? "443" : "80");
     const hostPort = `${req.url.hostname}:${port}`;
     opts.proxy?.pin(hostPort, addrs);
@@ -787,12 +1121,12 @@ export function fingerprintSender(
       throw err;
     }
     const declared = Number(res.headers.get("content-length"));
-    if (Number.isFinite(declared) && declared > LOCAL_BODY_CAP_BYTES) {
+    if (Number.isFinite(declared) && declared > cap) {
       await res.body?.cancel().catch(() => undefined);
-      throw new RelayFailure(tooLarge());
+      throw new RelayFailure(tooLarge(cap));
     }
     const body = new Uint8Array(await res.arrayBuffer());
-    if (body.length > LOCAL_BODY_CAP_BYTES) throw new RelayFailure(tooLarge());
+    if (body.length > cap) throw new RelayFailure(tooLarge(cap));
     const headers: [string, string][] = [];
     res.headers.forEach((value, name) => {
       if (name.toLowerCase() !== "set-cookie") headers.push([name, value]);
@@ -856,11 +1190,14 @@ export async function openLocalRelay(opts: {
   baseUrl: string;
   apiKey: string;
   onLog?: (line: string) => void;
+  /** The caller's `local` option, resolved (`resolveLocalOptions`). Default: the defaults. */
+  limits?: LocalLimits;
   /** Test seams. */
   WebSocket?: SocketCtor;
   send?: Sender;
   client?: LocalRelayClient;
 }): Promise<LocalRelayHandle> {
+  const limits = opts.limits ?? DEFAULT_LOCAL_LIMITS;
   const Ctor = opts.WebSocket ?? (globalThis as { WebSocket?: SocketCtor }).WebSocket;
   if (!Ctor) {
     throw new Error(
@@ -879,19 +1216,52 @@ export async function openLocalRelay(opts: {
     const plain = await nodeSender(resolve);
     client = fp ? "fingerprint" : "node-fetch";
     if (fp) {
-      pinning = await startPinningProxy(resolve);
+      pinning = await startPinningProxy(resolve, undefined, limits.allow);
       send = fingerprintSender(fp, resolve, { proxy: pinning, plain });
     } else send = plain;
   }
   // With no add-on, a request that expects a Chrome fingerprint gets a plain-Node answer
   // only if the server allowed it (it does not send one: it falls back or refuses), so the
   // plain sender is also the safe answer to a mislabelled one.
+  // The caller's saved cookies, loaded before the first request can need them.
+  const vault = limits.vault ?? null;
+  const store = limits.cookieStore ?? null;
+  if (vault?.session && store) {
+    try {
+      const rows = await store.get();
+      if (Array.isArray(rows)) vault.loadCookies(rows);
+    } catch (err) {
+      opts.onLog?.(
+        `[bowmark] local.cookieStore.get() failed (${err instanceof Error ? err.message : String(err)}); starting with an empty cookie jar`,
+      );
+    }
+  }
+  let saved = false;
+  const saveCookies = () => {
+    if (saved || !vault?.session || !store) return;
+    saved = true;
+    try {
+      const pending = store.set(vault.persistentCookies());
+      if (pending && typeof (pending as Promise<void>).catch === "function") {
+        (pending as Promise<void>).catch((err: unknown) =>
+          opts.onLog?.(
+            `[bowmark] local.cookieStore.set() failed (${err instanceof Error ? err.message : String(err)})`,
+          ),
+        );
+      }
+    } catch (err) {
+      opts.onLog?.(
+        `[bowmark] local.cookieStore.set() failed (${err instanceof Error ? err.message : String(err)})`,
+      );
+    }
+  };
   const install = newInstallId();
   const ws = new Ctor(relaySocketUrl(opts.baseUrl));
   let closed = false;
   const close = () => {
     if (closed) return;
     closed = true;
+    saveCookies();
     pinning?.close();
     try {
       ws.close(1000, "run finished");
@@ -907,7 +1277,19 @@ export async function openLocalRelay(opts: {
     let welcomed = false;
     ws.addEventListener("open", () => {
       ws.send(
-        JSON.stringify({ type: "auth", token: opts.apiKey, install, relay: "local", client }),
+        // The timeout goes to the server, which waits that long for each answer (clamped on
+        // its side too). The allowlist and the body cap never leave this process. Of the
+        // secrets, only the NAMES go, so the server can hand out markers; of the session,
+        // only whether this process keeps it.
+        JSON.stringify({
+          type: "auth",
+          token: opts.apiKey,
+          install,
+          relay: "local",
+          client,
+          timeoutMs: limits.timeoutMs,
+          ...(vault ? { secrets: vault.names(), session: vault.session } : {}),
+        }),
       );
     });
     ws.addEventListener("message", (ev: { data: unknown }) => {
@@ -927,7 +1309,7 @@ export async function openLocalRelay(opts: {
       }
       if (typeof msg.id !== "string" || typeof msg.cmd !== "string") return;
       const id = msg.id;
-      void performLocalFetch(msg as unknown as LocalFetchCommand, { client, send }).then(
+      void performLocalFetch(msg as unknown as LocalFetchCommand, { client, send, limits }).then(
         (answer) => {
           if (closed || ws.readyState !== 1) return;
           try {
@@ -940,6 +1322,7 @@ export async function openLocalRelay(opts: {
     });
     ws.addEventListener("close", (ev: { code?: number; reason?: string }) => {
       closed = true;
+      saveCookies();
       if (!welcomed) {
         clearTimeout(timer);
         reject(

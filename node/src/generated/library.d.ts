@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: a6e2b8a59cf19adf59f85f2fdd854e04a94e18ddb4f51803bb05ccccd181e3bb
-// 103 capabilities, 1142 providers, 7239 typed functions, 20 refused.
+// Manifest version: c01086737dee93839296eff940d29fe137142df14785cce84aed1d09a7b21785
+// 103 capabilities, 1143 providers, 7241 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -143961,6 +143961,52 @@ interface taskrabbitSearchResult {
      * against service names and category descriptions.
      */
     searchServices(query: string): Promise<taskrabbitSearchResult>;
+  }
+}
+
+declare namespace BowmarkProvider_tatango {
+  // ── Tatango — the unit's own declarations, verbatim ──
+interface TatangoPage {
+  title: string;
+  url: string;
+  section: string;
+}
+
+interface TatangoPageList {
+  results: TatangoPage[]; // sitemap order, at most `limit` rows
+  total: number | null; // how many sitemap pages matched the whole query, not just the rows here
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface TatangoPageContent {
+  url: string;
+  title: string;
+  description: string | null;
+  headings: string[];
+  text: string; // Visible body text, truncated to 20000 characters
+}
+
+  /**
+   * Tatango (tatango.com) SMS/MMS/RCS marketing platform for nonprofits and campaigns: list and
+   * read its public product, pricing, compliance, integration and comparison pages.
+   */
+  interface Unit {
+    /**
+     * Lists Tatango's public pages (product features, pricing, compliance and 10DLC, integrations,
+     * comparisons, blog) from its own sitemap, optionally filtered by query words and section.
+     * Called with no arguments it returns the whole list, so a bare site name such as tatango.com
+     * means listPages().
+     */
+    listPages(args?: {query?: string /* words matched against title, section, url */, section?: string /* section name substring, e.g. integrations */, limit?: number /* max rows, default 200 */}): Promise<TatangoPageList>;
+
+    /**
+     * Reads one tatango.com page (pricing, a feature, an integration or a comparison): title, meta
+     * description, headings and body text.
+     */
+    getPage(args: {url: string}): Promise<TatangoPageContent>;
   }
 }
 
@@ -645821,6 +645867,7 @@ interface BowmarkProviders {
   tapfiliate: BowmarkProvider_tapfiliate.Unit;
   target: BowmarkProvider_target.Unit;
   taskrabbit: BowmarkProvider_taskrabbit.Unit;
+  tatango: BowmarkProvider_tatango.Unit;
   tatcha: BowmarkProvider_tatcha.Unit;
   tdlr: BowmarkProvider_tdlr.Unit;
   teamtailor: BowmarkProvider_teamtailor.Unit;

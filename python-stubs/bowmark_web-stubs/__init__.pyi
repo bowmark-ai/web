@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a6e2b8a59cf19adf59f85f2fdd854e04a94e18ddb4f51803bb05ccccd181e3bb
-# 103 capabilities, 1142 providers, 7211 typed functions, 20 refused.
+# Manifest version: c01086737dee93839296eff940d29fe137142df14785cce84aed1d09a7b21785
+# 103 capabilities, 1143 providers, 7213 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -95159,6 +95159,34 @@ class Prv_taskrabbit_taskrabbitSearchResult_Out(TypedDict):
     query: str
     services: list[Prv_taskrabbit_taskrabbitService_Out]
 
+class Prv_tatango_listPages_args_In(TypedDict):
+    query: NotRequired[str]
+    section: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_tatango_TatangoPageList_Out(TypedDict):
+    results: list[Prv_tatango_TatangoPage_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_tatango_TatangoPage_Out(TypedDict):
+    title: str
+    url: str
+    section: str
+
+class Prv_tatango_getPage_args_In(TypedDict):
+    url: str
+
+class Prv_tatango_TatangoPageContent_Out(TypedDict):
+    url: str
+    title: str
+    description: str | None
+    headings: list[str]
+    text: str
+
 class Prv_tatcha_TatchaRitualQuizOptions_Out(TypedDict):
     skinTypes: list[Prv_tatcha_TatchaQuizOption_Out]
     benefits: list[Prv_tatcha_TatchaQuizOption_Out]
@@ -160116,6 +160144,23 @@ class Prv_taskrabbit(Protocol):
         matched against service names and category descriptions.
         """
 
+class Prv_tatango(Protocol):
+    """Tatango (tatango.com) SMS/MMS/RCS marketing platform for nonprofits and campaigns: list
+    and read its public product, pricing, compliance, integration and comparison pages.
+    """
+
+    async def listPages(self, args: Prv_tatango_listPages_args_In | None = None, /) -> Prv_tatango_TatangoPageList_Out:
+        """Lists Tatango's public pages (product features, pricing, compliance and 10DLC,
+        integrations, comparisons, blog) from its own sitemap, optionally filtered by query
+        words and section. Called with no arguments it returns the whole list, so a bare site
+        name such as tatango.com means listPages().
+        """
+
+    async def getPage(self, args: Prv_tatango_getPage_args_In, /) -> Prv_tatango_TatangoPageContent_Out:
+        """Reads one tatango.com page (pricing, a feature, an integration or a comparison): title,
+        meta description, headings and body text.
+        """
+
 class Prv_tatcha(Protocol):
     """Runs Tatcha's real "Ritual Finder" skincare quiz — the site's own product-matching
     backend, not a generic routine.
@@ -170169,6 +170214,7 @@ class BowmarkProviders(Protocol):
     tapfiliate: Prv_tapfiliate
     target: Prv_target
     taskrabbit: Prv_taskrabbit
+    tatango: Prv_tatango
     tatcha: Prv_tatcha
     tdlr: Prv_tdlr
     teamtailor: Prv_teamtailor

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: a6e2b8a59cf19adf59f85f2fdd854e04a94e18ddb4f51803bb05ccccd181e3bb
-// 7211 checked, 20 unchecked.
+// Manifest version: c01086737dee93839296eff940d29fe137142df14785cce84aed1d09a7b21785
+// 7213 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "a6e2b8a59cf19adf59f85f2fdd854e04a94e18ddb4f51803bb05ccccd181e3bb",
+  "version": "c01086737dee93839296eff940d29fe137142df14785cce84aed1d09a7b21785",
   "units": {
     "address_validation": {
       "defs": {
@@ -206137,6 +206137,65 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "listServices": "4ee3ad704428ca60",
         "searchServices": "e9118d33dfa6db09"
+      }
+    },
+    "providers.tatango": {
+      "defs": {},
+      "functions": {
+        "listPages": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "section",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getPage": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listPages": "50a02434ec677e21",
+        "getPage": "9387e20388d8d339"
       }
     },
     "providers.tatcha": {
