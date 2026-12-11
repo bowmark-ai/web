@@ -1,5 +1,5 @@
 {
-  "version": "ae85426f8abb76494aa86efe1ba55801d7718e2a3e2f74c32883b394dd975ed9",
+  "version": "42ce1b0884f2381c3af74b8b6fc096861549a9f9ee4a88e3b105f1d206b668a9",
   "units": {
     "address_validation": {
       "defs": {
@@ -103147,6 +103147,70 @@
             }
           ]
         },
+        "HiltonRemoveAddressArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "HiltonRemoveEntryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "code",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HiltonRequestNameChangeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "first",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "middle",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "last",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "reason",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "HiltonReservationArgs": {
           "k": "object",
           "props": [
@@ -103233,6 +103297,320 @@
               "name": "currency",
               "schema": {
                 "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HiltonSaveAddressArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "home"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "business"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "line1",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "line2",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "region",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "postalCode",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "country",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "companyName",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "preferred",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HiltonSaveEmailArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "address",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "preferred",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "code",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HiltonSavePhoneArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "number",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "home"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "mobile"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "business"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "preferred",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "country",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "code",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HiltonSaveSpecialAccountsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "corporateAccount",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "travelAgentNumber",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "unlimitedRewardsNumber",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "aaaNumber",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "aaaInternational",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "object",
+                    "props": [
+                      {
+                        "name": "clubCode",
+                        "schema": {
+                          "k": "string"
+                        },
+                        "optional": false
+                      },
+                      {
+                        "name": "memberNumber",
+                        "schema": {
+                          "k": "string"
+                        },
+                        "optional": false
+                      }
+                    ]
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "governmentOrMilitary",
+              "schema": {
+                "k": "boolean"
               },
               "optional": true
             }
@@ -103543,6 +103921,18 @@
               "optional": false
             }
           ]
+        },
+        "HiltonUpdateUsernameArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "username",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
         }
       },
       "functions": {
@@ -103766,6 +104156,240 @@
             "optional": true
           }
         ],
+        "updateUsername": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HiltonUpdateUsernameArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "saveEmail": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HiltonSaveEmailArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "removeEmail": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HiltonRemoveEntryArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "savePhone": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HiltonSavePhoneArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "removePhone": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HiltonRemoveEntryArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "saveAddress": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HiltonSaveAddressArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "removeAddress": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HiltonRemoveAddressArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "saveSpecialAccounts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HiltonSaveSpecialAccountsArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "requestNameChange": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HiltonRequestNameChangeArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "signIn": [
           {
             "name": "opts",
@@ -103806,30 +104430,39 @@
         ]
       },
       "digests": {
-        "search": "24241b38296fba72",
-        "getRoomRates": "12beaa0da7ac001c",
-        "quoteStay": "4f7504713d7dd2d8",
-        "searchHotels": "d54b5836e849b2b2",
-        "getDeals": "b2c6d7381a73131b",
-        "listOffers": "f0ef5ba56eaadc98",
-        "getOffer": "a83aa23a0daa95fc",
-        "suggestPlaces": "d9c085180c29e6e8",
-        "listCreditCards": "cc5d0df273491af5",
-        "getHotel": "34653975427b099a",
-        "getHotelDetails": "3732c8951e239687",
-        "findHotels": "0abaf56436a703a6",
-        "getHotelReviews": "12fedbe50dfeccae",
-        "getReservation": "b07381558bb9a87d",
-        "getLoyaltyAccount": "fac35a82d52eff24",
-        "getAccount": "97e7c34ccf4a7d5b",
-        "getProfile": "18c673ace91d4b40",
-        "listActivity": "db60ccc47f121778",
-        "listMyOffers": "709d4f6624f5d208",
-        "signIn": "ee3b1c100db0e94f",
-        "checkSession": "03708bfa5c26fa59",
-        "getHonorsPrograms": "73a32fc408f4a257",
-        "signup": "6c05b603645a695f",
-        "confirmSignup": "15b7b69bd7bddee9"
+        "search": "5957098102bd4b42",
+        "getRoomRates": "93fba1affe02f476",
+        "quoteStay": "db77bd8ebc63f27c",
+        "searchHotels": "3905df895282bfb5",
+        "getDeals": "cb148834bdb5453b",
+        "listOffers": "183d260af277272b",
+        "getOffer": "8cd1b018646caaf1",
+        "suggestPlaces": "3c328457c5bde3d5",
+        "listCreditCards": "574a041981b0fc3a",
+        "getHotel": "d8c9a9012384e894",
+        "getHotelDetails": "64a9da0404e2bc9b",
+        "findHotels": "ac1ebee307e5db42",
+        "getHotelReviews": "d3a719dd4a0a3a20",
+        "getReservation": "dfa7c86b38316ec3",
+        "getLoyaltyAccount": "899b332a6daa8426",
+        "getAccount": "1968f6ba2ac947a0",
+        "getProfile": "9d1a9976da63e204",
+        "listActivity": "52d3292999cbd87e",
+        "listMyOffers": "a148392ba4d83ec2",
+        "updateUsername": "e7ecab3bfc4c262d",
+        "saveEmail": "9a0659d1a8102777",
+        "removeEmail": "538dcd190c120eb9",
+        "savePhone": "25a066330313e3a5",
+        "removePhone": "538dcd190c120eb9",
+        "saveAddress": "90577da1c627d446",
+        "removeAddress": "62c1430446e5c3c4",
+        "saveSpecialAccounts": "639723b57912c13a",
+        "requestNameChange": "261c40c3ca39b528",
+        "signIn": "c0186930123a8753",
+        "checkSession": "d2870f35a5e26d9e",
+        "getHonorsPrograms": "9af62363929edd48",
+        "signup": "7e290eaa8ef262e8",
+        "confirmSignup": "1ef97b236ee5dd13"
       }
     },
     "providers.hipcamp": {
@@ -159226,6 +159859,101 @@
       "digests": {
         "getListing": "12e61c870726a605",
         "listListings": "64f48e3ce93f4bf1"
+      }
+    },
+    "providers.opencorporates": {
+      "defs": {
+        "OcCompanyKey": {
+          "k": "object",
+          "props": [
+            {
+              "name": "jurisdictionCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "companyNumber",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "OcCompanyRef": {
+          "k": "union",
+          "of": [
+            {
+              "k": "ref",
+              "name": "OcCompanyKey"
+            },
+            {
+              "k": "string"
+            }
+          ]
+        },
+        "OcFindArgs": {
+          "k": "union",
+          "of": [
+            {
+              "k": "string"
+            },
+            {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "jurisdiction",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "functions": {
+        "findCompanies": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "OcFindArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getCompany": [
+          {
+            "name": "company",
+            "schema": {
+              "k": "ref",
+              "name": "OcCompanyRef"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "findCompanies": "07cae6b971c0b934",
+        "getCompany": "567e30e53c463795"
       }
     },
     "providers.openrent": {

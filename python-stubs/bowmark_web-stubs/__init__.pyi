@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: ae85426f8abb76494aa86efe1ba55801d7718e2a3e2f74c32883b394dd975ed9
-# 103 capabilities, 1151 providers, 7258 typed functions, 20 refused.
+# Manifest version: 42ce1b0884f2381c3af74b8b6fc096861549a9f9ee4a88e3b105f1d206b668a9
+# 103 capabilities, 1152 providers, 7269 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -49242,6 +49242,74 @@ class Prv_hilton_HiltonMyOffers_Out_offers_item_Out_progress_item_Out(TypedDict)
     type: str
     progress: float
 
+class Prv_hilton_HiltonUpdateUsernameArgs_In(TypedDict):
+    username: str
+
+class Prv_hilton_HiltonSaveEmailArgs_In(TypedDict):
+    id: NotRequired[str]
+    address: str
+    preferred: NotRequired[bool]
+    code: NotRequired[str]
+
+class Prv_hilton_HiltonRemoveEntryArgs_In(TypedDict):
+    id: str
+    code: NotRequired[str]
+
+class Prv_hilton_HiltonSavePhoneArgs_In(TypedDict):
+    id: NotRequired[str]
+    number: str
+    type: Literal["home"] | Literal["mobile"] | Literal["business"]
+    preferred: NotRequired[bool]
+    country: NotRequired[str]
+    code: NotRequired[str]
+
+class Prv_hilton_HiltonSaveAddressArgs_In(TypedDict):
+    id: NotRequired[str]
+    type: Literal["home"] | Literal["business"]
+    line1: str
+    line2: NotRequired[str | None]
+    city: str
+    region: NotRequired[str | None]
+    postalCode: NotRequired[str | None]
+    country: str
+    companyName: NotRequired[str | None]
+    preferred: NotRequired[bool]
+
+class Prv_hilton_HiltonRemoveAddressArgs_In(TypedDict):
+    id: str
+
+class Prv_hilton_HiltonSaveSpecialAccountsArgs_In(TypedDict):
+    corporateAccount: NotRequired[str | None]
+    travelAgentNumber: NotRequired[str | None]
+    unlimitedRewardsNumber: NotRequired[str | None]
+    aaaNumber: NotRequired[str | None]
+    aaaInternational: NotRequired[Prv_hilton_HiltonSaveSpecialAccountsArgs_In_aaaInternational_u0_In | None]
+    governmentOrMilitary: NotRequired[bool]
+
+class Prv_hilton_HiltonSaveSpecialAccountsArgs_In_aaaInternational_u0_In(TypedDict):
+    clubCode: str
+    memberNumber: str
+
+class Prv_hilton_HiltonRequestNameChangeArgs_In(TypedDict):
+    first: str
+    middle: NotRequired[str]
+    last: str
+    reason: NotRequired[str]
+
+class Prv_hilton_HiltonNameChangeResult_Out(TypedDict):
+    submitted: Literal[False]
+    message: str
+    current: Prv_hilton_HiltonNameChangeResult_Out_current_Out
+    request: Prv_hilton_HiltonNameChangeResult_Out_request_Out
+
+class Prv_hilton_HiltonNameChangeResult_Out_current_Out(TypedDict):
+    first: str
+    last: str
+
+class Prv_hilton_HiltonNameChangeResult_Out_request_Out(TypedDict):
+    intent: str
+    body: Mapping[str, Any]
+
 class Prv_hilton_HiltonSignInResult_Out(TypedDict):
     status: Literal["signed_in"]
     memberNumber: str
@@ -73448,6 +73516,50 @@ class Prv_openarch_OpenarchListingSummary_Out(TypedDict):
     priceAmount: float | None
     priceFrequency: str | None
     priceText: str | None
+
+class Prv_opencorporates_OcFindArgs_u1_In(TypedDict):
+    query: str
+    jurisdiction: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_opencorporates_OcCompanyMatches_Out(TypedDict):
+    query: str
+    total: float
+    companies: list[Prv_opencorporates_OcCompanyMatch_Out]
+    source: str
+
+class Prv_opencorporates_OcCompanyMatch_Out(TypedDict):
+    name: str
+    jurisdictionCode: str | None
+    companyNumber: str | None
+    status: str | None
+    lei: str
+    legalAddress: str | None
+    opencorporatesUrl: str | None
+
+class Prv_opencorporates_OcCompanyKey_In(TypedDict):
+    jurisdictionCode: str
+    companyNumber: str
+
+class Prv_opencorporates_OcCompany_Out(TypedDict):
+    name: str
+    jurisdictionCode: str
+    jurisdiction: str | None
+    companyNumber: str
+    status: str | None
+    companyType: str | None
+    incorporationDate: str | None
+    registeredAddress: str | None
+    agentName: str | None
+    agentAddress: str | None
+    previousNames: list[str]
+    industryCodes: list[str]
+    otherIdentifiers: list[str]
+    latestAccountsDate: str | None
+    officersAvailable: float | None
+    attributes: Mapping[str, str]
+    url: str
+    warnings: list[str]
 
 class Prv_openrent_OpenRentGetListingArgs_In(TypedDict):
     listing: str | float
@@ -139237,6 +139349,59 @@ class Prv_hilton(Protocol):
         register for (eligible), with end dates, progress counters and terms. Read only.
         """
 
+    async def updateUsername(self, args: Prv_hilton_HiltonUpdateUsernameArgs_In, opts: ConnectionOption | None = None, /) -> Prv_hilton_HiltonProfile_Out:
+        """Changes the signed-in member's Hilton Honors username, then returns the Profile read
+        back from Hilton. Fails caller-fixably if Hilton says the name is taken.
+        """
+
+    async def saveEmail(self, args: Prv_hilton_HiltonSaveEmailArgs_In, opts: ConnectionOption | None = None, /) -> Prv_hilton_HiltonProfile_Out:
+        """Adds an email (no id) or edits one (id from getProfile) on the signed-in member's Hilton
+        profile, resending Hilton's whole email list the way its own page does, then returns the
+        Profile read back. Hilton may ask for a verification code first: the call then fails
+        saying a code was sent; call again with code.
+        """
+
+    async def removeEmail(self, args: Prv_hilton_HiltonRemoveEntryArgs_In, opts: ConnectionOption | None = None, /) -> Prv_hilton_HiltonProfile_Out:
+        """Removes one email (id from getProfile) from the signed-in member's Hilton profile and
+        returns the Profile read back. Hilton keeps at least one email. May ask for a
+        verification code like saveEmail.
+        """
+
+    async def savePhone(self, args: Prv_hilton_HiltonSavePhoneArgs_In, opts: ConnectionOption | None = None, /) -> Prv_hilton_HiltonProfile_Out:
+        """Adds a phone (no id) or edits one (id from getProfile) on the signed-in member's Hilton
+        profile, resending Hilton's whole phone list the way its own page does, then returns the
+        Profile read back. May ask for a verification code like saveEmail.
+        """
+
+    async def removePhone(self, args: Prv_hilton_HiltonRemoveEntryArgs_In, opts: ConnectionOption | None = None, /) -> Prv_hilton_HiltonProfile_Out:
+        """Removes one phone (id from getProfile) from the signed-in member's Hilton profile and
+        returns the Profile read back. May ask for a verification code like saveEmail.
+        """
+
+    async def saveAddress(self, args: Prv_hilton_HiltonSaveAddressArgs_In, opts: ConnectionOption | None = None, /) -> Prv_hilton_HiltonProfile_Out:
+        """Adds an address (no id) or edits one (id from getProfile) on the signed-in member's
+        Hilton profile, resending Hilton's whole address list the way its own page does, then
+        returns the Profile read back.
+        """
+
+    async def removeAddress(self, args: Prv_hilton_HiltonRemoveAddressArgs_In, opts: ConnectionOption | None = None, /) -> Prv_hilton_HiltonProfile_Out:
+        """Removes one address (id from getProfile) from the signed-in member's Hilton profile and
+        returns the Profile read back.
+        """
+
+    async def saveSpecialAccounts(self, args: Prv_hilton_HiltonSaveSpecialAccountsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_hilton_HiltonProfile_Out:
+        """Changes the signed-in member's Hilton special accounts (corporate account, travel agent,
+        Unlimited Rewards, AAA, government or military). Pass only the fields to change; null
+        clears one. Returns the Profile read back.
+        """
+
+    async def requestNameChange(self, args: Prv_hilton_HiltonRequestNameChangeArgs_In, opts: ConnectionOption | None = None, /) -> Prv_hilton_HiltonNameChangeResult_Out:
+        """Reads the signed-in member's current name, builds the exact name-change request Hilton's
+        profile page would send (first and last name only) and returns both with the request
+        UNSENT with submitted false: Hilton opens an identity-checked case for it, so Bowmark
+        never submits one.
+        """
+
     async def signIn(self, opts: ConnectionOption | None = None, /) -> Prv_hilton_HiltonSignInResult_Out:
         """Makes sure the member is signed in to Hilton Honors. With no live saved login the run
         pauses with a one-time link to Bowmark's hosted sign-in page, where the member signs in
@@ -150987,6 +151152,25 @@ class Prv_openarch(Protocol):
         optionally narrowed to a sector (student / residential / commercial) and a town: link,
         status, bedrooms, type and rent. Pass a row's `url` to getListing for the deposit and
         dates.
+        """
+
+class Prv_opencorporates(Protocol):
+    """OpenCorporates (opencorporates.com), the open database of company registry records: look
+    a company up by name, then read its registry record (number, status, type, jurisdiction,
+    address, agent, previous names).
+    """
+
+    async def findCompanies(self, args: str | Prv_opencorporates_OcFindArgs_u1_In, /) -> Prv_opencorporates_OcCompanyMatches_Out:
+        """Finds companies by name, e.g. "Tesco" or { query: "Tesco", jurisdiction: "gb" }, and
+        returns each one's jurisdiction code, company number, status and opencorporates.com url.
+        Start here; pass a row to getCompany.
+        """
+
+    async def getCompany(self, company: Prv_opencorporates_OcCompanyKey_In | str, /) -> Prv_opencorporates_OcCompany_Out:
+        """One company's OpenCorporates record, e.g. { jurisdictionCode: "gb", companyNumber:
+        "00445790" } or its url: name, status, company type, jurisdiction, registered address,
+        registered agent, previous names, industry codes, other identifiers and how many
+        officers are listed.
         """
 
 class Prv_openrent(Protocol):
@@ -171435,6 +171619,7 @@ class BowmarkProviders(Protocol):
     openai: Prv_openai
     openai_com: Prv_openai_com
     openarch: Prv_openarch
+    opencorporates: Prv_opencorporates
     openrent: Prv_openrent
     openstreetmap: Prv_openstreetmap
     opentable: Prv_opentable

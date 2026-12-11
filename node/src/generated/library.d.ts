@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: ae85426f8abb76494aa86efe1ba55801d7718e2a3e2f74c32883b394dd975ed9
-// 103 capabilities, 1151 providers, 7286 typed functions, 20 refused.
+// Manifest version: 42ce1b0884f2381c3af74b8b6fc096861549a9f9ee4a88e3b105f1d206b668a9
+// 103 capabilities, 1152 providers, 7297 typed functions, 20 refused.
 // 150,606 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -74574,6 +74574,71 @@ interface HiltonProfile {
   warnings: string[];
 }
 
+interface HiltonUpdateUsernameArgs {
+  username: string; // 4-32 characters, starting with a letter; letters, digits and @ . _ only.
+}
+
+interface HiltonSaveEmailArgs {
+  id?: string; // An email id from getProfile to edit; omit to add a new email.
+  address: string;
+  preferred?: boolean;
+  code?: string; // Hilton's verification code. Leave it out first; if Hilton asks for one (Enhanced Security), the call fails saying a code was sent, and you call again with the same arguments plus code.
+}
+
+interface HiltonRemoveEntryArgs {
+  id: string; // The entry's id from getProfile.
+  code?: string; // Hilton's verification code. Leave it out first; if Hilton asks for one (Enhanced Security), the call fails saying a code was sent, and you call again with the same arguments plus code.
+}
+
+interface HiltonSavePhoneArgs {
+  id?: string; // A phone id from getProfile to edit; omit to add a new phone.
+  number: string; // Digits of the national number, no country code.
+  type: "home" | "mobile" | "business";
+  preferred?: boolean;
+  country?: string; // Dialling country code digits, e.g. "1" (the default) or "44".
+  code?: string; // Hilton's verification code. Leave it out first; if Hilton asks for one (Enhanced Security), the call fails saying a code was sent, and you call again with the same arguments plus code.
+}
+
+interface HiltonSaveAddressArgs {
+  id?: string; // An address id from getProfile to edit; omit to add a new address.
+  type: "home" | "business";
+  line1: string;
+  line2?: string | null;
+  city: string;
+  region?: string | null; // State or province code, e.g. "CA".
+  postalCode?: string | null;
+  country: string; // ISO 3166-1 alpha-2, e.g. "US".
+  companyName?: string | null;
+  preferred?: boolean;
+}
+
+interface HiltonRemoveAddressArgs {
+  id: string; // The address id from getProfile.
+}
+
+interface HiltonSaveSpecialAccountsArgs { // Pass only the fields to change; null clears one. The rest keep Hilton's current values.
+  corporateAccount?: string | null;
+  travelAgentNumber?: string | null;
+  unlimitedRewardsNumber?: string | null;
+  aaaNumber?: string | null;
+  aaaInternational?: { clubCode: string; memberNumber: string } | null;
+  governmentOrMilitary?: boolean;
+}
+
+interface HiltonRequestNameChangeArgs {
+  first: string;
+  middle?: string; // Hilton's form takes no middle name; ignored.
+  last: string;
+  reason?: string; // Hilton's form takes no reason; ignored.
+}
+
+interface HiltonNameChangeResult {
+  submitted: false;
+  message: string;
+  current: { first: string; last: string }; // The member's name on Hilton now, read from the profile.
+  request: { intent: string; body: Record<string, unknown> };
+}
+
 interface HiltonActivityResult {
   items: ({ kind: "stay"; status: "upcoming" | "previous" | "canceled"; confirmationNumber: string | null; hotel: { name: string; ctyhocn: string | null; slug: string | null }; checkIn: string; checkOut: string; nights: number; rooms: number | null; points: { label: string; points: number }[]; totalPoints: number | null; totalSpend: { amount: number; currency: string } | null } | { kind: "other"; date: string; description: string; points: number | null })[];
   warnings: string[];
@@ -75133,6 +75198,68 @@ interface HiltonReservation {
      * for (eligible), with end dates, progress counters and terms. Read only.
      */
     listMyOffers(opts?: ConnectionOption): Promise<HiltonMyOffers>;
+
+    /**
+     * Changes the signed-in member's Hilton Honors username, then returns the Profile read back
+     * from Hilton. Fails caller-fixably if Hilton says the name is taken.
+     */
+    updateUsername(args: HiltonUpdateUsernameArgs, opts?: ConnectionOption): Promise<HiltonProfile>;
+
+    /**
+     * Adds an email (no id) or edits one (id from getProfile) on the signed-in member's Hilton
+     * profile, resending Hilton's whole email list the way its own page does, then returns the
+     * Profile read back. Hilton may ask for a verification code first: the call then fails saying
+     * a code was sent; call again with code.
+     */
+    saveEmail(args: HiltonSaveEmailArgs, opts?: ConnectionOption): Promise<HiltonProfile>;
+
+    /**
+     * Removes one email (id from getProfile) from the signed-in member's Hilton profile and
+     * returns the Profile read back. Hilton keeps at least one email. May ask for a verification
+     * code like saveEmail.
+     */
+    removeEmail(args: HiltonRemoveEntryArgs, opts?: ConnectionOption): Promise<HiltonProfile>;
+
+    /**
+     * Adds a phone (no id) or edits one (id from getProfile) on the signed-in member's Hilton
+     * profile, resending Hilton's whole phone list the way its own page does, then returns the
+     * Profile read back. May ask for a verification code like saveEmail.
+     */
+    savePhone(args: HiltonSavePhoneArgs, opts?: ConnectionOption): Promise<HiltonProfile>;
+
+    /**
+     * Removes one phone (id from getProfile) from the signed-in member's Hilton profile and
+     * returns the Profile read back. May ask for a verification code like saveEmail.
+     */
+    removePhone(args: HiltonRemoveEntryArgs, opts?: ConnectionOption): Promise<HiltonProfile>;
+
+    /**
+     * Adds an address (no id) or edits one (id from getProfile) on the signed-in member's Hilton
+     * profile, resending Hilton's whole address list the way its own page does, then returns the
+     * Profile read back.
+     */
+    saveAddress(args: HiltonSaveAddressArgs, opts?: ConnectionOption): Promise<HiltonProfile>;
+
+    /**
+     * Removes one address (id from getProfile) from the signed-in member's Hilton profile and
+     * returns the Profile read back.
+     */
+    removeAddress(args: HiltonRemoveAddressArgs, opts?: ConnectionOption): Promise<HiltonProfile>;
+
+    /**
+     * Changes the signed-in member's Hilton special accounts (corporate account, travel agent,
+     * Unlimited Rewards, AAA, government or military). Pass only the fields to change; null clears
+     * one. Returns the Profile read back.
+     */
+    saveSpecialAccounts(args: HiltonSaveSpecialAccountsArgs, opts?: ConnectionOption): Promise<HiltonProfile>;
+
+    /**
+     * Reads the signed-in member's current name, builds the exact name-change request Hilton's
+     * profile page would send (first and last name only) and returns both with the request UNSENT
+     * with submitted false: Hilton opens an identity-checked case for it, so Bowmark never submits
+     * one.
+     */
+    requestNameChange(args: HiltonRequestNameChangeArgs, opts?: ConnectionOption): Promise<HiltonNameChangeResult>;
 
     /**
      * Makes sure the member is signed in to Hilton Honors. With no live saved login the run pauses
@@ -111931,6 +112058,78 @@ interface OpenarchListListingsArgs {
      * bedrooms, type and rent. Pass a row's `url` to getListing for the deposit and dates.
      */
     listListings(args?: OpenarchListListingsArgs): Promise<{ url: string; listings: OpenarchListingSummary[] }>;
+  }
+}
+
+declare namespace BowmarkProvider_opencorporates {
+  // ── OpenCorporates — the unit's own declarations, verbatim ──
+interface OcCompanyKey {
+  jurisdictionCode: string; // OpenCorporates jurisdiction, e.g. "gb", "us_de".
+  companyNumber: string; // Registry number, e.g. "00445790".
+}
+
+type OcCompanyRef = OcCompanyKey | string;
+
+interface OcCompany {
+  name: string;
+  jurisdictionCode: string;
+  jurisdiction: string | null; // e.g. "United Kingdom", "Delaware (US)".
+  companyNumber: string;
+  status: string | null; // e.g. "Active", "Dissolved"; null when the registry gives none.
+  companyType: string | null;
+  incorporationDate: string | null; // null when OpenCorporates shows it only signed in (see warnings).
+  registeredAddress: string | null;
+  agentName: string | null; // Registered agent (US registries).
+  agentAddress: string | null;
+  previousNames: string[];
+  industryCodes: string[];
+  otherIdentifiers: string[]; // e.g. "SEC CIK number: 885834".
+  latestAccountsDate: string | null;
+  officersAvailable: number | null; // How many officers the record lists (names need sign-in).
+  attributes: Record<string, string>; // Every visible label -> value on the record.
+  url: string;
+  warnings: string[];
+}
+
+type OcFindArgs = string | { query: string /* Company name, or part of it. */; jurisdiction?: string /* Narrow to one, e.g. "gb", "us_de". */; limit?: number /* 1-50, default 10. */ };
+
+interface OcCompanyMatch {
+  name: string;
+  jurisdictionCode: string | null;
+  companyNumber: string | null;
+  status: string | null; // "ACTIVE" or "INACTIVE" (GLEIF entity status).
+  lei: string; // Legal Entity Identifier.
+  legalAddress: string | null;
+  opencorporatesUrl: string | null; // Pass to getCompany. null when the registry number is unknown.
+}
+
+interface OcCompanyMatches {
+  query: string;
+  total: number;
+  companies: OcCompanyMatch[];
+  source: string;
+}
+
+  /**
+   * OpenCorporates (opencorporates.com), the open database of company registry records: look a
+   * company up by name, then read its registry record (number, status, type, jurisdiction,
+   * address, agent, previous names).
+   */
+  interface Unit {
+    /**
+     * Finds companies by name, e.g. "Tesco" or { query: "Tesco", jurisdiction: "gb" }, and returns
+     * each one's jurisdiction code, company number, status and opencorporates.com url. Start here;
+     * pass a row to getCompany.
+     */
+    findCompanies(args: OcFindArgs): Promise<OcCompanyMatches>;
+
+    /**
+     * One company's OpenCorporates record, e.g. { jurisdictionCode: "gb", companyNumber:
+     * "00445790" } or its url: name, status, company type, jurisdiction, registered address,
+     * registered agent, previous names, industry codes, other identifiers and how many officers
+     * are listed.
+     */
+    getCompany(company: OcCompanyRef): Promise<OcCompany>;
   }
 }
 
@@ -646833,6 +647032,7 @@ interface BowmarkProviders {
   openai: BowmarkProvider_openai.Unit;
   openai_com: BowmarkProvider_openai_com.Unit;
   openarch: BowmarkProvider_openarch.Unit;
+  opencorporates: BowmarkProvider_opencorporates.Unit;
   openrent: BowmarkProvider_openrent.Unit;
   openstreetmap: BowmarkProvider_openstreetmap.Unit;
   opentable: BowmarkProvider_opentable.Unit;
