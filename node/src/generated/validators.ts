@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: c01086737dee93839296eff940d29fe137142df14785cce84aed1d09a7b21785
-// 7213 checked, 20 unchecked.
+// Manifest version: 472e2fba56affadd5efce66f80993824ed15cd5b1afc0202afe2a20317605036
+// 7214 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "c01086737dee93839296eff940d29fe137142df14785cce84aed1d09a7b21785",
+  "version": "472e2fba56affadd5efce66f80993824ed15cd5b1afc0202afe2a20317605036",
   "units": {
     "address_validation": {
       "defs": {
@@ -102449,6 +102449,31 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "HiltonListOffersArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "categories",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "brands",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            }
+          ]
+        },
         "HiltonReservationArgs": {
           "k": "object",
           "props": [
@@ -102521,6 +102546,16 @@ export const VALIDATORS: ValidatorTable = {
           }
         ],
         "getDeals": [],
+        "listOffers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HiltonListOffersArgs"
+            },
+            "optional": true
+          }
+        ],
         "getHotelDetails": [
           {
             "name": "args",
@@ -102600,16 +102635,17 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "8744f7e3c1b2e76d",
-        "getDeals": "a341da2a445eb2d0",
-        "getHotelDetails": "c64c0a04f1d58688",
-        "findHotels": "6694528c240bda62",
-        "getHotelReviews": "18b3ea6c632649b2",
-        "getReservation": "0ad7414e546bc6f9",
-        "getLoyaltyAccount": "9ee0aaed16aff728",
-        "getHonorsPrograms": "89b4f16dfe19d9c6",
-        "signup": "f4afef49d4036be3",
-        "confirmSignup": "3a8e6680abe28fc3"
+        "search": "a1b1b28c5a23ee4b",
+        "getDeals": "d226abf0239e9ade",
+        "listOffers": "00d0af4fcf100810",
+        "getHotelDetails": "dad2df25eeff0b82",
+        "findHotels": "bfc670c626df487e",
+        "getHotelReviews": "00ffea213ee1462d",
+        "getReservation": "c8124925c73e48c4",
+        "getLoyaltyAccount": "2c293587291d76b5",
+        "getHonorsPrograms": "b90345b5bc2cd78d",
+        "signup": "9ba6b72937219f88",
+        "confirmSignup": "5a5a0fcce35867e6"
       }
     },
     "providers.hipcamp": {

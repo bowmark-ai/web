@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c01086737dee93839296eff940d29fe137142df14785cce84aed1d09a7b21785
-# 103 capabilities, 1143 providers, 7213 typed functions, 20 refused.
+# Manifest version: 472e2fba56affadd5efce66f80993824ed15cd5b1afc0202afe2a20317605036
+# 103 capabilities, 1143 providers, 7214 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -48232,6 +48232,58 @@ class Prv_hilton_HiltonDeal_Out(TypedDict):
     description: str
     tags: list[str]
     url: str | None
+
+class Prv_hilton_HiltonListOffersArgs_In(TypedDict):
+    categories: NotRequired[Sequence[str]]
+    brands: NotRequired[Sequence[str]]
+
+class Prv_hilton_HiltonOffersResult_Out(TypedDict):
+    offers: list[Prv_hilton_HiltonOffer_Out]
+    totalCount: float
+    warnings: list[str]
+
+class Prv_hilton_HiltonOffer_Out(TypedDict):
+    id: str
+    title: str
+    description: str
+    categories: list[str]
+    brands: list[str]
+    image: str | None
+    cta: str
+    url: str
+    template: Prv_hilton_HiltonOfferTemplate_u0_Out | Prv_hilton_HiltonOfferTemplate_u1_Out | Prv_hilton_HiltonOfferTemplate_u2_Out | Prv_hilton_HiltonOfferTemplate_u3_Out | Prv_hilton_HiltonOfferTemplate_u4_Out | Prv_hilton_HiltonOfferTemplate_u5_Out | Prv_hilton_HiltonOfferTemplate_u6_Out | Prv_hilton_HiltonOfferTemplate_u7_Out
+
+class Prv_hilton_HiltonOfferTemplate_u0_Out(TypedDict):
+    kind: Literal["bookable"]
+    rateCode: str | None
+    minNights: float | None
+
+class Prv_hilton_HiltonOfferTemplate_u1_Out(TypedDict):
+    kind: Literal["promo_registration"]
+    requiresSignIn: bool
+
+class Prv_hilton_HiltonOfferTemplate_u2_Out(TypedDict):
+    kind: Literal["credit_card"]
+    cardId: str | None
+
+class Prv_hilton_HiltonOfferTemplate_u3_Out(TypedDict):
+    kind: Literal["buy_points"]
+
+class Prv_hilton_HiltonOfferTemplate_u4_Out(TypedDict):
+    kind: Literal["partner"]
+    partner: str
+    url: str
+
+class Prv_hilton_HiltonOfferTemplate_u5_Out(TypedDict):
+    kind: Literal["vacation_package"]
+    url: str
+
+class Prv_hilton_HiltonOfferTemplate_u6_Out(TypedDict):
+    kind: Literal["informational"]
+
+class Prv_hilton_HiltonOfferTemplate_u7_Out(TypedDict):
+    kind: Literal["unknown"]
+    url: str
 
 class Prv_hilton_HiltonHotelDetailsArgs_In(TypedDict):
     hotelSlug: str
@@ -137884,6 +137936,11 @@ class Prv_hilton(Protocol):
     async def getDeals(self, /) -> list[Prv_hilton_HiltonDeal_Out]:
         """Reads Hilton's currently published offers from its Offers page: headline, description,
         tags and the link to book or read the terms.
+        """
+
+    async def listOffers(self, args: Prv_hilton_HiltonListOffersArgs_In | None = None, /) -> Prv_hilton_HiltonOffersResult_Out:
+        """Lists Hilton's public Special Offers cards with categories, imagery, call to action and
+        a classified action template; supports category and brand filters.
         """
 
     async def getHotelDetails(self, args: Prv_hilton_HiltonHotelDetailsArgs_In, /) -> Prv_hilton_HiltonHotelDetails_Out:

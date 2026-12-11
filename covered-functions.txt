@@ -300,6 +300,7 @@
 = 19aafb55 get_drama#35abee4b list_platforms#daea6ffc search_dramas#2f950a7f top_dramas#81680f63
 = 19abb57a findDealersNear
 = 19ae5d84 compare_zips#91c43ea5 export_markets_csv#d286b1b9 get_pricing_info#a6449078 search_markets#d286b1b9 top_markets#d286b1b9 zip_snapshot#dd31c14c
+= 19c20b32 findHotels getDeals getHonorsPrograms getHotelDetails getHotelReviews getLoyaltyAccount getReservation listOffers search
 = 19d768f5 describe_operation#6e154ddf describe_source#34a29e13 fetch_data_url#1e1f17ff get_data#9f657aef list_sources#77db7022 search_wiki#6ff42182
 = 19f2e650 execute_api#8e7036e5 semantic_search#4184148c
 = 19f6126a search_articles#79aec148
@@ -2704,7 +2705,6 @@
 = e546e50b create_checkout#eaec9dfd get_checkout#635df1c4 list_products#daea6ffc read_page#e842e3f3 search_pages#a453b59c site_info#daea6ffc
 = e5570526 ask_tax_question#812f7594 compare_filing_costs#b54e5520 connect_with_expert#00811eb9 estimate_taxes#04c487a2 explain_tax_document#cdab7df8 find_interview_topic#274dde7d tax_deadlines#34fb2f6c tax_document_checklist#60b7f194
 = e56ae667 findCitiesByZip findEddmRoutes findPostOffices findZipsByCityState getInternationalRate getPostOfficeDetails getPriceList getRate getServiceAlerts listStoreProducts lookupZipByAddress searchFaq trackPackage
-= e57136f4 findHotels getDeals getHonorsPrograms getHotelDetails getHotelReviews getLoyaltyAccount getReservation search
 = e5ad66c9 find_teachers#bb559d1c get_my_learning_context#a1a2d7c1 get_my_learning_profile#daea6ffc load_teacher#d1d50db6 record_qa_assessment#15c3eef7 update_my_learning_profile#d01878a8
 = e5b8946e deleteComment findAuthor getAccount getArticle getAuthor getComments getElectionResults getLiveBlog getShow getTopStories getVideo listAuthorArticles listElectionRaces listLatest listLiveBlogs listNewsletters listPodcastEpisodes listPodcasts listSectionArticles listSections listShows listVideoPlaylists listVideos postComment searchArticles searchVideos updateProfile
 = e5bb17d8 ping#a6449078 render#f295a28e screenshot#61f2a657
@@ -95119,7 +95119,7 @@ hilomilano.com	bb34c1bd
 hilp.hr	05a9bb9e
 hilpert-schamberger-and-wisozk8120.myshopify.com	a9af6443
 hilton-gift-gallery.myshopify.com	a9af6443
-hilton.com	e57136f4
+hilton.com	19c20b32
 hiltongarage.co.uk	da39a3ee
 himadriaquatics.com	05a9bb9e
 himadrigardens.com	bb34c1bd

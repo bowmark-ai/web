@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c01086737dee93839296eff940d29fe137142df14785cce84aed1d09a7b21785
-// 103 capabilities, 1143 providers, 7241 typed functions, 20 refused.
+// Manifest version: 472e2fba56affadd5efce66f80993824ed15cd5b1afc0202afe2a20317605036
+// 103 capabilities, 1143 providers, 7242 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -74121,6 +74121,31 @@ interface HiltonDeal {
   url: string | null; // The offer's own page, null when the card has no link.
 }
 
+type HiltonOfferTemplate = { kind: "bookable"; rateCode: string | null; minNights: number | null } | { kind: "promo_registration"; requiresSignIn: boolean } | { kind: "credit_card"; cardId: string | null } | { kind: "buy_points" } | { kind: "partner"; partner: string; url: string } | { kind: "vacation_package"; url: string } | { kind: "informational" } | { kind: "unknown"; url: string };
+
+interface HiltonOffer {
+  id: string;
+  title: string;
+  description: string;
+  categories: string[]; // Hilton's own offer chips.
+  brands: string[]; // Brands explicitly published by Hilton; currently empty on the public listing.
+  image: string | null;
+  cta: string;
+  url: string;
+  template: HiltonOfferTemplate;
+}
+
+interface HiltonListOffersArgs {
+  categories?: string[];
+  brands?: string[];
+}
+
+interface HiltonOffersResult {
+  offers: HiltonOffer[];
+  totalCount: number;
+  warnings: string[];
+}
+
 interface HiltonHotelDetails {
   slug: string;
   name: string;
@@ -74243,6 +74268,12 @@ interface HiltonReservation {
      * and the link to book or read the terms.
      */
     getDeals(): Promise<HiltonDeal[]>;
+
+    /**
+     * Lists Hilton's public Special Offers cards with categories, imagery, call to action and a
+     * classified action template; supports category and brand filters.
+     */
+    listOffers(args?: HiltonListOffersArgs): Promise<HiltonOffersResult>;
 
     /**
      * Reads one Hilton-family property from its public pages (no browser): name, address,
