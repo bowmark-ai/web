@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a808528b624f71784c46ca6698bccabe64766ecd917f67959baced824627073e
-# 103 capabilities, 1148 providers, 7239 typed functions, 20 refused.
+# Manifest version: a26d439b8d152d22ebd2fcc874484fb6ec013153858160fb41dab4b9a220cd64
+# 103 capabilities, 1149 providers, 7243 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -18988,6 +18988,61 @@ class Prv_camelcamelcamel_CamelPriceTypeStats_Out(TypedDict):
 class Prv_camelcamelcamel_CamelPriceStat_Out(TypedDict):
     price: float | None
     date: str | None
+
+class Prv_campjellystone_CheckAvailabilityArgs_In(TypedDict):
+    park: str | float
+    checkin: str
+    checkout: str
+    guests: NotRequired[float]
+
+class Prv_campjellystone_JellystoneAvailability_Out(TypedDict):
+    park: Prv_campjellystone_JellystoneAvailability_Out_park_Out
+    checkin: str
+    checkout: str
+    nights: float
+    guests: float
+    bookingUrl: str
+    siteTypes: list[Prv_campjellystone_JellystoneSiteType_Out]
+
+class Prv_campjellystone_JellystoneAvailability_Out_park_Out(TypedDict):
+    id: float
+    name: str
+    state: str
+    propertyCode: str | None
+    url: str
+
+class Prv_campjellystone_JellystoneSiteType_Out(TypedDict):
+    id: float
+    name: str
+    category: str
+    totalPrice: float | None
+    totalPriceText: str
+    averageNightlyPrice: float | None
+    sitesAvailable: float
+    petFriendly: bool
+    ada: bool
+    checkinTime: str | None
+    checkoutTime: str | None
+    amenities: list[str]
+    description: str
+    unavailableReasons: list[str]
+
+class Prv_campjellystone_ListParksArgs_In(TypedDict):
+    query: NotRequired[str]
+    state: NotRequired[str]
+
+class Prv_campjellystone_JellystoneParkList_Out(TypedDict):
+    results: list[Prv_campjellystone_JellystonePark_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_campjellystone_JellystonePark_Out(TypedDict):
+    name: str
+    state: str
+    url: str
 
 class Prv_campspot_CampspotCampgroundSummary_Out(TypedDict):
     name: str
@@ -53907,6 +53962,15 @@ class Prv_instacart_InstacartClipCouponArgs_In(TypedDict):
 class Prv_instacart_InstacartClipCouponResult_Out(TypedDict):
     couponId: str
     clipped: bool
+
+class Prv_instacart_InstacartMessageShopperArgs_In(TypedDict):
+    orderDeliveryId: str
+    message: str
+
+class Prv_instacart_InstacartMessageShopperResult_Out(TypedDict):
+    orderDeliveryId: str
+    sent: bool
+    messageId: str | None
 
 class Prv_instacart_InstacartCartUpdateArgs_In(TypedDict):
     itemId: str
@@ -112109,6 +112173,17 @@ class Prv_yelp_YelpMessageThread_Out(TypedDict):
     url: str
     preview: str
 
+class Prv_yelp_updateProfile_args_In(TypedDict):
+    displayName: NotRequired[str]
+    lastName: NotRequired[str]
+    location: NotRequired[str]
+    headline: NotRequired[str]
+    thingsILove: NotRequired[str]
+    aboutMe: NotRequired[str]
+
+class Prv_yelp_YelpProfileUpdated_Out(TypedDict):
+    updated: list[str]
+
 class Prv_yelp_saveBusiness_args_In(TypedDict):
     business: str
     collectionId: NotRequired[str]
@@ -123855,6 +123930,25 @@ class Prv_camelcamelcamel(Protocol):
         history the library has: there is no month-by-month series anywhere (the chart is an
         image), so answer 'how has the price moved' from lowest/highest/average/current and do
         not look for another source.
+        """
+
+class Prv_campjellystone(Protocol):
+    """Jellystone Park camp-resorts: list every park, and check live cabin/RV/tent availability
+    and whole-stay prices for dates and guests. No sign-in.
+    """
+
+    async def checkAvailability(self, args: Prv_campjellystone_CheckAvailabilityArgs_In, /) -> Prv_campjellystone_JellystoneAvailability_Out:
+        """Live availability and whole-stay prices at one Jellystone Park for check-in/check-out
+        dates and a guest count: every cabin, RV and tent site type with free units, cheapest
+        first, with nightly average, units left, amenities and the site's own booking link.
+        Takes the park by name ("Guadalupe River"), page URL or id. No sign-in; books nothing.
+        """
+
+    async def listParks(self, args: Prv_campjellystone_ListParksArgs_In, /) -> Prv_campjellystone_JellystoneParkList_Out:
+        """Every Yogi Bear's Jellystone Park camp-resort on campjellystone.com (name, state, page
+        URL), read from the site's sitemap, as one page { results, total }; optional { query,
+        state } filters by name words or state. Feed a row's url (or its name) to
+        checkAvailability.
         """
 
 class Prv_campspot(Protocol):
@@ -140809,6 +140903,12 @@ class Prv_instacart(Protocol):
         """Clips one coupon, by the couponId listCoupons returns and the itemId it applies to, to
         the signed-in customer's account. A write; clipping twice is the same as once. A guest
         pauses the run for sign-in.
+        """
+
+    async def messageShopper(self, args: Prv_instacart_InstacartMessageShopperArgs_In, opts: ConnectionOption | None = None, /) -> Prv_instacart_InstacartMessageShopperResult_Out:
+        """Sends one chat message to the shopper on a live order, by the orderDeliveryId listOrders
+        returns. A write that reaches a real person; each call sends once. A guest pauses the
+        run for sign-in.
         """
 
     async def addToCart(self, args: Prv_instacart_InstacartCartUpdateArgs_In, opts: ConnectionOption | None = None, /) -> Prv_instacart_InstacartCartUpdateResult_Out:
@@ -169075,6 +169175,13 @@ class Prv_yelp(Protocol):
         attached. Read-only.
         """
 
+    async def updateProfile(self, args: Prv_yelp_updateProfile_args_In, opts: ConnectionOption | None = None, /) -> Prv_yelp_YelpProfileUpdated_Out:
+        """Edits the signed-in caller's own Yelp profile: any of displayName, lastName, location,
+        headline, thingsILove, aboutMe (only the ones passed change). Reads the edit form off
+        their own /profile page and posts it back. Needs the caller signed in to Yelp; runs
+        through their own Chrome when Bowmark Buddy is attached.
+        """
+
     async def saveBusiness(self, args: Prv_yelp_saveBusiness_args_In, opts: ConnectionOption | None = None, /) -> Prv_yelp_YelpSaveResult_Out:
         """Bookmarks a business (a /biz/ url or alias) into the signed-in caller's own Yelp
         Bookmarks collection, or into collectionId when given. A private write, at most once per
@@ -170389,6 +170496,7 @@ class BowmarkProviders(Protocol):
     califloors: Prv_califloors
     calottery: Prv_calottery
     camelcamelcamel: Prv_camelcamelcamel
+    campjellystone: Prv_campjellystone
     campspot: Prv_campspot
     canadacomputers: Prv_canadacomputers
     cancer: Prv_cancer

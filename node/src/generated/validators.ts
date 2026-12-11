@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: a808528b624f71784c46ca6698bccabe64766ecd917f67959baced824627073e
-// 7239 checked, 20 unchecked.
+// Manifest version: a26d439b8d152d22ebd2fcc874484fb6ec013153858160fb41dab4b9a220cd64
+// 7243 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "a808528b624f71784c46ca6698bccabe64766ecd917f67959baced824627073e",
+  "version": "a26d439b8d152d22ebd2fcc874484fb6ec013153858160fb41dab4b9a220cd64",
   "units": {
     "address_validation": {
       "defs": {
@@ -38933,6 +38933,96 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "search": "99a891197b14ea69",
         "getPriceHistory": "f95716fa61066e53"
+      }
+    },
+    "providers.campjellystone": {
+      "defs": {
+        "CheckAvailabilityArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "park",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "checkin",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "checkout",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "guests",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListParksArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "checkAvailability": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CheckAvailabilityArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listParks": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListParksArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "checkAvailability": "f952187d00a7ddba",
+        "listParks": "9de0bf1c8b71df1b"
       }
     },
     "providers.campspot": {
@@ -113054,6 +113144,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "InstacartMessageShopperArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "orderDeliveryId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "message",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "InstacartReorderArgs": {
           "k": "object",
           "props": [
@@ -113609,6 +113718,32 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "messageShopper": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "InstacartMessageShopperArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "addToCart": [
           {
             "name": "args",
@@ -113953,47 +114088,48 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findLocation": "1f8d396832b73d16",
-        "listStores": "ccbb5efcb80a524f",
-        "getStore": "da39522a87d3e094",
-        "compareStores": "a4d8e90fc17d660b",
-        "getProduct": "ecedd1b340fa032e",
-        "listDeals": "4a90d0ec29c12e9e",
-        "listDepartments": "f3f4549718f48fec",
-        "listDepartmentProducts": "c87419d88f038b07",
-        "getDeliveryEstimate": "cb2360703522c49b",
-        "searchProducts": "d951f9afee876b16",
-        "suggestSearches": "4857719fd2ceb854",
-        "getWeeklyAd": "3e6506512d9f0cd1",
-        "getStoreHours": "1f9e26d653046c51",
-        "getProductReviews": "02d5bd46212c6490",
-        "getRecipe": "ac60d804f0afef02",
-        "listOrders": "60ca2d2ce9700c86",
-        "listMyAddresses": "a35c96273aed3354",
-        "listCarts": "7b8702966dfecd32",
-        "getCart": "896185de9c35ba88",
-        "getMyAccount": "bcd1b74bc25a0bba",
-        "listMyLists": "7e18dab7054de2ce",
-        "listFavorites": "5378fb578aa350d4",
-        "listBuyItAgain": "8313fc4b3995e622",
-        "getOrder": "74a5dd5a27c60d8f",
-        "getList": "944773d814fb41bf",
-        "clipCoupon": "b8e00c0071f78a25",
-        "addToCart": "8ea0963e76d942db",
-        "removeFromCart": "8ea0963e76d942db",
-        "reorder": "f361677110b869da",
-        "deleteAddress": "d5fcc3e41395850d",
-        "addAddress": "983eaaf7d4712633",
-        "updateAddress": "a76f78c9a7f380fa",
-        "createList": "437b4e8644c08744",
-        "addToList": "838a4492480cc940",
-        "linkLoyaltyCard": "0fd6dfae7db69b11",
-        "updateMyAccount": "cce12c0e24b410e7",
-        "favoriteProduct": "17059102f6f01a78",
-        "listCoupons": "00e387536a63e257",
-        "getClosestStoreLocation": "2d62163e372f786e",
-        "getStoreLocation": "462a1efe48a456ad",
-        "searchHelpArticles": "901f031e4adfbcc2"
+        "findLocation": "ab3c674b4cf1a269",
+        "listStores": "5c10552ae4b275e3",
+        "getStore": "21932ecd16e1cd46",
+        "compareStores": "fb402908618367c0",
+        "getProduct": "48e16495468d66e0",
+        "listDeals": "b1967ee9a2b2d8c6",
+        "listDepartments": "2d305d85eed5bd37",
+        "listDepartmentProducts": "1ff67a759c69dcd9",
+        "getDeliveryEstimate": "1b525f2becf702c0",
+        "searchProducts": "80733cb8328c11fd",
+        "suggestSearches": "990363150aa57a42",
+        "getWeeklyAd": "cdda3df9de0a34a0",
+        "getStoreHours": "7328c96fdcf2fd16",
+        "getProductReviews": "6c9efa8fb33c93cf",
+        "getRecipe": "e098c3485a50a94d",
+        "listOrders": "c31c037d938d1cd9",
+        "listMyAddresses": "f25835be37e8edd6",
+        "listCarts": "60fa1bcbc81039c6",
+        "getCart": "6a401431fe520bf4",
+        "getMyAccount": "1c7f569c6998321d",
+        "listMyLists": "c1283518983f5139",
+        "listFavorites": "505a6baee33dcf0e",
+        "listBuyItAgain": "a0b6d044744ac216",
+        "getOrder": "72ef5a19b54e72c3",
+        "getList": "a436b37f4b873710",
+        "clipCoupon": "c6e694f27a9924b0",
+        "messageShopper": "83e6167eec080bc3",
+        "addToCart": "cb18434d6d47dbc7",
+        "removeFromCart": "cb18434d6d47dbc7",
+        "reorder": "d501871ec73625ee",
+        "deleteAddress": "bbbab38684dc0f8d",
+        "addAddress": "778d82f0897e0c8e",
+        "updateAddress": "20e681999ddf82ac",
+        "createList": "bb852fc184f3f303",
+        "addToList": "22b5211829953765",
+        "linkLoyaltyCard": "2745210a8a9c771d",
+        "updateMyAccount": "932cfb24f874de07",
+        "favoriteProduct": "844c6e4fb34f1058",
+        "listCoupons": "ca62e60be3aea276",
+        "getClosestStoreLocation": "11b2bc28b82c4efa",
+        "getStoreLocation": "1e84e8427be0e070",
+        "searchHelpArticles": "c4381e34c60a0698"
       }
     },
     "providers.instagram": {
@@ -242493,6 +242629,75 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "updateProfile": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "displayName",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "lastName",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "location",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "headline",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "thingsILove",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "aboutMe",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "saveBusiness": [
           {
             "name": "args",
@@ -242595,26 +242800,27 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "1bed5aef52e2c95c",
-        "getBusiness": "4385037f83017fee",
-        "searchNearby": "88a6020a2df57673",
-        "suggest": "98a799a8d3669061",
-        "getReviews": "59410e0aeebcb4cb",
-        "getMenu": "243489ecd2a7a60f",
-        "getPhotos": "9585c7ad14265ef2",
-        "getQuestions": "1527e21b10cb0b79",
-        "getUser": "af3dd9936ca0a794",
-        "getCollection": "230aa0de83d120ca",
-        "getReservationAvailability": "fbc16bc5a79aa74b",
-        "getWaitlist": "4ecddaa0dcc0209f",
-        "searchEvents": "92f28c56864a2eb2",
-        "listCategories": "c84f709760d61d1b",
-        "getOwnProfile": "28737cdf93b51b63",
-        "getCollections": "817a7d9ad8ac7e22",
-        "getMessages": "4667fee26806c041",
-        "saveBusiness": "d91371774f22cef2",
-        "addToCollection": "761a48ff1f9a5c78",
-        "getBookmarks": "49931307a169797f"
+        "search": "a6c254318e6e00fb",
+        "getBusiness": "b2bd5942764b6ed0",
+        "searchNearby": "24e3441bac3c6ad9",
+        "suggest": "0529d3410c927d1a",
+        "getReviews": "85c65be94ca79043",
+        "getMenu": "b34433dda791b008",
+        "getPhotos": "cd09555ac317adef",
+        "getQuestions": "f9e6cd84801365d5",
+        "getUser": "1d2bac51993bee4a",
+        "getCollection": "1315b77c8e7fe8c8",
+        "getReservationAvailability": "a71378cd7c592355",
+        "getWaitlist": "93c677c220549650",
+        "searchEvents": "1bd4011d05c9e9fc",
+        "listCategories": "c5a427c3b83250b5",
+        "getOwnProfile": "25875318d56ab458",
+        "getCollections": "df22849ebe3492d2",
+        "getMessages": "7a1575237db027df",
+        "updateProfile": "4c47af548bbb03d6",
+        "saveBusiness": "c7ea927c650bc958",
+        "addToCollection": "dfcf5b32674a5012",
+        "getBookmarks": "ebaf9735a91fddbe"
       }
     },
     "providers.yogatreecollective": {

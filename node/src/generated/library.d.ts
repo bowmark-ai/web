@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: a808528b624f71784c46ca6698bccabe64766ecd917f67959baced824627073e
-// 103 capabilities, 1148 providers, 7267 typed functions, 20 refused.
+// Manifest version: a26d439b8d152d22ebd2fcc874484fb6ec013153858160fb41dab4b9a220cd64
+// 103 capabilities, 1149 providers, 7271 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -29734,6 +29734,84 @@ interface CamelPriceHistory {
      * another source.
      */
     getPriceHistory(asinOrUrl: string): Promise<CamelPriceHistory>;
+  }
+}
+
+declare namespace BowmarkProvider_campjellystone {
+  // ── Yogi Bear's Jellystone Park Camp-Resorts — the unit's own declarations, verbatim ──
+interface JellystonePark {
+  name: string;
+  state: string;
+  url: string;
+}
+
+interface ListParksArgs {
+  query?: string; // words in the park's name or state
+  state?: string; // exact state name
+}
+
+interface CheckAvailabilityArgs {
+  park: string | number; // park name, its campjellystone.com page URL, or numeric park id
+  checkin: string; // YYYY-MM-DD
+  checkout: string; // YYYY-MM-DD, after checkin
+  guests?: number; // total people, default 2; the site hides site types too small for them
+}
+
+interface JellystoneSiteType {
+  id: number;
+  name: string;
+  category: string; // lodging | rv | tent …
+  totalPrice: number | null; // whole-stay price in USD before tax, as the site quotes it
+  totalPriceText: string;
+  averageNightlyPrice: number | null;
+  sitesAvailable: number; // bookable units of this type for the dates
+  petFriendly: boolean;
+  ada: boolean;
+  checkinTime: string | null;
+  checkoutTime: string | null;
+  amenities: string[];
+  description: string;
+  unavailableReasons: string[]; // the site's failureReasons; empty = bookable
+}
+
+interface JellystoneAvailability {
+  park: { id: number; name: string; state: string; propertyCode: string | null; url: string }; // the park the dates were priced at
+  checkin: string;
+  checkout: string;
+  nights: number;
+  guests: number;
+  bookingUrl: string; // the site's own Check Availability page for these dates
+  siteTypes: JellystoneSiteType[]; // available site types, cheapest first; empty = nothing free those dates
+}
+
+interface JellystoneParkList {
+  results: JellystonePark[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Jellystone Park camp-resorts: list every park, and check live cabin/RV/tent availability and
+   * whole-stay prices for dates and guests. No sign-in.
+   */
+  interface Unit {
+    /**
+     * Live availability and whole-stay prices at one Jellystone Park for check-in/check-out dates
+     * and a guest count: every cabin, RV and tent site type with free units, cheapest first, with
+     * nightly average, units left, amenities and the site's own booking link. Takes the park by
+     * name ("Guadalupe River"), page URL or id. No sign-in; books nothing.
+     */
+    checkAvailability(args: CheckAvailabilityArgs): Promise<JellystoneAvailability>;
+
+    /**
+     * Every Yogi Bear's Jellystone Park camp-resort on campjellystone.com (name, state, page URL),
+     * read from the site's sitemap, as one page { results, total }; optional { query, state }
+     * filters by name words or state. Feed a row's url (or its name) to checkAvailability.
+     */
+    listParks(args: ListParksArgs): Promise<JellystoneParkList>;
   }
 }
 
@@ -81734,6 +81812,17 @@ interface InstacartClipCouponResult {
   clipped: boolean;
 }
 
+interface InstacartMessageShopperArgs {
+  orderDeliveryId: string; // from listOrders()
+  message: string; // the text to send the shopper
+}
+
+interface InstacartMessageShopperResult {
+  orderDeliveryId: string;
+  sent: boolean;
+  messageId: string | null;
+}
+
 interface InstacartAccount {
   id: string;
   firstName: string | null;
@@ -82043,6 +82132,13 @@ interface InstacartUpdateMyAccountResult {
      * the run for sign-in.
      */
     clipCoupon(args: InstacartClipCouponArgs, opts?: ConnectionOption): Promise<InstacartClipCouponResult>;
+
+    /**
+     * Sends one chat message to the shopper on a live order, by the orderDeliveryId listOrders
+     * returns. A write that reaches a real person; each call sends once. A guest pauses the run
+     * for sign-in.
+     */
+    messageShopper(args: InstacartMessageShopperArgs, opts?: ConnectionOption): Promise<InstacartMessageShopperResult>;
 
     /**
      * Sets one item's quantity (default 1) in the signed-in customer's cart, by the itemId
@@ -168366,6 +168462,10 @@ interface YelpOwnCollections {
   collections: YelpOwnCollection[]; // page order; [] when none
 }
 
+interface YelpProfileUpdated {
+  updated: string[]; // the fields that were sent
+}
+
   /**
    * Yelp's own business search — returns real, currently-listed businesses for a search term and
    * location with Yelp's own star rating, review count, price tier and neighborhood.
@@ -168516,6 +168616,14 @@ interface YelpOwnCollections {
      * signed in to Yelp; runs through their own Chrome when Bowmark Buddy is attached. Read-only.
      */
     getMessages(opts?: ConnectionOption): Promise<YelpMessages>;
+
+    /**
+     * Edits the signed-in caller's own Yelp profile: any of displayName, lastName, location,
+     * headline, thingsILove, aboutMe (only the ones passed change). Reads the edit form off their
+     * own /profile page and posts it back. Needs the caller signed in to Yelp; runs through their
+     * own Chrome when Bowmark Buddy is attached.
+     */
+    updateProfile(args: {displayName?: string, lastName?: string, location?: string, headline?: string, thingsILove?: string, aboutMe?: string}, opts?: ConnectionOption): Promise<YelpProfileUpdated>;
 
     /**
      * Bookmarks a business (a /biz/ url or alias) into the signed-in caller's own Yelp Bookmarks
@@ -645921,6 +646029,7 @@ interface BowmarkProviders {
   califloors: BowmarkProvider_califloors.Unit;
   calottery: BowmarkProvider_calottery.Unit;
   camelcamelcamel: BowmarkProvider_camelcamelcamel.Unit;
+  campjellystone: BowmarkProvider_campjellystone.Unit;
   campspot: BowmarkProvider_campspot.Unit;
   canadacomputers: BowmarkProvider_canadacomputers.Unit;
   cancer: BowmarkProvider_cancer.Unit;
