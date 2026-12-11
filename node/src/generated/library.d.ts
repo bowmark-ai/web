@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 326d6a8ff46148356d2f89f9b5db7c5581af5e727318afb9b632326b97be9db1
-// 103 capabilities, 1146 providers, 7260 typed functions, 20 refused.
+// Manifest version: 7faf3336ffccb6445887fe0571adba5a2de265dc52da647fcd35fbfb9fa53641
+// 103 capabilities, 1148 providers, 7265 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -44492,6 +44492,103 @@ interface QueryDatasetArgs {
   }
 }
 
+declare namespace BowmarkProvider_data_ny_gov {
+  // ── New York State open data portal (data.ny.gov) — the unit's own declarations, verbatim ──
+interface data_ny_govDataset {
+  id: string; // the id getDataset and queryDataset take
+  name: string;
+  description: string | null;
+  category: string | null;
+  attribution: string | null;
+  updatedAt: string | null;
+  dataUpdatedAt: string | null;
+  columnNames: string[]; // SoQL field names of the table's columns
+  url: string;
+}
+
+interface data_ny_govSearchResult {
+  total: number | null;
+  datasets: data_ny_govDataset[];
+}
+
+interface data_ny_govColumn {
+  fieldName: string; // the name SoQL $select/$where/$order take
+  label: string | null;
+  type: string | null;
+  description: string | null;
+}
+
+interface data_ny_govDatasetDetail {
+  id: string;
+  name: string;
+  description: string | null;
+  category: string | null;
+  license: string | null;
+  attribution: string | null;
+  tags: string[];
+  createdAt: string | null;
+  dataUpdatedAt: string | null;
+  columns: data_ny_govColumn[];
+  url: string;
+}
+
+interface data_ny_govQueryResult {
+  datasetId: string;
+  rows: Record<string, unknown>[]; // keys are column fieldNames (or $select aliases); every value is a string
+  soql: Record<string, string>; // the SoQL clauses that ran
+}
+
+interface SearchDatasetsArgs {
+  query: string; // words to search for, e.g. "corporations"
+  limit?: number; // default 10, max 50
+  offset?: number;
+}
+
+interface GetDatasetArgs {
+  datasetId: string; // four-by-four id like "n9v6-gdp6", or a dataset URL
+}
+
+interface QueryDatasetArgs {
+  datasetId: string; // four-by-four id like "n9v6-gdp6", or a dataset URL
+  select?: string; // SoQL $select, e.g. "results, count(*) as n"
+  where?: string; // SoQL $where, e.g. "results = 'Fail'"
+  group?: string; // SoQL $group
+  q?: string; // SoQL $q, full-text search across the rows
+  order?: string; // SoQL $order, e.g. "initial_dos_filing_date DESC"
+  filters?: Record<string, string | number>; // exact-match filters on column fieldNames, e.g. { zip: "60614" }
+  limit?: number; // default 25, max 5000
+  offset?: number;
+}
+
+  /**
+   * Search New York State's open-data portal (crimes, 311, permits, corporations, licenses,
+   * transit), read a dataset's columns, and query its rows with SoQL.
+   */
+  interface Unit {
+    /**
+     * Start here: searchDatasets({ query: "corporations" }) searches the New York State open-data
+     * portal (data.ny.gov) catalog by keyword (also "corporations", "liquor licenses", "tax");
+     * returns each dataset's id (for getDataset and queryDataset), name, description, category,
+     * column names and last-update dates, plus the total match count.
+     */
+    searchDatasets(args: string | SearchDatasetsArgs): Promise<data_ny_govSearchResult>;
+
+    /**
+     * Read one data.ny.gov dataset's metadata by id (or its dataset URL): name, description,
+     * category, license, tags, update dates, and every column's SoQL field name, type and
+     * description.
+     */
+    getDataset(args: string | GetDatasetArgs): Promise<data_ny_govDatasetDetail>;
+
+    /**
+     * Read rows from one data.ny.gov dataset by id with SoQL: $select, $where, $group, $order, $q
+     * full-text, limit/offset, or exact-match filters; the same data as /resource/<id>.json,
+     * parsed into rows.
+     */
+    queryDataset(args: QueryDatasetArgs): Promise<data_ny_govQueryResult>;
+  }
+}
+
 declare namespace BowmarkProvider_datalix {
   // ── Datalix — the unit's own declarations, verbatim ──
 interface datalixProduct {
@@ -79538,6 +79635,117 @@ interface IllinoisLotteryQuickPickArgs {
      * caller signed in to illinoislottery.com; buys nothing.
      */
     getCart(opts?: ConnectionOption): Promise<IllinoisLotteryCart>;
+  }
+}
+
+declare namespace BowmarkProvider_ilsos_gov {
+  // ── Illinois Secretary of State — Business Entity Search — the unit's own declarations, verbatim ──
+type IlSearchMethod = "name" | "partial" | "keyword" | "fileNumber" | "agent" | "president" | "secretary";
+
+interface IlSearchEntitiesArgs {
+  name: string; // What to search for, at most 30 characters: a business name ("Sea & Flame"), one word for partial, a file number, or a person for agent/president/secretary.
+  method?: IlSearchMethod; // Default "name" (the site's Business Name search, which handles several words). "partial" takes ONE word.
+  details?: number; // 0-5, default 0: also read the full filing of this many matches (active first, newest filing first) in the same browser.
+}
+
+interface IlEntityRow {
+  fileNumber: string; // what getEntity takes
+  name: string;
+  entityType: string; // "LLC", "CORP", "LP", …
+  recordTypes: string[]; // "MST" master record, "ASE" assumed name
+  status: string; // "ACTIVE", "DISSOLVED", "REVOKED", … as printed
+  filedDate: string | null; // ISO yyyy-mm-dd, null when the site has none
+  registeredAgent: string | null;
+}
+
+interface IlPerson {
+  name: string;
+  address: string | null; // "5536 S TRUMBULL AVE FL 1, CHICAGO, IL 60629"
+}
+
+interface IlOfficer {
+  title: string | null;
+  name: string;
+  address: string | null;
+}
+
+interface IlEntity {
+  fileNumber: string;
+  name: string;
+  status: string;
+  statusDate: string | null; // ISO yyyy-mm-dd, null when the site has none
+  entityType: string | null; // "LLC", "CORPORATION", …
+  subtype: string | null; // "Domestic", "DOMESTIC BCA", …
+  filedDate: string | null; // organization / incorporation date
+  jurisdiction: string | null;
+  principalAddress: string | null;
+  agent: IlPerson | null; // the registered agent; on a small new company usually the owner
+  agentChangeDate: string | null; // ISO yyyy-mm-dd, null when the site has none
+  managers: IlPerson[]; // an LLC's managers; empty for a corporation
+  officers: IlOfficer[]; // a corporation's officers; usually empty before the first annual report
+  oldNames: { date: string | null /* ISO yyyy-mm-dd, null when the site has none */; name: string }[];
+  assumedNames: { status: string | null; name: string }[];
+  annualReport: { filedDate: string | null /* ISO yyyy-mm-dd, null when the site has none */; year: string | null };
+  filings: { type: string; date: string | null /* ISO yyyy-mm-dd, null when the site has none */ }[];
+  url: string; // the search form; a filing has no URL of its own
+}
+
+interface IlEntitySearch {
+  query: string;
+  method: IlSearchMethod;
+  total: number; // rows the site returned, before de-duplication by file number
+  entities: IlEntityRow[];
+  details: IlEntity[]; // filled only when `details` was asked for
+  url: string;
+  warnings: string[];
+}
+
+interface IlGetEntityArgs {
+  fileNumber: string;
+}
+
+interface IlEntityResult {
+  fileNumber: string;
+  name: string;
+  status: string;
+  statusDate: string | null; // ISO yyyy-mm-dd, null when the site has none
+  entityType: string | null; // "LLC", "CORPORATION", …
+  subtype: string | null; // "Domestic", "DOMESTIC BCA", …
+  filedDate: string | null; // organization / incorporation date
+  jurisdiction: string | null;
+  principalAddress: string | null;
+  agent: IlPerson | null; // the registered agent; on a small new company usually the owner
+  agentChangeDate: string | null; // ISO yyyy-mm-dd, null when the site has none
+  managers: IlPerson[]; // an LLC's managers; empty for a corporation
+  officers: IlOfficer[]; // a corporation's officers; usually empty before the first annual report
+  oldNames: { date: string | null /* ISO yyyy-mm-dd, null when the site has none */; name: string }[];
+  assumedNames: { status: string | null; name: string }[];
+  annualReport: { filedDate: string | null /* ISO yyyy-mm-dd, null when the site has none */; year: string | null };
+  filings: { type: string; date: string | null /* ISO yyyy-mm-dd, null when the site has none */ }[];
+  url: string; // the search form; a filing has no URL of its own
+  warnings: string[];
+}
+
+  /**
+   * Illinois Secretary of State business register (apps.ilsos.gov): find an LLC or corporation
+   * by name and read its filing: status, filing date, registered agent and address, LLC managers
+   * with addresses, officers, old and assumed names.
+   */
+  interface Unit {
+    /**
+     * Searches the Illinois business register by business name (or partial word, keyword, file
+     * number, agent, president or secretary) and returns each matching entity's file number, type,
+     * status, filing date and registered agent; with details, also reads the full filing of the
+     * top few (active first, newest filing first).
+     */
+    searchEntities(args: IlSearchEntitiesArgs): Promise<IlEntitySearch>;
+
+    /**
+     * Reads one Illinois entity's filing by file number: status, filing date, principal address,
+     * registered agent with street address, LLC managers with addresses, officers, old names,
+     * assumed names and online filings.
+     */
+    getEntity(args: IlGetEntityArgs): Promise<IlEntityResult>;
   }
 }
 
@@ -645804,6 +646012,7 @@ interface BowmarkProviders {
   data_cityofchicago: BowmarkProvider_data_cityofchicago.Unit;
   data_cms: BowmarkProvider_data_cms.Unit;
   data_medicaid: BowmarkProvider_data_medicaid.Unit;
+  data_ny_gov: BowmarkProvider_data_ny_gov.Unit;
   datalix: BowmarkProvider_datalix.Unit;
   datareportal: BowmarkProvider_datareportal.Unit;
   dati_lombardia: BowmarkProvider_dati_lombardia.Unit;
@@ -646030,6 +646239,7 @@ interface BowmarkProviders {
   ihg: BowmarkProvider_ihg.Unit;
   ikea: BowmarkProvider_ikea.Unit;
   illinois_lottery: BowmarkProvider_illinois_lottery.Unit;
+  ilsos_gov: BowmarkProvider_ilsos_gov.Unit;
   imdb: BowmarkProvider_imdb.Unit;
   imgur: BowmarkProvider_imgur.Unit;
   indeed: BowmarkProvider_indeed.Unit;

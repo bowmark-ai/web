@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 326d6a8ff46148356d2f89f9b5db7c5581af5e727318afb9b632326b97be9db1
-# 103 capabilities, 1146 providers, 7232 typed functions, 20 refused.
+# Manifest version: 7faf3336ffccb6445887fe0571adba5a2de265dc52da647fcd35fbfb9fa53641
+# 103 capabilities, 1148 providers, 7237 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -28576,6 +28576,64 @@ class Prv_data_medicaid_data_medicaidQueryResult_Out(TypedDict):
     totalMatching: float | None
     columns: list[Prv_data_medicaid_data_medicaidColumn_Out]
 
+class Prv_data_ny_gov_SearchDatasetsArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+
+class Prv_data_ny_gov_data_ny_govSearchResult_Out(TypedDict):
+    total: float | None
+    datasets: list[Prv_data_ny_gov_data_ny_govDataset_Out]
+
+class Prv_data_ny_gov_data_ny_govDataset_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    category: str | None
+    attribution: str | None
+    updatedAt: str | None
+    dataUpdatedAt: str | None
+    columnNames: list[str]
+    url: str
+
+class Prv_data_ny_gov_GetDatasetArgs_In(TypedDict):
+    datasetId: str
+
+class Prv_data_ny_gov_data_ny_govDatasetDetail_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    category: str | None
+    license: str | None
+    attribution: str | None
+    tags: list[str]
+    createdAt: str | None
+    dataUpdatedAt: str | None
+    columns: list[Prv_data_ny_gov_data_ny_govColumn_Out]
+    url: str
+
+class Prv_data_ny_gov_data_ny_govColumn_Out(TypedDict):
+    fieldName: str
+    label: str | None
+    type: str | None
+    description: str | None
+
+class Prv_data_ny_gov_QueryDatasetArgs_In(TypedDict):
+    datasetId: str
+    select: NotRequired[str]
+    where: NotRequired[str]
+    group: NotRequired[str]
+    q: NotRequired[str]
+    order: NotRequired[str]
+    filters: NotRequired[Mapping[str, str | float]]
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+
+class Prv_data_ny_gov_data_ny_govQueryResult_Out(TypedDict):
+    datasetId: str
+    rows: list[Mapping[str, Any]]
+    soql: Mapping[str, str]
+
 class Prv_datalix_datalixProduct_Out(TypedDict):
     slug: str
     name: str
@@ -52299,6 +52357,114 @@ class Prv_illinois_lottery_IllinoisLotteryRetailer_Out(TypedDict):
 class Prv_illinois_lottery_IllinoisLotteryCart_Out(TypedDict):
     url: str
     pageData: Mapping[str, Any]
+
+class Prv_ilsos_gov_IlSearchEntitiesArgs_In(TypedDict):
+    name: str
+    method: NotRequired[Literal["name"] | Literal["partial"] | Literal["keyword"] | Literal["fileNumber"] | Literal["agent"] | Literal["president"] | Literal["secretary"]]
+    details: NotRequired[float]
+
+class Prv_ilsos_gov_IlEntitySearch_Out(TypedDict):
+    query: str
+    method: Literal["name"] | Literal["partial"] | Literal["keyword"] | Literal["fileNumber"] | Literal["agent"] | Literal["president"] | Literal["secretary"]
+    total: float
+    entities: list[Prv_ilsos_gov_IlEntityRow_Out]
+    details: list[Prv_ilsos_gov_IlEntity_Out]
+    url: str
+    warnings: list[str]
+
+class Prv_ilsos_gov_IlEntityRow_Out(TypedDict):
+    fileNumber: str
+    name: str
+    entityType: str
+    recordTypes: list[str]
+    status: str
+    filedDate: str | None
+    registeredAgent: str | None
+
+class Prv_ilsos_gov_IlEntity_Out(TypedDict):
+    fileNumber: str
+    name: str
+    status: str
+    statusDate: str | None
+    entityType: str | None
+    subtype: str | None
+    filedDate: str | None
+    jurisdiction: str | None
+    principalAddress: str | None
+    agent: Prv_ilsos_gov_IlPerson_Out | None
+    agentChangeDate: str | None
+    managers: list[Prv_ilsos_gov_IlPerson_Out]
+    officers: list[Prv_ilsos_gov_IlOfficer_Out]
+    oldNames: list[Prv_ilsos_gov_IlEntity_Out_oldNames_item_Out]
+    assumedNames: list[Prv_ilsos_gov_IlEntity_Out_assumedNames_item_Out]
+    annualReport: Prv_ilsos_gov_IlEntity_Out_annualReport_Out
+    filings: list[Prv_ilsos_gov_IlEntity_Out_filings_item_Out]
+    url: str
+
+class Prv_ilsos_gov_IlPerson_Out(TypedDict):
+    name: str
+    address: str | None
+
+class Prv_ilsos_gov_IlOfficer_Out(TypedDict):
+    title: str | None
+    name: str
+    address: str | None
+
+class Prv_ilsos_gov_IlEntity_Out_oldNames_item_Out(TypedDict):
+    date: str | None
+    name: str
+
+class Prv_ilsos_gov_IlEntity_Out_assumedNames_item_Out(TypedDict):
+    status: str | None
+    name: str
+
+class Prv_ilsos_gov_IlEntity_Out_annualReport_Out(TypedDict):
+    filedDate: str | None
+    year: str | None
+
+class Prv_ilsos_gov_IlEntity_Out_filings_item_Out(TypedDict):
+    type: str
+    date: str | None
+
+class Prv_ilsos_gov_IlGetEntityArgs_In(TypedDict):
+    fileNumber: str
+
+class Prv_ilsos_gov_IlEntityResult_Out(TypedDict):
+    fileNumber: str
+    name: str
+    status: str
+    statusDate: str | None
+    entityType: str | None
+    subtype: str | None
+    filedDate: str | None
+    jurisdiction: str | None
+    principalAddress: str | None
+    agent: Prv_ilsos_gov_IlPerson_Out | None
+    agentChangeDate: str | None
+    managers: list[Prv_ilsos_gov_IlPerson_Out]
+    officers: list[Prv_ilsos_gov_IlOfficer_Out]
+    oldNames: list[Prv_ilsos_gov_IlEntityResult_Out_oldNames_item_Out]
+    assumedNames: list[Prv_ilsos_gov_IlEntityResult_Out_assumedNames_item_Out]
+    annualReport: Prv_ilsos_gov_IlEntityResult_Out_annualReport_Out
+    filings: list[Prv_ilsos_gov_IlEntityResult_Out_filings_item_Out]
+    url: str
+    warnings: list[str]
+
+class Prv_ilsos_gov_IlEntityResult_Out_oldNames_item_Out(TypedDict):
+    date: str | None
+    name: str
+
+class Prv_ilsos_gov_IlEntityResult_Out_assumedNames_item_Out(TypedDict):
+    status: str | None
+    name: str
+
+class Prv_ilsos_gov_IlEntityResult_Out_annualReport_Out(TypedDict):
+    filedDate: str | None
+    year: str | None
+
+class Prv_ilsos_gov_IlEntityResult_Out_filings_item_Out(TypedDict):
+    type: str
+    date: str | None
 
 class Prv_imdb_ImdbSearchArgs_In(TypedDict):
     query: str
@@ -128645,6 +128811,30 @@ class Prv_data_medicaid(Protocol):
         total number of matching rows and the column list.
         """
 
+class Prv_data_ny_gov(Protocol):
+    """Search New York State's open-data portal (crimes, 311, permits, corporations, licenses,
+    transit), read a dataset's columns, and query its rows with SoQL.
+    """
+
+    async def searchDatasets(self, args: str | Prv_data_ny_gov_SearchDatasetsArgs_In, /) -> Prv_data_ny_gov_data_ny_govSearchResult_Out:
+        """Start here: searchDatasets({ query: "corporations" }) searches the New York State
+        open-data portal (data.ny.gov) catalog by keyword (also "corporations", "liquor
+        licenses", "tax"); returns each dataset's id (for getDataset and queryDataset), name,
+        description, category, column names and last-update dates, plus the total match count.
+        """
+
+    async def getDataset(self, args: str | Prv_data_ny_gov_GetDatasetArgs_In, /) -> Prv_data_ny_gov_data_ny_govDatasetDetail_Out:
+        """Read one data.ny.gov dataset's metadata by id (or its dataset URL): name, description,
+        category, license, tags, update dates, and every column's SoQL field name, type and
+        description.
+        """
+
+    async def queryDataset(self, args: Prv_data_ny_gov_QueryDatasetArgs_In, /) -> Prv_data_ny_gov_data_ny_govQueryResult_Out:
+        """Read rows from one data.ny.gov dataset by id with SoQL: $select, $where, $group, $order,
+        $q full-text, limit/offset, or exact-match filters; the same data as
+        /resource/<id>.json, parsed into rows.
+        """
+
 class Prv_datalix(Protocol):
     """Datalix (German VPS / dedicated / web hosting): list its product lines and read each
     product's plans with price and specs.
@@ -139975,6 +140165,25 @@ class Prv_illinois_lottery(Protocol):
     async def getCart(self, opts: ConnectionOption | None = None, /) -> Prv_illinois_lottery_IllinoisLotteryCart_Out:
         """Reads the signed-in player's own Illinois Lottery draw-games cart (My Cart). Needs the
         caller signed in to illinoislottery.com; buys nothing.
+        """
+
+class Prv_ilsos_gov(Protocol):
+    """Illinois Secretary of State business register (apps.ilsos.gov): find an LLC or
+    corporation by name and read its filing: status, filing date, registered agent and
+    address, LLC managers with addresses, officers, old and assumed names.
+    """
+
+    async def searchEntities(self, args: Prv_ilsos_gov_IlSearchEntitiesArgs_In, /) -> Prv_ilsos_gov_IlEntitySearch_Out:
+        """Searches the Illinois business register by business name (or partial word, keyword, file
+        number, agent, president or secretary) and returns each matching entity's file number,
+        type, status, filing date and registered agent; with details, also reads the full filing
+        of the top few (active first, newest filing first).
+        """
+
+    async def getEntity(self, args: Prv_ilsos_gov_IlGetEntityArgs_In, /) -> Prv_ilsos_gov_IlEntityResult_Out:
+        """Reads one Illinois entity's filing by file number: status, filing date, principal
+        address, registered agent with street address, LLC managers with addresses, officers,
+        old names, assumed names and online filings.
         """
 
 class Prv_imdb(Protocol):
@@ -170275,6 +170484,7 @@ class BowmarkProviders(Protocol):
     data_cityofchicago: Prv_data_cityofchicago
     data_cms: Prv_data_cms
     data_medicaid: Prv_data_medicaid
+    data_ny_gov: Prv_data_ny_gov
     datalix: Prv_datalix
     datareportal: Prv_datareportal
     dati_lombardia: Prv_dati_lombardia
@@ -170501,6 +170711,7 @@ class BowmarkProviders(Protocol):
     ihg: Prv_ihg
     ikea: Prv_ikea
     illinois_lottery: Prv_illinois_lottery
+    ilsos_gov: Prv_ilsos_gov
     imdb: Prv_imdb
     imgur: Prv_imgur
     indeed: Prv_indeed

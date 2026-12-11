@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 326d6a8ff46148356d2f89f9b5db7c5581af5e727318afb9b632326b97be9db1
-// 7232 checked, 20 unchecked.
+// Manifest version: 7faf3336ffccb6445887fe0571adba5a2de265dc52da647fcd35fbfb9fa53641
+// 7237 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "326d6a8ff46148356d2f89f9b5db7c5581af5e727318afb9b632326b97be9db1",
+  "version": "7faf3336ffccb6445887fe0571adba5a2de265dc52da647fcd35fbfb9fa53641",
   "units": {
     "address_validation": {
       "defs": {
@@ -59638,6 +59638,180 @@ export const VALIDATORS: ValidatorTable = {
         "queryDataset": "1999169f2ab0c491"
       }
     },
+    "providers.data_ny_gov": {
+      "defs": {
+        "GetDatasetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "datasetId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "QueryDatasetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "datasetId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "select",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "where",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "group",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "q",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "order",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "filters",
+              "schema": {
+                "k": "record",
+                "value": {
+                  "k": "union",
+                  "of": [
+                    {
+                      "k": "string"
+                    },
+                    {
+                      "k": "number"
+                    }
+                  ]
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchDatasetsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchDatasets": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "SearchDatasetsArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getDataset": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "GetDatasetArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "queryDataset": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "QueryDatasetArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchDatasets": "6ca3c4e738c9abea",
+        "getDataset": "9fd8ceee92847cfe",
+        "queryDataset": "13625e426c579e4a"
+      }
+    },
     "providers.datalix": {
       "defs": {},
       "functions": {
@@ -109235,6 +109409,108 @@ export const VALIDATORS: ValidatorTable = {
         "quickPick": "b0536dc98d239934",
         "stores": "d5249a6edf3b375c",
         "getCart": "2848e0e42779dae4"
+      }
+    },
+    "providers.ilsos_gov": {
+      "defs": {
+        "IlGetEntityArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "fileNumber",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "IlSearchEntitiesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "method",
+              "schema": {
+                "k": "ref",
+                "name": "IlSearchMethod"
+              },
+              "optional": true
+            },
+            {
+              "name": "details",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "IlSearchMethod": {
+          "k": "union",
+          "of": [
+            {
+              "k": "literal",
+              "v": "name"
+            },
+            {
+              "k": "literal",
+              "v": "partial"
+            },
+            {
+              "k": "literal",
+              "v": "keyword"
+            },
+            {
+              "k": "literal",
+              "v": "fileNumber"
+            },
+            {
+              "k": "literal",
+              "v": "agent"
+            },
+            {
+              "k": "literal",
+              "v": "president"
+            },
+            {
+              "k": "literal",
+              "v": "secretary"
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchEntities": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IlSearchEntitiesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getEntity": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IlGetEntityArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchEntities": "70fb210312020921",
+        "getEntity": "00ac194a33a57c86"
       }
     },
     "providers.imdb": {

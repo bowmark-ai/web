@@ -27,7 +27,8 @@
 // Confidence: "high" or "medium" only when the record is tied to THIS business by both its
 // name and its street address and names the person's role; otherwise "low" with a flag.
 // Flags name the trap a value might be: "previous-tenant" (same address, other name),
-// "same-name-elsewhere" (same name, other address), "several-owners", "not-yet-issued".
+// "same-name-elsewhere" (same name, other address), "shared-phone" (a chain's head-office line),
+// "several-owners", "not-yet-issued".
 
 const text = (v) => (typeof v === "string" ? v.trim() : "");
 const company = text(input.company);
@@ -202,8 +203,18 @@ if (isNyc && houseNumber) {
     if (!mine) step("nyc-restaurant-permits", "no-match", `${atAddress.length} records at the address, none under this name`);
     else if (!validPhone(mine.phone)) step("nyc-restaurant-permits", "ok", "matched, but its phone is blank or malformed");
     else {
-      step("nyc-restaurant-permits", "ok", `permit ${mine.camis}`);
-      pickPhone({ number: phoneDigits(mine.phone), confidence: "high", contactType: "business", source: `NYC restaurant permit ${mine.camis}`, flags: [] });
+      // A chain files one head-office line on every location's permit: a phone seen at 3 or more
+      // different street addresses is a shared line, not this storefront's.
+      let shared = false;
+      try {
+        const u = `https://data.cityofnewyork.us/resource/43nn-pn8j.json?$select=building,street&$where=${encodeURIComponent(`phone='${phoneDigits(mine.phone)}'`)}&$group=building,street&$limit=10`;
+        const pg = await bowmark.read.page(u);
+        const b = String(pg?.content ?? "").replace(/^```\w*\n?|```\s*$/g, "");
+        const same = JSON.parse(b.slice(b.indexOf("["), b.lastIndexOf("]") + 1) || "[]");
+        shared = new Set(same.map((r) => addrKey(`${r.building} ${r.street}`))).size >= 3;
+      } catch {}
+      step("nyc-restaurant-permits", "ok", `permit ${mine.camis}${shared ? "; its phone is on permits at 3 or more addresses (a chain's shared line)" : ""}`);
+      pickPhone({ number: phoneDigits(mine.phone), confidence: shared ? "low" : "high", contactType: "business", source: `NYC restaurant permit ${mine.camis}`, flags: shared ? ["shared-phone"] : [] });
     }
   } catch (e) {
     step("nyc-restaurant-permits", "failed", String(e?.message ?? e).slice(0, 160));
@@ -215,7 +226,14 @@ try {
   const hits = await bowmark.providers.google_maps.searchPlaces({ query: `${company} ${address} ${input.town ?? ""} ${state}`.trim() });
   if (!Array.isArray(hits)) throw new Error("map search returned no list");
   const list = hits.slice(0, 5);
-  const here = list.filter((p) => sameAddress(p.address, address));
+  // A listing in another state or ZIP is another place, even when the street name and number match.
+  const inPlace = (a) => {
+    const m = String(a ?? "").match(/,\s*([A-Z]{2})\s+(\d{5})/);
+    if (!m) return true;
+    if (state.length === 2 && m[1] !== state) return false;
+    return !zip || m[2].slice(0, 3) === zip.slice(0, 3);
+  };
+  const here = list.filter((p) => sameAddress(p.address, address) && inPlace(p.address));
   const mine = here.find((p) => sameName(p.name, company));
   if (mine && validPhone(mine.phone)) {
     step("map-listing", "ok", `listing "${mine.name}"`);
@@ -233,6 +251,86 @@ try {
   step("map-listing", "failed", String(e?.message ?? e).slice(0, 160));
 }
 
-if (!owner) step("state-registry", "skipped", `no registry route for ${state || "this state"} yet`);
+// ---- Illinois: the Secretary of State register, for a business the city has no owner for yet ----
+// A new LLC lists its managers, a new corporation often only its registered agent (usually the
+// owner). "medium" needs the filing to match THIS business by name AND street address (the
+// principal office or the agent's address); a same-name filing elsewhere stays "low".
+if (!owner && state === "IL") {
+  try {
+    const search = await bowmark.providers.ilsos_gov.searchEntities({ name: company.replace(/[.,]/g, "").slice(0, 30).trim(), details: 3 });
+    const filings = (search.details ?? []).filter((e) => sameName(e.name, company) || (e.assumedNames ?? []).some((a) => sameName(a.name, company)));
+    if (!filings.length) step("illinois-sos", "no-match", `${search.entities.length} entities named like it, none read as this business`);
+    else {
+      const addrHit = (e) => [e.principalAddress, e.agent?.address].some((a) => a && sameAddress(a, address));
+      const rankE = (e) => (addrHit(e) ? 0 : 2) + (/^ACTIVE/i.test(e.status) ? 0 : 1);
+      const best = [...filings].sort((a, b) => rankE(a) - rankE(b))[0];
+      const people = [
+        ...best.managers.map((m) => ({ name: m.name, title: "Manager" })),
+        ...best.officers.map((o) => ({ name: o.name, title: o.title ?? "Officer" })),
+        ...(best.agent ? [{ name: best.agent.name, title: "Registered agent" }] : []),
+      ].filter((p) => p.name && !/\b(llc|inc|corp|corporation|company|ltd|lp|llp|trust|holdings|registered agent|service)\b/i.test(p.name));
+      const seen = new Set();
+      const uniq = people.filter((p) => !seen.has(p.name.toUpperCase()) && seen.add(p.name.toUpperCase()));
+      step("illinois-sos", uniq.length ? "ok" : "empty", `file ${best.fileNumber} (${best.status}); address ${addrHit(best) ? "matches" : "does not match"}; ${uniq.length} people`);
+      if (uniq.length) {
+        const [top, ...rest] = uniq;
+        const anchored = addrHit(best) && /^ACTIVE/i.test(best.status);
+        owner = {
+          name: top.name,
+          title: top.title,
+          confidence: anchored && top.title !== "Registered agent" ? "medium" : "low",
+          contactType: "personal",
+          source: `Illinois Secretary of State, file ${best.fileNumber} (${best.name})`,
+          flags: [...(addrHit(best) ? [] : ["same-name-elsewhere"]), ...(top.title === "Registered agent" ? ["role-unclear"] : []), ...(rest.length ? ["several-owners"] : [])],
+        };
+        for (const p of rest) others.push({ kind: "owner", ...p, source: owner.source });
+      }
+    }
+  } catch (e) {
+    step("illinois-sos", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else if (state === "IL") step("illinois-sos", "skipped", "the city records already named an owner");
+// ---- New York: the Department of State's corporation and LLC filings (open data) ----
+// The filing names a "service of process" contact, NOT an owner: for a small new business it is usually
+// the person who filed, but it can be a lawyer, an accountant or a registered-agent company. So it is
+// "low" unless the filing's address is this business's street address, then "medium"; and always
+// flagged "service-of-process-contact". Only a person's name is kept (no entity or agent-company names).
+if (!owner && state === "NY") {
+  try {
+    const stem = company.replace(/[.,'"]/g, "").toUpperCase().slice(0, 30).trim();
+    const res = await bowmark.providers.data_ny_gov.queryDataset({
+      datasetId: "n9v6-gdp6",
+      where: `upper(current_entity_name) like '${stem.replace(/'/g, "''")}%'`,
+      order: "initial_dos_filing_date DESC",
+      limit: 10,
+    });
+    const filings = (res.rows ?? []).filter((r) => sameName(r.current_entity_name ?? "", company));
+    if (!filings.length) step("new-york-dos", "no-match", `${(res.rows ?? []).length} entities named like it, none read as this business`);
+    else {
+      const addrOf = (r) => [r.dos_process_address_1, r.dos_process_city, r.dos_process_state].filter(Boolean).join(", ");
+      const addrHit = (r) => !!r.dos_process_address_1 && sameAddress(addrOf(r), address);
+      const isPerson = (n) => !!n && !/\b(llc|inc|corp|corporation|company|co|ltd|lp|llp|trust|holdings|agents?|registered|service|c\/o|united states|attn)\b/i.test(n) && !sameName(n, company);
+      const best = [...filings].sort((a, b) => (addrHit(a) ? 0 : 1) - (addrHit(b) ? 0 : 1))[0];
+      const filedMs = Date.parse(best.initial_dos_filing_date ?? "");
+      const recent = Number.isFinite(filedMs) && Date.now() - filedMs < 400 * 864e5;
+      if (!recent && !addrHit(best)) step("new-york-dos", "stale", `DOS ${best.dos_id} was filed ${String(best.initial_dos_filing_date ?? "").slice(0, 10)}, long before this opening, at another address: probably a different business with a similar name`);
+      else if (!isPerson(best.dos_process_name)) step("new-york-dos", "empty", `DOS ${best.dos_id}: the service contact is an entity or agent company, not a person`);
+      else {
+        step("new-york-dos", "ok", `DOS ${best.dos_id} filed ${String(best.initial_dos_filing_date ?? "").slice(0, 10)}; service address ${addrHit(best) ? "matches" : "does not match"}`);
+        owner = {
+          name: best.dos_process_name.trim(),
+          title: "Service-of-process contact",
+          confidence: addrHit(best) && filings.length === 1 ? "medium" : "low",
+          contactType: "personal",
+          source: `New York Department of State, DOS ID ${best.dos_id} (${best.current_entity_name})`,
+          flags: ["service-of-process-contact", ...(addrHit(best) ? [] : ["address-not-this-business"]), ...(filings.length > 1 ? ["several-filings-same-name"] : [])],
+        };
+      }
+    }
+  } catch (e) {
+    step("new-york-dos", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else if (state === "NY") step("new-york-dos", "skipped", "the city records already named an owner");
+if (!owner && state !== "IL" && state !== "NY") step("state-registry", "skipped", `no registry route for ${state || "this state"} yet`);
 
 return { company, address, state, owner, phone, email, others, trace };
