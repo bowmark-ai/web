@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 0cd8426ad971ef8a841fcd09bf98407d23b20790c933386ac8bdfbe504943bde
-# 103 capabilities, 1150 providers, 7245 typed functions, 20 refused.
+# Manifest version: 9db2c9d3d18327a918b7584eeb194d6696e8541e67b337d8b2d8ff8ed9cbb1ac
+# 103 capabilities, 1150 providers, 7247 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -112214,6 +112214,26 @@ class Prv_yelp_setProfilePhoto_args_In(TypedDict):
     contentType: NotRequired[Literal["image/jpeg"] | Literal["image/png"] | Literal["image/gif"]]
     filename: NotRequired[str]
 
+class Prv_yelp_uploadPhoto_args_In(TypedDict):
+    business: str
+    imageBase64: str
+    contentType: NotRequired[str]
+    filename: NotRequired[str]
+
+class Prv_yelp_YelpPhotoUploaded_Out(TypedDict):
+    business: str
+    uploaded: Literal[True]
+
+class Prv_yelp_writeReview_args_In(TypedDict):
+    business: str
+    rating: float
+    text: str
+
+class Prv_yelp_YelpReviewPosted_Out(TypedDict):
+    business: str
+    rating: float
+    posted: Literal[True]
+
 class Prv_yelp_saveBusiness_args_In(TypedDict):
     business: str
     collectionId: NotRequired[str]
@@ -169227,6 +169247,20 @@ class Prv_yelp(Protocol):
         """Changes the signed-in caller's own Yelp profile picture from imageBase64 (JPEG, PNG or
         GIF, up to 10 MB). Reads the upload form off their own /profile page and posts the image
         to it. Needs the caller signed in to Yelp; runs through their own Chrome when Bowmark
+        Buddy is attached.
+        """
+
+    async def uploadPhoto(self, args: Prv_yelp_uploadPhoto_args_In, opts: ConnectionOption | None = None, /) -> Prv_yelp_YelpPhotoUploaded_Out:
+        """Adds a photo to a business's gallery from imageBase64 (JPEG, PNG or GIF, up to 10 MB),
+        publicly under the signed-in caller's name. Reads the upload form off their own
+        add-photos page and posts the image to it. Needs the caller signed in to Yelp; runs
+        through their own Chrome when Bowmark Buddy is attached.
+        """
+
+    async def writeReview(self, args: Prv_yelp_writeReview_args_In, opts: ConnectionOption | None = None, /) -> Prv_yelp_YelpReviewPosted_Out:
+        """Posts the signed-in caller's star rating (1-5) and review text for a business, publicly
+        under their name. Reads the review form off their own /writeareview page and posts it
+        back. Needs the caller signed in to Yelp; runs through their own Chrome when Bowmark
         Buddy is attached.
         """
 

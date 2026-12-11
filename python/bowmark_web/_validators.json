@@ -1,5 +1,5 @@
 {
-  "version": "0cd8426ad971ef8a841fcd09bf98407d23b20790c933386ac8bdfbe504943bde",
+  "version": "9db2c9d3d18327a918b7584eeb194d6696e8541e67b337d8b2d8ff8ed9cbb1ac",
   "units": {
     "address_validation": {
       "defs": {
@@ -242814,6 +242814,109 @@
             "optional": true
           }
         ],
+        "uploadPhoto": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "business",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "imageBase64",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "contentType",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "filename",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "writeReview": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "business",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "rating",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "text",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "saveBusiness": [
           {
             "name": "args",
@@ -242916,28 +243019,30 @@
         ]
       },
       "digests": {
-        "search": "a6c254318e6e00fb",
-        "getBusiness": "b2bd5942764b6ed0",
-        "searchNearby": "24e3441bac3c6ad9",
-        "suggest": "0529d3410c927d1a",
-        "getReviews": "85c65be94ca79043",
-        "getMenu": "b34433dda791b008",
-        "getPhotos": "cd09555ac317adef",
-        "getQuestions": "f9e6cd84801365d5",
-        "getUser": "1d2bac51993bee4a",
-        "getCollection": "1315b77c8e7fe8c8",
-        "getReservationAvailability": "a71378cd7c592355",
-        "getWaitlist": "93c677c220549650",
-        "searchEvents": "1bd4011d05c9e9fc",
-        "listCategories": "c5a427c3b83250b5",
-        "getOwnProfile": "25875318d56ab458",
-        "getCollections": "df22849ebe3492d2",
-        "getMessages": "7a1575237db027df",
-        "updateProfile": "4c47af548bbb03d6",
-        "setProfilePhoto": "beef1143d72d5ec1",
-        "saveBusiness": "c7ea927c650bc958",
-        "addToCollection": "dfcf5b32674a5012",
-        "getBookmarks": "ebaf9735a91fddbe"
+        "search": "446043ec466e8e74",
+        "getBusiness": "6c0f68ca920da8cd",
+        "searchNearby": "de1617b9c877393a",
+        "suggest": "57cfa659ae087636",
+        "getReviews": "a45d01c81ece7378",
+        "getMenu": "444294d99a223d43",
+        "getPhotos": "2a81629c900b5058",
+        "getQuestions": "9423475a83c2c3a8",
+        "getUser": "da6cb57444739483",
+        "getCollection": "5ae2a62ee11cf319",
+        "getReservationAvailability": "a87c9cb1f62fa0f4",
+        "getWaitlist": "4ee1188daed073ec",
+        "searchEvents": "344752ecfbe6506d",
+        "listCategories": "942e04d63b9b6bc1",
+        "getOwnProfile": "fec93eebe7ab87d3",
+        "getCollections": "e0bfc6a34ca5da72",
+        "getMessages": "2aafa2451dbd9aaf",
+        "updateProfile": "584f061141441abb",
+        "setProfilePhoto": "d4b5d293ec32d6f4",
+        "uploadPhoto": "d3267646fca80e2c",
+        "writeReview": "0fb9751668426b89",
+        "saveBusiness": "1d3294bea6545d9e",
+        "addToCollection": "bc2e69994422504f",
+        "getBookmarks": "eb6b53f138ef8280"
       }
     },
     "providers.yogatreecollective": {

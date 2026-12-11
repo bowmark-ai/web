@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 0cd8426ad971ef8a841fcd09bf98407d23b20790c933386ac8bdfbe504943bde
-// 103 capabilities, 1150 providers, 7273 typed functions, 20 refused.
+// Manifest version: 9db2c9d3d18327a918b7584eeb194d6696e8541e67b337d8b2d8ff8ed9cbb1ac
+// 103 capabilities, 1150 providers, 7275 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -168509,6 +168509,17 @@ interface YelpProfileUpdated {
   updated: string[]; // the fields that were sent
 }
 
+interface YelpPhotoUploaded {
+  business: string;
+  uploaded: true;
+}
+
+interface YelpReviewPosted {
+  business: string;
+  rating: number;
+  posted: true;
+}
+
   /**
    * Yelp's own business search — returns real, currently-listed businesses for a search term and
    * location with Yelp's own star rating, review count, price tier and neighborhood.
@@ -168675,6 +168686,22 @@ interface YelpProfileUpdated {
      * attached.
      */
     setProfilePhoto(args: {imageBase64: string, contentType?: "image/jpeg" | "image/png" | "image/gif", filename?: string}, opts?: ConnectionOption): Promise<YelpProfileUpdated>;
+
+    /**
+     * Adds a photo to a business's gallery from imageBase64 (JPEG, PNG or GIF, up to 10 MB),
+     * publicly under the signed-in caller's name. Reads the upload form off their own add-photos
+     * page and posts the image to it. Needs the caller signed in to Yelp; runs through their own
+     * Chrome when Bowmark Buddy is attached.
+     */
+    uploadPhoto(args: {business: string, imageBase64: string, contentType?: string, filename?: string}, opts?: ConnectionOption): Promise<YelpPhotoUploaded>;
+
+    /**
+     * Posts the signed-in caller's star rating (1-5) and review text for a business, publicly
+     * under their name. Reads the review form off their own /writeareview page and posts it back.
+     * Needs the caller signed in to Yelp; runs through their own Chrome when Bowmark Buddy is
+     * attached.
+     */
+    writeReview(args: {business: string, rating: number, text: string}, opts?: ConnectionOption): Promise<YelpReviewPosted>;
 
     /**
      * Bookmarks a business (a /biz/ url or alias) into the signed-in caller's own Yelp Bookmarks
