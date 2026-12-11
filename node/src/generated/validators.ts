@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 6627bf72d3a74f63115bd44b6ecfeb24e66e4a742430bc33e313500c1158d4d8
-// 7253 checked, 20 unchecked.
+// Manifest version: 033c9aa51aa15f2a8480c88fb33becce105d9089fb4ff6a5b4363931b2e10a6e
+// 7254 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "6627bf72d3a74f63115bd44b6ecfeb24e66e4a742430bc33e313500c1158d4d8",
+  "version": "033c9aa51aa15f2a8480c88fb33becce105d9089fb4ff6a5b4363931b2e10a6e",
   "units": {
     "address_validation": {
       "defs": {
@@ -186370,6 +186370,74 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "getListing": "f9d1ff55b6bfb363",
         "listLettings": "c64a8371ef455384"
+      }
+    },
+    "providers.scraperapi": {
+      "defs": {
+        "ScraperApiFetchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "render",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "waitForSelector",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "premium",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "boolean"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "auto"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "countryCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "fetchPage": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ScraperApiFetchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "fetchPage": "3a9bec81f7c2bfff"
       }
     },
     "providers.scribd": {

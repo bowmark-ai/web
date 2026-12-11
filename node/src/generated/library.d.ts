@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 6627bf72d3a74f63115bd44b6ecfeb24e66e4a742430bc33e313500c1158d4d8
-// 103 capabilities, 1150 providers, 7281 typed functions, 20 refused.
+// Manifest version: 033c9aa51aa15f2a8480c88fb33becce105d9089fb4ff6a5b4363931b2e10a6e
+// 103 capabilities, 1151 providers, 7282 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -129941,6 +129941,41 @@ interface ListLettingsArgs {
      * getListing.
      */
     listLettings(args?: ListLettingsArgs): Promise<ScottFraserLettingRef[]>;
+  }
+}
+
+declare namespace BowmarkProvider_scraperapi {
+  // ── ScraperAPI — the unit's own declarations, verbatim ──
+interface ScraperApiFetchArgs {
+  url: string; // the page to fetch, http(s)
+  render?: boolean; // draw the page in ScraperAPI's browser first (10 credits instead of 1)
+  waitForSelector?: string; // CSS selector to wait for before answering; implies render
+  premium?: boolean | "auto"; // residential pool (25 credits). Default "auto": retry once with premium when ScraperAPI says the domain is protected
+  countryCode?: string; // two-letter exit country, e.g. "us"
+}
+
+interface ScraperApiPage {
+  url: string; // the url asked for
+  status: number; // HTTP status ScraperAPI relayed from the site
+  html: string; // the page's HTML (rendered when render was set)
+  title: string | null; // the page's <title>, or null
+  credits: number | null; // ScraperAPI credits this answer cost (its sa-credit-cost header)
+  premium: boolean; // whether the answer came from the premium pool
+  rendered: boolean; // whether the page was rendered
+}
+
+  /**
+   * ScraperAPI's unblocker: fetches (optionally renders) a page from ScraperAPI's own exits and
+   * returns its HTML. The fallback for a page our own exits are walled on. Metered per request.
+   */
+  interface Unit {
+    /**
+     * Fetches one page through ScraperAPI's unblocker and returns its HTML, title and the credits
+     * it cost. `render: true` draws it in ScraperAPI's browser; `waitForSelector` waits for an
+     * element (and implies render); `premium` uses its residential pool, and the default `"auto"`
+     * retries once with premium when ScraperAPI answers that the domain is protected.
+     */
+    fetchPage(args: ScraperApiFetchArgs): Promise<ScraperApiPage>;
   }
 }
 
@@ -646896,6 +646931,7 @@ interface BowmarkProviders {
   scentbird: BowmarkProvider_scentbird.Unit;
   scheels: BowmarkProvider_scheels.Unit;
   scottfraser_co_uk: BowmarkProvider_scottfraser_co_uk.Unit;
+  scraperapi: BowmarkProvider_scraperapi.Unit;
   scribd: BowmarkProvider_scribd.Unit;
   scryfall: BowmarkProvider_scryfall.Unit;
   seakeeper: BowmarkProvider_seakeeper.Unit;

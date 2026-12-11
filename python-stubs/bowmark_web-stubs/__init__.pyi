@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 6627bf72d3a74f63115bd44b6ecfeb24e66e4a742430bc33e313500c1158d4d8
-# 103 capabilities, 1150 providers, 7253 typed functions, 20 refused.
+# Manifest version: 033c9aa51aa15f2a8480c88fb33becce105d9089fb4ff6a5b4363931b2e10a6e
+# 103 capabilities, 1151 providers, 7254 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -85742,6 +85742,22 @@ class Prv_scottfraser_co_uk_ScottFraserLettingRef_Out(TypedDict):
     propertyType: str | None
     location: str | None
 
+class Prv_scraperapi_ScraperApiFetchArgs_In(TypedDict):
+    url: str
+    render: NotRequired[bool]
+    waitForSelector: NotRequired[str]
+    premium: NotRequired[bool | Literal["auto"]]
+    countryCode: NotRequired[str]
+
+class Prv_scraperapi_ScraperApiPage_Out(TypedDict):
+    url: str
+    status: float
+    html: str
+    title: str | None
+    credits: float | None
+    premium: bool
+    rendered: bool
+
 class Prv_scribd_ScribdSearchResult_Out(TypedDict):
     id: float
     title: str
@@ -156870,6 +156886,20 @@ class Prv_scottfraser_co_uk(Protocol):
         getListing.
         """
 
+class Prv_scraperapi(Protocol):
+    """ScraperAPI's unblocker: fetches (optionally renders) a page from ScraperAPI's own exits
+    and returns its HTML. The fallback for a page our own exits are walled on. Metered per
+    request.
+    """
+
+    async def fetchPage(self, args: Prv_scraperapi_ScraperApiFetchArgs_In, /) -> Prv_scraperapi_ScraperApiPage_Out:
+        """Fetches one page through ScraperAPI's unblocker and returns its HTML, title and the
+        credits it cost. `render: true` draws it in ScraperAPI's browser; `waitForSelector`
+        waits for an element (and implies render); `premium` uses its residential pool, and the
+        default `"auto"` retries once with premium when ScraperAPI answers that the domain is
+        protected.
+        """
+
 class Prv_scribd(Protocol):
     """Scribd, the document-sharing library: search user-uploaded documents, read a document's
     metadata and full text, browse trending documents, lists and uploader profiles; signed
@@ -171498,6 +171528,7 @@ class BowmarkProviders(Protocol):
     scentbird: Prv_scentbird
     scheels: Prv_scheels
     scottfraser_co_uk: Prv_scottfraser_co_uk
+    scraperapi: Prv_scraperapi
     scribd: Prv_scribd
     scryfall: Prv_scryfall
     seakeeper: Prv_seakeeper
