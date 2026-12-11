@@ -36,7 +36,7 @@ const address = text(input.address);
 if (!company || !address)
   throw new Error('input.company and input.address are required, e.g. { "company": "Windy City Gyros", "address": "225 W Pershing Rd", "town": "Chicago", "region": "IL" }');
 const town = ((t) => (t === "la" ? "los angeles" : t))(text(input.town).toLowerCase().replace(/,.*$/, "").trim());
-const STATES = { illinois: "IL", "new york": "NY", california: "CA", washington: "WA", texas: "TX", florida: "FL" };
+const STATES = { illinois: "IL", "new york": "NY", california: "CA", washington: "WA", texas: "TX", florida: "FL", connecticut: "CT", colorado: "CO", oregon: "OR" };
 const regionRaw = text(input.region);
 const state = (STATES[regionRaw.toLowerCase()] ?? regionRaw).toUpperCase();
 
@@ -101,7 +101,7 @@ const streetWord = (parts?.street.split(" ").pop() ?? "").toUpperCase();
 const zip = text(input.postalCode).slice(0, 5);
 
 let owner = null, phone = null;
-const email = null;
+let email = null;
 const others = [];
 const pickPhone = (p) => {
   if (!phone || (p.confidence === "high" && phone.confidence !== "high")) {
@@ -495,6 +495,108 @@ if ((!owner || owner.confidence === "low") && isLaCounty) {
     step("la-county-dba", "failed", String(e?.message ?? e).slice(0, 160));
   }
 } else if (isLaCounty) step("la-county-dba", "skipped", "the city records already named an owner");
-if (!owner && state !== "IL" && state !== "NY" && !isLaCounty) step("state-registry", "skipped", `no registry route for ${state || "this state"} yet`);
+// ---- Connecticut: the Secretary of the State's business register (open data) ----
+// The only state register that publishes, for every new entity, its principals' names (with a role) AND
+// the filer's own email, daily. A principal named on an entity at THIS street address is the owner
+// ("medium"); otherwise the entity is only a lookalike ("low"). The email is the one the filer typed into
+// the filing, so it is personal until shown otherwise.
+if (state === "CT") {
+  try {
+    const soqlCt = (id, where, order = "", limit = 20) =>
+      bowmark.read
+        .page(`https://data.ct.gov/resource/${id}.json?$where=${encodeURIComponent(where)}${order ? `&$order=${encodeURIComponent(order)}` : ""}&$limit=${limit}`)
+        .then((pg) => {
+          const b = String(pg?.content ?? "").replace(/^```\w*\n?|```\s*$/g, "");
+          return JSON.parse(b.slice(b.indexOf("["), b.lastIndexOf("]") + 1) || "[]");
+        });
+    // The register keeps the filer's punctuation ("Amy Roberts, NP", "Salgado's"), so match on the first
+    // word only (newest first), then let sameName decide.
+    const first = company.replace(/^the\s+/i, "").split(/[\s,.'"\u2019]+/)[0].toUpperCase();
+    const ents = (await soqlCt("n7gp-d28j", `upper(name) like '${sql(first)}%' AND date_registration > '${new Date(Date.now() - 800 * 864e5).toISOString().slice(0, 10)}'`, "date_registration DESC", 100)).filter((r) => sameName(r.name ?? "", company));
+    if (!ents.length) step("connecticut-registry", "no-match", "no entity registered under this name");
+    else {
+      const addrHit = (r) => !!r.billingstreet && sameAddress(`${r.billingstreet} ${r.billingcity ?? ""}`, address);
+      const best = [...ents].sort((a, b) => (addrHit(a) ? 0 : 1) - (addrHit(b) ? 0 : 1))[0];
+      const regMs = Date.parse(best.date_registration ?? "");
+      const recent = Number.isFinite(regMs) && Date.now() - regMs < 400 * 864e5;
+      const hit = addrHit(best);
+      if (!hit && !recent) step("connecticut-registry", "stale", `entity ${best.accountnumber} was registered ${String(best.date_registration ?? "").slice(0, 10)}, long before this opening, at another address`);
+      else {
+        const people = best.id ? await soqlCt("ka36-64k6", `business_id='${sql(best.id)}'`, "", 10) : [];
+        const names = [...new Set(people.map((p) => String(p.name__c ?? "").trim()).filter((n) => n && !ENTITY_WORDS.test(n)))];
+        const conf = hit && ents.length === 1 ? "medium" : "low";
+        const flags = ["registry-filer", ...(hit ? [] : ["address-not-this-business"]), ...(ents.length > 1 ? ["several-filings-same-name"] : []), ...(names.length > 1 ? ["several-owners"] : [])];
+        step("connecticut-registry", names.length ? "ok" : "empty", `entity ${best.accountnumber} registered ${String(best.date_registration ?? "").slice(0, 10)}; address ${hit ? "matches" : "does not match"}; ${names.length} people${best.business_email_address ? "; filing email present" : ""}`);
+        if (names.length && !owner) {
+          const first = people.find((p) => String(p.name__c ?? "").trim() === names[0]);
+          owner = { name: names[0], title: String(first?.designation ?? "Principal").replace(/;/g, ", "), confidence: conf, contactType: "personal", source: `Connecticut Secretary of the State, account ${best.accountnumber} (${best.name})`, flags };
+          for (const n of names.slice(1)) others.push({ kind: "person", name: n, source: `Connecticut Secretary of the State, account ${best.accountnumber}` });
+        }
+        if (best.business_email_address && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(best.business_email_address))
+          email = { address: best.business_email_address.trim().toLowerCase(), confidence: conf, contactType: "personal", source: `Connecticut Secretary of the State, account ${best.accountnumber}: the email the filer entered`, flags: ["registry-filer", ...(hit ? [] : ["address-not-this-business"])] };
+      }
+    }
+  } catch (e) {
+    step("connecticut-registry", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+}
+// ---- Colorado and Oregon: the Secretary of State's business registers (open data) ----
+// Colorado lists the registered agent (a person for most small LLCs, whose own address is the business's);
+// Oregon lists every associated name (member, manager, agent, applicant) with its role. Same rule as New
+// York: the person is the filer, so "medium" only when the filing's address is this street address AND the
+// name is a person's, and always flagged "registry-filer".
+const SOS_OPEN_DATA = {
+  CO: { id: "4ykn-tg5h", host: "data.colorado.gov", src: "Colorado Secretary of State" },
+  OR: { id: "tckn-sxa6", host: "data.oregon.gov", src: "Oregon Secretary of State" },
+};
+if (!owner && SOS_OPEN_DATA[state]) {
+  const reg = SOS_OPEN_DATA[state];
+  const label = state === "CO" ? "colorado-registry" : "oregon-registry";
+  try {
+    const q = (where, order, limit) =>
+      bowmark.read
+        .page(`https://${reg.host}/resource/${reg.id}.json?$where=${encodeURIComponent(where)}&$order=${encodeURIComponent(order)}&$limit=${limit}`)
+        .then((pg) => {
+          const b = String(pg?.content ?? "").replace(/^```\w*\n?|```\s*$/g, "");
+          return JSON.parse(b.slice(b.indexOf("["), b.lastIndexOf("]") + 1) || "[]");
+        });
+    const first = company.replace(/^the\s+/i, "").split(/[\s,.'"\u2019]+/)[0].toUpperCase();
+    const since = new Date(Date.now() - 800 * 864e5).toISOString().slice(0, 10);
+    const nameCol = state === "CO" ? "entityname" : "business_name";
+    const dateCol = state === "CO" ? "entityformdate" : "registry_date";
+    const rows = (await q(`upper(${nameCol}) like '${sql(first)}%' AND ${dateCol} > '${since}'`, `${dateCol} DESC`, 100)).filter((r) => sameName(r[nameCol] ?? "", company));
+    const idOf = (r) => (state === "CO" ? r.entityid : r.registry_number);
+    const ids = [...new Set(rows.map(idOf))];
+    if (!ids.length) step(label, "no-match", "no entity registered under this name in the last 2 years");
+    else {
+      // Colorado: one row per entity. Oregon: one row per associated name, so group by registry number.
+      const grouped = ids.map((id) => rows.filter((r) => idOf(r) === id));
+      const placeOf = (g) => g.find((r) => state === "CO" || /PRINCIPAL PLACE/i.test(r.associated_name_type ?? "")) ?? g[0];
+      const streetOf = (r) => (state === "CO" ? `${r.principaladdress1 ?? ""} ${r.principalcity ?? ""}` : `${r.address ?? ""} ${r.city ?? ""}`);
+      const hitOf = (g) => g.some((r) => sameAddress(streetOf(r), address));
+      const best = [...grouped].sort((a, b) => (hitOf(a) ? 0 : 1) - (hitOf(b) ? 0 : 1))[0];
+      const hit = hitOf(best);
+      let people = [];
+      if (state === "CO") {
+        const r = best[0];
+        const nm = [r.agentfirstname, r.agentlastname, r.agentsuffix].filter(Boolean).join(" ").replace(/\s+/g, " ").trim().toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
+        if (nm && !r.agentorganizationname) people = [{ name: nm, title: "Registered agent", agentHere: sameAddress(`${r.agentprincipaladdress1 ?? ""} ${r.agentprincipalcity ?? ""}`, address) }];
+      } else {
+        const full = await q(`registry_number='${sql(idOf(best[0]))}'`, "associated_name_type", 20);
+        people = full.filter((r) => r.last_name && !/^(PRINCIPAL|MAILING|PLACE)/i.test(r.associated_name_type ?? "")).map((r) => ({ name: [r.first_name, r.last_name, r.suffix].filter(Boolean).join(" ").replace(/\s+/g, " ").trim().toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase()), title: String(r.associated_name_type ?? "").toLowerCase().replace(/^\w/, (c) => c.toUpperCase()), agentHere: sameAddress(`${r.address ?? ""} ${r.city ?? ""}`, address) }));
+      }
+      const when = String(placeOf(best)[dateCol] ?? "").slice(0, 10);
+      step(label, people.length ? "ok" : "empty", `entity ${idOf(best[0])} registered ${when}; address ${hit ? "matches" : "does not match"}; ${people.length} people`);
+      if (people.length) {
+        const conf = hit && ids.length === 1 && people[0].agentHere ? "medium" : "low";
+        owner = { name: people[0].name, title: people[0].title, confidence: conf, contactType: "personal", source: `${reg.src}, entity ${idOf(best[0])}`, flags: ["registry-filer", ...(hit ? [] : ["address-not-this-business"]), ...(ids.length > 1 ? ["several-filings-same-name"] : []), ...(people.length > 1 ? ["several-owners"] : [])] };
+        for (const p of people.slice(1)) others.push({ kind: "person", name: p.name, title: p.title, source: `${reg.src}, entity ${idOf(best[0])}` });
+      }
+    }
+  } catch (e) {
+    step(label, "failed", String(e?.message ?? e).slice(0, 160));
+  }
+}
+if (!owner && !["IL", "NY", "CT", "CO", "OR"].includes(state) && !isLaCounty) step("state-registry", "skipped", `no registry route for ${state || "this state"} yet`);
 
 return { company, address, state, owner, phone, email, others, trace };

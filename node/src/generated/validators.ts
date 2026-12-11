@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 9db2c9d3d18327a918b7584eeb194d6696e8541e67b337d8b2d8ff8ed9cbb1ac
-// 7247 checked, 20 unchecked.
+// Manifest version: 8e541777450af10c5a288a4308317b83536004117eb0af92a0e2712dc30df5ee
+// 7249 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "9db2c9d3d18327a918b7584eeb194d6696e8541e67b337d8b2d8ff8ed9cbb1ac",
+  "version": "8e541777450af10c5a288a4308317b83536004117eb0af92a0e2712dc30df5ee",
   "units": {
     "address_validation": {
       "defs": {
@@ -144603,6 +144603,24 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "listNewsletterSubscriptions": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -144663,6 +144681,7 @@ export const VALIDATORS: ValidatorTable = {
         "getGameBroadcasts": "8da3c58000471a28",
         "subscribeToNewsletter": "2714e88557689290",
         "getAccount": "5746718d731d76e3",
+        "listNewsletterSubscriptions": "5746718d731d76e3",
         "signup": "eb04db54cb1fdd6b",
         "confirmSignup": "a83386ce32accc93"
       }
@@ -242881,6 +242900,47 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "askQuestion": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "business",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "question",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "writeReview": [
           {
             "name": "args",
@@ -243031,30 +243091,31 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "446043ec466e8e74",
-        "getBusiness": "6c0f68ca920da8cd",
-        "searchNearby": "de1617b9c877393a",
-        "suggest": "57cfa659ae087636",
-        "getReviews": "a45d01c81ece7378",
-        "getMenu": "444294d99a223d43",
-        "getPhotos": "2a81629c900b5058",
-        "getQuestions": "9423475a83c2c3a8",
-        "getUser": "da6cb57444739483",
-        "getCollection": "5ae2a62ee11cf319",
-        "getReservationAvailability": "a87c9cb1f62fa0f4",
-        "getWaitlist": "4ee1188daed073ec",
-        "searchEvents": "344752ecfbe6506d",
-        "listCategories": "942e04d63b9b6bc1",
-        "getOwnProfile": "fec93eebe7ab87d3",
-        "getCollections": "e0bfc6a34ca5da72",
-        "getMessages": "2aafa2451dbd9aaf",
-        "updateProfile": "584f061141441abb",
-        "setProfilePhoto": "d4b5d293ec32d6f4",
-        "uploadPhoto": "d3267646fca80e2c",
-        "writeReview": "0fb9751668426b89",
-        "saveBusiness": "1d3294bea6545d9e",
-        "addToCollection": "bc2e69994422504f",
-        "getBookmarks": "eb6b53f138ef8280"
+        "search": "c08cebd94cf563ca",
+        "getBusiness": "1e6d8c519e747cc2",
+        "searchNearby": "9edef641609252cd",
+        "suggest": "a95e63a28dcbe5dd",
+        "getReviews": "0107c73bd194dee7",
+        "getMenu": "40cbdb4633703b93",
+        "getPhotos": "85c994d1c64273b7",
+        "getQuestions": "8952b6c1bcc58f15",
+        "getUser": "ad5f2b253be531ed",
+        "getCollection": "c37d9caebafa9abe",
+        "getReservationAvailability": "2fe3f422b20b69ce",
+        "getWaitlist": "59e3cf0c03b59a01",
+        "searchEvents": "eb822ab12cbebdcf",
+        "listCategories": "cd20c6c8af3de9b8",
+        "getOwnProfile": "3678ac9b7830f7ed",
+        "getCollections": "c940a0d46b691bf5",
+        "getMessages": "a2f2f950a1f1f9c1",
+        "updateProfile": "1fb9e4fedbe4b9b8",
+        "setProfilePhoto": "9e4714adee78ceb6",
+        "uploadPhoto": "c9914294eeb3430d",
+        "askQuestion": "37940806dbf095a7",
+        "writeReview": "21a4b544f02fcc94",
+        "saveBusiness": "9eb3600841e6440a",
+        "addToCollection": "91aef14b6ba38476",
+        "getBookmarks": "9da0be25bacfc59f"
       }
     },
     "providers.yogatreecollective": {

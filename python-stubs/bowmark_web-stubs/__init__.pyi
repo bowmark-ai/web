@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 9db2c9d3d18327a918b7584eeb194d6696e8541e67b337d8b2d8ff8ed9cbb1ac
-# 103 capabilities, 1150 providers, 7247 typed functions, 20 refused.
+# Manifest version: 8e541777450af10c5a288a4308317b83536004117eb0af92a0e2712dc30df5ee
+# 103 capabilities, 1150 providers, 7249 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -112224,6 +112224,14 @@ class Prv_yelp_YelpPhotoUploaded_Out(TypedDict):
     business: str
     uploaded: Literal[True]
 
+class Prv_yelp_askQuestion_args_In(TypedDict):
+    business: str
+    question: str
+
+class Prv_yelp_YelpQuestionAsked_Out(TypedDict):
+    business: str
+    asked: Literal[True]
+
 class Prv_yelp_writeReview_args_In(TypedDict):
     business: str
     rating: float
@@ -147624,6 +147632,11 @@ class Prv_mlb(Protocol):
         answers 401.
         """
 
+    async def listNewsletterSubscriptions(self, opts: ConnectionOption | None = None, /) -> Any:
+        """Lists the MLB and team newsletters the signed-in caller is opted in to, returned raw. An
+        authFunction: the caller signs in; signed out MLB's newsletter API answers 401.
+        """
+
     async def signup(self, args: Any, /) -> Prv_mlb_signup_return_u0_Out | Prv_mlb_signup_return_u1_Out | Prv_mlb_signup_return_u2_Out | Prv_mlb_signup_return_u3_Out:
         """Makes a NEW MLB account with the person's own email and password, in a session. Pauses
         with `needs_code` / `needs_phone` whenever the site wants something only the person has;
@@ -169255,6 +169268,13 @@ class Prv_yelp(Protocol):
         publicly under the signed-in caller's name. Reads the upload form off their own
         add-photos page and posts the image to it. Needs the caller signed in to Yelp; runs
         through their own Chrome when Bowmark Buddy is attached.
+        """
+
+    async def askQuestion(self, args: Prv_yelp_askQuestion_args_In, opts: ConnectionOption | None = None, /) -> Prv_yelp_YelpQuestionAsked_Out:
+        """Posts a question in a business's 'Ask the Community', publicly under the signed-in
+        caller's name. Reads the ask form off their own /questions page and posts it back. Needs
+        the caller signed in to Yelp; runs through their own Chrome when Bowmark Buddy is
+        attached.
         """
 
     async def writeReview(self, args: Prv_yelp_writeReview_args_In, opts: ConnectionOption | None = None, /) -> Prv_yelp_YelpReviewPosted_Out:

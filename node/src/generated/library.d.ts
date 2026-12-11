@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 9db2c9d3d18327a918b7584eeb194d6696e8541e67b337d8b2d8ff8ed9cbb1ac
-// 103 capabilities, 1150 providers, 7275 typed functions, 20 refused.
+// Manifest version: 8e541777450af10c5a288a4308317b83536004117eb0af92a0e2712dc30df5ee
+// 103 capabilities, 1150 providers, 7277 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -101773,6 +101773,12 @@ interface MlbProspect {
     getAccount(opts?: ConnectionOption): Promise<unknown>;
 
     /**
+     * Lists the MLB and team newsletters the signed-in caller is opted in to, returned raw. An
+     * authFunction: the caller signs in; signed out MLB's newsletter API answers 401.
+     */
+    listNewsletterSubscriptions(opts?: ConnectionOption): Promise<unknown>;
+
+    /**
      * Makes a NEW MLB account with the person's own email and password, in a session. Pauses with
      * `needs_code` / `needs_phone` whenever the site wants something only the person has; continue
      * with `confirmSignup` in the same session. Ends `signed_up` with the login saved and the
@@ -168514,6 +168520,11 @@ interface YelpPhotoUploaded {
   uploaded: true;
 }
 
+interface YelpQuestionAsked {
+  business: string;
+  asked: true;
+}
+
 interface YelpReviewPosted {
   business: string;
   rating: number;
@@ -168694,6 +168705,13 @@ interface YelpReviewPosted {
      * Chrome when Bowmark Buddy is attached.
      */
     uploadPhoto(args: {business: string, imageBase64: string, contentType?: string, filename?: string}, opts?: ConnectionOption): Promise<YelpPhotoUploaded>;
+
+    /**
+     * Posts a question in a business's 'Ask the Community', publicly under the signed-in caller's
+     * name. Reads the ask form off their own /questions page and posts it back. Needs the caller
+     * signed in to Yelp; runs through their own Chrome when Bowmark Buddy is attached.
+     */
+    askQuestion(args: {business: string, question: string}, opts?: ConnectionOption): Promise<YelpQuestionAsked>;
 
     /**
      * Posts the signed-in caller's star rating (1-5) and review text for a business, publicly
