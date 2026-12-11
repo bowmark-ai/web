@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 42ce1b0884f2381c3af74b8b6fc096861549a9f9ee4a88e3b105f1d206b668a9
-# 103 capabilities, 1152 providers, 7269 typed functions, 20 refused.
+# Manifest version: 6b5bc52b9a8b7f15b9dbb000aba805f0922afb43d93373d65603a99776c8f2f8
+# 103 capabilities, 1152 providers, 7270 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -67034,6 +67034,11 @@ class Prv_mlb_MlbNewsletterSubscription_Out(TypedDict):
     email: str
     subscribed: bool
     submissionId: str | None
+
+class Prv_mlb_listFavorites_return_Out(TypedDict):
+    favoriteTeamId: float | None
+    followedTeamIds: list[float]
+    favoritePlayerIds: list[float]
 
 class Prv_mlb_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -148039,6 +148044,11 @@ class Prv_mlb(Protocol):
         """Reads the signed-in caller's MLB account profile (name, email, birthdate, favourite
         team), returned raw. An authFunction: the caller signs in; signed out MLB's profile API
         answers 401.
+        """
+
+    async def listFavorites(self, opts: ConnectionOption | None = None, /) -> Prv_mlb_listFavorites_return_Out:
+        """Lists the signed-in caller's favourite team, followed teams and favourite players as MLB
+        ids. An authFunction: the caller signs in; signed out MLB's profile API answers 401.
         """
 
     async def listNewsletterSubscriptions(self, opts: ConnectionOption | None = None, /) -> Any:

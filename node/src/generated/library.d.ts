@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 42ce1b0884f2381c3af74b8b6fc096861549a9f9ee4a88e3b105f1d206b668a9
-// 103 capabilities, 1152 providers, 7297 typed functions, 20 refused.
+// Manifest version: 6b5bc52b9a8b7f15b9dbb000aba805f0922afb43d93373d65603a99776c8f2f8
+// 103 capabilities, 1152 providers, 7298 typed functions, 20 refused.
 // 150,606 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -101968,6 +101968,12 @@ interface MlbProspect {
      * 401.
      */
     getAccount(opts?: ConnectionOption): Promise<unknown>;
+
+    /**
+     * Lists the signed-in caller's favourite team, followed teams and favourite players as MLB
+     * ids. An authFunction: the caller signs in; signed out MLB's profile API answers 401.
+     */
+    listFavorites(opts?: ConnectionOption): Promise<{ favoriteTeamId: number | null; followedTeamIds: number[]; favoritePlayerIds: number[] }>;
 
     /**
      * Lists the MLB and team newsletters the signed-in caller is opted in to, returned raw. An

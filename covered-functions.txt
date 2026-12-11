@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 169,306 sites, generated 2026-12-11.
+# Every website Bowmark covers and the functions it has: 169,285 sites, generated 2026-12-11.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -154,6 +154,7 @@
 = 0ce98840 findClinics
 = 0cef6ca6 addToShelf followUser getAuthor getAuthorBooks getBook getBookEditions getBookQuotes getBookReviews getList getMemberFollowers getMemberFollowing getMemberProfile getMemberShelf getNewsFeed getOwnProfile getSeries getSimilarBooks listGenreBooks rateBook read removeFromShelf searchAuthors searchBooks searchLists searchQuotes unfollowUser writeReview
 = 0cf1a7a8 get_booking_link#fff19ab4 get_faqs#2dee5206 get_tour_detail#be4e649f get_tours#9a483a9a
+= 0d1e002c getAccount getArticle getAwards getBoxScore getDraft getGame getGameBroadcasts getGameHighlights getGlossaryTerm getInjuryReport getPlayByPlay getPlayback getPlayer getPlayerGameLog getPlayerStats getPostseasonBracket getProbablePitchers getProspectRankings getRoster getSchedule getStandings getStartingLineups getStatLeaders getTeam getTeamLeaders getTeamStats getVenue getVideo getWinProbability listFavorites listFreeAgents listGlossaryTerms listNews listNewsletterSubscriptions listPlayerStats listTeams listTransactions read searchContent searchPlayers searchVideos subscribeToNewsletter
 = 0d268d11 query_docs_filesystem_cerebrium#1c279d62 search_cerebrium#d5bf627d submit_feedback#7fd329e5
 = 0d307fae check_fax_status#0fab9b37 get_account_balance#5966bae8 list_sent_faxes#035621df list_supported_formats#5966bae8 purchase_credits#93bb811a send_fax#6fa7bb31 send_free_fax#ed5ff05d
 = 0d4249d4 ask#e9b6f8e6
@@ -363,7 +364,6 @@
 = 1fce43e9 searchResults
 = 1fddcf7d subscribeNewsletter#5f45ba79
 = 20017b46 get_company#ee401deb get_events#a6449078 get_news#a6449078 get_portfolio#f3205c74 search_companies#a263e5e4
-= 20045d9f getAccount getArticle getAwards getBoxScore getDraft getGame getGameBroadcasts getGameHighlights getGlossaryTerm getInjuryReport getPlayByPlay getPlayback getPlayer getPlayerGameLog getPlayerStats getPostseasonBracket getProbablePitchers getProspectRankings getRoster getSchedule getStandings getStartingLineups getStatLeaders getTeam getTeamLeaders getTeamStats getVenue getVideo getWinProbability listFreeAgents listGlossaryTerms listNews listNewsletterSubscriptions listPlayerStats listTeams listTransactions read searchContent searchPlayers searchVideos subscribeToNewsletter
 = 200aeb2e fetch_many#44b81a41 search#88be5a11
 = 200debc0 find_cocktails_by_ingredient#d3d4ef86 find_cocktails_in_movie#740f5f17 find_makeable_cocktails#4dd6e288 get_cocktail_recipe#ee1587e3 list_cocktails#61ac0f5f random_cocktail#6b118b9c search_cocktails#04b38aab
 = 201e30c9 assess_opportunity#a2278fcc find_teaming_partners#7e3fc60b get_company#c909c1e5 get_opportunity#b1100885 lookup_naics#f50bf534 my_matches#985b23fe search_awards#9489e019 search_contracts#530d2424 search_grants#f9dbba64 search_jobs#78292bd1 show_results#771d413f
@@ -2757,7 +2757,6 @@
 = e9cbc06f abcau_article#c4dc3f47 abcau_author#454b1b06 abcau_headlines#fc1fc877 abcau_news#d9873742 abcau_sections#d9873742 abcnews_article#13d347ce abcnews_author#99a78fba abcnews_headlines#5bafb4e4 abcnews_news#d9873742 abcnews_sections#d9873742 accor_amenities#d9873742 accor_brands#d9873742 accor_catalog_hotels#38ad8455 accor_destination_hotels#53a9c2ab accor_property#23663560 accor_search#844b4d9b accor_search_details#f6b8dbf3 accor_search_suggest#6dec47c7 adidas_product#b938c1e7 adidas_product_review_topics#4fb5f198 adidas_product_reviews#0060b565 adidas_search#0b222563 adidas_store#99737600 adidas_stores#1ccf145b adidas_suggest#a27f5c12 agoda_activities_search#a40507c7 agoda_activity_detail#4543e562 agoda_flights_itinerary_amenities#4ee3f875 agoda_flights_search#a9227075 agoda_flights_search_locations#d3e5aced agoda_homes_search#ab7cb038 agoda_hotel_detail#22838304 agoda_hotels_search#d28da527 airbnb_host#6fffe41b airbnb_host_listings#63d33b0a airbnb_host_reviews#63d33b0a airbnb_room#edade8da airbnb_room_calendar#edade8da airbnb_room_reviews#c3febe62 airbnb_search#0a3f7da7 alcom_headlines#6d9ffd28 alcom_news#d9873742 alcom_sections#d9873742 aliexpress_categories#b5a72a8a aliexpress_category_ids#7fa20287 aliexpress_category_products#b2f90f9a aliexpress_reviews#82369d5a aliexpress_search#63817bf5 aliexpress_search_filters#c3ec75a6 aliexpress_suggest#0cb1a69a aliexpress_trending_searches#4ab5587f aljazeera_article#e87e476d aljazeera_author#4329b7dd aljazeera_categories#d9873742 aljazeera_headlines#d9873742 aljazeera_topic#71570a6a allbirds_collection_products#051f31ec allbirds_collections#23fe7f69 allbirds_page#c92a6d6b allbirds_pages#8bb2a9ab allbirds_product#78059a48 allbirds_product_recommendations#3bb33c73 allbirds_products#1383eb56 allbirds_search_suggest#0e688528 allbirds_sitemap_urls#93be1e22 allbirds_sitemaps#d9873742 allbirds_store#d9873742 allrecipes_categories#d9873742 allrecipes_cuisines#d9873742 allrecipes_recipe#01ab0f4e allrecipes_search#c0675ceb allrecipes_taxonomy#bd37751f alt_asset#048385e8 alt_auctions#2ae8ed9e alt_card_search#d2f683d9 alt_categories#d9873742 alt_listing#3e3dc010 alt_market_trends#7bf9af34 alt_search#e6b564b1 alt_sold_listings#c425e72d alt_top_movers#d59be20f amazon_charts#00ecc1bc amazon_charts_categories#a8a885d5 amazon_jobs_categories#d9873742 amazon_jobs_job#7b027b66 amazon_jobs_search#6856b361 amazon_product#bb15255b amazon_search#3e42cd01 amazon_suggest#438750d9 androidauthority_article#6b14b049 androidauthority_headlines#845f6bb3 androidauthority_news#d9873742 androidauthority_sections#d9873742 androidpolice_article#214fa2e8 androidpolice_author#d3e29631 androidpolice_headlines#d6998440 androidpolice_news#d9873742 androidpolice_sections#d9873742 anime_airing_schedule#3753d9fe anime_character#3d82ea56 anime_character_search#a376d193 anime_rankings#1914fe9d anime_search#033ba8b2 anime_title#2d00f758 anime_title_characters#954904f3 anime_title_recommendations#954904f3 anime_title_staff#954904f3 apk_teardown_compare_ownership#1abbb5df apk_teardown_delete_job#664ade9a apk_teardown_diff#4da44323 apk_teardown_job_status#664ade9a apk_teardown_submit#0c5f2cfe apk_teardown_timeline#5874d9b4 apnews_article#5a300daa apnews_author#32d1d2ae apnews_fact_check#d9873742 apnews_headlines#21e169c6 apnews_news#d9873742 apnews_sections#d9873742 apple_books_audiobook#632b1634 apple_books_audiobook_charts#cad51afd apple_books_audiobook_reviews#ce903c36 apple_books_audiobook_search#fa8d0624 apple_books_audiobook_series#fbc5b92e apple_books_audiobook_similar#632b1634 apple_books_author#363ac283 apple_books_book#5988ebad apple_books_book_reviews#7fb24bf7 apple_books_book_similar#5988ebad apple_books_charts#acdb8e62 apple_books_genres#b27cb11a apple_books_search#f15c0a6c apple_books_series#92836b6c apple_jobs_job#56ad932f apple_jobs_locations#c5ffd341 apple_jobs_search#ba6b1c94 apple_maps_autocomplete#dbdd5f6b apple_maps_categories#7ceeceb4 apple_maps_category_search#115c16c1 apple_maps_directions#2882377f apple_maps_eta#04925ed5 apple_maps_guide#4640cd77 apple_maps_guides#70b4c4b0 apple_maps_guides_cities#bc577e79 apple_maps_guides_lookup#9061d2c5 apple_maps_guides_nearby#21c17bfa apple_maps_guides_publisher#b760a535 apple_maps_guides_publishers#70b4c4b0 apple_maps_place#f93ace39 apple_maps_place_photos#f93ace39 apple_maps_places#6a40a4f8 apple_maps_reverse_geocode#5d68a80f apple_maps_search#7c2a870a apple_maps_transit_departures#f93ace39 apple_maps_venue_browse#b1ad0dcc apple_podcasts_charts#9add7ff1 apple_podcasts_charts_rankings#5ace4e1e apple_podcasts_episodes_search#db7ef287 apple_podcasts_new#3f53fca5 apple_podcasts_search#48f59fda apple_podcasts_show#1836f7d7 apple_podcasts_show_episodes#9534f5a6 apple_podcasts_show_related#e725c03f appstore_app#cc9a08e2 appstore_categories#d9873742 appstore_collection#bbe1c225 appstore_collections#9d8a5a47 appstore_developer#3f76b2c5 appstore_editorial#f4e764ef appstore_editorial_category#050c7ee4 appstore_list#d376107f appstore_privacy#2ba73b94 appstore_ratings#d8bef017 appstore_reviews#f8643542 appstore_search#728ed410 appstore_similar#81c3e51c appstore_suggest#90aae612 appstore_version_history#2ba73b94 aptoide_app#3a57c859 aptoide_categories#484c7a7a aptoide_collections#76957624 aptoide_list#78c17a26 aptoide_reviews#65d115b3 aptoide_search#c1b7301e aptoide_similar#0888f5de aptoide_store#d5d47c56 aptoide_versions#d5d289bc arbys_categories#99ed772b arbys_directory#c4db8701 arbys_location#ae4fd23a arbys_locations#68ebd0a0 arbys_menu#fe15c258 arstechnica_article#c766f667 arstechnica_author#2646e7e0 arstechnica_headlines#9a20387d arstechnica_news#d9873742 arstechnica_sections#d9873742 audible_author_charts#72d0ad2b audible_categories#d9873742 audible_category#5ad6d580
 = e9f63e98 browse_products#38483e31 get_details#1655d157 get_price_history#1655d157 get_products#c9aafbc5 get_similar#5ebd8218 search_products#f947a9a1 submit_feedback#75c842ec submit_product_review#34e87128 unwatch_product#8dc5c5f9 watch_product#1254b10b
 = e9ffca41 how_to_install#0d3e4841 mod_info#0d3e4841 search_mods#8fb717c7
-= ea1a1d01 cancel_pricing#fe735baa create_list#2d27a28f discard_list#fe735baa find_items#9c6fea5d get_list#882f286d get_quotes#1cecb649 remove_items#6e65fa26 update_items#39ffd8df
 = ea200be7 getBuilder listTrades searchBuilders searchPlaces
 = ea2147ac submit_site_search#be6a996d subscribe_newsletter#8def0516
 = ea26d088 commentOnPost deleteComment followCreator getCreator getCurrentUserFeed getPost likePost listConversations listCreatorCollections listCreatorPosts listCreatorShop listCreatorTiers listMemberOnlyPosts listPledges listPostComments searchCreatorPosts searchCreators unfollowCreator unlikePost
@@ -48355,7 +48354,6 @@ aeomh.myshopify.com	a9af6443
 aeon-unmanned-training.myshopify.com	a9af6443
 aeonathletics.cz	4479a458
 aeonathletics.de	da39a3ee
-aeonathletics.si	4479a458
 aeonathletics.sk	da39a3ee
 aeonbike.jp	4479a458
 aeongreatdeal.myshopify.com	a9af6443
@@ -48761,7 +48759,6 @@ agnesbompy.com	bb34c1bd
 agnewlitigationandhr.com	bb34c1bd
 agnirva.com	da39a3ee
 agno.com	86bcf9fb
-agnoulitahats.com	4479a458
 agoda.com	b2b2fd1a
 agola.vn	05a9bb9e
 agolde.com	e7b8b954
@@ -49463,7 +49460,6 @@ albyandco-appstore.myshopify.com	61e64875
 alc-medspa.myshopify.com	a9af6443
 alcahueteria.myshopify.com	a9af6443
 alcanside.com	a7746365
-alcaponepremium.co.za	4479a458
 alcenero.com	a7746365
 alcest-merch.myshopify.com	a9af6443
 alchemiart.uk	bb34c1bd
@@ -56486,7 +56482,6 @@ banddiction.myshopify.com	a9af6443
 banded.com	a7746365
 bandelin.com	05a9bb9e
 bandgcoins.co.uk	bb34c1bd
-bandidospitstop.com	4479a458
 bandienmaytaikho.com	05a9bb9e
 bandini-pharma.com	05a9bb9e
 banditfitness.com	61e64875
@@ -57908,6 +57903,7 @@ beer-bbq-merch-store.myshopify.com	a9af6443
 beer-gear.com	05a9bb9e
 beer-kits.co.uk	bb34c1bd
 beercartel.com.au	a7746365
+beerenberg.com.au	da39a3ee
 beerfridge.co.uk	a9af6443
 beerhunter.co.uk	61e64875
 beerleague-beauty.myshopify.com	a9af6443
@@ -60656,7 +60652,6 @@ blueshire.com	bb34c1bd
 bluesignal.com	dd1952e5
 bluesky.com	4479a458
 blueskyclayworks.com	61e64875
-blueskyclothingco.com	37007769
 blueskyeventhire.com	bb34c1bd
 blueskyfibers.com	05a9bb9e
 blueskyscrubs.com	61e64875
@@ -61261,7 +61256,6 @@ bonlook.ca	61e64875
 bonmaxie.com.au	4479a458
 bonnegueule.fr	37007769
 bonnema-watersport.myshopify.com	a9af6443
-bonnemaniere.fr	4479a458
 bonnemaschaatsen.myshopify.com	a9af6443
 bonnerinstitute.myshopify.com	a9af6443
 bonnerprivatewines.com	bb34c1bd
@@ -61867,7 +61861,6 @@ bowlingshirt.myshopify.com	a9af6443
 bowmanauctions.ca	685e74a3
 bowmanhollis.myshopify.com	a9af6443
 bowmark.ai	fc73e6a5
-bownbee.com	4479a458
 bowologydesigns.com	bb34c1bd
 bowrivermeatmarket.ca	bb34c1bd
 bowsboutiques.com	fc552df4
@@ -63317,7 +63310,6 @@ bully-king-magazine.myshopify.com	a9af6443
 bully-love-boutique.myshopify.com	a9af6443
 bully-stick-safetychew.myshopify.com	a9af6443
 bullybillows.com	4479a458
-bullybillows.eu	4479a458
 bullyboard.com	bb34c1bd
 bullypulpitgames.com	da39a3ee
 bullysticks.ca	bb34c1bd
@@ -66132,7 +66124,6 @@ cazanovaonline.mx	61e64875
 cazaydefensa.es	05a9bb9e
 caztrainingclub.myshopify.com	a9af6443
 cazvid.com	b6d71de6
-cazzapetitezacks.com	4479a458
 cb-chassis-products.myshopify.com	a9af6443
 cb-computech.de	bb34c1bd
 cb-fashion.shop	05a9bb9e
@@ -68151,7 +68142,6 @@ cincity-customs.myshopify.com	a9af6443
 cinco-hair-boutique.myshopify.com	a9af6443
 cinco-store.com	da39a3ee
 cincociento.com	bb34c1bd
-cincyshirts.com	37007769
 cinder-salt.myshopify.com	a9af6443
 cinderella-cakes.myshopify.com	a9af6443
 cinderella-myanmar.myshopify.com	a9af6443
@@ -80882,7 +80872,6 @@ enappd.com	bb34c1bd
 enarat.com	05a9bb9e
 enarmsimulador.com	05a9bb9e
 enasb.com	05a9bb9e
-enasport.com	4479a458
 enavigatii.ro	357f4ac8
 enbabiabsas.com.ar	da39a3ee
 enbeauce.com	668a665c
@@ -81084,7 +81073,6 @@ enhauto.com	4479a458
 enic.vn	05a9bb9e
 enigmagitororium.myshopify.com	a9af6443
 enijewellery.com	bb34c1bd
-enjeee.com	4479a458
 enjoybotbattery.myshopify.com	a9af6443
 enjoyfive.com	a7746365
 enjoying-costarica.com	bb34c1bd
@@ -81209,7 +81197,6 @@ envisystem.com	bb34c1bd
 envoguewellness.myshopify.com	a9af6443
 envothemes.com	05a9bb9e
 envyaccessories.myshopify.com	a9af6443
-envyfragrances.com	4479a458
 envylacquer.myshopify.com	a9af6443
 envymehairstudio.myshopify.com	a9af6443
 enwoo-wp.com	05a9bb9e
@@ -86117,6 +86104,7 @@ fnf.co.ke	bb34c1bd
 fnfmeals.com	bb34c1bd
 fng-academy.myshopify.com	a9af6443
 fngnpg-gb.myshopify.com	a9af6443
+fnimy.com	da39a3ee
 fnirsi.com	a7746365
 fnmarket.co.uk	bb34c1bd
 fnpspq-c2.myshopify.com	a9af6443
@@ -94215,6 +94203,7 @@ hayleyschlesinger.myshopify.com	a9af6443
 hayleysmobility.com	05a9bb9e
 haylou.com	a7746365
 haymesus.com	a9af6443
+haynes.com	da39a3ee
 hayranmodels.com	05a9bb9e
 haysdale.com	bb34c1bd
 haystackapp.io	0c26a827
@@ -96527,7 +96516,6 @@ hometech-bosch-small-appliance.myshopify.com	a9af6443
 hometipple.com	bb34c1bd
 hometown-lane.myshopify.com	a9af6443
 hometown-sports-inc.myshopify.com	a9af6443
-hometown.in	4479a458
 hometowncottage1771.myshopify.com	a9af6443
 hometownfurniture.com	61e64875
 hometownfurnitureinc.com	da39a3ee
@@ -108806,6 +108794,7 @@ ledgrow.co.nz	bb34c1bd
 ledhut.co.uk	4479a458
 ledialighting.com	bb34c1bd
 lediluminacoes.com.br	05a9bb9e
+ledisa.com	4479a458
 ledkungense.myshopify.com	61e64875
 ledlager.de	05a9bb9e
 ledlenser.co.uk	4479a458
@@ -110868,7 +110857,6 @@ lizs-nutz.myshopify.com	a9af6443
 liztex.com	05a9bb9e
 lizy2k.myshopify.com	a9af6443
 lizzadromuseum.org	05a9bb9e
-lizzardonline.com	37007769
 lizzi-roccos.myshopify.com	a9af6443
 lizzie-morgan-store.myshopify.com	a9af6443
 lizziefortunato.com	61e64875
@@ -111067,7 +111055,6 @@ lofigirlshop.com	61e64875
 lofree.co	a7746365
 loft-mudgee.myshopify.com	a9af6443
 loft-pens-london.myshopify.com	a9af6443
-loft.watches	4479a458
 lofta.com	a7746365
 loftbrands.myshopify.com	a9af6443
 loftcgshop.myshopify.com	a9af6443
@@ -111084,7 +111071,6 @@ loftymanner.com	4479a458
 lofvi.com	da39a3ee
 log-cabin-embroidery-inc.myshopify.com	a9af6443
 log-cabin-quilt-shop.myshopify.com	a9af6443
-log-on.com.mx	4479a458
 log-um.org	05a9bb9e
 logan-halstead-merch.myshopify.com	a9af6443
 logan-jahnke.myshopify.com	a9af6443
@@ -112081,7 +112067,6 @@ lucidfuturism.myshopify.com	a9af6443
 luciditbd.com	bb34c1bd
 lucidpersona.com	05a9bb9e
 lucidpsychedelictrips.com	bb34c1bd
-lucidtoys.com	8b50d914
 lucidtrading.com	05a9bb9e
 lucie-maison.com	da39a3ee
 lucieannabel.com	a7746365
@@ -112465,7 +112450,6 @@ luthierwood.com	bb34c1bd
 lutzflowerhaus.com	bb34c1bd
 luukye.com	da39a3ee
 luum-textiles-us.myshopify.com	a9af6443
-luunexo.com	e029e283
 luuyaapottery.myshopify.com	a9af6443
 luv-them-knives.myshopify.com	a9af6443
 luvafoodie-clean-eating-spices.myshopify.com	a9af6443
@@ -113177,7 +113161,6 @@ maelstrom.group	05a9bb9e
 maemae-ptsa.myshopify.com	a9af6443
 maemioficial.com	05a9bb9e
 maenovels.myshopify.com	a9af6443
-maentum.de	37007769
 maenwatches.com	a7746365
 maerkbare.com	37007769
 maeroseboutique.com	8b50d914
@@ -118257,7 +118240,7 @@ mlaholdings.com.au	bb34c1bd
 mlak-art-co.myshopify.com	a9af6443
 mlameh.com	a7746365
 mlawan.com	bb34c1bd
-mlb.com	20045d9f
+mlb.com	0d1e002c
 mlbbro.com	a9af6443
 mlbeautysupplystorellc.myshopify.com	a9af6443
 mlbhawaiianshirt.com	bb34c1bd
@@ -122161,7 +122144,6 @@ nationalsurgical.com.au	bb34c1bd
 nationaltree.com	61e64875
 nationaltreecompany.myshopify.com	a9af6443
 nationaltuxedorentals.com	bb34c1bd
-nationalwarehousefurnituresales.com	4479a458
 nationofmusic.com	bb34c1bd
 nationsphotolab.com	b1550f0a
 nationwideflags.com	bb34c1bd
@@ -128201,7 +128183,6 @@ pacjudes-judysminimart.myshopify.com	a9af6443
 pack-man.uk	bb34c1bd
 pack-store.com	05a9bb9e
 package-free.myshopify.com	a9af6443
-packagefreeshop.com	4479a458
 packagejs.myshopify.com	a9af6443
 packaging-container.com	05a9bb9e
 packaging-manufacturers.com	bb34c1bd
@@ -128871,7 +128852,6 @@ paray.us	a9af6443
 parbmx.com	bb34c1bd
 parcanimalierlabarben.com	05a9bb9e
 parcel-daily.myshopify.com	61e64875
-parcel2go.com	ea1a1d01
 parcelsapp.com	85c78422
 parcelshop5.myshopify.com	61e64875
 parcfermemotors.myshopify.com	a9af6443
@@ -129431,7 +129411,6 @@ paulette-pearson-studio.myshopify.com	a9af6443
 paulettesauve.com	bb34c1bd
 paulevansny.com	a7746365
 paulfrank.com	61e64875
-paulfrasercollectibles.com	4479a458
 paulfredrick.com	e7b8b954
 paulgraham.com	7a1d073c
 pauline-farace-beauty.myshopify.com	a9af6443
@@ -130598,7 +130577,6 @@ petrow-6646.myshopify.com	a9af6443
 petrune.myshopify.com	a9af6443
 pets-2951.myshopify.com	a9af6443
 pets-as-therapy.myshopify.com	a9af6443
-pets-dreams.uk	4479a458
 pets-of-the-homeless-australia.myshopify.com	a9af6443
 pets-store-premade.myshopify.com	61e64875
 petsandcare.co.uk	bb34c1bd

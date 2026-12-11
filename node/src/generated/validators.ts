@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 42ce1b0884f2381c3af74b8b6fc096861549a9f9ee4a88e3b105f1d206b668a9
-// 7269 checked, 20 unchecked.
+// Manifest version: 6b5bc52b9a8b7f15b9dbb000aba805f0922afb43d93373d65603a99776c8f2f8
+// 7270 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "42ce1b0884f2381c3af74b8b6fc096861549a9f9ee4a88e3b105f1d206b668a9",
+  "version": "6b5bc52b9a8b7f15b9dbb000aba805f0922afb43d93373d65603a99776c8f2f8",
   "units": {
     "address_validation": {
       "defs": {
@@ -145382,6 +145382,24 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "listFavorites": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "listNewsletterSubscriptions": [
           {
             "name": "opts",
@@ -145460,6 +145478,7 @@ export const VALIDATORS: ValidatorTable = {
         "getGameBroadcasts": "8da3c58000471a28",
         "subscribeToNewsletter": "2714e88557689290",
         "getAccount": "5746718d731d76e3",
+        "listFavorites": "e65e32ce67cf5703",
         "listNewsletterSubscriptions": "5746718d731d76e3",
         "signup": "eb04db54cb1fdd6b",
         "confirmSignup": "a83386ce32accc93"
