@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 8e541777450af10c5a288a4308317b83536004117eb0af92a0e2712dc30df5ee
-# 103 capabilities, 1150 providers, 7249 typed functions, 20 refused.
+# Manifest version: 6627bf72d3a74f63115bd44b6ecfeb24e66e4a742430bc33e313500c1158d4d8
+# 103 capabilities, 1150 providers, 7253 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -49068,6 +49068,179 @@ class Prv_hilton_HiltonLoyaltyAccount_Out_freeNightCertificates_Out(TypedDict):
     available: float
     held: float
     used: float
+
+class Prv_hilton_HiltonAccount_Out(TypedDict):
+    memberNumber: str
+    firstName: str
+    lastName: str
+    tier: str
+    tierExpiresOn: str | None
+    pointsBalance: float
+    pointsExpirationRule: str
+    pointsExpireOn: str | None
+    progress: Prv_hilton_HiltonAccount_Out_progress_u0_Out | None
+    milestoneBonuses: Prv_hilton_HiltonAccount_Out_milestoneBonuses_u0_Out | None
+    freeNightCertificates: Prv_hilton_HiltonAccount_Out_freeNightCertificates_Out
+    upcomingStaysCount: float
+    card: Prv_hilton_HiltonAccount_Out_card_Out
+
+class Prv_hilton_HiltonAccount_Out_progress_u0_Out(TypedDict):
+    nextTier: str | None
+    nights: Prv_hilton_HiltonAccount_Out_progress_u0_Out_nights_Out
+    stays: Prv_hilton_HiltonAccount_Out_progress_u0_Out_stays_Out
+    spend: Prv_hilton_HiltonAccount_Out_progress_u0_Out_spend_Out
+
+class Prv_hilton_HiltonAccount_Out_progress_u0_Out_nights_Out(TypedDict):
+    current: float | None
+    required: float | None
+
+class Prv_hilton_HiltonAccount_Out_progress_u0_Out_stays_Out(TypedDict):
+    current: float | None
+    required: float | None
+
+class Prv_hilton_HiltonAccount_Out_progress_u0_Out_spend_Out(TypedDict):
+    current: float | None
+    required: float | None
+    currency: str
+
+class Prv_hilton_HiltonAccount_Out_milestoneBonuses_u0_Out(TypedDict):
+    nightsThisYear: float
+    rule: str
+    nextMilestone: Prv_hilton_HiltonAccount_Out_milestoneBonuses_u0_Out_nextMilestone_u0_Out | None
+
+class Prv_hilton_HiltonAccount_Out_milestoneBonuses_u0_Out_nextMilestone_u0_Out(TypedDict):
+    nights: float
+    points: float
+
+class Prv_hilton_HiltonAccount_Out_freeNightCertificates_Out(TypedDict):
+    available: float
+    used: float
+
+class Prv_hilton_HiltonAccount_Out_card_Out(TypedDict):
+    memberNumber: str
+    name: str
+    tier: str
+    memberSince: str | None
+
+class Prv_hilton_HiltonProfile_Out(TypedDict):
+    username: str
+    name: Prv_hilton_HiltonProfile_Out_name_Out
+    emails: list[Prv_hilton_HiltonProfile_Out_emails_item_Out]
+    phones: list[Prv_hilton_HiltonProfile_Out_phones_item_Out]
+    addresses: list[Prv_hilton_HiltonProfile_Out_addresses_item_Out]
+    specialAccounts: Prv_hilton_HiltonProfile_Out_specialAccounts_Out
+    warnings: list[str]
+
+class Prv_hilton_HiltonProfile_Out_name_Out(TypedDict):
+    title: str | None
+    first: str
+    middle: str | None
+    last: str
+    suffix: str | None
+
+class Prv_hilton_HiltonProfile_Out_emails_item_Out(TypedDict):
+    id: str
+    address: str
+    preferred: bool
+    secured: bool
+
+class Prv_hilton_HiltonProfile_Out_phones_item_Out(TypedDict):
+    id: str
+    number: str
+    type: Literal["home"] | Literal["mobile"] | Literal["business"]
+    preferred: bool
+
+class Prv_hilton_HiltonProfile_Out_addresses_item_Out(TypedDict):
+    id: str
+    type: Literal["home"] | Literal["business"]
+    preferred: bool
+    line1: str
+    line2: str | None
+    city: str
+    region: str | None
+    postalCode: str | None
+    country: str
+    companyName: str | None
+
+class Prv_hilton_HiltonProfile_Out_specialAccounts_Out(TypedDict):
+    corporateAccount: str | None
+    travelAgentNumber: str | None
+    unlimitedRewardsNumber: str | None
+    aaaNumber: str | None
+    aaaInternational: Prv_hilton_HiltonProfile_Out_specialAccounts_Out_aaaInternational_u0_Out | None
+    governmentOrMilitary: bool
+
+class Prv_hilton_HiltonProfile_Out_specialAccounts_Out_aaaInternational_u0_Out(TypedDict):
+    clubCode: str
+    memberNumber: str
+
+class Prv_hilton_HiltonActivityArgs_In(TypedDict):
+    range: NotRequired[Literal["all"] | Literal["past6Months"] | Literal["past12Months"] | Literal["next6Months"] | Literal["next12Months"]]
+    types: NotRequired[Sequence[Literal["upcoming"] | Literal["previous"] | Literal["canceled"] | Literal["otherActivity"]]]
+
+class Prv_hilton_HiltonActivityResult_Out(TypedDict):
+    items: list[Prv_hilton_HiltonActivityResult_Out_items_item_u0_Out | Prv_hilton_HiltonActivityResult_Out_items_item_u1_Out]
+    warnings: list[str]
+
+class Prv_hilton_HiltonActivityResult_Out_items_item_u0_Out(TypedDict):
+    kind: Literal["stay"]
+    status: Literal["upcoming"] | Literal["previous"] | Literal["canceled"]
+    confirmationNumber: str | None
+    hotel: Prv_hilton_HiltonActivityResult_Out_items_item_u0_Out_hotel_Out
+    checkIn: str
+    checkOut: str
+    nights: float
+    rooms: float | None
+    points: list[Prv_hilton_HiltonActivityResult_Out_items_item_u0_Out_points_item_Out]
+    totalPoints: float | None
+    totalSpend: Prv_hilton_HiltonActivityResult_Out_items_item_u0_Out_totalSpend_u0_Out | None
+
+class Prv_hilton_HiltonActivityResult_Out_items_item_u0_Out_hotel_Out(TypedDict):
+    name: str
+    ctyhocn: str | None
+    slug: str | None
+
+class Prv_hilton_HiltonActivityResult_Out_items_item_u0_Out_points_item_Out(TypedDict):
+    label: str
+    points: float
+
+class Prv_hilton_HiltonActivityResult_Out_items_item_u0_Out_totalSpend_u0_Out(TypedDict):
+    amount: float
+    currency: str
+
+class Prv_hilton_HiltonActivityResult_Out_items_item_u1_Out(TypedDict):
+    kind: Literal["other"]
+    date: str
+    description: str
+    points: float | None
+
+class Prv_hilton_HiltonMyOffers_Out(TypedDict):
+    offers: list[Prv_hilton_HiltonMyOffers_Out_offers_item_Out]
+    warnings: list[str]
+
+class Prv_hilton_HiltonMyOffers_Out_offers_item_Out(TypedDict):
+    id: str
+    title: str
+    description: str
+    categories: list[str]
+    brands: list[str]
+    image: str | None
+    cta: str
+    url: str
+    template: Prv_hilton_HiltonMyOffers_Out_offers_item_Out_template_Out
+    status: Literal["active"] | Literal["eligible"]
+    endDate: str | None
+    daysLeft: float | None
+    progress: list[Prv_hilton_HiltonMyOffers_Out_offers_item_Out_progress_item_Out]
+    callCenterOnly: bool
+    termsAndConditions: str | None
+
+class Prv_hilton_HiltonMyOffers_Out_offers_item_Out_template_Out(TypedDict):
+    kind: Literal["informational"]
+
+class Prv_hilton_HiltonMyOffers_Out_offers_item_Out_progress_item_Out(TypedDict):
+    type: str
+    progress: float
 
 class Prv_hilton_HiltonSignInResult_Out(TypedDict):
     status: Literal["signed_in"]
@@ -138991,6 +139164,32 @@ class Prv_hilton(Protocol):
         counters toward it (nights, stays, spend), plus free-night certificate counts and how
         many upcoming stays are booked. The caller signs in through the relay or a persona
         signup.
+        """
+
+    async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_hilton_HiltonAccount_Out:
+        """Reads the signed-in member's Hilton Honors account the way the .d.ts HonorsAccount asks:
+        Honors number, first and last name, tier and its expiry, points balance and expiry rule,
+        progress to the next tier (nights, stays, spend), milestone bonuses, free-night
+        certificate counts, upcoming stays count and the digital card. memberSince is null
+        (Hilton states none).
+        """
+
+    async def getProfile(self, opts: ConnectionOption | None = None, /) -> Prv_hilton_HiltonProfile_Out:
+        """Reads the signed-in member's Hilton Honors profile: username, name, emails, phones,
+        addresses and special accounts, from the profile loader. Hilton masks emails and phone
+        numbers and returns no street line for an address; they come back as Hilton states them
+        with a warning. Read only.
+        """
+
+    async def listActivity(self, args: Prv_hilton_HiltonActivityArgs_In, opts: ConnectionOption | None = None, /) -> Prv_hilton_HiltonActivityResult_Out:
+        """Lists the signed-in member's Hilton stays and other point activity from the Activity
+        page's loader, filtered by range (default past12Months) and types (upcoming, previous,
+        canceled, otherActivity). Read only.
+        """
+
+    async def listMyOffers(self, opts: ConnectionOption | None = None, /) -> Prv_hilton_HiltonMyOffers_Out:
+        """Lists the offers the signed-in member has registered for (active) and those open to
+        register for (eligible), with end dates, progress counters and terms. Read only.
         """
 
     async def signIn(self, opts: ConnectionOption | None = None, /) -> Prv_hilton_HiltonSignInResult_Out:

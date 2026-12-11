@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 8e541777450af10c5a288a4308317b83536004117eb0af92a0e2712dc30df5ee
-// 103 capabilities, 1150 providers, 7277 typed functions, 20 refused.
+// Manifest version: 6627bf72d3a74f63115bd44b6ecfeb24e66e4a742430bc33e313500c1158d4d8
+// 103 capabilities, 1150 providers, 7281 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -74543,6 +74543,47 @@ interface HiltonSearchArgs {
   numAdults?: number; // Adults in the one room searched, a positive integer. Default 1. The site prices one room, adults only (no children or room count).
 }
 
+interface HiltonActivityArgs {
+  range?: "all" | "past6Months" | "past12Months" | "next6Months" | "next12Months";
+  types?: ("upcoming" | "previous" | "canceled" | "otherActivity")[];
+}
+
+interface HiltonAccount {
+  memberNumber: string;
+  firstName: string;
+  lastName: string;
+  tier: string;
+  tierExpiresOn: string | null;
+  pointsBalance: number;
+  pointsExpirationRule: string;
+  pointsExpireOn: string | null;
+  progress: { nextTier: string | null; nights: { current: number | null; required: number | null }; stays: { current: number | null; required: number | null }; spend: { current: number | null; required: number | null; currency: string } } | null;
+  milestoneBonuses: { nightsThisYear: number; rule: string; nextMilestone: { nights: number; points: number } | null } | null;
+  freeNightCertificates: { available: number; used: number };
+  upcomingStaysCount: number;
+  card: { memberNumber: string; name: string; tier: string; memberSince: string | null /* Always null: Hilton states no member-since date. */ };
+}
+
+interface HiltonProfile {
+  username: string;
+  name: { title: string | null; first: string; middle: string | null; last: string; suffix: string | null };
+  emails: { id: string; address: string; preferred: boolean; secured: boolean }[];
+  phones: { id: string; number: string; type: "home" | "mobile" | "business"; preferred: boolean }[];
+  addresses: { id: string; type: "home" | "business"; preferred: boolean; line1: string; line2: string | null; city: string; region: string | null; postalCode: string | null; country: string; companyName: string | null }[];
+  specialAccounts: { corporateAccount: string | null; travelAgentNumber: string | null; unlimitedRewardsNumber: string | null; aaaNumber: string | null; aaaInternational: { clubCode: string; memberNumber: string } | null; governmentOrMilitary: boolean };
+  warnings: string[];
+}
+
+interface HiltonActivityResult {
+  items: ({ kind: "stay"; status: "upcoming" | "previous" | "canceled"; confirmationNumber: string | null; hotel: { name: string; ctyhocn: string | null; slug: string | null }; checkIn: string; checkOut: string; nights: number; rooms: number | null; points: { label: string; points: number }[]; totalPoints: number | null; totalSpend: { amount: number; currency: string } | null } | { kind: "other"; date: string; description: string; points: number | null })[];
+  warnings: string[];
+}
+
+interface HiltonMyOffers {
+  offers: { id: string; title: string; description: string; categories: string[]; brands: string[]; image: string | null; cta: string; url: string; template: { kind: "informational" }; status: "active" | "eligible"; endDate: string | null; daysLeft: number | null; progress: { type: string; progress: number }[]; callCenterOnly: boolean; termsAndConditions: string | null }[];
+  warnings: string[];
+}
+
 interface hiltonRoomOffer {
   roomTypeCode: string;
   roomTypeName: string;
@@ -75063,6 +75104,35 @@ interface HiltonReservation {
      * stays are booked. The caller signs in through the relay or a persona signup.
      */
     getLoyaltyAccount(opts?: ConnectionOption): Promise<HiltonLoyaltyAccount>;
+
+    /**
+     * Reads the signed-in member's Hilton Honors account the way the .d.ts HonorsAccount asks:
+     * Honors number, first and last name, tier and its expiry, points balance and expiry rule,
+     * progress to the next tier (nights, stays, spend), milestone bonuses, free-night certificate
+     * counts, upcoming stays count and the digital card. memberSince is null (Hilton states none).
+     */
+    getAccount(opts?: ConnectionOption): Promise<HiltonAccount>;
+
+    /**
+     * Reads the signed-in member's Hilton Honors profile: username, name, emails, phones,
+     * addresses and special accounts, from the profile loader. Hilton masks emails and phone
+     * numbers and returns no street line for an address; they come back as Hilton states them with
+     * a warning. Read only.
+     */
+    getProfile(opts?: ConnectionOption): Promise<HiltonProfile>;
+
+    /**
+     * Lists the signed-in member's Hilton stays and other point activity from the Activity page's
+     * loader, filtered by range (default past12Months) and types (upcoming, previous, canceled,
+     * otherActivity). Read only.
+     */
+    listActivity(args: HiltonActivityArgs, opts?: ConnectionOption): Promise<HiltonActivityResult>;
+
+    /**
+     * Lists the offers the signed-in member has registered for (active) and those open to register
+     * for (eligible), with end dates, progress counters and terms. Read only.
+     */
+    listMyOffers(opts?: ConnectionOption): Promise<HiltonMyOffers>;
 
     /**
      * Makes sure the member is signed in to Hilton Honors. With no live saved login the run pauses

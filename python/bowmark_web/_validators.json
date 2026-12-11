@@ -1,5 +1,5 @@
 {
-  "version": "8e541777450af10c5a288a4308317b83536004117eb0af92a0e2712dc30df5ee",
+  "version": "6627bf72d3a74f63115bd44b6ecfeb24e66e4a742430bc33e313500c1158d4d8",
   "units": {
     "address_validation": {
       "defs": {
@@ -102872,6 +102872,68 @@
     },
     "providers.hilton": {
       "defs": {
+        "HiltonActivityArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "range",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "all"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "past6Months"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "past12Months"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "next6Months"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "next12Months"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "types",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "union",
+                  "of": [
+                    {
+                      "k": "literal",
+                      "v": "upcoming"
+                    },
+                    {
+                      "k": "literal",
+                      "v": "previous"
+                    },
+                    {
+                      "k": "literal",
+                      "v": "canceled"
+                    },
+                    {
+                      "k": "literal",
+                      "v": "otherActivity"
+                    }
+                  ]
+                }
+              },
+              "optional": true
+            }
+          ]
+        },
         "HiltonDateRange": {
           "k": "object",
           "props": [
@@ -103624,6 +103686,86 @@
             "optional": true
           }
         ],
+        "getAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getProfile": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "listActivity": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HiltonActivityArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "listMyOffers": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "signIn": [
           {
             "name": "opts",
@@ -103664,26 +103806,30 @@
         ]
       },
       "digests": {
-        "search": "353a5387164a870d",
-        "getRoomRates": "072e321256622650",
-        "quoteStay": "3bc6d77269523877",
-        "searchHotels": "d4bf2beaefdc4785",
-        "getDeals": "817d057911545943",
-        "listOffers": "2b1c823dab0b39d7",
-        "getOffer": "28ec32cac7601da6",
-        "suggestPlaces": "1155b408ebbecc73",
-        "listCreditCards": "ca4cdbe8501061fc",
-        "getHotel": "49c310c0b90cc839",
-        "getHotelDetails": "d3eea5213ac520d3",
-        "findHotels": "53884d242a32f5f0",
-        "getHotelReviews": "7ec7e5d3983b9cfc",
-        "getReservation": "1813e33e1d258de5",
-        "getLoyaltyAccount": "0a2fbb1a854cc6d2",
-        "signIn": "6e9fc9c2fdefc71c",
-        "checkSession": "7fb74d91b4bc16f0",
-        "getHonorsPrograms": "366262e1eefbfc0e",
-        "signup": "9b1bc774b1f66b51",
-        "confirmSignup": "ab6a2a9c87f9a73b"
+        "search": "24241b38296fba72",
+        "getRoomRates": "12beaa0da7ac001c",
+        "quoteStay": "4f7504713d7dd2d8",
+        "searchHotels": "d54b5836e849b2b2",
+        "getDeals": "b2c6d7381a73131b",
+        "listOffers": "f0ef5ba56eaadc98",
+        "getOffer": "a83aa23a0daa95fc",
+        "suggestPlaces": "d9c085180c29e6e8",
+        "listCreditCards": "cc5d0df273491af5",
+        "getHotel": "34653975427b099a",
+        "getHotelDetails": "3732c8951e239687",
+        "findHotels": "0abaf56436a703a6",
+        "getHotelReviews": "12fedbe50dfeccae",
+        "getReservation": "b07381558bb9a87d",
+        "getLoyaltyAccount": "fac35a82d52eff24",
+        "getAccount": "97e7c34ccf4a7d5b",
+        "getProfile": "18c673ace91d4b40",
+        "listActivity": "db60ccc47f121778",
+        "listMyOffers": "709d4f6624f5d208",
+        "signIn": "ee3b1c100db0e94f",
+        "checkSession": "03708bfa5c26fa59",
+        "getHonorsPrograms": "73a32fc408f4a257",
+        "signup": "6c05b603645a695f",
+        "confirmSignup": "15b7b69bd7bddee9"
       }
     },
     "providers.hipcamp": {
