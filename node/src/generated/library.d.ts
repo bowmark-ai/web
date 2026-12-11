@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 1956f8a2b68a1bf26926cff2df3391874b082947333e3044f27dfe4269d0e2e8
-// 103 capabilities, 1144 providers, 7250 typed functions, 20 refused.
+// Manifest version: 1519b98072db3c7caeb32ad09f5721a9e7aee857009727cfc304a7def2c85b9e
+// 103 capabilities, 1145 providers, 7258 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -50155,6 +50155,123 @@ interface DoordashRetailSearch {
   }
 }
 
+declare namespace BowmarkProvider_dpd_co_uk {
+  // ── DPD UK — the unit's own declarations, verbatim ──
+interface DpdSearchAddressesArgs {
+  query: string; // A postcode or partial address, at least 3 characters, e.g. "M1 1AE". A bare string is also accepted.
+  countryISO?: string; // Two-letter country code. Default "GB".
+}
+
+interface DpdGetAddressArgs {
+  key: string; // A `key` from searchAddresses, e.g. "23747212.0".
+  countryISO?: string; // Two-letter country code. Default "GB".
+}
+
+interface DpdListCountriesArgs {
+  query?: string; // Keep countries whose name contains this, or whose code equals it, e.g. "france" or "FR".
+}
+
+interface DpdAddressSuggestion {
+  key: string; // pass to getAddress
+  postcode: string;
+  address: string; // the formatted address line, postcode first
+  countryIso2: string | null;
+  businessUsed: boolean;
+  notYetBuilt: boolean;
+}
+
+interface DpdSearchAddressesResult {
+  query: string;
+  countryISO: string;
+  addresses: DpdAddressSuggestion[]; // empty when nothing matches
+}
+
+interface DpdAddress {
+  key: string;
+  postcode: string;
+  property: string | null;
+  street: string | null;
+  organisation: string | null;
+  locality: string | null;
+  town: string | null;
+  county: string | null;
+  country: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  udprn: string | null; // Royal Mail's unique delivery point reference
+}
+
+interface DpdInsuranceTier {
+  cover: number; // the cover level as the Send portal keys it
+  price: number; // GBP the portal charges for that level
+}
+
+interface DpdConfig {
+  collectionCutOffTime: string | null; // e.g. "08:00"
+  labelExpirationDays: number | null;
+  claimProcessingDays: number | null;
+  insuranceTiers: DpdInsuranceTier[];
+  sameDayAvailable: boolean | null;
+  minDomesticPrice: number | null; // GBP, ex VAT
+  minDomesticPriceWithVat: number | null;
+  minInternationalPrice: number | null;
+  termsUrl: string | null;
+  appStoreUrl: string | null;
+  playStoreUrl: string | null;
+}
+
+interface DpdCountry {
+  code: string; // e.g. "FR"
+  name: string;
+  euCountry: boolean;
+  isoNumeric: string | null;
+  postcodeRequired: boolean;
+  postcodeLength: number | null;
+  postcodePatterns: string[]; // A = letter, N = digit
+  liabilityValue: number | null; // the carrier's liability cap when it has one
+  minimumPrice: number | null; // GBP, cheapest send there
+  minimumPriceWithVat: number | null;
+}
+
+interface DpdListCountriesResult {
+  total: number; // countries DPD serves, before any query filter
+  countries: DpdCountry[];
+}
+
+  /**
+   * DPD UK's Send portal (parcel courier): UK postcode and address lookup, the countries it
+   * delivers to with postcode rules and cheapest prices, and the portal's settings (cut-off,
+   * insurance tiers, minimum prices). Creating a shipping basket needs a DPD account and is not
+   * built.
+   */
+  interface Unit {
+    /**
+     * Looks up a UK postcode or partial address on DPD's Send portal (its address autocomplete)
+     * and returns the matching delivery addresses, each with a `key` for getAddress.
+     */
+    searchAddresses(args: DpdSearchAddressesArgs): Promise<DpdSearchAddressesResult>;
+
+    /**
+     * Resolves one searchAddresses `key` into DPD's full postal address: property, street, town,
+     * county, coordinates and the Royal Mail UDPRN.
+     */
+    getAddress(args: DpdGetAddressArgs): Promise<DpdAddress>;
+
+    /**
+     * Reads DPD Send's site settings: collection cut-off time, label validity, claim window,
+     * insurance price tiers, same-day availability and the cheapest domestic and international
+     * prices.
+     */
+    getConfig(): Promise<DpdConfig>;
+
+    /**
+     * Lists the destination countries DPD sends parcels to, with each one's postcode rules, EU
+     * status, liability cap and cheapest price. Filter by name or code with `query`.
+     */
+    listCountries(args: DpdListCountriesArgs): Promise<DpdListCountriesResult>;
+  }
+}
+
 declare namespace BowmarkProvider_drafthouse {
   // ── Alamo Drafthouse Cinema — the unit's own declarations, verbatim ──
 interface DrafthouseTheater {
@@ -74291,6 +74408,85 @@ interface HiltonCreditCard {
   termsUrl: string | null;
 }
 
+interface HiltonSuggestPlacesArgs {
+  query: string; // What a person types into "Where to?".
+}
+
+interface HiltonPlaceSuggestion {
+  id: string; // Hilton's own place id ("dx-airport::3622", "dx-hotel::amswawa"), or the label itself for a city, region or address, which Hilton identifies only by its text.
+  label: string; // "Vancouver, British Columbia, Canada".
+  kind: "city" | "region" | "address" | "airport" | "landmark" | "hotel";
+  // Set when kind is "hotel".
+  hotel?: { ctyhocn: string /* Pass to getRoomRates / quoteStay as `hotel`. */; slug: string | null /* Not in Hilton's answer; null. */ };
+  address: { city: string | null; state: string | null; country: string | null };
+}
+
+interface HiltonSearchHotelsArgs {
+  place: string; // A place name ("Vancouver, BC") or a suggestPlaces id ("dx-airport::3622", "dx-hotel::amswawa").
+  // Omit to browse without prices (Points Explorer style).
+  dates?: { checkIn: string /* YYYY-MM-DD. */; checkOut: string /* YYYY-MM-DD. */ };
+  flexibleDates?: boolean; // Accepted; without dates nothing is priced.
+  rooms?: HiltonRoomGuests[]; // Default one room, 1 adult.
+  specialRates?: HiltonSpecialRates;
+  currency?: string; // ISO 4217 for prices, default "USD".
+  sort?: "distance" | "priceLow" | "priceHigh" | "pointsLow" | "pointsHigh" | "rating" | "brand"; // Default distance (Hilton's own order).
+  filters?: { brands?: string[] /* Brand names ("Hampton") or codes ("HP"). */; amenities?: string[] /* Facet ids ("freeBreakfast", "pool"…) or names. */; price?: { min?: number; max?: number } /* On fromPrice; a hotel with no price is filtered out. */; maxPoints?: number /* Upper bound on fromPoints. */; experiences?: ("allInclusive" | "beach" | "boutique" | "golf" | "luxury" | "resort")[] };
+}
+
+interface HiltonHotelCard {
+  ctyhocn: string; // getHotel, getRoomRates and quoteStay take it.
+  slug: string;
+  name: string;
+  brand: string;
+  address: string; // Street, city, state, country code.
+  latitude: number | null;
+  longitude: number | null;
+  distance: { value: number; unit: "mi" | "km" } | null;
+  rating: { score: number; reviewCount: number } | null; // Hilton's own guest rating out of 5; TripAdvisor's when Hilton has none.
+  newToHilton: boolean;
+  amenities: string[];
+  fromPrice: HiltonMoney | null; // Lowest nightly price for the dates, taxes and fees included (stayTotal / nights). Null without dates.
+  stayTotal: HiltonMoney | null; // That rate for the whole stay, taxes and fees included.
+  fromPoints: number | null; // Points Explorer's lowest Standard Room Reward per night; not date-specific.
+  rateLabel: string | null; // The lowest rate's name, e.g. "Honors Discount Non-refundable".
+  available: boolean; // False when not bookable for the dates (sold out, not open).
+}
+
+interface HiltonSearchHotelsResult {
+  query: { place: string | null /* The place Hilton matched. */; dates: { checkIn: string; checkOut: string } | null; currency: string };
+  totalCount: number; // Hotels Hilton lists for the place, before filters.
+  hotels: HiltonHotelCard[];
+  facets: { group: "amenities" | "brands" | "experiences"; id: string; label: string; count: number }[];
+  warnings: string[];
+}
+
+interface HiltonGetHotelArgs {
+  hotel: string; // A ctyhocn ("NYCNHHH", from suggestPlaces) or the hilton.com slug ("nycnhhh-new-york-hilton-midtown").
+}
+
+interface HiltonHotel {
+  ctyhocn: string; // Hilton's property code, upper case; getRoomRates and quoteStay take it.
+  slug: string; // The hilton.com URL slug, e.g. nycnhhh-new-york-hilton-midtown.
+  name: string;
+  brand: string; // Hilton's brand name, e.g. "Hilton", "Waldorf Astoria".
+  description: string | null;
+  address: { line1: string; city: string; region: string | null /* State or province name, when Hilton gives one. */; postalCode: string | null; country: string /* ISO 3166-1 alpha-2, e.g. US. */ };
+  latitude: number | null;
+  longitude: number | null;
+  phone: string | null;
+  email: string | null;
+  checkInTime: string | null; // "3:00 PM".
+  checkOutTime: string | null; // "11:00 AM".
+  rating: { score: number; reviewCount: number } | null; // TripAdvisor score out of 5 and its review count.
+  banners: string[]; // The property's own alerts (closures, renovations); usually empty.
+  amenities: { group: string; items: string[] }[]; // Groups "Amenities", "Accessible features", "Accessible features not available".
+  policies: { pets: string | null; parking: { label: string; price: HiltonMoney | null }[]; other: { label: string; text: string }[] /* Check-in/Check-out, WiFi, Smoking, Resort Fees, Cancellation, Payment, and any the hotel adds. */ };
+  dining: { name: string; description: string | null }[];
+  images: string[];
+  // Every room type the hotel lists, without dates or prices.
+  rooms: { roomTypeCode: string | null /* The code getRoomRates and quoteStay use, e.g. D2D. */; name: string; features: string[]; maxOccupancy: number | null; images: string[] }[];
+}
+
 interface HiltonHotelDetails {
   slug: string;
   name: string;
@@ -74421,6 +74617,53 @@ interface HiltonRoomRates {
   warnings: string[];
 }
 
+interface HiltonQuoteStayArgs {
+  hotel: string; // ctyhocn or hilton.com slug, as getRoomRates takes it.
+  dates: { checkIn: string /* YYYY-MM-DD. */; checkOut: string /* YYYY-MM-DD, after checkIn. */ };
+  roomTypeCode: string; // From getRoomRates, e.g. "K1".
+  ratePlanCode: string; // From getRoomRates, e.g. "LV0".
+  rooms?: HiltonRoomGuests[]; // Default one room, 1 adult.
+  currency?: string; // ISO 4217 display currency. Default USD.
+  optionalServices?: string[]; // Service ids from a previous quote's optionalServices, e.g. "VPARK", or "BKFST:2" for two. Priced into the summary.
+  specialRequests?: { pet?: boolean; serviceAnimal?: boolean; comments?: string }; // Pet only adds a note; comments and serviceAnimal are not submitted (checkout only).
+}
+
+interface HiltonOptionalService {
+  id: string; // Pass to quoteStay optionalServices, e.g. "VPARK".
+  label: string;
+  category: string;
+  price: HiltonMoney | null; // Whole-stay price per unit, in the requested currency.
+  unit: "night" | "stay" | null; // night = charged every night; stay = once on arrival.
+  note: string | null;
+}
+
+interface HiltonQuoteSummary {
+  roomCharges: HiltonMoney; // Before tax, in the HOTEL's currency.
+  discounts: { label: string; amount: HiltonMoney }[];
+  fees: { label: string; amount: HiltonMoney }[];
+  taxes: HiltonMoney;
+  optionalServices: { label: string; amount: HiltonMoney }[]; // The services you selected, itemised, already inside total.
+  total: HiltonMoney; // In the hotel's currency.
+  totalInRequestedCurrency: string | null; // Hilton's own formatted total in the requested currency, e.g. "$3,012.75"; null when it equals the hotel currency.
+  points: number | null;
+  taxNote: string | null;
+}
+
+interface HiltonStayQuote {
+  hotel: { ctyhocn: string; name: string };
+  room: { roomTypeCode: string; name: string };
+  rate: { ratePlanCode: string; name: string };
+  dates: { checkIn: string; checkOut: string };
+  upsell: { roomTypeCode: string; name: string; extraCost: string | null } | null; // Hilton's "We found a better room for you" offer.
+  optionalServices: HiltonOptionalService[];
+  summary: HiltonQuoteSummary | null;
+  cancellationPolicy: string | null;
+  refundable: boolean; // False for a non-refundable (prepaid, advance-purchase) rate.
+  depositRequired: boolean;
+  availableCurrencies: string[];
+  warnings: string[];
+}
+
 interface HiltonDateRange {
   checkIn: string; // YYYY-MM-DD.
   checkOut: string; // YYYY-MM-DD, after checkIn.
@@ -74480,6 +74723,26 @@ interface HiltonReservation {
     getRoomRates(args: HiltonRoomRatesArgs): Promise<HiltonRoomRates>;
 
     /**
+     * Prices one chosen room and rate plan at a Hilton hotel up to the Customize Your Stay summary
+     * and never the payment step: optional services (parking, pets, breakfast; pick with
+     * optionalServices ids), room upgrade offer, room charges, taxes, fees, total, cancellation
+     * policy and the currencies the site offers. Takes hotel, dates, roomTypeCode and ratePlanCode
+     * from getRoomRates.
+     */
+    quoteStay(args: HiltonQuoteStayArgs): Promise<HiltonStayQuote>;
+
+    /**
+     * Searches Hilton hotels around a place (text or a suggestPlaces id) the way hilton.com's
+     * "Where to?" search does: every hotel in the place's bounds, nearest first (up to 150), with
+     * brand, address, distance, Hilton guest rating, amenities, Points Explorer's lowest points
+     * per night, and for dates the lowest nightly price with taxes, the stay total, the rate's
+     * name and availability; rooms/guests, special rates (AAA, senior, government, travel agent,
+     * points, promo/group/corporate codes), currency, sort and
+     * brand/amenity/price/points/experience filters, plus facet counts.
+     */
+    searchHotels(args: HiltonSearchHotelsArgs): Promise<HiltonSearchHotelsResult>;
+
+    /**
      * Reads Hilton's currently published offers from its Offers page: headline, description, tags
      * and the link to book or read the terms.
      */
@@ -74498,11 +74761,27 @@ interface HiltonReservation {
     getOffer(args: HiltonGetOfferArgs): Promise<HiltonOfferDetails>;
 
     /**
+     * Suggests places for Hilton's "Where to?" box as you type, from hilton.com's own
+     * autocomplete: cities, regions, street addresses, airports, landmarks and Hilton hotels (with
+     * the ctyhocn getRoomRates and quoteStay take). Browserless.
+     */
+    suggestPlaces(args: HiltonSuggestPlacesArgs): Promise<HiltonPlaceSuggestion[]>;
+
+    /**
      * Lists every current Hilton Honors American Express card from Hilton's public card page:
      * annual fee, welcome and limited-time offer, earning rates, built-in benefits, apply and
      * terms links.
      */
     listCreditCards(): Promise<HiltonCreditCard[]>;
+
+    /**
+     * Reads one Hilton-family hotel by ctyhocn or hilton.com slug from its own page (no browser):
+     * brand, description, address, coordinates, phone, email, check-in/out times, TripAdvisor
+     * rating, alert banners, grouped amenities, pets/parking/other policies, restaurants, images
+     * and every room type (code, name, features, max occupancy, images). No dates or prices: those
+     * are getRoomRates.
+     */
+    getHotel(args: HiltonGetHotelArgs): Promise<HiltonHotel>;
 
     /**
      * Reads one Hilton-family property from its public pages (no browser): name, address,
@@ -645512,6 +645791,7 @@ interface BowmarkProviders {
   dominos: BowmarkProvider_dominos.Unit;
   donsappliances: BowmarkProvider_donsappliances.Unit;
   doordash: BowmarkProvider_doordash.Unit;
+  dpd_co_uk: BowmarkProvider_dpd_co_uk.Unit;
   drafthouse: BowmarkProvider_drafthouse.Unit;
   drive_google: BowmarkProvider_drive_google.Unit;
   dropbox: BowmarkProvider_dropbox.Unit;

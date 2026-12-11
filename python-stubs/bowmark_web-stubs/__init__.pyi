@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 1956f8a2b68a1bf26926cff2df3391874b082947333e3044f27dfe4269d0e2e8
-# 103 capabilities, 1144 providers, 7222 typed functions, 20 refused.
+# Manifest version: 1519b98072db3c7caeb32ad09f5721a9e7aee857009727cfc304a7def2c85b9e
+# 103 capabilities, 1145 providers, 7230 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -32573,6 +32573,77 @@ class Prv_doordash_DoordashRetailSearch_Out_products_item_Out(TypedDict):
     price: float | None
     image: str | None
 
+class Prv_dpd_co_uk_DpdSearchAddressesArgs_In(TypedDict):
+    query: str
+    countryISO: NotRequired[str]
+
+class Prv_dpd_co_uk_DpdSearchAddressesResult_Out(TypedDict):
+    query: str
+    countryISO: str
+    addresses: list[Prv_dpd_co_uk_DpdAddressSuggestion_Out]
+
+class Prv_dpd_co_uk_DpdAddressSuggestion_Out(TypedDict):
+    key: str
+    postcode: str
+    address: str
+    countryIso2: str | None
+    businessUsed: bool
+    notYetBuilt: bool
+
+class Prv_dpd_co_uk_DpdGetAddressArgs_In(TypedDict):
+    key: str
+    countryISO: NotRequired[str]
+
+class Prv_dpd_co_uk_DpdAddress_Out(TypedDict):
+    key: str
+    postcode: str
+    property: str | None
+    street: str | None
+    organisation: str | None
+    locality: str | None
+    town: str | None
+    county: str | None
+    country: str | None
+    latitude: float | None
+    longitude: float | None
+    udprn: str | None
+
+class Prv_dpd_co_uk_DpdConfig_Out(TypedDict):
+    collectionCutOffTime: str | None
+    labelExpirationDays: float | None
+    claimProcessingDays: float | None
+    insuranceTiers: list[Prv_dpd_co_uk_DpdInsuranceTier_Out]
+    sameDayAvailable: bool | None
+    minDomesticPrice: float | None
+    minDomesticPriceWithVat: float | None
+    minInternationalPrice: float | None
+    termsUrl: str | None
+    appStoreUrl: str | None
+    playStoreUrl: str | None
+
+class Prv_dpd_co_uk_DpdInsuranceTier_Out(TypedDict):
+    cover: float
+    price: float
+
+class Prv_dpd_co_uk_DpdListCountriesArgs_In(TypedDict):
+    query: NotRequired[str]
+
+class Prv_dpd_co_uk_DpdListCountriesResult_Out(TypedDict):
+    total: float
+    countries: list[Prv_dpd_co_uk_DpdCountry_Out]
+
+class Prv_dpd_co_uk_DpdCountry_Out(TypedDict):
+    code: str
+    name: str
+    euCountry: bool
+    isoNumeric: str | None
+    postcodeRequired: bool
+    postcodeLength: float | None
+    postcodePatterns: list[str]
+    liabilityValue: float | None
+    minimumPrice: float | None
+    minimumPriceWithVat: float | None
+
 class Prv_drafthouse_DrafthouseFindTheatersArgs_In(TypedDict):
     query: NotRequired[str]
 
@@ -48376,6 +48447,164 @@ class Prv_hilton_HiltonRatePlan_Out_pointsAndMoney_u0_Out(TypedDict):
     points: float
     cash: Prv_hilton_HiltonMoney_Out
 
+class Prv_hilton_HiltonQuoteStayArgs_In(TypedDict):
+    hotel: str
+    dates: Prv_hilton_HiltonQuoteStayArgs_In_dates_In
+    roomTypeCode: str
+    ratePlanCode: str
+    rooms: NotRequired[Sequence[Prv_hilton_HiltonRoomGuests_In]]
+    currency: NotRequired[str]
+    optionalServices: NotRequired[Sequence[str]]
+    specialRequests: NotRequired[Prv_hilton_HiltonQuoteStayArgs_In_specialRequests_In]
+
+class Prv_hilton_HiltonQuoteStayArgs_In_dates_In(TypedDict):
+    checkIn: str
+    checkOut: str
+
+class Prv_hilton_HiltonQuoteStayArgs_In_specialRequests_In(TypedDict):
+    pet: NotRequired[bool]
+    serviceAnimal: NotRequired[bool]
+    comments: NotRequired[str]
+
+class Prv_hilton_HiltonStayQuote_Out(TypedDict):
+    hotel: Prv_hilton_HiltonStayQuote_Out_hotel_Out
+    room: Prv_hilton_HiltonStayQuote_Out_room_Out
+    rate: Prv_hilton_HiltonStayQuote_Out_rate_Out
+    dates: Prv_hilton_HiltonStayQuote_Out_dates_Out
+    upsell: Prv_hilton_HiltonStayQuote_Out_upsell_u0_Out | None
+    optionalServices: list[Prv_hilton_HiltonOptionalService_Out]
+    summary: Prv_hilton_HiltonQuoteSummary_Out | None
+    cancellationPolicy: str | None
+    refundable: bool
+    depositRequired: bool
+    availableCurrencies: list[str]
+    warnings: list[str]
+
+class Prv_hilton_HiltonStayQuote_Out_hotel_Out(TypedDict):
+    ctyhocn: str
+    name: str
+
+class Prv_hilton_HiltonStayQuote_Out_room_Out(TypedDict):
+    roomTypeCode: str
+    name: str
+
+class Prv_hilton_HiltonStayQuote_Out_rate_Out(TypedDict):
+    ratePlanCode: str
+    name: str
+
+class Prv_hilton_HiltonStayQuote_Out_dates_Out(TypedDict):
+    checkIn: str
+    checkOut: str
+
+class Prv_hilton_HiltonStayQuote_Out_upsell_u0_Out(TypedDict):
+    roomTypeCode: str
+    name: str
+    extraCost: str | None
+
+class Prv_hilton_HiltonOptionalService_Out(TypedDict):
+    id: str
+    label: str
+    category: str
+    price: Prv_hilton_HiltonMoney_Out | None
+    unit: Literal["night"] | Literal["stay"] | None
+    note: str | None
+
+class Prv_hilton_HiltonQuoteSummary_Out(TypedDict):
+    roomCharges: Prv_hilton_HiltonMoney_Out
+    discounts: list[Prv_hilton_HiltonQuoteSummary_Out_discounts_item_Out]
+    fees: list[Prv_hilton_HiltonQuoteSummary_Out_fees_item_Out]
+    taxes: Prv_hilton_HiltonMoney_Out
+    optionalServices: list[Prv_hilton_HiltonQuoteSummary_Out_optionalServices_item_Out]
+    total: Prv_hilton_HiltonMoney_Out
+    totalInRequestedCurrency: str | None
+    points: float | None
+    taxNote: str | None
+
+class Prv_hilton_HiltonQuoteSummary_Out_discounts_item_Out(TypedDict):
+    label: str
+    amount: Prv_hilton_HiltonMoney_Out
+
+class Prv_hilton_HiltonQuoteSummary_Out_fees_item_Out(TypedDict):
+    label: str
+    amount: Prv_hilton_HiltonMoney_Out
+
+class Prv_hilton_HiltonQuoteSummary_Out_optionalServices_item_Out(TypedDict):
+    label: str
+    amount: Prv_hilton_HiltonMoney_Out
+
+class Prv_hilton_HiltonSearchHotelsArgs_In(TypedDict):
+    place: str
+    dates: NotRequired[Prv_hilton_HiltonSearchHotelsArgs_In_dates_In]
+    flexibleDates: NotRequired[bool]
+    rooms: NotRequired[Sequence[Prv_hilton_HiltonRoomGuests_In]]
+    specialRates: NotRequired[Prv_hilton_HiltonSpecialRates_In]
+    currency: NotRequired[str]
+    sort: NotRequired[Literal["distance"] | Literal["priceLow"] | Literal["priceHigh"] | Literal["pointsLow"] | Literal["pointsHigh"] | Literal["rating"] | Literal["brand"]]
+    filters: NotRequired[Prv_hilton_HiltonSearchHotelsArgs_In_filters_In]
+
+class Prv_hilton_HiltonSearchHotelsArgs_In_dates_In(TypedDict):
+    checkIn: str
+    checkOut: str
+
+class Prv_hilton_HiltonSearchHotelsArgs_In_filters_In(TypedDict):
+    brands: NotRequired[Sequence[str]]
+    amenities: NotRequired[Sequence[str]]
+    price: NotRequired[Prv_hilton_HiltonSearchHotelsArgs_In_filters_In_price_In]
+    maxPoints: NotRequired[float]
+    experiences: NotRequired[Sequence[Literal["allInclusive"] | Literal["beach"] | Literal["boutique"] | Literal["golf"] | Literal["luxury"] | Literal["resort"]]]
+
+class Prv_hilton_HiltonSearchHotelsArgs_In_filters_In_price_In(TypedDict):
+    min: NotRequired[float]
+    max: NotRequired[float]
+
+class Prv_hilton_HiltonSearchHotelsResult_Out(TypedDict):
+    query: Prv_hilton_HiltonSearchHotelsResult_Out_query_Out
+    totalCount: float
+    hotels: list[Prv_hilton_HiltonHotelCard_Out]
+    facets: list[Prv_hilton_HiltonSearchHotelsResult_Out_facets_item_Out]
+    warnings: list[str]
+
+class Prv_hilton_HiltonSearchHotelsResult_Out_query_Out(TypedDict):
+    place: str | None
+    dates: Prv_hilton_HiltonSearchHotelsResult_Out_query_Out_dates_u0_Out | None
+    currency: str
+
+class Prv_hilton_HiltonSearchHotelsResult_Out_query_Out_dates_u0_Out(TypedDict):
+    checkIn: str
+    checkOut: str
+
+class Prv_hilton_HiltonHotelCard_Out(TypedDict):
+    ctyhocn: str
+    slug: str
+    name: str
+    brand: str
+    address: str
+    latitude: float | None
+    longitude: float | None
+    distance: Prv_hilton_HiltonHotelCard_Out_distance_u0_Out | None
+    rating: Prv_hilton_HiltonHotelCard_Out_rating_u0_Out | None
+    newToHilton: bool
+    amenities: list[str]
+    fromPrice: Prv_hilton_HiltonMoney_Out | None
+    stayTotal: Prv_hilton_HiltonMoney_Out | None
+    fromPoints: float | None
+    rateLabel: str | None
+    available: bool
+
+class Prv_hilton_HiltonHotelCard_Out_distance_u0_Out(TypedDict):
+    value: float
+    unit: Literal["mi"] | Literal["km"]
+
+class Prv_hilton_HiltonHotelCard_Out_rating_u0_Out(TypedDict):
+    score: float
+    reviewCount: float
+
+class Prv_hilton_HiltonSearchHotelsResult_Out_facets_item_Out(TypedDict):
+    group: Literal["amenities"] | Literal["brands"] | Literal["experiences"]
+    id: str
+    label: str
+    count: float
+
 class Prv_hilton_HiltonDeal_Out(TypedDict):
     id: str
     headline: str
@@ -48462,6 +48691,25 @@ class Prv_hilton_HiltonOfferDetails_Out_inputs_item_Out(TypedDict):
     type: Literal["text"] | Literal["date"] | Literal["select"] | Literal["checkbox"]
     required: bool
 
+class Prv_hilton_HiltonSuggestPlacesArgs_In(TypedDict):
+    query: str
+
+class Prv_hilton_HiltonPlaceSuggestion_Out(TypedDict):
+    id: str
+    label: str
+    kind: Literal["city"] | Literal["region"] | Literal["address"] | Literal["airport"] | Literal["landmark"] | Literal["hotel"]
+    hotel: NotRequired[Prv_hilton_HiltonPlaceSuggestion_Out_hotel_Out]
+    address: Prv_hilton_HiltonPlaceSuggestion_Out_address_Out
+
+class Prv_hilton_HiltonPlaceSuggestion_Out_hotel_Out(TypedDict):
+    ctyhocn: str
+    slug: str | None
+
+class Prv_hilton_HiltonPlaceSuggestion_Out_address_Out(TypedDict):
+    city: str | None
+    state: str | None
+    country: str | None
+
 class Prv_hilton_HiltonCreditCard_Out(TypedDict):
     id: str
     name: str
@@ -48483,6 +48731,69 @@ class Prv_hilton_HiltonCreditCard_Out_annualFee_Out(TypedDict):
 class Prv_hilton_HiltonCreditCard_Out_earning_item_Out(TypedDict):
     rate: str
     on: str
+
+class Prv_hilton_HiltonGetHotelArgs_In(TypedDict):
+    hotel: str
+
+class Prv_hilton_HiltonHotel_Out(TypedDict):
+    ctyhocn: str
+    slug: str
+    name: str
+    brand: str
+    description: str | None
+    address: Prv_hilton_HiltonHotel_Out_address_Out
+    latitude: float | None
+    longitude: float | None
+    phone: str | None
+    email: str | None
+    checkInTime: str | None
+    checkOutTime: str | None
+    rating: Prv_hilton_HiltonHotel_Out_rating_u0_Out | None
+    banners: list[str]
+    amenities: list[Prv_hilton_HiltonHotel_Out_amenities_item_Out]
+    policies: Prv_hilton_HiltonHotel_Out_policies_Out
+    dining: list[Prv_hilton_HiltonHotel_Out_dining_item_Out]
+    images: list[str]
+    rooms: list[Prv_hilton_HiltonHotel_Out_rooms_item_Out]
+
+class Prv_hilton_HiltonHotel_Out_address_Out(TypedDict):
+    line1: str
+    city: str
+    region: str | None
+    postalCode: str | None
+    country: str
+
+class Prv_hilton_HiltonHotel_Out_rating_u0_Out(TypedDict):
+    score: float
+    reviewCount: float
+
+class Prv_hilton_HiltonHotel_Out_amenities_item_Out(TypedDict):
+    group: str
+    items: list[str]
+
+class Prv_hilton_HiltonHotel_Out_policies_Out(TypedDict):
+    pets: str | None
+    parking: list[Prv_hilton_HiltonHotel_Out_policies_Out_parking_item_Out]
+    other: list[Prv_hilton_HiltonHotel_Out_policies_Out_other_item_Out]
+
+class Prv_hilton_HiltonHotel_Out_policies_Out_parking_item_Out(TypedDict):
+    label: str
+    price: Prv_hilton_HiltonMoney_Out | None
+
+class Prv_hilton_HiltonHotel_Out_policies_Out_other_item_Out(TypedDict):
+    label: str
+    text: str
+
+class Prv_hilton_HiltonHotel_Out_dining_item_Out(TypedDict):
+    name: str
+    description: str | None
+
+class Prv_hilton_HiltonHotel_Out_rooms_item_Out(TypedDict):
+    roomTypeCode: str | None
+    name: str
+    features: list[str]
+    maxOccupancy: float | None
+    images: list[str]
 
 class Prv_hilton_HiltonHotelDetailsArgs_In(TypedDict):
     hotelSlug: str
@@ -130140,6 +130451,35 @@ class Prv_doordash(Protocol):
         match count and a `nextCursor` for the next page (up to 30 per page). Read-only.
         """
 
+class Prv_dpd_co_uk(Protocol):
+    """DPD UK's Send portal (parcel courier): UK postcode and address lookup, the countries it
+    delivers to with postcode rules and cheapest prices, and the portal's settings (cut-off,
+    insurance tiers, minimum prices). Creating a shipping basket needs a DPD account and is
+    not built.
+    """
+
+    async def searchAddresses(self, args: Prv_dpd_co_uk_DpdSearchAddressesArgs_In, /) -> Prv_dpd_co_uk_DpdSearchAddressesResult_Out:
+        """Looks up a UK postcode or partial address on DPD's Send portal (its address
+        autocomplete) and returns the matching delivery addresses, each with a `key` for
+        getAddress.
+        """
+
+    async def getAddress(self, args: Prv_dpd_co_uk_DpdGetAddressArgs_In, /) -> Prv_dpd_co_uk_DpdAddress_Out:
+        """Resolves one searchAddresses `key` into DPD's full postal address: property, street,
+        town, county, coordinates and the Royal Mail UDPRN.
+        """
+
+    async def getConfig(self, /) -> Prv_dpd_co_uk_DpdConfig_Out:
+        """Reads DPD Send's site settings: collection cut-off time, label validity, claim window,
+        insurance price tiers, same-day availability and the cheapest domestic and international
+        prices.
+        """
+
+    async def listCountries(self, args: Prv_dpd_co_uk_DpdListCountriesArgs_In, /) -> Prv_dpd_co_uk_DpdListCountriesResult_Out:
+        """Lists the destination countries DPD sends parcels to, with each one's postcode rules, EU
+        status, liability cap and cheapest price. Filter by name or code with `query`.
+        """
+
 class Prv_drafthouse(Protocol):
     """Alamo Drafthouse Cinema movie showtimes — find a theater by name or city, then every
     session for a film and date, with format, screen and sale status.
@@ -138166,6 +138506,24 @@ class Prv_hilton(Protocol):
         applied to the search.
         """
 
+    async def quoteStay(self, args: Prv_hilton_HiltonQuoteStayArgs_In, /) -> Prv_hilton_HiltonStayQuote_Out:
+        """Prices one chosen room and rate plan at a Hilton hotel up to the Customize Your Stay
+        summary and never the payment step: optional services (parking, pets, breakfast; pick
+        with optionalServices ids), room upgrade offer, room charges, taxes, fees, total,
+        cancellation policy and the currencies the site offers. Takes hotel, dates, roomTypeCode
+        and ratePlanCode from getRoomRates.
+        """
+
+    async def searchHotels(self, args: Prv_hilton_HiltonSearchHotelsArgs_In, /) -> Prv_hilton_HiltonSearchHotelsResult_Out:
+        """Searches Hilton hotels around a place (text or a suggestPlaces id) the way hilton.com's
+        "Where to?" search does: every hotel in the place's bounds, nearest first (up to 150),
+        with brand, address, distance, Hilton guest rating, amenities, Points Explorer's lowest
+        points per night, and for dates the lowest nightly price with taxes, the stay total, the
+        rate's name and availability; rooms/guests, special rates (AAA, senior, government,
+        travel agent, points, promo/group/corporate codes), currency, sort and
+        brand/amenity/price/points/experience filters, plus facet counts.
+        """
+
     async def getDeals(self, /) -> list[Prv_hilton_HiltonDeal_Out]:
         """Reads Hilton's currently published offers from its Offers page: headline, description,
         tags and the link to book or read the terms.
@@ -138181,10 +138539,24 @@ class Prv_hilton(Protocol):
         listOffers id or URL.
         """
 
+    async def suggestPlaces(self, args: Prv_hilton_HiltonSuggestPlacesArgs_In, /) -> list[Prv_hilton_HiltonPlaceSuggestion_Out]:
+        """Suggests places for Hilton's "Where to?" box as you type, from hilton.com's own
+        autocomplete: cities, regions, street addresses, airports, landmarks and Hilton hotels
+        (with the ctyhocn getRoomRates and quoteStay take). Browserless.
+        """
+
     async def listCreditCards(self, /) -> list[Prv_hilton_HiltonCreditCard_Out]:
         """Lists every current Hilton Honors American Express card from Hilton's public card page:
         annual fee, welcome and limited-time offer, earning rates, built-in benefits, apply and
         terms links.
+        """
+
+    async def getHotel(self, args: Prv_hilton_HiltonGetHotelArgs_In, /) -> Prv_hilton_HiltonHotel_Out:
+        """Reads one Hilton-family hotel by ctyhocn or hilton.com slug from its own page (no
+        browser): brand, description, address, coordinates, phone, email, check-in/out times,
+        TripAdvisor rating, alert banners, grouped amenities, pets/parking/other policies,
+        restaurants, images and every room type (code, name, features, max occupancy, images).
+        No dates or prices: those are getRoomRates.
         """
 
     async def getHotelDetails(self, args: Prv_hilton_HiltonHotelDetailsArgs_In, /) -> Prv_hilton_HiltonHotelDetails_Out:
@@ -169899,6 +170271,7 @@ class BowmarkProviders(Protocol):
     dominos: Prv_dominos
     donsappliances: Prv_donsappliances
     doordash: Prv_doordash
+    dpd_co_uk: Prv_dpd_co_uk
     drafthouse: Prv_drafthouse
     drive_google: Prv_drive_google
     dropbox: Prv_dropbox

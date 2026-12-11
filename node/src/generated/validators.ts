@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 1956f8a2b68a1bf26926cff2df3391874b082947333e3044f27dfe4269d0e2e8
-// 7222 checked, 20 unchecked.
+// Manifest version: 1519b98072db3c7caeb32ad09f5721a9e7aee857009727cfc304a7def2c85b9e
+// 7230 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "1956f8a2b68a1bf26926cff2df3391874b082947333e3044f27dfe4269d0e2e8",
+  "version": "1519b98072db3c7caeb32ad09f5721a9e7aee857009727cfc304a7def2c85b9e",
   "units": {
     "address_validation": {
       "defs": {
@@ -67186,6 +67186,99 @@ export const VALIDATORS: ValidatorTable = {
         "searchStoreProducts": "c9e49d9d1e463db9"
       }
     },
+    "providers.dpd_co_uk": {
+      "defs": {
+        "DpdGetAddressArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "key",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "countryISO",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "DpdListCountriesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "DpdSearchAddressesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "countryISO",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchAddresses": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DpdSearchAddressesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getAddress": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DpdGetAddressArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getConfig": [],
+        "listCountries": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DpdListCountriesArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchAddresses": "7a138601b51e5e01",
+        "getAddress": "c9252e35e8ce6afd",
+        "getConfig": "c5fd411725ecfc94",
+        "listCountries": "a36e240deb3ede61"
+      }
+    },
     "providers.drafthouse": {
       "defs": {
         "DrafthouseFindTheatersArgs": {
@@ -102531,6 +102624,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "HiltonGetHotelArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "hotel",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "HiltonGetOfferArgs": {
           "k": "object",
           "props": [
@@ -102575,6 +102680,113 @@ export const VALIDATORS: ValidatorTable = {
                 "of": {
                   "k": "string"
                 }
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HiltonQuoteStayArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "hotel",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "dates",
+              "schema": {
+                "k": "object",
+                "props": [
+                  {
+                    "name": "checkIn",
+                    "schema": {
+                      "k": "string"
+                    },
+                    "optional": false
+                  },
+                  {
+                    "name": "checkOut",
+                    "schema": {
+                      "k": "string"
+                    },
+                    "optional": false
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "roomTypeCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "ratePlanCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "rooms",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "ref",
+                  "name": "HiltonRoomGuests"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "currency",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "optionalServices",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "specialRequests",
+              "schema": {
+                "k": "object",
+                "props": [
+                  {
+                    "name": "pet",
+                    "schema": {
+                      "k": "boolean"
+                    },
+                    "optional": true
+                  },
+                  {
+                    "name": "serviceAnimal",
+                    "schema": {
+                      "k": "boolean"
+                    },
+                    "optional": true
+                  },
+                  {
+                    "name": "comments",
+                    "schema": {
+                      "k": "string"
+                    },
+                    "optional": true
+                  }
+                ]
               },
               "optional": true
             }
@@ -102704,6 +102916,206 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "HiltonSearchHotelsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "place",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "dates",
+              "schema": {
+                "k": "object",
+                "props": [
+                  {
+                    "name": "checkIn",
+                    "schema": {
+                      "k": "string"
+                    },
+                    "optional": false
+                  },
+                  {
+                    "name": "checkOut",
+                    "schema": {
+                      "k": "string"
+                    },
+                    "optional": false
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "flexibleDates",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "rooms",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "ref",
+                  "name": "HiltonRoomGuests"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "specialRates",
+              "schema": {
+                "k": "ref",
+                "name": "HiltonSpecialRates"
+              },
+              "optional": true
+            },
+            {
+              "name": "currency",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "distance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "priceLow"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "priceHigh"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "pointsLow"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "pointsHigh"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "rating"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "brand"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "filters",
+              "schema": {
+                "k": "object",
+                "props": [
+                  {
+                    "name": "brands",
+                    "schema": {
+                      "k": "array",
+                      "of": {
+                        "k": "string"
+                      }
+                    },
+                    "optional": true
+                  },
+                  {
+                    "name": "amenities",
+                    "schema": {
+                      "k": "array",
+                      "of": {
+                        "k": "string"
+                      }
+                    },
+                    "optional": true
+                  },
+                  {
+                    "name": "price",
+                    "schema": {
+                      "k": "object",
+                      "props": [
+                        {
+                          "name": "min",
+                          "schema": {
+                            "k": "number"
+                          },
+                          "optional": true
+                        },
+                        {
+                          "name": "max",
+                          "schema": {
+                            "k": "number"
+                          },
+                          "optional": true
+                        }
+                      ]
+                    },
+                    "optional": true
+                  },
+                  {
+                    "name": "maxPoints",
+                    "schema": {
+                      "k": "number"
+                    },
+                    "optional": true
+                  },
+                  {
+                    "name": "experiences",
+                    "schema": {
+                      "k": "array",
+                      "of": {
+                        "k": "union",
+                        "of": [
+                          {
+                            "k": "literal",
+                            "v": "allInclusive"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "beach"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "boutique"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "golf"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "luxury"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "resort"
+                          }
+                        ]
+                      }
+                    },
+                    "optional": true
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
         "HiltonSpecialRates": {
           "k": "object",
           "props": [
@@ -102764,6 +103176,18 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "HiltonSuggestPlacesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
         }
       },
       "functions": {
@@ -102783,6 +103207,26 @@ export const VALIDATORS: ValidatorTable = {
             "schema": {
               "k": "ref",
               "name": "HiltonRoomRatesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "quoteStay": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HiltonQuoteStayArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchHotels": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HiltonSearchHotelsArgs"
             },
             "optional": false
           }
@@ -102808,7 +103252,27 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "suggestPlaces": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HiltonSuggestPlacesArgs"
+            },
+            "optional": false
+          }
+        ],
         "listCreditCards": [],
+        "getHotel": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HiltonGetHotelArgs"
+            },
+            "optional": false
+          }
+        ],
         "getHotelDetails": [
           {
             "name": "args",
@@ -102888,20 +103352,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "e3e031af916c4ce9",
-        "getRoomRates": "1c52820398fa80ca",
-        "getDeals": "cd12493b5932f8dd",
-        "listOffers": "810cb564503831d7",
-        "getOffer": "4bd24be3e197320e",
-        "listCreditCards": "18e0a824b6dadace",
-        "getHotelDetails": "d2870820b76c1aab",
-        "findHotels": "7d1dd802071bddfc",
-        "getHotelReviews": "60bfe072e460025c",
-        "getReservation": "5956f08e0159d774",
-        "getLoyaltyAccount": "7c81497c78986552",
-        "getHonorsPrograms": "0bde2ae5caff3254",
-        "signup": "fb803213a8f193f9",
-        "confirmSignup": "35062e597703c41e"
+        "search": "677c2938762cb57b",
+        "getRoomRates": "e288865181a92257",
+        "quoteStay": "7a487124e1bdb6dd",
+        "searchHotels": "385e509c3723e383",
+        "getDeals": "bbb7e8669a9a5655",
+        "listOffers": "fca3b37a5cdea87d",
+        "getOffer": "1f302e1f9600aa97",
+        "suggestPlaces": "ab774fc5b2742503",
+        "listCreditCards": "c8b5a2573247507d",
+        "getHotel": "0fc3de69deb4d88a",
+        "getHotelDetails": "395d46cb8732e3f6",
+        "findHotels": "25c71da3612a08c7",
+        "getHotelReviews": "fa29248982adcd12",
+        "getReservation": "3136dd7564685a72",
+        "getLoyaltyAccount": "f77a9f758d8ff472",
+        "getHonorsPrograms": "ee126accc9d90906",
+        "signup": "995dc94591aa82db",
+        "confirmSignup": "84afa5860b8d05d3"
       }
     },
     "providers.hipcamp": {
