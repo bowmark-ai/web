@@ -406,7 +406,7 @@ async def run(
     90 seconds. The call still answers within about 80 seconds with ``status: "running"``
     and a ``runId``; collect the rest with ``collect(run_id)``, repeating while it says
     ``running``. ``egress`` is the HTTP body's field: ``"default"``, ``"link"`` or
-    ``"link-first"``.
+    ``"link-first"``, ``"rotating"``.
 
     A NON-string is refused before anything is sent. A callable does not serialize, so
     it reached the server as a missing ``script`` and came back as an envelope telling

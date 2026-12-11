@@ -149,7 +149,8 @@ export interface RunOptions extends ClientOptions {
   /** Where the run's web requests leave from. `"default"` (Bowmark's connection),
    * `"link"` (only a person's Chrome with Bowmark Buddy), `"link-first"`, `"local"` (only
    * this Node process, over a channel `run()` holds open while the run is out) or
-   * `"local-first"` (this process first, Bowmark's connection for what it cannot do).
+   * `"local-first"` (this process first, Bowmark's connection for what it cannot do) or
+   * `"rotating"` (every public request from a new rotating residential IP, per-site throttles lifted).
    * Left out, Bowmark picks. Same as the HTTP body field. `"local"` needs Node 22 or later. */
   egress?: RunEgress;
   /** Only with `egress: "local"` or `"local-first"` (any other egress is refused): the limits
@@ -198,7 +199,7 @@ export interface RunLocalCookie {
 }
 
 /** Every `egress` value `run()` takes. */
-export type RunEgress = "default" | "link" | "link-first" | "local" | "local-first";
+export type RunEgress = "default" | "link" | "link-first" | "local" | "local-first" | "rotating";
 
 /** The run-level fields `postRun` puts in the `/v1/run` body beside `script`. */
 export interface RunBodyFields {
