@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 1519b98072db3c7caeb32ad09f5721a9e7aee857009727cfc304a7def2c85b9e
-// 7230 checked, 20 unchecked.
+// Manifest version: 326d6a8ff46148356d2f89f9b5db7c5581af5e727318afb9b632326b97be9db1
+// 7232 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "1519b98072db3c7caeb32ad09f5721a9e7aee857009727cfc304a7def2c85b9e",
+  "version": "326d6a8ff46148356d2f89f9b5db7c5581af5e727318afb9b632326b97be9db1",
   "units": {
     "address_validation": {
       "defs": {
@@ -11314,6 +11314,47 @@ export const VALIDATORS: ValidatorTable = {
         "requestWaitlistSpot": "ce84e564d8271aa3",
         "getWaitlistStatus": "e59c8cd7d5f2b12b",
         "leaveWaitlist": "e59c8cd7d5f2b12b"
+      }
+    },
+    "providers.adminrules_utah_gov": {
+      "defs": {},
+      "functions": {
+        "getRule": [
+          {
+            "name": "rule",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "offset",
+            "schema": {
+              "k": "number"
+            },
+            "optional": false
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "k": "number"
+            },
+            "optional": false
+          }
+        ],
+        "listRules": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getRule": "6a2ab30bec15dbc3",
+        "listRules": "227d20bf45a2e345"
       }
     },
     "providers.adobe": {

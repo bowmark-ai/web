@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 1519b98072db3c7caeb32ad09f5721a9e7aee857009727cfc304a7def2c85b9e
-# 103 capabilities, 1145 providers, 7230 typed functions, 20 refused.
+# Manifest version: 326d6a8ff46148356d2f89f9b5db7c5581af5e727318afb9b632326b97be9db1
+# 103 capabilities, 1146 providers, 7232 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -5492,6 +5492,35 @@ class Prv_acuityscheduling_AcuityWaitlistResult_Out(TypedDict):
     ownerId: str
     business: str
     waitlist: Any
+
+class Prv_adminrules_utah_gov_AdminrulesUtahRule_Out(TypedDict):
+    rule: str
+    title: str
+    agency: str
+    codeTitle: str
+    status: str
+    effectiveDate: str | None
+    authorityCitations: str | None
+    sourceUrl: str
+    paragraphs: list[str]
+    totalParagraphs: float
+    nextOffset: float | None
+
+class Prv_adminrules_utah_gov_AdminrulesUtahRulePage_Out(TypedDict):
+    results: list[Prv_adminrules_utah_gov_AdminrulesUtahRuleRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_adminrules_utah_gov_AdminrulesUtahRuleRow_Out(TypedDict):
+    rule: str
+    title: str
+    agency: str
+    codeTitle: str
+    effectiveDate: str | None
+    sourceUrl: str
 
 class Prv_adobe_CreativeCloudPlansResult_Out(TypedDict):
     plans: list[Prv_adobe_CreativeCloudPlan_Out]
@@ -117017,6 +117046,25 @@ class Prv_acuityscheduling(Protocol):
         Acuity's waitlist needs no sign-in. Refuses an id Acuity does not know.
         """
 
+class Prv_adminrules_utah_gov(Protocol):
+    """Finds and reads current Utah Administrative Code rules (e.g. R414-70) from the Office of
+    Administrative Rules: rule text in order plus agency, effective date and authority
+    citations.
+    """
+
+    async def getRule(self, rule: str, offset: float, limit: float, /) -> Prv_adminrules_utah_gov_AdminrulesUtahRule_Out:
+        """Reads the current text of one Utah Administrative Code rule from the Office of
+        Administrative Rules, no login. rule is the rule number as the code writes it (e.g.
+        "R414-70", Medicaid durable medical equipment). Returns metadata plus the rule
+        paragraphs in order, paged by offset/limit. THROWS if no current rule has that number.
+        """
+
+    async def listRules(self, query: str, /) -> Prv_adminrules_utah_gov_AdminrulesUtahRulePage_Out:
+        """Finds current Utah Administrative Code rules by free text or rule/title number (e.g.
+        "durable medical", "R414") and returns a page envelope whose results list their rule
+        number, name, agency and effective date. Pass a rule number from the result to getRule.
+        """
+
 class Prv_adobe(Protocol):
     """Adobe Stock, Fonts and Express search, Creative Cloud plans, Acrobat's free PDF tools,
     and Adobe's help center — all reachable logged out.
@@ -169936,6 +169984,7 @@ class BowmarkProviders(Protocol):
     achosahw: Prv_achosahw
     acqualinaresort: Prv_acqualinaresort
     acuityscheduling: Prv_acuityscheduling
+    adminrules_utah_gov: Prv_adminrules_utah_gov
     adobe: Prv_adobe
     adoptapet: Prv_adoptapet
     adorama: Prv_adorama

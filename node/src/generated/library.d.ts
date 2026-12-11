@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 1519b98072db3c7caeb32ad09f5721a9e7aee857009727cfc304a7def2c85b9e
-// 103 capabilities, 1145 providers, 7258 typed functions, 20 refused.
+// Manifest version: 326d6a8ff46148356d2f89f9b5db7c5581af5e727318afb9b632326b97be9db1
+// 103 capabilities, 1146 providers, 7260 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -9304,6 +9304,63 @@ interface AcuityPrice {
      * Acuity's waitlist needs no sign-in. Refuses an id Acuity does not know.
      */
     leaveWaitlist(query: string, waitlistEntryId: string): Promise<AcuityWaitlistResult>;
+  }
+}
+
+declare namespace BowmarkProvider_adminrules_utah_gov {
+  // ── Utah Office of Administrative Rules — the unit's own declarations, verbatim ──
+interface AdminrulesUtahRule {
+  rule: string; // rule number, e.g. "R414-70"
+  title: string; // the rule's own name
+  agency: string;
+  codeTitle: string; // the Utah Administrative Code title, e.g. "Integrated Healthcare"
+  status: string; // e.g. "Current Rule"
+  effectiveDate: string | null; // MM/DD/YYYY
+  authorityCitations: string | null; // the rule's Authorizing / Implemented Law line
+  sourceUrl: string;
+  paragraphs: string[]; // the rule text in order; headings such as "R414-70-2. Definitions." are paragraphs
+  totalParagraphs: number;
+  nextOffset: number | null; // pass back as offset for the next page; null when done
+}
+
+interface AdminrulesUtahRuleRow {
+  rule: string;
+  title: string;
+  agency: string;
+  codeTitle: string;
+  effectiveDate: string | null;
+  sourceUrl: string;
+}
+
+interface AdminrulesUtahRulePage {
+  results: AdminrulesUtahRuleRow[];
+  total: number | null; // matching rules the site found
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[]; // non-empty when results is a partial list; narrow the query
+}
+
+  /**
+   * Finds and reads current Utah Administrative Code rules (e.g. R414-70) from the Office of
+   * Administrative Rules: rule text in order plus agency, effective date and authority
+   * citations.
+   */
+  interface Unit {
+    /**
+     * Reads the current text of one Utah Administrative Code rule from the Office of
+     * Administrative Rules, no login. rule is the rule number as the code writes it (e.g.
+     * "R414-70", Medicaid durable medical equipment). Returns metadata plus the rule paragraphs in
+     * order, paged by offset/limit. THROWS if no current rule has that number.
+     */
+    getRule(rule: string, offset: number, limit: number): Promise<AdminrulesUtahRule>;
+
+    /**
+     * Finds current Utah Administrative Code rules by free text or rule/title number (e.g.
+     * "durable medical", "R414") and returns a page envelope whose results list their rule number,
+     * name, agency and effective date. Pass a rule number from the result to getRule.
+     */
+    listRules(query: string): Promise<AdminrulesUtahRulePage>;
   }
 }
 
@@ -645456,6 +645513,7 @@ interface BowmarkProviders {
   achosahw: BowmarkProvider_achosahw.Unit;
   acqualinaresort: BowmarkProvider_acqualinaresort.Unit;
   acuityscheduling: BowmarkProvider_acuityscheduling.Unit;
+  adminrules_utah_gov: BowmarkProvider_adminrules_utah_gov.Unit;
   adobe: BowmarkProvider_adobe.Unit;
   adoptapet: BowmarkProvider_adoptapet.Unit;
   adorama: BowmarkProvider_adorama.Unit;
