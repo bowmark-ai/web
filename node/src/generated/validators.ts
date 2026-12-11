@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: d63cd9a34507d70c4411bce480165d69440b97e8c6b40f6d3085d1e02e74b09d
-// 7214 checked, 20 unchecked.
+// Manifest version: 1956f8a2b68a1bf26926cff2df3391874b082947333e3044f27dfe4269d0e2e8
+// 7222 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "d63cd9a34507d70c4411bce480165d69440b97e8c6b40f6d3085d1e02e74b09d",
+  "version": "1956f8a2b68a1bf26926cff2df3391874b082947333e3044f27dfe4269d0e2e8",
   "units": {
     "address_validation": {
       "defs": {
@@ -23079,6 +23079,81 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "search": "1230638ef35e750d",
         "getPaper": "5570e2e027c173c6"
+      }
+    },
+    "providers.asendia": {
+      "defs": {
+        "AsendiaSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchContent": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "AsendiaSearchArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getTrackingConfiguration": [],
+        "getBrandedUrlConfig": [
+          {
+            "name": "tenant",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getTranslations": [
+          {
+            "name": "locale",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchContent": "2db23456572374d8",
+        "getTrackingConfiguration": "3a0fd4bca7a00c20",
+        "getBrandedUrlConfig": "f0d18260ec354ce3",
+        "getTranslations": "fa28328fb83fcadb"
       }
     },
     "providers.ashby": {
@@ -102411,6 +102486,25 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.hilton": {
       "defs": {
+        "HiltonDateRange": {
+          "k": "object",
+          "props": [
+            {
+              "name": "checkIn",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "checkOut",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "HiltonFindHotelsArgs": {
           "k": "object",
           "props": [
@@ -102434,6 +102528,18 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": true
+            }
+          ]
+        },
+        "HiltonGetOfferArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "offer",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
             }
           ]
         },
@@ -102500,6 +102606,71 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "HiltonRoomGuests": {
+          "k": "object",
+          "props": [
+            {
+              "name": "adults",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "kids",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "HiltonRoomRatesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "hotel",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "dates",
+              "schema": {
+                "k": "ref",
+                "name": "HiltonDateRange"
+              },
+              "optional": false
+            },
+            {
+              "name": "rooms",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "ref",
+                  "name": "HiltonRoomGuests"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "specialRates",
+              "schema": {
+                "k": "ref",
+                "name": "HiltonSpecialRates"
+              },
+              "optional": true
+            },
+            {
+              "name": "currency",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "HiltonSearchArgs": {
           "k": "object",
           "props": [
@@ -102532,6 +102703,67 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "HiltonSpecialRates": {
+          "k": "object",
+          "props": [
+            {
+              "name": "usePoints",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "travelAgentRate",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "aaaRate",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "seniorRate",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "governmentMilitaryRate",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "promotionCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "groupCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "corporateAccount",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -102541,6 +102773,16 @@ export const VALIDATORS: ValidatorTable = {
             "schema": {
               "k": "ref",
               "name": "HiltonSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getRoomRates": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HiltonRoomRatesArgs"
             },
             "optional": false
           }
@@ -102556,6 +102798,17 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "getOffer": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HiltonGetOfferArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listCreditCards": [],
         "getHotelDetails": [
           {
             "name": "args",
@@ -102635,17 +102888,20 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "a1b1b28c5a23ee4b",
-        "getDeals": "d226abf0239e9ade",
-        "listOffers": "00d0af4fcf100810",
-        "getHotelDetails": "dad2df25eeff0b82",
-        "findHotels": "bfc670c626df487e",
-        "getHotelReviews": "00ffea213ee1462d",
-        "getReservation": "c8124925c73e48c4",
-        "getLoyaltyAccount": "2c293587291d76b5",
-        "getHonorsPrograms": "b90345b5bc2cd78d",
-        "signup": "9ba6b72937219f88",
-        "confirmSignup": "5a5a0fcce35867e6"
+        "search": "e3e031af916c4ce9",
+        "getRoomRates": "1c52820398fa80ca",
+        "getDeals": "cd12493b5932f8dd",
+        "listOffers": "810cb564503831d7",
+        "getOffer": "4bd24be3e197320e",
+        "listCreditCards": "18e0a824b6dadace",
+        "getHotelDetails": "d2870820b76c1aab",
+        "findHotels": "7d1dd802071bddfc",
+        "getHotelReviews": "60bfe072e460025c",
+        "getReservation": "5956f08e0159d774",
+        "getLoyaltyAccount": "7c81497c78986552",
+        "getHonorsPrograms": "0bde2ae5caff3254",
+        "signup": "fb803213a8f193f9",
+        "confirmSignup": "35062e597703c41e"
       }
     },
     "providers.hipcamp": {
@@ -143321,6 +143577,24 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -143380,6 +143654,7 @@ export const VALIDATORS: ValidatorTable = {
         "getInjuryReport": "df64e872366d017b",
         "getGameBroadcasts": "8da3c58000471a28",
         "subscribeToNewsletter": "2714e88557689290",
+        "getAccount": "5746718d731d76e3",
         "signup": "eb04db54cb1fdd6b",
         "confirmSignup": "a83386ce32accc93"
       }

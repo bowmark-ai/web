@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: d63cd9a34507d70c4411bce480165d69440b97e8c6b40f6d3085d1e02e74b09d
-// 103 capabilities, 1143 providers, 7242 typed functions, 20 refused.
+// Manifest version: 1956f8a2b68a1bf26926cff2df3391874b082947333e3044f27dfe4269d0e2e8
+// 103 capabilities, 1144 providers, 7250 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -17456,6 +17456,114 @@ interface arxivSearchResults {
      * without a version) or an arxiv.org/abs or /pdf url. Throws when no paper has that id.
      */
     getPaper(id: string): Promise<arxivPaper>;
+  }
+}
+
+declare namespace BowmarkProvider_asendia {
+  // ── Asendia — the unit's own declarations, verbatim ──
+interface AsendiaSearchHit {
+  id: string;
+  type: string; // BLOG_POST, SITE_PAGE or LISTING_PAGE.
+  title: string;
+  description: string | null; // Plain-text excerpt.
+  url: string;
+  language: string | null;
+  author: string | null;
+  tags: string[];
+  publishedAt: string | null; // ISO 8601.
+  imageUrl: string | null;
+}
+
+interface AsendiaSearchArgs {
+  query: string;
+  limit?: number; // 1-100, default 10.
+  offset?: number; // Rows to skip, default 0.
+}
+
+interface AsendiaSearchResult {
+  query: string;
+  total: number;
+  offset: number;
+  limit: number;
+  results: AsendiaSearchHit[];
+}
+
+interface AsendiaColumn {
+  id: string;
+  label: string; // An i18n key; getTranslations resolves some.
+  hidden: boolean;
+}
+
+interface AsendiaLanguage {
+  label: string;
+  code: string;
+  locale: string; // What getTranslations takes.
+}
+
+interface AsendiaTrackingConfiguration {
+  captchaRequired: boolean; // The portal asks a captcha before tracking a parcel.
+  trackingIdLabel: string | null;
+  statuses: { value: string; name: string }[]; // Parcel statuses in order, e.g. Handed to Asendia → Delivered.
+  columns: AsendiaColumn[];
+  columnOrder: string[];
+  languages: AsendiaLanguage[];
+  containerTracking: boolean;
+}
+
+interface AsendiaBrandedUrlConfig {
+  id: number | null;
+  tenant: string;
+  brandName: string | null;
+  aliasName: string | null;
+  customUrl: string | null;
+  brandUrl: string | null;
+  searchLabel: string | null;
+  buttonLabel: string | null;
+  typography: string | null;
+  backgroundColor: string | null;
+  buttonColor: string | null;
+  logoPath: string | null;
+  translatedLanguages: string[];
+  links: { contact: string | null; legalNotice: string | null; dataProtection: string | null; termsAndConditions: string | null; termsOfUse: string | null; fraudProtection: string | null };
+  updatedAt: string | null;
+}
+
+interface AsendiaTranslations {
+  locale: string;
+  strings: Record<string, unknown>;
+}
+
+  /**
+   * Asendia (asendia.com, uktracking.asendia.com, track.asendia.com), the international parcel
+   * carrier: search asendia.com's pages and blog posts, and read its parcel-tracking portal's
+   * configuration — the tracking statuses, columns, languages and translations, and a branded
+   * portal's settings.
+   */
+  interface Unit {
+    /**
+     * Searches asendia.com's pages, blog posts and listing pages (the site's own HubSpot search)
+     * by keyword; returns title, plain-text excerpt, URL, type, tags and publish date.
+     */
+    searchContent(query: string | AsendiaSearchArgs): Promise<AsendiaSearchResult>;
+
+    /**
+     * Reads Asendia's parcel-tracking portal (track.asendia.com, where uktracking.asendia.com
+     * lands) configuration: the ordered parcel statuses, the tracking table's columns, the
+     * languages offered and whether tracking needs a captcha.
+     */
+    getTrackingConfiguration(): Promise<AsendiaTrackingConfiguration>;
+
+    /**
+     * Reads a branded Asendia tracking portal's settings by its host (default track.asendia.com):
+     * brand name, welcome and button text, colours, logo and the contact, legal and privacy links.
+     */
+    getBrandedUrlConfig(tenant: string): Promise<AsendiaBrandedUrlConfig>;
+
+    /**
+     * Reads the Asendia tracking portal's UI strings (the 'common' i18n namespace) for one locale,
+     * default English.
+     */
+    getTranslations(locale: string): Promise<AsendiaTranslations>;
   }
 }
 
@@ -74146,6 +74254,43 @@ interface HiltonOffersResult {
   warnings: string[];
 }
 
+interface HiltonGetOfferArgs {
+  offer: string; // An id or URL returned by listOffers.
+}
+
+interface HiltonOfferDetails {
+  id: string;
+  title: string;
+  description: string;
+  categories: string[]; // Hilton's own offer chips.
+  brands: string[]; // Brands explicitly published by Hilton; currently empty on the public listing.
+  image: string | null;
+  cta: string;
+  url: string;
+  template: HiltonOfferTemplate;
+  bullets: string[];
+  minLengthOfStay: number | null;
+  validFrom: string | null;
+  validTo: string | null;
+  bookBy: string | null;
+  inputs: { name: string; label: string; type: "text" | "date" | "select" | "checkbox"; required: boolean }[];
+  termsAndConditions: string | null;
+}
+
+interface HiltonCreditCard {
+  id: string; // Stable card key: "honors", "surpass", "aspire" or "business".
+  name: string;
+  issuer: "American Express";
+  kind: "personal" | "business";
+  annualFee: { amount: number; currency: string /* ISO 4217, "USD". */; formatted: string };
+  limitedTimeOffer: string | null; // The headline when Hilton labels the offer Limited Time Offer, else null.
+  welcomeOffer: string | null; // The full welcome-offer sentence: bonus, spend requirement, window and end date.
+  earning: { rate: string /* e.g. "14X". */; on: string }[];
+  builtInBenefits: string[];
+  applyUrl: string;
+  termsUrl: string | null;
+}
+
 interface HiltonHotelDetails {
   slug: string;
   name: string;
@@ -74215,6 +74360,72 @@ interface HiltonLoyaltyAccount {
   upcomingStaysCount: number;
 }
 
+interface HiltonMoney {
+  amount: number;
+  currency: string; // ISO 4217 display currency, e.g. "CAD".
+  formatted: string; // As Hilton shows it, e.g. "$2,260.59".
+}
+
+interface HiltonRoomGuests {
+  adults: number; // Adults in this room, 1-8.
+  kids: number; // Children in this room, 0-8.
+}
+
+interface HiltonSpecialRates {
+  usePoints?: boolean;
+  travelAgentRate?: boolean;
+  aaaRate?: boolean;
+  seniorRate?: boolean;
+  governmentMilitaryRate?: boolean;
+  promotionCode?: string;
+  groupCode?: string; // Not applied: Hilton's rate search has no field for it; the result says so in warnings.
+  corporateAccount?: string; // Not applied: Hilton's rate search has no field for it; the result says so in warnings.
+}
+
+interface HiltonRoomRatesArgs {
+  hotel: string; // The hotel's ctyhocn ("AMSWAWA") or its hilton.com slug ("amswawa-waldorf-astoria-amsterdam", as findHotels returns).
+  dates: HiltonDateRange;
+  rooms?: HiltonRoomGuests[]; // Default one room, 1 adult.
+  specialRates?: HiltonSpecialRates;
+  currency?: string; // ISO 4217 display currency. Default USD.
+}
+
+interface HiltonRatePlan {
+  ratePlanCode: string; // e.g. "RPAPHH"; quoteStay takes it.
+  name: string;
+  description: string | null;
+  refundable: boolean;
+  cancellationPolicy: string | null;
+  membersOnly: boolean;
+  nightly: HiltonMoney | null; // Average nightly room rate before tax.
+  total: HiltonMoney | null; // Whole stay, after taxes and fees.
+  mandatoryCharges: { label: string; amount: HiltonMoney }[];
+  points: number | null;
+  pointsAndMoney: { points: number; cash: HiltonMoney } | null;
+}
+
+interface HiltonRoomRateOffer {
+  roomTypeCode: string; // e.g. "K1"; quoteStay takes it.
+  name: string;
+  bedType: string | null;
+  maxOccupancy: number | null;
+  features: string[];
+  rates: HiltonRatePlan[];
+}
+
+interface HiltonRoomRates {
+  hotel: { ctyhocn: string; name: string };
+  dates: { checkIn: string; checkOut: string };
+  currency: string;
+  rooms: HiltonRoomRateOffer[]; // Empty when Hilton has no room for the dates; warnings carry Hilton's own message.
+  warnings: string[];
+}
+
+interface HiltonDateRange {
+  checkIn: string; // YYYY-MM-DD.
+  checkOut: string; // YYYY-MM-DD, after checkIn.
+}
+
 interface HiltonHotelReviews {
   slug: string;
   source: "TripAdvisor";
@@ -74253,15 +74464,20 @@ interface HiltonReservation {
     /**
      * Searches Hilton's live cash room availability for one property (by its hilton.com URL slug),
      * a date range and adult count — returns the priced room types on offer: name, bed
-     * configuration, features, rate plan, and nightly/total rate. Only Hilton properties served by
-     * the site's `dx-curated-ui` app (Hilton Hotels & Resorts, Waldorf Astoria — confirmed; likely
-     * Conrad too) are supported today; other brands (DoubleTree confirmed) run a second app this
-     * function does not parse yet and throws a clear, distinguishable error rather than a wrong or
-     * empty result. Hampton by Hilton and Embassy Suites have not been measured: if one runs the
-     * second app, the call throws that error, which names the app and says it is not supported
-     * yet. See manifest.json's `reach.why`.
+     * configuration, features, rate plan, and nightly/total rate. Supports Hilton's current
+     * dx-curated2 room cards and the prior dx-curated-ui page. Other property-app families throw a
+     * clear unsupported-app error rather than returning wrong or empty data. See manifest.json's
+     * reach evidence.
      */
     search(args: HiltonSearchArgs): Promise<hiltonRoomOffer[]>;
+
+    /**
+     * Lists every room type at one Hilton hotel for dates and guests, each with its full rate list
+     * as hilton.com shows it: rate plan code and name, description, refundable, members-only,
+     * nightly and total price in the requested currency. Takes a ctyhocn or hotel slug; special
+     * rates (AAA, senior, government, travel agent, promotion code) are applied to the search.
+     */
+    getRoomRates(args: HiltonRoomRatesArgs): Promise<HiltonRoomRates>;
 
     /**
      * Reads Hilton's currently published offers from its Offers page: headline, description, tags
@@ -74274,6 +74490,19 @@ interface HiltonReservation {
      * classified action template; supports category and brand filters.
      */
     listOffers(args?: HiltonListOffersArgs): Promise<HiltonOffersResult>;
+
+    /**
+     * Reads one current Hilton offer's description, bullets, dates, form fields and terms by
+     * listOffers id or URL.
+     */
+    getOffer(args: HiltonGetOfferArgs): Promise<HiltonOfferDetails>;
+
+    /**
+     * Lists every current Hilton Honors American Express card from Hilton's public card page:
+     * annual fee, welcome and limited-time offer, earning rates, built-in benefits, apply and
+     * terms links.
+     */
+    listCreditCards(): Promise<HiltonCreditCard[]>;
 
     /**
      * Reads one Hilton-family property from its public pages (no browser): name, address,
@@ -91910,18 +92139,20 @@ interface LinkedinMemberPostList {
     followMember(input: {member: string, follow?: boolean}, opts?: ConnectionOption): Promise<{ following: boolean }>;
 
     /**
-     * Sends a connection invitation from the caller to a member, with an optional note up to 300
-     * characters. `member` is the numeric profile id a member record's `id` field carries, not the
-     * `/in/<slug>` URL slug. Signed in: acts as the caller's own LinkedIn account; with no saved
-     * sign-in the run pauses and hands back a link where they sign in. Paced per LinkedIn account
-     * across runs to keep the account inside LinkedIn's own limits — 10 requests a minute after a
-     * burst of 5 (each wait randomised 0.5x-1.5x), search result pages capped at 60 in any hour (a
-     * burst of 10) and 100 in any 24 hours, and a reserve of 400 that refills about 17 an hour —
-     * and held 30 minutes after LinkedIn throttles it; a call over the pace waits its turn for as
-     * long as the run has time (start a run of many LinkedIn calls with `maxSeconds`), and throws
-     * LinkedinRateLimited saying when to retry only when its turn comes after the run ends. The
-     * account owner may opt into faster pacing with { pacing: "fast" } as an extra last argument;
-     * ask them first.
+     * Sends a connection invitation from the caller to a member, with an optional note (200
+     * characters on a free account, 300 on Premium). `member` takes a member record's `id` (it
+     * starts "ACoA"; searchMembers and getProfileDetails return it), a profile URL or a
+     * `/in/<slug>` slug. A refusal says why in plain words: already invited or connected, note too
+     * long, or the account's invitation limit. Signed in: acts as the caller's own LinkedIn
+     * account; with no saved sign-in the run pauses and hands back a link where they sign in.
+     * Paced per LinkedIn account across runs to keep the account inside LinkedIn's own limits — 10
+     * requests a minute after a burst of 5 (each wait randomised 0.5x-1.5x), search result pages
+     * capped at 60 in any hour (a burst of 10) and 100 in any 24 hours, and a reserve of 400 that
+     * refills about 17 an hour — and held 30 minutes after LinkedIn throttles it; a call over the
+     * pace waits its turn for as long as the run has time (start a run of many LinkedIn calls with
+     * `maxSeconds`), and throws LinkedinRateLimited saying when to retry only when its turn comes
+     * after the run ends. The account owner may opt into faster pacing with { pacing: "fast" } as
+     * an extra last argument; ask them first.
      */
     sendConnectionRequest(input: {member: string, message?: string}, opts?: ConnectionOption): Promise<{ sent: true }>;
 
@@ -100820,6 +101051,13 @@ interface MlbProspect {
      * MLB.com email updates; this is a write and may require the site's reCAPTCHA check.
      */
     subscribeToNewsletter(args: MlbSubscribeToNewsletterArgs): Promise<MlbNewsletterSubscription>;
+
+    /**
+     * Reads the signed-in caller's MLB account profile (name, email, birthdate, favourite team),
+     * returned raw. An authFunction: the caller signs in; signed out MLB's profile API answers
+     * 401.
+     */
+    getAccount(opts?: ConnectionOption): Promise<unknown>;
 
     /**
      * Makes a NEW MLB account with the person's own email and password, in a session. Pauses with
@@ -645006,6 +645244,7 @@ interface BowmarkProviders {
   artificialanalysis_ai: BowmarkProvider_artificialanalysis_ai.Unit;
   artpix3d: BowmarkProvider_artpix3d.Unit;
   arxiv: BowmarkProvider_arxiv.Unit;
+  asendia: BowmarkProvider_asendia.Unit;
   ashby: BowmarkProvider_ashby.Unit;
   ashleyfurniture: BowmarkProvider_ashleyfurniture.Unit;
   askul: BowmarkProvider_askul.Unit;

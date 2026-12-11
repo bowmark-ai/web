@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: d63cd9a34507d70c4411bce480165d69440b97e8c6b40f6d3085d1e02e74b09d
-# 103 capabilities, 1143 providers, 7214 typed functions, 20 refused.
+# Manifest version: 1956f8a2b68a1bf26926cff2df3391874b082947333e3044f27dfe4269d0e2e8
+# 103 capabilities, 1144 providers, 7222 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -10897,6 +10897,82 @@ class Prv_arxiv_arxivPaper_Out(TypedDict):
     doi: str | None
     absUrl: str
     pdfUrl: str | None
+
+class Prv_asendia_AsendiaSearchArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+
+class Prv_asendia_AsendiaSearchResult_Out(TypedDict):
+    query: str
+    total: float
+    offset: float
+    limit: float
+    results: list[Prv_asendia_AsendiaSearchHit_Out]
+
+class Prv_asendia_AsendiaSearchHit_Out(TypedDict):
+    id: str
+    type: str
+    title: str
+    description: str | None
+    url: str
+    language: str | None
+    author: str | None
+    tags: list[str]
+    publishedAt: str | None
+    imageUrl: str | None
+
+class Prv_asendia_AsendiaTrackingConfiguration_Out(TypedDict):
+    captchaRequired: bool
+    trackingIdLabel: str | None
+    statuses: list[Prv_asendia_AsendiaTrackingConfiguration_Out_statuses_item_Out]
+    columns: list[Prv_asendia_AsendiaColumn_Out]
+    columnOrder: list[str]
+    languages: list[Prv_asendia_AsendiaLanguage_Out]
+    containerTracking: bool
+
+class Prv_asendia_AsendiaTrackingConfiguration_Out_statuses_item_Out(TypedDict):
+    value: str
+    name: str
+
+class Prv_asendia_AsendiaColumn_Out(TypedDict):
+    id: str
+    label: str
+    hidden: bool
+
+class Prv_asendia_AsendiaLanguage_Out(TypedDict):
+    label: str
+    code: str
+    locale: str
+
+class Prv_asendia_AsendiaBrandedUrlConfig_Out(TypedDict):
+    id: float | None
+    tenant: str
+    brandName: str | None
+    aliasName: str | None
+    customUrl: str | None
+    brandUrl: str | None
+    searchLabel: str | None
+    buttonLabel: str | None
+    typography: str | None
+    backgroundColor: str | None
+    buttonColor: str | None
+    logoPath: str | None
+    translatedLanguages: list[str]
+    links: Prv_asendia_AsendiaBrandedUrlConfig_Out_links_Out
+    updatedAt: str | None
+
+class Prv_asendia_AsendiaBrandedUrlConfig_Out_links_Out(TypedDict):
+    contact: str | None
+    legalNotice: str | None
+    dataProtection: str | None
+    termsAndConditions: str | None
+    termsOfUse: str | None
+    fraudProtection: str | None
+
+class Prv_asendia_AsendiaTranslations_Out(TypedDict):
+    locale: str
+    strings: Mapping[str, Any]
 
 class Prv_ashby_AshbyBoard_Out(TypedDict):
     name: str
@@ -48226,6 +48302,80 @@ class Prv_hilton_hiltonRoomOffer_Out(TypedDict):
     nightlyRate: str
     totalRate: str
 
+class Prv_hilton_HiltonRoomRatesArgs_In(TypedDict):
+    hotel: str
+    dates: Prv_hilton_HiltonDateRange_In
+    rooms: NotRequired[Sequence[Prv_hilton_HiltonRoomGuests_In]]
+    specialRates: NotRequired[Prv_hilton_HiltonSpecialRates_In]
+    currency: NotRequired[str]
+
+class Prv_hilton_HiltonDateRange_In(TypedDict):
+    checkIn: str
+    checkOut: str
+
+class Prv_hilton_HiltonRoomGuests_In(TypedDict):
+    adults: float
+    kids: float
+
+class Prv_hilton_HiltonSpecialRates_In(TypedDict):
+    usePoints: NotRequired[bool]
+    travelAgentRate: NotRequired[bool]
+    aaaRate: NotRequired[bool]
+    seniorRate: NotRequired[bool]
+    governmentMilitaryRate: NotRequired[bool]
+    promotionCode: NotRequired[str]
+    groupCode: NotRequired[str]
+    corporateAccount: NotRequired[str]
+
+class Prv_hilton_HiltonRoomRates_Out(TypedDict):
+    hotel: Prv_hilton_HiltonRoomRates_Out_hotel_Out
+    dates: Prv_hilton_HiltonRoomRates_Out_dates_Out
+    currency: str
+    rooms: list[Prv_hilton_HiltonRoomRateOffer_Out]
+    warnings: list[str]
+
+class Prv_hilton_HiltonRoomRates_Out_hotel_Out(TypedDict):
+    ctyhocn: str
+    name: str
+
+class Prv_hilton_HiltonRoomRates_Out_dates_Out(TypedDict):
+    checkIn: str
+    checkOut: str
+
+class Prv_hilton_HiltonRoomRateOffer_Out(TypedDict):
+    roomTypeCode: str
+    name: str
+    bedType: str | None
+    maxOccupancy: float | None
+    features: list[str]
+    rates: list[Prv_hilton_HiltonRatePlan_Out]
+
+class Prv_hilton_HiltonRatePlan_Out(TypedDict):
+    ratePlanCode: str
+    name: str
+    description: str | None
+    refundable: bool
+    cancellationPolicy: str | None
+    membersOnly: bool
+    nightly: Prv_hilton_HiltonMoney_Out | None
+    total: Prv_hilton_HiltonMoney_Out | None
+    mandatoryCharges: list[Prv_hilton_HiltonRatePlan_Out_mandatoryCharges_item_Out]
+    points: float | None
+    pointsAndMoney: Prv_hilton_HiltonRatePlan_Out_pointsAndMoney_u0_Out | None
+
+class Prv_hilton_HiltonMoney_Out(TypedDict):
+    amount: float
+    currency: str
+    formatted: str
+
+class Prv_hilton_HiltonRatePlan_Out_mandatoryCharges_item_Out(TypedDict):
+    label: str
+    amount: Prv_hilton_HiltonMoney_Out
+
+class Prv_hilton_HiltonRatePlan_Out_pointsAndMoney_u0_Out(TypedDict):
+    points: float
+    cash: Prv_hilton_HiltonMoney_Out
+
 class Prv_hilton_HiltonDeal_Out(TypedDict):
     id: str
     headline: str
@@ -48284,6 +48434,55 @@ class Prv_hilton_HiltonOfferTemplate_u6_Out(TypedDict):
 class Prv_hilton_HiltonOfferTemplate_u7_Out(TypedDict):
     kind: Literal["unknown"]
     url: str
+
+class Prv_hilton_HiltonGetOfferArgs_In(TypedDict):
+    offer: str
+
+class Prv_hilton_HiltonOfferDetails_Out(TypedDict):
+    id: str
+    title: str
+    description: str
+    categories: list[str]
+    brands: list[str]
+    image: str | None
+    cta: str
+    url: str
+    template: Prv_hilton_HiltonOfferTemplate_u0_Out | Prv_hilton_HiltonOfferTemplate_u1_Out | Prv_hilton_HiltonOfferTemplate_u2_Out | Prv_hilton_HiltonOfferTemplate_u3_Out | Prv_hilton_HiltonOfferTemplate_u4_Out | Prv_hilton_HiltonOfferTemplate_u5_Out | Prv_hilton_HiltonOfferTemplate_u6_Out | Prv_hilton_HiltonOfferTemplate_u7_Out
+    bullets: list[str]
+    minLengthOfStay: float | None
+    validFrom: str | None
+    validTo: str | None
+    bookBy: str | None
+    inputs: list[Prv_hilton_HiltonOfferDetails_Out_inputs_item_Out]
+    termsAndConditions: str | None
+
+class Prv_hilton_HiltonOfferDetails_Out_inputs_item_Out(TypedDict):
+    name: str
+    label: str
+    type: Literal["text"] | Literal["date"] | Literal["select"] | Literal["checkbox"]
+    required: bool
+
+class Prv_hilton_HiltonCreditCard_Out(TypedDict):
+    id: str
+    name: str
+    issuer: Literal["American Express"]
+    kind: Literal["personal"] | Literal["business"]
+    annualFee: Prv_hilton_HiltonCreditCard_Out_annualFee_Out
+    limitedTimeOffer: str | None
+    welcomeOffer: str | None
+    earning: list[Prv_hilton_HiltonCreditCard_Out_earning_item_Out]
+    builtInBenefits: list[str]
+    applyUrl: str
+    termsUrl: str | None
+
+class Prv_hilton_HiltonCreditCard_Out_annualFee_Out(TypedDict):
+    amount: float
+    currency: str
+    formatted: str
+
+class Prv_hilton_HiltonCreditCard_Out_earning_item_Out(TypedDict):
+    rate: str
+    on: str
 
 class Prv_hilton_HiltonHotelDetailsArgs_In(TypedDict):
     hotelSlug: str
@@ -119133,6 +119332,35 @@ class Prv_arxiv(Protocol):
         without a version) or an arxiv.org/abs or /pdf url. Throws when no paper has that id.
         """
 
+class Prv_asendia(Protocol):
+    """Asendia (asendia.com, uktracking.asendia.com, track.asendia.com), the international
+    parcel carrier: search asendia.com's pages and blog posts, and read its parcel-tracking
+    portal's configuration — the tracking statuses, columns, languages and translations, and
+    a branded portal's settings.
+    """
+
+    async def searchContent(self, query: str | Prv_asendia_AsendiaSearchArgs_In, /) -> Prv_asendia_AsendiaSearchResult_Out:
+        """Searches asendia.com's pages, blog posts and listing pages (the site's own HubSpot
+        search) by keyword; returns title, plain-text excerpt, URL, type, tags and publish date.
+        """
+
+    async def getTrackingConfiguration(self, /) -> Prv_asendia_AsendiaTrackingConfiguration_Out:
+        """Reads Asendia's parcel-tracking portal (track.asendia.com, where uktracking.asendia.com
+        lands) configuration: the ordered parcel statuses, the tracking table's columns, the
+        languages offered and whether tracking needs a captcha.
+        """
+
+    async def getBrandedUrlConfig(self, tenant: str, /) -> Prv_asendia_AsendiaBrandedUrlConfig_Out:
+        """Reads a branded Asendia tracking portal's settings by its host (default
+        track.asendia.com): brand name, welcome and button text, colours, logo and the contact,
+        legal and privacy links.
+        """
+
+    async def getTranslations(self, locale: str, /) -> Prv_asendia_AsendiaTranslations_Out:
+        """Reads the Asendia tracking portal's UI strings (the 'common' i18n namespace) for one
+        locale, default English.
+        """
+
 class Prv_ashby(Protocol):
     """Every listed job on a company's Ashby board (jobs.ashbyhq.com) — title, team, location,
     remote flag and the posted pay range — live off Ashby's own public job-posting API.
@@ -137924,13 +138152,18 @@ class Prv_hilton(Protocol):
     async def search(self, args: Prv_hilton_HiltonSearchArgs_In, /) -> list[Prv_hilton_hiltonRoomOffer_Out]:
         """Searches Hilton's live cash room availability for one property (by its hilton.com URL
         slug), a date range and adult count — returns the priced room types on offer: name, bed
-        configuration, features, rate plan, and nightly/total rate. Only Hilton properties
-        served by the site's `dx-curated-ui` app (Hilton Hotels & Resorts, Waldorf Astoria —
-        confirmed; likely Conrad too) are supported today; other brands (DoubleTree confirmed)
-        run a second app this function does not parse yet and throws a clear, distinguishable
-        error rather than a wrong or empty result. Hampton by Hilton and Embassy Suites have not
-        been measured: if one runs the second app, the call throws that error, which names the
-        app and says it is not supported yet. See manifest.json's `reach.why`.
+        configuration, features, rate plan, and nightly/total rate. Supports Hilton's current
+        dx-curated2 room cards and the prior dx-curated-ui page. Other property-app families
+        throw a clear unsupported-app error rather than returning wrong or empty data. See
+        manifest.json's reach evidence.
+        """
+
+    async def getRoomRates(self, args: Prv_hilton_HiltonRoomRatesArgs_In, /) -> Prv_hilton_HiltonRoomRates_Out:
+        """Lists every room type at one Hilton hotel for dates and guests, each with its full rate
+        list as hilton.com shows it: rate plan code and name, description, refundable,
+        members-only, nightly and total price in the requested currency. Takes a ctyhocn or
+        hotel slug; special rates (AAA, senior, government, travel agent, promotion code) are
+        applied to the search.
         """
 
     async def getDeals(self, /) -> list[Prv_hilton_HiltonDeal_Out]:
@@ -137941,6 +138174,17 @@ class Prv_hilton(Protocol):
     async def listOffers(self, args: Prv_hilton_HiltonListOffersArgs_In | None = None, /) -> Prv_hilton_HiltonOffersResult_Out:
         """Lists Hilton's public Special Offers cards with categories, imagery, call to action and
         a classified action template; supports category and brand filters.
+        """
+
+    async def getOffer(self, args: Prv_hilton_HiltonGetOfferArgs_In, /) -> Prv_hilton_HiltonOfferDetails_Out:
+        """Reads one current Hilton offer's description, bullets, dates, form fields and terms by
+        listOffers id or URL.
+        """
+
+    async def listCreditCards(self, /) -> list[Prv_hilton_HiltonCreditCard_Out]:
+        """Lists every current Hilton Honors American Express card from Hilton's public card page:
+        annual fee, welcome and limited-time offer, earning rates, built-in benefits, apply and
+        terms links.
         """
 
     async def getHotelDetails(self, args: Prv_hilton_HiltonHotelDetailsArgs_In, /) -> Prv_hilton_HiltonHotelDetails_Out:
@@ -143777,18 +144021,20 @@ class Prv_linkedin(Protocol):
         """
 
     async def sendConnectionRequest(self, input: Prv_linkedin_sendConnectionRequest_input_In, opts: ConnectionOption | None = None, /) -> Prv_linkedin_sendConnectionRequest_return_Out:
-        """Sends a connection invitation from the caller to a member, with an optional note up to
-        300 characters. `member` is the numeric profile id a member record's `id` field carries,
-        not the `/in/<slug>` URL slug. Signed in: acts as the caller's own LinkedIn account;
-        with no saved sign-in the run pauses and hands back a link where they sign in. Paced per
-        LinkedIn account across runs to keep the account inside LinkedIn's own limits — 10
-        requests a minute after a burst of 5 (each wait randomised 0.5x-1.5x), search result
-        pages capped at 60 in any hour (a burst of 10) and 100 in any 24 hours, and a reserve of
-        400 that refills about 17 an hour — and held 30 minutes after LinkedIn throttles it; a
-        call over the pace waits its turn for as long as the run has time (start a run of many
-        LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited saying when to retry
-        only when its turn comes after the run ends. The account owner may opt into faster
-        pacing with { pacing: "fast" } as an extra last argument; ask them first.
+        """Sends a connection invitation from the caller to a member, with an optional note (200
+        characters on a free account, 300 on Premium). `member` takes a member record's `id` (it
+        starts "ACoA"; searchMembers and getProfileDetails return it), a profile URL or a
+        `/in/<slug>` slug. A refusal says why in plain words: already invited or connected, note
+        too long, or the account's invitation limit. Signed in: acts as the caller's own
+        LinkedIn account; with no saved sign-in the run pauses and hands back a link where they
+        sign in. Paced per LinkedIn account across runs to keep the account inside LinkedIn's
+        own limits — 10 requests a minute after a burst of 5 (each wait randomised 0.5x-1.5x),
+        search result pages capped at 60 in any hour (a burst of 10) and 100 in any 24 hours,
+        and a reserve of 400 that refills about 17 an hour — and held 30 minutes after LinkedIn
+        throttles it; a call over the pace waits its turn for as long as the run has time (start
+        a run of many LinkedIn calls with `maxSeconds`), and throws LinkedinRateLimited saying
+        when to retry only when its turn comes after the run ends. The account owner may opt
+        into faster pacing with { pacing: "fast" } as an extra last argument; ask them first.
         """
 
     async def withdrawInvitation(self, invitation: str, opts: ConnectionOption | None = None, /) -> Prv_linkedin_withdrawInvitation_return_Out:
@@ -146554,6 +146800,12 @@ class Prv_mlb(Protocol):
     async def subscribeToNewsletter(self, args: Prv_mlb_MlbSubscribeToNewsletterArgs_In, /) -> Prv_mlb_MlbNewsletterSubscription_Out:
         """Subscribes an email address to MLB.com's own newsletter form. The form currently offers
         MLB.com email updates; this is a write and may require the site's reCAPTCHA check.
+        """
+
+    async def getAccount(self, opts: ConnectionOption | None = None, /) -> Any:
+        """Reads the signed-in caller's MLB account profile (name, email, birthdate, favourite
+        team), returned raw. An authFunction: the caller signs in; signed out MLB's profile API
+        answers 401.
         """
 
     async def signup(self, args: Any, /) -> Prv_mlb_signup_return_u0_Out | Prv_mlb_signup_return_u1_Out | Prv_mlb_signup_return_u2_Out | Prv_mlb_signup_return_u3_Out:
@@ -169379,6 +169631,7 @@ class BowmarkProviders(Protocol):
     artificialanalysis_ai: Prv_artificialanalysis_ai
     artpix3d: Prv_artpix3d
     arxiv: Prv_arxiv
+    asendia: Prv_asendia
     ashby: Prv_ashby
     ashleyfurniture: Prv_ashleyfurniture
     askul: Prv_askul
