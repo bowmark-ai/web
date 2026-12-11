@@ -35,7 +35,7 @@ const company = text(input.company);
 const address = text(input.address);
 if (!company || !address)
   throw new Error('input.company and input.address are required, e.g. { "company": "Windy City Gyros", "address": "225 W Pershing Rd", "town": "Chicago", "region": "IL" }');
-const town = text(input.town).toLowerCase();
+const town = ((t) => (t === "la" ? "los angeles" : t))(text(input.town).toLowerCase().replace(/,.*$/, "").trim());
 const STATES = { illinois: "IL", "new york": "NY", california: "CA", washington: "WA", texas: "TX", florida: "FL" };
 const regionRaw = text(input.region);
 const state = (STATES[regionRaw.toLowerCase()] ?? regionRaw).toUpperCase();
@@ -77,7 +77,8 @@ const addrParts = (a) => {
   if (i < 0) return null;
   const range = t[i].match(/^(\d+)(?:-(\d+))?/);
   const lo = parseInt(range[1], 10), hi = range[2] ? parseInt(range[2], 10) : lo;
-  const rest = t.slice(i + 1);
+  // "1425 1/4 W Jefferson": the fraction belongs to the house number, not the street.
+  const rest = t.slice(i + 1 + (/^\d+\/\d+$/.test(t[i + 1] ?? "") ? 1 : 0));
   const dir = DIR.has(rest[0]) ? rest[0][0] : "";
   const r = dir ? rest.slice(1) : rest;
   let street = (r[0] ?? "").replace(/^(\d+)(st|nd|rd|th)$/, "$1");
@@ -221,6 +222,116 @@ if (isNyc && houseNumber) {
   }
 } else step("nyc-restaurant-permits", "skipped", isNyc ? "no house number in the address" : "not in New York City");
 
+// ---- Los Angeles (city): the business tax registration names the registrant -------------
+// Every business in the city registers for its tax account under its LEGAL name, with the trade
+// name as `dba_name`. A sole proprietor's legal name is the person, so a registration under this
+// name at this address whose legal name is a person's names the owner. A company legal name is
+// kept as an entity lead. A legal name that is the business name itself and only LOOKS like a
+// person ("Sacco", "Arko Iris") stays "low" unless it carries an initial or a suffix
+// ("Danny K Bahng", "Warren Haywood II").
+const ENTITY_WORDS = /\b(llc|l\.l\.c|inc|incorporated|corp|corporation|company|co|ltd|lp|llp|pc|apc|pllc|plc|trust|holdings|group|partners|enterprises?|foundation|association|ventures|capital|industries|entertainment|studios|systems|technologies|brands|hospitality|restaurants?|church|ministries|clinic|dds|dmd|md)\b/i;
+const BUSINESS_WORDS = /\b(vending|services?|care|studio|shop|store|market|cafe|caf[eé]|restaurant|grill|kitchen|bar|center|centre|salon|spa|tackle|trees?|laundr\w*|home|homes|auto|repair|cleaning|construction|design|consulting|realty|properties|investments?|food|foods|bakery|deli|pizza|tacos?|thai|sushi|wellness|beauty|grocery|groceries|mart|supply|liquor|coffee|tea|nails?|barber\w*|express|international|global|solutions|management|productions?|media|music|art|arts|fitness|gym|transport\w*|trucking|logistics|the|and|of|&)\b/i;
+const personShape = (n) => {
+  const t = String(n ?? "").trim();
+  if (!t || ENTITY_WORDS.test(t) || BUSINESS_WORDS.test(t) || /\d/.test(t)) return false;
+  const w = t.split(/\s+/);
+  // A possessive ("Noah's", "Ciara's") is a shop name, never a person's legal name.
+  if (w.some((x) => /['\u2019]s$/i.test(x))) return false;
+  return w.length >= 2 && w.length <= 4 && w.every((x) => /^[A-Za-z][A-Za-z'\u2019.-]*$/.test(x));
+};
+// An initial or a generational suffix as its OWN word: "Danny K Bahng", "Warren Haywood II".
+const hasInitialOrSuffix = (n) => String(n ?? "").trim().split(/\s+/).slice(1).some((x) => /^[A-Za-z]\.?$/.test(x) || /^(jr|sr|ii|iii|iv)\.?$/i.test(x));
+const isLaCity = state === "CA" && town === "los angeles";
+let laEntityRegistrant = null;
+if (isLaCity && houseNumber) {
+  try {
+    const where = `upper(street_address) like '${sql(houseNumber)} %${sql(streetWord)}%' AND location_end_date IS NULL`;
+    const url = `https://data.lacity.org/resource/r4uk-afju.json?$select=location_account,business_name,dba_name,street_address,city,zip_code,location_start_date&$where=${encodeURIComponent(where)}&$order=location_start_date DESC&$limit=50`;
+    const page = await bowmark.read.page(url);
+    const body = String(page?.content ?? "").replace(/^```\w*\n?|```\s*$/g, "");
+    const rows = JSON.parse(body.slice(body.indexOf("["), body.lastIndexOf("]") + 1) || "[]");
+    // The registrations include businesses in other cities (Torrance, Gardena): the ZIP, or with no ZIP
+    // the city, has to agree.
+    const inTown = (r) => (zip ? String(r.zip_code ?? "").slice(0, 5) === zip : fold(r.city ?? "") === town);
+    const atAddress = rows.filter((r) => sameAddress(r.street_address, address) && inTown(r));
+    const mine = atAddress.filter((r) => sameName(r.dba_name ?? "", company) || sameName(r.business_name ?? "", company));
+    if (!mine.length) step("la-business-tax", "no-match", `${atAddress.length} open registrations at the address, none under this name`);
+    else {
+      const r = mine[0];
+      const legal = String(r.business_name ?? "").trim();
+      const hasDba = !!r.dba_name && !sameName(r.dba_name, legal);
+      const strongPerson = personShape(legal) && (hasDba || hasInitialOrSuffix(legal));
+      if (personShape(legal)) {
+        step("la-business-tax", "ok", `account ${r.location_account}: registered to ${legal}${hasDba ? ` doing business as ${r.dba_name}` : ""}`);
+        owner = {
+          name: legal,
+          title: "Sole proprietor (city tax registration)",
+          confidence: strongPerson ? "medium" : "low",
+          contactType: "personal",
+          source: `City of Los Angeles business tax registration ${r.location_account}`,
+          flags: strongPerson ? [] : ["name-may-be-business"],
+        };
+      } else {
+        laEntityRegistrant = legal || "an unnamed entity";
+        step("la-business-tax", "entity-only", `account ${r.location_account}: registered to ${legal || "an unnamed entity"}`);
+        if (legal && !sameName(legal, company)) others.push({ kind: "entity", name: legal, title: "Registered business", source: `City of Los Angeles business tax registration ${r.location_account}` });
+      }
+    }
+  } catch (e) {
+    step("la-business-tax", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else step("la-business-tax", "skipped", isLaCity ? "no house number in the address" : "not in the City of Los Angeles");
+
+// ---- Seattle: the business license names its ownership type, legal name and a phone ----------
+// The city's license record says outright whether the business is a sole proprietorship, so its
+// legal name ("CERVINO JON", filed last name first) IS the owner: "high". An LLC or corporation is
+// an entity lead. The license phone is the one the applicant gave the city: "high", unless the same
+// number is on licenses at 3 or more addresses (a chain's or a registered agent's shared line).
+const isSeattle = state === "WA" && town === "seattle";
+if (isSeattle && houseNumber) {
+  try {
+    const soql = (where, select, extra = "") =>
+      bowmark.read
+        .page(`https://data.seattle.gov/resource/wnbq-64tb.json?$select=${select}&$where=${encodeURIComponent(where)}${extra}`)
+        .then((pg) => {
+          const b = String(pg?.content ?? "").replace(/^```\w*\n?|```\s*$/g, "");
+          return JSON.parse(b.slice(b.indexOf("["), b.lastIndexOf("]") + 1) || "[]");
+        });
+    const rows = await soql(
+      `upper(street_address) like '${sql(houseNumber)} %${sql(streetWord)}%'`,
+      "city_account_number,business_legal_name,trade_name,ownership_type,ubi,business_phone,street_address,zip,license_start_date",
+      "&$order=license_start_date DESC&$limit=50",
+    );
+    const atAddress = rows.filter((r) => sameAddress(r.street_address, address) && (!zip || String(r.zip ?? "").slice(0, 5) === zip));
+    const mine = atAddress.filter((r) => sameName(r.trade_name ?? "", company) || sameName(r.business_legal_name ?? "", company));
+    if (!mine.length) step("seattle-licenses", "no-match", `${atAddress.length} licenses at the address, none under this name`);
+    else {
+      const r = mine[0];
+      const legal = String(r.business_legal_name ?? "").trim();
+      const sole = /sole proprietor/i.test(r.ownership_type ?? "");
+      const src = `City of Seattle business license ${r.city_account_number}`;
+      step("seattle-licenses", "ok", `license ${r.city_account_number}: ${r.ownership_type ?? "ownership not stated"}, legal name ${legal}${r.ubi ? `, UBI ${r.ubi}` : ""}`);
+      if (sole && personShape(legal)) {
+        // Filed last name first: "CERVINO JON" -> "JON CERVINO".
+        const w = legal.split(/\s+/);
+        owner = { name: [...w.slice(1), w[0]].join(" "), title: "Sole proprietor", confidence: "high", contactType: "personal", source: src, flags: [] };
+      } else if (sole) {
+        owner = { name: legal, title: "Sole proprietor", confidence: "low", contactType: "personal", source: src, flags: ["name-may-be-business"] };
+      } else if (legal && !sameName(legal, company)) others.push({ kind: "entity", name: legal, title: r.ownership_type ?? "Registered business", source: src });
+      if (validPhone(r.business_phone)) {
+        let shared = false;
+        try {
+          const same = await soql(`business_phone='${sql(phoneDigits(r.business_phone))}'`, "street_address", "&$group=street_address&$limit=10");
+          shared = new Set(same.map((x) => addrKey(x.street_address))).size >= 3;
+        } catch {}
+        pickPhone({ number: phoneDigits(r.business_phone), confidence: shared ? "low" : "high", contactType: sole ? "personal" : "business", source: src, flags: shared ? ["shared-phone"] : [] });
+      }
+    }
+  } catch (e) {
+    step("seattle-licenses", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else step("seattle-licenses", "skipped", isSeattle ? "no house number in the address" : "not in Seattle");
+
 // ---- Every city: its map listing, only when the listing sits at the same address ---------
 try {
   const hits = await bowmark.providers.google_maps.searchPlaces({ query: `${company} ${address} ${input.town ?? ""} ${state}`.trim() });
@@ -331,6 +442,59 @@ if (!owner && state === "NY") {
     step("new-york-dos", "failed", String(e?.message ?? e).slice(0, 160));
   }
 } else if (state === "NY") step("new-york-dos", "skipped", "the city records already named an owner");
-if (!owner && state !== "IL" && state !== "NY") step("state-registry", "skipped", `no registry route for ${state || "this state"} yet`);
+// ---- Los Angeles County: fictitious business name (DBA) filings ----
+// California's state register does not list owners, but a DBA filing names its registrant. Only a
+// filing under THIS name at THIS street number counts: an "Individual" registrant is the person who
+// runs it ("medium"), a company registrant is only a lead (kept in `others`). A same-name filing at
+// another address is another place ("same-name-elsewhere", "low"). A filing over 5 years old has
+// lapsed (California DBAs expire after 5), so it may be a previous owner's.
+const LA_ZIP = /^(90[0-9]|91[0-8]|935)/;
+const isLaCounty = state === "CA" && (town === "los angeles" || LA_ZIP.test(zip));
+if ((!owner || owner.confidence === "low") && isLaCounty) {
+  try {
+    const stem = company.replace(/[^A-Za-z0-9& ]+/g, " ").replace(/\s+/g, " ").trim().toUpperCase().slice(0, 40);
+    const res = await bowmark.providers.la_county_fbn.searchFilings({ businessName: stem, limit: 50 });
+    // An abandonment or withdrawal names the person who gave the name UP: never a lead.
+    const named = (res.filings ?? []).filter((f) => sameName(f.businessName, company) && !/abandon|withdraw/i.test(f.filingType ?? ""));
+    // The filings cover the whole county: the same street number and name in another of its cities is
+    // another place, so the city (or, with no town given, the ZIP) has to agree too.
+    const sameTown = (f) => (town && f.city ? fold(f.city) === town : !zip || !f.zip || String(f.zip).slice(0, 5) === zip);
+    const here = named.filter((f) => f.address && sameAddress(f.address, address) && sameTown(f));
+    if (!here.length) {
+      step("la-county-dba", "no-match", `${named.length} DBA filings under this name, none at this street address`);
+      for (const f of named.filter((x) => /individual/i.test(x.ownerType ?? "") && x.registeredOwner).slice(0, 2))
+        others.push({ kind: "owner", name: f.registeredOwner, title: "DBA registrant", confidence: "low", contactType: "personal", source: `LA County DBA filing ${f.filingNumber} at ${f.address}`, flags: ["same-name-elsewhere"] });
+    } else {
+      here.sort((a, b) => String(b.filedOn ?? "").localeCompare(String(a.filedOn ?? "")));
+      const people = here.filter((f) => /individual/i.test(f.ownerType ?? "") && f.registeredOwner);
+      const companies = here.filter((f) => !/individual/i.test(f.ownerType ?? "") && f.registeredOwner);
+      for (const f of companies.slice(0, 2)) if (!others.some((o) => o.kind === "entity" && sameName(o.name, f.registeredOwner))) others.push({ kind: "entity", name: f.registeredOwner, title: f.ownerType ?? "Registrant", source: `LA County DBA filing ${f.filingNumber}` });
+      const names = [...new Set(people.map((f) => f.registeredOwner.trim().toUpperCase()))];
+      step("la-county-dba", people.length ? "ok" : "entity-only", `${here.length} filing(s) at the address; ${people.length ? `${names.length} individual registrant(s)` : `registrant is ${companies[0]?.registeredOwner ?? "unnamed"}`}`);
+      if (people.length) {
+        if (owner) others.push({ kind: "owner", ...owner });
+        const top = people[0];
+        const filedMs = Date.parse(top.filedOn ?? "");
+        const lapsed = Number.isFinite(filedMs) && Date.now() - filedMs > 5 * 365 * 864e5;
+        // A newer company filing under the name, or a city registration held by a company, means the
+        // business may have been sold or incorporated since: the individual may be the previous owner.
+        const newerCompany = companies.some((f) => String(f.filedOn ?? "") > String(top.filedOn ?? ""));
+        const sold = newerCompany || !!laEntityRegistrant;
+        owner = {
+          name: top.registeredOwner.trim(),
+          title: "DBA registrant",
+          confidence: lapsed || sold ? "low" : "medium",
+          contactType: "personal",
+          source: `Los Angeles County DBA filing ${top.filingNumber}, filed ${top.filedOn ?? "undated"} (${top.businessName})`,
+          flags: [...(names.length > 1 ? ["several-owners"] : []), ...(lapsed ? ["lapsed-filing"] : []), ...(sold ? ["possible-previous-owner"] : [])],
+        };
+        for (const n of names.slice(1)) others.push({ kind: "owner", name: n, title: "DBA registrant", source: owner.source });
+      }
+    }
+  } catch (e) {
+    step("la-county-dba", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else if (isLaCounty) step("la-county-dba", "skipped", "the city records already named an owner");
+if (!owner && state !== "IL" && state !== "NY" && !isLaCounty) step("state-registry", "skipped", `no registry route for ${state || "this state"} yet`);
 
 return { company, address, state, owner, phone, email, others, trace };

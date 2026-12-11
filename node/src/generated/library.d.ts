@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: a26d439b8d152d22ebd2fcc874484fb6ec013153858160fb41dab4b9a220cd64
-// 103 capabilities, 1149 providers, 7271 typed functions, 20 refused.
+// Manifest version: 0cd8426ad971ef8a841fcd09bf98407d23b20790c933386ac8bdfbe504943bde
+// 103 capabilities, 1150 providers, 7273 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -89034,6 +89034,49 @@ interface KwworldwideHubspotFormReference {
   }
 }
 
+declare namespace BowmarkProvider_la_county_fbn {
+  // ── Los Angeles County fictitious business names — the unit's own declarations, verbatim ──
+interface LaFbnFiling {
+  filingNumber: string;
+  filedOn: string | null; // ISO yyyy-mm-dd, null when the row has none
+  filingType: string | null; // "FBN Statement" (new), "FBN Amendment", "FBN Renewal", …
+  ownerType: string | null; // "Individual", "Limited Liability Company", "Corporation", "General Partnership", … as filed. Only "Individual" names a person.
+  businessName: string;
+  address: string | null; // street line as filed, unit included
+  city: string | null;
+  state: string | null;
+  zip: string | null;
+  registeredOwner: string | null; // the filer: a person when ownerType is Individual, else an entity
+}
+
+interface LaFbnSearchArgs {
+  businessName?: string; // Words the business name contains (case-insensitive).
+  ownerName?: string; // Words the filer's name contains.
+  address?: string; // Words the street line contains, e.g. "8011 ROMAINE".
+  city?: string;
+  since?: string; // ISO date: only filings on or after it.
+  limit?: number; // 1-100, default 20; newest first.
+}
+
+interface LaFbnSearchResult {
+  filings: LaFbnFiling[];
+  exceededLimit: boolean; // true when more rows matched than were returned
+  where: string; // the filter that was sent, for the trace
+}
+
+  /**
+   * Look up who filed a Los Angeles County DBA (fictitious business name) for a storefront: the
+   * filer's name, filing date and type; an Individual filer is the owner.
+   */
+  interface Unit {
+    /**
+     * Search Los Angeles County fictitious business name (DBA) filings by business name, filer,
+     * street or city, newest first; an Individual filer is the person who runs the business.
+     */
+    searchFilings(args: LaFbnSearchArgs): Promise<LaFbnSearchResult>;
+  }
+}
+
 declare namespace BowmarkProvider_labcorp {
   // ── Labcorp — the unit's own declarations, verbatim ──
 type LabcorpSiteReadInput = { thing: "availableStores"; where?: LabcorpSiteAvailableStoresWhere; fields?: string[] } | { thing: "categories"; where?: LabcorpSiteCategoriesWhere; fields?: string[] } | { thing: "dynamicBlocks"; where?: LabcorpSiteDynamicBlocksWhere; fields?: string[] } | { thing: "pickupLocations"; where?: LabcorpSitePickupLocationsWhere; fields?: string[] } | { thing: "products"; where?: LabcorpSiteProductsWhere; fields?: string[] } | { thing: "route"; where: LabcorpSiteRouteWhere; fields?: string[] }; // One read: pick a `thing`, give its `where` inputs, list the `fields` you want back. Also reads, the same way (left out here to fit): attributesForm, attributesList, cmsBlocks, cmsPage, compareList, countries, country, currency, customAttributeMetadataV2, getConfigValue, getHostedProUrl, getVaultConfig, productReviewRatingsMetadata, recaptchaFormConfig, recaptchaV3Config, storeConfig, viewMoreFilter.
@@ -168624,6 +168667,14 @@ interface YelpProfileUpdated {
      * own Chrome when Bowmark Buddy is attached.
      */
     updateProfile(args: {displayName?: string, lastName?: string, location?: string, headline?: string, thingsILove?: string, aboutMe?: string}, opts?: ConnectionOption): Promise<YelpProfileUpdated>;
+
+    /**
+     * Changes the signed-in caller's own Yelp profile picture from imageBase64 (JPEG, PNG or GIF,
+     * up to 10 MB). Reads the upload form off their own /profile page and posts the image to it.
+     * Needs the caller signed in to Yelp; runs through their own Chrome when Bowmark Buddy is
+     * attached.
+     */
+    setProfilePhoto(args: {imageBase64: string, contentType?: "image/jpeg" | "image/png" | "image/gif", filename?: string}, opts?: ConnectionOption): Promise<YelpProfileUpdated>;
 
     /**
      * Bookmarks a business (a /biz/ url or alias) into the signed-in caller's own Yelp Bookmarks
@@ -646435,6 +646486,7 @@ interface BowmarkProviders {
   kroger: BowmarkProvider_kroger.Unit;
   kuiu: BowmarkProvider_kuiu.Unit;
   kwworldwide: BowmarkProvider_kwworldwide.Unit;
+  la_county_fbn: BowmarkProvider_la_county_fbn.Unit;
   labcorp: BowmarkProvider_labcorp.Unit;
   landmarkhw_com: BowmarkProvider_landmarkhw_com.Unit;
   landsend: BowmarkProvider_landsend.Unit;

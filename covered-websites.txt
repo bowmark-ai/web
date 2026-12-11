@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 168,673 sites, generated 2026-12-11.
+# Every website Bowmark covers: 168,669 sites, generated 2026-12-11.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -49795,6 +49795,7 @@ arcblock.io	arcblock.io	11
 arccaptain.com	arccaptain.com	14
 arccaptain.de	Arccaptain.de	10
 arcecarry.myshopify.com	Arce Carry	10
+arcgis.com	Los Angeles County fictitious business names	1
 arch-hempco.myshopify.com	New Standard Hemp Company	10
 arch2o.com	Arch2o	4
 archaeological.org	Archaeological Institute of America	6
@@ -64943,7 +64944,6 @@ cicadacompany.myshopify.com	Cicada Company	10
 cicala.it	Cicala	4
 cicana.co	Cicana	4
 cicaracup.myshopify.com	cicara	10
-cicatribem.com.br	cicatribem.com.br	14
 cicatrissim.myshopify.com	CICATRISSIM	10
 cicbeauty.myshopify.com	cic beauty®	10
 ciccio114.myshopify.com	CICCIO	10
@@ -82113,7 +82113,6 @@ fittes.com	Fittes	22
 fittings.co.nz	AN Fittings.co.nz	10
 fitueyes.com	FITUEYES	22
 fitufo.myshopify.com	UFO SPACE	10
-fitwinkel.nl	fitwinkel.nl	14
 fitwithfashion.myshopify.com	FitwithFashion	10
 fitz-rite-product.myshopify.com	Fitz Rite Products	10
 fitzaflorilor.ro	Fitza Florilor	22
@@ -82153,7 +82152,6 @@ fiveoclockshadowclub.myshopify.com	Fiveoclockshadowclub	10
 fiveota.com	fiveOTA	6
 fiverr.com	Fiverr	35
 fiverrpromotion.net	Fiverrpromotion	4
-fivesquareusa.com	fivesquareusa.com	14
 fivestar.co.ke	Fivestar Electronics	6
 fivestaragro.com.pk	Five Star Agro Chemicals	6
 fivestarbathsolutions.com	Five Star Bath Solutions	2
@@ -100097,7 +100095,6 @@ jurevon.com	jurevon.com	14
 jurlique.com	Jurlique US	22
 jus-running.myshopify.com	Jus' Running	10
 jusdelavigne.myshopify.com	JusdelaVigne	10
-juskys.de	juskys.de	14
 jusotw.org	jusotw.org	10
 jussvina.com	JUSSVINA	6
 just-be-a-good-person.myshopify.com	DISCOUNT MICK's HABERDASHERY	10
@@ -133406,7 +133403,6 @@ redcandy.co.uk	redcandy.co.uk	14
 redcapdev.myshopify.com	redcapdev	10
 redcarpetoptics.com	redcarpetoptics.com	14
 redcarpets.com	Redcarpets	4
-redcastheritage.com	redcastheritage.com	16
 redcatracing.com	Redcat Racing	22
 redchief.in	Redchief	22
 redcity-6151.myshopify.com	Redcity	10
@@ -135886,6 +135882,7 @@ roomare.ru	roomare.ru	1
 roomconcepts.com	Room Concepts	6
 roomeditinc.com	Room Edit	6
 roomeo.ie	Roomeo	6
+rooming.co.kr	rooming.co.kr	15
 roomix.ai	roomix.ai	27
 roomsaint.com	roomsaint.com	4
 roomtogrow.co.uk	Roomtogrow	4
@@ -161030,7 +161027,6 @@ velqenopk.site	velqenopk.site	14
 velroq.com	Velroq	9
 velsoft.com	Velsoft	6
 velspices.com.au	velspices.com.au	14
-velthentic.com	velthentic.com	14
 veltlinershop.myshopify.com	Veltlinershop	10
 velurboutique.com	velurboutique	6
 velureinteriors.co.uk	Velure Interiors Limited	6
@@ -167111,7 +167107,7 @@ yellowstoneantlers.com	Yellowstone Antlers	6
 yellowsubtrading.co.za	yellowsubtrading.co.za	16
 yellowtail.shop	Yellow Tail	6
 yellowtec-shop.myshopify.com	Yellowtec Shop	10
-yelp.com	Yelp	21
+yelp.com	Yelp	22
 yeltuor.com.au	yeltuor.com.au	14
 yelzkizi.org	Yelzkizi	4
 yema.com	YEMA Watches Official Store	9

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: a26d439b8d152d22ebd2fcc874484fb6ec013153858160fb41dab4b9a220cd64
-// 7243 checked, 20 unchecked.
+// Manifest version: 0cd8426ad971ef8a841fcd09bf98407d23b20790c933386ac8bdfbe504943bde
+// 7245 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "a26d439b8d152d22ebd2fcc874484fb6ec013153858160fb41dab4b9a220cd64",
+  "version": "0cd8426ad971ef8a841fcd09bf98407d23b20790c933386ac8bdfbe504943bde",
   "units": {
     "address_validation": {
       "defs": {
@@ -124599,6 +124599,72 @@ export const VALIDATORS: ValidatorTable = {
         "findContactForm": "012a44bf26f85fc2"
       }
     },
+    "providers.la_county_fbn": {
+      "defs": {
+        "LaFbnSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "businessName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "ownerName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "address",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "since",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchFilings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LaFbnSearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchFilings": "1a3e4c2780a6fde5"
+      }
+    },
     "providers.labcorp": {
       "defs": {
         "LabcorpSiteAreaInput": {
@@ -242698,6 +242764,68 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "setProfilePhoto": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "imageBase64",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "contentType",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "image/jpeg"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "image/png"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "image/gif"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "filename",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "saveBusiness": [
           {
             "name": "args",
@@ -242818,6 +242946,7 @@ export const VALIDATORS: ValidatorTable = {
         "getCollections": "df22849ebe3492d2",
         "getMessages": "7a1575237db027df",
         "updateProfile": "4c47af548bbb03d6",
+        "setProfilePhoto": "beef1143d72d5ec1",
         "saveBusiness": "c7ea927c650bc958",
         "addToCollection": "dfcf5b32674a5012",
         "getBookmarks": "ebaf9735a91fddbe"

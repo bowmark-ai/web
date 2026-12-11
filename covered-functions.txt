@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 168,673 sites, generated 2026-12-11.
+# Every website Bowmark covers and the functions it has: 168,669 sites, generated 2026-12-11.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1323,6 +1323,7 @@
 = 6ea73f91 aggregate#ef0e36f7 authenticate#544ef628 count#fcb4699d describe_collection#bb96e2bc distinct#97755d02 get#d3291c9a get_learner_profile#1cdb78f0 get_learning_progress#f652a1e3 get_lesson_history#bbcad326 get_recent_activity#4717709d get_search_history#d6bb36bc get_vocabulary#9eac031e get_vocabulary_decks#1cdb78f0 list_collections#1cdb78f0 lookup_dictionary#e83dd28a query#d6f14c16 search_lessons#57c897ea send_email#d5bc9e67
 = 6eaa7910 add_to_watchlist#e145f59f create_folder#988e90d1 create_keyword#199a7691 create_search_filter#a91407c9 create_watchlist#fdc2efec create_workspace#97290e1e delete_folder#cb618938 delete_keyword#e730e1ef delete_search_filter#f55b80f3 delete_watchlist#d4c1dc77 delete_workspace#c4ef69d9 get_company#c49c9cb4 get_conference#4944d491 get_current_user#a6449078 get_document_summary#0e9c6a54 get_event#6b9dfcd3 get_event_summary#6b9dfcd3 get_financials#8ad65c91 get_watchlist#1d549848 list_companies#3144197d list_conferences#a4fb2028 list_documents#b166c493 list_event_types#a6449078 list_events#2b7559c4 list_folders#a6449078 list_gics#a6449078 list_keyword_matches#181aa0f1 list_keywords#a6449078 list_related_companies#c49c9cb4 list_saved_items#91407c95 list_search_filters#a6449078 list_watchlists#a6449078 list_workspaces#f6a74c7c move_saved_items#59ac5f50 read_document#6d20c7ae read_transcript#eef49006 read_workspace#c65ae2e3 remove_from_watchlist#b0d6db58 remove_saved_item#148ad36a rename_folder#f0a75180 rename_watchlist#7bc26be9 save_item#6887a648 search_companies#21d2c97f search_documents#36846c45 tag_company_to_workspace#620694bb untag_company_from_workspace#1ba69e5a update_keyword#d1ccd243 write_workspace#5117ffdc
 = 6eb874fb ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getKitConfigurator get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 priceKitConfiguration searchClosetKits search_catalog#00f04bbe update_cart#e19c1555 update_checkout#7c15eb83
+= 6f0654f9 searchFilings
 = 6f19e9eb discoverEvents getEvent getGuestList
 = 6fa02b6c category_demand#9f2562dd competitor_report#c454b6b3 get_account#a6449078 get_markets#a6449078 search_keywords#fc7c65f6
 = 6fa064c9 compare_pois#c63b09f9 find_nearby#e0921241 get_deals#be3dbe69 get_poi#6de21012 list_categories#cda89ab5 list_features#cda89ab5 list_guides#51223faf list_regions#cda89ab5 search_pois#77da502a
@@ -1530,7 +1531,6 @@
 = 8081f1d2 compare_balance_transfer#36a6d950 get_application_link#7fbba568 search_loan_offers#a7beb5e2
 = 80899fea create_article#dfaa9cb1 create_news#278a1a4d generate_article_art#7cc4df37 get_article#f32eac6c get_catalogue_item#187339f1 get_faq#f32eac6c get_news#f32eac6c hide_comment#606ef6f0 list_articles#24adb7a5 list_catalogue#14ebc4aa list_comments#34598763 list_faq#d69868e9 list_news#413339da merch_sales#0672afef publish_article#c7f01bb6 publish_faq#f32eac6c publish_news#f32eac6c restamp_catalogue#0cb45249 scan_comments#51da5d44 set_article_hero#b93ea1e8 set_catalogue_seo#dfb93593 set_news_hero#e9e9bf30 submit_indexnow#2b327c82 sync_catalogue_seed#cf6acc81 translate_stub#5cc0c408 unhide_comment#878cf9c0 unpublish_article#f32eac6c unpublish_faq#f32eac6c unpublish_news#f32eac6c update_article#1512c640 update_news#30b2960d upload_media#2fdd05fe upsert_catalogue_item#a6c292a6 upsert_faq#061ea697 whoami#7337a1e6
 = 808ad995 query_docs_filesystem_pulze#1c279d62 search_pulze#58af85d0 submit_feedback#7fd329e5
-= 80a602ea addToCollection getBookmarks getBusiness getCollection getCollections getMenu getMessages getOwnProfile getPhotos getQuestions getReservationAvailability getReviews getUser getWaitlist listCategories saveBusiness search searchEvents searchNearby suggest updateProfile
 = 80c58594 addToCart#eb0d2ed6 checkFitment#a90c06a2 createCart#56ac856f find_coolant#4ba14d82 find_oil#11919e0f getCart#bc1b15f4 getDeliveryEstimate#74d20099 getOrderStatus#a7d4b33f getPartAvailability#0595c8b0 listCategories#31f36334 listPaymentMethods#2fb3e1e0 listShippingMethods#611616cb listVehicleOptions#145ed4c9 searchPartsByEngineCode#c0dac526 searchPartsByNumber#5c88875d searchPartsByVehicle#25917b1a setAddress#855852cd setPaymentMethod#f8136000 setShippingMethod#d203dd81 startPayment#8a5203da
 = 80d2100d get_capabilities#a6449078 get_contact_quote#5c7fb4dd get_provider_profile#879d49f2 get_purchase_status#a2fd12b3 get_purchased_contact#f68556e3 get_search_request_status#7c098e16 list_regions#de07f119 list_subjects#577d9468 search_providers#5f8c47db start_contact_purchase#6d8005c0 submit_search_request#cdb60f19
 = 80d49591 get_filter_catalog#daea6ffc get_listing#1311c2ff get_market_stats#1e2252bf get_model_guide#b7cfdaad search_listings#2ddd56ff
@@ -2607,6 +2607,7 @@
 = dc6db482 breed searchBreeds
 = dc7eaa47 search_site#2620c5b2
 = dc9fdbfa create_cart_link#3a02d7c7 get_faq#58a7fb6b get_product#62ef7bbb get_store_policies#d9ad6d33 list_brands#d9ad6d33 list_categories#d9ad6d33 search_products#84cc7e14
+= dca2a9cd addToCollection getBookmarks getBusiness getCollection getCollections getMenu getMessages getOwnProfile getPhotos getQuestions getReservationAvailability getReviews getUser getWaitlist listCategories saveBusiness search searchEvents searchNearby setProfilePhoto suggest updateProfile
 = dca4a890 getTourDepartures listTours
 = dcd0e9ad appwrite_search_docs#1d083309
 = dd1952e5 getJob searchJobs
@@ -52810,6 +52811,7 @@ arcblock.io	5db602a7
 arccaptain.com	4479a458
 arccaptain.de	a9af6443
 arcecarry.myshopify.com	a9af6443
+arcgis.com	6f0654f9
 arch-hempco.myshopify.com	a9af6443
 arch2o.com	05a9bb9e
 archaeological.org	bb34c1bd
@@ -67958,7 +67960,6 @@ cicadacompany.myshopify.com	a9af6443
 cicala.it	05a9bb9e
 cicana.co	05a9bb9e
 cicaracup.myshopify.com	a9af6443
-cicatribem.com.br	4479a458
 cicatrissim.myshopify.com	a9af6443
 cicbeauty.myshopify.com	a9af6443
 ciccio114.myshopify.com	a9af6443
@@ -85128,7 +85129,6 @@ fittes.com	a7746365
 fittings.co.nz	a9af6443
 fitueyes.com	a7746365
 fitufo.myshopify.com	a9af6443
-fitwinkel.nl	4479a458
 fitwithfashion.myshopify.com	a9af6443
 fitz-rite-product.myshopify.com	a9af6443
 fitzaflorilor.ro	a7746365
@@ -85168,7 +85168,6 @@ fiveoclockshadowclub.myshopify.com	a9af6443
 fiveota.com	bb34c1bd
 fiverr.com	0b58b39a
 fiverrpromotion.net	05a9bb9e
-fivesquareusa.com	4479a458
 fivestar.co.ke	bb34c1bd
 fivestaragro.com.pk	bb34c1bd
 fivestarbathsolutions.com	dbaf4c78
@@ -103112,7 +103111,6 @@ jurevon.com	da39a3ee
 jurlique.com	a7746365
 jus-running.myshopify.com	a9af6443
 jusdelavigne.myshopify.com	a9af6443
-juskys.de	4479a458
 jusotw.org	685e74a3
 jussvina.com	bb34c1bd
 just-be-a-good-person.myshopify.com	a9af6443
@@ -136421,7 +136419,6 @@ redcandy.co.uk	4479a458
 redcapdev.myshopify.com	a9af6443
 redcarpetoptics.com	da39a3ee
 redcarpets.com	05a9bb9e
-redcastheritage.com	37007769
 redcatracing.com	a7746365
 redchief.in	a7746365
 redcity-6151.myshopify.com	a9af6443
@@ -138901,6 +138898,7 @@ roomare.ru	6cfb65b7
 roomconcepts.com	bb34c1bd
 roomeditinc.com	bb34c1bd
 roomeo.ie	bb34c1bd
+rooming.co.kr	da39a3ee
 roomix.ai	da39a3ee
 roomsaint.com	3b764bc8
 roomtogrow.co.uk	05a9bb9e
@@ -164045,7 +164043,6 @@ velqenopk.site	da39a3ee
 velroq.com	61e64875
 velsoft.com	bb34c1bd
 velspices.com.au	da39a3ee
-velthentic.com	4479a458
 veltlinershop.myshopify.com	a9af6443
 velurboutique.com	bb34c1bd
 velureinteriors.co.uk	bb34c1bd
@@ -170126,7 +170123,7 @@ yellowstoneantlers.com	bb34c1bd
 yellowsubtrading.co.za	8b50d914
 yellowtail.shop	bb34c1bd
 yellowtec-shop.myshopify.com	a9af6443
-yelp.com	80a602ea
+yelp.com	dca2a9cd
 yeltuor.com.au	da39a3ee
 yelzkizi.org	05a9bb9e
 yema.com	e7b8b954

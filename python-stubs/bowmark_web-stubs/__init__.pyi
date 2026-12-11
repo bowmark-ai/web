@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a26d439b8d152d22ebd2fcc874484fb6ec013153858160fb41dab4b9a220cd64
-# 103 capabilities, 1149 providers, 7243 typed functions, 20 refused.
+# Manifest version: 0cd8426ad971ef8a841fcd09bf98407d23b20790c933386ac8bdfbe504943bde
+# 103 capabilities, 1150 providers, 7245 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -58458,6 +58458,31 @@ class Prv_kwworldwide_KwworldwideHubspotFormReference_Out(TypedDict):
     portalId: str
     guid: str
 
+class Prv_la_county_fbn_LaFbnSearchArgs_In(TypedDict):
+    businessName: NotRequired[str]
+    ownerName: NotRequired[str]
+    address: NotRequired[str]
+    city: NotRequired[str]
+    since: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_la_county_fbn_LaFbnSearchResult_Out(TypedDict):
+    filings: list[Prv_la_county_fbn_LaFbnFiling_Out]
+    exceededLimit: bool
+    where: str
+
+class Prv_la_county_fbn_LaFbnFiling_Out(TypedDict):
+    filingNumber: str
+    filedOn: str | None
+    filingType: str | None
+    ownerType: str | None
+    businessName: str
+    address: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    registeredOwner: str | None
+
 class Prv_labcorp_LabcorpSiteReadInput_u0_In(TypedDict):
     thing: Literal["availableStores"]
     where: NotRequired[Prv_labcorp_LabcorpSiteAvailableStoresWhere_In]
@@ -112184,6 +112209,11 @@ class Prv_yelp_updateProfile_args_In(TypedDict):
 class Prv_yelp_YelpProfileUpdated_Out(TypedDict):
     updated: list[str]
 
+class Prv_yelp_setProfilePhoto_args_In(TypedDict):
+    imageBase64: str
+    contentType: NotRequired[Literal["image/jpeg"] | Literal["image/png"] | Literal["image/gif"]]
+    filename: NotRequired[str]
+
 class Prv_yelp_saveBusiness_args_In(TypedDict):
     business: str
     collectionId: NotRequired[str]
@@ -143151,6 +143181,17 @@ class Prv_kwworldwide(Protocol):
         forms_hubspot_com.getFormDefinition.
         """
 
+class Prv_la_county_fbn(Protocol):
+    """Look up who filed a Los Angeles County DBA (fictitious business name) for a storefront:
+    the filer's name, filing date and type; an Individual filer is the owner.
+    """
+
+    async def searchFilings(self, args: Prv_la_county_fbn_LaFbnSearchArgs_In, /) -> Prv_la_county_fbn_LaFbnSearchResult_Out:
+        """Search Los Angeles County fictitious business name (DBA) filings by business name,
+        filer, street or city, newest first; an Individual filer is the person who runs the
+        business.
+        """
+
 class Prv_labcorp(Protocol):
     """Lab test pricing, PSC location lookup and appointment availability from Labcorp."""
 
@@ -169182,6 +169223,13 @@ class Prv_yelp(Protocol):
         through their own Chrome when Bowmark Buddy is attached.
         """
 
+    async def setProfilePhoto(self, args: Prv_yelp_setProfilePhoto_args_In, opts: ConnectionOption | None = None, /) -> Prv_yelp_YelpProfileUpdated_Out:
+        """Changes the signed-in caller's own Yelp profile picture from imageBase64 (JPEG, PNG or
+        GIF, up to 10 MB). Reads the upload form off their own /profile page and posts the image
+        to it. Needs the caller signed in to Yelp; runs through their own Chrome when Bowmark
+        Buddy is attached.
+        """
+
     async def saveBusiness(self, args: Prv_yelp_saveBusiness_args_In, opts: ConnectionOption | None = None, /) -> Prv_yelp_YelpSaveResult_Out:
         """Bookmarks a business (a /biz/ url or alias) into the signed-in caller's own Yelp
         Bookmarks collection, or into collectionId when given. A private write, at most once per
@@ -170902,6 +170950,7 @@ class BowmarkProviders(Protocol):
     kroger: Prv_kroger
     kuiu: Prv_kuiu
     kwworldwide: Prv_kwworldwide
+    la_county_fbn: Prv_la_county_fbn
     labcorp: Prv_labcorp
     landmarkhw_com: Prv_landmarkhw_com
     landsend: Prv_landsend
