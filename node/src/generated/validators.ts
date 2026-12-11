@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 033c9aa51aa15f2a8480c88fb33becce105d9089fb4ff6a5b4363931b2e10a6e
-// 7254 checked, 20 unchecked.
+// Manifest version: ae85426f8abb76494aa86efe1ba55801d7718e2a3e2f74c32883b394dd975ed9
+// 7258 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "033c9aa51aa15f2a8480c88fb33becce105d9089fb4ff6a5b4363931b2e10a6e",
+  "version": "ae85426f8abb76494aa86efe1ba55801d7718e2a3e2f74c32883b394dd975ed9",
   "units": {
     "address_validation": {
       "defs": {
@@ -148708,6 +148708,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "ListSavedItemsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "ListSectionHeadlinesArgs": {
           "k": "object",
           "props": [
@@ -148913,24 +148925,51 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "listSavedItems": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListSavedItemsArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "listHeadlines": "1b56ac6976cdd454",
-        "listSectionHeadlines": "b6d410efd3537c2e",
-        "getArticle": "afe658f25fadad45",
-        "listLatestStories": "1b56ac6976cdd454",
-        "listVideos": "1b56ac6976cdd454",
-        "listPodcasts": "1b56ac6976cdd454",
-        "getVideo": "e22e3390c7ae14d1",
-        "listSelectDeals": "22aa2c6289c87bb0",
-        "getRecipe": "d0795753afbb3285",
-        "getSlideshow": "0395bcf98069afdc",
-        "getLiveBlog": "b4becee020c1a147",
-        "listSections": "fe76fcff273aed2c",
-        "searchArticles": "6ba1912fe5ae55c7",
-        "listNewsletters": "dc2e533dd30e16f8",
-        "getAuthor": "8269f5318fe71023"
+        "listHeadlines": "2de60486024f757a",
+        "listSectionHeadlines": "46b0a2f8af33e7ea",
+        "getArticle": "1a6e222709727f4a",
+        "listLatestStories": "2de60486024f757a",
+        "listVideos": "2de60486024f757a",
+        "listPodcasts": "2de60486024f757a",
+        "getVideo": "44e4f44c0ad38da0",
+        "listSelectDeals": "a4751fe9345dc989",
+        "getRecipe": "a6ee6e374ae8afa4",
+        "getSlideshow": "943367099ec7e27a",
+        "getLiveBlog": "7e4cd7eaa3f2ad62",
+        "listSections": "b20caf7ada0d762b",
+        "searchArticles": "566198c2f7b84c10",
+        "listNewsletters": "eef3e72cc9f400e1",
+        "getAuthor": "8b0ccaeb44c45898",
+        "listSavedItems": "e8e67bd025ead822"
       }
     },
     "providers.nbcsports": {
@@ -243114,6 +243153,147 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "reactToReview": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "business",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "reviewId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "reaction",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "helpful"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "thanks"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "love"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ohno"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "followUser": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "userId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "messageBusiness": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "business",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "message",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "askQuestion": [
           {
             "name": "args",
@@ -243305,31 +243485,34 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "c08cebd94cf563ca",
-        "getBusiness": "1e6d8c519e747cc2",
-        "searchNearby": "9edef641609252cd",
-        "suggest": "a95e63a28dcbe5dd",
-        "getReviews": "0107c73bd194dee7",
-        "getMenu": "40cbdb4633703b93",
-        "getPhotos": "85c994d1c64273b7",
-        "getQuestions": "8952b6c1bcc58f15",
-        "getUser": "ad5f2b253be531ed",
-        "getCollection": "c37d9caebafa9abe",
-        "getReservationAvailability": "2fe3f422b20b69ce",
-        "getWaitlist": "59e3cf0c03b59a01",
-        "searchEvents": "eb822ab12cbebdcf",
-        "listCategories": "cd20c6c8af3de9b8",
-        "getOwnProfile": "3678ac9b7830f7ed",
-        "getCollections": "c940a0d46b691bf5",
-        "getMessages": "a2f2f950a1f1f9c1",
-        "updateProfile": "1fb9e4fedbe4b9b8",
-        "setProfilePhoto": "9e4714adee78ceb6",
-        "uploadPhoto": "c9914294eeb3430d",
-        "askQuestion": "37940806dbf095a7",
-        "writeReview": "21a4b544f02fcc94",
-        "saveBusiness": "9eb3600841e6440a",
-        "addToCollection": "91aef14b6ba38476",
-        "getBookmarks": "9da0be25bacfc59f"
+        "search": "8cb4906aa024acfb",
+        "getBusiness": "1d34bbb04f02d54f",
+        "searchNearby": "0f524af193dd9fae",
+        "suggest": "834f89c13b72c84f",
+        "getReviews": "4cfa446985c8ee90",
+        "getMenu": "19b371317cc5ff98",
+        "getPhotos": "d5987d59e98c496f",
+        "getQuestions": "a9819fa067322b4e",
+        "getUser": "2385f586802b37bb",
+        "getCollection": "bf6e2b0ce283ed05",
+        "getReservationAvailability": "a570b4574f69c6a3",
+        "getWaitlist": "ab7503f9bb8caae4",
+        "searchEvents": "689622f5b366755f",
+        "listCategories": "89f83e23169ddd7f",
+        "getOwnProfile": "b315ad269156f9e2",
+        "getCollections": "8add5df4dc35e256",
+        "getMessages": "e1b1f7fd95369b66",
+        "updateProfile": "1936b88d76e5692a",
+        "setProfilePhoto": "0067a01ba22826a8",
+        "uploadPhoto": "edbcb4d843d0b090",
+        "reactToReview": "51595a19b8611923",
+        "followUser": "a5405a8c8156a8c6",
+        "messageBusiness": "eda2ed13b334883e",
+        "askQuestion": "b4536cde8d3eb6cd",
+        "writeReview": "30d3d40e408e28c8",
+        "saveBusiness": "e029a2596a0b3426",
+        "addToCollection": "503321f4d5ecd300",
+        "getBookmarks": "27594764f556fcae"
       }
     },
     "providers.yogatreecollective": {

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 033c9aa51aa15f2a8480c88fb33becce105d9089fb4ff6a5b4363931b2e10a6e
-# 103 capabilities, 1151 providers, 7254 typed functions, 20 refused.
+# Manifest version: ae85426f8abb76494aa86efe1ba55801d7718e2a3e2f74c32883b394dd975ed9
+# 103 capabilities, 1151 providers, 7258 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -68856,6 +68856,9 @@ class Prv_nbcnews_Author_Out(TypedDict):
     imageUrl: NotRequired[str]
     links: list[str]
 
+class Prv_nbcnews_ListSavedItemsArgs_In(TypedDict):
+    limit: NotRequired[float]
+
 class Prv_nbcsports_NbcSportsSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -112413,6 +112416,32 @@ class Prv_yelp_YelpPhotoUploaded_Out(TypedDict):
     business: str
     uploaded: Literal[True]
 
+class Prv_yelp_reactToReview_args_In(TypedDict):
+    business: str
+    reviewId: str
+    reaction: NotRequired[Literal["helpful"] | Literal["thanks"] | Literal["love"] | Literal["ohno"]]
+
+class Prv_yelp_YelpReviewReacted_Out(TypedDict):
+    business: str
+    reviewId: str
+    reaction: Literal["helpful"] | Literal["thanks"] | Literal["love"] | Literal["ohno"]
+    reacted: Literal[True]
+
+class Prv_yelp_followUser_args_In(TypedDict):
+    userId: str
+
+class Prv_yelp_YelpUserFollowed_Out(TypedDict):
+    userId: str
+    followed: Literal[True]
+
+class Prv_yelp_messageBusiness_args_In(TypedDict):
+    business: str
+    message: str
+
+class Prv_yelp_YelpBusinessMessaged_Out(TypedDict):
+    business: str
+    sent: Literal[True]
+
 class Prv_yelp_askQuestion_args_In(TypedDict):
     business: str
     question: str
@@ -148777,6 +148806,9 @@ class Prv_nbcnews(Protocol):
     async def getAuthor(self, args: Prv_nbcnews_GetAuthorArgs_In, /) -> Prv_nbcnews_Author_Out:
         """Read an NBC News journalist's page: name, title, bio, photo and profile links."""
 
+    async def listSavedItems(self, args: Prv_nbcnews_ListSavedItemsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_nbcnews_HeadlineList_Out:
+        """List the stories the signed-in reader has saved (needs the caller signed in)."""
+
 class Prv_nbcsports(Protocol):
     """NBC Sports news: search teams, players and stories, list a sport section's latest
     articles, and read an article in full.
@@ -169496,6 +169528,25 @@ class Prv_yelp(Protocol):
         """Adds a photo to a business's gallery from imageBase64 (JPEG, PNG or GIF, up to 10 MB),
         publicly under the signed-in caller's name. Reads the upload form off their own
         add-photos page and posts the image to it. Needs the caller signed in to Yelp; runs
+        through their own Chrome when Bowmark Buddy is attached.
+        """
+
+    async def reactToReview(self, args: Prv_yelp_reactToReview_args_In, opts: ConnectionOption | None = None, /) -> Prv_yelp_YelpReviewReacted_Out:
+        """Marks a review Helpful, Thanks, Love this or Oh no from the signed-in caller's account
+        (reaction: helpful, thanks, love, ohno). Reads the form off the caller's own review page
+        and posts it back. Needs the caller signed in to Yelp; runs through their own Chrome
+        when Bowmark Buddy is attached.
+        """
+
+    async def followUser(self, args: Prv_yelp_followUser_args_In, opts: ConnectionOption | None = None, /) -> Prv_yelp_YelpUserFollowed_Out:
+        """Follows a Yelp member (userId from getUser) from the signed-in caller's account. Reads
+        the follow form off the member's own page and posts it back. Needs the caller signed in
+        to Yelp; runs through their own Chrome when Bowmark Buddy is attached.
+        """
+
+    async def messageBusiness(self, args: Prv_yelp_messageBusiness_args_In, opts: ConnectionOption | None = None, /) -> Prv_yelp_YelpBusinessMessaged_Out:
+        """Sends a message to a business from the signed-in caller's account. Reads the message
+        form off the business page and posts it back. Needs the caller signed in to Yelp; runs
         through their own Chrome when Bowmark Buddy is attached.
         """
 

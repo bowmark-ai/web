@@ -103,11 +103,20 @@ const zip = text(input.postalCode).slice(0, 5);
 let owner = null, phone = null;
 let email = null;
 const others = [];
+// A phone the owner gave a city office (license, permit) outranks a map listing's, which may be a
+// chain's or an old tenant's. When the two disagree the winner is kept but flagged and capped at medium.
+const fromMap = (p) => /^Map listing/.test(p.source ?? "");
 const pickPhone = (p) => {
-  if (!phone || (p.confidence === "high" && phone.confidence !== "high")) {
-    if (phone) others.push({ kind: "phone", ...phone });
-    phone = p;
-  } else others.push({ kind: "phone", ...p });
+  const better = !phone || (fromMap(phone) && !fromMap(p) && p.confidence !== "low") || (fromMap(phone) === fromMap(p) && p.confidence === "high" && phone.confidence !== "high");
+  const [win, lose] = better ? [p, phone] : [phone, p];
+  if (lose) {
+    others.push({ kind: "phone", ...lose });
+    if (win.confidence !== "low" && lose.confidence !== "low" && phoneDigits(win.number) !== phoneDigits(lose.number)) {
+      win.flags = [...new Set([...(win.flags ?? []), "sources-disagree"])];
+      if (win.confidence === "high") win.confidence = "medium";
+    }
+  }
+  phone = win;
 };
 
 // ---- Chicago: inspections -> license -> the city's own list of business owners ---------
