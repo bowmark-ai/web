@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 169,285 sites, generated 2026-12-11.
+# Every website Bowmark covers: 169,294 sites, generated 2026-12-11.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -53185,7 +53185,6 @@ baidyanath.co	Baidyanath Nagpur	22
 baidyanath.co.in	baidyanath.co.in	14
 baidyanath.com	baidyanath.com	14
 baidyanathayurved.com	Baidyanath Ayurved	22
-baiebrassage.fr	baiebrassage.fr	14
 baigstore.pk	Baig Store - Home Décor	6
 baiia.com.au	baiia.com.au	14
 baik-art.myshopify.com	Baik Art	10
@@ -62033,6 +62032,7 @@ capecoralbreeze.com	Capecoralbreeze	4
 capediamonds.co.za	Capediamonds	4
 capefearyachtclub.myshopify.com	Cape Fear Yacht Club	10
 capeflorist.com	Cape Coral Floral Designs	6
+capegardencentre.co.za	capegardencentre.co.za	14
 capegazette.myshopify.com	Cape Gazette	10
 capehornboats.myshopify.com	Cape Horn Boats	10
 capeislandbikes.com	Cape Island Bikes	6
@@ -71765,6 +71765,7 @@ denabooks.com	Denabooks	4
 denalielectronics.com	DENALI Electronics	22
 denalipaint.myshopify.com	Hometown Farm and Supply	10
 denateljee.myshopify.com	Den Ateljee	10
+denavita.com.br	denavita.com.br	14
 denbeste-motorsports.myshopify.com	DenBeste Motorsports	10
 denbighplant.com	Denbigh Plant Services	6
 denca-ibiza-eur.myshopify.com	Denca Ibiza EU	10
@@ -72245,6 +72246,7 @@ devereuxgrace.myshopify.com	Devereux Grace	10
 devernois.com	Devernois	22
 deveserisso.com.br	deveserisso.com.br	4
 devexsystems.com.au	Devex Systems Heating Excellence	6
+devfashions.com	devfashions.com	14
 deviancebydax.com	Deviance by Dax	6
 deviantart.com	DeviantArt	26
 deviatetracking.com	Deviatetracking	4
@@ -72325,6 +72327,7 @@ dexsafe.com	DEXSAFE	6
 dexsport.io	dexsport.io	6
 dexter-and-the-moonrocks.myshopify.com	Dexter and The Moonrocks	10
 dexterity-books.myshopify.com	Dexterity Books	10
+deyac.com.mx	deyac.com.mx	14
 deycart.com	DeyCart	6
 deye.com	Deye	4
 deyga.in	Deyga Organics	22
@@ -74956,6 +74959,7 @@ duftheld.com	duftheld.com	14
 duftundkultur.com	duftundkultur.com	16
 dug-and-bitch.myshopify.com	Dug and Bitch	10
 duga.ma	Duga	4
+dugit.co.il	dugit.co.il	16
 dugongjr.myshopify.com	dugongjr	10
 dugspirits.myshopify.com	DUG Spirits	10
 dugudlabsin.myshopify.com	dugudlabsin	8
@@ -83194,12 +83198,14 @@ fondazionecsc.it	Fondazionecsc	4
 fondazionedriesvannoten.myshopify.com	Fondazione Dries Van Noten	10
 foneexpress.com.au	Fone Express	6
 fonefixhoniton.co.uk	FoneFix Honiton	6
+fonefunshop.com	fonefunshop.com	14
 fonehaus.com.pg	Fone Haus Ltd	6
 fonemeurope.com	Fonem Textile Europe	6
 fonepro.pk	Fonepro	4
 foneslife.myshopify.com	フォーネスライフオンラインマーケット	10
 fonezone.ae	Fonezone.ae	22
 fonezone.com	fonezone.com	14
+fonezone.me	fonezone.me	14
 fonezworld.co.uk	Fonez World. Repair- Unlock - Accessories.	6
 fonfrege.myshopify.com	Fonfrège	10
 fongkim.com.sg	Fong Kim Exhaust System Pte Ltd	4
@@ -90700,6 +90706,7 @@ happyseeds.nl	Happyseeds	4
 happyselling.in	Happy Selling	6
 happyshopperhub.com	HappyShopperHub	6
 happysocks.com	happysocks.com	5
+happystaffyco.com	happystaffyco.com	14
 happystone.pl	Happystone	4
 happystride.co.uk	happystride.co.uk	14
 happystrong.myshopify.com	Happy & Strong	10
@@ -96826,6 +96833,7 @@ intaglaptops.com	Intag Laptop Stores	22
 intakebreathing.com	intakebreathing.com	14
 intapp.com	intapp.com	2
 intatec.co.uk	Intatec	6
+intechopen.com	intechopen.com	1
 integra-cbd-shop.myshopify.com	Integra CBD Shop	10
 integrahris365.com	IntegraHRIS 365	6
 integrain.myshopify.com	Integrain	10
@@ -151647,6 +151655,7 @@ terrorvaultcreepshop.myshopify.com	Creepshop	10
 terry-mcintosh-music.myshopify.com	Terry McIntosh Music	10
 terryaudio.myshopify.com	Terry Audio	10
 terrycartermusicstore.com	Terry Carter Music Store	22
+terrycosta.com	terrycosta.com	14
 terrycycling.com	terrycycling.com	14
 terryjanis.com	The Terry Janis Collection	6
 terryme-boutique.myshopify.com	TerryMe Boutique	10
@@ -156192,7 +156201,7 @@ time-sawyer-merchandise.myshopify.com	Time Sawyer Merchandise	10
 time-to-fix-store.myshopify.com	Time to fix	10
 time.now	time.now	3
 time2padel.com	Time2Padel	22
-time4learning.com	Time4Learning	9
+time4learning.com	Time4Learning	22
 time4sleep.co.uk	Time4Sleep	24
 timeaccess-store.com	Time Access store	24
 timeanddate.com	timeanddate.com	14
@@ -156855,7 +156864,7 @@ tomtoc.com	tomtoc	22
 tomwoodproject.com	tomwoodproject.com	16
 tomwoods.com	Tomwoods	4
 tonaelectronics.al	Tonaelectronics	4
-tonal.com	Tonal	9
+tonal.com	Tonal	22
 tonamikel.myshopify.com	Tonamikel	10
 tonantzimortem.myshopify.com	Faceless nun	10
 tone-info.myshopify.com	Fresh Works	10
@@ -158475,7 +158484,7 @@ trunkclothiers.com	Trunk Clothiers	24
 trunkey.com.au	Trunkey	6
 trunkin-usa.myshopify.com	Trunkin' USA	10
 trupac.mx	trupac.mx	10
-truphaeinc.com	Truphae	9
+truphaeinc.com	Truphae	24
 trupowermotorsports.com	Trüpower Motorsports	6
 truspec.com	Tru-Spec	22
 truspeedperformance.com	TruSpeed Performance LLC	22

@@ -240,8 +240,13 @@ if (isNyc && houseNumber) {
         const same = sodaRows(pg);
         shared = new Set(same.map((r) => addrKey(`${r.building} ${r.street}`))).size >= 3;
       } catch {}
-      step("nyc-restaurant-permits", "ok", `permit ${mine.camis}${shared ? "; its phone is on permits at 3 or more addresses (a chain's shared line)" : ""}`);
-      pickPhone({ number: phoneDigits(mine.phone), confidence: shared ? "low" : "high", contactType: "business", source: `NYC restaurant permit ${mine.camis}`, flags: shared ? ["shared-phone"] : [] });
+      // inspection_date 1900-01-01 is the feed's "not yet inspected" sentinel: an application on file
+      // before opening. The phone is the applicant's own (who may be an expediter, not the owner),
+      // so it is kept, flagged, and never read as an inspection date.
+      const preOpening = /^1900-01-01/.test(String(mine.inspection_date ?? ""));
+      const flags = [...(shared ? ["shared-phone"] : []), ...(preOpening ? ["pre-opening"] : [])];
+      step("nyc-restaurant-permits", "ok", `permit ${mine.camis}${preOpening ? " (not yet inspected: a pre-opening application)" : ""}${shared ? "; its phone is on permits at 3 or more addresses (a chain's shared line)" : ""}`);
+      pickPhone({ number: phoneDigits(mine.phone), confidence: shared ? "low" : "high", contactType: "business", source: `NYC restaurant permit ${mine.camis}`, flags });
     }
   } catch (e) {
     step("nyc-restaurant-permits", "failed", String(e?.message ?? e).slice(0, 160));
@@ -620,5 +625,38 @@ if (!owner && SOS_OPEN_DATA[state]) {
   }
 }
 if (!owner && !["IL", "NY", "CT", "CO", "OR"].includes(state) && !isLaCounty) step("state-registry", "skipped", `no registry route for ${state || "this state"} yet`);
+
+// ---- identity graph: one person across sources, conflicts kept visible ---------------------
+// The sources each name people on their own. Here the evidence is combined by rule, with no new
+// lookup and no fuzzy match: the same person (same name words, either order, initials and suffixes
+// ignored) named by a SECOND source corroborates the answer (low becomes medium); a DIFFERENT person
+// in an explicit control role from another source is a conflict (flagged, high capped at medium).
+// A candidate flagged as a trap (previous tenant, same name elsewhere, another address) never counts.
+{
+  const SUFFIX = new Set(["jr", "sr", "ii", "iii", "iv", "md", "dds"]);
+  const personKey = (n) => String(n ?? "").toLowerCase().replace(/[^a-z ]+/g, " ").split(/\s+/).filter((w) => w.length > 1 && !SUFFIX.has(w)).sort().join(" ");
+  const TRAP = new Set(["previous-tenant", "same-name-elsewhere", "address-not-this-business", "name-may-be-business"]);
+  const CONTROL = /^(owner|manager|member|president|sole proprietor|principal|partner|ceo|managing member|director)/i;
+  if (owner) {
+    const ownerKey = personKey(owner.name);
+    const sameSource = (c) => c.source && c.source === owner.source;
+    const usable = others.filter((c) => (c.kind === "owner" || c.kind === "person") && c.name && !sameSource(c) && !(c.flags ?? []).some((f) => TRAP.has(f)));
+    const same = usable.filter((c) => ownerKey && personKey(c.name) === ownerKey);
+    const rival = usable.filter((c) => personKey(c.name) && personKey(c.name) !== ownerKey && CONTROL.test(c.title ?? ""));
+    const flags = new Set(owner.flags ?? []);
+    if (same.length && !(owner.flags ?? []).some((f) => TRAP.has(f))) {
+      flags.add("corroborated");
+      if (owner.confidence === "low") owner.confidence = "medium";
+      owner.alsoNamedBy = [...new Set(same.map((c) => c.source))].sort();
+    }
+    if (rival.length) {
+      flags.add("conflicting-owners");
+      if (owner.confidence === "high") owner.confidence = "medium";
+      owner.conflictsWith = [...new Set(rival.map((c) => `${c.name} (${c.title}; ${c.source})`))].sort();
+    }
+    owner.flags = [...flags];
+    if (same.length || rival.length) step("identity-graph", "ok", `${same.length} source(s) agree with the owner, ${rival.length} name a different person in a control role`);
+  }
+}
 
 return { company, address, state, owner, phone, email, others, trace };

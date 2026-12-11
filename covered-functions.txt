@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 169,285 sites, generated 2026-12-11.
+# Every website Bowmark covers and the functions it has: 169,294 sites, generated 2026-12-11.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -56198,7 +56198,6 @@ baidyanath.co	61e64875
 baidyanath.co.in	da39a3ee
 baidyanath.com	da39a3ee
 baidyanathayurved.com	61e64875
-baiebrassage.fr	da39a3ee
 baigstore.pk	bb34c1bd
 baiia.com.au	da39a3ee
 baik-art.myshopify.com	a9af6443
@@ -65046,6 +65045,7 @@ capecoralbreeze.com	05a9bb9e
 capediamonds.co.za	05a9bb9e
 capefearyachtclub.myshopify.com	a9af6443
 capeflorist.com	bb34c1bd
+capegardencentre.co.za	8b50d914
 capegazette.myshopify.com	a9af6443
 capehornboats.myshopify.com	a9af6443
 capeislandbikes.com	bb34c1bd
@@ -74778,6 +74778,7 @@ denabooks.com	05a9bb9e
 denalielectronics.com	a7746365
 denalipaint.myshopify.com	a9af6443
 denateljee.myshopify.com	a9af6443
+denavita.com.br	da39a3ee
 denbeste-motorsports.myshopify.com	a9af6443
 denbighplant.com	bb34c1bd
 denca-ibiza-eur.myshopify.com	a9af6443
@@ -75258,6 +75259,7 @@ devereuxgrace.myshopify.com	a9af6443
 devernois.com	61e64875
 deveserisso.com.br	45132c24
 devexsystems.com.au	bb34c1bd
+devfashions.com	4479a458
 deviancebydax.com	bb34c1bd
 deviantart.com	9c1e7d6a
 deviatetracking.com	05a9bb9e
@@ -75338,6 +75340,7 @@ dexsafe.com	bb34c1bd
 dexsport.io	fed0751d
 dexter-and-the-moonrocks.myshopify.com	a9af6443
 dexterity-books.myshopify.com	a9af6443
+deyac.com.mx	4479a458
 deycart.com	bb34c1bd
 deye.com	05a9bb9e
 deyga.in	a7746365
@@ -77969,6 +77972,7 @@ duftheld.com	da39a3ee
 duftundkultur.com	37007769
 dug-and-bitch.myshopify.com	a9af6443
 duga.ma	05a9bb9e
+dugit.co.il	37007769
 dugongjr.myshopify.com	a9af6443
 dugspirits.myshopify.com	a9af6443
 dugudlabsin.myshopify.com	61e64875
@@ -86207,12 +86211,14 @@ fondazionecsc.it	05a9bb9e
 fondazionedriesvannoten.myshopify.com	a9af6443
 foneexpress.com.au	bb34c1bd
 fonefixhoniton.co.uk	bb34c1bd
+fonefunshop.com	da39a3ee
 fonehaus.com.pg	bb34c1bd
 fonemeurope.com	bb34c1bd
 fonepro.pk	05a9bb9e
 foneslife.myshopify.com	a9af6443
 fonezone.ae	a7746365
 fonezone.com	4479a458
+fonezone.me	4479a458
 fonezworld.co.uk	bb34c1bd
 fonfrege.myshopify.com	a9af6443
 fongkim.com.sg	05a9bb9e
@@ -93713,6 +93719,7 @@ happyseeds.nl	05a9bb9e
 happyselling.in	bb34c1bd
 happyshopperhub.com	bb34c1bd
 happysocks.com	7c2c9b08
+happystaffyco.com	4479a458
 happystone.pl	05a9bb9e
 happystride.co.uk	da39a3ee
 happystrong.myshopify.com	a9af6443
@@ -99839,6 +99846,7 @@ intaglaptops.com	a7746365
 intakebreathing.com	4479a458
 intapp.com	ff83d348
 intatec.co.uk	bb34c1bd
+intechopen.com	da39a3ee
 integra-cbd-shop.myshopify.com	a9af6443
 integrahris365.com	bb34c1bd
 integrain.myshopify.com	a9af6443
@@ -154660,6 +154668,7 @@ terrorvaultcreepshop.myshopify.com	a9af6443
 terry-mcintosh-music.myshopify.com	a9af6443
 terryaudio.myshopify.com	a9af6443
 terrycartermusicstore.com	a7746365
+terrycosta.com	4479a458
 terrycycling.com	da39a3ee
 terryjanis.com	bb34c1bd
 terryme-boutique.myshopify.com	a9af6443
