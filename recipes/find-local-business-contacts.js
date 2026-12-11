@@ -43,6 +43,25 @@ const state = (STATES[regionRaw.toLowerCase()] ?? regionRaw).toUpperCase();
 const trace = [];
 const step = (source, status, why) => trace.push({ source, status, why });
 
+// ---- source sentinel: a public feed that changes shape fails CLOSED -----------------------
+// Socrata answers a renamed or dropped column with an error OBJECT, not a list; parsing that as "no
+// rows" would read as "no such business" for every lookup, silently. So a body that is not a list
+// throws, and `need` names the columns every record carries (the name and address ones): rows with
+// none of them mean the schema moved. The route's step then reads "failed", never "no-match".
+const sodaRows = (page, need = []) => {
+  const b = String(page?.content ?? "").replace(/^```\w*\n?|```\s*$/g, "").trim();
+  if (b.startsWith("{")) {
+    let msg = "";
+    try { msg = String(JSON.parse(b).message ?? "").slice(0, 100); } catch { /* not JSON */ }
+    throw new Error(`source returned an error, not rows${msg ? `: ${msg}` : ""}`);
+  }
+  const rows = JSON.parse(b.slice(b.indexOf("["), b.lastIndexOf("]") + 1) || "[]");
+  if (!Array.isArray(rows)) throw new Error("source did not return a list of rows");
+  const gone = rows.length ? need.filter((c) => !rows.some((r) => r && r[c] != null)) : [];
+  if (gone.length) throw new Error(`source schema changed: no row carries ${gone.join(", ")}`);
+  return rows;
+};
+
 // ---- matching helpers -------------------------------------------------------------------
 const STOP = new Set(["inc", "llc", "corp", "corporation", "co", "company", "ltd", "the", "and", "of", "restaurant", "dba"]);
 const fold = (s) =>
@@ -206,8 +225,7 @@ if (isNyc && houseNumber) {
     if (BOROUGHS[town]) where.push(`boro='${BOROUGHS[town]}'`);
     const url = `https://data.cityofnewyork.us/resource/43nn-pn8j.json?$select=camis,dba,building,street,phone,inspection_date&$where=${encodeURIComponent(where.join(" AND "))}&$limit=200`;
     const page = await bowmark.read.page(url);
-    const body = String(page?.content ?? "").replace(/^```\w*\n?|```\s*$/g, "");
-    const rows = JSON.parse(body.slice(body.indexOf("["), body.lastIndexOf("]") + 1) || "[]");
+    const rows = sodaRows(page, ["dba", "building", "street"]);
     const atAddress = rows.filter((r) => sameAddress(`${r.building} ${r.street}`, address));
     const mine = atAddress.filter((r) => sameName(r.dba, company)).sort((a, b) => String(b.inspection_date).localeCompare(String(a.inspection_date)))[0];
     if (!mine) step("nyc-restaurant-permits", "no-match", `${atAddress.length} records at the address, none under this name`);
@@ -219,8 +237,7 @@ if (isNyc && houseNumber) {
       try {
         const u = `https://data.cityofnewyork.us/resource/43nn-pn8j.json?$select=building,street&$where=${encodeURIComponent(`phone='${phoneDigits(mine.phone)}'`)}&$group=building,street&$limit=10`;
         const pg = await bowmark.read.page(u);
-        const b = String(pg?.content ?? "").replace(/^```\w*\n?|```\s*$/g, "");
-        const same = JSON.parse(b.slice(b.indexOf("["), b.lastIndexOf("]") + 1) || "[]");
+        const same = sodaRows(pg);
         shared = new Set(same.map((r) => addrKey(`${r.building} ${r.street}`))).size >= 3;
       } catch {}
       step("nyc-restaurant-permits", "ok", `permit ${mine.camis}${shared ? "; its phone is on permits at 3 or more addresses (a chain's shared line)" : ""}`);
@@ -257,8 +274,7 @@ if (isLaCity && houseNumber) {
     const where = `upper(street_address) like '${sql(houseNumber)} %${sql(streetWord)}%' AND location_end_date IS NULL`;
     const url = `https://data.lacity.org/resource/r4uk-afju.json?$select=location_account,business_name,dba_name,street_address,city,zip_code,location_start_date&$where=${encodeURIComponent(where)}&$order=location_start_date DESC&$limit=50`;
     const page = await bowmark.read.page(url);
-    const body = String(page?.content ?? "").replace(/^```\w*\n?|```\s*$/g, "");
-    const rows = JSON.parse(body.slice(body.indexOf("["), body.lastIndexOf("]") + 1) || "[]");
+    const rows = sodaRows(page, ["street_address"]);
     // The registrations include businesses in other cities (Torrance, Gardena): the ZIP, or with no ZIP
     // the city, has to agree.
     const inTown = (r) => (zip ? String(r.zip_code ?? "").slice(0, 5) === zip : fold(r.city ?? "") === town);
@@ -302,10 +318,7 @@ if (isSeattle && houseNumber) {
     const soql = (where, select, extra = "") =>
       bowmark.read
         .page(`https://data.seattle.gov/resource/wnbq-64tb.json?$select=${select}&$where=${encodeURIComponent(where)}${extra}`)
-        .then((pg) => {
-          const b = String(pg?.content ?? "").replace(/^```\w*\n?|```\s*$/g, "");
-          return JSON.parse(b.slice(b.indexOf("["), b.lastIndexOf("]") + 1) || "[]");
-        });
+        .then((pg) => sodaRows(pg));
     const rows = await soql(
       `upper(street_address) like '${sql(houseNumber)} %${sql(streetWord)}%'`,
       "city_account_number,business_legal_name,trade_name,ownership_type,ubi,business_phone,street_address,zip,license_start_date",
@@ -514,10 +527,7 @@ if (state === "CT") {
     const soqlCt = (id, where, order = "", limit = 20) =>
       bowmark.read
         .page(`https://data.ct.gov/resource/${id}.json?$where=${encodeURIComponent(where)}${order ? `&$order=${encodeURIComponent(order)}` : ""}&$limit=${limit}`)
-        .then((pg) => {
-          const b = String(pg?.content ?? "").replace(/^```\w*\n?|```\s*$/g, "");
-          return JSON.parse(b.slice(b.indexOf("["), b.lastIndexOf("]") + 1) || "[]");
-        });
+        .then((pg) => sodaRows(pg));
     // The register keeps the filer's punctuation ("Amy Roberts, NP", "Salgado's"), so match on the first
     // word only (newest first), then let sameName decide.
     const first = company.replace(/^the\s+/i, "").split(/[\s,.'"\u2019]+/)[0].toUpperCase();
@@ -565,10 +575,7 @@ if (!owner && SOS_OPEN_DATA[state]) {
     const q = (where, order, limit) =>
       bowmark.read
         .page(`https://${reg.host}/resource/${reg.id}.json?$where=${encodeURIComponent(where)}&$order=${encodeURIComponent(order)}&$limit=${limit}`)
-        .then((pg) => {
-          const b = String(pg?.content ?? "").replace(/^```\w*\n?|```\s*$/g, "");
-          return JSON.parse(b.slice(b.indexOf("["), b.lastIndexOf("]") + 1) || "[]");
-        });
+        .then((pg) => sodaRows(pg));
     const first = company.replace(/^the\s+/i, "").split(/[\s,.'"\u2019]+/)[0].toUpperCase();
     const since = new Date(Date.now() - 800 * 864e5).toISOString().slice(0, 10);
     const nameCol = state === "CO" ? "entityname" : "business_name";

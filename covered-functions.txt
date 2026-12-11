@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 169,308 sites, generated 2026-12-11.
+# Every website Bowmark covers and the functions it has: 169,306 sites, generated 2026-12-11.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -70288,7 +70288,6 @@ consuelastyle.com	e7b8b954
 consuladodorock.com.br	e7b8b954
 consulpav.com	bb34c1bd
 consultaie.com.br	685e74a3
-consultant.net.ua	da39a3ee
 consultcompliance.com	bb34c1bd
 consultdranderson.com	bb34c1bd
 consultnet.com	47779b34
@@ -90400,7 +90399,6 @@ globalsoulpantry.myshopify.com	a9af6443
 globalstonesindia.com	bb34c1bd
 globalstudiogallery.com	bb34c1bd
 globalsurgicals.in	a7746365
-globalswanky.com	da39a3ee
 globaltechferreiro.com	05a9bb9e
 globaltechuae.com	bb34c1bd
 globaltecspro.com	05a9bb9e

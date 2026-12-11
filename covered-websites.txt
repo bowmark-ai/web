@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 169,308 sites, generated 2026-12-11.
+# Every website Bowmark covers: 169,306 sites, generated 2026-12-11.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -67274,7 +67274,6 @@ consuelastyle.com	Consuela	24
 consuladodorock.com.br	Consulado do Rock	24
 consulpav.com	Asphalt Rubber Papers Store	6
 consultaie.com.br	consultaie.com.br	10
-consultant.net.ua	consultant.net.ua	5
 consultcompliance.com	Consult Compliance	6
 consultdranderson.com	Consult Dr. Anderson	6
 consultnet.com	ConsultNet	1
@@ -87386,7 +87385,6 @@ globalsoulpantry.myshopify.com	Chef Deborah VanTrece	10
 globalstonesindia.com	Global Stone India	6
 globalstudiogallery.com	Global Studio Gallery	6
 globalsurgicals.in	Global Surgicals	22
-globalswanky.com	globalswanky.com	14
 globaltechferreiro.com	Globaltechferreiro	4
 globaltechuae.com	Globaltechuae	6
 globaltecspro.com	Globaltecspro	4
@@ -122131,7 +122129,7 @@ nuwavehome.co	nuwavehome.co	14
 nuwavenow.com	nuwavenow.com	14
 nuxaudio.com	Nuxaudio	4
 nuxe.com	NUXE	22
-nuxt.com	nuxt.com	14
+nuxt.com	nuxt.com	15
 nuxt.space	nuxt.space	2
 nuyguy.net	nuyguy.net	1
 nvaccess.org	Nvaccess	4
@@ -158436,7 +158434,7 @@ truegrittexturesupply.com	True Grit Texture Supply	22
 truehardwoods.com	True Hardwoods	6
 truehealthlabs.com	Truehealthlabs	4
 truehempculture.com.au	True Hemp Culture	6
-trueleafmarket.com	trueleafmarket.com	14
+trueleafmarket.com	trueleafmarket.com	1
 truelinkswear.com	TRUE linkswear	22
 truelite.it	Truelite	4
 truemistingsystem.com	True Misting Systems	6
