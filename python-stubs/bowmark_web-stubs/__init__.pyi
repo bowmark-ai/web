@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7faf3336ffccb6445887fe0571adba5a2de265dc52da647fcd35fbfb9fa53641
-# 103 capabilities, 1148 providers, 7237 typed functions, 20 refused.
+# Manifest version: a808528b624f71784c46ca6698bccabe64766ecd917f67959baced824627073e
+# 103 capabilities, 1148 providers, 7239 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -49013,6 +49013,17 @@ class Prv_hilton_HiltonLoyaltyAccount_Out_freeNightCertificates_Out(TypedDict):
     available: float
     held: float
     used: float
+
+class Prv_hilton_HiltonSignInResult_Out(TypedDict):
+    status: Literal["signed_in"]
+    memberNumber: str
+    connection: str | None
+    expiresAt: str | None
+
+class Prv_hilton_HiltonSessionCheck_Out(TypedDict):
+    valid: bool
+    reason: NotRequired[Literal["no_saved_login"] | Literal["signed_out"]]
+    connection: str | None
 
 class Prv_hilton_HiltonHonorsPrograms_Out(TypedDict):
     tiers: list[Prv_hilton_HiltonHonorsTier_Out]
@@ -138828,6 +138839,21 @@ class Prv_hilton(Protocol):
         counters toward it (nights, stays, spend), plus free-night certificate counts and how
         many upcoming stays are booked. The caller signs in through the relay or a persona
         signup.
+        """
+
+    async def signIn(self, opts: ConnectionOption | None = None, /) -> Prv_hilton_HiltonSignInResult_Out:
+        """Makes sure the member is signed in to Hilton Honors. With no live saved login the run
+        pauses with a one-time link to Bowmark's hosted sign-in page, where the member signs in
+        to Hilton (its emailed code included); then it returns status signed_in with the Honors
+        number, the saved login's connection id and when Hilton's session cookie lapses. Bowmark
+        never takes the member's password.
+        """
+
+    async def checkSession(self, /) -> Prv_hilton_HiltonSessionCheck_Out:
+        """Cheap check that the saved Hilton Honors login is still signed in, before a batch of
+        signed-in calls: valid true or false (reason no_saved_login or signed_out). One
+        browserless request; never pauses the run and never sends a sign-in code. A refusal by
+        Hilton's bot wall throws instead of answering false.
         """
 
     async def getHonorsPrograms(self, /) -> Prv_hilton_HiltonHonorsPrograms_Out:

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 7faf3336ffccb6445887fe0571adba5a2de265dc52da647fcd35fbfb9fa53641
-// 103 capabilities, 1148 providers, 7265 typed functions, 20 refused.
+// Manifest version: a808528b624f71784c46ca6698bccabe64766ecd917f67959baced824627073e
+// 103 capabilities, 1148 providers, 7267 typed functions, 20 refused.
 // 143,979 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -74710,6 +74710,19 @@ interface HiltonLoyaltyAccount {
   upcomingStaysCount: number;
 }
 
+interface HiltonSignInResult {
+  status: "signed_in";
+  memberNumber: string; // The Hilton Honors number of the signed-in member.
+  connection: string | null; // The saved login's connection id (GET /v1/connections); null when the call rode the caller's own browser or a local session.
+  expiresAt: string | null; // ISO time Hilton's session cookie on the saved login lapses; Bowmark's keeper refreshes it before then. Null when unknown.
+}
+
+interface HiltonSessionCheck {
+  valid: boolean;
+  reason?: "no_saved_login" | "signed_out"; // Present when valid is false: no saved Hilton login at all, or Hilton signed it out.
+  connection: string | null;
+}
+
 interface HiltonMoney {
   amount: number;
   currency: string; // ISO 4217 display currency, e.g. "CAD".
@@ -74972,6 +74985,23 @@ interface HiltonReservation {
      * stays are booked. The caller signs in through the relay or a persona signup.
      */
     getLoyaltyAccount(opts?: ConnectionOption): Promise<HiltonLoyaltyAccount>;
+
+    /**
+     * Makes sure the member is signed in to Hilton Honors. With no live saved login the run pauses
+     * with a one-time link to Bowmark's hosted sign-in page, where the member signs in to Hilton
+     * (its emailed code included); then it returns status signed_in with the Honors number, the
+     * saved login's connection id and when Hilton's session cookie lapses. Bowmark never takes the
+     * member's password.
+     */
+    signIn(opts?: ConnectionOption): Promise<HiltonSignInResult>;
+
+    /**
+     * Cheap check that the saved Hilton Honors login is still signed in, before a batch of
+     * signed-in calls: valid true or false (reason no_saved_login or signed_out). One browserless
+     * request; never pauses the run and never sends a sign-in code. A refusal by Hilton's bot wall
+     * throws instead of answering false.
+     */
+    checkSession(): Promise<HiltonSessionCheck>;
 
     /**
      * Reads the published Hilton Honors tiers (Member, Silver, Gold, Diamond, Diamond Reserve)
