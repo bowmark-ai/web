@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 87485d8b3caa44e71c9e37ab9d629bb4c5be00443e451163911ecaa46c79daea
+// Manifest version: 52c21f6027ca82c197405c2dd82ab4c97b2a9f0cf046649143f0e61e85330f55
 // 104 capabilities, 1161 providers, 7326 typed functions, 20 refused.
 // 150,606 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -130662,7 +130662,8 @@ interface ScraperApiPage {
 
   /**
    * ScraperAPI's unblocker: fetches (optionally renders) a page from ScraperAPI's own exits and
-   * returns its HTML. The fallback for a page our own exits are walled on. Metered per request.
+   * returns its HTML. The fallback for a page our own exits are walled on. Needs the caller's
+   * own ScraperAPI key.
    */
   interface Unit {
     /**

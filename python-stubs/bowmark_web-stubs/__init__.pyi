@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 87485d8b3caa44e71c9e37ab9d629bb4c5be00443e451163911ecaa46c79daea
+# Manifest version: 52c21f6027ca82c197405c2dd82ab4c97b2a9f0cf046649143f0e61e85330f55
 # 104 capabilities, 1161 providers, 7298 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -157714,8 +157714,8 @@ class Prv_scottfraser_co_uk(Protocol):
 
 class Prv_scraperapi(Protocol):
     """ScraperAPI's unblocker: fetches (optionally renders) a page from ScraperAPI's own exits
-    and returns its HTML. The fallback for a page our own exits are walled on. Metered per
-    request.
+    and returns its HTML. The fallback for a page our own exits are walled on. Needs the
+    caller's own ScraperAPI key.
     """
 
     async def fetchPage(self, args: Prv_scraperapi_ScraperApiFetchArgs_In, /) -> Prv_scraperapi_ScraperApiPage_Out:
