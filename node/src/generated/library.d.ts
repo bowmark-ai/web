@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 05e3f02c6d5a6dc94056db66535dd95413cfddfd43b81c1fdd677dafab887665
-// 104 capabilities, 1159 providers, 7318 typed functions, 20 refused.
+// Manifest version: 1c3f999a8c219e21c814fed897bcfa10e9b771a8fc8921530586d0cbbd523f20
+// 104 capabilities, 1159 providers, 7319 typed functions, 20 refused.
 // 150,606 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -130864,6 +130864,12 @@ interface ScribdCreatedList {
      * saved and finished. Needs the caller signed in to Scribd.
      */
     listSavedDocuments(opts?: ConnectionOption): Promise<ScribdSavedDocuments>;
+
+    /**
+     * Lists every document the signed-in caller has uploaded to Scribd (scribd.com/uploads) — each
+     * with id, title, url, page count and thumbnail. Needs the caller signed in to Scribd.
+     */
+    listUserUploads(opts?: ConnectionOption): Promise<ScribdSavedDocuments>;
 
     /**
      * Saves a Scribd document to the signed-in caller's library (the bookmark icon) from a

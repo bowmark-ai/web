@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 05e3f02c6d5a6dc94056db66535dd95413cfddfd43b81c1fdd677dafab887665
-// 7290 checked, 20 unchecked.
+// Manifest version: 1c3f999a8c219e21c814fed897bcfa10e9b771a8fc8921530586d0cbbd523f20
+// 7291 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "05e3f02c6d5a6dc94056db66535dd95413cfddfd43b81c1fdd677dafab887665",
+  "version": "1c3f999a8c219e21c814fed897bcfa10e9b771a8fc8921530586d0cbbd523f20",
   "units": {
     "address_validation": {
       "defs": {
@@ -187987,6 +187987,24 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "listUserUploads": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "saveDocument": [
           {
             "name": "document",
@@ -188525,6 +188543,7 @@ export const VALIDATORS: ValidatorTable = {
         "getList": "dd883bc642c4d75a",
         "getEmbedCode": "19816c3212fd317c",
         "listSavedDocuments": "51c3ddb5a487be58",
+        "listUserUploads": "51c3ddb5a487be58",
         "saveDocument": "2cdd41f2b05df23d",
         "unsaveDocument": "2cdd41f2b05df23d",
         "listMyLists": "e99811d6aaddbf55",

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 05e3f02c6d5a6dc94056db66535dd95413cfddfd43b81c1fdd677dafab887665
-# 104 capabilities, 1159 providers, 7290 typed functions, 20 refused.
+# Manifest version: 1c3f999a8c219e21c814fed897bcfa10e9b771a8fc8921530586d0cbbd523f20
+# 104 capabilities, 1159 providers, 7291 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -157658,6 +157658,12 @@ class Prv_scribd(Protocol):
         """Lists the documents in the signed-in caller's Scribd library (scribd.com/saved) — each
         with id, title, url, author, description, page count and thumbnail — plus the ids Scribd
         marks saved and finished. Needs the caller signed in to Scribd.
+        """
+
+    async def listUserUploads(self, opts: ConnectionOption | None = None, /) -> Prv_scribd_ScribdSavedDocuments_Out:
+        """Lists every document the signed-in caller has uploaded to Scribd (scribd.com/uploads) —
+        each with id, title, url, page count and thumbnail. Needs the caller signed in to
+        Scribd.
         """
 
     async def saveDocument(self, document: str | float, opts: ConnectionOption | None = None, /) -> Prv_scribd_ScribdSaveResult_Out:

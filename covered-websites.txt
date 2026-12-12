@@ -53971,6 +53971,7 @@ batsfordbooks.com	Batsfordbooks	4
 batsok.no	Båtsøk.no	6
 batson-river-brewing-distilling.myshopify.com	Batson River Brewing & Distilling	10
 battalstore.com	battalstore.com	16
+battat.com	battat.com	14
 batteriesonline.co.za	Batteries Online	6
 battersboxburlington.myshopify.com	BOMBA's Batters Box	10
 battery.co.za	First Battery	6
@@ -76944,6 +76945,7 @@ electrosalam.ma	Electro Salam	22
 electrostaticmagic.myshopify.com	electrostaticMAGIC	10
 electrostoreshop.com	Electrostoreshop	4
 electrotodo.es	Electrotodo.es	22
+elefant-tools.ro	elefant-tools.ro	1
 elefant-traks-store.myshopify.com	Elefant Traks Store	10
 elefectoleopi.myshopify.com	El Efecto Leopi	10
 elegance-decor.ro	elegance-decor.ro	1
@@ -82535,6 +82537,7 @@ flashonefilms.myshopify.com	My Store	10
 flashq.myshopify.com	LightPix Labs	10
 flashquark.com	Flashquark Mechanical Keyboard Store	6
 flashrouters.com	flashrouters.com	1
+flashsewandquilt.com	flashsewandquilt.com	14
 flashtube-phoxene.com	Flashtube Phoxene	6
 flashy.com.co	flashy.com.co	16
 flaskfinewines.com	Flask	22
@@ -97168,6 +97171,7 @@ ip9xw6-wy.myshopify.com	Sojourn Leather Co	10
 ipacku.com	Custom Packaging Boxes High-Quality Printing iPackU	6
 ipaddle.myshopify.com	ipaddle	10
 ipaintchampions.myshopify.com	Michael Geraghty Artwork	10
+ipapi.is	ipapi.is	8
 iparts.com.gh	iParts Home of Apple Parts & Products	6
 ipasource.com	IPA Source	6
 ipastry.myshopify.com	IMPERIAL PATISSERIE	10
@@ -109285,7 +109289,7 @@ lumiminuo.com	lumiminuo.com	14
 lumin-beuty.myshopify.com	Beauty	8
 lumina.ie	lumina.ie	10
 luminade.com.au	Luminade Lighting	6
-luminaid.com	LuminAID	9
+luminaid.com	LuminAID	22
 luminaire-lucciano.com	luminaire-lucciano.com	14
 luminaire.com	luminaire.com	14
 luminancemilano.com	luminancemilano.com	14
@@ -120069,7 +120073,7 @@ newearthgardencenter.com	newearthgardencenter.com	6
 newegg.com	Newegg	3
 newenergyacademy.com	newenergyacademy.com	14
 newenglandillustrated.myshopify.com	Shawn Braley Illustration	10
-newenglandshaving.com	New England Shaving Company	22
+newenglandshaving.com	New England Shaving Company	9
 newenglandtoyparty.myshopify.com	New England Toy Party with Amy Morin	10
 newenglandwoodcraft.com	New England Woodcraft	6
 newequinewear.co.uk	New Equine Wear	6
@@ -123800,7 +123804,7 @@ open-season-guns.myshopify.com	Open Season Guns & Ammo	10
 open-syllabus.myshopify.com	The Open Syllabus Poster Store	10
 open-works-baltimore.myshopify.com	Open Works Baltimore	10
 open.video	open.video	108
-openai.com	OpenAI Developer Docs	3
+openai.com	OpenAI Developer Docs	8
 openappsec.io	openappsec.io	10
 openarch.co.uk	OpenArch	2
 openarchieven.nl	openarchieven.nl	21
@@ -131891,7 +131895,6 @@ pxin.in	Pxin	6
 pxtracts-3025.myshopify.com	PXtracts	10
 pxxy0p-st.myshopify.com	Always Ageless Skin Care	10
 pyara-hair-beauty.myshopify.com	Pyara Hair	10
-pyariwalls.pk	pyariwalls.pk	14
 pydkws-zr.myshopify.com	John's Performance Shop	10
 pyleusa.com	pyleusa.com	14
 pylianestates.myshopify.com	Pylian Estates	10
@@ -131911,7 +131914,6 @@ pyrexhome.com	pyrexhome.com	14
 pyritecubes.myshopify.com	Pyrite Cubes	10
 pyrodrone.com	pyrodrone.com	14
 pyroeds.myshopify.com	PyroUSA	10
-pyrokratia.fi	pyrokratia.fi	14
 pyromaniax.com	Pyromaniax	4
 pyrotekfx.com.au	PyrotekFX	6
 pyrozeus.com	Pyrozeus	4
@@ -131962,11 +131964,9 @@ qanimals.com	Qanimals	4
 qantecautomation.com	Qantec Automation	6
 qarenha.com	Qarenha	4
 qariya.net	متجر القرية العلمية	6
-qarshihealthshop.com	qarshihealthshop.com	14
 qasimelectronics.pk	Qasim Electronics	6
 qatarmoms.com	Qatar Moms	22
 qathu.com	Qathu	22
-qauseqazaa.pk	qauseqazaa.pk	14
 qaydao.com	qaydao.com	16
 qazifashion.com	Qazi Fashion	6
 qb-impact-academy.myshopify.com	QB Impact Academy	10
@@ -132048,7 +132048,6 @@ qikify-quickview.myshopify.com	qikify quickview	10
 qikify-salekit.myshopify.com	Sales Pop up & Social Proof by qikify	10
 qikify-stickycart.myshopify.com	qikify stickycart	10
 qikify.com	Qikify	22
-qimati.in	qimati.in	14
 qimoxa.myshopify.com	QiMoxa	10
 qimp7i-pm.myshopify.com	Birrunga Online	10
 qimprint.com	QImprint	6
@@ -139449,7 +139448,7 @@ screentext.se	Screentext.se	10
 screenzen.co	ScreenZen	22
 scribbler.com	Scribbler Cards & Gifts	24
 scribblescrafts.com	Scribbles Crafts - Brooklyn Craft Warehouse	6
-scribd.com	Scribd	22
+scribd.com	Scribd	23
 scribe-bike-wheels.myshopify.com	Scribe Cycling UK	10
 scribeph.com	Scribe	6
 scribli-store-1364.myshopify.com	scribli store	10
@@ -159967,6 +159966,7 @@ unisus-international-school.myshopify.com	Unisus School	10
 unit-editions.myshopify.com	Unit Editions	10
 unit-three-collective.myshopify.com	Unit Three Collective	10
 unit.lt	UNIT.LT	6
+unit.travel	unit.travel	9
 unitar.my	Unitar	4
 unite-here-shop.myshopify.com	UNITEHERE! Shop	10
 unitech-services.eu	Unitech Services	6
