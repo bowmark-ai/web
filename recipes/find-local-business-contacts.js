@@ -21,6 +21,7 @@
 //   owner   { name, title, confidence, contactType, source, flags }
 //   phone   { number, confidence, contactType, source, flags }
 //   email   { address, confidence, contactType, source, flags }
+//   entityEdges  DBA/trade-name -> legal-name links, including stale or ambiguous aliases
 //   others  every other person or phone the sources named, so a human can overrule the pick
 //   trace   one line per source: ran, skipped or failed, and why
 //
@@ -36,12 +37,19 @@ const address = text(input.address);
 if (!company || !address)
   throw new Error('input.company and input.address are required, e.g. { "company": "Windy City Gyros", "address": "225 W Pershing Rd", "town": "Chicago", "region": "IL" }');
 const town = ((t) => (t === "la" ? "los angeles" : t))(text(input.town).toLowerCase().replace(/,.*$/, "").trim());
-const STATES = { illinois: "IL", "new york": "NY", california: "CA", washington: "WA", texas: "TX", florida: "FL", connecticut: "CT", colorado: "CO", oregon: "OR" };
+const STATES = { illinois: "IL", "new york": "NY", california: "CA", washington: "WA", texas: "TX", florida: "FL", connecticut: "CT", colorado: "CO", oregon: "OR", pennsylvania: "PA" };
 const regionRaw = text(input.region);
 const state = (STATES[regionRaw.toLowerCase()] ?? regionRaw).toUpperCase();
 
 const trace = [];
 const step = (source, status, why) => trace.push({ source, status, why });
+const entityEdges = [];
+const addEntityEdge = ({ dba, legalName, source, status = "current", flags = [] }) => {
+  const alias = text(dba), legal = text(legalName);
+  if (!alias || !legal || sameName(alias, legal)) return;
+  const edge = { dba: alias, legalName: legal, source, status, flags };
+  if (!entityEdges.some((e) => fold(e.dba) === fold(alias) && fold(e.legalName) === fold(legal) && e.source === source && e.status === status)) entityEdges.push(edge);
+};
 
 // ---- source sentinel: a public feed that changes shape fails CLOSED -----------------------
 // Socrata answers a renamed or dropped column with an error OBJECT, not a list; parsing that as "no
@@ -171,6 +179,8 @@ if (isChicago && houseNumber) {
       const current = mine[0].license_;
       const licenses = /^\d+$/.test(current ?? "") && current !== "0" ? [current] : [];
       step("chicago-inspections", "ok", `license ${licenses.join(", ") || "none"}; earlier names at this address: ${[...new Set(before)].slice(0, 3).join(", ") || "none"}`);
+      for (const old of [...new Set(before)].filter(Boolean).slice(0, 3))
+        addEntityEdge({ dba: old, legalName: company, source: "City of Chicago inspections at this address", status: "stale", flags: ["previous-tenant"] });
       if (licenses.length) {
         const lic = await C.queryDataset({
           datasetId: "r5kz-chrr",
@@ -183,6 +193,7 @@ if (isChicago && houseNumber) {
         if (!row) step("chicago-licenses", "not-yet-issued", "the license is not in the city's issued-license list yet (new openings lag days to weeks)");
         else {
           step("chicago-licenses", "ok", `legal name ${row.legal_name}`);
+          addEntityEdge({ dba: row.doing_business_as_name || company, legalName: row.legal_name, source: `City of Chicago business license ${licenses[0]}` });
           const own = await C.queryDataset({ datasetId: "ezma-pppn", filters: { account_number: row.account_number }, limit: 20 });
           const RANK = ["SOLE PROPRIETOR", "OWNER", "MANAGING MEMBER", "MEMBER", "PRESIDENT", "CEO", "MANAGER", "PARTNER", "DIRECTOR", "SECRETARY", "TREASURER", "VICE PRESIDENT"];
           const rank = (t) => { const i = RANK.findIndex((x) => String(t ?? "").toUpperCase().includes(x)); return i < 0 ? 99 : i; };
@@ -253,6 +264,38 @@ if (isNyc && houseNumber) {
   }
 } else step("nyc-restaurant-permits", "skipped", isNyc ? "no house number in the address" : "not in New York City");
 
+// ---- New York City: a recent DOB NOW sign filing corroborates a fit-out in progress --------
+// A sign filing (data.cityofnewyork.us w9ak-ipjd, sign='YES') at this address in the last 120 days
+// says a storefront is being fitted out. The roles are NOT the business's owner: `owner_*` is the
+// PROPERTY owner (usually the landlord), the applicant is an architect or engineer, and the filing
+// representative is an expediter. Each is published under its own role and flagged; none becomes
+// `owner` or a phone. A description that is not a sign install (repair, removal) is ignored.
+if (isNyc && houseNumber) {
+  try {
+    const num = address.match(/\d[\d-]*/)?.[0] ?? "";
+    const since = new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10);
+    const where = [`sign='YES'`, `house_no='${sql(num)}'`, `upper(street_name) like '%${sql(streetWord.toUpperCase())}%'`, `filing_date >= '${since}'`];
+    if (BOROUGHS[town]) where.push(`borough='${BOROUGHS[town]}'`);
+    const url = `https://data.cityofnewyork.us/resource/w9ak-ipjd.json?$select=job_filing_number,house_no,street_name,borough,filing_date,filing_status,job_description,owner_first_name,owner_last_name,owner_s_business_name,applicant_business_name,filing_representative_business_name&$where=${encodeURIComponent(where.join(" AND "))}&$order=filing_date DESC&$limit=20`;
+    const page = await bowmark.read.page(url);
+    const rows = sodaRows(page, ["house_no", "street_name"]);
+    const REMOVE = /\b(remov|demol|repair|relocat|decommission)/i;
+    const live = rows.filter((r) => sameAddress(`${r.house_no} ${r.street_name}`, address) && !REMOVE.test(String(r.job_description ?? "")) && !/withdraw|disapprov|revok|cancel/i.test(String(r.filing_status ?? "")));
+    if (!live.length) step("nyc-sign-permits", "no-match", `${rows.length} sign filing(s) in 120 days on this street number, none usable at this address`);
+    else {
+      const r = live[0];
+      const src = `NYC DOB NOW sign filing ${r.job_filing_number}`;
+      step("nyc-sign-permits", "ok", `sign filing ${r.job_filing_number} dated ${String(r.filing_date).slice(0, 10)}: a fit-out is under way; the filing names a property owner and a design professional, not the business owner`);
+      others.push({ kind: "opening-signal", name: r.applicant_business_name || "(applicant not named)", title: "Sign-permit applicant (design professional, not the owner)", source: src, flags: ["sign-permit-not-proof-of-opening", "contractor-or-applicant"] });
+      const po = [r.owner_first_name, r.owner_last_name].filter(Boolean).join(" ").trim() || (r.owner_s_business_name && !/not applicable/i.test(r.owner_s_business_name) ? r.owner_s_business_name : "");
+      if (po) others.push({ kind: "opening-signal", name: po, title: "Property owner on the sign filing (usually the landlord, not the business owner)", source: src, flags: ["property-owner-not-business-owner"] });
+      if (r.filing_representative_business_name) others.push({ kind: "opening-signal", name: r.filing_representative_business_name, title: "Filing representative (permit expediter)", source: src, flags: ["contractor-or-applicant"] });
+    }
+  } catch (e) {
+    step("nyc-sign-permits", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else step("nyc-sign-permits", "skipped", isNyc ? "no house number in the address" : "not in New York City");
+
 // ---- Los Angeles (city): the business tax registration names the registrant -------------
 // Every business in the city registers for its tax account under its LEGAL name, with the trade
 // name as `dba_name`. A sole proprietor's legal name is the person, so a registration under this
@@ -293,11 +336,18 @@ if (isLaCity && houseNumber) {
     const mine = atAddress.filter((r) => sameName(r.dba_name ?? "", company) || sameName(r.business_name ?? "", company));
     if (!mine.length) step("la-business-tax", "no-match", `${atAddress.length} open registrations at the address, none under this name`);
     else {
+      const legalNames = [...new Set(mine.map((r) => String(r.business_name ?? "").trim()).filter(Boolean))];
+      const ambiguousAlias = legalNames.length > 1;
+      for (const candidate of mine)
+        addEntityEdge({ dba: candidate.dba_name || company, legalName: candidate.business_name, source: `City of Los Angeles business tax registration ${candidate.location_account}`, status: ambiguousAlias ? "ambiguous" : "current", flags: ambiguousAlias ? ["ambiguous-alias"] : [] });
       const r = mine[0];
       const legal = String(r.business_name ?? "").trim();
       const hasDba = !!r.dba_name && !sameName(r.dba_name, legal);
       const strongPerson = personShape(legal) && (hasDba || hasInitialOrSuffix(legal));
-      if (personShape(legal)) {
+      if (ambiguousAlias) {
+        step("la-business-tax", "ambiguous", `${mine.length} current registrations map this DBA to ${legalNames.length} legal names; refusing an owner`);
+        for (const name of legalNames) others.push({ kind: "entity", name, title: "Ambiguous current registrant", source: "City of Los Angeles business tax registrations", flags: ["ambiguous-alias"] });
+      } else if (personShape(legal)) {
         step("la-business-tax", "ok", `account ${r.location_account}: registered to ${legal}${hasDba ? ` doing business as ${r.dba_name}` : ""}`);
         owner = {
           name: legal,
@@ -343,6 +393,7 @@ if (isSeattle && houseNumber) {
       const legal = String(r.business_legal_name ?? "").trim();
       const sole = /sole proprietor/i.test(r.ownership_type ?? "");
       const src = `City of Seattle business license ${r.city_account_number}`;
+      addEntityEdge({ dba: r.trade_name || company, legalName: legal, source: src });
       step("seattle-licenses", "ok", `license ${r.city_account_number}: ${r.ownership_type ?? "ownership not stated"}, legal name ${legal}${r.ubi ? `, UBI ${r.ubi}` : ""}`);
       if (sole && personShape(legal)) {
         // Filed last name first: "CERVINO JON" -> "JON CERVINO".
@@ -408,6 +459,8 @@ if (!owner && state === "IL") {
       const addrHit = (e) => [e.principalAddress, e.agent?.address].some((a) => a && sameAddress(a, address));
       const rankE = (e) => (addrHit(e) ? 0 : 2) + (/^ACTIVE/i.test(e.status) ? 0 : 1);
       const best = [...filings].sort((a, b) => rankE(a) - rankE(b))[0];
+      for (const alias of best.assumedNames ?? [])
+        addEntityEdge({ dba: alias.name, legalName: best.name, source: `Illinois Secretary of State, file ${best.fileNumber}`, status: /active/i.test(alias.status ?? "active") ? "current" : "stale", flags: /active/i.test(alias.status ?? "active") ? [] : ["old-name"] });
       const people = [
         ...best.managers.map((m) => ({ name: m.name, title: "Manager" })),
         ...best.officers.map((o) => ({ name: o.name, title: o.title ?? "Officer" })),
@@ -507,6 +560,71 @@ if (!owner && state === "NY") {
     step("new-york-dos", "failed", String(e?.message ?? e).slice(0, 160));
   }
 } else if (state === "NY") step("new-york-dos", "skipped", "the city records already named an owner");
+// ---- Pennsylvania: active registrations with governors/officers (open data) ----
+// The dataset repeats a filing once per party. An Organizer formed the entity but is not proof of
+// current control. Governor, member, general-partner, president and officer roles are owner leads
+// only when one exact-name filing is anchored to this storefront address. Commercial registered
+// offices and the dataset's mass-shared filing addresses are never location anchors.
+if ((!owner || owner.confidence === "low") && state === "PA") {
+  try {
+    const stem = company.replace(/[^A-Za-z0-9& ]+/g, " ").replace(/\s+/g, " ").trim().toUpperCase().slice(0, 48);
+    const res = await bowmark.providers.data_pa_gov.queryDataset({
+      datasetId: "xvd7-5r2c",
+      where: `upper(business_name_source_) like '${stem.replace(/'/g, "''")}%'`,
+      order: "creationdate DESC, filing_number ASC",
+      limit: 50,
+    });
+    const rows = (res.rows ?? []).filter((r) => sameName(r.business_name_source_ ?? r.business_name ?? "", company));
+    const filings = [...new Set(rows.map((r) => r.filing_number).filter(Boolean))];
+    const rowAddress = (r) => [r.address_line1, r.address_line2, r.city, r.state, r.zip].filter(Boolean).join(", ");
+    const partyName = (r) => [r.first_name, r.middle_name, r.last_name].filter(Boolean).join(" ").trim();
+    const massOffice = (r) => /\bc\/?o\b|commercial registered office|\b600 n(?:orth)? 2nd\b|\b5235 n(?:orth)? front\b|\b502 w(?:est)? 7th\b/i.test(rowAddress(r)) || agentOffice(partyName(r), rowAddress(r));
+    const samePlace = (r) => {
+      const rowTown = fold(r.city ?? "");
+      const rowZip = String(r.zip ?? "").slice(0, 5);
+      return sameAddress(rowAddress(r), address) && (!town || !rowTown || rowTown === town) && (!zip || !rowZip || rowZip === zip);
+    };
+    let here = rows.filter((r) => !massOffice(r) && samePlace(r));
+    if (here.length) {
+      const line = String(here[0].address_line1 ?? "");
+      const reuse = await bowmark.providers.data_pa_gov.queryDataset({
+        datasetId: "xvd7-5r2c",
+        select: "address_line1, count(*) as reuse_count",
+        where: `address_line1 = '${line.replace(/'/g, "''")}'`,
+        group: "address_line1",
+        limit: 1,
+      });
+      if (Number(reuse.rows?.[0]?.reuse_count ?? 0) >= 20) here = [];
+    }
+    const controlRole = (role) => /\b(governor|member|manager|general partner|president|officer|chief executive|owner)\b/i.test(role ?? "");
+    const people = here.filter((r) => controlRole(r.party_type) && (r.first_name || r.last_name)).map((r) => ({
+      name: partyName(r),
+      title: r.party_type,
+      filing: r.filing_number,
+    }));
+    if (!rows.length) step("pennsylvania-register", "no-match", `${(res.rows ?? []).length} rows shared the name prefix, none were this entity`);
+    else if (filings.length !== 1) step("pennsylvania-register", "ambiguous", `${filings.length} exact-name filings; no unique entity selected`);
+    else if (!here.length) step("pennsylvania-register", "unanchored", `${rows.length} party rows for filing ${filings[0]}, but its address did not uniquely match this storefront`);
+    else if (!people.length) step("pennsylvania-register", "role-only", `filing ${filings[0]} matched the address, but listed only non-control roles such as ${[...new Set(here.map((r) => r.party_type).filter(Boolean))].join(", ") || "unknown"}`);
+    else {
+      const uniq = people.filter((p, i, all) => all.findIndex((q) => fold(q.name) === fold(p.name) && q.title === p.title) === i);
+      const [top, ...rest] = uniq;
+      step("pennsylvania-register", "ok", `filing ${top.filing} matched this address; ${uniq.length} control-role person(s)`);
+      if (owner) others.push({ kind: "owner", ...owner });
+      owner = {
+        name: top.name,
+        title: top.title,
+        confidence: "medium",
+        contactType: "personal",
+        source: `Pennsylvania Department of State, filing ${top.filing} (${rows[0].business_name_source_ ?? rows[0].business_name})`,
+        flags: [...(rest.length ? ["several-owners"] : [])],
+      };
+      for (const p of rest) others.push({ kind: "owner", name: p.name, title: p.title, source: owner.source });
+    }
+  } catch (e) {
+    step("pennsylvania-register", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else if (state === "PA") step("pennsylvania-register", "skipped", "another source already named a medium-confidence owner");
 // ---- Los Angeles County: fictitious business name (DBA) filings ----
 // California's state register does not list owners, but a DBA filing names its registrant. Only a
 // filing under THIS name at THIS street number counts: an "Individual" registrant is the person who
@@ -691,4 +809,4 @@ if (!owner && !["IL", "NY", "CT", "CO", "OR"].includes(state) && !isLaCounty) st
   }
 }
 
-return { company, address, state, owner, phone, email, others, trace };
+return { company, address, state, owner, phone, email, entityEdges, others, trace };

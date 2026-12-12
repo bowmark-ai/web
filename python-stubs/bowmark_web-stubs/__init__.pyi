@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: da99d9d3aa8916901b2bac7c87cf969d62dbc0753d6dd948ec94a7757fcdad1b
-# 104 capabilities, 1155 providers, 7277 typed functions, 20 refused.
+# Manifest version: b83bcbdcc2d6c73c9f1c7794905ff2c486255d318fe39eb13ac293256db7aa5d
+# 104 capabilities, 1156 providers, 7280 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -28720,6 +28720,64 @@ class Prv_data_ny_gov_QueryDatasetArgs_In(TypedDict):
     offset: NotRequired[float]
 
 class Prv_data_ny_gov_data_ny_govQueryResult_Out(TypedDict):
+    datasetId: str
+    rows: list[Mapping[str, Any]]
+    soql: Mapping[str, str]
+
+class Prv_data_pa_gov_SearchDatasetsArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+
+class Prv_data_pa_gov_data_pa_govSearchResult_Out(TypedDict):
+    total: float | None
+    datasets: list[Prv_data_pa_gov_data_pa_govDataset_Out]
+
+class Prv_data_pa_gov_data_pa_govDataset_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    category: str | None
+    attribution: str | None
+    updatedAt: str | None
+    dataUpdatedAt: str | None
+    columnNames: list[str]
+    url: str
+
+class Prv_data_pa_gov_GetDatasetArgs_In(TypedDict):
+    datasetId: str
+
+class Prv_data_pa_gov_data_pa_govDatasetDetail_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    category: str | None
+    license: str | None
+    attribution: str | None
+    tags: list[str]
+    createdAt: str | None
+    dataUpdatedAt: str | None
+    columns: list[Prv_data_pa_gov_data_pa_govColumn_Out]
+    url: str
+
+class Prv_data_pa_gov_data_pa_govColumn_Out(TypedDict):
+    fieldName: str
+    label: str | None
+    type: str | None
+    description: str | None
+
+class Prv_data_pa_gov_QueryDatasetArgs_In(TypedDict):
+    datasetId: str
+    select: NotRequired[str]
+    where: NotRequired[str]
+    group: NotRequired[str]
+    q: NotRequired[str]
+    order: NotRequired[str]
+    filters: NotRequired[Mapping[str, str | float]]
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+
+class Prv_data_pa_gov_data_pa_govQueryResult_Out(TypedDict):
     datasetId: str
     rows: list[Mapping[str, Any]]
     soql: Mapping[str, str]
@@ -129504,6 +129562,31 @@ class Prv_data_ny_gov(Protocol):
         /resource/<id>.json, parsed into rows.
         """
 
+class Prv_data_pa_gov(Protocol):
+    """Search Pennsylvania's open-data portal, inspect a dataset's columns, and query public
+    business-registration and licensing rows with SoQL.
+    """
+
+    async def searchDatasets(self, args: str | Prv_data_pa_gov_SearchDatasetsArgs_In, /) -> Prv_data_pa_gov_data_pa_govSearchResult_Out:
+        """Start here: searchDatasets({ query: "business registrations" }) searches the
+        Pennsylvania open-data portal (data.pa.gov) catalog by keyword (also "business
+        registrations", "liquor licenses", "tax"); returns each dataset's id (for getDataset and
+        queryDataset), name, description, category, column names and last-update dates, plus the
+        total match count.
+        """
+
+    async def getDataset(self, args: str | Prv_data_pa_gov_GetDatasetArgs_In, /) -> Prv_data_pa_gov_data_pa_govDatasetDetail_Out:
+        """Read one data.pa.gov dataset's metadata by id (or its dataset URL): name, description,
+        category, license, tags, update dates, and every column's SoQL field name, type and
+        description.
+        """
+
+    async def queryDataset(self, args: Prv_data_pa_gov_QueryDatasetArgs_In, /) -> Prv_data_pa_gov_data_pa_govQueryResult_Out:
+        """Read rows from one data.pa.gov dataset by id with SoQL: $select, $where, $group, $order,
+        $q full-text, limit/offset, or exact-match filters; the same data as
+        /resource/<id>.json, parsed into rows.
+        """
+
 class Prv_datalix(Protocol):
     """Datalix (German VPS / dedicated / web hosting): list its product lines and read each
     product's plans with price and specs.
@@ -171411,6 +171494,7 @@ class BowmarkProviders(Protocol):
     data_cms: Prv_data_cms
     data_medicaid: Prv_data_medicaid
     data_ny_gov: Prv_data_ny_gov
+    data_pa_gov: Prv_data_pa_gov
     datalix: Prv_datalix
     datareportal: Prv_datareportal
     dati_lombardia: Prv_dati_lombardia
