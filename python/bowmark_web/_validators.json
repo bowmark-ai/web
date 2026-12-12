@@ -1,5 +1,5 @@
 {
-  "version": "7d58b657ef86fa4ef0f32370d60dab10deca7c0e9cf3ba7670e8336494718b2e",
+  "version": "3d24a0a7035355f7b5a295e15702e3e6fe2459685efd68cd4f03e2e55d05b7a5",
   "units": {
     "address_validation": {
       "defs": {
@@ -13614,6 +13614,139 @@
             "optional": true
           }
         ],
+        "createWishlist": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "name",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "saveToWishlist": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "wishlistId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "internalWishlistId",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "listingId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "kind",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "stay"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "experience"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "removeFromWishlist": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "wishlistItemId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "listTrips": [
           {
             "name": "args",
@@ -13650,22 +13783,25 @@
         ]
       },
       "digests": {
-        "getHostProfile": "d10e7c93c9fe05ba",
-        "getListingDetails": "5afe0515bf2d5f7b",
-        "getListingReviews": "4d5e3487c2a782bc",
-        "getPriceQuote": "1168e0db1e77b6d7",
-        "bookListing": "aa5bacf13a245b46",
-        "autocompleteLocation": "89e9024b9f830a25",
-        "getExperience": "c14e1d4b24791ae3",
-        "getExperienceReviews": "32b0f06d170ad5de",
-        "searchExperiences": "2148a74c1bd49b5a",
-        "search": "6bf56b4c2fcde1f9",
-        "getListing": "36bc5c0031809190",
-        "getListingCalendar": "5f7dc843ade0c7ac",
-        "getTrip": "b2132e97a8353904",
-        "listWishlists": "393e3803859a9356",
-        "getWishlist": "ff96c51c0e9b994b",
-        "listTrips": "60416122504251b5"
+        "getHostProfile": "ee601b50bd86e3a0",
+        "getListingDetails": "d8d7081bf3576925",
+        "getListingReviews": "4b8d20614ade2284",
+        "getPriceQuote": "6d21679fca656c68",
+        "bookListing": "a95394635d163e61",
+        "autocompleteLocation": "b166eac50bcda667",
+        "getExperience": "bfa91d3d1297b71f",
+        "getExperienceReviews": "168c0aa8a6a6a23a",
+        "searchExperiences": "b328b32ba07b29df",
+        "search": "8791cbe5093265cf",
+        "getListing": "8b87ad4955cc5e0c",
+        "getListingCalendar": "4e833854207a2174",
+        "getTrip": "a66439d55fd86a37",
+        "listWishlists": "752824b83c981a21",
+        "getWishlist": "7871fa7e04f3dccb",
+        "createWishlist": "335f7f8cd0b5d97d",
+        "saveToWishlist": "923e514373bb6841",
+        "removeFromWishlist": "67a0e55aaeaffc6d",
+        "listTrips": "078c95d151595e10"
       }
     },
     "providers.airchina": {
@@ -196212,6 +196348,37 @@
       "digests": {
         "listAgencies": "c9b9c116eaa21bdb",
         "searchAdminCode": "d442e683291092ea"
+      }
+    },
+    "providers.sos_wa_gov": {
+      "defs": {
+        "WaGetBusinessArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "ubi",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getBusiness": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "WaGetBusinessArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getBusiness": "c62d78e4af7eff86"
       }
     },
     "providers.soulcycle": {

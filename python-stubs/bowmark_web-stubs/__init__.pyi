@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7d58b657ef86fa4ef0f32370d60dab10deca7c0e9cf3ba7670e8336494718b2e
-# 104 capabilities, 1156 providers, 7280 typed functions, 20 refused.
+# Manifest version: 3d24a0a7035355f7b5a295e15702e3e6fe2459685efd68cd4f03e2e55d05b7a5
+# 104 capabilities, 1157 providers, 7284 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -6708,6 +6708,32 @@ class Prv_airbnb_AirbnbWishlistItem_Out(TypedDict):
     id: str | None
     entityId: str | None
     isAvailable: bool | None
+
+class Prv_airbnb_createWishlist_args_In(TypedDict):
+    name: str
+
+class Prv_airbnb_AirbnbCreatedWishlist_Out(TypedDict):
+    id: str
+    internalId: str | None
+    name: str
+    url: str | None
+
+class Prv_airbnb_saveToWishlist_args_In(TypedDict):
+    wishlistId: NotRequired[str]
+    internalWishlistId: NotRequired[float]
+    listingId: str
+    kind: NotRequired[Literal["stay"] | Literal["experience"]]
+
+class Prv_airbnb_AirbnbSavedItem_Out(TypedDict):
+    wishlistItemId: str
+    wishlistId: str
+
+class Prv_airbnb_removeFromWishlist_args_In(TypedDict):
+    wishlistItemId: str
+
+class Prv_airbnb_AirbnbRemovedItem_Out(TypedDict):
+    removed: bool
+    wishlistItemId: str
 
 class Prv_airbnb_listTrips_args_In(TypedDict):
     limit: NotRequired[float]
@@ -90042,6 +90068,37 @@ class Prv_sos_ms_gov_MsAdminCodePart_Out(TypedDict):
     systemNumber: str
     pdfUrl: str | None
 
+class Prv_sos_wa_gov_WaGetBusinessArgs_In(TypedDict):
+    ubi: str
+
+class Prv_sos_wa_gov_WaBusiness_Out(TypedDict):
+    ubi: str
+    name: str
+    type: str | None
+    status: str | None
+    formedDate: str | None
+    natureOfBusiness: str | None
+    principalOffice: str | None
+    phone: str | None
+    email: str | None
+    registeredAgent: Prv_sos_wa_gov_WaBusiness_Out_registeredAgent_u0_Out | None
+    people: list[Prv_sos_wa_gov_WaPerson_Out]
+    url: str
+    warnings: list[str]
+
+class Prv_sos_wa_gov_WaBusiness_Out_registeredAgent_u0_Out(TypedDict):
+    name: str
+    kind: Literal["individual"] | Literal["entity"]
+    address: str | None
+
+class Prv_sos_wa_gov_WaPerson_Out(TypedDict):
+    name: str
+    role: Literal["governor"] | Literal["filer"] | Literal["other"]
+    siteRole: str
+    kind: Literal["individual"] | Literal["entity"]
+    title: str | None
+    address: str | None
+
 class Prv_soulcycle_listRegions_return_Out(TypedDict):
     regions: list[Prv_soulcycle_SoulcycleRegion_Out]
 
@@ -118511,6 +118568,28 @@ class Prv_airbnb(Protocol):
         and photos are not read yet — pass the entityId to getListing or getExperience for
         those. Runs through the caller's own Chrome when Bowmark Buddy is attached, otherwise
         from a saved Airbnb sign-in; with neither, the run pauses for the caller to sign in.
+        """
+
+    async def createWishlist(self, args: Prv_airbnb_createWishlist_args_In, opts: ConnectionOption | None = None, /) -> Prv_airbnb_AirbnbCreatedWishlist_Out:
+        """SIGNED IN — creates a new wishlist on the caller's own Airbnb account from `{ name }`
+        (1-50 characters) and returns its id, number, name and page. Runs through the caller's
+        own Chrome when Bowmark Buddy is attached, otherwise from a saved Airbnb sign-in; with
+        neither, the run pauses for the caller to sign in.
+        """
+
+    async def saveToWishlist(self, args: Prv_airbnb_saveToWishlist_args_In, opts: ConnectionOption | None = None, /) -> Prv_airbnb_AirbnbSavedItem_Out:
+        """SIGNED IN — saves a stay (or `kind: 'experience'`) to one of the caller's own wishlists,
+        the heart button: `{ wishlistId | internalWishlistId, listingId }`. Returns the
+        `wishlistItemId` removeFromWishlist takes. Runs through the caller's own Chrome when
+        Bowmark Buddy is attached, otherwise from a saved Airbnb sign-in; with neither, the run
+        pauses for the caller to sign in.
+        """
+
+    async def removeFromWishlist(self, args: Prv_airbnb_removeFromWishlist_args_In, opts: ConnectionOption | None = None, /) -> Prv_airbnb_AirbnbRemovedItem_Out:
+        """SIGNED IN — removes one saved item from the caller's own wishlist by its
+        `wishlistItemId` (from saveToWishlist or getWishlist). Runs through the caller's own
+        Chrome when Bowmark Buddy is attached, otherwise from a saved Airbnb sign-in; with
+        neither, the run pauses for the caller to sign in.
         """
 
     async def listTrips(self, args: Prv_airbnb_listTrips_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_airbnb_AirbnbTrips_Out:
@@ -159319,6 +159398,19 @@ class Prv_sos_ms_gov(Protocol):
         rule title.
         """
 
+class Prv_sos_wa_gov(Protocol):
+    """Washington Secretary of State corporations register (ccfs.sos.wa.gov): read a WA
+    corporation's or LLC's filing by UBI: status, formation date, registered agent,
+    principal office phone and email, and its governors.
+    """
+
+    async def getBusiness(self, args: Prv_sos_wa_gov_WaGetBusinessArgs_In, /) -> Prv_sos_wa_gov_WaBusiness_Out:
+        """Reads one Washington corporation's or LLC's filing by UBI: legal name, type, status,
+        formation date, nature of business, registered agent, principal office address with the
+        phone and email the filer gave the state, and its governors (plus who executed the
+        formation filing).
+        """
+
 class Prv_soulcycle(Protocol):
     """SoulCycle indoor cycling: find a studio, read its weekly class schedule, live bike
     availability, instructors and series prices, and (signed in) book a bike, join a
@@ -172126,6 +172218,7 @@ class BowmarkProviders(Protocol):
     solostove: Prv_solostove
     sos_ga_gov: Prv_sos_ga_gov
     sos_ms_gov: Prv_sos_ms_gov
+    sos_wa_gov: Prv_sos_wa_gov
     soulcycle: Prv_soulcycle
     soundcloud: Prv_soundcloud
     sourceforge: Prv_sourceforge

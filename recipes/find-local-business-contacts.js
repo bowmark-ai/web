@@ -374,6 +374,7 @@ if (isLaCity && houseNumber) {
 // an entity lead. The license phone is the one the applicant gave the city: "high", unless the same
 // number is on licenses at 3 or more addresses (a chain's or a registered agent's shared line).
 const isSeattle = state === "WA" && town === "seattle";
+let waEntity = null; // { ubi, legal, src }: an LLC or corporation the city license names, for the state register below
 if (isSeattle && houseNumber) {
   try {
     const soql = (where, select, extra = "") =>
@@ -402,6 +403,8 @@ if (isSeattle && houseNumber) {
       } else if (sole) {
         owner = { name: legal, title: "Sole proprietor", confidence: "low", contactType: "personal", source: src, flags: ["name-may-be-business"] };
       } else if (legal && !sameName(legal, company)) others.push({ kind: "entity", name: legal, title: r.ownership_type ?? "Registered business", source: src });
+      const ubiDigits = String(r.ubi ?? "").replace(/\D/g, "");
+      if (/llc|corporation|\bcorp\b|pllc|incorporated/i.test(r.ownership_type ?? "") && ubiDigits.length >= 9) waEntity = { ubi: ubiDigits.slice(0, 9), legal, src };
       if (validPhone(r.business_phone)) {
         let shared = false;
         try {
@@ -415,6 +418,56 @@ if (isSeattle && houseNumber) {
     step("seattle-licenses", "failed", String(e?.message ?? e).slice(0, 160));
   }
 } else step("seattle-licenses", "skipped", isSeattle ? "no house number in the address" : "not in Seattle");
+
+// ---- Washington: the Secretary of State's filing for the license's UBI names the governors ----
+// The city license carries the entity's UBI, so the filing is matched exactly, never by name. A
+// governor is a control role on that exact entity: "medium". A brand-new LLC often has no governor
+// on file yet, only who executed the formation, often a lawyer or a filing service's clerk: always
+// "low". The office email and phone are what the filer gave the state; they reach "medium" only
+// when an individual governor is on file AND the email is free-mail or on a domain carrying the
+// business's own name (else it may be the lawyer's or accountant's inbox). Formation-service inboxes
+// are dropped. Entity governors stay entity leads.
+if (waEntity && !owner) {
+  try {
+    const b = await bowmark.providers.sos_wa_gov.getBusiness({ ubi: waEntity.ubi });
+    const src = `Washington Secretary of State, UBI ${b.ubi} (${b.name})`;
+    const PRO = /\b(llc|l\.?l\.?c|inc|corp|corporation|company|co|ltd|lp|llp|pllc|ps|pc|plc|group|law|legal|attorneys?|cpa|services?|agents?|registered|trust|holdings|partners)\b/i;
+    const people = (b.people ?? []).filter((p) => p.kind === "individual" && !PRO.test(p.name));
+    const governors = people.filter((p) => p.role === "governor");
+    const entityGovernors = (b.people ?? []).filter((p) => p.role === "governor" && (p.kind === "entity" || PRO.test(p.name)));
+    const agent = b.registeredAgent;
+    const agentPerson = agent && agent.kind === "individual" && !PRO.test(agent.name) ? agent.name : null;
+    const filer = people.find((p) => p.role === "filer");
+    const active = /^active/i.test(b.status ?? "");
+    step("washington-sos", governors.length || filer ? "ok" : "empty", `UBI ${b.ubi} ${b.status ?? ""} formed ${b.formedDate ?? "?"}; ${governors.length} governor(s)${entityGovernors.length ? `, ${entityGovernors.length} entity governor(s)` : ""}${filer ? `, filer ${filer.name}` : ""}${b.email ? "; filing email present" : ""}${b.phone ? "; filing phone present" : ""}`);
+    if (governors.length) {
+      const [top, ...rest] = governors;
+      owner = { name: top.name, title: "Governor (state LLC/corporation filing)", confidence: active ? "medium" : "low", contactType: "personal", source: src, flags: [...(rest.length ? ["several-owners"] : []), ...(active ? [] : ["entity-not-active"])] };
+      for (const p of rest) others.push({ kind: "owner", name: p.name, title: "Governor", confidence: active ? "medium" : "low", contactType: "personal", source: src, flags: [] });
+    } else if (filer) {
+      owner = { name: filer.name, title: "Formation filer", confidence: "low", contactType: "personal", source: src, flags: ["no-governor-on-file", "role-unclear"] };
+    }
+    for (const g of entityGovernors) others.push({ kind: "entity", name: g.name, title: "Governor (an organisation)", confidence: "low", contactType: "business", source: src, flags: ["entity-governor"] });
+    if (agentPerson && (!owner || !sameName(agentPerson, owner.name))) others.push({ kind: "owner", name: agentPerson, title: "Registered agent", confidence: "low", contactType: "personal", source: src, flags: ["role-unclear"] });
+    const FORMATION = /registeredagent|registered-agent|incfile|bizee|legalzoom|northwestregistered|zenbusiness|bizfilings|corpnet|swyft|doola|stripe|harborcompliance|incauthority|mycorporation|firstbase|cscglobal|cogency|ctcorporation|wolterskluwer|filing|compliance/i;
+    const FREE = /@(gmail|yahoo|hotmail|outlook|icloud|me|aol|live|msn|comcast|proton(mail)?)\./i;
+    const nameWords = [...words(company), ...words(b.name)].filter((w) => w.length >= 4);
+    const ownDomain = (e) => { const d = fold(e.split("@")[1] ?? "").replace(/[^a-z0-9]/g, ""); return nameWords.some((w) => d.includes(w)); };
+    if (b.email && !email && !FORMATION.test(b.email)) {
+      const free = FREE.test(b.email);
+      const trusted = governors.length > 0 && active && (free || ownDomain(b.email));
+      email = { address: b.email, confidence: trusted ? "medium" : "low", contactType: free ? "personal" : "business", source: `${src}: the principal-office email the filer gave the state`, flags: ["registry-filer", ...(trusted ? [] : ["may-be-filers-inbox"])] };
+    }
+    if (validPhone(b.phone)) {
+      const n = phoneDigits(b.phone);
+      const p = { number: n, confidence: governors.length && active ? "medium" : "low", contactType: "business", source: `${src}: the principal-office phone the filer gave the state`, flags: ["registry-filer", ...(governors.length ? [] : ["may-be-filers-phone"])] };
+      if (!phone) pickPhone(p);
+      else if (phoneDigits(phone.number) !== n) others.push({ kind: "phone", ...p, confidence: "low" });
+    }
+  } catch (e) {
+    step("washington-sos", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else if (state === "WA") step("washington-sos", "skipped", waEntity ? "the city records already named an owner" : "no LLC or corporation UBI from a city license");
 
 // ---- Every city: its map listing, only when the listing sits at the same address ---------
 try {

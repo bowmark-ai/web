@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 7d58b657ef86fa4ef0f32370d60dab10deca7c0e9cf3ba7670e8336494718b2e
-// 104 capabilities, 1156 providers, 7308 typed functions, 20 refused.
+// Manifest version: 3d24a0a7035355f7b5a295e15702e3e6fe2459685efd68cd4f03e2e55d05b7a5
+// 104 capabilities, 1157 providers, 7312 typed functions, 20 refused.
 // 150,606 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -10760,6 +10760,23 @@ interface AirbnbWishlistDetail {
   partial: true; // item titles, prices and photos are not read; use entityId
 }
 
+interface AirbnbCreatedWishlist {
+  id: string;
+  internalId: string | null;
+  name: string;
+  url: string | null;
+}
+
+interface AirbnbSavedItem {
+  wishlistItemId: string; // what removeFromWishlist takes
+  wishlistId: string;
+}
+
+interface AirbnbRemovedItem {
+  removed: boolean;
+  wishlistItemId: string;
+}
+
 interface AirbnbAmenity {
   group: string | null;
   title: string;
@@ -11078,6 +11095,31 @@ interface AirbnbLocationSuggestion {
      * the run pauses for the caller to sign in.
      */
     getWishlist(args: {id?: string, internalId?: number}, opts?: ConnectionOption): Promise<AirbnbWishlistDetail>;
+
+    /**
+     * SIGNED IN — creates a new wishlist on the caller's own Airbnb account from `{ name }` (1-50
+     * characters) and returns its id, number, name and page. Runs through the caller's own Chrome
+     * when Bowmark Buddy is attached, otherwise from a saved Airbnb sign-in; with neither, the run
+     * pauses for the caller to sign in.
+     */
+    createWishlist(args: {name: string}, opts?: ConnectionOption): Promise<AirbnbCreatedWishlist>;
+
+    /**
+     * SIGNED IN — saves a stay (or `kind: 'experience'`) to one of the caller's own wishlists, the
+     * heart button: `{ wishlistId | internalWishlistId, listingId }`. Returns the `wishlistItemId`
+     * removeFromWishlist takes. Runs through the caller's own Chrome when Bowmark Buddy is
+     * attached, otherwise from a saved Airbnb sign-in; with neither, the run pauses for the caller
+     * to sign in.
+     */
+    saveToWishlist(args: {wishlistId?: string, internalWishlistId?: number, listingId: string, kind?: "stay" | "experience"}, opts?: ConnectionOption): Promise<AirbnbSavedItem>;
+
+    /**
+     * SIGNED IN — removes one saved item from the caller's own wishlist by its `wishlistItemId`
+     * (from saveToWishlist or getWishlist). Runs through the caller's own Chrome when Bowmark
+     * Buddy is attached, otherwise from a saved Airbnb sign-in; with neither, the run pauses for
+     * the caller to sign in.
+     */
+    removeFromWishlist(args: {wishlistItemId: string}, opts?: ConnectionOption): Promise<AirbnbRemovedItem>;
 
     /**
      * SIGNED IN — the caller's own Airbnb trips from their Trips tab: upcoming, past and
@@ -136558,6 +136600,53 @@ interface MsAdminCodeSearch {
      * rule title.
      */
     searchAdminCode(args: SearchAdminCodeArgs): Promise<MsAdminCodeSearch>;
+  }
+}
+
+declare namespace BowmarkProvider_sos_wa_gov {
+  // ── Washington Secretary of State — Corporations and Charities Filing System — the unit's own declarations, verbatim ──
+interface WaGetBusinessArgs {
+  ubi: string; // Washington UBI: 9 digits ("606323886", spaces allowed), or the 16-digit form a city business license prints (the first 9 digits are used).
+}
+
+interface WaPerson {
+  name: string; // "STEPHEN GABLER", first name first
+  role: "governor" | "filer" | "other"; // "governor" = a governing person; "filer" = who executed the formation filing
+  siteRole: string; // the register's own word: "GoverningPerson", "Executor", …
+  kind: "individual" | "entity";
+  title: string | null;
+  address: string | null;
+}
+
+interface WaBusiness {
+  ubi: string; // 9 digits, no spaces
+  name: string;
+  type: string | null; // "WA LIMITED LIABILITY COMPANY", … as printed
+  status: string | null; // "Active", "Inactive", … as printed
+  formedDate: string | null; // ISO yyyy-mm-dd
+  natureOfBusiness: string | null;
+  principalOffice: string | null;
+  phone: string | null; // the phone the filer gave the state for the principal office, 10 digits
+  email: string | null; // the email the filer gave the state for the principal office, lower case
+  registeredAgent: { name: string; kind: "individual" | "entity"; address: string | null } | null;
+  people: WaPerson[]; // governors first, then the formation filer
+  url: string;
+  warnings: string[];
+}
+
+  /**
+   * Washington Secretary of State corporations register (ccfs.sos.wa.gov): read a WA
+   * corporation's or LLC's filing by UBI: status, formation date, registered agent, principal
+   * office phone and email, and its governors.
+   */
+  interface Unit {
+    /**
+     * Reads one Washington corporation's or LLC's filing by UBI: legal name, type, status,
+     * formation date, nature of business, registered agent, principal office address with the
+     * phone and email the filer gave the state, and its governors (plus who executed the formation
+     * filing).
+     */
+    getBusiness(args: WaGetBusinessArgs): Promise<WaBusiness>;
   }
 }
 
@@ -647525,6 +647614,7 @@ interface BowmarkProviders {
   solostove: BowmarkProvider_solostove.Unit;
   sos_ga_gov: BowmarkProvider_sos_ga_gov.Unit;
   sos_ms_gov: BowmarkProvider_sos_ms_gov.Unit;
+  sos_wa_gov: BowmarkProvider_sos_wa_gov.Unit;
   soulcycle: BowmarkProvider_soulcycle.Unit;
   soundcloud: BowmarkProvider_soundcloud.Unit;
   sourceforge: BowmarkProvider_sourceforge.Unit;
