@@ -310,7 +310,7 @@ await save(session); // updated in place: Hilton re-sets cookies, so store it af
 - Concurrent calls on one session are safe: each merges the cookies Hilton re-set into the
   session as it is when the call ends, and a cookie the run did not re-set is kept.
 
-**Keeping a session alive: `probe(session)`** (also `HiltonSession.probe`). One read-only
+**Is the session still signed in: `probe(session)`** (also `HiltonSession.probe`). One read-only
 look, the account page's own data loader, sent from your process. It never writes and never
 pauses (a signed-out member is `alive: false`, not an error), and it answers `{ alive, reason?, refreshed, cookies, expiresAt, observedAt, recommendedEverySeconds }`.
 `alive: false` means Hilton signed the member out; a bot-wall refusal throws instead, because
@@ -329,9 +329,11 @@ export const handler = async () => {
 };
 ```
 
-`recommendedEverySeconds` is 600 for now, a provisional value: a signed-in Hilton session was
-measured lasting about 40 minutes, and whether a probe extends it is still being measured.
-Hilton's own `tokenValidate` keep-alive is not used: it answers 204 even after sign-out.
+**A probe does not extend the session.** Measured 2026-12-11: probed every 10 minutes, a
+signed-in session still ended about 30 minutes after sign-in (earlier sign-ins: about 40), and the
+token's expiry never moved. Use `probe` to learn a member is signed out and ask them to sign in
+again, not to keep them signed in. `recommendedEverySeconds` is 600. Hilton's own `tokenValidate`
+keep-alive is not used: it answers 204 even after sign-out.
 
 ### A site's own tools — `bowmark.sites["<host>"].<tool>(args)`
 

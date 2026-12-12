@@ -59,6 +59,13 @@ export const LOCAL_TOKENS_HEADER = "x-bowmark-local-tokens";
 const NAME = /^[A-Za-z0-9_]{1,64}$/;
 /** A value shorter than this would scrub ordinary words out of every page. */
 export const LOCAL_SECRET_MIN_CHARS = 4;
+/** A cookie whose whole value is one of these words is not scrubbed out of answers: it is a
+ * flag, not a credential. Hilton sets `loggedIn=true`, and scrubbing "true" out of its signed-in
+ * loader data turned every JSON boolean into a stand-in, so all five signed-in reads failed to
+ * decode on a caller-held session (2026-12-11 18:55, runs e6070cd9 and 31ec9240). Only literal
+ * words: a short session id (ColdFusion's CFID is 5-8 digits) is still scrubbed. Its Set-Cookie
+ * line still reaches the server as a stand-in either way. */
+export const LOCAL_COOKIE_FLAG_VALUE = /^(?:true|false|null|undefined|none|yes|no|on|off)$/i;
 /** How many secrets one run may declare. */
 export const LOCAL_SECRETS_MAX = 64;
 /** How many tokens one run may capture. */
@@ -807,7 +814,8 @@ export class LocalVault {
       for (const form of valueForms(s.value)) list.push({ form, marker: secretMarker(name) });
     }
     for (const c of this.jar.values()) {
-      if (c.value.length < LOCAL_SECRET_MIN_CHARS) continue;
+      if (c.value.length < LOCAL_SECRET_MIN_CHARS || LOCAL_COOKIE_FLAG_VALUE.test(c.value))
+        continue;
       for (const form of [c.value, encodeURIComponent(c.value), jsonEscape(c.value)]) {
         list.push({ form, marker: cookieStandIn(c.id) });
       }

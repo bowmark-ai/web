@@ -411,6 +411,24 @@ function mergeJar(base: RunLocalCookie[], updates: RunLocalCookie[]): RunLocalCo
   return [...byKey.values()].filter((c) => c.expires === undefined || c.expires > now);
 }
 
+/** A caller-held session never pauses for a sign-in (there is no saved login to pause on), so a
+ * gone session arrives as a failed run whose ONLY failure is the provider saying Hilton sent the
+ * session to its login page (`packages/providers/hilton/account.ts`, `loyalty.ts`). Matched on
+ * that sentence, which both ends of this package own. Every failure must say it, so a run where
+ * one read was signed out and another failed for another reason stays `hilton_call_failed`. */
+const SIGNED_OUT_SENTENCE = "sent the saved sign-in to its login page";
+function signedOutByHilton(envelope: RunEnvelope<unknown>): boolean {
+  const failures = (envelope.incomplete as { failures?: unknown } | undefined)?.failures;
+  if (Array.isArray(failures) && failures.length > 0) {
+    return failures.every(
+      (f) =>
+        typeof (f as { error?: unknown })?.error === "string" &&
+        (f as { error: string }).error.includes(SIGNED_OUT_SENTENCE),
+    );
+  }
+  return typeof envelope.error === "string" && envelope.error.includes(SIGNED_OUT_SENTENCE);
+}
+
 async function call<T>(
   fn: ProviderFn,
   session: HiltonSession,
@@ -477,7 +495,7 @@ async function call<T>(
     envelope.incomplete?.summary ||
     `the run answered ${envelope.status ?? "not ok"} with no result`;
   const code =
-    envelope.status === "needs_user"
+    envelope.status === "needs_user" || signedOutByHilton(envelope)
       ? "hilton_signed_out"
       : message.startsWith("egress_ip_blocked")
         ? "egress_ip_blocked"

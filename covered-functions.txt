@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 169,407 sites, generated 2026-12-12.
+# Every website Bowmark covers and the functions it has: 169,387 sites, generated 2026-12-12.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -50592,7 +50592,6 @@ alysonstoner.myshopify.com	a9af6443
 alyssa-cooper-author-publisher.myshopify.com	a9af6443
 alyssadayguitar.myshopify.com	a9af6443
 alyssaskitchen.com.au	bb34c1bd
-alyxen.co	8b50d914
 alzadarosearts.myshopify.com	a9af6443
 alzahabia.net	bb34c1bd
 alzainternational.co.uk	bb34c1bd
@@ -73344,7 +73343,6 @@ damasgate.store	da39a3ee
 damasio.com.br	05a9bb9e
 damasklove.com	05a9bb9e
 damaskusknive.dk	a9af6443
-dambat.pl	8b50d914
 dambis.ee	bb34c1bd
 dame.com	a7746365
 damejeanne.myshopify.com	a9af6443
@@ -74442,7 +74440,6 @@ decotel.com	bb34c1bd
 decotvframes.com	da39a3ee
 decoupagenapkins.com	61e64875
 decovry.com	da39a3ee
-decrum.ca	8b50d914
 decrum.com	a7746365
 decure.in	4479a458
 dedcool.com	4479a458
@@ -105420,7 +105417,6 @@ kikkiandfranki.co.za	bb34c1bd
 kikkiline.it	a7746365
 kikocosmetics.com.mt	bb34c1bd
 kikocosmetics.pk	da39a3ee
-kikocosmetics.ro	4479a458
 kikoloureiro.myshopify.com	a9af6443
 kikooyou-art-gallery.myshopify.com	a9af6443
 kikos.com.br	da39a3ee
@@ -110834,6 +110830,7 @@ livevisitors.myshopify.com	a9af6443
 livewell.eu	da39a3ee
 livewellpaperco.myshopify.com	a9af6443
 liveyoursports.nl	bb34c1bd
+liveyourtruth.com	da39a3ee
 livheart.jp	a7746365
 livia-moda.com	da39a3ee
 livianaconti.com	61e64875
@@ -117733,7 +117730,6 @@ miniketab.ir	05a9bb9e
 minikissshop.myshopify.com	a9af6443
 miniklub.in	4479a458
 minilacci.com	05a9bb9e
-minilegendy.pl	4479a458
 minima-organics-2.myshopify.com	a9af6443
 minimahome.com	bb34c1bd
 minimaisonforest.myshopify.com	a9af6443
@@ -117776,7 +117772,6 @@ minisforum.uk	da39a3ee
 minisforumpc.eu	4479a458
 miniso-bh.com	05a9bb9e
 miniso-us.com	685e74a3
-miniso.pk	4479a458
 minisplitsforless.com	a7746365
 minisport.com.au	e7b8b954
 ministerio-internacional-el-rey-jesus.myshopify.com	a9af6443
@@ -117787,7 +117782,6 @@ ministryofsupply.com	4479a458
 ministryprinting.com	bb34c1bd
 ministrytoyouth.myshopify.com	a9af6443
 minitruckimports.com	bb34c1bd
-miniverse.pl	4479a458
 miniversos.pt	61e64875
 miniwesst.com	a7746365
 miniworldminiaturas.com.br	05a9bb9e
@@ -117895,7 +117889,6 @@ miraiaudio.com	bb34c1bd
 miraicards.com	da39a3ee
 miraiclinical.com	8b50d914
 miraj-hammam-spa.myshopify.com	a9af6443
-mirakk.com	4479a458
 mirakki.myshopify.com	a9af6443
 miraldeco.com	05a9bb9e
 miramarforklift.com	bb34c1bd
@@ -117935,7 +117928,6 @@ miroclean.co	4479a458
 miroil.com	bb34c1bd
 miroirusa.com	a7746365
 miroshine.com	61e64875
-mirosol.com.ar	8b50d914
 mirror-and-hammer-films.myshopify.com	a9af6443
 mirror-lake-inn-resort-and-spa.myshopify.com	a9af6443
 mirror-magic-store.myshopify.com	a9af6443
@@ -117966,7 +117958,6 @@ misc-goods-co.myshopify.com	a9af6443
 miscarriageuk.org	05a9bb9e
 mischieftv.myshopify.com	a9af6443
 mischievouswoodwright.myshopify.com	a9af6443
-mischmasch.jp	4479a458
 misclaire.com	37007769
 miscosrl.com	05a9bb9e
 misctheshop.com	05a9bb9e
@@ -117990,7 +117981,6 @@ mishanto.com	bb34c1bd
 mishimoto.com	01fdce95
 mishmaoul-2.myshopify.com	a9af6443
 mishmash-imports.myshopify.com	a9af6443
-mishmashnaturals.com	4479a458
 misirli.com	a7746365
 misjoyas.cl	e7b8b954
 miskstoregermany.de	4479a458
@@ -118004,7 +117994,6 @@ misopaper.co.uk	bb34c1bd
 misoradesigns.in	4479a458
 misra.org.uk	05a9bb9e
 misradia.myshopify.com	a9af6443
-misri.in	37007769
 miss-america.myshopify.com	a9af6443
 miss-cherry-delight-official-merch.myshopify.com	a9af6443
 miss-chickpeas-bake-shop.myshopify.com	a9af6443
@@ -119388,7 +119377,6 @@ more-good.myshopify.com	a9af6443
 more-sevenoaks-shop.myshopify.com	a9af6443
 more-than-charms-888.myshopify.com	a9af6443
 moreadventures-2023.myshopify.com	a9af6443
-morealishop.it	4479a458
 moreau-lyon.fr	da39a3ee
 morebeer.com	b1550f0a
 moreboards.com	a7746365
@@ -119417,7 +119405,6 @@ morethanacoloringbook.myshopify.com	a9af6443
 morethanourbellies.myshopify.com	a9af6443
 morethanragz.com	bb34c1bd
 morethisway.co.uk	bb34c1bd
-morevalue.shop	4479a458
 moreweddings.co.uk	bb34c1bd
 moreyoga.co.uk	bb34c1bd
 morfey.ua	05a9bb9e
@@ -119519,7 +119506,6 @@ moshi.com	da39a3ee
 moshulu.co.uk	a7746365
 mosie-baby.myshopify.com	a9af6443
 mosiqati.com	05a9bb9e
-moskera.com	4479a458
 moskomoto.com	e7b8b954
 mosmosh.com	a7746365
 moso.vn	d440771f
@@ -119595,12 +119581,10 @@ mothersocker.myshopify.com	a9af6443
 mothersofanarchy.myshopify.com	a9af6443
 mothersoutfront.myshopify.com	a9af6443
 mothersparsh.com	4479a458
-mothersprotect.com	4479a458
 motherswork.com.sg	4479a458
 mothertobaby.org	05a9bb9e
 mothicaukeu.myshopify.com	a9af6443
 mothrastew.art	a9af6443
-motif.pk	4479a458
 motifaith-fitness-hales-corners.myshopify.com	a9af6443
 motifmedical.com	da39a3ee
 motifz.com.pk	a7746365
@@ -119636,7 +119620,6 @@ motoaggrandize.myshopify.com	a9af6443
 motoalliance.com.ua	05a9bb9e
 motoanimals.com	bb34c1bd
 motoblazer.com	bb34c1bd
-motoboutiquecb.com	4479a458
 motobus.myshopify.com	a9af6443
 motobuys.com	a7746365
 motocenter.co.il	05a9bb9e
@@ -119653,7 +119636,6 @@ motofix.gr	da39a3ee
 motogadget.com	fc552df4
 motogallery.com	da39a3ee
 motogearzero.com	bb34c1bd
-motogeniusstore.com	4479a458
 motogeo-apparel.myshopify.com	a9af6443
 motogo.com.au	bb34c1bd
 motogroup.sk	05a9bb9e
@@ -119670,7 +119652,6 @@ motomercado.com.ar	794b8973
 motomodz.com	a7746365
 motonline.com.br	1e9cbd32
 motooverhaul.com	bb34c1bd
-motopark.ma	4479a458
 motopiece.fr	a9af6443
 motoport.com	bb34c1bd
 motoproworks.com	61e64875
@@ -139016,7 +138997,7 @@ robinsons.com.sg	4479a458
 robinsonsappliances.com.ph	4479a458
 robinsonsjewelers.com	4479a458
 robinsprong.com	bb34c1bd
-roble.store	134ddf07
+roble.store	a9af6443
 roblesports.com	bb34c1bd
 roblox.com	9d3e8057
 robloxvaness.com	da39a3ee
@@ -148309,7 +148290,6 @@ song-academy.myshopify.com	a9af6443
 song-dog-farm.myshopify.com	a9af6443
 songbird-design-store.myshopify.com	a9af6443
 songbirdhd.com	bb34c1bd
-songbirdocarina.com	4479a458
 songbook-ink.myshopify.com	a9af6443
 songeniales.com	61e64875
 songfish.com.sg	bb34c1bd

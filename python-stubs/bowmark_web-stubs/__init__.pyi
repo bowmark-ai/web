@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b83bcbdcc2d6c73c9f1c7794905ff2c486255d318fe39eb13ac293256db7aa5d
+# Manifest version: c1a0abb02fc9c9382ebf9131af7aac2335f5d3fcca08e28d33b26b5b681db825
 # 104 capabilities, 1156 providers, 7280 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -116683,9 +116683,11 @@ class Cap_search(Protocol):
     (measured 2026-10-27). The fifth asks the engine the SAME query twice down the same exit
     — an answer that differs the second time is a random decoy, because an answerable query
     is stable across repeats (measured 2026-09-12). A merely partial substitution is still
-    not caught. For `news`, keep queries to 2–3 words: OR-joined and more-than-three-term
-    queries are unsupported and return an empty feed; short-query zeros remain ambiguous and
-    carry a retry warning.
+    not caught. For `news`, keep queries to 2–3 words: the feed answers nothing for an
+    OR-joined or more-than-three-term query, so when one comes back empty Bowmark asks each
+    OR-alternative separately, cut to its first three words, and a warning names the words
+    the rows were not filtered by; a zero on a short query is asked once more on a fresh
+    exit, and one that stays zero carries a retry warning.
     """
 
     async def web(self, query: str | Cap_search_web_query_u1_In, limit: float | None = None, options: Cap_search_CallOptions_In | None = None, /) -> Cap_search_SearchWebResult_Out:
@@ -116736,9 +116738,10 @@ class Cap_search(Protocol):
         for one query on one route inside ten seconds returned 4, 3, 2, 3 and 0 rows, and two
         exits disagreed (0 against 3) on that query in the same minute. Every zero therefore
         arrives carrying a warning saying so; retry short queries before reporting that nothing
-        has been written about something. Keep queries to 2–3 words: OR-joined and
-        more-than-three-term queries are unsupported on this feed, so split them into separate
-        calls instead of retrying.
+        has been written about something. Keep queries to 2–3 words: the feed answers nothing
+        for an OR-joined or more-than-three-term query, so Bowmark asks each alternative cut to
+        its first three words instead and names the words it dropped; separate short calls give
+        you control over which words are kept.
         """
 
 class Cap_sheds(Protocol):
