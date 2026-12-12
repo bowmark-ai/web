@@ -17,6 +17,8 @@
 // re-export would make the two a cycle. It is its own package entry (`exports["./hilton"]`).
 
 import { run } from "./index.js";
+import { openControlSender } from "./local-relay.js";
+import { parseSetCookie } from "./local-secrets.js";
 import {
   BowmarkError,
   type ClientOptions,
@@ -477,7 +479,14 @@ async function call<T>(
   // and merged into the session AS IT IS NOW: another call on the same session may have
   // refreshed it while this one ran, and this call's start-of-run copy must not undo that.
   if (updates !== null) {
-    const merged = mergeJar(decode(session.token), updates);
+    // Only what the run CHANGED goes back. A cookie handed back exactly as this call loaded it
+    // is not news, and writing it would undo a newer value another call (a probe's refresh)
+    // stored on the session meanwhile.
+    const loaded = new Map(jar.map((c) => [cookieKey(c), `${c.value}\u0000${c.expires ?? ""}`]));
+    const changed = (updates as RunLocalCookie[]).filter(
+      (c) => loaded.get(cookieKey(c)) !== `${c.value}\u0000${c.expires ?? ""}`,
+    );
+    const merged = mergeJar(decode(session.token), changed);
     if (merged.length > 0) {
       session.token = encode(merged);
       session.expiresAt = expiryOf(merged) ?? session.expiresAt;
@@ -568,10 +577,138 @@ export function getProfile(session: HiltonSession, opts?: HiltonCallOptions): Pr
 // Keeping a session alive
 // ---------------------------------------------------------------------------
 
-/** How often to probe, until a measured session life says otherwise. Hilton's session cookie
- * lives about 45 minutes and a signed-in session was measured signed out about 40 minutes
- * after sign-in, so a probe every 10 minutes gets three or four looks inside one life. */
+/** How often to probe. Hilton's refresh answer gives the access token 30 minutes
+ * (`expires_in: 1800`) and the refresh 45 (`refresh_expires_in: 2700`); a session refreshed
+ * every 20 minutes was measured alive past two hours (2026-12-12), and one left alone signed
+ * out at about 30-40 minutes. Every 10 minutes leaves room for one missed probe. */
 export const HILTON_PROBE_EVERY_SECONDS = 600;
+
+/** Hilton's own session refresh, the call that pushes a signed-in session's life out. */
+const REFRESH_URL = "https://www.hilton.com/dx-customer/auth/guests/refresh";
+const ACCOUNT_PAGE = "https://www.hilton.com/en/hilton-honors/guest/my-account/";
+const REFRESH_TIMEOUT_MS = 30_000;
+
+/** One raw request from this process. The relay's own client (`@bowmark/fingerprint` when
+ * installed), the same one a local run's hilton.com requests leave through. */
+type RefreshSend = (req: {
+  url: URL;
+  method: string;
+  headers: Record<string, string>;
+  body: Uint8Array;
+  timeoutMs: number;
+}) => Promise<{ status: number; setCookies: string[] }>;
+
+let openRefreshSender: () => Promise<{ send: RefreshSend; close(): void }> = openControlSender;
+
+/** @internal For tests: route the refresh request through `fn` instead of the network. */
+export function __setHiltonRefreshForTests(fn: RefreshSend | null): void {
+  openRefreshSender = fn ? async () => ({ send: fn, close: () => {} }) : openControlSender;
+}
+
+/** `Bearer <accessToken>` from the `webGuestToken` cookie (URL-encoded JSON), or null. */
+function bearerOf(cookies: RunLocalCookie[]): string | null {
+  const now = Date.now();
+  for (const c of cookies) {
+    if (c.name !== SESSION_COOKIE || (c.expires !== undefined && c.expires <= now)) continue;
+    try {
+      const parsed = JSON.parse(decodeURIComponent(c.value)) as {
+        accessToken?: unknown;
+        tokenType?: unknown;
+      };
+      if (typeof parsed.accessToken !== "string" || parsed.accessToken === "") continue;
+      const type =
+        typeof parsed.tokenType === "string" && /^[A-Za-z]+$/.test(parsed.tokenType)
+          ? parsed.tokenType
+          : "Bearer";
+      return `${type} ${parsed.accessToken}`;
+    } catch {}
+  }
+  return null;
+}
+
+/** Whether a browser would send this cookie to `url` (domain and path; expiry apart). */
+function sentTo(c: RunLocalCookie, url: URL): boolean {
+  const host = url.hostname.toLowerCase();
+  const domainOk = c.hostOnly
+    ? host === c.domain
+    : host === c.domain || host.endsWith(`.${c.domain}`);
+  const p = url.pathname;
+  const pathOk =
+    c.path === "/" || p === c.path || p.startsWith(c.path.endsWith("/") ? c.path : `${c.path}/`);
+  return domainOk && pathOk;
+}
+
+/** The Cookie header a browser would send to `url` from this jar. */
+function cookieHeaderFor(cookies: RunLocalCookie[], url: URL): string {
+  const now = Date.now();
+  return cookies
+    .filter((c) => (c.expires === undefined || c.expires > now) && sentTo(c, url))
+    .map((c) => `${c.name}=${c.value}`)
+    .join("; ");
+}
+
+/** Ask Hilton to refresh the session, from this process. Only a 200 is merged: on a dead
+ * session Hilton answers 401 and still sets a signed-out guest `webGuestToken`, which must
+ * never overwrite a session that a later look may find alive. Never throws. */
+async function refreshSession(session: HiltonSession): Promise<boolean> {
+  const jar = decode(session.token);
+  const auth = bearerOf(jar);
+  if (!auth) return false;
+  const url = new URL(REFRESH_URL);
+  let sender: { send: RefreshSend; close(): void };
+  try {
+    sender = await openRefreshSender();
+  } catch {
+    return false;
+  }
+  try {
+    const res = await sender.send({
+      url,
+      method: "POST",
+      headers: {
+        accept: "application/json",
+        "content-type": "application/json",
+        origin: "https://www.hilton.com",
+        referer: ACCOUNT_PAGE,
+        "dx-platform": "web",
+        authorization: auth,
+        cookie: cookieHeaderFor(jar, url),
+      },
+      body: new TextEncoder().encode("{}"),
+      timeoutMs: REFRESH_TIMEOUT_MS,
+    });
+    if (res.status !== 200) return false;
+    const now = Date.now();
+    const parsed = res.setCookies
+      .map((line) => parseSetCookie(line, url))
+      .filter((c): c is RunLocalCookie => c !== null);
+    // A past expiry (Max-Age=0, Expires in 1970) is Hilton deleting the cookie, never a value.
+    const gone = parsed.filter((c) => c.expires !== undefined && c.expires <= now);
+    const set = parsed
+      .filter((c) => !gone.includes(c))
+      .map((c) => normalize(c))
+      .filter((c): c is RunLocalCookie => c !== null);
+    if (!set.some((c) => c.name === SESSION_COOKIE && c.value !== "")) return false;
+    // Every stored copy the refresh request carried under a name Hilton re-set or deleted is
+    // replaced, whatever its domain scope: a `.hilton.com` copy of the retired token left
+    // beside a host-only new one would still be sent, and read as the bearer next time.
+    const replaced = (c: RunLocalCookie) =>
+      sentTo(c, url) && [...set, ...gone].some((u) => u.name === c.name && u.path === c.path);
+    // Merged into the session AS IT IS NOW and written back at once: Hilton retires the old
+    // token, so the rotated one must be what every later call sends.
+    const merged = mergeJar(
+      decode(session.token).filter((c) => !replaced(c)),
+      set,
+    );
+    session.token = encode(merged);
+    session.expiresAt = expiryOf(merged) ?? session.expiresAt;
+    return true;
+  } catch {
+    return false;
+  } finally {
+    sender.close();
+  }
+}
 
 export interface HiltonProbeResult {
   /** The member is still signed in. */
@@ -582,6 +719,11 @@ export interface HiltonProbeResult {
   memberNumber?: string;
   /** Hilton re-set at least one cookie, and the session now holds it. Store the session. */
   refreshed: boolean;
+  /** Hilton's session refresh accepted the session and issued a new token: its life was
+   * pushed out by about 30 minutes. False when the refresh was refused or not reachable; the
+   * session may still be alive (see `alive`), but it will not last unless a later probe
+   * extends it. */
+  extended: boolean;
   /** The session's cookies after the probe (the same as `HiltonSession.cookies(session)`). */
   cookies: RunLocalCookie[];
   /** The session's best-estimate expiry after the probe. */
@@ -592,16 +734,22 @@ export interface HiltonProbeResult {
   recommendedEverySeconds: number;
 }
 
-/** One read-only look that keeps a member's session warm, for a caller that schedules it
- * itself (a cron, an EventBridge rule). It sends the cheapest signed-in request Hilton answers,
- * the account page's own data loader, from your process, and merges any cookie Hilton re-set
- * into the session. It never writes to the account, never pauses for a sign-in, and answers
- * `alive: false` for a session Hilton has signed out. A refusal by Hilton's bot wall throws,
- * because it says nothing about the session.
+/** Keep a member's session alive, for a caller that schedules it itself (a cron, an
+ * EventBridge rule). Two requests, both from your process: Hilton's own session refresh
+ * (`POST /dx-customer/auth/guests/refresh`, the session's access token as the bearer), whose
+ * new token is merged into the session at once, then the cheapest signed-in read (the
+ * account page's data loader) to say whether the member is still signed in. It never changes
+ * the account, never pauses for a sign-in, and answers `alive: false` for a session Hilton has
+ * signed out. A refusal by Hilton's bot wall throws, because it says nothing about the session.
  *
- * Hilton's own page also calls `GET /dx-customer/auth/tokenValidate`, and that is not used:
- * measured 2026-12-11 it answers 204 even after the member is signed out, and re-sets only an
- * Akamai cookie, never the session cookie. */
+ * The refresh RETIRES the old token. Store the session after every probe, and do not run
+ * another call on the same session while a probe runs: one that started with the old token
+ * can come back signed out.
+ *
+ * Measured 2026-12-12: a session refreshed every 20 minutes stayed signed in past two hours,
+ * while Hilton's own page, left open and untouched, signed itself out 30 minutes after sign-in
+ * and never refreshed. `GET /dx-customer/auth/tokenValidate` is not used: it answers 204 even
+ * after the member is signed out and never extends the session. */
 export async function probe(
   session: HiltonSession,
   opts?: HiltonCallOptions,
@@ -613,6 +761,7 @@ export async function probe(
       .filter((c) => c.expires === undefined || c.expires > now)
       .map((c) => [cookieKey(c), `${c.value}\u0000${c.expires ?? ""}`]),
   );
+  const extended = await refreshSession(session);
   let alive: boolean;
   let memberNumber: string | undefined;
   try {
@@ -635,6 +784,7 @@ export async function probe(
     ...(alive ? {} : { reason: "signed_out" as const }),
     ...(alive && memberNumber ? { memberNumber } : {}),
     refreshed,
+    extended,
     cookies,
     expiresAt: session.expiresAt,
     observedAt: new Date().toISOString(),

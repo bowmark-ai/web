@@ -172954,6 +172954,24 @@ interface ShopifyCollection {
   productCount: number | null;
   updatedAt: string | null;
 }
+/** How much of a list this answer holds, in the shape every Bowmark list reader shares. */
+interface ListCoverage {
+  /** Rows in this answer. */
+  returned: number;
+  /** Rows read before the page filled. */
+  found: number;
+  /** The store's own total, when this door states one; null here (its count includes
+   * products hidden from the storefront). */
+  available: number | null;
+  /** true: rows are known to be missing. false: known whole. null: cannot tell. */
+  partial: boolean | null;
+  /** "limit": the page filled and nextCursor goes on. "complete": the list ended.
+   * "source-cap": the 25,000-row ceiling (no cursor) or a stretch the store hides
+   * (cursor goes on). */
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown";
+  /** The same value as cursor. */
+  nextCursor: string | null;
+}
 interface ShopifyCollectionProducts {
   handle: string;
   url: string;
@@ -172967,7 +172985,8 @@ interface ShopifyCollectionProducts {
   /** Empty on an ordinary page. One entry when the walk hit the store platform's
    * 25,000-row ceiling with the collection unfinished — a TRUNCATION, which a
    * null cursor on its own would read as the end of the list. */
-  warnings: string[];
+  warnings: string[];  /** This page as the shared list coverage. */
+  coverage: ListCoverage;
 }
 /** One page of a whole-catalogue walk. Advance it with the cursor; there is
  * deliberately no "fetch everything" call, because every row is a request
@@ -172986,7 +173005,8 @@ interface ShopifyProductPage {
   /** Empty on an ordinary page. One entry when the walk stopped at the 25,000-row
    * ceiling with the catalogue unfinished, or when the store hid so many products
    * that this page ran out of reads before limit rows arrived (the cursor goes on). */
-  warnings: string[];
+  warnings: string[];  /** This page as the shared list coverage. */
+  coverage: ListCoverage;
 }
 /** What resolveProductUrl hands back — the product a url names, and the variant
  * its own ?variant= selected. */
@@ -173453,6 +173473,24 @@ interface ShopifyCollection {
   productCount: number | null;
   updatedAt: string | null;
 }
+/** How much of a list this answer holds, in the shape every Bowmark list reader shares. */
+interface ListCoverage {
+  /** Rows in this answer. */
+  returned: number;
+  /** Rows read before the page filled. */
+  found: number;
+  /** The store's own total, when this door states one; null here (its count includes
+   * products hidden from the storefront). */
+  available: number | null;
+  /** true: rows are known to be missing. false: known whole. null: cannot tell. */
+  partial: boolean | null;
+  /** "limit": the page filled and nextCursor goes on. "complete": the list ended.
+   * "source-cap": the 25,000-row ceiling (no cursor) or a stretch the store hides
+   * (cursor goes on). */
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown";
+  /** The same value as cursor. */
+  nextCursor: string | null;
+}
 interface ShopifyCollectionProducts {
   handle: string;
   url: string;
@@ -173466,7 +173504,8 @@ interface ShopifyCollectionProducts {
   /** Empty on an ordinary page. One entry when the walk hit the store platform's
    * 25,000-row ceiling with the collection unfinished — a TRUNCATION, which a
    * null cursor on its own would read as the end of the list. */
-  warnings: string[];
+  warnings: string[];  /** This page as the shared list coverage. */
+  coverage: ListCoverage;
 }
 /** One page of a whole-catalogue walk. Advance it with the cursor; there is
  * deliberately no "fetch everything" call, because every row is a request
@@ -173485,7 +173524,8 @@ interface ShopifyProductPage {
   /** Empty on an ordinary page. One entry when the walk stopped at the 25,000-row
    * ceiling with the catalogue unfinished, or when the store hid so many products
    * that this page ran out of reads before limit rows arrived (the cursor goes on). */
-  warnings: string[];
+  warnings: string[];  /** This page as the shared list coverage. */
+  coverage: ListCoverage;
 }
 /** What resolveProductUrl hands back — the product a url names, and the variant
  * its own ?variant= selected. */
@@ -173695,12 +173735,28 @@ interface WooProduct {
   /** When the store answered, ISO 8601 UTC. */
   fetchedAt: string;
 }
+/** How much of a list this answer holds, in the shape every Bowmark list reader shares. */
+interface ListCoverage {
+  returned: number;
+  found: number;
+  /** The site's own total (X-WP-Total), or null when it sent none. */
+  available: number | null;
+  /** true: rows are known to be missing. false: known whole. null: cannot tell. */
+  partial: boolean | null;
+  /** "limit": more pages follow (nextCursor). "complete": this is the last page.
+   * "unknown": the site sent no counts, so a short page is only probably the end. */
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown";
+  /** The next page NUMBER as a string: pass Number(nextCursor) back as page. Null on the last page. */
+  nextCursor: string | null;
+}
 interface WooProductPage {
   products: WooProduct[];
   page: number;
   /** The store's own page count; null when it sent none. Stop when page reaches it. */
   totalPages: number | null;
   total: number | null;
+  /** This page as the shared list coverage. */
+  coverage: ListCoverage;
 }
 interface WooCategory {
   /** What searchProducts' { category } takes, as does the slug. */
@@ -173842,12 +173898,28 @@ interface WooProduct {
   /** When the store answered, ISO 8601 UTC. */
   fetchedAt: string;
 }
+/** How much of a list this answer holds, in the shape every Bowmark list reader shares. */
+interface ListCoverage {
+  returned: number;
+  found: number;
+  /** The site's own total (X-WP-Total), or null when it sent none. */
+  available: number | null;
+  /** true: rows are known to be missing. false: known whole. null: cannot tell. */
+  partial: boolean | null;
+  /** "limit": more pages follow (nextCursor). "complete": this is the last page.
+   * "unknown": the site sent no counts, so a short page is only probably the end. */
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown";
+  /** The next page NUMBER as a string: pass Number(nextCursor) back as page. Null on the last page. */
+  nextCursor: string | null;
+}
 interface WooProductPage {
   products: WooProduct[];
   page: number;
   /** The store's own page count; null when it sent none. Stop when page reaches it. */
   totalPages: number | null;
   total: number | null;
+  /** This page as the shared list coverage. */
+  coverage: ListCoverage;
 }
 interface WooCategory {
   /** What searchProducts' { category } takes, as does the slug. */

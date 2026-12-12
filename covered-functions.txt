@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 168,855 sites, generated 2026-12-12.
+# Every website Bowmark covers and the functions it has: 168,854 sites, generated 2026-12-12.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -73098,6 +73098,7 @@ dailybebe.com	e029e283
 dailybliss-co.myshopify.com	a9af6443
 dailyblooms.com.au	da39a3ee
 dailybrett.myshopify.com	a9af6443
+dailycamera.com	da39a3ee
 dailychemist.com	bb34c1bd
 dailyclout.io	05a9bb9e
 dailydigest.com	d3cb4816
@@ -106171,7 +106172,6 @@ kollagens.com	a9af6443
 kollegiate-kups.myshopify.com	a9af6443
 kollektedbyas.myshopify.com	a9af6443
 kollektionen2026.myshopify.com	a9af6443
-kollercut.com	37007769
 kollus.com	d6c70325
 koloazipline.myshopify.com	a9af6443
 kolohekaistore.myshopify.com	a9af6443
@@ -106290,7 +106290,6 @@ kootenaybotanicals.zone	bb34c1bd
 koottukari.in	bb34c1bd
 kopari.myshopify.com	a9af6443
 koparibeauty.com	4479a458
-koparoclean.com	4479a458
 kopidakis.com	05a9bb9e
 kopk.dk	61e64875
 kopou.in	bb34c1bd
@@ -106316,7 +106315,6 @@ koreafillerexperts.com	bb34c1bd
 koreafoods.co.uk	05a9bb9e
 korean-american-cooking-comics.myshopify.com	a9af6443
 korean-art-agency-ltd.myshopify.com	a9af6443
-korean-skincare.fr	4479a458
 koreanbeautys.com	4479a458
 koreancosmetics.eu	05a9bb9e
 koreanfood.in	a9af6443
@@ -108392,6 +108390,7 @@ lcieducation.com	da39a3ee
 lcisaubonne.myshopify.com	a9af6443
 lcjvaucresson-store.myshopify.com	a9af6443
 lck-international.co.uk	bb34c1bd
+lcosmetics.ee	da39a3ee
 lcp.co.il	05a9bb9e
 lcps.org.uk	bb34c1bd
 lcpshop.net	05a9bb9e
@@ -118236,6 +118235,7 @@ mobility-health-nz.myshopify.com	61e64875
 mobility2you.com	e7b8b954
 mobilityandwellness.com.au	bb34c1bd
 mobilitydirectni.com	bb34c1bd
+mobilityexpress.com	da39a3ee
 mobilitypluswheelchairs.co.uk	37007769
 mobilityscootersforhire.com.au	bb34c1bd
 mobilitystore.com.au	bb34c1bd
@@ -135154,7 +135154,6 @@ questws.myshopify.com	a9af6443
 queuniverse.com	4479a458
 quevedo.pt	bb34c1bd
 qui-fait-quoi.myshopify.com	a9af6443
-quiabeauty.com	4479a458
 quick-buy-button.myshopify.com	61e64875
 quick-checkout-buy-button.myshopify.com	61e64875
 quick-creations.myshopify.com	a9af6443

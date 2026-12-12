@@ -317,15 +317,19 @@ await save(session); // updated in place: Hilton re-sets cookies, so store it af
   `hilton_bad_arguments`. A `partial` answer throws rather than returning a narrower object as whole.
 - Each function takes an optional last argument (`apiKey`, `baseUrl`, `fetch`, `headers`,
   `signal`, `onLog`); any other key is dropped, so it cannot change the egress or the session.
-- Concurrent calls on one session are safe: each merges the cookies Hilton re-set into the
-  session as it is when the call ends, and a cookie the run did not re-set is kept.
+- Concurrent READS on one session are safe: each merges the cookies Hilton re-set into the
+  session as it is when the call ends, and a cookie the run did not re-set is kept. A `probe`
+  is the exception (below): run it alone.
 
-**Is the session still signed in: `probe(session)`** (also `HiltonSession.probe`). One read-only
-look, the account page's own data loader, sent from your process. It never writes and never
-pauses (a signed-out member is `alive: false`, not an error), and it answers `{ alive, reason?, memberNumber?, refreshed, cookies, expiresAt, observedAt, recommendedEverySeconds }`; `memberNumber` (the Honors number) says which member the session is.
-`alive: false` means Hilton signed the member out; a bot-wall refusal throws instead, because
-it says nothing about the session. You schedule it; Bowmark runs nothing for you. For example, a
-Lambda on an EventBridge `rate(10 minutes)` rule:
+**Keep the session alive: `probe(session)`** (also `HiltonSession.probe`). Two requests, both
+sent from your process: Hilton's own session refresh (`POST /dx-customer/auth/guests/refresh`,
+bearing the session's access token), whose new token goes into the session at once, then one
+read-only look at the account page's data loader. It never changes the account and never pauses
+(a signed-out member is `alive: false`, not an error), and it answers `{ alive, reason?, memberNumber?, refreshed, extended, cookies, expiresAt, observedAt, recommendedEverySeconds }`;
+`memberNumber` (the Honors number) says which member the session is, and `extended: true` says
+Hilton issued a new token (about 45 more minutes). `alive: false` means Hilton signed the member
+out; a bot-wall refusal throws instead, because it says nothing about the session. You schedule
+it; Bowmark runs nothing for you. For example, a Lambda on an EventBridge `rate(10 minutes)` rule:
 
 ```ts
 import { probe } from "@bowmark/web/hilton";
@@ -334,16 +338,17 @@ export const handler = async () => {
   for (const member of await membersWithSessions()) {
     const r = await probe(member.session).catch((err) => ({ alive: null, err }));
     if (r.alive === false) await markSignedOut(member); // ask them to sign in again
-    await saveSession(member); // always: a probe that threw may still have taken new cookies
+    await saveSession(member); // ALWAYS: the refresh retired the old token
   }
 };
 ```
 
-**A probe does not extend the session.** Measured 2026-12-11: probed every 10 minutes, a
-signed-in session still ended about 30 minutes after sign-in (earlier sign-ins: about 40), and the
-token's expiry never moved. Use `probe` to learn a member is signed out and ask them to sign in
-again, not to keep them signed in. `recommendedEverySeconds` is 600. Hilton's own `tokenValidate`
-keep-alive is not used: it answers 204 even after sign-out.
+**The refresh retires the old token.** Save the session after every probe (even one that threw),
+and do not run another call on the same session while its probe runs: a call that started with
+the old token can come back signed out. Measured 2026-12-12: a session refreshed every 20 minutes
+stayed signed in past two hours, while one left alone (Hilton's own page open, untouched) signed
+out 30 minutes after sign-in. `recommendedEverySeconds` is 600. Hilton's `tokenValidate` is not
+used: it answers 204 even after sign-out and never extends the session.
 
 ### A site's own tools — `bowmark.sites["<host>"].<tool>(args)`
 
