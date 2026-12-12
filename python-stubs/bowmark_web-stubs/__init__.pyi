@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: ec9fce9ddbf6d470ce57abdacaa64560632aea08531f357410c471f0ee9808d9
+# Manifest version: 87485d8b3caa44e71c9e37ab9d629bb4c5be00443e451163911ecaa46c79daea
 # 104 capabilities, 1161 providers, 7298 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -42537,6 +42537,8 @@ class Prv_g2_listReviews_args_u0_In(TypedDict):
     slug: NotRequired[str]
     stars: NotRequired[float | Sequence[float]]
     limit: NotRequired[float]
+    after: NotRequired[str]
+    timeoutMs: NotRequired[float]
 
 class Prv_g2_G2ReviewList_Out(TypedDict):
     product: Prv_g2_G2ReviewList_Out_product_Out
@@ -136173,9 +136175,10 @@ class Prv_furniture(Protocol):
 class Prv_g2(Protocol):
     """G2 — the world's largest B2B software review marketplace. search() runs G2's own site
     search; getProduct() reads one product's published aggregate rating and category off its
-    review page; listReviews() returns every review G2's feeds reach (one feed per star
-    bucket, past the feed's 25) — text, rating, date and reviewer role, company size and
-    industry — off G2's own review feed, with no browser.
+    review page; listReviews() returns every review G2's feeds reach (splitting each full
+    feed by G2's own filters, past the feed's 25, with a resume cursor) — text, rating, date
+    and reviewer role, company size and industry — off G2's own review feed, with no
+    browser.
     """
 
     async def search(self, args: Prv_g2_search_args_In, /) -> list[Prv_g2_G2SearchResult_Out]:
@@ -136204,19 +136207,27 @@ class Prv_g2(Protocol):
 
     async def listReviews(self, args: Prv_g2_listReviews_args_u0_In | str, /) -> Prv_g2_G2ReviewList_Out:
         """Every review of one G2 product that G2's own per-product review feeds reach, newest
-        first — browserless. G2's feed serves 25 per request with no pages, so this reads one
-        feed per star bucket and splits a full bucket by company size (UpSlide: 39, InfoTrack:
-        45+ on 2026-12-03, where one feed gave 25). Takes a G2 product URL (product page,
-        reviews page or a single review URL — `{ url }`) or `{ slug }`, an optional `stars`
-        filter (whole stars 1-5, one number or an array; G2's own buckets, so 5 also returns
-        4.5-star reviews and 1 returns 0-1) and an optional `limit` (1-500, default all).
-        Returns `product` { slug, name, url } — the CURRENT slug, so a renamed product comes
-        back under its new one — and `reviews`, each with id, url, title, rating (0-5, half
-        stars), publishedAt (ISO), reviewer { name, role, companySize, industry } ("Verified
-        User" when anonymous), likes, dislikes, problemsSolved, recommendations and every
-        question/answer pair verbatim. `warnings` says when G2 holds more than came back (a feed
-        that was still full at 25) or a bucket's feed failed. Reviews are deduped on `id` and
-        sorted by publishedAt, newest first. No aggregate rating here — that is `getProduct`.
+        first — browserless. G2's feed serves the newest 25 for a filter with no pages, so the
+        filters are the pages: a full feed is split by star bucket, then company size, then
+        reviewer role, then region, then the reviewers' own industries (plus a feed for every
+        other industry), and a feed still full after all of them is searched by common review
+        words (measured 2026-12-12: InfoTrack 111 of the 118 G2 shows, UpSlide 70, Cendyn CRM
+        2). One call reads feeds for ~22 s (or `timeoutMs` less 3 s) and returns
+        `coverage.nextCursor` when feeds are left; pass it back as `{ after }` (alone, or with
+        the same product) for the rest, which returns only reviews not returned before. A
+        `limit` cut also carries a cursor. Takes a G2 product URL (product page, reviews page or
+        a single review URL — `{ url }`) or `{ slug }`, an optional `stars` filter (whole stars
+        1-5, one number or an array; G2's own buckets, so 5 also returns 4.5-star reviews and 1
+        returns 0-1), an optional `limit` (1-500, default all), `after` (a
+        `coverage.nextCursor`) and `timeoutMs`. Returns `product` { slug, name, url } — the
+        CURRENT slug, so a renamed product comes back under its new one — and `reviews`, each
+        with id, url, title, rating (0-5, half stars), publishedAt (ISO), reviewer { name, role,
+        companySize, industry } ("Verified User" when anonymous), likes, dislikes,
+        problemsSolved, recommendations and every question/answer pair verbatim. `coverage` says
+        whether the walk is complete (`stopReason: "complete"`); `warnings` names a feed that
+        failed (the cursor reads it again) or one still full after every filter. Reviews are
+        deduped on `id` and sorted by publishedAt, newest first. No aggregate rating here — that
+        is `getProduct`.
         """
 
 class Prv_gap(Protocol):

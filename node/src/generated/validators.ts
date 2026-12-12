@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: ec9fce9ddbf6d470ce57abdacaa64560632aea08531f357410c471f0ee9808d9
+// Manifest version: 87485d8b3caa44e71c9e37ab9d629bb4c5be00443e451163911ecaa46c79daea
 // 7298 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "ec9fce9ddbf6d470ce57abdacaa64560632aea08531f357410c471f0ee9808d9",
+  "version": "87485d8b3caa44e71c9e37ab9d629bb4c5be00443e451163911ecaa46c79daea",
   "units": {
     "address_validation": {
       "defs": {
@@ -89214,6 +89214,20 @@ export const VALIDATORS: ValidatorTable = {
                         "k": "number"
                       },
                       "optional": true
+                    },
+                    {
+                      "name": "after",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "timeoutMs",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
                     }
                   ]
                 },
@@ -89229,7 +89243,7 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "search": "6300a52639bf3b22",
         "getProduct": "2a8ec2f04bfe4081",
-        "listReviews": "1f965a431755346a"
+        "listReviews": "cf2ddbd159b1442d"
       }
     },
     "providers.gap": {

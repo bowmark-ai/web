@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 168,973 sites, generated 2026-12-12.
+# Every website Bowmark covers and the functions it has: 168,959 sites, generated 2026-12-12.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -2722,7 +2722,6 @@
 = e728a8a4 browseSection browseTopic getArticle getArticleComments getAuthor getCommentReplies getCurrentUser getHoroscope getVideo listColumnists listGames listLatest listMyComments listNewsletters listPodcasts listSections listTopics listVideos postComment replyToComment searchArticles voteOnComment
 = e7427a0a alertas_previsualizar#858b6d10 anadir_favorita#d33083ca borrar_alerta#ddbed185 buscar_bienes#f293bcad buscar_por_codigo#5a044258 comentar_favorita#6c319562 consumo#daea6ffc crear_alerta#76dde846 enviar_sugerencia#78525b60 estado_favorita#404d98e9 explicar_concepto#1385d514 fetch#5a746161 listar_alertas#daea6ffc listar_favoritas#bcb019ac listar_municipios#3338fafd listar_notificaciones#87a0941e listar_provincias#daea6ffc marcar_notificaciones#8896deef mi_cuenta#daea6ffc opciones_filtros#daea6ffc pausar_alerta#ddbed185 quitar_favorita#bc920b9b reactivar_alerta#ddbed185 renombrar_alerta#640b2df6 search#8b18a283 ver_alerta#ddbed185 ver_bien#4708aca0 ver_lote#d705be3a ver_subasta#9fcce501
 = e7477fc2 compare_prices#4c45ce48 find_seats#5112d973 find_similar_shows#b86eb0f7 get_seat_prices#bae6eae2 get_show_details#b86eb0f7 list_performances#533b77d9 list_shows#0d6307d7 recommend_seats#79067d49 search_shows#f67d85e3
-= e75e5d57 get_trend#bfa36049 list_problems#2f2dd3da list_settings#de1982f5 problem_summary#55fe3c7d update_settings#948ef113 whoami#7fb928f8
 = e7645541 ocaml_module_changes#aac6004a ocaml_module_documentation#ff1503db ocaml_module_find#81160df1 ocaml_package_build_information#d0f03cee ocaml_package_changelog#60b6bb17 ocaml_package_dependencies#75f6635b ocaml_package_documentation#75f6635b ocaml_package_reverse_dependencies#75f6635b ocaml_package_versions#35f92fb5
 = e76cbaf6 get_dataservice_info#c051fe7c get_dataservice_openapi_spec#9afe668f get_dataset_info#af4d9f1e get_metrics#1173ee4e get_resource_info#ca9aa14b list_dataset_resources#c7b66fef query_resource_data#385b8e89 search_dataservices#d16980f6 search_datasets#087d8bd4 search_organizations#a2ff5089
 = e78926fe bookAppointment cancelAppointment findTenant getAvailableTimes getMyProfile getService listCenters listClassSessions listGiftCards listMyAppointments listProviders listServiceCategories rescheduleAppointment searchServices updateMyProfile
@@ -48971,7 +48970,6 @@ ailofy.com	da39a3ee
 aim-distribution.com	61e64875
 aim-horse.myshopify.com	a9af6443
 aim-language-learning-store.myshopify.com	a9af6443
-aima-online.de	4479a458
 aimairafrica.myshopify.com	a9af6443
 aimallestore.com.au	da39a3ee
 aimarms.com	bb34c1bd
@@ -50989,7 +50987,6 @@ amiri.com	4479a458
 amirisu-kurumi.myshopify.com	a9af6443
 amirisu.com	da39a3ee
 amirkabircarpet.ir	05a9bb9e
-amirmotiwala.com	da39a3ee
 amirobeauty.com	da39a3ee
 amis-instinct.ro	05a9bb9e
 amis-rx.cl	685e74a3
@@ -51081,7 +51078,6 @@ amper.lv	05a9bb9e
 ampere-electronics.com	05a9bb9e
 amphicar.nu	bb34c1bd
 amphora.cl	a7746365
-amphora.com.ar	da39a3ee
 amphora.pe	da39a3ee
 amphorabakery.com	bb34c1bd
 amphorea.co.uk	bb34c1bd
@@ -51188,7 +51184,6 @@ an-dre-art.com	bb34c1bd
 an-off-grid-life.myshopify.com	a9af6443
 an-unlikely-pear.myshopify.com	a9af6443
 ana-balahan.myshopify.com	a9af6443
-ana-cortez.com	da39a3ee
 ana-illueca-ceramics.myshopify.com	a9af6443
 ana-marketing-agency.myshopify.com	a9af6443
 ana-seixas-shop.myshopify.com	a9af6443
@@ -52858,7 +52853,6 @@ archibiz.myshopify.com	a9af6443
 archiesfootwear.com	a7746365
 archiesfootwear.com.au	4479a458
 archiesforge.co.uk	a7746365
-archiesonline.com	4479a458
 archiherbals.com	bb34c1bd
 archimedes.pl	05a9bb9e
 archimedilsrl.it	61e64875
@@ -64304,7 +64298,6 @@ cahayasejati.co.id	bb34c1bd
 cahillsoflimerick.com	05a9bb9e
 cahistoryteachers.myshopify.com	a9af6443
 cahokiamounds.org	bb34c1bd
-cahoot.in	4479a458
 caiman-distribution.myshopify.com	a9af6443
 cainofheswall.co.uk	bb34c1bd
 cainte.com	a7746365
@@ -73895,7 +73888,6 @@ davsonsales.com	61e64875
 davywine.co.uk	bb34c1bd
 dawa.center	5f669fe4
 dawahstore.ng	bb34c1bd
-dawayo.de	37007769
 dawbu.com	4479a458
 dawes-the-band.myshopify.com	a9af6443
 dawgflex.com	61e64875
@@ -87927,6 +87919,7 @@ futbar.myshopify.com	a9af6443
 futbolbogotano.com	da39a3ee
 futbolcult.myshopify.com	a9af6443
 futbolsites.net	685e74a3
+futelle.com	e029e283
 futhark.org	bb34c1bd
 futinator.myshopify.com	a9af6443
 futmomento23.myshopify.com	a9af6443
@@ -91315,7 +91308,6 @@ gormanshop.com.au	8b50d914
 goroav.com	a7746365
 gorrie-b2b-vendor-site.myshopify.com	a9af6443
 gorsedhkernow.org.uk	bb34c1bd
-gorsuch.com	4479a458
 gortaristudio.com	da39a3ee
 goruck.com	4479a458
 gorurghash.com	bb34c1bd
@@ -104714,7 +104706,6 @@ kelyoz.com	a7746365
 kemeistore.pk	4479a458
 kemeticscience.myshopify.com	a9af6443
 kemicalkonnect.com	bb34c1bd
-kemimoto.com	4479a458
 kemistry87.myshopify.com	a9af6443
 kemitec-store.myshopify.com	a9af6443
 kemosaberecords.myshopify.com	a9af6443
@@ -105871,7 +105862,6 @@ klaiyihair.com	4479a458
 klakavinnslan.myshopify.com	a9af6443
 klamathsiskiyouseeds.com	bb34c1bd
 klamer-home.com	a7746365
-klantenvertellen.nl	e75e5d57
 klapel.myshopify.com	a9af6443
 klapp.md	bb34c1bd
 klapperglas.myshopify.com	a9af6443
@@ -110021,7 +110011,6 @@ lime-out.myshopify.com	a9af6443
 lime-vbs.com	bb34c1bd
 limebase.co.uk	bb34c1bd
 limelight.pk	a7746365
-limelightdiamonds.com	4479a458
 limelush.com	a7746365
 limepeaks.co.uk	bb34c1bd
 limericki.com	61e64875
@@ -125803,7 +125792,6 @@ okdose.in	bb34c1bd
 okeeffemuseum.org	bb34c1bd
 okende.myshopify.com	a9af6443
 okgoalie.myshopify.com	a9af6443
-okhai.org	4479a458
 okiaya.com	bb34c1bd
 okiedokeycabins.myshopify.com	a9af6443
 okillydokilly.myshopify.com	a9af6443
@@ -126780,6 +126768,7 @@ openscied.myshopify.com	a9af6443
 opensea.io	09a0a11c
 opensignin.myshopify.com	61e64875
 openskybooks.myshopify.com	a9af6443
+openstatus.dev	da39a3ee
 openstreetmap.org	24c5708e
 openstudiojazz.com	05a9bb9e
 openstudycollege.com	4479a458
@@ -132740,7 +132729,6 @@ powerbar.com	a7746365
 powerbelt3d.com	bb34c1bd
 powerblock.com	a7746365
 powerboat.myshopify.com	a9af6443
-powerboltandtool.com	4479a458
 powerbreezer.com	bb34c1bd
 powerbulbs.com	61e64875
 powerclass.org	05a9bb9e
@@ -140851,7 +140839,6 @@ saleaccs.net	bb34c1bd
 salebarbes.myshopify.com	a9af6443
 saleemfabrics.pk	e7b8b954
 salehabad.org	05a9bb9e
-salejano.nl	4479a458
 salem-family-ministries.myshopify.com	a9af6443
 salem-farms.myshopify.com	a9af6443
 salem-wax-museum-and-salem-witch-village.myshopify.com	a9af6443
@@ -146120,7 +146107,6 @@ sister-s-sweet-treats.myshopify.com	a9af6443
 sisterandsoul.com.au	da39a3ee
 sisterjane.com	8b50d914
 sisterly-labs.myshopify.com	a9af6443
-sisterray.co.uk	da39a3ee
 sisters-love-chemistry-merch.myshopify.com	a9af6443
 sisters-of-life-canada.myshopify.com	a9af6443
 sisters-whimzy.myshopify.com	a9af6443
@@ -149105,6 +149091,7 @@ sportega.fr	bd7908bd
 sportega.hu	bd7908bd
 sportega.ie	bd7908bd
 sportega.it	bd7908bd
+sportega.pl	bd7908bd
 sportega.ro	bd7908bd
 sportextremaduracd.myshopify.com	a9af6443
 sportfitness.co	a7746365
@@ -159666,7 +159653,6 @@ tools4flooringandmore.co.uk	bb34c1bd
 tools4painting.com	da39a3ee
 tools4trade.co.uk	4479a458
 toolsforcreators.org	bb34c1bd
-toolsmart.pk	da39a3ee
 toolstore.com.co	a9af6443
 toolstote.com	bb34c1bd
 toolsvoordelig.nl	61e64875
@@ -171479,7 +171465,6 @@ zerognecklace.de	a9af6443
 zerogravitysafety.co.uk	bb34c1bd
 zeroharm.in	61e64875
 zeroinfy.in	a7746365
-zerolifestyle.co	8b50d914
 zerolivigno.myshopify.com	a9af6443
 zeromouse.com	61e64875
 zeroreasonswhy.myshopify.com	a9af6443

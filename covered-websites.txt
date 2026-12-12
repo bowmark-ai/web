@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 168,973 sites, generated 2026-12-12.
+# Every website Bowmark covers: 168,959 sites, generated 2026-12-12.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -45959,7 +45959,6 @@ ailofy.com	ailofy.com	14
 aim-distribution.com	AIM Distribution	22
 aim-horse.myshopify.com	Aim'Horse	10
 aim-language-learning-store.myshopify.com	CDN AIM Language Learning	10
-aima-online.de	aima-online.de	1
 aimairafrica.myshopify.com	AIM AIR Swag Store	10
 aimallestore.com.au	aimallestore.com.au	14
 aimarms.com	AimArms	6
@@ -47977,7 +47976,6 @@ amiri.com	amiri.com	14
 amirisu-kurumi.myshopify.com	amirisu kurumi	10
 amirisu.com	amirisu.com	14
 amirkabircarpet.ir	Amirkabircarpet	4
-amirmotiwala.com	amirmotiwala.com	14
 amirobeauty.com	amirobeauty.com	14
 amis-instinct.ro	Amis-instinct	4
 amis-rx.cl	amis-rx.cl	10
@@ -48069,7 +48067,6 @@ amper.lv	Amper	4
 ampere-electronics.com	Ampere-electronics	4
 amphicar.nu	Amphicar.nu	6
 amphora.cl	Amphora Chile	22
-amphora.com.ar	amphora.com.ar	14
 amphora.pe	amphora.pe	14
 amphorabakery.com	Amphora Bakery	6
 amphorea.co.uk	Amphorea Packaging LTD	6
@@ -48176,7 +48173,6 @@ an-dre-art.com	AN-DRE-ART	6
 an-off-grid-life.myshopify.com	An Off Grid Life	10
 an-unlikely-pear.myshopify.com	An Unlikely Pear	10
 ana-balahan.myshopify.com	Ana Balahan	10
-ana-cortez.com	ana-cortez.com	1
 ana-illueca-ceramics.myshopify.com	Ana illueca ceramics	10
 ana-marketing-agency.myshopify.com	ANA MARKETING AGENCY	10
 ana-seixas-shop.myshopify.com	Ana Seixas Shop	10
@@ -49846,7 +49842,6 @@ archibiz.myshopify.com	Archibiz	10
 archiesfootwear.com	Archies Footwear USA	22
 archiesfootwear.com.au	archiesfootwear.com.au	14
 archiesforge.co.uk	Archies Forge	22
-archiesonline.com	archiesonline.com	14
 archiherbals.com	Archi Herbals	6
 archimedes.pl	Archimedes	4
 archimedilsrl.it	Archimedil	22
@@ -61292,7 +61287,6 @@ cahayasejati.co.id	CV Cahaya Sejati	6
 cahillsoflimerick.com	M. CAHILL & SON	4
 cahistoryteachers.myshopify.com	California History Teachers	10
 cahokiamounds.org	Cahokia Mounds State Historic Site	6
-cahoot.in	cahoot.in	14
 caiman-distribution.myshopify.com	Caiman Distribution	10
 cainofheswall.co.uk	Cain of Heswall	6
 cainte.com	CAINTÈ	22
@@ -70883,7 +70877,6 @@ davsonsales.com	Davson Sales	22
 davywine.co.uk	Davy's Wine Merchants	6
 dawa.center	dawa.center	3
 dawahstore.ng	BEST ISLAMIC BOOKSTORE IN NIGERIA DAWAH STORE	6
-dawayo.de	dawayo.de	16
 dawbu.com	dawbu.com	14
 dawes-the-band.myshopify.com	Dawes Merch Store	10
 dawgflex.com	daWg	22
@@ -84915,6 +84908,7 @@ futbar.myshopify.com	Fútbar Merch Shop	10
 futbolbogotano.com	futbolbogotano.com	10
 futbolcult.myshopify.com	Futbol Cult	10
 futbolsites.net	futbolsites.net	10
+futelle.com	futelle.com	1
 futhark.org	Futhark	6
 futinator.myshopify.com	Futinator	10
 futmomento23.myshopify.com	FM Cases	10
@@ -88303,7 +88297,6 @@ gormanshop.com.au	gormanshop.com.au	16
 goroav.com	Roav	22
 gorrie-b2b-vendor-site.myshopify.com	Gorrie - Client Owned Inventory	10
 gorsedhkernow.org.uk	Gorsedh Kernow	6
-gorsuch.com	gorsuch.com	1
 gortaristudio.com	gortaristudio.com	16
 goruck.com	goruck.com	14
 gorurghash.com	Gorur Ghash	6
@@ -101702,7 +101695,6 @@ kelyoz.com	Kelyoz	22
 kemeistore.pk	kemeistore.pk	14
 kemeticscience.myshopify.com	Kemetic Science Institute	10
 kemicalkonnect.com	Kemical Konnect	6
-kemimoto.com	kemimoto.com	14
 kemistry87.myshopify.com	Kemistry	10
 kemitec-store.myshopify.com	KEMITEC STORE	10
 kemosaberecords.myshopify.com	Kemosabe	10
@@ -102859,7 +102851,6 @@ klaiyihair.com	klaiyihair.com	14
 klakavinnslan.myshopify.com	klakavinnslan	10
 klamathsiskiyouseeds.com	Klamath Siskiyou Native Seeds	6
 klamer-home.com	KLAMER	22
-klantenvertellen.nl	klantenvertellen.nl	6
 klapel.myshopify.com	Klapel	10
 klapp.md	Klapp Cosmetics Moldova	6
 klapperglas.myshopify.com	KLAPPERGLAS	10
@@ -107009,7 +107000,6 @@ lime-out.myshopify.com	Lime Out	10
 lime-vbs.com	LIME	6
 limebase.co.uk	Limebase	6
 limelight.pk	Limelightpk	22
-limelightdiamonds.com	limelightdiamonds.com	14
 limelush.com	Lime Lush Boutique	22
 limepeaks.co.uk	Limepeaks Fitness ™	6
 limericki.com	Lime Ricki	22
@@ -122791,7 +122781,6 @@ okdose.in	Ok Dose	6
 okeeffemuseum.org	The Georgia O'Keeffe Museum	6
 okende.myshopify.com	ØKENDE	10
 okgoalie.myshopify.com	okgoalie	10
-okhai.org	okhai.org	1
 okiaya.com	Okiaya Fishing Rods Big Game Fishing Equipment	6
 okiedokeycabins.myshopify.com	Okie Dokey Cabins & Castles	10
 okillydokilly.myshopify.com	Okilly Dokilly Online Leftorium	10
@@ -123768,6 +123757,7 @@ openscied.myshopify.com	OpenSciEd	10
 opensea.io	opensea.io	1
 opensignin.myshopify.com	opensignin	8
 openskybooks.myshopify.com	Open Sky Books	10
+openstatus.dev	openstatus.dev	3
 openstreetmap.org	OpenStreetMap — find places and addresses (geocoding)	2
 openstudiojazz.com	Openstudiojazz	4
 openstudycollege.com	openstudycollege.com	14
@@ -129728,7 +129718,6 @@ powerbar.com	Powerbar	22
 powerbelt3d.com	Powerbelt3D	6
 powerblock.com	PowerBlock	22
 powerboat.myshopify.com	POWERBOAT&SAFARI	10
-powerboltandtool.com	powerboltandtool.com	14
 powerbreezer.com	Power Breezer	6
 powerbulbs.com	Powerbulbs	22
 powerclass.org	Powerclass	4
@@ -137839,7 +137828,6 @@ saleaccs.net	SaleAccs.Net	6
 salebarbes.myshopify.com	Salebarbes	10
 saleemfabrics.pk	Saleem Fabrics	24
 salehabad.org	Salehabad	4
-salejano.nl	salejano.nl	14
 salem-family-ministries.myshopify.com	Salem Family Ministries	10
 salem-farms.myshopify.com	The Farmacy	10
 salem-wax-museum-and-salem-witch-village.myshopify.com	Salem Wax Museum & Salem Witch Village	10
@@ -143108,7 +143096,6 @@ sister-s-sweet-treats.myshopify.com	Sisters In Style	10
 sisterandsoul.com.au	sisterandsoul.com.au	14
 sisterjane.com	sisterjane.com	14
 sisterly-labs.myshopify.com	SISTERLY	10
-sisterray.co.uk	sisterray.co.uk	16
 sisters-love-chemistry-merch.myshopify.com	Sisters Love Chemistry	10
 sisters-of-life-canada.myshopify.com	Sisters of Life - Canada	10
 sisters-whimzy.myshopify.com	Sister's WhimZy	10
@@ -146093,6 +146080,7 @@ sportega.fr	sportega.fr	6
 sportega.hu	sportega.hu	6
 sportega.ie	sportega.ie	6
 sportega.it	sportega.it	6
+sportega.pl	sportega.pl	6
 sportega.ro	sportega.ro	6
 sportextremaduracd.myshopify.com	SPORT SHOP	10
 sportfitness.co	Sportfitness	22
@@ -156654,8 +156642,7 @@ tools4flooringandmore.co.uk	Tools 4 Flooring and More	6
 tools4painting.com	tools4painting.com	14
 tools4trade.co.uk	tools4trade.co.uk	14
 toolsforcreators.org	Tools For Creators - Automation, AI, Viral Content and More.	6
-toolsmart.pk	toolsmart.pk	14
-toolstore.com.co	Tool Store	24
+toolstore.com.co	Tool Store	10
 toolstote.com	Toolstote.com Your Go-To for Tool Storage & Reviews	6
 toolsvoordelig.nl	Toolsvoordelig	22
 toolswarehouse.com.au	Tools Warehouse	22
@@ -168467,7 +168454,6 @@ zerognecklace.de	zerognecklace.de	10
 zerogravitysafety.co.uk	Zero Gravity Safety	6
 zeroharm.in	Zeroharm	22
 zeroinfy.in	Zeroinfy	22
-zerolifestyle.co	zerolifestyle.co	14
 zerolivigno.myshopify.com	ZeroLivigno	10
 zeromouse.com	ZeroMOUSE	9
 zeroreasonswhy.myshopify.com	ZeroReasonsWhy by Overflow	10
