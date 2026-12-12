@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 169,362 sites, generated 2026-12-12.
+# Every website Bowmark covers: 169,357 sites, generated 2026-12-12.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -54434,7 +54434,7 @@ bealightapparel.myshopify.com	Be A Light Apparel	10
 bealracingteamstore.myshopify.com	Beal Racing Team Store	10
 bealsfarm.com	Beals Farm	6
 beam-community.myshopify.com	BEAM Community	10
-beamcardshop.com	Beam Card Shop	22
+beamcardshop.com	Beam Card Shop	9
 beamedtrading.com	Beamed Group	6
 beamer-discount.de	beamer-discount.de	14
 beamhill.fi	beamhill.fi	14
@@ -57469,7 +57469,7 @@ blousewala.com	Blousewala	4
 blow-back-laser-trainer.myshopify.com	Blowback Laser Trainer	10
 blow-trophy.myshopify.com	Blow Trophy	10
 blowbyblowracing.com	Blow-By Racing	22
-blowbyracing.com	Blow-By Racing	22
+blowbyracing.com	Blow-By Racing	9
 blowbyracing.net	blowbyracing.net	14
 blowers-jewellers.co.uk	Blowers-jewellers	4
 blowesclothing.com.au	Blowes Clothing	10
@@ -95080,7 +95080,7 @@ icanev.myshopify.com	Canadian Electric Vehicles (canEV and icanEV)	10
 icanstudent.com	Icanstudent	4
 icanthandlecandle.com	Lit A.F.	6
 icare-tools.myshopify.com	icare tools	10
-icarsoft-france.fr	iCarsoft France	22
+icarsoft-france.fr	iCarsoft France	9
 icarsoft-us.com	icarsoft-us.com	14
 icart-live.myshopify.com	iCart Live	10
 icartistic.myshopify.com	OTTOCAST	10
@@ -107084,7 +107084,7 @@ lilyandlynn.co.uk	LILY AND LYNN	6
 lilyandmeclothing.com	Lily & Me	24
 lilyandonyx.com	lily & onyx	22
 lilyandroo.com	LILY & ROO	22
-lilyandtoddny.com	Lily and Todd	22
+lilyandtoddny.com	Lily and Todd	9
 lilyarkwright.com	lilyarkwright.com	14
 lilyblooms.com.au	Lily Blooms	6
 lilydale-3.myshopify.com	lilydale-2.7	10
@@ -107834,7 +107834,7 @@ living.fit	living.fit	14
 livingbalance.net.au	Living Balance	6
 livingbioessentials.myshopify.com	Living BioEssentials	10
 livingbookpress.com	Living Book Press	6
-livingbydesign.net.au	Living By Design	24
+livingbydesign.net.au	Living By Design	9
 livingculture.co.nz	Living Culture	22
 livingemporium.com.au	Living Emporium	6
 livingfossil.com.au	The Living Fossil Gallery	6
@@ -113648,7 +113648,6 @@ mesonart.com	mesonart.com	1
 mesonia.com	mesonia.com	14
 mesotherapy.ca	Mesotherapy.ca	10
 mesplaques.fr	Mesplaques	4
-mesprestiges.com	mesprestiges.com	3
 mesrara.com	Mesrara	4
 messengerbot.app	Messengerbot	4
 messerattach.com	Messer Attachments	6
@@ -122234,7 +122233,6 @@ nysaes-bookstore.myshopify.com	NYSAES Bookstore	10
 nysed.gov	NYSED Office of the Professions — License Verification	1
 nyshowplace.com	nyshowplace.com	14
 nyshowplace.myshopify.com	Showplace	10
-nysmarkets.com	nysmarkets.com	17
 nysora.com	Nysora	4
 nysppe.myshopify.com	NY-PPE	10
 nyssanevers.com	Nyssa Nevers	6
@@ -123075,7 +123073,6 @@ oleolesg.myshopify.com	OleOle Singapore	10
 oleremy.myshopify.com	OLĒRE Malaysia	10
 olesmoky.com	olesmoky.com	14
 olevs-us.com	Olevs-us.com	10
-oleya.ro	oleya.ro	14
 olfactory-ny.myshopify.com	Olfactory NYC	10
 olfactoryfactoryllc.com	Olfactoryfactoryllc	22
 olfactorynyc.com	olfactorynyc.com	16
@@ -123089,7 +123086,6 @@ olie-naturals.myshopify.com	Olie Naturals	10
 olihazard.myshopify.com	Olihazard	10
 olijfoliestore.nl	olijfoliestore.nl	10
 olim.pk	Olim Naturals	22
-olimpiahome.it	olimpiahome.it	14
 olimpica.com	Olimpica	2
 olimpoflex.myshopify.com	OlimpoFlex	10
 olimpstore.de	olimpstore.de	1
@@ -130804,7 +130800,7 @@ prodigy-games.myshopify.com	Prodigy Games	10
 prodigy-hair-studio-seattle.myshopify.com	Prodigy Hair Studio Seattle	10
 prodirectsport.com	Pro:Direct Sport	24
 prodirectsport.de	prodirectsport.de	14
-prodirectsport.es	prodirectsport.es	14
+prodirectsport.es	prodirectsport.es	1
 prodirectsport.fr	prodirectsport.fr	14
 prodirectsport.ie	prodirectsport.ie	14
 prodirectsport.it	prodirectsport.it	14
@@ -146430,7 +146426,6 @@ sporto.in	sporto.in	14
 sportoptics.com	sportoptics.com	1
 sportpriority.com	sportpriority.com	16
 sportradical.com	sportradical.com	1
-sportratgeber.info	sportratgeber.info	10
 sports-accessories-store.myshopify.com	Sports Accessories Store	10
 sports-basement.myshopify.com	Sports Basement	10
 sports-beta.myshopify.com	Achivr	10
@@ -155887,7 +155882,7 @@ thrivingchildcareshop.com	ThrivingchildcareShop.com	10
 throblife.com	Throblife	6
 throneandliberty.wiki	throneandliberty.wiki	4
 thronescience.com	thronescience.com	16
-throttleaddiction.com	Throttle Addiction	22
+throttleaddiction.com	Throttle Addiction	9
 throttlerz.com	Throttlerz	4
 through-the-garden-gate.myshopify.com	Through The Garden Gate	10
 throwbackbrewery.myshopify.com	Throwback	10

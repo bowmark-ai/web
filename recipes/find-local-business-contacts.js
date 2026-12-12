@@ -452,13 +452,9 @@ try {
 // principal office or the agent's address); a same-name filing elsewhere stays "low".
 if (!owner && state === "IL") {
   try {
-    // The register is read in a browser and can take over a minute; the whole run has a ceiling, so the
-    // lookup is cut at 30 s (a failed step, never a hang) and reads 2 filings, not 3.
-    let cut;
-    const search = await Promise.race([
-      bowmark.providers.ilsos_gov.searchEntities({ name: company.replace(/[.,]/g, "").slice(0, 30).trim(), details: 2 }),
-      new Promise((_r, rej) => { cut = setTimeout(() => rej(new Error("the Illinois register took over 30 s; skipped to stay inside the run ceiling")), 30_000); }),
-    ]).finally(() => clearTimeout(cut));
+    // The provider owns one 30 s deadline across browser acquisition, search, retry and detail reads.
+    // Recipe scripts run in the sandbox and cannot add their own timers.
+    const search = await bowmark.providers.ilsos_gov.searchEntities({ name: company.replace(/[.,]/g, "").slice(0, 30).trim(), details: 2 });
     const filings = (search.details ?? []).filter((e) => sameName(e.name, company) || (e.assumedNames ?? []).some((a) => sameName(a.name, company)));
     if (!filings.length) step("illinois-sos", "no-match", `${search.entities.length} entities named like it, none read as this business`);
     else {

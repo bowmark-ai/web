@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 169,362 sites, generated 2026-12-12.
+# Every website Bowmark covers and the functions it has: 169,357 sites, generated 2026-12-12.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -957,7 +957,6 @@
 = 4ef06d2d query_docs_filesystem_nimble_docs#1c279d62 search_nimble_docs#58af85d0 submit_feedback#7fd329e5
 = 4f2c12b2 find_slide#7dd29535 get_account#99a82ecf get_capabilities#99a82ecf get_download_link#b213c814 get_slide#5617bd90 get_template#9b21815c search_templates#3d61ca55
 = 4f4a77fb getMetro getNeighborhood listMetros
-= 4f92f475 get_venue#0945f346 plan_evening#9ac208d0 search_venues#c220cabc
 = 4f9a541e addAddress addToCart addToList browseBrand browseCategory createList findBrand findStores getAccountProfile getCart getList getOrder getPickupDeliverySlots getProduct getSeller getStore getWeeklyAd listAddresses listDeals listDepartments listLists listOrders listPurchasedItems listReviews listSellerOffers removeFromCart removeFromList search setPreferredStore suggestSearches updateCartItem updateProfile
 = 4fb52a38 keywordsByAsinQuery#ff16711f keywordsByKeywordQuery#2ba760cc keywordsHistoricalSearchVolumeQuery#88d47496 productDatabaseQuery#3293a16f salesEstimatesForAsinQuery#72159b18 shareOfVoiceQuery#6091a5b4
 = 4fe52655 checkRates
@@ -2065,7 +2064,6 @@
 = ac85a6fc DownloadMaster#db3c77d9 GetHistoricalData#3a5e0e51 GetLogin#daea6ffc SearchInstrument#3c316ef2 cancelGttOrder#ce08524d cancelOrder#dda095c8 get52WeekHighStocks#4d21f68b get52WeekLowStocks#4d21f68b getActiveSectors#4d21f68b getBalanceSheet#0afb5e5b getBottomDScoreStocks#4d21f68b getCorporateActions#7c1f898c getDerivativeScanner#b30c8a16 getEarningsCalendar#14333528 getFuturesBuildup#b24babdd getGttOrders#d8ee74b7 getHoldings#d8ee74b7 getIndexSetup#4d21f68b getIndexTechnicalReport#d8e03560 getIndicesPerformance#4d21f68b getIpos#4d21f68b getLimits#d8ee74b7 getMarketBreadthIntraday#81122605 getMarketBreadthSummary#11d35f1b getMarketNews#7fe3cf4f getMfNfo#4d21f68b getMomentumStocks#4d21f68b getMovingAverages#9e8f281f getNifty500Summary#4d21f68b getNseSegmentPerformance#4d21f68b getOptionsBuildup#54660a66 getOptionsDashboard#a4ebeb2a getOrderMargin#5d929581 getOrderbook#d8ee74b7 getPeerCompanies#39174b9a getPositions#d8ee74b7 getProfitAndLoss#0afb5e5b getQuarterlyResults#0afb5e5b getQuotes#14f1612b getRankingsEod#914fb142 getRankingsIntraday#914fb142 getScannerMatches#7282bd60 getSectorPerformance#4d21f68b getSecurityInfo#14f1612b getSingleOrderBook#25cbdaec getStockTechnicalReport#0494b484 getStocksInBanned#4d21f68b getTopEtfs#166772bf getTopGainers#4d21f68b getTopLosers#4d21f68b getTopMfBuyingByMCap#41ece57c getTopMfSellingByMCap#41ece57c getTopMutualFunds#166772bf getTrades#d8ee74b7 getVolumeMovers#4d21f68b gettopDScoreStocks#4d21f68b modifyGttOrder#e4f9613b modifyOrder#15d4b39c placeGttOrder#5b2a72da placeOrder#354b03a9 placeSliceOrder#e90e115f
 = ac870c50 backtest_strategy#e1f0668a estimate_automation_threshold#36c0ea3c estimate_manual_action_gas#021c1290 generate_vfat_api_example#dd9b8960 get_bridge_status#c3e23033 get_pool_history#4bfb947b get_position_activity#a5e9f700 get_position_performance#3f623eb6 get_position_performance_history#c86aed7f get_token_metadata#ffcff606 get_vfat_api_operation#4d23fe9d get_vfat_service_status#99a82ecf get_wallet_portfolio#b01c2b6f get_yield_opportunity#f43ed157 list_supported_chains#99a82ecf list_supported_protocols#99a82ecf prepare_compound#d3e1290c prepare_decrease#d7da8834 prepare_deposit#0e6bb8db prepare_exit#5b908281 prepare_harvest#b2946a71 prepare_increase#1ec9cee0 prepare_move#358c9a81 prepare_rebalance#3616f000 prepare_withdraw#6520c9e0 quote_bridge#1db290be quote_compound#fd77c189 quote_decrease#ee159a9f quote_deposit#9941b244 quote_exit#2aed8cac quote_harvest#c410357c quote_increase#020d5d1c quote_move#0cd6efd7 quote_rebalance#3057b830 quote_swap#3a641eb7 quote_voting_escrow#09219dce quote_withdraw#ed9fe8cf search_vfat_api#65a0e52c search_yield_opportunities#3dce661f
 = ac9da21c get_funder#e78a5799 get_grant#dc8e85f0 get_past_winners#f00449ea search_funders#564e8fdd search_grants#c07f62ed
-= ad020c08 get_account_events#b31f4e09 get_account_metrics#4eb009e3 get_accounts#2b7ff5e0 get_breaches#60df7178 get_catalog#5966bae8 get_overview#01b09d98 get_payout_eligibility#4eb009e3 get_payouts#f898ac56 get_platform_account#4eb009e3 get_platform_breaches#9d8dd8fc get_platform_payouts#bc8a738e get_platform_trades#9ea5b41a get_purchases#abe0a6b3 get_rewards#01b09d98 get_rule_progress#4eb009e3 get_timeline#950ec2c3 lookup_user#1c95bfd2
 = ad4bd641 getCashbackCalendar getCreditCard listCreditCards
 = ad4ffad1 archive_unpublished_article_draft#4539c2c5 finalize_editorial_proposal#21bb48a4 get_article#41e39fef get_article_proposal#816ad166 get_categories#b50ba8bf list_article_comments#eac75ab5 list_article_proposals#9294ac2d list_articles#194bbe78 prepare_editorial_proposal#4f5cab2e submit_article_draft_for_editorial_review#19fb92e2 submit_article_draft_revision_for_editorial_review#7a67054b submit_draft_illustration_suggestions_for_review#d551b1d1 submit_editorial_proposal_for_review#67284bea submit_guest_comment_for_review#2c91a5dc submit_member_comment_for_review#b5530b69
 = ad69c09b batch#e8c1a94d batch_status#8adff762 cancel_batch#340f34f3 cancel_crawl#ade0c852 crawl#7a8a1168 crawl_status#30d282bb extract#46aab0aa job#455728fc jobs#a669a266 map#1f4fdc4e map_job#eb94ed01 map_jobs#db88522d search#52c14be1 search_job#4c0d2440 search_jobs#46d3ec7c statistics#cde24636
@@ -116656,7 +116654,6 @@ mesonart.com	4479a458
 mesonia.com	4479a458
 mesotherapy.ca	a9af6443
 mesplaques.fr	05a9bb9e
-mesprestiges.com	4f92f475
 mesrara.com	05a9bb9e
 messengerbot.app	05a9bb9e
 messerattach.com	bb34c1bd
@@ -125242,7 +125239,6 @@ nysaes-bookstore.myshopify.com	a9af6443
 nysed.gov	8cab999b
 nyshowplace.com	da39a3ee
 nyshowplace.myshopify.com	a9af6443
-nysmarkets.com	ad020c08
 nysora.com	05a9bb9e
 nysppe.myshopify.com	a9af6443
 nyssanevers.com	bb34c1bd
@@ -126083,7 +126079,6 @@ oleolesg.myshopify.com	a9af6443
 oleremy.myshopify.com	a9af6443
 olesmoky.com	4479a458
 olevs-us.com	a9af6443
-oleya.ro	4479a458
 olfactory-ny.myshopify.com	a9af6443
 olfactoryfactoryllc.com	fc552df4
 olfactorynyc.com	da39a3ee
@@ -126097,7 +126092,6 @@ olie-naturals.myshopify.com	a9af6443
 olihazard.myshopify.com	a9af6443
 olijfoliestore.nl	a9af6443
 olim.pk	a7746365
-olimpiahome.it	4479a458
 olimpica.com	8346a363
 olimpoflex.myshopify.com	a9af6443
 olimpstore.de	da39a3ee
@@ -149438,7 +149432,6 @@ sporto.in	da39a3ee
 sportoptics.com	da39a3ee
 sportpriority.com	da39a3ee
 sportradical.com	4479a458
-sportratgeber.info	da39a3ee
 sports-accessories-store.myshopify.com	a9af6443
 sports-basement.myshopify.com	a9af6443
 sports-beta.myshopify.com	a9af6443
