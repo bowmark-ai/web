@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 3d24a0a7035355f7b5a295e15702e3e6fe2459685efd68cd4f03e2e55d05b7a5
-// 7284 checked, 20 unchecked.
+// Manifest version: 735499333144bed3ee799ffb6d1dd31b5e9ce8bda5d4997144d63838875c04fd
+// 7290 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "3d24a0a7035355f7b5a295e15702e3e6fe2459685efd68cd4f03e2e55d05b7a5",
+  "version": "735499333144bed3ee799ffb6d1dd31b5e9ce8bda5d4997144d63838875c04fd",
   "units": {
     "address_validation": {
       "defs": {
@@ -19801,6 +19801,67 @@ export const VALIDATORS: ValidatorTable = {
         "getTodayInHistory": "9ca20b11f802fbb0"
       }
     },
+    "providers.apod_nasa_gov": {
+      "defs": {
+        "apodListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "apodPictureArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getPictureOfTheDay": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "apodPictureArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listPictures": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "apodListArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getPictureOfTheDay": "684ae7064c919bdb",
+        "listPictures": "803f150ed130aa51"
+      }
+    },
     "providers.app_store": {
       "defs": {
         "AppStoreChartDevice": {
@@ -39215,14 +39276,14 @@ export const VALIDATORS: ValidatorTable = {
               "schema": {
                 "k": "string"
               },
-              "optional": false
+              "optional": true
             },
             {
               "name": "checkout",
               "schema": {
                 "k": "string"
               },
-              "optional": false
+              "optional": true
             },
             {
               "name": "guests",
@@ -39276,8 +39337,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "checkAvailability": "f952187d00a7ddba",
-        "listParks": "9de0bf1c8b71df1b"
+        "checkAvailability": "6b521eed9da52e87",
+        "listParks": "5b6006c2e5407c65"
       }
     },
     "providers.campspot": {
@@ -39541,6 +39602,24 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": true
           },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getBrandKit": [
           {
             "name": "opts",
             "schema": {
@@ -39833,36 +39912,37 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchTemplates": "62dc6f3ef5f490be",
-        "getTemplate": "8d2a8e7553498d5b",
-        "searchPhotos": "c0d5e1d307b4df1d",
-        "getPhoto": "de4a3d79a5fc8aba",
-        "listTemplateCategories": "21687ba78a4117ef",
-        "getMyProfile": "ff537579a8526c59",
-        "searchMyDesigns": "076acdd4a6b5ed31",
-        "getDesign": "138c7bc407090e92",
-        "listFolders": "42cc5655b70148d7",
-        "listUploads": "a89ed6a120a0a072",
-        "getDesignContent": "3939087dd4a87e07",
-        "listDesignPages": "35d790e5e095d381",
-        "listFolderItems": "d9df6d6601640686",
-        "getCreator": "6029337c5e87730c",
-        "searchGraphics": "8322b7981148dd01",
-        "getGraphic": "175e0dde27d9523f",
-        "getPricing": "db27511c5dbd12b9",
-        "browseTemplates": "e5c845fcdf9bb8d2",
-        "getSharedDesign": "c8512ce37125f41e",
-        "listColorPalettes": "d150b0ecc7dfcfbe",
-        "getColorPalette": "d979e756b0f6704a",
-        "getColorMeaning": "89c1b96cb6381c39",
-        "getColorCombinations": "8c94430c31c8ed67",
-        "generatePaletteFromImage": "476529807906a211",
-        "listDesignSizes": "fef1505c9df0fea8",
-        "searchApps": "179e2b093a5988df",
-        "getApp": "420906e116886546",
-        "listPrintProducts": "7cb4afd206df670f",
-        "signup": "694ab64c48a0a44c",
-        "confirmSignup": "fe0fde650be92fd4"
+        "searchTemplates": "c85bf53684f52796",
+        "getTemplate": "a5830ec7997f9bd3",
+        "searchPhotos": "d475356b5a3e00a9",
+        "getPhoto": "3df1747c76216a3a",
+        "listTemplateCategories": "ed48350ae7c44116",
+        "getMyProfile": "9b7dd7ad1dfed7a8",
+        "searchMyDesigns": "c77c9f7a2ee4537c",
+        "getDesign": "3320bb0e2098e714",
+        "listFolders": "9b9e6078217c0020",
+        "getBrandKit": "a43a3e14ad50eb56",
+        "listUploads": "b287a672bb096c40",
+        "getDesignContent": "0b04e7aefbb80303",
+        "listDesignPages": "c1cbed0c36d7bda8",
+        "listFolderItems": "26410bdfca036e47",
+        "getCreator": "b4b718ecc03de0eb",
+        "searchGraphics": "857c3896ee766b2d",
+        "getGraphic": "1986b39bd43b8d6c",
+        "getPricing": "1e7ec96cd6351b1c",
+        "browseTemplates": "ed7ee7106e3abf4f",
+        "getSharedDesign": "5d7b1c6f324b148f",
+        "listColorPalettes": "75f863ee9e453a8d",
+        "getColorPalette": "de007c28ddeb4971",
+        "getColorMeaning": "6f541023d779fc20",
+        "getColorCombinations": "2209cb9c1763864c",
+        "generatePaletteFromImage": "0758b27ea7646533",
+        "listDesignSizes": "50031a302784b7ea",
+        "searchApps": "14a4d9f3a75dd78b",
+        "getApp": "2d317c6bc4910267",
+        "listPrintProducts": "3dcd36d9f02d15cf",
+        "signup": "fd94947fac3a99b1",
+        "confirmSignup": "90753986f0674efe"
       }
     },
     "providers.capitalbrands": {
@@ -225612,6 +225692,76 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "getPlanBuilder": "77680e8674bf6181",
         "estimatePlanCost": "160916c188e73e21"
+      }
+    },
+    "providers.upland_software": {
+      "defs": {},
+      "functions": {
+        "getPage": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "url",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listProductCategories": [],
+        "searchSite": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "query",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "limit",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getPage": "481a9f8e80d5fc19",
+        "listProductCategories": "2b93cd2f88011ef8",
+        "searchSite": "10151904db1f3fcd"
       }
     },
     "providers.ups": {

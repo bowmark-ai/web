@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3d24a0a7035355f7b5a295e15702e3e6fe2459685efd68cd4f03e2e55d05b7a5
-# 104 capabilities, 1157 providers, 7284 typed functions, 20 refused.
+# Manifest version: 735499333144bed3ee799ffb6d1dd31b5e9ce8bda5d4997144d63838875c04fd
+# 104 capabilities, 1159 providers, 7290 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -9333,6 +9333,36 @@ class Prv_apnews_ApTodayInHistory_Out(TypedDict):
 class Prv_apnews_ApHistoryEvent_Out(TypedDict):
     year: float
     text: str
+
+class Prv_apod_nasa_gov_apodPictureArgs_In(TypedDict):
+    date: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_apod_nasa_gov_apodPicture_Out(TypedDict):
+    date: str | None
+    title: str
+    explanation: str
+    mediaType: Literal["image"] | Literal["video"]
+    imageUrl: str | None
+    videoUrl: str | None
+    credit: str | None
+    pageUrl: str
+
+class Prv_apod_nasa_gov_apodListArgs_In(TypedDict):
+    limit: NotRequired[float]
+
+class Prv_apod_nasa_gov_apodPictureList_Out(TypedDict):
+    results: list[Prv_apod_nasa_gov_apodListItem_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_apod_nasa_gov_apodListItem_Out(TypedDict):
+    date: str
+    title: str
+    pageUrl: str
 
 class Prv_app_store_SearchAppsArgs_In(TypedDict):
     term: str
@@ -19052,8 +19082,8 @@ class Prv_camelcamelcamel_CamelPriceStat_Out(TypedDict):
 
 class Prv_campjellystone_CheckAvailabilityArgs_In(TypedDict):
     park: str | float
-    checkin: str
-    checkout: str
+    checkin: NotRequired[str]
+    checkout: NotRequired[str]
     guests: NotRequired[float]
 
 class Prv_campjellystone_JellystoneAvailability_Out(TypedDict):
@@ -19331,6 +19361,14 @@ class Prv_canva_CanvaFolder_Out(TypedDict):
     id: str
     name: str
     url: str
+
+class Prv_canva_getBrandKit_return_Out(TypedDict):
+    brandKits: list[Prv_canva_CanvaBrandKit_Out]
+    warnings: list[str]
+
+class Prv_canva_CanvaBrandKit_Out(TypedDict):
+    id: str
+    name: str
 
 class Prv_canva_listUploads_return_Out(TypedDict):
     uploads: list[Prv_canva_CanvaUpload_Out]
@@ -104244,6 +104282,38 @@ class Prv_upkeepstl_com_UpkeepstlEstimate_Out(TypedDict):
     addOnIds: list[str]
     applianceQuantity: float
 
+class Prv_upland_software_getPage_url_u1_In(TypedDict):
+    url: str
+
+class Prv_upland_software_UplandPage_Out(TypedDict):
+    url: str
+    title: str
+    description: str | None
+    headings: list[str]
+    text: str
+    truncated: bool
+    links: list[Prv_upland_software_UplandPage_Out_links_item_Out]
+
+class Prv_upland_software_UplandPage_Out_links_item_Out(TypedDict):
+    text: str
+    url: str
+
+class Prv_upland_software_UplandProductCategory_Out(TypedDict):
+    id: float
+    title: str
+    url: str
+
+class Prv_upland_software_searchSite_query_u1_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+
+class Prv_upland_software_UplandSearchResult_Out(TypedDict):
+    id: float
+    title: str
+    url: str
+    type: str
+    subtype: str
+
 class Prv_ups_getRate_args_In(TypedDict):
     fromZip: str
     toZip: str
@@ -119846,6 +119916,19 @@ class Prv_apnews(Protocol):
         headline, the lead item and each dated event (year and text).
         """
 
+class Prv_apod_nasa_gov(Protocol):
+    """NASA's Astronomy Picture of the Day: today's or a recent day's title, explanation,
+    credit and image URL
+    """
+
+    async def getPictureOfTheDay(self, args: Prv_apod_nasa_gov_apodPictureArgs_In, /) -> Prv_apod_nasa_gov_apodPicture_Out:
+        """Today's Astronomy Picture of the Day (or a recent date): title, explanation, credit,
+        image URL
+        """
+
+    async def listPictures(self, args: Prv_apod_nasa_gov_apodListArgs_In, /) -> Prv_apod_nasa_gov_apodPictureList_Out:
+        """The recent Astronomy Pictures of the Day: date, title and page URL, newest first"""
+
 class Prv_app_store(Protocol):
     """Search every iPhone, iPad and Mac app Apple lists, read one app's price, rating,
     reviews, in-app purchases and privacy labels, and see what is charting right now — off
@@ -124646,7 +124729,8 @@ class Prv_campjellystone(Protocol):
         """Live availability and whole-stay prices at one Jellystone Park for check-in/check-out
         dates and a guest count: every cabin, RV and tent site type with free units, cheapest
         first, with nightly average, units left, amenities and the site's own booking link.
-        Takes the park by name ("Guadalupe River"), page URL or id. No sign-in; books nothing.
+        Takes the park by name ("Guadalupe River"), page URL or id; dates are optional (default:
+        2 nights starting 30 days out), so run it with just the park. No sign-in; books nothing.
         """
 
     async def listParks(self, args: Prv_campjellystone_ListParksArgs_In, /) -> Prv_campjellystone_JellystoneParkList_Out:
@@ -124797,6 +124881,11 @@ class Prv_canva(Protocol):
     async def listFolders(self, folderId: str | None = None, opts: ConnectionOption | None = None, /) -> Prv_canva_listFolders_return_Out:
         """Lists the caller's folders, or one folder's subfolders (id, name, url). Needs the caller
         signed in to canva.com.
+        """
+
+    async def getBrandKit(self, opts: ConnectionOption | None = None, /) -> Prv_canva_getBrandKit_return_Out:
+        """Lists the caller's brand kits (id, name). Logos, colours and fonts are not read yet.
+        Needs the caller signed in to canva.com.
         """
 
     async def listUploads(self, opts: ConnectionOption | None = None, /) -> Prv_canva_listUploads_return_Out:
@@ -165699,6 +165788,27 @@ class Prv_upkeepstl_com(Protocol):
         from getPlanBuilder() and the site's own published prices. No submission, no identity.
         """
 
+class Prv_upland_software(Protocol):
+    """Search Upland Software's site, list its product categories, and read any
+    uplandsoftware.com page as text.
+    """
+
+    async def getPage(self, url: str | Prv_upland_software_getPage_url_u1_In, /) -> Prv_upland_software_UplandPage_Out:
+        """Reads one uplandsoftware.com page (a product, category, resource or company page) by url
+        or path and returns its title, meta description, headings, main text (first 20,000
+        characters) and the on-site links it carries.
+        """
+
+    async def listProductCategories(self, /) -> list[Prv_upland_software_UplandProductCategory_Out]:
+        """Lists the product categories on uplandsoftware.com/products/ (Contact Center, Sales &
+        Marketing, Project Management, …), each with its page url to read with getPage.
+        """
+
+    async def searchSite(self, query: str | Prv_upland_software_searchSite_query_u1_In, /) -> list[Prv_upland_software_UplandSearchResult_Out]:
+        """Searches uplandsoftware.com with the site's own search and returns matching pages, posts
+        and glossary entries, each with title, url and content type.
+        """
+
 class Prv_ups(Protocol):
     """UPS's own documented Rating API (onlinetools.ups.com) — prices a domestic shipment
     across UPS's service levels for a ZIP-to-ZIP move, weight and optional dimensions, the
@@ -171351,6 +171461,7 @@ class BowmarkProviders(Protocol):
     apidirectory_com: Prv_apidirectory_com
     apify: Prv_apify
     apnews: Prv_apnews
+    apod_nasa_gov: Prv_apod_nasa_gov
     app_store: Prv_app_store
     appfolio: Prv_appfolio
     apple: Prv_apple
@@ -172353,6 +172464,7 @@ class BowmarkProviders(Protocol):
     united: Prv_united
     unsplash: Prv_unsplash
     upkeepstl_com: Prv_upkeepstl_com
+    upland_software: Prv_upland_software
     ups: Prv_ups
     upwork: Prv_upwork
     usa_gov: Prv_usa_gov

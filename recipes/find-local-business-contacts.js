@@ -499,11 +499,11 @@ try {
   step("map-listing", "failed", String(e?.message ?? e).slice(0, 160));
 }
 
-// ---- Illinois: the Secretary of State register, for a business the city has no owner for yet ----
+// ---- Illinois: the Secretary of State register, independently checks the city's owner --------
 // A new LLC lists its managers, a new corporation often only its registered agent (usually the
 // owner). "medium" needs the filing to match THIS business by name AND street address (the
 // principal office or the agent's address); a same-name filing elsewhere stays "low".
-if (!owner && state === "IL") {
+if (state === "IL") {
   try {
     // The provider owns one 30 s deadline across browser acquisition, search, retry and detail reads.
     // Recipe scripts run in the sandbox and cannot add their own timers.
@@ -513,7 +513,9 @@ if (!owner && state === "IL") {
     else {
       const addrHit = (e) => [e.principalAddress, e.agent?.address].some((a) => a && sameAddress(a, address));
       const rankE = (e) => (addrHit(e) ? 0 : 2) + (/^ACTIVE/i.test(e.status) ? 0 : 1);
-      const best = [...filings].sort((a, b) => rankE(a) - rankE(b))[0];
+      const ranked = [...filings].sort((a, b) => rankE(a) - rankE(b) || String(a.fileNumber).localeCompare(String(b.fileNumber)));
+      const best = ranked[0];
+      const tied = ranked.filter((e) => rankE(e) === rankE(best));
       for (const alias of best.assumedNames ?? [])
         addEntityEdge({ dba: alias.name, legalName: best.name, source: `Illinois Secretary of State, file ${best.fileNumber}`, status: /active/i.test(alias.status ?? "active") ? "current" : "stale", flags: /active/i.test(alias.status ?? "active") ? [] : ["old-name"] });
       const people = [
@@ -527,21 +529,26 @@ if (!owner && state === "IL") {
       if (uniq.length) {
         const [top, ...rest] = uniq;
         const anchored = addrHit(best) && /^ACTIVE/i.test(best.status);
+        if (owner) others.push({ kind: "owner", ...owner });
         owner = {
           name: top.name,
           title: top.title,
           confidence: anchored && top.title !== "Registered agent" ? "medium" : "low",
           contactType: "personal",
           source: `Illinois Secretary of State, file ${best.fileNumber} (${best.name})`,
-          flags: [...(addrHit(best) ? [] : ["same-name-elsewhere"]), ...(top.title === "Registered agent" ? ["role-unclear"] : []), ...(rest.length ? ["several-owners"] : [])],
+          flags: [...(addrHit(best) ? [] : ["same-name-elsewhere"]), ...(/^ACTIVE/i.test(best.status) ? [] : ["entity-not-active"]), ...(tied.length > 1 ? ["several-filings-same-name"] : []), ...(top.title === "Registered agent" ? ["role-unclear"] : []), ...(rest.length ? ["several-owners"] : [])],
         };
         for (const p of rest) others.push({ kind: "owner", ...p, source: owner.source });
+        for (const filing of tied.slice(1)) {
+          const rival = [...(filing.managers ?? []), ...(filing.officers ?? [])][0];
+          if (rival?.name) others.push({ kind: "owner", name: rival.name, title: rival.title ?? "Controller", source: `Illinois Secretary of State, file ${filing.fileNumber} (${filing.name})`, flags: ["several-filings-same-name"] });
+        }
       }
     }
   } catch (e) {
     step("illinois-sos", "failed", String(e?.message ?? e).slice(0, 160));
   }
-} else if (state === "IL") step("illinois-sos", "skipped", "the city records already named an owner");
+}
 // ---- New York: the Department of State's corporation and LLC filings (open data) ----
 // ---- New York State Liquor Authority: a pending application corroborates an opening -------
 // The application (data.ny.gov f8i8-k2gm) names the premises, a legal entity and a trade name, but
@@ -654,7 +661,11 @@ if ((!owner || owner.confidence === "low") && state === "PA") {
       const rowZip = String(r.zip ?? "").slice(0, 5);
       return sameAddress(rowAddress(r), address) && (!town || !rowTown || rowTown === town) && (!zip || !rowZip || rowZip === zip);
     };
+    const controlRole = (role) => /\b(governor|member|manager|general partner|president|officer|chief executive|owner)\b/i.test(role ?? "");
+    for (const r of rows.filter((x) => massOffice(x) && controlRole(x.party_type) && (x.first_name || x.last_name)))
+      others.push({ kind: "owner", name: partyName(r), title: r.party_type, source: `Pennsylvania Department of State, filing ${r.filing_number}`, flags: ["shared-address"] });
     let here = rows.filter((r) => !massOffice(r) && samePlace(r));
+    let sharedAddress = false;
     if (here.length) {
       const line = String(here[0].address_line1 ?? "");
       const reuse = await bowmark.providers.data_pa_gov.queryDataset({
@@ -664,9 +675,13 @@ if ((!owner || owner.confidence === "low") && state === "PA") {
         group: "address_line1",
         limit: 1,
       });
-      if (Number(reuse.rows?.[0]?.reuse_count ?? 0) >= 20) here = [];
+      if (Number(reuse.rows?.[0]?.reuse_count ?? 0) >= 20) {
+        sharedAddress = true;
+        for (const r of here.filter((x) => controlRole(x.party_type) && (x.first_name || x.last_name)))
+          others.push({ kind: "owner", name: partyName(r), title: r.party_type, source: `Pennsylvania Department of State, filing ${r.filing_number}`, flags: ["shared-address"] });
+        here = [];
+      }
     }
-    const controlRole = (role) => /\b(governor|member|manager|general partner|president|officer|chief executive|owner)\b/i.test(role ?? "");
     const people = here.filter((r) => controlRole(r.party_type) && (r.first_name || r.last_name)).map((r) => ({
       name: partyName(r),
       title: r.party_type,
@@ -674,7 +689,7 @@ if ((!owner || owner.confidence === "low") && state === "PA") {
     }));
     if (!rows.length) step("pennsylvania-register", "no-match", `${(res.rows ?? []).length} rows shared the name prefix, none were this entity`);
     else if (filings.length !== 1) step("pennsylvania-register", "ambiguous", `${filings.length} exact-name filings; no unique entity selected`);
-    else if (!here.length) step("pennsylvania-register", "unanchored", `${rows.length} party rows for filing ${filings[0]}, but its address did not uniquely match this storefront`);
+    else if (!here.length) step("pennsylvania-register", "unanchored", `${rows.length} party rows for filing ${filings[0]}, but its address did not uniquely match this storefront${sharedAddress ? " (shared-address)" : ""}`);
     else if (!people.length) step("pennsylvania-register", "role-only", `filing ${filings[0]} matched the address, but listed only non-control roles such as ${[...new Set(here.map((r) => r.party_type).filter(Boolean))].join(", ") || "unknown"}`);
     else {
       const uniq = people.filter((p, i, all) => all.findIndex((q) => fold(q.name) === fold(p.name) && q.title === p.title) === i);
@@ -850,7 +865,8 @@ if (!owner && !["IL", "NY", "CT", "CO", "OR"].includes(state) && !isLaCounty) st
 // The sources each name people on their own. Here the evidence is combined by rule, with no new
 // lookup and no fuzzy match: the same person (same name words, either order, initials and suffixes
 // ignored) named by a SECOND source corroborates the answer (low becomes medium); a DIFFERENT person
-// in an explicit control role from another source is a conflict (flagged, high capped at medium).
+// in an explicit control role from another source is a conflict. A conflict is evidence, not a
+// winner: preserve every candidate for review and return no owner rather than choosing by source order.
 // A candidate flagged as a trap (previous tenant, same name elsewhere, another address) never counts.
 {
   const SUFFIX = new Set(["jr", "sr", "ii", "iii", "iv", "md", "dds"]);
@@ -871,11 +887,27 @@ if (!owner && !["IL", "NY", "CT", "CO", "OR"].includes(state) && !isLaCounty) st
     }
     if (rival.length) {
       flags.add("conflicting-owners");
-      if (owner.confidence === "high") owner.confidence = "medium";
       owner.conflictsWith = [...new Set(rival.map((c) => `${c.name} (${c.title}; ${c.source})`))].sort();
     }
     owner.flags = [...flags];
-    if (same.length || rival.length) step("identity-graph", "ok", `${same.length} source(s) agree with the owner, ${rival.length} name a different person in a control role`);
+    if (rival.length) {
+      others.push({ kind: "owner", ...owner });
+      step("identity-graph", "ambiguous", `${same.length} source(s) agree, but ${rival.length} independent source(s) name a different person in a control role; refusing an owner`);
+      owner = null;
+    } else if (same.length) step("identity-graph", "ok", `${same.length} independent source(s) agree with the owner`);
+  }
+}
+
+// A source may still have selected one person while admitting that its entity, place or role is
+// stale or tied. Those flags are deliberately terminal: keep the evidence in `others`, and make
+// the caller resolve the ambiguity instead of treating a low-confidence object as a match.
+if (owner) {
+  const REFUSE = new Set(["previous-tenant", "same-name-elsewhere", "address-not-this-business", "entity-not-active", "lapsed-filing", "possible-previous-owner", "several-filings-same-name", "ambiguous-alias"]);
+  const reasons = (owner.flags ?? []).filter((f) => REFUSE.has(f));
+  if (reasons.length) {
+    others.push({ kind: "owner", ...owner });
+    step("ambiguity-refusal", "ambiguous", `refusing an owner flagged ${reasons.sort().join(", ")}`);
+    owner = null;
   }
 }
 

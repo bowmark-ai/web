@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 3d24a0a7035355f7b5a295e15702e3e6fe2459685efd68cd4f03e2e55d05b7a5
-// 104 capabilities, 1157 providers, 7312 typed functions, 20 refused.
+// Manifest version: 735499333144bed3ee799ffb6d1dd31b5e9ce8bda5d4997144d63838875c04fd
+// 104 capabilities, 1159 providers, 7318 typed functions, 20 refused.
 // 150,606 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -15006,6 +15006,59 @@ interface ApHistoryEvent {
   }
 }
 
+declare namespace BowmarkProvider_apod_nasa_gov {
+  // ── NASA Astronomy Picture of the Day — the unit's own declarations, verbatim ──
+interface apodPicture {
+  date: string | null; // YYYY-MM-DD
+  title: string;
+  explanation: string; // the astronomer's caption, plain text
+  mediaType: "image" | "video";
+  imageUrl: string | null; // full-size image; null on a video day
+  videoUrl: string | null; // embed URL on a video day, else null
+  credit: string | null;
+  pageUrl: string;
+}
+
+interface apodListItem {
+  date: string; // YYYY-MM-DD
+  title: string;
+  pageUrl: string; // pass as { url } to getPictureOfTheDay
+}
+
+interface apodPictureList {
+  results: apodListItem[];
+  total: number | null; // days the recent index holds
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface apodPictureArgs {
+  date?: string; // YYYY-MM-DD, a recent day
+  url?: string; // a pageUrl from listPictures (any past day)
+}
+
+interface apodListArgs {
+  limit?: number; // 1-100, default 30
+}
+
+  /**
+   * NASA's Astronomy Picture of the Day: today's or a recent day's title, explanation, credit
+   * and image URL
+   */
+  interface Unit {
+    /**
+     * Today's Astronomy Picture of the Day (or a recent date): title, explanation, credit, image
+     * URL
+     */
+    getPictureOfTheDay(args: apodPictureArgs): Promise<apodPicture>;
+
+    /** The recent Astronomy Pictures of the Day: date, title and page URL, newest first */
+    listPictures(args: apodListArgs): Promise<apodPictureList>;
+  }
+}
+
 declare namespace BowmarkProvider_app_store {
   // ── Apple App Store — the unit's own declarations, verbatim ──
 interface AppStoreApp {
@@ -29856,8 +29909,8 @@ interface ListParksArgs {
 
 interface CheckAvailabilityArgs {
   park: string | number; // park name, its campjellystone.com page URL, or numeric park id
-  checkin: string; // YYYY-MM-DD
-  checkout: string; // YYYY-MM-DD, after checkin
+  checkin?: string; // YYYY-MM-DD; default 30 days from today
+  checkout?: string; // YYYY-MM-DD, after checkin; default checkin + 2 nights
   guests?: number; // total people, default 2; the site hides site types too small for them
 }
 
@@ -29906,7 +29959,8 @@ interface JellystoneParkList {
      * Live availability and whole-stay prices at one Jellystone Park for check-in/check-out dates
      * and a guest count: every cabin, RV and tent site type with free units, cheapest first, with
      * nightly average, units left, amenities and the site's own booking link. Takes the park by
-     * name ("Guadalupe River"), page URL or id. No sign-in; books nothing.
+     * name ("Guadalupe River"), page URL or id; dates are optional (default: 2 nights starting 30
+     * days out), so run it with just the park. No sign-in; books nothing.
      */
     checkAvailability(args: CheckAvailabilityArgs): Promise<JellystoneAvailability>;
 
@@ -30245,6 +30299,11 @@ interface CanvaUpload {
   name: string;
 }
 
+interface CanvaBrandKit {
+  id: string;
+  name: string;
+}
+
 interface CanvaDesignContent {
   id: string;
   title: string;
@@ -30540,6 +30599,12 @@ interface CanvaColorCombinations {
      * signed in to canva.com.
      */
     listFolders(folderId?: string, opts?: ConnectionOption): Promise<{ folders: CanvaFolder[]; warnings: string[] }>;
+
+    /**
+     * Lists the caller's brand kits (id, name). Logos, colours and fonts are not read yet. Needs
+     * the caller signed in to canva.com.
+     */
+    getBrandKit(opts?: ConnectionOption): Promise<{ brandKits: CanvaBrandKit[]; warnings: string[] }>;
 
     /**
      * Lists the images and videos the caller uploaded to Canva (id, name). Needs the caller signed
@@ -156613,6 +156678,58 @@ interface UpkeepstlEstimate {
      * getPlanBuilder() and the site's own published prices. No submission, no identity.
      */
     estimatePlanCost(args: {planId: string, homeTypeId: string, warrantyYears: number, upgradeId?: string, addOnIds?: string[], applianceQuantity?: number}): Promise<UpkeepstlEstimate>;
+  }
+}
+
+declare namespace BowmarkProvider_upland_software {
+  // ── Upland Software — the unit's own declarations, verbatim ──
+interface UplandSearchResult {
+  id: number;
+  title: string;
+  url: string;
+  type: string; // "post", "term" or "post-format"
+  subtype: string; // "page", "post", "glossary", "cta-ads", …
+}
+
+interface UplandProductCategory {
+  id: number;
+  title: string;
+  url: string;
+}
+
+interface UplandPage {
+  url: string;
+  title: string;
+  description: string | null;
+  headings: string[];
+  text: string; // main text, first 20,000 characters
+  truncated: boolean;
+  links: { text: string; url: string }[];
+}
+
+  /**
+   * Search Upland Software's site, list its product categories, and read any uplandsoftware.com
+   * page as text.
+   */
+  interface Unit {
+    /**
+     * Reads one uplandsoftware.com page (a product, category, resource or company page) by url or
+     * path and returns its title, meta description, headings, main text (first 20,000 characters)
+     * and the on-site links it carries.
+     */
+    getPage(url: string | {url: string}): Promise<UplandPage>;
+
+    /**
+     * Lists the product categories on uplandsoftware.com/products/ (Contact Center, Sales &
+     * Marketing, Project Management, …), each with its page url to read with getPage.
+     */
+    listProductCategories(): Promise<UplandProductCategory[]>;
+
+    /**
+     * Searches uplandsoftware.com with the site's own search and returns matching pages, posts and
+     * glossary entries, each with title, url and content type.
+     */
+    searchSite(query: string | {query: string, limit?: number /* 1-100, default 10 */}): Promise<UplandSearchResult[]>;
   }
 }
 
@@ -646747,6 +646864,7 @@ interface BowmarkProviders {
   apidirectory_com: BowmarkProvider_apidirectory_com.Unit;
   apify: BowmarkProvider_apify.Unit;
   apnews: BowmarkProvider_apnews.Unit;
+  apod_nasa_gov: BowmarkProvider_apod_nasa_gov.Unit;
   app_store: BowmarkProvider_app_store.Unit;
   appfolio: BowmarkProvider_appfolio.Unit;
   apple: BowmarkProvider_apple.Unit;
@@ -647749,6 +647867,7 @@ interface BowmarkProviders {
   united: BowmarkProvider_united.Unit;
   unsplash: BowmarkProvider_unsplash.Unit;
   upkeepstl_com: BowmarkProvider_upkeepstl_com.Unit;
+  upland_software: BowmarkProvider_upland_software.Unit;
   ups: BowmarkProvider_ups.Unit;
   upwork: BowmarkProvider_upwork.Unit;
   usa_gov: BowmarkProvider_usa_gov.Unit;
