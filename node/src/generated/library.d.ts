@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 2e39b1124aed7c6ba970037e81f09e6867e4fb862ca5770d249de71b70434fc8
-// 104 capabilities, 1161 providers, 7326 typed functions, 20 refused.
+// Manifest version: 36d6348f0e3c48d3b7d21cb1992049692f10a358d77c1a5b166adb1e382d3590
+// 104 capabilities, 1161 providers, 7327 typed functions, 20 refused.
 // 150,606 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -5751,6 +5751,18 @@ interface SearchNewsResult {
   warnings: string[];
 }
 
+type DiscussionResult = SearchResult & { kind: "reddit" | "forum" | "review-site" | "q-and-a" | "other" /* what kind of page this is, read off its host and path */; matches: "name+context" | "name" | "neither" /* whether the title or snippet carries the name AND a context word; "name" alone may be something else with the same name */ };
+
+interface SearchDiscussionsResult {
+  name: string;
+  domain: string | null;
+  context: { words: string[]; from: "about" | "domain" | "none" }; // the words used to keep namesakes out of the Reddit half, and where they came from
+  queries: string[]; // the two queries sent; rerun either through `web`
+  engine: string;
+  results: DiscussionResult[];
+  warnings: string[];
+}
+
 interface CallOptions {
   timeoutMs?: number; // per-provider budget in ms, default 30000, clamped to 1000-55000.
     // A provider slower than this is DROPPED from the results and
@@ -5840,6 +5852,27 @@ interface CallOptions {
      * words it dropped; separate short calls give you control over which words are kept.
      */
     news(query: string | {query: string, limit?: number}, limit?: number, options?: CallOptions): Promise<SearchNewsResult>;
+
+    /**
+     * Finds where people TALK about a product or company: Reddit threads, forums, community boards
+     * and review sites, never the product's own pages. Use it instead of `web` when you want user
+     * problems, complaints, workarounds or opinions: one `web` query stuffed with words like
+     * "users problems workarounds discussion community forum" is read by Google as ALL required
+     * and returns pages that happen to contain every word (measured 2026-12-12 over 11 products:
+     * 49 discussion pages that way against 80 here). It runs two Google searches (through Serper,
+     * metered, charged to your account; Bing and DuckDuckGo stand behind it), a Reddit-scoped one
+     * and a forum and review one, and blends them. Pass `domain` (the product's own site, left out
+     * of the results) and, when the name is ambiguous, `about` (a few words saying what the
+     * product is): those words keep other things with the same name out of the Reddit half, and
+     * without `about` they are read off the product's own pages (`context` says which). Every row
+     * says what it is (`kind`: reddit, forum, review-site, q-and-a, other) and whether its title
+     * or snippet carries the name AND a context word (`matches`: "name+context", "name" or
+     * "neither"); context matches come first. A name-only row may be a namesake, and `warnings`
+     * says so when they are the majority. `queries` holds the two queries sent, to rerun either
+     * through `web`. When one half fails on every engine the other half is returned with a
+     * warning; when both fail this throws rather than returning zero rows.
+     */
+    discussions(product: string | {name: string /* the product or company name */, domain?: string /* its own site, e.g. "dalet.com": left out of the results, and its titles give context */, about?: string /* what it is in a few words ("media asset management"); best for an ambiguous name */, limit?: number /* default 10, max 20 */}, limit?: number, options?: CallOptions): Promise<SearchDiscussionsResult>;
   }
 }
 
@@ -82224,7 +82257,8 @@ interface InstacartSearchProductsArgs {
   postalCode: string;
   latitude: number;
   longitude: number;
-  maxResults?: number; // Default 20, max 50.
+  maxResults?: number; // Default 20, max 50: the page size.
+  page?: number; // 1-based page of maxResults products, default 1; pass the next page while page < pageCount (or a warning names it)
 }
 
 interface InstacartListDepartmentsArgs {
@@ -124663,7 +124697,9 @@ interface RedditCommentSearch {
   sort: "relevance" | "new" | "top";
   subreddit: string | null; // the community it was scoped to, or null for site-wide
   comments: RedditCommentHit[];
-  nextCursor: string | null; // pass back as `cursor`
+  nextCursor: string | null; // same as coverage.nextCursor: pass back as `cursor` for the rest
+  coverage: ListCoverage; // how much came back: "complete" = reddit has no more matches, "limit" = your limit stopped it, "source-cap" = this call's time budget did, "source-failed" = a page reddit did not deliver. `available` is null: reddit states no total
+  warnings: string[]; // what this answer lacks and why; empty when whole
 }
 
 interface RedditMyAccount {
@@ -125042,11 +125078,15 @@ interface RedditPlayback {
      * post it sits in (id, title, permalink, score, comment count). The read for evidence: the
      * post asks the question, the reply holds the answer. `subreddit` (`discordapp` or
      * `r/discordapp`) narrows the search to that one community — use it when a full-sentence
-     * site-wide search comes back off-topic. `sort` is relevance (default), new or top; a page is
-     * up to ~10 comments, and `nextCursor` passed back as `cursor` reads the next. For the
-     * conversation around a hit, call getPost on `thread.id`.
+     * site-wide search comes back off-topic. `sort` is relevance (default), new or top. It pages
+     * reddit itself (reddit serves ~10 matches a page) until `limit` (default 25, max 250),
+     * reddit's end, or its time budget (about 22 s; pass your deadline as `timeoutMs`), and
+     * `coverage.stopReason` says which: "complete" (reddit has no more), "limit", "source-cap"
+     * (the budget), "source-failed" (a page reddit did not deliver, named in `warnings`). Whenever
+     * matches are left, `coverage.nextCursor` (also `nextCursor`) is set: pass it back as `cursor`
+     * for the rest. For the conversation around a hit, call getPost on `thread.id`.
      */
-    searchComments(query: string | {query: string, sort?: "relevance" | "new" | "top", subreddit?: string, cursor?: string}): Promise<RedditCommentSearch>;
+    searchComments(query: string | {query: string, sort?: "relevance" | "new" | "top", subreddit?: string, limit?: number /* comments to return, default 25, max 250 */, cursor?: string, timeoutMs?: number /* your deadline in ms; the walk leaves ~3 s of it */}): Promise<RedditCommentSearch>;
 
     /**
      * The signed-in caller's own Reddit account: username, karma, account age, avatar, whether
@@ -169216,6 +169256,7 @@ interface YelpNearbyArgs {
   sortBy?: "distance" | "best_match"; // default "distance", or "best_match" when a term is given. "distance" returns the businesses Yelp itself lists for that distance (the square its own Distance filter searches, about 0.68 of the radius each side), each page sorted nearest first; offset pages through Yelp's own positions
   limit?: number; // default 10, clamped to [1, 20] (20 reads two Yelp pages together)
   offset?: number; // pass nextOffset for the next page. Yelp reorders its list a little between calls, so a later page can repeat a few rows of an earlier one (measured 5-11 of 60 over 3 pages): dedupe by id. Yelp lists at most 240 positions, so an offset of 240 or more answers an empty page. Several categories (or food, searched as its subcategories) page together, the offset counting rows served, to about offset 100 for two categories (40 for food) at a limit of 20; deeper, page each category with its own call
+  after?: string; // `coverage.nextCursor` from the previous page, passed back unchanged (the next page's offset; same as passing offset)
   details?: boolean; // default true. false answers faster (~1 s) from Yelp's search alone: rows keep id, name, categories (alias + title), coordinates, distance, rating, reviewCount, city and photo, with null phone and street address. Only the rare browser fallback also leaves coordinates and distance null
 }
 
@@ -169243,6 +169284,7 @@ interface YelpNearbyPage {
   nextOffset: number | null;
   region: { center: YelpCoordinates };
   warnings: string[];
+  coverage: ListCoverage; // how much of Yelp's list this page is: `nextCursor` (pass back as `after`) while Yelp has more; `stopReason: "source-cap"` with no cursor when Yelp's 240-position cap ends the list before its total (narrow the radius or categories); `complete` when Yelp listed everything it counted
 }
 
 interface YelpBusiness {
@@ -169514,6 +169556,15 @@ interface YelpOwnCollections {
   collections: YelpOwnCollection[]; // page order; [] when none
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
 interface YelpProfileUpdated {
   updated: string[]; // the fields that were sent
 }
@@ -169570,7 +169621,8 @@ interface YelpReviewPosted {
     /**
      * Reads one business by /biz/ url, alias or Yelp business id. By default it uses Yelp's
      * browserless batch for core fields in well under three seconds; hours, amenities, accepted
-     * payment and videoCount are empty and isClosed is null. Pass `{ light: false }` only when
+     * payment and videoCount are empty and isClosed is null. An old id Yelp has since moved or
+     * merged answers with the business under its current `id`. Pass `{ light: false }` only when
      * those page-only fields are required; that path is slower and may meet Yelp's bot wall.
      * Read-only.
      */
@@ -169580,12 +169632,13 @@ interface YelpReviewPosted {
      * Lists businesses near a latitude/longitude, the way Yelp Fusion's businesses/search does:
      * within a radius in meters, optionally narrowed by category aliases (e.g. pizza, thai) and a
      * search term, sorted by distance or Yelp's best match, up to 20 per call (two Yelp pages read
-     * together) with an offset to page on, and `details: false` for a lighter, faster answer (~1
-     * s) that keeps coordinates and distance but drops phone and street address. Every row carries
-     * Yelp's own business id (getBusiness takes it), alias, name, categories (alias and title),
-     * coordinates, address (street, city, state, ZIP, country, display lines), distance in meters
-     * from the point, a closed flag, rating, review count, price, phone, photo and url, all from
-     * one call. Read-only.
+     * together), paged by passing `coverage.nextCursor` back as `after` (or `offset`;
+     * `coverage.stopReason` says whether Yelp listed everything, or hit its own 240-result cap),
+     * and `details: false` for a lighter, faster answer (~1 s) that keeps coordinates and distance
+     * but drops phone and street address. Every row carries Yelp's own business id (getBusiness
+     * takes it), alias, name, categories (alias and title), coordinates, address (street, city,
+     * state, ZIP, country, display lines), distance in meters from the point, a closed flag,
+     * rating, review count, price, phone, photo and url, all from one call. Read-only.
      */
     searchNearby(args: YelpNearbyArgs): Promise<YelpNearbyPage>;
 

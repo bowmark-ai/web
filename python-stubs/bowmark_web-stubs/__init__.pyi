@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 2e39b1124aed7c6ba970037e81f09e6867e4fb862ca5770d249de71b70434fc8
-# 104 capabilities, 1161 providers, 7298 typed functions, 20 refused.
+# Manifest version: 36d6348f0e3c48d3b7d21cb1992049692f10a358d77c1a5b166adb1e382d3590
+# 104 capabilities, 1161 providers, 7299 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -3442,6 +3442,39 @@ class Cap_search_NewsResult_Out(TypedDict):
     published: str | None
     publisher: str | None
     imageUrl: str | None
+
+class Cap_search_discussions_product_u1_In(TypedDict):
+    name: str
+    domain: NotRequired[str]
+    about: NotRequired[str]
+    limit: NotRequired[float]
+
+class Cap_search_SearchDiscussionsResult_Out(TypedDict):
+    name: str
+    domain: str | None
+    context: Cap_search_SearchDiscussionsResult_Out_context_Out
+    queries: list[str]
+    engine: str
+    results: list[Cap_search_DiscussionResult_Out]
+    warnings: list[str]
+
+Cap_search_SearchDiscussionsResult_Out_context_Out = TypedDict(
+    "Cap_search_SearchDiscussionsResult_Out_context_Out",
+    {
+    "words": list[str],
+    "from": Literal["about"] | Literal["domain"] | Literal["none"],
+    },
+)
+
+class Cap_search_DiscussionResult_Out(TypedDict):
+    source: str
+    rank: float
+    title: str
+    url: str
+    snippet: str | None
+    published: str | None
+    kind: Literal["reddit"] | Literal["forum"] | Literal["review-site"] | Literal["q-and-a"] | Literal["other"]
+    matches: Literal["name+context"] | Literal["name"] | Literal["neither"]
 
 class Cap_sheds_ShedQuoteRequest_In(TypedDict):
     widthFt: float
@@ -54312,6 +54345,7 @@ class Prv_instacart_InstacartSearchProductsArgs_In(TypedDict):
     latitude: float
     longitude: float
     maxResults: NotRequired[float]
+    page: NotRequired[float]
 
 class Prv_instacart_searchProducts_return_Out(TypedDict):
     results: list[Prv_instacart_InstacartItem_Out]
@@ -82189,7 +82223,9 @@ class Prv_reddit_searchComments_query_u1_In(TypedDict):
     query: str
     sort: NotRequired[Literal["relevance"] | Literal["new"] | Literal["top"]]
     subreddit: NotRequired[str]
+    limit: NotRequired[float]
     cursor: NotRequired[str]
+    timeoutMs: NotRequired[float]
 
 class Prv_reddit_RedditCommentSearch_Out(TypedDict):
     query: str
@@ -82197,6 +82233,8 @@ class Prv_reddit_RedditCommentSearch_Out(TypedDict):
     subreddit: str | None
     comments: list[Prv_reddit_RedditCommentHit_Out]
     nextCursor: str | None
+    coverage: Prv_reddit_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_reddit_RedditCommentHit_Out(TypedDict):
     id: str
@@ -112648,6 +112686,7 @@ class Prv_yelp_YelpNearbyArgs_In(TypedDict):
     sortBy: NotRequired[Literal["distance"] | Literal["best_match"]]
     limit: NotRequired[float]
     offset: NotRequired[float]
+    after: NotRequired[str]
     details: NotRequired[bool]
 
 class Prv_yelp_YelpNearbyPage_Out(TypedDict):
@@ -112656,6 +112695,7 @@ class Prv_yelp_YelpNearbyPage_Out(TypedDict):
     nextOffset: float | None
     region: Prv_yelp_YelpNearbyPage_Out_region_Out
     warnings: list[str]
+    coverage: Prv_yelp_ListCoverage_Out
 
 class Prv_yelp_YelpNearbyBusiness_Out(TypedDict):
     id: str
@@ -112676,6 +112716,14 @@ class Prv_yelp_YelpNearbyBusiness_Out(TypedDict):
 
 class Prv_yelp_YelpNearbyPage_Out_region_Out(TypedDict):
     center: Prv_yelp_YelpCoordinates_Out
+
+class Prv_yelp_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_yelp_YelpSuggestArgs_In(TypedDict):
     prefix: str
@@ -116963,6 +117011,27 @@ class Cap_search(Protocol):
         for an OR-joined or more-than-three-term query, so Bowmark asks each alternative cut to
         its first three words instead and names the words it dropped; separate short calls give
         you control over which words are kept.
+        """
+
+    async def discussions(self, product: str | Cap_search_discussions_product_u1_In, limit: float | None = None, options: Cap_search_CallOptions_In | None = None, /) -> Cap_search_SearchDiscussionsResult_Out:
+        """Finds where people TALK about a product or company: Reddit threads, forums, community
+        boards and review sites, never the product's own pages. Use it instead of `web` when you
+        want user problems, complaints, workarounds or opinions: one `web` query stuffed with
+        words like "users problems workarounds discussion community forum" is read by Google as
+        ALL required and returns pages that happen to contain every word (measured 2026-12-12
+        over 11 products: 49 discussion pages that way against 80 here). It runs two Google
+        searches (through Serper, metered, charged to your account; Bing and DuckDuckGo stand
+        behind it), a Reddit-scoped one and a forum and review one, and blends them. Pass
+        `domain` (the product's own site, left out of the results) and, when the name is
+        ambiguous, `about` (a few words saying what the product is): those words keep other
+        things with the same name out of the Reddit half, and without `about` they are read off
+        the product's own pages (`context` says which). Every row says what it is (`kind`:
+        reddit, forum, review-site, q-and-a, other) and whether its title or snippet carries the
+        name AND a context word (`matches`: "name+context", "name" or "neither"); context
+        matches come first. A name-only row may be a namesake, and `warnings` says so when they
+        are the majority. `queries` holds the two queries sent, to rerun either through `web`.
+        When one half fails on every engine the other half is returned with a warning; when both
+        fail this throws rather than returning zero rows.
         """
 
 class Cap_sheds(Protocol):
@@ -155872,8 +155941,13 @@ class Prv_reddit(Protocol):
         evidence: the post asks the question, the reply holds the answer. `subreddit`
         (`discordapp` or `r/discordapp`) narrows the search to that one community — use it when
         a full-sentence site-wide search comes back off-topic. `sort` is relevance (default),
-        new or top; a page is up to ~10 comments, and `nextCursor` passed back as `cursor` reads
-        the next. For the conversation around a hit, call getPost on `thread.id`.
+        new or top. It pages reddit itself (reddit serves ~10 matches a page) until `limit`
+        (default 25, max 250), reddit's end, or its time budget (about 22 s; pass your deadline
+        as `timeoutMs`), and `coverage.stopReason` says which: "complete" (reddit has no more),
+        "limit", "source-cap" (the budget), "source-failed" (a page reddit did not deliver,
+        named in `warnings`). Whenever matches are left, `coverage.nextCursor` (also
+        `nextCursor`) is set: pass it back as `cursor` for the rest. For the conversation around
+        a hit, call getPost on `thread.id`.
         """
 
     async def getMyAccount(self, opts: ConnectionOption | None = None, /) -> Prv_reddit_RedditMyAccount_Out:
@@ -170257,21 +170331,24 @@ class Prv_yelp(Protocol):
     async def getBusiness(self, ref: str, options: Prv_yelp_getBusiness_options_In | None = None, /) -> Prv_yelp_YelpBusiness_Out:
         """Reads one business by /biz/ url, alias or Yelp business id. By default it uses Yelp's
         browserless batch for core fields in well under three seconds; hours, amenities,
-        accepted payment and videoCount are empty and isClosed is null. Pass `{ light: false }`
-        only when those page-only fields are required; that path is slower and may meet Yelp's
-        bot wall. Read-only.
+        accepted payment and videoCount are empty and isClosed is null. An old id Yelp has since
+        moved or merged answers with the business under its current `id`. Pass `{ light: false
+        }` only when those page-only fields are required; that path is slower and may meet
+        Yelp's bot wall. Read-only.
         """
 
     async def searchNearby(self, args: Prv_yelp_YelpNearbyArgs_In, /) -> Prv_yelp_YelpNearbyPage_Out:
         """Lists businesses near a latitude/longitude, the way Yelp Fusion's businesses/search
         does: within a radius in meters, optionally narrowed by category aliases (e.g. pizza,
         thai) and a search term, sorted by distance or Yelp's best match, up to 20 per call (two
-        Yelp pages read together) with an offset to page on, and `details: false` for a lighter,
-        faster answer (~1 s) that keeps coordinates and distance but drops phone and street
-        address. Every row carries Yelp's own business id (getBusiness takes it), alias, name,
-        categories (alias and title), coordinates, address (street, city, state, ZIP, country,
-        display lines), distance in meters from the point, a closed flag, rating, review count,
-        price, phone, photo and url, all from one call. Read-only.
+        Yelp pages read together), paged by passing `coverage.nextCursor` back as `after` (or
+        `offset`; `coverage.stopReason` says whether Yelp listed everything, or hit its own
+        240-result cap), and `details: false` for a lighter, faster answer (~1 s) that keeps
+        coordinates and distance but drops phone and street address. Every row carries Yelp's
+        own business id (getBusiness takes it), alias, name, categories (alias and title),
+        coordinates, address (street, city, state, ZIP, country, display lines), distance in
+        meters from the point, a closed flag, rating, review count, price, phone, photo and url,
+        all from one call. Read-only.
         """
 
     async def suggest(self, args: Prv_yelp_YelpSuggestArgs_In, /) -> list[Prv_yelp_YelpSuggestion_Out]:
