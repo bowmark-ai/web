@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 36d6348f0e3c48d3b7d21cb1992049692f10a358d77c1a5b166adb1e382d3590
+// Manifest version: 907e64f6f91a357425fa8e18de0039e8347d2e971b619acc13871e9dead33875
 // 7299 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "36d6348f0e3c48d3b7d21cb1992049692f10a358d77c1a5b166adb1e382d3590",
+  "version": "907e64f6f91a357425fa8e18de0039e8347d2e971b619acc13871e9dead33875",
   "units": {
     "address_validation": {
       "defs": {
@@ -190247,6 +190247,39 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "SerperWebSearchOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "num",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "gl",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "hl",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -190262,7 +190295,7 @@ export const VALIDATORS: ValidatorTable = {
             "name": "opts",
             "schema": {
               "k": "ref",
-              "name": "SerperSearchOptions"
+              "name": "SerperWebSearchOptions"
             },
             "optional": true
           }
@@ -190279,7 +190312,7 @@ export const VALIDATORS: ValidatorTable = {
             "name": "opts",
             "schema": {
               "k": "ref",
-              "name": "SerperSearchOptions"
+              "name": "SerperWebSearchOptions"
             },
             "optional": true
           }
@@ -190303,9 +190336,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "9c2595755565b161",
-        "searchGoogle": "9c2595755565b161",
-        "searchShopping": "30f972f9fd850926"
+        "search": "c8d999d0a6ac6058",
+        "searchGoogle": "c8d999d0a6ac6058",
+        "searchShopping": "18cf6018471ccbf8"
       }
     },
     "providers.sessionize": {

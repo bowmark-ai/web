@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 36d6348f0e3c48d3b7d21cb1992049692f10a358d77c1a5b166adb1e382d3590
+// Manifest version: 907e64f6f91a357425fa8e18de0039e8347d2e971b619acc13871e9dead33875
 // 104 capabilities, 1161 providers, 7327 typed functions, 20 refused.
 // 150,606 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -132325,11 +132325,19 @@ interface SerperSearchOptions {
   hl?: string; // language, e.g. "en"
 }
 
+interface SerperWebSearchOptions {
+  num?: number; // 1-100, default 10
+  gl?: string; // country, e.g. "us"
+  hl?: string; // language, e.g. "en"
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged (e.g. "2:10": the next Google results page and the page size it was cut at, which wins over `num`)
+}
+
 interface SerperSearchResult {
   query: string;
   results: SerperOrganicResult[]; // empty only when Google matched nothing
   credits: number | null; // Serper credits this search spent
   warnings: string[];
+  coverage: ListCoverage; // how much of Google's list this page is. Google states no total, so it is always `unknown`: a page with rows hands out the next page as `nextCursor` (pass it back as `after`); a page with no rows has no cursor: it is the end of the list, or a transient empty answer worth asking once more
 }
 
 interface SerperShoppingResult {
@@ -132351,6 +132359,15 @@ interface SerperShoppingSearchResult {
   warnings: string[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Google's own search results as JSON through Serper's API — honours site:, quoted phrases and
    * every other Google operator, in about a second.
@@ -132358,20 +132375,21 @@ interface SerperShoppingSearchResult {
   interface Unit {
     /**
      * Runs a Google search and returns Google's organic results — position, title, destination
-     * url, snippet — with every Google operator honoured. `site:cal.com "Chris Field"` returns
-     * only cal.com pages naming him (cal.com/analytics/quick-chat among them), which is how to
-     * find a page on one site by any words printed on it. An empty `results` is Google matching
-     * nothing. Which key serves the call, and who is charged, is in this provider's key note
-     * above; your own goes in the `x-bowmark-vendor-key-serper` header.
+     * url, snippet — with every Google operator honoured, one Google page per call: pass
+     * `coverage.nextCursor` back as `after` for the next page. `site:cal.com "Chris Field"`
+     * returns only cal.com pages naming him (cal.com/analytics/quick-chat among them), which is
+     * how to find a page on one site by any words printed on it. An empty `results` is Google
+     * matching nothing. Which key serves the call, and who is charged, is in this provider's key
+     * note above; your own goes in the `x-bowmark-vendor-key-serper` header.
      */
-    search(query: string, opts?: SerperSearchOptions): Promise<SerperSearchResult>;
+    search(query: string, opts?: SerperWebSearchOptions): Promise<SerperSearchResult>;
 
     /**
      * Alias for `search()`, kept for backward compatibility. Runs a Google search and returns
      * Google's organic results — position, title, destination url, snippet — with every Google
      * operator honoured.
      */
-    searchGoogle(query: string, opts?: SerperSearchOptions): Promise<SerperSearchResult>;
+    searchGoogle(query: string, opts?: SerperWebSearchOptions): Promise<SerperSearchResult>;
 
     /**
      * Searches Google Shopping and returns its product rows — title, seller, price as Google

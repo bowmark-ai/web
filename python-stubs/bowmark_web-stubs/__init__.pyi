@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 36d6348f0e3c48d3b7d21cb1992049692f10a358d77c1a5b166adb1e382d3590
+# Manifest version: 907e64f6f91a357425fa8e18de0039e8347d2e971b619acc13871e9dead33875
 # 104 capabilities, 1161 providers, 7299 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -87223,16 +87223,18 @@ class Prv_seoulfood_SeoulFoodBoothQuote_Out(TypedDict):
     deadlines: list[Prv_seoulfood_SeoulFoodDeadline_Out]
     sourceUrl: str
 
-class Prv_serper_SerperSearchOptions_In(TypedDict):
+class Prv_serper_SerperWebSearchOptions_In(TypedDict):
     num: NotRequired[float]
     gl: NotRequired[str]
     hl: NotRequired[str]
+    after: NotRequired[str]
 
 class Prv_serper_SerperSearchResult_Out(TypedDict):
     query: str
     results: list[Prv_serper_SerperOrganicResult_Out]
     credits: float | None
     warnings: list[str]
+    coverage: Prv_serper_ListCoverage_Out
 
 class Prv_serper_SerperOrganicResult_Out(TypedDict):
     position: float
@@ -87240,6 +87242,19 @@ class Prv_serper_SerperOrganicResult_Out(TypedDict):
     link: str
     snippet: str | None
     date: str | None
+
+class Prv_serper_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_serper_SerperSearchOptions_In(TypedDict):
+    num: NotRequired[float]
+    gl: NotRequired[str]
+    hl: NotRequired[str]
 
 class Prv_serper_SerperShoppingSearchResult_Out(TypedDict):
     query: str
@@ -158379,16 +158394,17 @@ class Prv_serper(Protocol):
     and every other Google operator, in about a second.
     """
 
-    async def search(self, query: str, opts: Prv_serper_SerperSearchOptions_In | None = None, /) -> Prv_serper_SerperSearchResult_Out:
+    async def search(self, query: str, opts: Prv_serper_SerperWebSearchOptions_In | None = None, /) -> Prv_serper_SerperSearchResult_Out:
         """Runs a Google search and returns Google's organic results — position, title, destination
-        url, snippet — with every Google operator honoured. `site:cal.com "Chris Field"` returns
-        only cal.com pages naming him (cal.com/analytics/quick-chat among them), which is how to
-        find a page on one site by any words printed on it. An empty `results` is Google
-        matching nothing. Which key serves the call, and who is charged, is in this provider's
-        key note above; your own goes in the `x-bowmark-vendor-key-serper` header.
+        url, snippet — with every Google operator honoured, one Google page per call: pass
+        `coverage.nextCursor` back as `after` for the next page. `site:cal.com "Chris Field"`
+        returns only cal.com pages naming him (cal.com/analytics/quick-chat among them), which
+        is how to find a page on one site by any words printed on it. An empty `results` is
+        Google matching nothing. Which key serves the call, and who is charged, is in this
+        provider's key note above; your own goes in the `x-bowmark-vendor-key-serper` header.
         """
 
-    async def searchGoogle(self, query: str, opts: Prv_serper_SerperSearchOptions_In | None = None, /) -> Prv_serper_SerperSearchResult_Out:
+    async def searchGoogle(self, query: str, opts: Prv_serper_SerperWebSearchOptions_In | None = None, /) -> Prv_serper_SerperSearchResult_Out:
         """Alias for `search()`, kept for backward compatibility. Runs a Google search and returns
         Google's organic results — position, title, destination url, snippet — with every Google
         operator honoured.

@@ -7,6 +7,329 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.101.0 (2026-12-12)
+
+**Websites**
+
+- +84 websites, +345 functions, -210 websites, -2,002 functions. 168,858 websites and 1,747,764 functions in all.
+
+Added:
+
+- 70 websites, functions not listed yet:
+  - ai-coustics.com
+  - airsoftph.com
+  - alliedhomecenter.com
+  - amazingtalker.com
+  - amazingtalker.com.sg
+  - aplaceformom.com
+  - arweave.net
+  - aspeneast.com
+  - autoloc.com
+  - bongs.ca
+  - cctvcameraworld.com
+  - coderic.org
+  - constant-k.com
+  - dailycamera.com
+  - dailypress.com
+  - deal.by
+  - debanensite.nl
+  - dentsplysirona.com
+  - detectorspro.com
+  - dicebear.com
+  - durattach.com
+  - eastbaytimes.com
+  - easyfundraising.org.uk
+  - edelweissplus.com
+  - emperionstore.com
+  - ergon.com
+  - felix-bloch-erben.de
+  - fourpeaks.com
+  - gowork.pl
+  - graphql.org
+  - hantover.com
+  - i22.ai
+  - jimmydeyoungjr.org
+  - jordanshome.ca
+  - kbdb.be
+  - komplettforetag.se
+  - langshop.io
+  - lavva.cloud
+  - lcosmetics.ee
+  - lifeway.com
+  - liftgateme.com
+  - marinij.com
+  - mashkaot.co.il
+  - mikesmilling.com
+  - mobilityexpress.com
+  - mockett.com
+  - nachi.org
+  - oeamtc.at
+  - ojworld.it
+  - omsystem.com
+  - openstatus.dev
+  - paralympics.org.uk
+  - pasco.watch
+  - prairienursery.com
+  - psicologiaymente.com
+  - rittagraf.com
+  - santacruzsentinel.com
+  - silencershop.com
+  - spirithero.com
+  - srru.ac.th
+  - studycairns.com.au
+  - tampawholesaleflooring.com
+  - thekrazycouponlady.com
+  - tiobe.com
+  - trangoworld.com
+  - transportnsw.info
+  - truescho.com
+  - uwflow.com
+  - vol.at
+  - xn--80aae0ashccrq6m.xn--p1ai
+- 3 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - hoover.com
+  - rivaajmahall.com
+  - wondergifts.in
+- 3 websites, each with `testcheckoutmcp20250101`:
+  - flaxmakerswim.com
+  - futelle.com
+  - luunexo.com
+- cryptopolitan.com: `crypto_get_article_by_url`, `crypto_get_articles`, `crypto_get_categories`, `crypto_get_docs`, `crypto_search_articles`
+- dataverse.org: `datatool`, `fetch`, `get_croissant_record`, `overview`, `overview_datasets`, `overview_files`, `search_datasets`
+- wappi.pro: `get_api_method`, `get_api_overview`, `list_api_sections`, `search_api_methods`
+- sportega.pl: `get_delivery_and_returns`, `get_offer`, `get_product`, `get_product_variants`, `list_categories`, `search_products`
+- psynet.co.kr: `get_game_details`, `get_games_by_sport`
+- sparklayer.io: `get_openapi_spec`, `get_operation`, `get_page`, `list_operations`, `list_pages`, `search_docs`
+- lady-line.ro: `search_products`
+- pixelledlights.com: `search_shop_policies_and_faqs`
+
+Changed:
+
+- 3 websites, each removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - belevels.com
+  - damilano.com
+  - wearnala.com
+
+Removed:
+
+- 103 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - abrighterchild.com
+  - acemetaphor.shop
+  - agrieden.com
+  - aima-online.de
+  - akgalleria.com
+  - allformimi.com
+  - aloinfousa.com
+  - amoursecrt.com
+  - archiesonline.com
+  - arganour.com
+  - attackshark.com
+  - bakven.com
+  - baserange.com
+  - beautywise.in
+  - bibliotheque-de-parfum.ua
+  - biogaia.com
+  - blade-tech.com
+  - blundstone.com
+  - bugario.com
+  - burgundschild.com
+  - cahoot.in
+  - cancam.no
+  - coricraft.co.za
+  - defender-usa.com
+  - diademstore.com
+  - dockers.com
+  - ealwero.com
+  - eshop.aero
+  - etravelsim.com
+  - exportleftovers.com
+  - farmacialapaz.com.mx
+  - finalbosssour.com
+  - fontanacandlecompany.com
+  - foursigmatic.com
+  - fulltoys.shop
+  - gocolors.com
+  - gokartsusa.biz
+  - gorsuch.com
+  - hadriparfums.ma
+  - hardwarebox.com.au
+  - hareruya2.com
+  - heartsfc.co.uk
+  - hiby.com
+  - hicare.in
+  - husainfragrance.co.za
+  - hushpuppieskids.cl
+  - iconvehicledynamics.com
+  - idcult.com
+  - inshape-nutrition.com
+  - instantnails.ro
+  - intimatefashions.pk
+  - invogue.shop
+  - ivalinmabia.com
+  - jewelztrend.pk
+  - jhajistore.com
+  - joymolcouture.in
+  - jsbhealthcare.co.in
+  - juliaymateo.com
+  - juneberry.co.in
+  - juniorcrime.com
+  - jyno.store
+  - k9kicks.com
+  - kaguyasujp.com
+  - kalawatches.com
+  - kemeistore.pk
+  - kemimoto.com
+  - kenwoodpakistan.pk
+  - kindredbravely.com
+  - koparoclean.com
+  - kopyto.com
+  - korean-skincare.fr
+  - lauramercier.com
+  - limelightdiamonds.com
+  - lowfruitsolutions.com
+  - mamma-shop.com
+  - markamama.com.tr
+  - milton.in
+  - modells.com
+  - mokingda.com
+  - murderapparel.com
+  - okhai.org
+  - orthopeca.com
+  - powerboltandtool.com
+  - quiabeauty.com
+  - quiubolee.com
+  - relyonpdi.com
+  - rhythmandbeat.com
+  - rideaux-deco.fr
+  - salejano.nl
+  - secretlab.eu
+  - slurrpfarm.com
+  - smattex.de
+  - superlative.ro
+  - thefurnituregallery.com.au
+  - thelie-by-jpz.com
+  - time-after-time.jp
+  - timebomb.co.jp
+  - tyrianhealth.com
+  - urbanjunglestore.com
+  - yolanda.hk
+  - zag-store.com
+  - zeya-brand.com
+  - zuiki.it
+- 65 websites, functions not listed yet:
+  - alba-watches.co.in
+  - aldoshoes.com.my
+  - alfmabi.com
+  - alfouadpharmacies.com
+  - alhooshperfumes.com
+  - almostheaven.com
+  - amirmotiwala.com
+  - amphora.com.ar
+  - ana-cortez.com
+  - bagrufashions.com
+  - balajiwafers.com
+  - balbisiana.com
+  - baldiflex.it
+  - balmohk.com
+  - banbu.es
+  - bandorustore.com
+  - bangalorewatchco.in
+  - barazzoni.it
+  - barbaramilano.com
+  - cestdujoly.be
+  - ghostbikes.com
+  - goldsealsupplements.com
+  - hljssy.com
+  - juneptune.com
+  - knotheory.com
+  - mresworld.com
+  - noneofus.de
+  - obsidianpiercing.com
+  - pantofultau.ro
+  - saarastextiles.com
+  - saddlerywarehouse.co.nz
+  - savannahs.com
+  - shoprescuespa.com
+  - sisterray.co.uk
+  - skullshaver.com
+  - tiendasmd.com
+  - tiendavalkyria.com
+  - tiendavapor.com
+  - tiendavoce.cl
+  - tifl.pk
+  - toolsmart.pk
+  - unitedhvacmotors.com
+  - viaanakidsstore.com
+  - vianelli.com.br
+  - wabisabistyles.com
+  - wacoal.ca
+  - wacoalindia.com
+  - wadihome.com
+  - waelscents.com
+  - waidon.com
+  - wearmedfit.com
+  - weavinghomes.in
+  - whitemountainshoes.com
+  - winstonindia.com
+  - wiselife.in
+  - withbites.com
+  - womenchoice.store
+  - yokeshelectronics.com
+  - yopp.com.br
+  - yougames.shop
+  - younik.in
+  - yourbasil.com
+  - zavatty.com
+  - zivifashion.com
+  - zynnepal.com
+- 18 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - bestpricenutrition.com
+  - cimalp.com
+  - clubpiscine.ca
+  - cosbar.com
+  - dawayo.de
+  - hallwines.com
+  - intifashions.com
+  - invictawatch.eu
+  - justingredients.com
+  - kollercut.com
+  - maisonjacynthe.ca
+  - mugsyjeans.com
+  - onlyny.com
+  - savon-de-marseille.com
+  - ssptex.com
+  - unokeeper.com
+  - valhallatactical.com.au
+  - vestique.com
+- 14 websites, each with `search_shop_policies_and_faqs`:
+  - armerialaparra.com
+  - buddhanatural.com
+  - buffalojeans.ca
+  - coffincomicsshop.com
+  - cream.energy
+  - diamondback.com
+  - everytable.com
+  - halfpricedrapes.com
+  - innosupps.com
+  - jovees.com
+  - ninoskids.com
+  - retro-stage.fr
+  - simplebikestore.eu
+  - zerolifestyle.co
+- 2 websites, each with `search_products`:
+  - bikermag.ro
+  - doctoruldedinti.info
+- selltostate.com: `add_to_list`, `create_list`, `delete_list`, `delete_saved_search`, `export`, `get_agency`, `get_buyer`, `get_buyer_detail`, `get_list`, `get_lists`, `get_new_tenders`, `get_onboarding_search`, `get_saved_search`, `get_saved_searches`, `get_sector`, `get_supplier`, `get_supplier_detail`, `get_tender`, `list_buyers`, `list_sectors`, `list_suppliers`, `plan_search`, `remove_from_list`, `rename_list`, `rename_saved_search`, `save_search`, `search`, `search_awards`, `submit_onboarding`, `whoami`
+- madegooddesigns.com: `analyze_3d_model`, `browse_inspiration_by_theme`, `calc_cross_stitch`, `calc_depth_of_field`, `calc_exposure_value`, `calc_fabric_yardage`, `calc_field_of_view`, `calc_kitchen_work_triangle`, `calc_label_wrap`, `calc_quilt`, `calc_sheet_metal_bend`, `check_contrast`, `convert_color`, `convert_drawing_scale`, `convert_subtitles`, `convert_text_case`, `count_characters`, `design_md_from_references`, `diff_text`, `edit_svg_path`, `export_design_tokens`, `fix_typography`, `generate_color_combinations`, `generate_color_scale`, `generate_data_matrix`, `generate_design_md`, `generate_llms_txt`, `generate_logo_concepts`, `generate_shadcn_theme`, `generate_slogans`, `generate_type_scale`, `generate_upc_barcode`, `generate_usernames`, `generate_website_color_palette`, `get_banner_spec`, `get_book_cover_size`, `get_brand_typeface`, `get_brochure_panels`, `get_desk_ergonomics`, `get_font_pairing`, `get_frame_size`, `get_hand_anthropometrics`, `get_logo_placement`, `get_mockup_print_area`, `get_paper_sizes`, `get_print_clearance`, `get_public_holidays`, `get_screen_sizes`, `get_screw_specs`, `get_share_feedback`, `get_shared_board`, `get_sheet_metal_gauge`, `get_sign_letter_height`, `get_ui_flow`, `get_ui_screen_code`, `image_size_calculator`, `lint_design_md`, `list_inspiration_themes`, `list_ui_patterns`, `lookup_character`, `make_affinity_diagram`, `make_badge`, `make_bingo_cards`, `make_box_template`, `make_brand_board`, `make_cd_case_template`, `make_certificate_border`, `make_coat_of_arms`, `make_color_swatches`, `make_cone_pattern`, `make_crossword`, `make_crown_template`, `make_dieline`, `make_dungeon`, `make_extruded_part`, `make_fantasy_map`, `make_gear`, `make_graph`, `make_grid_paper`, `make_habit_tracker`, `make_jcard_template`, `make_jigsaw_puzzle`, `make_living_hinge`, `make_maze`, `make_nutrition_label`, `make_org_chart`, `make_paper_airplane_template`, `make_paper_bag_template`, `make_paper_piecing_template`, `make_pie_chart`, `make_ribbon_banner`, `make_sign`, `make_speech_bubble`, `make_star_map`, `make_storyboard`, `make_venn_diagram`, `make_voronoi_pattern`, `make_weekly_schedule`, `make_word_search`, `optimize_cut_list`, `passport_photo_size`, `plan_sign_tiling`, `plan_square_foot_garden`, `save_moodboard`, `schedule_gantt_chart`, `search_annual_reports`, `search_design_inspiration`, `search_icons`, `search_museum_art`, `search_ui_screens`, `style_text_unicode`, `text_to_diagram`, `text_to_timeline`
+- geonode.com: `batch`, `batch_status`, `cancel_batch`, `cancel_crawl`, `crawl`, `crawl_status`, `extract`, `job`, `jobs`, `map`, `map_job`, `map_jobs`, `search`, `search_job`, `search_jobs`, `statistics`
+- migdal.co.il: `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`
+- harrycorry.com: `cancel_cart`, `create_cart`, `get_cart`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`
+- paperfly.io: `closeCases`, `createCase`, `createCaseFromTemplate`, `createWebhook`, `deleteCases`, `disableWebhook`, `downloadCase`, `exportCaseData`, `exportDocumentData`, `generateObjectUrl`, `getCase`, `getDocument`, `getDocument_1`, `getIdentityData`, `getIdentityImages`, `getIdentityVideo`, `getIdentityVideo_1`, `getRedirect`, `getTemplate`, `listCases`, `listTeams`, `listTeams_1`, `listTemplates`, `listWebhooks`, `publishWebhookTestEvent`, `startExtraction`, `updateWebhook`
+- ajansspor.com: `get_fixtures`, `get_latest_news`, `get_standings`, `get_transfers`, `search_news`
+- klantenvertellen.nl: `get_trend`, `list_problems`, `list_settings`, `problem_summary`, `update_settings`, `whoami`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.100.0 (2026-12-12)
 
 **Websites**
