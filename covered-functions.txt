@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 169,387 sites, generated 2026-12-12.
+# Every website Bowmark covers and the functions it has: 169,386 sites, generated 2026-12-12.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -391,7 +391,6 @@
 = 21ed7c63 search_docs#98853ac0
 = 21edcddf get_company#3c06b643 get_job#a6feffa1 search_jobs#2bc11bb7
 = 21f21f35 activate_data_flow#30e285e7 create_connection#17092265 create_data_flow#36e5e660 delete_connection#34aa8519 delete_data_flow#51f852a0 disable_data_flow#51f852a0 get_connection#34aa8519 get_connection_schemas#34aa8519 get_connection_tables#308a6267 get_context#daea6ffc get_data_flow#51f852a0 get_operation#d69ddde2 get_rivery_token#fb8d45a3 get_run#d4effe78 get_run_logs#d4effe78 get_source_example#4b0ed1cb list_accounts#840fdc18 list_connections#c27cd333 list_data_flow_operations#90a4d20e list_data_flows#c686ee1f list_environments#a0b9c110 list_runs#48c816d1 list_source_examples#258fb00a list_variables#c27cd333 patch_data_flow#a2d37314 reload_connection_metadata#d3004109 run_data_flow#7a195f4b set_data_flow_source_tables#3044fe71 setup_account#80bc628b update_connection#1ab1029f update_data_flow#02e70cf8 upsert_variables#b05b5eab
-= 22057763 get_model_details#0b8af6f4 get_specifications#b381d633 search_manufacturers#17efd4ca search_models#4fe14bb3 search_variants#f299417c
 = 2206615f get_site_info#a6449078 list_categories#a6449078 search_deals#e015c635
 = 2247eb83 create_comment#540b484e create_review#04ff4bef find_matching_products#71c5183a find_related_products#33a66652 find_similar_products#4eb88ab4 get_collection#a8cd9607 get_comments#bd0a0020 get_memo#b8366f39 get_popular_products#007bbac4 get_price_history#d10ae301 get_product#d10ae301 get_reviews#0e63b686 get_shop#29bd1aaa list_ai_vocabulary#140e87e6 list_memos#f567b232 list_subcategories#9cdf238a search_collections#e1ba3f16 search_products#6b196f10 search_shops#5570348e set_memo#95841ae8 suggest#fc70231f update_comment#c17d6355 update_review#e29cb1c1
 = 225105e9 subscribe_newsletter#578eb7e1
@@ -151465,6 +151464,7 @@ sublimationsupplies.co.za	bb34c1bd
 sublime-coffee-roasters.myshopify.com	a9af6443
 sublime-sip-studio.myshopify.com	a9af6443
 sublime.app	c78c711b
+sublime.md	da39a3ee
 sublimeartisancoffee.myshopify.com	a9af6443
 sublimeartisancoffeeusa.myshopify.com	a9af6443
 sublimelitwicks.myshopify.com	a9af6443
@@ -158615,7 +158615,6 @@ thewritersstore.myshopify.com	a9af6443
 thexcj.myshopify.com	a9af6443
 thexicode.com	bb34c1bd
 they-made-this.myshopify.com	a9af6443
-theyachtmarket.com	22057763
 theyachtrigger.com	a7746365
 theyamazakihome.com	53bf5172
 theyellowdwelling.com	61e64875
@@ -166862,7 +166861,6 @@ wanamandawanative.lk	bb34c1bd
 wananga.com	da39a3ee
 wananluxury.com	a7746365
 wance-9634.myshopify.com	a9af6443
-wanchain.org	685e74a3
 wand-design-2.myshopify.com	a9af6443
 wandbild.com	a7746365
 wander-in-wisconsin.myshopify.com	a9af6443

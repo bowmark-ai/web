@@ -185,6 +185,10 @@ res.localClient; // "node-fetch", or "fingerprint" with the add-on below
   Over a ceiling is lowered to it with a logged line; under a minimum, a wrong type or an
   unknown key throws `run_local_option_invalid`. The redirect cap stays 10.
 
+  A request body is text (`init.body`) or binary (`init.bodyBase64`, sent as exactly the decoded
+  bytes, never both). Secret markers and cookie stand-ins are filled in text bodies only: a binary
+  body that carries one is refused unsent, as is a `bodyBase64` that is not valid base64.
+
   `allowPrivate` entries are an exact name (`wiki.corp.example`), a wildcard (`*.corp.internal`,
   subdomains only), or an IPv4/IPv6 address or CIDR range (`10.0.0.0/8`, `fd00::/8`, `127.0.0.1`,
   `[::1]`). A name entry opens whatever private address that name resolves to; an address entry

@@ -243,7 +243,8 @@ export interface LocalFetchCommand {
   id: string;
   cmd: string;
   url?: unknown;
-  init?: { method?: unknown; headers?: unknown; body?: unknown };
+  /** `body` is text; `bodyBase64` is a binary body, sent as its decoded bytes. Never both. */
+  init?: { method?: unknown; headers?: unknown; body?: unknown; bodyBase64?: unknown };
   fingerprint?: unknown;
 }
 
@@ -551,6 +552,23 @@ export async function performLocalFetch(
       typeof init.body === "string" && method !== "GET" && method !== "HEAD"
         ? init.body
         : undefined;
+    // A BINARY body (Kasada's `/tl` payload, a multipart upload) rides the JSON frame as
+    // base64 and goes on the wire as exactly those bytes. Markers and cookie stand-ins are
+    // filled in TEXT bodies only: a binary body that carries one is refused, never sent
+    // with the literal marker in it.
+    let bytes: Uint8Array | undefined =
+      init.bodyBase64 !== undefined && method !== "GET" && method !== "HEAD"
+        ? bodyFromBase64(init.bodyBase64, init.body)
+        : undefined;
+    if (bytes !== undefined) {
+      body = undefined;
+      if (LocalVault.carriesMarker(latin1(bytes))) {
+        guarded = true;
+        throw new SecretRefusal(
+          "the binary request body carries a secret marker or a cookie stand-in, which are filled in text bodies only, so it was not sent",
+        );
+      }
+    }
     if (
       LocalVault.carriesMarker(url.href) ||
       Object.values(headers).some((v) => LocalVault.carriesMarker(v)) ||
@@ -592,7 +610,11 @@ export async function performLocalFetch(
           url: sentUrl,
           method,
           headers: sentHeaders,
-          ...(sentBody !== undefined ? { body: new TextEncoder().encode(sentBody) } : {}),
+          ...(bytes !== undefined
+            ? { body: bytes }
+            : sentBody !== undefined
+              ? { body: new TextEncoder().encode(sentBody) }
+              : {}),
           timeoutMs: left,
           maxBodyBytes: limits.maxBodyBytes,
           allow,
@@ -648,6 +670,7 @@ export async function performLocalFetch(
       if (res.status === 303 || ((res.status === 301 || res.status === 302) && method === "POST")) {
         if (method !== "HEAD") method = "GET";
         body = undefined;
+        bytes = undefined;
         headers = withoutBodyHeaders(headers);
       }
       // A credential the server set for one origin is not sent to another.
@@ -744,6 +767,34 @@ function failureText(err: unknown, timeoutMs: number): string {
   const code = e?.code ?? e?.cause?.code;
   const message = e?.message ?? String(err);
   return code ? `the request failed (${code})` : `the request failed (${message.slice(0, 200)})`;
+}
+
+/** A request's `init.bodyBase64`, decoded. Refused (nothing sent) when it is not a string,
+ * not canonical base64, or arrives beside a text `body` (which one would be sent is a guess). */
+function bodyFromBase64(encoded: unknown, text: unknown): Uint8Array {
+  if (typeof encoded !== "string") {
+    throw new RelayFailure("refused: the request's bodyBase64 is not a string");
+  }
+  if (text !== undefined) {
+    throw new RelayFailure("refused: the request carries both body and bodyBase64");
+  }
+  if (encoded.length % 4 !== 0 || !/^[A-Za-z0-9+/]*={0,2}$/.test(encoded)) {
+    throw new RelayFailure("refused: the request's bodyBase64 is not valid base64");
+  }
+  const s = atob(encoded);
+  const out = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+  return out;
+}
+
+/** Bytes as one character each, so an ASCII marker inside binary data reads as itself. */
+function latin1(bytes: Uint8Array): string {
+  let s = "";
+  const step = 0x8000;
+  for (let i = 0; i < bytes.length; i += step) {
+    s += String.fromCharCode(...bytes.subarray(i, i + step));
+  }
+  return s;
 }
 
 function toBase64(bytes: Uint8Array): string {

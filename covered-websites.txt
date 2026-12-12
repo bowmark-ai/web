@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 169,387 sites, generated 2026-12-12.
+# Every website Bowmark covers: 169,386 sites, generated 2026-12-12.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -46486,7 +46486,7 @@ alcolegio.myshopify.com	Al Colegio	10
 alcolizer.com	Alcolizer	4
 alcomed.co.za	Alcomed Medical Supplies	6
 alcomedical.myshopify.com	alcomedical	10
-alconkits.com	Alcon Brake Kits	22
+alconkits.com	Alcon Brake Kits	9
 alcoonline.myshopify.com	GRUPO COMERCIAL ALCO	10
 alcopro.com	AlcoPro	6
 alcosupply.com	Alco Service & Supply Co	6
@@ -67683,7 +67683,7 @@ corlection.com	CORLECTION	24
 corlette-s-eden-salon.myshopify.com	Cori’s Essential Beauty Bar	10
 cormac.eu	Cormac	6
 cornbreadhemp.com	cornbreadhemp.com	16
-corneliajames.com	corneliajames.com	14
+corneliajames.com	corneliajames.com	1
 corneliapark.com	Cornelia Park	6
 corneliuschapelrecords.myshopify.com	Cornelius Chapel Records' Store	10
 cornell-cooperative-extension-of-broome-county.myshopify.com	Cornell Cooperative Extension of Broome County	10
@@ -83920,7 +83920,7 @@ frameline.myshopify.com	Frameline Distribution	10
 frameology.com	Frameology	22
 framesandgear.com	Framesandgear	22
 framesngifts.com	Frames n Gifts	6
-frametowall.com	frametowall	22
+frametowall.com	frametowall	9
 framework-la.myshopify.com	Framework	10
 framework7.io	framework7.io	9
 framily.de	Framily	22
@@ -89899,7 +89899,7 @@ gustoso.myshopify.com	Gustoso	10
 gut-aiderbichl.com	Gut-aiderbichl	4
 gute-garne.de	gute-garne.de	22
 gutenbookpress.com	GutenBookPress	6
-gutenly.com	gutenly.com	1
+gutenly.com	gutenly.com	17
 gutentagit.myshopify.com	Gutentagit	10
 guter-geist.myshopify.com	Guter Geist	10
 gutmutsaatgut.de	Gutmutsaatgut	4
@@ -102675,7 +102675,7 @@ kingsyard.com	kingsyard.com	1
 kingteeshop.com	KINGTEESHOP	6
 kingtexremeras.com	kingtexremeras.com	8
 kingtutscannabis.cc	King Tuts	6
-kingy.ai	kingy.ai	16
+kingy.ai	kingy.ai	19
 kingz-fashion-label.myshopify.com	Royal Types	10
 kingz.com	kingz.com	16
 kingzendo.com	Kingzendo	4
@@ -148456,6 +148456,7 @@ sublimationsupplies.co.za	Sublimation Supplies Online Shop	6
 sublime-coffee-roasters.myshopify.com	Sublime Coffee Roasters	10
 sublime-sip-studio.myshopify.com	Sublime Sip Studio	10
 sublime.app	sublime.app	10
+sublime.md	sublime.md	12
 sublimeartisancoffee.myshopify.com	SUBLIME ARTISAN COFFEE SHOP	10
 sublimeartisancoffeeusa.myshopify.com	Sublime Artisan Coffee USA	10
 sublimelitwicks.myshopify.com	SublimeLitWicks	10
@@ -155606,7 +155607,6 @@ thewritersstore.myshopify.com	Story Studios Australia	10
 thexcj.myshopify.com	MìLà	10
 thexicode.com	The XI Code	6
 they-made-this.myshopify.com	They Made This	10
-theyachtmarket.com	theyachtmarket.com	5
 theyachtrigger.com	The Yacht Rigger	9
 theyamazakihome.com	Yamazaki Home	26
 theyellowdwelling.com	The Yellow Dwelling	24
@@ -163853,7 +163853,6 @@ wanamandawanative.lk	Wanamandawa Native	6
 wananga.com	wananga.com	10
 wananluxury.com	Wanan Luxury	22
 wance-9634.myshopify.com	WANCE	10
-wanchain.org	wanchain.org	10
 wand-design-2.myshopify.com	Wand Design	10
 wandbild.com	wandbild.com	22
 wander-in-wisconsin.myshopify.com	Wander in Wisconsin	10
