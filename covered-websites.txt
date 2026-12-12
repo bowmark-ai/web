@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 168,858 sites, generated 2026-12-12.
+# Every website Bowmark covers: 168,864 sites, generated 2026-12-12.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -62320,6 +62320,7 @@ caribou.care	caribou.care	10
 caricatures-by-dave-wright.myshopify.com	Dave Wright Caricature & Illustration	10
 cariexpress-com.myshopify.com	Cheneil Electronics Store	10
 carillons-opera.myshopify.com	Carillons Opéra	10
+carilo.ro	carilo.ro	1
 cariloha.com	Cariloha	22
 carina.eg	carina.eg	14
 carinagardner.myshopify.com	carinagardnershop	10
@@ -64033,7 +64034,6 @@ charmett.com	charmett.com	1
 charmette.shop	charmette.shop	14
 charmingcharlie.com	Charming Charlie	22
 charmingconnectionsstore.myshopify.com	Connect 4 Life - Charming Connections	10
-charminglybrunette.com	charminglybrunette.com	14
 charmingstylezbar.com	Charming Stylez Bar	6
 charmitop.com	CHARMITOP MACHINE PARTS LIMITED	6
 charmonea.com	Charmonea	22
@@ -67162,6 +67162,7 @@ consciousnesshub.myshopify.com	Consciousness Hub Store	10
 consciousstep.com	consciousstep.com	14
 consciousstones.co	Conscious Stones	6
 conseil-culturel-fransaskois.myshopify.com	Conseil culturel fransaskois	10
+conseil-etat.fr	conseil-etat.fr	1
 conseilrh.myshopify.com	ACM IA	10
 consenthub.myshopify.com	ConsentHub	8
 consept-items.myshopify.com	consept-items	10
@@ -76292,6 +76293,7 @@ editorslist.co.uk	The Editors List	6
 editriceshalom.com	Editrice Shalom	22
 editrow.com	editrow.com	14
 edituracrisan.ro	edituracrisan.ro	1
+edituraherald.ro	edituraherald.ro	1
 edituraunivers.ro	edituraunivers.ro	27
 editurauniversitaria.ro	Editurauniversitaria	4
 edixsaddles.com	EDIX Saddles	6
@@ -87774,6 +87776,7 @@ goldbio.com	goldbio.com	14
 goldbondinc.com	Gold Bond Inc.	22
 goldbuds.io	Goldbuds	6
 goldcanna.com	goldcanna.com	14
+goldclub.co.in	goldclub.co.in	1
 goldcountryammo.com	Gold Country Ammo	6
 golddealer.com	Golddealer	4
 golddiggersjewelries.com	Golddiggersjewelries	4
@@ -91368,6 +91371,7 @@ healthyjeenasikho.com	healthyjeenasikho.com	10
 healthylifecapetown.co.za	HealthyLife Cape Town	6
 healthylifehappyme.com	BIG Natural Wellness Products	6
 healthylifematter.com	RRM Enterprise	6
+healthylivingdirect.com	healthylivingdirect.com	1
 healthyman.com.au	The Healthy Man by Mosh	6
 healthymouth-canada.myshopify.com	Healthymouth Canada	10
 healthypetstore.co.uk	Healthy Pet Store	6
@@ -117923,6 +117927,7 @@ myglassstudio.com	Myglassstudio	4
 mygolfingstore.com	My Golfing Store	6
 mygoodwines.de	mygoodwines.de	10
 mygoshirt.myshopify.com	INGEAR	10
+mygossip.in	mygossip.in	1
 mygotostack.myshopify.com	mygotostack	10
 mygourmetmushrooms.myshopify.com	My Gourmet Mushrooms	10
 mygreatcanvas.com	mygreatcanvas.com	14
@@ -148221,6 +148226,7 @@ sultansdinebd.com	Sultansdinebd	4
 sultanspices.es	Sultan Spices Best Indian Grocery Store	6
 sultry-eyewear.myshopify.com	Sultry Eyewear	10
 sulvam.myshopify.com	sulvam	10
+sulvo.com	sulvo.com	41
 sum-lebanon.com	SUM SARL	6
 sumannathwani.com	Suman Nathwani	22
 sumatrahighlands.myshopify.com	Sumatra Highlands	10

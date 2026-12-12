@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 168,858 sites, generated 2026-12-12.
+# Every website Bowmark covers and the functions it has: 168,864 sites, generated 2026-12-12.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -65331,6 +65331,7 @@ caribou.care	685e74a3
 caricatures-by-dave-wright.myshopify.com	a9af6443
 cariexpress-com.myshopify.com	a9af6443
 carillons-opera.myshopify.com	a9af6443
+carilo.ro	357f4ac8
 cariloha.com	a7746365
 carina.eg	da39a3ee
 carinagardner.myshopify.com	a9af6443
@@ -67044,7 +67045,6 @@ charmett.com	da39a3ee
 charmette.shop	4479a458
 charmingcharlie.com	a7746365
 charmingconnectionsstore.myshopify.com	a9af6443
-charminglybrunette.com	4479a458
 charmingstylezbar.com	bb34c1bd
 charmitop.com	bb34c1bd
 charmonea.com	61e64875
@@ -70173,6 +70173,7 @@ consciousnesshub.myshopify.com	a9af6443
 consciousstep.com	4479a458
 consciousstones.co	bb34c1bd
 conseil-culturel-fransaskois.myshopify.com	a9af6443
+conseil-etat.fr	da39a3ee
 conseilrh.myshopify.com	a9af6443
 consenthub.myshopify.com	61e64875
 consept-items.myshopify.com	a9af6443
@@ -79303,6 +79304,7 @@ editorslist.co.uk	bb34c1bd
 editriceshalom.com	a7746365
 editrow.com	4479a458
 edituracrisan.ro	da39a3ee
+edituraherald.ro	da39a3ee
 edituraunivers.ro	372a94c7
 editurauniversitaria.ro	05a9bb9e
 edixsaddles.com	bb34c1bd
@@ -90785,6 +90787,7 @@ goldbio.com	4479a458
 goldbondinc.com	61e64875
 goldbuds.io	bb34c1bd
 goldcanna.com	4479a458
+goldclub.co.in	da39a3ee
 goldcountryammo.com	bb34c1bd
 golddealer.com	05a9bb9e
 golddiggersjewelries.com	05a9bb9e
@@ -94379,6 +94382,7 @@ healthyjeenasikho.com	685e74a3
 healthylifecapetown.co.za	bb34c1bd
 healthylifehappyme.com	bb34c1bd
 healthylifematter.com	bb34c1bd
+healthylivingdirect.com	da39a3ee
 healthyman.com.au	bb34c1bd
 healthymouth-canada.myshopify.com	a9af6443
 healthypetstore.co.uk	bb34c1bd
@@ -120934,6 +120938,7 @@ myglassstudio.com	05a9bb9e
 mygolfingstore.com	bb34c1bd
 mygoodwines.de	a9af6443
 mygoshirt.myshopify.com	a9af6443
+mygossip.in	da39a3ee
 mygotostack.myshopify.com	a9af6443
 mygourmetmushrooms.myshopify.com	a9af6443
 mygreatcanvas.com	da39a3ee
@@ -151232,6 +151237,7 @@ sultansdinebd.com	05a9bb9e
 sultanspices.es	bb34c1bd
 sultry-eyewear.myshopify.com	a9af6443
 sulvam.myshopify.com	a9af6443
+sulvo.com	da39a3ee
 sum-lebanon.com	bb34c1bd
 sumannathwani.com	61e64875
 sumatrahighlands.myshopify.com	a9af6443
