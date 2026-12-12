@@ -519,15 +519,16 @@ function learnMember(session: HiltonSession, memberNumber: unknown): void {
 export async function checkSession(
   session: HiltonSession,
   opts?: HiltonCallOptions,
-): Promise<{ valid: boolean; reason?: "no_saved_login" | "signed_out" }> {
-  const res = await call<{ valid: boolean; reason?: "no_saved_login" | "signed_out" }>(
-    "checkSession",
-    session,
-    undefined,
-    opts,
-  );
-  return res?.reason
-    ? { valid: Boolean(res.valid), reason: res.reason }
+): Promise<{ valid: boolean; reason?: "no_saved_login" | "signed_out"; memberNumber?: string }> {
+  const res = await call<{
+    valid: boolean;
+    reason?: "no_saved_login" | "signed_out";
+    memberNumber?: string;
+  }>("checkSession", session, undefined, opts);
+  if (res?.reason) return { valid: Boolean(res.valid), reason: res.reason };
+  learnMember(session, res?.memberNumber);
+  return res?.valid && typeof res.memberNumber === "string" && res.memberNumber !== ""
+    ? { valid: true, memberNumber: res.memberNumber }
     : { valid: Boolean(res?.valid) };
 }
 
@@ -577,6 +578,8 @@ export interface HiltonProbeResult {
   alive: boolean;
   /** Why not, when `alive` is false. */
   reason?: "signed_out";
+  /** The signed-in member's Hilton Honors number, when `alive`: which account this session is. */
+  memberNumber?: string;
   /** Hilton re-set at least one cookie, and the session now holds it. Store the session. */
   refreshed: boolean;
   /** The session's cookies after the probe (the same as `HiltonSession.cookies(session)`). */
@@ -611,8 +614,11 @@ export async function probe(
       .map((c) => [cookieKey(c), `${c.value}\u0000${c.expires ?? ""}`]),
   );
   let alive: boolean;
+  let memberNumber: string | undefined;
   try {
-    alive = (await checkSession(session, opts)).valid;
+    const check = await checkSession(session, opts);
+    alive = check.valid;
+    memberNumber = check.memberNumber;
   } catch (err) {
     // A run that paused for a sign-in is a signed-out member, which is an answer here.
     if ((err as { code?: string }).code !== "hilton_signed_out") throw err;
@@ -627,6 +633,7 @@ export async function probe(
   return {
     alive,
     ...(alive ? {} : { reason: "signed_out" as const }),
+    ...(alive && memberNumber ? { memberNumber } : {}),
     refreshed,
     cookies,
     expiresAt: session.expiresAt,

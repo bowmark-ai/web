@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 169,386 sites, generated 2026-12-12.
+# Every website Bowmark covers: 169,388 sites, generated 2026-12-12.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -56473,6 +56473,7 @@ binni.co.in	BINNI	22
 binoidcbd.com	Binoidcbd	4
 binsaeed.pk	binsaeed.pk	14
 binsaeedfabric.com	Bin Saeed Fabrics	22
+bintayyab.com	bintayyab.com	14
 bintel.com.au	The Binocular and Telescope Shop	24
 bintracks.myshopify.com	BinTracks	10
 binvited.myshopify.com	b invited	10
@@ -67682,7 +67683,7 @@ corkylorenzart.myshopify.com	Corky Lorenz	10
 corlection.com	CORLECTION	24
 corlette-s-eden-salon.myshopify.com	Cori’s Essential Beauty Bar	10
 cormac.eu	Cormac	6
-cornbreadhemp.com	cornbreadhemp.com	16
+cornbreadhemp.com	cornbreadhemp.com	1
 corneliajames.com	corneliajames.com	1
 corneliapark.com	Cornelia Park	6
 corneliuschapelrecords.myshopify.com	Cornelius Chapel Records' Store	10
@@ -103712,7 +103713,6 @@ kregersales.myshopify.com	kregersales	10
 kreidefelsen-hortensie.myshopify.com	Kreidefelsen-Hortensie	10
 krein-knives.myshopify.com	Krein Knives	10
 kreleaf.com	Kreleaf	4
-kreme-paris.com	kreme-paris.com	1
 kremer-musik.myshopify.com	Kremer	10
 kremiamoda.com	Kremiamoda	4
 kremlinsolutions.com	Kremlinsolutions	6
@@ -142852,6 +142852,7 @@ silaa.myshopify.com	Silaa Coffee	10
 silaii.com	silaii.com	16
 silaikarhai.pk	Silai Karhai	22
 silamp.fr	Silamp France	22
+silanspa.it	silanspa.it	1
 silarius.com	Silarius	22
 silayipret.com	Silayi Pret	22
 silberkraft.com	silberkraft.com	14
@@ -149879,6 +149880,7 @@ sylphmodular.top	Sylphmodular	6
 sylssh.com	Sylssh	6
 syltico.de	Syltico.de	10
 sylvane.com	sylvane.com	14
+sylvanianfamilies.co.uk	sylvanianfamilies.co.uk	1
 sylvesterbarzey.myshopify.com	SHOP DEAD	10
 sylvi.in	sylvi.in	14
 sylvia-ji.myshopify.com	Sylvia Ji Shop	10

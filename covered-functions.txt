@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 169,386 sites, generated 2026-12-12.
+# Every website Bowmark covers and the functions it has: 169,388 sites, generated 2026-12-12.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -59481,6 +59481,7 @@ binni.co.in	61e64875
 binoidcbd.com	05a9bb9e
 binsaeed.pk	da39a3ee
 binsaeedfabric.com	a7746365
+bintayyab.com	da39a3ee
 bintel.com.au	fc552df4
 bintracks.myshopify.com	a9af6443
 binvited.myshopify.com	a9af6443
@@ -106720,7 +106721,6 @@ kregersales.myshopify.com	a9af6443
 kreidefelsen-hortensie.myshopify.com	a9af6443
 krein-knives.myshopify.com	a9af6443
 kreleaf.com	05a9bb9e
-kreme-paris.com	8b50d914
 kremer-musik.myshopify.com	a9af6443
 kremiamoda.com	05a9bb9e
 kremlinsolutions.com	bb34c1bd
@@ -145860,6 +145860,7 @@ silaa.myshopify.com	a9af6443
 silaii.com	da39a3ee
 silaikarhai.pk	a7746365
 silamp.fr	a7746365
+silanspa.it	da39a3ee
 silarius.com	a7746365
 silayipret.com	fc552df4
 silberkraft.com	8b50d914
@@ -152887,6 +152888,7 @@ sylphmodular.top	bb34c1bd
 sylssh.com	bb34c1bd
 syltico.de	a9af6443
 sylvane.com	4479a458
+sylvanianfamilies.co.uk	da39a3ee
 sylvesterbarzey.myshopify.com	a9af6443
 sylvi.in	da39a3ee
 sylvia-ji.myshopify.com	a9af6443

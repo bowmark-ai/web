@@ -316,7 +316,7 @@ await save(session); // updated in place: Hilton re-sets cookies, so store it af
 
 **Is the session still signed in: `probe(session)`** (also `HiltonSession.probe`). One read-only
 look, the account page's own data loader, sent from your process. It never writes and never
-pauses (a signed-out member is `alive: false`, not an error), and it answers `{ alive, reason?, refreshed, cookies, expiresAt, observedAt, recommendedEverySeconds }`.
+pauses (a signed-out member is `alive: false`, not an error), and it answers `{ alive, reason?, memberNumber?, refreshed, cookies, expiresAt, observedAt, recommendedEverySeconds }`; `memberNumber` (the Honors number) says which member the session is.
 `alive: false` means Hilton signed the member out; a bot-wall refusal throws instead, because
 it says nothing about the session. You schedule it; Bowmark runs nothing for you. For example, a
 Lambda on an EventBridge `rate(10 minutes)` rule:

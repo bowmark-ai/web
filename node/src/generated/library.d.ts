@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c1a0abb02fc9c9382ebf9131af7aac2335f5d3fcca08e28d33b26b5b681db825
+// Manifest version: 7d58b657ef86fa4ef0f32370d60dab10deca7c0e9cf3ba7670e8336494718b2e
 // 104 capabilities, 1156 providers, 7308 typed functions, 20 refused.
 // 150,606 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -75197,6 +75197,7 @@ interface HiltonSessionCheck {
   valid: boolean;
   reason?: "no_saved_login" | "signed_out"; // Present when valid is false: no saved Hilton login at all, or Hilton signed it out.
   connection: string | null;
+  memberNumber?: string; // Present when valid is true: the signed-in member's Hilton Honors number.
 }
 
 interface HiltonMoney {
@@ -75564,9 +75565,9 @@ interface HiltonReservation {
 
     /**
      * Cheap check that the saved Hilton Honors login is still signed in, before a batch of
-     * signed-in calls: valid true or false (reason no_saved_login or signed_out). One browserless
-     * request; never pauses the run and never sends a sign-in code. A refusal by Hilton's bot wall
-     * throws instead of answering false.
+     * signed-in calls: valid true with the member's Honors number, or false (reason no_saved_login
+     * or signed_out). One browserless request; never pauses the run and never sends a sign-in
+     * code. A refusal by Hilton's bot wall throws instead of answering false.
      */
     checkSession(): Promise<HiltonSessionCheck>;
 

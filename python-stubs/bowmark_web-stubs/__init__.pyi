@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c1a0abb02fc9c9382ebf9131af7aac2335f5d3fcca08e28d33b26b5b681db825
+# Manifest version: 7d58b657ef86fa4ef0f32370d60dab10deca7c0e9cf3ba7670e8336494718b2e
 # 104 capabilities, 1156 providers, 7280 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -49524,6 +49524,7 @@ class Prv_hilton_HiltonSessionCheck_Out(TypedDict):
     valid: bool
     reason: NotRequired[Literal["no_saved_login"] | Literal["signed_out"]]
     connection: str | None
+    memberNumber: NotRequired[str]
 
 class Prv_hilton_HiltonHonorsPrograms_Out(TypedDict):
     tiers: list[Prv_hilton_HiltonHonorsTier_Out]
@@ -139719,9 +139720,9 @@ class Prv_hilton(Protocol):
 
     async def checkSession(self, /) -> Prv_hilton_HiltonSessionCheck_Out:
         """Cheap check that the saved Hilton Honors login is still signed in, before a batch of
-        signed-in calls: valid true or false (reason no_saved_login or signed_out). One
-        browserless request; never pauses the run and never sends a sign-in code. A refusal by
-        Hilton's bot wall throws instead of answering false.
+        signed-in calls: valid true with the member's Honors number, or false (reason
+        no_saved_login or signed_out). One browserless request; never pauses the run and never
+        sends a sign-in code. A refusal by Hilton's bot wall throws instead of answering false.
         """
 
     async def getHonorsPrograms(self, /) -> Prv_hilton_HiltonHonorsPrograms_Out:
