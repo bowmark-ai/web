@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 1c3f999a8c219e21c814fed897bcfa10e9b771a8fc8921530586d0cbbd523f20
-// 104 capabilities, 1159 providers, 7319 typed functions, 20 refused.
+// Manifest version: 0994a62453514879a9bfa016a1f3a15683824ca5c110885e19f203ff132d2803
+// 104 capabilities, 1159 providers, 7320 typed functions, 20 refused.
 // 150,606 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -19676,6 +19676,18 @@ interface BankofamericaAutoLoanRates {
   asOf: string | null;
 }
 
+interface BankofamericaAppointmentTopic {
+  id: string;
+  name: string;
+  durationMinutes: number | null; // Booking length in minutes.
+  meetingTypes: string[]; // e.g. "Banking Center", "Client Contact Center".
+  subtopics: BankofamericaAppointmentTopic[];
+}
+
+interface BankofamericaAppointmentTopics {
+  topics: BankofamericaAppointmentTopic[];
+}
+
 interface BankofamericaRoutingNumberArgs {
   state: string; // Two-letter US state code.
 }
@@ -19991,6 +20003,12 @@ interface BankofamericaActivation {
      * purchase and refinance rates in percent.
      */
     getAutoLoanRates(args: BankofamericaAutoLoanRatesArgs): Promise<BankofamericaAutoLoanRates>;
+
+    /**
+     * Lists the topics a visitor can book a Bank of America financial-center or phone appointment
+     * about, as a tree with booking length and meeting types.
+     */
+    listAppointmentTopics(): Promise<BankofamericaAppointmentTopics>;
 
     /**
      * Gets Bank of America's routing numbers for a state: paper, electronic (ACH) and wire numbers

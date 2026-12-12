@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 1c3f999a8c219e21c814fed897bcfa10e9b771a8fc8921530586d0cbbd523f20
-// 7291 checked, 20 unchecked.
+// Manifest version: 0994a62453514879a9bfa016a1f3a15683824ca5c110885e19f203ff132d2803
+// 7292 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "1c3f999a8c219e21c814fed897bcfa10e9b771a8fc8921530586d0cbbd523f20",
+  "version": "0994a62453514879a9bfa016a1f3a15683824ca5c110885e19f203ff132d2803",
   "units": {
     "address_validation": {
       "defs": {
@@ -26026,6 +26026,7 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listAppointmentTopics": [],
         "getRoutingNumber": [
           {
             "name": "args",
@@ -26048,21 +26049,22 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listAccounts": "1973ea8378ac4c2f",
-        "listTransactions": "e0f0a5ea5dc9557b",
-        "getRewardsBalance": "c2dfa403b009ff9a",
-        "listOffers": "8847bf33e7ea1d19",
-        "activateOffer": "0527ed3246d73a6f",
-        "getCdRates": "f5ce2006ff12bdac",
-        "getCreditCard": "0ea2c736590ce21b",
-        "listCreditCards": "17b2ac1c53d9766c",
-        "listDepositAccounts": "57b65a49f8d38886",
-        "findLocations": "11f5249f8e13d5db",
-        "getLocation": "fbc3419da73ff692",
-        "getMortgageRates": "825d338c43893adf",
-        "getAutoLoanRates": "757ab235e849ef61",
-        "getRoutingNumber": "a9a1582a183010da",
-        "getHomeEquityRates": "2884286b3ce773ce"
+        "listAccounts": "791052e5126c624b",
+        "listTransactions": "f83c27ada8f97de5",
+        "getRewardsBalance": "b883b87e4a290287",
+        "listOffers": "4a8f65609d053e59",
+        "activateOffer": "fc7319667718b899",
+        "getCdRates": "53a1071d763d6e7e",
+        "getCreditCard": "125e1b4470ba1b51",
+        "listCreditCards": "d683968ad1f12de2",
+        "listDepositAccounts": "704864d0474647fd",
+        "findLocations": "0bd1b2aa1a0bf654",
+        "getLocation": "83f95fe441a4111e",
+        "getMortgageRates": "227f4c4713315c3a",
+        "getAutoLoanRates": "33569a712c34fdbc",
+        "listAppointmentTopics": "23164c181924aa6e",
+        "getRoutingNumber": "7f77ab9985c9e8cf",
+        "getHomeEquityRates": "de61744359b6d326"
       }
     },
     "providers.bankrate": {

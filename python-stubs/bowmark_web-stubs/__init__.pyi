@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 1c3f999a8c219e21c814fed897bcfa10e9b771a8fc8921530586d0cbbd523f20
-# 104 capabilities, 1159 providers, 7291 typed functions, 20 refused.
+# Manifest version: 0994a62453514879a9bfa016a1f3a15683824ca5c110885e19f203ff132d2803
+# 104 capabilities, 1159 providers, 7292 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -12534,6 +12534,16 @@ class Prv_bankofamerica_BankofamericaAutoLoanRates_Out(TypedDict):
 class Prv_bankofamerica_BankofamericaAutoLoanRate_Out(TypedDict):
     purpose: str
     rate: float
+
+class Prv_bankofamerica_BankofamericaAppointmentTopics_Out(TypedDict):
+    topics: list[Prv_bankofamerica_BankofamericaAppointmentTopic_Out]
+
+class Prv_bankofamerica_BankofamericaAppointmentTopic_Out(TypedDict):
+    id: str
+    name: str
+    durationMinutes: float | None
+    meetingTypes: list[str]
+    subtopics: list[Prv_bankofamerica_BankofamericaAppointmentTopic_Out]
 
 class Prv_bankofamerica_BankofamericaRoutingNumberArgs_In(TypedDict):
     state: str
@@ -121479,6 +121489,11 @@ class Prv_bankofamerica(Protocol):
     async def getAutoLoanRates(self, args: Prv_bankofamerica_BankofamericaAutoLoanRatesArgs_In, /) -> Prv_bankofamerica_BankofamericaAutoLoanRates_Out:
         """Gets Bank of America's published auto loan rates for a state: new-car and used-car
         dealer purchase and refinance rates in percent.
+        """
+
+    async def listAppointmentTopics(self, /) -> Prv_bankofamerica_BankofamericaAppointmentTopics_Out:
+        """Lists the topics a visitor can book a Bank of America financial-center or phone
+        appointment about, as a tree with booking length and meeting types.
         """
 
     async def getRoutingNumber(self, args: Prv_bankofamerica_BankofamericaRoutingNumberArgs_In, /) -> Prv_bankofamerica_BankofamericaRoutingNumbers_Out:
