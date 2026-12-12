@@ -435,6 +435,38 @@ if (!owner && state === "IL") {
   }
 } else if (state === "IL") step("illinois-sos", "skipped", "the city records already named an owner");
 // ---- New York: the Department of State's corporation and LLC filings (open data) ----
+// ---- New York State Liquor Authority: a pending application corroborates an opening -------
+// The application (data.ny.gov f8i8-k2gm) names the premises, a legal entity and a trade name, but
+// NO person and no phone. So it is opening EVIDENCE only: it never becomes the owner or a phone. A
+// different operator at the same address is kept as a separate lead flagged as a possible previous
+// or competing tenant; withdrawn or denied applications are ignored; the same name at another
+// address is never matched, because the query is by premises address.
+if (state === "NY" && houseNumber) {
+  try {
+    const num = address.match(/\d[\d-]*/)?.[0] ?? "";
+    const res = await bowmark.providers.data_ny_gov.queryDataset({
+      datasetId: "f8i8-k2gm",
+      where: `actual_address_of_premises like '${sql(num)} %' AND upper(actual_address_of_premises) like '%${sql(streetWord)}%'`,
+      limit: 20,
+    });
+    const DEAD = /withdraw|denied|deni|expired|abandon|cancel|revok|surrender|closed/i;
+    const atAddress = (res.rows ?? []).filter((r) => sameAddress(`${r.actual_address_of_premises ?? ""} ${r.city ?? ""}`, address) && !DEAD.test(String(r.status ?? "")));
+    const mine = atAddress.filter((r) => sameName(r.dba ?? "", company) || sameName(r.legalname ?? "", company));
+    const rivals = atAddress.filter((r) => !mine.includes(r));
+    const src = (r) => `NY State Liquor Authority application ${r.application_id}`;
+    if (mine.length) {
+      const r = mine[0];
+      step("new-york-liquor-application", "ok", `application ${r.application_id} (${r.status ?? "status not stated"}) for ${r.legalname ?? "an unnamed entity"} at this address: a pending opening, no person named`);
+      others.push({ kind: "opening-signal", name: r.legalname ?? r.dba ?? company, title: "Liquor-license applicant (legal entity, not a person)", source: src(r), flags: ["application-not-proof-of-opening"] });
+    } else if (rivals.length) {
+      step("new-york-liquor-application", "other-operator", `${rivals.length} pending application(s) at this address, none under this name: a possible previous or competing tenant`);
+    } else step("new-york-liquor-application", "no-match", "no pending liquor application at this address");
+    for (const r of rivals.slice(0, 2)) others.push({ kind: "opening-signal", name: r.dba ?? r.legalname ?? "", title: "Liquor-license applicant at this address under another name", source: src(r), flags: ["previous-tenant", "different-operator-at-address"] });
+  } catch (e) {
+    step("new-york-liquor-application", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else if (state === "NY") step("new-york-liquor-application", "skipped", "no house number in the address");
+
 // The filing names a "service of process" contact, NOT an owner: for a small new business it is usually
 // the person who filed, but it can be a lawyer, an accountant or a registered-agent company. So it is
 // "low" unless the filing's address is this business's street address, then "medium"; and always
