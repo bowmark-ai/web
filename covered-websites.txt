@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 169,264 sites, generated 2026-12-12.
+# Every website Bowmark covers: 169,265 sites, generated 2026-12-12.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -58105,7 +58105,7 @@ boldkulture.com	Bold Kulture Beauty	6
 boldnotionquilting.com	Bold Notion Quilting	6
 boldpopulation.com	boldpopulation.com	14
 boldproducts.us	Bold-Products USA	6
-boldreports.com	boldreports.com	1
+boldreports.com	boldreports.com	72
 boldsign.com	boldsign.com	1
 bole-lig.myshopify.com	Bole Lig	10
 bolecucinaitaliana.co.za	Ital Deli	6
@@ -73898,7 +73898,6 @@ doomberg.myshopify.com	Doomberg	10
 doomcrusher.myshopify.com	Doomcrusher	10
 doomostore.com	doomostore	22
 doomvisionrecords.myshopify.com	Doom Vision Records	10
-doonails.com	doonails.com	16
 dooney.com	dooney.com	14
 door-trim-guide-13229.myshopify.com	Door Trim Guide # 13229	8
 doorburst.myshopify.com	DoorBurst	8
@@ -77026,7 +77025,7 @@ elenamerayo.com	elenamerayo.com	14
 elenas-therapy.com	Elena Sofia Seničar - Elenas Therapy	6
 elenfhant.myshopify.com	Elenfhant Store	10
 eleni-drake.myshopify.com	Eleni Drake	10
-eleonorabonucci.com	Eleonora Bonucci	26
+eleonorabonucci.com	Eleonora Bonucci	10
 elephant-cooperation-merch.myshopify.com	Elephant Cooperation Merchandise	10
 elephantcycles.myshopify.com	エレファントサイクル	10
 elephantina.gr	elephantina.gr	14
@@ -89534,6 +89533,7 @@ gsequestrian.com	gsequestrian.com	14
 gsf-promounts.eu	GSF Promounts EU	6
 gsg-custom-clothing.myshopify.com	CORNERVELO	10
 gsi-auto-group.myshopify.com	GSI Auto Group	10
+gsioutdoors.com	gsioutdoors.com	14
 gskeyae.com	Al-Najm Al-Thahabi	6
 gsklub.cz	Gsklub	4
 gslinstalls.com	Gslinstalls	4
@@ -103093,7 +103093,7 @@ knittingwoolsales.com	Knittingwoolsales	4
 knitwit.com.au	Knitwit	6
 knivesbyhand.com	Knives by Hand	6
 knix.ca	knix.ca	16
-knix.com	Knix	24
+knix.com	Knix	10
 knjizara-eparhije-diseldorfske-i-nemacke.myshopify.com	KNJIŽARA EPARHIJE DISELDORFSKE I NEMAČKE	10
 knjizara-sigma.rs	knjizara-sigma.rs	1
 knksolutionsltd.com	KnK Solutions	6
@@ -111697,7 +111697,7 @@ martclothing.com	Martclothing	22
 martek-instruments-inc.myshopify.com	Martek Instruments, Inc.	10
 martemei.myshopify.com	Studio Marte Mei	10
 martenmusic.myshopify.com	Marten Shop	10
-marteye.ie	marteye.ie	11
+marteye.ie	marteye.ie	10
 martfaytestdrive.myshopify.com	martfaytestdrive	8
 martha-hull.myshopify.com	Martha Hull Studio	10
 martha-ponn-jewelry-designs.myshopify.com	Martha Ponn Designs	10
@@ -116980,7 +116980,6 @@ mrshoesaccessories.com	MR Shoes Accessories	22
 mrshowerdoor.myshopify.com	Mr. Showerdoor	10
 mrsid.myshopify.com	Mr. Sid	10
 mrsjonescreationstation.com	Mrs. Jones Creation Station	6
-mrslm.com	mrslm.com	14
 mrsmart.ci	Mrsmart	4
 mrsmd.com	MrsMD	6
 mrsmeyers.com	mrsmeyers.com	14
@@ -121557,7 +121556,6 @@ nourishmeorganics.com.au	nourishmeorganics.com.au	16
 nourishnaturally.com.au	Nourish Naturally - Natural Handmade Soap & Skincare	6
 nourishusnaturals.com	NourishUs Naturals	22
 nourishyourglow.com	Nourishyourglow	4
-nourrir.in	nourrir.in	14
 nourrircommelanature.com	Nourrir comme la nature	22
 nourshingskincoach.myshopify.com	nourshingskincoach	10
 nouterasu.myshopify.com	農ビジオンライン	10
@@ -131365,6 +131363,7 @@ pubklemo.com	pubklemo.com	10
 public-counsel.myshopify.com	Public Counsel	10
 public-housing-clothing.myshopify.com	Public Housing Clothing	10
 public-transport-holland.com	Public Transport Holland Shop	6
+publica.la	publica.la	5
 publicaddresssolutions.com	publicaddresssolutions.com	14
 publicationschretiennes.com	Publications Chrétiennes	24
 publicbikes.com	Public Bikes	22
@@ -138050,7 +138049,6 @@ salot.myshopify.com	SA Lot	10
 salrog.com	Salrog (Powered by Solnuance)	22
 salsabeelbd.com	Salsabeelbd	4
 salsacycles.com	Salsa Cycles	22
-salsag.ro	salsag.ro	1
 salsapeel.com	Salsapeel MobiFix	6
 salsavida.com	salsavida.com	4
 salt-and-co-living.myshopify.com	Salt and Co Living	10
@@ -140405,6 +140403,7 @@ set-land.ir	Set-land	4
 set.world	set.world	3
 setactive.co	SET ACTIVE	24
 setantabooks.com	Setanta Books	22
+setapp.com	setapp.com	10
 setartrading.com	setartrading.com	1
 setec.mk	setec.mk	5
 setembroamarelo.com	setembroamarelo.com	10
@@ -146535,7 +146534,7 @@ spyshopone.myshopify.com	SpyShopOne	10
 spzs.myshopify.com	Seneca Park Zoo	10
 sq27un-xz.myshopify.com	Red Letter Christians	10
 sqai-ems.myshopify.com	SQAI	10
-sqd.dev	sqd.dev	31
+sqd.dev	sqd.dev	3
 sqes.tn	SQES	24
 sqirl.myshopify.com	Sqirl	10
 sqlskills.com	Sqlskills	4
@@ -157593,6 +157592,7 @@ traditionalturk.com	Traditional Turk	6
 traditionhardware.com	Tradition Hardware	9
 trafalgarmiddleschooluniforms.myshopify.com	Matteo Graphics - Trafalgar Middle School	10
 trafalgarwarehouse.co.uk	Trafalgar Warehouse	6
+trafficcameras.uk	trafficcameras.uk	10
 trafficsafety.com.au	Traffic Safety Systems	6
 trafficspace.myshopify.com	trafficspace	10
 trafford-parsons-artist.myshopify.com	Trafford Parsons	10
@@ -161951,6 +161951,7 @@ vg-store.ir	Vg-store	4
 vgadz.com	Vgadz	4
 vgbees.myshopify.com	My Store	10
 vgid41-kh.myshopify.com	Play 'N' Talk Phonics, Spelling and Typing	10
+vgn.at	vgn.at	1
 vgodpod.ae	Vgod Dubai	6
 vgoodiez.com	vgoodiez.com	14
 vgotel.com	VGOTEL	24
