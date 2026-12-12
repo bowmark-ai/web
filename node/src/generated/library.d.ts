@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 6b5bc52b9a8b7f15b9dbb000aba805f0922afb43d93373d65603a99776c8f2f8
-// 103 capabilities, 1152 providers, 7298 typed functions, 20 refused.
+// Manifest version: 0e2652aea1836f6d0730caa9c553a1759da44e96d7f7b5db0be29e7cef98a661
+// 103 capabilities, 1154 providers, 7302 typed functions, 20 refused.
 // 150,606 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -61216,6 +61216,68 @@ interface flightradar24ArrivalsBoard {
   }
 }
 
+declare namespace BowmarkProvider_flipkart {
+  // ── Flipkart — the unit's own declarations, verbatim ──
+interface FlipkartProductRow {
+  id: string; // Flipkart product id, e.g. "INKGG7DWSJV9EDWQ"
+  title: string;
+  price: number | null; // selling price in INR
+  listPrice: number | null; // struck-through MRP in INR; equals price when none shown
+  discountPercent: number | null;
+  currency: "INR";
+  inStock: boolean | null;
+  rating: number | null; // average out of 5
+  ratingCount: number | null;
+  imageUrl: string | null;
+  url: string; // pass to getProduct
+}
+
+interface FlipkartSearchResult {
+  query: string;
+  results: FlipkartProductRow[];
+  returned: number;
+  searchUrl: string;
+}
+
+interface FlipkartProduct {
+  id: string;
+  title: string;
+  brand: string | null;
+  category: string | null;
+  price: number | null; // selling price
+  listPrice: number | null; // MRP
+  currency: string;
+  inStock: boolean | null;
+  condition: string | null;
+  rating: number | null;
+  ratingCount: number | null;
+  reviewCount: number | null;
+  description: string | null;
+  imageUrls: string[];
+  url: string;
+}
+
+  /**
+   * Searches Flipkart (India's marketplace) and reads a product page by URL: title, price in
+   * INR, list price, stock, rating, images.
+   */
+  interface Unit {
+    /**
+     * Searches flipkart.com for products by free text (e.g. "hp 680 ink cartridge") and returns
+     * the first page of results with id, title, price and list price in INR, stock, rating and
+     * url. Pass a result url to getProduct.
+     */
+    searchProducts(query: string, limit: number): Promise<FlipkartSearchResult>;
+
+    /**
+     * Reads one flipkart.com product page by its URL (https://www.flipkart.com/<slug>/p/itm...):
+     * title, brand, price, list price (MRP) in INR, stock, rating, description and images. THROWS
+     * if the URL is not a Flipkart product page.
+     */
+    getProduct(url: string): Promise<FlipkartProduct>;
+  }
+}
+
 declare namespace BowmarkProvider_floathelm {
   // ── FloatHelm — the unit's own declarations, verbatim ──
 interface FloathelmStudio {
@@ -72841,6 +72903,33 @@ interface gst_indiaRow {
   }
 }
 
+declare namespace BowmarkProvider_ha {
+  // ── Heritage Auctions — the unit's own declarations, verbatim ──
+interface haRow {
+  id: string;
+}
+
+  /**
+   * Heritage Auctions (ha.com), the collectibles auction house. Its closed-lot archive shows
+   * sold prices only to signed-in members, so no function is built yet.
+   */
+  interface Unit {
+    /**
+     * Makes a NEW Heritage Auctions account with the person's own email and password, in a
+     * session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+     * person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+     * login saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+  }
+}
+
 declare namespace BowmarkProvider_hackernews {
   // ── Hacker News — the unit's own declarations, verbatim ──
 interface HackerNewsItem {
@@ -74559,7 +74648,7 @@ interface HiltonAccount {
   pointsExpireOn: string | null;
   progress: { nextTier: string | null; nights: { current: number | null; required: number | null }; stays: { current: number | null; required: number | null }; spend: { current: number | null; required: number | null; currency: string } } | null;
   milestoneBonuses: { nightsThisYear: number; rule: string; nextMilestone: { nights: number; points: number } | null } | null;
-  freeNightCertificates: { available: number; used: number };
+  freeNightCertificates: { available: number; used: number; items: { kind: "amex" | "upgrade"; status: "available" | "held" | "used"; code: string | null /* Masked, as Hilton shows it. */; name: string | null; expiresOn: string | null /* YYYY-MM-DD, or null. */; expiresOnText: string | null }[] /* Each certificate with its expiry, as the account page lists them. Also lists held and upgrade certificates, which the counts above do not include. */ };
   upcomingStaysCount: number;
   card: { memberNumber: string; name: string; tier: string; memberSince: string | null /* Always null: Hilton states no member-since date. */ };
 }
@@ -646715,6 +646804,7 @@ interface BowmarkProviders {
   fiverr: BowmarkProvider_fiverr.Unit;
   fivestarbathsolutions: BowmarkProvider_fivestarbathsolutions.Unit;
   flightradar24: BowmarkProvider_flightradar24.Unit;
+  flipkart: BowmarkProvider_flipkart.Unit;
   floathelm: BowmarkProvider_floathelm.Unit;
   fluencecorp: BowmarkProvider_fluencecorp.Unit;
   fmb_org_uk: BowmarkProvider_fmb_org_uk.Unit;
@@ -646781,6 +646871,7 @@ interface BowmarkProviders {
   greenhouse: BowmarkProvider_greenhouse.Unit;
   grubhub: BowmarkProvider_grubhub.Unit;
   gst_india: BowmarkProvider_gst_india.Unit;
+  ha: BowmarkProvider_ha.Unit;
   hackernews: BowmarkProvider_hackernews.Unit;
   hamptonwaterwine: BowmarkProvider_hamptonwaterwine.Unit;
   handypro: BowmarkProvider_handypro.Unit;

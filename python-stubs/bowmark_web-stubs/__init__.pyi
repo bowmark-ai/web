@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 6b5bc52b9a8b7f15b9dbb000aba805f0922afb43d93373d65603a99776c8f2f8
-# 103 capabilities, 1152 providers, 7270 typed functions, 20 refused.
+# Manifest version: 0e2652aea1836f6d0730caa9c553a1759da44e96d7f7b5db0be29e7cef98a661
+# 103 capabilities, 1154 providers, 7274 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -40449,6 +40449,42 @@ class Prv_fivestarbathsolutions_FivestarDaySlots_Out(TypedDict):
     dayOfWeek: str
     times: list[str]
 
+class Prv_flipkart_FlipkartSearchResult_Out(TypedDict):
+    query: str
+    results: list[Prv_flipkart_FlipkartProductRow_Out]
+    returned: float
+    searchUrl: str
+
+class Prv_flipkart_FlipkartProductRow_Out(TypedDict):
+    id: str
+    title: str
+    price: float | None
+    listPrice: float | None
+    discountPercent: float | None
+    currency: Literal["INR"]
+    inStock: bool | None
+    rating: float | None
+    ratingCount: float | None
+    imageUrl: str | None
+    url: str
+
+class Prv_flipkart_FlipkartProduct_Out(TypedDict):
+    id: str
+    title: str
+    brand: str | None
+    category: str | None
+    price: float | None
+    listPrice: float | None
+    currency: str
+    inStock: bool | None
+    condition: str | None
+    rating: float | None
+    ratingCount: float | None
+    reviewCount: float | None
+    description: str | None
+    imageUrls: list[str]
+    url: str
+
 class Prv_floathelm_FloathelmStudio_Out(TypedDict):
     location: Literal[1] | Literal[2] | Literal[3]
     name: str
@@ -47784,6 +47820,46 @@ class Prv_gst_india_gst_indiaRow_Out(TypedDict):
     address: NotRequired[str]
     warnings: list[str]
 
+class Prv_ha_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_ha_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_ha_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_ha_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_ha_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_ha_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_ha_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_ha_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_hackernews_HackerNewsTopStoriesArgs_In(TypedDict):
     list: NotRequired[Literal["top"] | Literal["new"] | Literal["best"] | Literal["ask"] | Literal["show"] | Literal["job"]]
     limit: NotRequired[float]
@@ -49115,6 +49191,15 @@ class Prv_hilton_HiltonAccount_Out_milestoneBonuses_u0_Out_nextMilestone_u0_Out(
 class Prv_hilton_HiltonAccount_Out_freeNightCertificates_Out(TypedDict):
     available: float
     used: float
+    items: list[Prv_hilton_HiltonAccount_Out_freeNightCertificates_Out_items_item_Out]
+
+class Prv_hilton_HiltonAccount_Out_freeNightCertificates_Out_items_item_Out(TypedDict):
+    kind: Literal["amex"] | Literal["upgrade"]
+    status: Literal["available"] | Literal["held"] | Literal["used"]
+    code: str | None
+    name: str | None
+    expiresOn: str | None
+    expiresOnText: str | None
 
 class Prv_hilton_HiltonAccount_Out_card_Out(TypedDict):
     memberNumber: str
@@ -134486,6 +134571,24 @@ class Prv_flightradar24(Protocol):
     # It is CALLABLE at runtime; `bowmark.providers.flightradar24.getAirportArrivals` is a checker error here on purpose.
     # An `(*args: Any) -> Any` stand-in would pass and tell you nothing.
 
+class Prv_flipkart(Protocol):
+    """Searches Flipkart (India's marketplace) and reads a product page by URL: title, price in
+    INR, list price, stock, rating, images.
+    """
+
+    async def searchProducts(self, query: str, limit: float, /) -> Prv_flipkart_FlipkartSearchResult_Out:
+        """Searches flipkart.com for products by free text (e.g. "hp 680 ink cartridge") and
+        returns the first page of results with id, title, price and list price in INR, stock,
+        rating and url. Pass a result url to getProduct.
+        """
+
+    async def getProduct(self, url: str, /) -> Prv_flipkart_FlipkartProduct_Out:
+        """Reads one flipkart.com product page by its URL
+        (https://www.flipkart.com/<slug>/p/itm...): title, brand, price, list price (MRP) in
+        INR, stock, rating, description and images. THROWS if the URL is not a Flipkart product
+        page.
+        """
+
 class Prv_floathelm(Protocol):
     """Booking engine for float tanks, cryotherapy, and sauna services."""
 
@@ -138691,6 +138794,23 @@ class Prv_gst_india(Protocol):
         """Returns the GSTIN holder's legal name, registration status (active/cancelled/suspended),
         state, trade name, registration date and address. A well-formed GSTIN the registry has
         no record of comes back with status "unknown" and a warning.
+        """
+
+class Prv_ha(Protocol):
+    """Heritage Auctions (ha.com), the collectibles auction house. Its closed-lot archive shows
+    sold prices only to signed-in members, so no function is built yet.
+    """
+
+    async def signup(self, args: Any, /) -> Prv_ha_signup_return_u0_Out | Prv_ha_signup_return_u1_Out | Prv_ha_signup_return_u2_Out | Prv_ha_signup_return_u3_Out:
+        """Makes a NEW Heritage Auctions account with the person's own email and password, in a
+        session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only
+        the person has; continue with `confirmSignup` in the same session. Ends `signed_up` with
+        the login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_ha_confirmSignup_return_u0_Out | Prv_ha_confirmSignup_return_u1_Out | Prv_ha_confirmSignup_return_u2_Out | Prv_ha_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_hackernews(Protocol):
@@ -171306,6 +171426,7 @@ class BowmarkProviders(Protocol):
     fiverr: Prv_fiverr
     fivestarbathsolutions: Prv_fivestarbathsolutions
     flightradar24: Prv_flightradar24
+    flipkart: Prv_flipkart
     floathelm: Prv_floathelm
     fluencecorp: Prv_fluencecorp
     fmb_org_uk: Prv_fmb_org_uk
@@ -171372,6 +171493,7 @@ class BowmarkProviders(Protocol):
     greenhouse: Prv_greenhouse
     grubhub: Prv_grubhub
     gst_india: Prv_gst_india
+    ha: Prv_ha
     hackernews: Prv_hackernews
     hamptonwaterwine: Prv_hamptonwaterwine
     handypro: Prv_handypro
