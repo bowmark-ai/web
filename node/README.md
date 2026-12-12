@@ -187,7 +187,9 @@ res.localClient; // "node-fetch", or "fingerprint" with the add-on below
 
   A request body is text (`init.body`) or binary (`init.bodyBase64`, sent as exactly the decoded
   bytes, never both). Secret markers and cookie stand-ins are filled in text bodies only: a binary
-  body that carries one is refused unsent, as is a `bodyBase64` that is not valid base64.
+  body that carries one is refused unsent, as is a `bodyBase64` that is not valid base64. The
+  channel's auth frame says `binaryBody: true`; the hub refuses a binary body unsent to a relay
+  that does not (an SDK from before it sent the POST empty and reported success).
 
   `allowPrivate` entries are an exact name (`wiki.corp.example`), a wildcard (`*.corp.internal`,
   subdomains only), or an IPv4/IPv6 address or CIDR range (`10.0.0.0/8`, `fd00::/8`, `127.0.0.1`,

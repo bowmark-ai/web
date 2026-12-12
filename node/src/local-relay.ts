@@ -1419,6 +1419,10 @@ export async function openLocalRelay(opts: {
           relay: "local",
           client,
           timeoutMs: limits.timeoutMs,
+          // This relay sends `init.bodyBase64` as its decoded bytes. A relay from before that
+          // ignored it and sent the POST empty, so the hub refuses a binary body to any relay
+          // that does not say this.
+          binaryBody: true,
           ...(vault ? { secrets: vault.names(), session: vault.session } : {}),
         }),
       );
