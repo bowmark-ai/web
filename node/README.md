@@ -239,6 +239,10 @@ res.localClient; // "node-fetch", or "fingerprint" with the add-on below
   cookies is a plain error, never a sign-in pause. **The limit:** a token in a page or JSON body
   that no hint names, in a field that does not look like one, passes through as page content.
   Cookie values under 4 characters are not scrubbed (they would scrub ordinary words).
+  A digits-only cookie value (a timestamp, a CFID) is scrubbed only where it stands as its own
+  number: digits glued to more digits are another number and are left alone (so two numeric
+  cookies printed back to back pass through), and one standing as a whole JSON number becomes a
+  quoted stand-in so the answer still parses.
 
 **Some sites refuse a client whose TLS handshake is not a browser's.** For those, install the
 optional add-on and this package uses it automatically:

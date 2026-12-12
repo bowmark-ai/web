@@ -355,18 +355,31 @@ function indexOfBytes(hay: Uint8Array, needle: Uint8Array, from: number): number
   return -1;
 }
 
-function replaceBytes(hay: Uint8Array, needle: Uint8Array, with_: Uint8Array): Uint8Array {
+/** One form of a value to scrub, and whether it is a cookie's (replaced on token edges only). */
+type ScrubForm = { form: string; marker: string; cookie: boolean };
+
+/** What to put where `needle` occurs at `at` in `hay`: the replacement, or null to leave that
+ * occurrence as it is. */
+type Pick<T> = (hay: T, at: number, end: number) => T | null;
+
+function replaceBytes(hay: Uint8Array, needle: Uint8Array, pick: Pick<Uint8Array>): Uint8Array {
   let at = indexOfBytes(hay, needle, 0);
   if (at === -1) return hay;
   const parts: Uint8Array[] = [];
   let from = 0;
   let size = 0;
   while (at !== -1) {
+    const with_ = pick(hay, at, at + needle.length);
+    if (!with_) {
+      at = indexOfBytes(hay, needle, at + 1);
+      continue;
+    }
     parts.push(hay.subarray(from, at), with_);
     size += at - from + with_.length;
     from = at + needle.length;
     at = indexOfBytes(hay, needle, from);
   }
+  if (parts.length === 0) return hay;
   parts.push(hay.subarray(from));
   size += hay.length - from;
   const out = new Uint8Array(size);
@@ -376,6 +389,124 @@ function replaceBytes(hay: Uint8Array, needle: Uint8Array, with_: Uint8Array): U
     o += p.length;
   }
   return out;
+}
+
+function replaceText(hay: string, needle: string, pick: Pick<string>): string {
+  let at = hay.indexOf(needle);
+  if (at === -1) return hay;
+  let out = "";
+  let from = 0;
+  while (at !== -1) {
+    const with_ = pick(hay, at, at + needle.length);
+    if (with_ === null) {
+      at = hay.indexOf(needle, at + 1);
+      continue;
+    }
+    out += hay.slice(from, at) + with_;
+    from = at + needle.length;
+    at = hay.indexOf(needle, from);
+  }
+  return out + hay.slice(from);
+}
+
+// ── Where a cookie value stands in an answer ───────────────────────────────────────────
+
+const JSON_BEFORE_VALUE = new Set([0x3a, 0x5b, 0x2c]); // : [ ,
+const JSON_AFTER_VALUE = new Set([0x2c, 0x5d, 0x7d]); // , ] }
+
+function isDigit(c: number): boolean {
+  return c >= 0x30 && c <= 0x39;
+}
+
+function isJsonSpace(c: number): boolean {
+  return c === 0x20 || c === 0x09 || c === 0x0a || c === 0x0d;
+}
+
+/** How a cookie value found at [at, end) is replaced, judged by its neighbours (`code(i)` is
+ * the char or byte at i, -1 outside). Only a digits-only value is judged; any other value is
+ * replaced wherever it occurs, as before (a session id after `%3D` or `\u003d` is still a
+ * session id). A run of digits glued to more digits is part of another number (a 5-digit CFID
+ * inside a price): "skip". In a JSON document, a run of digits standing as a whole JSON number
+ * outside any string becomes a quoted stand-in, or the answer no longer parses
+ * (lastVisit=1733961234567 echoed as `"t":1733961234567`): "quote". Else "plain". */
+export function cookieOccurrence(
+  form: string,
+  code: (i: number) => number,
+  at: number,
+  end: number,
+  jsonDocument: boolean,
+  insideString: (at: number) => boolean,
+): "skip" | "quote" | "plain" {
+  if (!/^[0-9]+$/.test(form)) return "plain";
+  if ((isDigit(code(at - 1)) && !endsEscape(code, at)) || isDigit(code(end))) return "skip";
+  if (!jsonDocument) return "plain";
+  let i = at - 1;
+  while (isJsonSpace(code(i))) i--;
+  let j = end;
+  while (isJsonSpace(code(j))) j++;
+  const before = code(i);
+  const after = code(j);
+  if (
+    JSON_BEFORE_VALUE.has(before) &&
+    (after === -1 || JSON_AFTER_VALUE.has(after)) &&
+    // Digits between commas inside a JSON string ("ids":"12345,678") are already in quotes.
+    !insideString(at)
+  ) {
+    return "quote";
+  }
+  return "plain";
+}
+
+function isHex(c: number): boolean {
+  return isDigit(c) || (c >= 0x41 && c <= 0x46) || (c >= 0x61 && c <= 0x66);
+}
+
+/** Does an escape end just before `at`: `%22`, a double-encoded `%2522`, `\u0027`, `\x20` or
+ * an octal `\042`? Its last digit is not part of a number, so a value after it is a token of
+ * its own and is scrubbed. Read generously: a false "escape" only scrubs, as before. */
+function endsEscape(code: (i: number) => number, at: number): boolean {
+  const BACKSLASH = 0x5c;
+  let k = at - 1;
+  while (k >= at - 16 && isHex(code(k))) k--;
+  if (k === at - 1) return false;
+  const c = code(k);
+  if (c === 0x25 || c === BACKSLASH) return true;
+  const lower = c | 0x20;
+  return (lower === 0x75 || lower === 0x78) && code(k - 1) === BACKSLASH;
+}
+
+/** Does this text start like a JSON object or array? Only then is a bare number quoted. */
+function looksLikeJson(code: (i: number) => number): boolean {
+  let i = 0;
+  while (isJsonSpace(code(i))) i++;
+  return code(i) === 0x7b || code(i) === 0x5b;
+}
+
+const strictUtf8 = new TextDecoder("utf-8", { fatal: true });
+
+function isUtf8(bytes: Uint8Array): boolean {
+  try {
+    strictUtf8.decode(bytes);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Answers "is position `at` inside a JSON string?" for positions asked in increasing order,
+ * scanning each char once. Escapes are honoured; outside JSON the answer is a guess, which
+ * costs at most a pair of quotes around a stand-in. */
+function stringTracker(code: (i: number) => number): (at: number) => boolean {
+  let pos = 0;
+  let inside = false;
+  return (at) => {
+    for (; pos < at; pos++) {
+      const c = code(pos);
+      if (inside && c === 0x5c) pos++;
+      else if (c === 0x22) inside = !inside;
+    }
+    return inside;
+  };
 }
 
 // ── Refusals ────────────────────────────────────────────────────────────────────────────
@@ -404,7 +535,7 @@ export class LocalVault {
   readonly session: boolean;
   private readonly jar = new Map<string, StoredCookie & { id: string }>();
   private readonly byId = new Map<string, string>();
-  private scrubForms: { form: string; marker: string }[] | null = null;
+  private scrubForms: ScrubForm[] | null = null;
 
   /** Hosts a value may reach over plain http: the caller's own `allowPrivate` list. */
   private readonly plainOk: (host: string) => boolean;
@@ -807,17 +938,22 @@ export class LocalVault {
 
   // ── Scrubbing ───────────────────────────────────────────────────────────────────────
 
-  private forms(): { form: string; marker: string }[] {
+  /** Every form to scrub, longest first, each replaced wherever it occurs, except that a
+   * digits-only cookie value is judged by `cookieOccurrence` (a cookie is often a plain number
+   * the page also prints). */
+  private forms(): ScrubForm[] {
     if (this.scrubForms) return this.scrubForms;
-    const list: { form: string; marker: string }[] = [];
+    const list: ScrubForm[] = [];
     for (const [name, s] of this.secrets) {
-      for (const form of valueForms(s.value)) list.push({ form, marker: secretMarker(name) });
+      for (const form of valueForms(s.value)) {
+        list.push({ form, marker: secretMarker(name), cookie: false });
+      }
     }
     for (const c of this.jar.values()) {
       if (c.value.length < LOCAL_SECRET_MIN_CHARS || LOCAL_COOKIE_FLAG_VALUE.test(c.value))
         continue;
-      for (const form of [c.value, encodeURIComponent(c.value), jsonEscape(c.value)]) {
-        list.push({ form, marker: cookieStandIn(c.id) });
+      for (const form of new Set([c.value, encodeURIComponent(c.value), jsonEscape(c.value)])) {
+        list.push({ form, marker: cookieStandIn(c.id), cookie: true });
       }
     }
     list.sort((a, b) => b.form.length - a.form.length);
@@ -827,16 +963,37 @@ export class LocalVault {
 
   scrubText(text: string): string {
     let out = text;
-    for (const { form, marker } of this.forms()) {
-      if (out.includes(form)) out = out.split(form).join(marker);
+    for (const { form, marker, cookie } of this.forms()) {
+      if (!out.includes(form)) continue;
+      const hay = out;
+      const code = (i: number) => (i < 0 || i >= hay.length ? -1 : hay.charCodeAt(i));
+      const insideString = stringTracker(code);
+      const json = looksLikeJson(code);
+      out = replaceText(hay, form, (_, at, end) => {
+        if (!cookie) return marker;
+        const how = cookieOccurrence(form, code, at, end, json, insideString);
+        return how === "skip" ? null : how === "quote" ? `"${marker}"` : marker;
+      });
     }
     return out;
   }
 
   scrubBytes(bytes: Uint8Array): Uint8Array {
     let out = bytes;
-    for (const { form, marker } of this.forms()) {
-      out = replaceBytes(out, enc.encode(form), enc.encode(marker));
+    for (const { form, marker, cookie } of this.forms()) {
+      const plain = enc.encode(marker);
+      const quoted = enc.encode(`"${marker}"`);
+      const hay = out;
+      const code = (i: number) => (i < 0 || i >= hay.length ? -1 : (hay[i] as number));
+      const insideString = stringTracker(code);
+      // JSON is UTF-8; in another encoding a 0x5C byte inside a character would read as an
+      // escape and the string guess would flip, so such a body is never quoted into.
+      const json = looksLikeJson(code) && isUtf8(hay);
+      out = replaceBytes(hay, enc.encode(form), (_, at, end) => {
+        if (!cookie) return plain;
+        const how = cookieOccurrence(form, code, at, end, json, insideString);
+        return how === "skip" ? null : how === "quote" ? quoted : plain;
+      });
     }
     return out;
   }
