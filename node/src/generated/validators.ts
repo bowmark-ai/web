@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 14a8ad07f9b359b47f7689d99e3513a9650fb365fe023cbd80b34968928aaa21
-// 7297 checked, 20 unchecked.
+// Manifest version: f479561e0a27ae8f25afb9f2a1af9fc53eec4a8707ac6b55c06bd317bd1001a5
+// 7298 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "14a8ad07f9b359b47f7689d99e3513a9650fb365fe023cbd80b34968928aaa21",
+  "version": "f479561e0a27ae8f25afb9f2a1af9fc53eec4a8707ac6b55c06bd317bd1001a5",
   "units": {
     "address_validation": {
       "defs": {
@@ -53646,6 +53646,44 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "listReports": "2b8d306ec0dd04d4",
         "getReport": "ac2ca8b8d9f02333"
+      }
+    },
+    "providers.conrad_de": {
+      "defs": {
+        "ConradDeSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ConradDeSearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "2611362022e32da9"
       }
     },
     "providers.consultnet": {

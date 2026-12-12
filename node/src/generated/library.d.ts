@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 14a8ad07f9b359b47f7689d99e3513a9650fb365fe023cbd80b34968928aaa21
-// 104 capabilities, 1160 providers, 7325 typed functions, 20 refused.
+// Manifest version: f479561e0a27ae8f25afb9f2a1af9fc53eec4a8707ac6b55c06bd317bd1001a5
+// 104 capabilities, 1161 providers, 7326 typed functions, 20 refused.
 // 150,606 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -40796,6 +40796,41 @@ interface GetReportArgs {
      * totals, approver and dates.
      */
     getReport(args: GetReportArgs): Promise<ConcurReport>;
+  }
+}
+
+declare namespace BowmarkProvider_conrad_de {
+  // ── Conrad — the unit's own declarations, verbatim ──
+interface ConradDeSearchArgs {
+  query: string;
+  limit?: number; // default 20, max 30
+}
+
+interface ConradDeProduct {
+  productId: string; // Conrad Bestell-Nr.
+  title: string;
+  url: string;
+  price: number | null; // current price as displayed (excl. VAT), EUR
+  currency: string;
+  availability: string | null; // stock line, e.g. "216 Stück auf Lager"
+  imageUrl: string | null;
+}
+
+interface ConradDeSearchResult {
+  query: string;
+  products: ConradDeProduct[];
+}
+
+  /**
+   * Conrad (conrad.de) electronics and industrial supply: search products by query, with price,
+   * availability and URL.
+   */
+  interface Unit {
+    /**
+     * Runs Conrad's own product search (conrad.de/de/search.html) and returns up to 30 matches
+     * with title, EUR price, stock line and product URL.
+     */
+    search(args: ConradDeSearchArgs): Promise<ConradDeSearchResult>;
   }
 }
 
@@ -647202,6 +647237,7 @@ interface BowmarkProviders {
   compass_living: BowmarkProvider_compass_living.Unit;
   completehomewarranty_com: BowmarkProvider_completehomewarranty_com.Unit;
   concur: BowmarkProvider_concur.Unit;
+  conrad_de: BowmarkProvider_conrad_de.Unit;
   consultnet: BowmarkProvider_consultnet.Unit;
   context_dev: BowmarkProvider_context_dev.Unit;
   coops: BowmarkProvider_coops.Unit;

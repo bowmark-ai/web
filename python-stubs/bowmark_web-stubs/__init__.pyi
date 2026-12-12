@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 14a8ad07f9b359b47f7689d99e3513a9650fb365fe023cbd80b34968928aaa21
-# 104 capabilities, 1160 providers, 7297 typed functions, 20 refused.
+# Manifest version: f479561e0a27ae8f25afb9f2a1af9fc53eec4a8707ac6b55c06bd317bd1001a5
+# 104 capabilities, 1161 providers, 7298 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -26242,6 +26242,23 @@ class Prv_concur_ConcurReport_Out(TypedDict):
 class Prv_concur_GetReportArgs_In(TypedDict):
     reportId: str
     geolocation: NotRequired[str]
+
+class Prv_conrad_de_ConradDeSearchArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+
+class Prv_conrad_de_ConradDeSearchResult_Out(TypedDict):
+    query: str
+    products: list[Prv_conrad_de_ConradDeProduct_Out]
+
+class Prv_conrad_de_ConradDeProduct_Out(TypedDict):
+    productId: str
+    title: str
+    url: str
+    price: float | None
+    currency: str
+    availability: str | None
+    imageUrl: str | None
 
 class Prv_consultnet_ConsultnetJobSearchQuery_In(TypedDict):
     keywords: NotRequired[str]
@@ -128436,6 +128453,16 @@ class Prv_concur(Protocol):
         status, totals, approver and dates.
         """
 
+class Prv_conrad_de(Protocol):
+    """Conrad (conrad.de) electronics and industrial supply: search products by query, with
+    price, availability and URL.
+    """
+
+    async def search(self, args: Prv_conrad_de_ConradDeSearchArgs_In, /) -> Prv_conrad_de_ConradDeSearchResult_Out:
+        """Runs Conrad's own product search (conrad.de/de/search.html) and returns up to 30 matches
+        with title, EUR price, stock line and product URL.
+        """
+
 class Prv_consultnet(Protocol):
     """ConsultNet's live IT-staffing job board — real, current openings by keyword and optional
     ZIP/radius, each with the site's own posting id, title, client location and full
@@ -171781,6 +171808,7 @@ class BowmarkProviders(Protocol):
     compass_living: Prv_compass_living
     completehomewarranty_com: Prv_completehomewarranty_com
     concur: Prv_concur
+    conrad_de: Prv_conrad_de
     consultnet: Prv_consultnet
     context_dev: Prv_context_dev
     coops: Prv_coops
