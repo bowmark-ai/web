@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 169,436 sites, generated 2026-12-12.
+# Every website Bowmark covers and the functions it has: 169,415 sites, generated 2026-12-12.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -2923,6 +2923,7 @@
 = f728b8ba findNearestLocations
 = f7389484 experience_availability#246aee83 experience_details#666b2775 getAvailability getExperience getMyProfile getPriceQuote listDestinations listReviews listSimilarExperiences listTags list_tags#a6449078 render_activity_tiles#818e54ad searchExperiences searchRegions search_experiences#21869ed1 search_regions#74b2a8dd updateProfile
 = f74c080b addToCart addToList checkStock findStore getCart getProduct getRegistry listCategories listCategoryProducts listDeals listOrders listQuestions listReviews listWishlists removeFromCart reviewPhotos search writeReview
+= f755b414 filesfm_create_folder#ffb7ee10 filesfm_delete_file#da528568 filesfm_delete_folder#483f0f06 filesfm_dvs_add_comment#a5b4def0 filesfm_dvs_cancel_email_mailing#4fbe5d27 filesfm_dvs_count_email_recipients#c85eea6f filesfm_dvs_create_document#da1f2b69 filesfm_dvs_create_task#7f4d4ff7 filesfm_dvs_get_comments#576b4428 filesfm_dvs_get_document#c3bc667c filesfm_dvs_get_email_draft#9181ac90 filesfm_dvs_get_email_mailing#2b651be5 filesfm_dvs_get_email_preparation#2b651be5 filesfm_dvs_get_email_quota#a95f5222 filesfm_dvs_get_fields#e6b06912 filesfm_dvs_get_users#7fba1bd3 filesfm_dvs_list_documents#2ce27679 filesfm_dvs_list_email_addresses#f453e207 filesfm_dvs_list_email_drafts#a95f5222 filesfm_dvs_list_email_lists#a95f5222 filesfm_dvs_list_email_mailings#e4f42974 filesfm_dvs_list_email_preparations#a95f5222 filesfm_dvs_list_email_revisions#2b651be5 filesfm_dvs_list_sections#a95f5222 filesfm_dvs_queue_email#e4c31e13 filesfm_dvs_save_email_address#e830706d filesfm_dvs_save_email_draft#1b89c3d1 filesfm_dvs_save_email_list#9c492643 filesfm_dvs_save_email_preparation#b0d8a3dc filesfm_dvs_search_email_addresses#6e88cc3c filesfm_dvs_search_users#4c21d3ef filesfm_dvs_send_email_test#4a64ddac filesfm_dvs_set_email_list_members#ac4a2f5f filesfm_dvs_set_project_members#320f435e filesfm_dvs_update_document#32ad2ee1 filesfm_dvs_update_task#84718c43 filesfm_dvs_upload_file#a3f423ab filesfm_get_doc#2f77e985 filesfm_get_file_info#3693a364 filesfm_get_folder_info#98aef660 filesfm_get_root_folder#daea6ffc filesfm_import_file#a6231eee filesfm_list_folder#014a2a00 filesfm_move_file#2d2cc8cb filesfm_move_folder#f7bf714f filesfm_read_file#cb38767e filesfm_rename_file#8c534e2d filesfm_rename_folder#1fbf8e17 filesfm_replace_file#dc2396c5 filesfm_search_docs#2c4a41ab filesfm_search_files#da209491 filesfm_upload_file#ae5593b0
 = f7a0d78d create_full_course#35590dfd export_report#9a02765d get_agent_capabilities#a95f5222 get_all_curriculum_badges#a95f5222 get_all_properties#5966bae8 get_orgchart#11448253 get_past_due_users_report#9ee5eb0f get_policy#34b772a1 get_policy_procedure#34b772a1 get_procedure#34b772a1 get_property_training_compliance#cddd1666 get_supervisor#62fa7254 get_user_curriculum_badges_earned#e84968f3 get_user_curriculum_badges_not_earned#e84968f3 get_user_pastdue#98f7d885 get_user_training_compliance#1c615142 search_policy#3c538fb6 search_policy_and_orgchart#3c538fb6 send_email#6be7fefe translate_course#af271813
 = f7b03611 check_itinerary#df6dc82b find_planning_tools#5d76e808 get_box_jellyfish_watch_windows#e94d12c3 get_decision_briefs#d798d5dd get_ocean_conditions#f878ea78 get_trail_conditions#098a0cfb get_visitor_alerts#2f1070cb get_volcano_status#5588689b get_weather#f878ea78 lookup_by_id#e8d033af
 = f7d00606 subscribe_daily_email#8886c602
@@ -45986,7 +45987,6 @@
 6scents.in	bb34c1bd
 6sigma.us	05a9bb9e
 6thsensefishing.com	a7746365
-6tm-magazine.com	4479a458
 6voltiosmerch.myshopify.com	a9af6443
 6vzzpw-8v.myshopify.com	a9af6443
 6waves.com	685e74a3
@@ -52067,7 +52067,6 @@ anycarmats.com	05a9bb9e
 anycubic.com	da39a3ee
 anycubic.es	da39a3ee
 anycubic3d.com	8b50d914
-anycubicofficial.com.br	4479a458
 anyeluz.com	4479a458
 anyexcuse.co.nz	bb34c1bd
 anyfree.com	a7746365
@@ -74504,7 +74503,6 @@ deepstrike.io	c13ac639
 deepthoughts.myshopify.com	a9af6443
 deepwestvideo.com	bb34c1bd
 deer-path-inn.myshopify.com	a9af6443
-deerberg.de	da39a3ee
 deercreekmountaincamp.myshopify.com	a9af6443
 deerfishoutfitters.myshopify.com	a9af6443
 deeringbanjos.com	37007769
@@ -82925,7 +82923,6 @@ eyehola.myshopify.com	a9af6443
 eyehold.in	bb34c1bd
 eyejack.in	4479a458
 eyelevel-uk.myshopify.com	a9af6443
-eyelit.com.ar	4479a458
 eyelovelashesmx.myshopify.com	a9af6443
 eyely.com	61e64875
 eyemartexpress.com	a7746365
@@ -83207,10 +83204,8 @@ fabiennechapot.com	a7746365
 fabindia.com	61e64875
 fabindiamagic.myshopify.com	a9af6443
 fabini.cz	4479a458
-fabini.sk	4479a458
 fabiolagilshop.myshopify.com	a9af6443
 fabister-in.myshopify.com	61e64875
-fabk.in	4479a458
 fablago.com	05a9bb9e
 fablaneluxuryhome.co.uk	bb34c1bd
 fable-fashion-by-rs.myshopify.com	61e64875
@@ -83221,8 +83216,6 @@ fablefactoryorg.myshopify.com	a9af6443
 fableroom.com	a9af6443
 fablessmanufacturing.com	61e64875
 fablewood.myshopify.com	a9af6443
-fabloe.in	4479a458
-fably.it	4479a458
 fabm9n-rx.myshopify.com	a9af6443
 fabmattress.com.au	bb34c1bd
 fabon5th.com	a9af6443
@@ -83406,6 +83399,7 @@ fahrzeugkabel.de	a9af6443
 faif.com	a9af6443
 fail.co.in	a7746365
 failaci.myshopify.com	a9af6443
+failiem.lv	f755b414
 fair-food.myshopify.com	a9af6443
 fairbanks.co.nz	bb34c1bd
 fairbanksmaterials.com	bb34c1bd
@@ -84611,7 +84605,6 @@ fi-tu.com	da39a3ee
 fi-wilkie-artist.myshopify.com	a9af6443
 fia1hg-4k.myshopify.com	a9af6443
 fialaart.myshopify.com	a9af6443
-fiammaverde.com	4479a458
 fiammettav-srl.myshopify.com	a9af6443
 fiancee-jewellers.myshopify.com	a9af6443
 fiannahillsconsignment.myshopify.com	a9af6443
@@ -87471,7 +87464,6 @@ froens.cl	b1550f0a
 frog-environmental-bmp-store.myshopify.com	a9af6443
 frog-voyage.myshopify.com	a9af6443
 frogfab.myshopify.com	a9af6443
-froggie.co.za	4479a458
 froggtoggs.com	8b50d914
 froggyads.com	9c6ef912
 frogleysoffshore.com.au	bb34c1bd
@@ -90095,7 +90087,6 @@ giv6vs-ay.myshopify.com	a9af6443
 give-a-shit-eco-products.myshopify.com	a9af6443
 give-scent.myshopify.com	a9af6443
 give-store-lluh.myshopify.com	a9af6443
-givea.in	4479a458
 giveacare.myshopify.com	a9af6443
 giveaway-gator.myshopify.com	61e64875
 giveaway-ninja.myshopify.com	a9af6443
@@ -90226,7 +90217,6 @@ glamnetic-wholesale.myshopify.com	a9af6443
 glamnetic.com	a7746365
 glamood.com	a7746365
 glamorise.com	a7746365
-glamorizee.com	4479a458
 glamorous-chicks-cosmetics.myshopify.com	a9af6443
 glamour-geek-boutique.myshopify.com	a9af6443
 glamour-style-beauty-and-hair-wholesaler.myshopify.com	a9af6443
@@ -90236,7 +90226,6 @@ glamourgirls.lk	bb34c1bd
 glamourmom.com	61e64875
 glampalm-usa-official-store.myshopify.com	a9af6443
 glamrdip.ca	da39a3ee
-glamrdip.co.uk	4479a458
 glamroom.ca	bb34c1bd
 glamscure.myshopify.com	a9af6443
 glamshoponline.net	61e64875
@@ -90332,7 +90321,6 @@ glingerie.com.tr	da39a3ee
 glinterra.de	da39a3ee
 gliptoneeurope.com	bb34c1bd
 glistencosmetics.com	a7746365
-glitch-beauty.com	4479a458
 glitchgear.com	a9af6443
 glitchmarfa.myshopify.com	a9af6443
 glitchprod.com	685e74a3
@@ -90346,7 +90334,6 @@ glitterfoxband.myshopify.com	a9af6443
 glittergasm.com.au	bb34c1bd
 glittergirl-3.myshopify.com	a9af6443
 glittershinebydesign.myshopify.com	a9af6443
-glittershop.net	4479a458
 glitterslimes.myshopify.com	a9af6443
 glitterville-shop.myshopify.com	a9af6443
 glitterwitch.co.uk	bb34c1bd
@@ -91669,6 +91656,7 @@ graceworkspublishing.com	bb34c1bd
 graceworldministries.com	bb34c1bd
 gracexoriginals.com	bb34c1bd
 gracie-designs.myshopify.com	a9af6443
+gracieabrams.com	da39a3ee
 graciebarrawear.com	da39a3ee
 gracies-doggie-delights.myshopify.com	a9af6443
 gracies-page-bindery.myshopify.com	a9af6443
@@ -98722,7 +98710,6 @@ iluvcolors.com	da39a3ee
 iluvlittlepeople.com	a7746365
 ilva.dk	fc552df4
 ilva.se	da39a3ee
-ilverdemondo.it	4479a458
 ilys-candles.myshopify.com	a9af6443
 im-board-games-family-fun.myshopify.com	a9af6443
 im-print-services.myshopify.com	a9af6443
@@ -98803,7 +98790,6 @@ imboys.myshopify.com	a9af6443
 imbracamintesimpla.ro	357f4ac8
 imc.sale	bb34c1bd
 imcap.cl	05a9bb9e
-imcorepuestos.com	4479a458
 imdavesbud.myshopify.com	a9af6443
 imdb.com	2b27e148
 imediastores.com	05a9bb9e
@@ -104044,7 +104030,6 @@ kamik.com	a7746365
 kamikagu.myshopify.com	a9af6443
 kamikazebikes.com.ar	05a9bb9e
 kamikey.com	05a9bb9e
-kamincentar.rs	8b50d914
 kamininabioetanol.com	bb34c1bd
 kamino.com	28fa9efc
 kamispeed.com	da39a3ee
@@ -119570,7 +119555,6 @@ most-wanted.com	e7b8b954
 mostdependable.com	bb34c1bd
 mostexcellent.myshopify.com	a9af6443
 mostik.de	da39a3ee
-mostlymusic.com	37007769
 mostoryslider.myshopify.com	61e64875
 mostrafashion.gr	05a9bb9e
 mostsouthern.com	bb34c1bd
@@ -136249,7 +136233,6 @@ rank-one-apparel.myshopify.com	a9af6443
 rankeisou.myshopify.com	a9af6443
 rankifyer.com	bb34c1bd
 rankmath.com	05a9bb9e
-rannagill.co.in	4479a458
 ranrefoods.com	bb34c1bd
 ransom-editions.myshopify.com	a9af6443
 ransoms.je	bb34c1bd
@@ -136599,6 +136582,7 @@ rdgstores.com	bb34c1bd
 rdhhx3-kd.myshopify.com	a9af6443
 rdklu.com	61e64875
 rdlegacymotors.myshopify.com	a9af6443
+rdlradio.fr	da39a3ee
 rdmsales.com	05a9bb9e
 rdoverseas.in	61e64875
 rdperez31.myshopify.com	61e64875
@@ -138051,7 +138035,6 @@ revelavila.myshopify.com	a9af6443
 reveldanceconvention.myshopify.com	a9af6443
 revell.com	b1550f0a
 revell.de	4479a458
-revelnail.com	4479a458
 revelot.com	da39a3ee
 revelstoke-railway-museum.myshopify.com	a9af6443
 revengeofficialclothing.com	bb34c1bd
@@ -161337,7 +161320,6 @@ tripleswesternwear.myshopify.com	a9af6443
 tripletastudio.myshopify.com	a9af6443
 tripley.co.il	61e64875
 triplicate.co.uk	bb34c1bd
-tripmachinecompany.com	4479a458
 tripole.in	da39a3ee
 trippedoutwithjess.myshopify.com	a9af6443
 trippin-with-dixi.myshopify.com	a9af6443
@@ -163082,7 +163064,6 @@ uniqperformance.ca	bb34c1bd
 uniqperler.com	61e64875
 uniqso.com	b1550f0a
 unique-chromo-shop.myshopify.com	a9af6443
-unique-diamond.de	4479a458
 unique-fa.myshopify.com	a9af6443
 unique-pen-supply.myshopify.com	a9af6443
 unique-pl8z.myshopify.com	a9af6443
@@ -170268,7 +170249,6 @@ xcraft-uav.myshopify.com	a9af6443
 xcvi.myshopify.com	a9af6443
 xcx0p2-n4.myshopify.com	a9af6443
 xczi1b-we.myshopify.com	a9af6443
-xd21.co.za	4479a458
 xdakeycaps.com	bb34c1bd
 xdbjem-2u.myshopify.com	a9af6443
 xdevelopment.myshopify.com	a9af6443
