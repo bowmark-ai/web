@@ -30,19 +30,19 @@
 // no Node types, and a browser bundle that never sets the option never loads them.
 
 import {
+  addressListed,
   hostListed,
   isNeverReachable,
   nameListed,
-  addressListed,
+  type PrivateAllowlist,
   parseAllowPrivate,
   parseIPv4,
   parseIPv6,
-  type PrivateAllowlist,
 } from "./address-policy.js";
 import {
+  LOCAL_TOKENS_HEADER,
   type LocalCookieStore,
   type LocalSecretOption,
-  LOCAL_TOKENS_HEADER,
   LocalVault,
   parseCookieStore,
   parseLocalSecrets,
@@ -1168,6 +1168,69 @@ export interface LocalRelayHandle {
   install: string;
   client: LocalRelayClient;
   close(): void;
+  /** The host whose LATEST relayed answer was a refusal (401, 403 or 429), the most recent
+   * such host first, or null. What `run()` diagnoses after a failed local run. */
+  refusedHost(): string | null;
+  /** One cookie-free GET of `https://<host>/` from this process, with the relay's own client.
+   * Never throws: no answer is status 0. */
+  control(host: string): Promise<LocalControl>;
+}
+
+/** What a control GET answered: the status (0 for none) and the body text, capped. */
+export interface LocalControl {
+  status: number;
+  body: string;
+}
+
+/** The statuses a site answers a requester it refuses with. */
+const REFUSAL_STATUSES = new Set([401, 403, 429]);
+const CONTROL_TIMEOUT_MS = 10_000;
+const CONTROL_BODY_CAP_BYTES = 2 * 1024 * 1024;
+/** The server judges a body for a wall and ignores one past 512 KB; 256K characters stays under
+ * its 1 MiB request limit even when every character is three UTF-8 bytes. */
+const CONTROL_BODY_MAX_CHARS = 256_000;
+
+/** A cookie-free, secret-free GET of a host's public root through `send`. No cookie jar, no
+ * caller header, no redirect followed: the first answer is the control. */
+export async function sendControl(
+  send: Sender,
+  client: LocalRelayClient,
+  host: string,
+): Promise<LocalControl> {
+  try {
+    const url = new URL(`https://${host}/`);
+    if (url.hostname !== host.toLowerCase()) return { status: 0, body: "" };
+    const res = await send({
+      url,
+      method: "GET",
+      headers: requestHeaders({}, client),
+      timeoutMs: CONTROL_TIMEOUT_MS,
+      maxBodyBytes: CONTROL_BODY_CAP_BYTES,
+    });
+    const body = new TextDecoder().decode(res.body).slice(0, CONTROL_BODY_MAX_CHARS);
+    return { status: res.status, body };
+  } catch {
+    return { status: 0, body: "" };
+  }
+}
+
+/** The relay's client and sender, built the way `openLocalRelay` builds them, for a control
+ * GET outside a run (`diagnose()`). `close` stops the pinning proxy. */
+export async function openControlSender(): Promise<{
+  client: LocalRelayClient;
+  send: Sender;
+  close(): void;
+}> {
+  const fp = await loadFingerprint();
+  const resolve = await defaultResolve();
+  const plain = await nodeSender(resolve);
+  if (!fp) return { client: "node-fetch", send: plain, close: () => {} };
+  const pinning = await startPinningProxy(resolve);
+  return {
+    client: "fingerprint",
+    send: fingerprintSender(fp, resolve, { proxy: pinning, plain }),
+    close: () => pinning.close(),
+  };
 }
 
 /** The websocket URL of the API's relay endpoint. */
@@ -1256,6 +1319,23 @@ export async function openLocalRelay(opts: {
     }
   };
   const install = newInstallId();
+  // Each host's latest answer status, most recent last: `refusedHost()` reads it.
+  const lastStatus = new Map<string, number>();
+  const noteAnswer = (rawUrl: unknown, answer: LocalFetchAnswer) => {
+    if (!answer.ok) return;
+    let host: string;
+    try {
+      host = new URL(answer.finalUrl || String(rawUrl)).hostname.toLowerCase();
+    } catch {
+      return;
+    }
+    // A host the caller's allowPrivate list opened is never diagnosed: that would hand its name
+    // to Bowmark's servers, which must never be asked to reach it.
+    if (limits.allow && hostListed(limits.allow, host)) return;
+    lastStatus.delete(host);
+    lastStatus.set(host, answer.status);
+    if (lastStatus.size > 64) lastStatus.delete(lastStatus.keys().next().value as string);
+  };
   const ws = new Ctor(relaySocketUrl(opts.baseUrl));
   let closed = false;
   const close = () => {
@@ -1311,6 +1391,7 @@ export async function openLocalRelay(opts: {
       const id = msg.id;
       void performLocalFetch(msg as unknown as LocalFetchCommand, { client, send, limits }).then(
         (answer) => {
+          noteAnswer(msg.url, answer);
           if (closed || ws.readyState !== 1) return;
           try {
             ws.send(JSON.stringify({ id, ...answer }));
@@ -1355,5 +1436,10 @@ export async function openLocalRelay(opts: {
       clearInterval(keepalive);
       close();
     },
+    refusedHost: () => {
+      const hosts = [...lastStatus.entries()].reverse();
+      return hosts.find(([, status]) => REFUSAL_STATUSES.has(status))?.[0] ?? null;
+    },
+    control: (host) => sendControl(send, client, host),
   };
 }

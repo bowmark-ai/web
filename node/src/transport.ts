@@ -124,6 +124,10 @@ export interface RunEnvelope<T = unknown> {
    * `"fingerprint"` (the `@bowmark/fingerprint` add-on, a Chrome TLS fingerprint) or
    * `"node-fetch"` (plain Node). Absent when no local channel served the run. */
   localClient?: "fingerprint" | "node-fetch";
+  /** With `egress: "local"` or `"local-first"`, after a failed run on which a site refused
+   * this process: whether it was this machine's IP, its HTTP client, or the site for everyone.
+   * On an `ip` verdict `error` starts with `egress_ip_blocked:`. See `diagnose()`. */
+  diagnosis?: EgressDiagnosis;
   /** Present when the account owner has not accepted Bowmark's current Terms or
    * Privacy Policy. The run is unaffected; `notice.message` is for your user. */
   notice?: {
@@ -132,6 +136,57 @@ export interface RunEnvelope<T = unknown> {
     acceptUrl: string;
     documents: { slug: string; title: string; version: string; url: string }[];
   };
+}
+
+/** What `POST /v1/diagnose` answers (`apps/api/src/egress-diagnose.ts`). */
+export interface EgressDiagnosis {
+  host: string;
+  /** `ip`: this machine's address is blocked (Bowmark's exit was served, your Chrome-fingerprint
+   * GET was refused). `client`: plain Node TLS was refused; install `@bowmark/fingerprint`.
+   * `everyone`: walled or down for every requester. `none`: your address is served. `unknown`:
+   * a control got no answer. `country`: a CDN refuses the COUNTRY your address is in. */
+  verdict: "ip" | "country" | "client" | "everyone" | "none" | "unknown";
+  vendor: string | null;
+  callerIp: string | null;
+  asn: string | null;
+  org: string | null;
+  ipType: "datacenter" | "not-hosting" | "unknown";
+  client: "fingerprint" | "node-fetch";
+  control: {
+    caller: DiagnosisControl;
+    bowmark: DiagnosisControl;
+  };
+  message: string;
+}
+
+export interface DiagnosisControl {
+  status: number;
+  wall: { vendor: string; kind: "challenge" | "exit-block" } | null;
+  refused: boolean;
+  country?: true;
+}
+
+/** `POST /v1/diagnose`: judge a control GET this process made, against Bowmark's own. */
+export async function postDiagnose(
+  client: ResolvedClient,
+  body: {
+    host: string;
+    client: "fingerprint" | "node-fetch";
+    local: { status: number; body: string };
+  },
+): Promise<EgressDiagnosis> {
+  const { status, payload } = await postJson<EgressDiagnosis & { error?: string }>(
+    client,
+    "/v1/diagnose",
+    body,
+  );
+  if (status !== 200 || typeof payload?.verdict !== "string") {
+    throw new BowmarkError(
+      `diagnose failed (HTTP ${status}): ${payload?.error ?? "no diagnosis in the answer"}`,
+      { code: "diagnose_failed" },
+    );
+  }
+  return payload;
 }
 
 /** `run()`'s options: the client options, plus the one thing only the caller knows. */

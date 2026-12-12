@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 0e2652aea1836f6d0730caa9c553a1759da44e96d7f7b5db0be29e7cef98a661
-// 103 capabilities, 1154 providers, 7302 typed functions, 20 refused.
+// Manifest version: da99d9d3aa8916901b2bac7c87cf969d62dbc0753d6dd948ec94a7757fcdad1b
+// 104 capabilities, 1155 providers, 7305 typed functions, 20 refused.
 // 150,606 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -728,6 +728,50 @@ interface BundleAvailability {
      * item is reported as not buildable instead, with its reason.
      */
     checkAvailability(items: {url: string}[]): Promise<BundleAvailability>;
+  }
+}
+
+declare namespace BowmarkCapability_business {
+  // ── Business profile — facts about a business from its own pages — the unit's own declarations, verbatim ──
+interface businessSocialLink {
+  network: string;
+  url: string;
+  handle: string | null;
+}
+
+interface businessBasics {
+  name: string | null;
+  domain: string | null;
+  phone: string | null;
+  address: string | null;
+  linkedin: string | null;
+  social: businessSocialLink[];
+}
+
+interface businessTraceRow {
+  key: string;
+  cached: boolean;
+  ms: number;
+}
+
+interface businessResolveResult {
+  basics: businessBasics;
+  missing: string[];
+  trace: businessTraceRow[];
+  warnings: string[];
+}
+
+  /**
+   * Facts about a business (name, phone, LinkedIn, socials) read from its own site, one lookup
+   * per key per run.
+   */
+  interface Unit {
+    /**
+     * A business's canonical basics from its own homepage: name, phone, LinkedIn page and social
+     * links. Every lookup goes through one per-run memo, so a later business.* call in the same
+     * run reuses the homepage this read.
+     */
+    resolve(business: {domain?: string, company?: string, address?: string}): Promise<businessResolveResult>;
   }
 }
 
@@ -7755,6 +7799,21 @@ interface aaMaxCheckedBagsRule {
      * — see `retrieve-booking.ts` for what that means for field accuracy.
      */
     retrieveBooking(arg0: aaRetrieveBookingArgs): Promise<aaReservation>;
+
+    /**
+     * Signs in with the given credentials and saves a NEW connection — every call creates one,
+     * never replacing an existing login, unless `connection` names an existing id to sign back in
+     * to (its cookies replaced, its id and settings kept, a logged-out one revived). The returned
+     * `connection` is usable on the very next call in the same script or session. `warnings` names
+     * the account's other connections to this site. `username`, `password`, `totpCode` and
+     * `totpSeed` are plain values here; a caller on the run/session script surface instead passes
+     * each as a `bowmark.secret()` reference. Pass the returned `connection` id as `{ connection
+     * }` on a later signed-in call to act as this account. Optionally set `keepAlive: { everyHours
+     * }` (or `false` to turn it off) and/or `expiresAt` (an ISO date/datetime, a hard ceiling);
+     * both default to a 12-hour keep-alive and can be changed later with
+     * `bm.connections.update(id, …)`.
+     */
+    login(creds: LoginInput): Promise<{ connection: string; account: string; expiresAt: string; warnings?: string[] }>;
 
     /**
      * Makes a NEW American Airlines account with the person's own email and password, in a
@@ -52466,6 +52525,50 @@ interface FinancialReport {
      * the email's verification `link`, or the person's `phone`.
      */
     confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+  }
+}
+
+declare namespace BowmarkProvider_edjoin {
+  // ── EdJoin — the unit's own declarations, verbatim ──
+interface EdjoinJob {
+  id: number; // EdJoin posting id
+  title: string;
+  district: string | null; // hiring school district or organisation
+  county: string | null;
+  city: string | null;
+  state: string | null;
+  jobType: string | null; // e.g. "Teacher - Middle/High"
+  fullTimePartTime: string | null;
+  salary: string | null; // pay range or the posting's salary text
+  postedOn: string | null; // ISO date
+  closesOn: string | null; // ISO date; null when open until filled
+  url: string;
+}
+
+interface EdjoinSearchArgs {
+  keywords?: string; // e.g. "math teacher"
+  location?: string; // city, county or zip, e.g. "Sacramento"
+  page?: number; // 1-based, default 1
+  limit?: number; // rows per page, 1-50, default 20
+}
+
+interface EdjoinSearchResult {
+  totalRecords: number;
+  totalPages: number;
+  page: number;
+  jobs: EdjoinJob[];
+}
+
+  /**
+   * EdJoin K-12 education job postings (teachers, aides, administrators, classified staff):
+   * search by keyword and location, newest first.
+   */
+  interface Unit {
+    /**
+     * Search EdJoin's K-12 education job postings (teachers, aides, administrators, classified
+     * staff) by keyword and location, newest first, off the Jobs page's own JSON feed.
+     */
+    searchJobs(args?: EdjoinSearchArgs): Promise<EdjoinSearchResult>;
   }
 }
 
@@ -646749,6 +646852,7 @@ interface BowmarkProviders {
   ebay: BowmarkProvider_ebay.Unit;
   eclinicalworks: BowmarkProvider_eclinicalworks.Unit;
   ecosia: BowmarkProvider_ecosia.Unit;
+  edjoin: BowmarkProvider_edjoin.Unit;
   edmunds: BowmarkProvider_edmunds.Unit;
   elase: BowmarkProvider_elase.Unit;
   elevenlabs: BowmarkProvider_elevenlabs.Unit;
@@ -798159,6 +798263,7 @@ interface BowmarkLibrary {
   brand: BowmarkCapability_brand.Unit;
   browser_agent: BowmarkCapability_browser_agent.Unit;
   bundles: BowmarkCapability_bundles.Unit;
+  business: BowmarkCapability_business.Unit;
   business_electricity_quote: BowmarkCapability_business_electricity_quote.Unit;
   cable_railing_quote: BowmarkCapability_cable_railing_quote.Unit;
   candy_prices: BowmarkCapability_candy_prices.Unit;

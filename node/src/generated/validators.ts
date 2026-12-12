@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 0e2652aea1836f6d0730caa9c553a1759da44e96d7f7b5db0be29e7cef98a661
-// 7274 checked, 20 unchecked.
+// Manifest version: da99d9d3aa8916901b2bac7c87cf969d62dbc0753d6dd948ec94a7757fcdad1b
+// 7277 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "0e2652aea1836f6d0730caa9c553a1759da44e96d7f7b5db0be29e7cef98a661",
+  "version": "da99d9d3aa8916901b2bac7c87cf969d62dbc0753d6dd948ec94a7757fcdad1b",
   "units": {
     "address_validation": {
       "defs": {
@@ -727,6 +727,46 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "checkAvailability": "17abd0e6af336b12"
+      }
+    },
+    "business": {
+      "defs": {},
+      "functions": {
+        "resolve": [
+          {
+            "name": "business",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "domain",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "company",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "address",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "resolve": "7c801bafdc2d7c26"
       }
     },
     "business_electricity_quote": {
@@ -9390,6 +9430,84 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "login": [
+          {
+            "name": "creds",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "username",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "password",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "totpCode",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "totpSeed",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "keepAlive",
+                  "optional": true,
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "object",
+                        "props": [
+                          {
+                            "name": "everyHours",
+                            "schema": {
+                              "k": "number"
+                            },
+                            "optional": false
+                          }
+                        ]
+                      },
+                      {
+                        "k": "literal",
+                        "v": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "expiresAt",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -9413,6 +9531,7 @@ export const VALIDATORS: ValidatorTable = {
         "getFlightStatus": "a36a3b68b39ba90b",
         "getBaggageAllowance": "241a8a49a92d0c1f",
         "retrieveBooking": "c742812326f67b11",
+        "login": "a74d2791815a0e3f",
         "signup": "3dfb53f9274faa23",
         "confirmSignup": "1e953eee5d7b1299"
       }
@@ -71315,6 +71434,58 @@ export const VALIDATORS: ValidatorTable = {
         "getFinancialReport": "8912d2df9805b7b5",
         "signup": "59a66d6eeedac171",
         "confirmSignup": "cd8b03be5f6a2741"
+      }
+    },
+    "providers.edjoin": {
+      "defs": {
+        "EdjoinSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "keywords",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "location",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchJobs": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "EdjoinSearchArgs"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "searchJobs": "5c39068551aeabeb"
       }
     },
     "providers.edmunds": {

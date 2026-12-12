@@ -249,6 +249,23 @@ spot. A request Bowmark marks as needing the fingerprint then falls back to
 Bowmark's connection under `"local-first"`, and under `"local"` fails with a message telling
 you to install the add-on. See the add-on's own README for bundling and AWS Lambda.
 
+**When a site refuses your machine, `run()` says whose fault it was.** After a local run that
+did not succeed, if a site answered this process 401, 403 or 429, `run()` sends one GET of that
+site's home page from your machine (no cookies, no secrets), asks Bowmark to load the same page
+from its own connection, and puts the answer on `res.diagnosis`:
+
+```ts
+const res = await run(script, { egress: "local" });
+res.diagnosis?.verdict; // "ip" | "country" | "client" | "everyone" | "none" | "unknown"
+res.error;              // on "ip": "egress_ip_blocked: www.example.com (akamai) is blocking your IP 3.91.x.x (AS14618 Amazon.com, Inc., a datacenter address). ..."
+```
+
+`"ip"` means your address is the difference (run from another network, or use egress
+`"default"`); `"country"` means a CDN refuses your address's country; `"client"` means plain Node was refused, so install `@bowmark/fingerprint` first;
+`"everyone"` means the site is walled or down for everyone right now. `diagnose(url)` asks the
+same question on its own, outside a run. The check waits at most 20 seconds, skips any host your
+`allowPrivate` list opened, and leads `res.error` only when the run's own error names that host.
+
 **`run()` is designed for agents, not for you.** If you're writing code in your editor,
 use `session()` instead, with one exception: **reading a page**. `read.page`, `read.pages`,
 `browser_agent` and `web_form_fields` cannot run inside a `session()` (each call there is

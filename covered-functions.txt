@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 169,440 sites, generated 2026-12-12.
+# Every website Bowmark covers and the functions it has: 169,462 sites, generated 2026-12-12.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -56496,6 +56496,7 @@ banddiction.myshopify.com	a9af6443
 banded.com	a7746365
 bandelin.com	05a9bb9e
 bandgcoins.co.uk	bb34c1bd
+bandidospitstop.com	4479a458
 bandienmaytaikho.com	05a9bb9e
 bandini-pharma.com	05a9bb9e
 banditfitness.com	61e64875
@@ -59334,6 +59335,7 @@ bikeraider.com	bb34c1bd
 bikerfunshop.ro	357f4ac8
 bikerjackets.us	bb34c1bd
 bikermag.ro	357f4ac8
+bikerringshop.com	8b50d914
 bikers-1004.myshopify.com	a9af6443
 bikersagainstbullies.myshopify.com	a9af6443
 bikersbillet.com	bb34c1bd
@@ -60129,6 +60131,7 @@ blakes-nut-free.myshopify.com	a9af6443
 blakesociety.org	bb34c1bd
 blakewhiten.myshopify.com	a9af6443
 blakk-hair-extensions-ltd.myshopify.com	a9af6443
+blaklader.com	4479a458
 blambot.com	a7746365
 blanc-jewelry-online.myshopify.com	a9af6443
 blanc-noir-saigon.myshopify.com	a9af6443
@@ -61444,6 +61447,7 @@ bookstudio.lk	bb34c1bd
 booksvilla.com.pk	61e64875
 bookswares.com	61e64875
 booksy.com	1acf5145
+booktankbd.com	4479a458
 bookthesurprise.com	bb34c1bd
 booktolearn.com	bb34c1bd
 booktourism.co.za	bb34c1bd
@@ -66524,6 +66528,7 @@ cendo-4.myshopify.com	a9af6443
 cendre.com.au	da39a3ee
 cendrex.com	05a9bb9e
 cendrillon-dun-soir.myshopify.com	a9af6443
+cendurashop.com	8b50d914
 cene.tokyo	a7746365
 cenegenics-online-store.myshopify.com	a9af6443
 cenforcepills.com	bb34c1bd
@@ -79418,6 +79423,7 @@ editurauniversitaria.ro	05a9bb9e
 edixsaddles.com	bb34c1bd
 edizioni-afni.myshopify.com	a9af6443
 edizionilithos.it	05a9bb9e
+edjoin.org	47779b34
 edjvntge.uk	da39a3ee
 edjy.com	61e64875
 edkra.myshopify.com	a9af6443
@@ -89678,6 +89684,7 @@ ggprodukter.se	a9af6443
 ggprostore.myshopify.com	61e64875
 ggsfavoritecollection.com	bb34c1bd
 ggujex-f7.myshopify.com	a9af6443
+ggvbeauty.com	4479a458
 gh3rdc-a0.myshopify.com	a9af6443
 ghabcenter.ir	05a9bb9e
 ghabyou.ir	05a9bb9e
@@ -101833,6 +101840,7 @@ jcbarberstore.com	bb34c1bd
 jcc-manhattan-pa-merchandise.myshopify.com	a9af6443
 jccbs.co.uk	bb34c1bd
 jcclub.in	05a9bb9e
+jceracing.com	37007769
 jcf.org	685e74a3
 jcfinley.com	bb34c1bd
 jcfloorsplus.com	bb34c1bd
@@ -112781,6 +112789,7 @@ lykill.myshopify.com	a9af6443
 lykkeandhygge.myshopify.com	a9af6443
 lykkehome.com	a7746365
 lylaedinburgh.myshopify.com	a9af6443
+lyleandscott.com	4479a458
 lyliquor.com	da39a3ee
 lylylacomtesse.fr	da39a3ee
 lyma.life	4479a458
@@ -114419,7 +114428,7 @@ mare-me.de	a9af6443
 marea.com.ar	794b8973
 marekdiagnostics.com	a7746365
 mareli-beauty.myshopify.com	a9af6443
-marelia.co	a9af6443
+marelia.co	b1550f0a
 maremossoforzasette.it	b946417a
 marentcrafts.com	bb34c1bd
 marenthookandloop.com	bb34c1bd
@@ -116317,6 +116326,7 @@ meli-wraps.myshopify.com	a9af6443
 meliconi.com	bb34c1bd
 melin.com	37007769
 melinaworld.com	bb34c1bd
+melindamaria.com	37007769
 melioramusicrolls.myshopify.com	a9af6443
 melisamalvin.myshopify.com	a9af6443
 melislavender.myshopify.com	a9af6443
@@ -116859,6 +116869,7 @@ metsola.fi	a7746365
 metsul.com	05a9bb9e
 mette-bjerg-studio.myshopify.com	a9af6443
 mettlle-com.myshopify.com	a9af6443
+metvmall.com	4479a458
 metzgereiraab.myshopify.com	a9af6443
 meubelbaas.nl	da39a3ee
 meubelfabriekdevalk.nl	bb34c1bd
@@ -119894,6 +119905,7 @@ moviesshop.co	61e64875
 moviesunlimited.com	4479a458
 movieweb.com	ee78ce6a
 moviezyng.com	4479a458
+movilesquality.com	da39a3ee
 movilrepuestos.es	05a9bb9e
 movilstore.com	05a9bb9e
 movina-shop.com	a7746365
@@ -121420,6 +121432,7 @@ myperfectplants.com	4479a458
 myperfumes.lk	bb34c1bd
 myperfumesecrets.com	61e64875
 myperfumeshop.co.za	bb34c1bd
+myperfumeshop.com.au	4479a458
 mypetchicken.com	4479a458
 mypetframecom.myshopify.com	a9af6443
 mypfc3store.myshopify.com	a9af6443
@@ -123917,6 +123930,7 @@ nishatlinenuk.com	61e64875
 nishatstudio.pk	da39a3ee
 nishihara-itoten.myshopify.com	a9af6443
 nishijin-yamaguchi.myshopify.com	a9af6443
+nishikawa-store.com	4479a458
 nishikiya-shop.com	a7746365
 nishinomiyafootballclub.myshopify.com	a9af6443
 nishkollection.myshopify.com	a9af6443
@@ -124787,6 +124801,7 @@ novitagifts.com.au	bb34c1bd
 novitasceviri.com	da39a3ee
 novitastranslations.com	da39a3ee
 novitaswines.co.uk	bb34c1bd
+novixbot.ir	da39a3ee
 novo-sales.myshopify.com	a9af6443
 novodiva.com	fc552df4
 novology.com	a9af6443
@@ -149372,6 +149387,7 @@ spiros-family-restaurant-shop.myshopify.com	a9af6443
 spirossoutsos.com	bb34c1bd
 spiru-life.co.il	da39a3ee
 spiru.nl	a7746365
+spissooficial.com	da39a3ee
 spitech-6034.myshopify.com	a9af6443
 spitfire-wax-bullets.myshopify.com	a9af6443
 spitfireaudio.com	fc552df4
@@ -154173,6 +154189,7 @@ teasoul.com.au	bb34c1bd
 teasource.com	61e64875
 teaspoonoffun.com	bb34c1bd
 teastrazicic.myshopify.com	a9af6443
+teathemes.net	da39a3ee
 teatox-life.myshopify.com	61e64875
 teatrebarcelona.com	6a8fd6ab
 teatromadrid.com	6a8fd6ab
@@ -158994,6 +159011,7 @@ thumbies.com	bb34c1bd
 thumbnailcreator.com	da39a3ee
 thumbprintgallery.myshopify.com	a9af6443
 thumpawumbapublishing.myshopify.com	a9af6443
+thundathighs.com	4479a458
 thunder-bay-estate-sale.myshopify.com	a9af6443
 thunder-chick-fitness-4440.myshopify.com	a9af6443
 thunder-rocket-2.myshopify.com	a9af6443
@@ -165578,6 +165596,7 @@ vinext-upsell-bundle-funnel.myshopify.com	61e64875
 vineyardgate.myshopify.com	a9af6443
 vineyardsoundmusic.com	bb34c1bd
 vingerhoets-optics.be	05a9bb9e
+vingino.com	4479a458
 vinho-e-azeite-cl.myshopify.com	a9af6443
 vinhos-lima-mayer.myshopify.com	a9af6443
 viniferavin.myshopify.com	a9af6443
@@ -165931,6 +165950,7 @@ vitabydaniela.myshopify.com	a9af6443
 vitachat.in	bb34c1bd
 vitacoco.com	a7746365
 vitacost.com	134ddf07
+vitacsolutions.com	4479a458
 vitadrogerie.ch	da39a3ee
 vitae.ac.uk	05a9bb9e
 vitafilters.com	a7746365
@@ -169890,6 +169910,7 @@ wpfactory.com	05a9bb9e
 wpgpl.net	bb34c1bd
 wpgplhub.com	bb34c1bd
 wpi.art	05a9bb9e
+wpiinc.com	da39a3ee
 wpkoi.com	05a9bb9e
 wplister.com	05a9bb9e
 wplook.com	05a9bb9e
@@ -170957,6 +170978,7 @@ yewaik.com	da39a3ee
 yeyo-tequila.myshopify.com	a9af6443
 yezzspareparts.myshopify.com	a9af6443
 yfdecor.com	bb34c1bd
+yfood.com	4479a458
 yg-mobilephone-shop.myshopify.com	a9af6443
 ygclasses.myshopify.com	a9af6443
 ygcrane.com	bb34c1bd

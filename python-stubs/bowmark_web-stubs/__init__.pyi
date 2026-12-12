@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 0e2652aea1836f6d0730caa9c553a1759da44e96d7f7b5db0be29e7cef98a661
-# 103 capabilities, 1154 providers, 7274 typed functions, 20 refused.
+# Manifest version: da99d9d3aa8916901b2bac7c87cf969d62dbc0753d6dd948ec94a7757fcdad1b
+# 104 capabilities, 1155 providers, 7277 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -631,6 +631,35 @@ class Cap_bundles_BundleItemAvailability_Out_price_u0_Out(TypedDict):
 class Cap_bundles_BundleAvailability_Out_totalPrice_u0_Out(TypedDict):
     amount: float
     currency: str
+
+class Cap_business_resolve_business_In(TypedDict):
+    domain: NotRequired[str]
+    company: NotRequired[str]
+    address: NotRequired[str]
+
+class Cap_business_businessResolveResult_Out(TypedDict):
+    basics: Cap_business_businessBasics_Out
+    missing: list[str]
+    trace: list[Cap_business_businessTraceRow_Out]
+    warnings: list[str]
+
+class Cap_business_businessBasics_Out(TypedDict):
+    name: str | None
+    domain: str | None
+    phone: str | None
+    address: str | None
+    linkedin: str | None
+    social: list[Cap_business_businessSocialLink_Out]
+
+class Cap_business_businessSocialLink_Out(TypedDict):
+    network: str
+    url: str
+    handle: str | None
+
+class Cap_business_businessTraceRow_Out(TypedDict):
+    key: str
+    cached: bool
+    ms: float
 
 class Cap_business_electricity_quote_getQuote_args_In(TypedDict):
     postcode: str
@@ -4440,6 +4469,12 @@ class Prv_aa_aaReservationLeg_Out(TypedDict):
     originCity: str | None
     destinationAirportCode: str | None
     destinationCity: str | None
+
+class Prv_aa_login_return_Out(TypedDict):
+    connection: str
+    account: str
+    expiresAt: str
+    warnings: NotRequired[list[str]]
 
 class Prv_aa_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -34203,6 +34238,32 @@ class Prv_ecosia_confirmSignup_return_u3_Out(TypedDict):
     connection: str | None
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
+
+class Prv_edjoin_EdjoinSearchArgs_In(TypedDict):
+    keywords: NotRequired[str]
+    location: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_edjoin_EdjoinSearchResult_Out(TypedDict):
+    totalRecords: float
+    totalPages: float
+    page: float
+    jobs: list[Prv_edjoin_EdjoinJob_Out]
+
+class Prv_edjoin_EdjoinJob_Out(TypedDict):
+    id: float
+    title: str
+    district: str | None
+    county: str | None
+    city: str | None
+    state: str | None
+    jobType: str | None
+    fullTimePartTime: str | None
+    salary: str | None
+    postedOn: str | None
+    closesOn: str | None
+    url: str
 
 class Prv_edmunds_EdmundsDiscussionArgs_In(TypedDict):
     discussionId: float
@@ -114847,6 +114908,17 @@ class Cap_bundles(Protocol):
         dead item url; that item is reported as not buildable instead, with its reason.
         """
 
+class Cap_business(Protocol):
+    """Facts about a business (name, phone, LinkedIn, socials) read from its own site, one
+    lookup per key per run.
+    """
+
+    async def resolve(self, business: Cap_business_resolve_business_In, /) -> Cap_business_businessResolveResult_Out:
+        """A business's canonical basics from its own homepage: name, phone, LinkedIn page and
+        social links. Every lookup goes through one per-run memo, so a later business.* call in
+        the same run reuses the homepage this read.
+        """
+
 class Cap_business_electricity_quote(Protocol):
     """Get business electricity quotes for an Australian postcode from Origin Energy. Returns
     every available plan with annual and monthly costs at the regulator's reference usage,
@@ -117269,6 +117341,20 @@ class Prv_aa(Protocol):
         American's own client code and has not been observed on the wire, since no consenting
         real booking was available to test it — see `retrieve-booking.ts` for what that means
         for field accuracy.
+        """
+
+    async def login(self, creds: LoginInput, /) -> Prv_aa_login_return_Out:
+        """Signs in with the given credentials and saves a NEW connection — every call creates one,
+        never replacing an existing login, unless `connection` names an existing id to sign back
+        in to (its cookies replaced, its id and settings kept, a logged-out one revived). The
+        returned `connection` is usable on the very next call in the same script or session.
+        `warnings` names the account's other connections to this site. `username`, `password`,
+        `totpCode` and `totpSeed` are plain values here; a caller on the run/session script
+        surface instead passes each as a `bowmark.secret()` reference. Pass the returned
+        `connection` id as `{ connection }` on a later signed-in call to act as this account.
+        Optionally set `keepAlive: { everyHours }` (or `false` to turn it off) and/or
+        `expiresAt` (an ISO date/datetime, a hard ceiling); both default to a 12-hour keep-alive
+        and can be changed later with `bm.connections.update(id, …)`.
         """
 
     async def signup(self, args: Any, /) -> Prv_aa_signup_return_u0_Out | Prv_aa_signup_return_u1_Out | Prv_aa_signup_return_u2_Out | Prv_aa_signup_return_u3_Out:
@@ -132050,6 +132136,16 @@ class Prv_ecosia(Protocol):
     async def confirmSignup(self, args: Any, /) -> Prv_ecosia_confirmSignup_return_u0_Out | Prv_ecosia_confirmSignup_return_u1_Out | Prv_ecosia_confirmSignup_return_u2_Out | Prv_ecosia_confirmSignup_return_u3_Out:
         """Continues the sign-up `signup` started in this session with the emailed or texted
         `code`, the email's verification `link`, or the person's `phone`.
+        """
+
+class Prv_edjoin(Protocol):
+    """EdJoin K-12 education job postings (teachers, aides, administrators, classified staff):
+    search by keyword and location, newest first.
+    """
+
+    async def searchJobs(self, args: Prv_edjoin_EdjoinSearchArgs_In | None = None, /) -> Prv_edjoin_EdjoinSearchResult_Out:
+        """Search EdJoin's K-12 education job postings (teachers, aides, administrators, classified
+        staff) by keyword and location, newest first, off the Jobs page's own JSON feed.
         """
 
 class Prv_edmunds(Protocol):
@@ -171371,6 +171467,7 @@ class BowmarkProviders(Protocol):
     ebay: Prv_ebay
     eclinicalworks: Prv_eclinicalworks
     ecosia: Prv_ecosia
+    edjoin: Prv_edjoin
     edmunds: Prv_edmunds
     elase: Prv_elase
     elevenlabs: Prv_elevenlabs
@@ -172176,6 +172273,7 @@ class Bowmark(Protocol):
     brand: Cap_brand
     browser_agent: Cap_browser_agent
     bundles: Cap_bundles
+    business: Cap_business
     business_electricity_quote: Cap_business_electricity_quote
     cable_railing_quote: Cap_cable_railing_quote
     candy_prices: Cap_candy_prices

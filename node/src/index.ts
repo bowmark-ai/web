@@ -16,6 +16,7 @@
 // running in an isolate on ours. The types are generated once and describe both, so
 // the two must stay in sync — see `packages/runtime/src/namespace.ts`.
 
+import { diagnoseAfterRun } from "./diagnose.js";
 import {
   type LocalLimits,
   LocalOptionError,
@@ -36,6 +37,7 @@ import {
   resolveClient,
 } from "./transport.js";
 
+export { diagnose } from "./diagnose.js";
 export { type WireProblem, wireProblem } from "./guard.js";
 export {
   type ConnectionsApi,
@@ -52,6 +54,8 @@ export {
   type ClientOptions,
   type ClosedSession,
   type ConnectionSummary,
+  type DiagnosisControl,
+  type EgressDiagnosis,
   type FetchLike,
   type Handoff,
   type OpenedSession,
@@ -205,8 +209,14 @@ async function runWithLocalRelay<T>(
   }
   if (handle && envelope.status === "running" && envelope.runId) {
     keepRelayFor(envelope.runId, handle, opts.maxSeconds);
-  } else {
-    handle?.close();
+  } else if (handle) {
+    // A site refused this process and the run did not succeed: say whether it was this
+    // machine's IP, its client, or the site for everyone, before the channel closes.
+    try {
+      envelope = await diagnoseAfterRun(resolved, handle, envelope);
+    } finally {
+      handle.close();
+    }
   }
   return envelope;
 }
