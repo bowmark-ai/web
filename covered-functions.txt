@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 169,374 sites, generated 2026-12-12.
+# Every website Bowmark covers and the functions it has: 169,372 sites, generated 2026-12-12.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -56725,7 +56725,6 @@ barista-espresso.se	37007769
 barista-essentials.de	61e64875
 baristalife.myshopify.com	a9af6443
 baristashop.co.uk	8b50d914
-baristaunderground.com	4479a458
 baristawarehouse.com.au	a7746365
 barje.myshopify.com	a9af6443
 barjil.com	05a9bb9e
@@ -124989,7 +124988,6 @@ nunuka-shop.myshopify.com	a9af6443
 nunusantander.com	05a9bb9e
 nuolecart.com	05a9bb9e
 nuoobox.com	da39a3ee
-nuorajewelry.com	4479a458
 nuovarredo.it	05a9bb9e
 nuovocreative.com	bb34c1bd
 nup-media-store.myshopify.com	a9af6443
@@ -141542,7 +141540,6 @@ sanskriticuttack.com	bb34c1bd
 sanskritstudies.org	bb34c1bd
 sanskrutibysanjaydesai.com	bb34c1bd
 sanskrutihomes.in	fc552df4
-sanskrutistore.com	4479a458
 sansomandcompany.co.uk	bb34c1bd
 sansoti.com	a7746365
 sansprito.com	bb34c1bd
@@ -158991,6 +158988,7 @@ ticcorp.myshopify.com	a9af6443
 tickcreekranch.myshopify.com	a9af6443
 ticker.app	752ca8d9
 ticket-spot-example-store.myshopify.com	61e64875
+ticket.mn	da39a3ee
 ticket2attraction.com	da39a3ee
 ticketbox.vn	6c1d97ec
 ticketfairy.com	e28102ac

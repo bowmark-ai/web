@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 169,374 sites, generated 2026-12-12.
+# Every website Bowmark covers: 169,372 sites, generated 2026-12-12.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -53717,7 +53717,6 @@ barista-espresso.se	barista-espresso.se	16
 barista-essentials.de	Barista-Essentials	22
 baristalife.myshopify.com	Barista Life	10
 baristashop.co.uk	baristashop.co.uk	1
-baristaunderground.com	baristaunderground.com	14
 baristawarehouse.com.au	Barista Warehouse	22
 barje.myshopify.com	Barje	10
 barjil.com	Barjil	4
@@ -56647,7 +56646,7 @@ birds-nest-records.myshopify.com	Bird's Nest Records	10
 birdsallmarine.com	Birdsall Marine Design	6
 birdseyeblue.com	Birds Eye Blue	22
 birdshopchristina.com	Birdshop Christina Pet Shop	22
-birdsnest.com.au	birdsnest	9
+birdsnest.com.au	birdsnest	24
 birdtoys.com	BirdToys.com	10
 birdtricksstore.com	BirdTricks	22
 birdwatchireland.ie	Birdwatchireland	4
@@ -121981,7 +121980,6 @@ nunuka-shop.myshopify.com	nunukaショップ	10
 nunusantander.com	Nunusantander	4
 nuolecart.com	Sichuan Nuole Electric Technology Co., Ltd.	4
 nuoobox.com	nuoobox.com	16
-nuorajewelry.com	nuorajewelry.com	14
 nuovarredo.it	Nuovarredo	4
 nuovocreative.com	nuovocreative.com	6
 nup-media-store.myshopify.com	NUP Media Store	10
@@ -122057,7 +122055,7 @@ nutrelanutrition.com	nutrelanutrition	22
 nutrex.com	Nutrex Research	22
 nutri-bay.com	nutri-bay.com	14
 nutri-paw.com	NutriPaw	22
-nutriage.com.br	Nutriage	22
+nutriage.com.br	Nutriage	9
 nutribites.nl	Nutribites	4
 nutribullet.co.uk	nutribullet.co.uk	14
 nutribullet.com	NutriBullet (Capital Brands LLC)	2
@@ -138534,7 +138532,6 @@ sanskriticuttack.com	Sanskriti Cuttack	6
 sanskritstudies.org	Sanskrit Studies	6
 sanskrutibysanjaydesai.com	sanskruti	6
 sanskrutihomes.in	SanskrutiHomes.in	22
-sanskrutistore.com	sanskrutistore.com	14
 sansomandcompany.co.uk	Sansom & Company	6
 sansoti.com	Sansoti	22
 sansprito.com	SAN SPRITO™	6
@@ -155983,6 +155980,7 @@ ticcorp.myshopify.com	TIC	10
 tickcreekranch.myshopify.com	Tick Creek Ranch	10
 ticker.app	ticker.app	3
 ticket-spot-example-store.myshopify.com	Ticket Spot Example Store	8
+ticket.mn	ticket.mn	1
 ticket2attraction.com	ticket2attraction.com	1
 ticketbox.vn	ticketbox.vn	3
 ticketfairy.com	ticketfairy.com	39
