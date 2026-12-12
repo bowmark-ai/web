@@ -28,6 +28,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./hilton": {
+      "types": "./dist/hilton.d.ts",
+      "default": "./dist/hilton.js"
     }
   },
   "files": [

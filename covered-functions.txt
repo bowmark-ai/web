@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 169,434 sites, generated 2026-12-12.
+# Every website Bowmark covers and the functions it has: 169,436 sites, generated 2026-12-12.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -79705,7 +79705,6 @@ eilat-wines.myshopify.com	a9af6443
 eileandonancastle.com	05a9bb9e
 eileen-counihan-photography.myshopify.com	a9af6443
 eileenseitz.com	bb34c1bd
-eileenwest.com	4479a458
 eiluminat.bg	da39a3ee
 eiluminat.ro	a7746365
 eimf.eu	bb34c1bd
@@ -120849,6 +120848,7 @@ mx15bp-hf.myshopify.com	a9af6443
 mx5france.com	05a9bb9e
 mx5oc.co.uk	05a9bb9e
 mx5partsni.myshopify.com	a9af6443
+mxbuy.shop	da39a3ee
 mxdomestic.myshopify.com	a9af6443
 mxggear-com.myshopify.com	a9af6443
 mxjersey.myshopify.com	a9af6443
@@ -134672,6 +134672,7 @@ punto1.com.ar	794b8973
 puntoblanco.co	e7b8b954
 puntodecruzyarte.com	4479a458
 puntodesalud.com.ar	05a9bb9e
+puntofavorito.cr	da39a3ee
 puntofirme.lat	61e64875
 puntoip.myshopify.com	a9af6443
 puntonetinsuperablesas.com	05a9bb9e
@@ -136344,6 +136345,7 @@ rashyam.in	b1550f0a
 rasik.style	4479a458
 rasilabags.com	a9af6443
 rasinstrumentation.com	bb34c1bd
+rasiseeds.com	da39a3ee
 raskgem.myshopify.com	a9af6443
 raskolapparel.com	fc552df4
 rasman.in	bb34c1bd

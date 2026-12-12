@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 169,434 sites, generated 2026-12-12.
+# Every website Bowmark covers: 169,436 sites, generated 2026-12-12.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -46632,7 +46632,7 @@ alexlambert.myshopify.com	Alex Lambert	10
 alexmill.com	Alex Mill	24
 alexoo.it	Alexoo	22
 alexreade.net	alexreade.net	14
-alexrossart.com	Alex Ross Art	9
+alexrossart.com	Alex Ross Art	22
 alexsander.co.il	אלכסנדר	22
 alexsaxon.myshopify.com	alexsaxon	10
 alexstrangler.myshopify.com	Alex Strangler Shop	10
@@ -47123,7 +47123,7 @@ allproperties.com.ng	Allproperties	6
 allpsych.com	Allpsych	4
 allrags.com	All Rags	22
 allroundercricket.com	allroundercricket.com	14
-allrugo.pk	ALLRUGO Pakistan	9
+allrugo.pk	ALLRUGO Pakistan	22
 allsafety.com.au	Workplace Health and Safety Inspections, Training and Inductions AllSafety Manag	4
 allsaintssisters.myshopify.com	All Saint Sisters	10
 allsaintsuniversity.org	Allsaintsuniversity	4
@@ -47218,7 +47218,7 @@ almacenesanfora.com	Almacenes Anfora	24
 almacenesmarriott.com	Almacenesmarriott	4
 almacriolla.cl	almacriolla	22
 almadinamart.pk	Almadina Mart Online Store	6
-almaenpena.com	Alma en Pena	9
+almaenpena.com	Alma en Pena	24
 almagems.com	almagems.com	14
 almajarahgold.com	Al Majarah Jewellers	6
 almamatergallery.ru	Almamatergallery	4
@@ -47396,7 +47396,7 @@ alpinestars.com	Alpinestars	22
 alpinewinedesign.com	Alpine Wine Design	6
 alpinist.pk	Camping Tent, Trekking Pole, Gas Stove, Raincoat, Rucksack	6
 alpinloacker.com	alpinloacker.com	16
-alpino.store	Alpino	9
+alpino.store	Alpino	22
 alpitcher.myshopify.com	Al Pitcher Shop	10
 alpkit.com	Alpkit	24
 alplas.com	Alplas	6
@@ -51799,7 +51799,7 @@ aureusboutique.com	aureusboutique.com	14
 auric-blends-2.myshopify.com	Auric Blends	10
 aurigae.myshopify.com	Auri Illustration & Comic	10
 aurilux.myshopify.com	Aurilux	8
-aurivita.co	Aurivita	9
+aurivita.co	Aurivita	22
 aurlane.fr	Aurlane	4
 aurodomus.hr	Aurodomus	4
 aurogreenpots.com	Aurogreenpots	4
@@ -56906,7 +56906,7 @@ blackanchor.myshopify.com	BlackAnchor	10
 blackandbarhe.com	Black & Barhe Bookstore	22
 blackandblue1871.com	BlackandBlue1871	6
 blackandbravemerch.myshopify.com	Black x Brave	10
-blackanddecker.com	BLACK+DECKER	24
+blackanddecker.com	BLACK+DECKER	11
 blackandwhiteisrael.co.il	BLACK X WHITE	22
 blackantlergaming.co.uk	Blackantlergaming	4
 blackartdepot.com	The Black Art Depot	24
@@ -60239,7 +60239,7 @@ builtwith.com	builtwith.com	31
 builtwithscience.com	Builtwithscience	4
 buipossible.com	Possible	22
 buitenkampioen.nl	Buitenkampioen	4
-bujairami.com.au	Bujairami-global	24
+bujairami.com.au	Bujairami-global	9
 bujori-llc.myshopify.com	BUJÓRI	10
 bukharibooks.com	Bukhari Books	6
 buki-akomolafe.myshopify.com	BUKI AKOMOLAFE	10
@@ -64836,7 +64836,7 @@ chowdaheadz.com	Chowdaheadz	22
 chowhoundpetsupplies.com	chowhoundpetsupplies.com	16
 chowkhat.com	Chowkhat Lifestyle	22
 chownow.com	ChowNow	15
-chozen.co.il	CHOZEN	9
+chozen.co.il	CHOZEN	22
 chpconsultants.myshopify.com	CHPConsultants	10
 chpremier.com	chpremier.com	14
 chpws.com	C&H Precision	6
@@ -67219,7 +67219,7 @@ conniescrystals-com-au.myshopify.com	Connie’s Crystals	10
 connolly-saddlery.myshopify.com	Connolly Saddlery	10
 connollyengland.com	connollyengland.com	14
 connots.com	connots.com	1
-connox.at	Connox	9
+connox.at	Connox	22
 connox.be	connox.be	14
 connox.ch	connox.ch	14
 connox.com	connox.com	14
@@ -70206,7 +70206,7 @@ dailymarijuana.io	Daily Marijuana	6
 dailymarketstores.com	Dailymarketstores	4
 dailymedstore.com	DailyMedStore	6
 dailymotion.com	Dailymotion	37
-dailypaperclothing.com	Daily Paper Worldwide	9
+dailypaperclothing.com	Daily Paper Worldwide	24
 dailyproper.myshopify.com	Daily Proper	10
 dailysale.com	dailysale.com	14
 dailyshoppers.co.in	Daily Shoppers	6
@@ -70965,7 +70965,7 @@ day12-patisserie-de-daytra.myshopify.com	Patisserie de Daytra	8
 day2daylifeshop.myshopify.com	Day2Day Life Store	10
 day4musicstore.myshopify.com	Day 4 Store	10
 daya-me-gifts.myshopify.com	Daya & Me Gifts	10
-dayalopticalsindia.com	Dayal Opticals	24
+dayalopticalsindia.com	Dayal Opticals	11
 dayana.co	Jewelry By Dayana.co	10
 dayandmood.myshopify.com	Dayandmood - USA	10
 daybetter.com	daybetter.com	14
@@ -74080,7 +74080,7 @@ doublegacademy.com	DoubleG Academy	6
 doublegood.com	doublegood.com	3
 doublehelixglassworks.com	Double Helix Glassworks	6
 doubleinfinitygaming.com	Double Infinity Gaming	24
-doubleneat.com	doubleneat.com	14
+doubleneat.com	doubleneat.com	1
 doublesix-dice.myshopify.com	Doublesix Dice	10
 doublesleeved.co.uk	Double Sleeved	22
 doublespace-photography.myshopify.com	doublespace photography	10
@@ -76695,7 +76695,6 @@ eilat-wines.myshopify.com	eilatwines	10
 eileandonancastle.com	Eileandonancastle	4
 eileen-counihan-photography.myshopify.com	Eileen Counihan	10
 eileenseitz.com	Eileen Seitz Fine Art, Inc	6
-eileenwest.com	eileenwest.com	14
 eiluminat.bg	eiluminat.bg	14
 eiluminat.ro	eiluminat	22
 eimf.eu	European Institute of Management and Finance	12
@@ -84352,7 +84351,7 @@ freshwaterconservationcanada.myshopify.com	Freshwater Conservation Canada	10
 freshwaterfarmsflorist.myshopify.com	Freshwater Farms Florist	10
 freshwatershoppe.myshopify.com	Freshwater Shoppe	10
 freshwatersystems.com	Fresh Water Systems	22
-freshwaysupplies.com.au	Freshway Supplies	9
+freshwaysupplies.com.au	Freshway Supplies	24
 freshwellness.co.za	Fresh Wellness Spa	6
 freshwolf.myshopify.com	FRESH WOLF	10
 freshzapas-shop.myshopify.com	fresh vippp	8
@@ -93553,7 +93552,7 @@ homeschoolresourceco.com	Family Style Homeschooling	6
 homeschoolstory.myshopify.com	HomeschoolStory	10
 homesick.com	Homesick	24
 homeslove.in	Homeslove	4
-homesmiths.ae	homesmiths.ae	1
+homesmiths.ae	homesmiths.ae	14
 homesmyle.myshopify.com	HomeSmyle	10
 homesofrajasthan.com	Homes of Rajasthan	22
 homesourcetx.com	Home Source Furniture	6
@@ -93943,7 +93942,7 @@ hosaz.myshopify.com	HOSAZ	10
 hoseafoodco.myshopify.com	Ho Seafood Co.	10
 hoselink.com	hoselink.com	14
 hoselink.com.au	Hoselink	24
-hosewarehouse.com	hosewarehouse.com	1
+hosewarehouse.com	hosewarehouse.com	14
 hoshi-hana.myshopify.com	Art Love Friend	10
 hoskinson-industries.myshopify.com	Hoskbrew	10
 hospeq.com	hospeq.com	14
@@ -108906,7 +108905,7 @@ lovenrevenge.myshopify.com	LoveNRevenge	10
 lovenspa.fr	Love’nSpa	22
 lovent.ir	Lovent	4
 loveofindia.com	loveofindia	22
-loveoliveco.com	Love Olive Co	24
+loveoliveco.com	Love Olive Co	9
 loveonlygifts.com	loveonlygifts.com	10
 loveontoy.net	Loveontoy	4
 lovepadel.ie	LovePadel.ie	10
@@ -111036,7 +111035,7 @@ mandalascrubs.com	Mandala Scrubs	22
 mandalorianmercs.org	Mandalorianmercs	4
 mandarin-oriental-dubai-cake-shop.myshopify.com	Mandarin Oriental Jumeira, Dubai Online Shop	10
 mandarinstone.com	Mandarinstone	4
-mandauefoam.ph	Mandaue Foam	22
+mandauefoam.ph	Mandaue Foam	9
 mandedrinks.myshopify.com	M&E Drinks Singapore	10
 mandelbrot-metal.myshopify.com	Mandelbrot Metal	10
 mandibles.myshopify.com	Mandibles	10
@@ -117015,7 +117014,7 @@ mrcrappie.myshopify.com	Mr. Crappie	10
 mrcriptonite.myshopify.com	MrCriptoniteShop	10
 mrcyclingworld.com.au	Mr Cycling World	6
 mrdental.com.pk	Mr. Dental	6
-mrdiy.com.my	MR. D.I.Y. ECOMMERCE (M) SDN BHD	9
+mrdiy.com.my	MR. D.I.Y. ECOMMERCE (M) SDN BHD	22
 mrdmath.myshopify.com	Mr. D Math	10
 mready.co	Mready	6
 mrection.myshopify.com	Collection D'Ection	10
@@ -117839,6 +117838,7 @@ mx15bp-hf.myshopify.com	Slender Chef	10
 mx5france.com	Mx5france	4
 mx5oc.co.uk	Mx5oc	4
 mx5partsni.myshopify.com	MX5PartsNI	10
+mxbuy.shop	mxbuy.shop	1
 mxdomestic.myshopify.com	Mx Domestic	10
 mxggear-com.myshopify.com	MXG Gear	10
 mxjersey.myshopify.com	mxjersey	10
@@ -120743,7 +120743,7 @@ nil360-edu.myshopify.com	NIL360ºedu	10
 nilabangles.com	Nila Bangles	22
 nilabeautys.com	nilabeautys.com	14
 nile.ch	nile.ch	14
-nilerodgers.com	Nile Rodgers Productions LLC	9
+nilerodgers.com	Nile Rodgers Productions LLC	22
 nileshengineers.net	Nileshengineers	4
 nilestock.com	Nile Stock	22
 nilgiristores.in	NILGIRI STORES	6
@@ -121626,7 +121626,7 @@ nothing-and-company.myshopify.com	Nothing And Company	10
 nothing-for-granite-3.myshopify.com	Nothing for Granite	10
 nothing.tech	Nothing	26
 nothingbutcanna.net	nothingbutcanna.net	14
-nothingbutstyle.com	Nothingbutstyle	22
+nothingbutstyle.com	Nothingbutstyle	9
 nothingnaughty.kiwi.nz	nothingnaughty.kiwi.nz	16
 nothingnessfer.myshopify.com	NOTHINGNESS	10
 nothingprojector.com	Nothingprojector	22
@@ -126201,7 +126201,7 @@ party-starts.com	Party Starts	6
 party-zealot.myshopify.com	Party Zealot	10
 party2gallery.myshopify.com	Nachtbroetchen Gallery	10
 party411.com	Party411	6
-partyaccessories.pk	PartyAccessories.pk	9
+partyaccessories.pk	PartyAccessories.pk	22
 partyapps.myshopify.com	Partyapps	8
 partyballongen.myshopify.com	PartyBallongen	10
 partyballoonsdelivery.com	#1 Party Balloons Delivery and Decorations Across USA	4
@@ -131662,6 +131662,7 @@ punto1.com.ar	punto1.com.ar	8
 puntoblanco.co	Punto Blanco Colombia	24
 puntodecruzyarte.com	puntodecruzyarte.com	14
 puntodesalud.com.ar	Puntodesalud	4
+puntofavorito.cr	puntofavorito.cr	1
 puntofirme.lat	Mi tienda	22
 puntoip.myshopify.com	PuntoIp	10
 puntonetinsuperablesas.com	Puntonetinsuperablesas	4
@@ -132843,7 +132844,7 @@ radiant-colors.myshopify.com	Radiant Colors	10
 radiant-gma.myshopify.com	Radiant Cosmetics	10
 radiant-health-magazine.myshopify.com	Radiant Health Magazine	10
 radiant-skin-therapy.myshopify.com	Radiant Skin Therapy	10
-radiantartshop.com	Radiant Art	9
+radiantartshop.com	Radiant Art	22
 radiantec.com	Radiantec	6
 radiate-lifestyle.myshopify.com	Radiate Lifestyle	10
 radical-face.myshopify.com	Radical Face	10
@@ -133334,6 +133335,7 @@ rashyam.in	Rashyam® Premium Clothing Brand - Rashyam.in	24
 rasik.style	rasik.style	14
 rasilabags.com	Rasilabags.com	10
 rasinstrumentation.com	RAS Instrumentation	6
+rasiseeds.com	rasiseeds.com	10
 raskgem.myshopify.com	RaskGem	10
 raskolapparel.com	Raskol Apparel	22
 rasman.in	Rasman Technologies	6
@@ -137230,7 +137232,7 @@ ruggi.com	Ruggi	22
 rugknots.com	RugKnots	22
 ruglabsnft.myshopify.com	RugLabz	10
 rugmunch.io	rugmunch.io	5
-rugone.net	RugOne	9
+rugone.net	RugOne	22
 rugqdesign.com	The RUGQ Design	6
 rugs-place.com	New Rugs Place	6
 rugsac.co.in	Rugsac	22
@@ -148838,7 +148840,7 @@ sunglass99.myshopify.com	sunglass99	10
 sunglasses-direct.co.uk	Sunglasses Direct	6
 sunglassesandframes.com	SUNGLASSESANDFRAMES.COM	22
 sunglasshouse.jp	sunglasshouse.jp	1
-sunglassic.com	Sunglassic.com	9
+sunglassic.com	Sunglassic.com	22
 sunglo-malaysia.myshopify.com	Malaysian Yoghurt Company Sdn Bhd	10
 sunglowbangladeshs.com	Sunglowbangladeshs	4
 sungoldpower.com	SunGoldPower	22

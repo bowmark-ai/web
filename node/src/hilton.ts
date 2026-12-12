@@ -1,0 +1,618 @@
+// `@bowmark/web/hilton` — the five signed-in Hilton Honors reads as plain typed functions,
+// for a caller who holds its members' Hilton sessions itself:
+//
+//   const session = HiltonSession.fromCookies(cookiesFromTheMembersBrowser);
+//   const account = await getAccount(session);
+//
+// Underneath, each call is one `run()` with `egress: "local"` and a local session: the
+// requests to hilton.com leave from THIS process (with `@bowmark/fingerprint` installed,
+// a Chrome TLS fingerprint), and the member's cookies never leave it. Bowmark's servers see
+// each cookie's name with a stand-in value. Nothing is stored on Bowmark's side.
+//
+// The session object is updated IN PLACE after every call (`token` and `expiresAt` follow
+// the cookies Hilton re-set, `memberNumber` is filled from the first read that names it).
+// Persist it again after each call, or a refreshed cookie is lost.
+//
+// Deliberately NOT re-exported from `index.ts`: this file imports `run` from it, and a
+// re-export would make the two a cycle. It is its own package entry (`exports["./hilton"]`).
+
+import { run } from "./index.js";
+import {
+  BowmarkError,
+  type ClientOptions,
+  type RunEnvelope,
+  type RunLocalCookie,
+} from "./transport.js";
+
+// ---------------------------------------------------------------------------
+// The session
+// ---------------------------------------------------------------------------
+
+/** Opaque. Store it as-is and pass it back. Never edit it. */
+export interface HiltonSession {
+  /** The member's hilton.com cookies, encoded. Held only by the caller; never sent to Bowmark. */
+  token: string;
+  /** Honors number of the signed-in member. Empty until the first `getAccount`, which
+   * names it. */
+  memberNumber: string;
+  /** ISO timestamp after which a new sign-in is needed (best estimate: when Hilton's
+   * `webGuestToken` cookie lapses, about 45 minutes after it was last set). */
+  expiresAt: string | null;
+}
+
+/** A cookie as a browser extension, Playwright, Puppeteer or a cookies.txt parser hands it over.
+ * Only `name`, `value` and `domain` are required. `expires` / `expirationDate` may be seconds
+ * or milliseconds since the epoch. */
+export interface HiltonCookieInput {
+  name: string;
+  value: string;
+  domain: string;
+  path?: string;
+  secure?: boolean;
+  httpOnly?: boolean;
+  hostOnly?: boolean;
+  expires?: number;
+  expirationDate?: number;
+}
+
+const TOKEN_PREFIX = "hs1.";
+/** The cookie whose lapse signs the member out (measured 2026-12-10: a 45-minute life). */
+const SESSION_COOKIE = "webGuestToken";
+
+const HILTON_DOMAIN = /(^|\.)hilton\.com$/;
+
+function toMs(n: number | undefined): number | undefined {
+  if (typeof n !== "number" || !Number.isFinite(n) || n <= 0) return undefined;
+  // Seconds since the epoch are under 1e11 until the year 5138; milliseconds are over it.
+  return n < 1e11 ? Math.round(n * 1000) : Math.round(n);
+}
+
+function normalize(c: HiltonCookieInput): RunLocalCookie | null {
+  if (!c || typeof c.name !== "string" || typeof c.value !== "string") return null;
+  if (typeof c.domain !== "string" || c.name === "") return null;
+  const raw = c.domain.trim().toLowerCase();
+  const domain = raw.replace(/^\./, "");
+  if (!HILTON_DOMAIN.test(domain)) return null;
+  const expires = toMs(c.expires ?? c.expirationDate);
+  return {
+    name: c.name,
+    value: c.value,
+    domain,
+    hostOnly: c.hostOnly ?? !raw.startsWith("."),
+    path: typeof c.path === "string" && c.path.startsWith("/") ? c.path : "/",
+    secure: c.secure ?? true,
+    httpOnly: c.httpOnly ?? false,
+    ...(expires !== undefined ? { expires } : {}),
+  };
+}
+
+function toBase64Url(text: string): string {
+  let bin = "";
+  for (const b of new TextEncoder().encode(text)) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function fromBase64Url(text: string): string {
+  const b64 = text.replace(/-/g, "+").replace(/_/g, "/");
+  const bin = atob(b64 + "=".repeat((4 - (b64.length % 4)) % 4));
+  return new TextDecoder("utf-8", { fatal: true }).decode(
+    Uint8Array.from(bin, (ch) => ch.charCodeAt(0)),
+  );
+}
+
+function encode(cookies: RunLocalCookie[]): string {
+  return TOKEN_PREFIX + toBase64Url(JSON.stringify(cookies));
+}
+
+function decode(token: unknown): RunLocalCookie[] {
+  if (typeof token !== "string" || !token.startsWith(TOKEN_PREFIX)) {
+    throw new BowmarkError(
+      "This is not a HiltonSession token. Make one with HiltonSession.fromCookies(cookies) and pass the object back unchanged.",
+      { code: "hilton_session_invalid" },
+    );
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(fromBase64Url(token.slice(TOKEN_PREFIX.length)));
+  } catch {
+    parsed = null;
+  }
+  if (!Array.isArray(parsed)) {
+    throw new BowmarkError(
+      "This HiltonSession token is damaged (it does not decode). Sign the member in again and call HiltonSession.fromCookies.",
+      { code: "hilton_session_invalid" },
+    );
+  }
+  return parsed
+    .map((c) => normalize(c as HiltonCookieInput))
+    .filter((c): c is RunLocalCookie => c !== null);
+}
+
+function expiryOf(cookies: RunLocalCookie[]): string | null {
+  const times = cookies
+    .filter((c) => c.name === SESSION_COOKIE && typeof c.expires === "number")
+    .map((c) => c.expires as number);
+  return times.length > 0 ? new Date(Math.min(...times)).toISOString() : null;
+}
+
+function assertSession(session: HiltonSession, fn: string): void {
+  if (!session || typeof session !== "object" || typeof session.token !== "string") {
+    throw new BowmarkError(
+      `hilton.${fn} takes the HiltonSession from HiltonSession.fromCookies(cookies) as its first argument, and got ${session === null ? "null" : typeof session}.`,
+      { code: "hilton_session_invalid" },
+    );
+  }
+}
+
+/** Build and refresh `HiltonSession` values. Same name as the type, so
+ * `HiltonSession.fromCookies(...)` and `let s: HiltonSession` both read naturally. */
+export const HiltonSession = {
+  /** Wrap the member's hilton.com cookies (from their browser after they signed in) as a
+   * session. Cookies for other sites are dropped. Throws when none is for hilton.com. */
+  fromCookies(cookies: readonly HiltonCookieInput[]): HiltonSession {
+    if (!Array.isArray(cookies)) {
+      throw new BowmarkError(
+        `HiltonSession.fromCookies takes an array of cookies, and got ${cookies === null ? "null" : typeof cookies}.`,
+        { code: "hilton_session_invalid" },
+      );
+    }
+    const jar = cookies.map(normalize).filter((c): c is RunLocalCookie => c !== null);
+    if (jar.length === 0) {
+      throw new BowmarkError(
+        "HiltonSession.fromCookies found no hilton.com cookie in what it was given. Pass the cookies of www.hilton.com from the member's signed-in browser.",
+        { code: "hilton_session_no_cookies" },
+      );
+    }
+    return { token: encode(jar), memberNumber: "", expiresAt: expiryOf(jar) };
+  },
+
+  /** The cookies inside a session, e.g. to hand back to a browser. */
+  cookies(session: HiltonSession): RunLocalCookie[] {
+    assertSession(session, "cookies");
+    return decode(session.token);
+  },
+
+  /** Keep the session alive: the same as `probe(session)`. */
+  probe(session: HiltonSession, opts?: HiltonCallOptions): Promise<HiltonProbeResult> {
+    return probe(session, opts);
+  },
+};
+
+// ---------------------------------------------------------------------------
+// The result types
+// ---------------------------------------------------------------------------
+
+export interface Money {
+  amount: number;
+  /** ISO 4217, e.g. "CAD". */
+  currency: string;
+  /** As Hilton shows it, e.g. "C$316.49". */
+  formatted: string;
+}
+
+export type Brand =
+  | "Apartment Collection"
+  | "AutoCamp"
+  | "Canopy"
+  | "Conrad"
+  | "Curio Collection"
+  | "DoubleTree"
+  | "Embassy Suites"
+  | "Graduate by Hilton"
+  | "Hampton"
+  | "Hilton"
+  | "Hilton Garden Inn"
+  | "Hilton Grand Vacations"
+  | "Home2 Suites"
+  | "Homewood Suites"
+  | "LXR"
+  | "Motto"
+  | "NoMad"
+  | "Signia"
+  | "Spark"
+  | "Tapestry Collection"
+  | "Tempo"
+  | "Tru"
+  | "Waldorf Astoria"
+  | "LivSmart Studios"
+  | (string & {});
+
+export interface ProgressCounter {
+  current: number;
+  required: number;
+}
+
+/** One free-night or upgrade certificate. */
+export interface FreeNightCertificate {
+  kind: "amex" | "upgrade";
+  status: "available" | "held" | "used";
+  /** Masked, as Hilton shows it. */
+  code: string | null;
+  name: string | null;
+  /** YYYY-MM-DD, or null when Hilton gives none (or a never-expires date). */
+  expiresOn: string | null;
+  expiresOnText: string | null;
+}
+
+export interface HonorsAccount {
+  memberNumber: string;
+  firstName: string;
+  lastName: string;
+  /** "Member" | "Silver" | "Gold" | "Diamond" | "Diamond Reserve" */
+  tier: string;
+  tierExpiresOn: string | null;
+  pointsBalance: number;
+  pointsExpirationRule: string;
+  pointsExpireOn: string | null;
+  progress: {
+    nextTier: string | null;
+    nights: ProgressCounter;
+    stays: ProgressCounter;
+    spend: ProgressCounter & { currency: string };
+  } | null;
+  milestoneBonuses: {
+    nightsThisYear: number;
+    rule: string;
+    nextMilestone: { nights: number; points: number } | null;
+  } | null;
+  freeNightCertificates: { available: number; used: number; items?: FreeNightCertificate[] };
+  upcomingStaysCount: number;
+  card: { memberNumber: string; name: string; tier: string; memberSince: string | null };
+}
+
+export interface ActivityArgs {
+  /** Default "past12Months". Hilton keeps up to 12 months of past activity. */
+  range?: "all" | "past6Months" | "past12Months" | "next6Months" | "next12Months";
+  /** Default all types. */
+  types?: Array<"upcoming" | "previous" | "canceled" | "otherActivity">;
+}
+
+export interface StayActivity {
+  kind: "stay";
+  status: "upcoming" | "previous" | "canceled";
+  confirmationNumber: string | null;
+  hotel: { name: string; ctyhocn: string | null; slug: string | null };
+  checkIn: string;
+  checkOut: string;
+  nights: number;
+  rooms: number | null;
+  points: Array<{ label: string; points: number }>;
+  totalPoints: number | null;
+  totalSpend: Money | null;
+}
+
+export interface OtherActivity {
+  kind: "other";
+  date: string;
+  description: string;
+  points: number;
+}
+
+export type OfferCategory =
+  | "Credit Card"
+  | "Discount"
+  | "Earn Points"
+  | "Honors Member"
+  | "Hotel credit"
+  | "Kids and family"
+  | "Parking"
+  | "Resort"
+  | "Seasonal"
+  | (string & {});
+
+export type OfferTemplate =
+  | { kind: "bookable"; rateCode: string | null; minNights: number | null }
+  | { kind: "promo_registration"; requiresSignIn: boolean }
+  | { kind: "credit_card"; cardId: string | null }
+  | { kind: "buy_points" }
+  | { kind: "partner"; partner: string; url: string }
+  | { kind: "vacation_package"; url: string }
+  | { kind: "informational" }
+  | { kind: "unknown"; url: string };
+
+export interface Offer {
+  id: string;
+  title: string;
+  description: string;
+  categories: OfferCategory[];
+  brands: Brand[];
+  image: string | null;
+  cta: string;
+  url: string;
+  template: OfferTemplate;
+  /** "active" = the member registered (activated) it; "eligible" = it can still be activated. */
+  status?: "active" | "eligible";
+}
+
+export interface EmailEntry {
+  id: string;
+  address: string;
+  preferred: boolean;
+  secured: boolean;
+}
+export interface PhoneEntry {
+  id: string;
+  number: string;
+  type: "home" | "mobile" | "business";
+  preferred: boolean;
+}
+export interface AddressEntry {
+  id: string;
+  type: "home" | "business";
+  preferred: boolean;
+  line1: string;
+  line2: string | null;
+  city: string;
+  region: string | null;
+  postalCode: string | null;
+  country: string;
+  companyName: string | null;
+}
+export interface SpecialAccounts {
+  corporateAccount: string | null;
+  travelAgentNumber: string | null;
+  unlimitedRewardsNumber: string | null;
+  aaaNumber: string | null;
+  aaaInternational: { clubCode: string; memberNumber: string } | null;
+  governmentOrMilitary: boolean;
+}
+export interface Profile {
+  username: string;
+  name: {
+    title: string | null;
+    first: string;
+    middle: string | null;
+    last: string;
+    suffix: string | null;
+  };
+  emails: EmailEntry[];
+  phones: PhoneEntry[];
+  addresses: AddressEntry[];
+  specialAccounts: SpecialAccounts;
+}
+
+// ---------------------------------------------------------------------------
+// The calls
+// ---------------------------------------------------------------------------
+
+/** Where to send the run. Defaults: `BOWMARK_API_KEY` and `BOWMARK_API_URL` from the
+ * environment, read at call time, exactly like `run()`. */
+export type HiltonCallOptions = Pick<
+  ClientOptions,
+  "apiKey" | "baseUrl" | "fetch" | "headers" | "signal" | "onLog"
+>;
+
+/** The `run` a call goes through. Swapped only by tests. */
+type RunFn = typeof run;
+let runImpl: RunFn = run;
+
+/** @internal For tests: route every call through `fn` instead of the real `run()`. */
+export function __setHiltonRunForTests(fn: RunFn | null): void {
+  runImpl = fn ?? run;
+}
+
+/** The provider functions this module calls, and the argument each takes in the script. */
+type ProviderFn = "getAccount" | "listActivity" | "listMyOffers" | "getProfile" | "checkSession";
+
+/** The option keys a call passes through to `run()`. Anything else (a `maxSeconds` that would
+ * answer `running`, an `egress` or `local` that would move the cookies) is dropped at runtime
+ * as well as in the type. */
+const PASS_THROUGH = ["apiKey", "baseUrl", "fetch", "headers", "signal", "onLog"] as const;
+
+const cookieKey = (c: RunLocalCookie) => `${c.name}\u0000${c.domain}\u0000${c.path}`;
+
+/** `updates` over `base`, one cookie per name+domain+path. The run hands `cookieStore.set` only
+ * its PERSISTENT cookies, so a cookie it does not mention is kept, never dropped; one whose
+ * expiry has passed is Hilton deleting it. */
+function mergeJar(base: RunLocalCookie[], updates: RunLocalCookie[]): RunLocalCookie[] {
+  const byKey = new Map(base.map((c) => [cookieKey(c), c]));
+  for (const c of updates) byKey.set(cookieKey(c), c);
+  const now = Date.now();
+  return [...byKey.values()].filter((c) => c.expires === undefined || c.expires > now);
+}
+
+async function call<T>(
+  fn: ProviderFn,
+  session: HiltonSession,
+  arg: unknown,
+  opts: HiltonCallOptions | undefined,
+): Promise<T> {
+  assertSession(session, fn);
+  const jar = decode(session.token);
+  if (jar.length === 0) {
+    throw new BowmarkError(
+      "This HiltonSession holds no hilton.com cookie. Sign the member in again and call HiltonSession.fromCookies.",
+      { code: "hilton_session_no_cookies" },
+    );
+  }
+  let argText = "";
+  if (arg !== undefined) {
+    try {
+      argText = JSON.stringify(arg);
+    } catch (err) {
+      throw new BowmarkError(
+        `hilton.${fn} takes plain JSON arguments: ${err instanceof Error ? err.message : String(err)}`,
+        { code: "hilton_bad_arguments" },
+      );
+    }
+  }
+  const script = `return await bowmark.providers.hilton.${fn}(${argText});`;
+  const passed: Record<string, unknown> = {};
+  for (const k of PASS_THROUGH) if (opts && opts[k] !== undefined) passed[k] = opts[k];
+  let updates: RunLocalCookie[] | null = null;
+  const envelope: RunEnvelope<T> = await runImpl<T>(script, {
+    ...passed,
+    egress: "local",
+    local: {
+      session: true,
+      cookieStore: {
+        get: () => jar,
+        set: (cookies) => {
+          // Only hilton.com cookies go back into the session; anything else the run picked up
+          // (a redirect through another host) is not the member's Hilton login.
+          updates = cookies.map(normalize).filter((c): c is RunLocalCookie => c !== null);
+        },
+      },
+    },
+  });
+  // Written back whatever the outcome (a failed read may still have carried a re-set cookie),
+  // and merged into the session AS IT IS NOW: another call on the same session may have
+  // refreshed it while this one ran, and this call's start-of-run copy must not undo that.
+  if (updates !== null) {
+    const merged = mergeJar(decode(session.token), updates);
+    if (merged.length > 0) {
+      session.token = encode(merged);
+      session.expiresAt = expiryOf(merged) ?? session.expiresAt;
+    }
+  }
+  if (
+    envelope.ok &&
+    (envelope.status === "ok" || envelope.status === undefined) &&
+    "result" in envelope
+  ) {
+    return envelope.result as T;
+  }
+  const message =
+    envelope.error ||
+    envelope.incomplete?.summary ||
+    `the run answered ${envelope.status ?? "not ok"} with no result`;
+  const code =
+    envelope.status === "needs_user"
+      ? "hilton_signed_out"
+      : message.startsWith("egress_ip_blocked")
+        ? "egress_ip_blocked"
+        : "hilton_call_failed";
+  const err = new BowmarkError(`hilton.${fn}: ${message}`, {
+    code,
+    logs: envelope.logs ?? [],
+    path: `bowmark.providers.hilton.${fn}`,
+  });
+  // The whole envelope (runId, diagnosis) rides along for a caller who wants the detail.
+  Object.defineProperty(err, "envelope", { value: envelope, enumerable: false });
+  throw err;
+}
+
+function learnMember(session: HiltonSession, memberNumber: unknown): void {
+  if (typeof memberNumber === "string" && memberNumber !== "") session.memberNumber = memberNumber;
+}
+
+/** Cheap check before a batch of calls. Never triggers a new code. A refusal by Hilton's
+ * bot wall throws rather than answering `valid: false`: it says nothing about the login. */
+export async function checkSession(
+  session: HiltonSession,
+  opts?: HiltonCallOptions,
+): Promise<{ valid: boolean; reason?: "no_saved_login" | "signed_out" }> {
+  const res = await call<{ valid: boolean; reason?: "no_saved_login" | "signed_out" }>(
+    "checkSession",
+    session,
+    undefined,
+    opts,
+  );
+  return res?.reason
+    ? { valid: Boolean(res.valid), reason: res.reason }
+    : { valid: Boolean(res?.valid) };
+}
+
+/** The My Account page and the Honors card. */
+export async function getAccount(
+  session: HiltonSession,
+  opts?: HiltonCallOptions,
+): Promise<HonorsAccount> {
+  const account = await call<HonorsAccount>("getAccount", session, undefined, opts);
+  learnMember(session, account?.memberNumber);
+  return account;
+}
+
+/** Stays and other points activity (the Activity page). */
+export function listActivity(
+  session: HiltonSession,
+  args?: ActivityArgs,
+  opts?: HiltonCallOptions,
+): Promise<{ items: Array<StayActivity | OtherActivity>; warnings: string[] }> {
+  return call("listActivity", session, args ?? {}, opts);
+}
+
+/** The member's own offers ("Your Offers", signed in). */
+export function listMyOffers(
+  session: HiltonSession,
+  opts?: HiltonCallOptions,
+): Promise<{ offers: Offer[]; warnings: string[] }> {
+  return call("listMyOffers", session, undefined, opts);
+}
+
+/** The member's profile: username, name, emails, phones, addresses, special accounts. */
+export function getProfile(session: HiltonSession, opts?: HiltonCallOptions): Promise<Profile> {
+  return call<Profile>("getProfile", session, undefined, opts);
+}
+
+// ---------------------------------------------------------------------------
+// Keeping a session alive
+// ---------------------------------------------------------------------------
+
+/** How often to probe, until a measured session life says otherwise. Hilton's session cookie
+ * lives about 45 minutes and a signed-in session was measured signed out about 40 minutes
+ * after sign-in, so a probe every 10 minutes gets three or four looks inside one life. */
+export const HILTON_PROBE_EVERY_SECONDS = 600;
+
+export interface HiltonProbeResult {
+  /** The member is still signed in. */
+  alive: boolean;
+  /** Why not, when `alive` is false. */
+  reason?: "signed_out";
+  /** Hilton re-set at least one cookie, and the session now holds it. Store the session. */
+  refreshed: boolean;
+  /** The session's cookies after the probe (the same as `HiltonSession.cookies(session)`). */
+  cookies: RunLocalCookie[];
+  /** The session's best-estimate expiry after the probe. */
+  expiresAt: string | null;
+  /** When the probe ran (ISO). */
+  observedAt: string;
+  /** Seconds until the next probe should run. */
+  recommendedEverySeconds: number;
+}
+
+/** One read-only look that keeps a member's session warm, for a caller that schedules it
+ * itself (a cron, an EventBridge rule). It sends the cheapest signed-in request Hilton answers,
+ * the account page's own data loader, from your process, and merges any cookie Hilton re-set
+ * into the session. It never writes to the account, never pauses for a sign-in, and answers
+ * `alive: false` for a session Hilton has signed out. A refusal by Hilton's bot wall throws,
+ * because it says nothing about the session.
+ *
+ * Hilton's own page also calls `GET /dx-customer/auth/tokenValidate`, and that is not used:
+ * measured 2026-12-11 it answers 204 even after the member is signed out, and re-sets only an
+ * Akamai cookie, never the session cookie. */
+export async function probe(
+  session: HiltonSession,
+  opts?: HiltonCallOptions,
+): Promise<HiltonProbeResult> {
+  assertSession(session, "probe");
+  const now = Date.now();
+  const before = new Map(
+    decode(session.token)
+      .filter((c) => c.expires === undefined || c.expires > now)
+      .map((c) => [cookieKey(c), `${c.value}\u0000${c.expires ?? ""}`]),
+  );
+  let alive: boolean;
+  try {
+    alive = (await checkSession(session, opts)).valid;
+  } catch (err) {
+    // A run that paused for a sign-in is a signed-out member, which is an answer here.
+    if ((err as { code?: string }).code !== "hilton_signed_out") throw err;
+    alive = false;
+  }
+  const cookies = decode(session.token);
+  // Refreshed = Hilton set a cookie this session did not already hold with that value and
+  // expiry. Comparing the token instead would also count a locally expired cookie dropping out.
+  const refreshed = cookies.some(
+    (c) => before.get(cookieKey(c)) !== `${c.value}\u0000${c.expires ?? ""}`,
+  );
+  return {
+    alive,
+    ...(alive ? {} : { reason: "signed_out" as const }),
+    refreshed,
+    cookies,
+    expiresAt: session.expiresAt,
+    observedAt: new Date().toISOString(),
+    recommendedEverySeconds: HILTON_PROBE_EVERY_SECONDS,
+  };
+}

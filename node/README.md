@@ -278,6 +278,61 @@ const res = await run(`return bowmark.read.page(${JSON.stringify(url)})`, { apiK
 const page = res.result; // { status, text, … }
 ```
 
+### Hilton Honors from cookies you hold — `@bowmark/web/hilton`
+
+For a service that keeps its members' Hilton sessions itself: plain typed functions that take
+an opaque `HiltonSession`, each one a `run()` with `egress: "local"` and a local session
+underneath. The requests to hilton.com leave from your process and the cookies never leave
+it; Bowmark sees each cookie's name with a stand-in value. Install `@bowmark/fingerprint` too:
+from a datacenter address Hilton refuses plain Node's TLS (measured 2026-12-11).
+
+```ts
+import { HiltonSession, checkSession, getAccount, listActivity } from "@bowmark/web/hilton";
+
+const session = HiltonSession.fromCookies(cookiesFromTheMembersBrowser); // hilton.com cookies only
+if ((await checkSession(session)).valid) {
+  const account = await getAccount(session);          // also listMyOffers, getProfile
+  const { items } = await listActivity(session, { range: "past6Months" });
+}
+await save(session); // updated in place: Hilton re-sets cookies, so store it after every call
+```
+
+- `token` is the cookies, base64url-encoded, **not encrypted**: store it as you would the
+  cookies themselves. `memberNumber` is empty until the first `getAccount`; `expiresAt` is when
+  Hilton's `webGuestToken` cookie lapses (about 45 minutes), a best estimate.
+- A failure throws `BowmarkError` with `code` `hilton_signed_out` (the session is gone: sign
+  the member in again), `egress_ip_blocked` (your address, see above), `hilton_session_invalid`
+  / `hilton_session_no_cookies` (not a session this module made), or `hilton_call_failed`
+  (anything else; `err.envelope` carries the run, its `runId` and `diagnosis`), or
+  `hilton_bad_arguments`. A `partial` answer throws rather than returning a narrower object as whole.
+- Each function takes an optional last argument (`apiKey`, `baseUrl`, `fetch`, `headers`,
+  `signal`, `onLog`); any other key is dropped, so it cannot change the egress or the session.
+- Concurrent calls on one session are safe: each merges the cookies Hilton re-set into the
+  session as it is when the call ends, and a cookie the run did not re-set is kept.
+
+**Keeping a session alive: `probe(session)`** (also `HiltonSession.probe`). One read-only
+look, the account page's own data loader, sent from your process. It never writes and never
+pauses (a signed-out member is `alive: false`, not an error), and it answers `{ alive, reason?, refreshed, cookies, expiresAt, observedAt, recommendedEverySeconds }`.
+`alive: false` means Hilton signed the member out; a bot-wall refusal throws instead, because
+it says nothing about the session. You schedule it; Bowmark runs nothing for you. For example, a
+Lambda on an EventBridge `rate(10 minutes)` rule:
+
+```ts
+import { probe } from "@bowmark/web/hilton";
+
+export const handler = async () => {
+  for (const member of await membersWithSessions()) {
+    const r = await probe(member.session).catch((err) => ({ alive: null, err }));
+    if (r.alive === false) await markSignedOut(member); // ask them to sign in again
+    await saveSession(member); // always: a probe that threw may still have taken new cookies
+  }
+};
+```
+
+`recommendedEverySeconds` is 600 for now, a provisional value: a signed-in Hilton session was
+measured lasting about 40 minutes, and whether a probe extends it is still being measured.
+Hilton's own `tokenValidate` keep-alive is not used: it answers 204 even after sign-out.
+
 ### A site's own tools — `bowmark.sites["<host>"].<tool>(args)`
 
 Typed like any other function (`interface BowmarkSites` in `generated/library.d.ts`, from the committed tool snapshot in this package). The client sends each one as a one-line `run()` script, because no session resolves a site's own tool; so inside `session()` it is still its own call, and its state lives on the site.
