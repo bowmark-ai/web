@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: f479561e0a27ae8f25afb9f2a1af9fc53eec4a8707ac6b55c06bd317bd1001a5
+// Manifest version: ec9fce9ddbf6d470ce57abdacaa64560632aea08531f357410c471f0ee9808d9
 // 104 capabilities, 1161 providers, 7326 typed functions, 20 refused.
 // 150,606 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -124419,7 +124419,7 @@ interface RedditComment {
   stickied: boolean;
   distinguished: string | null; // "moderator", "admin"
   replies: RedditComment[]; // nested, as reddit nests them
-  moreReplies: { count: number; ids: string[] } | null; // folded replies — ids are empty from getPost (its door names a branch by cursor)
+  moreReplies: { count: number; ids: string[] } | null; // replies still folded under this comment when getPost stopped (getPost unfolds them itself until `limit` or its time budget; `coverage.nextCursor` resumes the rest) — ids are empty (reddit names a branch by cursor)
   viewer: { vote: "up" | "down" | null; saved: boolean } | null;
 }
 
@@ -124521,8 +124521,9 @@ interface RedditThread {
   post: RedditPost;
   sort: "confidence" | "top" | "new" | "controversial" | "old" | "qa";
   comments: RedditComment[]; // nested
-  moreComments: { count: number; ids: string[] } | null; // top-level comments still folded once limit was reached; ids empty
-  coverage: ListCoverage; // how much of the thread's comments came back: `available` is the post's comment count (it counts removed comments, so reaching the end reads "complete" below it); folded replies this door does not unfold read "source-cap"; no continuation, `nextCursor` is null
+  moreComments: { count: number; ids: string[] } | null; // top-level comments still unread when the walk stopped; ids empty
+  coverage: ListCoverage; // how much of the thread's comments came back: `available` is the post's comment count (it counts removed comments, so reaching the end reads "complete" below it). "limit" = your limit stopped the walk, "source-cap" = this call's time budget did, "source-failed" = a slice reddit did not deliver. Whenever comments are left, `nextCursor` is set: pass it back as `after` to continue
+  warnings: string[]; // what this answer lacks and why (a slice reddit did not deliver); empty when whole
 }
 
 interface ListCoverage {
@@ -124867,15 +124868,22 @@ interface RedditPlayback {
      * score, comment count and body, and the comment TREE — each comment nested under the one it
      * replies to, with its score, author, body (plain text, as reddit renders it), depth and a
      * permalink to that exact reply. `sort` is reddit's own comment sort (default confidence, i.e.
-     * Best); `limit` is how many comments to gather before stopping (default 100, max 500) —
-     * reddit serves a thread about 10 top-level branches at a time, so a big `limit` on a big
-     * thread is several requests. A comment's `moreReplies.count` and the thread's
-     * `moreComments.count` say how many replies are still folded; their `ids` are empty, because
-     * this door names a folded branch by an opaque cursor rather than by comment ids. A deleted
-     * author is `null`; `editedAt`, `stickied` and `distinguished` are not on this door and read
-     * `null`/`false`. Throws when the thread does not exist.
+     * Best); `limit` is how many comments to gather before stopping (default 100, max 500). It
+     * unfolds the thread ITSELF — every "load more" slice and every folded reply branch, one paced
+     * request each — until `limit` or its own time budget (about 22 s; pass your deadline as
+     * `timeoutMs` to move it). Whenever comments are left, `coverage.nextCursor` is set: call
+     * `getPost({ post, after: coverage.nextCursor })` and you get only the comments not yet
+     * returned (each root carries the `parentId` it hangs under), until `nextCursor` is null.
+     * `coverage.stopReason`: "complete" (everything reddit still serves; `available`, the post's
+     * own count, includes removed and deleted comments, so complete can read below it), "limit",
+     * "source-cap" (the time budget), "source-failed" (a slice reddit did not deliver, named in
+     * `warnings`; the cursor retries it). A comment's `moreReplies.count` and the thread's
+     * `moreComments.count` say what is still folded where the walk stopped; their `ids` are empty,
+     * because reddit names a folded branch by an opaque cursor rather than by comment ids. A
+     * deleted author is `null`; `editedAt`, `stickied` and `distinguished` are not on this door
+     * and read `null`/`false`. Throws when the thread does not exist.
      */
-    getPost(post: string | {post: string, sort?: "confidence" | "top" | "new" | "controversial" | "old" | "qa", limit?: number}): Promise<RedditThread>;
+    getPost(post: string | {post: string, sort?: "confidence" | "top" | "new" | "controversial" | "old" | "qa", limit?: number, after?: string, timeoutMs?: number}): Promise<RedditThread>;
 
     /**
      * One community's own front page under a chosen sort (default hot), with the same per-post

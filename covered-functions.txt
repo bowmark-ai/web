@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 168,984 sites, generated 2026-12-12.
+# Every website Bowmark covers and the functions it has: 168,973 sites, generated 2026-12-12.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1953,6 +1953,7 @@
 = a3025448 book_bike_repair#00143add
 = a32025a3 listProperties searchAvailability
 = a338aee0 search_products#e76e3e31 search_products_mobile#e76e3e31
+= a33d31f2 get_game_details#77a6c224 get_games_by_sport#41653574
 = a3623a33 compare-coins#6affc6ca get-categories#78103aa7 get-coin-history#baf107fe get-coin-info#863a4be0 get-coin-market-chart#05790edd get-coin-markets#46d568e5 get-crypto-news#ec99e013 get-global-market#99a82ecf get-top-gainers-losers#fe858fa8 get-trending#99a82ecf getPrice search-coingecko#62ac7704 search-coins#6d1c2482 searchCoins send_feedback#2c264395
 = a36a9fba query_docs_filesystem_agent_skills#1c279d62 search_agent_skills#58af85d0 submit_feedback#7fd329e5
 = a37af2af check_ip#a28c7527 check_ips#5ac1a8d6 lookup_asn#b478e052
@@ -2135,7 +2136,6 @@
 = b29194d5 get_collection#d5cc7148 get_series#f8865589 list_chapters#c7c672d8 list_collections#3316c131 list_genres#4fa502ca list_tags#43dd1026 search_series#680c209a
 = b2a922a6 compressPdf convertPdfToWord findHelpArticle getAgreementStatus getCreativeCloudPlans getFont getStockAsset getTemplate licenseStockAsset mergePdfs saveAssetToCreativeCloud searchFonts searchStockAssets searchTemplates sendForSignature
 = b2b2fd1a findDestinations searchHotels
-= b2bd9675 get_fixtures#95f8d6b6 get_latest_news#24ea06a5 get_standings#5bb230dc get_transfers#e69a89d8 search_news#43548436
 = b2d9c618 searchRules
 = b2e5d193 agent.act#a5653334 agent.revoke_key#76b99354 agent.self#daea6ffc catalog.lookup_many#140ededc catalog.search#d0272a1e coverage.hunt.contribute#ef842603 coverage.hunt.list#e5c9c32f coverage.hunt.my_cases#b545e477 coverage.hunt.view#cae3995c deck.list_mine#a6449078 deck.save#1f9800f8 leaderboards.read#34dd802a play.cancel_queue#a6449078 play.legal_actions#a7141191 play.list_open_rooms#daea6ffc play.match_history#d7c12740 play.observe#8350c5b6 play.queue_match#b5087cda play.take_action#6b6691c9 prices.recent#0a3c7dda
 = b2f4726b getListing listLettings
@@ -49169,7 +49169,6 @@ aj-marketshop.myshopify.com	a9af6443
 aj-menu-solutions.myshopify.com	a9af6443
 aj-smith-music.myshopify.com	a9af6443
 aj-spaw.myshopify.com	a9af6443
-ajansspor.com	b2bd9675
 ajanthastudentsproject.com	bb34c1bd
 ajaxify-your-cart.myshopify.com	a9af6443
 ajazzstore.com	a7746365
@@ -49416,7 +49415,6 @@ alayanaturals.com	61e64875
 alazizoptical.pk	bb34c1bd
 alb-filter.com	61e64875
 alba-moreno-shop.myshopify.com	a9af6443
-alba-watches.co.in	da39a3ee
 albagame.al	a7746365
 albaghli-united.com	bb34c1bd
 albanianmade.shop	a9af6443
@@ -49522,7 +49520,6 @@ aldoconti.com	a7746365
 aldogallery.ir	05a9bb9e
 aldokana.com	bb34c1bd
 aldoshoes.com	37007769
-aldoshoes.com.my	da39a3ee
 aldoshoes.com.ph	a7746365
 aldoshoes.com.tr	4479a458
 aldoshoes.pk	da39a3ee
@@ -49667,8 +49664,6 @@ alfiahandmade.myshopify.com	a9af6443
 alfiekohn.org	05a9bb9e
 alfieslist.myshopify.com	a9af6443
 alfirdouspublications.com	bb34c1bd
-alfmabi.com	da39a3ee
-alfouadpharmacies.com	da39a3ee
 alfperfumes.store	a7746365
 alfred.com	a7746365
 alfredenergy.myshopify.com	a9af6443
@@ -49704,7 +49699,6 @@ alhawwaj.com	fde950fe
 alhibabd.com	05a9bb9e
 alhimyan.com	4479a458
 alhindishop.myshopify.com	a9af6443
-alhooshperfumes.com	da39a3ee
 alhuda.com.pk	bb34c1bd
 ali-on-the-run.myshopify.com	a9af6443
 ali-surgical.com	bb34c1bd
@@ -55055,6 +55049,7 @@ autoketing-sales-pop.myshopify.com	a9af6443
 autoknitter.com	bb34c1bd
 autoledtech.com	da39a3ee
 autolla.co	05a9bb9e
+autoloc.com	da39a3ee
 autologuedesign.com	da39a3ee
 automa.cl	05a9bb9e
 automagicmx.myshopify.com	a9af6443
@@ -59304,7 +59299,6 @@ bikepartsfarm.myshopify.com	a9af6443
 bikeraider.com	bb34c1bd
 bikerfunshop.ro	357f4ac8
 bikerjackets.us	bb34c1bd
-bikermag.ro	357f4ac8
 bikerringshop.com	8b50d914
 bikers-1004.myshopify.com	a9af6443
 bikersagainstbullies.myshopify.com	a9af6443
@@ -60701,7 +60695,6 @@ blumstone-tile.myshopify.com	a9af6443
 blumun.in	da39a3ee
 bluna-tyte.myshopify.com	a9af6443
 blundstone.ca	4479a458
-blundstone.com	4479a458
 blundstone.com.au	a7746365
 blundstone.nl	da39a3ee
 blundstones.myshopify.com	a9af6443
@@ -74162,6 +74155,7 @@ deako.myshopify.com	a9af6443
 deal-kiosk.myshopify.com	a9af6443
 deal-one.de	da39a3ee
 deal-parcels.myshopify.com	a9af6443
+deal.by	da39a3ee
 deal20one.com	bb34c1bd
 dealbyethan.gay	a7746365
 dealcliq.com	61e64875
@@ -75558,6 +75552,7 @@ dicaliant.myshopify.com	a9af6443
 dicausa.myshopify.com	a9af6443
 dice-3.myshopify.com	a9af6443
 dice.com	26f5c690
+dicebear.com	da39a3ee
 dicedomain.com	bb34c1bd
 dicehockey.myshopify.com	a9af6443
 dicesaloon.co.uk	61e64875
@@ -78599,6 +78594,7 @@ eastafrodress.com	bb34c1bd
 eastandsilk.com	05a9bb9e
 eastangliaoptics.co.uk	bb34c1bd
 eastathome.com	da39a3ee
+eastbaytimes.com	da39a3ee
 eastbound-brewing-company.myshopify.com	a9af6443
 eastcoastadventure-2.myshopify.com	a9af6443
 eastcoastdogtraining.myshopify.com	a9af6443
@@ -93904,7 +93900,6 @@ harry-hine-studio.myshopify.com	a9af6443
 harry-moon.myshopify.com	a9af6443
 harry-potter-template.myshopify.com	a9af6443
 harrybooster.myshopify.com	a9af6443
-harrycorry.com	53a4268a
 harryepstein.com	e7b8b954
 harryhartog.com.au	37007769
 harryhillmerch.myshopify.com	a9af6443
@@ -107451,6 +107446,7 @@ lady-belle-fabric.myshopify.com	a9af6443
 lady-charm-jewelry.myshopify.com	a9af6443
 lady-dragon-glassworks.myshopify.com	a9af6443
 lady-freethinker-store.myshopify.com	a9af6443
+lady-line.ro	357f4ac8
 lady-quartz.myshopify.com	61e64875
 lady-rays-culinary-delights.myshopify.com	a9af6443
 lady-sushi.fr	05a9bb9e
@@ -109760,6 +109756,7 @@ lifetraveler.myshopify.com	a9af6443
 lifeunstillcreative.myshopify.com	a9af6443
 lifevac.net	a7746365
 lifevisionhealthcare.com	bb34c1bd
+lifeway.com	da39a3ee
 lifewayhomes.net	bb34c1bd
 lifewaysfoods.com	bb34c1bd
 lifewithallah.com	05a9bb9e
@@ -112397,6 +112394,7 @@ luthierwood.com	bb34c1bd
 lutzflowerhaus.com	bb34c1bd
 luukye.com	da39a3ee
 luum-textiles-us.myshopify.com	a9af6443
+luunexo.com	e029e283
 luuyaapottery.myshopify.com	a9af6443
 luv-them-knives.myshopify.com	a9af6443
 luvafoodie-clean-eating-spices.myshopify.com	a9af6443
@@ -124056,7 +124054,6 @@ nonamegalleryphilly.myshopify.com	a9af6443
 nonarco.se	a9af6443
 noncheat.com	bb34c1bd
 nonchelange.myshopify.com	a9af6443
-noneofus.de	da39a3ee
 nonetorun.myshopify.com	a9af6443
 nonhumanrightsproject.myshopify.com	a9af6443
 nonicvapes.com	bb34c1bd
@@ -125290,7 +125287,6 @@ observerranchcampground.myshopify.com	a9af6443
 observeyewear.com	61e64875
 obsessedgarage.com	37007769
 obsessivesmiles.com	da39a3ee
-obsidianpiercing.com	da39a3ee
 obsidianservicegroup.co.uk	05a9bb9e
 obsnap.com	bb34c1bd
 obstwelt.com	a7746365
@@ -128537,7 +128533,6 @@ pantinoshop.com	61e64875
 pantofiori.ro	05a9bb9e
 pantofola-doro-store.myshopify.com	a9af6443
 pantoful-galben.com	da39a3ee
-pantofultau.ro	da39a3ee
 pantproject.com	a7746365
 pantriswswen.co.uk	bb34c1bd
 pantry-magic.id	bb34c1bd
@@ -131407,6 +131402,7 @@ pixelgrade.com	05a9bb9e
 pixelgrew.myshopify.com	a9af6443
 pixelheart.eu	05a9bb9e
 pixellab.ai	b2480121
+pixelledlights.com	8b50d914
 pixelpalmer.myshopify.com	a9af6443
 pixelplanet.shop	bb34c1bd
 pixelpluses.com	05a9bb9e
@@ -134251,6 +134247,7 @@ psyclelondon.com	da39a3ee
 psydaoshop.myshopify.com	a9af6443
 psydeck.com	4479a458
 psynclabs.com	a7746365
+psynet.co.kr	a33d31f2
 ptaccentral.com	bb34c1bd
 ptal.in	da39a3ee
 ptb-consulting.myshopify.com	a9af6443
@@ -164705,7 +164702,6 @@ vhkaneweer.myshopify.com	a9af6443
 via-ferrata-adventure-store.myshopify.com	a9af6443
 via-galli.myshopify.com	a9af6443
 via-transilvanica-shop.myshopify.com	a9af6443
-viaanakidsstore.com	da39a3ee
 viacertapromotora.com.br	da39a3ee
 viacheff.com	a9af6443
 viact.ai	da39a3ee
@@ -164722,7 +164718,6 @@ viamaja.se	a7746365
 viamalamavintage.myshopify.com	a9af6443
 viamar-jewelry.myshopify.com	a9af6443
 viana.lk	05a9bb9e
-vianelli.com.br	da39a3ee
 vianney-mexico.myshopify.com	a9af6443
 vianney.com.mx	8b50d914
 vianney.cr	da39a3ee
@@ -165800,6 +165795,7 @@ voka-store.com	05a9bb9e
 vokel.com	05a9bb9e
 vokka.in	4479a458
 voksenven.myshopify.com	a9af6443
+vol.at	da39a3ee
 volant-com.myshopify.com	a9af6443
 volantaromaeu.myshopify.com	a9af6443
 volante-tr.myshopify.com	a9af6443
@@ -166179,7 +166175,6 @@ wabihome.com	da39a3ee
 wabiks.com	da39a3ee
 wabimoss.com	bb34c1bd
 wabinyo.myshopify.com	a9af6443
-wabisabistyles.com	da39a3ee
 wac.art	05a9bb9e
 wacaco.com	a7746365
 wacashop.myshopify.com	a9af6443
@@ -166193,9 +166188,7 @@ waco-running-company.myshopify.com	a9af6443
 waco-shoe-company.myshopify.com	a9af6443
 waco-social.myshopify.com	a9af6443
 wacoal-america.com	a7746365
-wacoal.ca	da39a3ee
 wacoal.co.th	da39a3ee
-wacoalindia.com	da39a3ee
 wacoins.com.au	bb34c1bd
 wacoms-store.myshopify.com	a9af6443
 wadacolor.com	bb34c1bd
@@ -166205,7 +166198,6 @@ wade-hayes.myshopify.com	a9af6443
 wade-waters.myshopify.com	a9af6443
 wades-army-surplus.myshopify.com	a9af6443
 wadifa-info.com	f0bbc4e1
-wadihome.com	da39a3ee
 wadils.dk	61e64875
 wadswick.co.uk	bb34c1bd
 wadsworth-music-ltd.myshopify.com	a9af6443
@@ -166213,7 +166205,6 @@ wadtfw-t0.myshopify.com	a9af6443
 wady.sa	da39a3ee
 waehr0-ez.myshopify.com	a9af6443
 waeldocuments.com	05a9bb9e
-waelscents.com	da39a3ee
 waergo.com.au	bb34c1bd
 waermebild24.com	05a9bb9e
 waermebildkamera-huber.ch	05a9bb9e
@@ -166261,7 +166252,6 @@ wahoo-industries.myshopify.com	a9af6443
 wahoos.com	05a9bb9e
 wahs.com.au	bb34c1bd
 waiakea-3.myshopify.com	a9af6443
-waidon.com	da39a3ee
 waiglobal.com	da39a3ee
 waihana.myshopify.com	a9af6443
 waikikidive.com	bb34c1bd
@@ -171881,7 +171871,6 @@ zuckerschmuck.com	a7746365
 zudio.com	a7746365
 zuegelzentrum.ch	05a9bb9e
 zuidunderwear.nl	05a9bb9e
-zuiki.it	4479a458
 zukibybellazanj.myshopify.com	a9af6443
 zukulearning.com	05a9bb9e
 zukunftsinstitut.de	4479a458

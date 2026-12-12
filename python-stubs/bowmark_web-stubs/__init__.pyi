@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: f479561e0a27ae8f25afb9f2a1af9fc53eec4a8707ac6b55c06bd317bd1001a5
+# Manifest version: ec9fce9ddbf6d470ce57abdacaa64560632aea08531f357410c471f0ee9808d9
 # 104 capabilities, 1161 providers, 7298 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -81832,6 +81832,8 @@ class Prv_reddit_getPost_post_u1_In(TypedDict):
     post: str
     sort: NotRequired[Literal["confidence"] | Literal["top"] | Literal["new"] | Literal["controversial"] | Literal["old"] | Literal["qa"]]
     limit: NotRequired[float]
+    after: NotRequired[str]
+    timeoutMs: NotRequired[float]
 
 class Prv_reddit_RedditThread_Out(TypedDict):
     post: Prv_reddit_RedditPost_Out
@@ -81839,6 +81841,7 @@ class Prv_reddit_RedditThread_Out(TypedDict):
     comments: list[Prv_reddit_RedditComment_Out]
     moreComments: Prv_reddit_RedditThread_Out_moreComments_u0_Out | None
     coverage: Prv_reddit_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_reddit_RedditComment_Out(TypedDict):
     id: str
@@ -155699,12 +155702,20 @@ class Prv_reddit(Protocol):
         one it replies to, with its score, author, body (plain text, as reddit renders it),
         depth and a permalink to that exact reply. `sort` is reddit's own comment sort (default
         confidence, i.e. Best); `limit` is how many comments to gather before stopping (default
-        100, max 500) — reddit serves a thread about 10 top-level branches at a time, so a big
-        `limit` on a big thread is several requests. A comment's `moreReplies.count` and the
-        thread's `moreComments.count` say how many replies are still folded; their `ids` are
-        empty, because this door names a folded branch by an opaque cursor rather than by
-        comment ids. A deleted author is `null`; `editedAt`, `stickied` and `distinguished` are
-        not on this door and read `null`/`false`. Throws when the thread does not exist.
+        100, max 500). It unfolds the thread ITSELF — every "load more" slice and every folded
+        reply branch, one paced request each — until `limit` or its own time budget (about 22 s;
+        pass your deadline as `timeoutMs` to move it). Whenever comments are left,
+        `coverage.nextCursor` is set: call `getPost({ post, after: coverage.nextCursor })` and
+        you get only the comments not yet returned (each root carries the `parentId` it hangs
+        under), until `nextCursor` is null. `coverage.stopReason`: "complete" (everything reddit
+        still serves; `available`, the post's own count, includes removed and deleted comments,
+        so complete can read below it), "limit", "source-cap" (the time budget), "source-failed"
+        (a slice reddit did not deliver, named in `warnings`; the cursor retries it). A
+        comment's `moreReplies.count` and the thread's `moreComments.count` say what is still
+        folded where the walk stopped; their `ids` are empty, because reddit names a folded
+        branch by an opaque cursor rather than by comment ids. A deleted author is `null`;
+        `editedAt`, `stickied` and `distinguished` are not on this door and read `null`/`false`.
+        Throws when the thread does not exist.
         """
 
     async def getSubredditPosts(self, input: str | Prv_reddit_getSubredditPosts_input_u1_In, /) -> Prv_reddit_RedditSubredditPostsResult_Out:
