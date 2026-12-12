@@ -511,12 +511,27 @@ if (state === "NY" && houseNumber) {
     const DEAD = /withdraw|denied|deni|expired|abandon|cancel|revok|surrender|closed/i;
     const atAddress = (res.rows ?? []).filter((r) => sameAddress(`${r.actual_address_of_premises ?? ""} ${r.city ?? ""}`, address) && !DEAD.test(String(r.status ?? "")));
     const mine = atAddress.filter((r) => sameName(r.dba ?? "", company) || sameName(r.legalname ?? "", company));
-    const rivals = atAddress.filter((r) => !mine.includes(r));
+    // A legal name often shares only the trade name's one distinctive word ("Sushi Nagi" is run by
+    // "Nagi Group Inc"): that is a possible same operator, never a previous tenant and never a match.
+    // Generic words, the street and town of the address itself ("Bedford Pub" vs "Bedford Ave Liquors"),
+    // plurals and ordinals never count: the shared word has to be the name's own.
+    const GENERIC = /^(group|holdings?|hospitality|enterprises?|ventures?|partners|associates|plus|nyc|new|york|brooklyn|queens|bronx|manhattan|harlem|bagel|burger|wing|chicken|noodle|ramen|dumpling|pizzeria|taqueria|trattoria|cocina|steakhouse|seafood|kosher|halal|gyro|hibachi|kebab|juice|smoothie|donut|lounge|tavern|bistro|cuisine|eatery|diner|house|garden|golden|royal|best|famous|original|fresh|little|corner|street|avenue|grand|lucky|dragon|china|peking|sichuan|szechuan|social|club|wine|spirits|villa|palace|kingdom|king|queen|star|spicy|sweet|shack|brick|oven|village|taste|mama|papa|asian|chinese|mexican|italian|indian|korean|japanese|caribbean|dominican|latina?|thai|hotel|station|\d+(st|nd|rd|th)?)$/;
+    const placeWords = new Set(words(`${address} ${town ?? ""}`));
+    const stem = (w) => (w.length > 4 && w.endsWith("s") ? w.slice(0, -1) : w);
+    const distinct = (s) => new Set(words(s).map(stem).filter((w) => w.length >= 4 && !GENERIC.test(w) && !BUSINESS_WORDS.test(w) && !placeWords.has(w) && !placeWords.has(`${w}s`)));
+    const ownWords = distinct(company);
+    const sharesWord = (r) => [...distinct(`${r.legalname ?? ""} ${r.dba ?? ""}`)].some((w) => ownWords.has(w));
+    const kin = atAddress.filter((r) => !mine.includes(r) && sharesWord(r));
+    const rivals = atAddress.filter((r) => !mine.includes(r) && !kin.includes(r));
     const src = (r) => `NY State Liquor Authority application ${r.application_id}`;
     if (mine.length) {
       const r = mine[0];
       step("new-york-liquor-application", "ok", `application ${r.application_id} (${r.status ?? "status not stated"}) for ${r.legalname ?? "an unnamed entity"} at this address: a pending opening, no person named`);
       others.push({ kind: "opening-signal", name: r.legalname ?? r.dba ?? company, title: "Liquor-license applicant (legal entity, not a person)", source: src(r), flags: ["application-not-proof-of-opening"] });
+    } else if (kin.length) {
+      const r = kin[0];
+      step("new-york-liquor-application", "possible-same-operator", `application ${r.application_id} for ${r.legalname || r.dba || "an unnamed entity"} at this address shares a distinctive word with this name: possibly the same operator's legal entity, not confirmed`);
+      others.push({ kind: "opening-signal", name: r.legalname || r.dba || "", title: "Liquor-license applicant at this address, possibly this business's legal entity", source: src(r), flags: ["application-not-proof-of-opening", "possible-same-operator", "name-not-confirmed"] });
     } else if (rivals.length) {
       step("new-york-liquor-application", "other-operator", `${rivals.length} pending application(s) at this address, none under this name: a possible previous or competing tenant`);
     } else step("new-york-liquor-application", "no-match", "no pending liquor application at this address");
