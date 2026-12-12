@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 168,854 sites, generated 2026-12-12.
+# Every website Bowmark covers and the functions it has: 168,860 sites, generated 2026-12-12.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1484,6 +1484,7 @@
 = 7c6275ed find_examples#f6f3b4f1 get_api_reference#d946d038 get_doc_page#5cfe58fd get_example#17245a33 get_model#d544b46a get_overview#b36d5f31 give_feedback#336e4db0 search_docs#dca6425a search_models#a709ca3b
 = 7c6a32dd getPricing searchProperties
 = 7c7dae2a yamm_get_account#6579a11e yamm_get_help_links#6579a11e yamm_get_mail_merge#2f0fce5f yamm_send_gmail_mail_merge#023df14e yamm_send_test_email#cd067d06
+= 7c8d9d7e datatool#2ede581b fetch#ef80795f get_croissant_record#affeeeac overview#5966bae8 overview_datasets#b25c3ba1 overview_files#b25c3ba1 search_datasets#04a99e7e
 = 7cab5a8b estimateFee estimatePayLaterPlan getCurrencyConversionQuote getFees getHelpArticle getPayPalMeProfile getPolicyDocument getServiceStatus searchHelp searchShoppingOffers
 = 7cea2c6f mcp_categories#99a82ecf mcp_get#6e66f24f mcp_search#7541f13d
 = 7ceba787 getDocPage listVersions searchDocs
@@ -50693,6 +50694,7 @@ amazinginteriorsnz.myshopify.com	a9af6443
 amazingnaturealpha.myshopify.com	a9af6443
 amazingover40.myshopify.com	a9af6443
 amazingtalker.co.uk	da39a3ee
+amazingtalker.com	da39a3ee
 amazingtalker.com.sg	da39a3ee
 amazingtalker.es	da39a3ee
 amazingthaistore.com	bb34c1bd
@@ -54012,6 +54014,7 @@ aspen-rustic-creations.myshopify.com	a9af6443
 aspenaesthetics.myshopify.com	a9af6443
 aspenandarlo.com	4479a458
 aspendosjewellerytr.myshopify.com	a9af6443
+aspeneast.com	da39a3ee
 aspenfurniturekenya.co.ke	bb34c1bd
 aspenlaser.myshopify.com	a9af6443
 aspenly.com	bb34c1bd
@@ -73715,6 +73718,7 @@ datastudios.org	685e74a3
 datatr.com	442d4228
 datatruck.io	685e74a3
 datavandals.myshopify.com	a9af6443
+dataverse.org	7c8d9d7e
 datavizproject.com	05a9bb9e
 datavox.ae	bb34c1bd
 datcravat.myshopify.com	a9af6443
@@ -104412,6 +104416,7 @@ kb-kingpin-books.myshopify.com	a9af6443
 kb-vintage-designs.myshopify.com	a9af6443
 kbazar24.com	bb34c1bd
 kbb.com	531206cf
+kbdb.be	da39a3ee
 kbdbodykits.com	05a9bb9e
 kbdd-international.myshopify.com	a9af6443
 kbdfans.com	4479a458
@@ -113740,7 +113745,6 @@ mamisiukas.lt	a9af6443
 mamitasche.myshopify.com	a9af6443
 mamma-lombardis-of-holbrook-inc-2.myshopify.com	a9af6443
 mamma-mia-beer-foods.myshopify.com	a9af6443
-mamma-shop.com	4479a458
 mammaconstoffashop.myshopify.com	a9af6443
 mammaly.de	a7746365
 mammamiacovers.com	a7746365
@@ -114717,6 +114721,7 @@ mashghal.myshopify.com	a9af6443
 mashghonline.ir	05a9bb9e
 mashimarho.com	da39a3ee
 mashini.cl	fc552df4
+mashkaot.co.il	da39a3ee
 mashkif.myshopify.com	a9af6443
 mashop.com	a7746365
 mashroostore.com	da39a3ee
@@ -125390,6 +125395,7 @@ odysseyhouseshop.myshopify.com	a9af6443
 odysseymusic.myshopify.com	a9af6443
 odysseytraining.com.au	bb34c1bd
 odyssia.in	4479a458
+oeamtc.at	da39a3ee
 oeh-jku-shop.myshopify.com	a9af6443
 oem-carstickers.com	bb34c1bd
 oemautosound.com	05a9bb9e
@@ -145464,6 +145470,7 @@ silbonshop.com	37007769
 silburycoins.co.uk	bb34c1bd
 silca.cc	37007769
 silencergarage.com	bb34c1bd
+silencershop.com	da39a3ee
 silencersonline.com	bb34c1bd
 silentchic.com	a7746365
 silentfury.myshopify.com	a9af6443

@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 168,854 sites, generated 2026-12-12.
+# Every website Bowmark covers: 168,860 sites, generated 2026-12-12.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -47684,6 +47684,7 @@ amazinginteriorsnz.myshopify.com	Amazing Interiors NZ	10
 amazingnaturealpha.myshopify.com	AmazingNature Alpha Shop	10
 amazingover40.myshopify.com	AmazingOver40	10
 amazingtalker.co.uk	amazingtalker.co.uk	1
+amazingtalker.com	amazingtalker.com	1
 amazingtalker.com.sg	amazingtalker.com.sg	1
 amazingtalker.es	amazingtalker.es	1
 amazingthaistore.com	Amazing Thai	6
@@ -51003,6 +51004,7 @@ aspen-rustic-creations.myshopify.com	Aspen Rustic Creations	10
 aspenaesthetics.myshopify.com	Aspen Aesthetics	10
 aspenandarlo.com	aspenandarlo.com	14
 aspendosjewellerytr.myshopify.com	ASPENDOS JEWELLERY	10
+aspeneast.com	aspeneast.com	1
 aspenfurniturekenya.co.ke	Aspen	6
 aspenlaser.myshopify.com	Aspen Laser, LLC	10
 aspenly.com	Aspenly	6
@@ -64119,7 +64121,7 @@ chaussuresfillion.ca	chaussuresfillion.ca	14
 chauvetprofessional.com	Chauvetprofessional	4
 chavagneschrader.com	EMPORIUM	6
 chavda.com	chavda.com	24
-chavesnamao.com.br	chavesnamao.com.br	3
+chavesnamao.com.br	chavesnamao.com.br	4
 chavezcenterstore.myshopify.com	La Paz Store	10
 chavifashion.com	Chavi Fashion	24
 chavis-performance.myshopify.com	Chavis Performance & Engineering	10
@@ -70706,6 +70708,7 @@ datastudios.org	datastudios.org	10
 datatr.com	datatr.com	1
 datatruck.io	datatruck.io	10
 datavandals.myshopify.com	Data Vandals	10
+dataverse.org	dataverse.org	7
 datavizproject.com	Datavizproject	4
 datavox.ae	DataVox Dubai - IT Solutions & Telephony	6
 datcravat.myshopify.com	datcravat	10
@@ -101403,6 +101406,7 @@ kb-kingpin-books.myshopify.com	Kingpin Books	10
 kb-vintage-designs.myshopify.com	KB Vintage Designs	10
 kbazar24.com	Kbazar	6
 kbb.com	Kelley Blue Book	1
+kbdb.be	kbdb.be	10
 kbdbodykits.com	Kbdbodykits	4
 kbdd-international.myshopify.com	KBDD International	10
 kbdfans.com	kbdfans.com	14
@@ -110731,7 +110735,6 @@ mamisiukas.lt	MAMISIUKAS.LT	10
 mamitasche.myshopify.com	MAMITASCHE	10
 mamma-lombardis-of-holbrook-inc-2.myshopify.com	Mamma Lombardi's	10
 mamma-mia-beer-foods.myshopify.com	Mamma Mia! 100% Natural Food Products	10
-mamma-shop.com	mamma-shop.com	14
 mammaconstoffashop.myshopify.com	mammaconstoffashop	10
 mammaly.de	mammaly	22
 mammamiacovers.com	Mamma Mia Covers	22
@@ -111708,6 +111711,7 @@ mashghal.myshopify.com	Mashghal Online Store	10
 mashghonline.ir	Mashghonline	4
 mashimarho.com	mashimarho.com	14
 mashini.cl	Mashini Chile	24
+mashkaot.co.il	mashkaot.co.il	14
 mashkif.myshopify.com	Mashkif- Rav Gershon Ribner	10
 mashop.com	mashop.com	22
 mashroostore.com	mashroostore.com	14
@@ -122381,6 +122385,7 @@ odysseyhouseshop.myshopify.com	theodysseyhouseshop	10
 odysseymusic.myshopify.com	Odyssey Music	10
 odysseytraining.com.au	Odyssey Training	6
 odyssia.in	odyssia.in	14
+oeamtc.at	oeamtc.at	1
 oeh-jku-shop.myshopify.com	ÖH JKU Shop	10
 oem-carstickers.com	OEM+	6
 oemautosound.com	Oemautosound	4
@@ -142455,6 +142460,7 @@ silbonshop.com	silbonshop.com	16
 silburycoins.co.uk	Silbury Coins	6
 silca.cc	silca.cc	16
 silencergarage.com	Silencer Garage	6
+silencershop.com	silencershop.com	1
 silencersonline.com	Silencers Online	6
 silentchic.com	silentchic.com	22
 silentfury.myshopify.com	SILENT FURY	10
