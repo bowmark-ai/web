@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 907e64f6f91a357425fa8e18de0039e8347d2e971b619acc13871e9dead33875
+// Manifest version: 775a9f159164986601475677f4c32828e6317d41794136d0673a988fc2983150
 // 104 capabilities, 1161 providers, 7327 typed functions, 20 refused.
 // 150,606 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -44589,6 +44589,7 @@ interface data_cityofchicagoDataset {
 interface data_cityofchicagoSearchResult {
   total: number | null;
   datasets: data_cityofchicagoDataset[];
+  coverage: ListCoverage; // how much of the catalog's matches this page is; pass `coverage.nextCursor` back as `after` for the next page (null at the end)
 }
 
 interface data_cityofchicagoColumn {
@@ -44616,12 +44617,14 @@ interface data_cityofchicagoQueryResult {
   datasetId: string;
   rows: Record<string, unknown>[]; // keys are column fieldNames (or $select aliases); every value is a string
   soql: Record<string, string>; // the SoQL clauses that ran
+  coverage: ListCoverage; // whether the query has more rows past `limit`: `limit` with `nextCursor` (pass it back as `after`, keep the same `order`) or `complete` with none. The table states no total, so `available` is null
 }
 
 interface SearchDatasetsArgs {
   query: string; // words to search for, e.g. "food inspections"
   limit?: number; // default 10, max 50
   offset?: number;
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged (wins over `offset`)
 }
 
 interface GetDatasetArgs {
@@ -44638,6 +44641,16 @@ interface QueryDatasetArgs {
   filters?: Record<string, string | number>; // exact-match filters on column fieldNames, e.g. { zip: "60614" }
   limit?: number; // default 25, max 5000
   offset?: number;
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged (wins over `offset`)
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -44843,6 +44856,7 @@ interface data_ny_govDataset {
 interface data_ny_govSearchResult {
   total: number | null;
   datasets: data_ny_govDataset[];
+  coverage: ListCoverage; // how much of the catalog's matches this page is; pass `coverage.nextCursor` back as `after` for the next page (null at the end)
 }
 
 interface data_ny_govColumn {
@@ -44870,12 +44884,14 @@ interface data_ny_govQueryResult {
   datasetId: string;
   rows: Record<string, unknown>[]; // keys are column fieldNames (or $select aliases); every value is a string
   soql: Record<string, string>; // the SoQL clauses that ran
+  coverage: ListCoverage; // whether the query has more rows past `limit`: `limit` with `nextCursor` (pass it back as `after`, keep the same `order`) or `complete` with none. The table states no total, so `available` is null
 }
 
 interface SearchDatasetsArgs {
   query: string; // words to search for, e.g. "corporations"
   limit?: number; // default 10, max 50
   offset?: number;
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged (wins over `offset`)
 }
 
 interface GetDatasetArgs {
@@ -44892,6 +44908,16 @@ interface QueryDatasetArgs {
   filters?: Record<string, string | number>; // exact-match filters on column fieldNames, e.g. { zip: "60614" }
   limit?: number; // default 25, max 5000
   offset?: number;
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged (wins over `offset`)
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -44940,6 +44966,7 @@ interface data_pa_govDataset {
 interface data_pa_govSearchResult {
   total: number | null;
   datasets: data_pa_govDataset[];
+  coverage: ListCoverage; // how much of the catalog's matches this page is; pass `coverage.nextCursor` back as `after` for the next page (null at the end)
 }
 
 interface data_pa_govColumn {
@@ -44967,12 +44994,14 @@ interface data_pa_govQueryResult {
   datasetId: string;
   rows: Record<string, unknown>[]; // keys are column fieldNames (or $select aliases); every value is a string
   soql: Record<string, string>; // the SoQL clauses that ran
+  coverage: ListCoverage; // whether the query has more rows past `limit`: `limit` with `nextCursor` (pass it back as `after`, keep the same `order`) or `complete` with none. The table states no total, so `available` is null
 }
 
 interface SearchDatasetsArgs {
   query: string; // words to search for, e.g. "business registrations"
   limit?: number; // default 10, max 50
   offset?: number;
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged (wins over `offset`)
 }
 
 interface GetDatasetArgs {
@@ -44989,6 +45018,16 @@ interface QueryDatasetArgs {
   filters?: Record<string, string | number>; // exact-match filters on column fieldNames, e.g. { zip: "60614" }
   limit?: number; // default 25, max 5000
   offset?: number;
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged (wins over `offset`)
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**

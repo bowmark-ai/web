@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 907e64f6f91a357425fa8e18de0039e8347d2e971b619acc13871e9dead33875
+// Manifest version: 775a9f159164986601475677f4c32828e6317d41794136d0673a988fc2983150
 // 7299 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "907e64f6f91a357425fa8e18de0039e8347d2e971b619acc13871e9dead33875",
+  "version": "775a9f159164986601475677f4c32828e6317d41794136d0673a988fc2983150",
   "units": {
     "address_validation": {
       "defs": {
@@ -59784,6 +59784,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -59808,6 +59815,13 @@ export const VALIDATORS: ValidatorTable = {
               "name": "offset",
               "schema": {
                 "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
               },
               "optional": true
             }
@@ -59863,9 +59877,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchDatasets": "352bc0e80e3e46f0",
-        "getDataset": "cde9aebafa098628",
-        "queryDataset": "a8e28d7060d722d0"
+        "searchDatasets": "c61560a017607221",
+        "getDataset": "95b5af002e6e1efb",
+        "queryDataset": "62586564559057ee"
       }
     },
     "providers.data_cms": {
@@ -60256,6 +60270,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -60280,6 +60301,13 @@ export const VALIDATORS: ValidatorTable = {
               "name": "offset",
               "schema": {
                 "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
               },
               "optional": true
             }
@@ -60335,9 +60363,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchDatasets": "6ca3c4e738c9abea",
-        "getDataset": "9fd8ceee92847cfe",
-        "queryDataset": "13625e426c579e4a"
+        "searchDatasets": "90b01656d075fa0b",
+        "getDataset": "61ab5e99cc50f4ff",
+        "queryDataset": "4943bfd3d974c4f6"
       }
     },
     "providers.data_pa_gov": {
@@ -60430,6 +60458,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -60454,6 +60489,13 @@ export const VALIDATORS: ValidatorTable = {
               "name": "offset",
               "schema": {
                 "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
               },
               "optional": true
             }
@@ -60509,9 +60551,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchDatasets": "5dfe7bb629ac5a8d",
-        "getDataset": "2db4b9f95495ecf0",
-        "queryDataset": "9a238c014ed4488e"
+        "searchDatasets": "bdaf4fafa7f5e203",
+        "getDataset": "177f267f5481b736",
+        "queryDataset": "808d1e6311c8235d"
       }
     },
     "providers.datalix": {

@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 907e64f6f91a357425fa8e18de0039e8347d2e971b619acc13871e9dead33875
+# Manifest version: 775a9f159164986601475677f4c32828e6317d41794136d0673a988fc2983150
 # 104 capabilities, 1161 providers, 7299 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -28637,10 +28637,12 @@ class Prv_data_cityofchicago_SearchDatasetsArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
     offset: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_data_cityofchicago_data_cityofchicagoSearchResult_Out(TypedDict):
     total: float | None
     datasets: list[Prv_data_cityofchicago_data_cityofchicagoDataset_Out]
+    coverage: Prv_data_cityofchicago_ListCoverage_Out
 
 class Prv_data_cityofchicago_data_cityofchicagoDataset_Out(TypedDict):
     id: str
@@ -28652,6 +28654,14 @@ class Prv_data_cityofchicago_data_cityofchicagoDataset_Out(TypedDict):
     dataUpdatedAt: str | None
     columnNames: list[str]
     url: str
+
+class Prv_data_cityofchicago_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_data_cityofchicago_GetDatasetArgs_In(TypedDict):
     datasetId: str
@@ -28685,11 +28695,13 @@ class Prv_data_cityofchicago_QueryDatasetArgs_In(TypedDict):
     filters: NotRequired[Mapping[str, str | float]]
     limit: NotRequired[float]
     offset: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_data_cityofchicago_data_cityofchicagoQueryResult_Out(TypedDict):
     datasetId: str
     rows: list[Mapping[str, Any]]
     soql: Mapping[str, str]
+    coverage: Prv_data_cityofchicago_ListCoverage_Out
 
 class Prv_data_cms_SearchDatasetsArgs_In(TypedDict):
     query: str
@@ -28795,10 +28807,12 @@ class Prv_data_ny_gov_SearchDatasetsArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
     offset: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_data_ny_gov_data_ny_govSearchResult_Out(TypedDict):
     total: float | None
     datasets: list[Prv_data_ny_gov_data_ny_govDataset_Out]
+    coverage: Prv_data_ny_gov_ListCoverage_Out
 
 class Prv_data_ny_gov_data_ny_govDataset_Out(TypedDict):
     id: str
@@ -28810,6 +28824,14 @@ class Prv_data_ny_gov_data_ny_govDataset_Out(TypedDict):
     dataUpdatedAt: str | None
     columnNames: list[str]
     url: str
+
+class Prv_data_ny_gov_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_data_ny_gov_GetDatasetArgs_In(TypedDict):
     datasetId: str
@@ -28843,20 +28865,24 @@ class Prv_data_ny_gov_QueryDatasetArgs_In(TypedDict):
     filters: NotRequired[Mapping[str, str | float]]
     limit: NotRequired[float]
     offset: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_data_ny_gov_data_ny_govQueryResult_Out(TypedDict):
     datasetId: str
     rows: list[Mapping[str, Any]]
     soql: Mapping[str, str]
+    coverage: Prv_data_ny_gov_ListCoverage_Out
 
 class Prv_data_pa_gov_SearchDatasetsArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
     offset: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_data_pa_gov_data_pa_govSearchResult_Out(TypedDict):
     total: float | None
     datasets: list[Prv_data_pa_gov_data_pa_govDataset_Out]
+    coverage: Prv_data_pa_gov_ListCoverage_Out
 
 class Prv_data_pa_gov_data_pa_govDataset_Out(TypedDict):
     id: str
@@ -28868,6 +28894,14 @@ class Prv_data_pa_gov_data_pa_govDataset_Out(TypedDict):
     dataUpdatedAt: str | None
     columnNames: list[str]
     url: str
+
+class Prv_data_pa_gov_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_data_pa_gov_GetDatasetArgs_In(TypedDict):
     datasetId: str
@@ -28901,11 +28935,13 @@ class Prv_data_pa_gov_QueryDatasetArgs_In(TypedDict):
     filters: NotRequired[Mapping[str, str | float]]
     limit: NotRequired[float]
     offset: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_data_pa_gov_data_pa_govQueryResult_Out(TypedDict):
     datasetId: str
     rows: list[Mapping[str, Any]]
     soql: Mapping[str, str]
+    coverage: Prv_data_pa_gov_ListCoverage_Out
 
 class Prv_datalix_datalixProduct_Out(TypedDict):
     slug: str
