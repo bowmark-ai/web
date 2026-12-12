@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 735499333144bed3ee799ffb6d1dd31b5e9ce8bda5d4997144d63838875c04fd
+// Manifest version: 05e3f02c6d5a6dc94056db66535dd95413cfddfd43b81c1fdd677dafab887665
 // 104 capabilities, 1159 providers, 7318 typed functions, 20 refused.
 // 150,606 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -745,6 +745,7 @@ interface businessBasics {
   phone: string | null;
   address: string | null;
   linkedin: string | null;
+  googleListing: string | null;
   social: businessSocialLink[];
 }
 

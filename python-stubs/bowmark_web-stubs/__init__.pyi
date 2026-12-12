@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 735499333144bed3ee799ffb6d1dd31b5e9ce8bda5d4997144d63838875c04fd
+# Manifest version: 05e3f02c6d5a6dc94056db66535dd95413cfddfd43b81c1fdd677dafab887665
 # 104 capabilities, 1159 providers, 7290 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -649,6 +649,7 @@ class Cap_business_businessBasics_Out(TypedDict):
     phone: str | None
     address: str | None
     linkedin: str | None
+    googleListing: str | None
     social: list[Cap_business_businessSocialLink_Out]
 
 class Cap_business_businessSocialLink_Out(TypedDict):
