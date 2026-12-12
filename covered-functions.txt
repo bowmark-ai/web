@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 169,372 sites, generated 2026-12-12.
+# Every website Bowmark covers and the functions it has: 169,362 sites, generated 2026-12-12.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -121633,7 +121633,6 @@ n0vpvq-jb.myshopify.com	a9af6443
 n0ypgg-0z.myshopify.com	a9af6443
 n1aryt-9q.myshopify.com	a9af6443
 n1gallery.com	bb34c1bd
-n1glovesbrasil.com.br	8b50d914
 n1o1.com	da39a3ee
 n1wireless.co	bb34c1bd
 n2-us.myshopify.com	a9af6443
@@ -124237,12 +124236,10 @@ nooranishop.com	05a9bb9e
 nooranisurgical.com	bb34c1bd
 noorapparel.com	bb34c1bd
 noorbahar.com	a7746365
-noorchikankari.in	4479a458
 noordennen.myshopify.com	a9af6443
 noorderlicht-platform-voor-fotografie.myshopify.com	a9af6443
 noordpiersurfshop.nl	a9af6443
 nooreiran.com	dc09049d
-nooreujala.com	4479a458
 noorgifts.nl	a9af6443
 nooriiya.boutique	a9af6443
 noorimotor.com	05a9bb9e
@@ -124268,7 +124265,6 @@ norahs-khan-wisee-shop.myshopify.com	a9af6443
 noralighting.com	05a9bb9e
 noralina-freedom-designs.myshopify.com	a9af6443
 noralouartaporter.com	bb34c1bd
-noraluca-praha.cz	8b50d914
 noramurphycountryhouse.com	bb34c1bd
 noranorah-farm.myshopify.com	a9af6443
 noraphoenix.com	bb34c1bd
@@ -124389,7 +124385,6 @@ norsemaison.com	a7746365
 norseorganics.co	a7746365
 norseprojects.com	da39a3ee
 nortechnutrition.com	bb34c1bd
-nortemoda.pt	4479a458
 norterefrigeracao.com.br	f3d439c4
 north-5th-brewing-co-2.myshopify.com	a9af6443
 north-alpine.com	fc552df4
@@ -124447,7 +124442,6 @@ northernboutiquemt.myshopify.com	a9af6443
 northernbrewer.com	a7746365
 northernceramicsociety.org	bb34c1bd
 northerngiftswholesale.myshopify.com	a9af6443
-northerngymequipment.com	4479a458
 northernism.myshopify.com	a9af6443
 northernknife.com	61e64875
 northernlightsgreensupply.com	bb34c1bd
@@ -124539,7 +124533,6 @@ nostalgic-neutral.myshopify.com	61e64875
 nostalgicmediastore.myshopify.com	a9af6443
 nostic-cards.nl	fc552df4
 nostra.trade	05a9bb9e
-nostrumfashion.com	8b50d914
 nosugarshop.ro	357f4ac8
 not-just-quiltz.myshopify.com	a9af6443
 not-me.com.br	da39a3ee
@@ -124560,7 +124553,6 @@ notbranded.nl	da39a3ee
 notch.io	da39a3ee
 notcot.com	da39a3ee
 notdmerch.myshopify.com	a9af6443
-notdrones.com	4479a458
 notebookspro.ar	05a9bb9e
 noted-paperie-invitation-coordination.myshopify.com	a9af6443
 notedaromas.com	a7746365
@@ -124577,7 +124569,6 @@ nothing-for-granite-3.myshopify.com	a9af6443
 nothing.tech	134ddf07
 nothingbutcanna.net	4479a458
 nothingbutstyle.com	a7746365
-nothingnaughty.kiwi.nz	37007769
 nothingnessfer.myshopify.com	a9af6443
 nothingprojector.com	61e64875
 nothosaur.com	b1550f0a
@@ -124614,7 +124605,7 @@ nottinghamjanitorialsupplies.co.uk	bb34c1bd
 nottyboy.com	bb34c1bd
 nottyboy.in	bb34c1bd
 notubes.com	da39a3ee
-notyetbyus.in	b1550f0a
+notyetbyus.in	a9af6443
 notyouraverageprofessional.com	bb34c1bd
 notyourmothers.com	a9af6443
 nouecosmeticos.com.br	fc552df4
@@ -124647,7 +124638,6 @@ novaalab.com	61e64875
 novacentrix.com	05a9bb9e
 novaceramics.co	61e64875
 novacia.com.ua	afaedee9
-novaclubmx.com	4479a458
 novacustom.com	05a9bb9e
 novaekonomija.rs	05a9bb9e
 novaera.com.br	61e64875
@@ -124656,7 +124646,6 @@ novaestanco.com	05a9bb9e
 novaetools.myshopify.com	a9af6443
 novafarmawimer.pe	05a9bb9e
 novafurnituregallery.com	da39a3ee
-novage.store	4479a458
 novaimports.in	a7746365
 novak-aluminum.myshopify.com	a9af6443
 novalabgroup.in	bb34c1bd
@@ -151759,6 +151748,7 @@ sundays-company.com	e7b8b954
 sundayscaries.com	a7746365
 sundaysociety.myshopify.com	a9af6443
 sundayswagger.com	fc552df4
+sundbergamerica.com	da39a3ee
 sundek.it	61e64875
 sundi3d.com	05a9bb9e
 sundogpublishingstore.myshopify.com	a9af6443

@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 169,372 sites, generated 2026-12-12.
+# Every website Bowmark covers: 169,362 sites, generated 2026-12-12.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -118625,7 +118625,6 @@ n0vpvq-jb.myshopify.com	Buckshot Cycles	10
 n0ypgg-0z.myshopify.com	Catherine Sullivan Design	10
 n1aryt-9q.myshopify.com	Macu Barreto	10
 n1gallery.com	N1Gallery	6
-n1glovesbrasil.com.br	n1glovesbrasil.com.br	1
 n1o1.com	n1o1.com	14
 n1wireless.co	N1 Wireless	6
 n2-us.myshopify.com	Project:N2 US Store	10
@@ -121229,12 +121228,10 @@ nooranishop.com	Nooranishop	4
 nooranisurgical.com	Noorani Surgical Pvt Ltd	6
 noorapparel.com	Noor Apparel	6
 noorbahar.com	Noor Bahar	22
-noorchikankari.in	noorchikankari.in	14
 noordennen.myshopify.com	Noordennen Speelgoed	10
 noorderlicht-platform-voor-fotografie.myshopify.com	Noorderlicht	10
 noordpiersurfshop.nl	noordpiersurfshop.nl	10
 nooreiran.com	nooreiran.com	8
-nooreujala.com	nooreujala.com	14
 noorgifts.nl	Noorgifts.nl	10
 nooriiya.boutique	Nooriiya.Boutique	10
 noorimotor.com	Noorimotor	4
@@ -121260,7 +121257,6 @@ norahs-khan-wisee-shop.myshopify.com	Norahs Khan WISEE SHOP	10
 noralighting.com	Noralighting	4
 noralina-freedom-designs.myshopify.com	Noralina Freedom Designs	10
 noralouartaporter.com	Designer Upcycled Jewellery / NoraLou Art-à-porter / Exclusive Upcycled Costume 	6
-noraluca-praha.cz	noraluca-praha.cz	1
 noramurphycountryhouse.com	Nora Murphy Country House	6
 noranorah-farm.myshopify.com	Noranorah Farm & Winery Onlineshop	10
 noraphoenix.com	Nora Phoenix	6
@@ -121381,7 +121377,6 @@ norsemaison.com	Norsemaison	22
 norseorganics.co	Norse Organics	22
 norseprojects.com	norseprojects.com	16
 nortechnutrition.com	Nortech Nutrition	6
-nortemoda.pt	nortemoda.pt	14
 norterefrigeracao.com.br	norterefrigeracao.com.br	5
 north-5th-brewing-co-2.myshopify.com	North 5th Brewing Co	10
 north-alpine.com	NORTH ALPINE	22
@@ -121439,7 +121434,6 @@ northernboutiquemt.myshopify.com	Northern Boutique	10
 northernbrewer.com	Northern Brewer	22
 northernceramicsociety.org	Northern Ceramic Society	6
 northerngiftswholesale.myshopify.com	northerngiftswholesale	10
-northerngymequipment.com	northerngymequipment.com	14
 northernism.myshopify.com	Northernism	10
 northernknife.com	NorthernKnife	22
 northernlightsgreensupply.com	Northern Lights Green Supply	6
@@ -121531,7 +121525,6 @@ nostalgic-neutral.myshopify.com	Nostalgic Neutral	8
 nostalgicmediastore.myshopify.com	Nostalgic Media	10
 nostic-cards.nl	Nostic Cards	22
 nostra.trade	Nostra	4
-nostrumfashion.com	nostrumfashion.com	1
 nosugarshop.ro	nosugarshop.ro	1
 not-just-quiltz.myshopify.com	NotJustQuiltz	10
 not-me.com.br	not-me.com.br	8
@@ -121552,7 +121545,6 @@ notbranded.nl	notbranded.nl	16
 notch.io	notch.io	14
 notcot.com	notcot.com	10
 notdmerch.myshopify.com	NOTD Merch	10
-notdrones.com	notdrones.com	14
 notebookspro.ar	Notebookspro	4
 noted-paperie-invitation-coordination.myshopify.com	Noted Paperie & Invitation Coordination	10
 notedaromas.com	Noted Aromas	22
@@ -121569,7 +121561,6 @@ nothing-for-granite-3.myshopify.com	Nothing for Granite	10
 nothing.tech	Nothing	26
 nothingbutcanna.net	nothingbutcanna.net	14
 nothingbutstyle.com	Nothingbutstyle	9
-nothingnaughty.kiwi.nz	nothingnaughty.kiwi.nz	16
 nothingnessfer.myshopify.com	NOTHINGNESS	10
 nothingprojector.com	Nothingprojector	22
 nothosaur.com	Nothosaur Toys	24
@@ -121606,7 +121597,7 @@ nottinghamjanitorialsupplies.co.uk	Nottingham Janitorial Supplies	6
 nottyboy.com	NottyBoy®	6
 nottyboy.in	NottyBoy	6
 notubes.com	notubes.com	16
-notyetbyus.in	notyetbyus	24
+notyetbyus.in	notyetbyus	10
 notyouraverageprofessional.com	NotYourAverageProfessional	6
 notyourmothers.com	Not Your Mothers Haircare	24
 nouecosmeticos.com.br	Nouê Cosméticos	22
@@ -121639,7 +121630,6 @@ novaalab.com	NovaaLab	22
 novacentrix.com	Novacentrix	4
 novaceramics.co	Nova Ceramics	22
 novacia.com.ua	Novacia	24
-novaclubmx.com	novaclubmx.com	14
 novacustom.com	Novacustom	4
 novaekonomija.rs	Novaekonomija	4
 novaera.com.br	Nova Era Cosméticos	9
@@ -121648,7 +121638,6 @@ novaestanco.com	Novaestanco	4
 novaetools.myshopify.com	NovaeTools	10
 novafarmawimer.pe	Novafarmawimer	4
 novafurnituregallery.com	novafurnituregallery.com	14
-novage.store	novage.store	14
 novaimports.in	Nova Imports	9
 novak-aluminum.myshopify.com	Novak Aluminum	10
 novalabgroup.in	Novalab Healthcare Pvt Ltd	6
@@ -148751,6 +148740,7 @@ sundays-company.com	Sundays Company US	24
 sundayscaries.com	Sunday Scaries	22
 sundaysociety.myshopify.com	SUNDAY SOCIETY	10
 sundayswagger.com	Sunday Swagger	22
+sundbergamerica.com	sundbergamerica.com	1
 sundek.it	SUNDEK	22
 sundi3d.com	Sundi3d	4
 sundogpublishingstore.myshopify.com	Sundog Publishing LLC	10
