@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 0994a62453514879a9bfa016a1f3a15683824ca5c110885e19f203ff132d2803
-// 104 capabilities, 1159 providers, 7320 typed functions, 20 refused.
+// Manifest version: cb3f64e7b46c9a91b91eb88270873e1c330f543019d5fb959e3a4241b63934c8
+// 104 capabilities, 1159 providers, 7321 typed functions, 20 refused.
 // 150,606 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -167115,6 +167115,17 @@ interface XfinityDeals {
   total: number;
 }
 
+interface XfinityTvAddOn {
+  name: string;
+  featuredShows: string | null;
+  url: string;
+}
+
+interface XfinityTvAddOns {
+  addOns: XfinityTvAddOn[];
+  total: number;
+}
+
 interface XfinityInternetPlan {
   speed: string;
   tagline: string | null;
@@ -167195,6 +167206,13 @@ interface XfinityDevices {
      * returned.
      */
     listDeals(): Promise<XfinityDeals>;
+
+    /**
+     * Lists the premium TV channels Xfinity sells as add-ons (HBO Max, STARZ, Paramount+ with
+     * SHOWTIME, CINEMAX, THE MOVIE CHANNEL, MGM+) with featured shows and the channel's page. The
+     * site shows no monthly price on that page.
+     */
+    listTvAddOns(): Promise<XfinityTvAddOns>;
 
     /**
      * Lists Xfinity Internet speed tiers (300 Mbps, 500 Mbps, 1 Gig) with the monthly price and

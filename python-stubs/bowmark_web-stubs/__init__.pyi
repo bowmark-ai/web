@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 0994a62453514879a9bfa016a1f3a15683824ca5c110885e19f203ff132d2803
-# 104 capabilities, 1159 providers, 7292 typed functions, 20 refused.
+# Manifest version: cb3f64e7b46c9a91b91eb88270873e1c330f543019d5fb959e3a4241b63934c8
+# 104 capabilities, 1159 providers, 7293 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -111392,6 +111392,15 @@ class Prv_xfinity_XfinityDeal_Out(TypedDict):
     offer: str
     terms: str | None
 
+class Prv_xfinity_XfinityTvAddOns_Out(TypedDict):
+    addOns: list[Prv_xfinity_XfinityTvAddOn_Out]
+    total: float
+
+class Prv_xfinity_XfinityTvAddOn_Out(TypedDict):
+    name: str
+    featuredShows: str | None
+    url: str
+
 class Prv_xfinity_XfinityInternetPlans_Out(TypedDict):
     plans: list[Prv_xfinity_XfinityInternetPlan_Out]
     total: float
@@ -169525,6 +169534,12 @@ class Prv_xfinity(Protocol):
         """Lists the current offers on Xfinity's deals page (internet, mobile, devices, TV) with
         each offer's headline and its conditions. Only cards that state a price or reduction are
         returned.
+        """
+
+    async def listTvAddOns(self, /) -> Prv_xfinity_XfinityTvAddOns_Out:
+        """Lists the premium TV channels Xfinity sells as add-ons (HBO Max, STARZ, Paramount+ with
+        SHOWTIME, CINEMAX, THE MOVIE CHANNEL, MGM+) with featured shows and the channel's page.
+        The site shows no monthly price on that page.
         """
 
     async def listInternetPlans(self, /) -> Prv_xfinity_XfinityInternetPlans_Out:

@@ -1,5 +1,5 @@
 {
-  "version": "0994a62453514879a9bfa016a1f3a15683824ca5c110885e19f203ff132d2803",
+  "version": "cb3f64e7b46c9a91b91eb88270873e1c330f543019d5fb959e3a4241b63934c8",
   "units": {
     "address_validation": {
       "defs": {
@@ -241612,6 +241612,7 @@
           }
         ],
         "listDeals": [],
+        "listTvAddOns": [],
         "listInternetPlans": [],
         "listMobilePlans": [],
         "getInternationalCallingRates": [
@@ -241652,13 +241653,14 @@
         ]
       },
       "digests": {
-        "checkServiceAvailability": "31786c2d2017ea49",
-        "searchDevices": "5c01544895e21de2",
-        "listDeals": "0be1f4b130f77b13",
-        "listInternetPlans": "b3bf108c324984d1",
-        "listMobilePlans": "073718cea727a3d2",
-        "getInternationalCallingRates": "b4842708e582e90e",
-        "getMobileRoamingRates": "4a68cfc853802281"
+        "checkServiceAvailability": "afe2b7a294261609",
+        "searchDevices": "643d7a0e7c8f318a",
+        "listDeals": "8bbb5bf398f6f117",
+        "listTvAddOns": "a6b9f13032d6e5e6",
+        "listInternetPlans": "710196995178b0ce",
+        "listMobilePlans": "d7b3f7d2927e42fe",
+        "getInternationalCallingRates": "c48167bb57e88c60",
+        "getMobileRoamingRates": "3c4bc9f02362b45c"
       }
     },
     "providers.xola": {
