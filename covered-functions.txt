@@ -73140,6 +73140,7 @@ dailymedstore.com	bb34c1bd
 dailymotion.com	68d163a8
 dailynews.com	da39a3ee
 dailypaperclothing.com	e7b8b954
+dailypress.com	da39a3ee
 dailyproper.myshopify.com	a9af6443
 dailysale.com	4479a458
 dailyshoppers.co.in	bb34c1bd
@@ -74443,7 +74444,6 @@ defcon-toronto.myshopify.com	a9af6443
 defconairsoft.co.uk	bb34c1bd
 defeat-cancer.myshopify.com	a9af6443
 defencedirecteducation.com	05a9bb9e
-defender-usa.com	4479a458
 defendernetwork.com	05a9bb9e
 defenderparts.co	bb34c1bd
 defendershield.com	da39a3ee
@@ -141741,7 +141741,6 @@ savoiekoi.myshopify.com	a9af6443
 savoiesport.com	bb34c1bd
 savoldellibike.com	61e64875
 savon-de-marseille.ca	bb34c1bd
-savon-de-marseille.com	37007769
 savonas-bohemian-boutique.myshopify.com	a9af6443
 savondescantons.com	bb34c1bd
 savonneriedelachapelle.com	bb34c1bd
@@ -150961,6 +150960,7 @@ studs.com	e7b8b954
 studsociety.nl	da39a3ee
 studweldprod.com	bb34c1bd
 studyallknight.com	bb34c1bd
+studycairns.com.au	da39a3ee
 studyingcore.com	bb34c1bd
 studyingneverstops.myshopify.com	a9af6443
 studymedsmart.com	05a9bb9e

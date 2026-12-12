@@ -70130,6 +70130,7 @@ dailymedstore.com	DailyMedStore	6
 dailymotion.com	Dailymotion	37
 dailynews.com	dailynews.com	1
 dailypaperclothing.com	Daily Paper Worldwide	24
+dailypress.com	dailypress.com	1
 dailyproper.myshopify.com	Daily Proper	10
 dailysale.com	dailysale.com	14
 dailyshoppers.co.in	Daily Shoppers	6
@@ -71433,7 +71434,6 @@ defcon-toronto.myshopify.com	DEFCON Toronto	10
 defconairsoft.co.uk	Defcon Airsoft	6
 defeat-cancer.myshopify.com	DeFeat Cancer	10
 defencedirecteducation.com	Defencedirecteducation	4
-defender-usa.com	defender-usa.com	14
 defendernetwork.com	Defendernetwork	4
 defenderparts.co	DefenderParts.net	6
 defendershield.com	defendershield.com	14
@@ -138731,7 +138731,6 @@ savoiekoi.myshopify.com	Savoie koi	10
 savoiesport.com	SAVOIE SPORT	6
 savoldellibike.com	Savoldellibike E-Commerce Bike Shop	22
 savon-de-marseille.ca	Boutique Au savon de Marseille	6
-savon-de-marseille.com	savon-de-marseille.com	16
 savonas-bohemian-boutique.myshopify.com	Savona's Bohemian Boutique	10
 savondescantons.com	Savon des Cantons	6
 savonneriedelachapelle.com	La Savonnerie de la Chapelle	6
@@ -147951,6 +147950,7 @@ studs.com	Studs	24
 studsociety.nl	studsociety.nl	16
 studweldprod.com	Stud Welding Products	6
 studyallknight.com	Study All Knight	6
+studycairns.com.au	studycairns.com.au	10
 studyingcore.com	StudyingCore Network	6
 studyingneverstops.myshopify.com	studyingneverstops	10
 studymedsmart.com	Studymedsmart	4

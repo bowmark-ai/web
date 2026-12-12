@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 52c21f6027ca82c197405c2dd82ab4c97b2a9f0cf046649143f0e61e85330f55
+// Manifest version: 2e39b1124aed7c6ba970037e81f09e6867e4fb862ca5770d249de71b70434fc8
 // 104 capabilities, 1161 providers, 7326 typed functions, 20 refused.
 // 150,606 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -153832,11 +153832,12 @@ interface TrustpilotCompany {
   countryCode: string | null;
   recentReviews: TrustpilotReview[];
   warnings: string[];
-  coverage: ListCoverage; // how much of the company's reviews came back: `available` is Trustpilot's own count; the first page only, so `nextCursor` is null
+  coverage: ListCoverage; // how much of the company's reviews came back: `available` is Trustpilot's own count; `nextCursor` is the next page (pass it as `after`) while trustpilot.com serves one without a login, pages 1-10 (~200 reviews); past that it is null with stopReason `source-cap`
 }
 
 interface TrustpilotGetCompanyArgs {
   domain: string;
+  after?: string;
 }
 
 interface ListCoverage {
@@ -153858,10 +153859,12 @@ interface ListCoverage {
      * Trustpilot reviews and rating for a company, by its website domain (`{ domain: "acadium.com"
      * }` — a full website url or a trustpilot.com/review/<domain> url also works). Returns the
      * TrustScore (out of 5), star rating, total review count, reviews in the last 12 months, the
-     * 1-5 star breakdown, category, whether the profile is claimed, and the latest reviews on the
-     * first page, each with its own Trustpilot review id and url and the company's reply.
-     * `warnings` says how many came back of the total, and `coverage` says the same as fields
-     * (returned, available, partial, stopReason).
+     * 1-5 star breakdown, category, whether the profile is claimed, and one page of reviews (~20,
+     * newest first), each with its own Trustpilot review id and url and the company's reply. For
+     * more, pass `coverage.nextCursor` back as `after` (`{ domain, after }`): trustpilot.com
+     * serves pages 1-10 (~200 reviews) without a login. `warnings` says how many came back of the
+     * total, and `coverage` says the same as fields (returned, available, partial, stopReason,
+     * nextCursor).
      */
     getCompany(args: TrustpilotGetCompanyArgs | string): Promise<TrustpilotCompany>;
   }

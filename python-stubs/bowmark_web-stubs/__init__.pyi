@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 52c21f6027ca82c197405c2dd82ab4c97b2a9f0cf046649143f0e61e85330f55
+# Manifest version: 2e39b1124aed7c6ba970037e81f09e6867e4fb862ca5770d249de71b70434fc8
 # 104 capabilities, 1161 providers, 7298 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -102232,6 +102232,7 @@ class Prv_trueup_TrueupSearchResult_Out_locations_item_Out(TypedDict):
 
 class Prv_trustpilot_TrustpilotGetCompanyArgs_In(TypedDict):
     domain: str
+    after: NotRequired[str]
 
 class Prv_trustpilot_TrustpilotCompany_Out(TypedDict):
     name: str
@@ -164985,9 +164986,11 @@ class Prv_trustpilot(Protocol):
         "acadium.com" }` — a full website url or a trustpilot.com/review/<domain> url also
         works). Returns the TrustScore (out of 5), star rating, total review count, reviews in
         the last 12 months, the 1-5 star breakdown, category, whether the profile is claimed,
-        and the latest reviews on the first page, each with its own Trustpilot review id and url
-        and the company's reply. `warnings` says how many came back of the total, and `coverage`
-        says the same as fields (returned, available, partial, stopReason).
+        and one page of reviews (~20, newest first), each with its own Trustpilot review id and
+        url and the company's reply. For more, pass `coverage.nextCursor` back as `after` (`{
+        domain, after }`): trustpilot.com serves pages 1-10 (~200 reviews) without a login.
+        `warnings` says how many came back of the total, and `coverage` says the same as fields
+        (returned, available, partial, stopReason, nextCursor).
         """
 
 class Prv_tryalma_com(Protocol):
