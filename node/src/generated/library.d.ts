@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: cb3f64e7b46c9a91b91eb88270873e1c330f543019d5fb959e3a4241b63934c8
-// 104 capabilities, 1159 providers, 7321 typed functions, 20 refused.
+// Manifest version: 14a8ad07f9b359b47f7689d99e3513a9650fb365fe023cbd80b34968928aaa21
+// 104 capabilities, 1160 providers, 7325 typed functions, 20 refused.
 // 150,606 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -68758,6 +68758,16 @@ interface GofundmeSearchResult {
   fundraisers: GofundmeFundraiserHit[];
 }
 
+interface GofundmeCategory {
+  id: number; // pass as categoryId to searchFundraisers
+  name: string;
+  fundraiserCount: number;
+}
+
+interface GofundmeCategoriesResult {
+  categories: GofundmeCategory[];
+}
+
 interface GofundmeUpdatesArgs {
   slug: string;
 }
@@ -68810,6 +68820,12 @@ interface GofundmeCharity {
      * time, newest or largest first. One page of about 20; no paging yet.
      */
     listFundraiserDonations(args: GofundmeDonationsArgs): Promise<GofundmeDonationsResult>;
+
+    /**
+     * Lists the main fundraiser categories with their numeric ids and fundraiser counts, for the
+     * categoryId filter on searchFundraisers.
+     */
+    listCategories(): Promise<GofundmeCategoriesResult>;
 
     /**
      * Lists the organiser's updates on a public fundraiser: text, date, author, photos and video
@@ -91186,8 +91202,8 @@ interface LetterboxdFilmStats {
     /**
      * Lists the films on a member's public watchlist — { member: "dave" }, with `limit` capping
      * rows (default 28, max 112, 28 per page). Returns slug (what `film` takes), title, year and
-     * URL, with `total` the watchlist size; a private watchlist throws. Runs in a browser because
-     * letterboxd challenges plain clients. Signed-in own-watchlist reads are not covered.
+     * URL, with `total` the watchlist size; a private watchlist throws. Reads the server-rendered
+     * poster grid without a browser. Signed-in own-watchlist reads are not covered.
      */
     getWatchlist(args: {member: string, limit?: number}): Promise<{ results: LetterboxdMemberFilm[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
 
@@ -146489,11 +146505,30 @@ interface teslaModels {
   models: teslaModel[];
 }
 
+interface teslaBlogPost {
+  title: string;
+  author: string | null;
+  date: string | null;
+  summary: string | null;
+  url: string;
+}
+
+interface teslaListBlogPostsArgs {
+  limit?: number;
+}
+
+interface teslaBlogPosts {
+  posts: teslaBlogPost[];
+}
+
   /**
    * Tesla: new and used inventory, configurator prices, Superchargers and stores, trip planning,
    * support, the Tesla Shop, and a signed-in owner's cars and orders.
    */
   interface Unit {
+    /** Lists the posts on Tesla's news blog (tesla.com/blog): title, author, date, teaser and URL. */
+    listBlogPosts(args: teslaListBlogPostsArgs): Promise<teslaBlogPosts>;
+
     /**
      * Lists the five Tesla models (Model 3, Y, S, X, Cybertruck) with their configurator code and
      * design-page URL, plus what is new in stock near a US ZIP: count, cheapest price and the
@@ -167452,6 +167487,62 @@ interface XpressWaitTime {
      * markup changed).
      */
     checkWaitTime(facilityId: string): Promise<XpressWaitTime>;
+  }
+}
+
+declare namespace BowmarkProvider_yahoo_auctions_jp {
+  // ── Yahoo! JAPAN Auctions — the unit's own declarations, verbatim ──
+interface YahooAuctionSearchArgs {
+  query: string;
+  page?: number; // 1-based page, default 1
+  limit?: number; // results per page, 1-100, default 50
+}
+
+interface YahooAuctionListing {
+  auctionId: string;
+  title: string;
+  url: string;
+  price: number | null; // yen; final price when closed, current price when live
+  buyNowPrice: number | null; // yen, null when no buy-now
+  bidCount: number;
+  isFixedPrice: boolean;
+  condition: string | null; // site code: NEW, USED10 (like new) … USED80 (junk)
+  startTime: string | null;
+  endTime: string | null; // ISO with +09:00
+  freeShipping: boolean;
+  category: string | null;
+  categoryPath: string[];
+  imageUrl: string | null;
+  sellerIsStore: boolean;
+  watchCount: number | null;
+}
+
+interface YahooAuctionSearchResult {
+  query: string;
+  page: number;
+  totalResults: number; // site-wide match count
+  listings: YahooAuctionListing[];
+}
+
+  /**
+   * Search Yahoo! JAPAN Auctions (ヤフオク!) by keyword: closed/sold listings with their final
+   * prices and end dates (resale price comps), or live auctions with current price, bids and end
+   * time.
+   */
+  interface Unit {
+    /**
+     * Closed (ended/sold) Yahoo! JAPAN Auctions listings for a keyword, newest first, from the
+     * site's own 落札相場 closed search: title, final price in yen, bid count, condition, end time,
+     * category and url. For resale price comps. Up to 100 per page; THROWS on an empty query.
+     */
+    searchClosed(args: YahooAuctionSearchArgs): Promise<YahooAuctionSearchResult>;
+
+    /**
+     * Live Yahoo! JAPAN Auctions listings for a keyword: title, current price and buy-now price in
+     * yen, bid count, condition, end time, category and url. Up to 100 per page; THROWS on an
+     * empty query.
+     */
+    searchActive(args: YahooAuctionSearchArgs): Promise<YahooAuctionSearchResult>;
   }
 }
 
@@ -647976,6 +648067,7 @@ interface BowmarkProviders {
   xfinity: BowmarkProvider_xfinity.Unit;
   xola: BowmarkProvider_xola.Unit;
   xpresswellnessurgentcare: BowmarkProvider_xpresswellnessurgentcare.Unit;
+  yahoo_auctions_jp: BowmarkProvider_yahoo_auctions_jp.Unit;
   yahoo_finance: BowmarkProvider_yahoo_finance.Unit;
   yahoo_mail: BowmarkProvider_yahoo_mail.Unit;
   yahoo_sports: BowmarkProvider_yahoo_sports.Unit;

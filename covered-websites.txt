@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 169,061 sites, generated 2026-12-12.
+# Every website Bowmark covers: 169,023 sites, generated 2026-12-12.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -50170,7 +50170,6 @@ armin-lowe-the-jeweller.myshopify.com	Armin Lowe Jewellers	10
 arminecouture.myshopify.com	Maison Armine Ohanyan Paris	10
 armoaccessories.co.za	Armo Accessories	6
 armobileskin.com	ARMOBILESKIN	6
-armoniashop.com	armoniashop.com	14
 armonicocentrocultural.myshopify.com	Armónico	10
 armonika.myshopify.com	Armonika Dijital	10
 armonnainteriors.com	Armonna	6
@@ -51465,7 +51464,7 @@ atmospherefurniture.com.au	Atmosphere Custom Furniture - wholesale commercial fu
 atmospherepress.com	Atmospherepress	4
 atmparthub.com	atmparthub.com	14
 atnndesign.myshopify.com	ATNN Design	10
-atoamotos.com	atoamotos.com	16
+atoamotos.com	atoamotos.com	1
 atobritain.myshopify.com	A Taste of Britain	10
 atol-bs.com	atol-bs.com	10
 atolea.co	Atolea Jewelry	22
@@ -53629,7 +53628,7 @@ bardawilco.com	Bardawil & Co.	6
 barder-rod.co.uk	The Edward Barder Rod Company	6
 bardi.co.id	Bardi	4
 bardownlacrosse.com	Bardownlacrosse	4
-bardsandcards.com	Bards & Cards	9
+bardsandcards.com	Bards & Cards	24
 bare-accessories.myshopify.com	Bare Accessories	10
 bare-all-clothing.myshopify.com	Bare All Clothing	10
 bare-coconut-taboo.myshopify.com	Bare Botanix	10
@@ -56045,7 +56044,6 @@ bicicletassym.com.co	Bicicletassym	4
 bicihydconnect.com	Bicihydconnect	4
 bicrea-cosme.myshopify.com	BICREA SHOP	10
 bicyclecomfort.co.uk	Fietscomfort	6
-bicyclekart.com	bicyclekart.com	14
 bicycleland.co.uk	Hybrid Cycle Road Bike Electric Bike EELO E-Bike Electric Bike Folding E-Bike El	6
 bicycleone.com	Bicycle One	6
 bicyclepartswarehouse.com.au	Bicycle Parts Warehouse	6
@@ -59881,7 +59879,6 @@ brush-works.myshopify.com	Brush Works	10
 brushandbloommarket.myshopify.com	Brush & Bloom	10
 brushespack.net	brushespack.net	6
 brushopolis.myshopify.com	Brushopolis	10
-brushresearch.com	brushresearch.com	14
 brusko-shop.myshopify.com	BRUSKO Grill Restaurant	10
 brusselkids.myshopify.com	M+	10
 brut-clothing.com	BRUT Clothing	24
@@ -60195,7 +60192,6 @@ buildinstructions.com	Buildinstructions	4
 buildit.im	Buildit	4
 builditdtm.co.za	Builditdtm	4
 buildland.co.uk	Buildland Ltd	6
-buildmat.com.au	buildmat.com.au	16
 buildmategh.com	BUILDMATE GHANA	6
 buildninja.com.au	Build Ninja	6
 buildsite.com	buildsite.com	4
@@ -61840,6 +61836,7 @@ cander.berlin	Cander Berlin	22
 candgholsters.com	candgholsters.com	14
 candid-clothing-co.myshopify.com	Candid Clothing	10
 candid-collection-a-hair-company.myshopify.com	Nature Theory	10
+candida.it	candida.it	14
 candidcreation.com	Candid Creation Publishing	6
 candidteens.net	Candidteens	4
 candjelectrical.com	C&J Electrical	4
@@ -62213,6 +62210,7 @@ carbubble.uk	Car Bubble UK – Inflatable Car Storage Protection	6
 carcamoscaramelapples.com.au	Carcamos Gourmet Caramel Apples	6
 carcarefreaks.eu	carcarefreaks.eu	16
 carcolourservices.co.uk	Car Colour Services	6
+carconceptsshop.com	carconceptsshop.com	14
 carcraftindia.com	CAR CRAFT INDIA	22
 card-binder.com	Card-Binder.com	22
 card-caster.myshopify.com	Card Caster	10
@@ -65291,7 +65289,6 @@ city-shred.myshopify.com	City Shred	10
 city24.lv	city24.lv	1
 citya.com	citya.com	1
 cityarsenal.com	City Arsenal	6
-citybags.com	citybags.com	16
 citybeauty.com	City Beauty	22
 citybluetechnologies.com	Cityblue Technologies	6
 citycashandcarry.pk	City Cash and Carry	6
@@ -67209,7 +67206,6 @@ conraddining.com	Conrad Hong Kong eShop	6
 conscious-alliance-1.myshopify.com	Conscious Alliance	10
 conscious-minds-world.myshopify.com	Conscious Minds	10
 conscious-wealth-4383.myshopify.com	Conscious Wealth	10
-consciouschemist.com	consciouschemist.com	14
 consciouscoconut.myshopify.com	Conscious Coconut	10
 consciousdiscipline.com	Consciousdiscipline	4
 consciousitems.com	consciousitems.com	14
@@ -69296,7 +69292,7 @@ ctmusicshop.com	Ctmusicshop	4
 ctondro.myshopify.com	Cassandra Tondro Art	10
 ctownapparel.myshopify.com	C-Town Apparel	10
 ctpremierwpc-1081.myshopify.com	CTPremierWPC	10
-ctpub.com	C&T Publishing	22
+ctpub.com	C&T Publishing	9
 ctr-uniformes.myshopify.com	CTR UNIFORMS Co.	10
 ctrl-alt-del.myshopify.com	Ctrl+Alt+Del	10
 ctrl8.in	Ctrl8	22
@@ -69932,7 +69928,6 @@ d1c226-61.myshopify.com	SOFT ALPHONSE	10
 d1cf86-5.myshopify.com	Design By Kristin	10
 d1dff6-0a.myshopify.com	The Conspiracy Podcast Store	10
 d1f208-14.myshopify.com	Evrythng	10
-d1milano.com	d1milano.com	14
 d1nxxd-fb.myshopify.com	Osterro	10
 d1nz.myshopify.com	D1NZ	10
 d1sntb-c5.myshopify.com	Goldie Sun Accessories	10
@@ -81316,7 +81311,6 @@ femina.co.il	Femina	24
 femkit.de	Femkit	24
 femmekin.com	femmekin	22
 femmella.com	FEMMELLA	22
-femmeluxe.co.uk	femmeluxe.co.uk	14
 femmeninas.cl	Femmeninas	4
 femmestrong.myshopify.com	My Store	10
 femobook.myshopify.com	Femobook	10
@@ -87776,13 +87770,12 @@ gofor360.it	gofor360	22
 goforsmurf.com	GoForSmurF	6
 goforzero.com.au	Go For Zero	24
 gofreewheel.com	gofreewheel.com	10
-gofundme.com	GoFundMe	5
+gofundme.com	GoFundMe	6
 goga.si	Založba Goga	6
 gogeomatics.ca	Gogeomatics	4
 goget-glow.com	goget-glow.com	10
 gogetcomputers.myshopify.com	GoGetComputers	10
 gogglesoc.myshopify.com	gogglesoc	10
-goghx.top	goghx.top	6
 gogivo.com	Gogivo	6
 gogocurry.com	ゴーゴーカレー公式通販	22
 gogoflorist.com	Flowers Thailand	6
@@ -91486,6 +91479,7 @@ hearthandseoul.myshopify.com	Hearth and Seoul Herbal Shop	10
 hearthandtimberfurniture.com	hearthandtimberfurniture.com	14
 hearthdisplay.com	Hearth Display	22
 heartheroaed.myshopify.com	HeartHero	10
+hearthis.at	hearthis.at	14
 heartland-archery.myshopify.com	Heartland Archery	10
 heartmanity-services-products.myshopify.com	Heartmanity Services & Products	10
 heartmarket.shop	heartmarket.shop	14
@@ -93013,6 +93007,7 @@ hobbytech.co.il	הוביטק	6
 hobbytechtoys.com.au	Hobbytech Toys	24
 hobbywingdirect.com	hobbywingdirect.com	16
 hobbyxstore.com	hobbyxstore.com	16
+hobbyzone.com	hobbyzone.com	1
 hobi.lt	hobi.lt	16
 hobibear.co.uk	Hobibear.co.uk	22
 hobibear.com	hobibear.com	14
@@ -95068,7 +95063,6 @@ icelandeasy.com	Icelandeasy	4
 icelandic-glacial.myshopify.com	Icelandic Glacial	10
 icelandicstore.is	The Icelandic Store	22
 icenonice.myshopify.com	Koke	10
-icenter-iraq.com	icenter-iraq.com	16
 icert.gr	iCert	6
 icesealedeyes.myshopify.com	ICE SEALED EYES	10
 iceshaker.com	iceshaker.com	16
@@ -107059,7 +107053,7 @@ limited-run-games.myshopify.com	Limited Run Games	10
 limited2art.com	Limited 2 Art	6
 limitededitionmania.com	LimitedEditionMania	22
 limitededt.com	Limited Edt	22
-limitededt.in	limitededt.in	16
+limitededt.in	limitededt.in	1
 limitedeportes.com	limitedeportes.com	8
 limitedgallery.ae	Limited Gallery	6
 limitedrungames.com	limitedrungames.com	14
@@ -112285,7 +112279,6 @@ maxpedition.com	MAXPEDITION	22
 maxpowerautos.com	Max Power Autos	6
 maxpreps.com	MaxPreps	3
 maxprofitness.in	Maxpro Fitness Equipments	22
-maxsmile.in	maxsmile.in	14
 maxsport.com.co	Max Sport ®	22
 maxstrusfamilyfoundation.myshopify.com	Max Strus Family Foundation	10
 maxtondesign.com	Maxton Design	22
@@ -112687,7 +112680,6 @@ mecherosepicos.es	Mecherosepicos.es	10
 mechidtrailers.com.au	Mechid Trailers	6
 mechie-so-crazy-merch.myshopify.com	Mechie So Crazy Merch	10
 mechitrakar.com	mechitrakar.com	14
-mechkart.com	mechkart.com	14
 mechline.com	Mechline	6
 mechmaxx.com	MechMaxx	22
 mecind.co.kr	MEC Industries	4
@@ -114320,7 +114312,7 @@ militaeraktuell.myshopify.com	Militär Aktuell	10
 militaria-sales.com.au	Welcome to Australian Militaria Sales	6
 military-antiques-stockholm.com	Military Antiques	6
 military-fasteners.com	Military Fasteners	22
-military-shop.ro	Military Shop	22
+military-shop.ro	Military Shop	9
 militarybricks.com	Military Bricks I Cobi Brand Military Brick Sets	6
 militarycollectiblesinc.com	Military Collectibles, Inc.	6
 militarykart.com	militarykart.com	14
@@ -117162,7 +117154,7 @@ muhammadistores.pk	Best Home Appliances & Electronics in Islamabad & Rawalpindi	
 muhdo-b2b.myshopify.com	Muhdo B2B	10
 muhi0y-kj.myshopify.com	Read Five Designs	10
 muhiku.com	Muhiku	4
-muir-way.com	muir-way.com	14
+muir-way.com	muir-way.com	1
 muiragi.com	Muiragi	4
 muitacalmasports.myshopify.com	MC SPORTS	10
 mujdum.cz	mujdum.cz	1
@@ -118079,7 +118071,6 @@ myhousemap.in	Myhousemap	4
 myhouseofjewels.fr	myhouseofjewels.fr	14
 myhp.co.za	MyHP	6
 myhrecreative.myshopify.com	MC Motorsports Design	10
-myhuevos.com.co	myhuevos.com.co	16
 myhuiban.com	myhuiban.com	8
 myhumandesign.com	My Human Design	6
 myibsource.myshopify.com	IB Source Education	10
@@ -118160,7 +118151,6 @@ mymahotsav.com	Mymahotsav	4
 mymakerscape.com	MyMakerScape	6
 mymasjidal.ca	Masjidal	24
 mymasjidal.com	mymasjidal.com	16
-mymasturbator.de	mymasturbator.de	14
 mymateworld.com	Yerba Mate, Gourds & Bombillas Organic Store - My Mate World	6
 mymatra.com	MyMatra.com	6
 mymawebsite.com	Mymawebsite	4
@@ -118189,7 +118179,6 @@ mymortuarycooler.com	MyMortuaryCooler.com	24
 mymsoffice.myshopify.com	Aaroma Co	10
 mymuesli.com	mymuesli	22
 mymueslicup.com	MyMuesliCup.com	10
-mymuse.in	mymuse.in	14
 mymyautorentals.com	Car Rentals in Turks and Caicos	6
 mymysteryparty.com	My Mystery Party	22
 mynail.gr	My Nail	6
@@ -118424,7 +118413,6 @@ mysupply.myshopify.com	mysupply	10
 mysurveyingdirect.com	mysurveyingdirect.com	14
 mysweethomefurniture.com	mysweethomefurniture.com	14
 myswitchblade.com	MySwitchblade	6
-mytacticalpromos.com	mytacticalpromos.com	14
 mytapscore.com	Tap Score	22
 mytattoosupply.com.my	My Tattoo Supply	6
 mytaxprepoffice.com	mytaxprepoffice.com	10
@@ -118507,7 +118495,7 @@ myzurishop.myshopify.com	Zuri	10
 mzcomputers.com	MZ Computers Houston	6
 mzee.media	Mzee	4
 mzskin.com	MZ SKIN Limited	24
-mzwallace.com	mzwallace.com	1
+mzwallace.com	mzwallace.com	16
 mzwmvd-2h.myshopify.com	Sugar Me Sweet	10
 n-denkeiamericas.com	N-denkeiamericas	4
 n-e-a-s-y-j-u-n-g-l-e.myshopify.com	NEASYJUNGLE	10
@@ -124202,7 +124190,7 @@ originalpenguin.co.uk	originalpenguin.co.uk	16
 originalpenguin.com	originalpenguin.com	16
 originalrepairparts.com	Original Repair Parts	22
 originals.co.il	originals.co.il	14
-originalsaopaulo.com.br	Original São Paulo	22
+originalsaopaulo.com.br	Original São Paulo	9
 originalsbynoelle.myshopify.com	Originals by Noelle	8
 originalskingdom.com	OK - Originals Kingdom	6
 originalsonly.co.za	Originals Only	6
@@ -124858,7 +124846,7 @@ ovnipress.net	ovnipress.net	8
 ovolin.se	Ovolin	22
 ovonicshop.com	Ovonicshop	22
 ovsc.com	Ohio Valley Specialty Company	6
-ovseg.com	ovseg.com	1
+ovseg.com	ovseg.com	14
 ovye.it	OVYE.IT	22
 ow.sg	Optima Werkz	6
 owalalife.com	owalalife.com	1
@@ -130936,7 +130924,7 @@ prolureaustralia.com.au	Pro Lure Australia	6
 promaarochem.com	Promaarochem	6
 promano.cl	promano.cl	7
 promarine-egypt.com	Boats For Sale Outboard Motors #1in Hurghada, Red Sea, Egypt	6
-promarineantioxidants.com	Erisea S.A	9
+promarineantioxidants.com	Erisea S.A	22
 promarksvac.com	PromarksVac.com	6
 promd-health.myshopify.com	ProMD Health	10
 promeai.pro	promeai.pro	31
@@ -149736,7 +149724,6 @@ t1glass.com	t1glass.com	10
 t1nparts.com	T1NParts.com	6
 t1tan.com	t1tan.com	14
 t1x2wz-m5.myshopify.com	Tarzan	10
-t2gshopping.com	t2gshopping.com	14
 t2honline.myshopify.com	t2honline	10
 t2tea.com	T2 Tea	26
 t3-terminal-entertainment.myshopify.com	T3 Terminal Entertainment	10
@@ -149763,7 +149750,7 @@ ta4life.myshopify.com	TA4LIFE - Travel Agents for Life	10
 taahp.myshopify.com	TAAHP Products	10
 taalstore.com	TAAL STORE	22
 taamwf-is.myshopify.com	Loop Clothes	10
-taanabaanabysapna.com	Taana Baana	24
+taanabaanabysapna.com	Taana Baana	10
 taanjewelry.myshopify.com	taanjewelry	10
 taappliance.com	TA Appliances & Barbecues	22
 taaruprideudstyr.dk	Tårup Rideudstyr	6
@@ -151465,7 +151452,7 @@ tesevo.com	Tesevo	22
 tesfa-farms.myshopify.com	Tesfa Farms	10
 teskeys.com	teskeys.com	1
 tesla-science-center-wardenclyffe.myshopify.com	Tesla Science Center at Wardenclyffe	10
-tesla.com	Tesla	4
+tesla.com	Tesla	5
 teslaacessories.com	teslaacessories.com	1
 teslaany.com	TeslaAny.com	10
 teslabs.de	teslabs.de	14
@@ -154863,7 +154850,7 @@ theskimonster.com	theskimonster.com	16
 theskincafe.ir	Theskincafe	4
 theskinfit.com	TheSkinFit	22
 theskingal.ie	The Skin Gal	6
-theskinnyconfidential.com	The Skinny Confidential Shop	9
+theskinnyconfidential.com	The Skinny Confidential Shop	22
 theskinnyfoodco.com	theskinnyfoodco.com	14
 theskinrefineryshop.myshopify.com	The Skin Refinery	10
 theskinshoppebypromdhealth.myshopify.com	The Skin Shoppe	10
@@ -155482,7 +155469,6 @@ thorndown.co.uk	Thorndown Paints - Wood Paints, Wall Paints, Glass Paints	6
 thornebros.com	Thorne Bros Custom Rod & Tackle	24
 thorntonandcollins.co.uk	Thornton and Collins	6
 thorntonpersonalised.co.uk	Thornton Personalised Products	6
-thoro650.com	thoro650.com	16
 thorobredinc.myshopify.com	Thoro'Bred, Inc.	10
 thorogoodworkwear.com	Thorogood Workwear	22
 thoroughthreads.com	Thoroughthreads	4
@@ -157782,7 +157768,6 @@ trestlv.myshopify.com	TRES	10
 tretmann.com	tretmann.com	14
 trevell.fr	Trevell	4
 trevenacross.co.uk	Trevena Cross	6
-treverlii.co.in	treverlii.co.in	14
 trevi.com	Magasins Trevi inc.	24
 treviro.us	KitchenKapers	24
 trevordyerceramics.co.uk	Trevor Dyer Ceramics	6
@@ -157932,7 +157917,6 @@ tripak-usa.myshopify.com	TRIPAK	10
 tripcafeokinawa.myshopify.com	trip cafe okinawa	10
 tripconnoisseurs.com	Trip Connoisseurs	6
 tripfinder.travel	Tripfinder	4
-triphal.com	triphal.com	14
 tripinic.com	Tripinic	6
 triple-bristle.myshopify.com	Triple Bristle	10
 triple-d-apparel.myshopify.com	Triple D Apparel LLC	10
@@ -157954,13 +157938,11 @@ tripleswesternwear.myshopify.com	Triple S Western Wear	10
 tripletastudio.myshopify.com	Tripleta Studio Shop	10
 tripley.co.il	Triple Y	22
 triplicate.co.uk	Triplicate	6
-tripole.in	tripole.in	14
 trippedoutwithjess.myshopify.com	Tripped Out with Jess	10
 trippin-with-dixi.myshopify.com	TRIPPIN' WITH DIXI FIBER CO.	10
 tripplanner-store.myshopify.com	Trip Planner	10
 trippnyc.com	TRIPP NYC	22
 trippyhippy.myshopify.com	TrippyHippy	10
-triprindia.com	triprindia.com	14
 tripswithpets.com	tripswithpets.com	10
 tripsy.app	tripsy.app	54
 tripuck.com	tripuck.com	7
@@ -157983,7 +157965,6 @@ tristanchristopher.art	TristanChristopher.ART	10
 tristanfleet.com	Tristan - gestion de flotte -	22
 tristantshirts.myshopify.com	Admire Life The Brand	10
 tristatemotorsports.com	tristatemotorsports.com	16
-trisu.in	trisu.in	16
 tritechrx.myshopify.com	Tri Tech RX	10
 trithor.myshopify.com	TRITHOR	8
 trithouse.com.au	trithouse.com.au	16
@@ -158033,8 +158014,6 @@ troonz-development-store.myshopify.com	Troonz development store	8
 troop-on-the-stoop.myshopify.com	Troop on the Stoop	10
 trooper-clothing.myshopify.com	Trooper Clothing	10
 troopsoftime.com	Troops of Time	6
-troost.in	troost.in	14
-troovyfoods.com	troovyfoods.com	14
 tropac.com.au	tropac.com.au	14
 tropea.com.ar	tropea.com.ar	1
 tropeo.com	TROPEO	6
@@ -158044,7 +158023,6 @@ trophy-arm.myshopify.com	Trophy Arm	10
 trophy-cat-tackle.myshopify.com	Trophy Cat Tackle	10
 trophy-general-store.myshopify.com	TROPHY GENERAL STORE	10
 trophy-mart-online.myshopify.com	Trophy Mart Online	10
-trophyarcade.in	trophyarcade.in	14
 trophyboss.com	Trophy Boss	6
 trophyburro.myshopify.com	TrophyBurro	10
 trophycompany.com.au	Trophy Company	6
@@ -158162,7 +158140,6 @@ truecable.com	trueCABLE	22
 truechemists.com	TrueChemists	6
 trueclassic.com	True Classic	10
 trueclassictees.com	trueclassictees.com	16
-trueclean.pk	trueclean.pk	14
 truecolor-wholesale.myshopify.com	TRUECOLOR WHOLESALE	10
 truecoordinates.myshopify.com	True Coordinates	10
 truedata.in	truedata.in	10
@@ -158191,7 +158168,6 @@ truepathhealthcare.com	True Path	6
 trueprotein.com.au	True Protein	22
 truereflectionskinpros.myshopify.com	True Reflection-Skin Pro's by Nicole	10
 truereligion.mx	truereligion.mx	14
-truereligionsa.co.za	truereligionsa.co.za	14
 truerife.myshopify.com	TrueRife	10
 trueseamoss.com	True Sea Moss	22
 trueshop.co	TRUE.	22
@@ -158216,7 +158192,6 @@ truffles-ohiwa.myshopify.com	truffles-ohiwa.myshopify.com	10
 trufflesntoffee.com	Truffles 'N' Toffee	6
 truflair.co.uk	Truflair	4
 trugrade.com.au	Home Page	6
-truhairandskin.com	truhairandskin.com	14
 truheightvitamins.com	truheightvitamins.com	14
 trulabs.myshopify.com	TruLabs	10
 truledge.com	Truledge	4
@@ -158297,7 +158272,6 @@ tryalma.com	Alma — US immigration legal services	2
 tryamie.com	tryamie.com	14
 tryanalisa.com	tryanalisa.com	37
 tryandscore.co.za	Tryandscore Sports (Pty) Ltd	6
-tryaquapure.es	tryaquapure.es	14
 tryarmra.com	tryarmra.com	14
 tryauri.com	tryauri.com	14
 tryautobrush.com	Autobrush®	22
@@ -158307,7 +158281,6 @@ trybello.com	Trybello	22
 trybloomin.com	Bloomin	22
 tryblushe.com	Blushe	22
 trybooster.myshopify.com	trybooster	10
-trybwear.com	trybwear.com	14
 trycavo.com	trycavo.com	14
 trycdnz.myshopify.com	TRYCDALLROD	10
 trychannel3.com	trychannel3.com	10
@@ -158346,7 +158319,6 @@ tryrosabella.com	Rosabella	22
 tryrovina.com	Rovina	22
 trysaphire.com	trysaphire.com	14
 trysaute.myshopify.com	Sauté	10
-tryscent.co	tryscent.co	14
 trysculptique.com	trysculptique.com	1
 trysequel.myshopify.com	Sequel	10
 tryshdad.com	tryshdad.com	16
@@ -159708,7 +159680,6 @@ unique-song.com	Unique Song	22
 unique-things-boutique.myshopify.com	Stone Haven Mercantile	10
 unique-to-you-colour-store.myshopify.com	Unique to You Colour	10
 unique-vintage.com	unique-vintage.com	14
-unique.com.mm	unique.com.mm	14
 unique.paris	Unique Paris	22
 uniqueacademyforcommerce.com	Uniqueacademyforcommerce	4
 uniqueantlerdesign.com	Unique Antler Design	6
@@ -159718,7 +159689,6 @@ uniquebabygiftsca.myshopify.com	Unique Baby Gifts	10
 uniquebabyquiltboutique.com	Unique Baby Quilt Boutique	6
 uniquebelgique.myshopify.com	Unique Belgique	10
 uniqueboutiquelakewood.com	Unique Boutique	22
-uniqueclothings.com	uniqueclothings.com	14
 uniqueflowers.co.in	Online Florist in INDIA	6
 uniquefootwears.com	Unique Footwears	22
 uniquefurniture.us	Unique Furniture	6
@@ -159737,7 +159707,6 @@ uniquepiecefurniture.com	Unique Piece Furniture	22
 uniquepower.net	Uniquepower	4
 uniquesafetysupplies.myshopify.com	Unique Safety Supplies	10
 uniquesignriders.com	Unique Sign Riders	6
-uniquestyleracingstore.com	uniquestyleracingstore.com	16
 uniquesupplieske.co.ke	Unique Supplies Kenya Tyres Shop	6
 uniquetimberplastics.com	Unique Timber Plastics	6
 uniquetrainingacademy.co.uk	Unique Training Academy	6
@@ -159857,7 +159826,6 @@ universmineral.fr	universmineral.fr	14
 universoaventura.com.ar	universoaventura.com.ar	8
 universobimbo.com	Universobimbo	4
 universohotwheels.com.br	Universohotwheels	4
-universtech.com.br	universtech.com.br	14
 univerussportandrecreation.com	univerussportandrecreation.com	10
 univs.com	univs.com	4
 uniworthshop.com	Uniworth	22
@@ -159892,7 +159860,6 @@ unniyarcha.com	Unniyarcha	22
 unoaerre.it	unoaerre.it	1
 unoallavolta.com	Uno Alla Volta	22
 unokeeper.com	unokeeper.com	16
-unonueveocho.es	unonueveocho.es	16
 unoriginalsins.co.uk	Unoriginal Sins	6
 unorouter.com	unorouter.com	3
 unovino.dk	Unovino	4
@@ -159915,7 +159882,6 @@ unrl.com	UNRL	22
 unsalted-coast.myshopify.com	Unsalted Coast	10
 unscramblex.com	unscramblex.com	3
 unseenbio.com	UnseenBio.com	10
-unseengrail.com	unseengrail.com	16
 unsettledgeeks.com	unsettledgeeks.com	14
 unsilentmovement.myshopify.com	Un-silent	10
 unsoundmerch.myshopify.com	unsoundmerch	10
@@ -160819,7 +160785,6 @@ vandecart.com	VandeCart	22
 vanderbergfurniture.com	Vander Berg Furniture and Flooring	6
 vanderendegroup.com	Van der Ende Group	6
 vanderhoutjewelry.myshopify.com	VAN DER HOUT JEWELRY	10
-vanderism.co.id	vanderism.co.id	14
 vandermeer-nursery-ltd.myshopify.com	Vandermeer Nursery Ltd	10
 vanderschueren.com	vanderschueren.com	14
 vandijkenelektronica.nl	Van Dijken Elektronica	6
@@ -160834,7 +160799,6 @@ vanessa-bennett-dene-logan.myshopify.com	Vanessa Bennett & Dené Logan	10
 vanessa-bowman-artist.myshopify.com	Vanessa Bowman Artist	10
 vanessa-nutritionniste.myshopify.com	vanessa_nutritionniste	10
 vanessa-vale-books.myshopify.com	Vanessa Vale Books	10
-vanessageminishop.com	vanessageminishop.com	16
 vanessagrutman.myshopify.com	Golden Alchemy	10
 vanessajsimmons.com	VanessaJSimmons.com	10
 vanessakandiyotijewels.com	Vanessa Kandiyoti Jewels	6
@@ -160843,7 +160807,6 @@ vanessapiche.myshopify.com	My Store	10
 vanessastarkart.myshopify.com	Vanessa Stark Art	10
 vanessastcg-shop.myshopify.com	Vanessastcgshop	10
 vanessasumner.com	Vanessa Sumner	6
-vanessawu.com	vanessawu.com	14
 vangardoverland.myshopify.com	VANGARD OVERLAND	10
 vangiare.vn	Vangiare	4
 vanguardmil.com	vanguardmil.com	14
@@ -160868,7 +160831,6 @@ vanite-nail-shop.myshopify.com	Vanité Nail Shop	10
 vanity-shop.myshopify.com	Vanity Shop	10
 vanity.com.mx	Vanity	22
 vanitycanada.com	VanityCanada.com	6
-vanityglamourboutique.com	vanityglamourboutique.com	14
 vanitymakeupandskin.com	Vanity Makeup and Skin	6
 vanitymd.myshopify.com	VanityMD Luxury Aesthetics Medspa	10
 vanitysklep.pl	Hurtownia Kosmetyczna Vanity	24
@@ -161203,7 +161165,6 @@ vectorcag.com	Vector Controls and Automation Group	6
 vectorchemicals.myshopify.com	Vector Chemicals	10
 vectorcore-iowa.myshopify.com	UI Viral Vector Core Web	10
 vectordynamics.store	Vectordynamics.store	10
-vectorhelmet.com	vectorhelmet.com	16
 vectors-land-survey-super-store.myshopify.com	Vectors Inc.	10
 vectorstock.com	vectorstock.com	7
 vectortoolsstore.com	Vector Tool Supply	6
@@ -161514,7 +161475,6 @@ verdeecosalon.myshopify.com	Verde Eco Salon and Boutique	10
 verdehaven.myshopify.com	Verde Haven	10
 verdeimports.com	Verde Import Company	6
 verdena.ro	verdena.ro	14
-verdeverdad.com	verdeverdad.com	14
 verdewatches.al	Verde Watches	6
 verdi-and-sparkletini.myshopify.com	Verdi and Sparkletini	10
 verdi.ro	verdi.ro	14
@@ -165498,6 +165458,7 @@ wiltband.myshopify.com	wilt	10
 wilton-football.myshopify.com	Wilton Football	10
 wiltshire.com.au	wiltshire.com.au	14
 wimaladharmaandsons.lk	WIMALADHARMA & SONS	22
+wimbledon.com	wimbledon.com	1
 win-by-noon.myshopify.com	Win By Noon	10
 winandoffice.com	Winandoffice	4
 winbox.download	winbox.download	10
@@ -167263,6 +167224,7 @@ yaenergetik.ru	Yaenergetik	4
 yaffazhav.com	Yaffa Zhav - Skincare Clinic	6
 yagi-discount-2.myshopify.com	Yagi Discount 2	8
 yagijirushi-online-store.myshopify.com	Yagijirushi Online Store	10
+yahoo.co.jp	Yahoo! JAPAN Auctions	2
 yahoo.com	Yahoo Finance	46
 yailacademy.myshopify.com	YAIL LIVE	10
 yaja-design.myshopify.com	YAJA DESIGN	10
@@ -168027,7 +167989,6 @@ yuma.de	yuma.de	22
 yumaequipment.myshopify.com	Yuma Equipment	10
 yumbiltong.com	The Yum Biltong Shop	22
 yume-silm.com	Yume Silm	6
-yumearth.com	yumearth.com	14
 yumecards.ca	yumecards.ca	14
 yumeko.nl	yumeko.nl	1
 yumetoys.myshopify.com	YuMe Toys	10
@@ -168779,6 +168740,7 @@ znd.com	Znd	4
 znfp3w-du.myshopify.com	Kertech Products	10
 znfqfy-kk.myshopify.com	Ex N' Flex	10
 znonz.myshopify.com	ZNONZ	10
+znt.bg	znt.bg	1
 zoan.cl	Zoan.cl	22
 zoarsark.co.uk	Zoars Ark Pet Superstore	22
 zocalo-jp.myshopify.com	ZOCALO JAPAN OFFICIAL WEB SITE	10

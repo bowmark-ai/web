@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: cb3f64e7b46c9a91b91eb88270873e1c330f543019d5fb959e3a4241b63934c8
-// 7293 checked, 20 unchecked.
+// Manifest version: 14a8ad07f9b359b47f7689d99e3513a9650fb365fe023cbd80b34968928aaa21
+// 7297 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "cb3f64e7b46c9a91b91eb88270873e1c330f543019d5fb959e3a4241b63934c8",
+  "version": "14a8ad07f9b359b47f7689d99e3513a9650fb365fe023cbd80b34968928aaa21",
   "units": {
     "address_validation": {
       "defs": {
@@ -95992,6 +95992,7 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listCategories": [],
         "listFundraiserUpdates": [
           {
             "name": "args",
@@ -96004,11 +96005,12 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchFundraisers": "4a42ec4be006befa",
-        "getCharity": "0b028007c31cacfe",
-        "getFundraiser": "f1c357f7c06b6ea8",
-        "listFundraiserDonations": "29dc21aad6c20a45",
-        "listFundraiserUpdates": "b7d7e5d01aae8c7b"
+        "searchFundraisers": "5c7edc5df5c5b6cd",
+        "getCharity": "4b12110e92e235cf",
+        "getFundraiser": "e03ea4aba2d00ec4",
+        "listFundraiserDonations": "04e755588fd68e05",
+        "listCategories": "2315a52dca3948fc",
+        "listFundraiserUpdates": "e28990216594805f"
       }
     },
     "providers.goldin": {
@@ -210055,6 +210057,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "teslaListBlogPostsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "teslaListModelsArgs": {
           "k": "object",
           "props": [
@@ -210102,6 +210116,16 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "listBlogPosts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "teslaListBlogPostsArgs"
+            },
+            "optional": false
+          }
+        ],
         "listModels": [
           {
             "name": "args",
@@ -210144,10 +210168,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listModels": "bf2b7da15646ecf7",
-        "getLocation": "eb836dd9877193ae",
-        "findLocations": "a71b8f8f57288ffe",
-        "searchInventory": "ae68ae85b0e70f47"
+        "listBlogPosts": "b57fa3cf9ada6b00",
+        "listModels": "8e1c6db2d7b8ac56",
+        "getLocation": "4392896f43bebc80",
+        "findLocations": "e022839bf2e67a2c",
+        "searchInventory": "ed94784cdbb55396"
       }
     },
     "providers.texas_lottery": {
@@ -241878,6 +241903,62 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "listFacilities": "87f76e9352b25672",
         "checkWaitTime": "b6c149bc358d8f18"
+      }
+    },
+    "providers.yahoo_auctions_jp": {
+      "defs": {
+        "YahooAuctionSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchClosed": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "YahooAuctionSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchActive": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "YahooAuctionSearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchClosed": "7a9dcd33b3617216",
+        "searchActive": "7a9dcd33b3617216"
       }
     },
     "providers.yahoo_finance": {

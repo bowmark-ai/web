@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: cb3f64e7b46c9a91b91eb88270873e1c330f543019d5fb959e3a4241b63934c8
-# 104 capabilities, 1159 providers, 7293 typed functions, 20 refused.
+# Manifest version: 14a8ad07f9b359b47f7689d99e3513a9650fb365fe023cbd80b34968928aaa21
+# 104 capabilities, 1160 providers, 7297 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -45202,6 +45202,14 @@ class Prv_gofundme_GofundmeDonation_Out(TypedDict):
     createdAt: str | None
     isOffline: bool
     isRecurring: bool
+
+class Prv_gofundme_GofundmeCategoriesResult_Out(TypedDict):
+    categories: list[Prv_gofundme_GofundmeCategory_Out]
+
+class Prv_gofundme_GofundmeCategory_Out(TypedDict):
+    id: float
+    name: str
+    fundraiserCount: float
 
 class Prv_gofundme_GofundmeUpdatesArgs_In(TypedDict):
     slug: str
@@ -97000,6 +97008,19 @@ class Prv_teneohg_TeneohgRfpHandoff_Out(TypedDict):
     url: str
     hotelsOfInterestValue: str
 
+class Prv_tesla_teslaListBlogPostsArgs_In(TypedDict):
+    limit: NotRequired[float]
+
+class Prv_tesla_teslaBlogPosts_Out(TypedDict):
+    posts: list[Prv_tesla_teslaBlogPost_Out]
+
+class Prv_tesla_teslaBlogPost_Out(TypedDict):
+    title: str
+    author: str | None
+    date: str | None
+    summary: str | None
+    url: str
+
 class Prv_tesla_teslaListModelsArgs_In(TypedDict):
     zip: str
 
@@ -111580,6 +111601,35 @@ class Prv_xpresswellnessurgentcare_XpressWaitTime_Out(TypedDict):
     waitTimeText: str
     hoursText: str | None
     url: str
+
+class Prv_yahoo_auctions_jp_YahooAuctionSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_yahoo_auctions_jp_YahooAuctionSearchResult_Out(TypedDict):
+    query: str
+    page: float
+    totalResults: float
+    listings: list[Prv_yahoo_auctions_jp_YahooAuctionListing_Out]
+
+class Prv_yahoo_auctions_jp_YahooAuctionListing_Out(TypedDict):
+    auctionId: str
+    title: str
+    url: str
+    price: float | None
+    buyNowPrice: float | None
+    bidCount: float
+    isFixedPrice: bool
+    condition: str | None
+    startTime: str | None
+    endTime: str | None
+    freeShipping: bool
+    category: str | None
+    categoryPath: list[str]
+    imageUrl: str | None
+    sellerIsStore: bool
+    watchCount: float | None
 
 class Prv_yahoo_finance_yahooFinanceSearchResult_Out(TypedDict):
     query: str
@@ -137414,6 +137464,11 @@ class Prv_gofundme(Protocol):
         and time, newest or largest first. One page of about 20; no paging yet.
         """
 
+    async def listCategories(self, /) -> Prv_gofundme_GofundmeCategoriesResult_Out:
+        """Lists the main fundraiser categories with their numeric ids and fundraiser counts, for
+        the categoryId filter on searchFundraisers.
+        """
+
     async def listFundraiserUpdates(self, args: Prv_gofundme_GofundmeUpdatesArgs_In, /) -> Prv_gofundme_GofundmeUpdatesResult_Out:
         """Lists the organiser's updates on a public fundraiser: text, date, author, photos and
         video id. The latest 20 only.
@@ -144563,9 +144618,9 @@ class Prv_letterboxd(Protocol):
     async def getWatchlist(self, args: Prv_letterboxd_getWatchlist_args_In, /) -> Prv_letterboxd_getWatchlist_return_Out:
         """Lists the films on a member's public watchlist — { member: "dave" }, with `limit`
         capping rows (default 28, max 112, 28 per page). Returns slug (what `film` takes),
-        title, year and URL, with `total` the watchlist size; a private watchlist throws. Runs
-        in a browser because letterboxd challenges plain clients. Signed-in own-watchlist reads
-        are not covered.
+        title, year and URL, with `total` the watchlist size; a private watchlist throws. Reads
+        the server-rendered poster grid without a browser. Signed-in own-watchlist reads are not
+        covered.
         """
 
     async def memberDiary(self, args: Prv_letterboxd_memberDiary_args_In, /) -> list[Prv_letterboxd_LetterboxdDiaryEntry_Out]:
@@ -162450,6 +162505,11 @@ class Prv_tesla(Protocol):
     planning, support, the Tesla Shop, and a signed-in owner's cars and orders.
     """
 
+    async def listBlogPosts(self, args: Prv_tesla_teslaListBlogPostsArgs_In, /) -> Prv_tesla_teslaBlogPosts_Out:
+        """Lists the posts on Tesla's news blog (tesla.com/blog): title, author, date, teaser and
+        URL.
+        """
+
     async def listModels(self, args: Prv_tesla_teslaListModelsArgs_In, /) -> Prv_tesla_teslaModels_Out:
         """Lists the five Tesla models (Model 3, Y, S, X, Cybertruck) with their configurator code
         and design-page URL, plus what is new in stock near a US ZIP: count, cheapest price and
@@ -169626,6 +169686,25 @@ class Prv_xpresswellnessurgentcare(Protocol):
         (the widget's markup changed).
         """
 
+class Prv_yahoo_auctions_jp(Protocol):
+    """Search Yahoo! JAPAN Auctions (ヤフオク!) by keyword: closed/sold listings with their final
+    prices and end dates (resale price comps), or live auctions with current price, bids and
+    end time.
+    """
+
+    async def searchClosed(self, args: Prv_yahoo_auctions_jp_YahooAuctionSearchArgs_In, /) -> Prv_yahoo_auctions_jp_YahooAuctionSearchResult_Out:
+        """Closed (ended/sold) Yahoo! JAPAN Auctions listings for a keyword, newest first, from the
+        site's own 落札相場 closed search: title, final price in yen, bid count, condition, end
+        time, category and url. For resale price comps. Up to 100 per page; THROWS on an empty
+        query.
+        """
+
+    async def searchActive(self, args: Prv_yahoo_auctions_jp_YahooAuctionSearchArgs_In, /) -> Prv_yahoo_auctions_jp_YahooAuctionSearchResult_Out:
+        """Live Yahoo! JAPAN Auctions listings for a keyword: title, current price and buy-now
+        price in yen, bid count, condition, end time, category and url. Up to 100 per page;
+        THROWS on an empty query.
+        """
+
 class Prv_yahoo_finance(Protocol):
     """Reads Yahoo Finance's own quote, market and estimate pages — price, market cap, analyst
     estimates, holders, news, trending tickers — off the site's own server-rendered markup,
@@ -172567,6 +172646,7 @@ class BowmarkProviders(Protocol):
     xfinity: Prv_xfinity
     xola: Prv_xola
     xpresswellnessurgentcare: Prv_xpresswellnessurgentcare
+    yahoo_auctions_jp: Prv_yahoo_auctions_jp
     yahoo_finance: Prv_yahoo_finance
     yahoo_mail: Prv_yahoo_mail
     yahoo_sports: Prv_yahoo_sports
