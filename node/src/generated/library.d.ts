@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: fd9b745e488e7b7e88929210862bfaade378a9a7f1414bcf86ec3cc2fad50298
+// Manifest version: ce70cee5a3bdf439c847d254a39115f1cabde4ced4bdbed7cebc2f6317e33539
 // 104 capabilities, 1161 providers, 7330 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -66155,10 +66155,12 @@ interface GithubListSecurityAdvisoriesOptions {
   repo?: string;
   severity?: string;
   per_page?: number;
+  after?: string; // coverage.nextCursor from an earlier answer: reads the next page of the same list. Pass the same other options
 }
 
 interface GithubListSecurityAdvisoriesResult {
   advisories: GithubAdvisory[];
+  coverage: ListCoverage; // How much of the advisory list this page is; pass coverage.nextCursor back as after for the rest, null once it is all returned
   warnings: string[];
 }
 
@@ -66179,10 +66181,12 @@ interface GithubListCommitsOptions {
   author?: string; // a login or an email: only commits by that author
   per_page?: number;
   page?: number;
+  after?: string; // coverage.nextCursor from an earlier answer: reads the next page of the same list. Pass the same other options
 }
 
 interface GithubListCommitsResult {
   commits: GithubCommit[];
+  coverage: ListCoverage; // How much of the commit log this page is; pass coverage.nextCursor back as after for the rest, null once it is all returned
   warnings: string[];
 }
 
@@ -66200,10 +66204,12 @@ interface GithubRelease {
 interface GithubListReleasesOptions {
   per_page?: number;
   page?: number;
+  after?: string; // coverage.nextCursor from an earlier answer: reads the next page of the same list. Pass the same other options
 }
 
 interface GithubListReleasesResult {
   releases: GithubRelease[];
+  coverage: ListCoverage; // How much of the release history this page is; pass coverage.nextCursor back as after for the rest, null once it is all returned
   warnings: string[];
 }
 
@@ -66391,11 +66397,13 @@ interface GithubSearchIssuesOptions {
   order?: "asc" | "desc";
   per_page?: number;
   page?: number;
+  after?: string; // coverage.nextCursor from an earlier answer: reads the next page of the same list. Pass the same other options
 }
 
 interface GithubSearchIssuesResult {
   totalCount: number;
   issues: GithubIssueSearchHit[];
+  coverage: ListCoverage; // How much of the search this page is; pass coverage.nextCursor back as after for the rest, null once it is all returned
   warnings: string[];
 }
 
@@ -66451,11 +66459,13 @@ interface GithubSearchUsersOptions {
   order?: "asc" | "desc";
   per_page?: number;
   page?: number;
+  after?: string; // coverage.nextCursor from an earlier answer: reads the next page of the same list. Pass the same other options
 }
 
 interface GithubSearchUsersResult {
   totalCount: number; // GitHub's own match count; may exceed the page
   users: GithubUserHit[];
+  coverage: ListCoverage; // How much of the search this page is; pass coverage.nextCursor back as after for the rest, null once it is all returned
   warnings: string[];
 }
 
@@ -66574,10 +66584,12 @@ interface GithubListPullRequestsOptions {
   head?: string;
   per_page?: number;
   page?: number;
+  after?: string; // coverage.nextCursor from an earlier answer: reads the next page of the same list. Pass the same other options
 }
 
 interface GithubListPullRequestsResult {
   pullRequests: GithubPullRequest[];
+  coverage: ListCoverage; // How much of the pull request list this page is; pass coverage.nextCursor back as after for the rest, null once it is all returned
   warnings: string[];
 }
 
@@ -66756,6 +66768,15 @@ interface GithubPullRequestCreated {
   url: string;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * GitHub's own REST API, keyless. Built: a public repo's commit log (sha, author, date,
    * message), paged and windowed; a public repo's release history (tag, name, dates, release
@@ -66794,7 +66815,10 @@ interface GithubPullRequestCreated {
      * GHSA id, CVE id, severity, summary, description, affected packages with vulnerable and
      * patched version ranges, published date and URL. `severity` (low/medium/high/critical)
      * filters. Keyless REST, shares the 60 requests/hour per IP ceiling. A package with no
-     * advisories returns `advisories: []`.
+     * advisories returns `advisories: []`. `coverage` says how much of the list this page is
+     * (`stopReason`, and `nextCursor` while more remains); pass `coverage.nextCursor` back as
+     * `options.after` with the same other options to read the next page (a search stops at the
+     * 1,000-result cap GitHub sets and says so).
      */
     listSecurityAdvisories(options: GithubListSecurityAdvisoriesOptions): Promise<GithubListSecurityAdvisoriesResult>;
 
@@ -66807,7 +66831,12 @@ interface GithubPullRequestCreated {
      * 30) and `options.page` page through history. Unauthenticated calls are capped at 60
      * requests/hour per IP — GitHub's own published ceiling, not something this provider adds.
      * THROWS on an unknown owner/repo (404) or a rate limit (403/429); a repo with no commits yet
-     * (409, GitHub's own empty-history response) returns `commits: []`, not a throw.
+     * (409, GitHub's own empty-history response) returns `commits: []`, not a throw. `coverage`
+     * says how much of the list this page is (`stopReason`, and `nextCursor` while more remains);
+     * pass `coverage.nextCursor` back as `options.after` with the same other options to read the
+     * next page (a search stops at the 1,000-result cap GitHub sets and says so). A commit-log
+     * cursor is pinned to the commit the first page started at, so new commits landing between
+     * pages never shift it.
      */
     listCommits(owner: string, repo: string, options?: GithubListCommitsOptions): Promise<GithubListCommitsResult>;
 
@@ -66822,7 +66851,10 @@ interface GithubPullRequestCreated {
      * an unknown owner/repo (404) or a rate limit (403/429); a repo with no releases yet returns
      * `releases: []`, not a throw. For a package's LATEST changelog entry read this, not
      * `getFileContents` on CHANGELOG.md: a committed changelog can lag the Releases feed by a
-     * release.
+     * release. `coverage` says how much of the list this page is (`stopReason`, and `nextCursor`
+     * while more remains); pass `coverage.nextCursor` back as `options.after` with the same other
+     * options to read the next page (a search stops at the 1,000-result cap GitHub sets and says
+     * so).
      */
     listReleases(owner: string, repo: string, options?: GithubListReleasesOptions): Promise<GithubListReleasesResult>;
 
@@ -66874,7 +66906,10 @@ interface GithubPullRequestCreated {
      * (`owner/name`) and URL. `options.sort` (`comments`/`reactions`/`created`/`updated`, default
      * relevance), `options.order`, `options.per_page` (1-100) and `options.page`. Uses the
      * stricter search ceiling: 10 requests/minute per IP. THROWS on an invalid query (422) or a
-     * rate limit (403/429).
+     * rate limit (403/429). `coverage` says how much of the list this page is (`stopReason`, and
+     * `nextCursor` while more remains); pass `coverage.nextCursor` back as `options.after` with
+     * the same other options to read the next page (a search stops at the 1,000-result cap GitHub
+     * sets and says so).
      */
     searchIssues(query: string, options?: GithubSearchIssuesOptions): Promise<GithubSearchIssuesResult>;
 
@@ -66965,7 +67000,10 @@ interface GithubPullRequestCreated {
      * type and relevance score. A hit carries no name, company or bio: read those with
      * `getUser(login)`. `options.sort` (`followers`/`repositories`/`joined`), `order`, `per_page`
      * (1-100) and `page`. On the stricter 10 requests/minute anonymous search bucket. THROWS on an
-     * invalid query (422) or a rate limit (403/429).
+     * invalid query (422) or a rate limit (403/429). `coverage` says how much of the list this
+     * page is (`stopReason`, and `nextCursor` while more remains); pass `coverage.nextCursor` back
+     * as `options.after` with the same other options to read the next page (a search stops at the
+     * 1,000-result cap GitHub sets and says so).
      */
     searchUsers(query: string, options?: GithubSearchUsersOptions): Promise<GithubSearchUsersResult>;
 
@@ -67025,7 +67063,10 @@ interface GithubPullRequestCreated {
      * same 60 requests/hour per IP unauthenticated ceiling as
      * `listCommits`/`listReleases`/`getRepo`/`listIssues`. THROWS on an unknown owner/repo (404)
      * or a rate limit (403/429); a repo with no matching pull requests returns `pullRequests: []`,
-     * not a throw.
+     * not a throw. `coverage` says how much of the list this page is (`stopReason`, and
+     * `nextCursor` while more remains); pass `coverage.nextCursor` back as `options.after` with
+     * the same other options to read the next page (a search stops at the 1,000-result cap GitHub
+     * sets and says so).
      */
     listPullRequests(owner: string, repo: string, options?: GithubListPullRequestsOptions): Promise<GithubListPullRequestsResult>;
 
@@ -95286,6 +95327,10 @@ interface LululemonSearch {
     // it back verbatim — it is NOT offset + products.length, because a row that
     // was reached for and lost is dropped from products and named in warnings, so
     // a page of 24 can hand back 22 rows.
+  coverage: ListCoverage; // How much of lululemon's match list this page is: `available` is the store's own match
+    // count (null when the product-index fallback answered, whose count is ours); pass
+    // `coverage.nextCursor` back as `after`, with the same query and country, for the next
+    // page, null at the end.
   warnings: string[];
 }
 
@@ -95334,6 +95379,15 @@ interface LululemonSizeGuide {
   warnings: string[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * lululemon's athletic apparel catalogue — search it, and read one product's full
    * configurator: every colourway with its own price and images, the size options, and which
@@ -95346,18 +95400,20 @@ interface LululemonSizeGuide {
      * stock. Reads the store's OWN search service, which prices every row itself; only when that
      * service does not answer does it fall back to ranking the site's published product index and
      * pricing each row from a third-party catalogue, where a row it does not carry comes back with
-     * `priced: false` and the fallback is named in `warnings`. PAGED: `matched` is the total match
-     * count and `nextOffset` is the offset that reads the next page, or null at the end — pass it
-     * back verbatim rather than adding `products.length`. `limit` is rows per page (default 8, max
-     * 24), `offset` where the page starts (default 0). An offset past the end is an empty page,
-     * not an error. A category is just a query — the site's own URL segments (`womens-leggings`,
-     * `men-joggers`) are ranked over, so `{ query: "womens leggings", offset }` walks that
-     * category. CANADA: `country: "ca"` searches the Canadian store (shop.lululemon.com/en-ca) —
-     * CAD prices, Canadian sale prices and stock, and every row's `url` is the /en-ca/ page, so
-     * the row passed straight to `getProduct` reads the Canadian record too. Default "us". The
-     * answer's `country` and `currency` say which store answered.
+     * `priced: false` and the fallback is named in `warnings`. PAGED: `coverage` says how much of
+     * the store's match list this page is (`available` is its match count, kept on every page) and
+     * `coverage.nextCursor` goes back as `after`, with the same query and country, for the next
+     * page, null at the end. `matched` and `nextOffset` say the same as numbers — pass
+     * `nextOffset` back verbatim rather than adding `products.length`. `limit` is rows per page
+     * (default 8, max 24), `offset` where the page starts (default 0). An offset past the end is
+     * an empty page, not an error. A category is just a query — the site's own URL segments
+     * (`womens-leggings`, `men-joggers`) are ranked over, so `{ query: "womens leggings", offset
+     * }` walks that category. CANADA: `country: "ca"` searches the Canadian store
+     * (shop.lululemon.com/en-ca) — CAD prices, Canadian sale prices and stock, and every row's
+     * `url` is the /en-ca/ page, so the row passed straight to `getProduct` reads the Canadian
+     * record too. Default "us". The answer's `country` and `currency` say which store answered.
      */
-    search(query: {query: string, limit?: number, offset?: number, country?: "us" | "ca"}): Promise<LululemonSearch>;
+    search(query: {query: string, limit?: number, offset?: number, after?: string /* `coverage.nextCursor` from the previous answer, passed back unchanged with the same query and country (wins over `offset` and `limit`, and keeps the page size of that answer). */, country?: "us" | "ca"}): Promise<LululemonSearch>;
 
     /**
      * Reads one product's full configurator the way its product page presents it — every colourway
@@ -96020,6 +96076,7 @@ interface MangoSearchArgs {
   inStockOnly?: boolean;
   limit?: number; // 1-60, default 20. For more, page with offset.
   offset?: number; // Listing position to start at — pass the previous result's nextOffset. Default 0.
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged with the same query, category, gender, size, onSaleOnly, inStockOnly and country (wins over offset).
   country?: MangoCountry; // "us" (default) or "ca" for Canadian prices (CAD), stock and URLs.
 }
 
@@ -96079,6 +96136,16 @@ interface MangoSearchResult {
   hasMore: boolean; // More of the category remains — fewer hits than limit does NOT mean the category is done.
   nextOffset: number | null; // Pass as offset to read the next stretch: while (r.hasMore) r = await searchProducts({ ...args, offset: r.nextOffset }). Null when done.
   warnings: string[]; // Listed products that could not be read; empty on a whole answer.
+  coverage: ListCoverage; // How much of the listing this call is: `stopReason` limit while more remains, source-failed when a listed product could not be read; `available` is the product count only for an unfiltered listing read to its end. Pass `coverage.nextCursor` back as `after` for the next stretch, null at the end.
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -123679,6 +123746,7 @@ interface QuinceSearchArgs {
   inStockOnly?: boolean;
   limit?: number;
   country?: QuinceCountry; // Which store: "us" (default, USD) or "ca" (Canadian store, CAD, a smaller catalogue).
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged with the same query, gender, size, inStockOnly and country (it keeps the page size of that answer).
 }
 
 interface QuinceProductRef {
@@ -123711,6 +123779,7 @@ interface QuinceSearchResult {
   currency: string;
   total: number;
   hits: QuinceSearchHit[];
+  coverage: ListCoverage; // How much of the match list this page is: `available` is the count of matches Quince states; pass `coverage.nextCursor` back as `after` for the next page, null at the end.
 }
 
 interface QuinceVariant {
@@ -123741,6 +123810,15 @@ interface QuinceProduct {
   variants: QuinceVariant[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Quince (quince.com) apparel and home store. Searches the live catalog (men's/women's, size,
    * in-stock) and reads one product's per-variant size, color, price and live stock. US store by
@@ -123751,7 +123829,12 @@ interface QuinceProduct {
      * Searches Quince's live apparel catalog the way a shopper would ("men's sweater", "cashmere
      * crewneck"), optionally narrowed to men/women, a size and in-stock only. Returns one row per
      * product color with its price and the handle getProduct takes. US store by default; country:
-     * "ca" searches the Canadian store, prices in CAD, /ca/ URLs. The way in.
+     * "ca" searches the Canadian store, prices in CAD, /ca/ URLs. The way in. Returns one page
+     * (`limit`, default 20, up to 100): `coverage` says how many of Quince's own matches that is
+     * (`available`), and `coverage.nextCursor` goes back as `after`, with the same query, gender,
+     * size, inStockOnly and country, for the next page; null at the end. Quince serves only the
+     * first 2,500 matches of any search: past that `stopReason` is `source-cap` with no cursor, so
+     * narrow the query or filters.
      */
     searchProducts(args: QuinceSearchArgs | string): Promise<QuinceSearchResult>;
 
@@ -169426,6 +169509,7 @@ interface YelpSearchArgs {
   features?: string[]; // the site's own labels — read the values off a result, never guess one from prose
   category?: string; // category alias, e.g. "ramen"
   start?: number; // offset: 10 = page 2, 20 = page 3
+  after?: string; // `coverage.nextCursor` of the previous answer, passed back unchanged with the same term, location, sort and filters (wins over start)
 }
 
 interface YelpCategoryRef {
@@ -169828,7 +169912,10 @@ interface YelpReviewPosted {
      * and paging by start offset, and returns real, currently-listed businesses with their /biz/
      * alias, Yelp's own business id, rating, review count, price tier, neighborhood, categories
      * and street address (coordinates when the page's map has loaded; use searchNearby for
-     * coordinates and distance). Read-only.
+     * coordinates and distance). Read-only. One call reads one results page (about 10 businesses);
+     * the array carries `coverage` (Yelp's own result count as `available`), and
+     * `coverage.nextCursor` passed back as `after`, with the same term, location, sort and
+     * filters, reads on; null at the end.
      */
     search(args: YelpSearchArgs): Promise<YelpSearchResult[]>;
 

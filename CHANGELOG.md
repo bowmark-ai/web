@@ -7,6 +7,159 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.103.0 (2026-12-13)
+
+**Websites**
+
+- +62 websites, +299 functions, -67 websites, -578 functions. 168,937 websites and 1,753,714 functions in all.
+
+Added:
+
+- 53 websites, functions not listed yet:
+  - 4inkjets.com
+  - akuwoodpanel.nl
+  - apol.de
+  - apreciart.pe
+  - arena.pl
+  - bazaarspot.net
+  - benavides.com.mx
+  - betonvivet.com
+  - browniepointsinc.com
+  - dekoff.com
+  - directjobhub.com
+  - djangotricks.com
+  - europeanperfumes.com
+  - expert.nl
+  - glamira.is
+  - guidetoiceland.is
+  - hk-water.com
+  - hoiio.com
+  - homematch.ch
+  - jackysbrandshop.com
+  - kaffeehenk.at
+  - klbikes.de
+  - knobdepot.com
+  - kompanero.in
+  - lampfee.com
+  - laveliya.com.au
+  - leafwatt.com
+  - luftballonhaus.de
+  - marzanoresources.com
+  - medewo.com
+  - mrchristmas.com
+  - namestaj.rs
+  - nomesnobrasil.com
+  - partao.fi
+  - pasadenastarnews.com
+  - praeg.at
+  - prosport.md
+  - puresativa.com
+  - riverdata.org
+  - scottaronow.com
+  - secretsales.com
+  - shpock.com
+  - solankitextileagency.com
+  - sunjoyonline.com
+  - termocenter.ee
+  - tesoroa.com
+  - thetimes-tribune.com
+  - triangleoshkosh.com
+  - tribit.com
+  - truevalue.com
+  - tsport.ca
+  - ucc.edu.gh
+  - vianido.com
+- 3 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - bangalorerefinery.com
+  - bendpak.com
+  - theshirtfather.de
+- justpadel.com: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+- delight.ai: `assess_ai_readiness`, `delight_get_page`, `delight_get_started`, `delight_list_content`, `delight_search`
+- pharos.xyz: `estimate_gas`, `eth_call`, `get_balance`, `get_block`, `get_block_number`, `get_chain_info`, `get_code`, `get_gas_price`, `get_logs`, `get_storage_at`, `get_transaction`, `get_transaction_count`, `get_transaction_receipt`, `send_raw_transaction`
+- salsag.ro: `search_products`
+- konner-sohnen.com: `search_shop_policies_and_faqs`
+- guitartuna.com: `show_tuner`
+
+Changed:
+
+- tierragro.com: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+
+Removed:
+
+- 30 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - 5hourenergy.com
+  - acon24.com
+  - ankhway.com
+  - bedarcollection.com
+  - childsplayclothing.com
+  - corkub.com
+  - cornier-factory.com
+  - cosmetihub.com
+  - discountfurnitureburlington.com
+  - extremecanopy.com
+  - havalab.com
+  - jarrow.com
+  - kitchenrestock.com
+  - krinos.com
+  - lifeboostcoffee.com
+  - linennaive.com
+  - lootcrate.com
+  - lukemitchellbooks.com
+  - magimix.fr
+  - mecamoda.it
+  - megamallmart.co.in
+  - megapaca.shop
+  - messersmilltownfurniture.com
+  - nordicpeace.com
+  - optisofa.com
+  - queuniverse.com
+  - schee.shop
+  - shopcannastyle.com
+  - sirenmarine.com
+  - winevins.com
+- 25 websites, functions not listed yet:
+  - angelico.it
+  - bettcofurniture.com
+  - bugsdirect.com
+  - bushtukah.com
+  - buynblue.com
+  - choiceboutique.com
+  - customizeaf.com
+  - e-mood.shop
+  - hometownfurniturestore.com
+  - kavu.com
+  - lbskate.com
+  - lilyease.com
+  - majestronicz.in
+  - mamansh.com
+  - maxbotix.com
+  - milliesavage.com
+  - rexing.com
+  - sosove.com
+  - studiosevendesigns.com
+  - suavecito.com
+  - taninihome.com
+  - tapeteexclusive.com.br
+  - tolvexco.com
+  - vmcchineseparts.com
+  - wasparfum.nl
+- 7 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - ascentflyfishing.com
+  - bambibaby.com
+  - gooseandganderltd.com
+  - luminesy.com
+  - thronescience.com
+  - tmlewin.co.uk
+  - vanness1938.com
+- 4 websites, each with `search_shop_policies_and_faqs`:
+  - clawhammersupply.com
+  - cordstudio.in
+  - coromandelwatchco.com
+  - sisterjane.com
+- geminfo.app: `create_my_appointment`, `create_my_news_post`, `get_account_appointments`, `get_account_booking`, `get_account_campaign`, `get_account_custom_page`, `get_account_messages`, `get_business_details`, `get_document_text`, `get_events`, `get_firmenbuch`, `get_my_ai_analytics`, `get_news`, `get_polls`, `get_portal_info`, `get_region_overview`, `get_weather`, `list_my_accounts`, `list_my_inquiries_and_bookings`, `prepare_appointment_request`, `prepare_contact_inquiry`, `prepare_issue_report`, `prepare_timeslot_booking`, `query_poi_route`, `search_businesses`, `search_regions`, `update_my_opening_hours`, `update_my_profile_info`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.102.0 (2026-12-13)
 
 **Websites**

@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: fd9b745e488e7b7e88929210862bfaade378a9a7f1414bcf86ec3cc2fad50298
+# Manifest version: ce70cee5a3bdf439c847d254a39115f1cabde4ced4bdbed7cebc2f6317e33539
 # 104 capabilities, 1161 providers, 7302 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -43462,9 +43462,11 @@ class Prv_github_GithubListSecurityAdvisoriesOptions_In(TypedDict):
     repo: NotRequired[str]
     severity: NotRequired[str]
     per_page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_github_GithubListSecurityAdvisoriesResult_Out(TypedDict):
     advisories: list[Prv_github_GithubAdvisory_Out]
+    coverage: Prv_github_ListCoverage_Out
     warnings: list[str]
 
 class Prv_github_GithubAdvisory_Out(TypedDict):
@@ -43483,6 +43485,14 @@ class Prv_github_GithubAdvisory_Out_vulnerabilities_item_Out(TypedDict):
     vulnerableVersionRange: str | None
     patchedVersions: str | None
 
+class Prv_github_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_github_GithubListCommitsOptions_In(TypedDict):
     sha: NotRequired[str]
     since: NotRequired[str]
@@ -43490,9 +43500,11 @@ class Prv_github_GithubListCommitsOptions_In(TypedDict):
     author: NotRequired[str]
     per_page: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_github_GithubListCommitsResult_Out(TypedDict):
     commits: list[Prv_github_GithubCommit_Out]
+    coverage: Prv_github_ListCoverage_Out
     warnings: list[str]
 
 class Prv_github_GithubCommit_Out(TypedDict):
@@ -43507,9 +43519,11 @@ class Prv_github_GithubCommit_Out(TypedDict):
 class Prv_github_GithubListReleasesOptions_In(TypedDict):
     per_page: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_github_GithubListReleasesResult_Out(TypedDict):
     releases: list[Prv_github_GithubRelease_Out]
+    coverage: Prv_github_ListCoverage_Out
     warnings: list[str]
 
 class Prv_github_GithubRelease_Out(TypedDict):
@@ -43599,10 +43613,12 @@ class Prv_github_GithubSearchIssuesOptions_In(TypedDict):
     order: NotRequired[Literal["asc"] | Literal["desc"]]
     per_page: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_github_GithubSearchIssuesResult_Out(TypedDict):
     totalCount: float
     issues: list[Prv_github_GithubIssueSearchHit_Out]
+    coverage: Prv_github_ListCoverage_Out
     warnings: list[str]
 
 class Prv_github_GithubIssueSearchHit_Out(TypedDict):
@@ -43731,10 +43747,12 @@ class Prv_github_GithubSearchUsersOptions_In(TypedDict):
     order: NotRequired[Literal["asc"] | Literal["desc"]]
     per_page: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_github_GithubSearchUsersResult_Out(TypedDict):
     totalCount: float
     users: list[Prv_github_GithubUserHit_Out]
+    coverage: Prv_github_ListCoverage_Out
     warnings: list[str]
 
 class Prv_github_GithubUserHit_Out(TypedDict):
@@ -43815,9 +43833,11 @@ class Prv_github_GithubListPullRequestsOptions_In(TypedDict):
     head: NotRequired[str]
     per_page: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_github_GithubListPullRequestsResult_Out(TypedDict):
     pullRequests: list[Prv_github_GithubPullRequest_Out]
+    coverage: Prv_github_ListCoverage_Out
     warnings: list[str]
 
 class Prv_github_GithubPullRequest_Out(TypedDict):
@@ -62459,6 +62479,7 @@ class Prv_lululemon_search_query_In(TypedDict):
     query: str
     limit: NotRequired[float]
     offset: NotRequired[float]
+    after: NotRequired[str]
     country: NotRequired[Literal["us"] | Literal["ca"]]
 
 class Prv_lululemon_LululemonSearch_Out(TypedDict):
@@ -62469,6 +62490,7 @@ class Prv_lululemon_LululemonSearch_Out(TypedDict):
     matched: float
     offset: float
     nextOffset: float | None
+    coverage: Prv_lululemon_ListCoverage_Out
     warnings: list[str]
 
 class Prv_lululemon_LululemonRow_Out(TypedDict):
@@ -62485,6 +62507,14 @@ class Prv_lululemon_LululemonRow_Out(TypedDict):
     currency: str | None
     category: str | None
     colorFamilies: list[str]
+
+class Prv_lululemon_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_lululemon_getProduct_query_u0_In(TypedDict):
     productId: str
@@ -63073,6 +63103,7 @@ class Prv_mango_MangoSearchArgs_In(TypedDict):
     inStockOnly: NotRequired[bool]
     limit: NotRequired[float]
     offset: NotRequired[float]
+    after: NotRequired[str]
     country: NotRequired[Literal["us"] | Literal["ca"]]
 
 class Prv_mango_MangoSearchResult_Out(TypedDict):
@@ -63087,6 +63118,7 @@ class Prv_mango_MangoSearchResult_Out(TypedDict):
     hasMore: bool
     nextOffset: float | None
     warnings: list[str]
+    coverage: Prv_mango_ListCoverage_Out
 
 class Prv_mango_MangoProduct_Out(TypedDict):
     productId: str
@@ -63125,6 +63157,14 @@ class Prv_mango_MangoImages_Out(TypedDict):
     flat: str
     detail: str
     swatch: str
+
+class Prv_mango_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_mango_MangoProduct_In(TypedDict):
     productId: str
@@ -81275,6 +81315,7 @@ class Prv_quince_QuinceSearchArgs_In(TypedDict):
     inStockOnly: NotRequired[bool]
     limit: NotRequired[float]
     country: NotRequired[Literal["us"] | Literal["ca"]]
+    after: NotRequired[str]
 
 class Prv_quince_QuinceSearchResult_Out(TypedDict):
     query: str
@@ -81282,6 +81323,7 @@ class Prv_quince_QuinceSearchResult_Out(TypedDict):
     currency: str
     total: float
     hits: list[Prv_quince_QuinceSearchHit_Out]
+    coverage: Prv_quince_ListCoverage_Out
 
 class Prv_quince_QuinceSearchHit_Out(TypedDict):
     productId: float
@@ -81299,6 +81341,14 @@ class Prv_quince_QuinceSearchHit_Out(TypedDict):
     maxPrice: float | None
     inStock: bool
     image: str | None
+
+class Prv_quince_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_quince_QuinceProductRef_In(TypedDict):
     handle: NotRequired[str]
@@ -112756,6 +112806,7 @@ class Prv_yelp_YelpSearchArgs_In(TypedDict):
     features: NotRequired[Sequence[str]]
     category: NotRequired[str]
     start: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_yelp_YelpSearchResult_Out(TypedDict):
     name: str
@@ -136858,7 +136909,10 @@ class Prv_github(Protocol):
         Each advisory's GHSA id, CVE id, severity, summary, description, affected packages with
         vulnerable and patched version ranges, published date and URL. `severity`
         (low/medium/high/critical) filters. Keyless REST, shares the 60 requests/hour per IP
-        ceiling. A package with no advisories returns `advisories: []`.
+        ceiling. A package with no advisories returns `advisories: []`. `coverage` says how much
+        of the list this page is (`stopReason`, and `nextCursor` while more remains); pass
+        `coverage.nextCursor` back as `options.after` with the same other options to read the
+        next page (a search stops at the 1,000-result cap GitHub sets and says so).
         """
 
     async def listCommits(self, owner: str, repo: str, options: Prv_github_GithubListCommitsOptions_In | None = None, /) -> Prv_github_GithubListCommitsResult_Out:
@@ -136871,7 +136925,11 @@ class Prv_github(Protocol):
         capped at 60 requests/hour per IP — GitHub's own published ceiling, not something this
         provider adds. THROWS on an unknown owner/repo (404) or a rate limit (403/429); a repo
         with no commits yet (409, GitHub's own empty-history response) returns `commits: []`,
-        not a throw.
+        not a throw. `coverage` says how much of the list this page is (`stopReason`, and
+        `nextCursor` while more remains); pass `coverage.nextCursor` back as `options.after`
+        with the same other options to read the next page (a search stops at the 1,000-result
+        cap GitHub sets and says so). A commit-log cursor is pinned to the commit the first page
+        started at, so new commits landing between pages never shift it.
         """
 
     async def listReleases(self, owner: str, repo: str, options: Prv_github_GithubListReleasesOptions_In | None = None, /) -> Prv_github_GithubListReleasesResult_Out:
@@ -136885,7 +136943,10 @@ class Prv_github(Protocol):
         `listCommits` spends against. THROWS on an unknown owner/repo (404) or a rate limit
         (403/429); a repo with no releases yet returns `releases: []`, not a throw. For a
         package's LATEST changelog entry read this, not `getFileContents` on CHANGELOG.md: a
-        committed changelog can lag the Releases feed by a release.
+        committed changelog can lag the Releases feed by a release. `coverage` says how much of
+        the list this page is (`stopReason`, and `nextCursor` while more remains); pass
+        `coverage.nextCursor` back as `options.after` with the same other options to read the
+        next page (a search stops at the 1,000-result cap GitHub sets and says so).
         """
 
     async def listContributors(self, owner: str, repo: str, options: Prv_github_GithubListContributorsOptions_In | None = None, /) -> Prv_github_GithubListContributorsResult_Out:
@@ -136935,6 +136996,10 @@ class Prv_github(Protocol):
         (`comments`/`reactions`/`created`/`updated`, default relevance), `options.order`,
         `options.per_page` (1-100) and `options.page`. Uses the stricter search ceiling: 10
         requests/minute per IP. THROWS on an invalid query (422) or a rate limit (403/429).
+        `coverage` says how much of the list this page is (`stopReason`, and `nextCursor` while
+        more remains); pass `coverage.nextCursor` back as `options.after` with the same other
+        options to read the next page (a search stops at the 1,000-result cap GitHub sets and
+        says so).
         """
 
     async def getReadme(self, owner: str, repo: str, /) -> Prv_github_GithubReadme_Out:
@@ -137018,7 +137083,10 @@ class Prv_github(Protocol):
         profile URL, account type and relevance score. A hit carries no name, company or bio:
         read those with `getUser(login)`. `options.sort` (`followers`/`repositories`/`joined`),
         `order`, `per_page` (1-100) and `page`. On the stricter 10 requests/minute anonymous
-        search bucket. THROWS on an invalid query (422) or a rate limit (403/429).
+        search bucket. THROWS on an invalid query (422) or a rate limit (403/429). `coverage`
+        says how much of the list this page is (`stopReason`, and `nextCursor` while more
+        remains); pass `coverage.nextCursor` back as `options.after` with the same other options
+        to read the next page (a search stops at the 1,000-result cap GitHub sets and says so).
         """
 
     async def listOrganizationMembers(self, org: str, options: Prv_github_GithubListOrganizationMembersOptions_In | None = None, /) -> Prv_github_GithubListOrganizationMembersResult_Out:
@@ -137074,7 +137142,10 @@ class Prv_github(Protocol):
         Shares the same 60 requests/hour per IP unauthenticated ceiling as
         `listCommits`/`listReleases`/`getRepo`/`listIssues`. THROWS on an unknown owner/repo
         (404) or a rate limit (403/429); a repo with no matching pull requests returns
-        `pullRequests: []`, not a throw.
+        `pullRequests: []`, not a throw. `coverage` says how much of the list this page is
+        (`stopReason`, and `nextCursor` while more remains); pass `coverage.nextCursor` back as
+        `options.after` with the same other options to read the next page (a search stops at the
+        1,000-result cap GitHub sets and says so).
         """
 
     async def getIssue(self, owner: str, repo: str, issueNumber: float, /) -> Prv_github_GithubIssueDetail_Out:
@@ -146729,16 +146800,18 @@ class Prv_lululemon(Protocol):
         when that service does not answer does it fall back to ranking the site's published
         product index and pricing each row from a third-party catalogue, where a row it does not
         carry comes back with `priced: false` and the fallback is named in `warnings`. PAGED:
-        `matched` is the total match count and `nextOffset` is the offset that reads the next
-        page, or null at the end — pass it back verbatim rather than adding `products.length`.
-        `limit` is rows per page (default 8, max 24), `offset` where the page starts (default
-        0). An offset past the end is an empty page, not an error. A category is just a query —
-        the site's own URL segments (`womens-leggings`, `men-joggers`) are ranked over, so `{
-        query: "womens leggings", offset }` walks that category. CANADA: `country: "ca"`
-        searches the Canadian store (shop.lululemon.com/en-ca) — CAD prices, Canadian sale
-        prices and stock, and every row's `url` is the /en-ca/ page, so the row passed straight
-        to `getProduct` reads the Canadian record too. Default "us". The answer's `country` and
-        `currency` say which store answered.
+        `coverage` says how much of the store's match list this page is (`available` is its
+        match count, kept on every page) and `coverage.nextCursor` goes back as `after`, with
+        the same query and country, for the next page, null at the end. `matched` and
+        `nextOffset` say the same as numbers — pass `nextOffset` back verbatim rather than
+        adding `products.length`. `limit` is rows per page (default 8, max 24), `offset` where
+        the page starts (default 0). An offset past the end is an empty page, not an error. A
+        category is just a query — the site's own URL segments (`womens-leggings`,
+        `men-joggers`) are ranked over, so `{ query: "womens leggings", offset }` walks that
+        category. CANADA: `country: "ca"` searches the Canadian store (shop.lululemon.com/en-ca)
+        — CAD prices, Canadian sale prices and stock, and every row's `url` is the /en-ca/ page,
+        so the row passed straight to `getProduct` reads the Canadian record too. Default "us".
+        The answer's `country` and `currency` say which store answered.
         """
 
     async def getProduct(self, query: Prv_lululemon_getProduct_query_u0_In | Prv_lululemon_LululemonRow_In, /) -> Prv_lululemon_LululemonProduct_Out:
@@ -155665,7 +155738,11 @@ class Prv_quince(Protocol):
         "cashmere crewneck"), optionally narrowed to men/women, a size and in-stock only.
         Returns one row per product color with its price and the handle getProduct takes. US
         store by default; country: "ca" searches the Canadian store, prices in CAD, /ca/ URLs.
-        The way in.
+        The way in. Returns one page (`limit`, default 20, up to 100): `coverage` says how many
+        of Quince's own matches that is (`available`), and `coverage.nextCursor` goes back as
+        `after`, with the same query, gender, size, inStockOnly and country, for the next page;
+        null at the end. Quince serves only the first 2,500 matches of any search: past that
+        `stopReason` is `source-cap` with no cursor, so narrow the query or filters.
         """
 
     async def getProduct(self, handle: str | Prv_quince_QuinceProductRef_In, /) -> Prv_quince_QuinceProduct_Out:
@@ -170535,7 +170612,10 @@ class Prv_yelp(Protocol):
         filters and paging by start offset, and returns real, currently-listed businesses with
         their /biz/ alias, Yelp's own business id, rating, review count, price tier,
         neighborhood, categories and street address (coordinates when the page's map has loaded;
-        use searchNearby for coordinates and distance). Read-only.
+        use searchNearby for coordinates and distance). Read-only. One call reads one results
+        page (about 10 businesses); the array carries `coverage` (Yelp's own result count as
+        `available`), and `coverage.nextCursor` passed back as `after`, with the same term,
+        location, sort and filters, reads on; null at the end.
         """
 
     async def getBusiness(self, ref: str, options: Prv_yelp_getBusiness_options_In | None = None, /) -> Prv_yelp_YelpBusiness_Out:
