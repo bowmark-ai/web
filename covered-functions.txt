@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 168,384 sites, generated 2026-12-13.
+# Every website Bowmark covers and the functions it has: 168,386 sites, generated 2026-12-13.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -67234,6 +67234,7 @@ cherry-pocket-shop.myshopify.com	a9af6443
 cherry-trees-christmas.myshopify.com	a9af6443
 cherryblossomsquilting.com	bb34c1bd
 cherrybombfitness1.myshopify.com	a9af6443
+cherrybox.gr	da39a3ee
 cherryclassics.com	a7746365
 cherrycollectables.com.au	37007769
 cherrycutlery.com	bb34c1bd
@@ -136125,6 +136126,7 @@ recanati-winery.com	bb34c1bd
 recapturedesigns-com.myshopify.com	a9af6443
 recar-autoricambi.myshopify.com	a9af6443
 receive-joy.myshopify.com	a9af6443
+recentfunding.com	da39a3ee
 recently-viewed-products-zestard.myshopify.com	a9af6443
 recess-apparel-llc.myshopify.com	a9af6443
 recessionartshows.com	bb34c1bd
