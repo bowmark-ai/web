@@ -347,7 +347,8 @@ await save(session); // updated in place: Hilton re-sets cookies, so store it af
   the member in again), `egress_ip_blocked` (your address, see above), `hilton_session_invalid`
   / `hilton_session_no_cookies` (not a session this module made), or `hilton_call_failed`
   (anything else; `err.envelope` carries the run, its `runId` and `diagnosis`), or
-  `hilton_bad_arguments`. A `partial` answer throws rather than returning a narrower object as whole.
+  `hilton_bad_arguments` (Hilton's function refused the argument as written, e.g. an empty
+  query or a check-out before check-in; the message says what it wants). A `partial` answer throws rather than returning a narrower object as whole.
 - Each function takes an optional last argument (`apiKey`, `baseUrl`, `fetch`, `headers`,
   `signal`, `onLog`); any other key is dropped, so it cannot change the egress or the session.
 - Concurrent READS on one session are safe: each merges the cookies Hilton re-set into the
@@ -406,6 +407,9 @@ await getHotel({ hotel: "NYCNHHH" }, { route: "local" }); // force a route
 - Leave `route` out (or `"auto"`) for the split above. With `auto`, a local read refused on this
   machine's IP (`egress_ip_blocked`) runs once more on Bowmark's network and says so
   (`meta.fallbackFrom: "local"`); a route you named is never retried elsewhere.
+- `meta.caveats` is set when the answer is real but narrower than asked and no call failed
+  (e.g. `usePoints` on `searchHotels` prices in cash; `fromPoints` is Points Explorer's lowest
+  reward). A run where a call FAILED throws instead.
 - On an array result (`suggestPlaces`, `listCreditCards`) `meta` is a property of the array:
   `console.log` shows it, `JSON.stringify` leaves it out.
 - A failure throws `BowmarkError` (`egress_ip_blocked`, `hilton_call_failed`,
@@ -473,6 +477,7 @@ client does — see `packages/bowmark-web/python/README.md` if you hit this from
 | `BowmarkError`, `code: "wire_refused"` | An argument the wire cannot carry | Fix the argument; the message names the exact path, `args[0].when.checkIn` |
 | `BowmarkError`, `code: "bad_argument"` | An argument the declared signature does not accept | Same — the message names the path and what was expected |
 | `BowmarkError`, `code: "unknown_function"` | A KNOWN unit, and no such function on it in this package's declarations | Check the name, or upgrade — the library may have grown it since this version |
+| `BowmarkError`, `code: "aborted"` | Your own `signal` stopped the request before an answer arrived (e.g. a Lambda timeout) | Nothing failed between you and Bowmark. A run it started may still finish on Bowmark's side; call again if you still want the answer |
 | `BowmarkError`, `code: "network_error"` | No response came back: the request may not have reached Bowmark | Retried already where it is safe (`run(…, { idempotent: true })`, a session close). Otherwise call again, after checking first if the call started anything billed |
 | `BowmarkError`, any other `code` | The call failed, or the transport did | Branch on `code`; `error` is prose written for an agent, `code` is for your `catch` |
 

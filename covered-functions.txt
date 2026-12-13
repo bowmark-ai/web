@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 168,365 sites, generated 2026-12-13.
+# Every website Bowmark covers and the functions it has: 168,357 sites, generated 2026-12-13.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1228,7 +1228,6 @@
 = 66adcfb0 get_product#692d777c get_store_information#8fa34338 list_brands#6164e392 list_categories#6164e392 list_filter_landings#b2dd24af search_products#4cf8927a
 = 66b78858 getModel listModels
 = 66d4f3e3 lista_get_borrow_markets#945f33d4 lista_get_cdp_markets#9c607111 lista_get_credit_score#43c28376 lista_get_dashboard#43c28376 lista_get_lending_vaults#7116a8a2 lista_get_oracle_price#891b8acf lista_get_position#43c28376 lista_get_rwa_products#7eafa29f lista_get_staking_info#99a82ecf
-= 66e74dac build_cart_link#06599bd7 checkout_session#87188d7f getProduct get_product#42a4cb36 listCategories listProducts searchProducts search_products#92451c01 shop_info#a6449078
 = 66ee0e3d query_docs_filesystem_komerza_documentation#1c279d62 search_komerza_documentation#1401a64b submit_feedback#7fd329e5
 = 6761a7fa create_order#8928ff53 get_checkout_payments#59fcd418 get_cities#e9ed9586 get_deliveries#87b7a2c3 get_deliveries_services#87b7a2c3 get_delivery_points#4345082d get_item_order#94b2a9a5 get_payment_link#d445b727 get_product_details#5c5cc564 get_warehouses#87b7a2c3 search_products#06d46be5
 = 677c5321 search_properties#7b0f4ad2
@@ -56026,6 +56025,7 @@ bae-the-label-3.myshopify.com	61e64875
 baeckerei-cafe-eckert.de	37007769
 baeckerei-reitberger.myshopify.com	a9af6443
 baeckereilenk.myshopify.com	a9af6443
+baen.com	da39a3ee
 baer-schuhe.de	37007769
 baer-shoes.com	61e64875
 baerenwerke.de	da39a3ee
@@ -65837,7 +65837,6 @@ cateringbymopsie.com	bb34c1bd
 cateringequipment-uk.co.uk	bb34c1bd
 caterkids.myshopify.com	a9af6443
 catermarket.co.za	bb34c1bd
-caterpillarcr.com	da39a3ee
 caterpillargt.com	61e64875
 caterpillarhn.com	61e64875
 caterpillarsv.com	61e64875
@@ -69641,7 +69640,6 @@ cometeer.com	53bf5172
 cometkartsales.com	a7746365
 comfenalco.com	685e74a3
 comfertil.com	bb34c1bd
-comfitunderwear.nl	da39a3ee
 comfneat.myshopify.com	a9af6443
 comfort-besorgt.myshopify.com	a9af6443
 comfort-shoe-shop-2.myshopify.com	a9af6443
@@ -70850,7 +70848,6 @@ countryhomesale.com	bb34c1bd
 countryhouse-rotterdam.nl	bb34c1bd
 countryimages.co.uk	bb34c1bd
 countryknives.com	05a9bb9e
-countrylifefoods.ca	da39a3ee
 countrylifefoods.com	37007769
 countrylivingmarketplace.myshopify.com	a9af6443
 countrylivingshop.co.uk	4479a458
@@ -93414,7 +93411,7 @@ happylittlesoles.co.uk	4479a458
 happymammoth.com	a7746365
 happymatcha.com.au	05a9bb9e
 happymessyplay.myshopify.com	a9af6443
-happymetal.co	66e74dac
+happymetal.co	05a9bb9e
 happynationz.ca	bb34c1bd
 happyneuronpro.com	bb34c1bd
 happynewwebshop.myshopify.com	a9af6443
@@ -95255,6 +95252,7 @@ hihva.myshopify.com	a9af6443
 hii-magazine-kiosk.myshopify.com	a9af6443
 hiiimag.myshopify.com	a9af6443
 hiiker.app	da39a3ee
+hiind.net	da39a3ee
 hijabcurl.in	da39a3ee
 hijabi.pk	a9af6443
 hijabians.com	4479a458
@@ -102693,6 +102691,7 @@ joypersonalcare.com	da39a3ee
 joypum.com	05a9bb9e
 joyrayflo.myshopify.com	a9af6443
 joyreactor.cc	da39a3ee
+joyreactor.com	da39a3ee
 joyride.city	bb34c1bd
 joysbookcorner.com	bb34c1bd
 joyshop10.com	bb34c1bd
@@ -107384,6 +107383,7 @@ lamborghinistore.com	a7746365
 lamby.myshopify.com	a9af6443
 lamda-drama.myshopify.com	a9af6443
 lameda.cc	a7746365
+lameesoftware.com	da39a3ee
 lamejorfurniture.com	4479a458
 lamellipodiumart.com	bb34c1bd
 lamerbaby.myshopify.com	a9af6443
@@ -107768,6 +107768,7 @@ lasvegaslacrosse.myshopify.com	a9af6443
 lasvegasmagicmushrooms.com	bb34c1bd
 lasvegaspride.org	05a9bb9e
 lasvegassafety.net	bb34c1bd
+laszlo.com.br	da39a3ee
 latabledarc.com	a7746365
 latableedulac.com	05a9bb9e
 latamelite.com	61e64875
@@ -108552,6 +108553,7 @@ leggins-love.de	61e64875
 leggins4less.myshopify.com	a9af6443
 leggiz-com.myshopify.com	a9af6443
 leggoons.myshopify.com	a9af6443
+leggott.ac.uk	da39a3ee
 legionathletics.com	05a9bb9e
 legioncaliente.com	05a9bb9e
 legionextranjera.com.ar	794b8973
@@ -109279,7 +109281,6 @@ lido-locarno.myshopify.com	a9af6443
 lidshd.com	a7746365
 liebeselement.de	da39a3ee
 liebichwein.com.au	bb34c1bd
-lieblingsgarn.de	4479a458
 lieblingsglas.com	a7746365
 lieblingskorb.de	4479a458
 lieblingsstueck.com	61e64875
@@ -109588,7 +109589,6 @@ liligalllery.com	05a9bb9e
 liliguanausa.org	bb34c1bd
 lilinappy.fr	da39a3ee
 liliome.com	05a9bb9e
-liliorigin.com	4479a458
 lilith-magic.com	bb34c1bd
 lilith-max-merch.myshopify.com	a9af6443
 lilitile.com	da39a3ee
@@ -109637,7 +109637,6 @@ lily-noelle.myshopify.com	a9af6443
 lily-of-the-valley-designs.myshopify.com	a9af6443
 lily.ee	bb34c1bd
 lilyandbirchco.com	bb34c1bd
-lilyandfox.co.uk	4479a458
 lilyandfox.com	fc552df4
 lilyandlynn.co.uk	bb34c1bd
 lilyandmeclothing.com	e7b8b954
@@ -109698,7 +109697,6 @@ limitedeportes.com	da39a3ee
 limitedgallery.ae	bb34c1bd
 limitedrungames.com	4479a458
 limitedrunshop.myshopify.com	a9af6443
-limitedsupply.co.za	4479a458
 limitlesslightsandsound.com	bb34c1bd
 limitlessnutritions.com	a9af6443
 limitlesspharma.com	a9af6443
@@ -112391,7 +112389,6 @@ ma-nu-lodge-trading-post.myshopify.com	a9af6443
 ma-rusfritrafikk.myshopify.com	a9af6443
 ma-sa-jp.myshopify.com	a9af6443
 ma-store-online.myshopify.com	a9af6443
-ma-vie.ma	4479a458
 ma7llat.com	bb34c1bd
 maaakee.myshopify.com	a9af6443
 maaengfab.com	bb34c1bd
@@ -115951,6 +115948,7 @@ mental-health-association-oklahoma-8544.myshopify.com	a9af6443
 mental-health-trainer.myshopify.com	a9af6443
 mentalhealth.org.uk	a9af6443
 mentalhealthcenterkids.com	4479a458
+mentalmens.com	e029e283
 mentamoda.co	a7746365
 mentaritoys.myshopify.com	a9af6443
 mentedcosmetics.com	61e64875
@@ -117624,7 +117622,6 @@ mitchellsicecream.myshopify.com	a9af6443
 mitchgillettemusic.myshopify.com	a9af6443
 mitchginn.com	05a9bb9e
 mitchs-esk8.myshopify.com	a9af6443
-mitec.ci	da39a3ee
 miteckenundkanten.com	e7b8b954
 miterset.myshopify.com	a9af6443
 miteshkhatri.com	05a9bb9e
@@ -128965,9 +128962,7 @@ payter.nl	685e74a3
 paytons.com.au	bb34c1bd
 payweeklyhome.uk	bb34c1bd
 pazarium.eu	4479a458
-pazhassigarden.in	da39a3ee
 pazianas.myshopify.com	a9af6443
-pazrodriguez.com	da39a3ee
 paztorras.com	da39a3ee
 pazzion.com	fc552df4
 pb-0110.myshopify.com	a9af6443
@@ -151255,7 +151250,6 @@ supfit.lv	bb34c1bd
 supherbscanada.store	bb34c1bd
 supiel.com.mx	a9af6443
 supla.info	bb34c1bd
-suportbicicleta.ro	357f4ac8
 suppdock.com	a7746365
 supplecollection.com	05a9bb9e
 supplement-warfare.myshopify.com	a9af6443
@@ -151581,6 +151575,7 @@ svenajednomestu.rs	61e64875
 svenniliebt.de	05a9bb9e
 svenskridsport.com	a7746365
 sveodkoze.rs	357f4ac8
+svestonwatches.com	da39a3ee
 svgart.org	bb34c1bd
 svgbomb.com	bb34c1bd
 svghubs.com	bb34c1bd
@@ -161669,7 +161664,6 @@ ukwazi.myshopify.com	a9af6443
 ulaanbaatar-ryogoku.myshopify.com	a9af6443
 ulandka.com	05a9bb9e
 ulanka.com	61e64875
-ulanzi.com	4479a458
 uldshop.myshopify.com	a9af6443
 ulduzcenter.com	05a9bb9e
 ulefone.com	a7746365
@@ -170612,16 +170606,13 @@ zarinacc.com	05a9bb9e
 zarino-originals.com	da39a3ee
 zariracollection.shop	61e64875
 zarissa.com	bb34c1bd
-zarkan.co	da39a3ee
 zarna-garg-comedy.myshopify.com	a9af6443
 zaropo.com	da39a3ee
 zarova-vodka.myshopify.com	a9af6443
-zarposhcollection.com	da39a3ee
 zarr.com.pk	4479a458
 zarsaland.ir	05a9bb9e
 zarsam.com	05a9bb9e
 zarto.pk	05a9bb9e
-zarukee.com	da39a3ee
 zaryadak.ir	05a9bb9e
 zasberry.com	bb34c1bd
 zaskabeer.myshopify.com	61e64875

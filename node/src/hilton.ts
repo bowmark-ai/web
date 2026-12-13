@@ -437,6 +437,18 @@ function signedOutByHilton(envelope: RunEnvelope<unknown>): boolean {
   return typeof envelope.error === "string" && envelope.error.includes(SIGNED_OUT_SENTENCE);
 }
 
+/** Every failure in the run was the caller's argument (the provider refused it as written, and the
+ * runtime marked it `fixable`). That is `hilton_bad_arguments`, so a caller can branch on bad input
+ * without reading prose; a run where any failure was something else stays as it was. */
+function badArguments(envelope: RunEnvelope<unknown>): boolean {
+  const failures = (envelope.incomplete as { failures?: unknown } | undefined)?.failures;
+  return (
+    Array.isArray(failures) &&
+    failures.length > 0 &&
+    failures.every((f) => (f as { fixable?: unknown })?.fixable === true)
+  );
+}
+
 async function call<T>(
   fn: ProviderFn,
   session: HiltonSession,
@@ -514,7 +526,9 @@ async function call<T>(
       ? "hilton_signed_out"
       : message.startsWith("egress_ip_blocked")
         ? "egress_ip_blocked"
-        : "hilton_call_failed";
+        : badArguments(envelope)
+          ? "hilton_bad_arguments"
+          : "hilton_call_failed";
   const err = new BowmarkError(`hilton.${fn}: ${message}`, {
     code,
     logs: envelope.logs ?? [],
@@ -815,6 +829,11 @@ export interface HiltonRouteMeta {
   fallbackFrom?: HiltonRoute;
   /** The run's id, for a support question or a trace. */
   runId?: string;
+  /** Set when the answer is real but narrower than asked, with no call failed: Hilton's function
+   * said what it could not do (e.g. `usePoints` on a search prices in cash, with `fromPoints` as
+   * Points Explorer's lowest reward). Read it before presenting the result as exactly what was
+   * asked. A run where any call FAILED throws instead. */
+  caveats?: string[];
   /** How long the run took on Bowmark's side, in milliseconds. */
   ms?: number;
 }
@@ -921,6 +940,23 @@ function withMeta<T>(result: T, meta: HiltonRouteMeta): HiltonRouted<T> {
   });
 }
 
+/** A `partial` run whose calls all answered, and whose only report is a function's own caveat
+ * (`incomplete.degraded[].warnings`, no `failures`): the data is real, so it is returned with the
+ * caveats rather than thrown away. Anything else that is not `ok` stays a failure. */
+function caveatsOnly(envelope: RunEnvelope<unknown>): string[] | null {
+  if (!envelope.ok || envelope.status !== "partial" || !("result" in envelope)) return null;
+  const inc = envelope.incomplete as { failures?: unknown; degraded?: unknown } | undefined;
+  if (Array.isArray(inc?.failures) && inc.failures.length > 0) return null;
+  if (!Array.isArray(inc?.degraded) || inc.degraded.length === 0) return null;
+  const out: string[] = [];
+  for (const d of inc.degraded) {
+    const w = (d as { warnings?: unknown })?.warnings;
+    if (!Array.isArray(w) || w.length === 0 || !w.every((x) => typeof x === "string")) return null;
+    out.push(...(w as string[]));
+  }
+  return out;
+}
+
 async function publicCall<T>(
   fn: HiltonPublicFn,
   arg: unknown,
@@ -962,6 +998,8 @@ async function publicCall<T>(
     ...(typeof envelope.ms === "number" ? { ms: envelope.ms } : {}),
   };
   if (okResult(envelope)) return withMeta(envelope.result as T, meta);
+  const caveats = caveatsOnly(envelope);
+  if (caveats) return withMeta(envelope.result as T, { ...meta, caveats });
 
   const message =
     envelope.error ||
@@ -971,7 +1009,11 @@ async function publicCall<T>(
     ? `route ${route}, after this machine's IP was refused on route ${fallbackFrom}`
     : `route ${route}`;
   const err = new BowmarkError(`hilton.${fn} (${where}): ${message}`, {
-    code: ipRefused(envelope) ? "egress_ip_blocked" : "hilton_call_failed",
+    code: ipRefused(envelope)
+      ? "egress_ip_blocked"
+      : badArguments(envelope)
+        ? "hilton_bad_arguments"
+        : "hilton_call_failed",
     logs: envelope.logs ?? [],
     path: `bowmark.providers.hilton.${fn}`,
   });

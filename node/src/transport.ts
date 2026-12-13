@@ -472,6 +472,15 @@ async function sendRequest<T>(
         await new Promise((resolve) => setTimeout(resolve, wait));
         continue;
       }
+      // The caller's own signal ended it: nothing failed between here and Bowmark, and
+      // "could not reach" would send them looking for an outage. A run already started may
+      // still finish on Bowmark's side, so say that too.
+      if (client.signal?.aborted) {
+        throw new BowmarkError(
+          `the request to ${client.baseUrl}${path} was stopped by your own abort signal before an answer arrived; a run it started may still finish on Bowmark's side`,
+          { code: "aborted", cause },
+        );
+      }
       const message = `could not reach ${client.baseUrl}${path}: ${causeMessage}`;
       throw new BowmarkError(message, {
         code: "network_error",
