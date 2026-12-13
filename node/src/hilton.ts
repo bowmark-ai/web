@@ -1,3 +1,4 @@
+/// <reference path="./generated/library.d.ts" />
 // `@bowmark/web/hilton` — the five signed-in Hilton Honors reads as plain typed functions,
 // for a caller who holds its members' Hilton sessions itself:
 //
@@ -12,6 +13,11 @@
 // The session object is updated IN PLACE after every call (`token` and `expiresAt` follow
 // the cookies Hilton re-set, `memberNumber` is filled from the first read that names it).
 // Persist it again after each call, or a refreshed cookie is lost.
+//
+// The eight public reads (suggestPlaces, searchHotels, getHotel, getRoomRates, quoteStay,
+// listOffers, getOffer, listCreditCards) are typed exports too, and each picks its own route:
+// the four Hilton only answers inside a real browser go to Bowmark's network, the rest run
+// from this process. Every result carries `meta.route` saying which one ran it.
 //
 // Deliberately NOT re-exported from `index.ts`: this file imports `run` from it, and a
 // re-export would make the two a cycle. It is its own package entry (`exports["./hilton"]`).
@@ -790,4 +796,251 @@ export async function probe(
     observedAt: new Date().toISOString(),
     recommendedEverySeconds: HILTON_PROBE_EVERY_SECONDS,
   };
+}
+
+// ---------------------------------------------------------------------------
+// The public reads, routed
+// ---------------------------------------------------------------------------
+
+/** Where a public read ran. `local`: from this process (`egress: "local"`, with
+ * `@bowmark/fingerprint` a Chrome TLS fingerprint), from the caller's own IP. `bowmark`: on
+ * Bowmark's network (its browsers and exits). */
+export type HiltonRoute = "local" | "bowmark";
+
+/** Which route ran a public read, attached to its result as `meta`. */
+export interface HiltonRouteMeta {
+  route: HiltonRoute;
+  /** Set when `route` was not the first one tried: the automatic choice ran locally, this
+   * machine's IP was refused, and the read ran again on Bowmark's network. */
+  fallbackFrom?: HiltonRoute;
+  /** The run's id, for a support question or a trace. */
+  runId?: string;
+  /** How long the run took on Bowmark's side, in milliseconds. */
+  ms?: number;
+}
+
+/** A public read's options: where to send the run (as for the signed-in reads), plus `route`.
+ * Leave `route` out (or `"auto"`) and each function picks: `getHotel`, `getRoomRates`,
+ * `quoteStay` and a DATED `searchHotels` go to Bowmark's network, because Hilton answers them
+ * only inside a real browser (measured 2026-12-13 from a datacenter and a home IP alike);
+ * everything else runs locally. Name a route to force it. */
+export type HiltonPublicOptions = HiltonCallOptions & { route?: HiltonRoute | "auto" };
+
+/** A public read's result with the route that ran it. On an array (`suggestPlaces`,
+ * `listCreditCards`) `meta` is an own property of the array: `console.log` shows it, and
+ * `JSON.stringify` leaves it out, as it does every non-index key of an array. */
+export type HiltonRouted<T> = T & { meta: HiltonRouteMeta };
+
+export type HiltonPublicFn =
+  | "suggestPlaces"
+  | "searchHotels"
+  | "getHotel"
+  | "getRoomRates"
+  | "quoteStay"
+  | "listOffers"
+  | "getOffer"
+  | "listCreditCards";
+
+/** The functions Hilton answers only inside a real browser. */
+const BROWSER_ONLY: ReadonlySet<HiltonPublicFn> = new Set([
+  "getHotel",
+  "getRoomRates",
+  "quoteStay",
+]);
+
+/** The route `auto` picks for `fn` called with `arg`. */
+export function hiltonRouteFor(fn: HiltonPublicFn, arg?: unknown): HiltonRoute {
+  if (BROWSER_ONLY.has(fn)) return "bowmark";
+  if (fn === "searchHotels") {
+    // Undated search (Points Explorer style) is answered browserless; a dated, priced one is not.
+    const dates = (arg as { dates?: unknown } | undefined)?.dates;
+    return dates !== undefined && dates !== null ? "bowmark" : "local";
+  }
+  return "local";
+}
+
+function argTextOf(fn: string, arg: unknown): string {
+  if (arg === undefined) return "";
+  try {
+    const text = JSON.stringify(arg);
+    return text === undefined ? "" : text;
+  } catch (err) {
+    throw new BowmarkError(
+      `hilton.${fn} takes plain JSON arguments: ${err instanceof Error ? err.message : String(err)}`,
+      { code: "hilton_bad_arguments" },
+    );
+  }
+}
+
+async function runPublic<T>(
+  fn: HiltonPublicFn,
+  argText: string,
+  route: HiltonRoute,
+  passed: Record<string, unknown>,
+): Promise<{ envelope: RunEnvelope<T>; route: HiltonRoute }> {
+  const script = `return await bowmark.providers.hilton.${fn}(${argText});`;
+  const envelope = await runImpl<T>(script, {
+    ...passed,
+    ...(route === "local" ? { egress: "local" as const } : {}),
+  });
+  return { envelope, route };
+}
+
+/** This machine's IP was refused: the diagnosis said so (`verdict: "ip"`, set even when the
+ * provider's error names no host), or the error carries the `egress_ip_blocked` prefix. */
+function ipRefused(envelope: RunEnvelope<unknown>): boolean {
+  return (
+    envelope.diagnosis?.verdict === "ip" ||
+    (typeof envelope.error === "string" && envelope.error.startsWith("egress_ip_blocked"))
+  );
+}
+
+function okResult<T>(envelope: RunEnvelope<T>): boolean {
+  return (
+    envelope.ok &&
+    (envelope.status === "ok" || envelope.status === undefined) &&
+    "result" in envelope
+  );
+}
+
+function withMeta<T>(result: T, meta: HiltonRouteMeta): HiltonRouted<T> {
+  if (result !== null && typeof result === "object") {
+    // A copy, so a result the run hands out twice (or freezes) is never changed under anyone.
+    const copy = (Array.isArray(result) ? [...result] : { ...result }) as T;
+    Object.defineProperty(copy, "meta", {
+      value: meta,
+      enumerable: true,
+      configurable: true,
+      writable: true,
+    });
+    return copy as HiltonRouted<T>;
+  }
+  // A provider read always answers an object or an array; anything else is a broken answer.
+  throw new BowmarkError(`hilton: the run answered ${JSON.stringify(result)}, not a result`, {
+    code: "hilton_call_failed",
+  });
+}
+
+async function publicCall<T>(
+  fn: HiltonPublicFn,
+  arg: unknown,
+  opts: HiltonPublicOptions | undefined,
+): Promise<HiltonRouted<T>> {
+  const argText = argTextOf(fn, arg);
+  const asked = opts?.route ?? "auto";
+  if (asked !== "auto" && asked !== "local" && asked !== "bowmark") {
+    throw new BowmarkError(
+      `hilton.${fn}: route must be "auto", "local" or "bowmark", not ${JSON.stringify(asked)}`,
+      { code: "hilton_bad_arguments" },
+    );
+  }
+  // Route on what the run will actually receive (a function-valued or `toJSON` field is gone
+  // after JSON), never on the caller's raw object.
+  const sent: unknown = argText === "" ? undefined : JSON.parse(argText);
+  const first: HiltonRoute = asked === "auto" ? hiltonRouteFor(fn, sent) : asked;
+  const passed: Record<string, unknown> = {};
+  for (const k of PASS_THROUGH) if (opts && opts[k] !== undefined) passed[k] = opts[k];
+
+  let { envelope, route } = await runPublic<T>(fn, argText, first, passed);
+  let fallbackFrom: HiltonRoute | undefined;
+  // Automatic routing only: a local read this machine's IP was refused on runs again once on
+  // Bowmark's network. A route the caller named is never second-guessed.
+  if (
+    !okResult(envelope) &&
+    asked === "auto" &&
+    route === "local" &&
+    ipRefused(envelope) &&
+    !opts?.signal?.aborted
+  ) {
+    fallbackFrom = "local";
+    ({ envelope, route } = await runPublic<T>(fn, argText, "bowmark", passed));
+  }
+  const meta: HiltonRouteMeta = {
+    route,
+    ...(fallbackFrom ? { fallbackFrom } : {}),
+    ...(envelope.runId ? { runId: envelope.runId } : {}),
+    ...(typeof envelope.ms === "number" ? { ms: envelope.ms } : {}),
+  };
+  if (okResult(envelope)) return withMeta(envelope.result as T, meta);
+
+  const message =
+    envelope.error ||
+    envelope.incomplete?.summary ||
+    `the run answered ${envelope.status ?? "not ok"} with no result`;
+  const where = fallbackFrom
+    ? `route ${route}, after this machine's IP was refused on route ${fallbackFrom}`
+    : `route ${route}`;
+  const err = new BowmarkError(`hilton.${fn} (${where}): ${message}`, {
+    code: ipRefused(envelope) ? "egress_ip_blocked" : "hilton_call_failed",
+    logs: envelope.logs ?? [],
+    path: `bowmark.providers.hilton.${fn}`,
+  });
+  Object.defineProperty(err, "envelope", { value: envelope, enumerable: false });
+  Object.defineProperty(err, "meta", { value: meta, enumerable: false });
+  throw err;
+}
+
+/** Places and hotels matching what the member typed, as hilton.com's search box suggests them.
+ * Runs locally. */
+export function suggestPlaces(
+  args: BowmarkProvider_hilton.HiltonSuggestPlacesArgs,
+  opts?: HiltonPublicOptions,
+): Promise<HiltonRouted<BowmarkProvider_hilton.HiltonPlaceSuggestion[]>> {
+  return publicCall("suggestPlaces", args, opts);
+}
+
+/** Hotels around a place. Undated (no `dates`, Points Explorer style) runs locally; dated and
+ * priced runs on Bowmark's network. */
+export function searchHotels(
+  args: BowmarkProvider_hilton.HiltonSearchHotelsArgs,
+  opts?: HiltonPublicOptions,
+): Promise<HiltonRouted<BowmarkProvider_hilton.HiltonSearchHotelsResult>> {
+  return publicCall("searchHotels", args, opts);
+}
+
+/** One hotel's details. Runs on Bowmark's network. */
+export function getHotel(
+  args: BowmarkProvider_hilton.HiltonGetHotelArgs,
+  opts?: HiltonPublicOptions,
+): Promise<HiltonRouted<BowmarkProvider_hilton.HiltonHotel>> {
+  return publicCall("getHotel", args, opts);
+}
+
+/** Live room rates for a stay. Runs on Bowmark's network. */
+export function getRoomRates(
+  args: BowmarkProvider_hilton.HiltonRoomRatesArgs,
+  opts?: HiltonPublicOptions,
+): Promise<HiltonRouted<BowmarkProvider_hilton.HiltonRoomRates>> {
+  return publicCall("getRoomRates", args, opts);
+}
+
+/** A stay priced up to Hilton's summary page (never checkout). Runs on Bowmark's network. */
+export function quoteStay(
+  args: BowmarkProvider_hilton.HiltonQuoteStayArgs,
+  opts?: HiltonPublicOptions,
+): Promise<HiltonRouted<BowmarkProvider_hilton.HiltonStayQuote>> {
+  return publicCall("quoteStay", args, opts);
+}
+
+/** Hilton's public offers, with category and brand filters. Runs locally. */
+export function listOffers(
+  args?: BowmarkProvider_hilton.HiltonListOffersArgs,
+  opts?: HiltonPublicOptions,
+): Promise<HiltonRouted<BowmarkProvider_hilton.HiltonOffersResult>> {
+  return publicCall("listOffers", args ?? {}, opts);
+}
+
+/** One offer's full details. Runs locally. */
+export function getOffer(
+  args: BowmarkProvider_hilton.HiltonGetOfferArgs,
+  opts?: HiltonPublicOptions,
+): Promise<HiltonRouted<BowmarkProvider_hilton.HiltonOfferDetails>> {
+  return publicCall("getOffer", args, opts);
+}
+
+/** Hilton's co-branded credit cards. Runs locally. */
+export function listCreditCards(
+  opts?: HiltonPublicOptions,
+): Promise<HiltonRouted<BowmarkProvider_hilton.HiltonCreditCard[]>> {
+  return publicCall("listCreditCards", undefined, opts);
 }

@@ -37,8 +37,13 @@ execFileSync(resolve(ROOT, "node_modules/.bin/tsc"), ["-p", "tsconfig.build.json
 mkdirSync(resolve(DIST, "generated"), { recursive: true });
 cpSync(resolve(ROOT, "src/generated/library.d.ts"), resolve(DIST, "generated/library.d.ts"));
 
-const indexDts = resolve(DIST, "index.d.ts");
-const emitted = readFileSync(indexDts, "utf8");
-if (!emitted.startsWith(REFERENCE)) {
-  writeFileSync(indexDts, REFERENCE + emitted);
+// Every entry whose declarations name an ambient type: `index.d.ts` (`BowmarkLibrary`) and
+// `hilton.d.ts` (the public reads' `BowmarkProvider_hilton.*` arguments and results, so a
+// caller importing only `@bowmark/web/hilton` gets them too).
+for (const entry of ["index.d.ts", "hilton.d.ts"]) {
+  const dts = resolve(DIST, entry);
+  const emitted = readFileSync(dts, "utf8");
+  if (!emitted.startsWith(REFERENCE)) {
+    writeFileSync(dts, REFERENCE + emitted);
+  }
 }

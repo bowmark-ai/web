@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: e4767c48d89033f1eb2a0c75c441c526d25a357d265a0114215c30c841a926e9
-// 7326 checked, 20 unchecked.
+// Manifest version: 6fde370dfaeac55632674ef01baacbf602252f3d4ab6c014b752bf36cbf148e3
+// 7329 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "e4767c48d89033f1eb2a0c75c441c526d25a357d265a0114215c30c841a926e9",
+  "version": "6fde370dfaeac55632674ef01baacbf602252f3d4ab6c014b752bf36cbf148e3",
   "units": {
     "address_validation": {
       "defs": {
@@ -57554,6 +57554,51 @@ export const VALIDATORS: ValidatorTable = {
         "getChapter": "c5ac593f89d9d52b"
       }
     },
+    "providers.cvs": {
+      "defs": {
+        "CvsFindStoresArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "findStores": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CvsFindStoresArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "findStores": "74e111d64edcc55a"
+      }
+    },
     "providers.cyberpowerpc": {
       "defs": {},
       "functions": {
@@ -89680,12 +89725,53 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "getDiscussion": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "url",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "page",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "timeoutMs",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    }
+                  ]
+                },
+                {
+                  "k": "string"
+                }
+              ]
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "search": "6300a52639bf3b22",
-        "getProduct": "2a8ec2f04bfe4081",
-        "listReviews": "cf2ddbd159b1442d"
+        "search": "5a98bf4459d2aa5c",
+        "getProduct": "2746f8c0f2a5fb1a",
+        "listReviews": "4f1a3e4cace3813b",
+        "getDiscussion": "ae5a3403ff3980ac"
       }
     },
     "providers.gap": {
@@ -141941,6 +142027,32 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "listRecentLookups": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MerriamWebsterNoArgs"
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "listSavedWords": [
           {
             "name": "args",
@@ -142153,6 +142265,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
+        "listRecentLookups": "ef49e19f9c10d569",
         "listSavedWords": "ef49e19f9c10d569",
         "saveWord": "6f32a18f2590addd",
         "define": "76d96391a96752b7",

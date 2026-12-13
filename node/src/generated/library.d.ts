@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: e4767c48d89033f1eb2a0c75c441c526d25a357d265a0114215c30c841a926e9
-// 104 capabilities, 1162 providers, 7354 typed functions, 20 refused.
+// Manifest version: 6fde370dfaeac55632674ef01baacbf602252f3d4ab6c014b752bf36cbf148e3
+// 104 capabilities, 1163 providers, 7357 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -5839,7 +5839,10 @@ interface CallOptions {
      * caught. When every engine fails this THROWS rather than returning zero rows, because no
      * engine reached is not the same as nothing found. A Google zero is asked twice before it is
      * believed, then Bing and DuckDuckGo are asked; zero rows that still stand carry a warning
-     * saying to retry, because a Google zero has been measured to be transient.
+     * saying to retry, because a Google zero has been measured to be transient. Google often
+     * serves only 7 rows on its first page: when it answers fewer than `limit` but at least half
+     * of it, its second page is read too (one more metered ask) and its new rows are appended, and
+     * the run's `notes` say how many came from it.
      */
     web(query: string | {query: string, limit?: number}, limit?: number, options?: CallOptions): Promise<SearchWebResult>;
 
@@ -43450,6 +43453,63 @@ interface customs_go_jpOptions {
   }
 }
 
+declare namespace BowmarkProvider_cvs {
+  // ── CVS Pharmacy — the unit's own declarations, verbatim ──
+interface CvsFindStoresArgs {
+  zip: string; // 5-digit US ZIP
+  limit?: number; // default 10, max 25
+  after?: string; // coverage.nextCursor of an earlier findStores answer for the same zip
+}
+
+interface CvsStore {
+  storeId: string;
+  name: string;
+  street: string;
+  city: string;
+  state: string;
+  zip: string;
+  distanceMiles: number | null;
+  latitude: number | null;
+  longitude: number | null;
+  phone: string | null;
+  pharmacyPhone: string | null;
+  departments: string[];
+  hasPharmacy: boolean;
+  services: string[]; // the locator's own indicator codes, e.g. IM_Immunization_Ind
+  retailHoursToday: string | null; // the week's regular store hours
+  pharmacyHoursToday: string | null; // the week's regular pharmacy hours
+  url: string;
+}
+
+interface CvsStoreSearch {
+  totalResults: number;
+  stores: CvsStore[];
+  coverage: ListCoverage; // how much of the result list this answer is; nextCursor goes back as after
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * CVS Pharmacy store locator: stores near a US ZIP with address, phone, pharmacy and store
+   * hours, services.
+   */
+  interface Unit {
+    /**
+     * Finds CVS Pharmacy stores near a US ZIP, nearest first, with address, phone, pharmacy and
+     * store hours, and the services each offers. Pass coverage.nextCursor back as after for the
+     * next page.
+     */
+    findStores(args: CvsFindStoresArgs): Promise<CvsStoreSearch>;
+  }
+}
+
 declare namespace BowmarkProvider_cyberpowerpc {
   // ── CyberPowerPC — the unit's own declarations, verbatim ──
 interface CyberpowerpcConfigurator {
@@ -65268,6 +65328,31 @@ interface G2Review {
   answers: { question: string; answer: string }[]; // every question/answer pair on the review, in G2's order
 }
 
+interface G2Discussion {
+  kind: "thread" | "product";
+  url: string;
+  title: string | null; // thread: the question as its URL words it; null for a product page
+  comments?: G2DiscussionComment[]; // thread: every comment
+  product?: string; // product page: the product's slug
+  page?: number;
+  // product page: the discussions on the page asked for
+  discussions?: { title: string; url: string /* pass it back as `url` to read the thread */; question: string | null; comments: number | null }[];
+  warnings: string[];
+  coverage: ListCoverage; // a thread is complete; a product page's nextCursor is the next `page`
+}
+
+interface G2DiscussionComment {
+  id: string;
+  url: string | null;
+  author: string | null; // null when the commenter withheld their name
+  role: string | null; // the commenter's job title as G2 shows it
+  industry: string | null;
+  isVendor: boolean; // the product's own vendor answering
+  publishedAt: string | null; // ISO 8601
+  votes: number | null;
+  text: string;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -65333,6 +65418,20 @@ interface ListCoverage {
      * publishedAt, newest first. No aggregate rating here — that is `getProduct`.
      */
     listReviews(args: {url?: string, slug?: string, stars?: number | number[], limit?: number, after?: string, timeoutMs?: number} | string): Promise<G2ReviewList>;
+
+    /**
+     * One G2 discussion, browserless. Takes `{ url }` (or the url as a string), either a thread
+     * (`https://www.g2.com/discussions/<slug>`) or a product's discussion page
+     * (`https://www.g2.com/products/<slug>/discuss`, optional `page`, 10 a page), plus optional
+     * `timeoutMs`. A thread returns `kind: "thread"`, `title` (the question as its URL words it)
+     * and EVERY comment: author, title, industry, isVendor, publishedAt, votes and text. G2 serves
+     * the question's own text only behind its bot wall, and `warnings` says so. A product page
+     * returns `kind: "product"` and `discussions` (title, url, question, comment count), with
+     * `coverage.nextCursor` naming the next `page` when G2 has one. Read off G2's own
+     * `comments.js` and `discuss.js` endpoints, which answer a plain GET where the HTML pages
+     * answer a DataDome 403.
+     */
+    getDiscussion(args: {url: string, page?: number, timeoutMs?: number} | string): Promise<G2Discussion>;
   }
 }
 
@@ -100865,6 +100964,9 @@ interface MerriamWebsterWordFinderResult {
    * pronunciation) or its thesaurus (synonyms and antonyms).
    */
   interface Unit {
+    /** Lists the words the signed-in caller looked up recently. */
+    listRecentLookups(args?: MerriamWebsterNoArgs, opts?: ConnectionOption): Promise<MerriamWebsterSavedWords>;
+
     /** Lists the words the signed-in caller saved to 'My Words'. */
     listSavedWords(args?: MerriamWebsterNoArgs, opts?: ConnectionOption): Promise<MerriamWebsterSavedWords>;
 
@@ -648780,6 +648882,7 @@ interface BowmarkProviders {
   currency_exchange: BowmarkProvider_currency_exchange.Unit;
   currys: BowmarkProvider_currys.Unit;
   customs_go_jp: BowmarkProvider_customs_go_jp.Unit;
+  cvs: BowmarkProvider_cvs.Unit;
   cyberpowerpc: BowmarkProvider_cyberpowerpc.Unit;
   dahlconsulting: BowmarkProvider_dahlconsulting.Unit;
   dailymail: BowmarkProvider_dailymail.Unit;

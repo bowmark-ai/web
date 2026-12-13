@@ -383,6 +383,34 @@ stayed signed in past two hours, while one left alone (Hilton's own page open, u
 out 30 minutes after sign-in. `recommendedEverySeconds` is 600. Hilton's `tokenValidate` is not
 used: it answers 204 even after sign-out and never extends the session.
 
+**The eight public reads, typed and routed.** `suggestPlaces`, `searchHotels`, `getHotel`,
+`getRoomRates`, `quoteStay`, `listOffers`, `getOffer` and `listCreditCards` take the provider's
+own argument types and need no session. Each picks where it runs: Hilton answers `getHotel`,
+`getRoomRates`, `quoteStay` and a DATED `searchHotels` only inside a real browser (refused
+browserless from a datacenter and a home IP alike, measured 2026-12-13), so those four go to
+Bowmark's network; the rest run `egress: "local"` from your process. Every result carries
+`meta: { route: "local" | "bowmark", runId?, ms?, fallbackFrom? }`.
+
+```ts
+import { suggestPlaces, getRoomRates, getHotel } from "@bowmark/web/hilton";
+
+const [place] = await suggestPlaces({ query: "Midtown Manhattan" }); // runs local
+const rates = await getRoomRates({
+  hotel: "NYCNHHH",
+  dates: { checkIn: "2027-03-01", checkOut: "2027-03-02" },
+});
+console.log(rates.meta.route); // "bowmark"
+await getHotel({ hotel: "NYCNHHH" }, { route: "local" }); // force a route
+```
+
+- Leave `route` out (or `"auto"`) for the split above. With `auto`, a local read refused on this
+  machine's IP (`egress_ip_blocked`) runs once more on Bowmark's network and says so
+  (`meta.fallbackFrom: "local"`); a route you named is never retried elsewhere.
+- On an array result (`suggestPlaces`, `listCreditCards`) `meta` is a property of the array:
+  `console.log` shows it, `JSON.stringify` leaves it out.
+- A failure throws `BowmarkError` (`egress_ip_blocked`, `hilton_call_failed`,
+  `hilton_bad_arguments`) whose message names the route, with `err.meta` and `err.envelope`.
+
 ### A site's own tools — `bowmark.sites["<host>"].<tool>(args)`
 
 Typed like any other function (`interface BowmarkSites` in `generated/library.d.ts`, from the committed tool snapshot in this package). The client sends each one as a one-line `run()` script, because no session resolves a site's own tool; so inside `session()` it is still its own call, and its state lives on the site.

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e4767c48d89033f1eb2a0c75c441c526d25a357d265a0114215c30c841a926e9
-# 104 capabilities, 1162 providers, 7326 typed functions, 20 refused.
+# Manifest version: 6fde370dfaeac55632674ef01baacbf602252f3d4ab6c014b752bf36cbf148e3
+# 104 capabilities, 1163 providers, 7329 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -27997,6 +27997,43 @@ class Prv_customs_go_jp_customs_go_jpRow_Out(TypedDict):
     unit2: str
     law: str
 
+class Prv_cvs_CvsFindStoresArgs_In(TypedDict):
+    zip: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_cvs_CvsStoreSearch_Out(TypedDict):
+    totalResults: float
+    stores: list[Prv_cvs_CvsStore_Out]
+    coverage: Prv_cvs_ListCoverage_Out
+
+class Prv_cvs_CvsStore_Out(TypedDict):
+    storeId: str
+    name: str
+    street: str
+    city: str
+    state: str
+    zip: str
+    distanceMiles: float | None
+    latitude: float | None
+    longitude: float | None
+    phone: str | None
+    pharmacyPhone: str | None
+    departments: list[str]
+    hasPharmacy: bool
+    services: list[str]
+    retailHoursToday: str | None
+    pharmacyHoursToday: str | None
+    url: str
+
+class Prv_cvs_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_cyberpowerpc_CyberpowerpcConfigurator_Out(TypedDict):
     slug: str
     name: str
@@ -42900,6 +42937,39 @@ class Prv_g2_ListCoverage_Out(TypedDict):
     partial: bool | None
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
+
+class Prv_g2_getDiscussion_args_u0_In(TypedDict):
+    url: str
+    page: NotRequired[float]
+    timeoutMs: NotRequired[float]
+
+class Prv_g2_G2Discussion_Out(TypedDict):
+    kind: Literal["thread"] | Literal["product"]
+    url: str
+    title: str | None
+    comments: NotRequired[list[Prv_g2_G2DiscussionComment_Out]]
+    product: NotRequired[str]
+    page: NotRequired[float]
+    discussions: NotRequired[list[Prv_g2_G2Discussion_Out_discussions_item_Out]]
+    warnings: list[str]
+    coverage: Prv_g2_ListCoverage_Out
+
+class Prv_g2_G2DiscussionComment_Out(TypedDict):
+    id: str
+    url: str | None
+    author: str | None
+    role: str | None
+    industry: str | None
+    isVendor: bool
+    publishedAt: str | None
+    votes: float | None
+    text: str
+
+class Prv_g2_G2Discussion_Out_discussions_item_Out(TypedDict):
+    title: str
+    url: str
+    question: str | None
+    comments: float | None
 
 class Prv_gap_GapSearchArgs_In(TypedDict):
     query: str
@@ -117974,7 +118044,10 @@ class Cap_search(Protocol):
         returning zero rows, because no engine reached is not the same as nothing found. A
         Google zero is asked twice before it is believed, then Bing and DuckDuckGo are asked;
         zero rows that still stand carry a warning saying to retry, because a Google zero has
-        been measured to be transient.
+        been measured to be transient. Google often serves only 7 rows on its first page: when
+        it answers fewer than `limit` but at least half of it, its second page is read too (one
+        more metered ask) and its new rows are appended, and the run's `notes` say how many came
+        from it.
         """
 
     async def news(self, query: str | Cap_search_news_query_u1_In, limit: float | None = None, options: Cap_search_CallOptions_In | None = None, /) -> Cap_search_SearchNewsResult_Out:
@@ -130414,6 +130487,17 @@ class Prv_customs_go_jp(Protocol):
         argument filters rows by code prefix or description text.
         """
 
+class Prv_cvs(Protocol):
+    """CVS Pharmacy store locator: stores near a US ZIP with address, phone, pharmacy and store
+    hours, services.
+    """
+
+    async def findStores(self, args: Prv_cvs_CvsFindStoresArgs_In, /) -> Prv_cvs_CvsStoreSearch_Out:
+        """Finds CVS Pharmacy stores near a US ZIP, nearest first, with address, phone, pharmacy
+        and store hours, and the services each offers. Pass coverage.nextCursor back as after
+        for the next page.
+        """
+
 class Prv_cyberpowerpc(Protocol):
     """Reads and prices CyberPowerPC's real gaming-PC configurators — every component, every
     option's exact price.
@@ -137377,6 +137461,19 @@ class Prv_g2(Protocol):
         failed (the cursor reads it again) or one still full after every filter. Reviews are
         deduped on `id` and sorted by publishedAt, newest first. No aggregate rating here — that
         is `getProduct`.
+        """
+
+    async def getDiscussion(self, args: Prv_g2_getDiscussion_args_u0_In | str, /) -> Prv_g2_G2Discussion_Out:
+        """One G2 discussion, browserless. Takes `{ url }` (or the url as a string), either a
+        thread (`https://www.g2.com/discussions/<slug>`) or a product's discussion page
+        (`https://www.g2.com/products/<slug>/discuss`, optional `page`, 10 a page), plus
+        optional `timeoutMs`. A thread returns `kind: "thread"`, `title` (the question as its
+        URL words it) and EVERY comment: author, title, industry, isVendor, publishedAt, votes
+        and text. G2 serves the question's own text only behind its bot wall, and `warnings`
+        says so. A product page returns `kind: "product"` and `discussions` (title, url,
+        question, comment count), with `coverage.nextCursor` naming the next `page` when G2 has
+        one. Read off G2's own `comments.js` and `discuss.js` endpoints, which answer a plain
+        GET where the HTML pages answer a DataDome 403.
         """
 
 class Prv_gap(Protocol):
@@ -149209,6 +149306,9 @@ class Prv_merriam_webster(Protocol):
     """Look up a word in the Merriam-Webster dictionary (definitions, part of speech,
     pronunciation) or its thesaurus (synonyms and antonyms).
     """
+
+    async def listRecentLookups(self, args: Prv_merriam_webster_MerriamWebsterNoArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_merriam_webster_MerriamWebsterSavedWords_Out:
+        """Lists the words the signed-in caller looked up recently."""
 
     async def listSavedWords(self, args: Prv_merriam_webster_MerriamWebsterNoArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_merriam_webster_MerriamWebsterSavedWords_Out:
         """Lists the words the signed-in caller saved to 'My Words'."""
@@ -173312,6 +173412,7 @@ class BowmarkProviders(Protocol):
     currency_exchange: Prv_currency_exchange
     currys: Prv_currys
     customs_go_jp: Prv_customs_go_jp
+    cvs: Prv_cvs
     cyberpowerpc: Prv_cyberpowerpc
     dahlconsulting: Prv_dahlconsulting
     dailymail: Prv_dailymail

@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 168,361 sites, generated 2026-12-13.
+# Every website Bowmark covers: 168,365 sites, generated 2026-12-13.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -44077,6 +44077,7 @@ aaron-packaging.myshopify.com	Rhino Container	10
 aaronaxelrod.myshopify.com	Aaron Axelrod	10
 aarondatufilms.myshopify.com	Aaron Datu Films	10
 aaronfoster.myshopify.com	Aaron Foster	10
+aarong.com	aarong.com	1
 aarongalleries.com	Aaron Galleries	6
 aaronnhall.myshopify.com	Aaron N. Hall Store	10
 aarons-specialty.myshopify.com	Aaron's Specialty	10
@@ -48703,7 +48704,6 @@ annasui.co.jp	アナ スイ ジャパン 公式ウェブストア	22
 annasui.com	annasui.com	14
 annateashop.com	Anna Tea Shop	6
 annatono.myshopify.com	Anna Tono	10
-annavera.it	annavera.it	1
 annavirgili.com	annavirgili.com	16
 annazuckerman.com	Anna Zuckerman	24
 annbeautystore.ru	Annbeautystore	4
@@ -49638,7 +49638,7 @@ arabian-horse-world.myshopify.com	Arabian Horse World	10
 arabianaroma.in	Arabian Aroma Perfumes	22
 arabiandestinationtourism.com	Arabian Destination Tourism	6
 arabianhomecare.com	arabianhomecare.com	14
-arabianoud.com	arabianoud.com	17
+arabianoud.com	arabianoud.com	16
 arabicompany.shop	ArabiCompany Online Store	6
 arabicparfums.com	Arabic Parfums	24
 arabicperfume.lt	Arabic Perfume - RYHANA	6
@@ -53089,6 +53089,7 @@ bailey-bunch-designs.myshopify.com	Bailey Bunch Designs	10
 baileyhats.com	Bailey Hats	22
 baileysfuneralhome.org	Baileysfuneralhome	4
 baileysofsanibel.myshopify.com	Bailey's General Store	10
+baileysonline.com	baileysonline.com	1
 baileywood.co.uk	Bailey Wood	6
 bailiwickexpress.com	Bailiwickexpress	4
 bailixin.com	Bailxin	6
@@ -55388,6 +55389,7 @@ berwyn-heights-vfd.myshopify.com	Berwyn Heights VFD	10
 berxya.myshopify.com	berxya	8
 berylove.com	Berylove	22
 berzerk-studio-store.myshopify.com	Berzerk Studio Store	10
+berzerk.com.br	berzerk.com.br	14
 besamecosmetics.com	Besame Cosmetics	24
 besantek.com	Besantek	4
 bescards.com	Bescards	22
@@ -69028,7 +69030,6 @@ csc.lt	Csc	4
 cscaa.myshopify.com	CSCAA	10
 csconlinestore.myshopify.com	Wildcat Warehouse	10
 csctools.com	CSC - Contractor Supply Company	22
-csedweek.org	csedweek.org	10
 csesolarusa.com	CSE Solar USA LLC	6
 csfxei-mk.myshopify.com	MAISON ANELLE	10
 cshardware.com	cshardware.com	14
@@ -69536,6 +69537,7 @@ cvindependent.com	Cvindependent	4
 cvketel.nl	CVKETEL.NL	10
 cvlinens.com	CV Linens	24
 cvrdb.dk	cvrdb.dk	6
+cvs.com	CVS Pharmacy	1
 cvs2020.com	cvs2020.com	6
 cvtradingchile.myshopify.com	cvtradingchile	10
 cvtvlist-japan.myshopify.com	CVTVLIST	10
@@ -75695,7 +75697,6 @@ ecareclasses.com	Ecareclasses	4
 ecaretpa.com	ecaretpa.com	10
 ecartgallery.myshopify.com	Ellen Cornelis Gallery	10
 ecartse.com	ecartse.com	14
-ecasiocentre.pk	ecasiocentre.pk	14
 eccel.co.uk	Eccel Technology - RFID made simple	6
 eccentric-mina-creations.myshopify.com	Eccentric Mina Creations	10
 ecclesiastical-sewing.myshopify.com	Ecclesiastical Sewing	10
@@ -76488,6 +76489,7 @@ ekanalabel.com	Ekana Label	22
 ekantastudio.com	Ekanta Studio	22
 ekartgroceries.com	ekartgroceries	6
 ekathrynsshadows.myshopify.com	Ekathrynsshadows	10
+ekaza.com.br	ekaza.com.br	14
 ekbotefurniture.com	Ekbotefurniture	4
 ekceli.myshopify.com	Studio Ekceli	10
 ekcxuv-mc.myshopify.com	Super Powers Mobility Inc	10
@@ -79562,7 +79564,6 @@ extanbebe.gr	Extan Bebe	24
 extasy.com.ar	extasy.com.ar	8
 extellio.com	extellio.com	10
 extempl.com	extempl.com	6
-extend.ai	extend.ai	4
 extended-readings.myshopify.com	The Revolution Gift Shop	10
 extendons-digital-downloads.myshopify.com	Extendons Digital Downloads	8
 extendons-product-navigation.myshopify.com	Quick Product Navigator Slide	8
@@ -83297,7 +83298,6 @@ formula-printshop.myshopify.com	Formula Print Shop	10
 formula-swiss-ag-de.myshopify.com	Formula Swiss Deutschland	10
 formula-swiss-ag.myshopify.com	Formula Swiss Schweiz	10
 formula.ir	Formula	4
-formulaclo.com	formulaclo.com	1
 formulaenergy.myshopify.com	Formula Energy	10
 formulaswiss.com	Formula Swiss INT	22
 formulatorsampleshop.com	Formulator Sample Shop	22
@@ -84821,7 +84821,7 @@ g1dtci-dw.myshopify.com	Urban Concrete	10
 g1uynq-rb.myshopify.com	Smooth Paws	10
 g1ycb5-j4.myshopify.com	On the Lake Resort	10
 g2-collectibles-hobbies.myshopify.com	G2 Collectibles & Hobbies	10
-g2.com	G2	3
+g2.com	G2	4
 g21kwk-pp.myshopify.com	16-Bit IRL	10
 g28x68-ev.myshopify.com	Laura Grüner	10
 g2d4gz-d1.myshopify.com	Bully's Ohana Surf School	10
@@ -86076,6 +86076,7 @@ gesswein.com	gesswein.com	14
 gestalte-deine-wand.de	Gestalte-deine-Wand.de	10
 gestalten.com	gestalten & teNeues	24
 gestempelt-und-gedruckt.ch	gestempelt & gedruckt	6
+gesthet.com	gesthet.com	1
 gestimas.com.mx	Gestimas	4
 gestureoverseas.com	Gesture Overseas	6
 gesundheit-fokus.de	Gesundheit-fokus.de	22
@@ -92359,7 +92360,6 @@ himiwaybike.com	himiwaybike.com	14
 himmee.myshopify.com	Himmee	10
 himmel-garn-zwirn.myshopify.com	Himmel, Garn & Zwirn	10
 hinatalife.com	hinatalife.com	14
-hinatasoft.com	hinatasoft.com	34
 hinco.com.au	Hinco	6
 hindbag.fr	hindbag.fr	16
 hindman-settlement-school.myshopify.com	Hindman Settlement School	10
@@ -105764,8 +105764,6 @@ leonisa.com	leonisa.com	14
 leonisa.cr	leonisa.cr	14
 leonisa.ec	leonisa.ec	14
 leonisa.es	Leonisa Europe	22
-leonisa.mx	leonisa.mx	16
-leonisa.pe	leonisa.pe	14
 leonisa.pr	leonisa.pr	16
 leonoraventer.co.za	Leonora Venter Artist	6
 leonoutfits.com	LEON OUTFITS	22
@@ -108414,6 +108412,7 @@ lovers-rock-experience.myshopify.com	ESTABLISHED 1980 INC	10
 loversclothes.com	L O V E R '	22
 loverugs.ie	loverugs	6
 loves-legacy-rescue.myshopify.com	Love's Legacy Rescue	10
+lovesac.com	lovesac.com	1
 lovesalve.com	Love Salve	22
 lovesano.it	Lovesano	22
 lovesgiftwholesale.com	Love's Gift Wholesale	6
@@ -113108,7 +113107,7 @@ merrell.com.tr	merrell.com.tr	14
 merrell.com.uy	merrell.com.uy	14
 merrell.jp	MERRELL 公式オンラインストア	22
 merriam-books.myshopify.com	Merriam Books	10
-merriam-webster.com	Merriam-Webster	16
+merriam-webster.com	Merriam-Webster	17
 merrickdesign-store.myshopify.com	Merrick Design Store	10
 merrimanshawaii.myshopify.com	MERRIMAN'S COOKBOOK	10
 merrimow.co.za	Offering a wide variety of professional forest and garden equipment to the KZN M	6
@@ -126778,6 +126777,7 @@ peruvianconnection.com	Peruvian Connection	24
 peruvianhosting.net	Peruvianhosting	4
 pes-jump-shop.myshopify.com	PES Jump Shop	10
 pesca-sete.myshopify.com	Pesca Sete by Mag'S divers	10
+pescaboutique.com	pescaboutique.com	1
 pescaembarcacion.com	Pescaembarcacion	4
 pescaenvalencia.com	Pescaenvalencia	4
 pescafacil.mx	pescafacil.mx	8
@@ -134364,6 +134364,7 @@ revranhats.myshopify.com	RevRan Hats	10
 revsound.myshopify.com	RevSound	10
 revsstore.myshopify.com	Revs Store	10
 revsunds.myshopify.com	Revsunds Brewery & Distillery	10
+revue-technique-auto.fr	revue-technique-auto.fr	14
 revuegestion.ca	revuegestion.ca	1
 revunova.myshopify.com	RevuNova	8
 revupsports.com	RevUp Sports	9
@@ -143936,7 +143937,7 @@ soch.com.br	soch.com.br	10
 sochain.com	sochain.com	22
 sochcodesigns.myshopify.com	SochCo Designs	10
 sochg.myshopify.com	sochgPlace	10
-sociablekit.com	sociablekit.com	21
+sociablekit.com	sociablekit.com	22
 social-anarchy-jewels.myshopify.com	SA, Inc.	10
 social-butterflies-la.myshopify.com	SBLA	10
 social-butterfly-boutique.myshopify.com	Social Butterfly Boutique	10
@@ -144128,6 +144129,7 @@ sohopapelaria.com.br	sohopapelaria.com.br	8
 sohopress.myshopify.com	Soho Press	10
 sohowine.co.uk	Soho Wine Supply	6
 sohvapestore.com	Sohvapestore	4
+soichat.com	soichat.com	9
 soie-jp.myshopify.com	Soie	10
 soie.in	SOIE Woman	22
 soignerpharma.com	Soigner Pharma	6
@@ -146232,6 +146234,7 @@ startsafety.uk	Start Safety UK	22
 startspot.nl	startspot.nl	4
 startup-toys.myshopify.com	startup-toys	8
 startupaid.com	Start Up Aid	6
+startupbase.io	startupbase.io	6
 startupbuffer.com	startupbuffer.com	4
 startupcandycompany.myshopify.com	Startup Candy Co.	10
 startupfashion.com	StartUp FASHION	6
@@ -167050,6 +167053,7 @@ yoopins.myshopify.com	Yoopins	10
 yooubypng.com	yooubypng.com	14
 yooyapp.shop	yooyapp.shop	1
 yooyo-world.myshopify.com	Mistystars	10
+yoplait.com	yoplait.com	1
 yoracare.com	Yoracare	22
 yoreparoacademy.com	Yoreparoacademy	4
 york-street-studio.myshopify.com	York Street Studio	10
