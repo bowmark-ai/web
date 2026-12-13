@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 63a53a72c623979349a3b20d050cab811402e18d389ddcf2d679572055960403
+// Manifest version: c1a35a119035c4d45e32f8aa2c7206828ee16cdd88b2f99961b16fa566b918f7
 // 104 capabilities, 1161 providers, 7332 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -85685,7 +85685,8 @@ interface ListCategoriesResult {
 
 interface JcrewSearchProduct {
   id: string;
-  name: string;
+  name: string; // "" for a product set (isSet), which the site serves unnamed.
+  isSet?: true; // A product set: an outfit sold as one listing.
   price: number | null;
   currency: string | null;
   orderable: boolean | null;
@@ -85698,6 +85699,8 @@ interface SearchProductsArgs {
   start?: number; // Zero-based offset. Pass start + pageSize for the next page; the walk is
     // done once start >= total. Without it only the first page (25) is read.
   count?: number; // Rows per page, 1-200 (default 25) — 200 walks ~1,000 sale items in 6 calls.
+  after?: string; // coverage.nextCursor from the previous answer, passed back unchanged with the same
+    // other arguments, instead of start (keeps that answer's count).
   sort?: string; // One of listSortOptions()' ids, e.g. "Price-Low-to-High".
   refine?: Record<string, string>; // Filters, refinement id -> value from listSearchRefinements(), e.g.
     // { c_isSaleSkuUs: "true" } (items actually marked down),
@@ -85714,6 +85717,9 @@ interface SearchProductsResult {
   total: number;
   pageSize: number;
   products: JcrewSearchProduct[];
+  coverage: ListCoverage; // How much of the match list this page is: available is the site's own total; pass
+    // coverage.nextCursor back as after, with the same query, sort, refine and country, for
+    // the next page, null at the end.
 }
 
 interface JcrewSuggestedCategory {
@@ -85869,6 +85875,8 @@ interface BrowseCategoryArgs {
   start?: number; // Zero-based offset. Pass start + pageSize for the next page; the walk is
     // done once start >= total. Without it only the first page (25) is read.
   count?: number; // Rows per page, 1-200 (default 25) — 200 walks ~1,000 sale items in 6 calls.
+  after?: string; // coverage.nextCursor from the previous answer, passed back unchanged with the same
+    // other arguments, instead of start (keeps that answer's count).
   sort?: string; // One of listSortOptions()' ids, e.g. "Price-Low-to-High".
   refine?: Record<string, string>; // Filters, refinement id -> value from listSearchRefinements(), e.g.
     // { c_isSaleSkuUs: "true" } (items actually marked down),
@@ -85885,7 +85893,10 @@ interface BrowseCategoryResult {
   currency: string;
   total: number;
   pageSize: number;
-  products: { id: string; name: string; price: number | null; currency: string | null; orderable: boolean | null; image: string | null; url: string }[];
+  products: { id: string; name: string /* "" for a product set (isSet), which the site serves unnamed. */; isSet?: true /* A product set: an outfit sold as one listing. */; price: number | null; currency: string | null; orderable: boolean | null; image: string | null; url: string }[];
+  coverage: ListCoverage; // How much of the category this page is: available is the site's own total; pass
+    // coverage.nextCursor back as after, with the same categoryId, sort, refine and country,
+    // for the next page, null at the end.
 }
 
 interface JcrewCategoryAncestor {
@@ -85988,6 +85999,15 @@ interface FindStoresResult {
   stores: JcrewStore[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Search and read J.Crew's clothing catalogue — products, prices, colours, sizes and stock —
    * off the site's own OCAPI storefront API, no browser and no account. US store by default;
@@ -86010,7 +86030,11 @@ interface FindStoresResult {
      * the site's own sort orders. This is the DOOR for `getProduct`: it is where a caller holding
      * only words gets the style id every other function takes. Pass `country: "ca"` for the
      * Canadian store: prices in CAD and `/ca/p/...` URLs, and a row passed whole to `getProduct`
-     * stays in that store. Canada's search leaves out a few styles not sold there.
+     * stays in that store. Canada's search leaves out a few styles not sold there. PAGED:
+     * `coverage` says how much of the match list the page is (`available` is the site's own total)
+     * and `coverage.nextCursor` goes back as `after` for the next page, null at the end. A product
+     * set (an outfit sold as one listing) comes back with `isSet: true` and an empty name, as the
+     * site serves it.
      */
     searchProducts(args: SearchProductsArgs): Promise<SearchProductsResult>;
 
@@ -86018,17 +86042,18 @@ interface FindStoresResult {
      * Lists the products in one J.Crew category the way the site's own category pages do — given a
      * category id such as `mens|categories|clothing|shirts` — with the same pagination as
      * `searchProducts`. This is how an agent walks a department rather than guessing search words
-     * for it. ONE PAGE PER CALL: pass `count` (up to 200) and walk by `start: start + pageSize`
-     * until `start >= total`. FOR SALE ITEMS: the `sale|men` category is ~1,000 products and its
-     * first pages are often full price, so narrow it on the server with `refine: { c_isSaleSkuUs:
-     * "true" }` (plus a size such as `c_masterSize`), then read the ids with `getProducts` in
-     * batches of 24 and keep variants where `onSale && orderable`. Use `v.onSale`, not a
-     * style-level price comparison: a Tall or Slim fit can list higher than Classic. FIT
-     * (Slim/Athletic) is not reliably filterable on the server for sale items: read the `fit` on
-     * each variant and the product name after getProducts. CANADA: pass `country: "ca"` (same
-     * category ids, prices in CAD); there `c_isSaleSkuUs` is the US store's flag, so narrow on
-     * `c_discountPercentageCAD` (e.g. `"lessThan40Off"`) and pass the same `country: "ca"` to
-     * `getProducts`.
+     * for it. ONE PAGE PER CALL: pass `count` (up to 200); `coverage` says how much of the
+     * category the page is (`available` is the site's own total) and `coverage.nextCursor` goes
+     * back as `after` for the next page, null at the end. FOR SALE ITEMS: the `sale|men` category
+     * is ~1,000 products and its first pages are often full price, so narrow it on the server with
+     * `refine: { c_isSaleSkuUs: "true" }` (plus a size such as `c_masterSize`), then read the ids
+     * with `getProducts` in batches of 24 and keep variants where `onSale && orderable`. Use
+     * `v.onSale`, not a style-level price comparison: a Tall or Slim fit can list higher than
+     * Classic. FIT (Slim/Athletic) is not reliably filterable on the server for sale items: read
+     * the `fit` on each variant and the product name after getProducts. CANADA: pass `country:
+     * "ca"` (same category ids, prices in CAD); there `c_isSaleSkuUs` is the US store's flag, so
+     * narrow on `c_discountPercentageCAD` (e.g. `"lessThan40Off"`) and pass the same `country:
+     * "ca"` to `getProducts`.
      */
     browseCategory(args: BrowseCategoryArgs): Promise<BrowseCategoryResult>;
 

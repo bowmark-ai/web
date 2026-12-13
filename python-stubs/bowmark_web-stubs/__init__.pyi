@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 63a53a72c623979349a3b20d050cab811402e18d389ddcf2d679572055960403
+# Manifest version: c1a35a119035c4d45e32f8aa2c7206828ee16cdd88b2f99961b16fa566b918f7
 # 104 capabilities, 1161 providers, 7304 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -56458,6 +56458,7 @@ class Prv_jcrew_SearchProductsArgs_In(TypedDict):
     query: str
     start: NotRequired[float]
     count: NotRequired[float]
+    after: NotRequired[str]
     sort: NotRequired[str]
     refine: NotRequired[Mapping[str, str]]
     country: NotRequired[Literal["us"] | Literal["ca"]]
@@ -56469,20 +56470,31 @@ class Prv_jcrew_SearchProductsResult_Out(TypedDict):
     total: float
     pageSize: float
     products: list[Prv_jcrew_JcrewSearchProduct_Out]
+    coverage: Prv_jcrew_ListCoverage_Out
 
 class Prv_jcrew_JcrewSearchProduct_Out(TypedDict):
     id: str
     name: str
+    isSet: NotRequired[Literal[True]]
     price: float | None
     currency: str | None
     orderable: bool | None
     image: str | None
     url: str
 
+class Prv_jcrew_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_jcrew_BrowseCategoryArgs_In(TypedDict):
     categoryId: str
     start: NotRequired[float]
     count: NotRequired[float]
+    after: NotRequired[str]
     sort: NotRequired[str]
     refine: NotRequired[Mapping[str, str]]
     country: NotRequired[Literal["us"] | Literal["ca"]]
@@ -56494,10 +56506,12 @@ class Prv_jcrew_BrowseCategoryResult_Out(TypedDict):
     total: float
     pageSize: float
     products: list[Prv_jcrew_BrowseCategoryResult_Out_products_item_Out]
+    coverage: Prv_jcrew_ListCoverage_Out
 
 class Prv_jcrew_BrowseCategoryResult_Out_products_item_Out(TypedDict):
     id: str
     name: str
+    isSet: NotRequired[Literal[True]]
     price: float | None
     currency: str | None
     orderable: bool | None
@@ -143438,24 +143452,28 @@ class Prv_jcrew(Protocol):
         is where a caller holding only words gets the style id every other function takes. Pass
         `country: "ca"` for the Canadian store: prices in CAD and `/ca/p/...` URLs, and a row
         passed whole to `getProduct` stays in that store. Canada's search leaves out a few
-        styles not sold there.
+        styles not sold there. PAGED: `coverage` says how much of the match list the page is
+        (`available` is the site's own total) and `coverage.nextCursor` goes back as `after` for
+        the next page, null at the end. A product set (an outfit sold as one listing) comes back
+        with `isSet: true` and an empty name, as the site serves it.
         """
 
     async def browseCategory(self, args: Prv_jcrew_BrowseCategoryArgs_In, /) -> Prv_jcrew_BrowseCategoryResult_Out:
         """Lists the products in one J.Crew category the way the site's own category pages do —
         given a category id such as `mens|categories|clothing|shirts` — with the same pagination
         as `searchProducts`. This is how an agent walks a department rather than guessing search
-        words for it. ONE PAGE PER CALL: pass `count` (up to 200) and walk by `start: start +
-        pageSize` until `start >= total`. FOR SALE ITEMS: the `sale|men` category is ~1,000
-        products and its first pages are often full price, so narrow it on the server with
-        `refine: { c_isSaleSkuUs: "true" }` (plus a size such as `c_masterSize`), then read the
-        ids with `getProducts` in batches of 24 and keep variants where `onSale && orderable`.
-        Use `v.onSale`, not a style-level price comparison: a Tall or Slim fit can list higher
-        than Classic. FIT (Slim/Athletic) is not reliably filterable on the server for sale
-        items: read the `fit` on each variant and the product name after getProducts. CANADA:
-        pass `country: "ca"` (same category ids, prices in CAD); there `c_isSaleSkuUs` is the US
-        store's flag, so narrow on `c_discountPercentageCAD` (e.g. `"lessThan40Off"`) and pass
-        the same `country: "ca"` to `getProducts`.
+        words for it. ONE PAGE PER CALL: pass `count` (up to 200); `coverage` says how much of
+        the category the page is (`available` is the site's own total) and `coverage.nextCursor`
+        goes back as `after` for the next page, null at the end. FOR SALE ITEMS: the `sale|men`
+        category is ~1,000 products and its first pages are often full price, so narrow it on
+        the server with `refine: { c_isSaleSkuUs: "true" }` (plus a size such as
+        `c_masterSize`), then read the ids with `getProducts` in batches of 24 and keep variants
+        where `onSale && orderable`. Use `v.onSale`, not a style-level price comparison: a Tall
+        or Slim fit can list higher than Classic. FIT (Slim/Athletic) is not reliably filterable
+        on the server for sale items: read the `fit` on each variant and the product name after
+        getProducts. CANADA: pass `country: "ca"` (same category ids, prices in CAD); there
+        `c_isSaleSkuUs` is the US store's flag, so narrow on `c_discountPercentageCAD` (e.g.
+        `"lessThan40Off"`) and pass the same `country: "ca"` to `getProducts`.
         """
 
     async def getProduct(self, args: Prv_jcrew_GetProductArgs_In | str, /) -> Prv_jcrew_GetProductResult_Out:
