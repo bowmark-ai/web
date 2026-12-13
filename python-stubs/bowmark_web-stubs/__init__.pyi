@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: fd78e1e201c98e1e183ccd397a0133ee03b9551d8747c8bdb2bdf15ce0852c57
-# 104 capabilities, 1161 providers, 7314 typed functions, 20 refused.
+# Manifest version: c0d29b8a21895f6eedcfbcafd4e31fa815a3d5cb9e154a737acee47a02e8537d
+# 104 capabilities, 1162 providers, 7324 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -15426,6 +15426,7 @@ class Prv_bmwusa_searchCertifiedPreOwned_options_In(TypedDict):
     maxYear: NotRequired[float]
     maxPrice: NotRequired[float]
     maxOdometer: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_bmwusa_BmwusaCpoVehicle_Out(TypedDict):
     vin: str
@@ -20530,6 +20531,7 @@ class Prv_cars_search_args_In(TypedDict):
     maxMileage: NotRequired[str]
     page: NotRequired[float]
     pageSize: NotRequired[float]
+    after: NotRequired[str]
     sort: NotRequired[Literal["BEST_MATCH_DESC"] | Literal["LIST_PRICE"] | Literal["LIST_PRICE_DESC"] | Literal["MILEAGE"] | Literal["MILEAGE_DESC"] | Literal["YEAR"] | Literal["YEAR_DESC"] | Literal["LISTED_AT"] | Literal["LISTED_AT_DESC"] | Literal["DISTANCE"]]
 
 class Prv_cars_carsSearch_Out(TypedDict):
@@ -20540,12 +20542,21 @@ class Prv_cars_carsSearch_Out(TypedDict):
     pageSize: float
     sort: str | None
     listingIds: list[str]
+    coverage: Prv_cars_ListCoverage_Out
 
 class Prv_cars_carsSearch_Out_appliedFilters_item_Out(TypedDict):
     filter: str
     value: str | None
     zipCode: NotRequired[str]
     radiusMiles: NotRequired[float]
+
+class Prv_cars_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_cars_carsListing_Out(TypedDict):
     id: str
@@ -27006,6 +27017,41 @@ class Prv_cosign_CosignJob_Out(TypedDict):
     description: str
     applyUrl: str | None
 
+class Prv_costar_CostarListNewsArgs_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_costar_CostarNewsList_Out(TypedDict):
+    articles: list[Prv_costar_CostarNewsItem_Out]
+    count: float
+    coverage: Prv_costar_ListCoverage_Out
+
+class Prv_costar_CostarNewsItem_Out(TypedDict):
+    id: str
+    title: str | None
+    url: str
+
+class Prv_costar_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_costar_CostarGetArticleArgs_In(TypedDict):
+    url: str
+
+class Prv_costar_CostarArticle_Out(TypedDict):
+    id: str
+    url: str
+    headline: str
+    summary: str | None
+    author: str | None
+    section: str | None
+    publishedAt: str | None
+    isFree: bool
+
 class Prv_costco_listOrders_args_In(TypedDict):
     limit: NotRequired[float]
     cursor: NotRequired[str]
@@ -32538,6 +32584,14 @@ class Prv_disney_DisneyTicketPrice_Out_child_u0_Out(TypedDict):
     subtotal: float
     tax: float
     total: float
+
+class Prv_disney_plus_DisneyPlusWatchlistArgs_In(TypedDict):
+    id: str
+    refIdType: NotRequired[str]
+
+class Prv_disney_plus_DisneyPlusWatchlistResult_Out(TypedDict):
+    id: str
+    onWatchlist: bool
 
 class Prv_disney_plus_getArticle_args_In(TypedDict):
     slug: str
@@ -43606,10 +43660,12 @@ class Prv_github_GithubListWorkflowRunsOptions_In(TypedDict):
     status: NotRequired[str]
     per_page: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_github_GithubListWorkflowRunsResult_Out(TypedDict):
     totalCount: float
     runs: list[Prv_github_GithubWorkflowRun_Out]
+    coverage: Prv_github_ListCoverage_Out
     warnings: list[str]
 
 class Prv_github_GithubWorkflowRun_Out(TypedDict):
@@ -43625,6 +43681,14 @@ class Prv_github_GithubWorkflowRun_Out(TypedDict):
     createdAt: str
     updatedAt: str
     url: str
+
+class Prv_github_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_github_GithubCompareResult_Out(TypedDict):
     status: str
@@ -43681,14 +43745,6 @@ class Prv_github_GithubAdvisory_Out_vulnerabilities_item_Out(TypedDict):
     vulnerableVersionRange: str | None
     patchedVersions: str | None
 
-class Prv_github_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
-
 class Prv_github_GithubListCommitsOptions_In(TypedDict):
     sha: NotRequired[str]
     since: NotRequired[str]
@@ -43735,9 +43791,11 @@ class Prv_github_GithubRelease_Out(TypedDict):
 class Prv_github_GithubListContributorsOptions_In(TypedDict):
     per_page: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_github_GithubListContributorsResult_Out(TypedDict):
     contributors: list[Prv_github_GithubContributor_Out]
+    coverage: Prv_github_ListCoverage_Out
     warnings: list[str]
 
 class Prv_github_GithubContributor_Out(TypedDict):
@@ -43772,9 +43830,11 @@ class Prv_github_GithubListIssueCommentsOptions_In(TypedDict):
     since: NotRequired[str]
     per_page: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_github_GithubListIssueCommentsResult_Out(TypedDict):
     comments: list[Prv_github_GithubIssueComment_Out]
+    coverage: Prv_github_ListCoverage_Out
     warnings: list[str]
 
 class Prv_github_GithubIssueComment_Out(TypedDict):
@@ -43789,9 +43849,11 @@ class Prv_github_GithubIssueComment_Out(TypedDict):
 class Prv_github_GithubListPullRequestFilesOptions_In(TypedDict):
     per_page: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_github_GithubListPullRequestFilesResult_Out(TypedDict):
     files: list[Prv_github_GithubPullRequestFile_Out]
+    coverage: Prv_github_ListCoverage_Out
     warnings: list[str]
 
 class Prv_github_GithubPullRequestFile_Out(TypedDict):
@@ -43872,10 +43934,12 @@ class Prv_github_GithubSearchRepositoriesOptions_In(TypedDict):
     order: NotRequired[Literal["asc"] | Literal["desc"]]
     per_page: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_github_GithubSearchRepositoriesResult_Out(TypedDict):
     totalCount: float
     repositories: list[Prv_github_GithubRepositorySearchResult_Out]
+    coverage: Prv_github_ListCoverage_Out
     warnings: list[str]
 
 class Prv_github_GithubRepositorySearchResult_Out(TypedDict):
@@ -43893,9 +43957,11 @@ class Prv_github_GithubGetUserRepositoriesOptions_In(TypedDict):
     direction: NotRequired[Literal["asc"] | Literal["desc"]]
     per_page: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_github_GithubGetUserRepositoriesResult_Out(TypedDict):
     repositories: list[Prv_github_GithubUserRepository_Out]
+    coverage: Prv_github_ListCoverage_Out
     warnings: list[str]
 
 class Prv_github_GithubUserRepository_Out(TypedDict):
@@ -43918,6 +43984,7 @@ class Prv_github_GithubListOrganizationRepositoriesOptions_In(TypedDict):
     direction: NotRequired[Literal["asc"] | Literal["desc"]]
     per_page: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_github_GithubUser_Out(TypedDict):
     login: str
@@ -43962,9 +44029,11 @@ class Prv_github_GithubUserHit_Out(TypedDict):
 class Prv_github_GithubListOrganizationMembersOptions_In(TypedDict):
     per_page: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_github_GithubListOrganizationMembersResult_Out(TypedDict):
     members: list[Prv_github_GithubOrgMember_Out]
+    coverage: Prv_github_ListCoverage_Out
     warnings: list[str]
 
 class Prv_github_GithubOrgMember_Out(TypedDict):
@@ -44004,9 +44073,11 @@ class Prv_github_GithubListIssuesOptions_In(TypedDict):
     milestone: NotRequired[str]
     per_page: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_github_GithubListIssuesResult_Out(TypedDict):
     issues: list[Prv_github_GithubIssue_Out]
+    coverage: Prv_github_ListCoverage_Out
     warnings: list[str]
 
 class Prv_github_GithubIssue_Out(TypedDict):
@@ -52445,6 +52516,46 @@ class Prv_idme_IdmeOfferSearchRow_Out(TypedDict):
     cashBack: str | None
     url: str
 
+class Prv_ign_IgnVideoArgs_In(TypedDict):
+    slug: str
+
+class Prv_ign_IgnVideo_Out(TypedDict):
+    id: str
+    type: str
+    title: str
+    subtitle: str | None
+    slug: str
+    url: str
+    excerpt: str | None
+    publishedAt: str | None
+    imageUrl: str | None
+    authors: list[str]
+    game: Prv_ign_IgnVideo_Out_game_u0_Out | None
+    score: float | None
+    description: str
+    durationSeconds: float | None
+    isShort: bool
+    vertical: str | None
+    likeCount: float | None
+    streamUrl: str | None
+    files: list[Prv_ign_IgnVideo_Out_files_item_Out]
+
+class Prv_ign_IgnVideo_Out_game_u0_Out(TypedDict):
+    id: str
+    name: str | None
+    slug: str | None
+
+class Prv_ign_IgnVideo_Out_files_item_Out(TypedDict):
+    width: float
+    height: float
+    url: str
+
+class Prv_ign_IgnNoArgs_In(TypedDict):
+    pass
+
+class Prv_ign_IgnVideoList_Out(TypedDict):
+    items: list[Prv_ign_IgnVideo_Out]
+
 class Prv_ign_IgnArticleArgs_In(TypedDict):
     slug: str
 
@@ -52476,9 +52587,6 @@ class Prv_ign_IgnArticle_Out_review_u0_Out(TypedDict):
     verdict: str | None
     summary: str | None
     editorsChoice: bool
-
-class Prv_ign_IgnNoArgs_In(TypedDict):
-    pass
 
 class Prv_ign_IgnFeed_Out(TypedDict):
     total: float
@@ -53454,10 +53562,12 @@ class Prv_imdb_ImdbSearchArgs_In(TypedDict):
     query: str
     type: NotRequired[Literal["title"] | Literal["person"] | Literal["all"]]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_imdb_ImdbSearchResponse_Out(TypedDict):
     query: str
     results: list[Prv_imdb_ImdbSearchResult_Out]
+    coverage: Prv_imdb_ListCoverage_Out
 
 class Prv_imdb_ImdbSearchResult_Out(TypedDict):
     kind: Literal["title"] | Literal["person"]
@@ -53472,6 +53582,14 @@ class Prv_imdb_ImdbSearchResult_Out(TypedDict):
     professions: list[str]
     knownFor: str | None
     imageUrl: str | None
+
+class Prv_imdb_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_imdb_ImdbSearchTitlesArgs_In(TypedDict):
     titleType: NotRequired[str | Sequence[str]]
@@ -65326,6 +65444,7 @@ class Prv_mcp_directory_McpDirectoryServer_Out_publisher_u0_Out(TypedDict):
 class Prv_mcp_registry_search_query_u1_In(TypedDict):
     query: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_mcp_registry_mcpRegistryEntry_Out(TypedDict):
     name: str
@@ -99714,6 +99833,80 @@ class Prv_ticketmaster_TicketmasterVenueMatch_Out(TypedDict):
     country: str | None
     upcomingEvents: float | None
 
+class Prv_ticketmaster_GetAttractionArgs_In(TypedDict):
+    attraction: str
+
+class Prv_ticketmaster_TicketmasterAttractionDetail_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    imageUrl: str | None
+    category: str | None
+    genre: str | None
+    subGenre: str | None
+    upcomingEvents: list[Prv_ticketmaster_TicketmasterEvent_Out]
+    upcomingTotal: float
+    similar: list[Prv_ticketmaster_TicketmasterAttractionDetail_Out_similar_item_Out]
+    recentSetlists: list[Prv_ticketmaster_TicketmasterAttractionDetail_Out_recentSetlists_item_Out]
+
+class Prv_ticketmaster_TicketmasterAttractionDetail_Out_similar_item_Out(TypedDict):
+    name: str
+    url: str | None
+
+class Prv_ticketmaster_TicketmasterAttractionDetail_Out_recentSetlists_item_Out(TypedDict):
+    venue: str | None
+    city: str | None
+    date: str | None
+    songs: list[str]
+
+class Prv_ticketmaster_ListAttractionReviewsArgs_In(TypedDict):
+    attraction: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_ticketmaster_TicketmasterReviews_Out(TypedDict):
+    reviews: list[Prv_ticketmaster_TicketmasterReview_Out]
+    total: float
+    averageRating: float | None
+    bestRating: float | None
+    coverage: Prv_ticketmaster_ListCoverage_Out
+
+class Prv_ticketmaster_TicketmasterReview_Out(TypedDict):
+    rating: float | None
+    title: str | None
+    text: str | None
+    venue: str | None
+    city: str | None
+    date: str | None
+    author: str | None
+
+class Prv_ticketmaster_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_ticketmaster_ListPopularEventsArgs_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_ticketmaster_TicketmasterPopularEvents_Out(TypedDict):
+    events: list[Prv_ticketmaster_TicketmasterPopularEvent_Out]
+    coverage: Prv_ticketmaster_ListCoverage_Out
+
+class Prv_ticketmaster_TicketmasterPopularEvent_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    venue: str | None
+    city: str | None
+    state: str | None
+    localDate: str | None
+    localTime: str | None
+    imageUrl: str | None
+
 class Prv_ticketmaster_GetVenueArgs_In(TypedDict):
     venue: str
 
@@ -111772,6 +111965,19 @@ class Prv_wunderground_WundergroundMap_Out(TypedDict):
     frames: list[Prv_wunderground_WundergroundMap_Out_frames_item_Out]
 
 class Prv_wunderground_WundergroundMap_Out_frames_item_Out(TypedDict):
+    url: str
+    validAt: str
+
+class Prv_wunderground_WundergroundRadarMap_Out(TypedDict):
+    site: str
+    city: str
+    state: str
+    title: str | None
+    count: float
+    latestValidAt: str | None
+    frames: list[Prv_wunderground_WundergroundRadarMap_Out_frames_item_Out]
+
+class Prv_wunderground_WundergroundRadarMap_Out_frames_item_Out(TypedDict):
     url: str
     validAt: str
 
@@ -124137,7 +124343,11 @@ class Prv_bmwusa(Protocol):
         and `.limit` are sent to the site;
         `.model`/`.minYear`/`.maxYear`/`.maxPrice`/`.maxOdometer` filter the returned page
         client-side (BMW's own server-side price/mileage facets are pre-set buckets, not raw
-        numbers, so this filters honestly rather than guessing bucket boundaries).
+        numbers, so this filters honestly rather than guessing bucket boundaries). `limit` is
+        the page size (default 20, max 50), not the whole list: the array carries `coverage`
+        (`available` is the site's own CPO total when no client-side filter is set), and
+        `coverage.nextCursor`, passed back as `options.after` with the same zip and options,
+        reads the next page, null at the end of the list.
         """
 
     async def getModel(self, path: str, /) -> Prv_bmwusa_BmwusaModel_Out:
@@ -126247,7 +126457,14 @@ class Prv_cars(Protocol):
         """Searches Cars.com's live for-sale inventory the way its own shopping results page does —
         by ZIP and radius, new / used / certified-pre-owned, make, model, price, mileage — and
         returns the matching listing ids (each one is a getListing argument verbatim), the total
-        match count across all pages, and the filter set the service actually applied.
+        match count across all pages, and the filter set the service actually applied. One
+        answer is one page (`pageSize` 1-100, default 20): `coverage` says how much of the match
+        list it is, and `coverage.nextCursor`, passed back as `after` with the same filters and
+        sort, reads the next page, null at the end. The site never counts past 10,000 (then
+        `coverage.available` is null and the walk ends `source-cap`), mixes sponsored listings
+        into every page so an id can repeat across pages (dedupe by id), and reorders LIST_PRICE
+        and MILEAGE results between asks: walk under DISTANCE, LISTED_AT_DESC or BEST_MATCH_DESC
+        to read every match.
         """
 
     async def getListing(self, listingId: str, /) -> Prv_cars_carsListing_Out:
@@ -129594,6 +129811,18 @@ class Prv_cosign(Protocol):
         salary range and the employer's own apply link.
         """
 
+class Prv_costar(Protocol):
+    """Reads CoStar's public commercial real estate news: the featured headlines and one
+    article's headline, summary, author and date. Article bodies and property data are
+    paywalled.
+    """
+
+    async def listNews(self, args: Prv_costar_CostarListNewsArgs_In, /) -> Prv_costar_CostarNewsList_Out:
+        """Lists the commercial real estate news articles CoStar features on its homepage."""
+
+    async def getArticle(self, args: Prv_costar_CostarGetArticleArgs_In, /) -> Prv_costar_CostarArticle_Out:
+        """Reads one CoStar news article's public metadata; the paywalled body is not returned."""
+
 class Prv_costco(Protocol):
     """Costco's own search-bar autocomplete suggestions, and its discounted gift cards with
     brand, face value and price.
@@ -132331,6 +132560,16 @@ class Prv_disney_plus(Protocol):
     episodes, plans and prices, the Top 10 and editorial articles; the caller's own
     watchlist, profiles and account once signed in. Declared, not yet built.
     """
+
+    async def addToWatchlist(self, args: Prv_disney_plus_DisneyPlusWatchlistArgs_In, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusWatchlistResult_Out:
+        """Adds a series or movie to the signed-in caller's own Disney+ watchlist by its id. Needs
+        the caller signed in.
+        """
+
+    async def removeFromWatchlist(self, args: Prv_disney_plus_DisneyPlusWatchlistArgs_In, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusWatchlistResult_Out:
+        """Removes a series or movie from the signed-in caller's own Disney+ watchlist by its id.
+        Needs the caller signed in.
+        """
 
     async def getArticle(self, args: Prv_disney_plus_getArticle_args_In, /) -> Prv_disney_plus_DisneyPlusArticle_Out:
         """Reads one Disney+ editorial article by `slug` (from listArticles) or its
@@ -137483,7 +137722,12 @@ class Prv_github(Protocol):
         (success/failure/cancelled/…, null until completed), dates and URL. `options.branch`,
         `options.event` (push, pull_request, …) and `options.status` (a status or a conclusion)
         filter; `per_page` (1-100) and `page` page. Keyless REST, shares the 60 requests/hour
-        per IP ceiling. THROWS on an unknown owner/repo (404) or a rate limit.
+        per IP ceiling. THROWS on an unknown owner/repo (404) or a rate limit. `coverage` says
+        how much of the list this page is (`stopReason`, and `nextCursor` while more remains);
+        pass `coverage.nextCursor` back as `options.after` with the same other options to read
+        the next page (a list filtered by branch, event or status stops at the 1,000 runs GitHub
+        serves and says so). GitHub counts and serves at most 40,000 runs of a repo; a total at
+        that ceiling is a floor and the walk ends at a source cap.
         """
 
     async def compareCommits(self, owner: str, repo: str, base: str, head: str, /) -> Prv_github_GithubCompareResult_Out:
@@ -137549,7 +137793,11 @@ class Prv_github(Protocol):
         URL. Off GitHub's own unauthenticated REST contributors endpoint. `options.per_page`
         (1-100, default 30) and `options.page` page through. Shares the 60 requests/hour per IP
         ceiling. THROWS on an unknown owner/repo (404) or a rate limit (403/429); an empty repo
-        returns `contributors: []`.
+        returns `contributors: []`. `coverage` says how much of the list this page is
+        (`stopReason`, and `nextCursor` while more remains); pass `coverage.nextCursor` back as
+        `options.after` with the same other options to read the next page. GitHub links only the
+        first 500 author emails of a repo to accounts; when a repo has more, the list ends at a
+        source cap and a warning says so.
         """
 
     async def getFileContents(self, owner: str, repo: str, path: str, options: Prv_github_GithubGetFileContentsOptions_In | None = None, /) -> Prv_github_GithubFileContents_Out:
@@ -137569,7 +137817,9 @@ class Prv_github(Protocol):
         conversation. `options.since` (ISO 8601) keeps only comments updated after it;
         `options.per_page` (1-100, default 30) and `options.page` page through. Shares the 60
         requests/hour per IP ceiling. THROWS on an unknown issue or repo (404) or a rate limit
-        (403/429).
+        (403/429). `coverage` says how much of the list this page is (`stopReason`, and
+        `nextCursor` while more remains); pass `coverage.nextCursor` back as `options.after`
+        with the same other options to read the next page.
         """
 
     async def listPullRequestFiles(self, owner: str, repo: str, pullNumber: float, options: Prv_github_GithubListPullRequestFilesOptions_In | None = None, /) -> Prv_github_GithubListPullRequestFilesResult_Out:
@@ -137578,7 +137828,10 @@ class Prv_github(Protocol):
         null for binary or huge files). `options.per_page` (1-100, default 30) and
         `options.page` page through; GitHub caps the list at 3,000 files. Shares the 60
         requests/hour per IP ceiling. THROWS on an unknown pull request or repo (404) or a rate
-        limit (403/429).
+        limit (403/429). `coverage` says how much of the list this page is (`stopReason`, and
+        `nextCursor` while more remains); pass `coverage.nextCursor` back as `options.after`
+        with the same other options to read the next page (GitHub serves at most 3,000 files of
+        a pull request; a larger one ends at a source cap and says so).
         """
 
     async def searchIssues(self, query: str, options: Prv_github_GithubSearchIssuesOptions_In | None = None, /) -> Prv_github_GithubSearchIssuesResult_Out:
@@ -137636,7 +137889,10 @@ class Prv_github(Protocol):
         and `options.page` page through results — GitHub caps deep paging at 1,000 total results
         for any query. The search endpoints share a STRICTER unauthenticated ceiling than every
         other function here: 10 requests/minute per IP, not the 60/hour core-API bucket. THROWS
-        on an invalid query (422) or a rate limit (403/429).
+        on an invalid query (422) or a rate limit (403/429). `coverage` says how much of the
+        list this page is (`stopReason`, and `nextCursor` while more remains); pass
+        `coverage.nextCursor` back as `options.after` with the same other options to read the
+        next page (a search stops at the 1,000-result cap GitHub sets and says so).
         """
 
     async def getUserRepositories(self, username: str, options: Prv_github_GithubGetUserRepositoriesOptions_In | None = None, /) -> Prv_github_GithubGetUserRepositoriesResult_Out:
@@ -137648,7 +137904,9 @@ class Prv_github(Protocol):
         30) and `options.page` page through a user with many repos. Shares the same 60
         requests/hour per IP unauthenticated ceiling as `listCommits`/`listReleases`/`getRepo`.
         THROWS on an unknown username (404) or a rate limit (403/429); a user who owns no public
-        repos returns `repositories: []`, not a throw.
+        repos returns `repositories: []`, not a throw. `coverage` says how much of the list this
+        page is (`stopReason`, and `nextCursor` while more remains); pass `coverage.nextCursor`
+        back as `options.after` with the same other options to read the next page.
         """
 
     async def listOrganizationRepositories(self, org: str, options: Prv_github_GithubListOrganizationRepositoriesOptions_In | None = None, /) -> Prv_github_GithubGetUserRepositoriesResult_Out:
@@ -137657,7 +137915,9 @@ class Prv_github(Protocol):
         flags, default branch, stars, forks, language, URL, timestamps). `options.type`
         (`all`/`public`/`sources`/`forks`/`member`), `sort`, `direction`, `per_page` (1-100) and
         `page`. Shares the 60 requests/hour per IP ceiling. THROWS on an unknown organization
-        (404) or a rate limit (403/429).
+        (404) or a rate limit (403/429). `coverage` says how much of the list this page is
+        (`stopReason`, and `nextCursor` while more remains); pass `coverage.nextCursor` back as
+        `options.after` with the same other options to read the next page.
         """
 
     async def getUser(self, username: str, /) -> Prv_github_GithubUser_Out:
@@ -137688,7 +137948,9 @@ class Prv_github(Protocol):
         profile URL, account type. A member who keeps their membership private is not listed, so
         absence proves nothing. `options.per_page` (1-100) and `page`. Shares the 60
         requests/hour per IP ceiling. THROWS on an unknown organization (404) or a rate limit
-        (403/429).
+        (403/429). `coverage` says how much of the list this page is (`stopReason`, and
+        `nextCursor` while more remains); pass `coverage.nextCursor` back as `options.after`
+        with the same other options to read the next page.
         """
 
     async def getSocialAccounts(self, username: str, /) -> Prv_github_GithubSocialAccountsResult_Out:
@@ -137722,6 +137984,11 @@ class Prv_github(Protocol):
         through results. Shares the same 60 requests/hour per IP unauthenticated ceiling as
         `listCommits`/`listReleases`/`getRepo`. THROWS on an unknown owner/repo (404) or a rate
         limit (403/429); a repo with no matching issues returns `issues: []`, not a throw.
+        `coverage` says how much of the list this page is (`stopReason`, and `nextCursor` while
+        more remains); pass `coverage.nextCursor` back as `options.after` with the same other
+        options to read the next page. A page can hold fewer issues than `per_page` while more
+        remain, because GitHub counts the pull requests it drops; follow `nextCursor`, not the
+        page size.
         """
 
     async def listPullRequests(self, owner: str, repo: str, options: Prv_github_GithubListPullRequestsOptions_In | None = None, /) -> Prv_github_GithubListPullRequestsResult_Out:
@@ -141994,6 +142261,16 @@ class Prv_ign(Protocol):
     the caller's Playlist library, lists and reviews.
     """
 
+    async def getVideo(self, args: Prv_ign_IgnVideoArgs_In, /) -> Prv_ign_IgnVideo_Out:
+        """Reads an IGN video page: title, description, duration, publish date, related game and
+        stream/thumbnail URLs.
+        """
+
+    async def listVideos(self, args: Prv_ign_IgnNoArgs_In, /) -> Prv_ign_IgnVideoList_Out:
+        """Lists the latest videos on IGN's /videos page with description, duration and stream
+        URLs.
+        """
+
     async def getArticle(self, args: Prv_ign_IgnArticleArgs_In, /) -> Prv_ign_IgnArticle_Out:
         """Reads any IGN article (/articles/<slug>): headline, authors, publish date, tagged game
         and body text; carries the review block when the article is a review.
@@ -142304,7 +142581,11 @@ class Prv_imdb(Protocol):
     async def search(self, args: Prv_imdb_ImdbSearchArgs_In, /) -> Prv_imdb_ImdbSearchResponse_Out:
         """Search IMDb for movies, TV shows and people by name — the site's own ranked search. Each
         result carries the tt…/nm… id getTitle and getPerson take, plus year and IMDb rating for
-        a title.
+        a title. `coverage` says how much of the match list the answer is (IMDb states no
+        total); with `type` "title" or "person" pass `coverage.nextCursor` back as `after` (same
+        query, type and limit) to read on, a few rows can repeat across pages. The default
+        `type` "all" mixes titles and people and IMDb serves only its first `limit` rows (max
+        50) with no continuation: it ends `source-cap`, so search each kind to read further.
         """
 
     async def searchTitles(self, args: Prv_imdb_ImdbSearchTitlesArgs_In, /) -> Prv_imdb_ImdbSearchTitlesResponse_Out:
@@ -148515,15 +148796,20 @@ class Prv_mcp_registry(Protocol):
     async def search(self, query: str | Prv_mcp_registry_search_query_u1_In | None = None, limit: float | None = None, /) -> list[Prv_mcp_registry_mcpRegistryEntry_Out]:
         """Lists or searches the official MCP server registry (registry.modelcontextprotocol.io) —
         the community-run directory of published Model Context Protocol servers, the same
-        catalogue the registry's own web UI browses. Pass `query` directly or in `{ query, limit
-        }`; omit it to list the newest-published entries. `query` substring-matches the registry
-        NAME (e.g. "weather" matches `ai.smithery/smithery-ai-national-weather-service`). Each
-        row carries the registry name, an optional title, its description, its latest published
-        version, where to install it (`repositoryUrl`) or connect to it if it's hosted
-        (`remoteUrl`), and the registry's own status (`"active"`, `"deprecated"`, …). `limit`
-        caps how many rows come back (default 30, registry maximum 100) — this is a flat list,
-        not a paged walk, since a caller asking "is there an MCP server for X" wants the top
-        matches, not the whole registry.
+        catalogue the registry's own web UI browses. Pass `query` directly or in `{ query,
+        limit, after }`; omit it to list the whole registry. `query` substring-matches the
+        registry NAME (e.g. "weather" matches
+        `ai.smithery/smithery-ai-national-weather-service`). Each row carries the registry name,
+        an optional title, its description, its latest published version, where to install it
+        (`repositoryUrl`) or connect to it if it's hosted (`remoteUrl`), and the registry's own
+        status (`"active"`, `"deprecated"`, …). Rows come in the registry's own order: by name,
+        A to Z. `limit` caps how many rows come back (default 30, registry maximum 100). The
+        array carries `coverage`: the registry states no total, so `available` is null;
+        `coverage.nextCursor`, passed back as `after` with the same query, reads on from where
+        this answer stopped, and is null at the end of the list (then `stopReason` is
+        "complete"). Read on while `coverage.nextCursor` is non-null, whatever `stopReason`
+        says: a page holding an entry this reader could not parse says "source-cap" and still
+        carries the cursor.
         """
 
 class Prv_mcp_so(Protocol):
@@ -159034,9 +159320,9 @@ class Prv_seatgeek(Protocol):
         pass `lat`, `lon` and `range` too, e.g. { q: "Amanda Marshall", lat: 43.65, lon: -79.38,
         range: "50mi" }. The array carries `coverage` (`available` is SeatGeek's own match
         count); pass `coverage.nextCursor` back as `after` to read on. SeatGeek serves only the
-        first 10,000 matches of one search, so a longer walk ends `source-cap` there (a few rows
-        can repeat across pages as events are added): narrow with `q`, dates,
-        `lat`/`lon`/`range`, a performer or a venue to read the rest.
+        first 10,000 matches of one search, so a longer walk ends `source-cap` there (an event
+        added or removed mid-walk can shift a row across a page boundary): narrow with `q`,
+        dates, `lat`/`lon`/`range`, a performer or a venue to read the rest.
         """
 
     async def findPerformers(self, args: Prv_seatgeek_FindPerformersArgs_In, /) -> list[Prv_seatgeek_seatgeekPerformer_Out]:
@@ -164621,6 +164907,21 @@ class Prv_ticketmaster(Protocol):
     async def searchVenues(self, args: Prv_ticketmaster_SuggestArgs_In, /) -> list[Prv_ticketmaster_TicketmasterVenueMatch_Out]:
         """Find venues by name (e.g. 'United Center'), with city, state and upcoming event count.
         Pass a row's id to getVenue.
+        """
+
+    async def getAttraction(self, args: Prv_ticketmaster_GetAttractionArgs_In, /) -> Prv_ticketmaster_TicketmasterAttractionDetail_Out:
+        """Gets one artist or team: name, category and genre, upcoming events with venue, date and
+        sale status, similar artists and recent setlists. The id comes from searchAttractions.
+        """
+
+    async def listAttractionReviews(self, args: Prv_ticketmaster_ListAttractionReviewsArgs_In, /) -> Prv_ticketmaster_TicketmasterReviews_Out:
+        """Lists the newest fan reviews of an artist or team: star rating, title, text, date and
+        the venue reviewed, with the overall average. The id comes from searchAttractions.
+        """
+
+    async def listPopularEvents(self, args: Prv_ticketmaster_ListPopularEventsArgs_In, /) -> Prv_ticketmaster_TicketmasterPopularEvents_Out:
+        """The events Ticketmaster's home page features as popular right now across the US: name,
+        venue, city, date and ticket page url.
         """
 
     async def getVenue(self, args: Prv_ticketmaster_GetVenueArgs_In, /) -> Prv_ticketmaster_TicketmasterVenue_Out:
@@ -170508,6 +170809,13 @@ class Prv_wunderground(Protocol):
         plays them.
         """
 
+    async def getRadarMap(self, site: str, /) -> Prv_wunderground_WundergroundRadarMap_Out:
+        """The latest radar frames for one of Weather Underground's regional radar sites — e.g.
+        `getRadarMap("Denver, CO")` or `getRadarMap("den")`: image URLs with their valid times,
+        oldest first. Only ~37 regional sites exist (named by city); a place that is not one is
+        a caller-fixable error listing them, never a nearby guess.
+        """
+
     async def listActiveStorms(self, /) -> Prv_wunderground_WundergroundActiveStorms_Out:
         """The tropical storms and hurricanes active now — the /hurricane page — e.g.
         `listActiveStorms()`: each storm's name, basin, category, position, maximum winds,
@@ -172929,6 +173237,7 @@ class BowmarkProviders(Protocol):
     coops: Prv_coops
     corepoweryoga: Prv_corepoweryoga
     cosign: Prv_cosign
+    costar: Prv_costar
     costco: Prv_costco
     countycourt_vic_gov_au: Prv_countycourt_vic_gov_au
     couponfollow: Prv_couponfollow

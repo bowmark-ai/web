@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: fd78e1e201c98e1e183ccd397a0133ee03b9551d8747c8bdb2bdf15ce0852c57
-// 104 capabilities, 1161 providers, 7342 typed functions, 20 refused.
+// Manifest version: c0d29b8a21895f6eedcfbcafd4e31fa815a3d5cb9e154a737acee47a02e8537d
+// 104 capabilities, 1162 providers, 7352 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -24917,8 +24917,12 @@ interface BmwusaModelListing {
      * `.limit` are sent to the site; `.model`/`.minYear`/`.maxYear`/`.maxPrice`/`.maxOdometer`
      * filter the returned page client-side (BMW's own server-side price/mileage facets are pre-set
      * buckets, not raw numbers, so this filters honestly rather than guessing bucket boundaries).
+     * `limit` is the page size (default 20, max 50), not the whole list: the array carries
+     * `coverage` (`available` is the site's own CPO total when no client-side filter is set), and
+     * `coverage.nextCursor`, passed back as `options.after` with the same zip and options, reads
+     * the next page, null at the end of the list.
      */
-    searchCertifiedPreOwned(zip: string, options?: {radius?: number, limit?: number, model?: string, minYear?: number, maxYear?: number, maxPrice?: number, maxOdometer?: number}): Promise<BmwusaCpoVehicle[]>;
+    searchCertifiedPreOwned(zip: string, options?: {radius?: number, limit?: number, model?: string, minYear?: number, maxYear?: number, maxPrice?: number, maxOdometer?: number, after?: string /* `coverage.nextCursor` of the previous answer, passed back unchanged with the same zip and options */}): Promise<BmwusaCpoVehicle[]>;
 
     /**
      * Reads one BMW model's body-style page (path is the segment of the site's own
@@ -31973,6 +31977,7 @@ interface carsSearch {
   pageSize: number;
   sort: string | null;
   listingIds: string[];
+  coverage: ListCoverage; // how much of the match list this page is; nextCursor goes back as after
 }
 
 interface carsModelResearch {
@@ -32009,6 +32014,15 @@ interface carsVehicleValue {
   warnings: string[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Cars.com — the US new/used/certified car marketplace: for-sale inventory with dealer asking
    * prices, one listing's full detail, a valuation for a car you already own, and per-model
@@ -32023,9 +32037,15 @@ interface carsVehicleValue {
      * Searches Cars.com's live for-sale inventory the way its own shopping results page does — by
      * ZIP and radius, new / used / certified-pre-owned, make, model, price, mileage — and returns
      * the matching listing ids (each one is a getListing argument verbatim), the total match count
-     * across all pages, and the filter set the service actually applied.
+     * across all pages, and the filter set the service actually applied. One answer is one page
+     * (`pageSize` 1-100, default 20): `coverage` says how much of the match list it is, and
+     * `coverage.nextCursor`, passed back as `after` with the same filters and sort, reads the next
+     * page, null at the end. The site never counts past 10,000 (then `coverage.available` is null
+     * and the walk ends `source-cap`), mixes sponsored listings into every page so an id can
+     * repeat across pages (dedupe by id), and reorders LIST_PRICE and MILEAGE results between
+     * asks: walk under DISTANCE, LISTED_AT_DESC or BEST_MATCH_DESC to read every match.
      */
-    search(args: {zipCode?: string, radiusMiles?: number, stockType?: "new" | "used" | "cpo", make?: string, model?: string, maxPrice?: string, minPrice?: string, maxMileage?: string, page?: number, pageSize?: number, sort?: "BEST_MATCH_DESC" | "LIST_PRICE" | "LIST_PRICE_DESC" | "MILEAGE" | "MILEAGE_DESC" | "YEAR" | "YEAR_DESC" | "LISTED_AT" | "LISTED_AT_DESC" | "DISTANCE"}): Promise<carsSearch>;
+    search(args: {zipCode?: string, radiusMiles?: number, stockType?: "new" | "used" | "cpo", make?: string, model?: string, maxPrice?: string, minPrice?: string, maxMileage?: string, page?: number, pageSize?: number, after?: string /* coverage.nextCursor of an earlier search answer with the same filters and sort */, sort?: "BEST_MATCH_DESC" | "LIST_PRICE" | "LIST_PRICE_DESC" | "MILEAGE" | "MILEAGE_DESC" | "YEAR" | "YEAR_DESC" | "LISTED_AT" | "LISTED_AT_DESC" | "DISTANCE"}): Promise<carsSearch>;
 
     /**
      * Reads one cars.com listing in full by its id (the uuid in a /vehicledetail/<id>/ url): VIN,
@@ -41892,6 +41912,62 @@ interface CosignJob extends CosignJobSummary {
   }
 }
 
+declare namespace BowmarkProvider_costar {
+  // ── CoStar — the unit's own declarations, verbatim ──
+interface CostarNewsItem {
+  id: string;
+  title: string | null; // headline from the link slug, null when the link has none
+  url: string;
+}
+
+interface CostarNewsList {
+  articles: CostarNewsItem[];
+  count: number;
+  coverage: ListCoverage; // How much of the homepage's article list this answer is. The homepage states no total, so `available` is null and a complete answer reads `stopReason: unknown`; `limit` means more articles follow, and `coverage.nextCursor` goes back as `after`.
+}
+
+interface CostarListNewsArgs {
+  limit?: number; // max articles, default 30, at most 100
+  after?: string; // `coverage.nextCursor` from the previous listNews answer, passed back unchanged. It is an offset into the homepage's article list, so it is only meaningful while the homepage holds the same articles.
+}
+
+interface CostarGetArticleArgs {
+  url: string; // article url from listNews, or its numeric id
+}
+
+interface CostarArticle {
+  id: string;
+  url: string;
+  headline: string;
+  summary: string | null;
+  author: string | null;
+  section: string | null;
+  publishedAt: string | null;
+  isFree: boolean; // false = the body is behind CoStar's paywall and is not returned
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * Reads CoStar's public commercial real estate news: the featured headlines and one article's
+   * headline, summary, author and date. Article bodies and property data are paywalled.
+   */
+  interface Unit {
+    /** Lists the commercial real estate news articles CoStar features on its homepage. */
+    listNews(args: CostarListNewsArgs): Promise<CostarNewsList>;
+
+    /** Reads one CoStar news article's public metadata; the paywalled body is not returned. */
+    getArticle(args: CostarGetArticleArgs): Promise<CostarArticle>;
+  }
+}
+
 declare namespace BowmarkProvider_costco {
   // ── Costco — the unit's own declarations, verbatim ──
 interface CostcoSearchSuggestion {
@@ -50320,12 +50396,34 @@ interface DisneyPlusEpisodes {
   warnings: string[];
 }
 
+interface DisneyPlusWatchlistArgs {
+  id: string;
+  refIdType?: string;
+}
+
+interface DisneyPlusWatchlistResult {
+  id: string;
+  onWatchlist: boolean;
+}
+
   /**
    * Disney+ streaming: search the catalog, read a series or movie and its seasons and episodes,
    * plans and prices, the Top 10 and editorial articles; the caller's own watchlist, profiles
    * and account once signed in. Declared, not yet built.
    */
   interface Unit {
+    /**
+     * Adds a series or movie to the signed-in caller's own Disney+ watchlist by its id. Needs the
+     * caller signed in.
+     */
+    addToWatchlist(args: DisneyPlusWatchlistArgs, opts?: ConnectionOption): Promise<DisneyPlusWatchlistResult>;
+
+    /**
+     * Removes a series or movie from the signed-in caller's own Disney+ watchlist by its id. Needs
+     * the caller signed in.
+     */
+    removeFromWatchlist(args: DisneyPlusWatchlistArgs, opts?: ConnectionOption): Promise<DisneyPlusWatchlistResult>;
+
     /**
      * Reads one Disney+ editorial article by `slug` (from listArticles) or its /explore/articles
      * URL, no sign-in: headline, author, dates, category, tags, and the body split into sections
@@ -66375,11 +66473,13 @@ interface GithubListWorkflowRunsOptions {
   status?: string; // A status (`completed`, `in_progress`) or a conclusion (`success`, `failure`).
   per_page?: number;
   page?: number;
+  after?: string; // coverage.nextCursor from an earlier answer: reads the next page of the same list. Pass the same other options
 }
 
 interface GithubListWorkflowRunsResult {
   totalCount: number;
   runs: GithubWorkflowRun[];
+  coverage: ListCoverage; // How much of the workflow run list this page is; pass coverage.nextCursor back as after for the rest, null once it is all returned
   warnings: string[];
 }
 
@@ -66524,11 +66624,13 @@ interface GithubSearchRepositoriesOptions {
   order?: "asc" | "desc";
   per_page?: number;
   page?: number;
+  after?: string; // coverage.nextCursor from an earlier answer: reads the next page of the same list. Pass the same other options
 }
 
 interface GithubSearchRepositoriesResult {
   totalCount: number;
   repositories: GithubRepositorySearchResult[];
+  coverage: ListCoverage; // How much of the search this page is; pass coverage.nextCursor back as after for the rest, null once it is all returned
   warnings: string[];
 }
 
@@ -66552,10 +66654,12 @@ interface GithubGetUserRepositoriesOptions {
   direction?: "asc" | "desc";
   per_page?: number;
   page?: number;
+  after?: string; // coverage.nextCursor from an earlier answer: reads the next page of the same list. Pass the same other options
 }
 
 interface GithubGetUserRepositoriesResult {
   repositories: GithubUserRepository[];
+  coverage: ListCoverage; // How much of the repository list this page is; pass coverage.nextCursor back as after for the rest, null once it is all returned
   warnings: string[];
 }
 
@@ -66571,10 +66675,12 @@ interface GithubContributor {
 interface GithubListContributorsOptions {
   per_page?: number;
   page?: number;
+  after?: string; // coverage.nextCursor from an earlier answer: reads the next page of the same list. Pass the same other options
 }
 
 interface GithubListContributorsResult {
   contributors: GithubContributor[];
+  coverage: ListCoverage; // How much of the contributor list this page is; pass coverage.nextCursor back as after for the rest, null once it is all returned
   warnings: string[];
 }
 
@@ -66615,10 +66721,12 @@ interface GithubListIssueCommentsOptions {
   since?: string;
   per_page?: number;
   page?: number;
+  after?: string; // coverage.nextCursor from an earlier answer: reads the next page of the same list. Pass the same other options
 }
 
 interface GithubListIssueCommentsResult {
   comments: GithubIssueComment[];
+  coverage: ListCoverage; // How much of the comment thread this page is; pass coverage.nextCursor back as after for the rest, null once it is all returned
   warnings: string[];
 }
 
@@ -66636,10 +66744,12 @@ interface GithubPullRequestFile {
 interface GithubListPullRequestFilesOptions {
   per_page?: number;
   page?: number;
+  after?: string; // coverage.nextCursor from an earlier answer: reads the next page of the same list. Pass the same other options
 }
 
 interface GithubListPullRequestFilesResult {
   files: GithubPullRequestFile[];
+  coverage: ListCoverage; // How much of the changed file list this page is; pass coverage.nextCursor back as after for the rest, null once it is all returned
   warnings: string[];
 }
 
@@ -66689,6 +66799,7 @@ interface GithubListOrganizationRepositoriesOptions {
   direction?: "asc" | "desc";
   per_page?: number;
   page?: number;
+  after?: string; // coverage.nextCursor from an earlier answer: reads the next page of the same list. Pass the same other options
 }
 
 interface GithubUser {
@@ -66746,10 +66857,12 @@ interface GithubOrgMember {
 interface GithubListOrganizationMembersOptions {
   per_page?: number;
   page?: number;
+  after?: string; // coverage.nextCursor from an earlier answer: reads the next page of the same list. Pass the same other options
 }
 
 interface GithubListOrganizationMembersResult {
   members: GithubOrgMember[]; // PUBLIC members only
+  coverage: ListCoverage; // How much of the public member list this page is; pass coverage.nextCursor back as after for the rest, null once it is all returned
   warnings: string[];
 }
 
@@ -66820,10 +66933,12 @@ interface GithubListIssuesOptions {
   milestone?: string;
   per_page?: number;
   page?: number;
+  after?: string; // coverage.nextCursor from an earlier answer: reads the next page of the same list. Pass the same other options
 }
 
 interface GithubListIssuesResult {
   issues: GithubIssue[];
+  coverage: ListCoverage; // How much of the issue list this page is; pass coverage.nextCursor back as after for the rest, null once it is all returned
   warnings: string[];
 }
 
@@ -67059,7 +67174,12 @@ interface ListCoverage {
      * (success/failure/cancelled/…, null until completed), dates and URL. `options.branch`,
      * `options.event` (push, pull_request, …) and `options.status` (a status or a conclusion)
      * filter; `per_page` (1-100) and `page` page. Keyless REST, shares the 60 requests/hour per IP
-     * ceiling. THROWS on an unknown owner/repo (404) or a rate limit.
+     * ceiling. THROWS on an unknown owner/repo (404) or a rate limit. `coverage` says how much of
+     * the list this page is (`stopReason`, and `nextCursor` while more remains); pass
+     * `coverage.nextCursor` back as `options.after` with the same other options to read the next
+     * page (a list filtered by branch, event or status stops at the 1,000 runs GitHub serves and
+     * says so). GitHub counts and serves at most 40,000 runs of a repo; a total at that ceiling is
+     * a floor and the walk ends at a source cap.
      */
     listWorkflowRuns(owner: string, repo: string, options?: GithubListWorkflowRunsOptions): Promise<GithubListWorkflowRunsResult>;
 
@@ -67130,7 +67250,10 @@ interface ListCoverage {
      * unauthenticated REST contributors endpoint. `options.per_page` (1-100, default 30) and
      * `options.page` page through. Shares the 60 requests/hour per IP ceiling. THROWS on an
      * unknown owner/repo (404) or a rate limit (403/429); an empty repo returns `contributors:
-     * []`.
+     * []`. `coverage` says how much of the list this page is (`stopReason`, and `nextCursor` while
+     * more remains); pass `coverage.nextCursor` back as `options.after` with the same other
+     * options to read the next page. GitHub links only the first 500 author emails of a repo to
+     * accounts; when a repo has more, the list ends at a source cap and a warning says so.
      */
     listContributors(owner: string, repo: string, options?: GithubListContributorsOptions): Promise<GithubListContributorsResult>;
 
@@ -67151,7 +67274,9 @@ interface ListCoverage {
      * `getIssue` gives only the count; this is the conversation. `options.since` (ISO 8601) keeps
      * only comments updated after it; `options.per_page` (1-100, default 30) and `options.page`
      * page through. Shares the 60 requests/hour per IP ceiling. THROWS on an unknown issue or repo
-     * (404) or a rate limit (403/429).
+     * (404) or a rate limit (403/429). `coverage` says how much of the list this page is
+     * (`stopReason`, and `nextCursor` while more remains); pass `coverage.nextCursor` back as
+     * `options.after` with the same other options to read the next page.
      */
     listIssueComments(owner: string, repo: string, issueNumber: number, options?: GithubListIssueCommentsOptions): Promise<GithubListIssueCommentsResult>;
 
@@ -67160,7 +67285,11 @@ interface ListCoverage {
      * (added/modified/removed/renamed), additions, deletions and its unified diff (`patch`, null
      * for binary or huge files). `options.per_page` (1-100, default 30) and `options.page` page
      * through; GitHub caps the list at 3,000 files. Shares the 60 requests/hour per IP ceiling.
-     * THROWS on an unknown pull request or repo (404) or a rate limit (403/429).
+     * THROWS on an unknown pull request or repo (404) or a rate limit (403/429). `coverage` says
+     * how much of the list this page is (`stopReason`, and `nextCursor` while more remains); pass
+     * `coverage.nextCursor` back as `options.after` with the same other options to read the next
+     * page (GitHub serves at most 3,000 files of a pull request; a larger one ends at a source cap
+     * and says so).
      */
     listPullRequestFiles(owner: string, repo: string, pullNumber: number, options?: GithubListPullRequestFilesOptions): Promise<GithubListPullRequestFilesResult>;
 
@@ -67222,6 +67351,9 @@ interface ListCoverage {
      * deep paging at 1,000 total results for any query. The search endpoints share a STRICTER
      * unauthenticated ceiling than every other function here: 10 requests/minute per IP, not the
      * 60/hour core-API bucket. THROWS on an invalid query (422) or a rate limit (403/429).
+     * `coverage` says how much of the list this page is (`stopReason`, and `nextCursor` while more
+     * remains); pass `coverage.nextCursor` back as `options.after` with the same other options to
+     * read the next page (a search stops at the 1,000-result cap GitHub sets and says so).
      */
     searchRepositories(query: string, options?: GithubSearchRepositoriesOptions): Promise<GithubSearchRepositoriesResult>;
 
@@ -67234,7 +67366,9 @@ interface ListCoverage {
      * page through a user with many repos. Shares the same 60 requests/hour per IP unauthenticated
      * ceiling as `listCommits`/`listReleases`/`getRepo`. THROWS on an unknown username (404) or a
      * rate limit (403/429); a user who owns no public repos returns `repositories: []`, not a
-     * throw.
+     * throw. `coverage` says how much of the list this page is (`stopReason`, and `nextCursor`
+     * while more remains); pass `coverage.nextCursor` back as `options.after` with the same other
+     * options to read the next page.
      */
     getUserRepositories(username: string, options?: GithubGetUserRepositoriesOptions): Promise<GithubGetUserRepositoriesResult>;
 
@@ -67244,7 +67378,9 @@ interface ListCoverage {
      * branch, stars, forks, language, URL, timestamps). `options.type`
      * (`all`/`public`/`sources`/`forks`/`member`), `sort`, `direction`, `per_page` (1-100) and
      * `page`. Shares the 60 requests/hour per IP ceiling. THROWS on an unknown organization (404)
-     * or a rate limit (403/429).
+     * or a rate limit (403/429). `coverage` says how much of the list this page is (`stopReason`,
+     * and `nextCursor` while more remains); pass `coverage.nextCursor` back as `options.after`
+     * with the same other options to read the next page.
      */
     listOrganizationRepositories(org: string, options?: GithubListOrganizationRepositoriesOptions): Promise<GithubGetUserRepositoriesResult>;
 
@@ -67278,6 +67414,9 @@ interface ListCoverage {
      * profile URL, account type. A member who keeps their membership private is not listed, so
      * absence proves nothing. `options.per_page` (1-100) and `page`. Shares the 60 requests/hour
      * per IP ceiling. THROWS on an unknown organization (404) or a rate limit (403/429).
+     * `coverage` says how much of the list this page is (`stopReason`, and `nextCursor` while more
+     * remains); pass `coverage.nextCursor` back as `options.after` with the same other options to
+     * read the next page.
      */
     listOrganizationMembers(org: string, options?: GithubListOrganizationMembersOptions): Promise<GithubListOrganizationMembersResult>;
 
@@ -67314,6 +67453,10 @@ interface ListCoverage {
      * same 60 requests/hour per IP unauthenticated ceiling as
      * `listCommits`/`listReleases`/`getRepo`. THROWS on an unknown owner/repo (404) or a rate
      * limit (403/429); a repo with no matching issues returns `issues: []`, not a throw.
+     * `coverage` says how much of the list this page is (`stopReason`, and `nextCursor` while more
+     * remains); pass `coverage.nextCursor` back as `options.after` with the same other options to
+     * read the next page. A page can hold fewer issues than `per_page` while more remain, because
+     * GitHub counts the pull requests it drops; follow `nextCursor`, not the page size.
      */
     listIssues(owner: string, repo: string, options?: GithubListIssuesOptions): Promise<GithubListIssuesResult>;
 
@@ -80063,12 +80206,51 @@ interface IgnWikiPage {
   nextPage: string | null;
 }
 
+interface IgnVideo {
+  id: string;
+  type: string; // "Article" | "Video" ...
+  title: string;
+  subtitle: string | null;
+  slug: string; // Feed to getArticle / getReview
+  url: string;
+  excerpt: string | null;
+  publishedAt: string | null; // ISO time
+  imageUrl: string | null;
+  authors: string[];
+  game: { id: string; name: string | null; slug: string | null } | null;
+  score: number | null; // IGN review score, null unless a review
+  description: string; // Description as plain text
+  durationSeconds: number | null;
+  isShort: boolean;
+  vertical: string | null; // "Games" | "Movies" | "Tech" ...
+  likeCount: number | null;
+  streamUrl: string | null; // HLS master playlist (.m3u8)
+  files: { width: number; height: number; url: string }[];
+}
+
+interface IgnVideoArgs {
+  slug: string;
+}
+
+interface IgnVideoList {
+  items: IgnVideo[];
+}
+
   /**
    * IGN video game and entertainment coverage: search, game pages with review and community
    * scores, reviews, news, upcoming releases, wiki guides and maps, videos, Playlist lists; the
    * caller's Playlist library, lists and reviews.
    */
   interface Unit {
+    /**
+     * Reads an IGN video page: title, description, duration, publish date, related game and
+     * stream/thumbnail URLs.
+     */
+    getVideo(args: IgnVideoArgs): Promise<IgnVideo>;
+
+    /** Lists the latest videos on IGN's /videos page with description, duration and stream URLs. */
+    listVideos(args: IgnNoArgs): Promise<IgnVideoList>;
+
     /**
      * Reads any IGN article (/articles/<slug>): headline, authors, publish date, tagged game and
      * body text; carries the review block when the article is a review.
@@ -81048,6 +81230,7 @@ interface ImdbSearchArgs {
   query: string; // Free text — a title, a person's name, or both, e.g. "inception" or "christopher nolan".
   type?: "title" | "person" | "all"; // "title", "person" or "all" (default).
   limit?: number; // 1-50, default 10.
+  after?: string; // coverage.nextCursor from an earlier answer to the SAME search (same query, type, limit): reads the next page. Only a "title" or "person" search continues; "all" does not
 }
 
 interface ImdbSearchResult {
@@ -81068,6 +81251,7 @@ interface ImdbSearchResult {
 interface ImdbSearchResponse {
   query: string;
   results: ImdbSearchResult[];
+  coverage: ListCoverage; // How much of the match list this page is (IMDb states no total); pass coverage.nextCursor back as after for the rest, null when there is no continuation (source-cap on an all-kinds search)
 }
 
 interface ImdbSuggestion {
@@ -81257,6 +81441,15 @@ interface ImdbCustomListsResponse {
   next?: string;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * IMDb — the movie and TV database. Search films, shows and people; read a title's rating,
    * cast, crew, plot and runtime; read a person's bio and filmography; read user reviews. Logged
@@ -81266,7 +81459,11 @@ interface ImdbCustomListsResponse {
     /**
      * Search IMDb for movies, TV shows and people by name — the site's own ranked search. Each
      * result carries the tt…/nm… id getTitle and getPerson take, plus year and IMDb rating for a
-     * title.
+     * title. `coverage` says how much of the match list the answer is (IMDb states no total); with
+     * `type` "title" or "person" pass `coverage.nextCursor` back as `after` (same query, type and
+     * limit) to read on, a few rows can repeat across pages. The default `type` "all" mixes titles
+     * and people and IMDb serves only its first `limit` rows (max 50) with no continuation: it
+     * ends `source-cap`, so search each kind to read further.
      */
     search(args: ImdbSearchArgs): Promise<ImdbSearchResponse>;
 
@@ -99270,16 +99467,20 @@ interface mcpRegistryEntry {
     /**
      * Lists or searches the official MCP server registry (registry.modelcontextprotocol.io) — the
      * community-run directory of published Model Context Protocol servers, the same catalogue the
-     * registry's own web UI browses. Pass `query` directly or in `{ query, limit }`; omit it to
-     * list the newest-published entries. `query` substring-matches the registry NAME (e.g.
-     * "weather" matches `ai.smithery/smithery-ai-national-weather-service`). Each row carries the
-     * registry name, an optional title, its description, its latest published version, where to
-     * install it (`repositoryUrl`) or connect to it if it's hosted (`remoteUrl`), and the
-     * registry's own status (`"active"`, `"deprecated"`, …). `limit` caps how many rows come back
-     * (default 30, registry maximum 100) — this is a flat list, not a paged walk, since a caller
-     * asking "is there an MCP server for X" wants the top matches, not the whole registry.
+     * registry's own web UI browses. Pass `query` directly or in `{ query, limit, after }`; omit
+     * it to list the whole registry. `query` substring-matches the registry NAME (e.g. "weather"
+     * matches `ai.smithery/smithery-ai-national-weather-service`). Each row carries the registry
+     * name, an optional title, its description, its latest published version, where to install it
+     * (`repositoryUrl`) or connect to it if it's hosted (`remoteUrl`), and the registry's own
+     * status (`"active"`, `"deprecated"`, …). Rows come in the registry's own order: by name, A to
+     * Z. `limit` caps how many rows come back (default 30, registry maximum 100). The array
+     * carries `coverage`: the registry states no total, so `available` is null;
+     * `coverage.nextCursor`, passed back as `after` with the same query, reads on from where this
+     * answer stopped, and is null at the end of the list (then `stopReason` is "complete"). Read
+     * on while `coverage.nextCursor` is non-null, whatever `stopReason` says: a page holding an
+     * entry this reader could not parse says "source-cap" and still carries the cursor.
      */
-    search(query?: string | {query?: string, limit?: number}, limit?: number): Promise<mcpRegistryEntry[]>;
+    search(query?: string | {query?: string, limit?: number, after?: string /* `coverage.nextCursor` of the previous answer, passed back unchanged with the same query */}, limit?: number): Promise<mcpRegistryEntry[]>;
   }
 }
 
@@ -132433,9 +132634,9 @@ interface seatgeekOrder {
      * `lon` and `range` too, e.g. { q: "Amanda Marshall", lat: 43.65, lon: -79.38, range: "50mi"
      * }. The array carries `coverage` (`available` is SeatGeek's own match count); pass
      * `coverage.nextCursor` back as `after` to read on. SeatGeek serves only the first 10,000
-     * matches of one search, so a longer walk ends `source-cap` there (a few rows can repeat
-     * across pages as events are added): narrow with `q`, dates, `lat`/`lon`/`range`, a performer
-     * or a venue to read the rest.
+     * matches of one search, so a longer walk ends `source-cap` there (an event added or removed
+     * mid-walk can shift a row across a page boundary): narrow with `q`, dates,
+     * `lat`/`lon`/`range`, a performer or a venue to read the rest.
      */
     searchEvents(args: SearchEventsArgs): Promise<seatgeekEvent[]>;
 
@@ -150443,6 +150644,79 @@ interface TicketmasterCategory {
   subCategories: { id: string; name: string; url: string }[];
 }
 
+interface GetAttractionArgs {
+  attraction: string; // An artist or team id such as "735295", or its url, from searchAttractions.
+}
+
+interface TicketmasterAttractionDetail {
+  id: string;
+  name: string;
+  url: string;
+  imageUrl: string | null;
+  category: string | null;
+  genre: string | null;
+  subGenre: string | null;
+  upcomingEvents: TicketmasterEvent[];
+  upcomingTotal: number;
+  similar: { name: string; url: string | null }[];
+  recentSetlists: { venue: string | null; city: string | null; date: string | null; songs: string[] }[];
+}
+
+interface ListPopularEventsArgs {
+  limit?: number; // Rows to return, 1-50, default 20.
+  after?: string; // coverage.nextCursor from the previous answer: reads the next rows of the same list
+}
+
+interface TicketmasterPopularEvent {
+  id: string;
+  name: string;
+  url: string;
+  venue: string | null;
+  city: string | null;
+  state: string | null;
+  localDate: string | null;
+  localTime: string | null;
+  imageUrl: string | null;
+}
+
+interface TicketmasterPopularEvents {
+  events: TicketmasterPopularEvent[];
+  coverage: ListCoverage; // How much of the home page's popular list this answer is: the page features about 20 events, so a limit below that cuts the list and coverage says so.
+}
+
+interface ListAttractionReviewsArgs {
+  attraction: string; // An artist or team id such as "735295", or its url, from searchAttractions.
+  limit?: number; // Reviews to return, 1-10, default 10.
+  after?: string; // coverage.nextCursor from the previous answer: reads the next rows of the same list
+}
+
+interface TicketmasterReview {
+  rating: number | null;
+  title: string | null;
+  text: string | null;
+  venue: string | null;
+  city: string | null;
+  date: string | null;
+  author: string | null;
+}
+
+interface TicketmasterReviews {
+  reviews: TicketmasterReview[];
+  total: number;
+  averageRating: number | null;
+  bestRating: number | null;
+  coverage: ListCoverage; // How much of the review list this answer is. The page state carries only the newest 10 reviews of a total that can be hundreds, so a longer list ends source-cap: coverage.nextCursor is null.
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Live event tickets: find concerts, sports, arts and theater by city, artist, venue and date,
    * with venue, sale status and presale details. Search only, never buys.
@@ -150469,6 +150743,24 @@ interface TicketmasterCategory {
      * a row's id to getVenue.
      */
     searchVenues(args: SuggestArgs): Promise<TicketmasterVenueMatch[]>;
+
+    /**
+     * Gets one artist or team: name, category and genre, upcoming events with venue, date and sale
+     * status, similar artists and recent setlists. The id comes from searchAttractions.
+     */
+    getAttraction(args: GetAttractionArgs): Promise<TicketmasterAttractionDetail>;
+
+    /**
+     * Lists the newest fan reviews of an artist or team: star rating, title, text, date and the
+     * venue reviewed, with the overall average. The id comes from searchAttractions.
+     */
+    listAttractionReviews(args: ListAttractionReviewsArgs): Promise<TicketmasterReviews>;
+
+    /**
+     * The events Ticketmaster's home page features as popular right now across the US: name,
+     * venue, city, date and ticket page url.
+     */
+    listPopularEvents(args: ListPopularEventsArgs): Promise<TicketmasterPopularEvents>;
 
     /** One venue's address, coordinates, time zone, house rules and its next upcoming events. */
     getVenue(args: GetVenueArgs): Promise<TicketmasterVenue>;
@@ -167555,6 +167847,16 @@ interface WundergroundMap {
   frames: { url: string /* image URL (gif, jpg or png) */; validAt: string /* ISO 8601 UTC valid time of the frame */ }[];
 }
 
+interface WundergroundRadarMap {
+  site: string; // 3-letter radar site code
+  city: string;
+  state: string;
+  title: string | null;
+  count: number;
+  latestValidAt: string | null; // ISO 8601 UTC, newest frame
+  frames: { url: string /* image URL */; validAt: string /* ISO 8601 UTC valid time of the frame */ }[];
+}
+
 interface WundergroundActiveStorms {
   count: number;
   storms: { stormId: string; name: string; basin: string | null; category: string | null; maxWindMph: number | null; pressure: string | null; movement: string | null; latitude: number | null; longitude: number | null; updatedAt: string | null; url: string }[];
@@ -167766,6 +168068,14 @@ interface WundergroundAlerts {
      * them.
      */
     getMap(category: string, map: string): Promise<WundergroundMap>;
+
+    /**
+     * The latest radar frames for one of Weather Underground's regional radar sites — e.g.
+     * `getRadarMap("Denver, CO")` or `getRadarMap("den")`: image URLs with their valid times,
+     * oldest first. Only ~37 regional sites exist (named by city); a place that is not one is a
+     * caller-fixable error listing them, never a nearby guess.
+     */
+    getRadarMap(site: string): Promise<WundergroundRadarMap>;
 
     /**
      * The tropical storms and hurricanes active now — the /hurricane page — e.g.
@@ -648404,6 +648714,7 @@ interface BowmarkProviders {
   coops: BowmarkProvider_coops.Unit;
   corepoweryoga: BowmarkProvider_corepoweryoga.Unit;
   cosign: BowmarkProvider_cosign.Unit;
+  costar: BowmarkProvider_costar.Unit;
   costco: BowmarkProvider_costco.Unit;
   countycourt_vic_gov_au: BowmarkProvider_countycourt_vic_gov_au.Unit;
   couponfollow: BowmarkProvider_couponfollow.Unit;
