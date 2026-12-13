@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 1533f56d0434b758d1e9348c1c8d5dc4a66cb0e2e9532f6d607e80754a28a3e7
-# 104 capabilities, 1161 providers, 7311 typed functions, 20 refused.
+# Manifest version: ff5b0ca73bba637b042ecce95a651ba4c0555e252fc043bb46843f9ea1d41a4a
+# 104 capabilities, 1161 providers, 7314 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -10339,11 +10339,13 @@ class Prv_archive_org_archive_orgSearchOptions_In(TypedDict):
     mediatype: NotRequired[str]
     sort: NotRequired[Literal["relevance"] | Literal["downloads"] | Literal["date"]]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_archive_org_archive_orgSearchResults_Out(TypedDict):
     query: str
     totalFound: float
     items: list[Prv_archive_org_archive_orgSearchItem_Out]
+    coverage: Prv_archive_org_ListCoverage_Out
     warnings: list[str]
 
 class Prv_archive_org_archive_orgSearchItem_Out(TypedDict):
@@ -10353,6 +10355,14 @@ class Prv_archive_org_archive_orgSearchItem_Out(TypedDict):
     date: str | None
     mediatype: str | None
     downloads: float | None
+
+class Prv_archive_org_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_archive_org_archive_orgScholarOptions_In(TypedDict):
     page: NotRequired[float]
@@ -11432,9 +11442,11 @@ class Prv_atlasoceanvoyages_searchVoyages_args_In(TypedDict):
     departBefore: NotRequired[str]
     query: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_atlasoceanvoyages_AtlasVoyageSearchResult_Out(TypedDict):
     voyages: list[Prv_atlasoceanvoyages_AtlasVoyageSummary_Out]
+    coverage: Prv_atlasoceanvoyages_ListCoverage_Out
     totalMatched: float
 
 class Prv_atlasoceanvoyages_AtlasVoyageSummary_Out(TypedDict):
@@ -11449,6 +11461,14 @@ class Prv_atlasoceanvoyages_AtlasVoyageSummary_Out(TypedDict):
     startingPrice: float | None
     startingPriceFormatted: str | None
     detailUrl: str
+
+class Prv_atlasoceanvoyages_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_atlasoceanvoyages_AtlasVoyageDetail_Out(TypedDict):
     code: str
@@ -27334,6 +27354,7 @@ class Prv_craigslist_CraigslistSearchArgs_In(TypedDict):
     distanceMiles: NotRequired[float]
     limit: NotRequired[float]
     details: NotRequired[bool | float]
+    after: NotRequired[str]
 
 class Prv_craigslist_CraigslistSaveSearchResult_Out(TypedDict):
     url: str
@@ -27377,6 +27398,16 @@ class Prv_craigslist_CraigslistSearchResult_Out(TypedDict):
     total: float
     detailed: float
     listings: list[Prv_craigslist_CraigslistListing_Out]
+    coverage: Prv_craigslist_ListCoverage_Out
+    warnings: list[str]
+
+class Prv_craigslist_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_craigslist_CraigslistHousingArgs_In(TypedDict):
     query: NotRequired[str]
@@ -27389,6 +27420,7 @@ class Prv_craigslist_CraigslistHousingArgs_In(TypedDict):
     distanceMiles: NotRequired[float]
     limit: NotRequired[float]
     details: NotRequired[bool | float]
+    after: NotRequired[str]
     kind: NotRequired[str]
     minBedrooms: NotRequired[float]
     maxBedrooms: NotRequired[float]
@@ -27407,6 +27439,7 @@ class Prv_craigslist_searchNearby_args_In(TypedDict):
     distanceMiles: NotRequired[float]
     limit: NotRequired[float]
     details: NotRequired[bool | float]
+    after: NotRequired[str]
 
 class Prv_craigslist_CraigslistJobsArgs_In(TypedDict):
     query: NotRequired[str]
@@ -27419,6 +27452,7 @@ class Prv_craigslist_CraigslistJobsArgs_In(TypedDict):
     distanceMiles: NotRequired[float]
     limit: NotRequired[float]
     details: NotRequired[bool | float]
+    after: NotRequired[str]
     kind: NotRequired[Literal["jobs"] | Literal["gigs"]]
     remote: NotRequired[bool]
 
@@ -48405,6 +48439,7 @@ class Prv_hackernews_HackerNewsSearchCommentsArgs_In(TypedDict):
     until: NotRequired[str | float]
     sort: NotRequired[Literal["relevance"] | Literal["date"]]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_hackernews_HackerNewsCommentHit_Out(TypedDict):
     id: float
@@ -52590,6 +52625,17 @@ class Prv_ihg_ihgRow_Out_lowestCashOnlyCost_u0_Out(TypedDict):
 class Prv_ihg_ihgRow_Out_highestCashOnlyCost_u0_Out(TypedDict):
     baseAmount: str
     ratePlanType: str | None
+
+class Prv_ihg_searchDestinations_args_In(TypedDict):
+    query: str
+
+class Prv_ihg_ihgDestination_Out(TypedDict):
+    name: str
+    type: str | None
+    latitude: float
+    longitude: float
+    country: str | None
+    state: str | None
 
 class Prv_ihg_ihgLoyaltyAccount_Out(TypedDict):
     programName: str
@@ -60366,6 +60412,7 @@ class Prv_letterboxd_browseFilms_args_In(TypedDict):
     year: NotRequired[str | float]
     decade: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_letterboxd_browseFilms_return_Out(TypedDict):
     results: list[Prv_letterboxd_LetterboxdMemberFilm_Out]
@@ -60374,6 +60421,15 @@ class Prv_letterboxd_browseFilms_return_Out(TypedDict):
     pageCount: float | None
     returned: float
     warnings: list[str]
+    coverage: Prv_letterboxd_ListCoverage_Out
+
+class Prv_letterboxd_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_letterboxd_listMemberLikes_args_In(TypedDict):
     member: str
@@ -63104,6 +63160,7 @@ class Prv_luma_ListCalendarEventsArgs_In(TypedDict):
     calendar: str | Prv_luma_LumaCalendar_In
     past: NotRequired[bool]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_luma_LumaCalendar_In(TypedDict):
     id: str
@@ -72442,6 +72499,7 @@ class Prv_nws_FindZonesArgs_In(TypedDict):
     area: NotRequired[str]
     type: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_nws_NwsZone_Out(TypedDict):
     id: str
@@ -78813,6 +78871,44 @@ class Prv_politico_PoliticoLivePost_Out(TypedDict):
     authors: list[str]
     body: str
 
+class Prv_politico_ListByTagArgs_In(TypedDict):
+    tag: str
+    page: NotRequired[float]
+
+class Prv_politico_PoliticoTagPage_Out(TypedDict):
+    tag: str | None
+    stories: list[Prv_politico_PoliticoTagStory_Out]
+    nextPage: float | None
+
+class Prv_politico_PoliticoTagStory_Out(TypedDict):
+    title: str
+    url: str
+    authors: list[str]
+    published: str | None
+    image: str | None
+
+class Prv_politico_ListPollsArgs_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_politico_PoliticoPolls_Out(TypedDict):
+    polls: list[Prv_politico_PoliticoPoll_Out]
+    coverage: Prv_politico_ListCoverage_Out
+
+class Prv_politico_PoliticoPoll_Out(TypedDict):
+    period: str
+    title: str
+    summary: str | None
+    conducted: str | None
+
+class Prv_politico_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_politico_GetAuthorArgs_In(TypedDict):
     author: str
 
@@ -80465,11 +80561,13 @@ class Prv_pubmed_pubmedSearchOptions_In(TypedDict):
     sort: NotRequired[Literal["relevance"] | Literal["date"]]
     limit: NotRequired[float]
     start: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_pubmed_pubmedSearchResults_Out(TypedDict):
     query: str
     totalResults: float
     articles: list[Prv_pubmed_pubmedArticle_Out]
+    coverage: Prv_pubmed_ListCoverage_Out
 
 class Prv_pubmed_pubmedArticle_Out(TypedDict):
     pmid: str
@@ -80479,6 +80577,14 @@ class Prv_pubmed_pubmedArticle_Out(TypedDict):
     date: str | None
     doi: str | None
     url: str
+
+class Prv_pubmed_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_pubmed_pubmedArticleDetail_Out(TypedDict):
     pmid: str
@@ -104676,6 +104782,7 @@ class Prv_uniqlo_UniqloSearchArgs_In(TypedDict):
     department: NotRequired[Literal["men"] | Literal["women"] | Literal["kids"] | Literal["baby"]]
     onSaleOnly: NotRequired[bool]
     limit: NotRequired[float]
+    after: NotRequired[str]
     market: NotRequired[Literal["com"] | Literal["ca"]]
     country: NotRequired[Literal["us"] | Literal["ca"]]
 
@@ -104688,6 +104795,7 @@ class Prv_uniqlo_UniqloSearchResult_Out(TypedDict):
     hasMore: bool
     hits: list[Prv_uniqlo_UniqloSearchHit_Out]
     warnings: list[str]
+    coverage: Prv_uniqlo_ListCoverage_Out
 
 class Prv_uniqlo_UniqloSearchHit_Out(TypedDict):
     productId: str
@@ -104710,6 +104818,14 @@ class Prv_uniqlo_UniqloColorRef_Out(TypedDict):
     code: str
     name: str | None
     image: str | None
+
+class Prv_uniqlo_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_uniqlo_getProduct_product_u1_In(TypedDict):
     productId: str
@@ -121253,7 +121369,10 @@ class Prv_archive_org(Protocol):
         "software", "image") and order with `sort` ("relevance" default, "downloads" for
         most-borrowed/most-played, "date"). Each result carries the `identifier` to pass to
         getItem, checkLendingAvailability or downloadFile. `totalFound` is the Solr match count,
-        which is usually far larger than the page returned.
+        which is usually far larger than the page returned. `coverage.nextCursor` passed back as
+        `after` with the same query, mediatype and sort reads the next `limit` items
+        (relevance/downloads order reads to the end; date order stops at row 10,000, where the
+        site serves no deeper).
         """
 
     async def searchScholar(self, query: str, opts: Prv_archive_org_archive_orgScholarOptions_In | None = None, /) -> Prv_archive_org_archive_orgScholarResults_Out:
@@ -121684,7 +121803,8 @@ class Prv_atlasoceanvoyages(Protocol):
         date. Takes no argument for the full unfiltered list (capped at `limit`, default 20, max
         50). `totalMatched` is the count BEFORE the cap, so a caller can tell "20 of 20" from
         "20 of 61". `startingPrice` is null on a genuine call-for-fares sailing, never omitted —
-        filter on it explicitly rather than assuming presence.
+        filter on it explicitly rather than assuming presence. `coverage.nextCursor` passed back
+        as `after` with the same filters reads the next `limit` voyages.
         """
 
     async def getVoyage(self, slug: str, /) -> Prv_atlasoceanvoyages_AtlasVoyageDetail_Out:
@@ -129690,26 +129810,34 @@ class Prv_craigslist(Protocol):
         """Finds used items for sale on Craigslist in a city or area (San Francisco, New York, Los
         Angeles and 700 more) by keyword, price range and category: furniture, bikes,
         electronics, cars, free stuff. Returns price, neighbourhood, posted time and
-        description.
+        description. Reads Craigslist's whole match list: `total` is its own count, and
+        `coverage.nextCursor` passed back as `after` with the same search reads the next `limit`
+        rows.
         """
 
     async def searchHousing(self, args: str | Prv_craigslist_CraigslistHousingArgs_In | None = None, /) -> Prv_craigslist_CraigslistSearchResult_Out:
         """Finds apartments and housing for rent on Craigslist in a city or area (San Francisco Bay
         Area by default, New York, Los Angeles, Seattle, Chicago and 700 more) filtered by rent
         range, bedrooms, bathrooms and pets; also rooms, sublets, vacation rentals, offices and
-        parking. Returns price, neighbourhood, posted time, address and bedrooms.
+        parking. Returns price, neighbourhood, posted time, address and bedrooms. Reads
+        Craigslist's whole match list: `total` is its own count, and `coverage.nextCursor`
+        passed back as `after` with the same search reads the next `limit` rows.
         """
 
     async def searchNearby(self, args: Prv_craigslist_searchNearby_args_In, /) -> Prv_craigslist_CraigslistSearchResult_Out:
         """Finds Craigslist listings within a radius (default 10 miles) of a ZIP or postal code
         instead of a whole city area, for any section (for sale by default, or housing, jobs,
         services via `category`). Returns price, neighbourhood, posted time and description.
+        Reads Craigslist's whole match list: `total` is its own count, and `coverage.nextCursor`
+        passed back as `after` with the same search reads the next `limit` rows.
         """
 
     async def searchJobs(self, args: str | Prv_craigslist_CraigslistJobsArgs_In, /) -> Prv_craigslist_CraigslistSearchResult_Out:
         """Finds job postings or gigs on Craigslist in a city or area (San Francisco, New York, Los
         Angeles and 700 more) by keyword, job category and remote flag. Returns title,
-        neighbourhood, posted time and description.
+        neighbourhood, posted time and description. Reads Craigslist's whole match list: `total`
+        is its own count, and `coverage.nextCursor` passed back as `after` with the same search
+        reads the next `limit` rows.
         """
 
     async def searchListings(self, args: str | Prv_craigslist_CraigslistSearchArgs_In, /) -> Prv_craigslist_CraigslistSearchResult_Out:
@@ -129717,7 +129845,9 @@ class Prv_craigslist(Protocol):
         default) across any section: used items for sale (bikes, furniture, cars) by default,
         apartments, rooms and housing for rent, jobs and services. Filters by keyword, price
         range, sort and ZIP radius; returns each ad's title, price, neighbourhood, posted time,
-        description and listing URL.
+        description and listing URL. Reads Craigslist's whole match list: `total` is its own
+        count, and `coverage.nextCursor` passed back as `after` with the same search reads the
+        next `limit` rows.
         """
 
     async def signup(self, args: Any, /) -> Prv_craigslist_signup_return_u0_Out | Prv_craigslist_signup_return_u1_Out | Prv_craigslist_signup_return_u2_Out | Prv_craigslist_signup_return_u3_Out:
@@ -140060,8 +140190,14 @@ class Prv_hackernews(Protocol):
         (hn.algolia.com) — what the community said. Each hit has the plain-text comment, author,
         post date, and the story it was posted under. `since` / `until` filter by date (ISO date
         or unix seconds); `sort` is "relevance" (default) or "date" (newest first); `limit`
-        1-100, default 20. Research community opinion and discussion. Returns [] on no match.
-        Example: searchComments({ query: "rust", since: "2026-01-01" }).
+        1-100 per answer, default 20. The array carries `coverage`; pass `coverage.nextCursor`
+        back as `after` (same query, sort, since and until) to read on. HN search serves only
+        the first 1,000 matches of a relevance search, so that walk ends `source-cap` there (and
+        shifts if matches are added mid-walk): sort "date" reads every match, to the oldest.
+        Words match as written (no typo matching), so `coverage.available` is HN's exact count;
+        a walk that cannot confirm it ends `unknown`, never `complete`. Research community
+        opinion and discussion. Returns [] on no match. Example: searchComments({ query: "rust",
+        since: "2026-01-01" }).
         """
 
     async def getThread(self, args: Prv_hackernews_HackerNewsGetThreadArgs_In | float | str, /) -> Prv_hackernews_HackerNewsThread_Out:
@@ -141885,6 +142021,11 @@ class Prv_ihg(Protocol):
         check-in/check-out dates. Returns IHG's hotel mnemonic, brand code, availability status,
         cash-price range, currency and distance; IHG's availability endpoint does not include
         display names.
+        """
+
+    async def searchDestinations(self, args: Prv_ihg_searchDestinations_args_In, /) -> list[Prv_ihg_ihgDestination_Out]:
+        """Resolves a place name to IHG's destination candidates (city, airport, landmark) with
+        their coordinates, the finder search() needs.
         """
 
     async def getLoyaltyAccount(self, opts: ConnectionOption | None = None, /) -> Prv_ihg_ihgLoyaltyAccount_Out:
@@ -145421,11 +145562,14 @@ class Prv_letterboxd(Protocol):
         """
 
     async def browseFilms(self, args: Prv_letterboxd_browseFilms_args_In, /) -> Prv_letterboxd_browseFilms_return_Out:
-        """Lists films the way the Films browser does — { sort?, genre?, year?, decade?, limit? },
-        e.g. { genre: "horror", sort: "rating" }; sort is popular (default), rating, release,
-        name, shortest or longest; give at most one of genre, year or decade. Returns slug (what
-        `film` takes), title, year and URL, 72 per page, `limit` up to 144. Runs in a browser
-        because letterboxd challenges plain clients.
+        """Lists films the way the Films browser does — { sort?, genre?, year?, decade?, limit?,
+        after? }, e.g. { genre: "horror", sort: "rating" }; sort is popular (default), rating,
+        release, name, shortest or longest; give at most one of genre, year or decade. Returns
+        slug (what `film` takes), title, year and URL, 72 per page, `limit` up to 144, with
+        `total` the size of the whole list the browser states and `coverage` saying how much of
+        it this answer is; pass `coverage.nextCursor` back as `after` with the same browse to
+        read on (null on the last page). Runs in a browser because letterboxd challenges plain
+        clients.
         """
 
     async def listMemberLikes(self, args: Prv_letterboxd_listMemberLikes_args_In, /) -> Prv_letterboxd_listMemberLikes_return_Out:
@@ -147421,7 +147565,9 @@ class Prv_luma(Protocol):
         LinkedIn, X, website and bio (who runs a company's events). Takes an event's `calendar`
         exactly as getEvent or discoverEvents returned it, a calendar id (cal-…), or a calendar,
         profile or EVENT url (luma.com/<calendar>, luma.com/user/<name>, luma.com/<event>).
-        `past: true` lists past editions instead.
+        `past: true` lists past editions instead. The array carries `coverage` (how much of the
+        calendar's list it is); pass `coverage.nextCursor` back as `after` with the same
+        calendar to read the next `limit` events.
         """
 
     async def listPlaces(self, /) -> list[Prv_luma_LumaPlace_Out]:
@@ -151667,7 +151813,10 @@ class Prv_nws(Protocol):
 
     async def findZones(self, args: Prv_nws_FindZonesArgs_In, /) -> list[Prv_nws_NwsZone_Out]:
         """Find NWS forecast, county, fire or marine zones in a state or containing a place, with
-        zone id, name and forecast office. The finder for the zone-taking functions.
+        zone id, name and forecast office. The finder for the zone-taking functions. Ordered by
+        zone id; the array carries `coverage` (`available` = every zone the place or state
+        holds), and `coverage.nextCursor` passed back as `after`, with the same place/area and
+        type, reads on; null at the end.
         """
 
     async def getZoneForecast(self, args: Prv_nws_GetZoneForecastArgs_In, /) -> Prv_nws_NwsZoneForecast_Out:
@@ -154693,6 +154842,16 @@ class Prv_politico(Protocol):
         author and full text.
         """
 
+    async def listByTag(self, args: Prv_politico_ListByTagArgs_In, /) -> Prv_politico_PoliticoTagPage_Out:
+        """Lists stories carrying one tag (/tag/<slug>), newest first: title, url, authors, publish
+        time, image, and nextPage.
+        """
+
+    async def listPolls(self, args: Prv_politico_ListPollsArgs_In, /) -> Prv_politico_PoliticoPolls_Out:
+        """Lists The POLITICO Poll releases (/polling), newest first: period, headline topics,
+        description and field dates.
+        """
+
     async def getAuthor(self, args: Prv_politico_GetAuthorArgs_In, /) -> Prv_politico_PoliticoAuthor_Out:
         """Reads a staff page (/staff/<slug>): name, title, bio and the reporter's latest stories."""
 
@@ -155720,7 +155879,12 @@ class Prv_pubmed(Protocol):
     async def search(self, query: str, opts: Prv_pubmed_pubmedSearchOptions_In | None = None, /) -> Prv_pubmed_pubmedSearchResults_Out:
         """Searches PubMed. A plain phrase ("crispr sickle cell") or PubMed syntax (`smith
         j[Author] AND 2024[dp]`, `"asthma"[MeSH Terms]`). `sort: "date"` lists the newest first.
-        Each article's `pmid` goes to getArticle for the abstract.
+        `totalResults` is the full match count; pass `coverage.nextCursor` back as `after` (same
+        query and sort) for the next `limit` articles. PubMed reshuffles relevance order on
+        every ask, so a relevance walk reads its first page by relevance and every later page
+        newest first (skipping what page one gave): each match once. PubMed serves only the
+        first 9,999 matches of one search, so past that split it by date (`2024[dp]`,
+        `2025[dp]`). Each article's `pmid` goes to getArticle for the abstract.
         """
 
     async def getArticle(self, pmid: str, /) -> Prv_pubmed_pubmedArticleDetail_Out:
@@ -166727,8 +166891,10 @@ class Prv_uniqlo(Protocol):
         """Searches Uniqlo's live catalog the way a shopper would ("button up shirt"), US store by
         default or Canada with market: "ca" (CAD prices; country: "ca" remains a compatibility
         alias), narrowed to a department (men/women/kids/baby) and optionally Sale only — or
-        lists a whole department with no query — walking result pages until `limit` is met. One
-        row per product with price, Sale flag, every color with its photo, and the sizes it
+        lists a whole department with no query — walking result pages until `limit` is met;
+        `coverage` says how much of the site match list the answer is, and `coverage.nextCursor`
+        passed back as `after` with the same search reads on from there (null on the last page).
+        One row per product with price, Sale flag, every color with its photo, and the sizes it
         comes in. The way in.
         """
 

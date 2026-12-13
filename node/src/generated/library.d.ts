@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 1533f56d0434b758d1e9348c1c8d5dc4a66cb0e2e9532f6d607e80754a28a3e7
-// 104 capabilities, 1161 providers, 7339 typed functions, 20 refused.
+// Manifest version: ff5b0ca73bba637b042ecce95a651ba4c0555e252fc043bb46843f9ea1d41a4a
+// 104 capabilities, 1161 providers, 7342 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -16740,6 +16740,7 @@ interface archive_orgSearchOptions {
   mediatype?: string; // narrow to one Solr mediatype, e.g. "texts", "audio", "movies", "software", "image"
   sort?: "relevance" | "downloads" | "date"; // default: "relevance"
   limit?: number; // 1-200, default 20
+  after?: string; // coverage.nextCursor from the previous answer to the SAME search (query, mediatype, sort)
 }
 
 interface archive_orgSearchItem {
@@ -16755,6 +16756,7 @@ interface archive_orgSearchResults {
   query: string;
   totalFound: number; // Solr's numFound — the full match count, not just items.length
   items: archive_orgSearchItem[];
+  coverage: ListCoverage; // How much of the match list this answer is; pass coverage.nextCursor back as after for the next items, null on the last. A date-sorted walk stops at row 10,000 (source-cap): the site serves no deeper
   warnings: string[];
 }
 
@@ -16820,6 +16822,15 @@ interface archive_orgScholarResults {
   warnings: string[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * The Wayback Machine — is a site or page archived, every capture it holds, and the page
    * itself as it was captured, so a caller can see what a site published before it was changed
@@ -16863,7 +16874,9 @@ interface archive_orgScholarResults {
      * "image") and order with `sort` ("relevance" default, "downloads" for
      * most-borrowed/most-played, "date"). Each result carries the `identifier` to pass to getItem,
      * checkLendingAvailability or downloadFile. `totalFound` is the Solr match count, which is
-     * usually far larger than the page returned.
+     * usually far larger than the page returned. `coverage.nextCursor` passed back as `after` with
+     * the same query, mediatype and sort reads the next `limit` items (relevance/downloads order
+     * reads to the end; date order stops at row 10,000, where the site serves no deeper).
      */
     searchItems(query: string, opts?: archive_orgSearchOptions): Promise<archive_orgSearchResults>;
 
@@ -18312,6 +18325,7 @@ interface AtlasVoyageSummary {
 
 interface AtlasVoyageSearchResult {
   voyages: AtlasVoyageSummary[];
+  coverage: ListCoverage; // How much of the matched list this answer is; pass coverage.nextCursor back as after for the next voyages, null on the last
   totalMatched: number;
 }
 
@@ -18348,6 +18362,15 @@ interface AtlasVoyageDetail {
   detailUrl: string;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Luxury expedition cruise voyage search from Atlas Ocean Voyages — filter the site's own 180
    * live itineraries by destination, ship, duration and departure date with real starting
@@ -18363,9 +18386,10 @@ interface AtlasVoyageDetail {
      * no argument for the full unfiltered list (capped at `limit`, default 20, max 50).
      * `totalMatched` is the count BEFORE the cap, so a caller can tell "20 of 20" from "20 of 61".
      * `startingPrice` is null on a genuine call-for-fares sailing, never omitted — filter on it
-     * explicitly rather than assuming presence.
+     * explicitly rather than assuming presence. `coverage.nextCursor` passed back as `after` with
+     * the same filters reads the next `limit` voyages.
      */
-    searchVoyages(args?: {destination?: string, ship?: string, minDurationNights?: number, maxDurationNights?: number, departAfter?: string, departBefore?: string, query?: string, limit?: number}): Promise<AtlasVoyageSearchResult>;
+    searchVoyages(args?: {destination?: string, ship?: string, minDurationNights?: number, maxDurationNights?: number, departAfter?: string, departBefore?: string, query?: string, limit?: number, after?: string /* coverage.nextCursor from the previous answer to the SAME search */}): Promise<AtlasVoyageSearchResult>;
 
     /**
      * Reads one voyage's full detail page: the port-by-port day-by-day schedule (arrival/departure
@@ -42266,6 +42290,7 @@ interface CraigslistSearchArgs {
   distanceMiles?: number;
   limit?: number;
   details?: boolean | number;
+  after?: string; // coverage.nextCursor from the previous page of the SAME search
 }
 
 interface CraigslistHousingArgs extends CraigslistSearchArgs {
@@ -42287,9 +42312,11 @@ interface CraigslistSearchResult {
   area: string;
   category: string;
   url: string;
-  total: number;
+  total: number; // Craigslist's own count of the search's results, before limit (the static page's rows only when its search API failed)
   detailed: number;
   listings: CraigslistListing[];
+  coverage: ListCoverage; // How much of the search's list this answer is; pass coverage.nextCursor back as after for the next page, null on the last
+  warnings: string[];
 }
 
 interface CraigslistArea {
@@ -42389,6 +42416,15 @@ interface CraigslistAccountPosting {
   id: string;
   title: string;
   url: string;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -42508,7 +42544,9 @@ interface CraigslistAccountPosting {
     /**
      * Finds used items for sale on Craigslist in a city or area (San Francisco, New York, Los
      * Angeles and 700 more) by keyword, price range and category: furniture, bikes, electronics,
-     * cars, free stuff. Returns price, neighbourhood, posted time and description.
+     * cars, free stuff. Returns price, neighbourhood, posted time and description. Reads
+     * Craigslist's whole match list: `total` is its own count, and `coverage.nextCursor` passed
+     * back as `after` with the same search reads the next `limit` rows.
      */
     searchForSale(args: string | CraigslistSearchArgs): Promise<CraigslistSearchResult>;
 
@@ -42516,21 +42554,27 @@ interface CraigslistAccountPosting {
      * Finds apartments and housing for rent on Craigslist in a city or area (San Francisco Bay
      * Area by default, New York, Los Angeles, Seattle, Chicago and 700 more) filtered by rent
      * range, bedrooms, bathrooms and pets; also rooms, sublets, vacation rentals, offices and
-     * parking. Returns price, neighbourhood, posted time, address and bedrooms.
+     * parking. Returns price, neighbourhood, posted time, address and bedrooms. Reads Craigslist's
+     * whole match list: `total` is its own count, and `coverage.nextCursor` passed back as `after`
+     * with the same search reads the next `limit` rows.
      */
     searchHousing(args?: string | CraigslistHousingArgs): Promise<CraigslistSearchResult>;
 
     /**
      * Finds Craigslist listings within a radius (default 10 miles) of a ZIP or postal code instead
      * of a whole city area, for any section (for sale by default, or housing, jobs, services via
-     * `category`). Returns price, neighbourhood, posted time and description.
+     * `category`). Returns price, neighbourhood, posted time and description. Reads Craigslist's
+     * whole match list: `total` is its own count, and `coverage.nextCursor` passed back as `after`
+     * with the same search reads the next `limit` rows.
      */
-    searchNearby(args: {query?: string, area?: string, category?: string, minPrice?: number, maxPrice?: number, sort?: "date" | "priceasc" | "pricedsc" | "rel", postal: string, distanceMiles?: number, limit?: number, details?: boolean | number}): Promise<CraigslistSearchResult>;
+    searchNearby(args: {query?: string, area?: string, category?: string, minPrice?: number, maxPrice?: number, sort?: "date" | "priceasc" | "pricedsc" | "rel", postal: string, distanceMiles?: number, limit?: number, details?: boolean | number, after?: string /* coverage.nextCursor from the previous page of the SAME search */}): Promise<CraigslistSearchResult>;
 
     /**
      * Finds job postings or gigs on Craigslist in a city or area (San Francisco, New York, Los
      * Angeles and 700 more) by keyword, job category and remote flag. Returns title,
-     * neighbourhood, posted time and description.
+     * neighbourhood, posted time and description. Reads Craigslist's whole match list: `total` is
+     * its own count, and `coverage.nextCursor` passed back as `after` with the same search reads
+     * the next `limit` rows.
      */
     searchJobs(args: string | CraigslistJobsArgs): Promise<CraigslistSearchResult>;
 
@@ -42539,7 +42583,9 @@ interface CraigslistAccountPosting {
      * default) across any section: used items for sale (bikes, furniture, cars) by default,
      * apartments, rooms and housing for rent, jobs and services. Filters by keyword, price range,
      * sort and ZIP radius; returns each ad's title, price, neighbourhood, posted time, description
-     * and listing URL.
+     * and listing URL. Reads Craigslist's whole match list: `total` is its own count, and
+     * `coverage.nextCursor` passed back as `after` with the same search reads the next `limit`
+     * rows.
      */
     searchListings(args: string | CraigslistSearchArgs): Promise<CraigslistSearchResult>;
 
@@ -73766,7 +73812,8 @@ interface HackerNewsSearchCommentsArgs {
   since?: string | number;
   until?: string | number;
   sort?: "relevance" | "date";
-  limit?: number;
+  limit?: number; // At most this many hits per answer (1-100, default 20). The array's `coverage` says whether more match.
+  after?: string; // coverage.nextCursor from an earlier searchComments answer with the same query, sort, since and until: reads on after its last hit.
 }
 
 interface HackerNewsTopStoriesArgs {
@@ -73815,9 +73862,14 @@ interface HackerNewsGetThreadArgs {
      * over every Hacker News comment (not just stories), through HN's own search (hn.algolia.com)
      * — what the community said. Each hit has the plain-text comment, author, post date, and the
      * story it was posted under. `since` / `until` filter by date (ISO date or unix seconds);
-     * `sort` is "relevance" (default) or "date" (newest first); `limit` 1-100, default 20.
-     * Research community opinion and discussion. Returns [] on no match. Example: searchComments({
-     * query: "rust", since: "2026-01-01" }).
+     * `sort` is "relevance" (default) or "date" (newest first); `limit` 1-100 per answer, default
+     * 20. The array carries `coverage`; pass `coverage.nextCursor` back as `after` (same query,
+     * sort, since and until) to read on. HN search serves only the first 1,000 matches of a
+     * relevance search, so that walk ends `source-cap` there (and shifts if matches are added
+     * mid-walk): sort "date" reads every match, to the oldest. Words match as written (no typo
+     * matching), so `coverage.available` is HN's exact count; a walk that cannot confirm it ends
+     * `unknown`, never `complete`. Research community opinion and discussion. Returns [] on no
+     * match. Example: searchComments({ query: "rust", since: "2026-01-01" }).
      */
     searchComments(args: string | HackerNewsSearchCommentsArgs): Promise<HackerNewsCommentHit[]>;
 
@@ -80081,6 +80133,15 @@ interface ihgRow {
   distanceKm: number | null;
 }
 
+interface ihgDestination {
+  name: string;
+  type: string | null;
+  latitude: number;
+  longitude: number;
+  country: string | null;
+  state: string | null;
+}
+
 interface ihgLoyaltyAccount {
   programName: string;
   memberNumber: string | null;
@@ -80102,6 +80163,12 @@ interface ihgLoyaltyAccount {
      * display names.
      */
     search(args: {destination: string, checkIn: string, checkOut: string, adults?: number, rooms?: number, radius?: number}): Promise<ihgRow[]>;
+
+    /**
+     * Resolves a place name to IHG's destination candidates (city, airport, landmark) with their
+     * coordinates, the finder search() needs.
+     */
+    searchDestinations(args: {query: string}): Promise<ihgDestination[]>;
 
     /**
      * Reads the signed-in caller's own IHG One Rewards account: points balance, elite tier, next
@@ -91610,6 +91677,15 @@ interface LetterboxdFilmStats {
   warnings: string[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * The social network for film. Reads one film's full record including letterboxd's own
    * weighted average rating over millions of members, the films a member has logged, and a
@@ -91733,13 +91809,15 @@ interface LetterboxdFilmStats {
     listFollowing(args: {member: string, limit?: number}): Promise<{ results: LetterboxdMemberRow[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
 
     /**
-     * Lists films the way the Films browser does — { sort?, genre?, year?, decade?, limit? }, e.g.
-     * { genre: "horror", sort: "rating" }; sort is popular (default), rating, release, name,
-     * shortest or longest; give at most one of genre, year or decade. Returns slug (what `film`
-     * takes), title, year and URL, 72 per page, `limit` up to 144. Runs in a browser because
-     * letterboxd challenges plain clients.
+     * Lists films the way the Films browser does — { sort?, genre?, year?, decade?, limit?, after?
+     * }, e.g. { genre: "horror", sort: "rating" }; sort is popular (default), rating, release,
+     * name, shortest or longest; give at most one of genre, year or decade. Returns slug (what
+     * `film` takes), title, year and URL, 72 per page, `limit` up to 144, with `total` the size of
+     * the whole list the browser states and `coverage` saying how much of it this answer is; pass
+     * `coverage.nextCursor` back as `after` with the same browse to read on (null on the last
+     * page). Runs in a browser because letterboxd challenges plain clients.
      */
-    browseFilms(args: {sort?: string, genre?: string, year?: string | number, decade?: string, limit?: number}): Promise<{ results: LetterboxdMemberFilm[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+    browseFilms(args: {sort?: string, genre?: string, year?: string | number, decade?: string, limit?: number, after?: string /* coverage.nextCursor from the previous page of the SAME browse */}): Promise<{ results: LetterboxdMemberFilm[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; coverage: ListCoverage /* How much of the browse list this answer is; pass coverage.nextCursor back as after for the next page, null on the last */ }>;
 
     /**
      * Lists the films a member has liked — { member: "davidehrlich" }, with `limit` capping rows
@@ -96009,6 +96087,7 @@ interface ListCalendarEventsArgs {
     // profile or event url or slug. An event url lists that event's own calendar.
   past?: boolean;
   limit?: number; // Default 50, at most 1000.
+  after?: string; // coverage.nextCursor from the previous page of the SAME calendar
 }
 
 interface DiscoverEventsArgs {
@@ -96056,7 +96135,9 @@ interface DiscoverEventsArgs {
      * and bio (who runs a company's events). Takes an event's `calendar` exactly as getEvent or
      * discoverEvents returned it, a calendar id (cal-…), or a calendar, profile or EVENT url
      * (luma.com/<calendar>, luma.com/user/<name>, luma.com/<event>). `past: true` lists past
-     * editions instead.
+     * editions instead. The array carries `coverage` (how much of the calendar's list it is); pass
+     * `coverage.nextCursor` back as `after` with the same calendar to read the next `limit`
+     * events.
      */
     listCalendarEvents(args: ListCalendarEventsArgs): Promise<LumaEvent[]>;
 
@@ -110121,7 +110202,8 @@ interface FindZonesArgs {
   place?: string; // Exactly ONE of place / area. A place name, ZIP or "lat,lon" — the zones containing it.
   area?: string; // A two-letter state or marine area code, e.g. "MA".
   type?: string; // The API's zone type, e.g. "forecast", "county", "fire", "coastal", "offshore".
-  limit?: number; // At most this many zones (default 50, max 500).
+  limit?: number; // At most this many zones per answer (default 50, max 500). The array's `coverage` says how many the place or state holds.
+  after?: string; // coverage.nextCursor from an earlier findZones answer with the same place/area and type: reads on after its last zone.
 }
 
 interface NwsZone {
@@ -110442,7 +110524,10 @@ interface NwsTafPeriod {
 
     /**
      * Find NWS forecast, county, fire or marine zones in a state or containing a place, with zone
-     * id, name and forecast office. The finder for the zone-taking functions.
+     * id, name and forecast office. The finder for the zone-taking functions. Ordered by zone id;
+     * the array carries `coverage` (`available` = every zone the place or state holds), and
+     * `coverage.nextCursor` passed back as `after`, with the same place/area and type, reads on;
+     * null at the end.
      */
     findZones(args: FindZonesArgs): Promise<NwsZone[]>;
 
@@ -119571,6 +119656,51 @@ interface PoliticoAuthorStory {
   url: string;
 }
 
+interface ListByTagArgs {
+  tag: string;
+  page?: number;
+}
+
+interface PoliticoTagPage {
+  tag: string | null; // the tag's display name
+  stories: PoliticoTagStory[];
+  nextPage: number | null; // pass as page for more; null on the last page
+}
+
+interface PoliticoTagStory {
+  title: string;
+  url: string;
+  authors: string[];
+  published: string | null; // ISO instant
+  image: string | null;
+}
+
+interface ListPollsArgs {
+  limit?: number;
+  after?: string;
+}
+
+interface PoliticoPolls {
+  polls: PoliticoPoll[];
+  coverage: ListCoverage;
+}
+
+interface PoliticoPoll {
+  period: string;
+  title: string; // the release's headline topics
+  summary: string | null;
+  conducted: string | null;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
 interface GetNewsletterIssueArgs {
   url: string;
 }
@@ -119630,6 +119760,18 @@ interface PoliticoNewsletterIssueDetail {
      * author and full text.
      */
     getLiveUpdates(args: GetLiveUpdatesArgs): Promise<PoliticoLiveUpdates>;
+
+    /**
+     * Lists stories carrying one tag (/tag/<slug>), newest first: title, url, authors, publish
+     * time, image, and nextPage.
+     */
+    listByTag(args: ListByTagArgs): Promise<PoliticoTagPage>;
+
+    /**
+     * Lists The POLITICO Poll releases (/polling), newest first: period, headline topics,
+     * description and field dates.
+     */
+    listPolls(args: ListPollsArgs): Promise<PoliticoPolls>;
 
     /** Reads a staff page (/staff/<slug>): name, title, bio and the reporter's latest stories. */
     getAuthor(args: GetAuthorArgs): Promise<PoliticoAuthor>;
@@ -122398,13 +122540,24 @@ interface pubmedArticleDetail {
 interface pubmedSearchOptions {
   sort?: "relevance" | "date"; // default "relevance"; "date" = newest first
   limit?: number; // 1-100, default 10
-  start?: number; // offset for paging, default 0
+  start?: number; // offset to start at, 0-9998, default 0; `after` wins when both are passed. A relevance page cut at start > 0 carries no cursor (relevance order changes between asks)
+  after?: string; // coverage.nextCursor from the previous answer to the SAME search (query and sort): reads the next `limit` articles, newest first after a relevance first page
 }
 
 interface pubmedSearchResults {
   query: string;
   totalResults: number; // the full match count, not just articles.length
   articles: pubmedArticle[];
+  coverage: ListCoverage; // How much of the match list this answer is; pass coverage.nextCursor back as after for the next articles, null on the last. PubMed serves only the first 9,999 matches of a search, so a longer walk ends source-cap there: split the search by date (`2024[dp]`) to read the rest. A walk during which PubMed's count changed (new articles) ends `unknown`, not `complete`
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -122414,8 +122567,13 @@ interface pubmedSearchResults {
   interface Unit {
     /**
      * Searches PubMed. A plain phrase ("crispr sickle cell") or PubMed syntax (`smith j[Author]
-     * AND 2024[dp]`, `"asthma"[MeSH Terms]`). `sort: "date"` lists the newest first. Each
-     * article's `pmid` goes to getArticle for the abstract.
+     * AND 2024[dp]`, `"asthma"[MeSH Terms]`). `sort: "date"` lists the newest first.
+     * `totalResults` is the full match count; pass `coverage.nextCursor` back as `after` (same
+     * query and sort) for the next `limit` articles. PubMed reshuffles relevance order on every
+     * ask, so a relevance walk reads its first page by relevance and every later page newest first
+     * (skipping what page one gave): each match once. PubMed serves only the first 9,999 matches
+     * of one search, so past that split it by date (`2024[dp]`, `2025[dp]`). Each article's `pmid`
+     * goes to getArticle for the abstract.
      */
     search(query: string, opts?: pubmedSearchOptions): Promise<pubmedSearchResults>;
 
@@ -157323,6 +157481,7 @@ interface UniqloSearchArgs {
   department?: "men" | "women" | "kids" | "baby"; // department alone lists the whole department
   onSaleOnly?: boolean; // the site's own Sale filter
   limit?: number; // default 24, max 1000; the search walks result pages until it has this many
+  after?: string; // coverage.nextCursor from the previous page of the SAME search
   market?: "com" | "ca"; // which storefront: "com" (US, default) or "ca" (Canada, CAD prices and Canadian stock)
   country?: "us" | "ca"; // compatibility alias for market: "us" or "ca"
 }
@@ -157357,9 +157516,10 @@ interface UniqloSearchResult {
   onSaleOnly: boolean;
   country: "us" | "ca";
   total: number; // products the site matched
-  hasMore: boolean; // true when more matching products exist past `limit`
+  hasMore: boolean; // true when more matching products exist past this answer
   hits: UniqloSearchHit[];
   warnings: string[]; // a results page that failed after the first; empty when complete
+  coverage: ListCoverage; // How much of the site match list this answer is; pass coverage.nextCursor back as after for the next page, null on the last
 }
 
 interface UniqloSku {
@@ -157410,6 +157570,15 @@ interface UniqloProduct {
   warnings: string[]; // the full-price lookup for a reduced price group failed; empty otherwise
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Uniqlo clothing store, US (uniqlo.com/us, USD) or Canada (uniqlo.com/ca, CAD) via market.
    * Searches the live catalog by keyword and/or department (men's, women's, kids, baby), Sale
@@ -157421,7 +157590,9 @@ interface UniqloProduct {
      * Searches Uniqlo's live catalog the way a shopper would ("button up shirt"), US store by
      * default or Canada with market: "ca" (CAD prices; country: "ca" remains a compatibility
      * alias), narrowed to a department (men/women/kids/baby) and optionally Sale only — or lists a
-     * whole department with no query — walking result pages until `limit` is met. One row per
+     * whole department with no query — walking result pages until `limit` is met; `coverage` says
+     * how much of the site match list the answer is, and `coverage.nextCursor` passed back as
+     * `after` with the same search reads on from there (null on the last page). One row per
      * product with price, Sale flag, every color with its photo, and the sizes it comes in. The
      * way in.
      */
