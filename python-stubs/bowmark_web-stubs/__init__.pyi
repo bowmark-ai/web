@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: ff5b0ca73bba637b042ecce95a651ba4c0555e252fc043bb46843f9ea1d41a4a
+# Manifest version: 2e56cff89cd92356b70c1292aec56f8d2fb3bc7ed0049040ef97f5a78ecae0d5
 # 104 capabilities, 1161 providers, 7314 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -109722,9 +109722,13 @@ class Prv_wikidata_WikidataSparqlResult_Out(TypedDict):
 class Prv_wikipedia_search_options_In(TypedDict):
     lang: NotRequired[str]
     limit: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["created"]]
+    after: NotRequired[str]
 
 class Prv_wikipedia_search_return_Out(TypedDict):
     results: list[Prv_wikipedia_WikipediaSearchResult_Out]
+    totalResults: float
+    coverage: Prv_wikipedia_ListCoverage_Out
     warnings: list[str]
 
 class Prv_wikipedia_WikipediaSearchResult_Out(TypedDict):
@@ -109739,6 +109743,14 @@ class Prv_wikipedia_WikipediaSearchResult_Out_thumbnail_Out(TypedDict):
     url: str
     width: float
     height: float
+
+class Prv_wikipedia_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_wikipedia_suggestTitles_options_In(TypedDict):
     lang: NotRequired[str]
@@ -169538,7 +169550,13 @@ class Prv_wikipedia(Protocol):
 
     async def search(self, query: str, options: Prv_wikipedia_search_options_In | None = None, /) -> Prv_wikipedia_search_return_Out:
         """Search the encyclopedia and get back articles with id, title, url, excerpt with matches
-        marked, description, and thumbnail where one exists.
+        marked, description, and thumbnail where one exists. `totalResults` is the full match
+        count; pass `coverage.nextCursor` back as `after` (same query, lang and sort) for the
+        next `limit` articles. Wikipedia reshuffles relevance order on every ask, so a relevance
+        walk reads its first page by relevance and every later page oldest article first
+        (skipping what page one gave): each match once. `sort: "created"` lists oldest first
+        throughout. Wikipedia serves only the first 10,000 matches of one search, so past that
+        narrow it (`intitle:`, `incategory:`, more words).
         """
 
     async def suggestTitles(self, query: str, options: Prv_wikipedia_suggestTitles_options_In | None = None, /) -> Prv_wikipedia_suggestTitles_return_Out:

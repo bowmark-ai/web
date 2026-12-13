@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 168,652 sites, generated 2026-12-13.
+# Every website Bowmark covers: 168,654 sites, generated 2026-12-13.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -56738,6 +56738,7 @@ bjorem-speech.myshopify.com	Bjorem Speech®	10
 bjorgumgard.myshopify.com	bjorgumgard	10
 bjorn-styrmir.myshopify.com	Dýraspítalinn Garðabæ Vefverslun	10
 bjornberg.myshopify.com	Björn Berg	10
+bjs.com	bjs.com	6
 bjushop.com	Hurtownia medycyny estetycznej • BJUSHOP	6
 bk-corner.myshopify.com	BK Corner	10
 bk0fpj-dk.myshopify.com	Hadad Bros Silverware	10
@@ -123454,6 +123455,7 @@ open-road-lab.myshopify.com	Open Road Lab	10
 open-season-guns.myshopify.com	Open Season Guns & Ammo	10
 open-syllabus.myshopify.com	The Open Syllabus Poster Store	10
 open-works-baltimore.myshopify.com	Open Works Baltimore	10
+open.fm	open.fm	1
 open.video	open.video	108
 openai.com	OpenAI Developer Docs	8
 openappsec.io	openappsec.io	10

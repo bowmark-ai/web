@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: ff5b0ca73bba637b042ecce95a651ba4c0555e252fc043bb46843f9ea1d41a4a
+// Manifest version: 2e56cff89cd92356b70c1292aec56f8d2fb3bc7ed0049040ef97f5a78ecae0d5
 // 104 capabilities, 1161 providers, 7342 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -165414,6 +165414,15 @@ interface WikipediaWatchlistItem {
   bot: boolean;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * The encyclopedia — read an article, its summary, sections, infobox, links, categories,
    * images and full edit history, search across ~340 language editions, and (signed in as
@@ -165422,9 +165431,15 @@ interface WikipediaWatchlistItem {
   interface Unit {
     /**
      * Search the encyclopedia and get back articles with id, title, url, excerpt with matches
-     * marked, description, and thumbnail where one exists.
+     * marked, description, and thumbnail where one exists. `totalResults` is the full match count;
+     * pass `coverage.nextCursor` back as `after` (same query, lang and sort) for the next `limit`
+     * articles. Wikipedia reshuffles relevance order on every ask, so a relevance walk reads its
+     * first page by relevance and every later page oldest article first (skipping what page one
+     * gave): each match once. `sort: "created"` lists oldest first throughout. Wikipedia serves
+     * only the first 10,000 matches of one search, so past that narrow it (`intitle:`,
+     * `incategory:`, more words).
      */
-    search(query: string, options?: {lang?: string, limit?: number}): Promise<{ results: WikipediaSearchResult[]; warnings: string[] }>;
+    search(query: string, options?: {lang?: string /* edition code, default "en" */, limit?: number /* 1-500, default 10 */, sort?: "relevance" | "created" /* default "relevance"; "created" = oldest article first */, after?: string /* coverage.nextCursor from the previous answer to the SAME search (query, lang and sort): reads the next `limit` articles */}): Promise<{ results: WikipediaSearchResult[]; totalResults: number /* the full match count, not just results.length */; coverage: ListCoverage /* How much of the match list this answer is; pass coverage.nextCursor back as after for the next articles, null on the last. Wikipedia serves only the first 10,000 matches of a search, so a longer walk ends source-cap there: narrow the search to read the rest */; warnings: string[] }>;
 
     /**
      * Autocomplete a partial title the way Wikipedia's search box does as you type — hand it a
