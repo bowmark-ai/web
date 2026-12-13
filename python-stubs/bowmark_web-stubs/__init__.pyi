@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 775a9f159164986601475677f4c32828e6317d41794136d0673a988fc2983150
-# 104 capabilities, 1161 providers, 7299 typed functions, 20 refused.
+# Manifest version: c29be9c93c0ffbbef735cbbb70a5af342d1854265730c46e9f60939257dfbe0e
+# 104 capabilities, 1161 providers, 7302 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -74674,6 +74674,29 @@ class Prv_pallet2ship_Pallet2ShipQuote_Out(TypedDict):
     transit: str | None
     estimatedDelivery: str | None
 
+class Prv_paramountplus_getPlansArgs_In(TypedDict):
+    pass
+
+class Prv_paramountplus_getPlansResult_Out(TypedDict):
+    plans: list[Prv_paramountplus_paramountPlan_Out]
+
+class Prv_paramountplus_paramountPlan_Out(TypedDict):
+    name: str
+    monthly: Prv_paramountplus_paramountPlan_Out_monthly_u0_Out | None
+    annual: Prv_paramountplus_paramountPlan_Out_annual_u0_Out | None
+    annualPerMonth: float | None
+    adSupported: bool
+    mostPopular: bool
+    features: list[str]
+
+class Prv_paramountplus_paramountPlan_Out_monthly_u0_Out(TypedDict):
+    amount: float
+    text: str
+
+class Prv_paramountplus_paramountPlan_Out_annual_u0_Out(TypedDict):
+    amount: float
+    text: str
+
 class Prv_paramountplus_browseByGenreArgs_In(TypedDict):
     kind: Literal["shows"] | Literal["movies"]
     genre: str
@@ -96289,6 +96312,7 @@ class Prv_target_search_args_In(TypedDict):
     query: str
     limit: NotRequired[float]
     offset: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_target_TargetSearchResults_Out(TypedDict):
     query: str
@@ -96296,6 +96320,7 @@ class Prv_target_TargetSearchResults_Out(TypedDict):
     results: list[Prv_target_TargetSearchResult_Out]
     totalMatches: float | None
     priceStoreId: float | None
+    coverage: Prv_target_ListCoverage_Out
     warnings: list[str]
 
 class Prv_target_TargetSearchResult_Out(TypedDict):
@@ -96311,6 +96336,14 @@ class Prv_target_TargetSearchResult_Out(TypedDict):
     rating: float | None
     reviewCount: float
     sponsored: bool
+
+class Prv_target_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_target_getProduct_args_In(TypedDict):
     tcin: str
@@ -104067,6 +104100,17 @@ class Prv_ultimate_guitar_ultimate_guitarNews_Out_articles_item_Out(TypedDict):
 class Prv_ultimate_guitar_ultimate_guitarFavorites_Out(TypedDict):
     total: float
     favorites: list[Prv_ultimate_guitar_ultimate_guitarTabRow_Out]
+
+class Prv_ultimate_guitar_addFavorite_tab_u2_In(TypedDict):
+    id: float
+
+class Prv_ultimate_guitar_ultimate_guitarFavoriteResult_Out(TypedDict):
+    tabId: float
+    favorited: bool
+    status: float
+
+class Prv_ultimate_guitar_removeFavorite_tab_u2_In(TypedDict):
+    id: float
 
 class Prv_ultimate_guitar_getChordDiagram_args_u1_In(TypedDict):
     url: str
@@ -113292,6 +113336,7 @@ class Prv_youtube_search_input_In(TypedDict):
     features: NotRequired[Sequence[Literal["live"] | Literal["4k"] | Literal["hd"] | Literal["subtitles"] | Literal["creativeCommons"] | Literal["360"] | Literal["vr180"] | Literal["3d"] | Literal["hdr"] | Literal["location"] | Literal["purchased"]]]
     sortBy: NotRequired[Literal["popularity"]]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_youtube_YoutubeSearchVideo_Out(TypedDict):
     videoId: str
@@ -152261,6 +152306,12 @@ class Prv_paramountplus(Protocol):
     manage the caller's own watchlist and profiles.
     """
 
+    async def getPlans(self, args: Prv_paramountplus_getPlansArgs_In, /) -> Prv_paramountplus_getPlansResult_Out:
+        """Lists the Paramount+ subscription plans (Essential and Premium) with their monthly and
+        annual prices, what each includes and whether it carries ads. Read from the sign-up plan
+        page in a browser; nothing is entered and no account is made.
+        """
+
     async def browseByGenre(self, args: Prv_paramountplus_browseByGenreArgs_In, /) -> Prv_paramountplus_browseByGenreResult_Out:
         """Lists the titles in one Paramount+ genre row. Takes `kind` (shows or movies), a nav
         `genre` slug such as comedy, an optional `carousel` row title (default: the first, Most
@@ -165948,6 +165999,16 @@ class Prv_ultimate_guitar(Protocol):
         tab URL. Pauses for sign-in when the caller has none
         """
 
+    async def addFavorite(self, tab: str | float | Prv_ultimate_guitar_addFavorite_tab_u2_In, opts: ConnectionOption | None = None, /) -> Prv_ultimate_guitar_ultimate_guitarFavoriteResult_Out:
+        """Saves one tab to the signed-in caller's own My Tabs, by tab URL or id from search.
+        Pauses for sign-in when the caller has none
+        """
+
+    async def removeFavorite(self, tab: str | float | Prv_ultimate_guitar_removeFavorite_tab_u2_In, opts: ConnectionOption | None = None, /) -> Prv_ultimate_guitar_ultimate_guitarFavoriteResult_Out:
+        """Removes one tab from the signed-in caller's own My Tabs, by tab URL or id from search.
+        Pauses for sign-in when the caller has none
+        """
+
     async def getChordDiagram(self, args: str | Prv_ultimate_guitar_getChordDiagram_args_u1_In, /) -> Prv_ultimate_guitar_ultimate_guitarChordDiagrams_Out:
         """Reads the fingering diagrams (frets and fingers, each chord's alternative voicings) for
         the chords a tab uses, by tab URL; pass chord to pick one
@@ -170696,8 +170757,13 @@ class Prv_youtube(Protocol):
         which is NOT newest first, so sort on `publishedAgeSeconds` (smaller is newer) to find
         the most recent. `limit` (1-200) keeps reading the result pages YouTube loads as you
         scroll until that many distinct videos are in hand, so `{ query, limit: 100 }` is one
-        call for 100 videos; without it you get the first page, about 20-30. Pass a video's
-        `url` or `videoId` straight to `getTranscript`.
+        call for 100 videos; without it you get the first page, about 20-30. The array also
+        carries `coverage` (how many came back and why it stopped; YouTube states no total):
+        pass `rows.coverage?.nextCursor` back as `after` (with the same `query`) for the next
+        videos, null at the end of the results. `coverage` does not survive
+        `JSON.stringify(rows)`, so read it off the array before returning it; a paged-on call
+        skips videos the previous page already gave. Pass a video's `url` or `videoId` straight
+        to `getTranscript`.
         """
 
     async def suggestSearches(self, input: Prv_youtube_suggestSearches_input_In, /) -> list[str]:

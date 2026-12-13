@@ -1,5 +1,5 @@
 {
-  "version": "775a9f159164986601475677f4c32828e6317d41794136d0673a988fc2983150",
+  "version": "c29be9c93c0ffbbef735cbbb70a5af342d1854265730c46e9f60939257dfbe0e",
   "units": {
     "address_validation": {
       "defs": {
@@ -162315,6 +162315,10 @@
             }
           ]
         },
+        "getPlansArgs": {
+          "k": "object",
+          "props": []
+        },
         "getShowArgs": {
           "k": "object",
           "props": [
@@ -162399,6 +162403,16 @@
         }
       },
       "functions": {
+        "getPlans": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "getPlansArgs"
+            },
+            "optional": false
+          }
+        ],
         "browseByGenre": [
           {
             "name": "args",
@@ -162509,17 +162523,18 @@
         ]
       },
       "digests": {
-        "browseByGenre": "460fda77b92560b5",
-        "listCollections": "f31e23f4f3bb5b46",
-        "getCollection": "dfee3f3dd7a3878d",
-        "getTrending": "d7fcfdcf873b13c3",
-        "getSimilarTitles": "bff48d7c7b8a8778",
-        "getShow": "e0ce0ab8eefc92e8",
-        "getMovie": "45eb6c0e9b34ad9c",
-        "getEpisodes": "3ca46d852900f96d",
-        "searchTitles": "9cde3234617bd4a5",
-        "signup": "21c44c405d169929",
-        "confirmSignup": "2f7b9994e3b3b505"
+        "getPlans": "7523f53925752b9a",
+        "browseByGenre": "9fbbf3145f4af61c",
+        "listCollections": "bdafb63a60c968b0",
+        "getCollection": "b9463857c9e62d71",
+        "getTrending": "e6686d37fba6760d",
+        "getSimilarTitles": "f03e5a80299fd7e3",
+        "getShow": "283eff3d49783246",
+        "getMovie": "181ba6dcd27f1187",
+        "getEpisodes": "52e7578493a0765d",
+        "searchTitles": "9b1c9e73ec6cfeba",
+        "signup": "e92bd626ddcbcb9e",
+        "confirmSignup": "6835baae73bb0d52"
       }
     },
     "providers.partiful": {
@@ -208806,6 +208821,13 @@
                     "k": "number"
                   },
                   "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
                 }
               ]
             },
@@ -209327,24 +209349,24 @@
         ]
       },
       "digests": {
-        "search": "461f3c7d6debd7ca",
-        "getProduct": "ddcabce58db6e29d",
-        "checkStock": "a5f94b88b0c8f8a9",
-        "findStore": "bb838020d6640ef3",
-        "listCategories": "54a034e47b83b3c1",
-        "listCategoryProducts": "ab6c693a9c26743a",
-        "listDeals": "c9d57ea0d37d17dd",
-        "reviewPhotos": "90c4e4a247394a60",
-        "listReviews": "6cd7d40b568be9c1",
-        "listQuestions": "f7093f1118a652c2",
-        "listOrders": "108464148b06ae60",
-        "listWishlists": "1c76e3021db54d0c",
-        "getRegistry": "1c5281245bad917d",
-        "getCart": "25fac272d18e68be",
-        "addToCart": "33a959b1a783aed7",
-        "removeFromCart": "1c61ef04ea0cd7d3",
-        "addToList": "8f70d7b30b0252f2",
-        "writeReview": "aaf7fb61d6c7084a"
+        "search": "3c2a78fffc70f111",
+        "getProduct": "d20bc5b72dd61e32",
+        "checkStock": "7634597476033961",
+        "findStore": "1c7aa65fcaa7a7c4",
+        "listCategories": "af2f7c0bda7f3eac",
+        "listCategoryProducts": "ef848f7794b3fd14",
+        "listDeals": "e790594181fb5ce6",
+        "reviewPhotos": "9cbb8d1e1dcda2f2",
+        "listReviews": "c520a1a7d40b7806",
+        "listQuestions": "6c17202a58c31eb0",
+        "listOrders": "b9cabfc2983f1bdf",
+        "listWishlists": "8c90304fa4245b75",
+        "getRegistry": "b8be7d3773315c8d",
+        "getCart": "79492fbb7c4d5c71",
+        "addToCart": "e4e8780756e55055",
+        "removeFromCart": "f973140bf0c2609a",
+        "addToList": "7d320806cd911d9c",
+        "writeReview": "b64ef45799208d64"
       }
     },
     "providers.taskrabbit": {
@@ -225232,6 +225254,96 @@
             "optional": true
           }
         ],
+        "addFavorite": [
+          {
+            "name": "tab",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "number"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "id",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "removeFavorite": [
+          {
+            "name": "tab",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "number"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "id",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "getChordDiagram": [
           {
             "name": "args",
@@ -225267,17 +225379,19 @@
         ]
       },
       "digests": {
-        "search": "220169d12db7e33a",
-        "getTab": "0119929a6a98bee1",
-        "getArtist": "99122a63514f0226",
-        "getTopTabs": "7964cc34b30dece5",
-        "exploreTabs": "59a3f141d119a568",
-        "listTabVersions": "350e000ebc1a9b91",
-        "getTabComments": "502b797bf2370d60",
-        "getUserProfile": "b5b4aa1bcfab7c5b",
-        "listNews": "7be3c40fc40650e2",
-        "listFavorites": "24d677fdf1177111",
-        "getChordDiagram": "2d8d6950ea2cadd1"
+        "search": "3d99cd0cf74fab91",
+        "getTab": "ca038a09770c6c35",
+        "getArtist": "4a5692c2d4d8f949",
+        "getTopTabs": "ee9a2e43aedc8c94",
+        "exploreTabs": "e59db6cfbb24f0a4",
+        "listTabVersions": "b8c4bb785941c1eb",
+        "getTabComments": "952534311d3abd7d",
+        "getUserProfile": "d11b1ea0569cf761",
+        "listNews": "01a5043dcaafdef9",
+        "listFavorites": "c4e7fd9e125c19d9",
+        "addFavorite": "ce8aa45e9c961e56",
+        "removeFavorite": "ce8aa45e9c961e56",
+        "getChordDiagram": "6d6d76b63ca4a400"
       }
     },
     "providers.unihomes_co_uk": {
@@ -245650,6 +245764,13 @@
                     "k": "number"
                   },
                   "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
                 }
               ]
             },
@@ -247506,7 +247627,7 @@
         ]
       },
       "digests": {
-        "search": "32c24bffe47e52f9",
+        "search": "4f04dc34d62d8065",
         "suggestSearches": "858131b95211504a",
         "getDislikes": "e55d20fe69264a7f",
         "embeddable": "9e8561702eb73dfa",

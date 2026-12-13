@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 775a9f159164986601475677f4c32828e6317d41794136d0673a988fc2983150
-// 104 capabilities, 1161 providers, 7327 typed functions, 20 refused.
+// Manifest version: c29be9c93c0ffbbef735cbbb70a5af342d1854265730c46e9f60939257dfbe0e
+// 104 capabilities, 1161 providers, 7330 typed functions, 20 refused.
 // 150,606 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -114024,11 +114024,36 @@ interface getCollectionResult {
   warnings?: string[];
 }
 
+interface getPlansArgs {
+
+}
+
+interface paramountPlan {
+  name: string;
+  monthly: { amount: number; text: string } | null;
+  annual: { amount: number; text: string } | null; // null when the annual tab was not read
+  annualPerMonth: number | null;
+  adSupported: boolean;
+  mostPopular: boolean;
+  features: string[];
+}
+
+interface getPlansResult {
+  plans: paramountPlan[];
+}
+
   /**
    * Paramount+ streaming: search the US catalogue, read shows, episodes and movies, and manage
    * the caller's own watchlist and profiles.
    */
   interface Unit {
+    /**
+     * Lists the Paramount+ subscription plans (Essential and Premium) with their monthly and
+     * annual prices, what each includes and whether it carries ads. Read from the sign-up plan
+     * page in a browser; nothing is entered and no account is made.
+     */
+    getPlans(args: getPlansArgs): Promise<getPlansResult>;
+
     /**
      * Lists the titles in one Paramount+ genre row. Takes `kind` (shows or movies), a nav `genre`
      * slug such as comedy, an optional `carousel` row title (default: the first, Most Watched) and
@@ -145411,6 +145436,7 @@ interface TargetSearchResults {
   results: TargetSearchResult[];
   totalMatches: number | null;
   priceStoreId: number | null;
+  coverage: ListCoverage; // how much of the site's list this page is; pass `coverage.nextCursor` back as `after` for the next page (null at the end). `available` is the site's own total, which counts fallback rows too
   warnings: string[];
 }
 
@@ -145695,6 +145721,15 @@ interface TargetAddToListResult {
   warnings: string[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Big-box general merchandise — search, product detail, store stock and store lookup on
    * target.com.
@@ -145710,7 +145745,7 @@ interface TargetAddToListResult {
      * what the site would SHOW: a nonsense query returns unrelated fallback rows rather than
      * nothing.
      */
-    search(args: {query: string, limit?: number, offset?: number}): Promise<TargetSearchResults>;
+    search(args: {query: string, limit?: number, offset?: number, after?: string /* `coverage.nextCursor` from the previous answer, passed back unchanged (wins over `offset`) */}): Promise<TargetSearchResults>;
 
     /**
      * Reads one product page in full — title, brand, price, long-form description, images,
@@ -156425,6 +156460,12 @@ interface ultimate_guitarFavorites {
   favorites: ultimate_guitarTabRow[];
 }
 
+interface ultimate_guitarFavoriteResult {
+  tabId: number;
+  favorited: boolean;
+  status: number;
+}
+
 interface ultimate_guitarChordDiagrams {
   chords: { chord: string; fingerings: { id: string | null; frets: (number | null)[]; fingers: (number | null)[]; baseFret: number | null; type: string | null }[] }[];
   note: string;
@@ -156493,6 +156534,18 @@ interface ultimate_guitarChordDiagrams {
      * URL. Pauses for sign-in when the caller has none
      */
     listFavorites(opts?: ConnectionOption): Promise<ultimate_guitarFavorites>;
+
+    /**
+     * Saves one tab to the signed-in caller's own My Tabs, by tab URL or id from search. Pauses
+     * for sign-in when the caller has none
+     */
+    addFavorite(tab: string | number | {id: number}, opts?: ConnectionOption): Promise<ultimate_guitarFavoriteResult>;
+
+    /**
+     * Removes one tab from the signed-in caller's own My Tabs, by tab URL or id from search.
+     * Pauses for sign-in when the caller has none
+     */
+    removeFavorite(tab: string | number | {id: number}, opts?: ConnectionOption): Promise<ultimate_guitarFavoriteResult>;
 
     /**
      * Reads the fingering diagrams (frets and fingers, each chord's alternative voicings) for the
@@ -170649,9 +170702,14 @@ interface YoutubePlayback {
      * `publishedAgeSeconds` (smaller is newer) to find the most recent. `limit` (1-200) keeps
      * reading the result pages YouTube loads as you scroll until that many distinct videos are in
      * hand, so `{ query, limit: 100 }` is one call for 100 videos; without it you get the first
-     * page, about 20-30. Pass a video's `url` or `videoId` straight to `getTranscript`.
+     * page, about 20-30. The array also carries `coverage` (how many came back and why it stopped;
+     * YouTube states no total): pass `rows.coverage?.nextCursor` back as `after` (with the same
+     * `query`) for the next videos, null at the end of the results. `coverage` does not survive
+     * `JSON.stringify(rows)`, so read it off the array before returning it; a paged-on call skips
+     * videos the previous page already gave. Pass a video's `url` or `videoId` straight to
+     * `getTranscript`.
      */
-    search(input: {query: string, uploadedWithin?: "today" | "week" | "month" | "year", type?: "video" | "channel" | "playlist" | "movie" | "shorts", duration?: "short" | "medium" | "long", features?: ("live" | "4k" | "hd" | "subtitles" | "creativeCommons" | "360" | "vr180" | "3d" | "hdr" | "location" | "purchased")[], sortBy?: "popularity", limit?: number}): Promise<YoutubeSearchVideo[]>;
+    search(input: {query: string, uploadedWithin?: "today" | "week" | "month" | "year", type?: "video" | "channel" | "playlist" | "movie" | "shorts", duration?: "short" | "medium" | "long", features?: ("live" | "4k" | "hd" | "subtitles" | "creativeCommons" | "360" | "vr180" | "3d" | "hdr" | "location" | "purchased")[], sortBy?: "popularity", limit?: number, after?: string /* `coverage.nextCursor` of an earlier answer, passed back unchanged; it carries the query and filters of that call, which win over the ones given beside it */}): Promise<YoutubeSearchVideo[]>;
 
     /**
      * YouTube's own autocomplete for a partial query — the dropdown it shows while somebody is
