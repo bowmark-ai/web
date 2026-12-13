@@ -1222,9 +1222,51 @@ export interface LocalRelayHandle {
   /** The host whose LATEST relayed answer was a refusal (401, 403 or 429), the most recent
    * such host first, or null. What `run()` diagnoses after a failed local run. */
   refusedHost(): string | null;
-  /** One cookie-free GET of `https://<host>/` from this process, with the relay's own client.
-   * Never throws: no answer is status 0. */
-  control(host: string): Promise<LocalControl>;
+  /** The path of the last GET on `host` that was refused, as Bowmark's server wrote it (no
+   * query, no fragment), or `"/"`. A site can serve its root to an address it walls everywhere
+   * else (Hilton, 2026-12-13: the root loads from a datacenter address, every hotel page and
+   * the GraphQL answer 403), so the control asks for the page that was refused. */
+  refusedPath(host: string): string;
+  /** One cookie-free GET of `https://<host><path>` (default `/`) from this process, with the
+   * relay's own client. Never throws: no answer is status 0. */
+  control(host: string, path?: string): Promise<LocalControl>;
+}
+
+/** A path segment that looks like a token (a one-time link, a session id): 20+ URL-safe
+ * characters mixing letters and digits. Sending its GET again could spend it. */
+const TOKEN_SEGMENT = /^(?=[^/]*\d)(?=[^/]*[A-Za-z])[A-Za-z0-9_.~%-]{20,}$/;
+
+/** The path a control may GET: `/`-rooted, no query or fragment, no secret marker or cookie
+ * stand-in, no token-like segment, plain URL characters only, at most 512 characters. Anything
+ * else is `"/"`. */
+export function controlPath(raw: unknown): string {
+  if (typeof raw !== "string") return "/";
+  let path: string;
+  try {
+    path = new URL(raw).pathname;
+  } catch {
+    return "/";
+  }
+  if (
+    !path.startsWith("/") ||
+    path.startsWith("//") ||
+    path.length > 512 ||
+    !/^[A-Za-z0-9/._~%!$&'()*+,;=:@-]*$/.test(path) ||
+    LocalVault.carriesMarker(path) ||
+    LocalVault.carriesMarker(decodeOr(path)) ||
+    path.split("/").some((seg) => TOKEN_SEGMENT.test(seg))
+  ) {
+    return "/";
+  }
+  return path;
+}
+
+function decodeOr(path: string): string {
+  try {
+    return decodeURIComponent(path);
+  } catch {
+    return path;
+  }
 }
 
 /** What a control GET answered: the status (0 for none) and the body text, capped. */
@@ -1241,15 +1283,16 @@ const CONTROL_BODY_CAP_BYTES = 2 * 1024 * 1024;
  * its 1 MiB request limit even when every character is three UTF-8 bytes. */
 const CONTROL_BODY_MAX_CHARS = 256_000;
 
-/** A cookie-free, secret-free GET of a host's public root through `send`. No cookie jar, no
+/** A cookie-free, secret-free GET of a host's public root (or `path`) through `send`. No cookie jar, no
  * caller header, no redirect followed: the first answer is the control. */
 export async function sendControl(
   send: Sender,
   client: LocalRelayClient,
   host: string,
+  path = "/",
 ): Promise<LocalControl> {
   try {
-    const url = new URL(`https://${host}/`);
+    const url = new URL(`https://${host}${controlPath(`https://${host}${path}`)}`);
     if (url.hostname !== host.toLowerCase()) return { status: 0, body: "" };
     const res = await send({
       url,
@@ -1372,7 +1415,9 @@ export async function openLocalRelay(opts: {
   const install = newInstallId();
   // Each host's latest answer status, most recent last: `refusedHost()` reads it.
   const lastStatus = new Map<string, number>();
-  const noteAnswer = (rawUrl: unknown, answer: LocalFetchAnswer) => {
+  // Each host's last REFUSED GET path, as the server wrote it: `refusedPath()` reads it.
+  const refusedGet = new Map<string, string>();
+  const noteAnswer = (rawUrl: unknown, method: unknown, answer: LocalFetchAnswer) => {
     if (!answer.ok) return;
     let host: string;
     try {
@@ -1386,6 +1431,19 @@ export async function openLocalRelay(opts: {
     lastStatus.delete(host);
     lastStatus.set(host, answer.status);
     if (lastStatus.size > 64) lastStatus.delete(lastStatus.keys().next().value as string);
+    const get = method === undefined || String(method).toUpperCase() === "GET";
+    if (get && REFUSAL_STATUSES.has(answer.status)) {
+      let sameHost = false;
+      try {
+        sameHost = new URL(String(rawUrl)).hostname.toLowerCase() === host;
+      } catch {}
+      // A redirect to another host refused there: its path is not one the server wrote.
+      if (sameHost) {
+        refusedGet.delete(host);
+        refusedGet.set(host, controlPath(rawUrl));
+        if (refusedGet.size > 64) refusedGet.delete(refusedGet.keys().next().value as string);
+      }
+    }
   };
   const ws = new Ctor(relaySocketUrl(opts.baseUrl));
   let closed = false;
@@ -1446,7 +1504,7 @@ export async function openLocalRelay(opts: {
       const id = msg.id;
       void performLocalFetch(msg as unknown as LocalFetchCommand, { client, send, limits }).then(
         (answer) => {
-          noteAnswer(msg.url, answer);
+          noteAnswer(msg.url, (msg.init as { method?: unknown } | undefined)?.method, answer);
           if (closed || ws.readyState !== 1) return;
           try {
             ws.send(JSON.stringify({ id, ...answer }));
@@ -1495,6 +1553,7 @@ export async function openLocalRelay(opts: {
       const hosts = [...lastStatus.entries()].reverse();
       return hosts.find(([, status]) => REFUSAL_STATUSES.has(status))?.[0] ?? null;
     },
-    control: (host) => sendControl(send, client, host),
+    refusedPath: (host) => refusedGet.get(host) ?? "/",
+    control: (host, path) => sendControl(send, client, host, path),
   };
 }

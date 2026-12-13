@@ -141,6 +141,8 @@ export interface RunEnvelope<T = unknown> {
 /** What `POST /v1/diagnose` answers (`apps/api/src/egress-diagnose.ts`). */
 export interface EgressDiagnosis {
   host: string;
+  /** The path both controls GET, when it was not the root (the page the site refused). */
+  path?: string;
   /** `ip`: this machine's address is blocked (Bowmark's exit was served, your Chrome-fingerprint
    * GET was refused). `client`: plain Node TLS was refused; install `@bowmark/fingerprint`.
    * `everyone`: walled or down for every requester. `none`: your address is served. `unknown`:
@@ -173,6 +175,8 @@ export async function postDiagnose(
     host: string;
     client: "fingerprint" | "node-fetch";
     local: { status: number; body: string };
+    /** The path both controls GET, when not the root. */
+    path?: string;
   },
 ): Promise<EgressDiagnosis> {
   const { status, payload } = await postJson<EgressDiagnosis & { error?: string }>(

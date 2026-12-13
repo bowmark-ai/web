@@ -1,11 +1,13 @@
 // Is a site blocking THIS machine's IP? `diagnose(url)` and the after-run check `run()` does on a
-// failed `egress: "local"` run both answer it the same way: one cookie-free GET of the host's
-// public root from this process (with the relay's own client), posted to `POST /v1/diagnose`,
+// failed `egress: "local"` run both answer it the same way: one cookie-free GET of the page that
+// was refused (the URL's path for `diagnose(url)`, the last refused GET's path after a run; the
+// host's public root when there is none) from this process (with the relay's own client), posted to `POST /v1/diagnose`,
 // which sends the same GET from a Bowmark exit and looks up who owns the address this request
 // came from. The server decides (`apps/api/src/egress-diagnose.ts`), so the wall recognisers live
 // in one place.
 
 import {
+  controlPath,
   type LocalControl,
   type LocalRelayHandle,
   openControlSender,
@@ -37,8 +39,8 @@ export function hostOf(url: string): string | null {
 }
 
 /**
- * Ask whether `url`'s site blocks this machine's IP. Sends one cookie-free GET of the site's
- * public root from this process (with `@bowmark/fingerprint` when installed) and asks Bowmark to
+ * Ask whether `url`'s site blocks this machine's IP. Sends one cookie-free GET of `url`'s path
+ * (no query; the site's root for a bare hostname) from this process (with `@bowmark/fingerprint` when installed) and asks Bowmark to
  * send the same GET from its own exit. Resolves an `EgressDiagnosis`; `verdict: "ip"` means the
  * address is the difference, and `message` says so with the IP, its network and both results.
  */
@@ -50,14 +52,22 @@ export async function diagnose(url: string, opts: ClientOptions = {}): Promise<E
     });
   }
   const resolved = resolveClient(opts);
+  const path = controlPath(
+    /^[a-z][a-z0-9+.-]*:\/\//i.test(url.trim()) ? url.trim() : `https://${url.trim()}`,
+  );
   const sender = await openControlSender();
   let local: LocalControl;
   try {
-    local = await sendControl(sender.send, sender.client, host);
+    local = await sendControl(sender.send, sender.client, host, path);
   } finally {
     sender.close();
   }
-  return postDiagnose(resolved, { host, client: sender.client, local });
+  return postDiagnose(resolved, {
+    host,
+    client: sender.client,
+    local,
+    ...(path !== "/" ? { path } : {}),
+  });
 }
 
 /** The longest a failed run's answer waits on its diagnosis. A caller on a short function
@@ -86,7 +96,7 @@ function mentionsHost(error: string | null | undefined, host: string): boolean {
  * advice. Never throws: a diagnosis that fails leaves the envelope as it was. */
 export async function diagnoseAfterRun<T>(
   resolved: ResolvedClient,
-  handle: Pick<LocalRelayHandle, "client" | "refusedHost" | "control">,
+  handle: Pick<LocalRelayHandle, "client" | "refusedHost" | "refusedPath" | "control">,
   envelope: RunEnvelope<T>,
 ): Promise<RunEnvelope<T>> {
   if (envelope.ok && envelope.status !== "partial") return envelope;
@@ -94,14 +104,23 @@ export async function diagnoseAfterRun<T>(
   const host = handle.refusedHost();
   if (!host) return envelope;
   try {
+    const path = handle.refusedPath(host);
     const d = await withinBudget(
       (async () => {
-        const local = await handle.control(host);
-        return postDiagnose(resolved, { host, client: handle.client, local });
+        const local = await handle.control(host, path);
+        return postDiagnose(resolved, {
+          host,
+          client: handle.client,
+          local,
+          ...(path !== "/" ? { path } : {}),
+        });
       })(),
       DIAGNOSE_BUDGET_MS,
     );
     envelope.diagnosis = d;
+    // An API from before `path` judged the ROOT from Bowmark's side against this process's
+    // refused page: a served root there says nothing about that page, so no sentence leads.
+    if (path !== "/" && d.path !== path) return envelope;
     // The sentence leads the error only when the run failed ABOUT this host: a script that read a
     // refused analytics host and then threw on its own bug keeps its own error first.
     if (

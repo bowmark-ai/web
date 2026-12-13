@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 168,407 sites, generated 2026-12-13.
+# Every website Bowmark covers: 168,394 sites, generated 2026-12-13.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -44149,6 +44149,7 @@ abaya-for-women.myshopify.com	Abaya for women	8
 abayaandgown.com	Abaya and Gown	6
 abayabuth.com	abayabuth.com	14
 abb-bank.az	abb-bank.az	1
+abbacino.es	abbacino.es	14
 abbar-sa.myshopify.com	CASIO	10
 abbashousecollection.myshopify.com	The Abba’s House Collection	10
 abbatteonline.myshopify.com	Ábbatte	10
@@ -45053,7 +45054,6 @@ adirzangi.myshopify.com	אוטומציה שיווקית	10
 adisnikesadra.com	Adisnikesadra	4
 adivasioriginals.com	Adivasioriginals	4
 adizr.com	Adizr	6
-adj.com	adj.com	14
 adjooo.myshopify.com	ADJO	10
 adjprogram.com	Epson Adjustment Program	6
 adjustablebedorlando.com	adjustablebedorlando.com	14
@@ -56179,7 +56179,6 @@ bikemage.myshopify.com	BikeMage Suspension and Upgrades	10
 bikemarket24.de	www.bikemarket24.de	24
 bikematrix.io	bikematrix.io	10
 bikepart.eu	Bikepart	22
-bikeparts.co.uk	bikeparts.co.uk	14
 bikepartsbd.com	Professional Motorcycle Parts & Accessories Store in Bangladesh	6
 bikepartsfarm.myshopify.com	Bikepartsfarm	10
 bikeraider.com	Bikeraider	6
@@ -60644,6 +60643,7 @@ bvmindia.in	BVM India	6
 bvmtransport.com	BVM Transport	6
 bvpundit.com	B. V. Pundit's	6
 bvshop.us	BVShop	22
+bw-online-shop.com	bw-online-shop.com	1
 bw-plastic-surgery-and-dermatology-skin-store.myshopify.com	BW Plastic Surgery and Dermatology Skin Store	10
 bwbethebook.myshopify.com	Judith Asher - Author	10
 bwbskincare.myshopify.com	Beauty with Blair	10
@@ -63102,7 +63102,6 @@ ccsme.org	CCSME	6
 cctsrilanka.com	Cross Country Travels Sri Lanka	6
 cctv-check.de	Cctv-check	4
 cctv.supplies	Cctv	4
-cctvcameraworld.com	cctvcameraworld.com	1
 cctvdiy.com.au	Just a moment...	6
 cctvdubai.ae	CCTV Dubai CCTV Camera Dubai CCTV Installations Dubai, UAE	6
 cctvdubai.com	CCTV, Surveillance and Security Cameras	6
@@ -77796,7 +77795,7 @@ engadinemusic.com.au	Engadine Music	22
 engadingold.myshopify.com	Engadiner Goldschmiede	10
 engageathletic.com.au	Engage Athletic	6
 engagementringsuk.co.uk	Engagement Rings Boutique	6
-engagemii.com	engagemii.com	24
+engagemii.com	engagemii.com	25
 engeishizai.myshopify.com	熊本園芸資材.com	10
 engelbert-humperdinck-store.myshopify.com	Engelbert Humperdinck Store	10
 engelcoolers.com	Engel Coolers	24
@@ -78007,7 +78006,6 @@ eolabs.com	E&O Laboratories	6
 eoniq-design.myshopify.com	DIYWATCH Club	10
 eonridebike.myshopify.com	COSWHEEL E-Bikes Australia	10
 eonshoppee.myshopify.com	EonShoppee	10
-eotechinc.com	eotechinc.com	14
 eoxdrum.com	Eox Tongue Pan	6
 ep-access.myshopify.com	EP Access	10
 ep-mo.com	EP Marine & Offshore	6
@@ -84544,7 +84542,6 @@ funnybunny-eg.com	Funnybunny-eg	4
 funnyfuzzy.com	FUNNYFUZZY	22
 funnymaine.myshopify.com	MAINEATTRAKTIONS	10
 funnymocktails.myshopify.com	FUNNY DRINKS	10
-funnyplaying.com	funnyplaying.com	14
 funnyrascal.myshopify.com	FunnyRascal	10
 funnytwist.com	Funnytwist.com	10
 funoutdoorliving.com	Fun Outdoor Living	6
@@ -98557,7 +98554,6 @@ jeffherbal.com	Jeff Herbal	6
 jefflax.ae	Jefflax	6
 jeffmargolisrealtor.myshopify.com	Jeff Margolis Real Estate	10
 jeffnippard.com	Jeff Nippard Fitness	22
-jeffreestarcosmetics.com	jeffreestarcosmetics.com	14
 jeffrey-parmentier.myshopify.com	Jeffrey Parmentier Merchandise	10
 jeffreycampbell.myshopify.com	Jeffrey Campbell	10
 jeffreycampbellshoes.com	Jeffrey Campbell	22
@@ -99188,7 +99184,7 @@ jobboardsearch.com	jobboardsearch.com	4
 jobescompany.com	Jobe's Company	6
 jobfinder-ai.com	jobfinder-ai.com	4
 jobiba.com	jobiba.com	62
-jobily.gr	jobily.gr	5
+jobily.gr	jobily.gr	6
 jobless.dev	jobless.dev	8
 joblet.ai	joblet.ai	1
 jobright.ai	jobright.ai	3
@@ -99836,7 +99832,6 @@ judithwilliams.com	Judith Williams Cosmetics	22
 judofanatics.myshopify.com	Judo Fanatics	10
 judy-wu.myshopify.com	JUDY WU	10
 judybluejeans.com	Judy Blue	22
-judydoll.com	judydoll.com	14
 judys-jewelry-basket.myshopify.com	Judy’s Jewelry Basket	8
 judysvillageflowers.com	Judy's Village Flowers	6
 judysww.myshopify.com	Judy's Western Wares	10
@@ -113791,7 +113786,6 @@ mightly.com	mightly.com	14
 mighty-female-muscle-comix.myshopify.com	Mighty Female Muscle Comix	10
 mighty-green.myshopify.com	Inveco Inc. & Mighty Green	8
 mighty-leaf-canada.myshopify.com	Mighty Leaf Tea Canada	10
-mightycarmods.com	mightycarmods.com	14
 mightychic.com	Mightychic	6
 mightycovers.com	Mighty Covers	6
 mightyhydro.com	Mighty Hydro	6
@@ -115839,7 +115833,6 @@ mopars5150.myshopify.com	Mopars5150	10
 moparuk.com	Moparuk	4
 mophie.com	mophie.com	14
 mophones.co	Mophones	22
-mopio.com	mopio.com	14
 moplayeras.com	moplayeras.com	14
 mopoga.net	Mopoga	4
 mopogaa.com	Mopogaa	4
@@ -124492,7 +124485,6 @@ oyocycle.com	oyocycle.com	14
 oyrosy.com	OYROSY	22
 oz-extreme.myshopify.com	Oz Extreme	10
 oz-music-festivals.myshopify.com	Oz Music Festivals	10
-ozaironline.com.au	ozaironline.com.au	14
 ozanda.com.au	Ozanda	6
 ozark-fisheries-inc.myshopify.com	Ozark Fisheries, Inc.	10
 ozark-homegrown-native-nursery.myshopify.com	Ozark Homegrown Native Nursery	10
@@ -135579,7 +135571,6 @@ rojavakommitteerna.com	Rojavakommitteerna.com's webshop	10
 rojocharters.myshopify.com	Shop Rojo	10
 rok-kitchen-tools.myshopify.com	ROK kitchen tools	10
 roka.com	roka.com	14
-rokalondon.com	rokalondon.com	14
 rokamultisport.com	rokamultisport.com	14
 rokblokz.com	RokBlokz	22
 roket-gear.myshopify.com	Roket Gear	10
@@ -137606,7 +137597,6 @@ sammysbaits.myshopify.com	Sammy's Bait Shop	10
 sammysoap.myshopify.com	sammysoap	10
 samoamarket.com	Samoamarket.com	10
 samodravip.myshopify.com	SAMODRA	10
-samoondoh.com	samoondoh.com	14
 samotorlease.co.za	Samotorlease	4
 samoutlaw.myshopify.com	samoutlaw	10
 sampeople.co.uk	Sampeople	4
@@ -141240,7 +141230,6 @@ shopintertex.com	shopintertex.com	14
 shopioso-codes.myshopify.com	shopioso-codes	8
 shopislandchild.myshopify.com	Island Child	10
 shopius.ro	Shopius	4
-shopivet.com	shopivet.com	14
 shopjamei.com	Ja, Mei! Online Shop	22
 shopjanaki.com	Janaki Imports	6
 shopjanejones.com.ar	shopjanejones.com.ar	8
@@ -141503,7 +141492,6 @@ shopsmi.com	shopsmi.com	14
 shopsocialgoods.myshopify.com	Social Goods	10
 shopsocialthreads.com	Social Threads	24
 shopsolar.myshopify.com	South William Clinic	10
-shopsolarkits.com	shopsolarkits.com	14
 shopsonnyrising.myshopify.com	Shopsonnyrising	10
 shopsorce.com	Sorce	24
 shopspafinder.myshopify.com	ShopSpaFinder	10
@@ -148717,7 +148705,6 @@ swedenborg.org.uk	Swedenborg Society	6
 swederm.pl	swederm.pl	24
 swedesolutions.com	SwedeSolutions	6
 swedish-wild-germany.myshopify.com	Swedish Wild	10
-swedishcandyland.com	swedishcandyland.com	14
 swedishgamefair.myshopify.com	Swedish Game Fair - Frans August AB	10
 swedishprints.com	Swedish Prints	6
 swedishstockings.com	Swedish Stockings	22
@@ -150531,7 +150518,6 @@ teipedigital.myshopify.com	TeipeDigital	10
 teixitsvicens.com	Teixits Vicens	6
 tejano-music.myshopify.com	Tejano Music	10
 tejas-shop.myshopify.com	Tejas Camp & Retreat	10
-tejasbeads.com	tejasbeads.com	16
 tejava-refresh.myshopify.com	tejava-refresh	8
 tejerconlucila.com	Tejerconlucila	4
 tejhakshdeals.com	Tejhaksh Deals	6
@@ -159145,7 +159131,7 @@ uniso-so-jp.myshopify.com	UNISO公式ストア	8
 unison.audio	Unison	4
 unisort.co.uk	Unisort	6
 unisoundbangkok.com	unisoundbangkok.com	14
-unisportsoccer.com	Unisport Soccer	22
+unisportsoccer.com	Unisport Soccer	9
 unistar.com.tw	Unistar	4
 unisus-international-school.myshopify.com	Unisus School	10
 unit-editions.myshopify.com	Unit Editions	10
@@ -162286,7 +162272,6 @@ voltgrooming.com	VOLT Grooming	6
 voltheads.de	voltheads.de	14
 volthub.co.ke	Volthub Express	6
 voltmanhardware.co.zw	Voltmanhardware Online	6
-voltmusicstore.com	voltmusicstore.com	16
 voltraudio.myshopify.com	Voltraudio	8
 voltron.com	Voltron.com	10
 voltstormuk.myshopify.com	Voltstorm Official Merch Store	10
@@ -164537,6 +164522,7 @@ wiesenmarkt.de	Wiesenmarkt	4
 wifh.com	WIFH	6
 wifimedia.eu	Wifimedia	22
 wifinowglobal.com	Wifinowglobal	4
+wifishop.ro	wifishop.ro	1
 wifistore.ro	wifistore.ro	1
 wifitrax.myshopify.com	WifiTrax	10
 wig-daddy.com	Wig Daddy	6
@@ -166176,6 +166162,7 @@ x-commandments.myshopify.com	COMMANDMENTS	10
 x-connect-ce.myshopify.com	X-connect CE	8
 x-decks.com	X-Decks Playing Cards	6
 x-grip.at	X-GRIP tyres and mousse for offroad performance	6
+x-keeper.net	x-keeper.net	1
 x-large.myshopify.com	XLARGE	10
 x-one-studio.myshopify.com	X-ONE STUDIO	10
 x-over-0.myshopify.com	X Over 0	10

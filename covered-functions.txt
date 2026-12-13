@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 168,407 sites, generated 2026-12-13.
+# Every website Bowmark covers and the functions it has: 168,394 sites, generated 2026-12-13.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -47165,6 +47165,7 @@ abaya-for-women.myshopify.com	61e64875
 abayaandgown.com	bb34c1bd
 abayabuth.com	4479a458
 abb-bank.az	da39a3ee
+abbacino.es	4479a458
 abbar-sa.myshopify.com	a9af6443
 abbashousecollection.myshopify.com	a9af6443
 abbatteonline.myshopify.com	a9af6443
@@ -48069,7 +48070,6 @@ adirzangi.myshopify.com	a9af6443
 adisnikesadra.com	05a9bb9e
 adivasioriginals.com	05a9bb9e
 adizr.com	bb34c1bd
-adj.com	4479a458
 adjooo.myshopify.com	a9af6443
 adjprogram.com	bb34c1bd
 adjustablebedorlando.com	8b50d914
@@ -59195,7 +59195,6 @@ bikemage.myshopify.com	a9af6443
 bikemarket24.de	e7b8b954
 bikematrix.io	685e74a3
 bikepart.eu	a7746365
-bikeparts.co.uk	4479a458
 bikepartsbd.com	bb34c1bd
 bikepartsfarm.myshopify.com	a9af6443
 bikeraider.com	bb34c1bd
@@ -63660,6 +63659,7 @@ bvmindia.in	bb34c1bd
 bvmtransport.com	bb34c1bd
 bvpundit.com	bb34c1bd
 bvshop.us	61e64875
+bw-online-shop.com	da39a3ee
 bw-plastic-surgery-and-dermatology-skin-store.myshopify.com	a9af6443
 bwbethebook.myshopify.com	a9af6443
 bwbskincare.myshopify.com	a9af6443
@@ -66118,7 +66118,6 @@ ccsme.org	bb34c1bd
 cctsrilanka.com	bb34c1bd
 cctv-check.de	05a9bb9e
 cctv.supplies	05a9bb9e
-cctvcameraworld.com	da39a3ee
 cctvdiy.com.au	bb34c1bd
 cctvdubai.ae	bb34c1bd
 cctvdubai.com	bb34c1bd
@@ -81023,7 +81022,6 @@ eolabs.com	bb34c1bd
 eoniq-design.myshopify.com	a9af6443
 eonridebike.myshopify.com	a9af6443
 eonshoppee.myshopify.com	a9af6443
-eotechinc.com	4479a458
 eoxdrum.com	bb34c1bd
 ep-access.myshopify.com	a9af6443
 ep-mo.com	bb34c1bd
@@ -87560,7 +87558,6 @@ funnybunny-eg.com	05a9bb9e
 funnyfuzzy.com	a7746365
 funnymaine.myshopify.com	a9af6443
 funnymocktails.myshopify.com	a9af6443
-funnyplaying.com	4479a458
 funnyrascal.myshopify.com	a9af6443
 funnytwist.com	a9af6443
 funoutdoorliving.com	bb34c1bd
@@ -101573,7 +101570,6 @@ jeffherbal.com	bb34c1bd
 jefflax.ae	bb34c1bd
 jeffmargolisrealtor.myshopify.com	a9af6443
 jeffnippard.com	61e64875
-jeffreestarcosmetics.com	4479a458
 jeffrey-parmentier.myshopify.com	a9af6443
 jeffreycampbell.myshopify.com	a9af6443
 jeffreycampbellshoes.com	fc552df4
@@ -102852,7 +102848,6 @@ judithwilliams.com	a7746365
 judofanatics.myshopify.com	a9af6443
 judy-wu.myshopify.com	a9af6443
 judybluejeans.com	61e64875
-judydoll.com	4479a458
 judys-jewelry-basket.myshopify.com	61e64875
 judysvillageflowers.com	bb34c1bd
 judysww.myshopify.com	a9af6443
@@ -116807,7 +116802,6 @@ mightly.com	da39a3ee
 mighty-female-muscle-comix.myshopify.com	a9af6443
 mighty-green.myshopify.com	61e64875
 mighty-leaf-canada.myshopify.com	a9af6443
-mightycarmods.com	4479a458
 mightychic.com	bb34c1bd
 mightycovers.com	bb34c1bd
 mightyhydro.com	bb34c1bd
@@ -118855,7 +118849,6 @@ mopars5150.myshopify.com	a9af6443
 moparuk.com	05a9bb9e
 mophie.com	4479a458
 mophones.co	61e64875
-mopio.com	4479a458
 moplayeras.com	da39a3ee
 mopoga.net	05a9bb9e
 mopogaa.com	05a9bb9e
@@ -127508,7 +127501,6 @@ oyocycle.com	da39a3ee
 oyrosy.com	a7746365
 oz-extreme.myshopify.com	a9af6443
 oz-music-festivals.myshopify.com	a9af6443
-ozaironline.com.au	4479a458
 ozanda.com.au	bb34c1bd
 ozark-fisheries-inc.myshopify.com	a9af6443
 ozark-homegrown-native-nursery.myshopify.com	a9af6443
@@ -138595,7 +138587,6 @@ rojavakommitteerna.com	a9af6443
 rojocharters.myshopify.com	a9af6443
 rok-kitchen-tools.myshopify.com	a9af6443
 roka.com	4479a458
-rokalondon.com	37007769
 rokamultisport.com	da39a3ee
 rokblokz.com	61e64875
 roket-gear.myshopify.com	a9af6443
@@ -140622,7 +140613,6 @@ sammysbaits.myshopify.com	a9af6443
 sammysoap.myshopify.com	a9af6443
 samoamarket.com	a9af6443
 samodravip.myshopify.com	a9af6443
-samoondoh.com	4479a458
 samotorlease.co.za	05a9bb9e
 samoutlaw.myshopify.com	a9af6443
 sampeople.co.uk	05a9bb9e
@@ -144256,7 +144246,6 @@ shopintertex.com	da39a3ee
 shopioso-codes.myshopify.com	61e64875
 shopislandchild.myshopify.com	a9af6443
 shopius.ro	05a9bb9e
-shopivet.com	4479a458
 shopjamei.com	61e64875
 shopjanaki.com	bb34c1bd
 shopjanejones.com.ar	da39a3ee
@@ -144519,7 +144508,6 @@ shopsmi.com	da39a3ee
 shopsocialgoods.myshopify.com	a9af6443
 shopsocialthreads.com	e7b8b954
 shopsolar.myshopify.com	a9af6443
-shopsolarkits.com	4479a458
 shopsonnyrising.myshopify.com	a9af6443
 shopsorce.com	e7b8b954
 shopspafinder.myshopify.com	a9af6443
@@ -151733,7 +151721,6 @@ swedenborg.org.uk	bb34c1bd
 swederm.pl	fc552df4
 swedesolutions.com	bb34c1bd
 swedish-wild-germany.myshopify.com	a9af6443
-swedishcandyland.com	4479a458
 swedishgamefair.myshopify.com	a9af6443
 swedishprints.com	bb34c1bd
 swedishstockings.com	a7746365
@@ -153547,7 +153534,6 @@ teipedigital.myshopify.com	a9af6443
 teixitsvicens.com	bb34c1bd
 tejano-music.myshopify.com	a9af6443
 tejas-shop.myshopify.com	a9af6443
-tejasbeads.com	37007769
 tejava-refresh.myshopify.com	61e64875
 tejerconlucila.com	05a9bb9e
 tejhakshdeals.com	bb34c1bd
@@ -162161,7 +162147,7 @@ uniso-so-jp.myshopify.com	61e64875
 unison.audio	05a9bb9e
 unisort.co.uk	bb34c1bd
 unisoundbangkok.com	da39a3ee
-unisportsoccer.com	a7746365
+unisportsoccer.com	61e64875
 unistar.com.tw	05a9bb9e
 unisus-international-school.myshopify.com	a9af6443
 unit-editions.myshopify.com	a9af6443
@@ -165302,7 +165288,6 @@ voltgrooming.com	bb34c1bd
 voltheads.de	4479a458
 volthub.co.ke	bb34c1bd
 voltmanhardware.co.zw	bb34c1bd
-voltmusicstore.com	37007769
 voltraudio.myshopify.com	61e64875
 voltron.com	a9af6443
 voltstormuk.myshopify.com	a9af6443
@@ -167553,6 +167538,7 @@ wiesenmarkt.de	05a9bb9e
 wifh.com	bb34c1bd
 wifimedia.eu	a7746365
 wifinowglobal.com	05a9bb9e
+wifishop.ro	357f4ac8
 wifistore.ro	357f4ac8
 wifitrax.myshopify.com	a9af6443
 wig-daddy.com	bb34c1bd
@@ -169192,6 +169178,7 @@ x-commandments.myshopify.com	a9af6443
 x-connect-ce.myshopify.com	61e64875
 x-decks.com	bb34c1bd
 x-grip.at	bb34c1bd
+x-keeper.net	da39a3ee
 x-large.myshopify.com	a9af6443
 x-one-studio.myshopify.com	a9af6443
 x-over-0.myshopify.com	a9af6443

@@ -283,8 +283,10 @@ res.diagnosis?.verdict; // "ip" | "country" | "client" | "everyone" | "none" | "
 res.error;              // on "ip": "egress_ip_blocked: www.example.com (akamai) is blocking your IP 3.91.x.x (AS14618 Amazon.com, Inc., a datacenter address). ..."
 ```
 
-`"ip"` means your address is the difference (run from another network, or use egress
-`"default"`); `"country"` means a CDN refuses your address's country; `"client"` means plain Node was refused, so install `@bowmark/fingerprint` first;
+Both checks ask for the page the site refused (its path, never its query), not only the site's
+root: a site can serve its home page to an address it walls everywhere else. `"ip"` means your
+address is the difference (send the run through `local.proxy`, run from another network, or use
+egress `"default"`); `"country"` means a CDN refuses your address's country; `"client"` means plain Node was refused, so install `@bowmark/fingerprint` first;
 `"everyone"` means the site is walled or down for everyone right now. `diagnose(url)` asks the
 same question on its own, outside a run. The check waits at most 20 seconds, skips any host your
 `allowPrivate` list opened, and leads `res.error` only when the run's own error names that host.
