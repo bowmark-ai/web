@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 168,364 sites, generated 2026-12-13.
+# Every website Bowmark covers and the functions it has: 168,361 sites, generated 2026-12-13.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -63733,7 +63733,6 @@ byhuman-design.myshopify.com	a9af6443
 byic.com	a7746365
 byilona.co.uk	bb34c1bd
 byinone.com	bb34c1bd
-byinsomnia.com	da39a3ee
 byinviteonly.shop	53bf5172
 byjames.myshopify.com	a9af6443
 byjasco.com	a7746365
@@ -90635,7 +90634,6 @@ goldenglitter.in	da39a3ee
 goldengrip.com	61e64875
 goldenhandjewellery.ca	bb34c1bd
 goldenhomee.myshopify.com	a9af6443
-goldenhomeoh.com	da39a3ee
 goldenhourgiftco.com	61e64875
 goldenhourventures.co	bb34c1bd
 goldenkey.org	05a9bb9e
@@ -92810,6 +92808,7 @@ hackettpublishing.com	da39a3ee
 hackneywildbook.myshopify.com	a9af6443
 hacknite.myshopify.com	a9af6443
 hacksslackshealthcare.com	bb34c1bd
+hacku.com	da39a3ee
 hacoupian.net	cd3f9b8d
 hadakamugi.myshopify.com	a9af6443
 hadara.biz	37007769
@@ -112751,7 +112750,6 @@ maemioficial.com	05a9bb9e
 maenovels.myshopify.com	a9af6443
 maenwatches.com	a7746365
 maerkbare.com	37007769
-maeroseboutique.com	8b50d914
 maersk.com	42aef171
 maes-gifts-and-parties.myshopify.com	a9af6443
 maestragiulia.net	05a9bb9e
@@ -120758,7 +120756,6 @@ mymindseye.com	fc552df4
 mymm.store	bb34c1bd
 mymo.it	a7746365
 mymodish.myshopify.com	a9af6443
-mymomandme.co.za	da39a3ee
 mymomishere.myshopify.com	a9af6443
 mymonthlymerch.myshopify.com	a9af6443
 mymoongarden.co.uk	bb34c1bd

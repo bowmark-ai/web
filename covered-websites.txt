@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 168,364 sites, generated 2026-12-13.
+# Every website Bowmark covers: 168,361 sites, generated 2026-12-13.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -60716,7 +60716,6 @@ byhuman-design.myshopify.com	By Human Design	10
 byic.com	byic.com	22
 byilona.co.uk	By Ilona	6
 byinone.com	BYINONE	6
-byinsomnia.com	byinsomnia.com	14
 byinviteonly.shop	By Invite Only	26
 byjames.myshopify.com	byJAMES	10
 byjasco.com	Jasco	22
@@ -87618,7 +87617,6 @@ goldenglitter.in	goldenglitter.in	14
 goldengrip.com	GoldenGrip	22
 goldenhandjewellery.ca	Golden Hand Jewellery	6
 goldenhomee.myshopify.com	GT Curtains	10
-goldenhomeoh.com	goldenhomeoh.com	16
 goldenhourgiftco.com	Golden Hour Gift Co	24
 goldenhourventures.co	Golden Hour Ventures	6
 goldenkey.org	Goldenkey	4
@@ -89793,6 +89791,7 @@ hackettpublishing.com	hackettpublishing.com	1
 hackneywildbook.myshopify.com	e5bakehouse	10
 hacknite.myshopify.com	Hacknite	10
 hacksslackshealthcare.com	Hacks And Slacks Healthcare	6
+hacku.com	hacku.com	10
 hacoupian.net	hacoupian.net	6
 hadakamugi.myshopify.com	讃岐はだか麦本舗	10
 hadara.biz	hadara.biz	16
@@ -109734,7 +109733,6 @@ maemioficial.com	Maemioficial	4
 maenovels.myshopify.com	MAE Novels	10
 maenwatches.com	MAEN Watches	22
 maerkbare.com	maerkbare.com	16
-maeroseboutique.com	maeroseboutique.com	14
 maersk.com	Maersk	1
 maes-gifts-and-parties.myshopify.com	Maes Gifts and Parties	10
 maestragiulia.net	Maestragiulia	4
@@ -117741,7 +117739,6 @@ mymindseye.com	My Mind's Eye Paper Goods	22
 mymm.store	MYMM® Store CA	6
 mymo.it	My Mō Gioielli	22
 mymodish.myshopify.com	mymodish	10
-mymomandme.co.za	mymomandme.co.za	14
 mymomishere.myshopify.com	My Mom Is Here	10
 mymonthlymerch.myshopify.com	My Monthly Merch	10
 mymoongarden.co.uk	My Moon Garden	6
