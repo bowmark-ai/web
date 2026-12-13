@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 168,848 sites, generated 2026-12-12.
+# Every website Bowmark covers: 168,854 sites, generated 2026-12-12.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -62532,6 +62532,7 @@ carrollsirishgifts.com	Carrolls Irish Gifts	22
 carrosdefoc.myshopify.com	Carros de Foc	10
 carrot-sun-tan-accelerators.myshopify.com	Carrot Sun® Tan Accelerators	10
 carrothcp.com	Carrot HCP - Dental Instrument Store	6
+carrotquest.io	carrotquest.io	51
 carrotstudio.com.vn	Carrotstudio	4
 carrx-distribution.com	CarrX	6
 carry-kismet.myshopify.com	CARRY KISMET	10
@@ -68556,6 +68557,7 @@ creaturecaster.myshopify.com	Creature Caster	10
 creciendo.com	creciendo.com	8
 crecipr.gov.br	CRECI-PR — Conselho Regional de Corretores de Imóveis do Paraná	2
 credeoils.com	Credé Natural Oils	6
+credible.com	credible.com	1
 credible.com.bd	Credible BD	6
 credibly.com	Credibly business-financing application	2
 creditcards.com	CreditCards.com	2
@@ -87065,6 +87067,7 @@ glamira.lt	glamira.lt	1
 glamira.nl	glamira.nl	1
 glamira.no	glamira.no	1
 glamira.se	glamira.se	1
+glamira.si	glamira.si	1
 glamiscoffee.myshopify.com	Glamis Coffee	10
 glamit.pk	Glam It	6
 glamknot.myshopify.com	Glamknot	8
@@ -95546,7 +95549,6 @@ im-print-services.myshopify.com	IM Print Services	10
 im-real-ice-cream.myshopify.com	i'm real ice cream	10
 im19nc-iq.myshopify.com	BIRUTE STUDIO	10
 im6wms-ay.myshopify.com	Offside Apparel	10
-im8health.com	im8health.com	14
 ima-usa.com	International Military Antiques	22
 ima.org.au	Institute of Modern Art	6
 imaanshopofficial.myshopify.com	IMAAN Shop	10
@@ -101127,6 +101129,7 @@ karunlife.cl	karunlife	22
 karupdesign.com	Karup	22
 karuppaiahsculptures.com	Karuppaiah Sculptures	6
 karuvadukadai.com	Thoothukudi Karuvaadu Kadai	22
+karwansaraypublishers.com	karwansaraypublishers.com	14
 kasalihair.myshopify.com	Kasali Hair Co.	10
 kasaustralia.com.au	KAS Australia	24
 kasbo-shop-official.myshopify.com	Kasbo Merch Shop	10
@@ -101542,7 +101545,7 @@ kegandesignjewelry.com	Custom & Personalized Jewelry: Unique Designs Crafted Jus
 kegland.com.au	KegLand	22
 kegland.eu	kegland.eu	14
 kegley-creative.myshopify.com	Kegley Creative	10
-kegnbottle.com	Keg N Bottle	9
+kegnbottle.com	Keg N Bottle	24
 kegnbottleglenview.myshopify.com	Keg N Bottle - Chicago	10
 kegs-on-legs.myshopify.com	Kegs on Legs	10
 kegtag.com	KegTag.com	10
@@ -102471,7 +102474,7 @@ kingsleylockwoodliterarybooks.myshopify.com	Kingsley Lockwood Literary	10
 kingsleynorth.com	kingsleynorth.com	14
 kingsleyplastics.co.uk	Kingsley Plastics	6
 kingsloot.com	kingsloot.com	14
-kingsofindigo.com	Kings Of Indigo	24
+kingsofindigo.com	Kings Of Indigo	9
 kingsolomonseals.com	King Solomon Wisdom™	6
 kingspapools.com.au	King Spa Pools	6
 kingspider.co	SP5DER	24
@@ -105539,7 +105542,6 @@ leatherbooks.info	Custom Leather Books by Marcia Engeltjes	6
 leatherbracelets.com.au	Leather Bracelets Australia	6
 leathercult.com	LeatherCult	22
 leatherforpets.com	leatherforpets	6
-leathergallery.co.za	leathergallery.co.za	14
 leatherhubonline.com	Leather Hub Online	6
 leatherimage.co.nz	Leather Image	6
 leatherique-restoration-products.myshopify.com	Leatherique LLC	10
@@ -108050,6 +108052,7 @@ lokalhelsinki.com	LOKAL	6
 lokalize-2.myshopify.com	Lokalize	8
 lokalshirt.myshopify.com	Lokal Shirt	10
 lokalsportfan.de	Lokalsportfan.de	10
+lokar.com	lokar.com	1
 lokaway.myshopify.com	Lokaway & HuntPro Spare Parts	10
 lokdoktor.myshopify.com	Lokdoktor	10
 lokensminiatures.com	Loken's Miniatures	6
@@ -112209,6 +112212,7 @@ maya-mcqueen.myshopify.com	Maya Melbourne	10
 mayabi.in	Mayabi	6
 mayabyshrus.com	Maya by Shrus	22
 mayadasht.com	مایادشت	6
+mayader.sa	mayader.sa	10
 mayafreya.dk	Maya Freya	22
 mayafreya.se	mayafreya.se	14
 mayahenrys.co.uk	Maya & Henry's UK	22
@@ -116163,7 +116167,6 @@ morenutrition.ch	More Nutrition	22
 morenutrition.de	morenutrition.de	14
 morenzio.com	Morenzio	22
 moreporksnewzealand.com	Moreporks New Zealand	6
-morepowertuning.com	morepowertuning.com	14
 moreprettythings.co.uk	MORE PRETTY THINGS	6
 moresca-clothing-costume.myshopify.com	Moresca Clothing & Costume	10
 moreshopping.com	MoreShopping	22
@@ -121763,7 +121766,6 @@ nursejawn.myshopify.com	nursejawn	10
 nurseology.myshopify.com	Nurseology	10
 nursery-plants.com	Nursery Plants Bangkok	6
 nurserydirect.com.mt	Nursery Direct	6
-nurserylive.com	nurserylive.com	14
 nurserymen.com	Nurserymen.Com	10
 nurserynisarga.in	Nursery Nisarga	6
 nurseryplant.net	Nursery Plant - #1 Best Plant Nursery in USA	6
@@ -122300,7 +122302,7 @@ octoball-game.myshopify.com	OctoBall Game	10
 october-house.myshopify.com	October House Fiber Arts	10
 october.es	october.es	14
 octoberjoe.myshopify.com	October Joe	10
-octobersveryown.com	October's Very Own	24
+octobersveryown.com	October's Very Own	9
 octoclassic.com	Octoclassic	4
 octogen.my	Octogen	6
 octogrip-golf.myshopify.com	Octogrip Ltd	10
@@ -122727,6 +122729,7 @@ oksolar.asia	Oksolar	4
 oktoberfestzinzinnati.myshopify.com	Oktoberfest Zinzinnati	10
 oktruckpart.com	Oktruckpart	4
 oktypes.myshopify.com	Oktypes	10
+okumafishingusa.com	okumafishingusa.com	14
 okuracookware.com	Okura Cookware	22
 okvac.ca	OK Vacuums & Alarms	6
 ola-health.com	OlaHealth	6
@@ -123087,6 +123090,7 @@ omoft.myshopify.com	OMOFT	10
 omomama.ph	OMOMAMA	6
 omomuki.myshopify.com	趣着物-趣通信公式ネット通販	10
 omorfi.com.au	Omorfi Active Skin Care	6
+omr.com	omr.com	1
 omre.co	omre US	22
 omronbrandshop.com	omronbrandshop.com	1
 oms.ltd	Ocean Marine Systems	6
@@ -125008,6 +125012,7 @@ packwhole.com	PackWhole	6
 paco.ie	Paco	22
 pacomartinez.com	PACOMARTINEZ	24
 paconcept.com.br	paconcept.com.br	8
+pacoperfumerias.co.uk	pacoperfumerias.co.uk	1
 pacpanthers.myshopify.com	pacpanthers	10
 pacsafe.com	Pacsafe – Official North America Store	22
 pact-collective.myshopify.com	Pact Collective	10
@@ -127260,7 +127265,7 @@ peters-antiques-sarl.myshopify.com	Haller Treasure Chest	10
 peters-badminton-shop.myshopify.com	Peters Badminton Shop	10
 petersen.org	Petersen Automotive Museum	24
 petershams.com	Petershams Millinery Supplies	22
-peterthomasroth.com	peterthomasroth.com	14
+peterthomasroth.com	peterthomasroth.com	1
 petes-candy-store.myshopify.com	Pete's Candy Store	10
 petes-souvenir-store.myshopify.com	Petes Souvenir Store	10
 petesgolfcarts.com	Error 403 Forbidden	6
@@ -130057,6 +130062,7 @@ pressfire.com	pressfire.com	10
 pressingwebshop.com	pressingwebshop.com	16
 presslayouts.com	Presslayouts	4
 pressoncreations.myshopify.com	Press On Creations	10
+presstelegram.com	presstelegram.com	1
 pressureequipmentsales.com	Pressure Equipment Sales LLC	6
 pressurewashersupply.com	pressurewashersupply.com	14
 pressurezone.shop	cali weed cali packs	6
@@ -145528,7 +145534,6 @@ spartanmosquito.myshopify.com	SpartanMosquito	10
 spartanschoolsupplies.myshopify.com	Spartan School World	10
 spartanunderwear.myshopify.com	HAVN	10
 spartina449.com	spartina449.com	16
-spartoo.be	spartoo.be	3
 spartoo.cn	spartoo.cn	3
 spartoo.co.uk	spartoo.co.uk	3
 spartoo.com	spartoo.com	3
@@ -146034,7 +146039,6 @@ sports-sensing.myshopify.com	SPORTS SENSING オンラインショップ	10
 sports-specific-tshirts-llc.myshopify.com	Sports Specific Tshirts, LLC	10
 sports-supplies-lutterworth.myshopify.com	Sports Supplies Lutterworth	10
 sports365.co.za	Sports 365	6
-sportsa.co.za	sportsa.co.za	16
 sportsacademy.us	sportsacademy.us	16
 sportsaddresslists.com	Sports Address Lists	6
 sportsandgames.co.tt	Sports & Games	6
@@ -146068,7 +146072,7 @@ sportsposterwarehouse.com	Sports Poster Warehouse	22
 sportspower.com.au	SportsPower Australia	22
 sportsresearch.com	Sportsresearch	8
 sportsroad-eshop.myshopify.com	體路eShop	10
-sportstech.de	Sportstech	9
+sportstech.de	Sportstech	24
 sportstop.com	SportStop.com	22
 sportstrategies.com	Sportstrategies	4
 sportstreasures.com	sportstreasures.com	14
@@ -156183,7 +156187,7 @@ tmjeu7-gy.myshopify.com	Gracefully Nested Merch	10
 tmlewin.co.uk	tmlewin.co.uk	16
 tmmedia.in	TM Media	6
 tmpk-store.myshopify.com	TMPK Store	10
-tmraudio.com	The Music Room	9
+tmraudio.com	The Music Room	22
 tmrbh1-an.myshopify.com	Huffman's Sauces	10
 tmrwtday.myshopify.com	Dream Camp	10
 tms-llc.myshopify.com	TMS LLC	10
@@ -158483,7 +158487,7 @@ turkan-kolonyalari.myshopify.com	Türkan	10
 turkeysforthetriangle.myshopify.com	Turkeys for the Triangle	10
 turkishalibazaar.com	Turkish Ali Bazaar	6
 turkishbuys.myshopify.com	Turkish Finds	10
-turkishsouq.com	Turkish Souq	9
+turkishsouq.com	Turkish Souq	22
 turknatural.com	Turk Natural Bitkisel Ürünler	6
 turks-head-coffee.myshopify.com	Lamont Coffee | Turk's Head Coffee	10
 turmerry.com	turmerry.com	1
@@ -158613,6 +158617,7 @@ tvtimemachine.myshopify.com	TV Time Machine	10
 tvwikilnk.org	tvwikilnk.org	10
 tvwikilnk1.org	tvwikilnk1.org	10
 tvwikilnk4.org	tvwikilnk4.org	10
+tvwikilnk5.org	tvwikilnk5.org	10
 tvxi0i-m1.myshopify.com	Woodstorming	10
 tvzoneuk.com	tvzoneuk.com	10
 tw-hoda.com	tw-hoda.com	14
@@ -159592,7 +159597,7 @@ united-arrows-global.com	UNITED ARROWS GLOBAL ONLINE	22
 united-flags-and-flagstaffs.myshopify.com	United Flags And Flagstaffs	10
 united-home-mediacal.myshopify.com	United Home Medical	8
 united-rides.com	United Rides	6
-united-states-flag.com	United States Flag Store	22
+united-states-flag.com	United States Flag Store	9
 united-steel-workers-usw-local-1944.myshopify.com	United Steel Workers (USW) Local 1944	10
 united-vintage.com	united-vintage.com	14
 united-way-winnipeg.myshopify.com	United Way Winnipeg	10
@@ -163971,7 +163976,7 @@ weaved-hair-extension-co.myshopify.com	Weaved Hair Extension Co	10
 weaveinindia.myshopify.com	WeaveinIndia	10
 weavekala.com	weavekala.com	14
 weaverbirds.ug	Weaverbirds	6
-weavergreen.com	Weaver Green	24
+weavergreen.com	Weaver Green	9
 weaverleathersupply.com	Weaver Leather Supply	26
 weaversloft.myshopify.com	WeaversLoft	10
 weaversofireland.com	Weavers of Ireland	22
@@ -167365,6 +167370,7 @@ yeule.myshopify.com	yeule shop	10
 yewaik.com	yewaik.com	14
 yeyo-tequila.myshopify.com	Yeyo	10
 yezzspareparts.myshopify.com	YEZZ	10
+yfantidis.gr	yfantidis.gr	1
 yfdecor.com	YF Decor	6
 yfood.com	yfood.com	14
 yg-mobilephone-shop.myshopify.com	YG Mobilephone Shop	10

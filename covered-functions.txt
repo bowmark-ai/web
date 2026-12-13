@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 168,848 sites, generated 2026-12-12.
+# Every website Bowmark covers and the functions it has: 168,854 sites, generated 2026-12-12.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -65542,6 +65542,7 @@ carrollsirishgifts.com	a7746365
 carrosdefoc.myshopify.com	a9af6443
 carrot-sun-tan-accelerators.myshopify.com	a9af6443
 carrothcp.com	bb34c1bd
+carrotquest.io	da39a3ee
 carrotstudio.com.vn	05a9bb9e
 carrx-distribution.com	bb34c1bd
 carry-kismet.myshopify.com	a9af6443
@@ -71566,6 +71567,7 @@ creaturecaster.myshopify.com	a9af6443
 creciendo.com	794b8973
 crecipr.gov.br	958fcd60
 credeoils.com	bb34c1bd
+credible.com	da39a3ee
 credible.com.bd	bb34c1bd
 credibly.com	73b2bcf2
 creditcards.com	478c7c59
@@ -90075,6 +90077,7 @@ glamira.lt	da39a3ee
 glamira.nl	da39a3ee
 glamira.no	da39a3ee
 glamira.se	da39a3ee
+glamira.si	da39a3ee
 glamiscoffee.myshopify.com	a9af6443
 glamit.pk	bb34c1bd
 glamknot.myshopify.com	61e64875
@@ -98556,7 +98559,6 @@ im-print-services.myshopify.com	a9af6443
 im-real-ice-cream.myshopify.com	a9af6443
 im19nc-iq.myshopify.com	a9af6443
 im6wms-ay.myshopify.com	a9af6443
-im8health.com	4479a458
 ima-usa.com	a7746365
 ima.org.au	bb34c1bd
 imaanshopofficial.myshopify.com	a9af6443
@@ -104137,6 +104139,7 @@ karunlife.cl	fc552df4
 karupdesign.com	a7746365
 karuppaiahsculptures.com	bb34c1bd
 karuvadukadai.com	a7746365
+karwansaraypublishers.com	4479a458
 kasalihair.myshopify.com	a9af6443
 kasaustralia.com.au	61e64875
 kasbo-shop-official.myshopify.com	a9af6443
@@ -108549,7 +108552,6 @@ leatherbooks.info	bb34c1bd
 leatherbracelets.com.au	bb34c1bd
 leathercult.com	a7746365
 leatherforpets.com	bb34c1bd
-leathergallery.co.za	da39a3ee
 leatherhubonline.com	bb34c1bd
 leatherimage.co.nz	bb34c1bd
 leatherique-restoration-products.myshopify.com	a9af6443
@@ -111060,6 +111062,7 @@ lokalhelsinki.com	bb34c1bd
 lokalize-2.myshopify.com	61e64875
 lokalshirt.myshopify.com	a9af6443
 lokalsportfan.de	a9af6443
+lokar.com	da39a3ee
 lokaway.myshopify.com	a9af6443
 lokdoktor.myshopify.com	a9af6443
 lokensminiatures.com	bb34c1bd
@@ -115219,6 +115222,7 @@ maya-mcqueen.myshopify.com	a9af6443
 mayabi.in	bb34c1bd
 mayabyshrus.com	61e64875
 mayadasht.com	bb34c1bd
+mayader.sa	da39a3ee
 mayafreya.dk	61e64875
 mayafreya.se	da39a3ee
 mayahenrys.co.uk	61e64875
@@ -119173,7 +119177,6 @@ morenutrition.ch	61e64875
 morenutrition.de	8b50d914
 morenzio.com	a7746365
 moreporksnewzealand.com	bb34c1bd
-morepowertuning.com	4479a458
 moreprettythings.co.uk	bb34c1bd
 moresca-clothing-costume.myshopify.com	a9af6443
 moreshopping.com	61e64875
@@ -124773,7 +124776,6 @@ nursejawn.myshopify.com	a9af6443
 nurseology.myshopify.com	a9af6443
 nursery-plants.com	bb34c1bd
 nurserydirect.com.mt	bb34c1bd
-nurserylive.com	4479a458
 nurserymen.com	a9af6443
 nurserynisarga.in	bb34c1bd
 nurseryplant.net	bb34c1bd
@@ -125737,6 +125739,7 @@ oksolar.asia	05a9bb9e
 oktoberfestzinzinnati.myshopify.com	a9af6443
 oktruckpart.com	05a9bb9e
 oktypes.myshopify.com	a9af6443
+okumafishingusa.com	da39a3ee
 okuracookware.com	a7746365
 okvac.ca	bb34c1bd
 ola-health.com	bb34c1bd
@@ -126097,6 +126100,7 @@ omoft.myshopify.com	a9af6443
 omomama.ph	bb34c1bd
 omomuki.myshopify.com	a9af6443
 omorfi.com.au	bb34c1bd
+omr.com	da39a3ee
 omre.co	a7746365
 omronbrandshop.com	da39a3ee
 oms.ltd	bb34c1bd
@@ -128018,6 +128022,7 @@ packwhole.com	bb34c1bd
 paco.ie	61e64875
 pacomartinez.com	fc552df4
 paconcept.com.br	794b8973
+pacoperfumerias.co.uk	da39a3ee
 pacpanthers.myshopify.com	a9af6443
 pacsafe.com	a7746365
 pact-collective.myshopify.com	a9af6443
@@ -133067,6 +133072,7 @@ pressfire.com	da39a3ee
 pressingwebshop.com	da39a3ee
 presslayouts.com	05a9bb9e
 pressoncreations.myshopify.com	a9af6443
+presstelegram.com	da39a3ee
 pressureequipmentsales.com	bb34c1bd
 pressurewashersupply.com	4479a458
 pressurezone.shop	bb34c1bd
@@ -148538,7 +148544,6 @@ spartanmosquito.myshopify.com	a9af6443
 spartanschoolsupplies.myshopify.com	a9af6443
 spartanunderwear.myshopify.com	a9af6443
 spartina449.com	37007769
-spartoo.be	3fef4aaa
 spartoo.cn	3fef4aaa
 spartoo.co.uk	3fef4aaa
 spartoo.com	3fef4aaa
@@ -149044,7 +149049,6 @@ sports-sensing.myshopify.com	a9af6443
 sports-specific-tshirts-llc.myshopify.com	a9af6443
 sports-supplies-lutterworth.myshopify.com	a9af6443
 sports365.co.za	bb34c1bd
-sportsa.co.za	da39a3ee
 sportsacademy.us	da39a3ee
 sportsaddresslists.com	bb34c1bd
 sportsandgames.co.tt	bb34c1bd
@@ -161623,6 +161627,7 @@ tvtimemachine.myshopify.com	a9af6443
 tvwikilnk.org	685e74a3
 tvwikilnk1.org	685e74a3
 tvwikilnk4.org	da39a3ee
+tvwikilnk5.org	da39a3ee
 tvxi0i-m1.myshopify.com	a9af6443
 tvzoneuk.com	685e74a3
 tw-hoda.com	da39a3ee
@@ -170375,6 +170380,7 @@ yeule.myshopify.com	a9af6443
 yewaik.com	da39a3ee
 yeyo-tequila.myshopify.com	a9af6443
 yezzspareparts.myshopify.com	a9af6443
+yfantidis.gr	da39a3ee
 yfdecor.com	bb34c1bd
 yfood.com	4479a458
 yg-mobilephone-shop.myshopify.com	a9af6443
