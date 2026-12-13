@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 168,360 sites, generated 2026-12-13.
+# Every website Bowmark covers: 168,364 sites, generated 2026-12-13.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -73871,6 +73871,7 @@ doveonline.com	doveonline.com	1
 doveriver.myshopify.com	Pure Peony	10
 doverjewelry.com	Dover Jewelry & Diamonds	24
 doveroc.myshopify.com	DoveRoc	10
+doverpublications.com	doverpublications.com	1
 doversaddlery.com	Dover Saddlery	22
 dovetailsfurniture.com	Dovetails Furniture	6
 dowcomarine.com	dowcomarine.com	1
@@ -85762,6 +85763,7 @@ gemfury.com	gemfury.com	3
 gemhomeaccesories.com	GEM HOME	22
 gemhousestudio.myshopify.com	GemHouse Studio	10
 geminfinity.myshopify.com	GEMINFINITY Private Collections	10
+geminfo.app	geminfo.app	28
 gemini-fashion-03.myshopify.com	Gemini Fashion 03	10
 gemini-products.myshopify.com	Gemini Marine Products	10
 gemini-syndrome.myshopify.com	Gemini Syndrome	10
@@ -104794,6 +104796,7 @@ latiendadelasgorras.com	latiendadelasgorras.com	16
 latigo-lights.myshopify.com	Alchemy Lights, LLC	10
 latimes.com	Los Angeles Times	24
 latin-accents.com	Traditional Artisan Tiles - Latin Accents	6
+latina.fr	latina.fr	1
 latinfinance.com	Latinfinance	4
 latinflores.com	latinflores.com	14
 latinlock-checkout.myshopify.com	LatinLock Checkout	8
@@ -156384,6 +156387,7 @@ totalcontacts.com.au	Total Contacts	6
 totalcyber.com	Total Cyber Academy!	6
 totaldiabetessupply.com	totaldiabetessupply.com	14
 totaldiy.ie	TotalDIY	6
+totalfishing.ro	totalfishing.ro	1
 totalgpl.com	Total GPL	6
 totalherramientas.com	totalherramientas.com	14
 totalifytechstore.myshopify.com	Totalify (Digital & Tech Essentials)	10

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 168,360 sites, generated 2026-12-13.
+# Every website Bowmark covers and the functions it has: 168,364 sites, generated 2026-12-13.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -2626,6 +2626,7 @@
 = dd9abb4d get_article#d50b97d1 get_championship#b8e0d6a9 get_latest_news#2140904d get_match#bf6fea71 get_matches#673ea998 get_player#25958cef get_player_news#16224bd5 get_scorers#642bd328 get_standings#b8e0d6a9 get_team#415013ba get_team_news#d98ef4a1 search_entities#a07a4c09 search_filgoal#4f07a943
 = ddce6deb get_pack#59f56786 get_sample#ec9a0131 list_filters#99a82ecf search_packs#3734e61b search_samples#cffc4058
 = dde6e30e build_basket#2b29a37b getProduct get_product#1267dfa2 listCategories listProducts lookup_catalog#7572c325 plan_party#525109c0 searchProducts search_catalog#bb622112
+= ddf1f6db create_my_appointment#138219b4 create_my_news_post#70838a24 get_account_appointments#f0887d8a get_account_booking#d9a43f45 get_account_campaign#6155f5af get_account_custom_page#86e0de4f get_account_messages#98ece582 get_business_details#0aae454e get_document_text#a8d6a5b6 get_events#2cfd95b7 get_firmenbuch#1514b9c8 get_my_ai_analytics#f5a215a5 get_news#b01fa6c7 get_polls#1b17ebfd get_portal_info#c9c9ce25 get_region_overview#78280722 get_weather#576f71b3 list_my_accounts#c9c9ce25 list_my_inquiries_and_bookings#8c1f4115 prepare_appointment_request#9ceb9623 prepare_contact_inquiry#8272c288 prepare_issue_report#7f7e63e7 prepare_timeslot_booking#60270c3c query_poi_route#f6849b8a search_businesses#56f307ca search_regions#73734aec update_my_opening_hours#13b35a7b update_my_profile_info#86fca7b4
 = ddf6a7d7 describe_instrument#066c2dd3 describe_tool#af61bd9f find_obligations#212932bb list_instruments#6dcee4e9 list_property_types#a6449078 list_standards#6f71ca7d resolve_standard#2abdbcf0 search_tools#3007be41
 = de009ff1 ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getConfigurator get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listFrameStyles lookup_catalog#1b7541e7 lookup_locations#bcfc1803 priceConfiguration search_catalog#00f04bbe search_locations#461c84b1 update_cart#e19c1555 update_checkout#7c15eb83
 = de0573b6 best_cards_to_grade#c26621d2 get_card_prices#8cbe2ab3 get_price_history#c3582dea get_set_cards#c0d80ccf grading_roi#17773411 liquid_movers#cd4fdcfa list_sets#0d76f221 search_cards#3b562d6b trending_cards#e650bea2
@@ -76887,6 +76888,7 @@ doveonline.com	da39a3ee
 doveriver.myshopify.com	a9af6443
 doverjewelry.com	61e64875
 doveroc.myshopify.com	a9af6443
+doverpublications.com	da39a3ee
 doversaddlery.com	fc552df4
 dovetailsfurniture.com	bb34c1bd
 dowcomarine.com	da39a3ee
@@ -88778,6 +88780,7 @@ gemfury.com	da39a3ee
 gemhomeaccesories.com	a7746365
 gemhousestudio.myshopify.com	a9af6443
 geminfinity.myshopify.com	a9af6443
+geminfo.app	ddf1f6db
 gemini-fashion-03.myshopify.com	a9af6443
 gemini-products.myshopify.com	a9af6443
 gemini-syndrome.myshopify.com	a9af6443
@@ -107810,6 +107813,7 @@ latiendadelasgorras.com	da39a3ee
 latigo-lights.myshopify.com	a9af6443
 latimes.com	6dd9af48
 latin-accents.com	bb34c1bd
+latina.fr	da39a3ee
 latinfinance.com	05a9bb9e
 latinflores.com	da39a3ee
 latinlock-checkout.myshopify.com	61e64875
@@ -159400,6 +159404,7 @@ totalcontacts.com.au	bb34c1bd
 totalcyber.com	bb34c1bd
 totaldiabetessupply.com	da39a3ee
 totaldiy.ie	bb34c1bd
+totalfishing.ro	da39a3ee
 totalgpl.com	bb34c1bd
 totalherramientas.com	da39a3ee
 totalifytechstore.myshopify.com	a9af6443
