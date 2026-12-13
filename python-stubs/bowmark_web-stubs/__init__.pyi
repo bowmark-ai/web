@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e220a8a53baf11374e437e23838cfcc07c15e24ee9b5201c73f65dcd609efbc6
+# Manifest version: fd9b745e488e7b7e88929210862bfaade378a9a7f1414bcf86ec3cc2fad50298
 # 104 capabilities, 1161 providers, 7302 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -7280,11 +7280,13 @@ class Prv_alibaba_alibabaConversation_Out_counterpart_Out(TypedDict):
 class Prv_alibaba_alibabaGetThreadArgs_In(TypedDict):
     conversationId: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_alibaba_alibabaThread_Out(TypedDict):
     conversationId: str
     messages: list[Prv_alibaba_alibabaMessage_Out]
     hasEarlier: bool
+    coverage: Prv_alibaba_ListCoverage_Out
     warnings: list[str]
 
 Prv_alibaba_alibabaMessage_Out = TypedDict(
@@ -7316,6 +7318,14 @@ class Prv_alibaba_alibabaAttachmentRef_Out(TypedDict):
 
 class Prv_alibaba_alibabaMessage_Out_products_item_Out(TypedDict):
     productId: str
+
+class Prv_alibaba_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_alibaba_alibabaGetAttachmentArgs_In(TypedDict):
     conversationId: str
@@ -14226,11 +14236,13 @@ class Prv_bing_searchWebBrowser_args_In(TypedDict):
 class Prv_bing_searchNews_args_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_bing_BingNewsSearchResult_Out(TypedDict):
     query: str
     results: list[Prv_bing_BingNewsResult_Out]
     warnings: list[str]
+    coverage: Prv_bing_ListCoverage_Out
 
 class Prv_bing_BingNewsResult_Out(TypedDict):
     source: Literal["bing"]
@@ -14241,6 +14253,14 @@ class Prv_bing_BingNewsResult_Out(TypedDict):
     published: str | None
     publisher: str | None
     imageUrl: str | None
+
+class Prv_bing_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_bing_searchImages_args_In(TypedDict):
     query: str
@@ -89234,6 +89254,7 @@ Prv_skyscanner_SkyscannerSearchArgs_In = TypedDict(
     "adults": NotRequired[float],
     "cabin": NotRequired[Literal["economy"] | Literal["premium"] | Literal["business"] | Literal["first"]],
     "limit": NotRequired[float],
+    "after": NotRequired[str],
     },
 )
 
@@ -89241,6 +89262,7 @@ class Prv_skyscanner_SkyscannerSearchResult_Out(TypedDict):
     status: Literal["complete"] | Literal["incomplete"]
     url: str
     flights: list[Prv_skyscanner_SkyscannerFlight_Out]
+    coverage: Prv_skyscanner_ListCoverage_Out
 
 class Prv_skyscanner_SkyscannerFlight_Out(TypedDict):
     id: str
@@ -89263,6 +89285,14 @@ class Prv_skyscanner_SkyscannerLeg_Out(TypedDict):
     stops: float
     airlines: list[str]
     flightNumbers: list[str]
+
+class Prv_skyscanner_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_slack_SlackPricing_Out(TypedDict):
     url: str
@@ -119175,8 +119205,10 @@ class Prv_alibaba(Protocol):
         """
 
     async def getThread(self, args: Prv_alibaba_alibabaGetThreadArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaThread_Out:
-        """Every message of one supplier conversation, oldest first, back to the first message:
-        sender (me/them), time, text and attachments. Pauses for sign-in when needed.
+        """The messages of one supplier conversation, oldest first: sender (me/them), time, text
+        and attachments. Returns the newest `limit` (default 1000); `coverage` says whether that
+        reaches the first message, and `coverage.nextCursor` passed back as `after` (same
+        conversationId) reads the ones before them. Pauses for sign-in when needed.
         """
 
     async def getAttachment(self, args: Prv_alibaba_alibabaGetAttachmentArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaSavedAttachment_Out:
@@ -122666,7 +122698,10 @@ class Prv_bing(Protocol):
         this rather than searchWeb when the question is 'what happened' — the web feed's dates
         are Bing's crawl stamps, this feed's are the story's. Keep each query to 2–3 words:
         OR-joined and more-than-three-term queries return an empty feed and are warned as
-        unsupported, so split them into separate calls rather than retrying.
+        unsupported, so split them into separate calls rather than retrying. The first page is
+        Bing's news feed (about 10 stories); `coverage.nextCursor` passed back as `after` reads
+        on through Bing News' own scroll, leaving out stories already returned. Rows past the
+        first page carry `published: null` (the scroll shows only a relative age).
         """
 
     async def searchImages(self, args: Prv_bing_searchImages_args_In, /) -> Prv_bing_BingImageSearchResult_Out:
@@ -159333,8 +159368,11 @@ class Prv_skyscanner(Protocol):
         """Runs Skyscanner's flight search for a route and date, today or later (round trip when
         `return` is given) and returns its itineraries cheapest first, each with price in USD,
         airlines, stops and every leg's times and flight numbers. Codes are IATA airport or city
-        codes ("JFK", "LHR", "NYCA"). Takes about 30-60 s: the site's bot check is cleared in a
-        real browser first.
+        codes ("JFK", "LHR", "NYCA"). PAGED: `coverage` says how much of the itinerary list the
+        answer is, and `coverage.nextCursor` passed back as `after` (same route, dates,
+        travellers and cabin) runs the search again for the next cheapest flights not yet
+        returned; null at the end. Takes about 30-60 s per call: the site's bot check is cleared
+        in a real browser first.
         """
 
 class Prv_slack(Protocol):

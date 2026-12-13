@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: e220a8a53baf11374e437e23838cfcc07c15e24ee9b5201c73f65dcd609efbc6
+// Manifest version: fd9b745e488e7b7e88929210862bfaade378a9a7f1414bcf86ec3cc2fad50298
 // 104 capabilities, 1161 providers, 7330 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -11817,6 +11817,9 @@ interface alibabaThread {
   conversationId: string;
   messages: alibabaMessage[];
   hasEarlier: boolean;
+  coverage: ListCoverage; // How much of the thread this answer is: the newest `limit` messages; pass
+    // `coverage.nextCursor` back as `after`, with the same conversationId, for the older ones,
+    // null once the first message is in
   warnings: string[];
 }
 
@@ -11854,6 +11857,8 @@ interface alibabaListConversationsArgs {
 interface alibabaGetThreadArgs {
   conversationId: string;
   limit?: number;
+  after?: string; // `coverage.nextCursor` from the previous answer, with the same conversationId: the
+    // messages before that answer
 }
 
 interface alibabaReplyArgs {
@@ -11871,6 +11876,15 @@ interface alibabaGetAttachmentArgs {
   conversationId: string;
   messageId: string;
   index?: number;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -11955,8 +11969,10 @@ interface alibabaGetAttachmentArgs {
     listConversations(args: alibabaListConversationsArgs, opts?: ConnectionOption): Promise<alibabaConversationList>;
 
     /**
-     * Every message of one supplier conversation, oldest first, back to the first message: sender
-     * (me/them), time, text and attachments. Pauses for sign-in when needed.
+     * The messages of one supplier conversation, oldest first: sender (me/them), time, text and
+     * attachments. Returns the newest `limit` (default 1000); `coverage` says whether that reaches
+     * the first message, and `coverage.nextCursor` passed back as `after` (same conversationId)
+     * reads the ones before them. Pauses for sign-in when needed.
      */
     getThread(args: alibabaGetThreadArgs, opts?: ConnectionOption): Promise<alibabaThread>;
 
@@ -22654,6 +22670,7 @@ interface BingNewsSearchResult {
   query: string;
   results: BingNewsResult[];
   warnings: string[];
+  coverage: ListCoverage; // How much of Bing News' list this is. Bing states no count, so `available` is null. Pass `coverage.nextCursor` back as `after` (same query) for the next page, read from Bing News' own scroll; null at the end.
 }
 
 interface BingImageResult {
@@ -22779,6 +22796,15 @@ interface BingSuggestResult {
   warnings: string[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * General web and news search over Bing's index, read off Bing's own RSS output — ten ranked
    * results per query with title, destination URL, snippet and date. Keyless, browserless, ~5 KB
@@ -22838,9 +22864,12 @@ interface BingSuggestResult {
      * than searchWeb when the question is 'what happened' — the web feed's dates are Bing's crawl
      * stamps, this feed's are the story's. Keep each query to 2–3 words: OR-joined and
      * more-than-three-term queries return an empty feed and are warned as unsupported, so split
-     * them into separate calls rather than retrying.
+     * them into separate calls rather than retrying. The first page is Bing's news feed (about 10
+     * stories); `coverage.nextCursor` passed back as `after` reads on through Bing News' own
+     * scroll, leaving out stories already returned. Rows past the first page carry `published:
+     * null` (the scroll shows only a relative age).
      */
-    searchNews(args: {query: string, limit?: number}): Promise<BingNewsSearchResult>;
+    searchNews(args: {query: string, limit?: number, after?: string /* `coverage.nextCursor` from the previous answer for the same query, passed back unchanged */}): Promise<BingNewsSearchResult>;
 
     /**
      * Searches Bing's image index and returns each hit's thumbnail URL, full-size image URL, the
@@ -135230,12 +135259,26 @@ interface SkyscannerSearchArgs {
   adults?: number; // 1-8, default 1
   cabin?: "economy" | "premium" | "business" | "first";
   limit?: number; // rows to return, 1-200, default 50
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged with the same
+    // from, to, depart, return, adults and cabin: the next cheapest flights not yet returned
 }
 
 interface SkyscannerSearchResult {
   status: "complete" | "incomplete"; // whether the site's own poll finished
   url: string;
   flights: SkyscannerFlight[];
+  coverage: ListCoverage; // How much of the itinerary list this page is; `nextCursor` goes back as `after`
+    // for the next page (the search runs again and leaves out flights already returned), null
+    // at the end
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -135247,8 +135290,10 @@ interface SkyscannerSearchResult {
      * Runs Skyscanner's flight search for a route and date, today or later (round trip when
      * `return` is given) and returns its itineraries cheapest first, each with price in USD,
      * airlines, stops and every leg's times and flight numbers. Codes are IATA airport or city
-     * codes ("JFK", "LHR", "NYCA"). Takes about 30-60 s: the site's bot check is cleared in a real
-     * browser first.
+     * codes ("JFK", "LHR", "NYCA"). PAGED: `coverage` says how much of the itinerary list the
+     * answer is, and `coverage.nextCursor` passed back as `after` (same route, dates, travellers
+     * and cabin) runs the search again for the next cheapest flights not yet returned; null at the
+     * end. Takes about 30-60 s per call: the site's bot check is cleared in a real browser first.
      */
     searchFlights(args: SkyscannerSearchArgs): Promise<SkyscannerSearchResult>;
   }
