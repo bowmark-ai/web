@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: add3e96e18e7fdee01af33ce8458987f9afd251c34db29e08c8341a25c2f4fd9
-// 7306 checked, 20 unchecked.
+// Manifest version: a6c232f1ec27b0cdb0ef5f5647b3e8d687b904642ed50ee863e3ace44a54ecc6
+// 7307 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "add3e96e18e7fdee01af33ce8458987f9afd251c34db29e08c8341a25c2f4fd9",
+  "version": "a6c232f1ec27b0cdb0ef5f5647b3e8d687b904642ed50ee863e3ace44a54ecc6",
   "units": {
     "address_validation": {
       "defs": {
@@ -129599,6 +129599,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "PuzzleDashboardArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "days",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "PuzzleIdArgs": {
           "k": "object",
           "props": [
@@ -130212,6 +130224,32 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "getPuzzleDashboard": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PuzzleDashboardArgs"
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "topPlayers": [
           {
             "name": "args",
@@ -130366,49 +130404,50 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getUserPerformance": "fa60806d47cf2468",
-        "getUserActivity": "c8829e69b2a9cf4c",
-        "getCloudEval": "3765c82a2c16e7d8",
-        "exploreMastersOpening": "1342f9b573edcfc2",
-        "getTablebase": "654e54b53ba2c9d6",
-        "listTournaments": "84689d8934f78017",
-        "getTournament": "1147f6b48f42cb3a",
-        "getTournamentResults": "d3be4ed772384039",
-        "searchTeams": "f0b5996298759e65",
-        "listTvChannels": "2f2277f4edf7c89a",
-        "listSimuls": "9e91a1bd7b2f92a5",
-        "listLiveStreamers": "97a4e3fddca9e366",
-        "listTeamTournaments": "da8be2482229b952",
-        "getSwissTournament": "e405e7ca660d9cd7",
-        "getTeam": "1cf116d303b8dc47",
-        "getRandomPuzzle": "341103540fc31fd0",
-        "getPuzzle": "5e8117555c5f4093",
-        "getCurrentGame": "f119241811251447",
-        "getOnlineStatus": "158ffb3c34610769",
-        "getUserRatingHistory": "6b1ad41cc483b6fe",
-        "listUserGames": "5e04fb41af9c4f02",
-        "searchPlayers": "dd06d0e7bf9808f8",
-        "getUser": "7742d7aabcc3e4ee",
-        "getAccount": "3ce1c7d2b0cfbd28",
-        "listUserTeams": "4030aed5c44cf2aa",
-        "listOngoingGames": "954af317f243398d",
-        "topPlayers": "8f62a9d4f985b9d4",
-        "exportGame": "bd7b4da8ebec9366",
-        "getDailyPuzzle": "a1189ab11602277f",
-        "listBroadcasts": "56fdeaade27a352c",
-        "searchBroadcasts": "78ad4abb7444eae9",
-        "getBroadcast": "7bac4ab6b5026263",
-        "exportBroadcastGames": "3f94d7a54a1320f8",
-        "searchFidePlayers": "a5fe7b90a4744765",
-        "getFidePlayer": "41fc11367ee8fcce",
-        "listBroadcastPlayers": "3f519213a5dc82b9",
-        "listTeamMembers": "8b94e8526c4c8d0e",
-        "getTvGame": "32f9e490da111252",
-        "listUserStudies": "3de75052ba2a4e15",
-        "createOpenChallenge": "c3329d636a6cbeb8",
-        "exportStudy": "50bb0b7f8ac4a9ac",
-        "importGame": "92601cb4afc44582",
-        "getCrosstable": "0bd070b67a7a6e67"
+        "getUserPerformance": "cd4774028a26e7d4",
+        "getUserActivity": "218b66459583eedd",
+        "getCloudEval": "ab0599a5f3a24720",
+        "exploreMastersOpening": "5473087fcad3d1c2",
+        "getTablebase": "26896312426e09f1",
+        "listTournaments": "bdaac01d50f20df7",
+        "getTournament": "2a107815ced2e4fe",
+        "getTournamentResults": "a115b4a4abce5b11",
+        "searchTeams": "cbb72a87212d0fcb",
+        "listTvChannels": "23e7b544cf001a64",
+        "listSimuls": "1b1c090c061e9953",
+        "listLiveStreamers": "9458d2cefe5c7907",
+        "listTeamTournaments": "f57eb7f8eec380d1",
+        "getSwissTournament": "798a41679f4ccae1",
+        "getTeam": "72fa182207c83a44",
+        "getRandomPuzzle": "a0a9c445e256167d",
+        "getPuzzle": "21728a34c63bd563",
+        "getCurrentGame": "94dbb838b833c3a3",
+        "getOnlineStatus": "910a949a69b5617e",
+        "getUserRatingHistory": "4b0b0c94da460be9",
+        "listUserGames": "f7dd405e3a186d30",
+        "searchPlayers": "d73cd4154999b32b",
+        "getUser": "b8dc8bcfb20ac390",
+        "getAccount": "500f5f1d7a3cecd2",
+        "listUserTeams": "62c15c58752e1ab5",
+        "listOngoingGames": "abc1e64804bba78e",
+        "getPuzzleDashboard": "673d2b519d40c884",
+        "topPlayers": "7de53757690875f6",
+        "exportGame": "f8afd6326349b4b1",
+        "getDailyPuzzle": "754e1c7716a7fc06",
+        "listBroadcasts": "930cdaa9ce0d680d",
+        "searchBroadcasts": "4d86bb68e3f26e1b",
+        "getBroadcast": "c2ac22d916ebe50d",
+        "exportBroadcastGames": "9bbad555562a9141",
+        "searchFidePlayers": "9c6870d99ad587a5",
+        "getFidePlayer": "b97ef3c11423e8bb",
+        "listBroadcastPlayers": "d89e81a148617589",
+        "listTeamMembers": "aba2291b4718e55d",
+        "getTvGame": "bdace85e78cdfcef",
+        "listUserStudies": "c9fa858683dff924",
+        "createOpenChallenge": "1f4be53c95b50371",
+        "exportStudy": "043f27f1d11860e9",
+        "importGame": "eff8b674aa67d5a6",
+        "getCrosstable": "cf11ea0c44440f72"
       }
     },
     "providers.lime": {

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: add3e96e18e7fdee01af33ce8458987f9afd251c34db29e08c8341a25c2f4fd9
-# 104 capabilities, 1161 providers, 7306 typed functions, 20 refused.
+# Manifest version: a6c232f1ec27b0cdb0ef5f5647b3e8d687b904642ed50ee863e3ace44a54ecc6
+# 104 capabilities, 1161 providers, 7307 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -61041,6 +61041,29 @@ class Prv_lichess_LichessOngoingGame_Out(TypedDict):
     secondsLeft: float | None
     lastMove: str | None
     fen: str | None
+
+class Prv_lichess_PuzzleDashboardArgs_In(TypedDict):
+    days: NotRequired[float]
+
+class Prv_lichess_getPuzzleDashboard_return_Out(TypedDict):
+    dashboard: Prv_lichess_LichessPuzzleDashboard_Out
+
+class Prv_lichess_LichessPuzzleDashboard_Out(TypedDict):
+    days: float
+    played: float
+    firstWins: float
+    replayWins: float
+    averageRating: float | None
+    performance: float | None
+    themes: list[Prv_lichess_LichessPuzzleTheme_Out]
+
+class Prv_lichess_LichessPuzzleTheme_Out(TypedDict):
+    theme: str
+    played: float
+    firstWins: float
+    replayWins: float
+    averageRating: float | None
+    performance: float | None
 
 class Prv_lichess_TopPlayersArgs_In(TypedDict):
     perf: NotRequired[Literal["ultraBullet"] | Literal["bullet"] | Literal["blitz"] | Literal["rapid"] | Literal["classical"] | Literal["chess960"] | Literal["crazyhouse"] | Literal["antichess"] | Literal["atomic"] | Literal["horde"] | Literal["kingOfTheHill"] | Literal["racingKings"] | Literal["threeCheck"]]
@@ -145549,6 +145572,12 @@ class Prv_lichess(Protocol):
         """The games the signed-in caller is playing right now (up to 50), each with id, colour,
         opponent, speed, whose turn it is and time left. Empty when none. Needs the caller's
         sign-in.
+        """
+
+    async def getPuzzleDashboard(self, args: Prv_lichess_PuzzleDashboardArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_lichess_getPuzzleDashboard_return_Out:
+        """The signed-in caller's Lichess puzzle dashboard over the last days (default 30, 1-365):
+        puzzles played, first-try wins, average puzzle rating, and the same per theme, most
+        played first. Needs the caller's sign-in.
         """
 
     async def topPlayers(self, args: Prv_lichess_TopPlayersArgs_In | None = None, /) -> Prv_lichess_topPlayers_return_Out:

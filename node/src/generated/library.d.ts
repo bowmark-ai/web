@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: add3e96e18e7fdee01af33ce8458987f9afd251c34db29e08c8341a25c2f4fd9
-// 104 capabilities, 1161 providers, 7334 typed functions, 20 refused.
+// Manifest version: a6c232f1ec27b0cdb0ef5f5647b3e8d687b904642ed50ee863e3ace44a54ecc6
+// 104 capabilities, 1161 providers, 7335 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -92314,6 +92314,29 @@ interface LichessOngoingGame {
   fen: string | null;
 }
 
+interface PuzzleDashboardArgs {
+  days?: number;
+}
+
+interface LichessPuzzleTheme {
+  theme: string;
+  played: number;
+  firstWins: number;
+  replayWins: number;
+  averageRating: number | null;
+  performance: number | null;
+}
+
+interface LichessPuzzleDashboard {
+  days: number;
+  played: number;
+  firstWins: number;
+  replayWins: number;
+  averageRating: number | null;
+  performance: number | null;
+  themes: LichessPuzzleTheme[];
+}
+
 interface ListUserTeamsArgs {
   username?: string;
 }
@@ -92524,6 +92547,13 @@ interface LichessActivityDay {
      * sign-in.
      */
     listOngoingGames(opts?: ConnectionOption): Promise<{ games: LichessOngoingGame[] }>;
+
+    /**
+     * The signed-in caller's Lichess puzzle dashboard over the last days (default 30, 1-365):
+     * puzzles played, first-try wins, average puzzle rating, and the same per theme, most played
+     * first. Needs the caller's sign-in.
+     */
+    getPuzzleDashboard(args?: PuzzleDashboardArgs, opts?: ConnectionOption): Promise<{ dashboard: LichessPuzzleDashboard }>;
 
     /**
      * The Lichess leaderboard for one time control or variant (default "blitz"), highest rated
