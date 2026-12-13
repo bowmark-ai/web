@@ -94,6 +94,21 @@ export interface LocalOptions {
   /** Where the cookie jar is loaded from at the start of a run and saved to at its end
    * (persistent cookies only). Needs `session`. */
   cookieStore?: LocalCookieStore;
+  /** An HTTP proxy every request of the run leaves through, `http://user:pass@host:port`:
+   * for a caller whose own address a site refuses (a cloud function's datacenter IP). HTTPS
+   * goes as a CONNECT tunnel to the address this process checked, so the TLS handshake (the
+   * fingerprint) stays this process's own. Needs `@bowmark/fingerprint`; plain http is
+   * refused rather than sent around it. */
+  proxy?: string;
+}
+
+/** The caller's upstream proxy, parsed: where to dial, and the `Proxy-Authorization` value. */
+export interface UpstreamProxy {
+  host: string;
+  port: number;
+  authorization: string | null;
+  /** `host:port`, for messages: never the credential. */
+  label: string;
 }
 
 /** The limits one channel applies to every request it performs. */
@@ -106,6 +121,8 @@ export interface LocalLimits {
   vault?: LocalVault | null;
   /** The caller's cookie store, when `session` is on. */
   cookieStore?: LocalCookieStore | null;
+  /** The caller's upstream proxy (`local.proxy`). Null: requests leave from this machine. */
+  proxy?: UpstreamProxy | null;
 }
 
 export const DEFAULT_LOCAL_LIMITS: LocalLimits = {
@@ -114,6 +131,7 @@ export const DEFAULT_LOCAL_LIMITS: LocalLimits = {
   allow: null,
   vault: null,
   cookieStore: null,
+  proxy: null,
 };
 
 /** A `local` option `run()` refuses, with the sentence saying why. */
@@ -131,7 +149,50 @@ const LOCAL_OPTION_KEYS = [
   "secrets",
   "session",
   "cookieStore",
+  "proxy",
 ] as const;
+
+/** Parse `local.proxy`. Only `http://` proxies: the CONNECT tunnel already keeps the site's
+ * traffic encrypted end to end, and a TLS hop to the proxy would need a second client. */
+export function parseUpstreamProxy(raw: unknown): UpstreamProxy | null {
+  if (raw === undefined || raw === null || raw === "") return null;
+  if (typeof raw !== "string") {
+    throw new LocalOptionError(
+      `local.proxy must be a URL string like "http://user:pass@proxy.example:8080", and got a ${typeof raw}.`,
+    );
+  }
+  let u: URL;
+  try {
+    u = new URL(raw);
+  } catch {
+    throw new LocalOptionError(
+      'local.proxy is not a URL. Write it like "http://user:pass@proxy.example:8080".',
+    );
+  }
+  if (u.protocol !== "http:") {
+    throw new LocalOptionError(
+      `local.proxy must start with http:// (an HTTP CONNECT proxy; the site's HTTPS stays encrypted through it), and got ${u.protocol}//.`,
+    );
+  }
+  if (!u.hostname) throw new LocalOptionError("local.proxy names no host.");
+  const host = u.hostname.replace(/^\[|\]$/g, "");
+  const port = u.port ? Number(u.port) : 80;
+  // A lone `%` (common in vendor passwords) is kept as written rather than thrown on.
+  const decode = (v: string) => {
+    try {
+      return decodeURIComponent(v);
+    } catch {
+      return v;
+    }
+  };
+  const user = decode(u.username);
+  const pass = decode(u.password);
+  const authorization =
+    user || pass
+      ? `Basic ${btoa(String.fromCharCode(...new TextEncoder().encode(`${user}:${pass}`)))}`
+      : null;
+  return { host, port, authorization, label: `${u.hostname}:${port}` };
+}
 
 /** Check `run()`'s `local` option and turn it into limits. A wrong type, a value under the
  * floor, an unknown key or a bad `allowPrivate` entry throws `LocalOptionError`; a value
@@ -199,6 +260,12 @@ export function resolveLocalOptions(raw: unknown, onLog?: (line: string) => void
       `local.session must be true or false, and got a ${typeof o.session}.`,
     );
   }
+  let proxy: UpstreamProxy | null;
+  try {
+    proxy = parseUpstreamProxy(o.proxy);
+  } catch (err) {
+    throw new LocalOptionError((err as Error).message);
+  }
   const session = o.session ?? secrets.size > 0;
   if (cookieStore && !session) {
     throw new LocalOptionError(
@@ -235,6 +302,7 @@ export function resolveLocalOptions(raw: unknown, onLog?: (line: string) => void
     allow,
     vault,
     cookieStore,
+    proxy,
   };
 }
 
@@ -1040,6 +1108,8 @@ export interface PinningProxy {
 }
 
 const PIN_TTL_MS = 60_000;
+/** How long the caller's `local.proxy` has to answer one CONNECT. */
+export const UPSTREAM_CONNECT_ANSWER_MS = 15_000;
 
 export async function startPinningProxy(
   resolve: Resolve,
@@ -1047,6 +1117,9 @@ export async function startPinningProxy(
   modules?: { http?: Any; net?: Any },
   /** The caller's `allowPrivate` list, for a tunnel whose pin expired and is checked again. */
   allow?: PrivateAllowlist | null,
+  /** The caller's `local.proxy`: each checked address is reached through it with a CONNECT of
+   * its own, so the site sees the proxy's address and the add-on's TLS. */
+  upstream?: UpstreamProxy | null,
 ): Promise<PinningProxy> {
   const http = modules?.http ?? (await nodeModule("node:http"));
   const net = modules?.net ?? (await nodeModule("node:net"));
@@ -1097,24 +1170,110 @@ export async function startPinningProxy(
       return;
     }
     const first = addrs[0] as LookupResult;
-    const upstream = net.connect({ host: first.address, port, family: first.family });
-    sockets.add(upstream);
-    upstream.on("close", () => sockets.delete(upstream));
-    upstream.once("connect", () => {
-      client.write("HTTP/1.1 200 Connection Established\r\n\r\n");
-      if (head?.length) upstream.write(head);
-      upstream.pipe(client);
-      client.pipe(upstream);
+    const fail = (reason: string) => {
+      failures.set(target, { reason, at: Date.now() });
+      refuse(client, "502 Bad Gateway");
+    };
+    const dialHost = upstream ? upstream.host : first.address;
+    const dialPort = upstream ? upstream.port : port;
+    const conn = net.connect({
+      host: dialHost,
+      port: dialPort,
+      ...(upstream ? {} : { family: first.family }),
     });
-    upstream.on("error", (err: { code?: string }) => {
-      if (!upstream.readyState || upstream.connecting) {
-        failures.set(target, {
-          reason: `could not connect to ${host} (${err.code ?? "connection failed"})`,
-          at: Date.now(),
-        });
-        refuse(client, "502 Bad Gateway");
+    sockets.add(conn);
+    conn.on("close", () => sockets.delete(conn));
+    // Through the caller's proxy the tunnel is open only once the proxy says 200 to our own
+    // CONNECT; until then nothing of the site's request has left, so a failure is "not sent".
+    let open = false;
+    let settled = false;
+    const notSent = (reason: string) => {
+      if (open || settled) return;
+      settled = true;
+      clearTimeout(answerTimer);
+      fail(reason);
+      conn.destroy();
+    };
+    // The caller's proxy must answer our CONNECT in time; one that accepts and goes quiet
+    // would otherwise hold the request for its whole timeout and end as a bare timeout.
+    const answerTimer = upstream
+      ? setTimeout(
+          () =>
+            notSent(
+              `the proxy ${upstream.label} did not answer CONNECT within ${UPSTREAM_CONNECT_ANSWER_MS / 1000} s`,
+            ),
+          UPSTREAM_CONNECT_ANSWER_MS,
+        )
+      : undefined;
+    (answerTimer as { unref?: () => void } | undefined)?.unref?.();
+    // The add-on hanging up first: nothing more is wanted from the proxy.
+    client.on("close", () => {
+      clearTimeout(answerTimer);
+      if (!open) conn.destroy();
+    });
+    const established = (rest?: Uint8Array) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(answerTimer);
+      open = true;
+      client.write("HTTP/1.1 200 Connection Established\r\n\r\n");
+      if (rest?.length) client.write(rest);
+      if (head?.length) conn.write(head);
+      conn.pipe(client);
+      client.pipe(conn);
+    };
+    conn.once("connect", () => {
+      if (!upstream) {
+        established();
+        return;
+      }
+      const authority =
+        first.family === 6 ? `[${first.address}]:${port}` : `${first.address}:${port}`;
+      conn.write(
+        `CONNECT ${authority} HTTP/1.1\r\nHost: ${authority}\r\n` +
+          (upstream.authorization ? `Proxy-Authorization: ${upstream.authorization}\r\n` : "") +
+          "\r\n",
+      );
+      let buf = new Uint8Array(0);
+      const onData = (chunk: Uint8Array) => {
+        const next = new Uint8Array(buf.length + chunk.length);
+        next.set(buf);
+        next.set(chunk, buf.length);
+        buf = next;
+        const text = new TextDecoder("latin1").decode(buf);
+        const end = text.indexOf("\r\n\r\n");
+        if (end < 0) {
+          if (buf.length > 16_384) {
+            conn.off("data", onData);
+            notSent(`the proxy ${upstream.label} sent no answer to CONNECT`);
+          }
+          return;
+        }
+        conn.off("data", onData);
+        const status = /^HTTP\/1\.[01] (\d{3})(?= |\r)/.exec(text)?.[1];
+        if (status !== "200") {
+          notSent(
+            `the proxy ${upstream.label} answered ${status ?? "something that is not HTTP"} to CONNECT${status === "407" ? " (its credential was refused)" : ""}`,
+          );
+          return;
+        }
+        established(buf.subarray(end + 4));
+      };
+      conn.on("data", onData);
+    });
+    conn.on("close", () => {
+      if (upstream)
+        notSent(`the proxy ${upstream.label} closed the connection before answering CONNECT`);
+    });
+    conn.on("error", (err: { code?: string }) => {
+      if (!open) {
+        notSent(
+          upstream
+            ? `could not connect to the proxy ${upstream.label} (${err.code ?? "connection failed"})`
+            : `could not connect to ${host} (${err.code ?? "connection failed"})`,
+        );
       } else client.destroy();
-      upstream.destroy();
+      conn.destroy();
     });
   });
   await new Promise<void>((ok) => server.listen(0, "127.0.0.1", ok));
@@ -1133,6 +1292,16 @@ export async function startPinningProxy(
       for (const sock of sockets) sock.destroy();
       server.close();
     },
+  };
+}
+
+/** With `local.proxy` set, a plain http request is refused before it is sent: only HTTPS
+ * tunnels through the proxy. */
+function refusePlainWithProxy(proxy: UpstreamProxy): Sender {
+  return async (req) => {
+    throw new RelayRefusal(
+      `${req.url.host} is plain http, and local.proxy (${proxy.label}) carries only HTTPS`,
+    );
   };
 }
 
@@ -1349,10 +1518,11 @@ export async function openLocalRelay(opts: {
   onLog?: (line: string) => void;
   /** The caller's `local` option, resolved (`resolveLocalOptions`). Default: the defaults. */
   limits?: LocalLimits;
-  /** Test seams. */
+  /** Test seams. `fingerprint: null` stands for "the add-on is not installed". */
   WebSocket?: SocketCtor;
   send?: Sender;
   client?: LocalRelayClient;
+  fingerprint?: FingerprintFetch | null;
 }): Promise<LocalRelayHandle> {
   const limits = opts.limits ?? DEFAULT_LOCAL_LIMITS;
   const Ctor = opts.WebSocket ?? (globalThis as { WebSocket?: SocketCtor }).WebSocket;
@@ -1368,13 +1538,22 @@ export async function openLocalRelay(opts: {
     client = opts.client;
     send = opts.send;
   } else {
-    const fp = await loadFingerprint();
+    const fp = opts.fingerprint !== undefined ? opts.fingerprint : await loadFingerprint();
     const resolve = await defaultResolve();
     const plain = await nodeSender(resolve);
     client = fp ? "fingerprint" : "node-fetch";
     if (fp) {
-      pinning = await startPinningProxy(resolve, undefined, limits.allow);
-      send = fingerprintSender(fp, resolve, { proxy: pinning, plain });
+      pinning = await startPinningProxy(resolve, undefined, limits.allow, limits.proxy);
+      send = fingerprintSender(fp, resolve, {
+        proxy: pinning,
+        // Plain http cannot go through the tunnel, and sending it from here would leave from
+        // the address the caller set a proxy to avoid.
+        plain: limits.proxy ? refusePlainWithProxy(limits.proxy) : plain,
+      });
+    } else if (limits.proxy) {
+      throw new LocalOptionError(
+        "local.proxy needs @bowmark/fingerprint installed (npm i @bowmark/fingerprint): without it requests would leave from this machine, not the proxy.",
+      );
     } else send = plain;
   }
   // With no add-on, a request that expects a Chrome fingerprint gets a plain-Node answer

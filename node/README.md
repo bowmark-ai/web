@@ -208,6 +208,24 @@ res.localClient; // "node-fetch", or "fingerprint" with the add-on below
   back as before. With `allowPrivate` set, `"local-first"` also throws `local_relay_unavailable`
   when the channel cannot open, rather than running on Bowmark's route.
 
+- **`local.proxy` sends the run's requests through your own HTTP proxy**
+  (`"http://user:pass@host:port"`), for a process whose own address a site refuses: an AWS Lambda
+  or any datacenter IP on hilton.com's search and hotel pages. The pinning proxy still checks each
+  address first and then asks YOUR proxy to `CONNECT` to that checked address (never the name), so
+  the site sees the proxy's address and `@bowmark/fingerprint`'s own TLS handshake end to end.
+  Only `http://` proxies (the tunnel keeps the site's HTTPS encrypted); plain `http:` requests are
+  refused rather than sent around it, and without `@bowmark/fingerprint` the run refuses to open.
+  Your proxy refusing the credential or not answering is `not sent:` (the site was never asked),
+  named by `host:port` only. The URL never leaves your process. `diagnose()` still measures this
+  machine's own address.
+
+  ```ts
+  await run(`return await bowmark.providers.hilton.getHotel({ ctyhocn: "NYCMHHH" })`, {
+    egress: "local",
+    local: { proxy: process.env.RESIDENTIAL_PROXY_URL },
+  });
+  ```
+
 - **`local.secrets`, `local.session` and `local.cookieStore` keep credentials, cookies and session
   tokens in your process** (`src/local-secrets.ts`). Bowmark's servers learn only the secret NAMES
   (in the channel's auth frame) and whether the session is kept. A script's

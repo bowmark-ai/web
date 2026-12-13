@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c0d29b8a21895f6eedcfbcafd4e31fa815a3d5cb9e154a737acee47a02e8537d
-// 104 capabilities, 1162 providers, 7352 typed functions, 20 refused.
+// Manifest version: 038787de5a65f9c6f3cf88bd89f61154d88552ad491cb0f3232d1eaead4ef605
+// 104 capabilities, 1162 providers, 7353 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -126465,6 +126465,18 @@ interface RedfinHomeDetail {
   warnings: string[];
 }
 
+interface RedfinHomeEstimate {
+  id: number;
+  address: string | null;
+  estimate: number | null; // Redfin Estimate in dollars; null when none
+  estimateLabel: string | null;
+  listPrice: number | null;
+  lastSoldPrice: number | null;
+  lastSoldDate: string | null; // YYYY-MM-DD
+  comparables: { id: number; url: string | null; address: string | null; status: string | null; price: number | null; beds: number | null; baths: number | null; sqft: number | null; soldDate: string | null }[];
+  warnings: string[];
+}
+
 interface RedfinHome {
   propertyId: string;
   listingId: string | null;
@@ -126632,6 +126644,12 @@ interface RedfinAgentReview {
    * feet, status and link — live off Redfin's own map-search JSON.
    */
   interface Unit {
+    /**
+     * The Redfin Estimate for one home by home id or URL: the estimated value, list and last sold
+     * price, and the comparable sales behind it.
+     */
+    getHomeEstimate(home: number | string | {id?: number, url?: string}): Promise<RedfinHomeEstimate>;
+
     /**
      * One home's details from Redfin by home id (from findPlace or search) or home URL: address,
      * status, last price, square feet, lot, year built, type, coordinates, photos, tax, the full

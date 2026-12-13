@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: c0d29b8a21895f6eedcfbcafd4e31fa815a3d5cb9e154a737acee47a02e8537d
-// 7324 checked, 20 unchecked.
+// Manifest version: 038787de5a65f9c6f3cf88bd89f61154d88552ad491cb0f3232d1eaead4ef605
+// 7325 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "c0d29b8a21895f6eedcfbcafd4e31fa815a3d5cb9e154a737acee47a02e8537d",
+  "version": "038787de5a65f9c6f3cf88bd89f61154d88552ad491cb0f3232d1eaead4ef605",
   "units": {
     "address_validation": {
       "defs": {
@@ -181312,6 +181312,42 @@ export const VALIDATORS: ValidatorTable = {
     "providers.redfin": {
       "defs": {},
       "functions": {
+        "getHomeEstimate": [
+          {
+            "name": "home",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "number"
+                },
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "id",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "url",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getHome": [
           {
             "name": "home",
@@ -181753,16 +181789,17 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getHome": "2d6c5ac610fb16c0",
-        "findPlace": "39a055fe8866bb62",
-        "getAgent": "67e40e43151ccb80",
-        "listOpenHouses": "303557962f98e6dc",
-        "getMarketData": "fee58b4eb4b96a71",
-        "searchSold": "870fe3229609c2f6",
-        "searchRentals": "d247676e0b4ac15d",
-        "search": "57f0703c79873fb5",
-        "signup": "ba31531fc84e1456",
-        "confirmSignup": "12e593d2a378484e"
+        "getHomeEstimate": "4419362dc437a1cc",
+        "getHome": "ab5e4e116f332d15",
+        "findPlace": "7a8624f46548f25e",
+        "getAgent": "bf489b39f1ff5a5a",
+        "listOpenHouses": "0a5b2458e284e60a",
+        "getMarketData": "80648a9353c0f923",
+        "searchSold": "ff5c35fa1e0da782",
+        "searchRentals": "fdb1da007e7c7270",
+        "search": "fa708d417350bf05",
+        "signup": "bf0acb7c6496b243",
+        "confirmSignup": "2ef53af2cef3daa3"
       }
     },
     "providers.rei": {

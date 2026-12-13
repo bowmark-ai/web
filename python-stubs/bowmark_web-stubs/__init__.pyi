@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c0d29b8a21895f6eedcfbcafd4e31fa815a3d5cb9e154a737acee47a02e8537d
-# 104 capabilities, 1162 providers, 7324 typed functions, 20 refused.
+# Manifest version: 038787de5a65f9c6f3cf88bd89f61154d88552ad491cb0f3232d1eaead4ef605
+# 104 capabilities, 1162 providers, 7325 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -83339,6 +83339,32 @@ class Prv_reddit_confirmSignup_return_u3_Out(TypedDict):
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
 
+class Prv_redfin_getHomeEstimate_home_u2_In(TypedDict):
+    id: NotRequired[float]
+    url: NotRequired[str]
+
+class Prv_redfin_RedfinHomeEstimate_Out(TypedDict):
+    id: float
+    address: str | None
+    estimate: float | None
+    estimateLabel: str | None
+    listPrice: float | None
+    lastSoldPrice: float | None
+    lastSoldDate: str | None
+    comparables: list[Prv_redfin_RedfinHomeEstimate_Out_comparables_item_Out]
+    warnings: list[str]
+
+class Prv_redfin_RedfinHomeEstimate_Out_comparables_item_Out(TypedDict):
+    id: float
+    url: str | None
+    address: str | None
+    status: str | None
+    price: float | None
+    beds: float | None
+    baths: float | None
+    sqft: float | None
+    soldDate: str | None
+
 class Prv_redfin_getHome_home_u2_In(TypedDict):
     id: NotRequired[float]
     url: NotRequired[str]
@@ -157425,6 +157451,11 @@ class Prv_redfin(Protocol):
     """Homes for sale on Redfin in a city, neighborhood or county — price, beds, baths, square
     feet, status and link — live off Redfin's own map-search JSON.
     """
+
+    async def getHomeEstimate(self, home: float | str | Prv_redfin_getHomeEstimate_home_u2_In, /) -> Prv_redfin_RedfinHomeEstimate_Out:
+        """The Redfin Estimate for one home by home id or URL: the estimated value, list and last
+        sold price, and the comparable sales behind it.
+        """
 
     async def getHome(self, home: float | str | Prv_redfin_getHome_home_u2_In, /) -> Prv_redfin_RedfinHomeDetail_Out:
         """One home's details from Redfin by home id (from findPlace or search) or home URL:

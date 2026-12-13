@@ -243,6 +243,11 @@ export interface RunLocalOptions {
     get(): RunLocalCookie[] | null | undefined | Promise<RunLocalCookie[] | null | undefined>;
     set(cookies: RunLocalCookie[]): void | Promise<void>;
   };
+  /** An HTTP proxy the run's requests leave through, `"http://user:pass@host:port"`, for a
+   * process whose own address a site refuses (a cloud function's datacenter IP). HTTPS is a
+   * CONNECT tunnel, so TLS (and `@bowmark/fingerprint`'s handshake) stays this process's own;
+   * plain http is refused. Needs `@bowmark/fingerprint`. The URL never leaves this process. */
+  proxy?: string;
 }
 
 /** One cookie in `local.cookieStore`. */
