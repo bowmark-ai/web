@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 46260ed38372e451eec9165e5e9069efd295454b1173f7f0eb599f925c65f93a
+# Manifest version: fd78e1e201c98e1e183ccd397a0133ee03b9551d8747c8bdb2bdf15ce0852c57
 # 104 capabilities, 1161 providers, 7314 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -87364,6 +87364,7 @@ class Prv_seatgeek_SearchEventsArgs_In(TypedDict):
     venue_id: NotRequired[float]
     page: NotRequired[float]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_seatgeek_seatgeekEvent_Out(TypedDict):
     id: float
@@ -159031,7 +159032,11 @@ class Prv_seatgeek(Protocol):
         location, date range and category. Returns event id, title, performers, venue, datetime
         and price stats. A keyword `q` alone is NOT location-scoped — to get one city's events
         pass `lat`, `lon` and `range` too, e.g. { q: "Amanda Marshall", lat: 43.65, lon: -79.38,
-        range: "50mi" }.
+        range: "50mi" }. The array carries `coverage` (`available` is SeatGeek's own match
+        count); pass `coverage.nextCursor` back as `after` to read on. SeatGeek serves only the
+        first 10,000 matches of one search, so a longer walk ends `source-cap` there (a few rows
+        can repeat across pages as events are added): narrow with `q`, dates,
+        `lat`/`lon`/`range`, a performer or a venue to read the rest.
         """
 
     async def findPerformers(self, args: Prv_seatgeek_FindPerformersArgs_In, /) -> list[Prv_seatgeek_seatgeekPerformer_Out]:

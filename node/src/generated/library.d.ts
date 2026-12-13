@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 46260ed38372e451eec9165e5e9069efd295454b1173f7f0eb599f925c65f93a
+// Manifest version: fd78e1e201c98e1e183ccd397a0133ee03b9551d8747c8bdb2bdf15ce0852c57
 // 104 capabilities, 1161 providers, 7342 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -132318,7 +132318,8 @@ interface SearchEventsArgs {
   performers_id?: number;
   venue_id?: number;
   page?: number;
-  limit?: number;
+  limit?: number; // 1-100 per answer, default 10
+  after?: string; // coverage.nextCursor from the previous answer to the SAME search (same arguments): reads the next page. Not with `page`
 }
 
 interface FindPerformersArgs {
@@ -132430,7 +132431,11 @@ interface seatgeekOrder {
      * date range and category. Returns event id, title, performers, venue, datetime and price
      * stats. A keyword `q` alone is NOT location-scoped — to get one city's events pass `lat`,
      * `lon` and `range` too, e.g. { q: "Amanda Marshall", lat: 43.65, lon: -79.38, range: "50mi"
-     * }.
+     * }. The array carries `coverage` (`available` is SeatGeek's own match count); pass
+     * `coverage.nextCursor` back as `after` to read on. SeatGeek serves only the first 10,000
+     * matches of one search, so a longer walk ends `source-cap` there (a few rows can repeat
+     * across pages as events are added): narrow with `q`, dates, `lat`/`lon`/`range`, a performer
+     * or a venue to read the rest.
      */
     searchEvents(args: SearchEventsArgs): Promise<seatgeekEvent[]>;
 
