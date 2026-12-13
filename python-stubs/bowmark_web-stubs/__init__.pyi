@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 8021d7b95c001dc667be1d0c2e8c0568fb88becd422676ce43c826cf65341439
+# Manifest version: 63a53a72c623979349a3b20d050cab811402e18d389ddcf2d679572055960403
 # 104 capabilities, 1161 providers, 7304 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -61348,10 +61348,28 @@ class Prv_linkedin_searchPeople_query_u1_In(TypedDict):
     firstName: NotRequired[str]
     lastName: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_linkedin_LinkedinPeopleSearch_Out(TypedDict):
     profiles: list[Prv_linkedin_LinkedinProfile_Out]
+    candidates: list[Prv_linkedin_LinkedinPeopleSearchCandidate_Out]
+    coverage: Prv_linkedin_ListCoverage_Out
     warnings: list[str]
+
+class Prv_linkedin_LinkedinPeopleSearchCandidate_Out(TypedDict):
+    id: str
+    url: str
+    name: str
+    location: str | None
+    snippet: str | None
+
+class Prv_linkedin_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_linkedin_LinkedinPostComment_Out(TypedDict):
     authorName: str | None
@@ -145675,12 +145693,16 @@ class Prv_linkedin(Protocol):
         out. Pass `firstName`/`lastName` when you know which words are which. `limit` caps how
         many profiles are read in full (default 5, max 10); `candidates` holds up to 25
         directory cards (name, place, employer line) at no extra cost, and any `id` there feeds
-        `getProfile`. A name LinkedIn has nobody under returns empty `profiles` and `candidates`
-        with no warnings. A one-word query, or a directory that refuses us, falls back to a
-        third-party web index, and `warnings` says so. **Read `warnings`**: it names every
-        candidate that could not be read, so a short `profiles` with warnings means some refused
-        us, not that fewer people match. Throws when no index would answer at all, which is
-        never the same as nobody matching.
+        `getProfile`. `coverage` says how much of the list `profiles` is; pass
+        `coverage.nextCursor` back as `after` (same query) to read the next people in full.
+        LinkedIn's directory lists at most 50 people for one name, and `warnings` says when a
+        name filled them. A profile that could not be read is passed by the cursor; its card
+        stays in `candidates` for `getProfile`. A name LinkedIn has nobody under returns empty
+        `profiles` and `candidates` with no warnings. A one-word query, or a directory that
+        refuses us, falls back to a third-party web index, and `warnings` says so. **Read
+        `warnings`**: it names every candidate that could not be read, so a short `profiles`
+        with warnings means some refused us, not that fewer people match. Throws when no index
+        would answer at all, which is never the same as nobody matching.
         """
 
     async def getPost(self, urlOrId: str, /) -> Prv_linkedin_LinkedinPost_Out:

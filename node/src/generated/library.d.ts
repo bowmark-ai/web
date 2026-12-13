@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 8021d7b95c001dc667be1d0c2e8c0568fb88becd422676ce43c826cf65341439
+// Manifest version: 63a53a72c623979349a3b20d050cab811402e18d389ddcf2d679572055960403
 // 104 capabilities, 1161 providers, 7332 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -92650,6 +92650,11 @@ interface LinkedinJobPosting {
 
 interface LinkedinPeopleSearch {
   profiles: LinkedinProfile[];
+  candidates: LinkedinPeopleSearchCandidate[]; // Directory cards from this page on, best match first (up to 25), at no extra
+    // request. Any `id` feeds getProfile.
+  coverage: ListCoverage; // How much of the people list `profiles` is: `available` is how many people the
+    // directory (or the fallback index) listed. Pass `nextCursor` back as `after` for
+    // the next people; null at the end.
   warnings: string[]; // One line per candidate the index found and getProfile could NOT read. Empty
     // on a clean search. A short `profiles` with an empty `warnings` means the
     // index knew of that many people; a short one with warnings means some
@@ -93021,6 +93026,23 @@ interface LinkedinMemberPostList {
   warnings: string[];
 }
 
+interface LinkedinPeopleSearchCandidate {
+  id: string; // The profile slug, what getProfile takes
+  url: string;
+  name: string;
+  location: string | null;
+  snippet: string | null; // The card employers-and-schools line as LinkedIn writes it
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * The professional network — people, employers, jobs and posts. With no sign-in: read one
    * member's public profile, find people by name, read a company page, search the public job
@@ -93181,14 +93203,18 @@ interface LinkedinMemberPostList {
      * moves the right person up without filtering anyone out. Pass `firstName`/`lastName` when you
      * know which words are which. `limit` caps how many profiles are read in full (default 5, max
      * 10); `candidates` holds up to 25 directory cards (name, place, employer line) at no extra
-     * cost, and any `id` there feeds `getProfile`. A name LinkedIn has nobody under returns empty
-     * `profiles` and `candidates` with no warnings. A one-word query, or a directory that refuses
-     * us, falls back to a third-party web index, and `warnings` says so. **Read `warnings`**: it
-     * names every candidate that could not be read, so a short `profiles` with warnings means some
-     * refused us, not that fewer people match. Throws when no index would answer at all, which is
-     * never the same as nobody matching.
+     * cost, and any `id` there feeds `getProfile`. `coverage` says how much of the list `profiles`
+     * is; pass `coverage.nextCursor` back as `after` (same query) to read the next people in full.
+     * LinkedIn's directory lists at most 50 people for one name, and `warnings` says when a name
+     * filled them. A profile that could not be read is passed by the cursor; its card stays in
+     * `candidates` for `getProfile`. A name LinkedIn has nobody under returns empty `profiles` and
+     * `candidates` with no warnings. A one-word query, or a directory that refuses us, falls back
+     * to a third-party web index, and `warnings` says so. **Read `warnings`**: it names every
+     * candidate that could not be read, so a short `profiles` with warnings means some refused us,
+     * not that fewer people match. Throws when no index would answer at all, which is never the
+     * same as nobody matching.
      */
-    searchPeople(query: string | {query?: string, firstName?: string, lastName?: string, limit?: number}): Promise<LinkedinPeopleSearch>;
+    searchPeople(query: string | {query?: string, firstName?: string, lastName?: string, limit?: number, after?: string /* `coverage.nextCursor` from the previous answer for the same query, passed back unchanged */}): Promise<LinkedinPeopleSearch>;
 
     /**
      * Reads one public LinkedIn post — the author, the written text in full, any attached image or
