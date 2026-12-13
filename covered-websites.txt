@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 168,937 sites, generated 2026-12-13.
+# Every website Bowmark covers: 168,939 sites, generated 2026-12-13.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -14537,7 +14537,7 @@
 186473.myshopify.com	Party Savior	10
 18650-battery-partners.myshopify.com	18650 Battery Partners	10
 18650batteries.eu	18650batteries.eu	10
-18650batterystore.com	18650BatteryStore.com	10
+18650batterystore.com	18650BatteryStore.com	24
 1865company.myshopify.com	1865Company	10
 1865ed-ac.myshopify.com	Luminiqe	8
 1865f3-2.myshopify.com	Playground Saints	10
@@ -44924,6 +44924,7 @@ adart-gemini-fashion02.myshopify.com	Gemini Fashion Men	10
 adart-gemini-jewelry.myshopify.com	Gemini Jewelry	10
 adart-gemini-kids.myshopify.com	Gemini Kids	10
 adart-gemini-xmas.myshopify.com	Gemini Xmas	10
+adaruniforms.com	adaruniforms.com	1
 adas-tea-cup.myshopify.com	Ada's Tea Cup	10
 adasa.com	adasa.com	14
 adasouthafrica.co.za	ADA South Africa	6
@@ -46478,7 +46479,7 @@ alcolegio.myshopify.com	Al Colegio	10
 alcolizer.com	Alcolizer	4
 alcomed.co.za	Alcomed Medical Supplies	6
 alcomedical.myshopify.com	alcomedical	10
-alconkits.com	Alcon Brake Kits	9
+alconkits.com	Alcon Brake Kits	22
 alcoonline.myshopify.com	GRUPO COMERCIAL ALCO	10
 alcopro.com	AlcoPro	6
 alcosupply.com	Alco Service & Supply Co	6
@@ -48265,7 +48266,7 @@ ancel.com	ANCEL	22
 ancestral-supplements.myshopify.com	Ancestral Supplements	10
 ancestralsupplements.com	ancestralsupplements.com	14
 ancestrum.com	Ancestrum	4
-ancestry.com	Ancestry	5
+ancestry.com	Ancestry	6
 ancheer.shop	ANCHEER	22
 anchor-eighty-four-records.myshopify.com	Anchor Eighty Four Records	10
 anchor-group-sjcs-uniforms-and-spiritwear.myshopify.com	Anchor Group	10
@@ -64865,7 +64866,6 @@ christmasforever.ca	Christmas Forever	6
 christmasinamerica.com	Christmas In America	22
 christmasinthepark.myshopify.com	Christmas in the Park	10
 christmasland.ie	Christmasland.ie - Goatstown Cross, Goatstown, Dublin 14 - Ph: 01 296 0212	6
-christmaslightcontractorsusa.com	christmaslightcontractorsusa.com	14
 christmasnowflakes.myshopify.com	Christmasnowflakes	10
 christmasplace.com	christmasplace.com	1
 christmaspresence.com.au	Christmas Presence	6
@@ -65018,7 +65018,6 @@ cicilya.co.il	cicilya.co.il	14
 cicimate.myshopify.com	Riptideon	10
 cicis-bakeshop.myshopify.com	CiCi's BakeShop	10
 ciclavia.myshopify.com	CicLAvia	10
-cicworkshop.com	cicworkshop.com	14
 cider-press.myshopify.com	Cider Press	10
 cider-recordings.myshopify.com	CIDER RECORDINGS STORE	10
 ciderhousetech.com.au	Cider House Tech	6
@@ -65724,6 +65723,7 @@ clickmyway.gr	Clickmyway	4
 clicknecom.com	Click n Ecom	6
 clicknfurnish.com	Click N Furnish	22
 clicknplant.co.za	ClicknPlant Online Nursery Cape Town	6
+clickon.pro	clickon.pro	1
 clickrs.de	clickrs.de	14
 clicksoffice.com	Clicks Office Furniture	6
 clicksteel.com.au	ClickSteel	6
@@ -67118,7 +67118,6 @@ connexconnect.com	Connex Connect	6
 connie-and-joan.myshopify.com	Connie & Joan	10
 conniescrystals-com-au.myshopify.com	Connie’s Crystals	10
 connolly-saddlery.myshopify.com	Connolly Saddlery	10
-connollyengland.com	connollyengland.com	14
 connots.com	connots.com	1
 connox.at	Connox	22
 connox.be	connox.be	14
@@ -78123,6 +78122,7 @@ enyayo.myshopify.com	ENYAYO	10
 enyermy.myshopify.com	ENYERMY HAIR SOLUTION®	10
 enze.com.au	ENZE	22
 enzo-hk.com	ENZO-HK	6
+enzonic.com	enzonic.com	3
 enzysci.myshopify.com	Enzyme Science	10
 enzzo.gr	Enzzo	22
 eoatecnologia.com	EOA TECNOLOGIA	24
@@ -83799,7 +83799,7 @@ frameline.myshopify.com	Frameline Distribution	10
 frameology.com	Frameology	22
 framesandgear.com	Framesandgear	22
 framesngifts.com	Frames n Gifts	6
-frametowall.com	frametowall	9
+frametowall.com	frametowall	22
 framework-la.myshopify.com	Framework	10
 framework7.io	framework7.io	9
 framily.de	Framily	22
@@ -87694,6 +87694,7 @@ gogeomatics.ca	Gogeomatics	4
 goget-glow.com	goget-glow.com	10
 gogetcomputers.myshopify.com	GoGetComputers	10
 gogglesoc.myshopify.com	gogglesoc	10
+goghx.top	goghx.top	6
 gogivo.com	Gogivo	6
 gogocurry.com	ゴーゴーカレー公式通販	22
 gogoflorist.com	Flowers Thailand	6
@@ -90618,7 +90619,6 @@ happyyouhappyfamily.com	Happy You, Happy Family	6
 hapstone.eu	hapstone.eu	14
 hara-ceramics-gr.myshopify.com	HÀRA CERAMICS	10
 haraer.com	haraer.com	16
-harajuku-fashion.com	harajuku-fashion.com	14
 harakekeflorist.myshopify.com	Harakeke Florist	10
 haramaki-love.myshopify.com	Haramaki Love	10
 haramball.in	Haram Ball	22
@@ -96079,7 +96079,6 @@ industrialonline.com.au	Industrial Online	6
 industrialphysics.com	Industrialphysics	4
 industrialport.net	Industrialport	4
 industrialprovision.com	IndustrialProvision Official	6
-industrialpumpparts.com	industrialpumpparts.com	14
 industrialresell.de	Industrialresell.de	10
 industrialrope.com	Industrial Rope	6
 industrialsewingmachineman.com	Industrialsewingmachineman	4
@@ -97408,6 +97407,7 @@ isifederal.com	isifederal.com	10
 isilent.ro	iSilent - Official Merchandise Store	22
 isiler.com	ISILER	6
 isilk-online.myshopify.com	ISILK Online Shop	10
+isimkayit.com	isimkayit.com	15
 isinaturals.com	Isinaturals	6
 isinwheel.com	isinwheel.com	14
 isinwheel.de	isinwheeelDE	22
@@ -102261,7 +102261,6 @@ kiloo.com	kiloo.com	5
 kilotela.com	KILOtela	24
 kilow.com	KILOW	22
 kilrr.com	KILRR	22
-kiltergrips.com	kiltergrips.com	1
 kiltoutfitter.com	Kilt Outfitter	6
 kiltro-music.myshopify.com	Kiltro	10
 kiltsclothing.com	Kilts Clothing	6
@@ -105308,6 +105307,7 @@ lazarocuero.com.ar	lazarocuero.com.ar	8
 lazarusnaturals.com	lazarusnaturals.com	14
 lazeeznj-mithai.myshopify.com	Kuch Meetha Ho Jaye!	10
 lazenne.myshopify.com	Lazenne	10
+lazerlamps.com	lazerlamps.com	1
 lazermusic.com.ph	Lazer Music	22
 lazostore.in	lazostore.in	1
 lazy-ballerina.myshopify.com	Lazy Ballerina Online Store	10
@@ -110376,6 +110376,7 @@ maisondesabre.com	MAISON de SABRÉ	22
 maisondesigners.com	Maison Designers	6
 maisondesmacarons.com	Maison des Macarons	6
 maisondor.it	Maisondor	4
+maisondor.ro	maisondor.ro	1
 maisondudrone.com	Maisondudrone	4
 maisonette.com	Maisonette	22
 maisonflaneur.com	Maison Flâneur	22
@@ -111031,6 +111032,7 @@ mapsinternational.co.uk	Maps International	22
 mapu-knoxville.myshopify.com	MAPU-Knoxville	10
 mapy.com	mapy.com	5
 mapyourdreams.com	mapyourdreams.com	14
+maqadhe.com	maqadhe.com	1
 maqio.com	Maqio	22
 maquality.myshopify.com	ma.quality	10
 maquillajepormayorvalmar.com	Maquillajepormayorvalmar	4
@@ -116565,7 +116567,6 @@ moviesleatherjacket.com	Buy Movie Leather Jackets & Celebrity Outfits	6
 moviesshop.co	Movies Colombia	22
 moviesunlimited.com	moviesunlimited.com	14
 movieweb.com	MovieWeb	2
-moviezyng.com	moviezyng.com	14
 movilesquality.com	movilesquality.com	1
 movilrepuestos.es	Movilrepuestos	4
 movilstore.com	Movilstore	4
@@ -118116,7 +118117,7 @@ mypremiumgraphics.com	Premium Graphics	6
 myprettyvintage.co.za	My Pretty Vintage	6
 myprisma.in	myprisma.in	14
 myprivatepocket.myshopify.com	My Private Pocket	10
-myproduct.guru	myproduct.guru	6
+myproduct.guru	myproduct.guru	7
 mypromdress.myshopify.com	YaeSIM	10
 mypropertytools.myshopify.com	My Property Tools by Purple Frog Asset Management	10
 myprophetictouch.com	My Prophetic Touch	6
@@ -119608,7 +119609,6 @@ nerdstickers.com.br	Nerdstickers	4
 nerdsuniteus.myshopify.com	Nerds Unite	10
 nerdunitjapanstore.myshopify.com	WATER THE PLANT JP	10
 nerduniverse.com.br	nerduniverse.com.br	8
-nerdvana.kr	nerdvana.kr	2
 nerdvanagames.myshopify.com	Nerdvana	10
 nerdwallet.com	NerdWallet	1
 nerdwax.com	Nerdwax	22
@@ -128043,6 +128043,7 @@ pinecrestfabrics.com	Pine Crest Fabrics	6
 pinehillsnursery.com	Pine Hills Nursery	6
 pineindicators.com	PineIndicators	6
 pinelodgeshop.myshopify.com	The Pine Lodge Shop	10
+pineplayer.com	pineplayer.com	10
 pinesfunerals.com	Funerals Cremation Memorials Pre-Planning - PinesFunerals	6
 pinesmax.com	Pinesmax	6
 pinetimbers.co.za	Online Shop:	6
@@ -130203,6 +130204,7 @@ primals.shop	Primals	22
 primalstrength.com	Primal Strength	22
 primalviking.com	Primal Viking	22
 primary.com	Primary.com	22
+primarycaresupplies.co.uk	primarycaresupplies.co.uk	1
 primarycoffee.myshopify.com	Primary Coffee	10
 primarysinging.com	Primary Singing	6
 primavera-distinction.myshopify.com	Primavera Distinction	10
@@ -153701,6 +153703,7 @@ theguardian.com	The Guardian	24
 theguildedlilytradingcompany.co.uk	The Guilded Lily Trading Co.	6
 theguildottawa.myshopify.com	The Guild Ottawa	8
 theguitarfabrik.com	The Guitar Fabrik	22
+theguitarfactory.com	theguitarfactory.com	1
 theguitargallery.co.nz	The Guitar Gallery, Auckland, Wellington and in New Zealand Aotearoa	6
 thegulman.com	GULMAN	22
 thegutinstitute.com	iApothecary at TheGutInstitute.com	10
@@ -159510,7 +159513,7 @@ unicutil.ro	unicutil.ro	1
 unidaru.ir	Unidaru	4
 uniden.com	uniden.com	1
 uniekbyannick.myshopify.com	Uniek by Annick	10
-unifclothing.com	UNIF	22
+unifclothing.com	UNIF	9
 unificomms.com	Unifi	6
 unifiedcommunications.com	UnifiedCommunications.com	6
 unifiedcourse.co.uk	Unified Course	6
@@ -161500,7 +161503,6 @@ verticalcropconsultants.com	Vertical Crop Consultants	6
 verticaldoors.com	Vertical Doors, Inc.	22
 verticallstore.com	Verti Call	22
 verticalpour.com	VerticalPour.com	6
-verticalshorts.ai	verticalshorts.ai	4
 vertiffy.com	Vertiffy	6
 vertigovinyl.com	Vertigo Vinyl	22
 vertilux.com.au	Vertilux	6
@@ -162027,7 +162029,7 @@ vincerocollective.com	vincerocollective.com	14
 vinceron.myshopify.com	Vinceron	10
 vincheck.info	vincheck.info	1
 vincija-swim.myshopify.com	vincija-swim	10
-vincishoes.com.br	Vinci Shoes	9
+vincishoes.com.br	Vinci Shoes	22
 vincmar.eu	vincmar	6
 vincoeur.myshopify.com	VINCOEUR	10
 vincustom.com	Vincustom	4
@@ -162846,6 +162848,7 @@ voordeelgordijnen.nl	Voordeelgordijnen	22
 voordeelscooters.nl	Voordeelscooters.nl	10
 voorlinden.nl	Shop Voorlinden	6
 voormi.myshopify.com	VOORMI	10
+voormijndier.be	voormijndier.be	1
 voormijndier.nl	voormijndier.nl	1
 voorwood.com	Voorwood	6
 vootbuy.in	Vootbuy	22
@@ -163648,7 +163651,6 @@ watchlivejazz.com	Watch Live Jazz Pay Per Concert	6
 watchlocker.ng	Watchlocker	4
 watchmaestro.com	WatchMaestro	6
 watchmywatch.fr	Watch my Watch	6
-watchpapst.de	watchpapst.de	14
 watchplaza.com	watchplaza.com	14
 watchportal.com.ph	Watch Portal	22
 watchproz.myshopify.com	watchproz	10

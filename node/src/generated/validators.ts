@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: ce70cee5a3bdf439c847d254a39115f1cabde4ced4bdbed7cebc2f6317e33539
-// 7302 checked, 20 unchecked.
+// Manifest version: b117173c9ff35112c3040f953cdf701b72a659fd7b7287405f417ef38cf3aeb7
+// 7303 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "ce70cee5a3bdf439c847d254a39115f1cabde4ced4bdbed7cebc2f6317e33539",
+  "version": "b117173c9ff35112c3040f953cdf701b72a659fd7b7287405f417ef38cf3aeb7",
   "units": {
     "address_validation": {
       "defs": {
@@ -18044,6 +18044,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "AncestryGetSurnameOriginArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "surname",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "AncestrySearchCollectionsArgs": {
           "k": "object",
           "props": [
@@ -18148,6 +18160,16 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getSurnameOrigin": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AncestryGetSurnameOriginArgs"
+            },
+            "optional": false
+          }
+        ],
         "getCollection": [
           {
             "name": "args",
@@ -18182,11 +18204,12 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getCollection": "45256f3fc5001fb5",
-        "listDnaProducts": "072d1852df2bb7d5",
-        "searchCollections": "8d220c086e53de93",
-        "listRecordCategories": "a0b63c8876ea98d4",
-        "searchRecords": "cf67a0e1c037e781"
+        "getSurnameOrigin": "3ac0f2eb203cdc94",
+        "getCollection": "281979ef4df8eba7",
+        "listDnaProducts": "34f5809813f6fede",
+        "searchCollections": "c00908df64b61a0c",
+        "listRecordCategories": "9397c525c2005126",
+        "searchRecords": "8baa01f7625b42bb"
       }
     },
     "providers.ancientnutrition": {
@@ -23471,6 +23494,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -23504,8 +23534,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "1230638ef35e750d",
-        "getPaper": "5570e2e027c173c6"
+        "search": "bc9d702b2220add5",
+        "getPaper": "53221a27ac029d09"
       }
     },
     "providers.asendia": {

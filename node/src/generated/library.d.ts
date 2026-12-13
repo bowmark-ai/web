@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: ce70cee5a3bdf439c847d254a39115f1cabde4ced4bdbed7cebc2f6317e33539
-// 104 capabilities, 1161 providers, 7330 typed functions, 20 refused.
+// Manifest version: b117173c9ff35112c3040f953cdf701b72a659fd7b7287405f417ef38cf3aeb7
+// 104 capabilities, 1161 providers, 7331 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -13619,6 +13619,20 @@ interface AncestryCollectionDetail {
   url: string;
 }
 
+interface AncestryGetSurnameOriginArgs {
+  surname: string; // a family name
+}
+
+interface AncestrySurnameOrigin {
+  surname: string;
+  meaning: string[]; // one paragraph per origin, from the dictionary
+  source: string | null;
+  similarSurnames: string[];
+  recordCount: string | null; // e.g. 84 million
+  recordsByCategory: { category: string; count: string }[];
+  url: string;
+}
+
 interface AncestrySearchCollectionsArgs {
   title?: string;
   keyword?: string;
@@ -13649,6 +13663,12 @@ interface AncestryCollection {
    * message boards, and the signed-in family tree and DNA matches (surveyed; nothing built yet).
    */
   interface Unit {
+    /**
+     * Reads what a surname means and where it comes from (Ancestry's surname page): the meaning
+     * paragraphs, source, similar surnames and how many records carry it.
+     */
+    getSurnameOrigin(args: AncestryGetSurnameOriginArgs): Promise<AncestrySurnameOrigin>;
+
     /**
      * Reads one Ancestry record collection's page by id: title, language, source citation and its
      * About text.
@@ -17690,14 +17710,25 @@ interface arxivPaper {
 interface arxivSearchOptions {
   sort?: "relevance" | "submitted" | "updated"; // default "relevance"; "submitted" = newest first
   limit?: number; // 1-100, default 10
-  start?: number; // offset for paging, default 0
+  start?: number; // offset to start at, default 0, under 10000 (prefer `after` for the next page)
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged with the same query and sort (it keeps that answer's page size)
 }
 
 interface arxivSearchResults {
   query: string;
   totalResults: number; // the full match count, not just papers.length
   papers: arxivPaper[];
+  coverage: ListCoverage; // How much of arXiv's match list this page is: `available` is arXiv's own match count; pass `coverage.nextCursor` back as `after` for the next page, null at the end. Past the first 10,000 rows arXiv serves, `stopReason` is `source-cap` with no cursor.
   warnings?: string[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -17710,7 +17741,12 @@ interface arxivSearchResults {
      * word anywhere in the paper; the API's field syntax passes straight through — `au:hinton`,
      * `ti:transformer`, `cat:cs.LG`, combined with AND / OR / ANDNOT. `sort: "submitted"` lists
      * the newest first. Each paper carries its abstract, authors, categories and PDF url; its `id`
-     * goes to getPaper.
+     * goes to getPaper. Returns one page (`limit`, default 10, up to 100): `coverage` says how
+     * many of arXiv's own matches that is (`available`), and `coverage.nextCursor` goes back as
+     * `after`, with the same query and sort, for the next page; null at the end. arXiv serves only
+     * the first 10,000 rows of any search: past that `stopReason` is `source-cap` with no cursor,
+     * so narrow the query (a category, an author). A walk under `sort: "updated"` follows the list
+     * as it stood: a paper revised mid-walk moves to the top and is not returned again.
      */
     search(query: string, opts?: arxivSearchOptions): Promise<arxivSearchResults>;
 

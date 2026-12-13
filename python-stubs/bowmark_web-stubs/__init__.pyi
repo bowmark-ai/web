@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: ce70cee5a3bdf439c847d254a39115f1cabde4ced4bdbed7cebc2f6317e33539
-# 104 capabilities, 1161 providers, 7302 typed functions, 20 refused.
+# Manifest version: b117173c9ff35112c3040f953cdf701b72a659fd7b7287405f417ef38cf3aeb7
+# 104 capabilities, 1161 providers, 7303 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -8424,6 +8424,22 @@ class Prv_analytics_google_GoogleAnalyticsTrafficSource_Out(TypedDict):
     users: float | None
     engagementRate: float | None
 
+class Prv_ancestry_AncestryGetSurnameOriginArgs_In(TypedDict):
+    surname: str
+
+class Prv_ancestry_AncestrySurnameOrigin_Out(TypedDict):
+    surname: str
+    meaning: list[str]
+    source: str | None
+    similarSurnames: list[str]
+    recordCount: str | None
+    recordsByCategory: list[Prv_ancestry_AncestrySurnameOrigin_Out_recordsByCategory_item_Out]
+    url: str
+
+class Prv_ancestry_AncestrySurnameOrigin_Out_recordsByCategory_item_Out(TypedDict):
+    category: str
+    count: str
+
 class Prv_ancestry_AncestryGetCollectionArgs_In(TypedDict):
     collectionId: str
 
@@ -11040,11 +11056,13 @@ class Prv_arxiv_arxivSearchOptions_In(TypedDict):
     sort: NotRequired[Literal["relevance"] | Literal["submitted"] | Literal["updated"]]
     limit: NotRequired[float]
     start: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_arxiv_arxivSearchResults_Out(TypedDict):
     query: str
     totalResults: float
     papers: list[Prv_arxiv_arxivPaper_Out]
+    coverage: Prv_arxiv_ListCoverage_Out
     warnings: NotRequired[list[str]]
 
 class Prv_arxiv_arxivPaper_Out(TypedDict):
@@ -11061,6 +11079,14 @@ class Prv_arxiv_arxivPaper_Out(TypedDict):
     doi: str | None
     absUrl: str
     pdfUrl: str | None
+
+class Prv_arxiv_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_asendia_AsendiaSearchArgs_In(TypedDict):
     query: str
@@ -119791,6 +119817,11 @@ class Prv_ancestry(Protocol):
     built yet).
     """
 
+    async def getSurnameOrigin(self, args: Prv_ancestry_AncestryGetSurnameOriginArgs_In, /) -> Prv_ancestry_AncestrySurnameOrigin_Out:
+        """Reads what a surname means and where it comes from (Ancestry's surname page): the
+        meaning paragraphs, source, similar surnames and how many records carry it.
+        """
+
     async def getCollection(self, args: Prv_ancestry_AncestryGetCollectionArgs_In, /) -> Prv_ancestry_AncestryCollectionDetail_Out:
         """Reads one Ancestry record collection's page by id: title, language, source citation and
         its About text.
@@ -121089,7 +121120,13 @@ class Prv_arxiv(Protocol):
         word anywhere in the paper; the API's field syntax passes straight through —
         `au:hinton`, `ti:transformer`, `cat:cs.LG`, combined with AND / OR / ANDNOT. `sort:
         "submitted"` lists the newest first. Each paper carries its abstract, authors,
-        categories and PDF url; its `id` goes to getPaper.
+        categories and PDF url; its `id` goes to getPaper. Returns one page (`limit`, default
+        10, up to 100): `coverage` says how many of arXiv's own matches that is (`available`),
+        and `coverage.nextCursor` goes back as `after`, with the same query and sort, for the
+        next page; null at the end. arXiv serves only the first 10,000 rows of any search: past
+        that `stopReason` is `source-cap` with no cursor, so narrow the query (a category, an
+        author). A walk under `sort: "updated"` follows the list as it stood: a paper revised
+        mid-walk moves to the top and is not returned again.
         """
 
     async def getPaper(self, id: str, /) -> Prv_arxiv_arxivPaper_Out:
