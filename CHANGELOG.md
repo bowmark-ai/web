@@ -7,6 +7,330 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.105.0 (2026-12-13)
+
+**Websites**
+
+- +60 websites, +464 functions, -227 websites, -1,306 functions. 168,360 websites and 1,744,858 functions in all.
+
+Added:
+
+- 44 websites, functions not listed yet:
+  - aaabrasives.com
+  - axelaccessories.gr
+  - bbm-lyon.com
+  - bochaai.com
+  - bopdj.com
+  - bw-online-shop.com
+  - cherrybox.gr
+  - craft-e-corner.com
+  - curlyhome.it
+  - deepsearch.bio
+  - eprepare.org
+  - essent.nl
+  - fruitsfamily.com
+  - fusion92.com
+  - g-drg.de
+  - halldale.com
+  - homeyfad.com
+  - iwae.com
+  - izhost.com
+  - kedo.de
+  - lifechangingastro.com
+  - lillydrogerie.bg
+  - mdoq.io
+  - modiseh.com
+  - mondoconv.it
+  - mr-hear.com
+  - northwestregisteredagent.com
+  - okfurniture.co.za
+  - open2077.net
+  - pakketo.com
+  - pressenterprise.com
+  - putzperle.de
+  - recentfunding.com
+  - redquill.net
+  - sahibacar.in
+  - sajficloset.com
+  - sbsupply.nl
+  - soldered.com
+  - sportingsupplygroup.com
+  - staples.ca
+  - thai.news
+  - visiterlyon.com
+  - x-keeper.net
+  - xazhuomai.com
+- 4 websites, each with `search_products`:
+  - ellemental.com.es
+  - tcgmania.co
+  - wifishop.ro
+  - winemag.ro
+- 3 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - abbacino.es
+  - burgundschild.com
+  - hebstreit.com
+- 2 websites, each with `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`:
+  - penthera.com
+  - putumayo.com
+- marketintell.ai: `alpha_signals`, `billing_status`, `chat`, `chat_deep`, `execute_approve_intent`, `execute_list_intents`, `execute_propose_intent`, `execute_read_portfolio`, `health`, `portfolio_analyze`, `portfolio_create`, `portfolio_list`, `register`, `register_challenge`, `screener`, `sessions_list`, `signal_performance`
+- inspirehep.net: `get_paper_by_id`, `get_papers_by_author`, `get_papers_by_publisher`, `get_recent_papers`, `search_papers`
+- costar.com: `getArticle`, `listNews`
+- m5stack.com: `knowledge_answer`, `knowledge_feedback`, `knowledge_search`
+- kyun.sh: `kyun_confirm_order`, `kyun_create_add_ip_order`, `kyun_create_resize_order`, `kyun_create_service_order`, `kyun_create_unsuspend_order`, `kyun_get_account`, `kyun_get_service`, `kyun_list_docs`, `kyun_list_services`, `kyun_power_service`, `kyun_v2_get_operation`, `kyun_v2_search_operations`
+- teams.com.tw: `listAllTeamBulletins`, `listTeams`, `updateBulletinsByType`
+- fatherandsons.fr: `search_shop_policies_and_faqs`
+
+Changed:
+
+- 4 websites, each removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - bombayshavingcompany.com
+  - ihatestevensinger.com
+  - shinysofas.co.uk
+  - unisportsoccer.com
+- disneyplus.com: added `addToWatchlist`, `removeFromWatchlist`
+- bioethanol-kamin-shop.de: added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+- ticketmaster.com: added `getAttraction`, `listAttractionReviews`, `listPopularEvents`
+- redfin.com: added `getHomeEstimate`
+- timeanddate.com: added `getMoonPhases`
+- wunderground.com: added `getRadarMap`
+- ign.com: added `getVideo`, `listVideos`
+
+Removed:
+
+- 125 websites, functions not listed yet:
+  - 123-3d.co.uk
+  - 2ndchanceotr.com
+  - 3pscooters.de
+  - 8-bits.cl
+  - ahed.ae
+  - alivebody.com.au
+  - amintiri.in
+  - amorossa.com
+  - amoseeds.it
+  - amour.com.bd
+  - anandsweets.in
+  - anarkalisuit.in
+  - anasofia.ro
+  - ancientwarrior.co.uk
+  - andar-jp.com
+  - andune.in
+  - aneelas.pk
+  - anekke.fr
+  - anfinite.com
+  - angiolucciocchiali.com
+  - anglucr.com
+  - anikmakeup.com
+  - animalstore.it
+  - anipet.co.il
+  - ankandet.com
+  - ankerpakistan.com
+  - anmolhub.com
+  - annabcrochet.fr
+  - annaluce.it
+  - anne-sophie.be
+  - annique.com
+  - anomistockholm.com
+  - anshutuffysarees.com
+  - antonioherato.com
+  - anuroop.co.in
+  - artemlegrand.pl
+  - ases.in
+  - ashifumi.net
+  - ashraflabs.com
+  - atmparthub.com
+  - autologuedesign.com
+  - bananaindustries.co.uk
+  - bayerwald-arbeitsschutz.at
+  - bearonpaper.com
+  - boxertiedown.com
+  - bridelily.com
+  - builtforathletes.com
+  - cafe24.com
+  - catscollectiblestcg.com
+  - cctvcameraworld.com
+  - cheapestees.com
+  - chinmounts.com
+  - cinco-store.com
+  - ctainc.com
+  - e2dcrystals.com
+  - esoft24.com
+  - evosensors.com
+  - exposurelights.com
+  - extremekartz.com
+  - flamingohealth.com
+  - fodyfoods.com
+  - fourpeaks.com
+  - gingiberi.com
+  - hausofmode.co
+  - hauteflair.com
+  - havenlofting.com
+  - healofy.com
+  - hyggeandwest.com
+  - hykolity.com
+  - ibkbike.fr
+  - imsafe.com
+  - inobeauty.com.tr
+  - isalbi.com.au
+  - jamesandjamesfurniture.com
+  - kojeva.com
+  - ladeasedia.it
+  - lesbelles.co
+  - managaming.shop
+  - mayhemcollectables.com.au
+  - metro.com.sg
+  - mihometownfurnishings.com
+  - mimii.eu
+  - montanawestsports.com
+  - mooneye.in
+  - n1o1.com
+  - newlivingstyle.com
+  - nisantasishoes.com
+  - oakandweston.com
+  - oppizi.com
+  - overthemoonmonkstown.com
+  - petrolvibes.com
+  - pulsev.com
+  - puplabs.com
+  - rheabeauty.com
+  - robertsberrie.com
+  - sanroccoitalia.it
+  - santokuknives.co.uk
+  - seaislandcoffee.com
+  - shiorey.com
+  - shopmamatega.com
+  - shoptjbc.com
+  - skinact.com
+  - solacelondon.com
+  - solangshop.com
+  - soundmajorz.com
+  - sportnahrung-wehle.de
+  - starborn.com
+  - stenfia.co
+  - sutekigifts.com
+  - themanechoice.com
+  - undone.com
+  - undrafted.ph
+  - varanchi.com
+  - vardhmanknitworld.com
+  - vardhmanweaves.com
+  - veervastra.in
+  - vegostore.net
+  - velclairemode.com
+  - veliyathgarden.com
+  - velorafajas.com
+  - vetoquinolpetsusa.com
+  - vtmvending.com
+  - xlash.com
+  - yumi.pk
+  - zipsterbaby.eu
+- 72 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - 21st-amendment.com
+  - adj.com
+  - aeyla.co.uk
+  - andi-bagus.com
+  - apaixonedecore.com.br
+  - arihantbooks.com
+  - armadasnow.com
+  - bikeparts.co.uk
+  - casebasket.in
+  - charlesbridge.com
+  - crocs.com.my
+  - davines.com
+  - deha.it
+  - dkhoun.com
+  - dragzone.bg
+  - dressforsuccess.dk
+  - elmich.cz
+  - elmundodelaura.com
+  - eotechinc.com
+  - eqqualberryglobal.com
+  - faunusplant.ro
+  - funnyplaying.com
+  - geekworm.com
+  - heydayskincare.com
+  - imballaggi360.com
+  - jeffreestarcosmetics.com
+  - judydoll.com
+  - keepsakequilting.com
+  - manduka.com
+  - mightycarmods.com
+  - miriade.com
+  - mopio.com
+  - mothersparsh.com
+  - newenergyacademy.com
+  - neweracap.in
+  - newerafurniture.us
+  - newinsub.com
+  - nikhilhandlooms.com
+  - onlinestockroom.com
+  - ozaironline.com.au
+  - pharmadva.com
+  - polarhaircare.com
+  - polynesianpride.co
+  - pom-amsterdam.nl
+  - pontohairclub.com
+  - poonascollection.com
+  - pop-air.com
+  - popabrand.com
+  - popote-bebe.fr
+  - primeshoes.shop
+  - primium.in
+  - primocustoms.co.in
+  - pristinearomas.pk
+  - priveeparis.in
+  - priyafoods.com
+  - probadminton.in
+  - probell.com.mx
+  - samoondoh.com
+  - shopivet.com
+  - shopsolarkits.com
+  - slothhikingclub.com
+  - soxai.co.jp
+  - swedishcandyland.com
+  - the4.co
+  - trendgallery.ca
+  - truheightvitamins.com
+  - valvesekart.com
+  - violins.com.au
+  - wearedore.com
+  - wonderlandbylilian.com
+  - xyxxcrew.com
+  - youknowwhos.co.uk
+- 14 websites, each with `search_shop_policies_and_faqs`:
+  - all4cycling.com
+  - artbymaudsch.com
+  - frenchbeautyhub.com
+  - girlboss.com
+  - hugmyhair.com
+  - kellyvillepets.com.au
+  - liontoolsmart.com
+  - messinahembry.com
+  - neweracap.id
+  - nexoversecol.com
+  - nexton.com.pk
+  - nicolepallado.it
+  - nidharshanasarees.com
+  - oreo.com
+- 13 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - bikester.ch
+  - delihemp.com
+  - eseoese.com
+  - happygames.fun
+  - hiholden.com
+  - imperialtropicals.com
+  - missnori.com
+  - princesscosmeticsqa.com
+  - rokalondon.com
+  - shopjdm.com
+  - tejasbeads.com
+  - unionlighting.com
+  - voltmusicstore.com
+- arxiv.gg: `arxiv_account`, `arxiv_api_overview`, `arxiv_citations`, `arxiv_cited_by`, `arxiv_get_paper`, `arxiv_related_papers`, `arxiv_search`
+- gazelle.nl: `ask`, `fetch`, `search`
+- genprod.com: `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.104.0 (2026-12-13)
 
 **Websites**

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 038787de5a65f9c6f3cf88bd89f61154d88552ad491cb0f3232d1eaead4ef605
-// 104 capabilities, 1162 providers, 7353 typed functions, 20 refused.
+// Manifest version: e4767c48d89033f1eb2a0c75c441c526d25a357d265a0114215c30c841a926e9
+// 104 capabilities, 1162 providers, 7354 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -151989,6 +151989,25 @@ interface TimeanddateMoonTimes {
   source: string;
 }
 
+interface TimeanddateMoonPhasesArgs {
+  year?: number;
+}
+
+interface TimeanddateMoonPhaseEvent {
+  phase: string;
+  weekday: string;
+  date: string;
+  time: string;
+}
+
+interface TimeanddateMoonPhases {
+  year: number;
+  tonight: string | null;
+  siteClock: string | null;
+  phases: TimeanddateMoonPhaseEvent[];
+  source: string;
+}
+
 interface TimeanddateWeather {
   place: string;
   path: string;
@@ -152133,6 +152152,14 @@ interface TimeanddateDuration {
      * changes.
      */
     getMoonTimes(args: TimeanddateMoonTimesArgs): Promise<TimeanddateMoonTimes>;
+
+    /**
+     * Dates and times of every new moon, first quarter, full moon and third quarter in a year —
+     * /moon/phases/?year= — e.g. `getMoonPhases({ year: 2027 })`: each phase with weekday, date
+     * and time (in the zone the site detects, with its own clock returned as siteClock) and
+     * tonight's phase. Not place-specific.
+     */
+    getMoonPhases(args: TimeanddateMoonPhasesArgs): Promise<TimeanddateMoonPhases>;
 
     /**
      * Adds or subtracts years, months, weeks, days to a date — the Date Calculator,

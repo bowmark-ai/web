@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 038787de5a65f9c6f3cf88bd89f61154d88552ad491cb0f3232d1eaead4ef605
-# 104 capabilities, 1162 providers, 7325 typed functions, 20 refused.
+# Manifest version: e4767c48d89033f1eb2a0c75c441c526d25a357d265a0114215c30c841a926e9
+# 104 capabilities, 1162 providers, 7326 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -100851,6 +100851,22 @@ class Prv_timeanddate_TimeanddateMoonDay_Out(TypedDict):
     distanceMiles: str | None
     illumination: str | None
 
+class Prv_timeanddate_TimeanddateMoonPhasesArgs_In(TypedDict):
+    year: NotRequired[float]
+
+class Prv_timeanddate_TimeanddateMoonPhases_Out(TypedDict):
+    year: float
+    tonight: str | None
+    siteClock: str | None
+    phases: list[Prv_timeanddate_TimeanddateMoonPhaseEvent_Out]
+    source: str
+
+class Prv_timeanddate_TimeanddateMoonPhaseEvent_Out(TypedDict):
+    phase: str
+    weekday: str
+    date: str
+    time: str
+
 class Prv_timeanddate_TimeanddateAddToDateArgs_In(TypedDict):
     date: str
     add: NotRequired[Prv_timeanddate_TimeanddateAddToDateArgs_In_add_In]
@@ -165454,6 +165470,13 @@ class Prv_timeanddate(Protocol):
         `getMoonTimes("London", { month: "2027-01" })`: each day's moonrise, moonset with
         compass directions, meridian passing, distance and illuminated fraction, and the phase
         on days it changes.
+        """
+
+    async def getMoonPhases(self, args: Prv_timeanddate_TimeanddateMoonPhasesArgs_In, /) -> Prv_timeanddate_TimeanddateMoonPhases_Out:
+        """Dates and times of every new moon, first quarter, full moon and third quarter in a year
+        — /moon/phases/?year= — e.g. `getMoonPhases({ year: 2027 })`: each phase with weekday,
+        date and time (in the zone the site detects, with its own clock returned as siteClock)
+        and tonight's phase. Not place-specific.
         """
 
     async def addToDate(self, args: Prv_timeanddate_TimeanddateAddToDateArgs_In, /) -> Prv_timeanddate_TimeanddateAddToDate_Out:
