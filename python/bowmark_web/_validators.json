@@ -1,5 +1,5 @@
 {
-  "version": "2e56cff89cd92356b70c1292aec56f8d2fb3bc7ed0049040ef97f5a78ecae0d5",
+  "version": "46260ed38372e451eec9165e5e9069efd295454b1173f7f0eb599f925c65f93a",
   "units": {
     "address_validation": {
       "defs": {
@@ -88724,6 +88724,13 @@
                         "k": "number"
                       },
                       "optional": true
+                    },
+                    {
+                      "name": "after",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
                     }
                   ]
                 }
@@ -88739,7 +88746,7 @@
         "getSeriesInfo": "ce4731f7b272143e",
         "getSeriesObservations": "ff3f4bfeaa3e260c",
         "browseCategory": "7315c8d6610cabe4",
-        "searchSeries": "6ae51352b9fe2f99"
+        "searchSeries": "2ce64883852ee0e7"
       }
     },
     "providers.frequentmiler": {
@@ -157033,33 +157040,33 @@
         ]
       },
       "digests": {
-        "searchLocation": "0f71a3df6898c698",
-        "getPoint": "67d6572e86b28ff2",
-        "getForecast": "020f37bfada2e01c",
-        "getHourlyForecast": "2be84aa4bd275c3e",
-        "getActiveAlerts": "76a4838adec31940",
-        "getCurrentConditions": "6e2b82f47ba55018",
-        "getForecastDiscussion": "626ed6cd654c27bb",
-        "getAlert": "67e87cfd45391daa",
-        "findStations": "7b2e337c56b79e64",
-        "getObservationHistory": "e73179f6ea7a2c40",
-        "getGridpointData": "52b5dc6014ca841e",
-        "findZones": "7229ec0f1e535fa2",
-        "getZoneForecast": "161798e8bc3b3bc1",
-        "listAlertTypes": "a33e489ee2271e8f",
-        "searchAlerts": "8a913b49e6e12103",
-        "getAlertCounts": "5be2b3cb82b64f44",
-        "getOffice": "bf5a46890300938c",
-        "getMarineForecast": "b2d9371c5d06eab5",
-        "getTextProduct": "456e4a02ad678a44",
-        "getWeatherStories": "5c0bb0ae147428b0",
-        "getOfficeHeadlines": "6962db90055d77b4",
-        "listTextProducts": "12024d00c840ae93",
-        "listSigmets": "45f4781cb93c4891",
-        "getWeatherRadio": "eed2c321f01b08aa",
-        "getTaf": "07d65c5a4ed991aa",
-        "lookupGlossary": "f89fd57d67b41d3c",
-        "findRadarStations": "890be0b1cfed5160"
+        "searchLocation": "b3e1493b6157df5c",
+        "getPoint": "85e8c8dcd2e2d544",
+        "getForecast": "cb95ef45ce0a94e9",
+        "getHourlyForecast": "46205f252d784c2b",
+        "getActiveAlerts": "88ae7a07abe4df9c",
+        "getCurrentConditions": "4b3e57317b24aaa9",
+        "getForecastDiscussion": "79141f1d83497068",
+        "getAlert": "d72f377a1ee958eb",
+        "findStations": "2c099c620c273c9b",
+        "getObservationHistory": "cdb5bcb4b4e13bfa",
+        "getGridpointData": "31c9a1a70d7382fb",
+        "findZones": "3c62c5c674744634",
+        "getZoneForecast": "235b276124447555",
+        "listAlertTypes": "cbd59814c235018e",
+        "searchAlerts": "2a67dcf170fb03e7",
+        "getAlertCounts": "7ecd43caa54c3f3d",
+        "getOffice": "348304ea7210df73",
+        "getMarineForecast": "317bcf4d471dd4bb",
+        "getTextProduct": "0a4d7513203a5a1d",
+        "getWeatherStories": "ae2b6278a04a9822",
+        "getOfficeHeadlines": "042f038033ce7b30",
+        "listTextProducts": "7deb5ff92b07b655",
+        "listSigmets": "96122794c81a0cf7",
+        "getWeatherRadio": "e233076fedfac71e",
+        "getTaf": "309efe5a27cc8a17",
+        "lookupGlossary": "1ec943cc5ee48f58",
+        "findRadarStations": "3a559f3b40976459"
       }
     },
     "providers.nyt_cooking": {

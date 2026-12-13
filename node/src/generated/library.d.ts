@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 2e56cff89cd92356b70c1292aec56f8d2fb3bc7ed0049040ef97f5a78ecae0d5
+// Manifest version: 46260ed38372e451eec9165e5e9069efd295454b1173f7f0eb599f925c65f93a
 // 104 capabilities, 1161 providers, 7342 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -64465,13 +64465,18 @@ interface fredObservations {
      * Runs FRED's own search — the way fred.stlouisfed.org's search bar does — and returns
      * matching series with the same full metadata getSeriesInfo returns (id, title, units,
      * frequency, seasonal adjustment, observation range, last updated), most-relevant-first, which
-     * is FRED's own default ordering. Called bare (`searchSeries("unemployment rate")`) it returns
-     * the top 20 matches; `limit` (up to 120) asks for more. This is the entry point for finding a
-     * series id from a plain-English indicator name — call it before getSeriesInfo or
-     * getSeriesObservations when the series id is not already known. A query matching nothing
+     * is FRED's own default ordering. Each result is followed by the series FRED folds under it as
+     * "other formats" (TXUR, then TXURN and the annual LAUST48…A), because FRED's own match count
+     * includes them. Called bare (`searchSeries("unemployment rate")`) it returns the first 20;
+     * `limit` (up to 120) asks for more. The array carries `coverage` (`available` is FRED's own
+     * match count); pass `coverage.nextCursor` back as `after` with the same query to read the
+     * next `limit`; FRED's own pages overlap and list a few series twice, so a whole walk can end
+     * `complete` a few series under `available`. FRED's pager stops at its 30th page, so a walk of
+     * a very broad query ends `source-cap` there: add words to narrow it. This is the entry point
+     * for finding a series id from a plain-English indicator name. A query matching nothing
      * returns an empty array rather than an error.
      */
-    searchSeries(args: string | {query: string, limit?: number}): Promise<fredSeries[]>;
+    searchSeries(args: string | {query: string, limit?: number /* 1-120, default 20 */, after?: string /* coverage.nextCursor from the previous answer to the SAME query: reads the next `limit` series */}): Promise<fredSeries[]>;
   }
 }
 
@@ -110239,12 +110244,13 @@ interface SearchAlertsArgs {
   start?: string; // ISO-8601 instant — alerts sent at or after it.
   end?: string; // ISO-8601 instant — alerts sent at or before it.
   limit?: number; // At most this many alerts, newest first (default 25, max 500).
-  cursor?: string; // The nextCursor a previous page returned.
+  cursor?: string; // The nextCursor (= coverage.nextCursor) a previous page returned, with the same filters.
 }
 
 interface NwsAlertPage {
   alerts: NwsAlert[];
   nextCursor: string | null; // Pass back as cursor for the next, older page; null on the last page.
+  coverage: ListCoverage; // How much of the matching alert list this page is. NWS states no total, so `available` is null: `stopReason` complete means the archive had no older page, `limit` means more follow and `nextCursor` (the same value as the top-level one) reads on.
 }
 
 interface GetAlertCountsArgs {
@@ -110425,6 +110431,15 @@ interface NwsOffice {
   forecastZones: string[]; // Forecast zone ids, e.g. "MAZ015".
   fireZones: string[]; // Fire-weather zone ids.
   observationStations: string[]; // Station ids, e.g. "KBOS".
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
 interface NwsTafPeriod {

@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 2e56cff89cd92356b70c1292aec56f8d2fb3bc7ed0049040ef97f5a78ecae0d5
+# Manifest version: 46260ed38372e451eec9165e5e9069efd295454b1173f7f0eb599f925c65f93a
 # 104 capabilities, 1161 providers, 7314 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -42215,6 +42215,7 @@ class Prv_fred_fredCategoryRow_Out(TypedDict):
 class Prv_fred_searchSeries_args_u1_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_frequentmiler_FrequentmilerValuationsArgs_In(TypedDict):
     category: NotRequired[Literal["bank"] | Literal["airline"] | Literal["hotel"] | Literal["other"]]
@@ -72539,6 +72540,15 @@ class Prv_nws_SearchAlertsArgs_In(TypedDict):
 
 class Prv_nws_NwsAlertPage_Out(TypedDict):
     alerts: list[Prv_nws_NwsAlert_Out]
+    nextCursor: str | None
+    coverage: Prv_nws_ListCoverage_Out
+
+class Prv_nws_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
 
 class Prv_nws_GetAlertCountsArgs_In(TypedDict):
@@ -136865,11 +136875,16 @@ class Prv_fred(Protocol):
         """Runs FRED's own search — the way fred.stlouisfed.org's search bar does — and returns
         matching series with the same full metadata getSeriesInfo returns (id, title, units,
         frequency, seasonal adjustment, observation range, last updated), most-relevant-first,
-        which is FRED's own default ordering. Called bare (`searchSeries("unemployment rate")`)
-        it returns the top 20 matches; `limit` (up to 120) asks for more. This is the entry
-        point for finding a series id from a plain-English indicator name — call it before
-        getSeriesInfo or getSeriesObservations when the series id is not already known. A query
-        matching nothing returns an empty array rather than an error.
+        which is FRED's own default ordering. Each result is followed by the series FRED folds
+        under it as "other formats" (TXUR, then TXURN and the annual LAUST48…A), because FRED's
+        own match count includes them. Called bare (`searchSeries("unemployment rate")`) it
+        returns the first 20; `limit` (up to 120) asks for more. The array carries `coverage`
+        (`available` is FRED's own match count); pass `coverage.nextCursor` back as `after` with
+        the same query to read the next `limit`; FRED's own pages overlap and list a few series
+        twice, so a whole walk can end `complete` a few series under `available`. FRED's pager
+        stops at its 30th page, so a walk of a very broad query ends `source-cap` there: add
+        words to narrow it. This is the entry point for finding a series id from a plain-English
+        indicator name. A query matching nothing returns an empty array rather than an error.
         """
 
 class Prv_frequentmiler(Protocol):
