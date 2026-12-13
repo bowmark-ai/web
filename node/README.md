@@ -226,6 +226,15 @@ res.localClient; // "node-fetch", or "fingerprint" with the add-on below
   tokens are https-only too and bound to the port that answered them; a token hint may not name a
   port. A provider can name tokens to keep with the `x-bowmark-local-tokens` request header
   (stripped before sending), and response headers named like a session token are kept without one.
+  **Under a `session`, answer bodies are default-deny too:** before an answer leaves your process,
+  every JWT, every value under a key named like a credential (`access_token`, `refreshToken`,
+  `sessionId`, `csrf`, `apiKey`, ...) that is shaped like one, a random-looking string beside such a
+  key, a base64 or URL-encoded string wrapping one, and the same in HTML (inline scripts, escaped
+  JSON, JSON in an HTML attribute, `<input name="csrf_token">`, `<meta name="csrf-token">`, a
+  cookie line inside JSON) is kept here as a token bound to the answering site (`auth.site.example`
+  binds `site.example` and the hosts under it, never a public suffix like `co.uk`), and Bowmark
+  gets its marker, which works when sent back. An answer bringing more than 200 new such values is
+  refused, never passed on, and a request may name at most 32 token hints.
   **A failure here starts `protected: ` and never falls back** under `"local-first"`, and with a
   vault the channel failing to open throws `local_relay_unavailable`.
 
@@ -238,8 +247,12 @@ res.localClient; // "node-fetch", or "fingerprint" with the add-on below
 
   On the server side a kept session means no Bowmark grant or saved login rides the run: a unit's
   `requireSession` gets an empty grant (connection id `local-session`) and the site refusing the
-  cookies is a plain error, never a sign-in pause. **The limit:** a token in a page or JSON body
-  that no hint names, in a field that does not look like one, passes through as page content.
+  cookies is a plain error, never a sign-in pause. **The limit:** a value the site returns that is
+  not a JWT, sits under a key that does not name a credential and beside none (an opaque id in a
+  field called `ref`, a token cut into pieces under ordinary names, a value inside a URL's query
+  string), passes through as page content. A function that must READ a token's contents (decode a
+  JWT's claims) gets the stand-in instead, so under a session it cannot. With no `session`, bodies
+  are not searched: only hinted tokens and token-named headers are kept.
   Cookie values under 4 characters are not scrubbed (they would scrub ordinary words).
   A digits-only cookie value (a timestamp, a CFID) is scrubbed only where it stands as its own
   number: digits glued to more digits are another number and are left alone (so two numeric

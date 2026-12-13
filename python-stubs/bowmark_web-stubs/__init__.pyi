@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c1a35a119035c4d45e32f8aa2c7206828ee16cdd88b2f99961b16fa566b918f7
-# 104 capabilities, 1161 providers, 7304 typed functions, 20 refused.
+# Manifest version: add3e96e18e7fdee01af33ce8458987f9afd251c34db29e08c8341a25c2f4fd9
+# 104 capabilities, 1161 providers, 7306 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -14684,6 +14684,7 @@ class Prv_bluesky_searchUsers_query_u1_In(TypedDict):
 class Prv_bluesky_BlueskyUserSearchResults_Out(TypedDict):
     users: list[Prv_bluesky_BlueskyUserResult_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_BlueskyUserResult_Out(TypedDict):
     did: str
@@ -14691,6 +14692,14 @@ class Prv_bluesky_BlueskyUserResult_Out(TypedDict):
     displayName: str | None
     avatar: str | None
     bio: str | None
+
+class Prv_bluesky_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_bluesky_BlueskyProfile_Out(TypedDict):
     did: str
@@ -14714,6 +14723,7 @@ class Prv_bluesky_getUserPosts_actor_u1_In(TypedDict):
 class Prv_bluesky_BlueskyUserPosts_Out(TypedDict):
     posts: list[Prv_bluesky_BlueskyPost_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_BlueskyPost_Out(TypedDict):
     uri: str
@@ -14799,6 +14809,7 @@ class Prv_bluesky_searchPosts_query_u1_In(TypedDict):
 class Prv_bluesky_BlueskySearchPostsResults_Out(TypedDict):
     posts: list[Prv_bluesky_BlueskyPost_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_searchFeeds_query_u1_In(TypedDict):
     query: str
@@ -14808,6 +14819,7 @@ class Prv_bluesky_searchFeeds_query_u1_In(TypedDict):
 class Prv_bluesky_BlueskySearchFeedsResults_Out(TypedDict):
     feeds: list[Prv_bluesky_BlueskySearchFeedResult_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_BlueskySearchFeedResult_Out(TypedDict):
     uri: str
@@ -14824,6 +14836,7 @@ class Prv_bluesky_getFeed_feed_u1_In(TypedDict):
 class Prv_bluesky_BlueskyFeed_Out(TypedDict):
     posts: list[Prv_bluesky_BlueskyPost_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_suggestUsers_query_u1_In(TypedDict):
     query: str
@@ -14848,6 +14861,7 @@ class Prv_bluesky_getPostLikes_post_u1_In(TypedDict):
 class Prv_bluesky_BlueskyPostLikesResults_Out(TypedDict):
     likes: list[Prv_bluesky_BlueskyPostLike_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_BlueskyPostLike_Out(TypedDict):
     actor: Prv_bluesky_BlueskyPostAuthor_Out
@@ -14861,6 +14875,7 @@ class Prv_bluesky_getPostReposts_post_u1_In(TypedDict):
 class Prv_bluesky_BlueskyPostRepostsResults_Out(TypedDict):
     reposters: list[Prv_bluesky_BlueskyPostAuthor_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_getPostQuotes_post_u1_In(TypedDict):
     post: str
@@ -14870,6 +14885,7 @@ class Prv_bluesky_getPostQuotes_post_u1_In(TypedDict):
 class Prv_bluesky_BlueskyPostQuotesResults_Out(TypedDict):
     posts: list[Prv_bluesky_BlueskyPost_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_getFollowers_actor_u1_In(TypedDict):
     actor: str
@@ -14880,6 +14896,7 @@ class Prv_bluesky_BlueskyFollowersResults_Out(TypedDict):
     followers: list[Prv_bluesky_BlueskyPostAuthor_Out]
     subject: Prv_bluesky_BlueskyPostAuthor_Out
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_getFollows_actor_u1_In(TypedDict):
     actor: str
@@ -14890,6 +14907,7 @@ class Prv_bluesky_BlueskyFollowsResults_Out(TypedDict):
     follows: list[Prv_bluesky_BlueskyPostAuthor_Out]
     subject: Prv_bluesky_BlueskyPostAuthor_Out
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_getRelationships_args_In(TypedDict):
     actor: str
@@ -14949,6 +14967,7 @@ class Prv_bluesky_getUserFeeds_actor_u1_In(TypedDict):
 class Prv_bluesky_BlueskyUserFeedsResults_Out(TypedDict):
     feeds: list[Prv_bluesky_BlueskyUserFeed_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_BlueskyUserFeed_Out(TypedDict):
     uri: str
@@ -14965,6 +14984,7 @@ class Prv_bluesky_getUserLists_actor_u1_In(TypedDict):
 class Prv_bluesky_BlueskyUserListsResults_Out(TypedDict):
     lists: list[Prv_bluesky_BlueskyUserList_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_BlueskyUserList_Out(TypedDict):
     uri: str
@@ -14983,6 +15003,7 @@ class Prv_bluesky_BlueskyListResult_Out(TypedDict):
     list: Prv_bluesky_BlueskyUserList_Out
     members: list[Prv_bluesky_BlueskyListMember_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_BlueskyListMember_Out(TypedDict):
     uri: str
@@ -14996,6 +15017,7 @@ class Prv_bluesky_getListFeed_list_u1_In(TypedDict):
 class Prv_bluesky_BlueskyListFeedResult_Out(TypedDict):
     posts: list[Prv_bluesky_BlueskyPost_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_getUserStarterPacks_actor_u1_In(TypedDict):
     actor: str
@@ -15005,6 +15027,7 @@ class Prv_bluesky_getUserStarterPacks_actor_u1_In(TypedDict):
 class Prv_bluesky_BlueskyUserStarterPacksResults_Out(TypedDict):
     starterPacks: list[Prv_bluesky_BlueskyUserStarterPack_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_BlueskyUserStarterPack_Out(TypedDict):
     uri: str
@@ -15036,6 +15059,7 @@ class Prv_bluesky_searchStarterPacks_query_u1_In(TypedDict):
 class Prv_bluesky_BlueskyStarterPackSearchResults_Out(TypedDict):
     starterPacks: list[Prv_bluesky_BlueskyUserStarterPack_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_getLabelers_dids_u2_In(TypedDict):
     dids: str | Sequence[str]
@@ -15073,6 +15097,7 @@ class Prv_bluesky_getTimeline_opts_In(TypedDict):
 class Prv_bluesky_BlueskySignedInPostPage_Out(TypedDict):
     posts: list[Prv_bluesky_BlueskyPost_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_getMyLikes_opts_In(TypedDict):
     limit: NotRequired[float]
@@ -15085,6 +15110,7 @@ class Prv_bluesky_listMutedUsers_opts_In(TypedDict):
 class Prv_bluesky_BlueskySignedInUserPage_Out(TypedDict):
     users: list[Prv_bluesky_BlueskyPostAuthor_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_listBlockedUsers_opts_In(TypedDict):
     limit: NotRequired[float]
@@ -15097,6 +15123,7 @@ class Prv_bluesky_listBookmarks_opts_In(TypedDict):
 class Prv_bluesky_BlueskyBookmarkPage_Out(TypedDict):
     bookmarks: list[Prv_bluesky_BlueskyBookmark_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_BlueskyBookmark_Out(TypedDict):
     savedAt: str
@@ -15109,6 +15136,7 @@ class Prv_bluesky_listNotifications_opts_In(TypedDict):
 class Prv_bluesky_BlueskyNotificationPage_Out(TypedDict):
     notifications: list[Prv_bluesky_BlueskyNotification_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
     seenAt: str | None
 
 class Prv_bluesky_BlueskyNotification_Out(TypedDict):
@@ -15127,6 +15155,7 @@ class Prv_bluesky_listConversations_opts_In(TypedDict):
 class Prv_bluesky_BlueskyConversationPage_Out(TypedDict):
     conversations: list[Prv_bluesky_BlueskyConversation_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_BlueskyConversation_Out(TypedDict):
     id: str
@@ -15157,6 +15186,7 @@ class Prv_bluesky_BlueskyConversationMessages_Out(TypedDict):
     conversationId: str
     messages: list[Prv_bluesky_BlueskyChatMessage_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_BlueskyCreatePostArgs_In(TypedDict):
     text: str
@@ -15293,6 +15323,7 @@ class Prv_bluesky_BlueskyModerationListPage_Out(TypedDict):
     kind: Literal["mute"] | Literal["block"]
     lists: list[Prv_bluesky_BlueskyUserList_Out]
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bluesky_BlueskySetReplyRestrictionArgs_In(TypedDict):
     post: str
@@ -15347,6 +15378,7 @@ class Prv_bluesky_BlueskyKnownFollowers_Out(TypedDict):
     followers: list[Prv_bluesky_BlueskyPostAuthor_Out]
     subject: Prv_bluesky_BlueskyPostAuthor_Out
     cursor: NotRequired[str]
+    coverage: Prv_bluesky_ListCoverage_Out
 
 class Prv_bmwusa_BmwusaBuiltVehicle_Out(TypedDict):
     modelCode: str
@@ -29580,16 +29612,26 @@ class Prv_delaware_corps_SearchEntityArgs_In(TypedDict):
     name: NotRequired[str]
     fileNumber: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_delaware_corps_delaware_corpsSearchResult_Out(TypedDict):
     entities: list[Prv_delaware_corps_delaware_corpsEntity_Out]
     truncated: bool
     siteMessage: str | None
+    coverage: Prv_delaware_corps_ListCoverage_Out
 
 class Prv_delaware_corps_delaware_corpsEntity_Out(TypedDict):
     fileNumber: str
     name: str
     detailsRestricted: bool
+
+class Prv_delaware_corps_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_dell_SearchProductsArgs_In(TypedDict):
     query: str
@@ -59881,6 +59923,7 @@ class Prv_launchpad_SearchProjectsArgs_In(TypedDict):
 class Prv_lcsc_LcscSearchArgs_u1_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_lcsc_LcscPart_Out(TypedDict):
     code: str
@@ -69987,6 +70030,46 @@ class Prv_newsweek_NewsweekByDate_Out_articles_item_Out(TypedDict):
     id: str
     url: str
     updatedAt: str | None
+
+class Prv_newsweek_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_newsweek_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_newsweek_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_newsweek_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_newsweek_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_newsweek_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_newsweek_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_newsweek_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_newyorkpost_NypostMyProfile_Out(TypedDict):
     email: str | None
@@ -81611,12 +81694,14 @@ class Prv_quora_GetAnswersArgs_In(TypedDict):
     url: NotRequired[str]
     title: NotRequired[str]
     cursor: NotRequired[str]
+    after: NotRequired[str]
     count: NotRequired[float]
 
 class Prv_quora_QuoraAnswersPage_Out(TypedDict):
     questionId: str
     answers: list[Prv_quora_QuoraAnswersPage_Out_answers_item_Out]
     nextCursor: str | None
+    coverage: Prv_quora_ListCoverage_Out
 
 class Prv_quora_QuoraAnswersPage_Out_answers_item_Out(TypedDict):
     id: str
@@ -81625,6 +81710,14 @@ class Prv_quora_QuoraAnswersPage_Out_answers_item_Out(TypedDict):
     content: str
     upvotes: float
     createdAt: NotRequired[str]
+
+class Prv_quora_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_quora_GetProfileArgs_In(TypedDict):
     url: NotRequired[str]
@@ -130654,7 +130747,10 @@ class Prv_delaware_corps(Protocol):
         """Search Delaware's Division of Corporations register by entity name or file number;
         returns each matching corporation, LLC or partnership's file number and name (active and
         inactive alike), up to the Division's own 50-result ceiling, saying when the search was
-        cut off.
+        cut off. `coverage` says how much of the match list came back: below the ceiling a
+        `limit` cut gives `coverage.nextCursor`, passed back as `after` with the same name or
+        fileNumber; past the ceiling (`stopReason` `source-cap`, no cursor) the Division serves
+        no more, so search a narrower name.
         """
 
 class Prv_dell(Protocol):
@@ -132592,10 +132688,11 @@ class Prv_druni(Protocol):
     stock per size.
     """
 
-    async def findProducts(self, query: str, limit: float | None = None, /) -> Prv_druni_findProducts_return_Out:
+    async def findProducts(self, query: str, limit: float | None = None, page: float | None = None, /) -> Prv_druni_findProducts_return_Out:
         """Searches druni.es's own product sitemap by the words in a product name (brand,
         fragrance, line — "black opium", "good girl carolina herrera") and returns matching
-        product page URLs, plainest product first. The door getProduct needs.
+        product page URLs, plainest product first, `total` counting every match; read on with
+        `page` up to `pageCount`. The door getProduct needs.
         """
 
     async def getProduct(self, ref: str, /) -> Prv_druni_DruniProduct_Out:
@@ -144969,10 +145066,17 @@ class Prv_lcsc(Protocol):
     """
 
     async def search(self, args: str | Prv_lcsc_LcscSearchArgs_u1_In, /) -> list[Prv_lcsc_LcscPart_Out]:
-        """Searches LCSC's electronic-components catalog. Pass a manufacturer part number
-        ("STM32F103C8T6") for exact matches, or a phrase ("10k resistor 0603") for the
-        best-matching category's parts. Each part has its LCSC code (C…), model, brand, package,
-        stock, minimum order, USD price breaks and datasheet URL.
+        """Searches LCSC's electronic-components catalog the way its own search page does. Pass a
+        manufacturer part number ("STM32F103C8T6") or a phrase ("10k resistor 0603"): the exact
+        part-number matches come first, then every part in each category the site matched, in
+        its own category order (or, when only some words matched, its own ranked list). Each
+        part has its LCSC code (C…), model, brand, package, stock, minimum order, USD price
+        breaks and datasheet URL. The array also carries `coverage` (how many came back, LCSC's
+        own match count as `available`, and why it stopped): pass `rows.coverage?.nextCursor`
+        back as `after`, with the same `query`, for the next rows; null once every match was
+        read. LCSC serves at most 5,000 rows of one category (or of a partial-match list): past
+        that `stopReason` is `source-cap` with no cursor, so narrow the query. `coverage` does
+        not survive `JSON.stringify(rows)`, so read it before returning the rows.
         """
 
     async def product(self, args: str | Prv_lcsc_LcscProductArgs_u1_In, /) -> Prv_lcsc_LcscProduct_Out:
@@ -150406,6 +150510,18 @@ class Prv_newsweek(Protocol):
         past date.
         """
 
+    async def signup(self, args: Any, /) -> Prv_newsweek_signup_return_u0_Out | Prv_newsweek_signup_return_u1_Out | Prv_newsweek_signup_return_u2_Out | Prv_newsweek_signup_return_u3_Out:
+        """Makes a NEW Newsweek account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_newsweek_confirmSignup_return_u0_Out | Prv_newsweek_confirmSignup_return_u1_Out | Prv_newsweek_confirmSignup_return_u2_Out | Prv_newsweek_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_newyorkpost(Protocol):
     """New York Post's news, read logged out: headlines, sections, search, articles,
     columnists, videos, podcasts and horoscopes. Comments and newsletters need a caller
@@ -153363,10 +153479,11 @@ class Prv_perfumesclub(Protocol):
     price and stock per size.
     """
 
-    async def findProducts(self, query: str, limit: float | None = None, /) -> Prv_perfumesclub_findProducts_return_Out:
+    async def findProducts(self, query: str, limit: float | None = None, page: float | None = None, /) -> Prv_perfumesclub_findProducts_return_Out:
         """Searches perfumesclub.com's own product sitemap by the words in a product name (brand,
         fragrance, line — "black opium", "good girl carolina herrera") and returns matching
-        product page URLs, plainest product first. The door getProduct needs.
+        product page URLs, plainest product first, `total` counting every match; read on with
+        `page` up to `pageCount`. The door getProduct needs.
         """
 
     async def getProduct(self, ref: str, /) -> Prv_perfumesclub_PerfumesclubProduct_Out:
@@ -155990,7 +156107,10 @@ class Prv_quora(Protocol):
     async def getAnswers(self, args: Prv_quora_GetAnswersArgs_In, /) -> Prv_quora_QuoraAnswersPage_Out:
         """Pages through a question's answers beyond the first page getQuestion embeds, using the
         site's own answer-pagination request — taking the SAME url/title getQuestion takes, plus
-        an optional cursor (from a previous call's nextCursor) and count. Signed out, same as
+        an optional cursor (a previous call's `coverage.nextCursor`) and count. `coverage` says
+        how much of the list a page is: `limit` with a `nextCursor` means more pages, `complete`
+        means Quora has no next page. Quora lists the answers of merged questions too, so the
+        same answer id can come back on two pages: key rows by id. Signed out, same as
         getQuestion.
         """
 

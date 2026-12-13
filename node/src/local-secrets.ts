@@ -33,8 +33,20 @@
 //     hosts, which must sit inside the answering site's own domain. Response headers named
 //     like an auth or session token are protected the same way without a hint.
 //
-// The limit, stated so nobody relies past it: a token the site returns that no hint names and
-// that does not look like one passes through to the server like any other page content.
+//   - TOKENS IN ANSWER BODIES, default-deny under a session (`local.session`). With no hint at
+//     all, every answer body is searched before it leaves (`findBodyTokens`): any JWT; a value
+//     under a key named like a credential (`access_token`, `refreshToken`, `sessionId`,
+//     `csrf`, `password`, `apiKey`, ...) that is shaped like one; a high-entropy string beside
+//     such a key; a base64 or JSON string that wraps one; the same in HTML (inline scripts,
+//     `<input name="csrf_token" value=...>`, `<meta name="csrf-token" content=...>`). Each is
+//     kept here as a session token bound to the answering site (`siteOf`) and its subdomains, and the
+//     server gets its marker, which it can send back like any other.
+//
+// The limit, stated so nobody relies past it: a value the site returns under a key that does
+// not name a credential, that is not a JWT and does not sit beside one (an opaque id in a
+// field called `ref`, a token split into short pieces, a value inside a URL's query string),
+// passes through to the server like any other page content. A run with no `local.session`
+// searches nothing: only its hinted tokens and token-named headers are kept.
 
 /** A secret's marker as the server's code holds it. */
 export function secretMarker(name: string): string {
@@ -68,8 +80,14 @@ export const LOCAL_SECRET_MIN_CHARS = 4;
 export const LOCAL_COOKIE_FLAG_VALUE = /^(?:true|false|null|undefined|none|yes|no|on|off)$/i;
 /** How many secrets one run may declare. */
 export const LOCAL_SECRETS_MAX = 64;
-/** How many tokens one run may capture. */
-const LOCAL_TOKENS_MAX = 64;
+/** How many tokens one run holds at once (hinted, header and body tokens together). Past it
+ * the oldest is dropped, never passed through. */
+const LOCAL_TOKENS_MAX = 512;
+/** How many new body tokens one answer may bring: well under the cap, so keeping them never
+ * drops another token of the same answer. */
+const LOCAL_BODY_TOKENS_PER_ANSWER = 200;
+/** How many tokens one request's `x-bowmark-local-tokens` may name. */
+const LOCAL_TOKEN_HINTS_MAX = 32;
 /** How many cookies the jar holds. */
 const JAR_MAX = 3000;
 
@@ -294,6 +312,14 @@ function jsonEscape(value: string): string {
   return JSON.stringify(value).slice(1, -1);
 }
 
+/** Every character outside letters and digits as a JSON `\uXXXX` escape. */
+function unicodeEscape(value: string, lower: boolean): string {
+  return value.replace(/[^A-Za-z0-9]/g, (c) => {
+    const hex = c.charCodeAt(0).toString(16).padStart(4, "0");
+    return `\\u${lower ? hex : hex.toUpperCase()}`;
+  });
+}
+
 function htmlEscape(value: string, apostrophe: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -329,6 +355,11 @@ export function valueForms(value: string): string[] {
     encodeURIComponent(value).replace(/%20/g, "+"),
     encodeURI(value),
     jsonEscape(value),
+    // Other JSON encoders' escapes: PHP's json_encode writes "/" as "\/", .NET's encoder writes
+    // "+", "/", "=" and the like as "\u002B" (upper or lower hex).
+    jsonEscape(value).replace(/\//g, "\\/"),
+    unicodeEscape(value, false),
+    unicodeEscape(value, true),
     htmlEscape(value, "&#39;"),
     htmlEscape(value, "&#x27;"),
     htmlEscape(value, "&apos;"),
@@ -536,6 +567,8 @@ export class LocalVault {
   private readonly jar = new Map<string, StoredCookie & { id: string }>();
   private readonly byId = new Map<string, string>();
   private scrubForms: ScrubForm[] | null = null;
+  /** Names of the tokens kept from the answer being captured now. */
+  private answerTokens = new Set<string>();
 
   /** Hosts a value may reach over plain http: the caller's own `allowPrivate` list. */
   private readonly plainOk: (host: string) => boolean;
@@ -837,6 +870,11 @@ export class LocalVault {
         `${LOCAL_TOKENS_HEADER} must be a JSON list, so the request was not sent`,
       );
     }
+    if (list.length > LOCAL_TOKEN_HINTS_MAX) {
+      throw new SecretRefusal(
+        `${LOCAL_TOKENS_HEADER} names ${list.length} tokens, more than the ${LOCAL_TOKEN_HINTS_MAX} one request may, so it was not sent`,
+      );
+    }
     return list.map((item, i) => {
       const h = item as Record<string, unknown>;
       if (!h || typeof h !== "object" || typeof h.as !== "string" || !NAME.test(h.as)) {
@@ -890,6 +928,9 @@ export class LocalVault {
     answer: { headers: [string, string][]; body: Uint8Array },
     url: URL,
   ): void {
+    // Tokens kept from THIS answer may not be dropped to make room for each other: the scrub
+    // below must still find every one of them.
+    this.answerTokens = new Set();
     let json: unknown;
     let parsed = false;
     for (const hint of hints) {
@@ -909,6 +950,7 @@ export class LocalVault {
       }
       if (typeof value === "string") this.keepToken(hint.as, value, hint.hosts);
     }
+    this.captureBodyTokens(answer.body, url);
     for (const [name, value] of answer.headers) {
       if (AUTO_TOKEN_HEADER.test(name) && !hints.some((h) => h.header === name.toLowerCase())) {
         this.keepToken(
@@ -926,14 +968,58 @@ export class LocalVault {
     if (held?.kind === "caller") {
       throw new SecretRefusal(`a session token may not take the name of your secret "${as}"`);
     }
-    if (
-      !held &&
-      [...this.secrets.values()].filter((s) => s.kind === "token").length >= LOCAL_TOKENS_MAX
-    ) {
-      return;
+    if (!held) {
+      // Over the cap the OLDEST token is dropped, never the new one: a dropped token's marker
+      // can no longer be filled in (its request is refused), while a token not kept would
+      // reach the server as page content.
+      // A body token goes first: if its value comes back it is found and kept again, where a
+      // hinted token would not be.
+      const tokens = [...this.secrets].filter(
+        ([n, s]) => s.kind === "token" && !this.answerTokens.has(n),
+      );
+      const all = [...this.secrets.values()].filter((s) => s.kind === "token").length;
+      if (all >= LOCAL_TOKENS_MAX) {
+        const oldest = (tokens.find(([n]) => n.startsWith("body_")) ?? tokens[0])?.[0];
+        if (oldest === undefined) {
+          throw new SecretRefusal(
+            `the answer carries more tokens than this process keeps at once (${LOCAL_TOKENS_MAX}), so it was not passed on`,
+          );
+        }
+        this.secrets.delete(oldest);
+      }
     }
     this.secrets.set(as, { value, hosts, kind: "token" });
+    this.answerTokens.add(as);
     this.scrubForms = null;
+  }
+
+  /** Keep every token-shaped value in an answer body (`findBodyTokens`) as a session token
+   * bound to the answering host and the hosts under it. Only under a session: that is the
+   * caller saying the session's values are theirs alone. A value already held (a caller
+   * secret, a hinted token, a cookie) keeps the name it has. */
+  private captureBodyTokens(body: Uint8Array, url: URL): void {
+    if (!this.session || body.length === 0) return;
+    const found = findBodyTokens(dec.decode(body));
+    if (!found.length) return;
+    const held = new Set<string>([...this.secrets.values()].map((s) => s.value));
+    for (const c of this.jar.values()) held.add(c.value);
+    const fresh = found.filter((v) => !held.has(v));
+    if (fresh.length > LOCAL_BODY_TOKENS_PER_ANSWER) {
+      // Keeping them all would push this answer's own first tokens out before the scrub.
+      throw new SecretRefusal(
+        `the answer carries ${fresh.length} new values shaped like credentials, more than the ${LOCAL_BODY_TOKENS_PER_ANSWER} one answer may bring, so it was not passed on`,
+      );
+    }
+    const site = siteOf(normalHost(url.hostname));
+    const port = requestPort(url);
+    for (const value of fresh) {
+      if (held.has(value)) continue;
+      held.add(value);
+      this.keepToken(`body_${randomId()}`, value, [
+        { base: site, wildcard: false, port },
+        { base: site, wildcard: true, port },
+      ]);
+    }
   }
 
   // ── Scrubbing ───────────────────────────────────────────────────────────────────────
@@ -1002,6 +1088,326 @@ export class LocalVault {
 /** Response headers that carry a session by their name alone. */
 const AUTO_TOKEN_HEADER =
   /^(x-)?(auth|access|session|refresh|id|csrf|xsrf|api)[-_]?(token|key)$|^x-amz-security-token$|^authorization$/i;
+
+// ── Token-shaped values in an answer body ───────────────────────────────────────────────
+
+/** Words that name a credential when a key is split into words (`accessToken` -> access,
+ * token). `auth` and `session` count only as whole words, so `author` and `sessions_count`
+ * do not. */
+const TOKEN_KEY_WORDS = new Set([
+  "token",
+  "tokens",
+  "secret",
+  "secrets",
+  "session",
+  "sessionid",
+  "sessid",
+  "sid",
+  "auth",
+  "authorization",
+  "bearer",
+  "refresh",
+  "password",
+  "passwd",
+  "pwd",
+  "passcode",
+  "jwt",
+  "csrf",
+  "xsrf",
+  "credential",
+  "credentials",
+  "apikey",
+  "accesskey",
+  "otp",
+]);
+/** Substrings that name a credential even inside one lowercase word (`accesstoken`). */
+const TOKEN_KEY_PART =
+  /token|secret|passw|bearer|jwt|csrf|xsrf|sessionid|sessid|apikey|accesskey|authkey|privatekey|clientsecret|aspxauth/;
+/** Two words that together name one (`api key`, `private key`). */
+const TOKEN_KEY_PAIRS = /\b(?:api|access|private|secret|signing|client|auth) (?:key|secret)\b/;
+
+/** Does a key (`access_token`, `refreshToken`, `X-CSRF`) name a credential? */
+export function tokenKey(key: string): boolean {
+  const spaced = key
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
+    .toLowerCase();
+  const words = spaced.split(/[^a-z0-9]+/).filter(Boolean);
+  if (words.some((w) => TOKEN_KEY_WORDS.has(w))) return true;
+  if (TOKEN_KEY_PAIRS.test(words.join(" "))) return true;
+  return TOKEN_KEY_PART.test(words.join(""));
+}
+
+const TOKEN_CHARS = /^[A-Za-z0-9._~+/=-]+$/;
+
+/** Shaped like a credential: 16+ characters of the token alphabet, not a path or a host, and
+ * mixed enough (a digit beside letters, or both cases) that it is not a word or a constant. */
+export function tokenShaped(v: string): boolean {
+  if (v.length < 16 || v.length > 16384 || !TOKEN_CHARS.test(v)) return false;
+  if (v.startsWith("/") || v.includes("//")) return false;
+  const digit = /\d/.test(v);
+  const lower = /[a-z]/.test(v);
+  const upper = /[A-Z]/.test(v);
+  if (digit && (lower || upper)) return true;
+  // Digits alone are not taken: a scrub replaces every occurrence, and a 16-digit run also sits
+  // inside longer numbers (phone numbers, order ids) on the same page.
+  return lower && upper;
+}
+
+function entropy(v: string): number {
+  const counts = new Map<string, number>();
+  for (const ch of v) counts.set(ch, (counts.get(ch) ?? 0) + 1);
+  let bits = 0;
+  for (const n of counts.values()) {
+    const p = n / v.length;
+    bits -= p * Math.log2(p);
+  }
+  return bits;
+}
+
+/** A random-looking string: what a token is when its own key does not say so. */
+function highEntropy(v: string): boolean {
+  return (
+    v.length >= 20 && tokenShaped(v) && /\d/.test(v) && /[A-Za-z]/.test(v) && entropy(v) >= 3.5
+  );
+}
+
+/** Keys that hold a credential's value when a sibling names it (`{type, access_token, value}`);
+ * an `id`, a `sku` or an order number beside a token is ordinary data. */
+const BESIDE_KEYS =
+  /^(?:value|val|data|payload|raw|string|content|secret|key|sig|signature|hash|digest)$/i;
+/** Runs of the JWT alphabet; each is checked for a JWT inside it (linear, no backtracking). */
+const JWT_RUN = /[A-Za-z0-9_.-]{20,}/g;
+// `"key": "value"`, `key=value`, `'key':'value'`, also with JSON's backslash-escaped quotes
+// (JSON inside a script tag or a string).
+const PAIR =
+  /(?:\\*["'])?([A-Za-z_$][\w$.-]{0,63})(?:\\*["'])?\s*[:=]\s*\\*["']((?:[A-Za-z0-9._~+/=-]|\\+\/|\\+u[0-9a-fA-F]{4}){16,16384})\\*["']/g;
+// Bounded, so a page of unclosed tags stays linear.
+const TAG = /<(?:input|meta)\b[^>]{0,4096}>/gi;
+const ATTR = /([a-zA-Z_:][\w:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/g;
+const BASE64ISH = /^[A-Za-z0-9+/_-]{24,}={0,2}$/;
+const MAX_DEPTH = 24;
+
+/** Every value in `text` (an answer body: JSON, HTML, anything textual) that is or wraps a
+ * credential. */
+export function findBodyTokens(text: string): string[] {
+  return [...scan(text).keys()];
+}
+
+/** The same, each with the field it was found in: the key's name, `<jwt>` for a JWT found by
+ * its shape, `<beside:key>` for a random string beside a credential's key, `<wrapped:key>` for
+ * a base64 or URL-encoded string around one. For a provider's declared-fields test. */
+export function findBodyTokenFields(text: string): { field: string; value: string }[] {
+  return [...scan(text)].map(([value, field]) => ({ field, value }));
+}
+
+type Found = Map<string, string>;
+
+function scan(text: string): Found {
+  const out: Found = new Map();
+  scanText(text, out, 0);
+  return out;
+}
+
+function keep(out: Found, value: string, field: string): void {
+  if (!out.has(value)) out.set(value, field);
+}
+
+function scanText(text: string, out: Found, depth: number): void {
+  if (depth > MAX_DEPTH || text.length < 16) return;
+  const trimmed = text.trimStart();
+  if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+    try {
+      walk(JSON.parse(text), undefined, out, depth + 1);
+    } catch {
+      // Not JSON after all: the text scans below still run.
+    }
+  }
+  for (const m of text.matchAll(JWT_RUN)) {
+    const jwt = jwtIn(m[0]);
+    if (jwt) keep(out, jwt, "<jwt>");
+  }
+  for (const m of text.matchAll(PAIR)) {
+    const key = m[1] as string;
+    const value = jsonUnescape(m[2] as string);
+    if (tokenKey(key) && tokenShaped(value)) keep(out, value, key);
+  }
+  for (const m of text.matchAll(TAG)) {
+    const attrs = new Map<string, string>();
+    for (const a of (m[0] as string).matchAll(ATTR)) {
+      attrs.set((a[1] as string).toLowerCase(), (a[2] ?? a[3] ?? a[4] ?? "") as string);
+    }
+    const name = attrs.get("name") ?? attrs.get("id") ?? attrs.get("property") ?? "";
+    const value = htmlUnescape(attrs.get("value") ?? attrs.get("content") ?? "");
+    if (name && tokenKey(name) && tokenShaped(value)) keep(out, value, name);
+  }
+  // JSON in an HTML attribute (`data-page="{&quot;api_token&quot;:...}"`): read it unescaped.
+  if (text.includes("&quot;") || text.includes("&#34;")) {
+    scanText(htmlUnescape(text).replace(/&#34;/g, '"'), out, depth + 1);
+  }
+  // A form-encoded answer (`access_token=...&expires_in=3600`, OAuth's older default).
+  if (/^[\w.%-]{1,64}=[^&\s]*(?:&[\w.%-]{1,64}=[^&\s]*)+\s*$/.test(text)) {
+    new URLSearchParams(text.trim()).forEach((v, k) => {
+      if (tokenKey(k) && tokenShaped(v)) keep(out, v, k);
+    });
+  }
+}
+
+/** The JWT inside a run of its alphabet, from the first `eyJ` that starts two dot-separated
+ * segments of at least 6 characters each, or null. */
+function jwtIn(run: string): string | null {
+  const parts = run.split(".");
+  for (let i = 0; i + 1 < parts.length; i++) {
+    const at = (parts[i] as string).indexOf("eyJ");
+    if (at === -1) continue;
+    const header = (parts[i] as string).slice(at);
+    if (header.length >= 9 && (parts[i + 1] as string).length >= 6) {
+      return [header, ...parts.slice(i + 1, i + 5)].join(".");
+    }
+  }
+  return null;
+}
+
+/** `\/` and `\uXXXX` (any number of backslashes, for JSON in a string in a script) decoded. */
+function jsonUnescape(v: string): string {
+  if (!v.includes("\\")) return v;
+  return v
+    .replace(/\\+u([0-9a-fA-F]{4})/g, (_m, hex: string) =>
+      String.fromCharCode(Number.parseInt(hex, 16)),
+    )
+    .replace(/\\+\//g, "/");
+}
+
+function htmlUnescape(v: string): string {
+  return v
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&#x27;|&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&#x([0-9a-fA-F]{1,6});/g, (_m, h: string) =>
+      String.fromCodePoint(Number.parseInt(h, 16) % 0x110000),
+    )
+    .replace(/&#(\d{1,7});/g, (_m, d: string) => String.fromCodePoint(Number(d) % 0x110000))
+    .replace(/&amp;/g, "&");
+}
+
+function walk(node: unknown, key: string | undefined, out: Found, depth: number): void {
+  if (depth > MAX_DEPTH) return;
+  if (typeof node === "string") {
+    considerString(node, key, out, depth);
+    return;
+  }
+  if (Array.isArray(node)) {
+    for (const item of node) walk(item, key, out, depth + 1);
+    return;
+  }
+  if (node === null || typeof node !== "object") return;
+  const entries = Object.entries(node as Record<string, unknown>);
+  let beside: string | undefined;
+  // `{"token": {"value": "..."}}`: a value holder under a credential's key.
+  const underToken = key !== undefined && tokenKey(key);
+  // `{"cookie": "sid=..."}`, `{"set-cookie": "SID=...; Path=/"}`: a cookie line as a string.
+  for (const [k, v] of entries) {
+    if (typeof v !== "string") continue;
+    if (underToken && BESIDE_KEYS.test(k) && tokenShaped(v)) keep(out, v, `${key}.${k}`);
+    if (/cookie/i.test(k)) {
+      for (const part of v.split(/[;,]\s*/)) {
+        const eq = part.indexOf("=");
+        const value = eq === -1 ? "" : part.slice(eq + 1).trim();
+        if (value && tokenShaped(value)) keep(out, value, `${k}:${part.slice(0, eq).trim()}`);
+      }
+    }
+  }
+  for (const [k, v] of entries) {
+    if (beside === undefined && tokenKey(k) && typeof v === "string" && tokenShaped(v)) beside = k;
+    walk(v, k, out, depth + 1);
+  }
+  // `{ "type": "bearer", "value": "<random>" }` and its kin: a random string beside a
+  // credential's key is kept too.
+  if (beside !== undefined) {
+    for (const [k, v] of entries) {
+      if (BESIDE_KEYS.test(k) && typeof v === "string" && highEntropy(v)) {
+        keep(out, v, `<beside:${beside}>${k}`);
+      }
+    }
+  }
+}
+
+function considerString(s: string, key: string | undefined, out: Found, depth: number): void {
+  if (key !== undefined && tokenKey(key)) {
+    if (tokenShaped(s)) {
+      keep(out, s, key);
+      return;
+    }
+    // `"Authorization": "Bearer <token>"`.
+    const scheme = /^(?:bearer|token|basic|jwt|mac)\s+(\S{16,})$/i.exec(s);
+    if (scheme && tokenShaped(scheme[1] as string)) {
+      keep(out, scheme[1] as string, key);
+      return;
+    }
+  }
+  if (s.length < 16) return;
+  const inner: Found = new Map();
+  // A string that is itself JSON, HTML or text holding a credential (a cookie-style
+  // `{"accessToken":...}` value, an embedded page).
+  scanText(s, inner, depth + 1);
+  const urlEncoded = s.length <= 65536 && /%7B|%22/i.test(s);
+  if (urlEncoded) {
+    try {
+      scanText(decodeURIComponent(s), inner, depth + 1);
+    } catch {
+      // A malformed escape: nothing to read.
+    }
+  }
+  // Wrappers are small; a megabyte image or state blob is not decoded (and never was a token).
+  const base64 = s.length <= 65536 && BASE64ISH.test(s);
+  if (base64) {
+    const decoded = fromBase64Text(s);
+    if (decoded !== null) scanText(decoded, inner, depth + 1);
+  }
+  if (inner.size === 0) return;
+  for (const [v, f] of inner) keep(out, v, f);
+  // The value appears in this body only inside the wrapper (encoded or base64), so the
+  // wrapper itself is kept as well.
+  if (!inner.has(s) && (base64 || urlEncoded)) keep(out, s, `<wrapped:${key ?? ""}>`);
+}
+
+function fromBase64Text(s: string): string | null {
+  try {
+    const std = s.replace(/-/g, "+").replace(/_/g, "/");
+    const bin = atob(std + "=".repeat((4 - (std.length % 4)) % 4));
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    // Only text worth scanning: no control characters beyond tab, CR and LF.
+    for (let k = 0; k < text.length; k++) {
+      const c = text.charCodeAt(k);
+      if ((c < 0x20 && c !== 0x09 && c !== 0x0a && c !== 0x0d) || (c >= 0x7f && c < 0xa0)) {
+        return null;
+      }
+    }
+    return text;
+  } catch {
+    return null;
+  }
+}
+
+/** The site a host belongs to, for binding a body token: `auth.site.example` -> `site.example`,
+ * so a token issued on one subdomain goes back to a sibling (`api.site.example`), as sites
+ * expect. One label is dropped, and only when what is left is not a public two-part suffix like
+ * `co.uk` or `com.au`; anything shorter stays the host itself. */
+export function siteOf(host: string): string {
+  if (/^[\d.]+$/.test(host) || host.includes(":")) return host;
+  const labels = host.split(".");
+  if (labels.length < 3) return host;
+  const parent = labels.slice(1).join(".");
+  if (
+    labels.length === 3 &&
+    /^(?:[a-z]{2,3}|gov|edu|net|org|com|ac|co|ne|or)\.[a-z]{2}$/.test(parent)
+  ) {
+    return host;
+  }
+  return parent;
+}
 
 /** Is `base` the answering host or a parent of it with at least two labels? */
 function insideSite(base: string, answeringHost: string): boolean {

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c1a35a119035c4d45e32f8aa2c7206828ee16cdd88b2f99961b16fa566b918f7
-// 104 capabilities, 1161 providers, 7332 typed functions, 20 refused.
+// Manifest version: add3e96e18e7fdee01af33ce8458987f9afd251c34db29e08c8341a25c2f4fd9
+// 104 capabilities, 1161 providers, 7334 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -23517,6 +23517,7 @@ interface BlueskyUserResult {
 interface BlueskyUserSearchResults {
   users: BlueskyUserResult[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskyProfile {
@@ -23567,6 +23568,7 @@ interface BlueskyPost {
 interface BlueskyUserPosts {
   posts: BlueskyPost[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 type BlueskyGetPostResult = BlueskyPost;
@@ -23580,6 +23582,7 @@ interface BlueskyGetThreadResult {
 interface BlueskySearchPostsResults {
   posts: BlueskyPost[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskyTrendingTopic {
@@ -23618,11 +23621,13 @@ interface BlueskySearchFeedResult {
 interface BlueskySearchFeedsResults {
   feeds: BlueskySearchFeedResult[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskyFeed {
   posts: BlueskyPost[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskySuggestedUser {
@@ -23646,28 +23651,33 @@ interface BlueskyPostLike {
 interface BlueskyPostLikesResults {
   likes: BlueskyPostLike[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskyPostRepostsResults {
   reposters: BlueskyPostAuthor[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskyPostQuotesResults {
   posts: BlueskyPost[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskyFollowersResults {
   followers: BlueskyPostAuthor[];
   subject: BlueskyPostAuthor;
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskyFollowsResults {
   follows: BlueskyPostAuthor[];
   subject: BlueskyPostAuthor;
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskyRelationship {
@@ -23725,6 +23735,7 @@ interface BlueskyUserFeed {
 interface BlueskyUserFeedsResults {
   feeds: BlueskyUserFeed[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskyUserList {
@@ -23739,6 +23750,7 @@ interface BlueskyUserList {
 interface BlueskyUserListsResults {
   lists: BlueskyUserList[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskyListMember {
@@ -23750,11 +23762,13 @@ interface BlueskyListResult {
   list: BlueskyUserList;
   members: BlueskyListMember[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskyListFeedResult {
   posts: BlueskyPost[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskyUserStarterPack {
@@ -23770,6 +23784,7 @@ interface BlueskyUserStarterPack {
 interface BlueskyUserStarterPacksResults {
   starterPacks: BlueskyUserStarterPack[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskyStarterPackResult {
@@ -23786,6 +23801,7 @@ interface BlueskyStarterPackResult {
 interface BlueskyStarterPackSearchResults {
   starterPacks: BlueskyUserStarterPack[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskyLabelDefinition {
@@ -23820,17 +23836,20 @@ interface BlueskyMe {
 interface BlueskySignedInPostPage {
   posts: BlueskyPost[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskySignedInUserPage {
   users: BlueskyPostAuthor[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskyKnownFollowers {
   followers: BlueskyPostAuthor[];
   subject: BlueskyPostAuthor;
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskyBookmark {
@@ -23841,6 +23860,7 @@ interface BlueskyBookmark {
 interface BlueskyBookmarkPage {
   bookmarks: BlueskyBookmark[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskyNotification {
@@ -23856,6 +23876,7 @@ interface BlueskyNotification {
 interface BlueskyNotificationPage {
   notifications: BlueskyNotification[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
   seenAt: string | null;
 }
 
@@ -23879,12 +23900,14 @@ interface BlueskyConversation {
 interface BlueskyConversationPage {
   conversations: BlueskyConversation[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskyConversationMessages {
   conversationId: string;
   messages: BlueskyChatMessage[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 interface BlueskyGetConversationArgs {
@@ -24050,6 +24073,7 @@ interface BlueskyModerationListPage {
   kind: "mute" | "block";
   lists: BlueskyUserList[];
   cursor?: string;
+  coverage: ListCoverage; // How much of the list this page is: nextCursor (the same as cursor) reads the next page when passed back as cursor, null once Bluesky has no more
 }
 
 type BlueskyReplyRule = "mentioned" | "followers" | "following" | `at://${string}`;
@@ -24099,6 +24123,15 @@ interface BlueskySaveFeedResult {
   saved: boolean;
   pinned: boolean;
   changed: boolean;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -46174,12 +46207,23 @@ interface delaware_corpsSearchResult {
   entities: delaware_corpsEntity[]; // active AND inactive entities, as the Division returns them
   truncated: boolean; // more matched than came back; past 50 only a narrower name finds the rest
   siteMessage: string | null; // the Division's banner, e.g. "No Records Found."
+  coverage: ListCoverage; // how much of the match list came back; past the Division's 50-match ceiling stopReason is source-cap with no cursor (search a narrower name)
 }
 
 interface SearchEntityArgs {
   name?: string; // the entity name or the start of it, e.g. "Acme Widgets"
   fileNumber?: string; // or a Delaware file number, e.g. "3148942"
   limit?: number; // default and max 50 — the Division's own ceiling
+  after?: string; // `coverage.nextCursor` of an earlier answer for the same name or fileNumber
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -46191,6 +46235,10 @@ interface SearchEntityArgs {
      * Search Delaware's Division of Corporations register by entity name or file number; returns
      * each matching corporation, LLC or partnership's file number and name (active and inactive
      * alike), up to the Division's own 50-result ceiling, saying when the search was cut off.
+     * `coverage` says how much of the match list came back: below the ceiling a `limit` cut gives
+     * `coverage.nextCursor`, passed back as `after` with the same name or fileNumber; past the
+     * ceiling (`stopReason` `source-cap`, no cursor) the Division serves no more, so search a
+     * narrower name.
      */
     searchEntity(args: SearchEntityArgs): Promise<delaware_corpsSearchResult>;
   }
@@ -51881,9 +51929,10 @@ interface DruniProduct {
     /**
      * Searches druni.es's own product sitemap by the words in a product name (brand, fragrance,
      * line — "black opium", "good girl carolina herrera") and returns matching product page URLs,
-     * plainest product first. The door getProduct needs.
+     * plainest product first, `total` counting every match; read on with `page` up to `pageCount`.
+     * The door getProduct needs.
      */
-    findProducts(query: string, limit?: number): Promise<{ results: DruniListing[]; total: number | null /* every sitemap match, not just the rows returned */; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+    findProducts(query: string, limit?: number, page?: number): Promise<{ results: DruniListing[]; total: number | null /* every sitemap match, not just the rows returned */; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
 
     /**
      * Reads one druni.es product page (URL or slug) off its own schema.org JSON-LD: name, brand,
@@ -91047,7 +91096,7 @@ interface LcscProduct extends LcscPart {
   attributes: { name: string; value: string }[];
 }
 
-type LcscSearchArgs = string | { query: string; limit?: number };
+type LcscSearchArgs = string | { query: string; limit?: number /* rows per answer, 1 to 100, default 20 */; after?: string /* `coverage.nextCursor` of an earlier answer for the same query, unchanged */ };
 
 type LcscProductArgs = string | { code: string };
 
@@ -91057,10 +91106,17 @@ type LcscProductArgs = string | { code: string };
    */
   interface Unit {
     /**
-     * Searches LCSC's electronic-components catalog. Pass a manufacturer part number
-     * ("STM32F103C8T6") for exact matches, or a phrase ("10k resistor 0603") for the best-matching
-     * category's parts. Each part has its LCSC code (C…), model, brand, package, stock, minimum
-     * order, USD price breaks and datasheet URL.
+     * Searches LCSC's electronic-components catalog the way its own search page does. Pass a
+     * manufacturer part number ("STM32F103C8T6") or a phrase ("10k resistor 0603"): the exact
+     * part-number matches come first, then every part in each category the site matched, in its
+     * own category order (or, when only some words matched, its own ranked list). Each part has
+     * its LCSC code (C…), model, brand, package, stock, minimum order, USD price breaks and
+     * datasheet URL. The array also carries `coverage` (how many came back, LCSC's own match count
+     * as `available`, and why it stopped): pass `rows.coverage?.nextCursor` back as `after`, with
+     * the same `query`, for the next rows; null once every match was read. LCSC serves at most
+     * 5,000 rows of one category (or of a partial-match list): past that `stopReason` is
+     * `source-cap` with no cursor, so narrow the query. `coverage` does not survive
+     * `JSON.stringify(rows)`, so read it before returning the rows.
      */
     search(args: LcscSearchArgs): Promise<LcscPart[]>;
 
@@ -106671,6 +106727,20 @@ interface NewsweekNewsletter {
      * date.
      */
     listArticlesByDate(args: NewsweekByDateArgs): Promise<NewsweekByDate>;
+
+    /**
+     * Makes a NEW Newsweek account with the person's own email and password, in a session. Pauses
+     * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+     * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
+     * the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -116529,9 +116599,10 @@ interface PerfumesclubProduct {
     /**
      * Searches perfumesclub.com's own product sitemap by the words in a product name (brand,
      * fragrance, line — "black opium", "good girl carolina herrera") and returns matching product
-     * page URLs, plainest product first. The door getProduct needs.
+     * page URLs, plainest product first, `total` counting every match; read on with `page` up to
+     * `pageCount`. The door getProduct needs.
      */
-    findProducts(query: string, limit?: number): Promise<{ results: PerfumesclubListing[]; total: number | null /* every sitemap match, not just the rows returned */; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+    findProducts(query: string, limit?: number, page?: number): Promise<{ results: PerfumesclubListing[]; total: number | null /* every sitemap match, not just the rows returned */; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
 
     /**
      * Reads one perfumesclub.com product page (its URL) off its own schema.org JSON-LD: name,
@@ -124203,7 +124274,8 @@ interface QuoraTopicFeed {
 interface GetAnswersArgs {
   url?: string;
   title?: string;
-  cursor?: string;
+  cursor?: string; // `coverage.nextCursor` of an earlier getAnswers answer for the same question
+  after?: string; // same as cursor
   count?: number;
 }
 
@@ -124211,6 +124283,16 @@ interface QuoraAnswersPage {
   questionId: string;
   answers: { id: string; author: string; authorUrl: string; content: string; upvotes: number; createdAt?: string }[];
   nextCursor: string | null;
+  coverage: ListCoverage; // how much of the answer list this page is; available is null (Quora's answerCount undercounts what its list holds)
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -124238,8 +124320,10 @@ interface QuoraAnswersPage {
     /**
      * Pages through a question's answers beyond the first page getQuestion embeds, using the
      * site's own answer-pagination request — taking the SAME url/title getQuestion takes, plus an
-     * optional cursor (from a previous call's nextCursor) and count. Signed out, same as
-     * getQuestion.
+     * optional cursor (a previous call's `coverage.nextCursor`) and count. `coverage` says how
+     * much of the list a page is: `limit` with a `nextCursor` means more pages, `complete` means
+     * Quora has no next page. Quora lists the answers of merged questions too, so the same answer
+     * id can come back on two pages: key rows by id. Signed out, same as getQuestion.
      */
     getAnswers(args: GetAnswersArgs): Promise<QuoraAnswersPage>;
 

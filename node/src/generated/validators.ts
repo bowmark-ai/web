@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: c1a35a119035c4d45e32f8aa2c7206828ee16cdd88b2f99961b16fa566b918f7
-// 7304 checked, 20 unchecked.
+// Manifest version: add3e96e18e7fdee01af33ce8458987f9afd251c34db29e08c8341a25c2f4fd9
+// 7306 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "c1a35a119035c4d45e32f8aa2c7206828ee16cdd88b2f99961b16fa566b918f7",
+  "version": "add3e96e18e7fdee01af33ce8458987f9afd251c34db29e08c8341a25c2f4fd9",
   "units": {
     "address_validation": {
       "defs": {
@@ -32516,76 +32516,76 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "resolveHandle": "b1c33dc7bb2288e5",
-        "searchUsers": "9936822f23cfcbce",
-        "getProfile": "3cca9dd89544f7ef",
-        "getUserPosts": "c5b580b4c841f757",
-        "getPost": "414acad97e8ce573",
-        "getThread": "6e9e88e23fd41aed",
-        "getTrendingTopics": "bdbad750c5f83fc6",
-        "getTrends": "15d65379a1a8dd4c",
-        "searchPosts": "e3d9856bb9395d38",
-        "searchFeeds": "fe850d3e354bbd80",
-        "getFeed": "87cad0bb02ec8e39",
-        "suggestUsers": "cd4bfe035dda71d9",
-        "getPostLikes": "f1dec527f6039485",
-        "getPostReposts": "08970a021dc52a9b",
-        "getPostQuotes": "0b1f501d5b296d48",
-        "getFollowers": "e75be98c495fe8e2",
-        "getFollows": "9f8b3c8a3248f5e5",
-        "getRelationships": "0d3a8e14331c1996",
-        "getSuggestedFollows": "25c3a26d51018a9f",
-        "getSuggestedFeeds": "fff165d4ff0f05b8",
-        "getFeedInfo": "ad964df5ed6f712e",
-        "getSuggestedUsers": "37b7217e3eeb20ae",
-        "getUserFeeds": "d8b047c8797cac53",
-        "getUserLists": "dbfd97abe0557bb1",
-        "getList": "f0e721be86d0f35b",
-        "getListFeed": "828499e0c43e3dfe",
-        "getUserStarterPacks": "e9f7605c79a76401",
-        "getStarterPack": "6afe5064b6aace80",
-        "searchStarterPacks": "ce683b72916ceb7a",
-        "getLabelers": "5838ae9ae9f7dd95",
-        "getMe": "0537f47d632f6b8a",
-        "getTimeline": "36f9644d035ceaaf",
-        "getMyLikes": "36f9644d035ceaaf",
-        "listMutedUsers": "7de6a6457d47416b",
-        "listBlockedUsers": "7de6a6457d47416b",
-        "listBookmarks": "6acb8d91d56d3be4",
-        "listNotifications": "fb6dfc9e45771f23",
-        "listConversations": "d65e66bf50067777",
-        "getConversation": "00fce29ecde077f4",
-        "createPost": "0257a4b7b634a66c",
-        "deletePost": "526287ff61bf2d29",
-        "likePost": "93cc0fd5dcd8ab6e",
-        "repost": "93cc0fd5dcd8ab6e",
-        "bookmarkPost": "93cc0fd5dcd8ab6e",
-        "markNotificationsRead": "8d372ff55fd25bc8",
-        "updateProfile": "e0f7942b34db22f5",
-        "sendMessage": "a74032c6f8fd8d0c",
-        "setAvatar": "e743aad47a64af5c",
-        "createList": "6629fbdffc001189",
-        "addToList": "549751fc7f1bf656",
-        "createPostWithImages": "686d25c94236ff01",
-        "pinPost": "93cc0fd5dcd8ab6e",
-        "deleteList": "e5666c28f674a756",
-        "muteWord": "a29b50a377afb75e",
-        "muteThread": "09e9239ddfddeafd",
-        "muteConversation": "372e4f8efbf75749",
-        "leaveConversation": "fee6be5de653d34e",
-        "muteModerationList": "0aee601cee90f946",
-        "blockModerationList": "87ca336046c795a2",
-        "createPostWithVideo": "0d65909583582c07",
-        "listModerationLists": "5e66d7e43cd8d43e",
-        "setReplyRestriction": "9000b9e1427582db",
-        "listMutedWords": "b1ca4c573d4f2aaf",
-        "saveFeed": "1f6337df35694ad6",
-        "followUser": "b916e2422294039f",
-        "muteUser": "b916e2422294039f",
-        "blockUser": "b916e2422294039f",
-        "replyToPost": "caf40b83efa193fc",
-        "quotePost": "4d69fd8b2987981a",
-        "getKnownFollowers": "9ada22cfaeb9b7cc"
+        "resolveHandle": "d160123fb1e6c2f4",
+        "searchUsers": "99af8715bd0ef3cc",
+        "getProfile": "10b1ffd924882aff",
+        "getUserPosts": "43cb208913d0583f",
+        "getPost": "db904be98e91a053",
+        "getThread": "20439fa4d67dec7f",
+        "getTrendingTopics": "e3709091b7a018b1",
+        "getTrends": "b0807a3ba3dc1c04",
+        "searchPosts": "c3d48cade262d69b",
+        "searchFeeds": "245b74b4743a399f",
+        "getFeed": "2c3599755895e72e",
+        "suggestUsers": "e7fa8c2ba14c1b69",
+        "getPostLikes": "93f14ce020cfa162",
+        "getPostReposts": "b25c29baa613ffa0",
+        "getPostQuotes": "00526f115f3eac8b",
+        "getFollowers": "30ed6e210acfb5c9",
+        "getFollows": "f4465af7907afdee",
+        "getRelationships": "ece24e25db8020a2",
+        "getSuggestedFollows": "e5ceefb61a5c3f9f",
+        "getSuggestedFeeds": "1a8edb8f93b68406",
+        "getFeedInfo": "fc1435348d1d1873",
+        "getSuggestedUsers": "627aee5ba4e7a174",
+        "getUserFeeds": "179a72d0f49d6fef",
+        "getUserLists": "23ae1039be19cb2c",
+        "getList": "9f9d996413bde01a",
+        "getListFeed": "d8f64a4030f4ba78",
+        "getUserStarterPacks": "0bd3268d56a64a20",
+        "getStarterPack": "f7dbdd868f0ea947",
+        "searchStarterPacks": "019d91946ea5c48e",
+        "getLabelers": "03b9642965ed614d",
+        "getMe": "ea598224d6736194",
+        "getTimeline": "1a1a10528507d1cc",
+        "getMyLikes": "1a1a10528507d1cc",
+        "listMutedUsers": "580121593119c728",
+        "listBlockedUsers": "580121593119c728",
+        "listBookmarks": "b9b26982ed5199cf",
+        "listNotifications": "4f8cc3b7c9673723",
+        "listConversations": "55bdf9960db232c9",
+        "getConversation": "415a8d81793e4092",
+        "createPost": "83c6371608f6bb6e",
+        "deletePost": "6d6c463193e0e76e",
+        "likePost": "d0f47437b055e9a8",
+        "repost": "d0f47437b055e9a8",
+        "bookmarkPost": "d0f47437b055e9a8",
+        "markNotificationsRead": "bbf40d22d44b8527",
+        "updateProfile": "9062cb890d85cd4d",
+        "sendMessage": "8c53c3e494ad45dc",
+        "setAvatar": "b5db3e6fab4dd85a",
+        "createList": "d72462409fca9c99",
+        "addToList": "494b1fd8e3e2922b",
+        "createPostWithImages": "8a939ddb036bac46",
+        "pinPost": "d0f47437b055e9a8",
+        "deleteList": "add50fc992518b83",
+        "muteWord": "085088ebea670fd7",
+        "muteThread": "3427be0498e1fad6",
+        "muteConversation": "7c72af2b3475b480",
+        "leaveConversation": "312bf99cee1c10b5",
+        "muteModerationList": "54605df5f20d5545",
+        "blockModerationList": "c4048614ea9d814e",
+        "createPostWithVideo": "4c4e238d38c58680",
+        "listModerationLists": "ce23ff2db6c27849",
+        "setReplyRestriction": "7be455b28ece05bc",
+        "listMutedWords": "4699635c68492777",
+        "saveFeed": "b157993fbc66f923",
+        "followUser": "2eb4b1c1e638cb6f",
+        "muteUser": "2eb4b1c1e638cb6f",
+        "blockUser": "2eb4b1c1e638cb6f",
+        "replyToPost": "5d79f5b75751b9fe",
+        "quotePost": "7a2e5dae69e88ea9",
+        "getKnownFollowers": "5a914b649683f15d"
       }
     },
     "providers.bmwusa": {
@@ -61595,6 +61595,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -61612,7 +61619,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchEntity": "1d71b885d785f7bb"
+        "searchEntity": "a842a5f27dbed8a9"
       }
     },
     "providers.dell": {
@@ -70541,6 +70548,13 @@ export const VALIDATORS: ValidatorTable = {
               "k": "number"
             },
             "optional": true
+          },
+          {
+            "name": "page",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
           }
         ],
         "getProduct": [
@@ -70554,7 +70568,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findProducts": "9dfc2298f256e868",
+        "findProducts": "347560874e313cce",
         "getProduct": "352522991c92290d"
       }
     },
@@ -128013,6 +128027,13 @@ export const VALIDATORS: ValidatorTable = {
                     "k": "number"
                   },
                   "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
                 }
               ]
             }
@@ -128042,8 +128063,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "0e3e30287c15d230",
-        "product": "dc37d792585c811b"
+        "search": "e180b16af6e17bac",
+        "product": "bcba98c2d034fc18"
       }
     },
     "providers.leboncoin": {
@@ -151419,6 +151440,24 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -151439,7 +151478,9 @@ export const VALIDATORS: ValidatorTable = {
         "listPodcasts": "03c237bc9d8ff137",
         "listNewsletters": "d24b8dd86fc2c847",
         "listComments": "94043e7195184c76",
-        "listArticlesByDate": "e1c13703c5ad2efa"
+        "listArticlesByDate": "e1c13703c5ad2efa",
+        "signup": "3b4a596f61b1a015",
+        "confirmSignup": "ad970f9003bf6b09"
       }
     },
     "providers.newyorkpost": {
@@ -165527,6 +165568,13 @@ export const VALIDATORS: ValidatorTable = {
               "k": "number"
             },
             "optional": true
+          },
+          {
+            "name": "page",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
           }
         ],
         "getProduct": [
@@ -165540,7 +165588,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findProducts": "50a2668fce712fb2",
+        "findProducts": "99948c24f41a2697",
         "getProduct": "6b7c4963ad33b356"
       }
     },
@@ -177420,6 +177468,13 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             },
             {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
               "name": "count",
               "schema": {
                 "k": "number"
@@ -177704,20 +177759,20 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getQuestion": "3cf7c5c82fcf7efe",
-        "getAnswer": "144b90964fe2c564",
-        "getAnswers": "f8908f43c650133a",
-        "getProfile": "6b4e35f58f12e5dc",
-        "getProfileAnswers": "a57813cf5ace0d85",
-        "getSpace": "9947ac134ffc8fa5",
-        "getSpacePosts": "eafd474cf2e54229",
-        "getTopic": "93843030eab1b23c",
-        "searchQuestions": "7f98ec92a680a9d1",
-        "getHomeFeed": "5ffa94cb7428515c",
-        "getTopicFeed": "5c357992e778e5bd",
-        "getOwnProfile": "c25d2b1d2bf80742",
-        "signup": "68160c9702db6544",
-        "confirmSignup": "da4d5d5b0619eeaf"
+        "getQuestion": "063e9b7750e29d54",
+        "getAnswer": "377864cdec999b7d",
+        "getAnswers": "6dc549eae91220b9",
+        "getProfile": "658c878edb61926e",
+        "getProfileAnswers": "398bc63917013796",
+        "getSpace": "0610307feb39ed3e",
+        "getSpacePosts": "39d3941ce9ce0c36",
+        "getTopic": "5d9ca4f59351e88f",
+        "searchQuestions": "167aba8486be6455",
+        "getHomeFeed": "96a00ef234916fa6",
+        "getTopicFeed": "7a60805476ef63cc",
+        "getOwnProfile": "e542a72f0e52ff65",
+        "signup": "100dfd66218f272a",
+        "confirmSignup": "f8c49ab0add86fed"
       }
     },
     "providers.quotes_toscrape": {
