@@ -129,7 +129,7 @@ export interface RunEnvelope<T = unknown> {
    * On an `ip` verdict `error` starts with `egress_ip_blocked:`. See `diagnose()`. */
   diagnosis?: EgressDiagnosis;
   /** Present when the account owner has not accepted Bowmark's current Terms or
-   * Privacy Policy. The run is unaffected; `notice.message` is for your user. */
+   * Privacy Policy. The run is unaffected; `notice.message` is informational. */
   notice?: {
     kind: "legal_update";
     message: string;

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7e98e786caec551b46e3d6fdd5a7b303b769534703789036cc4f01e105bc4d58
-# 104 capabilities, 1161 providers, 7303 typed functions, 20 refused.
+# Manifest version: 8021d7b95c001dc667be1d0c2e8c0568fb88becd422676ce43c826cf65341439
+# 104 capabilities, 1161 providers, 7304 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -13701,6 +13701,7 @@ class Prv_bestbuy_bestbuyDealCategory_Out(TypedDict):
 class Prv_bestbuy_search_args_u1_In(TypedDict):
     query: str
     pageSize: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_bestbuy_bestbuyProduct_Out(TypedDict):
     sku: float
@@ -14250,12 +14251,14 @@ class Prv_bigrentz_BigrentzCategoryRow_Out(TypedDict):
 class Prv_bing_searchWeb_args_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_bing_BingSearchResult_Out(TypedDict):
     query: str
     results: list[Prv_bing_BingWebResult_Out]
     warnings: list[str]
     substituted: bool
+    coverage: Prv_bing_ListCoverage_Out
 
 class Prv_bing_BingWebResult_Out(TypedDict):
     source: Literal["bing"]
@@ -14265,9 +14268,18 @@ class Prv_bing_BingWebResult_Out(TypedDict):
     snippet: str | None
     published: str | None
 
+class Prv_bing_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_bing_searchWebBrowser_args_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_bing_searchNews_args_In(TypedDict):
     query: str
@@ -14289,14 +14301,6 @@ class Prv_bing_BingNewsResult_Out(TypedDict):
     published: str | None
     publisher: str | None
     imageUrl: str | None
-
-class Prv_bing_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_bing_searchImages_args_In(TypedDict):
     query: str
@@ -39466,6 +39470,38 @@ class Prv_fedex_fedexHelpArticle_Out(TypedDict):
     excerpt: str | None
     section: str | None
 
+class Prv_fedex_trackShipment_args_In(TypedDict):
+    trackingNumber: str
+
+class Prv_fedex_fedexTracking_Out(TypedDict):
+    trackingNumber: str
+    found: bool
+    message: str | None
+    status: str | None
+    statusDetail: str | None
+    service: str | None
+    estimatedDelivery: str | None
+    deliveredAt: str | None
+    shipDate: str | None
+    signedBy: str | None
+    weight: str | None
+    origin: Prv_fedex_fedexTrackAddress_Out | None
+    destination: Prv_fedex_fedexTrackAddress_Out | None
+    events: list[Prv_fedex_fedexTrackEvent_Out]
+
+class Prv_fedex_fedexTrackAddress_Out(TypedDict):
+    city: str | None
+    state: str | None
+    postalCode: str | None
+    country: str | None
+
+class Prv_fedex_fedexTrackEvent_Out(TypedDict):
+    date: str | None
+    time: str | None
+    status: str | None
+    location: str | None
+    details: str | None
+
 class Prv_fedex_getRate_args_In(TypedDict):
     fromZip: str
     toZip: str
@@ -51120,6 +51156,7 @@ class Prv_huggingface_HuggingFaceRepoPeopleArgs_In(TypedDict):
     id: str
     type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"]]
     limit: NotRequired[float]
+    cursor: NotRequired[str]
 
 class Prv_huggingface_HuggingFacePeopleList_Out(TypedDict):
     subject: str
@@ -51127,6 +51164,7 @@ class Prv_huggingface_HuggingFacePeopleList_Out(TypedDict):
     people: list[Prv_huggingface_HuggingFacePerson_Out]
     nextCursor: str | None
     truncated: bool
+    coverage: Prv_huggingface_ListCoverage_Out
 
 class Prv_huggingface_HuggingFacePerson_Out(TypedDict):
     name: str
@@ -51135,6 +51173,14 @@ class Prv_huggingface_HuggingFacePerson_Out(TypedDict):
     avatarUrl: str | None
     isPro: bool | None
     url: str
+
+class Prv_huggingface_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_huggingface_HuggingFaceNamePeopleArgs_In(TypedDict):
     name: str
@@ -82222,6 +82268,7 @@ class Prv_reddit_RedditSubredditSearchResult_Out(TypedDict):
     query: str
     subreddits: list[Prv_reddit_RedditSubredditInfo_Out]
     nextCursor: str | None
+    coverage: Prv_reddit_ListCoverage_Out
 
 class Prv_reddit_RedditUserProfile_Out(TypedDict):
     id: str
@@ -82260,6 +82307,7 @@ class Prv_reddit_RedditUserSearch_Out(TypedDict):
     query: str
     users: list[Prv_reddit_RedditUserInfo_Out]
     nextCursor: str | None
+    coverage: Prv_reddit_ListCoverage_Out
 
 class Prv_reddit_RedditUserInfo_Out(TypedDict):
     id: str
@@ -82293,6 +82341,7 @@ class Prv_reddit_RedditUserPosts_Out(TypedDict):
     nextCursor: str | None
     window: str
     warnings: list[str]
+    coverage: Prv_reddit_ListCoverage_Out
 
 class Prv_reddit_getUserComments_user_u1_In(TypedDict):
     user: str
@@ -82309,6 +82358,7 @@ class Prv_reddit_RedditUserComments_Out(TypedDict):
     nextCursor: str | None
     window: str
     warnings: list[str]
+    coverage: Prv_reddit_ListCoverage_Out
 
 class Prv_reddit_RedditUserComment_Out(TypedDict):
     id: str
@@ -82415,6 +82465,7 @@ class Prv_reddit_RedditSubredditBrowse_Out(TypedDict):
     list: Literal["popular"] | Literal["new"]
     subreddits: list[Prv_reddit_RedditSubredditInfo_Out]
     nextCursor: str | None
+    coverage: Prv_reddit_ListCoverage_Out
 
 class Prv_reddit_getCommentReplies_args_In(TypedDict):
     post: str
@@ -82503,6 +82554,7 @@ class Prv_reddit_RedditHomeFeed_Out(TypedDict):
     time: Literal["hour"] | Literal["day"] | Literal["week"] | Literal["month"] | Literal["year"] | Literal["all"] | None
     posts: list[Prv_reddit_RedditPost_Out]
     nextCursor: str | None
+    coverage: Prv_reddit_ListCoverage_Out
 
 class Prv_reddit_listMySubscriptions_opts_In(TypedDict):
     limit: NotRequired[float]
@@ -82511,6 +82563,7 @@ class Prv_reddit_listMySubscriptions_opts_In(TypedDict):
 class Prv_reddit_RedditMySubscriptions_Out(TypedDict):
     subreddits: list[Prv_reddit_RedditSubredditInfo_Out]
     nextCursor: str | None
+    coverage: Prv_reddit_ListCoverage_Out
 
 class Prv_reddit_listSaved_opts_In(TypedDict):
     limit: NotRequired[float]
@@ -82519,6 +82572,7 @@ class Prv_reddit_listSaved_opts_In(TypedDict):
 class Prv_reddit_RedditSavedList_Out(TypedDict):
     items: list[Prv_reddit_RedditSavedItem_u0_Out | Prv_reddit_RedditSavedItem_u1_Out]
     nextCursor: str | None
+    coverage: Prv_reddit_ListCoverage_Out
 
 class Prv_reddit_RedditSavedItem_u0_Out(TypedDict):
     kind: Literal["post"]
@@ -82539,6 +82593,7 @@ class Prv_reddit_RedditInbox_Out(TypedDict):
     filter: Literal["all"] | Literal["unread"] | Literal["messages"] | Literal["mentions"] | Literal["comment_replies"] | Literal["post_replies"]
     messages: list[Prv_reddit_RedditMessage_Out]
     nextCursor: str | None
+    coverage: Prv_reddit_ListCoverage_Out
 
 class Prv_reddit_RedditMessage_Out(TypedDict):
     id: str
@@ -122491,7 +122546,12 @@ class Prv_bestbuy(Protocol):
         `x-bowmark-vendor-key-bestbuy` header) it reads the documented Products API and also
         fills manufacturer, model number and UPC. With no key it reads bestbuy.com's own search
         results page, where those three fields are null. `pageSize` caps the row count (default
-        10).
+        10). The array carries `coverage`: `available` is Best Buy's own match count, and
+        `coverage.nextCursor` passed back as `after` with the same query reads on (the keyless
+        page shows 18 a page); null at the end. The keyless page fills only its first few cards
+        itself; the rest are read from Best Buy's own product gateway, whose rows carry
+        `onlineAvailability: null` (it does not say stock to this caller). A page whose cards
+        could not all be read says `stopReason: "source-failed"`.
         """
 
     async def getProduct(self, sku: str | float, /) -> Prv_bestbuy_bestbuyProduct_Out:
@@ -122787,22 +122847,24 @@ class Prv_bing(Protocol):
         the page's own "Next page" link, deduped by url against page 1. That link is itself
         unreliable — about one run in four it also replays page 1 — so a `limit` over 10 can
         still come back short, with a warning saying whether the browser call failed or bing
-        genuinely ran out of pages; never read a short answer as a cap. THREE FURTHER LIMITS,
-        present whatever `limit` is. (1) It NEVER returns an empty list — a query of three
-        invented words came back with ten confident, unrelated rows, and a long-tail query (an
-        obscure company name plus "pricing", say) can get the same substituted treatment. (2) It
-        IGNORES search operators, so `site:reddit.com …` is not scoped to reddit. (3) MEASURED
-        2026-09-11, and the one that hits ordinary research: it answers a MULTI-WORD query by
-        reducing it to the single most popular word in it and returning that word's results —
-        "React useEffect dependency array" comes back as React's own homepage, and a nine-word
-        query naming a company, a job and a protocol came back as the results for the one
-        two-letter acronym in it. Quoting the proper noun, shortening the query and site-scoping
-        it were all tried and all returned the identical substituted set, so rewriting the query
-        does not help. `warnings` flags five shapes. Four read the words: no row sharing a
-        single word with the query, every row matching only a generic word like "pricing" while
-        the thing you named is absent, or fewer than half the query's subject words appearing
-        anywhere in the results, or a NAME you gave — a place, a person, a brand, capitalised or
-        after "in"/"near" — that no row carries (measured 2026-10-27: "coffee shops in Lisbon"
+        genuinely ran out of pages; never read a short answer as a cap. `coverage.nextCursor`
+        passed back as `after` reads on to the next rows of Bing's ranking, leaving out every
+        row already returned, up to the first 50 results. THREE FURTHER LIMITS, present whatever
+        `limit` is. (1) It NEVER returns an empty list — a query of three invented words came
+        back with ten confident, unrelated rows, and a long-tail query (an obscure company name
+        plus "pricing", say) can get the same substituted treatment. (2) It IGNORES search
+        operators, so `site:reddit.com …` is not scoped to reddit. (3) MEASURED 2026-09-11, and
+        the one that hits ordinary research: it answers a MULTI-WORD query by reducing it to the
+        single most popular word in it and returning that word's results — "React useEffect
+        dependency array" comes back as React's own homepage, and a nine-word query naming a
+        company, a job and a protocol came back as the results for the one two-letter acronym in
+        it. Quoting the proper noun, shortening the query and site-scoping it were all tried and
+        all returned the identical substituted set, so rewriting the query does not help.
+        `warnings` flags five shapes. Four read the words: no row sharing a single word with the
+        query, every row matching only a generic word like "pricing" while the thing you named
+        is absent, or fewer than half the query's subject words appearing anywhere in the
+        results, or a NAME you gave — a place, a person, a brand, capitalised or after
+        "in"/"near" — that no row carries (measured 2026-10-27: "coffee shops in Lisbon"
         answered coffee shops in Nashville, localised to the exit). The fifth reads Bing's own
         behaviour and is the reliable one — the query is asked TWICE down the same exit, and an
         answer that differs the second time is a random decoy, because a query Bing can actually
@@ -122820,7 +122882,9 @@ class Prv_bing(Protocol):
         multi-word queries correctly was measured from a laptop and confounded the client with
         the network). Kept as a standby that can rescue a query the primary drops. Expensive:
         holds a browser pool slot for ~4s per call. Use searchWeb instead, and let the search
-        capability choose when to fall back to this version.
+        capability choose when to fall back to this version. A `limit` over 10, or
+        `coverage.nextCursor` passed back as `after`, reads on through Bing's own Next-page link
+        like searchWeb.
         """
 
     async def searchNews(self, args: Prv_bing_searchNews_args_In, /) -> Prv_bing_BingNewsSearchResult_Out:
@@ -134850,6 +134914,13 @@ class Prv_fedex(Protocol):
         link and excerpt. No account or key needed. `limit` defaults to 10 (1-50).
         """
 
+    async def trackShipment(self, args: Prv_fedex_trackShipment_args_In, /) -> Prv_fedex_fedexTracking_Out:
+        """Tracks a FedEx package by tracking number: current status, service, estimated or actual
+        delivery time, who signed, origin and destination, and the scan history, newest first.
+        An unknown number comes back found:false with FedEx's message. No account or key needed;
+        runs in a hosted browser, so expect 5-15 seconds.
+        """
+
     async def getRate(self, args: Prv_fedex_getRate_args_In, /) -> list[Prv_fedex_fedexRatedShipment_Out]:
         """**Needs your own FedEx developer API key, and US 5-digit ZIP Codes only** — this is
         FedEx's keyed Rating API, not its public rate calculator. Prices a domestic shipment
@@ -140952,24 +141023,28 @@ class Prv_huggingface(Protocol):
         """
 
     async def listRepoLikers(self, args: Prv_huggingface_HuggingFaceRepoPeopleArgs_In, /) -> Prv_huggingface_HuggingFacePeopleList_Out:
-        """The users who liked a model, dataset or Space, in one list (no paging; `limit` up to
-        5000, default 500, `truncated` says more were cut). Example: listRepoLikers({ id:
-        "openai-community/gpt2", limit: 100 }).
+        """The users who liked a model, dataset or Space (`limit` up to 5000, default 500). `total`
+        is the whole count; when `limit` cut the list, pass `coverage.nextCursor` back as
+        `cursor` for the rest. Example: listRepoLikers({ id: "openai-community/gpt2", limit: 100
+        }).
         """
 
     async def listOrganizationMembers(self, args: str | Prv_huggingface_HuggingFaceNamePeopleArgs_In, /) -> Prv_huggingface_HuggingFacePeopleList_Out:
-        """The public members of an organisation. Example: listOrganizationMembers({ name:
-        "huggingface" }).
+        """The public members of an organisation (`limit` up to 5000, default 500). `total` is the
+        whole count; when `limit` cut the list, pass `coverage.nextCursor` back as `cursor` for
+        the rest. Example: listOrganizationMembers({ name: "huggingface" }).
         """
 
     async def listUserFollowers(self, args: str | Prv_huggingface_HuggingFaceNamePeopleArgs_In, /) -> Prv_huggingface_HuggingFacePeopleList_Out:
-        """A user's followers, 500 a page; pass the returned `nextCursor` as `cursor` for the next
-        page. Example: listUserFollowers({ name: "julien-c", limit: 100 }).
+        """A user's followers, 500 a page (`limit` up to 5000); pass `coverage.nextCursor` (also
+        `nextCursor`) as `cursor` for the next page, null when the list ended. Example:
+        listUserFollowers({ name: "julien-c", limit: 100 }).
         """
 
     async def listUserFollowing(self, args: str | Prv_huggingface_HuggingFaceNamePeopleArgs_In, /) -> Prv_huggingface_HuggingFacePeopleList_Out:
-        """The users a user follows, 500 a page; pass `nextCursor` as `cursor` for the next page.
-        Example: listUserFollowing("julien-c").
+        """The users a user follows, 500 a page (`limit` up to 5000); pass `coverage.nextCursor`
+        (also `nextCursor`) as `cursor` for the next page, null when the list ended. Example:
+        listUserFollowing("julien-c").
         """
 
     async def searchCollections(self, args: str | Prv_huggingface_HuggingFaceCollectionSearchArgs_In, /) -> Prv_huggingface_HuggingFaceCollectionSearchResult_Out:

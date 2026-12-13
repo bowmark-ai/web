@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 7e98e786caec551b46e3d6fdd5a7b303b769534703789036cc4f01e105bc4d58
-// 7303 checked, 20 unchecked.
+// Manifest version: 8021d7b95c001dc667be1d0c2e8c0568fb88becd422676ce43c826cf65341439
+// 7304 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "7e98e786caec551b46e3d6fdd5a7b303b769534703789036cc4f01e105bc4d58",
+  "version": "8021d7b95c001dc667be1d0c2e8c0568fb88becd422676ce43c826cf65341439",
   "units": {
     "address_validation": {
       "defs": {
@@ -27924,6 +27924,13 @@ export const VALIDATORS: ValidatorTable = {
                         "k": "number"
                       },
                       "optional": true
+                    },
+                    {
+                      "name": "after",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
                     }
                   ]
                 }
@@ -27974,7 +27981,7 @@ export const VALIDATORS: ValidatorTable = {
         "listCategories": "3d55fb6b795ffed1",
         "listDeals": "a800f1c1673b66b0",
         "getStore": "2c37fb63e4397973",
-        "search": "8ac96cc66fe75cdb",
+        "search": "51ee7d379f92d745",
         "getProduct": "3bf01ef0b2859678",
         "signup": "551f9527f5602e55",
         "confirmSignup": "e2cf217aa7f7b4e0"
@@ -29027,6 +29034,13 @@ export const VALIDATORS: ValidatorTable = {
                     "k": "number"
                   },
                   "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
                 }
               ]
             },
@@ -29050,6 +29064,13 @@ export const VALIDATORS: ValidatorTable = {
                   "name": "limit",
                   "schema": {
                     "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
                   },
                   "optional": true
                 }
@@ -29301,19 +29322,19 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchWeb": "3872c73b0adcc410",
-        "searchWebBrowser": "3872c73b0adcc410",
-        "searchNews": "5525381081626584",
-        "searchImages": "ecc3bccaacb30777",
-        "searchVideos": "ea87772ef0ae99ae",
-        "searchShopping": "8647e9830ff73166",
-        "define": "4ef5127d72639fa6",
-        "translateText": "c65104aefc992944",
-        "findPlace": "8b403bb1c0a580a3",
-        "searchPlaces": "f56bcb0761fed7c6",
-        "listSaves": "4b40ffa46156f792",
-        "saveResult": "1ee4ee4b8ae7f540",
-        "suggestQueries": "ad42b5c54c2619ae"
+        "searchWeb": "7c15729a55b3a8e0",
+        "searchWebBrowser": "7c15729a55b3a8e0",
+        "searchNews": "d116b6284791b8ed",
+        "searchImages": "56bc8df4b72046b0",
+        "searchVideos": "7b6c6c435942e15e",
+        "searchShopping": "8e3d205d7fd20d52",
+        "define": "301c838fe1e6b697",
+        "translateText": "acc44594ae87cb93",
+        "findPlace": "b7ac79c6ffc1a37a",
+        "searchPlaces": "2ec30e128c46ee32",
+        "listSaves": "6923253df3417918",
+        "saveResult": "c72ec4f3f0fca096",
+        "suggestQueries": "aa7c86752f4d0d3c"
       }
     },
     "providers.bionicpo": {
@@ -83113,6 +83134,24 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "trackShipment": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "trackingNumber",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getRate": [
           {
             "name": "args",
@@ -83172,13 +83211,14 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findLocations": "32f538a71f2e71ed",
-        "getLocation": "2a181630fccd278a",
-        "getRetailRateQuote": "8363d1bdec42bdf8",
-        "searchHelp": "763e64219b276652",
-        "getRate": "3c7f2b8637a48206",
-        "signup": "e17c50fc616201ec",
-        "confirmSignup": "2fe72793ab7cc315"
+        "findLocations": "33ea47f7bea5d7f7",
+        "getLocation": "503881f891365d87",
+        "getRetailRateQuote": "1110ca181b1e2176",
+        "searchHelp": "fb0b2022c17f1142",
+        "trackShipment": "56296ccc712a5512",
+        "getRate": "95e8f0f3841abfaf",
+        "signup": "f67e64b9ff5f829a",
+        "confirmSignup": "c39be4e5d005596e"
       }
     },
     "providers.ferguson": {
@@ -107474,6 +107514,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "cursor",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -108391,46 +108438,46 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listTrendingModels": "de9e7834509af0eb",
-        "searchModels": "f0ace22c91b37774",
-        "getModel": "6ed1a825852918cb",
-        "searchDatasets": "f96c2ba14f862f10",
-        "listTrendingDatasets": "ebeaa6ce36121c6d",
-        "getDataset": "972fbdad2dabb79b",
-        "listDatasetSplits": "45adc3ed7fd4a46e",
-        "previewDatasetRows": "f00cd3ec48aa484c",
-        "searchDatasetRows": "eefe38af7761834c",
-        "searchSpaces": "e57c9a656d231cf6",
-        "listTrendingSpaces": "c18f66b9d12facac",
-        "getSpace": "cf65d98a14f22277",
-        "quickSearch": "1f1176f3c7d3be7a",
-        "listTasks": "b81897052ed84910",
-        "listRepoFiles": "db161b83224573f4",
-        "getRepoFile": "d32b0800deb1cc8e",
-        "listRepoCommits": "a28aeb654753b4c5",
-        "listDiscussions": "b008d0b463737f94",
-        "getDiscussion": "0d540f3bf9b6e6ea",
-        "getUser": "f09924db7695f754",
-        "getOrganization": "f09924db7695f754",
-        "listRepoLikers": "988bc32c96ee1136",
-        "listOrganizationMembers": "8232eb0deeb54406",
-        "listUserFollowers": "8232eb0deeb54406",
-        "listUserFollowing": "8232eb0deeb54406",
-        "searchCollections": "b55e8918899adf14",
-        "getCollection": "8ea223a8602c3b04",
-        "listUserActivity": "314f6bf3f1808450",
-        "listDailyPapers": "2d8fad957b75d1d6",
-        "searchPapers": "5b55efa0b5b12a0e",
-        "getPaper": "e3dc08ba2aa4fa11",
-        "listPosts": "60bce3a37ddd6b82",
-        "runSpace": "38f899ce9449bc5f",
-        "listBlogPosts": "e999c7c54014f84c",
-        "getMyAccount": "1d113e2fd4d896ba",
-        "likeRepo": "0d2fe8536138f477",
-        "unlikeRepo": "0d2fe8536138f477",
-        "createCollection": "6f759c386fb59bf8",
-        "addToCollection": "2cd6bd2680248937",
-        "deleteCollection": "78ac3950a2845a25"
+        "listTrendingModels": "6d98d1f186cdca26",
+        "searchModels": "a4c1a59d78aaf86d",
+        "getModel": "4a4781cc4d3d8e0c",
+        "searchDatasets": "b759deabc69d07c6",
+        "listTrendingDatasets": "ffafcd67b6d19bc4",
+        "getDataset": "0fb1957cac5b7e9e",
+        "listDatasetSplits": "4de7ec8f67aba9de",
+        "previewDatasetRows": "db24e092a8c6de27",
+        "searchDatasetRows": "1b97c39ea6ebbf2e",
+        "searchSpaces": "638abce24193e737",
+        "listTrendingSpaces": "8ba9369439c8dd60",
+        "getSpace": "69557f4a378f533f",
+        "quickSearch": "2d07a1cdf59216d9",
+        "listTasks": "16b00d92dc9e9711",
+        "listRepoFiles": "8bb47022326a36ce",
+        "getRepoFile": "915b4f54b20c8d5b",
+        "listRepoCommits": "514fa3d5a5370e1a",
+        "listDiscussions": "ca832b78fa698844",
+        "getDiscussion": "19389f4620b6f237",
+        "getUser": "9407fb613ffd19fc",
+        "getOrganization": "9407fb613ffd19fc",
+        "listRepoLikers": "29976ac559aa4930",
+        "listOrganizationMembers": "b6e874531a17e737",
+        "listUserFollowers": "b6e874531a17e737",
+        "listUserFollowing": "b6e874531a17e737",
+        "searchCollections": "eab674e87c19b051",
+        "getCollection": "9b59f19b7d470346",
+        "listUserActivity": "1258215bdde7491f",
+        "listDailyPapers": "07d1192ea9ebf0de",
+        "searchPapers": "7f824134d462707c",
+        "getPaper": "912a23b335c9c286",
+        "listPosts": "8ed6b52ed732bc3b",
+        "runSpace": "69818c38fc94dad3",
+        "listBlogPosts": "aa5e27f9c7cc480d",
+        "getMyAccount": "3b4c77c223bef695",
+        "likeRepo": "d02216a8339d2ddb",
+        "unlikeRepo": "d02216a8339d2ddb",
+        "createCollection": "b8bf682225862222",
+        "addToCollection": "0808cc1b6b459467",
+        "deleteCollection": "406d2a5ccc447da4"
       }
     },
     "providers.hulu": {
@@ -180427,50 +180474,50 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "974e43778c6e1ac7",
-        "getPost": "e026c3cecbeccfc2",
-        "getSubredditPosts": "f5f7098812580da6",
-        "getSubreddit": "fb32dcedc035e57d",
-        "searchSubreddits": "ae4e5c68717fe386",
-        "getUser": "2a1211fde000d297",
-        "searchUsers": "24e91837b6311903",
-        "getUserPosts": "fabb5d1dc436f598",
-        "getUserComments": "30fd9fe253c9a359",
-        "findPostsByUrl": "acf2cef67a91f943",
-        "listWikiPages": "b9e0d2510e21f4d8",
-        "getWikiPage": "4498a192e0c73320",
-        "getSubredditRules": "ee16e3e157afeda0",
-        "browseSubreddits": "21120feb8bf987f6",
-        "getCommentReplies": "1a80cf2dedb9c2c1",
-        "searchComments": "52a4139c9f6dc042",
-        "getMyAccount": "ca35a217c33715b0",
-        "getHomeFeed": "1861154ba79c013d",
-        "listMySubscriptions": "dcaccce11d089882",
-        "listSaved": "ddf549315b1f888b",
-        "listInbox": "b008d5cf698b132e",
-        "listPostFlairs": "09682b50e1045b22",
-        "joinSubreddit": "eb6d343b7c665b72",
-        "leaveSubreddit": "eb6d343b7c665b72",
-        "savePostOrComment": "1c1e8416d115f7ee",
-        "unsavePostOrComment": "1c1e8416d115f7ee",
-        "hidePost": "72e6482efaa29457",
-        "vote": "33ea71727c8f45cf",
-        "followUser": "c9b394b50bc0272e",
-        "blockUser": "9cde2f30749cf675",
-        "createSubreddit": "d5c44eeca6b1efa9",
-        "submitPost": "7cf0a64517b7d5b1",
-        "postComment": "d48eb5aa38592603",
-        "replyToComment": "fb78b37595c9fa2a",
-        "editPostOrComment": "79abf98b53d4fd00",
-        "deletePostOrComment": "2309c6ff9e2a6fcd",
-        "reportPostOrComment": "a8eaec53d18f3776",
-        "sendDirectMessage": "49119acd56b1f0dd",
-        "updateProfile": "3fc8a712a5c7b793",
-        "setProfilePicture": "26596a0f9afdc243",
-        "getPlayback": "39becd4931637346",
-        "login": "abd28452d1a7b9d6",
-        "signup": "05e6f6a25a903c37",
-        "confirmSignup": "ca21c84261508174"
+        "search": "a20423c481cbf585",
+        "getPost": "b85c6512a4e7faa3",
+        "getSubredditPosts": "0da840358aa0182a",
+        "getSubreddit": "c173b05bb71b4433",
+        "searchSubreddits": "cf45bafe56a4762e",
+        "getUser": "f2bc0604540e8406",
+        "searchUsers": "ec76f2fd5d9f3b73",
+        "getUserPosts": "34d2bbbf485c6d88",
+        "getUserComments": "b8e2ce57381a4c78",
+        "findPostsByUrl": "25809bc7078d6fcf",
+        "listWikiPages": "53500b869161f5f5",
+        "getWikiPage": "b2b59e74bf4c428e",
+        "getSubredditRules": "c2cb06e7eb4d0cf0",
+        "browseSubreddits": "0f3069ba45888aba",
+        "getCommentReplies": "573d441a2ce07f24",
+        "searchComments": "61640dbedf98937a",
+        "getMyAccount": "516e32784fe2bd53",
+        "getHomeFeed": "61a28afef845015b",
+        "listMySubscriptions": "99f7455eba2d6c4b",
+        "listSaved": "cf91d2a6c1761f35",
+        "listInbox": "b76228b721f35dfe",
+        "listPostFlairs": "a65f69af87ab6a88",
+        "joinSubreddit": "8b0af41c79b68151",
+        "leaveSubreddit": "8b0af41c79b68151",
+        "savePostOrComment": "5c564d9cae2a3030",
+        "unsavePostOrComment": "5c564d9cae2a3030",
+        "hidePost": "15c3eb0909c0453d",
+        "vote": "677f717ff0887da5",
+        "followUser": "d8231ad6b4c791d2",
+        "blockUser": "4f7431037360156d",
+        "createSubreddit": "9f23485addeadc71",
+        "submitPost": "ae3a07d99bf4f204",
+        "postComment": "f08df34660612172",
+        "replyToComment": "786b2e87ab6839ea",
+        "editPostOrComment": "5636b7d399f44fd7",
+        "deletePostOrComment": "111e18000f21582e",
+        "reportPostOrComment": "d2a626063405d28e",
+        "sendDirectMessage": "35d874a6105dfd3d",
+        "updateProfile": "52d587cd70ef398b",
+        "setProfilePicture": "e4f5914e6a5f19ca",
+        "getPlayback": "9cf9b09e86eaa410",
+        "login": "4136480370cb8def",
+        "signup": "0553feb74f32446f",
+        "confirmSignup": "83a57cc5ac5a3c8d"
       }
     },
     "providers.redfin": {

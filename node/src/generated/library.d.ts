@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 7e98e786caec551b46e3d6fdd5a7b303b769534703789036cc4f01e105bc4d58
-// 104 capabilities, 1161 providers, 7331 typed functions, 20 refused.
+// Manifest version: 8021d7b95c001dc667be1d0c2e8c0568fb88becd422676ce43c826cf65341439
+// 104 capabilities, 1161 providers, 7332 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -21866,9 +21866,14 @@ interface bestbuyStore {
      * stats. With a Best Buy developer key (yours, on the `x-bowmark-vendor-key-bestbuy` header)
      * it reads the documented Products API and also fills manufacturer, model number and UPC. With
      * no key it reads bestbuy.com's own search results page, where those three fields are null.
-     * `pageSize` caps the row count (default 10).
+     * `pageSize` caps the row count (default 10). The array carries `coverage`: `available` is
+     * Best Buy's own match count, and `coverage.nextCursor` passed back as `after` with the same
+     * query reads on (the keyless page shows 18 a page); null at the end. The keyless page fills
+     * only its first few cards itself; the rest are read from Best Buy's own product gateway,
+     * whose rows carry `onlineAvailability: null` (it does not say stock to this caller). A page
+     * whose cards could not all be read says `stopReason: "source-failed"`.
      */
-    search(args: string | {query: string, pageSize?: number}): Promise<bestbuyProduct[]>;
+    search(args: string | {query: string, pageSize?: number, after?: string /* `coverage.nextCursor` of the previous answer, passed back unchanged with the same query */}): Promise<bestbuyProduct[]>;
 
     /**
      * Looks up one product by Best Buy's own numeric SKU (the id `search`'s rows carry) and
@@ -22720,6 +22725,7 @@ interface BingSearchResult {
   substituted: boolean; // true when any of the four checks below judged these
     // rows to answer a DIFFERENT query. The machine-readable
     // form of the verdict warnings states in prose
+  coverage: ListCoverage; // How much of Bing's ranking this is. Bing states no count, so `available` is null. Pass `coverage.nextCursor` back as `after` (same query) for the rows after these, leaving out every row already returned; null when Bing ran out of pages, the rows were substituted, or the walk reached the first 50 results.
 }
 
 interface BingNewsSearchResult {
@@ -22877,30 +22883,31 @@ interface ListCoverage {
      * page" link, deduped by url against page 1. That link is itself unreliable — about one run in
      * four it also replays page 1 — so a `limit` over 10 can still come back short, with a warning
      * saying whether the browser call failed or bing genuinely ran out of pages; never read a
-     * short answer as a cap. THREE FURTHER LIMITS, present whatever `limit` is. (1) It NEVER
-     * returns an empty list — a query of three invented words came back with ten confident,
-     * unrelated rows, and a long-tail query (an obscure company name plus "pricing", say) can get
-     * the same substituted treatment. (2) It IGNORES search operators, so `site:reddit.com …` is
-     * not scoped to reddit. (3) MEASURED 2026-09-11, and the one that hits ordinary research: it
-     * answers a MULTI-WORD query by reducing it to the single most popular word in it and
-     * returning that word's results — "React useEffect dependency array" comes back as React's own
-     * homepage, and a nine-word query naming a company, a job and a protocol came back as the
-     * results for the one two-letter acronym in it. Quoting the proper noun, shortening the query
-     * and site-scoping it were all tried and all returned the identical substituted set, so
-     * rewriting the query does not help. `warnings` flags five shapes. Four read the words: no row
-     * sharing a single word with the query, every row matching only a generic word like "pricing"
-     * while the thing you named is absent, or fewer than half the query's subject words appearing
-     * anywhere in the results, or a NAME you gave — a place, a person, a brand, capitalised or
-     * after "in"/"near" — that no row carries (measured 2026-10-27: "coffee shops in Lisbon"
-     * answered coffee shops in Nashville, localised to the exit). The fifth reads Bing's own
-     * behaviour and is the reliable one — the query is asked TWICE down the same exit, and an
-     * answer that differs the second time is a random decoy, because a query Bing can actually
-     * answer is stable across repeats (measured 2026-09-12: 1.00 repeat overlap on every
-     * answerable query, 0.00 on every unanswerable one, nothing in between). A partially-relevant
-     * result set is still not caught, so treat the rows as Bing's best offer rather than as proof
-     * anything matched.
+     * short answer as a cap. `coverage.nextCursor` passed back as `after` reads on to the next
+     * rows of Bing's ranking, leaving out every row already returned, up to the first 50 results.
+     * THREE FURTHER LIMITS, present whatever `limit` is. (1) It NEVER returns an empty list — a
+     * query of three invented words came back with ten confident, unrelated rows, and a long-tail
+     * query (an obscure company name plus "pricing", say) can get the same substituted treatment.
+     * (2) It IGNORES search operators, so `site:reddit.com …` is not scoped to reddit. (3)
+     * MEASURED 2026-09-11, and the one that hits ordinary research: it answers a MULTI-WORD query
+     * by reducing it to the single most popular word in it and returning that word's results —
+     * "React useEffect dependency array" comes back as React's own homepage, and a nine-word query
+     * naming a company, a job and a protocol came back as the results for the one two-letter
+     * acronym in it. Quoting the proper noun, shortening the query and site-scoping it were all
+     * tried and all returned the identical substituted set, so rewriting the query does not help.
+     * `warnings` flags five shapes. Four read the words: no row sharing a single word with the
+     * query, every row matching only a generic word like "pricing" while the thing you named is
+     * absent, or fewer than half the query's subject words appearing anywhere in the results, or a
+     * NAME you gave — a place, a person, a brand, capitalised or after "in"/"near" — that no row
+     * carries (measured 2026-10-27: "coffee shops in Lisbon" answered coffee shops in Nashville,
+     * localised to the exit). The fifth reads Bing's own behaviour and is the reliable one — the
+     * query is asked TWICE down the same exit, and an answer that differs the second time is a
+     * random decoy, because a query Bing can actually answer is stable across repeats (measured
+     * 2026-09-12: 1.00 repeat overlap on every answerable query, 0.00 on every unanswerable one,
+     * nothing in between). A partially-relevant result set is still not caught, so treat the rows
+     * as Bing's best offer rather than as proof anything matched.
      */
-    searchWeb(args: {query: string, limit?: number}): Promise<BingSearchResult>;
+    searchWeb(args: {query: string, limit?: number, after?: string /* `coverage.nextCursor` from the previous answer for the same query, passed back unchanged */}): Promise<BingSearchResult>;
 
     /**
      * Searches the web through a browser to bing.com instead of reading the RSS feed — same
@@ -22910,9 +22917,10 @@ interface ListCoverage {
      * correctly was measured from a laptop and confounded the client with the network). Kept as a
      * standby that can rescue a query the primary drops. Expensive: holds a browser pool slot for
      * ~4s per call. Use searchWeb instead, and let the search capability choose when to fall back
-     * to this version.
+     * to this version. A `limit` over 10, or `coverage.nextCursor` passed back as `after`, reads
+     * on through Bing's own Next-page link like searchWeb.
      */
-    searchWebBrowser(args: {query: string, limit?: number}): Promise<BingSearchResult>;
+    searchWebBrowser(args: {query: string, limit?: number, after?: string /* `coverage.nextCursor` from the previous answer for the same query, passed back unchanged */}): Promise<BingSearchResult>;
 
     /**
      * Searches news coverage and returns stories with the headline, the outlet's own article URL,
@@ -59899,6 +59907,38 @@ interface fedexHelpSearch {
   warnings: string[];
 }
 
+interface fedexTracking {
+  trackingNumber: string;
+  found: boolean;
+  message: string | null;
+  status: string | null;
+  statusDetail: string | null;
+  service: string | null;
+  estimatedDelivery: string | null;
+  deliveredAt: string | null;
+  shipDate: string | null;
+  signedBy: string | null;
+  weight: string | null;
+  origin: fedexTrackAddress | null;
+  destination: fedexTrackAddress | null;
+  events: fedexTrackEvent[];
+}
+
+interface fedexTrackAddress {
+  city: string | null;
+  state: string | null;
+  postalCode: string | null;
+  country: string | null;
+}
+
+interface fedexTrackEvent {
+  date: string | null;
+  time: string | null;
+  status: string | null;
+  location: string | null;
+  details: string | null;
+}
+
   /**
    * FedEx's own documented Rates and Transit Times API (apis.fedex.com) — prices a domestic
    * shipment across FedEx's service levels for a ZIP-to-ZIP move and weight, including FedEx's
@@ -59936,6 +59976,14 @@ interface fedexHelpSearch {
      * link and excerpt. No account or key needed. `limit` defaults to 10 (1-50).
      */
     searchHelp(args: {query: string, limit?: number}): Promise<fedexHelpSearch>;
+
+    /**
+     * Tracks a FedEx package by tracking number: current status, service, estimated or actual
+     * delivery time, who signed, origin and destination, and the scan history, newest first. An
+     * unknown number comes back found:false with FedEx's message. No account or key needed; runs
+     * in a hosted browser, so expect 5-15 seconds.
+     */
+    trackShipment(args: {trackingNumber: string}): Promise<fedexTracking>;
 
     /**
      * **Needs your own FedEx developer API key, and US 5-digit ZIP Codes only** — this is FedEx's
@@ -77830,13 +77878,15 @@ interface HuggingFacePeopleList {
   total: number | null;
   people: HuggingFacePerson[];
   nextCursor: string | null;
-  truncated: boolean;
+  truncated: boolean; // true when limit cut this page; coverage.nextCursor reads on
+  coverage: ListCoverage; // how much of the list this page is: "complete" = nothing left, "limit" = your limit or the Hub page size cut it and nextCursor reads on; available is the whole count for likers and members, null for followers and following. A cursor that resumes inside a page counts rows, so a follow or like between calls can shift one row
 }
 
 interface HuggingFaceRepoPeopleArgs {
   id: string;
   type?: "model" | "dataset" | "space";
   limit?: number;
+  cursor?: string;
 }
 
 interface HuggingFaceNamePeopleArgs {
@@ -78107,6 +78157,15 @@ interface HuggingFaceCollectionDeleted {
   deleted: boolean;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Hugging Face (huggingface.co) — the trending models and datasets on the Hub right now,
    * keyword search over every public model and dataset (by name, author or task, sorted by
@@ -78275,27 +78334,30 @@ interface HuggingFaceCollectionDeleted {
     getOrganization(args: string | HuggingFaceProfileArgs): Promise<HuggingFaceProfile>;
 
     /**
-     * The users who liked a model, dataset or Space, in one list (no paging; `limit` up to 5000,
-     * default 500, `truncated` says more were cut). Example: listRepoLikers({ id:
-     * "openai-community/gpt2", limit: 100 }).
+     * The users who liked a model, dataset or Space (`limit` up to 5000, default 500). `total` is
+     * the whole count; when `limit` cut the list, pass `coverage.nextCursor` back as `cursor` for
+     * the rest. Example: listRepoLikers({ id: "openai-community/gpt2", limit: 100 }).
      */
     listRepoLikers(args: HuggingFaceRepoPeopleArgs): Promise<HuggingFacePeopleList>;
 
     /**
-     * The public members of an organisation. Example: listOrganizationMembers({ name:
-     * "huggingface" }).
+     * The public members of an organisation (`limit` up to 5000, default 500). `total` is the
+     * whole count; when `limit` cut the list, pass `coverage.nextCursor` back as `cursor` for the
+     * rest. Example: listOrganizationMembers({ name: "huggingface" }).
      */
     listOrganizationMembers(args: string | HuggingFaceNamePeopleArgs): Promise<HuggingFacePeopleList>;
 
     /**
-     * A user's followers, 500 a page; pass the returned `nextCursor` as `cursor` for the next
-     * page. Example: listUserFollowers({ name: "julien-c", limit: 100 }).
+     * A user's followers, 500 a page (`limit` up to 5000); pass `coverage.nextCursor` (also
+     * `nextCursor`) as `cursor` for the next page, null when the list ended. Example:
+     * listUserFollowers({ name: "julien-c", limit: 100 }).
      */
     listUserFollowers(args: string | HuggingFaceNamePeopleArgs): Promise<HuggingFacePeopleList>;
 
     /**
-     * The users a user follows, 500 a page; pass `nextCursor` as `cursor` for the next page.
-     * Example: listUserFollowing("julien-c").
+     * The users a user follows, 500 a page (`limit` up to 5000); pass `coverage.nextCursor` (also
+     * `nextCursor`) as `cursor` for the next page, null when the list ended. Example:
+     * listUserFollowing("julien-c").
      */
     listUserFollowing(args: string | HuggingFaceNamePeopleArgs): Promise<HuggingFacePeopleList>;
 
@@ -124871,6 +124933,7 @@ interface RedditSubredditSearchResult {
   query: string;
   subreddits: RedditSubredditInfo[];
   nextCursor: string | null;
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
 }
 
 interface RedditThread {
@@ -124930,6 +124993,7 @@ interface RedditUserSearch {
   query: string;
   users: RedditUserInfo[];
   nextCursor: string | null; // pass back as `after`
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
 }
 
 interface RedditUserPosts {
@@ -124940,6 +125004,7 @@ interface RedditUserPosts {
   nextCursor: string | null;
   window: string; // says: a recent window (~1,000 per sort), not the full history
   warnings: string[];
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
 }
 
 interface RedditPostsByUrl {
@@ -124994,6 +125059,7 @@ interface RedditSubredditBrowse {
   list: "popular" | "new";
   subreddits: RedditSubredditInfo[];
   nextCursor: string | null;
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
 }
 
 interface RedditCommentHit {
@@ -125043,17 +125109,20 @@ interface RedditHomeFeed {
   time: "hour" | "day" | "week" | "month" | "year" | "all" | null; // only for "top"
   posts: RedditPost[]; // viewer carries the caller's vote / saved / hidden
   nextCursor: string | null; // pass as `after`; null = no more
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
 }
 
 interface RedditMySubscriptions {
   subreddits: RedditSubredditInfo[];
   nextCursor: string | null;
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
 }
 
 interface RedditInbox {
   filter: "all" | "unread" | "messages" | "mentions" | "comment_replies" | "post_replies";
   messages: RedditMessage[];
   nextCursor: string | null;
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
 }
 
 interface RedditPostFlair {
@@ -125152,6 +125221,7 @@ interface RedditUserComments {
   nextCursor: string | null;
   window: string;
   warnings: string[];
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
 }
 
 interface RedditCommentReplies {
@@ -125166,6 +125236,7 @@ type RedditSavedItem = { kind: "post"; post: RedditPost } | { kind: "comment"; c
 interface RedditSavedList {
   items: RedditSavedItem[]; // newest save first
   nextCursor: string | null;
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null; reddit also stops a listing at about 1,000 items), "limit" = your limit cut the page and `coverage.nextCursor` (same as nextCursor) reads on as `after`, "unknown" = a user history that ran out after paging (it may be reddit's ~1,000-item window, not the first post). Reddit states no total, so `available` is null
 }
 
 interface RedditEdited {
