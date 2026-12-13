@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 36aece4662096be8e1b9a97b796ffc46f264c849fb7fd10e633f9823212c861b
+// Manifest version: e220a8a53baf11374e437e23838cfcc07c15e24ee9b5201c73f65dcd609efbc6
 // 104 capabilities, 1161 providers, 7330 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -70118,6 +70118,8 @@ interface ListReviewsArgs {
     // default 100). No sign-in needed.
   limit?: number;
   paged?: boolean;
+  after?: string; // `coverage.nextCursor` of an earlier answer, unchanged: reads on from there
+    // (the cursor carries the place and the sort).
 }
 
 interface Review {
@@ -70145,6 +70147,7 @@ interface ListReviewsResult {
   reviewCount?: number; // the site's own TOTAL — reviews is a slice of it
   featureId?: string;
   ratingHistogram?: { 1: number; 2: number; 3: number; 4: number; 5: number };
+  coverage: ListCoverage; // how much of the place's reviews came back (`available` = reviewCount) and why it stopped: "complete", "limit", "source-cap" (the ~5-review preview, or a feed page that only repeated), "source-failed" (a feed page Google did not deliver, named in warnings). Pass `nextCursor` back as `after` for the rest; null when there is no more
   warnings: string[];
 }
 
@@ -70283,6 +70286,15 @@ interface AddMissingPlaceArgs {
 
 interface AddMissingPlaceResult {
   submitted: boolean;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -70425,7 +70437,10 @@ interface AddMissingPlaceResult {
      * review feed, ~50 reviews a page (measured 2026-10-28: 1,000 unique reviews of Analog Coffee
      * in 20 pages, ~17 s), and each review from it also carries the business's own reply as
      * `ownerReply` when it posted one; a rating-only review comes back with text "". A feed page
-     * lost mid-walk is named in `warnings` and the reviews read before it are returned.
+     * lost mid-walk is named in `warnings` and the reviews read before it are returned. The answer
+     * carries `coverage` (how many of the place's own `reviewCount` came back, and why it
+     * stopped): pass `coverage.nextCursor` back as `after` (it carries the place and the sort) to
+     * read on, skipping reviews already returned; null when there are no more.
      */
     listReviews(args: ListReviewsArgs): Promise<ListReviewsResult>;
 
@@ -81235,6 +81250,7 @@ interface IndeedSearchJobsArgs {
   country?: string; // Indeed's regional site, e.g. "CA", "NL"; default "US"
   limit?: number; // listings to collect, paging the site's own results; omitted reads one page; capped at 500
   postedWithinDays?: number; // only listings posted in the last N days (Indeed's own filter)
+  after?: string; // `coverage.nextCursor` of an earlier answer, unchanged; it carries the search, which wins over the filters beside it
 }
 
 interface GetJobDetailsArgs {
@@ -81393,7 +81409,12 @@ interface IndeedSalaryDetails {
      * searches everywhere. One page (about 25-60 listings) by default; pass `limit` to page the
      * site's own results by its own next-page link, deduped by job key, until `limit`, the last
      * page, or a page that only repeats (capped at 500). A later page that no route answers ends
-     * paging with the rows already read and a warning naming the page. `postedWithinDays` is
+     * paging with the rows already read and a warning naming the page. The array also carries
+     * `coverage` (how many came back and why it stopped; Indeed states no total): pass
+     * `rows.coverage?.nextCursor` back as `after` (with any `query`; the cursor carries the
+     * search) for the rest, skipping listings already returned; null at the last page. After a
+     * page failed it points at that page, so the same call tries it again. `coverage` does not
+     * survive `JSON.stringify(rows)`, so read it before returning the rows. `postedWithinDays` is
      * Indeed's own posted-within filter. `salary` is null when Indeed's own listing carries none —
      * that is the site's answer, not a gap; `salary.max` is null on a "From $16" card.
      */
@@ -90061,6 +90082,7 @@ interface LandsEndSearchArgs {
   sort?: "relevance" | "price_ascending" | "price_descending";
   page?: number;
   limit?: number; // 1-100, default 24.
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged with the same query, sizes, sort and onSale (wins over `page`, and keeps that answer's page size).
 }
 
 interface LandsEndVariant {
@@ -90103,6 +90125,7 @@ interface LandsEndSearch {
   total: number; // Matches before the onSale filter.
   page: number;
   sizeOptions: string[];
+  coverage: ListCoverage; // How much of Lands' End's list this is: `available` is its own match count (null with onSale, whose count is ours); pass `coverage.nextCursor` back as `after` for the next page, null at the end.
 }
 
 interface LandsEndPromo {
@@ -90112,6 +90135,15 @@ interface LandsEndPromo {
   startDate: string | null;
   endDate: string | null;
   freeShippingThreshold: number | null;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -90126,7 +90158,12 @@ interface LandsEndPromo {
      * item to. Filter by the site's size labels ("Medium", "34 x 30") and to sale items only. Each
      * colour has a `url` that opens that colour; each variant (size x colour x size range) has its
      * `sku` and a `url` that opens the page with that colour AND size already selected — null for
-     * waist x inseam sizes ("34 x 30"), which the site's page cannot pre-pick from a link.
+     * waist x inseam sizes ("34 x 30"), which the site's page cannot pre-pick from a link. Returns
+     * one page (`limit`, default 24, up to 100); `coverage` says how many of Lands' End's own
+     * matches that is (`available`), and `coverage.nextCursor` goes back as `after`, with the same
+     * query, sizes, sort and onSale, for the next page — null at the end. With onSale the site
+     * cannot count sale items, so `available` is null and the walk reads up to 5 catalogue pages
+     * per call, marking `source-cap` with a cursor when it stops there.
      */
     searchProducts(args: LandsEndSearchArgs): Promise<LandsEndSearch>;
 
@@ -92375,6 +92412,7 @@ interface LinkedinJobSearchQuery {
   geoId?: string; // LinkedIn's numeric region id, where a place name is ambiguous
   postedWithin?: "24h" | "week" | "month";
   limit?: number; // default 10, capped at 1000
+  after?: string; // `coverage.nextCursor` of an earlier answer to the same search, unchanged
 }
 
 interface LinkedinJobPosting {
@@ -92810,7 +92848,12 @@ interface LinkedinMemberPostList {
      * undelivered once (a route refusal is not retried, because a retry reuses the same exit), and
      * if a page still fails after rows were read returns those rows with a warning naming the
      * failed page and the reason (the run comes back partial), and re-asks an empty page before
-     * believing it, because this endpoint returns empty bodies for pages that do have results.
+     * believing it, because this endpoint returns empty bodies for pages that do have results. The
+     * array also carries `coverage` (how many came back and why it stopped; LinkedIn states no
+     * total): pass `rows.coverage?.nextCursor` back as `after`, with the same search, for the next
+     * postings, skipping any already returned; null once LinkedIn serves an empty page or at its
+     * 1000-row wall. After a failed page it points at that page, so the same call tries it again.
+     * `coverage` does not survive `JSON.stringify(rows)`, so read it before returning the rows.
      */
     searchJobs(query: LinkedinJobSearchQuery | string): Promise<LinkedinJobSearchResult[]>;
 
@@ -92828,7 +92871,9 @@ interface LinkedinMemberPostList {
      * row, the paging, the empty-page retries and the 1000-row wall are identical. Takes the same
      * second-argument shape as `searchJobs` (`{keywords, location, geoId, postedWithin, limit}`)
      * for narrowing further — "this company's jobs in Iceland". Throws when the handle does not
-     * resolve to a public company page, with guidance to find the current handle.
+     * resolve to a public company page, with guidance to find the current handle. Pages on exactly
+     * as `searchJobs` does: pass `rows.coverage?.nextCursor` back as `after` in the second
+     * argument, with the same company and filters.
      */
     listCompanyJobs(companyUrlOrHandle: string, query?: LinkedinJobSearchQuery): Promise<LinkedinJobSearchResult[]>;
 
@@ -124554,6 +124599,7 @@ interface RedditSearchResult {
   time: "hour" | "day" | "week" | "month" | "year" | "all";
   posts: RedditPost[] | RedditPostBrief[]; // RedditPostBrief[] under detail "brief"
   nextCursor: string | null; // pass back as "after"; null = no more
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null), "limit" = your limit cut the page, "source-cap" = this call's page budget did, "source-failed" = a post reddit refused (named in warnings). Reddit states no total, so `available` is null
   warnings: string[]; // one line per result reddit refused; the posts are incomplete by these
 }
 
@@ -124597,6 +124643,7 @@ interface RedditSubredditPostsResult {
   detail: "full" | "brief";
   posts: RedditPost[] | RedditFeedPost[]; // RedditFeedPost[] under detail "brief"
   nextCursor: string | null;
+  coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null), "limit" = your limit cut the page, "source-cap" = this call's page budget did, "source-failed" = a post reddit refused (named in warnings). Reddit states no total, so `available` is null
   warnings: string[]; // sort "new" + detail "full" only: one line per post reddit refused; the page is incomplete by these
 }
 
@@ -160635,11 +160682,16 @@ interface walmartSeller {
      * Searches walmart.com's catalog for a keyword and returns matching products — item id, name,
      * brand, price (plus the pre-markdown price and the cheapest OTHER purchase option's price
      * when the site names a range), image, in-stock flag, rating, review count and whether the row
-     * is a sponsored placement — the way the site's own search bar does. Returns the site's own
-     * first results page (organic rows only, its own trending/related carousels excluded) in the
-     * site's own default relevance order.
+     * is a sponsored placement — the way the site's own search bar does. Returns one of the site's
+     * own results pages (organic rows only, its own trending/related carousels excluded) in the
+     * site's own default relevance order, the first unless `after` says otherwise. The array also
+     * carries `coverage` (how many came back, Walmart's own total as `available`, and why it
+     * stopped): pass `rows.coverage?.nextCursor` back as `after`, with the same `query`, for the
+     * next page; null once Walmart says it has no more pages (it serves at most ~14-25 pages of a
+     * query, whatever its total). `coverage` does not survive `JSON.stringify(rows)`, so read it
+     * before returning the rows.
      */
-    search(args: {query: string, limit?: number}): Promise<walmartSearchResult[]>;
+    search(args: {query: string, limit?: number, after?: string /* `coverage.nextCursor` of an earlier answer for the same query, unchanged */}): Promise<walmartSearchResult[]>;
 
     /**
      * Reads the Walmart weekly ad live at a 5-digit US ZIP — the flyer's valid dates and every
@@ -166922,6 +166974,7 @@ interface GetPostRepliesArgs {
 interface SearchArgs {
   query: string;
   limit?: number;
+  after?: string; // `coverage.nextCursor` of an earlier answer for the same query, unchanged
 }
 
 interface XTweet {
@@ -167164,7 +167217,13 @@ interface XUploadProfilePictureResult {
 
     /**
      * Runs the site's own search across posts, returning matching results as you scroll until
-     * `limit` is met.
+     * `limit` is met. The array also carries `coverage` (how many came back and why it stopped; X
+     * states no total): pass `rows.coverage?.nextCursor` back as `after`, with the same `query`,
+     * for posts past those already returned (the feed is re-read and the returned posts skipped by
+     * id, so a cursor holds at most 300 posts in all: past that, or when a page found nothing new,
+     * `nextCursor` is null). When the feed went quiet before `limit` the stop is `unknown`,
+     * because a quiet feed is usually, not provably, X's end. `coverage` does not survive
+     * `JSON.stringify(rows)`, so read it before returning the rows.
      */
     search(args: SearchArgs, opts?: ConnectionOption): Promise<XTweet[]>;
 

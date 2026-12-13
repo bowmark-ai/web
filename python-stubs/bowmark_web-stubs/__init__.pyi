@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 36aece4662096be8e1b9a97b796ffc46f264c849fb7fd10e633f9823212c861b
+# Manifest version: e220a8a53baf11374e437e23838cfcc07c15e24ee9b5201c73f65dcd609efbc6
 # 104 capabilities, 1161 providers, 7302 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -46234,12 +46234,14 @@ class Prv_google_maps_ListReviewsArgs_In(TypedDict):
     sort: NotRequired[Literal["relevant"] | Literal["newest"] | Literal["highest"] | Literal["lowest"]]
     limit: NotRequired[float]
     paged: NotRequired[bool]
+    after: NotRequired[str]
 
 class Prv_google_maps_ListReviewsResult_Out(TypedDict):
     reviews: list[Prv_google_maps_Review_Out]
     reviewCount: NotRequired[float]
     featureId: NotRequired[str]
     ratingHistogram: NotRequired[Prv_google_maps_ListReviewsResult_Out_ratingHistogram_Out]
+    coverage: Prv_google_maps_ListCoverage_Out
     warnings: list[str]
 
 class Prv_google_maps_Review_Out(TypedDict):
@@ -46279,6 +46281,14 @@ Prv_google_maps_ListReviewsResult_Out_ratingHistogram_Out = TypedDict(
     "5": float,
     },
 )
+
+class Prv_google_maps_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_google_maps_ListRelatedPlacesArgs_In(TypedDict):
     query: str
@@ -53614,6 +53624,7 @@ class Prv_indeed_IndeedSearchJobsArgs_In(TypedDict):
     country: NotRequired[str]
     limit: NotRequired[float]
     postedWithinDays: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_indeed_IndeedJobResult_Out(TypedDict):
     jobkey: str
@@ -59287,12 +59298,14 @@ class Prv_landsend_LandsEndSearchArgs_In(TypedDict):
     sort: NotRequired[Literal["relevance"] | Literal["price_ascending"] | Literal["price_descending"]]
     page: NotRequired[float]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_landsend_LandsEndSearch_Out(TypedDict):
     products: list[Prv_landsend_LandsEndProduct_Out]
     total: float
     page: float
     sizeOptions: list[str]
+    coverage: Prv_landsend_ListCoverage_Out
 
 class Prv_landsend_LandsEndProduct_Out(TypedDict):
     id: str
@@ -59330,6 +59343,14 @@ class Prv_landsend_LandsEndVariant_Out(TypedDict):
     fullPrice: float
     sku: str | None
     url: str | None
+
+class Prv_landsend_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_landsend_LandsEndPromo_Out(TypedDict):
     promoCode: str
@@ -61064,6 +61085,7 @@ class Prv_linkedin_LinkedinJobSearchQuery_In(TypedDict):
     geoId: NotRequired[str]
     postedWithin: NotRequired[Literal["24h"] | Literal["week"] | Literal["month"]]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_linkedin_LinkedinJobSearchResult_Out(TypedDict):
     id: str
@@ -81875,6 +81897,7 @@ class Prv_reddit_RedditSearchResult_Out(TypedDict):
     time: Literal["hour"] | Literal["day"] | Literal["week"] | Literal["month"] | Literal["year"] | Literal["all"]
     posts: list[Prv_reddit_RedditPost_Out] | list[Prv_reddit_RedditPostBrief_Out]
     nextCursor: str | None
+    coverage: Prv_reddit_ListCoverage_Out
     warnings: list[str]
 
 class Prv_reddit_RedditPost_Out(TypedDict):
@@ -81923,6 +81946,14 @@ class Prv_reddit_RedditPostBrief_Out(TypedDict):
     thumbnail: str | None
     snippet: str | None
 
+class Prv_reddit_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_reddit_getPost_post_u1_In(TypedDict):
     post: str
     sort: NotRequired[Literal["confidence"] | Literal["top"] | Literal["new"] | Literal["controversial"] | Literal["old"] | Literal["qa"]]
@@ -81969,14 +82000,6 @@ class Prv_reddit_RedditThread_Out_moreComments_u0_Out(TypedDict):
     count: float
     ids: list[str]
 
-class Prv_reddit_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
-
 class Prv_reddit_getSubredditPosts_input_u1_In(TypedDict):
     subreddit: str
     sort: NotRequired[Literal["hot"] | Literal["new"] | Literal["top"] | Literal["rising"] | Literal["controversial"]]
@@ -81992,6 +82015,7 @@ class Prv_reddit_RedditSubredditPostsResult_Out(TypedDict):
     detail: Literal["full"] | Literal["brief"]
     posts: list[Prv_reddit_RedditPost_Out] | list[Prv_reddit_RedditFeedPost_Out]
     nextCursor: str | None
+    coverage: Prv_reddit_ListCoverage_Out
     warnings: list[str]
 
 class Prv_reddit_RedditFeedPost_Out(TypedDict):
@@ -106974,6 +106998,7 @@ class Prv_wallethub_WallethubCard_Out(TypedDict):
 class Prv_walmart_search_args_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_walmart_walmartSearchResult_Out(TypedDict):
     itemId: str
@@ -111331,6 +111356,7 @@ class Prv_x_GetPostRepliesArgs_In(TypedDict):
 class Prv_x_SearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_x_listHomeFeed_args_In(TypedDict):
     limit: NotRequired[float]
@@ -138160,6 +138186,9 @@ class Prv_google_maps(Protocol):
         20 pages, ~17 s), and each review from it also carries the business's own reply as
         `ownerReply` when it posted one; a rating-only review comes back with text "". A feed
         page lost mid-walk is named in `warnings` and the reviews read before it are returned.
+        The answer carries `coverage` (how many of the place's own `reviewCount` came back, and
+        why it stopped): pass `coverage.nextCursor` back as `after` (it carries the place and
+        the sort) to read on, skipping reviews already returned; null when there are no more.
         """
 
     async def listRelatedPlaces(self, args: Prv_google_maps_ListRelatedPlacesArgs_In, /) -> list[Prv_google_maps_RelatedPlace_Out]:
@@ -141760,9 +141789,14 @@ class Prv_indeed(Protocol):
         pass `limit` to page the site's own results by its own next-page link, deduped by job
         key, until `limit`, the last page, or a page that only repeats (capped at 500). A later
         page that no route answers ends paging with the rows already read and a warning naming
-        the page. `postedWithinDays` is Indeed's own posted-within filter. `salary` is null when
-        Indeed's own listing carries none — that is the site's answer, not a gap; `salary.max`
-        is null on a "From $16" card.
+        the page. The array also carries `coverage` (how many came back and why it stopped;
+        Indeed states no total): pass `rows.coverage?.nextCursor` back as `after` (with any
+        `query`; the cursor carries the search) for the rest, skipping listings already
+        returned; null at the last page. After a page failed it points at that page, so the same
+        call tries it again. `coverage` does not survive `JSON.stringify(rows)`, so read it
+        before returning the rows. `postedWithinDays` is Indeed's own posted-within filter.
+        `salary` is null when Indeed's own listing carries none — that is the site's answer, not
+        a gap; `salary.max` is null on a "From $16" card.
         """
 
     async def getJobDetails(self, args: Prv_indeed_GetJobDetailsArgs_In, /) -> Prv_indeed_IndeedJobDetails_Out:
@@ -144443,7 +144477,12 @@ class Prv_landsend(Protocol):
         only. Each colour has a `url` that opens that colour; each variant (size x colour x size
         range) has its `sku` and a `url` that opens the page with that colour AND size already
         selected — null for waist x inseam sizes ("34 x 30"), which the site's page cannot
-        pre-pick from a link.
+        pre-pick from a link. Returns one page (`limit`, default 24, up to 100); `coverage` says
+        how many of Lands' End's own matches that is (`available`), and `coverage.nextCursor`
+        goes back as `after`, with the same query, sizes, sort and onSale, for the next page —
+        null at the end. With onSale the site cannot count sale items, so `available` is null
+        and the walk reads up to 5 catalogue pages per call, marking `source-cap` with a cursor
+        when it stops there.
         """
 
     async def getActivePromo(self, /) -> Prv_landsend_LandsEndPromo_Out:
@@ -145250,7 +145289,13 @@ class Prv_linkedin(Protocol):
         retried, because a retry reuses the same exit), and if a page still fails after rows
         were read returns those rows with a warning naming the failed page and the reason (the
         run comes back partial), and re-asks an empty page before believing it, because this
-        endpoint returns empty bodies for pages that do have results.
+        endpoint returns empty bodies for pages that do have results. The array also carries
+        `coverage` (how many came back and why it stopped; LinkedIn states no total): pass
+        `rows.coverage?.nextCursor` back as `after`, with the same search, for the next
+        postings, skipping any already returned; null once LinkedIn serves an empty page or at
+        its 1000-row wall. After a failed page it points at that page, so the same call tries it
+        again. `coverage` does not survive `JSON.stringify(rows)`, so read it before returning
+        the rows.
         """
 
     async def listCompanyJobs(self, companyUrlOrHandle: str, query: Prv_linkedin_LinkedinJobSearchQuery_In | None = None, /) -> list[Prv_linkedin_LinkedinJobSearchResult_Out]:
@@ -145268,7 +145313,9 @@ class Prv_linkedin(Protocol):
         empty-page retries and the 1000-row wall are identical. Takes the same second-argument
         shape as `searchJobs` (`{keywords, location, geoId, postedWithin, limit}`) for narrowing
         further — "this company's jobs in Iceland". Throws when the handle does not resolve to a
-        public company page, with guidance to find the current handle.
+        public company page, with guidance to find the current handle. Pages on exactly as
+        `searchJobs` does: pass `rows.coverage?.nextCursor` back as `after` in the second
+        argument, with the same company and filters.
         """
 
     async def getCompany(self, urlOrHandle: str, /) -> Prv_linkedin_LinkedinCompany_Out:
@@ -167258,8 +167305,13 @@ class Prv_walmart(Protocol):
         name, brand, price (plus the pre-markdown price and the cheapest OTHER purchase option's
         price when the site names a range), image, in-stock flag, rating, review count and
         whether the row is a sponsored placement — the way the site's own search bar does.
-        Returns the site's own first results page (organic rows only, its own trending/related
-        carousels excluded) in the site's own default relevance order.
+        Returns one of the site's own results pages (organic rows only, its own trending/related
+        carousels excluded) in the site's own default relevance order, the first unless `after`
+        says otherwise. The array also carries `coverage` (how many came back, Walmart's own
+        total as `available`, and why it stopped): pass `rows.coverage?.nextCursor` back as
+        `after`, with the same `query`, for the next page; null once Walmart says it has no more
+        pages (it serves at most ~14-25 pages of a query, whatever its total). `coverage` does
+        not survive `JSON.stringify(rows)`, so read it before returning the rows.
         """
 
     async def getWeeklyAd(self, args: Prv_walmart_getWeeklyAd_args_In, /) -> Prv_walmart_walmartWeeklyAd_Out:
@@ -169682,7 +169734,14 @@ class Prv_x(Protocol):
 
     async def search(self, args: Prv_x_SearchArgs_In, opts: ConnectionOption | None = None, /) -> list[Prv_x_XTweet_Out]:
         """Runs the site's own search across posts, returning matching results as you scroll until
-        `limit` is met.
+        `limit` is met. The array also carries `coverage` (how many came back and why it
+        stopped; X states no total): pass `rows.coverage?.nextCursor` back as `after`, with the
+        same `query`, for posts past those already returned (the feed is re-read and the
+        returned posts skipped by id, so a cursor holds at most 300 posts in all: past that, or
+        when a page found nothing new, `nextCursor` is null). When the feed went quiet before
+        `limit` the stop is `unknown`, because a quiet feed is usually, not provably, X's end.
+        `coverage` does not survive `JSON.stringify(rows)`, so read it before returning the
+        rows.
         """
 
     async def listHomeFeed(self, args: Prv_x_listHomeFeed_args_In | None = None, opts: ConnectionOption | None = None, /) -> list[Prv_x_XTweet_Out]:
