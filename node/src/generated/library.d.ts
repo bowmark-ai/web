@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: a6c232f1ec27b0cdb0ef5f5647b3e8d687b904642ed50ee863e3ace44a54ecc6
-// 104 capabilities, 1161 providers, 7335 typed functions, 20 refused.
+// Manifest version: 1533f56d0434b758d1e9348c1c8d5dc4a66cb0e2e9532f6d607e80754a28a3e7
+// 104 capabilities, 1161 providers, 7339 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -11746,6 +11746,7 @@ interface alibabaProductReviews {
   totalCount: number; // the site's count across pages; can exceed the rows served
   page: number;
   reviews: alibabaProductReview[];
+  coverage: ListCoverage; // How much of the product's review list this page is; available is the site's count. Pass coverage.nextCursor back as after (same product) for the next page, null at the end
 }
 
 interface alibabaProductReviewsArgs {
@@ -11753,6 +11754,7 @@ interface alibabaProductReviewsArgs {
   supplierId?: string | number; // getProduct().supplierId — skips one page load
   page?: number; // default 1
   pageSize?: number; // 1-20, default 10
+  after?: string; // coverage.nextCursor of an earlier answer for the same product: the next page (its page size and seller ride in it)
 }
 
 interface alibabaSupplierProductRow {
@@ -11926,7 +11928,10 @@ interface ListCoverage {
     /**
      * One page of a product's buyer reviews — stars, text, date, masked reviewer and country,
      * verified-purchase flag — plus the total count. Pass supplierId from getProduct to skip a
-     * page load.
+     * page load. `coverage` says how much of the review list the page is (`available` is the
+     * site's own count, which can run one or two above the rows its pages serve); pass
+     * `coverage.nextCursor` back as `after` (same product) for the next page, null at the end. The
+     * cursor carries the seller, so later pages skip the product-page load.
      */
     getProductReviews(product: string | number | alibabaProductReviewsArgs): Promise<alibabaProductReviews>;
 
@@ -57935,6 +57940,7 @@ interface SearchAdLibraryArgs {
   mediaType?: "all" | "image" | "video" | "meme" | "none"; // default "all"
   limit?: number; // 1-200, default 30
   cursor?: string; // nextCursor from an earlier call with the same filters
+  after?: string; // coverage.nextCursor from an earlier call with the same filters
 }
 
 interface FacebookAd {
@@ -57968,6 +57974,7 @@ interface FacebookAdLibrarySearch {
   totalCount: number | null; // Facebook's own "~N results" for these filters
   totalCountIsCapped: boolean; // true when that is Facebook's 50,000+ ceiling
   nextCursor: string | null;
+  coverage: ListCoverage; // How much of Facebook's list for these filters this answer is; pass coverage.nextCursor back as after for the next ads, null at the end
   warnings: string[];
 }
 
@@ -57979,6 +57986,7 @@ interface ListPageAdsArgs {
   mediaType?: "all" | "image" | "video" | "meme" | "none";
   limit?: number; // 1-200, default 30
   cursor?: string;
+  after?: string; // coverage.nextCursor from an earlier call with the same filters
 }
 
 interface FacebookPageAds {
@@ -57990,7 +57998,17 @@ interface FacebookPageAds {
   totalCount: number | null; // the count for the status listed
   totalCountIsCapped: boolean;
   nextCursor: string | null;
+  coverage: ListCoverage; // How much of Facebook's list for these filters this answer is; pass coverage.nextCursor back as after for the next ads, null at the end
   warnings: string[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -58063,13 +58081,17 @@ interface FacebookPageAds {
      * Search Meta's public Ad Library, logged out — every ad matching a keyword, an ad archive id,
      * or run by a Page, active and inactive, with start and end dates, creative text, images and
      * videos, CTA, link, platforms, and Facebook's own total count. Pass an Ad Library ad URL as
-     * pageUrl. Pages through with nextCursor.
+     * pageUrl. `coverage` says how much of Facebook's list the answer is (`available` is its own
+     * count, null past its 50,000 ceiling); pass `coverage.nextCursor` back as `after` (or
+     * `cursor`) with the same filters for the next ads, null at the end. A page Facebook failed to
+     * serve says `source-failed` and keeps the cursor to retry.
      */
     searchAdLibrary(args: SearchAdLibraryArgs): Promise<FacebookAdLibrarySearch>;
 
     /**
      * One advertiser's Meta ads, logged out — how many it has run in total, how many are live now,
-     * and the ads themselves (same shape as searchAdLibrary).
+     * and the ads themselves (same shape as searchAdLibrary, `coverage` included; pass
+     * `coverage.nextCursor` back as `after` for the next ads).
      */
     listPageAds(args: ListPageAdsArgs): Promise<FacebookPageAds>;
 
@@ -59760,7 +59782,8 @@ interface ListCommitteesArgs {
   name?: string;
   cycle?: number; // even election year, e.g. 2028
   limit?: number; // 1-100, default 20
-  page?: number;
+  page?: number; // 1-based; page numbers shift when committees register between calls, after does not
+  after?: string; // coverage.nextCursor of an earlier listCommittees answer with the same filters
 }
 
 interface FecCommitteeSummary {
@@ -59787,6 +59810,8 @@ interface ListCommitteesResult {
   page: number;
   totalPages: number;
   totalRows: number;
+  coverage: ListCoverage; // how much of the listing this answer is; nextCursor goes back as after
+  warnings: string[];
 }
 
 interface GetCommitteeFinancialsArgs {
@@ -59820,6 +59845,7 @@ interface ListDisbursementsArgs {
   until?: string;
   minAmount?: number;
   limit?: number; // 1-1000, default 100
+  after?: string; // coverage.nextCursor of an earlier listDisbursements answer with the same filters
 }
 
 interface FecDisbursement {
@@ -59838,7 +59864,17 @@ interface FecDisbursement {
 interface ListDisbursementsResult {
   disbursements: FecDisbursement[]; // newest first
   totalRows: number; // FEC's own count of matches
+  coverage: ListCoverage; // how much of the match this answer is; available is null when FEC only estimates the count
   warnings: string[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -59862,7 +59898,8 @@ interface ListDisbursementsResult {
     /**
      * Lists FEC-registered political committees (campaigns, PACs, Super PACs, party committees) by
      * registration date, type, party, state or name, newest first, each with treasurer, filing
-     * frequency and its fec.gov page
+     * frequency and its fec.gov page; pass coverage.nextCursor back as after to walk on without
+     * repeating or skipping a committee
      */
     listCommittees(args: ListCommitteesArgs): Promise<ListCommitteesResult>;
 
@@ -59874,7 +59911,8 @@ interface ListDisbursementsResult {
 
     /**
      * Itemized FEC disbursements (Schedule B) newest first, by committee ids and/or recipient name
-     * (e.g. every committee paying a given vendor), with amount, date, purpose and the filing PDF
+     * (e.g. every committee paying a given vendor), with amount, date, purpose and the filing PDF;
+     * pass coverage.nextCursor back as after for the next rows
      */
     listDisbursements(args: ListDisbursementsArgs): Promise<ListDisbursementsResult>;
   }
@@ -70078,6 +70116,7 @@ interface GoogleAdsTransparencyAdsArgs {
   region?: string; // "anywhere" (default), or US, GB, CA, AU, DE, FR, IN, JP, BR, MX, ES, IT, NL
   limit?: number; // 1-100, default 10
   pageToken?: string; // nextPageToken from the previous page
+  after?: string; // coverage.nextCursor from the previous page (same as pageToken)
 }
 
 interface GoogleAdsTransparencyAd {
@@ -70099,6 +70138,16 @@ interface GoogleAdsTransparencyAds {
   ads: GoogleAdsTransparencyAd[];
   totalEstimate: { min: number; max: number } | null;
   nextPageToken: string | null;
+  coverage: ListCoverage; // How much of the list this page is; pass coverage.nextCursor back as after for the next page, null on the last
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -70117,7 +70166,10 @@ interface GoogleAdsTransparencyAds {
     /**
      * Lists the ads a brand, website domain or advertiser is running on Google, most recently
      * shown first — each with its own Transparency Center page link, format, image and
-     * first/last-shown dates. Filter by format and region; page with nextPageToken.
+     * first/last-shown dates. Filter by format and region. `coverage` says how much of the list
+     * the page is (`available` only when the site's estimate is one exact number; `totalEstimate`
+     * keeps its range); pass `coverage.nextCursor` back as `after` (or `nextPageToken` as
+     * `pageToken`) with the same search for the next page, null on the last.
      */
     getAds(args: GoogleAdsTransparencyAdsArgs): Promise<GoogleAdsTransparencyAds>;
   }
@@ -78206,6 +78258,33 @@ interface HuggingFaceCollectionDeleted {
   deleted: boolean;
 }
 
+interface HuggingFaceCreateRepoArgs {
+  name: string;
+  organization?: string;
+  type?: "model" | "dataset" | "space";
+  private?: boolean;
+  sdk?: string;
+}
+
+interface HuggingFaceRepoCreated {
+  id: string;
+  type: string;
+  private: boolean;
+  url: string;
+}
+
+interface HuggingFaceDeleteRepoArgs {
+  name: string;
+  organization?: string;
+  type?: "model" | "dataset" | "space";
+}
+
+interface HuggingFaceRepoDeleted {
+  id: string;
+  type: string;
+  deleted: boolean;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -78508,6 +78587,19 @@ interface ListCoverage {
      * deleteCollection({ slug: "me/my-reading-list-abc123" }).
      */
     deleteCollection(args: HuggingFaceCollectionRef, opts?: ConnectionOption): Promise<HuggingFaceCollectionDeleted>;
+
+    /**
+     * Creates a model, dataset or Space repo on the signed-in caller's account (or
+     * `organization`); PRIVATE unless `private: false`. `type` defaults to "model". Example:
+     * createRepo({ name: "my-model" }).
+     */
+    createRepo(args: HuggingFaceCreateRepoArgs, opts?: ConnectionOption): Promise<HuggingFaceRepoCreated>;
+
+    /**
+     * Deletes a repo the signed-in caller owns, with all its files. Cannot be undone. Example:
+     * deleteRepo({ name: "my-model" }).
+     */
+    deleteRepo(args: HuggingFaceDeleteRepoArgs, opts?: ConnectionOption): Promise<HuggingFaceRepoDeleted>;
   }
 }
 
@@ -90109,12 +90201,23 @@ interface LaFbnSearchArgs {
   city?: string;
   since?: string; // ISO date: only filings on or after it.
   limit?: number; // 1-100, default 20; newest first.
+  after?: string; // `coverage.nextCursor` of an earlier answer with the same filters: the next page, newest first
 }
 
 interface LaFbnSearchResult {
   filings: LaFbnFiling[];
   exceededLimit: boolean; // true when more rows matched than were returned
   where: string; // the filter that was sent, for the trace
+  coverage: ListCoverage; // How much of the filter's match list this page is; `available` is the county's own count. Pass coverage.nextCursor back as after (same filters) for the next page, null at the end
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -90125,6 +90228,10 @@ interface LaFbnSearchResult {
     /**
      * Search Los Angeles County fictitious business name (DBA) filings by business name, filer,
      * street or city, newest first; an Individual filer is the person who runs the business.
+     * `coverage` says how much of the match list the page is (`available` is the county's own
+     * count); pass `coverage.nextCursor` back as `after` with the same filters for the next page,
+     * null at the end. A cursor resumes after the last row it handed back, so filings the county
+     * adds between two asks never repeat a row.
      */
     searchFilings(args: LaFbnSearchArgs): Promise<LaFbnSearchResult>;
   }
@@ -98027,6 +98134,36 @@ interface MarketMoverPage {
   warnings: string[];
 }
 
+interface SymbolArgs {
+  symbol: string; // A US stock ticker.
+  limit?: number; // Max rows (listSymbolNews); default 50.
+  after?: string; // listSymbolNews: pass the previous answer's coverage.nextCursor to get the rows left.
+}
+
+interface SymbolNewsPage {
+  results: ArticleRow[];
+  returned: number;
+  warnings: string[];
+  coverage: ListCoverage;
+}
+
+interface StockProfile {
+  symbol: string;
+  name: string;
+  exchange: string | null;
+  keyData: Record<string, string>;
+  performance: Record<string, number>;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * MarketWatch (Dow Jones) market news, headlines and stock quotes — surveyed, functions not
    * yet built.
@@ -98079,6 +98216,15 @@ interface MarketMoverPage {
 
     /** Lists today's top gainers, losers and most-active stocks. */
     listMovers(): Promise<MarketMoverPage>;
+
+    /** Lists the recent MarketWatch and partner news on one stock's quote page. */
+    listSymbolNews(args: SymbolArgs): Promise<SymbolNewsPage>;
+
+    /**
+     * Gets a stock's quote-page overview: name, exchange, Key Data (market cap, P/E, EPS, yield,
+     * ranges) and period performance.
+     */
+    getStockProfile(args: SymbolArgs): Promise<StockProfile>;
 
     /**
      * Makes a NEW MarketWatch account with the person's own email and password, in a session.
@@ -99454,6 +99600,7 @@ interface medicareNursingHomeQuery {
   longitude?: number;
   radiusMiles?: number; // Straight-line miles, default 25, max 100.
   limit?: number; // Max facilities returned, default 20. `total` reports the unlimited count.
+  after?: string; // coverage.nextCursor from the previous page of the SAME search
 }
 
 interface medicareNursingHomeSearch {
@@ -99463,6 +99610,7 @@ interface medicareNursingHomeSearch {
   dataAsOf: string | null; // CMS's own processing date for these rows — the vintage of the Five-Star
     // data, NOT today. CMS refreshes this dataset monthly.
   homes: medicareNursingHome[]; // Nearest first.
+  coverage: ListCoverage; // How much of the radius' list this page is; pass coverage.nextCursor back as after for the next page, null on the last
 }
 
 interface medicareHospitalMeasureGroup {
@@ -99736,6 +99884,15 @@ interface medicareGetPlanQuery {
   county?: string; // Needed only for the rare ZIP that crosses a state line.
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * The US government's own Medicare site — Medicare Advantage, Part D and Medigap plan search
    * with real drug-cost estimates, the Care Compare directory of doctors, hospitals, nursing
@@ -99775,12 +99932,14 @@ interface medicareGetPlanQuery {
      * ownership, bed count, and the enforcement record — fines and their dollar total, payment
      * denials, the abuse icon and Special Focus Facility status. Pass a 5-digit `zip` (placed via
      * the Census Bureau's ZCTA centroid) or a `latitude`/`longitude` pair; `radiusMiles` defaults
-     * to 25 (max 100) and `limit` to 20, with `total` reporting the unlimited count. `dataAsOf`
-     * carries CMS's own processing date — this is a monthly extract, not a live read. NOTE: read
-     * `ratings.overall` together with the components and with `enforcement.specialFocusStatus`,
-     * never alone. The components frequently disagree (a five-star overall on one-star staffing is
-     * common), and a NULL overall is not 'unrated' in the neutral sense — measured 2026-08-05, all
-     * 88 Special Focus Facilities in the country have one.
+     * to 25 (max 100) and `limit` to 20, with `total` reporting the unlimited count; `coverage`
+     * says how much of that list the page is, and `coverage.nextCursor` passed back as `after`
+     * with the same search reads the next page (null on the last). `dataAsOf` carries CMS's own
+     * processing date — this is a monthly extract, not a live read. NOTE: read `ratings.overall`
+     * together with the components and with `enforcement.specialFocusStatus`, never alone. The
+     * components frequently disagree (a five-star overall on one-star staffing is common), and a
+     * NULL overall is not 'unrated' in the neutral sense — measured 2026-08-05, all 88 Special
+     * Focus Facilities in the country have one.
      */
     findNursingHomes(query: medicareNursingHomeQuery): Promise<medicareNursingHomeSearch>;
 
@@ -129096,6 +129255,7 @@ interface RtSearchArgs {
   query: string; // Free text, e.g. "inception".
   type?: "movie" | "tv" | "all"; // "movie", "tv" or "all" (default).
   limit?: number; // 1-20 per kind, default 10.
+  after?: string; // coverage.nextCursor of an earlier search with the same query and type: the next rows
 }
 
 interface RtSearchResult {
@@ -129104,7 +129264,7 @@ interface RtSearchResult {
   path: string; // "/m/inception" or "/tv/breaking_bad" — pass to getTitle.
   url: string;
   year: number | null; // Movie: release year. TV: first-air year.
-  endYear: number | null; // TV only: last year aired, null while running.
+  endYear: number | null; // TV only: last year aired, null while running (and on rows past the page's first 10, which the index reads without one).
   tomatometer: number | null; // Tomatometer 0-100, null when the title has too few critic reviews.
   certifiedFresh: boolean;
   cast: string[];
@@ -129113,6 +129273,8 @@ interface RtSearchResult {
 interface RtSearchResponse {
   query: string;
   results: RtSearchResult[];
+  totals?: { movie?: number | null; tv?: number | null }; // each requested kind's match count; null when it was not read
+  coverage: ListCoverage; // How much of the match list this answer is; pass coverage.nextCursor back as after for the next rows, null at the end
 }
 
 interface RtTomatometer {
@@ -129151,6 +129313,15 @@ interface RtTitle {
   popcornmeter: RtPopcornmeter | null; // Null when the page hides or lacks the audience score. For a TV series it is the series average.
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Rotten Tomatoes — critic and audience scores for movies and TV. Search titles; read a
    * title's Tomatometer (critic score, average rating, review count) and Popcornmeter (audience
@@ -129159,7 +129330,13 @@ interface RtTitle {
   interface Unit {
     /**
      * Search Rotten Tomatoes for movies and TV series by title — the site's own search. Each
-     * result carries its Tomatometer, year, top cast and the path getTitle takes.
+     * result carries its Tomatometer, year, top cast and the path getTitle takes. `totals` is each
+     * kind's match count and `coverage` says how much of the list the answer is; pass
+     * `coverage.nextCursor` back as `after` (same query and type) for the next `limit` rows of
+     * each kind, read from RT's own search index in the same order, null at the end. The index
+     * serves at most 1,000 rows a kind (`source-cap` past it); when it says its count is an
+     * estimate, `totals` and `available` are null and the end of a walk says `unknown`, never
+     * `complete`. Rows past the page's first 10 carry `endYear: null`: the index has no end year.
      */
     search(args: RtSearchArgs): Promise<RtSearchResponse>;
 

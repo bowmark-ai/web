@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a6c232f1ec27b0cdb0ef5f5647b3e8d687b904642ed50ee863e3ace44a54ecc6
-# 104 capabilities, 1161 providers, 7307 typed functions, 20 refused.
+# Manifest version: 1533f56d0434b758d1e9348c1c8d5dc4a66cb0e2e9532f6d607e80754a28a3e7
+# 104 capabilities, 1161 providers, 7311 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -7215,12 +7215,14 @@ class Prv_alibaba_alibabaProductReviewsArgs_In(TypedDict):
     supplierId: NotRequired[str | float]
     page: NotRequired[float]
     pageSize: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_alibaba_alibabaProductReviews_Out(TypedDict):
     productId: str
     totalCount: float
     page: float
     reviews: list[Prv_alibaba_alibabaProductReview_Out]
+    coverage: Prv_alibaba_ListCoverage_Out
 
 class Prv_alibaba_alibabaProductReview_Out(TypedDict):
     id: str
@@ -7232,6 +7234,14 @@ class Prv_alibaba_alibabaProductReview_Out(TypedDict):
     verifiedPurchase: bool
     helpfulCount: float
     variant: Mapping[str, str] | None
+
+class Prv_alibaba_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_alibaba_alibabaSupplierProductRow_Out(TypedDict):
     id: str
@@ -7318,14 +7328,6 @@ class Prv_alibaba_alibabaAttachmentRef_Out(TypedDict):
 
 class Prv_alibaba_alibabaMessage_Out_products_item_Out(TypedDict):
     productId: str
-
-class Prv_alibaba_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_alibaba_alibabaGetAttachmentArgs_In(TypedDict):
     conversationId: str
@@ -37905,12 +37907,14 @@ class Prv_facebook_SearchAdLibraryArgs_In(TypedDict):
     mediaType: NotRequired[Literal["all"] | Literal["image"] | Literal["video"] | Literal["meme"] | Literal["none"]]
     limit: NotRequired[float]
     cursor: NotRequired[str]
+    after: NotRequired[str]
 
 class Prv_facebook_FacebookAdLibrarySearch_Out(TypedDict):
     ads: list[Prv_facebook_FacebookAd_Out]
     totalCount: float | None
     totalCountIsCapped: bool
     nextCursor: str | None
+    coverage: Prv_facebook_ListCoverage_Out
     warnings: list[str]
 
 class Prv_facebook_FacebookAd_Out(TypedDict):
@@ -37957,6 +37961,14 @@ class Prv_facebook_FacebookAd_Out_cards_item_Out(TypedDict):
     videoSdUrl: str | None
     videoPreviewImageUrl: str | None
 
+class Prv_facebook_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_facebook_ListPageAdsArgs_In(TypedDict):
     pageId: NotRequired[str]
     pageUrl: NotRequired[str]
@@ -37965,6 +37977,7 @@ class Prv_facebook_ListPageAdsArgs_In(TypedDict):
     mediaType: NotRequired[Literal["all"] | Literal["image"] | Literal["video"] | Literal["meme"] | Literal["none"]]
     limit: NotRequired[float]
     cursor: NotRequired[str]
+    after: NotRequired[str]
 
 class Prv_facebook_FacebookPageAds_Out(TypedDict):
     pageId: str
@@ -37975,6 +37988,7 @@ class Prv_facebook_FacebookPageAds_Out(TypedDict):
     totalCount: float | None
     totalCountIsCapped: bool
     nextCursor: str | None
+    coverage: Prv_facebook_ListCoverage_Out
     warnings: list[str]
 
 class Prv_facebook_GetPageReviewsArgs_In(TypedDict):
@@ -39307,12 +39321,15 @@ class Prv_fec_ListCommitteesArgs_In(TypedDict):
     cycle: NotRequired[float]
     limit: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_fec_ListCommitteesResult_Out(TypedDict):
     committees: list[Prv_fec_FecCommitteeSummary_Out]
     page: float
     totalPages: float
     totalRows: float
+    coverage: Prv_fec_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_fec_FecCommitteeSummary_Out(TypedDict):
     committeeId: str
@@ -39331,6 +39348,14 @@ class Prv_fec_FecCommitteeSummary_Out(TypedDict):
     candidateIds: list[str]
     affiliatedCommittee: str | None
     fecUrl: str
+
+class Prv_fec_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_fec_GetCommitteeFinancialsArgs_In(TypedDict):
     committeeIds: str | Sequence[str]
@@ -39367,10 +39392,12 @@ class Prv_fec_ListDisbursementsArgs_In(TypedDict):
     until: NotRequired[str]
     minAmount: NotRequired[float]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_fec_ListDisbursementsResult_Out(TypedDict):
     disbursements: list[Prv_fec_FecDisbursement_Out]
     totalRows: float
+    coverage: Prv_fec_ListCoverage_Out
     warnings: list[str]
 
 class Prv_fec_FecDisbursement_Out(TypedDict):
@@ -46110,6 +46137,7 @@ class Prv_google_ads_transparency_GoogleAdsTransparencyAdsArgs_In(TypedDict):
     region: NotRequired[str]
     limit: NotRequired[float]
     pageToken: NotRequired[str]
+    after: NotRequired[str]
 
 class Prv_google_ads_transparency_GoogleAdsTransparencyAds_Out(TypedDict):
     searched: Prv_google_ads_transparency_GoogleAdsTransparencyAds_Out_searched_Out
@@ -46117,6 +46145,7 @@ class Prv_google_ads_transparency_GoogleAdsTransparencyAds_Out(TypedDict):
     ads: list[Prv_google_ads_transparency_GoogleAdsTransparencyAd_Out]
     totalEstimate: Prv_google_ads_transparency_GoogleAdsTransparencyAds_Out_totalEstimate_u0_Out | None
     nextPageToken: str | None
+    coverage: Prv_google_ads_transparency_ListCoverage_Out
 
 class Prv_google_ads_transparency_GoogleAdsTransparencyAds_Out_searched_Out(TypedDict):
     advertiserIds: list[str]
@@ -46139,6 +46168,14 @@ class Prv_google_ads_transparency_GoogleAdsTransparencyAd_Out(TypedDict):
 class Prv_google_ads_transparency_GoogleAdsTransparencyAds_Out_totalEstimate_u0_Out(TypedDict):
     min: float
     max: float
+
+class Prv_google_ads_transparency_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_google_flights_parseSearchUrl_args_In(TypedDict):
     url: str
@@ -51478,6 +51515,29 @@ class Prv_huggingface_HuggingFaceCollectionRef_In(TypedDict):
 
 class Prv_huggingface_HuggingFaceCollectionDeleted_Out(TypedDict):
     slug: str
+    deleted: bool
+
+class Prv_huggingface_HuggingFaceCreateRepoArgs_In(TypedDict):
+    name: str
+    organization: NotRequired[str]
+    type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"]]
+    private: NotRequired[bool]
+    sdk: NotRequired[str]
+
+class Prv_huggingface_HuggingFaceRepoCreated_Out(TypedDict):
+    id: str
+    type: str
+    private: bool
+    url: str
+
+class Prv_huggingface_HuggingFaceDeleteRepoArgs_In(TypedDict):
+    name: str
+    organization: NotRequired[str]
+    type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"]]
+
+class Prv_huggingface_HuggingFaceRepoDeleted_Out(TypedDict):
+    id: str
+    type: str
     deleted: bool
 
 class Prv_hulu_huluWatchlist_Out(TypedDict):
@@ -59292,11 +59352,13 @@ class Prv_la_county_fbn_LaFbnSearchArgs_In(TypedDict):
     city: NotRequired[str]
     since: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_la_county_fbn_LaFbnSearchResult_Out(TypedDict):
     filings: list[Prv_la_county_fbn_LaFbnFiling_Out]
     exceededLimit: bool
     where: str
+    coverage: Prv_la_county_fbn_ListCoverage_Out
 
 class Prv_la_county_fbn_LaFbnFiling_Out(TypedDict):
     filingNumber: str
@@ -59309,6 +59371,14 @@ class Prv_la_county_fbn_LaFbnFiling_Out(TypedDict):
     state: str | None
     zip: str | None
     registeredOwner: str | None
+
+class Prv_la_county_fbn_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_labcorp_LabcorpSiteReadInput_u0_In(TypedDict):
     thing: Literal["availableStores"]
@@ -64501,6 +64571,32 @@ class Prv_marketwatch_MarketMover_Out(TypedDict):
     changePercent: float
     category: Literal["gainer"] | Literal["loser"] | Literal["active"]
 
+class Prv_marketwatch_SymbolArgs_In(TypedDict):
+    symbol: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_marketwatch_SymbolNewsPage_Out(TypedDict):
+    results: list[Prv_marketwatch_ArticleRow_Out]
+    returned: float
+    warnings: list[str]
+    coverage: Prv_marketwatch_ListCoverage_Out
+
+class Prv_marketwatch_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_marketwatch_StockProfile_Out(TypedDict):
+    symbol: str
+    name: str
+    exchange: str | None
+    keyData: Mapping[str, str]
+    performance: Mapping[str, float]
+
 class Prv_marketwatch_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
     channel: Literal["email"] | Literal["sms"]
@@ -65349,6 +65445,7 @@ class Prv_medicare_medicareNursingHomeQuery_In(TypedDict):
     longitude: NotRequired[float]
     radiusMiles: NotRequired[float]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_medicare_medicareNursingHomeSearch_Out(TypedDict):
     origin: Prv_medicare_medicareNursingHomeSearch_Out_origin_Out
@@ -65356,6 +65453,7 @@ class Prv_medicare_medicareNursingHomeSearch_Out(TypedDict):
     total: float
     dataAsOf: str | None
     homes: list[Prv_medicare_medicareNursingHome_Out]
+    coverage: Prv_medicare_ListCoverage_Out
 
 class Prv_medicare_medicareNursingHomeSearch_Out_origin_Out(TypedDict):
     zip: str | None
@@ -65420,6 +65518,14 @@ class Prv_medicare_medicareNursingHomeEnforcement_Out(TypedDict):
     paymentDenials: float | None
     totalPenalties: float | None
     healthInspectionOlderThanTwoYears: bool
+
+class Prv_medicare_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_medicare_medicareClinicianQuery_In(TypedDict):
     zip: NotRequired[str]
@@ -85255,10 +85361,13 @@ class Prv_rottentomatoes_RtSearchArgs_In(TypedDict):
     query: str
     type: NotRequired[Literal["movie"] | Literal["tv"] | Literal["all"]]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_rottentomatoes_RtSearchResponse_Out(TypedDict):
     query: str
     results: list[Prv_rottentomatoes_RtSearchResult_Out]
+    totals: NotRequired[Prv_rottentomatoes_RtSearchResponse_Out_totals_Out]
+    coverage: Prv_rottentomatoes_ListCoverage_Out
 
 class Prv_rottentomatoes_RtSearchResult_Out(TypedDict):
     kind: Literal["movie"] | Literal["tv"]
@@ -85270,6 +85379,18 @@ class Prv_rottentomatoes_RtSearchResult_Out(TypedDict):
     tomatometer: float | None
     certifiedFresh: bool
     cast: list[str]
+
+class Prv_rottentomatoes_RtSearchResponse_Out_totals_Out(TypedDict):
+    movie: NotRequired[float | None]
+    tv: NotRequired[float | None]
+
+class Prv_rottentomatoes_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_rottentomatoes_RtTitle_Out(TypedDict):
     kind: Literal["movie"] | Literal["tv"]
@@ -119481,7 +119602,10 @@ class Prv_alibaba(Protocol):
     async def getProductReviews(self, product: str | float | Prv_alibaba_alibabaProductReviewsArgs_In, /) -> Prv_alibaba_alibabaProductReviews_Out:
         """One page of a product's buyer reviews — stars, text, date, masked reviewer and country,
         verified-purchase flag — plus the total count. Pass supplierId from getProduct to skip a
-        page load.
+        page load. `coverage` says how much of the review list the page is (`available` is the
+        site's own count, which can run one or two above the rows its pages serve); pass
+        `coverage.nextCursor` back as `after` (same product) for the next page, null at the end.
+        The cursor carries the seller, so later pages skip the product-page load.
         """
 
     async def listSupplierProducts(self, profileUrl: str, /) -> list[Prv_alibaba_alibabaSupplierProductRow_Out]:
@@ -134479,12 +134603,16 @@ class Prv_facebook(Protocol):
         """Search Meta's public Ad Library, logged out — every ad matching a keyword, an ad archive
         id, or run by a Page, active and inactive, with start and end dates, creative text,
         images and videos, CTA, link, platforms, and Facebook's own total count. Pass an Ad
-        Library ad URL as pageUrl. Pages through with nextCursor.
+        Library ad URL as pageUrl. `coverage` says how much of Facebook's list the answer is
+        (`available` is its own count, null past its 50,000 ceiling); pass `coverage.nextCursor`
+        back as `after` (or `cursor`) with the same filters for the next ads, null at the end. A
+        page Facebook failed to serve says `source-failed` and keeps the cursor to retry.
         """
 
     async def listPageAds(self, args: Prv_facebook_ListPageAdsArgs_In, /) -> Prv_facebook_FacebookPageAds_Out:
         """One advertiser's Meta ads, logged out — how many it has run in total, how many are live
-        now, and the ads themselves (same shape as searchAdLibrary).
+        now, and the ads themselves (same shape as searchAdLibrary, `coverage` included; pass
+        `coverage.nextCursor` back as `after` for the next ads).
         """
 
     async def getPageReviews(self, args: Prv_facebook_GetPageReviewsArgs_In, /) -> list[Prv_facebook_FacebookPageReview_Out]:
@@ -135017,7 +135145,8 @@ class Prv_fec(Protocol):
     async def listCommittees(self, args: Prv_fec_ListCommitteesArgs_In, /) -> Prv_fec_ListCommitteesResult_Out:
         """Lists FEC-registered political committees (campaigns, PACs, Super PACs, party
         committees) by registration date, type, party, state or name, newest first, each with
-        treasurer, filing frequency and its fec.gov page
+        treasurer, filing frequency and its fec.gov page; pass coverage.nextCursor back as after
+        to walk on without repeating or skipping a committee
         """
 
     async def getCommitteeFinancials(self, args: Prv_fec_GetCommitteeFinancialsArgs_In, /) -> Prv_fec_GetCommitteeFinancialsResult_Out:
@@ -135029,7 +135158,7 @@ class Prv_fec(Protocol):
     async def listDisbursements(self, args: Prv_fec_ListDisbursementsArgs_In, /) -> Prv_fec_ListDisbursementsResult_Out:
         """Itemized FEC disbursements (Schedule B) newest first, by committee ids and/or recipient
         name (e.g. every committee paying a given vendor), with amount, date, purpose and the
-        filing PDF
+        filing PDF; pass coverage.nextCursor back as after for the next rows
         """
 
 class Prv_fedex(Protocol):
@@ -138411,7 +138540,11 @@ class Prv_google_ads_transparency(Protocol):
     async def getAds(self, args: Prv_google_ads_transparency_GoogleAdsTransparencyAdsArgs_In, /) -> Prv_google_ads_transparency_GoogleAdsTransparencyAds_Out:
         """Lists the ads a brand, website domain or advertiser is running on Google, most recently
         shown first — each with its own Transparency Center page link, format, image and
-        first/last-shown dates. Filter by format and region; page with nextPageToken.
+        first/last-shown dates. Filter by format and region. `coverage` says how much of the
+        list the page is (`available` only when the site's estimate is one exact number;
+        `totalEstimate` keeps its range); pass `coverage.nextCursor` back as `after` (or
+        `nextPageToken` as `pageToken`) with the same search for the next page, null on the
+        last.
         """
 
 class Prv_google_flights(Protocol):
@@ -141281,6 +141414,17 @@ class Prv_huggingface(Protocol):
     async def deleteCollection(self, args: Prv_huggingface_HuggingFaceCollectionRef_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceCollectionDeleted_Out:
         """Deletes a collection the signed-in caller owns. Cannot be undone. Example:
         deleteCollection({ slug: "me/my-reading-list-abc123" }).
+        """
+
+    async def createRepo(self, args: Prv_huggingface_HuggingFaceCreateRepoArgs_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceRepoCreated_Out:
+        """Creates a model, dataset or Space repo on the signed-in caller's account (or
+        `organization`); PRIVATE unless `private: false`. `type` defaults to "model". Example:
+        createRepo({ name: "my-model" }).
+        """
+
+    async def deleteRepo(self, args: Prv_huggingface_HuggingFaceDeleteRepoArgs_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceRepoDeleted_Out:
+        """Deletes a repo the signed-in caller owns, with all its files. Cannot be undone. Example:
+        deleteRepo({ name: "my-model" }).
         """
 
 class Prv_hulu(Protocol):
@@ -144844,7 +144988,10 @@ class Prv_la_county_fbn(Protocol):
     async def searchFilings(self, args: Prv_la_county_fbn_LaFbnSearchArgs_In, /) -> Prv_la_county_fbn_LaFbnSearchResult_Out:
         """Search Los Angeles County fictitious business name (DBA) filings by business name,
         filer, street or city, newest first; an Individual filer is the person who runs the
-        business.
+        business. `coverage` says how much of the match list the page is (`available` is the
+        county's own count); pass `coverage.nextCursor` back as `after` with the same filters
+        for the next page, null at the end. A cursor resumes after the last row it handed back,
+        so filings the county adds between two asks never repeat a row.
         """
 
 class Prv_labcorp(Protocol):
@@ -147881,6 +148028,14 @@ class Prv_marketwatch(Protocol):
     async def listMovers(self, /) -> Prv_marketwatch_MarketMoverPage_Out:
         """Lists today's top gainers, losers and most-active stocks."""
 
+    async def listSymbolNews(self, args: Prv_marketwatch_SymbolArgs_In, /) -> Prv_marketwatch_SymbolNewsPage_Out:
+        """Lists the recent MarketWatch and partner news on one stock's quote page."""
+
+    async def getStockProfile(self, args: Prv_marketwatch_SymbolArgs_In, /) -> Prv_marketwatch_StockProfile_Out:
+        """Gets a stock's quote-page overview: name, exchange, Key Data (market cap, P/E, EPS,
+        yield, ranges) and period performance.
+        """
+
     async def signup(self, args: Any, /) -> Prv_marketwatch_signup_return_u0_Out | Prv_marketwatch_signup_return_u1_Out | Prv_marketwatch_signup_return_u2_Out | Prv_marketwatch_signup_return_u3_Out:
         """Makes a NEW MarketWatch account with the person's own email and password, in a session.
         Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
@@ -148338,7 +148493,9 @@ class Prv_medicare(Protocol):
         total, payment denials, the abuse icon and Special Focus Facility status. Pass a 5-digit
         `zip` (placed via the Census Bureau's ZCTA centroid) or a `latitude`/`longitude` pair;
         `radiusMiles` defaults to 25 (max 100) and `limit` to 20, with `total` reporting the
-        unlimited count. `dataAsOf` carries CMS's own processing date — this is a monthly
+        unlimited count; `coverage` says how much of that list the page is, and
+        `coverage.nextCursor` passed back as `after` with the same search reads the next page
+        (null on the last). `dataAsOf` carries CMS's own processing date — this is a monthly
         extract, not a live read. NOTE: read `ratings.overall` together with the components and
         with `enforcement.specialFocusStatus`, never alone. The components frequently disagree
         (a five-star overall on one-star staffing is common), and a NULL overall is not
@@ -157798,7 +157955,14 @@ class Prv_rottentomatoes(Protocol):
 
     async def search(self, args: Prv_rottentomatoes_RtSearchArgs_In, /) -> Prv_rottentomatoes_RtSearchResponse_Out:
         """Search Rotten Tomatoes for movies and TV series by title — the site's own search. Each
-        result carries its Tomatometer, year, top cast and the path getTitle takes.
+        result carries its Tomatometer, year, top cast and the path getTitle takes. `totals` is
+        each kind's match count and `coverage` says how much of the list the answer is; pass
+        `coverage.nextCursor` back as `after` (same query and type) for the next `limit` rows of
+        each kind, read from RT's own search index in the same order, null at the end. The index
+        serves at most 1,000 rows a kind (`source-cap` past it); when it says its count is an
+        estimate, `totals` and `available` are null and the end of a walk says `unknown`, never
+        `complete`. Rows past the page's first 10 carry `endYear: null`: the index has no end
+        year.
         """
 
     async def getTitle(self, path: str, /) -> Prv_rottentomatoes_RtTitle_Out:
