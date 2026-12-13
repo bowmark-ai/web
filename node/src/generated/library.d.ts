@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: b117173c9ff35112c3040f953cdf701b72a659fd7b7287405f417ef38cf3aeb7
+// Manifest version: 7e98e786caec551b46e3d6fdd5a7b303b769534703789036cc4f01e105bc4d58
 // 104 capabilities, 1161 providers, 7331 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -5032,7 +5032,11 @@ interface PageImage {
 interface ReadResult {
   url: string; // FINAL url after redirects
   requestedUrl: string; // the url you passed
-  status: number; // 0 = never completed; see error
+  status: number; // the site's own HTTP status; 0 = never completed; see error.
+    // Branch on ok, never on status: a site may answer 403
+    // while serving the asked page itself (its own canonical
+    // names this url; Trustpilot, Spiceworks), and that read is
+    // ok:true with the 403 kept and a note saying so
   ok: boolean; // false for a failure OR a wall/shell/login page, under
     // every strategy
   title: string | null; // <title>, else first <h1>, else null
@@ -5063,7 +5067,9 @@ interface ReadResult {
     // except a 404/410 whose page is the item itself,
     // marked sold out or discontinued (Etsy's sold-out
     // listing): ok:true, status kept, so a stock check
-    // reads ok && (status === 404 || status === 410)
+    // reads ok && (status === 404 || status === 410),
+    // and a 403 under which the site served the asked page
+    // itself (ok:true, status kept)
   headers?: Record<string, string>; // only with options.headers: true — the response
     // headers of the document that served content, names
     // lowercased; {} when none were captured
@@ -5177,38 +5183,39 @@ interface ContactsResult {
      * decoded, or pages past the time budget, are named in `warnings`. A site that refuses
      * automated access comes back `ok: false` with `wall` naming the bot-management vendor and a
      * warning saying so — that is the site's answer, and retrying the same read will not change
-     * it; an HTTP 4xx/5xx page is `ok: false` too. TIME: `timeoutMs` is the budget for the WHOLE
-     * read, end to end (default 45,000, max 55,000) — deliberately under the ~60s at which a chat
-     * client kills a tool call, so a slow page comes back as a real result saying what ran out
-     * instead of your client's bare "The operation timed out.". **`strategy: "fetch"` is fast
-     * mode, the fast-fail escape** for a page you do not want to wait on: it never waits on a slow
-     * page, returns in ~200ms, and still sets `escalationReason` so you learn the page needed more
-     * than that. Several urls? Pass them to `read.pages`, not a loop of `page()` calls — a loop's
-     * reads add up, and three slow ones outlast the client, while `pages` holds the whole batch to
-     * the same 55s. **Hitting a site's own JSON endpoint? Read `result.json`, never `content`** —
-     * `const { json } = await bowmark.read.page(apiUrl)` hands back the parsed body directly,
-     * unfenced, whenever the response is JSON (a `json` content-type, or a body that parses
-     * whole). Do not hand-strip a ``` fence from `content` to `JSON.parse` it yourself; `json` is
-     * absent on every non-JSON page and costs nothing otherwise. **A price you need bound to a
-     * specific item is the one thing the default `"markdown"` format cannot promise** — it
-     * flattens the DOM, so a price can end up textually next to a link for a DIFFERENT
-     * size/color/variant; the run's `notes` names it when the page carries the structured data to
-     * prove it (a note, so the run stays `ok`), but the safe read is `{ format: "cleanHtml" }`,
-     * which keeps the price inside its own item's markup. For one product page's price and stock,
-     * `bowmark.products.getAvailability(url)` reads the page's own schema.org `Product`/`Offer`
-     * JSON-LD for you; to read that markup yourself, read `result.structured.entities` (its
-     * JSON-LD as typed values, outside `maxChars`, with the exact variant, price and stock, within
-     * a 50,000-character budget: a larger entity, such as a big product group, is left out and
-     * named in `result.structured.omitted`, and then `bowmark.products.getAvailability(url)` or `{
-     * format: "html" }` and its ld+json block is the route; `.tables` and `.nextData` carry
-     * embedded rows and Next.js data) instead of parsing `{ format: "html" }`. RUN-ONLY: because
-     * how each page is loaded is decided per call, neither `session()` nor the bare top-level
-     * `bowmark` client (which opens a session internally, even for one call) can serve this — both
-     * are refused with code "rung_undeclared". Call it through `run()` instead. CONTENT IS CAPPED
-     * at 200,000 characters by default: a longer page comes back cut, with `truncated: true` and
-     * status `partial`. Pass `{ maxChars }` to raise it, or read `result.structured` for its
-     * JSON-LD and the tables it embeds as JSON (an HTML `<table>` is not in `structured`; it is in
-     * `content`).
+     * it; an HTTP 4xx/5xx page is `ok: false` too, except a 403 under which the site served the
+     * asked page itself (`ok: true`, status kept): branch on `ok`, never on `status`. TIME:
+     * `timeoutMs` is the budget for the WHOLE read, end to end (default 45,000, max 55,000) —
+     * deliberately under the ~60s at which a chat client kills a tool call, so a slow page comes
+     * back as a real result saying what ran out instead of your client's bare "The operation timed
+     * out.". **`strategy: "fetch"` is fast mode, the fast-fail escape** for a page you do not want
+     * to wait on: it never waits on a slow page, returns in ~200ms, and still sets
+     * `escalationReason` so you learn the page needed more than that. Several urls? Pass them to
+     * `read.pages`, not a loop of `page()` calls — a loop's reads add up, and three slow ones
+     * outlast the client, while `pages` holds the whole batch to the same 55s. **Hitting a site's
+     * own JSON endpoint? Read `result.json`, never `content`** — `const { json } = await
+     * bowmark.read.page(apiUrl)` hands back the parsed body directly, unfenced, whenever the
+     * response is JSON (a `json` content-type, or a body that parses whole). Do not hand-strip a
+     * ``` fence from `content` to `JSON.parse` it yourself; `json` is absent on every non-JSON
+     * page and costs nothing otherwise. **A price you need bound to a specific item is the one
+     * thing the default `"markdown"` format cannot promise** — it flattens the DOM, so a price can
+     * end up textually next to a link for a DIFFERENT size/color/variant; the run's `notes` names
+     * it when the page carries the structured data to prove it (a note, so the run stays `ok`),
+     * but the safe read is `{ format: "cleanHtml" }`, which keeps the price inside its own item's
+     * markup. For one product page's price and stock, `bowmark.products.getAvailability(url)`
+     * reads the page's own schema.org `Product`/`Offer` JSON-LD for you; to read that markup
+     * yourself, read `result.structured.entities` (its JSON-LD as typed values, outside
+     * `maxChars`, with the exact variant, price and stock, within a 50,000-character budget: a
+     * larger entity, such as a big product group, is left out and named in
+     * `result.structured.omitted`, and then `bowmark.products.getAvailability(url)` or `{ format:
+     * "html" }` and its ld+json block is the route; `.tables` and `.nextData` carry embedded rows
+     * and Next.js data) instead of parsing `{ format: "html" }`. RUN-ONLY: because how each page
+     * is loaded is decided per call, neither `session()` nor the bare top-level `bowmark` client
+     * (which opens a session internally, even for one call) can serve this — both are refused with
+     * code "rung_undeclared". Call it through `run()` instead. CONTENT IS CAPPED at 200,000
+     * characters by default: a longer page comes back cut, with `truncated: true` and status
+     * `partial`. Pass `{ maxChars }` to raise it, or read `result.structured` for its JSON-LD and
+     * the tables it embeds as JSON (an HTML `<table>` is not in `structured`; it is in `content`).
      */
     page(url: string, options?: ReadOptions): Promise<ReadResult>;
 
@@ -19529,8 +19536,9 @@ interface BananaRepublicSearchArgs {
   department?: "men" | "women";
   inStockOnly?: boolean;
   onSaleOnly?: boolean;
-  limit?: number; // default 24, max 2000; the search walks result pages until it has this many
+  limit?: number; // default 24, max 2000; the search walks result pages (up to 10 a call) until it has this many
   country?: "us" | "ca"; // which store; default "us". "ca" = bananarepublic.gapcanada.ca, prices in CAD
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged with the same query, department, inStockOnly, onSaleOnly and country
 }
 
 interface BananaRepublicSearchHit {
@@ -19560,12 +19568,13 @@ interface BananaRepublicSearchResult {
   department: "Men" | "Women" | null;
   country: "us" | "ca";
   currency: string;
-  total: number; // colors the site matched, before inStockOnly/onSaleOnly/limit
+  total: number; // products (styles) the site matched, before inStockOnly/onSaleOnly/limit; each has one or more colors, and a hit is one color
   pagesRead: number;
-  pageCount: number; // result pages the site has for this query (200 colors each)
+  pageCount: number; // result pages the site has for this query (500 products each)
   hasMore: boolean; // true when more matching colors exist past `limit`
   hits: BananaRepublicSearchHit[];
-  warnings: string[]; // a results page that failed after the first; empty when complete
+  warnings: string[]; // a results page that failed, or products the site counted but did not serve; empty when complete
+  coverage: ListCoverage; // How much of the site's match list this is. `available` is null (the site counts products, a hit is one color); `stopReason` "unknown" means the walk reached the last page but the site served fewer distinct products than it counted (it re-ranks ties between pages; `warnings` says how many). Pass `nextCursor` back as `after`, null at the end.
 }
 
 interface BananaRepublicSku {
@@ -19615,6 +19624,15 @@ interface BananaRepublicProduct {
   inStock: boolean;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Banana Republic (bananarepublic.gap.com, and the Canadian store bananarepublic.gapcanada.ca)
    * apparel store. Searches the live catalog (men's/women's, on-sale, in-stock, with sale and
@@ -19627,7 +19645,9 @@ interface BananaRepublicProduct {
      * optionally narrowed to men/women, on-sale and in-stock only, walking result pages until
      * `limit` is met, from the US store or (country: "ca") the Canadian one in CAD. One row per
      * product color with sale price, regular (compare-at) price, percent off, stock, a photo, and
-     * the ccId getProduct takes. The way in.
+     * the ccId getProduct takes. `coverage` says whether that is the whole match list; pass
+     * `coverage.nextCursor` back as `after` (same query and filters) for the rest, null at the
+     * end. The way in.
      */
     searchProducts(args: BananaRepublicSearchArgs | string): Promise<BananaRepublicSearchResult>;
 
@@ -65039,8 +65059,9 @@ interface GapSearchArgs {
   department?: "men" | "women";
   inStockOnly?: boolean;
   onSaleOnly?: boolean;
-  limit?: number; // default 24, max 2000; the search walks result pages until it has this many
+  limit?: number; // default 24, max 2000; the search walks result pages (up to 10 a call) until it has this many
   country?: "us" | "ca"; // which store; default "us". "ca" = www.gapcanada.ca, prices in CAD
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged with the same query, department, inStockOnly, onSaleOnly and country
 }
 
 interface GapSearchHit {
@@ -65070,12 +65091,13 @@ interface GapSearchResult {
   department: "Men" | "Women" | null;
   country: "us" | "ca";
   currency: string;
-  total: number; // colors the site matched, before inStockOnly/onSaleOnly/limit
+  total: number; // products (styles) the site matched, before inStockOnly/onSaleOnly/limit; each has one or more colors, and a hit is one color
   pagesRead: number;
-  pageCount: number; // result pages the site has for this query (200 colors each)
+  pageCount: number; // result pages the site has for this query (500 products each)
   hasMore: boolean; // true when more matching colors exist past `limit`
   hits: GapSearchHit[];
-  warnings: string[]; // a results page that failed after the first; empty when complete
+  warnings: string[]; // a results page that failed, or products the site counted but did not serve; empty when complete
+  coverage: ListCoverage; // How much of the site's match list this is. `available` is null (the site counts products, a hit is one color); `stopReason` "unknown" means the walk reached the last page but the site served fewer distinct products than it counted (it re-ranks ties between pages; `warnings` says how many). Pass `nextCursor` back as `after`, null at the end.
 }
 
 interface GapSku {
@@ -65125,6 +65147,15 @@ interface GapProduct {
   inStock: boolean;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Gap (www.gap.com, and the Canadian store www.gapcanada.ca) clothing store. Searches the live
    * catalog (men's/women's, on-sale, in-stock, with sale and regular prices, every page) and
@@ -65137,7 +65168,8 @@ interface GapProduct {
      * narrowed to men/women, on-sale and in-stock only, walking result pages until `limit` is met,
      * from the US store or (country: "ca") the Canadian one in CAD. One row per product color with
      * sale price, regular (compare-at) price, percent off, stock, a photo, and the ccId getProduct
-     * takes. The way in.
+     * takes. `coverage` says whether that is the whole match list; pass `coverage.nextCursor` back
+     * as `after` (same query and filters) for the rest, null at the end. The way in.
      */
     searchProducts(args: GapSearchArgs | string): Promise<GapSearchResult>;
 
@@ -65158,8 +65190,9 @@ interface GapFactorySearchArgs {
   department?: "men" | "women";
   inStockOnly?: boolean;
   onSaleOnly?: boolean;
-  limit?: number; // default 24, max 2000; the search walks result pages until it has this many
+  limit?: number; // default 24, max 2000; the search walks result pages (up to 10 a call) until it has this many
   country?: "us" | "ca"; // which store; default "us". "ca" = www.gapfactory.ca, prices in CAD
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged with the same query, department, inStockOnly, onSaleOnly and country
 }
 
 interface GapFactorySearchHit {
@@ -65189,12 +65222,13 @@ interface GapFactorySearchResult {
   department: "Men" | "Women" | null;
   country: "us" | "ca";
   currency: string;
-  total: number; // colors the site matched, before inStockOnly/onSaleOnly/limit
+  total: number; // products (styles) the site matched, before inStockOnly/onSaleOnly/limit; each has one or more colors, and a hit is one color
   pagesRead: number;
-  pageCount: number; // result pages the site has for this query (200 colors each)
+  pageCount: number; // result pages the site has for this query (500 products each)
   hasMore: boolean; // true when more matching colors exist past `limit`
   hits: GapFactorySearchHit[];
-  warnings: string[]; // a results page that failed after the first; empty when complete
+  warnings: string[]; // a results page that failed, or products the site counted but did not serve; empty when complete
+  coverage: ListCoverage; // How much of the site's match list this is. `available` is null (the site counts products, a hit is one color); `stopReason` "unknown" means the walk reached the last page but the site served fewer distinct products than it counted (it re-ranks ties between pages; `warnings` says how many). Pass `nextCursor` back as `after`, null at the end.
 }
 
 interface GapFactorySku {
@@ -65244,6 +65278,15 @@ interface GapFactoryProduct {
   inStock: boolean;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Gap Factory (www.gapfactory.com, and the Canadian store www.gapfactory.ca) outlet apparel
    * store. Searches the live catalog (men's/women's, on-sale, in-stock, with sale and regular
@@ -65256,7 +65299,8 @@ interface GapFactoryProduct {
      * narrowed to men/women, on-sale and in-stock only, walking result pages until `limit` is met,
      * from the US store or (country: "ca") the Canadian one in CAD. One row per product color with
      * sale price, regular (compare-at) price, percent off, stock, a photo, and the ccId getProduct
-     * takes. The way in.
+     * takes. `coverage` says whether that is the whole match list; pass `coverage.nextCursor` back
+     * as `after` (same query and filters) for the rest, null at the end. The way in.
      */
     searchProducts(args: GapFactorySearchArgs | string): Promise<GapFactorySearchResult>;
 
@@ -111781,8 +111825,9 @@ interface OldNavySearchArgs {
   department?: "men" | "women";
   inStockOnly?: boolean;
   onSaleOnly?: boolean;
-  limit?: number; // default 24, max 2000; the search walks result pages until it has this many
+  limit?: number; // default 24, max 2000; the search walks result pages (up to 10 a call) until it has this many
   country?: "us" | "ca"; // which store; default "us". "ca" = oldnavy.gapcanada.ca, prices in CAD
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged with the same query, department, inStockOnly, onSaleOnly and country
 }
 
 interface OldNavySearchHit {
@@ -111812,12 +111857,13 @@ interface OldNavySearchResult {
   department: "Men" | "Women" | null;
   country: "us" | "ca";
   currency: string;
-  total: number; // colors the site matched, before inStockOnly/onSaleOnly/limit
+  total: number; // products (styles) the site matched, before inStockOnly/onSaleOnly/limit; each has one or more colors, and a hit is one color
   pagesRead: number;
-  pageCount: number; // result pages the site has for this query (200 colors each)
+  pageCount: number; // result pages the site has for this query (500 products each)
   hasMore: boolean; // true when more matching colors exist past `limit`
   hits: OldNavySearchHit[];
-  warnings: string[]; // a results page that failed after the first; empty when complete
+  warnings: string[]; // a results page that failed, or products the site counted but did not serve; empty when complete
+  coverage: ListCoverage; // How much of the site's match list this is. `available` is null (the site counts products, a hit is one color); `stopReason` "unknown" means the walk reached the last page but the site served fewer distinct products than it counted (it re-ranks ties between pages; `warnings` says how many). Pass `nextCursor` back as `after`, null at the end.
 }
 
 interface OldNavySku {
@@ -111867,6 +111913,15 @@ interface OldNavyProduct {
   inStock: boolean;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Old Navy (oldnavy.gap.com, and the Canadian store oldnavy.gapcanada.ca) family clothing
    * store. Searches the live catalog (men's/women's, on-sale, in-stock, with sale and regular
@@ -111879,7 +111934,9 @@ interface OldNavyProduct {
      * optionally narrowed to men/women, on-sale and in-stock only, walking result pages until
      * `limit` is met, from the US store or (country: "ca") the Canadian one in CAD. One row per
      * product color with sale price, regular (compare-at) price, percent off, stock, a photo, and
-     * the ccId getProduct takes. The way in.
+     * the ccId getProduct takes. `coverage` says whether that is the whole match list; pass
+     * `coverage.nextCursor` back as `after` (same query and filters) for the rest, null at the
+     * end. The way in.
      */
     searchProducts(args: OldNavySearchArgs | string): Promise<OldNavySearchResult>;
 

@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b117173c9ff35112c3040f953cdf701b72a659fd7b7287405f417ef38cf3aeb7
+# Manifest version: 7e98e786caec551b46e3d6fdd5a7b303b769534703789036cc4f01e105bc4d58
 # 104 capabilities, 1161 providers, 7303 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -12221,6 +12221,7 @@ class Prv_banana_republic_BananaRepublicSearchArgs_In(TypedDict):
     onSaleOnly: NotRequired[bool]
     limit: NotRequired[float]
     country: NotRequired[Literal["us"] | Literal["ca"]]
+    after: NotRequired[str]
 
 class Prv_banana_republic_BananaRepublicSearchResult_Out(TypedDict):
     query: str
@@ -12233,6 +12234,7 @@ class Prv_banana_republic_BananaRepublicSearchResult_Out(TypedDict):
     hasMore: bool
     hits: list[Prv_banana_republic_BananaRepublicSearchHit_Out]
     warnings: list[str]
+    coverage: Prv_banana_republic_ListCoverage_Out
 
 class Prv_banana_republic_BananaRepublicSearchHit_Out(TypedDict):
     styleId: str
@@ -12254,6 +12256,14 @@ class Prv_banana_republic_BananaRepublicSearchHit_Out(TypedDict):
     reviewScore: float | None
     reviewCount: float | None
     image: str | None
+
+class Prv_banana_republic_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_banana_republic_getProduct_product_u1_In(TypedDict):
     ccId: str
@@ -42704,6 +42714,7 @@ class Prv_gap_GapSearchArgs_In(TypedDict):
     onSaleOnly: NotRequired[bool]
     limit: NotRequired[float]
     country: NotRequired[Literal["us"] | Literal["ca"]]
+    after: NotRequired[str]
 
 class Prv_gap_GapSearchResult_Out(TypedDict):
     query: str
@@ -42716,6 +42727,7 @@ class Prv_gap_GapSearchResult_Out(TypedDict):
     hasMore: bool
     hits: list[Prv_gap_GapSearchHit_Out]
     warnings: list[str]
+    coverage: Prv_gap_ListCoverage_Out
 
 class Prv_gap_GapSearchHit_Out(TypedDict):
     styleId: str
@@ -42737,6 +42749,14 @@ class Prv_gap_GapSearchHit_Out(TypedDict):
     reviewScore: float | None
     reviewCount: float | None
     image: str | None
+
+class Prv_gap_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_gap_getProduct_product_u1_In(TypedDict):
     ccId: str
@@ -42814,6 +42834,7 @@ class Prv_gap_factory_GapFactorySearchArgs_In(TypedDict):
     onSaleOnly: NotRequired[bool]
     limit: NotRequired[float]
     country: NotRequired[Literal["us"] | Literal["ca"]]
+    after: NotRequired[str]
 
 class Prv_gap_factory_GapFactorySearchResult_Out(TypedDict):
     query: str
@@ -42826,6 +42847,7 @@ class Prv_gap_factory_GapFactorySearchResult_Out(TypedDict):
     hasMore: bool
     hits: list[Prv_gap_factory_GapFactorySearchHit_Out]
     warnings: list[str]
+    coverage: Prv_gap_factory_ListCoverage_Out
 
 class Prv_gap_factory_GapFactorySearchHit_Out(TypedDict):
     styleId: str
@@ -42847,6 +42869,14 @@ class Prv_gap_factory_GapFactorySearchHit_Out(TypedDict):
     reviewScore: float | None
     reviewCount: float | None
     image: str | None
+
+class Prv_gap_factory_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_gap_factory_getProduct_product_u1_In(TypedDict):
     ccId: str
@@ -73346,6 +73376,7 @@ class Prv_old_navy_OldNavySearchArgs_In(TypedDict):
     onSaleOnly: NotRequired[bool]
     limit: NotRequired[float]
     country: NotRequired[Literal["us"] | Literal["ca"]]
+    after: NotRequired[str]
 
 class Prv_old_navy_OldNavySearchResult_Out(TypedDict):
     query: str
@@ -73358,6 +73389,7 @@ class Prv_old_navy_OldNavySearchResult_Out(TypedDict):
     hasMore: bool
     hits: list[Prv_old_navy_OldNavySearchHit_Out]
     warnings: list[str]
+    coverage: Prv_old_navy_ListCoverage_Out
 
 class Prv_old_navy_OldNavySearchHit_Out(TypedDict):
     styleId: str
@@ -73379,6 +73411,14 @@ class Prv_old_navy_OldNavySearchHit_Out(TypedDict):
     reviewScore: float | None
     reviewCount: float | None
     image: str | None
+
+class Prv_old_navy_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_old_navy_getProduct_product_u1_In(TypedDict):
     ccId: str
@@ -116920,25 +116960,26 @@ class Cap_read(Protocol):
         the time budget, are named in `warnings`. A site that refuses automated access comes
         back `ok: false` with `wall` naming the bot-management vendor and a warning saying so —
         that is the site's answer, and retrying the same read will not change it; an HTTP
-        4xx/5xx page is `ok: false` too. TIME: `timeoutMs` is the budget for the WHOLE read, end
-        to end (default 45,000, max 55,000) — deliberately under the ~60s at which a chat client
-        kills a tool call, so a slow page comes back as a real result saying what ran out
-        instead of your client's bare "The operation timed out.". **`strategy: "fetch"` is fast
-        mode, the fast-fail escape** for a page you do not want to wait on: it never waits on a
-        slow page, returns in ~200ms, and still sets `escalationReason` so you learn the page
-        needed more than that. Several urls? Pass them to `read.pages`, not a loop of `page()`
-        calls — a loop's reads add up, and three slow ones outlast the client, while `pages`
-        holds the whole batch to the same 55s. **Hitting a site's own JSON endpoint? Read
-        `result.json`, never `content`** — `const { json } = await bowmark.read.page(apiUrl)`
-        hands back the parsed body directly, unfenced, whenever the response is JSON (a `json`
-        content-type, or a body that parses whole). Do not hand-strip a ``` fence from `content`
-        to `JSON.parse` it yourself; `json` is absent on every non-JSON page and costs nothing
-        otherwise. **A price you need bound to a specific item is the one thing the default
-        `"markdown"` format cannot promise** — it flattens the DOM, so a price can end up
-        textually next to a link for a DIFFERENT size/color/variant; the run's `notes` names it
-        when the page carries the structured data to prove it (a note, so the run stays `ok`),
-        but the safe read is `{ format: "cleanHtml" }`, which keeps the price inside its own
-        item's markup. For one product page's price and stock,
+        4xx/5xx page is `ok: false` too, except a 403 under which the site served the asked page
+        itself (`ok: true`, status kept): branch on `ok`, never on `status`. TIME: `timeoutMs`
+        is the budget for the WHOLE read, end to end (default 45,000, max 55,000) — deliberately
+        under the ~60s at which a chat client kills a tool call, so a slow page comes back as a
+        real result saying what ran out instead of your client's bare "The operation timed
+        out.". **`strategy: "fetch"` is fast mode, the fast-fail escape** for a page you do not
+        want to wait on: it never waits on a slow page, returns in ~200ms, and still sets
+        `escalationReason` so you learn the page needed more than that. Several urls? Pass them
+        to `read.pages`, not a loop of `page()` calls — a loop's reads add up, and three slow
+        ones outlast the client, while `pages` holds the whole batch to the same 55s. **Hitting
+        a site's own JSON endpoint? Read `result.json`, never `content`** — `const { json } =
+        await bowmark.read.page(apiUrl)` hands back the parsed body directly, unfenced, whenever
+        the response is JSON (a `json` content-type, or a body that parses whole). Do not
+        hand-strip a ``` fence from `content` to `JSON.parse` it yourself; `json` is absent on
+        every non-JSON page and costs nothing otherwise. **A price you need bound to a specific
+        item is the one thing the default `"markdown"` format cannot promise** — it flattens the
+        DOM, so a price can end up textually next to a link for a DIFFERENT size/color/variant;
+        the run's `notes` names it when the page carries the structured data to prove it (a
+        note, so the run stays `ok`), but the safe read is `{ format: "cleanHtml" }`, which
+        keeps the price inside its own item's markup. For one product page's price and stock,
         `bowmark.products.getAvailability(url)` reads the page's own schema.org
         `Product`/`Offer` JSON-LD for you; to read that markup yourself, read
         `result.structured.entities` (its JSON-LD as typed values, outside `maxChars`, with the
@@ -121770,7 +121811,9 @@ class Prv_banana_republic(Protocol):
         optionally narrowed to men/women, on-sale and in-stock only, walking result pages until
         `limit` is met, from the US store or (country: "ca") the Canadian one in CAD. One row
         per product color with sale price, regular (compare-at) price, percent off, stock, a
-        photo, and the ccId getProduct takes. The way in.
+        photo, and the ccId getProduct takes. `coverage` says whether that is the whole match
+        list; pass `coverage.nextCursor` back as `after` (same query and filters) for the rest,
+        null at the end. The way in.
         """
 
     async def getProduct(self, product: str | Prv_banana_republic_getProduct_product_u1_In | Prv_banana_republic_BananaRepublicSearchHit_In, /) -> Prv_banana_republic_BananaRepublicProduct_Out:
@@ -136557,7 +136600,9 @@ class Prv_gap(Protocol):
         optionally narrowed to men/women, on-sale and in-stock only, walking result pages until
         `limit` is met, from the US store or (country: "ca") the Canadian one in CAD. One row
         per product color with sale price, regular (compare-at) price, percent off, stock, a
-        photo, and the ccId getProduct takes. The way in.
+        photo, and the ccId getProduct takes. `coverage` says whether that is the whole match
+        list; pass `coverage.nextCursor` back as `after` (same query and filters) for the rest,
+        null at the end. The way in.
         """
 
     async def getProduct(self, product: str | Prv_gap_getProduct_product_u1_In | Prv_gap_GapSearchHit_In, /) -> Prv_gap_GapProduct_Out:
@@ -136579,7 +136624,9 @@ class Prv_gap_factory(Protocol):
         optionally narrowed to men/women, on-sale and in-stock only, walking result pages until
         `limit` is met, from the US store or (country: "ca") the Canadian one in CAD. One row
         per product color with sale price, regular (compare-at) price, percent off, stock, a
-        photo, and the ccId getProduct takes. The way in.
+        photo, and the ccId getProduct takes. `coverage` says whether that is the whole match
+        list; pass `coverage.nextCursor` back as `after` (same query and filters) for the rest,
+        null at the end. The way in.
         """
 
     async def getProduct(self, product: str | Prv_gap_factory_getProduct_product_u1_In | Prv_gap_factory_GapFactorySearchHit_In, /) -> Prv_gap_factory_GapFactoryProduct_Out:
@@ -151843,7 +151890,9 @@ class Prv_old_navy(Protocol):
         optionally narrowed to men/women, on-sale and in-stock only, walking result pages until
         `limit` is met, from the US store or (country: "ca") the Canadian one in CAD. One row
         per product color with sale price, regular (compare-at) price, percent off, stock, a
-        photo, and the ccId getProduct takes. The way in.
+        photo, and the ccId getProduct takes. `coverage` says whether that is the whole match
+        list; pass `coverage.nextCursor` back as `after` (same query and filters) for the rest,
+        null at the end. The way in.
         """
 
     async def getProduct(self, product: str | Prv_old_navy_getProduct_product_u1_In | Prv_old_navy_OldNavySearchHit_In, /) -> Prv_old_navy_OldNavyProduct_Out:

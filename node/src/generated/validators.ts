@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: b117173c9ff35112c3040f953cdf701b72a659fd7b7287405f417ef38cf3aeb7
+// Manifest version: 7e98e786caec551b46e3d6fdd5a7b303b769534703789036cc4f01e105bc4d58
 // 7303 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "b117173c9ff35112c3040f953cdf701b72a659fd7b7287405f417ef38cf3aeb7",
+  "version": "7e98e786caec551b46e3d6fdd5a7b303b769534703789036cc4f01e105bc4d58",
   "units": {
     "address_validation": {
       "defs": {
@@ -6165,10 +6165,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "page": "9b81b236993e7f33",
-        "pages": "431ca7e7a5ede40d",
-        "contacts": "e01d5af137e51c3b",
-        "urls": "1c0e6f220b1f8aac"
+        "page": "8f991d2748f8fe0e",
+        "pages": "5926258190f2d6e4",
+        "contacts": "91b37f78ef26671f",
+        "urls": "a45245d2b7ce8b11"
       }
     },
     "real_estate_listings": {
@@ -25379,6 +25379,13 @@ export const VALIDATORS: ValidatorTable = {
                 ]
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -25679,8 +25686,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "54387c9a29dc3f28",
-        "getProduct": "f7adadf4c5c939f8"
+        "searchProducts": "9b8c8aff56c466bd",
+        "getProduct": "ac57b237a2c324b9"
       }
     },
     "providers.bankmycell": {
@@ -89461,6 +89468,13 @@ export const VALIDATORS: ValidatorTable = {
                 ]
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -89761,8 +89775,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "976eb8775561dedf",
-        "getProduct": "b29e319f6f6131c4"
+        "searchProducts": "49ea9db8df3d56f7",
+        "getProduct": "f79aab134b5f96ca"
       }
     },
     "providers.gap_factory": {
@@ -89829,6 +89843,13 @@ export const VALIDATORS: ValidatorTable = {
                     "v": "ca"
                   }
                 ]
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
               },
               "optional": true
             }
@@ -90131,8 +90152,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "3f702ad7e6c0a5b7",
-        "getProduct": "29275dfae2687f81"
+        "searchProducts": "d8ee833aef7892c1",
+        "getProduct": "3d99383bcbe78fa7"
       }
     },
     "providers.gasbuddy": {
@@ -159123,6 +159144,13 @@ export const VALIDATORS: ValidatorTable = {
                 ]
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -159423,8 +159451,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "bae15bbe24a91964",
-        "getProduct": "574b6d8a9bc4d791"
+        "searchProducts": "9c44c4bfd6ba7a4b",
+        "getProduct": "9bbbddf0bdac15d1"
       }
     },
     "providers.olimpica": {
