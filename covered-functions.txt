@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 168,788 sites, generated 2026-12-13.
+# Every website Bowmark covers and the functions it has: 168,779 sites, generated 2026-12-13.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -50234,6 +50234,7 @@ almaujah.com	bb34c1bd
 almaun.in	05a9bb9e
 almaye.com	05a9bb9e
 almazworktops.co.uk	bb34c1bd
+almcars.com	da39a3ee
 almiazen.myshopify.com	a9af6443
 almich-golf.myshopify.com	a9af6443
 almicroinstruments.com	bb34c1bd
@@ -53934,7 +53935,6 @@ askebs.com.au	bb34c1bd
 askerkolisi.com	05a9bb9e
 askewines-uk.myshopify.com	a9af6443
 askeybobbel.de	a9af6443
-askforthewolfman.com	da39a3ee
 askival-rum.myshopify.com	a9af6443
 askleo.com	05a9bb9e
 askmaclegacy.com	bb34c1bd
@@ -54682,7 +54682,6 @@ august-publications.myshopify.com	a9af6443
 august-vintage-inc.myshopify.com	a9af6443
 august.com	fc552df4
 augustacoop.com	bb34c1bd
-augustafurnitureoutlet.com	4479a458
 augustapparel.com	bb34c1bd
 augustinusbader.com	b1550f0a
 augustoabbigliamento.it	05a9bb9e
@@ -55046,7 +55045,6 @@ automationllc.myshopify.com	a9af6443
 automationzone.myshopify.com	a9af6443
 automatizacion-corp.myshopify.com	a9af6443
 automatten.nl	61e64875
-automaximizer.com	da39a3ee
 automaxx.in	bb34c1bd
 automazioni-sicurezza.com	05a9bb9e
 automedia.at	a9af6443
@@ -59778,7 +59776,6 @@ bkcwholesale.myshopify.com	a9af6443
 bkfootwear.com	da39a3ee
 bkhonnun.is	bb34c1bd
 bkhorganics.in	a7746365
-bkieo.com	da39a3ee
 bkind-products.myshopify.com	a9af6443
 bkkamulets.com	bb34c1bd
 bkns.vn	da39a3ee
@@ -68840,7 +68837,6 @@ clopal-online.myshopify.com	a9af6443
 clopal.com	61e64875
 clorebeauty.com	e7b8b954
 cloro.dev	839c5ee7
-clorophillashop.com	37007769
 clos-de-gat-il.myshopify.com	a9af6443
 clos-guilhem.myshopify.com	a9af6443
 close-up.be	e7b8b954
@@ -75677,6 +75673,7 @@ digitalfuture.co.ke	bb34c1bd
 digitalgpl.com	bb34c1bd
 digitalhomesystems.com.au	bb34c1bd
 digitalhrgirl.myshopify.com	a9af6443
+digitaljobs.com	da39a3ee
 digitallaunchpad.net	bb34c1bd
 digitallicense.shop	bb34c1bd
 digitalmanagerguru.myshopify.com	a9af6443
@@ -82369,6 +82366,7 @@ evo.com	53bf5172
 evoaq.co.nz	bb34c1bd
 evobike.com.mx	8b50d914
 evobikes.co.za	bb34c1bd
+evocomputers.ro	da39a3ee
 evogenir.com	05a9bb9e
 evoglasses.com.br	794b8973
 evogue.world	bb34c1bd
@@ -96542,6 +96540,7 @@ hoogvliet.nl	da39a3ee
 hook-eze-australia.myshopify.com	a9af6443
 hook-life-store.myshopify.com	a9af6443
 hooka-rugby-apparel.myshopify.com	a9af6443
+hookah.com	da39a3ee
 hookahcousins.com	bb34c1bd
 hookahfuntasia.com.my	bb34c1bd
 hookahteka.com	05a9bb9e
@@ -97671,6 +97670,7 @@ hypofriend.de	6baeb084
 hypoxixfitness.myshopify.com	a9af6443
 hypridentityassurance.myshopify.com	a9af6443
 hyroadenergy.com	685e74a3
+hyrox-shop.com	da39a3ee
 hyrox.es	05a9bb9e
 hyrporslin.myshopify.com	a9af6443
 hyrv.co	bb34c1bd
@@ -100539,6 +100539,7 @@ isto.pt	61e64875
 istokley.myshopify.com	a9af6443
 istore.co.bw	61e64875
 istore.co.na	37007769
+istore.co.za	da39a3ee
 istore.com.ng	da39a3ee
 istore.pt	4479a458
 istoreseg.com	bb34c1bd
@@ -110234,6 +110235,7 @@ listasafn-islands.myshopify.com	a9af6443
 listcentral.us	a9af6443
 listdistillery.myshopify.com	a9af6443
 listen-buy.myshopify.com	a9af6443
+listen.moe	da39a3ee
 listenlearnmusic.com	bb34c1bd
 listentech.com	bb34c1bd
 listentofrankieandjess.myshopify.com	a9af6443
@@ -113927,7 +113929,6 @@ manyshop.org	05a9bb9e
 manze.mx	61e64875
 manzer-hair-studio.myshopify.com	a9af6443
 manzetticlothing.com	05a9bb9e
-manzofood.com	da39a3ee
 manzone.id	da39a3ee
 manzone.net.au	bb34c1bd
 mao-mao.de	fc552df4
@@ -114124,7 +114125,6 @@ mariab.ae	4479a458
 mariab.pk	4479a458
 mariabravo.myshopify.com	a9af6443
 mariabusque.myshopify.com	a9af6443
-mariadelaorden.com	da39a3ee
 mariaellisshop.myshopify.com	a9af6443
 mariaelsham.myshopify.com	a9af6443
 mariagalland.com	e7b8b954
@@ -115327,7 +115327,6 @@ mcintoshlabs.myshopify.com	a9af6443
 mcjahtahiti.myshopify.com	a9af6443
 mcjars.app	40a986f2
 mckechnie-cleaning.ie	bb34c1bd
-mckeeversports.com	da39a3ee
 mckeeversports.ie	4479a458
 mckellars-modified-rides.myshopify.com	a9af6443
 mckim-photography.myshopify.com	a9af6443
@@ -116705,7 +116704,6 @@ mibagents.myshopify.com	a9af6443
 miband.org	bb34c1bd
 mibed.ie	bb34c1bd
 miboxer.com	05a9bb9e
-miboxer.de	da39a3ee
 mibprint.in	bb34c1bd
 mibrofit.com	8b50d914
 mibua-media.myshopify.com	a9af6443
@@ -138988,7 +138986,6 @@ ronlummusracing.com	bb34c1bd
 ronnie-dunn.myshopify.com	a9af6443
 ronnie-locs.myshopify.com	a9af6443
 ronniejohn.com.au	05a9bb9e
-ronning.store	da39a3ee
 ronovelty.com	bb34c1bd
 ronpope.myshopify.com	a9af6443
 ronron-lolita.com	4479a458
@@ -149467,7 +149464,6 @@ stanlion.com	bb34c1bd
 stanneswinery.com.au	bb34c1bd
 stanprucha.com	bb34c1bd
 stans-coffee-fresh.myshopify.com	a9af6443
-stans.com	37007769
 stanton-moore.myshopify.com	a9af6443
 stantonchase.com	da39a3ee
 stanventures.com	da39a3ee
@@ -151653,7 +151649,6 @@ supportek-mx.myshopify.com	a9af6443
 supportermerch.se	a9af6443
 supporting-heroes.myshopify.com	a9af6443
 supportit.com.pl	05a9bb9e
-supportmuraltv.fr	da39a3ee
 supportwilliam.myshopify.com	a9af6443
 suppra-com.myshopify.com	a9af6443
 supr-luxury-furniture.myshopify.com	a9af6443
@@ -155920,7 +155915,6 @@ thebookdot.com	bb34c1bd
 thebookdragon.co.uk	bb34c1bd
 thebookishowl.in	05a9bb9e
 thebookishshop.com	37007769
-thebookmarkpr.com	da39a3ee
 thebookmuse.myshopify.com	a9af6443
 thebookplace.com.au	bb34c1bd
 thebookroom.uk	bb34c1bd
@@ -158649,7 +158643,6 @@ tileredi.com	a7746365
 tilesofeurope.com	61e64875
 tilestailsandtennis.myshopify.com	a9af6443
 tilesuk.com	bb34c1bd
-tilethis.com	da39a3ee
 tiletools.com	b1550f0a
 tiletouch.com.au	a7746365
 tiletrends.co.nz	bb34c1bd
@@ -160244,7 +160237,6 @@ transformleatherco.myshopify.com	a9af6443
 transforverse.eu	fc552df4
 transinfo.pl	05a9bb9e
 transit-auto-new-shop.myshopify.com	a9af6443
-transit.it	da39a3ee
 transitcycles.myshopify.com	a9af6443
 transitionaldesign.net	61e64875
 translate.mom	6de6e9f2
@@ -160866,6 +160858,7 @@ trubliss.ca	bb34c1bd
 trubridge-sales-store.myshopify.com	a9af6443
 truccoshop.com	61e64875
 truck-vibration-technology.myshopify.com	a9af6443
+truckac.com	da39a3ee
 truckandmarine.myshopify.com	a9af6443
 truckinlife.myshopify.com	a9af6443
 truckintees.myshopify.com	a9af6443
@@ -165133,7 +165126,6 @@ virgo-boutique.com	4479a458
 virgo-furniture01.myshopify.com	a9af6443
 virgogems.com	bb34c1bd
 virgooltahrir.ir	05a9bb9e
-viricotton.com	da39a3ee
 viridi-living.myshopify.com	a9af6443
 viridian-nutrition.com	da39a3ee
 viridian.tech	da39a3ee
@@ -167712,7 +167704,6 @@ whitelinedecor.shop	bb34c1bd
 whitemeadowsfarms.com	05a9bb9e
 whitemothlodge.myshopify.com	a9af6443
 whitemountainpuzzles.com	a7746365
-whitemountainski.co	da39a3ee
 whiteningessence.com	61e64875
 whitenosesyndrome.org	685e74a3
 whiteoakpastures.com	e7b8b954
