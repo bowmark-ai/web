@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 6eb9d485aa1d0d6ec4cb4351275fd858bc59ebd77f4af65c31b4214d5ec4f5ff
-// 104 capabilities, 1176 providers, 7404 typed functions, 20 refused.
+// Manifest version: f8f404dede6cc25a50bfbf4586867895377c00a2a0f9291e806d02b75cecca01
+// 104 capabilities, 1176 providers, 7405 typed functions, 20 refused.
 // 151,894 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -77041,6 +77041,15 @@ interface HiltonReservation {
      * rates (AAA, senior, government, travel agent, promotion code) are applied to the search.
      */
     getRoomRates(args: HiltonRoomRatesArgs): Promise<HiltonRoomRates>;
+
+    /**
+     * Searches Hilton's award (Honors points) availability for one hotel and dates, the booking
+     * widget's Use Points search: only the room types and rate plans that carry a points price
+     * (points, or points plus cash), each with its points cost. A night can be cash-available and
+     * award-sold-out independently, so empty rooms with a warning means no award night. Takes the
+     * same hotel, dates, rooms and currency as getRoomRates.
+     */
+    getAwardAvailability(args: HiltonRoomRatesArgs): Promise<HiltonRoomRates>;
 
     /**
      * Prices one chosen room and rate plan at a Hilton hotel up to the Customize Your Stay summary

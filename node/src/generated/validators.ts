@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 6eb9d485aa1d0d6ec4cb4351275fd858bc59ebd77f4af65c31b4214d5ec4f5ff
-// 7376 checked, 20 unchecked.
+// Manifest version: f8f404dede6cc25a50bfbf4586867895377c00a2a0f9291e806d02b75cecca01
+// 7377 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "6eb9d485aa1d0d6ec4cb4351275fd858bc59ebd77f4af65c31b4214d5ec4f5ff",
+  "version": "f8f404dede6cc25a50bfbf4586867895377c00a2a0f9291e806d02b75cecca01",
   "units": {
     "address_validation": {
       "defs": {
@@ -108354,6 +108354,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getAwardAvailability": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HiltonRoomRatesArgs"
+            },
+            "optional": false
+          }
+        ],
         "quoteStay": [
           {
             "name": "args",
@@ -108875,6 +108885,7 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "search": "9d7c4f599244fc74",
         "getRoomRates": "c9c6f68fac90a0fe",
+        "getAwardAvailability": "c9c6f68fac90a0fe",
         "quoteStay": "d5cca59fefc4000e",
         "searchHotels": "e5ad8e494f0f27f9",
         "getDeals": "997f47efc0421536",

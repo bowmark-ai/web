@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,756 sites, generated 2026-12-14.
+# Every website Bowmark covers and the functions it has: 167,749 sites, generated 2026-12-14.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -218,6 +218,7 @@
 = 11eac8ff daily_puzzle#ae02e738 list_puzzles#a6449078 play_nonograms#196ebd07 play_puzzle#fa2c4b9e play_sudoku#8a6d8626 puzzle_rules#ae02e738
 = 11ff5b3a convert_text#ac922fd4 detect_font_encoding#cd438098 ocr_image_to_text#07e37bab official_phrase_search#dc67eb2a typing_lesson_generate#aabf6ff4
 = 12290f5c calculate_debt_share#4b435537 compare_debt_years#81229956 get_current_debt#5966bae8 get_debt_growth_rate#5966bae8
+= 123006d0 checkSession findHotels getAccount getAwardAvailability getDeals getHonorsPrograms getHotel getHotelDetails getHotelReviews getLoyaltyAccount getOffer getProfile getReservation getRoomRates listActivity listCreditCards listMyOffers listOffers quoteStay removeAddress removeEmail removePhone requestNameChange saveAddress saveEmail savePhone saveSpecialAccounts search searchHotels signIn suggestPlaces updateUsername
 = 12611249 get_blog_post#ee401deb get_company_info#5966bae8 get_customer_story#ff3cb00c get_solution#aba58dd6 list_blog_posts#5966bae8 list_customers#5966bae8 list_solutions#5966bae8
 = 127904e0 aggregate#f3ebb68b describe_variable#8ff47a39 estimate#a9680fa5 find_stations#5620a111 get_citation#0649bafa get_data#2d48de1f list_datasets#d42d3c6b search_variables#62bbc6d9
 = 1291d08b get_company_info#5966bae8 get_current_promo#5966bae8 get_payout_terms#5966bae8 list_challenges#5966bae8
@@ -1593,7 +1594,6 @@
 = 85871327 ine_clasificaciones#8e466a72 ine_clasificaciones_operacion#407453e5 ine_datos_metadata_operacion#ce9743a7 ine_datos_serie#ea62c811 ine_datos_tabla#1ac95bb6 ine_grupos_tabla#31cd2090 ine_operacion#279359f9 ine_operaciones_disponibles#9f9d2dfc ine_periodicidades#8e466a72 ine_publicacion_fecha_publicacion#323c4977 ine_publicaciones#f56a38d0 ine_publicaciones_operacion#b8eb2960 ine_serie#73d5e4e6 ine_serie_metadata_operacion#56f8f8ec ine_series_operacion#6220e9ad ine_series_tabla#6290f584 ine_tablas_operacion#e4bd734c ine_valores_grupos_tabla#eab3da91 ine_valores_hijos#d4f53efa ine_valores_serie#75c9f192 ine_valores_variable#2b3dd7ea ine_valores_variable_operacion#2c68511c ine_variables#91fd0c41 ine_variables_operacion#b506d868
 = 858bb194 buy_item#dd9db04e check_purchase_status#4130296e check_wallet_item_status#0e0effc9 create_agent_order#c3cff978 discover_gateway#daea6ffc get_agent_order#3b5a0c68 get_agent_wallet_info#daea6ffc get_catalog#daea6ffc get_chain_info#daea6ffc get_health#daea6ffc get_item_details#85c9375e list_products#4df10924 lookup_player_by_payer#e2f7c625 prepare_purchase#8e3e7214 quote_agent_order#4099ae29 quote_purchase#8e3e7214
 = 8598a2db get_page#62bc2fae get_visa_requirements#d267d348 get_weather#f17c202d list_pages#efd8f02c search_experiences#486b89d4 search_faqs#1970b94c search_offers#312e5aed search_pages#67fdb5a1 search_things_to_do#a1cc173b
-= 859fad14 checkSession findHotels getAccount getDeals getHonorsPrograms getHotel getHotelDetails getHotelReviews getLoyaltyAccount getOffer getProfile getReservation getRoomRates listActivity listCreditCards listMyOffers listOffers quoteStay removeAddress removeEmail removePhone requestNameChange saveAddress saveEmail savePhone saveSpecialAccounts search searchHotels signIn suggestPlaces updateUsername
 = 85b5ca56 get_instrument_details#af80ddf3 get_quote#923497a1 search_instruments#065c38fd
 = 85b6279a buscar#40606fdd cartas#2462f5a4 comparar_hoteles#ae193924 disponibilidad#27fc9ae0 fechas_mas_baratas#705196c8 ficha_hotel#0c7bc2fa info_cadena#daea6ffc info_hotel#eab448fb listar_hoteles#daea6ffc
 = 85c78422 get_tracking_result#1c450757 search_supported_carriers#82667a0f track_shipment#04eef90f
@@ -52316,7 +52316,6 @@ apollotech.com.au	bb34c1bd
 apollotekinternational.com	bb34c1bd
 apollotile.com	61e64875
 apologia-studios.myshopify.com	a9af6443
-apolosign.com	da39a3ee
 apominga.de	a7746365
 apoorvastore.com	61e64875
 apopo.org	05a9bb9e
@@ -72866,7 +72865,6 @@ dailybliss-co.myshopify.com	a9af6443
 dailyblooms.com.au	da39a3ee
 dailybrett.myshopify.com	a9af6443
 dailybulletin.com	da39a3ee
-dailycamera.com	da39a3ee
 dailychemist.com	bb34c1bd
 dailyclout.io	05a9bb9e
 dailydigest.com	d3cb4816
@@ -76509,7 +76507,6 @@ dondy.net	685e74a3
 done-done-fitness.myshopify.com	a9af6443
 donebydeer.com	a7746365
 donek.com	bb34c1bd
-donezz.com	da39a3ee
 donforohio.myshopify.com	a9af6443
 dongardner.com	4479a458
 dongduongsport.com	05a9bb9e
@@ -95142,7 +95139,7 @@ hilosports.de	61e64875
 hilp.hr	05a9bb9e
 hilpert-schamberger-and-wisozk8120.myshopify.com	a9af6443
 hilton-gift-gallery.myshopify.com	a9af6443
-hilton.com	859fad14
+hilton.com	123006d0
 hiltongarage.co.uk	da39a3ee
 himadriaquatics.com	05a9bb9e
 himadrigardens.com	bb34c1bd
@@ -100165,7 +100162,6 @@ isurve.ge	fc552df4
 isuzuvehicles.com	05a9bb9e
 isvaracandles.myshopify.com	a9af6443
 iswvch-8n.myshopify.com	a9af6443
-it-aesthetics.com	da39a3ee
 it-schulungen.com	da39a3ee
 it-tronic.store	05a9bb9e
 it1gpu-bp.myshopify.com	a9af6443
@@ -117412,6 +117408,7 @@ mjnextwoodglobal.com	bb34c1bd
 mjs-the-carob-kitchen.myshopify.com	61e64875
 mjseco.co.uk	bb34c1bd
 mjtxikimart.com	05a9bb9e
+mjus-shop.com	da39a3ee
 mjyarns.myshopify.com	a9af6443
 mk-calisthenics.myshopify.com	a9af6443
 mk-designs-fabric.myshopify.com	a9af6443
@@ -124792,7 +124789,6 @@ officialfarmacy.myshopify.com	a9af6443
 officialhcgdietplan.com	bb34c1bd
 officialhello.com	a7746365
 officialhhi.myshopify.com	a9af6443
-officialhodgetwins.com	da39a3ee
 officialjetsshop.myshopify.com	a9af6443
 officialkadobar.com	bb34c1bd
 officialkingfalcon.myshopify.com	a9af6443
@@ -131777,7 +131773,6 @@ postgresql.org	7ceba787
 posthog.com	2702b6e9
 posthypnoticpress.com	bb34c1bd
 postkartenfundbuero.com	05a9bb9e
-postmalone.com	da39a3ee
 postmanflowers.myshopify.com	a9af6443
 postmaprints.com	05a9bb9e
 postmodernjukebox.myshopify.com	61e64875
@@ -138205,7 +138200,6 @@ romanoios.com.au	bb34c1bd
 romanorigin.co.uk	05a9bb9e
 romansolutions.co.uk	bb34c1bd
 romanstone.co.uk	bb34c1bd
-romanticblessings.com	da39a3ee
 romanticdividends.myshopify.com	a9af6443
 romantix.com	fc552df4
 romanusrecords.myshopify.com	a9af6443
@@ -165242,7 +165236,6 @@ wallpaperscissor.myshopify.com	a9af6443
 wallpaperstogo.com	a7746365
 wallpaperwallmural.com	bb34c1bd
 wallpops.com	a7746365
-wallprints.com	da39a3ee
 wallshoppe.com	fc552df4
 wallsneedlove.com	61e64875
 wallsparks.myshopify.com	a9af6443

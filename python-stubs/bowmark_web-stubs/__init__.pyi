@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 6eb9d485aa1d0d6ec4cb4351275fd858bc59ebd77f4af65c31b4214d5ec4f5ff
-# 104 capabilities, 1176 providers, 7376 typed functions, 20 refused.
+# Manifest version: f8f404dede6cc25a50bfbf4586867895377c00a2a0f9291e806d02b75cecca01
+# 104 capabilities, 1176 providers, 7377 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -142374,6 +142374,14 @@ class Prv_hilton(Protocol):
         members-only, nightly and total price in the requested currency. Takes a ctyhocn or
         hotel slug; special rates (AAA, senior, government, travel agent, promotion code) are
         applied to the search.
+        """
+
+    async def getAwardAvailability(self, args: Prv_hilton_HiltonRoomRatesArgs_In, /) -> Prv_hilton_HiltonRoomRates_Out:
+        """Searches Hilton's award (Honors points) availability for one hotel and dates, the
+        booking widget's Use Points search: only the room types and rate plans that carry a
+        points price (points, or points plus cash), each with its points cost. A night can be
+        cash-available and award-sold-out independently, so empty rooms with a warning means no
+        award night. Takes the same hotel, dates, rooms and currency as getRoomRates.
         """
 
     async def quoteStay(self, args: Prv_hilton_HiltonQuoteStayArgs_In, /) -> Prv_hilton_HiltonStayQuote_Out:
