@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 168,266 sites, generated 2026-12-14.
+# Every website Bowmark covers: 168,259 sites, generated 2026-12-14.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -53042,7 +53042,6 @@ bagpipers.eu	Bagpipers : UK EXPO INTERNATIONAL®	6
 bagplus.lk	Bag Plus	6
 bagrrys-breakfast.myshopify.com	Bagrry's	10
 bagruart.com	Bagru Art	22
-bagrustore.com	bagrustore.com	14
 bagsandboxes.com	Bags and Boxes	6
 bagsbybb.myshopify.com	Bags by BB	10
 bagscity.co.id	Bags City	22
@@ -53328,7 +53327,6 @@ bamsedyra.com	Bamsedyra AS	22
 bamsedyra.no	bamsedyra.no	14
 bamtoo.de	bamtoo.de	14
 bana-studio.myshopify.com	Bana Studio	10
-banaanieyewear.fi	banaanieyewear.fi	14
 banafaforoud.com	banafaforoud.com	16
 bananabenz.it	bananabenz.it	14
 bananaceramics.com	Bananaceramics	6
@@ -63717,7 +63715,6 @@ chandlerequipment.myshopify.com	Chandler Truck Accessories	10
 chandlertools.myshopify.com	Chandlertools	10
 chandleryhardware.com	Chandleryhardware.com	6
 chandramaniherbal.com	chandramaniherbal.com	14
-chandranipearls.in	chandranipearls.in	14
 chandransteelsonline.com	Chandran Steels Best in Brassware & Steel Kitchen Utensils	6
 chandravilas.com	Chandra Vilas	6
 chandukakasaraf.in	Chandukakasaraf	4
@@ -68441,7 +68438,6 @@ crenionbox.com	CrenionBox	6
 creo-ru.myshopify.com	大阪道頓堀くれおーる公式通販サイト	10
 creo-slippers.myshopify.com	ハキハキ工房クレオのスリッパ-Slippers by CREO-	10
 creomc.myshopify.com	CreoShop	10
-crepdogcrew.com	crepdogcrew.com	14
 crepic.myshopify.com	CREPIC	10
 crepprotect.com	CrepProtect	22
 cresc.dev	cresc.dev	1
@@ -72547,7 +72543,6 @@ digitalzakka.com	Digital Zakka	6
 digitalzone.qa	DigitalZone Trading Qatar	22
 digitavision.com	Digitavision	4
 digitechshop.co.in	Digitechshop	4
-digitek.net.in	digitek.net.in	14
 digitinstant.com	Digital Instant	6
 digitires.myshopify.com	Digitire	10
 digitizedlogos.com	Digitized Logos	6
@@ -99485,7 +99480,6 @@ josefseibel.co.uk	JOSEF SEIBEL	24
 joselines-cabaret-tour-merch.myshopify.com	Joseline's Merch	10
 joselinesmerch.myshopify.com	Joseline's Merch	10
 joselito.com	JOSELITO JEREZ SL	22
-joseluisjoyerias.com	joseluisjoyerias.com	16
 josemola.de	Josemola	4
 joseph-castro.myshopify.com	Jchs Store	10
 joseph-fashion.com	Joseph	22
@@ -138025,7 +138019,6 @@ satisfyrunning.com	SATISFY	22
 satloksublimation.com	Satlok Sublimation	6
 satmarin.com	SATMARIN	6
 satmostudios.com	Satmostudios	4
-sato-res.com	sato-res.com	14
 satochip.io	Satochip	6
 satohum.com	SatoHum®	6
 satori-designs-ca.myshopify.com	Satori Designs CA	10
@@ -160628,6 +160621,7 @@ velvourshop.com	Velvour Shop	22
 venalisa.com	Venalisa	9
 venbafragrance.com	venbafragrance.com	14
 venbest.ua	Venbest	4
+venchi.com	venchi.com	1
 vendasta.com	vendasta.com	36
 vendelas-illustration.myshopify.com	Vendela Elliott	10
 venderbys.com	venderbys.com	1
@@ -162438,7 +162432,6 @@ vx-3.com	VX3	22
 vxb.com	VXB Bearings	22
 vxcase.com.br	VX Case	22
 vxdas.com	vxdas.com	14
-vxe.com	vxe.com	14
 vxels.com	Vxels SVG and Vector Cutting File Shop	6
 vxsgymwear.myshopify.com	VXS GYM WEAR	10
 vxvmotos.com.ar	vxvmotos.com.ar	8
@@ -163356,7 +163349,7 @@ wearetravellers.nl	Wearetravellers	4
 wearetto.com	Aretto	22
 wearewarp.com	wearewarp.com	42
 wearewhatwere.myshopify.com	WAWWA Ф	10
-wearewild.com	wearewild.com	12
+wearewild.com	wearewild.com	14
 weareyf.com	YF	6
 wearfelicity.com	Wear Felicity	22
 wearicy.com	Icy	22

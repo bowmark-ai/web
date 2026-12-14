@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 9d809a5f5b8f503dff0a2065376a82f9a9ef0395bc02decd82a89d825703c3af
+// Manifest version: 0742b4dd7c10d35bfac05d94032cc747dfbc2da0010fd3ba9f408c0468ae9ef0
 // 104 capabilities, 1164 providers, 7364 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -133041,9 +133041,10 @@ interface SeatsAeroSearchResult {
   program: string;
   origin: string;
   destination: string | null; // null = any destination
-  total: number; // dates matching on the site before limit; with a cabin filter, matches among the rows scanned
+  total: number; // dates matching on the site before limit; with a cabin filter, matches among the rows this answer scanned
   results: SeatsAeroAvailability[];
-  warnings: string[]; // what this answer lacks (a cabin scan cut at 1,000 rows); empty when whole
+  warnings: string[]; // what this answer lacks (a cabin scan that stopped before the end of the list); empty when whole
+  coverage: ListCoverage; // how much of seats.aero's date list this page is (date order, then id). available = the site's own count (null with a cabin filter, which seats.aero cannot count); nextCursor goes back as after with the same program, origin, destination, cabin and directOnly, null at the end of the list
 }
 
 interface SearchAwardSpaceArgs {
@@ -133053,6 +133054,7 @@ interface SearchAwardSpaceArgs {
   cabin?: "economy" | "premium" | "business" | "first"; // keep only dates with an award in this cabin
   directOnly?: boolean; // nonstop awards only
   limit?: number; // default 25, max 100
+  after?: string; // coverage.nextCursor of an earlier answer with the same program, origin, destination, cabin and directOnly: reads on from where it stopped
 }
 
 interface GetRouteAvailabilityArgs {
@@ -133061,7 +133063,17 @@ interface GetRouteAvailabilityArgs {
   destination: string; // 3-letter IATA airport
   cabin?: "economy" | "premium" | "business" | "first"; // keep only dates with an award in this cabin
   directOnly?: boolean;
-  limit?: number; // default 100 (the whole 60 days)
+  limit?: number; // default 100, max 100
+  after?: string; // coverage.nextCursor of an earlier answer with the same program, origin, destination, cabin and directOnly: reads on from where it stopped
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -133071,7 +133083,8 @@ interface GetRouteAvailabilityArgs {
   interface Unit {
     /**
      * Reads one route's award calendar on seats.aero for one program: every date in the next 60
-     * days with miles, taxes, airlines, nonstop flag and seats left per cabin. Read-only.
+     * days with miles, taxes, airlines, nonstop flag and seats left per cabin, up to 100 per
+     * answer: `coverage.nextCursor`, passed back as `after`, reads on, null at the end. Read-only.
      */
     getRouteAvailability(args: GetRouteAvailabilityArgs): Promise<SeatsAeroSearchResult>;
 
@@ -133079,7 +133092,9 @@ interface GetRouteAvailabilityArgs {
      * Searches seats.aero's cached award-seat availability for one program (united, aeroplan,
      * alaska, american, flyingblue and ~30 more) from an origin airport, to one destination or
      * anywhere, over the next 60 days: per date the miles, taxes, airlines, nonstop flag and seats
-     * left for economy, premium, business and first. Read-only.
+     * left for economy, premium, business and first, in date order. One answer is one page (limit,
+     * max 100); an origin to anywhere often lists thousands of dates (SFO on United: 6,666), so
+     * pass `coverage.nextCursor` back as `after` to read on, null at the end. Read-only.
      */
     searchAwardSpace(args: SearchAwardSpaceArgs): Promise<SeatsAeroSearchResult>;
   }

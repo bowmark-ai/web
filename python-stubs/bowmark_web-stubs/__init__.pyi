@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 9d809a5f5b8f503dff0a2065376a82f9a9ef0395bc02decd82a89d825703c3af
+# Manifest version: 0742b4dd7c10d35bfac05d94032cc747dfbc2da0010fd3ba9f408c0468ae9ef0
 # 104 capabilities, 1164 providers, 7336 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -87796,6 +87796,7 @@ class Prv_seats_aero_GetRouteAvailabilityArgs_In(TypedDict):
     cabin: NotRequired[Literal["economy"] | Literal["premium"] | Literal["business"] | Literal["first"]]
     directOnly: NotRequired[bool]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_seats_aero_SeatsAeroSearchResult_Out(TypedDict):
     program: str
@@ -87804,6 +87805,7 @@ class Prv_seats_aero_SeatsAeroSearchResult_Out(TypedDict):
     total: float
     results: list[Prv_seats_aero_SeatsAeroAvailability_Out]
     warnings: list[str]
+    coverage: Prv_seats_aero_ListCoverage_Out
 
 class Prv_seats_aero_SeatsAeroAvailability_Out(TypedDict):
     id: str
@@ -87827,6 +87829,14 @@ class Prv_seats_aero_SeatsAeroCabin_Out(TypedDict):
     direct: bool
     seatsLeft: float | None
 
+class Prv_seats_aero_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_seats_aero_SearchAwardSpaceArgs_In(TypedDict):
     program: str
     origin: str
@@ -87834,6 +87844,7 @@ class Prv_seats_aero_SearchAwardSpaceArgs_In(TypedDict):
     cabin: NotRequired[Literal["economy"] | Literal["premium"] | Literal["business"] | Literal["first"]]
     directOnly: NotRequired[bool]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_seblabs_SeblabsDemo_Out(TypedDict):
     mode: Literal["illustrative"]
@@ -159709,14 +159720,19 @@ class Prv_seats_aero(Protocol):
 
     async def getRouteAvailability(self, args: Prv_seats_aero_GetRouteAvailabilityArgs_In, /) -> Prv_seats_aero_SeatsAeroSearchResult_Out:
         """Reads one route's award calendar on seats.aero for one program: every date in the next
-        60 days with miles, taxes, airlines, nonstop flag and seats left per cabin. Read-only.
+        60 days with miles, taxes, airlines, nonstop flag and seats left per cabin, up to 100
+        per answer: `coverage.nextCursor`, passed back as `after`, reads on, null at the end.
+        Read-only.
         """
 
     async def searchAwardSpace(self, args: Prv_seats_aero_SearchAwardSpaceArgs_In, /) -> Prv_seats_aero_SeatsAeroSearchResult_Out:
         """Searches seats.aero's cached award-seat availability for one program (united, aeroplan,
         alaska, american, flyingblue and ~30 more) from an origin airport, to one destination or
         anywhere, over the next 60 days: per date the miles, taxes, airlines, nonstop flag and
-        seats left for economy, premium, business and first. Read-only.
+        seats left for economy, premium, business and first, in date order. One answer is one
+        page (limit, max 100); an origin to anywhere often lists thousands of dates (SFO on
+        United: 6,666), so pass `coverage.nextCursor` back as `after` to read on, null at the
+        end. Read-only.
         """
 
 class Prv_seblabs(Protocol):

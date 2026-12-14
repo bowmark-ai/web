@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 168,266 sites, generated 2026-12-14.
+# Every website Bowmark covers and the functions it has: 168,259 sites, generated 2026-12-14.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -56059,7 +56059,6 @@ bagpipers.eu	bb34c1bd
 bagplus.lk	bb34c1bd
 bagrrys-breakfast.myshopify.com	a9af6443
 bagruart.com	61e64875
-bagrustore.com	4479a458
 bagsandboxes.com	bb34c1bd
 bagsbybb.myshopify.com	a9af6443
 bagscity.co.id	a7746365
@@ -56345,7 +56344,6 @@ bamsedyra.com	61e64875
 bamsedyra.no	8b50d914
 bamtoo.de	4479a458
 bana-studio.myshopify.com	a9af6443
-banaanieyewear.fi	4479a458
 banafaforoud.com	da39a3ee
 bananabenz.it	da39a3ee
 bananaceramics.com	bb34c1bd
@@ -66734,7 +66732,6 @@ chandlerequipment.myshopify.com	a9af6443
 chandlertools.myshopify.com	a9af6443
 chandleryhardware.com	bb34c1bd
 chandramaniherbal.com	da39a3ee
-chandranipearls.in	4479a458
 chandransteelsonline.com	bb34c1bd
 chandravilas.com	bb34c1bd
 chandukakasaraf.in	05a9bb9e
@@ -71458,7 +71455,6 @@ crenionbox.com	bb34c1bd
 creo-ru.myshopify.com	a9af6443
 creo-slippers.myshopify.com	a9af6443
 creomc.myshopify.com	a9af6443
-crepdogcrew.com	4479a458
 crepic.myshopify.com	a9af6443
 crepprotect.com	a7746365
 cresc.dev	da39a3ee
@@ -75564,7 +75560,6 @@ digitalzakka.com	bb34c1bd
 digitalzone.qa	61e64875
 digitavision.com	05a9bb9e
 digitechshop.co.in	05a9bb9e
-digitek.net.in	4479a458
 digitinstant.com	bb34c1bd
 digitires.myshopify.com	a9af6443
 digitizedlogos.com	bb34c1bd
@@ -102502,7 +102497,6 @@ josefseibel.co.uk	e7b8b954
 joselines-cabaret-tour-merch.myshopify.com	a9af6443
 joselinesmerch.myshopify.com	a9af6443
 joselito.com	61e64875
-joseluisjoyerias.com	37007769
 josemola.de	05a9bb9e
 joseph-castro.myshopify.com	a9af6443
 joseph-fashion.com	a7746365
@@ -141042,7 +141036,6 @@ satisfyrunning.com	a7746365
 satloksublimation.com	bb34c1bd
 satmarin.com	bb34c1bd
 satmostudios.com	05a9bb9e
-sato-res.com	4479a458
 satochip.io	bb34c1bd
 satohum.com	bb34c1bd
 satori-designs-ca.myshopify.com	a9af6443
@@ -163645,6 +163638,7 @@ velvourshop.com	a7746365
 venalisa.com	a7746365
 venbafragrance.com	4479a458
 venbest.ua	05a9bb9e
+venchi.com	da39a3ee
 vendasta.com	6548c586
 vendelas-illustration.myshopify.com	a9af6443
 venderbys.com	da39a3ee
@@ -165455,7 +165449,6 @@ vx-3.com	a7746365
 vxb.com	a7746365
 vxcase.com.br	a7746365
 vxdas.com	8b50d914
-vxe.com	4479a458
 vxels.com	bb34c1bd
 vxsgymwear.myshopify.com	a9af6443
 vxvmotos.com.ar	da39a3ee

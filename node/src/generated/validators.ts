@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 9d809a5f5b8f503dff0a2065376a82f9a9ef0395bc02decd82a89d825703c3af
+// Manifest version: 0742b4dd7c10d35bfac05d94032cc747dfbc2da0010fd3ba9f408c0468ae9ef0
 // 7336 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "9d809a5f5b8f503dff0a2065376a82f9a9ef0395bc02decd82a89d825703c3af",
+  "version": "0742b4dd7c10d35bfac05d94032cc747dfbc2da0010fd3ba9f408c0468ae9ef0",
   "units": {
     "address_validation": {
       "defs": {
@@ -190926,6 +190926,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -190991,6 +190998,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -191018,8 +191032,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getRouteAvailability": "66ec7de652930b2a",
-        "searchAwardSpace": "821c301f9c8de5cb"
+        "getRouteAvailability": "402dc0482fc7e816",
+        "searchAwardSpace": "546cbf4c0ecee88e"
       }
     },
     "providers.seblabs": {
