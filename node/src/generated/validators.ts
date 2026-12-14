@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 0742b4dd7c10d35bfac05d94032cc747dfbc2da0010fd3ba9f408c0468ae9ef0
-// 7336 checked, 20 unchecked.
+// Manifest version: 287a1d8e7fe094d91c5b58ba0004f4316d4bd526f8be4c0abff089afeeaf0a04
+// 7341 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "0742b4dd7c10d35bfac05d94032cc747dfbc2da0010fd3ba9f408c0468ae9ef0",
+  "version": "287a1d8e7fe094d91c5b58ba0004f4316d4bd526f8be4c0abff089afeeaf0a04",
   "units": {
     "address_validation": {
       "defs": {
@@ -18006,6 +18006,51 @@ export const VALIDATORS: ValidatorTable = {
         "findNearestLocation": "b945fc5bddfc2464"
       }
     },
+    "providers.amtrak": {
+      "defs": {
+        "SearchStationsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchStations": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchStationsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchStations": "bab9e7d758b893f2"
+      }
+    },
     "providers.analytics_google": {
       "defs": {
         "GoogleAnalyticsReportArgs": {
@@ -24718,6 +24763,93 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "searchAvailability": "97218a829ccbdc74",
         "listProperties": "7d22f6b50699d3d5"
+      }
+    },
+    "providers.autotrader": {
+      "defs": {
+        "AutotraderSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "make",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "model",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "radiusMiles",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "minPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "condition",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "new"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "used"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "certified"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchListings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AutotraderSearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchListings": "34f2bc58daf4014b"
       }
     },
     "providers.avalonmalibu_com": {
@@ -92006,6 +92138,75 @@ export const VALIDATORS: ValidatorTable = {
         "search": "74f03e4016ce14ed"
       }
     },
+    "providers.georgia_lottery": {
+      "defs": {
+        "GeorgiaLotteryPastOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "from",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "to",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getWinningNumbers": [
+          {
+            "name": "game",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
+          }
+        ],
+        "getPastDrawings": [
+          {
+            "name": "game",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "GeorgiaLotteryPastOptions"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "getWinningNumbers": "a85ec20ebd70f863",
+        "getPastDrawings": "eb6a44cdaed4254e"
+      }
+    },
     "providers.github": {
       "defs": {
         "GithubGetFileContentsOptions": {
@@ -135300,6 +135501,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -135562,14 +135770,14 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getEvent": "e2d2cffa1e77bb2b",
-        "discoverEvents": "1f4333f748e7b9d2",
-        "listCalendarEvents": "956565283de908a3",
-        "listPlaces": "eb933ce6b82b0b78",
-        "listCategories": "f624994f4e9de807",
-        "getGuestList": "55c9e4b67ab10c7c",
-        "grabGuestList": "d08630fc19e5f349",
-        "cancelRegistration": "73441ca9804967ec"
+        "getEvent": "7df3ee752b5e15f3",
+        "discoverEvents": "3977acce1c09c3d3",
+        "listCalendarEvents": "9246c6abc95923b8",
+        "listPlaces": "da9a9fc7d4e13059",
+        "listCategories": "63d2eb50537c6609",
+        "getGuestList": "1fa99a50026e9132",
+        "grabGuestList": "56a0327e8863dcdc",
+        "cancelRegistration": "fe49cf5fd776c2a8"
       }
     },
     "providers.lyreco": {
@@ -172022,6 +172230,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -172049,8 +172264,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listLaunches": "b201e1f5c6edaca3",
-        "listProductLaunches": "655b16e93b6accbb"
+        "listLaunches": "5a283fbb4668fdd9",
+        "listProductLaunches": "db4b72eaebc3803d"
       }
     },
     "providers.progressive": {
@@ -187277,6 +187492,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -187294,7 +187516,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchCruises": "7a2df5fd288014da"
+        "searchCruises": "4e26b2b951390157"
       }
     },
     "providers.rtings": {
@@ -195219,42 +195441,42 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listSavedProducts": "74b12a96a993f4ee",
-        "listProductLists": "4c7f007fa33bd3f9",
-        "getCart": "1893324f73c776d0",
-        "listFollowedStores": "75c8d11039838d29",
-        "addAddress": "fa0965e88e5649ae",
-        "getDeliveryEstimate": "aea3b88188ae6826",
-        "updatePrivacySettings": "c33ef2f95cc16725",
-        "createProductList": "fb4865a5f360ba00",
-        "saveProduct": "66c617bd705841c6",
-        "addToProductList": "8a0677fb62e04277",
-        "addToCart": "2d058e7a434fbb54",
-        "listAddresses": "948be9f18be7e552",
-        "getShopCash": "24ba0a7e0c9444e8",
-        "getAccount": "327f0936b8941041",
-        "startCheckout": "e9aba5168dc84c94",
-        "followStore": "83c7121c0961d55f",
-        "markOrderDelivered": "60eb20305c29b644",
-        "trackPackage": "5ba62106d3d03907",
-        "getOrder": "93fd4eb91648492e",
-        "listOrders": "3c411cd188bc2774",
-        "getProduct": "9247314edfe2d1df",
-        "getStore": "8f6d5df934a1e5e4",
-        "listStoreProducts": "4274df4950cb2873",
-        "suggestSearches": "7621c90d16f1b4f4",
-        "searchStore": "de1713849fb54411",
-        "getStoreReviews": "606fce4db3a9cb34",
-        "getStoreCollection": "baa0fc86b67590bd",
-        "getVariant": "e4739b5b7ca836d9",
-        "listCategories": "c42d87714b5740c0",
-        "getProductReviews": "0c16f842ac2198f0",
-        "browseCategory": "99fdbc35f83e6d70",
-        "getDiscoveryFeed": "a435acb697bf879d",
-        "searchProducts": "f5052461843a4ac9",
-        "listOffers": "3afa1d6529747b0d",
-        "getStorePolicies": "b0789c3ffa6fb94e",
-        "getStoreContacts": "d8430ef6d857bd47"
+        "listSavedProducts": "9d4bf539be1111cb",
+        "listProductLists": "947d3c989c0334e9",
+        "getCart": "fb32a6954e1723b1",
+        "listFollowedStores": "f2c5f1a0be5776ed",
+        "addAddress": "c61e02a2c4cc7117",
+        "getDeliveryEstimate": "dab2374d23ec4f2f",
+        "updatePrivacySettings": "ab332296456b1c76",
+        "createProductList": "dadb55a43ad75b68",
+        "saveProduct": "b73a7395f13122fe",
+        "addToProductList": "0ccfc64450992a86",
+        "addToCart": "b396860418d6e263",
+        "listAddresses": "66adb62bd09bd2b5",
+        "getShopCash": "18d28d871e1b7f31",
+        "getAccount": "78316233fe2efd6a",
+        "startCheckout": "ed2b90ca6fa99fed",
+        "followStore": "af71cd1b13bfe2c7",
+        "markOrderDelivered": "b6f3cace8ee2309d",
+        "trackPackage": "6e1115f3c43148c2",
+        "getOrder": "3e18bc35b04af438",
+        "listOrders": "56384b685fea87cf",
+        "getProduct": "145a265925a6b34f",
+        "getStore": "481956b12fcd1a9d",
+        "listStoreProducts": "1a2362ab194be41f",
+        "suggestSearches": "ce3d18aa338e2f80",
+        "searchStore": "f847af29f23fa7ca",
+        "getStoreReviews": "a2d759bb884c2512",
+        "getStoreCollection": "cc3c3e46217274ba",
+        "getVariant": "63b6a12f1522d9bc",
+        "listCategories": "ecbd7cf8f211e234",
+        "getProductReviews": "6be0df927f3ca50f",
+        "browseCategory": "c918de546b35094b",
+        "getDiscoveryFeed": "18726058db253fd8",
+        "searchProducts": "6bfb232d37db5b99",
+        "listOffers": "a45c6a7cd86c9e91",
+        "getStorePolicies": "fe69942e54c91094",
+        "getStoreContacts": "1b87a14aed06c184"
       }
     },
     "providers.shopdisney": {
@@ -218285,6 +218507,24 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getAccountSummary": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "getUpgradeOffer": [
           {
             "name": "arg",
@@ -218330,18 +218570,19 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findDevices": "16da9475e0543b23",
-        "getDevice": "6a217eadd9da9986",
-        "listPlans": "ffc65e9c1324a79c",
-        "listPrepaidPlans": "a39cc579dbaf5c58",
-        "listHomeInternetPlans": "b5564a9682a6262b",
-        "listDeals": "88b5576712dab184",
-        "findStores": "67dca3f84f5d4891",
-        "checkHomeInternetAvailability": "cb9e524394d4a429",
-        "getTradeInValue": "76f4f20a83c0dc64",
-        "getUpgradeOffer": "a18f4129df6134f1",
-        "signup": "dbb7e8e84a855959",
-        "confirmSignup": "4a8099fcf53b7268"
+        "findDevices": "da8d1f6f0c466c52",
+        "getDevice": "67d9af608f823c3a",
+        "listPlans": "9ce8fa9f76c4e440",
+        "listPrepaidPlans": "efd8b4854fb49a76",
+        "listHomeInternetPlans": "f23c49c9d6835ac4",
+        "listDeals": "e73094e4713af20a",
+        "findStores": "0a7b4e084b711d8d",
+        "checkHomeInternetAvailability": "453e6d0641ef7b89",
+        "getTradeInValue": "bdda9280ee13136a",
+        "getAccountSummary": "4cba41ef81ba70f2",
+        "getUpgradeOffer": "17b3800be692c769",
+        "signup": "9f9b8d931e5843f2",
+        "confirmSignup": "9938b655e5943763"
       }
     },
     "providers.tmz": {
@@ -221963,6 +222204,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -221988,7 +222236,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchJobs": "7674b707bd33beda"
+        "searchJobs": "32476ad6c8997dc2"
       }
     },
     "providers.trustpilot": {

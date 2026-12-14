@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 0742b4dd7c10d35bfac05d94032cc747dfbc2da0010fd3ba9f408c0468ae9ef0
-# 104 capabilities, 1164 providers, 7336 typed functions, 20 refused.
+# Manifest version: 287a1d8e7fe094d91c5b58ba0004f4316d4bd526f8be4c0abff089afeeaf0a04
+# 104 capabilities, 1167 providers, 7341 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -8459,6 +8459,31 @@ class Prv_amramp_AmrampLocation_Out(TypedDict):
     name: str
     url: str
 
+class Prv_amtrak_SearchStationsArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_amtrak_SearchStationsResult_Out(TypedDict):
+    stations: list[Prv_amtrak_amtrakStation_Out]
+    coverage: Prv_amtrak_ListCoverage_Out
+
+class Prv_amtrak_amtrakStation_Out(TypedDict):
+    code: str
+    name: str
+    city: str
+    state: NotRequired[str]
+    facility: NotRequired[str]
+    timezone: NotRequired[str]
+
+class Prv_amtrak_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_analytics_google_GoogleAnalyticsProperty_Out(TypedDict):
     propertyId: str
     name: str | None
@@ -11803,6 +11828,50 @@ class Prv_autocamp_AutocampRate_Out(TypedDict):
 class Prv_autocamp_AutocampProperty_Out(TypedDict):
     hotelId: str
     location: str
+
+class Prv_autotrader_AutotraderSearchArgs_In(TypedDict):
+    zip: str
+    make: NotRequired[str]
+    model: NotRequired[str]
+    radiusMiles: NotRequired[float]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    condition: NotRequired[Literal["new"] | Literal["used"] | Literal["certified"]]
+
+class Prv_autotrader_AutotraderSearchResult_Out(TypedDict):
+    searchUrl: str
+    totalCount: float | None
+    listings: list[Prv_autotrader_AutotraderListing_Out]
+
+class Prv_autotrader_AutotraderListing_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    vin: str | None
+    condition: Literal["new"] | Literal["used"] | Literal["certified"] | None
+    year: float | None
+    make: str | None
+    model: str | None
+    price: float | None
+    currency: str | None
+    mileage: float | None
+    exteriorColor: str | None
+    interiorColor: str | None
+    drivetrain: str | None
+    engine: str | None
+    transmission: str | None
+    fuelType: str | None
+    fuelEfficiency: str | None
+    imageUrl: str | None
+    dealer: Prv_autotrader_AutotraderDealer_Out | None
+
+class Prv_autotrader_AutotraderDealer_Out(TypedDict):
+    name: str | None
+    phone: str | None
+    street: str | None
+    city: str | None
+    region: str | None
+    postalCode: str | None
 
 class Prv_avalonmalibu_com_AvalonMalibuInsuranceForm_Out(TypedDict):
     url: str
@@ -43811,6 +43880,38 @@ class Prv_geo_so_ch_geo_so_chSearchResult_Out_counts_item_Out(TypedDict):
     kind: str | None
     count: float
 
+class Prv_georgia_lottery_GeorgiaLotteryLatest_Out(TypedDict):
+    game: str
+    url: str
+    latest: list[Prv_georgia_lottery_GeorgiaLotteryDrawing_Out]
+    nextDrawing: Prv_georgia_lottery_GeorgiaLotteryLatest_Out_nextDrawing_u0_Out | None
+
+class Prv_georgia_lottery_GeorgiaLotteryDrawing_Out(TypedDict):
+    game: str
+    drawName: str | None
+    drawId: str
+    drawTime: str
+    drawDate: str
+    numbers: list[float]
+    bonus: list[float]
+    multiplier: float | None
+    jackpot: float | None
+
+class Prv_georgia_lottery_GeorgiaLotteryLatest_Out_nextDrawing_u0_Out(TypedDict):
+    drawName: str | None
+    drawTime: str
+    jackpot: float | None
+
+Prv_georgia_lottery_GeorgiaLotteryPastOptions_In = TypedDict(
+    "Prv_georgia_lottery_GeorgiaLotteryPastOptions_In",
+    {
+    "from": NotRequired[str],
+    "to": NotRequired[str],
+    "limit": NotRequired[float],
+    "after": NotRequired[str],
+    },
+)
+
 class Prv_github_GithubListWorkflowRunsOptions_In(TypedDict):
     branch: NotRequired[str]
     event: NotRequired[str]
@@ -63431,6 +63532,7 @@ class Prv_luma_DiscoverEventsArgs_In(TypedDict):
     date: NotRequired[str]
     query: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_luma_ListCalendarEventsArgs_In(TypedDict):
     calendar: str | Prv_luma_LumaCalendar_In
@@ -79898,11 +80000,13 @@ class Prv_producthunt_ListProductLaunchesArgs_In(TypedDict):
     product: str
     domain: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_producthunt_producthuntProductLaunches_Out(TypedDict):
     product: Prv_producthunt_producthuntProductInfo_Out
     launches: list[Prv_producthunt_producthuntProductLaunch_Out]
     warnings: list[str]
+    coverage: Prv_producthunt_ListCoverage_Out
 
 class Prv_producthunt_producthuntProductInfo_Out(TypedDict):
     slug: str
@@ -79921,6 +80025,14 @@ class Prv_producthunt_producthuntProductLaunch_Out(TypedDict):
     commentsCount: float | None
     dailyRank: float | None
     weeklyRank: float | None
+
+class Prv_producthunt_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_progressive_ProgressiveAgentQuery_In(TypedDict):
     zip: str
@@ -85873,6 +85985,7 @@ Prv_royal_caribbean_royal_caribbeanSearchCruisesArgs_In = TypedDict(
     "minNights": NotRequired[float],
     "maxNights": NotRequired[float],
     "limit": NotRequired[float],
+    "after": NotRequired[str],
     },
 )
 
@@ -85880,6 +85993,7 @@ class Prv_royal_caribbean_royal_caribbeanSearchResult_Out(TypedDict):
     total: float
     destinations: list[str]
     cruises: list[Prv_royal_caribbean_royal_caribbeanCruise_Out]
+    coverage: Prv_royal_caribbean_ListCoverage_Out
 
 class Prv_royal_caribbean_royal_caribbeanCruise_Out(TypedDict):
     id: str
@@ -85899,6 +86013,14 @@ class Prv_royal_caribbean_royal_caribbeanCruise_Out(TypedDict):
     lowestPriceSailDate: str | None
     lowestPriceStateroom: str | None
     url: str
+
+class Prv_royal_caribbean_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_rtings_rtingsGetReviewArgs_In(TypedDict):
     url: NotRequired[str]
@@ -101237,6 +101359,12 @@ class Prv_tmobile_TmobileTradeInValue_Out(TypedDict):
     damagedConditionUsd: float | None
     note: str | None
 
+class Prv_tmobile_TmobileAccountSummary_Out(TypedDict):
+    sourceUrl: str
+    title: str
+    headings: list[str]
+    warnings: list[str]
+
 class Prv_tmobile_getUpgradeOffer_arg_In(TypedDict):
     devicePath: str
     tradeInModel: NotRequired[str]
@@ -103353,13 +103481,16 @@ class Prv_trueup_TrueupSearchArgs_In(TypedDict):
     companyStage: NotRequired[str]
     limit: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
-class Prv_trueup_TrueupSearchResult_Out(TypedDict):
+class Prv_trueup_TrueupJobSearch_Out(TypedDict):
     total: float
     page: float
     pages: float
     jobs: list[Prv_trueup_TrueupJob_Out]
-    locations: list[Prv_trueup_TrueupSearchResult_Out_locations_item_Out]
+    locations: list[Prv_trueup_TrueupJobSearch_Out_locations_item_Out]
+    coverage: Prv_trueup_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_trueup_TrueupJob_Out(TypedDict):
     id: str
@@ -103376,9 +103507,17 @@ class Prv_trueup_TrueupJob_Out(TypedDict):
     updatedAt: str | None
     skills: list[str]
 
-class Prv_trueup_TrueupSearchResult_Out_locations_item_Out(TypedDict):
+class Prv_trueup_TrueupJobSearch_Out_locations_item_Out(TypedDict):
     name: str
     count: float
+
+class Prv_trueup_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_trustpilot_TrustpilotGetCompanyArgs_In(TypedDict):
     domain: str
@@ -120748,6 +120887,14 @@ class Prv_amramp(Protocol):
         write step, reached by handoff, never submitted here.
         """
 
+class Prv_amtrak(Protocol):
+    """Find Amtrak stations and their station codes by city, name or code."""
+
+    async def searchStations(self, args: Prv_amtrak_SearchStationsArgs_In, /) -> Prv_amtrak_SearchStationsResult_Out:
+        """Search Amtrak stations by city, station name or three-letter code; returns code, name,
+        city, state and timezone.
+        """
+
 class Prv_analytics_google(Protocol):
     """Read-only properties, session totals, and traffic sources from the caller's own Google
     Analytics account. Requires the caller to sign in to Google.
@@ -122465,6 +122612,15 @@ class Prv_autocamp(Protocol):
         """Lists AutoCamp's active properties (name, location, the reservations-engine hotel id)
         off the site's own booking-widget furniture, so a caller can resolve a place name to the
         id searchAvailability needs.
+        """
+
+class Prv_autotrader(Protocol):
+    """Autotrader car listings for sale near a US zip: price, mileage, VIN, specs, dealer."""
+
+    async def searchListings(self, args: Prv_autotrader_AutotraderSearchArgs_In, /) -> Prv_autotrader_AutotraderSearchResult_Out:
+        """Searches Autotrader's new and used car listings near a US zip code, optionally by make,
+        model, price range and condition, and returns each car's price, mileage, VIN, specs and
+        selling dealer.
         """
 
 class Prv_avalonmalibu_com(Protocol):
@@ -137991,6 +138147,25 @@ class Prv_geo_so_ch(Protocol):
         back as layers with their sublayers.
         """
 
+class Prv_georgia_lottery(Protocol):
+    """Georgia Lottery (galottery.com) winning numbers: latest results and next jackpot for
+    Powerball, Mega Millions, Millionaire for Life, Fantasy 5, Georgia FIVE, Cash 3, Cash 4
+    and Cash Pop, plus past drawings by date.
+    """
+
+    async def getWinningNumbers(self, game: str | None = None, /) -> list[Prv_georgia_lottery_GeorgiaLotteryLatest_Out]:
+        """Georgia Lottery latest winning numbers off galottery.com: for each draw game, the most
+        recent drawing per draw time (Cash 3 midday/evening/night, …) with numbers, bonus ball
+        and multiplier, plus the next drawing and its jackpot estimate in dollars. Pass a game
+        name ("powerball", "cash 3") to narrow; THROWS if no game matches.
+        """
+
+    async def getPastDrawings(self, game: str, options: Prv_georgia_lottery_GeorgiaLotteryPastOptions_In | None = None, /) -> list[Prv_georgia_lottery_GeorgiaLotteryDrawing_Out]:
+        """Past Georgia Lottery drawings for one game, newest first: getPastDrawings("Fantasy 5", {
+        from: "2026-11-01", to: "2026-11-30", limit: 20 }). Dates are YYYY-MM-DD (Georgia time);
+        limit 1-100, default 10.
+        """
+
 class Prv_github(Protocol):
     """GitHub's own REST API, keyless. Built: a public repo's commit log (sha, author, date,
     message), paged and windowed; a public repo's release history (tag, name, dates, release
@@ -148149,8 +148324,10 @@ class Prv_luma(Protocol):
         """Search and discover upcoming Luma events in a city by free-text keyword query (retail,
         loss prevention, robotics — any topic, not just Luma's categories) or filter by topic
         category (ai, tech, crypto). Supports searching by local date. Pass the `query`
-        parameter for keyword filtering, the `category` slug for topic filtering, or both for a
-        keyword search across the whole feed around the city.
+        parameter for keyword filtering or the `category` slug for topic filtering (not both).
+        The array carries `coverage` (how much of the feed it is); pass `coverage.nextCursor`
+        back as `after` with the same place, category, query and date to read the next `limit`
+        events, null at the end.
         """
 
     async def listCalendarEvents(self, args: Prv_luma_ListCalendarEventsArgs_In, /) -> list[Prv_luma_LumaEvent_Out]:
@@ -156093,7 +156270,10 @@ class Prv_producthunt(Protocol):
         }`. `product` is the Product Hunt slug or its producthunt.com/products/<slug> URL. Slugs
         are not company names (clay.com is `clay-6`; `clay-2` is a crypto wallet), so pass the
         company's `domain` and check `product.websiteDomain`: a mismatch adds a warning. An
-        unknown slug throws a caller-fixable error.
+        unknown slug throws a caller-fixable error. The product page shows 10 launches; the rest
+        are read from Product Hunt's own list in the same call, and `coverage` says whether that
+        is all of them (`coverage.nextCursor`, passed back as `after`, reads on when one answer
+        stopped short).
         """
 
 class Prv_progressive(Protocol):
@@ -158768,7 +158948,9 @@ class Prv_royal_caribbean(Protocol):
         name, ship, nights, departure port, port codes, sail dates, lowest fare and its
         stateroom, and the royalcaribbean.com link. Every argument is optional; destination is a
         name such as Alaska, Europe, Bahamas or Mexico; ship and departurePort match by name;
-        limit 1-200 (default 25).
+        limit 1-200 (default 25). The answer carries `coverage` (how much of the matching list
+        it is); pass `coverage.nextCursor` back as `after` with the same filters for the next
+        `limit` cruises, null at the end.
         """
 
 class Prv_rtings(Protocol):
@@ -165829,6 +166011,12 @@ class Prv_tmobile(Protocol):
         Returns the good-condition and damaged-condition estimates for any colour and carrier.
         """
 
+    async def getAccountSummary(self, opts: ConnectionOption | None = None, /) -> Prv_tmobile_TmobileAccountSummary_Out:
+        """Reads the signed-in caller's T-Mobile account page (www.t-mobile.com/account): its title
+        and section headings. Needs the caller's own T-Mobile sign-in; a dead sign-in is
+        reported as such.
+        """
+
     async def getUpgradeOffer(self, arg: Prv_tmobile_getUpgradeOffer_arg_In, /) -> Prv_tmobile_TmobileUpgradeOffer_Out:
         """Reads one t-mobile.com device page's own pricing call (list price, monthly financing,
         and every applicable promotion's per-trade-in-device credit tier) and, when
@@ -166636,10 +166824,10 @@ class Prv_trueup(Protocol):
     company, filter by location and company stage, with salary ranges and apply links.
     """
 
-    async def searchJobs(self, args: Prv_trueup_TrueupSearchArgs_In | str, /) -> Prv_trueup_TrueupSearchResult_Out:
+    async def searchJobs(self, args: Prv_trueup_TrueupSearchArgs_In | str, /) -> Prv_trueup_TrueupJobSearch_Out:
         """Searches TrueUp's tech and startup job board by title, skill or company, optionally
         filtered by location and company stage, and returns listings with salary range, company
-        and apply link.
+        and apply link, plus how much of TrueUp's match count that is and a cursor to read on.
         """
 
 class Prv_trustpilot(Protocol):
@@ -173330,6 +173518,7 @@ class BowmarkProviders(Protocol):
     americashealthrankings: Prv_americashealthrankings
     amex: Prv_amex
     amramp: Prv_amramp
+    amtrak: Prv_amtrak
     analytics_google: Prv_analytics_google
     ancestry: Prv_ancestry
     ancientnutrition: Prv_ancientnutrition
@@ -173372,6 +173561,7 @@ class BowmarkProviders(Protocol):
     att: Prv_att
     audibel: Prv_audibel
     autocamp: Prv_autocamp
+    autotrader: Prv_autotrader
     avalonmalibu_com: Prv_avalonmalibu_com
     avantstay: Prv_avantstay
     avenuehealthcare: Prv_avenuehealthcare
@@ -173729,6 +173919,7 @@ class BowmarkProviders(Protocol):
     geico: Prv_geico
     genius: Prv_genius
     geo_so_ch: Prv_geo_so_ch
+    georgia_lottery: Prv_georgia_lottery
     github: Prv_github
     gitlab: Prv_gitlab
     glama: Prv_glama

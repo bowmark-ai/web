@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 0742b4dd7c10d35bfac05d94032cc747dfbc2da0010fd3ba9f408c0468ae9ef0
-// 104 capabilities, 1164 providers, 7364 typed functions, 20 refused.
+// Manifest version: 287a1d8e7fe094d91c5b58ba0004f4316d4bd526f8be4c0abff089afeeaf0a04
+// 104 capabilities, 1167 providers, 7369 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -13594,6 +13594,47 @@ interface AmrampLocation {
   }
 }
 
+declare namespace BowmarkProvider_amtrak {
+  // ── Amtrak train stations — the unit's own declarations, verbatim ──
+interface SearchStationsArgs {
+  query: string; // a city, station name or three-letter code: "Chicago", "NYP"
+  limit?: number; // default 20, max 100
+  after?: string; // coverage.nextCursor of an earlier answer for the SAME query, to read the stations after it
+}
+
+interface amtrakStation {
+  code: string;
+  name: string;
+  city: string;
+  state?: string;
+  facility?: string;
+  timezone?: string; // one letter: E, C, M, P
+}
+
+interface SearchStationsResult {
+  stations: amtrakStation[];
+  coverage: ListCoverage; // how many stations this answer holds of the matches; pass coverage.nextCursor back as `after` (same query) for the rest
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /** Find Amtrak stations and their station codes by city, name or code. */
+  interface Unit {
+    /**
+     * Search Amtrak stations by city, station name or three-letter code; returns code, name, city,
+     * state and timezone.
+     */
+    searchStations(args: SearchStationsArgs): Promise<SearchStationsResult>;
+  }
+}
+
 declare namespace BowmarkProvider_analytics_google {
   // ── Google Analytics — the unit's own declarations, verbatim ──
 interface GoogleAnalyticsProperty {
@@ -18925,6 +18966,67 @@ interface AutocampProperty {
      * searchAvailability needs.
      */
     listProperties(): Promise<AutocampProperty[]>;
+  }
+}
+
+declare namespace BowmarkProvider_autotrader {
+  // ── Autotrader — the unit's own declarations, verbatim ──
+interface AutotraderDealer {
+  name: string | null;
+  phone: string | null;
+  street: string | null;
+  city: string | null;
+  region: string | null;
+  postalCode: string | null;
+}
+
+interface AutotraderListing {
+  id: string; // Autotrader's listing id
+  title: string;
+  url: string; // the listing's own page
+  vin: string | null;
+  condition: "new" | "used" | "certified" | null;
+  year: number | null;
+  make: string | null;
+  model: string | null;
+  price: number | null; // asking price
+  currency: string | null;
+  mileage: number | null;
+  exteriorColor: string | null;
+  interiorColor: string | null;
+  drivetrain: string | null;
+  engine: string | null;
+  transmission: string | null;
+  fuelType: string | null;
+  fuelEfficiency: string | null; // e.g. "27 City / 38 Highway"
+  imageUrl: string | null;
+  dealer: AutotraderDealer | null;
+}
+
+interface AutotraderSearchArgs {
+  zip: string; // 5-digit US zip the search centres on
+  make?: string;
+  model?: string; // needs make
+  radiusMiles?: number;
+  minPrice?: number;
+  maxPrice?: number;
+  condition?: "new" | "used" | "certified";
+}
+
+interface AutotraderSearchResult {
+  searchUrl: string;
+  totalCount: number | null; // matches the site reports, when it says
+  listings: AutotraderListing[]; // the first results page (~25)
+}
+
+  /** Autotrader car listings for sale near a US zip: price, mileage, VIN, specs, dealer. */
+  interface Unit {
+    /**
+     * Searches Autotrader's new and used car listings near a US zip code, optionally by make,
+     * model, price range and condition, and returns each car's price, mileage, VIN, specs and
+     * selling dealer.
+     */
+    searchListings(args: AutotraderSearchArgs): Promise<AutotraderSearchResult>;
   }
 }
 
@@ -66689,6 +66791,57 @@ interface geo_so_chGetFeatureArgs {
   }
 }
 
+declare namespace BowmarkProvider_georgia_lottery {
+  // ── Georgia Lottery — the unit's own declarations, verbatim ──
+interface GeorgiaLotteryDrawing {
+  game: string;
+  drawName: string | null; // "MIDDAY", "NIGHT", "Matinee"; null for one-a-day games
+  drawId: string;
+  drawTime: string; // ISO 8601, UTC
+  drawDate: string; // YYYY-MM-DD in Georgia time
+  numbers: number[]; // main numbers, in draw order
+  bonus: number[]; // Powerball / Mega Ball / Cash Ball; [] when the game has none
+  multiplier: number | null; // Power Play multiplier when drawn
+  jackpot: number | null; // jackpot estimate for that drawing, US dollars
+}
+
+interface GeorgiaLotteryLatest {
+  game: string;
+  url: string;
+  latest: GeorgiaLotteryDrawing[]; // most recent drawing per draw time
+  nextDrawing: { drawName: string | null; drawTime: string; jackpot: number | null } | null; // jackpot in US dollars; null when not published
+}
+
+interface GeorgiaLotteryPastOptions {
+  from?: string; // YYYY-MM-DD, inclusive
+  to?: string; // YYYY-MM-DD, inclusive
+  limit?: number; // 1-100, default 10
+  after?: string; // `coverage.nextCursor` of the previous answer, passed back unchanged with the same game
+}
+
+  /**
+   * Georgia Lottery (galottery.com) winning numbers: latest results and next jackpot for
+   * Powerball, Mega Millions, Millionaire for Life, Fantasy 5, Georgia FIVE, Cash 3, Cash 4 and
+   * Cash Pop, plus past drawings by date.
+   */
+  interface Unit {
+    /**
+     * Georgia Lottery latest winning numbers off galottery.com: for each draw game, the most
+     * recent drawing per draw time (Cash 3 midday/evening/night, …) with numbers, bonus ball and
+     * multiplier, plus the next drawing and its jackpot estimate in dollars. Pass a game name
+     * ("powerball", "cash 3") to narrow; THROWS if no game matches.
+     */
+    getWinningNumbers(game?: string): Promise<GeorgiaLotteryLatest[]>;
+
+    /**
+     * Past Georgia Lottery drawings for one game, newest first: getPastDrawings("Fantasy 5", {
+     * from: "2026-11-01", to: "2026-11-30", limit: 20 }). Dates are YYYY-MM-DD (Georgia time);
+     * limit 1-100, default 10.
+     */
+    getPastDrawings(game: string, options?: GeorgiaLotteryPastOptions): Promise<GeorgiaLotteryDrawing[]>;
+  }
+}
+
 declare namespace BowmarkProvider_github {
   // ── GitHub — the unit's own declarations, verbatim ──
 interface GithubWorkflowRun {
@@ -96538,6 +96691,7 @@ interface DiscoverEventsArgs {
   query?: string; // Free-text keyword ("retail", "robotics"), matched by Luma's own search within the city.
     // Searches every topic, so it cannot be combined with category.
   limit?: number; // Default 50, at most 1000.
+  after?: string; // coverage.nextCursor from the previous page of the SAME search (place, category, query and date)
 }
 
   /**
@@ -96565,8 +96719,9 @@ interface DiscoverEventsArgs {
      * Search and discover upcoming Luma events in a city by free-text keyword query (retail, loss
      * prevention, robotics — any topic, not just Luma's categories) or filter by topic category
      * (ai, tech, crypto). Supports searching by local date. Pass the `query` parameter for keyword
-     * filtering, the `category` slug for topic filtering, or both for a keyword search across the
-     * whole feed around the city.
+     * filtering or the `category` slug for topic filtering (not both). The array carries
+     * `coverage` (how much of the feed it is); pass `coverage.nextCursor` back as `after` with the
+     * same place, category, query and date to read the next `limit` events, null at the end.
      */
     discoverEvents(args: DiscoverEventsArgs): Promise<LumaEvent[]>;
 
@@ -121683,12 +121838,23 @@ interface producthuntProductLaunches {
   product: producthuntProductInfo;
   launches: producthuntProductLaunch[];
   warnings: string[];
+  coverage: ListCoverage; // how much of the product's launch list this answer is: available = Product Hunt's own launch count (null on an after call); nextCursor goes back as after with the same product, null at the end
 }
 
 interface ListProductLaunchesArgs {
   product: string;
   domain?: string;
   limit?: number;
+  after?: string;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -121714,7 +121880,9 @@ interface ListProductLaunchesArgs {
      * `product` is the Product Hunt slug or its producthunt.com/products/<slug> URL. Slugs are not
      * company names (clay.com is `clay-6`; `clay-2` is a crypto wallet), so pass the company's
      * `domain` and check `product.websiteDomain`: a mismatch adds a warning. An unknown slug
-     * throws a caller-fixable error.
+     * throws a caller-fixable error. The product page shows 10 launches; the rest are read from
+     * Product Hunt's own list in the same call, and `coverage` says whether that is all of them
+     * (`coverage.nextCursor`, passed back as `after`, reads on when one answer stopped short).
      */
     listProductLaunches(args: ListProductLaunchesArgs): Promise<producthuntProductLaunches>;
   }
@@ -130037,9 +130205,10 @@ interface royal_caribbeanCruise {
 }
 
 interface royal_caribbeanSearchResult {
-  total: number;
+  total: number; // cruises matching every filter, across all pages
   destinations: string[];
   cruises: royal_caribbeanCruise[];
+  coverage: ListCoverage; // how much of the matching list this page is (cheapest first, then id). available = the count royalcaribbean.com states for the destination and dates (null with a port, ship or nights filter, which run on the Bowmark side, and on a page after the first); nextCursor goes back as after with the same filters, null at the end
 }
 
 interface royal_caribbeanSearchCruisesArgs {
@@ -130050,7 +130219,17 @@ interface royal_caribbeanSearchCruisesArgs {
   to?: string;
   minNights?: number;
   maxNights?: number;
-  limit?: number;
+  limit?: number; // 1-200, default 25
+  after?: string; // coverage.nextCursor of an earlier answer with the same filters: the next limit cruises after it (a cruise whose fare moved between pages can repeat; dedupe by id)
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -130064,6 +130243,9 @@ interface royal_caribbeanSearchCruisesArgs {
      * ship, nights, departure port, port codes, sail dates, lowest fare and its stateroom, and the
      * royalcaribbean.com link. Every argument is optional; destination is a name such as Alaska,
      * Europe, Bahamas or Mexico; ship and departurePort match by name; limit 1-200 (default 25).
+     * The answer carries `coverage` (how much of the matching list it is); pass
+     * `coverage.nextCursor` back as `after` with the same filters for the next `limit` cruises,
+     * null at the end.
      */
     searchCruises(args: royal_caribbeanSearchCruisesArgs): Promise<royal_caribbeanSearchResult>;
   }
@@ -135512,7 +135694,7 @@ interface ShopAppProductSearch {
   products: ShopAppDiscoveryProduct[]; // Products from every Shopify store on Shop, Shop's own relevance order.
   hasNextPage: boolean;
   cursor: string | null; // Pass as `after` for the next page.
-  coverage: ListCoverage; // How much of Shop's match list this page is. Shop states no total, so `available` is null; `nextCursor` (the same value as `cursor`), passed back as `after` with the same query, reads on, and is null at the end of the list (then `stopReason` is "complete"). "source-cap" with a null cursor means Shop said more results follow but handed no way to reach them.
+  coverage: ListCoverage; // How much of Shop's match list this page is. Shop states no total, so `available` is null; `nextCursor` (the same value as `cursor`), passed back as `after` with the same query, reads on, and is null at the end of the list (then `stopReason` is "complete"). A product an earlier page of the same walk served is not returned again (Shop repeats some across pages), so a page can be shorter than pageSize, even empty, with the cursor still set. "source-cap" with a null cursor means Shop said more results follow but handed no way to reach them.
 }
 
 interface ShopAppOffers {
@@ -152653,6 +152835,13 @@ interface TmobileHomeInternetAvailability {
   businessAddress: boolean | null;
 }
 
+interface TmobileAccountSummary {
+  sourceUrl: string;
+  title: string;
+  headings: string[];
+  warnings: string[];
+}
+
   /**
    * t-mobile.com's own device-page pricing call — real list price, real monthly financing, and
    * the site's own per-trade-in-device credit tiers, read through a real browser session (the
@@ -152722,6 +152911,13 @@ interface TmobileHomeInternetAvailability {
      * the good-condition and damaged-condition estimates for any colour and carrier.
      */
     getTradeInValue(arg: {brand: string, model: string, storageGb: number}): Promise<TmobileTradeInValue>;
+
+    /**
+     * Reads the signed-in caller's T-Mobile account page (www.t-mobile.com/account): its title and
+     * section headings. Needs the caller's own T-Mobile sign-in; a dead sign-in is reported as
+     * such.
+     */
+    getAccountSummary(opts?: ConnectionOption): Promise<TmobileAccountSummary>;
 
     /**
      * Reads one t-mobile.com device page's own pricing call (list price, monthly financing, and
@@ -155371,8 +155567,9 @@ interface TrueupSearchArgs {
   query?: string; // A title, skill or company, e.g. "backend engineer". Empty lists everything.
   location?: string; // "New York City", "San Francisco Bay Area", "Remote", "United Kingdom", …
   companyStage?: string; // "Public tech" | "Unicorn" | "FAANG+" | "Early-stage startup" | "Other"
-  limit?: number; // 1-50, default 20.
-  page?: number; // Zero-based, default 0.
+  limit?: number; // Rows to return, 1-50, default 20. TrueUp serves 20 a page; a bigger limit reads on.
+  page?: number; // Zero-based 20-row page to start from, default 0. Read on with `after`.
+  after?: string; // `coverage.nextCursor` from the previous call, with the same query, location and companyStage.
 }
 
 interface TrueupJob {
@@ -155399,6 +155596,25 @@ interface TrueupSearchResult {
   locations: { name: string; count: number }[]; // Top locations among the matches — pass a name back as `location`.
 }
 
+interface TrueupJobSearch {
+  total: number;
+  page: number;
+  pages: number;
+  jobs: TrueupJob[];
+  locations: { name: string; count: number }[]; // Top locations among the matches — pass a name back as `location`.
+  coverage: ListCoverage; // How much of TrueUp's match list this answer is. `available` is TrueUp's own count. `nextCursor`, passed back as `after` with the same query and filters, reads on and never repeats a job; null at the end. TrueUp shows a signed-out visitor only its first few pages (3 pages of 20 of 2,408 "backend engineer" matches, 2026-12-13): past them `stopReason` is "source-cap" with a null cursor, and `warnings` says how to narrow (a `location` from `locations`, a `companyStage`).
+  warnings: string[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Tech and startup job listings from TrueUp (trueup.io/jobs) — search by title, skill or
    * company, filter by location and company stage, with salary ranges and apply links.
@@ -155407,9 +155623,9 @@ interface TrueupSearchResult {
     /**
      * Searches TrueUp's tech and startup job board by title, skill or company, optionally filtered
      * by location and company stage, and returns listings with salary range, company and apply
-     * link.
+     * link, plus how much of TrueUp's match count that is and a cursor to read on.
      */
-    searchJobs(args: TrueupSearchArgs | string): Promise<TrueupSearchResult>;
+    searchJobs(args: TrueupSearchArgs | string): Promise<TrueupJobSearch>;
   }
 }
 
@@ -648816,6 +649032,7 @@ interface BowmarkProviders {
   americashealthrankings: BowmarkProvider_americashealthrankings.Unit;
   amex: BowmarkProvider_amex.Unit;
   amramp: BowmarkProvider_amramp.Unit;
+  amtrak: BowmarkProvider_amtrak.Unit;
   analytics_google: BowmarkProvider_analytics_google.Unit;
   ancestry: BowmarkProvider_ancestry.Unit;
   ancientnutrition: BowmarkProvider_ancientnutrition.Unit;
@@ -648858,6 +649075,7 @@ interface BowmarkProviders {
   att: BowmarkProvider_att.Unit;
   audibel: BowmarkProvider_audibel.Unit;
   autocamp: BowmarkProvider_autocamp.Unit;
+  autotrader: BowmarkProvider_autotrader.Unit;
   avalonmalibu_com: BowmarkProvider_avalonmalibu_com.Unit;
   avantstay: BowmarkProvider_avantstay.Unit;
   avenuehealthcare: BowmarkProvider_avenuehealthcare.Unit;
@@ -649215,6 +649433,7 @@ interface BowmarkProviders {
   geico: BowmarkProvider_geico.Unit;
   genius: BowmarkProvider_genius.Unit;
   geo_so_ch: BowmarkProvider_geo_so_ch.Unit;
+  georgia_lottery: BowmarkProvider_georgia_lottery.Unit;
   github: BowmarkProvider_github.Unit;
   gitlab: BowmarkProvider_gitlab.Unit;
   glama: BowmarkProvider_glama.Unit;
