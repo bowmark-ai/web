@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 1b12eff7d48adaee438ef95e7e22ec8ed6b50386903c7cb1ddde07d0d2323f4e
-# 104 capabilities, 1163 providers, 7331 typed functions, 20 refused.
+# Manifest version: 9d809a5f5b8f503dff0a2065376a82f9a9ef0395bc02decd82a89d825703c3af
+# 104 capabilities, 1164 providers, 7336 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -8292,6 +8292,58 @@ class Prv_amex_AmexCardBenefit_Out(TypedDict):
     isCredit: bool
     annualValue: float | None
 
+class Prv_amex_AmexSavingsRates_Out(TypedDict):
+    asOf: str | None
+    highYieldSavingsApy: float | None
+    rates: list[Prv_amex_AmexSavingsRate_Out]
+
+class Prv_amex_AmexSavingsRate_Out(TypedDict):
+    product: Literal["high-yield-savings"] | Literal["ira-savings"] | Literal["cd"] | Literal["ira-cd"]
+    name: str
+    termMonths: float | None
+    apy: float
+    interestRate: float | None
+    effectiveDate: str | None
+    available: bool
+
+class Prv_amex_SearchHelpArticlesArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_amex_AmexHelpSearch_Out(TypedDict):
+    query: str
+    articles: list[Prv_amex_AmexHelpHit_Out]
+    pagesRead: float
+    coverage: Prv_amex_ListCoverage_Out
+
+class Prv_amex_AmexHelpHit_Out(TypedDict):
+    title: str
+    url: str
+    slug: str
+
+class Prv_amex_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_amex_GetHelpArticleArgs_In(TypedDict):
+    id: str
+
+class Prv_amex_AmexHelpArticle_Out(TypedDict):
+    title: str
+    url: str
+    text: str
+    links: list[Prv_amex_AmexHelpArticle_Out_links_item_Out]
+    related: list[Prv_amex_AmexHelpHit_Out]
+
+class Prv_amex_AmexHelpArticle_Out_links_item_Out(TypedDict):
+    text: str
+    url: str
+
 class Prv_amex_AmexCards_Out(TypedDict):
     cards: list[Prv_amex_AmexCardWithBalance_Out]
     warnings: list[str]
@@ -14505,6 +14557,41 @@ class Prv_bishops_BishopsAvailability_Out(TypedDict):
 
 class Prv_bishops_BishopsSlot_Out(TypedDict):
     time: str
+
+class Prv_bjs_com_GetClubArgs_In(TypedDict):
+    club: str | float
+
+class Prv_bjs_com_BjsClubDetail_Out(TypedDict):
+    name: str
+    clubNumber: str
+    url: str
+    address: str | None
+    city: str | None
+    state: str | None
+    postalCode: str | None
+    phone: str | None
+    hours: list[Prv_bjs_com_BjsClubHours_Out]
+
+class Prv_bjs_com_BjsClubHours_Out(TypedDict):
+    day: str
+    opens: str
+    closes: str
+
+class Prv_bjs_com_ListClubsArgs_In(TypedDict):
+    query: NotRequired[str]
+
+class Prv_bjs_com_BjsClubList_Out(TypedDict):
+    results: list[Prv_bjs_com_BjsClub_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_bjs_com_BjsClub_Out(TypedDict):
+    name: str
+    clubNumber: str
+    url: str
 
 class Prv_blackstoneproducts_BlackstoneNearbyDealers_Out(TypedDict):
     zip: str
@@ -89698,6 +89785,15 @@ class Prv_shop_app_ShopAppProductSearch_Out(TypedDict):
     products: list[Prv_shop_app_ShopAppDiscoveryProduct_Out]
     hasNextPage: bool
     cursor: str | None
+    coverage: Prv_shop_app_ListCoverage_Out
+
+class Prv_shop_app_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_shop_app_listOffers_args_In(TypedDict):
     pageSize: NotRequired[float]
@@ -120574,6 +120670,23 @@ class Prv_amex(Protocol):
         credit…), credits flagged with their yearly dollar value.
         """
 
+    async def getSavingsRates(self, /) -> Prv_amex_AmexSavingsRates_Out:
+        """Today's American Express personal savings rates, no sign-in: the High Yield Savings APY,
+        the IRA savings APY, and every CD and IRA CD term's APY and interest rate, with the date
+        the rate took effect. Terms the bank lists at 0% are marked available: false.
+        """
+
+    async def searchHelpArticles(self, args: Prv_amex_SearchHelpArticlesArgs_In, /) -> Prv_amex_AmexHelpSearch_Out:
+        """Searches American Express's Help Center FAQs by title words, no sign-in: returns
+        matching articles with the slug getHelpArticle takes. `limit` defaults to 10.
+        """
+
+    async def getHelpArticle(self, args: Prv_amex_GetHelpArticleArgs_In, /) -> Prv_amex_AmexHelpArticle_Out:
+        """One American Express Help Center FAQ in full, no sign-in: its question, the answer as
+        plain text, the links in the answer, and the related questions. `id` is a slug or URL
+        from searchHelpArticles.
+        """
+
     async def listCards(self, opts: ConnectionOption | None = None, /) -> Prv_amex_AmexCards_Out:
         """SIGNED IN — the cardholder's own American Express cards: cardId, last digits, product
         name, basic or additional, and for each basic card its balance (current balance,
@@ -123747,6 +123860,23 @@ class Prv_bishops(Protocol):
         date — the same live check Bishops' own Zenoti booking widget makes before showing
         bookable times. An empty `slots` array is the site's real answer (fully booked or closed
         that day), not an error.
+        """
+
+class Prv_bjs_com(Protocol):
+    """BJ's Wholesale Club: list every club and read one club's address, phone and weekly
+    hours. No sign-in.
+    """
+
+    async def getClub(self, args: Prv_bjs_com_GetClubArgs_In, /) -> Prv_bjs_com_BjsClubDetail_Out:
+        """One BJ's Wholesale Club's street address, city, state, ZIP, phone and weekly opening
+        hours. Takes { club }: a city ("Fairfield"), a club number (31) or the club page URL. No
+        sign-in; read only.
+        """
+
+    async def listClubs(self, args: Prv_bjs_com_ListClubsArgs_In, /) -> Prv_bjs_com_BjsClubList_Out:
+        """Every BJ's Wholesale Club location (city, club number, page URL) from bjs.com's
+        club-locator sitemap, as one page { results, total }; optional { query } filters by city
+        name or club number. Feed a row's clubNumber or url to getClub.
         """
 
 class Prv_blackstoneproducts(Protocol):
@@ -160460,7 +160590,9 @@ class Prv_shop_app(Protocol):
     async def searchProducts(self, args: str | Prv_shop_app_searchProducts_args_u1_In, /) -> Prv_shop_app_ShopAppProductSearch_Out:
         """Searches every Shopify store on Shop for products matching free text ("trail running
         shoes") — each product's id (for getProduct), title, store, price, image and rating, a
-        page at a time with a cursor for more.
+        page at a time in Shop's relevance order. `coverage` says whether more follow: pass
+        `coverage.nextCursor` back as `after` (same query) for the next page, null at the end of
+        the list.
         """
 
     async def listOffers(self, args: Prv_shop_app_listOffers_args_In | None = None, /) -> Prv_shop_app_ShopAppOffers_Out:
@@ -173266,6 +173398,7 @@ class BowmarkProviders(Protocol):
     bing: Prv_bing
     bionicpo: Prv_bionicpo
     bishops: Prv_bishops
+    bjs_com: Prv_bjs_com
     blackstoneproducts: Prv_blackstoneproducts
     blenderseyewear: Prv_blenderseyewear
     bls: Prv_bls

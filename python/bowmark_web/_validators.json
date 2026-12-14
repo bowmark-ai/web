@@ -1,5 +1,5 @@
 {
-  "version": "1b12eff7d48adaee438ef95e7e22ec8ed6b50386903c7cb1ddde07d0d2323f4e",
+  "version": "9d809a5f5b8f503dff0a2065376a82f9a9ef0395bc02decd82a89d825703c3af",
   "units": {
     "address_validation": {
       "defs": {
@@ -17665,6 +17665,18 @@
             }
           ]
         },
+        "GetHelpArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "ListCreditCardsArgs": {
           "k": "object",
           "props": [
@@ -17777,6 +17789,32 @@
               "optional": true
             }
           ]
+        },
+        "SearchHelpArticlesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -17796,6 +17834,27 @@
             "schema": {
               "k": "ref",
               "name": "GetCreditCardArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getSavingsRates": [],
+        "searchHelpArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchHelpArticlesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getHelpArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetHelpArticleArgs"
             },
             "optional": false
           }
@@ -17898,12 +17957,15 @@
         ]
       },
       "digests": {
-        "listCreditCards": "57f5e26e93266f80",
-        "getCreditCard": "91a7fb0b389ed252",
-        "listCards": "f6a6d1c69a38a58b",
-        "listTransactions": "852e2a317ff95853",
-        "listOffers": "e5ccf48253becda6",
-        "activateOffer": "c8a3c6a10f06d3c9"
+        "listCreditCards": "0d798de663f28311",
+        "getCreditCard": "26b42e68c160274a",
+        "getSavingsRates": "f75b90e74f7db5ab",
+        "searchHelpArticles": "32060c4fc646bcea",
+        "getHelpArticle": "3f2b502977c4804e",
+        "listCards": "a26e66179ea4dca5",
+        "listTransactions": "fcc4c5e623a35c2d",
+        "listOffers": "085dd5b61d132f83",
+        "activateOffer": "7f148d2dee71b390"
       }
     },
     "providers.amramp": {
@@ -29423,6 +29485,68 @@
         "findLocation": "cdaf46c7a08b33a2",
         "listServices": "26689c3872115c01",
         "checkAvailability": "175e9b0f6bb11efe"
+      }
+    },
+    "providers.bjs_com": {
+      "defs": {
+        "GetClubArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "club",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": false
+            }
+          ]
+        },
+        "ListClubsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getClub": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetClubArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listClubs": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListClubsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getClub": "14d57e8a7ccee1b2",
+        "listClubs": "eef8b6e1887af697"
       }
     },
     "providers.blackstoneproducts": {
@@ -195069,42 +195193,42 @@
         ]
       },
       "digests": {
-        "listSavedProducts": "e8a28a46a1b8108e",
-        "listProductLists": "f6466755d2ff84b0",
-        "getCart": "0d1d820336020b47",
-        "listFollowedStores": "99fed6b88533bb73",
-        "addAddress": "f9fd08143c31824b",
-        "getDeliveryEstimate": "ea250a6bd209ef7b",
-        "updatePrivacySettings": "5f819cfff7ee03de",
-        "createProductList": "a7f69e9b870677d4",
-        "saveProduct": "1b2eaae14f8f9c22",
-        "addToProductList": "2a9dd2ee7ecccec4",
-        "addToCart": "f090e8a7a3229dc7",
-        "listAddresses": "2c0276412c15933c",
-        "getShopCash": "8f27d28f79c48ba0",
-        "getAccount": "4196c4a2e74cf70c",
-        "startCheckout": "489403b9f4253f28",
-        "followStore": "be2eaf298208f228",
-        "markOrderDelivered": "5a0b2a9fe2ea1b7d",
-        "trackPackage": "f52e7d10deb1ce76",
-        "getOrder": "9a6051db989f0e91",
-        "listOrders": "95968c52de728adc",
-        "getProduct": "a4447516f62738af",
-        "getStore": "ca910b653f8b0a20",
-        "listStoreProducts": "ffe67c747429d8a8",
-        "suggestSearches": "e2c8802b303f7e6c",
-        "searchStore": "0075aaf2e3f534ac",
-        "getStoreReviews": "58420c1ab3cdb49d",
-        "getStoreCollection": "f4a97f331e73f9c2",
-        "getVariant": "57172200876ab4e0",
-        "listCategories": "2f76a9edc814dd24",
-        "getProductReviews": "b9024e66a80a071e",
-        "browseCategory": "15ba315a655e4c45",
-        "getDiscoveryFeed": "10deed41dc3a75d0",
-        "searchProducts": "295cb64f29657137",
-        "listOffers": "7727ba35291cce1d",
-        "getStorePolicies": "94829b9581a97b8c",
-        "getStoreContacts": "79fe243bdb76278b"
+        "listSavedProducts": "74b12a96a993f4ee",
+        "listProductLists": "4c7f007fa33bd3f9",
+        "getCart": "1893324f73c776d0",
+        "listFollowedStores": "75c8d11039838d29",
+        "addAddress": "fa0965e88e5649ae",
+        "getDeliveryEstimate": "aea3b88188ae6826",
+        "updatePrivacySettings": "c33ef2f95cc16725",
+        "createProductList": "fb4865a5f360ba00",
+        "saveProduct": "66c617bd705841c6",
+        "addToProductList": "8a0677fb62e04277",
+        "addToCart": "2d058e7a434fbb54",
+        "listAddresses": "948be9f18be7e552",
+        "getShopCash": "24ba0a7e0c9444e8",
+        "getAccount": "327f0936b8941041",
+        "startCheckout": "e9aba5168dc84c94",
+        "followStore": "83c7121c0961d55f",
+        "markOrderDelivered": "60eb20305c29b644",
+        "trackPackage": "5ba62106d3d03907",
+        "getOrder": "93fd4eb91648492e",
+        "listOrders": "3c411cd188bc2774",
+        "getProduct": "9247314edfe2d1df",
+        "getStore": "8f6d5df934a1e5e4",
+        "listStoreProducts": "4274df4950cb2873",
+        "suggestSearches": "7621c90d16f1b4f4",
+        "searchStore": "de1713849fb54411",
+        "getStoreReviews": "606fce4db3a9cb34",
+        "getStoreCollection": "baa0fc86b67590bd",
+        "getVariant": "e4739b5b7ca836d9",
+        "listCategories": "c42d87714b5740c0",
+        "getProductReviews": "0c16f842ac2198f0",
+        "browseCategory": "99fdbc35f83e6d70",
+        "getDiscoveryFeed": "a435acb697bf879d",
+        "searchProducts": "f5052461843a4ac9",
+        "listOffers": "3afa1d6529747b0d",
+        "getStorePolicies": "b0789c3ffa6fb94e",
+        "getStoreContacts": "d8430ef6d857bd47"
       }
     },
     "providers.shopdisney": {

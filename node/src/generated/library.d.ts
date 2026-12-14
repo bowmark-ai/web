@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 1b12eff7d48adaee438ef95e7e22ec8ed6b50386903c7cb1ddde07d0d2323f4e
-// 104 capabilities, 1163 providers, 7359 typed functions, 20 refused.
+// Manifest version: 9d809a5f5b8f503dff0a2065376a82f9a9ef0395bc02decd82a89d825703c3af
+// 104 capabilities, 1164 providers, 7364 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -13430,6 +13430,62 @@ interface AmexOfferActivation {
   message: string | null;
 }
 
+interface AmexSavingsRate {
+  product: "high-yield-savings" | "ira-savings" | "cd" | "ira-cd";
+  name: string;
+  termMonths: number | null; // CD term; null for savings
+  apy: number; // percent, e.g. 3.2
+  interestRate: number | null; // percent, before compounding
+  effectiveDate: string | null;
+  available: boolean; // false when the service lists the term at 0% (not offered today)
+}
+
+interface AmexSavingsRates {
+  asOf: string | null; // the service's date, YYYY-MM-DD
+  highYieldSavingsApy: number | null;
+  rates: AmexSavingsRate[];
+}
+
+interface SearchHelpArticlesArgs {
+  query: string;
+  limit?: number; // default 10, max 50
+  after?: string; // `coverage.nextCursor` from the previous answer, with the same query
+}
+
+interface AmexHelpHit {
+  title: string;
+  url: string;
+  slug: string; // pass to getHelpArticle
+}
+
+interface AmexHelpSearch {
+  query: string;
+  articles: AmexHelpHit[];
+  pagesRead: number;
+  coverage: ListCoverage; // `available` is every FAQ matching the query; pass `coverage.nextCursor` back as `after` for the next page, null at the end
+}
+
+interface GetHelpArticleArgs {
+  id: string; // a slug or URL from searchHelpArticles
+}
+
+interface AmexHelpArticle {
+  title: string;
+  url: string;
+  text: string; // the answer as plain text
+  links: { text: string; url: string }[];
+  related: AmexHelpHit[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * American Express: every US personal and business card with fees, earn rates by category,
    * welcome offers and credits; and, signed in, the cardholder's own cards, balances,
@@ -13452,6 +13508,26 @@ interface AmexOfferActivation {
      * credits flagged with their yearly dollar value.
      */
     getCreditCard(args: GetCreditCardArgs): Promise<AmexCreditCard>;
+
+    /**
+     * Today's American Express personal savings rates, no sign-in: the High Yield Savings APY, the
+     * IRA savings APY, and every CD and IRA CD term's APY and interest rate, with the date the
+     * rate took effect. Terms the bank lists at 0% are marked available: false.
+     */
+    getSavingsRates(): Promise<AmexSavingsRates>;
+
+    /**
+     * Searches American Express's Help Center FAQs by title words, no sign-in: returns matching
+     * articles with the slug getHelpArticle takes. `limit` defaults to 10.
+     */
+    searchHelpArticles(args: SearchHelpArticlesArgs): Promise<AmexHelpSearch>;
+
+    /**
+     * One American Express Help Center FAQ in full, no sign-in: its question, the answer as plain
+     * text, the links in the answer, and the related questions. `id` is a slug or URL from
+     * searchHelpArticles.
+     */
+    getHelpArticle(args: GetHelpArticleArgs): Promise<AmexHelpArticle>;
 
     /**
      * SIGNED IN — the cardholder's own American Express cards: cardId, last digits, product name,
@@ -23149,6 +23225,70 @@ interface BishopsAvailability {
      * error.
      */
     checkAvailability(centerId: string, serviceId: string, date: string): Promise<BishopsAvailability>;
+  }
+}
+
+declare namespace BowmarkProvider_bjs_com {
+  // ── BJ's Wholesale Club — the unit's own declarations, verbatim ──
+interface BjsClub {
+  name: string;
+  clubNumber: string;
+  url: string;
+}
+
+interface BjsClubHours {
+  day: string;
+  opens: string; // 24-hour HH:MM, club local time
+  closes: string; // 24-hour HH:MM, club local time
+}
+
+interface BjsClubDetail {
+  name: string;
+  clubNumber: string;
+  url: string;
+  address: string | null;
+  city: string | null;
+  state: string | null;
+  postalCode: string | null;
+  phone: string | null;
+  hours: BjsClubHours[]; // one row per weekday, as the club page lists them
+}
+
+interface ListClubsArgs {
+  query?: string; // city name or club number to filter by
+}
+
+interface GetClubArgs {
+  club: string | number; // a city ("Fairfield"), club number (31) or club page URL
+}
+
+interface BjsClubList {
+  results: BjsClub[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * BJ's Wholesale Club: list every club and read one club's address, phone and weekly hours. No
+   * sign-in.
+   */
+  interface Unit {
+    /**
+     * One BJ's Wholesale Club's street address, city, state, ZIP, phone and weekly opening hours.
+     * Takes { club }: a city ("Fairfield"), a club number (31) or the club page URL. No sign-in;
+     * read only.
+     */
+    getClub(args: GetClubArgs): Promise<BjsClubDetail>;
+
+    /**
+     * Every BJ's Wholesale Club location (city, club number, page URL) from bjs.com's club-locator
+     * sitemap, as one page { results, total }; optional { query } filters by city name or club
+     * number. Feed a row's clubNumber or url to getClub.
+     */
+    listClubs(args: ListClubsArgs): Promise<BjsClubList>;
   }
 }
 
@@ -135357,6 +135497,7 @@ interface ShopAppProductSearch {
   products: ShopAppDiscoveryProduct[]; // Products from every Shopify store on Shop, Shop's own relevance order.
   hasNextPage: boolean;
   cursor: string | null; // Pass as `after` for the next page.
+  coverage: ListCoverage; // How much of Shop's match list this page is. Shop states no total, so `available` is null; `nextCursor` (the same value as `cursor`), passed back as `after` with the same query, reads on, and is null at the end of the list (then `stopReason` is "complete"). "source-cap" with a null cursor means Shop said more results follow but handed no way to reach them.
 }
 
 interface ShopAppOffers {
@@ -135711,6 +135852,15 @@ interface ShopAppListOrdersArgs {
   cursor?: string;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Shop (Shopify's shopping app) — search products across every Shopify store, read a product
    * with its variants, reviews and delivery estimate, and browse a store's catalogue,
@@ -135943,7 +136093,9 @@ interface ShopAppListOrdersArgs {
     /**
      * Searches every Shopify store on Shop for products matching free text ("trail running shoes")
      * — each product's id (for getProduct), title, store, price, image and rating, a page at a
-     * time with a cursor for more.
+     * time in Shop's relevance order. `coverage` says whether more follow: pass
+     * `coverage.nextCursor` back as `after` (same query) for the next page, null at the end of the
+     * list.
      */
     searchProducts(args: string | {query: string, pageSize?: number, after?: string}): Promise<ShopAppProductSearch>;
 
@@ -648733,6 +648885,7 @@ interface BowmarkProviders {
   bing: BowmarkProvider_bing.Unit;
   bionicpo: BowmarkProvider_bionicpo.Unit;
   bishops: BowmarkProvider_bishops.Unit;
+  bjs_com: BowmarkProvider_bjs_com.Unit;
   blackstoneproducts: BowmarkProvider_blackstoneproducts.Unit;
   blenderseyewear: BowmarkProvider_blenderseyewear.Unit;
   bls: BowmarkProvider_bls.Unit;
