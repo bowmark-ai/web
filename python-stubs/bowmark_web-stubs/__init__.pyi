@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: bc0d2cd0d20321b796f2a0f9d81b658b4580a0028ca42f1e75c8a6aa9ee15e87
-# 104 capabilities, 1167 providers, 7341 typed functions, 20 refused.
+# Manifest version: 145bb422484c616fa15ad0c680acf3883234eac3a93539209436c13bc5f2638b
+# 104 capabilities, 1169 providers, 7351 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -250,9 +250,13 @@ Providers = BowmarkProviders
 class ConnectionOption(TypedDict):
     """A single saved login to ACT AS — the trailing option every signed-in method
     accepts. Omit it to use the provider's default connection; several live and none
-    marked default raises a caller-fixable error listing them."""
+    marked default raises a caller-fixable error listing them. `pacing` sets how hard the
+    call may pace that account; `account` is an opaque id (a hash of your user's id) for the
+    site account a call acts as when no connection names it, so pacing is kept per account."""
 
-    connection: str
+    connection: NotRequired[str]
+    pacing: NotRequired[Literal["safe", "fast", "off"]]
+    account: NotRequired[str]
 
 
 class KeepAliveEveryHours(TypedDict):
@@ -6208,11 +6212,13 @@ class Prv_agoda_SearchHotelsArgs_In(TypedDict):
     rooms: NotRequired[float]
     currency: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_agoda_searchHotels_return_Out(TypedDict):
     cityId: float
     totalHotels: float | None
     hotels: list[Prv_agoda_AgodaHotel_Out]
+    coverage: Prv_agoda_ListCoverage_Out
 
 class Prv_agoda_AgodaHotel_Out(TypedDict):
     id: float
@@ -6230,6 +6236,14 @@ class Prv_agoda_AgodaHotel_Out(TypedDict):
     currency: str | None
     pricePerNight: float | None
     pricePerNightInclusive: float | None
+
+class Prv_agoda_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_ahrefs_AhrefsDomainRating_Out(TypedDict):
     target: str
@@ -21683,6 +21697,30 @@ class Prv_census_populationClock_return_Out(TypedDict):
     us: float | None
     world: float | None
 
+class Prv_census_geocodeAddress_args_u1_In(TypedDict):
+    address: str
+
+class Prv_census_CensusGeocodeMatch_Out(TypedDict):
+    matchedAddress: str
+    latitude: float
+    longitude: float
+    geographies: Prv_census_CensusGeographies_Out
+
+class Prv_census_CensusGeographies_Out(TypedDict):
+    state: Prv_census_CensusGeography_Out | None
+    county: Prv_census_CensusGeography_Out | None
+    tract: Prv_census_CensusGeography_Out | None
+    block: Prv_census_CensusGeography_Out | None
+    congressionalDistrict: Prv_census_CensusGeography_Out | None
+
+class Prv_census_CensusGeography_Out(TypedDict):
+    name: str | None
+    geoid: str | None
+
+class Prv_census_geographiesAtPoint_args_In(TypedDict):
+    latitude: float
+    longitude: float
+
 class Prv_census_CensusMenuSection_Out(TypedDict):
     section: str
     title: str
@@ -33157,6 +33195,7 @@ class Prv_doordash_DoordashSearchArgs_In(TypedDict):
     lat: NotRequired[float]
     lng: NotRequired[float]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_doordash_DoordashSearchResult_Out(TypedDict):
     name: str
@@ -36543,6 +36582,7 @@ class Prv_estes_express_FreightRateOption_Out(TypedDict):
 class Prv_etsy_search_args_u1_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_etsy_etsyListing_Out(TypedDict):
     listingId: float
@@ -61865,11 +61905,21 @@ class Prv_linkedin_LinkedinPost_Out(TypedDict):
 class Prv_linkedin_listMemberPosts_profileUrlOrSlug_u1_In(TypedDict):
     profile: str
     count: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_linkedin_LinkedinMemberPostList_Out(TypedDict):
     posts: list[Prv_linkedin_LinkedinPost_Out]
     readAs: Literal["anonymous"] | Literal["signed-in"]
     warnings: list[str]
+    coverage: Prv_linkedin_ListCoverage_Out
+
+class Prv_linkedin_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_linkedin_LinkedinJobPosting_Out(TypedDict):
     id: str
@@ -61947,14 +61997,6 @@ class Prv_linkedin_LinkedinPeopleSearchCandidate_Out(TypedDict):
     name: str
     location: str | None
     snippet: str | None
-
-class Prv_linkedin_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_linkedin_LinkedinPostComment_Out(TypedDict):
     authorName: str | None
@@ -71636,6 +71678,32 @@ class Prv_nintendo_NintendoRewardsBalance_Out(TypedDict):
     wallet: Mapping[str, Any]
     history: list[Mapping[str, Any]]
     nextCursor: str | None
+
+class Prv_noaa_gov_listNewsReleases_args_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_noaa_gov_noaaNewsReleasePage_Out(TypedDict):
+    page: float
+    releases: list[Prv_noaa_gov_noaaNewsReleaseSummary_Out]
+
+class Prv_noaa_gov_noaaNewsReleaseSummary_Out(TypedDict):
+    title: str
+    url: str
+    slug: str
+    publishedAt: str | None
+    focusAreas: list[str]
+
+class Prv_noaa_gov_getNewsRelease_args_In(TypedDict):
+    url: str
+
+class Prv_noaa_gov_noaaNewsRelease_Out(TypedDict):
+    title: str
+    url: str
+    slug: str
+    subtitle: str | None
+    publishedAt: str | None
+    paragraphs: list[str]
+    text: str
 
 class Prv_nops_NopsListing_Out(TypedDict):
     listingNumber: str
@@ -107093,6 +107161,72 @@ class Prv_vagaro_VagaroClassDetail_Out_staff_item_Out(TypedDict):
     name: str | None
     price: float | None
 
+class Prv_variety_VarietySearchArticlesArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    after: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_variety_VarietyArticlePage_Out(TypedDict):
+    items: list[Prv_variety_VarietyArticleSummary_Out]
+    page: float
+    coverage: Prv_variety_ListCoverage_Out
+    hasMore: bool
+
+class Prv_variety_VarietyArticleSummary_Out(TypedDict):
+    id: float
+    title: str
+    url: str
+    excerpt: str | None
+    author: Prv_variety_VarietyAuthor_Out | None
+    vertical: str | None
+    category: str | None
+    publishedAt: str
+    modifiedAt: str | None
+
+class Prv_variety_VarietyAuthor_Out(TypedDict):
+    name: str
+    slug: str
+    url: str
+
+class Prv_variety_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_variety_VarietyGetArticleArgs_In(TypedDict):
+    url: str
+
+class Prv_variety_VarietyArticle_Out(TypedDict):
+    id: float
+    title: str
+    url: str
+    excerpt: str | None
+    author: Prv_variety_VarietyAuthor_Out | None
+    vertical: str | None
+    category: str | None
+    publishedAt: str
+    modifiedAt: str | None
+    text: str
+    tags: list[str]
+    imageUrl: str | None
+
+class Prv_variety_VarietyListLatestArticlesArgs_In(TypedDict):
+    vertical: NotRequired[str]
+    category: NotRequired[str]
+    page: NotRequired[float]
+    after: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_variety_VarietyListReviewsArgs_In(TypedDict):
+    vertical: NotRequired[str]
+    page: NotRequired[float]
+    after: NotRequired[str]
+    limit: NotRequired[float]
+
 class Prv_vbt_listTours_return_Out(TypedDict):
     tours: list[Prv_vbt_VbtTourListing_Out]
 
@@ -107166,6 +107300,57 @@ class Prv_verizon_VerizonPhone_Out(TypedDict):
     outOfStock: bool
     rating: float | None
     reviewCount: float
+
+class Prv_verizon_VerizonDeviceSearchQuery_In(TypedDict):
+    query: NotRequired[str]
+    brand: NotRequired[str]
+    maxPrice: NotRequired[float]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+    category: NotRequired[Literal["smartphones"] | Literal["tablets"] | Literal["basic-phones"] | Literal["connected-devices"] | Literal["prepaid-smartphones"]]
+
+class Prv_verizon_VerizonDeviceSearch_Out(TypedDict):
+    phones: list[Prv_verizon_VerizonPhone_Out]
+    total: float
+    coverage: Prv_verizon_ListCoverage_Out
+
+class Prv_verizon_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_verizon_VerizonDeviceQuery_In(TypedDict):
+    slug: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_verizon_VerizonDevice_Out(TypedDict):
+    productId: str
+    name: str
+    brand: str
+    category: str | None
+    operatingSystem: str | None
+    url: str
+    description: str | None
+    image: str | None
+    rating: float | None
+    reviewCount: float
+    promotions: list[str]
+    colors: list[str]
+    skus: list[Prv_verizon_VerizonDeviceSku_Out]
+    specifications: Mapping[str, Mapping[str, str]]
+
+class Prv_verizon_VerizonDeviceSku_Out(TypedDict):
+    skuId: str
+    name: str
+    color: str | None
+    storage: str | None
+    fullRetailPriceUsd: float | None
+    monthlyPriceUsd: float | None
+    monthlyTermMonths: float | None
+    inStock: bool
 
 class Prv_vervecoffee_VervecoffeeSubscription_Out(TypedDict):
     id: str
@@ -114055,6 +114240,7 @@ class Prv_yelp_YelpReviewPage_Out(TypedDict):
     countsByRating: Prv_yelp_YelpReviewPage_Out_countsByRating_u0_Out | None
     reviews: list[Prv_yelp_YelpReviewPage_Out_reviews_item_Out]
     nextCursor: str | None
+    coverage: Prv_yelp_ListCoverage_Out
 
 class Prv_yelp_YelpReviewPage_Out_business_Out(TypedDict):
     id: str
@@ -119890,7 +120076,10 @@ class Prv_agoda(Protocol):
 
     async def searchHotels(self, args: Prv_agoda_SearchHotelsArgs_In, /) -> Prv_agoda_searchHotels_return_Out:
         """Search Agoda hotels in a city for check-in/check-out dates; returns live cheapest-room
-        rates per night, star rating, review score and location.
+        rates per night, star rating, review score and location, in Agoda's own ranking.
+        `totalHotels` is Agoda's count for the city; the answer carries `coverage`, and passing
+        `coverage.nextCursor` back as `after` with the same search reads the next `limit` hotels
+        (never one already served), null at the end.
         """
 
 class Prv_ahrefs(Protocol):
@@ -127356,6 +127545,17 @@ class Prv_census(Protocol):
         population.
         """
 
+    async def geocodeAddress(self, args: str | Prv_census_geocodeAddress_args_u1_In, /) -> Prv_census_CensusGeocodeMatch_Out | None:
+        """Geocodes a US street address with the Census Geocoder and returns its coordinates plus
+        the Census geographies it lies in: state, county, tract, block and congressional
+        district, each with its GEOID. Null when nothing matched.
+        """
+
+    async def geographiesAtPoint(self, args: Prv_census_geographiesAtPoint_args_In, /) -> Prv_census_CensusGeographies_Out:
+        """Returns the US Census geographies (state, county, tract, block, congressional district)
+        at a latitude and longitude.
+        """
+
     async def siteMenu(self, /) -> list[Prv_census_CensusMenuSection_Out]:
         """Reads census.gov's navigation menu: topic and data sections with their links."""
 
@@ -133173,7 +133373,14 @@ class Prv_doordash(Protocol):
         Pass `address` ("San Francisco, CA", a ZIP or a street address) for stores delivering
         THERE: a query ending in a city/state ("pad thai austin tx") or ZIP ("tacos 78704") is
         read the same way. An unscoped pool search is refused rather than answered for Bowmark's
-        own exit; the caller's Buddy browser may answer from its own location. Read-only.
+        own exit; the caller's Buddy browser may answer from its own location. The array also
+        carries `coverage` (how many stores came back and why it stopped; DoorDash states no
+        total): an address-scoped search pages DoorDash's own feed, so pass
+        `rows.coverage?.nextCursor` back as `after`, with the same query and address, for the
+        next stores, none repeated; null at the feed's end. A search with no delivery place
+        reads one results page, so a short list there is DoorDash's first screen and has no
+        cursor. `coverage` does not survive `JSON.stringify(rows)`, so read it before returning
+        the rows. Read-only.
         """
 
     async def getStore(self, args: Prv_doordash_getStore_args_In, /) -> Prv_doordash_DoordashStore_Out:
@@ -134680,8 +134887,13 @@ class Prv_etsy(Protocol):
         price, currency, quantity available, tags and the listing's own etsy.com URL. `limit`
         caps the row count (default 10, Etsy's own ceiling 100 when a key is held). Takes a key
         optionally: with one (yours, on `x-bowmark-vendor-key-etsy`) it calls Etsy's documented
-        Open API v3; with none it reads www.etsy.com's own search page instead, which carries a
-        quantity of `null` and no tags.
+        Open API v3; with none it reads www.etsy.com's own search pages instead, which carry a
+        quantity of `null` and no tags (a keyless answer reads at most 4 pages of 8 rows). The
+        array also carries `coverage` (how many came back, Etsy's own count of matching listings
+        as `available`, and why it stopped): pass `rows.coverage?.nextCursor` back as `after`,
+        with the same `query`, for the next rows, never one already returned; null at the end.
+        `coverage` does not survive `JSON.stringify(rows)`, so read it before returning the
+        rows.
         """
 
     async def getListing(self, idOrUrl: float | str, /) -> Prv_etsy_EtsyListingDetail_Out:
@@ -141515,8 +141727,9 @@ class Prv_hilton(Protocol):
         """
 
     async def getHotel(self, args: Prv_hilton_HiltonGetHotelArgs_In, /) -> Prv_hilton_HiltonHotel_Out:
-        """Reads one Hilton-family hotel by ctyhocn or hilton.com slug from its own page (no
-        browser): brand, description, address, coordinates, phone, email, check-in/out times,
+        """Reads one Hilton-family hotel by ctyhocn or hilton.com slug from its own page
+        (browserless; read from inside a browser Hilton trusts only when Hilton refuses that
+        page): brand, description, address, coordinates, phone, email, check-in/out times,
         TripAdvisor rating, alert banners, grouped amenities, pets/parking/other policies,
         restaurants, images and every room type (code, name, features, max occupancy, images).
         No dates or prices: those are getRoomRates.
@@ -146858,9 +147071,12 @@ class Prv_linkedin(Protocol):
     async def listMemberPosts(self, profileUrlOrSlug: str | Prv_linkedin_listMemberPosts_profileUrlOrSlug_u1_In, /) -> Prv_linkedin_LinkedinMemberPostList_Out:
         """Lists a member's own recent posts and reposts, with each post's text, publication time
         and URL. Takes a profile URL or slug, or `{ profile, count }` to request up to 100
-        posts. The result includes `readAs` (`anonymous` or `signed-in`) and warnings when
-        LinkedIn returns fewer posts than requested. Anonymous reads use the public profile
-        sample; when that page is walled and the caller has a live LinkedIn sign-in, the
+        posts. The result includes `readAs` (`anonymous` or `signed-in`), `coverage` and
+        warnings when LinkedIn returns fewer posts than requested. A short signed-out read is
+        LinkedIn's cap on the public page (`coverage.stopReason` `source-cap`); with a LinkedIn
+        sign-in, pass `coverage.nextCursor` back as `after` (same member) to read on in the
+        signed-in feed, with no post repeated; null at the end. Anonymous reads use the public
+        profile sample; when that page is walled and the caller has a live LinkedIn sign-in, the
         provider reads and pages the member's own updates endpoint instead. Pulse long-form
         articles are excluded; see `getArticle`.
         """
@@ -152073,6 +152289,21 @@ class Prv_nintendo(Protocol):
         """The signed-in caller's My Nintendo Points — current balance by kind with upcoming
         expirations, plus their recent point history. Needs the caller's own Nintendo Account
         sign-in.
+        """
+
+class Prv_noaa_gov(Protocol):
+    """NOAA's own news releases (noaa.gov): list the newest, page back through them, and read
+    one in full.
+    """
+
+    async def listNewsReleases(self, args: Prv_noaa_gov_listNewsReleases_args_In | None = None, /) -> Prv_noaa_gov_noaaNewsReleasePage_Out:
+        """List NOAA's news releases newest first — title, url, date and focus areas — ten per
+        page, paged with `page` (0 is the newest).
+        """
+
+    async def getNewsRelease(self, args: Prv_noaa_gov_getNewsRelease_args_In, /) -> Prv_noaa_gov_noaaNewsRelease_Out:
+        """Read one NOAA news release in full — title, subtitle, date and body paragraphs — from a
+        url that listNewsReleases returned.
         """
 
 class Prv_nops(Protocol):
@@ -168397,6 +168628,33 @@ class Prv_vagaro(Protocol):
         promotion discount, and which staff teach it at what price.
         """
 
+class Prv_variety(Protocol):
+    """Variety, the entertainment trade paper: search and read film, TV, music and gaming news
+    and reviews, awards predictions, ranked lists, the Variety500 and newsletters.
+    Everything readable works logged out.
+    """
+
+    async def searchArticles(self, args: Prv_variety_VarietySearchArticlesArgs_In, /) -> Prv_variety_VarietyArticlePage_Out:
+        """Search variety.com for a query and return matching articles (title, URL, excerpt,
+        byline, vertical, category, publish time), in the site's own relevance order. `page`
+        reads deeper.
+        """
+
+    async def getArticle(self, args: Prv_variety_VarietyGetArticleArgs_In, /) -> Prv_variety_VarietyArticle_Out:
+        """One Variety article by URL: headline, byline with author slug, vertical and category,
+        publish and update times, tags, lead image and the full text.
+        """
+
+    async def listLatestArticles(self, args: Prv_variety_VarietyListLatestArticlesArgs_In | None = None, /) -> Prv_variety_VarietyArticlePage_Out:
+        """The newest Variety articles, optionally scoped to one vertical (film, tv, music, gaming,
+        biz, legit...) and/or category (news, reviews, columns, people-news). Newest first.
+        """
+
+    async def listReviews(self, args: Prv_variety_VarietyListReviewsArgs_In | None = None, /) -> Prv_variety_VarietyArticlePage_Out:
+        """The latest Variety reviews (film, TV, music, theater) newest first, with title, critic,
+        excerpt, URL and time. `vertical` narrows to one kind.
+        """
+
 class Prv_vbt(Protocol):
     """Reads VBT's own tour pages — every self-guided/guided bike and walking tour it sells —
     and returns its current departure dates, stop-sell flags and Tour-Only /
@@ -168446,6 +168704,18 @@ class Prv_verizon(Protocol):
         """Search Verizon's phone catalog — every smartphone verizon.com sells, with full retail
         and monthly price, current deals and trade-in promos, colors and stock. No arguments
         lists them all (limit defaults to 25).
+        """
+
+    async def searchDevices(self, options: Prv_verizon_VerizonDeviceSearchQuery_In | None = None, /) -> Prv_verizon_VerizonDeviceSearch_Out:
+        """Search any Verizon device catalog by category (smartphones, tablets, basic-phones,
+        connected-devices for watches and hotspots, prepaid-smartphones) with prices, promos,
+        colors and stock; slugs feed getDevice.
+        """
+
+    async def getDevice(self, device: Prv_verizon_VerizonDeviceQuery_In, /) -> Prv_verizon_VerizonDevice_Out:
+        """Read one Verizon device page by slug or URL from searchPhones: every color and storage
+        SKU with full retail and monthly price and stock, current promos, specs, rating and
+        description.
         """
 
 class Prv_vervecoffee(Protocol):
@@ -172185,8 +172455,10 @@ class Prv_yelp(Protocol):
         """Lists a business's reviews a page at a time through Yelp's own review feed, with its
         sorts (relevance, newest, oldest, highest, lowest, elites), a star filter and its
         search-within-reviews box: each review's text, rating, date, photos, reactions, owner
-        reply and the reviewer's name, location, counts and Elite year. Page on with nextCursor.
-        Read-only.
+        reply and the reviewer's name, location, counts and Elite year. One call reads one page
+        of `limit` reviews (at most 50); `coverage` says how much of the filtered list it is
+        (Yelp's own count as `available`), and `coverage.nextCursor` passed back as `after`,
+        with the same business, sort, stars and query, reads on; null at the end. Read-only.
         """
 
     async def getMenu(self, ref: str, /) -> Prv_yelp_YelpMenu_Out:
@@ -174191,6 +174463,7 @@ class BowmarkProviders(Protocol):
     nicholashumphreys: Prv_nicholashumphreys
     nike: Prv_nike
     nintendo: Prv_nintendo
+    noaa_gov: Prv_noaa_gov
     nops: Prv_nops
     nordstrom: Prv_nordstrom
     notion: Prv_notion
@@ -174557,6 +174830,7 @@ class BowmarkProviders(Protocol):
     va_gov: Prv_va_gov
     vacationstogo: Prv_vacationstogo
     vagaro: Prv_vagaro
+    variety: Prv_variety
     vbt: Prv_vbt
     vercel: Prv_vercel
     verizon: Prv_verizon

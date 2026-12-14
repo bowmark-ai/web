@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: bc0d2cd0d20321b796f2a0f9d81b658b4580a0028ca42f1e75c8a6aa9ee15e87
-// 104 capabilities, 1167 providers, 7369 typed functions, 20 refused.
+// Manifest version: 145bb422484c616fa15ad0c680acf3883234eac3a93539209436c13bc5f2638b
+// 104 capabilities, 1169 providers, 7379 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -44,7 +44,13 @@
  * none marked default throws a caller-fixable `ConnectionAmbiguous` error listing
  * them. */
 interface ConnectionOption {
-  connection: string;
+  connection?: string;
+  /** How hard this call may pace the account it acts as. Default "safe". */
+  pacing?: "safe" | "fast" | "off";
+  /** An opaque id for the site account this call acts as when no connection names it
+   * (a caller holding its users' sessions itself): pacing is kept per account. A hash
+   * of your user's id, never the id: 1-48 of a-z, 0-9 and ._- */
+  account?: string;
 }
 
 /** `login()`'s one argument. Plain string values — this client's transport lifts
@@ -10479,7 +10485,8 @@ interface SearchHotelsArgs {
   adults?: number;
   rooms?: number;
   currency?: string;
-  limit?: number;
+  limit?: number; // 1-50, default 20
+  after?: string; // coverage.nextCursor of an earlier answer with the same city, dates, adults, rooms and currency: the next hotels, none already served
 }
 
 interface AgodaHotel {
@@ -10500,6 +10507,15 @@ interface AgodaHotel {
   pricePerNightInclusive: number | null;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Agoda hotel search — live hotel rates (cheapest room per night), star rating and review
    * score for a city and dates; strong Asia-Pacific inventory.
@@ -10513,9 +10529,12 @@ interface AgodaHotel {
 
     /**
      * Search Agoda hotels in a city for check-in/check-out dates; returns live cheapest-room rates
-     * per night, star rating, review score and location.
+     * per night, star rating, review score and location, in Agoda's own ranking. `totalHotels` is
+     * Agoda's count for the city; the answer carries `coverage`, and passing `coverage.nextCursor`
+     * back as `after` with the same search reads the next `limit` hotels (never one already
+     * served), null at the end.
      */
-    searchHotels(args: SearchHotelsArgs): Promise<{ cityId: number; totalHotels: number | null; hotels: AgodaHotel[] }>;
+    searchHotels(args: SearchHotelsArgs): Promise<{ cityId: number; totalHotels: number | null; hotels: AgodaHotel[]; coverage: ListCoverage /* how much of the city list the walk has read: available is the Agoda count; Agoda reshuffles its ranking between asks, so a walk that reaches the end having served fewer than that says source-cap, and one past 400 hotels (or with no count) never claims complete: its stopReason says Agoda states no reliable total */ }>;
   }
 }
 
@@ -33661,6 +33680,26 @@ interface CensusGeoArgs {
   geoId: string;
 }
 
+interface CensusGeography {
+  name: string | null;
+  geoid: string | null;
+}
+
+interface CensusGeographies {
+  state: CensusGeography | null;
+  county: CensusGeography | null;
+  tract: CensusGeography | null;
+  block: CensusGeography | null;
+  congressionalDistrict: CensusGeography | null;
+}
+
+interface CensusGeocodeMatch {
+  matchedAddress: string;
+  latitude: number;
+  longitude: number;
+  geographies: CensusGeographies;
+}
+
   /**
    * US Census Bureau data explorer (data.census.gov): search Census data tables, read a table's
    * rows and variables, geography profiles with highlight statistics, related places, the live
@@ -33731,6 +33770,19 @@ interface CensusGeoArgs {
 
     /** Reads the Census Bureau's live population clock: current estimated US and world population. */
     populationClock(): Promise<{ us: number | null; world: number | null }>;
+
+    /**
+     * Geocodes a US street address with the Census Geocoder and returns its coordinates plus the
+     * Census geographies it lies in: state, county, tract, block and congressional district, each
+     * with its GEOID. Null when nothing matched.
+     */
+    geocodeAddress(args: string | {address: string}): Promise<CensusGeocodeMatch | null>;
+
+    /**
+     * Returns the US Census geographies (state, county, tract, block, congressional district) at a
+     * latitude and longitude.
+     */
+    geographiesAtPoint(args: {latitude: number, longitude: number}): Promise<CensusGeographies>;
 
     /** Reads census.gov's navigation menu: topic and data sections with their links. */
     siteMenu(): Promise<CensusMenuSection[]>;
@@ -51153,6 +51205,7 @@ interface DoordashSearchArgs {
   lat?: number;
   lng?: number; // coordinates instead of address (both)
   limit?: number; // default 10, clamped to [1, 30]
+  after?: string; // coverage.nextCursor of an earlier answer for the same query and address, unchanged
 }
 
 interface DoordashSearchResult {
@@ -51296,7 +51349,13 @@ interface DoordashRetailSearch {
      * `address` ("San Francisco, CA", a ZIP or a street address) for stores delivering THERE: a
      * query ending in a city/state ("pad thai austin tx") or ZIP ("tacos 78704") is read the same
      * way. An unscoped pool search is refused rather than answered for Bowmark's own exit; the
-     * caller's Buddy browser may answer from its own location. Read-only.
+     * caller's Buddy browser may answer from its own location. The array also carries `coverage`
+     * (how many stores came back and why it stopped; DoorDash states no total): an address-scoped
+     * search pages DoorDash's own feed, so pass `rows.coverage?.nextCursor` back as `after`, with
+     * the same query and address, for the next stores, none repeated; null at the feed's end. A
+     * search with no delivery place reads one results page, so a short list there is DoorDash's
+     * first screen and has no cursor. `coverage` does not survive `JSON.stringify(rows)`, so read
+     * it before returning the rows. Read-only.
      */
     search(args: DoordashSearchArgs): Promise<DoordashSearchResult[]>;
 
@@ -56161,10 +56220,14 @@ interface EtsyShippingEstimate {
      * currency, quantity available, tags and the listing's own etsy.com URL. `limit` caps the row
      * count (default 10, Etsy's own ceiling 100 when a key is held). Takes a key optionally: with
      * one (yours, on `x-bowmark-vendor-key-etsy`) it calls Etsy's documented Open API v3; with
-     * none it reads www.etsy.com's own search page instead, which carries a quantity of `null` and
-     * no tags.
+     * none it reads www.etsy.com's own search pages instead, which carry a quantity of `null` and
+     * no tags (a keyless answer reads at most 4 pages of 8 rows). The array also carries
+     * `coverage` (how many came back, Etsy's own count of matching listings as `available`, and
+     * why it stopped): pass `rows.coverage?.nextCursor` back as `after`, with the same `query`,
+     * for the next rows, never one already returned; null at the end. `coverage` does not survive
+     * `JSON.stringify(rows)`, so read it before returning the rows.
      */
-    search(args: string | {query: string, limit?: number}): Promise<etsyListing[]>;
+    search(args: string | {query: string, limit?: number, after?: string /* `coverage.nextCursor` of an earlier answer for the same query, unchanged */}): Promise<etsyListing[]>;
 
     /**
      * One Etsy listing by its id or etsy.com/listing URL — title, description, price, currency,
@@ -76584,11 +76647,12 @@ interface HiltonReservation {
     listCreditCards(): Promise<HiltonCreditCard[]>;
 
     /**
-     * Reads one Hilton-family hotel by ctyhocn or hilton.com slug from its own page (no browser):
-     * brand, description, address, coordinates, phone, email, check-in/out times, TripAdvisor
-     * rating, alert banners, grouped amenities, pets/parking/other policies, restaurants, images
-     * and every room type (code, name, features, max occupancy, images). No dates or prices: those
-     * are getRoomRates.
+     * Reads one Hilton-family hotel by ctyhocn or hilton.com slug from its own page (browserless;
+     * read from inside a browser Hilton trusts only when Hilton refuses that page): brand,
+     * description, address, coordinates, phone, email, check-in/out times, TripAdvisor rating,
+     * alert banners, grouped amenities, pets/parking/other policies, restaurants, images and every
+     * room type (code, name, features, max occupancy, images). No dates or prices: those are
+     * getRoomRates.
      */
     getHotel(args: HiltonGetHotelArgs): Promise<HiltonHotel>;
 
@@ -93918,14 +93982,7 @@ interface LinkedinMemberPostList {
   posts: LinkedinPost[];
   readAs: "anonymous" | "signed-in";
   warnings: string[];
-}
-
-interface LinkedinPeopleSearchCandidate {
-  id: string; // The profile slug, what getProfile takes
-  url: string;
-  name: string;
-  location: string | null;
-  snippet: string | null; // The card employers-and-schools line as LinkedIn writes it
+  coverage: ListCoverage; // how much of the member's post list `posts` is: a short signed-out read is `source-cap` (LinkedIn's public page shows only the latest posts); `nextCursor`, pass back as `after`, reads on in the signed-in feed when the caller has a LinkedIn sign-in; null at the end of the feed
 }
 
 interface ListCoverage {
@@ -93935,6 +93992,14 @@ interface ListCoverage {
   partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
   stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
   nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+interface LinkedinPeopleSearchCandidate {
+  id: string; // The profile slug, what getProfile takes
+  url: string;
+  name: string;
+  location: string | null;
+  snippet: string | null; // The card employers-and-schools line as LinkedIn writes it
 }
 
   /**
@@ -94048,12 +94113,16 @@ interface ListCoverage {
     /**
      * Lists a member's own recent posts and reposts, with each post's text, publication time and
      * URL. Takes a profile URL or slug, or `{ profile, count }` to request up to 100 posts. The
-     * result includes `readAs` (`anonymous` or `signed-in`) and warnings when LinkedIn returns
-     * fewer posts than requested. Anonymous reads use the public profile sample; when that page is
-     * walled and the caller has a live LinkedIn sign-in, the provider reads and pages the member's
-     * own updates endpoint instead. Pulse long-form articles are excluded; see `getArticle`.
+     * result includes `readAs` (`anonymous` or `signed-in`), `coverage` and warnings when LinkedIn
+     * returns fewer posts than requested. A short signed-out read is LinkedIn's cap on the public
+     * page (`coverage.stopReason` `source-cap`); with a LinkedIn sign-in, pass
+     * `coverage.nextCursor` back as `after` (same member) to read on in the signed-in feed, with
+     * no post repeated; null at the end. Anonymous reads use the public profile sample; when that
+     * page is walled and the caller has a live LinkedIn sign-in, the provider reads and pages the
+     * member's own updates endpoint instead. Pulse long-form articles are excluded; see
+     * `getArticle`.
      */
-    listMemberPosts(profileUrlOrSlug: string | {profile: string, count?: number}): Promise<LinkedinMemberPostList>;
+    listMemberPosts(profileUrlOrSlug: string | {profile: string, count?: number, after?: string /* `coverage.nextCursor` from the previous answer for the same member, passed back unchanged; needs a LinkedIn sign-in from the caller */}): Promise<LinkedinMemberPostList>;
 
     /**
      * Reads one job posting in full from its URL — title, employer, location, the whole
@@ -109005,6 +109074,50 @@ interface NintendoRewardsBalance {
      * sign-in.
      */
     getMyNintendoRewardsBalance(opts?: ConnectionOption): Promise<NintendoRewardsBalance>;
+  }
+}
+
+declare namespace BowmarkProvider_noaa_gov {
+  // ── NOAA — the unit's own declarations, verbatim ──
+interface noaaNewsReleaseSummary {
+  title: string;
+  url: string;
+  slug: string;
+  publishedAt: string | null; // ISO 8601
+  focusAreas: string[];
+}
+
+interface noaaNewsReleasePage {
+  page: number;
+  releases: noaaNewsReleaseSummary[];
+}
+
+interface noaaNewsRelease {
+  title: string;
+  url: string;
+  slug: string;
+  subtitle: string | null;
+  publishedAt: string | null;
+  paragraphs: string[];
+  text: string; // the paragraphs joined by blank lines
+}
+
+  /**
+   * NOAA's own news releases (noaa.gov): list the newest, page back through them, and read one
+   * in full.
+   */
+  interface Unit {
+    /**
+     * List NOAA's news releases newest first — title, url, date and focus areas — ten per page,
+     * paged with `page` (0 is the newest).
+     */
+    listNewsReleases(args?: {page?: number}): Promise<noaaNewsReleasePage>;
+
+    /**
+     * Read one NOAA news release in full — title, subtitle, date and body paragraphs — from a url
+     * that listNewsReleases returned.
+     */
+    getNewsRelease(args: {url: string}): Promise<noaaNewsRelease>;
   }
 }
 
@@ -160579,6 +160692,115 @@ interface VagaroCategoryList {
   }
 }
 
+declare namespace BowmarkProvider_variety {
+  // ── Variety — the unit's own declarations, verbatim ──
+interface VarietyAuthor {
+  name: string;
+  slug: string; // The slug in variety.com/author/<slug>/.
+  url: string;
+}
+
+interface VarietyArticleSummary {
+  id: number; // The numeric id the article URL ends in.
+  title: string;
+  url: string;
+  excerpt: string | null;
+  author: VarietyAuthor | null;
+  vertical: string | null; // Film, TV, Music, Biz, Gaming...
+  category: string | null; // Reviews, Box Office, Awards... (News when it has no narrower one).
+  publishedAt: string; // Site-local time, no offset: 2026-12-13T07:57:55.
+  modifiedAt: string | null;
+}
+
+interface VarietyArticle {
+  id: number; // The numeric id the article URL ends in.
+  title: string;
+  url: string;
+  excerpt: string | null;
+  author: VarietyAuthor | null;
+  vertical: string | null; // Film, TV, Music, Biz, Gaming...
+  category: string | null; // Reviews, Box Office, Awards... (News when it has no narrower one).
+  publishedAt: string; // Site-local time, no offset: 2026-12-13T07:57:55.
+  modifiedAt: string | null;
+  text: string; // The full article as plain text, paragraphs separated by a blank line.
+  tags: string[];
+  imageUrl: string | null;
+}
+
+interface VarietyArticlePage {
+  items: VarietyArticleSummary[];
+  page: number;
+  coverage: ListCoverage; // How much of the list this page is. Pass coverage.nextCursor back as `after` for the next page; null at the end.
+  hasMore: boolean; // True when the page came back full, so page + 1 may hold more (it is empty when this was the last).
+}
+
+interface VarietySearchArticlesArgs {
+  query: string;
+  page?: number; // 1-based; default 1.
+  after?: string; // coverage.nextCursor from the previous answer, passed back unchanged; null there means the end.
+  limit?: number; // 1 to 50; default 20.
+}
+
+interface VarietyListLatestArticlesArgs {
+  vertical?: string; // A vertical slug: "film", "tv", "music", "gaming", "biz", "legit"...
+  category?: string; // A category slug: "news", "reviews", "columns", "people-news"...
+  page?: number; // 1-based; default 1.
+  after?: string; // coverage.nextCursor from the previous answer, passed back unchanged; null there means the end.
+  limit?: number; // 1 to 50; default 20.
+}
+
+interface VarietyListReviewsArgs {
+  vertical?: string; // Narrow to one kind: "film", "tv", "music", "legit".
+  page?: number; // 1-based; default 1.
+  after?: string; // coverage.nextCursor from the previous answer, passed back unchanged; null there means the end.
+  limit?: number; // 1 to 50; default 20.
+}
+
+interface VarietyGetArticleArgs {
+  url: string; // A variety.com article URL (or its numeric id).
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * Variety, the entertainment trade paper: search and read film, TV, music and gaming news and
+   * reviews, awards predictions, ranked lists, the Variety500 and newsletters. Everything
+   * readable works logged out.
+   */
+  interface Unit {
+    /**
+     * Search variety.com for a query and return matching articles (title, URL, excerpt, byline,
+     * vertical, category, publish time), in the site's own relevance order. `page` reads deeper.
+     */
+    searchArticles(args: VarietySearchArticlesArgs): Promise<VarietyArticlePage>;
+
+    /**
+     * One Variety article by URL: headline, byline with author slug, vertical and category,
+     * publish and update times, tags, lead image and the full text.
+     */
+    getArticle(args: VarietyGetArticleArgs): Promise<VarietyArticle>;
+
+    /**
+     * The newest Variety articles, optionally scoped to one vertical (film, tv, music, gaming,
+     * biz, legit...) and/or category (news, reviews, columns, people-news). Newest first.
+     */
+    listLatestArticles(args?: VarietyListLatestArticlesArgs): Promise<VarietyArticlePage>;
+
+    /**
+     * The latest Variety reviews (film, TV, music, theater) newest first, with title, critic,
+     * excerpt, URL and time. `vertical` narrows to one kind.
+     */
+    listReviews(args?: VarietyListReviewsArgs): Promise<VarietyArticlePage>;
+  }
+}
+
 declare namespace BowmarkProvider_vbt {
   // ── VBT Vacations — the unit's own declarations, verbatim ──
 interface VbtTourListing {
@@ -160706,6 +160928,21 @@ interface VerizonPhoneQuery {
   limit?: number; // default 25
 }
 
+interface VerizonDeviceSearch {
+  phones: VerizonPhone[];
+  total: number;
+  coverage: ListCoverage; // `nextCursor` with stopReason `limit` means more rows; pass it back as `after`
+}
+
+interface VerizonDeviceSearchQuery {
+  query?: string; // every word must appear in the name or brand, e.g. "iphone 18"
+  brand?: string; // e.g. "Samsung"
+  maxPrice?: number; // full retail USD
+  limit?: number; // default 25
+  after?: string; // a previous answer's `coverage.nextCursor`
+  category?: "smartphones" | "tablets" | "basic-phones" | "connected-devices" | "prepaid-smartphones"; // default smartphones; connected-devices is watches, hotspots and other gear
+}
+
 interface VerizonPlanTotal {
   planId: string;
   lineCount: number;
@@ -160714,6 +160951,48 @@ interface VerizonPlanTotal {
   regulatoryChargePerLineUsd: number;
   activationFeeUsd: number;
   totalMonthlyUsd: number;
+}
+
+interface VerizonDeviceSku {
+  skuId: string;
+  name: string;
+  color: string | null;
+  storage: string | null;
+  fullRetailPriceUsd: number | null;
+  monthlyPriceUsd: number | null;
+  monthlyTermMonths: number | null;
+  inStock: boolean;
+}
+
+interface VerizonDevice {
+  productId: string;
+  name: string;
+  brand: string;
+  category: string | null;
+  operatingSystem: string | null;
+  url: string;
+  description: string | null;
+  image: string | null;
+  rating: number | null;
+  reviewCount: number;
+  promotions: string[];
+  colors: string[];
+  skus: VerizonDeviceSku[];
+  specifications: Record<string, Record<string, string>>;
+}
+
+interface VerizonDeviceQuery {
+  slug?: string; // e.g. "apple-iphone-17"
+  url?: string;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -160728,6 +161007,19 @@ interface VerizonPlanTotal {
      * all (limit defaults to 25).
      */
     searchPhones(options?: VerizonPhoneQuery): Promise<VerizonPhoneSearch>;
+
+    /**
+     * Search any Verizon device catalog by category (smartphones, tablets, basic-phones,
+     * connected-devices for watches and hotspots, prepaid-smartphones) with prices, promos, colors
+     * and stock; slugs feed getDevice.
+     */
+    searchDevices(options?: VerizonDeviceSearchQuery): Promise<VerizonDeviceSearch>;
+
+    /**
+     * Read one Verizon device page by slug or URL from searchPhones: every color and storage SKU
+     * with full retail and monthly price and stock, current promos, specs, rating and description.
+     */
+    getDevice(device: VerizonDeviceQuery): Promise<VerizonDevice>;
   }
 }
 
@@ -171370,7 +171662,7 @@ interface YelpReviewsArgs {
   sort?: "relevance" | "newest" | "oldest" | "highest" | "lowest" | "elites";
   stars?: number[]; // only these star ratings, e.g. [1, 2]
   query?: string; // Yelp's own "search reviews" box
-  after?: string; // nextCursor from the previous page
+  after?: string; // coverage.nextCursor (same as nextCursor) from the previous page of the SAME business, sort, stars and query
   limit?: number; // per page, default 10, clamped to [1, 50]
 }
 
@@ -171380,6 +171672,7 @@ interface YelpReviewPage {
   countsByRating: { 1: number; 2: number; 3: number; 4: number; 5: number } | null;
   reviews: { id: string; rating: number | null; text: string; language: string | null; date: string | null /* business-local ISO time */; author: { id: string | null; name: string | null; location: string | null; reviewCount: number | null; friendCount: number | null; photoCount: number | null; eliteYear: string | null }; photos: { url: string; caption: string | null }[]; reactions: { type: string; count: number }[] /* HELPFUL, THANKS, LOVE_THIS, OH_NO */; ownerReply: string | null }[];
   nextCursor: string | null; // pass as after; null on the last page
+  coverage: ListCoverage; // how much of the filtered review list this page is: `available` is Yelp's own count for these filters, `nextCursor` (the same cursor, pass back as `after`) while Yelp has more, `complete` on the last page
 }
 
 // getMessages: the signed-in caller's own Yelp inbox
@@ -171522,8 +171815,10 @@ interface YelpReviewPosted {
      * Lists a business's reviews a page at a time through Yelp's own review feed, with its sorts
      * (relevance, newest, oldest, highest, lowest, elites), a star filter and its
      * search-within-reviews box: each review's text, rating, date, photos, reactions, owner reply
-     * and the reviewer's name, location, counts and Elite year. Page on with nextCursor.
-     * Read-only.
+     * and the reviewer's name, location, counts and Elite year. One call reads one page of `limit`
+     * reviews (at most 50); `coverage` says how much of the filtered list it is (Yelp's own count
+     * as `available`), and `coverage.nextCursor` passed back as `after`, with the same business,
+     * sort, stars and query, reads on; null at the end. Read-only.
      */
     getReviews(args: YelpReviewsArgs): Promise<YelpReviewPage>;
 
@@ -649706,6 +650001,7 @@ interface BowmarkProviders {
   nicholashumphreys: BowmarkProvider_nicholashumphreys.Unit;
   nike: BowmarkProvider_nike.Unit;
   nintendo: BowmarkProvider_nintendo.Unit;
+  noaa_gov: BowmarkProvider_noaa_gov.Unit;
   nops: BowmarkProvider_nops.Unit;
   nordstrom: BowmarkProvider_nordstrom.Unit;
   notion: BowmarkProvider_notion.Unit;
@@ -650072,6 +650368,7 @@ interface BowmarkProviders {
   va_gov: BowmarkProvider_va_gov.Unit;
   vacationstogo: BowmarkProvider_vacationstogo.Unit;
   vagaro: BowmarkProvider_vagaro.Unit;
+  variety: BowmarkProvider_variety.Unit;
   vbt: BowmarkProvider_vbt.Unit;
   vercel: BowmarkProvider_vercel.Unit;
   verizon: BowmarkProvider_verizon.Unit;
