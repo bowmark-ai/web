@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 5fd1700a9c3f1db45ff3f9116d0538f8c2d29d3aca0d94bfca2c6d0ec444f73a
-// 7357 checked, 20 unchecked.
+// Manifest version: ed2e3076d7c827fd170269cb3f06c809d3c825f7c8006002140ce15de0059658
+// 7361 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "5fd1700a9c3f1db45ff3f9116d0538f8c2d29d3aca0d94bfca2c6d0ec444f73a",
+  "version": "ed2e3076d7c827fd170269cb3f06c809d3c825f7c8006002140ce15de0059658",
   "units": {
     "address_validation": {
       "defs": {
@@ -105795,6 +105795,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -105869,11 +105876,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "topStories": "366e9b4785c823b4",
-        "getItem": "135d220b6d37743c",
-        "search": "f91d6f7ec0fd782a",
-        "searchComments": "2d126d6b5ac594c6",
-        "getThread": "b6556ac63db9603b"
+        "topStories": "e968f8fdc1dd2c3f",
+        "getItem": "c343def701c238d0",
+        "search": "5cf2ec650e1a41ea",
+        "searchComments": "7bde0a0709628f5e",
+        "getThread": "14169c83f2512a43"
       }
     },
     "providers.hamptonwaterwine": {
@@ -197688,6 +197695,95 @@ export const VALIDATORS: ValidatorTable = {
         "getLocation": "b2d18ac77d398eb8",
         "listNews": "4b4273feb3245ac2",
         "getPage": "76966be291b44405"
+      }
+    },
+    "providers.sfgate": {
+      "defs": {
+        "GetArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "GetLatestNewsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "feed",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "local"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "ap"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListSectionArticlesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "section",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetArticleArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getLatestNews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetLatestNewsArgs"
+            },
+            "optional": true
+          }
+        ],
+        "listSections": [],
+        "listSectionArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListSectionArticlesArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getArticle": "f2e70a5f9f83f4bd",
+        "getLatestNews": "d09e29d6791203df",
+        "listSections": "32dc55ab8350a473",
+        "listSectionArticles": "6f618e2b92bd5bfa"
       }
     },
     "providers.shein": {

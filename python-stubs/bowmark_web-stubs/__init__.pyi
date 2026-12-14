@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 5fd1700a9c3f1db45ff3f9116d0538f8c2d29d3aca0d94bfca2c6d0ec444f73a
-# 104 capabilities, 1172 providers, 7357 typed functions, 20 refused.
+# Manifest version: ed2e3076d7c827fd170269cb3f06c809d3c825f7c8006002140ce15de0059658
+# 104 capabilities, 1173 providers, 7361 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -48905,6 +48905,7 @@ class Prv_ha_confirmSignup_return_u3_Out(TypedDict):
 class Prv_hackernews_HackerNewsTopStoriesArgs_In(TypedDict):
     list: NotRequired[Literal["top"] | Literal["new"] | Literal["best"] | Literal["ask"] | Literal["show"] | Literal["job"]]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_hackernews_HackerNewsItem_Out(TypedDict):
     id: float
@@ -89475,6 +89476,53 @@ class Prv_sf_courts_ca_gov_SfCourtPage_Out(TypedDict):
 class Prv_sf_courts_ca_gov_SfCourtPage_Out_links_item_Out(TypedDict):
     text: str
     url: str
+
+class Prv_sfgate_GetArticleArgs_In(TypedDict):
+    url: str
+
+class Prv_sfgate_sfgateArticle_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    section: NotRequired[str]
+    description: NotRequired[str]
+    authors: list[Prv_sfgate_sfgateAuthor_Out]
+    published: NotRequired[str]
+    modified: NotRequired[str]
+    image: NotRequired[str]
+    free: bool
+    body: str
+
+class Prv_sfgate_sfgateAuthor_Out(TypedDict):
+    name: str
+    title: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_sfgate_GetLatestNewsArgs_In(TypedDict):
+    feed: NotRequired[Literal["local"] | Literal["ap"]]
+
+class Prv_sfgate_sfgateNewsItem_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    published: NotRequired[str]
+    keywords: list[str]
+    image: NotRequired[str]
+
+class Prv_sfgate_sfgateSection_Out(TypedDict):
+    name: str
+    path: str
+    url: str
+    parent: NotRequired[str]
+
+class Prv_sfgate_ListSectionArticlesArgs_In(TypedDict):
+    section: str
+
+class Prv_sfgate_sfgateSectionStory_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    summary: NotRequired[str]
 
 class Prv_shein_sheinCategory_Out(TypedDict):
     id: str
@@ -141426,11 +141474,18 @@ class Prv_hackernews(Protocol):
     """
 
     async def topStories(self, args: Prv_hackernews_HackerNewsTopStoriesArgs_In | None = None, /) -> list[Prv_hackernews_HackerNewsItem_Out]:
-        """The stories on the Hacker News front page right now, in rank order — title, link,
-        points, author, comment count and the HN discussion url. `list` picks top (default),
-        new, best, ask, show or job; `limit` is 1-30, default 10. For list top, `kids` comes
-        back empty (the bodies come from HN's search index, which has no reply ids); call
-        getItem(id) for a story's reply ids. Example: topStories({ limit: 5 }).
+        """The stories on a Hacker News list right now, in rank order — title, link, points,
+        author, comment count and the HN discussion url. `list` picks top (default, the front
+        page and below it), new, best, ask, show or job; `limit` is 1-30 per answer, default 10.
+        The array carries `coverage`: `available` is how many stories the list holds (500 for
+        top, new and best). Pass `coverage.nextCursor` back as `after` (same `list`) to read on
+        until it is null (`complete`). HN re-ranks its lists by the minute, so each page reads
+        the highest-ranked stories this walk has not served yet: nothing repeats, and a story
+        that moved up since the last page comes first on the next. A story HN fails to serve is
+        asked for once more on the next page, then the walk ends `source-failed`, never
+        `complete`. For list top, `kids` comes back empty on the first page (those bodies come
+        from HN's search index, which has no reply ids); call getItem(id) for a story's reply
+        ids. Example: topStories({ limit: 5 }).
         """
 
     async def getItem(self, id: float, /) -> Prv_hackernews_HackerNewsItem_Out:
@@ -160994,6 +161049,31 @@ class Prv_sf_courts_ca_gov(Protocol):
         links. Takes a path (from searchSite) or full URL.
         """
 
+class Prv_sfgate(Protocol):
+    """SFGATE, the free San Francisco Bay Area news site: search and read stories, section
+    fronts, latest news.
+    """
+
+    async def getArticle(self, args: Prv_sfgate_GetArticleArgs_In, /) -> Prv_sfgate_sfgateArticle_Out:
+        """Reads one SFGATE story by URL — headline, byline(s), publish and update times, section,
+        lead image and the full article text — from the page's NewsArticle ld+json.
+        """
+
+    async def getLatestNews(self, args: Prv_sfgate_GetLatestNewsArgs_In | None = None, /) -> list[Prv_sfgate_sfgateNewsItem_Out]:
+        """Lists SFGATE's newest stories (local reporting, or the AP wire) from its Google News
+        sitemaps — title, URL, publish time, keywords and image, newest first.
+        """
+
+    async def listSections(self, /) -> list[Prv_sfgate_sfgateSection_Out]:
+        """Lists SFGATE's section fronts from the site's own navigation — News, Sports, Food +
+        Drink, Travel and their sub-sections — with the path to pass to listSectionArticles.
+        """
+
+    async def listSectionArticles(self, args: Prv_sfgate_ListSectionArticlesArgs_In, /) -> list[Prv_sfgate_sfgateSectionStory_Out]:
+        """Lists the stories on one SFGATE section front (e.g. /bayarea/, /giants/, /food/) —
+        headline, URL and dek, in the order the page shows them.
+        """
+
 class Prv_shein(Protocol):
     """Shein — search, categories and products read past its risk wall with a home-warmed
     browser; the bag, wishlist and orders as the signed-in caller.
@@ -174997,6 +175077,7 @@ class BowmarkProviders(Protocol):
     setmore: Prv_setmore
     sevenrooms: Prv_sevenrooms
     sf_courts_ca_gov: Prv_sf_courts_ca_gov
+    sfgate: Prv_sfgate
     shein: Prv_shein
     shop_app: Prv_shop_app
     shopdisney: Prv_shopdisney

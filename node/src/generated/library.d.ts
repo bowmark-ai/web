@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 5fd1700a9c3f1db45ff3f9116d0538f8c2d29d3aca0d94bfca2c6d0ec444f73a
-// 104 capabilities, 1172 providers, 7385 typed functions, 20 refused.
+// Manifest version: ed2e3076d7c827fd170269cb3f06c809d3c825f7c8006002140ce15de0059658
+// 104 capabilities, 1173 providers, 7389 typed functions, 20 refused.
 // 151,894 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -74582,7 +74582,8 @@ interface HackerNewsSearchCommentsArgs {
 
 interface HackerNewsTopStoriesArgs {
   list?: "top" | "new" | "best" | "ask" | "show" | "job";
-  limit?: number;
+  limit?: number; // At most this many stories per answer (1-30, default 10). The array's `coverage` says how many the list holds.
+  after?: string; // coverage.nextCursor from an earlier topStories answer with the same list: reads the stories that walk has not served yet.
 }
 
 interface HackerNewsGetThreadArgs {
@@ -74598,11 +74599,17 @@ interface HackerNewsGetThreadArgs {
    */
   interface Unit {
     /**
-     * The stories on the Hacker News front page right now, in rank order — title, link, points,
-     * author, comment count and the HN discussion url. `list` picks top (default), new, best, ask,
-     * show or job; `limit` is 1-30, default 10. For list top, `kids` comes back empty (the bodies
-     * come from HN's search index, which has no reply ids); call getItem(id) for a story's reply
-     * ids. Example: topStories({ limit: 5 }).
+     * The stories on a Hacker News list right now, in rank order — title, link, points, author,
+     * comment count and the HN discussion url. `list` picks top (default, the front page and below
+     * it), new, best, ask, show or job; `limit` is 1-30 per answer, default 10. The array carries
+     * `coverage`: `available` is how many stories the list holds (500 for top, new and best). Pass
+     * `coverage.nextCursor` back as `after` (same `list`) to read on until it is null
+     * (`complete`). HN re-ranks its lists by the minute, so each page reads the highest-ranked
+     * stories this walk has not served yet: nothing repeats, and a story that moved up since the
+     * last page comes first on the next. A story HN fails to serve is asked for once more on the
+     * next page, then the walk ends `source-failed`, never `complete`. For list top, `kids` comes
+     * back empty on the first page (those bodies come from HN's search index, which has no reply
+     * ids); call getItem(id) for a story's reply ids. Example: topStories({ limit: 5 }).
      */
     topStories(args?: HackerNewsTopStoriesArgs): Promise<HackerNewsItem[]>;
 
@@ -135499,6 +135506,94 @@ interface SfCourtPage {
      * links. Takes a path (from searchSite) or full URL.
      */
     getPage(path: string): Promise<SfCourtPage>;
+  }
+}
+
+declare namespace BowmarkProvider_sfgate {
+  // ── SFGATE — the unit's own declarations, verbatim ──
+interface sfgateAuthor {
+  name: string;
+  title?: string;
+  url?: string; // The writer's /author/<slug>/ page.
+}
+
+interface sfgateArticle {
+  id: string; // The number at the end of the URL.
+  url: string;
+  title: string;
+  section?: string;
+  description?: string;
+  authors: sfgateAuthor[];
+  published?: string; // ISO 8601
+  modified?: string; // ISO 8601
+  image?: string;
+  free: boolean; // false when the story sits behind a paywall
+  body: string; // The full article text
+}
+
+interface sfgateNewsItem {
+  id: string;
+  url: string;
+  title: string;
+  published?: string; // ISO 8601, Pacific time
+  keywords: string[];
+  image?: string;
+}
+
+interface sfgateSection {
+  name: string;
+  path: string; // Pass to listSectionArticles
+  url: string;
+  parent?: string;
+}
+
+interface sfgateSectionStory {
+  id: string;
+  url: string;
+  title: string;
+  summary?: string;
+}
+
+interface GetArticleArgs {
+  url: string;
+}
+
+interface GetLatestNewsArgs {
+  feed?: "local" | "ap"; // local = SFGATE reporting (default); ap = AP wire
+}
+
+interface ListSectionArticlesArgs {
+  section: string; // a path from listSections
+}
+
+  /**
+   * SFGATE, the free San Francisco Bay Area news site: search and read stories, section fronts,
+   * latest news.
+   */
+  interface Unit {
+    /**
+     * Reads one SFGATE story by URL — headline, byline(s), publish and update times, section, lead
+     * image and the full article text — from the page's NewsArticle ld+json.
+     */
+    getArticle(args: GetArticleArgs): Promise<sfgateArticle>;
+
+    /**
+     * Lists SFGATE's newest stories (local reporting, or the AP wire) from its Google News
+     * sitemaps — title, URL, publish time, keywords and image, newest first.
+     */
+    getLatestNews(args?: GetLatestNewsArgs): Promise<sfgateNewsItem[]>;
+
+    /**
+     * Lists SFGATE's section fronts from the site's own navigation — News, Sports, Food + Drink,
+     * Travel and their sub-sections — with the path to pass to listSectionArticles.
+     */
+    listSections(): Promise<sfgateSection[]>;
+
+    /**
+     * Lists the stories on one SFGATE section front (e.g. /bayarea/, /giants/, /food/) — headline,
+     * URL and dek, in the order the page shows them.
+     */
+    listSectionArticles(args: ListSectionArticlesArgs): Promise<sfgateSectionStory[]>;
   }
 }
 
@@ -650536,6 +650631,7 @@ interface BowmarkProviders {
   setmore: BowmarkProvider_setmore.Unit;
   sevenrooms: BowmarkProvider_sevenrooms.Unit;
   sf_courts_ca_gov: BowmarkProvider_sf_courts_ca_gov.Unit;
+  sfgate: BowmarkProvider_sfgate.Unit;
   shein: BowmarkProvider_shein.Unit;
   shop_app: BowmarkProvider_shop_app.Unit;
   shopdisney: BowmarkProvider_shopdisney.Unit;
