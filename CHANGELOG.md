@@ -7,6 +7,229 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.106.0 (2026-12-14)
+
+**Websites**
+
+- +38 websites, +216 functions, -155 websites, -1,219 functions. 168,243 websites and 1,742,917 functions in all.
+
+Added:
+
+- 33 websites, functions not listed yet:
+  - aarong.com
+  - baen.com
+  - baileysonline.com
+  - doverpublications.com
+  - ekaza.com.br
+  - gesthet.com
+  - hacku.com
+  - hiind.net
+  - jbierman.me
+  - joyreactor.com
+  - lameesoftware.com
+  - laszlo.com.br
+  - latina.fr
+  - leggott.ac.uk
+  - lively.com
+  - lovesac.com
+  - mereka.io
+  - mysterium.mx
+  - numberbarn.com
+  - pannet.com.br
+  - pescaboutique.com
+  - revue-technique-auto.fr
+  - soichat.com
+  - startupbase.io
+  - stilvibrant.com
+  - svestonwatches.com
+  - tino.vn
+  - totalfishing.ro
+  - universaldo.com
+  - vaude.com
+  - venchi.com
+  - woodenfloorsuk.com
+  - yoplait.com
+- 2 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - berzerk.com.br
+  - theory11.com
+- geminfo.app: `create_my_appointment`, `create_my_news_post`, `get_account_appointments`, `get_account_booking`, `get_account_campaign`, `get_account_custom_page`, `get_account_messages`, `get_business_details`, `get_document_text`, `get_events`, `get_firmenbuch`, `get_my_ai_analytics`, `get_news`, `get_polls`, `get_portal_info`, `get_region_overview`, `get_weather`, `list_my_accounts`, `list_my_inquiries_and_bookings`, `prepare_appointment_request`, `prepare_contact_inquiry`, `prepare_issue_report`, `prepare_timeslot_booking`, `query_poi_route`, `search_businesses`, `search_regions`, `update_my_opening_hours`, `update_my_profile_info`
+- cvs.com: `findStores`
+- mentalmens.com: `testcheckoutmcp20250101`
+
+Changed:
+
+- g2.com: added `getDiscussion`
+- americanexpress.com: added `getHelpArticle`, `getSavingsRates`, `searchHelpArticles`
+- pixabay.com: added `listMyCollections`
+- merriam-webster.com: added `listRecentLookups`
+- theatlantic.com: added `updateAccount`
+- killrockstars.com: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- happymetal.co: removed `build_cart_link`, `checkout_session`, `get_product`, `search_products`, `shop_info`
+
+Removed:
+
+- 67 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - akkogear.eu
+  - amscope.com
+  - bagrustore.com
+  - banaanieyewear.fi
+  - baseblu.com
+  - bohomoon.com
+  - bushiroad-store.com
+  - candyretailer.com
+  - chandranipearls.in
+  - clothesmentor.com
+  - crepdogcrew.com
+  - dailywatch.com
+  - dbjourney.com
+  - dedoles.cz
+  - digitek.net.in
+  - dishapublication.com
+  - dripteam.net
+  - ecasiocentre.pk
+  - enginediy.com
+  - eullair.com
+  - even-realities.com
+  - everstylish.com
+  - evorabody.com
+  - fairindigo.com
+  - festinachile.cl
+  - giga.rs
+  - haby.com.co
+  - haggertysmusic.com
+  - helloseen.com
+  - hobbii.nl
+  - kingice.com
+  - kisaansay.com
+  - label-s4u.com
+  - lieblingsgarn.de
+  - liliorigin.com
+  - lilyandfox.co.uk
+  - limitedsupply.co.za
+  - longchamp.co.id
+  - ma-vie.ma
+  - madebymutant.com
+  - magicatwillis.co.nz
+  - makotojdm.com
+  - mouldkingcorp.com
+  - muk-luks.com
+  - namestories.com
+  - olivekollection.com
+  - personalchic.com
+  - pieces-et-monnaies.com
+  - planbee.com
+  - plastmodel.de
+  - pomegranate.com
+  - rerajewels.com
+  - ringkestore.com
+  - riveraspain.com
+  - rpmpb.com
+  - rudyproject.com
+  - sato-res.com
+  - schott-store.com
+  - sculptstore.co.za
+  - therapetmd.com
+  - ulanzi.com
+  - vxe.com
+  - wearwellow.com
+  - wecarepharma.mx
+  - weddingshoppeinc.com
+  - weinspirits.com
+  - wellington-of-bilmore.de
+- 60 websites, functions not listed yet:
+  - 1804books.com
+  - annavera.it
+  - bavariatrachten.com
+  - belffin.com
+  - bonjoutbeauty.com
+  - bookexpress.nz
+  - broken-society.com
+  - byinsomnia.com
+  - caterpillarcr.com
+  - celeste.com.pk
+  - chanak.co
+  - chandramaniherbal.com
+  - cityjeans.com
+  - comfitunderwear.nl
+  - conecty.com
+  - cooemyprm.com
+  - countrylifefoods.ca
+  - diversity.pk
+  - doctortowels.com
+  - dolce-oro.store
+  - donnea-milano.com
+  - everflowbidets.com
+  - extend.ai
+  - farmranchstore.com
+  - formulaclo.com
+  - goldenhomeoh.com
+  - groundcover.co.za
+  - growathleisure.com
+  - grytt.in
+  - hinatasoft.com
+  - hobbii.co.uk
+  - incontinenceproducts.com.au
+  - leonisa.mx
+  - leonisa.pe
+  - lovau.com
+  - malachypartsplus.com
+  - mbito.app
+  - mitec.ci
+  - modlite.com
+  - mymomandme.co.za
+  - nordicsocks.com
+  - owenyoung.com
+  - pazhassigarden.in
+  - pazrodriguez.com
+  - pressadvantage.com
+  - runeworkscomics.com
+  - schrittmacher-shop.com
+  - scommerce-mage.com
+  - shyanne.com
+  - susies.co
+  - zagroo.store
+  - zaibehoor.com
+  - zaidattarwale.com
+  - zairahmr.com
+  - zapateriaguido.com
+  - zapatoferoz.es
+  - zapatosdebaileflamenco.com
+  - zarkan.co
+  - zarposhcollection.com
+  - zarukee.com
+- 15 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - archerandolive.com
+  - atlbrick.com
+  - clockfacemodular.com
+  - dagobertindustrie.com
+  - decoratingcentreonline.co.uk
+  - grimms.eu
+  - hadara.biz
+  - hafsaad.com
+  - helloadorn.com
+  - joseluisjoyerias.com
+  - kabegamiyahonpo.com
+  - manicpanic.com
+  - progressjj.co.uk
+  - skunkshobbies.com
+  - spadepot.com
+- 11 websites, each with `search_shop_policies_and_faqs`:
+  - choicestores.ie
+  - curvelinemiddlesbrough.com
+  - honeyflow.com
+  - kilgourmd.com
+  - maeroseboutique.com
+  - nikura.com
+  - ohyeahparty.com
+  - ornatejewels.com
+  - picsilsport.com
+  - shopshowroom.com
+  - wittner.com.au
+- csedweek.org: `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`
+- suportbicicleta.ro: `search_products`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.105.0 (2026-12-13)
 
 **Websites**
