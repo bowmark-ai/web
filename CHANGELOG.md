@@ -7,6 +7,170 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.107.0 (2026-12-14)
+
+**Websites**
+
+- +19 websites, +54 functions, -120 websites, -378 functions. 168,142 websites and 1,741,380 functions in all.
+
+Added:
+
+- 13 websites, functions not listed yet:
+  - cleancruising.com.au
+  - dekra-arbeit.de
+  - esomar.org
+  - hollywoodbowl.com
+  - instasport.ua
+  - olbra.co.uk
+  - orcarouter.ai
+  - otakuya.jp
+  - panamoz.com
+  - pnevmatike.com
+  - pumpify.co.uk
+  - sabinepilots.com
+  - thefemalecompany.com
+- cluberock.com.br: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- ugcnetenglish.in: `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`
+- galottery.com: `getPastDrawings`, `getWinningNumbers`
+- autotrader.com: `searchListings`
+- amtrak.com: `searchStations`
+- jardinvue.com: `testcheckoutmcp20250101`
+
+Changed:
+
+- t-mobile.com: added `getAccountSummary`
+- parulpackaging.com: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+- havaforum.com: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+
+Removed:
+
+- 90 websites, functions not listed yet:
+  - aallandcreate.com
+  - absolute-teamsport-brugge.be
+  - alnasser.eg
+  - baerenwerke.de
+  - baxxis.com
+  - bibliotekacyfrowa.pl
+  - bond-eye.com
+  - burga.id
+  - chenegear.com
+  - cleanskinclub.com
+  - comfyloves.com
+  - deatschwerks.com
+  - deploydepot.ca
+  - devnaagri.com
+  - diecastsilkroad.com
+  - dionisgmskincare.com
+  - duckhorn.com
+  - ebikeworldsrl.it
+  - ebino-ya.jp
+  - ecomas.cl
+  - eg-aram.com
+  - eiluminat.bg
+  - el-afdale.com
+  - elementaloutfit.com.ar
+  - elenamerayo.com
+  - elephantina.gr
+  - embarouge.in
+  - emeliegypt.com
+  - emilycartermanchester.com
+  - emma-sleep.co.jp
+  - enyamusicglobal.com
+  - erhardt-leimer.com
+  - espanshe.com
+  - fatihediyelik.com
+  - finessepk.online
+  - firehuntertools.com
+  - fishermans.com.br
+  - forhgood.com
+  - gameserverkings.com
+  - gizmania.lv
+  - glizm.com
+  - gooliart.com
+  - gr8sunglasses.com
+  - haseenlibas.pk
+  - haxel.me
+  - hayyaat.pk
+  - her-shop.com
+  - hergom-medical.com
+  - heritagepanjab.com
+  - heyaboutique.com
+  - hitohira-japan.com
+  - iloveboobies.co.za
+  - istitutodelsonno.it
+  - jewelpanda.in
+  - kilicustasi.com
+  - killerjeans.com
+  - m-tac.us
+  - macfactory.in
+  - membersonly.com
+  - paceathletic.com
+  - pspeaches.com
+  - psrsilks.com
+  - ptal.in
+  - ptron.in
+  - puresport.co
+  - quakermarine.com
+  - rialt.online
+  - ricawax.pk
+  - rieker.ca
+  - shopcoolkicks.com
+  - shopmodest.pk
+  - sundanceskishop.com
+  - teznplz.com
+  - thecardiacs.com
+  - thevarsity.com
+  - tonies.com.au
+  - vasterbottenssapa.se
+  - vianney.cr
+  - viaunochile.cl
+  - vibrantbd.com
+  - victorythruvision.com
+  - videogametrader.com
+  - wabiks.com
+  - yassinegrouplb.com
+  - youbarber.com
+  - zaisu-seikatsu.com
+  - zamzamperfumes.com.pk
+  - zorinamast.com
+  - zoroshop.store
+  - zurban.pk
+- 18 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - arc.cc
+  - bellavitaorganic.com
+  - beminimalist.co
+  - bubbleroom.fi
+  - evidentwellness.co
+  - fyidoctors.com
+  - incylence.com
+  - jesuspirit.com
+  - lehighfurniture.com
+  - mtjonline.com
+  - parishiapharma.com
+  - paristextile-official.com
+  - plumgoodness.com
+  - randys.rocks
+  - robinsonsappliances.com.ph
+  - rubyrose.com.co
+  - schmidts.store
+  - tamcopaint.com
+- 5 websites, each with `search_shop_policies_and_faqs`:
+  - andar.com
+  - chelseysmithcosmetics.com
+  - manelli.fr
+  - merchnow.com
+  - profumeriegriffe.com
+- 4 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - armsofeve.com
+  - otakume.com
+  - restoregoshop.ca
+  - wedtree.com
+- wpu.nu: `compare-pages`, `get-category-members`, `get-file`, `get-file-data`, `get-links-here`, `get-page`, `get-page-history`, `get-pages`, `get-recent-changes`, `get-revision`, `get-site-info`, `parse-wikitext`, `search-page`, `search-page-by-prefix`, `smw-list-properties`, `smw-query`, `whoami`
+- ayana.com: `generate_booking_url`, `get_amenities_active`, `get_amenities_detail`, `get_amenities_list`, `get_knowledge`, `get_member_profile`, `post_amenities_add_items`, `post_amenities_confirm`, `post_direct_message_to_ops`
+- modastil.ro: `search_products`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.106.0 (2026-12-14)
 
 **Websites**

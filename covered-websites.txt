@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 168,140 sites, generated 2026-12-14.
+# Every website Bowmark covers: 168,142 sites, generated 2026-12-14.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -52390,7 +52390,6 @@ ayaco.net	ayaco.net	10
 ayadicmedical.com	Ayadic Medical	6
 ayamstore.myshopify.com	AYAM Market	10
 ayana.co.za	AYANA	22
-ayana.com	ayana.com	9
 ayaneo-shop.myshopify.com	AYANEO	10
 ayara-thai.myshopify.com	Ayara Thai	10
 ayara.de	Ayara.de	10
@@ -71306,6 +71305,7 @@ dekoffiewinkel.com	DEKOFFIEWINKEL.COM	11
 dekoliving.com	Deko Living	6
 dekorcompany.com	Dekor Company	22
 dekorfine.com	Dekorfine	22
+dekra-arbeit.de	dekra-arbeit.de	1
 dekrijgermuziek.nl	De Krijger Muziek	6
 dektektile.myshopify.com	DekTek Tile Samples Store	10
 dekxq1-ga.myshopify.com	Mondor	10
@@ -96321,6 +96321,7 @@ instanttechhub.myshopify.com	Instant Tech Hub	8
 instar.com	instar.com	1
 instaservice.com	instaservice.com	18
 instashop.com	instashop.com	35
+instasport.ua	instasport.ua	1
 instastatistics.com	instastatistics.com	3
 instasync.myshopify.com	Instasync - Instagram Feed	8
 instax.co.nz	instax™ Instant Photography	6
@@ -128336,6 +128337,7 @@ pmwoodwind.com	PM Woodwind	6
 pmworld360.com	PMWorld360	6
 pndexam.ru	Pndexam	4
 pneeble.myshopify.com	Pneeble Ceramics	10
+pnevmatike.com	pnevmatike.com	1
 pngate.com	PNGate	6
 pngjewellers.com	PNG Jewellers	24
 pnklts.co	PNKLTS.CO	10
@@ -158784,7 +158786,7 @@ unicutil.ro	unicutil.ro	1
 unidaru.ir	Unidaru	4
 uniden.com	uniden.com	1
 uniekbyannick.myshopify.com	Uniek by Annick	10
-unifclothing.com	UNIF	9
+unifclothing.com	UNIF	22
 unificomms.com	Unifi	6
 unifiedcommunications.com	UnifiedCommunications.com	6
 unifiedcourse.co.uk	Unified Course	6
