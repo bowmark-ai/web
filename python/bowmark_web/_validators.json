@@ -1,5 +1,5 @@
 {
-  "version": "ac302221c403f645c13e61695180639c57f5fddb57f4bad08181394d5c662d31",
+  "version": "6eb9d485aa1d0d6ec4cb4351275fd858bc59ebd77f4af65c31b4214d5ec4f5ff",
   "units": {
     "address_validation": {
       "defs": {
@@ -24916,6 +24916,85 @@
         "viewBillHistory": "e4c9517d15f250a0",
         "viewOrderHistory": "416cad4c93df05c8",
         "getMonthlyBill": "e4b457f397a36da3"
+      }
+    },
+    "providers.attio": {
+      "defs": {
+        "attioSearchHelpArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "attioVersionArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "current",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "loaded",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchHelp": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "attioSearchHelpArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getAgenticOnboardingAvailability": [],
+        "getConnectionHealthcheck": [],
+        "getAppVersionHealthcheck": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "attioVersionArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchHelp": "9202d0d99778d1b8",
+        "getAgenticOnboardingAvailability": "7934803dcbbabc76",
+        "getConnectionHealthcheck": "eee6492228c9eb4a",
+        "getAppVersionHealthcheck": "59ee9d3686d561af"
       }
     },
     "providers.audibel": {
@@ -87298,6 +87377,27 @@
           }
         ],
         "listCategories": [],
+        "getProfile": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getSeller": [
           {
             "name": "args",
@@ -87346,6 +87446,7 @@
         "listSellerGigs": "8e9d59a3bbcfd98c",
         "listSellerPortfolio": "814376ec537f42ef",
         "listCategories": "11d1f9ad2b1d3675",
+        "getProfile": "227d5c847713ea15",
         "getSeller": "919673a2a57d8f35",
         "searchGigs": "4830fccb1507f351",
         "signup": "6d0aca152aad239a",

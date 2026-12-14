@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: ac302221c403f645c13e61695180639c57f5fddb57f4bad08181394d5c662d31
-// 104 capabilities, 1175 providers, 7399 typed functions, 20 refused.
+// Manifest version: 6eb9d485aa1d0d6ec4cb4351275fd858bc59ebd77f4af65c31b4214d5ec4f5ff
+// 104 capabilities, 1176 providers, 7404 typed functions, 20 refused.
 // 151,894 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -18919,6 +18919,84 @@ interface AttMonthlyBill {
      * function, declared in authFunctions.
      */
     getMonthlyBill(month?: string, opts?: ConnectionOption): Promise<AttMonthlyBill>;
+  }
+}
+
+declare namespace BowmarkProvider_attio {
+  // ── Attio — the unit's own declarations, verbatim ──
+interface attioHelpHit {
+  title: string;
+  pageTitle: string;
+  breadcrumbs: string[];
+  summary: string;
+  content: string;
+  url: string;
+  type: string;
+}
+
+interface attioSearchHelpArgs {
+  query: string;
+  limit?: number;
+  after?: string;
+}
+
+interface attioSearchHelpResult {
+  query: string;
+  total: number;
+  hits: attioHelpHit[];
+  coverage: ListCoverage; // how many hits came back, how many matched, and the cursor for the next page
+}
+
+interface attioAvailability {
+  isEnabled: boolean;
+  accurateAt: string;
+}
+
+interface attioConnectionHealth {
+  serverTimestamp: string;
+}
+
+interface attioVersionArgs {
+  current?: string;
+  loaded?: string;
+}
+
+interface attioVersionHealth {
+  lockOutBefore: string;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * Attio CRM public reads: searchHelp full-text searches the help centre and docs;
+   * getAgenticOnboardingAvailability, getConnectionHealthcheck and getAppVersionHealthcheck read
+   * its keyless status endpoints. No account needed.
+   */
+  interface Unit {
+    /**
+     * Full-text search of the Attio help centre and docs: `{ query, limit? }` returns matching
+     * sections with article title, breadcrumbs, summary, text and URL.
+     */
+    searchHelp(args: attioSearchHelpArgs): Promise<attioSearchHelpResult>;
+
+    /** Whether Attio's agentic onboarding feature is enabled: `{ isEnabled, accurateAt }`. */
+    getAgenticOnboardingAvailability(): Promise<attioAvailability>;
+
+    /** Attio backend connectivity check: `{ serverTimestamp }`, the server's current time. */
+    getConnectionHealthcheck(): Promise<attioConnectionHealth>;
+
+    /**
+     * Attio web-app version check: `{ lockOutBefore }`, the time before which a loaded client
+     * build must refresh. Optional `{ current, loaded }`.
+     */
+    getAppVersionHealthcheck(args: attioVersionArgs): Promise<attioVersionHealth>;
   }
 }
 
@@ -62540,6 +62618,12 @@ interface FiverrSellerReviews {
      * nested subcategory with name, path and url; the finder for getCategory.
      */
     listCategories(): Promise<{ categories: FiverrCategoryLink[] }>;
+
+    /**
+     * The signed-in caller's own Fiverr profile (what getSeller returns for their username), read
+     * through their saved sign-in. Needs the caller signed in.
+     */
+    getProfile(opts?: ConnectionOption): Promise<FiverrSeller>;
 
     /**
      * Reads a Fiverr seller's profile by username or profile url: bio, country, languages, member
@@ -650156,6 +650240,7 @@ interface BowmarkProviders {
   atlasoceanvoyages: BowmarkProvider_atlasoceanvoyages.Unit;
   atlasseniorliving: BowmarkProvider_atlasseniorliving.Unit;
   att: BowmarkProvider_att.Unit;
+  attio: BowmarkProvider_attio.Unit;
   audibel: BowmarkProvider_audibel.Unit;
   autocamp: BowmarkProvider_autocamp.Unit;
   autotrader: BowmarkProvider_autotrader.Unit;

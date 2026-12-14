@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: ac302221c403f645c13e61695180639c57f5fddb57f4bad08181394d5c662d31
-# 104 capabilities, 1175 providers, 7371 typed functions, 20 refused.
+# Manifest version: 6eb9d485aa1d0d6ec4cb4351275fd858bc59ebd77f4af65c31b4214d5ec4f5ff
+# 104 capabilities, 1176 providers, 7376 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -11807,6 +11807,48 @@ class Prv_att_AttMonthlyBill_Out(TypedDict):
 class Prv_att_AttMonthlyBill_Out_charges_item_Out(TypedDict):
     label: str
     amountUsd: float
+
+class Prv_attio_attioSearchHelpArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_attio_attioSearchHelpResult_Out(TypedDict):
+    query: str
+    total: float
+    hits: list[Prv_attio_attioHelpHit_Out]
+    coverage: Prv_attio_ListCoverage_Out
+
+class Prv_attio_attioHelpHit_Out(TypedDict):
+    title: str
+    pageTitle: str
+    breadcrumbs: list[str]
+    summary: str
+    content: str
+    url: str
+    type: str
+
+class Prv_attio_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_attio_attioAvailability_Out(TypedDict):
+    isEnabled: bool
+    accurateAt: str
+
+class Prv_attio_attioConnectionHealth_Out(TypedDict):
+    serverTimestamp: str
+
+class Prv_attio_attioVersionArgs_In(TypedDict):
+    current: NotRequired[str]
+    loaded: NotRequired[str]
+
+class Prv_attio_attioVersionHealth_Out(TypedDict):
+    lockOutBefore: str
 
 class Prv_audibel_AudibelClinicSearch_Out(TypedDict):
     search: str
@@ -41327,9 +41369,6 @@ class Prv_fiverr_FiverrCategoryLink_Out(TypedDict):
     url: str
     depth: Literal[1] | Literal[2] | Literal[3]
 
-class Prv_fiverr_GetSellerArgs_In(TypedDict):
-    username: str
-
 class Prv_fiverr_FiverrSeller_Out(TypedDict):
     username: str
     displayName: str | None
@@ -41351,6 +41390,9 @@ class Prv_fiverr_FiverrSeller_Out(TypedDict):
 class Prv_fiverr_FiverrSeller_Out_languages_item_Out(TypedDict):
     code: str
     level: str | None
+
+class Prv_fiverr_GetSellerArgs_In(TypedDict):
+    username: str
 
 class Prv_fiverr_SearchGigsArgs_In(TypedDict):
     query: str
@@ -123320,6 +123362,28 @@ class Prv_att(Protocol):
         CALLER-login function, declared in authFunctions.
         """
 
+class Prv_attio(Protocol):
+    """Attio CRM public reads: searchHelp full-text searches the help centre and docs;
+    getAgenticOnboardingAvailability, getConnectionHealthcheck and getAppVersionHealthcheck
+    read its keyless status endpoints. No account needed.
+    """
+
+    async def searchHelp(self, args: Prv_attio_attioSearchHelpArgs_In, /) -> Prv_attio_attioSearchHelpResult_Out:
+        """Full-text search of the Attio help centre and docs: `{ query, limit? }` returns matching
+        sections with article title, breadcrumbs, summary, text and URL.
+        """
+
+    async def getAgenticOnboardingAvailability(self, /) -> Prv_attio_attioAvailability_Out:
+        """Whether Attio's agentic onboarding feature is enabled: `{ isEnabled, accurateAt }`."""
+
+    async def getConnectionHealthcheck(self, /) -> Prv_attio_attioConnectionHealth_Out:
+        """Attio backend connectivity check: `{ serverTimestamp }`, the server's current time."""
+
+    async def getAppVersionHealthcheck(self, args: Prv_attio_attioVersionArgs_In, /) -> Prv_attio_attioVersionHealth_Out:
+        """Attio web-app version check: `{ lockOutBefore }`, the time before which a loaded client
+        build must refresh. Optional `{ current, loaded }`.
+        """
+
 class Prv_audibel(Protocol):
     """Audibel's own find-a-clinic locator — a ZIP/city/address search returning the real
     network hearing clinics nearest that point, sorted by distance, each with its full
@@ -137312,6 +137376,11 @@ class Prv_fiverr(Protocol):
     async def listCategories(self, /) -> Prv_fiverr_listCategories_return_Out:
         """Fiverr's whole category tree from its Services Directory: every category, subcategory
         and nested subcategory with name, path and url; the finder for getCategory.
+        """
+
+    async def getProfile(self, opts: ConnectionOption | None = None, /) -> Prv_fiverr_FiverrSeller_Out:
+        """The signed-in caller's own Fiverr profile (what getSeller returns for their username),
+        read through their saved sign-in. Needs the caller signed in.
         """
 
     async def getSeller(self, args: Prv_fiverr_GetSellerArgs_In, /) -> Prv_fiverr_FiverrSeller_Out:
@@ -174571,6 +174640,7 @@ class BowmarkProviders(Protocol):
     atlasoceanvoyages: Prv_atlasoceanvoyages
     atlasseniorliving: Prv_atlasseniorliving
     att: Prv_att
+    attio: Prv_attio
     audibel: Prv_audibel
     autocamp: Prv_autocamp
     autotrader: Prv_autotrader
