@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 24c8ee04a6cf2945f162d31416b8ba3ddbaf0e0aef6cb949a9f920ca9df28cd0
-# 104 capabilities, 1169 providers, 7351 typed functions, 20 refused.
+# Manifest version: 5fd1700a9c3f1db45ff3f9116d0538f8c2d29d3aca0d94bfca2c6d0ec444f73a
+# 104 capabilities, 1172 providers, 7357 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -4754,6 +4754,7 @@ class Prv_abercrombie_abercrombieSearchQuery_In(TypedDict):
     category: NotRequired[str]
     maxItems: NotRequired[float]
     start: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_abercrombie_abercrombieSearchResult_Out(TypedDict):
     id: str
@@ -6191,9 +6192,12 @@ Prv_agentweb_agentwebParam_Out = TypedDict(
 class Prv_agoda_FindDestinationsArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_agoda_findDestinations_return_Out(TypedDict):
     destinations: list[Prv_agoda_AgodaDestination_Out]
+    coverage: Prv_agoda_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_agoda_AgodaDestination_Out(TypedDict):
     id: float
@@ -6203,6 +6207,14 @@ class Prv_agoda_AgodaDestination_Out(TypedDict):
     cityId: float | None
     countryCode: str | None
     hotelCount: float | None
+
+class Prv_agoda_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_agoda_SearchHotelsArgs_In(TypedDict):
     city: str | float
@@ -6236,14 +6248,6 @@ class Prv_agoda_AgodaHotel_Out(TypedDict):
     currency: str | None
     pricePerNight: float | None
     pricePerNightInclusive: float | None
-
-class Prv_agoda_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_ahrefs_AhrefsDomainRating_Out(TypedDict):
     target: str
@@ -26150,6 +26154,7 @@ class Prv_cnbc_com_ListQuotesArgs_In(TypedDict):
 class Prv_cnbc_com_ListNewsArgs_In(TypedDict):
     category: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_cnbc_com_cnbc_comNewsItem_Out(TypedDict):
     id: str | None
@@ -27849,6 +27854,7 @@ class Prv_creditcards_ListCreditCardsArgs_In(TypedDict):
     category: NotRequired[str]
     query: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_creditcards_CreditcardsCard_Out(TypedDict):
     id: str
@@ -30267,6 +30273,62 @@ class Prv_dentaquest_dentaquestDentist_Out(TypedDict):
     acceptingNewPatients: bool | None
     networks: list[str]
     otherLocations: list[str]
+
+class Prv_depop_DepopSearchArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_depop_DepopSearchAnswer_Out(TypedDict):
+    results: list[Prv_depop_DepopSearchItem_Out]
+    coverage: Prv_depop_ListCoverage_Out
+
+class Prv_depop_DepopSearchItem_Out(TypedDict):
+    slug: str
+    url: str
+    title: str | None
+    brand: str | None
+    size: str | None
+    price: str | None
+    imageUrl: str | None
+
+class Prv_depop_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_depop_DepopListing_Out(TypedDict):
+    slug: str
+    url: str
+    id: float | None
+    title: str | None
+    description: str | None
+    brand: str | None
+    condition: str | None
+    gender: str | None
+    category: str | None
+    sizes: list[Prv_depop_DepopListing_Out_sizes_item_Out]
+    price: float | None
+    currency: str | None
+    shippingPrice: float | None
+    isSold: bool
+    location: str | None
+    likeCount: float | None
+    imageUrls: list[str]
+    seller: Prv_depop_DepopListing_Out_seller_Out
+
+class Prv_depop_DepopListing_Out_sizes_item_Out(TypedDict):
+    size: str
+    quantity: float
+    status: str
+
+class Prv_depop_DepopListing_Out_seller_Out(TypedDict):
+    id: float | None
+    username: str | None
+    verified: bool
 
 class Prv_designeer_designeerSearchArgs_In(TypedDict):
     query: NotRequired[str]
@@ -41807,6 +41869,59 @@ class Prv_ford_fordOfferProgram_Out_aprTerms_u0_item_Out(TypedDict):
     apr: float
     termMonths: float
 
+class Prv_ford_searchInventory_args_In(TypedDict):
+    postalCode: str
+    radiusMiles: NotRequired[float]
+    nameplate: NotRequired[str]
+    year: NotRequired[float | str]
+    trim: NotRequired[str]
+    bodyStyle: NotRequired[Literal["truck"] | Literal["suv"] | Literal["car"]]
+    powertrain: NotRequired[Literal["ev"]]
+    drivetrain: NotRequired[Literal["4x2"] | Literal["4x4"] | Literal["awd"] | Literal["rwd"] | Literal["fwd"]]
+    color: NotRequired[str]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    availability: NotRequired[Literal["in_stock"] | Literal["in_transit"]]
+    sort: NotRequired[Literal["distance"] | Literal["price_asc"] | Literal["price_desc"] | Literal["newest"]]
+    pageSize: NotRequired[float]
+    cursor: NotRequired[str]
+
+class Prv_ford_fordInventorySearch_Out(TypedDict):
+    postalCode: str
+    radiusMiles: float
+    totalResults: float
+    vehicles: list[Prv_ford_fordInventoryVehicle_Out]
+    nextCursor: str | None
+    coverage: Prv_ford_ListCoverage_Out
+
+class Prv_ford_fordInventoryVehicle_Out(TypedDict):
+    vin: str
+    nameplate: str
+    displayName: str
+    year: float
+    trim: str
+    bodyStyle: str | None
+    msrp: float
+    netPriceAfterIncentives: float | None
+    currency: str
+    disclaimer: str
+    availabilityStatus: str
+    availabilityAsOf: str
+    dealerName: str
+    dealerCity: str
+    dealerState: str
+    distanceMiles: float
+    primaryImageUrl: str | None
+    vdpUrl: str
+
+class Prv_ford_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_ford_fordVehicle_Out(TypedDict):
     vin: str
     nameplate: str
@@ -51136,10 +51251,13 @@ class Prv_homedepot_HomeDepotStoreAvailability_Out(TypedDict):
 class Prv_homedepot_HomeDepotSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_homedepot_HomeDepotSearchResult_Out(TypedDict):
     query: str
     products: list[Prv_homedepot_HomeDepotSearchItem_Out]
+    coverage: Prv_homedepot_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_homedepot_HomeDepotSearchItem_Out(TypedDict):
     itemId: str
@@ -51149,6 +51267,14 @@ class Prv_homedepot_HomeDepotSearchItem_Out(TypedDict):
     price: float | None
     rating: float | None
     reviewCount: float | None
+
+class Prv_homedepot_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_hottopic_search_arg_In(TypedDict):
     query: str
@@ -58975,6 +59101,44 @@ class Prv_kenko_KenkoAccountRow_Out(TypedDict):
     status: str | None
     raw: Mapping[str, Any]
 
+class Prv_khanacademy_learn_searchContent_args_In(TypedDict):
+    query: str
+
+class Prv_khanacademy_learn_khanacademy_learnSearch_Out(TypedDict):
+    hits: list[Prv_khanacademy_learn_khanacademy_learnHit_Out]
+    coverage: Prv_khanacademy_learn_khanacademy_learnSearch_Out_coverage_Out
+
+class Prv_khanacademy_learn_khanacademy_learnHit_Out(TypedDict):
+    id: str
+    kind: str
+    title: str
+    description: str | None
+    path: str | None
+    url: str | None
+
+class Prv_khanacademy_learn_khanacademy_learnSearch_Out_coverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    nextCursor: str | None
+    partial: bool
+    stopReason: str
+
+class Prv_khanacademy_learn_khanacademy_learnSubjects_Out(TypedDict):
+    subjects: list[Prv_khanacademy_learn_khanacademy_learnSubject_Out]
+
+class Prv_khanacademy_learn_khanacademy_learnSubject_Out(TypedDict):
+    title: str
+    slug: str
+    path: str
+    courses: list[Prv_khanacademy_learn_khanacademy_learnCourse_Out]
+
+class Prv_khanacademy_learn_khanacademy_learnCourse_Out(TypedDict):
+    title: str
+    slug: str
+    path: str
+    courseId: str | None
+
 class Prv_kick_KickSearchArgs_In(TypedDict):
     query: str
 
@@ -60587,6 +60751,45 @@ class Prv_leginfo_legislature_ca_gov_CaBillVote_Out(TypedDict):
     ayes: float
     noes: float
     nvr: float
+
+class Prv_lego_SearchProductsArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    perPage: NotRequired[float]
+    after: NotRequired[str]
+    locale: NotRequired[str]
+
+class Prv_lego_SearchProductsResult_Out(TypedDict):
+    query: str
+    total: float
+    page: float
+    products: list[Prv_lego_LegoProductRow_Out]
+    coverage: Prv_lego_ListCoverage_Out
+
+class Prv_lego_LegoProductRow_Out(TypedDict):
+    productCode: str
+    name: str
+    slug: str
+    url: str
+    price: str | None
+    priceCents: float | None
+    listPrice: str | None
+    onSale: bool
+    isNew: bool
+    rating: float | None
+    ageRange: str | None
+    pieceCount: float | None
+    availability: str | None
+    availabilityText: str | None
+    canAddToBag: bool
+
+class Prv_lego_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_lemlist_LemlistCampaignList_Out(TypedDict):
     campaigns: list[Prv_lemlist_LemlistCampaign_Out]
@@ -65132,6 +65335,7 @@ class Prv_marks_MarksSearchArgs_In(TypedDict):
     gender: NotRequired[Literal["men"] | Literal["women"]]
     onSaleOnly: NotRequired[bool]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_marks_MarksSearchResult_Out(TypedDict):
     query: str
@@ -65146,6 +65350,7 @@ class Prv_marks_MarksSearchResult_Out(TypedDict):
     redirectUrl: str | None
     hits: list[Prv_marks_MarksSearchHit_Out]
     warnings: list[str]
+    coverage: Prv_marks_ListCoverage_Out
 
 class Prv_marks_MarksSearchHit_Out(TypedDict):
     code: str
@@ -65178,6 +65383,14 @@ class Prv_marks_MarksColour_Out(TypedDict):
     images: list[str]
     swatch: str | None
     skuCodes: list[str]
+
+class Prv_marks_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_marks_MarksProductRef_In(TypedDict):
     code: NotRequired[str]
@@ -68974,6 +69187,7 @@ class Prv_mqa_internet_doh_state_fl_us_SearchLicensesArgs_In(TypedDict):
     firstName: NotRequired[str]
     profession: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
     detailLimit: NotRequired[float]
 
 class Prv_mqa_internet_doh_state_fl_us_FlLicenseSearch_Out(TypedDict):
@@ -68983,6 +69197,7 @@ class Prv_mqa_internet_doh_state_fl_us_FlLicenseSearch_Out(TypedDict):
     sourceUrl: str
     fetchedAt: str
     warnings: list[str]
+    coverage: Prv_mqa_internet_doh_state_fl_us_ListCoverage_Out
 
 class Prv_mqa_internet_doh_state_fl_us_FlLicense_Out(TypedDict):
     name: str
@@ -69001,6 +69216,14 @@ class Prv_mqa_internet_doh_state_fl_us_FlLicense_Out(TypedDict):
     county: None
     detailUrl: str
     detailRead: bool
+
+class Prv_mqa_internet_doh_state_fl_us_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_ms_now_MsNowSearchArgs_In(TypedDict):
     query: str
@@ -80065,6 +80288,7 @@ class Prv_printful_PrintfulOrder_Out(TypedDict):
 class Prv_producthunt_ListLaunchesArgs_In(TypedDict):
     query: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_producthunt_producthuntLaunch_Out(TypedDict):
     id: str
@@ -100690,6 +100914,7 @@ class Prv_tiktok_tiktokSearchResult_Out_stats_Out(TypedDict):
 class Prv_tiktok_SearchUsersArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_tiktok_tiktokUserSearchResult_Out(TypedDict):
     id: str
@@ -110443,6 +110668,7 @@ class Prv_wikidata_WikidataSearchArgs_In(TypedDict):
     language: NotRequired[str]
     type: NotRequired[Literal["item"] | Literal["property"] | Literal["lexeme"]]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_wikidata_WikidataSearchPage_Out(TypedDict):
     results: list[Prv_wikidata_WikidataSearchHit_Out]
@@ -110451,6 +110677,7 @@ class Prv_wikidata_WikidataSearchPage_Out(TypedDict):
     pageCount: float | None
     returned: float
     warnings: list[str]
+    coverage: Prv_wikidata_ListCoverage_Out
 
 class Prv_wikidata_WikidataSearchHit_Out(TypedDict):
     id: str
@@ -110458,6 +110685,14 @@ class Prv_wikidata_WikidataSearchHit_Out(TypedDict):
     description: str | None
     url: str
     matchedText: str | None
+
+class Prv_wikidata_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_wikidata_WikidataEntityArgs_In(TypedDict):
     id: str
@@ -119339,10 +119574,15 @@ class Prv_abercrombie(Protocol):
         for a category) — never re-sorted. **`thumbnail` is `null` on most rows past the first
         screen**: the grid lazy-loads images client-side and the server-rendered page carries
         only a placeholder there, which this function reports honestly rather than guessing a
-        URL. `maxItems` (default 24, ceiling 90) caps the rows; this reads the FIRST page only,
-        same as `findStores` does not walk every radius. A `category` slug the site does not
-        recognize THROWS the same way a bad product id does on `getProduct` — it is not a valid
-        "zero results".
+        URL. `maxItems` (default 24, ceiling 90) caps the rows. The array carries `coverage`:
+        `available` is the site's own count of the products the listing holds (1,605 for
+        "mens-clearance", 2,077 for the text search "jeans"). A **category** reads on: pass
+        `coverage.nextCursor` back as `after` (same `category`) for the next products until
+        `nextCursor` is null (`complete`); the walk skips cards the site repeats across pages. A
+        **text search** is one page of at most 48 — the site serves no further pages — so it
+        ends `source-cap` with `available` saying how many it holds; browse a `category` to read
+        on. A `category` slug the site does not recognize THROWS the same way a bad product id
+        does on `getProduct` — it is not a valid "zero results".
         """
 
 class Prv_abqplumb(Protocol):
@@ -120081,7 +120321,11 @@ class Prv_agoda(Protocol):
 
     async def findDestinations(self, args: Prv_agoda_FindDestinationsArgs_In, /) -> Prv_agoda_findDestinations_return_Out:
         """Find Agoda destinations (cities, areas, landmarks, hotels) for a free-text place name,
-        with the cityId searchHotels takes and a hotel count.
+        with the cityId searchHotels takes and a hotel count. Agoda lists at most 6 for one
+        query: `coverage` says how much of that list an answer is (pass `coverage.nextCursor`
+        back as `after`, same query, when `limit` cut it), and `stopReason` `source-cap` with a
+        warning means Agoda's cap ended it and a narrower query (add a region or country)
+        reaches other places.
         """
 
     async def searchHotels(self, args: Prv_agoda_SearchHotelsArgs_In, /) -> Prv_agoda_searchHotels_return_Out:
@@ -129882,7 +130126,10 @@ class Prv_cnbc_com(Protocol):
     async def listNews(self, args: Prv_cnbc_com_ListNewsArgs_In | None = None, /) -> list[Prv_cnbc_com_cnbc_comNewsItem_Out]:
         """Returns the latest CNBC headlines for a section (top news by default, or world,
         business, investing, technology, economy and others) — title, link, teaser, publication
-        date and story type — from CNBC's own RSS feed.
+        date and story type — from CNBC's own RSS feed. The answer array carries `coverage`:
+        when `limit` (default 30, at most 200) cut it, pass `coverage.nextCursor` back as
+        `after` with the same category for the next stories, none repeated; the feed holds a
+        section's newest ~200.
         """
 
     async def search(self, args: Prv_cnbc_com_SearchArgs_In, /) -> Prv_cnbc_com_search_return_Out:
@@ -130812,7 +131059,9 @@ class Prv_creditcards(Protocol):
     async def listCreditCards(self, args: Prv_creditcards_ListCreditCardsArgs_In, /) -> list[Prv_creditcards_CreditcardsCard_Out]:
         """Lists the cards on one CreditCards.com category page (best-credit-cards, cash-back,
         travel, no-annual-fee, balance-transfer, business) with fees, APR, rating and rewards;
-        optional name or issuer filter.
+        optional name or issuer filter. The answer array carries `coverage` (available = the
+        page's own card count): when `limit` cut it, pass `coverage.nextCursor` back as `after`
+        with the same category and query for the rest, none repeated.
         """
 
     async def getCreditCard(self, args: Prv_creditcards_GetCreditCardArgs_In, /) -> Prv_creditcards_CreditcardsCard_Out:
@@ -132089,6 +132338,23 @@ class Prv_dentaquest(Protocol):
         """Finds DentaQuest in-network dentists near a ZIP for a plan (default: the commercial
         Dental Care Plus Group PPO) and optional specialty. Returns name, address, phone,
         distance, specialties, plan networks and new-patient status.
+        """
+
+class Prv_depop(Protocol):
+    """Searches Depop's secondhand fashion listings and reads one listing's price, sizes,
+    condition, shipping and seller.
+    """
+
+    async def search(self, args: Prv_depop_DepopSearchArgs_In, /) -> Prv_depop_DepopSearchAnswer_Out:
+        """Searches Depop listings by keyword and returns each result's slug, url, title, brand,
+        size and price in `results`. The answer carries `coverage`; passing
+        `coverage.nextCursor` back as `after` with the same query reads the next results from
+        the same search page (never one already served), null when that page has no more.
+        """
+
+    async def getListing(self, listing: str, /) -> Prv_depop_DepopListing_Out:
+        """Reads one Depop listing by url or slug and returns its price, sizes, condition,
+        shipping, sold state, photos and seller.
         """
 
 class Prv_designeer(Protocol):
@@ -137382,6 +137648,19 @@ class Prv_ford(Protocol):
         incentives on for that nameplate.
         """
 
+    async def searchInventory(self, args: Prv_ford_searchInventory_args_In, /) -> Prv_ford_fordInventorySearch_Out:
+        """Searches live new-vehicle inventory at Ford dealers near a five-digit US ZIP, one page
+        at a time. Optional filters: `nameplate` (the slug `listNameplates` returns), `year`,
+        `trim`, `bodyStyle` (truck, suv or car), `powertrain` (ev), `drivetrain`, `color` (the
+        code `listColors` returns), `minPrice`/`maxPrice`, `availability` (in_stock or
+        in_transit), `radiusMiles` (default 50, max 500), `sort` (distance, price_asc,
+        price_desc or newest), `pageSize` (default 10, max 50) and `cursor` (the `nextCursor` of
+        the previous page; null means the last page). Each row carries the VIN, trim, MSRP and
+        any net price after incentives, availability, the holding dealer's name, city, state and
+        distance, the primary image and the canonical detail-page URL. For the full image set,
+        option packages and dealer phone, pass the VIN to `getVehicle`.
+        """
+
     async def getVehicle(self, vin: str, /) -> Prv_ford_fordVehicle_Out | None:
         """Reads one specific vehicle by its 17-character VIN — full trim, exterior color, complete
         pricing with Ford's required disclaimer, live availability, the holding dealer's
@@ -142193,7 +142472,9 @@ class Prv_homedepot(Protocol):
 
     async def searchProducts(self, args: Prv_homedepot_HomeDepotSearchArgs_In, /) -> Prv_homedepot_HomeDepotSearchResult_Out:
         """Searches Home Depot for shopper words and returns product item ids, names, prices,
-        images and ratings.
+        images and ratings. `coverage` says how much of the site's result list an answer is;
+        pass `coverage.nextCursor` back as `after` (same query) for the next products. Home
+        Depot itself serves only the first 744 results of a longer list.
         """
 
 class Prv_hottopic(Protocol):
@@ -145735,6 +146016,23 @@ class Prv_kenko(Protocol):
         in. Takes { urlPrefix, regionId } from findStudio.
         """
 
+class Prv_khanacademy_learn(Protocol):
+    """Khan Academy learning site: search and read courses, lessons, videos, exercises and
+    articles.
+    """
+
+    async def searchContent(self, args: Prv_khanacademy_learn_searchContent_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnSearch_Out:
+        """Searches Khan Academy's courses, lessons, videos, exercises and articles by words: each
+        hit's kind, title, description, url path and id. Returns the site's first page of 10
+        hits; `coverage` says when more may exist, but no next-page key is known. No account
+        needed.
+        """
+
+    async def listSubjects(self, /) -> Prv_khanacademy_learn_khanacademy_learnSubjects_Out:
+        """Lists Khan Academy's subjects (Math, Science, Computing...) with the courses under each:
+        title, slug, url path and course id. No account needed.
+        """
+
 class Prv_kick(Protocol):
     """Kick, the live-streaming site — channels, categories, VODs and clips."""
 
@@ -146430,6 +146728,16 @@ class Prv_leginfo_legislature_ca_gov(Protocol):
         """Reads one California bill from leginfo.legislature.ca.gov by its number (AB 1, SB 79):
         authors, topic, status, version list, full action history, recorded votes and the latest
         text.
+        """
+
+class Prv_lego(Protocol):
+    """The official LEGO shop: search sets, prices, stock, themes, deals, building
+    instructions, stores; signed in, wishlist, Insiders points and orders.
+    """
+
+    async def searchProducts(self, args: Prv_lego_SearchProductsArgs_In, /) -> Prv_lego_SearchProductsResult_Out:
+        """Search the LEGO shop by keyword; returns sets with product code, name, price, rating,
+        age range, piece count and availability.
         """
 
 class Prv_lemlist(Protocol):
@@ -149208,7 +149516,9 @@ class Prv_marks(Protocol):
         """Searches Mark's live catalog the way a shopper would ("jeans", "work boots"), optionally
         men's/women's and on-sale only, walking result pages until `limit` is met. One row per
         product with each colour's current and regular CAD price, sale % and end date, photos,
-        and the code getProduct takes. The way in.
+        and the code getProduct takes. `coverage` says how much of the site's match list an
+        answer is; pass `coverage.nextCursor` back as `after` (same search) for the next
+        products, past the 1000-row limit too. The way in.
         """
 
     async def getProduct(self, product: str | Prv_marks_MarksProductRef_In, options: Prv_marks_MarksProductOptions_In | None = None, /) -> Prv_marks_MarksProduct_Out:
@@ -150923,7 +151233,9 @@ class Prv_mqa_internet_doh_state_fl_us(Protocol):
         Department of Health profession) by license number, or by last name with optional first
         name and profession; returns each match's name, license number, profession, status and
         city, and for the first few opens the license page for issue and expiry dates,
-        discipline on file, public complaint and multistate (compact) status.
+        discipline on file, public complaint and multistate (compact) status. `coverage` says
+        how much of the site's match list an answer is; pass `coverage.nextCursor` back as
+        `after` (same search) for the next rows, past the 200-row limit too.
         """
 
 class Prv_ms_now(Protocol):
@@ -156507,7 +156819,10 @@ class Prv_producthunt(Protocol):
         `websiteUrl`, `hunter` and `publishedAt`. Optional `query` keeps only launches whose
         name or tagline contains every word; `limit` caps the count. Vote and comment counts are
         NOT in the feed and are not returned. Only recent launches across ALL products: for one
-        company's own launch history use `listProductLaunches`.
+        company's own launch history use `listProductLaunches`. The array carries `coverage`:
+        `coverage.nextCursor` passed back as `after` (same query) gives the feed's launches this
+        walk has not had yet; the feed is a 50-launch window and takes no paging, so a walk ends
+        `source-cap` (older launches exist that the feed no longer carries).
         """
 
     async def listProductLaunches(self, args: Prv_producthunt_ListProductLaunchesArgs_In, /) -> Prv_producthunt_producthuntProductLaunches_Out:
@@ -160371,11 +160686,11 @@ class Prv_serper(Protocol):
     async def search(self, query: str, opts: Prv_serper_SerperWebSearchOptions_In | None = None, /) -> Prv_serper_SerperSearchResult_Out:
         """Runs a Google search and returns Google's organic results — position, title, destination
         url, snippet — with every Google operator honoured, one Google page per call: pass
-        `coverage.nextCursor` back as `after` for the next page. `site:cal.com "Chris Field"`
-        returns only cal.com pages naming him (cal.com/analytics/quick-chat among them), which
-        is how to find a page on one site by any words printed on it. An empty `results` is
-        Google matching nothing. Which key serves the call, and who is charged, is in this
-        provider's key note above; your own goes in the `x-bowmark-vendor-key-serper` header.
+        `coverage.nextCursor` back as `after` for the next page. `site:cal.com "Peer Richelsen"`
+        returns only cal.com pages naming him (cal.com/peer first), which is how to find a page
+        on one site by any words printed on it. An empty `results` is Google matching nothing.
+        Which key serves the call, and who is charged, is in this provider's key note above;
+        your own goes in the `x-bowmark-vendor-key-serper` header.
         """
 
     async def searchGoogle(self, query: str, opts: Prv_serper_SerperWebSearchOptions_In | None = None, /) -> Prv_serper_SerperSearchResult_Out:
@@ -165831,7 +166146,10 @@ class Prv_tiktok(Protocol):
         search suggestions name (0-5, matched by name, exact counts), then the authors of
         TikTok's top posts on that topic (counts rounded, e.g. 4300000), up to 10. Not TikTok's
         own ranked user search, which answers only a signed-in visitor; a note says which rows
-        came from where. No browser. Takes an optional limit (1-10).
+        came from where. No browser. Takes an optional limit (1-10). The answer array carries
+        `coverage`: when `limit` cut the list, pass `coverage.nextCursor` back as `after` with
+        the same query for the next accounts (none repeated); `stopReason` `source-cap` with a
+        null cursor means every account the logged-out doors name has been given.
         """
 
     async def listFollowers(self, args: Prv_tiktok_ListFollowersArgs_In, /) -> list[Prv_tiktok_tiktokProfile_Out]:
@@ -170639,8 +170957,10 @@ class Prv_wikidata(Protocol):
 
     async def search(self, args: Prv_wikidata_WikidataSearchArgs_In, /) -> Prv_wikidata_WikidataSearchPage_Out:
         """Finds Wikidata items (or properties) by name via the Action API's wbsearchentities.
-        Returns a page envelope: results (id, label, description and URL per hit), total when
-        Wikidata has no more matches, and a warning when more may exist.
+        Returns a page envelope: results (id, label, description and URL per hit), total once
+        Wikidata has no more matches, and `coverage`: while more may exist, pass
+        `coverage.nextCursor` back as `after` with the same query for the next `limit` hits,
+        none repeated; null at the end.
         """
 
     async def getEntity(self, args: Prv_wikidata_WikidataEntityArgs_In, /) -> Prv_wikidata_WikidataEntity_Out | None:
@@ -174088,6 +174408,7 @@ class BowmarkProviders(Protocol):
     deltadentalma: Prv_deltadentalma
     dentalplans: Prv_dentalplans
     dentaquest: Prv_dentaquest
+    depop: Prv_depop
     designeer: Prv_designeer
     deutschepost: Prv_deutschepost
     developer_x_com: Prv_developer_x_com
@@ -174343,6 +174664,7 @@ class BowmarkProviders(Protocol):
     kbb: Prv_kbb
     keepa: Prv_keepa
     kenko: Prv_kenko
+    khanacademy_learn: Prv_khanacademy_learn
     kick: Prv_kick
     kickstarter: Prv_kickstarter
     kijiji: Prv_kijiji
@@ -174365,6 +174687,7 @@ class BowmarkProviders(Protocol):
     leboncoin: Prv_leboncoin
     legacyhomesal: Prv_legacyhomesal
     leginfo_legislature_ca_gov: Prv_leginfo_legislature_ca_gov
+    lego: Prv_lego
     lemlist: Prv_lemlist
     letterboxd: Prv_letterboxd
     levels_fyi: Prv_levels_fyi
