@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 287a1d8e7fe094d91c5b58ba0004f4316d4bd526f8be4c0abff089afeeaf0a04
+# Manifest version: bc0d2cd0d20321b796f2a0f9d81b658b4580a0028ca42f1e75c8a6aa9ee15e87
 # 104 capabilities, 1167 providers, 7341 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -7267,11 +7267,13 @@ class Prv_alibaba_alibabaCart_Out(TypedDict):
 class Prv_alibaba_alibabaListConversationsArgs_In(TypedDict):
     limit: NotRequired[float]
     cursor: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_alibaba_alibabaConversationList_Out(TypedDict):
     conversations: list[Prv_alibaba_alibabaConversation_Out]
     nextCursor: float | None
     warnings: list[str]
+    coverage: Prv_alibaba_ListCoverage_Out
 
 class Prv_alibaba_alibabaConversation_Out(TypedDict):
     conversationId: str
@@ -120356,8 +120358,9 @@ class Prv_alibaba(Protocol):
 
     async def listConversations(self, args: Prv_alibaba_alibabaListConversationsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaConversationList_Out:
         """The signed-in buyer's supplier conversations, newest first: conversationId, the
-        supplier, last message, time and unread count. Pages with cursor. Pauses for sign-in
-        when needed.
+        supplier, last message, time and unread count. The answer carries `coverage`; pass
+        `coverage.nextCursor` back as `after` (or `nextCursor` as `cursor`) for the next `limit`
+        conversations, null at the end. Pauses for sign-in when needed.
         """
 
     async def getThread(self, args: Prv_alibaba_alibabaGetThreadArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaThread_Out:

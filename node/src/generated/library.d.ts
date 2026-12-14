@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 287a1d8e7fe094d91c5b58ba0004f4316d4bd526f8be4c0abff089afeeaf0a04
+// Manifest version: bc0d2cd0d20321b796f2a0f9d81b658b4580a0028ca42f1e75c8a6aa9ee15e87
 // 104 capabilities, 1167 providers, 7369 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -11798,6 +11798,7 @@ interface alibabaConversationList {
   conversations: alibabaConversation[];
   nextCursor: number | null;
   warnings: string[];
+  coverage: ListCoverage; // how much of the inbox this answer is: available is null (the messenger states no total), nextCursor goes back as after, null at the end
 }
 
 interface alibabaAttachmentRef {
@@ -11863,7 +11864,8 @@ interface alibabaSavedAttachment {
 
 interface alibabaListConversationsArgs {
   limit?: number;
-  cursor?: number;
+  cursor?: number; // nextCursor from the previous answer
+  after?: string; // `coverage.nextCursor` from the previous answer (the same place as cursor)
 }
 
 interface alibabaGetThreadArgs {
@@ -11979,7 +11981,9 @@ interface ListCoverage {
 
     /**
      * The signed-in buyer's supplier conversations, newest first: conversationId, the supplier,
-     * last message, time and unread count. Pages with cursor. Pauses for sign-in when needed.
+     * last message, time and unread count. The answer carries `coverage`; pass
+     * `coverage.nextCursor` back as `after` (or `nextCursor` as `cursor`) for the next `limit`
+     * conversations, null at the end. Pauses for sign-in when needed.
      */
     listConversations(args: alibabaListConversationsArgs, opts?: ConnectionOption): Promise<alibabaConversationList>;
 
