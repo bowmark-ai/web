@@ -55323,6 +55323,7 @@ awe-tuning.com	a7746365
 aweibangladesh.com	bb34c1bd
 aweinspired.com	a7746365
 awerbuchs.co.za	bb34c1bd
+awero.org	da39a3ee
 awesome-apps-playground.myshopify.com	a9af6443
 awesome-human-store.myshopify.com	a9af6443
 awesome-poc-store.myshopify.com	61e64875
@@ -69412,7 +69413,6 @@ colleenhoover.com	a9af6443
 college-rifles-shop.myshopify.com	a9af6443
 college-savers.myshopify.com	a9af6443
 college-wall-art.myshopify.com	a9af6443
-collegeazimuth.com	da39a3ee
 collegecareersconsulting.com	bb34c1bd
 collegelogostuff.com	8b50d914
 collegepdf.com	bb34c1bd

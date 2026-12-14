@@ -52304,6 +52304,7 @@ awe-tuning.com	AWE	22
 aweibangladesh.com	aweibangladesh.com	6
 aweinspired.com	Awe Inspired	22
 awerbuchs.co.za	Awerbuchs	6
+awero.org	awero.org	1
 awesome-apps-playground.myshopify.com	Guppy Apps Playground	10
 awesome-human-store.myshopify.com	Awesome Human	10
 awesome-poc-store.myshopify.com	Awesome Jewelry Co.	8
@@ -66393,7 +66394,6 @@ colleenhoover.com	Colleenhoover.com	10
 college-rifles-shop.myshopify.com	College Rifles Shop	10
 college-savers.myshopify.com	College Savers	10
 college-wall-art.myshopify.com	College Wall Art	10
-collegeazimuth.com	collegeazimuth.com	8
 collegecareersconsulting.com	College Careers Consulting	6
 collegelogostuff.com	collegelogostuff.com	14
 collegepdf.com	CollegePDF	6
