@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 168,269 sites, generated 2026-12-14.
+# Every website Bowmark covers and the functions it has: 168,259 sites, generated 2026-12-14.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -47181,7 +47181,6 @@ abbeygatemanufacturing.com	bb34c1bd
 abbeywhisky.com	4479a458
 abbiewalsh.com	bb34c1bd
 abbis-treasures-boutique.myshopify.com	a9af6443
-abbode.com	da39a3ee
 abbondanza.de	a9af6443
 abbotsfordcycles.com.au	bb34c1bd
 abbotsshoes.com	da39a3ee
@@ -48568,6 +48567,7 @@ africanvibes.com	05a9bb9e
 africasmiles.co.za	bb34c1bd
 africwearnofficial.myshopify.com	a9af6443
 afrihair-product-ijlovetbraid.myshopify.com	a9af6443
+afrikad.com	da39a3ee
 afrikanbasket.com	bb34c1bd
 afrikesh.com	61e64875
 afrimartdistribution.com	bb34c1bd
@@ -55092,7 +55092,6 @@ ava-be.com	61e64875
 ava-cr7-uk.myshopify.com	a9af6443
 ava-gardner-museum.myshopify.com	a9af6443
 ava-may.de	a7746365
-ava-may.fr	4479a458
 ava-may.it	da39a3ee
 ava-md.myshopify.com	a9af6443
 ava-rejuvenation.myshopify.com	a9af6443
@@ -66216,7 +66215,6 @@ cei-express.myshopify.com	a9af6443
 ceika-store.com	4479a458
 ceikaperformance.myshopify.com	a9af6443
 cej1rc-fr.myshopify.com	a9af6443
-cela.cl	da39a3ee
 celadon-paris.com	61e64875
 celavie.com.br	794b8973
 celd.com	da39a3ee
@@ -69862,7 +69860,7 @@ comstarproducts.com	da39a3ee
 comteltechnologies.com.au	bb34c1bd
 comtodo.com	05a9bb9e
 comtradecenter.com	bb34c1bd
-comu.com	a7746365
+comu.com	61e64875
 comune-info.net	05a9bb9e
 con-rangers.myshopify.com	a9af6443
 con-techinternational.com	bb34c1bd
@@ -72671,6 +72669,7 @@ cyseymourartstudio.com	bb34c1bd
 cystic-fibrosis-ireland.myshopify.com	a9af6443
 cytechdigitals.com	bb34c1bd
 cytonerd.com	a9af6443
+cytrum.com	685e74a3
 cyzographic.myshopify.com	a9af6443
 cyzy55-6g.myshopify.com	a9af6443
 czard.com	61e64875
@@ -86112,7 +86111,6 @@ force-of-nature-wild-inspired-art.myshopify.com	a9af6443
 forcedelafamillecalgary.myshopify.com	a9af6443
 forcefactor.com	da39a3ee
 forcejackets.com	bb34c1bd
-forceofnature.com	4479a458
 forceofnatureclean.com	05a9bb9e
 forceoutbaseball.myshopify.com	a9af6443
 forceprousa.com	bb34c1bd
@@ -94913,7 +94911,6 @@ heyokahealing.co.uk	bb34c1bd
 heypocket.com	a7746365
 heypromo.com.au	bb34c1bd
 heyresearch.xyz	da39a3ee
-heyrooted.com	da39a3ee
 heyrowan.com	e7b8b954
 heyshop-by-hey.myshopify.com	a9af6443
 heyshop.com.ar	794b8973
@@ -113030,7 +113027,6 @@ maison-de-the-cha-yi.myshopify.com	a9af6443
 maison-du-foot.com	05a9bb9e
 maison-et-jardin.myshopify.com	a9af6443
 maison-extravaganza.myshopify.com	a9af6443
-maison-fauve.com	da39a3ee
 maison-fayard-wines.myshopify.com	a9af6443
 maison-fragile-2.myshopify.com	a9af6443
 maison-julie-ferrez.myshopify.com	a9af6443
@@ -121152,7 +121148,6 @@ nailepoch.com	bb34c1bd
 nailingerie.com.lb	bb34c1bd
 naillac.it	da39a3ee
 naillycosmetics.com	bb34c1bd
-nailmartusa.com	da39a3ee
 nailprolb.com	bb34c1bd
 nailreformation.com	a7746365
 nails-system.myshopify.com	a9af6443
@@ -126803,7 +126798,6 @@ orthopuzzle.cz	05a9bb9e
 orthora-footwear.com	8b50d914
 orthoticshop.com	4479a458
 ortix.co.uk	bb34c1bd
-ortizo.com.co	da39a3ee
 ortles.run	da39a3ee
 orto-pac.myshopify.com	a9af6443
 ortobela.com	794b8973
@@ -134529,7 +134523,6 @@ quality-pump-and-supply-co.myshopify.com	a9af6443
 quality-quartz-store.myshopify.com	61e64875
 quality-seafood-inc.myshopify.com	a9af6443
 quality-woodworking-tools.com	bb34c1bd
-qualitybearingsonline.co.uk	4479a458
 qualitybeastug.myshopify.com	a9af6443
 qualitycartoncigarettes.com	bb34c1bd
 qualitydomesdirect.com.au	bb34c1bd
@@ -145969,7 +145962,6 @@ sky-international.com	bb34c1bd
 sky-sanctuary.myshopify.com	a9af6443
 skyadventuresppg.com	bb34c1bd
 skyboxct.com	e7b8b954
-skybygramophone.com	da39a3ee
 skycojewelry-georgetown.myshopify.com	a9af6443
 skyconcepts.myshopify.com	a9af6443
 skyconnect101.myshopify.com	61e64875
@@ -151191,7 +151183,6 @@ supplyme.com	4479a458
 supplyshop.co.za	61e64875
 supplysix.com	61e64875
 supplystop.com	4479a458
-supplystore.com.au	da39a3ee
 supplytie.com	a7746365
 support-5175509.myshopify.com	a9af6443
 support-862.myshopify.com	a9af6443
@@ -167677,7 +167668,6 @@ williamslawpanama.com	bb34c1bd
 williamslocksmiths.ie	bb34c1bd
 williamsonsfactoryshop.co.uk	fc552df4
 williamtopp.com	bb34c1bd
-williamwoodmirrors.co.uk	da39a3ee
 willibald.myshopify.com	a9af6443
 willie-bird.myshopify.com	a9af6443
 willie-nile.myshopify.com	a9af6443

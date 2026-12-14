@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 145bb422484c616fa15ad0c680acf3883234eac3a93539209436c13bc5f2638b
+# Manifest version: 24c8ee04a6cf2945f162d31416b8ba3ddbaf0e0aef6cb949a9f920ca9df28cd0
 # 104 capabilities, 1169 providers, 7351 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -34533,6 +34533,7 @@ class Prv_ebay_searchSold_args_u1_In(TypedDict):
     query: str
     site: NotRequired[Literal["ebay.com"]]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_ebay_ebaySoldSearch_Out(TypedDict):
     items: list[Prv_ebay_ebaySoldItem_Out]
@@ -34542,6 +34543,7 @@ class Prv_ebay_ebaySoldSearch_Out(TypedDict):
     nearestProducts: list[Prv_ebay_ebaySoldSearch_Out_nearestProducts_item_Out]
     source: Literal["pricecharting.com"]
     warnings: list[str]
+    coverage: Prv_ebay_ListCoverage_Out
 
 class Prv_ebay_ebaySoldItem_Out(TypedDict):
     title: str
@@ -34568,6 +34570,14 @@ class Prv_ebay_ebaySoldSearch_Out_matchedProducts_item_Out(TypedDict):
 class Prv_ebay_ebaySoldSearch_Out_nearestProducts_item_Out(TypedDict):
     title: str
     url: str
+
+class Prv_ebay_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_ebay_getWatchlist_args_In(TypedDict):
     limit: NotRequired[float]
@@ -134108,7 +134118,10 @@ class Prv_ebay(Protocol):
         rows, count 0 and a warning, with the closest titles in `nearestProducts` (not matches),
         never another product's sales. Reads ONE product per call, named in `matchedProducts`;
         `site`-less, USD, query up to 200 characters. `limit` caps the rows (default 60, ceiling
-        200).
+        200); `coverage` says how many of the product's sold rows came back, and when `limit`
+        cut the list `coverage.nextCursor`, passed back as `after` with the same query, reads
+        the next rows (none repeated); null once every row PriceCharting shows has been given
+        (it states no total, so that is `unknown`, not a claim eBay sold no more).
         """
 
     async def getWatchlist(self, args: Prv_ebay_getWatchlist_args_In | None = None, opts: ConnectionOption | None = None, /) -> list[Prv_ebay_ebayWatchlistItem_Out]:

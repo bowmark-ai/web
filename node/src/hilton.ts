@@ -474,7 +474,16 @@ async function call<T>(
       );
     }
   }
-  const script = `return await bowmark.providers.hilton.${fn}(${argText});`;
+  // CallOptions (Bowmark's runtime strips them before the provider): pace per MEMBER, not per
+  // api key. Without `account`, every member a caller serves from one key shared ONE pacing
+  // bucket (a burst of 3, then a call per 10 s, 300 a day). `account` is a hash: the member
+  // number never leaves this process. `pacing: "safe"` is the default spelled out, so a server
+  // from before `account` still reads this object as CallOptions and strips it.
+  const callOpts = JSON.stringify({
+    pacing: "safe",
+    ...(session.memberNumber ? { account: await memberAccountId(session.memberNumber) } : {}),
+  });
+  const script = `return await bowmark.providers.hilton.${fn}(${argText ? `${argText}, ` : ""}${callOpts});`;
   const passed: Record<string, unknown> = {};
   for (const k of PASS_THROUGH) if (opts && opts[k] !== undefined) passed[k] = opts[k];
   let updates: RunLocalCookie[] | null = null;
@@ -537,6 +546,17 @@ async function call<T>(
   // The whole envelope (runId, diagnosis) rides along for a caller who wants the detail.
   Object.defineProperty(err, "envelope", { value: envelope, enumerable: false });
   throw err;
+}
+
+/** The opaque id Bowmark paces a member's calls under: a hash of the member number, never
+ * the number. Same member, same id, across sessions and refreshes. */
+async function memberAccountId(memberNumber: string): Promise<string> {
+  const digest = await globalThis.crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(`bowmark-hilton-member:${memberNumber}`),
+  );
+  const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return `hm-${hex.slice(0, 32)}`;
 }
 
 function learnMember(session: HiltonSession, memberNumber: unknown): void {

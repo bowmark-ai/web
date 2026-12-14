@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 145bb422484c616fa15ad0c680acf3883234eac3a93539209436c13bc5f2638b
+// Manifest version: 24c8ee04a6cf2945f162d31416b8ba3ddbaf0e0aef6cb949a9f920ca9df28cd0
 // 104 capabilities, 1169 providers, 7379 typed functions, 20 refused.
 // 151,894 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -53051,6 +53051,16 @@ interface ebaySoldSearch {
   nearestProducts: { title: string; url: string }[]; // only when nothing matched: closest titles, NOT matches
   source: "pricecharting.com";
   warnings: string[];
+  coverage: ListCoverage; // how many of the product's sold rows `items` is; `nextCursor`, passed back as `after` with the same query, reads on when `limit` cut the list; null once every row PriceCharting shows was given (it states no total: `unknown`)
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -53138,9 +53148,12 @@ interface ebaySoldSearch {
      * with no closely matching product returns no rows, count 0 and a warning, with the closest
      * titles in `nearestProducts` (not matches), never another product's sales. Reads ONE product
      * per call, named in `matchedProducts`; `site`-less, USD, query up to 200 characters. `limit`
-     * caps the rows (default 60, ceiling 200).
+     * caps the rows (default 60, ceiling 200); `coverage` says how many of the product's sold rows
+     * came back, and when `limit` cut the list `coverage.nextCursor`, passed back as `after` with
+     * the same query, reads the next rows (none repeated); null once every row PriceCharting shows
+     * has been given (it states no total, so that is `unknown`, not a claim eBay sold no more).
      */
-    searchSold(args: string | {query: string, site?: "ebay.com", limit?: number}): Promise<ebaySoldSearch>;
+    searchSold(args: string | {query: string, site?: "ebay.com", limit?: number, after?: string /* coverage.nextCursor of an earlier answer to the same query, unchanged */}): Promise<ebaySoldSearch>;
 
     /**
      * Get the caller's watch list — items they are monitoring for price changes. Needs a signed-in

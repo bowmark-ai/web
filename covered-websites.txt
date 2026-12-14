@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 168,269 sites, generated 2026-12-14.
+# Every website Bowmark covers: 168,259 sites, generated 2026-12-14.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -44162,7 +44162,6 @@ abbeygatemanufacturing.com	Branded Diaries & Notebooks	6
 abbeywhisky.com	abbeywhisky.com	14
 abbiewalsh.com	Abbie Walsh	6
 abbis-treasures-boutique.myshopify.com	Abbi's Treasures Boutique	10
-abbode.com	abbode.com	16
 abbondanza.de	Abbondanza.de	10
 abbotsfordcycles.com.au	Abbotsford Cycles	6
 abbotsshoes.com	abbotsshoes.com	14
@@ -45549,6 +45548,7 @@ africanvibes.com	Africanvibes	4
 africasmiles.co.za	Africa Smiles	6
 africwearnofficial.myshopify.com	Africwearn	10
 afrihair-product-ijlovetbraid.myshopify.com	Afri-products by ijlovet	10
+afrikad.com	afrikad.com	1
 afrikanbasket.com	AfrikanBasket.com	6
 afrikesh.com	AfriKesh	22
 afrimartdistribution.com	Afrimart Distribution	6
@@ -52073,7 +52073,6 @@ ava-be.com	Ava Be	22
 ava-cr7-uk.myshopify.com	AVA CR7 UK	10
 ava-gardner-museum.myshopify.com	Ava Gardner Museum	10
 ava-may.de	Ava&May - Germany	22
-ava-may.fr	ava-may.fr	14
 ava-may.it	ava-may.it	1
 ava-md.myshopify.com	Ava MD	10
 ava-rejuvenation.myshopify.com	Ava Rejuvenation	10
@@ -63197,7 +63196,6 @@ cei-express.myshopify.com	CEI Express	10
 ceika-store.com	ceika-store.com	14
 ceikaperformance.myshopify.com	CEIKA Performance France	10
 cej1rc-fr.myshopify.com	NL's Finest Coffee Company	10
-cela.cl	cela.cl	16
 celadon-paris.com	Céladon Paris	9
 celavie.com.br	celavie.com.br	8
 celd.com	celd.com	10
@@ -65675,7 +65673,7 @@ clips-haarspelden.be	Clips	24
 clipsoundandmusic.myshopify.com	clipsoundandmusic	10
 clipstic.com	clipstic.com	14
 cliqkartstore.com	Cliqkartstore	4
-clivecoffee.com	clivecoffee.com	1
+clivecoffee.com	clivecoffee.com	16
 clivesawyer.gallery	Clive Sawyer Gallery	6
 cliveshoes.com	Clive Shoes	22
 cliziashoes.it	cliziashoes	22
@@ -66843,7 +66841,7 @@ comstarproducts.com	comstarproducts.com	14
 comteltechnologies.com.au	Comtel Technologies	6
 comtodo.com	Comtodo	4
 comtradecenter.com	ComTrade Center	6
-comu.com	Comu US	22
+comu.com	Comu US	8
 comune-info.net	Comune-info	4
 con-rangers.myshopify.com	The Con Rangers	10
 con-techinternational.com	Con-Tech	6
@@ -69652,6 +69650,7 @@ cyseymourartstudio.com	Cy Seymour Art Studio	6
 cystic-fibrosis-ireland.myshopify.com	Cystic Fibrosis Ireland	10
 cytechdigitals.com	Cytech Digitals	6
 cytonerd.com	CytoNerd.com	10
+cytrum.com	cytrum.com	10
 cyzographic.myshopify.com	サイゾーグラフィック	10
 cyzy55-6g.myshopify.com	YuLong Lab	10
 czard.com	CZARD	22
@@ -83093,7 +83092,6 @@ force-of-nature-wild-inspired-art.myshopify.com	Stone and Fang Designs	10
 forcedelafamillecalgary.myshopify.com	Force de la Famille Calgary	10
 forcefactor.com	forcefactor.com	14
 forcejackets.com	Force Jackets	6
-forceofnature.com	forceofnature.com	14
 forceofnatureclean.com	Forceofnatureclean	4
 forceoutbaseball.myshopify.com	forceoutbaseball	10
 forceprousa.com	Force Pro USA	6
@@ -91894,7 +91892,6 @@ heyokahealing.co.uk	Aqua-lyr-ae	6
 heypocket.com	Pocket	22
 heypromo.com.au	HeyPromo	6
 heyresearch.xyz	heyresearch.xyz	14
-heyrooted.com	heyrooted.com	14
 heyrowan.com	Rowan, Inc.	24
 heyshop-by-hey.myshopify.com	HeyShop	10
 heyshop.com.ar	heyshop.com.ar	8
@@ -110011,7 +110008,6 @@ maison-de-the-cha-yi.myshopify.com	Maison de thé CHA YI	10
 maison-du-foot.com	Maison-du-foot	4
 maison-et-jardin.myshopify.com	Maison et Jardin	10
 maison-extravaganza.myshopify.com	Maison Extravaganza	10
-maison-fauve.com	maison-fauve.com	14
 maison-fayard-wines.myshopify.com	Maison Fayard Spirits	10
 maison-fragile-2.myshopify.com	Maison Fragile	10
 maison-julie-ferrez.myshopify.com	Maison Julie Ferrez	10
@@ -118133,7 +118129,6 @@ nailepoch.com	Nail Epoch	6
 nailingerie.com.lb	Nai Lingerie	6
 naillac.it	naillac.it	14
 naillycosmetics.com	Nailly Cosmetics Inc	6
-nailmartusa.com	nailmartusa.com	16
 nailprolb.com	Nail Pro Lb	6
 nailreformation.com	Nail Reformation	22
 nails-system.myshopify.com	New Nails System	10
@@ -123784,7 +123779,6 @@ orthopuzzle.cz	Orthopuzzle	4
 orthora-footwear.com	orthora-footwear.com	14
 orthoticshop.com	orthoticshop.com	14
 ortix.co.uk	Ortix	6
-ortizo.com.co	ortizo.com.co	14
 ortles.run	ortles.run	14
 orto-pac.myshopify.com	OrtoPac	10
 ortobela.com	ortobela.com	8
@@ -131510,7 +131504,6 @@ quality-pump-and-supply-co.myshopify.com	Quality Pump and Supply Co	10
 quality-quartz-store.myshopify.com	Quality Quartz Store	8
 quality-seafood-inc.myshopify.com	Quality Seafood, Inc.	10
 quality-woodworking-tools.com	Quality Woodworking Tools	6
-qualitybearingsonline.co.uk	qualitybearingsonline.co.uk	14
 qualitybeastug.myshopify.com	Quality Beast	10
 qualitycartoncigarettes.com	Quality Carton Cigarettes	6
 qualitydomesdirect.com.au	Quality Domes Direct	6
@@ -140446,7 +140439,7 @@ shipwreckmuseum.com	Shipwreckmuseum	4
 shipzipcode.myshopify.com	ShipZipcode	10
 shiraito-online.myshopify.com	しらいとオンライン	10
 shirakashi.myshopify.com	T.Shirakashi Bootmaker	10
-shirees.com	Shirees	9
+shirees.com	Shirees	22
 shirefacialplasticsurgery.myshopify.com	Shire Facial Plastic Surgery	10
 shiretoko.myshopify.com	SHIRETOKO! SUSTAINABLE SHOP	10
 shirindiamond.com	Shirin Diamonds	22
@@ -142950,7 +142943,6 @@ sky-international.com	Sky International	6
 sky-sanctuary.myshopify.com	Sky Sanctuary	10
 skyadventuresppg.com	Sky Adventures PPG	6
 skyboxct.com	Skybox Collectibles	24
-skybygramophone.com	skybygramophone.com	14
 skycojewelry-georgetown.myshopify.com	Georgetown Store	10
 skyconcepts.myshopify.com	skyconcepts	10
 skyconnect101.myshopify.com	SkyConnect101	8
@@ -148172,7 +148164,6 @@ supplyme.com	supplyme.com	14
 supplyshop.co.za	Supply Shop	22
 supplysix.com	Supply6	22
 supplystop.com	supplystop.com	14
-supplystore.com.au	supplystore.com.au	14
 supplytie.com	Supply Tie	22
 support-5175509.myshopify.com	Dr. Jason Dean - BraveTV	10
 support-862.myshopify.com	Rose Wet	10
@@ -158224,7 +158215,7 @@ twwholesale.co.uk	twwholesale.co.uk	16
 twwxyt-es.myshopify.com	albertz benda	10
 txag-store.myshopify.com	TXAG Store	10
 txc-holsters.myshopify.com	TXC Holsters	10
-txc.com.br	TXC	9
+txc.com.br	TXC	22
 txceramics.com	Wholesale flower pots & Planters for a Unique Green Space TX Ceramics	6
 txfamilydocs.myshopify.com	TAFP Foundation	10
 txgxoverland.com	TX:GX Overland	6
@@ -164658,7 +164649,6 @@ williamslawpanama.com	Attorneys at Law Williams & Associates	6
 williamslocksmiths.ie	Williams Locksmiths	6
 williamsonsfactoryshop.co.uk	Williamsons Factory Shop	24
 williamtopp.com	William Topp	6
-williamwoodmirrors.co.uk	williamwoodmirrors.co.uk	14
 willibald.myshopify.com	Willibald Farm	10
 willie-bird.myshopify.com	Willie Bird	10
 willie-nile.myshopify.com	willie-nile	10
