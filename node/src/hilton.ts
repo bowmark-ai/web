@@ -925,12 +925,40 @@ async function runPublic<T>(
   return { envelope, route };
 }
 
-/** This machine's IP was refused: the diagnosis said so (`verdict: "ip"`, set even when the
- * provider's error names no host), or the error carries the `egress_ip_blocked` prefix. */
+/** Hilton's bot defence refused a browserless read made from this process's own address
+ * (`localAddressRefused` in `packages/providers/hilton/rates-local.ts`). The provider marks that
+ * failure the caller's, because the caller's egress choice is the whole difference, so without
+ * this it reads as `hilton_bad_arguments`: "the hotel code you passed is wrong", for a hotel
+ * code that is right. It is an egress refusal, so automatic routing runs the read again on
+ * Bowmark's network. Matched on the sentence, which both ends of this package own. */
+const LOCAL_EGRESS_OPENING = "hilton.com's bot defence refused";
+const LOCAL_EGRESS_SENTENCE = "this read runs browserless from your own address";
+/** Both halves, and the opening ANCHORED: Hilton's argument complaints quote back what the
+ * caller passed (`Hilton's search does not know the place "…"`), so a place holding the
+ * sentence would otherwise turn a bad argument into an egress refusal and buy a browser run. */
+function saysLocalEgressRefused(text: unknown): boolean {
+  return (
+    typeof text === "string" &&
+    text.replace(/^Error:\s*/, "").startsWith(LOCAL_EGRESS_OPENING) &&
+    text.includes(LOCAL_EGRESS_SENTENCE)
+  );
+}
+function localEgressRefused(envelope: RunEnvelope<unknown>): boolean {
+  const failures = (envelope.incomplete as { failures?: unknown } | undefined)?.failures;
+  if (Array.isArray(failures) && failures.length > 0) {
+    return failures.every((f) => saysLocalEgressRefused((f as { error?: unknown })?.error));
+  }
+  return saysLocalEgressRefused(envelope.error);
+}
+
+/** This machine's address was refused: the diagnosis said so (`verdict: "ip"`, set even when the
+ * provider's error names no host), the error carries the `egress_ip_blocked` prefix, or Hilton's
+ * bot defence refused the browserless read this process made. */
 function ipRefused(envelope: RunEnvelope<unknown>): boolean {
   return (
     envelope.diagnosis?.verdict === "ip" ||
-    (typeof envelope.error === "string" && envelope.error.startsWith("egress_ip_blocked"))
+    (typeof envelope.error === "string" && envelope.error.startsWith("egress_ip_blocked")) ||
+    localEgressRefused(envelope)
   );
 }
 

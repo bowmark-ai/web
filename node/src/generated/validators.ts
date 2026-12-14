@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: ed2e3076d7c827fd170269cb3f06c809d3c825f7c8006002140ce15de0059658
-// 7361 checked, 20 unchecked.
+// Manifest version: ac302221c403f645c13e61695180639c57f5fddb57f4bad08181394d5c662d31
+// 7371 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "ed2e3076d7c827fd170269cb3f06c809d3c825f7c8006002140ce15de0059658",
+  "version": "ac302221c403f645c13e61695180639c57f5fddb57f4bad08181394d5c662d31",
   "units": {
     "address_validation": {
       "defs": {
@@ -28498,6 +28498,20 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -28533,8 +28547,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "03eabaee7dbc5161",
-        "getProduct": "232a2f473ff057d6"
+        "search": "c516c5d2b6d14920",
+        "getProduct": "6cdc96cf209f06e8"
       }
     },
     "providers.bestmcp_dev": {
@@ -36184,6 +36198,13 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             },
             {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
               "name": "country",
               "schema": {
                 "k": "string"
@@ -36848,30 +36869,30 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "resolveLocation": "4413bc53cc6e2e3b",
-        "searchBusinesses": "824e851e018704f1",
-        "getBusiness": "d503027c266ec9ba",
-        "getAvailability": "9feca6b8d009a516",
-        "getBookingQuote": "a1b2b7d2901e5b0c",
-        "getSearchSuggestions": "2d2e6e8fab3252de",
-        "listCategories": "fd082853687f3f35",
-        "getBusinessReviews": "5925f48ebf1b87d9",
-        "getBusinessPhotos": "d6eeb6cd5952010c",
-        "listGiftCardOffers": "9a181bc8feaf6e1e",
-        "getBusinessNetwork": "b10e16d93f2d34cb",
-        "bookAppointment": "579cc0abc551c249",
-        "listMyBookings": "e3d80653501d2518",
-        "getMyAppointment": "81cc68ff98a1928a",
-        "cancelAppointment": "a92ce9a2ca691776",
-        "getBusinessContact": "99e2a608564caefd",
-        "listFavorites": "9e9036c660d8ccd9",
-        "addFavorite": "2b2d94ba924272c7",
-        "removeFavorite": "2b2d94ba924272c7",
-        "writeReview": "e8fb78fc2b540ac0",
-        "sendMessageToBusiness": "29d3df490a59fd47",
-        "getMyProfile": "37755d46169340d0",
-        "updateMyProfile": "3d3de536f786e2b4",
-        "listMyGiftCards": "443011b355f1df63"
+        "resolveLocation": "e75ef8099a6985d8",
+        "searchBusinesses": "6b121de5bdd3bfb9",
+        "getBusiness": "a7b7d63525988a4c",
+        "getAvailability": "b946a38450d9ffdd",
+        "getBookingQuote": "57cf4949ca1685bd",
+        "getSearchSuggestions": "6d773ce8af172552",
+        "listCategories": "56a5cae2f45aa154",
+        "getBusinessReviews": "b7b343a6d5070b49",
+        "getBusinessPhotos": "53967cd72e9ab883",
+        "listGiftCardOffers": "765cdd316889a678",
+        "getBusinessNetwork": "7fe9f2aca76e089d",
+        "bookAppointment": "ae615bf11c51fa0e",
+        "listMyBookings": "49dbdd459b891d46",
+        "getMyAppointment": "4cee1d8a883e0ce0",
+        "cancelAppointment": "38f7912486365a7c",
+        "getBusinessContact": "9014ae3ab771a176",
+        "listFavorites": "71c579952823ce1d",
+        "addFavorite": "8a0405680a32ae7a",
+        "removeFavorite": "8a0405680a32ae7a",
+        "writeReview": "3814ada57aab4d72",
+        "sendMessageToBusiness": "58f16db01705988f",
+        "getMyProfile": "a4c7d444f7670deb",
+        "updateMyProfile": "5f60a62190189eb3",
+        "listMyGiftCards": "8655140a3bdff3ad"
       }
     },
     "providers.borsheims": {
@@ -56721,6 +56742,13 @@ export const VALIDATORS: ValidatorTable = {
                     "k": "number"
                   },
                   "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
                 }
               ]
             },
@@ -56824,17 +56852,17 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listOrders": "4b732c46115c82cb",
-        "search": "666e4d2a8aad25bc",
-        "findProducts": "cf46febf894072e6",
-        "getProduct": "0761eafc641209b7",
-        "listCategories": "85cd26f1c4ab9f0a",
-        "listGiftCards": "00234612506a1c01",
-        "findWarehouses": "4d0070bdee50ba0f",
-        "getGasPrices": "5eb4a2d6604cf7f8",
-        "getMembershipPlans": "f4fb3e7c9973e441",
-        "signup": "7b965bb5c31f9d5c",
-        "confirmSignup": "e9b7353762c44a6e"
+        "listOrders": "64f5f12e53906f10",
+        "search": "3205954daf330f96",
+        "findProducts": "6ec9aefa4e1a51e9",
+        "getProduct": "36857a2a926c2aa5",
+        "listCategories": "22787196930ea190",
+        "listGiftCards": "e8d5df67ec150e9c",
+        "findWarehouses": "ae021c050f937baf",
+        "getGasPrices": "a92a2dea8fb9bb86",
+        "getMembershipPlans": "9c59278dce2fe2ce",
+        "signup": "fc34b0716984dfb0",
+        "confirmSignup": "21be042eccbf17b4"
       }
     },
     "providers.countycourt_vic_gov_au": {
@@ -58616,6 +58644,133 @@ export const VALIDATORS: ValidatorTable = {
         "getOrganization": "4cc9c286739ce444",
         "getFundingRounds": "1198090f86f3f298",
         "searchOrganizations": "a20a8e84fb31f389"
+      }
+    },
+    "providers.crunchyroll": {
+      "defs": {
+        "CrunchyrollSearchCatalogArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "series"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "movie_listing"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "episode"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "top_results"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "CrunchyrollSeasonIdArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "seasonId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "CrunchyrollSeriesIdArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "seriesId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchCatalog": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CrunchyrollSearchCatalogArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getSeries": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CrunchyrollSeriesIdArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listSeasons": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CrunchyrollSeriesIdArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listEpisodes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CrunchyrollSeasonIdArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchCatalog": "f9caaa3d673a5751",
+        "getSeries": "9cd27a544a9a232e",
+        "listSeasons": "a3d81b4607c3dfb4",
+        "listEpisodes": "5d1ec059f903efb3"
       }
     },
     "providers.crutchfield": {
@@ -117997,6 +118152,39 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "InstacartFindRecipesForProductArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "productId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "shopId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "postalCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "zoneId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "InstacartGetCartArgs": {
           "k": "object",
           "props": [
@@ -118345,6 +118533,32 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            }
+          ]
+        },
+        "InstacartListDeliveryWindowsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "checkoutSessionId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "startDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "endDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
             }
           ]
         },
@@ -118781,6 +118995,45 @@ export const VALIDATORS: ValidatorTable = {
               "name": "InstacartGetRecipeArgs"
             },
             "optional": false
+          }
+        ],
+        "findRecipesForProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "InstacartFindRecipesForProductArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listDeliveryWindows": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "InstacartListDeliveryWindowsArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
           }
         ],
         "listOrders": [
@@ -119494,48 +119747,50 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findLocation": "172857b5ede9ff48",
-        "listStores": "482c83f95c7bbb4d",
-        "getStore": "ad10c4236165915e",
-        "compareStores": "429be0bef85e5bf1",
-        "getProduct": "e9433e02544c559e",
-        "listDeals": "ee350f56d06d1795",
-        "listDepartments": "83f3f90c397b5e4a",
-        "listDepartmentProducts": "5cce3175d3dcba73",
-        "getDeliveryEstimate": "d9061b58e6846db5",
-        "searchProducts": "b7f934605f174989",
-        "suggestSearches": "d3980483e9d77aac",
-        "getWeeklyAd": "1909709b2a391eb3",
-        "getStoreHours": "0fb9b6613abbdc6d",
-        "getProductReviews": "c07a881166b524d1",
-        "getRecipe": "ab5d8f2372ea3165",
-        "listOrders": "d274975a4b58d407",
-        "listMyAddresses": "24391b93fc1b804f",
-        "listCarts": "881fd6a4af2f8fc8",
-        "getCart": "233df7b91ea1c0ef",
-        "getMyAccount": "1fe227cc13ba5fe1",
-        "listMyLists": "7412394e44a63eae",
-        "listFavorites": "b818ef39acc5c014",
-        "listBuyItAgain": "8e869025faf03890",
-        "getOrder": "fae79c04e269412f",
-        "getList": "0bd111b746b50e80",
-        "clipCoupon": "f8846b98ae875493",
-        "messageShopper": "474540cee20c6dca",
-        "addToCart": "97eed9206fae654c",
-        "removeFromCart": "97eed9206fae654c",
-        "reorder": "6e998cd9e5458759",
-        "deleteAddress": "d95f80fc4494ac1d",
-        "addAddress": "a6b55f10e2c2251f",
-        "updateAddress": "6ee1a7cf0cb32975",
-        "createList": "4277e33e5bbd8969",
-        "addToList": "a11bae0a37e5f352",
-        "linkLoyaltyCard": "2e3da36d9055c8a1",
-        "updateMyAccount": "e7c9ebb44c9224b7",
-        "favoriteProduct": "702b95d6ddcf2ec9",
-        "listCoupons": "4738e54e93f3d690",
-        "getClosestStoreLocation": "978cef6fed9e9758",
-        "getStoreLocation": "57c9bcf8f675c875",
-        "searchHelpArticles": "a2570dc9a20660a6"
+        "findLocation": "4f157492281c76e8",
+        "listStores": "81f4ff2b73681ee3",
+        "getStore": "d4a36469065a833b",
+        "compareStores": "4f066bfb3ece5dd4",
+        "getProduct": "4898b6dcf3190ccd",
+        "listDeals": "df8bfbbe25a3d27d",
+        "listDepartments": "d3f0449a3221bc66",
+        "listDepartmentProducts": "f0f262b98892078e",
+        "getDeliveryEstimate": "907fdec2f46ab806",
+        "searchProducts": "ca57be12016c3cbf",
+        "suggestSearches": "91a51b4949a4da60",
+        "getWeeklyAd": "bfe58d2fc3aef14f",
+        "getStoreHours": "435bf2a87056b781",
+        "getProductReviews": "65144554064fd157",
+        "getRecipe": "5dc859770f3f899d",
+        "findRecipesForProduct": "124a057c3af99d58",
+        "listDeliveryWindows": "0d32164abdde6298",
+        "listOrders": "7c0312e95f817ad2",
+        "listMyAddresses": "a07ed35089812cf1",
+        "listCarts": "2f9f2eb51c8beff3",
+        "getCart": "eea477a2ab252888",
+        "getMyAccount": "e937dd2865048b3e",
+        "listMyLists": "7d9dda067b23a955",
+        "listFavorites": "19c45010ba59e038",
+        "listBuyItAgain": "b14b2ba6bea3391c",
+        "getOrder": "8c1ad6ac8d7aaacd",
+        "getList": "85bec94383d98cfe",
+        "clipCoupon": "cfcbfbe201185dde",
+        "messageShopper": "d04904fd68e2ecbc",
+        "addToCart": "fd75b5cac3e607ff",
+        "removeFromCart": "fd75b5cac3e607ff",
+        "reorder": "372b93eba3879e69",
+        "deleteAddress": "69ac93885a9b7711",
+        "addAddress": "ff575125b6fd496a",
+        "updateAddress": "6a2526ee41043bb6",
+        "createList": "82f82e9b27ab3fc9",
+        "addToList": "e7833808a4ab54b9",
+        "linkLoyaltyCard": "3b39d24112af59c3",
+        "updateMyAccount": "70f0f18104e664b7",
+        "favoriteProduct": "fa79837951af9225",
+        "listCoupons": "8ccfccfb4142f6c7",
+        "getClosestStoreLocation": "09ab04154e8b30c0",
+        "getStoreLocation": "ebac3b85e999b2e8",
+        "searchHelpArticles": "cb46117472cbf020"
       }
     },
     "providers.instagram": {
@@ -132541,6 +132796,13 @@ export const VALIDATORS: ValidatorTable = {
                     "k": "number"
                   },
                   "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
                 }
               ]
             },
@@ -133248,7 +133510,7 @@ export const VALIDATORS: ValidatorTable = {
         "listFollowing": "16d383c193a4beae",
         "browseFilms": "384e6c0b810b881f",
         "listMemberLikes": "41e944b41aa9a937",
-        "getWatchlist": "41e944b41aa9a937",
+        "getWatchlist": "1b216c5fcbc9fa79",
         "memberDiary": "c79f3a7238fbd298",
         "listFriendsActivity": "a7547ca113fc6d2b",
         "addToWatchlist": "48c50ec14c69e7ec",
@@ -192951,6 +193213,61 @@ export const VALIDATORS: ValidatorTable = {
         "getScentProducts": "dc5bf70f903b1383"
       }
     },
+    "providers.sam_gov": {
+      "defs": {},
+      "functions": {
+        "searchExclusions": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "page",
+            "schema": {
+              "k": "number"
+            },
+            "optional": false
+          },
+          {
+            "name": "includeInactive",
+            "schema": {
+              "k": "boolean"
+            },
+            "optional": false
+          }
+        ],
+        "searchOpportunities": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "page",
+            "schema": {
+              "k": "number"
+            },
+            "optional": false
+          },
+          {
+            "name": "includeInactive",
+            "schema": {
+              "k": "boolean"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchExclusions": "4e0f47acd6e83be0",
+        "searchOpportunities": "ce6cc3e2a43c8a26"
+      }
+    },
     "providers.samsclub": {
       "defs": {},
       "functions": {
@@ -208010,6 +208327,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "SsaGetFullRetirementAgeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "birthYear",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            }
+          ]
+        },
         "SsaListHearingOfficesArgs": {
           "k": "object",
           "props": [
@@ -208043,6 +208372,17 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getAnnualFigures": [],
+        "getFullRetirementAge": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SsaGetFullRetirementAgeArgs"
+            },
+            "optional": false
+          }
+        ],
         "getFieldOffice": [
           {
             "name": "args",
@@ -208085,10 +208425,12 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getFieldOffice": "7afbc85f092cce32",
-        "listHearingOffices": "7fad2e26d010f0c9",
-        "offices": "c8710daed775e724",
-        "aljStats": "32bd24f2de0b89ae"
+        "getAnnualFigures": "0867b0dd8b048495",
+        "getFullRetirementAge": "ba620faa7bd9328a",
+        "getFieldOffice": "26b9851d8783cd18",
+        "listHearingOffices": "80634c4a5ead7c8a",
+        "offices": "97dc47aad36314b1",
+        "aljStats": "9834212166d10bef"
       }
     },
     "providers.stackexchange": {
@@ -221092,6 +221434,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -221182,14 +221531,14 @@ export const VALIDATORS: ValidatorTable = {
         "listClassifications": []
       },
       "digests": {
-        "search": "b4ce43e14955bee9",
-        "searchAttractions": "8f745bd8050206b6",
-        "searchVenues": "d02845cd1eda571d",
-        "getAttraction": "6a4c42dc0270d9f1",
-        "listAttractionReviews": "6123b1ffbc8218e0",
-        "listPopularEvents": "21dac3ae985d5a31",
-        "getVenue": "9ea720b8869201bd",
-        "listClassifications": "2b7c0695882b40ec"
+        "search": "cd000d7a83a6f1ed",
+        "searchAttractions": "38df5c2cb592aafb",
+        "searchVenues": "2f5248f5a43b9c7b",
+        "getAttraction": "303bf2f2324c493a",
+        "listAttractionReviews": "d9f6dec9be394452",
+        "listPopularEvents": "d59251ebf8d816f5",
+        "getVenue": "f1c4e6957248d2fd",
+        "listClassifications": "abf71f4cbaa37064"
       }
     },
     "providers.ticketmaster_mx": {

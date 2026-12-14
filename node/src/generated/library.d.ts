@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: ed2e3076d7c827fd170269cb3f06c809d3c825f7c8006002140ce15de0059658
-// 104 capabilities, 1173 providers, 7389 typed functions, 20 refused.
+// Manifest version: ac302221c403f645c13e61695180639c57f5fddb57f4bad08181394d5c662d31
+// 104 capabilities, 1175 providers, 7399 typed functions, 20 refused.
 // 151,894 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -22146,8 +22146,10 @@ declare namespace BowmarkProvider_bestbuy_ca {
   // ── Best Buy Canada — the unit's own declarations, verbatim ──
 interface SearchArgs {
   query: string;
-  page?: number;
-  pageSize?: number;
+  page?: number; // Site page to read (1-based, default 1)
+  pageSize?: number; // Products per answer, 1-100 (default 24); `limit` is the same
+  limit?: number; // Same as pageSize
+  after?: string; // coverage.nextCursor from an earlier search answer with the same query: reads the next page at that walk's page size
 }
 
 interface BestBuyCaSearchResult {
@@ -22170,6 +22172,8 @@ interface BestBuyCaSearchPage {
   page: number;
   totalPages: number;
   products: BestBuyCaSearchResult[];
+  coverage: ListCoverage; // How much of the match list this answer is (`available` is bestbuy.ca's own count); pass coverage.nextCursor back as after, with the same query, for the next page; null at the end
+  warnings?: string[]; // Why the answer is short of what the site holds, when it is
 }
 
 interface BestBuyCaProduct extends BestBuyCaSearchResult {
@@ -22183,9 +22187,28 @@ interface BestBuyCaProduct extends BestBuyCaSearchResult {
   description: string | null;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /** Search products and check CAD prices and stock on Best Buy Canada (bestbuy.ca) */
   interface Unit {
-    /** Search Best Buy Canada (bestbuy.ca) for products by keywords, with CAD prices */
+    /**
+     * Search Best Buy Canada (bestbuy.ca) for products by keywords, with CAD prices. One site page
+     * per answer (`pageSize` 1-100, default 24). `coverage.available` is bestbuy.ca's own match
+     * count; pass `coverage.nextCursor` back as `after` with the same query to read the next page,
+     * until it is null. bestbuy.ca serves only the first 2,000 matches of a query: a walk that
+     * reaches that point ends `source-cap` with a warning to narrow the query. A page the site
+     * fails is asked for once more through the cursor, then the walk ends `source-failed`, never
+     * `complete`. bestbuy.ca reorders its matches between pages, so a long walk can receive fewer
+     * distinct products than it states; the last answer then says `source-cap` with how many were
+     * never served, never `complete`. Example: search({ query: "airpods pro" }).
+     */
     search(args: SearchArgs): Promise<BestBuyCaSearchPage>;
 
     /** Read one bestbuy.ca product by sku: CAD price, sale state, online and in-store stock */
@@ -26978,6 +27001,7 @@ interface booksySearchBusinessesArgs {
   hasOnlineServices?: boolean;
   page?: number; // 1-based.
   limit?: number; // 1-50, default 20.
+  after?: string; // coverage.nextCursor from an earlier answer to the same search: reads the next page at that walk's page size
   country?: string;
 }
 
@@ -27012,6 +27036,8 @@ interface booksyBusinessPage {
   total: number | null;
   location: { id: number; name: string | null; type: string | null } | null;
   businesses: booksyBusinessCard[];
+  coverage: ListCoverage; // How much of the search this answer is (`available` is Booksy's own count, null past the 10,000 it stops counting at); pass coverage.nextCursor back as after, with the same search, for the next page; null at the end
+  warnings?: string[]; // What this walk could not read, and how to reach it
 }
 
 interface booksyGetBusinessArgs {
@@ -27388,6 +27414,15 @@ interface booksyMyGiftCards {
   giftCards: booksyMyGiftCard[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Booksy marketplace for barbers, salons, spas and other appointment businesses: search
    * businesses near a place, a business's services, staff, prices and open times, a booking
@@ -27402,7 +27437,9 @@ interface booksyMyGiftCards {
 
     /**
      * Search Booksy businesses by text, category or treatment near a region or coordinates: id,
-     * name, address, rating, top services. Paged.
+     * name, address, rating, top services. `coverage` says how much of Booksy's count this page
+     * is; pass coverage.nextCursor back as after to read on (Booksy serves the first 10,000 of a
+     * search).
      */
     searchBusinesses(args: booksySearchBusinessesArgs): Promise<booksyBusinessPage>;
 
@@ -42384,6 +42421,15 @@ interface CostcoSignedInOrderPage {
   nextCursor: string | null;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Costco's own search-bar autocomplete suggestions, and its discounted gift cards with brand,
    * face value and price.
@@ -42407,9 +42453,11 @@ interface CostcoSignedInOrderPage {
     /**
      * Finds Costco products whose name matches the words given, returning each match's item number
      * and page URL so getProduct can read its price. Matches on the product URL slug only; no
-     * price, stock or brand rides with a match. Optional `limit` defaults to 20.
+     * price, stock or brand rides with a match. Optional `limit` defaults to 20 (up to 100).
+     * `coverage` says how much of the whole match list this page is; pass coverage.nextCursor back
+     * as `after` with the same query for the next page.
      */
-    findProducts(query: string, options?: {limit?: number}): Promise<{ results: CostcoProductLink[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+    findProducts(query: string, options?: {limit?: number /* 1-100, default 20. */, after?: string /* coverage.nextCursor from an earlier answer to the same query: reads the next page */}): Promise<{ results: CostcoProductLink[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; coverage: ListCoverage /* How much of the whole match list this answer is (available is the number of matches); pass coverage.nextCursor back as after, with the same query, for the next page; null at the end */ }>;
 
     /**
      * One Costco product page, by item number or product URL: name, brand, price, currency, stock
@@ -43495,6 +43543,158 @@ interface CrunchbaseOrganizationSearchHit {
      * description for each candidate. Same caller-browser door as `getOrganization`.
      */
     searchOrganizations(query: string): Promise<CrunchbaseOrganizationSearchHit[]>;
+  }
+}
+
+declare namespace BowmarkProvider_crunchyroll {
+  // ── Crunchyroll — the unit's own declarations, verbatim ──
+interface CrunchyrollSeriesRow {
+  kind?: string; // series, movie_listing or episode (search rows only)
+  id: string;
+  title: string;
+  description: string;
+  slug: string | null;
+  url: string | null; // crunchyroll.com series page
+  launchYear: number | null;
+  seasonCount: number | null;
+  episodeCount: number | null;
+  maturityRatings: string[];
+  isSubbed: boolean | null;
+  isDubbed: boolean | null;
+  isSimulcast: boolean | null;
+  audioLocales: string[];
+  subtitleLocales: string[];
+  categories: string[];
+  posterTall: string | null;
+  posterWide: string | null;
+}
+
+interface CrunchyrollEpisodeRow {
+  kind?: string;
+  id: string;
+  seriesId: string | null;
+  seasonId: string | null;
+  title: string;
+  description: string;
+  episodeNumber: number | null;
+  episodeLabel: string | null;
+  seasonNumber: number | null;
+  airDate: string | null;
+  durationMs: number | null;
+  maturityRatings: string[];
+  isSubbed: boolean | null;
+  isDubbed: boolean | null;
+  audioLocale: string | null;
+  slug: string | null;
+  url: string | null; // crunchyroll.com watch page
+  thumbnail: string | null;
+}
+
+interface CrunchyrollSeasonRow {
+  id: string;
+  seriesId: string;
+  title: string;
+  seasonNumber: number | null;
+  sequenceNumber: number | null;
+  isComplete: boolean | null;
+  isDubbed: boolean | null;
+  isSubbed: boolean | null;
+  audioLocales: string[];
+  subtitleLocales: string[];
+  seasonTags: string[];
+  episodeCount: number | null;
+}
+
+interface CrunchyrollSeriesDetail {
+  id: string;
+  title: string;
+  description: string;
+  slug: string | null;
+  url: string | null; // crunchyroll.com series page
+  launchYear: number | null;
+  seasonCount: number | null;
+  episodeCount: number | null;
+  maturityRatings: string[];
+  isSubbed: boolean | null;
+  isDubbed: boolean | null;
+  isSimulcast: boolean | null;
+  audioLocales: string[];
+  subtitleLocales: string[];
+  categories: string[];
+  posterTall: string | null;
+  posterWide: string | null;
+  contentProvider: string | null;
+  awards: string[];
+}
+
+interface CrunchyrollSearchCatalogArgs {
+  query: string;
+  type?: "series" | "movie_listing" | "episode" | "top_results";
+  limit?: number; // default 10
+  after?: string; // coverage.nextCursor of an earlier answer for the same query and type: the next rows
+}
+
+interface CrunchyrollSeriesIdArgs {
+  seriesId: string;
+}
+
+interface CrunchyrollSeasonIdArgs {
+  seasonId: string;
+}
+
+interface CrunchyrollSearchPage {
+  total: number;
+  items: (CrunchyrollSeriesRow | CrunchyrollEpisodeRow)[];
+  coverage: ListCoverage;
+}
+
+interface CrunchyrollSeasonList {
+  total: number;
+  items: CrunchyrollSeasonRow[];
+}
+
+interface CrunchyrollEpisodeList {
+  total: number;
+  items: CrunchyrollEpisodeRow[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * Crunchyroll anime catalog — search shows, read series, seasons and episodes, browse by genre
+   * and simulcast season; watchlist, history and lists for a signed-in caller.
+   */
+  interface Unit {
+    /**
+     * Search Crunchyroll's anime catalog by title words: series, movies or episodes with ids that
+     * feed getSeries, listSeasons and listEpisodes.
+     */
+    searchCatalog(args: CrunchyrollSearchCatalogArgs): Promise<CrunchyrollSearchPage>;
+
+    /**
+     * Read one series by id: description, launch year, season and episode counts, audio and
+     * subtitle languages, categories and artwork.
+     */
+    getSeries(args: CrunchyrollSeriesIdArgs): Promise<CrunchyrollSeriesDetail>;
+
+    /**
+     * List a series' seasons (and dub seasons) with their ids, numbers, languages and episode
+     * counts.
+     */
+    listSeasons(args: CrunchyrollSeriesIdArgs): Promise<CrunchyrollSeasonList>;
+
+    /**
+     * List the episodes of one season in order: number, title, description, air date, duration and
+     * watch url.
+     */
+    listEpisodes(args: CrunchyrollSeasonIdArgs): Promise<CrunchyrollEpisodeList>;
   }
 }
 
@@ -74607,9 +74807,9 @@ interface HackerNewsGetThreadArgs {
      * (`complete`). HN re-ranks its lists by the minute, so each page reads the highest-ranked
      * stories this walk has not served yet: nothing repeats, and a story that moved up since the
      * last page comes first on the next. A story HN fails to serve is asked for once more on the
-     * next page, then the walk ends `source-failed`, never `complete`. For list top, `kids` comes
-     * back empty on the first page (those bodies come from HN's search index, which has no reply
-     * ids); call getItem(id) for a story's reply ids. Example: topStories({ limit: 5 }).
+     * next page, then the walk ends `source-failed`, never `complete`. `kids` comes back empty for
+     * most stories (their bodies come from HN's search index, which has no reply ids); call
+     * getItem(id) for a story's reply ids. Example: topStories({ limit: 5 }).
      */
     topStories(args?: HackerNewsTopStoriesArgs): Promise<HackerNewsItem[]>;
 
@@ -83706,6 +83906,35 @@ interface InstacartRecipe {
   steps: string[]; // the instructions, in order
 }
 
+interface InstacartFindRecipesForProductArgs {
+  productId: string;
+  shopId: string;
+  postalCode: string;
+  zoneId: string;
+}
+
+interface InstacartProductRecipe {
+  id: string;
+  name: string;
+  slug: string | null;
+  source: string | null;
+}
+
+interface InstacartListDeliveryWindowsArgs {
+  checkoutSessionId: string;
+  startDate: string;
+  endDate: string;
+}
+
+interface InstacartDeliveryWindow {
+  id: string;
+  serviceType: string | null;
+  startAt: string | null;
+  endAt: string | null;
+  price: string | null;
+  available: boolean | null;
+}
+
 interface SignedInOrder {
   id: string; // the shop's own order id
   placedAt: string | null; // ISO 8601 (YYYY-MM-DD when the shop gives only a date)
@@ -84089,6 +84318,15 @@ interface InstacartUpdateMyAccountResult {
      * ingredient (quantity, unit, the recipe's own line) and the numbered steps.
      */
     getRecipe(args: InstacartGetRecipeArgs): Promise<InstacartRecipe>;
+
+    /** Lists recipes that use a given product at a store — the finder getRecipe's id comes from. */
+    findRecipesForProduct(args: InstacartFindRecipesForProductArgs): Promise<InstacartProductRecipe[]>;
+
+    /**
+     * Lists the delivery or pickup time slots the signed-in customer can choose for a cart at
+     * their address, with each slot's price.
+     */
+    listDeliveryWindows(args: InstacartListDeliveryWindowsArgs, opts?: ConnectionOption): Promise<InstacartDeliveryWindow[]>;
 
     /**
      * The signed-in customer's own Instacart orders, newest first — order id, when, the store,
@@ -92786,12 +93024,15 @@ interface ListCoverage {
     listMemberLikes(args: {member: string, limit?: number}): Promise<{ results: LetterboxdMemberFilm[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
 
     /**
-     * Lists the films on a member's public watchlist — { member: "dave" }, with `limit` capping
-     * rows (default 28, max 112, 28 per page). Returns slug (what `film` takes), title, year and
-     * URL, with `total` the watchlist size; a private watchlist throws. Reads the server-rendered
-     * poster grid without a browser. Signed-in own-watchlist reads are not covered.
+     * Lists the films on a member's public watchlist — { member: "dave", limit?, after? }, with
+     * `limit` capping rows (default 28, max 112, 28 per page). Returns slug (what `film` takes),
+     * title, year and URL, newest-added first, with `total` the watchlist size and `coverage`
+     * saying how much of it this answer is; pass `coverage.nextCursor` back as `after` with the
+     * same member to read on (null on the last page). A private watchlist throws. Reads the
+     * server-rendered poster grid without a browser. Signed-in own-watchlist reads are not
+     * covered.
      */
-    getWatchlist(args: {member: string, limit?: number}): Promise<{ results: LetterboxdMemberFilm[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+    getWatchlist(args: {member: string, limit?: number, after?: string /* coverage.nextCursor from the previous page of the SAME member watchlist */}): Promise<{ results: LetterboxdMemberFilm[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; coverage: ListCoverage /* How much of the watchlist this answer is; pass coverage.nextCursor back as after for the next page, null on the last */ }>;
 
     /**
      * Reads a member's activity feed: every film they logged, with their own star rating, the date
@@ -131875,6 +132116,80 @@ interface ScentProduct {
   }
 }
 
+declare namespace BowmarkProvider_sam_gov {
+  // ── SAM.gov — the unit's own declarations, verbatim ──
+interface SamExclusionRow {
+  id: string;
+  name: string;
+  classification: string | null; // Individual, Firm, Vessel, Special Entity Designation
+  exclusionType: string | null;
+  program: string | null;
+  excludingAgency: string | null;
+  active: boolean;
+  activationDate: string | null;
+  terminationDate: string | null;
+  uei: string | null;
+  cageCode: string | null;
+  city: string | null;
+  state: string | null;
+  country: string | null;
+  searchUrl: string; // the sam.gov search page for this query; the site has no stable per-record page
+}
+
+interface SamOpportunityRow {
+  id: string;
+  title: string;
+  noticeType: string | null;
+  solicitationNumber: string | null;
+  agency: string | null;
+  office: string | null;
+  active: boolean;
+  publishDate: string | null;
+  responseDate: string | null;
+  url: string;
+}
+
+interface SamExclusionPage {
+  results: SamExclusionRow[];
+  total: number | null; // matches the site reports
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[]; // non-empty when results is a partial list
+}
+
+interface SamOpportunityPage {
+  results: SamOpportunityRow[];
+  total: number | null; // matches the site reports
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[]; // non-empty when results is a partial list
+}
+
+  /**
+   * Searches the US government's SAM.gov: federal exclusions (debarred or suspended people and
+   * firms) and contract opportunities, no login.
+   */
+  interface Unit {
+    /**
+     * Searches SAM.gov exclusions (debarments, suspensions) by name or free text, e.g. "acme", no
+     * login. Returns a page envelope of rows with name, classification, exclusion type, excluding
+     * agency, active flag, dates, UEI, CAGE and location. Active exclusions only unless
+     * includeInactive is true.
+     */
+    searchExclusions(query: string, page: number, includeInactive: boolean): Promise<SamExclusionPage>;
+
+    /**
+     * Searches SAM.gov federal contract opportunities by keyword, e.g. "software", no login.
+     * Returns a page envelope of notices with title, notice type, solicitation number, agency,
+     * office, publish and response dates and the notice url. Active notices only unless
+     * includeInactive is true.
+     */
+    searchOpportunities(query: string, page: number, includeInactive: boolean): Promise<SamOpportunityPage>;
+  }
+}
+
 declare namespace BowmarkProvider_samsclub {
   // ── Sam's Club — the unit's own declarations, verbatim ──
 interface SamsclubInstantSavingsItem {
@@ -142680,6 +142995,28 @@ interface SsaAljStatsResult {
   warnings: string[];
 }
 
+interface SsaGetFullRetirementAgeArgs {
+  birthYear: number;
+}
+
+interface SsaFullRetirementAge {
+  birthYear: number;
+  years: number;
+  months: number;
+  label: string;
+  reductionAt62Percent: number;
+  percentOfFullBenefitAt62: number;
+  note: string;
+}
+
+interface SsaAnnualFigures {
+  colaPercent: number;
+  effectiveYear: number; // the December benefit year the COLA applies to
+  headline: string;
+  cpiW: { baseYear: number; baseAverage: number; currentYear: number; currentAverage: number };
+  sourceUrl: string;
+}
+
   /**
    * Which Social Security field office and disability hearing office (OHO) serve a ZIP code —
    * address, phone, fax, TTY and opening hours, from ssa.gov's own office locator — and how
@@ -142687,6 +143024,18 @@ interface SsaAljStatsResult {
    * disability claims, from SSA's published ALJ disposition data. No login.
    */
   interface Unit {
+    /**
+     * The latest Social Security cost-of-living adjustment (COLA) from SSA's fact sheet: the
+     * percent, the benefit year it applies to and the CPI-W averages it was computed from.
+     */
+    getAnnualFigures(): Promise<SsaAnnualFigures>;
+
+    /**
+     * Full retirement age for a birth year, and the percent the benefit is reduced for claiming at
+     * 62 (SSA's published schedule).
+     */
+    getFullRetirementAge(args: SsaGetFullRetirementAgeArgs): Promise<SsaFullRetirementAge>;
+
     /**
      * Get one Social Security field office by its 3-character office code — address, phone, fax,
      * TTY, weekly opening hours and the hearing office it reports to.
@@ -151596,8 +151945,9 @@ interface SearchEventsArgs {
   startDate?: string; // First day, YYYY-MM-DD.
   endDate?: string; // Last day, YYYY-MM-DD.
   category?: string; // "music", "sports", "arts" or "family". Applies to city searches.
-  page?: number; // Zero-based page.
+  page?: number; // Zero-based site page of 20 rows, 0-48 (the site serves no more). Prefer after to read on.
   limit?: number; // 1-50, default 20. Larger values are clamped to 50.
+  after?: string; // coverage.nextCursor from the previous answer to the SAME search, to read on
 }
 
 interface TicketmasterEventSearch {
@@ -151607,6 +151957,7 @@ interface TicketmasterEventSearch {
   appliedLimit: number;
   source: string;
   notes: string[];
+  coverage: ListCoverage; // How much of the match list this answer is; pass coverage.nextCursor back as after for the next rows, null at the end or past the site's 980-row reach
 }
 
 interface SuggestArgs {
@@ -151738,8 +152089,12 @@ interface ListCoverage {
      * family shows, by city (Chicago, Denver, Austin, New York, Los Angeles, Nashville), artist,
      * team or keyword and a date range. Example: { city: 'Chicago', category: 'music', startDate:
      * '2026-11-14', endDate: '2026-11-15' } for concerts in Chicago this weekend. Each event has
-     * the venue, start time, sale status, presales and the ticket page url. It never buys; the url
-     * is where a person checks out.
+     * the venue, start time, sale status, presales and the ticket page url. `limit` (up to 50) is
+     * filled across the site's 20-row pages; `coverage` says how much of the `total` matches this
+     * answer is, and `coverage.nextCursor` passed back as `after` with the same search reads on.
+     * The site serves only the first 980 matches of any search: past that `nextCursor` is null and
+     * a note says to narrow by date or category. It never buys; the url is where a person checks
+     * out.
      */
     search(args: SearchEventsArgs): Promise<TicketmasterEventSearch>;
 
@@ -650002,6 +650357,7 @@ interface BowmarkProviders {
   crtc_applications: BowmarkProvider_crtc_applications.Unit;
   cruiselakegeneva: BowmarkProvider_cruiselakegeneva.Unit;
   crunchbase: BowmarkProvider_crunchbase.Unit;
+  crunchyroll: BowmarkProvider_crunchyroll.Unit;
   crutchfield: BowmarkProvider_crutchfield.Unit;
   culturefly: BowmarkProvider_culturefly.Unit;
   curiocity: BowmarkProvider_curiocity.Unit;
@@ -650602,6 +650958,7 @@ interface BowmarkProviders {
   safetywing: BowmarkProvider_safetywing.Unit;
   safeway: BowmarkProvider_safeway.Unit;
   saltandstone: BowmarkProvider_saltandstone.Unit;
+  sam_gov: BowmarkProvider_sam_gov.Unit;
   samsclub: BowmarkProvider_samsclub.Unit;
   samsung: BowmarkProvider_samsung.Unit;
   scaletowin: BowmarkProvider_scaletowin.Unit;

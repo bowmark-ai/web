@@ -405,8 +405,10 @@ await getHotel({ hotel: "NYCNHHH" }, { route: "local" }); // force a route
 ```
 
 - Leave `route` out (or `"auto"`) for the split above. With `auto`, a local read refused on this
-  machine's IP (`egress_ip_blocked`) runs once more on Bowmark's network and says so
-  (`meta.fallbackFrom: "local"`); a route you named is never retried elsewhere.
+  machine's address (`egress_ip_blocked`) runs once more on Bowmark's network and says so
+  (`meta.fallbackFrom: "local"`); a route you named is never retried elsewhere. Hilton's bot
+  defence refusing the browserless read your process made counts as that refusal, even though
+  Hilton named no IP: it is `egress_ip_blocked`, never `hilton_bad_arguments`.
 - `meta.caveats` is set when the answer is real but narrower than asked and no call failed
   (e.g. `usePoints` on `searchHotels` prices in cash; `fromPoints` is Points Explorer's lowest
   reward). A run where a call FAILED throws instead.

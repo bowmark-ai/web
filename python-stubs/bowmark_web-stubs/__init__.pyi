@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: ed2e3076d7c827fd170269cb3f06c809d3c825f7c8006002140ce15de0059658
-# 104 capabilities, 1173 providers, 7361 typed functions, 20 refused.
+# Manifest version: ac302221c403f645c13e61695180639c57f5fddb57f4bad08181394d5c662d31
+# 104 capabilities, 1175 providers, 7371 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -13926,6 +13926,8 @@ class Prv_bestbuy_ca_SearchArgs_In(TypedDict):
     query: str
     page: NotRequired[float]
     pageSize: NotRequired[float]
+    limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_bestbuy_ca_BestBuyCaSearchPage_Out(TypedDict):
     query: str
@@ -13933,6 +13935,8 @@ class Prv_bestbuy_ca_BestBuyCaSearchPage_Out(TypedDict):
     page: float
     totalPages: float
     products: list[Prv_bestbuy_ca_BestBuyCaSearchResult_Out]
+    coverage: Prv_bestbuy_ca_ListCoverage_Out
+    warnings: NotRequired[list[str]]
 
 class Prv_bestbuy_ca_BestBuyCaSearchResult_Out(TypedDict):
     sku: str
@@ -13946,6 +13950,14 @@ class Prv_bestbuy_ca_BestBuyCaSearchResult_Out(TypedDict):
     category: str | None
     isMarketplace: bool
     seller: str | None
+
+class Prv_bestbuy_ca_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_bestbuy_ca_getProduct_args_In(TypedDict):
     sku: str
@@ -16916,6 +16928,7 @@ class Prv_booksy_booksySearchBusinessesArgs_In(TypedDict):
     hasOnlineServices: NotRequired[bool]
     page: NotRequired[float]
     limit: NotRequired[float]
+    after: NotRequired[str]
     country: NotRequired[str]
 
 class Prv_booksy_booksyBusinessPage_Out(TypedDict):
@@ -16924,6 +16937,8 @@ class Prv_booksy_booksyBusinessPage_Out(TypedDict):
     total: float | None
     location: Prv_booksy_booksyBusinessPage_Out_location_u0_Out | None
     businesses: list[Prv_booksy_booksyBusinessCard_Out]
+    coverage: Prv_booksy_ListCoverage_Out
+    warnings: NotRequired[list[str]]
 
 class Prv_booksy_booksyBusinessPage_Out_location_u0_Out(TypedDict):
     id: float
@@ -16987,6 +17002,14 @@ class Prv_booksy_booksyServiceSummary_Out(TypedDict):
     name: str | None
     price: str | None
     durationMinutes: float | None
+
+class Prv_booksy_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_booksy_booksyGetBusinessArgs_In(TypedDict):
     business: float | str
@@ -27276,6 +27299,7 @@ class Prv_costco_CostcoSearchSuggestion_Out(TypedDict):
 
 class Prv_costco_findProducts_options_In(TypedDict):
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_costco_findProducts_return_Out(TypedDict):
     results: list[Prv_costco_CostcoProductLink_Out]
@@ -27284,11 +27308,20 @@ class Prv_costco_findProducts_return_Out(TypedDict):
     pageCount: float | None
     returned: float
     warnings: list[str]
+    coverage: Prv_costco_ListCoverage_Out
 
 class Prv_costco_CostcoProductLink_Out(TypedDict):
     itemNumber: str
     url: str
     slug: str
+
+class Prv_costco_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_costco_CostcoProduct_Out(TypedDict):
     itemNumber: str
@@ -28056,6 +28089,114 @@ class Prv_crunchbase_CrunchbaseOrganizationSearchHit_Out(TypedDict):
     slug: str
     shortDescription: str | None
     url: str
+
+class Prv_crunchyroll_CrunchyrollSearchCatalogArgs_In(TypedDict):
+    query: str
+    type: NotRequired[Literal["series"] | Literal["movie_listing"] | Literal["episode"] | Literal["top_results"]]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_crunchyroll_CrunchyrollSearchPage_Out(TypedDict):
+    total: float
+    items: list[Prv_crunchyroll_CrunchyrollSeriesRow_Out | Prv_crunchyroll_CrunchyrollEpisodeRow_Out]
+    coverage: Prv_crunchyroll_ListCoverage_Out
+
+class Prv_crunchyroll_CrunchyrollSeriesRow_Out(TypedDict):
+    kind: NotRequired[str]
+    id: str
+    title: str
+    description: str
+    slug: str | None
+    url: str | None
+    launchYear: float | None
+    seasonCount: float | None
+    episodeCount: float | None
+    maturityRatings: list[str]
+    isSubbed: bool | None
+    isDubbed: bool | None
+    isSimulcast: bool | None
+    audioLocales: list[str]
+    subtitleLocales: list[str]
+    categories: list[str]
+    posterTall: str | None
+    posterWide: str | None
+
+class Prv_crunchyroll_CrunchyrollEpisodeRow_Out(TypedDict):
+    kind: NotRequired[str]
+    id: str
+    seriesId: str | None
+    seasonId: str | None
+    title: str
+    description: str
+    episodeNumber: float | None
+    episodeLabel: str | None
+    seasonNumber: float | None
+    airDate: str | None
+    durationMs: float | None
+    maturityRatings: list[str]
+    isSubbed: bool | None
+    isDubbed: bool | None
+    audioLocale: str | None
+    slug: str | None
+    url: str | None
+    thumbnail: str | None
+
+class Prv_crunchyroll_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_crunchyroll_CrunchyrollSeriesIdArgs_In(TypedDict):
+    seriesId: str
+
+class Prv_crunchyroll_CrunchyrollSeriesDetail_Out(TypedDict):
+    id: str
+    title: str
+    description: str
+    slug: str | None
+    url: str | None
+    launchYear: float | None
+    seasonCount: float | None
+    episodeCount: float | None
+    maturityRatings: list[str]
+    isSubbed: bool | None
+    isDubbed: bool | None
+    isSimulcast: bool | None
+    audioLocales: list[str]
+    subtitleLocales: list[str]
+    categories: list[str]
+    posterTall: str | None
+    posterWide: str | None
+    contentProvider: str | None
+    awards: list[str]
+
+class Prv_crunchyroll_CrunchyrollSeasonList_Out(TypedDict):
+    total: float
+    items: list[Prv_crunchyroll_CrunchyrollSeasonRow_Out]
+
+class Prv_crunchyroll_CrunchyrollSeasonRow_Out(TypedDict):
+    id: str
+    seriesId: str
+    title: str
+    seasonNumber: float | None
+    sequenceNumber: float | None
+    isComplete: bool | None
+    isDubbed: bool | None
+    isSubbed: bool | None
+    audioLocales: list[str]
+    subtitleLocales: list[str]
+    seasonTags: list[str]
+    episodeCount: float | None
+
+class Prv_crunchyroll_CrunchyrollSeasonIdArgs_In(TypedDict):
+    seasonId: str
+
+class Prv_crunchyroll_CrunchyrollEpisodeList_Out(TypedDict):
+    total: float
+    items: list[Prv_crunchyroll_CrunchyrollEpisodeRow_Out]
 
 class Prv_crutchfield_SearchArgs_In(TypedDict):
     query: str
@@ -55318,6 +55459,31 @@ class Prv_instacart_InstacartRecipeIngredient_Out(TypedDict):
     unit: str | None
     note: str | None
 
+class Prv_instacart_InstacartFindRecipesForProductArgs_In(TypedDict):
+    productId: str
+    shopId: str
+    postalCode: str
+    zoneId: str
+
+class Prv_instacart_InstacartProductRecipe_Out(TypedDict):
+    id: str
+    name: str
+    slug: str | None
+    source: str | None
+
+class Prv_instacart_InstacartListDeliveryWindowsArgs_In(TypedDict):
+    checkoutSessionId: str
+    startDate: str
+    endDate: str
+
+class Prv_instacart_InstacartDeliveryWindow_Out(TypedDict):
+    id: str
+    serviceType: str | None
+    startAt: str | None
+    endAt: str | None
+    price: str | None
+    available: bool | None
+
 class Prv_instacart_listOrders_args_In(TypedDict):
     limit: NotRequired[float]
     cursor: NotRequired[str]
@@ -61079,6 +61245,7 @@ class Prv_letterboxd_listMemberLikes_return_Out(TypedDict):
 class Prv_letterboxd_getWatchlist_args_In(TypedDict):
     member: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_letterboxd_getWatchlist_return_Out(TypedDict):
     results: list[Prv_letterboxd_LetterboxdMemberFilm_Out]
@@ -61087,6 +61254,7 @@ class Prv_letterboxd_getWatchlist_return_Out(TypedDict):
     pageCount: float | None
     returned: float
     warnings: list[str]
+    coverage: Prv_letterboxd_ListCoverage_Out
 
 class Prv_letterboxd_memberDiary_args_In(TypedDict):
     member: str
@@ -87141,6 +87309,51 @@ class Prv_saltandstone_ScentProduct_Out(TypedDict):
     available: bool
     url: str
 
+class Prv_sam_gov_SamExclusionPage_Out(TypedDict):
+    results: list[Prv_sam_gov_SamExclusionRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_sam_gov_SamExclusionRow_Out(TypedDict):
+    id: str
+    name: str
+    classification: str | None
+    exclusionType: str | None
+    program: str | None
+    excludingAgency: str | None
+    active: bool
+    activationDate: str | None
+    terminationDate: str | None
+    uei: str | None
+    cageCode: str | None
+    city: str | None
+    state: str | None
+    country: str | None
+    searchUrl: str
+
+class Prv_sam_gov_SamOpportunityPage_Out(TypedDict):
+    results: list[Prv_sam_gov_SamOpportunityRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_sam_gov_SamOpportunityRow_Out(TypedDict):
+    id: str
+    title: str
+    noticeType: str | None
+    solicitationNumber: str | None
+    agency: str | None
+    office: str | None
+    active: bool
+    publishDate: str | None
+    responseDate: str | None
+    url: str
+
 class Prv_samsclub_SamsclubCategoryItem_Out(TypedDict):
     id: str
     name: str
@@ -94531,6 +94744,31 @@ class Prv_squire_SquireReservation_Out_services_item_Out(TypedDict):
     priceCents: float | None
     durationMins: float | None
 
+class Prv_ssa_SsaAnnualFigures_Out(TypedDict):
+    colaPercent: float
+    effectiveYear: float
+    headline: str
+    cpiW: Prv_ssa_SsaAnnualFigures_Out_cpiW_Out
+    sourceUrl: str
+
+class Prv_ssa_SsaAnnualFigures_Out_cpiW_Out(TypedDict):
+    baseYear: float
+    baseAverage: float
+    currentYear: float
+    currentAverage: float
+
+class Prv_ssa_SsaGetFullRetirementAgeArgs_In(TypedDict):
+    birthYear: float
+
+class Prv_ssa_SsaFullRetirementAge_Out(TypedDict):
+    birthYear: float
+    years: float
+    months: float
+    label: str
+    reductionAt62Percent: float
+    percentOfFullBenefitAt62: float
+    note: str
+
 class Prv_ssa_SsaGetFieldOfficeArgs_In(TypedDict):
     officeCode: str
 
@@ -100454,6 +100692,7 @@ class Prv_ticketmaster_SearchEventsArgs_In(TypedDict):
     category: NotRequired[str]
     page: NotRequired[float]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_ticketmaster_TicketmasterEventSearch_Out(TypedDict):
     events: list[Prv_ticketmaster_TicketmasterEvent_Out]
@@ -100462,6 +100701,7 @@ class Prv_ticketmaster_TicketmasterEventSearch_Out(TypedDict):
     appliedLimit: float
     source: str
     notes: list[str]
+    coverage: Prv_ticketmaster_ListCoverage_Out
 
 class Prv_ticketmaster_TicketmasterEvent_Out(TypedDict):
     id: str
@@ -100495,6 +100735,14 @@ class Prv_ticketmaster_TicketmasterVenueRef_Out(TypedDict):
     latitude: float | None
     longitude: float | None
     url: str | None
+
+class Prv_ticketmaster_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_ticketmaster_SuggestArgs_In(TypedDict):
     query: str
@@ -100561,14 +100809,6 @@ class Prv_ticketmaster_TicketmasterReview_Out(TypedDict):
     city: str | None
     date: str | None
     author: str | None
-
-class Prv_ticketmaster_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_ticketmaster_ListPopularEventsArgs_In(TypedDict):
     limit: NotRequired[float]
@@ -124092,7 +124332,17 @@ class Prv_bestbuy_ca(Protocol):
     """Search products and check CAD prices and stock on Best Buy Canada (bestbuy.ca)"""
 
     async def search(self, args: Prv_bestbuy_ca_SearchArgs_In, /) -> Prv_bestbuy_ca_BestBuyCaSearchPage_Out:
-        """Search Best Buy Canada (bestbuy.ca) for products by keywords, with CAD prices"""
+        """Search Best Buy Canada (bestbuy.ca) for products by keywords, with CAD prices. One site
+        page per answer (`pageSize` 1-100, default 24). `coverage.available` is bestbuy.ca's own
+        match count; pass `coverage.nextCursor` back as `after` with the same query to read the
+        next page, until it is null. bestbuy.ca serves only the first 2,000 matches of a query:
+        a walk that reaches that point ends `source-cap` with a warning to narrow the query. A
+        page the site fails is asked for once more through the cursor, then the walk ends
+        `source-failed`, never `complete`. bestbuy.ca reorders its matches between pages, so a
+        long walk can receive fewer distinct products than it states; the last answer then says
+        `source-cap` with how many were never served, never `complete`. Example: search({ query:
+        "airpods pro" }).
+        """
 
     async def getProduct(self, args: Prv_bestbuy_ca_getProduct_args_In, /) -> Prv_bestbuy_ca_BestBuyCaProduct_Out | None:
         """Read one bestbuy.ca product by sku: CAD price, sale state, online and in-store stock"""
@@ -125760,7 +126010,9 @@ class Prv_booksy(Protocol):
 
     async def searchBusinesses(self, args: Prv_booksy_booksySearchBusinessesArgs_In, /) -> Prv_booksy_booksyBusinessPage_Out:
         """Search Booksy businesses by text, category or treatment near a region or coordinates:
-        id, name, address, rating, top services. Paged.
+        id, name, address, rating, top services. `coverage` says how much of Booksy's count this
+        page is; pass coverage.nextCursor back as after to read on (Booksy serves the first
+        10,000 of a search).
         """
 
     async def getBusiness(self, args: Prv_booksy_booksyGetBusinessArgs_In, /) -> Prv_booksy_booksyBusiness_Out:
@@ -130769,7 +131021,9 @@ class Prv_costco(Protocol):
     async def findProducts(self, query: str, options: Prv_costco_findProducts_options_In | None = None, /) -> Prv_costco_findProducts_return_Out:
         """Finds Costco products whose name matches the words given, returning each match's item
         number and page URL so getProduct can read its price. Matches on the product URL slug
-        only; no price, stock or brand rides with a match. Optional `limit` defaults to 20.
+        only; no price, stock or brand rides with a match. Optional `limit` defaults to 20 (up
+        to 100). `coverage` says how much of the whole match list this page is; pass
+        coverage.nextCursor back as `after` with the same query for the next page.
         """
 
     async def getProduct(self, itemNumberOrUrl: str, /) -> Prv_costco_CostcoProduct_Out:
@@ -131197,6 +131451,31 @@ class Prv_crunchbase(Protocol):
     async def searchOrganizations(self, query: str, /) -> list[Prv_crunchbase_CrunchbaseOrganizationSearchHit_Out]:
         """Finds companies by name the way Crunchbase's own header search does — name, slug and
         short description for each candidate. Same caller-browser door as `getOrganization`.
+        """
+
+class Prv_crunchyroll(Protocol):
+    """Crunchyroll anime catalog — search shows, read series, seasons and episodes, browse by
+    genre and simulcast season; watchlist, history and lists for a signed-in caller.
+    """
+
+    async def searchCatalog(self, args: Prv_crunchyroll_CrunchyrollSearchCatalogArgs_In, /) -> Prv_crunchyroll_CrunchyrollSearchPage_Out:
+        """Search Crunchyroll's anime catalog by title words: series, movies or episodes with ids
+        that feed getSeries, listSeasons and listEpisodes.
+        """
+
+    async def getSeries(self, args: Prv_crunchyroll_CrunchyrollSeriesIdArgs_In, /) -> Prv_crunchyroll_CrunchyrollSeriesDetail_Out:
+        """Read one series by id: description, launch year, season and episode counts, audio and
+        subtitle languages, categories and artwork.
+        """
+
+    async def listSeasons(self, args: Prv_crunchyroll_CrunchyrollSeriesIdArgs_In, /) -> Prv_crunchyroll_CrunchyrollSeasonList_Out:
+        """List a series' seasons (and dub seasons) with their ids, numbers, languages and episode
+        counts.
+        """
+
+    async def listEpisodes(self, args: Prv_crunchyroll_CrunchyrollSeasonIdArgs_In, /) -> Prv_crunchyroll_CrunchyrollEpisodeList_Out:
+        """List the episodes of one season in order: number, title, description, air date, duration
+        and watch url.
         """
 
 class Prv_crutchfield(Protocol):
@@ -141483,9 +141762,9 @@ class Prv_hackernews(Protocol):
         the highest-ranked stories this walk has not served yet: nothing repeats, and a story
         that moved up since the last page comes first on the next. A story HN fails to serve is
         asked for once more on the next page, then the walk ends `source-failed`, never
-        `complete`. For list top, `kids` comes back empty on the first page (those bodies come
-        from HN's search index, which has no reply ids); call getItem(id) for a story's reply
-        ids. Example: topStories({ limit: 5 }).
+        `complete`. `kids` comes back empty for most stories (their bodies come from HN's search
+        index, which has no reply ids); call getItem(id) for a story's reply ids. Example:
+        topStories({ limit: 5 }).
         """
 
     async def getItem(self, id: float, /) -> Prv_hackernews_HackerNewsItem_Out:
@@ -144142,6 +144421,16 @@ class Prv_instacart(Protocol):
     async def getRecipe(self, args: Prv_instacart_InstacartGetRecipeArgs_In, /) -> Prv_instacart_InstacartRecipe_Out:
         """Returns one Instacart recipe by id: title, publisher and author, servings, total time,
         every ingredient (quantity, unit, the recipe's own line) and the numbered steps.
+        """
+
+    async def findRecipesForProduct(self, args: Prv_instacart_InstacartFindRecipesForProductArgs_In, /) -> list[Prv_instacart_InstacartProductRecipe_Out]:
+        """Lists recipes that use a given product at a store — the finder getRecipe's id comes
+        from.
+        """
+
+    async def listDeliveryWindows(self, args: Prv_instacart_InstacartListDeliveryWindowsArgs_In, opts: ConnectionOption | None = None, /) -> list[Prv_instacart_InstacartDeliveryWindow_Out]:
+        """Lists the delivery or pickup time slots the signed-in customer can choose for a cart at
+        their address, with each slot's price.
         """
 
     async def listOrders(self, args: Prv_instacart_listOrders_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_instacart_SignedInOrderPage_Out:
@@ -146942,11 +147231,13 @@ class Prv_letterboxd(Protocol):
         """
 
     async def getWatchlist(self, args: Prv_letterboxd_getWatchlist_args_In, /) -> Prv_letterboxd_getWatchlist_return_Out:
-        """Lists the films on a member's public watchlist — { member: "dave" }, with `limit`
-        capping rows (default 28, max 112, 28 per page). Returns slug (what `film` takes),
-        title, year and URL, with `total` the watchlist size; a private watchlist throws. Reads
-        the server-rendered poster grid without a browser. Signed-in own-watchlist reads are not
-        covered.
+        """Lists the films on a member's public watchlist — { member: "dave", limit?, after? },
+        with `limit` capping rows (default 28, max 112, 28 per page). Returns slug (what `film`
+        takes), title, year and URL, newest-added first, with `total` the watchlist size and
+        `coverage` saying how much of it this answer is; pass `coverage.nextCursor` back as
+        `after` with the same member to read on (null on the last page). A private watchlist
+        throws. Reads the server-rendered poster grid without a browser. Signed-in own-watchlist
+        reads are not covered.
         """
 
     async def memberDiary(self, args: Prv_letterboxd_memberDiary_args_In, /) -> list[Prv_letterboxd_LetterboxdDiaryEntry_Out]:
@@ -159900,6 +160191,25 @@ class Prv_saltandstone(Protocol):
         way to find current ones.
         """
 
+class Prv_sam_gov(Protocol):
+    """Searches the US government's SAM.gov: federal exclusions (debarred or suspended people
+    and firms) and contract opportunities, no login.
+    """
+
+    async def searchExclusions(self, query: str, page: float, includeInactive: bool, /) -> Prv_sam_gov_SamExclusionPage_Out:
+        """Searches SAM.gov exclusions (debarments, suspensions) by name or free text, e.g. "acme",
+        no login. Returns a page envelope of rows with name, classification, exclusion type,
+        excluding agency, active flag, dates, UEI, CAGE and location. Active exclusions only
+        unless includeInactive is true.
+        """
+
+    async def searchOpportunities(self, query: str, page: float, includeInactive: bool, /) -> Prv_sam_gov_SamOpportunityPage_Out:
+        """Searches SAM.gov federal contract opportunities by keyword, e.g. "software", no login.
+        Returns a page envelope of notices with title, notice type, solicitation number, agency,
+        office, publish and response dates and the notice url. Active notices only unless
+        includeInactive is true.
+        """
+
 class Prv_samsclub(Protocol):
     """Sam's Club (samsclub.com) — club-priced product search, product detail, club-level
     stock, club locator, membership plans and more. search reads the site's own live catalog
@@ -163214,6 +163524,16 @@ class Prv_ssa(Protocol):
     dismisses disability claims, from SSA's published ALJ disposition data. No login.
     """
 
+    async def getAnnualFigures(self, /) -> Prv_ssa_SsaAnnualFigures_Out:
+        """The latest Social Security cost-of-living adjustment (COLA) from SSA's fact sheet: the
+        percent, the benefit year it applies to and the CPI-W averages it was computed from.
+        """
+
+    async def getFullRetirementAge(self, args: Prv_ssa_SsaGetFullRetirementAgeArgs_In, /) -> Prv_ssa_SsaFullRetirementAge_Out:
+        """Full retirement age for a birth year, and the percent the benefit is reduced for
+        claiming at 62 (SSA's published schedule).
+        """
+
     async def getFieldOffice(self, args: Prv_ssa_SsaGetFieldOfficeArgs_In, /) -> Prv_ssa_SsaFieldOfficeDetail_Out:
         """Get one Social Security field office by its 3-character office code — address, phone,
         fax, TTY, weekly opening hours and the hearing office it reports to.
@@ -166029,8 +166349,12 @@ class Prv_ticketmaster(Protocol):
         family shows, by city (Chicago, Denver, Austin, New York, Los Angeles, Nashville),
         artist, team or keyword and a date range. Example: { city: 'Chicago', category: 'music',
         startDate: '2026-11-14', endDate: '2026-11-15' } for concerts in Chicago this weekend.
-        Each event has the venue, start time, sale status, presales and the ticket page url. It
-        never buys; the url is where a person checks out.
+        Each event has the venue, start time, sale status, presales and the ticket page url.
+        `limit` (up to 50) is filled across the site's 20-row pages; `coverage` says how much of
+        the `total` matches this answer is, and `coverage.nextCursor` passed back as `after`
+        with the same search reads on. The site serves only the first 980 matches of any search:
+        past that `nextCursor` is null and a note says to narrow by date or category. It never
+        buys; the url is where a person checks out.
         """
 
     async def searchAttractions(self, args: Prv_ticketmaster_SuggestArgs_In, /) -> list[Prv_ticketmaster_TicketmasterAttraction_Out]:
@@ -174448,6 +174772,7 @@ class BowmarkProviders(Protocol):
     crtc_applications: Prv_crtc_applications
     cruiselakegeneva: Prv_cruiselakegeneva
     crunchbase: Prv_crunchbase
+    crunchyroll: Prv_crunchyroll
     crutchfield: Prv_crutchfield
     culturefly: Prv_culturefly
     curiocity: Prv_curiocity
@@ -175048,6 +175373,7 @@ class BowmarkProviders(Protocol):
     safetywing: Prv_safetywing
     safeway: Prv_safeway
     saltandstone: Prv_saltandstone
+    sam_gov: Prv_sam_gov
     samsclub: Prv_samsclub
     samsung: Prv_samsung
     scaletowin: Prv_scaletowin
