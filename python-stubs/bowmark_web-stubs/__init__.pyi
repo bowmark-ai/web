@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 6fde370dfaeac55632674ef01baacbf602252f3d4ab6c014b752bf36cbf148e3
-# 104 capabilities, 1163 providers, 7329 typed functions, 20 refused.
+# Manifest version: 1b12eff7d48adaee438ef95e7e22ec8ed6b50386903c7cb1ddde07d0d2323f4e
+# 104 capabilities, 1163 providers, 7331 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -98616,6 +98616,11 @@ class Prv_theatlantic_AtlanticAccount_Out(TypedDict):
     lastName: str | None
     fields: Mapping[str, str | float | bool | None]
 
+class Prv_theatlantic_updateAccount_request_In(TypedDict):
+    firstName: NotRequired[str]
+    lastName: NotRequired[str]
+    email: NotRequired[str]
+
 class Prv_theatlantic_followAuthor_args_In(TypedDict):
     ids: Sequence[str]
     email: NotRequired[str]
@@ -154992,6 +154997,11 @@ class Prv_pixabay(Protocol):
         image-search URL.
         """
 
+    async def listMyCollections(self, opts: ConnectionOption | None = None, /) -> Prv_pixabay_CollectionCardsResult_Out:
+        """Lists the signed-in caller's own collections, each with its title, item count, thumbnail
+        and page URL. Needs the caller signed in to Pixabay.
+        """
+
     async def listCollections(self, /) -> Prv_pixabay_CollectionCardsResult_Out:
         """Lists Pixabay's curated collections, each with its title, item count, thumbnail and page
         URL. Pass a collection's url to getCollection.
@@ -164247,6 +164257,11 @@ class Prv_theatlantic(Protocol):
     async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_AtlanticAccount_Out:
         """Reads the signed-in caller's own Atlantic account: email, name and the account fields
         the site returns. Needs the caller's sign-in.
+        """
+
+    async def updateAccount(self, request: Prv_theatlantic_updateAccount_request_In, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_AtlanticAccount_Out:
+        """Changes the signed-in caller's Atlantic account name or email and returns the updated
+        account.
         """
 
     async def followAuthor(self, args: Prv_theatlantic_followAuthor_args_In, /) -> Prv_theatlantic_followAuthor_return_Out:

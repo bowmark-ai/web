@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 168,357 sites, generated 2026-12-13.
+# Every website Bowmark covers and the functions it has: 168,344 sites, generated 2026-12-14.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -428,6 +428,7 @@
 = 247ec223 findAccreditedRepresentatives findFacilities getBenefitPage getCompensationRates getFacility getForm getGiBillSchool getHousingAllowanceRate listEvents searchForms searchGiBillPrograms searchGiBillSchools searchSite
 = 249f97ba listStores searchStoreInventory
 = 24a1bc4c fetch#12d69b52 find_nearby_sales#122dbb0f get_dataset_status#daea6ffc get_price_statistics#d35c11e4 get_property#70c01216 get_sale#6a9a4f78 list_district_streets#6e739ca6 list_districts#7d6864d0 list_sales#48b7f777 list_street_properties#1d4bbb4d lookup_address#523f0a14 search#cb252357 search_properties#c8ac1c11 send_feedback#d7475849
+= 24a7af65 browseCategory browseSection browseTopic followAuthor getAccount getArticle getAuthor getBracketCity getCrossword getMagazineIssue getNewsletter getNewsletterIssue getPodcast getProject getRabbithole getRelatedArticles listComments listEvents listGames listHeadlines listLatestArticles listMagazineIssues listMostPopular listNarratedArticles listNewsletters listPhotoStories listPodcasts listProjects listSections searchArticles searchAuthors subscribeToNewsletter updateAccount
 = 24be9f7b particle_alert_create#98a90959 particle_alert_delete#5022bbb5 particle_alert_get#24fbf9da particle_alert_list#b5f4135b particle_alert_list_matches#2be5557f particle_alert_preview#204a18df particle_alert_update#aab2179d particle_call#c17720e2 particle_catalog#9ac24d24 particle_company_get#96a53c5d particle_company_get_statement_characteristics#92e9c725 particle_company_list_people#ff069541 particle_company_resolve#2d3a1c71 particle_entity_get#e6e13548 particle_entity_resolve#0d83d159 particle_expertise_get#6a6d9f95 particle_expertise_resolve#9182e5c7 particle_person_get#0c3a9b33 particle_person_get_statement_characteristics#2a0dc517 particle_person_resolve#16171461 particle_podcast_compare_share_of_voice#ae9debbd particle_podcast_find_mentions#92a838fc particle_podcast_get_entity_chart#8873ca7e particle_podcast_get_episode#1af1169b particle_podcast_get_episode_timeseries#7ce46df4 particle_podcast_get_guest#1eed34df particle_podcast_get_mention_trends#aa4fd9e0 particle_podcast_get_rankings#0c9a31d8 particle_podcast_get_share_of_voice#575c7b25 particle_podcast_get_transcription_request#4766934f particle_podcast_list_clips#84a8e3f1 particle_podcast_list_episodes#76db07c2 particle_podcast_list_guests#5d951a21 particle_podcast_list_related#bd8d0760 particle_podcast_list_related_episodes#8dab0b1a particle_podcast_request_transcription#1de3e931 particle_podcast_resolve#dcb14f9f particle_podcast_search_transcripts#055e495d particle_report_create#932e620f particle_report_delete#e38f1bd2 particle_report_get#836d6b41 particle_report_list#a3eb8186 particle_report_update#eae35868 particle_topic_browse#ecc89c2e
 = 24c5708e reverseGeocode searchPlaces
 = 24e78e57 get_research_article#fbe18433 get_research_dataset#3a817fb0 search_research#2a1d1988
@@ -2078,6 +2079,7 @@
 = ad4ffad1 archive_unpublished_article_draft#4539c2c5 finalize_editorial_proposal#21bb48a4 get_article#41e39fef get_article_proposal#816ad166 get_categories#b50ba8bf list_article_comments#eac75ab5 list_article_proposals#9294ac2d list_articles#194bbe78 prepare_editorial_proposal#4f5cab2e submit_article_draft_for_editorial_review#19fb92e2 submit_article_draft_revision_for_editorial_review#7a67054b submit_draft_illustration_suggestions_for_review#d551b1d1 submit_editorial_proposal_for_review#67284bea submit_guest_comment_for_review#2c91a5dc submit_member_comment_for_review#b5530b69
 = ad91ed86 getElevationDetails listPlans
 = ada26036 call_endpoint#cf7d4c6c describe_endpoint#af83a68a geocode_address#17a64545 geocode_suburb#3eb4fe34 search_endpoints#8aae9dea
+= adce0a7c downloadAudio downloadImage downloadVideo getAudio getCollection getImage getUser getVideo listCollections listMediaComments listMyCollections listPopularSearches listUserMedia search3dModels searchImages searchMusic searchSoundEffects searchVideos
 = adcfad00 get_brand#0bf9f4da get_category#78fe55d2 get_product#f51b8693 list_brands#fc4ff621 list_categories#fc4ff621 search_products#caf6c4fc server_info#fc4ff621
 = add00599 get_show_details#b4cfba1e get_trending#6437c10c get_watch_providers#5fcaba90 search_shows#a8376ca4
 = add91576 checkDelivery getDeliveryEstimate getHours getLoyaltyProgram getMenu getMenuItemOptions getPizzeria getRecommendedAddOns getReviews listPizzeriasInCity priceCart resolveAddress searchPizzerias trackOrder validatePromoCode
@@ -2338,7 +2340,6 @@
 = c25bba3a compare_peer_ownership#c83a3afd compare_studies#cbbbfa78 find_company#d92f05d0 find_holder#32260ccd find_mineral_projects#0c8361d0 get_company_decks#c1b5e6ac get_company_earnings_calls#b25f134a get_company_insider_transactions#ff6d80f7 get_company_news_releases#c1b5e6ac get_company_ownership#41af5776 get_company_studies#e33eee29 get_company_substantial_holders#019ec406 get_deck#9e10e9ce get_drill_model#e4c45afa get_drill_results#d3475930 get_earnings_calendar#41fc5a2c get_earnings_call_transcript#12c6555e get_holder_holdings#2b9b8198 get_latest_news_releases#7684f48f get_latest_ownership_filings#83f6f8d1 get_mineral_project#fb0f09e9 get_news_release#d22e2057 get_price_history#fe2798c2 get_share_price#4997176c search_decks#edddf62b search_news_releases#76f9bf35
 = c29364fc creator_cooperation_creator_revoke#9c74fdbc creator_cooperation_list_approved_creators#ac377342 creator_cooperation_list_publishers#a95f5222 creator_cooperation_publisher_revoke#efa9f9f1 creator_cooperation_requests_create#04b8910b creator_cooperation_requests_list_for_publisher#0b10bdba creator_cooperation_requests_respond#d21eccf3 creators_register#9145ca5a creators_update_me#3960d9e9 embeds_create#8a6ebf40 embeds_delete#e97c17c4 embeds_get#880e9b64 embeds_invalidate#812b86f9 embeds_list#337add6b embeds_update#86dd5274 license_sharing_content_set#3ab2bb17 license_sharing_relations_revoke#c1bf6083 license_sharing_requests_cancel#47ce0666 license_sharing_requests_create#9768573d license_sharing_requests_respond#b430124b mixes_create#b2ffd054 mixes_delete#54fda53f mixes_get#c9f2ace6 mixes_invalidate_cache#54fda53f mixes_list#9ead08a8 mixes_share#dbd15bd2 mixes_update#66c01674 video_publications_delete#9d1a1994 video_publications_patch#08f7fcb1 video_publications_put#3fafb3a9 videos_create#f0c7ca7d videos_delete#881e20d8 videos_download#d55636f5 videos_get#3d9f6520 videos_ingest#23805587 videos_list#0eedc0b7 videos_list_available#8a1341ba videos_search_available#6ebd0106 videos_update#90020350 videos_upload#c82a1da7
 = c2c974a6 getPackage listVersions searchPackages
-= c2ca3219 downloadAudio downloadImage downloadVideo getAudio getCollection getImage getUser getVideo listCollections listMediaComments listPopularSearches listUserMedia search3dModels searchImages searchMusic searchSoundEffects searchVideos
 = c2d01841 find_similar_listings#c48436b8 get_listing#2cc2bdd2 list_search_filters#daea6ffc search_listings#eefd8cad
 = c2d27012 get_job#551e5d41 search_jobs#5f9450e9
 = c2e24cd2 get_project#e6737ad0 get_setup_instructions#e6737ad0 search_alternatives#2ad8186e
@@ -2954,7 +2955,6 @@
 = fa3d43fe explore#1b663d5f
 = fa5db53e ask_business#5c396c6f cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#d01ec3ad create_cart#7859511f create_checkout#e049d654 getScentProducts get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listScentFamilies lookup_catalog#1b7541e7 matchScent search_catalog#00f04bbe update_cart#e19c1555 update_checkout#7c15eb83
 = fa75b742 listBlogPosts listPublications
-= fa86cb47 browseCategory browseSection browseTopic followAuthor getAccount getArticle getAuthor getBracketCity getCrossword getMagazineIssue getNewsletter getNewsletterIssue getPodcast getProject getRabbithole getRelatedArticles listComments listEvents listGames listHeadlines listLatestArticles listMagazineIssues listMostPopular listNarratedArticles listNewsletters listPhotoStories listPodcasts listProjects listSections searchArticles searchAuthors subscribeToNewsletter
 = fadcdd73 browseCategory getSeriesInfo getSeriesObservations listReleases listSources searchSeries
 = fafaf33c tg_api#29c7685d tg_find_sample#b08f52bd tg_get#bfca0b8b tg_get_skill#8d82ae3f tg_index_stats#6579a11e tg_list_skills#6579a11e tg_search#84a6aff6
 = fb07c593 approveAgentLead listPendingAgentLeads rejectAgentLead
@@ -69936,7 +69936,6 @@ condrou.com	bb34c1bd
 conecofilm.myshopify.com	a9af6443
 conectaballs-2.myshopify.com	a9af6443
 conectnext.com	05a9bb9e
-conecty.com	da39a3ee
 conemagazine.myshopify.com	a9af6443
 conepiece.com.au	bb34c1bd
 conestogawood.com	bb34c1bd
@@ -70210,7 +70209,6 @@ conwybrewery.co.uk	bb34c1bd
 cooba-ec.myshopify.com	a9af6443
 coocos.fi	bb34c1bd
 coody.us	da39a3ee
-cooemyprm.com	da39a3ee
 coofandy.com	4479a458
 coogeechamber.com.au	bb34c1bd
 coogi.com	4479a458
@@ -81850,7 +81848,6 @@ euhost.co	05a9bb9e
 euipementpolar.myshopify.com	a9af6443
 eulenschnitt.myshopify.com	a9af6443
 eulin-2.myshopify.com	a9af6443
-eullair.com	4479a458
 eulzer.de	a9af6443
 eunco.myshopify.com	a9af6443
 eunique-radiance-skincare.myshopify.com	a9af6443
@@ -82089,7 +82086,6 @@ everette-store.myshopify.com	a9af6443
 evereve.com	fc552df4
 everfield-rbhoufjj.myshopify.com	61e64875
 everflamepercussion.myshopify.com	a9af6443
-everflowbidets.com	da39a3ee
 everglades.farm	da39a3ee
 everglades.org	05a9bb9e
 evergoods.us	e7b8b954
@@ -118128,7 +118124,6 @@ modkat.com	da39a3ee
 modket.com	61e64875
 modlet.ro	357f4ac8
 modlight.ir	05a9bb9e
-modlite.com	da39a3ee
 modmafia.com	bb34c1bd
 modofitalmafoodie.myshopify.com	a9af6443
 modrefstores.com	da39a3ee
@@ -123758,7 +123753,6 @@ nordicexpatshop.com	a7746365
 nordichaus.ch	bb34c1bd
 nordichomedecor.com	a9af6443
 nordicoil.de	a7746365
-nordicsocks.com	da39a3ee
 nordicsteelgutters.com	bb34c1bd
 nordicstudiespress.myshopify.com	a9af6443
 nordicthings.eu	bb34c1bd
@@ -127379,7 +127373,6 @@ owen-davey-illustration.myshopify.com	a9af6443
 owenbarry.com	bb34c1bd
 owenhomoeopathics.com.au	bb34c1bd
 owenscustomrugs.myshopify.com	a9af6443
-owenyoung.com	da39a3ee
 owiu-goods.myshopify.com	a9af6443
 owl-bot.myshopify.com	a9af6443
 owl-goose-gifts.myshopify.com	a9af6443
@@ -130913,7 +130906,7 @@ pivotal-video-productions.myshopify.com	a9af6443
 pivotcycles.myshopify.com	a9af6443
 pivotcycleseu.myshopify.com	a9af6443
 piwen.cl	61e64875
-pixabay.com	c2ca3219
+pixabay.com	adce0a7c
 pixalot.co.za	61e64875
 pixel-panties.myshopify.com	a9af6443
 pixel-people.myshopify.com	a9af6443
@@ -139522,7 +139515,6 @@ rundownpro.myshopify.com	a9af6443
 rune.nyc	bb34c1bd
 runes-medical-equipment-supplies-limited-2.myshopify.com	a9af6443
 runescapemerch.com	61e64875
-runeworkscomics.com	da39a3ee
 runforest.com	a7746365
 rungcrafts.com	bb34c1bd
 rungetfitwithv.myshopify.com	a9af6443
@@ -144784,7 +144776,6 @@ shutupandtakemyyen.com	bb34c1bd
 shwapno-mart.com	05a9bb9e
 shwoodshop.com	da39a3ee
 shwugv-xw.myshopify.com	a9af6443
-shyanne.com	da39a3ee
 shyixuan.myshopify.com	a9af6443
 shyiyang.myshopify.com	a9af6443
 shyle.in	61e64875
@@ -149700,6 +149691,7 @@ stilnest.com	a7746365
 stilord.de	fc552df4
 stilosissima.myshopify.com	a9af6443
 stiltskinyarnandfiber.myshopify.com	a9af6443
+stilvibrant.com	da39a3ee
 stimara.com	a7746365
 stimm.com	fc552df4
 stinas-quilt-and-sewing-supplies.myshopify.com	a9af6443
@@ -155374,7 +155366,7 @@ theaslshop.myshopify.com	a9af6443
 theassayoffice.co.uk	bb34c1bd
 theater.xyz	e7b8b954
 theathletesfoot.co.za	61e64875
-theatlantic.com	fa86cb47
+theatlantic.com	24a7af65
 theatre-complicite.myshopify.com	a9af6443
 theatre-sonoriku-of-vegetables-and-fruits.myshopify.com	a9af6443
 theatrecrafts.com	a9af6443
@@ -162187,6 +162179,7 @@ universal-vision-shop.myshopify.com	a9af6443
 universal-womens-network.myshopify.com	a9af6443
 universalaquatics.co.uk	bb34c1bd
 universalcompanies.com	a7746365
+universaldo.com	da39a3ee
 universalflavours.com.au	da39a3ee
 universalkart.co.uk	05a9bb9e
 universallifecarepvtltd.com	bb34c1bd
@@ -163459,6 +163452,7 @@ vat-dual-price-include-and-exclude-tax.myshopify.com	61e64875
 vatrerpower.com	134ddf07
 vatsntecnic.com	bb34c1bd
 vattutaubien.vn	bb34c1bd
+vaude.com	da39a3ee
 vault.lk	a9af6443
 vaultice.myshopify.com	a9af6443
 vaultroom.shop	61e64875
@@ -170492,7 +170486,6 @@ zagbijoux.fr	fc552df4
 zagg.com	a7746365
 zagli.it	05a9bb9e
 zagrabba.com	bb34c1bd
-zagroo.store	da39a3ee
 zaha.pk	a7746365
 zahabi.net	05a9bb9e
 zahavischwartz.com	bb34c1bd
@@ -170502,10 +170495,8 @@ zahnheld.de	da39a3ee
 zahnimarkt.com	da39a3ee
 zahodesagazan-official-fr.myshopify.com	a9af6443
 zahrastores.pk	61e64875
-zaibehoor.com	da39a3ee
 zaibonline.com	a7746365
 zaid-farouki.myshopify.com	a9af6443
-zaidattarwale.com	da39a3ee
 zaidees-shop.myshopify.com	a9af6443
 zaiencrystal.com	61e64875
 zailakwt.com	05a9bb9e
@@ -170514,7 +170505,6 @@ zainauae.com	bb34c1bd
 zaindia.com	bb34c1bd
 zainsportsstore.com	05a9bb9e
 zainzohra.com	bb34c1bd
-zairahmr.com	da39a3ee
 zaisu-seikatsu.com	da39a3ee
 zajirogh.myshopify.com	a9af6443
 zakay-studio-gallery.myshopify.com	a9af6443
@@ -170572,13 +170562,10 @@ zapakasa.com	a7746365
 zapateria-guadalajara.myshopify.com	a9af6443
 zapateriafebo.com	37007769
 zapateriaguadalajara.com	da39a3ee
-zapateriaguido.com	da39a3ee
 zapatillaspuro.com.ar	da39a3ee
 zapatla.pk	a7746365
-zapatoferoz.es	da39a3ee
 zapatos-obi-2.myshopify.com	a9af6443
 zapatoscomodos.com.ar	05a9bb9e
-zapatosdebaileflamenco.com	da39a3ee
 zapatosmayka.es	8b50d914
 zapatosobi.com	61e64875
 zaphire-kuranda.myshopify.com	a9af6443

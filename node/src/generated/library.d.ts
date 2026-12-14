@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 6fde370dfaeac55632674ef01baacbf602252f3d4ab6c014b752bf36cbf148e3
-// 104 capabilities, 1163 providers, 7357 typed functions, 20 refused.
+// Manifest version: 1b12eff7d48adaee438ef95e7e22ec8ed6b50386903c7cb1ddde07d0d2323f4e
+// 104 capabilities, 1163 providers, 7359 typed functions, 20 refused.
 // 151,709 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -119155,6 +119155,12 @@ interface UserProfile {
     listPopularSearches(): Promise<PopularSearchesResult>;
 
     /**
+     * Lists the signed-in caller's own collections, each with its title, item count, thumbnail and
+     * page URL. Needs the caller signed in to Pixabay.
+     */
+    listMyCollections(opts?: ConnectionOption): Promise<CollectionCardsResult>;
+
+    /**
      * Lists Pixabay's curated collections, each with its title, item count, thumbnail and page
      * URL. Pass a collection's url to getCollection.
      */
@@ -148494,6 +148500,12 @@ interface AtlanticComment {
      * site returns. Needs the caller's sign-in.
      */
     getAccount(opts?: ConnectionOption): Promise<AtlanticAccount>;
+
+    /**
+     * Changes the signed-in caller's Atlantic account name or email and returns the updated
+     * account.
+     */
+    updateAccount(request: {firstName?: string, lastName?: string, email?: string}, opts?: ConnectionOption): Promise<AtlanticAccount>;
 
     /**
      * Follows one or more Atlantic writers so their new stories arrive by email. Takes author ids

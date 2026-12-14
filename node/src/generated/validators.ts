@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 6fde370dfaeac55632674ef01baacbf602252f3d4ab6c014b752bf36cbf148e3
-// 7329 checked, 20 unchecked.
+// Manifest version: 1b12eff7d48adaee438ef95e7e22ec8ed6b50386903c7cb1ddde07d0d2323f4e
+// 7331 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "6fde370dfaeac55632674ef01baacbf602252f3d4ab6c014b752bf36cbf148e3",
+  "version": "1b12eff7d48adaee438ef95e7e22ec8ed6b50386903c7cb1ddde07d0d2323f4e",
   "units": {
     "address_validation": {
       "defs": {
@@ -169419,6 +169419,24 @@ export const VALIDATORS: ValidatorTable = {
           }
         ],
         "listPopularSearches": [],
+        "listMyCollections": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "listCollections": [],
         "getCollection": [
           {
@@ -169546,6 +169564,7 @@ export const VALIDATORS: ValidatorTable = {
         "downloadImage": "298b29876998cce2",
         "searchVideos": "e5c4eff6aeab845a",
         "listPopularSearches": "f294e21f8000768d",
+        "listMyCollections": "f64af47894c27dee",
         "listCollections": "ce064780eb1fed15",
         "getCollection": "72031a675141877a",
         "search3dModels": "a643cd08928ff064",
@@ -212759,6 +212778,54 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "updateAccount": [
+          {
+            "name": "request",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "firstName",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "lastName",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "email",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
         "followAuthor": [
           {
             "name": "args",
@@ -212891,6 +212958,7 @@ export const VALIDATORS: ValidatorTable = {
         "getNewsletter": "eeae4db8b85aaf36",
         "subscribeToNewsletter": "0be87476e87527b9",
         "getAccount": "973813e76a62efc9",
+        "updateAccount": "628fc1f32c0ab63b",
         "followAuthor": "e31ff61cf4a7a032",
         "listPodcasts": "e97ab391455c6ed0",
         "getPodcast": "500ef6ae5301946f",
