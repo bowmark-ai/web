@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,472 sites, generated 2026-12-15.
+# Every website Bowmark covers and the functions it has: 167,487 sites, generated 2026-12-15.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -2098,6 +2098,7 @@
 = aea059f2 execute_music_edit#5b36406e generate_music#5b36406e get_commercial_license_info#6579a11e get_credit_balance#6579a11e get_music_generation#15d4db95 import_music_audio#450c46d0 list_my_music#1c90e559 list_voice_models#6579a11e open_ai_song_cover#b3ba3c2d open_music_extension#b3ba3c2d open_replace_section#b3ba3c2d open_voice_change#b3ba3c2d prepare_music_edit#2dfc5167 prepare_music_generation#c83d4de0
 = aec25863 getSparePartsDocuments searchPlaygroundSpareParts searchProduct
 = aef6bd0c getServer listPlans searchServers
+= af0cd207 getProduct listDeals listThemeProducts listThemes searchProducts
 = af275302 enrich_by_email#c5bb0e4e enrich_by_linkedin#03b28935 validate_email#64b098fc
 = af2d3272 get_driving_route#bd4d4002
 = af389e99 get_adverse_findings#b5f18624 get_budget_exposure#b5f18624 get_company#98c69261 get_coverage#b5f18624 get_defense_budget#b7c40ef5 get_financials#b5f18624 get_ownership_and_control#b5f18624 get_past_performance#b5f18624 search_companies#5d7fae62
@@ -2112,7 +2113,6 @@
 = afd7ff76 addToCollection askQuestion followUser getBookmarks getBusiness getCollection getCollections getMenu getMessages getOwnProfile getPhotos getQuestions getReservationAvailability getReviews getUser getWaitlist listCategories messageBusiness reactToReview saveBusiness search searchEvents searchNearby setProfilePhoto suggest updateProfile uploadPhoto writeReview
 = b0097dde get_full_esim#9bfc28e3 get_phone_numbers#787a11ba search_esim_plans#34a23444 search_phone_number_countries#2a295f75 search_phone_number_plans#ff67b56a search_region_plans#f2f7299e
 = b021962d ask_business#5e355e59 create_piercing_booking#19da2708 getProduct get_aftercare#e7b201fd get_ai_discovery_pack#75b19155 get_business_info#75b19155 get_context#75b19155 get_knowledge_base#75b19155 get_opening_hours#75b19155 get_piercing_availability#c7f0bcbe get_piercing_booking_services#a95f5222 get_piercing_price#5fae1f49 get_piercing_prices#7be40d4d get_promotions#75b19155 get_service_catalog#75b19155 get_tattoo_estimate_info#75b19155 listCategories listProducts recommend_service#684cdcb2 recommend_tattoo_style#684cdcb2 searchProducts search_aftercare#684cdcb2 search_faq#684cdcb2 semantic_search#684cdcb2 submit_2ndface_appointment_request#80874f69
-= b02dc655 vendor_reviews#3d3f2569 vendor_search#d057f0a9
 = b038f3a0 navigateToSection#4d38be9b siteSearch#8f737af2
 = b03f8d79 get_hs_code#883d4d9a get_import_duty#143907b2 search_hs_codes#22813989
 = b042a041 debug_auth_tool#454df4a5 get_quote#8cdacc47 plans_and_pricing#43f1b0bd pro_company_snapshot#04734a07 upgrade_link#ae757e3c
@@ -45373,6 +45373,7 @@
 4endurance.es	da39a3ee
 4endurance.fr	da39a3ee
 4endurance.it	da39a3ee
+4endurance.pt	da39a3ee
 4everimage-store.myshopify.com	a9af6443
 4eversheeting.myshopify.com	a9af6443
 4f0a72-f2.myshopify.com	a9af6443
@@ -68683,6 +68684,7 @@ clssportswear.com	bb34c1bd
 clstr.news	da39a3ee
 club-de-golf-malartic.myshopify.com	a9af6443
 club-jeep-montreal.myshopify.com	a9af6443
+club-lightning.com	4479a458
 club-metro-riverside.myshopify.com	a9af6443
 club-ocean.com	da39a3ee
 club-rose-4502.myshopify.com	a9af6443
@@ -82147,6 +82149,7 @@ exclusivehotality.com	05a9bb9e
 exclusivelyhbcu.myshopify.com	a9af6443
 exclusivepumping.myshopify.com	a9af6443
 exczjg-qq.myshopify.com	a9af6443
+exe.pt	4479a458
 execfurnrent.com	bb34c1bd
 execulink.ca	05a9bb9e
 execusystems.myshopify.com	a9af6443
@@ -82839,7 +82842,6 @@ fadabra.myshopify.com	a9af6443
 fadconnection.com	bb34c1bd
 faddegons.com	bb34c1bd
 faddism-craze.myshopify.com	a9af6443
-fadeawayworld.net	da39a3ee
 fadi-odeh.myshopify.com	a9af6443
 fadshobbies.com	bb34c1bd
 fae.com.ng	bb34c1bd
@@ -88918,6 +88920,7 @@ getmymettle.com	a7746365
 getmysa.com	a7746365
 getmytaps.co.uk	bb34c1bd
 getmytribegear.myshopify.com	a9af6443
+getneocharge.com	da39a3ee
 getnexar.com	a7746365
 getnoosh.com	8b50d914
 getnotfy.myshopify.com	61e64875
@@ -96568,6 +96571,7 @@ hprpn9-g1.myshopify.com	a9af6443
 hpshop.co.za	61e64875
 hpsperformanceproducts.com	da39a3ee
 hptfhf-k1.myshopify.com	a9af6443
+hptu.org	da39a3ee
 hptu.org.co	da39a3ee
 hpvuah-02.myshopify.com	a9af6443
 hq-hobbies.myshopify.com	a9af6443
@@ -108174,7 +108178,7 @@ legitimatemeds.com	bb34c1bd
 legitrxpharmacy.com	05a9bb9e
 lego-gybc.co.za	61e64875
 lego-panama.myshopify.com	a9af6443
-lego.com	f4d939fb
+lego.com	af0cd207
 legostoreindonesia.co.id	da39a3ee
 legrandcosmetics.com	05a9bb9e
 lehengaforwomen.com	bb34c1bd
@@ -116741,6 +116745,7 @@ mini-monsterz-whitby.myshopify.com	a9af6443
 mini-store-4.myshopify.com	a9af6443
 mini-store.se	05a9bb9e
 mini-t-shirt.myshopify.com	a9af6443
+mini-zshop.nl	da39a3ee
 minianima.com.ar	794b8973
 miniathletics.myshopify.com	a9af6443
 miniature-railway.com	bb34c1bd
@@ -121195,6 +121200,7 @@ nativepath.myshopify.com	a9af6443
 nativepet.com	53bf5172
 nativephotography.co.uk	05a9bb9e
 nativeseeds.org	a7746365
+nativeshoes.com	4479a458
 nativesunnutrition.myshopify.com	a9af6443
 nativetq.myshopify.com	a9af6443
 nativeunion.com	a7746365
@@ -121830,14 +121836,13 @@ neptuneasia.com.my	bb34c1bd
 neptuneblanket.com.au	61e64875
 neptuneconcealment.com	bb34c1bd
 neptunespiratesuk.myshopify.com	a9af6443
-nequittezpas.jp	da39a3ee
 neraashop.com	05a9bb9e
 neranjanasecret.com	bb34c1bd
 nerd4cities.myshopify.com	a9af6443
 nerditeria.com	a9af6443
 nerdkungfu.com	61e64875
 nerdmall.com	61e64875
-nerdminer.de	a9af6443
+nerdminer.de	b1550f0a
 nerdpillo.com	bb34c1bd
 nerdpins.myshopify.com	a9af6443
 nerdpops.com	bb34c1bd
@@ -123465,6 +123470,7 @@ northwestacutonics.com	bb34c1bd
 northwestaggregates.com	bb34c1bd
 northwestbicycle.com	61e64875
 northwestcancer.myshopify.com	a9af6443
+northwestcardco.com	da39a3ee
 northwestcompounders.com	bb34c1bd
 northwestengineservices.co.uk	bb34c1bd
 northwestpowerlifting.myshopify.com	a9af6443
@@ -129059,6 +129065,7 @@ performance-store.gr	bb34c1bd
 performanceaudio.com	4479a458
 performancebyie.com	4479a458
 performancechiptuning.com	61e64875
+performancelab.com	4479a458
 performancemods.com	61e64875
 performancenc.ca	05a9bb9e
 performancepartscanada.ca	a9af6443
@@ -131188,6 +131195,7 @@ pom-pom-at-home.myshopify.com	a9af6443
 pom-pom-pups.myshopify.com	a9af6443
 pomad.paris	a7746365
 pomais.com	05a9bb9e
+pomegranate.com	4479a458
 pomellouk.myshopify.com	a9af6443
 pomelo-co-us.myshopify.com	a9af6443
 pomeroys.co.nz	bb34c1bd
@@ -132084,6 +132092,7 @@ prescriptionpoint.com	bb34c1bd
 presence-from-innovation.myshopify.com	a9af6443
 presentcompany.com.au	bb34c1bd
 presentdrop.co.za	bb34c1bd
+presentgivers.com	4479a458
 presentperfectcreations.com	bb34c1bd
 preservation-hall-store.myshopify.com	a9af6443
 preservation-solutions.myshopify.com	a9af6443
@@ -140197,6 +140206,7 @@ santamonica.myshopify.com	a9af6443
 santan-store.myshopify.com	a9af6443
 santana-online-store.myshopify.com	a9af6443
 santanahdcycles.com	bb34c1bd
+santanderassetmanagement.es	da39a3ee
 santantoni.com.ar	da39a3ee
 santas-little.myshopify.com	61e64875
 santas-secret-draft.myshopify.com	a9af6443
@@ -150407,6 +150417,7 @@ superfood-berries.myshopify.com	a9af6443
 superfood-diet.myshopify.com	a9af6443
 superfoodstore.nl	a7746365
 superfoot-superstore.myshopify.com	a9af6443
+superfront.com	da39a3ee
 superfun-games.myshopify.com	a9af6443
 superga.co.za	da39a3ee
 superga.com	a7746365
@@ -155694,7 +155705,7 @@ theknightstand.myshopify.com	a9af6443
 theknittersattic.co.uk	bb34c1bd
 theknittingenthusiast.com	bb34c1bd
 theknittingloft.ca	61e64875
-theknot.com	b02dc655
+theknot.com	da39a3ee
 theknottygrandma.myshopify.com	61e64875
 theknowco.myshopify.com	61e64875
 theknowledgeonline.com	05a9bb9e
@@ -156943,6 +156954,7 @@ thinkery.myshopify.com	a9af6443
 thinkgeo.com	fafaf33c
 thinkgooder.myshopify.com	a9af6443
 thinking-basket.myshopify.com	a9af6443
+thinkingmu.com	37007769
 thinkjinx.com	a7746365
 thinklaw.myshopify.com	a9af6443
 thinklifechange.com	bb34c1bd
@@ -162162,6 +162174,7 @@ vaeva-nordic-slings.myshopify.com	a9af6443
 vagabond-clothing.myshopify.com	a9af6443
 vagabond-house.myshopify.com	a9af6443
 vagaro.com	1a5bff5f
+vagauto.ro	357f4ac8
 vagenari.vn	05a9bb9e
 vagonka.kz	05a9bb9e
 vagosbonsai.myshopify.com	a9af6443
@@ -168373,6 +168386,7 @@ xczi1b-we.myshopify.com	a9af6443
 xdakeycaps.com	bb34c1bd
 xdbjem-2u.myshopify.com	a9af6443
 xdevelopment.myshopify.com	a9af6443
+xds.co	da39a3ee
 xduniverse.com.my	61e64875
 xe2vuq-rh.myshopify.com	a9af6443
 xe8wed-da.myshopify.com	a9af6443
@@ -170050,6 +170064,7 @@ zfurniture.com	da39a3ee
 zfxflying.myshopify.com	a9af6443
 zgallerie.com	e029e283
 zgames.ae	da39a3ee
+zgrills.com	4479a458
 zgsummitshop.myshopify.com	a9af6443
 zh-costume-design.myshopify.com	a9af6443
 zhangcatherine.com	05a9bb9e

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 5450ca2ac86875ef454d1ddba9aeaa92b9e47e188cf58f127a743bcb2818b44f
-// 104 capabilities, 1182 providers, 7457 typed functions, 20 refused.
+// Manifest version: 0009872d68d6821fc2765f47efe8149f042791ba68b92d04e4263358a18830ea
+// 104 capabilities, 1182 providers, 7461 typed functions, 20 refused.
 // 152,045 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -93099,6 +93099,39 @@ interface SearchProductsResult {
   coverage: ListCoverage; // pass coverage.nextCursor back as after for the next page; null on the last
 }
 
+interface GetProductArgs {
+  product: string; // set number, URL slug or product URL
+  locale?: string; // e.g. "en-US" (default)
+}
+
+interface LegoProductDetail {
+  productCode: string;
+  name: string;
+  slug: string;
+  url: string;
+  headline: string | null;
+  description: string | null;
+  price: string | null;
+  priceCents: number | null;
+  listPrice: string | null;
+  currency: string | null;
+  onSale: boolean;
+  isNew: boolean;
+  rating: number | null;
+  ageRange: string | null;
+  pieceCount: number | null;
+  minifigureCount: number | null;
+  availability: string | null;
+  availabilityText: string | null;
+  canAddToBag: boolean;
+  maxOrderQuantity: number | null;
+  theme: string | null;
+  themeUrl: string | null;
+  flags: string[];
+  imageUrls: string[];
+  instructionsUrl: string;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -93106,6 +93139,50 @@ interface ListCoverage {
   partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
   stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
   nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+interface ListThemesArgs {
+  locale?: string; // e.g. "en-US" (default)
+}
+
+interface ListThemesResult {
+  themes: LegoTheme[];
+}
+
+interface LegoTheme {
+  name: string;
+  slug: string; // pass to listThemeProducts as theme
+  url: string;
+  imageUrl: string | null;
+  badge: string | null;
+}
+
+interface ListThemeProductsArgs {
+  theme: string; // slug from listThemes, or a theme URL
+  after?: string; // coverage.nextCursor from the previous answer
+  locale?: string; // e.g. "en-US" (default)
+}
+
+interface ListThemeProductsResult {
+  theme: string;
+  title: string | null;
+  total: number;
+  page: number;
+  products: LegoProductRow[];
+  coverage: ListCoverage; // pass coverage.nextCursor back as after; null on the last
+}
+
+interface ListDealsArgs {
+  after?: string; // coverage.nextCursor from the previous answer
+  locale?: string; // e.g. "en-US" (default)
+}
+
+interface ListDealsResult {
+  title: string | null;
+  total: number; // sets on the sales page, before dropping non-reductions
+  page: number;
+  products: LegoProductRow[]; // only sets priced under their list price
+  coverage: ListCoverage; // pass coverage.nextCursor back as after; null on the last
 }
 
   /**
@@ -93118,6 +93195,24 @@ interface ListCoverage {
      * range, piece count and availability.
      */
     searchProducts(args: SearchProductsArgs): Promise<SearchProductsResult>;
+
+    /**
+     * Read one set by product code, slug or URL: price, stock, pieces, age, theme, description,
+     * images, rating and the instructions link.
+     */
+    getProduct(args: GetProductArgs): Promise<LegoProductDetail>;
+
+    /**
+     * List the LEGO shop's themes (Star Wars, Architecture, Technic…) with the slug
+     * listThemeProducts takes.
+     */
+    listThemes(args: ListThemesArgs): Promise<ListThemesResult>;
+
+    /** List the sets in one theme with price, rating, pieces and availability, 20-24 per page. */
+    listThemeProducts(args: ListThemeProductsArgs): Promise<ListThemeProductsResult>;
+
+    /** List sets on sale in the LEGO shop, only those priced under their list price. */
+    listDeals(args: ListDealsArgs): Promise<ListDealsResult>;
   }
 }
 

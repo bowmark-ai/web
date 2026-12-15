@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 5450ca2ac86875ef454d1ddba9aeaa92b9e47e188cf58f127a743bcb2818b44f
-// 7429 checked, 20 unchecked.
+// Manifest version: 0009872d68d6821fc2765f47efe8149f042791ba68b92d04e4263358a18830ea
+// 7433 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "5450ca2ac86875ef454d1ddba9aeaa92b9e47e188cf58f127a743bcb2818b44f",
+  "version": "0009872d68d6821fc2765f47efe8149f042791ba68b92d04e4263358a18830ea",
   "units": {
     "address_validation": {
       "defs": {
@@ -132853,6 +132853,82 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.lego": {
       "defs": {
+        "GetProductArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "product",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "locale",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListDealsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "locale",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListThemeProductsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "theme",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "locale",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListThemesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "locale",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "SearchProductsArgs": {
           "k": "object",
           "props": [
@@ -132904,10 +132980,54 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetProductArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listThemes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListThemesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listThemeProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListThemeProductsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listDeals": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListDealsArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchProducts": "92ab3a8ba3ef5f01"
+        "searchProducts": "59e46251f96b1e83",
+        "getProduct": "4bc2893d7f701374",
+        "listThemes": "a40c4a4f79a3e149",
+        "listThemeProducts": "445e3198707b4ce5",
+        "listDeals": "9638e5af7486cc2c"
       }
     },
     "providers.lemlist": {

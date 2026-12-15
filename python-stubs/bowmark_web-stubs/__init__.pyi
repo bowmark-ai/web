@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 5450ca2ac86875ef454d1ddba9aeaa92b9e47e188cf58f127a743bcb2818b44f
-# 104 capabilities, 1182 providers, 7429 typed functions, 20 refused.
+# Manifest version: 0009872d68d6821fc2765f47efe8149f042791ba68b92d04e4263358a18830ea
+# 104 capabilities, 1182 providers, 7433 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -61294,6 +61294,74 @@ class Prv_lego_ListCoverage_Out(TypedDict):
     partial: bool | None
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
+
+class Prv_lego_GetProductArgs_In(TypedDict):
+    product: str
+    locale: NotRequired[str]
+
+class Prv_lego_LegoProductDetail_Out(TypedDict):
+    productCode: str
+    name: str
+    slug: str
+    url: str
+    headline: str | None
+    description: str | None
+    price: str | None
+    priceCents: float | None
+    listPrice: str | None
+    currency: str | None
+    onSale: bool
+    isNew: bool
+    rating: float | None
+    ageRange: str | None
+    pieceCount: float | None
+    minifigureCount: float | None
+    availability: str | None
+    availabilityText: str | None
+    canAddToBag: bool
+    maxOrderQuantity: float | None
+    theme: str | None
+    themeUrl: str | None
+    flags: list[str]
+    imageUrls: list[str]
+    instructionsUrl: str
+
+class Prv_lego_ListThemesArgs_In(TypedDict):
+    locale: NotRequired[str]
+
+class Prv_lego_ListThemesResult_Out(TypedDict):
+    themes: list[Prv_lego_LegoTheme_Out]
+
+class Prv_lego_LegoTheme_Out(TypedDict):
+    name: str
+    slug: str
+    url: str
+    imageUrl: str | None
+    badge: str | None
+
+class Prv_lego_ListThemeProductsArgs_In(TypedDict):
+    theme: str
+    after: NotRequired[str]
+    locale: NotRequired[str]
+
+class Prv_lego_ListThemeProductsResult_Out(TypedDict):
+    theme: str
+    title: str | None
+    total: float
+    page: float
+    products: list[Prv_lego_LegoProductRow_Out]
+    coverage: Prv_lego_ListCoverage_Out
+
+class Prv_lego_ListDealsArgs_In(TypedDict):
+    after: NotRequired[str]
+    locale: NotRequired[str]
+
+class Prv_lego_ListDealsResult_Out(TypedDict):
+    title: str | None
+    total: float
+    page: float
+    products: list[Prv_lego_LegoProductRow_Out]
+    coverage: Prv_lego_ListCoverage_Out
 
 class Prv_lemlist_LemlistCampaignList_Out(TypedDict):
     campaigns: list[Prv_lemlist_LemlistCampaign_Out]
@@ -148241,6 +148309,22 @@ class Prv_lego(Protocol):
         """Search the LEGO shop by keyword; returns sets with product code, name, price, rating,
         age range, piece count and availability.
         """
+
+    async def getProduct(self, args: Prv_lego_GetProductArgs_In, /) -> Prv_lego_LegoProductDetail_Out:
+        """Read one set by product code, slug or URL: price, stock, pieces, age, theme,
+        description, images, rating and the instructions link.
+        """
+
+    async def listThemes(self, args: Prv_lego_ListThemesArgs_In, /) -> Prv_lego_ListThemesResult_Out:
+        """List the LEGO shop's themes (Star Wars, Architecture, Technic…) with the slug
+        listThemeProducts takes.
+        """
+
+    async def listThemeProducts(self, args: Prv_lego_ListThemeProductsArgs_In, /) -> Prv_lego_ListThemeProductsResult_Out:
+        """List the sets in one theme with price, rating, pieces and availability, 20-24 per page."""
+
+    async def listDeals(self, args: Prv_lego_ListDealsArgs_In, /) -> Prv_lego_ListDealsResult_Out:
+        """List sets on sale in the LEGO shop, only those priced under their list price."""
 
 class Prv_lemlist(Protocol):
     """List lemlist outreach campaigns and look up leads with the caller's own lemlist API key."""
