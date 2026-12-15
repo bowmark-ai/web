@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 6dcbce2e34af453d93c511501261ea90f3bd2a92a589758fa02baa275a28e14e
-# 104 capabilities, 1178 providers, 7393 typed functions, 20 refused.
+# Manifest version: 91458526d42c4fddee52d53a93c86b29d9c7bf47d472d8b46b998e83205cc3a9
+# 104 capabilities, 1178 providers, 7395 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -79938,6 +79938,30 @@ class Prv_politico_ListCoverage_Out(TypedDict):
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
 
+class Prv_politico_PoliticoPodcasts_Out(TypedDict):
+    podcasts: list[Prv_politico_PoliticoPodcast_Out]
+
+class Prv_politico_PoliticoPodcast_Out(TypedDict):
+    title: str
+    slug: str
+    url: str
+    description: str | None
+    image: str | None
+
+class Prv_politico_ListVideosArgs_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_politico_PoliticoVideos_Out(TypedDict):
+    videos: list[Prv_politico_PoliticoVideo_Out]
+    coverage: Prv_politico_ListCoverage_Out
+
+class Prv_politico_PoliticoVideo_Out(TypedDict):
+    title: str
+    url: str
+    published: str | None
+    image: str | None
+
 class Prv_politico_GetAuthorArgs_In(TypedDict):
     author: str
 
@@ -119293,7 +119317,8 @@ class Cap_search(Protocol):
         been measured to be transient. Google often serves only 7 rows on its first page: when
         it answers fewer than `limit` but at least half of it, its second page is read too (one
         more metered ask) and its new rows are appended, and the run's `notes` say how many came
-        from it.
+        from it. An empty second page is asked once more before it is believed, and a page still
+        short of `limit` says so, and why, in `notes`.
         """
 
     async def news(self, query: str | Cap_search_news_query_u1_In, limit: float | None = None, options: Cap_search_CallOptions_In | None = None, /) -> Cap_search_SearchNewsResult_Out:
@@ -156897,6 +156922,16 @@ class Prv_politico(Protocol):
     async def listPolls(self, args: Prv_politico_ListPollsArgs_In, /) -> Prv_politico_PoliticoPolls_Out:
         """Lists The POLITICO Poll releases (/polling), newest first: period, headline topics,
         description and field dates.
+        """
+
+    async def listPodcasts(self, /) -> Prv_politico_PoliticoPodcasts_Out:
+        """Lists POLITICO's podcast shows (/podcasts): title, slug, description, cover image and
+        page.
+        """
+
+    async def listVideos(self, args: Prv_politico_ListVideosArgs_In, /) -> Prv_politico_PoliticoVideos_Out:
+        """Lists the latest POLITICO videos (/video), newest first: title, page, publish time and
+        thumbnail.
         """
 
     async def getAuthor(self, args: Prv_politico_GetAuthorArgs_In, /) -> Prv_politico_PoliticoAuthor_Out:

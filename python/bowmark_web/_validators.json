@@ -1,5 +1,5 @@
 {
-  "version": "6dcbce2e34af453d93c511501261ea90f3bd2a92a589758fa02baa275a28e14e",
+  "version": "91458526d42c4fddee52d53a93c86b29d9c7bf47d472d8b46b998e83205cc3a9",
   "units": {
     "address_validation": {
       "defs": {
@@ -175679,6 +175679,25 @@
             }
           ]
         },
+        "ListVideosArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "SearchArgs": {
           "k": "object",
           "props": [
@@ -175782,6 +175801,17 @@
             "optional": false
           }
         ],
+        "listPodcasts": [],
+        "listVideos": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListVideosArgs"
+            },
+            "optional": false
+          }
+        ],
         "getAuthor": [
           {
             "name": "args",
@@ -175805,19 +175835,21 @@
         ]
       },
       "digests": {
-        "listNewsletters": "b173bb2131fe80c9",
-        "listNewsletterIssues": "94cd2be74e02e064",
-        "getNewsletterIssue": "b3e684e41fc083c5",
-        "search": "0d5e0c4ba5e5cf27",
-        "listHeadlines": "8e4a37797dea0c63",
-        "listFeeds": "9e6ed90c26ee4c76",
-        "getArticle": "12458051570bf937",
-        "getLiveUpdates": "b148fc8ecd155ab3",
-        "listByTag": "62744887c83739c6",
-        "listPolls": "e338a7b7d2b69129",
-        "getAuthor": "ae7cc112cf7e625f",
-        "listSections": "9c72fe98249afdb2",
-        "listSection": "c52ced87d8f48da8"
+        "listNewsletters": "ab853aa42ac4cf8c",
+        "listNewsletterIssues": "77d3bca28de48d27",
+        "getNewsletterIssue": "de4b46f88af6e40d",
+        "search": "bd90492dc7c4dad5",
+        "listHeadlines": "197838aeed938860",
+        "listFeeds": "7c514469470fe296",
+        "getArticle": "29470a456aa4ba1a",
+        "getLiveUpdates": "540dfdb2ca5b9606",
+        "listByTag": "27adf44719518b12",
+        "listPolls": "4d587982d25bc188",
+        "listPodcasts": "57cc1254a99933a1",
+        "listVideos": "b0170e71e3d2c467",
+        "getAuthor": "f70cf45bdc971e31",
+        "listSections": "cc14de3f46b003f9",
+        "listSection": "0346ff2909cbc28a"
       }
     },
     "providers.polymarket": {
