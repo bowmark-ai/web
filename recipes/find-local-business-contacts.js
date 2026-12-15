@@ -264,6 +264,41 @@ if (isNyc && houseNumber) {
   }
 } else step("nyc-restaurant-permits", "skipped", isNyc ? "no house number in the address" : "not in New York City");
 
+// ---- New York City: a DCWP license application at this address (ptev-4hud) ------------------
+// The feed publishes the business name, premises address, status and a contact phone, and NO
+// applicant name, so it can give a phone and an opening signal but never an owner. The phone is
+// whoever filed the application (possibly an expediter), so it is medium confidence at best, and a
+// number on applications at 3 or more addresses is a shared line (low). A withdrawn, denied or
+// stale application, another business at the address, or the same name elsewhere is no match.
+if (isNyc && houseNumber) {
+  try {
+    const num = address.match(/\d[\d-]*/)?.[0] ?? "";
+    const since = new Date(Date.now() - 240 * 864e5).toISOString().slice(0, 10);
+    const where = [`building_number='${sql(num)}'`, `upper(street) like '%${sql(streetWord)}%'`, `submission_date >= '${since}'`];
+    if (BOROUGHS[town]) where.push(`borough='${BOROUGHS[town]}'`);
+    const url = `https://data.cityofnewyork.us/resource/ptev-4hud.json?$select=application_id,business_name,application_type,status,submission_date,contact_phone,building_number,street&$where=${encodeURIComponent(where.join(" AND "))}&$order=submission_date DESC&$limit=100`;
+    const page = await bowmark.read.page(url);
+    const rows = sodaRows(page, ["business_name", "building_number", "street"]);
+    const atAddress = rows.filter((r) => sameAddress(`${r.building_number} ${r.street}`, address));
+    const mine = atAddress.filter((r) => sameName(r.business_name, company) && !/withdraw|denied|reject|cancel|revok/i.test(String(r.status ?? "")))[0];
+    if (!mine) step("nyc-dcwp-applications", "no-match", `${atAddress.length} application(s) at the address in 240 days, none live under this name`);
+    else if (!validPhone(mine.contact_phone)) {
+      step("nyc-dcwp-applications", "ok", `application ${mine.application_id} (${mine.application_type ?? "type unknown"}, ${mine.status ?? "status unknown"}); its phone is blank or malformed`);
+      others.push({ kind: "opening-signal", name: mine.business_name, title: "DCWP license application (no applicant name published)", source: `NYC DCWP application ${mine.application_id}`, flags: ["application-not-proof-of-opening"] });
+    } else {
+      let shared = false;
+      try {
+        const u = `https://data.cityofnewyork.us/resource/ptev-4hud.json?$select=building_number,street&$where=${encodeURIComponent(`contact_phone='${phoneDigits(mine.contact_phone)}'`)}&$group=building_number,street&$limit=10`;
+        shared = new Set(sodaRows(await bowmark.read.page(u)).map((r) => addrKey(`${r.building_number} ${r.street}`))).size >= 3;
+      } catch {}
+      step("nyc-dcwp-applications", "ok", `application ${mine.application_id} (${mine.application_type ?? "type unknown"}, ${mine.status ?? "status unknown"}); the feed names no applicant${shared ? "; its phone is on applications at 3 or more addresses (a shared line)" : ""}`);
+      pickPhone({ number: phoneDigits(mine.contact_phone), confidence: shared ? "low" : "medium", contactType: "business", source: `NYC DCWP license application ${mine.application_id}`, flags: ["applicant-phone", ...(shared ? ["shared-phone"] : [])] });
+    }
+  } catch (e) {
+    step("nyc-dcwp-applications", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else step("nyc-dcwp-applications", "skipped", isNyc ? "no house number in the address" : "not in New York City");
+
 // ---- New York City: a recent DOB NOW sign filing corroborates a fit-out in progress --------
 // A sign filing (data.cityofnewyork.us w9ak-ipjd, sign='YES') at this address in the last 120 days
 // says a storefront is being fitted out. The roles are NOT the business's owner: `owner_*` is the

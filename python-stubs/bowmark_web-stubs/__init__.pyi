@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: f8f404dede6cc25a50bfbf4586867895377c00a2a0f9291e806d02b75cecca01
-# 104 capabilities, 1176 providers, 7377 typed functions, 20 refused.
+# Manifest version: 5f95d6fcfc47c02f5caf1ec886afb8af88108d4a2388e0c7c17fc56ad2bea2a6
+# 104 capabilities, 1177 providers, 7390 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -8522,6 +8522,47 @@ class Prv_analytics_google_GoogleAnalyticsTrafficSource_Out(TypedDict):
     sessions: float | None
     users: float | None
     engagementRate: float | None
+
+class Prv_ancestry_AncestrySearchMessageBoardsArgs_In(TypedDict):
+    surname: NotRequired[str]
+    board: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_ancestry_AncestryBoardPage_Out(TypedDict):
+    board: str
+    totalThreads: float | None
+    totalMessages: float | None
+    page: float
+    threads: list[Prv_ancestry_AncestryBoardThread_Out]
+    url: str
+
+class Prv_ancestry_AncestryBoardThread_Out(TypedDict):
+    id: str
+    title: str
+    author: str
+    replies: float
+    lastPost: str
+    url: str
+
+class Prv_ancestry_AncestryGetBoardThreadArgs_In(TypedDict):
+    thread: str
+
+class Prv_ancestry_AncestryBoardThreadDetail_Out(TypedDict):
+    id: str
+    title: str
+    author: str
+    posted: str | None
+    classification: str | None
+    replyCount: float | None
+    body: str
+    replies: list[Prv_ancestry_AncestryThreadReply_Out]
+    url: str
+
+class Prv_ancestry_AncestryThreadReply_Out(TypedDict):
+    id: str
+    subject: str
+    author: str
+    posted: str
 
 class Prv_ancestry_AncestryGetSurnameOriginArgs_In(TypedDict):
     surname: str
@@ -40149,6 +40190,9 @@ class Prv_fedex_fedexTrackEvent_Out(TypedDict):
     location: str | None
     details: str | None
 
+class Prv_fedex_trackMultipleShipments_args_In(TypedDict):
+    trackingNumbers: Sequence[str]
+
 class Prv_fedex_getRate_args_In(TypedDict):
     fromZip: str
     toZip: str
@@ -61676,6 +61720,26 @@ class Prv_lichess_LichessMastersPosition_Out_topGames_item_Out(TypedDict):
     blackRating: float | None
     winner: str | None
     year: float | None
+
+class Prv_lichess_LichessExplorerArgs_In(TypedDict):
+    fen: NotRequired[str]
+    moves: NotRequired[float]
+    topGames: NotRequired[float]
+    speeds: NotRequired[Sequence[Literal["ultraBullet"] | Literal["bullet"] | Literal["blitz"] | Literal["rapid"] | Literal["classical"] | Literal["correspondence"]]]
+    ratings: NotRequired[Sequence[Literal[0] | Literal[1000] | Literal[1200] | Literal[1400] | Literal[1600] | Literal[1800] | Literal[2000] | Literal[2200] | Literal[2500]]]
+
+class Prv_lichess_exploreLichessOpening_return_Out(TypedDict):
+    position: Prv_lichess_LichessMastersPosition_Out
+
+class Prv_lichess_LichessPlayerExplorerArgs_In(TypedDict):
+    player: str
+    color: Literal["white"] | Literal["black"]
+    fen: NotRequired[str]
+    moves: NotRequired[float]
+    speeds: NotRequired[Sequence[Literal["ultraBullet"] | Literal["bullet"] | Literal["blitz"] | Literal["rapid"] | Literal["classical"] | Literal["correspondence"]]]
+
+class Prv_lichess_explorePlayerOpenings_return_Out(TypedDict):
+    position: Prv_lichess_LichessMastersPosition_Out
 
 class Prv_lichess_TablebaseArgs_In(TypedDict):
     fen: str
@@ -96171,6 +96235,83 @@ class Prv_stripe_StripeDoc_Out(TypedDict):
     title: str | None
     markdown: str
 
+class Prv_stripe_dashboard_StripeBalance_Out(TypedDict):
+    livemode: bool
+    available: list[Prv_stripe_dashboard_StripeAmount_Out]
+    pending: list[Prv_stripe_dashboard_StripeAmount_Out]
+
+class Prv_stripe_dashboard_StripeAmount_Out(TypedDict):
+    amount: float
+    currency: str
+
+class Prv_stripe_dashboard_StripeListArgs_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+    customer: NotRequired[str]
+
+class Prv_stripe_dashboard_StripePaymentPage_Out(TypedDict):
+    rows: list[Prv_stripe_dashboard_StripePayment_Out]
+    hasMore: bool
+    coverage: Prv_stripe_dashboard_ListCoverage_Out
+
+class Prv_stripe_dashboard_StripePayment_Out(TypedDict):
+    id: str
+    amount: float
+    amountReceived: float
+    currency: str
+    status: str
+    customer: str | None
+    description: str | None
+    created: str
+
+class Prv_stripe_dashboard_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_stripe_dashboard_StripeCustomerPage_Out(TypedDict):
+    rows: list[Prv_stripe_dashboard_StripeCustomer_Out]
+    hasMore: bool
+    coverage: Prv_stripe_dashboard_ListCoverage_Out
+
+class Prv_stripe_dashboard_StripeCustomer_Out(TypedDict):
+    id: str
+    name: str | None
+    email: str | None
+    created: str
+
+class Prv_stripe_dashboard_StripePayoutPage_Out(TypedDict):
+    rows: list[Prv_stripe_dashboard_StripePayout_Out]
+    hasMore: bool
+    coverage: Prv_stripe_dashboard_ListCoverage_Out
+
+class Prv_stripe_dashboard_StripePayout_Out(TypedDict):
+    id: str
+    amount: float
+    currency: str
+    status: str
+    arrivalDate: str
+    created: str
+
+class Prv_stripe_dashboard_StripeInvoicePage_Out(TypedDict):
+    rows: list[Prv_stripe_dashboard_StripeInvoice_Out]
+    hasMore: bool
+    coverage: Prv_stripe_dashboard_ListCoverage_Out
+
+class Prv_stripe_dashboard_StripeInvoice_Out(TypedDict):
+    id: str
+    number: str | None
+    customer: str | None
+    status: str | None
+    amountDue: float
+    amountPaid: float
+    currency: str
+    hostedInvoiceUrl: str | None
+    created: str
+
 class Prv_stubhub_search_args_u0_In(TypedDict):
     query: str
     site: NotRequired[Literal["stubhub"] | Literal["viagogo"]]
@@ -98838,6 +98979,14 @@ class Prv_teneohg_TeneohgHotelDetail_Out(TypedDict):
 class Prv_teneohg_TeneohgRfpHandoff_Out(TypedDict):
     url: str
     hotelsOfInterestValue: str
+
+class Prv_tesla_teslaGetSupportArticleArgs_In(TypedDict):
+    url: str
+
+class Prv_tesla_teslaSupportArticle_Out(TypedDict):
+    url: str
+    title: str
+    text: str
 
 class Prv_tesla_teslaListBlogPostsArgs_In(TypedDict):
     limit: NotRequired[float]
@@ -105913,6 +106062,26 @@ class Prv_ultimate_guitar_ultimate_guitarFavoriteResult_Out(TypedDict):
 
 class Prv_ultimate_guitar_removeFavorite_tab_u2_In(TypedDict):
     id: float
+
+class Prv_ultimate_guitar_rateTab_args_In(TypedDict):
+    tab: str | float
+    rating: float
+
+class Prv_ultimate_guitar_ultimate_guitarRateResult_Out(TypedDict):
+    tabId: float
+    rating: float
+    status: float
+
+class Prv_ultimate_guitar_postComment_args_In(TypedDict):
+    tab: str | float
+    content: str
+    parentId: NotRequired[float]
+
+class Prv_ultimate_guitar_ultimate_guitarCommentResult_Out(TypedDict):
+    tabId: float
+    commentId: float | None
+    status: float
+    warnings: NotRequired[list[str]]
 
 class Prv_ultimate_guitar_getChordDiagram_args_u1_In(TypedDict):
     url: str
@@ -121697,6 +121866,16 @@ class Prv_ancestry(Protocol):
     built yet).
     """
 
+    async def searchMessageBoards(self, args: Prv_ancestry_AncestrySearchMessageBoardsArgs_In, /) -> Prv_ancestry_AncestryBoardPage_Out:
+        """Lists the threads on one Ancestry message board (a surname, locality or topic board such
+        as surnames.smith), 25 a page, with author, reply count and last post.
+        """
+
+    async def getBoardThread(self, args: Prv_ancestry_AncestryGetBoardThreadArgs_In, /) -> Prv_ancestry_AncestryBoardThreadDetail_Out:
+        """Reads one Ancestry message board thread by the id searchMessageBoards returns: the
+        opening message and the list of replies.
+        """
+
     async def getSurnameOrigin(self, args: Prv_ancestry_AncestryGetSurnameOriginArgs_In, /) -> Prv_ancestry_AncestrySurnameOrigin_Out:
         """Reads what a surname means and where it comes from (Ancestry's surname page): the
         meaning paragraphs, source, similar surnames and how many records carry it.
@@ -136907,6 +137086,14 @@ class Prv_fedex(Protocol):
         runs in a hosted browser, so expect 5-15 seconds.
         """
 
+    async def trackMultipleShipments(self, args: Prv_fedex_trackMultipleShipments_args_In, /) -> list[Prv_fedex_fedexTracking_Out]:
+        """Tracks up to 30 FedEx tracking numbers in one call and returns one result per number, in
+        the order given, each shaped like trackShipment's (status, service, delivery time,
+        origin, destination, scan history). An unknown number comes back found:false with
+        FedEx's message. No account or key needed; runs in a hosted browser, so expect 5-15
+        seconds.
+        """
+
     async def getRate(self, args: Prv_fedex_getRate_args_In, /) -> list[Prv_fedex_fedexRatedShipment_Out]:
         """**Needs your own FedEx developer API key, and US 5-digit ZIP Codes only** — this is
         FedEx's keyed Rating API, not its public rate calculator. Prices a domestic shipment
@@ -147475,6 +147662,17 @@ class Prv_lichess(Protocol):
         """The master-games opening explorer for a position (default: the start): games won by
         white, drawn and won by black, the opening name, each next move with its results and
         average rating, and optionally the top master games.
+        """
+
+    async def exploreLichessOpening(self, args: Prv_lichess_LichessExplorerArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_exploreLichessOpening_return_Out:
+        """The Lichess-games opening explorer for a position, filtered by rating band (ratings: 0,
+        1000 … 2500) and speed (speeds: ultraBullet … correspondence): moves with results, the
+        opening name and top games. Needs the caller's sign-in.
+        """
+
+    async def explorePlayerOpenings(self, args: Prv_lichess_LichessPlayerExplorerArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_explorePlayerOpenings_return_Out:
+        """One player's opening repertoire from the explorer: the moves they play in a position as
+        white or black (color), with their results. Needs the caller's sign-in.
         """
 
     async def getTablebase(self, args: Prv_lichess_TablebaseArgs_In, /) -> Prv_lichess_getTablebase_return_Out:
@@ -164207,6 +164405,26 @@ class Prv_stripe(Protocol):
         host.
         """
 
+class Prv_stripe_dashboard(Protocol):
+    """Your own Stripe account (dashboard.stripe.com): balance, recent payments, customers,
+    payouts and invoices — read-only, with your Stripe secret or restricted key.
+    """
+
+    async def getBalance(self, /) -> Prv_stripe_dashboard_StripeBalance_Out:
+        """Your Stripe account's available and pending balance, per currency."""
+
+    async def listPayments(self, args: Prv_stripe_dashboard_StripeListArgs_In, /) -> Prv_stripe_dashboard_StripePaymentPage_Out:
+        """Your account's most recent payments (PaymentIntents), newest first."""
+
+    async def listCustomers(self, args: Prv_stripe_dashboard_StripeListArgs_In, /) -> Prv_stripe_dashboard_StripeCustomerPage_Out:
+        """Your account's customers, newest first."""
+
+    async def listPayouts(self, args: Prv_stripe_dashboard_StripeListArgs_In, /) -> Prv_stripe_dashboard_StripePayoutPage_Out:
+        """Payouts from your Stripe balance to your bank, newest first."""
+
+    async def listInvoices(self, args: Prv_stripe_dashboard_StripeListArgs_In, /) -> Prv_stripe_dashboard_StripeInvoicePage_Out:
+        """Your account's invoices, newest first."""
+
 class Prv_stubhub(Protocol):
     """Secondary ticket marketplace for sports, concerts, theater and other live events — and
     viagogo, its international brand, on the same inventory. search() finds events by name;
@@ -165415,6 +165633,11 @@ class Prv_tesla(Protocol):
     """Tesla: new and used inventory, configurator prices, Superchargers and stores, trip
     planning, support, the Tesla Shop, and a signed-in owner's cars and orders.
     """
+
+    async def getSupportArticle(self, args: Prv_tesla_teslaGetSupportArticleArgs_In, /) -> Prv_tesla_teslaSupportArticle_Out:
+        """Reads one Tesla support or owner's manual page (tesla.com/support/...,
+        /ownersmanual/...) as text: title and main body.
+        """
 
     async def listBlogPosts(self, args: Prv_tesla_teslaListBlogPostsArgs_In, /) -> Prv_tesla_teslaBlogPosts_Out:
         """Lists the posts on Tesla's news blog (tesla.com/blog): title, author, date, teaser and
@@ -168731,6 +168954,16 @@ class Prv_ultimate_guitar(Protocol):
     async def removeFavorite(self, tab: str | float | Prv_ultimate_guitar_removeFavorite_tab_u2_In, opts: ConnectionOption | None = None, /) -> Prv_ultimate_guitar_ultimate_guitarFavoriteResult_Out:
         """Removes one tab from the signed-in caller's own My Tabs, by tab URL or id from search.
         Pauses for sign-in when the caller has none
+        """
+
+    async def rateTab(self, args: Prv_ultimate_guitar_rateTab_args_In, opts: ConnectionOption | None = None, /) -> Prv_ultimate_guitar_ultimate_guitarRateResult_Out:
+        """Rates a tab one to five stars as the signed-in caller, by tab URL or id from search.
+        Pauses for sign-in when the caller has none
+        """
+
+    async def postComment(self, args: Prv_ultimate_guitar_postComment_args_In, opts: ConnectionOption | None = None, /) -> Prv_ultimate_guitar_ultimate_guitarCommentResult_Out:
+        """Posts a public comment under a tab as the signed-in caller (optionally a reply via
+        parentId) and returns the new comment id. Pauses for sign-in when the caller has none
         """
 
     async def getChordDiagram(self, args: str | Prv_ultimate_guitar_getChordDiagram_args_u1_In, /) -> Prv_ultimate_guitar_ultimate_guitarChordDiagrams_Out:
@@ -175532,6 +175765,7 @@ class BowmarkProviders(Protocol):
     stepstone: Prv_stepstone
     stickergiant: Prv_stickergiant
     stripe: Prv_stripe
+    stripe_dashboard: Prv_stripe_dashboard
     stubhub: Prv_stubhub
     studentaccommodationbath: Prv_studentaccommodationbath
     studenthomes_net: Prv_studenthomes_net

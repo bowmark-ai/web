@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: f8f404dede6cc25a50bfbf4586867895377c00a2a0f9291e806d02b75cecca01
-// 104 capabilities, 1176 providers, 7405 typed functions, 20 refused.
+// Manifest version: 5f95d6fcfc47c02f5caf1ec886afb8af88108d4a2388e0c7c17fc56ad2bea2a6
+// 104 capabilities, 1177 providers, 7418 typed functions, 20 refused.
 // 151,894 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -13799,6 +13799,53 @@ interface AncestrySurnameOrigin {
   url: string;
 }
 
+interface AncestrySearchMessageBoardsArgs {
+  surname?: string; // a family name; its board is surnames.<name>
+  board?: string; // a board id, instead of surname
+  page?: number; // from 1, 25 threads a page
+}
+
+interface AncestryBoardThread {
+  id: string; // pass to getBoardThread, e.g. surnames.smith/50855
+  title: string;
+  author: string;
+  replies: number;
+  lastPost: string;
+  url: string;
+}
+
+interface AncestryBoardPage {
+  board: string;
+  totalThreads: number | null;
+  totalMessages: number | null;
+  page: number;
+  threads: AncestryBoardThread[];
+  url: string;
+}
+
+interface AncestryGetBoardThreadArgs {
+  thread: string; // a thread id from searchMessageBoards; a reply is <id>.1
+}
+
+interface AncestryThreadReply {
+  id: string;
+  subject: string;
+  author: string;
+  posted: string;
+}
+
+interface AncestryBoardThreadDetail {
+  id: string;
+  title: string;
+  author: string;
+  posted: string | null;
+  classification: string | null; // e.g. Query
+  replyCount: number | null;
+  body: string;
+  replies: AncestryThreadReply[];
+  url: string;
+}
+
 interface AncestrySearchCollectionsArgs {
   title?: string;
   keyword?: string;
@@ -13829,6 +13876,18 @@ interface AncestryCollection {
    * message boards, and the signed-in family tree and DNA matches (surveyed; nothing built yet).
    */
   interface Unit {
+    /**
+     * Lists the threads on one Ancestry message board (a surname, locality or topic board such as
+     * surnames.smith), 25 a page, with author, reply count and last post.
+     */
+    searchMessageBoards(args: AncestrySearchMessageBoardsArgs): Promise<AncestryBoardPage>;
+
+    /**
+     * Reads one Ancestry message board thread by the id searchMessageBoards returns: the opening
+     * message and the list of replies.
+     */
+    getBoardThread(args: AncestryGetBoardThreadArgs): Promise<AncestryBoardThreadDetail>;
+
     /**
      * Reads what a surname means and where it comes from (Ancestry's surname page): the meaning
      * paragraphs, source, similar surnames and how many records carry it.
@@ -60968,6 +61027,14 @@ interface fedexTrackEvent {
     trackShipment(args: {trackingNumber: string}): Promise<fedexTracking>;
 
     /**
+     * Tracks up to 30 FedEx tracking numbers in one call and returns one result per number, in the
+     * order given, each shaped like trackShipment's (status, service, delivery time, origin,
+     * destination, scan history). An unknown number comes back found:false with FedEx's message.
+     * No account or key needed; runs in a hosted browser, so expect 5-15 seconds.
+     */
+    trackMultipleShipments(args: {trackingNumbers: string[]}): Promise<fedexTracking[]>;
+
+    /**
      * **Needs your own FedEx developer API key, and US 5-digit ZIP Codes only** — this is FedEx's
      * keyed Rating API, not its public rate calculator. Prices a domestic shipment across every
      * FedEx service level that quotes it, between two 5-digit ZIP Codes, for a weight in ounces.
@@ -93486,6 +93553,22 @@ interface MastersExplorerArgs {
   topGames?: number;
 }
 
+interface LichessExplorerArgs {
+  fen?: string;
+  moves?: number;
+  topGames?: number;
+  speeds?: ("ultraBullet" | "bullet" | "blitz" | "rapid" | "classical" | "correspondence")[];
+  ratings?: (0 | 1000 | 1200 | 1400 | 1600 | 1800 | 2000 | 2200 | 2500)[];
+}
+
+interface LichessPlayerExplorerArgs {
+  player: string;
+  color: "white" | "black";
+  fen?: string;
+  moves?: number;
+  speeds?: ("ultraBullet" | "bullet" | "blitz" | "rapid" | "classical" | "correspondence")[];
+}
+
 interface LichessMastersPosition {
   fen: string;
   opening: { eco: string | null; name: string | null } | null;
@@ -93888,6 +93971,19 @@ interface LichessActivityDay {
      * rating, and optionally the top master games.
      */
     exploreMastersOpening(args: MastersExplorerArgs): Promise<{ position: LichessMastersPosition | null }>;
+
+    /**
+     * The Lichess-games opening explorer for a position, filtered by rating band (ratings: 0, 1000
+     * … 2500) and speed (speeds: ultraBullet … correspondence): moves with results, the opening
+     * name and top games. Needs the caller's sign-in.
+     */
+    exploreLichessOpening(args: LichessExplorerArgs, opts?: ConnectionOption): Promise<{ position: LichessMastersPosition }>;
+
+    /**
+     * One player's opening repertoire from the explorer: the moves they play in a position as
+     * white or black (color), with their results. Needs the caller's sign-in.
+     */
+    explorePlayerOpenings(args: LichessPlayerExplorerArgs, opts?: ConnectionOption): Promise<{ position: LichessMastersPosition }>;
 
     /**
      * Perfect endgame result for a position of 7 pieces or fewer (FEN): win, draw or loss
@@ -145098,6 +145194,119 @@ interface StripeDoc {
   }
 }
 
+declare namespace BowmarkProvider_stripe_dashboard {
+  // ── Stripe Dashboard — the unit's own declarations, verbatim ──
+interface StripeAmount {
+  amount: number; // minor units (cents)
+  currency: string;
+}
+
+interface StripeBalance {
+  livemode: boolean;
+  available: StripeAmount[];
+  pending: StripeAmount[];
+}
+
+interface StripeListArgs {
+  limit?: number; // 1-100, default 10
+  after?: string; // coverage.nextCursor of an earlier answer from the same function with the same other arguments: the next page
+  customer?: string; // a customer id (cus_…); payments and invoices only
+}
+
+interface StripePayment {
+  id: string;
+  amount: number;
+  amountReceived: number;
+  currency: string;
+  status: string;
+  customer: string | null;
+  description: string | null;
+  created: string; // ISO 8601
+}
+
+interface StripeCustomer {
+  id: string;
+  name: string | null;
+  email: string | null;
+  created: string;
+}
+
+interface StripePayout {
+  id: string;
+  amount: number;
+  currency: string;
+  status: string;
+  arrivalDate: string;
+  created: string;
+}
+
+interface StripeInvoice {
+  id: string;
+  number: string | null;
+  customer: string | null;
+  status: string | null;
+  amountDue: number;
+  amountPaid: number;
+  currency: string;
+  hostedInvoiceUrl: string | null;
+  created: string;
+}
+
+interface StripePaymentPage {
+  rows: StripePayment[];
+  hasMore: boolean;
+  coverage: ListCoverage; // how much of the list this page is; Stripe states no total, so available is null. Pass coverage.nextCursor back as after for the next page; null at the end
+}
+
+interface StripeCustomerPage {
+  rows: StripeCustomer[];
+  hasMore: boolean;
+  coverage: ListCoverage; // how much of the list this page is; Stripe states no total, so available is null. Pass coverage.nextCursor back as after for the next page; null at the end
+}
+
+interface StripePayoutPage {
+  rows: StripePayout[];
+  hasMore: boolean;
+  coverage: ListCoverage; // how much of the list this page is; Stripe states no total, so available is null. Pass coverage.nextCursor back as after for the next page; null at the end
+}
+
+interface StripeInvoicePage {
+  rows: StripeInvoice[];
+  hasMore: boolean;
+  coverage: ListCoverage; // how much of the list this page is; Stripe states no total, so available is null. Pass coverage.nextCursor back as after for the next page; null at the end
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * Your own Stripe account (dashboard.stripe.com): balance, recent payments, customers, payouts
+   * and invoices — read-only, with your Stripe secret or restricted key.
+   */
+  interface Unit {
+    /** Your Stripe account's available and pending balance, per currency. */
+    getBalance(): Promise<StripeBalance>;
+
+    /** Your account's most recent payments (PaymentIntents), newest first. */
+    listPayments(args: StripeListArgs): Promise<StripePaymentPage>;
+
+    /** Your account's customers, newest first. */
+    listCustomers(args: StripeListArgs): Promise<StripeCustomerPage>;
+
+    /** Payouts from your Stripe balance to your bank, newest first. */
+    listPayouts(args: StripeListArgs): Promise<StripePayoutPage>;
+
+    /** Your account's invoices, newest first. */
+    listInvoices(args: StripeListArgs): Promise<StripeInvoicePage>;
+  }
+}
+
 declare namespace BowmarkProvider_stubhub {
   // ── StubHub — the unit's own declarations, verbatim ──
 type stubhubSite = "stubhub" | "viagogo";
@@ -149210,11 +149419,27 @@ interface teslaBlogPosts {
   posts: teslaBlogPost[];
 }
 
+interface teslaGetSupportArticleArgs {
+  url: string;
+}
+
+interface teslaSupportArticle {
+  url: string;
+  title: string;
+  text: string;
+}
+
   /**
    * Tesla: new and used inventory, configurator prices, Superchargers and stores, trip planning,
    * support, the Tesla Shop, and a signed-in owner's cars and orders.
    */
   interface Unit {
+    /**
+     * Reads one Tesla support or owner's manual page (tesla.com/support/..., /ownersmanual/...) as
+     * text: title and main body.
+     */
+    getSupportArticle(args: teslaGetSupportArticleArgs): Promise<teslaSupportArticle>;
+
     /** Lists the posts on Tesla's news blog (tesla.com/blog): title, author, date, teaser and URL. */
     listBlogPosts(args: teslaListBlogPostsArgs): Promise<teslaBlogPosts>;
 
@@ -159141,6 +159366,19 @@ interface ultimate_guitarFavoriteResult {
   status: number;
 }
 
+interface ultimate_guitarRateResult {
+  tabId: number;
+  rating: number;
+  status: number;
+}
+
+interface ultimate_guitarCommentResult {
+  tabId: number;
+  commentId: number | null;
+  status: number;
+  warnings?: string[];
+}
+
 interface ultimate_guitarChordDiagrams {
   chords: { chord: string; fingerings: { id: string | null; frets: (number | null)[]; fingers: (number | null)[]; baseFret: number | null; type: string | null }[] }[];
   note: string;
@@ -159221,6 +159459,18 @@ interface ultimate_guitarChordDiagrams {
      * Pauses for sign-in when the caller has none
      */
     removeFavorite(tab: string | number | {id: number}, opts?: ConnectionOption): Promise<ultimate_guitarFavoriteResult>;
+
+    /**
+     * Rates a tab one to five stars as the signed-in caller, by tab URL or id from search. Pauses
+     * for sign-in when the caller has none
+     */
+    rateTab(args: {tab: string | number, rating: number}, opts?: ConnectionOption): Promise<ultimate_guitarRateResult>;
+
+    /**
+     * Posts a public comment under a tab as the signed-in caller (optionally a reply via parentId)
+     * and returns the new comment id. Pauses for sign-in when the caller has none
+     */
+    postComment(args: {tab: string | number, content: string, parentId?: number}, opts?: ConnectionOption): Promise<ultimate_guitarCommentResult>;
 
     /**
      * Reads the fingering diagrams (frets and fingers, each chord's alternative voicings) for the
@@ -651133,6 +651383,7 @@ interface BowmarkProviders {
   stepstone: BowmarkProvider_stepstone.Unit;
   stickergiant: BowmarkProvider_stickergiant.Unit;
   stripe: BowmarkProvider_stripe.Unit;
+  stripe_dashboard: BowmarkProvider_stripe_dashboard.Unit;
   stubhub: BowmarkProvider_stubhub.Unit;
   studentaccommodationbath: BowmarkProvider_studentaccommodationbath.Unit;
   studenthomes_net: BowmarkProvider_studenthomes_net.Unit;
