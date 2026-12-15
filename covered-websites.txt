@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,472 sites, generated 2026-12-15.
+# Every website Bowmark covers: 167,473 sites, generated 2026-12-15.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -49404,7 +49404,6 @@ applygateway.com	applygateway.com	5
 applystead.com	applystead.com	50
 appodia.myshopify.com	Appodia	10
 appointment-app-2.myshopify.com	Appointment App	8
-appointment-plus.com	appointment-plus.com	12
 appointmenttrader.com	appointmenttrader.com	5
 apponfly.com	apponfly.com	10
 apppage.net	apppage.net	27
@@ -54346,7 +54345,7 @@ beatifyylite.myshopify.com	Beatifyy Lite Music Template	8
 beatlandbooks.myshopify.com	BeatlandBooks	10
 beatnik-5.myshopify.com	Symmetry Theme Beatnik	10
 beatnikfinegoods.com	beatnikfinegoods.com	1
-beatoapp.com	BeatO	24
+beatoapp.com	BeatO	10
 beatrice-forms.myshopify.com	Beatrice Forms	10
 beatrix-farrand-society.myshopify.com	Beatrix Farrand Society	10
 beatrixfarranddocumentary.com	Beatrix Farrand Documentary	6
@@ -58649,6 +58648,7 @@ boxetto.com	Boxetto	6
 boxfituk.com	Boxfituk	24
 boxhero.co	boxhero.co	14
 boxic24.com	boxic24.com	6
+boxicons.com	boxicons.com	5
 boxingdvds.myshopify.com	Boxing DVDs	10
 boxingfight.net	Boxing Fight Equipment	6
 boxingscience.co.uk	Boxing Science	6
@@ -70937,6 +70937,7 @@ decathlon.ae	decathlon.ae	1
 decathlon.com	Decathlon	24
 decathlon.com.ar	decathlon.com.ar	16
 decathlon.com.lb	decathlon.com.lb	14
+decathlon.com.py	decathlon.com.py	14
 decathlon.com.sa	decathlon.com.sa	14
 decathlon.com.uy	decathlon.com.uy	16
 decathlon.mq	decathlon.mq	14
@@ -71429,6 +71430,7 @@ denimtears.com	DENIM TEARS	24
 denise-bell-skin-care.myshopify.com	5 Circle Skin Care	10
 denise-kappes.myshopify.com	Denise Merten	10
 denitia-merch.myshopify.com	Denitia Merch	10
+denizsnkrs.ma	denizsnkrs.ma	14
 deniztowel.com	Deniztowel	4
 denkaishoten.com	Denkaishoten	4
 dennerle.com	dennerle.com	14
@@ -77373,7 +77375,6 @@ emtcolonia.com	Elite Marble & Tiles	6
 emtoptools.lk	EMTOP Sri Lanka	6
 emtree-bath-and-body.myshopify.com	EmTree Bath and Body	10
 emtrinetwork.com	EMTRI NETWORK	6
-emtunga.com	emtunga.com	10
 emu-essence.myshopify.com	Emu Essence	10
 emuaid.com	EMUAID®	22
 emudding.ro	emudding.ro	1
@@ -78065,7 +78066,6 @@ ernies.je	Ernies	6
 ernitec.com	Ernitec	6
 ernstseed.com	Ernst Seeds	6
 erolab.co.uk	EROLAB.CO.UK	10
-eroper.com	eroper.com	14
 eros-flowers-nyc.myshopify.com	Eros Flowers NYC	10
 eroship.com	eroship.com	14
 eroskenya.com	Eros Kenya	6
@@ -83095,7 +83095,6 @@ forwomen-org-shop.myshopify.com	Ms. Foundation Store	10
 foryour.myshopify.com	SotaShops	10
 foryour7thday.myshopify.com	For Your 7th Day	10
 foryourglory.co.uk	foryourglory	6
-foryourlegs.com	foryourlegs.com	14
 foryourlittleone.com	For Your Little One	22
 forza-pilates-shop.myshopify.com	Forza Pilates	10
 forza.nz	FORZA	22
@@ -90474,6 +90473,7 @@ hausdahlia.myshopify.com	HAUS DAHLIA	10
 hauserstores.com	hauserstores.com	14
 hausjewellers.com	Hausjewellers	4
 hauslabs.com	Haus Labs by Lady Gaga	17
+hauslane.com	hauslane.com	14
 hausofmode.de	hausofmode.de	14
 hausofrimmy.myshopify.com	hausofrimmy	10
 hausoftools.com	Haus of Tools	22
@@ -103612,7 +103612,7 @@ laboutiquedeloseventos.com	La Boutique de los Eventos	22
 laboutiquedubracelet.fr	La Boutique du Bracelet	22
 laboutiqueducheveu.com	laboutiqueducheveu.com	16
 laboutiqueducollier.com	La Boutique Du Collier	22
-laboutiquedujetable.fr	La Boutique Du Jetable	24
+laboutiquedujetable.fr	La Boutique Du Jetable	10
 laboutiquemythique.com	The Mythic Store	24
 labplan.ie	Labplan	6
 labradoodlesbycucciolini.ca	Cucciolini Doodles	6
@@ -106280,7 +106280,7 @@ limited-run-games.myshopify.com	Limited Run Games	10
 limited2art.com	Limited 2 Art	6
 limitededitionmania.com	LimitedEditionMania	22
 limitededt.com	Limited Edt	22
-limitededt.in	limitededt.in	1
+limitededt.in	limitededt.in	16
 limitedeportes.com	limitedeportes.com	8
 limitedgallery.ae	Limited Gallery	6
 limitedrungames.com	limitedrungames.com	14
@@ -110635,7 +110635,6 @@ markertrail.com	MarkerTrail	6
 market76082.myshopify.com	Market 76082	10
 marketaftab.ir	Marketaftab	4
 marketamerica.com	Market America	22
-marketbeat.com	marketbeat.com	1
 marketbhai.one	Marketbhai	4
 marketcanada.ca	Market Canada	22
 marketcode.ai	marketcode.ai	141
@@ -116619,7 +116618,6 @@ musikschulverwaltung.de	musikschulverwaltung.de	2
 musikshopen.myshopify.com	Musikshopen	10
 musiktitel.myshopify.com	Mediahouse Berlin GmbH	10
 musingsofareader.com	Musings of a Reader	6
-musiquediplomate.com	musiquediplomate.com	14
 musk-ox-farm.myshopify.com	Musk Ox Farm Shop	10
 muskalmahalpakistan.com	Musk Al Mahal	22
 muskancreations.com	Muskancreations	4
@@ -124559,7 +124557,7 @@ papataka.myshopify.com	The Nesavu	10
 papawai-press.myshopify.com	Papawai Media	10
 papaya.com.sg	Papaya.com.sg	6
 papcollective.com	P.A.P Collective	6
-papelaria.cl	La Papelaria	9
+papelaria.cl	La Papelaria	22
 papelariaunicornio.com.br	Papelaria Unicórnio	24
 papeleraanipel.com.ar	papeleraanipel.com.ar	8
 papelerias-bety.myshopify.com	Papelerías Bety	10
@@ -133022,6 +133020,7 @@ rehacare.com.au	RehaCare	6
 rehairsystem.com	ReHair System	22
 rehalution.com	Rehalution	6
 rehanalzafran.com	Rehan Al Zafran Perfume Trading LLC	6
+rehello.jp	rehello.jp	14
 rehemaforkids.myshopify.com	Rehema for Kids	10
 rehermorrison.myshopify.com	Reher Morrison	10
 rehlin.com	rehlin.com	14
@@ -133030,7 +133029,7 @@ rehoboth-farm.myshopify.com	Rehoboth Farm	10
 rehs-contemporary.myshopify.com	The Rehs Collection	10
 rehvitarvikud.ee	rehvitarvikud.ee	6
 rei.com	REI Co-op	3
-reibii.com	Reibii	10
+reibii.com	Reibii	24
 reichelt.de	Reichelt Elektronik	2
 reichenhof-shop.myshopify.com	Reichenhof Shop	10
 reidandtaylor.in	Reid & Taylor	22
@@ -133057,7 +133056,7 @@ reinholdjewelers.com	Reinholdjewelers	4
 reinserta-mx.myshopify.com	REINSERTA	10
 reintech.io	reintech.io	7
 reinwerth.myshopify.com	REINWERTH	10
-reise.com.br	Reise	9
+reise.com.br	Reise	22
 reisemoto.com	ReiseMoto	22
 reisenthel.com	Reisenthel	22
 reisings3dprinting.myshopify.com	reisings3dprinting	10
@@ -135814,6 +135813,7 @@ rugsdirect.co.uk	RugsDirect Online	22
 rugsdoneright.com	rugsdoneright.com	14
 rugshandmade.com	Handmade Rugs from India	6
 rugshop.ie	rugshop.ie	21
+rugsofbeauty.com.au	rugsofbeauty.com.au	14
 rugsofsweden.com	Rugs Of Sweden - vintage rag rugs	6
 rugsoriginal.co.za	rugsoriginal.co.za	14
 rugssupermarket.com	Rugs Supermarket	6
@@ -142528,6 +142528,7 @@ slickdesignco.com	Slick Design Co.	22
 slickedit.com	slickedit.com	10
 slickshop.in	Slickshop	4
 slickstyles.co.uk	Slick Styles	6
+slickwillies.co.uk	slickwillies.co.uk	16
 slickwraps.com	Slickwraps	22
 slide-lock-tool-company.myshopify.com	Slide Lock Tool Company	10
 slidecarthq3.myshopify.com	Slide Cart	10
@@ -143057,7 +143058,6 @@ sneaker-museum-oakland.myshopify.com	Sneaker Museum Oakland	10
 sneaker-pharm.myshopify.com	Sneaker Pharm	10
 sneaker-villa.myshopify.com	Sneaker Villa	10
 sneaker8.online	Sneaker8 – Sneakers, Baskets & Chaussures Homme et Femme	6
-sneakerask.com	sneakerask.com	16
 sneakerask.nl	sneakerask.nl	16
 sneakercoppers.com	Sneakercoppers - Daily Sneakernews	6
 sneakercrib.co.za	Sneakercrib SA	6
@@ -151609,7 +151609,7 @@ theaslshop.myshopify.com	The ASL Shop	10
 theassayoffice.co.uk	Birmingham Assay Academy Training	6
 theater.xyz	Theater.xyz	24
 theathletesfoot.co.za	The Athlete's Foot	24
-theatlantic.com	The Atlantic	33
+theatlantic.com	The Atlantic	34
 theatre-complicite.myshopify.com	Complicité	10
 theatre-sonoriku-of-vegetables-and-fruits.myshopify.com	warmerwarmer	10
 theatrecrafts.com	Theatrecrafts.com	10
@@ -166261,6 +166261,7 @@ youcanmakeit.com	Youcanmakeit	6
 youcantbringitwithyou.myshopify.com	Farfound	10
 youdrivecars.it	youdrivecars.it	5
 youfoodz-development-site.myshopify.com	Legacy Youfoodz Development Site	10
+yougotplanb.com	yougotplanb.com	14
 yougotthis.dk	Yougotthis.dk	10
 youkey.com	youkey	22
 youknowclothing.com	YOUKNOW. CLOTHING	24

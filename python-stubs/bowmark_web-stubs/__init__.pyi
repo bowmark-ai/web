@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 4ceb316595baad912fc642ef0e6d057eadb1012d75d99b985c3749f0a2614fd8
-# 104 capabilities, 1179 providers, 7408 typed functions, 20 refused.
+# Manifest version: 4fbf0c18dbb021fc0eaa319101bd25750b5bf21904709587fef7e23e69ba9a8a
+# 104 capabilities, 1179 providers, 7409 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -99906,6 +99906,13 @@ class Prv_theatlantic_updateAccount_request_In(TypedDict):
     lastName: NotRequired[str]
     email: NotRequired[str]
 
+class Prv_theatlantic_changePassword_request_In(TypedDict):
+    currentPassword: str
+    newPassword: str
+
+class Prv_theatlantic_changePassword_return_Out(TypedDict):
+    changed: Literal[True]
+
 class Prv_theatlantic_followAuthor_args_In(TypedDict):
     ids: Sequence[str]
     email: NotRequired[str]
@@ -166293,6 +166300,9 @@ class Prv_theatlantic(Protocol):
         """Changes the signed-in caller's Atlantic account name or email and returns the updated
         account.
         """
+
+    async def changePassword(self, request: Prv_theatlantic_changePassword_request_In, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_changePassword_return_Out:
+        """Changes the signed-in caller's Atlantic password. Needs the current password."""
 
     async def followAuthor(self, args: Prv_theatlantic_followAuthor_args_In, /) -> Prv_theatlantic_followAuthor_return_Out:
         """Follows one or more Atlantic writers so their new stories arrive by email. Takes author

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 4ceb316595baad912fc642ef0e6d057eadb1012d75d99b985c3749f0a2614fd8
-// 7408 checked, 20 unchecked.
+// Manifest version: 4fbf0c18dbb021fc0eaa319101bd25750b5bf21904709587fef7e23e69ba9a8a
+// 7409 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "4ceb316595baad912fc642ef0e6d057eadb1012d75d99b985c3749f0a2614fd8",
+  "version": "4fbf0c18dbb021fc0eaa319101bd25750b5bf21904709587fef7e23e69ba9a8a",
   "units": {
     "address_validation": {
       "defs": {
@@ -219283,6 +219283,50 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "changePassword": [
+          {
+            "name": "request",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "currentPassword",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "newPassword",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "followAuthor": [
           {
             "name": "args",
@@ -219416,6 +219460,7 @@ export const VALIDATORS: ValidatorTable = {
         "subscribeToNewsletter": "0be87476e87527b9",
         "getAccount": "973813e76a62efc9",
         "updateAccount": "628fc1f32c0ab63b",
+        "changePassword": "7ff213c51e42bf7e",
         "followAuthor": "e31ff61cf4a7a032",
         "listPodcasts": "e97ab391455c6ed0",
         "getPodcast": "500ef6ae5301946f",

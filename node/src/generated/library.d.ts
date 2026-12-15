@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 4ceb316595baad912fc642ef0e6d057eadb1012d75d99b985c3749f0a2614fd8
-// 104 capabilities, 1179 providers, 7436 typed functions, 20 refused.
+// Manifest version: 4fbf0c18dbb021fc0eaa319101bd25750b5bf21904709587fef7e23e69ba9a8a
+// 104 capabilities, 1179 providers, 7437 typed functions, 20 refused.
 // 152,045 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -150447,6 +150447,9 @@ interface AtlanticComment {
      * account.
      */
     updateAccount(request: {firstName?: string, lastName?: string, email?: string}, opts?: ConnectionOption): Promise<AtlanticAccount>;
+
+    /** Changes the signed-in caller's Atlantic password. Needs the current password. */
+    changePassword(request: {currentPassword: string, newPassword: string}, opts?: ConnectionOption): Promise<{ changed: true }>;
 
     /**
      * Follows one or more Atlantic writers so their new stories arrive by email. Takes author ids

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,472 sites, generated 2026-12-15.
+# Every website Bowmark covers and the functions it has: 167,473 sites, generated 2026-12-15.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -430,7 +430,6 @@
 = 247ec223 findAccreditedRepresentatives findFacilities getBenefitPage getCompensationRates getFacility getForm getGiBillSchool getHousingAllowanceRate listEvents searchForms searchGiBillPrograms searchGiBillSchools searchSite
 = 249f97ba listStores searchStoreInventory
 = 24a1bc4c fetch#12d69b52 find_nearby_sales#122dbb0f get_dataset_status#daea6ffc get_price_statistics#d35c11e4 get_property#70c01216 get_sale#6a9a4f78 list_district_streets#6e739ca6 list_districts#7d6864d0 list_sales#48b7f777 list_street_properties#1d4bbb4d lookup_address#523f0a14 search#cb252357 search_properties#c8ac1c11 send_feedback#d7475849
-= 24a7af65 browseCategory browseSection browseTopic followAuthor getAccount getArticle getAuthor getBracketCity getCrossword getMagazineIssue getNewsletter getNewsletterIssue getPodcast getProject getRabbithole getRelatedArticles listComments listEvents listGames listHeadlines listLatestArticles listMagazineIssues listMostPopular listNarratedArticles listNewsletters listPhotoStories listPodcasts listProjects listSections searchArticles searchAuthors subscribeToNewsletter updateAccount
 = 24be9f7b particle_alert_create#98a90959 particle_alert_delete#5022bbb5 particle_alert_get#24fbf9da particle_alert_list#b5f4135b particle_alert_list_matches#2be5557f particle_alert_preview#204a18df particle_alert_update#aab2179d particle_call#c17720e2 particle_catalog#9ac24d24 particle_company_get#96a53c5d particle_company_get_statement_characteristics#92e9c725 particle_company_list_people#ff069541 particle_company_resolve#2d3a1c71 particle_entity_get#e6e13548 particle_entity_resolve#0d83d159 particle_expertise_get#6a6d9f95 particle_expertise_resolve#9182e5c7 particle_person_get#0c3a9b33 particle_person_get_statement_characteristics#2a0dc517 particle_person_resolve#16171461 particle_podcast_compare_share_of_voice#ae9debbd particle_podcast_find_mentions#92a838fc particle_podcast_get_entity_chart#8873ca7e particle_podcast_get_episode#1af1169b particle_podcast_get_episode_timeseries#7ce46df4 particle_podcast_get_guest#1eed34df particle_podcast_get_mention_trends#aa4fd9e0 particle_podcast_get_rankings#0c9a31d8 particle_podcast_get_share_of_voice#575c7b25 particle_podcast_get_transcription_request#4766934f particle_podcast_list_clips#84a8e3f1 particle_podcast_list_episodes#76db07c2 particle_podcast_list_guests#5d951a21 particle_podcast_list_related#bd8d0760 particle_podcast_list_related_episodes#8dab0b1a particle_podcast_request_transcription#1de3e931 particle_podcast_resolve#dcb14f9f particle_podcast_search_transcripts#055e495d particle_report_create#932e620f particle_report_delete#e38f1bd2 particle_report_get#836d6b41 particle_report_list#a3eb8186 particle_report_update#eae35868 particle_topic_browse#ecc89c2e
 = 24c5708e reverseGeocode searchPlaces
 = 24e78e57 get_research_article#fbe18433 get_research_dataset#3a817fb0 search_research#2a1d1988
@@ -1032,7 +1031,6 @@
 = 547e2ab3 head_to_head#53995878 live_scores#d2e9ce4b match_details#b0c82986 matches_by_date#44f850f1 search#010b3520 standings#c67b346e team#e3dd9547
 = 54b18b3c family_tree#2bc41071 get_figure#2bc41071 get_media#2bc41071 quiz#1286d485 search_myths#770f8613
 = 54b2983e get_tool_requirements#3053e77e interactive_assistant#fe90370d interactive_tenant_lookup#15532002
-= 54c8891a answer_stock_market_question#ec76ef0c
 = 54e4b5f1 get_content#4c1c84cd list_content#d3a3eccb list_content_types#a6449078 list_events#21d8a4b5
 = 5501a8cf get_item#156a3c95 get_prices#e0b3ddcd search_catalog#eda2602f
 = 5514f6a4 addLinks#36b78e87 banAddress#78dbe09c cancelContestMetadata#1093bcd2 createComment#d0d8f598 createCommentReaction#126a3cb5 createCommunity#2e045199 createContestMetadata#c1d46ebf createGroup#59a5ccd6 createPoll#79d9d64b createPollVote#a0ae7322 createThread#39291201 createThreadReaction#f46e4b77 createThreadToken#08d167e2 createThreadTokenTrade#cc0df96a createToken#28928cb0 createTopic#333fb014 createTrade#668708d4 deleteComment#b955b20d deleteContestMetadata#e7efa897 deleteGroup#e2018e8e deleteLinks#6e430993 deletePoll#ea499f09 deleteReaction#14a4b678 deleteThread#d572d580 getAllContests#a534b05a getComments#b4b05284 getCommunities#ca7f4377 getCommunity#3906addd getGlobalActivity#c53cc482 getLaunchpadTrades#80ec7f6e getLinks#844b9159 getMembers#416e847a getNewContent#dc5bb877 getPollVotes#1a7d69a5 getPolls#5c77fcc3 getThreadTokenHolders#41efac84 getThreads#055ee3fb getTokenInfoAlchemy#fcf62c12 getTokens#5928045d getTopics#25b6773f getUser#3de0dee8 getUserActivity#46f53a5b joinCommunity#e076f74d launchTokenBot#5d4006b4 toggleArchiveTopic#11e68589 toggleCommentSpam#b74aaff2 updateComment#e75e55d8 updateCommunity#2859049f updateContestMetadata#2ae1a0da updateGroup#d1fb6252 updateRole#5f9be922 updateThread#9f65be4d updateTopic#435da476
@@ -2352,7 +2350,6 @@
 = c48d8e27 game_trends#8b182fd6 list_games#4753c980 player_stats#b41c4112 predict_game#25a08552
 = c4963778 get_package_schema#daea6ffc get_publishing_standard#daea6ffc list_categories#e5c04c3d validate_package#8ac7c8be
 = c4a2ebb9 aljStats getAnnualFigures getFieldOffice getFullRetirementAge listHearingOffices offices
-= c4d5b99e cancelAppointment#7a90f949 createAppointment#04e1fe99 createCustomer#5a4165e8 getAppointment#22039706 getAvailableSlots#9569701f getCustomerSmsOptIn#1db55027 getFieldRequirements#640fac70 searchAppointment#46640611 searchCustomer#56f3806b searchEmployee#ba5fdbd4 searchService#64f2f506 updateAppointment#50a8eb53
 = c517c8bf checkPoolSiteFeasibility listPoolDesigns
 = c54a2285 fetch_page#f8d253a7 get_dorm#bdbae457 get_post#9f91d6d2 list_places#c4a2f568 list_sitemap_urls#a1f2dabb search_dorms#f32cd319 search_posts#36277b32 site_info#99a82ecf
 = c54ce3ba getEntry searchEntries
@@ -2476,6 +2473,7 @@
 = cff598cc getArticle getAuthor getLiveBlog getRecipe getSlideshow getVideo listHeadlines listLatestStories listNewsletters listPodcasts listSavedItems listSectionHeadlines listSections listSelectDeals listVideos searchArticles
 = d01f0206 app_get_host_profile#43cc2e93 app_get_listing#dd315072 get_host_profile#43cc2e93 get_listing#dd315072 search_listings#a601a5d8 show_host_profile#43cc2e93 show_listing#dd315072 show_listings#6ed98124
 = d02272ae csa_feedback#ac45f6c3 csa_get_caiq#3beae75c csa_get_controls#1778eb98 csa_get_coverage_summary#85e9c35e csa_get_mappings#59c5a061 csa_get_version#99a82ecf csa_presentation_get_description#e5ef30b6 csa_presentation_get_file#af8f3f03 csa_presentation_list#4487895d csa_search#65d94ad7 csa_search_controls#10873977 csa_search_get_artifact#92fd5cf5 csa_search_list_documents#80d2d90a csa_search_list_tags#99a82ecf
+= d02c3966 browseCategory browseSection browseTopic changePassword followAuthor getAccount getArticle getAuthor getBracketCity getCrossword getMagazineIssue getNewsletter getNewsletterIssue getPodcast getProject getRabbithole getRelatedArticles listComments listEvents listGames listHeadlines listLatestArticles listMagazineIssues listMostPopular listNarratedArticles listNewsletters listPhotoStories listPodcasts listProjects listSections searchArticles searchAuthors subscribeToNewsletter updateAccount
 = d0597f9e airport_search#2d641dd6 destination_detail#b0770e33 destination_search#cef67cd3 hotel_detail#2864b9a5 hotel_name_search#8d38ded1 hotel_region_detail#27009e59 hotel_region_search#e6386043 hotel_search#29483607 tour_detail#7499c045 tour_detail_calendar#5e192a1d tour_quotation#cf8b2ec7 tour_search#c28e7d78
 = d08ccc1a compare-energy#4530b5d2
 = d0953a1b getMossyoakCheckoutLink getMossyoakProduct listMossyoakProducts searchProducts
@@ -52418,7 +52416,6 @@ applygateway.com	da39a3ee
 applystead.com	0dfe6f52
 appodia.myshopify.com	a9af6443
 appointment-app-2.myshopify.com	61e64875
-appointment-plus.com	c4d5b99e
 appointmenttrader.com	921be956
 apponfly.com	da39a3ee
 apppage.net	da023374
@@ -57360,7 +57357,7 @@ beatifyylite.myshopify.com	61e64875
 beatlandbooks.myshopify.com	a9af6443
 beatnik-5.myshopify.com	a9af6443
 beatnikfinegoods.com	37007769
-beatoapp.com	b1550f0a
+beatoapp.com	a9af6443
 beatrice-forms.myshopify.com	a9af6443
 beatrix-farrand-society.myshopify.com	a9af6443
 beatrixfarranddocumentary.com	bb34c1bd
@@ -61663,6 +61660,7 @@ boxetto.com	bb34c1bd
 boxfituk.com	61e64875
 boxhero.co	da39a3ee
 boxic24.com	8a74f745
+boxicons.com	da39a3ee
 boxingdvds.myshopify.com	a9af6443
 boxingfight.net	bb34c1bd
 boxingscience.co.uk	bb34c1bd
@@ -73951,6 +73949,7 @@ decathlon.ae	4479a458
 decathlon.com	b1550f0a
 decathlon.com.ar	37007769
 decathlon.com.lb	4479a458
+decathlon.com.py	da39a3ee
 decathlon.com.sa	da39a3ee
 decathlon.com.uy	8b50d914
 decathlon.mq	da39a3ee
@@ -74443,6 +74442,7 @@ denimtears.com	e7b8b954
 denise-bell-skin-care.myshopify.com	a9af6443
 denise-kappes.myshopify.com	a9af6443
 denitia-merch.myshopify.com	a9af6443
+denizsnkrs.ma	da39a3ee
 deniztowel.com	05a9bb9e
 denkaishoten.com	05a9bb9e
 dennerle.com	4479a458
@@ -80387,7 +80387,6 @@ emtcolonia.com	bb34c1bd
 emtoptools.lk	bb34c1bd
 emtree-bath-and-body.myshopify.com	a9af6443
 emtrinetwork.com	bb34c1bd
-emtunga.com	685e74a3
 emu-essence.myshopify.com	a9af6443
 emuaid.com	61e64875
 emudding.ro	357f4ac8
@@ -81079,7 +81078,6 @@ ernies.je	bb34c1bd
 ernitec.com	bb34c1bd
 ernstseed.com	bb34c1bd
 erolab.co.uk	a9af6443
-eroper.com	da39a3ee
 eros-flowers-nyc.myshopify.com	a9af6443
 eroship.com	4479a458
 eroskenya.com	bb34c1bd
@@ -86109,7 +86107,6 @@ forwomen-org-shop.myshopify.com	a9af6443
 foryour.myshopify.com	a9af6443
 foryour7thday.myshopify.com	a9af6443
 foryourglory.co.uk	bb34c1bd
-foryourlegs.com	da39a3ee
 foryourlittleone.com	61e64875
 forza-pilates-shop.myshopify.com	a9af6443
 forza.nz	fc552df4
@@ -93488,6 +93485,7 @@ hausdahlia.myshopify.com	a9af6443
 hauserstores.com	da39a3ee
 hausjewellers.com	05a9bb9e
 hauslabs.com	626970a4
+hauslane.com	4479a458
 hausofmode.de	4479a458
 hausofrimmy.myshopify.com	a9af6443
 hausoftools.com	a7746365
@@ -113649,7 +113647,6 @@ markertrail.com	bb34c1bd
 market76082.myshopify.com	a9af6443
 marketaftab.ir	05a9bb9e
 marketamerica.com	a7746365
-marketbeat.com	54c8891a
 marketbhai.one	05a9bb9e
 marketcanada.ca	61e64875
 marketcode.ai	3f9eefa8
@@ -119633,7 +119630,6 @@ musikschulverwaltung.de	439d3ac0
 musikshopen.myshopify.com	a9af6443
 musiktitel.myshopify.com	a9af6443
 musingsofareader.com	bb34c1bd
-musiquediplomate.com	da39a3ee
 musk-ox-farm.myshopify.com	a9af6443
 muskalmahalpakistan.com	61e64875
 muskancreations.com	05a9bb9e
@@ -136036,6 +136032,7 @@ rehacare.com.au	bb34c1bd
 rehairsystem.com	61e64875
 rehalution.com	bb34c1bd
 rehanalzafran.com	bb34c1bd
+rehello.jp	da39a3ee
 rehemaforkids.myshopify.com	a9af6443
 rehermorrison.myshopify.com	a9af6443
 rehlin.com	da39a3ee
@@ -136044,7 +136041,7 @@ rehoboth-farm.myshopify.com	a9af6443
 rehs-contemporary.myshopify.com	a9af6443
 rehvitarvikud.ee	bb34c1bd
 rei.com	1f70003a
-reibii.com	a9af6443
+reibii.com	b1550f0a
 reichelt.de	fa32ea46
 reichenhof-shop.myshopify.com	a9af6443
 reidandtaylor.in	a7746365
@@ -138828,6 +138825,7 @@ rugsdirect.co.uk	a7746365
 rugsdoneright.com	4479a458
 rugshandmade.com	bb34c1bd
 rugshop.ie	da39a3ee
+rugsofbeauty.com.au	da39a3ee
 rugsofsweden.com	bb34c1bd
 rugsoriginal.co.za	da39a3ee
 rugssupermarket.com	bb34c1bd
@@ -145542,6 +145540,7 @@ slickdesignco.com	a7746365
 slickedit.com	685e74a3
 slickshop.in	05a9bb9e
 slickstyles.co.uk	bb34c1bd
+slickwillies.co.uk	37007769
 slickwraps.com	a7746365
 slide-lock-tool-company.myshopify.com	a9af6443
 slidecarthq3.myshopify.com	a9af6443
@@ -146071,7 +146070,6 @@ sneaker-museum-oakland.myshopify.com	a9af6443
 sneaker-pharm.myshopify.com	a9af6443
 sneaker-villa.myshopify.com	a9af6443
 sneaker8.online	bb34c1bd
-sneakerask.com	da39a3ee
 sneakerask.nl	37007769
 sneakercoppers.com	bb34c1bd
 sneakercrib.co.za	bb34c1bd
@@ -154623,7 +154621,7 @@ theaslshop.myshopify.com	a9af6443
 theassayoffice.co.uk	bb34c1bd
 theater.xyz	e7b8b954
 theathletesfoot.co.za	61e64875
-theatlantic.com	24a7af65
+theatlantic.com	d02c3966
 theatre-complicite.myshopify.com	a9af6443
 theatre-sonoriku-of-vegetables-and-fruits.myshopify.com	a9af6443
 theatrecrafts.com	a9af6443
@@ -169275,6 +169273,7 @@ youcanmakeit.com	bb34c1bd
 youcantbringitwithyou.myshopify.com	a9af6443
 youdrivecars.it	da39a3ee
 youfoodz-development-site.myshopify.com	a9af6443
+yougotplanb.com	da39a3ee
 yougotthis.dk	a9af6443
 youkey.com	a7746365
 youknowclothing.com	b1550f0a
