@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 5f95d6fcfc47c02f5caf1ec886afb8af88108d4a2388e0c7c17fc56ad2bea2a6
-# 104 capabilities, 1177 providers, 7390 typed functions, 20 refused.
+# Manifest version: 114843cfc72adb660037decdc39f179f285dce55f257fdcd2d8fa92b6cf9a076
+# 104 capabilities, 1178 providers, 7392 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -74682,6 +74682,51 @@ class Prv_ocado_OcadoProduct_Out_unitPrice_u0_Out(TypedDict):
     amount: float
     currency: str
     per: str | None
+
+class Prv_officedepot_officedepotSearchArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_officedepot_officedepotSearchResult_Out(TypedDict):
+    query: str
+    products: list[Prv_officedepot_officedepotProduct_Out]
+    coverage: Prv_officedepot_ListCoverage_Out
+
+class Prv_officedepot_officedepotProduct_Out(TypedDict):
+    sku: str
+    name: str
+    url: str
+    price: float | None
+    regularPrice: float | None
+    unitPrice: str | None
+    reviewCount: float | None
+    imageUrl: str | None
+
+class Prv_officedepot_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_officedepot_officedepotGetProductArgs_In(TypedDict):
+    url: str
+
+class Prv_officedepot_officedepotProductDetail_Out(TypedDict):
+    sku: str
+    name: str
+    url: str
+    brand: str | None
+    mpn: str | None
+    color: str | None
+    description: str | None
+    price: float | None
+    currency: str | None
+    availability: str | None
+    imageUrl: str | None
+    categories: list[str]
 
 class Prv_old_navy_OldNavySearchArgs_In(TypedDict):
     query: str
@@ -154403,6 +154448,21 @@ class Prv_ocado(Protocol):
         ocado.com search url, which is walled.
         """
 
+class Prv_officedepot(Protocol):
+    """Office Depot: search office supplies, paper, ink, furniture and tech by keyword, and
+    read one product's price, brand, model number and availability.
+    """
+
+    async def searchProducts(self, args: Prv_officedepot_officedepotSearchArgs_In, /) -> Prv_officedepot_officedepotSearchResult_Out:
+        """Searches officedepot.com for products by keyword: sku, name, URL, sale and regular
+        price, unit price, review count and image.
+        """
+
+    async def getProduct(self, args: Prv_officedepot_officedepotGetProductArgs_In, /) -> Prv_officedepot_officedepotProductDetail_Out:
+        """Reads one officedepot.com product by product URL: name, brand, model number, price,
+        availability, description and category path.
+        """
+
 class Prv_old_navy(Protocol):
     """Old Navy (oldnavy.gap.com, and the Canadian store oldnavy.gapcanada.ca) family clothing
     store. Searches the live catalog (men's/women's, on-sale, in-stock, with sale and
@@ -175534,6 +175594,7 @@ class BowmarkProviders(Protocol):
     nyulangone: Prv_nyulangone
     oanda: Prv_oanda
     ocado: Prv_ocado
+    officedepot: Prv_officedepot
     old_navy: Prv_old_navy
     olimpica: Prv_olimpica
     oliverwinery: Prv_oliverwinery

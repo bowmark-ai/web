@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 5f95d6fcfc47c02f5caf1ec886afb8af88108d4a2388e0c7c17fc56ad2bea2a6
-// 104 capabilities, 1177 providers, 7418 typed functions, 20 refused.
+// Manifest version: 114843cfc72adb660037decdc39f179f285dce55f257fdcd2d8fa92b6cf9a076
+// 104 capabilities, 1178 providers, 7420 typed functions, 20 refused.
 // 151,894 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -113753,6 +113753,78 @@ interface OcadoSearchProductsArgs {
      * warning. Use this rather than read.page on an ocado.com search url, which is walled.
      */
     searchProducts(args: OcadoSearchProductsArgs | string): Promise<OcadoSearchResult>;
+  }
+}
+
+declare namespace BowmarkProvider_officedepot {
+  // ── Office Depot — the unit's own declarations, verbatim ──
+interface officedepotProduct {
+  sku: string;
+  name: string;
+  url: string;
+  price: number | null;
+  regularPrice: number | null;
+  unitPrice: string | null;
+  reviewCount: number | null;
+  imageUrl: string | null;
+}
+
+interface officedepotSearchArgs {
+  query: string;
+  limit?: number;
+  after?: string;
+}
+
+interface officedepotSearchResult {
+  query: string;
+  products: officedepotProduct[];
+  coverage: ListCoverage;
+}
+
+interface officedepotGetProductArgs {
+  url: string;
+}
+
+interface officedepotProductDetail {
+  sku: string;
+  name: string;
+  url: string;
+  brand: string | null;
+  mpn: string | null;
+  color: string | null;
+  description: string | null;
+  price: number | null;
+  currency: string | null;
+  availability: string | null;
+  imageUrl: string | null;
+  categories: string[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * Office Depot: search office supplies, paper, ink, furniture and tech by keyword, and read
+   * one product's price, brand, model number and availability.
+   */
+  interface Unit {
+    /**
+     * Searches officedepot.com for products by keyword: sku, name, URL, sale and regular price,
+     * unit price, review count and image.
+     */
+    searchProducts(args: officedepotSearchArgs): Promise<officedepotSearchResult>;
+
+    /**
+     * Reads one officedepot.com product by product URL: name, brand, model number, price,
+     * availability, description and category path.
+     */
+    getProduct(args: officedepotGetProductArgs): Promise<officedepotProductDetail>;
   }
 }
 
@@ -651152,6 +651224,7 @@ interface BowmarkProviders {
   nyulangone: BowmarkProvider_nyulangone.Unit;
   oanda: BowmarkProvider_oanda.Unit;
   ocado: BowmarkProvider_ocado.Unit;
+  officedepot: BowmarkProvider_officedepot.Unit;
   old_navy: BowmarkProvider_old_navy.Unit;
   olimpica: BowmarkProvider_olimpica.Unit;
   oliverwinery: BowmarkProvider_oliverwinery.Unit;

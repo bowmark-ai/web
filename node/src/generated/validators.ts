@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 5f95d6fcfc47c02f5caf1ec886afb8af88108d4a2388e0c7c17fc56ad2bea2a6
-// 7390 checked, 20 unchecked.
+// Manifest version: 114843cfc72adb660037decdc39f179f285dce55f257fdcd2d8fa92b6cf9a076
+// 7392 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "5f95d6fcfc47c02f5caf1ec886afb8af88108d4a2388e0c7c17fc56ad2bea2a6",
+  "version": "114843cfc72adb660037decdc39f179f285dce55f257fdcd2d8fa92b6cf9a076",
   "units": {
     "address_validation": {
       "defs": {
@@ -164626,6 +164626,74 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "searchProducts": "0c1a7bfe8958a8af"
+      }
+    },
+    "providers.officedepot": {
+      "defs": {
+        "officedepotGetProductArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "officedepotSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "officedepotSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "officedepotGetProductArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "05494e0f64dca747",
+        "getProduct": "2d744c94152a5a0f"
       }
     },
     "providers.old_navy": {

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,612 sites, generated 2026-12-15.
+# Every website Bowmark covers and the functions it has: 167,598 sites, generated 2026-12-15.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -49248,7 +49248,6 @@ akiba-maid-onlinestore.myshopify.com	a9af6443
 akibakan.com	da39a3ee
 akibapassshop.de	37007769
 akibashipping.com	a7746365
-akiiko.com	da39a3ee
 akijceramics.net	05a9bb9e
 akika-com.myshopify.com	a9af6443
 akila.ltd	bb34c1bd
@@ -50098,7 +50097,6 @@ allpronutrition.myshopify.com	a9af6443
 allproperties.com.ng	bb34c1bd
 allpsych.com	05a9bb9e
 allrags.com	61e64875
-allroundercricket.com	4479a458
 allrugo.pk	a7746365
 allsafety.com.au	05a9bb9e
 allsaintssisters.myshopify.com	a9af6443
@@ -73921,7 +73919,6 @@ deathheadcollective.com	05a9bb9e
 deathvalleynails.com	a7746365
 deathwish.myshopify.com	a9af6443
 deathwishcoffee.com	b1550f0a
-deathwishinc.com	4479a458
 deathwives.myshopify.com	a9af6443
 deauville-inn.myshopify.com	a9af6443
 deb-extensions.myshopify.com	a9af6443
@@ -87420,7 +87417,6 @@ furrion.com	61e64875
 furry-dakimakura.myshopify.com	a9af6443
 furryfreshness.myshopify.com	a9af6443
 furryparty.shop	05a9bb9e
-furshutnow.shop	4479a458
 further-seems-forever.myshopify.com	a9af6443
 furthestplace.myshopify.com	a9af6443
 furugiya800.com	4479a458
@@ -117556,7 +117552,6 @@ mobyvan.de	61e64875
 mocacare.myshopify.com	a9af6443
 mocbilja.rs	05a9bb9e
 moccacommerce.com	05a9bb9e
-mocciani.com.pk	da39a3ee
 moccstars.com	bb34c1bd
 moceancanoes.myshopify.com	a9af6443
 mocfactory.com	bb34c1bd
@@ -121768,6 +121763,7 @@ neilbousfield.com	bb34c1bd
 neiljouproductions.myshopify.com	a9af6443
 neillsmaterials.co.uk	bb34c1bd
 neils-donuts-ct.myshopify.com	a9af6443
+neilsentools.com	da39a3ee
 neirs-tavern.myshopify.com	a9af6443
 neiwai.life	61e64875
 nejcs-garage.myshopify.com	a9af6443
@@ -123625,7 +123621,6 @@ nouecosmeticos.com.br	fc552df4
 nouhaparfum.com	05a9bb9e
 nouhome.es	61e64875
 nouire.myshopify.com	a9af6443
-nouki-ichiba.net	da39a3ee
 nour-hammour.com	e7b8b954
 nourish-yourself-beauty.myshopify.com	a9af6443
 nourishedlife.com.au	4479a458
@@ -124304,7 +124299,6 @@ oak-manor-saddlery.myshopify.com	a9af6443
 oak-manor.myshopify.com	a9af6443
 oak-ozark.myshopify.com	a9af6443
 oaka-foods.myshopify.com	a9af6443
-oakandfort.ca	da39a3ee
 oakandfort.com	e7b8b954
 oakandpineonline.co.uk	bb34c1bd
 oakappledesigns.com	bb34c1bd
@@ -124657,6 +124651,7 @@ office-japan.jp	a7746365
 office360s.com	05a9bb9e
 office4u.ae	bb34c1bd
 officedel.com	bb34c1bd
+officedepot.com	fa32ea46
 officedigital.io	bb34c1bd
 officedocdepot.com	bb34c1bd
 officefurnitureplus.com	bb34c1bd
@@ -126624,7 +126619,6 @@ otwayag.myshopify.com	a9af6443
 otwbatco.myshopify.com	a9af6443
 otwoostore.com	4479a458
 otxra.com	bb34c1bd
-ou.com.br	da39a3ee
 oubaichmarrakech.com	61e64875
 oubruncher.myshopify.com	61e64875
 ouchcart.com	a7746365
@@ -128274,7 +128268,6 @@ patrick-hunter-art-design.myshopify.com	a9af6443
 patrick-latimer-illustrations.myshopify.com	a9af6443
 patrick-lipke.myshopify.com	a9af6443
 patrick-markle.myshopify.com	a9af6443
-patrick.jp	4479a458
 patrickallenfineart.com	bb34c1bd
 patrickcollison.com	a4b9b115
 patrickhburke.myshopify.com	a9af6443
@@ -130364,6 +130357,7 @@ pirkums.lv	da39a3ee
 piroshkion3rd.myshopify.com	a9af6443
 pirotecnicanolana.it	61e64875
 pirouettedancewear.myshopify.com	a9af6443
+pirs.host	da39a3ee
 pisa1940.com	61e64875
 pisadaserena.es	61e64875
 pisasportingclub.com	05a9bb9e
@@ -133779,7 +133773,6 @@ pva-products-uk.myshopify.com	a9af6443
 pvaaonline.myshopify.com	a9af6443
 pvca1y-ia.myshopify.com	a9af6443
 pvccardprinting.in	bb34c1bd
-pvcfittingsonline.com	4479a458
 pvdesignerstudio.com	05a9bb9e
 pve-band.myshopify.com	a9af6443
 pvginternationals.com	bb34c1bd
@@ -146821,7 +146814,6 @@ songmics.es	da39a3ee
 songmics.fr	4479a458
 songmics.it	4479a458
 songmicshome.co.uk	fc552df4
-songmicshome.nl	4479a458
 songmontofficial.com	fc552df4
 songpaint.myshopify.com	a9af6443
 songs-by-ralph.myshopify.com	a9af6443
@@ -147999,7 +147991,6 @@ sportsexcellence.com	4479a458
 sportsfancave.myshopify.com	a9af6443
 sportsfanisland.com	4479a458
 sportsfore.com	bb34c1bd
-sportsfuel.co.nz	37007769
 sportsgalaxy.in	bb34c1bd
 sportshistorycollectibles.com	bb34c1bd
 sportsinvites.com	bb34c1bd
@@ -150538,7 +150529,6 @@ superkilometerfilter.co.uk	bb34c1bd
 superkilometerfilter.com	bb34c1bd
 superkingdom.co.ke	bb34c1bd
 superkote-2000-fipivmaq.myshopify.com	a9af6443
-superladystar.com	4479a458
 superlativabotanicals.com	61e64875
 superleadz.myshopify.com	61e64875
 superlinewholesale.com	e7b8b954
@@ -155581,7 +155571,6 @@ thehappypear.ie	05a9bb9e
 thehappyplanner.com	4479a458
 thehappywife.com	a7746365
 thehardwareexperts.com	05a9bb9e
-theharringtonsisters.com	4479a458
 thehartford.com	ab692d10
 thehatke.com	a7746365
 thehatsocial.myshopify.com	a9af6443
@@ -164036,7 +164025,6 @@ virginiaolive.com	da39a3ee
 virginiaturbochargers.com	da39a3ee
 virginiavald.com	bb34c1bd
 virgintextile.com	da39a3ee
-virgo-boutique.com	4479a458
 virgo-furniture01.myshopify.com	a9af6443
 virgogems.com	bb34c1bd
 virgooltahrir.ir	05a9bb9e
@@ -169796,7 +169784,6 @@ zajirogh.myshopify.com	a9af6443
 zakay-studio-gallery.myshopify.com	a9af6443
 zakirpansar.com	bb34c1bd
 zakiyamoniqueandco.myshopify.com	a9af6443
-zakjewelrytools.com	37007769
 zakka-camden.myshopify.com	a9af6443
 zakkyobiru.com	a7746365
 zakthebaker.myshopify.com	a9af6443
@@ -170120,7 +170107,6 @@ zeraki.app	685e74a3
 zerakijewels.com	fc552df4
 zerance-131.myshopify.com	61e64875
 zerelam.com	bb34c1bd
-zerezes.com.br	4479a458
 zerico.myshopify.com	a9af6443
 zero-clothing-music.myshopify.com	a9af6443
 zero-energyplans.com	bb34c1bd
