@@ -12,6 +12,8 @@ API key and get JSON back, or read the script here and run (or change) it yourse
 - **Sales and outreach:** [`find-booking-links`](find-booking-links.js) and
   [`find-business-owner`](find-business-owner.js), and for brand-new local shops and restaurants
   with no website yet, [`find-local-business-contacts`](find-local-business-contacts.js).
+- **Video signals:** [`video-signals`](video-signals.js) finds where a person, product or topic is
+  mentioned in videos (YouTube today), filtered, with an `ignoreToken` a loop passes back to skip seen videos.
 - **Business profiles:** [`resolve-business`](resolve-business.js) returns canonical basics from
   the business's own site and accepts a previous result as `known` to avoid another lookup.
 
@@ -56,6 +58,7 @@ Copy one and change it: every `bowmark.*` function it calls is documented by
 
 | Recipe | Give it | Get back |
 |---|---|---|
+| [`video-signals`](video-signals.js) | `signals` (1-20 of `{ id, kind, name, context?, mustInclude?, exclude? }`), plus any of `platforms`, `match`, `filters`, `ignore`, `comments`, `metadata`, `transcript`, `sort`, `limit` | YouTube, TikTok, Dailymotion, Twitch, Kick and podcast results with timestamped spoken, title, description or comment hits where the platform supports them, optional comments and full provider metadata, `skipped` counts (unsupported platforms and filters are named, never silently dropped) and a stateless `ignoreToken` for the next run |
 | [`resolve-business`](resolve-business.js) | At least one of `company`, `domain`, `address`; optionally a previous result as `known` | Canonical name, domain, address, phone, LinkedIn page and social profiles, plus `missing`, lookup `trace` and warnings |
 | [`find-booking-links`](find-booking-links.js) | `name`, plus any of `company`, `domain`, `email`, `x`, `github`, `urls`, `archive`. Each extra one is another place to find a link they published | Their Calendly or Cal.com link, its events, whether it is open, and how sure we are it is theirs (`confirmed`, `likely`, `unverified`) |
 | [`find-business-owner`](find-business-owner.js) | `company`, plus any of `town`, `region`, `domain`, `linkedin`, `countTitles` | The business's LinkedIn page, its owner or top local manager with their LinkedIn, their work email (verified or not), and optionally a staff count by title. Needs a LinkedIn sign-in |

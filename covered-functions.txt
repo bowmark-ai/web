@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,614 sites, generated 2026-12-15.
+# Every website Bowmark covers and the functions it has: 167,612 sites, generated 2026-12-15.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -53702,6 +53702,7 @@ ascensionpress.com	a7746365
 ascensiontools.co	bb34c1bd
 ascent-building.myshopify.com	a9af6443
 ascentelevated.myshopify.com	a9af6443
+ascentflyfishing.com	37007769
 ascentsofscotland.co.uk	bb34c1bd
 ascglobal.com	05a9bb9e
 asciari.myshopify.com	a9af6443
@@ -60350,7 +60351,6 @@ blueacro.myshopify.com	a9af6443
 blueair.com	fc552df4
 bluealphabelts.com	05a9bb9e
 blueangelconsignment.myshopify.com	a9af6443
-blueappleimports.com	da39a3ee
 bluebanana-9787.myshopify.com	a9af6443
 bluebananabrand.com	e7b8b954
 bluebarindustries.com.au	bb34c1bd
@@ -63383,7 +63383,6 @@ button-bag.myshopify.com	61e64875
 buttonijo.myshopify.com	a9af6443
 buttonizer.myshopify.com	61e64875
 buttonpoetry.com	bb34c1bd
-buttonsbebe.com	da39a3ee
 buttonscarves.com	37007769
 buttonstudio.ie	bb34c1bd
 buttonthreads.shop	a7746365
@@ -103947,6 +103946,7 @@ kearney-funeral-services.myshopify.com	a9af6443
 kearneys.com	bb34c1bd
 kearthe.com	da39a3ee
 keatingmachine.com	bb34c1bd
+keautiful.com	4479a458
 kebabians.com	bb34c1bd
 kebezon.com	bb34c1bd
 kechbeldi.com	05a9bb9e
@@ -142773,7 +142773,6 @@ shellyssweettreats.com	bb34c1bd
 shelter.pl	a9af6443
 shelterdist.com	da39a3ee
 shelterhousemerchshop.myshopify.com	a9af6443
-sheltertools.com	da39a3ee
 shelti-farms.myshopify.com	a9af6443
 sheltie-annual-7029.myshopify.com	a9af6443
 shelving.com	61e64875
@@ -151910,7 +151909,6 @@ tamoshanter100years.myshopify.com	a9af6443
 tamparugcenter.com	97801589
 tampawholesaleflooring.com	da39a3ee
 tampinesoptical.com	bb34c1bd
-tamrac.com	da39a3ee
 tamreenknives.myshopify.com	a9af6443
 tamron-americas.com	05a9bb9e
 tams-journey.myshopify.com	a9af6443

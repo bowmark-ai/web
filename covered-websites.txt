@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,614 sites, generated 2026-12-15.
+# Every website Bowmark covers: 167,612 sites, generated 2026-12-15.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -50681,6 +50681,7 @@ ascensionpress.com	Ascension	22
 ascensiontools.co	Ascension Tools	6
 ascent-building.myshopify.com	ascent-building	10
 ascentelevated.myshopify.com	Elevated	10
+ascentflyfishing.com	ascentflyfishing.com	16
 ascentsofscotland.co.uk	A Scents Of Scotland	6
 ascglobal.com	Ascglobal	4
 asciari.myshopify.com	Asciari	10
@@ -57329,7 +57330,6 @@ blueacro.myshopify.com	blueAcro	10
 blueair.com	Blueair	22
 bluealphabelts.com	Bluealphabelts	4
 blueangelconsignment.myshopify.com	BlueAngel Consignment	10
-blueappleimports.com	blueappleimports.com	14
 bluebanana-9787.myshopify.com	BlueBanana	10
 bluebananabrand.com	Blue Banana Brand	24
 bluebarindustries.com.au	Bluebar Industries Australia	6
@@ -60362,7 +60362,6 @@ button-bag.myshopify.com	Button & Bag	8
 buttonijo.myshopify.com	buttonijo	10
 buttonizer.myshopify.com	Buttonizer	8
 buttonpoetry.com	Button Poetry	6
-buttonsbebe.com	buttonsbebe.com	14
 buttonscarves.com	buttonscarves.com	16
 buttonstudio.ie	Button Studio	6
 buttonthreads.shop	button & threads	22
@@ -100926,6 +100925,7 @@ kearney-funeral-services.myshopify.com	Kearney Funeral Services	10
 kearneys.com	Kearney's Euronics	6
 kearthe.com	kearthe.com	14
 keatingmachine.com	Keating Machine, Inc.	6
+keautiful.com	keautiful.com	14
 kebabians.com	Kebabian's Rugs	6
 kebezon.com	Kebezon.com	6
 kechbeldi.com	Kechbeldi	4
@@ -139752,7 +139752,6 @@ shellyssweettreats.com	Shelly's Sweet Treats	6
 shelter.pl	Shelter.pl	10
 shelterdist.com	shelterdist.com	1
 shelterhousemerchshop.myshopify.com	Shelter House's Merchant Shop	10
-sheltertools.com	sheltertools.com	16
 shelti-farms.myshopify.com	Shelti Farms	10
 sheltie-annual-7029.myshopify.com	Sheltie Annual	10
 shelving.com	Shelving Inc.	22
@@ -148889,7 +148888,6 @@ tamoshanter100years.myshopify.com	Tam O' Shanter 100 Years	10
 tamparugcenter.com	tamparugcenter.com	4
 tampawholesaleflooring.com	tampawholesaleflooring.com	11
 tampinesoptical.com	- My Optical Store	6
-tamrac.com	tamrac.com	14
 tamreenknives.myshopify.com	Tamreen General Trading	10
 tamron-americas.com	Tamron-americas	4
 tams-journey.myshopify.com	TAM's Journey	10
@@ -157199,7 +157197,7 @@ tudor-place-historic-house-and-garden.myshopify.com	Tudor Place Historic House &
 tudorbismark.myshopify.com	Tudor Bismark Ministries Store	10
 tudordressing.com	Tudordressing	4
 tudortimesdev.myshopify.com	Tudor Times	10
-tudungpeople.com	tudungpeople.com	1
+tudungpeople.com	tudungpeople.com	16
 tuelberodin.myshopify.com	Tuel | Berodin	10
 tuesdayknightgames.com	tuesdayknightgames.com	14
 tuesdaylabeldevelop.myshopify.com	Tuesday Label	10
