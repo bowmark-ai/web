@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 4fbf0c18dbb021fc0eaa319101bd25750b5bf21904709587fef7e23e69ba9a8a
-# 104 capabilities, 1179 providers, 7409 typed functions, 20 refused.
+# Manifest version: 5450ca2ac86875ef454d1ddba9aeaa92b9e47e188cf58f127a743bcb2818b44f
+# 104 capabilities, 1182 providers, 7429 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -21818,6 +21818,24 @@ class Prv_census_populationClock_return_Out(TypedDict):
     us: float | None
     world: float | None
 
+class Prv_census_CensusEconomicIndicator_Out(TypedDict):
+    code: str
+    program: str | None
+    indicator: str | None
+    value: str | None
+    previousValue: str | None
+    period: str | None
+    previousPeriod: str | None
+    changePercent: float | None
+    unit: str | None
+    seasonallyAdjusted: str | None
+    periodicity: str | None
+    releaseDate: str | None
+    nextReleaseDate: str | None
+    highlight: str | None
+    url: str | None
+    chartUrl: str | None
+
 class Prv_census_geocodeAddress_args_u1_In(TypedDict):
     address: str
 
@@ -33345,6 +33363,34 @@ class Prv_doctorofcredit_DoctorofcreditBonus_Out(TypedDict):
     title: str
     notes: str
 
+class Prv_dollartree_dollartreeSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_dollartree_dollartreeSearchResult_Out(TypedDict):
+    results: list[Prv_dollartree_dollartreeProduct_Out]
+    total: float
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_dollartree_dollartreeProduct_Out(TypedDict):
+    id: str
+    name: str
+    brand: str | None
+    price: float | None
+    casePrice: float | None
+    caseSize: float | None
+    category: str | None
+    inStock: bool | None
+    rating: float | None
+    reviewCount: float | None
+    description: str | None
+    imageUrl: str | None
+    url: str
+
 class Prv_dominos_DominosStoreRef_In(TypedDict):
     storeId: str
 
@@ -41523,6 +41569,48 @@ class Prv_fivestarbathsolutions_FivestarDaySlots_Out(TypedDict):
     dayOfWeek: str
     times: list[str]
 
+class Prv_flashscore_FlashscoreListArgs_In(TypedDict):
+    sport: NotRequired[Literal["football"] | Literal["tennis"] | Literal["basketball"] | Literal["hockey"] | Literal["baseball"]]
+    day: NotRequired[float]
+    status: NotRequired[Literal["scheduled"] | Literal["live"] | Literal["finished"]]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_flashscore_FlashscoreMatches_Out(TypedDict):
+    sport: Literal["football"] | Literal["tennis"] | Literal["basketball"] | Literal["hockey"] | Literal["baseball"]
+    date: str
+    total: float
+    matches: list[Prv_flashscore_FlashscoreMatch_Out]
+    coverage: Prv_flashscore_ListCoverage_Out
+
+class Prv_flashscore_FlashscoreMatch_Out(TypedDict):
+    id: str
+    sport: Literal["football"] | Literal["tennis"] | Literal["basketball"] | Literal["hockey"] | Literal["baseball"]
+    league: str
+    leagueUrl: str | None
+    startsAt: str
+    status: Literal["scheduled"] | Literal["live"] | Literal["finished"]
+    home: str
+    away: str
+    homeScore: float | None
+    awayScore: float | None
+    url: str
+
+class Prv_flashscore_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_flashscore_FlashscoreFindArgs_In(TypedDict):
+    query: str
+    sport: NotRequired[Literal["football"] | Literal["tennis"] | Literal["basketball"] | Literal["hockey"] | Literal["baseball"]]
+    day: NotRequired[float]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
 class Prv_flipkart_FlipkartSearchResult_Out(TypedDict):
     query: str
     results: list[Prv_flipkart_FlipkartProductRow_Out]
@@ -42106,6 +42194,19 @@ class Prv_ford_fordOfferProgram_Out(TypedDict):
 class Prv_ford_fordOfferProgram_Out_aprTerms_u0_item_Out(TypedDict):
     apr: float
     termMonths: float
+
+class Prv_ford_listColors_args_In(TypedDict):
+    nameplate: str
+    postalCode: str
+
+class Prv_ford_fordColorList_Out(TypedDict):
+    nameplate: str
+    postalCode: str
+    colors: list[Prv_ford_fordColor_Out]
+
+class Prv_ford_fordColor_Out(TypedDict):
+    code: str
+    name: str
 
 class Prv_ford_searchInventory_args_In(TypedDict):
     postalCode: str
@@ -55281,6 +55382,46 @@ class Prv_independent_GetAuthorArticlesResult_Out(TypedDict):
     articles: list[Prv_independent_IndependentCard_Out]
     warnings: list[str]
 
+class Prv_independent_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_independent_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_independent_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_independent_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_independent_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_independent_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_independent_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_independent_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_indiegogo_IndiegogoSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -59461,6 +59602,46 @@ class Prv_khanacademy_learn_khanacademy_learnCourse_Out(TypedDict):
     slug: str
     path: str
     courseId: str | None
+
+class Prv_khanacademy_learn_getCourse_args_In(TypedDict):
+    path: str
+
+class Prv_khanacademy_learn_khanacademy_learnCourseDetail_Out(TypedDict):
+    id: str
+    title: str
+    slug: str
+    path: str
+    description: str | None
+    subject: Prv_khanacademy_learn_khanacademy_learnCourseDetail_Out_subject_u0_Out | None
+    units: list[Prv_khanacademy_learn_khanacademy_learnUnit_Out]
+
+class Prv_khanacademy_learn_khanacademy_learnCourseDetail_Out_subject_u0_Out(TypedDict):
+    title: str
+    path: str
+
+class Prv_khanacademy_learn_khanacademy_learnUnit_Out(TypedDict):
+    id: str
+    title: str
+    slug: str
+    path: str
+    description: str | None
+    exerciseCount: float | None
+    lessons: list[Prv_khanacademy_learn_khanacademy_learnLesson_Out]
+
+class Prv_khanacademy_learn_khanacademy_learnLesson_Out(TypedDict):
+    kind: str
+    id: str
+    title: str
+    slug: str
+    path: str | None
+    description: str | None
+    contents: list[Prv_khanacademy_learn_khanacademy_learnContent_Out]
+
+class Prv_khanacademy_learn_khanacademy_learnContent_Out(TypedDict):
+    kind: str
+    id: str
+    title: str
+    path: str | None
 
 class Prv_kick_KickSearchArgs_In(TypedDict):
     query: str
@@ -92021,6 +92202,185 @@ class Prv_snapchat_SnapchatDisplayNameResult_Out(TypedDict):
     displayName: str
     status: float
 
+class Prv_sofascore_SofascoreSearchArgs_In(TypedDict):
+    query: str
+    type: NotRequired[Literal["team"] | Literal["player"] | Literal["tournament"] | Literal["uniqueTournament"] | Literal["manager"] | Literal["event"]]
+
+class Prv_sofascore_SofascoreSearchResultList_Out(TypedDict):
+    query: str
+    results: list[Prv_sofascore_SofascoreSearchResult_Out]
+
+class Prv_sofascore_SofascoreSearchResult_Out(TypedDict):
+    type: str
+    id: float
+    name: str
+    slug: str | None
+    sport: str | None
+    country: str | None
+    team: str | None
+    url: str | None
+
+class Prv_sofascore_SofascoreGetMatchesArgs_In(TypedDict):
+    date: NotRequired[str]
+    sport: NotRequired[str]
+    tournamentId: NotRequired[float]
+    tournamentCount: NotRequired[float]
+
+class Prv_sofascore_SofascoreGetMatchesResult_Out(TypedDict):
+    sport: str
+    date: str
+    tournaments: list[Prv_sofascore_SofascoreScheduledTournament_Out]
+    matches: list[Prv_sofascore_SofascoreMatch_Out]
+
+class Prv_sofascore_SofascoreScheduledTournament_Out(TypedDict):
+    tournamentId: float
+    name: str
+    country: str | None
+    matchCount: float | None
+
+class Prv_sofascore_SofascoreMatch_Out(TypedDict):
+    eventId: float
+    sport: str | None
+    tournament: str | None
+    tournamentId: float | None
+    country: str | None
+    season: str | None
+    round: float | None
+    startTime: str | None
+    status: str | None
+    statusType: str | None
+    homeTeam: Prv_sofascore_SofascoreTeamRef_Out
+    awayTeam: Prv_sofascore_SofascoreTeamRef_Out
+    homeScore: float | None
+    awayScore: float | None
+    winner: Literal["home"] | Literal["away"] | Literal["draw"] | None
+    url: str
+
+class Prv_sofascore_SofascoreTeamRef_Out(TypedDict):
+    teamId: float
+    name: str
+    shortName: str | None
+    slug: str | None
+
+class Prv_sofascore_SofascoreGetLiveMatchesArgs_In(TypedDict):
+    sport: NotRequired[str]
+
+class Prv_sofascore_SofascoreGetLiveMatchesResult_Out(TypedDict):
+    sport: str
+    matches: list[Prv_sofascore_SofascoreMatch_Out]
+
+class Prv_sofascore_SofascoreGetMatchArgs_In(TypedDict):
+    eventId: float
+
+class Prv_sofascore_SofascoreGetMatchResult_Out(TypedDict):
+    match: Prv_sofascore_SofascoreMatch_Out
+    venue: str | None
+    referee: str | None
+    statistics: list[Prv_sofascore_SofascoreStat_Out]
+    incidents: list[Prv_sofascore_SofascoreIncident_Out]
+
+class Prv_sofascore_SofascoreStat_Out(TypedDict):
+    group: str | None
+    name: str
+    home: str | None
+    away: str | None
+
+class Prv_sofascore_SofascoreIncident_Out(TypedDict):
+    minute: float | None
+    addedTime: float | None
+    type: str
+    detail: str | None
+    side: Literal["home"] | Literal["away"] | None
+    player: str | None
+    playerIn: str | None
+    playerOut: str | None
+    assist: str | None
+    homeScore: float | None
+    awayScore: float | None
+
+class Prv_sofascore_SofascoreGetTeamArgs_In(TypedDict):
+    teamId: float
+    matchesPerList: NotRequired[float]
+
+class Prv_sofascore_SofascoreGetTeamResult_Out(TypedDict):
+    team: Prv_sofascore_SofascoreTeam_Out
+    recentMatches: list[Prv_sofascore_SofascoreMatch_Out]
+    upcomingMatches: list[Prv_sofascore_SofascoreMatch_Out]
+
+class Prv_sofascore_SofascoreTeam_Out(TypedDict):
+    teamId: float
+    name: str
+    fullName: str | None
+    shortName: str | None
+    nameCode: str | None
+    sport: str | None
+    country: str | None
+    national: bool
+    league: str | None
+    leagueId: float | None
+    manager: str | None
+    venue: str | None
+    venueCity: str | None
+    venueCapacity: float | None
+    founded: str | None
+    url: str
+
+class Prv_sofascore_SofascoreGetStandingsArgs_In(TypedDict):
+    tournamentId: float
+    season: NotRequired[str]
+
+class Prv_sofascore_SofascoreGetStandingsResult_Out(TypedDict):
+    tournamentId: float
+    tournament: str | None
+    season: Prv_sofascore_SofascoreSeason_Out
+    seasons: list[Prv_sofascore_SofascoreSeason_Out]
+    tables: list[Prv_sofascore_SofascoreStandingTable_Out]
+
+class Prv_sofascore_SofascoreSeason_Out(TypedDict):
+    seasonId: float
+    name: str
+    year: str | None
+
+class Prv_sofascore_SofascoreStandingTable_Out(TypedDict):
+    name: str | None
+    rows: list[Prv_sofascore_SofascoreStandingRow_Out]
+
+class Prv_sofascore_SofascoreStandingRow_Out(TypedDict):
+    position: float | None
+    team: Prv_sofascore_SofascoreTeamRef_Out
+    played: float | None
+    wins: float | None
+    draws: float | None
+    losses: float | None
+    goalsFor: float | None
+    goalsAgainst: float | None
+    points: float | None
+    promotion: str | None
+
+class Prv_sofascore_SofascoreGetPlayerArgs_In(TypedDict):
+    playerId: float
+
+class Prv_sofascore_SofascoreGetPlayerResult_Out(TypedDict):
+    player: Prv_sofascore_SofascorePlayer_Out
+
+class Prv_sofascore_SofascorePlayer_Out(TypedDict):
+    playerId: float
+    name: str
+    shortName: str | None
+    team: str | None
+    teamId: float | None
+    position: str | None
+    jerseyNumber: str | None
+    heightCm: float | None
+    preferredFoot: str | None
+    dateOfBirth: str | None
+    country: str | None
+    contractUntil: str | None
+    marketValue: float | None
+    marketValueCurrency: str | None
+    injury: str | None
+    url: str
+
 class Prv_solidcore_ListStudiosArgs_In(TypedDict):
     state: NotRequired[str]
 
@@ -102442,6 +102802,21 @@ class Prv_tmobile_TmobileStore_Out(TypedDict):
     hoursToday: Mapping[str, str]
     services: list[str]
 
+class Prv_tmobile_checkCoverage_arg_In(TypedDict):
+    address: str
+
+class Prv_tmobile_TmobileCoverage_Out(TypedDict):
+    address: str
+    matchedPlace: str | None
+    latitude: float
+    longitude: float
+    technology: Literal["5G"] | Literal["4G LTE"] | Literal["none"]
+    layers: list[Prv_tmobile_TmobileCoverage_Out_layers_item_Out]
+
+class Prv_tmobile_TmobileCoverage_Out_layers_item_Out(TypedDict):
+    layer: str
+    technology: Literal["5G"] | Literal["4G LTE"]
+
 class Prv_tmobile_checkHomeInternetAvailability_arg_In(TypedDict):
     address: str
 
@@ -108287,6 +108662,57 @@ class Prv_variety_VarietyListReviewsArgs_In(TypedDict):
     after: NotRequired[str]
     limit: NotRequired[float]
 
+class Prv_variety_VarietyListSectionsArgs_In(TypedDict):
+    kind: NotRequired[Literal["vertical"] | Literal["category"]]
+
+class Prv_variety_VarietySectionList_Out(TypedDict):
+    items: list[Prv_variety_VarietySection_Out]
+
+class Prv_variety_VarietySection_Out(TypedDict):
+    kind: Literal["vertical"] | Literal["category"]
+    slug: str
+    name: str
+    url: str
+    articleCount: float
+
+class Prv_variety_VarietyGetTopicArticlesArgs_In(TypedDict):
+    topic: str
+    page: NotRequired[float]
+    after: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_variety_VarietyTopicArticles_Out(TypedDict):
+    items: list[Prv_variety_VarietyArticleSummary_Out]
+    page: float
+    coverage: Prv_variety_ListCoverage_Out
+    hasMore: bool
+    topic: Prv_variety_VarietyTopic_Out
+
+class Prv_variety_VarietyTopic_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    articleCount: float
+
+class Prv_variety_VarietyGetAuthorArgs_In(TypedDict):
+    slug: str
+    page: NotRequired[float]
+    after: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_variety_VarietyAuthorArticles_Out(TypedDict):
+    items: list[Prv_variety_VarietyArticleSummary_Out]
+    page: float
+    coverage: Prv_variety_ListCoverage_Out
+    hasMore: bool
+    author: Prv_variety_VarietyAuthorProfile_Out
+
+class Prv_variety_VarietyAuthorProfile_Out(TypedDict):
+    name: str
+    slug: str
+    url: str
+    bio: str | None
+
 class Prv_vbt_listTours_return_Out(TypedDict):
     tours: list[Prv_vbt_VbtTourListing_Out]
 
@@ -108381,6 +108807,29 @@ class Prv_verizon_ListCoverage_Out(TypedDict):
     partial: bool | None
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
+
+class Prv_verizon_VerizonDealsQuery_In(TypedDict):
+    brand: NotRequired[str]
+    category: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_verizon_VerizonDeals_Out(TypedDict):
+    deals: list[Prv_verizon_VerizonDeal_Out]
+    total: float
+    coverage: Prv_verizon_ListCoverage_Out
+
+class Prv_verizon_VerizonDeal_Out(TypedDict):
+    kind: Literal["device"] | Literal["campaign"]
+    title: str
+    brand: str | None
+    categories: list[str]
+    offer: str | None
+    pricing: str | None
+    conditions: str | None
+    slug: str | None
+    url: str
+    image: str | None
 
 class Prv_verizon_VerizonDeviceQuery_In(TypedDict):
     slug: NotRequired[str]
@@ -128704,6 +129153,12 @@ class Prv_census(Protocol):
         population.
         """
 
+    async def listEconomicIndicators(self, /) -> list[Prv_census_CensusEconomicIndicator_Out]:
+        """Lists the latest value of every Census economic indicator (business applications, trade,
+        retail sales, housing starts, construction and more) with its period, change, release
+        date and next release date.
+        """
+
     async def geocodeAddress(self, args: str | Prv_census_geocodeAddress_args_u1_In, /) -> Prv_census_CensusGeocodeMatch_Out | None:
         """Geocodes a US street address with the Census Geocoder and returns its coordinates plus
         the Census geographies it lies in: state, county, tract, block and congressional
@@ -134514,6 +134969,16 @@ class Prv_doctorofcredit(Protocol):
         it), review url, and personal vs business.
         """
 
+class Prv_dollartree(Protocol):
+    """Dollar Tree's online catalog: search products by words for price, case price and size,
+    category, stock and rating
+    """
+
+    async def searchProducts(self, args: Prv_dollartree_dollartreeSearchArgs_In, /) -> Prv_dollartree_dollartreeSearchResult_Out:
+        """Search Dollar Tree's catalog by words: name, brand, price, case price and size,
+        category, stock, rating and product page
+        """
+
 class Prv_dominos(Protocol):
     """Domino's Pizza (dominos.com): find stores near a ZIP, read a store's hours and wait
     times, and browse its live menu with prices. Read-only — never builds a cart or orders.
@@ -137978,6 +138443,24 @@ class Prv_fivestarbathsolutions(Protocol):
         to the site's Mon-Sat default, plus the day-by-day list of open times.
         """
 
+class Prv_flashscore(Protocol):
+    """Flashscore's live scores and fixtures (flashscore.com). listMatches gives a sport's
+    matches for one day (football by default; tennis, basketball, hockey, baseball too) with
+    kickoff, status and score; findMatches filters that day by team or league name.
+    Standings, odds and team pages are not built.
+    """
+
+    async def listMatches(self, args: Prv_flashscore_FlashscoreListArgs_In, /) -> Prv_flashscore_FlashscoreMatches_Out:
+        """Lists the matches Flashscore shows for a sport on one day (today by default, up to a
+        week either side): league, teams, kickoff, status and score. Live scores are the site's
+        own feed.
+        """
+
+    async def findMatches(self, args: Prv_flashscore_FlashscoreFindArgs_In, /) -> Prv_flashscore_FlashscoreMatches_Out:
+        """Finds a team's or league's matches on one day's Flashscore schedule by name (e.g.
+        "barcelona", "Premier League"), with kickoff, status and score.
+        """
+
 class Prv_flightradar24(Protocol):
     """Live flight tracking: where a given flight number, callsign or tail registration is
     right now, every aircraft airborne inside a map box, an airport's arrivals and
@@ -138591,6 +139074,14 @@ class Prv_ford(Protocol):
         are regional, and the SAME model/year at two ZIPs 2,000 miles apart returns genuinely
         different programs. `year` defaults to the newest model year Ford is currently running
         incentives on for that nameplate.
+        """
+
+    async def listColors(self, args: Prv_ford_listColors_args_In, /) -> Prv_ford_fordColorList_Out:
+        """Lists the exterior paint options available for one Ford model near a five-digit US ZIP,
+        each as the code `searchInventory`'s `color` filter takes plus its marketing name (e.g.
+        Rapid Red Metallic Tinted Clearcoat). Takes `nameplate` (the slug `listNameplates`
+        returns) and `postalCode`. The palette is gathered at a wide radius, so a listed color
+        is not a promise that a car in it sits within your own search radius.
         """
 
     async def searchInventory(self, args: Prv_ford_searchInventory_args_In, /) -> Prv_ford_fordInventorySearch_Out:
@@ -144947,6 +145438,18 @@ class Prv_independent(Protocol):
         listAuthors slug.
         """
 
+    async def signup(self, args: Any, /) -> Prv_independent_signup_return_u0_Out | Prv_independent_signup_return_u1_Out | Prv_independent_signup_return_u2_Out | Prv_independent_signup_return_u3_Out:
+        """Makes a NEW The Independent account with the person's own email and password, in a
+        session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only
+        the person has; continue with `confirmSignup` in the same session. Ends `signed_up` with
+        the login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_independent_confirmSignup_return_u0_Out | Prv_independent_confirmSignup_return_u1_Out | Prv_independent_confirmSignup_return_u2_Out | Prv_independent_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_indiegogo(Protocol):
     """Search Indiegogo crowdfunding projects and read a project's funds raised, backers,
     followers and campaign end date.
@@ -147024,6 +147527,12 @@ class Prv_khanacademy_learn(Protocol):
     async def listSubjects(self, /) -> Prv_khanacademy_learn_khanacademy_learnSubjects_Out:
         """Lists Khan Academy's subjects (Math, Science, Computing...) with the courses under each:
         title, slug, url path and course id. No account needed.
+        """
+
+    async def getCourse(self, args: Prv_khanacademy_learn_getCourse_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnCourseDetail_Out:
+        """Reads one course's outline from its url path (for example /math/algebra, from
+        listSubjects): its units in order, each unit's lessons, and the videos, articles and
+        exercises in each lesson, with titles and paths. No account needed.
         """
 
 class Prv_kick(Protocol):
@@ -162947,6 +163456,51 @@ class Prv_snapchat(Protocol):
         username). NEEDS A SIGN-IN.
         """
 
+class Prv_sofascore(Protocol):
+    """Sofascore sports live scores and stats (football/soccer, basketball, tennis, ice hockey
+    and more): search teams, players and leagues, today's fixtures and results, live scores,
+    one match's stats and goals, league tables, team and player profiles.
+    """
+
+    async def search(self, args: Prv_sofascore_SofascoreSearchArgs_In, /) -> Prv_sofascore_SofascoreSearchResultList_Out:
+        """Search Sofascore for teams, players, leagues and coaches by name (`{ query: "Arsenal",
+        type?: "team" }`): each hit's type, id, sport, country and page URL. The ids feed
+        getTeam, getPlayer and getStandings.
+        """
+
+    async def getMatches(self, args: Prv_sofascore_SofascoreGetMatchesArgs_In, /) -> Prv_sofascore_SofascoreGetMatchesResult_Out:
+        """Fixtures and results on a day (`{ date?: "2026-12-14", sport?: "football",
+        tournamentId?: 17 }`): every match with teams, kick-off time, status and score, from the
+        site's top leagues that day (or one league), plus the list of leagues playing.
+        """
+
+    async def getLiveMatches(self, args: Prv_sofascore_SofascoreGetLiveMatchesArgs_In, /) -> Prv_sofascore_SofascoreGetLiveMatchesResult_Out:
+        """Live scores right now for a sport (`{ sport?: "football" }`): every match in progress
+        with its current score and period.
+        """
+
+    async def getMatch(self, args: Prv_sofascore_SofascoreGetMatchArgs_In, /) -> Prv_sofascore_SofascoreGetMatchResult_Out:
+        """One match in full (`{ eventId }`): teams, score, status, venue, referee, the whole-match
+        statistics (possession, shots, expected goals, …) and every goal, card and substitution
+        in order.
+        """
+
+    async def getTeam(self, args: Prv_sofascore_SofascoreGetTeamArgs_In, /) -> Prv_sofascore_SofascoreGetTeamResult_Out:
+        """A team's profile (`{ teamId: 42 }`): league, manager, stadium and capacity, plus its
+        most recent results and upcoming fixtures.
+        """
+
+    async def getStandings(self, args: Prv_sofascore_SofascoreGetStandingsArgs_In, /) -> Prv_sofascore_SofascoreGetStandingsResult_Out:
+        """A league table (`{ tournamentId: 17, season?: "25/26" }`): position, played, won, drawn,
+        lost, goals and points per team, with promotion and relegation zones; current season by
+        default.
+        """
+
+    async def getPlayer(self, args: Prv_sofascore_SofascoreGetPlayerArgs_In, /) -> Prv_sofascore_SofascoreGetPlayerResult_Out:
+        """A player's profile (`{ playerId: 934235 }`): team, position, shirt number, height, foot,
+        date of birth, nationality, contract end, market value and current injury.
+        """
+
 class Prv_solidcore(Protocol):
     """solidcore.co — the [solidcore] boutique fitness studio chain (Pilates-based strength
     classes). listStudios and getStudio are built; everything else is queued — see
@@ -167727,6 +168281,13 @@ class Prv_tmobile(Protocol):
         address, phone, hours, coordinates and services.
         """
 
+    async def checkCoverage(self, arg: Prv_tmobile_checkCoverage_arg_In, /) -> Prv_tmobile_TmobileCoverage_Out:
+        """Checks T-Mobile 5G and 4G LTE coverage at a US street address by typing it into
+        t-mobile.com's coverage map and reading the map's own coverage polygons under the
+        geocoded point. Returns the best technology the map draws there (5G, 4G LTE or none) and
+        the coverage layers that cover the address. ZIP codes are not checked.
+        """
+
     async def checkHomeInternetAvailability(self, arg: Prv_tmobile_checkHomeInternetAvailability_arg_In, /) -> Prv_tmobile_TmobileHomeInternetAvailability_Out:
         """Checks whether T-Mobile Home Internet is available at a US street address by typing it
         into t-mobile.com/home-internet and reading the page's own address check: the
@@ -170160,6 +170721,21 @@ class Prv_variety(Protocol):
         excerpt, URL and time. `vertical` narrows to one kind.
         """
 
+    async def listSections(self, args: Prv_variety_VarietyListSectionsArgs_In | None = None, /) -> Prv_variety_VarietySectionList_Out:
+        """Variety's verticals (film, tv, music...) and categories (news, reviews...) with the
+        slugs listLatestArticles takes and their article counts.
+        """
+
+    async def getTopicArticles(self, args: Prv_variety_VarietyGetTopicArticlesArgs_In, /) -> Prv_variety_VarietyTopicArticles_Out:
+        """Articles under one topic tag (golden-globes, dune), by tag slug or name, newest first,
+        with the resolved topic.
+        """
+
+    async def getAuthor(self, args: Prv_variety_VarietyGetAuthorArgs_In, /) -> Prv_variety_VarietyAuthorArticles_Out:
+        """A Variety writer's profile (name, bio) and their recent articles, by the author slug a
+        byline carries.
+        """
+
 class Prv_vbt(Protocol):
     """Reads VBT's own tour pages — every self-guided/guided bike and walking tour it sells —
     and returns its current departure dates, stop-sell flags and Tour-Only /
@@ -170215,6 +170791,12 @@ class Prv_verizon(Protocol):
         """Search any Verizon device catalog by category (smartphones, tablets, basic-phones,
         connected-devices for watches and hotspots, prepaid-smartphones) with prices, promos,
         colors and stock; slugs feed getDevice.
+        """
+
+    async def listDeals(self, options: Prv_verizon_VerizonDealsQuery_In | None = None, /) -> Prv_verizon_VerizonDeals_Out:
+        """List the offers on verizon.com/deals: each device or campaign tile with its offer text,
+        pricing line, fine-print conditions and a slug for getDevice. Only tiles that show a
+        real offer.
         """
 
     async def getDevice(self, device: Prv_verizon_VerizonDeviceQuery_In, /) -> Prv_verizon_VerizonDevice_Out:
@@ -175612,6 +176194,7 @@ class BowmarkProviders(Protocol):
     dmv_virginia_gov: Prv_dmv_virginia_gov
     docs_github_com: Prv_docs_github_com
     doctorofcredit: Prv_doctorofcredit
+    dollartree: Prv_dollartree
     dominos: Prv_dominos
     donsappliances: Prv_donsappliances
     doordash: Prv_doordash
@@ -175681,6 +176264,7 @@ class BowmarkProviders(Protocol):
     fivebelow: Prv_fivebelow
     fiverr: Prv_fiverr
     fivestarbathsolutions: Prv_fivestarbathsolutions
+    flashscore: Prv_flashscore
     flightradar24: Prv_flightradar24
     flipkart: Prv_flipkart
     floathelm: Prv_floathelm
@@ -176201,6 +176785,7 @@ class BowmarkProviders(Protocol):
     smithery: Prv_smithery
     smry_ai: Prv_smry_ai
     snapchat: Prv_snapchat
+    sofascore: Prv_sofascore
     solidcore: Prv_solidcore
     solostove: Prv_solostove
     sos_ga_gov: Prv_sos_ga_gov

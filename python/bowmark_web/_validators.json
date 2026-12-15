@@ -1,5 +1,5 @@
 {
-  "version": "4fbf0c18dbb021fc0eaa319101bd25750b5bf21904709587fef7e23e69ba9a8a",
+  "version": "5450ca2ac86875ef454d1ddba9aeaa92b9e47e188cf58f127a743bcb2818b44f",
   "units": {
     "address_validation": {
       "defs": {
@@ -44001,6 +44001,7 @@
         ],
         "vintages": [],
         "populationClock": [],
+        "listEconomicIndicators": [],
         "geocodeAddress": [
           {
             "name": "args",
@@ -44055,22 +44056,23 @@
         "siteMenu": []
       },
       "digests": {
-        "searchTables": "5855000f82bc9efb",
-        "suggest": "c7edc485c4eb8ee0",
-        "tableData": "bc89cf19360413b5",
-        "tableMetadata": "8dac40bc446c8b1c",
-        "tableLinks": "fb313678f70dd3da",
-        "tableDownload": "548eaad3416ce162",
-        "profile": "326f8778b52eb8d4",
-        "profileHighlights": "78ed63f442a33a57",
-        "relatedProfiles": "496d7db7cf704cd7",
-        "locations": "62a7be753f13529c",
-        "geographyLevels": "b36df67e342d4853",
-        "vintages": "ac93a52c9b8169ed",
-        "populationClock": "9a46c367a740b52e",
-        "geocodeAddress": "bb7ca9ec10837b0d",
-        "geographiesAtPoint": "26e1594bf36c3167",
-        "siteMenu": "dcdcdce3e626fc2b"
+        "searchTables": "352162f848c052b3",
+        "suggest": "cf8bc3a931827afe",
+        "tableData": "26003a38888a612c",
+        "tableMetadata": "cc611ca3707c324d",
+        "tableLinks": "050b1b0d0e0568bd",
+        "tableDownload": "bb8bf71f17ebda72",
+        "profile": "66ae019ac0003878",
+        "profileHighlights": "501840fcd8c419a4",
+        "relatedProfiles": "0e7a685ef0500eb1",
+        "locations": "4d0883af1784006c",
+        "geographyLevels": "2f47508ef2c4e215",
+        "vintages": "8537278174bcdf4b",
+        "populationClock": "fab57c03823c5da5",
+        "listEconomicIndicators": "693c10fbfeab818e",
+        "geocodeAddress": "09468a851836f197",
+        "geographiesAtPoint": "efb61cbbb76cbaba",
+        "siteMenu": "78987c6f95355f04"
       }
     },
     "providers.census_api": {
@@ -69781,6 +69783,51 @@
         "listBestCardBonuses": "c593503784f59c69"
       }
     },
+    "providers.dollartree": {
+      "defs": {
+        "dollartreeSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "dollartreeSearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "c23ed41b7bd7000d"
+      }
+    },
     "providers.dominos": {
       "defs": {
         "DominosCategoryArgs": {
@@ -87570,6 +87617,174 @@
         "getAvailableSlots": "16898dfe02cc8b2d"
       }
     },
+    "providers.flashscore": {
+      "defs": {
+        "FlashscoreFindArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "sport",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "football"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "tennis"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "basketball"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "hockey"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "baseball"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "day",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "FlashscoreListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "sport",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "football"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "tennis"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "basketball"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "hockey"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "baseball"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "day",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "status",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "scheduled"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "live"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "finished"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listMatches": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FlashscoreListArgs"
+            },
+            "optional": false
+          }
+        ],
+        "findMatches": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FlashscoreFindArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listMatches": "5d2f16d2b279aecd",
+        "findMatches": "c9afe9baecc9812f"
+      }
+    },
     "providers.flightradar24": {
       "defs": {},
       "functions": {
@@ -90281,6 +90496,31 @@
             "optional": false
           }
         ],
+        "listColors": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "nameplate",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "postalCode",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "searchInventory": [
           {
             "name": "args",
@@ -90490,12 +90730,13 @@
         ]
       },
       "digests": {
-        "findDealers": "c3a89c24c4f6c8be",
-        "listNameplates": "4192c70323e39a4b",
-        "getOffers": "cd84a1225d1c94fe",
-        "searchInventory": "144813166ccf2c6c",
-        "getVehicle": "29be983ff2c4636f",
-        "getRecalls": "24a9a36eda4a55e2"
+        "findDealers": "0f592e7415c445bb",
+        "listNameplates": "a49d80fe30ef96d1",
+        "getOffers": "67341a87ae638c7d",
+        "listColors": "5383989928661206",
+        "searchInventory": "2a4a646d65663f3a",
+        "getVehicle": "032615c323d8f876",
+        "getRecalls": "4f4d63022cf1cf85"
       }
     },
     "providers.formax": {
@@ -117998,6 +118239,24 @@
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -118030,7 +118289,9 @@
         "listTopics": "241f163dbed1c907",
         "getTopicArticles": "3eb7c01d6298b055",
         "listAuthors": "4cd9451b3a4e07fe",
-        "getAuthorArticles": "5807c92f0a2ba7ff"
+        "getAuthorArticles": "5807c92f0a2ba7ff",
+        "signup": "f4045f939097061f",
+        "confirmSignup": "93682d9506830763"
       }
     },
     "providers.indiegogo": {
@@ -128721,11 +128982,30 @@
             "optional": false
           }
         ],
-        "listSubjects": []
+        "listSubjects": [],
+        "getCourse": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "path",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
       },
       "digests": {
-        "searchContent": "b96545bb73035cb2",
-        "listSubjects": "b54f35843676b8ac"
+        "searchContent": "4a27d0273dc27182",
+        "listSubjects": "79027f9c8850a7e5",
+        "getCourse": "9426814fd34de192"
       }
     },
     "providers.kick": {
@@ -203169,6 +203449,243 @@
         "updateDisplayName": "4b325a5a1751af37"
       }
     },
+    "providers.sofascore": {
+      "defs": {
+        "SofascoreGetLiveMatchesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "sport",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SofascoreGetMatchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "eventId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "SofascoreGetMatchesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "sport",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "tournamentId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "tournamentCount",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SofascoreGetPlayerArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "playerId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "SofascoreGetStandingsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "tournamentId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "season",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SofascoreGetTeamArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "teamId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "matchesPerList",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SofascoreSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "team"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "player"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "tournament"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "uniqueTournament"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "manager"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "event"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SofascoreSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getMatches": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SofascoreGetMatchesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getLiveMatches": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SofascoreGetLiveMatchesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getMatch": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SofascoreGetMatchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getTeam": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SofascoreGetTeamArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getStandings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SofascoreGetStandingsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getPlayer": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SofascoreGetPlayerArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "4594174081900dff",
+        "getMatches": "12f78ceb4b141d4a",
+        "getLiveMatches": "3111aadfd73b4ad6",
+        "getMatch": "55f039f8e258b946",
+        "getTeam": "56f8fb984d24a0fd",
+        "getStandings": "d00f565d2401238b",
+        "getPlayer": "8039025056248d2f"
+      }
+    },
     "providers.solidcore": {
       "defs": {
         "BookClassArgs": {
@@ -224781,6 +225298,24 @@
             "optional": false
           }
         ],
+        "checkCoverage": [
+          {
+            "name": "arg",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "address",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "checkHomeInternetAvailability": [
           {
             "name": "arg",
@@ -224897,19 +225432,20 @@
         ]
       },
       "digests": {
-        "findDevices": "da8d1f6f0c466c52",
-        "getDevice": "67d9af608f823c3a",
-        "listPlans": "9ce8fa9f76c4e440",
-        "listPrepaidPlans": "efd8b4854fb49a76",
-        "listHomeInternetPlans": "f23c49c9d6835ac4",
-        "listDeals": "e73094e4713af20a",
-        "findStores": "0a7b4e084b711d8d",
-        "checkHomeInternetAvailability": "453e6d0641ef7b89",
-        "getTradeInValue": "bdda9280ee13136a",
-        "getAccountSummary": "4cba41ef81ba70f2",
-        "getUpgradeOffer": "17b3800be692c769",
-        "signup": "9f9b8d931e5843f2",
-        "confirmSignup": "9938b655e5943763"
+        "findDevices": "7896e48dbc90e22d",
+        "getDevice": "2fe6862765fa3bd3",
+        "listPlans": "f0e578d2e95731d4",
+        "listPrepaidPlans": "8d78bfa9367e9236",
+        "listHomeInternetPlans": "9be6634827ba17ef",
+        "listDeals": "da10035c536674c1",
+        "findStores": "ecc716afc98bd4da",
+        "checkCoverage": "e031ad42a1f7b6e9",
+        "checkHomeInternetAvailability": "51b63717c697c034",
+        "getTradeInValue": "1e4b54349160a350",
+        "getAccountSummary": "078350065a57eee9",
+        "getUpgradeOffer": "92408b089f4a6494",
+        "signup": "ede61d2930740f1d",
+        "confirmSignup": "0f66cd60a11892ce"
       }
     },
     "providers.tmz": {
@@ -236823,6 +237359,72 @@
             }
           ]
         },
+        "VarietyGetAuthorArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "VarietyGetTopicArticlesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "topic",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "VarietyListLatestArticlesArgs": {
           "k": "object",
           "props": [
@@ -236891,6 +237493,28 @@
               "name": "limit",
               "schema": {
                 "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "VarietyListSectionsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "kind",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "vertical"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "category"
+                  }
+                ]
               },
               "optional": true
             }
@@ -236970,13 +237594,46 @@
             },
             "optional": true
           }
+        ],
+        "listSections": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "VarietyListSectionsArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getTopicArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "VarietyGetTopicArticlesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getAuthor": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "VarietyGetAuthorArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchArticles": "1e84b8a2a4aa4287",
-        "getArticle": "093c945b414e6620",
-        "listLatestArticles": "06e756951d6d2b61",
-        "listReviews": "d7280a157787a4e5"
+        "searchArticles": "38c13aaa773fbec3",
+        "getArticle": "2cc45fb1dcdabb1d",
+        "listLatestArticles": "f869304c6c3c2b15",
+        "listReviews": "90ea06d66e1540a6",
+        "listSections": "d5f5063637398ef8",
+        "getTopicArticles": "cae00e417f42f379",
+        "getAuthor": "0c3bd330bc853849"
       }
     },
     "providers.vbt": {
@@ -237019,6 +237676,39 @@
     },
     "providers.verizon": {
       "defs": {
+        "VerizonDealsQuery": {
+          "k": "object",
+          "props": [
+            {
+              "name": "brand",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "VerizonDeviceQuery": {
           "k": "object",
           "props": [
@@ -237162,6 +237852,16 @@
             "optional": true
           }
         ],
+        "listDeals": [
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "VerizonDealsQuery"
+            },
+            "optional": true
+          }
+        ],
         "getDevice": [
           {
             "name": "device",
@@ -237174,9 +237874,10 @@
         ]
       },
       "digests": {
-        "searchPhones": "4c5f1e3d9d953735",
-        "searchDevices": "34586d0c667c4790",
-        "getDevice": "8bf7b2e8e2d7be87"
+        "searchPhones": "1ef1cf2766cd6f51",
+        "searchDevices": "751ea5d770160c9c",
+        "listDeals": "7b73d6cee3c0025d",
+        "getDevice": "cb8a049aa375004b"
       }
     },
     "providers.vervecoffee": {

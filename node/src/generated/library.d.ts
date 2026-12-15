@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 4fbf0c18dbb021fc0eaa319101bd25750b5bf21904709587fef7e23e69ba9a8a
-// 104 capabilities, 1179 providers, 7437 typed functions, 20 refused.
+// Manifest version: 5450ca2ac86875ef454d1ddba9aeaa92b9e47e188cf58f127a743bcb2818b44f
+// 104 capabilities, 1182 providers, 7457 typed functions, 20 refused.
 // 152,045 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -33907,6 +33907,25 @@ interface CensusGeocodeMatch {
   geographies: CensusGeographies;
 }
 
+interface CensusEconomicIndicator {
+  code: string;
+  program: string | null;
+  indicator: string | null;
+  value: string | null;
+  previousValue: string | null;
+  period: string | null;
+  previousPeriod: string | null;
+  changePercent: number | null;
+  unit: string | null;
+  seasonallyAdjusted: string | null;
+  periodicity: string | null;
+  releaseDate: string | null;
+  nextReleaseDate: string | null;
+  highlight: string | null;
+  url: string | null;
+  chartUrl: string | null;
+}
+
   /**
    * US Census Bureau data explorer (data.census.gov): search Census data tables, read a table's
    * rows and variables, geography profiles with highlight statistics, related places, the live
@@ -33977,6 +33996,13 @@ interface CensusGeocodeMatch {
 
     /** Reads the Census Bureau's live population clock: current estimated US and world population. */
     populationClock(): Promise<{ us: number | null; world: number | null }>;
+
+    /**
+     * Lists the latest value of every Census economic indicator (business applications, trade,
+     * retail sales, housing starts, construction and more) with its period, change, release date
+     * and next release date.
+     */
+    listEconomicIndicators(): Promise<CensusEconomicIndicator[]>;
 
     /**
      * Geocodes a US street address with the Census Geocoder and returns its coordinates plus the
@@ -51445,6 +51471,52 @@ interface DoctorofcreditBonuses {
   }
 }
 
+declare namespace BowmarkProvider_dollartree {
+  // ── Dollar Tree — the unit's own declarations, verbatim ──
+interface dollartreeProduct {
+  id: string; // Dollar Tree's product / SKU number
+  name: string;
+  brand: string | null;
+  price: number | null; // USD per item
+  casePrice: number | null; // USD for a full case
+  caseSize: number | null; // items in a case; the minimum order quantity
+  category: string | null;
+  inStock: boolean | null; // the site's availability status is INSTOCK
+  rating: number | null; // average review score, 0-5
+  reviewCount: number | null;
+  description: string | null;
+  imageUrl: string | null;
+  url: string; // the product page on dollartree.com
+}
+
+interface dollartreeSearchResult {
+  results: dollartreeProduct[];
+  total: number; // products matching the query across all pages
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface dollartreeSearchArgs {
+  query: string;
+  page?: number; // 1-based, default 1
+  limit?: number; // 1-60 per page, default 24
+}
+
+  /**
+   * Dollar Tree's online catalog: search products by words for price, case price and size,
+   * category, stock and rating
+   */
+  interface Unit {
+    /**
+     * Search Dollar Tree's catalog by words: name, brand, price, case price and size, category,
+     * stock, rating and product page
+     */
+    searchProducts(args: dollartreeSearchArgs): Promise<dollartreeSearchResult>;
+  }
+}
+
 declare namespace BowmarkProvider_dominos {
   // ── Domino's — the unit's own declarations, verbatim ──
 interface DominosStoreSearch {
@@ -62800,6 +62872,76 @@ interface GetAvailableSlotsResult {
   }
 }
 
+declare namespace BowmarkProvider_flashscore {
+  // ── Flashscore — the unit's own declarations, verbatim ──
+interface FlashscoreMatch {
+  id: string;
+  sport: "football" | "tennis" | "basketball" | "hockey" | "baseball";
+  league: string; // e.g. "ENGLAND: Premier League"
+  leagueUrl: string | null;
+  startsAt: string; // ISO 8601 UTC
+  status: "scheduled" | "live" | "finished";
+  home: string;
+  away: string;
+  homeScore: number | null; // null until the match starts
+  awayScore: number | null;
+  url: string; // the match page on flashscore.com
+}
+
+interface FlashscoreListArgs {
+  sport?: "football" | "tennis" | "basketball" | "hockey" | "baseball"; // Default "football".
+  day?: number; // Offset from today, -7..7. Default 0 (today).
+  status?: "scheduled" | "live" | "finished"; // Only these.
+  limit?: number; // Default 50, max 200.
+  after?: string; // Pass back coverage.nextCursor from the answer before to read the next page. Omit for the first page.
+}
+
+interface FlashscoreFindArgs {
+  query: string; // A team or league name, e.g. "barcelona". A bare string is also accepted.
+  sport?: "football" | "tennis" | "basketball" | "hockey" | "baseball";
+  day?: number; // Offset from today, -7..7. Default 0.
+  limit?: number;
+  after?: string; // Pass back coverage.nextCursor from the answer before to read the next page.
+}
+
+interface FlashscoreMatches {
+  sport: "football" | "tennis" | "basketball" | "hockey" | "baseball";
+  date: string; // YYYY-MM-DD the day offset resolved to (UTC)
+  total: number; // matches that fit the filter, before `limit` and `after` were applied
+  matches: FlashscoreMatch[];
+  coverage: ListCoverage; // How much of the day's list this page is. When stopReason is limit, pass coverage.nextCursor back as `after` to read on.
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * Flashscore's live scores and fixtures (flashscore.com). listMatches gives a sport's matches
+   * for one day (football by default; tennis, basketball, hockey, baseball too) with kickoff,
+   * status and score; findMatches filters that day by team or league name. Standings, odds and
+   * team pages are not built.
+   */
+  interface Unit {
+    /**
+     * Lists the matches Flashscore shows for a sport on one day (today by default, up to a week
+     * either side): league, teams, kickoff, status and score. Live scores are the site's own feed.
+     */
+    listMatches(args: FlashscoreListArgs): Promise<FlashscoreMatches>;
+
+    /**
+     * Finds a team's or league's matches on one day's Flashscore schedule by name (e.g.
+     * "barcelona", "Premier League"), with kickoff, status and score.
+     */
+    findMatches(args: FlashscoreFindArgs): Promise<FlashscoreMatches>;
+  }
+}
+
 declare namespace BowmarkProvider_flightradar24 {
   // ── Flightradar24 — the unit's own declarations, verbatim ──
 interface flightradar24Airline {
@@ -64327,6 +64469,17 @@ interface fordVehicleRecalls {
   warnings: string[];
 }
 
+interface fordColorList {
+  nameplate: string;
+  postalCode: string;
+  colors: fordColor[];
+}
+
+interface fordColor {
+  code: string;
+  name: string;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -64386,6 +64539,15 @@ interface ListCoverage {
      * nameplate.
      */
     getOffers(args: {nameplate: string, postalCode: string, year?: number}): Promise<fordOffers>;
+
+    /**
+     * Lists the exterior paint options available for one Ford model near a five-digit US ZIP, each
+     * as the code `searchInventory`'s `color` filter takes plus its marketing name (e.g. Rapid Red
+     * Metallic Tinted Clearcoat). Takes `nameplate` (the slug `listNameplates` returns) and
+     * `postalCode`. The palette is gathered at a wide radius, so a listed color is not a promise
+     * that a car in it sits within your own search radius.
+     */
+    listColors(args: {nameplate: string, postalCode: string}): Promise<fordColorList>;
 
     /**
      * Searches live new-vehicle inventory at Ford dealers near a five-digit US ZIP, one page at a
@@ -83775,6 +83937,20 @@ interface ListBookmarksResult {
      * listAuthors slug.
      */
     getAuthorArticles(args: GetAuthorArticlesArgs): Promise<GetAuthorArticlesResult>;
+
+    /**
+     * Makes a NEW The Independent account with the person's own email and password, in a session.
+     * Pauses with `needs_code` / `needs_phone` whenever the site wants something only the person
+     * has; continue with `confirmSignup` in the same session. Ends `signed_up` with the login
+     * saved and the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -90292,6 +90468,43 @@ interface khanacademy_learnSubjects {
   subjects: khanacademy_learnSubject[];
 }
 
+interface khanacademy_learnContent {
+  kind: string; // Video, Article, Exercise
+  id: string;
+  title: string;
+  path: string | null;
+}
+
+interface khanacademy_learnLesson {
+  kind: string; // Lesson, TopicQuiz or TopicUnitTest
+  id: string;
+  title: string;
+  slug: string;
+  path: string | null;
+  description: string | null;
+  contents: khanacademy_learnContent[];
+}
+
+interface khanacademy_learnUnit {
+  id: string;
+  title: string;
+  slug: string;
+  path: string;
+  description: string | null;
+  exerciseCount: number | null;
+  lessons: khanacademy_learnLesson[];
+}
+
+interface khanacademy_learnCourseDetail {
+  id: string;
+  title: string;
+  slug: string;
+  path: string;
+  description: string | null;
+  subject: { title: string; path: string } | null;
+  units: khanacademy_learnUnit[];
+}
+
   /**
    * Khan Academy learning site: search and read courses, lessons, videos, exercises and
    * articles.
@@ -90309,6 +90522,13 @@ interface khanacademy_learnSubjects {
      * title, slug, url path and course id. No account needed.
      */
     listSubjects(): Promise<khanacademy_learnSubjects>;
+
+    /**
+     * Reads one course's outline from its url path (for example /math/algebra, from listSubjects):
+     * its units in order, each unit's lessons, and the videos, articles and exercises in each
+     * lesson, with titles and paths. No account needed.
+     */
+    getCourse(args: {path: string}): Promise<khanacademy_learnCourseDetail>;
   }
 }
 
@@ -139375,6 +139595,266 @@ interface SnapchatFriendChangeResult {
   }
 }
 
+declare namespace BowmarkProvider_sofascore {
+  // ── Sofascore — the unit's own declarations, verbatim ──
+interface SofascoreTeamRef {
+  teamId: number;
+  name: string;
+  shortName: string | null;
+  slug: string | null;
+}
+
+interface SofascoreMatch {
+  eventId: number;
+  sport: string | null;
+  tournament: string | null; // e.g. "Premier League", "NBA"
+  tournamentId: number | null; // pass to getStandings
+  country: string | null; // the tournament's country or region
+  season: string | null;
+  round: number | null;
+  startTime: string | null; // ISO instant, UTC
+  status: string | null; // the site's own words: "Ended", "2nd half", "Not started"
+  statusType: string | null; // "notstarted" | "inprogress" | "finished" | "postponed" | …
+  homeTeam: SofascoreTeamRef;
+  awayTeam: SofascoreTeamRef;
+  homeScore: number | null; // null before kick-off
+  awayScore: number | null;
+  winner: "home" | "away" | "draw" | null;
+  url: string; // the match page on sofascore.com
+}
+
+interface SofascoreSearchResult {
+  type: string; // "team" | "player" | "uniqueTournament" | "manager" | …
+  id: number; // teamId for getTeam, playerId for getPlayer, tournamentId for getStandings
+  name: string;
+  slug: string | null;
+  sport: string | null;
+  country: string | null;
+  team: string | null; // a player's current team
+  url: string | null;
+}
+
+interface SofascoreTeam {
+  teamId: number;
+  name: string;
+  fullName: string | null;
+  shortName: string | null;
+  nameCode: string | null; // e.g. "ARS"
+  sport: string | null;
+  country: string | null;
+  national: boolean;
+  league: string | null;
+  leagueId: number | null; // tournamentId for getStandings
+  manager: string | null;
+  venue: string | null;
+  venueCity: string | null;
+  venueCapacity: number | null;
+  founded: string | null; // YYYY-MM-DD
+  url: string;
+}
+
+interface SofascorePlayer {
+  playerId: number;
+  name: string;
+  shortName: string | null;
+  team: string | null;
+  teamId: number | null;
+  position: string | null; // "G" | "D" | "M" | "F" for football
+  jerseyNumber: string | null;
+  heightCm: number | null;
+  preferredFoot: string | null;
+  dateOfBirth: string | null; // YYYY-MM-DD
+  country: string | null;
+  contractUntil: string | null; // YYYY-MM-DD
+  marketValue: number | null; // the site's estimated market value
+  marketValueCurrency: string | null;
+  injury: string | null; // the site's injury note, null when fit
+  url: string;
+}
+
+interface SofascoreSeason {
+  seasonId: number;
+  name: string;
+  year: string | null; // e.g. "25/26"
+}
+
+interface SofascoreStandingRow {
+  position: number | null;
+  team: SofascoreTeamRef;
+  played: number | null;
+  wins: number | null;
+  draws: number | null;
+  losses: number | null;
+  goalsFor: number | null; // points/runs scored in non-football sports
+  goalsAgainst: number | null;
+  points: number | null;
+  promotion: string | null; // e.g. "Champions League", "Relegation"
+}
+
+interface SofascoreStandingTable {
+  name: string | null; // the table or group name
+  rows: SofascoreStandingRow[];
+}
+
+interface SofascoreStat {
+  group: string | null;
+  name: string;
+  home: string | null;
+  away: string | null;
+}
+
+interface SofascoreIncident {
+  minute: number | null;
+  addedTime: number | null;
+  type: string; // "goal" | "card" | "substitution" | "period" | "varDecision" | …
+  detail: string | null; // e.g. "yellow", "penalty", "ownGoal", "FT"
+  side: "home" | "away" | null;
+  player: string | null;
+  playerIn: string | null;
+  playerOut: string | null;
+  assist: string | null;
+  homeScore: number | null; // the score after this goal, or at this period mark
+  awayScore: number | null;
+}
+
+interface SofascoreScheduledTournament {
+  tournamentId: number;
+  name: string;
+  country: string | null;
+  matchCount: number | null; // matches that day, as the site counts them
+}
+
+interface SofascoreSearchArgs {
+  query: string;
+  type?: "team" | "player" | "tournament" | "uniqueTournament" | "manager" | "event"; // only this kind; default every kind
+}
+
+interface SofascoreSearchResultList {
+  query: string;
+  results: SofascoreSearchResult[];
+}
+
+interface SofascoreGetMatchesArgs {
+  date?: string; // "YYYY-MM-DD" (UTC); default today
+  sport?: string; // sport slug, default "football"; "basketball", "tennis", "ice-hockey", …
+  tournamentId?: number; // only this league's matches
+  tournamentCount?: number; // without tournamentId: the site's top N leagues that day, 1-25, default 8
+}
+
+interface SofascoreGetMatchesResult {
+  sport: string;
+  date: string;
+  tournaments: SofascoreScheduledTournament[]; // every league playing that day, site's priority order
+  matches: SofascoreMatch[]; // earliest first
+}
+
+interface SofascoreGetLiveMatchesArgs {
+  sport?: string; // default "football"
+}
+
+interface SofascoreGetLiveMatchesResult {
+  sport: string;
+  matches: SofascoreMatch[];
+}
+
+interface SofascoreGetMatchArgs {
+  eventId: number;
+}
+
+interface SofascoreGetMatchResult {
+  match: SofascoreMatch;
+  venue: string | null;
+  referee: string | null;
+  statistics: SofascoreStat[]; // whole-match stats: possession, shots, xG, …
+  incidents: SofascoreIncident[]; // match order
+}
+
+interface SofascoreGetTeamArgs {
+  teamId: number;
+  matchesPerList?: number; // matches per list, 1-30, default 10
+}
+
+interface SofascoreGetTeamResult {
+  team: SofascoreTeam;
+  recentMatches: SofascoreMatch[]; // newest first
+  upcomingMatches: SofascoreMatch[]; // soonest first
+}
+
+interface SofascoreGetStandingsArgs {
+  tournamentId: number;
+  season?: string; // "25/26", a season name, or a seasonId; default the current season
+}
+
+interface SofascoreGetStandingsResult {
+  tournamentId: number;
+  tournament: string | null;
+  season: SofascoreSeason;
+  seasons: SofascoreSeason[]; // every season, newest first
+  tables: SofascoreStandingTable[];
+}
+
+interface SofascoreGetPlayerArgs {
+  playerId: number;
+}
+
+interface SofascoreGetPlayerResult {
+  player: SofascorePlayer;
+}
+
+  /**
+   * Sofascore sports live scores and stats (football/soccer, basketball, tennis, ice hockey and
+   * more): search teams, players and leagues, today's fixtures and results, live scores, one
+   * match's stats and goals, league tables, team and player profiles.
+   */
+  interface Unit {
+    /**
+     * Search Sofascore for teams, players, leagues and coaches by name (`{ query: "Arsenal",
+     * type?: "team" }`): each hit's type, id, sport, country and page URL. The ids feed getTeam,
+     * getPlayer and getStandings.
+     */
+    search(args: SofascoreSearchArgs): Promise<SofascoreSearchResultList>;
+
+    /**
+     * Fixtures and results on a day (`{ date?: "2026-12-14", sport?: "football", tournamentId?: 17
+     * }`): every match with teams, kick-off time, status and score, from the site's top leagues
+     * that day (or one league), plus the list of leagues playing.
+     */
+    getMatches(args: SofascoreGetMatchesArgs): Promise<SofascoreGetMatchesResult>;
+
+    /**
+     * Live scores right now for a sport (`{ sport?: "football" }`): every match in progress with
+     * its current score and period.
+     */
+    getLiveMatches(args: SofascoreGetLiveMatchesArgs): Promise<SofascoreGetLiveMatchesResult>;
+
+    /**
+     * One match in full (`{ eventId }`): teams, score, status, venue, referee, the whole-match
+     * statistics (possession, shots, expected goals, …) and every goal, card and substitution in
+     * order.
+     */
+    getMatch(args: SofascoreGetMatchArgs): Promise<SofascoreGetMatchResult>;
+
+    /**
+     * A team's profile (`{ teamId: 42 }`): league, manager, stadium and capacity, plus its most
+     * recent results and upcoming fixtures.
+     */
+    getTeam(args: SofascoreGetTeamArgs): Promise<SofascoreGetTeamResult>;
+
+    /**
+     * A league table (`{ tournamentId: 17, season?: "25/26" }`): position, played, won, drawn,
+     * lost, goals and points per team, with promotion and relegation zones; current season by
+     * default.
+     */
+    getStandings(args: SofascoreGetStandingsArgs): Promise<SofascoreGetStandingsResult>;
+
+    /**
+     * A player's profile (`{ playerId: 934235 }`): team, position, shirt number, height, foot,
+     * date of birth, nationality, contract end, market value and current injury.
+     */
+    getPlayer(args: SofascoreGetPlayerArgs): Promise<SofascoreGetPlayerResult>;
+  }
+}
+
 declare namespace BowmarkProvider_solidcore {
   // ── Solidcore — the unit's own declarations, verbatim ──
 interface solidcoreRow {
@@ -154493,6 +154973,15 @@ interface TmobileTradeInValue {
   note: string | null;
 }
 
+interface TmobileCoverage {
+  address: string;
+  matchedPlace: string | null;
+  latitude: number;
+  longitude: number;
+  technology: "5G" | "4G LTE" | "none";
+  layers: { layer: string; technology: "5G" | "4G LTE" }[];
+}
+
 interface TmobileHomeInternetAvailability {
   address: string;
   status: string;
@@ -154566,6 +155055,14 @@ interface TmobileAccountSummary {
      * phone, hours, coordinates and services.
      */
     findStores(arg: {state: string, city: string}): Promise<TmobileStoreList>;
+
+    /**
+     * Checks T-Mobile 5G and 4G LTE coverage at a US street address by typing it into
+     * t-mobile.com's coverage map and reading the map's own coverage polygons under the geocoded
+     * point. Returns the best technology the map draws there (5G, 4G LTE or none) and the coverage
+     * layers that cover the address. ZIP codes are not checked.
+     */
+    checkCoverage(arg: {address: string}): Promise<TmobileCoverage>;
 
     /**
      * Checks whether T-Mobile Home Internet is available at a US street address by typing it into
@@ -162338,6 +162835,66 @@ interface VarietyGetArticleArgs {
   url: string; // A variety.com article URL (or its numeric id).
 }
 
+interface VarietySection {
+  kind: "vertical" | "category";
+  slug: string; // Pass as vertical or category to listLatestArticles.
+  name: string;
+  url: string;
+  articleCount: number;
+}
+
+interface VarietySectionList {
+  items: VarietySection[];
+}
+
+interface VarietyListSectionsArgs {
+  kind?: "vertical" | "category"; // Omit for both.
+}
+
+interface VarietyTopic {
+  slug: string;
+  name: string;
+  url: string;
+  articleCount: number;
+}
+
+interface VarietyTopicArticles {
+  items: VarietyArticleSummary[];
+  page: number;
+  coverage: ListCoverage; // How much of the list this page is. Pass coverage.nextCursor back as `after` for the next page; null at the end.
+  hasMore: boolean; // True when the page came back full, so page + 1 may hold more (it is empty when this was the last).
+  topic: VarietyTopic;
+}
+
+interface VarietyGetTopicArticlesArgs {
+  topic: string; // A tag slug or name.
+  page?: number; // 1-based; default 1.
+  after?: string; // coverage.nextCursor from the previous answer, passed back unchanged; null there means the end.
+  limit?: number; // 1 to 50; default 20.
+}
+
+interface VarietyAuthorProfile {
+  name: string;
+  slug: string;
+  url: string;
+  bio: string | null;
+}
+
+interface VarietyAuthorArticles {
+  items: VarietyArticleSummary[];
+  page: number;
+  coverage: ListCoverage; // How much of the list this page is. Pass coverage.nextCursor back as `after` for the next page; null at the end.
+  hasMore: boolean; // True when the page came back full, so page + 1 may hold more (it is empty when this was the last).
+  author: VarietyAuthorProfile;
+}
+
+interface VarietyGetAuthorArgs {
+  slug: string; // The slug in variety.com/author/<slug>/ (a byline's author.slug).
+  page?: number; // 1-based; default 1.
+  after?: string; // coverage.nextCursor from the previous answer, passed back unchanged; null there means the end.
+  limit?: number; // 1 to 50; default 20.
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -162376,6 +162933,24 @@ interface ListCoverage {
      * excerpt, URL and time. `vertical` narrows to one kind.
      */
     listReviews(args?: VarietyListReviewsArgs): Promise<VarietyArticlePage>;
+
+    /**
+     * Variety's verticals (film, tv, music...) and categories (news, reviews...) with the slugs
+     * listLatestArticles takes and their article counts.
+     */
+    listSections(args?: VarietyListSectionsArgs): Promise<VarietySectionList>;
+
+    /**
+     * Articles under one topic tag (golden-globes, dune), by tag slug or name, newest first, with
+     * the resolved topic.
+     */
+    getTopicArticles(args: VarietyGetTopicArticlesArgs): Promise<VarietyTopicArticles>;
+
+    /**
+     * A Variety writer's profile (name, bio) and their recent articles, by the author slug a
+     * byline carries.
+     */
+    getAuthor(args: VarietyGetAuthorArgs): Promise<VarietyAuthorArticles>;
   }
 }
 
@@ -162564,6 +163139,32 @@ interface VerizonDeviceQuery {
   url?: string;
 }
 
+interface VerizonDeal {
+  kind: "device" | "campaign";
+  title: string;
+  brand: string | null;
+  categories: string[];
+  offer: string | null; // e.g. "Save $1200. New line req'd."
+  pricing: string | null;
+  conditions: string | null; // the fine print behind Details
+  slug: string | null; // feeds getDevice when the tile is a device page
+  url: string;
+  image: string | null;
+}
+
+interface VerizonDeals {
+  deals: VerizonDeal[];
+  total: number;
+  coverage: ListCoverage;
+}
+
+interface VerizonDealsQuery {
+  brand?: string;
+  category?: string; // e.g. "Smartphones", "Tablets"
+  limit?: number;
+  after?: string; // coverage.nextCursor of an earlier answer for the same query: the next deals
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -162592,6 +163193,13 @@ interface ListCoverage {
      * and stock; slugs feed getDevice.
      */
     searchDevices(options?: VerizonDeviceSearchQuery): Promise<VerizonDeviceSearch>;
+
+    /**
+     * List the offers on verizon.com/deals: each device or campaign tile with its offer text,
+     * pricing line, fine-print conditions and a slug for getDevice. Only tiles that show a real
+     * offer.
+     */
+    listDeals(options?: VerizonDealsQuery): Promise<VerizonDeals>;
 
     /**
      * Read one Verizon device page by slug or URL from searchPhones: every color and storage SKU
@@ -651258,6 +651866,7 @@ interface BowmarkProviders {
   dmv_virginia_gov: BowmarkProvider_dmv_virginia_gov.Unit;
   docs_github_com: BowmarkProvider_docs_github_com.Unit;
   doctorofcredit: BowmarkProvider_doctorofcredit.Unit;
+  dollartree: BowmarkProvider_dollartree.Unit;
   dominos: BowmarkProvider_dominos.Unit;
   donsappliances: BowmarkProvider_donsappliances.Unit;
   doordash: BowmarkProvider_doordash.Unit;
@@ -651327,6 +651936,7 @@ interface BowmarkProviders {
   fivebelow: BowmarkProvider_fivebelow.Unit;
   fiverr: BowmarkProvider_fiverr.Unit;
   fivestarbathsolutions: BowmarkProvider_fivestarbathsolutions.Unit;
+  flashscore: BowmarkProvider_flashscore.Unit;
   flightradar24: BowmarkProvider_flightradar24.Unit;
   flipkart: BowmarkProvider_flipkart.Unit;
   floathelm: BowmarkProvider_floathelm.Unit;
@@ -651847,6 +652457,7 @@ interface BowmarkProviders {
   smithery: BowmarkProvider_smithery.Unit;
   smry_ai: BowmarkProvider_smry_ai.Unit;
   snapchat: BowmarkProvider_snapchat.Unit;
+  sofascore: BowmarkProvider_sofascore.Unit;
   solidcore: BowmarkProvider_solidcore.Unit;
   solostove: BowmarkProvider_solostove.Unit;
   sos_ga_gov: BowmarkProvider_sos_ga_gov.Unit;
