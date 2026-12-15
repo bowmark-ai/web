@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 91458526d42c4fddee52d53a93c86b29d9c7bf47d472d8b46b998e83205cc3a9
-# 104 capabilities, 1178 providers, 7395 typed functions, 20 refused.
+# Manifest version: 4ceb316595baad912fc642ef0e6d057eadb1012d75d99b985c3749f0a2614fd8
+# 104 capabilities, 1179 providers, 7408 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -8325,6 +8325,17 @@ class Prv_amex_AmexSavingsRate_Out(TypedDict):
     interestRate: float | None
     effectiveDate: str | None
     available: bool
+
+class Prv_amex_AmexPrepaidCards_Out(TypedDict):
+    cards: list[Prv_amex_AmexPrepaidCard_Out]
+
+class Prv_amex_AmexPrepaidCard_Out(TypedDict):
+    name: str
+    amountRange: str
+    minAmount: float | None
+    maxAmount: float | None
+    imageUrl: str | None
+    shopUrl: str
 
 class Prv_amex_SearchHelpArticlesArgs_In(TypedDict):
     query: str
@@ -53180,6 +53191,37 @@ class Prv_idme_IdmeOfferSearchRow_Out(TypedDict):
     cashBack: str | None
     url: str
 
+class Prv_ign_IgnNoArgs_In(TypedDict):
+    pass
+
+class Prv_ign_IgnMapList_Out(TypedDict):
+    items: list[Prv_ign_IgnMapGame_Out]
+
+class Prv_ign_IgnMapGame_Out(TypedDict):
+    gameSlug: str
+    gameName: str
+    mapSlugs: list[str]
+
+class Prv_ign_IgnMapArgs_In(TypedDict):
+    gameSlug: str
+    mapSlug: str
+
+class Prv_ign_IgnMap_Out(TypedDict):
+    gameSlug: str
+    gameName: str
+    mapSlug: str
+    name: str
+    provider: str | None
+    premium: bool
+    thumbnailUrl: str | None
+    url: str
+    checklists: list[Prv_ign_IgnMapChecklist_Out]
+
+class Prv_ign_IgnMapChecklist_Out(TypedDict):
+    name: str
+    slug: str
+    taskCount: float | None
+
 class Prv_ign_IgnVideoArgs_In(TypedDict):
     slug: str
 
@@ -53213,9 +53255,6 @@ class Prv_ign_IgnVideo_Out_files_item_Out(TypedDict):
     width: float
     height: float
     url: str
-
-class Prv_ign_IgnNoArgs_In(TypedDict):
-    pass
 
 class Prv_ign_IgnVideoList_Out(TypedDict):
     items: list[Prv_ign_IgnVideo_Out]
@@ -53409,6 +53448,37 @@ class Prv_ihg_ihgDestination_Out(TypedDict):
     longitude: float
     country: str | None
     state: str | None
+
+class Prv_ihg_getHotel_args_In(TypedDict):
+    hotel: str
+
+class Prv_ihg_ihgHotel_Out(TypedDict):
+    id: str
+    name: str | None
+    brandCode: str | None
+    brandName: str | None
+    description: str | None
+    street: str | None
+    city: str | None
+    state: str | None
+    postalCode: str | None
+    country: str | None
+    latitude: float | None
+    longitude: float | None
+    timeZone: str | None
+    frontDeskPhone: str | None
+    email: str | None
+    checkInTime: str | None
+    checkOutTime: str | None
+    roomCount: float | None
+    status: str | None
+    imageUrl: str | None
+
+class Prv_ihg_getHotelRates_args_In(TypedDict):
+    hotel: str
+    checkIn: str
+    checkOut: str
+    adults: NotRequired[float]
 
 class Prv_ihg_ihgLoyaltyAccount_Out(TypedDict):
     programName: str
@@ -72682,6 +72752,8 @@ class Prv_nps_NpsFindParksArgs_In(TypedDict):
 
 class Prv_nps_NpsFindParksResult_Out(TypedDict):
     total: float
+    pageSize: float
+    warnings: NotRequired[list[str]]
     start: float
     parks: list[Prv_nps_NpsParkSummary_Out]
 
@@ -72743,6 +72815,8 @@ class Prv_nps_NpsPark_Out_images_item_Out(TypedDict):
 class Prv_nps_NpsAlerts_Out(TypedDict):
     parkCode: str
     total: float
+    pageSize: float
+    warnings: NotRequired[list[str]]
     alerts: list[Prv_nps_NpsAlert_Out]
 
 class Prv_nps_NpsAlert_Out(TypedDict):
@@ -72760,6 +72834,8 @@ class Prv_nps_NpsListCampgroundsArgs_In(TypedDict):
 
 class Prv_nps_NpsCampgrounds_Out(TypedDict):
     total: float
+    pageSize: float
+    warnings: NotRequired[list[str]]
     start: float
     campgrounds: list[Prv_nps_NpsCampground_Out]
 
@@ -72788,6 +72864,8 @@ class Prv_nps_NpsListEventsArgs_In(TypedDict):
 
 class Prv_nps_NpsEvents_Out(TypedDict):
     total: float
+    pageSize: float
+    warnings: NotRequired[list[str]]
     start: float
     events: list[Prv_nps_NpsEvent_Out]
 
@@ -72816,6 +72894,8 @@ class Prv_nps_NpsListThingsToDoArgs_In(TypedDict):
 
 class Prv_nps_NpsThingsToDo_Out(TypedDict):
     total: float
+    pageSize: float
+    warnings: NotRequired[list[str]]
     start: float
     things: list[Prv_nps_NpsThingToDo_Out]
 
@@ -72895,6 +72975,8 @@ class Prv_nps_NpsListVisitorCentersArgs_In(TypedDict):
 
 class Prv_nps_NpsVisitorCenters_Out(TypedDict):
     total: float
+    pageSize: float
+    warnings: NotRequired[list[str]]
     start: float
     visitorCenters: list[Prv_nps_NpsVisitorCenter_Out]
 
@@ -72921,6 +73003,8 @@ class Prv_nps_NpsListRoadEventsArgs_In(TypedDict):
 
 class Prv_nps_NpsRoadEvents_Out(TypedDict):
     total: float
+    pageSize: float
+    warnings: NotRequired[list[str]]
     start: float
     roadEvents: list[Prv_nps_NpsRoadEvent_Out]
 
@@ -72937,6 +73021,8 @@ class Prv_nps_NpsRoadEvent_Out(TypedDict):
 
 class Prv_nps_NpsWebcams_Out(TypedDict):
     total: float
+    pageSize: float
+    warnings: NotRequired[list[str]]
     start: float
     webcams: list[Prv_nps_NpsWebcam_Out]
 
@@ -72968,6 +73054,8 @@ class Prv_nps_NpsListPagingArgs_In(TypedDict):
 
 class Prv_nps_NpsActivities_Out(TypedDict):
     total: float
+    pageSize: float
+    warnings: NotRequired[list[str]]
     start: float
     activities: list[Prv_nps_NpsNamedId_Out]
 
@@ -72977,6 +73065,8 @@ class Prv_nps_NpsNamedId_Out(TypedDict):
 
 class Prv_nps_NpsTopics_Out(TypedDict):
     total: float
+    pageSize: float
+    warnings: NotRequired[list[str]]
     start: float
     topics: list[Prv_nps_NpsNamedId_Out]
 
@@ -72988,6 +73078,8 @@ class Prv_nps_NpsListSearchArgs_In(TypedDict):
 
 class Prv_nps_NpsNewsReleases_Out(TypedDict):
     total: float
+    pageSize: float
+    warnings: NotRequired[list[str]]
     start: float
     newsReleases: list[Prv_nps_NpsNewsRelease_Out]
 
@@ -73011,6 +73103,8 @@ class Prv_nps_NpsPage_Out(TypedDict):
 
 class Prv_nps_NpsArticles_Out(TypedDict):
     total: float
+    pageSize: float
+    warnings: NotRequired[list[str]]
     start: float
     articles: list[Prv_nps_NpsArticle_Out]
 
@@ -73032,6 +73126,8 @@ class Prv_nps_NpsListPlacesArgs_In(TypedDict):
 
 class Prv_nps_NpsPlaces_Out(TypedDict):
     total: float
+    pageSize: float
+    warnings: NotRequired[list[str]]
     start: float
     places: list[Prv_nps_NpsPlace_Out]
 
@@ -73051,6 +73147,8 @@ class Prv_nps_NpsListAmenitiesArgs_In(TypedDict):
 
 class Prv_nps_NpsAmenities_Out(TypedDict):
     total: float
+    pageSize: float
+    warnings: NotRequired[list[str]]
     start: float
     amenities: list[Prv_nps_NpsAmenity_Out]
 
@@ -73069,6 +73167,8 @@ class Prv_nps_NpsListParkingLotsArgs_In(TypedDict):
 
 class Prv_nps_NpsParkingLots_Out(TypedDict):
     total: float
+    pageSize: float
+    warnings: NotRequired[list[str]]
     start: float
     parkingLots: list[Prv_nps_NpsParkingLot_Out]
 
@@ -73090,6 +73190,8 @@ class Prv_nps_NpsListToursArgs_In(TypedDict):
 
 class Prv_nps_NpsTours_Out(TypedDict):
     total: float
+    pageSize: float
+    warnings: NotRequired[list[str]]
     start: float
     tours: list[Prv_nps_NpsTour_Out]
 
@@ -73112,6 +73214,8 @@ class Prv_nps_NpsListPassportStampLocationsArgs_In(TypedDict):
 
 class Prv_nps_NpsPassportStampLocations_Out(TypedDict):
     total: float
+    pageSize: float
+    warnings: NotRequired[list[str]]
     start: float
     stampLocations: list[Prv_nps_NpsPassportStampLocation_Out]
 
@@ -73130,6 +73234,8 @@ class Prv_nps_NpsListPeopleArgs_In(TypedDict):
 
 class Prv_nps_NpsPeople_Out(TypedDict):
     total: float
+    pageSize: float
+    warnings: NotRequired[list[str]]
     start: float
     people: list[Prv_nps_NpsPerson_Out]
 
@@ -73148,6 +73254,8 @@ class Prv_nps_NpsListLessonPlansArgs_In(TypedDict):
 
 class Prv_nps_NpsLessonPlans_Out(TypedDict):
     total: float
+    pageSize: float
+    warnings: NotRequired[list[str]]
     start: float
     lessonPlans: list[Prv_nps_NpsLessonPlan_Out]
 
@@ -73168,6 +73276,8 @@ class Prv_nps_NpsListVideosArgs_In(TypedDict):
 
 class Prv_nps_NpsVideos_Out(TypedDict):
     total: float
+    pageSize: float
+    warnings: NotRequired[list[str]]
     start: float
     videos: list[Prv_nps_NpsVideo_Out]
 
@@ -75377,6 +75487,58 @@ class Prv_openai_com_OpenAiComArticle_Out(TypedDict):
     category: str | None
     description: str | None
     text: str
+
+class Prv_openalex_OpenalexSearchOptions_In(TypedDict):
+    limit: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["cited"] | Literal["newest"] | Literal["oldest"]]
+    fromYear: NotRequired[float]
+    toYear: NotRequired[float]
+    openAccessOnly: NotRequired[bool]
+    after: NotRequired[str]
+
+class Prv_openalex_OpenalexSearchResults_Out(TypedDict):
+    query: str
+    totalResults: float
+    works: list[Prv_openalex_OpenalexWork_Out]
+    coverage: Prv_openalex_ListCoverage_Out
+
+class Prv_openalex_OpenalexWork_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    doi: str | None
+    year: float | None
+    publicationDate: str | None
+    type: str | None
+    language: str | None
+    venue: str | None
+    authors: list[Prv_openalex_OpenalexAuthor_Out]
+    citedByCount: float
+    referencedWorksCount: float | None
+    isOpenAccess: bool
+    oaStatus: str | None
+    oaUrl: str | None
+    landingPageUrl: str | None
+    pdfUrl: str | None
+    arxivUrl: str | None
+    pmid: str | None
+    topic: str | None
+    isRetracted: bool
+    abstract: str | None
+
+class Prv_openalex_OpenalexAuthor_Out(TypedDict):
+    name: str
+    id: str | None
+    orcid: str | None
+    institutions: list[str]
+
+class Prv_openalex_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_openarch_getListing_args_In(TypedDict):
     listing: str
@@ -84299,6 +84461,32 @@ class Prv_redfin_RedfinHomeEstimate_Out_comparables_item_Out(TypedDict):
     baths: float | None
     sqft: float | None
     soldDate: str | None
+
+class Prv_redfin_getHomeSchools_home_u2_In(TypedDict):
+    id: NotRequired[float]
+    url: NotRequired[str]
+
+class Prv_redfin_RedfinHomeSchools_Out(TypedDict):
+    id: float
+    district: str | None
+    schools: list[Prv_redfin_RedfinSchool_Out]
+    warnings: list[str]
+
+class Prv_redfin_RedfinSchool_Out(TypedDict):
+    id: float
+    name: str | None
+    url: str | None
+    address: str | None
+    institutionType: str | None
+    gradeRanges: str | None
+    assigned: bool
+    nearby: bool
+    distanceMiles: float | None
+    greatSchoolsRating: float | None
+    parentRating: float | None
+    students: float | None
+    studentToTeacherRatio: float | None
+    reviewCount: float | None
 
 class Prv_redfin_getHome_home_u2_In(TypedDict):
     id: NotRequired[float]
@@ -102042,6 +102230,50 @@ class Prv_timeanddate_TimeanddateMoonPhaseEvent_Out(TypedDict):
     date: str
     time: str
 
+class Prv_timeanddate_TimeanddateHolidaysArgs_In(TypedDict):
+    country: str
+    year: NotRequired[float]
+
+class Prv_timeanddate_TimeanddateHolidays_Out(TypedDict):
+    country: str
+    year: float
+    holidays: list[Prv_timeanddate_TimeanddateHolidayRow_Out]
+    source: str
+
+class Prv_timeanddate_TimeanddateHolidayRow_Out(TypedDict):
+    date: str
+    weekday: str
+    name: str
+    type: str
+    appliesTo: str | None
+    slug: str | None
+
+class Prv_timeanddate_TimeanddateHolidayArgs_In(TypedDict):
+    country: str
+    holiday: str
+
+class Prv_timeanddate_TimeanddateHoliday_Out(TypedDict):
+    country: str
+    slug: str
+    name: str
+    summary: str | None
+    dayOff: str | None
+    dates: list[Prv_timeanddate_TimeanddateHolidayDate_Out]
+    related: list[Prv_timeanddate_TimeanddateHolidayRelated_Out]
+    source: str
+
+class Prv_timeanddate_TimeanddateHolidayDate_Out(TypedDict):
+    year: float
+    date: str
+    weekday: str
+    type: str
+    appliesTo: str | None
+
+class Prv_timeanddate_TimeanddateHolidayRelated_Out(TypedDict):
+    name: str
+    slug: str
+    date: str
+
 class Prv_timeanddate_TimeanddateAddToDateArgs_In(TypedDict):
     date: str
     add: NotRequired[Prv_timeanddate_TimeanddateAddToDateArgs_In_add_In]
@@ -113380,6 +113612,35 @@ class Prv_wunderground_WundergroundActiveStorms_Out_storms_item_Out(TypedDict):
     updatedAt: str | None
     url: str
 
+class Prv_wunderground_WundergroundStorm_Out(TypedDict):
+    stormId: str
+    name: str
+    category: str | None
+    maxWindMph: float | None
+    pressure: str | None
+    movement: str | None
+    latitude: float | None
+    longitude: float | None
+    updatedAt: str | None
+    latestAdvisory: Prv_wunderground_WundergroundStorm_Out_latestAdvisory_u0_Out | None
+    track: list[Prv_wunderground_WundergroundStormTrackPoint_Out]
+    forecastTrack: list[Prv_wunderground_WundergroundStormTrackPoint_Out]
+    url: str
+
+class Prv_wunderground_WundergroundStorm_Out_latestAdvisory_u0_Out(TypedDict):
+    issuedAt: str | None
+    maxWindMph: float | None
+    gustsMph: float | None
+    movement: str | None
+    minPressure: str | None
+
+class Prv_wunderground_WundergroundStormTrackPoint_Out(TypedDict):
+    validAt: str
+    latitude: float
+    longitude: float
+    category: str | None
+    maxWindMph: float | None
+
 class Prv_wunderground_getAlmanac_options_In(TypedDict):
     date: NotRequired[str]
     units: NotRequired[Literal["imperial"] | Literal["metric"]]
@@ -121859,6 +122120,11 @@ class Prv_amex(Protocol):
         the rate took effect. Terms the bank lists at 0% are marked available: false.
         """
 
+    async def listPrepaidCards(self, /) -> Prv_amex_AmexPrepaidCards_Out:
+        """American Express's prepaid gift cards on offer, no sign-in: each card's name, load range
+        in dollars, image and the amexgiftcard.com page where it is bought.
+        """
+
     async def searchHelpArticles(self, args: Prv_amex_SearchHelpArticlesArgs_In, /) -> Prv_amex_AmexHelpSearch_Out:
         """Searches American Express's Help Center FAQs by title words, no sign-in: returns
         matching articles with the slug getHelpArticle takes. `limit` defaults to 10.
@@ -124642,9 +124908,10 @@ class Prv_bestbuy(Protocol):
 
     async def getProduct(self, sku: str | float, /) -> Prv_bestbuy_bestbuyProduct_Out:
         """Looks up one product by Best Buy's own numeric SKU (the id `search`'s rows carry) and
-        returns its full detail — the same fields as `search`. Which key serves the call is in
-        this provider's key note above; your own goes in the `x-bowmark-vendor-key-bestbuy`
-        header.
+        returns its full detail — the same fields as `search`. With a Best Buy developer key
+        (`x-bowmark-vendor-key-bestbuy`) it reads the documented Products API; with no key it
+        reads the SKU's own page data, where the UPC is null and `inStoreAvailability` is not
+        known (false).
         """
 
     async def signup(self, args: Any, /) -> Prv_bestbuy_signup_return_u0_Out | Prv_bestbuy_signup_return_u1_Out | Prv_bestbuy_signup_return_u2_Out | Prv_bestbuy_signup_return_u3_Out:
@@ -143519,6 +143786,11 @@ class Prv_hulu(Protocol):
     plan prices; the caller's watchlist and profiles.
     """
 
+    async def getWatchHistory(self, opts: ConnectionOption | None = None, /) -> Prv_hulu_huluWatchlist_Out:
+        """The caller's recently watched Hulu titles: id, type, name, rating and genres per title.
+        Needs the caller signed in to Hulu.
+        """
+
     async def getWatchlist(self, opts: ConnectionOption | None = None, /) -> Prv_hulu_huluWatchlist_Out:
         """The caller's My Stuff / watchlist: saved series and movies, id, type, name, rating and
         genres per title. Needs the caller signed in to Hulu.
@@ -143917,6 +144189,14 @@ class Prv_ign(Protocol):
     the caller's Playlist library, lists and reviews.
     """
 
+    async def listMaps(self, args: Prv_ign_IgnNoArgs_In, /) -> Prv_ign_IgnMapList_Out:
+        """Lists the games with an IGN interactive map and each game's map slugs."""
+
+    async def getMap(self, args: Prv_ign_IgnMapArgs_In, /) -> Prv_ign_IgnMap_Out:
+        """Reads one IGN interactive map's details: name, provider, thumbnail and the game's
+        checklists.
+        """
+
     async def getVideo(self, args: Prv_ign_IgnVideoArgs_In, /) -> Prv_ign_IgnVideo_Out:
         """Reads an IGN video page: title, description, duration, publish date, related game and
         stream/thumbnail URLs.
@@ -143987,6 +144267,16 @@ class Prv_ihg(Protocol):
     async def searchDestinations(self, args: Prv_ihg_searchDestinations_args_In, /) -> list[Prv_ihg_ihgDestination_Out]:
         """Resolves a place name to IHG's destination candidates (city, airport, landmark) with
         their coordinates, the finder search() needs.
+        """
+
+    async def getHotel(self, args: Prv_ihg_getHotel_args_In, /) -> Prv_ihg_ihgHotel_Out:
+        """Reads one IHG hotel by its mnemonic (the id search() returns): name, brand, address,
+        coordinates, front-desk phone, check-in/out times, room count and photo.
+        """
+
+    async def getHotelRates(self, args: Prv_ihg_getHotelRates_args_In, /) -> Prv_ihg_ihgRow_Out:
+        """Reads one hotel's live cash-price range and availability status for given dates (hotel,
+        checkIn, checkOut, adults?), the single-hotel form of search().
         """
 
     async def getLoyaltyAccount(self, opts: ConnectionOption | None = None, /) -> Prv_ihg_ihgLoyaltyAccount_Out:
@@ -150895,6 +151185,9 @@ class Prv_merriam_webster(Protocol):
     async def saveWord(self, args: Prv_merriam_webster_MerriamWebsterWordArgs_In, opts: ConnectionOption | None = None, /) -> Prv_merriam_webster_MerriamWebsterSaveResult_Out:
         """Saves a word to the signed-in caller's 'My Words' list."""
 
+    async def unsaveWord(self, args: Prv_merriam_webster_MerriamWebsterWordArgs_In, opts: ConnectionOption | None = None, /) -> Prv_merriam_webster_MerriamWebsterSaveResult_Out:
+        """Removes a word from the signed-in caller's 'My Words' list."""
+
     async def define(self, args: Prv_merriam_webster_MerriamWebsterWordArgs_In, /) -> Prv_merriam_webster_MerriamWebsterDefinition_Out:
         """Looks a word up in the Merriam-Webster dictionary and returns each entry's headword,
         part of speech, pronunciations and definitions.
@@ -154774,6 +155067,27 @@ class Prv_openai_com(Protocol):
     async def readPost(self, args: Prv_openai_com_ReadPostArgs_In, /) -> Prv_openai_com_OpenAiComArticle_Out:
         """Reads one openai.com research / blog post's full article text, by url or by the slug
         listPosts returns.
+        """
+
+class Prv_openalex(Protocol):
+    """OpenAlex, the open index of 250M+ scholarly works: search papers by keyword with
+    citation counts, authors, venue, DOI, abstract and open-access links, or read one work
+    by id or DOI.
+    """
+
+    async def searchWorks(self, query: str, opts: Prv_openalex_OpenalexSearchOptions_In | None = None, /) -> Prv_openalex_OpenalexSearchResults_Out:
+        """Searches OpenAlex's index of scholarly works (papers, books, preprints, datasets) by
+        keyword across title, abstract and full text. Each work carries title, authors with
+        institutions, year, venue, DOI, citation count, abstract and open-access link; its `id`
+        goes to getWork. Filter by `fromYear` / `toYear` / `openAccessOnly`; `sort: "cited"`
+        puts the most-cited first. One page per call (`limit`, default 10, up to 200); pass
+        `coverage.nextCursor` back as `after` for the next.
+        """
+
+    async def getWork(self, id: str, /) -> Prv_openalex_OpenalexWork_Out:
+        """Reads one scholarly work from OpenAlex. Takes an OpenAlex work id ("W2626778328"), an
+        openalex.org url, a DOI ("10.48550/arXiv.1706.03762" or a doi.org url) or "pmid:<n>".
+        Throws when OpenAlex has no such work.
         """
 
 class Prv_openarch(Protocol):
@@ -159205,6 +159519,12 @@ class Prv_redfin(Protocol):
         sold price, and the comparable sales behind it.
         """
 
+    async def getHomeSchools(self, home: float | str | Prv_redfin_getHomeSchools_home_u2_In, /) -> Prv_redfin_RedfinHomeSchools_Out:
+        """The assigned and nearby schools for one home by home id or URL: name, grades, distance,
+        GreatSchools rating, parent rating, enrollment, student-teacher ratio and the district.
+        Walk, Transit and Bike scores are not included: they are not in the payload this reads.
+        """
+
     async def getHome(self, home: float | str | Prv_redfin_getHome_home_u2_In, /) -> Prv_redfin_RedfinHomeDetail_Out:
         """One home's details from Redfin by home id (from findPlace or search) or home URL:
         address, status, last price, square feet, lot, year built, type, coordinates, photos,
@@ -163080,12 +163400,12 @@ class Prv_spectrum(Protocol):
         """
 
     async def listTvAddOns(self, /) -> list[Prv_spectrum_SpectrumTvAddOn_Out]:
-        """Every premium channel Spectrum TV sells as an add-on, read off
-        spectrum.com/cable-tv/premium-channels (Paramount+ with Showtime, HBO Max, Starz & Starz
-        Encore, Cinemax, The Movie Channel, MGM+) — name and the shows it features. monthlyPrice
-        is null: the page sends a shopper to the cart for prices. The old /cable-tv/add-ons page
-        (Sports View, Entertainment Pack +) was retired by Spectrum in November 2026 and now
-        redirects to the TV landing page.
+        """Every premium channel Spectrum TV sells as an add-on (HBO Max, Paramount+ with Showtime,
+        Starz & Starz Encore, Cinemax, The Movie Channel, MGM+) — name and what it features,
+        read off the "Add more entertainment to your TV plan" section of
+        spectrum.com/cable-tv/plans. monthlyPrice is null: the page sends a shopper to the cart
+        for prices. spectrum.com/cable-tv/premium-channels redirects to the plans page since
+        December 2026; the old /cable-tv/add-ons page was retired in November 2026.
         """
 
     async def getInternetPlanDetails(self, planName: str, /) -> Prv_spectrum_SpectrumInternetPlanDetails_Out:
@@ -167309,6 +167629,18 @@ class Prv_timeanddate(Protocol):
         — /moon/phases/?year= — e.g. `getMoonPhases({ year: 2027 })`: each phase with weekday,
         date and time (in the zone the site detects, with its own clock returned as siteClock)
         and tonight's phase. Not place-specific.
+        """
+
+    async def listHolidays(self, args: Prv_timeanddate_TimeanddateHolidaysArgs_In, /) -> Prv_timeanddate_TimeanddateHolidays_Out:
+        """Holidays and observances in a country for a year — /holidays/<country>/<year> — e.g.
+        `listHolidays({ country: "Canada", year: 2027 })`: each holiday's date, weekday, name,
+        type (federal, state, observance) and where it applies, with its slug for getHoliday.
+        """
+
+    async def getHoliday(self, args: Prv_timeanddate_TimeanddateHolidayArgs_In, /) -> Prv_timeanddate_TimeanddateHoliday_Out:
+        """One holiday — /holidays/<country>/<holiday-slug> — e.g. `getHoliday({ country: "us",
+        holiday: "thanksgiving-day" })`: what it is, whether it is a day off, and its dates and
+        types across years, plus related holidays. Use listHolidays for the slug.
         """
 
     async def addToDate(self, args: Prv_timeanddate_TimeanddateAddToDateArgs_In, /) -> Prv_timeanddate_TimeanddateAddToDate_Out:
@@ -172765,6 +173097,12 @@ class Prv_wunderground(Protocol):
         pressure, movement and its `stormId` for getStorm.
         """
 
+    async def getStorm(self, stormId: str, /) -> Prv_wunderground_WundergroundStorm_Out:
+        """One active tropical storm or hurricane, by its `stormId` from listActiveStorms — e.g.
+        `getStorm("sh052027")`: its position, winds, pressure and movement, its latest advisory,
+        the track so far and the forecast track.
+        """
+
     async def getAlmanac(self, place: str | Prv_wunderground_WundergroundLatLon_In, options: Prv_wunderground_getAlmanac_options_In, /) -> Prv_wunderground_WundergroundAlmanac_Out:
         """The almanac for a place and calendar day — e.g. `getAlmanac("Chicago", { date: "12-25"
         })` (default today): the average high and low, the record high and low with the years
@@ -175663,6 +176001,7 @@ class BowmarkProviders(Protocol):
     open_library: Prv_open_library
     openai: Prv_openai
     openai_com: Prv_openai_com
+    openalex: Prv_openalex
     openarch: Prv_openarch
     opencorporates: Prv_opencorporates
     openrent: Prv_openrent

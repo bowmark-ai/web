@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 91458526d42c4fddee52d53a93c86b29d9c7bf47d472d8b46b998e83205cc3a9
-// 104 capabilities, 1178 providers, 7423 typed functions, 20 refused.
+// Manifest version: 4ceb316595baad912fc642ef0e6d057eadb1012d75d99b985c3749f0a2614fd8
+// 104 capabilities, 1179 providers, 7436 typed functions, 20 refused.
 // 152,045 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -13481,6 +13481,19 @@ interface AmexSavingsRates {
   rates: AmexSavingsRate[];
 }
 
+interface AmexPrepaidCard {
+  name: string;
+  amountRange: string;
+  minAmount: number | null; // dollars
+  maxAmount: number | null; // dollars
+  imageUrl: string | null;
+  shopUrl: string; // the amexgiftcard.com page where the card is bought
+}
+
+interface AmexPrepaidCards {
+  cards: AmexPrepaidCard[];
+}
+
 interface SearchHelpArticlesArgs {
   query: string;
   limit?: number; // default 10, max 50
@@ -13550,6 +13563,12 @@ interface ListCoverage {
      * rate took effect. Terms the bank lists at 0% are marked available: false.
      */
     getSavingsRates(): Promise<AmexSavingsRates>;
+
+    /**
+     * American Express's prepaid gift cards on offer, no sign-in: each card's name, load range in
+     * dollars, image and the amexgiftcard.com page where it is bought.
+     */
+    listPrepaidCards(): Promise<AmexPrepaidCards>;
 
     /**
      * Searches American Express's Help Center FAQs by title words, no sign-in: returns matching
@@ -22259,8 +22278,10 @@ interface bestbuyStore {
 
     /**
      * Looks up one product by Best Buy's own numeric SKU (the id `search`'s rows carry) and
-     * returns its full detail — the same fields as `search`. Which key serves the call is in this
-     * provider's key note above; your own goes in the `x-bowmark-vendor-key-bestbuy` header.
+     * returns its full detail — the same fields as `search`. With a Best Buy developer key
+     * (`x-bowmark-vendor-key-bestbuy`) it reads the documented Products API; with no key it reads
+     * the SKU's own page data, where the UPC is null and `inStoreAvailability` is not known
+     * (false).
      */
     getProduct(sku: string | number): Promise<bestbuyProduct>;
 
@@ -79968,6 +79989,12 @@ interface huluGuideArticle {
    */
   interface Unit {
     /**
+     * The caller's recently watched Hulu titles: id, type, name, rating and genres per title.
+     * Needs the caller signed in to Hulu.
+     */
+    getWatchHistory(opts?: ConnectionOption): Promise<huluWatchlist>;
+
+    /**
      * The caller's My Stuff / watchlist: saved series and movies, id, type, name, rating and
      * genres per title. Needs the caller signed in to Hulu.
      */
@@ -81235,12 +81262,54 @@ interface IgnVideoList {
   items: IgnVideo[];
 }
 
+interface IgnMapGame {
+  gameSlug: string;
+  gameName: string;
+  mapSlugs: string[];
+}
+
+interface IgnMapList {
+  items: IgnMapGame[];
+}
+
+interface IgnMapChecklist {
+  name: string;
+  slug: string;
+  taskCount: number | null;
+}
+
+interface IgnMap {
+  gameSlug: string;
+  gameName: string;
+  mapSlug: string;
+  name: string;
+  provider: string | null; // "mapgenie" or IGN's own
+  premium: boolean;
+  thumbnailUrl: string | null;
+  url: string;
+  checklists: IgnMapChecklist[];
+}
+
+interface IgnMapArgs {
+  gameSlug: string;
+  mapSlug: string;
+}
+
   /**
    * IGN video game and entertainment coverage: search, game pages with review and community
    * scores, reviews, news, upcoming releases, wiki guides and maps, videos, Playlist lists; the
    * caller's Playlist library, lists and reviews.
    */
   interface Unit {
+    /** Lists the games with an IGN interactive map and each game's map slugs. */
+    listMaps(args: IgnNoArgs): Promise<IgnMapList>;
+
+    /**
+     * Reads one IGN interactive map's details: name, provider, thumbnail and the game's
+     * checklists.
+     */
+    getMap(args: IgnMapArgs): Promise<IgnMap>;
+
     /**
      * Reads an IGN video page: title, description, duration, publish date, related game and
      * stream/thumbnail URLs.
@@ -81319,6 +81388,29 @@ interface ihgRow {
   distanceKm: number | null;
 }
 
+interface ihgHotel {
+  id: string;
+  name: string | null;
+  brandCode: string | null;
+  brandName: string | null;
+  description: string | null;
+  street: string | null;
+  city: string | null;
+  state: string | null;
+  postalCode: string | null;
+  country: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  timeZone: string | null;
+  frontDeskPhone: string | null;
+  email: string | null;
+  checkInTime: string | null;
+  checkOutTime: string | null;
+  roomCount: number | null;
+  status: string | null;
+  imageUrl: string | null;
+}
+
 interface ihgDestination {
   name: string;
   type: string | null;
@@ -81355,6 +81447,18 @@ interface ihgLoyaltyAccount {
      * coordinates, the finder search() needs.
      */
     searchDestinations(args: {query: string}): Promise<ihgDestination[]>;
+
+    /**
+     * Reads one IHG hotel by its mnemonic (the id search() returns): name, brand, address,
+     * coordinates, front-desk phone, check-in/out times, room count and photo.
+     */
+    getHotel(args: {hotel: string}): Promise<ihgHotel>;
+
+    /**
+     * Reads one hotel's live cash-price range and availability status for given dates (hotel,
+     * checkIn, checkOut, adults?), the single-hotel form of search().
+     */
+    getHotelRates(args: {hotel: string, checkIn: string, checkOut: string, adults?: number}): Promise<ihgRow>;
 
     /**
      * Reads the signed-in caller's own IHG One Rewards account: points balance, elite tier, next
@@ -102103,6 +102207,9 @@ interface MerriamWebsterWordFinderResult {
     /** Saves a word to the signed-in caller's 'My Words' list. */
     saveWord(args: MerriamWebsterWordArgs, opts?: ConnectionOption): Promise<MerriamWebsterSaveResult>;
 
+    /** Removes a word from the signed-in caller's 'My Words' list. */
+    unsaveWord(args: MerriamWebsterWordArgs, opts?: ConnectionOption): Promise<MerriamWebsterSaveResult>;
+
     /**
      * Looks a word up in the Merriam-Webster dictionary and returns each entry's headword, part of
      * speech, pronunciations and definitions.
@@ -110667,6 +110774,8 @@ interface NpsFindParksArgs {
 
 interface NpsFindParksResult {
   total: number;
+  pageSize: number; // rows this page returned
+  warnings?: string[]; // present when the page carried fewer rows than exist
   start: number;
   parks: NpsParkSummary[];
 }
@@ -110703,6 +110812,8 @@ interface NpsAlert {
 interface NpsAlerts {
   parkCode: string;
   total: number;
+  pageSize: number; // rows this page returned
+  warnings?: string[]; // present when the page carried fewer rows than exist
   alerts: NpsAlert[];
 }
 
@@ -110740,6 +110851,8 @@ interface NpsCampground {
 
 interface NpsCampgrounds {
   total: number;
+  pageSize: number; // rows this page returned
+  warnings?: string[]; // present when the page carried fewer rows than exist
   start: number;
   campgrounds: NpsCampground[];
 }
@@ -110761,6 +110874,8 @@ interface NpsEvent {
 
 interface NpsEvents {
   total: number;
+  pageSize: number; // rows this page returned
+  warnings?: string[]; // present when the page carried fewer rows than exist
   start: number;
   events: NpsEvent[];
 }
@@ -110781,6 +110896,8 @@ interface NpsThingToDo {
 
 interface NpsThingsToDo {
   total: number;
+  pageSize: number; // rows this page returned
+  warnings?: string[]; // present when the page carried fewer rows than exist
   start: number;
   things: NpsThingToDo[];
 }
@@ -110849,6 +110966,8 @@ interface NpsVisitorCenter {
 
 interface NpsVisitorCenters {
   total: number;
+  pageSize: number; // rows this page returned
+  warnings?: string[]; // present when the page carried fewer rows than exist
   start: number;
   visitorCenters: NpsVisitorCenter[];
 }
@@ -110867,6 +110986,8 @@ interface NpsRoadEvent {
 
 interface NpsRoadEvents {
   total: number;
+  pageSize: number; // rows this page returned
+  warnings?: string[]; // present when the page carried fewer rows than exist
   start: number;
   roadEvents: NpsRoadEvent[];
 }
@@ -110884,6 +111005,8 @@ interface NpsWebcam {
 
 interface NpsWebcams {
   total: number;
+  pageSize: number; // rows this page returned
+  warnings?: string[]; // present when the page carried fewer rows than exist
   start: number;
   webcams: NpsWebcam[];
 }
@@ -110911,12 +111034,16 @@ interface NpsListSearchArgs {
 
 interface NpsNewsReleases {
   total: number;
+  pageSize: number; // rows this page returned
+  warnings?: string[]; // present when the page carried fewer rows than exist
   start: number;
   newsReleases: NpsNewsRelease[];
 }
 
 interface NpsArticles {
   total: number;
+  pageSize: number; // rows this page returned
+  warnings?: string[]; // present when the page carried fewer rows than exist
   start: number;
   articles: NpsArticle[];
 }
@@ -110940,12 +111067,16 @@ interface NpsNamedId {
 
 interface NpsActivities {
   total: number;
+  pageSize: number; // rows this page returned
+  warnings?: string[]; // present when the page carried fewer rows than exist
   start: number;
   activities: NpsNamedId[];
 }
 
 interface NpsTopics {
   total: number;
+  pageSize: number; // rows this page returned
+  warnings?: string[]; // present when the page carried fewer rows than exist
   start: number;
   topics: NpsNamedId[];
 }
@@ -110968,6 +111099,8 @@ interface NpsPlace {
 
 interface NpsPlaces {
   total: number;
+  pageSize: number; // rows this page returned
+  warnings?: string[]; // present when the page carried fewer rows than exist
   start: number;
   places: NpsPlace[];
 }
@@ -110989,6 +111122,8 @@ interface NpsAmenity {
 
 interface NpsAmenities {
   total: number;
+  pageSize: number; // rows this page returned
+  warnings?: string[]; // present when the page carried fewer rows than exist
   start: number;
   amenities: NpsAmenity[];
 }
@@ -111013,6 +111148,8 @@ interface NpsParkingLot {
 
 interface NpsParkingLots {
   total: number;
+  pageSize: number; // rows this page returned
+  warnings?: string[]; // present when the page carried fewer rows than exist
   start: number;
   parkingLots: NpsParkingLot[];
 }
@@ -111039,6 +111176,8 @@ interface NpsTour {
 
 interface NpsTours {
   total: number;
+  pageSize: number; // rows this page returned
+  warnings?: string[]; // present when the page carried fewer rows than exist
   start: number;
   tours: NpsTour[];
 }
@@ -111060,6 +111199,8 @@ interface NpsPassportStampLocation {
 
 interface NpsPassportStampLocations {
   total: number;
+  pageSize: number; // rows this page returned
+  warnings?: string[]; // present when the page carried fewer rows than exist
   start: number;
   stampLocations: NpsPassportStampLocation[];
 }
@@ -111081,6 +111222,8 @@ interface NpsPerson {
 
 interface NpsPeople {
   total: number;
+  pageSize: number; // rows this page returned
+  warnings?: string[]; // present when the page carried fewer rows than exist
   start: number;
   people: NpsPerson[];
 }
@@ -111104,6 +111247,8 @@ interface NpsLessonPlan {
 
 interface NpsLessonPlans {
   total: number;
+  pageSize: number; // rows this page returned
+  warnings?: string[]; // present when the page carried fewer rows than exist
   start: number;
   lessonPlans: NpsLessonPlan[];
 }
@@ -111125,6 +111270,8 @@ interface NpsVideo {
 
 interface NpsVideos {
   total: number;
+  pageSize: number; // rows this page returned
+  warnings?: string[]; // present when the page carried fewer rows than exist
   start: number;
   videos: NpsVideo[];
 }
@@ -114814,6 +114961,89 @@ interface ReadPostArgs {
      * listPosts returns.
      */
     readPost(args: ReadPostArgs): Promise<OpenAiComArticle>;
+  }
+}
+
+declare namespace BowmarkProvider_openalex {
+  // ── OpenAlex — the unit's own declarations, verbatim ──
+interface OpenalexAuthor {
+  name: string;
+  id: string | null; // OpenAlex author id, e.g. "A5001771003"
+  orcid: string | null;
+  institutions: string[];
+}
+
+interface OpenalexWork {
+  id: string; // "W2626778328" — pass to getWork
+  url: string; // https://openalex.org/<id>
+  title: string;
+  doi: string | null; // bare DOI, e.g. "10.48550/arxiv.1706.03762"
+  year: number | null;
+  publicationDate: string | null; // YYYY-MM-DD
+  type: string | null; // "article", "preprint", "book", "dataset" …
+  language: string | null;
+  venue: string | null; // journal / conference / repository name
+  authors: OpenalexAuthor[];
+  citedByCount: number;
+  referencedWorksCount: number | null;
+  isOpenAccess: boolean;
+  oaStatus: string | null; // "gold", "green", "diamond", "closed" …
+  oaUrl: string | null; // best free-to-read link
+  landingPageUrl: string | null;
+  pdfUrl: string | null;
+  arxivUrl: string | null;
+  pmid: string | null;
+  topic: string | null;
+  isRetracted: boolean;
+  abstract: string | null; // rebuilt from OpenAlex's inverted index
+}
+
+interface OpenalexSearchOptions {
+  limit?: number; // 1-200, default 10
+  sort?: "relevance" | "cited" | "newest" | "oldest"; // default "relevance"; "cited" = most cited first
+  fromYear?: number;
+  toYear?: number;
+  openAccessOnly?: boolean;
+  after?: string; // `coverage.nextCursor` from the previous answer, with the same query and options
+}
+
+interface OpenalexSearchResults {
+  query: string;
+  totalResults: number; // OpenAlex's full match count
+  works: OpenalexWork[];
+  coverage: ListCoverage; // pass `coverage.nextCursor` back as `after` for the next page; null at the end. OpenAlex serves only the first 10,000 rows of a search without a key: past that `stopReason` is `source-cap` with no cursor, so narrow the query
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * OpenAlex, the open index of 250M+ scholarly works: search papers by keyword with citation
+   * counts, authors, venue, DOI, abstract and open-access links, or read one work by id or DOI.
+   */
+  interface Unit {
+    /**
+     * Searches OpenAlex's index of scholarly works (papers, books, preprints, datasets) by keyword
+     * across title, abstract and full text. Each work carries title, authors with institutions,
+     * year, venue, DOI, citation count, abstract and open-access link; its `id` goes to getWork.
+     * Filter by `fromYear` / `toYear` / `openAccessOnly`; `sort: "cited"` puts the most-cited
+     * first. One page per call (`limit`, default 10, up to 200); pass `coverage.nextCursor` back
+     * as `after` for the next.
+     */
+    searchWorks(query: string, opts?: OpenalexSearchOptions): Promise<OpenalexSearchResults>;
+
+    /**
+     * Reads one scholarly work from OpenAlex. Takes an OpenAlex work id ("W2626778328"), an
+     * openalex.org url, a DOI ("10.48550/arXiv.1706.03762" or a doi.org url) or "pmid:<n>". Throws
+     * when OpenAlex has no such work.
+     */
+    getWork(id: string): Promise<OpenalexWork>;
   }
 }
 
@@ -127899,6 +128129,30 @@ interface RedfinHomeEstimate {
   warnings: string[];
 }
 
+interface RedfinHomeSchools {
+  id: number;
+  district: string | null;
+  schools: RedfinSchool[];
+  warnings: string[];
+}
+
+interface RedfinSchool {
+  id: number;
+  name: string | null;
+  url: string | null;
+  address: string | null;
+  institutionType: string | null;
+  gradeRanges: string | null; // e.g. 'K-5', '6-8', '9-12'
+  assigned: boolean; // true when Redfin's district assignment serves this home
+  nearby: boolean; // true when listed as nearby rather than assigned
+  distanceMiles: number | null;
+  greatSchoolsRating: number | null; // GreatSchools 1-10; null when not listed
+  parentRating: number | null; // Parent rating 1-5; null when not listed
+  students: number | null;
+  studentToTeacherRatio: number | null;
+  reviewCount: number | null;
+}
+
 interface RedfinHome {
   propertyId: string;
   listingId: string | null;
@@ -128071,6 +128325,13 @@ interface RedfinAgentReview {
      * price, and the comparable sales behind it.
      */
     getHomeEstimate(home: number | string | {id?: number, url?: string}): Promise<RedfinHomeEstimate>;
+
+    /**
+     * The assigned and nearby schools for one home by home id or URL: name, grades, distance,
+     * GreatSchools rating, parent rating, enrollment, student-teacher ratio and the district.
+     * Walk, Transit and Bike scores are not included: they are not in the payload this reads.
+     */
+    getHomeSchools(home: number | string | {id?: number, url?: string}): Promise<RedfinHomeSchools>;
 
     /**
      * One home's details from Redfin by home id (from findPlace or search) or home URL: address,
@@ -140685,12 +140946,12 @@ interface SpectrumAppointmentCancellation {
     listInternetPlans(): Promise<SpectrumInternetPlan[]>;
 
     /**
-     * Every premium channel Spectrum TV sells as an add-on, read off
-     * spectrum.com/cable-tv/premium-channels (Paramount+ with Showtime, HBO Max, Starz & Starz
-     * Encore, Cinemax, The Movie Channel, MGM+) — name and the shows it features. monthlyPrice is
-     * null: the page sends a shopper to the cart for prices. The old /cable-tv/add-ons page
-     * (Sports View, Entertainment Pack +) was retired by Spectrum in November 2026 and now
-     * redirects to the TV landing page.
+     * Every premium channel Spectrum TV sells as an add-on (HBO Max, Paramount+ with Showtime,
+     * Starz & Starz Encore, Cinemax, The Movie Channel, MGM+) — name and what it features, read
+     * off the "Add more entertainment to your TV plan" section of spectrum.com/cable-tv/plans.
+     * monthlyPrice is null: the page sends a shopper to the cart for prices.
+     * spectrum.com/cable-tv/premium-channels redirects to the plans page since December 2026; the
+     * old /cable-tv/add-ons page was retired in November 2026.
      */
     listTvAddOns(): Promise<SpectrumTvAddOn[]>;
 
@@ -153812,6 +154073,57 @@ interface TimeanddateMoonPhases {
   source: string;
 }
 
+interface TimeanddateHolidaysArgs {
+  country: string;
+  year?: number;
+}
+
+interface TimeanddateHolidayRow {
+  date: string;
+  weekday: string;
+  name: string;
+  type: string;
+  appliesTo: string | null;
+  slug: string | null;
+}
+
+interface TimeanddateHolidays {
+  country: string;
+  year: number;
+  holidays: TimeanddateHolidayRow[];
+  source: string;
+}
+
+interface TimeanddateHolidayArgs {
+  country: string;
+  holiday: string;
+}
+
+interface TimeanddateHolidayDate {
+  year: number;
+  date: string;
+  weekday: string;
+  type: string;
+  appliesTo: string | null;
+}
+
+interface TimeanddateHolidayRelated {
+  name: string;
+  slug: string;
+  date: string;
+}
+
+interface TimeanddateHoliday {
+  country: string;
+  slug: string;
+  name: string;
+  summary: string | null;
+  dayOff: string | null;
+  dates: TimeanddateHolidayDate[];
+  related: TimeanddateHolidayRelated[];
+  source: string;
+}
+
 interface TimeanddateWeather {
   place: string;
   path: string;
@@ -153964,6 +154276,20 @@ interface TimeanddateDuration {
      * tonight's phase. Not place-specific.
      */
     getMoonPhases(args: TimeanddateMoonPhasesArgs): Promise<TimeanddateMoonPhases>;
+
+    /**
+     * Holidays and observances in a country for a year — /holidays/<country>/<year> — e.g.
+     * `listHolidays({ country: "Canada", year: 2027 })`: each holiday's date, weekday, name, type
+     * (federal, state, observance) and where it applies, with its slug for getHoliday.
+     */
+    listHolidays(args: TimeanddateHolidaysArgs): Promise<TimeanddateHolidays>;
+
+    /**
+     * One holiday — /holidays/<country>/<holiday-slug> — e.g. `getHoliday({ country: "us",
+     * holiday: "thanksgiving-day" })`: what it is, whether it is a day off, and its dates and
+     * types across years, plus related holidays. Use listHolidays for the slug.
+     */
+    getHoliday(args: TimeanddateHolidayArgs): Promise<TimeanddateHoliday>;
 
     /**
      * Adds or subtracts years, months, weeks, days to a date — the Date Calculator,
@@ -169962,6 +170288,30 @@ interface WundergroundActiveStorms {
   url: string;
 }
 
+interface WundergroundStorm {
+  stormId: string;
+  name: string;
+  category: string | null;
+  maxWindMph: number | null;
+  pressure: string | null;
+  movement: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  updatedAt: string | null;
+  latestAdvisory: { issuedAt: string | null; maxWindMph: number | null; gustsMph: number | null; movement: string | null; minPressure: string | null } | null;
+  track: WundergroundStormTrackPoint[]; // the track so far, oldest first
+  forecastTrack: WundergroundStormTrackPoint[];
+  url: string;
+}
+
+interface WundergroundStormTrackPoint {
+  validAt: string; // ISO 8601 UTC time of the point
+  latitude: number;
+  longitude: number;
+  category: string | null;
+  maxWindMph: number | null;
+}
+
 interface WundergroundVideos {
   playlist: string | null;
   count: number;
@@ -170182,6 +170532,13 @@ interface WundergroundAlerts {
      * movement and its `stormId` for getStorm.
      */
     listActiveStorms(): Promise<WundergroundActiveStorms>;
+
+    /**
+     * One active tropical storm or hurricane, by its `stormId` from listActiveStorms — e.g.
+     * `getStorm("sh052027")`: its position, winds, pressure and movement, its latest advisory, the
+     * track so far and the forecast track.
+     */
+    getStorm(stormId: string): Promise<WundergroundStorm>;
 
     /**
      * The almanac for a place and calendar day — e.g. `getAlmanac("Chicago", { date: "12-25" })`
@@ -651297,6 +651654,7 @@ interface BowmarkProviders {
   open_library: BowmarkProvider_open_library.Unit;
   openai: BowmarkProvider_openai.Unit;
   openai_com: BowmarkProvider_openai_com.Unit;
+  openalex: BowmarkProvider_openalex.Unit;
   openarch: BowmarkProvider_openarch.Unit;
   opencorporates: BowmarkProvider_opencorporates.Unit;
   openrent: BowmarkProvider_openrent.Unit;

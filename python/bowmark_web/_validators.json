@@ -1,5 +1,5 @@
 {
-  "version": "91458526d42c4fddee52d53a93c86b29d9c7bf47d472d8b46b998e83205cc3a9",
+  "version": "4ceb316595baad912fc642ef0e6d057eadb1012d75d99b985c3749f0a2614fd8",
   "units": {
     "address_validation": {
       "defs": {
@@ -17972,6 +17972,7 @@
           }
         ],
         "getSavingsRates": [],
+        "listPrepaidCards": [],
         "searchHelpArticles": [
           {
             "name": "args",
@@ -18102,15 +18103,16 @@
         ]
       },
       "digests": {
-        "listCreditCards": "0d798de663f28311",
-        "getCreditCard": "26b42e68c160274a",
-        "getSavingsRates": "f75b90e74f7db5ab",
-        "searchHelpArticles": "32060c4fc646bcea",
-        "getHelpArticle": "3f2b502977c4804e",
-        "listCards": "a26e66179ea4dca5",
-        "listTransactions": "fcc4c5e623a35c2d",
-        "listOffers": "085dd5b61d132f83",
-        "activateOffer": "7f148d2dee71b390"
+        "listCreditCards": "70d9248a9c97c189",
+        "getCreditCard": "dfab6db7a38811f6",
+        "getSavingsRates": "ec44f65c50f38300",
+        "listPrepaidCards": "3d85aae8ec2b051d",
+        "searchHelpArticles": "669371cf5655b60c",
+        "getHelpArticle": "0c0fcdc1b785884c",
+        "listCards": "ca90f44d4e0f9a1e",
+        "listTransactions": "a10e69e2d1bedff2",
+        "listOffers": "aab5a9932a3595a1",
+        "activateOffer": "a6f0349fb2ccbbdd"
       }
     },
     "providers.amramp": {
@@ -112237,6 +112239,27 @@
     "providers.hulu": {
       "defs": {},
       "functions": {
+        "getWatchHistory": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getWatchlist": [
           {
             "name": "opts",
@@ -112474,6 +112497,7 @@
         ]
       },
       "digests": {
+        "getWatchHistory": "52fc85b639cd4417",
         "getWatchlist": "52fc85b639cd4417",
         "searchTitles": "153ac3caf8fcb07c",
         "getSeries": "52d962142476ea2e",
@@ -113472,6 +113496,25 @@
             }
           ]
         },
+        "IgnMapArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "gameSlug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "mapSlug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "IgnNoArgs": {
           "k": "object",
           "props": []
@@ -113533,6 +113576,26 @@
         }
       },
       "functions": {
+        "listMaps": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnNoArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getMap": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnMapArgs"
+            },
+            "optional": false
+          }
+        ],
         "getVideo": [
           {
             "name": "args",
@@ -113665,19 +113728,21 @@
         ]
       },
       "digests": {
-        "getVideo": "f1079565c58e6132",
-        "listVideos": "4c7c11d5ffd59c50",
-        "getArticle": "1aac00664550d123",
-        "getReview": "1aac00664550d123",
-        "listReviews": "003a57f526ccda1d",
-        "listNews": "003a57f526ccda1d",
-        "listUpcomingReleases": "e6c3f7a897a6d2a9",
-        "getWiki": "9d2c8272f1b646a1",
-        "getWikiPage": "43779bdca32ede44",
-        "search": "4659242ca1ae7f28",
-        "getMovie": "63efac3d4cff6be8",
-        "getTvShow": "63efac3d4cff6be8",
-        "getGame": "63efac3d4cff6be8"
+        "listMaps": "309f3258668339f0",
+        "getMap": "d4baf753b686d115",
+        "getVideo": "078b0ae1c0879843",
+        "listVideos": "3db83b3e8a44e596",
+        "getArticle": "c07fdb1118153956",
+        "getReview": "c07fdb1118153956",
+        "listReviews": "0df57b855a714888",
+        "listNews": "0df57b855a714888",
+        "listUpcomingReleases": "39fd2164430408f1",
+        "getWiki": "84aa7b17ff28c16d",
+        "getWikiPage": "c563ce94f616abe2",
+        "search": "d874bc9018b02bce",
+        "getMovie": "6bffb2433b615210",
+        "getTvShow": "6bffb2433b615210",
+        "getGame": "6bffb2433b615210"
       }
     },
     "providers.ihg": {
@@ -113754,6 +113819,63 @@
             "optional": false
           }
         ],
+        "getHotel": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "hotel",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getHotelRates": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "hotel",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "checkIn",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "checkOut",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "adults",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getLoyaltyAccount": [
           {
             "name": "opts",
@@ -113795,11 +113917,13 @@
         ]
       },
       "digests": {
-        "search": "3cdaf6b92e747621",
-        "searchDestinations": "ef1f587d417d6376",
-        "getLoyaltyAccount": "3845e028ce59330f",
-        "signup": "a3b1b1898f86f0b2",
-        "confirmSignup": "a8052806de37b064"
+        "search": "7f6328b3aa428d5d",
+        "searchDestinations": "4f0cce71f1edc5ad",
+        "getHotel": "41212b5fe4198f9f",
+        "getHotelRates": "fe060bd889c655ed",
+        "getLoyaltyAccount": "8af96c6be77d9e15",
+        "signup": "ffc33e39fefc7bad",
+        "confirmSignup": "e95cac0f33a83155"
       }
     },
     "providers.ikea": {
@@ -146437,6 +146561,35 @@
             "optional": true
           }
         ],
+        "unsaveWord": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MerriamWebsterWordArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "define": [
           {
             "name": "args",
@@ -146600,6 +146753,7 @@
         "listRecentLookups": "ef49e19f9c10d569",
         "listSavedWords": "ef49e19f9c10d569",
         "saveWord": "6f32a18f2590addd",
+        "unsaveWord": "6f32a18f2590addd",
         "define": "76d96391a96752b7",
         "findRhymes": "633a18215e8d393f",
         "findWords": "7e7781170b3a1a66",
@@ -160896,32 +161050,32 @@
         ]
       },
       "digests": {
-        "findParks": "64c3933787fd6725",
-        "getPark": "04e7a27da57255b2",
-        "listAlerts": "bbacef5bf2b8d7c6",
-        "listCampgrounds": "5455ed308ffb10d2",
-        "listEvents": "3d310b604ac0cbce",
-        "listThingsToDo": "931aaa0aee1b8e9f",
-        "getCampground": "5e30e10ccb506440",
-        "getThingToDo": "852a3e7edfccd2ae",
-        "listVisitorCenters": "c648502ec5a83e78",
-        "listRoadEvents": "ed29b9ca2367b0f4",
-        "listWebcams": "afbb9285222ef497",
-        "getPasses": "42c714ae9e584c6e",
-        "listActivities": "6fdbed5408cfaeed",
-        "listTopics": "009ee25006c223fd",
-        "listNewsReleases": "ef202bb02493e7c4",
-        "getNewsRelease": "3828eec166f18465",
-        "listArticles": "951ab5b532df9b81",
-        "getArticle": "3828eec166f18465",
-        "listPlaces": "e8355ad406b83374",
-        "listAmenities": "156c578b2b10dbee",
-        "listParkingLots": "33f7d639823feb88",
-        "listTours": "8a1236c8185f0ccf",
-        "listPassportStampLocations": "8546ddf772ff8966",
-        "listPeople": "b5414b756fad657b",
-        "listLessonPlans": "9967c96c8ec4d994",
-        "listVideos": "378929d67a5433dc"
+        "findParks": "51a208156e0f3393",
+        "getPark": "793dee285eb8c36d",
+        "listAlerts": "386349d7477391c4",
+        "listCampgrounds": "cec87e46d03293c7",
+        "listEvents": "6b4d56a8c637e319",
+        "listThingsToDo": "6a9f2f326ed8511a",
+        "getCampground": "3844c01e17401f2c",
+        "getThingToDo": "90bffe3c0b148df8",
+        "listVisitorCenters": "9775a1ec4e980998",
+        "listRoadEvents": "a1a0343d863f55d7",
+        "listWebcams": "10ae50a25fee0fd8",
+        "getPasses": "0054b9cad62f925a",
+        "listActivities": "a5df06c6a6774481",
+        "listTopics": "494725852a5103ec",
+        "listNewsReleases": "12ba92addcfa4b44",
+        "getNewsRelease": "b9cb8589e0a75f3f",
+        "listArticles": "f5b549b42108afea",
+        "getArticle": "b9cb8589e0a75f3f",
+        "listPlaces": "43aaedac0972e224",
+        "listAmenities": "78deed43d2554e2a",
+        "listParkingLots": "8d33a09264bf57a7",
+        "listTours": "c1a0a8fd8af4dac5",
+        "listPassportStampLocations": "9e36125b61c14276",
+        "listPeople": "eaa4808c95c375f5",
+        "listLessonPlans": "04a75f600f306954",
+        "listVideos": "ee4424e068b6cdad"
       }
     },
     "providers.nuget": {
@@ -166418,6 +166572,107 @@
       "digests": {
         "listPosts": "f08c4a7329687d4e",
         "readPost": "3d7554d4557275e7"
+      }
+    },
+    "providers.openalex": {
+      "defs": {
+        "OpenalexSearchOptions": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "cited"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "oldest"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "fromYear",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "toYear",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "openAccessOnly",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchWorks": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "ref",
+              "name": "OpenalexSearchOptions"
+            },
+            "optional": true
+          }
+        ],
+        "getWork": [
+          {
+            "name": "id",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchWorks": "5cd0e35e0717fd0f",
+        "getWork": "b607de9adb075dd6"
       }
     },
     "providers.openarch": {
@@ -186650,6 +186905,42 @@
             "optional": false
           }
         ],
+        "getHomeSchools": [
+          {
+            "name": "home",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "number"
+                },
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "id",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "url",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getHome": [
           {
             "name": "home",
@@ -187091,17 +187382,18 @@
         ]
       },
       "digests": {
-        "getHomeEstimate": "4419362dc437a1cc",
-        "getHome": "ab5e4e116f332d15",
-        "findPlace": "7a8624f46548f25e",
-        "getAgent": "bf489b39f1ff5a5a",
-        "listOpenHouses": "0a5b2458e284e60a",
-        "getMarketData": "80648a9353c0f923",
-        "searchSold": "ff5c35fa1e0da782",
-        "searchRentals": "fdb1da007e7c7270",
-        "search": "fa708d417350bf05",
-        "signup": "bf0acb7c6496b243",
-        "confirmSignup": "2ef53af2cef3daa3"
+        "getHomeEstimate": "fd8a44373239c228",
+        "getHomeSchools": "425ae7c68e9b8d8f",
+        "getHome": "55de3f0ea7883643",
+        "findPlace": "bc849f9c5acdb820",
+        "getAgent": "b35c7effbee2292d",
+        "listOpenHouses": "28e9ec3f91349c93",
+        "getMarketData": "8243a5ad65241f59",
+        "searchSold": "d957a3aea5d6e49b",
+        "searchRentals": "2339b85319fc82ee",
+        "search": "0e2b0fc83f204720",
+        "signup": "7900e8de2357112d",
+        "confirmSignup": "2ac2799fee737df8"
       }
     },
     "providers.rei": {
@@ -223885,6 +224177,44 @@
             }
           ]
         },
+        "TimeanddateHolidayArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "country",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "holiday",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "TimeanddateHolidaysArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "country",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "TimeanddateHourlyArgs": {
           "k": "object",
           "props": [
@@ -224170,6 +224500,26 @@
             "optional": false
           }
         ],
+        "listHolidays": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddateHolidaysArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getHoliday": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddateHolidayArgs"
+            },
+            "optional": false
+          }
+        ],
         "addToDate": [
           {
             "name": "args",
@@ -224192,21 +224542,23 @@
         ]
       },
       "digests": {
-        "search": "2058e6d7f0fe1f58",
-        "findPlace": "564c82c260b741e0",
-        "getLocalTime": "32ebda938b6e6888",
-        "getTimeZone": "999256fb2843acff",
-        "getSunTimes": "aacaafcebc4cf1fe",
-        "getDstChanges": "7068ea20fbb404db",
-        "getWeather": "d0bea06dd73c4bba",
-        "planMeeting": "24dc4ffde54ed624",
-        "getHourlyForecast": "02cfa15ae372aa4e",
-        "getExtendedForecast": "a10dc81bf7a57791",
-        "getPastWeather": "9848f6e4c8e42954",
-        "getMoonTimes": "38ae248e888fd2ad",
-        "getMoonPhases": "d6aefd73a6a60753",
-        "addToDate": "e84f127b185cca23",
-        "calculateDuration": "e3ff2292604bd017"
+        "search": "e4903b742b653066",
+        "findPlace": "7163e096349cee73",
+        "getLocalTime": "6a091d711fd0a29c",
+        "getTimeZone": "ce5940464d97340a",
+        "getSunTimes": "d3df4427efa559c6",
+        "getDstChanges": "ae3e78c97a849bdd",
+        "getWeather": "7c816c06e18c5a74",
+        "planMeeting": "bf0ef8c5e13d4c9c",
+        "getHourlyForecast": "46ace9f5d76a54f0",
+        "getExtendedForecast": "8bc8c1f35a72be73",
+        "getPastWeather": "41ecc173272e32ab",
+        "getMoonTimes": "07bd117a3591ca05",
+        "getMoonPhases": "76d23e0479f3024e",
+        "listHolidays": "e8440e3dc3420e49",
+        "getHoliday": "b92b3130c541978c",
+        "addToDate": "b64d0f02d42519f5",
+        "calculateDuration": "68ea26040bae0197"
       }
     },
     "providers.titlenine": {
@@ -249232,6 +249584,15 @@
           }
         ],
         "listActiveStorms": [],
+        "getStorm": [
+          {
+            "name": "stormId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
         "getAlmanac": [
           {
             "name": "place",
@@ -249286,31 +249647,32 @@
         ]
       },
       "digests": {
-        "searchLocations": "6ef291b013fe1154",
-        "findNearbyStations": "1b1414b0e986c0c2",
-        "getStationConditions": "d0677c6cb9f4c707",
-        "getStationHistory": "8bbb880a6f835f55",
-        "getStationRecentDays": "8710da9ccbf38701",
-        "getStationHistoryRange": "97c3a889085bff97",
-        "getStationInfo": "36274d62e31b1db1",
-        "getAirportHistory": "a5bb753d0a04d596",
-        "getForecast": "83a7a3fae71ba83b",
-        "getCurrentConditions": "c99162a53d31a05c",
-        "getHourlyForecast": "40f0c3b306a3f752",
-        "getWeatherAlerts": "206464a19989cc8a",
-        "getAirportHistoryRange": "f3beb910488c4e72",
-        "getAirQuality": "3b6485e59a3aa078",
-        "getPrecipitationForecast": "bb33f2b36d5c85ae",
-        "listCat6Articles": "97b8f5eaf13ba8a7",
-        "getCat6Article": "c29f9eb5a6ad552f",
-        "listVideos": "d7d55ec50c5ea34a",
-        "listMaps": "302d14c4747c2349",
-        "getMap": "f946c6d6feb5f918",
-        "getRadarMap": "e04f14ae345aae24",
-        "listActiveStorms": "7b96e096e8da9541",
-        "getAlmanac": "dd7ec6c8c5d38d7d",
-        "signup": "f2b8644ae8b99285",
-        "confirmSignup": "297f7182214af761"
+        "searchLocations": "c20be2f21d523c8f",
+        "findNearbyStations": "df4ac389741d4a94",
+        "getStationConditions": "c70c8dc78abc88f8",
+        "getStationHistory": "fa067d83b893c5a2",
+        "getStationRecentDays": "a5f0f8b1310142c6",
+        "getStationHistoryRange": "aad4dab23dcb78ae",
+        "getStationInfo": "29eec245aeb27bd7",
+        "getAirportHistory": "0b45a899d83892a0",
+        "getForecast": "7ea8440ed906cc5c",
+        "getCurrentConditions": "a4d953036f9ea0ff",
+        "getHourlyForecast": "dd5fa833f8b6a535",
+        "getWeatherAlerts": "e20738a6c9a8b674",
+        "getAirportHistoryRange": "126b967cdff990e8",
+        "getAirQuality": "1b5cedf93b27b81d",
+        "getPrecipitationForecast": "aac17a842f038f2d",
+        "listCat6Articles": "edfcc2c31091a34d",
+        "getCat6Article": "de088818cc2b46b5",
+        "listVideos": "b2c12e628ad33eea",
+        "listMaps": "0f03d4f7c46997ca",
+        "getMap": "bce6ed42b98d7a83",
+        "getRadarMap": "fbd7d0f6f23bc1df",
+        "listActiveStorms": "3d3f06144ed0d6a0",
+        "getStorm": "8c7b863e8d9e8711",
+        "getAlmanac": "2c5b5a4f6b65a9a1",
+        "signup": "dddfc289592ca1cc",
+        "confirmSignup": "a28bd3bbdd6c0432"
       }
     },
     "providers.x": {
