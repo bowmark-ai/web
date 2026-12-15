@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 114843cfc72adb660037decdc39f179f285dce55f257fdcd2d8fa92b6cf9a076
-# 104 capabilities, 1178 providers, 7392 typed functions, 20 refused.
+# Manifest version: 6dcbce2e34af453d93c511501261ea90f3bd2a92a589758fa02baa275a28e14e
+# 104 capabilities, 1178 providers, 7393 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -65563,6 +65563,24 @@ class Prv_marketwatch_StockProfile_Out(TypedDict):
     exchange: str | None
     keyData: Mapping[str, str]
     performance: Mapping[str, float]
+
+class Prv_marketwatch_FinancialsArgs_In(TypedDict):
+    symbol: str
+    statement: NotRequired[Literal["income"] | Literal["balance-sheet"] | Literal["cash-flow"]]
+
+class Prv_marketwatch_Financials_Out(TypedDict):
+    symbol: str
+    statement: Literal["income"] | Literal["balance-sheet"] | Literal["cash-flow"]
+    tables: list[Prv_marketwatch_FinancialTable_Out]
+
+class Prv_marketwatch_FinancialTable_Out(TypedDict):
+    title: str
+    years: list[str]
+    rows: list[Prv_marketwatch_FinancialTable_Out_rows_item_Out]
+
+class Prv_marketwatch_FinancialTable_Out_rows_item_Out(TypedDict):
+    item: str
+    values: list[str | None]
 
 class Prv_marketwatch_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -150157,6 +150175,11 @@ class Prv_marketwatch(Protocol):
     async def getStockProfile(self, args: Prv_marketwatch_SymbolArgs_In, /) -> Prv_marketwatch_StockProfile_Out:
         """Gets a stock's quote-page overview: name, exchange, Key Data (market cap, P/E, EPS,
         yield, ranges) and period performance.
+        """
+
+    async def getFinancials(self, args: Prv_marketwatch_FinancialsArgs_In, /) -> Prv_marketwatch_Financials_Out:
+        """Gets a stock's annual income statement, balance sheet or cash flow as printed on its
+        Financials tab, by fiscal year.
         """
 
     async def signup(self, args: Any, /) -> Prv_marketwatch_signup_return_u0_Out | Prv_marketwatch_signup_return_u1_Out | Prv_marketwatch_signup_return_u2_Out | Prv_marketwatch_signup_return_u3_Out:

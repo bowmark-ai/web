@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 114843cfc72adb660037decdc39f179f285dce55f257fdcd2d8fa92b6cf9a076
-// 104 capabilities, 1178 providers, 7420 typed functions, 20 refused.
+// Manifest version: 6dcbce2e34af453d93c511501261ea90f3bd2a92a589758fa02baa275a28e14e
+// 104 capabilities, 1178 providers, 7421 typed functions, 20 refused.
 // 151,894 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -99630,6 +99630,23 @@ interface StockProfile {
   performance: Record<string, number>;
 }
 
+interface FinancialsArgs {
+  symbol: string; // A US stock ticker.
+  statement?: "income" | "balance-sheet" | "cash-flow"; // Which statement; default income.
+}
+
+interface FinancialTable {
+  title: string;
+  years: string[];
+  rows: { item: string; values: (string | null)[] }[];
+}
+
+interface Financials {
+  symbol: string;
+  statement: "income" | "balance-sheet" | "cash-flow";
+  tables: FinancialTable[];
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -99700,6 +99717,12 @@ interface ListCoverage {
      * ranges) and period performance.
      */
     getStockProfile(args: SymbolArgs): Promise<StockProfile>;
+
+    /**
+     * Gets a stock's annual income statement, balance sheet or cash flow as printed on its
+     * Financials tab, by fiscal year.
+     */
+    getFinancials(args: FinancialsArgs): Promise<Financials>;
 
     /**
      * Makes a NEW MarketWatch account with the person's own email and password, in a session.

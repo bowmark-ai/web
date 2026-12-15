@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 114843cfc72adb660037decdc39f179f285dce55f257fdcd2d8fa92b6cf9a076
-// 7392 checked, 20 unchecked.
+// Manifest version: 6dcbce2e34af453d93c511501261ea90f3bd2a92a589758fa02baa275a28e14e
+// 7393 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "114843cfc72adb660037decdc39f179f285dce55f257fdcd2d8fa92b6cf9a076",
+  "version": "6dcbce2e34af453d93c511501261ea90f3bd2a92a589758fa02baa275a28e14e",
   "units": {
     "address_validation": {
       "defs": {
@@ -143625,6 +143625,39 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.marketwatch": {
       "defs": {
+        "FinancialsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "symbol",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "statement",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "income"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "balance-sheet"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "cash-flow"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
         "GetArticleArgs": {
           "k": "object",
           "props": [
@@ -143850,6 +143883,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getFinancials": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FinancialsArgs"
+            },
+            "optional": false
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -143870,19 +143913,20 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listSections": "98f163c954c6fd3e",
-        "listArticles": "c732c8c14e15e3a1",
-        "getArticle": "3b815df714867e64",
-        "listHeadlines": "9b62a819f45266bc",
-        "getQuote": "d73cb40ca2bdcf48",
-        "listQuotes": "d6b2db95230d38b9",
-        "listMarketIndices": "b74e5e5b63c98834",
-        "searchArticles": "633e877e77ec54fb",
-        "listMovers": "c99a3bbd3d1964dd",
-        "listSymbolNews": "aa4d64fdccb9d639",
-        "getStockProfile": "2833c6c25a7d41a4",
-        "signup": "93ee068a740ef508",
-        "confirmSignup": "4df2ed475a30617d"
+        "listSections": "d4e501af7e820b13",
+        "listArticles": "3bd6ab5c5574cc8f",
+        "getArticle": "5690f0018da6ed26",
+        "listHeadlines": "6599f688605f5a73",
+        "getQuote": "41f6d69c792bbd90",
+        "listQuotes": "ceed0e329ee962c6",
+        "listMarketIndices": "4773d1a7a3f0fc14",
+        "searchArticles": "daa4428aaa9f43c7",
+        "listMovers": "90f504785875b2db",
+        "listSymbolNews": "04887e92d7bdf4ff",
+        "getStockProfile": "50a910d22d007b83",
+        "getFinancials": "309452e61bb48d02",
+        "signup": "ec40d9aad03c1a95",
+        "confirmSignup": "d9c4e81bdd34696a"
       }
     },
     "providers.marks": {

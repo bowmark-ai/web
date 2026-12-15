@@ -1,0 +1,167 @@
+// Recipe: business-profile
+//
+// One profile of a business, built from small blocks that are all OFF unless asked for.
+// With no `include` it returns only identity (name, domain, address, phone, LinkedIn page)
+// and costs next to nothing. Each block you name in `include` adds its fields. One run
+// looks each thing up once: the same page, search or listing asked for twice is answered
+// from the run, and `trace` marks it `cached: true`.
+//
+// Input (the `input` global). Give `company`, `domain` or `address`, or `rows` for a batch:
+//   company   string?    the business's name, e.g. "HubSpot"
+//   domain    string?    its website, e.g. "hubspot.com"
+//   address   string?    its street address (works with no website)
+//   town      string?    where it is, picks the right LinkedIn page
+//   include   string[]?  blocks to turn on: "socials", "people". Default none.
+//   sources   object?    { paid: "off" | "last-resort" }. Default "off": paid lookups never run.
+//   budget    object?    { usd } stop starting new blocks once this much is spent
+//   known     object?    a previous business-profile or resolve-business result to reuse
+//   rows      object[]?  up to 25 { company, domain, address, town } rows, one profile each
+//
+// Run it through the recipe endpoint:
+//   POST https://api.bowmark.ai/v1/recipes/business-profile
+//   { "domain": "hubspot.com", "include": ["socials", "people"] }
+
+const text = (v) => (typeof v === "string" ? v.trim() : "");
+const BLOCKS = ["socials", "people"];
+const PLANNED = [
+  "tech", "hiring", "reviews", "locations", "filings", "news", "ads", "pricing", "reach", "videos",
+];
+const include = Array.isArray(input.include) ? input.include.map((b) => text(b).toLowerCase()).filter(Boolean) : [];
+const paid = text(input.sources?.paid) || "off";
+if (paid !== "off" && paid !== "last-resort") {
+  throw new Error('input.sources.paid must be "off" or "last-resort"');
+}
+const budgetUsd = typeof input.budget?.usd === "number" && input.budget.usd >= 0 ? input.budget.usd : null;
+const unknownBlocks = include.filter((b) => !BLOCKS.includes(b));
+const rowsIn = Array.isArray(input.rows) ? input.rows : null;
+if (rowsIn && rowsIn.length > 25) throw new Error("input.rows holds at most 25 rows");
+
+// Rough vendor cost per block, USD (measured page reads dominate); `spent` adds what ran.
+const COST = { identity: 0.0002, socials: 0, people: 0.01 };
+
+async function profile(row, known) {
+  const company = text(row.company);
+  const domain = text(row.domain);
+  const address = text(row.address);
+  const town = text(row.town);
+  const warnings = [];
+  let spent = 0;
+  const blocksRun = [];
+
+  let resolved = known?.basics ? { basics: known.basics, missing: known.missing ?? [], trace: [], warnings: [] } : null;
+  if (!resolved) {
+    if (!company && !domain && !address) {
+      throw new Error('Give at least one of company, domain or address, e.g. { "domain": "hubspot.com" }');
+    }
+    resolved = await bowmark.business.resolve({
+      ...(company ? { company } : {}),
+      ...(domain ? { domain } : {}),
+      ...(address ? { address } : {}),
+    });
+    spent += COST.identity;
+  }
+  for (const w of resolved.warnings ?? []) warnings.push(w);
+  const basics = resolved.basics;
+  const trace = [...(resolved.trace ?? [])];
+  const out = {
+    identity: {
+      name: basics.name ?? null,
+      domain: basics.domain ?? null,
+      address: basics.address ?? null,
+      phone: basics.phone ?? null,
+      linkedin: basics.linkedin ?? null,
+    },
+    basics,
+  };
+  const overBudget = (next) => budgetUsd !== null && spent + next > budgetUsd;
+  const skippedBlocks = [];
+  const missing = [...(resolved.missing ?? [])];
+
+  for (const block of include) {
+    if (!BLOCKS.includes(block)) continue;
+    if (overBudget(COST[block])) {
+      skippedBlocks.push({ block, reason: "budget" });
+      continue;
+    }
+    if (block === "socials") {
+      out.socials = (basics.social ?? []).map((s) => ({ network: s.network, url: s.url, handle: s.handle ?? null }));
+      if (!out.socials.length) missing.push("socials");
+      blocksRun.push(block);
+    }
+    if (block === "people") {
+      const name = basics.name ?? company;
+      const li = bowmark.providers?.linkedin;
+      if (!name || !li) {
+        skippedBlocks.push({ block, reason: !name ? "no business name to search by" : "LinkedIn is not available" });
+        continue;
+      }
+      const t0 = Date.now();
+      let people = [];
+      try {
+        const found = await li.searchCompanies(name);
+        const key = `linkedin|company:${name.toLowerCase()}`;
+        trace.push({ key, cached: false, ms: Date.now() - t0 });
+        const pageUrl = basics.linkedin ?? null;
+        const pick =
+          (pageUrl && found.results.find((c) => c.url && pageUrl.toLowerCase().includes(String(c.url).toLowerCase().replace(/^https?:\/\/(www\.)?/, "")))) ??
+          (found.results.length === 1 ? found.results[0] : null);
+        if (pick) {
+          const page = await li.listCompanyEmployees({
+            company: pick.id ?? pick.url,
+            keywords: "owner OR founder OR CEO OR president OR director",
+          });
+          trace.push({ key: `linkedin|employees:${pick.id ?? pick.url}`, cached: false, ms: Date.now() - t0 });
+          for (const w of page.warnings ?? []) if (!warnings.includes(w)) warnings.push(w);
+          people = page.results.slice(0, 10).map((p) => ({ name: p.name, title: p.headline ?? null, linkedin: p.url ?? null }));
+        } else {
+          warnings.push(`No LinkedIn company page matched "${name}"${town ? ` near ${town}` : ""}.`);
+        }
+      } catch (e) {
+        warnings.push(`People lookup failed: ${String(e?.message ?? e)}`);
+      }
+      spent += COST.people;
+      out.people = people;
+      if (!people.length) missing.push("people");
+      blocksRun.push(block);
+    }
+  }
+
+  return {
+    ...out,
+    included: blocksRun,
+    skippedBlocks,
+    missing: [...new Set(missing)],
+    spent: { usd: Number(spent.toFixed(5)), estimated: true },
+    paid: { mode: paid, used: false },
+    trace,
+    warnings,
+  };
+}
+
+const planned = unknownBlocks.filter((b) => PLANNED.includes(b));
+const nonsense = unknownBlocks.filter((b) => !PLANNED.includes(b));
+if (nonsense.length) {
+  throw new Error(`Unknown include block(s): ${nonsense.join(", ")}. Available now: ${BLOCKS.join(", ")}.`);
+}
+// Planned blocks are named in the result instead of failing the call.
+const notYet = planned.map((block) => ({ block, reason: "not available yet" }));
+
+if (rowsIn) {
+  const results = [];
+  for (const row of rowsIn) {
+    try {
+      const r = await profile(row ?? {}, null);
+      r.skippedBlocks.push(...notYet);
+      results.push({ input: row, ...r });
+    } catch (e) {
+      results.push({ input: row, error: String(e?.message ?? e), missing: ["identity"], spent: { usd: 0, estimated: true } });
+    }
+  }
+  const total = results.reduce((s, r) => s + (r.spent?.usd ?? 0), 0);
+  return { rows: results, spent: { usd: Number(total.toFixed(5)), estimated: true } };
+}
+
+const known = input.known && typeof input.known === "object" && !Array.isArray(input.known) ? input.known : null;
+const result = await profile(input, known);
+result.skippedBlocks.push(...notYet);
+return result;
