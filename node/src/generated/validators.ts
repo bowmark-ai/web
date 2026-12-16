@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 9e7b743847deac1143e0808586fd4cacb943ff02a351292ca42954d6de2276fc
-// 7492 checked, 20 unchecked.
+// Manifest version: 92ac4b260f1e5f3357b57c6465198416b534a374ee3b4c4ef62ce9de647adc6b
+// 7502 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "9e7b743847deac1143e0808586fd4cacb943ff02a351292ca42954d6de2276fc",
+  "version": "92ac4b260f1e5f3357b57c6465198416b534a374ee3b4c4ef62ce9de647adc6b",
   "units": {
     "address_validation": {
       "defs": {
@@ -75374,6 +75374,25 @@ export const VALIDATORS: ValidatorTable = {
         "flightStatus": "ee4e0acdaae58925"
       }
     },
+    "providers.envio_dev": {
+      "defs": {},
+      "functions": {
+        "getDocPage": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listDocPages": []
+      },
+      "digests": {
+        "getDocPage": "4c44703f831e1fba",
+        "listDocPages": "4f27326cf6ae4c0b"
+      }
+    },
     "providers.epic_fhir": {
       "defs": {
         "GetCapabilityStatementArgs": {
@@ -86129,6 +86148,163 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             },
             {
+              "name": "source",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "processed"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "efile"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "fileNumbers",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "number"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListFilingsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "since",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "hours",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "until",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "formTypes",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "committeeType",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "party",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "state",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "committeeIds",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
               "name": "limit",
               "schema": {
                 "k": "number"
@@ -86186,6 +86362,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listFilings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListFilingsArgs"
+            },
+            "optional": false
+          }
+        ],
         "listDisbursements": [
           {
             "name": "args",
@@ -86198,11 +86384,12 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listCandidates": "e9a80c4595c63b52",
-        "getCandidate": "5201526e5cef2e83",
-        "listCommittees": "344506ee0c5d4349",
-        "getCommitteeFinancials": "6ef75e405176394d",
-        "listDisbursements": "07469d8d97e12612"
+        "listCandidates": "f2c5c8c8ae357dd6",
+        "getCandidate": "8f828cf12a8ee889",
+        "listCommittees": "8d060ce27224cdac",
+        "getCommitteeFinancials": "87a89ae23545754b",
+        "listFilings": "49d0d964f6bf1844",
+        "listDisbursements": "39e787f36089f183"
       }
     },
     "providers.fedex": {
@@ -100604,6 +100791,43 @@ export const VALIDATORS: ValidatorTable = {
         "searchResults": "1bc4f3b3352a1ba8"
       }
     },
+    "providers.goldsky": {
+      "defs": {},
+      "functions": {
+        "getDoc": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listDocPages": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "searchDocs": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getDoc": "7c342c80382a7d13",
+        "listDocPages": "b2277af5a9cc99e3",
+        "searchDocs": "82be58f9edd06418"
+      }
+    },
     "providers.golf_com": {
       "defs": {},
       "functions": {
@@ -111853,6 +112077,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -112435,6 +112666,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -112486,6 +112724,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -112503,6 +112748,13 @@ export const VALIDATORS: ValidatorTable = {
               "name": "limit",
               "schema": {
                 "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
               },
               "optional": true
             }
@@ -112641,6 +112893,13 @@ export const VALIDATORS: ValidatorTable = {
                   "name": "limit",
                   "schema": {
                     "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
                   },
                   "optional": true
                 }
@@ -113279,49 +113538,49 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listTrendingModels": "411d5f213ba633c5",
-        "searchModels": "be5d97e16adc6a6d",
-        "getModel": "c28f581a2337dc93",
-        "searchDatasets": "9d51d9f74facd929",
-        "listTrendingDatasets": "4043a92a4aae0984",
-        "getDataset": "d756a42e5b621c41",
-        "listDatasetSplits": "20ce7839a3509881",
-        "previewDatasetRows": "e9559475842e2ed4",
-        "searchDatasetRows": "212bb738de5e1675",
-        "searchSpaces": "5f5d342da4de70a9",
-        "listTrendingSpaces": "d7372b02ceeb9c04",
-        "getSpace": "a6f16c15ba9dc71f",
-        "quickSearch": "9f0aba8a6d638d76",
-        "listTasks": "4dde5b0f17fb8aa1",
-        "listRepoFiles": "0a6372fd3682c8db",
-        "getRepoFile": "2c2d39fdc373c1d2",
-        "listRepoCommits": "3271b6408143ee56",
-        "listDiscussions": "44ffe35b6ed6e31c",
-        "getDiscussion": "841cddf95e21dbae",
-        "getUser": "28faacb972363ca1",
-        "getOrganization": "28faacb972363ca1",
-        "listRepoLikers": "aaccc003f78e821a",
-        "listOrganizationMembers": "7aa490a837412648",
-        "listUserFollowers": "7aa490a837412648",
-        "listUserFollowing": "7aa490a837412648",
-        "searchCollections": "b5a571e8ebcdcb0e",
-        "getCollection": "ac5067e7aac63f94",
-        "listUserActivity": "dee6fc0413259f24",
-        "listDailyPapers": "6b99014ad1a7204f",
-        "searchPapers": "cf8232f0b6694f65",
-        "getPaper": "124d657fa766f265",
-        "listPosts": "059fb08405cca1f2",
-        "runSpace": "b6c6b8ce372da3fb",
-        "listBlogPosts": "b9fe982af2404778",
-        "getMyAccount": "0350d7daeb784979",
-        "listNotifications": "666e7a2ab43cb739",
-        "likeRepo": "8f9e1f74be08b358",
-        "unlikeRepo": "8f9e1f74be08b358",
-        "createCollection": "6634fde795e21687",
-        "addToCollection": "df2eb193848fd68b",
-        "deleteCollection": "399f2f0e4535ea5d",
-        "createRepo": "dd315dbcb629971e",
-        "deleteRepo": "d1891fe131dbb095"
+        "listTrendingModels": "c031798c91ad451f",
+        "searchModels": "ba218d20dc72dd68",
+        "getModel": "1e4f4a3397007d16",
+        "searchDatasets": "ece68ca5f17422c8",
+        "listTrendingDatasets": "18b2106a21462a14",
+        "getDataset": "a9bddc08d74d9766",
+        "listDatasetSplits": "6f4ac75906a42d52",
+        "previewDatasetRows": "a38ae1f8bc56a1e7",
+        "searchDatasetRows": "5669ec7f15f7bf12",
+        "searchSpaces": "a053c9ab3b01b59a",
+        "listTrendingSpaces": "1835c806e15e46d5",
+        "getSpace": "488b93ba39bfc7a4",
+        "quickSearch": "98c33b55f2d88fdc",
+        "listTasks": "8cc7857f319c063e",
+        "listRepoFiles": "ddff8b22f562c4c6",
+        "getRepoFile": "09863e02ec046f07",
+        "listRepoCommits": "13d8f93c4400c570",
+        "listDiscussions": "8bdb74547849da72",
+        "getDiscussion": "d63a6e997d4b76ff",
+        "getUser": "7945d252b6bd0d7e",
+        "getOrganization": "7945d252b6bd0d7e",
+        "listRepoLikers": "851cd4c3d0316b74",
+        "listOrganizationMembers": "a8803ae62b5499c7",
+        "listUserFollowers": "a8803ae62b5499c7",
+        "listUserFollowing": "a8803ae62b5499c7",
+        "searchCollections": "88d0822bdab9c242",
+        "getCollection": "bf903b60b23feed1",
+        "listUserActivity": "9dcfa412ab162101",
+        "listDailyPapers": "5b2fe1a8385c95a6",
+        "searchPapers": "1d864a9a1c91a8aa",
+        "getPaper": "79a581eff1b0e3f7",
+        "listPosts": "b26471ca68202af1",
+        "runSpace": "742bc9486c186065",
+        "listBlogPosts": "96519d6872ae09c6",
+        "getMyAccount": "e8e99447132a2a49",
+        "listNotifications": "3b8c7b42510e7d58",
+        "likeRepo": "80950e358aac2e0f",
+        "unlikeRepo": "80950e358aac2e0f",
+        "createCollection": "7e408b0333ec4ed3",
+        "addToCollection": "fb6e31362c746cb1",
+        "deleteCollection": "2a0e11b6a7e25802",
+        "createRepo": "d26b776d2900976c",
+        "deleteRepo": "1187851bf4edb272"
       }
     },
     "providers.hulu": {
@@ -114684,6 +114943,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getPlaylistList": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnNoArgs"
+            },
+            "optional": false
+          }
+        ],
         "getVideo": [
           {
             "name": "args",
@@ -114816,21 +115085,22 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listMaps": "309f3258668339f0",
-        "getMap": "d4baf753b686d115",
-        "getVideo": "078b0ae1c0879843",
-        "listVideos": "3db83b3e8a44e596",
-        "getArticle": "c07fdb1118153956",
-        "getReview": "c07fdb1118153956",
-        "listReviews": "0df57b855a714888",
-        "listNews": "0df57b855a714888",
-        "listUpcomingReleases": "39fd2164430408f1",
-        "getWiki": "84aa7b17ff28c16d",
-        "getWikiPage": "c563ce94f616abe2",
-        "search": "d874bc9018b02bce",
-        "getMovie": "6bffb2433b615210",
-        "getTvShow": "6bffb2433b615210",
-        "getGame": "6bffb2433b615210"
+        "listMaps": "2188045dc87ae045",
+        "getMap": "ba3d32203b3824e2",
+        "getPlaylistList": "ec5a48f100868e80",
+        "getVideo": "80c72cf7777be17a",
+        "listVideos": "ae1684d379f69e76",
+        "getArticle": "6c267b8df9290947",
+        "getReview": "6c267b8df9290947",
+        "listReviews": "e3ffc0fc7b24f78e",
+        "listNews": "e3ffc0fc7b24f78e",
+        "listUpcomingReleases": "866661d9e3557344",
+        "getWiki": "8019203f649cfff3",
+        "getWikiPage": "e30fc678f8b191d4",
+        "search": "c57a7eb1970327c4",
+        "getMovie": "ef10df3308d08612",
+        "getTvShow": "ef10df3308d08612",
+        "getGame": "ef10df3308d08612"
       }
     },
     "providers.ihg": {
@@ -114907,6 +115177,7 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listBrands": [],
         "getHotel": [
           {
             "name": "args",
@@ -115005,13 +115276,14 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "7f6328b3aa428d5d",
-        "searchDestinations": "4f0cce71f1edc5ad",
-        "getHotel": "41212b5fe4198f9f",
-        "getHotelRates": "fe060bd889c655ed",
-        "getLoyaltyAccount": "8af96c6be77d9e15",
-        "signup": "ffc33e39fefc7bad",
-        "confirmSignup": "e95cac0f33a83155"
+        "search": "79350dbdad8c4554",
+        "searchDestinations": "f702774770c036ba",
+        "listBrands": "f6ba49f114de3b7b",
+        "getHotel": "d4b1f6c884a7b194",
+        "getHotelRates": "1f3374d44f73b2e7",
+        "getLoyaltyAccount": "389f2fd8d8539d6b",
+        "signup": "2a270a31617b98da",
+        "confirmSignup": "47338c4a1e340048"
       }
     },
     "providers.ikea": {
@@ -131525,14 +131797,45 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": true
           }
+        ],
+        "getProductReviews": [
+          {
+            "name": "product",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "limit",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          },
+          {
+            "name": "offset",
+            "schema": {
+              "k": "number"
+            },
+            "optional": true
+          },
+          {
+            "name": "after",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "search": "23ff4f001c43a7c0",
-        "getProduct": "72b6e29c3823eff8",
-        "listCategories": "27f02406136ef14e",
-        "listDeals": "d9b11ca1ebfe16e5",
-        "findStores": "631370604e8726ef"
+        "search": "4fae56dbe9bd614b",
+        "getProduct": "1e8e605074581435",
+        "listCategories": "6cf65e471dac6e37",
+        "listDeals": "9e26d11f9a68e635",
+        "findStores": "808974adac1d0b3a",
+        "getProductReviews": "eaa82fe017916c1b"
       }
     },
     "providers.kompan": {
@@ -224715,6 +225018,50 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "listOrders": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "cursor",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "search": [
           {
             "name": "args",
@@ -224788,14 +225135,15 @@ export const VALIDATORS: ValidatorTable = {
         "listClassifications": []
       },
       "digests": {
-        "search": "cd000d7a83a6f1ed",
-        "searchAttractions": "38df5c2cb592aafb",
-        "searchVenues": "2f5248f5a43b9c7b",
-        "getAttraction": "303bf2f2324c493a",
-        "listAttractionReviews": "d9f6dec9be394452",
-        "listPopularEvents": "d59251ebf8d816f5",
-        "getVenue": "f1c4e6957248d2fd",
-        "listClassifications": "abf71f4cbaa37064"
+        "listOrders": "420c1223dfe90bd3",
+        "search": "99c70a34b7e03428",
+        "searchAttractions": "e2f4e1d7aa6c66b9",
+        "searchVenues": "e23131f1ebf6a4fe",
+        "getAttraction": "2de1760b1bd5d47a",
+        "listAttractionReviews": "5f1bd40f9358511d",
+        "listPopularEvents": "94c7d81a99bc6e70",
+        "getVenue": "cf242ed6ff389dc2",
+        "listClassifications": "4dac70c86b30d2ae"
       }
     },
     "providers.ticketmaster_mx": {

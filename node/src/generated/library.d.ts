@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 9e7b743847deac1143e0808586fd4cacb943ff02a351292ca42954d6de2276fc
-// 104 capabilities, 1194 providers, 7520 typed functions, 20 refused.
+// Manifest version: 92ac4b260f1e5f3357b57c6465198416b534a374ee3b4c4ef62ce9de647adc6b
+// 104 capabilities, 1196 providers, 7530 typed functions, 20 refused.
 // 153,055 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -54953,6 +54953,42 @@ interface emiratesFlightStatusQuery {
   }
 }
 
+declare namespace BowmarkProvider_envio_dev {
+  // ── Envio Docs — the unit's own declarations, verbatim ──
+interface envio_devDoc {
+  url: string;
+  title: string | null;
+  description: string | null;
+  body: string; // the page as markdown
+}
+
+interface envio_devDocLink {
+  title: string;
+  url: string;
+  description: string | null;
+}
+
+  /**
+   * Reads Envio's (envio.dev) own documentation — HyperIndex, HyperSync, HyperRPC, Envio Cloud —
+   * as clean markdown: list every docs page, or read one by URL.
+   */
+  interface Unit {
+    /**
+     * Reads one Envio docs page by URL or path (e.g. "/docs/HyperSync/overview" or the full
+     * https://docs.envio.dev/... url) and returns its title, description and body as clean
+     * markdown — the site's own .md source. THROWS if the page does not exist (404) or names
+     * another host.
+     */
+    getDocPage(url: string): Promise<envio_devDoc>;
+
+    /**
+     * Lists every page of Envio's documentation (HyperIndex, HyperSync, HyperRPC, Envio Cloud) —
+     * title, its own .md url and a one-line description — parsed from docs.envio.dev/llms.txt.
+     */
+    listDocPages(): Promise<envio_devDocLink[]>;
+  }
+}
+
 declare namespace BowmarkProvider_epic_fhir {
   // ── Epic on FHIR — the unit's own declarations, verbatim ──
 interface GetCapabilityStatementArgs {
@@ -61457,6 +61493,8 @@ interface ListDisbursementsArgs {
   since?: string; // YYYY-MM-DD; with no since/until, the current two-year cycle
   until?: string;
   minAmount?: number;
+  source?: "processed" | "efile"; // "processed" (default, the FEC's coded tables, days behind) or "efile" (lines as filed, minutes old; needs committeeIds)
+  fileNumbers?: number[]; // with source "efile": only lines from these filings (listFilings fileNumber)
   limit?: number; // 1-1000, default 100
   after?: string; // coverage.nextCursor of an earlier listDisbursements answer with the same filters
 }
@@ -61471,6 +61509,7 @@ interface FecDisbursement {
   purposeCategory: string | null;
   amount: number;
   date: string | null;
+  fileNumber: number | null; // the filing this line is in
   pdfUrl: string | null;
 }
 
@@ -61478,6 +61517,60 @@ interface ListDisbursementsResult {
   disbursements: FecDisbursement[]; // newest first
   totalRows: number; // FEC's own count of matches
   coverage: ListCoverage; // how much of the match this answer is; available is null when FEC only estimates the count
+  warnings: string[];
+}
+
+interface ListFilingsArgs {
+  since?: string; // ISO 8601 time (or YYYY-MM-DD); default 24 hours ago
+  hours?: number; // instead of since: the last N hours
+  until?: string; // ISO 8601 time; default now
+  formTypes?: string | string[]; // form families: "F1" new committee, "F3"/"F3X"/"F3P" reports, "F24"/"F5" independent expenditures, "F6" 48-hour contribution notices, "F99"
+  committeeType?: string | string[]; // H, S, P, N/Q PAC, O Super PAC, V/W hybrid, X/Y party
+  party?: string | string[]; // "DEM", "REP", ...; most PACs carry no party and are left out by this filter
+  state?: string | string[];
+  committeeIds?: string | string[]; // up to 50
+  limit?: number; // 1-500, default 100
+  after?: string; // coverage.nextCursor of an earlier answer with the same filters; keeps its window
+}
+
+interface FecFiling {
+  fileNumber: number;
+  committeeId: string;
+  committeeName: string | null;
+  committeeType: string | null;
+  committeeTypeLabel: string | null;
+  party: string | null;
+  state: string | null;
+  formType: string; // as filed, e.g. F3XN new, F3XA amendment, F3XT termination
+  form: string; // the family: F1, F3, F3X, F3P, F24, F5, F6, F99, ...
+  formLabel: string;
+  amendment: boolean;
+  amendsFileNumber: number | null;
+  reportName: string | null; // e.g. "OCTOBER QUARTERLY 2026"
+  coverageStart: string | null;
+  coverageEnd: string | null;
+  receivedAt: string; // when the FEC received it, ISO 8601 UTC
+  receipts: number | null; // period total, on F3/F3X/F3P
+  disbursements: number | null;
+  cashOnHand: number | null;
+  independentExpenditures: number | null; // the period's total on F3X; the notice's sum on F24/F5
+  ieTargets: { candidate: string; party: string | null; supportOppose: "support" | "oppose" | null; amount: number; purpose: string | null }[];
+  treasurer: string | null;
+  email: string | null; // on a Form 1, as filed
+  candidateId: string | null; // on a Form 1; getCandidate takes it
+  candidateName: string | null;
+  candidateOffice: string | null;
+  pdfUrl: string | null;
+  filingUrl: string | null;
+  fecUrl: string;
+}
+
+interface ListFilingsResult {
+  filings: FecFiling[]; // newest first
+  scanned: number; // filings in the window looked at, before party/type/state filters
+  since: string;
+  until: string;
+  coverage: ListCoverage;
   warnings: string[];
 }
 
@@ -61523,9 +61616,19 @@ interface ListCoverage {
     getCommitteeFinancials(args: GetCommitteeFinancialsArgs): Promise<GetCommitteeFinancialsResult>;
 
     /**
+     * What the FEC received in the last N hours, newest first, from its electronic-filing feed
+     * (minutes after receipt): new committees (Form 1, with email and treasurer), finance reports
+     * with receipts, spending and cash on hand, 24/48-hour independent-expenditure notices with
+     * who they targeted, and 48-hour contribution notices; filter by since, form, committee type,
+     * party, state; pass coverage.nextCursor back as after
+     */
+    listFilings(args: ListFilingsArgs): Promise<ListFilingsResult>;
+
+    /**
      * Itemized FEC disbursements (Schedule B) newest first, by committee ids and/or recipient name
      * (e.g. every committee paying a given vendor), with amount, date, purpose and the filing PDF;
-     * pass coverage.nextCursor back as after for the next rows
+     * source "efile" reads reports filed minutes ago (by committee ids, optionally only
+     * listFilings' fileNumbers); pass coverage.nextCursor back as after for the next rows
      */
     listDisbursements(args: ListDisbursementsArgs): Promise<ListDisbursementsResult>;
   }
@@ -71241,6 +71344,60 @@ interface GoldinSearchResults {
   }
 }
 
+declare namespace BowmarkProvider_goldsky {
+  // ── Goldsky — the unit's own declarations, verbatim ──
+interface goldskyDoc {
+  url: string;
+  title: string | null;
+  description: string | null;
+  body: string;
+}
+
+interface goldskyDocLink {
+  title: string;
+  url: string;
+  description: string | null;
+  section: string | null;
+}
+
+interface goldskySearchHit {
+  title: string;
+  url: string;
+  path: string;
+  score: number | null;
+  excerpt: string;
+}
+
+  /**
+   * Goldsky (goldsky.com), the blockchain data platform behind Turbo pipelines, subgraphs, Edge
+   * RPC and Compose: search its documentation, list every doc page, and read any page as clean
+   * markdown, from docs.goldsky.com's own machine-readable surface.
+   */
+  interface Unit {
+    /**
+     * Reads one docs.goldsky.com page by url or path (e.g. "/turbo-pipelines/quickstart" or
+     * "/pricing/summary") and returns its title, description and body as markdown, from the page's
+     * own .md source. THROWS if the page does not exist (404) or the url is on another host.
+     */
+    getDoc(url: string): Promise<goldskyDoc>;
+
+    /**
+     * Lists every Goldsky doc page (about 500: Turbo, Mirror, subgraphs, Edge RPC, Compose,
+     * chains, pricing), each with title, .md url, one-line description and section, read from the
+     * site's /llms.txt and its two /_llms/*.txt sub-indexes (3 requests). Optional `query` keeps
+     * pages whose title, description, url or section contain every word.
+     */
+    listDocPages(query: string): Promise<goldskyDocLink[]>;
+
+    /**
+     * Searches Goldsky's documentation with keywords or a question (e.g. "subgraph pricing",
+     * "supported chains for Turbo") through the site's own /.well-known/search endpoint and
+     * returns ranked hits, each with title, url, path, score and the matching markdown excerpt.
+     */
+    searchDocs(query: string): Promise<goldskySearchHit[]>;
+  }
+}
+
 declare namespace BowmarkProvider_golf_com {
   // ── GOLF.com Course Finder — the unit's own declarations, verbatim ──
 interface GolfComCourse {
@@ -79834,6 +79991,7 @@ interface HuggingFaceModel {
 interface HuggingFaceTrendingArgs {
   task?: string;
   limit?: number;
+  after?: string;
 }
 
 interface HuggingFaceSearchArgs {
@@ -79842,6 +80000,7 @@ interface HuggingFaceSearchArgs {
   task?: string;
   sort?: "trending" | "downloads" | "likes" | "created" | "updated";
   limit?: number;
+  after?: string;
 }
 
 interface HuggingFaceDataset {
@@ -79887,6 +80046,7 @@ interface HuggingFaceDatasetSearchArgs {
   task?: string;
   sort?: "trending" | "downloads" | "likes" | "created" | "updated";
   limit?: number;
+  after?: string;
 }
 
 interface HuggingFaceSplit {
@@ -79963,6 +80123,7 @@ interface HuggingFaceSpaceSearchArgs {
   author?: string;
   sort?: "trending" | "likes" | "created" | "updated";
   limit?: number;
+  after?: string;
 }
 
 interface HuggingFaceQuickSearchArgs {
@@ -80449,7 +80610,10 @@ interface HuggingFaceNotifications {
      * The trending models on Hugging Face right now, in the Hub's own trending order — id, author,
      * task, library, license, likes, downloads, trending score and url. `task` narrows to one
      * pipeline tag (e.g. "text-generation"); `limit` 1-100, default 20. Example:
-     * listTrendingModels({ limit: 10 }).
+     * listTrendingModels({ limit: 10 }). The array also carries `coverage` (the Hub states no
+     * total): pass `rows.coverage?.nextCursor` back as `after` with the same arguments for the
+     * next page, null when the list ended. `coverage` does not survive `JSON.stringify(rows)`, so
+     * read it off the array first.
      */
     listTrendingModels(args?: HuggingFaceTrendingArgs): Promise<HuggingFaceModel[]>;
 
@@ -80458,7 +80622,10 @@ interface HuggingFaceNotifications {
      * "trending" (default), "downloads", "likes", "created" or "updated"; `limit` 1-100, default
      * 20. With only a `sort` it lists the top models overall, e.g. searchModels({ sort:
      * "downloads", limit: 10 }). Returns [] on no match. Example: searchModels({ query: "llama",
-     * sort: "downloads" }).
+     * sort: "downloads" }). The array also carries `coverage` (the Hub states no total): pass
+     * `rows.coverage?.nextCursor` back as `after` with the same arguments for the next page, null
+     * when the list ended. `coverage` does not survive `JSON.stringify(rows)`, so read it off the
+     * array first.
      */
     searchModels(args: string | HuggingFaceSearchArgs): Promise<HuggingFaceModel[]>;
 
@@ -80473,14 +80640,20 @@ interface HuggingFaceNotifications {
      * Search every public Hugging Face dataset by name, `author` (org) or `task` category, sorted
      * by "trending" (default), "downloads", "likes", "created" or "updated"; `limit` 1-100,
      * default 20. Each row has task categories, size category, license, likes and downloads.
-     * Returns [] on no match. Example: searchDatasets({ query: "squad", sort: "downloads" }).
+     * Returns [] on no match. Example: searchDatasets({ query: "squad", sort: "downloads" }). The
+     * array also carries `coverage` (the Hub states no total): pass `rows.coverage?.nextCursor`
+     * back as `after` with the same arguments for the next page, null when the list ended.
+     * `coverage` does not survive `JSON.stringify(rows)`, so read it off the array first.
      */
     searchDatasets(args: string | HuggingFaceDatasetSearchArgs): Promise<HuggingFaceDataset[]>;
 
     /**
      * The trending datasets on Hugging Face right now, in the Hub's own trending order, with the
      * same row as searchDatasets. `task` narrows to one task category; `limit` 1-100, default 20.
-     * Example: listTrendingDatasets({ limit: 10 }).
+     * Example: listTrendingDatasets({ limit: 10 }). The array also carries `coverage` (the Hub
+     * states no total): pass `rows.coverage?.nextCursor` back as `after` with the same arguments
+     * for the next page, null when the list ended. `coverage` does not survive
+     * `JSON.stringify(rows)`, so read it off the array first.
      */
     listTrendingDatasets(args?: HuggingFaceTrendingArgs): Promise<HuggingFaceDataset[]>;
 
@@ -80519,16 +80692,22 @@ interface HuggingFaceNotifications {
     /**
      * Search public Hugging Face Spaces (hosted demo apps) by name or `author`, sorted by
      * "trending" (default), "likes", "created" or "updated"; `limit` 1-100, default 20. Returns []
-     * on no match. Example: searchSpaces({ query: "chatbot" }).
+     * on no match. Example: searchSpaces({ query: "chatbot" }). The array also carries `coverage`
+     * (the Hub states no total): pass `rows.coverage?.nextCursor` back as `after` with the same
+     * arguments for the next page, null when the list ended. `coverage` does not survive
+     * `JSON.stringify(rows)`, so read it off the array first.
      */
     searchSpaces(args: string | HuggingFaceSpaceSearchArgs): Promise<HuggingFaceSpace[]>;
 
     /**
      * The trending Spaces on Hugging Face right now, in the Hub's own trending order, with the
      * same row as searchSpaces; `limit` 1-100, default 20. Example: listTrendingSpaces({ limit: 10
-     * }).
+     * }). The array also carries `coverage` (the Hub states no total): pass
+     * `rows.coverage?.nextCursor` back as `after` with the same arguments for the next page, null
+     * when the list ended. `coverage` does not survive `JSON.stringify(rows)`, so read it off the
+     * array first.
      */
-    listTrendingSpaces(args?: {limit?: number}): Promise<HuggingFaceSpace[]>;
+    listTrendingSpaces(args?: {limit?: number, after?: string}): Promise<HuggingFaceSpace[]>;
 
     /**
      * One public Hugging Face Space by id ("black-forest-labs/FLUX.1-dev") or url: title, SDK,
@@ -82225,6 +82404,26 @@ interface IgnMapArgs {
   mapSlug: string;
 }
 
+interface IgnPlaylist {
+  id: number;
+  name: string;
+  slug: string;
+  description: string | null;
+  thumbnailUrl: string | null;
+  itemCount: number | null;
+  updatedAt: string | null;
+}
+
+interface IgnPlaylistSection {
+  name: string;
+  description: string | null;
+  playlists: IgnPlaylist[];
+}
+
+interface IgnPlaylistDiscovery {
+  sections: IgnPlaylistSection[];
+}
+
   /**
    * IGN video game and entertainment coverage: search, game pages with review and community
    * scores, reviews, news, upcoming releases, wiki guides and maps, videos, Playlist lists; the
@@ -82239,6 +82438,12 @@ interface IgnMapArgs {
      * checklists.
      */
     getMap(args: IgnMapArgs): Promise<IgnMap>;
+
+    /**
+     * Lists the curated Playlist collections on IGN's /playlist page, grouped by section, with
+     * each list's name, slug, description and item count.
+     */
+    getPlaylistList(args: IgnNoArgs): Promise<IgnPlaylistDiscovery>;
 
     /**
      * Reads an IGN video page: title, description, duration, publish date, related game and
@@ -82362,6 +82567,13 @@ interface ihgLoyaltyAccount {
   progressToNextTier: { unit: string | null; current: number | null; required: number | null } | null;
 }
 
+interface ihgBrand {
+  name: string;
+  slug: string | null;
+  description: string | null;
+  url: string;
+}
+
   /** IHG live hotel availability search across its brand portfolio. */
   interface Unit {
     /**
@@ -82377,6 +82589,12 @@ interface ihgLoyaltyAccount {
      * coordinates, the finder search() needs.
      */
     searchDestinations(args: {query: string}): Promise<ihgDestination[]>;
+
+    /**
+     * Lists IHG's hotel brands (Holiday Inn, Crowne Plaza, InterContinental, Kimpton, …) with each
+     * brand's slug, description and booking URL, read off ihg.com's brands page.
+     */
+    listBrands(): Promise<ihgBrand[]>;
 
     /**
      * Reads one IHG hotel by its mnemonic (the id search() returns): name, brand, address,
@@ -92262,6 +92480,38 @@ interface KohlsStore {
   hours: { date: string; day: string; open: string; close: string }[];
 }
 
+interface KohlsReview {
+  id: string;
+  rating: number | null;
+  title: string | null;
+  text: string | null;
+  submittedAt: string | null;
+  author: string | null;
+  location: string | null;
+  recommended: boolean | null;
+  helpfulVotes: number;
+  unhelpfulVotes: number;
+}
+
+interface KohlsReviewsResult {
+  webId: string;
+  productName: string | null;
+  averageRating: number | null;
+  totalReviews: number;
+  offset: number;
+  reviews: KohlsReview[];
+  coverage: ListCoverage;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Search Kohl's (kohls.com) department-store catalog — apparel, shoes, home, bedding, bath,
    * kitchen, toys — and get each listing's regular, sale and Kohl's "Your Price", rating, review
@@ -92299,6 +92549,14 @@ interface KohlsStore {
      * support and the next days' opening hours.
      */
     findStores(query: string, limit?: number): Promise<KohlsStore[]>;
+
+    /**
+     * Reads the customer reviews for one Kohl's product (its webId or the url search returns):
+     * average rating, total count, and each review's rating, title, text, date, author, location
+     * and helpful votes, newest first, with limit and offset paging (or `after`, the
+     * coverage.nextCursor of an earlier answer).
+     */
+    getProductReviews(product: string, limit?: number, offset?: number, after?: string): Promise<KohlsReviewsResult>;
   }
 }
 
@@ -154474,6 +154732,23 @@ interface TicketmasterVenueRef {
   url: string | null;
 }
 
+interface TicketmasterSignedInOrder {
+  id: string;
+  placedAt: string | null;
+  status: string;
+  total: number | null;
+  currency: string | null;
+  merchant: string | null;
+  itemCount: number | null;
+  url: string;
+}
+
+interface TicketmasterSignedInOrderPage {
+  orders: TicketmasterSignedInOrder[];
+  nextCursor: string | null;
+  coverage: ListCoverage; // How much of the order list this answer is; pass coverage.nextCursor back as cursor for older orders, null at the end
+}
+
 interface TicketmasterEvent {
   id: string;
   name: string;
@@ -154633,6 +154908,12 @@ interface ListCoverage {
    * with venue, sale status and presale details. Search only, never buys.
    */
   interface Unit {
+    /**
+     * The signed-in caller's own Ticketmaster orders, newest first — order number, date placed,
+     * status, total and the order's page. Pass back nextCursor for older orders.
+     */
+    listOrders(args?: {limit?: number, cursor?: string}, opts?: ConnectionOption): Promise<TicketmasterSignedInOrderPage>;
+
     /**
      * Find tickets to live events: concerts, sports games, arts and theater shows, comedy and
      * family shows, by city (Chicago, Denver, Austin, New York, Los Angeles, Nashville), artist,
@@ -653317,6 +653598,7 @@ interface BowmarkProviders {
   elevenlabs: BowmarkProvider_elevenlabs.Unit;
   embroker: BowmarkProvider_embroker.Unit;
   emirates: BowmarkProvider_emirates.Unit;
+  envio_dev: BowmarkProvider_envio_dev.Unit;
   epic_fhir: BowmarkProvider_epic_fhir.Unit;
   epicgames: BowmarkProvider_epicgames.Unit;
   epromos: BowmarkProvider_epromos.Unit;
@@ -653408,6 +653690,7 @@ interface BowmarkProviders {
   gobrightwing: BowmarkProvider_gobrightwing.Unit;
   gofundme: BowmarkProvider_gofundme.Unit;
   goldin: BowmarkProvider_goldin.Unit;
+  goldsky: BowmarkProvider_goldsky.Unit;
   golf_com: BowmarkProvider_golf_com.Unit;
   goloadup: BowmarkProvider_goloadup.Unit;
   gomry: BowmarkProvider_gomry.Unit;

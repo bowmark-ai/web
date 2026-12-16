@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 9e7b743847deac1143e0808586fd4cacb943ff02a351292ca42954d6de2276fc
-# 104 capabilities, 1194 providers, 7492 typed functions, 20 refused.
+# Manifest version: 92ac4b260f1e5f3357b57c6465198416b534a374ee3b4c4ef62ce9de647adc6b
+# 104 capabilities, 1196 providers, 7502 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -35787,6 +35787,17 @@ class Prv_emirates_emiratesFlightTimes_Out(TypedDict):
     estimated: str | None
     actual: str | None
 
+class Prv_envio_dev_envio_devDoc_Out(TypedDict):
+    url: str
+    title: str | None
+    description: str | None
+    body: str
+
+class Prv_envio_dev_envio_devDocLink_Out(TypedDict):
+    title: str
+    url: str
+    description: str | None
+
 class Prv_epic_fhir_GetCapabilityStatementArgs_In(TypedDict):
     baseUrl: NotRequired[str]
 
@@ -40420,12 +40431,72 @@ class Prv_fec_FecCommitteeFinancials_Out_latestReport_u0_Out(TypedDict):
     filed: str | None
     pdfUrl: str | None
 
+class Prv_fec_ListFilingsArgs_In(TypedDict):
+    since: NotRequired[str]
+    hours: NotRequired[float]
+    until: NotRequired[str]
+    formTypes: NotRequired[str | Sequence[str]]
+    committeeType: NotRequired[str | Sequence[str]]
+    party: NotRequired[str | Sequence[str]]
+    state: NotRequired[str | Sequence[str]]
+    committeeIds: NotRequired[str | Sequence[str]]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_fec_ListFilingsResult_Out(TypedDict):
+    filings: list[Prv_fec_FecFiling_Out]
+    scanned: float
+    since: str
+    until: str
+    coverage: Prv_fec_ListCoverage_Out
+    warnings: list[str]
+
+class Prv_fec_FecFiling_Out(TypedDict):
+    fileNumber: float
+    committeeId: str
+    committeeName: str | None
+    committeeType: str | None
+    committeeTypeLabel: str | None
+    party: str | None
+    state: str | None
+    formType: str
+    form: str
+    formLabel: str
+    amendment: bool
+    amendsFileNumber: float | None
+    reportName: str | None
+    coverageStart: str | None
+    coverageEnd: str | None
+    receivedAt: str
+    receipts: float | None
+    disbursements: float | None
+    cashOnHand: float | None
+    independentExpenditures: float | None
+    ieTargets: list[Prv_fec_FecFiling_Out_ieTargets_item_Out]
+    treasurer: str | None
+    email: str | None
+    candidateId: str | None
+    candidateName: str | None
+    candidateOffice: str | None
+    pdfUrl: str | None
+    filingUrl: str | None
+    fecUrl: str
+
+class Prv_fec_FecFiling_Out_ieTargets_item_Out(TypedDict):
+    candidate: str
+    party: str | None
+    supportOppose: Literal["support"] | Literal["oppose"] | None
+    amount: float
+    purpose: str | None
+
 class Prv_fec_ListDisbursementsArgs_In(TypedDict):
     committeeIds: NotRequired[str | Sequence[str]]
     recipientName: NotRequired[str]
     since: NotRequired[str]
     until: NotRequired[str]
     minAmount: NotRequired[float]
+    source: NotRequired[Literal["processed"] | Literal["efile"]]
+    fileNumbers: NotRequired[Sequence[float]]
     limit: NotRequired[float]
     after: NotRequired[str]
 
@@ -40445,6 +40516,7 @@ class Prv_fec_FecDisbursement_Out(TypedDict):
     purposeCategory: str | None
     amount: float
     date: str | None
+    fileNumber: float | None
     pdfUrl: str | None
 
 class Prv_fedex_findLocations_args_In(TypedDict):
@@ -46806,6 +46878,25 @@ class Prv_goldin_GoldinSoldLot_Out(TypedDict):
     lotId: str
     url: str
 
+class Prv_goldsky_goldskyDoc_Out(TypedDict):
+    url: str
+    title: str | None
+    description: str | None
+    body: str
+
+class Prv_goldsky_goldskyDocLink_Out(TypedDict):
+    title: str
+    url: str
+    description: str | None
+    section: str | None
+
+class Prv_goldsky_goldskySearchHit_Out(TypedDict):
+    title: str
+    url: str
+    path: str
+    score: float | None
+    excerpt: str
+
 class Prv_golf_com_GolfComCourse_Out(TypedDict):
     id: str
     name: str
@@ -52331,6 +52422,7 @@ class Prv_huffpost_HuffpostSection_Out(TypedDict):
 class Prv_huggingface_HuggingFaceTrendingArgs_In(TypedDict):
     task: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_huggingface_HuggingFaceModel_Out(TypedDict):
     id: str
@@ -52354,6 +52446,7 @@ class Prv_huggingface_HuggingFaceSearchArgs_In(TypedDict):
     task: NotRequired[str]
     sort: NotRequired[Literal["trending"] | Literal["downloads"] | Literal["likes"] | Literal["created"] | Literal["updated"]]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_huggingface_HuggingFaceDatasetSearchArgs_In(TypedDict):
     query: NotRequired[str]
@@ -52361,6 +52454,7 @@ class Prv_huggingface_HuggingFaceDatasetSearchArgs_In(TypedDict):
     task: NotRequired[str]
     sort: NotRequired[Literal["trending"] | Literal["downloads"] | Literal["likes"] | Literal["created"] | Literal["updated"]]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_huggingface_HuggingFaceDataset_Out(TypedDict):
     id: str
@@ -52440,6 +52534,7 @@ class Prv_huggingface_HuggingFaceSpaceSearchArgs_In(TypedDict):
     author: NotRequired[str]
     sort: NotRequired[Literal["trending"] | Literal["likes"] | Literal["created"] | Literal["updated"]]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_huggingface_HuggingFaceSpace_Out(TypedDict):
     id: str
@@ -52455,6 +52550,7 @@ class Prv_huggingface_HuggingFaceSpace_Out(TypedDict):
 
 class Prv_huggingface_listTrendingSpaces_args_In(TypedDict):
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_huggingface_HuggingFaceSpaceDetail_Out(TypedDict):
     id: str
@@ -53841,6 +53937,23 @@ class Prv_ign_IgnMapChecklist_Out(TypedDict):
     slug: str
     taskCount: float | None
 
+class Prv_ign_IgnPlaylistDiscovery_Out(TypedDict):
+    sections: list[Prv_ign_IgnPlaylistSection_Out]
+
+class Prv_ign_IgnPlaylistSection_Out(TypedDict):
+    name: str
+    description: str | None
+    playlists: list[Prv_ign_IgnPlaylist_Out]
+
+class Prv_ign_IgnPlaylist_Out(TypedDict):
+    id: float
+    name: str
+    slug: str
+    description: str | None
+    thumbnailUrl: str | None
+    itemCount: float | None
+    updatedAt: str | None
+
 class Prv_ign_IgnVideoArgs_In(TypedDict):
     slug: str
 
@@ -54067,6 +54180,12 @@ class Prv_ihg_ihgDestination_Out(TypedDict):
     longitude: float
     country: str | None
     state: str | None
+
+class Prv_ihg_ihgBrand_Out(TypedDict):
+    name: str
+    slug: str | None
+    description: str | None
+    url: str
 
 class Prv_ihg_getHotel_args_In(TypedDict):
     hotel: str
@@ -60814,6 +60933,35 @@ class Prv_kohls_KohlsStore_Out_hours_item_Out(TypedDict):
     day: str
     open: str
     close: str
+
+class Prv_kohls_KohlsReviewsResult_Out(TypedDict):
+    webId: str
+    productName: str | None
+    averageRating: float | None
+    totalReviews: float
+    offset: float
+    reviews: list[Prv_kohls_KohlsReview_Out]
+    coverage: Prv_kohls_ListCoverage_Out
+
+class Prv_kohls_KohlsReview_Out(TypedDict):
+    id: str
+    rating: float | None
+    title: str | None
+    text: str | None
+    submittedAt: str | None
+    author: str | None
+    location: str | None
+    recommended: bool | None
+    helpfulVotes: float
+    unhelpfulVotes: float
+
+class Prv_kohls_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_kompan_KompanSearchResult_Out(TypedDict):
     productNo: str
@@ -102412,6 +102560,33 @@ class Prv_three_m_ThreeMSdsDocument_Out(TypedDict):
     fileSize: str | None
     matchesQuery: bool
 
+class Prv_ticketmaster_listOrders_args_In(TypedDict):
+    limit: NotRequired[float]
+    cursor: NotRequired[str]
+
+class Prv_ticketmaster_TicketmasterSignedInOrderPage_Out(TypedDict):
+    orders: list[Prv_ticketmaster_TicketmasterSignedInOrder_Out]
+    nextCursor: str | None
+    coverage: Prv_ticketmaster_ListCoverage_Out
+
+class Prv_ticketmaster_TicketmasterSignedInOrder_Out(TypedDict):
+    id: str
+    placedAt: str | None
+    status: str
+    total: float | None
+    currency: str | None
+    merchant: str | None
+    itemCount: float | None
+    url: str
+
+class Prv_ticketmaster_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_ticketmaster_SearchEventsArgs_In(TypedDict):
     keyword: NotRequired[str]
     city: NotRequired[str]
@@ -102463,14 +102638,6 @@ class Prv_ticketmaster_TicketmasterVenueRef_Out(TypedDict):
     latitude: float | None
     longitude: float | None
     url: str | None
-
-class Prv_ticketmaster_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_ticketmaster_SuggestArgs_In(TypedDict):
     query: str
@@ -137104,6 +137271,24 @@ class Prv_emirates(Protocol):
         Emirates has no such flight that day
         """
 
+class Prv_envio_dev(Protocol):
+    """Reads Envio's (envio.dev) own documentation — HyperIndex, HyperSync, HyperRPC, Envio
+    Cloud — as clean markdown: list every docs page, or read one by URL.
+    """
+
+    async def getDocPage(self, url: str, /) -> Prv_envio_dev_envio_devDoc_Out:
+        """Reads one Envio docs page by URL or path (e.g. "/docs/HyperSync/overview" or the full
+        https://docs.envio.dev/... url) and returns its title, description and body as clean
+        markdown — the site's own .md source. THROWS if the page does not exist (404) or names
+        another host.
+        """
+
+    async def listDocPages(self, /) -> list[Prv_envio_dev_envio_devDocLink_Out]:
+        """Lists every page of Envio's documentation (HyperIndex, HyperSync, HyperRPC, Envio Cloud)
+        — title, its own .md url and a one-line description — parsed from
+        docs.envio.dev/llms.txt.
+        """
+
 class Prv_epic_fhir(Protocol):
     """Epic's FHIR R4 API: read a server's CapabilityStatement (supported resources, search
     params, SMART OAuth URLs) for the fhir.epic.com sandbox or any Epic health system, and
@@ -138960,10 +139145,19 @@ class Prv_fec(Protocol):
         PDF
         """
 
+    async def listFilings(self, args: Prv_fec_ListFilingsArgs_In, /) -> Prv_fec_ListFilingsResult_Out:
+        """What the FEC received in the last N hours, newest first, from its electronic-filing feed
+        (minutes after receipt): new committees (Form 1, with email and treasurer), finance
+        reports with receipts, spending and cash on hand, 24/48-hour independent-expenditure
+        notices with who they targeted, and 48-hour contribution notices; filter by since, form,
+        committee type, party, state; pass coverage.nextCursor back as after
+        """
+
     async def listDisbursements(self, args: Prv_fec_ListDisbursementsArgs_In, /) -> Prv_fec_ListDisbursementsResult_Out:
         """Itemized FEC disbursements (Schedule B) newest first, by committee ids and/or recipient
         name (e.g. every committee paying a given vendor), with amount, date, purpose and the
-        filing PDF; pass coverage.nextCursor back as after for the next rows
+        filing PDF; source "efile" reads reports filed minutes ago (by committee ids, optionally
+        only listFilings' fileNumbers); pass coverage.nextCursor back as after for the next rows
         """
 
 class Prv_fedex(Protocol):
@@ -142199,6 +142393,33 @@ class Prv_goldin(Protocol):
         close date, bid count and lot url.
         """
 
+class Prv_goldsky(Protocol):
+    """Goldsky (goldsky.com), the blockchain data platform behind Turbo pipelines, subgraphs,
+    Edge RPC and Compose: search its documentation, list every doc page, and read any page
+    as clean markdown, from docs.goldsky.com's own machine-readable surface.
+    """
+
+    async def getDoc(self, url: str, /) -> Prv_goldsky_goldskyDoc_Out:
+        """Reads one docs.goldsky.com page by url or path (e.g. "/turbo-pipelines/quickstart" or
+        "/pricing/summary") and returns its title, description and body as markdown, from the
+        page's own .md source. THROWS if the page does not exist (404) or the url is on another
+        host.
+        """
+
+    async def listDocPages(self, query: str, /) -> list[Prv_goldsky_goldskyDocLink_Out]:
+        """Lists every Goldsky doc page (about 500: Turbo, Mirror, subgraphs, Edge RPC, Compose,
+        chains, pricing), each with title, .md url, one-line description and section, read from
+        the site's /llms.txt and its two /_llms/*.txt sub-indexes (3 requests). Optional `query`
+        keeps pages whose title, description, url or section contain every word.
+        """
+
+    async def searchDocs(self, query: str, /) -> list[Prv_goldsky_goldskySearchHit_Out]:
+        """Searches Goldsky's documentation with keywords or a question (e.g. "subgraph pricing",
+        "supported chains for Turbo") through the site's own /.well-known/search endpoint and
+        returns ranked hits, each with title, url, path, score and the matching markdown
+        excerpt.
+        """
+
 class Prv_golf_com(Protocol):
     """GOLF.com's Course Finder: search real courses by name, city or ZIP, then read a course's
     address, phone and its own tee-time or trip-booking handoff. This provider discovers
@@ -145182,7 +145403,10 @@ class Prv_huggingface(Protocol):
         """The trending models on Hugging Face right now, in the Hub's own trending order — id,
         author, task, library, license, likes, downloads, trending score and url. `task` narrows
         to one pipeline tag (e.g. "text-generation"); `limit` 1-100, default 20. Example:
-        listTrendingModels({ limit: 10 }).
+        listTrendingModels({ limit: 10 }). The array also carries `coverage` (the Hub states no
+        total): pass `rows.coverage?.nextCursor` back as `after` with the same arguments for the
+        next page, null when the list ended. `coverage` does not survive `JSON.stringify(rows)`,
+        so read it off the array first.
         """
 
     async def searchModels(self, args: str | Prv_huggingface_HuggingFaceSearchArgs_In, /) -> list[Prv_huggingface_HuggingFaceModel_Out]:
@@ -145190,7 +145414,10 @@ class Prv_huggingface(Protocol):
         "trending" (default), "downloads", "likes", "created" or "updated"; `limit` 1-100,
         default 20. With only a `sort` it lists the top models overall, e.g. searchModels({
         sort: "downloads", limit: 10 }). Returns [] on no match. Example: searchModels({ query:
-        "llama", sort: "downloads" }).
+        "llama", sort: "downloads" }). The array also carries `coverage` (the Hub states no
+        total): pass `rows.coverage?.nextCursor` back as `after` with the same arguments for the
+        next page, null when the list ended. `coverage` does not survive `JSON.stringify(rows)`,
+        so read it off the array first.
         """
 
     async def getModel(self, id: str, /) -> Prv_huggingface_HuggingFaceModel_Out:
@@ -145204,13 +145431,19 @@ class Prv_huggingface(Protocol):
         sorted by "trending" (default), "downloads", "likes", "created" or "updated"; `limit`
         1-100, default 20. Each row has task categories, size category, license, likes and
         downloads. Returns [] on no match. Example: searchDatasets({ query: "squad", sort:
-        "downloads" }).
+        "downloads" }). The array also carries `coverage` (the Hub states no total): pass
+        `rows.coverage?.nextCursor` back as `after` with the same arguments for the next page,
+        null when the list ended. `coverage` does not survive `JSON.stringify(rows)`, so read it
+        off the array first.
         """
 
     async def listTrendingDatasets(self, args: Prv_huggingface_HuggingFaceTrendingArgs_In | None = None, /) -> list[Prv_huggingface_HuggingFaceDataset_Out]:
         """The trending datasets on Hugging Face right now, in the Hub's own trending order, with
         the same row as searchDatasets. `task` narrows to one task category; `limit` 1-100,
-        default 20. Example: listTrendingDatasets({ limit: 10 }).
+        default 20. Example: listTrendingDatasets({ limit: 10 }). The array also carries
+        `coverage` (the Hub states no total): pass `rows.coverage?.nextCursor` back as `after`
+        with the same arguments for the next page, null when the list ended. `coverage` does not
+        survive `JSON.stringify(rows)`, so read it off the array first.
         """
 
     async def getDataset(self, id: str, /) -> Prv_huggingface_HuggingFaceDatasetDetail_Out:
@@ -145244,13 +145477,19 @@ class Prv_huggingface(Protocol):
     async def searchSpaces(self, args: str | Prv_huggingface_HuggingFaceSpaceSearchArgs_In, /) -> list[Prv_huggingface_HuggingFaceSpace_Out]:
         """Search public Hugging Face Spaces (hosted demo apps) by name or `author`, sorted by
         "trending" (default), "likes", "created" or "updated"; `limit` 1-100, default 20.
-        Returns [] on no match. Example: searchSpaces({ query: "chatbot" }).
+        Returns [] on no match. Example: searchSpaces({ query: "chatbot" }). The array also
+        carries `coverage` (the Hub states no total): pass `rows.coverage?.nextCursor` back as
+        `after` with the same arguments for the next page, null when the list ended. `coverage`
+        does not survive `JSON.stringify(rows)`, so read it off the array first.
         """
 
     async def listTrendingSpaces(self, args: Prv_huggingface_listTrendingSpaces_args_In | None = None, /) -> list[Prv_huggingface_HuggingFaceSpace_Out]:
         """The trending Spaces on Hugging Face right now, in the Hub's own trending order, with the
         same row as searchSpaces; `limit` 1-100, default 20. Example: listTrendingSpaces({
-        limit: 10 }).
+        limit: 10 }). The array also carries `coverage` (the Hub states no total): pass
+        `rows.coverage?.nextCursor` back as `after` with the same arguments for the next page,
+        null when the list ended. `coverage` does not survive `JSON.stringify(rows)`, so read it
+        off the array first.
         """
 
     async def getSpace(self, id: str, /) -> Prv_huggingface_HuggingFaceSpaceDetail_Out:
@@ -145863,6 +146102,11 @@ class Prv_ign(Protocol):
         checklists.
         """
 
+    async def getPlaylistList(self, args: Prv_ign_IgnNoArgs_In, /) -> Prv_ign_IgnPlaylistDiscovery_Out:
+        """Lists the curated Playlist collections on IGN's /playlist page, grouped by section, with
+        each list's name, slug, description and item count.
+        """
+
     async def getVideo(self, args: Prv_ign_IgnVideoArgs_In, /) -> Prv_ign_IgnVideo_Out:
         """Reads an IGN video page: title, description, duration, publish date, related game and
         stream/thumbnail URLs.
@@ -145933,6 +146177,11 @@ class Prv_ihg(Protocol):
     async def searchDestinations(self, args: Prv_ihg_searchDestinations_args_In, /) -> list[Prv_ihg_ihgDestination_Out]:
         """Resolves a place name to IHG's destination candidates (city, airport, landmark) with
         their coordinates, the finder search() needs.
+        """
+
+    async def listBrands(self, /) -> list[Prv_ihg_ihgBrand_Out]:
+        """Lists IHG's hotel brands (Holiday Inn, Crowne Plaza, InterContinental, Kimpton, …) with
+        each brand's slug, description and booking URL, read off ihg.com's brands page.
         """
 
     async def getHotel(self, args: Prv_ihg_getHotel_args_In, /) -> Prv_ihg_ihgHotel_Out:
@@ -148978,6 +149227,13 @@ class Prv_kohls(Protocol):
     async def findStores(self, query: str, limit: float | None = None, /) -> list[Prv_kohls_KohlsStore_Out]:
         """Finds Kohl's stores near a ZIP or city: store number, address, phone, distance, pickup
         support and the next days' opening hours.
+        """
+
+    async def getProductReviews(self, product: str, limit: float | None = None, offset: float | None = None, after: str | None = None, /) -> Prv_kohls_KohlsReviewsResult_Out:
+        """Reads the customer reviews for one Kohl's product (its webId or the url search returns):
+        average rating, total count, and each review's rating, title, text, date, author,
+        location and helpful votes, newest first, with limit and offset paging (or `after`, the
+        coverage.nextCursor of an earlier answer).
         """
 
 class Prv_kompan(Protocol):
@@ -168968,6 +169224,11 @@ class Prv_ticketmaster(Protocol):
     date, with venue, sale status and presale details. Search only, never buys.
     """
 
+    async def listOrders(self, args: Prv_ticketmaster_listOrders_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_ticketmaster_TicketmasterSignedInOrderPage_Out:
+        """The signed-in caller's own Ticketmaster orders, newest first — order number, date
+        placed, status, total and the order's page. Pass back nextCursor for older orders.
+        """
+
     async def search(self, args: Prv_ticketmaster_SearchEventsArgs_In, /) -> Prv_ticketmaster_TicketmasterEventSearch_Out:
         """Find tickets to live events: concerts, sports games, arts and theater shows, comedy and
         family shows, by city (Chicago, Denver, Austin, New York, Los Angeles, Nashville),
@@ -177570,6 +177831,7 @@ class BowmarkProviders(Protocol):
     elevenlabs: Prv_elevenlabs
     embroker: Prv_embroker
     emirates: Prv_emirates
+    envio_dev: Prv_envio_dev
     epic_fhir: Prv_epic_fhir
     epicgames: Prv_epicgames
     epromos: Prv_epromos
@@ -177661,6 +177923,7 @@ class BowmarkProviders(Protocol):
     gobrightwing: Prv_gobrightwing
     gofundme: Prv_gofundme
     goldin: Prv_goldin
+    goldsky: Prv_goldsky
     golf_com: Prv_golf_com
     goloadup: Prv_goloadup
     gomry: Prv_gomry
