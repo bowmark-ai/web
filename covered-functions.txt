@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,502 sites, generated 2026-12-16.
+# Every website Bowmark covers and the functions it has: 167,511 sites, generated 2026-12-16.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -39483,7 +39483,6 @@
 3duniversity.myshopify.com	a9af6443
 3durak.myshopify.com	a9af6443
 3duxdesign.myshopify.com	a9af6443
-3dverk.is	da39a3ee
 3dward-printing.myshopify.com	a9af6443
 3dware.ma	05a9bb9e
 3dwaterstore.myshopify.com	a9af6443
@@ -58837,6 +58836,7 @@ biblionepal.com	da39a3ee
 bibliophiles.ca	bb34c1bd
 bibliotekaelblaska.pl	05a9bb9e
 bibliotheca.myshopify.com	a9af6443
+bibliotheque-de-parfum.ua	4479a458
 bibloo.com	a7746365
 bibnat.ro	05a9bb9e
 bibrave.com	da39a3ee
@@ -73941,6 +73941,7 @@ decant.lk	bb34c1bd
 decanter.fi	61e64875
 decantstore.com	bb34c1bd
 decantx.com	a7746365
+decarba.com	4479a458
 decarocalzature.com	05a9bb9e
 decathlon-ury.myshopify.com	a9af6443
 decathlon.ae	4479a458
@@ -75605,7 +75606,7 @@ dirtymagazines.xxx	fc552df4
 dirtyteacupdesigns.com	bb34c1bd
 dirzaf-dj.myshopify.com	a9af6443
 disabatinoabbigliamento.it	da39a3ee
-disabatinoshop.com	da39a3ee
+disabatinoshop.com	37007769
 disabilitytalent.org	685e74a3
 disablerightclick.myshopify.com	a9af6443
 disarmingdesign.com	bb34c1bd
@@ -82343,6 +82344,7 @@ exteriorcoatings.com	bb34c1bd
 exterra-crystals.myshopify.com	a9af6443
 exterra.rs	05a9bb9e
 extoltools.com	bb34c1bd
+extops.dev	da39a3ee
 extra-fx-fireworks.myshopify.com	a9af6443
 extra-menu.myshopify.com	61e64875
 extra-products-add-on-app-new.myshopify.com	61e64875
@@ -83408,6 +83410,7 @@ fast-farms.myshopify.com	a9af6443
 fast-furious-7.myshopify.com	61e64875
 fast-growing-trees.com	4479a458
 fast-growing-trees2s.com	a9af6443
+fastammo.com	4479a458
 fastandup.com	a7746365
 fastballcollectibles.com	a9af6443
 fastballoons.com	bb34c1bd
@@ -88248,6 +88251,7 @@ gazeboworld.co.za	bb34c1bd
 gazelle.com	2b106226
 gazellesports.com	fc552df4
 gazeparts.com	a9af6443
+gazetainfokus.com	da39a3ee
 gazettejournal.net	05a9bb9e
 gb1gk.myshopify.com	a9af6443
 gback-media.myshopify.com	a9af6443
@@ -95741,6 +95745,7 @@ homecontrols.com	e7b8b954
 homecooked2.myshopify.com	a9af6443
 homecourt.co	61e64875
 homecrushshop.myshopify.com	a9af6443
+homedecobali.es	da39a3ee
 homedecor-1604.myshopify.com	a9af6443
 homedefensesitenj.com	bb34c1bd
 homedepot.com	0211e010
@@ -99006,6 +99011,7 @@ inskal.se	fc552df4
 inskybooks.com	bb34c1bd
 inslogic3d.com	da39a3ee
 insmartshop.com	05a9bb9e
+insomniavisuals.com	da39a3ee
 insoul.co.nz	bb34c1bd
 insoulhousehold.com	bb34c1bd
 insouvlaki.com	bb34c1bd
@@ -104955,7 +104961,6 @@ kinujo.jp	8b50d914
 kinyat.myshopify.com	a9af6443
 kiokii.com	4479a458
 kioko-fr.myshopify.com	a9af6443
-kiosclub.com	37007769
 kiosks.ru	05a9bb9e
 kip.com.tr	61e64875
 kipandco.com.au	e7b8b954
@@ -120413,6 +120418,7 @@ myraisedfloor.it	bb34c1bd
 myran.gr	bb34c1bd
 myrandomthoughts.myshopify.com	a9af6443
 myratna.com	4479a458
+myrausa.com	8b50d914
 myraymond.com	fc552df4
 myrdguidestore.myshopify.com	a9af6443
 myregistry.com	162f27d9
@@ -126157,6 +126163,7 @@ organityuk.myshopify.com	a9af6443
 organizational-wellness-and-learning-systems.myshopify.com	a9af6443
 organizeit.com	61e64875
 organizeme-inc.com	05a9bb9e
+organofora.com	da39a3ee
 organolinx.myshopify.com	a9af6443
 organometagreen.com	bb34c1bd
 organwiseguys.com	bb34c1bd
@@ -126575,6 +126582,7 @@ otwayag.myshopify.com	a9af6443
 otwbatco.myshopify.com	a9af6443
 otwoostore.com	4479a458
 otxra.com	bb34c1bd
+ou.com.br	da39a3ee
 oubaichmarrakech.com	61e64875
 oubruncher.myshopify.com	61e64875
 ouchcart.com	a7746365
@@ -145777,7 +145785,6 @@ smartmoda.com	da39a3ee
 smartmoms.uk	61e64875
 smartora.co.uk	bb34c1bd
 smartoys.co.uk	bb34c1bd
-smartpastrychef.com	357f4ac8
 smartphones24.org	05a9bb9e
 smartphoneskenya.co.ke	bb34c1bd
 smartphonesnairobi.co.ke	bb34c1bd
@@ -145871,6 +145878,7 @@ smile-together-corp.myshopify.com	a9af6443
 smile.io	4cef59e7
 smileadyus.com	a7746365
 smileat.com	61e64875
+smilebutiken.se	37007769
 smilee.pk	bb34c1bd
 smilefast-store.myshopify.com	a9af6443
 smilefastusa.myshopify.com	a9af6443
@@ -147177,6 +147185,7 @@ southernstates.com	a7746365
 southerntide.com	37007769
 southerntidepools.myshopify.com	a9af6443
 southerntonewoods.com.au	bb34c1bd
+southillsawmills.co.uk	da39a3ee
 southindiaeshop.com	da39a3ee
 southlacafe.myshopify.com	a9af6443
 southloom.com	61e64875
@@ -157711,7 +157720,6 @@ tinlizziesokc.com	bb34c1bd
 tinman-tackle.myshopify.com	a9af6443
 tinnybloom.shop	a9af6443
 tino.vn	da39a3ee
-tinpaw.com	4479a458
 tinpooshak.com	05a9bb9e
 tinroofbars.myshopify.com	a9af6443
 tinroofteas.com	bb34c1bd
@@ -160254,6 +160262,7 @@ turkishbuys.myshopify.com	a9af6443
 turkishsouq.com	a7746365
 turknatural.com	bb34c1bd
 turks-head-coffee.myshopify.com	a9af6443
+turmerry.com	4479a458
 turn-13-motorsports.myshopify.com	a9af6443
 turn-gymnastics-uk.myshopify.com	a9af6443
 turn2sportsllc.myshopify.com	a9af6443
@@ -163954,6 +163963,7 @@ viron.it	61e64875
 virospack.com	05a9bb9e
 virpil-controls.com	da39a3ee
 virtu-digital.myshopify.com	a9af6443
+virtual-college.co.uk	4479a458
 virtualbookworm.myshopify.com	a9af6443
 virtualcathy.com	bb34c1bd
 virtualcomputerrepairs.ie	05a9bb9e
@@ -169862,7 +169872,6 @@ zeeg.me	40ca8c1b
 zeemaps.com	4a4ded24
 zeenatmart.store	61e64875
 zeenkart.com	bb34c1bd
-zeenwoman.com	8b50d914
 zeerawireless.com	a7746365
 zeeshanusmani.com	05a9bb9e
 zeesknifesupplies.co.za	bb34c1bd

@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,502 sites, generated 2026-12-16.
+# Every website Bowmark covers: 167,511 sites, generated 2026-12-16.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -36473,7 +36473,6 @@
 3duniversity.myshopify.com	The Digital Business Blueprint	10
 3durak.myshopify.com	3Durak Dijital Fabrika	10
 3duxdesign.myshopify.com	3DuxDesign	10
-3dverk.is	3dverk.is	16
 3dward-printing.myshopify.com	3Dward Printing	10
 3dware.ma	3dware	4
 3dwaterstore.myshopify.com	3DWATER スリーディーウォーター	10
@@ -55827,6 +55826,7 @@ biblionepal.com	biblionepal.com	16
 bibliophiles.ca	BiblioPhiles	6
 bibliotekaelblaska.pl	Bibliotekaelblaska	4
 bibliotheca.myshopify.com	Bibliotheca	10
+bibliotheque-de-parfum.ua	bibliotheque-de-parfum.ua	14
 bibloo.com	BIBLOO	22
 bibnat.ro	Bibnat	4
 bibrave.com	bibrave.com	10
@@ -70931,6 +70931,7 @@ decant.lk	Decant	6
 decanter.fi	Decanter	22
 decantstore.com	Decant Store	6
 decantx.com	DecantX Perfume & Cologne Decant Fragrance	22
+decarba.com	decarba.com	14
 decarocalzature.com	Decarocalzature	4
 decathlon-ury.myshopify.com	Decathlon Uruguay	10
 decathlon.ae	decathlon.ae	1
@@ -71572,7 +71573,7 @@ dermeffects.myshopify.com	DermEffects	10
 dermerklinger.de	Der Merklinger Holzbackofen	6
 dermondcollection.ir	Dermondcollection	4
 dermotcasey.com	Garden Equipment, Grass Cutting Machinery, Plant Equipment - Ireland	6
-dermotienda.cl	Dermotienda Chile	24
+dermotienda.cl	Dermotienda Chile	9
 dermsilk.com	DermSilk.com	10
 dermtek.myshopify.com	Dermtek	10
 derneueweglabel.com	Der neue Weg	22
@@ -79333,6 +79334,7 @@ exteriorcoatings.com	Exterior Performance Coatings	6
 exterra-crystals.myshopify.com	ExTerra Crystal Shop	10
 exterra.rs	Exterra	4
 extoltools.com	EXTOL	6
+extops.dev	extops.dev	2
 extra-fx-fireworks.myshopify.com	Jonathan's Fireworks Displays Ltd	10
 extra-menu.myshopify.com	Extra menu	8
 extra-products-add-on-app-new.myshopify.com	ExtraBoost Product Addons	8
@@ -80398,6 +80400,7 @@ fast-farms.myshopify.com	Fast Farms	10
 fast-furious-7.myshopify.com	Cool Things 2 buy	8
 fast-growing-trees.com	fast-growing-trees.com	14
 fast-growing-trees2s.com	fast-growing-trees2s.com	10
+fastammo.com	fastammo.com	14
 fastandup.com	Fast&Up Italy	22
 fastballcollectibles.com	Fastball Collectibles	10
 fastballoons.com	Custom Balloons & Napkins	6
@@ -82805,7 +82808,7 @@ footmates.com	footmates.com	14
 footpatrol.com	footpatrol.com	16
 footplate.co.uk	footplate.co.uk	14
 footsmart.com	footsmart.com	14
-footsteps.pk	Foot Steps	22
+footsteps.pk	Foot Steps	9
 footstepspodiatrygriffith.com.au	Foot Steps Podiatry Griffith	6
 footway.com	Footway.com	22
 footwear-specialties-2.myshopify.com	Footwear Specialties International	10
@@ -85238,6 +85241,7 @@ gazeboworld.co.za	Gazebo World	6
 gazelle.com	Gazelle	2
 gazellesports.com	Gazelle Sports	24
 gazeparts.com	Gazeparts.com	10
+gazetainfokus.com	gazetainfokus.com	1
 gazettejournal.net	Gazettejournal	4
 gb1gk.myshopify.com	GB1GK	10
 gback-media.myshopify.com	GBack Media	10
@@ -85314,7 +85318,7 @@ gearbags.com	Gearbags	4
 gearcustoms.com	Gearcustoms.com	6
 gearelevation.com	gearelevation.com	14
 gearfrost.com	GearFrost	22
-geargamingstore.com	Gear Gaming NWA	26
+geargamingstore.com	Gear Gaming NWA	10
 geargrabber.myshopify.com	geargrabber	10
 gearhalo.myshopify.com	GearHalo	10
 gearhartgolflinks.myshopify.com	Gearhart Golf Links	10
@@ -92731,6 +92735,7 @@ homecontrols.com	Home Controls	24
 homecooked2.myshopify.com	HomeCooked	10
 homecourt.co	Homecourt	22
 homecrushshop.myshopify.com	Home Crush	10
+homedecobali.es	homedecobali.es	14
 homedecor-1604.myshopify.com	homedecor-1604	10
 homedefensesitenj.com	Home Defence SITE NJ.COM	6
 homedepot.com	The Home Depot	5
@@ -95996,6 +96001,7 @@ inskal.se	INSKAL	22
 inskybooks.com	In Sky Books	6
 inslogic3d.com	inslogic3d.com	14
 insmartshop.com	Insmartshop	4
+insomniavisuals.com	insomniavisuals.com	14
 insoul.co.nz	InSoul Living	6
 insoulhousehold.com	INSOUL	6
 insouvlaki.com	IN SOUVLAKI	6
@@ -99469,7 +99475,7 @@ juegaterapia.org	Juegaterapia	4
 juegosdigitalesgamerlab.com	Gamerlab	22
 juegosdigitalesps4ps5.com	juegosdigitalesps4ps5.com	8
 juela-mogo.myshopify.com	Juela Mogo	10
-jufair.com	jufair.com	23
+jufair.com	jufair.com	25
 juflooring.com.au	JUflooring	6
 juggernautpower.com	Juggernaut Performance Inc.	22
 jugglerhost.com	Jugglerhost	4
@@ -101945,7 +101951,6 @@ kinujo.jp	kinujo.jp	14
 kinyat.myshopify.com	kinyat 健一中藥	10
 kiokii.com	kiokii.com	14
 kioko-fr.myshopify.com	KIOKO	10
-kiosclub.com	kiosclub.com	16
 kiosks.ru	Kiosks	4
 kip.com.tr	Kip	22
 kipandco.com.au	Kip&Co	24
@@ -117403,6 +117408,7 @@ myraisedfloor.it	My Raised Floor	6
 myran.gr	Myran - Scandinavian Design	6
 myrandomthoughts.myshopify.com	My Random Thoughts	10
 myratna.com	myratna.com	14
+myrausa.com	myrausa.com	14
 myraymond.com	MyRaymond	22
 myrdguidestore.myshopify.com	MyRDguide Store	10
 myregistry.com	myregistry.com	3
@@ -123147,6 +123153,7 @@ organityuk.myshopify.com	Organity	10
 organizational-wellness-and-learning-systems.myshopify.com	Organizational Wellness and Learning Systems	10
 organizeit.com	Organize-It	22
 organizeme-inc.com	Organizeme-inc	4
+organofora.com	organofora.com	14
 organolinx.myshopify.com	OrganoLinX	10
 organometagreen.com	Organo Meta Green	6
 organwiseguys.com	The OrganWise Guys	6
@@ -123565,6 +123572,7 @@ otwayag.myshopify.com	Otway Agroforestry Network	10
 otwbatco.myshopify.com	OTWBATCO	10
 otwoostore.com	otwoostore.com	14
 otxra.com	Otxra	6
+ou.com.br	ou.com.br	14
 oubaichmarrakech.com	Oubaich Marrakech	22
 oubruncher.myshopify.com	OuBruncher	8
 ouchcart.com	Ouch Cart	22
@@ -128481,7 +128489,7 @@ portolapaints.com	portolapaints.com	1
 portollc.myshopify.com	portollc	10
 portomenaje.cl	portomenaje.cl	14
 portorichezze.com	portorichezze.com	14
-portoseguro.com.br	portoseguro.com.br	13
+portoseguro.com.br	portoseguro.com.br	14
 portperryfeeds.myshopify.com	Port Perry Feeds	10
 portrait-memories-8339.myshopify.com	Portrait Memories	10
 portrait-sessions.myshopify.com	Portrait Sessions	10
@@ -129194,7 +129202,7 @@ preview-kaktus-upsell.myshopify.com	KKTS-Upsell, BOT, FS	8
 preview.com.au	Preview	6
 prevrenal.org	prevrenal.org	10
 prevsol.com	Prevsol/Bed Bug Heat Doctor	6
-preworn.com	Preworn	9
+preworn.com	Preworn	22
 prewornwholesale.com	Prewornwholesale	22
 prezzodigitale.it	Prezzodigitale	4
 prfestival.myshopify.com	Puerto Rican Festival Merch Store	10
@@ -142767,7 +142775,6 @@ smartmoda.com	smartmoda.com	25
 smartmoms.uk	Smartmoms	22
 smartora.co.uk	Smartora Rags & Wipers	6
 smartoys.co.uk	SmarToys	6
-smartpastrychef.com	smartpastrychef.com	1
 smartphones24.org	Smartphones24	4
 smartphoneskenya.co.ke	Smatika Kenya	6
 smartphonesnairobi.co.ke	IT Experts SmartPhones	6
@@ -142861,6 +142868,7 @@ smile-together-corp.myshopify.com	Smile Together Corp.	10
 smile.io	smile.io	3
 smileadyus.com	smileadyus	22
 smileat.com	Smileat	22
+smilebutiken.se	smilebutiken.se	16
 smilee.pk	Smilee Thoughtful Gifts in Pakistan	6
 smilefast-store.myshopify.com	SmileFast Store	10
 smilefastusa.myshopify.com	SmileFast USA	10
@@ -144167,6 +144175,7 @@ southernstates.com	SouthernStatesCoop	22
 southerntide.com	southerntide.com	16
 southerntidepools.myshopify.com	Southern Tide Pools Online Store	10
 southerntonewoods.com.au	Southern Tonewoods	6
+southillsawmills.co.uk	southillsawmills.co.uk	13
 southindiaeshop.com	southindiaeshop.com	14
 southlacafe.myshopify.com	South LA Cafe	10
 southloom.com	Southloom.com - Kerala Handloom and Indian	22
@@ -154701,7 +154710,6 @@ tinlizziesokc.com	Tin Lizzies	6
 tinman-tackle.myshopify.com	TinMan Tackle	10
 tinnybloom.shop	tinnybloom.shop	10
 tino.vn	tino.vn	1
-tinpaw.com	tinpaw.com	14
 tinpooshak.com	Tinpooshak	4
 tinroofbars.myshopify.com	Tin Roof Bars	10
 tinroofteas.com	Tin Roof Teas	6
@@ -157244,6 +157252,7 @@ turkishbuys.myshopify.com	Turkish Finds	10
 turkishsouq.com	Turkish Souq	22
 turknatural.com	Turk Natural Bitkisel Ürünler	6
 turks-head-coffee.myshopify.com	Lamont Coffee | Turk's Head Coffee	10
+turmerry.com	turmerry.com	14
 turn-13-motorsports.myshopify.com	Turn 13 Motorsports	10
 turn-gymnastics-uk.myshopify.com	Turn Gymnastics - Europe	10
 turn2sportsllc.myshopify.com	Turn 2 Sportwear Group	10
@@ -160944,6 +160953,7 @@ viron.it	Virón	22
 virospack.com	Virospack	4
 virpil-controls.com	virpil-controls.com	14
 virtu-digital.myshopify.com	Virtu Digital	10
+virtual-college.co.uk	virtual-college.co.uk	14
 virtualbookworm.myshopify.com	Virtualbookworm Publishing	10
 virtualcathy.com	Virtual Cathy	6
 virtualcomputerrepairs.ie	Virtualcomputerrepairs	4
@@ -166852,7 +166862,6 @@ zeeg.me	zeeg.me	3
 zeemaps.com	zeemaps.com	29
 zeenatmart.store	Zeenat Mart	22
 zeenkart.com	ZeenKart	6
-zeenwoman.com	zeenwoman.com	14
 zeerawireless.com	ZEERA WIRELESS	22
 zeeshanusmani.com	Zeeshanusmani	4
 zeesknifesupplies.co.za	Zees Knife Supplies	6
