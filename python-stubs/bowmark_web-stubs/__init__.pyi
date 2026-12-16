@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a6b25f00e4a3f896f10b7eb7badbb3cf2945935f27493211a86a9da771418013
-# 104 capabilities, 1192 providers, 7482 typed functions, 20 refused.
+# Manifest version: 0d4e23d622619e29c78547288d718a4f529e02d5cbfaeec96d92a01c3936404c
+# 104 capabilities, 1194 providers, 7490 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -26874,6 +26874,114 @@ class Prv_coinmarketcap_coinmarketcapCoin_Out(TypedDict):
     websites: list[str]
     url: str
 
+class Prv_collegeboard_suggestColleges_args_In(TypedDict):
+    term: str
+
+class Prv_collegeboard_collegeboardSuggestResult_Out(TypedDict):
+    totalHits: float
+    colleges: list[Prv_collegeboard_collegeboardCollegeRef_Out]
+
+class Prv_collegeboard_collegeboardCollegeRef_Out(TypedDict):
+    orgId: str
+    name: str
+    city: str | None
+    state: str | None
+    country: str | None
+    slug: str | None
+    url: str | None
+
+class Prv_collegeboard_searchColleges_args_In(TypedDict):
+    states: NotRequired[Sequence[str]]
+    settings: NotRequired[Sequence[str]]
+    controls: NotRequired[Sequence[str]]
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_collegeboard_collegeboardSearchResult_Out(TypedDict):
+    totalHits: float
+    offset: float
+    colleges: list[Prv_collegeboard_collegeboardCollegeRow_Out]
+    coverage: Prv_collegeboard_ListCoverage_Out
+
+class Prv_collegeboard_collegeboardCollegeRow_Out(TypedDict):
+    orgId: str
+    name: str
+    city: str | None
+    state: str | None
+    country: str | None
+    slug: str | None
+    url: str | None
+    setting: str | None
+    control: str | None
+    years: float | None
+    size: str | None
+    averageNetPrice: float | None
+    graduationRate: float | None
+    satComposite25th: float | None
+    satComposite75th: float | None
+    actComposite25th: float | None
+    actComposite75th: float | None
+
+class Prv_collegeboard_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_collegeboard_getCollege_args_In(TypedDict):
+    college: str
+
+class Prv_collegeboard_collegeboardCollegeDetail_Out(TypedDict):
+    orgId: str
+    name: str
+    city: str | None
+    state: str | None
+    country: str | None
+    slug: str | None
+    url: str | None
+    setting: str | None
+    control: str | None
+    years: float | None
+    size: str | None
+    averageNetPrice: float | None
+    graduationRate: float | None
+    satComposite25th: float | None
+    satComposite75th: float | None
+    actComposite25th: float | None
+    actComposite75th: float | None
+    description: str | None
+    website: str | None
+    address: str | None
+    phone: str | None
+    acceptanceRate: float | None
+    financialNeedMet: float | None
+    testPolicy: str | None
+    totalApplicants: float | None
+    admittedApplicants: float | None
+    enrolledApplicants: float | None
+    netPriceByIncome: Prv_collegeboard_collegeboardCollegeDetail_Out_netPriceByIncome_Out
+    inStateTuition: float | None
+    outOfStateTuition: float | None
+    averageHousingCost: float | None
+    studentFacultyRatio: str | None
+    earlyActionDate: str | None
+    earlyDecisionDate: str | None
+    regularDecisionDate: str | None
+    applicationUrl: str | None
+    apCreditAwarded: bool | None
+    apCreditPolicyUrl: str | None
+    sections: Mapping[str, Any]
+
+class Prv_collegeboard_collegeboardCollegeDetail_Out_netPriceByIncome_Out(TypedDict):
+    below30K: float | None
+    from30To48K: float | None
+    from48To75K: float | None
+    from75To110K: float | None
+    above110K: float | None
+
 class Prv_compass_living_CommunityWithForms_Out(TypedDict):
     name: str
     url: str
@@ -49136,6 +49244,61 @@ class Prv_greenhouse_GreenhouseJob_Out(TypedDict):
     firstPublished: str | None
     updatedAt: str | None
     requisitionId: str | None
+
+class Prv_grok_GetHelpArticleArgs_In(TypedDict):
+    path: str
+
+class Prv_grok_GrokHelpArticle_Out(TypedDict):
+    path: str
+    url: str
+    title: str
+    description: str | None
+    text: str
+
+class Prv_grok_GetNewsPostArgs_In(TypedDict):
+    slug: str
+
+class Prv_grok_GrokNewsPost_Out(TypedDict):
+    slug: str
+    url: str
+    title: str
+    date: str | None
+    description: str | None
+    text: str
+
+class Prv_grok_GetPlansArgs_In(TypedDict):
+    pass
+
+class Prv_grok_GrokPlan_Out(TypedDict):
+    id: str
+    name: str
+    priceUsdPerMonth: float | None
+    priceText: str
+    intro: str | None
+    features: list[str]
+
+class Prv_grok_ListHelpArticlesArgs_In(TypedDict):
+    category: NotRequired[str]
+
+class Prv_grok_GrokHelpArticleRef_Out(TypedDict):
+    category: str
+    categoryName: str | None
+    slug: str
+    path: str
+    url: str
+    title: str
+    summary: str | None
+
+class Prv_grok_ListNewsArgs_In(TypedDict):
+    pass
+
+class Prv_grok_GrokNewsItem_Out(TypedDict):
+    slug: str
+    url: str
+    title: str
+    date: str | None
+    category: str | None
+    summary: str | None
 
 class Prv_grubhub_GrubhubSearchArgs_In(TypedDict):
     query: NotRequired[str]
@@ -132571,6 +132734,28 @@ class Prv_coinmarketcap(Protocol):
         volume, highs/lows, supply, description and websites
         """
 
+class Prv_collegeboard(Protocol):
+    """College Board: SAT test dates and test centers, AP courses and exam dates, and BigFuture
+    college, major, career and scholarship search.
+    """
+
+    async def suggestColleges(self, args: Prv_collegeboard_suggestColleges_args_In, /) -> Prv_collegeboard_collegeboardSuggestResult_Out:
+        """Type-ahead for BigFuture colleges by name or nickname: orgId, name, city, state and the
+        slug getCollege takes.
+        """
+
+    async def searchColleges(self, args: Prv_collegeboard_searchColleges_args_In, /) -> Prv_collegeboard_collegeboardSearchResult_Out:
+        """Search BigFuture's 4,300 colleges, filtered by state, campus setting and public/private,
+        with net price, graduation rate and SAT/ACT ranges. `limit` 1-100 (default 20); pass
+        `coverage.nextCursor` back as `after` to read the next page.
+        """
+
+    async def getCollege(self, args: Prv_collegeboard_getCollege_args_In, /) -> Prv_collegeboard_collegeboardCollegeDetail_Out:
+        """Read one BigFuture college profile by slug (from suggestColleges) or BigFuture URL:
+        admissions, net price by income, tuition, deadlines, AP credit policy, plus BigFuture's
+        academics, costs and campus blocks.
+        """
+
 class Prv_compass_living(Protocol):
     """Discover senior living communities and their contact-form fields."""
 
@@ -143619,6 +143804,40 @@ class Prv_greenhouse(Protocol):
         ("Stripe"), which is folded to Greenhouse's own token form. Throws, caller-fixable, when
         Greenhouse has no board by that name — the company may use a different ATS
         (`bowmark.job_search.atCompany` finds which).
+        """
+
+class Prv_grok(Protocol):
+    """Grok (grok.com, xAI) — read Grok's news and release posts, its help center articles, and
+    the current subscription plans and prices. Chatting with Grok needs a signed-in account
+    and is not wrapped.
+    """
+
+    async def getHelpArticle(self, args: Prv_grok_GetHelpArticleArgs_In, /) -> Prv_grok_GrokHelpArticle_Out:
+        """Reads one Grok help-center article (grok.com/help/<category>/<article>) and returns its
+        title and full plain text. Pass the `path` listHelpArticles returns or the url. THROWS
+        when no such article exists.
+        """
+
+    async def getNewsPost(self, args: Prv_grok_GetNewsPostArgs_In, /) -> Prv_grok_GrokNewsPost_Out:
+        """Reads one Grok news / release post (grok.com/news/<slug>) and returns its title, date
+        and full plain text. Pass the `slug` listNews returns or the url.
+        """
+
+    async def getPlans(self, args: Prv_grok_GetPlansArgs_In, /) -> list[Prv_grok_GrokPlan_Out]:
+        """Lists Grok's personal subscription plans from grok.com/pricing (Free, Plus, Premium,
+        Super, Ultra) with the monthly USD price and every feature each one includes.
+        """
+
+    async def listHelpArticles(self, args: Prv_grok_ListHelpArticlesArgs_In, /) -> list[Prv_grok_GrokHelpArticleRef_Out]:
+        """Lists every article in Grok's help center (grok.com/help) — billing, subscriptions,
+        models and usage limits, Grok Build, Imagine, privacy, troubleshooting — with its title
+        and one-line summary. Pass `category` to list only one; reads each category page, so the
+        full list costs ~16 requests.
+        """
+
+    async def listNews(self, args: Prv_grok_ListNewsArgs_In, /) -> list[Prv_grok_GrokNewsItem_Out]:
+        """Lists Grok's news and release announcements from grok.com/news, newest first, with
+        title, date, category and one-line summary.
         """
 
 class Prv_grubhub(Protocol):
@@ -177231,6 +177450,7 @@ class BowmarkProviders(Protocol):
     codex_io: Prv_codex_io
     coingecko: Prv_coingecko
     coinmarketcap: Prv_coinmarketcap
+    collegeboard: Prv_collegeboard
     compass_living: Prv_compass_living
     completehomewarranty_com: Prv_completehomewarranty_com
     concur: Prv_concur
@@ -177457,6 +177677,7 @@ class BowmarkProviders(Protocol):
     greatlakesbrewing: Prv_greatlakesbrewing
     greatlakesdentaltech: Prv_greatlakesdentaltech
     greenhouse: Prv_greenhouse
+    grok: Prv_grok
     grubhub: Prv_grubhub
     gst_india: Prv_gst_india
     ha: Prv_ha

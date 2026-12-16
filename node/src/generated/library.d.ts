@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: a6b25f00e4a3f896f10b7eb7badbb3cf2945935f27493211a86a9da771418013
-// 104 capabilities, 1192 providers, 7510 typed functions, 20 refused.
+// Manifest version: 0d4e23d622619e29c78547288d718a4f529e02d5cbfaeec96d92a01c3936404c
+// 104 capabilities, 1194 providers, 7518 typed functions, 20 refused.
 // 153,055 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -41742,6 +41742,128 @@ interface coinmarketcapCoinPage {
   }
 }
 
+declare namespace BowmarkProvider_collegeboard {
+  // ── College Board — SAT, AP and BigFuture college, major, career and scholarship search — the unit's own declarations, verbatim ──
+interface collegeboardCollegeRef {
+  orgId: string;
+  name: string;
+  city: string | null;
+  state: string | null;
+  country: string | null;
+  slug: string | null; // pass to getCollege
+  url: string | null;
+}
+
+interface collegeboardCollegeRow {
+  orgId: string;
+  name: string;
+  city: string | null;
+  state: string | null;
+  country: string | null;
+  slug: string | null; // pass to getCollege
+  url: string | null;
+  setting: string | null; // urban, suburban, rural
+  control: string | null; // public or private
+  years: number | null; // 2 or 4 year
+  size: string | null;
+  averageNetPrice: number | null;
+  graduationRate: number | null;
+  satComposite25th: number | null;
+  satComposite75th: number | null;
+  actComposite25th: number | null;
+  actComposite75th: number | null;
+}
+
+interface collegeboardCollegeDetail {
+  orgId: string;
+  name: string;
+  city: string | null;
+  state: string | null;
+  country: string | null;
+  slug: string | null; // pass to getCollege
+  url: string | null;
+  setting: string | null; // urban, suburban, rural
+  control: string | null; // public or private
+  years: number | null; // 2 or 4 year
+  size: string | null;
+  averageNetPrice: number | null;
+  graduationRate: number | null;
+  satComposite25th: number | null;
+  satComposite75th: number | null;
+  actComposite25th: number | null;
+  actComposite75th: number | null;
+  description: string | null;
+  website: string | null;
+  address: string | null;
+  phone: string | null;
+  acceptanceRate: number | null;
+  financialNeedMet: number | null;
+  testPolicy: string | null; // Require, Consider, Not Used
+  totalApplicants: number | null;
+  admittedApplicants: number | null;
+  enrolledApplicants: number | null;
+  netPriceByIncome: { below30K: number | null; from30To48K: number | null; from48To75K: number | null; from75To110K: number | null; above110K: number | null };
+  inStateTuition: number | null;
+  outOfStateTuition: number | null;
+  averageHousingCost: number | null;
+  studentFacultyRatio: string | null;
+  earlyActionDate: string | null;
+  earlyDecisionDate: string | null;
+  regularDecisionDate: string | null;
+  applicationUrl: string | null;
+  apCreditAwarded: boolean | null;
+  apCreditPolicyUrl: string | null;
+  sections: Record<string, unknown>; // BigFuture's own academics, costs, financial-aid, campus and important-dates blocks, as served
+}
+
+interface collegeboardSuggestResult {
+  totalHits: number;
+  colleges: collegeboardCollegeRef[];
+}
+
+interface collegeboardSearchResult {
+  totalHits: number;
+  offset: number;
+  colleges: collegeboardCollegeRow[];
+  coverage: ListCoverage; // How much of the college match list this answer is (`available` is College Board's own count); pass coverage.nextCursor back as after, with the same filters, for the next page; null at the end
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * College Board: SAT test dates and test centers, AP courses and exam dates, and BigFuture
+   * college, major, career and scholarship search.
+   */
+  interface Unit {
+    /**
+     * Type-ahead for BigFuture colleges by name or nickname: orgId, name, city, state and the slug
+     * getCollege takes.
+     */
+    suggestColleges(args: {term: string}): Promise<collegeboardSuggestResult>;
+
+    /**
+     * Search BigFuture's 4,300 colleges, filtered by state, campus setting and public/private,
+     * with net price, graduation rate and SAT/ACT ranges. `limit` 1-100 (default 20); pass
+     * `coverage.nextCursor` back as `after` to read the next page.
+     */
+    searchColleges(args: {states?: string[] /* two-letter codes */, settings?: string[] /* urban, suburban, rural */, controls?: string[] /* public, private */, limit?: number, offset?: number, after?: string /* coverage.nextCursor from an earlier search with the same filters */}): Promise<collegeboardSearchResult>;
+
+    /**
+     * Read one BigFuture college profile by slug (from suggestColleges) or BigFuture URL:
+     * admissions, net price by income, tuition, deadlines, AP credit policy, plus BigFuture's
+     * academics, costs and campus blocks.
+     */
+    getCollege(args: {college: string}): Promise<collegeboardCollegeDetail>;
+  }
+}
+
 declare namespace BowmarkProvider_compass_living {
   // ── Compass Living — the unit's own declarations, verbatim ──
 interface CommunityWithForms {
@@ -75031,6 +75153,114 @@ interface GreenhouseBoard {
      * (`bowmark.job_search.atCompany` finds which).
      */
     listJobs(company: string): Promise<GreenhouseBoard>;
+  }
+}
+
+declare namespace BowmarkProvider_grok {
+  // ── Grok — the unit's own declarations, verbatim ──
+interface GrokNewsItem {
+  slug: string; // pass to getNewsPost
+  url: string;
+  title: string;
+  date: string | null; // YYYY-MM-DD
+  category: string | null;
+  summary: string | null;
+}
+
+interface GrokNewsPost {
+  slug: string;
+  url: string;
+  title: string;
+  date: string | null; // YYYY-MM-DD
+  description: string | null;
+  text: string; // the post body as plain text
+}
+
+interface GrokHelpArticleRef {
+  category: string; // category slug
+  categoryName: string | null;
+  slug: string;
+  path: string; // pass to getHelpArticle
+  url: string;
+  title: string;
+  summary: string | null;
+}
+
+interface GrokHelpArticle {
+  path: string;
+  url: string;
+  title: string;
+  description: string | null;
+  text: string; // the article body as plain text
+}
+
+interface GrokPlan {
+  id: string;
+  name: string;
+  priceUsdPerMonth: number | null;
+  priceText: string;
+  intro: string | null;
+  features: string[];
+}
+
+interface ListNewsArgs {
+
+}
+
+interface GetNewsPostArgs {
+  slug: string; // slug or grok.com/news url
+}
+
+interface ListHelpArticlesArgs {
+  category?: string; // one category slug; default all
+}
+
+interface GetHelpArticleArgs {
+  path: string; // category/article or a grok.com/help url
+}
+
+interface GetPlansArgs {
+
+}
+
+  /**
+   * Grok (grok.com, xAI) — read Grok's news and release posts, its help center articles, and the
+   * current subscription plans and prices. Chatting with Grok needs a signed-in account and is
+   * not wrapped.
+   */
+  interface Unit {
+    /**
+     * Reads one Grok help-center article (grok.com/help/<category>/<article>) and returns its
+     * title and full plain text. Pass the `path` listHelpArticles returns or the url. THROWS when
+     * no such article exists.
+     */
+    getHelpArticle(args: GetHelpArticleArgs): Promise<GrokHelpArticle>;
+
+    /**
+     * Reads one Grok news / release post (grok.com/news/<slug>) and returns its title, date and
+     * full plain text. Pass the `slug` listNews returns or the url.
+     */
+    getNewsPost(args: GetNewsPostArgs): Promise<GrokNewsPost>;
+
+    /**
+     * Lists Grok's personal subscription plans from grok.com/pricing (Free, Plus, Premium, Super,
+     * Ultra) with the monthly USD price and every feature each one includes.
+     */
+    getPlans(args: GetPlansArgs): Promise<GrokPlan[]>;
+
+    /**
+     * Lists every article in Grok's help center (grok.com/help) — billing, subscriptions, models
+     * and usage limits, Grok Build, Imagine, privacy, troubleshooting — with its title and
+     * one-line summary. Pass `category` to list only one; reads each category page, so the full
+     * list costs ~16 requests.
+     */
+    listHelpArticles(args: ListHelpArticlesArgs): Promise<GrokHelpArticleRef[]>;
+
+    /**
+     * Lists Grok's news and release announcements from grok.com/news, newest first, with title,
+     * date, category and one-line summary.
+     */
+    listNews(args: ListNewsArgs): Promise<GrokNewsItem[]>;
   }
 }
 
@@ -652965,6 +653195,7 @@ interface BowmarkProviders {
   codex_io: BowmarkProvider_codex_io.Unit;
   coingecko: BowmarkProvider_coingecko.Unit;
   coinmarketcap: BowmarkProvider_coinmarketcap.Unit;
+  collegeboard: BowmarkProvider_collegeboard.Unit;
   compass_living: BowmarkProvider_compass_living.Unit;
   completehomewarranty_com: BowmarkProvider_completehomewarranty_com.Unit;
   concur: BowmarkProvider_concur.Unit;
@@ -653191,6 +653422,7 @@ interface BowmarkProviders {
   greatlakesbrewing: BowmarkProvider_greatlakesbrewing.Unit;
   greatlakesdentaltech: BowmarkProvider_greatlakesdentaltech.Unit;
   greenhouse: BowmarkProvider_greenhouse.Unit;
+  grok: BowmarkProvider_grok.Unit;
   grubhub: BowmarkProvider_grubhub.Unit;
   gst_india: BowmarkProvider_gst_india.Unit;
   ha: BowmarkProvider_ha.Unit;

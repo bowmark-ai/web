@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: a6b25f00e4a3f896f10b7eb7badbb3cf2945935f27493211a86a9da771418013
-// 7482 checked, 20 unchecked.
+// Manifest version: 0d4e23d622619e29c78547288d718a4f529e02d5cbfaeec96d92a01c3936404c
+// 7490 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "a6b25f00e4a3f896f10b7eb7badbb3cf2945935f27493211a86a9da771418013",
+  "version": "0d4e23d622619e29c78547288d718a4f529e02d5cbfaeec96d92a01c3936404c",
   "units": {
     "address_validation": {
       "defs": {
@@ -55393,6 +55393,114 @@ export const VALIDATORS: ValidatorTable = {
         "getCoin": "4827b63f4bd73117"
       }
     },
+    "providers.collegeboard": {
+      "defs": {},
+      "functions": {
+        "suggestColleges": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "term",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchColleges": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "states",
+                  "schema": {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "settings",
+                  "schema": {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "controls",
+                  "schema": {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "offset",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getCollege": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "college",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "suggestColleges": "720918a96de4ae3b",
+        "searchColleges": "53563d65516da39c",
+        "getCollege": "8176856f1a0975f7"
+      }
+    },
     "providers.compass_living": {
       "defs": {},
       "functions": {
@@ -106071,6 +106179,113 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "listJobs": "99371645d51bcbb7"
+      }
+    },
+    "providers.grok": {
+      "defs": {
+        "GetHelpArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "path",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "GetNewsPostArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "GetPlansArgs": {
+          "k": "object",
+          "props": []
+        },
+        "ListHelpArticlesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListNewsArgs": {
+          "k": "object",
+          "props": []
+        }
+      },
+      "functions": {
+        "getHelpArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetHelpArticleArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getNewsPost": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetNewsPostArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getPlans": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetPlansArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listHelpArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListHelpArticlesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listNews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListNewsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getHelpArticle": "481005cb691d5ad4",
+        "getNewsPost": "d7a24de80f5ab20b",
+        "getPlans": "77f2b5ca2378f4e6",
+        "listHelpArticles": "86aa45771e012d99",
+        "listNews": "f93f245a91fbae34"
       }
     },
     "providers.grubhub": {
