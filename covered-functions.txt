@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,742 sites, generated 2026-12-16.
+# Every website Bowmark covers and the functions it has: 167,755 sites, generated 2026-12-16.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1551,6 +1551,7 @@
 = 81d4e5d3 get_activity_availability#b6b95800 get_activity_details#f50a5d55 get_complementary_recommendation#cca19ccd search_activities#daf441d9
 = 81df095a apercu_solvabilite#52794a70 autocomplete#d0589299 bilans_financiers#52794a70 bodacc#52794a70 classement_entreprises#d4ab1634 decisions_justice#645a0e7d entreprises_par_secteur#028ab56c fiche_entreprise#3ae21a90 marches_publics#ec71f1f7 recherche_dirigeant#f593be8e recherche_entreprise#261d5581 reseau_capitalistique#4e8b8a33 signaux_business#52794a70 surveiller_entreprise#66cd567c
 = 81f4669f bookBike cancelBooking findStudio getBikeMap getClassAvailability getInstructor getMyCredits getSoulJourney getStudio getStudioSchedule joinWaitlist listClassHistory listInstructors listMyBookings listMyBookmarks listRegions listSeries listShopProducts listStudios redeemReferralCredits setFavoriteInstructor setFavoriteStudio setSeriesTransfer updatePreferences
+= 82041e6e check_package_security#f438a937 get_issues#0048642d get_package_health#3d0530c3 get_recommended_version#f4b67366 list_vulnerabilities_affecting_version#e3dc7bd0 submit_feedback#e46f2f3c
 = 82079b01 sp_attach_db#222736d6 sp_connect_domain#3f50f5f7 sp_delete_pod#87aba629 sp_deploy#af51406c sp_get_pod_logs#9ca149dc sp_get_pod_status#8987890b sp_list_deployments#d9df1094 sp_login#375845df sp_pod_lifecycle#32d0415d sp_sync#988b0de1 sp_whoami#b6043bc2
 = 8209a9e8 visa_availability#6b5ec969
 = 822f16bd getListing listMarkets searchListings
@@ -48128,6 +48129,7 @@ adplugg-sample.myshopify.com	a9af6443
 adr-medical-training.myshopify.com	a9af6443
 adra-electrical.myshopify.com	a9af6443
 adreamisawishourblogmakes.com	bb34c1bd
+adrellesemijoias.com.br	da39a3ee
 adrenaline-ride.com	05a9bb9e
 adrenaline.com.ar	794b8973
 adrenaline.shop	a7746365
@@ -51201,6 +51203,7 @@ anastacia.com	685e74a3
 anastasia-madrid.com	61e64875
 anastasiabeverlyhills.com	b1550f0a
 anastasiadi.gr	05a9bb9e
+anatae.fr	da39a3ee
 anatekinstruments.com	61e64875
 anatomie-studio-shibari-store.myshopify.com	a9af6443
 anatomy4sculptors.com	05a9bb9e
@@ -80405,6 +80408,7 @@ empirekeeway.com	05a9bb9e
 empiremedals.com	da39a3ee
 empireninja.myshopify.com	a9af6443
 empireoptics.com	61e64875
+empireperformance.com.au	da39a3ee
 empiresatwar.co.uk	bb34c1bd
 empireseedsbank.com	05a9bb9e
 empiresgames.co	da39a3ee
@@ -88505,6 +88509,7 @@ geess.ca	05a9bb9e
 geetahair.com	a7746365
 geezersboxing.co.uk	da39a3ee
 gef.co	4479a458
+gefen.com	da39a3ee
 gefro.de	4479a458
 gegebear.com	b1550f0a
 geggamoja.com	4479a458
@@ -91456,6 +91461,7 @@ greatmother.co.uk	a9af6443
 greatmsteacompany.myshopify.com	a9af6443
 greatness-international-2.myshopify.com	a9af6443
 greatnessofoud.com	bb34c1bd
+greatoutdoors.ie	4479a458
 greatoutdoorsva.myshopify.com	a9af6443
 greatpassionplay.myshopify.com	a9af6443
 greatplacetowork.de	05a9bb9e
@@ -112767,7 +112773,6 @@ mainelobsternow.com	a7746365
 mainely-bargains.myshopify.com	a9af6443
 mainesbestdeals.com	bb34c1bd
 mainetechnical.com	bb34c1bd
-maingear.com	4479a458
 mainline-maritime.myshopify.com	a9af6443
 mainlinefashionista.myshopify.com	a9af6443
 mainly-ministries-australia.myshopify.com	a9af6443
@@ -126239,6 +126244,7 @@ orelia.com	61e64875
 oremuna.myshopify.com	a9af6443
 orenda-international-llc.myshopify.com	a9af6443
 orenocola.myshopify.com	a9af6443
+oreo.com	8b50d914
 orep-education.myshopify.com	a9af6443
 oretsuus-online-store.myshopify.com	a9af6443
 orezoria.com	bb34c1bd
@@ -132894,6 +132900,7 @@ proftech.co.ke	bb34c1bd
 profullstack.com	da39a3ee
 profumerianuur.it	4479a458
 profumidinicchia.com	da39a3ee
+profumigratis.it	4479a458
 profumisanmarino.com	05a9bb9e
 profuomo.com	a7746365
 profusioncosmetics.com	da39a3ee
@@ -139642,6 +139649,7 @@ safety1stnz.com	bb34c1bd
 safetya.co	05a9bb9e
 safetyaccess.co.uk	bb34c1bd
 safetycare.sg	bb34c1bd
+safetycli.com	82041e6e
 safetyex.com.au	bb34c1bd
 safetygear.com	a7746365
 safetygearpro.com	bb34c1bd
@@ -146713,6 +146721,7 @@ solari.com	05a9bb9e
 solarindustriesinc.com	bb34c1bd
 solarisjapan.com	a7746365
 solarizeindia.in	bb34c1bd
+solarkontor.de	4479a458
 solarlager24.myshopify.com	a9af6443
 solarman.co.ke	bb34c1bd
 solarmars.de	a7746365
@@ -147910,6 +147919,7 @@ spiritdancercrystals.com	bb34c1bd
 spiritenergetics.myshopify.com	a9af6443
 spirithalloween.com	8346a363
 spirithero.com	61e64875
+spirithoods.com	4479a458
 spiritjersey.com	da39a3ee
 spiritofelijah.com	bb34c1bd
 spiritofelijah.myshopify.com	a9af6443
@@ -149478,6 +149488,7 @@ storevipusa.myshopify.com	a9af6443
 storeyour.ca	61e64875
 storeyourboard.com	4479a458
 storezar.com	bb34c1bd
+storiarts.com	da39a3ee
 storibe-art.myshopify.com	a9af6443
 stories-christmas-template.myshopify.com	a9af6443
 storiesrealm.com	05a9bb9e
@@ -150756,6 +150767,7 @@ supportek-mx.myshopify.com	a9af6443
 supportermerch.se	a9af6443
 supporting-heroes.myshopify.com	a9af6443
 supportit.com.pl	05a9bb9e
+supportmuraltv.fr	da39a3ee
 supportwilliam.myshopify.com	a9af6443
 suppra-com.myshopify.com	a9af6443
 supps101.co.uk	05a9bb9e
@@ -151480,6 +151492,7 @@ synaworldclothinguk.com	bb34c1bd
 sync-sign.com	05a9bb9e
 syncee.com	f19ec67c
 syncfo.myshopify.com	a9af6443
+synchro-diffusion.com	4479a458
 synchronistic-mystic.myshopify.com	a9af6443
 synchrony-eshop.myshopify.com	61e64875
 synchtank.com	da39a3ee
@@ -153457,6 +153470,7 @@ texastaxvalue.com	da39a3ee
 texastriggerusa.com	05a9bb9e
 texasusa.in	bb34c1bd
 texcessories.com	a9af6443
+texcomercial.com.co	da39a3ee
 texel-wood.myshopify.com	a9af6443
 texianpride.com	bb34c1bd
 texman.pl	da39a3ee
@@ -158363,7 +158377,6 @@ tombihn.com	e7b8b954
 tomblaschko.com	bb34c1bd
 tombotea.myshopify.com	a9af6443
 tomboy-at-heart.myshopify.com	a9af6443
-tomboyx.com	8b50d914
 tomcatuk.org	bb34c1bd
 tomchalky.com	bb34c1bd
 tomcollier.myshopify.com	a9af6443
@@ -166430,6 +166443,7 @@ westore24.com	bb34c1bd
 westovergiftcard.myshopify.com	a9af6443
 westoz-phoenix.myshopify.com	a9af6443
 westpaw.com	61e64875
+westpoint.pk	da39a3ee
 westpointtb.myshopify.com	a9af6443
 westpolyrub.com	bb34c1bd
 westportbigandtall.com	a7746365

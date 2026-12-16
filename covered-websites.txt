@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,742 sites, generated 2026-12-16.
+# Every website Bowmark covers: 167,755 sites, generated 2026-12-16.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -45118,6 +45118,7 @@ adplugg-sample.myshopify.com	AdPlugg Sample	10
 adr-medical-training.myshopify.com	ADR - Medical Training	10
 adra-electrical.myshopify.com	Adra Electrical	10
 adreamisawishourblogmakes.com	A Dream Is A Wish Our Blog Makes	6
+adrellesemijoias.com.br	adrellesemijoias.com.br	8
 adrenaline-ride.com	Adrenaline-ride	4
 adrenaline.com.ar	adrenaline.com.ar	8
 adrenaline.shop	Adrenaline	22
@@ -48191,6 +48192,7 @@ anastacia.com	anastacia.com	10
 anastasia-madrid.com	Anastasia Madrid	22
 anastasiabeverlyhills.com	Anastasia Beverly Hills	24
 anastasiadi.gr	Anastasiadi	4
+anatae.fr	anatae.fr	14
 anatekinstruments.com	Alltronics LLC	22
 anatomie-studio-shibari-store.myshopify.com	Shibari Store by Anatomie Studio	10
 anatomy4sculptors.com	Anatomy4sculptors	4
@@ -52738,7 +52740,7 @@ baby-on-jugueteria.myshopify.com	Baby On	10
 baby-planet-02.myshopify.com	Baby Planet 2	10
 baby-soni-shop.myshopify.com	Baby Soni Shop	10
 baby-star.co.il	בייביסטאר	22
-babyamore.in	babyamore.in	1
+babyamore.in	babyamore.in	16
 babyandbear.co.za	Baby & Bear	6
 babyanything.com.au	Babyanything Jewellery	6
 babybakeshop.myshopify.com	BabyBakeShop	10
@@ -71075,7 +71077,7 @@ deditosbarefoot.com	Deditosbarefoot	4
 dedoles.de	Dedoles	22
 dedoles.fr	dedoles.fr	14
 dedoles.hu	dedoles.hu	14
-dedoles.it	dedoles.it	14
+dedoles.it	dedoles.it	1
 dedoles.pl	dedoles.pl	14
 dedoles.ro	dedoles.ro	14
 dedoles.sk	dedoles.sk	14
@@ -77395,6 +77397,7 @@ empirekeeway.com	Empirekeeway	4
 empiremedals.com	empiremedals.com	14
 empireninja.myshopify.com	Empire Ninja Yorktown	10
 empireoptics.com	Empire Optics	22
+empireperformance.com.au	empireperformance.com.au	16
 empiresatwar.co.uk	Laser Cut Wargaming Terrain	6
 empireseedsbank.com	Empireseedsbank	4
 empiresgames.co	empiresgames.co	14
@@ -83926,7 +83929,7 @@ frigipan.co.za	Frigipan	6
 frijoles-locos-costa-rica.myshopify.com	Frijoles Locos Costa Rica	10
 fringesport.com	Fringe Sport	9
 friosur.myshopify.com	Tienda Friosur	10
-frisbeegolfradat.fi	frisbeegolfradat.fi	71
+frisbeegolfradat.fi	frisbeegolfradat.fi	73
 frischblatt.com	Frischblatt	22
 frisco-sports-center.myshopify.com	Frisco Sports Center	10
 frisco-tees.myshopify.com	Frisco Tees	10
@@ -85495,6 +85498,7 @@ geess.ca	Geess	4
 geetahair.com	GeetaHair	22
 geezersboxing.co.uk	geezersboxing.co.uk	18
 gef.co	gef.co	14
+gefen.com	gefen.com	14
 gefro.de	gefro.de	14
 gegebear.com	GEGE BEAR	11
 geggamoja.com	geggamoja.com	14
@@ -88446,6 +88450,7 @@ greatmother.co.uk	greatmother.co.uk	10
 greatmsteacompany.myshopify.com	The Great Mississippi Tea Company	10
 greatness-international-2.myshopify.com	Greatness International	10
 greatnessofoud.com	Greatness Of Oud Bournemouth	6
+greatoutdoors.ie	greatoutdoors.ie	14
 greatoutdoorsva.myshopify.com	Mountaineer Amish Sales	10
 greatpassionplay.myshopify.com	Great Passion Play Gift Shops	10
 greatplacetowork.de	Greatplacetowork	4
@@ -109757,7 +109762,6 @@ mainelobsternow.com	Maine Lobster Now	22
 mainely-bargains.myshopify.com	Mainely Bargains	10
 mainesbestdeals.com	Maines Best Deals	6
 mainetechnical.com	Maine Technical Source	6
-maingear.com	maingear.com	14
 mainline-maritime.myshopify.com	Mainline & Maritime	10
 mainlinefashionista.myshopify.com	Mainlinefashionista	10
 mainly-ministries-australia.myshopify.com	mainly Ministries Australia	10
@@ -123229,6 +123233,7 @@ orelia.com	Orelia London	24
 oremuna.myshopify.com	Or Emuna	10
 orenda-international-llc.myshopify.com	Orenda International	10
 orenocola.myshopify.com	林愉快研究所	10
+oreo.com	oreo.com	14
 orep-education.myshopify.com	OREP Education	10
 oretsuus-online-store.myshopify.com	Oretsuu's online store	10
 orezoria.com	Orezoria	6
@@ -129884,6 +129889,7 @@ proftech.co.ke	Proftech power system	6
 profullstack.com	profullstack.com	53
 profumerianuur.it	profumerianuur.it	14
 profumidinicchia.com	profumidinicchia.com	14
+profumigratis.it	profumigratis.it	14
 profumisanmarino.com	Profumisanmarino	4
 profuomo.com	Profuomo	22
 profusioncosmetics.com	profusioncosmetics.com	16
@@ -136632,6 +136638,7 @@ safety1stnz.com	Safety1st	6
 safetya.co	Safetya	4
 safetyaccess.co.uk	Safety & Access	6
 safetycare.sg	SafetyCare	6
+safetycli.com	safetycli.com	6
 safetyex.com.au	Safetyex	6
 safetygear.com	Safety Gear	22
 safetygearpro.com	SafetyGearPro.com	6
@@ -143703,6 +143710,7 @@ solari.com	Solari	4
 solarindustriesinc.com	Skylights Manufacturer & Closet Doors Solar Industries Inc.	6
 solarisjapan.com	Solaris Japan	22
 solarizeindia.in	Solarize	6
+solarkontor.de	solarkontor.de	14
 solarlager24.myshopify.com	SolarLager24	10
 solarman.co.ke	Solar Man Power Solutions	6
 solarmars.de	SolarMars（E.For.U GmbH）	22
@@ -144900,6 +144908,7 @@ spiritdancercrystals.com	spiritdancercrystals.com	6
 spiritenergetics.myshopify.com	Mirage_Studios	10
 spirithalloween.com	Spirit Halloween	2
 spirithero.com	SpiritHero.com	22
+spirithoods.com	spirithoods.com	14
 spiritjersey.com	spiritjersey.com	1
 spiritofelijah.com	Spirit of Elijah Ministries	6
 spiritofelijah.myshopify.com	Spirit of Elijah Ministries	10
@@ -146468,6 +146477,7 @@ storevipusa.myshopify.com	Store usb	10
 storeyour.ca	StoreYourBoard	22
 storeyourboard.com	storeyourboard.com	14
 storezar.com	Storezar	6
+storiarts.com	storiarts.com	14
 storibe-art.myshopify.com	Storibe Art	10
 stories-christmas-template.myshopify.com	stories-christmas-template	10
 storiesrealm.com	Storiesrealm	4
@@ -147746,6 +147756,7 @@ supportek-mx.myshopify.com	SUPPORTEK SA DE CV (SUP000707PC4)	10
 supportermerch.se	Supportermerch.se	10
 supporting-heroes.myshopify.com	Supporting Heroes	10
 supportit.com.pl	Supportit	4
+supportmuraltv.fr	supportmuraltv.fr	14
 supportwilliam.myshopify.com	supportwilliam	10
 suppra-com.myshopify.com	SUPPRA MEXICO	10
 supps101.co.uk	Supps101	4
@@ -148470,6 +148481,7 @@ synaworldclothinguk.com	Syna World	6
 sync-sign.com	Sync-sign	4
 syncee.com	syncee.com	3
 syncfo.myshopify.com	Syncfo	10
+synchro-diffusion.com	synchro-diffusion.com	14
 synchronistic-mystic.myshopify.com	Synchronistic Mystic	10
 synchrony-eshop.myshopify.com	Synchrony EShop	8
 synchtank.com	synchtank.com	10
@@ -150447,6 +150459,7 @@ texastaxvalue.com	texastaxvalue.com	1
 texastriggerusa.com	Texastriggerusa	4
 texasusa.in	Home Page	6
 texcessories.com	Texcessories.com	10
+texcomercial.com.co	texcomercial.com.co	14
 texel-wood.myshopify.com	Texel Wood	10
 texianpride.com	Texian Pride, Inc.	6
 texman.pl	texman.pl	9
@@ -155353,7 +155366,6 @@ tombihn.com	TOM BIHN	24
 tomblaschko.com	Idyll Arbor	6
 tombotea.myshopify.com	tombotea	10
 tomboy-at-heart.myshopify.com	tomboy @ heart	10
-tomboyx.com	tomboyx.com	14
 tomcatuk.org	Tomcat	6
 tomchalky.com	Tom Chalky	6
 tomcollier.myshopify.com	Shop Tom Collier	10
@@ -163420,6 +163432,7 @@ westore24.com	WeStore24.com	6
 westovergiftcard.myshopify.com	Westover Inns	10
 westoz-phoenix.myshopify.com	WestOZ Phoenix	10
 westpaw.com	West Paw	22
+westpoint.pk	westpoint.pk	14
 westpointtb.myshopify.com	West Point Thoroughbreds	10
 westpolyrub.com	Western Polyrub India Pvt. Ltd	6
 westportbigandtall.com	Westport Big & Tall	22
