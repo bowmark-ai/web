@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,717 sites, generated 2026-12-16.
+# Every website Bowmark covers: 167,706 sites, generated 2026-12-16.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -70847,7 +70847,7 @@ dealersupply.com	Dealers Supply Company	6
 dealhub.lk	Dealhub.lk	6
 dealiciousbakery.myshopify.com	Dealicious Bakery	10
 dealkhazana.com	DEAL KHAZANA	22
-dealmachine.com	dealmachine.com	48
+dealmachine.com	dealmachine.com	142
 dealmerch.com	DealMerch.com	8
 dealmirror.com	DealMirror	6
 dealnews.com	DealNews	2
@@ -90466,7 +90466,6 @@ haruka.co.uk	Haruka	6
 harum.io	Harumio	22
 harutani.com	HARUTANI	22
 haruyaabe.myshopify.com	三窯	10
-haruyama365.com	haruyama365.com	14
 harvard-meats.myshopify.com	Harvard Meats	8
 harvarddesignmagazine.org	Harvarddesignmagazine	4
 harvardindependent.com	Harvardindependent	4
@@ -92582,7 +92581,6 @@ hokosport.com	hokosport.com	16
 hokulea.myshopify.com	Hōkūleʻa Store	10
 hokuroclothing.com	Hokuro	22
 hokuto-design.myshopify.com	Hokuto Design	10
-holabirdsports.com	holabirdsports.com	14
 holacarrentals.com	holacarrentals.com	14
 holafly.com	Holafly Limited	10
 holali.co.uk	Holali	6
@@ -93312,7 +93310,6 @@ hortoncollection.com	Horton Collection	6
 hortonspicemills.com	Horton Spice Mills	6
 hortosapp.com	hortosapp.com	2
 hortus-london.myshopify.com	hortus	10
-horus-x.com	horus-x.com	14
 horvats-garden-center.myshopify.com	Horvat's	10
 horye.com	Western Wear and Riding Apparel for Every Enthusiast	6
 horze.ch	horze	22
@@ -102065,7 +102062,7 @@ kipanis-kloset.myshopify.com	Kipani's Kloset	10
 kiperin.com	kiperin.com	14
 kiperinturkiye.com	kiperinturkiye.com	14
 kiphideaways.com	Kiphideaways	4
-kipli.com	Kipli	22
+kipli.com	Kipli	9
 kipling-il.co.il	Kipling-il	4
 kiplingcanada.com	Kiplingcanada	4
 kipmion.com	Kipmion	4
@@ -105668,7 +105665,7 @@ letbricks.com	Letbricks	4
 letfind.me	Letfind	4
 lethal-gym-wear.myshopify.com	Lethal Clothing	8
 lethal.gg	LETHAL.GG	22
-lethalauto.ca	Lethal Auto	24
+lethalauto.ca	Lethal Auto	10
 lethalperformance.com	Lethal Performance	24
 lethas-pies.myshopify.com	Letha's Pies	10
 letmebe.com.br	letmebe.com.br	16
@@ -108392,7 +108389,6 @@ luckyboho.myshopify.com	Silk Way Collective	10
 luckycat-exchange.myshopify.com	Lucky Cat Exchange	10
 luckyclouds.shop	Luckyclouds	4
 luckydaycompetitions.com	Luckydaycompetitions	4
-luckydiscgolf.com	luckydiscgolf.com	14
 luckyelk.com	luckyelk.com	14
 luckyfalconcomputers.com	Lucky Falcon	6
 luckyfeetshoes.com	Lucky Feet Shoes	24
@@ -114958,7 +114954,6 @@ moksa.in	Moksa	6
 moksha-beauty-shop.myshopify.com	Moksha Beauty Shop	10
 moksha-kusa.myshopify.com	moksha kusa	10
 moksha-movement.com	Moksha-movement	4
-mokshaaworld.com	mokshaaworld.com	14
 mokshima.com	Mokshima	22
 moksi.co.za	Moksi	6
 molamola.myshopify.com	Mola Mola Coffee	10
@@ -121433,7 +121428,6 @@ oat.aero	Oat	4
 oatbakery.com	oatbakery.com	10
 oateateryandcoffee.myshopify.com	OAT EATERY AND COFFEE	10
 oath-inc.myshopify.com	OATH, Inc.	10
-oatsome.de	oatsome.de	14
 oatsome.myshopify.com	Oatsome GmbH	10
 oauth-sp.myshopify.com	OAUTH-SP	10
 oax-surf.myshopify.com	OAX Surf	10
@@ -133381,7 +133375,6 @@ remolonas.com	remolonas.com	14
 remolques-express.com	Remolques-express	4
 remonaide.myshopify.com	Remonaide	10
 remootio.com	remootio.com	14
-remorqueshop.fr	remorqueshop.fr	14
 remotehamradio.com	remotehamradio.com	12
 remoteoz.com	Remote OZ	6
 remotepro.com.au	Remote Pro	24
@@ -135494,7 +135487,6 @@ roula-cycling.myshopify.com	Roula Cycling	10
 rouleur-cycles.myshopify.com	Rouleur Cycles	10
 roundedgear.com	Rounded by Concealment Express	22
 roundengineaero.com	Round Engine Aero	6
-rounderbum.com	rounderbum.com	14
 rounderbum.com.mx	Rounderbum MÉXICO	22
 roundeyesupply.com	Round Eye Supply	9
 roundlab.com	Round Lab	22
@@ -140157,7 +140149,6 @@ shoko-shop.com	SHOKO	9
 shokouhedanesh.com	Shokouhedanesh	4
 shokuikuaustralia.com	Shoku Iku	6
 shokz.com	Shokz	24
-sholayered.jp	sholayered.jp	14
 sholehregna.com	Sholeh Regna	6
 sholsboutique.myshopify.com	Shoals boutique	10
 shomiofficial.com	shomiofficial.com	14
@@ -152028,7 +152019,6 @@ thebrowbarofficial.myshopify.com	The Brow Bar	10
 thebrowncurves.com	The Brown Curves	6
 thebrownsmusic.myshopify.com	The Browns Music	10
 thebrubaker-com.myshopify.com	The Brubaker	10
-thebruery.com	thebruery.com	14
 thebsky.com	The Bsky	6
 thebuddega.com	The Buddega - Vermont’s Premier Cannabis Destination	6
 thebudgrower.com	The Bud Grower	6
@@ -153105,7 +153095,6 @@ themusicboxcompany.com	The Music Box Company	6
 themusiccompanyshop.com	The Music Company	6
 themusicdeli.com	The Music Deli	6
 themusicdepot.co.uk	The Exeter Music Depot	6
-themusiciansclub.net	themusiciansclub.net	14
 themusicoutlet.ie	The Music Outlet	6
 themusicrealm.com	The Music Realm	6
 themusicshopwesternsuburbs.com.au	The Music Shop Western Suburbs	6

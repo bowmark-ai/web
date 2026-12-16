@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,717 sites, generated 2026-12-16.
+# Every website Bowmark covers and the functions it has: 167,706 sites, generated 2026-12-16.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -93477,7 +93477,6 @@ haruka.co.uk	bb34c1bd
 harum.io	a7746365
 harutani.com	61e64875
 haruyaabe.myshopify.com	a9af6443
-haruyama365.com	da39a3ee
 harvard-meats.myshopify.com	61e64875
 harvarddesignmagazine.org	05a9bb9e
 harvardindependent.com	05a9bb9e
@@ -95593,7 +95592,6 @@ hokosport.com	da39a3ee
 hokulea.myshopify.com	a9af6443
 hokuroclothing.com	61e64875
 hokuto-design.myshopify.com	a9af6443
-holabirdsports.com	4479a458
 holacarrentals.com	8b50d914
 holafly.com	a9af6443
 holali.co.uk	bb34c1bd
@@ -96323,7 +96321,6 @@ hortoncollection.com	bb34c1bd
 hortonspicemills.com	bb34c1bd
 hortosapp.com	da39a3ee
 hortus-london.myshopify.com	a9af6443
-horus-x.com	da39a3ee
 horvats-garden-center.myshopify.com	a9af6443
 horye.com	bb34c1bd
 horze.ch	61e64875
@@ -111403,7 +111400,6 @@ luckyboho.myshopify.com	a9af6443
 luckycat-exchange.myshopify.com	a9af6443
 luckyclouds.shop	05a9bb9e
 luckydaycompetitions.com	05a9bb9e
-luckydiscgolf.com	da39a3ee
 luckyelk.com	4479a458
 luckyfalconcomputers.com	bb34c1bd
 luckyfeetshoes.com	e7b8b954
@@ -117969,7 +117965,6 @@ moksa.in	bb34c1bd
 moksha-beauty-shop.myshopify.com	a9af6443
 moksha-kusa.myshopify.com	a9af6443
 moksha-movement.com	05a9bb9e
-mokshaaworld.com	da39a3ee
 mokshima.com	61e64875
 moksi.co.za	bb34c1bd
 molamola.myshopify.com	a9af6443
@@ -124444,7 +124439,6 @@ oat.aero	05a9bb9e
 oatbakery.com	a9af6443
 oateateryandcoffee.myshopify.com	a9af6443
 oath-inc.myshopify.com	a9af6443
-oatsome.de	da39a3ee
 oatsome.myshopify.com	a9af6443
 oauth-sp.myshopify.com	a9af6443
 oax-surf.myshopify.com	a9af6443
@@ -136392,7 +136386,6 @@ remolonas.com	4479a458
 remolques-express.com	05a9bb9e
 remonaide.myshopify.com	a9af6443
 remootio.com	4479a458
-remorqueshop.fr	4479a458
 remotehamradio.com	da39a3ee
 remoteoz.com	bb34c1bd
 remotepro.com.au	e7b8b954
@@ -138505,7 +138498,6 @@ roula-cycling.myshopify.com	a9af6443
 rouleur-cycles.myshopify.com	a9af6443
 roundedgear.com	a7746365
 roundengineaero.com	bb34c1bd
-rounderbum.com	da39a3ee
 rounderbum.com.mx	61e64875
 roundeyesupply.com	a7746365
 roundlab.com	a7746365
@@ -143168,7 +143160,6 @@ shoko-shop.com	61e64875
 shokouhedanesh.com	05a9bb9e
 shokuikuaustralia.com	bb34c1bd
 shokz.com	134ddf07
-sholayered.jp	da39a3ee
 sholehregna.com	bb34c1bd
 sholsboutique.myshopify.com	a9af6443
 shomiofficial.com	4479a458
@@ -155039,7 +155030,6 @@ thebrowbarofficial.myshopify.com	a9af6443
 thebrowncurves.com	bb34c1bd
 thebrownsmusic.myshopify.com	a9af6443
 thebrubaker-com.myshopify.com	a9af6443
-thebruery.com	da39a3ee
 thebsky.com	bb34c1bd
 thebuddega.com	bb34c1bd
 thebudgrower.com	bb34c1bd
@@ -156116,7 +156106,6 @@ themusicboxcompany.com	bb34c1bd
 themusiccompanyshop.com	bb34c1bd
 themusicdeli.com	bb34c1bd
 themusicdepot.co.uk	bb34c1bd
-themusiciansclub.net	da39a3ee
 themusicoutlet.ie	bb34c1bd
 themusicrealm.com	bb34c1bd
 themusicshopwesternsuburbs.com.au	bb34c1bd
