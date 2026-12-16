@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: c61f1658bf5eaada2cfff4d17c23523e4c6080c8feb435c91f99835438ecb86b
-// 7479 checked, 20 unchecked.
+// Manifest version: 07ce7ff6259b9fbc5ae9c40305d8f8ff95d3aeed8d255c86eaa3b4707bb87a13
+// 7480 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "c61f1658bf5eaada2cfff4d17c23523e4c6080c8feb435c91f99835438ecb86b",
+  "version": "07ce7ff6259b9fbc5ae9c40305d8f8ff95d3aeed8d255c86eaa3b4707bb87a13",
   "units": {
     "address_validation": {
       "defs": {
@@ -80027,6 +80027,32 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "ExpediaSearchCruisesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "destination",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "ExpediaSearchFlightsArgs": {
           "k": "object",
           "props": [
@@ -80346,6 +80372,24 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "searchCruises": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "ExpediaSearchCruisesArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getActivityDetails": [
           {
             "name": "args",
@@ -80420,18 +80464,19 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchPackages": "af5e759a101ce6e0",
-        "searchFlights": "c1042ef4f8c79aec",
-        "suggestDestinations": "d59e3e510355194c",
-        "getHotelDetails": "d7ead72d5b606881",
-        "getHotelReviews": "5e763e7ee90d62c5",
-        "searchCars": "3744c9c0df5f482c",
-        "searchActivities": "6e51e9e4ff3c65d8",
-        "getActivityDetails": "3cc1a1fd09cc71b2",
-        "searchVacationRentals": "2a65d5ca155f7d0c",
-        "searchHotels": "3083893fad2b4465",
-        "signup": "3cdd1059c9de7787",
-        "confirmSignup": "f30748ec4d834cf7"
+        "searchPackages": "4dd9eea04378f1b8",
+        "searchFlights": "21dabf55a2f8c207",
+        "suggestDestinations": "429792ffe214c134",
+        "getHotelDetails": "1afee435be9a1d46",
+        "getHotelReviews": "082a067626b6b4fb",
+        "searchCars": "fa389b3cb6450432",
+        "searchActivities": "07a6f94885af48c0",
+        "searchCruises": "826cfef2e333feb3",
+        "getActivityDetails": "4ceac6c7530d20ca",
+        "searchVacationRentals": "67ac565130c94743",
+        "searchHotels": "7be68df79179ab13",
+        "signup": "f1f155cd8d3cc003",
+        "confirmSignup": "9e9acbada3bbd8a2"
       }
     },
     "providers.expireddomains": {

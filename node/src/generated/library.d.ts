@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c61f1658bf5eaada2cfff4d17c23523e4c6080c8feb435c91f99835438ecb86b
-// 104 capabilities, 1191 providers, 7507 typed functions, 20 refused.
+// Manifest version: 07ce7ff6259b9fbc5ae9c40305d8f8ff95d3aeed8d255c86eaa3b4707bb87a13
+// 104 capabilities, 1191 providers, 7508 typed functions, 20 refused.
 // 153,055 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -58253,6 +58253,35 @@ interface ExpediaActivitySearch {
   warnings: string[];
 }
 
+interface ExpediaSearchCruisesArgs {
+  destination: string; // "Alaska", "Australia/New Zealand/South Pacific", "Bahamas", "Bermuda", "Caribbean", "Europe", "Hawaii" or "Mexico"
+  limit?: number; // 1-100, default 25
+  after?: string; // `coverage.nextCursor` of an earlier searchCruises answer
+}
+
+interface ExpediaCruise {
+  title: string; // "5 night Bahamas"
+  nights: number | null;
+  cruiseLine: string | null;
+  ship: string | null;
+  departs: string | null; // "Dec 18, 2026"
+  returns: string | null;
+  itinerary: string[]; // ports in order, first is the departure port
+  departurePort: string | null;
+  price: string | null; // lead price per traveler, "$229"
+  priceBasis: string | null; // "inside room per traveler"
+  url: string | null; // Expedia's booking link for this sailing
+  image: string | null;
+}
+
+interface ExpediaCruiseSearch {
+  destination: string;
+  cruises: ExpediaCruise[];
+  warnings: string[];
+  url: string;
+  coverage: ListCoverage; // sailings returned vs the destination page holds; nextCursor goes back as `after`
+}
+
 interface ExpediaGetActivityDetailsArgs {
   activityId: string; // the id searchActivities returns, "224167" (an /things-to-do/...a224167.activity-details url also works)
 }
@@ -58334,6 +58363,15 @@ interface ExpediaCalendarPrice {
   amount: number | null;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Expedia flight search (offers with airline, times, stops, duration, price), destination
    * autocomplete, and hotel search: the hotels Expedia lists for a destination and dates, each
@@ -58410,6 +58448,17 @@ interface ExpediaCalendarPrice {
      * app, a few seconds. Never books.
      */
     searchActivities(args: string | ExpediaSearchActivitiesArgs): Promise<ExpediaActivitySearch>;
+
+    /**
+     * Reads Expedia's own cruise sailings for a destination —
+     * `bowmark.providers.expedia.searchCruises({ destination: "Bahamas" })`, one of Alaska,
+     * Australia/New Zealand/South Pacific, Bahamas, Bermuda, Caribbean, Europe, Hawaii or Mexico —
+     * and returns the sailings Expedia's destination page lists: title, nights, cruise line, ship,
+     * departure and return dates, the ports in order, the inside-room price per traveler and the
+     * Expedia link. `limit` caps the list (default 25); `coverage.nextCursor` goes back as `after`
+     * for the next sailings. A plain request as Expedia's own app, a few seconds. Never books.
+     */
+    searchCruises(args: string | ExpediaSearchCruisesArgs): Promise<ExpediaCruiseSearch>;
 
     /**
      * Reads one Expedia things-to-do listing — `bowmark.providers.expedia.getActivityDetails({

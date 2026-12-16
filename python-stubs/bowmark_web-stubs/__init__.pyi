@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c61f1658bf5eaada2cfff4d17c23523e4c6080c8feb435c91f99835438ecb86b
-# 104 capabilities, 1191 providers, 7479 typed functions, 20 refused.
+# Manifest version: 07ce7ff6259b9fbc5ae9c40305d8f8ff95d3aeed8d255c86eaa3b4707bb87a13
+# 104 capabilities, 1191 providers, 7480 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -38198,6 +38198,40 @@ class Prv_expedia_ExpediaActivity_Out(TypedDict):
     priceNote: str | None
     priceSubtext: list[str]
     image: str | None
+
+class Prv_expedia_ExpediaSearchCruisesArgs_In(TypedDict):
+    destination: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_expedia_ExpediaCruiseSearch_Out(TypedDict):
+    destination: str
+    cruises: list[Prv_expedia_ExpediaCruise_Out]
+    warnings: list[str]
+    url: str
+    coverage: Prv_expedia_ListCoverage_Out
+
+class Prv_expedia_ExpediaCruise_Out(TypedDict):
+    title: str
+    nights: float | None
+    cruiseLine: str | None
+    ship: str | None
+    departs: str | None
+    returns: str | None
+    itinerary: list[str]
+    departurePort: str | None
+    price: str | None
+    priceBasis: str | None
+    url: str | None
+    image: str | None
+
+class Prv_expedia_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_expedia_ExpediaGetActivityDetailsArgs_In(TypedDict):
     activityId: str
@@ -137894,6 +137928,17 @@ class Prv_expedia(Protocol):
         "2026-12-10", endDate: "2026-12-13" })` — and returns the activities in Expedia's order:
         name, supplier, duration, the lead price per adult with taxes and fees, the price before
         a discount and the image. `limit` caps the list (default 25). A plain request as
+        Expedia's own app, a few seconds. Never books.
+        """
+
+    async def searchCruises(self, args: str | Prv_expedia_ExpediaSearchCruisesArgs_In, /) -> Prv_expedia_ExpediaCruiseSearch_Out:
+        """Reads Expedia's own cruise sailings for a destination —
+        `bowmark.providers.expedia.searchCruises({ destination: "Bahamas" })`, one of Alaska,
+        Australia/New Zealand/South Pacific, Bahamas, Bermuda, Caribbean, Europe, Hawaii or
+        Mexico — and returns the sailings Expedia's destination page lists: title, nights,
+        cruise line, ship, departure and return dates, the ports in order, the inside-room price
+        per traveler and the Expedia link. `limit` caps the list (default 25);
+        `coverage.nextCursor` goes back as `after` for the next sailings. A plain request as
         Expedia's own app, a few seconds. Never books.
         """
 
