@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 065ec31e5ae218c8eb37e3c984223376ea9c2c0fa1714e7857ef6aebbdad487a
-# 104 capabilities, 1186 providers, 7449 typed functions, 20 refused.
+# Manifest version: 824da65c616f83c209313701ed8a0689a3782997e06e6fe342cfe21cb2273c66
+# 104 capabilities, 1187 providers, 7453 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -17977,6 +17977,52 @@ class Prv_breezyhq_BreezyhqJob_Out(TypedDict):
     salary: str | None
     url: str
     publishedAt: str | None
+
+class Prv_brew7_brew7ListStoresArgs_In(TypedDict):
+    state: NotRequired[str]
+    city: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_brew7_brew7StorePage_Out(TypedDict):
+    results: list[Prv_brew7_brew7StoreRef_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_brew7_brew7StoreRef_Out(TypedDict):
+    state: str
+    city: str
+    street: str
+    url: str
+
+class Prv_brew7_brew7Store_Out(TypedDict):
+    url: str
+    name: str
+    street: str | None
+    city: str | None
+    state: str | None
+    postalCode: str | None
+    phone: str | None
+    hours: list[str]
+    latitude: float | None
+    longitude: float | None
+    paymentsAccepted: list[str]
+    mapsUrl: str | None
+
+class Prv_brew7_brew7MenuCategory_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+
+class Prv_brew7_brew7MenuCategoryDetail_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    description: str | None
+    items: list[str]
 
 class Prv_bricklink_categories_return_Out(TypedDict):
     categories: list[Prv_bricklink_BricklinkCategory_Out]
@@ -127732,6 +127778,25 @@ class Prv_breezyhq(Protocol):
         (`bowmark.job_search.atCompany` finds which).
         """
 
+class Prv_brew7(Protocol):
+    """7 Brew drive-thru coffee: find a stand by state or city with its address, hours and
+    phone, and read the drink menu by category.
+    """
+
+    async def listStores(self, args: Prv_brew7_brew7ListStoresArgs_In, /) -> Prv_brew7_brew7StorePage_Out:
+        """Lists 7 Brew stands (state, city, street, page url), optionally filtered by state code
+        and/or city.
+        """
+
+    async def getStore(self, url: str, /) -> Prv_brew7_brew7Store_Out:
+        """Reads one 7 Brew stand page: address, hours, phone, coordinates and accepted payments."""
+
+    async def listMenuCategories(self, /) -> list[Prv_brew7_brew7MenuCategory_Out]:
+        """Lists the 7 Brew drink menu categories."""
+
+    async def getMenuCategory(self, slug: str, /) -> Prv_brew7_brew7MenuCategoryDetail_Out:
+        """Reads one menu category: its blurb and the drink names in it."""
+
 class Prv_bricklink(Protocol):
     """BrickLink, the LEGO marketplace and catalogue: search sets, parts and minifigures with
     new/used price ranges, read a catalogue item, list the stores selling it in a colour,
@@ -148610,9 +148675,9 @@ class Prv_legacy(Protocol):
     """
 
     async def searchObituaries(self, args: Prv_legacy_legacySearchObituariesArgs_In, /) -> Prv_legacy_legacyObituaryPage_Out:
-        """Searches Legacy.com obituaries and death notices by name (for example, { name: "john
-        smith" }): name, birth and death dates, summary, publisher, city and obituary URL.
-        Default limit is 20, maximum 50.
+        """Searches Legacy.com obituaries and death notices. Only a name is required (for example,
+        { name: "john smith" }); limit is optional and defaults to 20 (max 50). Returns name,
+        birth and death dates, summary, publisher, city and obituary URL.
         """
 
 class Prv_legacyhomesal(Protocol):
@@ -176482,6 +176547,7 @@ class BowmarkProviders(Protocol):
     boxlunch: Prv_boxlunch
     boydsleep: Prv_boydsleep
     breezyhq: Prv_breezyhq
+    brew7: Prv_brew7
     bricklink: Prv_bricklink
     brius: Prv_brius
     brixton: Prv_brixton

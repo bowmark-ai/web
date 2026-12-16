@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 065ec31e5ae218c8eb37e3c984223376ea9c2c0fa1714e7857ef6aebbdad487a
-// 7449 checked, 20 unchecked.
+// Manifest version: 824da65c616f83c209313701ed8a0689a3782997e06e6fe342cfe21cb2273c66
+// 7453 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "065ec31e5ae218c8eb37e3c984223376ea9c2c0fa1714e7857ef6aebbdad487a",
+  "version": "824da65c616f83c209313701ed8a0689a3782997e06e6fe342cfe21cb2273c66",
   "units": {
     "address_validation": {
       "defs": {
@@ -37836,6 +37836,80 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "listJobs": "2b528c2caff2ba29"
+      }
+    },
+    "providers.brew7": {
+      "defs": {
+        "brew7ListStoresArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listStores": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "brew7ListStoresArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getStore": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listMenuCategories": [],
+        "getMenuCategory": [
+          {
+            "name": "slug",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listStores": "e1625eb8b940a075",
+        "getStore": "4f9279a242b7e2cb",
+        "listMenuCategories": "5fe4d4e7584974af",
+        "getMenuCategory": "f09b4a1495e1814b"
       }
     },
     "providers.bricklink": {

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 065ec31e5ae218c8eb37e3c984223376ea9c2c0fa1714e7857ef6aebbdad487a
-// 104 capabilities, 1186 providers, 7477 typed functions, 20 refused.
+// Manifest version: 824da65c616f83c209313701ed8a0689a3782997e06e6fe342cfe21cb2273c66
+// 104 capabilities, 1187 providers, 7481 typed functions, 20 refused.
 // 152,045 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -28301,6 +28301,82 @@ interface BreezyhqBoard {
      * (`bowmark.job_search.atCompany` finds which).
      */
     listJobs(company: string): Promise<BreezyhqBoard>;
+  }
+}
+
+declare namespace BowmarkProvider_brew7 {
+  // ── 7 Brew Drive-Thru Coffee — the unit's own declarations, verbatim ──
+interface brew7StoreRef {
+  state: string;
+  city: string;
+  street: string;
+  url: string;
+}
+
+interface brew7Store {
+  url: string;
+  name: string;
+  street: string | null;
+  city: string | null;
+  state: string | null;
+  postalCode: string | null;
+  phone: string | null; // E.164, as the site publishes it
+  hours: string[]; // schema.org openingHours strings
+  latitude: number | null;
+  longitude: number | null;
+  paymentsAccepted: string[];
+  mapsUrl: string | null;
+}
+
+interface brew7MenuCategory {
+  slug: string;
+  name: string;
+  url: string;
+}
+
+interface brew7MenuCategoryDetail {
+  slug: string;
+  name: string;
+  url: string;
+  description: string | null;
+  items: string[]; // drink names
+}
+
+interface brew7ListStoresArgs {
+  state?: string;
+  city?: string;
+  page?: number;
+  limit?: number;
+}
+
+interface brew7StorePage {
+  results: brew7StoreRef[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * 7 Brew drive-thru coffee: find a stand by state or city with its address, hours and phone,
+   * and read the drink menu by category.
+   */
+  interface Unit {
+    /**
+     * Lists 7 Brew stands (state, city, street, page url), optionally filtered by state code
+     * and/or city.
+     */
+    listStores(args: brew7ListStoresArgs): Promise<brew7StorePage>;
+
+    /** Reads one 7 Brew stand page: address, hours, phone, coordinates and accepted payments. */
+    getStore(url: string): Promise<brew7Store>;
+
+    /** Lists the 7 Brew drink menu categories. */
+    listMenuCategories(): Promise<brew7MenuCategory[]>;
+
+    /** Reads one menu category: its blurb and the drink names in it. */
+    getMenuCategory(slug: string): Promise<brew7MenuCategoryDetail>;
   }
 }
 
@@ -93151,9 +93227,9 @@ interface legacySearchObituariesArgs {
    */
   interface Unit {
     /**
-     * Searches Legacy.com obituaries and death notices by name (for example, { name: "john smith"
-     * }): name, birth and death dates, summary, publisher, city and obituary URL. Default limit is
-     * 20, maximum 50.
+     * Searches Legacy.com obituaries and death notices. Only a name is required (for example, {
+     * name: "john smith" }); limit is optional and defaults to 20 (max 50). Returns name, birth
+     * and death dates, summary, publisher, city and obituary URL.
      */
     searchObituaries(args: legacySearchObituariesArgs): Promise<legacyObituaryPage>;
   }
@@ -652179,6 +652255,7 @@ interface BowmarkProviders {
   boxlunch: BowmarkProvider_boxlunch.Unit;
   boydsleep: BowmarkProvider_boydsleep.Unit;
   breezyhq: BowmarkProvider_breezyhq.Unit;
+  brew7: BowmarkProvider_brew7.Unit;
   bricklink: BowmarkProvider_bricklink.Unit;
   brius: BowmarkProvider_brius.Unit;
   brixton: BowmarkProvider_brixton.Unit;
