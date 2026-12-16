@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 1c920d822285878c9f0f10d4bea74109e73255a7fa0967a4941d08bda1fc842e
-// 104 capabilities, 1185 providers, 7472 typed functions, 20 refused.
+// Manifest version: 065ec31e5ae218c8eb37e3c984223376ea9c2c0fa1714e7857ef6aebbdad487a
+// 104 capabilities, 1186 providers, 7477 typed functions, 20 refused.
 // 152,045 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -78391,6 +78391,20 @@ interface HltvTransfer {
      * getPlayer, getTeam and getEvent.
      */
     search(args: HltvSearchArgs): Promise<HltvSearchResult>;
+
+    /**
+     * Makes a NEW HLTV.org account with the person's own email and password, in a session. Pauses
+     * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+     * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
+     * the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -137735,6 +137749,19 @@ interface ShopAppTrackedPackage {
   warnings: string[];
 }
 
+interface ShopAppWriteReviewArgs {
+  lineItemId: string;
+  rating: number;
+  body?: string;
+}
+
+interface ShopAppReviewWritten {
+  lineItemId: string;
+  rating: number;
+  result: "created" | "updated";
+  warnings: string[];
+}
+
 interface ShopAppListPageArgs {
   first?: number;
   cursor?: string;
@@ -138126,6 +138153,13 @@ interface ListCoverage {
      * url, and returns the new state. Pauses for the caller to sign in to Shop.
      */
     markOrderDelivered(args: ShopAppMarkDeliveredArgs, opts?: ConnectionOption): Promise<ShopAppDeliveryState>;
+
+    /**
+     * Leaves a star rating (1-5) and review text on a product the signed-in caller bought through
+     * Shop, by the order line item's id, and returns whether Shop created or updated the review.
+     * Pauses for the caller to sign in to Shop.
+     */
+    writeReview(args: ShopAppWriteReviewArgs, opts?: ConnectionOption): Promise<ShopAppReviewWritten>;
 
     /**
      * Adds a package to the signed-in caller's Shop by its tracking number so Shop tracks it —
@@ -149998,6 +150032,98 @@ interface LicenseLookupArgs {
      * capped at `limit`, with `truncated` saying whether more matched.
      */
     licenseLookup(args: LicenseLookupArgs): Promise<tdlrLicenseLookupResult>;
+  }
+}
+
+declare namespace BowmarkProvider_teacherspayteachers {
+  // ── Teachers Pay Teachers — the unit's own declarations, verbatim ──
+interface TptResource {
+  id: string;
+  title: string;
+  url: string;
+  kind: "bundle" | "resource";
+  author: string | null;
+  authorUrl: string | null;
+  price: number | null;
+  salePrice: number | null;
+  rating: number | null;
+  ratingCount: number | null;
+  gradeAndSubjectTags: string[];
+  snippet: string | null;
+  thumbnail: string | null;
+}
+
+interface TptSearchArgs {
+  query: string;
+  page?: number; // 1-based, 24 results per page
+  limit?: number; // max rows to return, 1-24
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged with the same query (overrides page)
+}
+
+interface TptSearchResult {
+  query: string;
+  page: number;
+  total: number;
+  rows: TptResource[];
+  coverage: ListCoverage;
+}
+
+interface TptResourceArgs {
+  url?: string;
+  id?: string;
+}
+
+interface TptResourceDetail {
+  id: string;
+  title: string;
+  url: string;
+  kind: string;
+  description: string;
+  price: number | null;
+  salePrice: number | null;
+  isFree: boolean;
+  rating: number | null;
+  ratingCount: number | null;
+  store: string | null;
+  storeUrl: string | null;
+  storeFollowers: number | null;
+  fileFormat: string | null;
+  fileSize: string | null;
+  pages: string | null;
+  postedAt: string | null;
+  tags: string[];
+  standards: string[];
+  images: string[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * Teachers Pay Teachers, the marketplace of teacher-made classroom resources: search
+   * worksheets, lessons and bundles by topic or grade (title, seller, price, rating) and read
+   * one resource's full description, price, store and standards.
+   */
+  interface Unit {
+    /**
+     * Searches teacherspayteachers.com for classroom resources (e.g. { query: "3rd grade
+     * fractions" }); returns up to 24 per page with title, url, seller, price, rating, grade and
+     * subject tags, plus the site's total match count; pass `coverage.nextCursor` back as `after`
+     * for the next rows. Prices are USD list price with salePrice when discounted.
+     */
+    searchResources(args: TptSearchArgs): Promise<TptSearchResult>;
+
+    /**
+     * Reads one resource page by id or url from searchResources: full description, price, rating,
+     * seller store, file format and size, page count, grade tags and Common Core standards.
+     */
+    getResource(args: TptResourceArgs): Promise<TptResourceDetail>;
   }
 }
 
@@ -652897,6 +653023,7 @@ interface BowmarkProviders {
   tatango: BowmarkProvider_tatango.Unit;
   tatcha: BowmarkProvider_tatcha.Unit;
   tdlr: BowmarkProvider_tdlr.Unit;
+  teacherspayteachers: BowmarkProvider_teacherspayteachers.Unit;
   teamtailor: BowmarkProvider_teamtailor.Unit;
   teladoc: BowmarkProvider_teladoc.Unit;
   temu: BowmarkProvider_temu.Unit;

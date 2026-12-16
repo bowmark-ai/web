@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 1c920d822285878c9f0f10d4bea74109e73255a7fa0967a4941d08bda1fc842e
-# 104 capabilities, 1185 providers, 7444 typed functions, 20 refused.
+# Manifest version: 065ec31e5ae218c8eb37e3c984223376ea9c2c0fa1714e7857ef6aebbdad487a
+# 104 capabilities, 1186 providers, 7449 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -51442,6 +51442,46 @@ class Prv_hltv_HltvSearchEvent_Out(TypedDict):
     location: str | None
     url: str | None
 
+class Prv_hltv_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_hltv_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_hltv_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_hltv_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_hltv_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_hltv_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_hltv_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_hltv_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_hobbylobby_HobbyLobbyProduct_Out(TypedDict):
     sku: str | None
     name: str
@@ -90926,6 +90966,17 @@ class Prv_shop_app_ShopAppDeliveryState_Out(TypedDict):
     url: str
     warnings: list[str]
 
+class Prv_shop_app_ShopAppWriteReviewArgs_In(TypedDict):
+    lineItemId: str
+    rating: float
+    body: NotRequired[str]
+
+class Prv_shop_app_ShopAppReviewWritten_Out(TypedDict):
+    lineItemId: str
+    rating: float
+    result: Literal["created"] | Literal["updated"]
+    warnings: list[str]
+
 class Prv_shop_app_ShopAppTrackPackageArgs_In(TypedDict):
     trackingCode: str
     carrier: NotRequired[str]
@@ -99549,6 +99600,68 @@ class Prv_tdlr_tdlrLicense_Out(TypedDict):
     expirationDate: str | None
     expired: bool | None
     continuingEducationRequired: bool | None
+
+class Prv_teacherspayteachers_TptSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_teacherspayteachers_TptSearchResult_Out(TypedDict):
+    query: str
+    page: float
+    total: float
+    rows: list[Prv_teacherspayteachers_TptResource_Out]
+    coverage: Prv_teacherspayteachers_ListCoverage_Out
+
+class Prv_teacherspayteachers_TptResource_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    kind: Literal["bundle"] | Literal["resource"]
+    author: str | None
+    authorUrl: str | None
+    price: float | None
+    salePrice: float | None
+    rating: float | None
+    ratingCount: float | None
+    gradeAndSubjectTags: list[str]
+    snippet: str | None
+    thumbnail: str | None
+
+class Prv_teacherspayteachers_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_teacherspayteachers_TptResourceArgs_In(TypedDict):
+    url: NotRequired[str]
+    id: NotRequired[str]
+
+class Prv_teacherspayteachers_TptResourceDetail_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    kind: str
+    description: str
+    price: float | None
+    salePrice: float | None
+    isFree: bool
+    rating: float | None
+    ratingCount: float | None
+    store: str | None
+    storeUrl: str | None
+    storeFollowers: float | None
+    fileFormat: str | None
+    fileSize: str | None
+    pages: str | None
+    postedAt: str | None
+    tags: list[str]
+    standards: list[str]
+    images: list[str]
 
 class Prv_teamtailor_TeamtailorBoard_Out(TypedDict):
     company: str
@@ -144058,6 +144171,18 @@ class Prv_hltv(Protocol):
         door for getPlayer, getTeam and getEvent.
         """
 
+    async def signup(self, args: Any, /) -> Prv_hltv_signup_return_u0_Out | Prv_hltv_signup_return_u1_Out | Prv_hltv_signup_return_u2_Out | Prv_hltv_signup_return_u3_Out:
+        """Makes a NEW HLTV.org account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_hltv_confirmSignup_return_u0_Out | Prv_hltv_confirmSignup_return_u1_Out | Prv_hltv_confirmSignup_return_u2_Out | Prv_hltv_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_hobbylobby(Protocol):
     """The arts-and-crafts retailer. Search hobbylobby.com for craft supplies, yarn, fabric,
     frames, home decor, seasonal and party goods with live prices, sale prices, stock and
@@ -163178,6 +163303,12 @@ class Prv_shop_app(Protocol):
         url, and returns the new state. Pauses for the caller to sign in to Shop.
         """
 
+    async def writeReview(self, args: Prv_shop_app_ShopAppWriteReviewArgs_In, opts: ConnectionOption | None = None, /) -> Prv_shop_app_ShopAppReviewWritten_Out:
+        """Leaves a star rating (1-5) and review text on a product the signed-in caller bought
+        through Shop, by the order line item's id, and returns whether Shop created or updated
+        the review. Pauses for the caller to sign in to Shop.
+        """
+
     async def trackPackage(self, args: Prv_shop_app_ShopAppTrackPackageArgs_In, opts: ConnectionOption | None = None, /) -> Prv_shop_app_ShopAppTrackedPackage_Out:
         """Adds a package to the signed-in caller's Shop by its tracking number so Shop tracks it —
         carrier picked from Shop's own suggestions for the number unless given, optional package
@@ -166786,6 +166917,25 @@ class Prv_tdlr(Protocol):
         """Look up Texas TDLR licenses by license number or by a licensee's or business's name
         (case-insensitive substring), optionally narrowed to a license type. Every match comes
         back, capped at `limit`, with `truncated` saying whether more matched.
+        """
+
+class Prv_teacherspayteachers(Protocol):
+    """Teachers Pay Teachers, the marketplace of teacher-made classroom resources: search
+    worksheets, lessons and bundles by topic or grade (title, seller, price, rating) and
+    read one resource's full description, price, store and standards.
+    """
+
+    async def searchResources(self, args: Prv_teacherspayteachers_TptSearchArgs_In, /) -> Prv_teacherspayteachers_TptSearchResult_Out:
+        """Searches teacherspayteachers.com for classroom resources (e.g. { query: "3rd grade
+        fractions" }); returns up to 24 per page with title, url, seller, price, rating, grade
+        and subject tags, plus the site's total match count; pass `coverage.nextCursor` back as
+        `after` for the next rows. Prices are USD list price with salePrice when discounted.
+        """
+
+    async def getResource(self, args: Prv_teacherspayteachers_TptResourceArgs_In, /) -> Prv_teacherspayteachers_TptResourceDetail_Out:
+        """Reads one resource page by id or url from searchResources: full description, price,
+        rating, seller store, file format and size, page count, grade tags and Common Core
+        standards.
         """
 
 class Prv_teamtailor(Protocol):
@@ -177176,6 +177326,7 @@ class BowmarkProviders(Protocol):
     tatango: Prv_tatango
     tatcha: Prv_tatcha
     tdlr: Prv_tdlr
+    teacherspayteachers: Prv_teacherspayteachers
     teamtailor: Prv_teamtailor
     teladoc: Prv_teladoc
     temu: Prv_temu

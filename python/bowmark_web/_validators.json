@@ -1,5 +1,5 @@
 {
-  "version": "1c920d822285878c9f0f10d4bea74109e73255a7fa0967a4941d08bda1fc842e",
+  "version": "065ec31e5ae218c8eb37e3c984223376ea9c2c0fa1714e7857ef6aebbdad487a",
   "units": {
     "address_validation": {
       "defs": {
@@ -110072,6 +110072,24 @@
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -110092,7 +110110,9 @@
         "listMvpAwards": "92206068745ce2d8",
         "getValveRanking": "afb24dcae9f7764f",
         "getTeamRanking": "237a38f8c03b68dd",
-        "search": "5ed177bab4304e2e"
+        "search": "5ed177bab4304e2e",
+        "signup": "8fbd5776a577cacb",
+        "confirmSignup": "04aeafce0fba582f"
       }
     },
     "providers.hobbylobby": {
@@ -200869,6 +200889,32 @@
               "optional": true
             }
           ]
+        },
+        "ShopAppWriteReviewArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "lineItemId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "rating",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "body",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -201314,6 +201360,35 @@
             "optional": true
           }
         ],
+        "writeReview": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ShopAppWriteReviewArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "trackPackage": [
           {
             "name": "args",
@@ -201672,42 +201747,43 @@
         ]
       },
       "digests": {
-        "listSavedProducts": "9d4bf539be1111cb",
-        "listProductLists": "947d3c989c0334e9",
-        "getCart": "fb32a6954e1723b1",
-        "listFollowedStores": "f2c5f1a0be5776ed",
-        "addAddress": "c61e02a2c4cc7117",
-        "getDeliveryEstimate": "dab2374d23ec4f2f",
-        "updatePrivacySettings": "ab332296456b1c76",
-        "createProductList": "dadb55a43ad75b68",
-        "saveProduct": "b73a7395f13122fe",
-        "addToProductList": "0ccfc64450992a86",
-        "addToCart": "b396860418d6e263",
-        "listAddresses": "66adb62bd09bd2b5",
-        "getShopCash": "18d28d871e1b7f31",
-        "getAccount": "78316233fe2efd6a",
-        "startCheckout": "ed2b90ca6fa99fed",
-        "followStore": "af71cd1b13bfe2c7",
-        "markOrderDelivered": "b6f3cace8ee2309d",
-        "trackPackage": "6e1115f3c43148c2",
-        "getOrder": "3e18bc35b04af438",
-        "listOrders": "56384b685fea87cf",
-        "getProduct": "145a265925a6b34f",
-        "getStore": "481956b12fcd1a9d",
-        "listStoreProducts": "1a2362ab194be41f",
-        "suggestSearches": "ce3d18aa338e2f80",
-        "searchStore": "f847af29f23fa7ca",
-        "getStoreReviews": "a2d759bb884c2512",
-        "getStoreCollection": "cc3c3e46217274ba",
-        "getVariant": "63b6a12f1522d9bc",
-        "listCategories": "ecbd7cf8f211e234",
-        "getProductReviews": "6be0df927f3ca50f",
-        "browseCategory": "c918de546b35094b",
-        "getDiscoveryFeed": "18726058db253fd8",
-        "searchProducts": "6bfb232d37db5b99",
-        "listOffers": "a45c6a7cd86c9e91",
-        "getStorePolicies": "fe69942e54c91094",
-        "getStoreContacts": "1b87a14aed06c184"
+        "listSavedProducts": "55d9e75ab303fad6",
+        "listProductLists": "187c4b99b4a2e77f",
+        "getCart": "cbb4c99a4f4a6803",
+        "listFollowedStores": "bbd1f4256dc2744c",
+        "addAddress": "4ae06e3a680e4748",
+        "getDeliveryEstimate": "c9d90dbe42775f28",
+        "updatePrivacySettings": "729122ad0f60fe51",
+        "createProductList": "efad161902ef3d8b",
+        "saveProduct": "4174608ea434d651",
+        "addToProductList": "f10d33f3f82cd9c2",
+        "addToCart": "d2678979d7a341fc",
+        "listAddresses": "a3886315d6797afc",
+        "getShopCash": "82aa0e33dda857e8",
+        "getAccount": "d742629536007fc0",
+        "startCheckout": "dc2e67b44cacfaaa",
+        "followStore": "2bf3e2ca51a49b0a",
+        "markOrderDelivered": "d8c76797abf1a2fa",
+        "writeReview": "7d7a60e5c9216b16",
+        "trackPackage": "1d477a59a450113f",
+        "getOrder": "6a73d374b8333a88",
+        "listOrders": "c8a7cd63f8a3bec0",
+        "getProduct": "c699a18f08101954",
+        "getStore": "7ced48e30fd85832",
+        "listStoreProducts": "94d672e7263ec48d",
+        "suggestSearches": "84cfdce9b4d131d7",
+        "searchStore": "e6dc04f9affae877",
+        "getStoreReviews": "9aa0c57643a131fe",
+        "getStoreCollection": "de0dece2ee6357d1",
+        "getVariant": "96f81cbba93b5221",
+        "listCategories": "9b10fbf182fd519e",
+        "getProductReviews": "7ca9f02cf5e86245",
+        "browseCategory": "68426db619ca979c",
+        "getDiscoveryFeed": "0ea169368dd88ff0",
+        "searchProducts": "64ec817c9f97d4cd",
+        "listOffers": "64c5d1b2d1fb0d70",
+        "getStorePolicies": "f2dbf3c096f2b963",
+        "getStoreContacts": "3f48fcf136a106fd"
       }
     },
     "providers.shopdisney": {
@@ -218096,6 +218172,88 @@
       },
       "digests": {
         "licenseLookup": "7542f21b379f1ca0"
+      }
+    },
+    "providers.teacherspayteachers": {
+      "defs": {
+        "TptResourceArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "TptSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchResources": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TptSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getResource": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TptResourceArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchResources": "81310b1293c63592",
+        "getResource": "9d39aea5291d0e51"
       }
     },
     "providers.teamtailor": {
