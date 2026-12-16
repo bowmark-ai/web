@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,731 sites, generated 2026-12-16.
+# Every website Bowmark covers and the functions it has: 167,717 sites, generated 2026-12-16.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -2803,7 +2803,6 @@
 = eda1701b get_cc0_image#2bead2b8 get_motion_template#a5c4019e search_cc0_images#ddc3b527 search_motion_templates#fa35b73b
 = edc248a1 check_disqualifications#28ebd9b9 fetch#355145f7 find_connection_path#12dab8b8 find_shared_connections#cf50b6e1 get_address#31fd9ed4 get_companies#e751f8bf get_company#aea4b205 get_company_financials#5ed6884c get_corporate_group#675fde05 get_dataset_status#daea6ffc get_network#1a8be17c get_ownership#0b7161cf get_person#3f464758 list_company_officers#46df2cc2 list_company_owners#1d5e7567 list_person_appointments#e2e18873 list_subsidiaries#940e838d run_company_checks#e9b4f53e search#b72006b2 search_addresses#ceaad565 search_companies#201f1fc1 search_people#268b0722 search_sic_codes#73a33327 send_feedback#477fd170
 = edd8c83a search_inventory#dc97d957
-= eddc859c stellenSuchen#10f966df
 = ee174ce9 getSizePricing listPhotoCrystalShapes listShapes
 = ee1aa729 get_part#ff3b1809 list_categories#083fb033 search_parts#38c765c3
 = ee58fb4a compare_job_counts#5b1c1b7b compare_salaries#61121e96 get_salary_insights#c42850bf get_top_hiring_companies#961927ca match_jobs_to_profile#9281eedc report_view_status#c40b0385 search_jobs#9b56305a search_latest_jobs#7c4a8f8d
@@ -49548,7 +49547,6 @@ alessiasanti.com	61e64875
 alessio-vitelli.myshopify.com	a9af6443
 alessiocacciatore.com	61e64875
 alessocollection.myshopify.com	a9af6443
-alethahealth.com	da39a3ee
 alethiabooks.com	bb34c1bd
 aletta-angelique.myshopify.com	a9af6443
 alevia.ro	05a9bb9e
@@ -56119,7 +56117,6 @@ bakerlumber.net	da39a3ee
 bakermat.net	bb34c1bd
 bakerpublishinggroup.com	a7746365
 bakers-table-co.myshopify.com	a9af6443
-bakersauthority.com	da39a3ee
 bakersbell.myshopify.com	a9af6443
 bakersboutique.co.za	bb34c1bd
 bakerscutlery.com	bb34c1bd
@@ -61054,6 +61051,7 @@ bonjour-e-shop.myshopify.com	a9af6443
 bonjour-sante.ca	0b3a85ea
 bonjourdenver.com	05a9bb9e
 bonjourfete.com	4479a458
+bonjourlulu.com.ar	794b8973
 bonjourretail.com	61e64875
 bonkerscorner.com	a7746365
 bonlook.ca	61e64875
@@ -68320,7 +68318,6 @@ claycult.com	bb34c1bd
 clayharrisracing.myshopify.com	a9af6443
 clayimports.com	61e64875
 clayskintreats.com	bb34c1bd
-claysole.com	da39a3ee
 claystreetunit.myshopify.com	a9af6443
 claytonitalia.com	da39a3ee
 clb23.com	e7b8b954
@@ -71308,7 +71305,6 @@ credix.com	05a9bb9e
 credobeauty.com	53bf5172
 credogloves.myshopify.com	a9af6443
 credpayments.com	bb34c1bd
-creed.com	da39a3ee
 creedboutique.com	53bf5172
 creedfragrance.com	da39a3ee
 creeds-crests.myshopify.com	a9af6443
@@ -77881,7 +77877,6 @@ dynamiteaccessories.pk	bb34c1bd
 dynamiteleggings.co.uk	bb34c1bd
 dynamitemagic.nl	bb34c1bd
 dynamofitness.com.au	a9af6443
-dynaquestpc.com	da39a3ee
 dynashop.co.uk	bb34c1bd
 dynasty-hair-company-bvi.myshopify.com	a9af6443
 dynasty-ink.myshopify.com	a9af6443
@@ -82371,7 +82366,6 @@ explorit.net	bb34c1bd
 explorizona.com	bb34c1bd
 explosions-in-the-sky-us.myshopify.com	a9af6443
 expo-light.myshopify.com	a9af6443
-expocity.store	da39a3ee
 expodesigninc.com	bb34c1bd
 expodisc.myshopify.com	a9af6443
 expomueblesdeurope.com	da39a3ee
@@ -84579,7 +84573,6 @@ fiordibrasil.com	b1550f0a
 fiorgrass.myshopify.com	a9af6443
 fioriecolori.it	bb34c1bd
 fioriflorals.myshopify.com	a9af6443
-fioriscas-store.com	da39a3ee
 fioriwatches-com.myshopify.com	a9af6443
 fiorucci.com	a7746365
 fipco-storefront.myshopify.com	a9af6443
@@ -104340,6 +104333,7 @@ kessberlin.com	61e64875
 kessentials.com	bb34c1bd
 kessler-presents-merch.myshopify.com	a9af6443
 kessy.com.br	4479a458
+kestarcoffee.com	da39a3ee
 kestra.io	a58d2df5
 kestrelcyclestands.co.uk	bb34c1bd
 ketab.land	05a9bb9e
@@ -120350,7 +120344,6 @@ mykingdom.com.vn	4479a458
 mykitchenworktop.co.uk	bb34c1bd
 mykite.com.ua	61e64875
 mykitsch.ca	61e64875
-mykitsch.co.uk	da39a3ee
 mykitsch.com	4479a458
 mykobsession.co.uk	bb34c1bd
 mykonosofficial.in	61e64875
@@ -120781,6 +120774,7 @@ na-mea-hawaii-1.myshopify.com	a9af6443
 na8dhb-dd.myshopify.com	a9af6443
 naacp-san-luis-obispo-county-branch.myshopify.com	a9af6443
 naadam.co	fc552df4
+naak.com	37007769
 naaman-official.myshopify.com	a9af6443
 naaptol.in	b1550f0a
 naaptoloffers.com	a7746365
@@ -121775,7 +121769,6 @@ neck-nest.myshopify.com	a9af6443
 neckersjewelers.com	bb34c1bd
 neckfix.myshopify.com	a9af6443
 necoa.blue	da39a3ee
-necoa.dev	da39a3ee
 necoclock.com	05a9bb9e
 necora.myshopify.com	a9af6443
 nectaraesthetics.myshopify.com	a9af6443
@@ -123129,7 +123122,6 @@ noacss.pk	05a9bb9e
 noadr.com	fde950fe
 noah-living.com	61e64875
 noah-reid.myshopify.com	a9af6443
-noah.com.au	da39a3ee
 noahkahan.com	a7746365
 noahny.com	e7b8b954
 noahrinker.myshopify.com	a9af6443
@@ -125487,7 +125479,6 @@ one-voice-childrens-choir-cds-and-merchandise.myshopify.com	a9af6443
 one-world-shop-cleveland.myshopify.com	a9af6443
 one-world-zero-waste-1.myshopify.com	a9af6443
 one-yarn-shop.myshopify.com	a9af6443
-one2threejewelry.com	da39a3ee
 one2twelve.com	61e64875
 one4wall.app	da39a3ee
 one8.com	a7746365
@@ -136272,7 +136263,6 @@ rekindleyourheart.com	bb34c1bd
 reklamation24.de	98c39ed8
 reknihy.cz	05a9bb9e
 rekrow-hiroshima.myshopify.com	a9af6443
-rekruter.de	eddc859c
 rektangulo.com	bb34c1bd
 rekze.com	bb34c1bd
 relais-plein-air-vip.myshopify.com	a9af6443
@@ -144329,7 +144319,6 @@ sicher24.de	da39a3ee
 sicherheitsbedarf24.de	bb34c1bd
 sicherheitsshop.at	a9af6443
 sicilia-vineyards.myshopify.com	61e64875
-siciliaavocado.it	da39a3ee
 sicis.com	665d0630
 sick-wax-world.myshopify.com	a9af6443
 sickframes.myshopify.com	a9af6443
@@ -144338,7 +144327,6 @@ sicmaui.myshopify.com	a9af6443
 sicotas.com	a7746365
 sicothing.com	61e64875
 sicscientific.co.uk	05a9bb9e
-sicsense.in	da39a3ee
 siculacosmeticssrl.myshopify.com	a9af6443
 sid-hill-transport-merchandise.myshopify.com	a9af6443
 sidai-designs.myshopify.com	a9af6443
@@ -148440,7 +148428,6 @@ stabilekids.myshopify.com	a9af6443
 stabilus-safety.de	4479a458
 stablemassage.myshopify.com	a9af6443
 stablewarez.com	bb34c1bd
-stabraq.com	da39a3ee
 stabzaeune.at	a9af6443
 staceygoldendesigns.myshopify.com	a9af6443
 staceywest.net	05a9bb9e
@@ -149926,7 +149913,6 @@ stunning-landscapes.myshopify.com	a9af6443
 stunninggift4u.com	bb34c1bd
 stunt-academy.myshopify.com	a9af6443
 stuntlisting.myshopify.com	a9af6443
-stupell.com	da39a3ee
 stupiddreamrecords.myshopify.com	a9af6443
 sturcookware.de	fc552df4
 sturdy.co	a9af6443
@@ -160323,7 +160309,6 @@ tuhogaronline.com	da39a3ee
 tuilus-shop.myshopify.com	a9af6443
 tuincentrum-van-der-wurff.myshopify.com	a9af6443
 tukanim.com	05a9bb9e
-tukshoes.eu	da39a3ee
 tuksonora.com	61e64875
 tula-canada.myshopify.com	a9af6443
 tula-wellness-aesthetics.myshopify.com	a9af6443
@@ -160531,6 +160516,7 @@ tv24.lt	0d8915ec
 tv4u.com.ua	05a9bb9e
 tvbcsw-uk.myshopify.com	a9af6443
 tvbeugels.be	a7746365
+tvbeugels.nl	4479a458
 tvbgone.com	05a9bb9e
 tvbweb01.myshopify.com	a9af6443
 tvdmconsultants.myshopify.com	a9af6443
@@ -167115,7 +167101,6 @@ wilkinsbridal.co.nz	bb34c1bd
 wilkinsonguitars.com.au	bb34c1bd
 wilkinsonpublishing.com.au	bb34c1bd
 wilkinsons.tv	05a9bb9e
-wilkinsonsword.com	da39a3ee
 wilkshire-consulting-online-store.myshopify.com	a9af6443
 will-188.myshopify.com	a9af6443
 will-mitchell-6695.myshopify.com	a9af6443
