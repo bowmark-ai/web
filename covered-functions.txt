@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,536 sites, generated 2026-12-16.
+# Every website Bowmark covers and the functions it has: 167,523 sites, generated 2026-12-16.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -48590,6 +48590,7 @@ afterinject.com	4479a458
 afterlife-ofc.myshopify.com	a9af6443
 afterlight.co	61e64875
 aftermagazine.com	bb34c1bd
+aftermarket-custom-parts.com	da39a3ee
 aftermarket-hq.myshopify.com	a9af6443
 aftermath-surviving-psychopathy.org	05a9bb9e
 aftermath.finance	27583a30
@@ -49385,7 +49386,6 @@ albany-firebirds-store.myshopify.com	a9af6443
 albanybedroom.myshopify.com	a9af6443
 albanypark.com	a7746365
 albanywalker.com	bb34c1bd
-albarakmobile.com	da39a3ee
 albascent.com	05a9bb9e
 albastakionline.com	05a9bb9e
 albayanperfumes.com	a7746365
@@ -50413,7 +50413,6 @@ altaiskis.com	bb34c1bd
 altamira.edu.ec	685e74a3
 altapasa.myshopify.com	a9af6443
 altarofangel.com	bb34c1bd
-altatechnologies.com	da39a3ee
 altcoindailyshop.myshopify.com	a9af6443
 alteclansing.com	a7746365
 altecproducts.com	05a9bb9e
@@ -51113,7 +51112,6 @@ amylemons.com	bb34c1bd
 amymalkan.myshopify.com	a9af6443
 amymigdalia.myshopify.com	a9af6443
 amymyersmd.com	4479a458
-amyojewelry.com	da39a3ee
 amys-creations-by-the-sea.myshopify.com	a9af6443
 amyscrescentmoon.myshopify.com	a9af6443
 amyscripts.myshopify.com	a9af6443
@@ -71342,6 +71340,7 @@ crewclothing.co.uk	a7746365
 crewoutfitters.com	da39a3ee
 crewre.jp	a7746365
 crews-beyond-limits.myshopify.com	a9af6443
+crezly.com	da39a3ee
 crg.ca	da39a3ee
 crgleader.com	bb34c1bd
 crhomefurn.com	a7746365
@@ -81696,7 +81695,6 @@ europetheband.com	685e74a3
 europvc.rs	05a9bb9e
 eurosalve.com	05a9bb9e
 eurosdiscounts.com	05a9bb9e
-eurosec.eu	da39a3ee
 euroshineshop.myshopify.com	a9af6443
 euroshop.co.za	bb34c1bd
 euroshot.de	05a9bb9e
@@ -83387,6 +83385,7 @@ fashionsarah.com	a9af6443
 fashionsforfurryfriends.myshopify.com	a9af6443
 fashionsis.com	61e64875
 fashionspark.com	fc552df4
+fashiontex.in	da39a3ee
 fashionunited.com	da39a3ee
 fashionweekonline.com	05a9bb9e
 fashionworld.tv	05a9bb9e
@@ -85629,7 +85628,6 @@ focusauto.com	bb34c1bd
 focuscamera.com	a7746365
 focusclothing.pk	61e64875
 focusmedication.com	bb34c1bd
-focusproaudio.com	da39a3ee
 focusschoolsoftware.com	05a9bb9e
 focusshield.com	05a9bb9e
 focustrading.com.au	bb34c1bd
@@ -94174,7 +94172,6 @@ hellochinatrip.com	bb34c1bd
 hellococo.me	05a9bb9e
 hellofresh.com	c015af9c
 hellofrienduk.myshopify.com	a9af6443
-hellogoodjuju.com	da39a3ee
 hellogpl.com	bb34c1bd
 hellohamilton.myshopify.com	a9af6443
 hellohandmademarket.myshopify.com	a9af6443
@@ -103521,7 +103518,6 @@ karmanauto.com	bb34c1bd
 karmanepalcrafts.com	61e64875
 karmanhealthcare.com	05a9bb9e
 karmaoriginal.com	fc552df4
-karmaripple.com	da39a3ee
 karmasgems.com	a7746365
 karmatudecandles.myshopify.com	a9af6443
 karmen-sense.myshopify.com	a9af6443
@@ -104124,7 +104120,6 @@ kennyfeidler.myshopify.com	a9af6443
 kennyfuels.ie	bb34c1bd
 kennyhoopla-merch.myshopify.com	a9af6443
 kennyrogersroasters.ae	bb34c1bd
-kennys.de	da39a3ee
 kennysmithallstarweekend.myshopify.com	a9af6443
 kennyswarehousesteals.com	da39a3ee
 kennytunison.myshopify.com	a9af6443
@@ -109250,7 +109245,6 @@ lillyy.net	a7746365
 lilmunchkinsks.myshopify.com	a9af6443
 lilo-premium-ikan-bilis-powder.myshopify.com	a9af6443
 liloblossom-store.myshopify.com	a9af6443
-lilpeep.com	da39a3ee
 lilredstattoo.myshopify.com	a9af6443
 lils-tie-dye.myshopify.com	a9af6443
 liltulips.com	da39a3ee
@@ -118651,7 +118645,6 @@ motiv8-church.myshopify.com	a9af6443
 motivational-9393.myshopify.com	a9af6443
 motivationalhypnotherapy.com	bb34c1bd
 motivatorsuae.com	bb34c1bd
-motivmotorsport.com	da39a3ee
 moto-farkles.myshopify.com	a9af6443
 moto-guild.myshopify.com	a9af6443
 moto-hose.myshopify.com	a9af6443
@@ -118928,7 +118921,6 @@ mperfumegh.com	bb34c1bd
 mpet.co.za	bb34c1bd
 mpfpi.com	bb34c1bd
 mpharmaco.com	bb34c1bd
-mphbeauty.com	da39a3ee
 mphclubshop.myshopify.com	a9af6443
 mphmerchant.co.uk	bb34c1bd
 mphonline.com	a7746365
@@ -119114,6 +119106,7 @@ mrsthompsonstreasures.com	bb34c1bd
 mrstore.com.pk	a7746365
 mrstranskitchen.com.au	bb34c1bd
 mrsurgicalstore.com	bb34c1bd
+mrsushi.sk	da39a3ee
 mrtaustralia.com.au	bb34c1bd
 mrtc.com	685e74a3
 mrtiedye.myshopify.com	a9af6443
@@ -122080,7 +122073,6 @@ new-homes-niche.myshopify.com	a9af6443
 new-jersey-triumph-association.myshopify.com	a9af6443
 new-kintan-modular.myshopify.com	a9af6443
 new-leaf-paper.myshopify.com	a9af6443
-new-leaf-products.com	da39a3ee
 new-life-spa.myshopify.com	a9af6443
 new-lights.com	bb34c1bd
 new-lost-city-merch.myshopify.com	a9af6443
@@ -123210,7 +123202,6 @@ nonicvapes.com	bb34c1bd
 nonin-medical.myshopify.com	a9af6443
 nonnoandrea.it	05a9bb9e
 nonohana-tsukasa.myshopify.com	a9af6443
-nononsense.com	da39a3ee
 nonprofitunion.myshopify.com	a9af6443
 nonsensia.pl	05a9bb9e
 nonsolocasadue.it	05a9bb9e
@@ -126648,7 +126639,6 @@ ourhijabilife.myshopify.com	a9af6443
 ourhome.ph	a7746365
 ourhome305.com	a7746365
 ourhometoyours.co.uk	bb34c1bd
-ourkidsasd.com	da39a3ee
 ourladyofkibeho.myshopify.com	a9af6443
 ourleanjourney.com	bb34c1bd
 ourlovelynaturals.myshopify.com	a9af6443
@@ -152295,7 +152285,6 @@ tblsh.myshopify.com	a9af6443
 tbmx.org	da39a3ee
 tboakmerch.myshopify.com	a9af6443
 tboltusa.com	da39a3ee
-tbotech.com	da39a3ee
 tbparts.com	bb34c1bd
 tbq.ca	a9af6443
 tbs-comics.myshopify.com	a9af6443
@@ -161781,7 +161770,6 @@ urbanshop.co.in	a7746365
 urbanshop.rs	357f4ac8
 urbansketchers.org	05a9bb9e
 urbanskin.myshopify.com	a9af6443
-urbanskinrx.com	da39a3ee
 urbansole.com.pk	a7746365
 urbansophistication.com	a7746365
 urbanspacestore.in	a7746365
@@ -165447,7 +165435,6 @@ waterworldatelier.myshopify.com	a9af6443
 waterxcorp.myshopify.com	a9af6443
 watery.de	61e64875
 watery.dk	4479a458
-watery.ie	da39a3ee
 watery.nl	da39a3ee
 watery.no	4479a458
 watery.se	4479a458
@@ -167714,7 +167701,6 @@ woodpatch.com.au	bb34c1bd
 woodpeck.com	a7746365
 woodpecker-games.myshopify.com	a9af6443
 woodpic.de	a9af6443
-woodprairie.com	da39a3ee
 woodranch.myshopify.com	a9af6443
 woodridge-merch.myshopify.com	a9af6443
 woodronic.shop	a9af6443
@@ -168814,6 +168800,7 @@ yakima-eu.myshopify.com	a9af6443
 yakima.com	a7746365
 yakirabella.com	61e64875
 yaknyetiretails.myshopify.com	a9af6443
+yakutathealth.org	da39a3ee
 yakuzamotorsport.com.au	bb34c1bd
 yald-store.myshopify.com	a9af6443
 yale.co.nz	bb34c1bd
