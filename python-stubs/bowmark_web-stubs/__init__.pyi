@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 1400731f11dabdb19e0cf5e686b4524dc85c1a75ff05df6300320771c0fb97e0
-# 104 capabilities, 1188 providers, 7462 typed functions, 20 refused.
+# Manifest version: 141d2fc41ebab0175c6cd0424449d78ad16007db784a8943a19889fda772cb85
+# 104 capabilities, 1188 providers, 7463 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -18023,6 +18023,12 @@ class Prv_brew7_brew7MenuCategoryDetail_Out(TypedDict):
     url: str
     description: str | None
     items: list[str]
+    drinks: list[Prv_brew7_brew7Drink_Out]
+
+class Prv_brew7_brew7Drink_Out(TypedDict):
+    name: str
+    url: str
+    description: str | None
 
 class Prv_bricklink_categories_return_Out(TypedDict):
     categories: list[Prv_bricklink_BricklinkCategory_Out]
@@ -46518,6 +46524,24 @@ class Prv_gofundme_GofundmeCategory_Out(TypedDict):
     id: float
     name: str
     fundraiserCount: float
+
+class Prv_gofundme_GofundmeCommentsArgs_In(TypedDict):
+    slug: str
+
+class Prv_gofundme_GofundmeCommentsResult_Out(TypedDict):
+    slug: str
+    comments: list[Prv_gofundme_GofundmeFundraiserComment_Out]
+    hasMore: bool
+
+class Prv_gofundme_GofundmeFundraiserComment_Out(TypedDict):
+    id: str
+    createdAt: str | None
+    text: str | None
+    authorName: str | None
+    isAnonymous: bool
+    donationAmount: float | None
+    currency: str | None
+    photoUrls: list[str]
 
 class Prv_gofundme_GofundmeUpdatesArgs_In(TypedDict):
     slug: str
@@ -127881,8 +127905,8 @@ class Prv_brew7(Protocol):
     """
 
     async def listStores(self, args: Prv_brew7_brew7ListStoresArgs_In, /) -> Prv_brew7_brew7StorePage_Out:
-        """Lists 7 Brew stands (state, city, street, page url), optionally filtered by state code
-        and/or city.
+        """Lists 7 Brew stands (state, city, street, page url) by state code alone (every stand in
+        that state, complete) or state plus city.
         """
 
     async def getStore(self, url: str, /) -> Prv_brew7_brew7Store_Out:
@@ -127892,7 +127916,9 @@ class Prv_brew7(Protocol):
         """Lists the 7 Brew drink menu categories."""
 
     async def getMenuCategory(self, slug: str, /) -> Prv_brew7_brew7MenuCategoryDetail_Out:
-        """Reads one menu category: its blurb and the drink names in it."""
+        """Reads one menu category: its blurb, the drink names in it, and each drink page (name,
+        url, description).
+        """
 
 class Prv_bricklink(Protocol):
     """BrickLink, the LEGO marketplace and catalogue: search sets, parts and minifigures with
@@ -141625,6 +141651,11 @@ class Prv_gofundme(Protocol):
     async def listCategories(self, /) -> Prv_gofundme_GofundmeCategoriesResult_Out:
         """Lists the main fundraiser categories with their numeric ids and fundraiser counts, for
         the categoryId filter on searchFundraisers.
+        """
+
+    async def listFundraiserComments(self, args: Prv_gofundme_GofundmeCommentsArgs_In, /) -> Prv_gofundme_GofundmeCommentsResult_Out:
+        """Lists the donor comments on a public fundraiser, newest first: text, date, donor name,
+        donation amount and photos. The latest 20 only.
         """
 
     async def listFundraiserUpdates(self, args: Prv_gofundme_GofundmeUpdatesArgs_In, /) -> Prv_gofundme_GofundmeUpdatesResult_Out:

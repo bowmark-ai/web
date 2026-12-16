@@ -1,5 +1,5 @@
 {
-  "version": "1400731f11dabdb19e0cf5e686b4524dc85c1a75ff05df6300320771c0fb97e0",
+  "version": "141d2fc41ebab0175c6cd0424449d78ad16007db784a8943a19889fda772cb85",
   "units": {
     "address_validation": {
       "defs": {
@@ -37894,10 +37894,10 @@
         ]
       },
       "digests": {
-        "listStores": "e1625eb8b940a075",
-        "getStore": "4f9279a242b7e2cb",
-        "listMenuCategories": "5fe4d4e7584974af",
-        "getMenuCategory": "f09b4a1495e1814b"
+        "listStores": "8b10989ef8fc2af5",
+        "getStore": "a3e50a410613085a",
+        "listMenuCategories": "07d5c34d4c4287c4",
+        "getMenuCategory": "e84984aa9219faf8"
       }
     },
     "providers.bricklink": {
@@ -100069,6 +100069,18 @@
     },
     "providers.gofundme": {
       "defs": {
+        "GofundmeCommentsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "GofundmeDonationsArgs": {
           "k": "object",
           "props": [
@@ -100184,6 +100196,16 @@
           }
         ],
         "listCategories": [],
+        "listFundraiserComments": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GofundmeCommentsArgs"
+            },
+            "optional": false
+          }
+        ],
         "listFundraiserUpdates": [
           {
             "name": "args",
@@ -100196,12 +100218,13 @@
         ]
       },
       "digests": {
-        "searchFundraisers": "5c7edc5df5c5b6cd",
-        "getCharity": "4b12110e92e235cf",
-        "getFundraiser": "e03ea4aba2d00ec4",
-        "listFundraiserDonations": "04e755588fd68e05",
-        "listCategories": "2315a52dca3948fc",
-        "listFundraiserUpdates": "e28990216594805f"
+        "searchFundraisers": "db846e47bb92e61b",
+        "getCharity": "17473809feea1251",
+        "getFundraiser": "56c1e71cb5546d45",
+        "listFundraiserDonations": "1a9ec81824d19618",
+        "listCategories": "79d94371fca9908a",
+        "listFundraiserComments": "cbef7bf80b57fdf7",
+        "listFundraiserUpdates": "0ec5fd57cb8ab8b4"
       }
     },
     "providers.goldin": {

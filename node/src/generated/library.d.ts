@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 1400731f11dabdb19e0cf5e686b4524dc85c1a75ff05df6300320771c0fb97e0
-// 104 capabilities, 1188 providers, 7490 typed functions, 20 refused.
+// Manifest version: 141d2fc41ebab0175c6cd0424449d78ad16007db784a8943a19889fda772cb85
+// 104 capabilities, 1188 providers, 7491 typed functions, 20 refused.
 // 152,045 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -28334,12 +28334,19 @@ interface brew7MenuCategory {
   url: string;
 }
 
+interface brew7Drink {
+  name: string;
+  url: string;
+  description: string | null;
+}
+
 interface brew7MenuCategoryDetail {
   slug: string;
   name: string;
   url: string;
   description: string | null;
   items: string[]; // drink names
+  drinks: brew7Drink[]; // the category's drink pages from the site index
 }
 
 interface brew7ListStoresArgs {
@@ -28364,8 +28371,8 @@ interface brew7StorePage {
    */
   interface Unit {
     /**
-     * Lists 7 Brew stands (state, city, street, page url), optionally filtered by state code
-     * and/or city.
+     * Lists 7 Brew stands (state, city, street, page url) by state code alone (every stand in that
+     * state, complete) or state plus city.
      */
     listStores(args: brew7ListStoresArgs): Promise<brew7StorePage>;
 
@@ -28375,7 +28382,10 @@ interface brew7StorePage {
     /** Lists the 7 Brew drink menu categories. */
     listMenuCategories(): Promise<brew7MenuCategory[]>;
 
-    /** Reads one menu category: its blurb and the drink names in it. */
+    /**
+     * Reads one menu category: its blurb, the drink names in it, and each drink page (name, url,
+     * description).
+     */
     getMenuCategory(slug: string): Promise<brew7MenuCategoryDetail>;
   }
 }
@@ -70672,6 +70682,23 @@ interface GofundmeUpdatesResult {
   hasMore: boolean; // older updates exist beyond the 20 returned
 }
 
+interface GofundmeFundraiserComment {
+  id: string;
+  createdAt: string | null;
+  text: string | null;
+  authorName: string | null;
+  isAnonymous: boolean;
+  donationAmount: number | null; // the donation this comment came with
+  currency: string | null;
+  photoUrls: string[];
+}
+
+interface GofundmeCommentsResult {
+  slug: string;
+  comments: GofundmeFundraiserComment[];
+  hasMore: boolean; // older comments exist beyond the 20 returned
+}
+
 interface GofundmeFundraiser {
   id: string;
   slug: string; // current slug; a retired one redirects to it
@@ -70741,6 +70768,10 @@ interface GofundmeCategoriesResult {
   categories: GofundmeCategory[];
 }
 
+interface GofundmeCommentsArgs {
+  slug: string;
+}
+
 interface GofundmeUpdatesArgs {
   slug: string;
 }
@@ -70799,6 +70830,12 @@ interface GofundmeCharity {
      * categoryId filter on searchFundraisers.
      */
     listCategories(): Promise<GofundmeCategoriesResult>;
+
+    /**
+     * Lists the donor comments on a public fundraiser, newest first: text, date, donor name,
+     * donation amount and photos. The latest 20 only.
+     */
+    listFundraiserComments(args: GofundmeCommentsArgs): Promise<GofundmeCommentsResult>;
 
     /**
      * Lists the organiser's updates on a public fundraiser: text, date, author, photos and video
