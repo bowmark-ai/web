@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,541 sites, generated 2026-12-16.
+# Every website Bowmark covers and the functions it has: 167,540 sites, generated 2026-12-16.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -64656,7 +64656,6 @@ cannabismo.org	bb34c1bd
 cannabismuseum-amsterdam.com	bb34c1bd
 cannabisshop-2.myshopify.com	a9af6443
 cannabisshoponline.co.uk	bb34c1bd
-cannabivo.com	da39a3ee
 cannabliss.menu	bb34c1bd
 cannabuddy.com	bb34c1bd
 cannac.in	a7746365
@@ -146599,6 +146598,7 @@ solawave.co	4479a458
 solawoodflowers.com	a7746365
 solaworld.in	da39a3ee
 solbari.com.au	61e64875
+soldanet.com	da39a3ee
 soldat.fr	4479a458
 soldejaneiro.com	134ddf07
 solderconnection.com	bb34c1bd
@@ -148940,7 +148940,6 @@ stevensa.com	61e64875
 stevensmagic.com	a7746365
 steves-outdoor-adventure-store.myshopify.com	a9af6443
 steves-snow-store.myshopify.com	a9af6443
-steveshallmark.com	da39a3ee
 stevesilver.com	bb34c1bd
 steveslyjapaneseart.com	bb34c1bd
 stevesmithmusicsite.myshopify.com	a9af6443

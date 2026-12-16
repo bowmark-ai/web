@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,541 sites, generated 2026-12-16.
+# Every website Bowmark covers: 167,540 sites, generated 2026-12-16.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -61645,7 +61645,6 @@ cannabismo.org	Cannabismo	6
 cannabismuseum-amsterdam.com	Cannabis Museum Amsterdam	6
 cannabisshop-2.myshopify.com	Cannabis Shop	10
 cannabisshoponline.co.uk	Cannabis Shop Online	6
-cannabivo.com	cannabivo.com	4
 cannabliss.menu	Cannabliss	6
 cannabuddy.com	CannaBuddy	6
 cannac.in	Cannac	22
@@ -143588,6 +143587,7 @@ solawave.co	solawave.co	14
 solawoodflowers.com	Sola Wood Flowers	22
 solaworld.in	solaworld.in	14
 solbari.com.au	Solbari	22
+soldanet.com	soldanet.com	8
 soldat.fr	soldat.fr	14
 soldejaneiro.com	Sol de Janeiro	26
 solderconnection.com	Solder Connection	6
@@ -145929,7 +145929,6 @@ stevensa.com	St.Even Colombia	22
 stevensmagic.com	Stevens Magic Emporium	22
 steves-outdoor-adventure-store.myshopify.com	Steves Outdoor Adventure Store	10
 steves-snow-store.myshopify.com	Steves Snow Store	10
-steveshallmark.com	steveshallmark.com	14
 stevesilver.com	Steve Silver Company	6
 steveslyjapaneseart.com	Steve Sly Japanese Art	6
 stevesmithmusicsite.myshopify.com	SteveSmithMusicSite	10
