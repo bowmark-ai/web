@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 0009872d68d6821fc2765f47efe8149f042791ba68b92d04e4263358a18830ea
-// 7433 checked, 20 unchecked.
+// Manifest version: 1c920d822285878c9f0f10d4bea74109e73255a7fa0967a4941d08bda1fc842e
+// 7444 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "0009872d68d6821fc2765f47efe8149f042791ba68b92d04e4263358a18830ea",
+  "version": "1c920d822285878c9f0f10d4bea74109e73255a7fa0967a4941d08bda1fc842e",
   "units": {
     "address_validation": {
       "defs": {
@@ -9724,6 +9724,159 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "search": "b7e4a93d4b4f2ab2",
         "getProduct": "2c52e2026699ba0f"
+      }
+    },
+    "providers.abcnews": {
+      "defs": {
+        "GetArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "ListLatestArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchNewsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "story"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "video"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "story,video"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "published:desc"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "published:asc"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "createdAt:desc"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "createdAt:asc"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listTopStories": [],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetArticleArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchNews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchNewsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listLatestStories": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListLatestArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listTopStories": "78c6bcd6cc3c3c60",
+        "getArticle": "54a2c0e1d503ab70",
+        "searchNews": "398ae051b6031cbb",
+        "listLatestStories": "324fa86a1f5bb393"
       }
     },
     "providers.abercrombie": {
@@ -58791,6 +58944,46 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.crunchyroll": {
       "defs": {
+        "CrunchyrollBrowseCatalogArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "popularity"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newly_added"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "alphabetical"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "CrunchyrollSearchCatalogArgs": {
           "k": "object",
           "props": [
@@ -58878,6 +59071,17 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "browseCatalog": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CrunchyrollBrowseCatalogArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listGenres": [],
         "getSeries": [
           {
             "name": "args",
@@ -58910,10 +59114,12 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchCatalog": "f9caaa3d673a5751",
-        "getSeries": "9cd27a544a9a232e",
-        "listSeasons": "a3d81b4607c3dfb4",
-        "listEpisodes": "5d1ec059f903efb3"
+        "searchCatalog": "b1f4653812460e74",
+        "browseCatalog": "32416e9eed7a8a8a",
+        "listGenres": "6029279ef8073ba6",
+        "getSeries": "abb5202b513d0513",
+        "listSeasons": "e56c2217cfacf819",
+        "listEpisodes": "f009faf877550d28"
       }
     },
     "providers.crutchfield": {
@@ -132787,6 +132993,51 @@ export const VALIDATORS: ValidatorTable = {
         "search": "068d1cfb4e353380"
       }
     },
+    "providers.legacy": {
+      "defs": {
+        "legacySearchObituariesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchObituaries": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "legacySearchObituariesArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchObituaries": "c1b5f3a00237359a"
+      }
+    },
     "providers.legacyhomesal": {
       "defs": {},
       "functions": {
@@ -156150,6 +156401,10 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GetProfileArgs": {
+          "k": "object",
+          "props": []
+        },
         "GetRecipeArgs": {
           "k": "object",
           "props": [
@@ -156416,6 +156671,35 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getProfile": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetProfileArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "listSavedItems": [
           {
             "name": "args",
@@ -156447,22 +156731,23 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listHeadlines": "2de60486024f757a",
-        "listSectionHeadlines": "46b0a2f8af33e7ea",
-        "getArticle": "1a6e222709727f4a",
-        "listLatestStories": "2de60486024f757a",
-        "listVideos": "2de60486024f757a",
-        "listPodcasts": "2de60486024f757a",
-        "getVideo": "44e4f44c0ad38da0",
-        "listSelectDeals": "a4751fe9345dc989",
-        "getRecipe": "a6ee6e374ae8afa4",
-        "getSlideshow": "943367099ec7e27a",
-        "getLiveBlog": "7e4cd7eaa3f2ad62",
-        "listSections": "b20caf7ada0d762b",
-        "searchArticles": "566198c2f7b84c10",
-        "listNewsletters": "eef3e72cc9f400e1",
-        "getAuthor": "8b0ccaeb44c45898",
-        "listSavedItems": "e8e67bd025ead822"
+        "listHeadlines": "0b5f91465ef65267",
+        "listSectionHeadlines": "e17dfd77bc7b4727",
+        "getArticle": "68c42fd617f279a4",
+        "listLatestStories": "0b5f91465ef65267",
+        "listVideos": "0b5f91465ef65267",
+        "listPodcasts": "0b5f91465ef65267",
+        "getVideo": "4e5394020812ca4c",
+        "listSelectDeals": "1ebf9cb6f134cda6",
+        "getRecipe": "fe99d993c5bdbe17",
+        "getSlideshow": "edb1f1d7db12cbcc",
+        "getLiveBlog": "82742d2c01f907c3",
+        "listSections": "cb8d95f0e6ad6cb6",
+        "searchArticles": "b6c5f8cd62cf67f1",
+        "listNewsletters": "9a2ff903c01801e9",
+        "getAuthor": "f97645bf56ba09bf",
+        "getProfile": "d004adff7e2c57b4",
+        "listSavedItems": "711838f8c3df8e97"
       }
     },
     "providers.nbcsports": {
@@ -209855,6 +210140,32 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "SsaGetPopularBabyNamesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "top",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "SsaListHearingOfficesArgs": {
           "k": "object",
           "props": [
@@ -209888,6 +210199,16 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getPopularBabyNames": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SsaGetPopularBabyNamesArgs"
+            },
+            "optional": true
+          }
+        ],
         "getAnnualFigures": [],
         "getFullRetirementAge": [
           {
@@ -209941,12 +210262,13 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getAnnualFigures": "0867b0dd8b048495",
-        "getFullRetirementAge": "ba620faa7bd9328a",
-        "getFieldOffice": "26b9851d8783cd18",
-        "listHearingOffices": "80634c4a5ead7c8a",
-        "offices": "97dc47aad36314b1",
-        "aljStats": "9834212166d10bef"
+        "getPopularBabyNames": "95bf56515dc8625f",
+        "getAnnualFigures": "1a1d5cbfaf201562",
+        "getFullRetirementAge": "f888200c07a1f523",
+        "getFieldOffice": "801285ce649e8e0b",
+        "listHearingOffices": "f46d85f3992235d4",
+        "offices": "3b00c158e32cedc3",
+        "aljStats": "0bb66231248296c3"
       }
     },
     "providers.stackexchange": {
@@ -227145,6 +227467,88 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "listLatest": "a2ad5e8d6a706794",
         "search": "42b6379a72da00a3"
+      }
+    },
+    "providers.tomshardware": {
+      "defs": {
+        "ListLatestArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listLatest": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListLatestArgs"
+            },
+            "optional": true
+          }
+        ],
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listLatest": "f62eb7145b2ea892",
+        "search": "7c43c9b875fa5bd3"
       }
     },
     "providers.topcashback": {

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 0009872d68d6821fc2765f47efe8149f042791ba68b92d04e4263358a18830ea
-// 104 capabilities, 1182 providers, 7461 typed functions, 20 refused.
+// Manifest version: 1c920d822285878c9f0f10d4bea74109e73255a7fa0967a4941d08bda1fc842e
+// 104 capabilities, 1185 providers, 7472 typed functions, 20 refused.
 // 152,045 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -7990,6 +7990,114 @@ interface AautoProduct {
      * not carry the site's own product data block.
      */
     getProduct(url: string): Promise<AautoProduct>;
+  }
+}
+
+declare namespace BowmarkProvider_abcnews {
+  // ── ABC News — the unit's own declarations, verbatim ──
+interface StoryRow {
+  id: string | null;
+  kind: string; // article or video
+  headline: string;
+  description: string | null;
+  section: string | null; // section front, e.g. Politics, US, International
+  url: string; // abcnews.com URL; getArticle takes it when kind is article
+  publishedAt: string | null; // ISO 8601
+  imageUrl: string | null;
+}
+
+interface TopStories {
+  breaking: StoryRow | null; // the breaking-news banner, null when none is up
+  total: number;
+  items: StoryRow[];
+}
+
+interface LatestStories {
+  total: number;
+  items: StoryRow[];
+  coverage: ListCoverage;
+}
+
+interface GetArticleArgs {
+  url: string;
+}
+
+interface Article {
+  id: string;
+  url: string;
+  headline: string;
+  description: string | null;
+  section: string | null;
+  authors: { name: string; url: string | null }[];
+  publishedAt: string | null;
+  modifiedAt: string | null;
+  wordCount: number | null;
+  tags: string[];
+  text: string; // body as plain text, paragraphs split by a blank line
+  html: string; // body as the site's own HTML
+  leadVideo: { id: string; title: string | null; duration: string | null } | null;
+}
+
+interface SearchNewsArgs {
+  query: string;
+  type?: "story" | "video" | "story,video"; // default story,video
+  sort?: "published:desc" | "published:asc" | "createdAt:desc" | "createdAt:asc"; // default published:desc (newest first)
+  limit?: number; // 1-50, default 10
+  offset?: number; // pass the previous answer's nextOffset
+  after?: string; // coverage.nextCursor of an earlier answer with the same query: the next results
+}
+
+interface SearchNewsPage {
+  total: number; // all matches for the query
+  offset: number;
+  nextOffset: number | null;
+  items: StoryRow[];
+  typeCounts: Record<string, number>;
+  coverage: ListCoverage;
+}
+
+interface ListLatestArgs {
+  limit?: number; // 1-100, default 30
+  after?: string; // coverage.nextCursor of an earlier answer: the next stories in the sitemap
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * ABC News (abcnews.com): top stories, section fronts, articles, search, videos and
+   * transcripts, live blogs, authors and shows. Surveyed, not built yet.
+   */
+  interface Unit {
+    /**
+     * List the ABC News homepage's stories and videos in the order the editors placed them, with
+     * the breaking-news banner when one is up.
+     */
+    listTopStories(): Promise<TopStories>;
+
+    /**
+     * Read one ABC News story in full by URL or numeric id: headline, authors, section, times,
+     * body text and HTML, topic tags and lead video.
+     */
+    getArticle(args: GetArticleArgs): Promise<Article>;
+
+    /**
+     * Search ABC News stories and videos by keyword with the site's own search: type filter,
+     * newest or oldest first, offset paging and the total match count.
+     */
+    searchNews(args: SearchNewsArgs): Promise<SearchNewsPage>;
+
+    /**
+     * List the newest ABC News stories from its news sitemap, newest first: headline, section, URL
+     * and publish time.
+     */
+    listLatestStories(args: ListLatestArgs): Promise<LatestStories>;
   }
 }
 
@@ -43819,6 +43927,12 @@ interface CrunchyrollSearchCatalogArgs {
   after?: string; // coverage.nextCursor of an earlier answer for the same query and type: the next rows
 }
 
+interface CrunchyrollBrowseCatalogArgs {
+  sort?: "popularity" | "newly_added" | "alphabetical"; // default popularity
+  limit?: number; // default 10
+  after?: string; // coverage.nextCursor of an earlier answer for the same sort: the next rows
+}
+
 interface CrunchyrollSeriesIdArgs {
   seriesId: string;
 }
@@ -43831,6 +43945,24 @@ interface CrunchyrollSearchPage {
   total: number;
   items: (CrunchyrollSeriesRow | CrunchyrollEpisodeRow)[];
   coverage: ListCoverage;
+}
+
+interface CrunchyrollBrowsePage {
+  total: number;
+  items: CrunchyrollSeriesRow[];
+  coverage: ListCoverage;
+}
+
+interface CrunchyrollGenreRow {
+  id: string;
+  title: string;
+  description: string;
+  slug: string | null;
+}
+
+interface CrunchyrollGenreList {
+  total: number;
+  items: CrunchyrollGenreRow[];
 }
 
 interface CrunchyrollSeasonList {
@@ -43862,6 +43994,18 @@ interface ListCoverage {
      * feed getSeries, listSeasons and listEpisodes.
      */
     searchCatalog(args: CrunchyrollSearchCatalogArgs): Promise<CrunchyrollSearchPage>;
+
+    /**
+     * Browses Crunchyroll's anime catalog sorted by popularity, newest or alphabetical, paged;
+     * each row carries the id getSeries and listSeasons take.
+     */
+    browseCatalog(args: CrunchyrollBrowseCatalogArgs): Promise<CrunchyrollBrowsePage>;
+
+    /**
+     * Lists Crunchyroll's genres (categories such as Action and Comedy) with their ids, the door
+     * for browseCatalog's genre filter. Takes no arguments.
+     */
+    listGenres(): Promise<CrunchyrollGenreList>;
 
     /**
      * Read one series by id: description, launch year, season and episode counts, audio and
@@ -92958,6 +93102,49 @@ interface LeboncoinSearchResult {
   }
 }
 
+declare namespace BowmarkProvider_legacy {
+  // ── Legacy.com — the unit's own declarations, verbatim ──
+interface legacyObituary {
+  id: string;
+  name: string;
+  birthDate: string | null;
+  deathDate: string | null;
+  summary: string | null;
+  publisher: string | null;
+  postedOn: string | null;
+  url: string | null;
+  cities: string[];
+}
+
+interface legacyObituaryPage {
+  results: legacyObituary[];
+  total: number | null; // the site's own hit count (capped at 10000)
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface legacySearchObituariesArgs {
+  name: string;
+  limit?: number;
+  page?: number;
+}
+
+  /**
+   * Legacy.com — search obituaries and death notices by a person's name: birth and death dates,
+   * summary, funeral home or newspaper, city and the obituary URL.
+   */
+  interface Unit {
+    /**
+     * Searches Legacy.com obituaries and death notices by name (for example, { name: "john smith"
+     * }): name, birth and death dates, summary, publisher, city and obituary URL. Default limit is
+     * 20, maximum 50.
+     */
+    searchObituaries(args: legacySearchObituariesArgs): Promise<legacyObituaryPage>;
+  }
+}
+
 declare namespace BowmarkProvider_legacyhomesal {
   // ── Legacy Homes AL — the unit's own declarations, verbatim ──
 interface LegacyHomesalTimeSlot {
@@ -107717,6 +107904,16 @@ interface GetVideoArgs {
   url: string; // an https://www.nbcnews.com video page URL
 }
 
+interface GetProfileArgs {
+
+}
+
+interface Profile {
+  email: string;
+  name?: string;
+  subscriber?: boolean;
+}
+
 interface ListSavedItemsArgs {
   limit?: number; // at most this many items (default 50, max 200)
 }
@@ -107972,6 +108169,12 @@ interface SearchResult {
 
     /** Read an NBC News journalist's page: name, title, bio, photo and profile links. */
     getAuthor(args: GetAuthorArgs): Promise<Author>;
+
+    /**
+     * Read the signed-in reader's NBC News profile: email, name and subscriber flag (needs the
+     * caller signed in).
+     */
+    getProfile(args: GetProfileArgs, opts?: ConnectionOption): Promise<Profile>;
 
     /** List the stories the signed-in reader has saved (needs the caller signed in). */
     listSavedItems(args: ListSavedItemsArgs, opts?: ConnectionOption): Promise<HeadlineList>;
@@ -144176,6 +144379,36 @@ interface SsaAnnualFigures {
   sourceUrl: string;
 }
 
+interface SsaGetPopularBabyNamesArgs {
+  year?: number; // birth year, 1880 on; default last year
+  top?: number; // 20, 50, 100, 500 or 1000; default 20
+  after?: string; // unused: the whole top-N table comes back in one page (coverage.nextCursor is always null); raise `top` for more
+}
+
+interface SsaPopularBabyName {
+  rank: number;
+  name: string;
+  births: number;
+}
+
+interface SsaPopularBabyNames {
+  year: number;
+  top: number;
+  male: SsaPopularBabyName[];
+  female: SsaPopularBabyName[];
+  sourceUrl: string;
+  coverage: ListCoverage;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Which Social Security field office and disability hearing office (OHO) serve a ZIP code —
    * address, phone, fax, TTY and opening hours, from ssa.gov's own office locator — and how
@@ -144183,6 +144416,12 @@ interface SsaAnnualFigures {
    * disability claims, from SSA's published ALJ disposition data. No login.
    */
   interface Unit {
+    /**
+     * SSA's most popular baby names for a birth year (1880 on): rank and number of births, boys
+     * and girls, top 20 up to top 1000.
+     */
+    getPopularBabyNames(args?: SsaGetPopularBabyNamesArgs): Promise<SsaPopularBabyNames>;
+
     /**
      * The latest Social Security cost-of-living adjustment (COLA) from SSA's fact sheet: the
      * percent, the benefit year it applies to and the CPI-W averages it was computed from.
@@ -156196,6 +156435,49 @@ interface ListLatestArgs {
 
     /** Searches Tom's Guide for a required article topic or keyword. */
     search(args: SearchArgs): Promise<TomsGuideArticle[]>;
+  }
+}
+
+declare namespace BowmarkProvider_tomshardware {
+  // ── Tom's Hardware — the unit's own declarations, verbatim ──
+interface TomsHardwareArticle {
+  title: string;
+  url: string;
+  kind: string | null; // site's own: "review" | "best-pick" | "news" | "how-to" | "deals" | "feature"
+  author: string | null;
+  date: string | null; // ISO
+  synopsis: string | null;
+  image: string | null;
+}
+
+interface SearchArgs {
+  query: string; // required article topic, e.g. "best ssd", "rtx 5090 review"
+  page?: number; // 1-based, default 1
+  limit?: number; // default 20 (a page holds ~20)
+  after?: string; // coverage.nextCursor of the previous answer, passed back unchanged
+}
+
+interface ListLatestArgs {
+  limit?: number; // 1–100, default 20
+  after?: string; // coverage.nextCursor of the previous answer, passed back unchanged
+}
+
+  /**
+   * Tom's Hardware (tomshardware.com) — for a bare site name, call listLatest to return the
+   * article cards currently shown on its homepage. search finds PC-hardware articles for an
+   * explicit topic or keyword.
+   */
+  interface Unit {
+    /**
+     * Lists the article cards currently shown on Tom's Hardware's homepage, in the page's
+     * displayed order. This is the useful zero-argument action for a bare tomshardware.com
+     * request. Optional limit, 1–100, default 20; the cards carry a publish date and kind but no
+     * byline, so author is null.
+     */
+    listLatest(args?: ListLatestArgs): Promise<TomsHardwareArticle[]>;
+
+    /** Searches Tom's Hardware for a required article topic or keyword. */
+    search(args: SearchArgs): Promise<TomsHardwareArticle[]>;
   }
 }
 
@@ -651605,6 +651887,7 @@ interface BowmarkProviders {
   aa: BowmarkProvider_aa.Unit;
   aarp: BowmarkProvider_aarp.Unit;
   aauto: BowmarkProvider_aauto.Unit;
+  abcnews: BowmarkProvider_abcnews.Unit;
   abercrombie: BowmarkProvider_abercrombie.Unit;
   abqplumb: BowmarkProvider_abqplumb.Unit;
   abt: BowmarkProvider_abt.Unit;
@@ -652218,6 +652501,7 @@ interface BowmarkProviders {
   launchpad: BowmarkProvider_launchpad.Unit;
   lcsc: BowmarkProvider_lcsc.Unit;
   leboncoin: BowmarkProvider_leboncoin.Unit;
+  legacy: BowmarkProvider_legacy.Unit;
   legacyhomesal: BowmarkProvider_legacyhomesal.Unit;
   leginfo_legislature_ca_gov: BowmarkProvider_leginfo_legislature_ca_gov.Unit;
   lego: BowmarkProvider_lego.Unit;
@@ -652652,6 +652936,7 @@ interface BowmarkProviders {
   tock: BowmarkProvider_tock.Unit;
   tokstok: BowmarkProvider_tokstok.Unit;
   tomsguide: BowmarkProvider_tomsguide.Unit;
+  tomshardware: BowmarkProvider_tomshardware.Unit;
   topcashback: BowmarkProvider_topcashback.Unit;
   topviewtix: BowmarkProvider_topviewtix.Unit;
   totalplastics: BowmarkProvider_totalplastics.Unit;

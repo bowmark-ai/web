@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 0009872d68d6821fc2765f47efe8149f042791ba68b92d04e4263358a18830ea
-# 104 capabilities, 1182 providers, 7433 typed functions, 20 refused.
+# Manifest version: 1c920d822285878c9f0f10d4bea74109e73255a7fa0967a4941d08bda1fc842e
+# 104 capabilities, 1185 providers, 7444 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -4620,6 +4620,81 @@ class Prv_aauto_AautoProduct_Out(TypedDict):
     description: str
     image: str | None
     url: str
+
+class Prv_abcnews_TopStories_Out(TypedDict):
+    breaking: Prv_abcnews_StoryRow_Out | None
+    total: float
+    items: list[Prv_abcnews_StoryRow_Out]
+
+class Prv_abcnews_StoryRow_Out(TypedDict):
+    id: str | None
+    kind: str
+    headline: str
+    description: str | None
+    section: str | None
+    url: str
+    publishedAt: str | None
+    imageUrl: str | None
+
+class Prv_abcnews_GetArticleArgs_In(TypedDict):
+    url: str
+
+class Prv_abcnews_Article_Out(TypedDict):
+    id: str
+    url: str
+    headline: str
+    description: str | None
+    section: str | None
+    authors: list[Prv_abcnews_Article_Out_authors_item_Out]
+    publishedAt: str | None
+    modifiedAt: str | None
+    wordCount: float | None
+    tags: list[str]
+    text: str
+    html: str
+    leadVideo: Prv_abcnews_Article_Out_leadVideo_u0_Out | None
+
+class Prv_abcnews_Article_Out_authors_item_Out(TypedDict):
+    name: str
+    url: str | None
+
+class Prv_abcnews_Article_Out_leadVideo_u0_Out(TypedDict):
+    id: str
+    title: str | None
+    duration: str | None
+
+class Prv_abcnews_SearchNewsArgs_In(TypedDict):
+    query: str
+    type: NotRequired[Literal["story"] | Literal["video"] | Literal["story,video"]]
+    sort: NotRequired[Literal["published:desc"] | Literal["published:asc"] | Literal["createdAt:desc"] | Literal["createdAt:asc"]]
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_abcnews_SearchNewsPage_Out(TypedDict):
+    total: float
+    offset: float
+    nextOffset: float | None
+    items: list[Prv_abcnews_StoryRow_Out]
+    typeCounts: Mapping[str, float]
+    coverage: Prv_abcnews_ListCoverage_Out
+
+class Prv_abcnews_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_abcnews_ListLatestArgs_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_abcnews_LatestStories_Out(TypedDict):
+    total: float
+    items: list[Prv_abcnews_StoryRow_Out]
+    coverage: Prv_abcnews_ListCoverage_Out
 
 class Prv_abercrombie_abercrombieProductQuery_In(TypedDict):
     url: NotRequired[str]
@@ -28260,6 +28335,26 @@ class Prv_crunchyroll_ListCoverage_Out(TypedDict):
     partial: bool | None
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
+
+class Prv_crunchyroll_CrunchyrollBrowseCatalogArgs_In(TypedDict):
+    sort: NotRequired[Literal["popularity"] | Literal["newly_added"] | Literal["alphabetical"]]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_crunchyroll_CrunchyrollBrowsePage_Out(TypedDict):
+    total: float
+    items: list[Prv_crunchyroll_CrunchyrollSeriesRow_Out]
+    coverage: Prv_crunchyroll_ListCoverage_Out
+
+class Prv_crunchyroll_CrunchyrollGenreList_Out(TypedDict):
+    total: float
+    items: list[Prv_crunchyroll_CrunchyrollGenreRow_Out]
+
+class Prv_crunchyroll_CrunchyrollGenreRow_Out(TypedDict):
+    id: str
+    title: str
+    description: str
+    slug: str | None
 
 class Prv_crunchyroll_CrunchyrollSeriesIdArgs_In(TypedDict):
     seriesId: str
@@ -61201,6 +61296,30 @@ class Prv_leboncoin_LeboncoinListing_Out(TypedDict):
     imageUrl: str | None
     url: str
 
+class Prv_legacy_legacySearchObituariesArgs_In(TypedDict):
+    name: str
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_legacy_legacyObituaryPage_Out(TypedDict):
+    results: list[Prv_legacy_legacyObituary_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_legacy_legacyObituary_Out(TypedDict):
+    id: str
+    name: str
+    birthDate: str | None
+    deathDate: str | None
+    summary: str | None
+    publisher: str | None
+    postedOn: str | None
+    url: str | None
+    cities: list[str]
+
 class Prv_legacyhomesal_LegacyHomesalAvailability_Out(TypedDict):
     repSlug: str
     repName: str | None
@@ -71018,6 +71137,14 @@ class Prv_nbcnews_Author_Out(TypedDict):
     bio: NotRequired[str]
     imageUrl: NotRequired[str]
     links: list[str]
+
+class Prv_nbcnews_GetProfileArgs_In(TypedDict):
+    pass
+
+class Prv_nbcnews_Profile_Out(TypedDict):
+    email: str
+    name: NotRequired[str]
+    subscriber: NotRequired[bool]
 
 class Prv_nbcnews_ListSavedItemsArgs_In(TypedDict):
     limit: NotRequired[float]
@@ -95553,6 +95680,32 @@ class Prv_squire_SquireReservation_Out_services_item_Out(TypedDict):
     priceCents: float | None
     durationMins: float | None
 
+class Prv_ssa_SsaGetPopularBabyNamesArgs_In(TypedDict):
+    year: NotRequired[float]
+    top: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_ssa_SsaPopularBabyNames_Out(TypedDict):
+    year: float
+    top: float
+    male: list[Prv_ssa_SsaPopularBabyName_Out]
+    female: list[Prv_ssa_SsaPopularBabyName_Out]
+    sourceUrl: str
+    coverage: Prv_ssa_ListCoverage_Out
+
+class Prv_ssa_SsaPopularBabyName_Out(TypedDict):
+    rank: float
+    name: str
+    births: float
+
+class Prv_ssa_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_ssa_SsaAnnualFigures_Out(TypedDict):
     colaPercent: float
     effectiveYear: float
@@ -103763,6 +103916,25 @@ class Prv_tomsguide_SearchArgs_In(TypedDict):
     query: str
     page: NotRequired[float]
     limit: NotRequired[float]
+
+class Prv_tomshardware_ListLatestArgs_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_tomshardware_TomsHardwareArticle_Out(TypedDict):
+    title: str
+    url: str
+    kind: str | None
+    author: str | None
+    date: str | None
+    synopsis: str | None
+    image: str | None
+
+class Prv_tomshardware_SearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_topcashback_SearchStoresArgs_In(TypedDict):
     query: str
@@ -120866,6 +121038,31 @@ class Prv_aauto(Protocol):
         does not carry the site's own product data block.
         """
 
+class Prv_abcnews(Protocol):
+    """ABC News (abcnews.com): top stories, section fronts, articles, search, videos and
+    transcripts, live blogs, authors and shows. Surveyed, not built yet.
+    """
+
+    async def listTopStories(self, /) -> Prv_abcnews_TopStories_Out:
+        """List the ABC News homepage's stories and videos in the order the editors placed them,
+        with the breaking-news banner when one is up.
+        """
+
+    async def getArticle(self, args: Prv_abcnews_GetArticleArgs_In, /) -> Prv_abcnews_Article_Out:
+        """Read one ABC News story in full by URL or numeric id: headline, authors, section, times,
+        body text and HTML, topic tags and lead video.
+        """
+
+    async def searchNews(self, args: Prv_abcnews_SearchNewsArgs_In, /) -> Prv_abcnews_SearchNewsPage_Out:
+        """Search ABC News stories and videos by keyword with the site's own search: type filter,
+        newest or oldest first, offset paging and the total match count.
+        """
+
+    async def listLatestStories(self, args: Prv_abcnews_ListLatestArgs_In, /) -> Prv_abcnews_LatestStories_Out:
+        """List the newest ABC News stories from its news sitemap, newest first: headline, section,
+        URL and publish time.
+        """
+
 class Prv_abercrombie(Protocol):
     """Abercrombie & Fitch's own storefront — product search, product detail, size/store stock,
     store locator, current deals and gift card balance.
@@ -132589,6 +132786,16 @@ class Prv_crunchyroll(Protocol):
     async def searchCatalog(self, args: Prv_crunchyroll_CrunchyrollSearchCatalogArgs_In, /) -> Prv_crunchyroll_CrunchyrollSearchPage_Out:
         """Search Crunchyroll's anime catalog by title words: series, movies or episodes with ids
         that feed getSeries, listSeasons and listEpisodes.
+        """
+
+    async def browseCatalog(self, args: Prv_crunchyroll_CrunchyrollBrowseCatalogArgs_In, /) -> Prv_crunchyroll_CrunchyrollBrowsePage_Out:
+        """Browses Crunchyroll's anime catalog sorted by popularity, newest or alphabetical, paged;
+        each row carries the id getSeries and listSeasons take.
+        """
+
+    async def listGenres(self, /) -> Prv_crunchyroll_CrunchyrollGenreList_Out:
+        """Lists Crunchyroll's genres (categories such as Action and Comedy) with their ids, the
+        door for browseCatalog's genre filter. Takes no arguments.
         """
 
     async def getSeries(self, args: Prv_crunchyroll_CrunchyrollSeriesIdArgs_In, /) -> Prv_crunchyroll_CrunchyrollSeriesDetail_Out:
@@ -148272,6 +148479,17 @@ class Prv_leboncoin(Protocol):
         photo and listing URL.
         """
 
+class Prv_legacy(Protocol):
+    """Legacy.com — search obituaries and death notices by a person's name: birth and death
+    dates, summary, funeral home or newspaper, city and the obituary URL.
+    """
+
+    async def searchObituaries(self, args: Prv_legacy_legacySearchObituariesArgs_In, /) -> Prv_legacy_legacyObituaryPage_Out:
+        """Searches Legacy.com obituaries and death notices by name (for example, { name: "john
+        smith" }): name, birth and death dates, summary, publisher, city and obituary URL.
+        Default limit is 20, maximum 50.
+        """
+
 class Prv_legacyhomesal(Protocol):
     """Reads a Legacy Homes AL community sales rep's real open tour-appointment slots off
     HubSpot Meetings — the live calendar, not a request that goes into a queue.
@@ -153458,6 +153676,11 @@ class Prv_nbcnews(Protocol):
 
     async def getAuthor(self, args: Prv_nbcnews_GetAuthorArgs_In, /) -> Prv_nbcnews_Author_Out:
         """Read an NBC News journalist's page: name, title, bio, photo and profile links."""
+
+    async def getProfile(self, args: Prv_nbcnews_GetProfileArgs_In, opts: ConnectionOption | None = None, /) -> Prv_nbcnews_Profile_Out:
+        """Read the signed-in reader's NBC News profile: email, name and subscriber flag (needs the
+        caller signed in).
+        """
 
     async def listSavedItems(self, args: Prv_nbcnews_ListSavedItemsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_nbcnews_HeadlineList_Out:
         """List the stories the signed-in reader has saved (needs the caller signed in)."""
@@ -164882,6 +165105,11 @@ class Prv_ssa(Protocol):
     dismisses disability claims, from SSA's published ALJ disposition data. No login.
     """
 
+    async def getPopularBabyNames(self, args: Prv_ssa_SsaGetPopularBabyNamesArgs_In | None = None, /) -> Prv_ssa_SsaPopularBabyNames_Out:
+        """SSA's most popular baby names for a birth year (1880 on): rank and number of births,
+        boys and girls, top 20 up to top 1000.
+        """
+
     async def getAnnualFigures(self, /) -> Prv_ssa_SsaAnnualFigures_Out:
         """The latest Social Security cost-of-living adjustment (COLA) from SSA's fact sheet: the
         percent, the benefit year it applies to and the CPI-W averages it was computed from.
@@ -168659,6 +168887,22 @@ class Prv_tomsguide(Protocol):
 
     async def search(self, args: Prv_tomsguide_SearchArgs_In, /) -> list[Prv_tomsguide_TomsGuideArticle_Out]:
         """Searches Tom's Guide for a required article topic or keyword."""
+
+class Prv_tomshardware(Protocol):
+    """Tom's Hardware (tomshardware.com) — for a bare site name, call listLatest to return the
+    article cards currently shown on its homepage. search finds PC-hardware articles for an
+    explicit topic or keyword.
+    """
+
+    async def listLatest(self, args: Prv_tomshardware_ListLatestArgs_In | None = None, /) -> list[Prv_tomshardware_TomsHardwareArticle_Out]:
+        """Lists the article cards currently shown on Tom's Hardware's homepage, in the page's
+        displayed order. This is the useful zero-argument action for a bare tomshardware.com
+        request. Optional limit, 1–100, default 20; the cards carry a publish date and kind but
+        no byline, so author is null.
+        """
+
+    async def search(self, args: Prv_tomshardware_SearchArgs_In, /) -> list[Prv_tomshardware_TomsHardwareArticle_Out]:
+        """Searches Tom's Hardware for a required article topic or keyword."""
 
 class Prv_topcashback(Protocol):
     """Read a store's TopCashback cash back rate (headline and per-category) and search
@@ -175922,6 +176166,7 @@ class BowmarkProviders(Protocol):
     aa: Prv_aa
     aarp: Prv_aarp
     aauto: Prv_aauto
+    abcnews: Prv_abcnews
     abercrombie: Prv_abercrombie
     abqplumb: Prv_abqplumb
     abt: Prv_abt
@@ -176535,6 +176780,7 @@ class BowmarkProviders(Protocol):
     launchpad: Prv_launchpad
     lcsc: Prv_lcsc
     leboncoin: Prv_leboncoin
+    legacy: Prv_legacy
     legacyhomesal: Prv_legacyhomesal
     leginfo_legislature_ca_gov: Prv_leginfo_legislature_ca_gov
     lego: Prv_lego
@@ -176969,6 +177215,7 @@ class BowmarkProviders(Protocol):
     tock: Prv_tock
     tokstok: Prv_tokstok
     tomsguide: Prv_tomsguide
+    tomshardware: Prv_tomshardware
     topcashback: Prv_topcashback
     topviewtix: Prv_topviewtix
     totalplastics: Prv_totalplastics
