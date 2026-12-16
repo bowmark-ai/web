@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,744 sites, generated 2026-12-16.
+# Every website Bowmark covers and the functions it has: 167,740 sites, generated 2026-12-16.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -31752,7 +31752,6 @@
 2to4wheels.com	4479a458
 2to4wheels.myshopify.com	a9af6443
 2tools.com.au	05a9bb9e
-2trendy.dk	4479a458
 2trickpony.myshopify.com	a9af6443
 2troubleboys.myshopify.com	a9af6443
 2ttgzu-he.myshopify.com	a9af6443
@@ -52266,7 +52265,6 @@ apkastore.in	bb34c1bd
 apkpublishers.com	bb34c1bd
 apksorganics.com	61e64875
 apksto.re	05a9bb9e
-aplaceformom.com	da39a3ee
 aplineeu.com	a7746365
 apliqueme.com.br	794b8973
 aplug.pl	e7b8b954
@@ -63180,6 +63178,7 @@ burbancreation.myshopify.com	a9af6443
 burbankcards.com	37007769
 burchdabikes.com	61e64875
 burchtreebladeworks.myshopify.com	a9af6443
+burdastyle.com	da39a3ee
 burdastyle.fr	da39a3ee
 burdeens.com	61e64875
 burdickchocolate.com	a7746365
@@ -84072,7 +84071,6 @@ fetalmedicinebarcelona.org	05a9bb9e
 fetch-miami.myshopify.com	a9af6443
 fetchartdesign-2.myshopify.com	a9af6443
 fetchllc.myshopify.com	a9af6443
-fetchnbuy.in	4479a458
 fetchshop.co.uk	61e64875
 fete-des-vendanges.ch	05a9bb9e
 fether.app	a7746365
@@ -99266,7 +99264,6 @@ insulationeasy.com.au	bb34c1bd
 insulationpads.co.uk	bb34c1bd
 insumosconamorchile.cl	a7746365
 insumosgraficalimite.com.ar	794b8973
-insumospolgraf.com.ar	794b8973
 insumossami.com.ar	794b8973
 insurance-by-lucent.myshopify.com	61e64875
 insuranceexamqueen.myshopify.com	a9af6443
@@ -133659,7 +133656,6 @@ pureelectric.com	da39a3ee
 pureesilk.com	bb34c1bd
 purefectionla.myshopify.com	a9af6443
 purefemm.com	da39a3ee
-purefishing.com	4479a458
 pureflowair.com	8b50d914
 pureforyou.com	4479a458
 purefruitsbd.com	05a9bb9e
@@ -150201,7 +150197,6 @@ suitsupply.com	7d8b69a3
 sujaglobal.com.bd	bb34c1bd
 sujataappliances.com	05a9bb9e
 sujatanutripharma.com	bb34c1bd
-sujathaonegramgold.com	4479a458
 sujtcq-ey.myshopify.com	a9af6443
 sukalelang.id	05a9bb9e
 sukan.eu	bb34c1bd
@@ -161259,6 +161254,7 @@ unasei.myshopify.com	a9af6443
 unatelier.store	61e64875
 unauto.es	05a9bb9e
 unavaate.fi	61e64875
+unavatar.io	da39a3ee
 unbeelievablehealth-uk.myshopify.com	a9af6443
 unber-life.com	da39a3ee
 unblockedlife.myshopify.com	a9af6443
