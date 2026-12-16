@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,532 sites, generated 2026-12-16.
+# Every website Bowmark covers and the functions it has: 167,520 sites, generated 2026-12-16.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -301,7 +301,6 @@
 = 1a10e9b3 get_ayah_by_global_number#afc428d3 get_ayah_reference#f1db610c get_capabilities#fc4ff621 get_mushaf_page_surah_starts#feb9ebf2 get_site_coverage#fc4ff621 get_site_page#68953c0b get_site_page_metadata#68953c0b get_sources#fc4ff621 get_surah#4b0bed3d get_surah_ayah_references#643622cb get_surah_navigation#4b0bed3d get_translation_catalog#e0d120ae list_site_pages#d09c90bb list_site_sections#1cce4db9 list_surahs#03784781 list_translation_languages#be19fd03 search_site_pages#5a3b2915 search_surahs#65ccdfeb suggest_site_sections#19eeeddf
 = 1a140cad addToCart getRug listProducts searchRugs
 = 1a28236f api_coverage#4ae81b36 api_scorecard#4ae81b36 apply_overlay#e7ad19e5 audit_pipeline#5e2b7002 baseline_violations#4ae81b36 certify_api#1f5127ee classify_api_fields#4ae81b36 code_snippets#4ae81b36 company_dimensions#2e69bd96 company_gaps#2e69bd96 company_peers#7a11a5ec company_signals#2e69bd96 company_whitespace#a719831d deprecation_posture#4ae81b36 describe_rule#fb941a5a detect_format#4ae81b36 diff_api_versions#c8191517 document_ruleset#5e2b7002 entity_demand#260451af explain_rule_result#882ab6f3 export_agent_rules#04b9b893 federate_rulesets#59dac723 find_areas#3ee8d403 find_building_blocks#045513ff find_company_insights#be3b5503 find_conversations#3ee8d403 find_entities#a7e3198d find_measured_standards#a82c0ff0 find_papers#3ee8d403 find_posts#3e7b561e find_related#2a87587a find_services#3ee8d403 find_solutions#3ee8d403 find_tags#c5c886f1 find_tools#3ee8d403 find_videos#3ee8d403 find_vocabulary#b61949ef fingerprint_generator#4ae81b36 fix_diagnostics#4ae81b36 forge_mcp_tools#4ae81b36 gate_agent_context#5e2b7002 generate_agent_descriptor#5e2b7002 get_area#b78d5b92 get_building_block#b1e0b8ff get_company_insight#2e69bd96 get_contact#726cd3f8 get_conversation#0b97dfcc get_feeds#726cd3f8 get_guidance_section#9a83d883 get_org_ruleset#5e2b7002 get_overview#726cd3f8 get_paper#b89bd7f7 get_post#b6a5fb08 get_service#1be1546c get_solution#dd9028bd get_stats#726cd3f8 get_tag#8baff800 get_timeline#6feaf83b get_tool#71df4e43 get_video#a2d3459c govern_estate#cd8fc035 governance_report#4b5c62c5 guide_topic#a993625a insights_adoption#bf946cc8 insights_dimensions#2737c8d8 lint_agent_skill#4ae81b36 map_api_experience#5e2b7002 mock_payloads#4ae81b36 query_jsonpath#4ae81b36 reconcile_waivers#cb64940d ruleset_from_style_guide#e2236a3c score_reusability#5e2b7002 search_api_evangelist#bdf10388 set_org_ruleset#04b9b893 standard_adoption#4f6de5b1 standard_coalition#4f6de5b1 standard_repositories#f63840e3 submit_api_evangelist_feedback#ff506655 test_ruleset#b34b8e08 validate_api#4ae81b36 validate_onboarding#59a0076e validate_ruleset#04b9b893 verify_certificate#2671be2d
-= 1a58772a get_address_information#e2c52639 get_all_pool_liquidity#daea6ffc get_jetton_anomalies#7f19d17a get_jetton_netflow#dd071eb0 get_jetton_pool_liquidity#e08db4aa get_transaction_summary#eb22d1e9 get_unstake_events#9c365dee get_usdt_pool_liquidity#daea6ffc get_whale_accounts#daea6ffc get_whale_anomalies#0dda34b1 get_whale_trends#14a2afbf search#720884fe
 = 1a5bff5f findBusiness getAvailableDates getBusiness getCancellationPolicy getClass getOpenTimes getService getStaffMember listAddOns listCategories listClasses listGiftCardOptions listPhotos listProducts listPromotions listReviews listServices listStaff searchBusinesses
 = 1a813855 search#893eae23
 = 1acf5145 addFavorite bookAppointment cancelAppointment getAvailability getBookingQuote getBusiness getBusinessContact getBusinessNetwork getBusinessPhotos getBusinessReviews getMyAppointment getMyProfile getSearchSuggestions listCategories listFavorites listGiftCardOffers listMyBookings listMyGiftCards removeFavorite resolveLocation searchBusinesses sendMessageToBusiness updateMyProfile writeReview
@@ -66183,6 +66182,7 @@ celticwebmerchant.com	a7746365
 celyssia.com	61e64875
 cematic.com.mx	da39a3ee
 cemcemdesignz.myshopify.com	a9af6443
+cementhaihomemart.com	da39a3ee
 cemkrete.com	bb34c1bd
 cemobility.co.za	05a9bb9e
 cemotoride.com	61e64875
@@ -81832,7 +81832,6 @@ eventzone.de	e23c5fa0
 eveonline-merchandise-store.myshopify.com	a9af6443
 ever-brightproducts.com	bb34c1bd
 ever-eden.com	a7746365
-ever-pretty.co.uk	4479a458
 ever-pretty.com	a7746365
 ever-pretty.fr	4479a458
 everafter.com.au	bb34c1bd
@@ -94904,7 +94903,6 @@ highschoolfanstand.com	bb34c1bd
 highscope.org	05a9bb9e
 highscoretech.myshopify.com	a9af6443
 highsense-gaming.com	bb34c1bd
-highsparksilver.com	4479a458
 highspeedgear.com	61e64875
 highspiritdrinks.co.uk	bb34c1bd
 highspots.com	61e64875
@@ -94929,7 +94927,6 @@ highwest.com	61e64875
 highwoodmusic.co.uk	61e64875
 higraduation.com	bb34c1bd
 higround.co	a7746365
-higuchiyuko.tokyo	4479a458
 hihoneybee.myshopify.com	a9af6443
 hihva.myshopify.com	a9af6443
 hii-magazine-kiosk.myshopify.com	a9af6443
@@ -94938,8 +94935,6 @@ hiiker.app	da39a3ee
 hiind.net	da39a3ee
 hijabcurl.in	da39a3ee
 hijabi.pk	a9af6443
-hijabians.com	4479a458
-hijabifyofficial.com	4479a458
 hijabistahub.com	e7b8b954
 hijamaiy.myshopify.com	a9af6443
 hijeroglif.rs	357f4ac8
@@ -94948,7 +94943,6 @@ hikam.de	05a9bb9e
 hikarudistribution.com	4479a458
 hikdistribution.com	a7746365
 hike-and-bike-maps.myshopify.com	a9af6443
-hikecarewinkel.nl	4479a458
 hikesity.com	a7746365
 hikevibes-at.myshopify.com	a9af6443
 hikmahbooks.org	a9af6443
@@ -94959,7 +94953,6 @@ hikvisionsolution.com	bb34c1bd
 hikwin.com	05a9bb9e
 hilacreations.com	da39a3ee
 hilakids.ir	05a9bb9e
-hilander-outdoor.jp	4479a458
 hilandscigars.com	05a9bb9e
 hilarycolleen.com	bb34c1bd
 hilaryrhoda.in	a7746365
@@ -95087,7 +95080,6 @@ hipbaby.ie	bb34c1bd
 hipcamp.com	3559d7ac
 hipcjewelbox.com	bb34c1bd
 hipeac.net	65e4cc62
-hipettos.com	4479a458
 hiphip.ro	a7746365
 hiphopbling.com	da39a3ee
 hiphopbooks.com	a9af6443
@@ -97819,7 +97811,6 @@ iisdt.in	05a9bb9e
 iittala.com	a9af6443
 iiwa2022.myshopify.com	a9af6443
 ijags0-3n.myshopify.com	a9af6443
-ijazjewllerymahal.pk	4479a458
 ijclothes.com	05a9bb9e
 ijooz.com	685e74a3
 ijshoevedeboey.myshopify.com	a9af6443
@@ -97835,7 +97826,6 @@ ikanbykatana.myshopify.com	a9af6443
 ikandi-bundles.myshopify.com	a9af6443
 ikarate.com.au	bb34c1bd
 ikaria-8146.myshopify.com	a9af6443
-ikarihomes.com	4479a458
 ikawapro.myshopify.com	a9af6443
 ikdcck-5i.myshopify.com	a9af6443
 ike-dweck.myshopify.com	a9af6443
@@ -103791,7 +103781,6 @@ kawaiikeycaps.com	bb34c1bd
 kawaiipeach.com	bb34c1bd
 kawaiistore.in	da39a3ee
 kawarthacleanair-burningsensations.com	bb34c1bd
-kawasakicapital.com.mx	37007769
 kawasakioempart.com	da39a3ee
 kawashima-the-japanstore.myshopify.com	a9af6443
 kawea-drinks.myshopify.com	a9af6443
@@ -112839,6 +112828,7 @@ makemycart.in	05a9bb9e
 makemylemonade.com	e7b8b954
 makenziephipps.myshopify.com	a9af6443
 makenzis-boutique.myshopify.com	a9af6443
+makeofferapp.com	da39a3ee
 makeoutofficial.myshopify.com	a9af6443
 makepeaceonearth.myshopify.com	a9af6443
 makera.com	a7746365
@@ -117155,6 +117145,7 @@ missouriquiltco.com	e7b8b954
 misspinkyy.com	fde950fe
 misspolyplexi.com	bb34c1bd
 misspouty.myshopify.com	a9af6443
+missrose.com.pk	4479a458
 missrose.pk	b1550f0a
 missroseofficial.com.pk	fc552df4
 missrosepk.com	fc552df4
@@ -118195,7 +118186,6 @@ monstersdance.myshopify.com	a9af6443
 monsterstore.com	a7746365
 monstertransmission.com	8b50d914
 mont.com.au	da39a3ee
-montableaudeco.com	da39a3ee
 montagehealth.myshopify.com	a9af6443
 montagne-en-scene.com	da39a3ee
 montalvo-miguelo.myshopify.com	a9af6443
@@ -126346,7 +126336,6 @@ oropdx.myshopify.com	a9af6443
 ororowear.com	e7b8b954
 orosilver.in	bb34c1bd
 orpatgroup.com	bb34c1bd
-orpcatalog.id	da39a3ee
 orpers.com	bb34c1bd
 orphan-aid-liberia.myshopify.com	a9af6443
 orphans-aid-online.myshopify.com	a9af6443
@@ -129206,7 +129195,6 @@ permis-conduire.net	05a9bb9e
 permisodecirculacion.cl	05a9bb9e
 pernador.ro	05a9bb9e
 perniagaan-centrepoint.myshopify.com	a9af6443
-perocili.co.za	37007769
 perodri.es	05a9bb9e
 perofil.com	4479a458
 perpetual-produkt.myshopify.com	a9af6443
@@ -129552,7 +129540,6 @@ pfccases.com	bb34c1bd
 pfcestore.com	bb34c1bd
 pfeiffer.myshopify.com	a9af6443
 pfeifferwinesrutherglen.com.au	bb34c1bd
-pferde-gold.de	da39a3ee
 pferdefotos.at	bb34c1bd
 pfflyers.com	a7746365
 pfhse3-cd.myshopify.com	a9af6443
@@ -136296,7 +136283,6 @@ remysstudio.myshopify.com	a9af6443
 remzyconsult.com	bb34c1bd
 ren-webshop.com	e7b8b954
 renaissance-arts-academy.myshopify.com	a9af6443
-renaissance-okinawa.com	da39a3ee
 renaissanceantiques.com	bb34c1bd
 renaissanceartcenter.myshopify.com	a9af6443
 renaissancefarms.org	bb34c1bd
@@ -143998,6 +143984,7 @@ shopyphos.myshopify.com	a9af6443
 shopyvision.com	bb34c1bd
 shopzendevie.com	bb34c1bd
 shopzetu.com	61e64875
+shoreaccesscpe.com	da39a3ee
 shoreditchair.myshopify.com	a9af6443
 shoreland-lutheran-high-school-store.myshopify.com	a9af6443
 shorelineshoes.com	a7746365
@@ -146822,6 +146809,7 @@ sonoma.farm	a9af6443
 sonomacountyhellsangels.myshopify.com	a9af6443
 sonomahome.myshopify.com	a9af6443
 sonomamillworks.com	bb34c1bd
+sonomanews.com	da39a3ee
 sonomechanics.myshopify.com	a9af6443
 sonomusic.myshopify.com	a9af6443
 sonoranglass.org	bb34c1bd
@@ -151165,7 +151153,6 @@ swissbedding.myshopify.com	a9af6443
 swissbotanic.com	bb34c1bd
 swisschems.is	05a9bb9e
 swisscorner.co	da39a3ee
-swissdiamond.com	da39a3ee
 swisse.co.in	61e64875
 swissformulation.com	bb34c1bd
 swissgear.com	134ddf07
@@ -151345,6 +151332,7 @@ synergysafetyandequipment.com.ng	bb34c1bd
 synergyworldwideeu.myshopify.com	a9af6443
 synernutrition.com.pk	bb34c1bd
 synersupplements.com	05a9bb9e
+syneticusa.ca	da39a3ee
 syneticusa.com	da39a3ee
 synevo.bg	05a9bb9e
 synksalon.com	bb34c1bd
@@ -158284,7 +158272,6 @@ tonisrecipes.com	05a9bb9e
 tonketti-trading.myshopify.com	a9af6443
 tonneaucovered.com	bb34c1bd
 tono-co.myshopify.com	a9af6443
-tonscan.com	1a58772a
 tonscan.org	6915d220
 tonvandeven.com	a9af6443
 tony-desare-store.myshopify.com	a9af6443
@@ -160010,7 +159997,6 @@ tshirtideal.ca	da39a3ee
 tshirtsquared.myshopify.com	a9af6443
 tshirtsusa-3065.myshopify.com	a9af6443
 tshirttimemachine.myshopify.com	a9af6443
-tshirtunlimited.com	da39a3ee
 tshof.myshopify.com	a9af6443
 tsiakalos.com	05a9bb9e
 tsikot.com	75848b55
@@ -169891,6 +169877,7 @@ zeedog.com	a7746365
 zeefa.ir	05a9bb9e
 zeeg.me	40ca8c1b
 zeemaps.com	4a4ded24
+zeenatcollection.store	da39a3ee
 zeenatmart.store	61e64875
 zeenkart.com	bb34c1bd
 zeerawireless.com	a7746365
