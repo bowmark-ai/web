@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 07ce7ff6259b9fbc5ae9c40305d8f8ff95d3aeed8d255c86eaa3b4707bb87a13
-// 104 capabilities, 1191 providers, 7508 typed functions, 20 refused.
+// Manifest version: a6b25f00e4a3f896f10b7eb7badbb3cf2945935f27493211a86a9da771418013
+// 104 capabilities, 1192 providers, 7510 typed functions, 20 refused.
 // 153,055 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -9243,6 +9243,71 @@ interface AcqualinaRoomAvailability {
      * with per-night pricing for every rate plan on offer.
      */
     searchAvailability(arrive: string, depart: string, adults: number, children?: number): Promise<AcqualinaRoomAvailability[]>;
+  }
+}
+
+declare namespace BowmarkProvider_actblue {
+  // ── ActBlue — the unit's own declarations, verbatim ──
+interface actblueEntity {
+  entityId: string;
+  name: string;
+  race: string | null; // office or race code
+  year: string | null;
+  website: string | null;
+  donateUrl: string | null; // pass to getDonationPage
+  formSlug: string | null;
+}
+
+interface actblueSearchArgs {
+  query?: string;
+  page?: number;
+}
+
+interface actblueEntityPage {
+  results: actblueEntity[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface actblueDonationPage {
+  url: string;
+  slug: string;
+  title: string;
+  recipient: string | null;
+  recipientKind: string | null;
+  acceptingDonations: boolean; // false when the form is deleted or closed
+  amountsUsd: number[]; // suggested amounts, dollars
+  allowsRecurring: boolean;
+  recurringInterval: string | null;
+  acceptedCards: string[];
+  acceptsPaypal: boolean;
+  acceptsAch: boolean;
+  isPolitical: boolean;
+  perDonorLimitUsd: number | null;
+  disclaimerFlags: string[];
+  description: string | null;
+}
+
+  /**
+   * ActBlue donation forms: find a campaign, committee or cause in the directory, then read its
+   * contribution form (suggested amounts, recurring option, payment methods, donor limit).
+   */
+  interface Unit {
+    /**
+     * DEFAULT for a bare "secure.actblue.com": call searchDirectory({}) at once. Searches the
+     * ActBlue directory by name (candidate, committee, cause); returns each entity with its donate
+     * form url, 20 per page.
+     */
+    searchDirectory(args: actblueSearchArgs): Promise<actblueEntityPage>;
+
+    /**
+     * Reads one ActBlue contribution form by url or slug: recipient, suggested amounts, recurring
+     * option, accepted payment methods and per-donor limit. Reads only; never donates.
+     */
+    getDonationPage(urlOrSlug: string): Promise<actblueDonationPage>;
   }
 }
 
@@ -652637,6 +652702,7 @@ interface BowmarkProviders {
   acerentacar: BowmarkProvider_acerentacar.Unit;
   achosahw: BowmarkProvider_achosahw.Unit;
   acqualinaresort: BowmarkProvider_acqualinaresort.Unit;
+  actblue: BowmarkProvider_actblue.Unit;
   acuityscheduling: BowmarkProvider_acuityscheduling.Unit;
   adminrules_utah_gov: BowmarkProvider_adminrules_utah_gov.Unit;
   adobe: BowmarkProvider_adobe.Unit;

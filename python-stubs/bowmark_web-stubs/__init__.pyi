@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 07ce7ff6259b9fbc5ae9c40305d8f8ff95d3aeed8d255c86eaa3b4707bb87a13
-# 104 capabilities, 1191 providers, 7480 typed functions, 20 refused.
+# Manifest version: a6b25f00e4a3f896f10b7eb7badbb3cf2945935f27493211a86a9da771418013
+# 104 capabilities, 1192 providers, 7482 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -5423,6 +5423,45 @@ class Prv_acqualinaresort_AcqualinaRate_Out(TypedDict):
     pricePerNight: float | None
     originalPricePerNight: float | None
     currency: Literal["USD"]
+
+class Prv_actblue_actblueSearchArgs_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_actblue_actblueEntityPage_Out(TypedDict):
+    results: list[Prv_actblue_actblueEntity_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_actblue_actblueEntity_Out(TypedDict):
+    entityId: str
+    name: str
+    race: str | None
+    year: str | None
+    website: str | None
+    donateUrl: str | None
+    formSlug: str | None
+
+class Prv_actblue_actblueDonationPage_Out(TypedDict):
+    url: str
+    slug: str
+    title: str
+    recipient: str | None
+    recipientKind: str | None
+    acceptingDonations: bool
+    amountsUsd: list[float]
+    allowsRecurring: bool
+    recurringInterval: str | None
+    acceptedCards: list[str]
+    acceptsPaypal: bool
+    acceptsAch: bool
+    isPolitical: bool
+    perDonorLimitUsd: float | None
+    disclaimerFlags: list[str]
+    description: str | None
 
 class Prv_acuityscheduling_AcuityScheduler_Out(TypedDict):
     ownerId: str
@@ -121916,6 +121955,24 @@ class Prv_acqualinaresort(Protocol):
         availability with per-night pricing for every rate plan on offer.
         """
 
+class Prv_actblue(Protocol):
+    """ActBlue donation forms: find a campaign, committee or cause in the directory, then read
+    its contribution form (suggested amounts, recurring option, payment methods, donor
+    limit).
+    """
+
+    async def searchDirectory(self, args: Prv_actblue_actblueSearchArgs_In, /) -> Prv_actblue_actblueEntityPage_Out:
+        """DEFAULT for a bare "secure.actblue.com": call searchDirectory({}) at once. Searches the
+        ActBlue directory by name (candidate, committee, cause); returns each entity with its
+        donate form url, 20 per page.
+        """
+
+    async def getDonationPage(self, urlOrSlug: str, /) -> Prv_actblue_actblueDonationPage_Out:
+        """Reads one ActBlue contribution form by url or slug: recipient, suggested amounts,
+        recurring option, accepted payment methods and per-donor limit. Reads only; never
+        donates.
+        """
+
 class Prv_acuityscheduling(Protocol):
     """Schedule and book fitness studio classes and appointments."""
 
@@ -176911,6 +176968,7 @@ class BowmarkProviders(Protocol):
     acerentacar: Prv_acerentacar
     achosahw: Prv_achosahw
     acqualinaresort: Prv_acqualinaresort
+    actblue: Prv_actblue
     acuityscheduling: Prv_acuityscheduling
     adminrules_utah_gov: Prv_adminrules_utah_gov
     adobe: Prv_adobe

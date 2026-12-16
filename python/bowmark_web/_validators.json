@@ -1,5 +1,5 @@
 {
-  "version": "07ce7ff6259b9fbc5ae9c40305d8f8ff95d3aeed8d255c86eaa3b4707bb87a13",
+  "version": "a6b25f00e4a3f896f10b7eb7badbb3cf2945935f27493211a86a9da771418013",
   "units": {
     "address_validation": {
       "defs": {
@@ -11120,6 +11120,54 @@
       },
       "digests": {
         "searchAvailability": "c7deaf754b2fb17d"
+      }
+    },
+    "providers.actblue": {
+      "defs": {
+        "actblueSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchDirectory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "actblueSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getDonationPage": [
+          {
+            "name": "urlOrSlug",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchDirectory": "06a1a4def4a3bcef",
+        "getDonationPage": "c0ad1e1d0cf1ac8f"
       }
     },
     "providers.acuityscheduling": {

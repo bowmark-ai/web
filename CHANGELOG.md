@@ -7,6 +7,306 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.111.0 (2026-12-16)
+
+**Websites**
+
+- +138 websites, +1,825 functions, -135 websites, -415 functions. 167,731 websites and 1,757,255 functions in all.
+
+Added:
+
+- 81 websites, functions not listed yet:
+  - adrellesemijoias.com.br
+  - aimamobility.ca
+  - anabeli.mx
+  - anatae.fr
+  - anitagoodesign.com
+  - arrowfilms.com
+  - blackopsautoworks.com
+  - bookends.ae
+  - bunniesbythebay.com
+  - burdastyle.com
+  - byinsomnia.com
+  - chandramaniherbal.com
+  - closer-shop.jp
+  - culturiverzi.ro
+  - divertistore.com
+  - drakensberg.de
+  - elmlifestyle.com.au
+  - emmezeta.hr
+  - empireperformance.com.au
+  - fairwhalewatch.com
+  - fantasiamoda.it
+  - fasthemis.com
+  - gefen.com
+  - gemilai.com
+  - gkhair.com
+  - glamira.co.uk
+  - gogreenkol.in
+  - growathleisure.com
+  - hairplus.co.nz
+  - herschel.eu
+  - hyprgrid.ai
+  - igiardinidigiulia.it
+  - ipekstil.com
+  - irvingblvdfurniture.com
+  - jessanneboutique.com
+  - kcim.co.kr
+  - keforma.com
+  - labeldki.com
+  - lagreentouch.dk
+  - max.guitars
+  - meyrakipatternshop.com
+  - monacokeys.de
+  - nailknack.com
+  - nishikidori.com
+  - noyafa.com
+  - ontopo.com
+  - pandera.ro
+  - pgservice.cc
+  - precisionintl.com
+  - reputation.ru
+  - retromanufacturing.com
+  - revou.co
+  - rubberstamps.com
+  - scentemy.co.za
+  - shelllumber.com
+  - shopfurniturestars.com
+  - spectrababyusa.com
+  - sportline.com.sv
+  - steiner-juwelier.com
+  - stemma.fi
+  - storiarts.com
+  - sunriseflourmill.com
+  - supportmuraltv.fr
+  - texcomercial.com.co
+  - thenaturalbabyco.com
+  - thingsilikethingsilove.com
+  - tinaroo.com
+  - tripmile.app
+  - trumbull.com
+  - unavatar.io
+  - usaibrahimalqurashi.com
+  - usemanly.com.au
+  - vinylunderground.co.uk
+  - vonbaer.com
+  - westhambakery.com
+  - westpoint.pk
+  - witfm.fr
+  - woodstockwineandliquor.com
+  - ygorganization.com
+  - zipsterbaby.eu
+  - zoo.ch
+- 46 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - aerostich.com
+  - ankhway.com
+  - apaixonedecore.com.br
+  - aubainerie.com
+  - bbshop.app
+  - behang.nl
+  - binilyas.com
+  - bultex99.com
+  - burga.fr
+  - buyindusvalley.in
+  - ceika-store.com
+  - ctatools.com
+  - epetice.com
+  - evapemayoreo.com
+  - eveen.pk
+  - everanta.in
+  - fulltoys.shop
+  - gamestop.com.pk
+  - geelihouse.com
+  - gharsense.in
+  - giga.rs
+  - gocolors.com
+  - greatoutdoors.ie
+  - gxmotor.co
+  - ibacosmetics.com
+  - infinityclinicpharma.com
+  - jytdesign.com.tw
+  - ladylohas.com
+  - levi.com.my
+  - mattfabriken.se
+  - montessorigeneration.com
+  - ottocast.de
+  - ottostore.com
+  - pandakids.com.au
+  - primenaturals.store
+  - profumigratis.it
+  - rudyproject.com
+  - seriousdetecting.com
+  - sodastream.de
+  - solarkontor.de
+  - spirithoods.com
+  - synchro-diffusion.com
+  - touch925.com
+  - wonderlandbylilian.com
+  - worldmusic.net
+  - yodeyma.it
+- 5 websites, each with `search_shop_policies_and_faqs`:
+  - cosmicrealms.gr
+  - dutchbulbs.com
+  - furorjeans.com
+  - oreo.com
+  - sisterjane.com
+- 2 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - getcleevo.com
+  - nashermiles.com
+- directcommerce.com: `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`
+- safetycli.com: `check_package_security`, `get_issues`, `get_package_health`, `get_recommended_version`, `list_vulnerabilities_affecting_version`, `submit_feedback`
+- actblue.com: `getDonationPage`, `searchDirectory`
+- ramenbuy.com: `testcheckoutmcp20250101`
+
+Changed:
+
+- fiordibrasil.com: added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- expedia.com: added `searchCruises`
+
+Removed:
+
+- 103 websites, functions not listed yet:
+  - aljaira.com
+  - angiehomes.co
+  - annizon.com
+  - aplaceformom.com
+  - aunoir.shop
+  - averiaclo.com
+  - b2bcanapuff.com
+  - blusafesolutions.eu
+  - bogartechdesigns.com
+  - bracarli.com
+  - breda.com
+  - camowraps.com
+  - cantaloupe-studio.com
+  - colombodistribuzionesrl.it
+  - doboutique.com
+  - dottjeans.com
+  - easyupsell.com
+  - eden-mobility.co.uk
+  - ellabiju.com
+  - emersonfry.com
+  - epiclovestore.com
+  - epiotomifitmuscle.com
+  - floyd.one
+  - foreros.ca
+  - fpsinc.com
+  - fulltimesport.be
+  - fumotcg.com
+  - gator-rc.com
+  - gettrumpwatches.com
+  - gewatchparts.com
+  - gommsi.com
+  - grathika.com
+  - highflow.com
+  - hydeline.com
+  - inductiemaatje.nl
+  - infinitydress.com
+  - insektenschutz24.eu
+  - integropet.it
+  - isopurewater.com
+  - jamesjewellery.co.za
+  - jentrykelley.com
+  - jvnhair.com
+  - kestarcoffee.com
+  - ketergroup.com.au
+  - kitandkaboodal.com
+  - lavanyathelabel.com
+  - leonisa.ec
+  - lintea.it
+  - livehighlevel.com
+  - loveledlights.com
+  - merlenormanolney.com
+  - monobag.de
+  - mont.com.au
+  - moonkatt.com
+  - mrbur.com
+  - musicsa.store
+  - mymetabolicmeals.com
+  - nastypig.com
+  - netdecor.co.za
+  - nexusclothing.com
+  - nilhari.com
+  - nobis.com
+  - olfactorynyc.com
+  - olivemithai.com
+  - pastmodern.in
+  - peggsandson.com
+  - peggyhartanto.com
+  - pinkchicken.com
+  - powerleteclo.com
+  - preciadas.com
+  - punkrave.ch
+  - pupdose.com
+  - puratienda.co
+  - pureorganix.in
+  - puutarha.com
+  - rancourtandcompany.com
+  - reevys.com
+  - retrounit.com.au
+  - ricamora.com
+  - roamingtravelers.com
+  - roheenaz.com
+  - rutile.bike
+  - saferefacciones.shop
+  - seligashoes.com
+  - shopkhoi.com
+  - shwoodshop.com
+  - sia-deco.com
+  - sillsandco.com
+  - swisspower.it
+  - thinkwellhomeschool.com
+  - turtlefur.com
+  - umayfitness.com
+  - urbanedc.com
+  - vanderschueren.com
+  - viclara.dk
+  - watchguynyc.com
+  - waterh.com
+  - willowboutique.com
+  - womensfashionmart.com
+  - woodslane.com.au
+  - wunderle.com
+  - xfun.it
+  - yomlayl.com
+- 23 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - 2trendy.dk
+  - branny.pk
+  - breyerhorses.com
+  - bulkindustries.com
+  - california-motorcycles.shop
+  - cappelleriabacca.it
+  - cuisipro.com.mx
+  - editrow.com
+  - essentia.com.pk
+  - familyshoecentre.co.za
+  - fetchnbuy.in
+  - impulsecoffees.com
+  - imroziaserene.com
+  - imwholesale.pk
+  - inaboxstore.com
+  - inaessentials.com
+  - inaessentials.gr
+  - leftwingbooks.net
+  - lineupshop.com
+  - maingear.com
+  - oriba.shop
+  - purefishing.com
+  - sujathaonegramgold.com
+- 4 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - blackmooncosmetics.com
+  - familon.com
+  - importacionescmf.cl
+  - misclaire.com
+- 2 websites, each with `add_products_to_cart`, `get_cart`, `remove_products_from_cart`, `search_product_attributes`, `search_products`:
+  - construmarques.com.br
+  - escutaoveio.com
+- jovy.co.jp: `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`
+- insumospolgraf.com.ar: `get_cart`, `get_free_shipping_promotions`, `get_payment_methods`, `get_promotions`, `get_shipping_methods`, `order_tracking`, `search_products`, `update_cart`
+- tomboyx.com: `search_shop_policies_and_faqs`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.110.0 (2026-12-16)
 
 **Websites**
