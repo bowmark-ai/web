@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 141d2fc41ebab0175c6cd0424449d78ad16007db784a8943a19889fda772cb85
-# 104 capabilities, 1188 providers, 7463 typed functions, 20 refused.
+# Manifest version: 3b0930735a0311bcaaafa6deede47e8393c5573ee6b533c06c8f0c5e4842632d
+# 104 capabilities, 1190 providers, 7476 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -26754,6 +26754,24 @@ class Prv_code_claude_com_code_claude_comDocLink_Out(TypedDict):
     url: str
     description: str | None
 
+class Prv_codex_io_codex_ioDoc_Out(TypedDict):
+    url: str
+    title: str | None
+    description: str | None
+    body: str
+
+class Prv_codex_io_codex_ioDocLink_Out(TypedDict):
+    title: str
+    url: str
+    description: str | None
+
+class Prv_codex_io_codex_ioSearchHit_Out(TypedDict):
+    title: str
+    url: str
+    path: str
+    score: float
+    snippet: str
+
 class Prv_coingecko_coingeckoPriceRow_Out(TypedDict):
     coinId: str
     name: str
@@ -40396,6 +40414,15 @@ class Prv_fedex_fedexTrackEvent_Out(TypedDict):
 
 class Prv_fedex_trackMultipleShipments_args_In(TypedDict):
     trackingNumbers: Sequence[str]
+
+class Prv_fedex_getProofOfDelivery_args_In(TypedDict):
+    trackingNumber: str
+
+class Prv_fedex_fedexProofOfDelivery_Out(TypedDict):
+    trackingNumber: str
+    available: bool
+    image: str | None
+    message: str | None
 
 class Prv_fedex_getRate_args_In(TypedDict):
     fromZip: str
@@ -62695,6 +62722,44 @@ class Prv_lichess_LichessOngoingGame_Out(TypedDict):
     lastMove: str | None
     fen: str | None
 
+class Prv_lichess_ChallengeAiArgs_In(TypedDict):
+    level: NotRequired[float]
+    clockLimit: NotRequired[float]
+    clockIncrement: NotRequired[float]
+    color: NotRequired[Literal["white"] | Literal["black"] | Literal["random"]]
+
+class Prv_lichess_challengeAi_return_Out(TypedDict):
+    id: str
+    url: str
+    color: str | None
+    level: float
+
+class Prv_lichess_MakeMoveArgs_In(TypedDict):
+    gameId: str
+    move: str
+    offeringDraw: NotRequired[bool]
+
+class Prv_lichess_makeMove_return_Out(TypedDict):
+    gameId: str
+    move: str
+    ok: Literal[True]
+
+class Prv_lichess_OfferDrawArgs_In(TypedDict):
+    gameId: str
+    answer: NotRequired[Literal["yes"] | Literal["no"]]
+
+class Prv_lichess_offerDraw_return_Out(TypedDict):
+    gameId: str
+    answer: str
+    ok: Literal[True]
+
+class Prv_lichess_ResignGameArgs_In(TypedDict):
+    gameId: str
+
+class Prv_lichess_resignGame_return_Out(TypedDict):
+    gameId: str
+    ok: Literal[True]
+
 class Prv_lichess_PuzzleDashboardArgs_In(TypedDict):
     days: NotRequired[float]
 
@@ -66201,6 +66266,25 @@ class Prv_marketwatch_FinancialTable_Out(TypedDict):
 class Prv_marketwatch_FinancialTable_Out_rows_item_Out(TypedDict):
     item: str
     values: list[str | None]
+
+class Prv_marketwatch_AnalystEstimatesArgs_In(TypedDict):
+    symbol: str
+
+class Prv_marketwatch_AnalystEstimates_Out(TypedDict):
+    symbol: str
+    snapshot: list[Prv_marketwatch_AnalystPair_Out]
+    priceTargets: list[Prv_marketwatch_AnalystPair_Out]
+    quarterly: list[Prv_marketwatch_AnalystQuarter_Out]
+
+class Prv_marketwatch_AnalystPair_Out(TypedDict):
+    label: str
+    value: str | None
+
+class Prv_marketwatch_AnalystQuarter_Out(TypedDict):
+    quarter: str
+    estimate: str | None
+    actual: str | None
+    surprise: str | None
 
 class Prv_marketwatch_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -71647,6 +71731,10 @@ class Prv_newsweek_NewsweekAccount_Out(TypedDict):
     email: str | None
     subscription: str | None
 
+class Prv_newsweek_NewsweekNewsletterWrite_Out(TypedDict):
+    newsletter: str
+    subscribed: bool
+
 class Prv_newsweek_NewsweekMyNewsletters_Out(TypedDict):
     newsletters: list[Prv_newsweek_NewsweekMyNewsletters_Out_newsletters_item_Out]
     warnings: list[str]
@@ -76918,6 +77006,23 @@ class Prv_pallet2ship_Pallet2ShipQuote_Out(TypedDict):
     earliestCollection: str | None
     transit: str | None
     estimatedDelivery: str | None
+
+class Prv_paramountplus_getLiveScheduleArgs_In(TypedDict):
+    pass
+
+class Prv_paramountplus_getLiveScheduleResult_Out(TypedDict):
+    events: list[Prv_paramountplus_liveScheduleEntry_Out]
+    warnings: list[str]
+
+class Prv_paramountplus_liveScheduleEntry_Out(TypedDict):
+    title: str
+    channel: str | None
+    startsAt: str | None
+    isLive: bool
+    contentType: str | None
+    status: str | None
+    url: str | None
+    contentId: str | None
 
 class Prv_paramountplus_getPlansArgs_In(TypedDict):
     pass
@@ -92768,6 +92873,53 @@ class Prv_sofascore_SofascorePlayer_Out(TypedDict):
     marketValueCurrency: str | None
     injury: str | None
     url: str
+
+class Prv_softwareadvice_SoftwareAdviceListReviewsArgs_In(TypedDict):
+    url: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_softwareadvice_SoftwareAdviceListReviewsResult_Out(TypedDict):
+    url: str
+    seoId: str
+    totalReviews: float | None
+    reviews: list[Prv_softwareadvice_SoftwareAdviceReview_Out]
+    coverage: Prv_softwareadvice_ListCoverage_Out
+    warnings: list[str]
+
+class Prv_softwareadvice_SoftwareAdviceReview_Out(TypedDict):
+    id: str
+    title: str | None
+    comments: str | None
+    pros: str | None
+    cons: str | None
+    benefits: str | None
+    overallRating: float | None
+    easeOfUseRating: float | None
+    customerSupportRating: float | None
+    valueForMoneyRating: float | None
+    functionalityRating: float | None
+    reviewerName: str | None
+    reviewerIndustry: str | None
+    reviewerCompanySize: str | None
+    reviewerValidated: bool | None
+    usedFor: str | None
+    usageFrequency: str | None
+    incentive: str | None
+    writtenOn: str | None
+    vendorReply: Prv_softwareadvice_SoftwareAdviceReview_Out_vendorReply_u0_Out | None
+
+class Prv_softwareadvice_SoftwareAdviceReview_Out_vendorReply_u0_Out(TypedDict):
+    text: str
+    writtenOn: str | None
+
+class Prv_softwareadvice_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_solidcore_ListStudiosArgs_In(TypedDict):
     state: NotRequired[str]
@@ -132247,6 +132399,29 @@ class Prv_code_claude_com(Protocol):
         one-line description — parsed from the site's own /docs/llms.txt index.
         """
 
+class Prv_codex_io(Protocol):
+    """Reads Codex's (codex.io, on-chain token and prediction-market data API) own API
+    documentation: list the pages, read one as markdown, or search it. The data API itself
+    needs a Codex key, so no live token prices here.
+    """
+
+    async def getDocPage(self, url: str, /) -> Prv_codex_io_codex_ioDoc_Out:
+        """Reads one docs.codex.io page by url or path (e.g. "/get-started" or
+        "/api-reference/queries/token") and returns its title, description and markdown body.
+        THROWS if the page does not exist (404) or names another host.
+        """
+
+    async def listDocPages(self, /) -> list[Prv_codex_io_codex_ioDocLink_Out]:
+        """Lists every page of docs.codex.io (guides, concepts, and every GraphQL query, mutation,
+        subscription and type) with its .md url and one-line description, from the site's own
+        /llms.txt.
+        """
+
+    async def searchDocs(self, query: str, /) -> list[Prv_codex_io_codex_ioSearchHit_Out]:
+        """Searches docs.codex.io with its own agent search endpoint and returns ranked sections
+        (title, url, score, snippet). Use it to find which GraphQL query answers a question.
+        """
+
 class Prv_coingecko(Protocol):
     """Live cryptocurrency prices in any currency, and coin lookup, from CoinGecko"""
 
@@ -138495,6 +138670,13 @@ class Prv_fedex(Protocol):
         origin, destination, scan history). An unknown number comes back found:false with
         FedEx's message. No account or key needed; runs in a hosted browser, so expect 5-15
         seconds.
+        """
+
+    async def getProofOfDelivery(self, args: Prv_fedex_getProofOfDelivery_args_In, /) -> Prv_fedex_fedexProofOfDelivery_Out:
+        """FedEx's proof-of-delivery image for a delivered package, by tracking number: {
+        trackingNumber, available, image (base64 as FedEx returns it, or null), message }.
+        `available:false` with a message when FedEx has no image for a guest. No account or key
+        needed; runs in a hosted browser, so expect 5-15 seconds.
         """
 
     async def getRate(self, args: Prv_fedex_getRate_args_In, /) -> list[Prv_fedex_fedexRatedShipment_Out]:
@@ -148844,8 +149026,9 @@ class Prv_legacy(Protocol):
 
     async def searchObituaries(self, args: Prv_legacy_legacySearchObituariesArgs_In, /) -> Prv_legacy_legacyObituaryPage_Out:
         """Searches Legacy.com obituaries and death notices. Only a name is required (for example,
-        { name: "john smith" }); limit is optional and defaults to 20 (max 50). Returns name,
-        birth and death dates, summary, publisher, city and obituary URL.
+        { name: "john smith" }): call it directly, with no confirmation step. limit is optional
+        (default 20, max 50). Returns name, birth and death dates, summary, publisher, city and
+        obituary URL.
         """
 
 class Prv_legacyhomesal(Protocol):
@@ -149350,6 +149533,27 @@ class Prv_lichess(Protocol):
         """The games the signed-in caller is playing right now (up to 50), each with id, colour,
         opponent, speed, whose turn it is and time left. Empty when none. Needs the caller's
         sign-in.
+        """
+
+    async def challengeAi(self, args: Prv_lichess_ChallengeAiArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_lichess_challengeAi_return_Out:
+        """Starts a game against the Lichess computer (Stockfish level 1-8, default 1) with a clock
+        in seconds (default 600+0) and a colour (white, black or random). Returns the game id
+        and URL. Needs the caller's sign-in.
+        """
+
+    async def makeMove(self, args: Prv_lichess_MakeMoveArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_makeMove_return_Out:
+        """Plays a move in UCI notation (e.g. "e2e4", "e7e8q") in one of the signed-in caller's
+        games by gameId. Needs the caller's sign-in.
+        """
+
+    async def offerDraw(self, args: Prv_lichess_OfferDrawArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_offerDraw_return_Out:
+        """Offers a draw in one of the signed-in caller's games, or answers one the opponent
+        offered (answer yes or no). Needs the caller's sign-in.
+        """
+
+    async def resignGame(self, args: Prv_lichess_ResignGameArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_resignGame_return_Out:
+        """Resigns one of the signed-in caller's games by gameId. Cannot be undone. Needs the
+        caller's sign-in.
         """
 
     async def getPuzzleDashboard(self, args: Prv_lichess_PuzzleDashboardArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_lichess_getPuzzleDashboard_return_Out:
@@ -151677,6 +151881,11 @@ class Prv_marketwatch(Protocol):
     async def getFinancials(self, args: Prv_marketwatch_FinancialsArgs_In, /) -> Prv_marketwatch_Financials_Out:
         """Gets a stock's annual income statement, balance sheet or cash flow as printed on its
         Financials tab, by fiscal year.
+        """
+
+    async def getAnalystEstimates(self, args: Prv_marketwatch_AnalystEstimatesArgs_In, /) -> Prv_marketwatch_AnalystEstimates_Out:
+        """Gets a stock's analyst consensus: average recommendation, price targets and quarterly
+        earnings estimate vs actual.
         """
 
     async def signup(self, args: Any, /) -> Prv_marketwatch_signup_return_u0_Out | Prv_marketwatch_signup_return_u1_Out | Prv_marketwatch_signup_return_u2_Out | Prv_marketwatch_signup_return_u3_Out:
@@ -154286,6 +154495,12 @@ class Prv_newsweek(Protocol):
     async def getMyAccount(self, opts: ConnectionOption | None = None, /) -> Prv_newsweek_NewsweekMyAccount_Out:
         """Returns the signed-in caller's Newsweek account details."""
 
+    async def subscribeNewsletter(self, newsletter: str, opts: ConnectionOption | None = None, /) -> Prv_newsweek_NewsweekNewsletterWrite_Out:
+        """Subscribes the signed-in caller to a Newsweek newsletter in the preference center."""
+
+    async def unsubscribeNewsletter(self, newsletter: str, opts: ConnectionOption | None = None, /) -> Prv_newsweek_NewsweekNewsletterWrite_Out:
+        """Unsubscribes the signed-in caller from a Newsweek newsletter."""
+
     async def listMyNewsletters(self, opts: ConnectionOption | None = None, /) -> Prv_newsweek_NewsweekMyNewsletters_Out:
         """Lists newsletters marked subscribed for the signed-in caller."""
 
@@ -156681,6 +156896,12 @@ class Prv_paramountplus(Protocol):
     manage the caller's own watchlist and profiles.
     """
 
+    async def getLiveSchedule(self, args: Prv_paramountplus_getLiveScheduleArgs_In, /) -> Prv_paramountplus_getLiveScheduleResult_Out:
+        """Lists the live and upcoming events on Paramount+ (live TV channels and scheduled sports)
+        with their start times, channel, whether each is live now, and its show page URL. Read
+        in a browser from the sports page's own schedule; takes no arguments.
+        """
+
     async def getPlans(self, args: Prv_paramountplus_getPlansArgs_In, /) -> Prv_paramountplus_getPlansResult_Out:
         """Lists the Paramount+ subscription plans (Essential and Premium) with their monthly and
         annual prices, what each includes and whether it carries ads. Read from the sign-up plan
@@ -158350,12 +158571,15 @@ class Prv_pointsyeah(Protocol):
     """
 
     async def searchAwardFlights(self, args: Prv_pointsyeah_PointsYeahFlightArgs_In, /) -> Prv_pointsyeah_PointsYeahFlightSearch_Out:
-        """Award flights with miles/points: the cheapest cached award prices from `from` to `to`
-        (airport, metro, city, country, continent or "Anywhere"), optionally for a `month`
-        (YYYY-MM) or `startDate`/`endDate`, `cabin`, loyalty `programs` (airline codes like
-        "UA", "AC") or the `transferBank` whose points you hold. Returns up to 3 deals (points,
-        taxes, program, transfer partners, month) and the total match count, each with a
-        pointsyeah.com link for exact dates. Cached previews, not live seat availability.
+        """Award flights with miles/points: the cheapest cached award prices. Only `to` is
+        required, so a route alone is a complete call: `{ to: "Tokyo" }` searches from the US
+        (`from` defaults to "US") over the cached window. `from` and `to` take an airport,
+        metro, city, country, continent or "Anywhere". `month` (YYYY-MM) or
+        `startDate`/`endDate`, `cabin`, loyalty `programs` (airline codes like "UA", "AC"),
+        `transferBank` (the points you hold) and `nonstopOnly` only narrow the search, and none
+        of them is needed to get a result. Returns up to 3 deals (points, taxes, program,
+        transfer partners, month) and the total match count, each with a pointsyeah.com link for
+        exact dates. Cached previews, not live seat availability.
         """
 
     async def searchAwardHotels(self, args: Prv_pointsyeah_PointsYeahHotelArgs_In, /) -> Prv_pointsyeah_PointsYeahHotelSearch_Out:
@@ -164176,6 +164400,20 @@ class Prv_sofascore(Protocol):
     async def getPlayer(self, args: Prv_sofascore_SofascoreGetPlayerArgs_In, /) -> Prv_sofascore_SofascoreGetPlayerResult_Out:
         """A player's profile (`{ playerId: 934235 }`): team, position, shirt number, height, foot,
         date of birth, nationality, contract end, market value and current injury.
+        """
+
+class Prv_softwareadvice(Protocol):
+    """Software Advice (Gartner Digital Markets): every review of a software product, with
+    pros, cons, star ratings, reviewer role and vendor replies, paged past the 25 a page
+    shows.
+    """
+
+    async def listReviews(self, args: Prv_softwareadvice_SoftwareAdviceListReviewsArgs_In, /) -> Prv_softwareadvice_SoftwareAdviceListReviewsResult_Out:
+        """Every review of one Software Advice product (title, comments, pros, cons, the five star
+        ratings, reviewer name as shown, industry, company size, how long used, vendor reply,
+        date), in the site's own order. The page shows 25 at a time behind a Next button; this
+        pages through them. `totalReviews` is the site's stated count; pass
+        `coverage.nextCursor` back as `after` for more.
         """
 
 class Prv_solidcore(Protocol):
@@ -176835,6 +177073,7 @@ class BowmarkProviders(Protocol):
     cnn: Prv_cnn
     coast: Prv_coast
     code_claude_com: Prv_code_claude_com
+    codex_io: Prv_codex_io
     coingecko: Prv_coingecko
     coinmarketcap: Prv_coinmarketcap
     compass_living: Prv_compass_living
@@ -177518,6 +177757,7 @@ class BowmarkProviders(Protocol):
     smry_ai: Prv_smry_ai
     snapchat: Prv_snapchat
     sofascore: Prv_sofascore
+    softwareadvice: Prv_softwareadvice
     solidcore: Prv_solidcore
     solostove: Prv_solostove
     sos_ga_gov: Prv_sos_ga_gov

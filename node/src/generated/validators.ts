@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 141d2fc41ebab0175c6cd0424449d78ad16007db784a8943a19889fda772cb85
-// 7463 checked, 20 unchecked.
+// Manifest version: 3b0930735a0311bcaaafa6deede47e8393c5573ee6b533c06c8f0c5e4842632d
+// 7476 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "141d2fc41ebab0175c6cd0424449d78ad16007db784a8943a19889fda772cb85",
+  "version": "3b0930735a0311bcaaafa6deede47e8393c5573ee6b533c06c8f0c5e4842632d",
   "units": {
     "address_validation": {
       "defs": {
@@ -55248,6 +55248,35 @@ export const VALIDATORS: ValidatorTable = {
         "listDocPages": "69d5938f0e690f49"
       }
     },
+    "providers.codex_io": {
+      "defs": {},
+      "functions": {
+        "getDocPage": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listDocPages": [],
+        "searchDocs": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getDocPage": "90f87454c7c83356",
+        "listDocPages": "4287b5b084f2b23f",
+        "searchDocs": "57773b515f4b4b30"
+      }
+    },
     "providers.coingecko": {
       "defs": {},
       "functions": {
@@ -86082,6 +86111,24 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getProofOfDelivery": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "trackingNumber",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getRate": [
           {
             "name": "args",
@@ -86141,15 +86188,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findLocations": "33ea47f7bea5d7f7",
-        "getLocation": "503881f891365d87",
-        "getRetailRateQuote": "1110ca181b1e2176",
-        "searchHelp": "fb0b2022c17f1142",
-        "trackShipment": "56296ccc712a5512",
-        "trackMultipleShipments": "e1e9342646e3c19a",
-        "getRate": "95e8f0f3841abfaf",
-        "signup": "f67e64b9ff5f829a",
-        "confirmSignup": "c39be4e5d005596e"
+        "findLocations": "bbe1877504386c69",
+        "getLocation": "5e19883b80a13dbe",
+        "getRetailRateQuote": "f37d4ee39c8eb473",
+        "searchHelp": "0877948fbe5f509a",
+        "trackShipment": "fa98c0aaa59b34eb",
+        "trackMultipleShipments": "f43cff9fc28d94dc",
+        "getProofOfDelivery": "b2f7fd98c774ab59",
+        "getRate": "2f240f629c73bda9",
+        "signup": "6b690e34219c5fda",
+        "confirmSignup": "fc63383f93bd5540"
       }
     },
     "providers.ferguson": {
@@ -134843,6 +134891,53 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "ChallengeAiArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "level",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "clockLimit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "clockIncrement",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "color",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "white"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "black"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "random"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
         "CloudEvalArgs": {
           "k": "object",
           "props": [
@@ -135204,6 +135299,32 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "MakeMoveArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "gameId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "move",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "offeringDraw",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        },
         "MastersExplorerArgs": {
           "k": "object",
           "props": [
@@ -135225,6 +135346,35 @@ export const VALIDATORS: ValidatorTable = {
               "name": "topGames",
               "schema": {
                 "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "OfferDrawArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "gameId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "answer",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "yes"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "no"
+                  }
+                ]
               },
               "optional": true
             }
@@ -135307,6 +135457,18 @@ export const VALIDATORS: ValidatorTable = {
                 ]
               },
               "optional": true
+            }
+          ]
+        },
+        "ResignGameArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "gameId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
             }
           ]
         },
@@ -135937,6 +136099,122 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "challengeAi": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ChallengeAiArgs"
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "makeMove": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MakeMoveArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "offerDraw": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "OfferDrawArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "resignGame": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ResignGameArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getPuzzleDashboard": [
           {
             "name": "args",
@@ -136120,52 +136398,56 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getUserPerformance": "c148326e1a7a76fb",
-        "getUserActivity": "741863729ece0e34",
-        "getCloudEval": "7cb0238480dfef9a",
-        "exploreMastersOpening": "9bc4d09b6c8bb83b",
-        "exploreLichessOpening": "a6e47b5d4da71881",
-        "explorePlayerOpenings": "c586331bbe640b56",
-        "getTablebase": "6f5057c1c820c977",
-        "listTournaments": "7ff579d5eb459565",
-        "getTournament": "86dfbade475412f7",
-        "getTournamentResults": "c0575f355c7f1564",
-        "searchTeams": "ab5e661c45b462b8",
-        "listTvChannels": "98bb07c0b774f6e8",
-        "listSimuls": "596037afc1796171",
-        "listLiveStreamers": "499c3a0e389e9e21",
-        "listTeamTournaments": "24a9f4e4c99ca0a9",
-        "getSwissTournament": "eedda51a17b259b5",
-        "getTeam": "e409257cd2246ca8",
-        "getRandomPuzzle": "2bd0ec4469fed1d3",
-        "getPuzzle": "7b24b2f9b7f4dc9d",
-        "getCurrentGame": "ffabcb346f4fe0a4",
-        "getOnlineStatus": "667fcabb7b489d38",
-        "getUserRatingHistory": "4afbd926b578065a",
-        "listUserGames": "1d24104e9f61d839",
-        "searchPlayers": "86bf1ca549116e56",
-        "getUser": "27befd1d92de0d19",
-        "getAccount": "8401506086753ae9",
-        "listUserTeams": "ea4a140a395b6ae5",
-        "listOngoingGames": "91671c0d8994e3d4",
-        "getPuzzleDashboard": "a4931baff77bdd6b",
-        "topPlayers": "706bfbc959cde76a",
-        "exportGame": "97aa479f85fb2ed9",
-        "getDailyPuzzle": "bc2867cd70ea0c70",
-        "listBroadcasts": "12f6ed9fd2636de3",
-        "searchBroadcasts": "206e422d9a6282ff",
-        "getBroadcast": "2cb7a6bd37402eca",
-        "exportBroadcastGames": "3569ef8f64b20c06",
-        "searchFidePlayers": "e28670b43237ed1d",
-        "getFidePlayer": "279f29207744b4d6",
-        "listBroadcastPlayers": "f139ee01b55b974c",
-        "listTeamMembers": "663c6d80c85fdfc6",
-        "getTvGame": "3a1879b359378b12",
-        "listUserStudies": "74ddf90714d39c86",
-        "createOpenChallenge": "275d60ad6fdee27b",
-        "exportStudy": "47d162cabc49b4aa",
-        "importGame": "379df1dcec85f75b",
-        "getCrosstable": "e6702d0ae0c3afbb"
+        "getUserPerformance": "496c1a295c7108bc",
+        "getUserActivity": "18b737dd7845bb86",
+        "getCloudEval": "17ffc5317f2671c9",
+        "exploreMastersOpening": "a37242d43050a903",
+        "exploreLichessOpening": "d5b8042ba930e5ea",
+        "explorePlayerOpenings": "7227e2b515686cf6",
+        "getTablebase": "011d1a106568c495",
+        "listTournaments": "a8131bcb93fb2841",
+        "getTournament": "8f2363b8dd84bc76",
+        "getTournamentResults": "fc9cc922f4e2ecac",
+        "searchTeams": "69d094e5ba7280bf",
+        "listTvChannels": "6c7b3e63899d04ad",
+        "listSimuls": "3389f3ce656f4ce1",
+        "listLiveStreamers": "3eb504c836a639b7",
+        "listTeamTournaments": "0e3460375a1f3ed1",
+        "getSwissTournament": "b1f54c44065cfef0",
+        "getTeam": "f3028cac9abd68aa",
+        "getRandomPuzzle": "e39d0f120771bfd8",
+        "getPuzzle": "3a75e7d3de4d67df",
+        "getCurrentGame": "95c818260335dc71",
+        "getOnlineStatus": "139fa9953e4ca375",
+        "getUserRatingHistory": "89966ca215c80e6e",
+        "listUserGames": "6045970d6a241400",
+        "searchPlayers": "2f6535b8c68d7b23",
+        "getUser": "2e020161b85f149b",
+        "getAccount": "a607b7413e11c04a",
+        "listUserTeams": "b82dd96591a149ae",
+        "listOngoingGames": "0b488e5ded236f8d",
+        "challengeAi": "d026be55f25a3031",
+        "makeMove": "ee87e27c4fe644fa",
+        "offerDraw": "bf283005f50b3ba9",
+        "resignGame": "feaae6154d53abdb",
+        "getPuzzleDashboard": "5aad1b0950d5fee1",
+        "topPlayers": "2c87b3670a58c93a",
+        "exportGame": "e019c1c1072c8876",
+        "getDailyPuzzle": "70b3309a192dceb8",
+        "listBroadcasts": "e1f8c01144573f6c",
+        "searchBroadcasts": "a1bcf9ce300d1d24",
+        "getBroadcast": "d0ffe1e933da4a48",
+        "exportBroadcastGames": "574db22ead616c52",
+        "searchFidePlayers": "50e9ecdcfd32e84e",
+        "getFidePlayer": "63ea037fdf58cf55",
+        "listBroadcastPlayers": "c804e476f968c97b",
+        "listTeamMembers": "ac2528bb2fa8853c",
+        "getTvGame": "f6f600c30493004f",
+        "listUserStudies": "876d6e3bbf34d4cd",
+        "createOpenChallenge": "1d43bfaafc966702",
+        "exportStudy": "3ed9665b8ad1889a",
+        "importGame": "89926820651c25f9",
+        "getCrosstable": "a441dbdaedf32cbb"
       }
     },
     "providers.lime": {
@@ -144690,6 +144972,18 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.marketwatch": {
       "defs": {
+        "AnalystEstimatesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "symbol",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "FinancialsArgs": {
           "k": "object",
           "props": [
@@ -144958,6 +145252,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getAnalystEstimates": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AnalystEstimatesArgs"
+            },
+            "optional": false
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -144978,20 +145282,21 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listSections": "d4e501af7e820b13",
-        "listArticles": "3bd6ab5c5574cc8f",
-        "getArticle": "5690f0018da6ed26",
-        "listHeadlines": "6599f688605f5a73",
-        "getQuote": "41f6d69c792bbd90",
-        "listQuotes": "ceed0e329ee962c6",
-        "listMarketIndices": "4773d1a7a3f0fc14",
-        "searchArticles": "daa4428aaa9f43c7",
-        "listMovers": "90f504785875b2db",
-        "listSymbolNews": "04887e92d7bdf4ff",
-        "getStockProfile": "50a910d22d007b83",
-        "getFinancials": "309452e61bb48d02",
-        "signup": "ec40d9aad03c1a95",
-        "confirmSignup": "d9c4e81bdd34696a"
+        "listSections": "5918d22e86300297",
+        "listArticles": "319a35b7d55fcded",
+        "getArticle": "4ecd47500a187d0c",
+        "listHeadlines": "009ce0268cec82b6",
+        "getQuote": "433746dcc346577e",
+        "listQuotes": "2e2f8401709b5113",
+        "listMarketIndices": "b6b677958ade607f",
+        "searchArticles": "1a02aedf693541aa",
+        "listMovers": "8e0ea0b7467d4876",
+        "listSymbolNews": "aab8fbe64c1c7527",
+        "getStockProfile": "3d6d54920495cd3e",
+        "getFinancials": "395e7b54517188b7",
+        "getAnalystEstimates": "ddc2be33ad854419",
+        "signup": "90f42bdd9ca923f7",
+        "confirmSignup": "b850c9fa076e1215"
       }
     },
     "providers.marks": {
@@ -157748,6 +158053,62 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "subscribeNewsletter": [
+          {
+            "name": "newsletter",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "unsubscribeNewsletter": [
+          {
+            "name": "newsletter",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "listMyNewsletters": [
           {
             "name": "opts",
@@ -157882,26 +158243,28 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getArticle": "2857deb28701e9b9",
-        "getMyAccount": "7497d3554b5e04d5",
-        "listMyNewsletters": "25aaf7af1395a0f9",
-        "listLatestNews": "221a3a55da4ff744",
-        "getTopic": "263d40cee61cb621",
-        "searchArticles": "ca72aac8394fca75",
-        "listSections": "32c9138e7782f40d",
-        "listSection": "1c2c0e40740792cc",
-        "getAuthor": "d24ae19fdb18259c",
-        "listFactChecks": "764cf07ff12367d0",
-        "listLiveBlogs": "764cf07ff12367d0",
-        "getLiveBlog": "c2e7b2c50e50c1f4",
-        "listRankings": "214816020e88a57d",
-        "getRanking": "e7c41ae06f31a2b9",
-        "listPodcasts": "03c237bc9d8ff137",
-        "listNewsletters": "d24b8dd86fc2c847",
-        "listComments": "94043e7195184c76",
-        "listArticlesByDate": "e1c13703c5ad2efa",
-        "signup": "3b4a596f61b1a015",
-        "confirmSignup": "ad970f9003bf6b09"
+        "getArticle": "efd733ddaae1f7b3",
+        "getMyAccount": "92e1b051f7354eea",
+        "subscribeNewsletter": "a85ea19a85a2718f",
+        "unsubscribeNewsletter": "a85ea19a85a2718f",
+        "listMyNewsletters": "6996e8ed4e8039bc",
+        "listLatestNews": "c4462d60324af4cf",
+        "getTopic": "01408a2e20316f54",
+        "searchArticles": "daa3bab9f8b5aa13",
+        "listSections": "9942a110f02aed68",
+        "listSection": "3a7c1fb160d75104",
+        "getAuthor": "226e263d9489941a",
+        "listFactChecks": "04a783e4458a229c",
+        "listLiveBlogs": "04a783e4458a229c",
+        "getLiveBlog": "f33e7b90cd29a987",
+        "listRankings": "60a878406092e03d",
+        "getRanking": "3439c3dc97c94746",
+        "listPodcasts": "85ba284331ab3f53",
+        "listNewsletters": "891f3b3549adc186",
+        "listComments": "3734399df65035b0",
+        "listArticlesByDate": "49befb54bf139fab",
+        "signup": "cb748a7033429036",
+        "confirmSignup": "0263c0cc136693dc"
       }
     },
     "providers.newyorkpost": {
@@ -169369,6 +169732,10 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "getLiveScheduleArgs": {
+          "k": "object",
+          "props": []
+        },
         "getMovieArgs": {
           "k": "object",
           "props": [
@@ -169469,6 +169836,16 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getLiveSchedule": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "getLiveScheduleArgs"
+            },
+            "optional": false
+          }
+        ],
         "getPlans": [
           {
             "name": "args",
@@ -169589,18 +169966,19 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getPlans": "7523f53925752b9a",
-        "browseByGenre": "9fbbf3145f4af61c",
-        "listCollections": "bdafb63a60c968b0",
-        "getCollection": "b9463857c9e62d71",
-        "getTrending": "e6686d37fba6760d",
-        "getSimilarTitles": "f03e5a80299fd7e3",
-        "getShow": "283eff3d49783246",
-        "getMovie": "181ba6dcd27f1187",
-        "getEpisodes": "52e7578493a0765d",
-        "searchTitles": "9b1c9e73ec6cfeba",
-        "signup": "e92bd626ddcbcb9e",
-        "confirmSignup": "6835baae73bb0d52"
+        "getLiveSchedule": "821e87cc995eb456",
+        "getPlans": "ef919037d40ba52f",
+        "browseByGenre": "0cdfc04770314934",
+        "listCollections": "293295ac2c5907d9",
+        "getCollection": "c74511789c645bd5",
+        "getTrending": "8a25acd525a9ccc8",
+        "getSimilarTitles": "215c1f0748977fd3",
+        "getShow": "c613e7de349d985d",
+        "getMovie": "ccd787eac76b3376",
+        "getEpisodes": "c176e50fb6535da1",
+        "searchTitles": "30cdc95fa0d718f8",
+        "signup": "2708977e82e106d2",
+        "confirmSignup": "5494f4ee3ed60f4f"
       }
     },
     "providers.partiful": {
@@ -204447,6 +204825,51 @@ export const VALIDATORS: ValidatorTable = {
         "getTeam": "56f8fb984d24a0fd",
         "getStandings": "d00f565d2401238b",
         "getPlayer": "8039025056248d2f"
+      }
+    },
+    "providers.softwareadvice": {
+      "defs": {
+        "SoftwareAdviceListReviewsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listReviews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SoftwareAdviceListReviewsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listReviews": "38d310912bd3ea16"
       }
     },
     "providers.solidcore": {
