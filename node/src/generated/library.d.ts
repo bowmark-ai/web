@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 3b0930735a0311bcaaafa6deede47e8393c5573ee6b533c06c8f0c5e4842632d
-// 104 capabilities, 1190 providers, 7504 typed functions, 20 refused.
+// Manifest version: c61f1658bf5eaada2cfff4d17c23523e4c6080c8feb435c91f99835438ecb86b
+// 104 capabilities, 1191 providers, 7507 typed functions, 20 refused.
 // 153,055 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -53767,6 +53767,42 @@ interface DumpstersQuoteResult {
   }
 }
 
+declare namespace BowmarkProvider_dune {
+  // ── Dune — the unit's own declarations, verbatim ──
+interface DuneDashboard {
+  title: string;
+  author: string; // The user or team handle, without the @.
+  slug: string;
+  url: string; // The dashboard's public dune.com page.
+  topTeam: boolean;
+  updated: string | null; // Dune's own age text, e.g. "3 months ago".
+  tags: string[];
+  stars: number | null;
+}
+
+interface DuneDashboards {
+  dashboards: DuneDashboard[];
+}
+
+  /**
+   * Dune — public blockchain analytics dashboards. search() finds public dashboards by keyword;
+   * listTrending() lists what is trending now.
+   */
+  interface Unit {
+    /**
+     * Searches Dune's public dashboards by keyword (its discover page) and returns each
+     * dashboard's title, author, url, tags, stars and age.
+     */
+    search(query: string): Promise<DuneDashboards>;
+
+    /**
+     * Lists the dashboards trending on Dune's discover page right now, with title, author, url,
+     * tags, stars and age.
+     */
+    listTrending(): Promise<DuneDashboards>;
+  }
+}
+
 declare namespace BowmarkProvider_ebay {
   // ── eBay — the unit's own declarations, verbatim ──
 interface ebayItem {
@@ -80034,6 +80070,17 @@ interface ListCoverage {
   nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
+interface HuggingFaceNotificationsArgs {
+  limit?: number;
+  after?: string;
+}
+
+interface HuggingFaceNotifications {
+  notifications: { type: string | null; text: string | null; repo: string | null; discussion: number | null; createdAt: string | null; read: boolean | null; url: string | null }[];
+  count: number;
+  coverage: ListCoverage; // rows returned vs held: "limit" = your limit cut it and coverage.nextCursor (pass as `after`) reads on; "complete" = nothing left
+}
+
   /**
    * Hugging Face (huggingface.co) — the trending models and datasets on the Hub right now,
    * keyword search over every public model and dataset (by name, author or task, sorted by
@@ -80295,6 +80342,13 @@ interface ListCoverage {
      * Pauses the run for a sign-in when there is none. Example: getMyAccount().
      */
     getMyAccount(opts?: ConnectionOption): Promise<HuggingFaceMyAccount>;
+
+    /**
+     * The signed-in caller's notifications: new discussions, comments and mentions on their repos
+     * (`limit` 1-100, default 20). Pauses the run for a sign-in when there is none. Example:
+     * listNotifications({ limit: 10 }).
+     */
+    listNotifications(args: HuggingFaceNotificationsArgs, opts?: ConnectionOption): Promise<HuggingFaceNotifications>;
 
     /**
      * Likes a model, dataset or Space on the signed-in caller's account (`type` "model" by
@@ -652895,6 +652949,7 @@ interface BowmarkProviders {
   druni: BowmarkProvider_druni.Unit;
   duckduckgo: BowmarkProvider_duckduckgo.Unit;
   dumpsters: BowmarkProvider_dumpsters.Unit;
+  dune: BowmarkProvider_dune.Unit;
   ebay: BowmarkProvider_ebay.Unit;
   eclinicalworks: BowmarkProvider_eclinicalworks.Unit;
   ecosia: BowmarkProvider_ecosia.Unit;

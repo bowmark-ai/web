@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3b0930735a0311bcaaafa6deede47e8393c5573ee6b533c06c8f0c5e4842632d
-# 104 capabilities, 1190 providers, 7476 typed functions, 20 refused.
+# Manifest version: c61f1658bf5eaada2cfff4d17c23523e4c6080c8feb435c91f99835438ecb86b
+# 104 capabilities, 1191 providers, 7479 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -34921,6 +34921,19 @@ class Prv_dumpsters_DumpstersSizeQuote_Out(TypedDict):
     mustCall: bool
     prohibitedItems: list[str]
 
+class Prv_dune_DuneDashboards_Out(TypedDict):
+    dashboards: list[Prv_dune_DuneDashboard_Out]
+
+class Prv_dune_DuneDashboard_Out(TypedDict):
+    title: str
+    author: str
+    slug: str
+    url: str
+    topTeam: bool
+    updated: str | None
+    tags: list[str]
+    stars: float | None
+
 class Prv_ebay_search_args_u1_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -52610,6 +52623,24 @@ class Prv_huggingface_HuggingFaceMyAccount_Out(TypedDict):
 class Prv_huggingface_HuggingFaceMyAccount_Out_organizations_item_Out(TypedDict):
     name: str
     role: str | None
+
+class Prv_huggingface_HuggingFaceNotificationsArgs_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_huggingface_HuggingFaceNotifications_Out(TypedDict):
+    notifications: list[Prv_huggingface_HuggingFaceNotifications_Out_notifications_item_Out]
+    count: float
+    coverage: Prv_huggingface_ListCoverage_Out
+
+class Prv_huggingface_HuggingFaceNotifications_Out_notifications_item_Out(TypedDict):
+    type: str | None
+    text: str | None
+    repo: str | None
+    discussion: float | None
+    createdAt: str | None
+    read: bool | None
+    url: str | None
 
 class Prv_huggingface_HuggingFaceLikeArgs_In(TypedDict):
     id: str
@@ -136453,6 +136484,21 @@ class Prv_dumpsters(Protocol):
         price or delivery availability at a given address.
         """
 
+class Prv_dune(Protocol):
+    """Dune — public blockchain analytics dashboards. search() finds public dashboards by
+    keyword; listTrending() lists what is trending now.
+    """
+
+    async def search(self, query: str, /) -> Prv_dune_DuneDashboards_Out:
+        """Searches Dune's public dashboards by keyword (its discover page) and returns each
+        dashboard's title, author, url, tags, stars and age.
+        """
+
+    async def listTrending(self, /) -> Prv_dune_DuneDashboards_Out:
+        """Lists the dashboards trending on Dune's discover page right now, with title, author,
+        url, tags, stars and age.
+        """
+
 class Prv_ebay(Protocol):
     """Live eBay listing details, category or seller listings, autosuggest and deals on
     ebay.com or the German marketplace ebay.de — returning title, price, condition, buying
@@ -145024,6 +145070,12 @@ class Prv_huggingface(Protocol):
     async def getMyAccount(self, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceMyAccount_Out:
         """The signed-in caller's own Hugging Face account: username, email, plan and
         organisations. Pauses the run for a sign-in when there is none. Example: getMyAccount().
+        """
+
+    async def listNotifications(self, args: Prv_huggingface_HuggingFaceNotificationsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceNotifications_Out:
+        """The signed-in caller's notifications: new discussions, comments and mentions on their
+        repos (`limit` 1-100, default 20). Pauses the run for a sign-in when there is none.
+        Example: listNotifications({ limit: 10 }).
         """
 
     async def likeRepo(self, args: Prv_huggingface_HuggingFaceLikeArgs_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceLikeResult_Out:
@@ -177175,6 +177227,7 @@ class BowmarkProviders(Protocol):
     druni: Prv_druni
     duckduckgo: Prv_duckduckgo
     dumpsters: Prv_dumpsters
+    dune: Prv_dune
     ebay: Prv_ebay
     eclinicalworks: Prv_eclinicalworks
     ecosia: Prv_ecosia

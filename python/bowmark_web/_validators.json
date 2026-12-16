@@ -1,5 +1,5 @@
 {
-  "version": "3b0930735a0311bcaaafa6deede47e8393c5573ee6b533c06c8f0c5e4842632d",
+  "version": "c61f1658bf5eaada2cfff4d17c23523e4c6080c8feb435c91f99835438ecb86b",
   "units": {
     "address_validation": {
       "defs": {
@@ -73906,6 +73906,25 @@
         "getQuote": "38611d8b3e65b5aa"
       }
     },
+    "providers.dune": {
+      "defs": {},
+      "functions": {
+        "search": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listTrending": []
+      },
+      "digests": {
+        "search": "ccbcafc80128370c",
+        "listTrending": "6cdcda51d3313a7a"
+      }
+    },
     "providers.ebay": {
       "defs": {},
       "functions": {
@@ -111640,6 +111659,25 @@
             }
           ]
         },
+        "HuggingFaceNotificationsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "HuggingFacePaperArgs": {
           "k": "object",
           "props": [
@@ -112643,6 +112681,35 @@
             "optional": true
           }
         ],
+        "listNotifications": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFaceNotificationsArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "likeRepo": [
           {
             "name": "args",
@@ -112848,48 +112915,49 @@
         ]
       },
       "digests": {
-        "listTrendingModels": "40dd2c2a33e66276",
-        "searchModels": "072d867ee6ddfc73",
-        "getModel": "af03042579851693",
-        "searchDatasets": "69af85af34167710",
-        "listTrendingDatasets": "344709f0dd6c6734",
-        "getDataset": "d7f42bd00725d83d",
-        "listDatasetSplits": "4c649e1a30bf2f54",
-        "previewDatasetRows": "5a58c680eca1c2e8",
-        "searchDatasetRows": "96b27ae5f486a067",
-        "searchSpaces": "8cfd0f56a5716455",
-        "listTrendingSpaces": "34cc49ec9a2e1f12",
-        "getSpace": "66a4ad1a06c90e15",
-        "quickSearch": "7590f67876ad074a",
-        "listTasks": "12b44e8b7cf2f62b",
-        "listRepoFiles": "d94e6919ad3b7b98",
-        "getRepoFile": "bd43dcde1d31466f",
-        "listRepoCommits": "ab2403a1a92978af",
-        "listDiscussions": "57847c2b6e36a93f",
-        "getDiscussion": "48ff94829467934a",
-        "getUser": "5bce197f431edf21",
-        "getOrganization": "5bce197f431edf21",
-        "listRepoLikers": "4f86efc54903c9eb",
-        "listOrganizationMembers": "51f4029ad804b984",
-        "listUserFollowers": "51f4029ad804b984",
-        "listUserFollowing": "51f4029ad804b984",
-        "searchCollections": "b1ebec85c642b1c6",
-        "getCollection": "adb3c5fa2e146571",
-        "listUserActivity": "18f7d6459738f082",
-        "listDailyPapers": "8305d4f2bea3a004",
-        "searchPapers": "c58000d0d0034a67",
-        "getPaper": "3c94b48be5b5f939",
-        "listPosts": "aa15c9e5586b43d3",
-        "runSpace": "e4a3985ca0941900",
-        "listBlogPosts": "5ba57725f63c4e80",
-        "getMyAccount": "a63721c28d697215",
-        "likeRepo": "b7af134b19770236",
-        "unlikeRepo": "b7af134b19770236",
-        "createCollection": "6dbe99c724d30d99",
-        "addToCollection": "9d084576779171af",
-        "deleteCollection": "6c0ab14f967c97f8",
-        "createRepo": "015b7dc3513b39e4",
-        "deleteRepo": "09377a5a12acc97b"
+        "listTrendingModels": "411d5f213ba633c5",
+        "searchModels": "be5d97e16adc6a6d",
+        "getModel": "c28f581a2337dc93",
+        "searchDatasets": "9d51d9f74facd929",
+        "listTrendingDatasets": "4043a92a4aae0984",
+        "getDataset": "d756a42e5b621c41",
+        "listDatasetSplits": "20ce7839a3509881",
+        "previewDatasetRows": "e9559475842e2ed4",
+        "searchDatasetRows": "212bb738de5e1675",
+        "searchSpaces": "5f5d342da4de70a9",
+        "listTrendingSpaces": "d7372b02ceeb9c04",
+        "getSpace": "a6f16c15ba9dc71f",
+        "quickSearch": "9f0aba8a6d638d76",
+        "listTasks": "4dde5b0f17fb8aa1",
+        "listRepoFiles": "0a6372fd3682c8db",
+        "getRepoFile": "2c2d39fdc373c1d2",
+        "listRepoCommits": "3271b6408143ee56",
+        "listDiscussions": "44ffe35b6ed6e31c",
+        "getDiscussion": "841cddf95e21dbae",
+        "getUser": "28faacb972363ca1",
+        "getOrganization": "28faacb972363ca1",
+        "listRepoLikers": "aaccc003f78e821a",
+        "listOrganizationMembers": "7aa490a837412648",
+        "listUserFollowers": "7aa490a837412648",
+        "listUserFollowing": "7aa490a837412648",
+        "searchCollections": "b5a571e8ebcdcb0e",
+        "getCollection": "ac5067e7aac63f94",
+        "listUserActivity": "dee6fc0413259f24",
+        "listDailyPapers": "6b99014ad1a7204f",
+        "searchPapers": "cf8232f0b6694f65",
+        "getPaper": "124d657fa766f265",
+        "listPosts": "059fb08405cca1f2",
+        "runSpace": "b6c6b8ce372da3fb",
+        "listBlogPosts": "b9fe982af2404778",
+        "getMyAccount": "0350d7daeb784979",
+        "listNotifications": "666e7a2ab43cb739",
+        "likeRepo": "8f9e1f74be08b358",
+        "unlikeRepo": "8f9e1f74be08b358",
+        "createCollection": "6634fde795e21687",
+        "addToCollection": "df2eb193848fd68b",
+        "deleteCollection": "399f2f0e4535ea5d",
+        "createRepo": "dd315dbcb629971e",
+        "deleteRepo": "d1891fe131dbb095"
       }
     },
     "providers.hulu": {
