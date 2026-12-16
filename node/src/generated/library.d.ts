@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 0d4e23d622619e29c78547288d718a4f529e02d5cbfaeec96d92a01c3936404c
-// 104 capabilities, 1194 providers, 7518 typed functions, 20 refused.
+// Manifest version: 9e7b743847deac1143e0808586fd4cacb943ff02a351292ca42954d6de2276fc
+// 104 capabilities, 1194 providers, 7520 typed functions, 20 refused.
 // 153,055 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -12176,6 +12176,18 @@ interface ListCoverage {
      * caller has none.
      */
     listSavedItems(opts?: ConnectionOption): Promise<alibabaAccountPage>;
+
+    /**
+     * The signed-in caller's requests for quotation (raw page). Pauses for sign-in when the caller
+     * has none.
+     */
+    listRfqs(opts?: ConnectionOption): Promise<alibabaAccountPage>;
+
+    /**
+     * The signed-in caller's invoices for past orders (raw page). Pauses for sign-in when the
+     * caller has none.
+     */
+    listInvoices(opts?: ConnectionOption): Promise<alibabaAccountPage>;
 
     /**
      * The signed-in caller's shopping cart: item count, total and the supplier groups. Pauses for

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 0d4e23d622619e29c78547288d718a4f529e02d5cbfaeec96d92a01c3936404c
-// 7490 checked, 20 unchecked.
+// Manifest version: 9e7b743847deac1143e0808586fd4cacb943ff02a351292ca42954d6de2276fc
+// 7492 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "0d4e23d622619e29c78547288d718a4f529e02d5cbfaeec96d92a01c3936404c",
+  "version": "9e7b743847deac1143e0808586fd4cacb943ff02a351292ca42954d6de2276fc",
   "units": {
     "address_validation": {
       "defs": {
@@ -15269,6 +15269,48 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "listRfqs": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listInvoices": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getCart": [
           {
             "name": "opts",
@@ -15468,6 +15510,8 @@ export const VALIDATORS: ValidatorTable = {
         "listOrders": "723db1472ab20b45",
         "getOrder": "3a01901b0ad05081",
         "listSavedItems": "723db1472ab20b45",
+        "listRfqs": "723db1472ab20b45",
+        "listInvoices": "723db1472ab20b45",
         "getCart": "8de1e7fdf0f6a7c8",
         "listConversations": "3f342f61439881a0",
         "getThread": "a6a5124f14bad9f6",

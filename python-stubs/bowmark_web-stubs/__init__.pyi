@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 0d4e23d622619e29c78547288d718a4f529e02d5cbfaeec96d92a01c3936404c
-# 104 capabilities, 1194 providers, 7490 typed functions, 20 refused.
+# Manifest version: 9e7b743847deac1143e0808586fd4cacb943ff02a351292ca42954d6de2276fc
+# 104 capabilities, 1194 providers, 7492 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -123078,6 +123078,16 @@ class Prv_alibaba(Protocol):
     async def listSavedItems(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaAccountPage_Out:
         """The signed-in caller's saved (favourited) products page (raw). Pauses for sign-in when
         the caller has none.
+        """
+
+    async def listRfqs(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaAccountPage_Out:
+        """The signed-in caller's requests for quotation (raw page). Pauses for sign-in when the
+        caller has none.
+        """
+
+    async def listInvoices(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaAccountPage_Out:
+        """The signed-in caller's invoices for past orders (raw page). Pauses for sign-in when the
+        caller has none.
         """
 
     async def getCart(self, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaCart_Out:
