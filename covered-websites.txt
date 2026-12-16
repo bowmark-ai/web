@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,546 sites, generated 2026-12-16.
+# Every website Bowmark covers: 167,541 sites, generated 2026-12-16.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -51337,7 +51337,6 @@ atobritain.myshopify.com	A Taste of Britain	10
 atol-bs.com	atol-bs.com	10
 atolea.co	Atolea Jewelry	22
 atoleajewelry.com	Atolea Jewelry	22
-atom-airsoft.fi	atom-airsoft.fi	16
 atom-professional.com.ua	Atom-professional	4
 atom-studios-us.myshopify.com	Atom Studios US	10
 atom.com	atom.com	25
@@ -56109,7 +56108,6 @@ bikes-beers.myshopify.com	Bikes & Beers	10
 bikes.com	Rocky Mountain	22
 bikes2fold.ch	bikes2fold.ch	10
 bikes2fold.myshopify.com	bikes2fold	10
-bikeshoe4u.com	bikeshoe4u.com	14
 bikeshop.es	Probikeshop	22
 bikesonline.com	BikesOnline US	22
 bikester.at	bikester.at	16
@@ -66199,7 +66197,6 @@ colineal.com	Colineal	22
 colinglen.org	Colin Glen	6
 colinjholt.com	Colin J Holt – Make Life Magical	6
 colins-cosmetic-consultancy-shop.myshopify.com	Colin's Cosmetic Consultancy	10
-colitt.com	colitt.com	14
 coliving.com	coliving.com	2
 collab.myshopify.com	collab zürich	10
 collaborationism.tech	collaborationism.tech	22
@@ -82828,7 +82825,6 @@ footloosestores.com	Footloose Stores	6
 footlyegypt.com	footlyegypt.com	14
 footmates.com	footmates.com	14
 footpatrol.com	footpatrol.com	16
-footplate.co.uk	footplate.co.uk	14
 footsmart.com	footsmart.com	14
 footsteps.pk	Foot Steps	9
 footstepspodiatrygriffith.com.au	Foot Steps Podiatry Griffith	6
@@ -134040,7 +134036,7 @@ richardheathfurniture.myshopify.com	Richard Heath	10
 richardhume.com	New Zealand Landscape Photography	6
 richardkobakian.myshopify.com	Sixty Seconds Book	10
 richardoneillart.myshopify.com	Richard O'Neill Art Shop	10
-richards.com.br	richards.com.br	5
+richards.com.br	richards.com.br	17
 richardscollectables.com	Richard's Collectables	6
 richardscottshop.myshopify.com	RichardScottShop	10
 richardson-farm-co-op.myshopify.com	Richardson Farm Co-Op	10
@@ -166531,7 +166527,6 @@ yuchengcomuseum.org	Yuchengco Museum	6
 yuengling.com	Yuengling	4
 yufukobo.myshopify.com	yufukobo	10
 yugafu.myshopify.com	ゆがふオンラインショップ	10
-yuicy.de	yuicy.de	14
 yuivalleybamboo.myshopify.com	yuivalleybamboo	10
 yujinclothing.com	Yūjin Clothing	22
 yuk-e-shop.myshopify.com	かくばりゆきえ公式ショップ※2026年8月の営業日はカレンダー通りです（土日祝日のみ休業）	10

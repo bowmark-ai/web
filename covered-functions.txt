@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,546 sites, generated 2026-12-16.
+# Every website Bowmark covers and the functions it has: 167,541 sites, generated 2026-12-16.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -54348,7 +54348,6 @@ atobritain.myshopify.com	a9af6443
 atol-bs.com	685e74a3
 atolea.co	61e64875
 atoleajewelry.com	a7746365
-atom-airsoft.fi	da39a3ee
 atom-professional.com.ua	05a9bb9e
 atom-studios-us.myshopify.com	a9af6443
 atom.com	e7ef0cb6
@@ -59120,7 +59119,6 @@ bikes-beers.myshopify.com	a9af6443
 bikes.com	a7746365
 bikes2fold.ch	a9af6443
 bikes2fold.myshopify.com	a9af6443
-bikeshoe4u.com	da39a3ee
 bikeshop.es	61e64875
 bikesonline.com	a7746365
 bikester.at	37007769
@@ -69210,7 +69208,6 @@ colineal.com	a7746365
 colinglen.org	bb34c1bd
 colinjholt.com	bb34c1bd
 colins-cosmetic-consultancy-shop.myshopify.com	a9af6443
-colitt.com	da39a3ee
 coliving.com	da39a3ee
 collab.myshopify.com	a9af6443
 collaborationism.tech	da39a3ee
@@ -85839,7 +85836,6 @@ footloosestores.com	bb34c1bd
 footlyegypt.com	4479a458
 footmates.com	da39a3ee
 footpatrol.com	37007769
-footplate.co.uk	da39a3ee
 footsmart.com	4479a458
 footsteps.pk	a7746365
 footstepspodiatrygriffith.com.au	bb34c1bd
@@ -169542,7 +169538,6 @@ yuchengcomuseum.org	bb34c1bd
 yuengling.com	05a9bb9e
 yufukobo.myshopify.com	a9af6443
 yugafu.myshopify.com	a9af6443
-yuicy.de	da39a3ee
 yuivalleybamboo.myshopify.com	a9af6443
 yujinclothing.com	a7746365
 yuk-e-shop.myshopify.com	a9af6443
