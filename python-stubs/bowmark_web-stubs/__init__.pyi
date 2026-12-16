@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 824da65c616f83c209313701ed8a0689a3782997e06e6fe342cfe21cb2273c66
-# 104 capabilities, 1187 providers, 7453 typed functions, 20 refused.
+# Manifest version: 1400731f11dabdb19e0cf5e686b4524dc85c1a75ff05df6300320771c0fb97e0
+# 104 capabilities, 1188 providers, 7462 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -41611,6 +41611,14 @@ class Prv_fiverr_FiverrCategoryLink_Out(TypedDict):
     url: str
     depth: Literal[1] | Literal[2] | Literal[3]
 
+class Prv_fiverr_FiverrSavedLists_Out(TypedDict):
+    lists: list[Prv_fiverr_FiverrSavedLists_Out_lists_item_Out]
+
+class Prv_fiverr_FiverrSavedLists_Out_lists_item_Out(TypedDict):
+    name: str
+    slug: str | None
+    count: float | None
+
 class Prv_fiverr_FiverrSeller_Out(TypedDict):
     username: str
     displayName: str | None
@@ -50850,6 +50858,17 @@ class Prv_hilton_HiltonMyOffers_Out_offers_item_Out_template_Out(TypedDict):
 class Prv_hilton_HiltonMyOffers_Out_offers_item_Out_progress_item_Out(TypedDict):
     type: str
     progress: float
+
+class Prv_hilton_HiltonMyStays_Out(TypedDict):
+    stays: list[Prv_hilton_HiltonMyStays_Out_stays_item_Out]
+    warnings: list[str]
+
+class Prv_hilton_HiltonMyStays_Out_stays_item_Out(TypedDict):
+    status: Literal["upcoming"] | Literal["previous"]
+    confirmationNumber: str
+    hotelName: str
+    checkIn: str
+    checkOut: str
 
 class Prv_hilton_HiltonUpdateUsernameArgs_In(TypedDict):
     username: str
@@ -60505,6 +60524,48 @@ class Prv_kompan_searchPlaygroundSpareParts_args_In(TypedDict):
     product_no: str
     region: NotRequired[Literal["region_america"] | Literal["region_europe_middleeast"] | Literal["region_asia_newzealand"] | Literal["region_australia"]]
 
+class Prv_krillion_KrillionDailyGame_Out(TypedDict):
+    gameNumber: float
+    date: str
+    resetsAt: str
+    url: str
+    prompts: list[Prv_krillion_KrillionPrompt_Out]
+    answers: list[Prv_krillion_KrillionAnswerResult_Out]
+
+class Prv_krillion_KrillionPrompt_Out(TypedDict):
+    id: str
+    text: str
+
+class Prv_krillion_KrillionAnswerResult_Out(TypedDict):
+    promptId: str
+    submitted: str
+    accepted: bool
+    answer: str | None
+    tier: str | None
+    score: float
+
+class Prv_krillion_KrillionAnswerArgs_In(TypedDict):
+    promptId: str
+    answer: str
+
+class Prv_krillion_KrillionAnswersResult_Out(TypedDict):
+    results: list[Prv_krillion_KrillionAnswerResult_Out]
+    totalScore: float
+
+class Prv_krillion_KrillionSubmitGameArgs_In(TypedDict):
+    record: NotRequired[bool]
+
+class Prv_krillion_KrillionGameResult_Out(TypedDict):
+    date: str
+    gameNumber: float
+    score: float
+    maxScore: float | None
+    recorded: bool
+    players: float
+    betterThanPercent: float
+    answers: list[Prv_krillion_KrillionAnswerResult_Out]
+    distribution: list[float]
+
 class Prv_kroger_FindStoresArgs_In(TypedDict):
     zip: str
     limit: NotRequired[float]
@@ -61582,6 +61643,17 @@ class Prv_lemlist_LemlistLead_Out(TypedDict):
     lastName: str | None
     companyName: str | None
     campaignId: str | None
+
+class Prv_letterboxd_likeReview_args_In(TypedDict):
+    member: str
+    slug: str
+    liked: NotRequired[bool]
+
+class Prv_letterboxd_LetterboxdReviewLike_Out(TypedDict):
+    member: str
+    slug: str
+    field: Literal["liked"]
+    value: bool
 
 class Prv_letterboxd_film_args_In(TypedDict):
     slug: str
@@ -114967,6 +115039,31 @@ class Prv_xfinity_XfinityRoamingRate_Out(TypedDict):
     globalTravelPassAvailable: bool
     globalTravelPassPriceUsd: float | None
 
+class Prv_xfinity_findStores_arg_In(TypedDict):
+    state: str
+    city: str
+
+class Prv_xfinity_XfinityStores_Out(TypedDict):
+    stores: list[Prv_xfinity_XfinityStore_Out]
+    total: float
+
+class Prv_xfinity_XfinityStore_Out(TypedDict):
+    name: str
+    address: str
+    url: str
+    hours: list[Prv_xfinity_XfinityStore_Out_hours_item_Out]
+    appointmentUrl: str | None
+    latitude: float | None
+    longitude: float | None
+
+class Prv_xfinity_XfinityStore_Out_hours_item_Out(TypedDict):
+    day: str
+    open: str | None
+    close: str | None
+
+class Prv_xfinity_getStore_arg_In(TypedDict):
+    url: str
+
 class Prv_xola_XolaFindSellerArgs_In(TypedDict):
     site: str
 
@@ -138845,6 +138942,11 @@ class Prv_fiverr(Protocol):
         and nested subcategory with name, path and url; the finder for getCategory.
         """
 
+    async def listSavedLists(self, opts: ConnectionOption | None = None, /) -> Prv_fiverr_FiverrSavedLists_Out:
+        """The signed-in caller's Fiverr saved lists (name, slug, gig count), read through their
+        saved sign-in. Needs the caller signed in.
+        """
+
     async def getProfile(self, opts: ConnectionOption | None = None, /) -> Prv_fiverr_FiverrSeller_Out:
         """The signed-in caller's own Fiverr profile (what getSeller returns for their username),
         read through their saved sign-in. Needs the caller signed in.
@@ -143990,6 +144092,11 @@ class Prv_hilton(Protocol):
         register for (eligible), with end dates, progress counters and terms. Read only.
         """
 
+    async def listMyStays(self, opts: ConnectionOption | None = None, /) -> Prv_hilton_HiltonMyStays_Out:
+        """Lists the signed-in caller's upcoming and past Hilton stays: property, dates and
+        confirmation number. Needs the caller's Honors login.
+        """
+
     async def updateUsername(self, args: Prv_hilton_HiltonUpdateUsernameArgs_In, opts: ConnectionOption | None = None, /) -> Prv_hilton_HiltonProfile_Out:
         """Changes the signed-in member's Hilton Honors username, then returns the Profile read
         back from Hilton. Fails caller-fixably if Hilton says the name is taken.
@@ -148309,6 +148416,36 @@ class Prv_kompan(Protocol):
         is a real answer, not an error.
         """
 
+class Prv_krillion(Protocol):
+    """Krillion (krillion.io), the daily word-association game: read today's Daily Dive (seven
+    'Name something…' prompts), submit answers and get each one's rarity tier and score,
+    then end the game for your percentile.
+    """
+
+    async def getDailyGame(self, /) -> Prv_krillion_KrillionDailyGame_Out:
+        """Today's Krillion Daily Dive on krillion.io: game number, date, when it resets, the seven
+        prompts (p1..p7, e.g. "Name something you wear on your head") and any answers this run
+        already submitted with their scores.
+        """
+
+    async def submitAnswer(self, args: Prv_krillion_KrillionAnswerArgs_In, /) -> Prv_krillion_KrillionAnswerResult_Out:
+        """Answer one prompt of today's Daily Dive ({ promptId: "p1", answer: "hat" }) and get
+        Krillion's verdict: accepted or not, the canonical answer, its rarity tier (plankton
+        common .. rarer tiers) and score. Answering the same prompt again replaces this run's
+        answer.
+        """
+
+    async def submitAnswers(self, answers: Sequence[Prv_krillion_KrillionAnswerArgs_In], /) -> Prv_krillion_KrillionAnswersResult_Out:
+        """Answer several prompts of today's Daily Dive in one call — a list of { promptId, answer
+        } — and get each one's verdict, tier and score plus the running total.
+        """
+
+    async def submitGame(self, options: Prv_krillion_KrillionSubmitGameArgs_In | None = None, /) -> Prv_krillion_KrillionGameResult_Out:
+        """End today's Daily Dive for this run: unanswered prompts score 0, the total is posted to
+        Krillion (pass { record: false } to only compare without adding it to today's stats),
+        and you get the total, how many players played and the percent you beat.
+        """
+
 class Prv_kroger(Protocol):
     """Kroger (and banners like Ralphs, Fred Meyer, Foods Co): find stores by ZIP, read the
     weekly ad, browse the digital coupon list, and search products with shelf and promo
@@ -148755,6 +148892,12 @@ class Prv_letterboxd(Protocol):
     registration form, solves its hCaptcha and verifies the account from the persona's
     inbox.
     """
+
+    async def likeReview(self, args: Prv_letterboxd_likeReview_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdReviewLike_Out:
+        """Likes or unlikes a member's review — { member, slug, liked? } (liked defaults to true;
+        the reviewer and film slug `listMemberReviews` returns). Signed-in only (it pauses the
+        run for a sign-in when there is none).
+        """
 
     async def film(self, args: Prv_letterboxd_film_args_In, /) -> Prv_letterboxd_LetterboxdFilm_Out:
         """Reads one film's full record — pass the slug from its letterboxd URL, e.g. { slug:
@@ -174478,6 +174621,17 @@ class Prv_xfinity(Protocol):
         the site's own numbers; null means the site lists none.
         """
 
+    async def findStores(self, arg: Prv_xfinity_findStores_arg_In, /) -> Prv_xfinity_XfinityStores_Out:
+        """Lists the Xfinity stores in a city (`state` two-letter code, `city`): store type, street
+        address, weekly hours, appointment link and the page getStore reads. Empty when Xfinity
+        has no store page for that city.
+        """
+
+    async def getStore(self, arg: Prv_xfinity_getStore_arg_In, /) -> Prv_xfinity_XfinityStore_Out:
+        """Reads one Xfinity store page (`url` from findStores): name, full address, weekly hours,
+        coordinates and appointment link.
+        """
+
 class Prv_xola(Protocol):
     """Tours and activities sold by operators on Xola: experiences, availability, quotes and
     guest booking.
@@ -176984,6 +177138,7 @@ class BowmarkProviders(Protocol):
     kitchentuneup: Prv_kitchentuneup
     kohls: Prv_kohls
     kompan: Prv_kompan
+    krillion: Prv_krillion
     kroger: Prv_kroger
     kuiu: Prv_kuiu
     kwworldwide: Prv_kwworldwide

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 824da65c616f83c209313701ed8a0689a3782997e06e6fe342cfe21cb2273c66
-// 104 capabilities, 1187 providers, 7481 typed functions, 20 refused.
+// Manifest version: 1400731f11dabdb19e0cf5e686b4524dc85c1a75ff05df6300320771c0fb97e0
+// 104 capabilities, 1188 providers, 7490 typed functions, 20 refused.
 // 152,045 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -62841,6 +62841,10 @@ interface GetSellerArgs {
   username: string;
 }
 
+interface FiverrSavedLists {
+  lists: { name: string; slug: string | null; count: number | null }[];
+}
+
 interface FiverrSeller {
   username: string;
   displayName: string | null;
@@ -62999,6 +63003,12 @@ interface FiverrSellerReviews {
      * nested subcategory with name, path and url; the finder for getCategory.
      */
     listCategories(): Promise<{ categories: FiverrCategoryLink[] }>;
+
+    /**
+     * The signed-in caller's Fiverr saved lists (name, slug, gig count), read through their saved
+     * sign-in. Needs the caller signed in.
+     */
+    listSavedLists(opts?: ConnectionOption): Promise<FiverrSavedLists>;
 
     /**
      * The signed-in caller's own Fiverr profile (what getSeller returns for their username), read
@@ -77088,6 +77098,11 @@ interface HiltonMyOffers {
   warnings: string[];
 }
 
+interface HiltonMyStays {
+  stays: { status: "upcoming" | "previous"; confirmationNumber: string; hotelName: string; checkIn: string; checkOut: string }[];
+  warnings: string[];
+}
+
 interface hiltonRoomOffer {
   roomTypeCode: string;
   roomTypeName: string;
@@ -77648,6 +77663,12 @@ interface HiltonReservation {
      * for (eligible), with end dates, progress counters and terms. Read only.
      */
     listMyOffers(opts?: ConnectionOption): Promise<HiltonMyOffers>;
+
+    /**
+     * Lists the signed-in caller's upcoming and past Hilton stays: property, dates and
+     * confirmation number. Needs the caller's Honors login.
+     */
+    listMyStays(opts?: ConnectionOption): Promise<HiltonMyStays>;
 
     /**
      * Changes the signed-in member's Hilton Honors username, then returns the Profile read back
@@ -91837,6 +91858,92 @@ interface KompanSparePartsDocuments {
   }
 }
 
+declare namespace BowmarkProvider_krillion {
+  // ── Krillion — the unit's own declarations, verbatim ──
+interface KrillionPrompt {
+  id: string; // "p1".."p7" — pass as promptId
+  text: string; // "Name something you wear on your head"
+}
+
+interface KrillionAnswerResult {
+  promptId: string;
+  submitted: string; // what you sent
+  accepted: boolean; // false = not a valid answer, scores 0
+  answer: string | null; // Krillion's canonical spelling of the answer
+  tier: string | null; // rarity tier, e.g. "plankton" (common), "schooler", "rare"
+  score: number;
+}
+
+interface KrillionDailyGame {
+  gameNumber: number;
+  date: string; // YYYY-MM-DD
+  resetsAt: string; // ISO time the next game opens
+  url: string;
+  prompts: KrillionPrompt[];
+  answers: KrillionAnswerResult[]; // answers this run already submitted
+}
+
+interface KrillionAnswerArgs {
+  promptId: string;
+  answer: string;
+}
+
+interface KrillionAnswersResult {
+  results: KrillionAnswerResult[];
+  totalScore: number;
+}
+
+interface KrillionSubmitGameArgs {
+  record?: boolean; // default true: add the score to today's stats
+}
+
+interface KrillionGameResult {
+  date: string;
+  gameNumber: number;
+  score: number;
+  maxScore: number | null;
+  recorded: boolean;
+  players: number; // players who finished today
+  betterThanPercent: number; // percent of players this score beat
+  answers: KrillionAnswerResult[];
+  distribution: number[]; // players per score bucket
+}
+
+  /**
+   * Krillion (krillion.io), the daily word-association game: read today's Daily Dive (seven
+   * 'Name something…' prompts), submit answers and get each one's rarity tier and score, then
+   * end the game for your percentile.
+   */
+  interface Unit {
+    /**
+     * Today's Krillion Daily Dive on krillion.io: game number, date, when it resets, the seven
+     * prompts (p1..p7, e.g. "Name something you wear on your head") and any answers this run
+     * already submitted with their scores.
+     */
+    getDailyGame(): Promise<KrillionDailyGame>;
+
+    /**
+     * Answer one prompt of today's Daily Dive ({ promptId: "p1", answer: "hat" }) and get
+     * Krillion's verdict: accepted or not, the canonical answer, its rarity tier (plankton common
+     * .. rarer tiers) and score. Answering the same prompt again replaces this run's answer.
+     */
+    submitAnswer(args: KrillionAnswerArgs): Promise<KrillionAnswerResult>;
+
+    /**
+     * Answer several prompts of today's Daily Dive in one call — a list of { promptId, answer } —
+     * and get each one's verdict, tier and score plus the running total.
+     */
+    submitAnswers(answers: KrillionAnswerArgs[]): Promise<KrillionAnswersResult>;
+
+    /**
+     * End today's Daily Dive for this run: unanswered prompts score 0, the total is posted to
+     * Krillion (pass { record: false } to only compare without adding it to today's stats), and
+     * you get the total, how many players played and the percent you beat.
+     */
+    submitGame(options?: KrillionSubmitGameArgs): Promise<KrillionGameResult>;
+  }
+}
+
 declare namespace BowmarkProvider_kroger {
   // ── Kroger — the unit's own declarations, verbatim ──
 interface KrogerStore {
@@ -93688,6 +93795,13 @@ interface LetterboxdFilmChange {
   value: boolean | number | null;
 }
 
+interface LetterboxdReviewLike {
+  member: string;
+  slug: string;
+  field: "liked";
+  value: boolean;
+}
+
 interface LetterboxdListRef {
   listId: string;
   url: string | null;
@@ -93746,6 +93860,13 @@ interface ListCoverage {
    * registration form, solves its hCaptcha and verifies the account from the persona's inbox.
    */
   interface Unit {
+    /**
+     * Likes or unlikes a member's review — { member, slug, liked? } (liked defaults to true; the
+     * reviewer and film slug `listMemberReviews` returns). Signed-in only (it pauses the run for a
+     * sign-in when there is none).
+     */
+    likeReview(args: {member: string, slug: string, liked?: boolean}, opts?: ConnectionOption): Promise<LetterboxdReviewLike>;
+
     /**
      * Reads one film's full record — pass the slug from its letterboxd URL, e.g. { slug:
      * "parasite-2019" }. Returns title, year, directors, cast, genres, countries, languages,
@@ -172208,6 +172329,21 @@ interface XfinityDeals {
   total: number;
 }
 
+interface XfinityStore {
+  name: string;
+  address: string;
+  url: string;
+  hours: { day: string; open: string | null; close: string | null }[];
+  appointmentUrl: string | null;
+  latitude: number | null;
+  longitude: number | null;
+}
+
+interface XfinityStores {
+  stores: XfinityStore[];
+  total: number;
+}
+
 interface XfinityTvAddOn {
   name: string;
   featuredShows: string | null;
@@ -172331,6 +172467,19 @@ interface XfinityDevices {
      * site's own numbers; null means the site lists none.
      */
     getMobileRoamingRates(arg: {country?: string}): Promise<XfinityRoamingRates>;
+
+    /**
+     * Lists the Xfinity stores in a city (`state` two-letter code, `city`): store type, street
+     * address, weekly hours, appointment link and the page getStore reads. Empty when Xfinity has
+     * no store page for that city.
+     */
+    findStores(arg: {state: string, city: string}): Promise<XfinityStores>;
+
+    /**
+     * Reads one Xfinity store page (`url` from findStores): name, full address, weekly hours,
+     * coordinates and appointment link.
+     */
+    getStore(arg: {url: string}): Promise<XfinityStore>;
   }
 }
 
@@ -652692,6 +652841,7 @@ interface BowmarkProviders {
   kitchentuneup: BowmarkProvider_kitchentuneup.Unit;
   kohls: BowmarkProvider_kohls.Unit;
   kompan: BowmarkProvider_kompan.Unit;
+  krillion: BowmarkProvider_krillion.Unit;
   kroger: BowmarkProvider_kroger.Unit;
   kuiu: BowmarkProvider_kuiu.Unit;
   kwworldwide: BowmarkProvider_kwworldwide.Unit;

@@ -1,5 +1,5 @@
 {
-  "version": "824da65c616f83c209313701ed8a0689a3782997e06e6fe342cfe21cb2273c66",
+  "version": "1400731f11dabdb19e0cf5e686b4524dc85c1a75ff05df6300320771c0fb97e0",
   "units": {
     "address_validation": {
       "defs": {
@@ -87788,6 +87788,27 @@
           }
         ],
         "listCategories": [],
+        "listSavedLists": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getProfile": [
           {
             "name": "opts",
@@ -87849,19 +87870,20 @@
         ]
       },
       "digests": {
-        "autocompleteSearch": "038d405dd2622c31",
-        "getCategory": "3e25c47ec474cf43",
-        "getGig": "e5f899adf434f2d4",
-        "getGigReviews": "f0f0cb9c08397faa",
-        "getSellerReviews": "2492230b8898db78",
-        "listSellerGigs": "8e9d59a3bbcfd98c",
-        "listSellerPortfolio": "814376ec537f42ef",
-        "listCategories": "11d1f9ad2b1d3675",
-        "getProfile": "227d5c847713ea15",
-        "getSeller": "919673a2a57d8f35",
-        "searchGigs": "4830fccb1507f351",
-        "signup": "6d0aca152aad239a",
-        "confirmSignup": "3284420d379b176a"
+        "autocompleteSearch": "eae2c1bd9a6d3045",
+        "getCategory": "fa32efe7708109e9",
+        "getGig": "6805914fdc0c4ade",
+        "getGigReviews": "485f16eedec1aee8",
+        "getSellerReviews": "7ce9d45e9ea1d4e9",
+        "listSellerGigs": "5e3f4e180ecf8674",
+        "listSellerPortfolio": "80dbf4ef400a9c4e",
+        "listCategories": "cbf3f92170dd7227",
+        "listSavedLists": "e7a5e76231bb65bc",
+        "getProfile": "3831dd30310695c1",
+        "getSeller": "ed9d71fba5de0dc9",
+        "searchGigs": "ebd2f037a2fb444c",
+        "signup": "1762849b47db96bb",
+        "confirmSignup": "4fc0a6c7ef036203"
       }
     },
     "providers.fivestarbathsolutions": {
@@ -109172,6 +109194,27 @@
             "optional": true
           }
         ],
+        "listMyStays": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "updateUsername": [
           {
             "name": "args",
@@ -109476,40 +109519,41 @@
         ]
       },
       "digests": {
-        "search": "9d7c4f599244fc74",
-        "getRoomRates": "c9c6f68fac90a0fe",
-        "getAwardAvailability": "c9c6f68fac90a0fe",
-        "quoteStay": "d5cca59fefc4000e",
-        "searchHotels": "e5ad8e494f0f27f9",
-        "getDeals": "997f47efc0421536",
-        "listOffers": "5eba66026e872746",
-        "getOffer": "a61758d870b426f5",
-        "suggestPlaces": "1ae385ce9911fc8e",
-        "listCreditCards": "eea0cc2a826b02b6",
-        "getHotel": "e29f744d0f8a814b",
-        "getHotelDetails": "af8a4657371d409c",
-        "findHotels": "2fc7642443c5c7f2",
-        "getHotelReviews": "435e716853d4f29d",
-        "getReservation": "9a7f1865550696ee",
-        "getLoyaltyAccount": "2744b2516817edb1",
-        "getAccount": "71683cdf857bf435",
-        "getProfile": "4cabf2b3bad1734e",
-        "listActivity": "036be215372e66bd",
-        "listMyOffers": "75fb5088d2a65514",
-        "updateUsername": "23842590bbe88003",
-        "saveEmail": "49992ce3a59eeaf1",
-        "removeEmail": "d1204c79519cf1fc",
-        "savePhone": "3e4e6efe1d6bd91f",
-        "removePhone": "d1204c79519cf1fc",
-        "saveAddress": "ff384e6ef8e8c176",
-        "removeAddress": "5ed649fa8a96e90d",
-        "saveSpecialAccounts": "d922f80845718f3c",
-        "requestNameChange": "99e6c3862f551c56",
-        "signIn": "c1820b74ab0d8fc2",
-        "checkSession": "729ad40fd57c80da",
-        "getHonorsPrograms": "e93253afd677e519",
-        "signup": "75326781fa2a8da0",
-        "confirmSignup": "1d5e99572133f4a6"
+        "search": "cbfd128eaba7b89c",
+        "getRoomRates": "54847cba19a2269b",
+        "getAwardAvailability": "54847cba19a2269b",
+        "quoteStay": "827a9aa619ce2fde",
+        "searchHotels": "e20184f116b64f07",
+        "getDeals": "426b239f6825cb9b",
+        "listOffers": "cde896ab39520304",
+        "getOffer": "d77339080b1b1a77",
+        "suggestPlaces": "8430e02d2f8ef775",
+        "listCreditCards": "0d29ef329fa84a69",
+        "getHotel": "21c9cc8c1a49b9d2",
+        "getHotelDetails": "23649c2d1e2da669",
+        "findHotels": "001951e41f138841",
+        "getHotelReviews": "759205be0fe7a967",
+        "getReservation": "7192d46d61bc58c9",
+        "getLoyaltyAccount": "41f53f4b88ee46c1",
+        "getAccount": "6829515e37fd4de9",
+        "getProfile": "6109cb7f39e612c1",
+        "listActivity": "e91b243b4909cdf5",
+        "listMyOffers": "096c0425f88addd0",
+        "listMyStays": "ac205379fa0abc08",
+        "updateUsername": "ad061bba0af63fdc",
+        "saveEmail": "b30246b9102cfbfc",
+        "removeEmail": "3f09177e10ad6fe4",
+        "savePhone": "c9fc5573d7b3378c",
+        "removePhone": "3f09177e10ad6fe4",
+        "saveAddress": "8df6cefa182e6ae5",
+        "removeAddress": "103f1859907456f9",
+        "saveSpecialAccounts": "0bba2f071388ffd1",
+        "requestNameChange": "c1b847ee2887f01e",
+        "signIn": "ed95a5b593b424c2",
+        "checkSession": "ed9325ad8b450c7c",
+        "getHonorsPrograms": "99c3b06e8a1221c2",
+        "signup": "5d5b886e178a4113",
+        "confirmSignup": "f3111cd919168495"
       }
     },
     "providers.hipcamp": {
@@ -131079,6 +131123,83 @@
         "searchPlaygroundSpareParts": "4c5c5ada597e4fad"
       }
     },
+    "providers.krillion": {
+      "defs": {
+        "KrillionAnswerArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "promptId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "answer",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "KrillionSubmitGameArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "record",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getDailyGame": [],
+        "submitAnswer": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "KrillionAnswerArgs"
+            },
+            "optional": false
+          }
+        ],
+        "submitAnswers": [
+          {
+            "name": "answers",
+            "schema": {
+              "k": "array",
+              "of": {
+                "k": "ref",
+                "name": "KrillionAnswerArgs"
+              }
+            },
+            "optional": false
+          }
+        ],
+        "submitGame": [
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "KrillionSubmitGameArgs"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "getDailyGame": "05f636bf060797b8",
+        "submitAnswer": "4be07aa187d07084",
+        "submitAnswers": "2baf367c0090a914",
+        "submitGame": "2413d1d59051280d"
+      }
+    },
     "providers.kroger": {
       "defs": {
         "FindStoresArgs": {
@@ -133385,6 +133506,57 @@
     "providers.letterboxd": {
       "defs": {},
       "functions": {
+        "likeReview": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "member",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "slug",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "liked",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "film": [
           {
             "name": "args",
@@ -134545,39 +134717,40 @@
         ]
       },
       "digests": {
-        "film": "0da15f5fcf529799",
-        "memberFilms": "418ca5cd26175d2c",
-        "searchFilms": "54c3122e152bd6d2",
-        "searchMembers": "cfa4ae5397cfd811",
-        "searchLists": "90656fec80e38a9b",
-        "getList": "d6760c3f38a52f95",
-        "getFilmReviews": "3470779b808c19f7",
-        "listMemberReviews": "acb5f504cf5d002c",
-        "listMemberLists": "87508537d6cf240a",
-        "getReview": "bb28e8d280b547ab",
-        "getFilmStats": "4bcac242d53efd6f",
-        "getPerson": "10031ab67b282061",
-        "listFollowers": "16d383c193a4beae",
-        "listFollowing": "16d383c193a4beae",
-        "browseFilms": "384e6c0b810b881f",
-        "listMemberLikes": "41e944b41aa9a937",
-        "getWatchlist": "1b216c5fcbc9fa79",
-        "memberDiary": "c79f3a7238fbd298",
-        "listFriendsActivity": "a7547ca113fc6d2b",
-        "addToWatchlist": "48c50ec14c69e7ec",
-        "removeFromWatchlist": "48c50ec14c69e7ec",
-        "setFilmLike": "a9a5afc1bff4b088",
-        "markWatched": "b6b225de06224bad",
-        "logFilm": "72ec340be7cd17a2",
-        "rateFilm": "2ff79d2c4799d2d6",
-        "createList": "2f6cf2f42b5a7855",
-        "deleteList": "bd27ab00ae98238d",
-        "addFilmToList": "6bc69d946aaded51",
-        "deleteDiaryEntry": "eb92070775a8c9ec",
-        "getOwnAccount": "80c91faee6397289",
-        "login": "2e9ac4bdace9dcb1",
-        "signup": "8b4f3a483bc3e248",
-        "confirmSignup": "591434a9ef28a65a"
+        "likeReview": "892b285c02eeb21d",
+        "film": "ca467c82353c3273",
+        "memberFilms": "e9bf066b2b5482ee",
+        "searchFilms": "d3742545b40594ba",
+        "searchMembers": "8bb1be036449efd6",
+        "searchLists": "4490d8791d7e3977",
+        "getList": "6950bb11315fd1c8",
+        "getFilmReviews": "0acaf0d6f51cd412",
+        "listMemberReviews": "fd71ed604bfc88df",
+        "listMemberLists": "2320bb02142fed63",
+        "getReview": "ddf244524d9f5724",
+        "getFilmStats": "d47a4c6dfc691dd0",
+        "getPerson": "73c0c94a554c4eb4",
+        "listFollowers": "68b1c92a8d4f243c",
+        "listFollowing": "68b1c92a8d4f243c",
+        "browseFilms": "a6b43ffd136d3695",
+        "listMemberLikes": "b13460b871f3cb62",
+        "getWatchlist": "0b2a15978d8f4fa5",
+        "memberDiary": "61c4ffe43ce0bc77",
+        "listFriendsActivity": "80139e3908cb7491",
+        "addToWatchlist": "c17975e3c9ef97a1",
+        "removeFromWatchlist": "c17975e3c9ef97a1",
+        "setFilmLike": "a35047ab611f0b43",
+        "markWatched": "56a39f4bfe648f88",
+        "logFilm": "940cffba97a3319d",
+        "rateFilm": "7efb5cf53ac79905",
+        "createList": "0ca4d87eeaafa817",
+        "deleteList": "6e50c3a3225c704d",
+        "addFilmToList": "4d1f48e6e7a8c219",
+        "deleteDiaryEntry": "c426c3837f1b263e",
+        "getOwnAccount": "968ad82533feb64d",
+        "login": "b050041c5f693d31",
+        "signup": "3f3a5dec658ef7c0",
+        "confirmSignup": "f9de5abb9363a37b"
       }
     },
     "providers.levels_fyi": {
@@ -252658,17 +252831,62 @@
             },
             "optional": false
           }
+        ],
+        "findStores": [
+          {
+            "name": "arg",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "state",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getStore": [
+          {
+            "name": "arg",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "checkServiceAvailability": "afe2b7a294261609",
-        "searchDevices": "643d7a0e7c8f318a",
-        "listDeals": "8bbb5bf398f6f117",
-        "listTvAddOns": "a6b9f13032d6e5e6",
-        "listInternetPlans": "710196995178b0ce",
-        "listMobilePlans": "d7b3f7d2927e42fe",
-        "getInternationalCallingRates": "c48167bb57e88c60",
-        "getMobileRoamingRates": "3c4bc9f02362b45c"
+        "checkServiceAvailability": "4564189554cb112f",
+        "searchDevices": "cc71c1446beae463",
+        "listDeals": "90024fdd3b281b20",
+        "listTvAddOns": "9e3e5378326647ad",
+        "listInternetPlans": "1d54b689367f4fad",
+        "listMobilePlans": "4b45005288d41901",
+        "getInternationalCallingRates": "b3a72f7ccbb9560a",
+        "getMobileRoamingRates": "067369f3132b5ac8",
+        "findStores": "34439c347e4fdd05",
+        "getStore": "6b77258156ec11a6"
       }
     },
     "providers.xola": {
