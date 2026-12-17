@@ -463,7 +463,6 @@
 = 26dc59ae get_metal_prices#63397760 get_product#9a44965d get_shop_info#9a569b13 list_categories#911f2175 search_knowledge#5ffe7d3d search_products#1f185820
 = 26df911e getClassSchedule getLocations
 = 26e3ae98 listPets
-= 26f5c690 getJob get_company#f22eb9d5 get_job_details#f22eb9d5 searchJobs search_jobs#48d0d928
 = 2702b6e9 getInsight listInsights listProjects runRetentionQuery
 = 275093ac get_card#7642c091 search_cards#5280bda1
 = 27583a30 get_endpoint_details#98bb6cd9 list_tags#a6449078 perps_fills_summary#9b0570b5 perps_find_accounts#8015767e perps_get_account#47bf4416 perps_get_fills#5b9def21 perps_get_orderbook#e517f763 perps_get_recent_trades#18b97556 perps_list_markets#b0e5fcc6 perps_quote_churn#b615c886 search_endpoints#417985b8
@@ -66206,6 +66205,7 @@ celette.com	05a9bb9e
 celiac-canada.myshopify.com	a9af6443
 celiahopkins.myshopify.com	a9af6443
 celiehair.com	05a9bb9e
+celigo.com	da39a3ee
 celikmotosiklet.com	05a9bb9e
 celimax.us	61e64875
 celine-opticien-lunetier.com	a7746365
@@ -75322,7 +75322,7 @@ dibu.cl	a7746365
 dicaliant.myshopify.com	a9af6443
 dicausa.myshopify.com	a9af6443
 dice-3.myshopify.com	a9af6443
-dice.com	26f5c690
+dice.com	dd1952e5
 dicebear.com	da39a3ee
 dicedomain.com	bb34c1bd
 dicehockey.myshopify.com	a9af6443
@@ -169808,7 +169808,6 @@ youknowclothing.com	b1550f0a
 youlite.in	05a9bb9e
 youliving.myshopify.com	a9af6443
 youloveit.co.za	05a9bb9e
-youlry.com	da39a3ee
 youlumi.com	05a9bb9e
 youmustcreate.com	e7b8b954
 youneedabbq.com	bb34c1bd

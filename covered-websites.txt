@@ -63184,6 +63184,7 @@ celette.com	Celette	4
 celiac-canada.myshopify.com	Celiac Canada	10
 celiahopkins.myshopify.com	TWO DAUGHTERS	10
 celiehair.com	Celiehair	4
+celigo.com	celigo.com	4
 celikmotosiklet.com	Celikmotosiklet	4
 celimax.us	celimax US	22
 celine-opticien-lunetier.com	Céline Roland Opticiens	22
@@ -72300,7 +72301,7 @@ dibu.cl	Dibu Chile	22
 dicaliant.myshopify.com	Dicaliant Ltd	10
 dicausa.myshopify.com	DICA	10
 dice-3.myshopify.com	Arrowhead Polos	10
-dice.com	Dice	5
+dice.com	Dice	2
 dicebear.com	dicebear.com	4
 dicedomain.com	Dice Domain	6
 dicehockey.myshopify.com	Red Brick Publishing	10
@@ -166786,7 +166787,6 @@ youknowclothing.com	YOUKNOW. CLOTHING	24
 youlite.in	Youlite	4
 youliving.myshopify.com	You Living 悠生活	10
 youloveit.co.za	Youloveit	4
-youlry.com	youlry.com	18
 youlumi.com	Youlumi	4
 youmustcreate.com	You Must Create	24
 youneedabbq.com	You Need a BBQ	6
