@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 1680e562a3f927745e872159c84bf077efe3869b5b3cf42a3edb3d3655f282c0
-# 104 capabilities, 1202 providers, 7545 typed functions, 20 refused.
+# Manifest version: d2a03900382c510c37c0381119205e875f21b10b0aae964849a9e423f1ffdf06
+# 104 capabilities, 1202 providers, 7546 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -78046,6 +78046,15 @@ class Prv_paramountplus_trendingTitle_Out(TypedDict):
     genre: str | None
     brand: str | None
     image: str | None
+
+class Prv_paramountplus_getWatchlistResult_Out(TypedDict):
+    titles: list[Prv_paramountplus_watchlistTitle_Out]
+
+class Prv_paramountplus_watchlistTitle_Out(TypedDict):
+    title: str
+    kind: Literal["show"] | Literal["movie"] | None
+    slug: str | None
+    contentId: str | None
 
 class Prv_paramountplus_getSimilarTitlesArgs_In(TypedDict):
     slug: str
@@ -158475,6 +158484,11 @@ class Prv_paramountplus(Protocol):
     async def getTrending(self, args: Prv_paramountplus_getTrendingArgs_In, /) -> Prv_paramountplus_getTrendingResult_Out:
         """Lists what is trending on Paramount+ right now, in the site's own order, with each
         title's slug, genre and brand. Takes an optional `limit`.
+        """
+
+    async def getWatchlist(self, opts: ConnectionOption | None = None, /) -> Prv_paramountplus_getWatchlistResult_Out:
+        """Lists the titles on the signed-in caller's own Paramount+ watchlist (My List). Needs the
+        caller signed in.
         """
 
     async def getSimilarTitles(self, args: Prv_paramountplus_getSimilarTitlesArgs_In, /) -> Prv_paramountplus_getSimilarTitlesResult_Out:

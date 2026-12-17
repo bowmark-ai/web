@@ -1,5 +1,5 @@
 {
-  "version": "1680e562a3f927745e872159c84bf077efe3869b5b3cf42a3edb3d3655f282c0",
+  "version": "d2a03900382c510c37c0381119205e875f21b10b0aae964849a9e423f1ffdf06",
   "units": {
     "address_validation": {
       "defs": {
@@ -171642,6 +171642,27 @@
             "optional": false
           }
         ],
+        "getWatchlist": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getSimilarTitles": [
           {
             "name": "args",
@@ -171712,19 +171733,20 @@
         ]
       },
       "digests": {
-        "getLiveSchedule": "821e87cc995eb456",
-        "getPlans": "ef919037d40ba52f",
-        "browseByGenre": "0cdfc04770314934",
-        "listCollections": "293295ac2c5907d9",
-        "getCollection": "c74511789c645bd5",
-        "getTrending": "8a25acd525a9ccc8",
-        "getSimilarTitles": "215c1f0748977fd3",
-        "getShow": "c613e7de349d985d",
-        "getMovie": "ccd787eac76b3376",
-        "getEpisodes": "c176e50fb6535da1",
-        "searchTitles": "30cdc95fa0d718f8",
-        "signup": "2708977e82e106d2",
-        "confirmSignup": "5494f4ee3ed60f4f"
+        "getLiveSchedule": "6499a37469499287",
+        "getPlans": "c873cc9a75e93336",
+        "browseByGenre": "5f2033ccef62a656",
+        "listCollections": "65308f4015f8a9bf",
+        "getCollection": "742b6121a866c1f4",
+        "getTrending": "999f21565c56d5ad",
+        "getWatchlist": "cde10db84afe76df",
+        "getSimilarTitles": "adfd3e09611907d1",
+        "getShow": "fb1327d6120646bf",
+        "getMovie": "593ddcd1c283753d",
+        "getEpisodes": "a3a8b5a8140899a1",
+        "searchTitles": "4c6ccf8e21ec46c6",
+        "signup": "53da87d0b926cc5a",
+        "confirmSignup": "a711ff562ed0de2b"
       }
     },
     "providers.partiful": {

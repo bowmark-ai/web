@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 1680e562a3f927745e872159c84bf077efe3869b5b3cf42a3edb3d3655f282c0
-// 104 capabilities, 1202 providers, 7573 typed functions, 20 refused.
+// Manifest version: d2a03900382c510c37c0381119205e875f21b10b0aae964849a9e423f1ffdf06
+// 104 capabilities, 1202 providers, 7574 typed functions, 20 refused.
 // 154,542 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -118768,6 +118768,17 @@ interface getSimilarTitlesResult {
   titles: similarTitle[];
 }
 
+interface watchlistTitle {
+  title: string;
+  kind: "show" | "movie" | null;
+  slug: string | null; // pass to getShow when kind is show
+  contentId: string | null; // pass to getMovie when kind is movie
+}
+
+interface getWatchlistResult {
+  titles: watchlistTitle[];
+}
+
 interface getEpisodesArgs {
   slug: string;
   season?: number;
@@ -118973,6 +118984,12 @@ interface getLiveScheduleResult {
      * slug, genre and brand. Takes an optional `limit`.
      */
     getTrending(args: getTrendingArgs): Promise<getTrendingResult>;
+
+    /**
+     * Lists the titles on the signed-in caller's own Paramount+ watchlist (My List). Needs the
+     * caller signed in.
+     */
+    getWatchlist(opts?: ConnectionOption): Promise<getWatchlistResult>;
 
     /**
      * Lists the shows Paramount+ shows under You May Also Like on one show's page, in the site's
