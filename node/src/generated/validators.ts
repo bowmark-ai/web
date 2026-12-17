@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: daf40ec46fd60b99320cce1681b27ae5fcfa78b366fc08fe09be9b2a947280ec
-// 7541 checked, 20 unchecked.
+// Manifest version: c30d5d5943a098ea675834c9218ee021ad8b5b5fd8497f001f3af891e2a95a26
+// 7542 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "daf40ec46fd60b99320cce1681b27ae5fcfa78b366fc08fe09be9b2a947280ec",
+  "version": "c30d5d5943a098ea675834c9218ee021ad8b5b5fd8497f001f3af891e2a95a26",
   "units": {
     "address_validation": {
       "defs": {
@@ -237473,6 +237473,50 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "updateProfile": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "username",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "email",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getChordDiagram": [
           {
             "name": "args",
@@ -237508,21 +237552,22 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "2f1a5aaf86e9d6d2",
-        "getTab": "ff64488c57acefe4",
-        "getArtist": "2c6f2938e3d6356e",
-        "getTopTabs": "7d09d249fd6c375a",
-        "exploreTabs": "3445be4dc8de8621",
-        "listTabVersions": "53fb95211e876fe5",
-        "getTabComments": "2e18223505201a75",
-        "getUserProfile": "d575849bf95590bd",
-        "listNews": "f790fc52511cf215",
-        "listFavorites": "bb99d537de1e503b",
-        "addFavorite": "736a3378df568b67",
-        "removeFavorite": "736a3378df568b67",
-        "rateTab": "8679866fad65be20",
-        "postComment": "fb55d5a48658a2bc",
-        "getChordDiagram": "26bd507ac670cf9b"
+        "search": "22aadd2730216d81",
+        "getTab": "0bb302a720f81676",
+        "getArtist": "dff9d735279c2ebb",
+        "getTopTabs": "2c891e8e564a9fc3",
+        "exploreTabs": "3b805d989cd3c526",
+        "listTabVersions": "d0314f352c6fe215",
+        "getTabComments": "7e4205a0ba4e89e3",
+        "getUserProfile": "d51b874c124c6805",
+        "listNews": "a192cf8d6bc62d35",
+        "listFavorites": "d30aac51f5211a82",
+        "addFavorite": "d880d528ec538eb8",
+        "removeFavorite": "d880d528ec538eb8",
+        "rateTab": "ad57240be4b0c551",
+        "postComment": "ea7a3593511c9c57",
+        "updateProfile": "48873152b9670575",
+        "getChordDiagram": "c4cd7929a90a544b"
       }
     },
     "providers.unihomes_co_uk": {

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: daf40ec46fd60b99320cce1681b27ae5fcfa78b366fc08fe09be9b2a947280ec
-// 104 capabilities, 1202 providers, 7569 typed functions, 20 refused.
+// Manifest version: c30d5d5943a098ea675834c9218ee021ad8b5b5fd8497f001f3af891e2a95a26
+// 104 capabilities, 1202 providers, 7570 typed functions, 20 refused.
 // 154,542 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -162877,6 +162877,11 @@ interface ultimate_guitarCommentResult {
   warnings?: string[];
 }
 
+interface ultimate_guitarProfileUpdateResult {
+  status: number;
+  updated: string[];
+}
+
 interface ultimate_guitarChordDiagrams {
   chords: { chord: string; fingerings: { id: string | null; frets: (number | null)[]; fingers: (number | null)[]; baseFret: number | null; type: string | null }[] }[];
   note: string;
@@ -162969,6 +162974,12 @@ interface ultimate_guitarChordDiagrams {
      * and returns the new comment id. Pauses for sign-in when the caller has none
      */
     postComment(args: {tab: string | number, content: string, parentId?: number}, opts?: ConnectionOption): Promise<ultimate_guitarCommentResult>;
+
+    /**
+     * Changes the signed-in caller's username and/or email (not the password). Pauses for sign-in
+     * when the caller has none
+     */
+    updateProfile(args: {username?: string, email?: string}, opts?: ConnectionOption): Promise<ultimate_guitarProfileUpdateResult>;
 
     /**
      * Reads the fingering diagrams (frets and fingers, each chord's alternative voicings) for the

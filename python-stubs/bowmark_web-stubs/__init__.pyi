@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: daf40ec46fd60b99320cce1681b27ae5fcfa78b366fc08fe09be9b2a947280ec
-# 104 capabilities, 1202 providers, 7541 typed functions, 20 refused.
+# Manifest version: c30d5d5943a098ea675834c9218ee021ad8b5b5fd8497f001f3af891e2a95a26
+# 104 capabilities, 1202 providers, 7542 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -108453,6 +108453,14 @@ class Prv_ultimate_guitar_ultimate_guitarCommentResult_Out(TypedDict):
     status: float
     warnings: NotRequired[list[str]]
 
+class Prv_ultimate_guitar_updateProfile_args_In(TypedDict):
+    username: NotRequired[str]
+    email: NotRequired[str]
+
+class Prv_ultimate_guitar_ultimate_guitarProfileUpdateResult_Out(TypedDict):
+    status: float
+    updated: list[str]
+
 class Prv_ultimate_guitar_getChordDiagram_args_u1_In(TypedDict):
     url: str
     chord: NotRequired[str]
@@ -172449,6 +172457,11 @@ class Prv_ultimate_guitar(Protocol):
     async def postComment(self, args: Prv_ultimate_guitar_postComment_args_In, opts: ConnectionOption | None = None, /) -> Prv_ultimate_guitar_ultimate_guitarCommentResult_Out:
         """Posts a public comment under a tab as the signed-in caller (optionally a reply via
         parentId) and returns the new comment id. Pauses for sign-in when the caller has none
+        """
+
+    async def updateProfile(self, args: Prv_ultimate_guitar_updateProfile_args_In, opts: ConnectionOption | None = None, /) -> Prv_ultimate_guitar_ultimate_guitarProfileUpdateResult_Out:
+        """Changes the signed-in caller's username and/or email (not the password). Pauses for
+        sign-in when the caller has none
         """
 
     async def getChordDiagram(self, args: str | Prv_ultimate_guitar_getChordDiagram_args_u1_In, /) -> Prv_ultimate_guitar_ultimate_guitarChordDiagrams_Out:
