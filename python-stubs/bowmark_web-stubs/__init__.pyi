@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 9e976d853cc466922e1e0acc33fec8e69a653e78fa6e0573f2e698740e4d10b8
-# 104 capabilities, 1199 providers, 7519 typed functions, 20 refused.
+# Manifest version: 6030f41f26ff532ae2fdabe3bce72504b98ed76c517cd4f26ba75c727b6ecba8
+# 104 capabilities, 1200 providers, 7523 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -71406,6 +71406,95 @@ class Prv_my_best_studio_MyBestStudioMembership_Out(TypedDict):
     priceText: str
     price: float | None
     description: str
+
+class Prv_myanimelist_searchAnime_args_In(TypedDict):
+    query: str
+
+class Prv_myanimelist_myanimelistSearch_Out(TypedDict):
+    query: str
+    results: list[Prv_myanimelist_myanimelistHit_Out]
+
+class Prv_myanimelist_myanimelistHit_Out(TypedDict):
+    id: float
+    title: str
+    url: str
+    mediaType: str | None
+    startYear: float | None
+    aired: str | None
+    score: float | None
+    status: str | None
+    imageUrl: str | None
+
+class Prv_myanimelist_getAnime_args_In(TypedDict):
+    id: NotRequired[float]
+    url: NotRequired[str]
+
+class Prv_myanimelist_myanimelistAnime_Out(TypedDict):
+    id: float
+    title: str
+    url: str
+    titleEnglish: str | None
+    titleJapanese: str | None
+    synonyms: str | None
+    synopsis: str | None
+    score: float | None
+    scoredBy: float | None
+    rank: float | None
+    popularity: float | None
+    members: float | None
+    favorites: float | None
+    type: str | None
+    episodes: float | None
+    status: str | None
+    aired: str | None
+    premiered: str | None
+    source: str | None
+    duration: str | None
+    rating: str | None
+    studios: list[str]
+    genres: list[str]
+    imageUrl: str | None
+
+class Prv_myanimelist_getTopAnime_args_In(TypedDict):
+    ranking: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_myanimelist_myanimelistTop_Out(TypedDict):
+    ranking: str
+    page: float
+    results: list[Prv_myanimelist_myanimelistTopRow_Out]
+    hasMore: bool
+
+class Prv_myanimelist_myanimelistTopRow_Out(TypedDict):
+    rank: float
+    id: float
+    title: str
+    url: str
+    type: str | None
+    episodes: float | None
+    aired: str | None
+    members: float | None
+    score: float | None
+
+class Prv_myanimelist_listSeasonAnime_args_In(TypedDict):
+    year: NotRequired[float]
+    season: NotRequired[str]
+
+class Prv_myanimelist_myanimelistSeason_Out(TypedDict):
+    year: float
+    season: str
+    results: list[Prv_myanimelist_myanimelistSeasonRow_Out]
+
+class Prv_myanimelist_myanimelistSeasonRow_Out(TypedDict):
+    id: float
+    title: str
+    url: str
+    group: str | None
+    members: float | None
+    score: float | None
+    startDate: str | None
+    genres: list[str]
+    synopsis: str | None
 
 class Prv_myollie_MyollieGetMealPlanArgs_In(TypedDict):
     weightLbs: float
@@ -154957,6 +155046,33 @@ class Prv_my_best_studio(Protocol):
         text (public, no login; never buys). Pass { subdomain: "ad1mnpsp" }.
         """
 
+class Prv_myanimelist(Protocol):
+    """MyAnimeList: search anime, read an anime's page (score, rank, synopsis, genres), the
+    top-anime rankings and a season's lineup.
+    """
+
+    async def searchAnime(self, args: Prv_myanimelist_searchAnime_args_In, /) -> Prv_myanimelist_myanimelistSearch_Out:
+        """Searches MyAnimeList's anime by title words (3+ characters) and returns up to ~10
+        matches with id, title, url, type, aired dates, score and status. No account needed.
+        """
+
+    async def getAnime(self, args: Prv_myanimelist_getAnime_args_In, /) -> Prv_myanimelist_myanimelistAnime_Out:
+        """Reads one anime's MyAnimeList page by id or url: titles, synopsis, score, rank,
+        popularity, members, type, episodes, status, aired, season, source, duration, rating,
+        studios and genres. No account needed.
+        """
+
+    async def getTopAnime(self, args: Prv_myanimelist_getTopAnime_args_In, /) -> Prv_myanimelist_myanimelistTop_Out:
+        """Reads MyAnimeList's top-anime ranking, 50 rows a page: rank, title, type, episodes,
+        aired dates, members and score. ranking is all, airing, upcoming, tv, movie, ova,
+        special, bypopularity or favorite. No account needed.
+        """
+
+    async def listSeasonAnime(self, args: Prv_myanimelist_listSeasonAnime_args_In, /) -> Prv_myanimelist_myanimelistSeason_Out:
+        """Lists the anime of one season (winter, spring, summer or fall of a year; default the
+        current one) with start date, genres, score, members and synopsis. No account needed.
+        """
+
 class Prv_myollie(Protocol):
     """Fresh dog food subscription. getMealPlan is live — the same
     weight/activity/neuter-status-driven meal plan and REAL per-plan weekly price the site's
@@ -178536,6 +178652,7 @@ class BowmarkProviders(Protocol):
     mvphealthcare: Prv_mvphealthcare
     my_auroramedicalspa_com: Prv_my_auroramedicalspa_com
     my_best_studio: Prv_my_best_studio
+    myanimelist: Prv_myanimelist
     myollie: Prv_myollie
     nafdac: Prv_nafdac
     naic: Prv_naic

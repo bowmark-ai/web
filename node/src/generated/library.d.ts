@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 9e976d853cc466922e1e0acc33fec8e69a653e78fa6e0573f2e698740e4d10b8
-// 104 capabilities, 1199 providers, 7547 typed functions, 20 refused.
+// Manifest version: 6030f41f26ff532ae2fdabe3bce72504b98ed76c517cd4f26ba75c727b6ecba8
+// 104 capabilities, 1200 providers, 7551 typed functions, 20 refused.
 // 153,055 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -108521,6 +108521,122 @@ interface MyBestStudioMembership {
      * (public, no login; never buys). Pass { subdomain: "ad1mnpsp" }.
      */
     listMemberships(args: ListMembershipsArgs): Promise<MyBestStudioMembership[]>;
+  }
+}
+
+declare namespace BowmarkProvider_myanimelist {
+  // ── MyAnimeList — the unit's own declarations, verbatim ──
+interface myanimelistHit {
+  id: number;
+  title: string;
+  url: string;
+  mediaType: string | null;
+  startYear: number | null;
+  aired: string | null;
+  score: number | null;
+  status: string | null;
+  imageUrl: string | null;
+}
+
+interface myanimelistSearch {
+  query: string;
+  results: myanimelistHit[];
+}
+
+interface myanimelistAnime {
+  id: number;
+  title: string;
+  url: string;
+  titleEnglish: string | null;
+  titleJapanese: string | null;
+  synonyms: string | null;
+  synopsis: string | null;
+  score: number | null;
+  scoredBy: number | null;
+  rank: number | null; // null when unranked (not yet aired, R18+)
+  popularity: number | null;
+  members: number | null;
+  favorites: number | null;
+  type: string | null;
+  episodes: number | null; // null when the site says Unknown
+  status: string | null;
+  aired: string | null;
+  premiered: string | null;
+  source: string | null;
+  duration: string | null;
+  rating: string | null;
+  studios: string[];
+  genres: string[];
+  imageUrl: string | null;
+}
+
+interface myanimelistTopRow {
+  rank: number;
+  id: number;
+  title: string;
+  url: string;
+  type: string | null;
+  episodes: number | null;
+  aired: string | null;
+  members: number | null;
+  score: number | null;
+}
+
+interface myanimelistTop {
+  ranking: string;
+  page: number;
+  results: myanimelistTopRow[];
+  hasMore: boolean; // a full page of 50 came back, so the next page likely exists
+}
+
+interface myanimelistSeasonRow {
+  id: number;
+  title: string;
+  url: string;
+  group: string | null; // TV (New), TV (Continuing), ONAs, Movies...
+  members: number | null;
+  score: number | null;
+  startDate: string | null; // YYYY-MM-DD
+  genres: string[];
+  synopsis: string | null;
+}
+
+interface myanimelistSeason {
+  year: number;
+  season: string;
+  results: myanimelistSeasonRow[];
+}
+
+  /**
+   * MyAnimeList: search anime, read an anime's page (score, rank, synopsis, genres), the
+   * top-anime rankings and a season's lineup.
+   */
+  interface Unit {
+    /**
+     * Searches MyAnimeList's anime by title words (3+ characters) and returns up to ~10 matches
+     * with id, title, url, type, aired dates, score and status. No account needed.
+     */
+    searchAnime(args: {query: string}): Promise<myanimelistSearch>;
+
+    /**
+     * Reads one anime's MyAnimeList page by id or url: titles, synopsis, score, rank, popularity,
+     * members, type, episodes, status, aired, season, source, duration, rating, studios and
+     * genres. No account needed.
+     */
+    getAnime(args: {id?: number, url?: string}): Promise<myanimelistAnime>;
+
+    /**
+     * Reads MyAnimeList's top-anime ranking, 50 rows a page: rank, title, type, episodes, aired
+     * dates, members and score. ranking is all, airing, upcoming, tv, movie, ova, special,
+     * bypopularity or favorite. No account needed.
+     */
+    getTopAnime(args: {ranking?: string, page?: number}): Promise<myanimelistTop>;
+
+    /**
+     * Lists the anime of one season (winter, spring, summer or fall of a year; default the current
+     * one) with start date, genres, score, members and synopsis. No account needed.
+     */
+    listSeasonAnime(args: {year?: number, season?: string}): Promise<myanimelistSeason>;
   }
 }
 
@@ -654297,6 +654413,7 @@ interface BowmarkProviders {
   mvphealthcare: BowmarkProvider_mvphealthcare.Unit;
   my_auroramedicalspa_com: BowmarkProvider_my_auroramedicalspa_com.Unit;
   my_best_studio: BowmarkProvider_my_best_studio.Unit;
+  myanimelist: BowmarkProvider_myanimelist.Unit;
   myollie: BowmarkProvider_myollie.Unit;
   nafdac: BowmarkProvider_nafdac.Unit;
   naic: BowmarkProvider_naic.Unit;

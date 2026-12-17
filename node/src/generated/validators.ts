@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 9e976d853cc466922e1e0acc33fec8e69a653e78fa6e0573f2e698740e4d10b8
-// 7519 checked, 20 unchecked.
+// Manifest version: 6030f41f26ff532ae2fdabe3bce72504b98ed76c517cd4f26ba75c727b6ecba8
+// 7523 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "9e976d853cc466922e1e0acc33fec8e69a653e78fa6e0573f2e698740e4d10b8",
+  "version": "6030f41f26ff532ae2fdabe3bce72504b98ed76c517cd4f26ba75c727b6ecba8",
   "units": {
     "address_validation": {
       "defs": {
@@ -157200,6 +157200,110 @@ export const VALIDATORS: ValidatorTable = {
         "joinWaitlist": "8daf388f17fbbe3b",
         "listInstructors": "69fdfab494a7b2d7",
         "listMemberships": "7eac6ee213d92989"
+      }
+    },
+    "providers.myanimelist": {
+      "defs": {},
+      "functions": {
+        "searchAnime": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getAnime": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "id",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getTopAnime": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "ranking",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listSeasonAnime": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "year",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "season",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchAnime": "4982f972111a5d63",
+        "getAnime": "c556417c96fd12cd",
+        "getTopAnime": "a3fd75f169fde01d",
+        "listSeasonAnime": "4f3e39d25a0b4f58"
       }
     },
     "providers.myollie": {

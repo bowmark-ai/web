@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,886 sites, generated 2026-12-17.
+# Every website Bowmark covers and the functions it has: 167,911 sites, generated 2026-12-17.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -2633,6 +2633,7 @@
 = de880542 search_electronic_parts#e68210de
 = de8ca791 addToWatchlist findBranch getAccountSummary getArticle getCdRates getFund getQuote getQuoteNews getTradingCommissions listCalculators listFidelityFunds listWatchlist screenFunds searchArticles searchBonds searchSymbols
 = de90d2f8 get_product#149a83e6 lookup_catalog#5e28d5fe search_catalog#b1237a54
+= de99ade8 getAnime getTopAnime listSeasonAnime searchAnime
 = deab6b41 search_spaces#1a55e7b3
 = df0681f8 add_to_cart#546b2a8b list_carts#1f4a5609 search_content_by_bib#ebb691f3 search_content_by_selfie#6b5a6df2 search_events#42fdb964
 = df14c5e6 entry#25b3e4f0 entry_sources#1ebc6ec7 info#73c4e282 mushaf#377c506c mushaf_sources#7c3da27b word#b0ba7482 word_sources#2f771ad4
@@ -50730,6 +50731,7 @@ ambientmerch.myshopify.com	a9af6443
 ambikajapan.com	61e64875
 ambipetcare.com	bb34c1bd
 amboli.ge	5cfdc732
+amboss.space	da39a3ee
 ambra-bijuterii.ro	da39a3ee
 ambraee.com	da39a3ee
 ambraneindia.com	a7746365
@@ -53049,6 +53051,7 @@ arlkdev.myshopify.com	a9af6443
 arlo.com	a9af6443
 armaastorepk.com	a7746365
 armadainternational.com	05a9bb9e
+armadasnow.com	4479a458
 armadillo-candy-company.myshopify.com	a9af6443
 armadillospice.myshopify.com	a9af6443
 armadio-by-delia.myshopify.com	a9af6443
@@ -56326,6 +56329,7 @@ bamsedyra.com	61e64875
 bamsedyra.no	8b50d914
 bamtoo.de	a7746365
 bana-studio.myshopify.com	a9af6443
+banaanieyewear.fi	4479a458
 banafaforoud.com	da39a3ee
 bananabenz.it	da39a3ee
 bananaceramics.com	bb34c1bd
@@ -62692,6 +62696,7 @@ brunelliwesterngoods.myshopify.com	a9af6443
 brunetticlassico.com.au	bb34c1bd
 bruno-acampora-profumi.myshopify.com	a9af6443
 bruno1956.com.au	a7746365
+brunobett.de	4479a458
 brunocapelo.com	4479a458
 brunodermalfiller.com	a7746365
 brunoleni.com	61e64875
@@ -64838,6 +64843,7 @@ capetools.co.za	bb34c1bd
 capezio.com	37007769
 capfabricator.com	bb34c1bd
 capgo.app	9e23fc99
+capichecaps.com	da39a3ee
 capilanofeltco.myshopify.com	a9af6443
 capital-1000.myshopify.com	a9af6443
 capital-bike-share.myshopify.com	a9af6443
@@ -70045,6 +70051,7 @@ content-protection.myshopify.com	a9af6443
 contented.myshopify.com	a9af6443
 contentiongames.myshopify.com	a9af6443
 contentum.com	da39a3ee
+contescarpemoda.it	37007769
 contessamoda.shop	4479a458
 context-pneumatic-supplies.myshopify.com	a9af6443
 context.dev	fc0d8aa7
@@ -70118,6 +70125,7 @@ conwaystewart.com	da39a3ee
 conwybrewery.co.uk	bb34c1bd
 cooba-ec.myshopify.com	a9af6443
 coocos.fi	bb34c1bd
+cooemyprm.com	da39a3ee
 coofandy.com	4479a458
 coogeechamber.com.au	bb34c1bd
 cook-feed-outdoor.myshopify.com	a9af6443
@@ -73247,6 +73255,7 @@ dansstudio-arabesque.myshopify.com	a9af6443
 dansun-book-store.myshopify.com	a9af6443
 dantescloset.ca	bb34c1bd
 dantesports.com	05a9bb9e
+danton.com	4479a458
 dantos.com	8b50d914
 dantser.ru	05a9bb9e
 danuta-3038.myshopify.com	a9af6443
@@ -73377,6 +73386,7 @@ darnecreations.myshopify.com	a9af6443
 darngoodyarn.com	a7746365
 darnoshop.com	05a9bb9e
 darntough.com	a7746365
+darntough.com.tw	4479a458
 daron-burgundy.myshopify.com	a9af6443
 daroocheh.com	05a9bb9e
 daroodar.ir	05a9bb9e
@@ -75626,6 +75636,7 @@ dippindaisys.com	a7746365
 diptivartakacademy.com	05a9bb9e
 diptyqueparis.com	b1550f0a
 dipy.cl	da39a3ee
+dipyourcar.com	4479a458
 direca.ro	05a9bb9e
 direct-auto.cz	61e64875
 direct-bizarre.myshopify.com	a9af6443
@@ -79828,6 +79839,7 @@ elioimporting.com	bb34c1bd
 elioplus.com	35b8a661
 eliqstore.eu	05a9bb9e
 elirelle.com	a7746365
+elirena.com	4479a458
 elis.org	05a9bb9e
 elisabeth-brentano-photography.myshopify.com	a9af6443
 elisabeth-template.myshopify.com	61e64875
@@ -80421,6 +80433,7 @@ emory-centers-training-portal.myshopify.com	a9af6443
 emoryblanc.com	4479a458
 emotionalsupportstuffedanimals.com.au	61e64875
 emotionsinjars.com	bb34c1bd
+emotiva.com	4479a458
 emotoparts-2wheelcustoms.myshopify.com	a9af6443
 emotypecollection.myshopify.com	a9af6443
 emozioni-quotidiane.myshopify.com	a9af6443
@@ -84508,6 +84521,7 @@ finding-westport-shop.myshopify.com	a9af6443
 findingnyan-3.myshopify.com	a9af6443
 findingsmarket.myshopify.com	a9af6443
 findipv6.com	da39a3ee
+findkeep.love	da39a3ee
 findlakerentals.com	bb34c1bd
 findlay-rowe-designs.myshopify.com	a9af6443
 findmcp.app	3559d7ac
@@ -95672,6 +95686,7 @@ hokosport.com	da39a3ee
 hokulea.myshopify.com	a9af6443
 hokuroclothing.com	61e64875
 hokuto-design.myshopify.com	a9af6443
+holabirdsports.com	4479a458
 holacarrentals.com	8b50d914
 holafly.com	a9af6443
 holali.co.uk	bb34c1bd
@@ -117003,6 +117018,7 @@ miniketab.ir	05a9bb9e
 minikissshop.myshopify.com	a9af6443
 miniklub.in	4479a458
 minilacci.com	05a9bb9e
+minilegendy.pl	4479a458
 minima-organics-2.myshopify.com	a9af6443
 minimahome.com	bb34c1bd
 minimaisonforest.myshopify.com	a9af6443
@@ -117878,6 +117894,7 @@ modernlifestyleshop.myshopify.com	a9af6443
 modernmate.net	61e64875
 modernmobility.co.uk	bb34c1bd
 modernmobler.com	bb34c1bd
+modernmulher.com.br	da39a3ee
 modernnursery.com	a7746365
 modernparentsmessykids.com	05a9bb9e
 modernprairie.com	da39a3ee
@@ -120149,6 +120166,7 @@ myamazingpoppers.co.uk	bb34c1bd
 myamishkitchen.myshopify.com	a9af6443
 myanimal.in	bb34c1bd
 myanimalscafe.myshopify.com	a9af6443
+myanimelist.net	de99ade8
 myanmar-migoo.com	da39a3ee
 myapothekeri-3.myshopify.com	a9af6443
 myapp-9194.myshopify.com	61e64875
@@ -121038,6 +121056,7 @@ nakedfurniture.ca	bb34c1bd
 nakedkiwi.nz	61e64875
 nakednature-naturkosmetik.myshopify.com	a9af6443
 nakednutrition.com	a7746365
+nakedpress.co	da39a3ee
 nakedsociety.dk	bb34c1bd
 nakedsun.myshopify.com	a9af6443
 nakedsundays.com	fc552df4
@@ -121875,7 +121894,6 @@ nechamafineart.com	bb34c1bd
 neck-nest.myshopify.com	a9af6443
 neckersjewelers.com	bb34c1bd
 neckfix.myshopify.com	a9af6443
-necoa.blue	da39a3ee
 necoclock.com	05a9bb9e
 necora.myshopify.com	a9af6443
 nectaraesthetics.myshopify.com	a9af6443
@@ -122125,7 +122143,6 @@ nestdecor.vn	bb34c1bd
 nestdesigns.co.za	bb34c1bd
 nested-naturals.myshopify.com	a9af6443
 nested-west.myshopify.com	a9af6443
-nestig.com	8b50d914
 nestinstore.com	bb34c1bd
 nestledpines.myshopify.com	a9af6443
 nestnewyork.com	b1550f0a
@@ -125693,6 +125710,7 @@ oneriverschool.com	05a9bb9e
 onesciencenutrition.in	61e64875
 onesharpjoecrafts.com	bb34c1bd
 oneshopsupplements.com	05a9bb9e
+onesiesdownunder.com	da39a3ee
 onesixthscaleking.com	bb34c1bd
 onesizebeauty.com	a7746365
 oneskin.co	a7746365
@@ -128880,6 +128898,7 @@ peacockteaandcoffee.co.za	bb34c1bd
 peafowl.jp	61e64875
 peak-360-inc.myshopify.com	a9af6443
 peak-ai-bundles-and-upsell.myshopify.com	61e64875
+peak-blue.com	da39a3ee
 peak-envelopes.myshopify.com	a9af6443
 peak-footwear.com	4479a458
 peak-forty-three.myshopify.com	a9af6443
@@ -136472,6 +136491,7 @@ relogeria-german.myshopify.com	61e64875
 relojeando.cl	a7746365
 relojes.com	a7746365
 relojesperu.pe	05a9bb9e
+relojesw.com	4479a458
 relojin.com	e7b8b954
 relomote.com	da39a3ee
 relovefurniture.com	bb34c1bd
@@ -143619,6 +143639,7 @@ shopamericanthreads.com	a7746365
 shopamfurniture.com	da39a3ee
 shopamiche.myshopify.com	a9af6443
 shopamorahome.myshopify.com	a9af6443
+shopamua.com	4479a458
 shopangelamariemade.myshopify.com	a9af6443
 shopangelpet.myshopify.com	a9af6443
 shopanifem.myshopify.com	a9af6443
@@ -145515,6 +145536,7 @@ skincvre.com	bb34c1bd
 skincycles.com	61e64875
 skindeepintl.com	61e64875
 skindynamics.in	05a9bb9e
+skinelite.com	37007769
 skinenvyaustin.myshopify.com	a9af6443
 skineralifesciences.com	da39a3ee
 skinerals.myshopify.com	a9af6443
@@ -146575,6 +146597,7 @@ soccercardsunited2.myshopify.com	a9af6443
 soccerdragon.se	bb34c1bd
 soccerloco-com.myshopify.com	a9af6443
 soccermommy.myshopify.com	a9af6443
+soccerpost.com	37007769
 soccerstarz-store.myshopify.com	a9af6443
 soccerstoppei.myshopify.com	a9af6443
 soccerverse.com	da39a3ee
@@ -152852,6 +152875,7 @@ techbuyz.co.ke	bb34c1bd
 techcamp40.myshopify.com	a9af6443
 techcloud.global	05a9bb9e
 techcraving.com	bb34c1bd
+techcrazy.co.nz	da39a3ee
 techdirt.stream	05a9bb9e
 techedgeequipment.com	bb34c1bd
 techemporiumbd.com	bb34c1bd
@@ -160008,6 +160032,7 @@ tropokolagendrink.pl	05a9bb9e
 trossenrobotics.com	685e74a3
 trotinetki.bg	bb34c1bd
 trotinetmax.rs	05a9bb9e
+trotters.co.uk	8b50d914
 trottybynature.myshopify.com	a9af6443
 troubadour.com	a9af6443
 troubled-humans.myshopify.com	a9af6443
@@ -166346,6 +166371,7 @@ wellhung.co.uk	bb34c1bd
 wellhungvineyard.myshopify.com	a9af6443
 welliamorganics.com	bb34c1bd
 wellington-chocolate-factory.myshopify.com	a9af6443
+wellington-of-bilmore.de	4479a458
 wellingtoncakes.myshopify.com	a9af6443
 wellingtonfragrance.com	a7746365
 wellingtonwaterfilters.co.nz	bb34c1bd
