@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: d151326906343c607437df079f3e40f78f099fd6bacee019494071993b18cc4c
-# 104 capabilities, 1201 providers, 7534 typed functions, 20 refused.
+# Manifest version: 1dd35b7f6d1b29e6ee1e3dbb5b88118d8c4c4d316fcc5e82507259e5a00015b3
+# 104 capabilities, 1201 providers, 7535 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -69729,6 +69729,25 @@ class Prv_mlb_MlbHighlight_Out(TypedDict):
     url: str
     mp4: list[Prv_mlb_MlbPlaybackFile_Out]
     hls: list[str]
+
+class Prv_mlb_MlbFindTicketsArgs_In(TypedDict):
+    teamId: float
+    days: NotRequired[float]
+
+class Prv_mlb_MlbFindTickets_Out(TypedDict):
+    teamId: float
+    games: list[Prv_mlb_MlbTicketGame_Out]
+    warnings: list[str]
+
+class Prv_mlb_MlbTicketGame_Out(TypedDict):
+    gamePk: float
+    date: str
+    startTime: str
+    state: str | None
+    venue: str | None
+    away: str | None
+    home: str | None
+    ticketUrl: str | None
 
 class Prv_mlb_MlbGetTeamArgs_In(TypedDict):
     teamId: float
@@ -154453,6 +154472,11 @@ class Prv_mlb(Protocol):
         """Lists a game's video highlights and recap: title, description, length, thumbnail,
         captions and the plain MP4 files (resolution, bitrate) plus HLS playlists. Takes a
         gamePk from getSchedule().
+        """
+
+    async def findTickets(self, args: Prv_mlb_MlbFindTicketsArgs_In, /) -> Prv_mlb_MlbFindTickets_Out:
+        """Lists a team's upcoming games with a ticket link for each, taken from mlb.com's schedule
+        page. It never buys: open the link to choose seats. Takes a teamId from listTeams().
         """
 
     async def getTeam(self, args: Prv_mlb_MlbGetTeamArgs_In, /) -> Prv_mlb_MlbTeamDetail_Out:

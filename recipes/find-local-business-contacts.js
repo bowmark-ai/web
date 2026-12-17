@@ -127,6 +127,17 @@ const houseNumber = parts ? String(parts.lo) : "";
 const streetWord = (parts?.street.split(" ").pop() ?? "").toUpperCase();
 const zip = text(input.postalCode).slice(0, 5);
 
+const ENTITY_WORDS = /\b(llc|l\.l\.c|inc|incorporated|corp|corporation|company|co|ltd|lp|llp|pc|apc|pllc|plc|trust|holdings|group|partners|enterprises?|foundation|association|ventures|capital|industries|entertainment|studios|systems|technologies|brands|hospitality|restaurants?|church|ministries|clinic|dds|dmd|md)\b/i;
+const BUSINESS_WORDS = /\b(vending|services?|care|studio|shop|store|market|cafe|caf[eé]|restaurant|grill|kitchen|bar|center|centre|salon|spa|tackle|trees?|laundr\w*|home|homes|auto|repair|cleaning|construction|design|consulting|realty|properties|investments?|food|foods|bakery|deli|pizza|tacos?|thai|sushi|wellness|beauty|grocery|groceries|mart|supply|liquor|coffee|tea|nails?|barber\w*|express|international|global|solutions|management|productions?|media|music|art|arts|fitness|gym|transport\w*|trucking|logistics|the|and|of|&)\b/i;
+const personShape = (n) => {
+  const t = String(n ?? "").trim();
+  if (!t || ENTITY_WORDS.test(t) || BUSINESS_WORDS.test(t) || /\d/.test(t)) return false;
+  const w = t.split(/\s+/);
+  if (w.some((x) => /['\u2019]s$/i.test(x))) return false;
+  return w.length >= 2 && w.length <= 4 && w.every((x) => /^[A-Za-z][A-Za-z'\u2019.-]*$/.test(x));
+};
+const hasInitialOrSuffix = (n) => String(n ?? "").trim().split(/\s+/).slice(1).some((x) => /^[A-Za-z]\.?$/.test(x) || /^(jr|sr|ii|iii|iv)\.?$/i.test(x));
+
 let owner = null, phone = null;
 let email = null;
 const others = [];
@@ -258,6 +269,18 @@ if (isNyc && houseNumber) {
       const flags = [...(shared ? ["shared-phone"] : []), ...(preOpening ? ["pre-opening"] : [])];
       step("nyc-restaurant-permits", "ok", `permit ${mine.camis}${preOpening ? " (not yet inspected: a pre-opening application)" : ""}${shared ? "; its phone is on permits at 3 or more addresses (a chain's shared line)" : ""}`);
       pickPhone({ number: phoneDigits(mine.phone), confidence: shared ? "low" : "high", contactType: "business", source: `NYC restaurant permit ${mine.camis}`, flags });
+      // A permit under a person-shaped name (no LLC on the sign) is usually the applicant sole proprietor.
+      const permitName = text(mine.dba) || company;
+      if (!owner && personShape(company) && sameName(permitName, company) && personShape(permitName)) {
+        owner = {
+          name: company,
+          title: "Permit applicant (sole proprietor)",
+          confidence: preOpening && !shared ? "medium" : "low",
+          contactType: "personal",
+          source: `NYC restaurant permit ${mine.camis}`,
+          flags: [...flags, "permit-applicant-not-inspected-owner"],
+        };
+      }
     }
   } catch (e) {
     step("nyc-restaurant-permits", "failed", String(e?.message ?? e).slice(0, 160));
@@ -338,24 +361,12 @@ if (isNyc && houseNumber) {
 // kept as an entity lead. A legal name that is the business name itself and only LOOKS like a
 // person ("Sacco", "Arko Iris") stays "low" unless it carries an initial or a suffix
 // ("Danny K Bahng", "Warren Haywood II").
-const ENTITY_WORDS = /\b(llc|l\.l\.c|inc|incorporated|corp|corporation|company|co|ltd|lp|llp|pc|apc|pllc|plc|trust|holdings|group|partners|enterprises?|foundation|association|ventures|capital|industries|entertainment|studios|systems|technologies|brands|hospitality|restaurants?|church|ministries|clinic|dds|dmd|md)\b/i;
-const BUSINESS_WORDS = /\b(vending|services?|care|studio|shop|store|market|cafe|caf[eé]|restaurant|grill|kitchen|bar|center|centre|salon|spa|tackle|trees?|laundr\w*|home|homes|auto|repair|cleaning|construction|design|consulting|realty|properties|investments?|food|foods|bakery|deli|pizza|tacos?|thai|sushi|wellness|beauty|grocery|groceries|mart|supply|liquor|coffee|tea|nails?|barber\w*|express|international|global|solutions|management|productions?|media|music|art|arts|fitness|gym|transport\w*|trucking|logistics|the|and|of|&)\b/i;
 // A registered-agent SERVICE or a mail drop is never the owner, and its address is never the business's.
 // Names: the big commercial agents and any "<x> registered agent(s)" / law or accounting office. Addresses:
 // a PO box, a mailbox store ("PMB 123", "#123" at a UPS Store) or "c/o". An agent flagged here is dropped.
 const AGENT_SERVICE = /\b(registered agents?|agent services?|corporation (system|service)s?|corp(oration)? service company|ct corporation|incorp services|legalzoom|northwest registered|harvard business services|cogency global|national registered agents|zenbusiness|legalinc|paracorp|business filings|united states corporation agents|corporate creations|attorneys?|law (office|firm)s?|esq|cpa|accounting|c\/o)\b/i;
 const MAIL_DROP = /\b(p\.?\s?o\.?\s?box|pmb\s*\d+|mailbox|ups store|postnet|c\/o)\b/i;
 const agentOffice = (name, addr) => AGENT_SERVICE.test(String(name ?? "")) || MAIL_DROP.test(String(addr ?? "")) || MAIL_DROP.test(String(name ?? ""));
-const personShape = (n) => {
-  const t = String(n ?? "").trim();
-  if (!t || ENTITY_WORDS.test(t) || BUSINESS_WORDS.test(t) || /\d/.test(t)) return false;
-  const w = t.split(/\s+/);
-  // A possessive ("Noah's", "Ciara's") is a shop name, never a person's legal name.
-  if (w.some((x) => /['\u2019]s$/i.test(x))) return false;
-  return w.length >= 2 && w.length <= 4 && w.every((x) => /^[A-Za-z][A-Za-z'\u2019.-]*$/.test(x));
-};
-// An initial or a generational suffix as its OWN word: "Danny K Bahng", "Warren Haywood II".
-const hasInitialOrSuffix = (n) => String(n ?? "").trim().split(/\s+/).slice(1).some((x) => /^[A-Za-z]\.?$/.test(x) || /^(jr|sr|ii|iii|iv)\.?$/i.test(x));
 const isLaCity = state === "CA" && town === "los angeles";
 let laEntityRegistrant = null;
 if (isLaCity && houseNumber) {

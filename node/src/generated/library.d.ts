@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: d151326906343c607437df079f3e40f78f099fd6bacee019494071993b18cc4c
-// 104 capabilities, 1201 providers, 7562 typed functions, 20 refused.
+// Manifest version: 1dd35b7f6d1b29e6ee1e3dbb5b88118d8c4c4d316fcc5e82507259e5a00015b3
+// 104 capabilities, 1201 providers, 7563 typed functions, 20 refused.
 // 154,542 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -106362,6 +106362,28 @@ interface MlbProspect {
   url: string | null;
 }
 
+interface MlbFindTicketsArgs {
+  teamId: number; // A teamId from listTeams().
+  days?: number; // How many days ahead to look, 1 to 60; default 30.
+}
+
+interface MlbFindTickets {
+  teamId: number;
+  games: MlbTicketGame[];
+  warnings: string[];
+}
+
+interface MlbTicketGame {
+  gamePk: number;
+  date: string;
+  startTime: string;
+  state: string | null;
+  venue: string | null;
+  away: string | null;
+  home: string | null;
+  ticketUrl: string | null; // The ticketing partner's event page for this game, or null when mlb.com's schedule page shows no link for it. Never bought through; open it to choose seats.
+}
+
 type mlbEntitlement = Record<string, string | number | boolean | null>;
 
   /**
@@ -106490,6 +106512,12 @@ type mlbEntitlement = Record<string, string | number | boolean | null>;
      * getSchedule().
      */
     getGameHighlights(args: MlbGameArgs): Promise<MlbGameHighlights>;
+
+    /**
+     * Lists a team's upcoming games with a ticket link for each, taken from mlb.com's schedule
+     * page. It never buys: open the link to choose seats. Takes a teamId from listTeams().
+     */
+    findTickets(args: MlbFindTicketsArgs): Promise<MlbFindTickets>;
 
     /**
      * One team's details: name, city, league, division, ballpark, first year of play and the
@@ -112315,6 +112343,7 @@ interface NotionList<T = Record<string, unknown>> {
   results: T[];
   nextCursor: string | null;
   hasMore: boolean;
+  coverage: ListCoverage; // Rows returned and why the page stopped; pass coverage.nextCursor back as cursor for the next page.
 }
 
 interface NotionIncident {
@@ -112367,6 +112396,15 @@ type NotionQueryArgs = NotionDatabaseRef & NotionPaging & { filter?: Record<stri
 type NotionCommentsArgs = NotionPageRef & NotionPaging;
 
 type NotionCreateCommentArgs = ({ pageId: string } | { discussionId: string }) & { text: string };
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
 
   /**
    * Notion, the docs/wiki/database workspace — with your own Notion integration token: search

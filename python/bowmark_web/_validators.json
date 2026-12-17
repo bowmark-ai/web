@@ -1,5 +1,5 @@
 {
-  "version": "d151326906343c607437df079f3e40f78f099fd6bacee019494071993b18cc4c",
+  "version": "1dd35b7f6d1b29e6ee1e3dbb5b88118d8c4c4d316fcc5e82507259e5a00015b3",
   "units": {
     "address_validation": {
       "defs": {
@@ -151680,6 +151680,25 @@
             }
           ]
         },
+        "MlbFindTicketsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "teamId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "days",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "MlbGameArgs": {
           "k": "object",
           "props": [
@@ -153902,6 +153921,16 @@
             "optional": false
           }
         ],
+        "findTickets": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MlbFindTicketsArgs"
+            },
+            "optional": false
+          }
+        ],
         "getTeam": [
           {
             "name": "args",
@@ -154429,55 +154458,56 @@
         ]
       },
       "digests": {
-        "read": "827a17cc3432472c",
-        "listTeams": "34853accea58af80",
-        "searchPlayers": "a9b5174c25eef87e",
-        "getSchedule": "6d198c6b24aad14a",
-        "getStandings": "97e2b22c17b92bcf",
-        "getGame": "19941ef298734e68",
-        "getBoxScore": "b14d6800827c0baa",
-        "getPlayByPlay": "070fb77cd372d43a",
-        "getPlayer": "b414b777f26ef844",
-        "getPlayerStats": "d81880a429a2a96c",
-        "getStatLeaders": "c7026bd353858264",
-        "getRoster": "73a979edde1b06b7",
-        "listNews": "8eb1c18bf02e58c9",
-        "getArticle": "7dadfcb0a6e92b28",
-        "searchContent": "acdd30904493286c",
-        "searchVideos": "5d01a9c902b4dcd8",
-        "getVideo": "d7d060ed99d0ab5c",
-        "getPlayback": "04e82e626fd91e9c",
-        "getGameHighlights": "6d6815d3ed6d5d25",
-        "getTeam": "c4c467f5d4cb496b",
-        "getTeamStats": "29ebc1a02a210b2e",
-        "getWinProbability": "ea3eed2ac4370921",
-        "getPostseasonBracket": "86c8e98065bb327d",
-        "getTeamLeaders": "abdcf474e1b59a71",
-        "getPlayerGameLog": "ffeb29c5ebc52473",
-        "listPlayerStats": "4d98927a228404bc",
-        "listTransactions": "1c8305257ec43598",
-        "getProbablePitchers": "6d234f63aaef07cf",
-        "getStartingLineups": "1bf5e561fce780a6",
-        "getDraft": "1016db30c9513849",
-        "getAwards": "4cbbdb38fd6c1396",
-        "getProspectRankings": "11cfba2bcd01ceeb",
-        "listGlossaryTerms": "16d8a60b6d3bb226",
-        "getGlossaryTerm": "12616dee98037a82",
-        "getVenue": "7b89f339776cce30",
-        "listFreeAgents": "760df313f40d7b99",
-        "getInjuryReport": "55affd5c95107c2a",
-        "getGameBroadcasts": "c4b474455ba040ef",
-        "subscribeToNewsletter": "8c20db0835259041",
-        "getAccount": "7354838f3799ef3b",
-        "listFavorites": "ff77a5be22f1a6ee",
-        "getSubscriptions": "efdda45dac07ea85",
-        "listNewsletterSubscriptions": "7354838f3799ef3b",
-        "updateProfile": "f8444771122f8058",
-        "addFavorite": "3403905799b8ec29",
-        "removeFavorite": "3403905799b8ec29",
-        "unsubscribeFromNewsletter": "fc3b478de367beee",
-        "signup": "ae57799bff21129b",
-        "confirmSignup": "2b7833d228f1b90c"
+        "read": "38d4f0566c2712b1",
+        "listTeams": "bd071b5d5f2caf8e",
+        "searchPlayers": "669228616fd7c173",
+        "getSchedule": "f1e2306bba964fc1",
+        "getStandings": "6f922bf8d12800d8",
+        "getGame": "805e5420b576ec93",
+        "getBoxScore": "5f61b7df25290a6c",
+        "getPlayByPlay": "1934cb49f96f5451",
+        "getPlayer": "05b74108ab55b191",
+        "getPlayerStats": "1145a4dc3bd2dc2b",
+        "getStatLeaders": "bb06cf9a6b8718bc",
+        "getRoster": "c9e22a797aa90730",
+        "listNews": "7261ec5d5cd7a0cc",
+        "getArticle": "09ac050a64212c22",
+        "searchContent": "f7221c67e7277ec5",
+        "searchVideos": "b5271c132e2a6479",
+        "getVideo": "06d2537ce5d4c99f",
+        "getPlayback": "bbfe5cd8cedf542e",
+        "getGameHighlights": "180132e33d65114a",
+        "findTickets": "3050d0a0b34bb1c1",
+        "getTeam": "50ed695b44f280cd",
+        "getTeamStats": "30a04bed5cc60ca1",
+        "getWinProbability": "445d98d89574edb8",
+        "getPostseasonBracket": "0a3d8f79dd3a7e93",
+        "getTeamLeaders": "f4ddb48b4d4103f1",
+        "getPlayerGameLog": "6c4691c6b76947e8",
+        "listPlayerStats": "b069130e132c4f8e",
+        "listTransactions": "fe53e5fefeb30eaf",
+        "getProbablePitchers": "e4d9e34adfa193c7",
+        "getStartingLineups": "3c185d8a62fcd7bb",
+        "getDraft": "6f7d0a075e003b1a",
+        "getAwards": "351cf232e83a2280",
+        "getProspectRankings": "e3358cfb1894d331",
+        "listGlossaryTerms": "be1c05d7bff98edc",
+        "getGlossaryTerm": "a19685a78f8dd519",
+        "getVenue": "52d5a077911a03b6",
+        "listFreeAgents": "876f133a4ae33888",
+        "getInjuryReport": "126addd6e8d179c4",
+        "getGameBroadcasts": "330dd44a6117e374",
+        "subscribeToNewsletter": "227ced21c43723d4",
+        "getAccount": "6b2cf848c305f65c",
+        "listFavorites": "e9e42a01460a0ac6",
+        "getSubscriptions": "64758cc7c6568bb6",
+        "listNewsletterSubscriptions": "6b2cf848c305f65c",
+        "updateProfile": "d7739f2c0b039252",
+        "addFavorite": "74ac72c521cee2ae",
+        "removeFavorite": "74ac72c521cee2ae",
+        "unsubscribeFromNewsletter": "32440877e7c16489",
+        "signup": "1c8c3252cbb8f3ff",
+        "confirmSignup": "9cb580c0daa6903c"
       }
     },
     "providers.mobile_de": {
@@ -162501,19 +162531,19 @@
         ]
       },
       "digests": {
-        "systemStatus": "e78e3462afdbb6fb",
-        "search": "22edcce8c0a523d2",
-        "getPage": "7c174e336558c9c4",
-        "getPageContent": "1eca6a06ee3bd96e",
-        "createPage": "2d423c34fc73dec0",
-        "updatePage": "71058fc15ed4983e",
-        "appendBlocks": "d25c202b71c93e26",
-        "getDatabase": "9180e45372115e93",
-        "queryDatabase": "5c2a637033ff49c7",
-        "listUsers": "1635524ba70b6d4b",
-        "getMe": "21ece1a3bb5e9847",
-        "listComments": "aa7ae576078e3bbd",
-        "createComment": "9c152a40cbd3cc0f"
+        "systemStatus": "39ff9b0ecb74d668",
+        "search": "1dda23434e225e9c",
+        "getPage": "fcfc1fee9b4afe0f",
+        "getPageContent": "51d47720e66dda4d",
+        "createPage": "4a8a97b51fa9cd47",
+        "updatePage": "5a7cfa824c6640a2",
+        "appendBlocks": "02c02f1539904899",
+        "getDatabase": "a44f52f4a0e6cf61",
+        "queryDatabase": "e34112ac307a1fbd",
+        "listUsers": "81da6db700a944e0",
+        "getMe": "3900da9c30c5e7c5",
+        "listComments": "faba45e4f4e96301",
+        "createComment": "a37626f53b5046b5"
       }
     },
     "providers.npi_registry": {
