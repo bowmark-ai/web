@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,910 sites, generated 2026-12-17.
+# Every website Bowmark covers: 167,907 sites, generated 2026-12-17.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -66652,7 +66652,7 @@ comoencasacolombia.myshopify.com	Como En Casa	10
 comolho.com	comolho.com	10
 comorebi-farm.myshopify.com	comorebi farm	10
 comorsports.com	Comor - Go Play Outside	24
-compabase.com	compabase.com	75
+compabase.com	compabase.com	77
 compactcath.myshopify.com	CompactCath	10
 compactgreens.com	compactgreens.com	14
 compaction-technologies-inc.myshopify.com	Compaction Technologies, Inc.	10
@@ -107559,7 +107559,7 @@ lojalaganexa.com.br	La Ganexa	22
 lojaliora.online	Liora	22
 lojamaismu.com.br	lojamaismu.com.br	8
 lojamidianinja.myshopify.com	Loja NINJA	10
-lojanetlab.com.br	lojanetlab.com.br	5
+lojanetlab.com.br	lojanetlab.com.br	17
 lojaparisessencias.com.br	lojaparisessencias.com.br	8
 lojaprestigecalcados.com.br	lojaprestigecalcados.com.br	14
 lojaproa.myshopify.com	Proa	10
@@ -116747,7 +116747,6 @@ musclemat.com	Muscle Mat USA	22
 musclemat.com.au	musclemat.com.au	14
 musclemeat.nl	Musclemeat	4
 musclenation.org	Muscle Nation	22
-musclenectar.com	musclenectar.com	14
 musclepharmofficial.myshopify.com	MusclePharm	10
 musclepower.pl	musclepower.pl	7
 muscleproductsstore.co.uk	Muscle Products Store	6
@@ -117240,7 +117239,6 @@ mychair.vn	Mychair	4
 mycharms.pl	mycharms.pl	14
 mychateaco.com.au	MYCHA	6
 mychatelles.com	Chatelles	24
-mychillow.fr	mychillow.fr	14
 mychopchop.myshopify.com	Mychopchop	10
 mychristmasstoreinnyc.myshopify.com	PIEvents And Co	10
 mycity-hosting.rs	Mycity-hosting	4
@@ -145159,7 +145157,7 @@ spokepencils.myshopify.com	Spoke Design	10
 spokerite.co.za	Spokerite	6
 spokesmancoffee.myshopify.com	Spokesman Coffee	10
 spokesmanreview.myshopify.com	The Spokesman-Review	10
-spoks.com	spoks.com	35
+spoks.com	spoks.com	41
 spondylitis.org	Spondylitis	4
 spongeoutlet.com	Sponge Outlet	6
 spookyaction.games	Spooky Action Games - Table Top Role Playing Games	6
@@ -149023,7 +149021,6 @@ takepurehome.myshopify.com	takepurehome	10
 takesnplates.myshopify.com	Takes 'N Plates	10
 takestasis.com	Stasis	22
 taketothegrave.com	TAKE TO THE GRAVE	22
-takeultra.com	takeultra.com	14
 takhfee.com	Takhfee	4
 taki-online.com	Taki-online	4
 takidamakeup.myshopify.com	Takida Makeup	10

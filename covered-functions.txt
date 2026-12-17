@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,910 sites, generated 2026-12-17.
+# Every website Bowmark covers and the functions it has: 167,907 sites, generated 2026-12-17.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -119768,7 +119768,6 @@ musclemat.com	61e64875
 musclemat.com.au	4479a458
 musclemeat.nl	05a9bb9e
 musclenation.org	a7746365
-musclenectar.com	da39a3ee
 musclepharmofficial.myshopify.com	a9af6443
 musclepower.pl	de4f39de
 muscleproductsstore.co.uk	bb34c1bd
@@ -120261,7 +120260,6 @@ mychair.vn	05a9bb9e
 mycharms.pl	da39a3ee
 mychateaco.com.au	bb34c1bd
 mychatelles.com	e7b8b954
-mychillow.fr	da39a3ee
 mychopchop.myshopify.com	a9af6443
 mychristmasstoreinnyc.myshopify.com	a9af6443
 mycity-hosting.rs	05a9bb9e
@@ -152044,7 +152042,6 @@ takepurehome.myshopify.com	a9af6443
 takesnplates.myshopify.com	a9af6443
 takestasis.com	61e64875
 taketothegrave.com	61e64875
-takeultra.com	4479a458
 takhfee.com	05a9bb9e
 taki-online.com	05a9bb9e
 takidamakeup.myshopify.com	a9af6443
