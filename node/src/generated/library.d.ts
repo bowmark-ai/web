@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 6030f41f26ff532ae2fdabe3bce72504b98ed76c517cd4f26ba75c727b6ecba8
-// 104 capabilities, 1200 providers, 7551 typed functions, 20 refused.
+// Manifest version: 13192900841706437cbf801a0c3c16ee70e5de149638ec482291e5e7d0d37c37
+// 104 capabilities, 1201 providers, 7558 typed functions, 20 refused.
 // 153,055 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -91691,6 +91691,45 @@ interface khanacademy_learnCourseDetail {
   units: khanacademy_learnUnit[];
 }
 
+interface khanacademy_learnLessonDetail {
+  id: string;
+  title: string;
+  slug: string;
+  path: string;
+  description: string | null;
+  contents: khanacademy_learnContent[];
+}
+
+interface khanacademy_learnVideoDetail {
+  id: string;
+  title: string;
+  slug: string;
+  path: string;
+  description: string | null;
+  youtubeId: string | null;
+  durationSeconds: number | null;
+  authors: string[];
+  license: string | null;
+  mp4Url: string | null;
+  keyMoments: { label: string; startSeconds: number; endSeconds: number }[];
+  transcript: { startMs: number; endMs: number; text: string }[];
+}
+
+interface khanacademy_learnArticleDetail {
+  id: string;
+  title: string;
+  slug: string;
+  description: string | null;
+  sections: { markdown: string }[];
+}
+
+interface khanacademy_learnExerciseDetail {
+  id: string;
+  title: string;
+  slug: string;
+  problemType: string | null;
+}
+
   /**
    * Khan Academy learning site: search and read courses, lessons, videos, exercises and
    * articles.
@@ -91715,6 +91754,30 @@ interface khanacademy_learnCourseDetail {
      * lesson, with titles and paths. No account needed.
      */
     getCourse(args: {path: string}): Promise<khanacademy_learnCourseDetail>;
+
+    /**
+     * Reads one lesson from its url path (from getCourse): title, description and the ordered
+     * videos, articles and exercises in it, each with kind, id, title and path. No account needed.
+     */
+    getLesson(args: {path: string}): Promise<khanacademy_learnLessonDetail>;
+
+    /**
+     * Reads one video from its /v/ url path (from getCourse or getLesson): title, description,
+     * YouTube id, duration, authors, key moments and the timed transcript. No account needed.
+     */
+    getVideo(args: {path: string}): Promise<khanacademy_learnVideoDetail>;
+
+    /**
+     * Reads one article from its /a/ url path (from getCourse or getLesson): title, description
+     * and the body as ordered markdown sections (math in LaTeX). No account needed.
+     */
+    getArticle(args: {path: string}): Promise<khanacademy_learnArticleDetail>;
+
+    /**
+     * Reads one exercise's metadata from its /e/ url path (from getCourse or getLesson): id, title
+     * and problem type. Does not return the practice questions. No account needed.
+     */
+    getExercise(args: {path: string}): Promise<khanacademy_learnExerciseDetail>;
   }
 }
 
@@ -110944,6 +111007,97 @@ interface NfaEntity {
      * for you). THROWS if BASIC lists no registrant under that id.
      */
     lookupByNfaId(nfaId: string): Promise<NfaEntity>;
+  }
+}
+
+declare namespace BowmarkProvider_nfl {
+  // ── NFL.com — the unit's own declarations, verbatim ──
+interface nflStandingRow {
+  team: string;
+  nickname: string | null;
+  slug: string;
+  url: string;
+  abbreviation: string | null;
+  conference: string;
+  division: string;
+  wins: number | null;
+  losses: number | null;
+  ties: number | null;
+  winPct: number | null;
+  pointsFor: number | null;
+  pointsAgainst: number | null;
+  home: string | null; // W - L - T
+  road: string | null;
+  divisionRecord: string | null;
+  conferenceRecord: string | null;
+  streak: string | null;
+  last5: string | null;
+}
+
+interface nflStandings {
+  conference: string | null;
+  division: string | null;
+  results: nflStandingRow[];
+}
+
+interface nflTeam {
+  team: string;
+  nickname: string | null;
+  slug: string;
+  url: string;
+  abbreviation: string | null;
+  conference: string;
+  division: string;
+}
+
+interface nflTeams {
+  results: nflTeam[];
+}
+
+interface nflNewsItem {
+  headline: string;
+  url: string;
+  slug: string;
+}
+
+interface nflNews {
+  team: string | null; // null for the league-wide feed
+  results: nflNewsItem[];
+}
+
+interface nflFilter {
+  conference?: "AFC" | "NFC";
+  division?: "EAST" | "NORTH" | "SOUTH" | "WEST";
+}
+
+interface nflNewsArgs {
+  team?: string;
+}
+
+  /**
+   * NFL.com: the current division standings (record, points, streak), the 32 teams with their
+   * slugs, and the latest league or per-team news headlines.
+   */
+  interface Unit {
+    /**
+     * Reads NFL.com's current standings: every team's wins, losses, ties, win pct, points
+     * for/against, home/road/division/conference records, streak and last 5, grouped by conference
+     * and division. Optional conference (AFC, NFC) and division (EAST, NORTH, SOUTH, WEST)
+     * filters. No account needed.
+     */
+    getStandings(args: nflFilter): Promise<nflStandings>;
+
+    /**
+     * Lists the 32 NFL teams with name, nickname, abbreviation, conference, division, NFL.com team
+     * slug and url. The slug feeds listNews. No account needed.
+     */
+    listTeams(args: nflFilter): Promise<nflTeams>;
+
+    /**
+     * Lists the latest NFL.com news headlines with article urls, league-wide or for one team (team
+     * slug from listTeams). No account needed.
+     */
+    listNews(args: nflNewsArgs): Promise<nflNews>;
   }
 }
 
@@ -654431,6 +654585,7 @@ interface BowmarkProviders {
   newsweek: BowmarkProvider_newsweek.Unit;
   newyorkpost: BowmarkProvider_newyorkpost.Unit;
   nfa_futures_org: BowmarkProvider_nfa_futures_org.Unit;
+  nfl: BowmarkProvider_nfl.Unit;
   nhc: BowmarkProvider_nhc.Unit;
   nicholashumphreys: BowmarkProvider_nicholashumphreys.Unit;
   nike: BowmarkProvider_nike.Unit;

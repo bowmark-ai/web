@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 6030f41f26ff532ae2fdabe3bce72504b98ed76c517cd4f26ba75c727b6ecba8
-# 104 capabilities, 1200 providers, 7523 typed functions, 20 refused.
+# Manifest version: 13192900841706437cbf801a0c3c16ee70e5de149638ec482291e5e7d0d37c37
+# 104 capabilities, 1201 providers, 7530 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -60400,6 +60400,66 @@ class Prv_khanacademy_learn_khanacademy_learnContent_Out(TypedDict):
     title: str
     path: str | None
 
+class Prv_khanacademy_learn_getLesson_args_In(TypedDict):
+    path: str
+
+class Prv_khanacademy_learn_khanacademy_learnLessonDetail_Out(TypedDict):
+    id: str
+    title: str
+    slug: str
+    path: str
+    description: str | None
+    contents: list[Prv_khanacademy_learn_khanacademy_learnContent_Out]
+
+class Prv_khanacademy_learn_getVideo_args_In(TypedDict):
+    path: str
+
+class Prv_khanacademy_learn_khanacademy_learnVideoDetail_Out(TypedDict):
+    id: str
+    title: str
+    slug: str
+    path: str
+    description: str | None
+    youtubeId: str | None
+    durationSeconds: float | None
+    authors: list[str]
+    license: str | None
+    mp4Url: str | None
+    keyMoments: list[Prv_khanacademy_learn_khanacademy_learnVideoDetail_Out_keyMoments_item_Out]
+    transcript: list[Prv_khanacademy_learn_khanacademy_learnVideoDetail_Out_transcript_item_Out]
+
+class Prv_khanacademy_learn_khanacademy_learnVideoDetail_Out_keyMoments_item_Out(TypedDict):
+    label: str
+    startSeconds: float
+    endSeconds: float
+
+class Prv_khanacademy_learn_khanacademy_learnVideoDetail_Out_transcript_item_Out(TypedDict):
+    startMs: float
+    endMs: float
+    text: str
+
+class Prv_khanacademy_learn_getArticle_args_In(TypedDict):
+    path: str
+
+class Prv_khanacademy_learn_khanacademy_learnArticleDetail_Out(TypedDict):
+    id: str
+    title: str
+    slug: str
+    description: str | None
+    sections: list[Prv_khanacademy_learn_khanacademy_learnArticleDetail_Out_sections_item_Out]
+
+class Prv_khanacademy_learn_khanacademy_learnArticleDetail_Out_sections_item_Out(TypedDict):
+    markdown: str
+
+class Prv_khanacademy_learn_getExercise_args_In(TypedDict):
+    path: str
+
+class Prv_khanacademy_learn_khanacademy_learnExerciseDetail_Out(TypedDict):
+    id: str
+    title: str
+    slug: str
+    problemType: str | None
+
 class Prv_kick_KickSearchArgs_In(TypedDict):
     query: str
 
@@ -72835,6 +72895,60 @@ class Prv_nfa_futures_org_NfaEntity_Out(TypedDict):
     hasRegulatoryActions: bool
     entityToken: str
     profileUrl: str
+
+class Prv_nfl_nflFilter_In(TypedDict):
+    conference: NotRequired[Literal["AFC"] | Literal["NFC"]]
+    division: NotRequired[Literal["EAST"] | Literal["NORTH"] | Literal["SOUTH"] | Literal["WEST"]]
+
+class Prv_nfl_nflStandings_Out(TypedDict):
+    conference: str | None
+    division: str | None
+    results: list[Prv_nfl_nflStandingRow_Out]
+
+class Prv_nfl_nflStandingRow_Out(TypedDict):
+    team: str
+    nickname: str | None
+    slug: str
+    url: str
+    abbreviation: str | None
+    conference: str
+    division: str
+    wins: float | None
+    losses: float | None
+    ties: float | None
+    winPct: float | None
+    pointsFor: float | None
+    pointsAgainst: float | None
+    home: str | None
+    road: str | None
+    divisionRecord: str | None
+    conferenceRecord: str | None
+    streak: str | None
+    last5: str | None
+
+class Prv_nfl_nflTeams_Out(TypedDict):
+    results: list[Prv_nfl_nflTeam_Out]
+
+class Prv_nfl_nflTeam_Out(TypedDict):
+    team: str
+    nickname: str | None
+    slug: str
+    url: str
+    abbreviation: str | None
+    conference: str
+    division: str
+
+class Prv_nfl_nflNewsArgs_In(TypedDict):
+    team: NotRequired[str]
+
+class Prv_nfl_nflNews_Out(TypedDict):
+    team: str | None
+    results: list[Prv_nfl_nflNewsItem_Out]
+
+class Prv_nfl_nflNewsItem_Out(TypedDict):
+    headline: str
+    url: str
+    slug: str
 
 class Prv_nhc_listCurrentStorms_args_In(TypedDict):
     basin: NotRequired[Literal["AL"] | Literal["EP"] | Literal["CP"]]
@@ -149355,6 +149469,28 @@ class Prv_khanacademy_learn(Protocol):
         exercises in each lesson, with titles and paths. No account needed.
         """
 
+    async def getLesson(self, args: Prv_khanacademy_learn_getLesson_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnLessonDetail_Out:
+        """Reads one lesson from its url path (from getCourse): title, description and the ordered
+        videos, articles and exercises in it, each with kind, id, title and path. No account
+        needed.
+        """
+
+    async def getVideo(self, args: Prv_khanacademy_learn_getVideo_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnVideoDetail_Out:
+        """Reads one video from its /v/ url path (from getCourse or getLesson): title, description,
+        YouTube id, duration, authors, key moments and the timed transcript. No account needed.
+        """
+
+    async def getArticle(self, args: Prv_khanacademy_learn_getArticle_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnArticleDetail_Out:
+        """Reads one article from its /a/ url path (from getCourse or getLesson): title,
+        description and the body as ordered markdown sections (math in LaTeX). No account
+        needed.
+        """
+
+    async def getExercise(self, args: Prv_khanacademy_learn_getExercise_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnExerciseDetail_Out:
+        """Reads one exercise's metadata from its /e/ url path (from getCourse or getLesson): id,
+        title and problem type. Does not return the practice questions. No account needed.
+        """
+
 class Prv_kick(Protocol):
     """Kick, the live-streaming site — channels, categories, VODs and clips."""
 
@@ -155800,6 +155936,28 @@ class Prv_nfa_futures_org(Protocol):
         """One firm or individual's current NFA membership status and registration types, by NFA ID
         (e.g. "0229152"), or by pasting a BasicNet profile URL (its "nfaid" query parameter is
         read for you). THROWS if BASIC lists no registrant under that id.
+        """
+
+class Prv_nfl(Protocol):
+    """NFL.com: the current division standings (record, points, streak), the 32 teams with
+    their slugs, and the latest league or per-team news headlines.
+    """
+
+    async def getStandings(self, args: Prv_nfl_nflFilter_In, /) -> Prv_nfl_nflStandings_Out:
+        """Reads NFL.com's current standings: every team's wins, losses, ties, win pct, points
+        for/against, home/road/division/conference records, streak and last 5, grouped by
+        conference and division. Optional conference (AFC, NFC) and division (EAST, NORTH,
+        SOUTH, WEST) filters. No account needed.
+        """
+
+    async def listTeams(self, args: Prv_nfl_nflFilter_In, /) -> Prv_nfl_nflTeams_Out:
+        """Lists the 32 NFL teams with name, nickname, abbreviation, conference, division, NFL.com
+        team slug and url. The slug feeds listNews. No account needed.
+        """
+
+    async def listNews(self, args: Prv_nfl_nflNewsArgs_In, /) -> Prv_nfl_nflNews_Out:
+        """Lists the latest NFL.com news headlines with article urls, league-wide or for one team
+        (team slug from listTeams). No account needed.
         """
 
 class Prv_nhc(Protocol):
@@ -178670,6 +178828,7 @@ class BowmarkProviders(Protocol):
     newsweek: Prv_newsweek
     newyorkpost: Prv_newyorkpost
     nfa_futures_org: Prv_nfa_futures_org
+    nfl: Prv_nfl
     nhc: Prv_nhc
     nicholashumphreys: Prv_nicholashumphreys
     nike: Prv_nike

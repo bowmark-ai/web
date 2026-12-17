@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 6030f41f26ff532ae2fdabe3bce72504b98ed76c517cd4f26ba75c727b6ecba8
-// 7523 checked, 20 unchecked.
+// Manifest version: 13192900841706437cbf801a0c3c16ee70e5de149638ec482291e5e7d0d37c37
+// 7530 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "6030f41f26ff532ae2fdabe3bce72504b98ed76c517cd4f26ba75c727b6ecba8",
+  "version": "13192900841706437cbf801a0c3c16ee70e5de149638ec482291e5e7d0d37c37",
   "units": {
     "address_validation": {
       "defs": {
@@ -130352,12 +130352,88 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "getLesson": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "path",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getVideo": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "path",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "path",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getExercise": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "path",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchContent": "4a27d0273dc27182",
-        "listSubjects": "79027f9c8850a7e5",
-        "getCourse": "9426814fd34de192"
+        "searchContent": "c3aa6e3dfe310f36",
+        "listSubjects": "7d0d37ad53ecfef3",
+        "getCourse": "37cff1834c75115e",
+        "getLesson": "0f0dc1bad2fe649c",
+        "getVideo": "5f1fa9b925eb1c68",
+        "getArticle": "a6d354f23053053e",
+        "getExercise": "5e2d6564c928e283"
       }
     },
     "providers.kick": {
@@ -160096,6 +160172,106 @@ export const VALIDATORS: ValidatorTable = {
         "searchFirms": "56e9f266511ba109",
         "searchIndividuals": "56e9f266511ba109",
         "lookupByNfaId": "b424a499adaca85b"
+      }
+    },
+    "providers.nfl": {
+      "defs": {
+        "nflFilter": {
+          "k": "object",
+          "props": [
+            {
+              "name": "conference",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "AFC"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "NFC"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "division",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "EAST"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "NORTH"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "SOUTH"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "WEST"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
+        "nflNewsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "team",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getStandings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "nflFilter"
+            },
+            "optional": false
+          }
+        ],
+        "listTeams": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "nflFilter"
+            },
+            "optional": false
+          }
+        ],
+        "listNews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "nflNewsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getStandings": "177c515590d088b9",
+        "listTeams": "0f356a95151eb417",
+        "listNews": "35363795d46dfb36"
       }
     },
     "providers.nhc": {

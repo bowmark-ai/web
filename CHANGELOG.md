@@ -7,6 +7,171 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.114.0 (2026-12-17)
+
+**Websites**
+
+- +100 websites, +1,338 functions, -37 websites, -85 functions. 167,951 websites and 1,761,364 functions in all.
+
+Added:
+
+- 47 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - armadasnow.com
+  - banaanieyewear.fi
+  - bigelowchemists.com
+  - brunobett.de
+  - burga.lt
+  - c2cfabrication.com
+  - caribbeangardenseed.com
+  - casebob.com
+  - cherryaffairs.com
+  - danton.com
+  - darntough.com.tw
+  - dedoles.cz
+  - dipyourcar.com
+  - discmania.net
+  - easylounge.com
+  - eclipsestores.com
+  - elirena.com
+  - embelleze.com
+  - emotiva.com
+  - escada.com
+  - faunusplant.ro
+  - feld-schmiede.com
+  - gebrueder-goetz.de
+  - gelatindigital.com
+  - heritagebooks.com
+  - holabirdsports.com
+  - hue.com
+  - locksupplyco.com
+  - matrixwarehouse.co.za
+  - minilegendy.pl
+  - mlperformance.co.uk
+  - myfitness.in
+  - patternbeauty.com
+  - pieces-et-monnaies.com
+  - primal-storm.com
+  - relojesw.com
+  - ricebyrice.com
+  - sexymenunderwear.com
+  - shopamua.com
+  - stylesock.com
+  - tealish.com
+  - uscargocontrol.com
+  - viacondotti.store
+  - wellington-of-bilmore.de
+  - wellwithlife.com
+  - whoopea.com
+  - zenbivy.com
+- 36 websites, functions not listed yet:
+  - amboss.space
+  - atom-airsoft.fi
+  - bstore.eu
+  - capichecaps.com
+  - carl-auer.de
+  - casablancabridal.com
+  - chocolats-pralus.com
+  - cooemyprm.com
+  - cortel.cloud
+  - depozitfilament.ro
+  - dieuxskin.com
+  - drinkechelon.com
+  - dynagem.co.uk
+  - enni.com.au
+  - escapehunt.com
+  - eurofides.com
+  - findkeep.love
+  - grateful-fred.com
+  - lab65.fr
+  - lookintheattic.com
+  - materialkitchen.com
+  - modernmulher.com.br
+  - nakedpress.co
+  - nzeel.com
+  - onesiesdownunder.com
+  - pablosky.com
+  - peak-blue.com
+  - realitymix.cz
+  - revsinstitute.org
+  - shoprsa.com
+  - srmu.ac.in
+  - stackedstore.com
+  - techcrazy.co.nz
+  - theburntpeanut.store
+  - tmvm.pt
+  - travelbags.de
+- 8 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - 1861.ca
+  - anothercotton.com
+  - contescarpemoda.it
+  - dookan.com
+  - gamersguildaz.com
+  - randrcountry.com
+  - skinelite.com
+  - soccerpost.com
+- 3 websites, each with `get_cart`, `get_free_shipping_promotions`, `get_payment_methods`, `get_promotions`, `get_shipping_methods`, `order_tracking`, `search_products`, `update_cart`:
+  - classexpress.com.ar
+  - corrabarato.com.br
+  - delightstore.com.br
+- 2 websites, each with `search_shop_policies_and_faqs`:
+  - relinkonline.com
+  - trotters.co.uk
+- voceconstroi.com.br: `add_products_to_cart`, `get_cart`, `remove_products_from_cart`, `search_product_attributes`, `search_products`
+- myanimelist.net: `getAnime`, `getTopAnime`, `listSeasonAnime`, `searchAnime`
+- nfl.com: `getStandings`, `listNews`, `listTeams`
+- bigoqf.com: `testcheckoutmcp20250101`
+
+Changed:
+
+- khanacademy.org: added `getArticle`, `getExercise`, `getLesson`, `getVideo`
+- bonobos.com: removed `search_shop_policies_and_faqs`
+
+Removed:
+
+- 26 websites, functions not listed yet:
+  - albertonardoni.com
+  - bistromd.com
+  - brandbags.gr
+  - chowhoundpetsupplies.com
+  - coindesfilles.fr
+  - dankosmayer.com
+  - disneylandparis.com
+  - erayakpower.com
+  - evohair.com
+  - goghx.top
+  - kavee.com
+  - lapepa.com.co
+  - laperlerie22.com
+  - lojametavila.com.br
+  - merchantofwine.com
+  - militarykart.com
+  - necoa.blue
+  - nevawireless.com
+  - primarycaresupplies.co.uk
+  - shop-t1-eu.gg
+  - thetaxidermystore.com
+  - thewoolart.com
+  - thompsontee.com
+  - tooubuy.com
+  - trysaphire.com
+  - vapevilla.in
+- 3 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - eastfork.com
+  - limolin.com
+  - strange-ways.com
+- 3 websites, each with `search_shop_policies_and_faqs`:
+  - karhu.com
+  - nestig.com
+  - wildbird.co
+- 2 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - artzmiami.com
+  - fitpremium.store
+- spartoo.cz: `get_product`, `list_filters`, `search_products`
+- nahoko.si: `search`
+- mygeoli.com: `testcheckoutmcp20250101`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.113.0 (2026-12-17)
 
 **Websites**
