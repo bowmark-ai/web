@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,711 sites, generated 2026-12-16.
+# Every website Bowmark covers: 167,720 sites, generated 2026-12-16.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -67514,6 +67514,7 @@ cosmicsquares.com	Cosmicsquares	4
 cosmicveda.myshopify.com	Cosmic-way	8
 cosmique.uk	Cosmique Beauty LTD	6
 cosmix.global	COSMIX Global	6
+cosmix.in	cosmix.in	1
 cosmo-nail-beauty-supply.myshopify.com	Cosmo Nail & Beauty Supply	10
 cosmo-sheldrake.myshopify.com	Cosmo Sheldrake	10
 cosmo.pk	Cosmo	6
@@ -71577,6 +71578,7 @@ derivoptions.com	DTrader Store	6
 derlook.co.nz	DERLOOK	6
 derma-organics-by-cfbp.myshopify.com	Derma Organics	10
 derma.pk	Derma.pk	24
+dermablend.com	dermablend.com	14
 dermacademy-llc.myshopify.com	DERMACADEMY LLC	10
 dermacare.co.ke	Dermacare Beauty Clinic	6
 dermacarehub.com	DermaCareHub	6
@@ -77668,7 +77670,7 @@ englishcaligenetics.co.uk	EnglishCaliGenetics.co.uk	10
 englishelm.com	English Elm	22
 englishnorman.myshopify.com	English Norman	10
 englishporcelainonline.com	English Porcelain Online	6
-englishshoesonline.com	English Shoes	22
+englishshoesonline.com	English Shoes	9
 englishteastore.com	English Tea Store	22
 englishwooks.com	englishwooks	6
 engrace-japan.myshopify.com	engrace	10
@@ -90549,6 +90551,7 @@ hatfarm.myshopify.com	甲西陸運株式会社	10
 hatherleigh-press.myshopify.com	Hatherleigh Press	10
 hatihatipro.myshopify.com	HATIHATI PRODUCTS	10
 hatikvaproject.myshopify.com	My Store	10
+hatjecantz.com	hatjecantz.com	14
 hatjecantz.de	hatjecantz.de	14
 hatkay.com	hatkay.com	14
 hatley.com	hatley.com	16
@@ -91293,7 +91296,7 @@ hellomerch.com	Hello Merch	22
 hellomini.de	hellomini	22
 hellomockingbird.com	Mockingbird	22
 hellomydeer.myshopify.com	hellomydeer	10
-hellonancy.com	Hello Nancy	22
+hellonancy.com	Hello Nancy	9
 helloneighborgame.com	helloneighborgame.com	10
 hellookinawaasia.myshopify.com	你好沖繩 Hello Okinawa	10
 hellooptions.myshopify.com	Hello Options	10
@@ -111712,7 +111715,7 @@ mbiker.vn	Mbiker	4
 mbird.com	Mbird	4
 mbk12-furniture.myshopify.com	MBK12 - Design Furniture	10
 mbkcltmeck.myshopify.com	MBK CLT	10
-mblock.cc	mBlock	22
+mblock.cc	mBlock	9
 mbm-moebel.de	Mbm-moebel	4
 mbm.com.na	Mannies Bike Mecca	6
 mbm4life.myshopify.com	MANBOY MAFIA	10
@@ -121245,6 +121248,7 @@ nvgallery.com	NV Gallery	26
 nvhphunu.vn	Nvhphunu	4
 nvisioncenters.com	NVISION Eye Centers	3
 nvistech.com	Nvis	6
+nvltylondon.com	nvltylondon.com	14
 nvltys.myshopify.com	NVLTYS	10
 nvmos.com	nvmos.com	14
 nvnmchain.io	nvnmchain.io	23
@@ -135560,6 +135564,7 @@ rowve.com	rowve.com	14
 roxanafrontini.myshopify.com	ROXANA FRONTINI ®	10
 roxanneassoulin.com	Roxanne Assoulin	24
 roxian-theatre.myshopify.com	Roxian Theatre	10
+roxiecosmetics.co.uk	roxiecosmetics.co.uk	14
 roxontool.com	ROXON	22
 roxsen.com	Roxsen.com	10
 roxy-lentz-jewelry.myshopify.com	Roxy Lentz Jewelry	10
@@ -137255,7 +137260,7 @@ sangredefruta.myshopify.com	Sangre De Fruta	10
 sangria-gratuite.myshopify.com	Sangria Gratuite	10
 sangshenas.com	Sangshenas	4
 sani-kneitinger-art.myshopify.com	Sani Kneitinger Art	10
-sani-tec.ca	sani-tec.ca	1
+sani-tec.ca	sani-tec.ca	14
 sanibel-captiva.myshopify.com	Sanibel-captiva	10
 sanibelcaptivabeachresorts.com	Sanibel Captiva Beach Resorts	6
 saniderm-tattoo-aftercare.myshopify.com	Saniderm Tattoo Aftercare	10
@@ -138907,6 +138912,7 @@ selling-to-strangers.myshopify.com	Selling to Strangers	10
 sellingrise.myshopify.com	sellingrise	8
 sellmer-adventskalender.myshopify.com	Sellmer Adventskalender	10
 sellmycode.org	Sellmycode	4
+sellmystuff.shop	sellmystuff.shop	14
 sellmystuffcanadamontreal.myshopify.com	sellmystuffcanadamontreal	10
 sellrapido.com	Sellrapido	4
 sellunitycode.com	SellUnityCode	6
@@ -153965,6 +153971,7 @@ thevrepublic.com	THE V REPUBLIC	22
 thewagyufactory.com.au	The Wagyu Factory	6
 thewaldockway.com	The Waldock Way	6
 thewalkingcompany.com	thewalkingcompany.com	14
+thewalletstore.in	thewalletstore.in	14
 thewallstreetschool.com	thewallstreetschool.com	2
 thewanderfulwayfarer.com	The Wanderful Wayfarer	6
 thewarehouseonline.co.uk	The Warehouse Online	6
@@ -167666,6 +167673,8 @@ zwc-online-store.myshopify.com	ZWC Online Store	8
 zweigedeko.de	Zweigedeko	4
 zweiggroup.myshopify.com	Zweig Group	10
 zweimode.de	zweimode.de	14
+zwende.com	zwende.com	16
+zwende.in	zwende.in	16
 zwg59e-sa.myshopify.com	Officine Smartphone	10
 zwijsen.nl	Zwijsen	4
 zwillingsherz.com	Zwillingsherz GmbH	9

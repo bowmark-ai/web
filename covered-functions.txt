@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,711 sites, generated 2026-12-16.
+# Every website Bowmark covers and the functions it has: 167,720 sites, generated 2026-12-16.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -70531,6 +70531,7 @@ cosmicsquares.com	05a9bb9e
 cosmicveda.myshopify.com	61e64875
 cosmique.uk	bb34c1bd
 cosmix.global	bb34c1bd
+cosmix.in	4479a458
 cosmo-nail-beauty-supply.myshopify.com	a9af6443
 cosmo-sheldrake.myshopify.com	a9af6443
 cosmo.pk	bb34c1bd
@@ -74594,6 +74595,7 @@ derivoptions.com	bb34c1bd
 derlook.co.nz	bb34c1bd
 derma-organics-by-cfbp.myshopify.com	a9af6443
 derma.pk	b1550f0a
+dermablend.com	da39a3ee
 dermacademy-llc.myshopify.com	a9af6443
 dermacare.co.ke	bb34c1bd
 dermacarehub.com	bb34c1bd
@@ -93566,6 +93568,7 @@ hatfarm.myshopify.com	a9af6443
 hatherleigh-press.myshopify.com	a9af6443
 hatihatipro.myshopify.com	a9af6443
 hatikvaproject.myshopify.com	a9af6443
+hatjecantz.com	4479a458
 hatjecantz.de	8b50d914
 hatkay.com	da39a3ee
 hatley.com	37007769
@@ -124262,6 +124265,7 @@ nvgallery.com	53bf5172
 nvhphunu.vn	05a9bb9e
 nvisioncenters.com	4653a0a1
 nvistech.com	bb34c1bd
+nvltylondon.com	da39a3ee
 nvltys.myshopify.com	a9af6443
 nvmos.com	4479a458
 nvnmchain.io	da39a3ee
@@ -138577,6 +138581,7 @@ rowve.com	4479a458
 roxanafrontini.myshopify.com	a9af6443
 roxanneassoulin.com	e7b8b954
 roxian-theatre.myshopify.com	a9af6443
+roxiecosmetics.co.uk	da39a3ee
 roxontool.com	a7746365
 roxsen.com	a9af6443
 roxy-lentz-jewelry.myshopify.com	a9af6443
@@ -141924,6 +141929,7 @@ selling-to-strangers.myshopify.com	a9af6443
 sellingrise.myshopify.com	61e64875
 sellmer-adventskalender.myshopify.com	a9af6443
 sellmycode.org	05a9bb9e
+sellmystuff.shop	4479a458
 sellmystuffcanadamontreal.myshopify.com	a9af6443
 sellrapido.com	05a9bb9e
 sellunitycode.com	bb34c1bd
@@ -156982,6 +156988,7 @@ thevrepublic.com	61e64875
 thewagyufactory.com.au	bb34c1bd
 thewaldockway.com	bb34c1bd
 thewalkingcompany.com	8b50d914
+thewalletstore.in	4479a458
 thewallstreetschool.com	da39a3ee
 thewanderfulwayfarer.com	bb34c1bd
 thewarehouseonline.co.uk	bb34c1bd
@@ -170683,6 +170690,8 @@ zwc-online-store.myshopify.com	61e64875
 zweigedeko.de	05a9bb9e
 zweiggroup.myshopify.com	a9af6443
 zweimode.de	da39a3ee
+zwende.com	da39a3ee
+zwende.in	da39a3ee
 zwg59e-sa.myshopify.com	a9af6443
 zwijsen.nl	05a9bb9e
 zwillingsherz.com	a7746365
