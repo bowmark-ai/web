@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 92ac4b260f1e5f3357b57c6465198416b534a374ee3b4c4ef62ce9de647adc6b
-# 104 capabilities, 1196 providers, 7502 typed functions, 20 refused.
+# Manifest version: 282bc381ce1997e636acf16fad65a48dab1f352824a66f7e4cbd08ee4d3c7260
+# 104 capabilities, 1196 providers, 7504 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -33444,6 +33444,15 @@ class Prv_disney_DisneyTicketPrice_Out_child_u0_Out(TypedDict):
     subtotal: float
     tax: float
     total: float
+
+class Prv_disney_plus_DisneyPlusRow_Out(TypedDict):
+    items: list[Prv_disney_plus_DisneyPlusRow_Out_items_item_Out]
+    total: float
+
+class Prv_disney_plus_DisneyPlusRow_Out_items_item_Out(TypedDict):
+    id: str
+    title: str | None
+    type: str | None
 
 class Prv_disney_plus_DisneyPlusWatchlistArgs_In(TypedDict):
     id: str
@@ -136089,6 +136098,16 @@ class Prv_disney_plus(Protocol):
     episodes, plans and prices, the Top 10 and editorial articles; the caller's own
     watchlist, profiles and account once signed in. Declared, not yet built.
     """
+
+    async def getWatchlist(self, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusRow_Out:
+        """Reads the signed-in caller's own Disney+ watchlist: each title's id and name. Needs the
+        caller signed in.
+        """
+
+    async def getContinueWatching(self, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusRow_Out:
+        """Reads the signed-in caller's Continue Watching row: each title's id and name. Needs the
+        caller signed in.
+        """
 
     async def addToWatchlist(self, args: Prv_disney_plus_DisneyPlusWatchlistArgs_In, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusWatchlistResult_Out:
         """Adds a series or movie to the signed-in caller's own Disney+ watchlist by its id. Needs

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 92ac4b260f1e5f3357b57c6465198416b534a374ee3b4c4ef62ce9de647adc6b
-// 7502 checked, 20 unchecked.
+// Manifest version: 282bc381ce1997e636acf16fad65a48dab1f352824a66f7e4cbd08ee4d3c7260
+// 7504 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "92ac4b260f1e5f3357b57c6465198416b534a374ee3b4c4ef62ce9de647adc6b",
+  "version": "282bc381ce1997e636acf16fad65a48dab1f352824a66f7e4cbd08ee4d3c7260",
   "units": {
     "address_validation": {
       "defs": {
@@ -69928,6 +69928,48 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getWatchlist": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getContinueWatching": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "addToWatchlist": [
           {
             "name": "args",
@@ -70144,17 +70186,19 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "addToWatchlist": "672d748ae6b1482f",
-        "removeFromWatchlist": "672d748ae6b1482f",
-        "getArticle": "52bb31aeacd375f4",
-        "listArticles": "515442339d931bf3",
-        "getPlans": "5d11d711a513f1e7",
-        "getEpisodes": "5a65e4d306071109",
-        "getNewThisMonth": "8ace233ee6bad896",
-        "listCatalog": "1598c03ff8bf9e8a",
-        "getTop10": "9814f7e68b12f1e1",
-        "getTitle": "70e78f1d4e92f700",
-        "searchTitles": "feb3ddd7b0b1d49d"
+        "getWatchlist": "cdcda53335b0f6b0",
+        "getContinueWatching": "cdcda53335b0f6b0",
+        "addToWatchlist": "7aa69ebc1e5e211e",
+        "removeFromWatchlist": "7aa69ebc1e5e211e",
+        "getArticle": "13371523744201e4",
+        "listArticles": "3197a8f939149607",
+        "getPlans": "3b3cc1d09d5571e8",
+        "getEpisodes": "62162da3dafa5631",
+        "getNewThisMonth": "d99345330d3cd29f",
+        "listCatalog": "2f7645b771d60a6c",
+        "getTop10": "32380012075382ea",
+        "getTitle": "2c63ee398ec0694e",
+        "searchTitles": "2d6e08720be04367"
       }
     },
     "providers.dmv_virginia_gov": {

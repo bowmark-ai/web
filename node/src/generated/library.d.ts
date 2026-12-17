@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 92ac4b260f1e5f3357b57c6465198416b534a374ee3b4c4ef62ce9de647adc6b
-// 104 capabilities, 1196 providers, 7530 typed functions, 20 refused.
+// Manifest version: 282bc381ce1997e636acf16fad65a48dab1f352824a66f7e4cbd08ee4d3c7260
+// 104 capabilities, 1196 providers, 7532 typed functions, 20 refused.
 // 153,055 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -51720,12 +51720,29 @@ interface DisneyPlusWatchlistResult {
   onWatchlist: boolean;
 }
 
+interface DisneyPlusRow {
+  items: { id: string; title: string | null; type: string | null }[];
+  total: number;
+}
+
   /**
    * Disney+ streaming: search the catalog, read a series or movie and its seasons and episodes,
    * plans and prices, the Top 10 and editorial articles; the caller's own watchlist, profiles
    * and account once signed in. Declared, not yet built.
    */
   interface Unit {
+    /**
+     * Reads the signed-in caller's own Disney+ watchlist: each title's id and name. Needs the
+     * caller signed in.
+     */
+    getWatchlist(opts?: ConnectionOption): Promise<DisneyPlusRow>;
+
+    /**
+     * Reads the signed-in caller's Continue Watching row: each title's id and name. Needs the
+     * caller signed in.
+     */
+    getContinueWatching(opts?: ConnectionOption): Promise<DisneyPlusRow>;
+
     /**
      * Adds a series or movie to the signed-in caller's own Disney+ watchlist by its id. Needs the
      * caller signed in.
