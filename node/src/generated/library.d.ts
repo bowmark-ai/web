@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 2f23ec8ee9c016824513364a7563b9d2b74a3071fb79a5de6ebfb0f573cded31
-// 104 capabilities, 1201 providers, 7559 typed functions, 20 refused.
+// Manifest version: 96fc32b81c06cf679bb06c903b45cd4d6fc8945ae46541d5b99607693cd700fc
+// 104 capabilities, 1201 providers, 7562 typed functions, 20 refused.
 // 154,542 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -43050,6 +43050,13 @@ interface CostcoSignedInOrderPage {
   nextCursor: string | null;
 }
 
+interface CostcoMembership {
+  tier: string;
+  memberNumberEnding: string | null;
+  renewalDate: string | null;
+  digitalCardActive: boolean | null;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -43064,6 +43071,12 @@ interface ListCoverage {
    * face value and price.
    */
   interface Unit {
+    /**
+     * The signed-in member's Costco membership: tier, card number ending, renewal date, and
+     * whether the digital membership card is active.
+     */
+    getMembership(opts?: ConnectionOption): Promise<CostcoMembership>;
+
     /**
      * The signed-in member's own Costco.com orders, newest first — order number, date placed,
      * status, total and the order's page. Pass back nextCursor for older orders.
@@ -65339,6 +65352,24 @@ interface fordVehicleRecalls {
   warnings: string[];
 }
 
+interface fordModelDetails {
+  nameplate: string;
+  name: string;
+  modelYear: string | null;
+  pageUrl: string;
+  buildAndPriceUrl: string | null;
+  trims: fordModelTrim[];
+  faq: { question: string; answer: string }[];
+}
+
+interface fordModelTrim {
+  position: number;
+  name: string;
+  imageUrl: string | null;
+  highlights: Record<string, string[]>;
+  specs: Record<string, string[]>;
+}
+
 interface fordColorList {
   nameplate: string;
   postalCode: string;
@@ -65409,6 +65440,16 @@ interface ListCoverage {
      * nameplate.
      */
     getOffers(args: {nameplate: string, postalCode: string, year?: number}): Promise<fordOffers>;
+
+    /**
+     * Reads one Ford model's showroom page: the model year, every trim with its feature highlights
+     * (exterior, interior, technology) and its vehicle specs (engine, drive type, ground
+     * clearance, seating, cargo volume, towing, wheels), Ford's trim photography, the page's FAQ
+     * and the Build & Price link. Takes `nameplate`, the slug `listNameplates` returns; only slugs
+     * whose page path has been measured are mapped (currently explorer) and any other says so. The
+     * page carries no prices: for a price use `searchInventory`, `getVehicle` or `getOffers`.
+     */
+    getModelDetails(args: {nameplate: string}): Promise<fordModelDetails>;
 
     /**
      * Lists the exterior paint options available for one Ford model near a five-digit US ZIP, each
@@ -106320,6 +106361,8 @@ interface MlbProspect {
   url: string | null;
 }
 
+type mlbEntitlement = Record<string, string | number | boolean | null>;
+
   /**
    * MLB.com (Major League Baseball): schedules, scores, box scores, play-by-play, standings,
    * teams, rosters, player stats and leaders, transactions, the draft, awards, prospects, news,
@@ -106583,6 +106626,13 @@ interface MlbProspect {
      * ids. An authFunction: the caller signs in; signed out MLB's profile API answers 401.
      */
     listFavorites(opts?: ConnectionOption): Promise<{ favoriteTeamId: number | null; followedTeamIds: number[]; favoritePlayerIds: number[] }>;
+
+    /**
+     * Lists the signed-in caller's MLB entitlements (MLB.TV, MLB.TV Single Team, MLB Audio),
+     * returned raw. An authFunction: the caller signs in; signed out the entitlement service
+     * answers 401.
+     */
+    getSubscriptions(opts?: ConnectionOption): Promise<mlbEntitlement[]>;
 
     /**
      * Lists the MLB and team newsletters the signed-in caller is opted in to, returned raw. An
@@ -179645,7 +179695,12 @@ interface ShopifyProduct {
    * the picker's HTML draws no stock, so the variant list it embeds answered by the theme's own
    * rule; "product_door" — no picker was read, every picker is null, and `available` is all
    * there is. */
-  stockSource?: "picker_section" | "picker_variant_data" | "product_door";
+  stockSource?:
+    | "picker_section"
+    | "picker_variant_data"
+    | "picker_selection"
+    | "page_not_sellable"
+    | "product_door";
   /** One sentence on how stockSource was reached. Present with stockSource. */
   stockDetail?: string;
   /** getProduct with { stock: "picker" } only, and only when the picker could not be
@@ -179835,8 +179890,12 @@ interface ShopifyCart {
      * answer, and on some stores the picker a shopper sees disagrees with it. Off by default for
      * the same reason — it costs the product page. A picker whose HTML draws no stock is answered
      * from the variant list it embeds for its own script (stockSource "picker_variant_data"); a
-     * theme that draws its stock only by script, or embeds no list, answers stockSource
-     * "product_door" with the reason in warnings.
+     * ONE-option picker (sizes only) whose HTML draws no stock is answered the way the shopper
+     * learns it on picking a size, stockSource "picker_selection", only when the page's own buy
+     * control and the product door agree with that list; a page whose picker reads no size group
+     * and that draws no size control, no buy button and no cart form for the product answers every
+     * size not sellable, stockSource "page_not_sellable"; a theme that draws its stock only by
+     * script, or embeds no list, answers stockSource "product_door" with the reason in warnings.
      */
     getProduct(handle: string, opts?: { country?: string; stock?: "picker" }): Promise<ShopifyProduct>;
 
@@ -180164,7 +180223,12 @@ interface ShopifyProduct {
    * the picker's HTML draws no stock, so the variant list it embeds answered by the theme's own
    * rule; "product_door" — no picker was read, every picker is null, and `available` is all
    * there is. */
-  stockSource?: "picker_section" | "picker_variant_data" | "product_door";
+  stockSource?:
+    | "picker_section"
+    | "picker_variant_data"
+    | "picker_selection"
+    | "page_not_sellable"
+    | "product_door";
   /** One sentence on how stockSource was reached. Present with stockSource. */
   stockDetail?: string;
   /** getProduct with { stock: "picker" } only, and only when the picker could not be
@@ -180354,8 +180418,12 @@ interface ShopifyCart {
      * answer, and on some stores the picker a shopper sees disagrees with it. Off by default for
      * the same reason — it costs the product page. A picker whose HTML draws no stock is answered
      * from the variant list it embeds for its own script (stockSource "picker_variant_data"); a
-     * theme that draws its stock only by script, or embeds no list, answers stockSource
-     * "product_door" with the reason in warnings.
+     * ONE-option picker (sizes only) whose HTML draws no stock is answered the way the shopper
+     * learns it on picking a size, stockSource "picker_selection", only when the page's own buy
+     * control and the product door agree with that list; a page whose picker reads no size group
+     * and that draws no size control, no buy button and no cart form for the product answers every
+     * size not sellable, stockSource "page_not_sellable"; a theme that draws its stock only by
+     * script, or embeds no list, answers stockSource "product_door" with the reason in warnings.
      */
     getProduct(handle: string, opts?: { country?: string; stock?: "picker" }): Promise<ShopifyProduct>;
 

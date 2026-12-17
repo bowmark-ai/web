@@ -1,5 +1,5 @@
 {
-  "version": "2f23ec8ee9c016824513364a7563b9d2b74a3071fb79a5de6ebfb0f573cded31",
+  "version": "96fc32b81c06cf679bb06c903b45cd4d6fc8945ae46541d5b99607693cd700fc",
   "units": {
     "address_validation": {
       "defs": {
@@ -57257,6 +57257,27 @@
     "providers.costco": {
       "defs": {},
       "functions": {
+        "getMembership": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "listOrders": [
           {
             "name": "args",
@@ -57439,17 +57460,18 @@
         ]
       },
       "digests": {
-        "listOrders": "64f5f12e53906f10",
-        "search": "3205954daf330f96",
-        "findProducts": "6ec9aefa4e1a51e9",
-        "getProduct": "36857a2a926c2aa5",
-        "listCategories": "22787196930ea190",
-        "listGiftCards": "e8d5df67ec150e9c",
-        "findWarehouses": "ae021c050f937baf",
-        "getGasPrices": "a92a2dea8fb9bb86",
-        "getMembershipPlans": "9c59278dce2fe2ce",
-        "signup": "fc34b0716984dfb0",
-        "confirmSignup": "21be042eccbf17b4"
+        "getMembership": "e4d1bdffad94c0d0",
+        "listOrders": "f68b9c2da22764f0",
+        "search": "1712c4b86dd5b172",
+        "findProducts": "fabaa9556ea651a2",
+        "getProduct": "8c07bc79478abdba",
+        "listCategories": "7ecfeb0fb9c43282",
+        "listGiftCards": "c7e225e99277eae6",
+        "findWarehouses": "27bf8ad21437228c",
+        "getGasPrices": "7484d7d68816a7e0",
+        "getMembershipPlans": "14fd19c2bcf188e3",
+        "signup": "19d40b636920b45f",
+        "confirmSignup": "11d9e1be8ce118b0"
       }
     },
     "providers.countycourt_vic_gov_au": {
@@ -91455,6 +91477,24 @@
             "optional": false
           }
         ],
+        "getModelDetails": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "nameplate",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listColors": [
           {
             "name": "args",
@@ -91689,13 +91729,14 @@
         ]
       },
       "digests": {
-        "findDealers": "0f592e7415c445bb",
-        "listNameplates": "a49d80fe30ef96d1",
-        "getOffers": "67341a87ae638c7d",
-        "listColors": "5383989928661206",
-        "searchInventory": "2a4a646d65663f3a",
-        "getVehicle": "032615c323d8f876",
-        "getRecalls": "4f4d63022cf1cf85"
+        "findDealers": "bd7a8acc81c9d2f2",
+        "listNameplates": "c5d576da9fc7032b",
+        "getOffers": "e534bc6a96e2c631",
+        "getModelDetails": "3fbfd5f974b8487c",
+        "listColors": "82d9529086ca812f",
+        "searchInventory": "4194b0d2a5c8b51b",
+        "getVehicle": "c17208370a715d7f",
+        "getRecalls": "7bc9a1ef351029c2"
       }
     },
     "providers.formax": {
@@ -154096,6 +154137,27 @@
             "optional": true
           }
         ],
+        "getSubscriptions": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "listNewsletterSubscriptions": [
           {
             "name": "opts",
@@ -154360,54 +154422,55 @@
         ]
       },
       "digests": {
-        "read": "b80100dffbe61dd4",
-        "listTeams": "ff011a20869015de",
-        "searchPlayers": "d364edcdc95c3c7d",
-        "getSchedule": "4897c011c340fe62",
-        "getStandings": "a85f70071e33698e",
-        "getGame": "72f431d599655f1b",
-        "getBoxScore": "b032a7ad8df85796",
-        "getPlayByPlay": "aa78640daf7b6437",
-        "getPlayer": "deb1c6e2f21e1608",
-        "getPlayerStats": "67e82ce96be3ccf9",
-        "getStatLeaders": "a4324febae53e148",
-        "getRoster": "ca4f06af25d44659",
-        "listNews": "ba122432b896960e",
-        "getArticle": "d2c8fb6cb24472e2",
-        "searchContent": "83ad5b2a68a9f700",
-        "searchVideos": "bbbe1de061a6b30a",
-        "getVideo": "06f7be8956c92c1f",
-        "getPlayback": "283a8cb6b0a40dc8",
-        "getGameHighlights": "4733616354957453",
-        "getTeam": "8d37d91d3626e653",
-        "getTeamStats": "332f091969cb682d",
-        "getWinProbability": "d585117ce8ebaf7d",
-        "getPostseasonBracket": "adb973f5347a01d1",
-        "getTeamLeaders": "3ae261fa096b6a94",
-        "getPlayerGameLog": "e394b9d3e4368c9c",
-        "listPlayerStats": "c8f52c729ae722f4",
-        "listTransactions": "fbc0ff39e5e9df05",
-        "getProbablePitchers": "fd99246a9aa59930",
-        "getStartingLineups": "b83f6743a8e21637",
-        "getDraft": "d88b55a0b207d32b",
-        "getAwards": "36180f43f3dd546d",
-        "getProspectRankings": "d8523a3d39eab5b8",
-        "listGlossaryTerms": "85de2fa13cd38d97",
-        "getGlossaryTerm": "2488a6d755272ddb",
-        "getVenue": "51bbb05e314c9301",
-        "listFreeAgents": "9f15006b76950d77",
-        "getInjuryReport": "df64e872366d017b",
-        "getGameBroadcasts": "8da3c58000471a28",
-        "subscribeToNewsletter": "2714e88557689290",
-        "getAccount": "5746718d731d76e3",
-        "listFavorites": "e65e32ce67cf5703",
-        "listNewsletterSubscriptions": "5746718d731d76e3",
-        "updateProfile": "7d0fe87ab9f6d82c",
-        "addFavorite": "c057f26961c64e15",
-        "removeFavorite": "c057f26961c64e15",
-        "unsubscribeFromNewsletter": "a55a47f78fa63eac",
-        "signup": "eb04db54cb1fdd6b",
-        "confirmSignup": "a83386ce32accc93"
+        "read": "827a17cc3432472c",
+        "listTeams": "34853accea58af80",
+        "searchPlayers": "a9b5174c25eef87e",
+        "getSchedule": "6d198c6b24aad14a",
+        "getStandings": "97e2b22c17b92bcf",
+        "getGame": "19941ef298734e68",
+        "getBoxScore": "b14d6800827c0baa",
+        "getPlayByPlay": "070fb77cd372d43a",
+        "getPlayer": "b414b777f26ef844",
+        "getPlayerStats": "d81880a429a2a96c",
+        "getStatLeaders": "c7026bd353858264",
+        "getRoster": "73a979edde1b06b7",
+        "listNews": "8eb1c18bf02e58c9",
+        "getArticle": "7dadfcb0a6e92b28",
+        "searchContent": "acdd30904493286c",
+        "searchVideos": "5d01a9c902b4dcd8",
+        "getVideo": "d7d060ed99d0ab5c",
+        "getPlayback": "04e82e626fd91e9c",
+        "getGameHighlights": "6d6815d3ed6d5d25",
+        "getTeam": "c4c467f5d4cb496b",
+        "getTeamStats": "29ebc1a02a210b2e",
+        "getWinProbability": "ea3eed2ac4370921",
+        "getPostseasonBracket": "86c8e98065bb327d",
+        "getTeamLeaders": "abdcf474e1b59a71",
+        "getPlayerGameLog": "ffeb29c5ebc52473",
+        "listPlayerStats": "4d98927a228404bc",
+        "listTransactions": "1c8305257ec43598",
+        "getProbablePitchers": "6d234f63aaef07cf",
+        "getStartingLineups": "1bf5e561fce780a6",
+        "getDraft": "1016db30c9513849",
+        "getAwards": "4cbbdb38fd6c1396",
+        "getProspectRankings": "11cfba2bcd01ceeb",
+        "listGlossaryTerms": "16d8a60b6d3bb226",
+        "getGlossaryTerm": "12616dee98037a82",
+        "getVenue": "7b89f339776cce30",
+        "listFreeAgents": "760df313f40d7b99",
+        "getInjuryReport": "55affd5c95107c2a",
+        "getGameBroadcasts": "c4b474455ba040ef",
+        "subscribeToNewsletter": "8c20db0835259041",
+        "getAccount": "7354838f3799ef3b",
+        "listFavorites": "ff77a5be22f1a6ee",
+        "getSubscriptions": "efdda45dac07ea85",
+        "listNewsletterSubscriptions": "7354838f3799ef3b",
+        "updateProfile": "f8444771122f8058",
+        "addFavorite": "3403905799b8ec29",
+        "removeFavorite": "3403905799b8ec29",
+        "unsubscribeFromNewsletter": "fc3b478de367beee",
+        "signup": "ae57799bff21129b",
+        "confirmSignup": "2b7833d228f1b90c"
       }
     },
     "providers.mobile_de": {

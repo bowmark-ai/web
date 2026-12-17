@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 2f23ec8ee9c016824513364a7563b9d2b74a3071fb79a5de6ebfb0f573cded31
-# 104 capabilities, 1201 providers, 7531 typed functions, 20 refused.
+# Manifest version: 96fc32b81c06cf679bb06c903b45cd4d6fc8945ae46541d5b99607693cd700fc
+# 104 capabilities, 1201 providers, 7534 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -27680,6 +27680,12 @@ class Prv_costar_CostarArticle_Out(TypedDict):
     publishedAt: str | None
     isFree: bool
 
+class Prv_costco_CostcoMembership_Out(TypedDict):
+    tier: str
+    memberNumberEnding: str | None
+    renewalDate: str | None
+    digitalCardActive: bool | None
+
 class Prv_costco_listOrders_args_In(TypedDict):
     limit: NotRequired[float]
     cursor: NotRequired[str]
@@ -42751,6 +42757,29 @@ class Prv_ford_fordOfferProgram_Out(TypedDict):
 class Prv_ford_fordOfferProgram_Out_aprTerms_u0_item_Out(TypedDict):
     apr: float
     termMonths: float
+
+class Prv_ford_getModelDetails_args_In(TypedDict):
+    nameplate: str
+
+class Prv_ford_fordModelDetails_Out(TypedDict):
+    nameplate: str
+    name: str
+    modelYear: str | None
+    pageUrl: str
+    buildAndPriceUrl: str | None
+    trims: list[Prv_ford_fordModelTrim_Out]
+    faq: list[Prv_ford_fordModelDetails_Out_faq_item_Out]
+
+class Prv_ford_fordModelTrim_Out(TypedDict):
+    position: float
+    name: str
+    imageUrl: str | None
+    highlights: Mapping[str, list[str]]
+    specs: Mapping[str, list[str]]
+
+class Prv_ford_fordModelDetails_Out_faq_item_Out(TypedDict):
+    question: str
+    answer: str
 
 class Prv_ford_listColors_args_In(TypedDict):
     nameplate: str
@@ -133764,6 +133793,11 @@ class Prv_costco(Protocol):
     brand, face value and price.
     """
 
+    async def getMembership(self, opts: ConnectionOption | None = None, /) -> Prv_costco_CostcoMembership_Out:
+        """The signed-in member's Costco membership: tier, card number ending, renewal date, and
+        whether the digital membership card is active.
+        """
+
     async def listOrders(self, args: Prv_costco_listOrders_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_costco_CostcoSignedInOrderPage_Out:
         """The signed-in member's own Costco.com orders, newest first — order number, date placed,
         status, total and the order's page. Pass back nextCursor for older orders.
@@ -140900,6 +140934,16 @@ class Prv_ford(Protocol):
         are regional, and the SAME model/year at two ZIPs 2,000 miles apart returns genuinely
         different programs. `year` defaults to the newest model year Ford is currently running
         incentives on for that nameplate.
+        """
+
+    async def getModelDetails(self, args: Prv_ford_getModelDetails_args_In, /) -> Prv_ford_fordModelDetails_Out:
+        """Reads one Ford model's showroom page: the model year, every trim with its feature
+        highlights (exterior, interior, technology) and its vehicle specs (engine, drive type,
+        ground clearance, seating, cargo volume, towing, wheels), Ford's trim photography, the
+        page's FAQ and the Build & Price link. Takes `nameplate`, the slug `listNameplates`
+        returns; only slugs whose page path has been measured are mapped (currently explorer)
+        and any other says so. The page carries no prices: for a price use `searchInventory`,
+        `getVehicle` or `getOffers`.
         """
 
     async def listColors(self, args: Prv_ford_listColors_args_In, /) -> Prv_ford_fordColorList_Out:
@@ -154524,6 +154568,12 @@ class Prv_mlb(Protocol):
     async def listFavorites(self, opts: ConnectionOption | None = None, /) -> Prv_mlb_listFavorites_return_Out:
         """Lists the signed-in caller's favourite team, followed teams and favourite players as MLB
         ids. An authFunction: the caller signs in; signed out MLB's profile API answers 401.
+        """
+
+    async def getSubscriptions(self, opts: ConnectionOption | None = None, /) -> list[Mapping[str, str | float | bool | None]]:
+        """Lists the signed-in caller's MLB entitlements (MLB.TV, MLB.TV Single Team, MLB Audio),
+        returned raw. An authFunction: the caller signs in; signed out the entitlement service
+        answers 401.
         """
 
     async def listNewsletterSubscriptions(self, opts: ConnectionOption | None = None, /) -> Any:
