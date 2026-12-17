@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 5b1ba54b24576675452f81329a5cc8b216e9cc4234888a40c5e6b0cf8af8b525
-// 104 capabilities, 1198 providers, 7539 typed functions, 20 refused.
+// Manifest version: b2e6a013a5deaa1b43a569202aa5f11e660c051c35cdc2a6dd098e99415267b6
+// 104 capabilities, 1198 providers, 7540 typed functions, 20 refused.
 // 153,055 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -103871,6 +103871,18 @@ interface MerriamWebsterSaveResult {
   saved: boolean;
 }
 
+interface MerriamWebsterSettingsField {
+  name: string;
+  label: string;
+  type: string;
+  value: string | boolean | null;
+}
+
+interface MerriamWebsterAccountSettings {
+  url: string;
+  fields: MerriamWebsterSettingsField[];
+}
+
 interface MerriamWebsterArticle {
   url: string;
   title: string;
@@ -103959,6 +103971,9 @@ interface MerriamWebsterWordFinderResult {
    * pronunciation) or its thesaurus (synonyms and antonyms).
    */
   interface Unit {
+    /** Reads the signed-in caller's account settings: each form field's label and current value. */
+    getAccountSettings(args?: MerriamWebsterNoArgs, opts?: ConnectionOption): Promise<MerriamWebsterAccountSettings>;
+
     /** Lists the words the signed-in caller looked up recently. */
     listRecentLookups(args?: MerriamWebsterNoArgs, opts?: ConnectionOption): Promise<MerriamWebsterSavedWords>;
 

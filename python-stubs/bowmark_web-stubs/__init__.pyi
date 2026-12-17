@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 5b1ba54b24576675452f81329a5cc8b216e9cc4234888a40c5e6b0cf8af8b525
-# 104 capabilities, 1198 providers, 7511 typed functions, 20 refused.
+# Manifest version: b2e6a013a5deaa1b43a569202aa5f11e660c051c35cdc2a6dd098e99415267b6
+# 104 capabilities, 1198 providers, 7512 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -68178,6 +68178,16 @@ class Prv_mergify_mergifyConfigError_Out(TypedDict):
 
 class Prv_merriam_webster_MerriamWebsterNoArgs_In(TypedDict):
     pass
+
+class Prv_merriam_webster_MerriamWebsterAccountSettings_Out(TypedDict):
+    url: str
+    fields: list[Prv_merriam_webster_MerriamWebsterSettingsField_Out]
+
+class Prv_merriam_webster_MerriamWebsterSettingsField_Out(TypedDict):
+    name: str
+    label: str
+    type: str
+    value: str | bool | None
 
 class Prv_merriam_webster_MerriamWebsterSavedWords_Out(TypedDict):
     url: str
@@ -153425,6 +153435,11 @@ class Prv_merriam_webster(Protocol):
     """Look up a word in the Merriam-Webster dictionary (definitions, part of speech,
     pronunciation) or its thesaurus (synonyms and antonyms).
     """
+
+    async def getAccountSettings(self, args: Prv_merriam_webster_MerriamWebsterNoArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_merriam_webster_MerriamWebsterAccountSettings_Out:
+        """Reads the signed-in caller's account settings: each form field's label and current
+        value.
+        """
 
     async def listRecentLookups(self, args: Prv_merriam_webster_MerriamWebsterNoArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_merriam_webster_MerriamWebsterSavedWords_Out:
         """Lists the words the signed-in caller looked up recently."""

@@ -1,5 +1,5 @@
 {
-  "version": "5b1ba54b24576675452f81329a5cc8b216e9cc4234888a40c5e6b0cf8af8b525",
+  "version": "b2e6a013a5deaa1b43a569202aa5f11e660c051c35cdc2a6dd098e99415267b6",
   "units": {
     "address_validation": {
       "defs": {
@@ -148676,6 +148676,35 @@
         }
       },
       "functions": {
+        "getAccountSettings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MerriamWebsterNoArgs"
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "listRecentLookups": [
           {
             "name": "args",
@@ -148952,26 +148981,27 @@
         ]
       },
       "digests": {
-        "listRecentLookups": "ef49e19f9c10d569",
-        "listSavedWords": "ef49e19f9c10d569",
-        "saveWord": "6f32a18f2590addd",
-        "unsaveWord": "6f32a18f2590addd",
-        "define": "76d96391a96752b7",
-        "findRhymes": "633a18215e8d393f",
-        "findWords": "7e7781170b3a1a66",
-        "suggestWords": "20204139258d95a3",
-        "getExampleSentences": "dc96599354af7e71",
-        "getWordOfTheDay": "133ac70fe852072e",
-        "listWordsOfTheDay": "b814b95aa4293bfb",
-        "getArticle": "4c86ba0cde63de83",
-        "searchArticles": "8e166bcbde3f9d92",
-        "listGames": "43c3a58ef560bc58",
-        "listSlang": "06b16b7c68f5726e",
-        "listTrendingWords": "c1b8f855ef7b6c71",
-        "listWordsByYear": "533fc19ebce8d088",
-        "thesaurus": "6318deea2379223b",
-        "signup": "806e9c5bdc641fc7",
-        "confirmSignup": "7423c2b5badbe41c"
+        "getAccountSettings": "3a5f040e88c75c46",
+        "listRecentLookups": "e9605c5ee69e97f7",
+        "listSavedWords": "e9605c5ee69e97f7",
+        "saveWord": "e4b429f3f45feafe",
+        "unsaveWord": "e4b429f3f45feafe",
+        "define": "407210d814449dd7",
+        "findRhymes": "c0d121f2b4f7cc10",
+        "findWords": "e55445413d275fb9",
+        "suggestWords": "c6459c8ab1884750",
+        "getExampleSentences": "b8ec522450807fd5",
+        "getWordOfTheDay": "1a239a979c8b84e2",
+        "listWordsOfTheDay": "d0d009c6306e68f2",
+        "getArticle": "526d8fc51f18eca3",
+        "searchArticles": "1cd049c7e740ba7c",
+        "listGames": "3bfc2f686550ccd3",
+        "listSlang": "4c27f54144197abe",
+        "listTrendingWords": "f93eefb9106aa907",
+        "listWordsByYear": "2328302818cc5b3f",
+        "thesaurus": "9de3338ddaeff697",
+        "signup": "619ce0ebe5092cf0",
+        "confirmSignup": "16e8285326aad39d"
       }
     },
     "providers.metlife": {
