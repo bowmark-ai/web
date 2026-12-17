@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,888 sites, generated 2026-12-17.
+# Every website Bowmark covers and the functions it has: 167,886 sites, generated 2026-12-17.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -53617,7 +53617,6 @@ artylicious.co.uk	bb34c1bd
 artynov.com	61e64875
 artzena.eu	05a9bb9e
 artzfolio.com	fc552df4
-artzmiami.com	4479a458
 artzoostore.myshopify.com	a9af6443
 aru-coffee.myshopify.com	a9af6443
 arubaaloe-2.myshopify.com	a9af6443
@@ -156985,7 +156984,6 @@ thetarotship.myshopify.com	a9af6443
 thetartanweavingmill.co.uk	a7746365
 thetartanweavingmill.com	da39a3ee
 thetastytravelers.myshopify.com	a9af6443
-thetaxidermystore.com	da39a3ee
 thetaylorrealestategroup.ca	05a9bb9e
 thetea.app	b8ab51d9
 theteacherbag.com	bb34c1bd

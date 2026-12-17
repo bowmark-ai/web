@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,888 sites, generated 2026-12-17.
+# Every website Bowmark covers: 167,886 sites, generated 2026-12-17.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -50598,7 +50598,6 @@ artylicious.co.uk	Artylicious Home & Gifts Personalised Gifts full of Fun	6
 artynov.com	Artynov	22
 artzena.eu	Artzena	4
 artzfolio.com	ArtzFolio.com	22
-artzmiami.com	artzmiami.com	14
 artzoostore.myshopify.com	ART-ZOO Store	10
 aru-coffee.myshopify.com	或る焙煎所	10
 arubaaloe-2.myshopify.com	Royal Aruba Aloe USA	10
@@ -153966,7 +153965,6 @@ thetarotship.myshopify.com	The Tarot Ship	10
 thetartanweavingmill.co.uk	Tartan Weaving Mill	22
 thetartanweavingmill.com	thetartanweavingmill.com	14
 thetastytravelers.myshopify.com	The Tasty Travelers	10
-thetaxidermystore.com	thetaxidermystore.com	12
 thetaylorrealestategroup.ca	Thetaylorrealestategroup	4
 thetea.app	thetea.app	25
 theteacherbag.com	The Teacher Bag	6
