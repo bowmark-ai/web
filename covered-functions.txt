@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,849 sites, generated 2026-12-17.
+# Every website Bowmark covers and the functions it has: 167,842 sites, generated 2026-12-17.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -52269,6 +52269,7 @@ apkastore.in	bb34c1bd
 apkpublishers.com	bb34c1bd
 apksorganics.com	61e64875
 apksto.re	05a9bb9e
+aplaceformom.com	da39a3ee
 aplineeu.com	a7746365
 apliqa.com.tr	8b50d914
 apliqueme.com.br	794b8973
@@ -61054,7 +61055,6 @@ bonehealthandosteoporosis.org	05a9bb9e
 boneinlayfurnitureindia.com	bb34c1bd
 bones-coffee-company.myshopify.com	a9af6443
 bones-owens-merch-store.myshopify.com	a9af6443
-bonescoffee.com	37007769
 bonetistore.com	4479a458
 boneyard-boutique.myshopify.com	a9af6443
 bonfire.com	9b6b3c32
@@ -66259,7 +66259,6 @@ cemotoride.com	61e64875
 cemporcentocristao.com.br	da39a3ee
 cencherlelanas.com.ar	794b8973
 cendo-4.myshopify.com	a9af6443
-cendre.com.au	da39a3ee
 cendrex.com	05a9bb9e
 cendrillon-dun-soir.myshopify.com	a9af6443
 cendurashop.com	fc552df4
@@ -70478,7 +70477,6 @@ cortis-schweizer-weine-gmbh.myshopify.com	a9af6443
 cortiva-institute-continuing-education.myshopify.com	a9af6443
 cortland.myshopify.com	a9af6443
 corusbagindustries.com	bb34c1bd
-corvettestoreonline.com	8b50d914
 corvus.pk	a7746365
 cory-armstead-recipes.myshopify.com	a9af6443
 cory-holly-institute.myshopify.com	a9af6443
@@ -86496,7 +86494,6 @@ framebridge.com	de009ff1
 framedbykenneth.myshopify.com	a9af6443
 framedfavorites.com	bb34c1bd
 frameemporium.co.uk	bb34c1bd
-frameist.com	da39a3ee
 framelab.com.my	bb34c1bd
 frameline.myshopify.com	a9af6443
 frameology.com	a7746365
@@ -92059,7 +92056,6 @@ gruendl.com	8b50d914
 gruene-mansion.myshopify.com	a9af6443
 gruesome-podcast.myshopify.com	a9af6443
 gruezi-bag.myshopify.com	a9af6443
-grumpy.jp	da39a3ee
 grumpyducksoapcompany.myshopify.com	a9af6443
 grumpygoat.com	bb34c1bd
 grundehrlich.myshopify.com	a9af6443
@@ -95711,7 +95707,6 @@ holidaysrecords.it	bb34c1bd
 holidu.myshopify.com	a9af6443
 holilto.com	a9af6443
 holior.com	a7746365
-holistapet.com	4479a458
 holistays.com	da39a3ee
 holistic-beauty-411.myshopify.com	a9af6443
 holistic-jawns.myshopify.com	a9af6443
@@ -99674,6 +99669,7 @@ iowa-sugar-dreams.myshopify.com	a9af6443
 iowa80.com	da39a3ee
 iowawhitetail.com	05a9bb9e
 ioz-japan.myshopify.com	a9af6443
+ip-api.io	da39a3ee
 ip0gg9-0i.myshopify.com	a9af6443
 ip5f5c-0a.myshopify.com	a9af6443
 ip9xw6-wy.myshopify.com	a9af6443
@@ -108154,7 +108150,6 @@ lecanonfrancais.fr	05a9bb9e
 lecapriceskincare.com	bb34c1bd
 lecasematte.myshopify.com	a9af6443
 lecassedusiecle.myshopify.com	a9af6443
-lechameau.com	37007769
 lechatquifume.myshopify.com	a9af6443
 lechatuae.com	bb34c1bd
 lechepalpelo.com	61e64875
@@ -111884,6 +111879,7 @@ luxerxclinic.myshopify.com	a9af6443
 luxeswap.myshopify.com	a9af6443
 luxethred.com	61e64875
 luxeurs.com	a7746365
+luxexpress.eu	da39a3ee
 luxfashiondfw.myshopify.com	a9af6443
 luxhave.myshopify.com	a9af6443
 luxiarugs.com	05a9bb9e
@@ -112043,7 +112039,6 @@ lyma.life	4479a458
 lyman-brown-leather-goods.myshopify.com	a9af6443
 lymebaypress.co.uk	bb34c1bd
 lymed-verkkokauppa.myshopify.com	a9af6443
-lymow.com	4479a458
 lymphoria.co	fc552df4
 lymphworks.myshopify.com	a9af6443
 lyn-ministries.myshopify.com	a9af6443
@@ -139921,7 +139916,6 @@ saintthomaschurch.org	05a9bb9e
 saio-sale-all-in-one.myshopify.com	61e64875
 saiofficial-us.myshopify.com	a9af6443
 sairam.cl	b170dae2
-saisecrets.com	da39a3ee
 saisfashion.com	bb34c1bd
 saiyan-army.myshopify.com	a9af6443
 saje.ca	fc552df4
@@ -159752,7 +159746,6 @@ tribeold.com	bb34c1bd
 tribesigns.com	a7746365
 tribesigns.fr	da39a3ee
 tribetokes.com	05a9bb9e
-tribeyarns.com	da39a3ee
 tribit.com	61e64875
 tribodyn.myshopify.com	a9af6443
 tribucare.com	da39a3ee
