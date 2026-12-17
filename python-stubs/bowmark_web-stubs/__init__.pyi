@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 13192900841706437cbf801a0c3c16ee70e5de149638ec482291e5e7d0d37c37
-# 104 capabilities, 1201 providers, 7530 typed functions, 20 refused.
+# Manifest version: 2f23ec8ee9c016824513364a7563b9d2b74a3071fb79a5de6ebfb0f573cded31
+# 104 capabilities, 1201 providers, 7531 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -110210,6 +110210,26 @@ class Prv_variety_VarietySection_Out(TypedDict):
     url: str
     articleCount: float
 
+class Prv_variety_VarietyListHeadlinesArgs_In(TypedDict):
+    after: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_variety_VarietyHeadlineList_Out(TypedDict):
+    items: list[Prv_variety_VarietyHeadline_Out]
+    coverage: Prv_variety_ListCoverage_Out
+
+class Prv_variety_VarietyHeadline_Out(TypedDict):
+    id: float
+    title: str
+    url: str
+    excerpt: str | None
+    author: Prv_variety_VarietyAuthor_Out | None
+    vertical: str | None
+    category: str | None
+    publishedAt: str
+    modifiedAt: str | None
+    position: float
+
 class Prv_variety_VarietyGetTopicArticlesArgs_In(TypedDict):
     topic: str
     page: NotRequired[float]
@@ -172965,6 +172985,11 @@ class Prv_variety(Protocol):
     async def listSections(self, args: Prv_variety_VarietyListSectionsArgs_In | None = None, /) -> Prv_variety_VarietySectionList_Out:
         """Variety's verticals (film, tv, music...) and categories (news, reviews...) with the
         slugs listLatestArticles takes and their article counts.
+        """
+
+    async def listHeadlines(self, args: Prv_variety_VarietyListHeadlinesArgs_In | None = None, /) -> Prv_variety_VarietyHeadlineList_Out:
+        """The stories variety.com's front page leads with, in its order (position 1 is the lead),
+        with byline, vertical and publish time.
         """
 
     async def getTopicArticles(self, args: Prv_variety_VarietyGetTopicArticlesArgs_In, /) -> Prv_variety_VarietyTopicArticles_Out:

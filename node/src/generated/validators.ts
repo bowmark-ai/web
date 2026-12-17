@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 13192900841706437cbf801a0c3c16ee70e5de149638ec482291e5e7d0d37c37
-// 7530 checked, 20 unchecked.
+// Manifest version: 2f23ec8ee9c016824513364a7563b9d2b74a3071fb79a5de6ebfb0f573cded31
+// 7531 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "13192900841706437cbf801a0c3c16ee70e5de149638ec482291e5e7d0d37c37",
+  "version": "2f23ec8ee9c016824513364a7563b9d2b74a3071fb79a5de6ebfb0f573cded31",
   "units": {
     "address_validation": {
       "defs": {
@@ -240458,6 +240458,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "VarietyListHeadlinesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "VarietyListLatestArticlesArgs": {
           "k": "object",
           "props": [
@@ -240638,6 +240657,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "listHeadlines": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "VarietyListHeadlinesArgs"
+            },
+            "optional": true
+          }
+        ],
         "getTopicArticles": [
           {
             "name": "args",
@@ -240660,13 +240689,14 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchArticles": "38c13aaa773fbec3",
-        "getArticle": "2cc45fb1dcdabb1d",
-        "listLatestArticles": "f869304c6c3c2b15",
-        "listReviews": "90ea06d66e1540a6",
-        "listSections": "d5f5063637398ef8",
-        "getTopicArticles": "cae00e417f42f379",
-        "getAuthor": "0c3bd330bc853849"
+        "searchArticles": "87ec76d370fcbdc1",
+        "getArticle": "9994accf4c2b0493",
+        "listLatestArticles": "c52e7ba8a13d02e7",
+        "listReviews": "90f3c5d9e8070df5",
+        "listSections": "0dbf8f05cbae5d22",
+        "listHeadlines": "a6af13c4f9bd9ad3",
+        "getTopicArticles": "4805fb86d623ab21",
+        "getAuthor": "85fb34e7d9edc166"
       }
     },
     "providers.vbt": {
