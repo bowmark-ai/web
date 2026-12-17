@@ -1,5 +1,5 @@
 {
-  "version": "c30d5d5943a098ea675834c9218ee021ad8b5b5fd8497f001f3af891e2a95a26",
+  "version": "1680e562a3f927745e872159c84bf077efe3869b5b3cf42a3edb3d3655f282c0",
   "units": {
     "address_validation": {
       "defs": {
@@ -100860,6 +100860,25 @@
     },
     "providers.gofundme": {
       "defs": {
+        "GofundmeCitiesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "GofundmeCommentsArgs": {
           "k": "object",
           "props": [
@@ -100997,6 +101016,16 @@
             "optional": false
           }
         ],
+        "listTrendingCities": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GofundmeCitiesArgs"
+            },
+            "optional": false
+          }
+        ],
         "listFundraiserUpdates": [
           {
             "name": "args",
@@ -101009,13 +101038,14 @@
         ]
       },
       "digests": {
-        "searchFundraisers": "db846e47bb92e61b",
-        "getCharity": "17473809feea1251",
-        "getFundraiser": "56c1e71cb5546d45",
-        "listFundraiserDonations": "1a9ec81824d19618",
-        "listCategories": "79d94371fca9908a",
-        "listFundraiserComments": "cbef7bf80b57fdf7",
-        "listFundraiserUpdates": "0ec5fd57cb8ab8b4"
+        "searchFundraisers": "519c4891235c5811",
+        "getCharity": "d969920e165506ed",
+        "getFundraiser": "30db177ec6778f2f",
+        "listFundraiserDonations": "7a07cff4ac5588bf",
+        "listCategories": "7431066be7070f6e",
+        "listFundraiserComments": "afaa6658571f1dba",
+        "listTrendingCities": "ca088026cfd34e4e",
+        "listFundraiserUpdates": "49a0ead06dc4d827"
       }
     },
     "providers.goldin": {
@@ -255273,19 +255303,71 @@
             },
             "optional": false
           }
+        ],
+        "searchSupportArticles": [
+          {
+            "name": "arg",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getSupportArticle": [
+          {
+            "name": "arg",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "checkServiceAvailability": "4564189554cb112f",
-        "searchDevices": "cc71c1446beae463",
-        "listDeals": "90024fdd3b281b20",
-        "listTvAddOns": "9e3e5378326647ad",
-        "listInternetPlans": "1d54b689367f4fad",
-        "listMobilePlans": "4b45005288d41901",
-        "getInternationalCallingRates": "b3a72f7ccbb9560a",
-        "getMobileRoamingRates": "067369f3132b5ac8",
-        "findStores": "34439c347e4fdd05",
-        "getStore": "6b77258156ec11a6"
+        "checkServiceAvailability": "e511a48d13c911c8",
+        "searchDevices": "227674577c02914a",
+        "listDeals": "45c3ef2e69667797",
+        "listTvAddOns": "860c58d1baf8693b",
+        "listInternetPlans": "2e6272437f852e3d",
+        "listMobilePlans": "ab5f42a5191a68b1",
+        "getInternationalCallingRates": "e0a894bdd1b4bfec",
+        "getMobileRoamingRates": "bee7caeef0fabaf5",
+        "findStores": "ffd493a5f93a5ae8",
+        "getStore": "171dc1bf7a2d13d7",
+        "searchSupportArticles": "02d649f4d09b55d4",
+        "getSupportArticle": "25e5daf0e4b13e58"
       }
     },
     "providers.xola": {

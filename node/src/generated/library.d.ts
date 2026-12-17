@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c30d5d5943a098ea675834c9218ee021ad8b5b5fd8497f001f3af891e2a95a26
-// 104 capabilities, 1202 providers, 7570 typed functions, 20 refused.
+// Manifest version: 1680e562a3f927745e872159c84bf077efe3869b5b3cf42a3edb3d3655f282c0
+// 104 capabilities, 1202 providers, 7573 typed functions, 20 refused.
 // 154,542 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -18110,7 +18110,7 @@ interface ArticleProduct {
 
     /**
      * Read one Article product by id (from searchProducts) or article.com URL: USD+CAD price, sale
-     * state, stock, dimensions, materials/spec table, features, care, rating and colourways.
+     * state, stock, dimensions, materials/spec table, features, care and colourways.
      */
     getProduct(productId: string): Promise<ArticleProduct>;
   }
@@ -71459,6 +71459,11 @@ interface GofundmeCommentsResult {
   hasMore: boolean; // older comments exist beyond the 20 returned
 }
 
+interface GofundmeCitiesResult {
+  cities: string[]; // "City, State" names, most active first
+  coverage: ListCoverage; // how much of the list this is; nextCursor goes back as `after`, null at the end
+}
+
 interface GofundmeFundraiser {
   id: string;
   slug: string; // current slug; a retired one redirects to it
@@ -71532,6 +71537,20 @@ interface GofundmeCommentsArgs {
   slug: string;
 }
 
+interface GofundmeCitiesArgs {
+  limit?: number; // 1-50, default 10
+  after?: string; // coverage.nextCursor from the previous page
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
 interface GofundmeUpdatesArgs {
   slug: string;
 }
@@ -71596,6 +71615,12 @@ interface GofundmeCharity {
      * donation amount and photos. The latest 20 only.
      */
     listFundraiserComments(args: GofundmeCommentsArgs): Promise<GofundmeCommentsResult>;
+
+    /**
+     * Lists the cities with the most active fundraisers right now, as GoFundMe's discover page
+     * shows them, for the location filter on searchFundraisers.
+     */
+    listTrendingCities(args: GofundmeCitiesArgs): Promise<GofundmeCitiesResult>;
 
     /**
      * Lists the organiser's updates on a public fundraiser: text, date, author, photos and video
@@ -174173,6 +174198,31 @@ interface XfinityAvailabilityOffer {
   promoTerm: string | null;
 }
 
+interface XfinitySupportArticleLink {
+  title: string;
+  url: string;
+}
+
+interface XfinitySupportArticle {
+  url: string;
+  title: string;
+  summary: string | null;
+  text: string;
+  steps: string[];
+  related: XfinitySupportArticleLink[];
+}
+
+interface XfinitySupportSearchRow {
+  url: string;
+  slug: string;
+}
+
+interface XfinitySupportSearch {
+  articles: XfinitySupportSearchRow[];
+  total: number;
+  coverage: ListCoverage;
+}
+
 interface XfinityAvailability {
   address: string;
   served: boolean;
@@ -174287,6 +174337,15 @@ interface XfinityDevices {
   total: number;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Xfinity (Comcast) home internet, TV, mobile and home phone: plans and prices, whether
    * service reaches an address, channel lineups, phones, deals, stores and support articles
@@ -174358,6 +174417,20 @@ interface XfinityDevices {
      * coordinates and appointment link.
      */
     getStore(arg: {url: string}): Promise<XfinityStore>;
+
+    /**
+     * Finds Xfinity support articles whose address contains every word of `query` (e.g. `doorbells
+     * audio`; a word matches the slug as written, so `two` will not find `2-way`), from the
+     * support sitemap: article url and slug. Pass the url to getSupportArticle for the text. More
+     * matches than `limit`: pass `coverage.nextCursor` back as `after`.
+     */
+    searchSupportArticles(arg: {query: string, limit?: number, after?: string}): Promise<XfinitySupportSearch>;
+
+    /**
+     * Reads one Xfinity support article (`url` from searchSupportArticles): title, summary, body
+     * text, numbered steps and related articles.
+     */
+    getSupportArticle(arg: {url: string}): Promise<XfinitySupportArticle>;
   }
 }
 

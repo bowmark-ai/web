@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c30d5d5943a098ea675834c9218ee021ad8b5b5fd8497f001f3af891e2a95a26
-# 104 capabilities, 1202 providers, 7542 typed functions, 20 refused.
+# Manifest version: 1680e562a3f927745e872159c84bf077efe3869b5b3cf42a3edb3d3655f282c0
+# 104 capabilities, 1202 providers, 7545 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -47017,6 +47017,22 @@ class Prv_gofundme_GofundmeFundraiserComment_Out(TypedDict):
     donationAmount: float | None
     currency: str | None
     photoUrls: list[str]
+
+class Prv_gofundme_GofundmeCitiesArgs_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_gofundme_GofundmeCitiesResult_Out(TypedDict):
+    cities: list[str]
+    coverage: Prv_gofundme_ListCoverage_Out
+
+class Prv_gofundme_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_gofundme_GofundmeUpdatesArgs_In(TypedDict):
     slug: str
@@ -116290,6 +116306,43 @@ class Prv_xfinity_XfinityStore_Out_hours_item_Out(TypedDict):
 class Prv_xfinity_getStore_arg_In(TypedDict):
     url: str
 
+class Prv_xfinity_searchSupportArticles_arg_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_xfinity_XfinitySupportSearch_Out(TypedDict):
+    articles: list[Prv_xfinity_XfinitySupportSearchRow_Out]
+    total: float
+    coverage: Prv_xfinity_ListCoverage_Out
+
+class Prv_xfinity_XfinitySupportSearchRow_Out(TypedDict):
+    url: str
+    slug: str
+
+class Prv_xfinity_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_xfinity_getSupportArticle_arg_In(TypedDict):
+    url: str
+
+class Prv_xfinity_XfinitySupportArticle_Out(TypedDict):
+    url: str
+    title: str
+    summary: str | None
+    text: str
+    steps: list[str]
+    related: list[Prv_xfinity_XfinitySupportArticleLink_Out]
+
+class Prv_xfinity_XfinitySupportArticleLink_Out(TypedDict):
+    title: str
+    url: str
+
 class Prv_xola_XolaFindSellerArgs_In(TypedDict):
     site: str
 
@@ -125739,8 +125792,7 @@ class Prv_article_com(Protocol):
 
     async def getProduct(self, productId: str, /) -> Prv_article_com_ArticleProduct_Out:
         """Read one Article product by id (from searchProducts) or article.com URL: USD+CAD price,
-        sale state, stock, dimensions, materials/spec table, features, care, rating and
-        colourways.
+        sale state, stock, dimensions, materials/spec table, features, care and colourways.
         """
 
 class Prv_artificialanalysis_ai(Protocol):
@@ -143088,6 +143140,11 @@ class Prv_gofundme(Protocol):
     async def listFundraiserComments(self, args: Prv_gofundme_GofundmeCommentsArgs_In, /) -> Prv_gofundme_GofundmeCommentsResult_Out:
         """Lists the donor comments on a public fundraiser, newest first: text, date, donor name,
         donation amount and photos. The latest 20 only.
+        """
+
+    async def listTrendingCities(self, args: Prv_gofundme_GofundmeCitiesArgs_In, /) -> Prv_gofundme_GofundmeCitiesResult_Out:
+        """Lists the cities with the most active fundraisers right now, as GoFundMe's discover page
+        shows them, for the location filter on searchFundraisers.
         """
 
     async def listFundraiserUpdates(self, args: Prv_gofundme_GofundmeUpdatesArgs_In, /) -> Prv_gofundme_GofundmeUpdatesResult_Out:
@@ -176426,6 +176483,18 @@ class Prv_xfinity(Protocol):
     async def getStore(self, arg: Prv_xfinity_getStore_arg_In, /) -> Prv_xfinity_XfinityStore_Out:
         """Reads one Xfinity store page (`url` from findStores): name, full address, weekly hours,
         coordinates and appointment link.
+        """
+
+    async def searchSupportArticles(self, arg: Prv_xfinity_searchSupportArticles_arg_In, /) -> Prv_xfinity_XfinitySupportSearch_Out:
+        """Finds Xfinity support articles whose address contains every word of `query` (e.g.
+        `doorbells audio`; a word matches the slug as written, so `two` will not find `2-way`),
+        from the support sitemap: article url and slug. Pass the url to getSupportArticle for
+        the text. More matches than `limit`: pass `coverage.nextCursor` back as `after`.
+        """
+
+    async def getSupportArticle(self, arg: Prv_xfinity_getSupportArticle_arg_In, /) -> Prv_xfinity_XfinitySupportArticle_Out:
+        """Reads one Xfinity support article (`url` from searchSupportArticles): title, summary,
+        body text, numbered steps and related articles.
         """
 
 class Prv_xola(Protocol):
