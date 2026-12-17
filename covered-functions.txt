@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,965 sites, generated 2026-12-17.
+# Every website Bowmark covers and the functions it has: 167,966 sites, generated 2026-12-17.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -55013,6 +55013,7 @@ autorepuestosjmpy.com	05a9bb9e
 autoresponder.ai	685e74a3
 autoretrofits.co.uk	bb34c1bd
 autorod.net	bb34c1bd
+autorox.ai	da39a3ee
 autorust.com	bb34c1bd
 autosensenh.com	da39a3ee
 autosheet.com	5b3ccebc
@@ -62941,7 +62942,6 @@ buenos.ru	05a9bb9e
 buenosaireshockey.ar	685e74a3
 buensbogcafe.dk	bb34c1bd
 buero-feierabend.de	05a9bb9e
-buerostuhl24.com	8b50d914
 bufalo.al	05a9bb9e
 buff-boys-detailing.myshopify.com	a9af6443
 buff-snack-sticks.myshopify.com	a9af6443
@@ -78445,7 +78445,6 @@ easypave.com	bb34c1bd
 easypcsolutionslimited.co.uk	bb34c1bd
 easypestsupplies.com.au	4479a458
 easyphones.co.in	a7746365
-easyplants-kunstpflanzen.de	da39a3ee
 easyplants-kunstplanten.nl	fc552df4
 easyplumbing.com	e7b8b954
 easyquip.myshopify.com	a9af6443
@@ -88419,6 +88418,7 @@ gattings.myshopify.com	a9af6443
 gaudeo.ch	a9af6443
 gaudibebe.com	da39a3ee
 gaudirswim.com	da39a3ee
+gaultmillau.ch	da39a3ee
 gaultsdeli.co.nz	bb34c1bd
 gaumayapaints.com	bb34c1bd
 gaurithangka.com	bb34c1bd
@@ -91146,7 +91146,6 @@ gpgirl.myshopify.com	a9af6443
 gpgsm.ir	05a9bb9e
 gphelmet.myshopify.com	a9af6443
 gpinc.myshopify.com	a9af6443
-gpisupplies.com	da39a3ee
 gplboss.com	bb34c1bd
 gplcellar.com	05a9bb9e
 gplchimp.com	bb34c1bd
@@ -105823,7 +105822,6 @@ kolohekaistore.myshopify.com	a9af6443
 kolshzin.com	05a9bb9e
 kolstad-fotball.myshopify.com	a9af6443
 kolsvart-eu.myshopify.com	a9af6443
-komalbyomal.website	da39a3ee
 komana.myshopify.com	a9af6443
 komasale.in	bb34c1bd
 kombat-instruments-limited-2.myshopify.com	a9af6443
@@ -113055,6 +113053,7 @@ makeitcanvas-developer-shop.myshopify.com	a9af6443
 makeithackin.myshopify.com	a9af6443
 makeitwithwords.com	bb34c1bd
 makemakebeer.myshopify.com	a9af6443
+makemakeorganics.com	da39a3ee
 makemeamazing.co.uk	bb34c1bd
 makemeebold.com	da39a3ee
 makemeebold.myshopify.com	a9af6443
@@ -126827,6 +126826,7 @@ otrtiremanufacturer.com	bb34c1bd
 otrusa.com	a9af6443
 otrworld.com	bb34c1bd
 ots-official.myshopify.com	a9af6443
+otsosport.com	8b50d914
 ott-patisserie.myshopify.com	a9af6443
 ottava-plus.myshopify.com	a9af6443
 ottawa-conservation-district.myshopify.com	a9af6443
@@ -139631,6 +139631,7 @@ saajsarees.com	61e64875
 saalt.com	b1550f0a
 saar-soleares.myshopify.com	a9af6443
 saaraproducts.com	bb34c1bd
+saarastextiles.com	da39a3ee
 saarcar.com	05a9bb9e
 saaren-taika-jalleenmyyjat.myshopify.com	a9af6443
 saarenmaan.myshopify.com	61e64875
@@ -142598,7 +142599,6 @@ sexton-products.myshopify.com	a9af6443
 sextoy.com	a7746365
 sextoysinbangkok.com	bb34c1bd
 sextoysinpune.com	bb34c1bd
-sextoysshop.com	da39a3ee
 sextoyzone.com	bb34c1bd
 sextw.net	05a9bb9e
 sexwow82.myshopify.com	a9af6443
@@ -170066,6 +170066,7 @@ yzchyy-yu.myshopify.com	a9af6443
 yzk-shop.net	61e64875
 yzzy.ro	05a9bb9e
 z-liner.myshopify.com	a9af6443
+z-ram.net	da39a3ee
 z-v.fr	bb34c1bd
 z0v80p-mm.myshopify.com	a9af6443
 z0xerp-0d.myshopify.com	a9af6443

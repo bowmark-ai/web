@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,965 sites, generated 2026-12-17.
+# Every website Bowmark covers: 167,966 sites, generated 2026-12-17.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -45460,7 +45460,7 @@ afellis.com.mt	A. F. Ellis	6
 afends.com	AFENDS	24
 aferelle.com	AFERELLE	22
 aferiy.com	AFERIY US	22
-afew-store.com	AFEW STORE	24
+afew-store.com	AFEW STORE	10
 affancollection.shop	Affan Collection	22
 affdcc-79.myshopify.com	Twitch Elements	10
 affichely.com	Affichely	22
@@ -51993,6 +51993,7 @@ autorepuestosjmpy.com	Autorepuestosjmpy	4
 autoresponder.ai	autoresponder.ai	10
 autoretrofits.co.uk	UK AUTO RETROFITS LTD	6
 autorod.net	Auto Rod Corporation	6
+autorox.ai	autorox.ai	10
 autorust.com	autorust.com	6
 autosensenh.com	autosensenh.com	3
 autosheet.com	autosheet.com	6
@@ -59921,7 +59922,6 @@ buenos.ru	Buenos	4
 buenosaireshockey.ar	buenosaireshockey.ar	10
 buensbogcafe.dk	Buens bogcafé	6
 buero-feierabend.de	Buero-feierabend	4
-buerostuhl24.com	buerostuhl24.com	14
 bufalo.al	Bufalo	4
 buff-boys-detailing.myshopify.com	Buff Boys Detailing	10
 buff-snack-sticks.myshopify.com	Healthy Bison Meat Snack Sticks - BUFF	10
@@ -75425,7 +75425,6 @@ easypave.com	Easypave	6
 easypcsolutionslimited.co.uk	SEO Company - Easy PC Solutions Limited	6
 easypestsupplies.com.au	easypestsupplies.com.au	14
 easyphones.co.in	EasyPhones	22
-easyplants-kunstpflanzen.de	easyplants-kunstpflanzen.de	14
 easyplants-kunstplanten.nl	Easyplants Kunstplanten	24
 easyplumbing.com	Easy Plumbing	24
 easyquip.myshopify.com	EasyQuip	10
@@ -85399,6 +85398,7 @@ gattings.myshopify.com	Gatting's	10
 gaudeo.ch	Gaudeo.ch	10
 gaudibebe.com	gaudibebe.com	14
 gaudirswim.com	gaudirswim.com	16
+gaultmillau.ch	gaultmillau.ch	22
 gaultsdeli.co.nz	Gault's Deli	6
 gaumayapaints.com	Gaumaya Paints	6
 gaurithangka.com	Gauri Thangka	6
@@ -88126,7 +88126,6 @@ gpgirl.myshopify.com	My Store	10
 gpgsm.ir	Gpgsm	4
 gphelmet.myshopify.com	GPHelmet	10
 gpinc.myshopify.com	GPI Powersports	10
-gpisupplies.com	gpisupplies.com	16
 gplboss.com	GPL Boss	6
 gplcellar.com	GPL Cellar – One plugin, is the key to our cellar	4
 gplchimp.com	GPL Chimp	6
@@ -102803,7 +102802,6 @@ kolohekaistore.myshopify.com	Kolohe Kai Store	10
 kolshzin.com	Kolshzin	4
 kolstad-fotball.myshopify.com	Nettbutikk Kolstad	10
 kolsvart-eu.myshopify.com	Kolsvart AB	10
-komalbyomal.website	komalbyomal.website	14
 komana.myshopify.com	KOMANA	10
 komasale.in	KO	6
 kombat-instruments-limited-2.myshopify.com	Kombat Instruments Limited	10
@@ -110035,6 +110033,7 @@ makeitcanvas-developer-shop.myshopify.com	BrooklynGrind	10
 makeithackin.myshopify.com	makeithackin	10
 makeitwithwords.com	Make it with Words	6
 makemakebeer.myshopify.com	Makemake	10
+makemakeorganics.com	makemakeorganics.com	14
 makemeamazing.co.uk	Make Me Amazing	6
 makemeebold.com	makemeebold.com	14
 makemeebold.myshopify.com	Makemeebold	10
@@ -123807,6 +123806,7 @@ otrtiremanufacturer.com	Leading OTR Tire Manufacturer and Supplier	6
 otrusa.com	OTRUSA.COM	10
 otrworld.com	OTR World	6
 ots-official.myshopify.com	OTS OFFICIAL	10
+otsosport.com	otsosport.com	16
 ott-patisserie.myshopify.com	OTT patisserie	10
 ottava-plus.myshopify.com	OTTAVA Plus	10
 ottawa-conservation-district.myshopify.com	Ottawa Conservation District	10
@@ -130945,7 +130945,7 @@ purplehecate.com	purplehecate.com	1
 purpleleafshop.com	purpleleafshop.com	14
 purplelotus.ie	Purple Lotus Holistic Gift Shop	6
 purpleowlcareers.myshopify.com	Purple Owl Career Institute	10
-purplerain.com.co	Purple Rain	9
+purplerain.com.co	Purple Rain	24
 purplesale.com	PurpleSale.com	10
 purpleseajewelry.com	purpleseajewelry.com	10
 purpletag.com	Purple Tag Gifts Co.	6
@@ -136611,6 +136611,7 @@ saajsarees.com	Saaj Sarees	22
 saalt.com	Saalt	24
 saar-soleares.myshopify.com	SAAR SOLEARES	10
 saaraproducts.com	Saara Products	6
+saarastextiles.com	saarastextiles.com	14
 saarcar.com	Saarcar	4
 saaren-taika-jalleenmyyjat.myshopify.com	Saaren Taika / Topaz Oy	10
 saarenmaan.myshopify.com	saarenmaan	8
@@ -139578,7 +139579,6 @@ sexton-products.myshopify.com	Sexton Products	10
 sextoy.com	SexToy.com	22
 sextoysinbangkok.com	sextoysinbangkok	6
 sextoysinpune.com	Sex Toys in Pune	6
-sextoysshop.com	sextoysshop.com	14
 sextoyzone.com	Sextoyzone	6
 sextw.net	Sextw	4
 sexwow82.myshopify.com	SEXWOW	10
@@ -167046,6 +167046,7 @@ yzchyy-yu.myshopify.com	ENUFELON	10
 yzk-shop.net	ヤザキショッピング	22
 yzzy.ro	Yzzy	4
 z-liner.myshopify.com	Z-Liner Labs	10
+z-ram.net	z-ram.net	14
 z-v.fr	Z&V	6
 z0v80p-mm.myshopify.com	New Holland Publishers	10
 z0xerp-0d.myshopify.com	Trapwoods Clothing	10
