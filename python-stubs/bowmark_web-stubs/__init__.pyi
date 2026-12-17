@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 96fc32b81c06cf679bb06c903b45cd4d6fc8945ae46541d5b99607693cd700fc
+# Manifest version: d151326906343c607437df079f3e40f78f099fd6bacee019494071993b18cc4c
 # 104 capabilities, 1201 providers, 7534 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -60353,6 +60353,7 @@ class Prv_kenko_KenkoAccountRow_Out(TypedDict):
 
 class Prv_khanacademy_learn_searchContent_args_In(TypedDict):
     query: str
+    cursor: NotRequired[str]
 
 class Prv_khanacademy_learn_khanacademy_learnSearch_Out(TypedDict):
     hits: list[Prv_khanacademy_learn_khanacademy_learnHit_Out]
@@ -149517,9 +149518,9 @@ class Prv_khanacademy_learn(Protocol):
 
     async def searchContent(self, args: Prv_khanacademy_learn_searchContent_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnSearch_Out:
         """Searches Khan Academy's courses, lessons, videos, exercises and articles by words: each
-        hit's kind, title, description, url path and id. Returns the site's first page of 10
-        hits; `coverage` says when more may exist, but no next-page key is known. No account
-        needed.
+        hit's kind, title, description, url path and id. Returns one page of 10 hits; pass
+        `coverage.nextCursor` back as `cursor` for the next page (null once a page comes back
+        short). No account needed.
         """
 
     async def listSubjects(self, /) -> Prv_khanacademy_learn_khanacademy_learnSubjects_Out:

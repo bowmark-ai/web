@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 96fc32b81c06cf679bb06c903b45cd4d6fc8945ae46541d5b99607693cd700fc
+// Manifest version: d151326906343c607437df079f3e40f78f099fd6bacee019494071993b18cc4c
 // 7534 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "96fc32b81c06cf679bb06c903b45cd4d6fc8945ae46541d5b99607693cd700fc",
+  "version": "d151326906343c607437df079f3e40f78f099fd6bacee019494071993b18cc4c",
   "units": {
     "address_validation": {
       "defs": {
@@ -130369,6 +130369,13 @@ export const VALIDATORS: ValidatorTable = {
                     "k": "string"
                   },
                   "optional": false
+                },
+                {
+                  "name": "cursor",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
                 }
               ]
             },
@@ -130468,13 +130475,13 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchContent": "c3aa6e3dfe310f36",
-        "listSubjects": "7d0d37ad53ecfef3",
-        "getCourse": "37cff1834c75115e",
-        "getLesson": "0f0dc1bad2fe649c",
-        "getVideo": "5f1fa9b925eb1c68",
-        "getArticle": "a6d354f23053053e",
-        "getExercise": "5e2d6564c928e283"
+        "searchContent": "24cfa7dedefad814",
+        "listSubjects": "2d7346bb640c3e8f",
+        "getCourse": "1909ccbb9ed13304",
+        "getLesson": "575759f02592da7e",
+        "getVideo": "9ab58be9db0e4a32",
+        "getArticle": "e89e427cb7d42b92",
+        "getExercise": "751c5fb810539f4b"
       }
     },
     "providers.kick": {

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,974 sites, generated 2026-12-17.
+# Every website Bowmark covers and the functions it has: 167,973 sites, generated 2026-12-17.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -1799,7 +1799,6 @@
 = 950b23a5 search_vehicles#fed34735
 = 9548a13a compare_car_quote_offers#c49a1082 get_car_quote_offers#1a783e24 get_my_cases#5e1e24d0 get_my_policies#7eaf6338 get_policy_details#8500ded5 get_policy_document_link#8500ded5 get_renewal_info#8500ded5 get_upcoming_renewals#7bbfaf27 identify_vehicle#b0d43a94 save_car_quote_details#eef3d12a
 = 9560659e getEvaluation
-= 95616a85 bulkUpdateEntities#3ecf08f9 cloneSource#39d9d4ae createCampaign#5bc25e86 createDomain#3411ee54 createLanding#f2baada2 createNetwork#2a962465 createOffer#d23efa52 createSource#64e096b7 createStream#d20af297 deleteDomain#cc739cc4 deleteLanding#e767490d deleteNetwork#5aada155 deleteSource#6b44cd6d deleteStream#4e8dbb0c getAnalyticsReport#1822acff getCampaignById#f8907dbc getCampaigns#ac2a9893 getCampaignsShort#81ccee58 getClicks#1e6ae5bf getConversions#66f7ae6c getCostUpdateLogs#5f4de1bd getCostUpdateTroubleshootingGuide#a6449078 getDomains#8dd367ee getLandingById#e767490d getLandings#acf6b220 getNetworkById#5aada155 getNetworkPresets#a6449078 getNetworks#3bf5de21 getOfferById#faf6fd96 getOffers#0b0ca8f4 getPostbackLogs#9549f1d2 getSourceById#6b44cd6d getSourcePresets#a6449078 getSources#2591703a getStreamOptimization#4e8dbb0c getStreamOptimizationPaths#4e8dbb0c getStreams#0b6b9553 regenerateDomainSSL#cc739cc4 resetStreamOptimization#4e8dbb0c updateCampaign#ea85b115 updateCampaignsStatus#032dc600 updateDomain#6c75be1a updateIntegrationAdGroupDailyBudget#ce456b78 updateIntegrationAdGroupStatus#4934e55d updateIntegrationAdStatus#464212ba updateIntegrationCampaignDailyBudget#b4d7133c updateIntegrationCampaignStatus#fada7c18 updateLanding#89cce8ae updateNetwork#acb7dbb4 updateOffer#a2dcda6d updateOffersStatus#660a2dc7 updateSource#eaab10c8 updateStream#03a828cb
 = 9566076b block_users#0ab69f78 change_user_role#aee6063f check_number_eligibility#b58228fc create_partner_change_request#52273212 create_template#85979d4c delete_template#31352b75 enable_local_storage#36c257d4 get_business_username_suggestions#4e9f45d7 get_channel_details#4e9f45d7 get_channel_profile#d94a6048 get_client_details#a95f5222 get_client_documentation_page#f65a821c get_commerce_settings#4e9f45d7 get_company_details#a95f5222 get_currency_migration_status#b5e51775 get_messaging_analytics#ca7632aa get_onboarding_status#a6360dcb get_platform_status#daea6ffc get_self#daea6ffc get_skill#00d9657c get_template_json_example#31352b75 get_voice_analytics#d8bc0d3d get_webhook#4e9f45d7 inbox_apply_saved_response#62bb3601 inbox_assign_conversation#edb8cef6 inbox_get_conversation#9b470536 inbox_list_agents#f22aa054 inbox_list_conversations#83b6e842 inbox_list_groups#e2764a1c inbox_list_inboxes#daea6ffc inbox_list_saved_responses#4d7faddd inbox_list_tags#e2764a1c inbox_mark_conversation_as_read#f9154597 inbox_search_conversations#d937a150 inbox_send_message#ecb710b0 inbox_tag_conversation#e486a67f invite_user#24b359cb list_blocked_users#4e9f45d7 list_channels#059f6752 list_partner_change_requests#f0d756cf list_platform_status_subscriptions#daea6ffc list_skills#daea6ffc list_templates#d4ab04ee list_users#a95f5222 mba_add_allowlist_entry#3df0f677 mba_check_agent_eligibility#1a02aa20 mba_create_agent_skill#091cad48 mba_create_connector#ecca5e89 mba_create_connector_tool#3813cc57 mba_create_faq#7ae02b8a mba_create_ui_skill#9787aa6d mba_create_website#3f88ba1d mba_delete_agent#1a02aa20 mba_delete_agent_skill#3315d228 mba_delete_connector#906a5c67 mba_delete_connector_tool#f7783368 mba_delete_faq#9e479533 mba_delete_file#c1acfb81 mba_delete_ui_skill#acfd8447 mba_delete_website#a0e16626 mba_get_agent_budgets#b43278b0 mba_get_agent_event#e10e143a mba_get_agent_event_insights#88e12ba7 mba_get_agent_settings#0397ca63 mba_get_agent_skill#3315d228 mba_get_agent_state#1a02aa20 mba_get_agent_usage_insights#d629c307 mba_get_business_info#1a02aa20 mba_get_commerce_settings#1a02aa20 mba_get_connector#906a5c67 mba_get_connector_logs#21590659 mba_get_connector_tool#f7783368 mba_get_conversation_insights#888e9ff7 mba_get_conversation_turns#136f8fd3 mba_get_eval_details#01ef8b2f mba_get_eval_results#8e9f77de mba_get_faq#9e479533 mba_get_file#c1acfb81 mba_get_tool_call_insights#896c2628 mba_get_ui_skill#acfd8447 mba_get_website#a0e16626 mba_list_agent_skills#8ef22b2e mba_list_allowlist_entries#1a02aa20 mba_list_catalog_products#028e2519 mba_list_connector_tools#906a5c67 mba_list_connectors#1a02aa20 mba_list_eval_cases#1a02aa20 mba_list_faqs#1a02aa20 mba_list_files#1a02aa20 mba_list_product_catalogs#90752298 mba_list_ui_skills#77cfebbd mba_list_websites#1a02aa20 mba_onboard_agent#4b113860 mba_release_thread_control#7e5ea8b7 mba_remove_allowlist_entry#22d44bb6 mba_replace_agent_budgets#eaa8f8ea mba_reset_business_info#1a02aa20 mba_run_connector_tool#d6647753 mba_send_agent_event#8912d611 mba_send_message#c476308d mba_start_eval_run#fa75524b mba_test_agent#043ed038 mba_update_agent_settings#799f4878 mba_update_agent_skill#a2a51dec mba_update_business_info#908e316e mba_update_connector#a079ea42 mba_update_connector_tool#a92be65b mba_update_faq#d5eaa5e4 mba_update_ui_skill#0ee9f1a2 mba_update_website#9ddebb1b mba_upload_file#b5264131 mba_upsert_connector_api_key#f4a74168 mba_upsert_connector_certificate#be8a4811 mba_upsert_connector_oauth#1a471048 preview_partner_change_request#52273212 request_otp#daea6ffc sandbox_complete_registration#daea6ffc sandbox_configure_webhook#531a7481 sandbox_get_webhook_configuration#c71f5a87 sandbox_list_events#de219a26 sandbox_register_number#aa7a97af sandbox_send_message#0a4d35b9 search_client_documentation#b2479050 send_test_webhook_event#2b65e963 set_business_username#8bff2f7e set_display_name#d45d0fcb set_webhook#c511982c show_template_preview#31352b75 start_number_onboarding#a95f5222 start_signup#daea6ffc subscribe_platform_status_updates#daea6ffc unblock_users#66cad049 unsubscribe_platform_status_updates#d2673478 update_channel_profile#a7439b53 update_commerce_settings#962d931e update_company_details#d200accd verify_otp#56b37e88 wait_for_onboarding_step#bef74011
 = 9571cf07 get_documentation_page#06dab572 search_documentation#1e538d33
 = 9575a831 account.access#a6449078 minecraft.versions#bc5d53d5 server.get#f01c8296 server.search#90b53aec skin.get#76f9cd7c skin.search#7381f108
@@ -55995,7 +55994,6 @@ badgersauctions.com	bb34c1bd
 badgerssettnz.com	a7746365
 badgerstatebrewing.myshopify.com	a9af6443
 badgirlsadvice.com.au	bb34c1bd
-badgleymischka.com	4479a458
 badi-culture.myshopify.com	a9af6443
 badinka.com	fc552df4
 badkranenwinkel.nl	a9af6443
@@ -90935,6 +90933,7 @@ gooseberry-fool.myshopify.com	a9af6443
 gooseberryintimates.com	fc552df4
 goosecreek.com	a7746365
 goosecreekcandle.com	da39a3ee
+goosehead.com	da39a3ee
 gootk.com	bb34c1bd
 gooutdoor.com.my	bb34c1bd
 gooutdoors.co.uk	4479a458
@@ -99809,7 +99808,6 @@ iqosiluma.ae	bb34c1bd
 iqostereazone.ae	05a9bb9e
 iqramed.com	05a9bb9e
 iqrasense.com	05a9bb9e
-iqunix.com	4479a458
 iqvyzq-er.myshopify.com	a9af6443
 iqx5t6-gq.myshopify.com	a9af6443
 ir-gsm.com	05a9bb9e
@@ -136198,7 +136196,6 @@ redsuncollectables.com	61e64875
 redtailparagliding.com	bb34c1bd
 redtape.com	a7746365
 redtigercam.com	a7746365
-redtrack.io	95616a85
 reducations.myshopify.com	a9af6443
 reducedtoclearonline.co.nz	a7746365
 reduceri.org	a9af6443
@@ -143278,6 +143275,7 @@ shipi.co.il	05a9bb9e
 shipifast.myshopify.com	a9af6443
 shipleydonuts.com	493a74af
 shipmentcalculator.myshopify.com	a9af6443
+shipnity.com	da39a3ee
 shipoff-shipping-discount.myshopify.com	61e64875
 shippex.net	da39a3ee
 shippido.com	da39a3ee

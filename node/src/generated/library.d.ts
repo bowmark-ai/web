@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 96fc32b81c06cf679bb06c903b45cd4d6fc8945ae46541d5b99607693cd700fc
+// Manifest version: d151326906343c607437df079f3e40f78f099fd6bacee019494071993b18cc4c
 // 104 capabilities, 1201 providers, 7562 typed functions, 20 refused.
 // 154,542 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
@@ -91674,7 +91674,7 @@ interface khanacademy_learnHit {
 interface khanacademy_learnSearch {
   hits: khanacademy_learnHit[];
   // What was returned against what exists, and why it stopped
-  coverage: { returned: number; found: number; available: number | null; nextCursor: string | null /* null: no next-page key is known */; partial: boolean; stopReason: string /* source-cap: the site answered a full page of 10 and may hold more */ };
+  coverage: { returned: number; found: number; available: number | null; nextCursor: string | null /* pass back as cursor for the next page; null when this page was short */; partial: boolean; stopReason: string /* source-cap: the site answered a full page of 10 and may hold more */ };
 }
 
 interface khanacademy_learnCourse {
@@ -91778,10 +91778,11 @@ interface khanacademy_learnExerciseDetail {
   interface Unit {
     /**
      * Searches Khan Academy's courses, lessons, videos, exercises and articles by words: each
-     * hit's kind, title, description, url path and id. Returns the site's first page of 10 hits;
-     * `coverage` says when more may exist, but no next-page key is known. No account needed.
+     * hit's kind, title, description, url path and id. Returns one page of 10 hits; pass
+     * `coverage.nextCursor` back as `cursor` for the next page (null once a page comes back
+     * short). No account needed.
      */
-    searchContent(args: {query: string}): Promise<khanacademy_learnSearch>;
+    searchContent(args: {query: string, cursor?: string}): Promise<khanacademy_learnSearch>;
 
     /**
      * Lists Khan Academy's subjects (Math, Science, Computing...) with the courses under each:

@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,974 sites, generated 2026-12-17.
+# Every website Bowmark covers: 167,973 sites, generated 2026-12-17.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -52973,7 +52973,6 @@ badgersauctions.com	Badgers Auctions – Auction fun in Piddington with the badg
 badgerssettnz.com	BadgersSettNZ	22
 badgerstatebrewing.myshopify.com	Badger State Brewing	10
 badgirlsadvice.com.au	Bad Girls Advice™	6
-badgleymischka.com	badgleymischka.com	14
 badi-culture.myshopify.com	BADI Culture	10
 badinka.com	BADINKA	22
 badkranenwinkel.nl	Badkranenwinkel.nl	10
@@ -53266,7 +53265,7 @@ balthazarlondon.com	Balthazar London	3
 baltic-athletics.myshopify.com	Baltic Athletics	10
 baltic-mermaid.myshopify.com	Baltic Mermaid	10
 baltic-square.com	Baltic Square	6
-baltic-watches.com	baltic-watches.com	1
+baltic-watches.com	baltic-watches.com	16
 balticborn.com	balticborn.com	16
 balticcareer.eu	Balticcareer	4
 balticcustoms.myshopify.com	balticcustoms	10
@@ -60682,7 +60681,7 @@ byld-my-website.myshopify.com	Byld My Website	10
 bylelou.myshopify.com	By Lelou	10
 byline.network	Byline	4
 bylmo.com	Bylmo	22
-byloftie.com	byloftie.com	14
+byloftie.com	byloftie.com	1
 bylpharm.com	BYL Pharm	6
 byltbasics.com	BYLT Basics	19
 byluisvenegas.myshopify.com	byluisvenegas	10
@@ -87913,6 +87912,7 @@ gooseberry-fool.myshopify.com	Gooseberry Fool	10
 gooseberryintimates.com	Gooseberry Intimates	22
 goosecreek.com	Goose Creek Candle	22
 goosecreekcandle.com	goosecreekcandle.com	14
+goosehead.com	goosehead.com	1
 gootk.com	Gootk	6
 gooutdoor.com.my	Go Outdoor	6
 gooutdoors.co.uk	gooutdoors.co.uk	14
@@ -88098,7 +88098,7 @@ govita.com.au	Go Vita	22
 govitaballarat.com.au	Go Vita Ballarat	6
 govitathornton.com.au	Go Vita Thornton	6
 govlens.eu	govlens.eu	3
-govyy.com	govyy.com	16
+govyy.com	govyy.com	17
 gowaan-gals.myshopify.com	Gowaan MTB	10
 gowdurbar.com	Gowdurbar	6
 gowerbrewery.myshopify.com	Gower Brewing Company Limited	10
@@ -96787,7 +96787,6 @@ iqosiluma.ae	IQOS ILUMA.AE Best IQOS TEREA Online Store in Dubai	6
 iqostereazone.ae	Iqostereazone	4
 iqramed.com	Iqramed	4
 iqrasense.com	Iqrasense	4
-iqunix.com	iqunix.com	14
 iqvyzq-er.myshopify.com	Harworth Electrical	10
 iqx5t6-gq.myshopify.com	Pigebak	10
 ir-gsm.com	Ir-gsm	4
@@ -100978,7 +100977,7 @@ kavakelari.gr	Kavakelari	4
 kavalio.de	kavalio	22
 kavalri.myshopify.com	KAVALRI	10
 kavat.com	kavat.com	21
-kavehome.rs	Kave Serbia	22
+kavehome.rs	Kave Serbia	9
 kaveman-aquatics.myshopify.com	KaveMan Aquatics Shop	10
 kavereurope.com	KAVER	6
 kavili.lk	Kavili.lk	6
@@ -113073,7 +113072,7 @@ metdev.myshopify.com	metdev	10
 metec.ca	METEC Metal Technology Inc.	6
 meteocool.com	meteocool.com	23
 meteolovers.com	Meteorites for sale	6
-meteomatics.com	meteomatics.com	9
+meteomatics.com	meteomatics.com	12
 meteor-center.com	meteor-center.com	6
 meteor-outdoor.myshopify.com	Meteor Outdoor	10
 meteor-sneakers.myshopify.com	Meteor Sneakers	10
@@ -133176,7 +133175,6 @@ redsuncollectables.com	Red Sun Collectables	24
 redtailparagliding.com	Red Tail Paragliding	6
 redtape.com	RedTape	9
 redtigercam.com	REDTIGER Official	22
-redtrack.io	redtrack.io	53
 reducations.myshopify.com	Reducations	10
 reducedtoclearonline.co.nz	Reduced to Clear	22
 reduceri.org	Reduceri.org	10
@@ -140256,6 +140254,7 @@ shipi.co.il	Shipi	4
 shipifast.myshopify.com	Shipifast	10
 shipleydonuts.com	shipleydonuts.com	4
 shipmentcalculator.myshopify.com	shipmentcalculator	10
+shipnity.com	shipnity.com	25
 shipoff-shipping-discount.myshopify.com	Shipoff : Shipping Discount	8
 shippex.net	shippex.net	2
 shippido.com	shippido.com	10
@@ -156324,7 +156323,7 @@ trackdiff.com	trackdiff.com	11
 tracker-dan.myshopify.com	Tracker Dan	10
 tracker-rms.com	Tracker-rms	4
 trackhousemotorplex.myshopify.com	Trackhouse Motorplex	10
-tracki.com	Tracki	22
+tracki.com	Tracki	9
 tracklements.co.uk	Tracklements	4
 trackpads.com.au	Track Pads Australia	6
 tracks.co.uk	Tracks	6
