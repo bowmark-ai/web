@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,951 sites, generated 2026-12-17.
+# Every website Bowmark covers and the functions it has: 167,965 sites, generated 2026-12-17.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -60900,6 +60900,7 @@ bohoeventsandstyling.myshopify.com	a9af6443
 bohokids.ir	05a9bb9e
 boholifestylestore.com	fc552df4
 bohomegirls.myshopify.com	a9af6443
+bohomoon.com	4479a458
 bohonu.myshopify.com	a9af6443
 boichikbagels.myshopify.com	a9af6443
 boichitro.in	05a9bb9e
@@ -65441,6 +65442,7 @@ cartylis-2.myshopify.com	61e64875
 carusohomes.com	794022c2
 carve-designs-2.myshopify.com	61e64875
 carveco-us.myshopify.com	a9af6443
+carvector.com	da39a3ee
 carved.com	4479a458
 carvedesigns.com	8b50d914
 carvedx.myshopify.com	a9af6443
@@ -69995,7 +69997,6 @@ consorciomagalu.com.br	05a9bb9e
 consort-spirit.org	da39a3ee
 consort-statement.org	685e74a3
 consortiumasc.myshopify.com	a9af6443
-consortiumbo.nl	685e74a3
 consource.ca	da39a3ee
 conspiracy-comics-games-anime.myshopify.com	a9af6443
 conspiracy-social-club-aka-deep-waters.myshopify.com	a9af6443
@@ -78633,6 +78634,7 @@ ecareclasses.com	05a9bb9e
 ecaretpa.com	685e74a3
 ecartgallery.myshopify.com	a9af6443
 ecartse.com	4479a458
+ecasiocentre.pk	4479a458
 eccel.co.uk	bb34c1bd
 eccentric-mina-creations.myshopify.com	a9af6443
 ecclesiastical-sewing.myshopify.com	a9af6443
@@ -90567,6 +90569,7 @@ goldentech.com	bb34c1bd
 goldentouch-haircuts-shaves.myshopify.com	a9af6443
 goldenwatchindia.com	05a9bb9e
 goldenwave.myshopify.com	a9af6443
+goldfarmaci.com	8b50d914
 goldfieldandbanks.com	61e64875
 goldfingercs.myshopify.com	a9af6443
 goldgenie.com	05a9bb9e
@@ -94174,6 +94177,7 @@ heathrilesbbq.com	61e64875
 heatingandcateringparts.com	bb34c1bd
 heatingworld-2.myshopify.com	a9af6443
 heatlanddiscgolf.com	a7746365
+heatoncooper.com	da39a3ee
 heatonfeet.com	bb34c1bd
 heatonhops.co.uk	bb34c1bd
 heatonist.com	e7b8b954
@@ -96239,6 +96243,7 @@ hood-river-hotel-marketplace.myshopify.com	a9af6443
 hood-rock-records.myshopify.com	a9af6443
 hoodfash.com	05a9bb9e
 hoodielab.com	05a9bb9e
+hoodiesforheroes.shop	4479a458
 hoodlyfe-shop.myshopify.com	a9af6443
 hoodmaps.com	c8011609
 hoodoo-brown-bbq.myshopify.com	a9af6443
@@ -98465,6 +98470,7 @@ imtiaztrader.com	bb34c1bd
 imua-family.myshopify.com	a9af6443
 imusclegr.myshopify.com	a9af6443
 imvelobeautysquare.co.za	bb34c1bd
+imwholesale.pk	4479a458
 imzistdeals.com	bb34c1bd
 in-and-out-official-store.myshopify.com	a9af6443
 in-between-arts.myshopify.com	a9af6443
@@ -100181,6 +100187,7 @@ isokonplus.myshopify.com	a9af6443
 isola-bella-gioielli.myshopify.com	a9af6443
 isolabellakids.myshopify.com	a9af6443
 isolaboutique.gr	bb34c1bd
+isolarpro.de	37007769
 isolex2002.myshopify.com	a9af6443
 isom.ca	05a9bb9e
 isopllc.com	bb34c1bd
@@ -100918,6 +100925,7 @@ jameshawk.pl	05a9bb9e
 jamesherbertharrison.com	bb34c1bd
 jamesjewellery.co.za	da39a3ee
 jameskerwin.myshopify.com	a9af6443
+jamesmichelle.com	4479a458
 jamesmountainantiques.com	bb34c1bd
 jamesnowak05.myshopify.com	a9af6443
 jamesons-flowers-wf.myshopify.com	a9af6443
@@ -102904,6 +102912,7 @@ juniorleague.co.il	05a9bb9e
 juniorleagueofboston.myshopify.com	a9af6443
 juniorlearning.com	61e64875
 juniorrepublic.shop	e7b8b954
+juniorscheesecake.com	4479a458
 juniorsonline.com.au	bb34c1bd
 juniorthemechanic.myshopify.com	a9af6443
 junip-merch.myshopify.com	a9af6443
@@ -140122,6 +140131,7 @@ salon-karizma-boutique.myshopify.com	a9af6443
 salon-tournier.myshopify.com	a9af6443
 salon-you-inc.myshopify.com	a9af6443
 salon179-shop.myshopify.com	a9af6443
+salonbosman.shop	4479a458
 salonbutterfly.com	bb34c1bd
 saloncarinashop.myshopify.com	a9af6443
 salondeauville.com	bb34c1bd
@@ -142550,6 +142560,7 @@ sewingmachineoutlet.com	e7b8b954
 sewingmachineshop.com	05a9bb9e
 sewingmachinesplus.com	e7b8b954
 sewingmachinewarehouse.com	bb34c1bd
+sewingpartsonline.com	8b50d914
 sewingupdreams.myshopify.com	a9af6443
 sewingwarehouse.com.au	bb34c1bd
 sewinshop.myshopify.com	a9af6443
@@ -147298,6 +147309,7 @@ sosusu.myshopify.com	a9af6443
 sota2.com	fee84ffb
 sotalapalmera.myshopify.com	a9af6443
 soteriouprofessional.com	bb34c1bd
+sothys.fr	da39a3ee
 sotp-lucent.myshopify.com	61e64875
 sotran.co.za	bb34c1bd
 sotrue.in	fc552df4
@@ -158183,6 +158195,7 @@ tireflateinc.myshopify.com	a9af6443
 tirelli.com.au	61e64875
 tirespine.myshopify.com	a9af6443
 tiresticker.nz	bb34c1bd
+tirestreets.com	da39a3ee
 tireworldusa.com	05a9bb9e
 tirillo.myshopify.com	a9af6443
 tirqiz.com	bb34c1bd
@@ -170441,6 +170454,7 @@ zenzuri.com	61e64875
 zeofill.myshopify.com	a9af6443
 zeosshop.com	05a9bb9e
 zep.com	4479a458
+zep.ro	4479a458
 zephior.com	91b6f76d
 zephta.com	a7746365
 zephyeer.com	61e64875
