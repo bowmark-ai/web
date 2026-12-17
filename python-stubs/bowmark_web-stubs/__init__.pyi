@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 282bc381ce1997e636acf16fad65a48dab1f352824a66f7e4cbd08ee4d3c7260
-# 104 capabilities, 1196 providers, 7504 typed functions, 20 refused.
+# Manifest version: 5b1ba54b24576675452f81329a5cc8b216e9cc4234888a40c5e6b0cf8af8b525
+# 104 capabilities, 1198 providers, 7511 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -31420,6 +31420,42 @@ class Prv_devto_DevtoProfile_Out(TypedDict):
     joinedAt: str | None
     articleCount: float | None
 
+class Prv_dexscreener_dexscreenerPair_Out(TypedDict):
+    chainId: str
+    dexId: str | None
+    pairAddress: str
+    url: str | None
+    labels: list[str]
+    baseToken: Prv_dexscreener_dexscreenerToken_Out
+    quoteToken: Prv_dexscreener_dexscreenerToken_Out
+    priceUsd: float | None
+    priceNative: float | None
+    liquidityUsd: float | None
+    fdv: float | None
+    marketCap: float | None
+    volumeUsd: Prv_dexscreener_dexscreenerWindowed_Out
+    priceChangePct: Prv_dexscreener_dexscreenerWindowed_Out
+    buys: Prv_dexscreener_dexscreenerWindowed_Out
+    sells: Prv_dexscreener_dexscreenerWindowed_Out
+    pairCreatedAt: str | None
+    websites: list[str]
+    socials: list[Prv_dexscreener_dexscreenerPair_Out_socials_item_Out]
+
+class Prv_dexscreener_dexscreenerToken_Out(TypedDict):
+    address: str
+    name: str | None
+    symbol: str | None
+
+class Prv_dexscreener_dexscreenerWindowed_Out(TypedDict):
+    m5: float | None
+    h1: float | None
+    h6: float | None
+    h24: float | None
+
+class Prv_dexscreener_dexscreenerPair_Out_socials_item_Out(TypedDict):
+    type: str | None
+    url: str
+
 class Prv_dhl_dhlQuoteArgs_In(TypedDict):
     originCountry: str
     originPostalCode: NotRequired[str]
@@ -39393,6 +39429,70 @@ class Prv_famousfootwear_FamousFootwearProductDetail_Out(TypedDict):
     finalSale: bool
     couponExcluded: bool
     storePickupOnly: bool
+
+class Prv_fanatics_FanaticsProductDetail_Out(TypedDict):
+    id: str
+    title: str
+    brand: str | None
+    price: float | None
+    regularPrice: float | None
+    onSale: bool
+    couponPrice: float | None
+    rating: float | None
+    ratingCount: float | None
+    imageUrl: str | None
+    url: str
+    description: str | None
+    details: list[str]
+    league: list[str]
+    team: list[str]
+    players: list[str]
+    gender: list[str]
+    categories: list[str]
+    colors: list[str]
+    sizes: list[Prv_fanatics_FanaticsSize_Out]
+    inStock: bool
+    images: list[str]
+    breadcrumb: list[str]
+
+class Prv_fanatics_FanaticsSize_Out(TypedDict):
+    size: str
+    available: bool
+    itemId: str
+
+class Prv_fanatics_FanaticsSearchArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_fanatics_FanaticsSearchResult_Out(TypedDict):
+    query: str
+    page: float
+    coverage: Prv_fanatics_ListCoverage_Out
+    totalCount: float | None
+    url: str
+    products: list[Prv_fanatics_FanaticsProduct_Out]
+
+class Prv_fanatics_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_fanatics_FanaticsProduct_Out(TypedDict):
+    id: str
+    title: str
+    brand: str | None
+    price: float | None
+    regularPrice: float | None
+    onSale: bool
+    couponPrice: float | None
+    rating: float | None
+    ratingCount: float | None
+    imageUrl: str | None
+    url: str
 
 class Prv_fandango_FandangoShowtimesArgs_In(TypedDict):
     zip: str
@@ -52612,6 +52712,21 @@ class Prv_huggingface_HuggingFaceTag_Out(TypedDict):
     label: str
     group: str
 
+class Prv_huggingface_HuggingFaceRepoListArgs_In(TypedDict):
+    id: str
+    type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"]]
+    revision: NotRequired[str]
+    path: NotRequired[str]
+    recursive: NotRequired[bool]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_huggingface_HuggingFaceRepoEntry_Out(TypedDict):
+    type: Literal["file"] | Literal["directory"]
+    path: str
+    size: float | None
+    lfs: bool
+
 class Prv_huggingface_HuggingFaceRepoArgs_In(TypedDict):
     id: str
     type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"]]
@@ -52619,12 +52734,6 @@ class Prv_huggingface_HuggingFaceRepoArgs_In(TypedDict):
     path: NotRequired[str]
     recursive: NotRequired[bool]
     limit: NotRequired[float]
-
-class Prv_huggingface_HuggingFaceRepoEntry_Out(TypedDict):
-    type: Literal["file"] | Literal["directory"]
-    path: str
-    size: float | None
-    lfs: bool
 
 class Prv_huggingface_HuggingFaceRepoFile_Out(TypedDict):
     id: str
@@ -52648,6 +52757,7 @@ class Prv_huggingface_HuggingFaceDiscussionArgs_In(TypedDict):
     status: NotRequired[Literal["all"] | Literal["open"] | Literal["closed"]]
     page: NotRequired[float]
     num: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_huggingface_HuggingFaceDiscussionList_Out(TypedDict):
     id: str
@@ -52655,6 +52765,7 @@ class Prv_huggingface_HuggingFaceDiscussionList_Out(TypedDict):
     total: float | None
     page: float
     discussions: list[Prv_huggingface_HuggingFaceDiscussionRow_Out]
+    coverage: Prv_huggingface_ListCoverage_Out
 
 class Prv_huggingface_HuggingFaceDiscussionRow_Out(TypedDict):
     num: float
@@ -52666,6 +52777,14 @@ class Prv_huggingface_HuggingFaceDiscussionRow_Out(TypedDict):
     createdAt: str | None
     numComments: float | None
     url: str
+
+class Prv_huggingface_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_huggingface_HuggingFaceDiscussion_Out(TypedDict):
     id: str
@@ -52740,14 +52859,6 @@ class Prv_huggingface_HuggingFacePerson_Out(TypedDict):
     avatarUrl: str | None
     isPro: bool | None
     url: str
-
-class Prv_huggingface_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_huggingface_HuggingFaceNamePeopleArgs_In(TypedDict):
     name: str
@@ -73887,6 +73998,7 @@ class Prv_nps_NpsAlerts_Out(TypedDict):
     total: float
     pageSize: float
     warnings: NotRequired[list[str]]
+    newestIndexedAgeDays: float | None
     alerts: list[Prv_nps_NpsAlert_Out]
 
 class Prv_nps_NpsAlert_Out(TypedDict):
@@ -74076,6 +74188,8 @@ class Prv_nps_NpsRoadEvents_Out(TypedDict):
     pageSize: float
     warnings: NotRequired[list[str]]
     start: float
+    feedUpdatedAt: str | None
+    feedAgeHours: float | None
     roadEvents: list[Prv_nps_NpsRoadEvent_Out]
 
 class Prv_nps_NpsRoadEvent_Out(TypedDict):
@@ -101313,6 +101427,11 @@ class Prv_theatlantic_AtlanticAccount_Out(TypedDict):
     lastName: str | None
     fields: Mapping[str, str | float | bool | None]
 
+class Prv_theatlantic_listMyNewsletters_return_item_Out(TypedDict):
+    slug: str
+    name: str
+    subscribed: bool
+
 class Prv_theatlantic_updateAccount_request_In(TypedDict):
     firstName: NotRequired[str]
     lastName: NotRequired[str]
@@ -103685,6 +103804,35 @@ class Prv_timeanddate_TimeanddateHolidayRow_Out(TypedDict):
     type: str
     appliesTo: str | None
     slug: str | None
+
+class Prv_timeanddate_TimeanddateCalendarArgs_In(TypedDict):
+    year: NotRequired[float]
+    country: NotRequired[str]
+
+class Prv_timeanddate_TimeanddateCalendar_Out(TypedDict):
+    year: float
+    country: str
+    countryId: float
+    months: list[Prv_timeanddate_TimeanddateCalendarMonth_Out]
+    holidays: list[Prv_timeanddate_TimeanddateCalendarHoliday_Out]
+    source: str
+
+class Prv_timeanddate_TimeanddateCalendarMonth_Out(TypedDict):
+    month: float
+    name: str
+    days: float
+    firstWeekday: str
+    holidays: list[Prv_timeanddate_TimeanddateCalendarMonth_Out_holidays_item_Out]
+
+class Prv_timeanddate_TimeanddateCalendarMonth_Out_holidays_item_Out(TypedDict):
+    date: str
+    name: str
+
+class Prv_timeanddate_TimeanddateCalendarHoliday_Out(TypedDict):
+    date: str
+    name: str
+    slug: str | None
+    dayOff: bool
 
 class Prv_timeanddate_TimeanddateHolidayArgs_In(TypedDict):
     country: str
@@ -122303,7 +122451,7 @@ class Prv_actblue(Protocol):
     async def searchDirectory(self, args: Prv_actblue_actblueSearchArgs_In, /) -> Prv_actblue_actblueEntityPage_Out:
         """DEFAULT for a bare "secure.actblue.com": call searchDirectory({}) at once. Searches the
         ActBlue directory by name (candidate, committee, cause); returns each entity with its
-        donate form url, 20 per page.
+        donate form url; page sizes vary, follow nextPageHint.
         """
 
     async def getDonationPage(self, urlOrSlug: str, /) -> Prv_actblue_actblueDonationPage_Out:
@@ -135236,6 +135384,29 @@ class Prv_devto(Protocol):
         website, image, join date and article count. Example: getProfile("ben").
         """
 
+class Prv_dexscreener(Protocol):
+    """DEX Screener (dexscreener.com) — live crypto DEX pairs on every chain: search tokens by
+    name, symbol or address, then price in USD, liquidity, volume, buys/sells, FDV and
+    market cap per pool.
+    """
+
+    async def getPair(self, chainId: str, pairAddress: str, /) -> Prv_dexscreener_dexscreenerPair_Out:
+        """Reads one DEX trading pair on DEX Screener by chain id and pair address: base/quote
+        token, USD and native price, liquidity, 24h/6h/1h/5m volume, buys and sells, price
+        change, FDV, market cap and creation time.
+        """
+
+    async def getTokenPairs(self, chainId: str, tokenAddress: str, /) -> list[Prv_dexscreener_dexscreenerPair_Out]:
+        """Lists every DEX pool DEX Screener tracks for one token (chain id + token contract
+        address), sorted by USD liquidity, each with price, liquidity, volume and price change.
+        """
+
+    async def searchPairs(self, query: str, /) -> list[Prv_dexscreener_dexscreenerPair_Out]:
+        """Searches DEX Screener for crypto trading pairs by token name, symbol or address (e.g.
+        "PEPE", "SOL/USDC"), across every chain, returning price in USD, liquidity, 24h volume,
+        price change, FDV and market cap per pair.
+        """
+
 class Prv_dhl(Protocol):
     """DHL's own Get a Quote tool, no login: shipping price, service and transit time for a
     parcel or pallet between postal codes or city-addressed countries.
@@ -138758,6 +138929,25 @@ class Prv_famousfootwear(Protocol):
         """Reads one Famous Footwear product (one colourway) by its item number from searchProducts
         or its famousfootwear.com/product/... URL: price, sale price, colour, rating, all
         images, a description, and whether it is final sale or excluded from coupons.
+        """
+
+class Prv_fanatics(Protocol):
+    """Searches Fanatics (fanatics.com), the officially licensed sports fan-gear store —
+    jerseys, hats, apparel and collectibles for NFL, NBA, MLB, NHL and college teams — and
+    reads a product's price, sizes, stock and details.
+    """
+
+    async def getProduct(self, url: str, /) -> Prv_fanatics_FanaticsProductDetail_Out:
+        """Reads one Fanatics product page by url: title, brand, current and regular price, coupon
+        price, rating, description, details, league, team, players, colors, sizes with
+        availability, stock and images.
+        """
+
+    async def search(self, args: str | Prv_fanatics_FanaticsSearchArgs_In, /) -> Prv_fanatics_FanaticsSearchResult_Out:
+        """Searches Fanatics' live catalog by keyword, like its own search bar (team, player,
+        item), and returns product rows: id, title, brand, current and regular price, on-sale
+        flag, coupon price, rating, image and product url, plus the total match count.
+        `coverage.nextCursor` goes back as `after` for the next rows; null at the end.
         """
 
 class Prv_fandango(Protocol):
@@ -145532,11 +145722,15 @@ class Prv_huggingface(Protocol):
         "pipeline_tag" }).
         """
 
-    async def listRepoFiles(self, args: str | Prv_huggingface_HuggingFaceRepoArgs_In, /) -> list[Prv_huggingface_HuggingFaceRepoEntry_Out]:
+    async def listRepoFiles(self, args: str | Prv_huggingface_HuggingFaceRepoListArgs_In, /) -> list[Prv_huggingface_HuggingFaceRepoEntry_Out]:
         """The files and folders of a public model, dataset or Space repo (`type` defaults to
         model) at a `revision` (default main), with sizes and whether a file is stored in LFS.
         `path` opens a subfolder, `recursive: true` walks everything. THROWS on a repo the Hub
-        has no public copy of. Example: listRepoFiles({ id: "openai-community/gpt2" }).
+        has no public copy of. Example: listRepoFiles({ id: "openai-community/gpt2" }). The
+        array also carries `coverage` (the Hub states no total; a folder past 1,000 entries
+        comes in pages): pass `rows.coverage?.nextCursor` back as `after` with the same
+        arguments for the next page, null when the folder ended. `coverage` does not survive
+        `JSON.stringify(rows)`, so read it off the array first.
         """
 
     async def getRepoFile(self, args: str | Prv_huggingface_HuggingFaceRepoArgs_In, /) -> Prv_huggingface_HuggingFaceRepoFile_Out:
@@ -145547,10 +145741,14 @@ class Prv_huggingface(Protocol):
         "openai-community/gpt2" }).
         """
 
-    async def listRepoCommits(self, args: str | Prv_huggingface_HuggingFaceRepoArgs_In, /) -> list[Prv_huggingface_HuggingFaceCommit_Out]:
+    async def listRepoCommits(self, args: str | Prv_huggingface_HuggingFaceRepoListArgs_In, /) -> list[Prv_huggingface_HuggingFaceCommit_Out]:
         """The commit history of a public model, dataset or Space repo, newest first: id, title,
         message, author usernames and date. `revision` defaults to main; `limit` 1-100, default
-        20. Example: listRepoCommits({ id: "openai-community/gpt2", limit: 5 }).
+        20. Example: listRepoCommits({ id: "openai-community/gpt2", limit: 5 }). The array also
+        carries `coverage` with the Hub's own commit total (`available`): pass
+        `rows.coverage?.nextCursor` back as `after` with the same id and revision for the next
+        page (it keeps the first page's `limit`), null when the history ended. `coverage` does
+        not survive `JSON.stringify(rows)`, so read it off the array first.
         """
 
     async def listDiscussions(self, args: Prv_huggingface_HuggingFaceDiscussionArgs_In, /) -> Prv_huggingface_HuggingFaceDiscussionList_Out:
@@ -145558,6 +145756,9 @@ class Prv_huggingface(Protocol):
         first, 50 a page: number, title, status, author, comment count and url, plus `total`.
         `status` is "all" (default), "open" or "closed" (closed includes merged); `page` starts
         at 0. Example: listDiscussions({ id: "openai-community/gpt2", status: "open" }).
+        `coverage.available` is the count the Hub states: pass `coverage.nextCursor` back as
+        `after` with the same id and status for the next page (a discussion opened meanwhile is
+        not repeated), null when the list ended.
         """
 
     async def getDiscussion(self, args: Prv_huggingface_HuggingFaceDiscussionArgs_In, /) -> Prv_huggingface_HuggingFaceDiscussion_Out:
@@ -168447,6 +168648,11 @@ class Prv_theatlantic(Protocol):
         the site returns. Needs the caller's sign-in.
         """
 
+    async def listMyNewsletters(self, opts: ConnectionOption | None = None, /) -> list[Prv_theatlantic_listMyNewsletters_return_item_Out]:
+        """Lists the Atlantic newsletters the signed-in caller receives. Needs the caller's
+        sign-in.
+        """
+
     async def updateAccount(self, request: Prv_theatlantic_updateAccount_request_In, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_AtlanticAccount_Out:
         """Changes the signed-in caller's Atlantic account name or email and returns the updated
         account.
@@ -169801,6 +170007,12 @@ class Prv_timeanddate(Protocol):
         """Holidays and observances in a country for a year — /holidays/<country>/<year> — e.g.
         `listHolidays({ country: "Canada", year: 2027 })`: each holiday's date, weekday, name,
         type (federal, state, observance) and where it applies, with its slug for getHoliday.
+        """
+
+    async def getCalendar(self, args: Prv_timeanddate_TimeanddateCalendarArgs_In, /) -> Prv_timeanddate_TimeanddateCalendar_Out:
+        """"A year's calendar for a country — /calendar/?year=&country= — e.g. `getCalendar({ year:
+        2027, country: "United States" })`: all twelve months (days, first weekday, holidays on
+        each date) plus the country's holiday list with day-off marks and slugs for getHoliday."
         """
 
     async def getHoliday(self, args: Prv_timeanddate_TimeanddateHolidayArgs_In, /) -> Prv_timeanddate_TimeanddateHoliday_Out:
@@ -177813,6 +178025,7 @@ class BowmarkProviders(Protocol):
     developersopenai: Prv_developersopenai
     deviantart: Prv_deviantart
     devto: Prv_devto
+    dexscreener: Prv_dexscreener
     dhl: Prv_dhl
     dice: Prv_dice
     dickssportinggoods: Prv_dickssportinggoods
@@ -177878,6 +178091,7 @@ class BowmarkProviders(Protocol):
     faceforwardaesthetics: Prv_faceforwardaesthetics
     facerealityskincare: Prv_facerealityskincare
     famousfootwear: Prv_famousfootwear
+    fanatics: Prv_fanatics
     fandango: Prv_fandango
     fandom: Prv_fandom
     fareharbor: Prv_fareharbor

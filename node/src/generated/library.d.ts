@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 282bc381ce1997e636acf16fad65a48dab1f352824a66f7e4cbd08ee4d3c7260
-// 104 capabilities, 1196 providers, 7532 typed functions, 20 refused.
+// Manifest version: 5b1ba54b24576675452f81329a5cc8b216e9cc4234888a40c5e6b0cf8af8b525
+// 104 capabilities, 1198 providers, 7539 typed functions, 20 refused.
 // 153,055 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -1665,7 +1665,7 @@ interface StartDelegateOptions {
   prompt: string; // what the agent should do, plainly
   env?: Record<string, string>; // env vars its shell sees (tokens, config) — real values
   repo?: string | { url: string; ref?: string }; // https git URL to clone and work in
-  model?: string; // default "anthropic/claude-sonnet-5"
+  model?: string; // default "anthropic/claude-sonnet-5.5"
   maxCostUsd?: number; // whole-session ceiling, machine + tokens; default 5, max 50
   maxMinutes?: number; // machine lifetime; default 30, max 55
   timeoutMs?: number;
@@ -9299,7 +9299,7 @@ interface actblueDonationPage {
     /**
      * DEFAULT for a bare "secure.actblue.com": call searchDirectory({}) at once. Searches the
      * ActBlue directory by name (candidate, committee, cause); returns each entity with its donate
-     * form url, 20 per page.
+     * form url; page sizes vary, follow nextPageHint.
      */
     searchDirectory(args: actblueSearchArgs): Promise<actblueEntityPage>;
 
@@ -48905,6 +48905,71 @@ interface DevtoProfile {
   }
 }
 
+declare namespace BowmarkProvider_dexscreener {
+  // ── DEX Screener — the unit's own declarations, verbatim ──
+interface dexscreenerToken {
+  address: string;
+  name: string | null;
+  symbol: string | null;
+}
+
+interface dexscreenerWindowed { // per time window: 5 minutes, 1, 6 and 24 hours
+  m5: number | null;
+  h1: number | null;
+  h6: number | null;
+  h24: number | null;
+}
+
+interface dexscreenerPair {
+  chainId: string;
+  dexId: string | null;
+  pairAddress: string;
+  url: string | null; // the pair's dexscreener.com page
+  labels: string[];
+  baseToken: dexscreenerToken;
+  quoteToken: dexscreenerToken;
+  priceUsd: number | null;
+  priceNative: number | null; // base token price in quote token
+  liquidityUsd: number | null;
+  fdv: number | null;
+  marketCap: number | null;
+  volumeUsd: dexscreenerWindowed;
+  priceChangePct: dexscreenerWindowed;
+  buys: dexscreenerWindowed;
+  sells: dexscreenerWindowed;
+  pairCreatedAt: string | null; // ISO-8601
+  websites: string[];
+  socials: { type: string | null; url: string }[];
+}
+
+  /**
+   * DEX Screener (dexscreener.com) — live crypto DEX pairs on every chain: search tokens by
+   * name, symbol or address, then price in USD, liquidity, volume, buys/sells, FDV and market
+   * cap per pool.
+   */
+  interface Unit {
+    /**
+     * Reads one DEX trading pair on DEX Screener by chain id and pair address: base/quote token,
+     * USD and native price, liquidity, 24h/6h/1h/5m volume, buys and sells, price change, FDV,
+     * market cap and creation time.
+     */
+    getPair(chainId: string, pairAddress: string): Promise<dexscreenerPair>;
+
+    /**
+     * Lists every DEX pool DEX Screener tracks for one token (chain id + token contract address),
+     * sorted by USD liquidity, each with price, liquidity, volume and price change.
+     */
+    getTokenPairs(chainId: string, tokenAddress: string): Promise<dexscreenerPair[]>;
+
+    /**
+     * Searches DEX Screener for crypto trading pairs by token name, symbol or address (e.g.
+     * "PEPE", "SOL/USDC"), across every chain, returning price in USD, liquidity, 24h volume,
+     * price change, FDV and market cap per pair.
+     */
+    searchPairs(query: string): Promise<dexscreenerPair[]>;
+  }
+}
+
 declare namespace BowmarkProvider_dhl {
   // ── DHL — the unit's own declarations, verbatim ──
 interface dhlQuoteArgs {
@@ -59990,6 +60055,101 @@ interface FamousFootwearProductDetail extends FamousFootwearProduct {
      * description, and whether it is final sale or excluded from coupons.
      */
     getProduct(args: {itemNumber: string} | {url: string}): Promise<FamousFootwearProductDetail>;
+  }
+}
+
+declare namespace BowmarkProvider_fanatics {
+  // ── Fanatics — the unit's own declarations, verbatim ──
+interface FanaticsProduct {
+  id: string;
+  title: string;
+  brand: string | null;
+  price: number | null; // current price, USD
+  regularPrice: number | null; // pre-markdown price, USD
+  onSale: boolean;
+  couponPrice: number | null; // price after the site-wide coupon the page advertises, else null
+  rating: number | null; // average stars out of 5, when shown
+  ratingCount: number | null;
+  imageUrl: string | null;
+  url: string; // product page; pass to getProduct
+}
+
+interface FanaticsSearchResult {
+  query: string;
+  page: number; // the site's result page this came from (72 rows each)
+  coverage: ListCoverage; // rows returned vs the site's total; pass `coverage.nextCursor` back as `after` for the next rows, null at the end
+  totalCount: number | null; // all matches on the site
+  url: string; // the search page that was read
+  products: FanaticsProduct[];
+}
+
+interface FanaticsSearchArgs {
+  query: string;
+  limit?: number; // max rows, default 24, max 72
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged with the same query
+}
+
+interface FanaticsSize {
+  size: string;
+  available: boolean;
+  itemId: string;
+}
+
+interface FanaticsProductDetail {
+  id: string;
+  title: string;
+  brand: string | null;
+  price: number | null; // current price, USD
+  regularPrice: number | null; // pre-markdown price, USD
+  onSale: boolean;
+  couponPrice: number | null; // price after the site-wide coupon the page advertises, else null
+  rating: number | null; // average stars out of 5, when shown
+  ratingCount: number | null;
+  imageUrl: string | null;
+  url: string; // product page; pass to getProduct
+  description: string | null;
+  details: string[];
+  league: string[];
+  team: string[];
+  players: string[];
+  gender: string[];
+  categories: string[];
+  colors: string[];
+  sizes: FanaticsSize[];
+  inStock: boolean;
+  images: string[];
+  breadcrumb: string[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * Searches Fanatics (fanatics.com), the officially licensed sports fan-gear store — jerseys,
+   * hats, apparel and collectibles for NFL, NBA, MLB, NHL and college teams — and reads a
+   * product's price, sizes, stock and details.
+   */
+  interface Unit {
+    /**
+     * Reads one Fanatics product page by url: title, brand, current and regular price, coupon
+     * price, rating, description, details, league, team, players, colors, sizes with availability,
+     * stock and images.
+     */
+    getProduct(url: string): Promise<FanaticsProductDetail>;
+
+    /**
+     * Searches Fanatics' live catalog by keyword, like its own search bar (team, player, item),
+     * and returns product rows: id, title, brand, current and regular price, on-sale flag, coupon
+     * price, rating, image and product url, plus the total match count. `coverage.nextCursor` goes
+     * back as `after` for the next rows; null at the end.
+     */
+    search(args: string | FanaticsSearchArgs): Promise<FanaticsSearchResult>;
   }
 }
 
@@ -80164,6 +80324,16 @@ interface HuggingFaceRepoArgs {
   limit?: number;
 }
 
+interface HuggingFaceRepoListArgs {
+  id: string;
+  type?: "model" | "dataset" | "space";
+  revision?: string;
+  path?: string;
+  recursive?: boolean;
+  limit?: number;
+  after?: string;
+}
+
 interface HuggingFaceRepoEntry {
   type: "file" | "directory";
   path: string;
@@ -80201,6 +80371,7 @@ interface HuggingFaceDiscussionArgs {
   status?: "all" | "open" | "closed";
   page?: number;
   num?: number;
+  after?: string;
 }
 
 interface HuggingFaceDiscussionRow {
@@ -80221,6 +80392,7 @@ interface HuggingFaceDiscussionList {
   total: number | null;
   page: number;
   discussions: HuggingFaceDiscussionRow[];
+  coverage: ListCoverage; // "limit" = more pages remain and coverage.nextCursor (pass as `after`) reads on; "complete" = the Hub has no more. available is the Hub's own count
 }
 
 interface HuggingFaceDiscussionEvent {
@@ -80752,9 +80924,13 @@ interface HuggingFaceNotifications {
      * The files and folders of a public model, dataset or Space repo (`type` defaults to model) at
      * a `revision` (default main), with sizes and whether a file is stored in LFS. `path` opens a
      * subfolder, `recursive: true` walks everything. THROWS on a repo the Hub has no public copy
-     * of. Example: listRepoFiles({ id: "openai-community/gpt2" }).
+     * of. Example: listRepoFiles({ id: "openai-community/gpt2" }). The array also carries
+     * `coverage` (the Hub states no total; a folder past 1,000 entries comes in pages): pass
+     * `rows.coverage?.nextCursor` back as `after` with the same arguments for the next page, null
+     * when the folder ended. `coverage` does not survive `JSON.stringify(rows)`, so read it off
+     * the array first.
      */
-    listRepoFiles(args: string | HuggingFaceRepoArgs): Promise<HuggingFaceRepoEntry[]>;
+    listRepoFiles(args: string | HuggingFaceRepoListArgs): Promise<HuggingFaceRepoEntry[]>;
 
     /**
      * One text file from a public repo, README.md (the model or dataset card) by default, or any
@@ -80767,15 +80943,22 @@ interface HuggingFaceNotifications {
     /**
      * The commit history of a public model, dataset or Space repo, newest first: id, title,
      * message, author usernames and date. `revision` defaults to main; `limit` 1-100, default 20.
-     * Example: listRepoCommits({ id: "openai-community/gpt2", limit: 5 }).
+     * Example: listRepoCommits({ id: "openai-community/gpt2", limit: 5 }). The array also carries
+     * `coverage` with the Hub's own commit total (`available`): pass `rows.coverage?.nextCursor`
+     * back as `after` with the same id and revision for the next page (it keeps the first page's
+     * `limit`), null when the history ended. `coverage` does not survive `JSON.stringify(rows)`,
+     * so read it off the array first.
      */
-    listRepoCommits(args: string | HuggingFaceRepoArgs): Promise<HuggingFaceCommit[]>;
+    listRepoCommits(args: string | HuggingFaceRepoListArgs): Promise<HuggingFaceCommit[]>;
 
     /**
      * The discussions and pull requests on a public model, dataset or Space repo, newest first, 50
      * a page: number, title, status, author, comment count and url, plus `total`. `status` is
      * "all" (default), "open" or "closed" (closed includes merged); `page` starts at 0. Example:
-     * listDiscussions({ id: "openai-community/gpt2", status: "open" }).
+     * listDiscussions({ id: "openai-community/gpt2", status: "open" }). `coverage.available` is
+     * the count the Hub states: pass `coverage.nextCursor` back as `after` with the same id and
+     * status for the next page (a discussion opened meanwhile is not repeated), null when the list
+     * ended.
      */
     listDiscussions(args: HuggingFaceDiscussionArgs): Promise<HuggingFaceDiscussionList>;
 
@@ -112419,6 +112602,7 @@ interface NpsAlerts {
   total: number;
   pageSize: number; // rows this page returned
   warnings?: string[]; // present when the page carried fewer rows than exist
+  newestIndexedAgeDays: number | null;
   alerts: NpsAlert[];
 }
 
@@ -112594,6 +112778,8 @@ interface NpsRoadEvents {
   pageSize: number; // rows this page returned
   warnings?: string[]; // present when the page carried fewer rows than exist
   start: number;
+  feedUpdatedAt: string | null;
+  feedAgeHours: number | null;
   roadEvents: NpsRoadEvent[];
 }
 
@@ -152550,6 +152736,9 @@ interface AtlanticComment {
      */
     getAccount(opts?: ConnectionOption): Promise<AtlanticAccount>;
 
+    /** Lists the Atlantic newsletters the signed-in caller receives. Needs the caller's sign-in. */
+    listMyNewsletters(opts?: ConnectionOption): Promise<{ slug: string; name: string; subscribed: boolean }[]>;
+
     /**
      * Changes the signed-in caller's Atlantic account name or email and returns the updated
      * account.
@@ -156312,6 +156501,35 @@ interface TimeanddateDuration {
   source: string;
 }
 
+interface TimeanddateCalendarArgs {
+  year?: number;
+  country?: string;
+}
+
+interface TimeanddateCalendar {
+  year: number;
+  country: string;
+  countryId: number;
+  months: TimeanddateCalendarMonth[];
+  holidays: TimeanddateCalendarHoliday[];
+  source: string;
+}
+
+interface TimeanddateCalendarMonth {
+  month: number;
+  name: string;
+  days: number;
+  firstWeekday: string;
+  holidays: { date: string; name: string }[];
+}
+
+interface TimeanddateCalendarHoliday {
+  date: string;
+  name: string;
+  slug: string | null;
+  dayOff: boolean;
+}
+
   /**
    * timeanddate.com: search for a city, country or time zone and get its world clock, weather,
    * time zone, DST change and sunrise/sunset pages.
@@ -156417,6 +156635,13 @@ interface TimeanddateDuration {
      * (federal, state, observance) and where it applies, with its slug for getHoliday.
      */
     listHolidays(args: TimeanddateHolidaysArgs): Promise<TimeanddateHolidays>;
+
+    /**
+     * "A year's calendar for a country — /calendar/?year=&country= — e.g. `getCalendar({ year:
+     * 2027, country: "United States" })`: all twelve months (days, first weekday, holidays on each
+     * date) plus the country's holiday list with day-off marks and slugs for getHoliday."
+     */
+    getCalendar(args: TimeanddateCalendarArgs): Promise<TimeanddateCalendar>;
 
     /**
      * One holiday — /holidays/<country>/<holiday-slug> — e.g. `getHoliday({ country: "us",
@@ -653578,6 +653803,7 @@ interface BowmarkProviders {
   developersopenai: BowmarkProvider_developersopenai.Unit;
   deviantart: BowmarkProvider_deviantart.Unit;
   devto: BowmarkProvider_devto.Unit;
+  dexscreener: BowmarkProvider_dexscreener.Unit;
   dhl: BowmarkProvider_dhl.Unit;
   dice: BowmarkProvider_dice.Unit;
   dickssportinggoods: BowmarkProvider_dickssportinggoods.Unit;
@@ -653643,6 +653869,7 @@ interface BowmarkProviders {
   faceforwardaesthetics: BowmarkProvider_faceforwardaesthetics.Unit;
   facerealityskincare: BowmarkProvider_facerealityskincare.Unit;
   famousfootwear: BowmarkProvider_famousfootwear.Unit;
+  fanatics: BowmarkProvider_fanatics.Unit;
   fandango: BowmarkProvider_fandango.Unit;
   fandom: BowmarkProvider_fandom.Unit;
   fareharbor: BowmarkProvider_fareharbor.Unit;
