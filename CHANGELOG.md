@@ -7,6 +7,231 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.113.0 (2026-12-17)
+
+**Websites**
+
+- +129 websites, +1,755 functions, -67 websites, -458 functions. 167,888 websites and 1,760,314 functions in all.
+
+Added:
+
+- 68 websites, functions not listed yet:
+  - akiiko.com
+  - auriglo.com
+  - bombatex.com
+  - boxhero.co
+  - catfootwear.com.mx
+  - cautiva.com.ar
+  - chl-store.com
+  - cityjeans.com
+  - cleverbikes.de
+  - creative-arcades.com
+  - dappnode.com
+  - dilmahtea.com
+  - elyndi.com
+  - facilsolucoes.com.br
+  - farchioni1780.com
+  - fashiontiger.nl
+  - fina.hr
+  - fisiomarket.com
+  - flur.ca
+  - foundrylighting.com
+  - gizmania.ru
+  - glynhopkinpartsonline.co.uk
+  - guesswheretrips.com
+  - idyllwind.com
+  - jaki.co.uk
+  - keystonecrypt.com
+  - lonsdale.de
+  - luckydiscgolf.com
+  - maneaddicts.com
+  - marevacollection.com
+  - medle.mn
+  - midnightchhaya.com
+  - mila-ht.com
+  - miraenchoco.com
+  - modehaus.de
+  - mtmcase-gard.com
+  - mtwyouth.org
+  - mymuse.in
+  - noissey.com
+  - orelvane.com
+  - orpcatalog.id
+  - ozelbeslenme.com
+  - paragfragrances.in
+  - pawlumcare.com
+  - precchio.com
+  - precisemodule.com
+  - provenskincare.com
+  - punch4parkinsons.org
+  - quiltmania.de
+  - reginaspecialties.com
+  - renaud-bray.com
+  - sapphirestudios.com.pk
+  - sapporo.co.il
+  - shaikhsaeed.com
+  - sklepsmary.pl
+  - spacegarden.de
+  - tangzu.net
+  - techmarkit.co.za
+  - thelavishdesigns.com
+  - thinlizzy.co.nz
+  - tizza.pe
+  - topperfumesmiami.com
+  - turaag.com
+  - wayu.cl
+  - wellfittreadmill.com
+  - whatavitamin.com
+  - wilkinsonsword.com
+  - yodeyma.es
+- 42 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - absorbmore.com
+  - ateneaprofesional.com
+  - boe.com.pk
+  - buckleybelts.com
+  - butlers.com
+  - buydirectny.com
+  - childsplayclothing.com
+  - dressforsuccess.dk
+  - elinorjewels.com
+  - endurrad.com
+  - enjoylifefoods.com
+  - espressomaschinendoctor.de
+  - galacticarmory.net
+  - greengridiron.com
+  - gullysports.in
+  - happygira.com
+  - iheartraves.com
+  - jackrogersusa.com
+  - karajjaipur.com
+  - keepsakequilting.com
+  - lazarusdouvos.com
+  - maharaniofficial.com
+  - maheejaipur.com
+  - meerzah.pk
+  - merinotech.eu
+  - mestizanewyork.com
+  - miasuite.it
+  - mscfun.com
+  - noidapiccoli.com
+  - onestopfurniturestores.com
+  - ovaisabayacollection.in
+  - protees.pk
+  - riiroo.com
+  - schee.shop
+  - secretlinenstore.com
+  - semcostura.com
+  - simplybearings.co.uk
+  - spiritpieces.com
+  - trueshotammo.com
+  - trynavaro.com
+  - uathayam.in
+  - zarqunpremium.com
+- 9 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - alexandrasbridalboutique.com
+  - asiamarket.ie
+  - cornbellys.com
+  - divebombindustries.com
+  - fcsg.ch
+  - helloadorn.com
+  - intersport.dk
+  - philipmorrisdirect.co.uk
+  - pittsburghsprayequip.com
+- 7 websites, each with `search_shop_policies_and_faqs`:
+  - amicienatura.it
+  - boteboard.com
+  - honeyflow.com
+  - nightshiftmerch.com
+  - nikura.com
+  - socalbrewingsupply.com
+  - taverneducollectionneur.com
+- ablibrary.net: `add_book_to_collection`, `book_contents`, `book_details`, `book_list`, `bookmark_delete`, `bookmark_list`, `bookmark_upsert`, `category_list`, `collection_delete`, `collection_details`, `collection_list`, `collection_upsert`, `contributor_list`, `language_list`, `pages_meta`, `publisher_list`, `remove_book_from_collection`, `search`, `search_in_book`, `table_of_contents`
+- productionlist.com: `get_company`, `get_production`, `get_taxonomies`, `search_companies`, `search_productions`
+- ncl.com: `getShip`, `listShips`
+
+Changed:
+
+- mlb.com: added `addFavorite`, `removeFavorite`, `unsubscribeFromNewsletter`, `updateProfile`
+- branchbasics.com: added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- merriam-webster.com: added `getAccountSettings`
+- lowes.com: added `listCategories`
+
+Removed:
+
+- 31 websites, functions not listed yet:
+  - 4wdwarehouse.co.nz
+  - adamheath.com.au
+  - blacktiecbd.net
+  - byggbay.se
+  - confortauto.com
+  - degrenne.fr
+  - discoverpacifico.com
+  - duradwell.com
+  - electrolabmedic.com
+  - evana.ro
+  - featherlitestore.com
+  - goviers.co.uk
+  - kimboaustralia.com
+  - mipiaci.co.nz
+  - mountainhighoutfitters.com
+  - orionzjewels.com
+  - ownd.in
+  - parmosotel.com
+  - perfumerialamundial.cl
+  - purefemm.com
+  - scarpediem.eu
+  - southwestbusiness.ca
+  - teckpot.com
+  - thecambridgeshop.com
+  - theshipsstore.com
+  - topperskit.com
+  - tshepo.shop
+  - tuttibambini.com
+  - valoraflooring.ca
+  - vazza.com.mx
+  - xopoutdoors.com
+- 24 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - acdirect.com
+  - ajtoys.co.uk
+  - arthurhendon.com
+  - c21stores.com
+  - calderalab.com
+  - canvasbusinessmodel.com
+  - coogi.com
+  - espressoparts.com
+  - greenmnky.de
+  - hue.com
+  - jwpei.fr
+  - kaikofidgets.com
+  - kiyonna.com
+  - lightwaverf.com
+  - mygardenflag.com
+  - nourishedlife.com.au
+  - p3tuning-performanceparts.com
+  - patternbeauty.com
+  - pm-antiques.co.uk
+  - sexyrealsexdolls.com
+  - thepoolfactory.com
+  - tuesdayknightgames.com
+  - uncovercreations.com
+  - yves-salomon.com
+- 6 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - 121wholesale.co.uk
+  - bassins.com
+  - citygrounds.com
+  - extrabutterny.com
+  - nakedcashmere.com
+  - theroweboutique.com
+- 4 websites, each with `search_shop_policies_and_faqs`:
+  - lonewolfpaintball.com
+  - maxmotorsport.co.za
+  - rezetstore.com
+  - wollplatz.de
+- aiseo.ai: `article_generate`, `autopilot_approve`, `autopilot_change`, `autopilot_edit_draft`, `autopilot_overview`, `autopilot_panel`, `autopilot_read_draft`, `autopilot_restore`, `autopilot_revise_draft`, `autopilot_turn_down`, `autopilot_update_settings`, `get_seo_overview`
+- globalquakemodel.org: `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.112.0 (2026-12-17)
 
 **Websites**

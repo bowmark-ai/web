@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: b2e6a013a5deaa1b43a569202aa5f11e660c051c35cdc2a6dd098e99415267b6
-// 104 capabilities, 1198 providers, 7540 typed functions, 20 refused.
+// Manifest version: 9e976d853cc466922e1e0acc33fec8e69a653e78fa6e0573f2e698740e4d10b8
+// 104 capabilities, 1199 providers, 7547 typed functions, 20 refused.
 // 153,055 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -98596,6 +98596,16 @@ interface LowesStoreDetail {
   nearby: LowesStore[]; // neighbouring stores with distance
 }
 
+interface LowesCategory {
+  name: string;
+  slug: string; // the /c/<slug> path segment, e.g. "Appliances"
+  url: string;
+}
+
+interface LowesCategoriesResult {
+  categories: LowesCategory[];
+}
+
   /**
    * Search Lowe's (lowes.com) product catalog — tools, hardware, appliances, home improvement —
    * and get each listing's price, brand, model, item number, rating and link.
@@ -98636,6 +98646,12 @@ interface LowesStoreDetail {
      * browser load, so expect 15-40 s.
      */
     getStore(args: LowesGetStoreArgs): Promise<LowesStoreDetail>;
+
+    /**
+     * Lists Lowe's departments from the home page (Appliances, Tools, Lawn & Garden …) with the
+     * slug and /c/ link each department page uses. A real browser load, so expect 15-40 s.
+     */
+    listCategories(): Promise<LowesCategoriesResult>;
   }
 }
 
@@ -106512,6 +106528,30 @@ interface MlbProspect {
     listNewsletterSubscriptions(opts?: ConnectionOption): Promise<unknown>;
 
     /**
+     * Edits the signed-in caller's MLB account profile fields (pass { fields: { <profileField>:
+     * value } }, names as read from getAccount). A write; an authFunction.
+     */
+    updateProfile(args: {fields: Record<string, string | number | boolean | null>}, opts?: ConnectionOption): Promise<{ updated: string[] }>;
+
+    /**
+     * Adds a team or player (MLB id from listTeams or searchPlayers) to the signed-in caller's
+     * favourites; { kind, id, primary? }. A write; an authFunction.
+     */
+    addFavorite(args: {kind: "team" | "player", id: number, primary?: boolean}, opts?: ConnectionOption): Promise<{ favoriteTeamId: number | null; followedTeamIds: number[]; favoritePlayerIds: number[] }>;
+
+    /**
+     * Removes a team or player from the signed-in caller's favourites; { kind, id }. A write; an
+     * authFunction.
+     */
+    removeFavorite(args: {kind: "team" | "player", id: number, primary?: boolean}, opts?: ConnectionOption): Promise<{ favoriteTeamId: number | null; followedTeamIds: number[]; favoritePlayerIds: number[] }>;
+
+    /**
+     * Opts the signed-in caller out of MLB newsletters by list id (from
+     * listNewsletterSubscriptions) or all of them. A write; an authFunction.
+     */
+    unsubscribeFromNewsletter(args: {listIds?: number[], all?: boolean}, opts?: ConnectionOption): Promise<{ unsubscribed: number[] | "all" }>;
+
+    /**
      * Makes a NEW MLB account with the person's own email and password, in a session. Pauses with
      * `needs_code` / `needs_phone` whenever the site wants something only the person has; continue
      * with `confirmSignup` in the same session. Ends `signed_up` with the login saved and the
@@ -109519,6 +109559,48 @@ interface NbcSportsArticle {
 
     /** Read one NBC Sports article in full: headline, authors, publish time, section and body text. */
     getArticle(args: NbcSportsGetArticleArgs): Promise<NbcSportsArticle>;
+  }
+}
+
+declare namespace BowmarkProvider_ncl {
+  // ── Norwegian Cruise Line — the unit's own declarations, verbatim ──
+interface nclShipLink {
+  slug: string;
+  name: string;
+  url: string;
+}
+
+interface nclHighlight {
+  title: string;
+  description: string;
+  deck: string | null;
+}
+
+interface nclShip {
+  slug: string;
+  name: string;
+  url: string;
+  description: string | null;
+  yearBuilt: number | null;
+  guestCapacity: number | null;
+  length: string | null;
+  crew: number | null;
+  highlights: nclHighlight[]; // featured venues; empty if the page lists none
+}
+
+  /**
+   * Norwegian Cruise Line's fleet: list every ship, and read one ship's facts (year built, guest
+   * capacity, length, crew) and featured venues.
+   */
+  interface Unit {
+    /** Lists every Norwegian Cruise Line ship on ncl.com with its slug and page URL. */
+    listShips(): Promise<nclShipLink[]>;
+
+    /**
+     * Reads one ship's page: year built, guest capacity, length, crew, intro and featured venues
+     * with their decks. Takes a slug from listShips or the ship's URL.
+     */
+    getShip(slug: string): Promise<nclShip>;
   }
 }
 
@@ -159920,6 +160002,7 @@ interface TumblrFollowersArgs {
   blog: string; // A blog the signed-in caller owns.
   limit?: number; // 1-20, default 20.
   offset?: number;
+  cursor?: string; // coverage.nextCursor off the previous page; takes the place of offset.
 }
 
 interface TumblrReblogResult {
@@ -159938,6 +160021,7 @@ interface TumblrFollowersPage {
   totalFollowers: number;
   followers: TumblrFollower[];
   nextOffset: number | null; // Pass as offset for the next page, or null on the last.
+  coverage: ListCoverage; // "limit" = more pages remain: pass coverage.nextCursor back as cursor; "complete" = the last page.
 }
 
 interface TumblrBlogSummary {
@@ -159987,11 +160071,13 @@ interface TumblrPostPage {
   posts: TumblrPost[];
   totalPosts: number;
   nextCursor: string | null; // Pass back as cursor for the next page; null on the last page.
+  coverage: ListCoverage; // "limit" = more pages remain: pass coverage.nextCursor back as cursor; "complete" = the last page.
 }
 
 interface TumblrSearchPage {
   posts: TumblrPost[];
   nextCursor: string | null; // Pass back as cursor for the next page; null on the last page.
+  coverage: ListCoverage; // "limit" = more pages remain: pass coverage.nextCursor back as cursor; "complete" = the last page.
 }
 
 interface TumblrSearchPostsArgs {
@@ -160035,6 +160121,7 @@ interface TumblrFindTagArgs {
   tag: string; // The tag, with or without a leading #.
   limit?: number; // 1-20, default 20.
   before?: number | string; // A previous page's nextCursor (a unix timestamp, as a number or a string).
+  cursor?: string; // A previous page's nextCursor; the same thing as before.
 }
 
 interface TumblrPostNote {
@@ -160122,17 +160209,20 @@ interface TumblrFeedArgs {
 interface TumblrFeedPage {
   posts: TumblrPost[];
   nextCursor: string | null; // Pass back as cursor for the next page; null on the last.
+  coverage: ListCoverage; // "limit" = more pages remain: pass coverage.nextCursor back as cursor; "complete" = the last page.
 }
 
 interface TumblrLikesPage {
   posts: TumblrPost[];
   totalLikes: number;
   nextCursor: string | null;
+  coverage: ListCoverage; // "limit" = more pages remain: pass coverage.nextCursor back as cursor; "complete" = the last page.
 }
 
 interface TumblrFollowingArgs {
   limit?: number;
   offset?: number;
+  cursor?: string; // coverage.nextCursor off the previous page; takes the place of offset.
 }
 
 interface TumblrFollowedBlog {
@@ -160146,6 +160236,7 @@ interface TumblrFollowingPage {
   totalBlogs: number;
   blogs: TumblrFollowedBlog[];
   nextOffset: number | null; // Pass as offset for the next page, or null on the last.
+  coverage: ListCoverage; // "limit" = more pages remain: pass coverage.nextCursor back as cursor; "complete" = the last page.
 }
 
 interface TumblrNotificationsArgs {
@@ -160176,17 +160267,20 @@ interface TumblrNotification {
 interface TumblrNotificationsPage {
   notifications: TumblrNotification[];
   nextCursor: string | null;
+  coverage: ListCoverage; // "limit" = more pages remain: pass coverage.nextCursor back as cursor; "complete" = the last page.
 }
 
 interface TumblrAsksArgs {
   blog: string; // The signed-in caller's own blog.
   limit?: number;
   offset?: number;
+  cursor?: string; // coverage.nextCursor off the previous page; takes the place of offset.
 }
 
 interface TumblrAsksPage {
   asks: TumblrPost[]; // Asks and submissions waiting in the inbox, as post rows.
   nextOffset: number | null; // Pass as offset for the next page, or null on the last.
+  coverage: ListCoverage; // "limit" = more pages remain: pass coverage.nextCursor back as cursor; "complete" = the last page.
 }
 
 interface TumblrDraftsArgs {
@@ -160194,12 +160288,14 @@ interface TumblrDraftsArgs {
   state?: "draft" | "queue"; // "draft" (default) or "queue".
   limit?: number;
   offset?: number;
+  cursor?: string; // coverage.nextCursor off the previous page; takes the place of offset.
 }
 
 interface TumblrDraftsPage {
   state: "draft" | "queue";
   posts: TumblrPost[];
   nextOffset: number | null; // Pass as offset for the next page, or null on the last.
+  coverage: ListCoverage; // "limit" = more pages remain: pass coverage.nextCursor back as cursor; "complete" = the last page.
 }
 
 interface TumblrFollowedTagsPage {
@@ -160226,6 +160322,15 @@ interface TumblrTagArgs {
 interface TumblrTagResult {
   ok: true;
   tag: string; // The tag as sent, without the "#".
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -654200,6 +654305,7 @@ interface BowmarkProviders {
   nationalbusinessfurniture: BowmarkProvider_nationalbusinessfurniture.Unit;
   nbcnews: BowmarkProvider_nbcnews.Unit;
   nbcsports: BowmarkProvider_nbcsports.Unit;
+  ncl: BowmarkProvider_ncl.Unit;
   nclottery: BowmarkProvider_nclottery.Unit;
   nerdwallet: BowmarkProvider_nerdwallet.Unit;
   netflix: BowmarkProvider_netflix.Unit;

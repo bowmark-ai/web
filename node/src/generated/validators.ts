@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: b2e6a013a5deaa1b43a569202aa5f11e660c051c35cdc2a6dd098e99415267b6
-// 7512 checked, 20 unchecked.
+// Manifest version: 9e976d853cc466922e1e0acc33fec8e69a653e78fa6e0573f2e698740e4d10b8
+// 7519 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "b2e6a013a5deaa1b43a569202aa5f11e660c051c35cdc2a6dd098e99415267b6",
+  "version": "9e976d853cc466922e1e0acc33fec8e69a653e78fa6e0573f2e698740e4d10b8",
   "units": {
     "address_validation": {
       "defs": {
@@ -141033,14 +141033,16 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
-        ]
+        ],
+        "listCategories": []
       },
       "digests": {
-        "search": "a945cdaa5950273b",
-        "getProduct": "bc2d402fccbf22d1",
-        "getProductReviews": "3ea6d6301058daeb",
-        "findStores": "80c465c798614677",
-        "getStore": "6b8d9857491beb6e"
+        "search": "f7dc8efd40fd50de",
+        "getProduct": "550d46220def8474",
+        "getProductReviews": "0b322827e9fe5f10",
+        "findStores": "b951a2751b76ece5",
+        "getStore": "333cc2def71297b1",
+        "listCategories": "a18a51e7391c04d7"
       }
     },
     "providers.lufthansa": {
@@ -154051,6 +154053,229 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "updateProfile": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "fields",
+                  "schema": {
+                    "k": "record",
+                    "value": {
+                      "k": "union",
+                      "of": [
+                        {
+                          "k": "string"
+                        },
+                        {
+                          "k": "number"
+                        },
+                        {
+                          "k": "boolean"
+                        },
+                        {
+                          "k": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "addFavorite": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "kind",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "team"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "player"
+                      }
+                    ]
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "id",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "primary",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "removeFavorite": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "kind",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "team"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "player"
+                      }
+                    ]
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "id",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "primary",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "unsubscribeFromNewsletter": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "listIds",
+                  "schema": {
+                    "k": "array",
+                    "of": {
+                      "k": "number"
+                    }
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "all",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -154113,6 +154338,10 @@ export const VALIDATORS: ValidatorTable = {
         "getAccount": "5746718d731d76e3",
         "listFavorites": "e65e32ce67cf5703",
         "listNewsletterSubscriptions": "5746718d731d76e3",
+        "updateProfile": "7d0fe87ab9f6d82c",
+        "addFavorite": "c057f26961c64e15",
+        "removeFavorite": "c057f26961c64e15",
+        "unsubscribeFromNewsletter": "a55a47f78fa63eac",
         "signup": "eb04db54cb1fdd6b",
         "confirmSignup": "a83386ce32accc93"
       }
@@ -158420,6 +158649,25 @@ export const VALIDATORS: ValidatorTable = {
         "search": "92b997713480a4cf",
         "listSection": "e99216be2ae3369e",
         "getArticle": "57ea49c716303131"
+      }
+    },
+    "providers.ncl": {
+      "defs": {},
+      "functions": {
+        "listShips": [],
+        "getShip": [
+          {
+            "name": "slug",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listShips": "a2b3fe839b002549",
+        "getShip": "c321e48a0ea3c3a1"
       }
     },
     "providers.nclottery": {
@@ -231730,6 +231978,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "cursor",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -231872,6 +232127,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "cursor",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -231993,6 +232255,13 @@ export const VALIDATORS: ValidatorTable = {
                 ]
               },
               "optional": true
+            },
+            {
+              "name": "cursor",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -232019,6 +232288,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "cursor",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -232036,6 +232312,13 @@ export const VALIDATORS: ValidatorTable = {
               "name": "offset",
               "schema": {
                 "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "cursor",
+              "schema": {
+                "k": "string"
               },
               "optional": true
             }
@@ -233125,39 +233408,39 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findBlog": "0e2c14f272a65fe9",
-        "getBlogInfo": "7f586c9abe24087c",
-        "getBlogPosts": "8346f4dfd8493fd1",
-        "getPost": "af92e516f9dbcd3d",
-        "searchBlogPosts": "8ef6771f17bdadee",
-        "searchPosts": "587e4c15956dc3b3",
-        "getTagTimeline": "ce2043a4cd2b769d",
-        "getTrendingPosts": "9c60d408d72b1005",
-        "findTag": "201b5c36a7dbb477",
-        "getPostNotes": "01cf121869c18036",
-        "getTrendingTags": "ba21048f32ddc332",
-        "likePost": "f7278306ecf45b94",
-        "unlikePost": "f7278306ecf45b94",
-        "followBlog": "3dcf0e9583f13c3e",
-        "unfollowBlog": "3dcf0e9583f13c3e",
-        "reblogPost": "75777f524faae07e",
-        "unreblogPost": "c16592c3ed57114a",
-        "deletePost": "c16592c3ed57114a",
-        "listBlogFollowers": "1fd06d242b082353",
-        "createPost": "92d8578626d08561",
-        "editPost": "3f69e1adac4204e1",
-        "sendMessage": "84f00bf98edd2652",
-        "getDashboard": "7b42a392195f32ff",
-        "listFollowing": "d943c42e26feff87",
-        "listLikes": "9f8b6155fbcff33b",
-        "listMyBlogs": "d75d22d4f86a82b3",
-        "listNotifications": "4d6611c6b3b929c2",
-        "listAsks": "0a2043e37fd454e0",
-        "listDrafts": "8cee89e276955602",
-        "listFollowedTags": "36d45745f410082e",
-        "updateBlogInfo": "deb70d41fe12a134",
-        "followTag": "989e53fd93f0fe8f",
-        "unfollowTag": "989e53fd93f0fe8f"
+        "findBlog": "9015246666696bc7",
+        "getBlogInfo": "78766cd58f1e1a31",
+        "getBlogPosts": "d00a1c88050422b9",
+        "getPost": "3cb39645d5eb6a1b",
+        "searchBlogPosts": "6f168118a1fa54c6",
+        "searchPosts": "deeb5479535c5684",
+        "getTagTimeline": "989b7f79b73dc675",
+        "getTrendingPosts": "ecd74beac99952ab",
+        "findTag": "23611ca12703c2cf",
+        "getPostNotes": "536ffcdf27b42762",
+        "getTrendingTags": "a5c27e4376e3c3d8",
+        "likePost": "856431fb60642bab",
+        "unlikePost": "856431fb60642bab",
+        "followBlog": "5818d9d3859b374c",
+        "unfollowBlog": "5818d9d3859b374c",
+        "reblogPost": "7c519b5844997a8f",
+        "unreblogPost": "5a1fd90f40ecfd94",
+        "deletePost": "5a1fd90f40ecfd94",
+        "listBlogFollowers": "954beed3764f0b97",
+        "createPost": "ba62898f02102f62",
+        "editPost": "5e23e67d9ad22966",
+        "sendMessage": "d4ef60039087b806",
+        "getDashboard": "e87da633629a37e5",
+        "listFollowing": "897897e6739b61e4",
+        "listLikes": "90ebf695f38f5d52",
+        "listMyBlogs": "0de1871f3035b783",
+        "listNotifications": "e8e3b60b19d6dd26",
+        "listAsks": "bd9662fee30e9f2a",
+        "listDrafts": "7bdfa1fcfee1873b",
+        "listFollowedTags": "1beb05c793e62869",
+        "updateBlogInfo": "f3e9c7043139834f",
+        "followTag": "2b9b6a5862b3d083",
+        "unfollowTag": "2b9b6a5862b3d083"
       }
     },
     "providers.turbotax": {

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b2e6a013a5deaa1b43a569202aa5f11e660c051c35cdc2a6dd098e99415267b6
-# 104 capabilities, 1198 providers, 7512 typed functions, 20 refused.
+# Manifest version: 9e976d853cc466922e1e0acc33fec8e69a653e78fa6e0573f2e698740e4d10b8
+# 104 capabilities, 1199 providers, 7519 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -64851,6 +64851,14 @@ class Prv_lowes_LowesStoreDetail_Out(TypedDict):
     openedOn: str | None
     nearby: list[Prv_lowes_LowesStore_Out]
 
+class Prv_lowes_LowesCategoriesResult_Out(TypedDict):
+    categories: list[Prv_lowes_LowesCategory_Out]
+
+class Prv_lowes_LowesCategory_Out(TypedDict):
+    name: str
+    slug: str
+    url: str
+
 class Prv_lufthansa_LufthansaFlightStatus_Out(TypedDict):
     airline: str
     flightNumber: str
@@ -70050,6 +70058,39 @@ class Prv_mlb_listFavorites_return_Out(TypedDict):
     followedTeamIds: list[float]
     favoritePlayerIds: list[float]
 
+class Prv_mlb_updateProfile_args_In(TypedDict):
+    fields: Mapping[str, str | float | bool | None]
+
+class Prv_mlb_updateProfile_return_Out(TypedDict):
+    updated: list[str]
+
+class Prv_mlb_addFavorite_args_In(TypedDict):
+    kind: Literal["team"] | Literal["player"]
+    id: float
+    primary: NotRequired[bool]
+
+class Prv_mlb_addFavorite_return_Out(TypedDict):
+    favoriteTeamId: float | None
+    followedTeamIds: list[float]
+    favoritePlayerIds: list[float]
+
+class Prv_mlb_removeFavorite_args_In(TypedDict):
+    kind: Literal["team"] | Literal["player"]
+    id: float
+    primary: NotRequired[bool]
+
+class Prv_mlb_removeFavorite_return_Out(TypedDict):
+    favoriteTeamId: float | None
+    followedTeamIds: list[float]
+    favoritePlayerIds: list[float]
+
+class Prv_mlb_unsubscribeFromNewsletter_args_In(TypedDict):
+    listIds: NotRequired[Sequence[float]]
+    all: NotRequired[bool]
+
+class Prv_mlb_unsubscribeFromNewsletter_return_Out(TypedDict):
+    unsubscribed: list[float] | Literal["all"]
+
 class Prv_mlb_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
     channel: Literal["email"] | Literal["sms"]
@@ -71996,6 +72037,27 @@ class Prv_nbcsports_NbcSportsArticle_Out(TypedDict):
     authors: list[str]
     paragraphs: list[str]
     text: str
+
+class Prv_ncl_nclShipLink_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+
+class Prv_ncl_nclShip_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    description: str | None
+    yearBuilt: float | None
+    guestCapacity: float | None
+    length: str | None
+    crew: float | None
+    highlights: list[Prv_ncl_nclHighlight_Out]
+
+class Prv_ncl_nclHighlight_Out(TypedDict):
+    title: str
+    description: str
+    deck: str | None
 
 class Prv_nclottery_NclotteryGame_Out(TypedDict):
     game: str
@@ -106423,6 +106485,7 @@ class Prv_tumblr_TumblrPostPage_Out(TypedDict):
     posts: list[Prv_tumblr_TumblrPost_Out]
     totalPosts: float
     nextCursor: str | None
+    coverage: Prv_tumblr_ListCoverage_Out
 
 class Prv_tumblr_TumblrPost_Out(TypedDict):
     id: str
@@ -106442,6 +106505,14 @@ class Prv_tumblr_TumblrPost_Out(TypedDict):
     rebloggedFrom: str | None
     reblogKey: str
 
+class Prv_tumblr_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_tumblr_TumblrGetPostArgs_In(TypedDict):
     name: NotRequired[str]
     id: NotRequired[str]
@@ -106456,6 +106527,7 @@ class Prv_tumblr_TumblrSearchBlogPostsArgs_In(TypedDict):
 class Prv_tumblr_TumblrSearchPage_Out(TypedDict):
     posts: list[Prv_tumblr_TumblrPost_Out]
     nextCursor: str | None
+    coverage: Prv_tumblr_ListCoverage_Out
 
 class Prv_tumblr_TumblrSearchPostsArgs_In(TypedDict):
     query: str
@@ -106476,6 +106548,7 @@ class Prv_tumblr_TumblrFindTagArgs_In(TypedDict):
     tag: str
     limit: NotRequired[float]
     before: NotRequired[float | str]
+    cursor: NotRequired[str]
 
 class Prv_tumblr_TumblrGetPostNotesArgs_In(TypedDict):
     name: NotRequired[str]
@@ -106542,11 +106615,13 @@ class Prv_tumblr_TumblrFollowersArgs_In(TypedDict):
     blog: str
     limit: NotRequired[float]
     offset: NotRequired[float]
+    cursor: NotRequired[str]
 
 class Prv_tumblr_TumblrFollowersPage_Out(TypedDict):
     totalFollowers: float
     followers: list[Prv_tumblr_TumblrFollower_Out]
     nextOffset: float | None
+    coverage: Prv_tumblr_ListCoverage_Out
 
 class Prv_tumblr_TumblrFollower_Out(TypedDict):
     name: str
@@ -106585,15 +106660,18 @@ class Prv_tumblr_TumblrFeedArgs_In(TypedDict):
 class Prv_tumblr_TumblrFeedPage_Out(TypedDict):
     posts: list[Prv_tumblr_TumblrPost_Out]
     nextCursor: str | None
+    coverage: Prv_tumblr_ListCoverage_Out
 
 class Prv_tumblr_TumblrFollowingArgs_In(TypedDict):
     limit: NotRequired[float]
     offset: NotRequired[float]
+    cursor: NotRequired[str]
 
 class Prv_tumblr_TumblrFollowingPage_Out(TypedDict):
     totalBlogs: float
     blogs: list[Prv_tumblr_TumblrFollowedBlog_Out]
     nextOffset: float | None
+    coverage: Prv_tumblr_ListCoverage_Out
 
 class Prv_tumblr_TumblrFollowedBlog_Out(TypedDict):
     name: str
@@ -106605,6 +106683,7 @@ class Prv_tumblr_TumblrLikesPage_Out(TypedDict):
     posts: list[Prv_tumblr_TumblrPost_Out]
     totalLikes: float
     nextCursor: str | None
+    coverage: Prv_tumblr_ListCoverage_Out
 
 class Prv_tumblr_TumblrMyBlogsPage_Out(TypedDict):
     blogs: list[Prv_tumblr_TumblrMyBlog_Out]
@@ -106623,6 +106702,7 @@ class Prv_tumblr_TumblrNotificationsArgs_In(TypedDict):
 class Prv_tumblr_TumblrNotificationsPage_Out(TypedDict):
     notifications: list[Prv_tumblr_TumblrNotification_Out]
     nextCursor: str | None
+    coverage: Prv_tumblr_ListCoverage_Out
 
 class Prv_tumblr_TumblrNotification_Out(TypedDict):
     type: str
@@ -106635,21 +106715,25 @@ class Prv_tumblr_TumblrAsksArgs_In(TypedDict):
     blog: str
     limit: NotRequired[float]
     offset: NotRequired[float]
+    cursor: NotRequired[str]
 
 class Prv_tumblr_TumblrAsksPage_Out(TypedDict):
     asks: list[Prv_tumblr_TumblrPost_Out]
     nextOffset: float | None
+    coverage: Prv_tumblr_ListCoverage_Out
 
 class Prv_tumblr_TumblrDraftsArgs_In(TypedDict):
     blog: str
     state: NotRequired[Literal["draft"] | Literal["queue"]]
     limit: NotRequired[float]
     offset: NotRequired[float]
+    cursor: NotRequired[str]
 
 class Prv_tumblr_TumblrDraftsPage_Out(TypedDict):
     state: Literal["draft"] | Literal["queue"]
     posts: list[Prv_tumblr_TumblrPost_Out]
     nextOffset: float | None
+    coverage: Prv_tumblr_ListCoverage_Out
 
 class Prv_tumblr_TumblrFollowedTagsPage_Out(TypedDict):
     tags: list[str]
@@ -151928,6 +152012,11 @@ class Prv_lowes(Protocol):
         A real browser load, so expect 15-40 s.
         """
 
+    async def listCategories(self, /) -> Prv_lowes_LowesCategoriesResult_Out:
+        """Lists Lowe's departments from the home page (Appliances, Tools, Lawn & Garden …) with
+        the slug and /c/ link each department page uses. A real browser load, so expect 15-40 s.
+        """
+
 class Prv_lufthansa(Protocol):
     """Flight status and baggage allowance on lufthansa.com. (Fare search and seat maps are not
     yet available; they require access to shop.lufthansa.com, which sits behind an uncleared
@@ -154197,6 +154286,26 @@ class Prv_mlb(Protocol):
         authFunction: the caller signs in; signed out MLB's newsletter API answers 401.
         """
 
+    async def updateProfile(self, args: Prv_mlb_updateProfile_args_In, opts: ConnectionOption | None = None, /) -> Prv_mlb_updateProfile_return_Out:
+        """Edits the signed-in caller's MLB account profile fields (pass { fields: {
+        <profileField>: value } }, names as read from getAccount). A write; an authFunction.
+        """
+
+    async def addFavorite(self, args: Prv_mlb_addFavorite_args_In, opts: ConnectionOption | None = None, /) -> Prv_mlb_addFavorite_return_Out:
+        """Adds a team or player (MLB id from listTeams or searchPlayers) to the signed-in caller's
+        favourites; { kind, id, primary? }. A write; an authFunction.
+        """
+
+    async def removeFavorite(self, args: Prv_mlb_removeFavorite_args_In, opts: ConnectionOption | None = None, /) -> Prv_mlb_removeFavorite_return_Out:
+        """Removes a team or player from the signed-in caller's favourites; { kind, id }. A write;
+        an authFunction.
+        """
+
+    async def unsubscribeFromNewsletter(self, args: Prv_mlb_unsubscribeFromNewsletter_args_In, opts: ConnectionOption | None = None, /) -> Prv_mlb_unsubscribeFromNewsletter_return_Out:
+        """Opts the signed-in caller out of MLB newsletters by list id (from
+        listNewsletterSubscriptions) or all of them. A write; an authFunction.
+        """
+
     async def signup(self, args: Any, /) -> Prv_mlb_signup_return_u0_Out | Prv_mlb_signup_return_u1_Out | Prv_mlb_signup_return_u2_Out | Prv_mlb_signup_return_u3_Out:
         """Makes a NEW MLB account with the person's own email and password, in a session. Pauses
         with `needs_code` / `needs_phone` whenever the site wants something only the person has;
@@ -155146,6 +155255,19 @@ class Prv_nbcsports(Protocol):
     async def getArticle(self, args: Prv_nbcsports_NbcSportsGetArticleArgs_In, /) -> Prv_nbcsports_NbcSportsArticle_Out:
         """Read one NBC Sports article in full: headline, authors, publish time, section and body
         text.
+        """
+
+class Prv_ncl(Protocol):
+    """Norwegian Cruise Line's fleet: list every ship, and read one ship's facts (year built,
+    guest capacity, length, crew) and featured venues.
+    """
+
+    async def listShips(self, /) -> list[Prv_ncl_nclShipLink_Out]:
+        """Lists every Norwegian Cruise Line ship on ncl.com with its slug and page URL."""
+
+    async def getShip(self, slug: str, /) -> Prv_ncl_nclShip_Out:
+        """Reads one ship's page: year built, guest capacity, length, crew, intro and featured
+        venues with their decks. Takes a slug from listShips or the ship's URL.
         """
 
 class Prv_nclottery(Protocol):
@@ -178422,6 +178544,7 @@ class BowmarkProviders(Protocol):
     nationalbusinessfurniture: Prv_nationalbusinessfurniture
     nbcnews: Prv_nbcnews
     nbcsports: Prv_nbcsports
+    ncl: Prv_ncl
     nclottery: Prv_nclottery
     nerdwallet: Prv_nerdwallet
     netflix: Prv_netflix
