@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 1dd35b7f6d1b29e6ee1e3dbb5b88118d8c4c4d316fcc5e82507259e5a00015b3
-// 104 capabilities, 1201 providers, 7563 typed functions, 20 refused.
+// Manifest version: 47388602b44aefb3bcd163af8e6e74a008eee5595610f2a762856a9a35fe03af
+// 104 capabilities, 1201 providers, 7568 typed functions, 20 refused.
 // 154,542 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -8061,6 +8061,48 @@ interface ListLatestArgs {
   after?: string; // coverage.nextCursor of an earlier answer: the next stories in the sitemap
 }
 
+interface SectionLink {
+  name: string;
+  url: string; // section front URL; listSectionStories takes it
+  group: "section" | "show" | "topic";
+}
+
+interface SectionList {
+  total: number;
+  items: SectionLink[];
+}
+
+interface ListSectionStoriesArgs {
+  section: string;
+  limit?: number; // 1-100, default 30
+  after?: string; // coverage.nextCursor of an earlier answer for the same section: the next stories
+}
+
+interface SectionStories {
+  title: string | null;
+  total: number;
+  items: StoryRow[];
+  coverage: ListCoverage;
+}
+
+interface GetVideoArgs {
+  id: string;
+}
+
+interface Video {
+  id: string;
+  url: string;
+  title: string;
+  description: string | null;
+  section: string | null;
+  publishedAt: string | null;
+  durationSeconds: number | null;
+  keywords: string[];
+  hlsUrl: string | null; // HLS playlist (m3u8)
+  transcriptUrl: string | null; // WebVTT captions
+  imageUrl: string | null;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -8075,6 +8117,24 @@ interface ListCoverage {
    * transcripts, live blogs, authors and shows. Surveyed, not built yet.
    */
   interface Unit {
+    /**
+     * List ABC News's sections, shows and topic hubs from the site's own nav, with each one's URL:
+     * the finder for listSectionStories.
+     */
+    listSections(): Promise<SectionList>;
+
+    /**
+     * List the stories and videos on an ABC News section front (Politics, US, International,
+     * Business and the rest) in the order the front shows them.
+     */
+    listSectionStories(args: ListSectionStoriesArgs): Promise<SectionStories>;
+
+    /**
+     * Read one ABC News video by URL or id: title, description, duration, publish time, section,
+     * keywords, thumbnail, HLS stream and captions URL.
+     */
+    getVideo(args: GetVideoArgs): Promise<Video>;
+
     /**
      * List the ABC News homepage's stories and videos in the order the editors placed them, with
      * the breaking-news banner when one is up.
@@ -80620,20 +80680,24 @@ interface HuggingFaceDailyPapersArgs {
   sort?: "publishedAt" | "trending";
   limit?: number;
   page?: number;
+  after?: string; // coverage.nextCursor of the previous page
 }
 
 interface HuggingFaceDailyPapers {
   papers: HuggingFacePaperRow[];
   nextPage: number | null;
+  coverage: ListCoverage; // "limit" = more papers remain: pass coverage.nextCursor as `after`; "complete" = the day or feed ended here (available = the day's paper count); "unknown" = the end of a trending walk, whose ranking moves between calls
 }
 
 interface HuggingFacePaperSearchArgs {
   query: string;
   limit?: number;
+  after?: string; // coverage.nextCursor of the previous page
 }
 
 interface HuggingFacePaperSearchResult {
   papers: HuggingFacePaperRow[];
+  coverage: ListCoverage; // "limit" = more matches remain: pass coverage.nextCursor as `after`; "complete" = every match; "source-cap" = the Hub serves only its 120 best matches, narrow the query for the rest
 }
 
 interface HuggingFacePaperArgs {
@@ -80682,12 +80746,14 @@ interface HuggingFacePost {
 interface HuggingFacePostsArgs {
   limit?: number;
   skip?: number;
+  after?: string; // coverage.nextCursor of the previous page
 }
 
 interface HuggingFacePosts {
   posts: HuggingFacePost[];
   total: number | null;
   nextSkip: number | null;
+  coverage: ListCoverage; // "limit" = older posts remain: pass coverage.nextCursor as `after` (it holds its place when new posts arrive); "complete" = the end of the feed. available is the feed total
 }
 
 interface HuggingFaceBlogPost {
@@ -81074,15 +81140,17 @@ interface HuggingFaceNotifications {
     listUserActivity(args: string | HuggingFaceActivityArgs): Promise<HuggingFaceActivityList>;
 
     /**
-     * The Hub's Daily Papers feed: AI papers with upvotes, comments and code links, for a date
-     * (`date` "YYYY-MM-DD"), newest first or `sort: "trending"`; `nextPage` is the next `page`.
-     * Example: listDailyPapers({ date: "2026-12-01", limit: 10 }).
+     * The Hub's Daily Papers feed: AI papers with upvotes, comments and code links, for one day
+     * (`date` "YYYY-MM-DD", ranked by upvotes), the rolling feed newest first, or `sort:
+     * "trending"` (ignores date); pass coverage.nextCursor as `after` for the next page. Example:
+     * listDailyPapers({ date: "2026-12-01", limit: 10 }).
      */
     listDailyPapers(args: HuggingFaceDailyPapersArgs): Promise<HuggingFaceDailyPapers>;
 
     /**
-     * Search papers on the Hub by title or topic (`limit` 1-50, default 20). Example:
-     * searchPapers("attention is all you need").
+     * Search papers on the Hub by title or topic (`limit` 1-120, default 20); pass
+     * coverage.nextCursor as `after` for more of the same ranking (the Hub serves its 120 best).
+     * Example: searchPapers("attention is all you need").
      */
     searchPapers(args: string | HuggingFacePaperSearchArgs): Promise<HuggingFacePaperSearchResult>;
 
@@ -81093,8 +81161,8 @@ interface HuggingFaceNotifications {
     getPaper(args: string | HuggingFacePaperArgs): Promise<HuggingFacePaper>;
 
     /**
-     * The Hub's social posts feed, newest first (`limit` 1-10, default 10); pass `nextSkip` as
-     * `skip` for older posts. Example: listPosts({ limit: 10 }).
+     * The Hub's social posts feed, newest first (`limit` 1-10, default 10); pass
+     * coverage.nextCursor as `after` for older posts. Example: listPosts({ limit: 10 }).
      */
     listPosts(args: HuggingFacePostsArgs): Promise<HuggingFacePosts>;
 
@@ -138730,6 +138798,20 @@ interface sfgateSectionStory {
   summary?: string;
 }
 
+interface sfgateNewsletter {
+  name: string;
+  category: string;
+  cadence?: string;
+  description?: string;
+  listKey: string; // the site's own list id for this newsletter
+}
+
+interface sfgatePuzzle {
+  title: string;
+  url: string;
+  summary?: string;
+}
+
 interface GetArticleArgs {
   url: string;
 }
@@ -138770,6 +138852,18 @@ interface ListSectionArticlesArgs {
      * URL and dek, in the order the page shows them.
      */
     listSectionArticles(args: ListSectionArticlesArgs): Promise<sfgateSectionStory[]>;
+
+    /**
+     * Lists the newsletters a reader can sign up for on SFGATE — name, category, cadence and
+     * description — from the site's /newsletters/ page.
+     */
+    listNewsletters(): Promise<sfgateNewsletter[]>;
+
+    /**
+     * Lists SFGATE's daily puzzles and games (California Mini Crossword, Cross|word, Typeshift,
+     * SpellTower…) with their links from /puzzles/.
+     */
+    listPuzzles(): Promise<sfgatePuzzle[]>;
   }
 }
 
@@ -152797,6 +152891,7 @@ interface AtlanticArticlePage {
   returned: number;
   warnings: string[];
   nextCursor: string | null;
+  coverage: ListCoverage;
 }
 
 interface AtlanticSection {
@@ -152816,6 +152911,8 @@ interface AtlanticAuthorSearch {
   results: AtlanticAuthorRow[];
   total: number | null;
   returned: number;
+  nextCursor: string | null; // pass as cursor for the next page
+  coverage: ListCoverage;
 }
 
 interface AtlanticAuthorProfile {
@@ -152825,6 +152922,7 @@ interface AtlanticAuthorProfile {
   bio: string | null;
   social: { platform: string; url: string }[];
   articles: AtlanticArticlePage;
+  coverage: ListCoverage; // the stories' coverage; pass coverage.nextCursor as cursor for the next page
 }
 
 interface AtlanticMagazineIssue {
@@ -152878,6 +152976,7 @@ interface AtlanticNewsletterDetail {
   description: string;
   posts: AtlanticNewsletterPost[];
   nextCursor: string | null;
+  coverage: ListCoverage;
 }
 
 interface AtlanticPodcast {
@@ -152908,6 +153007,7 @@ interface AtlanticPodcastDetail {
   youtubeUrl: string | null;
   episodes: AtlanticPodcastEpisode[];
   nextCursor: string | null;
+  coverage: ListCoverage;
 }
 
 interface AtlanticHeadline {
@@ -153003,6 +153103,15 @@ interface AtlanticCrossword {
   url: string;
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
 interface AtlanticAccount {
   email: string | null;
   firstName: string | null;
@@ -153016,6 +153125,7 @@ interface AtlanticCommentPage {
   results: AtlanticComment[];
   returned: number;
   nextCursor: string | null; // pass as cursor for the next page
+  coverage: ListCoverage;
   isClosed: boolean;
   warnings: string[];
 }
@@ -153074,9 +153184,9 @@ interface AtlanticComment {
 
     /**
      * Reads Bracket City puzzles, newest first: the nested clue text and its solution. Optional
-     * limit and startDate.
+     * limit and startDate; pass nextCursor back as cursor for older ones.
      */
-    getBracketCity(args: {limit?: number, startDate?: string}): Promise<{ results: AtlanticBracketCityPuzzle[]; returned: number }>;
+    getBracketCity(args: {limit?: number, startDate?: string /* YYYY-MM-DD; only puzzles from before this day, never the day itself */, cursor?: string /* nextCursor from the previous page */}): Promise<{ results: AtlanticBracketCityPuzzle[]; returned: number; nextCursor: string | null; coverage: ListCoverage }>;
 
     /**
      * Reads The Atlantic's daily crossword: grid, numbered clues with lengths and start cells.
@@ -153106,7 +153216,7 @@ interface AtlanticComment {
     getProject(project: string | {slug: string, limit?: number, cursor?: string, page?: number}): Promise<AtlanticProjectDetail>;
 
     /** Lists the site's editorial projects and series with their links. Paged. */
-    listProjects(args: {limit?: number, cursor?: string, page?: number}): Promise<{ results: AtlanticProject[]; returned: number; nextCursor: string | null }>;
+    listProjects(args: {limit?: number, cursor?: string, page?: number}): Promise<{ results: AtlanticProject[]; returned: number; nextCursor: string | null; coverage: ListCoverage }>;
 
     /**
      * Reads the home page's story modules: the lead story and each module's headlines with dek,
@@ -153129,8 +153239,8 @@ interface AtlanticComment {
     /** Lists the newest stories in one section, such as politics or ideas, with paging. */
     browseSection(section: string | {section: string, limit?: number, cursor?: string, page?: number}): Promise<AtlanticArticlePage>;
 
-    /** Finds writers by name, the door for getAuthor. */
-    searchAuthors(query: string | {query: string, limit?: number}): Promise<AtlanticAuthorSearch>;
+    /** Finds writers by name, the door for getAuthor. Paged by cursor. */
+    searchAuthors(query: string | {query: string, limit?: number, cursor?: string}): Promise<AtlanticAuthorSearch>;
 
     /**
      * Reads one writer's page: name, biography, headshot, social links, linked newsletter and
@@ -153145,7 +153255,7 @@ interface AtlanticComment {
      * Lists the newest stories under one topic tag, such as donald-trump; slugs come from a
      * story's tags (getArticle).
      */
-    browseTopic(topic: string | {slug: string, limit?: number, cursor?: string, page?: number}): Promise<{ results: AtlanticArticleRow[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; nextCursor: string | null; topic: { name: string; slug: string } }>;
+    browseTopic(topic: string | {slug: string, limit?: number, cursor?: string, page?: number}): Promise<{ results: AtlanticArticleRow[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; nextCursor: string | null; coverage: ListCoverage; topic: { name: string; slug: string } }>;
 
     /**
      * Lists the stories in one category or series, such as fiction or features; take a category
@@ -153160,7 +153270,7 @@ interface AtlanticComment {
      * Lists the print magazine's issues, newest first, optionally by decade (such as 1990), the
      * door for getMagazineIssue.
      */
-    listMagazineIssues(args: {limit?: number, cursor?: string, page?: number, decade?: number}): Promise<{ results: AtlanticMagazineIssue[]; returned: number; nextCursor: string | null }>;
+    listMagazineIssues(args: {limit?: number, cursor?: string, page?: number, decade?: number}): Promise<{ results: AtlanticMagazineIssue[]; returned: number; nextCursor: string | null; coverage: ListCoverage }>;
 
     /**
      * Reads one magazine issue and its table of contents by section. Takes an issue slug like

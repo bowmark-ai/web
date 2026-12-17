@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 1dd35b7f6d1b29e6ee1e3dbb5b88118d8c4c4d316fcc5e82507259e5a00015b3
-# 104 capabilities, 1201 providers, 7535 typed functions, 20 refused.
+# Manifest version: 47388602b44aefb3bcd163af8e6e74a008eee5595610f2a762856a9a35fe03af
+# 104 capabilities, 1201 providers, 7540 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -4621,10 +4621,25 @@ class Prv_aauto_AautoProduct_Out(TypedDict):
     image: str | None
     url: str
 
-class Prv_abcnews_TopStories_Out(TypedDict):
-    breaking: Prv_abcnews_StoryRow_Out | None
+class Prv_abcnews_SectionList_Out(TypedDict):
+    total: float
+    items: list[Prv_abcnews_SectionLink_Out]
+
+class Prv_abcnews_SectionLink_Out(TypedDict):
+    name: str
+    url: str
+    group: Literal["section"] | Literal["show"] | Literal["topic"]
+
+class Prv_abcnews_ListSectionStoriesArgs_In(TypedDict):
+    section: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_abcnews_SectionStories_Out(TypedDict):
+    title: str | None
     total: float
     items: list[Prv_abcnews_StoryRow_Out]
+    coverage: Prv_abcnews_ListCoverage_Out
 
 class Prv_abcnews_StoryRow_Out(TypedDict):
     id: str | None
@@ -4635,6 +4650,35 @@ class Prv_abcnews_StoryRow_Out(TypedDict):
     url: str
     publishedAt: str | None
     imageUrl: str | None
+
+class Prv_abcnews_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_abcnews_GetVideoArgs_In(TypedDict):
+    id: str
+
+class Prv_abcnews_Video_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    description: str | None
+    section: str | None
+    publishedAt: str | None
+    durationSeconds: float | None
+    keywords: list[str]
+    hlsUrl: str | None
+    transcriptUrl: str | None
+    imageUrl: str | None
+
+class Prv_abcnews_TopStories_Out(TypedDict):
+    breaking: Prv_abcnews_StoryRow_Out | None
+    total: float
+    items: list[Prv_abcnews_StoryRow_Out]
 
 class Prv_abcnews_GetArticleArgs_In(TypedDict):
     url: str
@@ -4678,14 +4722,6 @@ class Prv_abcnews_SearchNewsPage_Out(TypedDict):
     items: list[Prv_abcnews_StoryRow_Out]
     typeCounts: Mapping[str, float]
     coverage: Prv_abcnews_ListCoverage_Out
-
-class Prv_abcnews_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_abcnews_ListLatestArgs_In(TypedDict):
     limit: NotRequired[float]
@@ -52968,10 +53004,12 @@ class Prv_huggingface_HuggingFaceDailyPapersArgs_In(TypedDict):
     sort: NotRequired[Literal["publishedAt"] | Literal["trending"]]
     limit: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_huggingface_HuggingFaceDailyPapers_Out(TypedDict):
     papers: list[Prv_huggingface_HuggingFacePaperRow_Out]
     nextPage: float | None
+    coverage: Prv_huggingface_ListCoverage_Out
 
 class Prv_huggingface_HuggingFacePaperRow_Out(TypedDict):
     id: str
@@ -52998,9 +53036,11 @@ class Prv_huggingface_HuggingFacePaperRow_Out_submittedBy_u0_Out(TypedDict):
 class Prv_huggingface_HuggingFacePaperSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_huggingface_HuggingFacePaperSearchResult_Out(TypedDict):
     papers: list[Prv_huggingface_HuggingFacePaperRow_Out]
+    coverage: Prv_huggingface_ListCoverage_Out
 
 class Prv_huggingface_HuggingFacePaperArgs_In(TypedDict):
     id: str
@@ -53034,11 +53074,13 @@ class Prv_huggingface_HuggingFacePaperLinkedRepo_Out(TypedDict):
 class Prv_huggingface_HuggingFacePostsArgs_In(TypedDict):
     limit: NotRequired[float]
     skip: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_huggingface_HuggingFacePosts_Out(TypedDict):
     posts: list[Prv_huggingface_HuggingFacePost_Out]
     total: float | None
     nextSkip: float | None
+    coverage: Prv_huggingface_ListCoverage_Out
 
 class Prv_huggingface_HuggingFacePost_Out(TypedDict):
     slug: str
@@ -91643,6 +91685,18 @@ class Prv_sfgate_sfgateSectionStory_Out(TypedDict):
     title: str
     summary: NotRequired[str]
 
+class Prv_sfgate_sfgateNewsletter_Out(TypedDict):
+    name: str
+    category: str
+    cadence: NotRequired[str]
+    description: NotRequired[str]
+    listKey: str
+
+class Prv_sfgate_sfgatePuzzle_Out(TypedDict):
+    title: str
+    url: str
+    summary: NotRequired[str]
+
 class Prv_shein_sheinCategory_Out(TypedDict):
     id: str
     name: str
@@ -101342,6 +101396,7 @@ class Prv_theatlantic_AtlanticArticlePage_Out(TypedDict):
     returned: float
     warnings: list[str]
     nextCursor: str | None
+    coverage: Prv_theatlantic_ListCoverage_Out
 
 class Prv_theatlantic_AtlanticArticleRow_Out(TypedDict):
     id: str
@@ -101354,6 +101409,14 @@ class Prv_theatlantic_AtlanticArticleRow_Out(TypedDict):
 class Prv_theatlantic_AtlanticAuthor_Out(TypedDict):
     name: str
     slug: str
+
+class Prv_theatlantic_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_theatlantic_AtlanticArticle_Out(TypedDict):
     id: str
@@ -101420,10 +101483,13 @@ class Prv_theatlantic_AtlanticGame_Out(TypedDict):
 class Prv_theatlantic_getBracketCity_args_In(TypedDict):
     limit: NotRequired[float]
     startDate: NotRequired[str]
+    cursor: NotRequired[str]
 
 class Prv_theatlantic_getBracketCity_return_Out(TypedDict):
     results: list[Prv_theatlantic_AtlanticBracketCityPuzzle_Out]
     returned: float
+    nextCursor: str | None
+    coverage: Prv_theatlantic_ListCoverage_Out
 
 class Prv_theatlantic_AtlanticBracketCityPuzzle_Out(TypedDict):
     date: str
@@ -101469,6 +101535,7 @@ class Prv_theatlantic_AtlanticCommentPage_Out(TypedDict):
     results: list[Prv_theatlantic_AtlanticComment_Out]
     returned: float
     nextCursor: str | None
+    coverage: Prv_theatlantic_ListCoverage_Out
     isClosed: bool
     warnings: list[str]
 
@@ -101542,6 +101609,7 @@ class Prv_theatlantic_listProjects_return_Out(TypedDict):
     results: list[Prv_theatlantic_AtlanticProject_Out]
     returned: float
     nextCursor: str | None
+    coverage: Prv_theatlantic_ListCoverage_Out
 
 class Prv_theatlantic_AtlanticProject_Out(TypedDict):
     id: str
@@ -101589,11 +101657,14 @@ class Prv_theatlantic_browseSection_section_u1_In(TypedDict):
 class Prv_theatlantic_searchAuthors_query_u1_In(TypedDict):
     query: str
     limit: NotRequired[float]
+    cursor: NotRequired[str]
 
 class Prv_theatlantic_AtlanticAuthorSearch_Out(TypedDict):
     results: list[Prv_theatlantic_AtlanticAuthorRow_Out]
     total: float | None
     returned: float
+    nextCursor: str | None
+    coverage: Prv_theatlantic_ListCoverage_Out
 
 class Prv_theatlantic_AtlanticAuthorRow_Out(TypedDict):
     slug: str
@@ -101613,6 +101684,7 @@ class Prv_theatlantic_AtlanticAuthorProfile_Out(TypedDict):
     bio: str | None
     social: list[Prv_theatlantic_AtlanticAuthorProfile_Out_social_item_Out]
     articles: Prv_theatlantic_AtlanticArticlePage_Out
+    coverage: Prv_theatlantic_ListCoverage_Out
 
 class Prv_theatlantic_AtlanticAuthorProfile_Out_social_item_Out(TypedDict):
     platform: str
@@ -101637,6 +101709,7 @@ class Prv_theatlantic_browseTopic_return_Out(TypedDict):
     returned: float
     warnings: list[str]
     nextCursor: str | None
+    coverage: Prv_theatlantic_ListCoverage_Out
     topic: Prv_theatlantic_browseTopic_return_Out_topic_Out
 
 class Prv_theatlantic_browseTopic_return_Out_topic_Out(TypedDict):
@@ -101667,6 +101740,7 @@ class Prv_theatlantic_listMagazineIssues_return_Out(TypedDict):
     results: list[Prv_theatlantic_AtlanticMagazineIssue_Out]
     returned: float
     nextCursor: str | None
+    coverage: Prv_theatlantic_ListCoverage_Out
 
 class Prv_theatlantic_AtlanticMagazineIssue_Out(TypedDict):
     slug: str
@@ -101725,6 +101799,7 @@ class Prv_theatlantic_AtlanticNewsletterDetail_Out(TypedDict):
     description: str
     posts: list[Prv_theatlantic_AtlanticNewsletterPost_Out]
     nextCursor: str | None
+    coverage: Prv_theatlantic_ListCoverage_Out
 
 class Prv_theatlantic_AtlanticNewsletterPost_Out(TypedDict):
     id: str
@@ -101807,6 +101882,7 @@ class Prv_theatlantic_AtlanticPodcastDetail_Out(TypedDict):
     youtubeUrl: str | None
     episodes: list[Prv_theatlantic_AtlanticPodcastEpisode_Out]
     nextCursor: str | None
+    coverage: Prv_theatlantic_ListCoverage_Out
 
 class Prv_theatlantic_AtlanticPodcastEpisode_Out(TypedDict):
     id: str
@@ -122431,6 +122507,21 @@ class Prv_abcnews(Protocol):
     """ABC News (abcnews.com): top stories, section fronts, articles, search, videos and
     transcripts, live blogs, authors and shows. Surveyed, not built yet.
     """
+
+    async def listSections(self, /) -> Prv_abcnews_SectionList_Out:
+        """List ABC News's sections, shows and topic hubs from the site's own nav, with each one's
+        URL: the finder for listSectionStories.
+        """
+
+    async def listSectionStories(self, args: Prv_abcnews_ListSectionStoriesArgs_In, /) -> Prv_abcnews_SectionStories_Out:
+        """List the stories and videos on an ABC News section front (Politics, US, International,
+        Business and the rest) in the order the front shows them.
+        """
+
+    async def getVideo(self, args: Prv_abcnews_GetVideoArgs_In, /) -> Prv_abcnews_Video_Out:
+        """Read one ABC News video by URL or id: title, description, duration, publish time,
+        section, keywords, thumbnail, HLS stream and captions URL.
+        """
 
     async def listTopStories(self, /) -> Prv_abcnews_TopStories_Out:
         """List the ABC News homepage's stories and videos in the order the editors placed them,
@@ -146205,14 +146296,16 @@ class Prv_huggingface(Protocol):
         """
 
     async def listDailyPapers(self, args: Prv_huggingface_HuggingFaceDailyPapersArgs_In, /) -> Prv_huggingface_HuggingFaceDailyPapers_Out:
-        """The Hub's Daily Papers feed: AI papers with upvotes, comments and code links, for a date
-        (`date` "YYYY-MM-DD"), newest first or `sort: "trending"`; `nextPage` is the next
-        `page`. Example: listDailyPapers({ date: "2026-12-01", limit: 10 }).
+        """The Hub's Daily Papers feed: AI papers with upvotes, comments and code links, for one
+        day (`date` "YYYY-MM-DD", ranked by upvotes), the rolling feed newest first, or `sort:
+        "trending"` (ignores date); pass coverage.nextCursor as `after` for the next page.
+        Example: listDailyPapers({ date: "2026-12-01", limit: 10 }).
         """
 
     async def searchPapers(self, args: str | Prv_huggingface_HuggingFacePaperSearchArgs_In, /) -> Prv_huggingface_HuggingFacePaperSearchResult_Out:
-        """Search papers on the Hub by title or topic (`limit` 1-50, default 20). Example:
-        searchPapers("attention is all you need").
+        """Search papers on the Hub by title or topic (`limit` 1-120, default 20); pass
+        coverage.nextCursor as `after` for more of the same ranking (the Hub serves its 120
+        best). Example: searchPapers("attention is all you need").
         """
 
     async def getPaper(self, args: str | Prv_huggingface_HuggingFacePaperArgs_In, /) -> Prv_huggingface_HuggingFacePaper_Out:
@@ -146221,8 +146314,8 @@ class Prv_huggingface(Protocol):
         """
 
     async def listPosts(self, args: Prv_huggingface_HuggingFacePostsArgs_In, /) -> Prv_huggingface_HuggingFacePosts_Out:
-        """The Hub's social posts feed, newest first (`limit` 1-10, default 10); pass `nextSkip` as
-        `skip` for older posts. Example: listPosts({ limit: 10 }).
+        """The Hub's social posts feed, newest first (`limit` 1-10, default 10); pass
+        coverage.nextCursor as `after` for older posts. Example: listPosts({ limit: 10 }).
         """
 
     async def runSpace(self, args: Prv_huggingface_HuggingFaceRunSpaceArgs_In, /) -> Prv_huggingface_HuggingFaceSpaceRun_Out:
@@ -164873,6 +164966,16 @@ class Prv_sfgate(Protocol):
         headline, URL and dek, in the order the page shows them.
         """
 
+    async def listNewsletters(self, /) -> list[Prv_sfgate_sfgateNewsletter_Out]:
+        """Lists the newsletters a reader can sign up for on SFGATE — name, category, cadence and
+        description — from the site's /newsletters/ page.
+        """
+
+    async def listPuzzles(self, /) -> list[Prv_sfgate_sfgatePuzzle_Out]:
+        """Lists SFGATE's daily puzzles and games (California Mini Crossword, Cross|word,
+        Typeshift, SpellTower…) with their links from /puzzles/.
+        """
+
 class Prv_shein(Protocol):
     """Shein — search, categories and products read past its risk wall with a home-warmed
     browser; the bag, wishlist and orders as the signed-in caller.
@@ -169051,7 +169154,7 @@ class Prv_theatlantic(Protocol):
 
     async def getBracketCity(self, args: Prv_theatlantic_getBracketCity_args_In, /) -> Prv_theatlantic_getBracketCity_return_Out:
         """Reads Bracket City puzzles, newest first: the nested clue text and its solution.
-        Optional limit and startDate.
+        Optional limit and startDate; pass nextCursor back as cursor for older ones.
         """
 
     async def getCrossword(self, args: Prv_theatlantic_getCrossword_args_In, /) -> Prv_theatlantic_AtlanticCrossword_Out:
@@ -169099,7 +169202,7 @@ class Prv_theatlantic(Protocol):
         """Lists the newest stories in one section, such as politics or ideas, with paging."""
 
     async def searchAuthors(self, query: str | Prv_theatlantic_searchAuthors_query_u1_In, /) -> Prv_theatlantic_AtlanticAuthorSearch_Out:
-        """Finds writers by name, the door for getAuthor."""
+        """Finds writers by name, the door for getAuthor. Paged by cursor."""
 
     async def getAuthor(self, author: str | Prv_theatlantic_getAuthor_author_u1_In, /) -> Prv_theatlantic_AtlanticAuthorProfile_Out:
         """Reads one writer's page: name, biography, headshot, social links, linked newsletter and

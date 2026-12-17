@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 1dd35b7f6d1b29e6ee1e3dbb5b88118d8c4c4d316fcc5e82507259e5a00015b3
-// 7535 checked, 20 unchecked.
+// Manifest version: 47388602b44aefb3bcd163af8e6e74a008eee5595610f2a762856a9a35fe03af
+// 7540 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "1dd35b7f6d1b29e6ee1e3dbb5b88118d8c4c4d316fcc5e82507259e5a00015b3",
+  "version": "47388602b44aefb3bcd163af8e6e74a008eee5595610f2a762856a9a35fe03af",
   "units": {
     "address_validation": {
       "defs": {
@@ -9740,9 +9740,47 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GetVideoArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "ListLatestArgs": {
           "k": "object",
           "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListSectionStoriesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "section",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
             {
               "name": "limit",
               "schema": {
@@ -9840,6 +9878,27 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "listSections": [],
+        "listSectionStories": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListSectionStoriesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getVideo": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetVideoArgs"
+            },
+            "optional": false
+          }
+        ],
         "listTopStories": [],
         "getArticle": [
           {
@@ -9873,10 +9932,13 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listTopStories": "78c6bcd6cc3c3c60",
-        "getArticle": "54a2c0e1d503ab70",
-        "searchNews": "398ae051b6031cbb",
-        "listLatestStories": "324fa86a1f5bb393"
+        "listSections": "5516f67885ffdfe4",
+        "listSectionStories": "7c73e2e92756d987",
+        "getVideo": "f13a2a782f15dae1",
+        "listTopStories": "9fcf2084d7b20f0f",
+        "getArticle": "d18fcfce31e1002b",
+        "searchNews": "6b9130a68c48dd20",
+        "listLatestStories": "79cd223083ec9e09"
       }
     },
     "providers.abercrombie": {
@@ -112214,6 +112276,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -112507,6 +112576,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -112524,6 +112600,13 @@ export const VALIDATORS: ValidatorTable = {
               "name": "skip",
               "schema": {
                 "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
               },
               "optional": true
             }
@@ -113812,49 +113895,49 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listTrendingModels": "a5ce930bb152243e",
-        "searchModels": "9ad8f7c3d42ed275",
-        "getModel": "f32a2b9de21ddf2f",
-        "searchDatasets": "ff3b1d9e4311a072",
-        "listTrendingDatasets": "4c92912e415ab9e9",
-        "getDataset": "b1c41c69762c5f7e",
-        "listDatasetSplits": "87871392f336e057",
-        "previewDatasetRows": "6a595f332c91568f",
-        "searchDatasetRows": "59b15d6817d52184",
-        "searchSpaces": "d30614cb5af9bc55",
-        "listTrendingSpaces": "2b5ebcbc0fcaf3a5",
-        "getSpace": "9890467ee961d141",
-        "quickSearch": "af691a7bd9f6ba61",
-        "listTasks": "8f377378457f7dd3",
-        "listRepoFiles": "dc80001b4d6e9349",
-        "getRepoFile": "225bac7198ea8bd1",
-        "listRepoCommits": "0ad98ebe2e2d8895",
-        "listDiscussions": "3ca670639898682f",
-        "getDiscussion": "07c92af3659102e0",
-        "getUser": "9b9213131a90ebdb",
-        "getOrganization": "9b9213131a90ebdb",
-        "listRepoLikers": "d651f4619262db1d",
-        "listOrganizationMembers": "3c6f760f69cd8bc5",
-        "listUserFollowers": "3c6f760f69cd8bc5",
-        "listUserFollowing": "3c6f760f69cd8bc5",
-        "searchCollections": "2bc9eeaccbfee9c3",
-        "getCollection": "fe3943eb9de779b2",
-        "listUserActivity": "a6a450cfbf9970a9",
-        "listDailyPapers": "d4327e2117bd2e41",
-        "searchPapers": "bbd3d88fdb8a6a95",
-        "getPaper": "c1dac3d7a21dcbfe",
-        "listPosts": "0d12093dee3ef3d4",
-        "runSpace": "8c17af599c41fbf3",
-        "listBlogPosts": "15fdf0c7288c9599",
-        "getMyAccount": "412055afd57bd628",
-        "listNotifications": "22d6ba41e11508bc",
-        "likeRepo": "363cf8ae3bf67831",
-        "unlikeRepo": "363cf8ae3bf67831",
-        "createCollection": "ed5523461d374691",
-        "addToCollection": "8257dabb4c715077",
-        "deleteCollection": "458e68d4eed1bbed",
-        "createRepo": "b3ab0d9df5e050ae",
-        "deleteRepo": "037e024961f5ab04"
+        "listTrendingModels": "f6049afd5d3de79f",
+        "searchModels": "215a121357408d24",
+        "getModel": "cdcb028248ea297e",
+        "searchDatasets": "2f96fd6af7ded052",
+        "listTrendingDatasets": "1c19ce2f7d9772f1",
+        "getDataset": "9bbfea8e47e5d24c",
+        "listDatasetSplits": "7fd3b6a96ed87120",
+        "previewDatasetRows": "e3d9a3e86d768b2f",
+        "searchDatasetRows": "3059e4cbc7ce6143",
+        "searchSpaces": "56c19dfd79090c4a",
+        "listTrendingSpaces": "c69247900d41ed12",
+        "getSpace": "d3be574010773700",
+        "quickSearch": "8da94e3e63aabee8",
+        "listTasks": "2a0de36fe4c907d7",
+        "listRepoFiles": "493f4553af266f13",
+        "getRepoFile": "2f00bebd25747acf",
+        "listRepoCommits": "29d699799c2147f5",
+        "listDiscussions": "0a413c6a152c87b2",
+        "getDiscussion": "b43b55a0a87806f9",
+        "getUser": "2990bfcfdfdd491f",
+        "getOrganization": "2990bfcfdfdd491f",
+        "listRepoLikers": "bf692c17568739f9",
+        "listOrganizationMembers": "8be6e76b378be011",
+        "listUserFollowers": "8be6e76b378be011",
+        "listUserFollowing": "8be6e76b378be011",
+        "searchCollections": "f142e9596d212abe",
+        "getCollection": "84f7bd5f72eaa700",
+        "listUserActivity": "3d1b092c5e6dcbe6",
+        "listDailyPapers": "d63c8d4495608de5",
+        "searchPapers": "0bcb3febaccd8f62",
+        "getPaper": "ebf07697a47f24b8",
+        "listPosts": "48a9a90721e60517",
+        "runSpace": "8b0186a3c28f3e80",
+        "listBlogPosts": "65580d038dcfaf90",
+        "getMyAccount": "404ade61219ffc43",
+        "listNotifications": "da18ae7f0e68b554",
+        "likeRepo": "35030067845b1c65",
+        "unlikeRepo": "35030067845b1c65",
+        "createCollection": "bf8b83eb7727cec6",
+        "addToCollection": "988d69492a2759f0",
+        "deleteCollection": "4d67d23352b57532",
+        "createRepo": "df7e2aa2dc4137c7",
+        "deleteRepo": "1ee0493d40fea919"
       }
     },
     "providers.hulu": {
@@ -201940,13 +202023,17 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
-        ]
+        ],
+        "listNewsletters": [],
+        "listPuzzles": []
       },
       "digests": {
-        "getArticle": "f2e70a5f9f83f4bd",
-        "getLatestNews": "d09e29d6791203df",
-        "listSections": "32dc55ab8350a473",
-        "listSectionArticles": "6f618e2b92bd5bfa"
+        "getArticle": "c57501d5cf6d3c11",
+        "getLatestNews": "c3aa4f51ea3d41f7",
+        "listSections": "541eaf7dfbad3f18",
+        "listSectionArticles": "57f70203683757dc",
+        "listNewsletters": "65665263df0eae34",
+        "listPuzzles": "745ecffc36ecc44e"
       }
     },
     "providers.shein": {
@@ -221989,6 +222076,13 @@ export const VALIDATORS: ValidatorTable = {
                     "k": "string"
                   },
                   "optional": true
+                },
+                {
+                  "name": "cursor",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
                 }
               ]
             },
@@ -222270,6 +222364,13 @@ export const VALIDATORS: ValidatorTable = {
                       "name": "limit",
                       "schema": {
                         "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "cursor",
+                      "schema": {
+                        "k": "string"
                       },
                       "optional": true
                     }
@@ -222875,43 +222976,43 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchArticles": "5f672c071af30deb",
-        "getArticle": "cf0cce93e6b3faee",
-        "getNewsletterIssue": "20f393881eb2f62c",
-        "listNarratedArticles": "614cb9fe37680292",
-        "listPhotoStories": "614cb9fe37680292",
-        "listGames": "c520eef181de9c34",
-        "getBracketCity": "d37a5405f94d4ba6",
-        "getCrossword": "99d50919f247bc66",
-        "listComments": "788ef4b05901f492",
-        "listEvents": "3c3d018b8824f9bf",
-        "getRabbithole": "dd48471ae6854516",
-        "getProject": "b6bedde03f7d68f2",
-        "listProjects": "01b292124f1ebb1c",
-        "listHeadlines": "9bf3c3b2f8b7a469",
-        "listLatestArticles": "614cb9fe37680292",
-        "listSections": "e4735c16d4870d24",
-        "browseSection": "d7c7bb015d6fb4a1",
-        "searchAuthors": "4ce3990475983790",
-        "getAuthor": "49c6d9f1ccaff174",
-        "listMostPopular": "614cb9fe37680292",
-        "browseTopic": "6f610ff41357ebee",
-        "browseCategory": "912438abf745c718",
-        "getRelatedArticles": "33c81240131e0283",
-        "listMagazineIssues": "50ebafb7ee97b341",
-        "getMagazineIssue": "fc2f85a1f002fd0b",
-        "listNewsletters": "295e8663e37eab68",
-        "getNewsletter": "eeae4db8b85aaf36",
-        "subscribeToNewsletter": "0be87476e87527b9",
-        "getAccount": "973813e76a62efc9",
-        "listMyNewsletters": "6aabb08cb18e9605",
-        "updateAccount": "628fc1f32c0ab63b",
-        "changePassword": "7ff213c51e42bf7e",
-        "followAuthor": "e31ff61cf4a7a032",
-        "listPodcasts": "e97ab391455c6ed0",
-        "getPodcast": "500ef6ae5301946f",
-        "signup": "fe64e945a2fed59d",
-        "confirmSignup": "646fabeb1ec7ac33"
+        "searchArticles": "a1690f222ba3a16d",
+        "getArticle": "2d2f68a2b80574d0",
+        "getNewsletterIssue": "54f1f848e0fe376f",
+        "listNarratedArticles": "a132d0f3ad665e54",
+        "listPhotoStories": "a132d0f3ad665e54",
+        "listGames": "50893d58e6ae3ed5",
+        "getBracketCity": "42df4afbde75c6d6",
+        "getCrossword": "a927cc9b96ecbb3a",
+        "listComments": "b684c2cec137c395",
+        "listEvents": "3ae646038bb5cc0f",
+        "getRabbithole": "6d4a6cc55cc3a8ba",
+        "getProject": "c806a731c406abbd",
+        "listProjects": "0ecf193366cfa366",
+        "listHeadlines": "603500a836eddcb6",
+        "listLatestArticles": "a132d0f3ad665e54",
+        "listSections": "a8694f7e7196bcaf",
+        "browseSection": "5042c632bb02cc55",
+        "searchAuthors": "02663efdf8d5222b",
+        "getAuthor": "60e77cc0a93d2f14",
+        "listMostPopular": "a132d0f3ad665e54",
+        "browseTopic": "4d66fb432fa2a212",
+        "browseCategory": "c4557d32cbd7a4bc",
+        "getRelatedArticles": "ab5ff0c9419b3c54",
+        "listMagazineIssues": "45bd2bd08e2ee2ae",
+        "getMagazineIssue": "8b0c257d3a820c65",
+        "listNewsletters": "8626cad4d2b853f4",
+        "getNewsletter": "6a70c3997bdfa869",
+        "subscribeToNewsletter": "b85a0f35564ed219",
+        "getAccount": "4075d90134636cf4",
+        "listMyNewsletters": "b6039ae7317e83ca",
+        "updateAccount": "31db5a0ea3653159",
+        "changePassword": "7abfae7fb8b62787",
+        "followAuthor": "43d871b5a3dafc42",
+        "listPodcasts": "821e308d09deeeca",
+        "getPodcast": "2359c6e17a1aaa1c",
+        "signup": "853afec9aa9b1ce4",
+        "confirmSignup": "1133be0714ce7767"
       }
     },
     "providers.thefork": {
