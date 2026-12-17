@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 47388602b44aefb3bcd163af8e6e74a008eee5595610f2a762856a9a35fe03af
-// 104 capabilities, 1201 providers, 7568 typed functions, 20 refused.
+// Manifest version: daf40ec46fd60b99320cce1681b27ae5fcfa78b366fc08fe09be9b2a947280ec
+// 104 capabilities, 1202 providers, 7569 typed functions, 20 refused.
 // 154,542 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -19356,6 +19356,32 @@ interface AudibelClinicSearch {
      * network clinics nearest that point, distance-sorted, with address/phone/hours.
      */
     findClinics(query: string): Promise<AudibelClinicSearch>;
+  }
+}
+
+declare namespace BowmarkProvider_auspost {
+  // ── Australia Post — the unit's own declarations, verbatim ──
+interface TrackingLinkArgs {
+  trackingNumber: string;
+}
+
+interface TrackingLink {
+  trackingNumber: string; // normalized: upper-cased, spaces and dashes removed
+  trackingUrl: string; // Australia Post's own tracking page for this parcel; open it to see status and history
+  carrier: string; // always "Australia Post"
+}
+
+  /**
+   * Australia Post (AusPost): get the auspost.com.au tracking link for a domestic or
+   * international parcel number.
+   */
+  interface Unit {
+    /**
+     * Build the Australia Post (AusPost) parcel-tracking page link for a domestic or international
+     * tracking number. Returns the auspost.com.au tracking_url to open for the parcel's current
+     * status and history; it does not read the status itself.
+     */
+    getTrackingLink(args: TrackingLinkArgs): Promise<TrackingLink>;
   }
 }
 
@@ -67262,12 +67288,13 @@ interface G2SearchResult {
   id: string;
   name: string;
   url: string;
-  rating: number | null; // out of 5; null when the card shows no rating
+  rating: number | null; // out of 5; 0 when unreviewed, null when G2 sends none
   reviewCount: number | null;
   matchesQuery: boolean; // the row's name is the product the query names (match exact or contains)
   match: "exact" | "contains" | "partial" | "none"; // how the row's name relates to the query; rows are sorted by it
-  source: "ai_card" | "ai_alternative" | "results"; // where on G2's page the row appears
-  vendor: { name: string; url: string } | null; // the seller G2 names on the card; null when it names none
+  source: "ai_card" | "ai_alternative" | "results"; // always results since 2026-12-17: G2's search no longer has an AI carousel
+  // the seller G2 names for the product; null when it names none
+  vendor: { name: string; url: string | null /* the seller's G2 page; null when the answer does not list it */ } | null;
 }
 
 interface G2Product {
@@ -67336,26 +67363,27 @@ interface ListCoverage {
 
   /**
    * G2 — the world's largest B2B software review marketplace. search() runs G2's own site
-   * search; getProduct() reads one product's published aggregate rating and category off its
-   * review page; listReviews() returns every review G2's feeds reach (splitting each full feed
-   * by G2's own filters, past the feed's 25, with a resume cursor) — text, rating, date and
-   * reviewer role, company size and industry — off G2's own review feed, with no browser.
+   * search, browserless; getProduct() reads one product's published aggregate rating and
+   * category off its review page; listReviews() returns every review G2's feeds reach (splitting
+   * each full feed by G2's own filters, past the feed's 25, with a resume cursor) — text,
+   * rating, date and reviewer role, company size and industry — off G2's own review feed, with
+   * no browser.
    */
   interface Unit {
     /**
-     * Runs G2's own site search (`/search?query=<q>`). `query` is any free-text string — a product
-     * name ("slack", "Jane App") or a software category ("project management software"). Returns
-     * every listing G2's page shows (its AI picks and alternatives, then its result list), each
-     * with the star rating (out of 5) and review count G2 publishes, the `url` `getProduct` and
-     * `listReviews` take, `source` (`ai_card` / `ai_alternative` / `results`), `vendor` (the
-     * seller G2 names on the card, or null), and `match` / `matchesQuery`: whether the row's NAME
-     * is the product the query names. G2's own order is fuzzy ("Jane App" puts Appy Pie first), so
-     * rows are re-ranked: a reviewed exact name match first ("Jane" for "Jane App"; case,
-     * punctuation and app/software/inc ignored), then names carrying every distinctive query word
-     * (`contains`: "HubSpot Sales Hub"), then partial and unrelated rows, G2's order kept within
-     * each and nothing dropped. Take the first row with `matchesQuery: true`; if none has it, G2
-     * does not list that product under that name. A category query names no product, so expect
-     * `matchesQuery: false` throughout.
+     * Runs G2's own site search (the API behind `/site-search?query=<q>`). `query` is any
+     * free-text string — a product name ("slack", "Jane App") or a software category ("project
+     * management software"). Returns up to 50 product listings, each with the star rating (out of
+     * 5) and review count G2 publishes, the `url` `getProduct` and `listReviews` take, `vendor`
+     * (the seller G2 names; `url` null when the answer does not list the seller's page), `source`
+     * (always `results`) and `match` / `matchesQuery`: whether the row's NAME is the product the
+     * query names. Rows are re-ranked: a reviewed exact name match first ("Jane" for "Jane App";
+     * case, punctuation and app/software/inc ignored), then names carrying every distinctive query
+     * word (`contains`: "HubSpot Sales Hub"), or whose whole name starts the query when G2 ranks
+     * it a strong hit ("Aha!" for "Aha! Roadmaps"), then partial and unrelated rows, G2's order
+     * kept within each and nothing dropped. Take the first row with `matchesQuery: true`; if none
+     * has it, G2 does not list that product under that name. A category query names no product, so
+     * expect `matchesQuery: false` throughout. Browserless.
      */
     search(args: {query: string}): Promise<G2SearchResult[]>;
 
@@ -67363,7 +67391,8 @@ interface ListCoverage {
      * Reads one product's `/products/<slug>/reviews` page for its published aggregate rating (out
      * of `bestRating` — read it, the scale has changed: 10 on 2026-08-29, 5 on 2026-11-10), review
      * count and category tags, off the page's own schema.org `SoftwareApplication` block. Takes
-     * the `url` a `search` row already carries.
+     * the `url` a `search` row already carries. A slug G2 has no product at throws a not-found
+     * error naming the product G2's search finds for it (Aha! is `aha`, not `aha-roadmaps`).
      */
     getProduct(args: {url: string} | string): Promise<G2Product>;
 
@@ -129559,6 +129588,7 @@ interface RedditSearchResult {
   subreddit: string | null; // null = the whole site
   sort: "relevance" | "hot" | "top" | "new" | "comments";
   time: "hour" | "day" | "week" | "month" | "year" | "all";
+  detail: "full" | "brief"; // "brief" when asked for, or when reddit refused every full post read (the first warning says so)
   posts: RedditPost[] | RedditPostBrief[]; // RedditPostBrief[] under detail "brief"
   nextCursor: string | null; // pass back as "after"; null = no more
   coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null), "limit" = your limit cut the page, "source-cap" = this call's page budget did, "source-failed" = a post reddit refused (named in warnings). Reddit states no total, so `available` is null
@@ -129974,16 +130004,16 @@ interface RedditPlayback {
      * return fewer than `limit`, or none. `limit` is per page (max 100). COST: with `detail:
      * "full"` (the default) each result costs reddit ONE extra request (50 results is about 50
      * requests, so several large searches in one script can exhaust reddit's per-address limit); a
-     * result reddit refuses is left out and named in `warnings`, and the call fails only when
-     * every result is refused. `detail: "brief"` costs one request per 7 results instead — it
-     * returns each post as the search page shows it (`RedditPostBrief`: id, title, author,
-     * subreddit, permalink, score, comment count, age, nsfw, spoiler, thumbnail and the matched
-     * snippet; NO self-text, link, upvote ratio or flair) — so use brief to scan many results or
-     * run several searches, then `getPost` the few worth reading. Pass `nextCursor` back as
-     * `after`, unchanged, for the next page (it is opaque: reddit pages search 7 posts at a time
-     * and the cursor says where in one of its pages this call stopped). Every post's `id` is
-     * exactly what `getPost` takes. No match returns an empty `posts` array; a community that does
-     * not exist throws.
+     * result reddit refuses is left out and named in `warnings`; when reddit refuses EVERY one,
+     * the call answers brief instead (`detail` says which you got, and the first warning says
+     * why). `detail: "brief"` costs one request per 7 results instead — it returns each post as
+     * the search page shows it (`RedditPostBrief`: id, title, author, subreddit, permalink, score,
+     * comment count, age, nsfw, spoiler, thumbnail and the matched snippet; NO self-text, link,
+     * upvote ratio or flair) — so use brief to scan many results or run several searches, then
+     * `getPost` the few worth reading. Pass `nextCursor` back as `after`, unchanged, for the next
+     * page (it is opaque: reddit pages search 7 posts at a time and the cursor says where in one
+     * of its pages this call stopped). Every post's `id` is exactly what `getPost` takes. No match
+     * returns an empty `posts` array; a community that does not exist throws.
      */
     search(query: string | {query: string, subreddit?: string, sort?: "relevance" | "hot" | "top" | "new" | "comments", time?: "hour" | "day" | "week" | "month" | "year" | "all", limit?: number, after?: string, detail?: "full" | "brief"}): Promise<RedditSearchResult>;
 
@@ -177152,6 +177182,8 @@ interface YoutubeComment {
 interface YoutubeCommentPage {
   comments: YoutubeComment[];
   continuation: string | null; // pass back as { continuation } for the next page; null on the last
+  commentsDisabled?: boolean; // true when the video's owner turned comments off: comments is empty and this is not a failure; absent otherwise
+  warnings?: string[]; // plain-language notes; present only with commentsDisabled
 }
 
 interface YoutubeCommentReply {
@@ -177623,7 +177655,8 @@ interface YoutubePlayback {
      * thread is pinned or was hearted by the creator. `sortBy` picks YouTube's own "Top" or
      * "Newest" ordering (default Top) on the first call; pass back `continuation` alone — no
      * `video` needed, it is self-contained — to read the next page. `continuation` is null once
-     * there are no more pages.
+     * there are no more pages. A video whose owner turned comments off answers normally with
+     * `comments: []`, `commentsDisabled: true` and a `warnings` line, not an error.
      */
     listComments(input: {video: string, sortBy?: "top" | "newest"} | {continuation: string}): Promise<YoutubeCommentPage>;
 
@@ -654188,6 +654221,7 @@ interface BowmarkProviders {
   att: BowmarkProvider_att.Unit;
   attio: BowmarkProvider_attio.Unit;
   audibel: BowmarkProvider_audibel.Unit;
+  auspost: BowmarkProvider_auspost.Unit;
   autocamp: BowmarkProvider_autocamp.Unit;
   autotrader: BowmarkProvider_autotrader.Unit;
   avalonmalibu_com: BowmarkProvider_avalonmalibu_com.Unit;

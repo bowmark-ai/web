@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 47388602b44aefb3bcd163af8e6e74a008eee5595610f2a762856a9a35fe03af
-# 104 capabilities, 1201 providers, 7540 typed functions, 20 refused.
+# Manifest version: daf40ec46fd60b99320cce1681b27ae5fcfa78b366fc08fe09be9b2a947280ec
+# 104 capabilities, 1202 providers, 7541 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -12072,6 +12072,14 @@ class Prv_audibel_AudibelClinic_Out(TypedDict):
 class Prv_audibel_AudibelClinic_Out_hours_value_Out(TypedDict):
     open: str
     close: str
+
+class Prv_auspost_TrackingLinkArgs_In(TypedDict):
+    trackingNumber: str
+
+class Prv_auspost_TrackingLink_Out(TypedDict):
+    trackingNumber: str
+    trackingUrl: str
+    carrier: str
 
 class Prv_autocamp_AutocampRoomAvailability_Out(TypedDict):
     roomCategory: str | None
@@ -44159,7 +44167,7 @@ class Prv_g2_G2SearchResult_Out(TypedDict):
 
 class Prv_g2_G2SearchResult_Out_vendor_u0_Out(TypedDict):
     name: str
-    url: str
+    url: str | None
 
 class Prv_g2_getProduct_args_u0_In(TypedDict):
     url: str
@@ -85230,6 +85238,7 @@ class Prv_reddit_RedditSearchResult_Out(TypedDict):
     subreddit: str | None
     sort: Literal["relevance"] | Literal["hot"] | Literal["top"] | Literal["new"] | Literal["comments"]
     time: Literal["hour"] | Literal["day"] | Literal["week"] | Literal["month"] | Literal["year"] | Literal["all"]
+    detail: Literal["full"] | Literal["brief"]
     posts: list[Prv_reddit_RedditPost_Out] | list[Prv_reddit_RedditPostBrief_Out]
     nextCursor: str | None
     coverage: Prv_reddit_ListCoverage_Out
@@ -118087,6 +118096,8 @@ class Prv_youtube_listComments_input_u1_In(TypedDict):
 class Prv_youtube_YoutubeCommentPage_Out(TypedDict):
     comments: list[Prv_youtube_YoutubeComment_Out]
     continuation: str | None
+    commentsDisabled: NotRequired[bool]
+    warnings: NotRequired[list[str]]
 
 class Prv_youtube_YoutubeComment_Out(TypedDict):
     commentId: str
@@ -126155,6 +126166,17 @@ class Prv_audibel(Protocol):
     async def findClinics(self, query: str, /) -> Prv_audibel_AudibelClinicSearch_Out:
         """Runs the real find-a-clinic search for a ZIP code, city or address and returns Audibel's
         network clinics nearest that point, distance-sorted, with address/phone/hours.
+        """
+
+class Prv_auspost(Protocol):
+    """Australia Post (AusPost): get the auspost.com.au tracking link for a domestic or
+    international parcel number.
+    """
+
+    async def getTrackingLink(self, args: Prv_auspost_TrackingLinkArgs_In, /) -> Prv_auspost_TrackingLink_Out:
+        """Build the Australia Post (AusPost) parcel-tracking page link for a domestic or
+        international tracking number. Returns the auspost.com.au tracking_url to open for the
+        parcel's current status and history; it does not read the status itself.
         """
 
 class Prv_autocamp(Protocol):
@@ -141633,35 +141655,37 @@ class Prv_furniture(Protocol):
 
 class Prv_g2(Protocol):
     """G2 — the world's largest B2B software review marketplace. search() runs G2's own site
-    search; getProduct() reads one product's published aggregate rating and category off its
-    review page; listReviews() returns every review G2's feeds reach (splitting each full
-    feed by G2's own filters, past the feed's 25, with a resume cursor) — text, rating, date
-    and reviewer role, company size and industry — off G2's own review feed, with no
-    browser.
+    search, browserless; getProduct() reads one product's published aggregate rating and
+    category off its review page; listReviews() returns every review G2's feeds reach
+    (splitting each full feed by G2's own filters, past the feed's 25, with a resume cursor)
+    — text, rating, date and reviewer role, company size and industry — off G2's own review
+    feed, with no browser.
     """
 
     async def search(self, args: Prv_g2_search_args_In, /) -> list[Prv_g2_G2SearchResult_Out]:
-        """Runs G2's own site search (`/search?query=<q>`). `query` is any free-text string — a
-        product name ("slack", "Jane App") or a software category ("project management
-        software"). Returns every listing G2's page shows (its AI picks and alternatives, then
-        its result list), each with the star rating (out of 5) and review count G2 publishes,
-        the `url` `getProduct` and `listReviews` take, `source` (`ai_card` / `ai_alternative` /
-        `results`), `vendor` (the seller G2 names on the card, or null), and `match` /
-        `matchesQuery`: whether the row's NAME is the product the query names. G2's own order is
-        fuzzy ("Jane App" puts Appy Pie first), so rows are re-ranked: a reviewed exact name
-        match first ("Jane" for "Jane App"; case, punctuation and app/software/inc ignored),
-        then names carrying every distinctive query word (`contains`: "HubSpot Sales Hub"), then
+        """Runs G2's own site search (the API behind `/site-search?query=<q>`). `query` is any
+        free-text string — a product name ("slack", "Jane App") or a software category ("project
+        management software"). Returns up to 50 product listings, each with the star rating (out
+        of 5) and review count G2 publishes, the `url` `getProduct` and `listReviews` take,
+        `vendor` (the seller G2 names; `url` null when the answer does not list the seller's
+        page), `source` (always `results`) and `match` / `matchesQuery`: whether the row's NAME
+        is the product the query names. Rows are re-ranked: a reviewed exact name match first
+        ("Jane" for "Jane App"; case, punctuation and app/software/inc ignored), then names
+        carrying every distinctive query word (`contains`: "HubSpot Sales Hub"), or whose whole
+        name starts the query when G2 ranks it a strong hit ("Aha!" for "Aha! Roadmaps"), then
         partial and unrelated rows, G2's order kept within each and nothing dropped. Take the
         first row with `matchesQuery: true`; if none has it, G2 does not list that product under
         that name. A category query names no product, so expect `matchesQuery: false`
-        throughout.
+        throughout. Browserless.
         """
 
     async def getProduct(self, args: Prv_g2_getProduct_args_u0_In | str, /) -> Prv_g2_G2Product_Out:
         """Reads one product's `/products/<slug>/reviews` page for its published aggregate rating
         (out of `bestRating` — read it, the scale has changed: 10 on 2026-08-29, 5 on
         2026-11-10), review count and category tags, off the page's own schema.org
-        `SoftwareApplication` block. Takes the `url` a `search` row already carries.
+        `SoftwareApplication` block. Takes the `url` a `search` row already carries. A slug G2
+        has no product at throws a not-found error naming the product G2's search finds for it
+        (Aha! is `aha`, not `aha-roadmaps`).
         """
 
     async def listReviews(self, args: Prv_g2_listReviews_args_u0_In | str, /) -> Prv_g2_G2ReviewList_Out:
@@ -161969,15 +161993,16 @@ class Prv_reddit(Protocol):
         100). COST: with `detail: "full"` (the default) each result costs reddit ONE extra
         request (50 results is about 50 requests, so several large searches in one script can
         exhaust reddit's per-address limit); a result reddit refuses is left out and named in
-        `warnings`, and the call fails only when every result is refused. `detail: "brief"`
-        costs one request per 7 results instead — it returns each post as the search page shows
-        it (`RedditPostBrief`: id, title, author, subreddit, permalink, score, comment count,
-        age, nsfw, spoiler, thumbnail and the matched snippet; NO self-text, link, upvote ratio
-        or flair) — so use brief to scan many results or run several searches, then `getPost`
-        the few worth reading. Pass `nextCursor` back as `after`, unchanged, for the next page
-        (it is opaque: reddit pages search 7 posts at a time and the cursor says where in one of
-        its pages this call stopped). Every post's `id` is exactly what `getPost` takes. No
-        match returns an empty `posts` array; a community that does not exist throws.
+        `warnings`; when reddit refuses EVERY one, the call answers brief instead (`detail` says
+        which you got, and the first warning says why). `detail: "brief"` costs one request per
+        7 results instead — it returns each post as the search page shows it (`RedditPostBrief`:
+        id, title, author, subreddit, permalink, score, comment count, age, nsfw, spoiler,
+        thumbnail and the matched snippet; NO self-text, link, upvote ratio or flair) — so use
+        brief to scan many results or run several searches, then `getPost` the few worth
+        reading. Pass `nextCursor` back as `after`, unchanged, for the next page (it is opaque:
+        reddit pages search 7 posts at a time and the cursor says where in one of its pages this
+        call stopped). Every post's `id` is exactly what `getPost` takes. No match returns an
+        empty `posts` array; a community that does not exist throws.
         """
 
     async def getPost(self, post: str | Prv_reddit_getPost_post_u1_In, /) -> Prv_reddit_RedditThread_Out:
@@ -177358,7 +177383,8 @@ class Prv_youtube(Protocol):
         the thread is pinned or was hearted by the creator. `sortBy` picks YouTube's own "Top"
         or "Newest" ordering (default Top) on the first call; pass back `continuation` alone —
         no `video` needed, it is self-contained — to read the next page. `continuation` is null
-        once there are no more pages.
+        once there are no more pages. A video whose owner turned comments off answers normally
+        with `comments: []`, `commentsDisabled: true` and a `warnings` line, not an error.
         """
 
     async def listCommentReplies(self, input: Prv_youtube_listCommentReplies_input_In, /) -> Prv_youtube_YoutubeCommentReplyPage_Out:
@@ -178388,6 +178414,7 @@ class BowmarkProviders(Protocol):
     att: Prv_att
     attio: Prv_attio
     audibel: Prv_audibel
+    auspost: Prv_auspost
     autocamp: Prv_autocamp
     autotrader: Prv_autotrader
     avalonmalibu_com: Prv_avalonmalibu_com
