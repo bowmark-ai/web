@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: bd682c3d63d20cce89a46b59720414a18e80e20897c55a482a5da15e0ffa397b
-// 7580 checked, 20 unchecked.
+// Manifest version: f36ec8111bac1131e690bf9a95212b510aa8529745842e32919f0df944c9237d
+// 7589 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "bd682c3d63d20cce89a46b59720414a18e80e20897c55a482a5da15e0ffa397b",
+  "version": "f36ec8111bac1131e690bf9a95212b510aa8529745842e32919f0df944c9237d",
   "units": {
     "address_validation": {
       "defs": {
@@ -44432,6 +44432,74 @@ export const VALIDATORS: ValidatorTable = {
         "vintages": [],
         "populationClock": [],
         "listEconomicIndicators": [],
+        "getEconomicIndicator": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "code",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "startYear",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "endYear",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "category",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "dataType",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "geoLevel",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "adjusted",
+                      "schema": {
+                        "k": "boolean"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "geocodeAddress": [
           {
             "name": "args",
@@ -44486,23 +44554,24 @@ export const VALIDATORS: ValidatorTable = {
         "siteMenu": []
       },
       "digests": {
-        "searchTables": "352162f848c052b3",
-        "suggest": "cf8bc3a931827afe",
-        "tableData": "26003a38888a612c",
-        "tableMetadata": "cc611ca3707c324d",
-        "tableLinks": "050b1b0d0e0568bd",
-        "tableDownload": "bb8bf71f17ebda72",
-        "profile": "66ae019ac0003878",
-        "profileHighlights": "501840fcd8c419a4",
-        "relatedProfiles": "0e7a685ef0500eb1",
-        "locations": "4d0883af1784006c",
-        "geographyLevels": "2f47508ef2c4e215",
-        "vintages": "8537278174bcdf4b",
-        "populationClock": "fab57c03823c5da5",
-        "listEconomicIndicators": "693c10fbfeab818e",
-        "geocodeAddress": "09468a851836f197",
-        "geographiesAtPoint": "efb61cbbb76cbaba",
-        "siteMenu": "78987c6f95355f04"
+        "searchTables": "688ba91b5ae6845f",
+        "suggest": "4c40083f51027c7f",
+        "tableData": "846fa74da64a9613",
+        "tableMetadata": "dc4d9c75994f0ee8",
+        "tableLinks": "0944d8bf265c4687",
+        "tableDownload": "c27ceb6d5ba88878",
+        "profile": "40873d455f98f623",
+        "profileHighlights": "f2f8c54ac77b86ba",
+        "relatedProfiles": "628f1561732c4161",
+        "locations": "30dc4d6079ffd863",
+        "geographyLevels": "ed784b1586d9fee2",
+        "vintages": "e83a84670252391b",
+        "populationClock": "5d680253ccb92c78",
+        "listEconomicIndicators": "f342db923040498a",
+        "getEconomicIndicator": "bbacd898ba4b9054",
+        "geocodeAddress": "9375a4cb48fbf970",
+        "geographiesAtPoint": "d696e785df989ffa",
+        "siteMenu": "640b9a433a873e3c"
       }
     },
     "providers.census_api": {
@@ -57585,6 +57654,58 @@ export const VALIDATORS: ValidatorTable = {
         "getMembershipPlans": "14fd19c2bcf188e3",
         "signup": "19d40b636920b45f",
         "confirmSignup": "11d9e1be8ce118b0"
+      }
+    },
+    "providers.costco_ca": {
+      "defs": {},
+      "functions": {
+        "findProducts": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "options",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "itemNumberOrUrl",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "listCategories": []
+      },
+      "digests": {
+        "findProducts": "98568ce3daf9204a",
+        "getProduct": "e2c05137ef654d7c",
+        "listCategories": "29bd6663c02ae189"
       }
     },
     "providers.countycourt_vic_gov_au": {
@@ -241686,6 +241807,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "VarietyGetListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "VarietyGetTopicArticlesArgs": {
           "k": "object",
           "props": [
@@ -241695,6 +241828,46 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "VarietyListAwardsPredictionsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "award",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             },
             {
               "name": "page",
@@ -241788,6 +241961,32 @@ export const VALIDATORS: ValidatorTable = {
               },
               "optional": true
             },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "VarietyListRowsArgs": {
+          "k": "object",
+          "props": [
             {
               "name": "page",
               "schema": {
@@ -241947,17 +242146,61 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "listAwardsPredictions": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "VarietyListAwardsPredictionsArgs"
+            },
+            "optional": true
+          }
+        ],
+        "listLists": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "VarietyListRowsArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getList": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "VarietyGetListArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listVideos": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "VarietyListRowsArgs"
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "searchArticles": "87ec76d370fcbdc1",
-        "getArticle": "9994accf4c2b0493",
-        "listLatestArticles": "c52e7ba8a13d02e7",
-        "listReviews": "90f3c5d9e8070df5",
-        "listSections": "0dbf8f05cbae5d22",
-        "listHeadlines": "a6af13c4f9bd9ad3",
-        "getTopicArticles": "4805fb86d623ab21",
-        "getAuthor": "85fb34e7d9edc166"
+        "searchArticles": "33c967d9b3b067e3",
+        "getArticle": "cec93ac02671264e",
+        "listLatestArticles": "c3e52e962b68488d",
+        "listReviews": "d584df73d1659923",
+        "listSections": "c24efe273fd615be",
+        "listHeadlines": "01456b2cbd77bd35",
+        "getTopicArticles": "4872240b43a6c285",
+        "getAuthor": "524d846be15cc2c7",
+        "listAwardsPredictions": "fb96c2b6301a1012",
+        "listLists": "2ad4a69ba1927c9f",
+        "getList": "5089d99b4bb7c9af",
+        "listVideos": "2ad4a69ba1927c9f"
       }
     },
     "providers.vbt": {
@@ -242186,6 +242429,7 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "listPlanPerks": [],
         "getDevice": [
           {
             "name": "device",
@@ -242198,10 +242442,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchPhones": "1ef1cf2766cd6f51",
-        "searchDevices": "751ea5d770160c9c",
-        "listDeals": "7b73d6cee3c0025d",
-        "getDevice": "cb8a049aa375004b"
+        "searchPhones": "5a1c1ff05a58ae47",
+        "searchDevices": "139522d5cedebd66",
+        "listDeals": "7cd5ec40e26558f1",
+        "listPlanPerks": "e13a56806b724edb",
+        "getDevice": "08d0099daddcb49f"
       }
     },
     "providers.vervecoffee": {

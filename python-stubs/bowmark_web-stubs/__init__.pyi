@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: bd682c3d63d20cce89a46b59720414a18e80e20897c55a482a5da15e0ffa397b
-# 104 capabilities, 1206 providers, 7580 typed functions, 20 refused.
+# Manifest version: f36ec8111bac1131e690bf9a95212b510aa8529745842e32919f0df944c9237d
+# 104 capabilities, 1207 providers, 7589 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -22046,6 +22046,53 @@ class Prv_census_CensusEconomicIndicator_Out(TypedDict):
     url: str | None
     chartUrl: str | None
 
+class Prv_census_getEconomicIndicator_args_u1_In(TypedDict):
+    code: str
+    startYear: NotRequired[float]
+    endYear: NotRequired[float]
+    category: NotRequired[str]
+    dataType: NotRequired[str]
+    geoLevel: NotRequired[str]
+    adjusted: NotRequired[bool]
+
+class Prv_census_CensusEconomicSeries_Out(TypedDict):
+    code: str
+    program: str | None
+    source: str | None
+    series: str | None
+    measure: str | None
+    observations: list[Prv_census_CensusEconomicSeries_Out_observations_item_Out]
+    selected: Prv_census_CensusEconomicSeries_Out_selected_Out
+    options: Prv_census_CensusEconomicSeries_Out_options_Out
+    url: str
+
+class Prv_census_CensusEconomicSeries_Out_observations_item_Out(TypedDict):
+    period: str
+    value: float | None
+
+class Prv_census_CensusEconomicSeries_Out_selected_Out(TypedDict):
+    category: str
+    dataType: str
+    geoLevel: str
+    seasonallyAdjusted: bool
+
+class Prv_census_CensusEconomicSeries_Out_options_Out(TypedDict):
+    categories: list[Prv_census_CensusEconomicSeries_Out_options_Out_categories_item_Out]
+    dataTypes: list[Prv_census_CensusEconomicSeries_Out_options_Out_dataTypes_item_Out]
+    geoLevels: list[Prv_census_CensusEconomicSeries_Out_options_Out_geoLevels_item_Out]
+
+class Prv_census_CensusEconomicSeries_Out_options_Out_categories_item_Out(TypedDict):
+    value: str
+    label: str
+
+class Prv_census_CensusEconomicSeries_Out_options_Out_dataTypes_item_Out(TypedDict):
+    value: str
+    label: str
+
+class Prv_census_CensusEconomicSeries_Out_options_Out_geoLevels_item_Out(TypedDict):
+    value: str
+    label: str
+
 class Prv_census_geocodeAddress_args_u1_In(TypedDict):
     address: str
 
@@ -27904,6 +27951,52 @@ class Prv_costco_confirmSignup_return_u3_Out(TypedDict):
     connection: str | None
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
+
+class Prv_costco_ca_findProducts_options_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_costco_ca_findProducts_return_Out(TypedDict):
+    results: list[Prv_costco_ca_CostcoCaProductLink_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    coverage: Prv_costco_ca_ListCoverage_Out
+
+class Prv_costco_ca_CostcoCaProductLink_Out(TypedDict):
+    itemNumber: str
+    url: str
+    slug: str
+
+class Prv_costco_ca_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_costco_ca_CostcoCaProduct_Out(TypedDict):
+    itemNumber: str
+    sku: str | None
+    name: str
+    brand: str | None
+    price: float | None
+    currency: str | None
+    availability: str | None
+    inStock: bool | None
+    description: str | None
+    image: str | None
+    ratingValue: float | None
+    ratingCount: float | None
+    url: str
+
+class Prv_costco_ca_CostcoCaCategory_Out(TypedDict):
+    name: str
+    slug: str
+    url: str
 
 class Prv_countycourt_vic_gov_au_CountycourtHearing_Out(TypedDict):
     list: Literal["crime-and-appeals"] | Literal["civil"] | Literal["circuit"]
@@ -110862,6 +110955,64 @@ class Prv_variety_VarietyAuthorProfile_Out(TypedDict):
     url: str
     bio: str | None
 
+class Prv_variety_VarietyListAwardsPredictionsArgs_In(TypedDict):
+    award: NotRequired[str]
+    query: NotRequired[str]
+    page: NotRequired[float]
+    after: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_variety_VarietyAwardsArticles_Out(TypedDict):
+    items: list[Prv_variety_VarietyArticleSummary_Out]
+    page: float
+    coverage: Prv_variety_ListCoverage_Out
+    hasMore: bool
+    section: Prv_variety_VarietyAwardsSection_Out
+
+class Prv_variety_VarietyAwardsSection_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    articleCount: float
+
+class Prv_variety_VarietyListRowsArgs_In(TypedDict):
+    page: NotRequired[float]
+    after: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_variety_VarietyRowPage_Out(TypedDict):
+    items: list[Prv_variety_VarietyRow_Out]
+    page: float
+    coverage: Prv_variety_ListCoverage_Out
+    hasMore: bool
+
+class Prv_variety_VarietyRow_Out(TypedDict):
+    id: float
+    title: str
+    url: str
+    excerpt: str | None
+    vertical: str | None
+    publishedAt: str
+
+class Prv_variety_VarietyGetListArgs_In(TypedDict):
+    slug: str
+
+class Prv_variety_VarietyList_Out(TypedDict):
+    id: float
+    title: str
+    url: str
+    excerpt: str | None
+    vertical: str | None
+    publishedAt: str
+    text: str
+    entries: list[Prv_variety_VarietyListEntry_Out]
+
+class Prv_variety_VarietyListEntry_Out(TypedDict):
+    position: float
+    title: str
+    url: str
+    text: str
+
 class Prv_vbt_listTours_return_Out(TypedDict):
     tours: list[Prv_vbt_VbtTourListing_Out]
 
@@ -110979,6 +111130,24 @@ class Prv_verizon_VerizonDeal_Out(TypedDict):
     slug: str | None
     url: str
     image: str | None
+
+class Prv_verizon_VerizonPerkBundles_Out(TypedDict):
+    bundles: list[Prv_verizon_VerizonPerkBundle_Out]
+    total: float
+    coverage: Prv_verizon_ListCoverage_Out
+
+class Prv_verizon_VerizonPerkBundle_Out(TypedDict):
+    title: str
+    price: str | None
+    priceUsd: float | None
+    regularPrice: str | None
+    regularPriceUsd: float | None
+    saving: str | None
+    includes: list[Prv_verizon_VerizonPerkBundle_Out_includes_item_Out]
+
+class Prv_verizon_VerizonPerkBundle_Out_includes_item_Out(TypedDict):
+    name: str
+    description: str | None
 
 class Prv_verizon_VerizonDeviceQuery_In(TypedDict):
     slug: NotRequired[str]
@@ -131489,6 +131658,13 @@ class Prv_census(Protocol):
         date and next release date.
         """
 
+    async def getEconomicIndicator(self, args: str | Prv_census_getEconomicIndicator_args_u1_In, /) -> Prv_census_CensusEconomicSeries_Out:
+        """Reads one Census economic indicator's time series (retail sales, housing starts, the
+        trade balance, construction spending…) by program code from listEconomicIndicators, as
+        period/value rows. Defaults to the indicator's headline series; category, dataType and
+        geoLevel pick another, and the reply lists the choices.
+        """
+
     async def geocodeAddress(self, args: str | Prv_census_geocodeAddress_args_u1_In, /) -> Prv_census_CensusGeocodeMatch_Out | None:
         """Geocodes a US street address with the Census Geocoder and returns its coordinates plus
         the Census geographies it lies in: state, county, tract, block and congressional
@@ -134515,6 +134691,29 @@ class Prv_costco(Protocol):
     async def confirmSignup(self, args: Any, /) -> Prv_costco_confirmSignup_return_u0_Out | Prv_costco_confirmSignup_return_u1_Out | Prv_costco_confirmSignup_return_u2_Out | Prv_costco_confirmSignup_return_u3_Out:
         """Continues the sign-up `signup` started in this session with the emailed or texted
         `code`, the email's verification `link`, or the person's `phone`.
+        """
+
+class Prv_costco_ca(Protocol):
+    """Costco Canada's products by name (item number, page), one product's price in CAD, and
+    its shopping categories.
+    """
+
+    async def findProducts(self, query: str, options: Prv_costco_ca_findProducts_options_In | None = None, /) -> Prv_costco_ca_findProducts_return_Out:
+        """Finds Costco Canada (costco.ca) products whose name matches the words given, returning
+        each match's item number and page URL so getProduct can read its CAD price. Matches on
+        the product URL slug only. Optional `limit` defaults to 20 (up to 100); pass
+        coverage.nextCursor back as `after` with the same query for the next page.
+        """
+
+    async def getProduct(self, itemNumberOrUrl: str, /) -> Prv_costco_ca_CostcoCaProduct_Out:
+        """One Costco Canada product page, by item number or costco.ca product URL: name, brand,
+        price in CAD, stock status and image, read from the page's own schema.org Product
+        markup.
+        """
+
+    async def listCategories(self, /) -> list[Prv_costco_ca_CostcoCaCategory_Out]:
+        """Costco Canada's top-level shopping categories (appliances, electronics, grocery and so
+        on), each with its page URL.
         """
 
 class Prv_countycourt_vic_gov_au(Protocol):
@@ -173948,6 +174147,26 @@ class Prv_variety(Protocol):
         byline carries.
         """
 
+    async def listAwardsPredictions(self, args: Prv_variety_VarietyListAwardsPredictionsArgs_In | None = None, /) -> Prv_variety_VarietyAwardsArticles_Out:
+        """Variety's awards coverage and predictions articles (Awards Circuit by default;
+        academy-awards, emmy-awards...), newest first, with the resolved section.
+        """
+
+    async def listLists(self, args: Prv_variety_VarietyListRowsArgs_In | None = None, /) -> Prv_variety_VarietyRowPage_Out:
+        """Variety's recent ranked lists (best of the year, cast guides), newest first, with title,
+        URL, vertical and time.
+        """
+
+    async def getList(self, args: Prv_variety_VarietyGetListArgs_In, /) -> Prv_variety_VarietyList_Out:
+        """One Variety list by slug: intro text and every entry in order with its title, URL and
+        write-up.
+        """
+
+    async def listVideos(self, args: Prv_variety_VarietyListRowsArgs_In | None = None, /) -> Prv_variety_VarietyRowPage_Out:
+        """Variety's latest videos (interviews, panels, Actors on Actors), newest first, with
+        title, URL, description and time.
+        """
+
 class Prv_vbt(Protocol):
     """Reads VBT's own tour pages — every self-guided/guided bike and walking tour it sells —
     and returns its current departure dates, stop-sell flags and Tour-Only /
@@ -174009,6 +174228,12 @@ class Prv_verizon(Protocol):
         """List the offers on verizon.com/deals: each device or campaign tile with its offer text,
         pricing line, fine-print conditions and a slug for getDevice. Only tiles that show a
         real offer.
+        """
+
+    async def listPlanPerks(self, /) -> Prv_verizon_VerizonPerkBundles_Out:
+        """List the perk bundles verizon.com sells with its Unlimited plans (streaming, travel,
+        cloud, Apple and Google bundles): monthly price, the regular price they replace, the
+        saving and the services each includes.
         """
 
     async def getDevice(self, device: Prv_verizon_VerizonDeviceQuery_In, /) -> Prv_verizon_VerizonDevice_Out:
@@ -179366,6 +179591,7 @@ class BowmarkProviders(Protocol):
     cosign: Prv_cosign
     costar: Prv_costar
     costco: Prv_costco
+    costco_ca: Prv_costco_ca
     countycourt_vic_gov_au: Prv_countycourt_vic_gov_au
     couponfollow: Prv_couponfollow
     couponscom: Prv_couponscom
