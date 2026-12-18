@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: c7182fcd491931679f64c7999a71e9dc54f499119a045a91b391e787f09d3a64
-// 7595 checked, 20 unchecked.
+// Manifest version: a17da07f86f36e6e02dddbe0b0e893fda4a65fab5c4e6cea5ba3fce6949e585d
+// 7598 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "c7182fcd491931679f64c7999a71e9dc54f499119a045a91b391e787f09d3a64",
+  "version": "a17da07f86f36e6e02dddbe0b0e893fda4a65fab5c4e6cea5ba3fce6949e585d",
   "units": {
     "address_validation": {
       "defs": {
@@ -216963,6 +216963,101 @@ export const VALIDATORS: ValidatorTable = {
         "listInvoices": "14271786af38aaf6"
       }
     },
+    "providers.stripe_press": {
+      "defs": {
+        "StripePressAvailabilityArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "books",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "country",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "StripePressBookRef": {
+          "k": "union",
+          "of": [
+            {
+              "k": "string"
+            },
+            {
+              "k": "object",
+              "props": [
+                {
+                  "name": "slug",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            }
+          ]
+        },
+        "StripePressListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listBooks": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "StripePressListArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getBook": [
+          {
+            "name": "book",
+            "schema": {
+              "k": "ref",
+              "name": "StripePressBookRef"
+            },
+            "optional": false
+          }
+        ],
+        "getAvailability": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "StripePressAvailabilityArgs"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "listBooks": "f3cac9a956c3706a",
+        "getBook": "54c1d4895b0eb38b",
+        "getAvailability": "19106b99443d377c"
+      }
+    },
     "providers.stubhub": {
       "defs": {
         "stubhubSellMatch": {
@@ -232378,27 +232473,27 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchSymbols": "4cfc150cab9b6c96",
-        "getQuote": "2e8bf29afa5df0d6",
-        "getCompanyInfo": "6f75b14307f67084",
-        "getNews": "35a0a00d5fbb8407",
-        "getTechnicalAnalysis": "328cd1b47f7781f8",
-        "getFinancials": "72fa7729321b1c9e",
-        "getChartData": "c7360ec6d988acf0",
-        "getEarnings": "44202142527a799f",
-        "getDividends": "7a270a72b19a633b",
-        "getMarketOverview": "61db822cb797d35b",
-        "getScreenerResults": "febeded48363c3a8",
-        "getOptionChain": "8727ec111ff35cb7",
-        "getEconomicCalendar": "b92bd52725f7ca35",
-        "listIdeas": "6613c204363dfd82",
-        "getOptionsVolumeAndOpenInterest": "452dc4939401e310",
-        "getScreenerColumnParameters": "7b45b7873691d962",
-        "listRelatedBonds": "fc31db60d7f5beea",
-        "listUserFollowers": "710d509c4af5c4e1",
-        "listUserFollowing": "4163bb52233ddd41",
-        "searchHelpArticles": "c9acab5bc730334d",
-        "searchScripts": "a76ee9324403d2ec"
+        "searchSymbols": "b08d0e7b73da0c2f",
+        "getQuote": "1a11169a2f724338",
+        "getCompanyInfo": "8fbba02f98473058",
+        "getNews": "1763b4b4a0517fad",
+        "getTechnicalAnalysis": "e23f8f98e843ec57",
+        "getFinancials": "1cf8ad291caf93c1",
+        "getChartData": "c80df665e7f7d58d",
+        "getEarnings": "12508be3219cc33f",
+        "getDividends": "5e131fc555258aad",
+        "getMarketOverview": "66484654e0218e98",
+        "getScreenerResults": "36810c59db9084ab",
+        "getOptionChain": "ac5e65a8d65357ce",
+        "getEconomicCalendar": "ae78e2003476275a",
+        "listIdeas": "aaad633fe017e196",
+        "getOptionsVolumeAndOpenInterest": "a7eb12116fb983f6",
+        "getScreenerColumnParameters": "0d61732c42092fff",
+        "listRelatedBonds": "d701f1711b893788",
+        "listUserFollowers": "1741f6a1d25151ee",
+        "listUserFollowing": "4452c1c17e83518a",
+        "searchHelpArticles": "da72f651629f085b",
+        "searchScripts": "a85884d84e7ef872"
       }
     },
     "providers.travelers": {

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c7182fcd491931679f64c7999a71e9dc54f499119a045a91b391e787f09d3a64
-# 104 capabilities, 1207 providers, 7595 typed functions, 20 refused.
+# Manifest version: a17da07f86f36e6e02dddbe0b0e893fda4a65fab5c4e6cea5ba3fce6949e585d
+# 104 capabilities, 1208 providers, 7598 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -99084,6 +99084,60 @@ class Prv_stripe_dashboard_StripeInvoice_Out(TypedDict):
     hostedInvoiceUrl: str | None
     created: str
 
+class Prv_stripe_press_StripePressListArgs_In(TypedDict):
+    query: NotRequired[str]
+
+class Prv_stripe_press_StripePressBookList_Out(TypedDict):
+    books: list[Prv_stripe_press_StripePressBook_Out]
+    total: float
+    query: str | None
+    contentVersion: str | None
+
+class Prv_stripe_press_StripePressBook_Out(TypedDict):
+    slug: str
+    title: str
+    subtitle: str | None
+    author: str | None
+    priceUsd: float | None
+    isbn: str | None
+    pages: float | None
+    url: str
+    image: str | None
+
+class Prv_stripe_press_StripePressBookRef_u1_In(TypedDict):
+    slug: str
+
+class Prv_stripe_press_StripePressBookDetail_Out(TypedDict):
+    slug: str
+    title: str
+    subtitle: str | None
+    author: str | None
+    priceUsd: float | None
+    isbn: str | None
+    pages: float | None
+    url: str
+    image: str | None
+    description: str | None
+    retailers: list[Prv_stripe_press_StripePressRetailer_Out]
+
+class Prv_stripe_press_StripePressRetailer_Out(TypedDict):
+    name: str
+    url: str
+
+class Prv_stripe_press_StripePressAvailabilityArgs_In(TypedDict):
+    books: NotRequired[Sequence[str]]
+    country: NotRequired[str]
+
+class Prv_stripe_press_StripePressAvailabilityResult_Out(TypedDict):
+    country: str
+    books: list[Prv_stripe_press_StripePressAvailability_Out]
+
+class Prv_stripe_press_StripePressAvailability_Out(TypedDict):
+    slug: str
+    title: str
+    isbn: str | None
+    available: bool | None
+
 class Prv_stubhub_search_args_u0_In(TypedDict):
     query: str
     site: NotRequired[Literal["stubhub"] | Literal["viagogo"]]
@@ -106565,7 +106619,7 @@ class Prv_tradingview_TradingviewSearchScriptsArgs_In(TypedDict):
 
 class Prv_tradingview_TradingviewSearchScriptsResult_Out(TypedDict):
     results: list[Prv_tradingview_TradingviewSearchScriptsResult_Out_results_item_Out]
-    next: Any
+    next: str | None
     stats_by_type: Any
 
 class Prv_tradingview_TradingviewSearchScriptsResult_Out_results_item_Out(TypedDict):
@@ -106583,25 +106637,29 @@ class Prv_tradingview_TradingviewSearchScriptsResult_Out_results_item_Out(TypedD
     isRecommended: bool
     author: Prv_tradingview_TradingviewSearchScriptsResult_Out_results_item_Out_author_Out
     weight: float
+    editorsPick: NotRequired[bool]
 
 class Prv_tradingview_TradingviewSearchScriptsResult_Out_results_item_Out_extra_Out(TypedDict):
     isCompiled: bool
     is_price_study: bool
     kind: str
-    originalScriptId: NotRequired[str]
-    originalScriptVersion: NotRequired[str]
     sourceInputsCount: float
     stats: NotRequired[Prv_tradingview_TradingviewSearchScriptsResult_Out_results_item_Out_extra_Out_stats_Out]
+    originalScriptId: NotRequired[str]
+    originalScriptVersion: NotRequired[str]
+    isMTFResolution: NotRequired[bool]
 
 class Prv_tradingview_TradingviewSearchScriptsResult_Out_results_item_Out_extra_Out_stats_Out(TypedDict):
+    plot: NotRequired[float]
+    plotchar: NotRequired[float]
     alertcondition: NotRequired[float]
-    plot: float
+    plotarrow: NotRequired[float]
+    plotcandle: NotRequired[float]
     plotshape: NotRequired[float]
 
 class Prv_tradingview_TradingviewSearchScriptsResult_Out_results_item_Out_author_Out(TypedDict):
     id: float
     username: str
-    is_broker: bool
 
 class Prv_travelers_TravelersAgentQuery_In(TypedDict):
     location: str
@@ -168931,6 +168989,27 @@ class Prv_stripe_dashboard(Protocol):
     async def listInvoices(self, args: Prv_stripe_dashboard_StripeListArgs_In, /) -> Prv_stripe_dashboard_StripeInvoicePage_Out:
         """Your account's invoices, newest first."""
 
+class Prv_stripe_press(Protocol):
+    """Stripe Press books: list every title (price, author, ISBN, pages), read one book's
+    description and retailers, and check live stock by country. Reads only; never buys.
+    """
+
+    async def listBooks(self, args: Prv_stripe_press_StripePressListArgs_In | None = None, /) -> Prv_stripe_press_StripePressBookList_Out:
+        """DEFAULT for a bare "stripe.press": every book Stripe Press sells (slug, title, author,
+        USD price, ISBN, pages, url, cover), from its own catalog.json. Optional query filters
+        title, subtitle or author.
+        """
+
+    async def getBook(self, book: str | Prv_stripe_press_StripePressBookRef_u1_In, /) -> Prv_stripe_press_StripePressBookDetail_Out:
+        """Reads one Stripe Press book by slug, url or ISBN: full description, price, pages, cover
+        and the other retailers (e-book, audiobook, Amazon, Bookshop).
+        """
+
+    async def getAvailability(self, args: Prv_stripe_press_StripePressAvailabilityArgs_In | None = None, /) -> Prv_stripe_press_StripePressAvailabilityResult_Out:
+        """Live hardcover stock for Stripe Press books in a country (default US): pass slugs, or
+        nothing for every book. A preorder reads available while it can be ordered.
+        """
+
 class Prv_stubhub(Protocol):
     """Secondary ticket marketplace for sports, concerts, theater and other live events — and
     viagogo, its international brand, on the same inventory. search() finds events by name;
@@ -180478,6 +180557,7 @@ class BowmarkProviders(Protocol):
     stickergiant: Prv_stickergiant
     stripe: Prv_stripe
     stripe_dashboard: Prv_stripe_dashboard
+    stripe_press: Prv_stripe_press
     stubhub: Prv_stubhub
     studentaccommodationbath: Prv_studentaccommodationbath
     studenthomes_net: Prv_studenthomes_net

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c7182fcd491931679f64c7999a71e9dc54f499119a045a91b391e787f09d3a64
-// 104 capabilities, 1207 providers, 7623 typed functions, 20 refused.
+// Manifest version: a17da07f86f36e6e02dddbe0b0e893fda4a65fab5c4e6cea5ba3fce6949e585d
+// 104 capabilities, 1208 providers, 7626 typed functions, 20 refused.
 // 154,689 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 33,212 sites under bowmark.sites, 447,679 functions, sharing 6,205 interface(s).
 //
@@ -149402,6 +149402,95 @@ interface ListCoverage {
   }
 }
 
+declare namespace BowmarkProvider_stripe_press {
+  // ── Stripe Press — the unit's own declarations, verbatim ──
+interface StripePressListArgs {
+  query?: string; // part of a title, subtitle or author, any case
+}
+
+interface StripePressBook {
+  slug: string;
+  title: string;
+  subtitle: string | null;
+  author: string | null;
+  priceUsd: number | null; // hardcover, before shipping and tax
+  isbn: string | null;
+  pages: number | null;
+  url: string;
+  image: string | null;
+}
+
+interface StripePressBookList {
+  books: StripePressBook[];
+  total: number;
+  query: string | null;
+  contentVersion: string | null;
+}
+
+interface StripePressRetailer {
+  name: string;
+  url: string;
+}
+
+interface StripePressBookDetail {
+  slug: string;
+  title: string;
+  subtitle: string | null;
+  author: string | null;
+  priceUsd: number | null; // hardcover, before shipping and tax
+  isbn: string | null;
+  pages: number | null;
+  url: string;
+  image: string | null;
+  description: string | null;
+  retailers: StripePressRetailer[];
+}
+
+type StripePressBookRef = string | { slug: string };
+
+interface StripePressAvailabilityArgs {
+  books?: string[]; // slugs; omit for every book
+  country?: string; // ISO alpha-2, default US
+}
+
+interface StripePressAvailability {
+  slug: string;
+  title: string;
+  isbn: string | null;
+  available: boolean | null; // null when the store did not answer
+}
+
+interface StripePressAvailabilityResult {
+  country: string;
+  books: StripePressAvailability[];
+}
+
+  /**
+   * Stripe Press books: list every title (price, author, ISBN, pages), read one book's
+   * description and retailers, and check live stock by country. Reads only; never buys.
+   */
+  interface Unit {
+    /**
+     * DEFAULT for a bare "stripe.press": every book Stripe Press sells (slug, title, author, USD
+     * price, ISBN, pages, url, cover), from its own catalog.json. Optional query filters title,
+     * subtitle or author.
+     */
+    listBooks(args?: StripePressListArgs): Promise<StripePressBookList>;
+
+    /**
+     * Reads one Stripe Press book by slug, url or ISBN: full description, price, pages, cover and
+     * the other retailers (e-book, audiobook, Amazon, Bookshop).
+     */
+    getBook(book: StripePressBookRef): Promise<StripePressBookDetail>;
+
+    /**
+     * Live hardcover stock for Stripe Press books in a country (default US): pass slugs, or
+     * nothing for every book. A preorder reads available while it can be ordered.
+     */
+    getAvailability(args?: StripePressAvailabilityArgs): Promise<StripePressAvailabilityResult>;
+  }
+}
+
 declare namespace BowmarkProvider_stubhub {
   // ── StubHub — the unit's own declarations, verbatim ──
 type stubhubSite = "stubhub" | "viagogo";
@@ -160043,12 +160132,12 @@ interface TradingviewSearchHelpArticlesResult {
 }
 
 interface TradingviewSearchScriptsArgs {
-  query: string; // A ticker symbol or script-search phrase as plain text. E.g. "AAPL".
+  query: string; // A ticker symbol or script-search phrase as plain text. E.g. "RSI".
 }
 
 interface TradingviewSearchScriptsResult {
-  results: { imageUrl: string; scriptName: string /* The script's name used to identify it in search results. */; title: string /* The script's full display title. */; shortTitle: string /* The script's shorter display title. */; scriptSource: string /* The script's source content or source metadata. */; type: number /* The script's type code. */; access: number /* The script's access-level code. */; scriptIdPart: string /* The identifier used to distinguish the script. */; version: string /* The script's version. */; extra: { isCompiled: boolean; is_price_study: boolean; kind: string; originalScriptId?: string; originalScriptVersion?: string; sourceInputsCount: number; stats?: { alertcondition?: number; plot: number; plotshape?: number } }; agreeCount: number /* The number of users who agreed with or liked the script. */; isRecommended: boolean; author: { id: number; username: string /* The author's username. */; is_broker: boolean }; weight: number }[];
-  next: unknown; // The value used to indicate or request the next page of results.
+  results: { imageUrl: string; scriptName: string /* The script's name used to identify it in search results. */; title: string /* The script's full display title. */; shortTitle: string /* The script's shorter display title. */; scriptSource: string /* The script's source content or source metadata. */; type: number /* The script's type code. */; access: number /* The script's access-level code. */; scriptIdPart: string /* The identifier used to distinguish the script. */; version: string /* The script's version. */; extra: { isCompiled: boolean; is_price_study: boolean; kind: string; sourceInputsCount: number; stats?: { plot?: number; plotchar?: number; alertcondition?: number; plotarrow?: number; plotcandle?: number; plotshape?: number }; originalScriptId?: string; originalScriptVersion?: string; isMTFResolution?: boolean }; agreeCount: number /* The number of users who agreed with or liked the script. */; isRecommended: boolean; author: { id: number; username: string /* The author's username. */ }; weight: number; editorsPick?: boolean }[];
+  next: string | null; // The value used to indicate or request the next page of results.
   stats_by_type: unknown; // Counts of matching scripts grouped by type.
 }
 
@@ -1102182,6 +1102271,7 @@ interface BowmarkProviders {
   stickergiant: BowmarkProvider_stickergiant.Unit;
   stripe: BowmarkProvider_stripe.Unit;
   stripe_dashboard: BowmarkProvider_stripe_dashboard.Unit;
+  stripe_press: BowmarkProvider_stripe_press.Unit;
   stubhub: BowmarkProvider_stubhub.Unit;
   studentaccommodationbath: BowmarkProvider_studentaccommodationbath.Unit;
   studenthomes_net: BowmarkProvider_studenthomes_net.Unit;
