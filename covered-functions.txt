@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,541 sites, generated 2026-12-18.
+# Every website Bowmark covers and the functions it has: 167,533 sites, generated 2026-12-18.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -48619,7 +48619,6 @@ aganyakreation.com	a7746365
 agape-by-simona.myshopify.com	a9af6443
 agape-in-action.myshopify.com	a9af6443
 agape-international-missions.myshopify.com	a9af6443
-agapee.com	4479a458
 agapetile.com	bb34c1bd
 agapsy.myshopify.com	a9af6443
 agar.com.au	bb34c1bd
@@ -69001,7 +69000,6 @@ cocoons.com	bb34c1bd
 cocopinkstore.com	fc552df4
 cocopuplondon.com	a7746365
 cocoribbonshop.myshopify.com	61e64875
-cocorico.store	4479a458
 cocoron-farm.myshopify.com	a9af6443
 cocosalvaje.co	61e64875
 cocoscustomcreations.myshopify.com	a9af6443
@@ -76297,6 +76295,7 @@ dogsense.co.nz	bb34c1bd
 dogsfuns.com	bb34c1bd
 dogshood.com	fc552df4
 dogsht.com.au	e7b8b954
+dogslove.com	da39a3ee
 dogsthat.com	bb34c1bd
 dogsworld.com.cy	05a9bb9e
 dogtrainingbuckinghamshire.co.uk	05a9bb9e
@@ -76995,7 +76994,6 @@ dreame-netherlands.myshopify.com	a9af6443
 dreame.my	da39a3ee
 dreamefy.com	05a9bb9e
 dreamegg.myshopify.com	a9af6443
-dreamerdesigns.com	4479a458
 dreamerslane.com.au	bb34c1bd
 dreametech.com	fc552df4
 dreamflooring.co.uk	bb34c1bd
@@ -90977,7 +90975,6 @@ gowaan-gals.myshopify.com	a9af6443
 gowdurbar.com	bb34c1bd
 gowerbrewery.myshopify.com	a9af6443
 gowesty.com	a7746365
-gowfb.ca	4479a458
 gowise-usa.myshopify.com	a9af6443
 gowithguide.com	bb16ffef
 gownwomen.myshopify.com	61e64875
@@ -92260,7 +92257,6 @@ gumball-poodle-b2b.myshopify.com	a9af6443
 gumbeauxgators.myshopify.com	a9af6443
 gumbomedical.com	bb34c1bd
 gumlet.com	f2a17664
-gummy.com.br	794b8973
 gummymolds.ca	61e64875
 gummymolds.com	4479a458
 gummythunk.myshopify.com	a9af6443
@@ -100630,7 +100626,6 @@ jagabeauty-world.myshopify.com	a9af6443
 jagdishfarshan.com	61e64875
 jagdundtrachten.de	61e64875
 jagermeister.com	a7746365
-jaggad.com	da39a3ee
 jaghardware.in	bb34c1bd
 jagmac.myshopify.com	a9af6443
 jagnext.com	bb34c1bd
@@ -100735,7 +100730,6 @@ jamesandco.in	05a9bb9e
 jamesbull.co.nz	bb34c1bd
 jamesburial.myshopify.com	a9af6443
 jamesclinic.myshopify.com	a9af6443
-jamescolondon.com	da39a3ee
 jamesezplace.com.au	bb34c1bd
 jamesforsterantiques.com	bb34c1bd
 jamesfox.ie	61e64875
@@ -104586,7 +104580,6 @@ kids-living.myshopify.com	a9af6443
 kids-slime-club.myshopify.com	a9af6443
 kids-stuff-trucs-denfants.myshopify.com	a9af6443
 kids-talents-school.myshopify.com	a9af6443
-kids-wall.com	4479a458
 kids4yoga.myshopify.com	a9af6443
 kidsalot.co.za	bb34c1bd
 kidsandco.shop	a9af6443
@@ -107197,6 +107190,7 @@ lanimal.co	61e64875
 lanius.com	a7746365
 lanka-coffee.myshopify.com	a9af6443
 lanka-patissrie.myshopify.com	a9af6443
+lankava.fi	da39a3ee
 lankludesigns.com	05a9bb9e
 lanlanonce.com.ar	794b8973
 lannaantique.com	61e64875
@@ -145405,7 +145399,6 @@ skrapcomic.com	bb34c1bd
 skratchbastidstore.myshopify.com	a9af6443
 skratchlabs.com	b1550f0a
 skratek.si	05a9bb9e
-skre.ca	da39a3ee
 skregear.com	37007769
 skrgic.ba	05a9bb9e
 skribe-designs.myshopify.com	a9af6443
@@ -164437,7 +164430,6 @@ voguejacket.com	bb34c1bd
 vogueknitting.com	bb34c1bd
 voguesingapore.myshopify.com	a9af6443
 voguesta.ro	05a9bb9e
-voguuie.com	da39a3ee
 voh.com.vn	da39a3ee
 voice-and-video.myshopify.com	a9af6443
 voicecall.myshopify.com	a9af6443

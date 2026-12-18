@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,541 sites, generated 2026-12-18.
+# Every website Bowmark covers: 167,533 sites, generated 2026-12-18.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -45605,7 +45605,6 @@ aganyakreation.com	Aganya Kreation	22
 agape-by-simona.myshopify.com	SIMONA MANGIANTE collection	10
 agape-in-action.myshopify.com	Agape in Action	10
 agape-international-missions.myshopify.com	AIM Apparel	10
-agapee.com	agapee.com	14
 agapetile.com	Agape Tile LLC	6
 agapsy.myshopify.com	Agapsy	10
 agar.com.au	Agar Cleaning Systems Pty Ltd	6
@@ -65987,7 +65986,6 @@ cocoons.com	Cocoons	6
 cocopinkstore.com	Cocopink Store	22
 cocopuplondon.com	Cocopup London	22
 cocoribbonshop.myshopify.com	Coco Ribbon	8
-cocorico.store	cocorico.store	14
 cocoron-farm.myshopify.com	こころん自然農園	10
 cocosalvaje.co	COCO SALVAJE	22
 cocoscustomcreations.myshopify.com	Coco's Custom Creations	10
@@ -73283,6 +73281,7 @@ dogsense.co.nz	Dog Sense New Zealand	6
 dogsfuns.com	DogsFuns	6
 dogshood.com	Dogshood.com	22
 dogsht.com.au	DOG SHT	24
+dogslove.com	dogslove.com	16
 dogsthat.com	DogsThat	6
 dogsworld.com.cy	Dogsworld	4
 dogtrainingbuckinghamshire.co.uk	Dogtrainingbuckinghamshire	4
@@ -73981,7 +73980,6 @@ dreame-netherlands.myshopify.com	Dreame Netherlands	10
 dreame.my	dreame.my	14
 dreamefy.com	Dreamefy	4
 dreamegg.myshopify.com	Dreamegg	10
-dreamerdesigns.com	dreamerdesigns.com	14
 dreamerslane.com.au	Dreamers Lane	6
 dreametech.com	Dreame	22
 dreamflooring.co.uk	Dream Flooring	6
@@ -87963,7 +87961,6 @@ gowaan-gals.myshopify.com	Gowaan MTB	10
 gowdurbar.com	Gowdurbar	6
 gowerbrewery.myshopify.com	Gower Brewing Company Limited	10
 gowesty.com	GoWesty	22
-gowfb.ca	gowfb.ca	14
 gowise-usa.myshopify.com	GoWISE USA Services	10
 gowithguide.com	gowithguide.com	2
 gownwomen.myshopify.com	Gownwomen	8
@@ -89246,7 +89243,6 @@ gumball-poodle-b2b.myshopify.com	Gumball Poodle B2B	10
 gumbeauxgators.myshopify.com	Gumbeaux Gators Team Store	10
 gumbomedical.com	Gumbo Medical	6
 gumlet.com	gumlet.com	97
-gummy.com.br	gummy.com.br	8
 gummymolds.ca	Gummy Molds	22
 gummymolds.com	gummymolds.com	14
 gummythunk.myshopify.com	Gummy Thunk	10
@@ -97616,7 +97612,6 @@ jagabeauty-world.myshopify.com	Jagabeauty	10
 jagdishfarshan.com	Jagdish Farshan	22
 jagdundtrachten.de	Zengerle GmbH Jagdundtrachten.de	24
 jagermeister.com	Jägermeister	22
-jaggad.com	jaggad.com	14
 jaghardware.in	Jag Hardware	6
 jagmac.myshopify.com	JAGMAC	10
 jagnext.com	Jagnext Shop Products Online	6
@@ -97721,7 +97716,6 @@ jamesandco.in	Jamesandco	4
 jamesbull.co.nz	James Bull Access & Security	6
 jamesburial.myshopify.com	James Burial	10
 jamesclinic.myshopify.com	James Clinic Apothecary | Clinical Formulations	10
-jamescolondon.com	jamescolondon.com	14
 jamesezplace.com.au	James's Place	6
 jamesforsterantiques.com	James Forster Antiques	6
 jamesfox.ie	James J. Fox, Dublin	24
@@ -101572,7 +101566,6 @@ kids-living.myshopify.com	Kids Living	10
 kids-slime-club.myshopify.com	Kids Slime Club	10
 kids-stuff-trucs-denfants.myshopify.com	Kid's Stuff [Trucs d'enfants]	10
 kids-talents-school.myshopify.com	Kids Talents School gGmbH	10
-kids-wall.com	kids-wall.com	14
 kids4yoga.myshopify.com	kids4yoga	10
 kidsalot.co.za	Kidsalot - Play more, pay less!	6
 kidsandco.shop	Kidsandco.shop	10
@@ -104183,6 +104176,7 @@ lanimal.co	L'ANIMAL CO	22
 lanius.com	lanius.com	22
 lanka-coffee.myshopify.com	Lanka-coffee	10
 lanka-patissrie.myshopify.com	Lanka Patisseries & Ceylon Tea	10
+lankava.fi	lankava.fi	8
 lankludesigns.com	Lankludesigns	4
 lanlanonce.com.ar	lanlanonce.com.ar	8
 lannaantique.com	Lanna Antique	22
@@ -131463,7 +131457,7 @@ raashistones.com	Raashi Stones	4
 raasindia.in	Raasindia	4
 raaus.com.au	Recreational Aviation Australia	6
 rabatt.info	Rabatt	4
-rabatta.app	rabatta.app	5
+rabatta.app	rabatta.app	8
 rabattmax.com	Rabattmax	4
 rabbagash.com	rabbagash.com	6
 rabbbithole.com	RabbbitHole	6
@@ -142391,7 +142385,6 @@ skrapcomic.com	Skrap Comic Book	6
 skratchbastidstore.myshopify.com	Skratch Bastid	10
 skratchlabs.com	Skratch Labs	24
 skratek.si	Skratek	4
-skre.ca	skre.ca	14
 skregear.com	skregear.com	16
 skrgic.ba	Skrgic	4
 skribe-designs.myshopify.com	SKRIBE Designs	10
@@ -161423,7 +161416,6 @@ voguejacket.com	Vogue Jacket	6
 vogueknitting.com	Vogue Knitting	6
 voguesingapore.myshopify.com	Vogue Singapore	10
 voguesta.ro	Voguesta	4
-voguuie.com	voguuie.com	14
 voh.com.vn	voh.com.vn	19
 voice-and-video.myshopify.com	Voice and Video Sales	10
 voicecall.myshopify.com	EcoMarine	10
