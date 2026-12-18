@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: d2a03900382c510c37c0381119205e875f21b10b0aae964849a9e423f1ffdf06
-// 7546 checked, 20 unchecked.
+// Manifest version: 8318164b4f964ab541522a65b33d60264e3fee3d76ba34aac0f3f73bf94c30e1
+// 7561 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "d2a03900382c510c37c0381119205e875f21b10b0aae964849a9e423f1ffdf06",
+  "version": "8318164b4f964ab541522a65b33d60264e3fee3d76ba34aac0f3f73bf94c30e1",
   "units": {
     "address_validation": {
       "defs": {
@@ -692,12 +692,12 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "start": "b79492151f9034ec",
-        "status": "6bd17534dcc4bf8a",
-        "send": "cbc89820e3354e72",
-        "stop": "e0ce012f08610d82",
-        "list": "c5ad5f862efb1ad7",
-        "watchLink": "f1460447288ea80e"
+        "start": "aaf431d719035fef",
+        "status": "3feb09319b82a222",
+        "send": "aed7277f668ab170",
+        "stop": "89f9895fa8ad8bfe",
+        "list": "562145e505d98028",
+        "watchLink": "594e76da5f74c14a"
       }
     },
     "bundles": {
@@ -4071,8 +4071,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "8d1bb46753649a39",
-        "atCompany": "ff3ac5e36711e86f"
+        "search": "5710795ef8285cdb",
+        "atCompany": "26254bafcc157162"
       }
     },
     "kenya_fuel_prices": {
@@ -11229,6 +11229,7 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "browseDirectory": [],
         "getDonationPage": [
           {
             "name": "urlOrSlug",
@@ -11241,6 +11242,7 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "searchDirectory": "06a1a4def4a3bcef",
+        "browseDirectory": "99dc059876d5db2e",
         "getDonationPage": "c0ad1e1d0cf1ac8f"
       }
     },
@@ -74213,27 +74215,27 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "chatWithDuckAi": "9f7c0819afa98556",
-        "getEmailProtectionAccount": "f9d9baad5c15303f",
-        "createPrivateDuckAddress": "c42b672b32e598a7",
-        "setPrivateDuckAddressActive": "e06423b0a9662b47",
-        "changeForwardingAddress": "aba6bbd04f73481b",
-        "searchNews": "b38ac13664ed267b",
-        "searchWeb": "c12568007c8dc8ba",
-        "searchVideos": "c1b912b78e9288b7",
-        "searchPlaces": "ade4da0cb75bdcd4",
-        "searchImages": "8deb3bff8fdfcf45",
-        "getInstantAnswer": "507d2a032c768c43",
-        "suggestQueries": "150901be563e45b9",
-        "defineWord": "bb7cf60ad62cd6ac",
-        "convertCurrency": "6847786617c8a384",
-        "getWeather": "9dac153468f2420c",
-        "getLocalTime": "b2a09bdf35292d30",
-        "listBangs": "8d10638dd1c41a9b",
-        "resolveBang": "c98d3658c07d8fc2",
-        "listRegions": "38abb35631db0d74",
-        "listDuckAiModels": "a6e42a762ab58e19",
-        "translateText": "158dbf29f44f3665"
+        "chatWithDuckAi": "2a6fa223298ec98d",
+        "getEmailProtectionAccount": "7cdd523d672464ce",
+        "createPrivateDuckAddress": "b0183b54eb332059",
+        "setPrivateDuckAddressActive": "c2ad1eea27b6b1a4",
+        "changeForwardingAddress": "8f3938ed529fa095",
+        "searchNews": "084b99fc0b597152",
+        "searchWeb": "2f1c8396a88921ba",
+        "searchVideos": "2ea31f0d663653f0",
+        "searchPlaces": "1dfe76be92c5bf42",
+        "searchImages": "9d10a60eee2c56f7",
+        "getInstantAnswer": "b1f3748101830e74",
+        "suggestQueries": "32135eade7dca184",
+        "defineWord": "651590ec368bd6bb",
+        "convertCurrency": "5ce101edb1495c29",
+        "getWeather": "ed19daa3be887899",
+        "getLocalTime": "cb2fcff000c25145",
+        "listBangs": "4377b0a412914ab5",
+        "resolveBang": "c8a066602d7b8249",
+        "listRegions": "02abb18e689099ae",
+        "listDuckAiModels": "51eea92cdcdfe2c9",
+        "translateText": "19b53cced9ed02a9"
       }
     },
     "providers.dumpsters": {
@@ -78599,6 +78601,63 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "listConversations": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getConversation": [
+          {
+            "name": "idOrUrl",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "number"
+                },
+                {
+                  "k": "string"
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "listPurchases": [
           {
             "name": "opts",
@@ -78979,29 +79038,31 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "eb74dbe3bf756840",
-        "getListing": "cc3f3c7090982051",
-        "listListingReviews": "ce7436878dd115ab",
-        "getShop": "713ffe3bafc580cb",
-        "listShopListings": "4dfe2c778727ce22",
-        "getCart": "45e4dfe5f21a7899",
-        "listPurchases": "7c2b4be99c9cfa7c",
-        "getPurchase": "fc1f174a052bcee1",
-        "listFavoriteItems": "c5cb00b4b0b7e0bf",
-        "listCollections": "4c3101acb90b64e4",
-        "listFavoriteShops": "dd574ea58a108744",
-        "listShopSoldItems": "f3e80ef4a66f83e3",
-        "listShopReviews": "293a8bef67340f8c",
-        "searchShops": "c380a8a69d6cb82d",
-        "getUserProfile": "18d9bbac4fba4b24",
-        "listEditorsPicks": "b52fac02768970e9",
-        "findRegistry": "6d542a804421ab2a",
-        "getRegistry": "22a50316cf0ec1e4",
-        "listCategories": "5a2ff217151b1bca",
-        "browseCategory": "7b9b77ac78a24fdd",
-        "suggestSearches": "ad3662022f9426a0",
-        "listTrendingSearches": "c4dec078a3667649",
-        "estimateShipping": "e417395872003498"
+        "search": "76f9cdd0a45a5b2a",
+        "getListing": "d441b462daae8f8c",
+        "listListingReviews": "5dbd98c13ac3a5f8",
+        "getShop": "cee32baa4f537fdf",
+        "listShopListings": "200190bbc028b4a6",
+        "getCart": "ed847f9d344ff836",
+        "listConversations": "7e9c66ef2a62dd93",
+        "getConversation": "3cfd8b3f37687d0e",
+        "listPurchases": "9a798123d874163e",
+        "getPurchase": "33334a5ad1aa2d0e",
+        "listFavoriteItems": "4e4f0b08aa5d1b47",
+        "listCollections": "43e6dbacabfb0892",
+        "listFavoriteShops": "54298be853d71d8b",
+        "listShopSoldItems": "4292a274144cbeac",
+        "listShopReviews": "d7d7cbe9c2f37d90",
+        "searchShops": "241063abcbd33e96",
+        "getUserProfile": "e44cf8b7ae467fd6",
+        "listEditorsPicks": "eb94edf32657a557",
+        "findRegistry": "277d95044e9e673f",
+        "getRegistry": "a090f24a89053812",
+        "listCategories": "135da82958399ae8",
+        "browseCategory": "9f60bf73289f126b",
+        "suggestSearches": "cfa47e637fb8fa98",
+        "listTrendingSearches": "68500025b3ee4ced",
+        "estimateShipping": "7dbb98baa7ac5504"
       }
     },
     "providers.evag": {
@@ -80390,6 +80451,53 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "ExpediaListDealsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "destination",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "checkIn",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "checkOut",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "adults",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "ExpediaSearchActivitiesArgs": {
           "k": "object",
           "props": [
@@ -80801,6 +80909,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listDeals": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ExpediaListDealsArgs"
+            },
+            "optional": false
+          }
+        ],
         "searchCruises": [
           {
             "name": "args",
@@ -80893,19 +81011,20 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchPackages": "4dd9eea04378f1b8",
-        "searchFlights": "21dabf55a2f8c207",
-        "suggestDestinations": "429792ffe214c134",
-        "getHotelDetails": "1afee435be9a1d46",
-        "getHotelReviews": "082a067626b6b4fb",
-        "searchCars": "fa389b3cb6450432",
-        "searchActivities": "07a6f94885af48c0",
-        "searchCruises": "826cfef2e333feb3",
-        "getActivityDetails": "4ceac6c7530d20ca",
-        "searchVacationRentals": "67ac565130c94743",
-        "searchHotels": "7be68df79179ab13",
-        "signup": "f1f155cd8d3cc003",
-        "confirmSignup": "9e9acbada3bbd8a2"
+        "searchPackages": "a5854a1c6326c1be",
+        "searchFlights": "25ce6f8bc5a2b733",
+        "suggestDestinations": "84bd3d0149e8bdb8",
+        "getHotelDetails": "777baa1eb4b5ee48",
+        "getHotelReviews": "b5f68563f7087e5b",
+        "searchCars": "bcb0fc033553f4a0",
+        "searchActivities": "9d2517c67f29baf6",
+        "listDeals": "b54f8df1b81219bc",
+        "searchCruises": "059cc2fc66eaac35",
+        "getActivityDetails": "cb9607aa3932cc45",
+        "searchVacationRentals": "a47a17327c05e57d",
+        "searchHotels": "dfea11b86990e3fe",
+        "signup": "ab6c3d69ac2d6d54",
+        "confirmSignup": "406247d262d4533d"
       }
     },
     "providers.expireddomains": {
@@ -86771,6 +86890,7 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getServiceAlerts": [],
         "searchHelp": [
           {
             "name": "args",
@@ -86912,16 +87032,17 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findLocations": "bbe1877504386c69",
-        "getLocation": "5e19883b80a13dbe",
-        "getRetailRateQuote": "f37d4ee39c8eb473",
-        "searchHelp": "0877948fbe5f509a",
-        "trackShipment": "fa98c0aaa59b34eb",
-        "trackMultipleShipments": "f43cff9fc28d94dc",
-        "getProofOfDelivery": "b2f7fd98c774ab59",
-        "getRate": "2f240f629c73bda9",
-        "signup": "6b690e34219c5fda",
-        "confirmSignup": "fc63383f93bd5540"
+        "findLocations": "7f85d6f5282284fa",
+        "getLocation": "615b3d615537e20b",
+        "getRetailRateQuote": "994e78aeacf8fd72",
+        "getServiceAlerts": "84acb3b36a7bc954",
+        "searchHelp": "f88629576159917f",
+        "trackShipment": "131ca7ba84793edb",
+        "trackMultipleShipments": "850edf36f3d1ff1e",
+        "getProofOfDelivery": "e9101c5c653e859f",
+        "getRate": "2ec0bbc40fde6eb4",
+        "signup": "c1bb707e20cc3843",
+        "confirmSignup": "c0db7db3ca13210f"
       }
     },
     "providers.ferguson": {
@@ -112210,6 +112331,53 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "HuggingFaceCommentArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "model"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "dataset"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "space"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "num",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "comment",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "HuggingFaceCreateCollectionArgs": {
           "k": "object",
           "props": [
@@ -112238,6 +112406,53 @@ export const VALIDATORS: ValidatorTable = {
               "name": "private",
               "schema": {
                 "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HuggingFaceCreateDiscussionArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "model"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "dataset"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "space"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "title",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "description",
+              "schema": {
+                "k": "string"
               },
               "optional": true
             }
@@ -113177,6 +113392,135 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "HuggingFaceUpdateRepoSettingsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "model"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "dataset"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "space"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "private",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "gated",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": false
+                  },
+                  {
+                    "k": "literal",
+                    "v": "auto"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "manual"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "discussionsDisabled",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HuggingFaceUploadFileArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "model"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "dataset"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "space"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "path",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "content",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "commitMessage",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "revision",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -113953,52 +114297,172 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": true
           }
+        ],
+        "uploadFile": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFaceUploadFileArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "updateRepoSettings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFaceUpdateRepoSettingsArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "createDiscussion": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFaceCreateDiscussionArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "commentOnDiscussion": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFaceCommentArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "listTrendingModels": "f6049afd5d3de79f",
-        "searchModels": "215a121357408d24",
-        "getModel": "cdcb028248ea297e",
-        "searchDatasets": "2f96fd6af7ded052",
-        "listTrendingDatasets": "1c19ce2f7d9772f1",
-        "getDataset": "9bbfea8e47e5d24c",
-        "listDatasetSplits": "7fd3b6a96ed87120",
-        "previewDatasetRows": "e3d9a3e86d768b2f",
-        "searchDatasetRows": "3059e4cbc7ce6143",
-        "searchSpaces": "56c19dfd79090c4a",
-        "listTrendingSpaces": "c69247900d41ed12",
-        "getSpace": "d3be574010773700",
-        "quickSearch": "8da94e3e63aabee8",
-        "listTasks": "2a0de36fe4c907d7",
-        "listRepoFiles": "493f4553af266f13",
-        "getRepoFile": "2f00bebd25747acf",
-        "listRepoCommits": "29d699799c2147f5",
-        "listDiscussions": "0a413c6a152c87b2",
-        "getDiscussion": "b43b55a0a87806f9",
-        "getUser": "2990bfcfdfdd491f",
-        "getOrganization": "2990bfcfdfdd491f",
-        "listRepoLikers": "bf692c17568739f9",
-        "listOrganizationMembers": "8be6e76b378be011",
-        "listUserFollowers": "8be6e76b378be011",
-        "listUserFollowing": "8be6e76b378be011",
-        "searchCollections": "f142e9596d212abe",
-        "getCollection": "84f7bd5f72eaa700",
-        "listUserActivity": "3d1b092c5e6dcbe6",
-        "listDailyPapers": "d63c8d4495608de5",
-        "searchPapers": "0bcb3febaccd8f62",
-        "getPaper": "ebf07697a47f24b8",
-        "listPosts": "48a9a90721e60517",
-        "runSpace": "8b0186a3c28f3e80",
-        "listBlogPosts": "65580d038dcfaf90",
-        "getMyAccount": "404ade61219ffc43",
-        "listNotifications": "da18ae7f0e68b554",
-        "likeRepo": "35030067845b1c65",
-        "unlikeRepo": "35030067845b1c65",
-        "createCollection": "bf8b83eb7727cec6",
-        "addToCollection": "988d69492a2759f0",
-        "deleteCollection": "4d67d23352b57532",
-        "createRepo": "df7e2aa2dc4137c7",
-        "deleteRepo": "1ee0493d40fea919"
+        "listTrendingModels": "784f576285db2a51",
+        "searchModels": "c386ac9649a31b9e",
+        "getModel": "1db6406238bd47ac",
+        "searchDatasets": "e9838f645a222050",
+        "listTrendingDatasets": "f43d5a3cce105fab",
+        "getDataset": "5fc7293ab2fc4d4f",
+        "listDatasetSplits": "0c1bf09be7705476",
+        "previewDatasetRows": "a8baab64e3c5d0af",
+        "searchDatasetRows": "f24225890c61180d",
+        "searchSpaces": "c61c52771ba87118",
+        "listTrendingSpaces": "807e5f14193a5133",
+        "getSpace": "edbbf03364ca0f63",
+        "quickSearch": "9284a66eef9ca0dd",
+        "listTasks": "c2cf2b7a3a050026",
+        "listRepoFiles": "8248388456bb5c82",
+        "getRepoFile": "694fa44f25a1fa15",
+        "listRepoCommits": "58cd7422aed6fc6b",
+        "listDiscussions": "f1cb5488b9544ba0",
+        "getDiscussion": "6fc0654a6f46d75a",
+        "getUser": "d9a636228fa22047",
+        "getOrganization": "d9a636228fa22047",
+        "listRepoLikers": "9c89b44eec571500",
+        "listOrganizationMembers": "589673d67a052603",
+        "listUserFollowers": "589673d67a052603",
+        "listUserFollowing": "589673d67a052603",
+        "searchCollections": "b87e0e4bfb75b95b",
+        "getCollection": "637475e4e6b5a1f7",
+        "listUserActivity": "b7a44e3e2f5d6ab7",
+        "listDailyPapers": "10881946e56ef889",
+        "searchPapers": "49e0f4d4fd234df7",
+        "getPaper": "004d016fd3f940ed",
+        "listPosts": "6d41cb9835834c25",
+        "runSpace": "fd7889454abeb818",
+        "listBlogPosts": "b3cd21636e1db9af",
+        "getMyAccount": "8f03a4d03bbf8903",
+        "listNotifications": "eea5b37097a179a7",
+        "likeRepo": "3107bce454ae3a60",
+        "unlikeRepo": "3107bce454ae3a60",
+        "createCollection": "509de852177be476",
+        "addToCollection": "62f95c29e30f696b",
+        "deleteCollection": "36e71d0e9964ef2a",
+        "createRepo": "3ddf0fe90d7cfc4c",
+        "deleteRepo": "29f55a68e5647803",
+        "uploadFile": "3f5c294ea3fcf7dc",
+        "updateRepoSettings": "09c5d74928d8c877",
+        "createDiscussion": "939a2d86c09b820c",
+        "commentOnDiscussion": "b65d84d1a763fdeb"
       }
     },
     "providers.hulu": {
@@ -137619,6 +138083,24 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -137671,7 +138153,9 @@ export const VALIDATORS: ValidatorTable = {
         "createOpenChallenge": "1d43bfaafc966702",
         "exportStudy": "3ed9665b8ad1889a",
         "importGame": "89926820651c25f9",
-        "getCrosstable": "a441dbdaedf32cbb"
+        "getCrosstable": "a441dbdaedf32cbb",
+        "signup": "fb3648befe520e91",
+        "confirmSignup": "1250e3f42da2c09e"
       }
     },
     "providers.lime": {
@@ -146267,6 +146751,32 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "HistoricalPricesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "symbol",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "from",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "to",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "ListArticlesArgs": {
           "k": "object",
           "props": [
@@ -146478,6 +146988,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getHistoricalPrices": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HistoricalPricesArgs"
+            },
+            "optional": false
+          }
+        ],
         "getAnalystEstimates": [
           {
             "name": "args",
@@ -146508,21 +147028,22 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listSections": "5918d22e86300297",
-        "listArticles": "319a35b7d55fcded",
-        "getArticle": "4ecd47500a187d0c",
-        "listHeadlines": "009ce0268cec82b6",
-        "getQuote": "433746dcc346577e",
-        "listQuotes": "2e2f8401709b5113",
-        "listMarketIndices": "b6b677958ade607f",
-        "searchArticles": "1a02aedf693541aa",
-        "listMovers": "8e0ea0b7467d4876",
-        "listSymbolNews": "aab8fbe64c1c7527",
-        "getStockProfile": "3d6d54920495cd3e",
-        "getFinancials": "395e7b54517188b7",
-        "getAnalystEstimates": "ddc2be33ad854419",
-        "signup": "90f42bdd9ca923f7",
-        "confirmSignup": "b850c9fa076e1215"
+        "listSections": "ed6f12e332c83fd6",
+        "listArticles": "f884a3aa342c6dc7",
+        "getArticle": "a384e7ce05874334",
+        "listHeadlines": "420d37a19560041d",
+        "getQuote": "364d94be25e7a7b9",
+        "listQuotes": "35b75d320c2d9501",
+        "listMarketIndices": "62e06eb691b56d25",
+        "searchArticles": "8dfb584481a43aaa",
+        "listMovers": "a918308a7c48f040",
+        "listSymbolNews": "10c1b8a00434f03a",
+        "getStockProfile": "a5f14e636f4b0de4",
+        "getFinancials": "0023a3e994d06f6a",
+        "getHistoricalPrices": "0137974f90ddbe5b",
+        "getAnalystEstimates": "d5e8585de994928d",
+        "signup": "85671d40b647e20a",
+        "confirmSignup": "76a3d13c1fbf27a3"
       }
     },
     "providers.marks": {
@@ -151086,6 +151607,52 @@ export const VALIDATORS: ValidatorTable = {
         "listContacts": "e997392a8d572023",
         "getContact": "7a555e6b87c8b91c",
         "createContact": "970685f309be423d"
+      }
+    },
+    "providers.midwayusa": {
+      "defs": {
+        "MidwayUsaSearchArgs": {
+          "k": "union",
+          "of": [
+            {
+              "k": "string"
+            },
+            {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "ref",
+              "name": "MidwayUsaSearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "bcce1f4507c9e593"
       }
     },
     "providers.milivault": {
@@ -179119,6 +179686,48 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getNewsletterSubscriptions": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "listNewsletters": [],
         "listNewsletterIssues": [
           {
@@ -179235,21 +179844,23 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listNewsletters": "ab853aa42ac4cf8c",
-        "listNewsletterIssues": "77d3bca28de48d27",
-        "getNewsletterIssue": "de4b46f88af6e40d",
-        "search": "bd90492dc7c4dad5",
-        "listHeadlines": "197838aeed938860",
-        "listFeeds": "7c514469470fe296",
-        "getArticle": "29470a456aa4ba1a",
-        "getLiveUpdates": "540dfdb2ca5b9606",
-        "listByTag": "27adf44719518b12",
-        "listPolls": "4d587982d25bc188",
-        "listPodcasts": "57cc1254a99933a1",
-        "listVideos": "b0170e71e3d2c467",
-        "getAuthor": "f70cf45bdc971e31",
-        "listSections": "cc14de3f46b003f9",
-        "listSection": "0346ff2909cbc28a"
+        "getAccount": "5a6fa009ef478dbb",
+        "getNewsletterSubscriptions": "a046f65a1efb9d7c",
+        "listNewsletters": "b40fe5e6faf9e7fe",
+        "listNewsletterIssues": "65bf4c3473fec673",
+        "getNewsletterIssue": "7d727dda4a5e2e1d",
+        "search": "7b8d77eba49d860c",
+        "listHeadlines": "c14628a79f59e282",
+        "listFeeds": "4d88710b2e41f57f",
+        "getArticle": "6847ba16cbc5ae4a",
+        "getLiveUpdates": "250409a9709d02f5",
+        "listByTag": "9a513601d9ce687d",
+        "listPolls": "d387d78f21ceb3e3",
+        "listPodcasts": "c5ae16feb6d769a2",
+        "listVideos": "92a3034970848eb4",
+        "getAuthor": "9c164f223d3007c7",
+        "listSections": "ae48de842786302a",
+        "listSection": "a4f8b38dcf9ac530"
       }
     },
     "providers.polymarket": {

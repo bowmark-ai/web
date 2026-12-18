@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: d2a03900382c510c37c0381119205e875f21b10b0aae964849a9e423f1ffdf06
-// 104 capabilities, 1202 providers, 7574 typed functions, 20 refused.
+// Manifest version: 8318164b4f964ab541522a65b33d60264e3fee3d76ba34aac0f3f73bf94c30e1
+// 104 capabilities, 1203 providers, 7589 typed functions, 20 refused.
 // 154,542 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -452,7 +452,7 @@ interface BrowserAgentQuestion {
 interface StartBrowserAgentOptions {
   task: string; // plain language, name the site
   backend?: string; // default "auto": a fast agent first when one is available, then Browser Use if it does not finish — the result says which ran. "jev" = only the fast agent (the site's URL or host must be in the task; fails when none is available); "browser_use" = only Browser Use
-  model?: string; // the Browser Use model, e.g. "claude-sonnet-5"; default "gpt-5.6-luna"
+  model?: string; // the Browser Use model, e.g. "claude-sonnet-5-5"; default "gpt-5.6-luna" (vendor list, checked 2026-12-16)
   maxCostUsd?: number; // spend ceiling per turn, in the dollars YOU are charged; default 2, max 25
   proxyCountry?: string; // e.g. "us"
   timeoutMs?: number;
@@ -3388,8 +3388,8 @@ interface CompanyJobsResult {
   ats: string; // which ATS the company uses
   boardToken: string; // its id there, e.g. "stripe"
   boardUrl: string;
-  detectedBy: "url" | "page" | "name"; // "name" = guessed from the company name; check company
-  detectedOn: string | null; // the page the ATS link was found on
+  detectedBy: "url" | "page" | "name" | "search"; // "name" = guessed from the company name, "search" = found by a web search; check company
+  detectedOn: string | null; // the page the ATS link was found on, or the search result
   total: number; // open jobs on the board, before query/location
   jobs: CompanyJob[];
   alsoFound: { ats: string; boardToken: string; boardUrl: string; total: number }[];
@@ -3425,16 +3425,18 @@ interface CallOptions {
      * Greenhouse/Lever/Ashby/Workable/SmartRecruiters/Recruitee/Workday/Teamtailor/BambooHR/Rippling/Personio/Breezy/iCIMS/Phenom/Taleo
      * link) and/or `company` (its name). It follows the company's careers link to find which ATS
      * it uses, and falls back to asking each ATS for a board under the company's name
-     * (`detectedBy: "name"`). A name match is taken only when its postings link the company's own
-     * domain, which `url` supplies; the result then says so. Otherwise it comes back with a
-     * warning that it may be a different company with the same name, so check `company` before you
-     * use it. `query` / `location` filter by title/department words and location text. A board
-     * list often leaves `postedAt` and pay blank: `details: true` reads each job's own page and
-     * fills only the blanks from its JobPosting data, and `payFromIndeed: true` fills blank pay
-     * from the same employer's Indeed listing when title and city match (`salarySource` says
-     * which). Neither ever fails the call; what they could not do is in `warnings`. Throws when no
-     * supported ATS is found, naming what it checked — an ATS it does not support, or a careers
-     * page that loads jobs only in the browser, is the usual reason.
+     * (`detectedBy: "name"`), then to a web search for its careers page (`detectedBy: "search"`
+     * when a result is the board itself; a careers site it found is read like a passed `url`, with
+     * a note saying the search found it). A name match is taken only when its postings link the
+     * company's own domain, which `url` supplies; the result then says so. Otherwise it comes back
+     * with a warning that it may be a different company with the same name, so check `company`
+     * before you use it. `query` / `location` filter by title/department words and location text.
+     * A board list often leaves `postedAt` and pay blank: `details: true` reads each job's own
+     * page and fills only the blanks from its JobPosting data, and `payFromIndeed: true` fills
+     * blank pay from the same employer's Indeed listing when title and city match (`salarySource`
+     * says which). Neither ever fails the call; what they could not do is in `warnings`. Throws
+     * when no supported ATS is found, naming what it checked — an ATS it does not support, or a
+     * careers page that loads jobs only in the browser, is the usual reason.
      */
     atCompany(args: AtCompanyArgs): Promise<CompanyJobsResult>;
   }
@@ -9362,6 +9364,13 @@ interface actblueDonationPage {
      * form url; page sizes vary, follow nextPageHint.
      */
     searchDirectory(args: actblueSearchArgs): Promise<actblueEntityPage>;
+
+    /**
+     * Zero-argument first page of the ActBlue directory (candidates, committees, causes), each
+     * with its donate form url. Use for a bare "secure.actblue.com" or a "list what is on ActBlue"
+     * ask; nothing to ask first. Call searchDirectory to filter by name or page on.
+     */
+    browseDirectory(): Promise<actblueEntityPage>;
 
     /**
      * Reads one ActBlue contribution form by url or slug: recipient, suggested amounts, recurring
@@ -49063,7 +49072,9 @@ interface dexscreenerPair {
     /**
      * Searches DEX Screener for crypto trading pairs by token name, symbol or address (e.g.
      * "PEPE", "SOL/USDC"), across every chain, returning price in USD, liquidity, 24h volume,
-     * price change, FDV and market cap per pair.
+     * price change, FDV and market cap per pair. A token name alone is a complete query: it needs
+     * no chain id, because it covers every chain at once. Use getPair or getTokenPairs only when
+     * the caller gives a chain together with a pair or token address.
      */
     searchPairs(query: string): Promise<dexscreenerPair[]>;
   }
@@ -53897,7 +53908,7 @@ interface DuckDuckGoRegion {
 }
 
 interface DuckDuckGoAiModel {
-  id: string; // The id chatWithDuckAi takes, e.g. "gpt-5.6-terra".
+  id: string; // The id chatWithDuckAi takes, e.g. "gpt-6.1-terra".
   provider: string; // The underlying vendor DuckDuckGo sourced this model from.
   name: string; // DuckDuckGo's display name, e.g. "GPT-5.6 Terra".
   freeAccess: boolean; // True when an anonymous caller (no DuckDuckGo account) can use this model
@@ -57356,6 +57367,23 @@ interface EtsyPurchase {
   url: string;
 }
 
+interface EtsyConversationRef {
+  conversationId: string;
+  title: string | null;
+  url: string;
+}
+
+interface EtsyConversations {
+  conversations: EtsyConversationRef[];
+  url: string;
+}
+
+interface EtsyConversation {
+  conversationId: string;
+  title: string | null;
+  url: string;
+}
+
 interface EtsyFavoriteItems {
   items: EtsyCartItem[];
   empty: boolean;
@@ -57529,6 +57557,20 @@ interface EtsyShippingEstimate {
      * signed-out session is refused, never read as an empty cart.
      */
     getCart(opts?: ConnectionOption): Promise<EtsyCart>;
+
+    /**
+     * The signed-in caller's Etsy message threads (/messages) — conversation id, title and URL.
+     * Needs the caller's Etsy sign-in; a signed-out session is refused, never read as no messages.
+     * Senders, snippets and dates are not read yet.
+     */
+    listConversations(opts?: ConnectionOption): Promise<EtsyConversations>;
+
+    /**
+     * One of the signed-in caller's Etsy message threads by its conversation id or
+     * etsy.com/messages URL — id, title and URL. Needs the caller's Etsy sign-in; a signed-out
+     * session is refused. Message bodies are not read yet.
+     */
+    getConversation(idOrUrl: number | string, opts?: ConnectionOption): Promise<EtsyConversation>;
 
     /**
      * The listings in the signed-in caller's own Etsy purchase history (/your/purchases) — listing
@@ -58779,6 +58821,47 @@ interface ExpediaCalendarPrice {
   amount: number | null;
 }
 
+interface ExpediaListDealsArgs {
+  destination: string; // Free text, as typed into Expedia's search box: "Las Vegas", "Paris, France".
+  checkIn?: string; // YYYY-MM-DD. Defaults to 14 days from today.
+  checkOut?: string; // YYYY-MM-DD. Defaults to two nights after checkIn.
+  adults?: number; // Adults in one room. Defaults to 2.
+  limit?: number;
+  after?: string; // coverage.nextCursor of an earlier answer; always null today (one page read)
+}
+
+interface ExpediaDeals {
+  destination: string;
+  checkIn: string;
+  checkOut: string;
+  adults: number;
+  scanned: number;
+  deals: ExpediaDealHotel[];
+  coverage: ListCoverage;
+  warnings: string[];
+  url: string;
+}
+
+interface ExpediaDealHotel {
+  propertyId: string;
+  name: string;
+  location: string | null;
+  rating: number | null; // Guest rating out of 10.
+  ratingLabel: string | null;
+  reviewCount: number | null;
+  totalPrice: string | null; // Total for the stay with taxes and fees, e.g. "$909".
+  totalAmount: number | null;
+  nightlyPrice: string | null;
+  previousPrice: string; // The struck-through price Expedia shows, e.g. "$562".
+  amenities: string[]; // the site's own labels, e.g. "Spa", "Health club", "Indoor pool"
+  description: string | null;
+  freeCancellation: boolean;
+  sponsored: boolean;
+  vipAccess: boolean;
+  url: string;
+  savedAmount: number | null; // previous price minus the current total, in the same currency
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -58864,6 +58947,17 @@ interface ListCoverage {
      * app, a few seconds. Never books.
      */
     searchActivities(args: string | ExpediaSearchActivitiesArgs): Promise<ExpediaActivitySearch>;
+
+    /**
+     * Lists the hotels Expedia shows at a reduced price for a destination and dates —
+     * `bowmark.providers.expedia.listDeals({ destination: "Las Vegas", checkIn: "2026-12-10",
+     * checkOut: "2026-12-12" })` — reading the same results page as `searchHotels` and keeping
+     * only hotels whose card carries a struck-through earlier price above the current total; each
+     * has the current total, the previous price and the amount saved. Ordinary full-price hotels
+     * are left out, so `deals` can be empty (`scanned` says how many were read). `limit` caps the
+     * hotels scanned. Never books.
+     */
+    listDeals(args: ExpediaListDealsArgs): Promise<ExpediaDeals>;
 
     /**
      * Reads Expedia's own cruise sailings for a destination —
@@ -61986,6 +62080,19 @@ interface fedexHelpSearch {
   warnings: string[];
 }
 
+interface fedexServiceAlert {
+  title: string;
+  dates: string | null;
+  details: string[];
+  updated: string | null;
+  links: { text: string; url: string }[];
+}
+
+interface fedexServiceAlerts {
+  alerts: fedexServiceAlert[];
+  sourceUrl: string;
+}
+
 interface fedexTracking {
   trackingNumber: string;
   found: boolean;
@@ -62055,6 +62162,14 @@ interface fedexProofOfDelivery {
      * negotiated rates use getRate with a key.
      */
     getRetailRateQuote(args: {fromZip: string, toZip: string, weightLb: number}): Promise<fedexRetailQuoteResult>;
+
+    /**
+     * Lists FedEx's current service alerts and disruptions (weather, events, regional
+     * suspensions): title, dates, details, last-updated line and links, as published on
+     * fedex.com/en-us/service-alerts. An empty list means FedEx publishes none. No account or key
+     * needed.
+     */
+    getServiceAlerts(): Promise<fedexServiceAlerts>;
 
     /**
      * Searches FedEx's customer support and FAQ articles for a question (change a delivery
@@ -80928,6 +81043,67 @@ interface HuggingFaceRepoDeleted {
   deleted: boolean;
 }
 
+interface HuggingFaceUploadFileArgs {
+  id: string;
+  type?: "model" | "dataset" | "space";
+  path: string;
+  content: string;
+  commitMessage?: string;
+  revision?: string;
+}
+
+interface HuggingFaceFileUploaded {
+  id: string;
+  type: string;
+  path: string;
+  commitOid: string;
+  commitUrl: string;
+}
+
+interface HuggingFaceUpdateRepoSettingsArgs {
+  id: string;
+  type?: "model" | "dataset" | "space";
+  private?: boolean;
+  gated?: false | "auto" | "manual";
+  discussionsDisabled?: boolean;
+}
+
+interface HuggingFaceRepoSettingsUpdated {
+  id: string;
+  type: string;
+  applied: Record<string, unknown>;
+}
+
+interface HuggingFaceCreateDiscussionArgs {
+  id: string;
+  type?: "model" | "dataset" | "space";
+  title: string;
+  description?: string;
+}
+
+interface HuggingFaceDiscussionCreated {
+  id: string;
+  type: string;
+  num: number;
+  title: string;
+  url: string;
+}
+
+interface HuggingFaceCommentArgs {
+  id: string;
+  type?: "model" | "dataset" | "space";
+  num: number;
+  comment: string;
+}
+
+interface HuggingFaceCommentPosted {
+  id: string;
+  type: string;
+  num: number;
+  posted: boolean;
+  url: string;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -81292,6 +81468,34 @@ interface HuggingFaceNotifications {
      * deleteRepo({ name: "my-model" }).
      */
     deleteRepo(args: HuggingFaceDeleteRepoArgs, opts?: ConnectionOption): Promise<HuggingFaceRepoDeleted>;
+
+    /**
+     * Commits one text file into a repo the signed-in caller can write to (`id` "owner/name",
+     * `type` model by default, `path` in the repo, `content` its text up to 5 MB). Example:
+     * uploadFile({ id: "me/my-model", path: "README.md", content: "# Hi" }).
+     */
+    uploadFile(args: HuggingFaceUploadFileArgs, opts?: ConnectionOption): Promise<HuggingFaceFileUploaded>;
+
+    /**
+     * Changes a repo the signed-in caller owns: `private`, `gated` (false, "auto" or "manual") and
+     * `discussionsDisabled`; send at least one. Example: updateRepoSettings({ id: "me/my-model",
+     * private: true }).
+     */
+    updateRepoSettings(args: HuggingFaceUpdateRepoSettingsArgs, opts?: ConnectionOption): Promise<HuggingFaceRepoSettingsUpdated>;
+
+    /**
+     * Opens a discussion on a repo (`id`, `type` model by default) as the signed-in caller; it
+     * notifies the owners of the repo. Example: createDiscussion({ id: "me/my-model", title:
+     * "Question", description: "Hello" }).
+     */
+    createDiscussion(args: HuggingFaceCreateDiscussionArgs, opts?: ConnectionOption): Promise<HuggingFaceDiscussionCreated>;
+
+    /**
+     * Posts a comment on discussion `num` of a repo as the signed-in caller; it notifies the
+     * thread. `num` is from listDiscussions or createDiscussion. Example: commentOnDiscussion({
+     * id: "me/my-model", num: 1, comment: "Thanks" }).
+     */
+    commentOnDiscussion(args: HuggingFaceCommentArgs, opts?: ConnectionOption): Promise<HuggingFaceCommentPosted>;
   }
 }
 
@@ -96291,6 +96495,20 @@ interface ResignGameArgs {
      * (a draw is half a point). crosstable is null when either account does not exist.
      */
     getCrosstable(args: CrosstableArgs): Promise<{ crosstable: LichessCrosstable | null }>;
+
+    /**
+     * Makes a NEW Lichess account with the person's own email and password, in a session. Pauses
+     * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+     * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
+     * the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -101759,6 +101977,29 @@ interface AnalystQuarter {
   surprise: string | null;
 }
 
+interface HistoricalPricesArgs {
+  symbol: string; // A US stock ticker.
+  from?: string; // First day to return, YYYY-MM-DD. Filters the rows the page renders; older days are not on it.
+  to?: string; // Last day to return, YYYY-MM-DD, inclusive.
+}
+
+interface HistoricalPrices {
+  symbol: string;
+  rows: HistoricalPriceRow[];
+  earliest: string | null;
+  latest: string | null;
+  note: string;
+}
+
+interface HistoricalPriceRow {
+  date: string;
+  open: number | null;
+  high: number | null;
+  low: number | null;
+  close: number | null;
+  volume: number | null;
+}
+
   /**
    * MarketWatch (Dow Jones) market news, headlines and stock quotes — surveyed, functions not
    * yet built.
@@ -101826,6 +102067,13 @@ interface AnalystQuarter {
      * Financials tab, by fiscal year.
      */
     getFinancials(args: FinancialsArgs): Promise<Financials>;
+
+    /**
+     * Gets a stock's daily open, high, low, close and volume for the recent window MarketWatch's
+     * download page renders (about one month), optionally filtered by from/to; older history is
+     * not returned.
+     */
+    getHistoricalPrices(args: HistoricalPricesArgs): Promise<HistoricalPrices>;
 
     /**
      * Gets a stock's analyst consensus: average recommendation, price targets and quarterly
@@ -104949,6 +105197,51 @@ interface microsoft_outlookCreateContactResult {
      * email, phone, job title and company.
      */
     createContact(args: microsoft_outlookCreateContactArgs, opts?: ConnectionOption): Promise<microsoft_outlookCreateContactResult>;
+  }
+}
+
+declare namespace BowmarkProvider_midwayusa {
+  // ── MidwayUSA — the unit's own declarations, verbatim ──
+interface MidwayUsaPrice {
+  min: number;
+  max: number;
+}
+
+interface MidwayUsaProduct {
+  productId: string;
+  pid: string | null;
+  name: string;
+  url: string;
+  imageUrl: string | null;
+  reviewCount: number | null;
+  price: MidwayUsaPrice | null; // what you pay now: the sale/discount price when one shows, else the regular price
+  listPrice: MidwayUsaPrice | null; // manufacturer list price, when shown
+  regularPrice: MidwayUsaPrice | null; // MidwayUSA's 'Our Price'
+  priceText: string | null; // the site's own price sentence, verbatim
+  availability: string | null;
+}
+
+interface MidwayUsaSearchResults {
+  query: string;
+  page: number;
+  totalResults: number | null; // the site's own result count across all pages
+  products: MidwayUsaProduct[]; // up to 60 per page
+}
+
+type MidwayUsaSearchArgs = string | { query: string; page?: number /* 1-based, 60 per page */ };
+
+  /**
+   * MidwayUSA (midwayusa.com) product search — shooting, hunting, reloading and outdoor gear:
+   * names, prices (list / regular / sale), review counts and stock status, one page of 60 at a
+   * time.
+   */
+  interface Unit {
+    /**
+     * Searches MidwayUSA's catalog by free text (e.g. "rifle scope", "9mm ammo") and returns one
+     * page of products with product id, name, URL, image, review count, list/regular/sale price
+     * ranges, stock status and the total result count. Read-only.
+     */
+    searchProducts(query: MidwayUsaSearchArgs): Promise<MidwayUsaSearchResults>;
   }
 }
 
@@ -123971,12 +124264,29 @@ interface PoliticoNewsletterIssueDetail {
   body: string; // paragraphs separated by blank lines
 }
 
+interface PoliticoAccount {
+  firstName: string | null;
+  lastName: string | null;
+  email: string;
+  zip: string | null;
+}
+
+interface PoliticoNewsletterSubscriptions {
+  subscriptions: { slug: string; subscribed: boolean }[];
+}
+
   /**
    * POLITICO political news: latest headlines by section and RSS feed, articles, site search,
    * Playbook and other newsletter issues, live-update blogs, authors, tags, polls, podcasts and
    * video; the caller's newsletter subscriptions and account.
    */
   interface Unit {
+    /** Reads the caller's own POLITICO account: name, email and ZIP. Needs a sign-in. */
+    getAccount(opts?: ConnectionOption): Promise<PoliticoAccount>;
+
+    /** Lists the newsletters on the caller's settings page and which are subscribed. */
+    getNewsletterSubscriptions(opts?: ConnectionOption): Promise<PoliticoNewsletterSubscriptions>;
+
     /**
      * Lists POLITICO's newsletters with slug, cadence and description; the finder for
      * listNewsletterIssues.
@@ -130077,7 +130387,9 @@ interface RedditPlayback {
      * `moreComments.count` say what is still folded where the walk stopped; their `ids` are empty,
      * because reddit names a folded branch by an opaque cursor rather than by comment ids. A
      * deleted author is `null`; `editedAt`, `stickied` and `distinguished` are not on this door
-     * and read `null`/`false`. Throws when the thread does not exist.
+     * and read `null`/`false`. When reddit refuses the post's own record, the post is read off the
+     * thread's page instead and the first warning names the fields that page lacks. Throws when
+     * the thread does not exist.
      */
     getPost(post: string | {post: string, sort?: "confidence" | "top" | "new" | "controversial" | "old" | "qa", limit?: number, after?: string, timeoutMs?: number}): Promise<RedditThread>;
 
@@ -654921,6 +655233,7 @@ interface BowmarkProviders {
   microsoft_365: BowmarkProvider_microsoft_365.Unit;
   microsoft_onedrive: BowmarkProvider_microsoft_onedrive.Unit;
   microsoft_outlook: BowmarkProvider_microsoft_outlook.Unit;
+  midwayusa: BowmarkProvider_midwayusa.Unit;
   milivault: BowmarkProvider_milivault.Unit;
   millisaraylar: BowmarkProvider_millisaraylar.Unit;
   mindbodyonline: BowmarkProvider_mindbodyonline.Unit;

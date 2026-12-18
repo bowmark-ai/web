@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: d2a03900382c510c37c0381119205e875f21b10b0aae964849a9e423f1ffdf06
-# 104 capabilities, 1202 providers, 7546 typed functions, 20 refused.
+# Manifest version: 8318164b4f964ab541522a65b33d60264e3fee3d76ba34aac0f3f73bf94c30e1
+# 104 capabilities, 1203 providers, 7561 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -2079,7 +2079,7 @@ class Cap_job_search_CompanyJobsResult_Out(TypedDict):
     ats: str
     boardToken: str
     boardUrl: str
-    detectedBy: Literal["url"] | Literal["page"] | Literal["name"]
+    detectedBy: Literal["url"] | Literal["page"] | Literal["name"] | Literal["search"]
     detectedOn: str | None
     total: float
     jobs: list[Cap_job_search_CompanyJob_Out]
@@ -37430,6 +37430,20 @@ class Prv_etsy_EtsyCart_Out_checkout_Out(TypedDict):
     url: str
     note: str
 
+class Prv_etsy_EtsyConversations_Out(TypedDict):
+    conversations: list[Prv_etsy_EtsyConversationRef_Out]
+    url: str
+
+class Prv_etsy_EtsyConversationRef_Out(TypedDict):
+    conversationId: str
+    title: str | None
+    url: str
+
+class Prv_etsy_EtsyConversation_Out(TypedDict):
+    conversationId: str
+    title: str | None
+    url: str
+
 class Prv_etsy_EtsyPurchases_Out(TypedDict):
     items: list[Prv_etsy_EtsyCartItem_Out]
     empty: bool
@@ -38452,6 +38466,52 @@ class Prv_expedia_ExpediaActivity_Out(TypedDict):
     priceSubtext: list[str]
     image: str | None
 
+class Prv_expedia_ExpediaListDealsArgs_In(TypedDict):
+    destination: str
+    checkIn: NotRequired[str]
+    checkOut: NotRequired[str]
+    adults: NotRequired[float]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_expedia_ExpediaDeals_Out(TypedDict):
+    destination: str
+    checkIn: str
+    checkOut: str
+    adults: float
+    scanned: float
+    deals: list[Prv_expedia_ExpediaDealHotel_Out]
+    coverage: Prv_expedia_ListCoverage_Out
+    warnings: list[str]
+    url: str
+
+class Prv_expedia_ExpediaDealHotel_Out(TypedDict):
+    propertyId: str
+    name: str
+    location: str | None
+    rating: float | None
+    ratingLabel: str | None
+    reviewCount: float | None
+    totalPrice: str | None
+    totalAmount: float | None
+    nightlyPrice: str | None
+    previousPrice: str
+    amenities: list[str]
+    description: str | None
+    freeCancellation: bool
+    sponsored: bool
+    vipAccess: bool
+    url: str
+    savedAmount: float | None
+
+class Prv_expedia_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_expedia_ExpediaSearchCruisesArgs_In(TypedDict):
     destination: str
     limit: NotRequired[float]
@@ -38477,14 +38537,6 @@ class Prv_expedia_ExpediaCruise_Out(TypedDict):
     priceBasis: str | None
     url: str | None
     image: str | None
-
-class Prv_expedia_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_expedia_ExpediaGetActivityDetailsArgs_In(TypedDict):
     activityId: str
@@ -40789,6 +40841,21 @@ class Prv_fedex_fedexRetailQuote_Out_surcharges_item_Out(TypedDict):
     type: str
     description: str
     amount: float
+
+class Prv_fedex_fedexServiceAlerts_Out(TypedDict):
+    alerts: list[Prv_fedex_fedexServiceAlert_Out]
+    sourceUrl: str
+
+class Prv_fedex_fedexServiceAlert_Out(TypedDict):
+    title: str
+    dates: str | None
+    details: list[str]
+    updated: str | None
+    links: list[Prv_fedex_fedexServiceAlert_Out_links_item_Out]
+
+class Prv_fedex_fedexServiceAlert_Out_links_item_Out(TypedDict):
+    text: str
+    url: str
 
 class Prv_fedex_searchHelp_args_In(TypedDict):
     query: str
@@ -53252,6 +53319,59 @@ class Prv_huggingface_HuggingFaceRepoDeleted_Out(TypedDict):
     type: str
     deleted: bool
 
+class Prv_huggingface_HuggingFaceUploadFileArgs_In(TypedDict):
+    id: str
+    type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"]]
+    path: str
+    content: str
+    commitMessage: NotRequired[str]
+    revision: NotRequired[str]
+
+class Prv_huggingface_HuggingFaceFileUploaded_Out(TypedDict):
+    id: str
+    type: str
+    path: str
+    commitOid: str
+    commitUrl: str
+
+class Prv_huggingface_HuggingFaceUpdateRepoSettingsArgs_In(TypedDict):
+    id: str
+    type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"]]
+    private: NotRequired[bool]
+    gated: NotRequired[Literal[False] | Literal["auto"] | Literal["manual"]]
+    discussionsDisabled: NotRequired[bool]
+
+class Prv_huggingface_HuggingFaceRepoSettingsUpdated_Out(TypedDict):
+    id: str
+    type: str
+    applied: Mapping[str, Any]
+
+class Prv_huggingface_HuggingFaceCreateDiscussionArgs_In(TypedDict):
+    id: str
+    type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"]]
+    title: str
+    description: NotRequired[str]
+
+class Prv_huggingface_HuggingFaceDiscussionCreated_Out(TypedDict):
+    id: str
+    type: str
+    num: float
+    title: str
+    url: str
+
+class Prv_huggingface_HuggingFaceCommentArgs_In(TypedDict):
+    id: str
+    type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"]]
+    num: float
+    comment: str
+
+class Prv_huggingface_HuggingFaceCommentPosted_Out(TypedDict):
+    id: str
+    type: str
+    num: float
+    posted: bool
+    url: str
+
 class Prv_hulu_huluWatchlist_Out(TypedDict):
     total: float
     titles: list[Prv_hulu_huluHubTitle_Out]
@@ -63676,6 +63796,46 @@ class Prv_lichess_LichessCrosstable_Out(TypedDict):
     user1Points: float
     user2Points: float
 
+class Prv_lichess_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_lichess_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_lichess_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_lichess_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_lichess_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_lichess_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_lichess_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_lichess_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_lime_LimeCity_Out(TypedDict):
     name: str
     region: str
@@ -66966,6 +67126,30 @@ class Prv_marketwatch_FinancialTable_Out_rows_item_Out(TypedDict):
     item: str
     values: list[str | None]
 
+Prv_marketwatch_HistoricalPricesArgs_In = TypedDict(
+    "Prv_marketwatch_HistoricalPricesArgs_In",
+    {
+    "symbol": str,
+    "from": NotRequired[str],
+    "to": NotRequired[str],
+    },
+)
+
+class Prv_marketwatch_HistoricalPrices_Out(TypedDict):
+    symbol: str
+    rows: list[Prv_marketwatch_HistoricalPriceRow_Out]
+    earliest: str | None
+    latest: str | None
+    note: str
+
+class Prv_marketwatch_HistoricalPriceRow_Out(TypedDict):
+    date: str
+    open: float | None
+    high: float | None
+    low: float | None
+    close: float | None
+    volume: float | None
+
 class Prv_marketwatch_AnalystEstimatesArgs_In(TypedDict):
     symbol: str
 
@@ -68920,6 +69104,33 @@ class Prv_microsoft_outlook_microsoft_outlookCreateContactArgs_In(TypedDict):
 class Prv_microsoft_outlook_microsoft_outlookCreateContactResult_Out(TypedDict):
     id: str
     status: Literal["created"] | Literal["created_draft"]
+
+class Prv_midwayusa_MidwayUsaSearchArgs_u1_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_midwayusa_MidwayUsaSearchResults_Out(TypedDict):
+    query: str
+    page: float
+    totalResults: float | None
+    products: list[Prv_midwayusa_MidwayUsaProduct_Out]
+
+class Prv_midwayusa_MidwayUsaProduct_Out(TypedDict):
+    productId: str
+    pid: str | None
+    name: str
+    url: str
+    imageUrl: str | None
+    reviewCount: float | None
+    price: Prv_midwayusa_MidwayUsaPrice_Out | None
+    listPrice: Prv_midwayusa_MidwayUsaPrice_Out | None
+    regularPrice: Prv_midwayusa_MidwayUsaPrice_Out | None
+    priceText: str | None
+    availability: str | None
+
+class Prv_midwayusa_MidwayUsaPrice_Out(TypedDict):
+    min: float
+    max: float
 
 class Prv_milivault_MilivaultSearchArgs_In(TypedDict):
     query: NotRequired[str]
@@ -81551,6 +81762,19 @@ class Prv_pointsyeah_PointsYeahGuide_Out(TypedDict):
     published: str | None
     teaser: str | None
     url: str
+
+class Prv_politico_PoliticoAccount_Out(TypedDict):
+    firstName: str | None
+    lastName: str | None
+    email: str
+    zip: str | None
+
+class Prv_politico_PoliticoNewsletterSubscriptions_Out(TypedDict):
+    subscriptions: list[Prv_politico_PoliticoNewsletterSubscriptions_Out_subscriptions_item_Out]
+
+class Prv_politico_PoliticoNewsletterSubscriptions_Out_subscriptions_item_Out(TypedDict):
+    slug: str
+    subscribed: bool
 
 class Prv_politico_listNewsletters_return_Out(TypedDict):
     newsletters: list[Prv_politico_PoliticoNewsletter_Out]
@@ -120959,17 +121183,19 @@ class Cap_job_search(Protocol):
         Greenhouse/Lever/Ashby/Workable/SmartRecruiters/Recruitee/Workday/Teamtailor/BambooHR/Rippling/Personio/Breezy/iCIMS/Phenom/Taleo
         link) and/or `company` (its name). It follows the company's careers link to find which
         ATS it uses, and falls back to asking each ATS for a board under the company's name
-        (`detectedBy: "name"`). A name match is taken only when its postings link the company's
-        own domain, which `url` supplies; the result then says so. Otherwise it comes back with
-        a warning that it may be a different company with the same name, so check `company`
-        before you use it. `query` / `location` filter by title/department words and location
-        text. A board list often leaves `postedAt` and pay blank: `details: true` reads each
-        job's own page and fills only the blanks from its JobPosting data, and `payFromIndeed:
-        true` fills blank pay from the same employer's Indeed listing when title and city match
-        (`salarySource` says which). Neither ever fails the call; what they could not do is in
-        `warnings`. Throws when no supported ATS is found, naming what it checked — an ATS it
-        does not support, or a careers page that loads jobs only in the browser, is the usual
-        reason.
+        (`detectedBy: "name"`), then to a web search for its careers page (`detectedBy:
+        "search"` when a result is the board itself; a careers site it found is read like a
+        passed `url`, with a note saying the search found it). A name match is taken only when
+        its postings link the company's own domain, which `url` supplies; the result then says
+        so. Otherwise it comes back with a warning that it may be a different company with the
+        same name, so check `company` before you use it. `query` / `location` filter by
+        title/department words and location text. A board list often leaves `postedAt` and pay
+        blank: `details: true` reads each job's own page and fills only the blanks from its
+        JobPosting data, and `payFromIndeed: true` fills blank pay from the same employer's
+        Indeed listing when title and city match (`salarySource` says which). Neither ever fails
+        the call; what they could not do is in `warnings`. Throws when no supported ATS is
+        found, naming what it checked — an ATS it does not support, or a careers page that loads
+        jobs only in the browser, is the usual reason.
         """
 
 class Cap_kenya_fuel_prices(Protocol):
@@ -122990,6 +123216,12 @@ class Prv_actblue(Protocol):
         """DEFAULT for a bare "secure.actblue.com": call searchDirectory({}) at once. Searches the
         ActBlue directory by name (candidate, committee, cause); returns each entity with its
         donate form url; page sizes vary, follow nextPageHint.
+        """
+
+    async def browseDirectory(self, /) -> Prv_actblue_actblueEntityPage_Out:
+        """Zero-argument first page of the ActBlue directory (candidates, committees, causes), each
+        with its donate form url. Use for a bare "secure.actblue.com" or a "list what is on
+        ActBlue" ask; nothing to ask first. Call searchDirectory to filter by name or page on.
         """
 
     async def getDonationPage(self, urlOrSlug: str, /) -> Prv_actblue_actblueDonationPage_Out:
@@ -135957,7 +136189,9 @@ class Prv_dexscreener(Protocol):
     async def searchPairs(self, query: str, /) -> list[Prv_dexscreener_dexscreenerPair_Out]:
         """Searches DEX Screener for crypto trading pairs by token name, symbol or address (e.g.
         "PEPE", "SOL/USDC"), across every chain, returning price in USD, liquidity, 24h volume,
-        price change, FDV and market cap per pair.
+        price change, FDV and market cap per pair. A token name alone is a complete query: it
+        needs no chain id, because it covers every chain at once. Use getPair or getTokenPairs
+        only when the caller gives a chain together with a pair or token address.
         """
 
 class Prv_dhl(Protocol):
@@ -138612,6 +138846,18 @@ class Prv_etsy(Protocol):
         a signed-out session is refused, never read as an empty cart.
         """
 
+    async def listConversations(self, opts: ConnectionOption | None = None, /) -> Prv_etsy_EtsyConversations_Out:
+        """The signed-in caller's Etsy message threads (/messages) — conversation id, title and
+        URL. Needs the caller's Etsy sign-in; a signed-out session is refused, never read as no
+        messages. Senders, snippets and dates are not read yet.
+        """
+
+    async def getConversation(self, idOrUrl: float | str, opts: ConnectionOption | None = None, /) -> Prv_etsy_EtsyConversation_Out:
+        """One of the signed-in caller's Etsy message threads by its conversation id or
+        etsy.com/messages URL — id, title and URL. Needs the caller's Etsy sign-in; a signed-out
+        session is refused. Message bodies are not read yet.
+        """
+
     async def listPurchases(self, opts: ConnectionOption | None = None, /) -> Prv_etsy_EtsyPurchases_Out:
         """The listings in the signed-in caller's own Etsy purchase history (/your/purchases) —
         listing id, title and URL. Needs the caller's Etsy sign-in; a signed-out session is
@@ -139109,6 +139355,16 @@ class Prv_expedia(Protocol):
         name, supplier, duration, the lead price per adult with taxes and fees, the price before
         a discount and the image. `limit` caps the list (default 25). A plain request as
         Expedia's own app, a few seconds. Never books.
+        """
+
+    async def listDeals(self, args: Prv_expedia_ExpediaListDealsArgs_In, /) -> Prv_expedia_ExpediaDeals_Out:
+        """Lists the hotels Expedia shows at a reduced price for a destination and dates —
+        `bowmark.providers.expedia.listDeals({ destination: "Las Vegas", checkIn: "2026-12-10",
+        checkOut: "2026-12-12" })` — reading the same results page as `searchHotels` and keeping
+        only hotels whose card carries a struck-through earlier price above the current total;
+        each has the current total, the previous price and the amount saved. Ordinary full-price
+        hotels are left out, so `deals` can be empty (`scanned` says how many were read).
+        `limit` caps the hotels scanned. Never books.
         """
 
     async def searchCruises(self, args: str | Prv_expedia_ExpediaSearchCruisesArgs_In, /) -> Prv_expedia_ExpediaCruiseSearch_Out:
@@ -139948,6 +140204,13 @@ class Prv_fedex(Protocol):
         Overnight...): list price with fuel and other surcharges itemised, base charge, rate
         zone and billed weight. No FedEx account or key needed; delivery dates are not in this
         answer. For your own negotiated rates use getRate with a key.
+        """
+
+    async def getServiceAlerts(self, /) -> Prv_fedex_fedexServiceAlerts_Out:
+        """Lists FedEx's current service alerts and disruptions (weather, events, regional
+        suspensions): title, dates, details, last-updated line and links, as published on
+        fedex.com/en-us/service-alerts. An empty list means FedEx publishes none. No account or
+        key needed.
         """
 
     async def searchHelp(self, args: Prv_fedex_searchHelp_args_In, /) -> Prv_fedex_fedexHelpSearch_Out:
@@ -146478,6 +146741,30 @@ class Prv_huggingface(Protocol):
         deleteRepo({ name: "my-model" }).
         """
 
+    async def uploadFile(self, args: Prv_huggingface_HuggingFaceUploadFileArgs_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceFileUploaded_Out:
+        """Commits one text file into a repo the signed-in caller can write to (`id` "owner/name",
+        `type` model by default, `path` in the repo, `content` its text up to 5 MB). Example:
+        uploadFile({ id: "me/my-model", path: "README.md", content: "# Hi" }).
+        """
+
+    async def updateRepoSettings(self, args: Prv_huggingface_HuggingFaceUpdateRepoSettingsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceRepoSettingsUpdated_Out:
+        """Changes a repo the signed-in caller owns: `private`, `gated` (false, "auto" or "manual")
+        and `discussionsDisabled`; send at least one. Example: updateRepoSettings({ id:
+        "me/my-model", private: true }).
+        """
+
+    async def createDiscussion(self, args: Prv_huggingface_HuggingFaceCreateDiscussionArgs_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceDiscussionCreated_Out:
+        """Opens a discussion on a repo (`id`, `type` model by default) as the signed-in caller; it
+        notifies the owners of the repo. Example: createDiscussion({ id: "me/my-model", title:
+        "Question", description: "Hello" }).
+        """
+
+    async def commentOnDiscussion(self, args: Prv_huggingface_HuggingFaceCommentArgs_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceCommentPosted_Out:
+        """Posts a comment on discussion `num` of a repo as the signed-in caller; it notifies the
+        thread. `num` is from listDiscussions or createDiscussion. Example:
+        commentOnDiscussion({ id: "me/my-model", num: 1, comment: "Thanks" }).
+        """
+
 class Prv_hulu(Protocol):
     """Hulu streaming: search the catalog, read series, movies, episodes, genres, networks and
     plan prices; the caller's watchlist and profiles.
@@ -151100,6 +151387,18 @@ class Prv_lichess(Protocol):
         each (a draw is half a point). crosstable is null when either account does not exist.
         """
 
+    async def signup(self, args: Any, /) -> Prv_lichess_signup_return_u0_Out | Prv_lichess_signup_return_u1_Out | Prv_lichess_signup_return_u2_Out | Prv_lichess_signup_return_u3_Out:
+        """Makes a NEW Lichess account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_lichess_confirmSignup_return_u0_Out | Prv_lichess_confirmSignup_return_u1_Out | Prv_lichess_confirmSignup_return_u2_Out | Prv_lichess_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_lime(Protocol):
     """Lime e-scooter and e-bike rental: the cities it operates in, and a city's ride pricing —
     unlock fee, per-minute rate, local fees, LimePrime and LimePass.
@@ -153341,6 +153640,12 @@ class Prv_marketwatch(Protocol):
         Financials tab, by fiscal year.
         """
 
+    async def getHistoricalPrices(self, args: Prv_marketwatch_HistoricalPricesArgs_In, /) -> Prv_marketwatch_HistoricalPrices_Out:
+        """Gets a stock's daily open, high, low, close and volume for the recent window
+        MarketWatch's download page renders (about one month), optionally filtered by from/to;
+        older history is not returned.
+        """
+
     async def getAnalystEstimates(self, args: Prv_marketwatch_AnalystEstimatesArgs_In, /) -> Prv_marketwatch_AnalystEstimates_Out:
         """Gets a stock's analyst consensus: average recommendation, price targets and quarterly
         earnings estimate vs actual.
@@ -154354,6 +154659,18 @@ class Prv_microsoft_outlook(Protocol):
     async def createContact(self, args: Prv_microsoft_outlook_microsoft_outlookCreateContactArgs_In, opts: ConnectionOption | None = None, /) -> Prv_microsoft_outlook_microsoft_outlookCreateContactResult_Out:
         """Creates a new contact in the signed-in user's address book with the given name and
         optional email, phone, job title and company.
+        """
+
+class Prv_midwayusa(Protocol):
+    """MidwayUSA (midwayusa.com) product search — shooting, hunting, reloading and outdoor
+    gear: names, prices (list / regular / sale), review counts and stock status, one page of
+    60 at a time.
+    """
+
+    async def searchProducts(self, query: str | Prv_midwayusa_MidwayUsaSearchArgs_u1_In, /) -> Prv_midwayusa_MidwayUsaSearchResults_Out:
+        """Searches MidwayUSA's catalog by free text (e.g. "rifle scope", "9mm ammo") and returns
+        one page of products with product id, name, URL, image, review count, list/regular/sale
+        price ranges, stock status and the total result count. Read-only.
         """
 
 class Prv_milivault(Protocol):
@@ -160164,6 +160481,12 @@ class Prv_politico(Protocol):
     podcasts and video; the caller's newsletter subscriptions and account.
     """
 
+    async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_politico_PoliticoAccount_Out:
+        """Reads the caller's own POLITICO account: name, email and ZIP. Needs a sign-in."""
+
+    async def getNewsletterSubscriptions(self, opts: ConnectionOption | None = None, /) -> Prv_politico_PoliticoNewsletterSubscriptions_Out:
+        """Lists the newsletters on the caller's settings page and which are subscribed."""
+
     async def listNewsletters(self, /) -> Prv_politico_listNewsletters_return_Out:
         """Lists POLITICO's newsletters with slug, cadence and description; the finder for
         listNewsletterIssues.
@@ -162103,7 +162426,9 @@ class Prv_reddit(Protocol):
         folded where the walk stopped; their `ids` are empty, because reddit names a folded
         branch by an opaque cursor rather than by comment ids. A deleted author is `null`;
         `editedAt`, `stickied` and `distinguished` are not on this door and read `null`/`false`.
-        Throws when the thread does not exist.
+        When reddit refuses the post's own record, the post is read off the thread's page
+        instead and the first warning names the fields that page lacks. Throws when the thread
+        does not exist.
         """
 
     async def getSubredditPosts(self, input: str | Prv_reddit_getSubredditPosts_input_u1_In, /) -> Prv_reddit_RedditSubredditPostsResult_Out:
@@ -179109,6 +179434,7 @@ class BowmarkProviders(Protocol):
     microsoft_365: Prv_microsoft_365
     microsoft_onedrive: Prv_microsoft_onedrive
     microsoft_outlook: Prv_microsoft_outlook
+    midwayusa: Prv_midwayusa
     milivault: Prv_milivault
     millisaraylar: Prv_millisaraylar
     mindbodyonline: Prv_mindbodyonline
