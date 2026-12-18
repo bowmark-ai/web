@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7573449d90826bbb30a290de28d62b27ede0ebbfe2eaabb3fe1e3e367e8d44ef
-# 104 capabilities, 1207 providers, 7591 typed functions, 20 refused.
+# Manifest version: c7182fcd491931679f64c7999a71e9dc54f499119a045a91b391e787f09d3a64
+# 104 capabilities, 1207 providers, 7595 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -608,6 +608,32 @@ class Cap_browser_agent_BrowserAgentSummary_Out(TypedDict):
 class Cap_browser_agent_WatchLinkResult_Out(TypedDict):
     id: str
     watchUrl: str
+    warnings: list[str]
+
+class Cap_browser_agent_OpenBrowserResult_Out(TypedDict):
+    id: str
+    watchUrl: str
+    page: Cap_browser_agent_BrowserPageView_Out
+    warnings: list[str]
+
+class Cap_browser_agent_BrowserPageView_Out(TypedDict):
+    url: str
+    elements: str
+    text: str
+
+class Cap_browser_agent_BrowserAction_In(TypedDict):
+    action: Literal["click"] | Literal["type"] | Literal["select"] | Literal["key"] | Literal["scroll"] | Literal["goto"] | Literal["back"] | Literal["wait"]
+    index: NotRequired[float]
+    text: NotRequired[str]
+    enter: NotRequired[bool]
+    option: NotRequired[str]
+    key: NotRequired[str]
+    direction: NotRequired[Literal["up"] | Literal["down"]]
+    url: NotRequired[str]
+
+class Cap_browser_agent_ActBrowserResult_Out(TypedDict):
+    id: str
+    page: Cap_browser_agent_BrowserPageView_Out
     warnings: list[str]
 
 class Cap_bundles_checkAvailability_items_item_In(TypedDict):
@@ -22179,9 +22205,12 @@ class Prv_cerebralvalley_CerebralValleyQuestion_Out(TypedDict):
     options: list[str] | None
 
 class Prv_cerebralvalley_CerebralValleyEventLink_Out(TypedDict):
-    slug: str
+    slug: str | None
     url: str
     name: str | None
+    startDate: str | None
+    endDate: str | None
+    location: str | None
 
 class Prv_cftc_searchRules_args_In(TypedDict):
     organization: NotRequired[str]
@@ -43228,6 +43257,21 @@ class Prv_ford_fordVehicleOptionPackage_Out(TypedDict):
     name: str
     msrp: float | None
 
+class Prv_ford_getMaintenanceSchedule_args_In(TypedDict):
+    vin: str
+    odometerMiles: float
+
+class Prv_ford_fordMaintenanceSchedule_Out(TypedDict):
+    vin: str
+    modelYear: str | None
+    model: str | None
+    odometerMiles: float
+    intervalMiles: float | None
+    services: list[str]
+    availableIntervals: list[float]
+    oilLifeMonitor: bool
+    disclaimer: str | None
+
 class Prv_ford_fordVehicleRecalls_Out(TypedDict):
     vin: str
     vehicle: Prv_ford_fordVehicleRecalls_Out_vehicle_Out
@@ -62798,6 +62842,27 @@ class Prv_lego_ListDealsResult_Out(TypedDict):
     page: float
     products: list[Prv_lego_LegoProductRow_Out]
     coverage: Prv_lego_ListCoverage_Out
+
+class Prv_lego_GetBuildingInstructionsArgs_In(TypedDict):
+    setNumber: str
+    locale: NotRequired[str]
+
+class Prv_lego_GetBuildingInstructionsResult_Out(TypedDict):
+    setNumber: str
+    name: str
+    year: float | None
+    pieceCount: float | None
+    ageRating: str | None
+    theme: str | None
+    url: str
+    booklets: list[Prv_lego_LegoInstructionBooklet_Out]
+
+class Prv_lego_LegoInstructionBooklet_Out(TypedDict):
+    pdfUrl: str
+    coverImageUrl: str | None
+    part: float | None
+    ofParts: float | None
+    isAdditionalInfo: bool
 
 class Prv_lemlist_LemlistCampaignList_Out(TypedDict):
     campaigns: list[Prv_lemlist_LemlistCampaign_Out]
@@ -120714,6 +120779,20 @@ class Cap_browser_agent(Protocol):
         previous link stops working.
         """
 
+    async def open(self, url: str, /) -> Cap_browser_agent_OpenBrowserResult_Out:
+        """LAST RESORT, only after a site's own function and its retry failed and the failure's
+        next step points here: lends you a live browser at `url` that YOU drive, step by step,
+        with your own reasoning (no Bowmark agent runs). Returns the page as indexed elements
+        and text; call `act(id, action)` for each step and `stop(id)` when done. Holds one of
+        the 3 session slots until stopped.
+        """
+
+    async def act(self, id: str, action: Cap_browser_agent_BrowserAction_In | None = None, /) -> Cap_browser_agent_ActBrowserResult_Out:
+        """One step in a browser from `open`: `{ action: "click", index }`, `{ action: "type",
+        index, text, enter? }`, `select`, `key`, `scroll`, `goto`, `back`, `wait`; no action =
+        just read the page. Returns the page after the step.
+        """
+
 class Cap_bundles(Protocol):
     """Given a list of product page urls, reads each one's price and stock the way
     `products.getAvailability` does, then reduces the set to one buildable/not-buildable
@@ -131766,7 +131845,9 @@ class Prv_cerebralvalley(Protocol):
 
     async def listEvents(self, /) -> list[Prv_cerebralvalley_CerebralValleyEventLink_Out]:
         """List the upcoming Cerebral Valley AI hackathons, build days and events on
-        cerebralvalley.ai/events, each with its slug, url and name to pass to getEvent.
+        cerebralvalley.ai/events, each with its url, name, start and end date and location. slug
+        is set only for events cerebralvalley.ai hosts itself (pass it to getEvent); most listed
+        events are hosted on Luma, Eventbrite and the like.
         """
 
 class Prv_cftc(Protocol):
@@ -141976,6 +142057,16 @@ class Prv_ford(Protocol):
         rather than a failure.
         """
 
+    async def getMaintenanceSchedule(self, args: Prv_ford_getMaintenanceSchedule_args_In, /) -> Prv_ford_fordMaintenanceSchedule_Out | None:
+        """Looks up Ford's scheduled-maintenance checklist for one vehicle by `vin` and
+        `odometerMiles`, the way ford.com/support/maintenance-schedule/ does: the model year and
+        name Ford decodes from the VIN, the service interval nearest the odometer (e.g. 30,000
+        mi) with each inspection or replacement due at it, every other interval Ford publishes a
+        checklist for, and whether the car uses the Intelligent Oil Life Monitor. Returns `null`
+        when Ford does not recognise the VIN. Drives the page in a browser, so expect several
+        seconds.
+        """
+
     async def getRecalls(self, vin: str, /) -> Prv_ford_fordVehicleRecalls_Out | None:
         """Reads the open safety recalls and Customer Satisfaction Programs (FSAs) Ford has
         published against one specific VIN, and what each one says to do — the same answer an
@@ -151400,6 +151491,11 @@ class Prv_lego(Protocol):
 
     async def listDeals(self, args: Prv_lego_ListDealsArgs_In, /) -> Prv_lego_ListDealsResult_Out:
         """List sets on sale in the LEGO shop, only those priced under their list price."""
+
+    async def getBuildingInstructions(self, args: Prv_lego_GetBuildingInstructionsArgs_In, /) -> Prv_lego_GetBuildingInstructionsResult_Out:
+        """Get the PDF building-instruction booklets for a set number, with its name, year, piece
+        count and theme.
+        """
 
 class Prv_lemlist(Protocol):
     """List lemlist outreach campaigns and look up leads with the caller's own lemlist API key."""

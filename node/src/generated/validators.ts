@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 7573449d90826bbb30a290de28d62b27ede0ebbfe2eaabb3fe1e3e367e8d44ef
-// 7591 checked, 20 unchecked.
+// Manifest version: c7182fcd491931679f64c7999a71e9dc54f499119a045a91b391e787f09d3a64
+// 7595 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "7573449d90826bbb30a290de28d62b27ede0ebbfe2eaabb3fe1e3e367e8d44ef",
+  "version": "c7182fcd491931679f64c7999a71e9dc54f499119a045a91b391e787f09d3a64",
   "units": {
     "address_validation": {
       "defs": {
@@ -495,6 +495,111 @@ export const VALIDATORS: ValidatorTable = {
     },
     "browser_agent": {
       "defs": {
+        "BrowserAction": {
+          "k": "object",
+          "props": [
+            {
+              "name": "action",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "click"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "type"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "select"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "key"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "scroll"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "goto"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "back"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "wait"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "index",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "text",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "enter",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "option",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "key",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "direction",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "up"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "down"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "BrowserAgentStatusOptions": {
           "k": "object",
           "props": [
@@ -689,15 +794,43 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "open": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "act": [
+          {
+            "name": "id",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "action",
+            "schema": {
+              "k": "ref",
+              "name": "BrowserAction"
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "start": "aaf431d719035fef",
-        "status": "3feb09319b82a222",
-        "send": "aed7277f668ab170",
-        "stop": "89f9895fa8ad8bfe",
-        "list": "562145e505d98028",
-        "watchLink": "594e76da5f74c14a"
+        "start": "c54cf43e2fdfab7d",
+        "status": "d3deec97ccd98e6a",
+        "send": "d18be133c2ec3298",
+        "stop": "c832b0876d0dc8bc",
+        "list": "c6f76c1e2243cd84",
+        "watchLink": "d9059b70cacae7ce",
+        "open": "775540f9cc4411ef",
+        "act": "8ca5b15bba15838e"
       }
     },
     "bundles": {
@@ -44641,8 +44774,8 @@ export const VALIDATORS: ValidatorTable = {
         "listEvents": []
       },
       "digests": {
-        "getEvent": "520e1ef66737a7b5",
-        "listEvents": "203e7674abff59e5"
+        "getEvent": "ace8a11290b17b1a",
+        "listEvents": "bc6d995d4aae59ba"
       }
     },
     "providers.cftc": {
@@ -92163,6 +92296,31 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getMaintenanceSchedule": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "vin",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "odometerMiles",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getRecalls": [
           {
             "name": "vin",
@@ -92174,14 +92332,15 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findDealers": "bd7a8acc81c9d2f2",
-        "listNameplates": "c5d576da9fc7032b",
-        "getOffers": "e534bc6a96e2c631",
-        "getModelDetails": "3fbfd5f974b8487c",
-        "listColors": "82d9529086ca812f",
-        "searchInventory": "4194b0d2a5c8b51b",
-        "getVehicle": "c17208370a715d7f",
-        "getRecalls": "7bc9a1ef351029c2"
+        "findDealers": "8bfd82e8ceb91dfb",
+        "listNameplates": "134e1194b663b402",
+        "getOffers": "3fde75eef5d87840",
+        "getModelDetails": "4bd38ae8f1d88598",
+        "listColors": "f22277350ff68209",
+        "searchInventory": "c9f9505458603834",
+        "getVehicle": "eccafe40cd727927",
+        "getMaintenanceSchedule": "274f201aea43e932",
+        "getRecalls": "d9d3be0b67acc36d"
       }
     },
     "providers.formax": {
@@ -135457,6 +135616,25 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.lego": {
       "defs": {
+        "GetBuildingInstructionsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "setNumber",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "locale",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "GetProductArgs": {
           "k": "object",
           "props": [
@@ -135624,14 +135802,25 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "getBuildingInstructions": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetBuildingInstructionsArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchProducts": "59e46251f96b1e83",
-        "getProduct": "4bc2893d7f701374",
-        "listThemes": "a40c4a4f79a3e149",
-        "listThemeProducts": "445e3198707b4ce5",
-        "listDeals": "9638e5af7486cc2c"
+        "searchProducts": "a1b0bc76879a93eb",
+        "getProduct": "b342819313e66197",
+        "listThemes": "c255548dce1b245c",
+        "listThemeProducts": "8895e0e20b9304a0",
+        "listDeals": "f9beec0c001ecab5",
+        "getBuildingInstructions": "b7621298ebd44f46"
       }
     },
     "providers.lemlist": {
