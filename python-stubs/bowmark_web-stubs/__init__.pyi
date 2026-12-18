@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: ea1945ca76ed83f6bd5e8e44dda87b1a8112a23bf3421dc5572dba18429585f0
-# 104 capabilities, 1208 providers, 7600 typed functions, 20 refused.
+# Manifest version: 981d7e7ecab6c2716e943d4da296a2220a9ccce16753425791a8b7b6aba60b03
+# 104 capabilities, 1208 providers, 7601 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -117063,6 +117063,17 @@ class Prv_xfinity_XfinityTvAddOn_Out(TypedDict):
     featuredShows: str | None
     url: str
 
+class Prv_xfinity_XfinityTvPackages_Out(TypedDict):
+    packages: list[Prv_xfinity_XfinityTvPackage_Out]
+    total: float
+
+class Prv_xfinity_XfinityTvPackage_Out(TypedDict):
+    tab: str
+    name: str
+    priceUsdPerMonth: float | None
+    channelCount: float | None
+    description: str
+
 class Prv_xfinity_XfinityInternetPlans_Out(TypedDict):
     plans: list[Prv_xfinity_XfinityInternetPlan_Out]
     total: float
@@ -177651,6 +177662,13 @@ class Prv_xfinity(Protocol):
         """Lists the premium TV channels Xfinity sells as add-ons (HBO Max, STARZ, Paramount+ with
         SHOWTIME, CINEMAX, THE MOVIE CHANNEL, MGM+) with featured shows and the channel's page.
         The site shows no monthly price on that page.
+        """
+
+    async def listTvPackages(self, /) -> Prv_xfinity_XfinityTvPackages_Out:
+        """Lists the TV and streaming packages on Xfinity's TV overview page (streaming, sports and
+        Latino tabs) with each package's name, its monthly price where the page states one, its
+        channel count and what it includes. Read in a browser, because the page's prices arrive
+        through its own tab requests.
         """
 
     async def listInternetPlans(self, /) -> Prv_xfinity_XfinityInternetPlans_Out:

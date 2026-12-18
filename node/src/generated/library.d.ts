@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: ea1945ca76ed83f6bd5e8e44dda87b1a8112a23bf3421dc5572dba18429585f0
-// 104 capabilities, 1208 providers, 7628 typed functions, 20 refused.
+// Manifest version: 981d7e7ecab6c2716e943d4da296a2220a9ccce16753425791a8b7b6aba60b03
+// 104 capabilities, 1208 providers, 7629 typed functions, 20 refused.
 // 154,689 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 32,989 sites under bowmark.sites, 444,619 functions, sharing 6,205 interface(s).
 //
@@ -175487,6 +175487,19 @@ interface XfinityTvAddOns {
   total: number;
 }
 
+interface XfinityTvPackage {
+  tab: string;
+  name: string;
+  priceUsdPerMonth: number | null;
+  channelCount: number | null;
+  description: string;
+}
+
+interface XfinityTvPackages {
+  packages: XfinityTvPackage[];
+  total: number;
+}
+
 interface XfinityInternetPlan {
   speed: string;
   tagline: string | null;
@@ -175583,6 +175596,14 @@ interface ListCoverage {
      * site shows no monthly price on that page.
      */
     listTvAddOns(): Promise<XfinityTvAddOns>;
+
+    /**
+     * Lists the TV and streaming packages on Xfinity's TV overview page (streaming, sports and
+     * Latino tabs) with each package's name, its monthly price where the page states one, its
+     * channel count and what it includes. Read in a browser, because the page's prices arrive
+     * through its own tab requests.
+     */
+    listTvPackages(): Promise<XfinityTvPackages>;
 
     /**
      * Lists Xfinity Internet speed tiers (300 Mbps, 500 Mbps, 1 Gig) with the monthly price and

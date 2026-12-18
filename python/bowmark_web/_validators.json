@@ -1,5 +1,5 @@
 {
-  "version": "ea1945ca76ed83f6bd5e8e44dda87b1a8112a23bf3421dc5572dba18429585f0",
+  "version": "981d7e7ecab6c2716e943d4da296a2220a9ccce16753425791a8b7b6aba60b03",
   "units": {
     "address_validation": {
       "defs": {
@@ -256857,6 +256857,7 @@
         ],
         "listDeals": [],
         "listTvAddOns": [],
+        "listTvPackages": [],
         "listInternetPlans": [],
         "listMobilePlans": [],
         "getInternationalCallingRates": [
@@ -256990,18 +256991,19 @@
         ]
       },
       "digests": {
-        "checkServiceAvailability": "e511a48d13c911c8",
-        "searchDevices": "227674577c02914a",
-        "listDeals": "45c3ef2e69667797",
-        "listTvAddOns": "860c58d1baf8693b",
-        "listInternetPlans": "2e6272437f852e3d",
-        "listMobilePlans": "ab5f42a5191a68b1",
-        "getInternationalCallingRates": "e0a894bdd1b4bfec",
-        "getMobileRoamingRates": "bee7caeef0fabaf5",
-        "findStores": "ffd493a5f93a5ae8",
-        "getStore": "171dc1bf7a2d13d7",
-        "searchSupportArticles": "02d649f4d09b55d4",
-        "getSupportArticle": "25e5daf0e4b13e58"
+        "checkServiceAvailability": "5fe39969e6b883db",
+        "searchDevices": "6ec87d4c760df1eb",
+        "listDeals": "1fa6789a975def5a",
+        "listTvAddOns": "a59d33ce3f2e5c2d",
+        "listTvPackages": "0895aca5b0a85087",
+        "listInternetPlans": "9561a6d54885d0b6",
+        "listMobilePlans": "8f265f6a845b7909",
+        "getInternationalCallingRates": "669e0bbfc0b2d312",
+        "getMobileRoamingRates": "83ec96b40d00307a",
+        "findStores": "68980c50a8c7472c",
+        "getStore": "544093d3495809a5",
+        "searchSupportArticles": "4cade6299256ffa5",
+        "getSupportArticle": "308a91446cb30e39"
       }
     },
     "providers.xola": {
