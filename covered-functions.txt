@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,214 sites, generated 2026-12-18.
+# Every website Bowmark covers and the functions it has: 167,216 sites, generated 2026-12-18.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -101834,6 +101834,7 @@ ipss.cl	e3b41f55
 ipswichflorist.myshopify.com	a9af6443
 ipsyp0-du.myshopify.com	a9af6443
 iptamenosdiscos.myshopify.com	a9af6443
+iptv-epg.org	da39a3ee
 iptv-web.app	927259c9
 iq-mobiles.com	d7519585
 iq-tel.net	05a9bb9e
@@ -135053,6 +135054,7 @@ prolook.com	92bad78f
 prolureaustralia.com.au	bb34c1bd
 prom.md	1cd5bc91
 promaarochem.com	bb34c1bd
+promail.com.tr	da39a3ee
 promano.cl	b170dae2
 promarine-egypt.com	bb34c1bd
 promarineantioxidants.com	bbc58b40
