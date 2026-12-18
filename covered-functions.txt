@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,406 sites, generated 2026-12-18.
+# Every website Bowmark covers and the functions it has: 167,402 sites, generated 2026-12-18.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -4834,7 +4834,6 @@
 = e728a8a4 browseSection browseTopic getArticle getArticleComments getAuthor getCommentReplies getCurrentUser getHoroscope getVideo listColumnists listGames listLatest listMyComments listNewsletters listPodcasts listSections listTopics listVideos postComment replyToComment searchArticles voteOnComment
 = e72ddc41 check_virtual_card_program_status#037579b1 list_all_card_transactions#d803387e list_all_cards#61f8b41b list_employee_cards#55367672 list_gift_cards#cc856598 list_my_card_transactions#622cd5bd list_received_card_transactions#c8880e98 list_received_cards#2a2e4bd2 list_virtual_cards#7279cd7f
 = e7427a0a alertas_previsualizar#858b6d10 anadir_favorita#d33083ca borrar_alerta#ddbed185 buscar_bienes#f293bcad buscar_por_codigo#5a044258 comentar_favorita#6c319562 consumo#daea6ffc crear_alerta#76dde846 enviar_sugerencia#78525b60 estado_favorita#404d98e9 explicar_concepto#1385d514 fetch#5a746161 listar_alertas#daea6ffc listar_favoritas#bcb019ac listar_municipios#3338fafd listar_notificaciones#87a0941e listar_provincias#daea6ffc marcar_notificaciones#8896deef mi_cuenta#daea6ffc opciones_filtros#daea6ffc pausar_alerta#ddbed185 quitar_favorita#bc920b9b reactivar_alerta#ddbed185 renombrar_alerta#640b2df6 search#8b18a283 ver_alerta#ddbed185 ver_bien#4708aca0 ver_lote#d705be3a ver_subasta#9fcce501
-= e745954c getNode#f25cfcc3 listCategories#b62a4dd8 listContentNodes#2ae9aadc listContentTypes#52947741 listMediaItems#b62a4dd8 listMenuItems#b62a4dd8 listMenus#b62a4dd8 listPages#b62a4dd8 listPartnerContentCategories#b62a4dd8 listPartnerContents#b62a4dd8 listPlugins#b62a4dd8 listPostFormats#b62a4dd8 listPosts#d4d83afd listRegisteredScripts#1b6b05a9 listRegisteredStylesheets#1b6b05a9 listReports#d4d83afd listRevisions#d4d83afd listSections#d4d83afd listSectors#d4d83afd listStories#d4d83afd listStorySections#d4d83afd listTags#d4d83afd listTaxonomies#1b6b05a9 listTerms#d4d83afd read#7c5a1995
 = e7477fc2 compare_prices#4c45ce48 find_seats#5112d973 find_similar_shows#b86eb0f7 get_seat_prices#bae6eae2 get_show_details#b86eb0f7 list_performances#533b77d9 list_shows#0d6307d7 recommend_seats#79067d49 search_shows#f67d85e3
 = e74ebd1c getMpGTMCode#599bdbd9 getMpGTMCodeHome#5966bae8 getMpGTMHead#599bdbd9 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#ed906559 resolveUrl#2ae161e6 searchProducts#5ac04471
 = e7645541 ocaml_module_changes#aac6004a ocaml_module_documentation#ff1503db ocaml_module_find#81160df1 ocaml_package_build_information#d0f03cee ocaml_package_changelog#60b6bb17 ocaml_package_dependencies#75f6635b ocaml_package_documentation#75f6635b ocaml_package_reverse_dependencies#75f6635b ocaml_package_versions#35f92fb5
@@ -53171,7 +53170,6 @@ americanscreeningcorp.com	bbc58b40
 americansodas.co.uk	bb34c1bd
 americansongwriter.com	a9af6443
 americanstandard-us.com	97e5c747
-americanstandard.ca	4479a458
 americanstandardair.com	4746d180
 americanswhotellthetruth.org	05a9bb9e
 americanswing.com	bb34c1bd
@@ -65459,7 +65457,7 @@ bunnys-bite.myshopify.com	a9af6443
 bunnysbath.myshopify.com	a9af6443
 bunsters.myshopify.com	a9af6443
 bunt-auf-bunt-artdesign.myshopify.com	a9af6443
-buntfleck-shop.de	a7746365
+buntfleck-shop.de	61e64875
 buntkorb.com	bbc58b40
 bunty.co.za	bb34c1bd
 bunzlmexico.mx	05a9bb9e
@@ -66222,7 +66220,7 @@ cablepublishing.com	bb34c1bd
 cableraildirect.myshopify.com	a9af6443
 cableservices.co.uk	bb34c1bd
 cablesystems.co.uk	bb34c1bd
-cabletimetech.com	a7746365
+cabletimetech.com	61e64875
 cabo-easy.myshopify.com	a9af6443
 cabocoffee.myshopify.com	a9af6443
 cabocondovacations.com	bb34c1bd
@@ -69221,7 +69219,7 @@ cheapproductpackaging.com	bb34c1bd
 cheapsleep.net	d7519585
 cheapsnowgear.com	bbc58b40
 cheapstairparts.com	bb34c1bd
-cheapthrillsmoto.com	e7b8b954
+cheapthrillsmoto.com	61e64875
 cheaptrustedpharmacy.com	bb34c1bd
 chechia.co	bbc58b40
 chechos.co	bbc58b40
@@ -76148,7 +76146,6 @@ dealsera.pk	bbc58b40
 dealsexpress.pk	bbc58b40
 dealsforcreators.myshopify.com	a9af6443
 dealshub123.myshopify.com	61e64875
-dealstreetasia.com	e745954c
 dealsworld.au	bb34c1bd
 dealteora.co.il	bbc58b40
 dealus.com	bbc58b40
@@ -77909,7 +77906,7 @@ dirt-market.myshopify.com	a9af6443
 dirtbikemagazine.com	05a9bb9e
 dirtbreed.com	bb34c1bd
 dirtcandynyc.myshopify.com	a9af6443
-dirtcheep.com	a7746365
+dirtcheep.com	61e64875
 dirtchild.myshopify.com	a9af6443
 dirtdevil.com	97e5c747
 dirtking.com	a8234137
@@ -79250,7 +79247,7 @@ drbotanicals.myshopify.com	a9af6443
 drboz.com	05a9bb9e
 drbrandtskincare.com	97e5c747
 drbrianscott.com	bb34c1bd
-drbronner.com	b1550f0a
+drbronner.com	a9af6443
 drbrownsbaby.com	be33a561
 drc-fly-shop.myshopify.com	a9af6443
 drc-showroom.myshopify.com	a9af6443
@@ -96904,7 +96901,7 @@ hesnz.nz	bb34c1bd
 hespokestyle.com	bb34c1bd
 hess-pumice-products.myshopify.com	a9af6443
 hessen.sg	bb34c1bd
-hest.com	e7b8b954
+hest.com	61e64875
 hestanculinary.com	a8234137
 hesteviden.dk	05a9bb9e
 hestiacosmetics.com	bbc58b40
@@ -98005,7 +98002,7 @@ homatherapy.nl	bb34c1bd
 hombacrafts.com	bb34c1bd
 homcare.myshopify.com	a9af6443
 homdecfurniture.com	bb34c1bd
-homducts.pk	a7746365
+homducts.pk	61e64875
 home-again-wilmington.myshopify.com	a9af6443
 home-and-garden-america.myshopify.com	a9af6443
 home-and-garden-classics.myshopify.com	a9af6443
@@ -100902,7 +100899,6 @@ infamous-us.myshopify.com	a9af6443
 infamousjt.com	bb34c1bd
 infamouspaintball.myshopify.com	a9af6443
 infanti.cl	be33a561
-infanti.com.pe	4479a458
 infantino.com	bbc58b40
 infanziababy.it	05a9bb9e
 infection-controls.myshopify.com	61e64875
@@ -101110,7 +101106,7 @@ inkalloy.com	8b50d914
 inkandtimberpens.com	bb34c1bd
 inkandtonerlocker.com	a9af6443
 inkartdesigns.com	bb34c1bd
-inkarto.com	e7b8b954
+inkarto.com	61e64875
 inkawawa.myshopify.com	a9af6443
 inkbird.com	bbc58b40
 inkblood.studio	61e64875
@@ -101290,7 +101286,7 @@ inscoder.com	bbc58b40
 inse-uk.myshopify.com	a9af6443
 inseasonjewelry.com	bbc58b40
 insectfreeindia.com	bbc58b40
-insectlore.com	a7746365
+insectlore.com	61e64875
 insectshield.com	97e5c747
 insectsinresin.com	bb34c1bd
 insektenliebe.com	05a9bb9e
@@ -101854,7 +101850,7 @@ ipifa.org	bb34c1bd
 ipinfo.app	bf7ea6d3
 ipinfo.io	11d843b5
 ipjudge.org	c88c500a
-iplanet.one	a7746365
+iplanet.one	61e64875
 iplantbased.ae	bbc58b40
 iplast.com.au	bb34c1bd
 iplay.com	05a9bb9e
@@ -105403,7 +105399,7 @@ kah6cg-yk.myshopify.com	a9af6443
 kahikateafarm.co.nz	bb34c1bd
 kahinikreative.com	bb34c1bd
 kahlaporzellan.com	8b50d914
-kahnservers.co.uk	a7746365
+kahnservers.co.uk	61e64875
 kahou-kyoto.myshopify.com	a9af6443
 kahulale-a.myshopify.com	a9af6443
 kahwe.fi	bb34c1bd
@@ -106605,7 +106601,6 @@ keyboard-hire.co.uk	bb34c1bd
 keyboardco.com	bb34c1bd
 keycept.in	bbc58b40
 keychron.com	d495880e
-keychron.de	4479a458
 keychron.jp	3b82805f
 keycussion.myshopify.com	a9af6443
 keydesign.xyz	05a9bb9e
@@ -108577,7 +108572,7 @@ kushcapital.org	bb34c1bd
 kushcargo.com	05a9bb9e
 kushirobako.myshopify.com	a9af6443
 kushkards.myshopify.com	a9af6443
-kushqueen.shop	a7746365
+kushqueen.shop	61e64875
 kushstation.co	bb34c1bd
 kushte.co.uk	05a9bb9e
 kusmitea.com	2e2c1a57
@@ -112668,7 +112663,7 @@ lojareversa.com.br	05a9bb9e
 lojarobotix.myshopify.com	a9af6443
 lojasanguelatino.com.br	c32228dc
 lojasante.com.br	c32228dc
-lojascala.com.br	a7746365
+lojascala.com.br	61e64875
 lojasdufins.com.br	bbc58b40
 lojasemporio.com.br	97e5c747
 lojaslivia.com.br	7e1b719c
@@ -115713,7 +115708,7 @@ marcellinaincucina.com	05a9bb9e
 marcellise.com	2e2c1a57
 marcello-bergamo-australia.myshopify.com	a9af6443
 marcellusdrilling.com	05a9bb9e
-marcelpaa-shop.com	a7746365
+marcelpaa-shop.com	61e64875
 marcfisherfootwear.com	bbc58b40
 marcgebauer.com	a8234137
 march-llc.myshopify.com	a9af6443
@@ -117455,7 +117450,7 @@ megafortris.ae	05a9bb9e
 megafortrisusa.com	05a9bb9e
 megafurnishing.myshopify.com	a9af6443
 megafurniture.sg	a8234137
-megagrass.com	a7746365
+megagrass.com	61e64875
 megagreenhousekit.com	bb34c1bd
 megahomefurniture-uk.myshopify.com	a9af6443
 megalab.gr	bb34c1bd
@@ -146652,7 +146647,7 @@ silca.cc	e6c30c75
 silencergarage.com	bb34c1bd
 silencershop.com	1298de37
 silencersonline.com	bb34c1bd
-silentchic.com	a7746365
+silentchic.com	61e64875
 silentfury.myshopify.com	a9af6443
 silentijewelry.com	05a9bb9e
 silentmarsworkshop.com	bb34c1bd
@@ -146823,7 +146818,7 @@ simkits.com	bb34c1bd
 simlar2.co.uk	bb34c1bd
 simlecco.com.my	bb34c1bd
 simma.cl	05a9bb9e
-simmigioiellerie.com	a7746365
+simmigioiellerie.com	61e64875
 simmons.com	bbc58b40
 simmonsfinejewelry.com	bb34c1bd
 simmsfishing.com	a8234137
@@ -155089,7 +155084,7 @@ telecom4good.org	bb34c1bd
 telecomate.com	05a9bb9e
 telecominfraproject.com	d4328d3f
 telecu.net	05a9bb9e
-telefonika.com	a7746365
+telefonika.com	61e64875
 telegram-groups.com	a8c2390b
 telegrama-cultural.myshopify.com	a9af6443
 telegramme.myshopify.com	a9af6443
@@ -169117,7 +169112,7 @@ wildwings.com	be33a561
 wildwood-home-co.myshopify.com	a9af6443
 wildwoodglampingco.com	bb34c1bd
 wildwoodgolf.myshopify.com	a9af6443
-wildwoodguitars.com	a7746365
+wildwoodguitars.com	61e64875
 wildwoodhistoricalsociety.org	bb34c1bd
 wildwoodovens.com	bb34c1bd
 wildwoodrustics.com	bb34c1bd

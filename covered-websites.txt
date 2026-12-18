@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,406 sites, generated 2026-12-18.
+# Every website Bowmark covers: 167,402 sites, generated 2026-12-18.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -47830,7 +47830,6 @@ americanscreeningcorp.com	American Screening Corp	22
 americansodas.co.uk	American Soda	6
 americansongwriter.com	American Songwriter	10
 americanstandard-us.com	americanstandard-us.com	14
-americanstandard.ca	americanstandard.ca	14
 americanstandardair.com	American Standard Heating & Air Conditioning	1
 americanswhotellthetruth.org	Americanswhotellthetruth	4
 americanswing.com	American Swing Products	6
@@ -60118,7 +60117,7 @@ bunnys-bite.myshopify.com	Bunny's Bite	10
 bunnysbath.myshopify.com	Bunny's Bath	10
 bunsters.myshopify.com	Bunsters	10
 bunt-auf-bunt-artdesign.myshopify.com	Bunt auf Bunt - Art Design	10
-buntfleck-shop.de	Buntfleck	22
+buntfleck-shop.de	Buntfleck	8
 buntkorb.com	Mercalune	22
 bunty.co.za	Bunty	6
 bunzlmexico.mx	Bunzlmexico	4
@@ -60881,7 +60880,7 @@ cablepublishing.com	Cable Publishing – Our Authors are the best, Write On!	6
 cableraildirect.myshopify.com	CableRailDirect	10
 cableservices.co.uk	Cable Services	6
 cablesystems.co.uk	Cable Systems	6
-cabletimetech.com	CABLETIME	22
+cabletimetech.com	CABLETIME	8
 cabo-easy.myshopify.com	Where I Beach	10
 cabocoffee.myshopify.com	The Cabo Coffee Company	10
 cabocondovacations.com	CaboCondoVacations.com	6
@@ -63880,7 +63879,7 @@ cheapproductpackaging.com	Cheap Product Packaging	6
 cheapsleep.net	cheapsleep.net	16
 cheapsnowgear.com	Cheap Snow Gear	22
 cheapstairparts.com	Cheap Stair Parts	6
-cheapthrillsmoto.com	Cheap Thrills Motorsports	24
+cheapthrillsmoto.com	Cheap Thrills Motorsports	8
 cheaptrustedpharmacy.com	Cheaptrustedpharmacy	6
 chechia.co	Chechia	22
 chechos.co	CHECHOS MAYORISTAS	22
@@ -70807,7 +70806,6 @@ dealsera.pk	Deals Era	22
 dealsexpress.pk	Dealsexpress.pk	22
 dealsforcreators.myshopify.com	DealsForCreators	10
 dealshub123.myshopify.com	dealshub123	8
-dealstreetasia.com	dealstreetasia.com	25
 dealsworld.au	Deals World	6
 dealteora.co.il	דיל תאורה וחשמל	22
 dealus.com	DealUS	22
@@ -72568,7 +72566,7 @@ dirt-market.myshopify.com	DIRT market	10
 dirtbikemagazine.com	Dirtbikemagazine	4
 dirtbreed.com	Dirt Breed	6
 dirtcandynyc.myshopify.com	Dirt Candy	10
-dirtcheep.com	Dirt Cheep	22
+dirtcheep.com	Dirt Cheep	8
 dirtchild.myshopify.com	Dirt Child	10
 dirtdevil.com	dirtdevil.com	14
 dirtking.com	Dirt King	24
@@ -73909,7 +73907,7 @@ drbotanicals.myshopify.com	Dr Botanicals	10
 drboz.com	Drboz	4
 drbrandtskincare.com	drbrandtskincare.com	14
 drbrianscott.com	Neuropathy Relief™	6
-drbronner.com	Dr. Bronner's	24
+drbronner.com	Dr. Bronner's	10
 drbrownsbaby.com	Dr. Brown's	22
 drc-fly-shop.myshopify.com	Delaware River Club Online Fly Shop	10
 drc-showroom.myshopify.com	DRC Showroom	10
@@ -91563,7 +91561,7 @@ hesnz.nz	HES NZ Ltd HES NZ Ltd	6
 hespokestyle.com	He Spoke Style	6
 hess-pumice-products.myshopify.com	The Pumice Store	10
 hessen.sg	Hessen Woodcraft	6
-hest.com	HEST	24
+hest.com	HEST	8
 hestanculinary.com	Hestan Culinary	24
 hesteviden.dk	Hesteviden	4
 hestiacosmetics.com	Hestia Cosmetics	22
@@ -92664,7 +92662,7 @@ homatherapy.nl	Homatherapy	6
 hombacrafts.com	Homba Crafts	6
 homcare.myshopify.com	DreamCare - orthopädische Thermopur Gesundheitsmatratzen	10
 homdecfurniture.com	Homdec	6
-homducts.pk	Homducts	22
+homducts.pk	Homducts	8
 home-again-wilmington.myshopify.com	Home Again Wilmington	10
 home-and-garden-america.myshopify.com	The Happy Gardening Life	10
 home-and-garden-classics.myshopify.com	Sugah Cakes	10
@@ -95561,7 +95559,6 @@ infamous-us.myshopify.com	Infamous Swim US	10
 infamousjt.com	Infamous JT	6
 infamouspaintball.myshopify.com	Infamous Paintball	10
 infanti.cl	Infanti Chile	22
-infanti.com.pe	infanti.com.pe	14
 infantino.com	Infantino	22
 infanziababy.it	Infanziababy	4
 infection-controls.myshopify.com	GermBlast	8
@@ -95769,7 +95766,7 @@ inkalloy.com	inkalloy.com	1
 inkandtimberpens.com	INK & TIMBER PENS	6
 inkandtonerlocker.com	InkandTonerLocker.com	10
 inkartdesigns.com	Ink Art Designs	6
-inkarto.com	Inkarto	24
+inkarto.com	Inkarto	8
 inkawawa.myshopify.com	INKAWAWA	10
 inkbird.com	INKBIRD	22
 inkblood.studio	inkblood.studio	8
@@ -95949,7 +95946,7 @@ inscoder.com	InsCoder Limited	22
 inse-uk.myshopify.com	INSE DE	10
 inseasonjewelry.com	In Season Jewelry	22
 insectfreeindia.com	Insect free india	22
-insectlore.com	Insect Lore	22
+insectlore.com	Insect Lore	8
 insectshield.com	insectshield.com	14
 insectsinresin.com	Insects In Resin	6
 insektenliebe.com	Insektenliebe	4
@@ -96513,7 +96510,7 @@ ipifa.org	IPIFA – Desde 1983	6
 ipinfo.app	ipinfo.app	19
 ipinfo.io	IPinfo	1
 ipjudge.org	ipjudge.org	4
-iplanet.one	iPlanet APP Digital	22
+iplanet.one	iPlanet APP Digital	8
 iplantbased.ae	Welaza	22
 iplast.com.au	IPLAST Australasia	6
 iplay.com	Iplay	4
@@ -100062,7 +100059,7 @@ kah6cg-yk.myshopify.com	Wikif Shop	10
 kahikateafarm.co.nz	Kahikatea Farm Certified Organic Nursery and Permaculture Farm	6
 kahinikreative.com	Kahini Fashion	6
 kahlaporzellan.com	kahlaporzellan.com	1
-kahnservers.co.uk	KahnServers	22
+kahnservers.co.uk	KahnServers	8
 kahou-kyoto.myshopify.com	果朋オンラインストア	10
 kahulale-a.myshopify.com	Kahulaleʻa	10
 kahwe.fi	Kahwe	6
@@ -101264,7 +101261,6 @@ keyboard-hire.co.uk	FX Keyboard Hire London	6
 keyboardco.com	The Keyboard Company	6
 keycept.in	Keycept	22
 keychron.com	Keychron	24
-keychron.de	keychron.de	14
 keychron.jp	keychron.jp	14
 keycussion.myshopify.com	Keycussion	10
 keydesign.xyz	Keydesign	4
@@ -103236,7 +103232,7 @@ kushcapital.org	Buy Weed Online Kush Capital	6
 kushcargo.com	Kushcargo	4
 kushirobako.myshopify.com	ひがし北海道つぶ貝本舗	10
 kushkards.myshopify.com	KushKards	10
-kushqueen.shop	KQ Shop	22
+kushqueen.shop	KQ Shop	8
 kushstation.co	Kush Station	6
 kushte.co.uk	Kushte	4
 kusmitea.com	Kusmi Tea	24
@@ -107327,7 +107323,7 @@ lojareversa.com.br	Lojareversa	4
 lojarobotix.myshopify.com	Robotix	10
 lojasanguelatino.com.br	lojasanguelatino.com.br	8
 lojasante.com.br	lojasante.com.br	8
-lojascala.com.br	Loja Scala	22
+lojascala.com.br	Loja Scala	8
 lojasdufins.com.br	Lojas Dufins	22
 lojasemporio.com.br	lojasemporio.com.br	14
 lojaslivia.com.br	lojaslivia.com.br	17
@@ -110372,7 +110368,7 @@ marcellinaincucina.com	Marcellinaincucina	4
 marcellise.com	Marcellise	24
 marcello-bergamo-australia.myshopify.com	Marcello Bergamo	10
 marcellusdrilling.com	Marcellusdrilling	4
-marcelpaa-shop.com	Marcel Paa	22
+marcelpaa-shop.com	Marcel Paa	8
 marcfisherfootwear.com	Marc Fisher Footwear	22
 marcgebauer.com	Marc Gebauer	24
 march-llc.myshopify.com	March,llc	10
@@ -110990,7 +110986,7 @@ massanmetal.com	Massanmetal	4
 massanois.com	Massanois	6
 massanutten-merchandise.myshopify.com	Shop Massanutten	10
 massapothecary.com	Massapothecary	4
-massaudubon.org	massaudubon.org	13
+massaudubon.org	massaudubon.org	12
 masscakulashes.myshopify.com	Masscaku Eyelashes Store	10
 masseno.pl	Masseno	22
 masseria-pezze-galere-1859.myshopify.com	Masseria Pezze Galere	10
@@ -112114,7 +112110,7 @@ megafortris.ae	Megafortris	4
 megafortrisusa.com	Megafortrisusa	4
 megafurnishing.myshopify.com	MEGAFURNISHING	10
 megafurniture.sg	Megafurniture	24
-megagrass.com	MegaGrass	22
+megagrass.com	MegaGrass	8
 megagreenhousekit.com	Buy Greenhouses Online Buy Greenhouses at Mega Greenhouse Kits	6
 megahomefurniture-uk.myshopify.com	Mega Home Furniture	10
 megalab.gr	MEGALAB	6
@@ -141311,7 +141307,7 @@ silca.cc	silca.cc	16
 silencergarage.com	Silencer Garage	6
 silencershop.com	silencershop.com	13
 silencersonline.com	Silencers Online	6
-silentchic.com	silentchic.com	22
+silentchic.com	silentchic.com	8
 silentfury.myshopify.com	SILENT FURY	10
 silentijewelry.com	Silentijewelry	4
 silentmarsworkshop.com	Silentmars Workshop	6
@@ -141482,7 +141478,7 @@ simkits.com	SIMKITS	6
 simlar2.co.uk	Simlar 2 Wholesale cosmetics Ltd	6
 simlecco.com.my	Simlecco Sdn Bhd	6
 simma.cl	Simma	4
-simmigioiellerie.com	Simmi Gioiellerie	22
+simmigioiellerie.com	Simmi Gioiellerie	8
 simmons.com	Simmons	22
 simmonsfinejewelry.com	Simmons Fine Jewelry	6
 simmsfishing.com	Simms Fishing	24
@@ -149748,7 +149744,7 @@ telecom4good.org	Telecom4good.org	6
 telecomate.com	Telecomate	4
 telecominfraproject.com	telecominfraproject.com	10
 telecu.net	Telecu	4
-telefonika.com	Telefonika	22
+telefonika.com	Telefonika	8
 telegram-groups.com	telegram-groups.com	1
 telegrama-cultural.myshopify.com	Telegrama Cultural	10
 telegramme.myshopify.com	Telegramme	10
@@ -163776,7 +163772,7 @@ wildwings.com	Wild Wings	22
 wildwood-home-co.myshopify.com	S.W. Home	10
 wildwoodglampingco.com	Wildwood Glamping Co.	6
 wildwoodgolf.myshopify.com	wildwoodgolf	10
-wildwoodguitars.com	Wildwood Guitars	22
+wildwoodguitars.com	Wildwood Guitars	8
 wildwoodhistoricalsociety.org	Wildwood Historical Society	6
 wildwoodovens.com	Wildwood Ovens	6
 wildwoodrustics.com	Wildwood Rustics	6
