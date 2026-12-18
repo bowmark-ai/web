@@ -61861,7 +61861,7 @@ caranddog.myshopify.com	caranddog	8
 carandtruckremotes.com	CarandTruckRemotes	24
 carapellaandco.myshopify.com	Carapella & Co. Customs	10
 caratcrystals.ee	Carat Crystals	6
-carathunter.com	carathunter.com	5
+carathunter.com	carathunter.com	6
 caratlondon.com	CARAT London UK	24
 caratsutra.in	Carat Sutra India Pvt Ltd	22
 caratvogue.com	Carat Vogue	6
@@ -85140,7 +85140,7 @@ garzif.com	Garzif	4
 gas-bagno.gr	Gas & Bagno	6
 gasaudiopower.com	GAS Audio Power	6
 gasbarros-italian-wines-providence.myshopify.com	Gasbarro's Italian Wines	10
-gasbijoux.com	Gas Bijoux	24
+gasbijoux.com	Gas Bijoux	8
 gasbuddy.com	GasBuddy	1
 gasco.net.au	Heat Transfer & Combustion Products	6
 gasdank.com	Weed Delivery GasDank Toronto's Best Online Dispensary	6
@@ -94514,7 +94514,6 @@ idealelectricalmerch.myshopify.com	IDEAL Electrical Merch Store	10
 idealferoluc.ro	idealferoluc.ro	1
 idealista.com	idealista	1
 idealmoda.com	IDEALMODA	22
-idealworld.tv	idealworld.tv	14
 ideapaint-us.myshopify.com	IdeaPaint US	10
 idearanker.com	Idearanker.com	6
 ideasbygullahmed.myshopify.com	Ideas By Gul Ahmed	10
@@ -106953,6 +106952,7 @@ lizardevents.com	Lizard Events Ltd	6
 lizardtech.com	lizardtech.com	10
 lizcorke.com	Liz Corke Knits	6
 lizheidenreichwines.com	Liz Heidenreich Wines	6
+lizie.com.br	lizie.com.br	17
 liziheadwear.co.il	Lizi Headwear	6
 lizlieber.myshopify.com	Liz Lieber (@lizrosesings) - Merch Store	10
 lizlongley.myshopify.com	Liz Longley Merch	10
@@ -118608,7 +118608,7 @@ neha-food-drink.myshopify.com	Neha Food-Drink	10
 neha-furniture.myshopify.com	neha-furniture	10
 neherashop.myshopify.com	NEHERA	10
 nehir.com.tr	Nehir	22
-neibacshop.com	NEIBAC	22
+neibacshop.com	NEIBAC	8
 neidhal.com	neidhal.com	14
 neidnet.com.br	neidnet.com.br	10
 neighbor.org	Father Joes Villages	6
@@ -121945,7 +121945,7 @@ olive-nature-folklore.myshopify.com	Olive Nature Folklore	10
 olive-oak-company.myshopify.com	Olive & Oak Company	10
 oliveandevy.com	Olive & Evy	22
 oliveandjet.com	Olive & Jet	22
-oliveandjune.com	Olive and June	24
+oliveandjune.com	Olive and June	10
 oliveandlatte.myshopify.com	OliveandLatte	10
 oliveandoakmat.myshopify.com	oliveandoakmats	10
 oliveandpiper.com	Olive & Piper	9
@@ -125438,7 +125438,6 @@ pdhuniversity.com	PDH University	6
 pdiarm.myshopify.com	PDi Communication Systems, Inc.	10
 pdicone.com	Pdicone	4
 pdk-store.myshopify.com	PDK Store	10
-pdp.com	pdp.com	14
 pdpaolaefded.com	pdpaolaefded.com	10
 pdq-tools.myshopify.com	PDQ Tools	10
 pdqrbc-bc.myshopify.com	Deconstruction Junction	10
@@ -146477,6 +146476,7 @@ studentknight.de	Studentknight	4
 studentqr.com	studentqr.com	10
 students-golf.myshopify.com	Students Golf	10
 studia3d.com	Studia3d	4
+studiesmultiverse.com	studiesmultiverse.com	9
 studio-6a-salon-and-spa.myshopify.com	Studio 6a Boutique by Studio 6a	10
 studio-abachar.myshopify.com	Studio Abachar	10
 studio-ace.com	Studio-ace	4
