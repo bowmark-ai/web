@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 705c7ffe5c2109ab5857a84007223d7f14d6326da0569ea7edb78576ada3f3f6
+# Manifest version: b54e2aff59c6fa421c48bb97353353039e30388317d3752f545fea5a2bd0d947
 # 104 capabilities, 1203 providers, 7563 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -156155,7 +156155,9 @@ class Prv_ncl(Protocol):
     """
 
     async def listShips(self, /) -> list[Prv_ncl_nclShipLink_Out]:
-        """Lists every Norwegian Cruise Line ship on ncl.com with its slug and page URL."""
+        """Start here for ncl.com: lists every Norwegian Cruise Line ship on ncl.com with its slug
+        and page URL. Takes no arguments, so call it directly for a bare ncl.com request.
+        """
 
     async def getShip(self, slug: str, /) -> Prv_ncl_nclShip_Out:
         """Reads one ship's page: year built, guest capacity, length, crew, intro and featured
