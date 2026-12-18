@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 8318164b4f964ab541522a65b33d60264e3fee3d76ba34aac0f3f73bf94c30e1
-// 104 capabilities, 1203 providers, 7589 typed functions, 20 refused.
+// Manifest version: 705c7ffe5c2109ab5857a84007223d7f14d6326da0569ea7edb78576ada3f3f6
+// 104 capabilities, 1203 providers, 7591 typed functions, 20 refused.
 // 154,542 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 24,947 sites under bowmark.sites, 315,626 functions, sharing 3,167 interface(s).
 //
@@ -41935,6 +41935,21 @@ interface collegeboardSearchResult {
   coverage: ListCoverage; // How much of the college match list this answer is (`available` is College Board's own count); pass coverage.nextCursor back as after, with the same filters, for the next page; null at the end
 }
 
+interface collegeboardSatTestDate {
+  adminId: number;
+  title: string;
+  date: string; // YYYY-MM-DD
+  display: string | null;
+  startsAt: string; // ISO instant
+  finalRegistrationAt: string | null; // ISO instant, US deadline
+  internationalFinalRegistrationAt: string | null;
+  availableInternationally: boolean;
+}
+
+interface collegeboardSatDatesResult {
+  dates: collegeboardSatTestDate[];
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -41968,6 +41983,12 @@ interface ListCoverage {
      * academics, costs and campus blocks.
      */
     getCollege(args: {college: string}): Promise<collegeboardCollegeDetail>;
+
+    /**
+     * Upcoming SAT test dates from College Board's own dates feed: title, date and the final
+     * registration deadline (US and international).
+     */
+    listSatTestDates(): Promise<collegeboardSatDatesResult>;
   }
 }
 
@@ -70120,6 +70141,18 @@ interface GlassdoorEmployerReviews {
   url: string; // the page's own canonical Overview URL
 }
 
+interface GlassdoorCompany {
+  employerId: string; // Glassdoor's numeric employer id, the "-EI_IE<id>" URL segment
+  name: string;
+  rating: number | null; // overall rating out of 5; null when unrated
+  jobCount: number | null; // open jobs, rounded by the site
+  reviewCount: number | null; // rounded by the site (1.7K -> 1700)
+  salaryCount: number | null; // rounded by the site
+  overviewUrl: string;
+  reviewsUrl: string;
+  logoUrl: string | null;
+}
+
   /**
    * Glassdoor's employer review summary — overall rating, review count, best/worst rating scale
    * and the employer's own site, off its public Overview page's structured data. Takes an
@@ -70140,6 +70173,15 @@ interface GlassdoorEmployerReviews {
      * naming the extension when none is connected.
      */
     getEmployerReviews(query: string | number | {url?: string, employerId?: string | number, name?: string}): Promise<GlassdoorEmployerReviews | null>;
+
+    /**
+     * Finds employers by name on Glassdoor's own search and returns up to three matching
+     * companies, each with its employer id (the key every other company function takes), name,
+     * overall rating, and job, review and salary counts (rounded by the site, e.g. 1.7K becomes
+     * 1700), plus its Overview and Reviews URLs. Returns an empty list when nobody matches. Runs
+     * in a hosted headful browser, so a call takes about 20-40 seconds.
+     */
+    searchCompanies(query: string): Promise<GlassdoorCompany[]>;
   }
 }
 

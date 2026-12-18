@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,533 sites, generated 2026-12-18.
+# Every website Bowmark covers: 167,523 sites, generated 2026-12-18.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -46781,7 +46781,6 @@ alizuhome.myshopify.com	ALIZU FABRICA DE VIDRIO SOPLADO	10
 alizz-professional.myshopify.com	Alizz col	10
 aljam3.com	aljam3.com	7
 aljassimstore.com	Jassam Photography Materials	6
-aljawaher.online	aljawaher.online	14
 aljayyidgalleria.com	Al Jayyid	22
 aljuniedbrothers.myshopify.com	Aljunied Brothers	10
 alk2powerboats.myshopify.com	ALK 2 Powerboats	10
@@ -47650,7 +47649,6 @@ ambak.com	ambak.com	3
 ambarinfinitieboutique.myshopify.com	Ambar Infiniti eBoutique	10
 ambassadair.com	Ambassadair Travel	6
 ambassadors4u.co.za	Ambassadors4u	4
-ambela.com	ambela.com	1
 amber-autry.myshopify.com	Amber Autry	10
 amber-lawrence-music.myshopify.com	Amber Lawrence Music	10
 amber-photography-fine-art-prints.myshopify.com	Amber Photography Fine Art Prints	10
@@ -56134,7 +56132,7 @@ bikila.com	BIKILA	22
 bikinilicious.myshopify.com	Bikinilicious	10
 bikkembergs.com	Bikkembergs	22
 bikko.lt	bikko.lt	4
-bikmantech.com	BIKMAN TECH	22
+bikmantech.com	BIKMAN TECH	9
 bikyland.com	Bikyland	4
 bilaal-co.myshopify.com	Bilaal_co	10
 bilalcollectionstore.com	bilalcollectionstore	22
@@ -58151,7 +58149,6 @@ booknook.de	booknook.de	14
 booknook.store	Booknook.store	6
 booknookuk.com	The Book Nook	6
 bookoutlet.com	Book Outlet	22
-bookowlsbd.com	bookowlsbd.com	14
 bookpal.com	bookpal.com	4
 bookpinks.com	BookPinks	6
 bookplanetx.com	Curated Fiction, Children’s Books & Classics – Discover Thoughtful Reads	6
@@ -58196,6 +58193,7 @@ booksonline.co.nz	Hedley's Books Online	6
 booksparks.com	BookSparks	6
 booksplaza.in	Booksplaza	4
 bookspreader.com	BookSpreader	6
+booksprout.co	booksprout.co	25
 booksstore.pk	Books Store Pakistan	6
 bookstation.in	BookStation	22
 bookstore12.com	Bookstore 12	22
@@ -62093,7 +62091,6 @@ carinaschott.myshopify.com	carinaschott	10
 caringbahcraftcentre.myshopify.com	caringbahcraftcentre	10
 carinosanto.com	CARIÑO SANTO	22
 caris-collage-artist.myshopify.com	Caris Collage Artist	10
-carismacollections.com	carismacollections.com	16
 carismatix.it	Carismatix	22
 carista.com	carista.com	14
 caritas-of-austin.myshopify.com	Caritas of Austin Store	10
@@ -66258,7 +66255,7 @@ colleenhoover.com	Colleenhoover.com	10
 college-rifles-shop.myshopify.com	College Rifles Shop	10
 college-savers.myshopify.com	College Savers	10
 college-wall-art.myshopify.com	College Wall Art	10
-collegeboard.org	College Board — SAT, AP and BigFuture college, major, career and scholarship sea	3
+collegeboard.org	College Board — SAT, AP and BigFuture college, major, career and scholarship sea	4
 collegecareersconsulting.com	College Careers Consulting	6
 collegegrad.com	collegegrad.com	5
 collegepdf.com	CollegePDF	6
@@ -68933,7 +68930,6 @@ cthxpg-pc.myshopify.com	Army Heritage Center Foundation Museum Store	10
 cti-marketplace.myshopify.com	CTI Marketplace	10
 cti-surgivet.com	Chun Tara Industries	6
 ctidirect.co.uk	Gaming PC's Computer PC & Laptop Repairs Game Console Repairs Gadget Repairs	6
-ctl.net	ctl.net	14
 ctlconsulting.com	CTL Business Group	6
 ctmagazine.myshopify.com	Christianity Today	10
 ctmusicshop.com	Ctmusicshop	4
@@ -70796,7 +70792,6 @@ deadgirlclaws.myshopify.com	DeadGirlClaws	10
 deadgrooveband.myshopify.com	Dead Groove	10
 deadguyrocks.myshopify.com	Deadguy	10
 deadheadchemistusa.com	Deadhead Chemist USA	6
-deadishstudios.com	deadishstudios.com	14
 deadkingbread.myshopify.com	dead king bread	10
 deadlast.run	DEADLAST	22
 deadly-prey-gallery.myshopify.com	Deadly Prey Gallery	10
@@ -70957,6 +70952,7 @@ decenarios-cool.myshopify.com	Decenarios Cool	10
 decent-group.com	Qingdao Decent Group	4
 decentdesigns.myshopify.com	Decent Designs LLC	10
 decentespresso.com	decentespresso.com	18
+decentralization.ua	decentralization.ua	15
 decentsamples.com	Decentsamples	4
 decentthailand.com	Decent Thailand	6
 decenttowel.com	Decent Towels	6
@@ -84333,7 +84329,6 @@ furnishka.com	Furnishka	24
 furnishnsave.com	Furnish N Save	22
 furnitalia.com.ph	Furnitalia	6
 furnitica.myshopify.com	Furnitica	10
-furniturandmattresshub.com	furniturandmattresshub.com	14
 furniture-2go.com	furniture-2go.com	14
 furniture-inn-vi.myshopify.com	Furniture Inn Vi	10
 furniture-store-10.myshopify.com	Furniture Store	10
@@ -86610,6 +86605,7 @@ glamira.com.bh	glamira.com.bh	19
 glamira.com.br	glamira.com.br	18
 glamira.com.do	glamira.com.do	18
 glamira.com.ec	glamira.com.ec	18
+glamira.com.gt	glamira.com.gt	19
 glamira.com.kw	glamira.com.kw	18
 glamira.com.mt	glamira.com.mt	19
 glamira.com.my	glamira.com.my	19
@@ -86677,7 +86673,7 @@ glassaxes.myshopify.com	Glass Axes by Amy Voss - THE PRINTS	10
 glassblocksdirect.co.uk	glassblocksdirect.co.uk	18
 glassbottles.co.uk	Glass Bottles	6
 glasscolabs.com	Glassco	6
-glassdoor.com	Glassdoor	1
+glassdoor.com	Glassdoor	2
 glassesusa.com	GlassesUSA	2
 glassfitti.myshopify.com	Glassfitti	10
 glasshardware.com	Glasshardware	4
@@ -88649,7 +88645,6 @@ greggletron.myshopify.com	GREGGLETRON	10
 gregharp.myshopify.com	My Store	10
 gregmoto.be	Greg Moto	22
 gregnatale.com	Greg Natale	6
-gregnormancollection.com	gregnormancollection.com	14
 gregory.com.br	gregory.com.br	17
 gregoryjames.myshopify.com	Gregory James Wines	10
 gregorys-coffee.myshopify.com	Gregorys Coffee	10
@@ -90291,7 +90286,6 @@ harkla.co	Harkla	22
 harlan-global.com	Harlan-Global.com	8
 harlander-partner.eu	Harlander-partner	4
 harlem-cycle-gear.myshopify.com	Harlem Cycle Gear	10
-harlembling.com	harlembling.com	14
 harlemworldmagazine.com	Harlemworldmagazine	4
 harlequin-embroidery.co.uk	Harlequin Embroidery	6
 harlequin-hats.myshopify.com	Harlequin Hats	10
@@ -97088,7 +97082,6 @@ italiacompositi.com	Italia Compositi	6
 italiadeluxemakeup.com	Italia Deluxe Makeup	22
 italiakara.myshopify.com	ITALIAKARA	10
 italianartshop.co.za	The Italian Artshop	6
-italianbathrooms.it	italianbathrooms.it	14
 italianbrands.ba	Italianbrands	4
 italiancharms.co	Italian Charms	22
 italiancharms.de	italiancharms.de	14
@@ -117903,7 +117896,6 @@ namesakebrewingonline.myshopify.com	Namesake Brewing	10
 namesakehome.com	Namesake	22
 namesforgood.myshopify.com	Names For Good	10
 namesstarting.com	Namesstarting	4
-namestaj.rs	namestaj.rs	25
 namgbr.org	NAMGBR	6
 namgiangstone.com	Nam Giang Stone	6
 namhah.com	Namhah Tea – Premium Assam Tea Store in Guwahati Buy Online	6
@@ -123757,7 +123749,6 @@ outlawleather.com	Outlaw Leather	24
 outlaws.amsterdam	Outlaws Amsterdam	22
 outlet-pc.com	outlet-pc.com	14
 outlet-pc.es	outlet-pc.es	14
-outlet-pc.fr	outlet-pc.fr	14
 outlet-pc.pt	outlet-pc.pt	14
 outletbd.net	OutletBD Trusted Tech Center	6
 outletbenetton.com	Outlet Benetton	22
@@ -124174,6 +124165,7 @@ paddywax.com	Paddywax	22
 padekhealth.com	Padek Healthcare Pharmacy	6
 padekhealthng.com	Padek Health Pharmacy Nigeria	6
 padel-point.de	Padel-Point	22
+padelcanaveral.shop	padelcanaveral.shop	14
 padelkiwi.com	Padel Kiwi	22
 padellab.com.ar	padellab.com.ar	8
 padellovers.myshopify.com	PadelLovers	10
@@ -127373,7 +127365,6 @@ pitlaneparts.com	pitlaneparts.com	8
 pitomnik1.ru	Pitomnik1	4
 pitpit-b2b.myshopify.com	Pit&Pit B2B	10
 pitsco.com	Pitsco Education	22
-pitshirts.in	pitshirts.in	14
 pitstopusa.com	Pit Stop USA	22
 pitt-bull-secure.myshopify.com	Pitt Bull Secure	10
 pittarello.com	Pittarello	24
@@ -156907,7 +156898,6 @@ try-kaori.com	try-kaori.com	14
 try-on-it-ao90d2z2.myshopify.com	try-on-it	8
 try-ranger.com	try-ranger.com	3
 try-vaya.com	try-vaya.com	14
-tryaladdin.com	tryaladdin.com	14
 tryalma.com	Alma — US immigration legal services	2
 tryamie.com	tryamie.com	14
 tryanalisa.com	tryanalisa.com	37
@@ -158036,7 +158026,7 @@ umapharmatechmachinery.com	spare.umapharmatechmachinery.com	6
 umbalove.myshopify.com	UmbaLove	10
 umbertogiannini.com	Umberto Giannini	22
 umbertomiletto.net	Umbertomiletto	4
-umbra.com	Umbra	24
+umbra.com	Umbra	10
 umbrellaheaven.com	Umbrella Heaven	6
 umbrex.com	Umbrex	4
 umc-parts.de	UMC-Parts.de	10

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 8318164b4f964ab541522a65b33d60264e3fee3d76ba34aac0f3f73bf94c30e1
-// 7561 checked, 20 unchecked.
+// Manifest version: 705c7ffe5c2109ab5857a84007223d7f14d6326da0569ea7edb78576ada3f3f6
+// 7563 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "8318164b4f964ab541522a65b33d60264e3fee3d76ba34aac0f3f73bf94c30e1",
+  "version": "705c7ffe5c2109ab5857a84007223d7f14d6326da0569ea7edb78576ada3f3f6",
   "units": {
     "address_validation": {
       "defs": {
@@ -55632,12 +55632,14 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
-        ]
+        ],
+        "listSatTestDates": []
       },
       "digests": {
-        "suggestColleges": "720918a96de4ae3b",
-        "searchColleges": "53563d65516da39c",
-        "getCollege": "8176856f1a0975f7"
+        "suggestColleges": "f65e8ed06c078910",
+        "searchColleges": "256d658004d8ec76",
+        "getCollege": "bc3591e79e3fe82a",
+        "listSatTestDates": "bf6bf4f01133ffdb"
       }
     },
     "providers.compass_living": {
@@ -98761,10 +98763,20 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "searchCompanies": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "getEmployerReviews": "a5d7c22c231b672d"
+        "getEmployerReviews": "dd0b878951afab80",
+        "searchCompanies": "faaddba0c5372629"
       }
     },
     "providers.glassesusa": {

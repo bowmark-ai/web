@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 8318164b4f964ab541522a65b33d60264e3fee3d76ba34aac0f3f73bf94c30e1
-# 104 capabilities, 1203 providers, 7561 typed functions, 20 refused.
+# Manifest version: 705c7ffe5c2109ab5857a84007223d7f14d6326da0569ea7edb78576ada3f3f6
+# 104 capabilities, 1203 providers, 7563 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -27026,6 +27026,19 @@ class Prv_collegeboard_collegeboardCollegeDetail_Out_netPriceByIncome_Out(TypedD
     from75To110K: float | None
     above110K: float | None
 
+class Prv_collegeboard_collegeboardSatDatesResult_Out(TypedDict):
+    dates: list[Prv_collegeboard_collegeboardSatTestDate_Out]
+
+class Prv_collegeboard_collegeboardSatTestDate_Out(TypedDict):
+    adminId: float
+    title: str
+    date: str
+    display: str | None
+    startsAt: str
+    finalRegistrationAt: str | None
+    internationalFinalRegistrationAt: str | None
+    availableInternationally: bool
+
 class Prv_compass_living_CommunityWithForms_Out(TypedDict):
     name: str
     url: str
@@ -45893,6 +45906,17 @@ class Prv_glassdoor_GlassdoorEmployerReviews_Out(TypedDict):
     bestRating: float
     worstRating: float
     url: str
+
+class Prv_glassdoor_GlassdoorCompany_Out(TypedDict):
+    employerId: str
+    name: str
+    rating: float | None
+    jobCount: float | None
+    reviewCount: float | None
+    salaryCount: float | None
+    overviewUrl: str
+    reviewsUrl: str
+    logoUrl: str | None
 
 class Prv_glassesusa_GlassesusaSearchResult_Out(TypedDict):
     url: str
@@ -133870,6 +133894,11 @@ class Prv_collegeboard(Protocol):
         academics, costs and campus blocks.
         """
 
+    async def listSatTestDates(self, /) -> Prv_collegeboard_collegeboardSatDatesResult_Out:
+        """Upcoming SAT test dates from College Board's own dates feed: title, date and the final
+        registration deadline (US and international).
+        """
+
 class Prv_compass_living(Protocol):
     """Discover senior living communities and their contact-form fields."""
 
@@ -143035,6 +143064,14 @@ class Prv_glassdoor(Protocol):
         the search page itself isn't recognizable (a sign-in wall, a challenge). Reaches
         glassdoor.com through the CALLER's own browser (the Bowmark Buddy extension), on a tab
         matching the URL's own host, and throws naming the extension when none is connected.
+        """
+
+    async def searchCompanies(self, query: str, /) -> list[Prv_glassdoor_GlassdoorCompany_Out]:
+        """Finds employers by name on Glassdoor's own search and returns up to three matching
+        companies, each with its employer id (the key every other company function takes), name,
+        overall rating, and job, review and salary counts (rounded by the site, e.g. 1.7K
+        becomes 1700), plus its Overview and Reviews URLs. Returns an empty list when nobody
+        matches. Runs in a hosted headful browser, so a call takes about 20-40 seconds.
         """
 
 class Prv_glassesusa(Protocol):

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,533 sites, generated 2026-12-18.
+# Every website Bowmark covers and the functions it has: 167,523 sites, generated 2026-12-18.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 001840a4 consultar_por_sku#f11f373a consultar_variaciones_de_producto#a1e29783
@@ -501,7 +501,6 @@
 = 2a3759db panda_action_add_folder_videos_to_playlist#83aa33dc panda_action_add_folder_videos_to_tutor#a985832d panda_action_apply_profile_to_folder#c4e0a9c4 panda_action_apply_video_config_to_folder#f796298b panda_action_configure_folder_profile#81550a18 panda_action_create_folder_path#deebef71 panda_action_create_playlist_from_folder#e8e8a22d panda_action_create_tutor_from_folder#438a5965 panda_action_delete_folder_videos#466288f9 panda_action_dub_folder_videos#48d14e41 panda_action_duplicate_folder_videos#6e86c890 panda_action_enable_ai_package_for_folder#8744b642 panda_action_folder_ai_status#f2698fb7 panda_action_generate_shorts_from_folder#dc2e1537 panda_action_generate_subtitles_for_folder#faf39468 panda_action_move_videos_by_folder#3efe7387 panda_action_reencode_folder_videos#4cb50d93 panda_action_remove_subtitle_language_from_folder#92ed43d5 panda_action_rename_folder#5240595a panda_action_set_custom_field_for_folder#c70ecd1f panda_action_set_default_subtitle_for_folder#3f38c279 panda_action_set_folder_player_control#e2de3dbe panda_action_set_folder_videos_offline#6d0aa7c2 panda_add_cta#33022141 panda_add_end_thumbnail#635b38bb panda_add_pause_thumbnail#635b38bb panda_add_thumbnail#5d5cdb13 panda_add_tutor_videos#790eef64 panda_add_videos_to_funnel#f35a6541 panda_add_videos_to_playlist#c5a9bc7f panda_apply_profile_to_videos#93fc508e panda_cancel_partial_deletion#4b314130 panda_check_download_status#88958a1f panda_confirm_ai_ebook_pdf#ea5940d6 panda_confirm_tutor_file_upload#be9d5e56 panda_create_ai_assistant#fe04cf49 panda_create_ai_dubbing#ae894846 panda_create_ai_resource#6efdfa69 panda_create_comparison#dd1addfe panda_create_custom_field#b295e1bb panda_create_folder#6ce2fbf6 panda_create_folder_refer#eb29430f panda_create_funnel#b357615b panda_create_live#fd64cebc panda_create_playlist#c0692132 panda_create_profile#dd02e87b panda_create_refer#95b6d51f panda_create_stream_key#5cd90c29 panda_create_user#20442751 panda_create_watermark_group#cb8a7ffd panda_delete_ai_assistant#52cdd052 panda_delete_ai_resource#eef434cc panda_delete_ai_workflow#e8983702 panda_delete_comparisons#a475da4f panda_delete_cta#b6b1ad06 panda_delete_dubbing_audio#a4a4c56e panda_delete_folder#11a17d94 panda_delete_folder_refer#81d26ac4 panda_delete_funnel#9372bf30 panda_delete_lives#aa77ee32 panda_delete_playlist#4605432a panda_delete_profile#fc891e6e panda_delete_refer#c348626d panda_delete_short#d27981ea panda_delete_subaccount#fb7a1b2a panda_delete_subtitle#3afa68d9 panda_delete_thumbnail#213a6f06 panda_delete_tutor_file#7f0ebc7f panda_delete_user#79c0ed9d panda_delete_videos#3ee38737 panda_delete_watermark_group#6408ba65 panda_disable_auto_recharge#99a82ecf panda_disable_watermark#99a82ecf panda_download_subtitle#e1da9739 panda_duplicate_profile#170b42ad panda_duplicate_video#203a2c48 panda_enable_auto_recharge#60763851 panda_enable_watermark#99a82ecf panda_encrypt_videos#ea626368 panda_finish_comparison#c0e5e0ff panda_finish_live#466196bb panda_generate_ai_resource#3f1dde0e panda_generate_ai_subtitles#20ea0507 panda_generate_tutor_file_upload_url#9d85991e panda_get_account_analytics#57725ae7 panda_get_ai_assistant#52cdd052 panda_get_ai_assistant_purchase_overview#0a1791de panda_get_ai_ebook_images#723f3887 panda_get_ai_ebook_upload_url#b2830743 panda_get_ai_resource_content#3a410c80 panda_get_ai_workflows#0a1791de panda_get_auto_recharge_settings#99a82ecf panda_get_bandwidth_analytics#2791c6cc panda_get_best_times#f9db8cb0 panda_get_best_times_by_videos#4e1f1f86 panda_get_business_rules#25ba1433 panda_get_credits_balance#99a82ecf panda_get_credits_history#57725ae7 panda_get_custom_fields#0a1791de panda_get_exclusive_playback#99a82ecf panda_get_folder#ae11294e panda_get_funnel#9372bf30 panda_get_hls_encryption_batches#39635de4 panda_get_library_qualities#99a82ecf panda_get_live#466196bb panda_get_live_viewers#466196bb panda_get_new_uploads_encryption#99a82ecf panda_get_plan_usage#99a82ecf panda_get_player_config#99a82ecf panda_get_playlist#4605432a panda_get_playlist_videos#4605432a panda_get_profile#ec15928b panda_get_ranking_analytics#57725ae7 panda_get_realtime_analytics#99a82ecf panda_get_referrals_summary#99a82ecf panda_get_retention_analytics#e32d5e80 panda_get_subscription#99a82ecf panda_get_subtitle_by_language#641153c7 panda_get_subtitles#0a1791de panda_get_thumbnails#0a1791de panda_get_unwatched_videos#e579d2e6 panda_get_video#0a1791de panda_get_video_analytics#b28ce007 panda_get_video_player_config#0a1791de panda_get_videos_ai_resources#289eef76 panda_get_videos_count#99a82ecf panda_get_videos_status#289eef76 panda_get_viewers_by_videos#fc51dadc panda_get_watermark_group#6408ba65 panda_get_watermark_status#99a82ecf panda_help_get_article#4e2364f4 panda_help_search#de151a5a panda_import_video_for_shorts#1a95d92a panda_list_ai_assistants#f4ef16e1 panda_list_ai_works#98920bdb panda_list_comparisons#99a82ecf panda_list_folder_refer#c0a606c4 panda_list_folder_refer_inherited#19b4e56a panda_list_folders#78cf337e panda_list_funnels#99a82ecf panda_list_hls_encrypted_videos#02912586 panda_list_invoices#99a82ecf panda_list_lives#9db338fe panda_list_notices#e6db9cce panda_list_partial_deletions#8d2fd187 panda_list_plans#aa94b714 panda_list_playlists#99a82ecf panda_list_profiles#99a82ecf panda_list_refer#b60d5db1 panda_list_refer_all#b60d5db1 panda_list_short_segments#d27981ea panda_list_shorts#2c97287a panda_list_stream_keys#99a82ecf panda_list_subaccounts#99a82ecf panda_list_users#99a82ecf panda_list_videos#8870ecd8 panda_list_watermark_groups#f4ef16e1 panda_manage_drm_group_items#dd4b34ab panda_move_videos#d0cf24d5 panda_reencode_video#3a540959 panda_regenerate_ai_resource#06a80e0e panda_regenerate_live#466196bb panda_remove_tutor_video#36f0b8e2 panda_remove_video_from_playlist#0fc9d9f9 panda_remove_videos_from_funnel#6d89fa2c panda_request_download#21c957fd panda_request_partial_deletion#4b314130 panda_restore_profile#38dedf23 panda_save_segment_to_library#ca960b1d panda_set_ai_resource_download#36d9bcdb panda_set_block_none_refer#8774546d panda_set_default_profile#ef526202 panda_set_exclusive_playback#b0a2dfa9 panda_set_new_uploads_encryption#c93e339a panda_set_refer_status#d712c00c panda_set_video_offline#a20cda95 panda_start_comparison#a23cf7e3 panda_transfer_credits#b553da95 panda_update_ai_assistant#557a01ef panda_update_ai_assistant_chat_visibility#63f77bb2 panda_update_ai_assistant_video_bindings#dd162467 panda_update_ai_resource#66add415 panda_update_auto_recharge#6284e348 panda_update_cta#11e49d38 panda_update_folder#f5b91d5e panda_update_folder_refer#b7cd844b panda_update_funnel#5e0d3a76 panda_update_library_qualities#1397ffea panda_update_notice_status#e2be11e2 panda_update_player_config#bbd6b7be panda_update_playlist#4e9055e7 panda_update_profile#8874be79 panda_update_sign_language_display#ad10f5ae panda_update_subaccount#b3506aa8 panda_update_subtitle_visibility#0d73e1cf panda_update_user#8414bd84 panda_update_video#8b76944d panda_update_video_config#8b40bd76 panda_update_watermark_group#dc8297eb panda_upload_video_from_url#fa10d098
 = 2a88d60c confirm_booking#6b19923d continue_booking_call#a509c1b4 get_compliance_scan_status#cfb0ec66 list_pages#4dc77439 read_page#668a868b send_compliance_scan_report#b4a88c56 start_booking_call#dae9765b start_compliance_scan#5c122a4d
 = 2a908dc8 getBriefing getBureau getCountry getOfficial getPressRelease getReport getTravelAdvisory getVisaInformation listBriefings listBureaus listCountries listOfficials listPressReleases listReports listTravelAdvisories searchPressReleases
-= 2aa570f2 getCollege searchColleges suggestColleges
 = 2abf6cec build_page#19163d5d create_folder#352ec72e create_form#ff8c5223 create_page#3a6a3b26 create_pdf_qr#920572bf create_qr_code#5c22c24a create_qr_codes_bulk#f89b35b3 create_short_link#e2f3f190 delete_folder#f1484aee delete_page#dbbfdfba delete_qr_code#7513d2ce delete_short_link#6756c541 download_qr#7513d2ce get_analytics#dfdbae27 get_form#e12047f3 get_form_responses#78e484c8 get_page#dbbfdfba get_qr_activity#1ee8391c get_qr_code#7513d2ce get_short_link#6756c541 get_short_link_activity#713df413 list_block_types#a6449078 list_folders#1d92dd45 list_forms#4fb741f6 list_pages#1d92dd45 list_qr_codes#732c1545 list_short_links#248ea4ac list_tags#1d92dd45 list_templates#1d92dd45 list_workspaces#a6449078 set_workspace#85d3664f update_folder#33e1d5f5 update_form#b4358b2b update_page#78749b40 update_qr_code#fda6832d update_short_link#4a65eb55
 = 2abfbf1f getActivePromo searchProducts
 = 2adcb596 check_badge#a562f0cd fetch#eb2536e9 get_launch_stats#a6449078 list_categories#a6449078 list_products#35127e96 my_listings#80caaa0f search#e8144f6f submit_product#ea1294c6 update_listing#3dea181d upgrade_listing#a562f0cd
@@ -720,7 +719,6 @@
 = 3ced7aca create_booking#2e207458 find_available_dates#48d85f9c find_filter_options#121cf393 find_hot_offers#247a14d7 find_hotels#3ccbf0b4 find_new_year_offers#4aa69022 find_promo_offers#62d446af find_regions#61c0614c find_treatment_profiles#3f0db7f9 get_my_orders#4c67ab12 get_payment_link#20f2d684 get_prices_availability#764e1f21 get_reviews#5557dd77 get_sanatorium#6b717b54 get_site_docs#aa7f31c0 prepare_booking#c8286447 prepare_certificate_link#94c81ad2 search_sanatoriums#8834c404
 = 3d2b463a getRugVariant getTearsheetUrl searchRugs
 = 3d3feaf3 about_carwhere#a6449078 buy_used_car_report#17de8ee1 buy_vin_report#a69cdb69 check_recalls#80e27dae decode_vin#208cd47a get_pricing#926cc189 validate_vin_check_digit#6ad5a43f
-= 3d50c731 getEmployerReviews
 = 3d518d5c check_boleto#56ba2d57 check_pix_qrcode#56ba2d57 create_billing#d3b7cb09 create_boleto#0b172577 create_pix_qrcode#94d97a33 create_transfer#3b8a0f79 create_withdraw#7f56e44f get_store#5966bae8 list_billings#5966bae8 list_transactions#5966bae8 list_transfers#5966bae8 simulate_pix_payment#56ba2d57
 = 3d6fb762 find_in_transcript#d33e0156 find_in_videos#a30bf056 get_account_status#a6449078 get_spoken_context#89198639 get_transcript_section#f8bab718 get_transcripts_batch#6290c987 get_video_comments#4716c8cf get_video_details#e5efb406 get_youtube_transcript#01c3cec2 latest_from_channels#344e8468 list_channel_videos#95658e34 rank_channels_by_topic#3fe7c855 rank_videos_by_topic#d53a404c search_spoken_words#b3377ee3 search_youtube_videos#d742bcf2 spoken_mentions_over_time#2b57e3c7
 = 3d789541 calculate_birth_chart#35a3f499 calculate_synastry#92a9190f find_big_three#35a3f499 search_birth_city#a03a1a56
@@ -2181,6 +2179,7 @@
 = b6f0be59 catalog_lookup#41fde306 get_price#594adfb8 get_product#946e590d search_products#4fbeac5b view_images#9b475134
 = b6f79f7a getCartLink search
 = b6f9b258 get-allowance#1114de7d get-chain-by-id#e06d111d get-chain-by-name#669cfa59 get-chains#46e6e8c2 get-connections#b68c2cd8 get-earn-chains#5966bae8 get-earn-portfolio#d078d314 get-earn-protocols#5966bae8 get-earn-vault#e6a15bc4 get-earn-vaults#ebfeefdd get-gas-prices#5966bae8 get-gas-suggestion#a6bdeae7 get-native-token-balance#ad517bce get-quote#482c0379 get-quote-with-calls#3bd03b57 get-routes#2d3a0219 get-status#fc6e7c16 get-step-transaction#b87f91df get-token#c509aaa1 get-token-balance#86c004dc get-token-balances#a5fe5e28 get-tokens#e6f541f1 get-tools#d85a5437 health-check#5966bae8 test-api-key#5966bae8
+= b7075184 getCollege listSatTestDates searchColleges suggestColleges
 = b7181382 getQuestion listSites searchQuestions
 = b7195bf7 account_balance#d9873742 batch_geocode#46550b30 batch_reverse_geocode#569b0b92 distance#42794e05 geocode#8f339a8b nearest_location#49dc7999 reverse_geocode#753d1e39 route#d7788f86
 = b71c9250 export-c4plantuml#c68e4735 export-mermaid#c68e4735 export-plantuml#c68e4735 inspect#43df940b parse#43df940b validate#43df940b
@@ -2346,6 +2345,7 @@
 = c46bb95c create_share_folder#4f73f105 get_usage_guide#daea6ffc
 = c48d8e27 game_trends#8b182fd6 list_games#4753c980 player_stats#b41c4112 predict_game#25a08552
 = c4963778 get_package_schema#daea6ffc get_publishing_standard#daea6ffc list_categories#e5c04c3d validate_package#8ac7c8be
+= c4f1b2d8 getEmployerReviews searchCompanies
 = c517c8bf checkPoolSiteFeasibility listPoolDesigns
 = c54a2285 fetch_page#f8d253a7 get_dorm#bdbae457 get_post#9f91d6d2 list_places#c4a2f568 list_sitemap_urls#a1f2dabb search_dorms#f32cd319 search_posts#36277b32 site_info#99a82ecf
 = c54ce3ba getEntry searchEntries
@@ -49795,7 +49795,6 @@ alizuhome.myshopify.com	a9af6443
 alizz-professional.myshopify.com	a9af6443
 aljam3.com	8891ba18
 aljassimstore.com	bb34c1bd
-aljawaher.online	4479a458
 aljayyidgalleria.com	61e64875
 aljuniedbrothers.myshopify.com	a9af6443
 alk2powerboats.myshopify.com	a9af6443
@@ -50664,7 +50663,6 @@ ambak.com	8081f1d2
 ambarinfinitieboutique.myshopify.com	a9af6443
 ambassadair.com	bb34c1bd
 ambassadors4u.co.za	05a9bb9e
-ambela.com	4479a458
 amber-autry.myshopify.com	a9af6443
 amber-lawrence-music.myshopify.com	a9af6443
 amber-photography-fine-art-prints.myshopify.com	a9af6443
@@ -61165,7 +61163,6 @@ booknook.de	4479a458
 booknook.store	bb34c1bd
 booknookuk.com	bb34c1bd
 bookoutlet.com	fc552df4
-bookowlsbd.com	4479a458
 bookpal.com	f6176ec5
 bookpinks.com	bb34c1bd
 bookplanetx.com	bb34c1bd
@@ -61210,6 +61207,7 @@ booksonline.co.nz	bb34c1bd
 booksparks.com	bb34c1bd
 booksplaza.in	05a9bb9e
 bookspreader.com	bb34c1bd
+booksprout.co	da39a3ee
 booksstore.pk	bb34c1bd
 bookstation.in	61e64875
 bookstore12.com	fc552df4
@@ -65107,7 +65105,6 @@ carinaschott.myshopify.com	a9af6443
 caringbahcraftcentre.myshopify.com	a9af6443
 carinosanto.com	61e64875
 caris-collage-artist.myshopify.com	a9af6443
-carismacollections.com	37007769
 carismatix.it	fc552df4
 carista.com	4479a458
 caritas-of-austin.myshopify.com	a9af6443
@@ -69272,7 +69269,7 @@ colleenhoover.com	a9af6443
 college-rifles-shop.myshopify.com	a9af6443
 college-savers.myshopify.com	a9af6443
 college-wall-art.myshopify.com	a9af6443
-collegeboard.org	2aa570f2
+collegeboard.org	b7075184
 collegecareersconsulting.com	bb34c1bd
 collegegrad.com	da39a3ee
 collegepdf.com	bb34c1bd
@@ -71947,7 +71944,6 @@ cthxpg-pc.myshopify.com	a9af6443
 cti-marketplace.myshopify.com	a9af6443
 cti-surgivet.com	bb34c1bd
 ctidirect.co.uk	bb34c1bd
-ctl.net	4479a458
 ctlconsulting.com	bb34c1bd
 ctmagazine.myshopify.com	a9af6443
 ctmusicshop.com	05a9bb9e
@@ -73810,7 +73806,6 @@ deadgirlclaws.myshopify.com	a9af6443
 deadgrooveband.myshopify.com	a9af6443
 deadguyrocks.myshopify.com	a9af6443
 deadheadchemistusa.com	bb34c1bd
-deadishstudios.com	da39a3ee
 deadkingbread.myshopify.com	a9af6443
 deadlast.run	61e64875
 deadly-prey-gallery.myshopify.com	a9af6443
@@ -73971,6 +73966,7 @@ decenarios-cool.myshopify.com	a9af6443
 decent-group.com	05a9bb9e
 decentdesigns.myshopify.com	a9af6443
 decentespresso.com	e46a7462
+decentralization.ua	da39a3ee
 decentsamples.com	05a9bb9e
 decentthailand.com	bb34c1bd
 decenttowel.com	bb34c1bd
@@ -87347,7 +87343,6 @@ furnishka.com	e7b8b954
 furnishnsave.com	fc552df4
 furnitalia.com.ph	bb34c1bd
 furnitica.myshopify.com	a9af6443
-furniturandmattresshub.com	4479a458
 furniture-2go.com	4479a458
 furniture-inn-vi.myshopify.com	a9af6443
 furniture-store-10.myshopify.com	a9af6443
@@ -89624,6 +89619,7 @@ glamira.com.bh	da39a3ee
 glamira.com.br	da39a3ee
 glamira.com.do	da39a3ee
 glamira.com.ec	da39a3ee
+glamira.com.gt	da39a3ee
 glamira.com.kw	da39a3ee
 glamira.com.mt	da39a3ee
 glamira.com.my	da39a3ee
@@ -89691,7 +89687,7 @@ glassaxes.myshopify.com	a9af6443
 glassblocksdirect.co.uk	da39a3ee
 glassbottles.co.uk	bb34c1bd
 glasscolabs.com	bb34c1bd
-glassdoor.com	3d50c731
+glassdoor.com	c4f1b2d8
 glassesusa.com	8346a363
 glassfitti.myshopify.com	a9af6443
 glasshardware.com	05a9bb9e
@@ -91663,7 +91659,6 @@ greggletron.myshopify.com	a9af6443
 gregharp.myshopify.com	a9af6443
 gregmoto.be	a7746365
 gregnatale.com	bb34c1bd
-gregnormancollection.com	4479a458
 gregory.com.br	f3d439c4
 gregoryjames.myshopify.com	a9af6443
 gregorys-coffee.myshopify.com	a9af6443
@@ -93305,7 +93300,6 @@ harkla.co	61e64875
 harlan-global.com	61e64875
 harlander-partner.eu	05a9bb9e
 harlem-cycle-gear.myshopify.com	a9af6443
-harlembling.com	4479a458
 harlemworldmagazine.com	05a9bb9e
 harlequin-embroidery.co.uk	bb34c1bd
 harlequin-hats.myshopify.com	a9af6443
@@ -100102,7 +100096,6 @@ italiacompositi.com	bb34c1bd
 italiadeluxemakeup.com	61e64875
 italiakara.myshopify.com	a9af6443
 italianartshop.co.za	bb34c1bd
-italianbathrooms.it	4479a458
 italianbrands.ba	05a9bb9e
 italiancharms.co	a7746365
 italiancharms.de	da39a3ee
@@ -120917,7 +120910,6 @@ namesakebrewingonline.myshopify.com	a9af6443
 namesakehome.com	a7746365
 namesforgood.myshopify.com	a9af6443
 namesstarting.com	05a9bb9e
-namestaj.rs	da39a3ee
 namgbr.org	bb34c1bd
 namgiangstone.com	bb34c1bd
 namhah.com	bb34c1bd
@@ -126771,7 +126763,6 @@ outlawleather.com	fc552df4
 outlaws.amsterdam	61e64875
 outlet-pc.com	4479a458
 outlet-pc.es	4479a458
-outlet-pc.fr	4479a458
 outlet-pc.pt	4479a458
 outletbd.net	bb34c1bd
 outletbenetton.com	a7746365
@@ -127188,6 +127179,7 @@ paddywax.com	61e64875
 padekhealth.com	bb34c1bd
 padekhealthng.com	bb34c1bd
 padel-point.de	a7746365
+padelcanaveral.shop	4479a458
 padelkiwi.com	a7746365
 padellab.com.ar	da39a3ee
 padellovers.myshopify.com	a9af6443
@@ -130387,7 +130379,6 @@ pitlaneparts.com	61e64875
 pitomnik1.ru	05a9bb9e
 pitpit-b2b.myshopify.com	a9af6443
 pitsco.com	a7746365
-pitshirts.in	4479a458
 pitstopusa.com	a7746365
 pitt-bull-secure.myshopify.com	a9af6443
 pittarello.com	b1550f0a
@@ -159921,7 +159912,6 @@ try-kaori.com	4479a458
 try-on-it-ao90d2z2.myshopify.com	61e64875
 try-ranger.com	da39a3ee
 try-vaya.com	da39a3ee
-tryaladdin.com	da39a3ee
 tryalma.com	2261249e
 tryamie.com	da39a3ee
 tryanalisa.com	abdbb75d
@@ -161050,7 +161040,7 @@ umapharmatechmachinery.com	bb34c1bd
 umbalove.myshopify.com	a9af6443
 umbertogiannini.com	a7746365
 umbertomiletto.net	05a9bb9e
-umbra.com	134ddf07
+umbra.com	a9af6443
 umbrellaheaven.com	bb34c1bd
 umbrex.com	05a9bb9e
 umc-parts.de	a9af6443
