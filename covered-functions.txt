@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,196 sites, generated 2026-12-18.
+# Every website Bowmark covers and the functions it has: 167,195 sites, generated 2026-12-18.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -52788,7 +52788,7 @@ altn.com	97e5c747
 altocalcados.com.br	bbc58b40
 altoe.co.uk	bbc58b40
 altogether-patchwork.myshopify.com	a9af6443
-altolab-usa.com	be33a561
+altolab-usa.com	61e64875
 altom.pl	cdc0b27e
 altomontes-italian-markets.myshopify.com	a9af6443
 altomusic.com	d7519585
@@ -90036,7 +90036,6 @@ galeriemontorgueil.com	05a9bb9e
 galerienoelguyomarch.com	05a9bb9e
 galerieprints.com	bb34c1bd
 galescents.com	bb34c1bd
-galffis.com	357f4ac8
 galga-studio.myshopify.com	61e64875
 galgarb.pk	bbc58b40
 galia.com	bb34c1bd
@@ -127074,7 +127073,7 @@ okinawa-kenko.myshopify.com	a9af6443
 okippa-accessories-store.myshopify.com	a9af6443
 okiru.myshopify.com	a9af6443
 okkowebshop.myshopify.com	a9af6443
-oklahomajoes.com	be33a561
+oklahomajoes.com	61e64875
 oklahomamusicco.com	a8234137
 oklamerica.myshopify.com	a9af6443
 okmdetectors.com	be33a561
@@ -134303,6 +134302,7 @@ pressed.com	0a360850
 pressedtinpanels.com	bb34c1bd
 pressenterprise.com	f9c082bb
 pressfire.com	d4328d3f
+pressfire.games	da39a3ee
 presslayouts.com	05a9bb9e
 pressoncreations.myshopify.com	a9af6443
 pressplayid.com	97e5c747
@@ -147208,6 +147208,7 @@ skatemate.com	bb34c1bd
 skateparkoftampa.com	a8234137
 skates.co.uk	97e5c747
 skates.guru	bb34c1bd
+skates.ro	da39a3ee
 skateshop.com	a9af6443
 skatesusa.com	bbc58b40
 skatewarehouse.co.uk	e6c30c75
@@ -151018,7 +151019,6 @@ stevealbum.myshopify.com	a9af6443
 stevefarrar.myshopify.com	a9af6443
 stevegjones.myshopify.com	a9af6443
 stevemadden-eu.myshopify.com	a9af6443
-stevemadden.ca	3b82805f
 stevemadden.cl	e6c30c75
 stevemadden.co.il	97e5c747
 stevemadden.co.uk	97e5c747
@@ -152683,7 +152683,6 @@ supplychainceo.com	bb34c1bd
 supplyderma.com	05a9bb9e
 supplyshop.co.za	bbc58b40
 supplysix.com	bbc58b40
-supplystop.com	3b82805f
 supplytie.com	bbc58b40
 support-5175509.myshopify.com	a9af6443
 support-862.myshopify.com	a9af6443
@@ -153974,7 +153973,7 @@ tandonproductions.com	bb34c1bd
 tandooriculture.com.sg	bb34c1bd
 tandoorijunctionindianrestaurant.com.au	bb34c1bd
 tandoriowatch.com	bbc58b40
-tandwinkel.nl	be33a561
+tandwinkel.nl	61e64875
 tandyleather.ca	a8234137
 tandyleather.com	d7519585
 tandyleather.eu	97e5c747
@@ -170237,7 +170236,7 @@ wundermix.de	a8234137
 wunders.co.za	bb34c1bd
 wunderwelt.jp	bbc58b40
 wunderwunsch.de	bbc58b40
-wunderwurld.com	be33a561
+wunderwurld.com	61e64875
 wunschgutschein.de	bbc58b40
 wurd-radio-store.myshopify.com	a9af6443
 wusa.ca	bb34c1bd
