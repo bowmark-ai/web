@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,537 sites, generated 2026-12-18.
+# Every website Bowmark covers and the functions it has: 167,519 sites, generated 2026-12-18.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -61166,6 +61166,7 @@ biblionepal.com	f5c473af
 bibliophiles.ca	bb34c1bd
 bibliotekaelblaska.pl	05a9bb9e
 bibliotheca.myshopify.com	a9af6443
+bibliotheksverband.de	da39a3ee
 bibliotheque-de-parfum.ua	97e5c747
 bibloo.com	bbc58b40
 bibloo.cz	97e5c747
@@ -61754,7 +61755,6 @@ birdcollective.com	0a360850
 birddawgs.myshopify.com	a9af6443
 birdertown.com	2e2c1a57
 birdeyeindia.com	97e5c747
-birdfy.com	4479a458
 birdhouseskateboards.myshopify.com	a9af6443
 birdhug.com	bb34c1bd
 birdie.id	bb34c1bd
@@ -77640,6 +77640,7 @@ diffuseroilsss.myshopify.com	a9af6443
 dig-2110.myshopify.com	a9af6443
 dig-it-games.myshopify.com	61e64875
 dig-lolz.myshopify.com	a9af6443
+dig.ua	da39a3ee
 digactive.myshopify.com	a9af6443
 digdeeprecords.co.uk	bb34c1bd
 digeepop.myshopify.com	a9af6443
@@ -88954,7 +88955,6 @@ freeformboard.myshopify.com	a9af6443
 freeformsnyc.com	bbc58b40
 freefromfoods1.myshopify.com	a9af6443
 freegame-8306.myshopify.com	a9af6443
-freegobikes.com	4479a458
 freehshopify.myshopify.com	a9af6443
 freehumanitarians.myshopify.com	a9af6443
 freekidscoloringpages.co	bb34c1bd
@@ -93178,7 +93178,6 @@ goshaka.nl	bb34c1bd
 goshashi.com	bb34c1bd
 goshi-goods.myshopify.com	a9af6443
 goshin-retention-products.myshopify.com	a9af6443
-goshopper.in	4479a458
 gosmart.gr	05a9bb9e
 gosmo.mx	d4328d3f
 gosofar.com	bb34c1bd
@@ -94229,7 +94228,6 @@ growgood.beauty	a8234137
 growguru.co.za	bbc58b40
 growhoss.com	a8234137
 growhouse.si	bb34c1bd
-growhub.ae	4479a458
 growing-basics.myshopify.com	a9af6443
 growing-faith-grace.myshopify.com	a9af6443
 growing-weisser.myshopify.com	a9af6443
@@ -107271,7 +107269,6 @@ kinkindia.com	bb34c1bd
 kinkistry.myshopify.com	a9af6443
 kinkless1.myshopify.com	a9af6443
 kinkly.com	bbc58b40
-kinksandquirks.com	4479a458
 kinkstore.com	8b50d914
 kinky-is-everywhere.myshopify.com	a9af6443
 kinky-secret.com	bbc58b40
@@ -108525,7 +108522,6 @@ kulturd.co	bb34c1bd
 kulture-khazana.myshopify.com	a9af6443
 kulture-kings-apparel.myshopify.com	a9af6443
 kultured-konfidence.myshopify.com	a9af6443
-kulturedart.com	4479a458
 kulturenyc.myshopify.com	a9af6443
 kulturnetz.myshopify.com	a9af6443
 kulturvilla.myshopify.com	a9af6443
@@ -110033,7 +110029,6 @@ laxmipati.com	bbc58b40
 laxparts.com	05a9bb9e
 laxspa.de	a9af6443
 laxtons.com	bb34c1bd
-lay-z-spa.co.uk	4479a458
 layaalankara.in	bbc58b40
 layasas.myshopify.com	a9af6443
 layastamilnovel.com	05a9bb9e
@@ -111227,7 +111222,7 @@ lick.com	bbc58b40
 lick2cum.com	bb34c1bd
 lickd.co	73288f2e
 lickimat-australia.myshopify.com	a9af6443
-licocosmetics.com	a7746365
+licocosmetics.com	61e64875
 licorice.com	bbc58b40
 licra.org	05a9bb9e
 lidarsolutions.com.au	bb34c1bd
@@ -111282,7 +111277,6 @@ life11mumbai.myshopify.com	a9af6443
 life4rent.app	2371ddc1
 lifeafterwheat.myshopify.com	a9af6443
 lifeanddeathforever.myshopify.com	a9af6443
-lifeandhome.com	37007769
 lifebalance.ae	bb34c1bd
 lifebetweensummers.com	bb34c1bd
 lifeboostcoffee.com	97e5c747
@@ -116072,7 +116066,6 @@ marlbe.com	bb34c1bd
 marlborough-antiques.myshopify.com	a9af6443
 marlboroughofengland.com	bb34c1bd
 marlenafrank.myshopify.com	a9af6443
-marlenashop.com	4479a458
 marlenespetshop.com	3b82805f
 marleylilly.com	bbc58b40
 marleymag.com	bb34c1bd
@@ -121065,7 +121058,6 @@ motorize-shop.it	97e5c747
 motorize.at	be33a561
 motorize.be	97e5c747
 motorize.ch	97e5c747
-motorize.de	4479a458
 motorize.fr	97e5c747
 motorize.nl	97e5c747
 motorize.uk	97e5c747
@@ -121623,7 +121615,6 @@ mudpie.com	bbc58b40
 mudpieshop.myshopify.com	a9af6443
 mudrahouse.com	bb34c1bd
 mudsweatandgears.ca	a8234137
-mudsweet.com	4479a458
 mudwtr.com	bbc58b40
 mueblehome.es	05a9bb9e
 muebles-troncoso.myshopify.com	a9af6443
@@ -126746,6 +126737,7 @@ obvious-plant.myshopify.com	a9af6443
 obws.com	be33a561
 obxbeachcabanaservices.com	bb34c1bd
 obxsmax.myshopify.com	a9af6443
+obzor.lt	da39a3ee
 oc-balloon-bar.myshopify.com	a9af6443
 oc-designs-studio.myshopify.com	a9af6443
 oc-muay-thai-store.myshopify.com	a9af6443
@@ -130467,7 +130459,6 @@ pastef.app	05a9bb9e
 pasteiners.com	bb34c1bd
 pastel-pixels.myshopify.com	a9af6443
 pastelbohoic.myshopify.com	61e64875
-pasteleriasanjose.com	4479a458
 pasteleriasmarisa.com.mx	bbc58b40
 pastelnut.com	bb34c1bd
 pastelstudio.de	05a9bb9e
@@ -134372,7 +134363,6 @@ premierangling.co.uk	bb34c1bd
 premierbodyarmor.com	be33a561
 premierbuildings.us	d314e4e6
 premiercarmodels.com	bb34c1bd
-premierclocks.com	4479a458
 premiercru.co.za	bb34c1bd
 premierequine.co.uk	a7746365
 premierfacepaintingireland.com	bb34c1bd
@@ -135999,7 +135989,6 @@ purple.ai	d63ade1d
 purple.fr	05a9bb9e
 purpleaccent.myshopify.com	a9af6443
 purplecompany.in	bb34c1bd
-purplehecate.com	e029e283
 purpleleafshop.com	3b82805f
 purplelotus.ie	bb34c1bd
 purpleowlcareers.myshopify.com	a9af6443
@@ -136286,7 +136275,6 @@ qhdqpc-bq.myshopify.com	a9af6443
 qhiam.com.my	be33a561
 qi.com	d4328d3f
 qialum.com	bb34c1bd
-qidi3d.com	4479a458
 qiditech3dprinter.com	97e5c747
 qie.digital	c01de5da
 qikify-boosterkit.myshopify.com	61e64875
@@ -144256,7 +144244,6 @@ sensibo.com	bbc58b40
 sensingnature.myshopify.com	a9af6443
 sensitiva.it	a9af6443
 sensitively-yours.com	bb34c1bd
-sensiura.com	4479a458
 sensoratoothpaste.com	bbc58b40
 sensorcon-sensing-products-by-molex.myshopify.com	a9af6443
 sensorhaus.com	bb34c1bd
@@ -150931,7 +150918,6 @@ start.gg	a51c8bcd
 start2print.ca	bb34c1bd
 startasl.com	bb34c1bd
 startechstore.com	bb34c1bd
-startechtel.com	4479a458
 starter-lab-bakery.myshopify.com	a9af6443
 starter-site.myshopify.com	61e64875
 starter.com	d7519585
@@ -157178,7 +157164,6 @@ thebodyshop.ca	a8234137
 thebodyshop.com	e6c30c75
 thebodyshop.com.au	e6c30c75
 thebodyshop.de	d7519585
-thebodyshop.se	4479a458
 thebodyspas.myshopify.com	a9af6443
 thebodytemple.co.uk	bb34c1bd
 thebog.com	bb34c1bd
@@ -162248,7 +162233,6 @@ try-aura-labs.myshopify.com	a9af6443
 try-ci.myshopify.com	61e64875
 try-clearvision.com	bbc58b40
 try-forge.com	3b82805f
-try-kaori.com	4479a458
 try-on-it-ao90d2z2.myshopify.com	61e64875
 try-ranger.com	b62231a4
 try-vaya.com	97e5c747
@@ -164837,7 +164821,6 @@ vantique.net	bbc58b40
 vantrue.com	bbc58b40
 vanudencenter.com	bb34c1bd
 vanuytsel.myshopify.com	a9af6443
-vanya.pk	8b50d914
 vanyulay.com	bb34c1bd
 vaobong.biz	05a9bb9e
 vaonis.com	bbc58b40
@@ -171631,7 +171614,6 @@ yoshida-tea-farm.myshopify.com	a9af6443
 yoshie-moriuchi-store.myshopify.com	a9af6443
 yoshihiro-knives.myshopify.com	a9af6443
 yoshimura-jp.myshopify.com	a9af6443
-yoshimura-rd.com	8b50d914
 yoshstudios.com	05a9bb9e
 yosmart.com	bbc58b40
 yosrypharmacy.com	bb34c1bd
