@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: f36ec8111bac1131e690bf9a95212b510aa8529745842e32919f0df944c9237d
-// 7589 checked, 20 unchecked.
+// Manifest version: 7573449d90826bbb30a290de28d62b27ede0ebbfe2eaabb3fe1e3e367e8d44ef
+// 7591 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "f36ec8111bac1131e690bf9a95212b510aa8529745842e32919f0df944c9237d",
+  "version": "7573449d90826bbb30a290de28d62b27ede0ebbfe2eaabb3fe1e3e367e8d44ef",
   "units": {
     "address_validation": {
       "defs": {
@@ -57439,6 +57439,34 @@ export const VALIDATORS: ValidatorTable = {
     "providers.costco": {
       "defs": {},
       "functions": {
+        "getOrder": [
+          {
+            "name": "orderNumber",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getMembership": [
           {
             "name": "opts",
@@ -57642,18 +57670,19 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getMembership": "e4d1bdffad94c0d0",
-        "listOrders": "f68b9c2da22764f0",
-        "search": "1712c4b86dd5b172",
-        "findProducts": "fabaa9556ea651a2",
-        "getProduct": "8c07bc79478abdba",
-        "listCategories": "7ecfeb0fb9c43282",
-        "listGiftCards": "c7e225e99277eae6",
-        "findWarehouses": "27bf8ad21437228c",
-        "getGasPrices": "7484d7d68816a7e0",
-        "getMembershipPlans": "14fd19c2bcf188e3",
-        "signup": "19d40b636920b45f",
-        "confirmSignup": "11d9e1be8ce118b0"
+        "getOrder": "a3717edd3f6439a4",
+        "getMembership": "b2b8272bfb2e8e1f",
+        "listOrders": "da91d49242c89686",
+        "search": "46d96c7838dbea20",
+        "findProducts": "788c4cb4aea41e5a",
+        "getProduct": "a23d186a96c44391",
+        "listCategories": "0d2015d6368efc3f",
+        "listGiftCards": "8c5828bf76f4da2d",
+        "findWarehouses": "a6f7c5591896b542",
+        "getGasPrices": "5b2d6aa8118b3764",
+        "getMembershipPlans": "9cd4301afb013ff5",
+        "signup": "eda8730c13fc4830",
+        "confirmSignup": "a63e10fcd6af83ee"
       }
     },
     "providers.costco_ca": {
@@ -59531,6 +59560,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "CrunchyrollEpisodeIdArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "episodeId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "CrunchyrollSearchCatalogArgs": {
           "k": "object",
           "props": [
@@ -59658,15 +59699,26 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "getEpisode": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CrunchyrollEpisodeIdArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchCatalog": "b1f4653812460e74",
-        "browseCatalog": "32416e9eed7a8a8a",
-        "listGenres": "6029279ef8073ba6",
-        "getSeries": "abb5202b513d0513",
-        "listSeasons": "e56c2217cfacf819",
-        "listEpisodes": "f009faf877550d28"
+        "searchCatalog": "2d3a862c4ea990cd",
+        "browseCatalog": "d883da14ff1a9824",
+        "listGenres": "00f29d601f68ac2c",
+        "getSeries": "9a5392c02b9ba5ed",
+        "listSeasons": "6ac009e19fa4797c",
+        "listEpisodes": "8160763db5fcf855",
+        "getEpisode": "e99da61935a68a87"
       }
     },
     "providers.crutchfield": {

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: f36ec8111bac1131e690bf9a95212b510aa8529745842e32919f0df944c9237d
-// 104 capabilities, 1207 providers, 7617 typed functions, 20 refused.
+// Manifest version: 7573449d90826bbb30a290de28d62b27ede0ebbfe2eaabb3fe1e3e367e8d44ef
+// 104 capabilities, 1207 providers, 7619 typed functions, 20 refused.
 // 154,689 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 33,262 sites under bowmark.sites, 448,560 functions, sharing 6,197 interface(s).
 //
@@ -43193,6 +43193,17 @@ interface CostcoMembership {
   digitalCardActive: boolean | null;
 }
 
+interface CostcoOrderDetail {
+  id: string;
+  placedAt: string | null;
+  status: string;
+  total: number | null;
+  currency: string | null;
+  items: { name: string; itemNumber: string | null; quantity: number | null; price: number | null }[];
+  tracking: { carrier: string | null; number: string | null; url: string | null }[];
+  url: string;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -43207,6 +43218,12 @@ interface ListCoverage {
    * face value and price.
    */
   interface Unit {
+    /**
+     * One of the signed-in member's Costco.com orders, by order number from listOrders: its items,
+     * status, total and tracking.
+     */
+    getOrder(orderNumber: string, opts?: ConnectionOption): Promise<CostcoOrderDetail>;
+
     /**
      * The signed-in member's Costco membership: tier, card number ending, renewal date, and
      * whether the digital membership card is active.
@@ -44492,6 +44509,43 @@ interface CrunchyrollSeasonIdArgs {
   seasonId: string;
 }
 
+interface CrunchyrollEpisodeIdArgs {
+  episodeId: string;
+}
+
+interface CrunchyrollEpisodeDetail {
+  id: string;
+  seriesId: string | null;
+  seasonId: string | null;
+  title: string;
+  description: string;
+  episodeNumber: number | null;
+  episodeLabel: string | null;
+  seasonNumber: number | null;
+  airDate: string | null;
+  durationMs: number | null;
+  maturityRatings: string[];
+  isSubbed: boolean | null;
+  isDubbed: boolean | null;
+  audioLocale: string | null;
+  slug: string | null;
+  url: string | null; // crunchyroll.com watch page
+  thumbnail: string | null;
+  seriesTitle: string | null;
+  seasonTitle: string | null;
+  seasonTags: string[];
+  subtitleLocales: string[];
+  nextEpisodeId: string | null;
+  nextEpisodeTitle: string | null;
+  availabilityStarts: string | null;
+  availabilityEnds: string | null;
+  premiumAvailableDate: string | null;
+  freeAvailableDate: string | null;
+  isPremiumOnly: boolean | null;
+  isMature: boolean | null;
+  versions: { audioLocale: string; episodeId: string; isOriginal: boolean; isPremiumOnly: boolean; roles: string[] }[];
+}
+
 interface CrunchyrollSearchPage {
   total: number;
   items: (CrunchyrollSeriesRow | CrunchyrollEpisodeRow)[];
@@ -44575,6 +44629,12 @@ interface ListCoverage {
      * watch url.
      */
     listEpisodes(args: CrunchyrollSeasonIdArgs): Promise<CrunchyrollEpisodeList>;
+
+    /**
+     * Read one episode by id: its series, season, synopsis, air and availability dates, duration,
+     * the dubs and subtitles it has, and whether it needs Premium.
+     */
+    getEpisode(args: CrunchyrollEpisodeIdArgs): Promise<CrunchyrollEpisodeDetail>;
   }
 }
 

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: f36ec8111bac1131e690bf9a95212b510aa8529745842e32919f0df944c9237d
-# 104 capabilities, 1207 providers, 7589 typed functions, 20 refused.
+# Manifest version: 7573449d90826bbb30a290de28d62b27ede0ebbfe2eaabb3fe1e3e367e8d44ef
+# 104 capabilities, 1207 providers, 7591 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -27784,6 +27784,27 @@ class Prv_costar_CostarArticle_Out(TypedDict):
     publishedAt: str | None
     isFree: bool
 
+class Prv_costco_CostcoOrderDetail_Out(TypedDict):
+    id: str
+    placedAt: str | None
+    status: str
+    total: float | None
+    currency: str | None
+    items: list[Prv_costco_CostcoOrderDetail_Out_items_item_Out]
+    tracking: list[Prv_costco_CostcoOrderDetail_Out_tracking_item_Out]
+    url: str
+
+class Prv_costco_CostcoOrderDetail_Out_items_item_Out(TypedDict):
+    name: str
+    itemNumber: str | None
+    quantity: float | None
+    price: float | None
+
+class Prv_costco_CostcoOrderDetail_Out_tracking_item_Out(TypedDict):
+    carrier: str | None
+    number: str | None
+    url: str | None
+
 class Prv_costco_CostcoMembership_Out(TypedDict):
     tier: str
     memberNumberEnding: str | None
@@ -28777,6 +28798,48 @@ class Prv_crunchyroll_CrunchyrollSeasonIdArgs_In(TypedDict):
 class Prv_crunchyroll_CrunchyrollEpisodeList_Out(TypedDict):
     total: float
     items: list[Prv_crunchyroll_CrunchyrollEpisodeRow_Out]
+
+class Prv_crunchyroll_CrunchyrollEpisodeIdArgs_In(TypedDict):
+    episodeId: str
+
+class Prv_crunchyroll_CrunchyrollEpisodeDetail_Out(TypedDict):
+    id: str
+    seriesId: str | None
+    seasonId: str | None
+    title: str
+    description: str
+    episodeNumber: float | None
+    episodeLabel: str | None
+    seasonNumber: float | None
+    airDate: str | None
+    durationMs: float | None
+    maturityRatings: list[str]
+    isSubbed: bool | None
+    isDubbed: bool | None
+    audioLocale: str | None
+    slug: str | None
+    url: str | None
+    thumbnail: str | None
+    seriesTitle: str | None
+    seasonTitle: str | None
+    seasonTags: list[str]
+    subtitleLocales: list[str]
+    nextEpisodeId: str | None
+    nextEpisodeTitle: str | None
+    availabilityStarts: str | None
+    availabilityEnds: str | None
+    premiumAvailableDate: str | None
+    freeAvailableDate: str | None
+    isPremiumOnly: bool | None
+    isMature: bool | None
+    versions: list[Prv_crunchyroll_CrunchyrollEpisodeDetail_Out_versions_item_Out]
+
+class Prv_crunchyroll_CrunchyrollEpisodeDetail_Out_versions_item_Out(TypedDict):
+    audioLocale: str
+    episodeId: str
+    isOriginal: bool
+    isPremiumOnly: bool
+    roles: list[str]
 
 class Prv_crutchfield_SearchArgs_In(TypedDict):
     query: str
@@ -134621,6 +134684,11 @@ class Prv_costco(Protocol):
     brand, face value and price.
     """
 
+    async def getOrder(self, orderNumber: str, opts: ConnectionOption | None = None, /) -> Prv_costco_CostcoOrderDetail_Out:
+        """One of the signed-in member's Costco.com orders, by order number from listOrders: its
+        items, status, total and tracking.
+        """
+
     async def getMembership(self, opts: ConnectionOption | None = None, /) -> Prv_costco_CostcoMembership_Out:
         """The signed-in member's Costco membership: tier, card number ending, renewal date, and
         whether the digital membership card is active.
@@ -135130,6 +135198,11 @@ class Prv_crunchyroll(Protocol):
     async def listEpisodes(self, args: Prv_crunchyroll_CrunchyrollSeasonIdArgs_In, /) -> Prv_crunchyroll_CrunchyrollEpisodeList_Out:
         """List the episodes of one season in order: number, title, description, air date, duration
         and watch url.
+        """
+
+    async def getEpisode(self, args: Prv_crunchyroll_CrunchyrollEpisodeIdArgs_In, /) -> Prv_crunchyroll_CrunchyrollEpisodeDetail_Out:
+        """Read one episode by id: its series, season, synopsis, air and availability dates,
+        duration, the dubs and subtitles it has, and whether it needs Premium.
         """
 
 class Prv_crutchfield(Protocol):
