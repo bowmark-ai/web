@@ -53726,7 +53726,7 @@ bastiencoulon.myshopify.com	bastiencoulon	10
 bastionrose.myshopify.com	BastionRose	10
 bat-safe.com	bat-safe.com	10
 bata.com.pk	bata.com.pk	14
-batabd.com	batabd	22
+batabd.com	batabd	8
 bataindustrials.myshopify.com	BataIndustrials	10
 batakenya.com	Bata Kenya Official Website	22
 bataleon.com	Bataleon US	22
@@ -87837,7 +87837,6 @@ gowesty.com	GoWesty	22
 gowise-usa.myshopify.com	GoWISE USA Services	10
 gowithguide.com	gowithguide.com	2
 gownwomen.myshopify.com	Gownwomen	8
-gowork.pl	gowork.pl	2
 goyanidevelopers.myshopify.com	goyanidevelopers	10
 goyogi.dk	goyogi.dk	10
 goyomora.myshopify.com	WildWall Art	10
@@ -98895,6 +98894,7 @@ johnpaulthomas.com	John Paul Thomas	22
 johnrichmond.com	John Richmond	22
 johnriggs.myshopify.com	Rigg'd Games	10
 johnrippel.com	John Rippel USA	6
+johnrobshaw.com	johnrobshaw.com	14
 johns-of-bleecker-street.myshopify.com	John's of Bleecker Street	10
 johnsandoe.com	John Sandoe Books	6
 johnscheepers.com	johnscheepers.com	21
@@ -109950,7 +109950,7 @@ mandedrinks.myshopify.com	M&E Drinks Singapore	10
 mandelbrot-metal.myshopify.com	Mandelbrot Metal	10
 mandibles.myshopify.com	Mandibles	10
 mandiinteriors.ie	Mandiinteriors	4
-mandimart.co.uk	mandi-mart	22
+mandimart.co.uk	mandi-mart	8
 mandimu.cz	mandimu.cz	14
 mandjsunshine.com	Sunshine	6
 mandjur.co.id	Apotek Mandjur	22
@@ -111837,7 +111837,7 @@ mediclare.co.uk	MediClare Health Products	6
 medicom.com	Medicom	4
 medicspro.myshopify.com	MedicsPro	10
 medicstoregermany.de	Medicstoregermany	4
-medicube.us	MEDICUBE US	24
+medicube.us	MEDICUBE US	8
 mediderma-medical-spa.myshopify.com	Mediderma Medical Spa	10
 mediesstore.myshopify.com	MEDIESSTORE	10
 medieval-shop.co.uk	medieval-shop.co.uk	14
@@ -114283,6 +114283,7 @@ mobedco.com	Mobedco	6
 mobellia.no	mobellia.no	22
 mobentas.com	Mobentas	4
 mobexpert.ro	Mobexpert	22
+mobi-c.ru	mobi-c.ru	4
 mobiassist.com.au	MobiAssist Freedom of Movement	6
 mobicitypk.com	Mobicity®	6
 mobico.nl	Mobico	4
@@ -149048,7 +149049,6 @@ tcgtemple.myshopify.com	TCGTemple	10
 tcgviert.com	TCGViert	22
 tchao-tchao.com	Tchao Tchao	9
 tchcigars.com	The Cigar Holder Ltd	6
-tcheofertas.com.br	tcheofertas.com.br	5
 tchibo.ro	Tchibo Romania	22
 tclstore.cl	TCL.cl	24
 tclub.com.hk	T CLUB Online Mall	22
