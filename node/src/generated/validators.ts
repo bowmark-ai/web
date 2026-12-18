@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: a17da07f86f36e6e02dddbe0b0e893fda4a65fab5c4e6cea5ba3fce6949e585d
-// 7598 checked, 20 unchecked.
+// Manifest version: ea1945ca76ed83f6bd5e8e44dda87b1a8112a23bf3421dc5572dba18429585f0
+// 7600 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "a17da07f86f36e6e02dddbe0b0e893fda4a65fab5c4e6cea5ba3fce6949e585d",
+  "version": "ea1945ca76ed83f6bd5e8e44dda87b1a8112a23bf3421dc5572dba18429585f0",
   "units": {
     "address_validation": {
       "defs": {
@@ -597,6 +597,13 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": true
+            },
+            {
+              "name": "seconds",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
             }
           ]
         },
@@ -823,14 +830,14 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "start": "c54cf43e2fdfab7d",
-        "status": "d3deec97ccd98e6a",
-        "send": "d18be133c2ec3298",
-        "stop": "c832b0876d0dc8bc",
-        "list": "c6f76c1e2243cd84",
-        "watchLink": "d9059b70cacae7ce",
-        "open": "775540f9cc4411ef",
-        "act": "8ca5b15bba15838e"
+        "start": "dd1c666830c3cf55",
+        "status": "3feffa1d98798a4a",
+        "send": "bd17decc24f24c8b",
+        "stop": "1157f1883d094349",
+        "list": "8846990dfabd021e",
+        "watchLink": "9c8df56719d04693",
+        "open": "7375e2d392c6afd0",
+        "act": "f63ac087439ed451"
       }
     },
     "bundles": {
@@ -203274,6 +203281,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GetAuthorArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "GetLatestNewsArgs": {
           "k": "object",
           "props": [
@@ -203320,6 +203339,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getAuthor": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetAuthorArgs"
+            },
+            "optional": false
+          }
+        ],
         "getLatestNews": [
           {
             "name": "args",
@@ -203345,12 +203374,13 @@ export const VALIDATORS: ValidatorTable = {
         "listPuzzles": []
       },
       "digests": {
-        "getArticle": "c57501d5cf6d3c11",
-        "getLatestNews": "c3aa4f51ea3d41f7",
-        "listSections": "541eaf7dfbad3f18",
-        "listSectionArticles": "57f70203683757dc",
-        "listNewsletters": "65665263df0eae34",
-        "listPuzzles": "745ecffc36ecc44e"
+        "getArticle": "7a43648d3654baaf",
+        "getAuthor": "98e1626da01e96b0",
+        "getLatestNews": "dff9cfd26623f37d",
+        "listSections": "2a6243a639adc711",
+        "listSectionArticles": "b7ac49dc820ad0af",
+        "listNewsletters": "444b02c1165273f1",
+        "listPuzzles": "fe36c26d9e9a7914"
       }
     },
     "providers.shein": {
@@ -213903,6 +213933,42 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "SsaEstimateRetirementBenefitArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "birthDate",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "earnings",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "dollars",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "today"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "future"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
         "SsaGetFieldOfficeArgs": {
           "k": "object",
           "props": [
@@ -213986,6 +214052,16 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "estimateRetirementBenefit": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SsaEstimateRetirementBenefitArgs"
+            },
+            "optional": false
+          }
+        ],
         "getPopularBabyNames": [
           {
             "name": "args",
@@ -214049,13 +214125,14 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getPopularBabyNames": "95bf56515dc8625f",
-        "getAnnualFigures": "1a1d5cbfaf201562",
-        "getFullRetirementAge": "f888200c07a1f523",
-        "getFieldOffice": "801285ce649e8e0b",
-        "listHearingOffices": "f46d85f3992235d4",
-        "offices": "3b00c158e32cedc3",
-        "aljStats": "0bb66231248296c3"
+        "estimateRetirementBenefit": "8e705d7c5215c429",
+        "getPopularBabyNames": "0e7e16ebd219e194",
+        "getAnnualFigures": "53e159eb4deaf3df",
+        "getFullRetirementAge": "ff93a0f23fff38aa",
+        "getFieldOffice": "dde51b8b90ac4984",
+        "listHearingOffices": "b60d455fd6cc4593",
+        "offices": "9c2090030a9809a4",
+        "aljStats": "df704ac28c2fabea"
       }
     },
     "providers.stackexchange": {

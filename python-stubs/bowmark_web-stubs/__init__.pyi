@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a17da07f86f36e6e02dddbe0b0e893fda4a65fab5c4e6cea5ba3fce6949e585d
-# 104 capabilities, 1208 providers, 7598 typed functions, 20 refused.
+# Manifest version: ea1945ca76ed83f6bd5e8e44dda87b1a8112a23bf3421dc5572dba18429585f0
+# 104 capabilities, 1208 providers, 7600 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -620,6 +620,7 @@ class Cap_browser_agent_BrowserPageView_Out(TypedDict):
     url: str
     elements: str
     text: str
+    challenge: NotRequired[str | None]
 
 class Cap_browser_agent_BrowserAction_In(TypedDict):
     action: Literal["click"] | Literal["type"] | Literal["select"] | Literal["key"] | Literal["scroll"] | Literal["goto"] | Literal["back"] | Literal["wait"]
@@ -630,6 +631,7 @@ class Cap_browser_agent_BrowserAction_In(TypedDict):
     key: NotRequired[str]
     direction: NotRequired[Literal["up"] | Literal["down"]]
     url: NotRequired[str]
+    seconds: NotRequired[float]
 
 class Cap_browser_agent_ActBrowserResult_Out(TypedDict):
     id: str
@@ -92314,6 +92316,18 @@ class Prv_sfgate_sfgateAuthor_Out(TypedDict):
     title: NotRequired[str]
     url: NotRequired[str]
 
+class Prv_sfgate_GetAuthorArgs_In(TypedDict):
+    slug: str
+
+class Prv_sfgate_sfgateAuthorProfile_Out(TypedDict):
+    name: str
+    title: NotRequired[str]
+    bio: NotRequired[str]
+    url: str
+    image: NotRequired[str]
+    email: NotRequired[str]
+    twitter: NotRequired[str]
+
 class Prv_sfgate_GetLatestNewsArgs_In(TypedDict):
     feed: NotRequired[Literal["local"] | Literal["ap"]]
 
@@ -97595,6 +97609,24 @@ class Prv_squire_SquireReservation_Out_services_item_Out(TypedDict):
     name: str | None
     priceCents: float | None
     durationMins: float | None
+
+class Prv_ssa_SsaEstimateRetirementBenefitArgs_In(TypedDict):
+    birthDate: str
+    earnings: float
+    dollars: NotRequired[Literal["today"] | Literal["future"]]
+
+class Prv_ssa_SsaRetirementBenefitEstimate_Out(TypedDict):
+    dollars: Literal["today"] | Literal["future"]
+    early: Prv_ssa_SsaRetirementBenefitAge_Out
+    fullRetirementAge: Prv_ssa_SsaRetirementBenefitAge_Out
+    age70: Prv_ssa_SsaRetirementBenefitAge_Out
+    disabilityMonthly: float | None
+    survivorsMonthly: Mapping[str, float]
+    sourceUrl: str
+
+class Prv_ssa_SsaRetirementBenefitAge_Out(TypedDict):
+    claimAge: str
+    monthlyBenefit: float
 
 class Prv_ssa_SsaGetPopularBabyNamesArgs_In(TypedDict):
     year: NotRequired[float]
@@ -120842,7 +120874,10 @@ class Cap_browser_agent(Protocol):
         next step points here: lends you a live browser at `url` that YOU drive, step by step,
         with your own reasoning (no Bowmark agent runs). Returns the page as indexed elements
         and text; call `act(id, action)` for each step and `stop(id)` when done. Holds one of
-        the 3 session slots until stopped.
+        the 3 session slots until stopped. The browser clears most bot challenges (CAPTCHAs,
+        Cloudflare checks) by itself: never click or type on one; when `page.challenge` is set,
+        `act(id, { action: "wait", seconds: 15 })` and look again, up to 4 times, then carry on,
+        or stop and report the site and challenge.
         """
 
     async def act(self, id: str, action: Cap_browser_agent_BrowserAction_In | None = None, /) -> Cap_browser_agent_ActBrowserResult_Out:
@@ -166128,6 +166163,12 @@ class Prv_sfgate(Protocol):
         lead image and the full article text — from the page's NewsArticle ld+json.
         """
 
+    async def getAuthor(self, args: Prv_sfgate_GetAuthorArgs_In, /) -> Prv_sfgate_sfgateAuthorProfile_Out:
+        """Reads a SFGATE writer's profile page by slug or URL: name, job title, bio, photo,
+        newsroom email and Twitter. Their story list is client-rendered and not returned; use
+        getArticle bylines to find slugs.
+        """
+
     async def getLatestNews(self, args: Prv_sfgate_GetLatestNewsArgs_In | None = None, /) -> list[Prv_sfgate_sfgateNewsItem_Out]:
         """Lists SFGATE's newest stories (local reporting, or the AP wire) from its Google News
         sitemaps — title, URL, publish time, keywords and image, newest first.
@@ -168357,6 +168398,13 @@ class Prv_ssa(Protocol):
     how often each hearing office or administrative law judge (ALJ) approves, denies or
     dismisses disability claims, from SSA's published ALJ disposition data. No login.
     """
+
+    async def estimateRetirementBenefit(self, args: Prv_ssa_SsaEstimateRetirementBenefitArgs_In, /) -> Prv_ssa_SsaRetirementBenefitEstimate_Out:
+        """Estimate a monthly Social Security retirement benefit with SSA's Quick Calculator from a
+        date of birth and current yearly earnings: the benefit at the earliest claiming age,
+        full retirement age and 70, plus disability and survivor figures. A rough estimate that
+        assumes steady earnings.
+        """
 
     async def getPopularBabyNames(self, args: Prv_ssa_SsaGetPopularBabyNamesArgs_In | None = None, /) -> Prv_ssa_SsaPopularBabyNames_Out:
         """SSA's most popular baby names for a birth year (1880 on): rank and number of births,
