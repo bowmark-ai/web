@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 2ee9f351235f81584b9a47477ba75aeabc0efb2c3404188c8e3f799427ca9399
+# Manifest version: bd682c3d63d20cce89a46b59720414a18e80e20897c55a482a5da15e0ffa397b
 # 104 capabilities, 1206 providers, 7580 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -7778,7 +7778,7 @@ class Prv_alphavantage_AlphavantageSignUpResult_Out(TypedDict):
     message: str
 
 class Prv_amazon_SearchProductsArgs_u0_In(TypedDict):
-    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"]]
+    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"] | Literal["nl"]]
     keywords: str
     department: NotRequired[str]
     sort: NotRequired[str]
@@ -7788,7 +7788,7 @@ class Prv_amazon_SearchProductsArgs_u0_In(TypedDict):
     page: NotRequired[float]
 
 class Prv_amazon_SearchProductsArgs_u1_In(TypedDict):
-    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"]]
+    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"] | Literal["nl"]]
     query: str
     department: NotRequired[str]
     sort: NotRequired[str]
@@ -7820,7 +7820,7 @@ class Prv_amazon_SearchWholeFoodsArgs_In(TypedDict):
     page: NotRequired[float]
 
 class Prv_amazon_ListCategoryProductsArgs_In(TypedDict):
-    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"]]
+    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"] | Literal["nl"]]
     department: str
     sort: NotRequired[str]
     page: NotRequired[float]
@@ -7831,7 +7831,7 @@ class Prv_amazon_AmazonCategoryListing_Out(TypedDict):
     products: list[Prv_amazon_AmazonProduct_Out]
 
 class Prv_amazon_AmazonMarketOptions_In(TypedDict):
-    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"]]
+    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"] | Literal["nl"]]
 
 class Prv_amazon_AmazonKeywordSuggestion_Out(TypedDict):
     value: str
@@ -7929,7 +7929,7 @@ class Prv_amazon_AmazonRelatedProduct_Out(TypedDict):
     ratingCount: float | None
 
 class Prv_amazon_ListBestSellersArgs_In(TypedDict):
-    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"]]
+    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"] | Literal["nl"]]
     department: str
     page: NotRequired[float]
 
@@ -8013,7 +8013,7 @@ class Prv_amazon_AmazonSellerOffer_Out(TypedDict):
 
 class Prv_amazon_getCart_opts_In(TypedDict):
     connection: NotRequired[str]
-    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"]]
+    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"] | Literal["nl"]]
 
 class Prv_amazon_AmazonCart_Out(TypedDict):
     itemCount: float
@@ -8060,7 +8060,7 @@ class Prv_amazon_addToCart_asinOrUrl_u3_In(TypedDict):
 
 class Prv_amazon_addToCart_opts_In(TypedDict):
     connection: NotRequired[str]
-    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"]]
+    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"] | Literal["nl"]]
 
 class Prv_amazon_listOrders_args_In(TypedDict):
     limit: NotRequired[float]
@@ -124529,8 +124529,8 @@ class Prv_amazon(Protocol):
     listBestSellers, listNewReleases, listMostWishedFor, listDeals, getSeller,
     getDeliveryEstimate, listSellerOffers, getCart and addToCart are built; everything else
     is still a declared stub. Also answers for Amazon's country stores: pass `market` ('in',
-    'com.br', 'ca', 'co.uk', 'de', 'com.mx', 'co.za') or a URL on that store, and prices
-    come back in its own currency.
+    'com.br', 'ca', 'co.uk', 'de', 'fr', 'com.mx', 'co.za', 'co.jp', 'nl') or a URL on that
+    store, and prices come back in its own currency.
     """
 
     async def searchProducts(self, args: Prv_amazon_SearchProductsArgs_u0_In | Prv_amazon_SearchProductsArgs_u1_In, /) -> Prv_amazon_AmazonSearchResult_Out:

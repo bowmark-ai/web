@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,353 sites, generated 2026-12-18.
+# Every website Bowmark covers and the functions it has: 167,348 sites, generated 2026-12-18.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -57432,7 +57432,6 @@ avcomm.com.au	bb34c1bd
 avcsl.com	bb34c1bd
 avdcabling.myshopify.com	a9af6443
 ave.it	05a9bb9e
-avea-life.com	4479a458
 avechi.co.ke	bb34c1bd
 aveclesfilles.com	be33a561
 avecmedia.fi	05a9bb9e
@@ -66196,7 +66195,7 @@ cabaret.co.uk	bb34c1bd
 cabasse.com	05a9bb9e
 cabaulifestyle.com	d7519585
 cabb-jewelery.myshopify.com	a9af6443
-cabbagepatchkids.com	a7746365
+cabbagepatchkids.com	61e64875
 cabeau.com	bbc58b40
 cabeceiras.pt	bbc58b40
 cabelas.com	dab926b1
@@ -67044,7 +67043,6 @@ canvasandivy.com	0a360850
 canvasandmore.co.za	bbc58b40
 canvasartrocks.com	61e64875
 canvasbay.com	05a9bb9e
-canvasbynumbers.com	4479a458
 canvasetc.com	bb34c1bd
 canvasforchefs.myshopify.com	a9af6443
 canvasjs.com	05a9bb9e
@@ -71912,7 +71910,6 @@ comorebi-farm.myshopify.com	a9af6443
 comorsports.com	a8234137
 compabase.com	d076f30a
 compactcath.myshopify.com	a9af6443
-compactgreens.com	4479a458
 compaction-technologies-inc.myshopify.com	a9af6443
 compagnie-bicarbonate.com	f6148c8f
 companieshousecyprus.com	4f472af9
@@ -78139,6 +78136,7 @@ ditto-style.com	97e5c747
 dittocc.co.uk	bb34c1bd
 dittools.eu	bbc58b40
 ditur.de	2291858a
+ditur.dk	da39a3ee
 ditur.no	2291858a
 ditur.se	2291858a
 diva-accessories-n-more.myshopify.com	a9af6443
@@ -81950,7 +81948,6 @@ elevatedmagazines.com	d4328d3f
 elevatedprintech.myshopify.com	a9af6443
 elevateshoes.de	2e2c1a57
 elevatesmartwatch.myshopify.com	a9af6443
-elevatestyles.com	4479a458
 elevatewaxandfacials.myshopify.com	a9af6443
 elevatewitherica.myshopify.com	a9af6443
 elevateyoursoulcreations.myshopify.com	a9af6443
@@ -89501,7 +89498,7 @@ funagain.com	fc552df4
 funandfunction.com	bbc58b40
 funandmorerentals.com	bb34c1bd
 funbooker.com	98e8d585
-funboy.com	a7746365
+funboy.com	61e64875
 funbunlb.com	bb34c1bd
 funcases.com	be33a561
 funcorp.in	bbc58b40
@@ -103487,7 +103484,7 @@ jeans4you.shop	2e2c1a57
 jeanstore.co.uk	bbc58b40
 jeanstyt.com	bbc58b40
 jeanswarehousehawaii.com	bbc58b40
-jeanswest.com.au	a7746365
+jeanswest.com.au	61e64875
 jeatech.com.au	bb34c1bd
 jeavercloth.com	3b82805f
 jeavyoutdoor.myshopify.com	a9af6443
@@ -110984,6 +110981,7 @@ lewisbush.com	bb34c1bd
 lewiscarroll.org	05a9bb9e
 lewisgalleries.com	bb34c1bd
 lewispaintstore.myshopify.com	a9af6443
+lewkin.com	da39a3ee
 lewofficial.myshopify.com	a9af6443
 lewonski.com	05a9bb9e
 lex-pott.myshopify.com	a9af6443
@@ -113616,7 +113614,6 @@ ludo.ai	aa5d8ccd
 ludosfera.it	0a360850
 ludviks.myshopify.com	a9af6443
 luegihund.myshopify.com	a9af6443
-luekensliquors.com	37007769
 luellas.myshopify.com	a9af6443
 luenendonk.de	05a9bb9e
 luenheng.com	bb34c1bd
@@ -126051,7 +126048,7 @@ nsdeatocha.com	05a9bb9e
 nsdesignidcards.com	bb34c1bd
 nse-gg.myshopify.com	a9af6443
 nseimports.co.uk	bbc58b40
-nsfw.tools	b1550f0a
+nsfw.tools	a9af6443
 nsfwstory.com	05a9bb9e
 nsh-sa.com	fde950fe
 nshss.org	87d8a802
@@ -128905,7 +128902,6 @@ ourleanjourney.com	bb34c1bd
 ourlovelynaturals.myshopify.com	a9af6443
 ourlum.com	e6c30c75
 ouroboros.nl	bb34c1bd
-ourosjewels.com	4479a458
 ourposter.com	bb34c1bd
 ourroots.info	05a9bb9e
 oursolarsiblings.com	bb34c1bd
@@ -132254,7 +132250,7 @@ pier-52-4777.myshopify.com	a9af6443
 pieralexy.myshopify.com	a9af6443
 piercedco.com	a8234137
 piercedheartstattoos.myshopify.com	a9af6443
-pierceduniverse.com	a7746365
+pierceduniverse.com	61e64875
 piercefurnituregallery.com	97e5c747
 pierceoff.com.au	2e2c1a57
 piercetransit.org	05a9bb9e
@@ -133323,7 +133319,7 @@ poirotartdecogosport.co.uk	bb34c1bd
 poison-apple-printshop.myshopify.com	a9af6443
 poissonnerie-gagnon.myshopify.com	a9af6443
 pokaesthetic.myshopify.com	a9af6443
-poke-collect.com	a7746365
+poke-collect.com	61e64875
 poke-geek.fr	a8234137
 pokeacon.myshopify.com	a9af6443
 pokebox.com.au	a8234137
@@ -148918,7 +148914,7 @@ solspel.com	bb34c1bd
 solstice-ag.myshopify.com	a9af6443
 solstice-aromatics.myshopify.com	a9af6443
 solsticeintimates.com	05a9bb9e
-solsticesunglasses.com	a7746365
+solsticesunglasses.com	61e64875
 soltam.co.il	05a9bb9e
 soltecsis.com	05a9bb9e
 solu-music.myshopify.com	a9af6443
@@ -154748,7 +154744,7 @@ tech-group.gr	bb34c1bd
 tech-life-inc.myshopify.com	a9af6443
 tech-store0.myshopify.com	a9af6443
 tech.co.za	bb34c1bd
-tech21.com	a7746365
+tech21.com	61e64875
 tech4lifeca.myshopify.com	a9af6443
 tech4lifeus.myshopify.com	a9af6443
 tech5.co.za	bb34c1bd
@@ -171232,7 +171228,6 @@ yesid.io	d4328d3f
 yeslioness.myshopify.com	a9af6443
 yesminaworld.myshopify.com	a9af6443
 yesokmarket.com	bb34c1bd
-yesoulfitness.com	4479a458
 yespark.fr	99ce44cd
 yespleasepapercrafts.com	bb34c1bd
 yess-belgium.myshopify.com	a9af6443

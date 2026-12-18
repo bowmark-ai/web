@@ -1,5 +1,5 @@
 {
-  "version": "2ee9f351235f81584b9a47477ba75aeabc0efb2c3404188c8e3f799427ca9399",
+  "version": "bd682c3d63d20cce89a46b59720414a18e80e20897c55a482a5da15e0ffa397b",
   "units": {
     "address_validation": {
       "defs": {
@@ -16059,6 +16059,10 @@
             {
               "k": "literal",
               "v": "co.jp"
+            },
+            {
+              "k": "literal",
+              "v": "nl"
             }
           ]
         },
@@ -16847,26 +16851,26 @@
         ]
       },
       "digests": {
-        "searchProducts": "be0cd157c19bcea0",
-        "searchWholeFoods": "efe0a1077c6d7c4f",
-        "listCategoryProducts": "4ce9f410fc8ab385",
-        "suggestKeywords": "d509a00984881b09",
-        "listBestSellerCategories": "5c262ae9fbb74134",
-        "getProduct": "506a5f07a116bdf4",
-        "listVariations": "8ca710a9979288bc",
-        "listReviews": "201c19b1a3732523",
-        "getReviewSummary": "d08ca7b7e41f2340",
-        "listRelatedProducts": "b05be64ba8f8ad7a",
-        "listBestSellers": "d03de70591d4cdb9",
-        "listNewReleases": "d03de70591d4cdb9",
-        "listMostWishedFor": "e952709f4a26ac17",
-        "listDeals": "ac00e8e74de54aff",
-        "getSeller": "0a4e6c600e53b690",
-        "getDeliveryEstimate": "d018112ca91c4147",
-        "listSellerOffers": "ace9211a4f676691",
-        "getCart": "eae9e2f724769721",
-        "addToCart": "941647993007eaee",
-        "listOrders": "985fa1abe26cde61"
+        "searchProducts": "d2b15cb878afce50",
+        "searchWholeFoods": "4354e4c94cd90704",
+        "listCategoryProducts": "628620dab80f6e04",
+        "suggestKeywords": "793dadae1d16bc80",
+        "listBestSellerCategories": "2b53cee273a55744",
+        "getProduct": "9a73b1c4d0cd9df8",
+        "listVariations": "fa96fc27aef0ba24",
+        "listReviews": "9954c31711d54f8d",
+        "getReviewSummary": "669f26c6d54753d0",
+        "listRelatedProducts": "75da92269a6d8e8f",
+        "listBestSellers": "6e50fa5920a8d0ef",
+        "listNewReleases": "6e50fa5920a8d0ef",
+        "listMostWishedFor": "a74be97f8c049f9b",
+        "listDeals": "ad055d46f04f7c5f",
+        "getSeller": "8ed63b7a8f8fc376",
+        "getDeliveryEstimate": "d3eb56002b2e9f61",
+        "listSellerOffers": "92f2144ccfaf0689",
+        "getCart": "4fa588765437332f",
+        "addToCart": "47c53d58c132f235",
+        "listOrders": "bcf8f8a980c075d9"
       }
     },
     "providers.amazon_br": {

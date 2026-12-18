@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 2ee9f351235f81584b9a47477ba75aeabc0efb2c3404188c8e3f799427ca9399
+// Manifest version: bd682c3d63d20cce89a46b59720414a18e80e20897c55a482a5da15e0ffa397b
 // 104 capabilities, 1206 providers, 7608 typed functions, 20 refused.
 // 154,689 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 33,371 sites under bowmark.sites, 450,108 functions, sharing 6,183 interface(s).
@@ -12600,7 +12600,7 @@ interface AlphavantageSignUpResult {
 
 declare namespace BowmarkProvider_amazon {
   // ── Amazon — the unit's own declarations, verbatim ──
-type AmazonMarket = "com" | "in" | "com.br" | "ca" | "co.uk" | "de" | "fr" | "com.mx" | "co.za" | "co.jp";
+type AmazonMarket = "com" | "in" | "com.br" | "ca" | "co.uk" | "de" | "fr" | "com.mx" | "co.za" | "co.jp" | "nl";
 
 interface AmazonMarketOptions {
   market?: AmazonMarket; // which Amazon store to ask; amazon.com when omitted. A product URL on another store's host selects it by itself
@@ -12629,7 +12629,7 @@ interface AmazonSearchResult {
 }
 
 // `query` is the same field as `keywords`: the runtime reads either, so the type admits either.
-// `market` picks which Amazon store: "com" (default), "in", "com.br", "ca", "co.uk", "de", "fr", "com.mx", "co.za", "co.jp".
+// `market` picks which Amazon store: "com" (default), "in", "com.br", "ca", "co.uk", "de", "fr", "com.mx", "co.za", "co.jp", "nl".
 type SearchProductsArgs = { market?: AmazonMarket; keywords: string; department?: string; sort?: string; priceMin?: number; priceMax?: number; brand?: string; page?: number } | { market?: AmazonMarket; query: string; department?: string; sort?: string; priceMin?: number; priceMax?: number; brand?: string; page?: number };
 
 interface SearchWholeFoodsArgs {
@@ -12639,7 +12639,7 @@ interface SearchWholeFoodsArgs {
 }
 
 interface ListCategoryProductsArgs {
-  market?: AmazonMarket; // which Amazon store: "com" (default), "in", "com.br", "ca", "co.uk", "de", "fr", "com.mx", "co.za", "co.jp"
+  market?: AmazonMarket; // which Amazon store: "com" (default), "in", "com.br", "ca", "co.uk", "de", "fr", "com.mx", "co.za", "co.jp", "nl"
   department: string;
   sort?: string;
   page?: number;
@@ -12661,7 +12661,7 @@ interface AmazonBestSellerCategory {
 }
 
 interface ListBestSellersArgs {
-  market?: AmazonMarket; // which Amazon store: "com" (default), "in", "com.br", "ca", "co.uk", "de", "fr", "com.mx", "co.za", "co.jp"
+  market?: AmazonMarket; // which Amazon store: "com" (default), "in", "com.br", "ca", "co.uk", "de", "fr", "com.mx", "co.za", "co.jp", "nl"
   department: string;
   page?: number;
 }
@@ -12863,8 +12863,8 @@ interface SignedInOrderPage {
    * getReviewSummary, listRelatedProducts, listBestSellers, listNewReleases, listMostWishedFor,
    * listDeals, getSeller, getDeliveryEstimate, listSellerOffers, getCart and addToCart are
    * built; everything else is still a declared stub. Also answers for Amazon's country stores:
-   * pass `market` ('in', 'com.br', 'ca', 'co.uk', 'de', 'com.mx', 'co.za') or a URL on that
-   * store, and prices come back in its own currency.
+   * pass `market` ('in', 'com.br', 'ca', 'co.uk', 'de', 'fr', 'com.mx', 'co.za', 'co.jp', 'nl')
+   * or a URL on that store, and prices come back in its own currency.
    */
   interface Unit {
     /**

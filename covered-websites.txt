@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,353 sites, generated 2026-12-18.
+# Every website Bowmark covers: 167,348 sites, generated 2026-12-18.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -52078,7 +52078,6 @@ avcomm.com.au	Av-Comm Space & Defence	6
 avcsl.com	AVCSL Advanced Vehicle Cleaning Suppliers Ltd	6
 avdcabling.myshopify.com	Low Voltage and Electronics Surplus	10
 ave.it	Ave	4
-avea-life.com	avea-life.com	14
 avechi.co.ke	Avechi Kenya Online shop for smartphones and electronics	6
 aveclesfilles.com	Avec Les Filles	22
 avecmedia.fi	Avecmedia	4
@@ -55583,7 +55582,7 @@ betty-boyns-designs-uk.myshopify.com	Betty Boyns Designs UK	10
 betty-hunley-designs.myshopify.com	Betty Hunley Designs	10
 betty-mckenzie.myshopify.com	Betty Mckenzie	10
 bettyicecrystaltack.myshopify.com	Betty Ice Crystal Tack	10
-bettys.co.uk	bettys.co.uk	11
+bettys.co.uk	bettys.co.uk	9
 bettystoybox.com	BTB Shop	22
 between-two-homes-llc.myshopify.com	Between Two Homes	10
 betweenedens.myshopify.com	BetweenEdens	10
@@ -60842,7 +60841,7 @@ cabaret.co.uk	Cabaret Mechanical Theatre	6
 cabasse.com	Cabasse	4
 cabaulifestyle.com	cabaulifestyle.com	16
 cabb-jewelery.myshopify.com	CABBochon Jewelry Co.	10
-cabbagepatchkids.com	Cabbage Patch Kids	22
+cabbagepatchkids.com	Cabbage Patch Kids	8
 cabeau.com	Cabeau	22
 cabeceiras.pt	Cabeceiras.pt	22
 cabelas.com	Cabela's	2
@@ -61690,7 +61689,6 @@ canvasandivy.com	Canvas & Ivy	24
 canvasandmore.co.za	Canvas & More	22
 canvasartrocks.com	Canvas Art Rocks	8
 canvasbay.com	Canvasbay	4
-canvasbynumbers.com	canvasbynumbers.com	14
 canvasetc.com	Canvas ETC	6
 canvasforchefs.myshopify.com	Canvasforchefs	10
 canvasjs.com	Canvasjs	4
@@ -66558,7 +66556,6 @@ comorebi-farm.myshopify.com	comorebi farm	10
 comorsports.com	Comor - Go Play Outside	24
 compabase.com	compabase.com	77
 compactcath.myshopify.com	CompactCath	10
-compactgreens.com	compactgreens.com	14
 compaction-technologies-inc.myshopify.com	Compaction Technologies, Inc.	10
 compagnie-bicarbonate.com	compagnie-bicarbonate.com	9
 companieshousecyprus.com	companieshousecyprus.com	3
@@ -72785,6 +72782,7 @@ ditto-style.com	ditto-style.com	14
 dittocc.co.uk	Ditto Custom Clothing (P&PS Group)	6
 dittools.eu	DIT Tools	22
 ditur.de	ditur.de	12
+ditur.dk	ditur.dk	15
 ditur.no	ditur.no	12
 ditur.se	ditur.se	12
 diva-accessories-n-more.myshopify.com	Diva Accessories N More	10
@@ -76596,7 +76594,6 @@ elevatedmagazines.com	elevatedmagazines.com	10
 elevatedprintech.myshopify.com	elevatedprintech	10
 elevateshoes.de	elevateshoes	24
 elevatesmartwatch.myshopify.com	elevatesmartwatch	10
-elevatestyles.com	elevatestyles.com	14
 elevatewaxandfacials.myshopify.com	Elevate Wax and Facials	10
 elevatewitherica.myshopify.com	elevatewitherica	10
 elevateyoursoulcreations.myshopify.com	ElevateYourSoulCreations	10
@@ -84147,7 +84144,7 @@ funagain.com	Funagain Games	9
 funandfunction.com	Fun & Function	22
 funandmorerentals.com	Golf Cart Rentals on Anna Maria Island	6
 funbooker.com	funbooker.com	8
-funboy.com	Funboy	22
+funboy.com	Funboy	8
 funbunlb.com	FunBun	6
 funcases.com	Fun Cases	22
 funcorp.in	FunCorp	22
@@ -98133,7 +98130,7 @@ jeans4you.shop	Jeans4you.shop	24
 jeanstore.co.uk	Jeanstore	22
 jeanstyt.com	TyTJeans	22
 jeanswarehousehawaii.com	Jeans Warehouse	22
-jeanswest.com.au	JEANSWEST	22
+jeanswest.com.au	JEANSWEST	8
 jeatech.com.au	JEA Technologies	6
 jeavercloth.com	jeavercloth.com	14
 jeavyoutdoor.myshopify.com	Jeavy Outdoor - Sport & Outdoor Shop	10
@@ -105630,6 +105627,7 @@ lewisbush.com	shop.lewisbush.com	6
 lewiscarroll.org	Lewiscarroll	4
 lewisgalleries.com	Lewis Galleries	6
 lewispaintstore.myshopify.com	Lewis Paint & Wallcovering	10
+lewkin.com	lewkin.com	14
 lewofficial.myshopify.com	LEW	10
 lewonski.com	Lewonski	4
 lex-pott.myshopify.com	Lex Pott	10
@@ -108262,7 +108260,6 @@ ludo.ai	ludo.ai	63
 ludosfera.it	La Ludosfera	24
 ludviks.myshopify.com	ludviks	10
 luegihund.myshopify.com	Luegihund & Schwalbenkönig	10
-luekensliquors.com	luekensliquors.com	16
 luellas.myshopify.com	Luella's Bar-B-Que	10
 luenendonk.de	Luenendonk	4
 luenheng.com	Luen Heng F&B Sdn Bhd	12
@@ -120697,7 +120694,7 @@ nsdeatocha.com	Nsdeatocha	4
 nsdesignidcards.com	NS DESIGN	6
 nse-gg.myshopify.com	Official NSE Merch	10
 nseimports.co.uk	NSE Imports	22
-nsfw.tools	NSFW.tools	24
+nsfw.tools	NSFW.tools	10
 nsfwstory.com	Nsfwstory	4
 nsh-sa.com	nsh-sa.com	16
 nshss.org	nshss.org	14
@@ -123551,7 +123548,6 @@ ourleanjourney.com	Ourleanjourney	6
 ourlovelynaturals.myshopify.com	our lovely naturals	10
 ourlum.com	ourlum.com	16
 ouroboros.nl	Ouroboros	6
-ourosjewels.com	ourosjewels.com	14
 ourposter.com	OurPoster.com	6
 ourroots.info	Ourroots	4
 oursolarsiblings.com	Our Solar Siblings	6
@@ -126900,7 +126896,7 @@ pier-52-4777.myshopify.com	Pier 52	10
 pieralexy.myshopify.com	PRLXY | Store	10
 piercedco.com	Pierced Co	24
 piercedheartstattoos.myshopify.com	Pierced Hearts	10
-pierceduniverse.com	Pierced Universe	22
+pierceduniverse.com	Pierced Universe	8
 piercefurnituregallery.com	piercefurnituregallery.com	14
 pierceoff.com.au	PierceOff Australia	24
 piercetransit.org	Piercetransit	4
@@ -127962,14 +127958,14 @@ pointiraq.com	Point بوينت	22
 pointofgracestore.myshopify.com	Point Of Grace	10
 pointofscent.com	Point of Scent	6
 pointon-picture-library.myshopify.com	Pointon Picture Library	10
-pointsyeah.com	PointsYeah	3
+pointsyeah.com	PointsYeah	6
 pointzero.ca	Point Zero	22
 poipusurf.myshopify.com	Poipu Surf	10
 poirotartdecogosport.co.uk	Poirot Art Deco Furnishings	6
 poison-apple-printshop.myshopify.com	Poison Apple Printshop	10
 poissonnerie-gagnon.myshopify.com	Poissonnerie Gagnon	10
 pokaesthetic.myshopify.com	https://pokaesthetic.myshopify.com	10
-poke-collect.com	Poke-Collect	22
+poke-collect.com	Poke-Collect	8
 poke-geek.fr	Poke-Geek	24
 pokeacon.myshopify.com	Collector Takeover	10
 pokebox.com.au	PokeBox Australia	24
@@ -143564,7 +143560,7 @@ solspel.com	Solspel	6
 solstice-ag.myshopify.com	Front Row Ag	10
 solstice-aromatics.myshopify.com	Solstice Aromatics	10
 solsticeintimates.com	Solsticeintimates	4
-solsticesunglasses.com	Solstice Sunglasses	22
+solsticesunglasses.com	Solstice Sunglasses	8
 soltam.co.il	Soltam	4
 soltecsis.com	Soltecsis	4
 solu-music.myshopify.com	Solu Music	10
@@ -149394,7 +149390,7 @@ tech-group.gr	Tech-Group.gr	6
 tech-life-inc.myshopify.com	TECH-LIFE	10
 tech-store0.myshopify.com	Tech Store0	10
 tech.co.za	tech.co.za	6
-tech21.com	Tech21 Ltd - US	22
+tech21.com	Tech21 Ltd - US	8
 tech4lifeca.myshopify.com	Tech4Life Enterprises	10
 tech4lifeus.myshopify.com	Tech4LifeUS	10
 tech5.co.za	Home Shop – shop	6
@@ -162705,7 +162701,7 @@ weexbundle.myshopify.com	Weexbundle	10
 weezietowels.com	Weezie Towels	24
 wefincarrentals.co.za	WeFinCarRentals	6
 wefix.co.za	weFix	22
-wefixfast.com.bd	WeFixFast	24
+wefixfast.com.bd	WeFixFast	9
 weflaps.store	Weflaps.Store	10
 weflatables.com	WeFlatables	6
 weflow.com	weflow.com	10
@@ -165878,7 +165874,6 @@ yesid.io	yesid.io	10
 yeslioness.myshopify.com	Yes Lioness Arts	10
 yesminaworld.myshopify.com	yesminaworld	10
 yesokmarket.com	Yesokmarket--Yes！Ok！Market！Yesokmarket!	6
-yesoulfitness.com	yesoulfitness.com	14
 yespark.fr	yespark.fr	4
 yespleasepapercrafts.com	Home -	6
 yess-belgium.myshopify.com	Yess Belgium	10
