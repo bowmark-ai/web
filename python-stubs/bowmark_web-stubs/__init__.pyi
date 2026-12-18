@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 6c8d8df170e7ba649c57416d98bfcef0fafe8aa6b2d8e1af7f30c3f683b76814
-# 104 capabilities, 1204 providers, 7571 typed functions, 20 refused.
+# Manifest version: 2ee9f351235f81584b9a47477ba75aeabc0efb2c3404188c8e3f799427ca9399
+# 104 capabilities, 1206 providers, 7580 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -42743,6 +42743,40 @@ class Prv_fomo_FomoWatchlistChange_Out(TypedDict):
     tokenAddress: str
     networkId: float
 
+class Prv_fomoapi_fomoapiStatus_Out(TypedDict):
+    status: str
+    updatedAt: str | None
+    note: str | None
+    components: list[Prv_fomoapi_fomoapiStatus_Out_components_item_Out]
+
+class Prv_fomoapi_fomoapiStatus_Out_components_item_Out(TypedDict):
+    name: str
+    status: str
+
+class Prv_fomoapi_fomoapiEndpointList_Out(TypedDict):
+    version: str | None
+    docs: str | None
+    results: list[Prv_fomoapi_fomoapiEndpoint_Out]
+    returned: float
+
+class Prv_fomoapi_fomoapiEndpoint_Out(TypedDict):
+    method: str
+    path: str
+    description: str
+
+class Prv_fomoapi_fomoapiTraderList_Out(TypedDict):
+    results: list[Prv_fomoapi_fomoapiTrader_Out]
+    returned: float
+    snapshotNote: str
+
+class Prv_fomoapi_fomoapiTrader_Out(TypedDict):
+    rank: float
+    handle: str
+    pnlUsd: float | None
+    solanaWallet: str | None
+    evmWallet: str | None
+    twitter: str | None
+
 class Prv_forbes_ForbesNewsList_Out(TypedDict):
     articles: list[Prv_forbes_ForbesArticle_Out]
 
@@ -44363,6 +44397,56 @@ class Prv_g2_G2Discussion_Out_discussions_item_Out(TypedDict):
     url: str
     question: str | None
     comments: float | None
+
+class Prv_gallup_searchArticles_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["date"]]
+
+class Prv_gallup_GallupArticleSearch_Out(TypedDict):
+    query: str
+    page: float
+    total: float
+    results: list[Prv_gallup_GallupArticleHit_Out]
+
+class Prv_gallup_GallupArticleHit_Out(TypedDict):
+    title: str
+    url: str
+    date: str | None
+    snippet: str | None
+
+class Prv_gallup_getArticle_args_In(TypedDict):
+    url: str
+
+class Prv_gallup_GallupArticle_Out(TypedDict):
+    url: str
+    title: str
+    tagline: str | None
+    summary: str | None
+    authors: list[str]
+    published: str | None
+    modified: str | None
+    section: str | None
+    topics: list[str]
+    body: str
+    methods: str | None
+    charts: list[Prv_gallup_GallupChartRef_Out]
+
+class Prv_gallup_GallupChartRef_Out(TypedDict):
+    id: str
+    version: str
+    title: str | None
+
+class Prv_gallup_getChartData_args_In(TypedDict):
+    id: str
+    version: str | float
+
+class Prv_gallup_GallupChartData_Out(TypedDict):
+    id: str
+    version: str | None
+    columns: list[str]
+    units: list[str] | None
+    rows: list[list[str]]
 
 class Prv_gap_GapSearchArgs_In(TypedDict):
     query: str
@@ -65181,6 +65265,25 @@ class Prv_lowes_LowesReview_Out(TypedDict):
     recommended: bool | None
     helpfulVotes: float
     notHelpfulVotes: float
+
+class Prv_lowes_LowesInventory_Out(TypedDict):
+    productId: str
+    store: Prv_lowes_LowesInventory_Out_store_Out
+    inStoreQuantity: float | None
+    inStock: bool
+    fulfillment: list[Prv_lowes_LowesFulfillment_Out]
+
+class Prv_lowes_LowesInventory_Out_store_Out(TypedDict):
+    storeId: str | None
+    name: str | None
+    city: str | None
+    zip: str | None
+
+class Prv_lowes_LowesFulfillment_Out(TypedDict):
+    method: Literal["pickup"] | Literal["parcel"] | Literal["truck"] | Literal["sameDay"]
+    available: bool
+    quantity: float | None
+    leadDays: float | None
 
 class Prv_lowes_LowesFindStoresArgs_In(TypedDict):
     query: str
@@ -104565,6 +104668,23 @@ class Prv_timeanddate_TimeanddateCalendarHoliday_Out(TypedDict):
     slug: str | None
     dayOff: bool
 
+class Prv_timeanddate_TimeanddateOnThisDayArgs_In(TypedDict):
+    month: NotRequired[float | str]
+    day: NotRequired[float]
+
+class Prv_timeanddate_TimeanddateOnThisDay_Out(TypedDict):
+    month: float
+    day: float
+    events: list[Prv_timeanddate_TimeanddateOnThisDayEntry_Out]
+    births: list[Prv_timeanddate_TimeanddateOnThisDayEntry_Out]
+    deaths: list[Prv_timeanddate_TimeanddateOnThisDayEntry_Out]
+    source: str
+
+class Prv_timeanddate_TimeanddateOnThisDayEntry_Out(TypedDict):
+    year: float | None
+    title: str
+    description: str | None
+
 class Prv_timeanddate_TimeanddateHolidayArgs_In(TypedDict):
     country: str
     holiday: str
@@ -104799,6 +104919,16 @@ class Prv_tmobile_TmobileAccountSummary_Out(TypedDict):
     title: str
     headings: list[str]
     warnings: list[str]
+
+class Prv_tmobile_TmobileBill_Out(TypedDict):
+    sourceUrl: str
+    dueDate: str | None
+    charges: list[Prv_tmobile_TmobileBill_Out_charges_item_Out]
+    warnings: list[str]
+
+class Prv_tmobile_TmobileBill_Out_charges_item_Out(TypedDict):
+    label: str
+    amount: str
 
 class Prv_tmobile_getUpgradeOffer_arg_In(TypedDict):
     devicePath: str
@@ -141402,6 +141532,30 @@ class Prv_fomo(Protocol):
         unmeasured.
         """
 
+class Prv_fomoapi(Protocol):
+    """FOMO API (fomo.family trader and wallet data): keyless service status, the endpoint
+    catalog, and the public top-100 traders snapshot.
+    """
+
+    async def getServiceStatus(self, /) -> Prv_fomoapi_fomoapiStatus_Out:
+        """Reads FOMO API's keyless /status endpoint: overall status (operational | degraded |
+        down) plus the api, liveData, alertStream and onchainStream components. THROWS if the
+        endpoint does not answer JSON.
+        """
+
+    async def listApiEndpoints(self, /) -> Prv_fomoapi_fomoapiEndpointList_Out:
+        """Lists the endpoints FOMO API's own keyless /v1 discovery document catalogs (method,
+        path, description), for fomo.family trader, wallet, leaderboard and token data. Data
+        endpoints need the caller's own API key from fomoapi.io/dashboard. THROWS if /v1 does
+        not answer JSON.
+        """
+
+    async def getTop100Traders(self, /) -> Prv_fomoapi_fomoapiTraderList_Out:
+        """Reads the public fomoapi.io/top100 snapshot of the top 100 fomo.family all-time traders:
+        rank, handle, source-reported PnL in USD, Solana and EVM wallets. No key needed; the
+        page is a dated snapshot, not live. THROWS if the page has no rows.
+        """
+
 class Prv_forbes(Protocol):
     """Search and browse business news, articles, and video content from Forbes."""
 
@@ -142161,6 +142315,28 @@ class Prv_g2(Protocol):
         question, comment count), with `coverage.nextCursor` naming the next `page` when G2 has
         one. Read off G2's own `comments.js` and `discuss.js` endpoints, which answer a plain
         GET where the HTML pages answer a DataDome 403.
+        """
+
+class Prv_gallup(Protocol):
+    """Gallup: public opinion poll articles, historical trends and their chart data,
+    presidential approval, research reports and CliftonStrengths theme pages, all logged
+    out.
+    """
+
+    async def searchArticles(self, args: Prv_gallup_searchArticles_args_In, /) -> Prv_gallup_GallupArticleSearch_Out:
+        """Searches Gallup News (news.gallup.com) articles and poll releases by keyword, e.g.
+        "abortion" or "presidential approval", relevance or newest first; returns title, link,
+        date and snippet, plus the total match count, 10 per page.
+        """
+
+    async def getArticle(self, args: Prv_gallup_getArticle_args_In, /) -> Prv_gallup_GallupArticle_Out:
+        """Reads one Gallup article by its URL (from searchArticles): headline, authors, dates,
+        topics, the full text, the Survey Methods note and the ids of the charts it embeds.
+        """
+
+    async def getChartData(self, args: Prv_gallup_getChartData_args_In, /) -> Prv_gallup_GallupChartData_Out:
+        """Returns the data table behind one Gallup chart (id and version from
+        getArticle().charts): column headers, units and rows, from the chart's own dataset.csv.
         """
 
 class Prv_gap(Protocol):
@@ -152925,6 +153101,12 @@ class Prv_lowes(Protocol):
         title, text, author, date, verified-purchase and incentivized flags, helpful votes, plus
         the total review count and Lowe's AI summary of them. A real browser load, so expect
         15-40 s.
+        """
+
+    async def checkStoreInventory(self, args: Prv_lowes_LowesGetProductArgs_In, /) -> Prv_lowes_LowesInventory_Out:
+        """Reads one Lowe's product stock at the nearest store to the call's exit location: units
+        on hand for pickup, and availability, quantity and lead days for pickup, parcel, truck
+        and same-day delivery. A real browser load, so expect 15-40 s.
         """
 
     async def findStores(self, args: Prv_lowes_LowesFindStoresArgs_In, /) -> Prv_lowes_LowesStoresResult_Out:
@@ -171193,6 +171375,12 @@ class Prv_timeanddate(Protocol):
         each date) plus the country's holiday list with day-off marks and slugs for getHoliday."
         """
 
+    async def getOnThisDay(self, args: Prv_timeanddate_TimeanddateOnThisDayArgs_In, /) -> Prv_timeanddate_TimeanddateOnThisDay_Out:
+        """Historical events, births and deaths on a calendar day — /on-this-day/<month>/<day> —
+        e.g. `getOnThisDay({ month: "december", day: 18 })` (defaults to today): each with its
+        year, title and a short description.
+        """
+
     async def getHoliday(self, args: Prv_timeanddate_TimeanddateHolidayArgs_In, /) -> Prv_timeanddate_TimeanddateHoliday_Out:
         """One holiday — /holidays/<country>/<holiday-slug> — e.g. `getHoliday({ country: "us",
         holiday: "thanksgiving-day" })`: what it is, whether it is a day off, and its dates and
@@ -171297,6 +171485,12 @@ class Prv_tmobile(Protocol):
         """Reads the signed-in caller's T-Mobile account page (www.t-mobile.com/account): its title
         and section headings. Needs the caller's own T-Mobile sign-in; a dead sign-in is
         reported as such.
+        """
+
+    async def getBill(self, opts: ConnectionOption | None = None, /) -> Prv_tmobile_TmobileBill_Out:
+        """Reads the signed-in caller's T-Mobile bill page (/account/billing): the labelled dollar
+        amounts and the due date. Needs the caller's own T-Mobile sign-in; throws when the page
+        carries no amounts.
         """
 
     async def getUpgradeOffer(self, arg: Prv_tmobile_getUpgradeOffer_arg_In, /) -> Prv_tmobile_TmobileUpgradeOffer_Out:
@@ -179331,6 +179525,7 @@ class BowmarkProviders(Protocol):
     fmb_org_uk: Prv_fmb_org_uk
     folsom_1015: Prv_folsom_1015
     fomo: Prv_fomo
+    fomoapi: Prv_fomoapi
     forbes: Prv_forbes
     ford: Prv_ford
     formax: Prv_formax
@@ -179346,6 +179541,7 @@ class BowmarkProviders(Protocol):
     frontiersin: Prv_frontiersin
     furniture: Prv_furniture
     g2: Prv_g2
+    gallup: Prv_gallup
     gap: Prv_gap
     gap_factory: Prv_gap_factory
     gasbuddy: Prv_gasbuddy

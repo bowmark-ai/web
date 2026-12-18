@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 6c8d8df170e7ba649c57416d98bfcef0fafe8aa6b2d8e1af7f30c3f683b76814
-// 7571 checked, 20 unchecked.
+// Manifest version: 2ee9f351235f81584b9a47477ba75aeabc0efb2c3404188c8e3f799427ca9399
+// 7580 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "6c8d8df170e7ba649c57416d98bfcef0fafe8aa6b2d8e1af7f30c3f683b76814",
+  "version": "2ee9f351235f81584b9a47477ba75aeabc0efb2c3404188c8e3f799427ca9399",
   "units": {
     "address_validation": {
       "defs": {
@@ -91537,6 +91537,19 @@ export const VALIDATORS: ValidatorTable = {
         "getReferrerDetails": "f188028c9a0a91b9"
       }
     },
+    "providers.fomoapi": {
+      "defs": {},
+      "functions": {
+        "getServiceStatus": [],
+        "listApiEndpoints": [],
+        "getTop100Traders": []
+      },
+      "digests": {
+        "getServiceStatus": "c8500428dcd92c55",
+        "listApiEndpoints": "c7f4eb4713eab282",
+        "getTop100Traders": "077d0c7798cf42ac"
+      }
+    },
     "providers.forbes": {
       "defs": {
         "GetArticleArgs": {
@@ -93998,6 +94011,109 @@ export const VALIDATORS: ValidatorTable = {
         "getProduct": "4e3863d160cc84ee",
         "listReviews": "8356805eb18503b4",
         "getDiscussion": "b680805d860d0ab0"
+      }
+    },
+    "providers.gallup": {
+      "defs": {},
+      "functions": {
+        "searchArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "relevance"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "date"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getChartData": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "id",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "version",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "string"
+                      },
+                      {
+                        "k": "number"
+                      }
+                    ]
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchArticles": "adc65f7f1f6ee603",
+        "getArticle": "3b8bc0a50350df95",
+        "getChartData": "b0a89af270189e7f"
       }
     },
     "providers.gap": {
@@ -141852,6 +141968,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "checkStoreInventory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LowesGetProductArgs"
+            },
+            "optional": false
+          }
+        ],
         "findStores": [
           {
             "name": "args",
@@ -141875,12 +142001,13 @@ export const VALIDATORS: ValidatorTable = {
         "listCategories": []
       },
       "digests": {
-        "search": "f7dc8efd40fd50de",
-        "getProduct": "550d46220def8474",
-        "getProductReviews": "0b322827e9fe5f10",
-        "findStores": "b951a2751b76ece5",
-        "getStore": "333cc2def71297b1",
-        "listCategories": "a18a51e7391c04d7"
+        "search": "e9571b0d21c39790",
+        "getProduct": "0a838c7f6f9344e4",
+        "getProductReviews": "3265866ab2219e3e",
+        "checkStoreInventory": "68b37ce363b7f8e0",
+        "findStores": "b8787250cce26731",
+        "getStore": "0d9725c70a41857c",
+        "listCategories": "76de93338e5e7a71"
       }
     },
     "providers.lufthansa": {
@@ -228757,6 +228884,33 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "TimeanddateOnThisDayArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "month",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "number"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "day",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "TimeanddatePastWeatherArgs": {
           "k": "object",
           "props": [
@@ -229012,6 +229166,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getOnThisDay": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddateOnThisDayArgs"
+            },
+            "optional": false
+          }
+        ],
         "getHoliday": [
           {
             "name": "args",
@@ -229044,24 +229208,25 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "1c0ca37c7438f180",
-        "findPlace": "cabf80f9bdc02d69",
-        "getLocalTime": "c127f6a431797cb7",
-        "getTimeZone": "6cdc193ce8ef1598",
-        "getSunTimes": "86ce76b27ccce320",
-        "getDstChanges": "09586d7eaff0e132",
-        "getWeather": "507b1ad19ed01a2b",
-        "planMeeting": "d1b770c212142824",
-        "getHourlyForecast": "81deedda95ab0442",
-        "getExtendedForecast": "aa0cbc6591e35701",
-        "getPastWeather": "b8da6578dd625c7b",
-        "getMoonTimes": "f0bea9aa97bc4dc3",
-        "getMoonPhases": "76cf7c3f9a3e8fa5",
-        "listHolidays": "a8c8a58e51d24253",
-        "getCalendar": "5341a419f03c7eca",
-        "getHoliday": "fb7febb227f328e9",
-        "addToDate": "11205b98e6c145c3",
-        "calculateDuration": "7d07907606eca751"
+        "search": "13555ee6cec0bc6c",
+        "findPlace": "d61426ae8960b9d8",
+        "getLocalTime": "52074cb299b73e6b",
+        "getTimeZone": "f389647b9c8ed3dc",
+        "getSunTimes": "d47f5147df374532",
+        "getDstChanges": "3c8612c90bf15784",
+        "getWeather": "69b704cb48e1b9bb",
+        "planMeeting": "fcd980cb365d9aac",
+        "getHourlyForecast": "cd51e87dd1924851",
+        "getExtendedForecast": "fd1f911e237de54a",
+        "getPastWeather": "3ffa18175e245f04",
+        "getMoonTimes": "873732c0feee3f20",
+        "getMoonPhases": "82d8087775241b2b",
+        "listHolidays": "5cfd59aed66ae4c6",
+        "getCalendar": "2b3769cb7a9009c9",
+        "getOnThisDay": "271d5089ce28f93c",
+        "getHoliday": "b6694890c8c8b63c",
+        "addToDate": "6e8536e66331e1f0",
+        "calculateDuration": "130c17de747ac169"
       }
     },
     "providers.titlenine": {
@@ -229328,6 +229493,27 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "getBill": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getUpgradeOffer": [
           {
             "name": "arg",
@@ -229373,20 +229559,21 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findDevices": "7896e48dbc90e22d",
-        "getDevice": "2fe6862765fa3bd3",
-        "listPlans": "f0e578d2e95731d4",
-        "listPrepaidPlans": "8d78bfa9367e9236",
-        "listHomeInternetPlans": "9be6634827ba17ef",
-        "listDeals": "da10035c536674c1",
-        "findStores": "ecc716afc98bd4da",
-        "checkCoverage": "e031ad42a1f7b6e9",
-        "checkHomeInternetAvailability": "51b63717c697c034",
-        "getTradeInValue": "1e4b54349160a350",
-        "getAccountSummary": "078350065a57eee9",
-        "getUpgradeOffer": "92408b089f4a6494",
-        "signup": "ede61d2930740f1d",
-        "confirmSignup": "0f66cd60a11892ce"
+        "findDevices": "3e6469ccaaed4be5",
+        "getDevice": "46ee109cc4f21774",
+        "listPlans": "e20b0590e3e83c3f",
+        "listPrepaidPlans": "df93ca96af37bbe8",
+        "listHomeInternetPlans": "dfc5b8bc48de063e",
+        "listDeals": "bcbcb8ec8067d483",
+        "findStores": "9e061fdc19cecf8f",
+        "checkCoverage": "7a1c36b1978a8b8c",
+        "checkHomeInternetAvailability": "2a260620599fd362",
+        "getTradeInValue": "bd949f474345556f",
+        "getAccountSummary": "b3869cb4f37235d7",
+        "getBill": "5cc275b8bfbc0a91",
+        "getUpgradeOffer": "52732490a3268796",
+        "signup": "7feda29221b4c25e",
+        "confirmSignup": "afd7840463dd761a"
       }
     },
     "providers.tmz": {
