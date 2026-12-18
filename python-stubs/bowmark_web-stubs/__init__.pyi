@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b54e2aff59c6fa421c48bb97353353039e30388317d3752f545fea5a2bd0d947
-# 104 capabilities, 1203 providers, 7563 typed functions, 20 refused.
+# Manifest version: 6c8d8df170e7ba649c57416d98bfcef0fafe8aa6b2d8e1af7f30c3f683b76814
+# 104 capabilities, 1204 providers, 7571 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -31019,6 +31019,27 @@ class Prv_developer_x_com_developer_x_comDocLink_Out(TypedDict):
     section: str | None
     index: str
 
+class Prv_developers_cloudflare_com_developers_cloudflare_comDocHitPage_Out(TypedDict):
+    results: list[Prv_developers_cloudflare_com_developers_cloudflare_comDocHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_developers_cloudflare_com_developers_cloudflare_comDocHit_Out(TypedDict):
+    title: str
+    url: str
+    product: str | None
+    snippet: str
+    kind: Literal["page"] | Literal["section"]
+
+class Prv_developers_cloudflare_com_developers_cloudflare_comDoc_Out(TypedDict):
+    url: str
+    title: str | None
+    description: str | None
+    body: str
+
 class Prv_developersopenai_DevelopersOpenaiGetDocPageArgs_In(TypedDict):
     path: NotRequired[str]
 
@@ -53396,6 +53417,9 @@ class Prv_huggingface_HuggingFaceCommentPosted_Out(TypedDict):
     posted: bool
     url: str
 
+class Prv_hulu_huluAccount_Out(TypedDict):
+    user: Mapping[str, Any]
+
 class Prv_hulu_huluWatchlist_Out(TypedDict):
     total: float
     titles: list[Prv_hulu_huluHubTitle_Out]
@@ -54296,6 +54320,21 @@ class Prv_ign_IgnMapChecklist_Out(TypedDict):
     slug: str
     taskCount: float | None
 
+class Prv_ign_IgnChecklistArgs_In(TypedDict):
+    gameSlug: str
+
+class Prv_ign_IgnChecklistList_Out(TypedDict):
+    gameSlug: str
+    checklists: list[Prv_ign_IgnChecklistSummary_Out]
+
+class Prv_ign_IgnChecklistSummary_Out(TypedDict):
+    id: float
+    name: str
+    slug: str
+    imageUrl: str | None
+    taskCount: float | None
+    category: str | None
+
 class Prv_ign_IgnPlaylistDiscovery_Out(TypedDict):
     sections: list[Prv_ign_IgnPlaylistSection_Out]
 
@@ -54543,6 +54582,11 @@ class Prv_ihg_ihgDestination_Out(TypedDict):
 class Prv_ihg_ihgBrand_Out(TypedDict):
     name: str
     slug: str | None
+    description: str | None
+    url: str
+
+class Prv_ihg_ihgOffer_Out(TypedDict):
+    title: str
     description: str | None
     url: str
 
@@ -86285,6 +86329,11 @@ class Prv_reddit_confirmSignup_return_u3_Out(TypedDict):
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
 
+class Prv_redfin_RedfinSignedList_Out(TypedDict):
+    items: list[Mapping[str, Any]]
+    count: float
+    warnings: list[str]
+
 class Prv_redfin_getHomeEstimate_home_u2_In(TypedDict):
     id: NotRequired[float]
     url: NotRequired[str]
@@ -115963,6 +116012,16 @@ class Prv_wunderground_WundergroundCat6Article_Out(TypedDict):
     body: str
     paragraphs: float
 
+class Prv_wunderground_WundergroundFavorites_Out(TypedDict):
+    favorites: list[Prv_wunderground_WundergroundFavorites_Out_favorites_item_Out]
+    count: float
+
+class Prv_wunderground_WundergroundFavorites_Out_favorites_item_Out(TypedDict):
+    name: str
+    placeId: str | None
+    stationId: str | None
+    isHome: bool
+
 class Prv_wunderground_WundergroundVideos_Out(TypedDict):
     playlist: str | None
     count: float
@@ -126477,7 +126536,7 @@ class Prv_attio(Protocol):
     async def getConnectionHealthcheck(self, /) -> Prv_attio_attioConnectionHealth_Out:
         """Attio backend connectivity check: `{ serverTimestamp }`, the server's current time."""
 
-    async def getAppVersionHealthcheck(self, args: Prv_attio_attioVersionArgs_In, /) -> Prv_attio_attioVersionHealth_Out:
+    async def getAppVersionHealthcheck(self, args: Prv_attio_attioVersionArgs_In | None = None, /) -> Prv_attio_attioVersionHealth_Out:
         """Attio web-app version check: `{ lockOutBefore }`, the time before which a loaded client
         build must refresh. Optional `{ current, loaded }`.
         """
@@ -136003,6 +136062,23 @@ class Prv_developer_x_com(Protocol):
         """Finds X developer docs pages whose title, url or description match the words of `query`
         (e.g. "create post", "rate limits", "oauth 2.0"), best match first (default 20). Pass a
         result's url to getDocPage.
+        """
+
+class Prv_developers_cloudflare_com(Protocol):
+    """Searches the Cloudflare developer docs (Workers, R2, D1, Durable Objects, …) for typed
+    hits, and reads one docs page as markdown.
+    """
+
+    async def searchDocs(self, query: str, /) -> Prv_developers_cloudflare_com_developers_cloudflare_comDocHitPage_Out:
+        """Searches the Cloudflare developer docs (developers.cloudflare.com) with the site's own
+        search and returns typed hits: title, url, product, snippet. Returns the top 10 hits for
+        the words you would type in the docs search box. THROWS if query is empty.
+        """
+
+    async def getDocPage(self, url: str, /) -> Prv_developers_cloudflare_com_developers_cloudflare_comDoc_Out:
+        """Reads one developers.cloudflare.com docs page by url or path (e.g.
+        "/workers/platform/pricing/") and returns title, description and markdown body. THROWS
+        on 404 or a url on another host.
         """
 
 class Prv_developersopenai(Protocol):
@@ -146807,6 +146883,11 @@ class Prv_hulu(Protocol):
     plan prices; the caller's watchlist and profiles.
     """
 
+    async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_hulu_huluAccount_Out:
+        """The caller's Hulu account record as Hulu returns it (home.hulu.com users/self). Needs
+        the caller signed in to Hulu.
+        """
+
     async def getWatchHistory(self, opts: ConnectionOption | None = None, /) -> Prv_hulu_huluWatchlist_Out:
         """The caller's recently watched Hulu titles: id, type, name, rating and genres per title.
         Needs the caller signed in to Hulu.
@@ -147218,6 +147299,11 @@ class Prv_ign(Protocol):
         checklists.
         """
 
+    async def listChecklists(self, args: Prv_ign_IgnChecklistArgs_In, /) -> Prv_ign_IgnChecklistList_Out:
+        """Lists a game's completion checklists (collectibles, trophies) with category, image and
+        task count.
+        """
+
     async def getPlaylistList(self, args: Prv_ign_IgnNoArgs_In, /) -> Prv_ign_IgnPlaylistDiscovery_Out:
         """Lists the curated Playlist collections on IGN's /playlist page, grouped by section, with
         each list's name, slug, description and item count.
@@ -147298,6 +147384,11 @@ class Prv_ihg(Protocol):
     async def listBrands(self, /) -> list[Prv_ihg_ihgBrand_Out]:
         """Lists IHG's hotel brands (Holiday Inn, Crowne Plaza, InterContinental, Kimpton, …) with
         each brand's slug, description and booking URL, read off ihg.com's brands page.
+        """
+
+    async def listOffers(self, /) -> list[Prv_ihg_ihgOffer_Out]:
+        """Lists IHG's current public deals and IHG One Rewards promotions (title, blurb,
+        learn-more URL), read off ihg.com's offers page.
         """
 
     async def getHotel(self, args: Prv_ihg_getHotel_args_In, /) -> Prv_ihg_ihgHotel_Out:
@@ -162851,6 +162942,16 @@ class Prv_redfin(Protocol):
     feet, status and link — live off Redfin's own map-search JSON.
     """
 
+    async def listFavorites(self, opts: ConnectionOption | None = None, /) -> Prv_redfin_RedfinSignedList_Out:
+        """The signed-in caller's favorited homes on Redfin, as Redfin's own rows. Needs the caller
+        signed in to redfin.com (the run pauses for the sign-in link).
+        """
+
+    async def listSavedSearches(self, opts: ConnectionOption | None = None, /) -> Prv_redfin_RedfinSignedList_Out:
+        """The signed-in caller's saved searches on Redfin, as Redfin's own rows. Needs the caller
+        signed in to redfin.com (the run pauses for the sign-in link).
+        """
+
     async def getHomeEstimate(self, home: float | str | Prv_redfin_getHomeEstimate_home_u2_In, /) -> Prv_redfin_RedfinHomeEstimate_Out:
         """The Redfin Estimate for one home by home id or URL: the estimated value, list and last
         sold price, and the comparable sales behind it.
@@ -176575,6 +176676,12 @@ class Prv_wunderground(Protocol):
         plain paragraphs.
         """
 
+    async def listFavorites(self, opts: ConnectionOption | None = None, /) -> Prv_wunderground_WundergroundFavorites_Out:
+        """The signed-in caller's saved favourite locations on Weather Underground —
+        `listFavorites()` — each with its name, place id or station id, and whether it is their
+        Home location. Needs the caller signed in.
+        """
+
     async def listVideos(self, /) -> Prv_wunderground_WundergroundVideos_Out:
         """Weather Underground's weather videos — e.g. `listVideos()`: the featured video (with its
         playback URL, description and date) and the playlist's other videos, each with title,
@@ -179123,6 +179230,7 @@ class BowmarkProviders(Protocol):
     designeer: Prv_designeer
     deutschepost: Prv_deutschepost
     developer_x_com: Prv_developer_x_com
+    developers_cloudflare_com: Prv_developers_cloudflare_com
     developersopenai: Prv_developersopenai
     deviantart: Prv_deviantart
     devto: Prv_devto

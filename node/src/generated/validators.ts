@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: b54e2aff59c6fa421c48bb97353353039e30388317d3752f545fea5a2bd0d947
-// 7563 checked, 20 unchecked.
+// Manifest version: 6c8d8df170e7ba649c57416d98bfcef0fafe8aa6b2d8e1af7f30c3f683b76814
+// 7571 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "b54e2aff59c6fa421c48bb97353353039e30388317d3752f545fea5a2bd0d947",
+  "version": "6c8d8df170e7ba649c57416d98bfcef0fafe8aa6b2d8e1af7f30c3f683b76814",
   "units": {
     "address_validation": {
       "defs": {
@@ -25369,7 +25369,7 @@ export const VALIDATORS: ValidatorTable = {
               "k": "ref",
               "name": "attioVersionArgs"
             },
-            "optional": false
+            "optional": true
           }
         ]
       },
@@ -25377,7 +25377,7 @@ export const VALIDATORS: ValidatorTable = {
         "searchHelp": "9202d0d99778d1b8",
         "getAgenticOnboardingAvailability": "7934803dcbbabc76",
         "getConnectionHealthcheck": "eee6492228c9eb4a",
-        "getAppVersionHealthcheck": "59ee9d3686d561af"
+        "getAppVersionHealthcheck": "94106e7b18054dda"
       }
     },
     "providers.audibel": {
@@ -64973,6 +64973,33 @@ export const VALIDATORS: ValidatorTable = {
         "getDocPage": "5f85af4ddd51b3fe",
         "listDocPages": "9702d268134d4ebe",
         "searchDocPages": "cfd021e2281943f6"
+      }
+    },
+    "providers.developers_cloudflare_com": {
+      "defs": {},
+      "functions": {
+        "searchDocs": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getDocPage": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchDocs": "0f9f9e8e044264b2",
+        "getDocPage": "97aeae6070e38f8d"
       }
     },
     "providers.developersopenai": {
@@ -114480,6 +114507,27 @@ export const VALIDATORS: ValidatorTable = {
     "providers.hulu": {
       "defs": {},
       "functions": {
+        "getAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getWatchHistory": [
           {
             "name": "opts",
@@ -114738,21 +114786,22 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getWatchHistory": "52fc85b639cd4417",
-        "getWatchlist": "52fc85b639cd4417",
-        "searchTitles": "153ac3caf8fcb07c",
-        "getSeries": "52d962142476ea2e",
-        "getMovie": "52d962142476ea2e",
-        "listEpisodes": "32cecf0b3ec32868",
-        "listGenres": "5205526a7cc37089",
-        "listNetworks": "53dc6edffc4233c7",
-        "listGenreTitles": "d8e1098a5f0c1ba2",
-        "listPlans": "777b4c93201f4528",
-        "listHubTitles": "c85c7a54903c4cab",
-        "getLiveTvPlan": "ec57c253dc5d24c0",
-        "listGuideArticles": "712495eb7197469c",
-        "getGuideArticle": "0a06697412423624",
-        "listNetworkTitles": "1161859fc4d7935c"
+        "getAccount": "4ec313d471b82489",
+        "getWatchHistory": "cb654d42bd9da7f6",
+        "getWatchlist": "cb654d42bd9da7f6",
+        "searchTitles": "3661a1ae4ba732ae",
+        "getSeries": "08667b389d8b3426",
+        "getMovie": "08667b389d8b3426",
+        "listEpisodes": "28cdefb8a78accd0",
+        "listGenres": "fb84ad19505f10d3",
+        "listNetworks": "02e04b2a1a9f4f7c",
+        "listGenreTitles": "4adb365e8750dbaa",
+        "listPlans": "7926efe27204b9e6",
+        "listHubTitles": "a5fc4c58dab9c57e",
+        "getLiveTvPlan": "dc30cec8261eba7e",
+        "listGuideArticles": "34c18bcd0297bf7a",
+        "getGuideArticle": "c683a3d92e7e62ef",
+        "listNetworkTitles": "6334030512b94bbc"
       }
     },
     "providers.humana_directory": {
@@ -115725,6 +115774,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "IgnChecklistArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "gameSlug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "IgnGameArgs": {
           "k": "object",
           "props": [
@@ -115833,6 +115894,16 @@ export const VALIDATORS: ValidatorTable = {
             "schema": {
               "k": "ref",
               "name": "IgnMapArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listChecklists": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnChecklistArgs"
             },
             "optional": false
           }
@@ -115979,22 +116050,23 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listMaps": "2188045dc87ae045",
-        "getMap": "ba3d32203b3824e2",
-        "getPlaylistList": "ec5a48f100868e80",
-        "getVideo": "80c72cf7777be17a",
-        "listVideos": "ae1684d379f69e76",
-        "getArticle": "6c267b8df9290947",
-        "getReview": "6c267b8df9290947",
-        "listReviews": "e3ffc0fc7b24f78e",
-        "listNews": "e3ffc0fc7b24f78e",
-        "listUpcomingReleases": "866661d9e3557344",
-        "getWiki": "8019203f649cfff3",
-        "getWikiPage": "e30fc678f8b191d4",
-        "search": "c57a7eb1970327c4",
-        "getMovie": "ef10df3308d08612",
-        "getTvShow": "ef10df3308d08612",
-        "getGame": "ef10df3308d08612"
+        "listMaps": "c19faba032e95e84",
+        "getMap": "b563db357b7bcc19",
+        "listChecklists": "967eab32e1306b70",
+        "getPlaylistList": "1c90da1a56079c97",
+        "getVideo": "6d8f4fda2082566e",
+        "listVideos": "276b8d98f445a956",
+        "getArticle": "de2c87f744f78eb3",
+        "getReview": "de2c87f744f78eb3",
+        "listReviews": "e58fa65cd49e8be6",
+        "listNews": "e58fa65cd49e8be6",
+        "listUpcomingReleases": "f20aa31d236cda85",
+        "getWiki": "be03260d1f2d37fd",
+        "getWikiPage": "2891db4038a1f131",
+        "search": "86f6573b9f7fe32f",
+        "getMovie": "5ec39e1ce8ce536e",
+        "getTvShow": "5ec39e1ce8ce536e",
+        "getGame": "5ec39e1ce8ce536e"
       }
     },
     "providers.ihg": {
@@ -116072,6 +116144,7 @@ export const VALIDATORS: ValidatorTable = {
           }
         ],
         "listBrands": [],
+        "listOffers": [],
         "getHotel": [
           {
             "name": "args",
@@ -116170,14 +116243,15 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "79350dbdad8c4554",
-        "searchDestinations": "f702774770c036ba",
-        "listBrands": "f6ba49f114de3b7b",
-        "getHotel": "d4b1f6c884a7b194",
-        "getHotelRates": "1f3374d44f73b2e7",
-        "getLoyaltyAccount": "389f2fd8d8539d6b",
-        "signup": "2a270a31617b98da",
-        "confirmSignup": "47338c4a1e340048"
+        "search": "2a5dc0aab4a19ba5",
+        "searchDestinations": "115f351bfa8d65fc",
+        "listBrands": "623e0a6edb6b6649",
+        "listOffers": "2c7829bc8846aad7",
+        "getHotel": "8eaa512459b6bb52",
+        "getHotelRates": "8e71e3cb3326b5df",
+        "getLoyaltyAccount": "edf0baba556fc4c7",
+        "signup": "a4159ea95d3d8939",
+        "confirmSignup": "b5326f21b602a156"
       }
     },
     "providers.ikea": {
@@ -190637,6 +190711,48 @@ export const VALIDATORS: ValidatorTable = {
     "providers.redfin": {
       "defs": {},
       "functions": {
+        "listFavorites": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listSavedSearches": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getHomeEstimate": [
           {
             "name": "home",
@@ -191150,18 +191266,20 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getHomeEstimate": "fd8a44373239c228",
-        "getHomeSchools": "425ae7c68e9b8d8f",
-        "getHome": "55de3f0ea7883643",
-        "findPlace": "bc849f9c5acdb820",
-        "getAgent": "b35c7effbee2292d",
-        "listOpenHouses": "28e9ec3f91349c93",
-        "getMarketData": "8243a5ad65241f59",
-        "searchSold": "d957a3aea5d6e49b",
-        "searchRentals": "2339b85319fc82ee",
-        "search": "0e2b0fc83f204720",
-        "signup": "7900e8de2357112d",
-        "confirmSignup": "2ac2799fee737df8"
+        "listFavorites": "7034e1e32d55e8ab",
+        "listSavedSearches": "7034e1e32d55e8ab",
+        "getHomeEstimate": "27d1a69f2a103d85",
+        "getHomeSchools": "4e9e5ffd381a9b7f",
+        "getHome": "b6866c47416f80a9",
+        "findPlace": "b90120c57b7fdd4c",
+        "getAgent": "ed49a8dcb3e02f14",
+        "listOpenHouses": "4e926f2f6b530889",
+        "getMarketData": "ba6845dcf3578d09",
+        "searchSold": "c407955b7baf1072",
+        "searchRentals": "c9ec57bad5f37e4d",
+        "search": "854c651b4afef064",
+        "signup": "2882aa8f3bc5e05a",
+        "confirmSignup": "223a6e8ecdee65e4"
       }
     },
     "providers.rei": {
@@ -254300,6 +254418,27 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listFavorites": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "listVideos": [],
         "listMaps": [
           {
@@ -254408,32 +254547,33 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchLocations": "c20be2f21d523c8f",
-        "findNearbyStations": "df4ac389741d4a94",
-        "getStationConditions": "c70c8dc78abc88f8",
-        "getStationHistory": "fa067d83b893c5a2",
-        "getStationRecentDays": "a5f0f8b1310142c6",
-        "getStationHistoryRange": "aad4dab23dcb78ae",
-        "getStationInfo": "29eec245aeb27bd7",
-        "getAirportHistory": "0b45a899d83892a0",
-        "getForecast": "7ea8440ed906cc5c",
-        "getCurrentConditions": "a4d953036f9ea0ff",
-        "getHourlyForecast": "dd5fa833f8b6a535",
-        "getWeatherAlerts": "e20738a6c9a8b674",
-        "getAirportHistoryRange": "126b967cdff990e8",
-        "getAirQuality": "1b5cedf93b27b81d",
-        "getPrecipitationForecast": "aac17a842f038f2d",
-        "listCat6Articles": "edfcc2c31091a34d",
-        "getCat6Article": "de088818cc2b46b5",
-        "listVideos": "b2c12e628ad33eea",
-        "listMaps": "0f03d4f7c46997ca",
-        "getMap": "bce6ed42b98d7a83",
-        "getRadarMap": "fbd7d0f6f23bc1df",
-        "listActiveStorms": "3d3f06144ed0d6a0",
-        "getStorm": "8c7b863e8d9e8711",
-        "getAlmanac": "2c5b5a4f6b65a9a1",
-        "signup": "dddfc289592ca1cc",
-        "confirmSignup": "a28bd3bbdd6c0432"
+        "searchLocations": "c84011606257a7e1",
+        "findNearbyStations": "fd00e827b32edcf8",
+        "getStationConditions": "48bde645f63ddd0d",
+        "getStationHistory": "4fbc944d56a033a5",
+        "getStationRecentDays": "ec49dca2e910138a",
+        "getStationHistoryRange": "fff4a5c07783e5a8",
+        "getStationInfo": "4ac39ac6aca0eee1",
+        "getAirportHistory": "2e55ad4a78959fa6",
+        "getForecast": "124c3fc9b9f07c28",
+        "getCurrentConditions": "bdf3ada100811504",
+        "getHourlyForecast": "7fb6b0375e873779",
+        "getWeatherAlerts": "b8bde45e25178d20",
+        "getAirportHistoryRange": "c05f796971dda0ce",
+        "getAirQuality": "0b080b80dd5a946c",
+        "getPrecipitationForecast": "177706bff2cf1bb6",
+        "listCat6Articles": "dee59caa18754e68",
+        "getCat6Article": "79de4a765e52aa59",
+        "listFavorites": "55c8e96e95437876",
+        "listVideos": "7449d6dbb81ca508",
+        "listMaps": "2eba2ef31551a47f",
+        "getMap": "731e125d689c649e",
+        "getRadarMap": "f43eb3ca8d2673a6",
+        "listActiveStorms": "8992850f2ae4c244",
+        "getStorm": "2a690dcc5877bc18",
+        "getAlmanac": "d2a34d40d17ba506",
+        "signup": "bb4ae5777da31c5b",
+        "confirmSignup": "befdcca2368b195d"
       }
     },
     "providers.x": {
