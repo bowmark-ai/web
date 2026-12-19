@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,168 sites, generated 2026-12-19.
+# Every website Bowmark covers: 167,170 sites, generated 2026-12-19.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -51203,7 +51203,7 @@ atila-electronic.com	atila-electronic.com	6
 atilla-co.myshopify.com	Atilla & Co	10
 atillierboutiquelondon.myshopify.com	Atillier Boutique	10
 atillustrations.myshopify.com	Allyson Travis Illustrations	10
-atipicishop.com	Atipicishop	24
+atipicishop.com	Atipicishop	9
 atipro.in	Atipro Audio	12
 atiqaodhobrand.com.pk	Atiqa Odho Brand	6
 atitifope.myshopify.com	Atitifope	10
@@ -60017,6 +60017,7 @@ bumblebee-play-cafe.myshopify.com	Bumblebee Play Cafe	10
 bumblefoot.myshopify.com	Bumblefoot	10
 bumbletoys.com	BumbleToys	22
 bumbletree.co.uk	Bumbletree	22
+bumbutoys.com	bumbutoys.com	1
 bumerstone.com	Bumer Stone	6
 bumfloat.myshopify.com	BumFloat	10
 bumiroastworks.myshopify.com	Bumiroastworks	8
@@ -68432,7 +68433,6 @@ crosslyt.com	crosslyt.com	6
 crossmyheartcollection.myshopify.com	crossmyheartcollection	10
 crossover-bible-fellowship.myshopify.com	Crossover Bible Fellowship	10
 crossoverconceptstore.com	CROSSOVER	22
-crossoverint.co.za	crossoverint.co.za	14
 crosspurpose.myshopify.com	CrossPurpose Merch	10
 crossraftert.myshopify.com	Cross Rafter T	10
 crossreach.org.uk	CrossReach Web Shop	6
@@ -90697,7 +90697,7 @@ healthdoseusa.myshopify.com	HealthDose	10
 healthefirst.com	Healthefirst	4
 healtheranutra.com	Healthera	6
 healthfab.in	Healthfab	22
-healthfarmnutrition.com	Healthfarm Nutrition	9
+healthfarmnutrition.com	Healthfarm Nutrition	22
 healthfountainshop.com	Health Fountain Shop	6
 healthfullcare.com	HealthFull Care 康富	6
 healthfulpursuit.com	Healthful Pursuit	6
@@ -94670,7 +94670,7 @@ iheartrenovations.com.au	Iheartrenovations	4
 iherbal.bg	iHerbal.bg	10
 iherbs.us	iherbs.us	8
 ihg-uae.com	IHG International Travel for Tourism.	6
-ihg.com	IHG Hotels & Resorts	7
+ihg.com	IHG Hotels & Resorts	8
 ihinges.com	China industrial hinges factory	6
 ihk-akademie-digital.de	Ihk-akademie-digital	4
 ihknives.com	Indy Hammered Knives	6
@@ -108420,6 +108420,7 @@ lupineenterprises.myshopify.com	SkinWalker Photography®	10
 lupinelights.com	Lupine Lighting Systems GmbH	22
 lupinenorthamerica.com	Lupinenorthamerica	6
 lupo.com.br	Lupo	22
+luponmedia.com	luponmedia.com	16
 luppolajo-shop-online.myshopify.com	Luppolajo Shop Online	10
 luqah.com	Luqah	4
 luqmaniherbs.com	Luqmani Herbs – Authentic Herbal Store in Dubai UAE	6
@@ -110020,6 +110021,7 @@ manly-lsc.myshopify.com	MANLY LSC	10
 manly-vale-public-school-uniform-shop.myshopify.com	MVPS Uniform Shop	10
 manlybands.com	manlybands.com	16
 manlybattery.com	Manlybattery	4
+manlykicks.com	manlykicks.com	1
 manlytshirt.com	Manlytshirt	22
 manmadebrand.com	manmadebrand.com	16
 mann-filter.com	mann-filter.com	28
@@ -116489,7 +116491,7 @@ musso.my	musso.my	10
 must-uva-drink-2.myshopify.com	Must Uva Drink	10
 mustachestore.com.br	mustachestore.com.br	8
 mustadeem.ae	Mustadeem - مستديم	6
-mustafacomputers.pk	MUSTAFA COMPUTERS	24
+mustafacomputers.pk	MUSTAFA COMPUTERS	9
 mustafajewellery.com	Mustafajewellery	4
 mustang-valley-sanctuary-2.myshopify.com	Mustang Valley Sanctuary	10
 mustangseats.com	Mustang Motorcycle Seats	22
@@ -129383,7 +129385,7 @@ processvalve.com	Process Valve & Equipment Co.	6
 prochoicenc.myshopify.com	The Pro-Choice NC Merch Shop	10
 prochoiceoh.myshopify.com	Abortion Forward Merch Shop	10
 procietyshop.com	Prociety	24
-procircuit.cl	procircuit	22
+procircuit.cl	procircuit	9
 procivil.es	Procivil	4
 proclipusa.com	ProClip USA	22
 procoatstore.com	ProCoat Store	6
@@ -144163,7 +144165,6 @@ spartoo.dk	spartoo.dk	3
 spartoo.es	spartoo.es	3
 spartoo.fi	spartoo.fi	3
 spartoo.gr	spartoo.gr	3
-spartoo.it	spartoo.it	3
 spartoo.net	spartoo.net	3
 spartoo.nl	spartoo.nl	3
 spartoo.pl	spartoo.pl	3
@@ -153634,7 +153635,7 @@ theyogacreative.com.au	The Yoga Creative	6
 theyogarevolution.co.uk	The Yoga Revolution	6
 theyoutobe.com	The You To Be - Live it, Feel it, and learn something new	6
 thez1.com	theZ1.com	10
-thezebra.com	The Zebra	15
+thezebra.com	The Zebra	16
 thezencrystals.com	The Zen Crystals	9
 thezfoldcase.com	The Z Fold Case	22
 thezoofactory.com	The Zoo Factory	6
@@ -154020,6 +154021,7 @@ tickled-pink-boutique-and-studio.myshopify.com	Tickled Pink Boutique & Studio	10
 ticksly.ru	ticksly.ru	3
 ticktech.com	ticktech.com	10
 ticro.com	TICRO MARKET	22
+tictex.com	tictex.com	5
 tidal-swimwear.myshopify.com	Tidal Swimwear	10
 tidalhardware.myshopify.com	Tidal Hardware, LLC	10
 tidbyt.com	Tidbyt	22
@@ -164557,7 +164559,7 @@ worldofeezoes.myshopify.com	World of Eezoes	10
 worldofharmonymusic.com	World of Harmony Music & Art	6
 worldofmmj.myshopify.com	mmj goods	10
 worldofooeema.com	OOEEMA	6
-worldofoorja.com	WorldOfOorja	22
+worldofoorja.com	WorldOfOorja	9
 worldofpadel.co.za	World of Padel	6
 worldofparts.com.au	Worldofparts	4
 worldofppe.co.uk	Worldofppe	4

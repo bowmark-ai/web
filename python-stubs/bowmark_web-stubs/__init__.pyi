@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3545672b20c1e1d1a3dd735e710b0986edafe4dff04115ad94cecb977f105fab
-# 104 capabilities, 1210 providers, 7607 typed functions, 20 refused.
+# Manifest version: 070eaf63c593e0ea1423ea62a00300c99ff9b0fa5b774e9fb4f4dedead2efb2c
+# 104 capabilities, 1210 providers, 7608 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -54954,6 +54954,26 @@ class Prv_ihg_ihgHotel_Out(TypedDict):
     roomCount: float | None
     status: str | None
     imageUrl: str | None
+
+class Prv_ihg_getHotelReviews_args_In(TypedDict):
+    hotel: str
+
+class Prv_ihg_ihgReview_Out(TypedDict):
+    nickname: str | None
+    title: str | None
+    text: str | None
+    rating: float | None
+    location: str | None
+    recommended: bool | None
+    pros: str | None
+    cons: str | None
+    memberStatus: str | None
+    checkoutDate: str | None
+    ratings: list[Prv_ihg_ihgReview_Out_ratings_item_Out]
+
+class Prv_ihg_ihgReview_Out_ratings_item_Out(TypedDict):
+    label: str
+    value: float
 
 class Prv_ihg_getHotelRates_args_In(TypedDict):
     hotel: str
@@ -148195,6 +148215,11 @@ class Prv_ihg(Protocol):
     async def getHotel(self, args: Prv_ihg_getHotel_args_In, /) -> Prv_ihg_ihgHotel_Out:
         """Reads one IHG hotel by its mnemonic (the id search() returns): name, brand, address,
         coordinates, front-desk phone, check-in/out times, room count and photo.
+        """
+
+    async def getHotelReviews(self, args: Prv_ihg_getHotelReviews_args_In, /) -> list[Prv_ihg_ihgReview_Out]:
+        """Reads the most recent guest reviews for one IHG hotel (hotel mnemonic): reviewer, title,
+        text, overall and per-aspect ratings, location and stay date.
         """
 
     async def getHotelRates(self, args: Prv_ihg_getHotelRates_args_In, /) -> Prv_ihg_ihgRow_Out:

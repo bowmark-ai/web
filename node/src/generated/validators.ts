@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 3545672b20c1e1d1a3dd735e710b0986edafe4dff04115ad94cecb977f105fab
-// 7607 checked, 20 unchecked.
+// Manifest version: 070eaf63c593e0ea1423ea62a00300c99ff9b0fa5b774e9fb4f4dedead2efb2c
+// 7608 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "3545672b20c1e1d1a3dd735e710b0986edafe4dff04115ad94cecb977f105fab",
+  "version": "070eaf63c593e0ea1423ea62a00300c99ff9b0fa5b774e9fb4f4dedead2efb2c",
   "units": {
     "address_validation": {
       "defs": {
@@ -116720,6 +116720,24 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getHotelReviews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "hotel",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getHotelRates": [
           {
             "name": "args",
@@ -116800,15 +116818,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "2a5dc0aab4a19ba5",
-        "searchDestinations": "115f351bfa8d65fc",
-        "listBrands": "623e0a6edb6b6649",
-        "listOffers": "2c7829bc8846aad7",
-        "getHotel": "8eaa512459b6bb52",
-        "getHotelRates": "8e71e3cb3326b5df",
-        "getLoyaltyAccount": "edf0baba556fc4c7",
-        "signup": "a4159ea95d3d8939",
-        "confirmSignup": "b5326f21b602a156"
+        "search": "26202ae69f78cc68",
+        "searchDestinations": "4278891285704694",
+        "listBrands": "18807dbe6cdd061e",
+        "listOffers": "bef6cefb6e480ac6",
+        "getHotel": "e0d0dd736b378447",
+        "getHotelReviews": "0a71d00a2c48f2f5",
+        "getHotelRates": "f76076afab4ca33e",
+        "getLoyaltyAccount": "7c915b4e1ad91e16",
+        "signup": "de8976f0902d04ae",
+        "confirmSignup": "036bd8f3fa0a713c"
       }
     },
     "providers.ikea": {
