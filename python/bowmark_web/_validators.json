@@ -1,5 +1,5 @@
 {
-  "version": "070eaf63c593e0ea1423ea62a00300c99ff9b0fa5b774e9fb4f4dedead2efb2c",
+  "version": "0e555ca3844e003ba586186d763f84d1bd1ace1fda0afe945584ec2c1e61be56",
   "units": {
     "address_validation": {
       "defs": {
@@ -9880,6 +9880,18 @@
             }
           ]
         },
+        "GetVideoTranscriptArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "ListLatestArgs": {
           "k": "object",
           "props": [
@@ -10017,6 +10029,16 @@
             "optional": false
           }
         ],
+        "getVideoTranscript": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetVideoTranscriptArgs"
+            },
+            "optional": false
+          }
+        ],
         "getVideo": [
           {
             "name": "args",
@@ -10060,13 +10082,14 @@
         ]
       },
       "digests": {
-        "listSections": "5516f67885ffdfe4",
-        "listSectionStories": "7c73e2e92756d987",
-        "getVideo": "f13a2a782f15dae1",
-        "listTopStories": "9fcf2084d7b20f0f",
-        "getArticle": "d18fcfce31e1002b",
-        "searchNews": "6b9130a68c48dd20",
-        "listLatestStories": "79cd223083ec9e09"
+        "listSections": "9850f3f7a31c6e50",
+        "listSectionStories": "4e178105a1bf16d9",
+        "getVideoTranscript": "83beacbdcb5562e8",
+        "getVideo": "c4d1b76e63731be2",
+        "listTopStories": "d15456a12792b7b0",
+        "getArticle": "deb384957b69a594",
+        "searchNews": "5110fc60545b798c",
+        "listLatestStories": "d0f31c0cd2541362"
       }
     },
     "providers.abercrombie": {
@@ -37508,6 +37531,33 @@
         "listMyGiftCards": "8655140a3bdff3ad"
       }
     },
+    "providers.bootbarn": {
+      "defs": {},
+      "functions": {
+        "search": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "20f6112b8c38dc90",
+        "getProduct": "be2a8b2436ea5ed9"
+      }
+    },
     "providers.borsheims": {
       "defs": {
         "ConfigureRingArgs": {
@@ -52423,6 +52473,18 @@
             }
           ]
         },
+        "GetDepartmentArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "GetDoctorArgs": {
           "k": "object",
           "props": [
@@ -52468,6 +52530,32 @@
                 "k": "string"
               },
               "optional": false
+            }
+          ]
+        },
+        "ListDepartmentsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -52742,6 +52830,26 @@
             "optional": false
           }
         ],
+        "listDepartments": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListDepartmentsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getDepartment": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetDepartmentArgs"
+            },
+            "optional": false
+          }
+        ],
         "listHealthTopics": [
           {
             "name": "args",
@@ -52754,16 +52862,18 @@
         ]
       },
       "digests": {
-        "searchSite": "3a84dd28bf4e1312",
-        "searchDrugs": "a02b328460b057a1",
-        "getDrug": "8023f3514653d08d",
-        "findDoctors": "1fb0124683cf3441",
-        "getDoctor": "4b0a66638e28a1c7",
-        "findLocations": "813665097d41830d",
-        "getLocation": "f77f8b129f1a4b4f",
-        "getHealthArticle": "2c6ff903153ef65d",
-        "searchHealthLibrary": "682b53e40d613f9c",
-        "listHealthTopics": "ee81b9d24ac62a72"
+        "searchSite": "af1e769fc8a6812e",
+        "searchDrugs": "bced46a10d2e15de",
+        "getDrug": "57bf156b61e0beb1",
+        "findDoctors": "d31e1c121857ede1",
+        "getDoctor": "e9bfb8fd98b4a771",
+        "findLocations": "cb8c16293e1af9a2",
+        "getLocation": "8e87256bcb279a95",
+        "getHealthArticle": "49390863606c4cb1",
+        "searchHealthLibrary": "cd1f8cfe0cc336e1",
+        "listDepartments": "2d40649b930de47c",
+        "getDepartment": "d0166ca2cd5797ac",
+        "listHealthTopics": "e15671fb9868afed"
       }
     },
     "providers.cliniko": {
@@ -55932,13 +56042,36 @@
             "optional": false
           }
         ],
-        "listSatTestDates": []
+        "listSatTestDates": [],
+        "listApCourses": [],
+        "getApCourse": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "course",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listApExamDates": []
       },
       "digests": {
-        "suggestColleges": "f65e8ed06c078910",
-        "searchColleges": "256d658004d8ec76",
-        "getCollege": "bc3591e79e3fe82a",
-        "listSatTestDates": "bf6bf4f01133ffdb"
+        "suggestColleges": "e9c26218a45805b6",
+        "searchColleges": "2283b9e3a825142d",
+        "getCollege": "e10be2f94b87deda",
+        "listSatTestDates": "f3bc3f59a5c1aa5b",
+        "listApCourses": "b82c3abce0c6e04b",
+        "getApCourse": "974758e5a9ce2635",
+        "listApExamDates": "107f00210986de92"
       }
     },
     "providers.compass_living": {
@@ -115052,6 +115185,27 @@
     "providers.hulu": {
       "defs": {},
       "functions": {
+        "listProfiles": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getAccount": [
           {
             "name": "opts",
@@ -115331,22 +115485,23 @@
         ]
       },
       "digests": {
-        "getAccount": "4ec313d471b82489",
-        "getWatchHistory": "cb654d42bd9da7f6",
-        "getWatchlist": "cb654d42bd9da7f6",
-        "searchTitles": "3661a1ae4ba732ae",
-        "getSeries": "08667b389d8b3426",
-        "getMovie": "08667b389d8b3426",
-        "listEpisodes": "28cdefb8a78accd0",
-        "listGenres": "fb84ad19505f10d3",
-        "listNetworks": "02e04b2a1a9f4f7c",
-        "listGenreTitles": "4adb365e8750dbaa",
-        "listPlans": "7926efe27204b9e6",
-        "listHubTitles": "a5fc4c58dab9c57e",
-        "getLiveTvPlan": "dc30cec8261eba7e",
-        "listGuideArticles": "34c18bcd0297bf7a",
-        "getGuideArticle": "c683a3d92e7e62ef",
-        "listNetworkTitles": "6334030512b94bbc"
+        "listProfiles": "034c04f3887b360f",
+        "getAccount": "5f45db2903b7e5d7",
+        "getWatchHistory": "95abd51f4940f9d7",
+        "getWatchlist": "95abd51f4940f9d7",
+        "searchTitles": "30e3fa2fc3035471",
+        "getSeries": "c72b0a6308e6e1bf",
+        "getMovie": "c72b0a6308e6e1bf",
+        "listEpisodes": "2dff826eec49fcea",
+        "listGenres": "338e1303340f922d",
+        "listNetworks": "39f15bd24db68a99",
+        "listGenreTitles": "fa1b1a70b47dc9cf",
+        "listPlans": "23efccbadab11dd4",
+        "listHubTitles": "aaae2c9e4bae5360",
+        "getLiveTvPlan": "f6bfbdbb9270297d",
+        "listGuideArticles": "35a321ceff5b4fa8",
+        "getGuideArticle": "298ff044aa5337a7",
+        "listNetworkTitles": "c2706bdd521214da"
       }
     },
     "providers.humana_directory": {
@@ -116366,6 +116521,18 @@
           "k": "object",
           "props": []
         },
+        "IgnPlaylistProfileArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "nickname",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "IgnSearchArgs": {
           "k": "object",
           "props": [
@@ -116449,6 +116616,16 @@
             "schema": {
               "k": "ref",
               "name": "IgnChecklistArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getPlaylistProfile": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnPlaylistProfileArgs"
             },
             "optional": false
           }
@@ -116595,23 +116772,24 @@
         ]
       },
       "digests": {
-        "listMaps": "c19faba032e95e84",
-        "getMap": "b563db357b7bcc19",
-        "listChecklists": "967eab32e1306b70",
-        "getPlaylistList": "1c90da1a56079c97",
-        "getVideo": "6d8f4fda2082566e",
-        "listVideos": "276b8d98f445a956",
-        "getArticle": "de2c87f744f78eb3",
-        "getReview": "de2c87f744f78eb3",
-        "listReviews": "e58fa65cd49e8be6",
-        "listNews": "e58fa65cd49e8be6",
-        "listUpcomingReleases": "f20aa31d236cda85",
-        "getWiki": "be03260d1f2d37fd",
-        "getWikiPage": "2891db4038a1f131",
-        "search": "86f6573b9f7fe32f",
-        "getMovie": "5ec39e1ce8ce536e",
-        "getTvShow": "5ec39e1ce8ce536e",
-        "getGame": "5ec39e1ce8ce536e"
+        "listMaps": "0bfdf73885d8cd8d",
+        "getMap": "4844edec866d1730",
+        "listChecklists": "06b090cb5ec6b6fe",
+        "getPlaylistProfile": "5c5100bc1c6ca4f6",
+        "getPlaylistList": "965b9ad81ce47b50",
+        "getVideo": "8573ef8ea6d62db0",
+        "listVideos": "3338434e423cb033",
+        "getArticle": "3874485a3476136d",
+        "getReview": "3874485a3476136d",
+        "listReviews": "df076284414f5afc",
+        "listNews": "df076284414f5afc",
+        "listUpcomingReleases": "add10fb64b078501",
+        "getWiki": "7f13f791485142a0",
+        "getWikiPage": "d93db96daf69dd7d",
+        "search": "f08e95a0369a89e5",
+        "getMovie": "1b38910de0ccd75a",
+        "getTvShow": "1b38910de0ccd75a",
+        "getGame": "1b38910de0ccd75a"
       }
     },
     "providers.ihg": {

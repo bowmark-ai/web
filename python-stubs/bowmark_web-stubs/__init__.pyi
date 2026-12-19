@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 070eaf63c593e0ea1423ea62a00300c99ff9b0fa5b774e9fb4f4dedead2efb2c
-# 104 capabilities, 1210 providers, 7608 typed functions, 20 refused.
+# Manifest version: 0e555ca3844e003ba586186d763f84d1bd1ace1fda0afe945584ec2c1e61be56
+# 104 capabilities, 1211 providers, 7618 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -4686,6 +4686,21 @@ class Prv_abcnews_ListCoverage_Out(TypedDict):
     partial: bool | None
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
+
+class Prv_abcnews_GetVideoTranscriptArgs_In(TypedDict):
+    id: str
+
+class Prv_abcnews_VideoTranscript_Out(TypedDict):
+    id: str
+    captionsUrl: str
+    cueCount: float
+    cues: list[Prv_abcnews_VideoTranscript_Out_cues_item_Out]
+    text: str
+
+class Prv_abcnews_VideoTranscript_Out_cues_item_Out(TypedDict):
+    startSeconds: float
+    endSeconds: float
+    text: str
 
 class Prv_abcnews_GetVideoArgs_In(TypedDict):
     id: str
@@ -17755,6 +17770,29 @@ class Prv_booksy_booksyMyGiftCard_Out_services_item_Out(TypedDict):
     serviceVariantId: float | None
     name: str | None
 
+class Prv_bootbarn_BootbarnSearchResult_Out(TypedDict):
+    query: str
+    products: list[Prv_bootbarn_BootbarnProduct_Out]
+
+class Prv_bootbarn_BootbarnProduct_Out(TypedDict):
+    id: str
+    title: str
+    brand: str | None
+    price: float | None
+    url: str
+    image: str | None
+
+class Prv_bootbarn_BootbarnProductDetail_Out(TypedDict):
+    id: str
+    title: str
+    brand: str | None
+    url: str
+    image: str | None
+    price: float | None
+    currency: str | None
+    inStock: bool
+    sku: str | None
+
 class Prv_borsheims_BorsheimsSearchResult_Out(TypedDict):
     name: str
     url: str
@@ -25529,6 +25567,44 @@ class Prv_cleveland_clinic_SearchHealthLibraryArgs_In(TypedDict):
     limit: NotRequired[float]
     offset: NotRequired[float]
 
+class Prv_cleveland_clinic_ListDepartmentsArgs_In(TypedDict):
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_cleveland_clinic_DepartmentPage_Out(TypedDict):
+    total: float
+    items: list[Prv_cleveland_clinic_DepartmentRow_Out]
+    coverage: Prv_cleveland_clinic_ListCoverage_Out
+
+class Prv_cleveland_clinic_DepartmentRow_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+
+class Prv_cleveland_clinic_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_cleveland_clinic_GetDepartmentArgs_In(TypedDict):
+    slug: str
+
+class Prv_cleveland_clinic_Department_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    summary: str | None
+    overview: str | None
+    links: list[Prv_cleveland_clinic_Department_Out_links_item_Out]
+
+class Prv_cleveland_clinic_Department_Out_links_item_Out(TypedDict):
+    label: str
+    url: str
+
 class Prv_cleveland_clinic_ListHealthTopicsArgs_In(TypedDict):
     kind: Literal["diseases"] | Literal["symptoms"] | Literal["treatments"] | Literal["diagnostics"] | Literal["procedures"] | Literal["body"] | Literal["articles"] | Literal["drugs"]
     limit: NotRequired[float]
@@ -27170,6 +27246,45 @@ class Prv_collegeboard_collegeboardSatTestDate_Out(TypedDict):
     finalRegistrationAt: str | None
     internationalFinalRegistrationAt: str | None
     availableInternationally: bool
+
+class Prv_collegeboard_collegeboardApCoursesResult_Out(TypedDict):
+    courses: list[Prv_collegeboard_collegeboardApCourseRef_Out]
+
+class Prv_collegeboard_collegeboardApCourseRef_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+
+class Prv_collegeboard_getApCourse_args_In(TypedDict):
+    course: str
+
+class Prv_collegeboard_collegeboardApCourse_Out(TypedDict):
+    slug: str
+    name: str
+    url: str
+    description: str | None
+    skills: list[str]
+    collegeEquivalent: str | None
+    recommendedPrerequisites: str | None
+    examDate: str | None
+    units: list[Prv_collegeboard_collegeboardApUnit_Out]
+
+class Prv_collegeboard_collegeboardApUnit_Out(TypedDict):
+    title: str
+    summary: str | None
+    topics: list[str]
+    examWeight: str | None
+
+class Prv_collegeboard_collegeboardApExamSchedule_Out(TypedDict):
+    title: str
+    schedule: list[Prv_collegeboard_collegeboardApExamSlot_Out]
+    portfolioDeadlines: list[str]
+
+class Prv_collegeboard_collegeboardApExamSlot_Out(TypedDict):
+    date: str
+    week: str
+    session1: list[str]
+    session2: list[str]
 
 class Prv_compass_living_CommunityWithForms_Out(TypedDict):
     name: str
@@ -53757,6 +53872,9 @@ class Prv_huggingface_HuggingFaceCommentPosted_Out(TypedDict):
     posted: bool
     url: str
 
+class Prv_hulu_huluProfiles_Out(TypedDict):
+    profiles: list[Mapping[str, Any]]
+
 class Prv_hulu_huluAccount_Out(TypedDict):
     user: Mapping[str, Any]
 
@@ -54675,13 +54793,28 @@ class Prv_ign_IgnChecklistSummary_Out(TypedDict):
     taskCount: float | None
     category: str | None
 
-class Prv_ign_IgnPlaylistDiscovery_Out(TypedDict):
-    sections: list[Prv_ign_IgnPlaylistSection_Out]
+class Prv_ign_IgnPlaylistProfileArgs_In(TypedDict):
+    nickname: str
 
-class Prv_ign_IgnPlaylistSection_Out(TypedDict):
-    name: str
-    description: str | None
-    playlists: list[Prv_ign_IgnPlaylist_Out]
+class Prv_ign_IgnPlaylistProfile_Out(TypedDict):
+    nickname: str
+    name: str | None
+    about: str | None
+    website: str | None
+    avatarUrl: str | None
+    privacy: str | None
+    library: Prv_ign_IgnLibraryCounts_Out | None
+    lists: list[Prv_ign_IgnPlaylist_Out]
+    listCount: float | None
+
+class Prv_ign_IgnLibraryCounts_Out(TypedDict):
+    inLibrary: float | None
+    playing: float | None
+    completed: float | None
+    archived: float | None
+    paused: float | None
+    wishlist: float | None
+    backlog: float | None
 
 class Prv_ign_IgnPlaylist_Out(TypedDict):
     id: float
@@ -54691,6 +54824,14 @@ class Prv_ign_IgnPlaylist_Out(TypedDict):
     thumbnailUrl: str | None
     itemCount: float | None
     updatedAt: str | None
+
+class Prv_ign_IgnPlaylistDiscovery_Out(TypedDict):
+    sections: list[Prv_ign_IgnPlaylistSection_Out]
+
+class Prv_ign_IgnPlaylistSection_Out(TypedDict):
+    name: str
+    description: str | None
+    playlists: list[Prv_ign_IgnPlaylist_Out]
 
 class Prv_ign_IgnVideoArgs_In(TypedDict):
     slug: str
@@ -123609,6 +123750,11 @@ class Prv_abcnews(Protocol):
         Business and the rest) in the order the front shows them.
         """
 
+    async def getVideoTranscript(self, args: Prv_abcnews_GetVideoTranscriptArgs_In, /) -> Prv_abcnews_VideoTranscript_Out:
+        """Read the spoken transcript of an ABC News video from its captions track, as timed cues
+        and as plain text.
+        """
+
     async def getVideo(self, args: Prv_abcnews_GetVideoArgs_In, /) -> Prv_abcnews_Video_Out:
         """Read one ABC News video by URL or id: title, description, duration, publish time,
         section, keywords, thumbnail, HLS stream and captions URL.
@@ -130049,6 +130195,21 @@ class Prv_booksy(Protocol):
         and business. Paged.
         """
 
+class Prv_bootbarn(Protocol):
+    """Boot Barn western and work wear: search the catalog for boots, jeans, hats and more with
+    brand and price, and read one product's price and stock.
+    """
+
+    async def search(self, query: str, /) -> Prv_bootbarn_BootbarnSearchResult_Out:
+        """Searches Boot Barn's own results page for `query`: the first page of matching products
+        (title, brand, price in USD, url, image).
+        """
+
+    async def getProduct(self, url: str, /) -> Prv_bootbarn_BootbarnProductDetail_Out:
+        """Reads one Boot Barn product page by the url search() returns (absolute or
+        site-relative): title, brand, price, currency and whether it is in stock.
+        """
+
 class Prv_borsheims(Protocol):
     """Reads Borsheims' live product catalog and composes a setting + diamond into a priced
     ring, straight off borsheims.com's own embedded product data — no key, no browser.
@@ -133916,6 +134077,16 @@ class Prv_cleveland_clinic(Protocol):
         getHealthArticle.
         """
 
+    async def listDepartments(self, args: Prv_cleveland_clinic_ListDepartmentsArgs_In, /) -> Prv_cleveland_clinic_DepartmentPage_Out:
+        """List Cleveland Clinic institutes, departments and centers, each with the slug
+        getDepartment takes.
+        """
+
+    async def getDepartment(self, args: Prv_cleveland_clinic_GetDepartmentArgs_In, /) -> Prv_cleveland_clinic_Department_Out:
+        """Read one institute or department by slug or url: overview, and its staff,
+        clinical-trial, location and appointment links.
+        """
+
     async def listHealthTopics(self, args: Prv_cleveland_clinic_ListHealthTopicsArgs_In, /) -> Prv_cleveland_clinic_HealthTopicPage_Out:
         """List every Health Library topic of one kind, A to Z, one page at a time."""
 
@@ -134688,6 +134859,19 @@ class Prv_collegeboard(Protocol):
     async def listSatTestDates(self, /) -> Prv_collegeboard_collegeboardSatDatesResult_Out:
         """Upcoming SAT test dates from College Board's own dates feed: title, date and the final
         registration deadline (US and international).
+        """
+
+    async def listApCourses(self, /) -> Prv_collegeboard_collegeboardApCoursesResult_Out:
+        """List every AP course on AP Students (about 44) with the slug getApCourse takes."""
+
+    async def getApCourse(self, args: Prv_collegeboard_getApCourse_args_In, /) -> Prv_collegeboard_collegeboardApCourse_Out:
+        """Read one AP course page by slug: description, skills, college equivalent, prerequisites,
+        exam date, and each unit's topics and exam weight.
+        """
+
+    async def listApExamDates(self, /) -> Prv_collegeboard_collegeboardApExamSchedule_Out:
+        """The AP exam calendar for the coming May: each day's morning and afternoon exams, plus AP
+        Digital Portfolio deadlines.
         """
 
 class Prv_compass_living(Protocol):
@@ -147704,6 +147888,11 @@ class Prv_hulu(Protocol):
     plan prices; the caller's watchlist and profiles.
     """
 
+    async def listProfiles(self, opts: ConnectionOption | None = None, /) -> Prv_hulu_huluProfiles_Out:
+        """The profiles on the caller's Hulu account, as Hulu returns them (home.hulu.com
+        users/self/profiles). Needs the caller signed in to Hulu.
+        """
+
     async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_hulu_huluAccount_Out:
         """The caller's Hulu account record as Hulu returns it (home.hulu.com users/self). Needs
         the caller signed in to Hulu.
@@ -148123,6 +148312,11 @@ class Prv_ign(Protocol):
     async def listChecklists(self, args: Prv_ign_IgnChecklistArgs_In, /) -> Prv_ign_IgnChecklistList_Out:
         """Lists a game's completion checklists (collectibles, trophies) with category, image and
         task count.
+        """
+
+    async def getPlaylistProfile(self, args: Prv_ign_IgnPlaylistProfileArgs_In, /) -> Prv_ign_IgnPlaylistProfile_Out:
+        """Reads a public IGN Playlist profile by nickname: library counts by status and the user's
+        public lists.
         """
 
     async def getPlaylistList(self, args: Prv_ign_IgnNoArgs_In, /) -> Prv_ign_IgnPlaylistDiscovery_Out:
@@ -179984,6 +180178,7 @@ class BowmarkProviders(Protocol):
     booker: Prv_booker
     booking_com: Prv_booking_com
     booksy: Prv_booksy
+    bootbarn: Prv_bootbarn
     borsheims: Prv_borsheims
     boulevard: Prv_boulevard
     bowmark: Prv_bowmark
