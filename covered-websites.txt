@@ -47556,7 +47556,6 @@ amantyle.com	Amantyle	4
 amanuta.myshopify.com	Amanuta	10
 amar360.com	Amar360.com	6
 amara-fiore.com	amara-fiore.com	14
-amarancreators.com	amarancreators.com	14
 amarantobiolanghe.myshopify.com	Amaranto Bio Shop	10
 amarantoscakes.com.au	Amarantos Cakes	6
 amarapolewear.myshopify.com	Amara Polewear	10
@@ -77545,6 +77544,7 @@ ensemble-nashville.myshopify.com	Nashville's Best Boutique	10
 ensemblepakistan.com	Ensemble Pakistan	6
 enso-apothecary.myshopify.com	Enso Apothecary	10
 enso-forge.com	-	6
+ensoconnect.com	ensoconnect.com	26
 ensorings.com	ensorings.com	16
 ensusalud.com	Ensusalud	4
 ent-associates.myshopify.com	ENT Associates	10
@@ -108269,7 +108269,6 @@ lunasplendida.com	Luna Splendida	6
 lunastreasures-2.myshopify.com	Luna's Treasures®	10
 lunatoyverse.com	Lunatoyverse	4
 lunaute.myshopify.com	LUNAUTE専門店	10
-lunavows.com	lunavows.com	14
 lunazera.myshopify.com	AmidaByZaa	10
 lunazone.com	Lunazone.com	10
 lunch-box-crew.myshopify.com	Lunch Box Crew	10
@@ -154463,6 +154462,7 @@ tldview.myshopify.com	tldview	10
 tleandboutique-com.myshopify.com	Turquoise Leopard Embroidery & Boutique	10
 tlob.in	Trendy Look Online Boutique	6
 tlomarketplace.myshopify.com	TLO Marketplace	10
+tlooto.com	tlooto.com	20
 tlpc.world	TLPC.World	10
 tlpnb.com	tlpnb.com	1
 tlvfinestbudz.cc	TLV Finest Budz	6
