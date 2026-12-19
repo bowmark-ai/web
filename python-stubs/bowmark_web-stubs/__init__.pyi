@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 257032f8f74343db042ee9750a7fd40e060284247de9773c3546c9538401604a
-# 104 capabilities, 1212 providers, 7621 typed functions, 20 refused.
+# Manifest version: 0e48bfb2e8d73e4c7842035871906d6cfc19cb143218b6d47baf8b6714186352
+# 104 capabilities, 1212 providers, 7625 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -105596,6 +105596,37 @@ class Prv_tmobile_TmobileBill_Out_charges_item_Out(TypedDict):
     label: str
     amount: str
 
+class Prv_tmobile_TmobileLineList_Out(TypedDict):
+    sourceUrl: str
+    lines: list[Prv_tmobile_TmobileLineList_Out_lines_item_Out]
+    total: float
+
+class Prv_tmobile_TmobileLineList_Out_lines_item_Out(TypedDict):
+    phoneNumber: str
+    label: str | None
+
+class Prv_tmobile_TmobileUsage_Out(TypedDict):
+    sourceUrl: str
+    items: list[Prv_tmobile_TmobileUsage_Out_items_item_Out]
+
+class Prv_tmobile_TmobileUsage_Out_items_item_Out(TypedDict):
+    label: str
+    value: str
+
+class Prv_tmobile_TmobileBillHistory_Out(TypedDict):
+    sourceUrl: str
+    bills: list[Prv_tmobile_TmobileBillHistory_Out_bills_item_Out]
+    total: float
+
+class Prv_tmobile_TmobileBillHistory_Out_bills_item_Out(TypedDict):
+    date: str
+    amount: str
+
+class Prv_tmobile_TmobileUpgradeEligibility_Out(TypedDict):
+    sourceUrl: str
+    eligible: bool
+    statement: str
+
 class Prv_tmobile_getUpgradeOffer_arg_In(TypedDict):
     devicePath: str
     tradeInModel: NotRequired[str]
@@ -172482,6 +172513,28 @@ class Prv_tmobile(Protocol):
         """Reads the signed-in caller's T-Mobile bill page (/account/billing): the labelled dollar
         amounts and the due date. Needs the caller's own T-Mobile sign-in; throws when the page
         carries no amounts.
+        """
+
+    async def listLines(self, opts: ConnectionOption | None = None, /) -> Prv_tmobile_TmobileLineList_Out:
+        """Lists the phone numbers on the signed-in caller's T-Mobile account (/account/lines).
+        Needs the caller's own T-Mobile sign-in; throws when the page carries no phone numbers.
+        """
+
+    async def getUsage(self, opts: ConnectionOption | None = None, /) -> Prv_tmobile_TmobileUsage_Out:
+        """Reads the signed-in caller's T-Mobile usage page (/account/usage): labelled data, minute
+        and text amounts. Needs the caller's own T-Mobile sign-in; throws when the page carries
+        none.
+        """
+
+    async def listBillHistory(self, opts: ConnectionOption | None = None, /) -> Prv_tmobile_TmobileBillHistory_Out:
+        """Lists the signed-in caller's past T-Mobile bills (/account/billing/history) as date and
+        amount. Needs the caller's own T-Mobile sign-in; throws when the page carries none.
+        """
+
+    async def getUpgradeEligibility(self, opts: ConnectionOption | None = None, /) -> Prv_tmobile_TmobileUpgradeEligibility_Out:
+        """Reads whether the signed-in caller's T-Mobile account is eligible for a phone upgrade
+        (/account/upgrade). Needs the caller's own T-Mobile sign-in; throws when the page states
+        neither.
         """
 
     async def getUpgradeOffer(self, arg: Prv_tmobile_getUpgradeOffer_arg_In, /) -> Prv_tmobile_TmobileUpgradeOffer_Out:

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 257032f8f74343db042ee9750a7fd40e060284247de9773c3546c9538401604a
-// 104 capabilities, 1212 providers, 7649 typed functions, 20 refused.
+// Manifest version: 0e48bfb2e8d73e4c7842035871906d6cfc19cb143218b6d47baf8b6714186352
+// 104 capabilities, 1212 providers, 7653 typed functions, 20 refused.
 // 154,689 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 32,446 sites under bowmark.sites, 437,779 functions, sharing 6,219 interface(s).
 //
@@ -159098,6 +159098,29 @@ interface TmobileBill {
   warnings: string[];
 }
 
+interface TmobileLineList {
+  sourceUrl: string;
+  lines: { phoneNumber: string; label: string | null }[];
+  total: number;
+}
+
+interface TmobileUsage {
+  sourceUrl: string;
+  items: { label: string; value: string }[];
+}
+
+interface TmobileBillHistory {
+  sourceUrl: string;
+  bills: { date: string; amount: string }[];
+  total: number;
+}
+
+interface TmobileUpgradeEligibility {
+  sourceUrl: string;
+  eligible: boolean;
+  statement: string;
+}
+
   /**
    * t-mobile.com's own device-page pricing call — real list price, real monthly financing, and
    * the site's own per-trade-in-device credit tiers, read through a real browser session (the
@@ -159189,6 +159212,31 @@ interface TmobileBill {
      * carries no amounts.
      */
     getBill(opts?: ConnectionOption): Promise<TmobileBill>;
+
+    /**
+     * Lists the phone numbers on the signed-in caller's T-Mobile account (/account/lines). Needs
+     * the caller's own T-Mobile sign-in; throws when the page carries no phone numbers.
+     */
+    listLines(opts?: ConnectionOption): Promise<TmobileLineList>;
+
+    /**
+     * Reads the signed-in caller's T-Mobile usage page (/account/usage): labelled data, minute and
+     * text amounts. Needs the caller's own T-Mobile sign-in; throws when the page carries none.
+     */
+    getUsage(opts?: ConnectionOption): Promise<TmobileUsage>;
+
+    /**
+     * Lists the signed-in caller's past T-Mobile bills (/account/billing/history) as date and
+     * amount. Needs the caller's own T-Mobile sign-in; throws when the page carries none.
+     */
+    listBillHistory(opts?: ConnectionOption): Promise<TmobileBillHistory>;
+
+    /**
+     * Reads whether the signed-in caller's T-Mobile account is eligible for a phone upgrade
+     * (/account/upgrade). Needs the caller's own T-Mobile sign-in; throws when the page states
+     * neither.
+     */
+    getUpgradeEligibility(opts?: ConnectionOption): Promise<TmobileUpgradeEligibility>;
 
     /**
      * Reads one t-mobile.com device page's own pricing call (list price, monthly financing, and

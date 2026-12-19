@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 257032f8f74343db042ee9750a7fd40e060284247de9773c3546c9538401604a
-// 7621 checked, 20 unchecked.
+// Manifest version: 0e48bfb2e8d73e4c7842035871906d6cfc19cb143218b6d47baf8b6714186352
+// 7625 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "257032f8f74343db042ee9750a7fd40e060284247de9773c3546c9538401604a",
+  "version": "0e48bfb2e8d73e4c7842035871906d6cfc19cb143218b6d47baf8b6714186352",
   "units": {
     "address_validation": {
       "defs": {
@@ -230586,6 +230586,90 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "listLines": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getUsage": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listBillHistory": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getUpgradeEligibility": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getUpgradeOffer": [
           {
             "name": "arg",
@@ -230631,21 +230715,25 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findDevices": "3e6469ccaaed4be5",
-        "getDevice": "46ee109cc4f21774",
-        "listPlans": "e20b0590e3e83c3f",
-        "listPrepaidPlans": "df93ca96af37bbe8",
-        "listHomeInternetPlans": "dfc5b8bc48de063e",
-        "listDeals": "bcbcb8ec8067d483",
-        "findStores": "9e061fdc19cecf8f",
-        "checkCoverage": "7a1c36b1978a8b8c",
-        "checkHomeInternetAvailability": "2a260620599fd362",
-        "getTradeInValue": "bd949f474345556f",
-        "getAccountSummary": "b3869cb4f37235d7",
-        "getBill": "5cc275b8bfbc0a91",
-        "getUpgradeOffer": "52732490a3268796",
-        "signup": "7feda29221b4c25e",
-        "confirmSignup": "afd7840463dd761a"
+        "findDevices": "342565678058f886",
+        "getDevice": "8f49841745dfcb2d",
+        "listPlans": "e6a24d0f54e90164",
+        "listPrepaidPlans": "7c6af0fa7083af94",
+        "listHomeInternetPlans": "e771ec0b0159a1a3",
+        "listDeals": "6910289b3933383c",
+        "findStores": "54159546b59fdf22",
+        "checkCoverage": "9d01ebc63e020b1b",
+        "checkHomeInternetAvailability": "de22f4e44a11d39f",
+        "getTradeInValue": "65b1027656fc89d3",
+        "getAccountSummary": "0ce3f99d9c44b68c",
+        "getBill": "890b06cf5233e35f",
+        "listLines": "4471c385b1415359",
+        "getUsage": "13893ff6987549c4",
+        "listBillHistory": "a6727ec187b5c5d6",
+        "getUpgradeEligibility": "89c6c04655278d3c",
+        "getUpgradeOffer": "2e496b61b94c7fed",
+        "signup": "a66926fb612d82ac",
+        "confirmSignup": "b07fee8df931eaee"
       }
     },
     "providers.tmz": {
