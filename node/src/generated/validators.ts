@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 47cda4e1174a52ead2139c001c4be7ee17172aa0e7e889cebd7f9546597adf0f
-// 7646 checked, 20 unchecked.
+// Manifest version: 7fc57277eb5aafd8135839d5ca0c53aba1553cb02b26e9a7f434b906861291b0
+// 7655 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "47cda4e1174a52ead2139c001c4be7ee17172aa0e7e889cebd7f9546597adf0f",
+  "version": "7fc57277eb5aafd8135839d5ca0c53aba1553cb02b26e9a7f434b906861291b0",
   "units": {
     "address_validation": {
       "defs": {
@@ -42086,6 +42086,111 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "searchStores": "5ba8ebf66c5d437e",
         "getStoreRate": "2fdcbcd1a09928d1"
+      }
+    },
+    "providers.capterra": {
+      "defs": {
+        "CapterraCategoryVendorsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "minReviews",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxReviews",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "CapterraNewListingsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "sinceId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "CapterraProfileArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "newListings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CapterraNewListingsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "categoryVendors": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CapterraCategoryVendorsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "profile": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CapterraProfileArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "newListings": "3f294a8f956d7cc9",
+        "categoryVendors": "a2b0eab469157b46",
+        "profile": "86e3e5b5d4e2f0ae"
       }
     },
     "providers.caraway": {
@@ -136188,6 +136293,32 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.lego": {
       "defs": {
+        "FindStoresArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "country",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "locale",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "GetBuildingInstructionsArgs": {
           "k": "object",
           "props": [
@@ -136226,9 +136357,111 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GetProductReviewsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "product",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "rating",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "locale",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GetStoreArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "store",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "locale",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "ListDealsArgs": {
           "k": "object",
           "props": [
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "locale",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListNewAndRetiringArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "kind",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "new"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "retiring"
+                  }
+                ]
+              },
+              "optional": true
+            },
             {
               "name": "after",
               "schema": {
@@ -136384,15 +136617,59 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "getProductReviews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetProductReviewsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listNewAndRetiring": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListNewAndRetiringArgs"
+            },
+            "optional": false
+          }
+        ],
+        "findStores": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FindStoresArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getStore": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetStoreArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchProducts": "a1b0bc76879a93eb",
-        "getProduct": "b342819313e66197",
-        "listThemes": "c255548dce1b245c",
-        "listThemeProducts": "8895e0e20b9304a0",
-        "listDeals": "f9beec0c001ecab5",
-        "getBuildingInstructions": "b7621298ebd44f46"
+        "searchProducts": "794ea8713d942e28",
+        "getProduct": "cce1398fca4ca1b4",
+        "listThemes": "5ce188a08ac20f06",
+        "listThemeProducts": "d4efcba273578f83",
+        "listDeals": "c4e737d24266f7dc",
+        "getBuildingInstructions": "b8d0b7f01f42fbc1",
+        "getProductReviews": "a5aa70fac2a258dc",
+        "listNewAndRetiring": "baba89d64445b24d",
+        "findStores": "ded72c6078ba3d40",
+        "getStore": "f095bdaf485b6cd0"
       }
     },
     "providers.lemlist": {
@@ -161368,6 +161645,53 @@ export const VALIDATORS: ValidatorTable = {
         "search": "2343ceb0c1c6cbbf",
         "getProduct": "4930a0fe88dd2df9",
         "checkStock": "33092f53ce9cf387"
+      }
+    },
+    "providers.newsmax": {
+      "defs": {
+        "NewsmaxListArticlesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "section",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "NewsmaxListArticlesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listSections": []
+      },
+      "digests": {
+        "listArticles": "9e524a89176f497b",
+        "listSections": "93003fa89b3a8b07"
       }
     },
     "providers.newsweek": {

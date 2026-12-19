@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 47cda4e1174a52ead2139c001c4be7ee17172aa0e7e889cebd7f9546597adf0f
-# 104 capabilities, 1216 providers, 7646 typed functions, 20 refused.
+# Manifest version: 7fc57277eb5aafd8135839d5ca0c53aba1553cb02b26e9a7f434b906861291b0
+# 104 capabilities, 1218 providers, 7655 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -20703,6 +20703,63 @@ class Prv_capitaloneshopping_CapitalOneShoppingDeal_Out(TypedDict):
     title: str
     url: str | None
     expiration: str | None
+
+class Prv_capterra_CapterraNewListingsArgs_In(TypedDict):
+    sinceId: NotRequired[float]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_capterra_CapterraNewListingsResult_Out(TypedDict):
+    highestId: float | None
+    listings: list[Prv_capterra_CapterraSitemapProduct_Out]
+    shards: float
+    warnings: list[str]
+    coverage: Prv_capterra_ListCoverage_Out
+
+class Prv_capterra_CapterraSitemapProduct_Out(TypedDict):
+    id: float
+    slug: str
+    url: str
+
+class Prv_capterra_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_capterra_CapterraCategoryVendorsArgs_In(TypedDict):
+    category: str
+    minReviews: NotRequired[float]
+    maxReviews: NotRequired[float]
+
+class Prv_capterra_CapterraCategoryVendorsResult_Out(TypedDict):
+    category: str
+    url: str
+    vendors: list[Prv_capterra_CapterraCategoryVendor_Out]
+    warnings: list[str]
+
+class Prv_capterra_CapterraCategoryVendor_Out(TypedDict):
+    position: float
+    id: float
+    name: str
+    url: str
+    rating: float | None
+    reviewCount: float | None
+
+class Prv_capterra_CapterraProfileArgs_In(TypedDict):
+    url: str
+
+class Prv_capterra_CapterraProfileResult_Out(TypedDict):
+    id: float
+    url: str
+    name: str | None
+    description: str | None
+    category: str | None
+    rating: float | None
+    reviewCount: float | None
+    website: None
 
 class Prv_caraway_listCarawayProducts_opts_In(TypedDict):
     limit: NotRequired[float]
@@ -63224,6 +63281,119 @@ class Prv_lego_LegoInstructionBooklet_Out(TypedDict):
     ofParts: float | None
     isAdditionalInfo: bool
 
+class Prv_lego_GetProductReviewsArgs_In(TypedDict):
+    product: str
+    sort: NotRequired[str]
+    rating: NotRequired[float]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+    locale: NotRequired[str]
+
+class Prv_lego_GetProductReviewsResult_Out(TypedDict):
+    productCode: str
+    url: str
+    count: float
+    averageRating: float | None
+    valueForMoney: float | None
+    playExperience: float | None
+    wouldRecommendPercent: float | None
+    ratingDistribution: list[Prv_lego_GetProductReviewsResult_Out_ratingDistribution_item_Out]
+    sort: str
+    reviews: list[Prv_lego_LegoReview_Out]
+    coverage: Prv_lego_ListCoverage_Out
+
+class Prv_lego_GetProductReviewsResult_Out_ratingDistribution_item_Out(TypedDict):
+    stars: float
+    count: float
+
+class Prv_lego_LegoReview_Out(TypedDict):
+    id: str
+    rating: float | None
+    title: str | None
+    content: str | None
+    date: str | None
+    author: str | None
+    authorAgeRange: str | None
+    buildingExperience: str | None
+    verified: bool
+    incentivized: bool
+    wouldRecommend: bool | None
+    helpfulYes: float
+    helpfulNo: float
+    photoUrls: list[str]
+    responses: list[Prv_lego_LegoReviewResponse_Out]
+
+class Prv_lego_LegoReviewResponse_Out(TypedDict):
+    name: str | None
+    department: str | None
+    date: str | None
+    content: str | None
+
+class Prv_lego_ListNewAndRetiringArgs_In(TypedDict):
+    kind: NotRequired[Literal["new"] | Literal["retiring"]]
+    after: NotRequired[str]
+    locale: NotRequired[str]
+
+class Prv_lego_ListNewAndRetiringResult_Out(TypedDict):
+    kind: Literal["new"] | Literal["retiring"]
+    title: str | None
+    total: float
+    page: float
+    products: list[Prv_lego_LegoProductRow_Out]
+    coverage: Prv_lego_ListCoverage_Out
+
+class Prv_lego_FindStoresArgs_In(TypedDict):
+    country: NotRequired[str]
+    query: NotRequired[str]
+    locale: NotRequired[str]
+
+class Prv_lego_FindStoresResult_Out(TypedDict):
+    total: float
+    stores: list[Prv_lego_LegoStoreRow_Out]
+    coverage: Prv_lego_ListCoverage_Out
+
+class Prv_lego_LegoStoreRow_Out(TypedDict):
+    urlKey: str
+    name: str
+    country: str
+    region: str | None
+    state: str | None
+    phone: str | None
+    url: str
+    openingDate: str | None
+    isNew: bool
+    isComingSoon: bool
+    independentlyOperated: bool
+
+class Prv_lego_GetStoreArgs_In(TypedDict):
+    store: str
+    locale: NotRequired[str]
+
+class Prv_lego_LegoStoreDetail_Out(TypedDict):
+    urlKey: str
+    name: str
+    url: str
+    streetAddress: str | None
+    city: str | None
+    state: str | None
+    postalCode: str | None
+    region: str | None
+    phone: str | None
+    latitude: float | None
+    longitude: float | None
+    openingHours: list[Prv_lego_LegoStoreDetail_Out_openingHours_item_Out]
+    features: list[str]
+    description: str | None
+    notice: str | None
+    openingDate: str | None
+    isNew: bool
+    isComingSoon: bool
+    independentlyOperated: bool
+
+class Prv_lego_LegoStoreDetail_Out_openingHours_item_Out(TypedDict):
+    day: str
+    hours: str
+
 class Prv_lemlist_LemlistCampaignList_Out(TypedDict):
     campaigns: list[Prv_lemlist_LemlistCampaign_Out]
 
@@ -73585,6 +73755,42 @@ class Prv_newegg_StoreStock_Out(TypedDict):
     price: float | None
     currency: str
     checkedAt: str
+
+class Prv_newsmax_NewsmaxListArticlesArgs_In(TypedDict):
+    section: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_newsmax_NewsmaxArticleList_Out(TypedDict):
+    section: str
+    total: float
+    items: list[Prv_newsmax_NewsmaxArticle_Out]
+    coverage: Prv_newsmax_ListCoverage_Out
+
+class Prv_newsmax_NewsmaxArticle_Out(TypedDict):
+    title: str
+    url: str
+    publishedAt: NotRequired[str]
+    summary: NotRequired[str]
+    imageUrl: NotRequired[str]
+
+class Prv_newsmax_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_newsmax_NewsmaxSectionList_Out(TypedDict):
+    total: float
+    items: list[Prv_newsmax_NewsmaxSection_Out]
+
+class Prv_newsmax_NewsmaxSection_Out(TypedDict):
+    section: str
+    id: float
+    title: str
+    feedUrl: str
 
 class Prv_newsweek_NewsweekArticle_Out(TypedDict):
     id: str
@@ -131935,6 +132141,30 @@ class Prv_capitaloneshopping(Protocol):
         a store name.
         """
 
+class Prv_capterra(Protocol):
+    """Capterra's public software directory. newListings returns the newest product listings
+    from the sitemap; categoryVendors returns a category page's ranked vendors with rating
+    and review count; profile returns one product's category, description and review count.
+    """
+
+    async def newListings(self, args: Prv_capterra_CapterraNewListingsArgs_In, /) -> Prv_capterra_CapterraNewListingsResult_Out:
+        """The newest Capterra product listings, highest id first, from the sitemap (ids are
+        sequential). Pass sinceId to read only newer ones. Read-only; reads all sitemap shards
+        each call.
+        """
+
+    async def categoryVendors(self, args: Prv_capterra_CapterraCategoryVendorsArgs_In, /) -> Prv_capterra_CapterraCategoryVendorsResult_Out:
+        """The vendors on a Capterra category page (category is its path slug, e.g.
+        "church-management-software"), in the site's rank order, each with rating and review
+        count. Optional minReviews / maxReviews filter them. Shows the ranked list the page
+        carries, not every vendor in the category.
+        """
+
+    async def profile(self, args: Prv_capterra_CapterraProfileArgs_In, /) -> Prv_capterra_CapterraProfileResult_Out:
+        """One Capterra product page: name, description, category and review count. website is
+        null: the page does not expose the vendor site in a machine-readable place.
+        """
+
 class Prv_caraway(Protocol):
     """Caraway Home product catalogue — every ceramic cookware piece, its variants, real prices
     and stock — read off the live Shopify storefront, plus the buyer-archetype rail the
@@ -152449,6 +152679,24 @@ class Prv_lego(Protocol):
         count and theme.
         """
 
+    async def getProductReviews(self, args: Prv_lego_GetProductReviewsArgs_In, /) -> Prv_lego_GetProductReviewsResult_Out:
+        """Read customer reviews for a set: rating breakdown, recommend percentage, and reviews
+        with text, author, helpful votes and LEGO replies.
+        """
+
+    async def listNewAndRetiring(self, args: Prv_lego_ListNewAndRetiringArgs_In, /) -> Prv_lego_ListNewAndRetiringResult_Out:
+        """List new LEGO sets or sets retiring soon, with price, rating, pieces and availability."""
+
+    async def findStores(self, args: Prv_lego_FindStoresArgs_In, /) -> Prv_lego_FindStoresResult_Out:
+        """List LEGO Stores worldwide, filtered by country code or a name/state match; urlKey feeds
+        getStore.
+        """
+
+    async def getStore(self, args: Prv_lego_GetStoreArgs_In, /) -> Prv_lego_LegoStoreDetail_Out:
+        """Read one LEGO Store: address, coordinates, weekly hours, features, phone and holiday
+        notice.
+        """
+
 class Prv_lemlist(Protocol):
     """List lemlist outreach campaigns and look up leads with the caller's own lemlist API key."""
 
@@ -157981,6 +158229,19 @@ class Prv_newegg(Protocol):
         reporting a hollow "out of stock" when the page does not render, so a block is never
         mistaken for bad news.
         """
+
+class Prv_newsmax(Protocol):
+    """Newsmax headlines by section (politics, US, economy, health, world) from its public RSS
+    feeds.
+    """
+
+    async def listArticles(self, args: Prv_newsmax_NewsmaxListArticlesArgs_In, /) -> Prv_newsmax_NewsmaxArticleList_Out:
+        """List the latest Newsmax headlines in one section (Politics, US, Economy, Health News...)
+        from its public RSS feed.
+        """
+
+    async def listSections(self, /) -> Prv_newsmax_NewsmaxSectionList_Out:
+        """List the Newsmax news sections that have an RSS feed, to pass to listArticles."""
 
 class Prv_newsweek(Protocol):
     """Newsweek news — latest stories, full article text, sections, topics, authors, rankings
@@ -180802,6 +181063,7 @@ class BowmarkProviders(Protocol):
     capitalbrands: Prv_capitalbrands
     capitalone: Prv_capitalone
     capitaloneshopping: Prv_capitaloneshopping
+    capterra: Prv_capterra
     caraway: Prv_caraway
     cardkingdom: Prv_cardkingdom
     cardratings: Prv_cardratings
@@ -181348,6 +181610,7 @@ class BowmarkProviders(Protocol):
     netflix: Prv_netflix
     newageproducts: Prv_newageproducts
     newegg: Prv_newegg
+    newsmax: Prv_newsmax
     newsweek: Prv_newsweek
     newyorkpost: Prv_newyorkpost
     nfa_futures_org: Prv_nfa_futures_org
