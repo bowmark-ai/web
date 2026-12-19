@@ -1,5 +1,5 @@
 {
-  "version": "0e48bfb2e8d73e4c7842035871906d6cfc19cb143218b6d47baf8b6714186352",
+  "version": "883d3727536e3408ce1d5321e5aac315fb01debbea615146a8543a50e05f7c34",
   "units": {
     "address_validation": {
       "defs": {
@@ -135087,6 +135087,51 @@
       "digests": {
         "searchProducts": "9fd16fffe53a26e3",
         "getActivePromo": "a8f461794442ca27"
+      }
+    },
+    "providers.lanebryant": {
+      "defs": {
+        "LanebryantSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LanebryantSearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "a230c10129a7841d"
       }
     },
     "providers.lasikplus": {

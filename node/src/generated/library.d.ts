@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 0e48bfb2e8d73e4c7842035871906d6cfc19cb143218b6d47baf8b6714186352
-// 104 capabilities, 1212 providers, 7653 typed functions, 20 refused.
+// Manifest version: 883d3727536e3408ce1d5321e5aac315fb01debbea615146a8543a50e05f7c34
+// 104 capabilities, 1213 providers, 7654 typed functions, 20 refused.
 // 154,689 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 32,214 sites under bowmark.sites, 434,465 functions, sharing 6,227 interface(s).
 //
@@ -94810,6 +94810,56 @@ interface ListCoverage {
      * when Akamai refuses the request (never null: a refusal is not a missing promo).
      */
     getActivePromo(): Promise<LandsEndPromo>;
+  }
+}
+
+declare namespace BowmarkProvider_lanebryant {
+  // ── Lane Bryant — the unit's own declarations, verbatim ──
+interface LanebryantSearchArgs {
+  query: string;
+  limit?: number; // default 24, max 72
+  after?: string; // coverage.nextCursor of an earlier answer with the same query: the next products
+}
+
+interface LanebryantProduct {
+  productId: string;
+  name: string;
+  url: string;
+  price: number | null; // current price, USD
+  listPrice: number | null; // price before the sale, USD
+  onSale: boolean;
+  imageUrl: string | null;
+  rating: number | null; // 0-5 stars
+  promo: string | null; // the tile's promo line, e.g. '60% Off'
+  colors: string[];
+}
+
+interface LanebryantSearchResult {
+  query: string;
+  totalCount: number | null; // the page's own item count
+  products: LanebryantProduct[];
+  coverage: ListCoverage;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * Lane Bryant (lanebryant.com) — search the plus-size clothing catalog for products with live
+   * sale and list price, rating, colors and product link.
+   */
+  interface Unit {
+    /**
+     * Runs Lane Bryant's own product search and returns matching products with current and list
+     * price, sale flag, rating, promo text, colors, image and product URL.
+     */
+    search(args: LanebryantSearchArgs): Promise<LanebryantSearchResult>;
   }
 }
 
@@ -1105366,6 +1105416,7 @@ interface BowmarkProviders {
   labcorp: BowmarkProvider_labcorp.Unit;
   landmarkhw_com: BowmarkProvider_landmarkhw_com.Unit;
   landsend: BowmarkProvider_landsend.Unit;
+  lanebryant: BowmarkProvider_lanebryant.Unit;
   lasikplus: BowmarkProvider_lasikplus.Unit;
   latimes: BowmarkProvider_latimes.Unit;
   launchpad: BowmarkProvider_launchpad.Unit;

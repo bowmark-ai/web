@@ -103828,6 +103828,7 @@ landwirt.com	landwirt.com	1
 lane-creating.myshopify.com	Lane Creating	10
 lane201.com	Lane 201	8
 laneboots.com	Lane Boots	24
+lanebryant.com	Lane Bryant	1
 lanelinen.com	Lane Linen	22
 lanemclaughlin.com	Lane and McLaughlin Manufacturing, Inc.	6
 laneperfumy.pl	Lane Perfumy Ambra	22
@@ -135472,7 +135473,7 @@ runners-choice-kingston.myshopify.com	Runners' Choice Kingston	10
 runners.ae	RUNNERS SPORTS	22
 runnersflow.myshopify.com	runnersflow	10
 runnerstore-cirkle.myshopify.com	Runner	10
-running-point.de	running-point.de	14
+running-point.de	running-point.de	1
 running-strong-store.myshopify.com	Intertribal Creatives by Running Strong for American Indian Youth	10
 running4peru.com	Running4peru	4
 runningbath.co.uk	Running Bath	6
@@ -161268,7 +161269,6 @@ wahine-ki.myshopify.com	Wahine Ki	10
 wahl.co.uk	Wahl UK	6
 wahomatsu.myshopify.com	WAHOMATSU	10
 wahoo-industries.myshopify.com	Wahoo Industries	10
-wahooart.com	wahooart.com	17
 wahoos.com	Wahoos	4
 wahs.com.au	WA Hospitality Supply	6
 waiakea-3.myshopify.com	Waiakea	10

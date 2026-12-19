@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 0e48bfb2e8d73e4c7842035871906d6cfc19cb143218b6d47baf8b6714186352
-# 104 capabilities, 1212 providers, 7625 typed functions, 20 refused.
+# Manifest version: 883d3727536e3408ce1d5321e5aac315fb01debbea615146a8543a50e05f7c34
+# 104 capabilities, 1213 providers, 7626 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -62443,6 +62443,37 @@ class Prv_landsend_LandsEndPromo_Out(TypedDict):
     startDate: str | None
     endDate: str | None
     freeShippingThreshold: float | None
+
+class Prv_lanebryant_LanebryantSearchArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_lanebryant_LanebryantSearchResult_Out(TypedDict):
+    query: str
+    totalCount: float | None
+    products: list[Prv_lanebryant_LanebryantProduct_Out]
+    coverage: Prv_lanebryant_ListCoverage_Out
+
+class Prv_lanebryant_LanebryantProduct_Out(TypedDict):
+    productId: str
+    name: str
+    url: str
+    price: float | None
+    listPrice: float | None
+    onSale: bool
+    imageUrl: str | None
+    rating: float | None
+    promo: str | None
+    colors: list[str]
+
+class Prv_lanebryant_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_lasikplus_findCenters_arg_In(TypedDict):
     zip: str
@@ -151801,6 +151832,16 @@ class Prv_landsend(Protocol):
         missing promo).
         """
 
+class Prv_lanebryant(Protocol):
+    """Lane Bryant (lanebryant.com) — search the plus-size clothing catalog for products with
+    live sale and list price, rating, colors and product link.
+    """
+
+    async def search(self, args: Prv_lanebryant_LanebryantSearchArgs_In, /) -> Prv_lanebryant_LanebryantSearchResult_Out:
+        """Runs Lane Bryant's own product search and returns matching products with current and
+        list price, sale flag, rating, promo text, colors, image and product URL.
+        """
+
 class Prv_lasikplus(Protocol):
     """LasikPlus's own iSchedule locator + live appointment calendar (lasikplus.com/ischedule/)
     — find nearby centers by ZIP, then read the real, computed open consultation slots for
@@ -180784,6 +180825,7 @@ class BowmarkProviders(Protocol):
     labcorp: Prv_labcorp
     landmarkhw_com: Prv_landmarkhw_com
     landsend: Prv_landsend
+    lanebryant: Prv_lanebryant
     lasikplus: Prv_lasikplus
     latimes: Prv_latimes
     launchpad: Prv_launchpad
