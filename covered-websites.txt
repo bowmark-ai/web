@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 166,892 sites, generated 2026-12-19.
+# Every website Bowmark covers: 166,891 sites, generated 2026-12-19.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -94651,7 +94651,6 @@ ilc.org	TVO ILC	22
 ilca-50-years.myshopify.com	ILCA North America	10
 ilcamerinoshop.com	ilcamerinoshop.com	14
 ilcapitanosantafe.com.ar	ilcapitanosantafe.com.ar	8
-ilcentro.it	ilcentro.it	5
 ilclandonna.myshopify.com	ilClan Donna	10
 ildentistamoderno.com	Ildentistamoderno	4
 ile-four.myshopify.com	Ile Four	10

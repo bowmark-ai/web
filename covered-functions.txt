@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 166,892 sites, generated 2026-12-19.
+# Every website Bowmark covers and the functions it has: 166,891 sites, generated 2026-12-19.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -3642,7 +3642,6 @@
 = addd3e1e check_availability#d49cb136 get_offer#51b2440f list_destinations_and_categories#a6449078 related_offers#51b2440f search_offers#23c9964f
 = adde07cf getJobDetails searchJobs
 = ade7a4bb get_operator_monthly_invoice#e5a98304
-= ae01360a getBlock#d109f7d0 getInfo#36bfe66c listMenu#5ab5e3ec listRelatedByCategory#dfb1c97f read#17e7d2d8
 = ae0fd60e bilan_integration#99a57e5e chercher_creneaux_test#89d928b2 construire_lien_reservation#e46f7d67 demander_acces#a6449078 envoyer_webhook_test#f794213c guide_integration#765f090e lire_calendrier_test#9f59c7e6 pousser_creneaux_test#1d2183ef valider_creneaux#ec1d1ffb valider_signature#2d7ec14c
 = ae1326c6 conditions_compare_days#78898c54 conditions_get_day#b23c3c76 places_get_profile#5cfb32be places_search#3dab99ec spots_find_best#95047685 tides_get_table#83dabbb9
 = ae29e85d browse_by_brand#c1babcec browse_by_category#8aaec1bd create_in_stock_alert#4d087584 create_price_alert#77a39cef get_price_drops#142891fa get_price_forecast#b9085858 get_price_history#aa93be9a get_price_statistics#b9085858 get_product#b9085858 get_similar_products#bd9070ef register_api_key#bd87384f search_products#121f13cf
@@ -100056,7 +100055,6 @@ ilc.org	bbc58b40
 ilca-50-years.myshopify.com	a9af6443
 ilcamerinoshop.com	97e5c747
 ilcapitanosantafe.com.ar	c32228dc
-ilcentro.it	ae01360a
 ilclandonna.myshopify.com	a9af6443
 ildentistamoderno.com	05a9bb9e
 ile-four.myshopify.com	a9af6443
