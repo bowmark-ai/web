@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: e1015c0bf942dc5e95b48ce9b9f647accadad34af2d551e483c0b60d94fdee9c
-// 7662 checked, 20 unchecked.
+// Manifest version: d7487cb8a9d7dc1a798abed06e8056dd9124e81e9ff6859a5b598947ecbf6547
+// 7665 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "e1015c0bf942dc5e95b48ce9b9f647accadad34af2d551e483c0b60d94fdee9c",
+  "version": "d7487cb8a9d7dc1a798abed06e8056dd9124e81e9ff6859a5b598947ecbf6547",
   "units": {
     "address_validation": {
       "defs": {
@@ -10034,6 +10034,17 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getLiveStream": [],
+        "listLatestVideos": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListLatestArgs"
+            },
+            "optional": false
+          }
+        ],
         "listSections": [],
         "listSectionStories": [
           {
@@ -10098,14 +10109,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listSections": "9850f3f7a31c6e50",
-        "listSectionStories": "4e178105a1bf16d9",
-        "getVideoTranscript": "83beacbdcb5562e8",
-        "getVideo": "c4d1b76e63731be2",
-        "listTopStories": "d15456a12792b7b0",
-        "getArticle": "deb384957b69a594",
-        "searchNews": "5110fc60545b798c",
-        "listLatestStories": "d0f31c0cd2541362"
+        "getLiveStream": "94cfa67776cf3ac4",
+        "listLatestVideos": "ac4461ac727fea61",
+        "listSections": "22d62beba8e48064",
+        "listSectionStories": "d3cfd4928015d14b",
+        "getVideoTranscript": "317d5d1f9af3b5e0",
+        "getVideo": "d28fae9770181346",
+        "listTopStories": "37dc83228003ed8c",
+        "getArticle": "3f919c9afc713b6a",
+        "searchNews": "7b3aea90f603ca4c",
+        "listLatestStories": "21465a6885e8e502"
       }
     },
     "providers.abercrombie": {
@@ -215295,6 +215308,35 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "SsaGetBabyNamePopularityArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "sex",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "M"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "F"
+                  }
+                ]
+              },
+              "optional": false
+            }
+          ]
+        },
         "SsaGetFieldOfficeArgs": {
           "k": "object",
           "props": [
@@ -215388,6 +215430,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getBabyNamePopularity": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SsaGetBabyNamePopularityArgs"
+            },
+            "optional": false
+          }
+        ],
         "getPopularBabyNames": [
           {
             "name": "args",
@@ -215451,14 +215503,15 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "estimateRetirementBenefit": "8e705d7c5215c429",
-        "getPopularBabyNames": "0e7e16ebd219e194",
-        "getAnnualFigures": "53e159eb4deaf3df",
-        "getFullRetirementAge": "ff93a0f23fff38aa",
-        "getFieldOffice": "dde51b8b90ac4984",
-        "listHearingOffices": "b60d455fd6cc4593",
-        "offices": "9c2090030a9809a4",
-        "aljStats": "df704ac28c2fabea"
+        "estimateRetirementBenefit": "c2711ac506ab744b",
+        "getBabyNamePopularity": "9ad78de08e036508",
+        "getPopularBabyNames": "2bcfe32fb9fe91c8",
+        "getAnnualFigures": "b8e39a8e17217edb",
+        "getFullRetirementAge": "14a330126e0a760a",
+        "getFieldOffice": "83477abb4490f948",
+        "listHearingOffices": "c507a2e1f382380b",
+        "offices": "0d37f0f7f353c029",
+        "aljStats": "6dc7ed5b9a63cfab"
       }
     },
     "providers.stackexchange": {

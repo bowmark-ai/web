@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e1015c0bf942dc5e95b48ce9b9f647accadad34af2d551e483c0b60d94fdee9c
-# 104 capabilities, 1220 providers, 7662 typed functions, 20 refused.
+# Manifest version: d7487cb8a9d7dc1a798abed06e8056dd9124e81e9ff6859a5b598947ecbf6547
+# 104 capabilities, 1220 providers, 7665 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -4649,6 +4649,49 @@ class Prv_aauto_AautoProduct_Out(TypedDict):
     image: str | None
     url: str
 
+class Prv_abcnews_LiveStream_Out(TypedDict):
+    title: str | None
+    description: str | None
+    url: str
+    isLive: bool
+    program: str | None
+    startsAt: str | None
+    endsAt: str | None
+    streams: list[Prv_abcnews_LiveStreamRow_Out]
+
+class Prv_abcnews_LiveStreamRow_Out(TypedDict):
+    id: str
+    headline: str
+    url: str
+    imageUrl: str | None
+    isMain: bool
+
+class Prv_abcnews_ListLatestArgs_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_abcnews_LatestVideos_Out(TypedDict):
+    total: float
+    items: list[Prv_abcnews_VideoSitemapRow_Out]
+    coverage: Prv_abcnews_ListCoverage_Out
+
+class Prv_abcnews_VideoSitemapRow_Out(TypedDict):
+    id: str | None
+    title: str
+    description: str | None
+    url: str
+    publishedAt: str | None
+    thumbnailUrl: str | None
+    contentUrl: str | None
+
+class Prv_abcnews_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_abcnews_SectionList_Out(TypedDict):
     total: float
     items: list[Prv_abcnews_SectionLink_Out]
@@ -4678,14 +4721,6 @@ class Prv_abcnews_StoryRow_Out(TypedDict):
     url: str
     publishedAt: str | None
     imageUrl: str | None
-
-class Prv_abcnews_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_abcnews_GetVideoTranscriptArgs_In(TypedDict):
     id: str
@@ -4765,10 +4800,6 @@ class Prv_abcnews_SearchNewsPage_Out(TypedDict):
     items: list[Prv_abcnews_StoryRow_Out]
     typeCounts: Mapping[str, float]
     coverage: Prv_abcnews_ListCoverage_Out
-
-class Prv_abcnews_ListLatestArgs_In(TypedDict):
-    limit: NotRequired[float]
-    after: NotRequired[str]
 
 class Prv_abcnews_LatestStories_Out(TypedDict):
     total: float
@@ -98510,6 +98541,20 @@ class Prv_ssa_SsaRetirementBenefitAge_Out(TypedDict):
     claimAge: str
     monthlyBenefit: float
 
+class Prv_ssa_SsaGetBabyNamePopularityArgs_In(TypedDict):
+    name: str
+    sex: Literal["M"] | Literal["F"]
+
+class Prv_ssa_SsaBabyNamePopularity_Out(TypedDict):
+    name: str
+    sex: Literal["M"] | Literal["F"]
+    years: list[Prv_ssa_SsaBabyNameYear_Out]
+    sourceUrl: str
+
+class Prv_ssa_SsaBabyNameYear_Out(TypedDict):
+    year: float
+    rank: float
+
 class Prv_ssa_SsaGetPopularBabyNamesArgs_In(TypedDict):
     year: NotRequired[float]
     top: NotRequired[float]
@@ -124469,6 +124514,17 @@ class Prv_abcnews(Protocol):
     """ABC News (abcnews.com): top stories, section fronts, articles, search, videos and
     transcripts, live blogs, authors and shows. Surveyed, not built yet.
     """
+
+    async def getLiveStream(self, /) -> Prv_abcnews_LiveStream_Out:
+        """Read what ABC News Live is streaming now from /Live: the main stream's title, the
+        scheduled show and its time slot, plus the other live feeds on that page (specials,
+        local stations).
+        """
+
+    async def listLatestVideos(self, args: Prv_abcnews_ListLatestArgs_In, /) -> Prv_abcnews_LatestVideos_Out:
+        """List the newest ABC News videos site-wide from its video sitemap (/xmlLatestVideos):
+        page URL, title, description, thumbnail, mp4 URL and publish time.
+        """
 
     async def listSections(self, /) -> Prv_abcnews_SectionList_Out:
         """List ABC News's sections, shows and topic hubs from the site's own nav, with each one's
@@ -169750,6 +169806,11 @@ class Prv_ssa(Protocol):
         date of birth and current yearly earnings: the benefit at the earliest claiming age,
         full retirement age and 70, plus disability and survivor figures. A rough estimate that
         assumes steady earnings.
+        """
+
+    async def getBabyNamePopularity(self, args: Prv_ssa_SsaGetBabyNamePopularityArgs_In, /) -> Prv_ssa_SsaBabyNamePopularity_Out:
+        """One first name's rank for each year since 2000 (boys or girls separately), from SSA's
+        popular-names data; years outside the top 1000 are absent.
         """
 
     async def getPopularBabyNames(self, args: Prv_ssa_SsaGetPopularBabyNamesArgs_In | None = None, /) -> Prv_ssa_SsaPopularBabyNames_Out:
