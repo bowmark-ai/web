@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 24350c344cfb427179aace9269e453eda25fff52a8eeed1f199c07ae9fca8de9
-// 7640 checked, 20 unchecked.
+// Manifest version: 47cda4e1174a52ead2139c001c4be7ee17172aa0e7e889cebd7f9546597adf0f
+// 7646 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "24350c344cfb427179aace9269e453eda25fff52a8eeed1f199c07ae9fca8de9",
+  "version": "47cda4e1174a52ead2139c001c4be7ee17172aa0e7e889cebd7f9546597adf0f",
   "units": {
     "address_validation": {
       "defs": {
@@ -75716,6 +75716,27 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getMyImpact": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "search": [
           {
             "name": "args",
@@ -75838,20 +75859,21 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "6b36019e48079ac7",
-        "searchImages": "0ba5b3f9123be0b9",
-        "searchNews": "2e096c56ae120996",
-        "searchVideos": "598821af71680d5f",
-        "listMarkets": "8031a725ff59f560",
-        "getImpactCounters": "46e5998412bcf9c5",
-        "suggest": "31b61028be164c3e",
-        "listTreeUpdates": "867105be6595eafb",
-        "getWeather": "86ce4d6d9866f250",
-        "listPlantingProjects": "56c72bd7df48c02d",
-        "listFinancialReports": "e376e6642192b63a",
-        "getFinancialReport": "8912d2df9805b7b5",
-        "signup": "59a66d6eeedac171",
-        "confirmSignup": "cd8b03be5f6a2741"
+        "getMyImpact": "52eea7338eb4f319",
+        "search": "3607230f39dd7ce6",
+        "searchImages": "2775447b267a35bb",
+        "searchNews": "74184d7a5c6af709",
+        "searchVideos": "056ebe98f32f765e",
+        "listMarkets": "e2ce3f9288ea340e",
+        "getImpactCounters": "2d153fb980bd6171",
+        "suggest": "3320abc740fc2008",
+        "listTreeUpdates": "c361945f855c98af",
+        "getWeather": "cd1dad9b3af654f8",
+        "listPlantingProjects": "031167ea00a3c311",
+        "listFinancialReports": "af43b6d4dbd7d425",
+        "getFinancialReport": "676e907e40f5fb4a",
+        "signup": "cf0f3fecd4febbb3",
+        "confirmSignup": "195c2641b3b715e6"
       }
     },
     "providers.edjoin": {
@@ -142676,6 +142698,51 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "getListing": "a48a233a5c0e656f",
         "searchListings": "da8f6906a7a9cab7"
+      }
+    },
+    "providers.loft_com": {
+      "defs": {
+        "LoftSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LoftSearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "2be18b346f0e5274"
       }
     },
     "providers.lonelyplanet": {
@@ -224244,6 +224311,179 @@ export const VALIDATORS: ValidatorTable = {
     "providers.theatlantic": {
       "defs": {},
       "functions": {
+        "saveArticle": [
+          {
+            "name": "request",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "articleId",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "string"
+                      },
+                      {
+                        "k": "number"
+                      }
+                    ]
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "unsaveArticle": [
+          {
+            "name": "request",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "articleIds",
+                  "schema": {
+                    "k": "array",
+                    "of": {
+                      "k": "union",
+                      "of": [
+                        {
+                          "k": "string"
+                        },
+                        {
+                          "k": "number"
+                        }
+                      ]
+                    }
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "followTopic": [
+          {
+            "name": "request",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "topicNames",
+                  "schema": {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "unfollowTopic": [
+          {
+            "name": "request",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "topicNames",
+                  "schema": {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "searchArticles": [
           {
             "name": "query",
@@ -225310,6 +225550,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
+        "saveArticle": "f79821425fe11f72",
+        "unsaveArticle": "24b0269875ea4ab4",
+        "followTopic": "fda6f4f6455e5535",
+        "unfollowTopic": "41418c935f184225",
         "searchArticles": "a1690f222ba3a16d",
         "getArticle": "2d2f68a2b80574d0",
         "getNewsletterIssue": "54f1f848e0fe376f",

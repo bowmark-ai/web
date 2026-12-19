@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 24350c344cfb427179aace9269e453eda25fff52a8eeed1f199c07ae9fca8de9
-// 104 capabilities, 1215 providers, 7668 typed functions, 20 refused.
+// Manifest version: 47cda4e1174a52ead2139c001c4be7ee17172aa0e7e889cebd7f9546597adf0f
+// 104 capabilities, 1216 providers, 7674 typed functions, 20 refused.
 // 154,717 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 32,043 sites under bowmark.sites, 431,647 functions, sharing 6,234 interface(s).
 //
@@ -55255,11 +55255,23 @@ interface FinancialReport {
   expenses: { category: string /* e.g. trees, taxes, operationalCosts */; amount: number | null /* In the requested currency, whole units */; items: { type: string; amount: number | null /* In the requested currency, whole units */ }[] }[];
 }
 
+interface MyImpact {
+  growthPoints: number; // Growth points on the signed-in account's impact profile
+  seeds: number; // Seeds the account holds
+  streaks: number | null; // Current streak count, null when the page does not carry one
+}
+
   /**
    * Ecosia search engine: autocomplete suggestions for a partial query (suggest is built; web,
    * image, news and video search, AI Chat, weather and the tree-planting reports are queued).
    */
   interface Unit {
+    /**
+     * The signed-in caller's Ecosia impact profile: growth points, seeds and streaks. Needs the
+     * caller signed in to Ecosia.
+     */
+    getMyImpact(opts?: ConnectionOption): Promise<MyImpact>;
+
     /**
      * Ecosia web search: ranked results (title, link, site, snippet) for a query, 10 per page. A
      * real browser load, so expect 20-50 s.
@@ -99762,6 +99774,53 @@ interface loc8meListingSearchResult {
      * title matched, not that Loc8me has no listings.
      */
     searchListings(query: string): Promise<loc8meListingSearchResult[]>;
+  }
+}
+
+declare namespace BowmarkProvider_loft_com {
+  // ── LOFT — the unit's own declarations, verbatim ──
+interface LoftSearchArgs {
+  query: string;
+  limit?: number; // default 24, max 60
+  after?: string; // coverage.nextCursor of an earlier answer with the same query: the next products
+}
+
+interface LoftProduct {
+  productId: string;
+  name: string;
+  url: string;
+  price: number | null; // current price, USD (the non-member price)
+  listPrice: number | null; // original price before markdowns, USD
+  onSale: boolean;
+  imageUrl: string | null;
+}
+
+interface LoftSearchResult {
+  query: string;
+  totalCount: number | null; // the page's own 'N Results' count
+  products: LoftProduct[];
+  coverage: ListCoverage;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * LOFT (loft.com) — search the women's clothing catalog for products with current and original
+   * price, sale flag and product link.
+   */
+  interface Unit {
+    /**
+     * Runs LOFT's own product search and returns matching clothing with current and original
+     * price, sale flag, image and product URL.
+     */
+    search(args: LoftSearchArgs): Promise<LoftSearchResult>;
   }
 }
 
@@ -155067,6 +155126,24 @@ interface AtlanticComment {
    * comments and the subscription need the caller's own sign-in.
    */
   interface Unit {
+    /**
+     * Saves one Atlantic story to the signed-in caller's saved list. Takes an article id or URL;
+     * sends nothing public.
+     */
+    saveArticle(request: {articleId: string | number}, opts?: ConnectionOption): Promise<{ saved: true }>;
+
+    /** Removes stories from the signed-in caller's saved list. Takes a list of article ids or URLs. */
+    unsaveArticle(request: {articleIds: (string | number)[]}, opts?: ConnectionOption): Promise<{ removed: true }>;
+
+    /**
+     * Follows Atlantic topics so they show up in the signed-in caller's feed. Takes topic names,
+     * e.g. ["politics"].
+     */
+    followTopic(request: {topicNames: string[]}, opts?: ConnectionOption): Promise<{ followed: true }>;
+
+    /** Stops following Atlantic topics for the signed-in caller. Takes topic names. */
+    unfollowTopic(request: {topicNames: string[]}, opts?: ConnectionOption): Promise<{ unfollowed: true }>;
+
     /**
      * Searches The Atlantic's stories by free text. Returns story rows with the site's total hit
      * count and a nextCursor for the next page; feed a row's id to getArticle.
@@ -1103237,6 +1103314,7 @@ interface BowmarkProviders {
   lobehub_com: BowmarkProvider_lobehub_com.Unit;
   lobsters: BowmarkProvider_lobsters.Unit;
   loc8me: BowmarkProvider_loc8me.Unit;
+  loft_com: BowmarkProvider_loft_com.Unit;
   lonelyplanet: BowmarkProvider_lonelyplanet.Unit;
   louvershop: BowmarkProvider_louvershop.Unit;
   lovelybride: BowmarkProvider_lovelybride.Unit;

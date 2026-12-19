@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 24350c344cfb427179aace9269e453eda25fff52a8eeed1f199c07ae9fca8de9
-# 104 capabilities, 1215 providers, 7640 typed functions, 20 refused.
+# Manifest version: 47cda4e1174a52ead2139c001c4be7ee17172aa0e7e889cebd7f9546597adf0f
+# 104 capabilities, 1216 providers, 7646 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -35841,6 +35841,11 @@ class Prv_eclinicalworks_eclinicalworksHeading_Out(TypedDict):
     level: float
     text: str
 
+class Prv_ecosia_MyImpact_Out(TypedDict):
+    growthPoints: float
+    seeds: float
+    streaks: float | None
+
 class Prv_ecosia_SearchArgs_In(TypedDict):
     query: str
     page: NotRequired[float]
@@ -65688,6 +65693,34 @@ class Prv_loc8me_loc8meListingSearchResult_Out(TypedDict):
     available: bool | None
     city: str | None
     url: str
+
+class Prv_loft_com_LoftSearchArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_loft_com_LoftSearchResult_Out(TypedDict):
+    query: str
+    totalCount: float | None
+    products: list[Prv_loft_com_LoftProduct_Out]
+    coverage: Prv_loft_com_ListCoverage_Out
+
+class Prv_loft_com_LoftProduct_Out(TypedDict):
+    productId: str
+    name: str
+    url: str
+    price: float | None
+    listPrice: float | None
+    onSale: bool
+    imageUrl: str | None
+
+class Prv_loft_com_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_lonelyplanet_LonelyPlanetSearchResult_Out(TypedDict):
     title: str
@@ -102688,6 +102721,30 @@ class Prv_thataicollection_com_searchTools_query_u1_In(TypedDict):
     category: NotRequired[str]
     limit: NotRequired[float]
 
+class Prv_theatlantic_saveArticle_request_In(TypedDict):
+    articleId: str | float
+
+class Prv_theatlantic_saveArticle_return_Out(TypedDict):
+    saved: Literal[True]
+
+class Prv_theatlantic_unsaveArticle_request_In(TypedDict):
+    articleIds: Sequence[str | float]
+
+class Prv_theatlantic_unsaveArticle_return_Out(TypedDict):
+    removed: Literal[True]
+
+class Prv_theatlantic_followTopic_request_In(TypedDict):
+    topicNames: Sequence[str]
+
+class Prv_theatlantic_followTopic_return_Out(TypedDict):
+    followed: Literal[True]
+
+class Prv_theatlantic_unfollowTopic_request_In(TypedDict):
+    topicNames: Sequence[str]
+
+class Prv_theatlantic_unfollowTopic_return_Out(TypedDict):
+    unfollowed: Literal[True]
+
 class Prv_theatlantic_searchArticles_query_u1_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -139494,6 +139551,11 @@ class Prv_ecosia(Protocol):
     queued).
     """
 
+    async def getMyImpact(self, opts: ConnectionOption | None = None, /) -> Prv_ecosia_MyImpact_Out:
+        """The signed-in caller's Ecosia impact profile: growth points, seeds and streaks. Needs
+        the caller signed in to Ecosia.
+        """
+
     async def search(self, args: Prv_ecosia_SearchArgs_In, /) -> Prv_ecosia_SearchResults_Out:
         """Ecosia web search: ranked results (title, link, site, snippet) for a query, 10 per page.
         A real browser load, so expect 20-50 s.
@@ -154272,6 +154334,16 @@ class Prv_loc8me(Protocol):
         Yalta Court or Hull Road, and returns rows whose listingId or url getListing can read. A
         city name or a phrase such as student housing matches no title, so an empty result means
         no title matched, not that Loc8me has no listings.
+        """
+
+class Prv_loft_com(Protocol):
+    """LOFT (loft.com) — search the women's clothing catalog for products with current and
+    original price, sale flag and product link.
+    """
+
+    async def search(self, args: Prv_loft_com_LoftSearchArgs_In, /) -> Prv_loft_com_LoftSearchResult_Out:
+        """Runs LOFT's own product search and returns matching clothing with current and original
+        price, sale flag, image and product URL.
         """
 
 class Prv_lonelyplanet(Protocol):
@@ -171237,6 +171309,24 @@ class Prv_theatlantic(Protocol):
     comments and the subscription need the caller's own sign-in.
     """
 
+    async def saveArticle(self, request: Prv_theatlantic_saveArticle_request_In, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_saveArticle_return_Out:
+        """Saves one Atlantic story to the signed-in caller's saved list. Takes an article id or
+        URL; sends nothing public.
+        """
+
+    async def unsaveArticle(self, request: Prv_theatlantic_unsaveArticle_request_In, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_unsaveArticle_return_Out:
+        """Removes stories from the signed-in caller's saved list. Takes a list of article ids or
+        URLs.
+        """
+
+    async def followTopic(self, request: Prv_theatlantic_followTopic_request_In, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_followTopic_return_Out:
+        """Follows Atlantic topics so they show up in the signed-in caller's feed. Takes topic
+        names, e.g. ["politics"].
+        """
+
+    async def unfollowTopic(self, request: Prv_theatlantic_unfollowTopic_request_In, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_unfollowTopic_return_Out:
+        """Stops following Atlantic topics for the signed-in caller. Takes topic names."""
+
     async def searchArticles(self, query: str | Prv_theatlantic_searchArticles_query_u1_In, /) -> Prv_theatlantic_AtlanticArticlePage_Out:
         """Searches The Atlantic's stories by free text. Returns story rows with the site's total
         hit count and a nextCursor for the next page; feed a row's id to getArticle.
@@ -181165,6 +181255,7 @@ class BowmarkProviders(Protocol):
     lobehub_com: Prv_lobehub_com
     lobsters: Prv_lobsters
     loc8me: Prv_loc8me
+    loft_com: Prv_loft_com
     lonelyplanet: Prv_lonelyplanet
     louvershop: Prv_louvershop
     lovelybride: Prv_lovelybride
