@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 0e555ca3844e003ba586186d763f84d1bd1ace1fda0afe945584ec2c1e61be56
-// 104 capabilities, 1211 providers, 7646 typed functions, 20 refused.
+// Manifest version: a8814a67bac13fcc50e3d6c9325a3e3a6dd88497b55af22ee959ff625056de31
+// 104 capabilities, 1211 providers, 7647 typed functions, 20 refused.
 // 154,689 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 32,549 sites under bowmark.sites, 439,063 functions, sharing 6,220 interface(s).
 //
@@ -52440,6 +52440,12 @@ interface DisneyPlusRow {
     getContinueWatching(opts?: ConnectionOption): Promise<DisneyPlusRow>;
 
     /**
+     * Reads the signed-in caller's personalised Disney+ home page rows: each title's id and name.
+     * Needs the caller signed in.
+     */
+    getHomeFeed(opts?: ConnectionOption): Promise<DisneyPlusRow>;
+
+    /**
      * Adds a series or movie to the signed-in caller's own Disney+ watchlist by its id. Needs the
      * caller signed in.
      */
@@ -58231,7 +58237,7 @@ interface StopSearchResult {
 
 interface DisruptionNotice {
   title: string;
-  text?: string; // no longer rendered by the listing page (measured 2026-10-15)
+  text?: string; // the card's one-line teaser (.pt-news-card__teaser); absent when the card has none (measured 2026-12-19)
   category: "short-notice" | "planned"; // Kurzfristige / Geplante Änderungen
   validity?: string; // e.g. "gültig heute", "gültig vom 01.10. bis 12.10.2026"
   lines: string[]; // affected lines SHOWN on the card — may be truncated, e.g. ["107", "U11"]

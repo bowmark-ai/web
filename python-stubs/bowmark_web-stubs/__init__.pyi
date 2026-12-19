@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 0e555ca3844e003ba586186d763f84d1bd1ace1fda0afe945584ec2c1e61be56
-# 104 capabilities, 1211 providers, 7618 typed functions, 20 refused.
+# Manifest version: a8814a67bac13fcc50e3d6c9325a3e3a6dd88497b55af22ee959ff625056de31
+# 104 capabilities, 1211 providers, 7619 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -138119,6 +138119,11 @@ class Prv_disney_plus(Protocol):
     async def getContinueWatching(self, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusRow_Out:
         """Reads the signed-in caller's Continue Watching row: each title's id and name. Needs the
         caller signed in.
+        """
+
+    async def getHomeFeed(self, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusRow_Out:
+        """Reads the signed-in caller's personalised Disney+ home page rows: each title's id and
+        name. Needs the caller signed in.
         """
 
     async def addToWatchlist(self, args: Prv_disney_plus_DisneyPlusWatchlistArgs_In, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusWatchlistResult_Out:

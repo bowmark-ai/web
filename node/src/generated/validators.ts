@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 0e555ca3844e003ba586186d763f84d1bd1ace1fda0afe945584ec2c1e61be56
-// 7618 checked, 20 unchecked.
+// Manifest version: a8814a67bac13fcc50e3d6c9325a3e3a6dd88497b55af22ee959ff625056de31
+// 7619 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "0e555ca3844e003ba586186d763f84d1bd1ace1fda0afe945584ec2c1e61be56",
+  "version": "a8814a67bac13fcc50e3d6c9325a3e3a6dd88497b55af22ee959ff625056de31",
   "units": {
     "address_validation": {
       "defs": {
@@ -70715,6 +70715,27 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "getHomeFeed": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "addToWatchlist": [
           {
             "name": "args",
@@ -70933,6 +70954,7 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "getWatchlist": "cdcda53335b0f6b0",
         "getContinueWatching": "cdcda53335b0f6b0",
+        "getHomeFeed": "cdcda53335b0f6b0",
         "addToWatchlist": "7aa69ebc1e5e211e",
         "removeFromWatchlist": "7aa69ebc1e5e211e",
         "getArticle": "13371523744201e4",
@@ -79700,9 +79722,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listDisruptions": "47683ed17c566773",
-        "listDepartures": "290c2a8570716809",
-        "searchStop": "7f408befc87395fe"
+        "listDisruptions": "1952fe134e3981f2",
+        "listDepartures": "ff4677605e2628e3",
+        "searchStop": "632e11effa276efb"
       }
     },
     "providers.eventbrite": {
