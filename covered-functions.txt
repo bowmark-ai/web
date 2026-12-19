@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,169 sites, generated 2026-12-19.
+# Every website Bowmark covers and the functions it has: 167,168 sites, generated 2026-12-19.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -3936,7 +3936,6 @@
 = bc556b7b add_picture_to_video#b9e279ef add_sound_to_video#d8274837 add_subtitles_to_video#cc104bba add_text_to_video#b72c55f2 adjust_video_colors#b91ade11 ai_voice_cloner_create_audio#c564ab88 ai_voice_generator_create_audio#860703e0 assemble_film#3c43824b change_clothes_in_photo#37351954 colorize_photo#b027a275 create_animation#212dc37b create_credit_checkout#5a1b5b82 create_gif_or_short_video#1e967cd2 create_lip_sync_video#7ce248bc create_meme#ade530a2 create_qr_code#573289a9 create_spoken_ad_video#0ed5ac5f create_talking_photo#5da20cea create_title_card#0e6a7579 create_video_from_audio#b64e45a5 create_video_from_image#fb4c4cfa create_video_from_text#e443a08c delete_audio_project#994dce6e delete_image_project#bb2a0d12 delete_video_project#cd90d9df detect_faces#6c446890 edit_face_in_photo#f2ddf786 edit_image#1e121503 edit_video#cd2ae677 estimate_audio#ff941d3f estimate_image#56f1d166 estimate_video#ec2985bc fetch_audio_download#20f664a1 fetch_image_download#20f664a1 fetch_video_download#20f664a1 generate_headshot#37adc482 generate_image#aeb99e3c generate_music#d4952cd6 get_account_info#0dcef818 get_audio_project#994dce6e get_face_detection_results#9a93036c get_first_frame#af6e74a3 get_image_project#bb2a0d12 get_last_frame#af6e74a3 get_upload_urls#702d7311 get_video_project#cd90d9df get_workflow_guide#c212413b join_videos#9268ef3f list_saved_items#a87a5d46 list_video_projects#e0bc425b ping#50070626 place_person_in_scene#03ba65b2 plan_film#244a65cb reframe_video#51331b07 remove_image_background#5c58b1a0 replace_character_in_video#b07dc388 restyle_video#a7e7e59c send_feedback#3990ffd2 swap_face_in_photo#3d2ed51d swap_face_in_video#b6a3a400 swap_head_in_photo#a4cb30e1 translate_video#f7729c14 trim_video#a70607df upload_chatgpt_image#75a248da upload_chatgpt_media#c882cfa0 upscale_image#8e45b0db upscale_video#16eb8e33 voices_list#0fab2cf2 wait_for_audio_project#23c345b5 wait_for_image_project#23c345b5 wait_for_video_project#1a6ae6a4
 = bc6e87b8 apply_theme#177f7d30 connect_account#fc4ff621 create_form#85be4984 create_panel_draft#b5caa7cf edit_form_draft#249dd742 edit_studio_draft#249dd742 form_studio#fc4ff621 get_form_template#aee3db8f get_plan#fc4ff621 interact_home#fc4ff621 list_form_templates#fc4ff621 list_my_forms#fc4ff621 list_themes#fc4ff621 open_form#7a313d57 operation_unsupported#5f1d769f preview_form#80f14239 publish_form#05c7aede rename_form#ccef3aa2 replace_draft#4a8f735e save_form#85be4984 search_mentions#8535f30b update_theme#a132eb7d
 = bc7b6e4c findAuthor followTopic getArticle getAuthor getCompanyEvents getCompanyFinancials getCompanyKeyMetrics getCompanyProfile getLiveCoverage getMarketOverview getMyNewsFeed getPictureGallery getPressRelease getQuote getVideo listArticlesByDate listCompanyNews listFollowedTopics listGraphics listHeadlines listLatestNews listNewsletterSubscriptions listNewsletters listPictureGalleries listPodcastEpisodes listPodcasts listPressReleases listSavedArticles listSections listVideos removeSavedArticle saveArticle searchArticles searchCompanies subscribeNewsletter unfollowTopic unsubscribeNewsletter
-= bc8fbc70 addToCart getCart getCollection getProduct getProducts getSetEvidence get_technology_glossary#99a82ecf listCollections listProducts resolveProductUrl search
 = bca1aa95 check_invite#3d430502 get_server#381bdc4f get_server_activity#dbde927e get_stats#daea6ffc search_servers#07f883ce
 = bcb8231e job-search#af086915
 = bcba8ac3 find_locations#0994690e find_places#16ce5a4b list_cities#224f99f0 storage_prices#97cea2f8
@@ -118820,7 +118819,7 @@ milystatue.com	bb34c1bd
 mim-foods.com	05a9bb9e
 mim-market.com	05a9bb9e
 mimanerashop.com	0a360850
-mimao.eu	0a360850
+mimao.eu	61e64875
 mimar-lifestyle-online-shop.myshopify.com	a9af6443
 mimco.com.au	fc552df4
 mimeria.com.br	c32228dc
@@ -127451,7 +127450,7 @@ on-slice.myshopify.com	a9af6443
 on-the-road-in-piemonte.myshopify.com	a9af6443
 on-the-way-cafe.myshopify.com	a9af6443
 on.ae	97e5c747
-on.com	bc8fbc70
+on.com	a9af6443
 on1one.shop	a9af6443
 on3step.myshopify.com	61e64875
 ona-skincare.myshopify.com	a9af6443
@@ -134398,7 +134397,7 @@ priestess-crystals.myshopify.com	a9af6443
 priganindia.com	bbc58b40
 prigela.myshopify.com	a9af6443
 prikeshop.ee	05a9bb9e
-priklaer.com.au	be33a561
+priklaer.com.au	61e64875
 priklertaschen.myshopify.com	a9af6443
 prikpot.com	bb34c1bd
 prima-prillan.myshopify.com	a9af6443
@@ -135675,7 +135674,6 @@ pureinlet.shop	bbc58b40
 pureitwater.com	96b41594
 purejoyfarms.myshopify.com	a9af6443
 purekana.com	61e64875
-purelei.com	d7519585
 purelei.myshopify.com	a9af6443
 purelightness.com.au	bbc58b40
 pureline-greece.myshopify.com	a9af6443
@@ -138104,7 +138102,7 @@ reformation-sunshine.myshopify.com	a9af6443
 reformedeschatology.com	bb34c1bd
 reformers.com.au	a8234137
 reformhaus.de	bbc58b40
-refoss.net	be33a561
+refoss.net	61e64875
 refractory-materials.com	bb34c1bd
 reframedsolutions.org	d4328d3f
 refreshchurchmerch.myshopify.com	a9af6443

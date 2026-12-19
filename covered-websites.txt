@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,169 sites, generated 2026-12-19.
+# Every website Bowmark covers: 167,168 sites, generated 2026-12-19.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -113451,7 +113451,7 @@ milystatue.com	Milystatue - World Leading Sculpture Supplier​	6
 mim-foods.com	Mim-foods	4
 mim-market.com	Mim-market	4
 mimanerashop.com	Mimanera Store	24
-mimao.eu	miMaO ®	24
+mimao.eu	miMaO ®	8
 mimar-lifestyle-online-shop.myshopify.com	Mimar lifestyle online shop	10
 mimco.com.au	Mimco	9
 mimeria.com.br	mimeria.com.br	8
@@ -122082,7 +122082,7 @@ on-slice.myshopify.com	ON SLICE	10
 on-the-road-in-piemonte.myshopify.com	On the Road in Piemonte	10
 on-the-way-cafe.myshopify.com	On The Way Cafe Inc	10
 on.ae	on.ae	14
-on.com	On | Swiss Performance Running Shoes & Clothing	11
+on.com	On | Swiss Performance Running Shoes & Clothing	10
 on1one.shop	on1one.shop	10
 on3step.myshopify.com	Step Digital Theme Pass="1"	8
 ona-skincare.myshopify.com	Ona Skincare	10
@@ -129029,7 +129029,7 @@ priestess-crystals.myshopify.com	Priestess Crystals	10
 priganindia.com	Prigan Wheel Covers	22
 prigela.myshopify.com	PRIGELA(プリジェラ)	10
 prikeshop.ee	Prikeshop	4
-priklaer.com.au	PRIKLÆR	22
+priklaer.com.au	PRIKLÆR	8
 priklertaschen.myshopify.com	PriklerTaschen, Prikler GmbH	10
 prikpot.com	PrikPot	6
 prima-prillan.myshopify.com	Prima Prillan	10
@@ -130306,7 +130306,6 @@ pureinlet.shop	PureInlet	22
 pureitwater.com	pureitwater.com	25
 purejoyfarms.myshopify.com	PureJoyFarms	10
 purekana.com	PureKana	8
-purelei.com	purelei.com	16
 purelei.myshopify.com	DE PURELEI	10
 purelightness.com.au	Pure Lightness	22
 pureline-greece.myshopify.com	Pureline Greece	10
@@ -132735,7 +132734,7 @@ reformation-sunshine.myshopify.com	Reformation - Sunshine	10
 reformedeschatology.com	I.F.E.	6
 reformers.com.au	Reformers Bookshop	24
 reformhaus.de	Reformhaus.de	22
-refoss.net	Refoss Official Store	22
+refoss.net	Refoss Official Store	8
 refractory-materials.com	refractory-materials.com	6
 reframedsolutions.org	reframedsolutions.org	10
 refreshchurchmerch.myshopify.com	Refresh Merch	10
