@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 9ac9aaf622a7bfaab9dc083e255eb7dcdf738fbd66daa36e11717d641ef5db56
+# Manifest version: 8d033b7e33ee016846d6e4f9c065c5365e54610d5bd4b2b0bc3956c27756a3cc
 # 104 capabilities, 1220 providers, 7665 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -128219,7 +128219,8 @@ class Prv_autotrader(Protocol):
     async def searchListings(self, args: Prv_autotrader_AutotraderSearchArgs_In, /) -> Prv_autotrader_AutotraderSearchResult_Out:
         """Searches Autotrader's new and used car listings near a US zip code, optionally by make,
         model, price range and condition, and returns each car's price, mileage, VIN, specs and
-        selling dealer.
+        selling dealer. A zip alone is a complete search: make, model, price and condition are
+        all optional, so call it straight away.
         """
 
 class Prv_avalonmalibu_com(Protocol):

@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 9ac9aaf622a7bfaab9dc083e255eb7dcdf738fbd66daa36e11717d641ef5db56
+// Manifest version: 8d033b7e33ee016846d6e4f9c065c5365e54610d5bd4b2b0bc3956c27756a3cc
 // 104 capabilities, 1220 providers, 7693 typed functions, 20 refused.
 // 154,717 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 31,548 sites under bowmark.sites, 424,960 functions, sharing 6,226 interface(s).
@@ -19611,7 +19611,8 @@ interface AutotraderSearchResult {
     /**
      * Searches Autotrader's new and used car listings near a US zip code, optionally by make,
      * model, price range and condition, and returns each car's price, mileage, VIN, specs and
-     * selling dealer.
+     * selling dealer. A zip alone is a complete search: make, model, price and condition are all
+     * optional, so call it straight away.
      */
     searchListings(args: AutotraderSearchArgs): Promise<AutotraderSearchResult>;
   }
