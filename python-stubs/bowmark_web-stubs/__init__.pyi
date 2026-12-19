@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 981d7e7ecab6c2716e943d4da296a2220a9ccce16753425791a8b7b6aba60b03
-# 104 capabilities, 1208 providers, 7601 typed functions, 20 refused.
+# Manifest version: 3545672b20c1e1d1a3dd735e710b0986edafe4dff04115ad94cecb977f105fab
+# 104 capabilities, 1210 providers, 7607 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -18088,6 +18088,60 @@ class Prv_breezyhq_BreezyhqJob_Out(TypedDict):
     salary: str | None
     url: str
     publishedAt: str | None
+
+class Prv_breitbart_ListLatestArgs_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_breitbart_listLatest_return_Out(TypedDict):
+    stories: list[Prv_breitbart_BreitbartStory_Out]
+    coverage: Prv_breitbart_ListCoverage_Out
+
+class Prv_breitbart_BreitbartStory_Out(TypedDict):
+    title: str
+    url: str
+    section: NotRequired[str]
+    publishedAt: NotRequired[str]
+    author: NotRequired[str]
+    summary: NotRequired[str]
+    imageUrl: NotRequired[str]
+
+class Prv_breitbart_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_breitbart_ListSectionArgs_In(TypedDict):
+    section: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_breitbart_listSection_return_Out(TypedDict):
+    stories: list[Prv_breitbart_BreitbartStory_Out]
+    coverage: Prv_breitbart_ListCoverage_Out
+
+class Prv_breitbart_GetArticleArgs_In(TypedDict):
+    url: str
+
+class Prv_breitbart_BreitbartArticle_Out(TypedDict):
+    headline: str
+    url: str
+    description: NotRequired[str]
+    articleBody: str
+    section: NotRequired[str]
+    keywords: NotRequired[list[str]]
+    datePublished: NotRequired[str]
+    dateModified: NotRequired[str]
+    authors: NotRequired[list[Prv_breitbart_BreitbartArticle_Out_authors_item_Out]]
+    imageUrl: NotRequired[str]
+    wordCount: NotRequired[float]
+
+class Prv_breitbart_BreitbartArticle_Out_authors_item_Out(TypedDict):
+    name: str
+    url: NotRequired[str]
 
 class Prv_brew7_brew7ListStoresArgs_In(TypedDict):
     state: NotRequired[str]
@@ -67460,6 +67514,26 @@ class Prv_marketwatch_ArticlePage_Out(TypedDict):
     returned: float
     warnings: list[str]
 
+class Prv_marketwatch_GetMarketDataArgs_In(TypedDict):
+    assetType: NotRequired[str]
+    countryCode: NotRequired[str]
+
+class Prv_marketwatch_MarketData_Out(TypedDict):
+    results: list[Prv_marketwatch_MarketDataRow_Out]
+    tableSizes: list[float]
+    source: str
+    warnings: list[str]
+
+class Prv_marketwatch_MarketDataRow_Out(TypedDict):
+    symbol: str
+    name: str
+    assetType: str
+    countryCode: str | None
+    last: float
+    change: float | None
+    changePercent: float | None
+    url: str
+
 class Prv_marketwatch_MarketMoverPage_Out(TypedDict):
     results: list[Prv_marketwatch_MarketMover_Out]
     total: float | None
@@ -87004,6 +87078,68 @@ class Prv_redfin_confirmSignup_return_u3_Out(TypedDict):
     connection: str | None
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
+
+class Prv_regmovies_FindTheatresArgs_In(TypedDict):
+    query: NotRequired[str]
+    state: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_regmovies_RegalTheatreList_Out(TypedDict):
+    total: float
+    theatres: list[Prv_regmovies_RegalTheatre_Out]
+    coverage: Prv_regmovies_ListCoverage_Out
+
+class Prv_regmovies_RegalTheatre_Out(TypedDict):
+    code: str
+    name: str
+    slug: str
+    url: str
+    address: str | None
+    city: str | None
+    state: str | None
+    postalCode: str | None
+    phone: str | None
+    latitude: float | None
+    longitude: float | None
+    timezone: str | None
+    valueDay: str | None
+
+class Prv_regmovies_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_regmovies_GetShowtimesArgs_In(TypedDict):
+    theatre: str
+    movie: NotRequired[str]
+
+class Prv_regmovies_RegalShowtimes_Out(TypedDict):
+    theatre: Prv_regmovies_RegalTheatre_Out
+    date: str | None
+    datesWithShows: list[str]
+    films: list[Prv_regmovies_RegalFilm_Out]
+
+class Prv_regmovies_RegalFilm_Out(TypedDict):
+    title: str
+    movieCode: str
+    rating: str | None
+    runtimeMinutes: float | None
+    genre: str | None
+    openingDate: str | None
+    description: str | None
+    trailerUrl: str | None
+    showtimes: list[Prv_regmovies_RegalShowtime_Out]
+
+class Prv_regmovies_RegalShowtime_Out(TypedDict):
+    performanceId: float
+    time: str
+    auditorium: float | None
+    attributes: list[str]
+    soldOut: bool
 
 class Prv_rei_ReiSearchArgs_In(TypedDict):
     query: NotRequired[str]
@@ -130078,6 +130214,28 @@ class Prv_breezyhq(Protocol):
         (`bowmark.job_search.atCompany` finds which).
         """
 
+class Prv_breitbart(Protocol):
+    """Read Breitbart News: the newest stories, a section front (politics, economy, tech…), and
+    one article in full.
+    """
+
+    async def listLatest(self, args: Prv_breitbart_ListLatestArgs_In, /) -> Prv_breitbart_listLatest_return_Out:
+        """Lists Breitbart's newest stories (about 50) from its site-wide feed, newest first, with
+        author, time and a summary — the door to getArticle. Optional `limit` (default 20); pass
+        coverage.nextCursor back as `after` for the next page.
+        """
+
+    async def listSection(self, args: Prv_breitbart_ListSectionArgs_In, /) -> Prv_breitbart_listSection_return_Out:
+        """Lists the stories on one Breitbart section front (politics, economy, tech, sports…),
+        newest first. Optional `limit` (default 20); pass coverage.nextCursor back as `after`
+        for the next page.
+        """
+
+    async def getArticle(self, args: Prv_breitbart_GetArticleArgs_In, /) -> Prv_breitbart_BreitbartArticle_Out:
+        """Reads one Breitbart article in full — headline, body text, authors, section, keywords,
+        publication and update times — taking a breitbart.com article url.
+        """
+
 class Prv_brew7(Protocol):
     """7 Brew drive-thru coffee: find a stand by state or city with its address, hours and
     phone, and read the drink menu by category.
@@ -154406,6 +154564,11 @@ class Prv_marketwatch(Protocol):
         and date.
         """
 
+    async def getMarketData(self, args: Prv_marketwatch_GetMarketDataArgs_In, /) -> Prv_marketwatch_MarketData_Out:
+        """Gets every quote row on MarketWatch's Markets overview (world indices, a bond yield, an
+        ETF) with asset type and country, optionally filtered.
+        """
+
     async def listMovers(self, /) -> Prv_marketwatch_MarketMoverPage_Out:
         """Lists today's top gainers, losers and most-active stocks."""
 
@@ -163684,6 +163847,21 @@ class Prv_redfin(Protocol):
     async def confirmSignup(self, args: Any, /) -> Prv_redfin_confirmSignup_return_u0_Out | Prv_redfin_confirmSignup_return_u1_Out | Prv_redfin_confirmSignup_return_u2_Out | Prv_redfin_confirmSignup_return_u3_Out:
         """Continues the sign-up `signup` started in this session with the emailed or texted
         `code`, the email's verification `link`, or the person's `phone`.
+        """
+
+class Prv_regmovies(Protocol):
+    """Regal Cinemas (regmovies.com): find theatres by city, state or ZIP, and read a theatre's
+    showtimes for today by film.
+    """
+
+    async def findTheatres(self, args: Prv_regmovies_FindTheatresArgs_In, /) -> Prv_regmovies_RegalTheatreList_Out:
+        """Finds Regal theatres by name, city, state or ZIP (all ~400 with no filter): address,
+        phone, coordinates and the slug getShowtimes takes.
+        """
+
+    async def getShowtimes(self, args: Prv_regmovies_GetShowtimesArgs_In, /) -> Prv_regmovies_RegalShowtimes_Out:
+        """Reads one Regal theatre's showtimes for today: each film (rating, runtime, genre) with
+        its showings (time, auditorium, formats, sold-out flag). Browser read, several seconds.
         """
 
 class Prv_rei(Protocol):
@@ -179787,6 +179965,7 @@ class BowmarkProviders(Protocol):
     boxlunch: Prv_boxlunch
     boydsleep: Prv_boydsleep
     breezyhq: Prv_breezyhq
+    breitbart: Prv_breitbart
     brew7: Prv_brew7
     bricklink: Prv_bricklink
     brius: Prv_brius
@@ -180501,6 +180680,7 @@ class BowmarkProviders(Protocol):
     redbull: Prv_redbull
     reddit: Prv_reddit
     redfin: Prv_redfin
+    regmovies: Prv_regmovies
     rei: Prv_rei
     reichelt_de: Prv_reichelt_de
     reliancepartners: Prv_reliancepartners

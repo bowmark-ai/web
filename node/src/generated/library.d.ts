@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 981d7e7ecab6c2716e943d4da296a2220a9ccce16753425791a8b7b6aba60b03
-// 104 capabilities, 1208 providers, 7629 typed functions, 20 refused.
+// Manifest version: 3545672b20c1e1d1a3dd735e710b0986edafe4dff04115ad94cecb977f105fab
+// 104 capabilities, 1210 providers, 7635 typed functions, 20 refused.
 // 154,689 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 32,913 sites under bowmark.sites, 443,485 functions, sharing 6,209 interface(s).
 //
@@ -28524,6 +28524,83 @@ interface BreezyhqBoard {
      * (`bowmark.job_search.atCompany` finds which).
      */
     listJobs(company: string): Promise<BreezyhqBoard>;
+  }
+}
+
+declare namespace BowmarkProvider_breitbart {
+  // ── Breitbart — the unit's own declarations, verbatim ──
+interface BreitbartStory {
+  title: string;
+  url: string;
+  section?: string;
+  publishedAt?: string;
+  author?: string;
+  summary?: string;
+  imageUrl?: string;
+}
+
+interface BreitbartArticle {
+  headline: string;
+  url: string;
+  description?: string;
+  articleBody: string;
+  section?: string;
+  keywords?: string[];
+  datePublished?: string;
+  dateModified?: string;
+  authors?: { name: string; url?: string }[];
+  imageUrl?: string;
+  wordCount?: number;
+}
+
+interface ListLatestArgs {
+  limit?: number;
+  after?: string;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+interface ListSectionArgs {
+  section: string;
+  limit?: number;
+  after?: string;
+}
+
+interface GetArticleArgs {
+  url: string;
+}
+
+  /**
+   * Read Breitbart News: the newest stories, a section front (politics, economy, tech…), and one
+   * article in full.
+   */
+  interface Unit {
+    /**
+     * Lists Breitbart's newest stories (about 50) from its site-wide feed, newest first, with
+     * author, time and a summary — the door to getArticle. Optional `limit` (default 20); pass
+     * coverage.nextCursor back as `after` for the next page.
+     */
+    listLatest(args: ListLatestArgs): Promise<{ stories: BreitbartStory[]; coverage: ListCoverage }>;
+
+    /**
+     * Lists the stories on one Breitbart section front (politics, economy, tech, sports…), newest
+     * first. Optional `limit` (default 20); pass coverage.nextCursor back as `after` for the next
+     * page.
+     */
+    listSection(args: ListSectionArgs): Promise<{ stories: BreitbartStory[]; coverage: ListCoverage }>;
+
+    /**
+     * Reads one Breitbart article in full — headline, body text, authors, section, keywords,
+     * publication and update times — taking a breitbart.com article url.
+     */
+    getArticle(args: GetArticleArgs): Promise<BreitbartArticle>;
   }
 }
 
@@ -102423,6 +102500,29 @@ interface MarketIndex {
   changePercent: number;
 }
 
+interface MarketDataRow {
+  symbol: string;
+  name: string;
+  assetType: string; // From the quote link: index, bond, fund…
+  countryCode: string | null; // Quote link countrycode; null for US.
+  last: number; // Last price, or the yield for a bond.
+  change: number | null;
+  changePercent: number | null; // Null where the site prints none.
+  url: string;
+}
+
+interface GetMarketDataArgs {
+  assetType?: string;
+  countryCode?: string; // uk, jp, hk… or us.
+}
+
+interface MarketData {
+  results: MarketDataRow[];
+  tableSizes: number[];
+  source: string;
+  warnings: string[];
+}
+
 interface SearchArticlesArgs {
   query: string; // A MarketWatch news search term.
   limit?: number; // Max rows; default 50.
@@ -102597,6 +102697,12 @@ interface HistoricalPriceRow {
      * date.
      */
     searchArticles(args: SearchArticlesArgs): Promise<ArticlePage>;
+
+    /**
+     * Gets every quote row on MarketWatch's Markets overview (world indices, a bond yield, an ETF)
+     * with asset type and country, optionally filtered.
+     */
+    getMarketData(args: GetMarketDataArgs): Promise<MarketData>;
 
     /** Lists today's top gainers, losers and most-active stocks. */
     listMovers(): Promise<MarketMoverPage>;
@@ -131707,6 +131813,97 @@ interface RedfinAgentReview {
      * the email's verification `link`, or the person's `phone`.
      */
     confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+  }
+}
+
+declare namespace BowmarkProvider_regmovies {
+  // ── Regal Cinemas — the unit's own declarations, verbatim ──
+interface FindTheatresArgs {
+  query?: string; // text matched against name, city, state and ZIP
+  state?: string; // two-letter state code
+  limit?: number; // 1-500, default 50
+  after?: string; // coverage.nextCursor of an earlier answer for the SAME query, to read the theatres after it
+}
+
+interface RegalTheatre {
+  code: string;
+  name: string;
+  slug: string; // pass to getShowtimes
+  url: string;
+  address: string | null;
+  city: string | null;
+  state: string | null;
+  postalCode: string | null;
+  phone: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  timezone: string | null;
+  valueDay: string | null;
+}
+
+interface RegalTheatreList {
+  total: number;
+  theatres: RegalTheatre[];
+  coverage: ListCoverage; // theatres returned of the matches; pass coverage.nextCursor back as `after` for the rest
+}
+
+interface GetShowtimesArgs {
+  theatre: string; // a slug from findTheatres, a theatre code, or a regmovies.com/theatres URL
+  movie?: string; // only films whose title contains this text
+}
+
+interface RegalShowtime {
+  performanceId: number;
+  time: string; // theatre-local time, ISO without zone
+  auditorium: number | null;
+  attributes: string[]; // formats and features: 2D, 3D, Recliner, ...
+  soldOut: boolean; // the site has stopped sales for this showing
+}
+
+interface RegalFilm {
+  title: string;
+  movieCode: string;
+  rating: string | null;
+  runtimeMinutes: number | null;
+  genre: string | null;
+  openingDate: string | null;
+  description: string | null;
+  trailerUrl: string | null;
+  showtimes: RegalShowtime[];
+}
+
+interface RegalShowtimes {
+  theatre: RegalTheatre;
+  date: string | null; // the day the page serves (today, theatre time)
+  datesWithShows: string[];
+  films: RegalFilm[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * Regal Cinemas (regmovies.com): find theatres by city, state or ZIP, and read a theatre's
+   * showtimes for today by film.
+   */
+  interface Unit {
+    /**
+     * Finds Regal theatres by name, city, state or ZIP (all ~400 with no filter): address, phone,
+     * coordinates and the slug getShowtimes takes.
+     */
+    findTheatres(args: FindTheatresArgs): Promise<RegalTheatreList>;
+
+    /**
+     * Reads one Regal theatre's showtimes for today: each film (rating, runtime, genre) with its
+     * showings (time, auditorium, formats, sold-out flag). Browser read, several seconds.
+     */
+    getShowtimes(args: GetShowtimesArgs): Promise<RegalShowtimes>;
   }
 }
 
@@ -1099149,6 +1099346,7 @@ interface BowmarkProviders {
   boxlunch: BowmarkProvider_boxlunch.Unit;
   boydsleep: BowmarkProvider_boydsleep.Unit;
   breezyhq: BowmarkProvider_breezyhq.Unit;
+  breitbart: BowmarkProvider_breitbart.Unit;
   brew7: BowmarkProvider_brew7.Unit;
   bricklink: BowmarkProvider_bricklink.Unit;
   brius: BowmarkProvider_brius.Unit;
@@ -1099863,6 +1100061,7 @@ interface BowmarkProviders {
   redbull: BowmarkProvider_redbull.Unit;
   reddit: BowmarkProvider_reddit.Unit;
   redfin: BowmarkProvider_redfin.Unit;
+  regmovies: BowmarkProvider_regmovies.Unit;
   rei: BowmarkProvider_rei.Unit;
   reichelt_de: BowmarkProvider_reichelt_de.Unit;
   reliancepartners: BowmarkProvider_reliancepartners.Unit;

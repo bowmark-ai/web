@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 981d7e7ecab6c2716e943d4da296a2220a9ccce16753425791a8b7b6aba60b03
-// 7601 checked, 20 unchecked.
+// Manifest version: 3545672b20c1e1d1a3dd735e710b0986edafe4dff04115ad94cecb977f105fab
+// 7607 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "981d7e7ecab6c2716e943d4da296a2220a9ccce16753425791a8b7b6aba60b03",
+  "version": "3545672b20c1e1d1a3dd735e710b0986edafe4dff04115ad94cecb977f105fab",
   "units": {
     "address_validation": {
       "defs": {
@@ -38167,6 +38167,104 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "listJobs": "2b528c2caff2ba29"
+      }
+    },
+    "providers.breitbart": {
+      "defs": {
+        "GetArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "ListLatestArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListSectionArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "section",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listLatest": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListLatestArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listSection": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListSectionArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetArticleArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listLatest": "0b6b7b876f1480ac",
+        "listSection": "017c7aae4378997b",
+        "getArticle": "e3c3eaa69f8beda0"
       }
     },
     "providers.brew7": {
@@ -147325,6 +147423,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GetMarketDataArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "assetType",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "countryCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "GetQuoteArgs": {
           "k": "object",
           "props": [
@@ -147543,6 +147660,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getMarketData": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetMarketDataArgs"
+            },
+            "optional": false
+          }
+        ],
         "listMovers": [],
         "listSymbolNews": [
           {
@@ -147614,22 +147741,23 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listSections": "ed6f12e332c83fd6",
-        "listArticles": "f884a3aa342c6dc7",
-        "getArticle": "a384e7ce05874334",
-        "listHeadlines": "420d37a19560041d",
-        "getQuote": "364d94be25e7a7b9",
-        "listQuotes": "35b75d320c2d9501",
-        "listMarketIndices": "62e06eb691b56d25",
-        "searchArticles": "8dfb584481a43aaa",
-        "listMovers": "a918308a7c48f040",
-        "listSymbolNews": "10c1b8a00434f03a",
-        "getStockProfile": "a5f14e636f4b0de4",
-        "getFinancials": "0023a3e994d06f6a",
-        "getHistoricalPrices": "0137974f90ddbe5b",
-        "getAnalystEstimates": "d5e8585de994928d",
-        "signup": "85671d40b647e20a",
-        "confirmSignup": "76a3d13c1fbf27a3"
+        "listSections": "48c3c59a75887137",
+        "listArticles": "37f16363eb6bc85e",
+        "getArticle": "4a01061a7b04ad58",
+        "listHeadlines": "a18c7ad40432f70d",
+        "getQuote": "674514035e42b027",
+        "listQuotes": "0ea52c04ab27d0e6",
+        "listMarketIndices": "2a9068bbc6273cc1",
+        "searchArticles": "b7e5cfb7b5db4bc2",
+        "getMarketData": "c1e2d11632efbdeb",
+        "listMovers": "81e56510845e7586",
+        "listSymbolNews": "2594c5d519d0f8a1",
+        "getStockProfile": "c95330ce1542f60f",
+        "getFinancials": "012a41fd74c9371b",
+        "getHistoricalPrices": "d8f34d2fcf49d275",
+        "getAnalystEstimates": "b3e30a5ae5a06bb1",
+        "signup": "062c55c88c0dd17d",
+        "confirmSignup": "5cd9e30e9fdaea06"
       }
     },
     "providers.marks": {
@@ -191780,6 +191908,88 @@ export const VALIDATORS: ValidatorTable = {
         "search": "854c651b4afef064",
         "signup": "2882aa8f3bc5e05a",
         "confirmSignup": "223a6e8ecdee65e4"
+      }
+    },
+    "providers.regmovies": {
+      "defs": {
+        "FindTheatresArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GetShowtimesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "theatre",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "movie",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "findTheatres": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FindTheatresArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getShowtimes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetShowtimesArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "findTheatres": "27f39100d8b3cdf6",
+        "getShowtimes": "7ece50a68bc55600"
       }
     },
     "providers.rei": {
