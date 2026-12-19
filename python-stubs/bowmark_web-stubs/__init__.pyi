@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a8814a67bac13fcc50e3d6c9325a3e3a6dd88497b55af22ee959ff625056de31
-# 104 capabilities, 1211 providers, 7619 typed functions, 20 refused.
+# Manifest version: 257032f8f74343db042ee9750a7fd40e060284247de9773c3546c9538401604a
+# 104 capabilities, 1212 providers, 7621 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -86890,6 +86890,31 @@ class Prv_reddit_confirmSignup_return_u3_Out(TypedDict):
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
 
+class Prv_redfin_searchAgents_place_u2_In(TypedDict):
+    regionId: NotRequired[float]
+    url: NotRequired[str]
+
+class Prv_redfin_RedfinAgentSearch_Out(TypedDict):
+    place: str | None
+    regionId: float
+    agents: list[Prv_redfin_RedfinAgentHit_Out]
+    warnings: list[str]
+
+class Prv_redfin_RedfinAgentHit_Out(TypedDict):
+    id: float
+    name: str
+    slug: str | None
+    url: str | None
+    phone: str | None
+    imageUrl: str | None
+    rating: float | None
+    reviewCount: float | None
+    dealsPastYear: float | None
+    dealsPastYearInRegion: float | None
+    dealsLifetime: float | None
+    jobTitle: str | None
+    serviceRegions: list[str]
+
 class Prv_redfin_RedfinSignedList_Out(TypedDict):
     items: list[Mapping[str, Any]]
     count: float
@@ -87532,6 +87557,43 @@ class Prv_reliancepartners_AssembledApplication_Out(TypedDict):
     entryUrl: str
     formFields: Mapping[str, str]
     summary: str
+
+class Prv_rent_com_SearchListingsArgs_In(TypedDict):
+    location: str
+    bedrooms: NotRequired[float | Literal["studio"]]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_rent_com_SearchListingsResult_Out(TypedDict):
+    location: str
+    searchUrl: str
+    total: float | None
+    page: float
+    listings: list[Prv_rent_com_RentComListing_Out]
+
+class Prv_rent_com_RentComListing_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    address: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    propertyType: str | None
+    priceText: str | None
+    priceMin: float | None
+    priceMax: float | None
+    bedsMin: float | None
+    bedsMax: float | None
+    bedText: str | None
+    bathText: str | None
+    squareFeetText: str | None
+    unitsAvailableText: str | None
+    amenities: list[str]
+    phone: str | None
+    lat: float | None
+    lng: float | None
 
 class Prv_rentmanager_SearchIntegrationsArgs_In(TypedDict):
     query: NotRequired[str]
@@ -163983,6 +164045,12 @@ class Prv_redfin(Protocol):
     feet, status and link — live off Redfin's own map-search JSON.
     """
 
+    async def searchAgents(self, place: float | str | Prv_redfin_searchAgents_place_u2_In, /) -> Prv_redfin_RedfinAgentSearch_Out:
+        """Redfin agents serving one city by region id, city URL or { regionId }: name, rating,
+        review count, deals closed, service areas and profile slug (pass it to getAgent). Find
+        the city URL first.
+        """
+
     async def listFavorites(self, opts: ConnectionOption | None = None, /) -> Prv_redfin_RedfinSignedList_Out:
         """The signed-in caller's favorited homes on Redfin, as Redfin's own rows. Needs the caller
         signed in to redfin.com (the run pauses for the sign-in link).
@@ -164147,6 +164215,21 @@ class Prv_reliancepartners(Protocol):
         requirements and enumerated catalogs, then maps it onto the site's own Gravity Forms
         field names — exact, ready to submit. Never submits it; the site's own flow ends in a
         human underwriting follow-up, not an instant quote.
+        """
+
+class Prv_rent_com(Protocol):
+    """Rent.com — US apartment, condo and house rentals. searchListings() lists rentals in a US
+    city with address, rent range, bedrooms, bathrooms, availability and link, filterable by
+    bedrooms and price.
+    """
+
+    async def searchListings(self, args: Prv_rent_com_SearchListingsArgs_In, /) -> Prv_rent_com_SearchListingsResult_Out:
+        """Search rentals on rent.com in a US city (`{ location: "Chicago, IL", bedrooms: 2,
+        maxPrice: 2500 }`). Returns `total` matches for the city and one page (30; `page` to
+        advance) of listings: name, address, zip, property type, rent range, bed/bath/sqft text,
+        units available, amenities, phone, coordinates and the rent.com link. `bedrooms` is
+        "studio" or 1-5 and is applied by rent.com; `minPrice`/`maxPrice` filter the returned
+        page by rent range. An unknown city is an input error.
         """
 
 class Prv_rentmanager(Protocol):
@@ -180909,6 +180992,7 @@ class BowmarkProviders(Protocol):
     rei: Prv_rei
     reichelt_de: Prv_reichelt_de
     reliancepartners: Prv_reliancepartners
+    rent_com: Prv_rent_com
     rentmanager: Prv_rentmanager
     rentrightstudents_co_uk: Prv_rentrightstudents_co_uk
     renttherunway: Prv_renttherunway

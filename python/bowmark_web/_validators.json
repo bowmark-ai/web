@@ -1,5 +1,5 @@
 {
-  "version": "a8814a67bac13fcc50e3d6c9325a3e3a6dd88497b55af22ee959ff625056de31",
+  "version": "257032f8f74343db042ee9750a7fd40e060284247de9773c3546c9538401604a",
   "units": {
     "address_validation": {
       "defs": {
@@ -191546,6 +191546,42 @@
     "providers.redfin": {
       "defs": {},
       "functions": {
+        "searchAgents": [
+          {
+            "name": "place",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "number"
+                },
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "regionId",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "url",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listFavorites": [
           {
             "name": "opts",
@@ -192101,20 +192137,21 @@
         ]
       },
       "digests": {
-        "listFavorites": "7034e1e32d55e8ab",
-        "listSavedSearches": "7034e1e32d55e8ab",
-        "getHomeEstimate": "27d1a69f2a103d85",
-        "getHomeSchools": "4e9e5ffd381a9b7f",
-        "getHome": "b6866c47416f80a9",
-        "findPlace": "b90120c57b7fdd4c",
-        "getAgent": "ed49a8dcb3e02f14",
-        "listOpenHouses": "4e926f2f6b530889",
-        "getMarketData": "ba6845dcf3578d09",
-        "searchSold": "c407955b7baf1072",
-        "searchRentals": "c9ec57bad5f37e4d",
-        "search": "854c651b4afef064",
-        "signup": "2882aa8f3bc5e05a",
-        "confirmSignup": "223a6e8ecdee65e4"
+        "searchAgents": "f51d352db2ecd772",
+        "listFavorites": "9e31a6c1156ee012",
+        "listSavedSearches": "9e31a6c1156ee012",
+        "getHomeEstimate": "8c6749cf65b3474a",
+        "getHomeSchools": "fa0fff5da85e7980",
+        "getHome": "9de942342a627f3b",
+        "findPlace": "a052d315c0ba705a",
+        "getAgent": "9a1008532c7d5fa3",
+        "listOpenHouses": "8d77fa18a851fc8b",
+        "getMarketData": "7ea2adefa69a9d55",
+        "searchSold": "db4bec3fb2737779",
+        "searchRentals": "5d046a23bcb28622",
+        "search": "6c4415ee3a403e74",
+        "signup": "0e4258369733c569",
+        "confirmSignup": "8a9b246788382097"
       }
     },
     "providers.regmovies": {
@@ -192835,6 +192872,74 @@
       "digests": {
         "getApplicationSchema": "e5ed91da1557022c",
         "assembleApplication": "0cf81609e444665e"
+      }
+    },
+    "providers.rent_com": {
+      "defs": {
+        "SearchListingsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "location",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "bedrooms",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "number"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "studio"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "minPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchListings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchListingsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchListings": "fb82bab9d79f345a"
       }
     },
     "providers.rentmanager": {
