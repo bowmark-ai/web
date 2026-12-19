@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 883d3727536e3408ce1d5321e5aac315fb01debbea615146a8543a50e05f7c34
-# 104 capabilities, 1213 providers, 7626 typed functions, 20 refused.
+# Manifest version: 24350c344cfb427179aace9269e453eda25fff52a8eeed1f199c07ae9fca8de9
+# 104 capabilities, 1215 providers, 7640 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -2788,7 +2788,7 @@ class Cap_product_map_ProductMap_Out_sources_Out(TypedDict):
 class Cap_products_search_args_In(TypedDict):
     query: str
     site: NotRequired[Literal["walmart"] | Literal["target"] | Literal["bestbuy"] | Literal["amazon"]]
-    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"]]
+    market: NotRequired[Literal["com"] | Literal["in"] | Literal["com.br"] | Literal["ca"] | Literal["co.uk"] | Literal["de"] | Literal["fr"] | Literal["com.mx"] | Literal["co.za"] | Literal["co.jp"] | Literal["nl"]]
     limit: NotRequired[float]
 
 class Cap_products_ProductSearchResult_Out(TypedDict):
@@ -22006,6 +22006,52 @@ class Prv_cdiscount_CdiscountSearchResult_Out(TypedDict):
     reviewCount: float
     accessory: bool
     matchesQuery: bool
+
+class Prv_census_listPressReleases_args_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_census_CensusArticleList_Out(TypedDict):
+    articles: list[Prv_census_CensusArticle_Out]
+    coverage: Prv_census_CensusCoverage_Out
+
+class Prv_census_CensusArticle_Out(TypedDict):
+    title: str
+    url: str
+    date: str | None
+    topic: str | None
+    summary: str | None
+
+class Prv_census_CensusCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_census_listPublications_args_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_census_listStories_args_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_census_searchSite_args_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_census_CensusSiteSearch_Out(TypedDict):
+    query: str
+    results: list[Prv_census_CensusSiteResult_Out]
+    coverage: Prv_census_CensusCoverage_Out
+
+class Prv_census_CensusSiteResult_Out(TypedDict):
+    title: str
+    url: str
+    snippet: str | None
 
 class Prv_census_searchTables_args_In(TypedDict):
     query: str
@@ -44818,6 +44864,67 @@ class Prv_gallup_GallupChartData_Out(TypedDict):
     columns: list[str]
     units: list[str] | None
     rows: list[list[str]]
+
+class Prv_gallup_listLatestArticles_args_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_gallup_listLatestArticles_return_Out(TypedDict):
+    articles: list[Prv_gallup_GallupLatestArticle_Out]
+    coverage: Prv_gallup_ListCoverage_Out
+
+class Prv_gallup_GallupLatestArticle_Out(TypedDict):
+    url: str
+    lastModified: str | None
+
+class Prv_gallup_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_gallup_listTrendTopics_args_In(TypedDict):
+    query: NotRequired[str]
+
+class Prv_gallup_listTrendTopics_return_Out(TypedDict):
+    total: float
+    trends: list[Prv_gallup_GallupTrendTopic_Out]
+
+class Prv_gallup_GallupTrendTopic_Out(TypedDict):
+    title: str
+    url: str
+    id: str
+
+class Prv_gallup_getTrend_args_In(TypedDict):
+    url: str
+
+class Prv_gallup_GallupTrend_Out(TypedDict):
+    url: str
+    title: str
+    question: str | None
+    charts: list[Prv_gallup_GallupChartRef_Out]
+
+class Prv_gallup_GallupPresidentialApproval_Out(TypedDict):
+    current: Prv_gallup_GallupPresidentApproval_Out
+    presidents: list[Prv_gallup_GallupPresidentApproval_Out]
+    currentSeries: list[Prv_gallup_GallupApprovalPoint_Out]
+
+class Prv_gallup_GallupPresidentApproval_Out(TypedDict):
+    president: str
+    party: str | None
+    datesInOffice: str | None
+    average: float | None
+    high: float | None
+    low: float | None
+    latest: Prv_gallup_GallupApprovalPoint_Out | None
+
+class Prv_gallup_GallupApprovalPoint_Out(TypedDict):
+    daysInOffice: float
+    approve: float
+    fieldStart: str
+    fieldEnd: str
 
 class Prv_gap_GapSearchArgs_In(TypedDict):
     query: str
@@ -82981,6 +83088,44 @@ class Prv_preppednplated_PreppednplatedDeliveryCheck_Out(TypedDict):
     menuTypes: list[str]
     message: str | None
 
+class Prv_priceline_ListHotelDestinationsArgs_In(TypedDict):
+    query: NotRequired[str]
+
+class Prv_priceline_ListHotelDestinationsResult_Out(TypedDict):
+    destinations: list[Prv_priceline_PricelineDestination_Out]
+
+class Prv_priceline_PricelineDestination_Out(TypedDict):
+    cityId: str
+    name: str
+    slug: str
+    url: str
+
+class Prv_priceline_SearchHotelsArgs_In(TypedDict):
+    city: str
+
+class Prv_priceline_SearchHotelsResult_Out(TypedDict):
+    city: str
+    cityId: str
+    pageUrl: str
+    fromPricePerNight: float | None
+    hotels: list[Prv_priceline_PricelineHotel_Out]
+
+class Prv_priceline_PricelineHotel_Out(TypedDict):
+    hotelId: str
+    name: str
+    address: str | None
+    stars: float | None
+    guestRating: float | None
+    reviewCount: float | None
+    pricePerNight: float | None
+    brand: str | None
+    neighborhood: str | None
+    propertyType: str | None
+    amenities: list[str]
+    checkIn: str | None
+    checkOut: str | None
+    url: str
+
 class Prv_prime_video_PrimeVideoTitle_Out(TypedDict):
     titleId: str
     catalogId: str | None
@@ -95756,6 +95901,36 @@ class Prv_southwest_confirmSignup_return_u3_Out(TypedDict):
     connection: str | None
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
+
+class Prv_spanishdict_spanishdictTranslateArgs_In(TypedDict):
+    query: str
+
+Prv_spanishdict_spanishdictEntry_Out = TypedDict(
+    "Prv_spanishdict_spanishdictEntry_Out",
+    {
+    "query": str,
+    "from": Literal["en"] | Literal["es"],
+    "to": Literal["en"] | Literal["es"],
+    "url": str,
+    "quickTranslations": list[str],
+    "senses": list[Prv_spanishdict_spanishdictSense_Out],
+    },
+)
+
+class Prv_spanishdict_spanishdictSense_Out(TypedDict):
+    partOfSpeech: str
+    context: str
+    translations: list[Prv_spanishdict_spanishdictTranslation_Out]
+
+class Prv_spanishdict_spanishdictTranslation_Out(TypedDict):
+    translation: str
+    gender: str | None
+    context: str
+    examples: list[Prv_spanishdict_spanishdictExample_Out]
+
+class Prv_spanishdict_spanishdictExample_Out(TypedDict):
+    en: str
+    es: str
 
 class Prv_spareroom_SpareroomListingArgs_In(TypedDict):
     listing: str
@@ -111651,6 +111826,61 @@ class Prv_variety_VarietyListEntry_Out(TypedDict):
     title: str
     url: str
     text: str
+
+class Prv_variety_VarietySearchVariety500Args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    after: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_variety_VarietyExecPage_Out(TypedDict):
+    items: list[Prv_variety_VarietyExecRow_Out]
+    page: float
+    hasMore: bool
+    coverage: Prv_variety_ListCoverage_Out
+
+class Prv_variety_VarietyExecRow_Out(TypedDict):
+    id: float
+    name: str
+    jobTitle: str | None
+    company: str | None
+    countries: list[str]
+    url: str
+    imageUrl: str | None
+    isNew: bool
+
+class Prv_variety_VarietyGetVariety500ProfileArgs_In(TypedDict):
+    slug: str
+
+class Prv_variety_VarietyExecProfile_Out(TypedDict):
+    id: float
+    name: str
+    url: str
+    years: list[str]
+    categories: list[str]
+    bio: str
+    modifiedAt: str | None
+
+class Prv_variety_VarietyListNewslettersArgs_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_variety_VarietyNewsletters_Out(TypedDict):
+    types: list[Prv_variety_VarietyNewsletterType_Out]
+    recentIssues: list[Prv_variety_VarietyNewsletterIssue_Out]
+    coverage: Prv_variety_ListCoverage_Out
+
+class Prv_variety_VarietyNewsletterType_Out(TypedDict):
+    id: float
+    name: str
+    slug: str
+    issueCount: float
+
+class Prv_variety_VarietyNewsletterIssue_Out(TypedDict):
+    id: float
+    title: str
+    url: str
+    publishedAt: str
 
 class Prv_vbt_listTours_return_Out(TypedDict):
     tours: list[Prv_vbt_VbtTourListing_Out]
@@ -132302,6 +132532,26 @@ class Prv_census(Protocol):
     places, the live US and world population clock, and census.gov's site menu. Keyless.
     """
 
+    async def listPressReleases(self, args: Prv_census_listPressReleases_args_In, /) -> Prv_census_CensusArticleList_Out:
+        """Lists census.gov newsroom press releases, newest first, with title, date, topic, summary
+        and URL.
+        """
+
+    async def listPublications(self, args: Prv_census_listPublications_args_In, /) -> Prv_census_CensusArticleList_Out:
+        """Lists census.gov library publications and reports, newest first, with title, date,
+        topic, summary and URL.
+        """
+
+    async def listStories(self, args: Prv_census_listStories_args_In, /) -> Prv_census_CensusArticleList_Out:
+        """Lists census.gov library stories (America Counts and other features), newest first, with
+        title, date, topic, summary and URL.
+        """
+
+    async def searchSite(self, args: Prv_census_searchSite_args_In, /) -> Prv_census_CensusSiteSearch_Out:
+        """Searches census.gov itself (not data.census.gov) for pages, articles and tables on a
+        topic, returning each hit's title, URL and snippet.
+        """
+
     async def searchTables(self, args: Prv_census_searchTables_args_In, /) -> Prv_census_CensusTableSearch_Out:
         """Searches data.census.gov for Census data tables on a topic ("population", "median
         income"), each with its dataset instances and table ids like "DECENNIALPL2020.P1".
@@ -143295,6 +143545,26 @@ class Prv_gallup(Protocol):
     async def getChartData(self, args: Prv_gallup_getChartData_args_In, /) -> Prv_gallup_GallupChartData_Out:
         """Returns the data table behind one Gallup chart (id and version from
         getArticle().charts): column headers, units and rows, from the chart's own dataset.csv.
+        """
+
+    async def listLatestArticles(self, args: Prv_gallup_listLatestArticles_args_In, /) -> Prv_gallup_listLatestArticles_return_Out:
+        """Lists the newest Gallup News articles from the site's own latest-content feed, newest
+        first, with url and last-modified date.
+        """
+
+    async def listTrendTopics(self, args: Prv_gallup_listTrendTopics_args_In, /) -> Prv_gallup_listTrendTopics_return_Out:
+        """Lists Gallup's Polling Trends A-Z historical trend pages with title, id and url,
+        optionally filtered by a title word; the finder for getTrend.
+        """
+
+    async def getTrend(self, args: Prv_gallup_getTrend_args_In, /) -> Prv_gallup_GallupTrend_Out:
+        """Reads one historical trend page (from listTrendTopics): the question wording and each
+        chart's title and id for getChartData.
+        """
+
+    async def getPresidentialApproval(self, /) -> Prv_gallup_GallupPresidentialApproval_Out:
+        """Reads Gallup's Presidential Job Approval Center: the current president's latest approval
+        percent with field dates, the series, and every president's average, high and low.
         """
 
 class Prv_gap(Protocol):
@@ -162088,6 +162358,26 @@ class Prv_preppednplated(Protocol):
         which weekly menus (sunday/wednesday) it gets — the site's own ZIP checker.
         """
 
+class Prv_priceline(Protocol):
+    """Priceline — hotel deals. searchHotels() lists available hotels in a US city with nightly
+    price, stars, guest rating, reviews, neighborhood, amenities and booking link;
+    listHotelDestinations() lists the cities.
+    """
+
+    async def listHotelDestinations(self, args: Prv_priceline_ListHotelDestinationsArgs_In, /) -> Prv_priceline_ListHotelDestinationsResult_Out:
+        """List the US cities priceline.com publishes hotel deals for (`{ query?: "vegas" }`
+        filters by name). Returns `destinations`, each: cityId, name, slug and the deal-page url
+        to pass to searchHotels.
+        """
+
+    async def searchHotels(self, args: Prv_priceline_SearchHotelsArgs_In, /) -> Prv_priceline_SearchHotelsResult_Out:
+        """Search hotels on priceline.com in a US city (`{ city: "Chicago" }` or a hotel-deals
+        url). Returns the city's from-price and its available hotels: name, address, stars,
+        guest rating /10, review count, nightly price (USD, all fees, for the sample dates
+        priceline shows as checkIn/checkOut), brand, neighborhood, amenities and the priceline
+        booking link. A city priceline has no page for is an input error naming the ones it has.
+        """
+
 class Prv_prime_video(Protocol):
     """Search Prime Video's catalogue and read a film or series the way a viewer does —
     synopsis, cast, rating, seasons and episodes — and above all say how it can actually be
@@ -168093,6 +168383,16 @@ class Prv_southwest(Protocol):
     async def confirmSignup(self, args: Any, /) -> Prv_southwest_confirmSignup_return_u0_Out | Prv_southwest_confirmSignup_return_u1_Out | Prv_southwest_confirmSignup_return_u2_Out | Prv_southwest_confirmSignup_return_u3_Out:
         """Continues the sign-up `signup` started in this session with the emailed or texted
         `code`, the email's verification `link`, or the person's `phone`.
+        """
+
+class Prv_spanishdict(Protocol):
+    """Translate an English or Spanish word or phrase with SpanishDict: translations by sense,
+    part of speech and bilingual example sentences.
+    """
+
+    async def translate(self, args: Prv_spanishdict_spanishdictTranslateArgs_In, /) -> Prv_spanishdict_spanishdictEntry_Out:
+        """Look up an English or Spanish word or phrase; returns senses with translations, genders
+        and example sentences.
         """
 
 class Prv_spareroom(Protocol):
@@ -175048,6 +175348,21 @@ class Prv_variety(Protocol):
         write-up.
         """
 
+    async def searchVariety500(self, args: Prv_variety_VarietySearchVariety500Args_In, /) -> Prv_variety_VarietyExecPage_Out:
+        """Search the Variety500 index of influential media business leaders by name, title or
+        company, with job title, company and profile URL.
+        """
+
+    async def getVariety500Profile(self, args: Prv_variety_VarietyGetVariety500ProfileArgs_In, /) -> Prv_variety_VarietyExecProfile_Out:
+        """One Variety500 executive's profile by slug or /exec/ URL: bio plus the years and
+        categories they were listed under.
+        """
+
+    async def listNewsletters(self, args: Prv_variety_VarietyListNewslettersArgs_In | None = None, /) -> Prv_variety_VarietyNewsletters_Out:
+        """Variety's newsletter types with issue counts, plus the most recent issues with title,
+        URL and time.
+        """
+
     async def listVideos(self, args: Prv_variety_VarietyListRowsArgs_In | None = None, /) -> Prv_variety_VarietyRowPage_Out:
         """Variety's latest videos (interviews, panels, Actors on Actors), newest first, with
         title, URL, description and time.
@@ -181043,6 +181358,7 @@ class BowmarkProviders(Protocol):
     premierbuildings: Prv_premierbuildings
     premierinn: Prv_premierinn
     preppednplated: Prv_preppednplated
+    priceline: Prv_priceline
     prime_video: Prv_prime_video
     primestudentlets: Prv_primestudentlets
     primor: Prv_primor
@@ -181183,6 +181499,7 @@ class BowmarkProviders(Protocol):
     soundcloud: Prv_soundcloud
     sourceforge: Prv_sourceforge
     southwest: Prv_southwest
+    spanishdict: Prv_spanishdict
     spareroom: Prv_spareroom
     spectrum: Prv_spectrum
     speedrun: Prv_speedrun
