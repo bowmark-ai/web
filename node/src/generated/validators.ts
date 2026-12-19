@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 7fc57277eb5aafd8135839d5ca0c53aba1553cb02b26e9a7f434b906861291b0
-// 7655 checked, 20 unchecked.
+// Manifest version: e1015c0bf942dc5e95b48ce9b9f647accadad34af2d551e483c0b60d94fdee9c
+// 7662 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "7fc57277eb5aafd8135839d5ca0c53aba1553cb02b26e9a7f434b906861291b0",
+  "version": "e1015c0bf942dc5e95b48ce9b9f647accadad34af2d551e483c0b60d94fdee9c",
   "units": {
     "address_validation": {
       "defs": {
@@ -60261,6 +60261,7 @@ export const VALIDATORS: ValidatorTable = {
           }
         ],
         "listGenres": [],
+        "listSimulcastSeasons": [],
         "getSeries": [
           {
             "name": "args",
@@ -60303,13 +60304,14 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchCatalog": "2d3a862c4ea990cd",
-        "browseCatalog": "d883da14ff1a9824",
-        "listGenres": "00f29d601f68ac2c",
-        "getSeries": "9a5392c02b9ba5ed",
-        "listSeasons": "6ac009e19fa4797c",
-        "listEpisodes": "8160763db5fcf855",
-        "getEpisode": "e99da61935a68a87"
+        "searchCatalog": "73c8702250943235",
+        "browseCatalog": "8476b40cabbc3091",
+        "listGenres": "d404c0a7d9d51c41",
+        "listSimulcastSeasons": "45ba4cc27c20f2c2",
+        "getSeries": "81bab536eb202c75",
+        "listSeasons": "75881156ba777ff8",
+        "listEpisodes": "670902acf4cffb6c",
+        "getEpisode": "6d2d117a0ca58134"
       }
     },
     "providers.crutchfield": {
@@ -126256,6 +126258,74 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "search": "1a2905246daa312d",
         "expert": "d9931003c3479d78"
+      }
+    },
+    "providers.investopedia": {
+      "defs": {
+        "investopediaFindArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "investopediaGetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "findArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "investopediaFindArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "investopediaGetArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "findArticles": "e23f6ef6bd88554e",
+        "getArticle": "9396037d7f2d7c26"
       }
     },
     "providers.ipinfo": {
@@ -198665,11 +198735,31 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
         "editorPicks": "faa776ebc6c853a1",
-        "video": "9674de9e515d6679"
+        "video": "9674de9e515d6679",
+        "signup": "5e3249899664253d",
+        "confirmSignup": "b207d2cac2c414c3"
       }
     },
     "providers.runsignup": {
@@ -239773,6 +239863,74 @@ export const VALIDATORS: ValidatorTable = {
         "listCities": "ad8cbd072831c7e5",
         "searchListings": "b74fa325ef900f84",
         "getListing": "9a9dbbe0a611c69a"
+      }
+    },
+    "providers.uline": {
+      "defs": {
+        "ulineItemsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ulineListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listDepartments": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ulineListArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getDepartmentItems": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ulineItemsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listDepartments": "504ba056df203587",
+        "getDepartmentItems": "db0fff7cbd531f33"
       }
     },
     "providers.ulrichlifestyle": {

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7fc57277eb5aafd8135839d5ca0c53aba1553cb02b26e9a7f434b906861291b0
-# 104 capabilities, 1218 providers, 7655 typed functions, 20 refused.
+# Manifest version: e1015c0bf942dc5e95b48ce9b9f647accadad34af2d551e483c0b60d94fdee9c
+# 104 capabilities, 1220 providers, 7662 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -29052,6 +29052,14 @@ class Prv_crunchyroll_CrunchyrollGenreRow_Out(TypedDict):
     title: str
     description: str
     slug: str | None
+
+class Prv_crunchyroll_CrunchyrollSimulcastSeasonList_Out(TypedDict):
+    total: float
+    items: list[Prv_crunchyroll_CrunchyrollSimulcastSeasonRow_Out]
+
+class Prv_crunchyroll_CrunchyrollSimulcastSeasonRow_Out(TypedDict):
+    id: str
+    title: str
 
 class Prv_crunchyroll_CrunchyrollSeriesIdArgs_In(TypedDict):
     seriesId: str
@@ -58937,6 +58945,36 @@ class Prv_intro_co_IntroCoExpert_Out_socials_Out(TypedDict):
     instagram: str | None
     twitter: str | None
     linkedin: str | None
+
+class Prv_investopedia_investopediaFindArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_investopedia_investopediaFindResult_Out(TypedDict):
+    results: list[Prv_investopedia_investopediaArticleRef_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_investopedia_investopediaArticleRef_Out(TypedDict):
+    title: str
+    url: str
+    section: str
+
+class Prv_investopedia_investopediaGetArgs_In(TypedDict):
+    url: str
+
+class Prv_investopedia_investopediaArticle_Out(TypedDict):
+    url: str
+    title: str
+    description: str
+    author: str
+    updated: str
+    headings: list[str]
+    text: str
 
 class Prv_ipinfo_ipinfoLookup_Out(TypedDict):
     ip: str
@@ -90190,6 +90228,46 @@ class Prv_rumble_RumbleVideo_Out(TypedDict):
     embedId: str | None
     url: str
 
+class Prv_rumble_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_rumble_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_rumble_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_rumble_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_rumble_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_rumble_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_rumble_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_rumble_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_runsignup_RunsignupSearchArgs_In(TypedDict):
     query: NotRequired[str]
     state: NotRequired[str]
@@ -109799,6 +109877,41 @@ class Prv_ukstudenthouses_UkshNotFound_Out(TypedDict):
     id: str
     city: str | None
     status: Literal["not_found"]
+
+class Prv_uline_ulineListArgs_In(TypedDict):
+    url: NotRequired[str]
+
+class Prv_uline_ulineListResult_Out(TypedDict):
+    url: str
+    links: list[Prv_uline_ulineLink_Out]
+    total: float
+
+class Prv_uline_ulineLink_Out(TypedDict):
+    name: str
+    url: str
+    kind: Literal["department"] | Literal["group"] | Literal["product-list"]
+
+class Prv_uline_ulineItemsArgs_In(TypedDict):
+    url: str
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_uline_ulineItems_Out(TypedDict):
+    url: str
+    title: str
+    results: list[Prv_uline_ulineItem_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_uline_ulineItem_Out(TypedDict):
+    itemNumber: str
+    description: str
+    category: str
+    unitPrice: float | None
+    url: str
 
 class Prv_ulrichlifestyle_UlrichModel_Out(TypedDict):
     code: str
@@ -136393,6 +136506,11 @@ class Prv_crunchyroll(Protocol):
         door for browseCatalog's genre filter. Takes no arguments.
         """
 
+    async def listSimulcastSeasons(self, /) -> Prv_crunchyroll_CrunchyrollSimulcastSeasonList_Out:
+        """Lists the simulcast seasons (e.g. fall-2026) the site offers, the door for browsing what
+        is airing now. Takes no arguments.
+        """
+
     async def getSeries(self, args: Prv_crunchyroll_CrunchyrollSeriesIdArgs_In, /) -> Prv_crunchyroll_CrunchyrollSeriesDetail_Out:
         """Read one series by id: description, launch year, season and episode counts, audio and
         subtitle languages, categories and artwork.
@@ -150746,6 +150864,21 @@ class Prv_intro_co(Protocol):
         """Reads one intro.co expert's profile by handle or profile URL — bio, every bookable
         video-call length with its price, session topics, example questions, rating and social
         handles — off the profile page's own server-rendered data.
+        """
+
+class Prv_investopedia(Protocol):
+    """Investopedia finance definitions and articles: find an article or term by words in its
+    title, then read its full text and headings.
+    """
+
+    async def findArticles(self, args: Prv_investopedia_investopediaFindArgs_In, /) -> Prv_investopedia_investopediaFindResult_Out:
+        """Find Investopedia articles and terms whose url slug contains every word of the query
+        (site search is walled); returns title, url and section.
+        """
+
+    async def getArticle(self, args: Prv_investopedia_investopediaGetArgs_In, /) -> Prv_investopedia_investopediaArticle_Out:
+        """Read one Investopedia article or definition: title, description, author, updated date,
+        headings and full text.
         """
 
 class Prv_ipinfo(Protocol):
@@ -165960,6 +166093,18 @@ class Prv_rumble(Protocol):
         returns its title, channel, duration, size, thumbnail and embed URL.
         """
 
+    async def signup(self, args: Any, /) -> Prv_rumble_signup_return_u0_Out | Prv_rumble_signup_return_u1_Out | Prv_rumble_signup_return_u2_Out | Prv_rumble_signup_return_u3_Out:
+        """Makes a NEW Rumble account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_rumble_confirmSignup_return_u0_Out | Prv_rumble_confirmSignup_return_u1_Out | Prv_rumble_confirmSignup_return_u2_Out | Prv_rumble_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_runsignup(Protocol):
     """Find upcoming races (5Ks, marathons, triathlons, fun runs) on RunSignup by name, state,
     city or zip, and read a race's events, dates and registration fees.
@@ -174820,6 +174965,21 @@ class Prv_ukstudenthouses(Protocol):
         rooms left, weekly per-person price per contract, amenities and photos.
         """
 
+class Prv_uline(Protocol):
+    """Uline shipping and warehouse supplies: browse departments and categories, then read a
+    category's items with item number, description and unit price.
+    """
+
+    async def listDepartments(self, args: Prv_uline_ulineListArgs_In, /) -> Prv_uline_ulineListResult_Out:
+        """List Uline's departments (no args) or the categories and product lists linked from one
+        department/category page (url); returns name, url and kind.
+        """
+
+    async def getDepartmentItems(self, args: Prv_uline_ulineItemsArgs_In, /) -> Prv_uline_ulineItems_Out:
+        """Read one Uline product-list page: each item's item number, description, category, unit
+        price and url.
+        """
+
 class Prv_ulrichlifestyle(Protocol):
     """Ulrich Lifestyle Structures' 3D shed/cabin configurator — list the model catalog, read
     one model's default configurator (dimensions, wall height, siding, each with its live
@@ -181443,6 +181603,7 @@ class BowmarkProviders(Protocol):
     intactinsurance: Prv_intactinsurance
     interiordefine: Prv_interiordefine
     intro_co: Prv_intro_co
+    investopedia: Prv_investopedia
     ipinfo: Prv_ipinfo
     iproyal: Prv_iproyal
     irs: Prv_irs
@@ -181980,6 +182141,7 @@ class BowmarkProviders(Protocol):
     uhc_smallbusiness: Prv_uhc_smallbusiness
     ukg_recruiting: Prv_ukg_recruiting
     ukstudenthouses: Prv_ukstudenthouses
+    uline: Prv_uline
     ulrichlifestyle: Prv_ulrichlifestyle
     ultimate_guitar: Prv_ultimate_guitar
     unihomes_co_uk: Prv_unihomes_co_uk
