@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 166,891 sites, generated 2026-12-19.
+# Every website Bowmark covers: 166,888 sites, generated 2026-12-19.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -60589,7 +60589,6 @@ byui-ibc-i.myshopify.com	Company I	10
 byviva.com	By Viva	6
 byvtrnk.myshopify.com	byVTRNK	10
 bywaterbooks.com	Bywater Books	6
-bywellshootingground.co.uk	bywellshootingground.co.uk	10
 bywesternhands.org	By Western Hands	6
 bywishes.co.uk	By Wishes	6
 byxrzx-f8.myshopify.com	Carolina Tress Jewellery	10
@@ -94784,7 +94783,6 @@ imageexchange.com	ImageExchange	22
 imagefied.com	Imagefied	6
 imagegallery-dt.myshopify.com	ImageGallery	8
 imagejournal.org	Imagejournal	4
-imagen-ai.com	imagen-ai.com	47
 imageofwine.com	Image of Wine	6
 imageroom.co.uk	IMAGE ROOM	6
 imageskin.com.au	ImageSkin	6
@@ -115922,7 +115920,7 @@ mueblespaco.com	Mueblespaco	4
 muehle-glashuette.de	Muehle-glashuette	4
 muellerco.com	Edward B. Mueller Co., Inc.	6
 muellerdesigns.myshopify.com	Mueller Designs	10
-muench.dev	muench.dev	139
+muench.dev	muench.dev	140
 mueslimunch.myshopify.com	Muesli Munch, LLC	10
 muffinbutgoodvibes.myshopify.com	Muffin But Good Vibes®	10
 muffwigglers.myshopify.com	Muff Wiggler	10
@@ -125107,7 +125105,6 @@ pcr-naturals.myshopify.com	PCR Naturals	10
 pcs-electronics.com	Pcs-electronics	4
 pcseagles.myshopify.com	Pullman Christian School	10
 pcservis.ba	PC SERVIS	6
-pcsg.de	pcsg.de	4
 pcsmarket.ca	PCS Market	6
 pctboutique.myshopify.com	Pet Comfort & Treats	10
 pctimpani.com	Precision Classic Timpani	6
