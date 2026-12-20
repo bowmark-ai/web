@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 738b342f9c56a4d493496f73bde062a4f7a3d3fed2dec029a0a2a49f87032642
-// 7671 checked, 20 unchecked.
+// Manifest version: 5f0cecc2bdc6951fdb3b9877bbacc3b87b667fefd83c00a1cc366badc9648279
+// 7672 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "738b342f9c56a4d493496f73bde062a4f7a3d3fed2dec029a0a2a49f87032642",
+  "version": "5f0cecc2bdc6951fdb3b9877bbacc3b87b667fefd83c00a1cc366badc9648279",
   "units": {
     "address_validation": {
       "defs": {
@@ -870,7 +870,148 @@ export const VALIDATORS: ValidatorTable = {
       }
     },
     "business": {
-      "defs": {},
+      "defs": {
+        "businessBasics": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "domain",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "phone",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "address",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "linkedin",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "googleListing",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "social",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "ref",
+                  "name": "businessSocialLink"
+                }
+              },
+              "optional": false
+            }
+          ]
+        },
+        "businessSocialLink": {
+          "k": "object",
+          "props": [
+            {
+              "name": "network",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "handle",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
       "functions": {
         "resolve": [
           {
@@ -903,10 +1044,107 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "findSocials": [
+          {
+            "name": "target",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "domain",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "company",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "address",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "person",
+                  "schema": {
+                    "k": "object",
+                    "props": [
+                      {
+                        "name": "name",
+                        "schema": {
+                          "k": "string"
+                        },
+                        "optional": false
+                      },
+                      {
+                        "name": "company",
+                        "schema": {
+                          "k": "string"
+                        },
+                        "optional": true
+                      },
+                      {
+                        "name": "linkedin",
+                        "schema": {
+                          "k": "string"
+                        },
+                        "optional": true
+                      },
+                      {
+                        "name": "x",
+                        "schema": {
+                          "k": "string"
+                        },
+                        "optional": true
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "known",
+                  "schema": {
+                    "k": "object",
+                    "props": [
+                      {
+                        "name": "basics",
+                        "schema": {
+                          "k": "ref",
+                          "name": "businessBasics"
+                        },
+                        "optional": true
+                      },
+                      {
+                        "name": "missing",
+                        "schema": {
+                          "k": "array",
+                          "of": {
+                            "k": "string"
+                          }
+                        },
+                        "optional": true
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "resolve": "3df7cf183703047e"
+        "resolve": "93be2103c51bd467",
+        "findSocials": "2ee5292b339b122d"
       }
     },
     "business_electricity_quote": {

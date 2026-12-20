@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 738b342f9c56a4d493496f73bde062a4f7a3d3fed2dec029a0a2a49f87032642
-# 104 capabilities, 1222 providers, 7671 typed functions, 20 refused.
+# Manifest version: 5f0cecc2bdc6951fdb3b9877bbacc3b87b667fefd83c00a1cc366badc9648279
+# 104 capabilities, 1222 providers, 7672 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -693,6 +693,51 @@ class Cap_business_businessTraceRow_Out(TypedDict):
     key: str
     cached: bool
     ms: float
+
+class Cap_business_findSocials_target_In(TypedDict):
+    domain: NotRequired[str]
+    company: NotRequired[str]
+    address: NotRequired[str]
+    person: NotRequired[Cap_business_findSocials_target_In_person_In]
+    known: NotRequired[Cap_business_findSocials_target_In_known_In]
+
+class Cap_business_findSocials_target_In_person_In(TypedDict):
+    name: str
+    company: NotRequired[str]
+    linkedin: NotRequired[str]
+    x: NotRequired[str]
+
+class Cap_business_findSocials_target_In_known_In(TypedDict):
+    basics: NotRequired[Cap_business_businessBasics_In]
+    missing: NotRequired[Sequence[str]]
+
+class Cap_business_businessBasics_In(TypedDict):
+    name: str | None
+    domain: str | None
+    phone: str | None
+    address: str | None
+    linkedin: str | None
+    googleListing: str | None
+    social: Sequence[Cap_business_businessSocialLink_In]
+
+class Cap_business_businessSocialLink_In(TypedDict):
+    network: str
+    url: str
+    handle: str | None
+
+class Cap_business_businessFindSocialsResult_Out(TypedDict):
+    socials: list[Cap_business_businessSocialProfile_Out]
+    missing: list[str]
+    trace: list[Cap_business_businessTraceRow_Out]
+    warnings: list[str]
+
+class Cap_business_businessSocialProfile_Out(TypedDict):
+    network: str
+    handle: str | None
+    url: str
+    followers: float | None
+    lastPostAt: str | None
+    active: bool | None
 
 class Cap_business_electricity_quote_getQuote_args_In(TypedDict):
     postcode: str
@@ -122135,6 +122180,12 @@ class Cap_business(Protocol):
         """A business's canonical basics from its own homepage: name, phone, LinkedIn page and
         social links. Every lookup goes through one per-run memo, so a later business.* call in
         the same run reuses the homepage this read.
+        """
+
+    async def findSocials(self, target: Cap_business_findSocials_target_In, /) -> Cap_business_businessFindSocialsResult_Out:
+        """Social accounts for a business (from its own site) or a person (from profile URLs you
+        pass). Each row carries network, handle, url; follower counts and activity come when a
+        platform read is wired later.
         """
 
 class Cap_business_electricity_quote(Protocol):

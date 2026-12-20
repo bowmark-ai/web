@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 738b342f9c56a4d493496f73bde062a4f7a3d3fed2dec029a0a2a49f87032642
-// 104 capabilities, 1222 providers, 7699 typed functions, 20 refused.
+// Manifest version: 5f0cecc2bdc6951fdb3b9877bbacc3b87b667fefd83c00a1cc366badc9648279
+// 104 capabilities, 1222 providers, 7700 typed functions, 20 refused.
 // 154,717 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 31,532 sites under bowmark.sites, 424,868 functions, sharing 6,221 interface(s).
 //
@@ -819,6 +819,22 @@ interface businessResolveResult {
   warnings: string[];
 }
 
+interface businessSocialProfile {
+  network: string;
+  handle: string | null;
+  url: string;
+  followers: number | null;
+  lastPostAt: string | null;
+  active: boolean | null;
+}
+
+interface businessFindSocialsResult {
+  socials: businessSocialProfile[];
+  missing: string[];
+  trace: businessTraceRow[];
+  warnings: string[];
+}
+
   /**
    * Facts about a business (name, phone, LinkedIn, socials) read from its own site, one lookup
    * per key per run.
@@ -830,6 +846,13 @@ interface businessResolveResult {
      * run reuses the homepage this read.
      */
     resolve(business: {domain?: string, company?: string, address?: string}): Promise<businessResolveResult>;
+
+    /**
+     * Social accounts for a business (from its own site) or a person (from profile URLs you pass).
+     * Each row carries network, handle, url; follower counts and activity come when a platform
+     * read is wired later.
+     */
+    findSocials(target: {domain?: string, company?: string, address?: string, person?: {name: string, company?: string, linkedin?: string, x?: string}, known?: {basics?: businessBasics, missing?: string[]}}): Promise<businessFindSocialsResult>;
   }
 }
 
