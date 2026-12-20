@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 9c8d606b12bafa1f5083e5a238da963c6492987096c3b75f18bf29eb02a9001c
-# 104 capabilities, 1224 providers, 7682 typed functions, 20 refused.
+# Manifest version: 95ec5f72a2b28cc7300e5a0900cf312de30a6e838e784025157d18c45aa9771c
+# 104 capabilities, 1225 providers, 7684 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -21257,6 +21257,68 @@ class Prv_carlsgolfland_CglCheckoutHandoff_Out_summary_u0_Out_items_item_Out(Typ
     lineTotal: str | None
     url: NotRequired[str]
     id: NotRequired[str]
+
+class Prv_carmax_CarmaxCarRef_In(TypedDict):
+    stockNumber: str
+
+class Prv_carmax_CarmaxCarDetail_Out(TypedDict):
+    stockNumber: str
+    url: str
+    title: str
+    description: str | None
+    vin: str | None
+    year: float | None
+    make: str | None
+    model: str | None
+    trim: str | None
+    price: float | None
+    currency: str | None
+    availability: str | None
+    mileage: float | None
+    exteriorColor: str | None
+    interiorColor: str | None
+    bodyType: str | None
+    transmission: str | None
+    fuelType: str | None
+    imageUrl: str | None
+
+class Prv_carmax_CarmaxSearchArgs_In(TypedDict):
+    query: NotRequired[str]
+    make: NotRequired[str]
+    model: NotRequired[str]
+    zip: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_carmax_CarmaxSearchPage_Out(TypedDict):
+    results: list[Prv_carmax_CarmaxCar_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_carmax_CarmaxCar_Out(TypedDict):
+    stockNumber: str
+    url: str
+    title: str
+    vin: str | None
+    year: float | None
+    make: str | None
+    model: str | None
+    trim: str | None
+    body: str | None
+    price: float | None
+    originalPrice: float | None
+    mileage: float | None
+    exteriorColor: str | None
+    interiorColor: str | None
+    transmission: str | None
+    storeName: str | None
+    storeCity: str | None
+    state: str | None
+    transferText: str | None
+    features: list[str]
+    imageUrl: str
 
 class Prv_carmelrealtycompany_carmelrealtycompanyListingSummary_Out(TypedDict):
     url: str
@@ -132848,6 +132910,23 @@ class Prv_carlsgolfland(Protocol):
         which requires a session-bound form key this stateless call does not hold.
         """
 
+class Prv_carmax(Protocol):
+    """CarMax used cars for sale: search inventory by make, model or text near a zip; price,
+    mileage, VIN, store.
+    """
+
+    async def getCar(self, args: Prv_carmax_CarmaxCarRef_In, /) -> Prv_carmax_CarmaxCarDetail_Out:
+        """Reads one CarMax car by its stock number (from searchCars): price, availability,
+        mileage, VIN, trim, colors, body, transmission, fuel type and the listing's description.
+        """
+
+    async def searchCars(self, args: Prv_carmax_CarmaxSearchArgs_In, /) -> Prv_carmax_CarmaxSearchPage_Out:
+        """Searches CarMax's used-car inventory by free text, make and model, near an optional US
+        zip, and returns each car's stock number, price, mileage, VIN, trim, colors, features
+        and the CarMax store it sits at, 24 per page. Every argument is optional: call it
+        straight away.
+        """
+
 class Prv_carmelrealtycompany(Protocol):
     """Runs Carmel Realty Company's own regional listing search and listing-detail pages and
     returns real, live MLS-backed rows — address, price, MLS number, beds/baths, coordinates
@@ -175464,7 +175543,7 @@ class Prv_uline(Protocol):
     category's items with item number, description and unit price.
     """
 
-    async def listDepartments(self, args: Prv_uline_ulineListArgs_In, /) -> Prv_uline_ulineListResult_Out:
+    async def listDepartments(self, args: Prv_uline_ulineListArgs_In | None = None, /) -> Prv_uline_ulineListResult_Out:
         """List Uline's departments (no args) or the categories and product lists linked from one
         department/category page (url); returns name, url and kind.
         """
@@ -181734,6 +181813,7 @@ class BowmarkProviders(Protocol):
     carepatrol: Prv_carepatrol
     carfax: Prv_carfax
     carlsgolfland: Prv_carlsgolfland
+    carmax: Prv_carmax
     carmelrealtycompany: Prv_carmelrealtycompany
     carolefabrics: Prv_carolefabrics
     carpetlandusa: Prv_carpetlandusa

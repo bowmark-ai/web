@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 9c8d606b12bafa1f5083e5a238da963c6492987096c3b75f18bf29eb02a9001c
-// 7682 checked, 20 unchecked.
+// Manifest version: 95ec5f72a2b28cc7300e5a0900cf312de30a6e838e784025157d18c45aa9771c
+// 7684 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "9c8d606b12bafa1f5083e5a238da963c6492987096c3b75f18bf29eb02a9001c",
+  "version": "95ec5f72a2b28cc7300e5a0900cf312de30a6e838e784025157d18c45aa9771c",
   "units": {
     "address_validation": {
       "defs": {
@@ -43103,6 +43103,88 @@ export const VALIDATORS: ValidatorTable = {
         "getProduct": "317e169258df15cd",
         "priceConfiguration": "08910ccc2ad1e05e",
         "addToCart": "71ae652d40e6b30c"
+      }
+    },
+    "providers.carmax": {
+      "defs": {
+        "CarmaxCarRef": {
+          "k": "object",
+          "props": [
+            {
+              "name": "stockNumber",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "CarmaxSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "make",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "model",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getCar": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CarmaxCarRef"
+            },
+            "optional": false
+          }
+        ],
+        "searchCars": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CarmaxSearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getCar": "a391af0a7d3ff682",
+        "searchCars": "e821122e0e799852"
       }
     },
     "providers.carmelrealtycompany": {
@@ -240803,7 +240885,7 @@ export const VALIDATORS: ValidatorTable = {
               "k": "ref",
               "name": "ulineListArgs"
             },
-            "optional": false
+            "optional": true
           }
         ],
         "getDepartmentItems": [
@@ -240818,7 +240900,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listDepartments": "504ba056df203587",
+        "listDepartments": "5319ff3032eeb49f",
         "getDepartmentItems": "db0fff7cbd531f33"
       }
     },
