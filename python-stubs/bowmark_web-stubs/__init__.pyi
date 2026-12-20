@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 52cc916632abc6677617b72c01f9509dfaa7e094b053e8294a76caa21ed0d571
-# 104 capabilities, 1228 providers, 7700 typed functions, 20 refused.
+# Manifest version: 39c5e3729e6e466b92c8f927e8c582e7153b135cb6bd2c8d19b93b378adf3993
+# 104 capabilities, 1229 providers, 7707 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -12204,6 +12204,87 @@ class Prv_audibel_AudibelClinic_Out_hours_value_Out(TypedDict):
     open: str
     close: str
 
+class Prv_audible_AudibleSearchCatalogArgs_In(TypedDict):
+    keywords: str
+    sort: NotRequired[Literal["relevance"] | Literal["bestsellers"]]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_audible_AudibleSearchPage_Out(TypedDict):
+    total: float
+    page: float
+    items: list[Prv_audible_AudibleTitleRow_Out]
+    coverage: Prv_audible_ListCoverage_Out
+
+class Prv_audible_AudibleTitleRow_Out(TypedDict):
+    asin: str
+    title: str
+    authors: list[Prv_audible_AudibleTitleRow_Out_authors_item_Out]
+    narrators: list[str]
+    publisher: str | None
+    runtimeMinutes: float | None
+    releaseDate: str | None
+    language: str | None
+    summary: str | None
+    rating: float | None
+    ratingCount: float | None
+    coverImage: str | None
+    url: str | None
+
+class Prv_audible_AudibleTitleRow_Out_authors_item_Out(TypedDict):
+    asin: str | None
+    name: str
+
+class Prv_audible_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_audible_AudibleAsinArgs_In(TypedDict):
+    asin: str
+
+class Prv_audible_AudibleTitleDetail_Out(TypedDict):
+    asin: str
+    title: str
+    authors: list[Prv_audible_AudibleTitleDetail_Out_authors_item_Out]
+    narrators: list[str]
+    publisher: str | None
+    runtimeMinutes: float | None
+    releaseDate: str | None
+    language: str | None
+    summary: str | None
+    rating: float | None
+    ratingCount: float | None
+    coverImage: str | None
+    url: str | None
+    description: str | None
+
+class Prv_audible_AudibleTitleDetail_Out_authors_item_Out(TypedDict):
+    asin: str | None
+    name: str
+
+class Prv_audible_AudibleReviewsArgs_In(TypedDict):
+    asin: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_audible_AudibleReviewsPage_Out(TypedDict):
+    asin: str
+    items: list[Prv_audible_AudibleReviewRow_Out]
+    coverage: Prv_audible_ListCoverage_Out
+
+class Prv_audible_AudibleReviewRow_Out(TypedDict):
+    id: str
+    body: str
+    authorName: str | None
+    rating: float | None
+    performanceRating: float | None
+    storyRating: float | None
+
 class Prv_auspost_TrackingLinkArgs_In(TypedDict):
     trackingNumber: str
 
@@ -22291,6 +22372,56 @@ class Prv_census_CensusCoverage_Out(TypedDict):
 class Prv_census_listPublications_args_In(TypedDict):
     limit: NotRequired[float]
     after: NotRequired[str]
+
+class Prv_census_lookupNaicsCode_args_In(TypedDict):
+    query: str
+    year: NotRequired[str]
+
+class Prv_census_CensusNaicsLookup_Out(TypedDict):
+    query: str
+    year: str
+    matches: list[Prv_census_CensusNaicsMatch_Out]
+
+class Prv_census_CensusNaicsMatch_Out(TypedDict):
+    title: str
+    code: str
+
+class Prv_census_listSurveys_args_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_census_CensusSurveyList_Out(TypedDict):
+    surveys: list[Prv_census_CensusSurvey_Out]
+    coverage: Prv_census_CensusCoverage_Out
+
+class Prv_census_CensusSurvey_Out(TypedDict):
+    name: str
+    url: str
+
+class Prv_census_listReleaseCalendar_args_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_census_CensusReleaseList_Out(TypedDict):
+    releases: list[Prv_census_CensusRelease_Out]
+    coverage: Prv_census_CensusCoverage_Out
+
+class Prv_census_CensusRelease_Out(TypedDict):
+    indicator: str
+    url: str
+    releaseDate: str
+    time: str | None
+    periodCovered: str | None
+
+class Prv_census_getArticle_args_In(TypedDict):
+    url: str
+
+class Prv_census_CensusArticleBody_Out(TypedDict):
+    title: str
+    url: str
+    date: str | None
+    summary: str | None
+    body: list[str]
 
 class Prv_census_listStories_args_In(TypedDict):
     limit: NotRequired[float]
@@ -128859,6 +128990,26 @@ class Prv_audibel(Protocol):
         network clinics nearest that point, distance-sorted, with address/phone/hours.
         """
 
+class Prv_audible(Protocol):
+    """Audible audiobooks and podcasts: search the catalogue, read a title's narrator, length,
+    rating and price, and (signed in) the caller's library and wishlist.
+    """
+
+    async def searchCatalog(self, args: Prv_audible_AudibleSearchCatalogArgs_In, /) -> Prv_audible_AudibleSearchPage_Out:
+        """Searches audiobooks by keywords (title, author, narrator), sorted by relevance or
+        bestsellers, paged. Each row carries the asin getProduct and getProductReviews take.
+        """
+
+    async def getProduct(self, args: Prv_audible_AudibleAsinArgs_In, /) -> Prv_audible_AudibleTitleDetail_Out:
+        """Reads one title by asin: authors, narrators, publisher, length, release date, rating and
+        summary.
+        """
+
+    async def getProductReviews(self, args: Prv_audible_AudibleReviewsArgs_In, /) -> Prv_audible_AudibleReviewsPage_Out:
+        """Lists a title's customer reviews with their overall, performance and story ratings, most
+        helpful first.
+        """
+
 class Prv_auspost(Protocol):
     """Australia Post (AusPost): get the auspost.com.au tracking link for a domestic or
     international parcel number.
@@ -133719,6 +133870,26 @@ class Prv_census(Protocol):
     async def listPublications(self, args: Prv_census_listPublications_args_In, /) -> Prv_census_CensusArticleList_Out:
         """Lists census.gov library publications and reports, newest first, with title, date,
         topic, summary and URL.
+        """
+
+    async def lookupNaicsCode(self, args: Prv_census_lookupNaicsCode_args_In, /) -> Prv_census_CensusNaicsLookup_Out:
+        """Looks up North American Industry Classification System (NAICS) codes by keyword or code,
+        for a NAICS year (2022 by default), returning each matching industry's title and code.
+        """
+
+    async def listSurveys(self, args: Prv_census_listSurveys_args_In, /) -> Prv_census_CensusSurveyList_Out:
+        """Lists the surveys census.gov runs (American Community Survey, Annual Business Survey and
+        more), each with its name and page URL.
+        """
+
+    async def listReleaseCalendar(self, args: Prv_census_listReleaseCalendar_args_In, /) -> Prv_census_CensusReleaseList_Out:
+        """Lists upcoming economic indicator releases from census.gov's release calendar: the
+        indicator, its release date and time, and the period it covers.
+        """
+
+    async def getArticle(self, args: Prv_census_getArticle_args_In, /) -> Prv_census_CensusArticleBody_Out:
+        """Reads one census.gov press release, story or publication page from its URL: headline,
+        date, summary and body paragraphs.
         """
 
     async def listStories(self, args: Prv_census_listStories_args_In, /) -> Prv_census_CensusArticleList_Out:
@@ -152843,42 +153014,42 @@ class Prv_khanacademy_learn(Protocol):
     articles.
     """
 
-    async def searchContent(self, args: Prv_khanacademy_learn_searchContent_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnSearch_Out:
+    async def searchContent(self, args: Prv_khanacademy_learn_searchContent_args_In, opts: ConnectionOption | None = None, /) -> Prv_khanacademy_learn_khanacademy_learnSearch_Out:
         """Searches Khan Academy's courses, lessons, videos, exercises and articles by words: each
         hit's kind, title, description, url path and id. Returns one page of 10 hits; pass
         `coverage.nextCursor` back as `cursor` for the next page (null once a page comes back
         short). No account needed.
         """
 
-    async def listSubjects(self, /) -> Prv_khanacademy_learn_khanacademy_learnSubjects_Out:
+    async def listSubjects(self, opts: ConnectionOption | None = None, /) -> Prv_khanacademy_learn_khanacademy_learnSubjects_Out:
         """Lists Khan Academy's subjects (Math, Science, Computing...) with the courses under each:
         title, slug, url path and course id. No account needed.
         """
 
-    async def getCourse(self, args: Prv_khanacademy_learn_getCourse_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnCourseDetail_Out:
+    async def getCourse(self, args: Prv_khanacademy_learn_getCourse_args_In, opts: ConnectionOption | None = None, /) -> Prv_khanacademy_learn_khanacademy_learnCourseDetail_Out:
         """Reads one course's outline from its url path (for example /math/algebra, from
         listSubjects): its units in order, each unit's lessons, and the videos, articles and
         exercises in each lesson, with titles and paths. No account needed.
         """
 
-    async def getLesson(self, args: Prv_khanacademy_learn_getLesson_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnLessonDetail_Out:
+    async def getLesson(self, args: Prv_khanacademy_learn_getLesson_args_In, opts: ConnectionOption | None = None, /) -> Prv_khanacademy_learn_khanacademy_learnLessonDetail_Out:
         """Reads one lesson from its url path (from getCourse): title, description and the ordered
         videos, articles and exercises in it, each with kind, id, title and path. No account
         needed.
         """
 
-    async def getVideo(self, args: Prv_khanacademy_learn_getVideo_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnVideoDetail_Out:
+    async def getVideo(self, args: Prv_khanacademy_learn_getVideo_args_In, opts: ConnectionOption | None = None, /) -> Prv_khanacademy_learn_khanacademy_learnVideoDetail_Out:
         """Reads one video from its /v/ url path (from getCourse or getLesson): title, description,
         YouTube id, duration, authors, key moments and the timed transcript. No account needed.
         """
 
-    async def getArticle(self, args: Prv_khanacademy_learn_getArticle_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnArticleDetail_Out:
+    async def getArticle(self, args: Prv_khanacademy_learn_getArticle_args_In, opts: ConnectionOption | None = None, /) -> Prv_khanacademy_learn_khanacademy_learnArticleDetail_Out:
         """Reads one article from its /a/ url path (from getCourse or getLesson): title,
         description and the body as ordered markdown sections (math in LaTeX). No account
         needed.
         """
 
-    async def getExercise(self, args: Prv_khanacademy_learn_getExercise_args_In, /) -> Prv_khanacademy_learn_khanacademy_learnExerciseDetail_Out:
+    async def getExercise(self, args: Prv_khanacademy_learn_getExercise_args_In, opts: ConnectionOption | None = None, /) -> Prv_khanacademy_learn_khanacademy_learnExerciseDetail_Out:
         """Reads one exercise's metadata from its /e/ url path (from getCourse or getLesson): id,
         title and problem type. Does not return the practice questions. No account needed.
         """
@@ -182100,6 +182271,7 @@ class BowmarkProviders(Protocol):
     att: Prv_att
     attio: Prv_attio
     audibel: Prv_audibel
+    audible: Prv_audible
     auspost: Prv_auspost
     autocamp: Prv_autocamp
     autotrader: Prv_autotrader
