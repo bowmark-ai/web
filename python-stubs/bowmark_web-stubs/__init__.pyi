@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 8cee8911d990ed7236aefdde1be059c5ba520eb15ac9d4a67250fdc0e1bf4d3e
-# 104 capabilities, 1226 providers, 7686 typed functions, 20 refused.
+# Manifest version: 143532dcee38368f4bb5960252ec8e48e66d3d7be826a101b2f6351f29a06972
+# 104 capabilities, 1227 providers, 7692 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -25896,6 +25896,48 @@ class Prv_cleveland_clinic_Department_Out(TypedDict):
 class Prv_cleveland_clinic_Department_Out_links_item_Out(TypedDict):
     label: str
     url: str
+
+class Prv_cleveland_clinic_SearchClinicalTrialsArgs_In(TypedDict):
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+    query: NotRequired[str]
+
+class Prv_cleveland_clinic_TrialPage_Out(TypedDict):
+    total: float
+    items: list[Prv_cleveland_clinic_TrialRow_Out]
+    coverage: Prv_cleveland_clinic_ListCoverage_Out
+
+class Prv_cleveland_clinic_TrialRow_Out(TypedDict):
+    id: str
+    irbNumber: str | None
+    title: str
+    url: str
+    summary: str | None
+    institutes: list[str]
+    ageGroups: list[str]
+    phases: list[str]
+    healthyVolunteers: bool | None
+
+class Prv_cleveland_clinic_GetClinicalTrialArgs_In(TypedDict):
+    url: str
+
+class Prv_cleveland_clinic_ClinicalTrial_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    irbNumber: str | None
+    status: str | None
+    institute: str | None
+    description: str | None
+    inclusionCriteria: str | None
+    exclusionCriteria: str | None
+    contact: Prv_cleveland_clinic_ClinicalTrial_Out_contact_Out
+
+class Prv_cleveland_clinic_ClinicalTrial_Out_contact_Out(TypedDict):
+    name: str | None
+    phone: str | None
+    email: str | None
 
 class Prv_cleveland_clinic_ListHealthTopicsArgs_In(TypedDict):
     kind: Literal["diseases"] | Literal["symptoms"] | Literal["treatments"] | Literal["diagnostics"] | Literal["procedures"] | Literal["body"] | Literal["articles"] | Literal["drugs"]
@@ -104416,6 +104458,81 @@ class Prv_thehartford_HartfordQuote_Out_assumed_item_Out(TypedDict):
     question: str
     answer: str
 
+class Prv_thehill_SearchArticlesArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_thehill_ArticlePage_Out(TypedDict):
+    total: float | None
+    items: list[Prv_thehill_ArticleRow_Out]
+    coverage: Prv_thehill_ListCoverage_Out
+
+class Prv_thehill_ArticleRow_Out(TypedDict):
+    id: str
+    url: str
+    headline: str
+    summary: str
+    publishedAt: str | None
+    modifiedAt: str | None
+    sectionIds: list[float]
+    authorIds: list[float]
+    premium: bool
+
+class Prv_thehill_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_thehill_GetArticleArgs_In(TypedDict):
+    article: str
+
+class Prv_thehill_Article_Out(TypedDict):
+    id: str
+    url: str
+    headline: str
+    summary: str
+    publishedAt: str | None
+    modifiedAt: str | None
+    sectionIds: list[float]
+    authorIds: list[float]
+    premium: bool
+    authors: list[Prv_thehill_Author_Out]
+    text: str
+    html: str
+
+class Prv_thehill_Author_Out(TypedDict):
+    id: float
+    name: str
+    url: str | None
+
+class Prv_thehill_PageArgs_In(TypedDict):
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_thehill_ListSectionsArgs_In(TypedDict):
+    parentId: NotRequired[float]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_thehill_SectionList_Out(TypedDict):
+    total: float
+    items: list[Prv_thehill_Section_Out]
+    coverage: Prv_thehill_ListCoverage_Out
+
+class Prv_thehill_Section_Out(TypedDict):
+    id: float
+    slug: str
+    name: str
+    url: str
+    parentId: float | None
+    articleCount: float
+
 class Prv_thepioneerwoman_PioneerWomanSearchArgs_In(TypedDict):
     query: str
 
@@ -135398,6 +135515,16 @@ class Prv_cleveland_clinic(Protocol):
     async def getDepartment(self, args: Prv_cleveland_clinic_GetDepartmentArgs_In, /) -> Prv_cleveland_clinic_Department_Out:
         """Read one institute or department by slug or url: overview, and its staff,
         clinical-trial, location and appointment links.
+        """
+
+    async def searchClinicalTrials(self, args: Prv_cleveland_clinic_SearchClinicalTrialsArgs_In, /) -> Prv_cleveland_clinic_TrialPage_Out:
+        """Search Cleveland Clinic clinical trials by condition or keyword; each row's url goes to
+        getClinicalTrial.
+        """
+
+    async def getClinicalTrial(self, args: Prv_cleveland_clinic_GetClinicalTrialArgs_In, /) -> Prv_cleveland_clinic_ClinicalTrial_Out:
+        """Read one clinical trial by url: status, institute, description, inclusion and exclusion
+        criteria and contact.
         """
 
     async def listHealthTopics(self, args: Prv_cleveland_clinic_ListHealthTopicsArgs_In, /) -> Prv_cleveland_clinic_HealthTopicPage_Out:
@@ -172728,6 +172855,30 @@ class Prv_thehartford(Protocol):
         or bound.
         """
 
+class Prv_thehill(Protocol):
+    """The Hill: US political news. Search and read articles, top stories, sections, people and
+    topic pages, authors, videos, live blogs, galleries, events and newsletters; the
+    signed-in reader's newsletters, profile name and comments.
+    """
+
+    async def searchArticles(self, args: Prv_thehill_SearchArticlesArgs_In, /) -> Prv_thehill_ArticlePage_Out:
+        """Search The Hill's articles by keyword; rows carry headline, summary, url, dates, section
+        ids and a Premium flag.
+        """
+
+    async def getArticle(self, args: Prv_thehill_GetArticleArgs_In, /) -> Prv_thehill_Article_Out:
+        """Read one Hill article by id or url: headline, authors, dates, full body as text and
+        html.
+        """
+
+    async def listLatestArticles(self, args: Prv_thehill_PageArgs_In, /) -> Prv_thehill_ArticlePage_Out:
+        """List The Hill's newest articles, newest first, with paging."""
+
+    async def listSections(self, args: Prv_thehill_ListSectionsArgs_In, /) -> Prv_thehill_SectionList_Out:
+        """List The Hill's sections and subsections with the ids and slugs; filter to one parent's
+        children.
+        """
+
 class Prv_thepioneerwoman(Protocol):
     """Search The Pioneer Woman (Ree Drummond) recipes and read one recipe's ingredients,
     steps, times, rating and nutrition.
@@ -175611,8 +175762,9 @@ class Prv_uline(Protocol):
     """
 
     async def listDepartments(self, args: Prv_uline_ulineListArgs_In | None = None, /) -> Prv_uline_ulineListResult_Out:
-        """List Uline's departments (no args) or the categories and product lists linked from one
-        department/category page (url); returns name, url and kind.
+        """Start here for uline.com: call with no args to list all Uline departments (boxes,
+        shipping supplies, janitorial, safety, …), then pass a returned url to drill into its
+        categories and product lists; returns name, url and kind.
         """
 
     async def getDepartmentItems(self, args: Prv_uline_ulineItemsArgs_In, /) -> Prv_uline_ulineItems_Out:
@@ -182733,6 +182885,7 @@ class BowmarkProviders(Protocol):
     thefork: Prv_thefork
     theguardian_com: Prv_theguardian_com
     thehartford: Prv_thehartford
+    thehill: Prv_thehill
     thepioneerwoman: Prv_thepioneerwoman
     thepointsguy: Prv_thepointsguy
     therabody: Prv_therabody

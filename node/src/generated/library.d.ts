@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 8cee8911d990ed7236aefdde1be059c5ba520eb15ac9d4a67250fdc0e1bf4d3e
-// 104 capabilities, 1226 providers, 7714 typed functions, 20 refused.
+// Manifest version: 143532dcee38368f4bb5960252ec8e48e66d3d7be826a101b2f6351f29a06972
+// 104 capabilities, 1227 providers, 7720 typed functions, 20 refused.
 // 155,913 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 32,140 sites under bowmark.sites, 433,728 functions, sharing 6,477 interface(s).
 //
@@ -40378,6 +40378,48 @@ interface SiteHitPage {
   items: SiteHit[];
 }
 
+interface TrialRow {
+  id: string;
+  irbNumber: string | null;
+  title: string;
+  url: string; // Pass to getClinicalTrial
+  summary: string | null;
+  institutes: string[];
+  ageGroups: string[];
+  phases: string[];
+  healthyVolunteers: boolean | null;
+}
+
+interface TrialPage {
+  total: number;
+  items: TrialRow[];
+  coverage: ListCoverage;
+}
+
+interface ClinicalTrial {
+  id: string;
+  url: string;
+  title: string;
+  irbNumber: string | null;
+  status: string | null; // e.g. Recruiting
+  institute: string | null;
+  description: string | null;
+  inclusionCriteria: string | null;
+  exclusionCriteria: string | null;
+  contact: { name: string | null; phone: string | null; email: string | null };
+}
+
+interface SearchClinicalTrialsArgs {
+  limit?: number; // 1-100, default 20
+  page?: number; // 0 is the first page
+  after?: string; // coverage.nextCursor from the previous call
+  query?: string; // condition or keyword; empty lists all
+}
+
+interface GetClinicalTrialArgs {
+  url: string;
+}
+
 interface FindLocationsArgs {
   limit?: number; // 1-100, default 20
   page?: number; // 0 is the first page
@@ -40480,6 +40522,18 @@ interface ListCoverage {
      * location and appointment links.
      */
     getDepartment(args: GetDepartmentArgs): Promise<Department>;
+
+    /**
+     * Search Cleveland Clinic clinical trials by condition or keyword; each row's url goes to
+     * getClinicalTrial.
+     */
+    searchClinicalTrials(args: SearchClinicalTrialsArgs): Promise<TrialPage>;
+
+    /**
+     * Read one clinical trial by url: status, institute, description, inclusion and exclusion
+     * criteria and contact.
+     */
+    getClinicalTrial(args: GetClinicalTrialArgs): Promise<ClinicalTrial>;
 
     /** List every Health Library topic of one kind, A to Z, one page at a time. */
     listHealthTopics(args: ListHealthTopicsArgs): Promise<HealthTopicPage>;
@@ -156989,6 +157043,120 @@ interface HartfordBusinessTypes {
   }
 }
 
+declare namespace BowmarkProvider_thehill {
+  // ── The Hill — the unit's own declarations, verbatim ──
+interface ArticleRow {
+  id: string;
+  url: string;
+  headline: string;
+  summary: string; // the excerpt, plain text
+  publishedAt: string | null; // site-local ISO time
+  modifiedAt: string | null;
+  sectionIds: number[]; // ids listSections returns
+  authorIds: number[];
+  premium: boolean; // true when the article is tagged Premium
+}
+
+interface ArticlePage {
+  total: number | null; // matches site-wide before any filter on the rows
+  items: ArticleRow[];
+  coverage: ListCoverage;
+}
+
+interface PageArgs {
+  limit?: number; // 1-50, default 10
+  page?: number; // 1-based, default 1
+  after?: string; // coverage.nextCursor from the last answer
+}
+
+interface SearchArticlesArgs {
+  query: string;
+  limit?: number;
+  page?: number;
+  after?: string; // coverage.nextCursor from the last answer
+}
+
+interface GetArticleArgs {
+  article: string;
+}
+
+interface Author {
+  id: number;
+  name: string;
+  url: string | null;
+}
+
+interface Article {
+  id: string;
+  url: string;
+  headline: string;
+  summary: string; // the excerpt, plain text
+  publishedAt: string | null; // site-local ISO time
+  modifiedAt: string | null;
+  sectionIds: number[]; // ids listSections returns
+  authorIds: number[];
+  premium: boolean; // true when the article is tagged Premium
+  authors: Author[];
+  text: string; // body as plain text
+  html: string; // body as the site's own HTML
+}
+
+interface Section {
+  id: number;
+  slug: string;
+  name: string;
+  url: string;
+  parentId: number | null;
+  articleCount: number;
+}
+
+interface ListSectionsArgs {
+  parentId?: number; // only this section's children; 0 = top level
+  limit?: number; // 1-100, default 50
+  after?: string; // coverage.nextCursor from the last answer
+}
+
+interface SectionList {
+  total: number;
+  items: Section[];
+  coverage: ListCoverage;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * The Hill: US political news. Search and read articles, top stories, sections, people and
+   * topic pages, authors, videos, live blogs, galleries, events and newsletters; the signed-in
+   * reader's newsletters, profile name and comments.
+   */
+  interface Unit {
+    /**
+     * Search The Hill's articles by keyword; rows carry headline, summary, url, dates, section ids
+     * and a Premium flag.
+     */
+    searchArticles(args: SearchArticlesArgs): Promise<ArticlePage>;
+
+    /** Read one Hill article by id or url: headline, authors, dates, full body as text and html. */
+    getArticle(args: GetArticleArgs): Promise<Article>;
+
+    /** List The Hill's newest articles, newest first, with paging. */
+    listLatestArticles(args: PageArgs): Promise<ArticlePage>;
+
+    /**
+     * List The Hill's sections and subsections with the ids and slugs; filter to one parent's
+     * children.
+     */
+    listSections(args: ListSectionsArgs): Promise<SectionList>;
+  }
+}
+
 declare namespace BowmarkProvider_thepioneerwoman {
   // ── The Pioneer Woman — the unit's own declarations, verbatim ──
 interface PioneerWomanSearchArgs {
@@ -165804,8 +165972,9 @@ interface ulineItems {
    */
   interface Unit {
     /**
-     * List Uline's departments (no args) or the categories and product lists linked from one
-     * department/category page (url); returns name, url and kind.
+     * Start here for uline.com: call with no args to list all Uline departments (boxes, shipping
+     * supplies, janitorial, safety, …), then pass a returned url to drill into its categories and
+     * product lists; returns name, url and kind.
      */
     listDepartments(args?: ulineListArgs): Promise<ulineListResult>;
 
@@ -1139552,6 +1139721,7 @@ interface BowmarkProviders {
   thefork: BowmarkProvider_thefork.Unit;
   theguardian_com: BowmarkProvider_theguardian_com.Unit;
   thehartford: BowmarkProvider_thehartford.Unit;
+  thehill: BowmarkProvider_thehill.Unit;
   thepioneerwoman: BowmarkProvider_thepioneerwoman.Unit;
   thepointsguy: BowmarkProvider_thepointsguy.Unit;
   therabody: BowmarkProvider_therabody.Unit;

@@ -1,5 +1,5 @@
 {
-  "version": "8cee8911d990ed7236aefdde1be059c5ba520eb15ac9d4a67250fdc0e1bf4d3e",
+  "version": "143532dcee38368f4bb5960252ec8e48e66d3d7be826a101b2f6351f29a06972",
   "units": {
     "address_validation": {
       "defs": {
@@ -53139,6 +53139,18 @@
             }
           ]
         },
+        "GetClinicalTrialArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "GetDepartmentArgs": {
           "k": "object",
           "props": [
@@ -53280,6 +53292,39 @@
               "name": "offset",
               "schema": {
                 "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchClinicalTrialsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
               },
               "optional": true
             }
@@ -53516,6 +53561,26 @@
             "optional": false
           }
         ],
+        "searchClinicalTrials": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchClinicalTrialsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getClinicalTrial": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetClinicalTrialArgs"
+            },
+            "optional": false
+          }
+        ],
         "listHealthTopics": [
           {
             "name": "args",
@@ -53528,18 +53593,20 @@
         ]
       },
       "digests": {
-        "searchSite": "af1e769fc8a6812e",
-        "searchDrugs": "bced46a10d2e15de",
-        "getDrug": "57bf156b61e0beb1",
-        "findDoctors": "d31e1c121857ede1",
-        "getDoctor": "e9bfb8fd98b4a771",
-        "findLocations": "cb8c16293e1af9a2",
-        "getLocation": "8e87256bcb279a95",
-        "getHealthArticle": "49390863606c4cb1",
-        "searchHealthLibrary": "cd1f8cfe0cc336e1",
-        "listDepartments": "2d40649b930de47c",
-        "getDepartment": "d0166ca2cd5797ac",
-        "listHealthTopics": "e15671fb9868afed"
+        "searchSite": "1859cfdca23032d9",
+        "searchDrugs": "dfa9329ce86dc10f",
+        "getDrug": "c47901aa16104c2f",
+        "findDoctors": "4c3692ac48e4675f",
+        "getDoctor": "9078aea93796c0da",
+        "findLocations": "d8135309879da3a0",
+        "getLocation": "1eef4d2acfe72acf",
+        "getHealthArticle": "7847ad057c3add05",
+        "searchHealthLibrary": "654f65547103cabb",
+        "listDepartments": "553f894d6ba6e84c",
+        "getDepartment": "0ba6b2a9a862b460",
+        "searchClinicalTrials": "776a4c905c96bad3",
+        "getClinicalTrial": "65c43cc6ccbc5f85",
+        "listHealthTopics": "7aa2aa6a185a4525"
       }
     },
     "providers.cliniko": {
@@ -227852,6 +227919,155 @@
       "digests": {
         "findBusinessTypes": "d3f4f2c76e23ec9f",
         "getSmallBusinessQuote": "664dab726fe166e2"
+      }
+    },
+    "providers.thehill": {
+      "defs": {
+        "GetArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "article",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "ListSectionsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "parentId",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "PageArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchArticlesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchArticlesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetArticleArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listLatestArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "PageArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listSections": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListSectionsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchArticles": "a999cf23564f28a1",
+        "getArticle": "843ae1e76a04c8d2",
+        "listLatestArticles": "b33eb70489db824b",
+        "listSections": "c524c179e63ff432"
       }
     },
     "providers.thepioneerwoman": {
