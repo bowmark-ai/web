@@ -1,5 +1,5 @@
 {
-  "version": "7afce8f4d65ea1e37f66fa5cea657068a7399e2d4dd423cf9b0715bf30af44de",
+  "version": "7fc50fe6e7d67cb785e7ce74e174b09ef5474f208ef1093fe6d2b4fa8468465f",
   "units": {
     "address_validation": {
       "defs": {
@@ -232377,6 +232377,32 @@
               "optional": false
             }
           ]
+        },
+        "TimeanddateWorkdaysArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "from",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "to",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "includeHolidays",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -232569,28 +232595,39 @@
             },
             "optional": false
           }
+        ],
+        "countWorkdays": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddateWorkdaysArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "search": "13555ee6cec0bc6c",
-        "findPlace": "d61426ae8960b9d8",
-        "getLocalTime": "52074cb299b73e6b",
-        "getTimeZone": "f389647b9c8ed3dc",
-        "getSunTimes": "d47f5147df374532",
-        "getDstChanges": "3c8612c90bf15784",
-        "getWeather": "69b704cb48e1b9bb",
-        "planMeeting": "fcd980cb365d9aac",
-        "getHourlyForecast": "cd51e87dd1924851",
-        "getExtendedForecast": "fd1f911e237de54a",
-        "getPastWeather": "3ffa18175e245f04",
-        "getMoonTimes": "873732c0feee3f20",
-        "getMoonPhases": "82d8087775241b2b",
-        "listHolidays": "5cfd59aed66ae4c6",
-        "getCalendar": "2b3769cb7a9009c9",
-        "getOnThisDay": "271d5089ce28f93c",
-        "getHoliday": "b6694890c8c8b63c",
-        "addToDate": "6e8536e66331e1f0",
-        "calculateDuration": "130c17de747ac169"
+        "search": "b8502e0efbc33de4",
+        "findPlace": "e6da6aeb1ca2a81f",
+        "getLocalTime": "8358aad655e8d466",
+        "getTimeZone": "80af9927fb95fc5c",
+        "getSunTimes": "18fa04bc6152674d",
+        "getDstChanges": "008a4d1acc7349be",
+        "getWeather": "29c1dca6c775186e",
+        "planMeeting": "225407416a4240eb",
+        "getHourlyForecast": "4023293bb254a72a",
+        "getExtendedForecast": "03ccca798de2cd84",
+        "getPastWeather": "1f8be2382b83c421",
+        "getMoonTimes": "3443bee68de65394",
+        "getMoonPhases": "25cf11ca9c4a4f80",
+        "listHolidays": "e7a440572cc3fe20",
+        "getCalendar": "63198768f131c96a",
+        "getOnThisDay": "85f20e8e25870a51",
+        "getHoliday": "b41a50fff4dcc3ee",
+        "addToDate": "3f226c8574e84ec0",
+        "calculateDuration": "f82997d30bb15cbd",
+        "countWorkdays": "3b08bf13a0247772"
       }
     },
     "providers.titlenine": {
@@ -232962,6 +232999,27 @@
             "optional": true
           }
         ],
+        "listOrders": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getUpgradeOffer": [
           {
             "name": "arg",
@@ -233007,25 +233065,26 @@
         ]
       },
       "digests": {
-        "findDevices": "342565678058f886",
-        "getDevice": "8f49841745dfcb2d",
-        "listPlans": "e6a24d0f54e90164",
-        "listPrepaidPlans": "7c6af0fa7083af94",
-        "listHomeInternetPlans": "e771ec0b0159a1a3",
-        "listDeals": "6910289b3933383c",
-        "findStores": "54159546b59fdf22",
-        "checkCoverage": "9d01ebc63e020b1b",
-        "checkHomeInternetAvailability": "de22f4e44a11d39f",
-        "getTradeInValue": "65b1027656fc89d3",
-        "getAccountSummary": "0ce3f99d9c44b68c",
-        "getBill": "890b06cf5233e35f",
-        "listLines": "4471c385b1415359",
-        "getUsage": "13893ff6987549c4",
-        "listBillHistory": "a6727ec187b5c5d6",
-        "getUpgradeEligibility": "89c6c04655278d3c",
-        "getUpgradeOffer": "2e496b61b94c7fed",
-        "signup": "a66926fb612d82ac",
-        "confirmSignup": "b07fee8df931eaee"
+        "findDevices": "c3dbaeaf9a28119e",
+        "getDevice": "a8b7f3c7314bc2ba",
+        "listPlans": "9f1afbf3f95fdc0c",
+        "listPrepaidPlans": "838bdee0492e4f9c",
+        "listHomeInternetPlans": "70b495517745ff5b",
+        "listDeals": "94ef4a90bde2cba5",
+        "findStores": "dea6d309282e4178",
+        "checkCoverage": "dea1faec39d42add",
+        "checkHomeInternetAvailability": "fbce26cc4131349e",
+        "getTradeInValue": "20a5fa3cfa58e007",
+        "getAccountSummary": "feae81bac4e3b481",
+        "getBill": "cb500219b0a0c045",
+        "listLines": "26b3cbd074285f7b",
+        "getUsage": "e3ed157a8e3f96b9",
+        "listBillHistory": "ade856acca04768e",
+        "getUpgradeEligibility": "8efc3a49a4293ad5",
+        "listOrders": "1366a0bc829759d7",
+        "getUpgradeOffer": "75c1a3e185f9affe",
+        "signup": "e456ab81a10502d9",
+        "confirmSignup": "325140038077fbf8"
       }
     },
     "providers.tmz": {

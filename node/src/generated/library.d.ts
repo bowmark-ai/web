@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 7afce8f4d65ea1e37f66fa5cea657068a7399e2d4dd423cf9b0715bf30af44de
-// 104 capabilities, 1227 providers, 7723 typed functions, 20 refused.
+// Manifest version: 7fc50fe6e7d67cb785e7ce74e174b09ef5474f208ef1093fe6d2b4fa8468465f
+// 104 capabilities, 1227 providers, 7725 typed functions, 20 refused.
 // 155,913 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 32,210 sites under bowmark.sites, 434,565 functions, sharing 6,521 interface(s).
 //
@@ -160287,6 +160287,23 @@ interface TimeanddateDuration {
   source: string;
 }
 
+interface TimeanddateWorkdaysArgs {
+  from: string;
+  to: string;
+  includeHolidays?: boolean;
+}
+
+interface TimeanddateWorkdays {
+  from: string;
+  to: string;
+  workdays: number;
+  calendarDays: number;
+  skippedDays: number;
+  excluded: string[];
+  holidays: string[];
+  source: string;
+}
+
 interface TimeanddateCalendarArgs {
   year?: number;
   country?: string;
@@ -160476,6 +160493,14 @@ interface TimeanddateOnThisDayEntry {
      * and days, and weeks.
      */
     calculateDuration(args: TimeanddateDurationArgs): Promise<TimeanddateDuration>;
+
+    /**
+     * Business days between two dates, weekends excluded — /date/workdays.html — e.g.
+     * `countWorkdays({ from: "2027-01-01", to: "2027-01-31" })`: workdays, calendar days and what
+     * was skipped. `includeHolidays: true` also skips the public holidays timeanddate picks for
+     * the server's default country (listed in `holidays`).
+     */
+    countWorkdays(args: TimeanddateWorkdaysArgs): Promise<TimeanddateWorkdays>;
   }
 }
 
@@ -160720,6 +160745,12 @@ interface TmobileUpgradeEligibility {
   statement: string;
 }
 
+interface TmobileOrderList {
+  sourceUrl: string;
+  orders: { orderNumber: string; status: string | null }[];
+  total: number;
+}
+
   /**
    * t-mobile.com's own device-page pricing call — real list price, real monthly financing, and
    * the site's own per-trade-in-device credit tiers, read through a real browser session (the
@@ -160836,6 +160867,13 @@ interface TmobileUpgradeEligibility {
      * neither.
      */
     getUpgradeEligibility(opts?: ConnectionOption): Promise<TmobileUpgradeEligibility>;
+
+    /**
+     * Lists the order numbers (and status when stated) on the signed-in caller's T-Mobile orders
+     * page (/account/orders). Needs the caller's own T-Mobile sign-in; throws when the page
+     * carries no order numbers.
+     */
+    listOrders(opts?: ConnectionOption): Promise<TmobileOrderList>;
 
     /**
      * Reads one t-mobile.com device page's own pricing call (list price, monthly financing, and

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7afce8f4d65ea1e37f66fa5cea657068a7399e2d4dd423cf9b0715bf30af44de
-# 104 capabilities, 1227 providers, 7695 typed functions, 20 refused.
+# Manifest version: 7fc50fe6e7d67cb785e7ce74e174b09ef5474f208ef1093fe6d2b4fa8468465f
+# 104 capabilities, 1227 providers, 7697 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -106539,6 +106539,29 @@ Prv_timeanddate_TimeanddateDuration_Out = TypedDict(
     },
 )
 
+Prv_timeanddate_TimeanddateWorkdaysArgs_In = TypedDict(
+    "Prv_timeanddate_TimeanddateWorkdaysArgs_In",
+    {
+    "from": str,
+    "to": str,
+    "includeHolidays": NotRequired[bool],
+    },
+)
+
+Prv_timeanddate_TimeanddateWorkdays_Out = TypedDict(
+    "Prv_timeanddate_TimeanddateWorkdays_Out",
+    {
+    "from": str,
+    "to": str,
+    "workdays": float,
+    "calendarDays": float,
+    "skippedDays": float,
+    "excluded": list[str],
+    "holidays": list[str],
+    "source": str,
+    },
+)
+
 class Prv_titlenine_TitlenineBraMeasurements_In(TypedDict):
     chestInches: float
     bustInches: float
@@ -106747,6 +106770,15 @@ class Prv_tmobile_TmobileUpgradeEligibility_Out(TypedDict):
     sourceUrl: str
     eligible: bool
     statement: str
+
+class Prv_tmobile_TmobileOrderList_Out(TypedDict):
+    sourceUrl: str
+    orders: list[Prv_tmobile_TmobileOrderList_Out_orders_item_Out]
+    total: float
+
+class Prv_tmobile_TmobileOrderList_Out_orders_item_Out(TypedDict):
+    orderNumber: str
+    status: str | None
 
 class Prv_tmobile_getUpgradeOffer_arg_In(TypedDict):
     devicePath: str
@@ -174067,6 +174099,13 @@ class Prv_timeanddate(Protocol):
         months and days, and weeks.
         """
 
+    async def countWorkdays(self, args: Prv_timeanddate_TimeanddateWorkdaysArgs_In, /) -> Prv_timeanddate_TimeanddateWorkdays_Out:
+        """Business days between two dates, weekends excluded — /date/workdays.html — e.g.
+        `countWorkdays({ from: "2027-01-01", to: "2027-01-31" })`: workdays, calendar days and
+        what was skipped. `includeHolidays: true` also skips the public holidays timeanddate
+        picks for the server's default country (listed in `holidays`).
+        """
+
 class Prv_titlenine(Protocol):
     """Title Nine's own bra-size calculator — real band + cup math off three measurements,
     computed exactly as the site computes it, including the extended cup range (up to "M
@@ -174181,6 +174220,12 @@ class Prv_tmobile(Protocol):
         """Reads whether the signed-in caller's T-Mobile account is eligible for a phone upgrade
         (/account/upgrade). Needs the caller's own T-Mobile sign-in; throws when the page states
         neither.
+        """
+
+    async def listOrders(self, opts: ConnectionOption | None = None, /) -> Prv_tmobile_TmobileOrderList_Out:
+        """Lists the order numbers (and status when stated) on the signed-in caller's T-Mobile
+        orders page (/account/orders). Needs the caller's own T-Mobile sign-in; throws when the
+        page carries no order numbers.
         """
 
     async def getUpgradeOffer(self, arg: Prv_tmobile_getUpgradeOffer_arg_In, /) -> Prv_tmobile_TmobileUpgradeOffer_Out:
