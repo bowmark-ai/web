@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 8d033b7e33ee016846d6e4f9c065c5365e54610d5bd4b2b0bc3956c27756a3cc
-# 104 capabilities, 1220 providers, 7665 typed functions, 20 refused.
+# Manifest version: a7c9f2fe20b7a0a3ef14c7e8c96ebbd5847885654e1c1031525af285f65de2b7
+# 104 capabilities, 1221 providers, 7667 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -18364,6 +18364,26 @@ class Prv_bricklink_BricklinkSearchItem_Out(TypedDict):
     usedMaxPrice: str | None
     imageColorId: float | None
     url: str | None
+
+class Prv_britannica_BritannicaSearchArgs_In(TypedDict):
+    query: str
+
+class Prv_britannica_BritannicaSearchPage_Out(TypedDict):
+    results: list[Prv_britannica_BritannicaHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_britannica_BritannicaHit_Out(TypedDict):
+    title: str
+    url: str
+    descriptor: str | None
+    snippet: str | None
+    section: str | None
+    topResult: bool
+    imageUrl: str | None
 
 class Prv_brius_BriusProviderSearch_Out(TypedDict):
     query: str
@@ -118126,6 +118146,25 @@ class Prv_xfinity_XfinityDeal_Out(TypedDict):
     offer: str
     terms: str | None
 
+class Prv_xfinity_getChannelLineup_arg_In(TypedDict):
+    address: str
+    package: NotRequired[str]
+
+class Prv_xfinity_XfinityChannelLineup_Out(TypedDict):
+    address: str
+    timeZone: str | None
+    channels: list[Prv_xfinity_XfinityChannel_Out]
+    packages: list[str]
+    total: float
+
+class Prv_xfinity_XfinityChannel_Out(TypedDict):
+    number: float
+    name: str
+    callSign: str | None
+    genre: str | None
+    hd: bool
+    packages: list[str]
+
 class Prv_xfinity_XfinityTvAddOns_Out(TypedDict):
     addOns: list[Prv_xfinity_XfinityTvAddOn_Out]
     total: float
@@ -131256,6 +131295,18 @@ class Prv_bricklink(Protocol):
         """Search the BrickLink LEGO catalogue for sets, parts, minifigures, gear and instructions
         by name or number; results are grouped by type with item number, name, and new/used
         quantities, seller counts and min/max prices.
+        """
+
+class Prv_britannica(Protocol):
+    """Encyclopaedia Britannica — searchArticles(query) returns matching encyclopedia entries
+    (title, url, section, descriptor, snippet) from britannica.com's own search.
+    """
+
+    async def searchArticles(self, args: Prv_britannica_BritannicaSearchArgs_In, /) -> Prv_britannica_BritannicaSearchPage_Out:
+        """Searches britannica.com for encyclopedia entries (`{ query: "albert einstein" }`).
+        Returns a page envelope whose results start with the top result (topResult: true, with
+        an image) then the ranked list, each with title, url, section (biography, science,
+        place, story...), a descriptor such as "German-American physicist", and a snippet.
         """
 
 class Prv_brius(Protocol):
@@ -179125,6 +179176,13 @@ class Prv_xfinity(Protocol):
         returned.
         """
 
+    async def getChannelLineup(self, arg: Prv_xfinity_getChannelLineup_arg_In, /) -> Prv_xfinity_XfinityChannelLineup_Out:
+        """Lists the channels Xfinity carries at one street address (`address`, with city, state
+        and ZIP): number, name, call sign, genre, HD flag and the TV packages that include each
+        channel. Pass `package` to keep only the channels in one package. The address is checked
+        by the site, so an address it cannot resolve fails.
+        """
+
     async def listTvAddOns(self, /) -> Prv_xfinity_XfinityTvAddOns_Out:
         """Lists the premium TV channels Xfinity sells as add-ons (HBO Max, STARZ, Paramount+ with
         SHOWTIME, CINEMAX, THE MOVIE CHANNEL, MGM+) with featured shows and the channel's page.
@@ -181258,6 +181316,7 @@ class BowmarkProviders(Protocol):
     breitbart: Prv_breitbart
     brew7: Prv_brew7
     bricklink: Prv_bricklink
+    britannica: Prv_britannica
     brius: Prv_brius
     brixton: Prv_brixton
     builder_strucsure_com: Prv_builder_strucsure_com

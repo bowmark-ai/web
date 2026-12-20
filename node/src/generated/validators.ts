@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 8d033b7e33ee016846d6e4f9c065c5365e54610d5bd4b2b0bc3956c27756a3cc
-// 7665 checked, 20 unchecked.
+// Manifest version: a7c9f2fe20b7a0a3ef14c7e8c96ebbd5847885654e1c1031525af285f65de2b7
+// 7667 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "8d033b7e33ee016846d6e4f9c065c5365e54610d5bd4b2b0bc3956c27756a3cc",
+  "version": "a7c9f2fe20b7a0a3ef14c7e8c96ebbd5847885654e1c1031525af285f65de2b7",
   "units": {
     "address_validation": {
       "defs": {
@@ -38597,6 +38597,37 @@ export const VALIDATORS: ValidatorTable = {
         "item": "36e77b0b99801cd1",
         "offers": "d258625b108514bf",
         "search": "5137c4b7ca8d199e"
+      }
+    },
+    "providers.britannica": {
+      "defs": {
+        "BritannicaSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BritannicaSearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchArticles": "ce62b9de1454daa2"
       }
     },
     "providers.brius": {
@@ -258677,6 +258708,31 @@ export const VALIDATORS: ValidatorTable = {
           }
         ],
         "listDeals": [],
+        "getChannelLineup": [
+          {
+            "name": "arg",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "address",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "package",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listTvAddOns": [],
         "listTvPackages": [],
         "listInternetPlans": [],
@@ -258812,19 +258868,20 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "checkServiceAvailability": "5fe39969e6b883db",
-        "searchDevices": "6ec87d4c760df1eb",
-        "listDeals": "1fa6789a975def5a",
-        "listTvAddOns": "a59d33ce3f2e5c2d",
-        "listTvPackages": "0895aca5b0a85087",
-        "listInternetPlans": "9561a6d54885d0b6",
-        "listMobilePlans": "8f265f6a845b7909",
-        "getInternationalCallingRates": "669e0bbfc0b2d312",
-        "getMobileRoamingRates": "83ec96b40d00307a",
-        "findStores": "68980c50a8c7472c",
-        "getStore": "544093d3495809a5",
-        "searchSupportArticles": "4cade6299256ffa5",
-        "getSupportArticle": "308a91446cb30e39"
+        "checkServiceAvailability": "e07ce500791c0abd",
+        "searchDevices": "dbf5de8b0f4c1935",
+        "listDeals": "42a1a8f5d5a528b3",
+        "getChannelLineup": "f1265f4fc3cabe39",
+        "listTvAddOns": "a824b02a47089279",
+        "listTvPackages": "55752deea1f7ba34",
+        "listInternetPlans": "4f1d9784cecd3356",
+        "listMobilePlans": "d1f1b424f0151a09",
+        "getInternationalCallingRates": "06ad462ed568155a",
+        "getMobileRoamingRates": "1cab41855c38fc77",
+        "findStores": "bd69fc69ad0450e9",
+        "getStore": "04e9e6da39516b5d",
+        "searchSupportArticles": "bd1f9abdac6d7ea9",
+        "getSupportArticle": "b53c2fa294dcf7b5"
       }
     },
     "providers.xola": {
