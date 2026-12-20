@@ -56,12 +56,34 @@ const nameFits = (name) => {
   return distinct.length ? distinct.every((w) => got.has(w)) : words(company).every((w) => got.has(w));
 };
 
-// 1. The company's LinkedIn page.
+// 0. Canonical basics when we have a website — same path business-profile uses.
 let linkedinCompany = null;
 const given = text(input.linkedin);
+if (!given && (domain || company) && bowmark.business?.resolve) {
+  try {
+    const resolved = await bowmark.business.resolve({
+      ...(company ? { company } : {}),
+      ...(domain ? { domain } : {}),
+    });
+    const basics = resolved?.basics;
+    if (basics?.linkedin) {
+      linkedinCompany = {
+        id: null,
+        url: basics.linkedin,
+        name: basics.name ?? company,
+        location: null,
+        how: "resolved from the business site",
+      };
+    }
+  } catch (e) {
+    warnings.push(`Business resolve failed: ${String(e?.message ?? e)}`);
+  }
+}
+
+// 1. The company's LinkedIn page.
 if (given) {
   linkedinCompany = { id: /^\d+$/.test(given) ? given : null, url: /^\d+$/.test(given) ? null : given, name: company, location: null, how: "given" };
-} else {
+} else if (!linkedinCompany) {
   const found = await li.searchCompanies(company);
   const fits = found.results.filter((c) => nameFits(c.name));
   const near = (loc) => [town, region].some((p) => p && wholeWords(p).test(loc ?? ""));
