@@ -1,5 +1,5 @@
 {
-  "version": "69ff8c8bb6f3dfb7646c69f85ac94ab7e2297c261915244efa571277acd94218",
+  "version": "9c8d606b12bafa1f5083e5a238da963c6492987096c3b75f18bf29eb02a9001c",
   "units": {
     "address_validation": {
       "defs": {
@@ -82346,6 +82346,27 @@
             "optional": false
           }
         ],
+        "listTrips": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "searchCruises": [
           {
             "name": "args",
@@ -82438,20 +82459,21 @@
         ]
       },
       "digests": {
-        "searchPackages": "a5854a1c6326c1be",
-        "searchFlights": "25ce6f8bc5a2b733",
-        "suggestDestinations": "84bd3d0149e8bdb8",
-        "getHotelDetails": "777baa1eb4b5ee48",
-        "getHotelReviews": "b5f68563f7087e5b",
-        "searchCars": "bcb0fc033553f4a0",
-        "searchActivities": "9d2517c67f29baf6",
-        "listDeals": "b54f8df1b81219bc",
-        "searchCruises": "059cc2fc66eaac35",
-        "getActivityDetails": "cb9607aa3932cc45",
-        "searchVacationRentals": "a47a17327c05e57d",
-        "searchHotels": "dfea11b86990e3fe",
-        "signup": "ab6c3d69ac2d6d54",
-        "confirmSignup": "406247d262d4533d"
+        "searchPackages": "9f3adb07b63cccbe",
+        "searchFlights": "e4d8f1ada2be6045",
+        "suggestDestinations": "d7f79f2039e91f36",
+        "getHotelDetails": "a5636982ffffdfb4",
+        "getHotelReviews": "106c4ad14a4be25b",
+        "searchCars": "ba0d8eb50f9eb562",
+        "searchActivities": "ac014f38407cf2a8",
+        "listDeals": "7cf779cb0f6d0e1b",
+        "listTrips": "12fd7d0e2d03f86f",
+        "searchCruises": "01081c51c7937b66",
+        "getActivityDetails": "636fd7a9061404e4",
+        "searchVacationRentals": "488125e92b073218",
+        "searchHotels": "7385833efaecf8cd",
+        "signup": "8fa161d05f8ef133",
+        "confirmSignup": "b8c83484d3de8d76"
       }
     },
     "providers.expireddomains": {

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 69ff8c8bb6f3dfb7646c69f85ac94ab7e2297c261915244efa571277acd94218
-# 104 capabilities, 1224 providers, 7681 typed functions, 20 refused.
+# Manifest version: 9c8d606b12bafa1f5083e5a238da963c6492987096c3b75f18bf29eb02a9001c
+# 104 capabilities, 1224 providers, 7682 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -39249,6 +39249,17 @@ class Prv_expedia_ListCoverage_Out(TypedDict):
     partial: bool | None
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
+
+class Prv_expedia_ExpediaTripList_Out(TypedDict):
+    trips: list[Prv_expedia_ExpediaTrip_Out]
+
+class Prv_expedia_ExpediaTrip_Out(TypedDict):
+    itineraryNumber: str
+    title: str | None
+    startDate: str | None
+    endDate: str | None
+    status: str | None
+    url: str
 
 class Prv_expedia_ExpediaSearchCruisesArgs_In(TypedDict):
     destination: str
@@ -141635,6 +141646,12 @@ class Prv_expedia(Protocol):
         each has the current total, the previous price and the amount saved. Ordinary full-price
         hotels are left out, so `deals` can be empty (`scanned` says how many were read).
         `limit` caps the hotels scanned. Never books.
+        """
+
+    async def listTrips(self, opts: ConnectionOption | None = None, /) -> Prv_expedia_ExpediaTripList_Out:
+        """Lists the signed-in caller's Expedia trips, upcoming and past, with itinerary numbers —
+        `bowmark.providers.expedia.listTrips()`. Needs the caller signed in to Expedia; logged
+        out it pauses the run for a sign-in. Never books.
         """
 
     async def searchCruises(self, args: str | Prv_expedia_ExpediaSearchCruisesArgs_In, /) -> Prv_expedia_ExpediaCruiseSearch_Out:
