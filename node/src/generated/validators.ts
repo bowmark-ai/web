@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: b11f34a8bdb31839b1027df2075b255c38809bfd32936d3b9018b600a0b64847
-// 7699 checked, 20 unchecked.
+// Manifest version: 52cc916632abc6677617b72c01f9509dfaa7e094b053e8294a76caa21ed0d571
+// 7700 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "b11f34a8bdb31839b1027df2075b255c38809bfd32936d3b9018b600a0b64847",
+  "version": "52cc916632abc6677617b72c01f9509dfaa7e094b053e8294a76caa21ed0d571",
   "units": {
     "address_validation": {
       "defs": {
@@ -201625,6 +201625,77 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "getListing": "f9d1ff55b6bfb363",
         "listLettings": "c64a8371ef455384"
+      }
+    },
+    "providers.scrapecreators": {
+      "defs": {
+        "ScrapeCreatorsRedditCommentsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "cursor",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "confidence"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "top"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "new"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "controversial"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "old"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "qa"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "redditPostComments": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ScrapeCreatorsRedditCommentsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "redditPostComments": "b1b7ef3e8481abf3"
       }
     },
     "providers.scraperapi": {

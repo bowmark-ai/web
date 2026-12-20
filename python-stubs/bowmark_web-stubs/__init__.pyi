@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b11f34a8bdb31839b1027df2075b255c38809bfd32936d3b9018b600a0b64847
-# 104 capabilities, 1227 providers, 7699 typed functions, 20 refused.
+# Manifest version: 52cc916632abc6677617b72c01f9509dfaa7e094b053e8294a76caa21ed0d571
+# 104 capabilities, 1228 providers, 7700 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -91760,6 +91760,62 @@ class Prv_scottfraser_co_uk_ScottFraserLettingRef_Out(TypedDict):
     propertyType: str | None
     location: str | None
 
+class Prv_scrapecreators_ScrapeCreatorsRedditCommentsArgs_In(TypedDict):
+    url: str
+    cursor: NotRequired[str]
+    sort: NotRequired[Literal["confidence"] | Literal["top"] | Literal["new"] | Literal["controversial"] | Literal["old"] | Literal["qa"]]
+
+class Prv_scrapecreators_ScRedditCommentsPage_Out(TypedDict):
+    post: Prv_scrapecreators_ScPost_Out | None
+    comments: list[Prv_scrapecreators_ScComment_Out]
+    more: Prv_scrapecreators_ScMore_Out
+    credits: float
+    creditsRemaining: float | None
+
+class Prv_scrapecreators_ScPost_Out(TypedDict):
+    id: str
+    name: str
+    title: str
+    selfText: str | None
+    author: str | None
+    subreddit: str
+    numComments: float
+    url: str | None
+    permalink: str | None
+    createdUtc: float | None
+    createdAt: str | None
+    score: float
+    upvoteRatio: float | None
+    over18: bool
+    spoiler: bool
+    locked: bool
+    archived: bool
+    isVideo: bool
+
+class Prv_scrapecreators_ScComment_Out(TypedDict):
+    id: str
+    name: str
+    parentId: str
+    author: str | None
+    body: str | None
+    bodyHtml: str | None
+    createdUtc: float | None
+    createdAt: str | None
+    score: float | None
+    ups: float | None
+    permalink: str
+    url: str | None
+    isSubmitter: bool
+    stickied: bool
+    distinguished: str | None
+    replies: list[Prv_scrapecreators_ScComment_Out]
+    more: Prv_scrapecreators_ScMore_Out
+
+class Prv_scrapecreators_ScMore_Out(TypedDict):
+    hasMore: bool
+    cursor: str | None
+    kind: Literal["long"] | Literal["short"] | None
+
 class Prv_scraperapi_ScraperApiFetchArgs_In(TypedDict):
     url: str
     render: NotRequired[bool]
@@ -165322,8 +165378,13 @@ class Prv_reddit(Protocol):
         branch by an opaque cursor rather than by comment ids. A deleted author is `null`;
         `editedAt`, `stickied` and `distinguished` are not on this door and read `null`/`false`.
         When reddit refuses the post's own record, the post is read off the thread's page
-        instead and the first warning names the fields that page lacks. Throws when the thread
-        does not exist.
+        instead and the first warning names the fields that page lacks. When reddit refuses the
+        thread itself and this run holds a key for the fallback route, the thread is read
+        through that route instead: the first warning says so, every "load more" branch reddit
+        serves is unfolded up to `limit`, 20 requests or the time budget, and
+        `coverage.nextCursor` (starting `rsc1.`) resumes it on the same route; a post read that
+        way names the fields it lacks. Without that key, reddit's refusal is thrown as before.
+        Throws when the thread does not exist.
         """
 
     async def getSubredditPosts(self, input: str | Prv_reddit_getSubredditPosts_input_u1_In, /) -> Prv_reddit_RedditSubredditPostsResult_Out:
@@ -167409,6 +167470,22 @@ class Prv_scottfraser_co_uk(Protocol):
         """Lists Scott Fraser rental listing links from its sitemap (current and recently let),
         optionally filtered by area or postcode text such as "headington" or "ox4" — the door to
         getListing.
+        """
+
+class Prv_scrapecreators(Protocol):
+    """ScrapeCreators' reddit API: one page of a thread's comments, read from ScrapeCreators'
+    own exits, one credit a request. Needs a ScrapeCreators key.
+    """
+
+    async def redditPostComments(self, args: Prv_scrapecreators_ScrapeCreatorsRedditCommentsArgs_In, /) -> Prv_scrapecreators_ScRedditCommentsPage_Out:
+        """Reads one page of a reddit thread's comments through ScrapeCreators' reddit API
+        (api.scrapecreators.com), from its own exits: the post (first page only), the comments
+        nested as reddit nests them, and `more` — the cursor for the next page of the same
+        level. Pass `cursor` back to read on; a comment's own `more.cursor` expands its folded
+        replies. `kind: "long"` cursors are reddit's own load-more form and return new replies;
+        `kind: "short"` (a bare comment id) was measured to return nothing new. Each request
+        costs one ScrapeCreators credit, reported as `credits`. Needs a ScrapeCreators key
+        (Bowmark's is used on a paid run; send your own as x-bowmark-vendor-key-scrapecreators).
         """
 
 class Prv_scraperapi(Protocol):
@@ -182870,6 +182947,7 @@ class BowmarkProviders(Protocol):
     scentbird: Prv_scentbird
     scheels: Prv_scheels
     scottfraser_co_uk: Prv_scottfraser_co_uk
+    scrapecreators: Prv_scrapecreators
     scraperapi: Prv_scraperapi
     scribd: Prv_scribd
     scryfall: Prv_scryfall

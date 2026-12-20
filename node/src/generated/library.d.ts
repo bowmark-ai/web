@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: b11f34a8bdb31839b1027df2075b255c38809bfd32936d3b9018b600a0b64847
-// 104 capabilities, 1227 providers, 7727 typed functions, 20 refused.
+// Manifest version: 52cc916632abc6677617b72c01f9509dfaa7e094b053e8294a76caa21ed0d571
+// 104 capabilities, 1228 providers, 7728 typed functions, 20 refused.
 // 155,913 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 32,782 sites under bowmark.sites, 442,235 functions, sharing 6,550 interface(s).
 //
@@ -132665,8 +132665,13 @@ interface RedditPlayback {
      * because reddit names a folded branch by an opaque cursor rather than by comment ids. A
      * deleted author is `null`; `editedAt`, `stickied` and `distinguished` are not on this door
      * and read `null`/`false`. When reddit refuses the post's own record, the post is read off the
-     * thread's page instead and the first warning names the fields that page lacks. Throws when
-     * the thread does not exist.
+     * thread's page instead and the first warning names the fields that page lacks. When reddit
+     * refuses the thread itself and this run holds a key for the fallback route, the thread is
+     * read through that route instead: the first warning says so, every "load more" branch reddit
+     * serves is unfolded up to `limit`, 20 requests or the time budget, and `coverage.nextCursor`
+     * (starting `rsc1.`) resumes it on the same route; a post read that way names the fields it
+     * lacks. Without that key, reddit's refusal is thrown as before. Throws when the thread does
+     * not exist.
      */
     getPost(post: string | {post: string, sort?: "confidence" | "top" | "new" | "controversial" | "old" | "qa", limit?: number, after?: string, timeoutMs?: number}): Promise<RedditThread>;
 
@@ -138788,6 +138793,88 @@ interface ListLettingsArgs {
      * getListing.
      */
     listLettings(args?: ListLettingsArgs): Promise<ScottFraserLettingRef[]>;
+  }
+}
+
+declare namespace BowmarkProvider_scrapecreators {
+  // ── ScrapeCreators — the unit's own declarations, verbatim ──
+interface ScrapeCreatorsRedditCommentsArgs {
+  url: string; // the reddit thread
+  cursor?: string; // a `more.cursor` from an earlier page: the thread's, or one comment's folded replies
+  sort?: "confidence" | "top" | "new" | "controversial" | "old" | "qa"; // reddit's comment sort, passed through (default: reddit's best)
+}
+
+interface ScMore {
+  hasMore: boolean;
+  cursor: string | null; // pass back as `cursor` to read on
+  kind: "long" | "short" | null; // "long" = reddit's own load-more form (returns new replies); "short" = a bare comment id, measured to return nothing new
+}
+
+interface ScComment {
+  id: string; // bare id, "19u427d75lb6p"
+  name: string; // fullname, "t1_…"
+  parentId: string; // "t3_…" for a top-level comment, "t1_…" for a reply
+  author: string | null; // null = deleted account
+  body: string | null; // markdown; null for an image comment (see bodyHtml)
+  bodyHtml: string | null;
+  createdUtc: number | null; // unix seconds
+  createdAt: string | null;
+  score: number | null;
+  ups: number | null;
+  permalink: string;
+  url: string | null;
+  isSubmitter: boolean;
+  stickied: boolean;
+  distinguished: string | null;
+  replies: ScComment[]; // nested, as reddit nests them
+  more: ScMore; // this comment's folded replies
+}
+
+interface ScPost {
+  id: string; // bare id, "1ykmyrq"
+  name: string; // fullname, "t3_…"
+  title: string;
+  selfText: string | null;
+  author: string | null;
+  subreddit: string;
+  numComments: number;
+  url: string | null;
+  permalink: string | null;
+  createdUtc: number | null;
+  createdAt: string | null;
+  score: number;
+  upvoteRatio: number | null;
+  over18: boolean;
+  spoiler: boolean;
+  locked: boolean;
+  archived: boolean;
+  isVideo: boolean;
+}
+
+interface ScRedditCommentsPage {
+  post: ScPost | null; // the thread's post, on a request with no cursor only
+  comments: ScComment[];
+  more: ScMore; // the next page of this level
+  credits: number; // ScrapeCreators credits this request cost
+  creditsRemaining: number | null; // credits left on the key's account
+}
+
+  /**
+   * ScrapeCreators' reddit API: one page of a thread's comments, read from ScrapeCreators' own
+   * exits, one credit a request. Needs a ScrapeCreators key.
+   */
+  interface Unit {
+    /**
+     * Reads one page of a reddit thread's comments through ScrapeCreators' reddit API
+     * (api.scrapecreators.com), from its own exits: the post (first page only), the comments
+     * nested as reddit nests them, and `more` — the cursor for the next page of the same level.
+     * Pass `cursor` back to read on; a comment's own `more.cursor` expands its folded replies.
+     * `kind: "long"` cursors are reddit's own load-more form and return new replies; `kind:
+     * "short"` (a bare comment id) was measured to return nothing new. Each request costs one
+     * ScrapeCreators credit, reported as `credits`. Needs a ScrapeCreators key (Bowmark's is used
+     * on a paid run; send your own as x-bowmark-vendor-key-scrapecreators).
+     */
+    redditPostComments(args: ScrapeCreatorsRedditCommentsArgs): Promise<ScRedditCommentsPage>;
   }
 }
 
@@ -1153212,6 +1153299,7 @@ interface BowmarkProviders {
   scentbird: BowmarkProvider_scentbird.Unit;
   scheels: BowmarkProvider_scheels.Unit;
   scottfraser_co_uk: BowmarkProvider_scottfraser_co_uk.Unit;
+  scrapecreators: BowmarkProvider_scrapecreators.Unit;
   scraperapi: BowmarkProvider_scraperapi.Unit;
   scribd: BowmarkProvider_scribd.Unit;
   scryfall: BowmarkProvider_scryfall.Unit;
