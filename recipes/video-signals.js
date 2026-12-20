@@ -46,6 +46,9 @@ const skipped = {
   ignored: 0, filtered: 0, noCaptions: 0, belowConfidence: 0, namesakes: 0,
   unsupportedPlatforms: platforms.filter((p) => !SUPPORTED.includes(p)),
   unsupportedFilters: {},
+  // A platform whose search refused or broke this run: { twitch: "<why>" }. The other
+  // platforms' videos still come back; the run reads as partial, never as complete.
+  failedPlatforms: {},
 };
 const trace = [];
 const now = Date.now();
@@ -196,14 +199,24 @@ const searchPodcasts = async () => {
   return [...seen.values()];
 };
 
-const rows = [
-  ...(platforms.includes("youtube") ? await searchYoutube() : []),
-  ...(platforms.includes("tiktok") ? await searchTiktok() : []),
-  ...(platforms.includes("dailymotion") ? await searchDailymotion() : []),
-  ...(platforms.includes("twitch") ? await searchTwitch() : []),
-  ...(platforms.includes("kick") ? await searchKick() : []),
-  ...(platforms.includes("podcasts") ? await searchPodcasts() : []),
-];
+const searchers = {
+  youtube: searchYoutube, tiktok: searchTiktok, dailymotion: searchDailymotion,
+  twitch: searchTwitch, kick: searchKick, podcasts: searchPodcasts,
+};
+const rows = [];
+for (const platform of SUPPORTED) {
+  if (!platforms.includes(platform)) continue;
+  try {
+    rows.push(...(await searchers[platform]()));
+  } catch (e) {
+    const why = String(e?.message || e).slice(0, 200);
+    skipped.failedPlatforms[platform] = why;
+    trace.push({ step: `${platform}.search`, error: why });
+  }
+}
+if (rows.length === 0 && Object.keys(skipped.failedPlatforms).length && Object.keys(skipped.failedPlatforms).length === platforms.filter((p) => SUPPORTED.includes(p)).length) {
+  throw new Error(`every platform asked for failed: ${Object.entries(skipped.failedPlatforms).map(([p, why]) => `${p}: ${why}`).join("; ")}`);
+}
 const keep = [];
 for (const r of rows) {
   const key = `${r.platform}:${r.videoId}`;
