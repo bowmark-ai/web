@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,691 sites, generated 2026-12-20.
+# Every website Bowmark covers: 167,692 sites, generated 2026-12-20.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -93886,7 +93886,7 @@ hugeicons.com	hugeicons.com	6
 hugesupplements.com	Huge Supplements	8
 hugezone-sa.com	hugezone-sa.com	16
 huggingbay.xyz	huggingbay.xyz	6
-huggingface.co	Hugging Face	50
+huggingface.co	Hugging Face	51
 hughcampbellhairgroup.com	Hugh Campbell Hair Group	6
 hughculloty.ie	Hugh Culloty, Tralee, Kerry	6
 hughesp1.myshopify.com	hughesp1	10
@@ -147511,6 +147511,7 @@ sunwin-store.com	Sunwin-store	4
 suomalainen.com	Suomalainen.com	24
 suono.com.ar	suono.com.ar	8
 sup-dogs-store.myshopify.com	Sup Dogs Store	10
+supabase.com	Supabase Docs	2
 supacore.com	Supacore	22
 supadu.com	Supadu Ltd	22
 supadventure.myshopify.com	SUP ADVENTURE	10

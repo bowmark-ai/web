@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 909276f8aaf29e5fed1401c400062fd785237d20854a69bd13d185ebf0128ef8
-// 104 capabilities, 1223 providers, 7706 typed functions, 20 refused.
+// Manifest version: 69ff8c8bb6f3dfb7646c69f85ac94ab7e2297c261915244efa571277acd94218
+// 104 capabilities, 1224 providers, 7709 typed functions, 20 refused.
 // 154,717 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 31,748 sites under bowmark.sites, 427,259 functions, sharing 6,323 interface(s).
 //
@@ -82433,6 +82433,19 @@ interface HuggingFaceCommentPosted {
   url: string;
 }
 
+interface HuggingFaceRequestAccessArgs {
+  id: string;
+  type?: "model" | "dataset" | "space";
+  fields?: Record<string, unknown>;
+}
+
+interface HuggingFaceAccessRequested {
+  id: string;
+  type: string;
+  requested: boolean;
+  url: string;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -82825,6 +82838,14 @@ interface HuggingFaceNotifications {
      * id: "me/my-model", num: 1, comment: "Thanks" }).
      */
     commentOnDiscussion(args: HuggingFaceCommentArgs, opts?: ConnectionOption): Promise<HuggingFaceCommentPosted>;
+
+    /**
+     * Asks the owners of a gated model, dataset or Space (`id`, `type` model by default) for
+     * access as the signed-in caller; it notifies the owners. `fields` carries the answers to the
+     * repo's access form, when it asks any. Example: requestRepoAccess({ id: "owner/gated-model",
+     * fields: { affiliation: "Acme" } }).
+     */
+    requestRepoAccess(args: HuggingFaceRequestAccessArgs, opts?: ConnectionOption): Promise<HuggingFaceAccessRequested>;
   }
 }
 
@@ -152879,6 +152900,49 @@ interface SunlightenPriceListing {
      * canonical one.
      */
     getModelPricing(input: {model: string}): Promise<SunlightenPriceListing[]>;
+  }
+}
+
+declare namespace BowmarkProvider_supabase_com {
+  // ── Supabase Docs — the unit's own declarations, verbatim ──
+interface supabase_comDocLink {
+  title: string;
+  url: string; // the page's own .md source url, as published in /llms.txt
+}
+
+interface supabase_comDocSearchPage {
+  results: supabase_comDocLink[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface supabase_comDoc {
+  url: string;
+  title: string | null;
+  body: string; // the page's own markdown, agent-feedback banner removed
+}
+
+  /**
+   * Searches and reads Supabase's own documentation (Postgres, Auth, Storage, Edge Functions,
+   * Realtime, CLI) as clean markdown, from the site's own llms.txt index and .md page sources.
+   */
+  interface Unit {
+    /**
+     * Finds Supabase documentation pages whose title or path matches every word of the query (e.g.
+     * "row level security", "edge functions"), best title match first, from the site's own
+     * /docs/llms.txt index. Returns title and .md url; read one with getDocPage.
+     */
+    searchDocs(query: string): Promise<supabase_comDocSearchPage>;
+
+    /**
+     * Reads one supabase.com/docs page by URL or path (e.g. "/docs/guides/auth") and returns its
+     * title and markdown body — the site's own .md source. THROWS if the page does not exist (404)
+     * or the url names another host.
+     */
+    getDocPage(url: string): Promise<supabase_comDoc>;
   }
 }
 
@@ -1113968,6 +1114032,7 @@ interface BowmarkProviders {
   summerfridaysquiz: BowmarkProvider_summerfridaysquiz.Unit;
   sunhomesaunas: BowmarkProvider_sunhomesaunas.Unit;
   sunlighten: BowmarkProvider_sunlighten.Unit;
+  supabase_com: BowmarkProvider_supabase_com.Unit;
   surfshark: BowmarkProvider_surfshark.Unit;
   surveymonkey: BowmarkProvider_surveymonkey.Unit;
   swagbucks: BowmarkProvider_swagbucks.Unit;

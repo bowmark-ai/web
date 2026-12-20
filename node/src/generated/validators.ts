@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 909276f8aaf29e5fed1401c400062fd785237d20854a69bd13d185ebf0128ef8
-// 7678 checked, 20 unchecked.
+// Manifest version: 69ff8c8bb6f3dfb7646c69f85ac94ab7e2297c261915244efa571277acd94218
+// 7681 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "909276f8aaf29e5fed1401c400062fd785237d20854a69bd13d185ebf0128ef8",
+  "version": "69ff8c8bb6f3dfb7646c69f85ac94ab7e2297c261915244efa571277acd94218",
   "units": {
     "address_validation": {
       "defs": {
@@ -114818,6 +114818,49 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "HuggingFaceRequestAccessArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "model"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "dataset"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "space"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "fields",
+              "schema": {
+                "k": "record",
+                "value": {
+                  "k": "any"
+                }
+              },
+              "optional": true
+            }
+          ]
+        },
         "HuggingFaceRowSearchArgs": {
           "k": "object",
           "props": [
@@ -116107,56 +116150,86 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": true
           }
+        ],
+        "requestRepoAccess": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFaceRequestAccessArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "listTrendingModels": "784f576285db2a51",
-        "searchModels": "c386ac9649a31b9e",
-        "getModel": "1db6406238bd47ac",
-        "searchDatasets": "e9838f645a222050",
-        "listTrendingDatasets": "f43d5a3cce105fab",
-        "getDataset": "5fc7293ab2fc4d4f",
-        "listDatasetSplits": "0c1bf09be7705476",
-        "previewDatasetRows": "a8baab64e3c5d0af",
-        "searchDatasetRows": "f24225890c61180d",
-        "searchSpaces": "c61c52771ba87118",
-        "listTrendingSpaces": "807e5f14193a5133",
-        "getSpace": "edbbf03364ca0f63",
-        "quickSearch": "9284a66eef9ca0dd",
-        "listTasks": "c2cf2b7a3a050026",
-        "listRepoFiles": "8248388456bb5c82",
-        "getRepoFile": "694fa44f25a1fa15",
-        "listRepoCommits": "58cd7422aed6fc6b",
-        "listDiscussions": "f1cb5488b9544ba0",
-        "getDiscussion": "6fc0654a6f46d75a",
-        "getUser": "d9a636228fa22047",
-        "getOrganization": "d9a636228fa22047",
-        "listRepoLikers": "9c89b44eec571500",
-        "listOrganizationMembers": "589673d67a052603",
-        "listUserFollowers": "589673d67a052603",
-        "listUserFollowing": "589673d67a052603",
-        "searchCollections": "b87e0e4bfb75b95b",
-        "getCollection": "637475e4e6b5a1f7",
-        "listUserActivity": "b7a44e3e2f5d6ab7",
-        "listDailyPapers": "10881946e56ef889",
-        "searchPapers": "49e0f4d4fd234df7",
-        "getPaper": "004d016fd3f940ed",
-        "listPosts": "6d41cb9835834c25",
-        "runSpace": "fd7889454abeb818",
-        "listBlogPosts": "b3cd21636e1db9af",
-        "getMyAccount": "8f03a4d03bbf8903",
-        "listNotifications": "eea5b37097a179a7",
-        "likeRepo": "3107bce454ae3a60",
-        "unlikeRepo": "3107bce454ae3a60",
-        "createCollection": "509de852177be476",
-        "addToCollection": "62f95c29e30f696b",
-        "deleteCollection": "36e71d0e9964ef2a",
-        "createRepo": "3ddf0fe90d7cfc4c",
-        "deleteRepo": "29f55a68e5647803",
-        "uploadFile": "3f5c294ea3fcf7dc",
-        "updateRepoSettings": "09c5d74928d8c877",
-        "createDiscussion": "939a2d86c09b820c",
-        "commentOnDiscussion": "b65d84d1a763fdeb"
+        "listTrendingModels": "f8621d899357946d",
+        "searchModels": "a0cc4eabf0212a6d",
+        "getModel": "696e4e170b477fc8",
+        "searchDatasets": "ef451bc958b7e344",
+        "listTrendingDatasets": "402b34ee5ad97efd",
+        "getDataset": "78517049411936e8",
+        "listDatasetSplits": "286c912e29513129",
+        "previewDatasetRows": "d5c302ecabea4106",
+        "searchDatasetRows": "9cf064046b28b87e",
+        "searchSpaces": "8dab57ffc8e94f17",
+        "listTrendingSpaces": "08626463d80752c2",
+        "getSpace": "fe2cc7e7d69ea265",
+        "quickSearch": "9a9456da2c65acd2",
+        "listTasks": "8dc994f2e3b84e8f",
+        "listRepoFiles": "a21c4fd371dd5f59",
+        "getRepoFile": "f2925d33abcf2089",
+        "listRepoCommits": "9c27fcc0b16d4887",
+        "listDiscussions": "d4f2d41d994b959c",
+        "getDiscussion": "721fd63094ff113c",
+        "getUser": "c619a2d998afb774",
+        "getOrganization": "c619a2d998afb774",
+        "listRepoLikers": "aa730f78d6ddbe28",
+        "listOrganizationMembers": "2f79acd7776295db",
+        "listUserFollowers": "2f79acd7776295db",
+        "listUserFollowing": "2f79acd7776295db",
+        "searchCollections": "18405de49a8581b7",
+        "getCollection": "63978f2a2d961492",
+        "listUserActivity": "f67fcb7031104389",
+        "listDailyPapers": "24b720014332c611",
+        "searchPapers": "95de202a53f0eef9",
+        "getPaper": "44f98fb07112d7dd",
+        "listPosts": "9d76e6b40fba034f",
+        "runSpace": "e7dc0405e60ec0e1",
+        "listBlogPosts": "45627354c94f44ff",
+        "getMyAccount": "20545e509140596a",
+        "listNotifications": "d2b2bd53c203e2f4",
+        "likeRepo": "403ff40ff94dc8c4",
+        "unlikeRepo": "403ff40ff94dc8c4",
+        "createCollection": "e58634f10692e2e4",
+        "addToCollection": "601e87a1d511a21a",
+        "deleteCollection": "5c20cad91576f9cc",
+        "createRepo": "72a4bccfcf38930d",
+        "deleteRepo": "f039468515330c57",
+        "uploadFile": "f1e9ca5682b0d57b",
+        "updateRepoSettings": "cffdde0ad3d6b0e1",
+        "createDiscussion": "ff606eb741325360",
+        "commentOnDiscussion": "a21867af7034d111",
+        "requestRepoAccess": "862fc53f4e9893f6"
       }
     },
     "providers.hulu": {
@@ -221618,6 +221691,33 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "matchSauna": "246a62b93c3d1ddf",
         "getModelPricing": "422610cfd5c320c7"
+      }
+    },
+    "providers.supabase_com": {
+      "defs": {},
+      "functions": {
+        "searchDocs": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getDocPage": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchDocs": "4fd44f6ae7e9b84e",
+        "getDocPage": "c582b282114d346c"
       }
     },
     "providers.surfshark": {

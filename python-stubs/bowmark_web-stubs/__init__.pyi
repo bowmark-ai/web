@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 909276f8aaf29e5fed1401c400062fd785237d20854a69bd13d185ebf0128ef8
-# 104 capabilities, 1223 providers, 7678 typed functions, 20 refused.
+# Manifest version: 69ff8c8bb6f3dfb7646c69f85ac94ab7e2297c261915244efa571277acd94218
+# 104 capabilities, 1224 providers, 7681 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -54309,6 +54309,17 @@ class Prv_huggingface_HuggingFaceCommentPosted_Out(TypedDict):
     posted: bool
     url: str
 
+class Prv_huggingface_HuggingFaceRequestAccessArgs_In(TypedDict):
+    id: str
+    type: NotRequired[Literal["model"] | Literal["dataset"] | Literal["space"]]
+    fields: NotRequired[Mapping[str, Any]]
+
+class Prv_huggingface_HuggingFaceAccessRequested_Out(TypedDict):
+    id: str
+    type: str
+    requested: bool
+    url: str
+
 class Prv_hulu_huluProfiles_Out(TypedDict):
     profiles: list[Mapping[str, Any]]
 
@@ -101501,6 +101512,23 @@ class Prv_sunlighten_SunlightenPriceListing_Out(TypedDict):
     price: str | None
     available: bool
     url: str
+
+class Prv_supabase_com_supabase_comDocSearchPage_Out(TypedDict):
+    results: list[Prv_supabase_com_supabase_comDocLink_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_supabase_com_supabase_comDocLink_Out(TypedDict):
+    title: str
+    url: str
+
+class Prv_supabase_com_supabase_comDoc_Out(TypedDict):
+    url: str
+    title: str | None
+    body: str
 
 class Prv_surfshark_getDedicatedIp_args_In(TypedDict):
     country: NotRequired[str]
@@ -149096,6 +149124,13 @@ class Prv_huggingface(Protocol):
         commentOnDiscussion({ id: "me/my-model", num: 1, comment: "Thanks" }).
         """
 
+    async def requestRepoAccess(self, args: Prv_huggingface_HuggingFaceRequestAccessArgs_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceAccessRequested_Out:
+        """Asks the owners of a gated model, dataset or Space (`id`, `type` model by default) for
+        access as the signed-in caller; it notifies the owners. `fields` carries the answers to
+        the repo's access form, when it asks any. Example: requestRepoAccess({ id:
+        "owner/gated-model", fields: { affiliation: "Acme" } }).
+        """
+
 class Prv_hulu(Protocol):
     """Hulu streaming: search the catalog, read series, movies, episodes, genres, networks and
     plan prices; the caller's watchlist and profiles.
@@ -171316,6 +171351,24 @@ class Prv_sunlighten(Protocol):
         than guessing a canonical one.
         """
 
+class Prv_supabase_com(Protocol):
+    """Searches and reads Supabase's own documentation (Postgres, Auth, Storage, Edge
+    Functions, Realtime, CLI) as clean markdown, from the site's own llms.txt index and .md
+    page sources.
+    """
+
+    async def searchDocs(self, query: str, /) -> Prv_supabase_com_supabase_comDocSearchPage_Out:
+        """Finds Supabase documentation pages whose title or path matches every word of the query
+        (e.g. "row level security", "edge functions"), best title match first, from the site's
+        own /docs/llms.txt index. Returns title and .md url; read one with getDocPage.
+        """
+
+    async def getDocPage(self, url: str, /) -> Prv_supabase_com_supabase_comDoc_Out:
+        """Reads one supabase.com/docs page by URL or path (e.g. "/docs/guides/auth") and returns
+        its title and markdown body — the site's own .md source. THROWS if the page does not
+        exist (404) or the url names another host.
+        """
+
 class Prv_surfshark(Protocol):
     """Surfshark VPN's own dedicated IP offer — every country and city it sells a dedicated IP
     in, and its published starting price.
@@ -182484,6 +182537,7 @@ class BowmarkProviders(Protocol):
     summerfridaysquiz: Prv_summerfridaysquiz
     sunhomesaunas: Prv_sunhomesaunas
     sunlighten: Prv_sunlighten
+    supabase_com: Prv_supabase_com
     surfshark: Prv_surfshark
     surveymonkey: Prv_surveymonkey
     swagbucks: Prv_swagbucks

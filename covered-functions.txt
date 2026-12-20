@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 167,691 sites, generated 2026-12-20.
+# Every website Bowmark covers and the functions it has: 167,692 sites, generated 2026-12-20.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1546,6 +1546,7 @@
 = 463d739f find_events#3414e723 report_listing_problem#b87ad9ac
 = 464320eb getArticle getAuthor getLatestNews listNewsletters listPuzzles listSectionArticles listSections
 = 4653a0a1 calculateLasikSavings checkLasikCandidacy estimateLasikSavings
+= 4678e8bd getDocPage searchDocs
 = 468a508b getDevice listDeals listPlanPerks searchDevices searchPhones
 = 468e0740 query_docs_filesystem_graphify#1c279d62 search_graphify#58af85d0 submit_feedback#7fd329e5
 = 469513f1 addToCart#9a73209e createCart#50771620 getAwAdvancedReviewsById#c8994831 getAwProductQuestionAnswerById#a323a7f3 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmfeaturedWidget#b5d51a9a listAwAdvancedReviewsList#29bac276 listAwProductQuestionListByProductId#fb90442a listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#4c18c1ef removeFromCart#05290f25 resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
@@ -2279,6 +2280,7 @@
 = 6af8a535 get_product#308fe25b search_products#9396cf0d
 = 6afa732d query_docs_filesystem_cosmos#1c279d62 search_cosmos#d5bf627d submit_feedback#7fd329e5
 = 6b1ab2c2 create_website_with_ai#11eb35a4
+= 6b25f7b2 addToCollection commentOnDiscussion createCollection createDiscussion createRepo deleteCollection deleteRepo getCollection getDataset getDiscussion getModel getMyAccount getOrganization getPaper getRepoFile getSpace getUser hf_fs#730d1e06 hf_whoami#fc4ff621 hub_repo_details#38b8b7a7 likeRepo listBlogPosts listDailyPapers listDatasetSplits listDiscussions listNotifications listOrganizationMembers listPosts listRepoCommits listRepoFiles listRepoLikers listTasks listTrendingDatasets listTrendingModels listTrendingSpaces listUserActivity listUserFollowers listUserFollowing previewDatasetRows quickSearch requestRepoAccess runSpace searchCollections searchDatasetRows searchDatasets searchModels searchPapers searchSpaces unlikeRepo updateRepoSettings uploadFile
 = 6b265825 excerpt_text#0303f0cd get_config#ba2d31a2 get_count#a8b87f16 get_metadata#b70dc87a get_testimonials#5966bae8 process_numbers#27b97445 render#c032b867 search_users#312c968a spawn_process#4508cbe3 update_user#162cc096
 = 6b4dbeaa search-circuits#ade34216 search-hotels#7b3c2e3a search-packages#66ee05d5
 = 6b657db0 estimate_ai_footprint#e75eeaa4 make_ai_use_card#beea2351 read_ai_environment_guide#6772774e search_ai_environment_guides#c2966ba1
@@ -4830,7 +4832,6 @@
 = dfc8d6bd getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#4ff024c8 resolveUrl#2ae161e6 searchProducts#5ac04471
 = dfd1498c bookClass cancelClass checkBookingEligibility findStudio getClass getMembership getMyMembershipUsage getMyProfile getStudio joinWaitlist leaveWaitlist listClassTypes listInstructors listMemberships listMyBookings listMyMemberships listSchedule listVenues
 = dfd1afcb getTickets
-= dfdb059c addToCollection commentOnDiscussion createCollection createDiscussion createRepo deleteCollection deleteRepo getCollection getDataset getDiscussion getModel getMyAccount getOrganization getPaper getRepoFile getSpace getUser hf_fs#730d1e06 hf_whoami#fc4ff621 hub_repo_details#38b8b7a7 likeRepo listBlogPosts listDailyPapers listDatasetSplits listDiscussions listNotifications listOrganizationMembers listPosts listRepoCommits listRepoFiles listRepoLikers listTasks listTrendingDatasets listTrendingModels listTrendingSpaces listUserActivity listUserFollowers listUserFollowing previewDatasetRows quickSearch runSpace searchCollections searchDatasetRows searchDatasets searchModels searchPapers searchSpaces unlikeRepo updateRepoSettings uploadFile
 = dfddb1f5 get_pricing#daea6ffc read_page#ececc36d search_content#8bb5775c
 = dfdfa19c getCachedCurrency#36bfe66c getHyvaCategoryAttribute#672dc9df getHyvaCmsBlock#98e3e79b getHyvaCmsPage#bc205981 getHyvaMenu#bad87508 getHyvaProductAttribute#cf9f10fe getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listHyvaCmsBlocks#bfbad757 listHyvaMenus#0bcea1f8 listPickupLocations#c8bb71b4 read#d7108dc8 resolveUrl#2ae161e6 searchAmFaqCategories#b7381e3a searchAmFaqQuestions#adaff7e1 searchProducts#28889d32 searchViewMoreFilter#b5c6d43a
 = dfec4fc4 newsletter_signup#a4cb2c76 site_search#a75f872d
@@ -99388,7 +99389,7 @@ hugeicons.com	d76ab35c
 hugesupplements.com	61e64875
 hugezone-sa.com	fde950fe
 huggingbay.xyz	a45b7d18
-huggingface.co	dfdb059c
+huggingface.co	6b25f7b2
 hughcampbellhairgroup.com	bb34c1bd
 hughculloty.ie	bb34c1bd
 hughesp1.myshopify.com	a9af6443
@@ -153013,6 +153014,7 @@ sunwin-store.com	05a9bb9e
 suomalainen.com	a8234137
 suono.com.ar	c32228dc
 sup-dogs-store.myshopify.com	a9af6443
+supabase.com	4678e8bd
 supacore.com	bbc58b40
 supadu.com	bbc58b40
 supadventure.myshopify.com	a9af6443
