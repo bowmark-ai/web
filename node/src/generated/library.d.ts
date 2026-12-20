@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 2f4e8474aacd9abbe1eb5b95e18f247a1253226a074c2081ffabd3ca39322bd0
-// 104 capabilities, 1225 providers, 7712 typed functions, 20 refused.
+// Manifest version: 8cee8911d990ed7236aefdde1be059c5ba520eb15ac9d4a67250fdc0e1bf4d3e
+// 104 capabilities, 1226 providers, 7714 typed functions, 20 refused.
 // 155,913 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 32,140 sites under bowmark.sites, 433,728 functions, sharing 6,477 interface(s).
 //
@@ -113494,6 +113494,66 @@ interface ListVideosArgs {
      * reading and yesterday's.
      */
     getHoroscope(args: GetHoroscopeArgs): Promise<NypostHoroscope>;
+  }
+}
+
+declare namespace BowmarkProvider_nextdoor {
+  // ── Nextdoor — neighborhood feed, local recommendations and business pages — the unit's own declarations, verbatim ──
+interface nextdoorLink {
+  title: string;
+  url: string;
+}
+
+interface nextdoorFindCityArgs {
+  query: string;
+}
+
+interface nextdoorCityRef {
+  slug: string;
+  name: string;
+  state: string;
+  url: string;
+}
+
+interface nextdoorGetCityArgs {
+  slug: string;
+}
+
+interface nextdoorCity {
+  slug: string;
+  id: string;
+  name: string;
+  state: string;
+  stateName: string;
+  url: string;
+  heroImageUrl: string;
+  latitude: number | null;
+  longitude: number | null;
+  title: string;
+  description: string;
+  stats: Record<string, string | number>; // scores and demographics Nextdoor prints, e.g. residentsCount, safetyScore
+  faqs: { question: string; answer: string }[];
+  neighborhoods: { title: string; url: string; slug: string }[];
+  directories: nextdoorLink[];
+  favorites: { section: string; businesses: { name: string; url: string; favorites: number | null }[] }[];
+}
+
+  /**
+   * Nextdoor: public city, neighborhood, local-recommendation and business-page reads; the
+   * neighborhood feed, posts and messages through the caller's own sign-in.
+   */
+  interface Unit {
+    /**
+     * Resolve a US city name ('Austin, TX') to its Nextdoor city slug and confirm the city page
+     * exists.
+     */
+    findCity(args: nextdoorFindCityArgs): Promise<nextdoorCityRef>;
+
+    /**
+     * Read Nextdoor's public city page: stats, FAQs, neighborhoods, business directories and
+     * neighbor-favorite businesses.
+     */
+    getCity(args: nextdoorGetCityArgs): Promise<nextdoorCity>;
   }
 }
 
@@ -1139184,6 +1139244,7 @@ interface BowmarkProviders {
   newsmax: BowmarkProvider_newsmax.Unit;
   newsweek: BowmarkProvider_newsweek.Unit;
   newyorkpost: BowmarkProvider_newyorkpost.Unit;
+  nextdoor: BowmarkProvider_nextdoor.Unit;
   nfa_futures_org: BowmarkProvider_nfa_futures_org.Unit;
   nfl: BowmarkProvider_nfl.Unit;
   nhc: BowmarkProvider_nhc.Unit;

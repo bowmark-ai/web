@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 2f4e8474aacd9abbe1eb5b95e18f247a1253226a074c2081ffabd3ca39322bd0
-# 104 capabilities, 1225 providers, 7684 typed functions, 20 refused.
+# Manifest version: 8cee8911d990ed7236aefdde1be059c5ba520eb15ac9d4a67250fdc0e1bf4d3e
+# 104 capabilities, 1226 providers, 7686 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -74627,6 +74627,58 @@ class Prv_newyorkpost_NypostHoroscope_Out(TypedDict):
     dates: str
     today: str
     yesterday: NotRequired[str]
+
+class Prv_nextdoor_nextdoorFindCityArgs_In(TypedDict):
+    query: str
+
+class Prv_nextdoor_nextdoorCityRef_Out(TypedDict):
+    slug: str
+    name: str
+    state: str
+    url: str
+
+class Prv_nextdoor_nextdoorGetCityArgs_In(TypedDict):
+    slug: str
+
+class Prv_nextdoor_nextdoorCity_Out(TypedDict):
+    slug: str
+    id: str
+    name: str
+    state: str
+    stateName: str
+    url: str
+    heroImageUrl: str
+    latitude: float | None
+    longitude: float | None
+    title: str
+    description: str
+    stats: Mapping[str, str | float]
+    faqs: list[Prv_nextdoor_nextdoorCity_Out_faqs_item_Out]
+    neighborhoods: list[Prv_nextdoor_nextdoorCity_Out_neighborhoods_item_Out]
+    directories: list[Prv_nextdoor_nextdoorLink_Out]
+    favorites: list[Prv_nextdoor_nextdoorCity_Out_favorites_item_Out]
+
+class Prv_nextdoor_nextdoorCity_Out_faqs_item_Out(TypedDict):
+    question: str
+    answer: str
+
+class Prv_nextdoor_nextdoorCity_Out_neighborhoods_item_Out(TypedDict):
+    title: str
+    url: str
+    slug: str
+
+class Prv_nextdoor_nextdoorLink_Out(TypedDict):
+    title: str
+    url: str
+
+class Prv_nextdoor_nextdoorCity_Out_favorites_item_Out(TypedDict):
+    section: str
+    businesses: list[Prv_nextdoor_nextdoorCity_Out_favorites_item_Out_businesses_item_Out]
+
+class Prv_nextdoor_nextdoorCity_Out_favorites_item_Out_businesses_item_Out(TypedDict):
+    name: str
+    url: str
+    favorites: float | None
 
 class Prv_nfa_futures_org_NfaEntity_Out(TypedDict):
     nfaId: str
@@ -159108,6 +159160,21 @@ class Prv_newyorkpost(Protocol):
         today's reading and yesterday's.
         """
 
+class Prv_nextdoor(Protocol):
+    """Nextdoor: public city, neighborhood, local-recommendation and business-page reads; the
+    neighborhood feed, posts and messages through the caller's own sign-in.
+    """
+
+    async def findCity(self, args: Prv_nextdoor_nextdoorFindCityArgs_In, /) -> Prv_nextdoor_nextdoorCityRef_Out:
+        """Resolve a US city name ('Austin, TX') to its Nextdoor city slug and confirm the city
+        page exists.
+        """
+
+    async def getCity(self, args: Prv_nextdoor_nextdoorGetCityArgs_In, /) -> Prv_nextdoor_nextdoorCity_Out:
+        """Read Nextdoor's public city page: stats, FAQs, neighborhoods, business directories and
+        neighbor-favorite businesses.
+        """
+
 class Prv_nfa_futures_org(Protocol):
     """NFA's own BASIC registry — search a firm or individual by name, or look one up by NFA
     ID, for its current membership status, registration types and whether it carries
@@ -182358,6 +182425,7 @@ class BowmarkProviders(Protocol):
     newsmax: Prv_newsmax
     newsweek: Prv_newsweek
     newyorkpost: Prv_newyorkpost
+    nextdoor: Prv_nextdoor
     nfa_futures_org: Prv_nfa_futures_org
     nfl: Prv_nfl
     nhc: Prv_nhc

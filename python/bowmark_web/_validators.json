@@ -1,5 +1,5 @@
 {
-  "version": "2f4e8474aacd9abbe1eb5b95e18f247a1253226a074c2081ffabd3ca39322bd0",
+  "version": "8cee8911d990ed7236aefdde1be059c5ba520eb15ac9d4a67250fdc0e1bf4d3e",
   "units": {
     "address_validation": {
       "defs": {
@@ -163458,6 +163458,60 @@
         "getCrossword": "45396669fc1d775b",
         "getArticleComments": "38e7b78cb07fee09",
         "getHoroscope": "ce7e919c4c9f1e37"
+      }
+    },
+    "providers.nextdoor": {
+      "defs": {
+        "nextdoorFindCityArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "nextdoorGetCityArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "findCity": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "nextdoorFindCityArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getCity": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "nextdoorGetCityArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "findCity": "304c4b64b0315a9d",
+        "getCity": "91508b309692d485"
       }
     },
     "providers.nfa_futures_org": {
