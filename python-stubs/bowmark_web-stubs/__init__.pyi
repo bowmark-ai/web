@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7fc50fe6e7d67cb785e7ce74e174b09ef5474f208ef1093fe6d2b4fa8468465f
-# 104 capabilities, 1227 providers, 7697 typed functions, 20 refused.
+# Manifest version: 7a7d535b6130a784602746389e279f98e12176c78bd3f43644bbed2bd46d844a
+# 104 capabilities, 1227 providers, 7698 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -6993,6 +6993,18 @@ class Prv_airbnb_AirbnbTripDetail_Out(TypedDict):
     imageUrl: str | None
     url: str | None
     partial: Literal[True]
+
+class Prv_airbnb_AirbnbProfile_Out(TypedDict):
+    id: str
+    url: str
+    name: str | None
+    about: str | None
+    location: str | None
+    languages: str | None
+    isIdentityVerified: bool
+    verifications: list[str]
+    memberForYears: float | None
+    profilePhotoUrl: str | None
 
 class Prv_airbnb_listWishlists_args_In(TypedDict):
     limit: NotRequired[float]
@@ -126216,6 +126228,14 @@ class Prv_airbnb(Protocol):
         sign in.
         """
 
+    async def getProfile(self, opts: ConnectionOption | None = None, /) -> Prv_airbnb_AirbnbProfile_Out:
+        """SIGNED IN — the caller's own Airbnb profile (the page airbnb.com/users/show lands on):
+        id, name, about text, location, languages, identity-verified flag and what is verified,
+        years as a member and photo. Runs through the caller's own Chrome when Bowmark Buddy is
+        attached, otherwise from a saved Airbnb sign-in; with neither, the run pauses for the
+        caller to sign in.
+        """
+
     async def listWishlists(self, args: Prv_airbnb_listWishlists_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_airbnb_AirbnbWishlists_Out:
         """SIGNED IN — the caller's own Airbnb wishlists from airbnb.com/wishlists: id, name,
         private flag, how many stays, experiences and places each holds, its date range, cover
@@ -165249,17 +165269,19 @@ class Prv_reddit(Protocol):
         posts — a quiet query can return fewer than `limit`, or none. `limit` is per page (max
         100). COST: with `detail: "full"` (the default) each result costs reddit ONE extra
         request (50 results is about 50 requests, so several large searches in one script can
-        exhaust reddit's per-address limit); a result reddit refuses is left out and named in
-        `warnings`; when reddit refuses EVERY one, the call answers brief instead (`detail` says
-        which you got, and the first warning says why). `detail: "brief"` costs one request per
-        7 results instead — it returns each post as the search page shows it (`RedditPostBrief`:
-        id, title, author, subreddit, permalink, score, comment count, age, nsfw, spoiler,
-        thumbnail and the matched snippet; NO self-text, link, upvote ratio or flair) — so use
-        brief to scan many results or run several searches, then `getPost` the few worth
-        reading. Pass `nextCursor` back as `after`, unchanged, for the next page (it is opaque:
-        reddit pages search 7 posts at a time and the cursor says where in one of its pages this
-        call stopped). Every post's `id` is exactly what `getPost` takes. No match returns an
-        empty `posts` array; a community that does not exist throws.
+        exhaust reddit's per-address limit); when reddit refuses a post's record the post is
+        read off its own thread page instead (a warning names the few fields that page lacks); a
+        result reddit refuses both ways is left out and named in `warnings`; when reddit refuses
+        EVERY one both ways, the call answers brief instead (`detail` says which you got, and
+        the first warning says why). `detail: "brief"` costs one request per 7 results instead —
+        it returns each post as the search page shows it (`RedditPostBrief`: id, title, author,
+        subreddit, permalink, score, comment count, age, nsfw, spoiler, thumbnail and the
+        matched snippet; NO self-text, link, upvote ratio or flair) — so use brief to scan many
+        results or run several searches, then `getPost` the few worth reading. Pass `nextCursor`
+        back as `after`, unchanged, for the next page (it is opaque: reddit pages search 7 posts
+        at a time and the cursor says where in one of its pages this call stopped). Every post's
+        `id` is exactly what `getPost` takes. No match returns an empty `posts` array; a
+        community that does not exist throws.
         """
 
     async def getPost(self, post: str | Prv_reddit_getPost_post_u1_In, /) -> Prv_reddit_RedditThread_Out:
