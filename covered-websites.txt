@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 169,677 sites, generated 2026-12-20.
+# Every website Bowmark covers: 169,681 sites, generated 2026-12-20.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -46844,6 +46844,7 @@ aliyanpharma.com	Aliyan Pharmaceuticals	6
 alizoni.com	Alizoni E-commerce	6
 alizuhome.myshopify.com	ALIZU FABRICA DE VIDRIO SOPLADO	10
 alizz-professional.myshopify.com	Alizz col	10
+aljaira.com	aljaira.com	14
 aljam3.com	aljam3.com	7
 aljassimstore.com	Jassam Photography Materials	6
 aljayyidgalleria.com	Al Jayyid	22
@@ -49535,6 +49536,7 @@ appwill.co	Apps for Sale	6
 appwrite.io	appwrite.io	1
 appyacres.myshopify.com	AppyAcres	10
 appytoys.com.mt	APPYTOYS	22
+appytoys.it	appytoys.it	14
 apqcw0-rq.myshopify.com	Blash Boom 💥	10
 apqi0v-rd.myshopify.com	Lets Pray Here Together	10
 apqs.com	Apqs	4
@@ -52497,7 +52499,7 @@ axx1ay-gb.myshopify.com	AFFINITY	10
 ay-el-ay-en.myshopify.com	ay el ay en	10
 ay7aaga.com	Ay7aaga	4
 aya.africa	AYA Africa	6
-ayabijoux.fr	AYA BIJOUX	22
+ayabijoux.fr	AYA BIJOUX	8
 ayaco.net	ayaco.net	10
 ayadicmedical.com	Ayadic Medical	6
 ayamstore.myshopify.com	AYAM Market	10
@@ -56184,7 +56186,7 @@ biggleswadedistrictscouts.org.uk	Biggleswade District Scouts	6
 biggmans.com	Biggmans	22
 biggreenegg.com	Big Green Egg	24
 biggy-butik.myshopify.com	Biggy Butik	8
-bighammerwines.com	BigHammerWines.com	8
+bighammerwines.com	BigHammerWines.com	22
 bigheadstores.com	Big Head Peru	22
 bighello.in	Big Hello	22
 bighopshop.myshopify.com	Big Hop	10
@@ -67497,7 +67499,7 @@ coolbaby-rtl.myshopify.com	coolbaby-rtl	10
 coolbaby-tools.myshopify.com	coolbaby-tools	10
 coolbaits-lure-co.myshopify.com	COOLBAITS LURE COMPANY	10
 coolboard.co.uk	CoolBoard	6
-coolbrands.pe	CoolBrandsPeru	22
+coolbrands.pe	CoolBrandsPeru	8
 coolcarairconditioning.com.au	Cool Car Air Conditioning	6
 coolcrafting.co.uk	CoolCrafting	6
 cooldesign-ninja.myshopify.com	Cool Design Ninja	10
@@ -69921,7 +69923,7 @@ cynthiarowley.com	Cynthia Rowley	24
 cynthiasfinefabrics.myshopify.com	Cynthia's Fine Fabrics	10
 cynthiassouthernluxuries.myshopify.com	CynthiasSouthernLuxuries	10
 cyowapparel.myshopify.com	cyowapparel	10
-cypherwatches.com	CYPHER WATCH COMPANY	24
+cypherwatches.com	CYPHER WATCH COMPANY	8
 cypq.myshopify.com	David P. Weikart Center for Youth Program Quality	10
 cypress-online.myshopify.com	Cypress Online	10
 cypress-springs-gift-shop.myshopify.com	Cypress Springs Gift Shop	10
@@ -79280,7 +79282,7 @@ europeanfoodexpress.com	European Food Express	6
 europeangrocerystore.com.au	European Grocery Store	6
 europeanperfumes.com	europeanperfumes.com	9
 europeansecret.ca	European Secret	6
-europeansports.com	European Sports	24
+europeansports.com	European Sports	8
 europeantextiles.ca	European Textiles	6
 europeanvintageemporium.com	European Vintage Emporium	6
 europeart.es	Europeart	4
@@ -84051,7 +84053,7 @@ framo-ai.myshopify.com	Framo AI	8
 framora.com.mx	Framora	4
 framsport.no	Framsport	22
 franandcojewelry.com	Fran & Co. Jewelry Inc.	22
-franbyfr.com.br	Fran by Franciny Ehlke	22
+franbyfr.com.br	Fran by Franciny Ehlke	9
 franca-4077.myshopify.com	FRANCA	10
 francaboutwine.com	Franc About Wine	6
 france-aspiration.com	France Aspiration	6
@@ -87536,7 +87538,7 @@ globallegalinsights.com	Globallegalinsights	4
 globallinenhome.myshopify.com	Global Linen Home	10
 globalmedia.mx	globalmedia.mx	13
 globalmedicalsolutions.myshopify.com	GMS Australia Pty Ltd	10
-globalmedship.com	Global Medship	9
+globalmedship.com	Global Medship	22
 globalmedsonlineinc.com	Global Meds Inc	6
 globalmedsystems.com	Global Med Systems	6
 globaloffers.net	Globaloffers	4
@@ -87698,6 +87700,7 @@ glucora-lab.com	GLUCORA	22
 glucosegoddess.com	Glucose Goddess	22
 glueckschecker-k-ds.myshopify.com	GlücksCHECKER K!DS	10
 gluecksnagelausobefranken.myshopify.com	Glücksnagel	10
+gluesticksuk.com	gluesticksuk.com	10
 gluestore.com.au	Glue Store	22
 gluta.pk	Gluta One	6
 glutenfreepalace.com	GlutenFreePalace	22
@@ -106722,7 +106725,7 @@ levitate-brand.myshopify.com	Levitate Brand	8
 levitate-hanger.myshopify.com	Levitate Hanger	10
 levitation.fm	LEVITATION	24
 leviticusjewelry.myshopify.com	Leviticus Jewelry	10
-levlup.com	LevlUp	22
+levlup.com	LevlUp	8
 levoav.myshopify.com	Levo Audio Visual LLC	10
 levoilestores.com	Le Voile	22
 levoite.com	levoite	8
@@ -119021,7 +119024,6 @@ nailsfrs.fr	Nails frs	22
 nailshine-beauty-bar.myshopify.com	NAILSHINE	10
 nailsinc.com	Nails Inc London	22
 nailsrus.ca	Nails R Us Beauty Supply Ltd.	24
-nailsup.ro	nailsup.ro	17
 nailsuppliesmumbai.in	Nail Supplies Mumbai	6
 nailuxe.de	nailuxe.de	14
 nailycious.co.ke	Nailycious Nail and Beauty Supplies Kenya	6
@@ -125090,6 +125092,7 @@ outdoor-power-2.myshopify.com	Outdoor Power Equipment Store	8
 outdoor-swimmer-shop.myshopify.com	Outdoor Swimmer Shop	10
 outdooradventure.mx	MAX USA	22
 outdoorclocks.co.uk	Outdoor Clocks	6
+outdoorclothing.co.uk	outdoorclothing.co.uk	14
 outdoordogsupply.com	Outdoor Dog Supply	8
 outdooredge.com	outdooredge.com	14
 outdoorelegance.com.au	Outdoor Elegance	22
@@ -126755,7 +126758,7 @@ pauline-farace-beauty.myshopify.com	Pauline Farace Beauty	10
 paulinecawley.com	Pauline Cawley Skin Clinic	6
 paulis-miamommy-com.myshopify.com	Tres de Corazones by Paulis	10
 pauljamesgallery.com	Paul James Gallery	6
-paulkenzie.com	Paul Kenzie	9
+paulkenzie.com	Paul Kenzie	22
 paulmann.com	paulmann.com	1
 paulmartstore.myshopify.com	Paulmartstore	10
 paulmiandharsh.com	paulmiandharsh	8
@@ -130833,7 +130836,7 @@ primemeters.com	Primemeters	4
 primenaturals.store	primenaturals.store	1
 primenewsbasel.myshopify.com	Onlineshop CKM	10
 primepeptides.co	Primepeptides	4
-primepointstore.com	Prime Point Store	8
+primepointstore.com	Prime Point Store	22
 primepoolmarket.com	Prime Pool Market	6
 primeprometics.com	PrimePrometics™	22
 primera-north.myshopify.com	Total Solutions Inc.	10
@@ -161718,7 +161721,7 @@ vbcia.myshopify.com	Virginia Beef Cattle Improvement Association	10
 vbcracing.myshopify.com	VBC Racing	10
 vbd1py-im.myshopify.com	Foothills Coffee	10
 vbeltsupply.com	VBeltSupply.com	22
-vbindustrialsupply.com	VB Industrial Supply	22
+vbindustrialsupply.com	VB Industrial Supply	8
 vbl-store.myshopify.com	VENICEBALL SHOP	10
 vbngtv.com	Vbngtv	4
 vbt-travel-store.myshopify.com	VBT Travel Store	10
@@ -162540,7 +162543,7 @@ videoreel.myshopify.com	videoreel	8
 videos-stories-on-products-pages.myshopify.com	My Stories	8
 videotel-digital.myshopify.com	Videotel Digital	10
 videtuning.com	Videtuning	4
-vidiyo.com	vidiyo.com	121
+vidiyo.com	vidiyo.com	28
 vidrate.com	Vidrate™	22
 viduthalai.in	Viduthalai	4
 viebelle-online.myshopify.com	VieBelle	10
@@ -169302,6 +169305,7 @@ zilpahtart.com.au	Zilpah Tart	6
 zimadental.com	ZIMA DENTAL US	22
 zimairdisplays.myshopify.com	ZimairDisplays	10
 zimaspace.com	zimaspace.com	14
+zimasya.com	zimasya.com	14
 zimbi.co.za	Zimbi	6
 zimco.ca	Zimco	4
 zimgi.com	Zimgi Cosmetics	6

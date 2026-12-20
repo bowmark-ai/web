@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 169,677 sites, generated 2026-12-20.
+# Every website Bowmark covers and the functions it has: 169,681 sites, generated 2026-12-20.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -5484,7 +5484,6 @@
 = f752506d getCachedCurrency#36bfe66c getCanton#89f15aad getDistrito#9e809cfe getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCantons#e4d0420a listCategories#5966bae8 listCategoryProducts#f692c99c listDistritos#42a49de7 listPickupLocations#c8bb71b4 read#3b44fe7d resolveUrl#2ae161e6 searchProducts#5ac04471
 = f7554552 docs.get#ae79fe54 docs.search#1463ada6 setup.connect#daea6ffc
 = f7572501 listBlog#145df05a listBlogCategories#99bb3296 listBlogCategory#fcaef562 listBlogPost#fcaef562 listBlogPosts#f7fe222f listHcInnerCategories#f7fe222f listHcInnerCategory#fcaef562 listHelpCenterCategories#f7fe222f listHelpCenterCategory#fcaef562 listHelpCenterPage#fcaef562 listHelpCenterPages#f7fe222f listHelpCenterPost#fcaef562 listHelpCenterPosts#82a7d28b listI18NLocale#fcaef562 listI18NLocales#783f0342 listStaticPage#fcaef562 listStaticPages#82a7d28b listUploadFile#fcaef562 listUploadFiles#783f0342 listUploadFolder#fcaef562 listUploadFolders#783f0342 read#9c0e657c
-= f75c7fa5 createCart#50771620 getAmRmaPolicy#36bfe66c getAmRmaReturnById#7cf4a350 getAmRmaReturnInstruction#16c48295 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#f845b33a getStoreInfo#36bfe66c listAmStoreLocatorAttributesToFilter#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c read#4a726779 resolveUrl#2ae161e6 searchAmFaqCategories#b7381e3a searchAmFaqQuestions#0e0e35e1 searchAmStoreLocations#2d7fd0df searchProducts#5ac04471
 = f764a040 find_similar_cars#87bbb384 get_car_detail#07ae151c get_price_stats#0165289c search_articles#6bef2e9f search_cars#7bcbff05 search_cars_by_description#8ea90122
 = f7661a61 add-contact-person#fecef476 add-project-services#9dafebd9 add-sale-services#a72e3ed3 advance-workflow#dffd8c56 convert-sale-to-project#06fbf74e create-crm-relation#f5f0b615 create-draft-invoices#aecfcada create-project#ebbe7ad1 create-sale#a9441639 create-sale-service-group#d147dff7 create-timeline-note#03f0601b create-workflow#5b0a871c delete-hour#c52d7b04 delete-sale-service#d6e6d71e delete-sale-service-group#546ffc67 get-draft-invoice-run#ef5c2b68 get-hour-registrations#5f920901 get-mileage-registrations#f543d048 get-project#b8763fed identify-current-employee#a6449078 list-crm-relations#b0701401 list-default-workflows#fc4ff621 list-employees-for-registration#5abf5ec3 list-invoices#f88dfd7e list-open-workflows#2a2c892b list-planning-capacity#a00ec06c list-planning-tasks#9701a65c list-projects#a42db5f3 list-sales#9e6aad4a list-timeline-messages#240aee1e list-weeks-to-review#6bcc202b register-hour-time-aware#4ad0ec78 register-hour-time-unaware#3d825862 register-mileage#50f292f9 review-hours-week#f64bc882 search-bookable-hour-type#e20ce4f9 search-crm-options#ff45d24b search-default-services#4f394e09 search-documents#813f09a5 search-entity-information#c3801a67 search-hour-type-catalog#0d4d424e search-payment-terms#a6449078 search-project-service-for-registration#fd16ad55 search-registration-project#98a17dd7 search-sale-services#455384e2 search-sales-options#48e5bf42 transfer-workflow#6d3fe685 update-contact-person#5b3e7b67 update-crm-relation#1c6ab96f update-hour#2df30319 update-mileage#bd54c39a update-project#b7d79a25 update-project-service#2fa81f68 update-sale#46bfb533 update-sale-service#bc080e6f update-sale-service-group#d1e8c2fa
 = f772d5b1 getCachedCurrency#36bfe66c getDefaultIpData#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmbrandlist#6ccd37ee listAmbrandslider#8d121501 listCategories#36bfe66c listCategoryProducts#f692c99c listPromoProducts#dc97b874 listXsearchBestsellerProducts#36bfe66c read#69d19e12 resolveUrl#2ae161e6 searchAmFaqCategories#b7381e3a searchAmFaqQuestions#0e0e35e1 searchProducts#5ac04471 searchXsearchBlogs#c699f635 searchXsearchBrands#d4a10546 searchXsearchCategories#c9aa9f91 searchXsearchFaqs#275cad62 searchXsearchLandings#c699f635 searchXsearchPages#441eaad3 searchXsearchPopularSearches#668b4e49 searchXsearchProducts#38143454
@@ -52514,6 +52513,7 @@ aliyanpharma.com	bb34c1bd
 alizoni.com	bb34c1bd
 alizuhome.myshopify.com	a9af6443
 alizz-professional.myshopify.com	a9af6443
+aljaira.com	da39a3ee
 aljam3.com	8891ba18
 aljassimstore.com	bb34c1bd
 aljayyidgalleria.com	bbc58b40
@@ -55205,6 +55205,7 @@ appwill.co	bb34c1bd
 appwrite.io	dcd0e9ad
 appyacres.myshopify.com	a9af6443
 appytoys.com.mt	bbc58b40
+appytoys.it	da39a3ee
 apqcw0-rq.myshopify.com	a9af6443
 apqi0v-rd.myshopify.com	a9af6443
 apqs.com	05a9bb9e
@@ -58167,7 +58168,7 @@ axx1ay-gb.myshopify.com	a9af6443
 ay-el-ay-en.myshopify.com	a9af6443
 ay7aaga.com	05a9bb9e
 aya.africa	bb34c1bd
-ayabijoux.fr	be33a561
+ayabijoux.fr	61e64875
 ayaco.net	a9af6443
 ayadicmedical.com	bb34c1bd
 ayamstore.myshopify.com	a9af6443
@@ -73167,7 +73168,7 @@ coolbaby-rtl.myshopify.com	a9af6443
 coolbaby-tools.myshopify.com	a9af6443
 coolbaits-lure-co.myshopify.com	a9af6443
 coolboard.co.uk	bb34c1bd
-coolbrands.pe	be33a561
+coolbrands.pe	61e64875
 coolcarairconditioning.com.au	bb34c1bd
 coolcrafting.co.uk	bb34c1bd
 cooldesign-ninja.myshopify.com	a9af6443
@@ -75591,7 +75592,7 @@ cynthiarowley.com	a8234137
 cynthiasfinefabrics.myshopify.com	a9af6443
 cynthiassouthernluxuries.myshopify.com	a9af6443
 cyowapparel.myshopify.com	a9af6443
-cypherwatches.com	0a360850
+cypherwatches.com	61e64875
 cypq.myshopify.com	a9af6443
 cypress-online.myshopify.com	a9af6443
 cypress-springs-gift-shop.myshopify.com	a9af6443
@@ -84950,7 +84951,7 @@ europeanfoodexpress.com	bb34c1bd
 europeangrocerystore.com.au	bb34c1bd
 europeanperfumes.com	af66d00b
 europeansecret.ca	bb34c1bd
-europeansports.com	0a360850
+europeansports.com	61e64875
 europeantextiles.ca	bb34c1bd
 europeanvintageemporium.com	bb34c1bd
 europeart.es	05a9bb9e
@@ -93368,6 +93369,7 @@ glucora-lab.com	bbc58b40
 glucosegoddess.com	bbc58b40
 glueckschecker-k-ds.myshopify.com	a9af6443
 gluecksnagelausobefranken.myshopify.com	a9af6443
+gluesticksuk.com	da39a3ee
 gluestore.com.au	bbc58b40
 gluta.pk	bb34c1bd
 glutenfreepalace.com	bbc58b40
@@ -112392,7 +112394,7 @@ levitate-brand.myshopify.com	61e64875
 levitate-hanger.myshopify.com	a9af6443
 levitation.fm	a8234137
 leviticusjewelry.myshopify.com	a9af6443
-levlup.com	be33a561
+levlup.com	61e64875
 levoav.myshopify.com	a9af6443
 levoilestores.com	bbc58b40
 levoite.com	61e64875
@@ -124691,7 +124693,6 @@ nailsfrs.fr	bbc58b40
 nailshine-beauty-bar.myshopify.com	a9af6443
 nailsinc.com	bbc58b40
 nailsrus.ca	a8234137
-nailsup.ro	f75c7fa5
 nailsuppliesmumbai.in	bb34c1bd
 nailuxe.de	97e5c747
 nailycious.co.ke	bb34c1bd
@@ -130760,6 +130761,7 @@ outdoor-power-2.myshopify.com	61e64875
 outdoor-swimmer-shop.myshopify.com	a9af6443
 outdooradventure.mx	bbc58b40
 outdoorclocks.co.uk	bb34c1bd
+outdoorclothing.co.uk	da39a3ee
 outdoordogsupply.com	61e64875
 outdooredge.com	97e5c747
 outdoorelegance.com.au	bbc58b40
@@ -167388,7 +167390,7 @@ vbcia.myshopify.com	a9af6443
 vbcracing.myshopify.com	a9af6443
 vbd1py-im.myshopify.com	a9af6443
 vbeltsupply.com	bbc58b40
-vbindustrialsupply.com	be33a561
+vbindustrialsupply.com	61e64875
 vbl-store.myshopify.com	a9af6443
 vbngtv.com	05a9bb9e
 vbt-travel-store.myshopify.com	a9af6443
@@ -174972,6 +174974,7 @@ zilpahtart.com.au	bb34c1bd
 zimadental.com	bbc58b40
 zimairdisplays.myshopify.com	a9af6443
 zimaspace.com	97e5c747
+zimasya.com	da39a3ee
 zimbi.co.za	bb34c1bd
 zimco.ca	05a9bb9e
 zimgi.com	bb34c1bd
