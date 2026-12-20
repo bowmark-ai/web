@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: a7c9f2fe20b7a0a3ef14c7e8c96ebbd5847885654e1c1031525af285f65de2b7
-// 7667 checked, 20 unchecked.
+// Manifest version: 738b342f9c56a4d493496f73bde062a4f7a3d3fed2dec029a0a2a49f87032642
+// 7671 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "a7c9f2fe20b7a0a3ef14c7e8c96ebbd5847885654e1c1031525af285f65de2b7",
+  "version": "738b342f9c56a4d493496f73bde062a4f7a3d3fed2dec029a0a2a49f87032642",
   "units": {
     "address_validation": {
       "defs": {
@@ -63912,6 +63912,238 @@ export const VALIDATORS: ValidatorTable = {
         "searchDatasets": "bdaf4fafa7f5e203",
         "getDataset": "177f267f5481b736",
         "queryDataset": "808d1e6311c8235d"
+      }
+    },
+    "providers.data_wa_gov": {
+      "defs": {
+        "NewLiquorApplicationsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "sincePosted",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "tradeNameContains",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "WaGetDatasetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "datasetId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "WaQueryDatasetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "datasetId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "select",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "where",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "group",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "q",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "order",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "filters",
+              "schema": {
+                "k": "record",
+                "value": {
+                  "k": "union",
+                  "of": [
+                    {
+                      "k": "string"
+                    },
+                    {
+                      "k": "number"
+                    }
+                  ]
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "WaSearchDatasetsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchDatasets": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "WaSearchDatasetsArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getDataset": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "WaGetDatasetArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "queryDataset": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "WaQueryDatasetArgs"
+            },
+            "optional": false
+          }
+        ],
+        "newLiquorApplications": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "NewLiquorApplicationsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchDatasets": "6c47c6839aef58e2",
+        "getDataset": "cd9389e5e6c8e255",
+        "queryDataset": "ed4b862ef708e5ac",
+        "newLiquorApplications": "35f59c91483bdade"
       }
     },
     "providers.datalix": {

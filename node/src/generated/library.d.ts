@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: a7c9f2fe20b7a0a3ef14c7e8c96ebbd5847885654e1c1031525af285f65de2b7
-// 104 capabilities, 1221 providers, 7695 typed functions, 20 refused.
+// Manifest version: 738b342f9c56a4d493496f73bde062a4f7a3d3fed2dec029a0a2a49f87032642
+// 104 capabilities, 1222 providers, 7699 typed functions, 20 refused.
 // 154,717 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 31,532 sites under bowmark.sites, 424,868 functions, sharing 6,221 interface(s).
 //
@@ -47390,6 +47390,162 @@ interface ListCoverage {
      * parsed into rows.
      */
     queryDataset(args: QueryDatasetArgs): Promise<data_pa_govQueryResult>;
+  }
+}
+
+declare namespace BowmarkProvider_data_wa_gov {
+  // ── Washington State open data portal (data.wa.gov) — the unit's own declarations, verbatim ──
+interface data_wa_govDataset {
+  id: string; // the id getDataset and queryDataset take
+  name: string;
+  description: string | null;
+  category: string | null;
+  attribution: string | null;
+  updatedAt: string | null;
+  dataUpdatedAt: string | null;
+  columnNames: string[]; // SoQL field names of the table's columns
+  url: string;
+}
+
+interface data_wa_govSearchResult {
+  total: number | null;
+  datasets: data_wa_govDataset[];
+  coverage: ListCoverage; // how much of the catalog's matches this page is; pass `coverage.nextCursor` back as `after` for the next page (null at the end)
+}
+
+interface data_wa_govColumn {
+  fieldName: string; // the name SoQL $select/$where/$order take
+  label: string | null;
+  type: string | null;
+  description: string | null;
+}
+
+interface data_wa_govDatasetDetail {
+  id: string;
+  name: string;
+  description: string | null;
+  category: string | null;
+  license: string | null;
+  attribution: string | null;
+  tags: string[];
+  createdAt: string | null;
+  dataUpdatedAt: string | null;
+  columns: data_wa_govColumn[];
+  url: string;
+}
+
+interface data_wa_govQueryResult {
+  datasetId: string;
+  rows: Record<string, unknown>[]; // keys are column fieldNames (or $select aliases); every value is a string
+  soql: Record<string, string>; // the SoQL clauses that ran
+  coverage: ListCoverage; // whether the query has more rows past `limit`: `limit` with `nextCursor` (pass it back as `after`, keep the same `order`) or `complete` with none. The table states no total, so `available` is null
+}
+
+interface WaSearchDatasetsArgs {
+  query: string; // words to search for, e.g. "liquor"
+  limit?: number; // default 10, max 50
+  offset?: number;
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged (wins over `offset`)
+}
+
+interface WaGetDatasetArgs {
+  datasetId: string; // four-by-four id like "vgcw-qfjm", or a dataset URL
+}
+
+interface WaQueryDatasetArgs {
+  datasetId: string; // four-by-four id like "vgcw-qfjm", or a dataset URL
+  select?: string; // SoQL $select, e.g. "tradename, dayphone"
+  where?: string; // SoQL $where
+  group?: string; // SoQL $group
+  q?: string; // SoQL $q, full-text search across the rows
+  order?: string; // SoQL $order, e.g. "la_posted_date DESC"
+  filters?: Record<string, string | number>; // exact-match filters on column fieldNames
+  limit?: number; // default 25, max 5000
+  offset?: number;
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged (wins over `offset`)
+}
+
+interface WaLcbApplicants {
+  entities: string[]; // legal entities named on the application
+  persons: string[]; // individuals named on the application, DOBs stripped
+}
+
+interface WaLcbApplication {
+  license: string | null;
+  ubi: string | null;
+  tradeName: string | null;
+  licensee: string | null;
+  phone: string | null;
+  streetAddress: string | null;
+  city: string | null;
+  state: string | null;
+  zip: string | null;
+  mailingAddress: string | null;
+  mailingCity: string | null;
+  mailingState: string | null;
+  mailingZip: string | null;
+  applicants: WaLcbApplicants;
+  applicationType: string | null;
+  appliedOn: string | null; // YYYYMMDD from the LCB feed
+  postedOn: string | null; // YYYYMMDD local-authority posted date
+}
+
+interface NewLiquorApplicationsArgs {
+  sincePosted?: string; // YYYYMMDD minimum la_posted_date, e.g. "20261201"
+  tradeNameContains?: string; // case-insensitive substring on tradename
+  limit?: number; // default 25, max 500
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged
+}
+
+interface WaLcbApplicationsResult {
+  applications: WaLcbApplication[];
+  datasetId: string;
+  soql: Record<string, string>;
+  coverage: ListCoverage; // more applications past `limit`: pass `coverage.nextCursor` back as `after` with the same filters
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * Search Washington State's open-data portal, query datasets with SoQL, and read new liquor
+   * license applications with phones and owner names.
+   */
+  interface Unit {
+    /**
+     * Start here: searchDatasets({ query: "liquor" }) searches the Washington State open-data
+     * portal (data.wa.gov) catalog by keyword; returns each dataset's id (for getDataset and
+     * queryDataset), name, description, category, column names and last-update dates, plus the
+     * total match count.
+     */
+    searchDatasets(args: string | WaSearchDatasetsArgs): Promise<data_wa_govSearchResult>;
+
+    /**
+     * Read one data.wa.gov dataset's metadata by id (or its dataset URL): name, description,
+     * category, license, tags, update dates, and every column's SoQL field name, type and
+     * description.
+     */
+    getDataset(args: string | WaGetDatasetArgs): Promise<data_wa_govDatasetDetail>;
+
+    /**
+     * Read rows from one data.wa.gov dataset by id with SoQL: $select, $where, $group, $order, $q
+     * full-text, limit/offset, or exact-match filters; the same data as /resource/<id>.json,
+     * parsed into rows.
+     */
+    queryDataset(args: WaQueryDatasetArgs): Promise<data_wa_govQueryResult>;
+
+    /**
+     * Lists new Washington liquor license applications from the LCB local-authority letter feed
+     * (vgcw-qfjm): trade name, premises address, day phone, legal licensee and applicants with
+     * dates of birth stripped from person names.
+     */
+    newLiquorApplications(args: NewLiquorApplicationsArgs): Promise<WaLcbApplicationsResult>;
   }
 }
 
@@ -1095589,6 +1095745,7 @@ interface BowmarkProviders {
   data_medicaid: BowmarkProvider_data_medicaid.Unit;
   data_ny_gov: BowmarkProvider_data_ny_gov.Unit;
   data_pa_gov: BowmarkProvider_data_pa_gov.Unit;
+  data_wa_gov: BowmarkProvider_data_wa_gov.Unit;
   datalix: BowmarkProvider_datalix.Unit;
   datareportal: BowmarkProvider_datareportal.Unit;
   dati_lombardia: BowmarkProvider_dati_lombardia.Unit;

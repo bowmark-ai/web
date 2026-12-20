@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a7c9f2fe20b7a0a3ef14c7e8c96ebbd5847885654e1c1031525af285f65de2b7
-# 104 capabilities, 1221 providers, 7667 typed functions, 20 refused.
+# Manifest version: 738b342f9c56a4d493496f73bde062a4f7a3d3fed2dec029a0a2a49f87032642
+# 104 capabilities, 1222 providers, 7671 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -30501,6 +30501,111 @@ class Prv_data_pa_gov_data_pa_govQueryResult_Out(TypedDict):
     rows: list[Mapping[str, Any]]
     soql: Mapping[str, str]
     coverage: Prv_data_pa_gov_ListCoverage_Out
+
+class Prv_data_wa_gov_WaSearchDatasetsArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_data_wa_gov_data_wa_govSearchResult_Out(TypedDict):
+    total: float | None
+    datasets: list[Prv_data_wa_gov_data_wa_govDataset_Out]
+    coverage: Prv_data_wa_gov_ListCoverage_Out
+
+class Prv_data_wa_gov_data_wa_govDataset_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    category: str | None
+    attribution: str | None
+    updatedAt: str | None
+    dataUpdatedAt: str | None
+    columnNames: list[str]
+    url: str
+
+class Prv_data_wa_gov_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_data_wa_gov_WaGetDatasetArgs_In(TypedDict):
+    datasetId: str
+
+class Prv_data_wa_gov_data_wa_govDatasetDetail_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    category: str | None
+    license: str | None
+    attribution: str | None
+    tags: list[str]
+    createdAt: str | None
+    dataUpdatedAt: str | None
+    columns: list[Prv_data_wa_gov_data_wa_govColumn_Out]
+    url: str
+
+class Prv_data_wa_gov_data_wa_govColumn_Out(TypedDict):
+    fieldName: str
+    label: str | None
+    type: str | None
+    description: str | None
+
+class Prv_data_wa_gov_WaQueryDatasetArgs_In(TypedDict):
+    datasetId: str
+    select: NotRequired[str]
+    where: NotRequired[str]
+    group: NotRequired[str]
+    q: NotRequired[str]
+    order: NotRequired[str]
+    filters: NotRequired[Mapping[str, str | float]]
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_data_wa_gov_data_wa_govQueryResult_Out(TypedDict):
+    datasetId: str
+    rows: list[Mapping[str, Any]]
+    soql: Mapping[str, str]
+    coverage: Prv_data_wa_gov_ListCoverage_Out
+
+class Prv_data_wa_gov_NewLiquorApplicationsArgs_In(TypedDict):
+    sincePosted: NotRequired[str]
+    tradeNameContains: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_data_wa_gov_WaLcbApplicationsResult_Out(TypedDict):
+    applications: list[Prv_data_wa_gov_WaLcbApplication_Out]
+    datasetId: str
+    soql: Mapping[str, str]
+    coverage: Prv_data_wa_gov_ListCoverage_Out
+
+class Prv_data_wa_gov_WaLcbApplication_Out(TypedDict):
+    license: str | None
+    ubi: str | None
+    tradeName: str | None
+    licensee: str | None
+    phone: str | None
+    streetAddress: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    mailingAddress: str | None
+    mailingCity: str | None
+    mailingState: str | None
+    mailingZip: str | None
+    applicants: Prv_data_wa_gov_WaLcbApplicants_Out
+    applicationType: str | None
+    appliedOn: str | None
+    postedOn: str | None
+
+class Prv_data_wa_gov_WaLcbApplicants_Out(TypedDict):
+    entities: list[str]
+    persons: list[str]
 
 class Prv_datalix_datalixProduct_Out(TypedDict):
     slug: str
@@ -137320,6 +137425,36 @@ class Prv_data_pa_gov(Protocol):
         /resource/<id>.json, parsed into rows.
         """
 
+class Prv_data_wa_gov(Protocol):
+    """Search Washington State's open-data portal, query datasets with SoQL, and read new
+    liquor license applications with phones and owner names.
+    """
+
+    async def searchDatasets(self, args: str | Prv_data_wa_gov_WaSearchDatasetsArgs_In, /) -> Prv_data_wa_gov_data_wa_govSearchResult_Out:
+        """Start here: searchDatasets({ query: "liquor" }) searches the Washington State open-data
+        portal (data.wa.gov) catalog by keyword; returns each dataset's id (for getDataset and
+        queryDataset), name, description, category, column names and last-update dates, plus the
+        total match count.
+        """
+
+    async def getDataset(self, args: str | Prv_data_wa_gov_WaGetDatasetArgs_In, /) -> Prv_data_wa_gov_data_wa_govDatasetDetail_Out:
+        """Read one data.wa.gov dataset's metadata by id (or its dataset URL): name, description,
+        category, license, tags, update dates, and every column's SoQL field name, type and
+        description.
+        """
+
+    async def queryDataset(self, args: Prv_data_wa_gov_WaQueryDatasetArgs_In, /) -> Prv_data_wa_gov_data_wa_govQueryResult_Out:
+        """Read rows from one data.wa.gov dataset by id with SoQL: $select, $where, $group, $order,
+        $q full-text, limit/offset, or exact-match filters; the same data as
+        /resource/<id>.json, parsed into rows.
+        """
+
+    async def newLiquorApplications(self, args: Prv_data_wa_gov_NewLiquorApplicationsArgs_In, /) -> Prv_data_wa_gov_WaLcbApplicationsResult_Out:
+        """Lists new Washington liquor license applications from the LCB local-authority letter
+        feed (vgcw-qfjm): trade name, premises address, day phone, legal licensee and applicants
+        with dates of birth stripped from person names.
+        """
+
 class Prv_datalix(Protocol):
     """Datalix (German VPS / dedicated / web hosting): list its product lines and read each
     product's plans with price and specs.
@@ -181468,6 +181603,7 @@ class BowmarkProviders(Protocol):
     data_medicaid: Prv_data_medicaid
     data_ny_gov: Prv_data_ny_gov
     data_pa_gov: Prv_data_pa_gov
+    data_wa_gov: Prv_data_wa_gov
     datalix: Prv_datalix
     datareportal: Prv_datareportal
     dati_lombardia: Prv_dati_lombardia

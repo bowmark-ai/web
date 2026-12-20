@@ -31,6 +31,7 @@ const paid = text(input.sources?.paid) || "off";
 if (paid !== "off" && paid !== "last-resort") {
   throw new Error('input.sources.paid must be "off" or "last-resort"');
 }
+const linkedinEmployees = input.sources?.linkedin === true;
 const budgetUsd = typeof input.budget?.usd === "number" && input.budget.usd >= 0 ? input.budget.usd : null;
 const unknownBlocks = include.filter((b) => !BLOCKS.includes(b));
 const rowsIn = Array.isArray(input.rows) ? input.rows : null;
@@ -91,36 +92,87 @@ async function profile(row, known) {
     if (block === "people") {
       const name = basics.name ?? company;
       const li = bowmark.providers?.linkedin;
-      if (!name || !li) {
-        skippedBlocks.push({ block, reason: !name ? "no business name to search by" : "LinkedIn is not available" });
+      if (!name) {
+        skippedBlocks.push({ block, reason: "no business name to search by" });
         continue;
       }
       const t0 = Date.now();
       let people = [];
-      try {
-        const found = await li.searchCompanies(name);
-        const key = `linkedin|company:${name.toLowerCase()}`;
-        trace.push({ key, cached: false, ms: Date.now() - t0 });
-        const pageUrl = basics.linkedin ?? null;
-        const pick =
-          (pageUrl && found.results.find((c) => c.url && pageUrl.toLowerCase().includes(String(c.url).toLowerCase().replace(/^https?:\/\/(www\.)?/, "")))) ??
-          (found.results.length === 1 ? found.results[0] : null);
-        if (pick) {
-          const page = await li.listCompanyEmployees({
-            company: pick.id ?? pick.url,
-            keywords: "owner OR founder OR CEO OR president OR director",
-          });
-          trace.push({ key: `linkedin|employees:${pick.id ?? pick.url}`, cached: false, ms: Date.now() - t0 });
+      const skippedSources = {};
+      const personRow = (p) => ({
+        name: p.name,
+        title: p.headline ?? p.title ?? null,
+        linkedin: p.url ?? p.linkedin ?? null,
+        linkedinState: "unknown",
+      });
+      const ownerish = /\b(owner|founder|co-founder|ceo|chief executive|president|managing director|director)\b/i;
+      const mentionsBiz = (headline) => {
+        const h = headline ?? "";
+        const bits = name
+          .toLowerCase()
+          .replace(/[^a-z0-9& ]+/g, " ")
+          .split(/\s+/)
+          .filter((w) => w.length > 2 && !/^(inc|llc|ltd|co|the|and|group)$/.test(w));
+        return bits.length ? bits.some((w) => h.toLowerCase().includes(w)) : name.length > 2 && h.toLowerCase().includes(name.toLowerCase());
+      };
+
+      if (li?.searchPeople) {
+        try {
+          const query = `${name} founder OR CEO OR president`;
+          const page = await li.searchPeople({ query, limit: 8 });
+          trace.push({ key: `people|search:${name.toLowerCase()}`, cached: false, ms: Date.now() - t0 });
           for (const w of page.warnings ?? []) if (!warnings.includes(w)) warnings.push(w);
-          people = page.results.slice(0, 10).map((p) => ({ name: p.name, title: p.headline ?? null, linkedin: p.url ?? null }));
-        } else {
-          warnings.push(`No LinkedIn company page matched "${name}"${town ? ` near ${town}` : ""}.`);
+          const ranked = (page.results ?? [])
+            .filter((p) => p?.name && (ownerish.test(p.headline ?? "") || mentionsBiz(p.headline)))
+            .slice(0, 10);
+          people = ranked.map(personRow);
+        } catch (e) {
+          warnings.push(`Public people search failed: ${String(e?.message ?? e)}`);
         }
-      } catch (e) {
-        warnings.push(`People lookup failed: ${String(e?.message ?? e)}`);
       }
+
+      if (!people.length && linkedinEmployees && li?.searchCompanies && li?.listCompanyEmployees) {
+        try {
+          const found = await li.searchCompanies(name);
+          const key = `linkedin|company:${name.toLowerCase()}`;
+          trace.push({ key, cached: false, ms: Date.now() - t0 });
+          const pageUrl = basics.linkedin ?? null;
+          const pick =
+            (pageUrl &&
+              found.results.find(
+                (c) =>
+                  c.url &&
+                  pageUrl.toLowerCase().includes(String(c.url).toLowerCase().replace(/^https?:\/\/(www\.)?/, "")),
+              )) ??
+            (found.results.length === 1 ? found.results[0] : null);
+          if (pick) {
+            const page = await li.listCompanyEmployees({
+              company: pick.id ?? pick.url,
+              keywords: "owner OR founder OR CEO OR president OR director",
+            });
+            trace.push({ key: `linkedin|employees:${pick.id ?? pick.url}`, cached: false, ms: Date.now() - t0 });
+            for (const w of page.warnings ?? []) if (!warnings.includes(w)) warnings.push(w);
+            people = page.results.slice(0, 10).map((p) => ({ ...personRow(p), linkedinState: "active" }));
+          } else {
+            warnings.push(`No LinkedIn company page matched "${name}"${town ? ` near ${town}` : ""}.`);
+          }
+        } catch (e) {
+          warnings.push(`LinkedIn employee search failed: ${String(e?.message ?? e)}`);
+        }
+      } else if (!linkedinEmployees) {
+        skippedSources.linkedin =
+          "employee list needs sources.linkedin true and a saved LinkedIn login; used public people search instead";
+      }
+
+      if (!people.length && !skippedSources.linkedin) {
+        skippedSources.linkedin = li
+          ? "no people matched from public search; pass sources.linkedin true with a saved login for employee list"
+          : "LinkedIn is not available";
+      }
+
       spent += COST.people;
       out.people = people;
+      if (Object.keys(skippedSources).length) out.skipped = { ...(out.skipped ?? {}), sources: skippedSources };
       if (!people.length) missing.push("people");
       blocksRun.push(block);
     }
