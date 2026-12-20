@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 167,107 sites, generated 2026-12-20.
+# Every website Bowmark covers: 167,103 sites, generated 2026-12-20.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -48724,7 +48724,7 @@ anothercotton.com	anothercotton.com	16
 anotherdayapparel-3931.myshopify.com	AnotherDayApparel	10
 anotherseasonwaco.myshopify.com	Another Season Consignments	10
 anotherslegacy.dk	anotherslegacy	9
-anothersole.com	Anothersole.com	22
+anothersole.com	Anothersole.com	8
 anothertomorrow.co	Another Tomorrow	24
 anotherwrapper.com	anotherwrapper.com	4
 anoush-us.myshopify.com	Anoush	10
@@ -58580,7 +58580,7 @@ boutiquepartyhire.co.uk	Boutique Party Hire	6
 boutiqueperfecson.myshopify.com	Boutique Perfecson	10
 boutiquepollinis.myshopify.com	boutiquepollinis	10
 boutiqueramonet.myshopify.com	RA-MO-NET	10
-boutiqueretailer.com.au	Boutique Retailer	22
+boutiqueretailer.com.au	Boutique Retailer	8
 boutiquerugs.com	Boutique Rugs	22
 boutiquetourismecotenord.myshopify.com	La boutique Côte-Nord	10
 boutiquev-max.myshopify.com	Boutique V-MAX	10
@@ -59447,7 +59447,6 @@ brookfield-poultry.myshopify.com	Brookfield Poultry	8
 brookfieldhouse.com.au	Brookfield House	6
 brookfieldzoostore.myshopify.com	Brookfield Zoo	10
 brookhavencommerce.myshopify.com	Brookhaven Chamber of Commerce	10
-brookingsfurnitureco.com	brookingsfurnitureco.com	14
 brooklinen.com	Brooklinen	35
 brooklinhomehardware.ca	Brooklin Home Hardware	6
 brooklyn-animal-action.myshopify.com	Brooklyn Animal Action	10
@@ -68036,7 +68035,7 @@ crazy-seal.myshopify.com	Crazy Seal	10
 crazy-squirrel-game-store.myshopify.com	Crazy Squirrel Game Store	10
 crazy4bigcats.myshopify.com	crazy4bigcats	10
 crazy4diecasts.in	Crazy 4 Diecasts Buy Diecast Cars Online India – Hot Wheels, Tomica, MINI GT	6
-crazyaarons.com	Crazy Aaron's	24
+crazyaarons.com	Crazy Aaron's	8
 crazyarms.com	Crazy Arms	22
 crazycannabis.cc	Crazycannabis Online Dispensary Canada Buy Weed Online Mail Order Marijuana	6
 crazydealls.store	Crazy Deals	22
@@ -76072,6 +76071,7 @@ eglow.me	EGLOW	22
 egmcigar.myshopify.com	EGM Cigars	10
 egmcigars.com	EGM Cigars	22
 egmontseeds.co.nz	Egmont Seeds	22
+ego-digital.io	ego-digital.io	5
 ego-for-man.myshopify.com	Ego for man	10
 ego.ar	Ego	4
 egoeco.myshopify.com	EGOECO	10
@@ -90842,7 +90842,7 @@ heatheringtons.co.uk	Heatheringtons Home & Gifts	6
 heatherlydesign.com.au	Heatherly Design	6
 heatherwood.com	Heatherwood — Heritage Westminster	2
 heatholders.co.uk	Heat Holders	22
-heathotsauce.com	Heat	22
+heathotsauce.com	Heat	8
 heathrilesbbq.com	Heath Riles BBQ	22
 heatingandcateringparts.com	Heating and Catering Parts	6
 heatingworld-2.myshopify.com	HeatingWorld	10
@@ -99513,7 +99513,7 @@ juneandpoppy.myshopify.com	juneandpoppy	10
 juneauindependent.com	juneauindependent.com	10
 juneberrycollections.in	June Berry	22
 junebug-store-2.myshopify.com	Junebug Store	10
-junejoy.net	June Joy	22
+junejoy.net	June Joy	8
 junelab.myshopify.com	JuneLab	10
 junepeonybridal.co.uk	June Peony Bridal Couture Wedding Dress Holy Communion Dress Birmingham United K	6
 junes-pizza.myshopify.com	June's Pizza	10
@@ -102612,7 +102612,7 @@ kossonutrition.nl	Kosso Nutrition Kwaliteit = prioriteit	24
 kostazul.com	Kosta Azul Colombia	22
 kosterkeunen.com	Koster Keunen	6
 kosthafoods.com	KosthaFoods	6
-kostuempalast.de	Kostümpalast	22
+kostuempalast.de	Kostümpalast	8
 kosuron.myshopify.com	丸五産業株式会社	10
 kosyachts.myshopify.com	Kosyachts	10
 kotaronukaga.myshopify.com	kotaronukaga	10
@@ -105652,7 +105652,7 @@ librairie-garanciere.com	Librairie-garanciere	4
 libraltraders.com	Libral Traders	22
 libraria-artlibris.ro	libraria-artlibris.ro	1
 libraria-digitala.myshopify.com	Libraria digitala	10
-librarialuiandrei.de	Librăria lui Andrei	22
+librarialuiandrei.de	Librăria lui Andrei	8
 library-of-congress-shop.myshopify.com	Library of Congress Store	10
 librarycompany.org	Librarycompany	4
 libraryofalexandria.com	The Library of Alexandria	34
@@ -108631,7 +108631,6 @@ lwbart.myshopify.com	Love Without Borders for Refugees in Need	10
 lweonline.co.uk	Lighting Warehouse & Electrical	6
 lwgc-online-shop.myshopify.com	LWGC Online Shop	10
 lwjj.myshopify.com	ESQUELETO	10
-lwk-niedersachsen.de	lwk-niedersachsen.de	4
 lwnew.myshopify.com	Little West	10
 lwvwaef.myshopify.com	League of Women Voters of Washington Education Fund	10
 lwynneweber.com	Laurie Wynne Weber - Intuitive Healer and Contemporary Abstract Artist	6
@@ -123074,7 +123073,7 @@ ornithopolis.myshopify.com	Ornithopolis	10
 ornotbike.com	Ornot Online Store	24
 oro-webshop.myshopify.com	Oro Webshop	10
 oroa.com	OROA	22
-oroblu.com	Oroblù	22
+oroblu.com	Oroblù	8
 orobyetchcraft.com	Oro by Etchcraft	22
 orochem.com	Orochem	6
 orochinajewelry.com	Oro China Jewelry	6
@@ -132200,7 +132199,7 @@ rearviz-int.myshopify.com	RVI Active	10
 reasound.myshopify.com	Rea Sound	10
 reatec.ch	Reatec	22
 reatonfood.eu	reatonfood.eu	12
-reaven.co	Reaven	22
+reaven.co	Reaven	8
 rebago.com	Upcycled Bags and Accessories	6
 rebecca-callis-porcelain-2.myshopify.com	Rebecca Callis Porcelain	10
 rebecca-carpenter-photography.myshopify.com	Rebecca Carpenter Education	10
@@ -136322,7 +136321,6 @@ saijapanvintage.myshopify.com	SAIJAPANVINTAGE	10
 saikeystudios.com	Saikeystudios	4
 saikik.shop	Saiki K Shop	6
 saiko-shuzo.myshopify.com	天乃白雨｜AMANOHAKUH	10
-sail.ca	sail.ca	16
 sailinasia.com	Sail in Asia	6
 sailingfast.co.uk	Sailingfast	6
 sailnstay.com	SAILNSTAY	6
@@ -136705,6 +136703,7 @@ samratinteriors.com	Samrat Furniture & Interior	6
 sams-creative-cure-212d.myshopify.com	Sam's Creative Cure	10
 samsclub.com	Sam's Club	8
 samshop.pk	SamShop.pk	6
+samsjewelers.com	samsjewelers.com	13
 samskip-gamasala.myshopify.com	Samskip gamasala	10
 samsonbicycles.myshopify.com	Samson Bicycles	10
 samsonriser.com	SamsonRiser™	6
@@ -147061,7 +147060,6 @@ super7.com	Super7	10
 super73.com	SUPER73	24
 super8.myshopify.com	Super8 Ireland	10
 superanimestore.com	Super Anime Store	8
-superannotate.com	superannotate.com	10
 superasiasanitary.com	Super Asia Sanitary	6
 superaudio.com.co	Superaudio	4
 superbawines.com	Superba Wines	6
@@ -149310,7 +149308,6 @@ techvisionelectronics.com	Tech Vision Electronics	6
 techwearofficial.com	Techwear Official	22
 techwidget.co	TechWidget	6
 techy-ducky-llc.myshopify.com	TECHY DUCKY LLC	8
-techyall.com	techyall.com	1
 techzephyrus.myshopify.com	techzephyrus	10
 tecisoft.ca	TeciSoft	8
 teckinhome.com	Teckin UK	22
@@ -152094,7 +152091,7 @@ thegolfsociety.com.au	thegolfsociety.com.au	16
 thegolfsocietysg.com	thegolfsocietysg.com	16
 thegolfsocietyus.com	thegolfsocietyus.com	16
 thegolftrolleystore.co.uk	The Golf Trolley Store	6
-thegolfwarehouse.com.au	The Golf Warehouse	22
+thegolfwarehouse.com.au	The Golf Warehouse	8
 thegood.cloud	Thegood	4
 thegoodchocolate.com	The Good Chocolate	6
 thegooddeck.myshopify.com	The Good Deck	10
@@ -152755,7 +152752,6 @@ theoriginalunderground.myshopify.com	The Original Underground	10
 theoriginofom.com	The Origin of OMs	6
 theory-collaborative.myshopify.com	Theory Coffee Roasters	10
 theory-of-thought.myshopify.com	Theory of Thought	10
-theory11.com	theory11.com	14
 theorysabers.com	Theory Sabers	24
 theorywellness.org	Theorywellness	4
 theosfc.myshopify.com	Otter Street Fishing Club	10
@@ -160884,7 +160880,7 @@ vivihandbag.com	Vivihandbag	4
 vivimari.com	vivimari.com	14
 vivingrocery.com	Vivin Grocery	6
 vivionblue.com	viviON BLUE	22
-vivitar.com	Vivitar.com	22
+vivitar.com	Vivitar.com	8
 vivobarefoot.co.jp	Vivobarefoot JAPAN	22
 vivolabs.es	Vivolabs	4
 vivomag.ro	vivomag.ro	1
@@ -164413,7 +164409,7 @@ workin.space	workin.space	1
 workingentrepreneurs.myshopify.com	Working Entrepreneurs	10
 workingpeopleunited.org	workingpeopleunited.org	10
 workingtontowncouncil.gov.uk	workingtontowncouncil.gov.uk	10
-worklockerparkes.com.au	Worklocker Parkes	22
+worklockerparkes.com.au	Worklocker Parkes	8
 workmatters.ie	WorkMatters	6
 workmsg.online	workmsg.online	6
 workoutenergy.in	Workout Energy Store	6
