@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 143532dcee38368f4bb5960252ec8e48e66d3d7be826a101b2f6351f29a06972
-// 7692 checked, 20 unchecked.
+// Manifest version: 7afce8f4d65ea1e37f66fa5cea657068a7399e2d4dd423cf9b0715bf30af44de
+// 7695 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "143532dcee38368f4bb5960252ec8e48e66d3d7be826a101b2f6351f29a06972",
+  "version": "7afce8f4d65ea1e37f66fa5cea657068a7399e2d4dd423cf9b0715bf30af44de",
   "units": {
     "address_validation": {
       "defs": {
@@ -71607,6 +71607,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "DisneyPlusIdArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "DisneyPlusSearchArgs": {
           "k": "object",
           "props": [
@@ -71683,6 +71695,85 @@ export const VALIDATORS: ValidatorTable = {
           }
         ],
         "getHomeFeed": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getSimilarTitles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DisneyPlusIdArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listCollections": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "browseCollection": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DisneyPlusIdArgs"
+            },
+            "optional": false
+          },
           {
             "name": "opts",
             "schema": {
@@ -71919,20 +72010,23 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getWatchlist": "cdcda53335b0f6b0",
-        "getContinueWatching": "cdcda53335b0f6b0",
-        "getHomeFeed": "cdcda53335b0f6b0",
-        "addToWatchlist": "7aa69ebc1e5e211e",
-        "removeFromWatchlist": "7aa69ebc1e5e211e",
-        "getArticle": "13371523744201e4",
-        "listArticles": "3197a8f939149607",
-        "getPlans": "3b3cc1d09d5571e8",
-        "getEpisodes": "62162da3dafa5631",
-        "getNewThisMonth": "d99345330d3cd29f",
-        "listCatalog": "2f7645b771d60a6c",
-        "getTop10": "32380012075382ea",
-        "getTitle": "2c63ee398ec0694e",
-        "searchTitles": "2d6e08720be04367"
+        "getWatchlist": "0ad4876d581598bf",
+        "getContinueWatching": "0ad4876d581598bf",
+        "getHomeFeed": "0ad4876d581598bf",
+        "getSimilarTitles": "e05433b9ae45fdb8",
+        "listCollections": "0ad4876d581598bf",
+        "browseCollection": "e05433b9ae45fdb8",
+        "addToWatchlist": "29f4c86b4b54f195",
+        "removeFromWatchlist": "29f4c86b4b54f195",
+        "getArticle": "544ba706e30732bd",
+        "listArticles": "6df818b5291c1324",
+        "getPlans": "d0d485289db5582c",
+        "getEpisodes": "028d7d58b40cf1ae",
+        "getNewThisMonth": "98f42732dc6868aa",
+        "listCatalog": "f4e8fa3a07a65e0a",
+        "getTop10": "c1c5f9bda602c8f4",
+        "getTitle": "3f0c180de7ad372e",
+        "searchTitles": "21156c61173f5996"
       }
     },
     "providers.dmv_virginia_gov": {

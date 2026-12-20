@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 143532dcee38368f4bb5960252ec8e48e66d3d7be826a101b2f6351f29a06972
-# 104 capabilities, 1227 providers, 7692 typed functions, 20 refused.
+# Manifest version: 7afce8f4d65ea1e37f66fa5cea657068a7399e2d4dd423cf9b0715bf30af44de
+# 104 capabilities, 1227 providers, 7695 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -34376,6 +34376,9 @@ class Prv_disney_plus_DisneyPlusRow_Out_items_item_Out(TypedDict):
     id: str
     title: str | None
     type: str | None
+
+class Prv_disney_plus_DisneyPlusIdArgs_In(TypedDict):
+    id: str
 
 class Prv_disney_plus_DisneyPlusWatchlistArgs_In(TypedDict):
     id: str
@@ -139599,6 +139602,21 @@ class Prv_disney_plus(Protocol):
     async def getHomeFeed(self, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusRow_Out:
         """Reads the signed-in caller's personalised Disney+ home page rows: each title's id and
         name. Needs the caller signed in.
+        """
+
+    async def getSimilarTitles(self, args: Prv_disney_plus_DisneyPlusIdArgs_In, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusRow_Out:
+        """Lists titles Disney+ suggests alongside a series or movie by its id, for the signed-in
+        caller. Needs the caller signed in.
+        """
+
+    async def listCollections(self, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusRow_Out:
+        """Lists Disney+'s brand and genre collections with the id browseCollection takes. Needs
+        the caller signed in.
+        """
+
+    async def browseCollection(self, args: Prv_disney_plus_DisneyPlusIdArgs_In, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusRow_Out:
+        """Lists the titles in one Disney+ collection by the id listCollections returns. Needs the
+        caller signed in.
         """
 
     async def addToWatchlist(self, args: Prv_disney_plus_DisneyPlusWatchlistArgs_In, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusWatchlistResult_Out:
