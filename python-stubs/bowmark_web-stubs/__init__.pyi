@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 5f0cecc2bdc6951fdb3b9877bbacc3b87b667fefd83c00a1cc366badc9648279
-# 104 capabilities, 1222 providers, 7672 typed functions, 20 refused.
+# Manifest version: 909276f8aaf29e5fed1401c400062fd785237d20854a69bd13d185ebf0128ef8
+# 104 capabilities, 1223 providers, 7678 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -14039,6 +14039,37 @@ class Prv_befrugal_BefrugalStoreRate_Out(TypedDict):
     upTo: bool
     wasText: str | None
     wasPercent: float | None
+
+class Prv_belk_BelkBrowseArgs_In(TypedDict):
+    category: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_belk_BelkProductPage_Out(TypedDict):
+    results: list[Prv_belk_BelkProduct_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_belk_BelkProduct_Out(TypedDict):
+    id: str
+    name: str
+    brand: str | None
+    url: str
+    price: float | None
+    originalPrice: float | None
+    rating: float | None
+    reviewCount: float | None
+    imageUrl: str | None
+    badges: list[str]
+    pickupEligible: bool | None
+
+class Prv_belk_BelkSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    limit: NotRequired[float]
 
 class Prv_bellwethercoffee_BellwethercoffeeCalculatorDefaults_Out(TypedDict):
     currencies: list[Literal["USD"] | Literal["CAD"] | Literal["GBP"] | Literal["EUR"]]
@@ -47851,6 +47882,34 @@ class Prv_gofundme_GofundmeMoney_Out(TypedDict):
     amount: float
     currency: str
 
+class Prv_gofundme_GofundmeCharitySearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    hitsPerPage: NotRequired[float]
+
+class Prv_gofundme_GofundmeCharitySearchResult_Out(TypedDict):
+    query: str
+    total: float
+    page: float
+    pageCount: float
+    charities: list[Prv_gofundme_GofundmeCharitySearchRow_Out]
+
+class Prv_gofundme_GofundmeCharitySearchRow_Out(TypedDict):
+    id: float | None
+    slug: str
+    url: str | None
+    name: str | None
+    ein: str | None
+    description: str | None
+    websiteUrl: str | None
+    logoUrl: str | None
+    city: str | None
+    state: str | None
+    countryCode: str | None
+    categories: list[str]
+    fundraiserCount: float | None
+    donationCount: float | None
+
 class Prv_gofundme_GofundmeCharity_Out(TypedDict):
     id: str
     slug: str
@@ -64674,6 +64733,33 @@ class Prv_lichess_LichessOngoingGame_Out(TypedDict):
     secondsLeft: float | None
     lastMove: str | None
     fen: str | None
+
+class Prv_lichess_listChallenges_return_Out(TypedDict):
+    challenges: list[Prv_lichess_LichessChallenge_Out]
+
+class Prv_lichess_LichessChallenge_Out(TypedDict):
+    id: str
+    url: str
+    status: str | None
+    direction: Literal["in"] | Literal["out"]
+    challenger: str | None
+    opponent: str | None
+    rated: bool
+    speed: str | None
+    variant: str | None
+    timeControl: str | None
+    color: str | None
+
+class Prv_lichess_FollowPlayerArgs_In(TypedDict):
+    username: str
+
+class Prv_lichess_followPlayer_return_Out(TypedDict):
+    username: str
+    ok: Literal[True]
+
+class Prv_lichess_unfollowPlayer_return_Out(TypedDict):
+    username: str
+    ok: Literal[True]
 
 class Prv_lichess_ChallengeAiArgs_In(TypedDict):
     level: NotRequired[float]
@@ -129247,6 +129333,25 @@ class Prv_befrugal(Protocol):
         slug, a store url or a store name.
         """
 
+class Prv_belk(Protocol):
+    """Belk department store (belk.com): search the catalog or browse a category (women, shoes,
+    holiday gifts, new arrivals) for clothing, shoes, beauty and home products with today's
+    price, original price, brand, rating and product URL.
+    """
+
+    async def browseCategory(self, args: Prv_belk_BelkBrowseArgs_In, /) -> Prv_belk_BelkProductPage_Out:
+        """DEFAULT for a bare "belk.com": call browseCategory() with no arguments for Belk's new
+        arrivals. Lists the products in one belk.com category ("women", "shoes",
+        "women-womens-clothing-dresses", "holiday-gifts") with price, original price, brand,
+        rating and URL, a page at a time.
+        """
+
+    async def search(self, args: Prv_belk_BelkSearchArgs_In, /) -> Prv_belk_BelkProductPage_Out:
+        """Searches Belk's catalog the way belk.com's own search box does ("black midi dress",
+        "men's dress shoes", "Clinique") and returns matching products with today's price,
+        original price, brand, rating, image and product URL, a page at a time.
+        """
+
 class Prv_bellwethercoffee(Protocol):
     """Bellwether Coffee's own ROI calculator (bellwethercoffee.com/roi-calculator) — real
     monthly/annual savings, retail-bag revenue and profit, payback period, and first-year
@@ -145609,6 +145714,11 @@ class Prv_gofundme(Protocol):
         each one's title, slug, goal, amount raised, donation count and location.
         """
 
+    async def searchCharities(self, args: Prv_gofundme_GofundmeCharitySearchArgs_In, /) -> Prv_gofundme_GofundmeCharitySearchResult_Out:
+        """Searches charities (nonprofits) by name, cause or place. Returns each one's slug, name,
+        EIN, location and categories; pass the slug to getCharity.
+        """
+
     async def getCharity(self, ref: str, /) -> Prv_gofundme_GofundmeCharity_Out:
         """Reads a charity's public page by its slug or gofundme.com/charity/ url: name, mission,
         EIN, address, totals, impact statistics and the first page of fundraisers raising for
@@ -153572,6 +153682,21 @@ class Prv_lichess(Protocol):
         """The games the signed-in caller is playing right now (up to 50), each with id, colour,
         opponent, speed, whose turn it is and time left. Empty when none. Needs the caller's
         sign-in.
+        """
+
+    async def listChallenges(self, opts: ConnectionOption | None = None, /) -> Prv_lichess_listChallenges_return_Out:
+        """The signed-in caller's open Lichess challenges, incoming and outgoing, each with id, who
+        sent it, time control, variant and rated flag. Needs the caller's sign-in.
+        """
+
+    async def followPlayer(self, args: Prv_lichess_FollowPlayerArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_followPlayer_return_Out:
+        """Follows a Lichess player from the signed-in caller's account by username. Needs the
+        caller's sign-in.
+        """
+
+    async def unfollowPlayer(self, args: Prv_lichess_FollowPlayerArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_unfollowPlayer_return_Out:
+        """Unfollows a Lichess player from the signed-in caller's account by username. Needs the
+        caller's sign-in.
         """
 
     async def challengeAi(self, args: Prv_lichess_ChallengeAiArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_lichess_challengeAi_return_Out:
@@ -181455,6 +181580,7 @@ class BowmarkProviders(Protocol):
     beatthebomb: Prv_beatthebomb
     bedbathandbeyond: Prv_bedbathandbeyond
     befrugal: Prv_befrugal
+    belk: Prv_belk
     bellwethercoffee: Prv_bellwethercoffee
     beltservice: Prv_beltservice
     benelliusa: Prv_benelliusa

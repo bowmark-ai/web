@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 5f0cecc2bdc6951fdb3b9877bbacc3b87b667fefd83c00a1cc366badc9648279
-// 7672 checked, 20 unchecked.
+// Manifest version: 909276f8aaf29e5fed1401c400062fd785237d20854a69bd13d185ebf0128ef8
+// 7678 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "5f0cecc2bdc6951fdb3b9877bbacc3b87b667fefd83c00a1cc366badc9648279",
+  "version": "909276f8aaf29e5fed1401c400062fd785237d20854a69bd13d185ebf0128ef8",
   "units": {
     "address_validation": {
       "defs": {
@@ -28949,6 +28949,88 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "searchStores": "05f7e44d4e295785",
         "getStoreRate": "b7f1508bf155f30e"
+      }
+    },
+    "providers.belk": {
+      "defs": {
+        "BelkBrowseArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "BelkSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "browseCategory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BelkBrowseArgs"
+            },
+            "optional": false
+          }
+        ],
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "BelkSearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "browseCategory": "ebf66a5684f985d9",
+        "search": "3b67953dd70c83f8"
       }
     },
     "providers.bellwethercoffee": {
@@ -102568,6 +102650,32 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.gofundme": {
       "defs": {
+        "GofundmeCharitySearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "hitsPerPage",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "GofundmeCitiesArgs": {
           "k": "object",
           "props": [
@@ -102685,6 +102793,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "searchCharities": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GofundmeCharitySearchArgs"
+            },
+            "optional": false
+          }
+        ],
         "getCharity": [
           {
             "name": "ref",
@@ -102746,14 +102864,15 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchFundraisers": "519c4891235c5811",
-        "getCharity": "d969920e165506ed",
-        "getFundraiser": "30db177ec6778f2f",
-        "listFundraiserDonations": "7a07cff4ac5588bf",
-        "listCategories": "7431066be7070f6e",
-        "listFundraiserComments": "afaa6658571f1dba",
-        "listTrendingCities": "ca088026cfd34e4e",
-        "listFundraiserUpdates": "49a0ead06dc4d827"
+        "searchFundraisers": "acc4709285800dc7",
+        "searchCharities": "ea5ab3a5ff1aea29",
+        "getCharity": "b0dcdffd3423bc22",
+        "getFundraiser": "c46d7f39f339b27b",
+        "listFundraiserDonations": "b9414a919ac1ea23",
+        "listCategories": "b01b6d0136bc14b7",
+        "listFundraiserComments": "170172dce2c70c1a",
+        "listTrendingCities": "55abeba807ca168a",
+        "listFundraiserUpdates": "b26b4093a5b49d3e"
       }
     },
     "providers.goldin": {
@@ -138756,6 +138875,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "FollowPlayerArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "username",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "ImportGameArgs": {
           "k": "object",
           "props": [
@@ -139788,6 +139919,85 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "listChallenges": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "followPlayer": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FollowPlayerArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "unfollowPlayer": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FollowPlayerArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "challengeAi": [
           {
             "name": "args",
@@ -140105,58 +140315,61 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getUserPerformance": "496c1a295c7108bc",
-        "getUserActivity": "18b737dd7845bb86",
-        "getCloudEval": "17ffc5317f2671c9",
-        "exploreMastersOpening": "a37242d43050a903",
-        "exploreLichessOpening": "d5b8042ba930e5ea",
-        "explorePlayerOpenings": "7227e2b515686cf6",
-        "getTablebase": "011d1a106568c495",
-        "listTournaments": "a8131bcb93fb2841",
-        "getTournament": "8f2363b8dd84bc76",
-        "getTournamentResults": "fc9cc922f4e2ecac",
-        "searchTeams": "69d094e5ba7280bf",
-        "listTvChannels": "6c7b3e63899d04ad",
-        "listSimuls": "3389f3ce656f4ce1",
-        "listLiveStreamers": "3eb504c836a639b7",
-        "listTeamTournaments": "0e3460375a1f3ed1",
-        "getSwissTournament": "b1f54c44065cfef0",
-        "getTeam": "f3028cac9abd68aa",
-        "getRandomPuzzle": "e39d0f120771bfd8",
-        "getPuzzle": "3a75e7d3de4d67df",
-        "getCurrentGame": "95c818260335dc71",
-        "getOnlineStatus": "139fa9953e4ca375",
-        "getUserRatingHistory": "89966ca215c80e6e",
-        "listUserGames": "6045970d6a241400",
-        "searchPlayers": "2f6535b8c68d7b23",
-        "getUser": "2e020161b85f149b",
-        "getAccount": "a607b7413e11c04a",
-        "listUserTeams": "b82dd96591a149ae",
-        "listOngoingGames": "0b488e5ded236f8d",
-        "challengeAi": "d026be55f25a3031",
-        "makeMove": "ee87e27c4fe644fa",
-        "offerDraw": "bf283005f50b3ba9",
-        "resignGame": "feaae6154d53abdb",
-        "getPuzzleDashboard": "5aad1b0950d5fee1",
-        "topPlayers": "2c87b3670a58c93a",
-        "exportGame": "e019c1c1072c8876",
-        "getDailyPuzzle": "70b3309a192dceb8",
-        "listBroadcasts": "e1f8c01144573f6c",
-        "searchBroadcasts": "a1bcf9ce300d1d24",
-        "getBroadcast": "d0ffe1e933da4a48",
-        "exportBroadcastGames": "574db22ead616c52",
-        "searchFidePlayers": "50e9ecdcfd32e84e",
-        "getFidePlayer": "63ea037fdf58cf55",
-        "listBroadcastPlayers": "c804e476f968c97b",
-        "listTeamMembers": "ac2528bb2fa8853c",
-        "getTvGame": "f6f600c30493004f",
-        "listUserStudies": "876d6e3bbf34d4cd",
-        "createOpenChallenge": "1d43bfaafc966702",
-        "exportStudy": "3ed9665b8ad1889a",
-        "importGame": "89926820651c25f9",
-        "getCrosstable": "a441dbdaedf32cbb",
-        "signup": "fb3648befe520e91",
-        "confirmSignup": "1250e3f42da2c09e"
+        "getUserPerformance": "5095a533546e5896",
+        "getUserActivity": "045290d10b3651bc",
+        "getCloudEval": "6186ce3407204edc",
+        "exploreMastersOpening": "b5893cff16cd2321",
+        "exploreLichessOpening": "43cec80dcb44e0f4",
+        "explorePlayerOpenings": "c28381e1c2a8633e",
+        "getTablebase": "ae16fa5488eb167f",
+        "listTournaments": "e8cd1ebe364e3075",
+        "getTournament": "03b7d7499bce7ada",
+        "getTournamentResults": "04b044d4a9e20145",
+        "searchTeams": "44e604eac463aa8a",
+        "listTvChannels": "1e6a772ff048fba7",
+        "listSimuls": "532338c9f2c8a237",
+        "listLiveStreamers": "4684a66092839865",
+        "listTeamTournaments": "74097d8344def3ec",
+        "getSwissTournament": "d66141ac08ae7414",
+        "getTeam": "51b7022287d841a6",
+        "getRandomPuzzle": "96eca48fd68ae922",
+        "getPuzzle": "5923e77263de402e",
+        "getCurrentGame": "f4282d0d6e431b6e",
+        "getOnlineStatus": "872624491e37891f",
+        "getUserRatingHistory": "b93b9d659a96b43e",
+        "listUserGames": "37f84972c32a8264",
+        "searchPlayers": "caf9401bf0bc48d6",
+        "getUser": "d4653813820066a2",
+        "getAccount": "c04b9ff260397627",
+        "listUserTeams": "53a0976a8f3e07af",
+        "listOngoingGames": "47029f511da9f2c5",
+        "listChallenges": "8371b890ace620ae",
+        "followPlayer": "1ccd3ed0b81adf84",
+        "unfollowPlayer": "1ccd3ed0b81adf84",
+        "challengeAi": "bfb6086733e58fad",
+        "makeMove": "1682ecd8c68f8b37",
+        "offerDraw": "fedc91a0da5f52b5",
+        "resignGame": "a42bcf1c5c589a7f",
+        "getPuzzleDashboard": "47f1c27a1edf6ba3",
+        "topPlayers": "224ea6dbdf800c4e",
+        "exportGame": "2e967495953ef2a9",
+        "getDailyPuzzle": "984802db1d034ed6",
+        "listBroadcasts": "6a7f09194bdc671c",
+        "searchBroadcasts": "de5473b3580e8547",
+        "getBroadcast": "944bb494c9826a82",
+        "exportBroadcastGames": "0ceac23d50631544",
+        "searchFidePlayers": "b24267a8907dca2c",
+        "getFidePlayer": "3b5980377139cb12",
+        "listBroadcastPlayers": "b92a1a2b9a36e746",
+        "listTeamMembers": "6081c060e51b0c59",
+        "getTvGame": "22a68b9b005b31b1",
+        "listUserStudies": "5d33e8a266b948a0",
+        "createOpenChallenge": "2941f198f07aa0fa",
+        "exportStudy": "1b0b364a6264428d",
+        "importGame": "691a94a760a253d6",
+        "getCrosstable": "12ce83dbacbd6658",
+        "signup": "58cd31238c621405",
+        "confirmSignup": "b870e2c0971fce20"
       }
     },
     "providers.lime": {
