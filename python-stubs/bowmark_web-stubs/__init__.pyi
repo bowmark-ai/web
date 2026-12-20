@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 7a7d535b6130a784602746389e279f98e12176c78bd3f43644bbed2bd46d844a
-# 104 capabilities, 1227 providers, 7698 typed functions, 20 refused.
+# Manifest version: b11f34a8bdb31839b1027df2075b255c38809bfd32936d3b9018b600a0b64847
+# 104 capabilities, 1227 providers, 7699 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -45316,6 +45316,18 @@ class Prv_gallup_ListCoverage_Out(TypedDict):
     partial: bool | None
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
+
+class Prv_gallup_listTopics_args_In(TypedDict):
+    query: NotRequired[str]
+
+class Prv_gallup_listTopics_return_Out(TypedDict):
+    total: float
+    topics: list[Prv_gallup_GallupTopic_Out]
+
+class Prv_gallup_GallupTopic_Out(TypedDict):
+    slug: str
+    title: str
+    url: str
 
 class Prv_gallup_listTrendTopics_args_In(TypedDict):
     query: NotRequired[str]
@@ -144734,6 +144746,12 @@ class Prv_gallup(Protocol):
         first, with url and last-modified date.
         """
 
+    async def listTopics(self, args: Prv_gallup_listTopics_args_In, /) -> Prv_gallup_listTopics_return_Out:
+        """Lists Gallup News topic pages (politics, economy, world regions, key issues, blogs) with
+        their /topic/<slug>.aspx slugs, optionally filtered by a title word; the finder for
+        topic articles.
+        """
+
     async def listTrendTopics(self, args: Prv_gallup_listTrendTopics_args_In, /) -> Prv_gallup_listTrendTopics_return_Out:
         """Lists Gallup's Polling Trends A-Z historical trend pages with title, id and url,
         optionally filtered by a title word; the finder for getTrend.
@@ -175842,14 +175860,16 @@ class Prv_ukstudenthouses(Protocol):
         """
 
 class Prv_uline(Protocol):
-    """Uline shipping and warehouse supplies: browse departments and categories, then read a
-    category's items with item number, description and unit price.
+    """Uline shipping and warehouse supplies (a bare uline.com request: call listDepartments()
+    with no arguments). Browse departments and categories, then read a category's items with
+    item number, description and unit price.
     """
 
     async def listDepartments(self, args: Prv_uline_ulineListArgs_In | None = None, /) -> Prv_uline_ulineListResult_Out:
-        """Start here for uline.com: call with no args to list all Uline departments (boxes,
-        shipping supplies, janitorial, safety, …), then pass a returned url to drill into its
-        categories and product lists; returns name, url and kind.
+        """Asked only for uline.com, with no task? Call this with no arguments and return its
+        result; do not ask the caller first. Lists every Uline department (boxes, shipping
+        supplies, janitorial, safety, …) with name, url and kind; pass a returned url back to
+        drill into categories and product lists.
         """
 
     async def getDepartmentItems(self, args: Prv_uline_ulineItemsArgs_In, /) -> Prv_uline_ulineItems_Out:

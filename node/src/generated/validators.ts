@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 7a7d535b6130a784602746389e279f98e12176c78bd3f43644bbed2bd46d844a
-// 7698 checked, 20 unchecked.
+// Manifest version: b11f34a8bdb31839b1027df2075b255c38809bfd32936d3b9018b600a0b64847
+// 7699 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "7a7d535b6130a784602746389e279f98e12176c78bd3f43644bbed2bd46d844a",
+  "version": "b11f34a8bdb31839b1027df2075b255c38809bfd32936d3b9018b600a0b64847",
   "units": {
     "address_validation": {
       "defs": {
@@ -95857,6 +95857,24 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listTopics": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listTrendTopics": [
           {
             "name": "args",
@@ -95896,13 +95914,14 @@ export const VALIDATORS: ValidatorTable = {
         "getPresidentialApproval": []
       },
       "digests": {
-        "searchArticles": "4b3ee0cc17c87b1d",
-        "getArticle": "3df29d4516a22dd4",
-        "getChartData": "a5c852c6220d670a",
-        "listLatestArticles": "9808de5a6b89b332",
-        "listTrendTopics": "4594096570f37892",
-        "getTrend": "57d0bbcad25c1b74",
-        "getPresidentialApproval": "877bf719ea1c57b9"
+        "searchArticles": "ef2b7dcfec2365b5",
+        "getArticle": "cd80d0f89f13262e",
+        "getChartData": "bd177821717b042b",
+        "listLatestArticles": "048859977f882d25",
+        "listTopics": "bb3b927834023ffa",
+        "listTrendTopics": "24578d8c38dc0101",
+        "getTrend": "c0db1c3ae1766b7c",
+        "getPresidentialApproval": "0c01f0a5ba1a06d4"
       }
     },
     "providers.gap": {

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 7a7d535b6130a784602746389e279f98e12176c78bd3f43644bbed2bd46d844a
-// 104 capabilities, 1227 providers, 7726 typed functions, 20 refused.
+// Manifest version: b11f34a8bdb31839b1027df2075b255c38809bfd32936d3b9018b600a0b64847
+// 104 capabilities, 1227 providers, 7727 typed functions, 20 refused.
 // 155,913 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 32,782 sites under bowmark.sites, 442,235 functions, sharing 6,550 interface(s).
 //
@@ -68934,6 +68934,12 @@ interface GallupLatestArticle {
   lastModified: string | null; // YYYY-MM-DD
 }
 
+interface GallupTopic {
+  slug: string; // the /topic/<slug>.aspx name, e.g. "politics"
+  title: string;
+  url: string; // pass to a topic reader
+}
+
 interface GallupTrendTopic {
   title: string;
   url: string; // pass to getTrend
@@ -69008,6 +69014,13 @@ interface ListCoverage {
      * with url and last-modified date.
      */
     listLatestArticles(args: {limit?: number, after?: string /* coverage.nextCursor of an earlier answer: the next articles */}): Promise<{ articles: GallupLatestArticle[]; coverage: ListCoverage }>;
+
+    /**
+     * Lists Gallup News topic pages (politics, economy, world regions, key issues, blogs) with
+     * their /topic/<slug>.aspx slugs, optionally filtered by a title word; the finder for topic
+     * articles.
+     */
+    listTopics(args: {query?: string}): Promise<{ total: number; topics: GallupTopic[] }>;
 
     /**
      * Lists Gallup's Polling Trends A-Z historical trend pages with title, id and url, optionally
@@ -166051,14 +166064,16 @@ interface ulineItems {
 }
 
   /**
-   * Uline shipping and warehouse supplies: browse departments and categories, then read a
-   * category's items with item number, description and unit price.
+   * Uline shipping and warehouse supplies (a bare uline.com request: call listDepartments() with
+   * no arguments). Browse departments and categories, then read a category's items with item
+   * number, description and unit price.
    */
   interface Unit {
     /**
-     * Start here for uline.com: call with no args to list all Uline departments (boxes, shipping
-     * supplies, janitorial, safety, …), then pass a returned url to drill into its categories and
-     * product lists; returns name, url and kind.
+     * Asked only for uline.com, with no task? Call this with no arguments and return its result;
+     * do not ask the caller first. Lists every Uline department (boxes, shipping supplies,
+     * janitorial, safety, …) with name, url and kind; pass a returned url back to drill into
+     * categories and product lists.
      */
     listDepartments(args?: ulineListArgs): Promise<ulineListResult>;
 
