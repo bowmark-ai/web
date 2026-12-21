@@ -78740,7 +78740,7 @@ epic2014.myshopify.com	EPIC Lifestyle Brand	10
 epica-ecommerce.myshopify.com	EPICA Ecommerce	10
 epicairways.com	Epicairways	4
 epicalorie.shop	Epicalorie	4
-epicarmoury.com	Epic Armoury	22
+epicarmoury.com	Epic Armoury	8
 epicartifacts.com	Epic Artifacts	6
 epicbowling.com	Epicbowling	4
 epiccharterschools.org	epiccharterschools.org	10
@@ -97922,7 +97922,7 @@ ipcom-group.pl	FIRMA IPCOM	6
 ipcourierja.com	ipcourierja.com	10
 ipctools.com.ar	Ipctools	4
 ipdanalytics.com	ipdanalytics.com	10
-ipe-sems.com	IPE	22
+ipe-sems.com	IPE	8
 ipearl.pk	ipearl.pk	14
 ipeindia.org	Ipeindia	4
 ipekstil.com	ipekstil.com	14
@@ -120483,7 +120483,7 @@ naviforcewatches.co	Naviforcewatches	4
 navigatiiandroid.ro	navigatiiandroid.ro	1
 navigationsolutions.eu	Navigation Solutions	6
 navimaps.co.uk	Navimaps	6
-navimow.com	Segway Navimow	22
+navimow.com	Segway Navimow	8
 navinclasses.com	Navinclasses	4
 navissi.com	Navissi Clothing ♡	8
 navitel.cz	NAVITEL	22
@@ -123455,7 +123455,7 @@ oath-inc.myshopify.com	OATH, Inc.	10
 oatsome.myshopify.com	Oatsome GmbH	10
 oauth-sp.myshopify.com	OAUTH-SP	10
 oax-surf.myshopify.com	OAX Surf	10
-ob-watches.com	OBSYSS	22
+ob-watches.com	OBSYSS	8
 ob.org	Ob	4
 obadelekambon.com	Ɔbenfo Ọbádélé Bakari Kambon, PhD : Official Website	6
 obagi.com	Obagi	22
@@ -123514,7 +123514,7 @@ obsessioncosmetics.com	Obsessioncosmetics	4
 obsidiangames.ca	obsidiangames.ca	14
 obsidianservicegroup.co.uk	Obsidianservicegroup	4
 obsnap.com	Obsnap Group	6
-obstwelt.com	Obstwelt	22
+obstwelt.com	Obstwelt	8
 obtainhigh.com	OBTAIN HIGH	6
 obtusejewellery.myshopify.com	Obtuse Jewellery	10
 obuca.net	obuca.net	1
@@ -134489,7 +134489,7 @@ rasik.style	RASIK（ラシク）家具・インテリア専門店	22
 rasilabags.com	Rasilabags.com	10
 rasinstrumentation.com	RAS Instrumentation	6
 raskgem.myshopify.com	RaskGem	10
-raskolapparel.com	Raskol Apparel	22
+raskolapparel.com	Raskol Apparel	8
 rasman.in	Rasman Technologies	6
 rasoigoodfellas.com	Rasoigoodfellas	4
 raspberry-pie.myshopify.com	Raspberry Pie	10
@@ -165181,7 +165181,7 @@ walker-airsep-superstore.myshopify.com	Walker Airsep Superstore	10
 walker-hayes-official-store.myshopify.com	Walker Hayes Official Store	10
 walkerandhall.com	Walker & Hall	22
 walkerandhawkes.com	Walker & Hawkes	6
-walkeredison.com	Walker Edison	22
+walkeredison.com	Walker Edison	8
 walkergrey.com	walkergrey.com	1
 walkerhughes.com	WalkerHughes Insurance	3
 walkernation.myshopify.com	WalkerNation	10
