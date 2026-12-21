@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 8efebf42246dcceae4905f60fbf98a9efee5f447f531327baec93c7774812ad5
-// 7724 checked, 20 unchecked.
+// Manifest version: b16d003bc70598fdc7872a74518bada43b30a49184cbb20a6376dd67007468b7
+// 7728 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "8efebf42246dcceae4905f60fbf98a9efee5f447f531327baec93c7774812ad5",
+  "version": "b16d003bc70598fdc7872a74518bada43b30a49184cbb20a6376dd67007468b7",
   "units": {
     "address_validation": {
       "defs": {
@@ -6591,10 +6591,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "page": "d05b71d5cf7ed2f7",
-        "pages": "85ef536c648b95f5",
-        "contacts": "d8d3a731e331a1e7",
-        "urls": "f3036f8123750822"
+        "page": "25b2dd4fc5c015bb",
+        "pages": "c840f9000f6e722d",
+        "contacts": "a8b1156c904898c0",
+        "urls": "86373d77c4f62e7d"
       }
     },
     "real_estate_listings": {
@@ -10166,6 +10166,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GetAuthorArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "GetVideoArgs": {
           "k": "object",
           "props": [
@@ -10187,6 +10199,32 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": false
+            }
+          ]
+        },
+        "ListAuthorsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -10316,6 +10354,26 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "listAuthors": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListAuthorsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getAuthor": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetAuthorArgs"
+            },
+            "optional": false
+          }
+        ],
         "getLiveStream": [],
         "listLatestVideos": [
           {
@@ -10391,16 +10449,18 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getLiveStream": "94cfa67776cf3ac4",
-        "listLatestVideos": "ac4461ac727fea61",
-        "listSections": "22d62beba8e48064",
-        "listSectionStories": "d3cfd4928015d14b",
-        "getVideoTranscript": "317d5d1f9af3b5e0",
-        "getVideo": "d28fae9770181346",
-        "listTopStories": "37dc83228003ed8c",
-        "getArticle": "3f919c9afc713b6a",
-        "searchNews": "7b3aea90f603ca4c",
-        "listLatestStories": "21465a6885e8e502"
+        "listAuthors": "6142ca6c593fc894",
+        "getAuthor": "3371d1fdbc0c40fc",
+        "getLiveStream": "323efcc66518d820",
+        "listLatestVideos": "10f004df2c27c98c",
+        "listSections": "f976365fd96c0999",
+        "listSectionStories": "57c4c5df747cd61f",
+        "getVideoTranscript": "cadc9fd9b4bc68ec",
+        "getVideo": "3ab600679259eeb2",
+        "listTopStories": "1de8994aaf2a20b1",
+        "getArticle": "b6985f7ab9c20434",
+        "searchNews": "b7bc75b32d03f6bf",
+        "listLatestStories": "6e01015433bdd80e"
       }
     },
     "providers.abercrombie": {
@@ -29521,6 +29581,50 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getProductReviews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "number"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "sku",
+                      "schema": {
+                        "k": "union",
+                        "of": [
+                          {
+                            "k": "string"
+                          },
+                          {
+                            "k": "number"
+                          }
+                        ]
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "page",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listCategories": [
           {
             "name": "args",
@@ -29642,15 +29746,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findStores": "73525990e884cf4c",
-        "getProductQuestions": "e66a7b50f9f739f4",
-        "listCategories": "3d55fb6b795ffed1",
-        "listDeals": "a800f1c1673b66b0",
-        "getStore": "2c37fb63e4397973",
-        "search": "51ee7d379f92d745",
-        "getProduct": "3bf01ef0b2859678",
-        "signup": "551f9527f5602e55",
-        "confirmSignup": "e2cf217aa7f7b4e0"
+        "findStores": "b5e3343f78cd5a17",
+        "getProductQuestions": "225ff36116c7d1ee",
+        "getProductReviews": "b7dc011239c0aa5c",
+        "listCategories": "b9d6bdcf98abe5f7",
+        "listDeals": "83d73a43480c56b6",
+        "getStore": "7c5561cac82b636f",
+        "search": "391931666e815f12",
+        "getProduct": "71cf551384f233b6",
+        "signup": "ee6d3ddbc5977078",
+        "confirmSignup": "aeb1ba16d88d6587"
       }
     },
     "providers.bestbuy_ca": {
@@ -217366,6 +217471,25 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "SsaSearchSiteArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -217375,6 +217499,16 @@ export const VALIDATORS: ValidatorTable = {
             "schema": {
               "k": "ref",
               "name": "SsaEstimateRetirementBenefitArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchSite": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SsaSearchSiteArgs"
             },
             "optional": false
           }
@@ -217452,15 +217586,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "estimateRetirementBenefit": "c2711ac506ab744b",
-        "getBabyNamePopularity": "9ad78de08e036508",
-        "getPopularBabyNames": "2bcfe32fb9fe91c8",
-        "getAnnualFigures": "b8e39a8e17217edb",
-        "getFullRetirementAge": "14a330126e0a760a",
-        "getFieldOffice": "83477abb4490f948",
-        "listHearingOffices": "c507a2e1f382380b",
-        "offices": "0d37f0f7f353c029",
-        "aljStats": "6dc7ed5b9a63cfab"
+        "estimateRetirementBenefit": "e6a2132f6cdf23a8",
+        "searchSite": "12d6abcd29e34513",
+        "getBabyNamePopularity": "d5bd53567c5e29e7",
+        "getPopularBabyNames": "5a9925fccca8260f",
+        "getAnnualFigures": "e3924773c46c5c87",
+        "getFullRetirementAge": "83f77f31cd57a2c3",
+        "getFieldOffice": "f6bf018e561a0822",
+        "listHearingOffices": "9c10f2337c4f5ac2",
+        "offices": "78a78fca249fb450",
+        "aljStats": "a257cb5e0b312bb9"
       }
     },
     "providers.stackexchange": {

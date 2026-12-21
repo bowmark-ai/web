@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 8efebf42246dcceae4905f60fbf98a9efee5f447f531327baec93c7774812ad5
-# 104 capabilities, 1232 providers, 7724 typed functions, 20 refused.
+# Manifest version: b16d003bc70598fdc7872a74518bada43b30a49184cbb20a6376dd67007468b7
+# 104 capabilities, 1232 providers, 7728 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -4706,6 +4706,59 @@ class Prv_aauto_AautoProduct_Out(TypedDict):
     image: str | None
     url: str
 
+class Prv_abcnews_ListAuthorsArgs_In(TypedDict):
+    name: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_abcnews_AuthorList_Out(TypedDict):
+    total: float
+    matched: float
+    items: list[Prv_abcnews_AuthorRow_Out]
+    coverage: Prv_abcnews_ListCoverage_Out
+
+class Prv_abcnews_AuthorRow_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+
+class Prv_abcnews_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_abcnews_GetAuthorArgs_In(TypedDict):
+    url: str
+
+class Prv_abcnews_Author_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    role: str | None
+    bio: str | None
+    bureaus: list[str]
+    units: list[str]
+    social: list[Prv_abcnews_AuthorSocial_Out]
+    recentStories: list[Prv_abcnews_StoryRow_Out]
+
+class Prv_abcnews_AuthorSocial_Out(TypedDict):
+    platform: str
+    handle: str | None
+    url: str
+
+class Prv_abcnews_StoryRow_Out(TypedDict):
+    id: str | None
+    kind: str
+    headline: str
+    description: str | None
+    section: str | None
+    url: str
+    publishedAt: str | None
+    imageUrl: str | None
+
 class Prv_abcnews_LiveStream_Out(TypedDict):
     title: str | None
     description: str | None
@@ -4741,14 +4794,6 @@ class Prv_abcnews_VideoSitemapRow_Out(TypedDict):
     thumbnailUrl: str | None
     contentUrl: str | None
 
-class Prv_abcnews_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
-
 class Prv_abcnews_SectionList_Out(TypedDict):
     total: float
     items: list[Prv_abcnews_SectionLink_Out]
@@ -4768,16 +4813,6 @@ class Prv_abcnews_SectionStories_Out(TypedDict):
     total: float
     items: list[Prv_abcnews_StoryRow_Out]
     coverage: Prv_abcnews_ListCoverage_Out
-
-class Prv_abcnews_StoryRow_Out(TypedDict):
-    id: str | None
-    kind: str
-    headline: str
-    description: str | None
-    section: str | None
-    url: str
-    publishedAt: str | None
-    imageUrl: str | None
 
 class Prv_abcnews_GetVideoTranscriptArgs_In(TypedDict):
     id: str
@@ -14344,6 +14379,31 @@ class Prv_bestbuy_bestbuyAnswer_Out(TypedDict):
     helpfulVotes: float
     aiGenerated: bool
     fromBrand: bool
+
+class Prv_bestbuy_getProductReviews_args_u2_In(TypedDict):
+    sku: str | float
+    page: NotRequired[float]
+
+class Prv_bestbuy_bestbuyReviewPage_Out(TypedDict):
+    sku: str
+    page: float
+    source: str
+    totalInSource: float
+    totalOnProductPage: float | None
+    averageRating: float | None
+    histogram: Mapping[str, float]
+    reviews: list[Prv_bestbuy_bestbuyReview_Out]
+    warnings: list[str]
+
+class Prv_bestbuy_bestbuyReview_Out(TypedDict):
+    id: str
+    rating: float
+    title: str | None
+    text: str
+    author: str | None
+    location: str | None
+    postedAt: str | None
+    recommended: bool | None
 
 class Prv_bestbuy_listCategories_args_u1_In(TypedDict):
     id: str
@@ -99402,6 +99462,23 @@ class Prv_ssa_SsaRetirementBenefitAge_Out(TypedDict):
     claimAge: str
     monthlyBenefit: float
 
+class Prv_ssa_SsaSearchSiteArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_ssa_SsaSiteSearch_Out(TypedDict):
+    query: str
+    page: float
+    total: float | None
+    totalPages: float
+    results: list[Prv_ssa_SsaSiteSearchResult_Out]
+    sourceUrl: str
+
+class Prv_ssa_SsaSiteSearchResult_Out(TypedDict):
+    title: str
+    url: str
+    snippet: str
+
 class Prv_ssa_SsaGetBabyNamePopularityArgs_In(TypedDict):
     name: str
     sex: Literal["M"] | Literal["F"]
@@ -125654,6 +125731,16 @@ class Prv_abcnews(Protocol):
     transcripts, live blogs, authors and shows. Surveyed, not built yet.
     """
 
+    async def listAuthors(self, args: Prv_abcnews_ListAuthorsArgs_In, /) -> Prv_abcnews_AuthorList_Out:
+        """List ABC News's contributors from the /Author index, optionally filtered by a name
+        fragment: the finder for getAuthor.
+        """
+
+    async def getAuthor(self, args: Prv_abcnews_GetAuthorArgs_In, /) -> Prv_abcnews_Author_Out:
+        """Read an ABC News journalist's page by profile URL or slug: name, role, bio, bureaus,
+        desk, social accounts and recent stories when the site lists any.
+        """
+
     async def getLiveStream(self, /) -> Prv_abcnews_LiveStream_Out:
         """Read what ABC News Live is streaming now from /Live: the main stream's title, the
         scheduled show and its time slot, plus the other live feeds on that page (specials,
@@ -130327,6 +130414,15 @@ class Prv_bestbuy(Protocol):
         """Reads the shopper questions and answers posted on one Best Buy SKU, 20 a page (`page`
         from 1): question, answers, authors, helpful votes, and totals for the whole SKU. Some
         are written by Best Buy's AI and say so in `aiGenerated`.
+        """
+
+    async def getProductReviews(self, args: str | float | Prv_bestbuy_getProductReviews_args_u2_In, /) -> Prv_bestbuy_bestbuyReviewPage_Out:
+        """Reads customer reviews for one Best Buy SKU, 11 a page (`page` from 1): rating, title,
+        text, nickname, location, date, recommended flag, plus the rating breakdown.
+        bestbuy.com's own review page refuses us, so these come from the Canadian bestbuy.ca
+        reviews syndicated through Bazaarvoice; `warnings` states how many that is against the
+        count on the US product page (`totalOnProductPage`). Never treat it as the US review
+        set.
         """
 
     async def listCategories(self, args: str | Prv_bestbuy_listCategories_args_u1_In | None = None, /) -> Prv_bestbuy_bestbuyCategoryNode_Out:
@@ -171247,6 +171343,11 @@ class Prv_ssa(Protocol):
         date of birth and current yearly earnings: the benefit at the earliest claiming age,
         full retirement age and 70, plus disability and survivor figures. A rough estimate that
         assumes steady earnings.
+        """
+
+    async def searchSite(self, args: Prv_ssa_SsaSearchSiteArgs_In, /) -> Prv_ssa_SsaSiteSearch_Out:
+        """Search all of ssa.gov for a phrase: result titles, URLs and snippets, with the total hit
+        count and paging.
         """
 
     async def getBabyNamePopularity(self, args: Prv_ssa_SsaGetBabyNamePopularityArgs_In, /) -> Prv_ssa_SsaBabyNamePopularity_Out:
