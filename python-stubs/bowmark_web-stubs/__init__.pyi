@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 39c5e3729e6e466b92c8f927e8c582e7153b135cb6bd2c8d19b93b378adf3993
-# 104 capabilities, 1229 providers, 7707 typed functions, 20 refused.
+# Manifest version: 6f2946ac3982e0277bc50f8c1b52e1e1860c7c7aad4608401f1635543c7a7050
+# 104 capabilities, 1229 providers, 7708 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -28460,6 +28460,19 @@ class Prv_costar_CostarArticle_Out(TypedDict):
     section: str | None
     publishedAt: str | None
     isFree: bool
+
+class Prv_costco_CostcoWarehouseReceipt_Out(TypedDict):
+    id: str
+    purchasedAt: str | None
+    warehouse: str | None
+    total: float | None
+    items: list[Prv_costco_CostcoWarehouseReceipt_Out_items_item_Out]
+
+class Prv_costco_CostcoWarehouseReceipt_Out_items_item_Out(TypedDict):
+    name: str
+    itemNumber: str | None
+    quantity: float | None
+    amount: float | None
 
 class Prv_costco_CostcoOrderDetail_Out(TypedDict):
     id: str
@@ -136964,6 +136977,11 @@ class Prv_costco(Protocol):
     """Costco's own search-bar autocomplete suggestions, and its discounted gift cards with
     brand, face value and price.
     """
+
+    async def listWarehouseReceipts(self, opts: ConnectionOption | None = None, /) -> list[Prv_costco_CostcoWarehouseReceipt_Out]:
+        """The signed-in member's in-warehouse receipts from the last year: receipt barcode, date,
+        warehouse, total and the items on each.
+        """
 
     async def getOrder(self, orderNumber: str, opts: ConnectionOption | None = None, /) -> Prv_costco_CostcoOrderDetail_Out:
         """One of the signed-in member's Costco.com orders, by order number from listOrders: its

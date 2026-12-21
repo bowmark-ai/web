@@ -1,5 +1,5 @@
 {
-  "version": "39c5e3729e6e466b92c8f927e8c582e7153b135cb6bd2c8d19b93b378adf3993",
+  "version": "6f2946ac3982e0277bc50f8c1b52e1e1860c7c7aad4608401f1635543c7a7050",
   "units": {
     "address_validation": {
       "defs": {
@@ -58779,6 +58779,27 @@
     "providers.costco": {
       "defs": {},
       "functions": {
+        "listWarehouseReceipts": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getOrder": [
           {
             "name": "orderNumber",
@@ -59010,19 +59031,20 @@
         ]
       },
       "digests": {
-        "getOrder": "a3717edd3f6439a4",
-        "getMembership": "b2b8272bfb2e8e1f",
-        "listOrders": "da91d49242c89686",
-        "search": "46d96c7838dbea20",
-        "findProducts": "788c4cb4aea41e5a",
-        "getProduct": "a23d186a96c44391",
-        "listCategories": "0d2015d6368efc3f",
-        "listGiftCards": "8c5828bf76f4da2d",
-        "findWarehouses": "a6f7c5591896b542",
-        "getGasPrices": "5b2d6aa8118b3764",
-        "getMembershipPlans": "9cd4301afb013ff5",
-        "signup": "eda8730c13fc4830",
-        "confirmSignup": "a63e10fcd6af83ee"
+        "listWarehouseReceipts": "1c827be85af407d5",
+        "getOrder": "53e04572a6698585",
+        "getMembership": "bce76db876f4f62d",
+        "listOrders": "8b7b07bcddc33cfb",
+        "search": "bde215d895c920fb",
+        "findProducts": "df0bb6f5169b7e83",
+        "getProduct": "f3fa45820ce8734c",
+        "listCategories": "828d0152a03c5c7d",
+        "listGiftCards": "3795c0585d07f781",
+        "findWarehouses": "a8456c0bfe0951f8",
+        "getGasPrices": "1af3824dc8712270",
+        "getMembershipPlans": "d0ae5d05806460bd",
+        "signup": "9973f4e50619471e",
+        "confirmSignup": "dc7905b5796c9f49"
       }
     },
     "providers.costco_ca": {
