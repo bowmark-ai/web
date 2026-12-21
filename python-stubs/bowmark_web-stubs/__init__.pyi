@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b16d003bc70598fdc7872a74518bada43b30a49184cbb20a6376dd67007468b7
-# 104 capabilities, 1232 providers, 7728 typed functions, 20 refused.
+# Manifest version: 1308ff94430139c902621855f2b695e36ae985d4f0d0dd06766ae9bcf4be091e
+# 104 capabilities, 1233 providers, 7730 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -70478,6 +70478,51 @@ class Prv_merriam_webster_confirmSignup_return_u3_Out(TypedDict):
     connection: str | None
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
+
+class Prv_meso_watch_MesoWatchSearchArgs_In(TypedDict):
+    query: str
+    type: NotRequired[Literal["all"] | Literal["item"] | Literal["mob"] | Literal["quest"] | Literal["map"]]
+
+class Prv_meso_watch_MesoWatchSearchPage_Out(TypedDict):
+    results: list[Prv_meso_watch_MesoWatchHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_meso_watch_MesoWatchHit_Out(TypedDict):
+    type: str
+    slug: str
+    name: str
+    level: float | None
+    category: str | None
+    region: str | None
+    npc: str | None
+    market: Prv_meso_watch_MesoWatchMarket_Out | None
+    url: str
+
+class Prv_meso_watch_MesoWatchMarket_Out(TypedDict):
+    typical: float | None
+    low: float | None
+    high: float | None
+    trend7d: float | None
+    liquidity: str | None
+    snapshotAt: str | None
+
+class Prv_meso_watch_MesoWatchGetItemArgs_In(TypedDict):
+    slug: str
+
+class Prv_meso_watch_MesoWatchItem_Out(TypedDict):
+    slug: str
+    name: str
+    category: str | None
+    level: float | None
+    classes: list[str]
+    stats: Mapping[str, float]
+    droppedBy: list[str]
+    market: Prv_meso_watch_MesoWatchMarket_Out | None
+    url: str
 
 class Prv_metlife_MetlifeFindDentistsArgs_In(TypedDict):
     zip: str
@@ -154496,7 +154541,10 @@ class Prv_letterboxd(Protocol):
         """Reads a member's activity feed: every film they logged, with their own star rating, the
         date they watched it, whether it was a rewatch, whether they liked it, and the full text
         of any review they wrote. The review prose is the part no listing page carries. List and
-        like activity is skipped.
+        like activity is skipped. The feed holds only the member's latest activity (about 20
+        items) and has no further pages, so fewer rows than `limit` means the feed stopped, not
+        the member: the array's `coverage.stopReason` is then "source-cap". Older logs are in
+        `memberFilms`, without review text.
         """
 
     async def listFriendsActivity(self, args: Prv_letterboxd_listFriendsActivity_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_listFriendsActivity_return_Out:
@@ -157966,6 +158014,22 @@ class Prv_merriam_webster(Protocol):
     async def confirmSignup(self, args: Any, /) -> Prv_merriam_webster_confirmSignup_return_u0_Out | Prv_merriam_webster_confirmSignup_return_u1_Out | Prv_merriam_webster_confirmSignup_return_u2_Out | Prv_merriam_webster_confirmSignup_return_u3_Out:
         """Continues the sign-up `signup` started in this session with the emailed or texted
         `code`, the email's verification `link`, or the person's `phone`.
+        """
+
+class Prv_meso_watch(Protocol):
+    """meso.watch, the MapleStory Classic price tracker: search items, monsters, quests and
+    maps, and read an item's Free Market price and drops.
+    """
+
+    async def search(self, args: Prv_meso_watch_MesoWatchSearchArgs_In, /) -> Prv_meso_watch_MesoWatchSearchPage_Out:
+        """Searches MesoWatch's MapleStory Classic database for items, monsters, quests and maps by
+        name; items carry their 4-hour delayed Free Market price.
+        """
+
+    async def getItem(self, args: Prv_meso_watch_MesoWatchGetItemArgs_In, /) -> Prv_meso_watch_MesoWatchItem_Out | None:
+        """Reads one MapleStory Classic item by slug: Free Market price (typical, low, high, 7-day
+        trend, liquidity), level, classes, stats and the monsters that drop it. null when
+        unknown.
         """
 
 class Prv_metlife(Protocol):
@@ -163123,9 +163187,10 @@ class Prv_pgatour(Protocol):
     """
 
     async def getLeaderboard(self, args: Prv_pgatour_PgaTourLeaderboardArgs_In | None = None, /) -> Prv_pgatour_PgaTourLeaderboard_Out:
-        """Reads the PGA TOUR leaderboard — this week's event by default, or any past tournament by
-        id from getSchedule — with each player's position, score to par, thru, round scores and
-        total strokes.
+        """Reads the PGA TOUR leaderboard — the featured event by default (falls back to live or
+        recent completed scores from the schedule), or any past tournament by id from
+        getSchedule — with each player's position, score to par, thru, round scores and total
+        strokes.
         """
 
     async def getPlayer(self, args: Prv_pgatour_PgaTourPlayerArgs_In, /) -> Prv_pgatour_PgaTourPlayer_Out:
@@ -183432,6 +183497,7 @@ class BowmarkProviders(Protocol):
     mercari: Prv_mercari
     mergify: Prv_mergify
     merriam_webster: Prv_merriam_webster
+    meso_watch: Prv_meso_watch
     metlife: Prv_metlife
     microcenter: Prv_microcenter
     microsoft_365: Prv_microsoft_365

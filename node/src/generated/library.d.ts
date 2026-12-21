@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: b16d003bc70598fdc7872a74518bada43b30a49184cbb20a6376dd67007468b7
-// 104 capabilities, 1232 providers, 7756 typed functions, 20 refused.
+// Manifest version: 1308ff94430139c902621855f2b695e36ae985d4f0d0dd06766ae9bcf4be091e
+// 104 capabilities, 1233 providers, 7758 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,810 sites under bowmark.sites, 471,292 functions, sharing 6,787 interface(s).
 //
@@ -97778,7 +97778,10 @@ interface ListCoverage {
      * Reads a member's activity feed: every film they logged, with their own star rating, the date
      * they watched it, whether it was a rewatch, whether they liked it, and the full text of any
      * review they wrote. The review prose is the part no listing page carries. List and like
-     * activity is skipped.
+     * activity is skipped. The feed holds only the member's latest activity (about 20 items) and
+     * has no further pages, so fewer rows than `limit` means the feed stopped, not the member: the
+     * array's `coverage.stopReason` is then "source-cap". Older logs are in `memberFilms`, without
+     * review text.
      */
     memberDiary(args: {member: string, limit?: number}): Promise<LetterboxdDiaryEntry[]>;
 
@@ -107061,6 +107064,78 @@ interface MerriamWebsterWordFinderResult {
      * the email's verification `link`, or the person's `phone`.
      */
     confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+  }
+}
+
+declare namespace BowmarkProvider_meso_watch {
+  // ── MesoWatch — the unit's own declarations, verbatim ──
+interface MesoWatchMarket {
+  typical: number | null; // Typical Free Market price in mesos.
+  low: number | null;
+  high: number | null;
+  trend7d: number | null; // 7-day price change, percent.
+  liquidity: string | null; // e.g. "high".
+  snapshotAt: string | null; // The site's 4-hour delayed snapshot time.
+}
+
+interface MesoWatchSearchArgs {
+  query: string; // Item, monster, quest or map name, ≥ 2 chars, e.g. "shouldermail".
+  type?: "all" | "item" | "mob" | "quest" | "map"; // Default "all".
+}
+
+interface MesoWatchHit {
+  type: string; // item | mob | quest | map
+  slug: string; // Pass an item slug to getItem.
+  name: string;
+  level: number | null;
+  category: string | null; // Items only.
+  region: string | null; // Maps only.
+  npc: string | null; // Quests only.
+  market: MesoWatchMarket | null; // Items only.
+  url: string;
+}
+
+interface MesoWatchSearchPage {
+  results: MesoWatchHit[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface MesoWatchGetItemArgs {
+  slug: string; // Item slug from search, e.g. "blue-shouldermail", or the meso.watch/item/<slug> URL.
+}
+
+interface MesoWatchItem {
+  slug: string;
+  name: string;
+  category: string | null;
+  level: number | null;
+  classes: string[];
+  stats: Record<string, number>; // Equip stats by the site's own keys.
+  droppedBy: string[]; // Monster names.
+  market: MesoWatchMarket | null;
+  url: string;
+}
+
+  /**
+   * meso.watch, the MapleStory Classic price tracker: search items, monsters, quests and maps,
+   * and read an item's Free Market price and drops.
+   */
+  interface Unit {
+    /**
+     * Searches MesoWatch's MapleStory Classic database for items, monsters, quests and maps by
+     * name; items carry their 4-hour delayed Free Market price.
+     */
+    search(args: MesoWatchSearchArgs): Promise<MesoWatchSearchPage>;
+
+    /**
+     * Reads one MapleStory Classic item by slug: Free Market price (typical, low, high, 7-day
+     * trend, liquidity), level, classes, stats and the monsters that drop it. null when unknown.
+     */
+    getItem(args: MesoWatchGetItemArgs): Promise<MesoWatchItem | null>;
   }
 }
 
@@ -124186,7 +124261,7 @@ interface PexelsSearchResult {
 declare namespace BowmarkProvider_pgatour {
   // ── PGA TOUR — the unit's own declarations, verbatim ──
 interface PgaTourLeaderboardArgs {
-  tournamentId?: string; // e.g. "R2025014" from getSchedule; omit for this week's event
+  tournamentId?: string; // e.g. "R2025014" from getSchedule; omit for featured or recent scores
 }
 
 interface PgaTourLeaderboardRow {
@@ -124316,9 +124391,9 @@ interface PgaTourPlayerEnvelope {
    */
   interface Unit {
     /**
-     * Reads the PGA TOUR leaderboard — this week's event by default, or any past tournament by id
-     * from getSchedule — with each player's position, score to par, thru, round scores and total
-     * strokes.
+     * Reads the PGA TOUR leaderboard — the featured event by default (falls back to live or recent
+     * completed scores from the schedule), or any past tournament by id from getSchedule — with
+     * each player's position, score to par, thru, round scores and total strokes.
      */
     getLeaderboard(args?: PgaTourLeaderboardArgs): Promise<PgaTourLeaderboard>;
 
@@ -1186708,6 +1186783,7 @@ interface BowmarkProviders {
   mercari: BowmarkProvider_mercari.Unit;
   mergify: BowmarkProvider_mergify.Unit;
   merriam_webster: BowmarkProvider_merriam_webster.Unit;
+  meso_watch: BowmarkProvider_meso_watch.Unit;
   metlife: BowmarkProvider_metlife.Unit;
   microcenter: BowmarkProvider_microcenter.Unit;
   microsoft_365: BowmarkProvider_microsoft_365.Unit;

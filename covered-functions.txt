@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 172,845 sites, generated 2026-12-21.
+# Every website Bowmark covers and the functions it has: 172,846 sites, generated 2026-12-21.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -2153,7 +2153,6 @@
 = 5da14095 getInstallmentPlans#36bfe66c getLofFormBuilderFormById#e71e782c getMpGTMCode#599bdbd9 getMpGTMCodeHome#5966bae8 getMpGTMHead#599bdbd9 getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listLofFormBuilderFormList#d8b0ef9f listPickupLocations#c8bb71b4 read#b4631355 resolveUrl#2ae161e6 searchProducts#28889d32
 = 5db68333 continue_page#9bcf8552 fetch#6b27230d find_topics#c29ee868 recent_pages#b195198d search#bebf91c5 topic_pages#47d005bb
 = 5db9c073 getActorByHandle#5e374738 getActorByUrl#16b05852 getActorByUuid#c73287ab getArticleAnalytics#502f3cd2 getArticleByYearAndSlug#0a95b582 getArticleDraft#e9856f27 getCodeOfConduct#d7e7dfbe getFlagCaseByUuid#2f19564b getModerationStatistics#17fa18c6 getNewsScoreStatus#5966bae8 getOrphanMediaStatus#5966bae8 listAvailableLocales#36bfe66c listCodeOfConductProvisions#9b149fbc listModerationAppeals#5a3a7172 listNewsExcludedPatterns#5966bae8 listNewsPenalizedStories#5966bae8 listNewsPreferredSharers#5966bae8 listNewsStories#9923e562 listPersonalTimeline#6edeecf2 listPublicTimeline#91944e5a listRecommendedActors#5ed94ae1 listSanctionedActors#5966bae8 listSuggestedFilterLanguages#5966bae8 read#16ec3f98 searchModerationCases#81e6386b
-= 5dd4e989 get_item_price_and_info#598e3698 get_map_spawns#ab52a99b get_mob_drops#11648a1b get_quest_info#bcfbd4b2 search_maplestory_classic#6c4bc8fd
 = 5de9da5e ask_business#38a6348b cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#478dd105 create_cart#7859511f create_checkout#28d62b5e getVehicleClass get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 priceCabSideOption resolveFitment searchFits search_catalog#00f04bbe update_cart#e19c1555 update_checkout#b07b0bbe
 = 5e092e6c Aeza_account_info#b6b3a363 Aeza_domains_search#c1e6e27d Aeza_locations#fc4ff621 Aeza_products_list#49177692 Aeza_wiki_search#eedb15b3 healthCheck#f8bb5435
 = 5e104179 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listMfAlternateHreflang#846ce6dd listPickupLocations#c8bb71b4 read#4dfa491b resolveUrl#2ae161e6 searchProducts#5ac04471
@@ -2529,7 +2528,6 @@
 = 6e5e2b6b get_tournament#4ed63c93 search_tournaments#6e06ba65
 = 6e769ffa getAttributeOptionValues#a5b5b2b5 getCachedCurrency#36bfe66c getCheckCountry#46d5211e getGdprClaims#5966bae8 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAnafInfo#500fe530 listBlogAuthors#36bfe66c listBlogCategories#c13968d0 listBlogPosts#9e34dfab listCategories#36bfe66c listCategoryProducts#f692c99c listForms#bcc70eff listFreeGiftRules#5966bae8 listGdprcategories#5966bae8 listNavigation#70acc63f listPickupLocations#c8bb71b4 listProductAttributes#14991081 listProductLabels#5966bae8 listStorePickupLocations#5966bae8 read#c4d990b5 resolveUrl#c49860f3 searchLocationsSearch#65003f10 searchProducts#b4143fe0
 = 6e7d979d book_ad_campaign#2ec18d32 complete_pro_purchase#8c928f36 create_gift_link#9d3e259b get_ad_package#99a82ecf get_advertising_policy#99a82ecf get_ai_frontier#3a28661b get_ai_frontier_record#8823cf42 get_article#dbbf5179 get_benchmark_index#f7dbd25c get_campaign_status#6784bf2e get_data_capabilities#99a82ecf get_head_to_head#bb782707 get_head_to_head_leaderboard#436e12f4 get_licensing_catalog#0c59c1db get_licensing_instructions#99a82ecf get_model#bee1c482 get_pro_checkout_status#79eb7df8 get_pro_membership#99a82ecf get_pro_status#99a82ecf get_tech_index#bc751ea0 get_tech_index_evidence#8a466d84 latest_headlines#746b8f1a list_gift_links#9ba96637 list_stories#1fc2820a revoke_gift_link#bb3f4079 search_articles#9bae2fea search_head_to_heads#530391e9 search_models#fb8d7fa3 start_pro_checkout#171bcb1a top_stories#81f01ae1
-= 6e8c0de3 appraise_domain#54c40c1a brainstorm_names#7ecc0dcf buy_ai_tokens#4a266823 check_domain_availability#db1d2874 create_registrant_contact#ee810b2a create_website#fb070bc7 generate_domain_names#c00e9aba get_add_funds_coinbase_pay_link#ed479d9a get_ai_tokens_pay_link#65294353 get_checkout_link#68c06dc6 get_coinbase_payment_status#6dcdf1b4 get_domain_details#b9772e67 get_domain_purchase_coinbase_pay_link#65a4fb3a get_domain_purchase_pay_link#65a4fb3a get_domain_purchase_pay_link_guest#e8651d65 get_domain_register_coinbase_pay_link#5ccd05c6 get_domain_register_pay_link#5ccd05c6 get_domain_register_pay_link_guest#1c71a2c8 get_website_status#845f0579 purchase_domain#9c78f7ed regenerate_website_logo#f5441100 register_domain#fb823c7e register_domain_spt#803a5743 screen_trademark_conflicts#fe594e74 search_brandable_domains#7ecc0dcf
 = 6e8dbbae fetch_doc#cfed7460 search_docs#4578c3c8
 = 6e96fb94 fetch#8518ff77 get_city_rankings#daea6ffc get_collections#daea6ffc get_coverage#daea6ffc get_methodology#daea6ffc hotels_near#5b154490 search#176ab611
 = 6ea73f91 aggregate#ef0e36f7 authenticate#544ef628 count#fcb4699d describe_collection#bb96e2bc distinct#97755d02 get#d3291c9a get_learner_profile#1cdb78f0 get_learning_progress#f652a1e3 get_lesson_history#bbcad326 get_recent_activity#4717709d get_search_history#d6bb36bc get_vocabulary#9eac031e get_vocabulary_decks#1cdb78f0 list_collections#1cdb78f0 lookup_dictionary#e83dd28a query#d6f14c16 search_lessons#57c897ea send_email#d5bc9e67
@@ -2573,6 +2571,7 @@
 = 70741c5e cable_recommend_general#c19e8dda cable_recommend_solar#ba41dd3f configure_groepenkast#0d420c60 configure_schakelmateriaal#8cb254ee elektramat_help#3bdcd60f get_multiple_products#37258d48 groepenkast_calculate_prices#a5577437 groepenkast_get_bill_of_materials#8c7c906e groepenkast_get_build#0a218d52 kennis_artikelen#822ef0ef kennis_klantenservice#822ef0ef kennis_nen1010#822ef0ef kennis_productsupport#822ef0ef keuzehulp_list_environments#d8069b9d keuzehulp_run#bcf15a7e laadpaal_advies#39981aee laadpaal_get_station_details#6dcbbb34 netaansluiting_zoek#4d1b3fca schakelmateriaal_configure#1e2a602e search_get_product#43ab832e search_pages#822a7d34 search_product_terms#fcb62fbe search_products#df9de960 search_products_multi#2e4db200 search_related_products#7b90f8e2 thuisbatterij_advies#57bad818 thuisbatterij_noodstroom_advies#4df3cfd7 thuisbatterij_noodstroom_apparaten#6579a11e thuisbatterij_pakket#5a1e5833
 = 70790f4f browse-site#daea6ffc get-llms-txt#daea6ffc website-grader#daea6ffc
 = 708cbf39 fetch#7b22891c list_filters#daea6ffc notify_when_available#bf1c6358 search#92ace7bf subscribe_newsletter#f6d032c5
+= 70a4ebb9 getItem get_item_price_and_info#598e3698 get_map_spawns#ab52a99b get_mob_drops#11648a1b get_quest_info#bcfbd4b2 search search_maplestory_classic#6c4bc8fd
 = 70a5ee9e getCollection#eebb93b9 getContent#eebb93b9 getGiveaway#c73287ab getKit#eebb93b9 getListing#eebb93b9 getMenu#5966bae8 getOffer#c73287ab getOfferConfirmation#c73287ab getSellerCredits#5966bae8 listActiveListings#b1f3353c listBuyerOffers#b403455f listCollections#5aeaff11 listContents#f354a31e listGiveaways#9f629153 listKits#4580510b listKitsWithFilters#5af24f65 listLikedContents#b403455f listLikedKits#b403455f listNewsletterFeed#36bfe66c listPlayers#2c6139f7 listSellerListings#b403455f listShopFeed#5966bae8 listTeams#b403455f listTop5s#b403455f read#1e5d6c4f
 = 70a9c2ea get_booking_link#2b67f856 get_event#2b67f856 get_package_options#2b67f856 search_events#e6f1e2c8
 = 70aa7b9a get_price_drops#343b3dd5 get_product_prices#2c2823ba search_products#c6488dc4
@@ -4071,7 +4070,6 @@
 = b257366e get_ayah#ded91607 get_ayah_range#486d3265 get_surah#877208fd list_languages#daea6ffc resolve_quran_reference#de8143d8 search_quran#1fa12dac search_surahs#6fc27ef3 search_tafsir#969e87ff search_topics#eb95e7af
 = b26c51d8 find_company#f6ff7500 get_contact_methods#71fe7a64
 = b277a8c6 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#3929cbc6 resolveUrl#2ae161e6 searchProducts#28889d32 searchViewMoreFilter#b5c6d43a
-= b284a200 getNode#f25cfcc3 listAuthors#2ae9aadc listCategories#b62a4dd8 listContentNodes#2ae9aadc listContentTypes#53901ac2 listDistributors#d4d83afd listEntitlementRestrictions#36bfe66c listFeatures#b62a4dd8 listLocations#b62a4dd8 listMediaItems#b62a4dd8 listMenuItems#b62a4dd8 listMenus#b62a4dd8 listObituaries#d4d83afd listPages#d4d83afd listPlugins#d4d83afd listPostFormats#d4d83afd listPosts#d4d83afd listPrintSections#d4d83afd listPrintStati#d4d83afd listProductReviews#d4d83afd listPushSites#3a2b0eb2 listQueues#d4d83afd listRegisteredScripts#1b6b05a9 listRegisteredStylesheets#1b6b05a9 read#dbc15343
 = b286cefe getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#3fc4aeab resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
 = b28f571d draft_enquiry#3ca99caf get_confirmation_link#7221b87c search_insights#0ef06919 search_speakers#52cbbfad
 = b29194d5 get_collection#d5cc7148 get_series#f8865589 list_chapters#c7c672d8 list_collections#3316c131 list_genres#4fa502ca list_tags#43dd1026 search_series#680c209a
@@ -4467,7 +4465,6 @@
 = c152fdc3 get_irish_civil_parish#d0de99d6 get_irish_county#f9e8fc67 get_irish_land_parcel#82fbb9bb get_irish_parcel_at_point#bdb6991e get_irish_street#6dfc1fc8 get_irish_townland#113644f5 search_irish_places#fd4df822
 = c1652813 get_flooring_cost#e4246de0 search_flooring_guides#ae448e5c
 = c167a141 tallyfy.createChecklist#64559ad0 tallyfy.createProcess#64559ad0 tallyfy.createSOP#64559ad0 tallyfy.createWorkflow#64559ad0 tallyfy.recordAnswer#3fbbd515
-= c167e7e4 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#60baecb2 resolveUrl#2ae161e6 searchProducts#5ac04471
 = c17658c2 search_catalog#a5594f62
 = c1a1469d best_time_to_visit#a4b3664b climate_by_month#b059bbd2 ev_trip_cost#1a73e842 fuel_trip_cost#fcca3f6b list_climate_places#a6449078 road_distance#683e85d6
 = c1b728b2 get_account#fc4ff621 get_mockup#16235384 get_render#265af854 list_devices#fc4ff621 list_formats#fc4ff621 list_mockups#771041d2 list_renders#ad2fd1cf render_mockup#2ff0ce5b render_mockup_advanced#9832890e submit_feedback_to_mockuuups_team#c852605a upload_image#d32a4edf
@@ -57570,7 +57567,7 @@ atoleajewelry.com	bbc58b40
 atom-airsoft.fi	2d09b226
 atom-professional.com.ua	05a9bb9e
 atom-studios-us.myshopify.com	a9af6443
-atom.com	6e8c0de3
+atom.com	da39a3ee
 atom.com.au	bbc58b40
 atom8.co.za	bb34c1bd
 atomageindustries.myshopify.com	a9af6443
@@ -66088,7 +66085,6 @@ brookvilleshop.com	05a9bb9e
 broquetas.com	bb34c1bd
 bros-craft-brew.myshopify.com	a9af6443
 bross-2022.myshopify.com	a9af6443
-bross.com.ar	c32228dc
 brostrend.com	bbc58b40
 brotgefuehle.myshopify.com	a9af6443
 brothas.myshopify.com	61e64875
@@ -85153,7 +85149,6 @@ episod.com	05a9bb9e
 epitaph.com	97e5c747
 epiusa.myshopify.com	a9af6443
 epkweb.com	05a9bb9e
-eplaneta.rs	c167e7e4
 eplata.myshopify.com	a9af6443
 eplehuset.no	bbc58b40
 epler-health.myshopify.com	a9af6443
@@ -86854,6 +86849,7 @@ ezlive-webpia.myshopify.com	61e64875
 ezliving-interiors.ie	570bf51b
 ezlo.com	bbc58b40
 ezmx-9588.myshopify.com	a9af6443
+ezofficeinventory.com	da39a3ee
 ezone-fashion.myshopify.com	a9af6443
 ezonecomputer.com.my	bb34c1bd
 ezpaintedger.myshopify.com	a9af6443
@@ -110049,6 +110045,7 @@ kindergartenrocksresources.com	bb34c1bd
 kindergesundheit.myshopify.com	a9af6443
 kinderhood.ca	bbc58b40
 kinderkiez.myshopify.com	a9af6443
+kinderkraft.com	da39a3ee
 kinderkrebsstiftung.de	05a9bb9e
 kinderland.com.ar	bbc58b40
 kinderplanetcompany.com	bbc58b40
@@ -113160,6 +113157,7 @@ lazyleash.myshopify.com	a9af6443
 lazylizard.ie	bb34c1bd
 lazyoaf.com	a8234137
 lazypeachmerch.myshopify.com	a9af6443
+lazyweb.com	da39a3ee
 lazzoni-nl.myshopify.com	a9af6443
 lazzoni.com	a8234137
 lbaiet.com	bb34c1bd
@@ -117728,7 +117726,6 @@ macmedhealthcare.com.au	bb34c1bd
 macmillaneducation.direct	bbc58b40
 macnichol.com	bb34c1bd
 macomaboutique.com	a8234137
-macombdaily.com	b284a200
 macombmarineparts.com	bbc58b40
 macommunaute.ca	05a9bb9e
 macon-arts-alliance.myshopify.com	a9af6443
@@ -121513,7 +121510,7 @@ meskellmotorcycles.com	bb34c1bd
 mesmerizeindia.com	e6c30c75
 mesmerizeus.com	a8234137
 meso-beauty.com	bb34c1bd
-meso.watch	5dd4e989
+meso.watch	70a4ebb9
 mesoandmoretraining.co.uk	bb34c1bd
 mesonia.com	97e5c747
 mesotherapy.ca	a9af6443
@@ -122874,7 +122871,7 @@ misen.com	97e5c747
 miserybeerco.myshopify.com	a9af6443
 mises-merch.myshopify.com	a9af6443
 mish-mash-fashion.myshopify.com	a9af6443
-misha-and-puff.com	99ceb26b
+misha-and-puff.com	a9af6443
 mishabeats.myshopify.com	a9af6443
 mishalskart.com	bb34c1bd
 mishanto.com	bb34c1bd
@@ -140047,6 +140044,7 @@ puppetmasters-playground.myshopify.com	a9af6443
 puppetsunsun.com	bbc58b40
 puppies-paws-shop.myshopify.com	61e64875
 puppies-yoga.com	61e64875
+puppies.com	da39a3ee
 puppiesgear.com	bb34c1bd
 puppieslove.net	bb34c1bd
 puppiesoncall.com	bb34c1bd

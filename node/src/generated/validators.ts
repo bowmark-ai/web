@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: b16d003bc70598fdc7872a74518bada43b30a49184cbb20a6376dd67007468b7
-// 7728 checked, 20 unchecked.
+// Manifest version: 1308ff94430139c902621855f2b695e36ae985d4f0d0dd06766ae9bcf4be091e
+// 7730 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "b16d003bc70598fdc7872a74518bada43b30a49184cbb20a6376dd67007468b7",
+  "version": "1308ff94430139c902621855f2b695e36ae985d4f0d0dd06766ae9bcf4be091e",
   "units": {
     "address_validation": {
       "defs": {
@@ -153151,6 +153151,89 @@ export const VALIDATORS: ValidatorTable = {
         "confirmSignup": "16e8285326aad39d"
       }
     },
+    "providers.meso_watch": {
+      "defs": {
+        "MesoWatchGetItemArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "MesoWatchSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "all"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "item"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "mob"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "quest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "map"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MesoWatchSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getItem": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MesoWatchGetItemArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "0a56d27019a94c09",
+        "getItem": "3b52c031228c0da0"
+      }
+    },
     "providers.metlife": {
       "defs": {
         "MetlifeFindDentistsArgs": {
@@ -178956,12 +179039,12 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getLeaderboard": "75ab838c9e651e69",
-        "getPlayer": "47271b20c16711aa",
-        "getSchedule": "1b21eb7a403d03aa",
-        "getStatLeaders": "b0950186d7bf8f2e",
-        "listStats": "1028bc72cc34bae3",
-        "searchPlayers": "82d06f0918a06c27"
+        "getLeaderboard": "4d4d3782235d78a1",
+        "getPlayer": "080193643a99a828",
+        "getSchedule": "ff3b71f41e1bfe78",
+        "getStatLeaders": "a6002b3d85c0715e",
+        "listStats": "0ff2f9b0cc24e3c8",
+        "searchPlayers": "da1484ffbfdf984d"
       }
     },
     "providers.phenom": {

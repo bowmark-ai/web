@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,845 sites, generated 2026-12-21.
+# Every website Bowmark covers: 172,846 sites, generated 2026-12-21.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -57479,7 +57479,7 @@ blagsvetor.com	blagsvetor	22
 blahkoperah.myshopify.com	BlahkOperah	10
 blair-art-studios.myshopify.com	The Art of Technology Catalog	10
 blaircandy.com	Blair Candy Company	22
-blakc.co.in	Blakc	8
+blakc.co.in	Blakc	22
 blakclist.com	BlaKCList	6
 blake-pavey.myshopify.com	Blake Pavey	10
 blake-richardson-earthart.myshopify.com	Blake Richardson EarthArt	10
@@ -60199,7 +60199,6 @@ brookvilleshop.com	Brookvilleshop	4
 broquetas.com	BROQUETAS, S.L.	6
 bros-craft-brew.myshopify.com	Feel the Rain Brothers Brewing Co.	10
 bross-2022.myshopify.com	BROSS®	10
-bross.com.ar	bross.com.ar	8
 brostrend.com	BrosTrend Direct	22
 brotgefuehle.myshopify.com	Brotgefuehle	10
 brothas.myshopify.com	North Jerky	8
@@ -79153,7 +79152,7 @@ enviropackaging.com	EnviroPackaging	22
 enviroprint-australia-shop.myshopify.com	EnviroPrint Australia Online	10
 envirosafetyproducts.com	Enviro Safety Products	22
 envirospec.myshopify.com	EnviroSpec	10
-envisagedigital.co.uk	envisagedigital.co.uk	25
+envisagedigital.co.uk	envisagedigital.co.uk	26
 envisionbeauty.co.nz	Envision Beauty	6
 envisionfestival.myshopify.com	envisionfestival	10
 envisystem.com	Envisystem	6
@@ -79264,7 +79263,6 @@ episod.com	Episod	4
 epitaph.com	epitaph.com	14
 epiusa.myshopify.com	EpiUSA	10
 epkweb.com	Epkweb	4
-eplaneta.rs	eplaneta.rs	9
 eplata.myshopify.com	ePlata	10
 eplehuset.no	Eplehuset	22
 epler-health.myshopify.com	Epler Health	10
@@ -80965,6 +80963,7 @@ ezlive-webpia.myshopify.com	Cocokrew	8
 ezliving-interiors.ie	ezliving-interiors.ie	11
 ezlo.com	Ezlo - Property Empowered	22
 ezmx-9588.myshopify.com	EZ DreamsArchive	10
+ezofficeinventory.com	ezofficeinventory.com	71
 ezone-fashion.myshopify.com	ezone-fashion	10
 ezonecomputer.com.my	EZONE COMPUTER (INTERNATIONAL) SDN. BHD.	6
 ezpaintedger.myshopify.com	EZ Painting Tools	10
@@ -99062,7 +99061,7 @@ isfshopping.myshopify.com	ISFショッピング	10
 isgreat.co.uk	Isgreat	4
 isha-inspired.myshopify.com	Isha Casagrande	10
 ishababies.myshopify.com	Ishababies	10
-ishhaara.com	Ishhaara	9
+ishhaara.com	Ishhaara	24
 ishi-boutiques.myshopify.com	ISHI? Boutiques	10
 ishi-your-gerson-suppstore.myshopify.com	ISHI: Your Gerson Suppstore	10
 ishigaki-yaki-shop.myshopify.com	石垣焼窯元 Ishigaki-yaki Pottery Studio	10
@@ -104160,6 +104159,7 @@ kindergartenrocksresources.com	Kindergarten Rocks Resources	6
 kindergesundheit.myshopify.com	SpendenShop Stiftung Kindergesundheit	10
 kinderhood.ca	Kinderhood Toys & Gifts	22
 kinderkiez.myshopify.com	kinderkiez	10
+kinderkraft.com	kinderkraft.com	14
 kinderkrebsstiftung.de	Kinderkrebsstiftung	4
 kinderland.com.ar	Kinderland La Mayor Variedad de Juguetes	22
 kinderplanetcompany.com	Kinder Planet Company	22
@@ -107271,6 +107271,7 @@ lazyleash.myshopify.com	LazyLeash!	10
 lazylizard.ie	Lazy Lizard	6
 lazyoaf.com	Lazy Oaf	24
 lazypeachmerch.myshopify.com	lazypeachmusicfestival	10
+lazyweb.com	lazyweb.com	9
 lazzoni-nl.myshopify.com	LAZZONI Nederland	10
 lazzoni.com	LAZZONI Furniture	24
 lbaiet.com	Lbaiet	6
@@ -111839,7 +111840,6 @@ macmedhealthcare.com.au	MacMed Healthcare	6
 macmillaneducation.direct	Macmillan Education Direct	22
 macnichol.com	MacNichol Guitars	6
 macomaboutique.com	Macoma Boutique	24
-macombdaily.com	macombdaily.com	25
 macombmarineparts.com	MacombMarineParts.com	22
 macommunaute.ca	Macommunaute	4
 macon-arts-alliance.myshopify.com	Macon Arts Alliance	10
@@ -115624,7 +115624,7 @@ meskellmotorcycles.com	Meskell Motorcycles	6
 mesmerizeindia.com	mesmerizeindia.com	16
 mesmerizeus.com	Mesmerize India	24
 meso-beauty.com	Meso Beauty	6
-meso.watch	meso.watch	5
+meso.watch	MesoWatch	7
 mesoandmoretraining.co.uk	Meso and More Training	6
 mesonia.com	mesonia.com	14
 mesotherapy.ca	Mesotherapy.ca	10
@@ -116985,7 +116985,7 @@ misen.com	misen.com	14
 miserybeerco.myshopify.com	Misery Beer Co.	10
 mises-merch.myshopify.com	Mises Merch	10
 mish-mash-fashion.myshopify.com	Mish-Mash	10
-misha-and-puff.com	Misha & Puff	26
+misha-and-puff.com	Misha & Puff	10
 mishabeats.myshopify.com	Mishabeats	10
 mishalskart.com	Mishal's Kart	6
 mishanto.com	Mishanto London Jewellery	6
@@ -134158,6 +134158,7 @@ puppetmasters-playground.myshopify.com	PuppetMaster's Playground	10
 puppetsunsun.com	PUPPET SUNSUN 公式サイト	22
 puppies-paws-shop.myshopify.com	PUPPIES & PAWS	8
 puppies-yoga.com	Puppies&Yoga	8
+puppies.com	puppies.com	6
 puppiesgear.com	Puppies Gear	6
 puppieslove.net	Puppieslove	6
 puppiesoncall.com	puppiesoncall.com	6
