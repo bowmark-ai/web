@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,861 sites, generated 2026-12-21.
+# Every website Bowmark covers: 172,862 sites, generated 2026-12-21.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -78955,7 +78955,7 @@ enervis.de	Enervis	4
 enervit.com	enervit.com	24
 enervit.ee	Enervit	6
 enetautoparts.com	Enetautoparts	4
-enewtondesign.com	enewton	9
+enewtondesign.com	enewton	24
 eneybuoy.com	Eney Buoy	6
 enf-fonts.myshopify.com	darmolhimon	8
 enfababy.com	enfababy.com	14
@@ -84460,7 +84460,7 @@ footbike.ca	footbike.ca	10
 footcourt-eg.com	Footcourt Egypt	22
 footdistrict.com	footdistrict.com	14
 footdistrict.de	footdistrict.de	14
-footdistrict.pt	FOOTDISTRICT	22
+footdistrict.pt	FOOTDISTRICT	8
 foote-hair-care.myshopify.com	Foote Hair Care	10
 footerella.myshopify.com	Footerella	10
 footeria.com	Footeria	22
@@ -89972,7 +89972,7 @@ grahamrahalperformance.myshopify.com	Graham Rahal Performance	10
 grahonkakhel.co.in	Grahon ka Khel	6
 grahshantidhoop.com	Grah Shanti Dhoop	6
 grail-springs.myshopify.com	Grail Springs Retreat for Wellbeing	10
-grailzee.com	Grailzee	9
+grailzee.com	Grailzee	22
 grain-and-grange.myshopify.com	Grain and Grange	10
 grain-de-lin.myshopify.com	grain-de-lin	10
 grain-of-rice.myshopify.com	Grain of Rice	10
@@ -95897,7 +95897,7 @@ hulam-khroto.myshopify.com	HULAM	10
 hulashop.co.uk	Hula Shop Abbigliamento Bambini Online	22
 hulet-glass.myshopify.com	Hulet Glass	10
 hulivida.com	hulivida.com	10
-hulkapps.com	HulkApps	9
+hulkapps.com	HulkApps	22
 hulkmuscles.com	Hulk Muscles	6
 hulkoffofficial.myshopify.com	HULKOFF	10
 hull-stern.myshopify.com	Hull Stern	10
@@ -98406,7 +98406,7 @@ integritycommerce-fashion.myshopify.com	integritycommerce-fashion	10
 integritycontrol.co.za	Integrity Control Systems	6
 integritysafety.com	Integrity Safety	6
 integrum.co.za	Integrum Personal Protective Equipment	6
-integy.com	Integy Official Shop	22
+integy.com	Integy Official Shop	8
 integy.shop	integy.shop	14
 inteletool.myshopify.com	Inteletool	10
 inteligencia-quantica.myshopify.com	Inteligencia Quantica	10
@@ -135546,7 +135546,7 @@ rainwaterharvesting.co.uk	Rainwater Harvesting	6
 rainwear.com.tw	Rainwear	4
 rainwellness.ca	Rain Wellness	6
 rainydaymum.co.uk	Rainy Day Mum Shop	6
-rainyroses.com	RainyRoses	22
+rainyroses.com	RainyRoses	8
 raisacreationz.com	raisacreationz.com	22
 raise-swag-shop.myshopify.com	RAISE Swag Shop	10
 raise3d-eu.myshopify.com	Raise3D B.V.	10
@@ -136664,6 +136664,7 @@ redsuncollectables.com	Red Sun Collectables	24
 redtailparagliding.com	Red Tail Paragliding	6
 redtape.com	RedTape	22
 redtigercam.com	REDTIGER Official	22
+redtoolstore.com	redtoolstore.com	1
 reducations.myshopify.com	Reducations	10
 reducedtoclearonline.co.nz	Reduced to Clear	22
 reduceri.org	Reduceri.org	10
@@ -139267,7 +139268,7 @@ rosofo.com	rosofo.com	10
 rosoki.myshopify.com	ROSOKI	10
 ross-and-ross-gifts.myshopify.com	Ross & Ross Gifts	10
 ross-coppelman-goldsmith.myshopify.com	Ross Coppelman, Goldsmith	10
-ross-simons.com	Ross-Simons	22
+ross-simons.com	Ross-Simons	8
 ross-watson.myshopify.com	Ross Watson Gallery	10
 rossbe.com	Rossbe	4
 rossdale.com.au	Rossdale	6
@@ -141084,7 +141085,7 @@ sanbelle.de	San Bélle	22
 sanborn-fire-maps.myshopify.com	Sanborn Fire Maps	10
 sancesareo.eu	Azienda Agricola San Cesareo	6
 sanchezpeinado.gallery	Jose Sánchez Peinado	6
-sanctionsnow.com	Sanction Skate And Snow	24
+sanctionsnow.com	Sanction Skate And Snow	8
 sanctuary-organics.myshopify.com	Sanctuary Organics	10
 sanctuary-ritual-shop.myshopify.com	Sanctuary Ritual Shop	10
 sanctuary-wellness-spa-2072.myshopify.com	Wrenwell	10
@@ -166811,7 +166812,7 @@ vwthemes.com	VW Themes	22
 vwvanpartsdirect.co.uk	VW Van Parts Direct	6
 vwyqzy-6s.myshopify.com	Samuel Wilkinson shop	10
 vx-3.com	VX3	8
-vxb.com	VXB Bearings	9
+vxb.com	VXB Bearings	22
 vxcase.com.br	VX Case	22
 vxe.com	VXE Studio	22
 vxels.com	Vxels SVG and Vector Cutting File Shop	6
@@ -166948,7 +166949,7 @@ wahoo-industries.myshopify.com	Wahoo Industries	10
 wahoos.com	Wahoos	4
 wahs.com.au	WA Hospitality Supply	6
 waiakea-3.myshopify.com	Waiakea	10
-waiglobal.com	waiglobal.com	25
+waiglobal.com	waiglobal.com	26
 waihana.myshopify.com	WAIHANA	10
 waikikidive.com	Waikiki Dive Centre Scuba Dive Equipment Singapore	6
 waikikitrolley.com	Waikikitrolley	4
