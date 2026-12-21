@@ -1,5 +1,5 @@
 {
-  "version": "c2d29637f6cb9018c46fbabdbb08d17cad9676843a1306b30272c2610d738b51",
+  "version": "c86fafbf8654b664d142c649e5136a3a743feeb29aa702c3e347a1ecffb9cad4",
   "units": {
     "address_validation": {
       "defs": {
@@ -82819,6 +82819,18 @@
             }
           ]
         },
+        "ExpediaGetTripArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "itineraryNumber",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "ExpediaListDealsArgs": {
           "k": "object",
           "props": [
@@ -83308,6 +83320,106 @@
             "optional": true
           }
         ],
+        "getTrip": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "ExpediaGetTripArgs"
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listSavedLists": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getRewards": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getProfile": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "searchCruises": [
           {
             "name": "args",
@@ -83400,21 +83512,25 @@
         ]
       },
       "digests": {
-        "searchPackages": "9f3adb07b63cccbe",
-        "searchFlights": "e4d8f1ada2be6045",
-        "suggestDestinations": "d7f79f2039e91f36",
-        "getHotelDetails": "a5636982ffffdfb4",
-        "getHotelReviews": "106c4ad14a4be25b",
-        "searchCars": "ba0d8eb50f9eb562",
-        "searchActivities": "ac014f38407cf2a8",
-        "listDeals": "7cf779cb0f6d0e1b",
-        "listTrips": "12fd7d0e2d03f86f",
-        "searchCruises": "01081c51c7937b66",
-        "getActivityDetails": "636fd7a9061404e4",
-        "searchVacationRentals": "488125e92b073218",
-        "searchHotels": "7385833efaecf8cd",
-        "signup": "8fa161d05f8ef133",
-        "confirmSignup": "b8c83484d3de8d76"
+        "searchPackages": "516dd2ea33a8e996",
+        "searchFlights": "1dbff98095aa2a82",
+        "suggestDestinations": "2633177b6724fd4b",
+        "getHotelDetails": "06c752d620cb8682",
+        "getHotelReviews": "1c66a6987baca86b",
+        "searchCars": "7f9ffd42882545c2",
+        "searchActivities": "c8bf1c5973691f7e",
+        "listDeals": "eb8d67b1956e8c0d",
+        "listTrips": "1c008f2ba436cd20",
+        "getTrip": "2a19129bd7a5035f",
+        "listSavedLists": "826d2f957267166e",
+        "getRewards": "00f615c9e78386c1",
+        "getProfile": "9019cc6f7aceabfe",
+        "searchCruises": "2aceebdae596a896",
+        "getActivityDetails": "43281bd44dd75786",
+        "searchVacationRentals": "c244cee262d55b6c",
+        "searchHotels": "2dab1daf96c57c06",
+        "signup": "0b062ab34d5dca6c",
+        "confirmSignup": "b6715fd6bd404abf"
       }
     },
     "providers.expireddomains": {
@@ -115599,6 +115715,18 @@
             }
           ]
         },
+        "HuggingFaceFollowArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "user",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "HuggingFaceLikeArgs": {
           "k": "object",
           "props": [
@@ -116921,6 +117049,64 @@
             "optional": false
           }
         ],
+        "followUser": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFaceFollowArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "unfollowUser": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HuggingFaceFollowArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "runSpace": [
           {
             "name": "args",
@@ -117341,54 +117527,56 @@
         ]
       },
       "digests": {
-        "listTrendingModels": "7bec7f65fd74dfdb",
-        "searchModels": "d58de32ff3677ac7",
-        "getModel": "49bbd05326d81792",
-        "searchDatasets": "5e112859d6fe60e5",
-        "listTrendingDatasets": "17b921e367ad0e8b",
-        "getDataset": "eab2fc63faecd168",
-        "listDatasetSplits": "077653c66efbcd60",
-        "previewDatasetRows": "a88a1708792e2020",
-        "searchDatasetRows": "97595278823d3da7",
-        "searchSpaces": "cca74731945958e3",
-        "listTrendingSpaces": "ae143a4ab222a83b",
-        "getSpace": "e31e9f6a5e68e340",
-        "quickSearch": "680f36605357f95a",
-        "listTasks": "f552003f6840345e",
-        "listRepoFiles": "20043ae34548f58b",
-        "getRepoFile": "b54f82556f3000de",
-        "listRepoCommits": "cef70aee0646142c",
-        "listDiscussions": "c3fcb6baaa7e7000",
-        "getDiscussion": "57fae83a99126cfc",
-        "getUser": "bd22a40060c96554",
-        "getOrganization": "bd22a40060c96554",
-        "listRepoLikers": "086012243c8e2bf6",
-        "listOrganizationMembers": "7b2249e42cabe568",
-        "listUserFollowers": "7b2249e42cabe568",
-        "listUserFollowing": "7b2249e42cabe568",
-        "searchCollections": "35803b7f95ac7f03",
-        "getCollection": "a46abe17c3b778b4",
-        "listUserActivity": "ceb52b78375a4adf",
-        "listDailyPapers": "fabf21eff37f39cf",
-        "searchPapers": "0140a361ae52bdd8",
-        "getPaper": "ec1def42f5337c02",
-        "listPosts": "50c4e1ea8e58ba7e",
-        "runSpace": "c785a42d2f736d2e",
-        "listBlogPosts": "bbab113de654e7c3",
-        "getMyAccount": "4fa2ba9438cf611b",
-        "listNotifications": "63b32c0e0744b405",
-        "likeRepo": "7ed53ac721a4480e",
-        "unlikeRepo": "7ed53ac721a4480e",
-        "createCollection": "41180ee468e4e652",
-        "addToCollection": "a4bd9ceae4c001a7",
-        "deleteCollection": "49c3179a552ed6d7",
-        "createRepo": "e96cc99c4b4acb33",
-        "deleteRepo": "c16949c092f14e88",
-        "uploadFile": "fac4345f017a8964",
-        "updateRepoSettings": "90726137afd896eb",
-        "createDiscussion": "5dc38980628eba11",
-        "commentOnDiscussion": "309cb26a5d607268",
-        "requestRepoAccess": "bd859a86bc0954b7"
+        "listTrendingModels": "5c8581d95a2cb23c",
+        "searchModels": "6ed7ce069b73e9ba",
+        "getModel": "a46ef42451929822",
+        "searchDatasets": "d4de90714633d21d",
+        "listTrendingDatasets": "0fb988a432d3eda6",
+        "getDataset": "63e7f8d2e1d2f561",
+        "listDatasetSplits": "45521ec03a4c55b8",
+        "previewDatasetRows": "d7ba7b516a41b36a",
+        "searchDatasetRows": "ec4b10e1b9c424aa",
+        "searchSpaces": "b6a0355d07f834d7",
+        "listTrendingSpaces": "9fad42d547ad19ae",
+        "getSpace": "c148f31b8b5b6722",
+        "quickSearch": "3616727e2deab60b",
+        "listTasks": "11388302eb8e6534",
+        "listRepoFiles": "b8e34e4065425274",
+        "getRepoFile": "f127c470a39b7b28",
+        "listRepoCommits": "775ec59cbd9263fd",
+        "listDiscussions": "d06d93377042d310",
+        "getDiscussion": "2e75b0e843026362",
+        "getUser": "96d3e7aeb81cea4b",
+        "getOrganization": "96d3e7aeb81cea4b",
+        "listRepoLikers": "fc9393b119a42beb",
+        "listOrganizationMembers": "7d10706e52967e48",
+        "listUserFollowers": "7d10706e52967e48",
+        "listUserFollowing": "7d10706e52967e48",
+        "searchCollections": "c43909c0adbb8be6",
+        "getCollection": "22a6ee05ba0f4bdd",
+        "listUserActivity": "f5b2e0e4b4edd145",
+        "listDailyPapers": "ebe90eba4ed2924e",
+        "searchPapers": "c07625ffe0acd8fa",
+        "getPaper": "3429594f5d35b59b",
+        "listPosts": "29cc7c7c6455a8f5",
+        "followUser": "8dfe26d1edfd770d",
+        "unfollowUser": "8dfe26d1edfd770d",
+        "runSpace": "e4b9a626cb63f279",
+        "listBlogPosts": "91bc8f8358bf60e2",
+        "getMyAccount": "fb7e6ec13314812b",
+        "listNotifications": "ace0fc07a80d83e1",
+        "likeRepo": "373cb4874641caf3",
+        "unlikeRepo": "373cb4874641caf3",
+        "createCollection": "f6c855173a7bb3f0",
+        "addToCollection": "d549019cfe37d75a",
+        "deleteCollection": "bcf4212d9e98e505",
+        "createRepo": "77c7c47228100687",
+        "deleteRepo": "ab711460c3b0b1cd",
+        "uploadFile": "05aa02261b542d35",
+        "updateRepoSettings": "47cebe61b6b36d32",
+        "createDiscussion": "9781fa3646bbb1d2",
+        "commentOnDiscussion": "135f053ed7eb1272",
+        "requestRepoAccess": "a8f5124a30469f63"
       }
     },
     "providers.hulu": {

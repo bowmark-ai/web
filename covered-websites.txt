@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,854 sites, generated 2026-12-21.
+# Every website Bowmark covers: 172,856 sites, generated 2026-12-21.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -52107,7 +52107,7 @@ austinmahjongsocial.myshopify.com	Austin Mahjong Social	10
 austinmahonemerch.myshopify.com	Austin Mahone Merch	10
 austinnaturalmattress.com	Austin Natural Mattress	6
 austins-shoes.myshopify.com	Austin's Shoes	10
-austinsdiving.com	austinsdiving.com	11
+austinsdiving.com	austinsdiving.com	9
 austinselectronics.com	Austin’s Electronics Store	22
 austinsnell.myshopify.com	Austin Snell	10
 austinvapeandsmoke.com	Austin Vape and Smoke	6
@@ -65644,6 +65644,7 @@ ciavento.com.br	Ciavento	4
 cibacco.myshopify.com	Cibacco	10
 cibaria.myshopify.com	Cibaria Store Supply	10
 cibimarket.co.uk	Cibimarket.co.uk - The best E-commerce of Italian Food in UK	10
+cibo.hk	cibo.hk	61
 ciboulette-shop.myshopify.com	Ciboulette	10
 cibpartners.co.za	CIB Partners	6
 cic.com	Cic	4
@@ -80745,7 +80746,7 @@ expataudio.myshopify.com	expataudio	10
 expatria.myshopify.com	Expatria Technologies	10
 expatrie.myshopify.com	Expatrié	10
 expbux.com	Expbux	4
-expedia.com	Expedia	13
+expedia.com	Expedia	17
 expedition-souvenirs.myshopify.com	Expedition Souvenirs	10
 expedition33.com	expedition33.com	10
 expeditions.com	expeditions.com	25
@@ -83894,6 +83895,7 @@ flora-decor.com	Flora-decor	4
 flora-p.myshopify.com	Flora P. Photography	10
 flora-parfums.com	Flora-parfums	4
 flora-perfume.ir	Flora-perfume	4
+flora.ai	flora.ai	72
 flora4pets.com	Biflora 4 Pets	22
 floraandco-paris.com	Flora and co	22
 florabelle.com.au	Florabelle Living	22
@@ -95851,7 +95853,7 @@ hugeicons.com	hugeicons.com	6
 hugesupplements.com	Huge Supplements	8
 hugezone-sa.com	hugezone-sa.com	16
 huggingbay.xyz	huggingbay.xyz	6
-huggingface.co	Hugging Face	51
+huggingface.co	Hugging Face	53
 hughcampbellhairgroup.com	Hugh Campbell Hair Group	6
 hughculloty.ie	Hugh Culloty, Tralee, Kerry	6
 hughesp1.myshopify.com	hughesp1	10
@@ -113568,7 +113570,7 @@ marlboroughofengland.com	Marlborough of England	6
 marlenafrank.myshopify.com	marlenafrank	10
 marlenespetshop.com	marlenespetshop.com	14
 marley.de	Marley Deutschland GmbH	22
-marleylilly.com	Marleylilly	9
+marleylilly.com	Marleylilly	22
 marleymag.com	MARLEY Magazine	6
 marleymensgroomingco.com	Marley Men's Grooming Co	6
 marleyvalentine.myshopify.com	Marley Valentine	10
@@ -130705,7 +130707,7 @@ pineappleexpressto.com	Pineapple Express TO	6
 pineapplesupport.org	Pineapplesupport	4
 pineapplewakepark.myshopify.com	Pineapplewakeshop	10
 pineapplewillys.myshopify.com	Pineapple Willy's Gift Shop	10
-pinecone.io	pinecone.io	3
+pinecone.io	pinecone.io	1
 pineconeindia.in	Pine cone™	24
 pinecrestfabrics.com	Pine Crest Fabrics	6
 pinehillsnursery.com	Pine Hills Nursery	6
@@ -169713,7 +169715,7 @@ wollsalon.myshopify.com	Wollsalon	10
 wolplein.nl	Wolplein.nl	22
 wolters-kluwer-elm-solutions.myshopify.com	Wolters Kluwer ELM Solutions	10
 wolverine-1.myshopify.com	wolverine-1	10
-wolverinesports.com	wolverinesports.com	14
+wolverinesports.com	wolverinesports.com	1
 wolvesfc.myshopify.com	Wolves	10
 wolvesofhades.myshopify.com	Wolves of Hades	10
 wolveswithin.myshopify.com	Wolves Within	10

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 172,854 sites, generated 2026-12-21.
+# Every website Bowmark covers and the functions it has: 172,856 sites, generated 2026-12-21.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -172,7 +172,6 @@
 = 07fc0b03 app_click#4117fd31 app_double_click#667f3bd3 app_drag#946b94bd app_key#a542e37d app_list_windows#a78570e1 app_mousedown#ba627da6 app_mouseup#ba627da6 app_screenshot#2d09a6b7 app_scroll#71934576 app_select_window#e0b39a88 app_type#f813a5a0 app_wait#c75b313d browser_add_init_script#7fa09b5a browser_block_requests#70be0b99 browser_capture_start#dcf18ab6 browser_capture_stop#a78570e1 browser_click#6e76823a browser_click_text#2bb6a294 browser_close_tab#125aa46e browser_download#eb33a423 browser_download_click#f0f13810 browser_drag#9cf2bcb1 browser_evaluate#436e2c6b browser_extract_text#40ba5460 browser_follow_link#8369108f browser_get_captured#471a7441 browser_get_cookie#93b019b0 browser_get_frame_content#085a78c8 browser_get_inputs#c7c92434 browser_get_links#1adb2cbf browser_get_storage#27585e80 browser_list_pages#a78570e1 browser_navigate#2fd0446a browser_new_incognito_tab#a134cea9 browser_new_tab#2e8dc035 browser_save_image#9d6e8448 browser_save_images_zip#03679fcd browser_save_mhtml#56e03ba6 browser_save_pdf#6c0a1283 browser_save_text#ebb8f9c3 browser_screenshot#47d071c2 browser_scroll#e41de98f browser_set_cookie#29632e16 browser_set_geolocation#2d700615 browser_set_locale#60e0fbe2 browser_set_storage#c2dee3c7 browser_set_timezone#eaf5fc88 browser_type#9f05ba3a browser_unblock_requests#a78570e1 browser_wait#99d848b4 browser_wait_for#1443e903 egress_options#a6449078 osint_analyze_document#2ced1af1 osint_email_accounts#0843e436 osint_fetch_archived#320b9520 osint_github_emails#49a40ed9 osint_username_search#6b715df1 osint_wayback#95ea020b session_close#84a618c9 session_launch#288cacef session_list#a6449078 storage_list#4cca3328 storage_read#6dbfc28a storage_save#6c8ca72c web_search#81c92d90 workspaces#a6449078
 = 0801e0a8 getProject searchIssues searchMergeRequests searchProjects
 = 0804c33e getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#9a3bf2a1 resolveUrl#2ae161e6 searchProducts#5ac04471
-= 081425df getActivityDetails getHotelDetails getHotelReviews listDeals listTrips searchActivities searchCars searchCruises searchFlights searchHotels searchPackages searchVacationRentals suggestDestinations
 = 081e2650 findArticles getArticle
 = 08264d3b cart_link#89b49267 check_domains#6655d278 check_trademark#9ef5d422 check_usernames#6b5fd3b6 search_domains#d2d227c9
 = 082739ce add_product#33c5886f check_idea#76777507 check_listing#a28ef353 get_product#71132873 search_products#f25ff67a
@@ -2457,7 +2456,6 @@
 = 6afa732d query_docs_filesystem_cosmos#1c279d62 search_cosmos#d5bf627d submit_feedback#7fd329e5
 = 6b1ab2c2 create_website_with_ai#11eb35a4
 = 6b1db980 astro_clock#7ce31f87 compare_moments#75d63b41 find_players#e0102651 find_venues#3d984e6a get_event#f824a14f get_event_chart#f60c8676 get_event_compare#f824a14f get_event_conditions#f824a14f get_event_moments#57cf4d36 get_event_personnel#f824a14f get_event_read#35b61c16 get_lab#a6449078 get_player#c685f2c6 get_team#f824a14f get_venue#c685f2c6 list_changed_games#7e5259c2 list_events#1ba11985 list_leagues#4b7d04fc list_sports#a6449078 list_teams#7e5259c2 sky_now#7e5259c2 venue_clock#f51875cd venue_conditions#f51875cd
-= 6b25f7b2 addToCollection commentOnDiscussion createCollection createDiscussion createRepo deleteCollection deleteRepo getCollection getDataset getDiscussion getModel getMyAccount getOrganization getPaper getRepoFile getSpace getUser hf_fs#730d1e06 hf_whoami#fc4ff621 hub_repo_details#38b8b7a7 likeRepo listBlogPosts listDailyPapers listDatasetSplits listDiscussions listNotifications listOrganizationMembers listPosts listRepoCommits listRepoFiles listRepoLikers listTasks listTrendingDatasets listTrendingModels listTrendingSpaces listUserActivity listUserFollowers listUserFollowing previewDatasetRows quickSearch requestRepoAccess runSpace searchCollections searchDatasetRows searchDatasets searchModels searchPapers searchSpaces unlikeRepo updateRepoSettings uploadFile
 = 6b265825 excerpt_text#0303f0cd get_config#ba2d31a2 get_count#a8b87f16 get_metadata#b70dc87a get_testimonials#5966bae8 process_numbers#27b97445 render#c032b867 search_users#312c968a spawn_process#4508cbe3 update_user#162cc096
 = 6b4dbeaa search-circuits#ade34216 search-hotels#7b3c2e3a search-packages#66ee05d5
 = 6b657db0 estimate_ai_footprint#e75eeaa4 make_ai_use_card#beea2351 read_ai_environment_guide#6772774e search_ai_environment_guides#c2966ba1
@@ -2547,6 +2545,7 @@
 = 6f140bf9 askQuestion#632959df getPage#f65a821c searchDocumentation#4d1ed5f9 sendFeedback#3594c775
 = 6f19e9eb discoverEvents getEvent getGuestList
 = 6f21d6f0 buscar_vinos#c1aeb5b2
+= 6f2a6251 getActivityDetails getHotelDetails getHotelReviews getProfile getRewards getTrip listDeals listSavedLists listTrips searchActivities searchCars searchCruises searchFlights searchHotels searchPackages searchVacationRentals suggestDestinations
 = 6f3f8fb2 getAvailableLocales#36bfe66c getContent#5a23c8c9 getContentIdByPath#56c517b0 getContentPreview#a716d104 getPage#5b28c058 getPageContentPrompt#765e3ac3 getSitemap#9ae7bef5 getSitemapIndex#cfbddecc getSitemapPage#34648316 listContentPathsById#e84999c1 listContents#4530ae17 listPaths#229d3044 listPathsByBasePath#8057206f listRedirects#da9e4d04 listRewrites#da9e4d04 read#d4070904 search#a7b7bca5
 = 6f6876c1 get_everyday_article#da714bb4 get_guide#819d6418 get_myth_check#86d7726a get_story#0c37f046 list_pages#430ee15a search_content#8ee98312
 = 6f6d5dcd about_vicatoo#fc4ff621 check_availability#e74c4c7c get_hotel_details#74bef1b6 get_hotel_reviews#957b18ba get_room_video#79257890 get_room_video_file#5893824b search_hotels#8f5be092
@@ -4519,6 +4518,7 @@
 = c395a403 list_datasets#d70cbbe1 query#422bce12
 = c399b105 getMedia#36bfe66c getNetgen#36bfe66c getNode#51fc9958 read#5efa3950
 = c39a83ac get_image#d631e746 search_image_tools#91068e91 search_images#a30b1336
+= c39fcf87 addToCollection commentOnDiscussion createCollection createDiscussion createRepo deleteCollection deleteRepo followUser getCollection getDataset getDiscussion getModel getMyAccount getOrganization getPaper getRepoFile getSpace getUser hf_fs#730d1e06 hf_whoami#fc4ff621 hub_repo_details#38b8b7a7 likeRepo listBlogPosts listDailyPapers listDatasetSplits listDiscussions listNotifications listOrganizationMembers listPosts listRepoCommits listRepoFiles listRepoLikers listTasks listTrendingDatasets listTrendingModels listTrendingSpaces listUserActivity listUserFollowers listUserFollowing previewDatasetRows quickSearch requestRepoAccess runSpace searchCollections searchDatasetRows searchDatasets searchModels searchPapers searchSpaces unfollowUser unlikeRepo updateRepoSettings uploadFile
 = c3a25067 check_location#ff0552b0 get_listing#270c35ac search_listings#dce3408c
 = c3aa1a41 check_domain_availability#245ee110 get_cloud_server_pricing#daea6ffc get_domain_pricing#daea6ffc get_email_pricing#daea6ffc get_mail_relay_pricing#daea6ffc get_ssl_products#daea6ffc get_web_hosting_pricing#daea6ffc list_services#daea6ffc
 = c3b22768 query_docs_filesystem_tiny_fish#1c279d62 search_tiny_fish#58af85d0 submit_feedback#7fd329e5
@@ -71540,6 +71540,7 @@ ciavento.com.br	05a9bb9e
 cibacco.myshopify.com	a9af6443
 cibaria.myshopify.com	a9af6443
 cibimarket.co.uk	a9af6443
+cibo.hk	da39a3ee
 ciboulette-shop.myshopify.com	a9af6443
 cibpartners.co.za	bb34c1bd
 cic.com	05a9bb9e
@@ -86641,7 +86642,7 @@ expataudio.myshopify.com	a9af6443
 expatria.myshopify.com	a9af6443
 expatrie.myshopify.com	a9af6443
 expbux.com	05a9bb9e
-expedia.com	081425df
+expedia.com	6f2a6251
 expedition-souvenirs.myshopify.com	a9af6443
 expedition33.com	d4328d3f
 expeditions.com	463b0e55
@@ -89790,6 +89791,7 @@ flora-decor.com	05a9bb9e
 flora-p.myshopify.com	a9af6443
 flora-parfums.com	05a9bb9e
 flora-perfume.ir	05a9bb9e
+flora.ai	da39a3ee
 flora4pets.com	bbc58b40
 floraandco-paris.com	bbc58b40
 florabelle.com.au	bbc58b40
@@ -101747,7 +101749,7 @@ hugeicons.com	1e172e6d
 hugesupplements.com	61e64875
 hugezone-sa.com	fde950fe
 huggingbay.xyz	a45b7d18
-huggingface.co	6b25f7b2
+huggingface.co	c39fcf87
 hughcampbellhairgroup.com	bb34c1bd
 hughculloty.ie	bb34c1bd
 hughesp1.myshopify.com	a9af6443

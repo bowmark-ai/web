@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c2d29637f6cb9018c46fbabdbb08d17cad9676843a1306b30272c2610d738b51
-# 104 capabilities, 1236 providers, 7750 typed functions, 20 refused.
+# Manifest version: c86fafbf8654b664d142c649e5136a3a743feeb29aa702c3e347a1ecffb9cad4
+# 104 capabilities, 1236 providers, 7756 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -39769,6 +39769,40 @@ class Prv_expedia_ExpediaTrip_Out(TypedDict):
     status: str | None
     url: str
 
+class Prv_expedia_ExpediaGetTripArgs_In(TypedDict):
+    itineraryNumber: str
+
+class Prv_expedia_ExpediaTripDetail_Out(TypedDict):
+    itineraryNumber: str
+    title: str | None
+    status: str | None
+    startDate: str | None
+    endDate: str | None
+    items: list[Prv_expedia_ExpediaTripDetail_Out_items_item_Out]
+    url: str
+
+class Prv_expedia_ExpediaTripDetail_Out_items_item_Out(TypedDict):
+    type: str | None
+    title: str | None
+
+class Prv_expedia_ExpediaSavedLists_Out(TypedDict):
+    lists: list[Prv_expedia_ExpediaSavedLists_Out_lists_item_Out]
+
+class Prv_expedia_ExpediaSavedLists_Out_lists_item_Out(TypedDict):
+    id: str
+    name: str
+    itemCount: float | None
+
+class Prv_expedia_ExpediaRewards_Out(TypedDict):
+    tier: str | None
+    pointsBalance: float | None
+    memberId: str | None
+
+class Prv_expedia_ExpediaProfile_Out(TypedDict):
+    name: str | None
+    email: str | None
+    memberId: str | None
+
 class Prv_expedia_ExpediaSearchCruisesArgs_In(TypedDict):
     destination: str
     limit: NotRequired[float]
@@ -54788,6 +54822,14 @@ class Prv_huggingface_HuggingFacePost_Out_author_u0_Out(TypedDict):
 class Prv_huggingface_HuggingFacePost_Out_reactions_item_Out(TypedDict):
     reaction: str | None
     count: float | None
+
+class Prv_huggingface_HuggingFaceFollowArgs_In(TypedDict):
+    user: str
+
+class Prv_huggingface_HuggingFaceFollowSet_Out(TypedDict):
+    user: str
+    following: bool
+    url: str
 
 class Prv_huggingface_HuggingFaceRunSpaceArgs_In(TypedDict):
     space: str
@@ -143099,6 +143141,30 @@ class Prv_expedia(Protocol):
         out it pauses the run for a sign-in. Never books.
         """
 
+    async def getTrip(self, args: str | Prv_expedia_ExpediaGetTripArgs_In, opts: ConnectionOption | None = None, /) -> Prv_expedia_ExpediaTripDetail_Out:
+        """Reads one of the signed-in caller's Expedia trips — `bowmark.providers.expedia.getTrip({
+        itineraryNumber: "72345" })`, the number `listTrips` returns — with its dates, status
+        and bookings. Needs the caller signed in to Expedia. Never books.
+        """
+
+    async def listSavedLists(self, opts: ConnectionOption | None = None, /) -> Prv_expedia_ExpediaSavedLists_Out:
+        """Lists the signed-in caller's Expedia saved lists —
+        `bowmark.providers.expedia.listSavedLists()` — with each list's id, name and item count.
+        Needs the caller signed in to Expedia. Never books.
+        """
+
+    async def getRewards(self, opts: ConnectionOption | None = None, /) -> Prv_expedia_ExpediaRewards_Out:
+        """Reads the signed-in caller's Expedia One Key tier and points balance —
+        `bowmark.providers.expedia.getRewards()`. Needs the caller signed in to Expedia. Never
+        books.
+        """
+
+    async def getProfile(self, opts: ConnectionOption | None = None, /) -> Prv_expedia_ExpediaProfile_Out:
+        """Reads the signed-in caller's Expedia profile name and email —
+        `bowmark.providers.expedia.getProfile()`. Needs the caller signed in to Expedia. Never
+        books.
+        """
+
     async def searchCruises(self, args: str | Prv_expedia_ExpediaSearchCruisesArgs_In, /) -> Prv_expedia_ExpediaCruiseSearch_Out:
         """Reads Expedia's own cruise sailings for a destination —
         `bowmark.providers.expedia.searchCruises({ destination: "Bahamas" })`, one of Alaska,
@@ -150548,6 +150614,16 @@ class Prv_huggingface(Protocol):
     async def listPosts(self, args: Prv_huggingface_HuggingFacePostsArgs_In, /) -> Prv_huggingface_HuggingFacePosts_Out:
         """The Hub's social posts feed, newest first (`limit` 1-10, default 10); pass
         coverage.nextCursor as `after` for older posts. Example: listPosts({ limit: 10 }).
+        """
+
+    async def followUser(self, args: Prv_huggingface_HuggingFaceFollowArgs_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceFollowSet_Out:
+        """Follows a user or organisation (`user`, a username) as the signed-in caller; it notifies
+        them. Example: followUser({ user: "some-user" }).
+        """
+
+    async def unfollowUser(self, args: Prv_huggingface_HuggingFaceFollowArgs_In, opts: ConnectionOption | None = None, /) -> Prv_huggingface_HuggingFaceFollowSet_Out:
+        """Stops following a user or organisation (`user`) as the signed-in caller. Example:
+        unfollowUser({ user: "some-user" }).
         """
 
     async def runSpace(self, args: Prv_huggingface_HuggingFaceRunSpaceArgs_In, /) -> Prv_huggingface_HuggingFaceSpaceRun_Out:

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c2d29637f6cb9018c46fbabdbb08d17cad9676843a1306b30272c2610d738b51
-// 104 capabilities, 1236 providers, 7778 typed functions, 20 refused.
+// Manifest version: c86fafbf8654b664d142c649e5136a3a743feeb29aa702c3e347a1ecffb9cad4
+// 104 capabilities, 1236 providers, 7784 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,849 sites under bowmark.sites, 471,915 functions, sharing 6,809 interface(s).
 //
@@ -60627,6 +60627,36 @@ interface ExpediaTrip {
   url: string;
 }
 
+interface ExpediaGetTripArgs {
+  itineraryNumber: string; // the number listTrips returns
+}
+
+interface ExpediaTripDetail {
+  itineraryNumber: string;
+  title: string | null;
+  status: string | null;
+  startDate: string | null;
+  endDate: string | null;
+  items: { type: string | null; title: string | null }[];
+  url: string;
+}
+
+interface ExpediaSavedLists {
+  lists: { id: string; name: string; itemCount: number | null }[];
+}
+
+interface ExpediaRewards {
+  tier: string | null;
+  pointsBalance: number | null;
+  memberId: string | null;
+}
+
+interface ExpediaProfile {
+  name: string | null;
+  email: string | null;
+  memberId: string | null;
+}
+
   /**
    * Expedia flight search (offers with airline, times, stops, duration, price), destination
    * autocomplete, and hotel search: the hotels Expedia lists for a destination and dates, each
@@ -60721,6 +60751,34 @@ interface ExpediaTrip {
      * it pauses the run for a sign-in. Never books.
      */
     listTrips(opts?: ConnectionOption): Promise<ExpediaTripList>;
+
+    /**
+     * Reads one of the signed-in caller's Expedia trips — `bowmark.providers.expedia.getTrip({
+     * itineraryNumber: "72345" })`, the number `listTrips` returns — with its dates, status and
+     * bookings. Needs the caller signed in to Expedia. Never books.
+     */
+    getTrip(args: string | ExpediaGetTripArgs, opts?: ConnectionOption): Promise<ExpediaTripDetail>;
+
+    /**
+     * Lists the signed-in caller's Expedia saved lists —
+     * `bowmark.providers.expedia.listSavedLists()` — with each list's id, name and item count.
+     * Needs the caller signed in to Expedia. Never books.
+     */
+    listSavedLists(opts?: ConnectionOption): Promise<ExpediaSavedLists>;
+
+    /**
+     * Reads the signed-in caller's Expedia One Key tier and points balance —
+     * `bowmark.providers.expedia.getRewards()`. Needs the caller signed in to Expedia. Never
+     * books.
+     */
+    getRewards(opts?: ConnectionOption): Promise<ExpediaRewards>;
+
+    /**
+     * Reads the signed-in caller's Expedia profile name and email —
+     * `bowmark.providers.expedia.getProfile()`. Needs the caller signed in to Expedia. Never
+     * books.
+     */
+    getProfile(opts?: ConnectionOption): Promise<ExpediaProfile>;
 
     /**
      * Reads Expedia's own cruise sailings for a destination —
@@ -83395,6 +83453,16 @@ interface HuggingFaceNotifications {
   coverage: ListCoverage; // rows returned vs held: "limit" = your limit cut it and coverage.nextCursor (pass as `after`) reads on; "complete" = nothing left
 }
 
+interface HuggingFaceFollowArgs {
+  user: string;
+}
+
+interface HuggingFaceFollowSet {
+  user: string;
+  following: boolean;
+  url: string;
+}
+
   /**
    * Hugging Face (huggingface.co) — the trending models and datasets on the Hub right now,
    * keyword search over every public model and dataset (by name, author or task, sorted by
@@ -83667,6 +83735,18 @@ interface HuggingFaceNotifications {
      * coverage.nextCursor as `after` for older posts. Example: listPosts({ limit: 10 }).
      */
     listPosts(args: HuggingFacePostsArgs): Promise<HuggingFacePosts>;
+
+    /**
+     * Follows a user or organisation (`user`, a username) as the signed-in caller; it notifies
+     * them. Example: followUser({ user: "some-user" }).
+     */
+    followUser(args: HuggingFaceFollowArgs, opts?: ConnectionOption): Promise<HuggingFaceFollowSet>;
+
+    /**
+     * Stops following a user or organisation (`user`) as the signed-in caller. Example:
+     * unfollowUser({ user: "some-user" }).
+     */
+    unfollowUser(args: HuggingFaceFollowArgs, opts?: ConnectionOption): Promise<HuggingFaceFollowSet>;
 
     /**
      * Calls a running public Gradio Space's own API the way its Submit button does and returns the
