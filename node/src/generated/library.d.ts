@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 5ec51d8ebefc819b18705514418f9ba7578b50e35ae8c6e63658543834a97ab4
-// 104 capabilities, 1229 providers, 7738 typed functions, 20 refused.
+// Manifest version: 3be7ed1c490d25d1a18feb73badf3e0e057b4e73ac84234757149b3a9245b34c
+// 104 capabilities, 1229 providers, 7739 typed functions, 20 refused.
 // 155,913 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 33,409 sites under bowmark.sites, 450,807 functions, sharing 6,619 interface(s).
 //
@@ -56082,6 +56082,10 @@ interface MyImpact {
   streaks: number | null; // Current streak count, null when the page does not carry one
 }
 
+interface ChatList {
+  chats: { id: string /* Conversation id */; title: string /* Conversation title */ }[];
+}
+
   /**
    * Ecosia search engine: autocomplete suggestions for a partial query (suggest is built; web,
    * image, news and video search, AI Chat, weather and the tree-planting reports are queued).
@@ -56092,6 +56096,12 @@ interface MyImpact {
      * caller signed in to Ecosia.
      */
     getMyImpact(opts?: ConnectionOption): Promise<MyImpact>;
+
+    /**
+     * The signed-in caller's saved Ecosia AI Chat conversations (Recents) with each id and title.
+     * Needs the caller signed in to Ecosia.
+     */
+    listChats(opts?: ConnectionOption): Promise<ChatList>;
 
     /**
      * Ecosia web search: ranked results (title, link, site, snippet) for a query, 10 per page. A

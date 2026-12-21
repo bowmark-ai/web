@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 5ec51d8ebefc819b18705514418f9ba7578b50e35ae8c6e63658543834a97ab4
-// 7710 checked, 20 unchecked.
+// Manifest version: 3be7ed1c490d25d1a18feb73badf3e0e057b4e73ac84234757149b3a9245b34c
+// 7711 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "5ec51d8ebefc819b18705514418f9ba7578b50e35ae8c6e63658543834a97ab4",
+  "version": "3be7ed1c490d25d1a18feb73badf3e0e057b4e73ac84234757149b3a9245b34c",
   "units": {
     "address_validation": {
       "defs": {
@@ -76953,6 +76953,27 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "listChats": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "search": [
           {
             "name": "args",
@@ -77075,21 +77096,22 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getMyImpact": "52eea7338eb4f319",
-        "search": "3607230f39dd7ce6",
-        "searchImages": "2775447b267a35bb",
-        "searchNews": "74184d7a5c6af709",
-        "searchVideos": "056ebe98f32f765e",
-        "listMarkets": "e2ce3f9288ea340e",
-        "getImpactCounters": "2d153fb980bd6171",
-        "suggest": "3320abc740fc2008",
-        "listTreeUpdates": "c361945f855c98af",
-        "getWeather": "cd1dad9b3af654f8",
-        "listPlantingProjects": "031167ea00a3c311",
-        "listFinancialReports": "af43b6d4dbd7d425",
-        "getFinancialReport": "676e907e40f5fb4a",
-        "signup": "cf0f3fecd4febbb3",
-        "confirmSignup": "195c2641b3b715e6"
+        "getMyImpact": "4f6845a1ecc6ed51",
+        "listChats": "2d05dcae31a22413",
+        "search": "e7453512f627f86f",
+        "searchImages": "dc37513e282aed95",
+        "searchNews": "9d3e114e18b7325c",
+        "searchVideos": "9b051dab0566f282",
+        "listMarkets": "5555ce1f533e50dd",
+        "getImpactCounters": "be9cd41df031976a",
+        "suggest": "3668190266edd24e",
+        "listTreeUpdates": "59d076e4a4b85ccb",
+        "getWeather": "04cc9bad11ff1d18",
+        "listPlantingProjects": "980ec46c69cb82fa",
+        "listFinancialReports": "192b8e2df14491a6",
+        "getFinancialReport": "29b911e14ed659c3",
+        "signup": "742536be74b7100b",
+        "confirmSignup": "6bf7d5c8ea4fa088"
       }
     },
     "providers.edjoin": {

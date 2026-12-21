@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 5ec51d8ebefc819b18705514418f9ba7578b50e35ae8c6e63658543834a97ab4
-# 104 capabilities, 1229 providers, 7710 typed functions, 20 refused.
+# Manifest version: 3be7ed1c490d25d1a18feb73badf3e0e057b4e73ac84234757149b3a9245b34c
+# 104 capabilities, 1229 providers, 7711 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -36405,6 +36405,13 @@ class Prv_ecosia_MyImpact_Out(TypedDict):
     growthPoints: float
     seeds: float
     streaks: float | None
+
+class Prv_ecosia_ChatList_Out(TypedDict):
+    chats: list[Prv_ecosia_ChatList_Out_chats_item_Out]
+
+class Prv_ecosia_ChatList_Out_chats_item_Out(TypedDict):
+    id: str
+    title: str
 
 class Prv_ecosia_SearchArgs_In(TypedDict):
     query: str
@@ -140950,6 +140957,11 @@ class Prv_ecosia(Protocol):
     async def getMyImpact(self, opts: ConnectionOption | None = None, /) -> Prv_ecosia_MyImpact_Out:
         """The signed-in caller's Ecosia impact profile: growth points, seeds and streaks. Needs
         the caller signed in to Ecosia.
+        """
+
+    async def listChats(self, opts: ConnectionOption | None = None, /) -> Prv_ecosia_ChatList_Out:
+        """The signed-in caller's saved Ecosia AI Chat conversations (Recents) with each id and
+        title. Needs the caller signed in to Ecosia.
         """
 
     async def search(self, args: Prv_ecosia_SearchArgs_In, /) -> Prv_ecosia_SearchResults_Out:
