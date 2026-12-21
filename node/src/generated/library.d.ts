@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c86fafbf8654b664d142c649e5136a3a743feeb29aa702c3e347a1ecffb9cad4
-// 104 capabilities, 1236 providers, 7784 typed functions, 20 refused.
+// Manifest version: c50599e369f3b8621e16f59512d94c55c412026833de443e7e8f2fdb2cb12f57
+// 104 capabilities, 1236 providers, 7785 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,849 sites under bowmark.sites, 471,915 functions, sharing 6,809 interface(s).
 //
@@ -875,6 +875,19 @@ interface businessCheckEmailReachResult {
   warnings: string[];
 }
 
+interface businessTechSignalsResult {
+  domain: string;
+  platform: string | null;
+  tech: string[];
+  api: { docsUrl: string | null; hasPublicApi: boolean };
+  integrations: { pageUrl: string | null; zapier: boolean };
+  aiFeature: boolean;
+  web: { domainRegisteredAt: string | null; domainAgeYears: number | null; firstArchivedAt: string | null };
+  missing: string[];
+  trace: { key: string; cached: boolean; ms: number }[];
+  warnings: string[];
+}
+
   /**
    * Facts about a business (name, phone, LinkedIn, socials) read from its own site, one lookup
    * per key per run.
@@ -893,6 +906,14 @@ interface businessCheckEmailReachResult {
      * read is wired later.
      */
     findSocials(target: {domain?: string, company?: string, address?: string, person?: {name: string, company?: string, linkedin?: string, x?: string}, known?: {basics?: businessBasics, missing?: string[]}}): Promise<businessFindSocialsResult>;
+
+    /**
+     * Technology and web signals from a business's own site: platform (Shopify, WordPress, ...),
+     * analytics and widget tech, public API docs, integrations page and Zapier link, an AI
+     * feature, domain age (RDAP) and first Internet Archive snapshot. Engineers, last release and
+     * funding come from other sources and are listed in `missing`.
+     */
+    techSignals(target: {domain: string}): Promise<businessTechSignalsResult>;
 
     /**
      * Whether mail to an address can plausibly arrive: its mail host (Google, Microsoft, ...) from

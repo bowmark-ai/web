@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c86fafbf8654b664d142c649e5136a3a743feeb29aa702c3e347a1ecffb9cad4
-# 104 capabilities, 1236 providers, 7756 typed functions, 20 refused.
+# Manifest version: c50599e369f3b8621e16f59512d94c55c412026833de443e7e8f2fdb2cb12f57
+# 104 capabilities, 1236 providers, 7757 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -750,6 +750,39 @@ class Cap_business_businessSocialProfile_Out(TypedDict):
     followers: float | None
     lastPostAt: str | None
     active: bool | None
+
+class Cap_business_techSignals_target_In(TypedDict):
+    domain: str
+
+class Cap_business_businessTechSignalsResult_Out(TypedDict):
+    domain: str
+    platform: str | None
+    tech: list[str]
+    api: Cap_business_businessTechSignalsResult_Out_api_Out
+    integrations: Cap_business_businessTechSignalsResult_Out_integrations_Out
+    aiFeature: bool
+    web: Cap_business_businessTechSignalsResult_Out_web_Out
+    missing: list[str]
+    trace: list[Cap_business_businessTechSignalsResult_Out_trace_item_Out]
+    warnings: list[str]
+
+class Cap_business_businessTechSignalsResult_Out_api_Out(TypedDict):
+    docsUrl: str | None
+    hasPublicApi: bool
+
+class Cap_business_businessTechSignalsResult_Out_integrations_Out(TypedDict):
+    pageUrl: str | None
+    zapier: bool
+
+class Cap_business_businessTechSignalsResult_Out_web_Out(TypedDict):
+    domainRegisteredAt: str | None
+    domainAgeYears: float | None
+    firstArchivedAt: str | None
+
+class Cap_business_businessTechSignalsResult_Out_trace_item_Out(TypedDict):
+    key: str
+    cached: bool
+    ms: float
 
 class Cap_business_checkEmailReach_target_In(TypedDict):
     email: NotRequired[str]
@@ -123617,6 +123650,13 @@ class Cap_business(Protocol):
         """Social accounts for a business (from its own site) or a person (from profile URLs you
         pass). Each row carries network, handle, url; follower counts and activity come when a
         platform read is wired later.
+        """
+
+    async def techSignals(self, target: Cap_business_techSignals_target_In, /) -> Cap_business_businessTechSignalsResult_Out:
+        """Technology and web signals from a business's own site: platform (Shopify, WordPress,
+        ...), analytics and widget tech, public API docs, integrations page and Zapier link, an
+        AI feature, domain age (RDAP) and first Internet Archive snapshot. Engineers, last
+        release and funding come from other sources and are listed in `missing`.
         """
 
     async def checkEmailReach(self, target: Cap_business_checkEmailReach_target_In, /) -> Cap_business_businessCheckEmailReachResult_Out:

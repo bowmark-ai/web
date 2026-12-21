@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,856 sites, generated 2026-12-21.
+# Every website Bowmark covers: 172,858 sites, generated 2026-12-21.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -54215,7 +54215,7 @@ batc.org.uk	Batc	4
 batch-brewing-company.myshopify.com	Batch Brewing Company	10
 batchatelier.myshopify.com	Batch Atelier	10
 batclipofmaine.myshopify.com	Batclip	10
-bateel.com	bateel.com	26
+bateel.com	bateel.com	28
 batela.com	Batela	22
 batemanbooks.co.nz	Bateman Books	6
 bateriascapsa.com	Bateriascapsa	4
@@ -62669,7 +62669,6 @@ caracaranyc.com	Cara Cara	24
 caracole.com	Caracole	22
 caraconkledecorativefinishes.myshopify.com	Cara Conkle Decorative Finishes	10
 caraghnurseries.ie	Caragh Nurseries	6
-caraielli.ro	caraielli.ro	1
 carambastored2c.myshopify.com	Caramba Store	10
 caramel-shop.co.uk	Caramel	24
 caramelkids.ir	Caramelkids	4
@@ -63985,6 +63984,7 @@ cellavent.de	Cellavent Healthcare	22
 cellbell.in	Cellbell	22
 cellbes.dk	cellbes.dk	15
 cellbes.fi	cellbes.fi	15
+cellbes.no	cellbes.no	15
 cellblock-fcs-llc.myshopify.com	CellBlock	10
 cellcore.com	CellCore Biosciences	22
 cellecor.com	Cellecor	24
@@ -70877,6 +70877,7 @@ dailybebe.com	dailybebe.com	1
 dailybliss-co.myshopify.com	Daily Bliss	10
 dailybrett.myshopify.com	Our Daily Brett Online Market	10
 dailybulletin.com	dailybulletin.com	25
+dailycamera.com	dailycamera.com	25
 dailychemist.com	Daily Chemist	6
 dailyclout.io	Dailyclout	4
 dailydigest.com	dailydigest.com	12
@@ -77517,7 +77518,6 @@ egyptian-milk-by-jada-ross.myshopify.com	Skin By Jada Ross	10
 egyptmuscle.com	Egyptmuscle	4
 egyptology.store	Egyptology	6
 egyptprivatedaytours.com	Egypt Private Day Tours - Egyptmania	6
-egyptra.pro	egyptra.pro	9
 egyptschools.info	Egyptschools	4
 egyptvitamins.com	Egypt Vitamins	6
 egypuppy.com	EgyPuppy Pet Shop Online	6
@@ -101324,7 +101324,7 @@ johntreed.myshopify.com	John T. Reed	10
 johnycarribean.com	JOHNYCARRIBEAN	22
 joiaellery.myshopify.com	Joia Ellery	10
 joiipetcare.com	Joii Pet Shop	22
-join-eby.com	join-eby.com	1
+join-eby.com	join-eby.com	16
 join-or-die-knives.myshopify.com	Join or Die Knives	10
 joinblvd.com	Boulevard	15
 joinclubsoda.com	Club Soda	6
@@ -126112,7 +126112,7 @@ ookoodook.myshopify.com	Ookoodook	10
 oolabe.myshopify.com	Oolabe	10
 ooliganpress.com	Ooligan Press	4
 oolios.myshopify.com	OOLiOS Frozen Asian Food Online Shop	10
-oomiay.com	oomiay.com	1
+oomiay.com	oomiay.com	14
 oomium.com	oomium.com	6
 ooni.com	Ooni USA	24
 oonobeef.myshopify.com	ローストビーフ大野	10
@@ -126239,7 +126239,7 @@ opentable.com	OpenTable	7
 openthings.io	Openthings	4
 opentofu.org	opentofu.org	7
 opentracking.co.uk	Opentracking	4
-opentrain.ai	opentrain.ai	4
+opentrain.ai	opentrain.ai	200
 openview.co.za	openview.co.za	10
 openweathermap.org	openweathermap.org	6
 openzeppelin.com	openzeppelin.com	8
@@ -141742,7 +141742,7 @@ saxxunderwear.com	saxxunderwear.com	14
 saxy-keith.myshopify.com	Saxy Keith	10
 say-it-mean-it.myshopify.com	Say It Mean It	10
 say-love-for-hair.myshopify.com	Say Love For Hair	10
-saya.pk	SAYA	9
+saya.pk	SAYA	22
 sayabirmingham.com	Birmingham Indian Vegetarian Caterers	6
 sayadnajd.com	sayadnajd.com	16
 saybeam.com	Saybeam	22
@@ -145137,6 +145137,7 @@ shopurbangreenhouse.myshopify.com	Urban Greenhouse Hydroponics	10
 shopuriel.com	Uriel Pharmacy	6
 shopusagossip.com	Shopusagossip	4
 shopusars.com	USA Restaurant Suppliers	22
+shopvac.com	shopvac.com	14
 shopvalleygal.myshopify.com	The Valley Gal Boutique	10
 shopvalleyofficial.myshopify.com	Valley	10
 shopvanina.myshopify.com	vanina	10
@@ -149323,6 +149324,7 @@ sportsinvites.com	Sports Invites	6
 sportsmallegypt.com	Sports Mall	22
 sportsman4x4.com	Homepage -	6
 sportsmansreloads.com	SportsmansReloads	6
+sportsmart.com.au	sportsmart.com.au	14
 sportsmed-fitness.co.uk	SportsMed Fitness	6
 sportsmitts.co.uk	Sportsmitts	4
 sportspar-gmbh.myshopify.com	Sportspar GmbH	10
@@ -154415,7 +154417,7 @@ tellermitte.de	Tellermitte	4
 tellution.myshopify.com	Tellution	10
 tellyventure.myshopify.com	tellyventure	10
 telmov.mx	telmov.mx	8
-telnyx.com	telnyx.com	6
+telnyx.com	telnyx.com	16
 telofill.com	Telofill	8
 telonline-us.myshopify.com	eCommerce	10
 telos.net	telos.net	7
@@ -168791,7 +168793,7 @@ whoosh-motorsports.myshopify.com	whoosh motorsports	10
 whooshmotorsports.com	whooshmotorsports.com	14
 whooshy-shop.myshopify.com	Shayza : Accessoires de mode africains raffinés	10
 whoosmart.com	Whoosmart	4
-whoppah.com	whoppah.com	7
+whoppah.com	whoppah.com	8
 whos-right-podcast.myshopify.com	Who's Right Podcast	10
 whosonthemove.com	Whosonthemove	4
 whpjewellers.com	WHP Jewellers	22

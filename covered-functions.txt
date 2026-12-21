@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 172,856 sites, generated 2026-12-21.
+# Every website Bowmark covers and the functions it has: 172,858 sites, generated 2026-12-21.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -5098,7 +5098,6 @@
 = dcf96206 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#16bb876a resolveUrl#2ae161e6 searchProducts#5ac04471
 = dd15e2fe get_adventure_details#6e65ab29 get_brand_guidelines#adf29ff3 get_design_tokens#9c778715 get_listing_details#68acb90d get_story_details#f517b9b0 search_stays#d99c64ad
 = dd1952e5 getJob searchJobs
-= dd25243d check_availability#e0d903dc check_hotel_pickup#434fe8a3 compare_tours#a1139c27 get_booking_policies#f9271cbb get_price_quote#6c42c332 get_tour_details#8e9714a3 get_tour_reviews#a1c896d5 list_destinations#38e86003 search_tours#22bc461d
 = dd351e86 add_chapter#79b78bd8 add_character#63a6e586 add_episode#5eaf06eb add_scene#761af4a7 attach_scene_video#db1a2ca0 cancel_operation#a3b708be clear_scene_transitions#6b4a1fc6 create_project#ea21c53c duplicate_scene#b4e7764b generate_bgm#8315d37d generate_character_images#c0c95190 generate_characters#c0c95190 generate_first_frame_image#6f32766b generate_image#16d5bc1a generate_plot#c0c95190 generate_scene_images#c0c95190 generate_scene_videos#d2e0ee95 generate_ui#27659df2 generate_video#acec1639 get_account#daea6ffc get_chapter_lock#a652b133 get_character_image_history#0ac0ea7e get_characters#5217a8d3 get_creation_options#83160cf2 get_credit_balance#daea6ffc get_first_frame_image_history#a6f6d463 get_media_asset#528afefa get_operation#c56f5402 get_plot_outline#5217a8d3 get_project#13a89536 get_project_status#13a89536 get_publish_status#13a89536 get_scene_image_history#a6f6d463 get_scene_video_history#a6f6d463 get_scenes#5217a8d3 get_story#13a89536 get_ui_history#d14f975e list_available_tools#6fe9c737 list_media_assets#e8633cca list_operations#c76870ab list_projects#637b4dac list_workflow_asset_versions#8ebb6d25 move_scenes#400e7fc2 publish_project#b5a56766 regenerate_character_image#d69ab27f regenerate_character_sheet#f8539e99 regenerate_scene_image#6f32766b regenerate_scene_video#b91ea6bb remove_chapter#eb62bc4b remove_character#da980f02 remove_episode#1330c8d0 remove_scene#58c0c411 remove_scenes#6b4a1fc6 render_creation_menu#1d27b5ab reorder_scene#4afd5b1a select_asset_version#338ec6cb set_chapter_lock#48a5d772 set_chapter_start_episode#577c77e8 synthesize_dialogue#2896a79d update_chapter#37c5ceb0 update_character#c90d7f04 update_episode#5a3b6210 update_episode_positions#3ad31844 update_generation_config#900492f3 update_project_title#6fa4b302 update_scene#3eae9164 update_scene_positions#3ad31844 update_story#413b2390 update_ui_config#f0b5c971 validate_publish#13a89536
 = dd3ebbef calculate_deposit_earnings_difference#0323eb24 check_auto_carrier_quality#8a9ef271 compare_auto_quotes#98eb2a85 compare_deposit_options#f5de2223 compare_home_equity_payments#e00c233c get_cd_rates#5c155824 get_mortgage_rates#9345f5a1 get_rate_watch_report#0c4ca3db get_reverse_mortgage_rates#c2ac73d0 get_savings_rates#48a8a57a get_state_auto_benchmarks#c51cfe38
 = dd5303a8 quiqqer_capability_get#ad94333c quiqqer_capability_list#c9fbc7f9 quiqqer_capability_providers#ad94333c quiqqer_capability_search#6916dbf3 quiqqer_mcp_skill_get#3083c576 quiqqer_mcp_skill_list#9603af5c quiqqer_skill_get#3083c576 quiqqer_skill_list#9603af5c
@@ -68565,7 +68564,6 @@ caracaranyc.com	a8234137
 caracole.com	bbc58b40
 caraconkledecorativefinishes.myshopify.com	a9af6443
 caraghnurseries.ie	bb34c1bd
-caraielli.ro	357f4ac8
 carambastored2c.myshopify.com	a9af6443
 caramel-shop.co.uk	a8234137
 caramelkids.ir	05a9bb9e
@@ -69881,6 +69879,7 @@ cellavent.de	bbc58b40
 cellbell.in	bbc58b40
 cellbes.dk	0be5dca5
 cellbes.fi	0be5dca5
+cellbes.no	da39a3ee
 cellblock-fcs-llc.myshopify.com	a9af6443
 cellcore.com	bbc58b40
 cellecor.com	2e2c1a57
@@ -76773,6 +76772,7 @@ dailybebe.com	e029e283
 dailybliss-co.myshopify.com	a9af6443
 dailybrett.myshopify.com	a9af6443
 dailybulletin.com	f9c082bb
+dailycamera.com	da39a3ee
 dailychemist.com	bb34c1bd
 dailyclout.io	05a9bb9e
 dailydigest.com	d3cb4816
@@ -83413,7 +83413,6 @@ egyptian-milk-by-jada-ross.myshopify.com	a9af6443
 egyptmuscle.com	05a9bb9e
 egyptology.store	bb34c1bd
 egyptprivatedaytours.com	bb34c1bd
-egyptra.pro	dd25243d
 egyptschools.info	05a9bb9e
 egyptvitamins.com	bb34c1bd
 egypuppy.com	bb34c1bd
@@ -151033,6 +151032,7 @@ shopurbangreenhouse.myshopify.com	a9af6443
 shopuriel.com	bb34c1bd
 shopusagossip.com	05a9bb9e
 shopusars.com	bbc58b40
+shopvac.com	da39a3ee
 shopvalleygal.myshopify.com	a9af6443
 shopvalleyofficial.myshopify.com	a9af6443
 shopvanina.myshopify.com	a9af6443
@@ -155219,6 +155219,7 @@ sportsinvites.com	bb34c1bd
 sportsmallegypt.com	bbc58b40
 sportsman4x4.com	bb34c1bd
 sportsmansreloads.com	bb34c1bd
+sportsmart.com.au	da39a3ee
 sportsmed-fitness.co.uk	bb34c1bd
 sportsmitts.co.uk	05a9bb9e
 sportspar-gmbh.myshopify.com	a9af6443

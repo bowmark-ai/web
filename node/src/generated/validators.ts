@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: c86fafbf8654b664d142c649e5136a3a743feeb29aa702c3e347a1ecffb9cad4
-// 7756 checked, 20 unchecked.
+// Manifest version: c50599e369f3b8621e16f59512d94c55c412026833de443e7e8f2fdb2cb12f57
+// 7757 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "c86fafbf8654b664d142c649e5136a3a743feeb29aa702c3e347a1ecffb9cad4",
+  "version": "c50599e369f3b8621e16f59512d94c55c412026833de443e7e8f2fdb2cb12f57",
   "units": {
     "address_validation": {
       "defs": {
@@ -1185,6 +1185,24 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "techSignals": [
+          {
+            "name": "target",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "domain",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "checkEmailReach": [
           {
             "name": "target",
@@ -1212,9 +1230,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "resolve": "b9a9efd90aea8666",
-        "findSocials": "a47d284235328ec9",
-        "checkEmailReach": "78c997828d1ae1a0"
+        "resolve": "3efbfebbd3bcf370",
+        "findSocials": "9a636349c6b4a1ef",
+        "techSignals": "247e4848ad046b62",
+        "checkEmailReach": "1271a82f17e709a4"
       }
     },
     "business_electricity_quote": {
