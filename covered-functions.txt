@@ -974,7 +974,6 @@
 = 2a2e221b getNode#f25cfcc3 listAuthors#2ae9aadc listCategories#b62a4dd8 listContentNodes#2ae9aadc listContentTypes#53901ac2 listDistributors#d4d83afd listEntitlementRestrictions#36bfe66c listFeatures#d4d83afd listLocations#b62a4dd8 listMediaItems#b62a4dd8 listMenuItems#b62a4dd8 listMenus#b62a4dd8 listObituaries#d4d83afd listPages#d4d83afd listPlugins#d4d83afd listPostFormats#d4d83afd listPosts#d4d83afd listProductReviews#d4d83afd listPushSites#3a2b0eb2 listQueues#d4d83afd listRegisteredScripts#1b6b05a9 listRegisteredStylesheets#1b6b05a9 listRevisions#d4d83afd listSources#d4d83afd read#373e28b7
 = 2a317ca1 compare_products#96360391 find_alternatives#3a810e28 get_category#91c788ac get_pricing#3537e1ef get_pricing_changes#3287abcf get_product#2b5b933c list_categories#12432841 search_mcp_servers#ed4be6d2 search_products#b7daebe8
 = 2a3cb54a getCurrencyRates#36bfe66c getDesktop#36bfe66c getManager#5966bae8 getNode#eebb93b9 getPrismic#5966bae8 getPrismicSource#5966bae8 getProduct#d2a7823e getProductByHostAndApp#f55d0a3c getPromoCode#249c0a2b getStatistics#5966bae8 listFeatureFlags#36bfe66c listLicenses#5966bae8 listLocalizables#36bfe66c listPlugins#5966bae8 listProducts#04977c54 listProductsHosts#5966bae8 read#9cec8a61
-= 2a61eda0 AddAiProposalContent#09e26bfb AddAreaOption#fad9ed8d AddPerson#fee02ffa AddPersonLocation#2ec29a2a AddProposalArea#d4834bf7 AssignProposalContact#3800b9c0 AssignProposalLocation#a8e153ac BuildAiProposal#d02814b0 CreateProposal#c3fb5ef8 DeleteAiProposalContent#dbedd3fa ExchangeApiKey#7746f059 GenerateAiProposalOutline#59bde36e GetAiProposalContentList#ee4dfaae GetAiProposalOutline#166b2e58 GetCatalog#2b5929c9 GetCatalogItem#8c305a10 GetCategoryList#5966bae8 GetChangeOrder#2d638363 GetChangeOrderList#5e47e3b9 GetPerson#0231ee24 GetPersonList#a924525d GetPersonLocationList#44bcbb01 GetProposal#5e47e3b9 GetUserList#5966bae8 GetWebhookSubscriptions#5966bae8 GetZapierOrderTrigger#5966bae8 GetZapierPaymentTrigger#5966bae8 GetZapierPersonTrigger#5966bae8 GetZapierProposalTrigger#5966bae8 SearchAndGetProposalList#24022a04 SubscribeToWebhook#fdf2b58e UnsubscribeFromWebhook#260ae80b UpdateAreaOptionClientDescription#998bbc10 UpdateAreaOptionInstallerNotes#a74a17e2 UpdateProposal#f3052cd8 UpdateProposalDescription#0b6d4ff4 UpdateProposalInternalNotes#6069707e UpdateWebhookSubscription#04469a47
 = 2a87d6d0 browseCategory search
 = 2a908dc8 getBriefing getBureau getCountry getOfficial getPressRelease getReport getTravelAdvisory getVisaInformation listBriefings listBureaus listCountries listOfficials listPressReleases listReports listTravelAdvisories searchPressReleases
 = 2aa2a6ac get_agent_card#a6449078 get_profile#a6449078 list_capabilities#a6449078
@@ -108584,6 +108583,7 @@ kannaujattar.com	05a9bb9e
 kanochile.cl	bbc58b40
 kanope-fragrances.myshopify.com	a9af6443
 kanopibyarmstrong.com	bbc58b40
+kanripo.org	da39a3ee
 kanro.jp	bbc58b40
 kanrouz.com	bbc58b40
 kansas-cdw.myshopify.com	a9af6443
@@ -110412,6 +110412,7 @@ kitefactory.surf	a8234137
 kiteflip.com	bb34c1bd
 kitegroup.com.mt	bb34c1bd
 kitemonkey.eu	bb34c1bd
+kitempleo.com.co	da39a3ee
 kitesurfshop.nl	a9af6443
 kitesurfsupuae.myshopify.com	a9af6443
 kith.com	2e2c1a57
@@ -137994,7 +137995,6 @@ portacool.com	05a9bb9e
 portadown-recycling-skip-hire.myshopify.com	a9af6443
 portaebini.it	05a9bb9e
 portageparkcoins.com	bb34c1bd
-portal.io	2a61eda0
 portalanaliz.pl	05a9bb9e
 portaline.com	bbc58b40
 portalmilitarny.pl	05a9bb9e
@@ -138712,7 +138712,6 @@ pressdemocrat.com	d6a18b56
 pressed-mke.myshopify.com	a9af6443
 pressed.com	61e64875
 pressedtinpanels.com	bb34c1bd
-pressenterprise.com	f9c082bb
 pressfire.com	d4328d3f
 pressfire.games	d4328d3f
 presslayouts.com	05a9bb9e

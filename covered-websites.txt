@@ -81747,7 +81747,7 @@ farma.it	farma.it	18
 farma2go.com	farma2go.com	14
 farmacia-di-contea.myshopify.com	Farmacia Di Contea	10
 farmacia.pt	farmacia.pt	11
-farmacia24.com	Farmácia 24	9
+farmacia24.com	Farmácia 24	22
 farmaciadibettolle.it	Farmacia di Bettolle	22
 farmaciaherrera.com.mx	Farmacia Herrera	24
 farmaciasanbernardo.mx	Farmacia Veterinaria San Bernardo	22
@@ -102690,6 +102690,7 @@ kannaujattar.com	Kannaujattar	4
 kanochile.cl	Kano Outdoors	22
 kanope-fragrances.myshopify.com	Kanopé Fragrances	10
 kanopibyarmstrong.com	Kanopi by Armstrong	22
+kanripo.org	kanripo.org	4
 kanro.jp	Kanro POCKeT	22
 kanrouz.com	KANROUZ	22
 kansas-cdw.myshopify.com	Kansas Whiskey	10
@@ -104518,6 +104519,7 @@ kitefactory.surf	Kite Factory	24
 kiteflip.com	KITEFLIP	6
 kitegroup.com.mt	Kite Group	6
 kitemonkey.eu	Kitemonkey	6
+kitempleo.com.co	kitempleo.com.co	1
 kitesurfshop.nl	Kitesurfshop.nl	10
 kitesurfsupuae.myshopify.com	KiteSurfSUPUAE	10
 kith.com	Kith	24
@@ -109087,7 +109089,7 @@ linkmagazine.nl	Linkmagazine	4
 linkmejor.com	linkmejor.com - More for Less	22
 linknky.com	Linknky	4
 linkooerdoll.com	Linkooerdoll	4
-linkrunner.io	linkrunner.io	79
+linkrunner.io	linkrunner.io	80
 links-to-heritage.myshopify.com	Links To Heritage	10
 linksoul.com	LINKSOUL	22
 linksys.com	Linksys	24
@@ -132100,7 +132102,6 @@ portacool.com	Portacool	4
 portadown-recycling-skip-hire.myshopify.com	Portadown Recycling & Skip Hire Ltd	10
 portaebini.it	Portaebini	4
 portageparkcoins.com	Portage Park Coins - Collectible Coins Online Store	6
-portal.io	portal.io	38
 portalanaliz.pl	Portalanaliz	4
 portaline.com	Porta	22
 portalmilitarny.pl	Portalmilitarny	4
@@ -132818,7 +132819,6 @@ pressdemocrat.com	pressdemocrat.com	25
 pressed-mke.myshopify.com	PRESSED MKE	10
 pressed.com	Pressed Juicery®	8
 pressedtinpanels.com	Pressed Tin Panels	6
-pressenterprise.com	pressenterprise.com	25
 pressfire.com	pressfire.com	10
 pressfire.games	pressfire.games	10
 presslayouts.com	Presslayouts	4
@@ -162120,7 +162120,7 @@ turquoise-rose-llc.myshopify.com	Turquoise Rose LLC	10
 turquoiseandbourbon.myshopify.com	Turquoise and Bourbon	10
 turquoisedivaboutique.myshopify.com	Turquoise Diva Boutique	10
 turquoiseintl.myshopify.com	turquoiseintl	10
-turquoisenetwork.com	Turquoise Network	22
+turquoisenetwork.com	Turquoise Network	9
 turquoisesprings.myshopify.com	Turquoise Springs Medical Spa	10
 turramusic.com.au	Turramurra Music	22
 turtle-vzla.myshopify.com	Turtle-vzla	10
