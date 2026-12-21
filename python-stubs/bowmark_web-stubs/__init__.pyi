@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3be7ed1c490d25d1a18feb73badf3e0e057b4e73ac84234757149b3a9245b34c
+# Manifest version: a886af796f2b92fa3f472a500f8fd86928f029cd5b50e87f5325c658f3f8ea7f
 # 104 capabilities, 1229 providers, 7711 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
