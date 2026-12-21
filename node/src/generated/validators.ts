@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: e433a2279451b90f3272365293d8151c38512eab51bf38807d73ebdc323bc317
-// 7749 checked, 20 unchecked.
+// Manifest version: c2d29637f6cb9018c46fbabdbb08d17cad9676843a1306b30272c2610d738b51
+// 7750 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "e433a2279451b90f3272365293d8151c38512eab51bf38807d73ebdc323bc317",
+  "version": "c2d29637f6cb9018c46fbabdbb08d17cad9676843a1306b30272c2610d738b51",
   "units": {
     "address_validation": {
       "defs": {
@@ -873,15 +873,15 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "start": "16721f92045c8f98",
-        "status": "67d1ed01718b3328",
-        "send": "572cfe1e1a00bd63",
-        "stop": "0e74ccf29d8abe4c",
-        "list": "8e5df9f8d2cf524b",
-        "watchLink": "aa9765280d1a1231",
-        "open": "59807ea7049dbf78",
-        "act": "72fde170a3c0f8a2",
-        "finish": "e88d057738c7d678"
+        "start": "e4b90e10921d22a6",
+        "status": "75992cf03de196f8",
+        "send": "0b23c8825e3e2ce0",
+        "stop": "3193272be476ea01",
+        "list": "21791e819a9f6f6e",
+        "watchLink": "86368667d96e1fba",
+        "open": "f97d9e4714736824",
+        "act": "9d1468c26ac4dacb",
+        "finish": "56b0297eb81eb661"
       }
     },
     "bundles": {
@@ -1184,11 +1184,37 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "checkEmailReach": [
+          {
+            "name": "target",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "email",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "domain",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "resolve": "93be2103c51bd467",
-        "findSocials": "2ee5292b339b122d"
+        "resolve": "b9a9efd90aea8666",
+        "findSocials": "a47d284235328ec9",
+        "checkEmailReach": "78c997828d1ae1a0"
       }
     },
     "business_electricity_quote": {
@@ -223360,33 +223386,33 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "resolveLocation": "c94a610621b5acbc",
-        "searchProfessionals": "2274011827b70bfc",
-        "getProfessional": "b641c6246c32ab6a",
-        "getAvailability": "0aa5a748c1f8e70c",
-        "getBookingQuote": "0192f370f208f22f",
-        "listServiceCategories": "0e59b276bc951ed3",
-        "getReviews": "51563c26a2f21df1",
-        "getGallery": "6272eebb2582529b",
-        "getSalon": "563cbeebd6bd9445",
-        "getOffers": "956dc58990742c16",
-        "getAppointmentByLink": "0c9108756ce93987",
-        "cancelAppointmentByLink": "8e41dadf40548c02",
-        "listClassTimes": "28b7f666b7f11b53",
-        "getMyProfile": "5cbd97feccb8f849",
-        "listMyAppointments": "d622578ea463eec3",
-        "getMyAppointment": "ad571c87d55638ad",
-        "bookAppointment": "2c5553efec1b3702",
-        "cancelAppointment": "bb94a76c4110cabb",
-        "rescheduleAppointment": "0b7de541a0325e33",
-        "joinWaitlist": "ab1863e3fecf7013",
-        "listFavorites": "66724fbe343192c7",
-        "addFavorite": "dfdc95f94d28e161",
-        "removeFavorite": "dfdc95f94d28e161",
-        "updateMyProfile": "d2a1ab19cbe5464f",
-        "listMyDiscounts": "b04ee2078d37573f",
-        "sendMessageToProfessional": "2875d6bac67a66cd",
-        "leaveReview": "1b2b41268c4d3ef8"
+        "resolveLocation": "fcb2c94d9524c701",
+        "searchProfessionals": "6dd79730c30af54c",
+        "getProfessional": "055379579a3d39d9",
+        "getAvailability": "07adf08814db9f15",
+        "getBookingQuote": "c0179727bb709092",
+        "listServiceCategories": "1b9ac1e9460543e2",
+        "getReviews": "0abc9f0c184a5770",
+        "getGallery": "21fed986d335a82c",
+        "getSalon": "0e46cf100223341e",
+        "getOffers": "7f6acb096da57967",
+        "getAppointmentByLink": "321dcb400207f91b",
+        "cancelAppointmentByLink": "700b8e970fd87e31",
+        "listClassTimes": "bc43ecacaf9dd9cc",
+        "getMyProfile": "6683eb833546140e",
+        "listMyAppointments": "cd7892f81ae90c6b",
+        "getMyAppointment": "ae41c1583113ecc9",
+        "bookAppointment": "e560985c54c23840",
+        "cancelAppointment": "5bdfd29b7916c976",
+        "rescheduleAppointment": "7b5004dd6ef1968b",
+        "joinWaitlist": "ebd091fa2f966d74",
+        "listFavorites": "4ff426ed7204339d",
+        "addFavorite": "4ff4807c95e50ad5",
+        "removeFavorite": "4ff4807c95e50ad5",
+        "updateMyProfile": "6c0b402d0efc4e59",
+        "listMyDiscounts": "cd1a7bff552a11ce",
+        "sendMessageToProfessional": "19f352df4047df5b",
+        "leaveReview": "56774f78d705c9c0"
       }
     },
     "providers.substack": {

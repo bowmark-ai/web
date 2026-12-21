@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e433a2279451b90f3272365293d8151c38512eab51bf38807d73ebdc323bc317
-# 104 capabilities, 1236 providers, 7749 typed functions, 20 refused.
+# Manifest version: c2d29637f6cb9018c46fbabdbb08d17cad9676843a1306b30272c2610d738b51
+# 104 capabilities, 1236 providers, 7750 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -750,6 +750,24 @@ class Cap_business_businessSocialProfile_Out(TypedDict):
     followers: float | None
     lastPostAt: str | None
     active: bool | None
+
+class Cap_business_checkEmailReach_target_In(TypedDict):
+    email: NotRequired[str]
+    domain: NotRequired[str]
+
+class Cap_business_businessCheckEmailReachResult_Out(TypedDict):
+    email: str | None
+    domain: str | None
+    status: Literal["deliverable-likely"] | Literal["no-mail-host"] | Literal["invalid"] | Literal["unknown"]
+    addressClass: Literal["generic"] | Literal["personal-provider"] | Literal["named"] | None
+    mailHost: Cap_business_businessCheckEmailReachResult_Out_mailHost_u0_Out | None
+    acceptAll: Literal["unknown"]
+    missing: list[str]
+    warnings: list[str]
+
+class Cap_business_businessCheckEmailReachResult_Out_mailHost_u0_Out(TypedDict):
+    kind: str
+    mx: list[str]
 
 class Cap_business_electricity_quote_getQuote_args_In(TypedDict):
     postcode: str
@@ -123414,35 +123432,36 @@ class Cap_browser_agent(Protocol):
         transfer between accounts is out of scope. When the task names the site (a URL or a host
         like example.com), Bowmark may first try a fast agent INSIDE `start` (usually 5-20 s, at
         most ~40 s): if it finishes, `start` returns `status: "idle"` and the answer is already
-        in `status(id).result`; otherwise Browser Use runs the session and `start` returns
-        `running`. Handle both. A fast-agent turn that ran no steps and was asked to search or
-        look something up is never used as the answer: it falls through to Browser Use the same
-        way. `backend` (default `"auto"`) decides this: pass `backend: "browser_use"` to skip
-        the fast agent entirely, and read the `backend` field of the returned object to see
-        which one ran. Not a watcher — it does not poll by itself; on a public page with no
-        login or CAPTCHA a script can start and poll it unattended, while a login needs your
-        user present every run. Signed-in: MCP `add_connection` with domain, or POST
-        /v1/connections/link `{"provider":"site:<domain>"}`; save login; `bowmark.read.page(url,
-        { connection })` 7 days. Billed per turn: if your user already asked you to get the
-        thing done, start it and in the same reply tell them it is running, that it costs money,
-        and give them `watchUrl` — a login only they hold is signed in there, on the live page,
-        as their real account on the real site, so anything the agent then adds to a cart or
-        saves is really on their account rather than lost inside Bowmark's own browser.
-        Otherwise tell them what it costs and get a yes before you start it. Either way, never
-        end on a manual workaround without mentioning this option and its cost. **Same question,
-        same answer:** for a lookup your app repeats, put the exact search page's URL in `task`,
-        not just the site — a site with two ways to search can otherwise be entered differently
-        each run and give two different answers. **One session = one independent goal** — never
-        bundle multiple date ranges, SKUs or queries into one session; the agent silently reuses
-        results across them. Start a separate session for each distinct query. One list read in
-        full under one filter, across its pages, is ONE goal. Then `status(id)` from later runs
-        (each `run()` is capped at 90s; the agent is not — a task normally takes 1-3 minutes, so
-        do not give up on it before 5); on `needs_input` relay `question` and `send` the answer;
-        on `idle` read `result` and `stop(id)`. A login persists for the life of the session, so
-        later `send()` calls into the same session do not need re-authentication. Always stop
-        sessions when done — idle browsers keep costing money. Account limit: 3 open sessions,
-        counting ones still starting — start 9 at once and 3 run while 6 are refused with the
-        limit error, so start at most 3 and `stop()` one before starting the next.
+        in `status(id).result`; otherwise Bowmark's own browser agent (backend `"kernel"`) runs
+        the session and `start` returns `running`. Handle both. A fast-agent turn that ran no
+        steps and was asked to search or look something up is never used as the answer: it falls
+        through to the Kernel agent the same way. `backend` (default `"auto"`) decides this:
+        pass `backend: "kernel"` to skip the fast agent entirely (`"browser_use"` is retired and
+        runs on `"kernel"`), and read the `backend` field of the returned object to see which
+        one ran. Not a watcher — it does not poll by itself; on a public page with no login or
+        CAPTCHA a script can start and poll it unattended, while a login needs your user present
+        every run. Signed-in: MCP `add_connection` with domain, or POST /v1/connections/link
+        `{"provider":"site:<domain>"}`; save login; `bowmark.read.page(url, { connection })` 7
+        days. Billed per turn: if your user already asked you to get the thing done, start it
+        and in the same reply tell them it is running, that it costs money, and give them
+        `watchUrl` — a login only they hold is signed in there, on the live page, as their real
+        account on the real site, so anything the agent then adds to a cart or saves is really
+        on their account rather than lost inside Bowmark's own browser. Otherwise tell them what
+        it costs and get a yes before you start it. Either way, never end on a manual workaround
+        without mentioning this option and its cost. **Same question, same answer:** for a
+        lookup your app repeats, put the exact search page's URL in `task`, not just the site —
+        a site with two ways to search can otherwise be entered differently each run and give
+        two different answers. **One session = one independent goal** — never bundle multiple
+        date ranges, SKUs or queries into one session; the agent silently reuses results across
+        them. Start a separate session for each distinct query. One list read in full under one
+        filter, across its pages, is ONE goal. Then `status(id)` from later runs (each `run()`
+        is capped at 90s; the agent is not — a task normally takes 1-3 minutes, so do not give
+        up on it before 5); on `needs_input` relay `question` and `send` the answer; on `idle`
+        read `result` and `stop(id)`. A login persists for the life of the session, so later
+        `send()` calls into the same session do not need re-authentication. Always stop sessions
+        when done — idle browsers keep costing money. Account limit: 3 open sessions, counting
+        ones still starting — start 9 at once and 3 run while 6 are refused with the limit
+        error, so start at most 3 and `stop()` one before starting the next.
         """
 
     async def status(self, id: str, options: Cap_browser_agent_BrowserAgentStatusOptions_In | None = None, /) -> Cap_browser_agent_BrowserAgentStatusResult_Out:
@@ -123459,15 +123478,13 @@ class Cap_browser_agent(Protocol):
         — it is not a bot wall and not evidence the site refused anything. `error` starting
         `connection_failed: ` is also BOWMARK's own side: the browser's network path never
         reached the site at all (a proxy/tunnel error), so it is not the site answering and a
-        fresh `start` with backend `browser_use` and a different `proxyCountry` may simply
-        succeed (only that backend applies `proxyCountry`). `error` starting `site_unreachable:
-        ` is the opposite case: the address the browser was loading does not exist in DNS, so
-        the site is gone from that address and no retry or `proxyCountry` will help. `error`
-        starting `site_certificate_invalid: ` is the site's own TLS certificate being expired or
-        invalid — the site's fault, not Bowmark's, and no retry or `proxyCountry` will help.
-        Pass the previous `cursor` for only new steps, and `waitMs` (≤ 45000 — kept under the
-        ~60s at which most chat clients kill a tool call) to wait for a change instead of
-        polling tightly.
+        fresh `start` may simply succeed. `error` starting `site_unreachable: ` is the opposite
+        case: the address the browser was loading does not exist in DNS, so the site is gone
+        from that address and no retry will help. `error` starting `site_certificate_invalid: `
+        is the site's own TLS certificate being expired or invalid — the site's fault, not
+        Bowmark's, and no retry will help. Pass the previous `cursor` for only new steps, and
+        `waitMs` (≤ 45000 — kept under the ~60s at which most chat clients kill a tool call) to
+        wait for a change instead of polling tightly.
         """
 
     async def send(self, id: str, message: str, options: Cap_browser_agent_SendBrowserAgentOptions_In | None = None, /) -> Cap_browser_agent_SendBrowserAgentResult_Out:
@@ -123558,6 +123575,12 @@ class Cap_business(Protocol):
         """Social accounts for a business (from its own site) or a person (from profile URLs you
         pass). Each row carries network, handle, url; follower counts and activity come when a
         platform read is wired later.
+        """
+
+    async def checkEmailReach(self, target: Cap_business_checkEmailReach_target_In, /) -> Cap_business_businessCheckEmailReachResult_Out:
+        """Whether mail to an address can plausibly arrive: its mail host (Google, Microsoft, ...)
+        from DNS, and whether the address is generic, named or on a personal provider. Never
+        probes the mailbox and never calls a paid verifier; accept-all is reported unknown.
         """
 
 class Cap_business_electricity_quote(Protocol):

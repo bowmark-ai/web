@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,856 sites, generated 2026-12-21.
+# Every website Bowmark covers: 172,854 sites, generated 2026-12-21.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -51360,7 +51360,7 @@ astrapaints.co.nz	Astra Paints	6
 astrapublishinghouse.com	Astra Publishing House	6
 astrastraps.com	Astra Straps	22
 astrastudio.de	Astrastudio	4
-astria.ai	astria.ai	57
+astria.ai	astria.ai	59
 astriafarm.com	Astria Farm	22
 astridandmiyu.com	Astrid & Miyu	9
 astridweigel.com	Astrid Weigel	6
@@ -58375,6 +58375,7 @@ bodybrite-cooper-city.myshopify.com	BodyBrite Cooper City	10
 bodybuilding.com	bodybuilding.com	14
 bodybuilding.lk	Bodybuilding.lk	6
 bodybuildingreviews.com	Body Building Reviews	6
+bodybuildingwarehouse.co.uk	bodybuildingwarehouse.co.uk	14
 bodybyanaturalbeauty.myshopify.com	BodyByAnaturalbeauty	10
 bodybytwist.myshopify.com	bodybytwist	10
 bodycareapparels.com	Bodycare International Limited	22
@@ -67114,7 +67115,7 @@ coldbloodedtees.com	coldbloodedtees.com	10
 coldcultureworldwide.com	Cold Culture	24
 coldcutsmerch.com	coldcutsmerch.com	14
 coldie3d.myshopify.com	Coldie 3D Art	10
-coldiq.com	coldiq.com	98
+coldiq.com	coldiq.com	15
 coldjasmine.myshopify.com	Style By Stephanie	10
 coldplaysucks.com	coldplaysucks.com	10
 coldrooms.ai	Coldrooms	4
@@ -71942,7 +71943,7 @@ dealforecast.com	dealforecast.com	11
 dealhub.lk	Dealhub.lk	6
 dealiciousbakery.myshopify.com	Dealicious Bakery	10
 dealkhazana.com	DEAL KHAZANA	22
-dealmachine.com	dealmachine.com	142
+dealmachine.com	dealmachine.com	51
 dealmerch.com	DealMerch.com	8
 dealmirror.com	DealMirror	6
 dealnews.com	DealNews	2
@@ -78365,7 +78366,6 @@ elton.rs	Elton	4
 eltonart.myshopify.com	Elton Art	10
 eltpackaging.com.au	Elite Packaging	6
 eltraff.com	Eltraff	4
-elucidate.co	elucidate.co	13
 elufeeshop.myshopify.com	elufeeshop	10
 elumbreras.com.pe	Elumbreras	4
 elunabeauty.com	Elunabeauty	4
@@ -83708,7 +83708,6 @@ flawluxe.co	flawluxe	22
 flax-and-twine.myshopify.com	Flax & Twine	10
 flax4life.myshopify.com	Flax4Life	10
 flaxandtwine.com	flaxandtwine.com	14
-flaxmakerswim.com	flaxmakerswim.com	1
 flaxworx.co.nz	Flaxworx NZ	6
 flbackyard.com	Florida Backyard	6
 fldancecompany.co.uk	Fldancecompany	4
@@ -104369,7 +104368,7 @@ kipanis-kloset.myshopify.com	Kipani's Kloset	10
 kiperin.com	Kiperin Türkiye	22
 kiperinturkiye.com	kiperinturkiye.com	14
 kiphideaways.com	Kiphideaways	4
-kipli.com	Kipli	22
+kipli.com	Kipli	9
 kipling-il.co.il	Kipling-il	4
 kiplingcanada.com	Kiplingcanada	4
 kipmion.com	Kipmion	4
@@ -104813,7 +104812,6 @@ knivesbyhand.com	Knives by Hand	6
 knix.ca	knix.ca	16
 knix.com	Knix	10
 knjizara-eparhije-diseldorfske-i-nemacke.myshopify.com	KNJIŽARA EPARHIJE DISELDORFSKE I NEMAČKE	10
-knjizara-sigma.rs	knjizara-sigma.rs	1
 knksolutionsltd.com	KnK Solutions	6
 knobby.com.au	Knobby Underwear	24
 knobco.com	KNOBCO	22
@@ -133044,7 +133042,7 @@ primexforex.com	Primexforex	4
 primexin.myshopify.com	Primexin	10
 primichi.myshopify.com	Primichi	10
 primini.tn	primini.tn	14
-primitive.dev	primitive.dev	102
+primitive.dev	primitive.dev	14
 primitiveoldecrow.com	Primitive Olde Crow	6
 primitiveskate.com	Primitive Skateboarding	22
 primmaryarmshop.com	Primary Arms Shop	6
@@ -133627,7 +133625,6 @@ promototools.myshopify.com	ProMotoTools	10
 promotrenz.co.nz	Promotrenz	6
 promoultd.net	Promo Unlimited	6
 promovids.uk	Promo Videos UK	6
-promptlayer.com	promptlayer.com	84
 promptly-journals.myshopify.com	Promptly Journals	10
 promptquorum.com	promptquorum.com	27
 promusica.ie	promusica.ie	6
@@ -169416,6 +169413,7 @@ winxclub.com	Winx Club	22
 wipe-every-tear.myshopify.com	Wipe Every Tear	10
 wipelli.myshopify.com	Wipelli	10
 wiperblades.co.uk	Wiper Blades	8
+wiperbladesusa.com	wiperbladesusa.com	3
 wipersdirect.com.au	Wipers Direct	6
 wipfandstock.com	Wipf and Stock	22
 wireandstuff.co.uk	The Crazy Wire Company	6
@@ -170388,7 +170386,7 @@ wth.org	Wth	4
 wtldistribution.com	WTL Distribution	6
 wtp.si	wtp.si	17
 wtpbiz-fabric.myshopify.com	wtpbiz-fabric	8
-wtr.sa	wtr.sa	17
+wtr.sa	wtr.sa	16
 wtsbooks.com	Westminster Bookstore	22
 wtstwtvalve.com	TWT VALVE	6
 wtt.biz	WTT	6

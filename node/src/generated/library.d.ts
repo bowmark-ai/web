@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: e433a2279451b90f3272365293d8151c38512eab51bf38807d73ebdc323bc317
-// 104 capabilities, 1236 providers, 7777 typed functions, 20 refused.
+// Manifest version: c2d29637f6cb9018c46fbabdbb08d17cad9676843a1306b30272c2610d738b51
+// 104 capabilities, 1236 providers, 7778 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,849 sites under bowmark.sites, 471,915 functions, sharing 6,809 interface(s).
 //
@@ -451,10 +451,10 @@ interface BrowserAgentQuestion {
 
 interface StartBrowserAgentOptions {
   task: string; // plain language, name the site
-  backend?: string; // default "auto": a fast agent first when one is available, then Browser Use if it does not finish — the result says which ran. "jev" = only the fast agent (the site's URL or host must be in the task; fails when none is available); "browser_use" = only Browser Use
-  model?: string; // the Browser Use model, e.g. "claude-sonnet-5-5"; default "gpt-5.6-luna" (vendor list, checked 2026-12-16)
+  backend?: string; // default "auto": a fast agent first when one is available, then Bowmark's own browser agent if it does not finish — the result says which ran. "jev" = only the fast agent (the site's URL or host must be in the task; fails when none is available); "kernel" = only Bowmark's browser agent ("browser_use" is retired and runs on "kernel")
+  model?: string; // leave unset: each backend runs one model (a model only the retired Browser Use backend ran is ignored with a note)
   maxCostUsd?: number; // spend ceiling per turn, in the dollars YOU are charged; default 2, max 25
-  proxyCountry?: string; // e.g. "us"
+  proxyCountry?: string; // e.g. "us"; no current backend applies it (a note says so)
   timeoutMs?: number;
   outputSchema?: Record<string, unknown>; // JSON Schema — result checked against type/required/properties/items/enum, recursively; other keywords ignored
 }
@@ -492,12 +492,11 @@ interface BrowserAgentStatusResult {
     // not a bot wall and not the site refusing anything — or
     // "connection_failed: " when BOWMARK'S OWN browser never reached the site at
     // all (a proxy/tunnel error, before any page loaded) — not the site answering
-    // "nothing found"; a fresh start with backend "browser_use" and a different
-    // proxyCountry may succeed (only that backend applies it) —
+    // "nothing found"; a fresh start may succeed —
     // or "site_unreachable: " when the address the browser was loading does not
-    // exist in DNS at all, so no retry or proxyCountry will ever reach it —
+    // exist in DNS at all, so no retry will ever reach it —
     // or "site_certificate_invalid: " when the site's OWN TLS certificate is
-    // expired or invalid, so no retry or proxyCountry will help
+    // expired or invalid, so no retry will help
   steps: BrowserAgentStep[];
   cursor: string;
   task: string;
@@ -660,11 +659,12 @@ interface CallOptions {
      * between accounts is out of scope. When the task names the site (a URL or a host like
      * example.com), Bowmark may first try a fast agent INSIDE `start` (usually 5-20 s, at most ~40
      * s): if it finishes, `start` returns `status: "idle"` and the answer is already in
-     * `status(id).result`; otherwise Browser Use runs the session and `start` returns `running`.
-     * Handle both. A fast-agent turn that ran no steps and was asked to search or look something
-     * up is never used as the answer: it falls through to Browser Use the same way. `backend`
-     * (default `"auto"`) decides this: pass `backend: "browser_use"` to skip the fast agent
-     * entirely, and read the `backend` field of the returned object to see which one ran. Not a
+     * `status(id).result`; otherwise Bowmark's own browser agent (backend `"kernel"`) runs the
+     * session and `start` returns `running`. Handle both. A fast-agent turn that ran no steps and
+     * was asked to search or look something up is never used as the answer: it falls through to
+     * the Kernel agent the same way. `backend` (default `"auto"`) decides this: pass `backend:
+     * "kernel"` to skip the fast agent entirely (`"browser_use"` is retired and runs on
+     * `"kernel"`), and read the `backend` field of the returned object to see which one ran. Not a
      * watcher — it does not poll by itself; on a public page with no login or CAPTCHA a script can
      * start and poll it unattended, while a login needs your user present every run. Signed-in:
      * MCP `add_connection` with domain, or POST /v1/connections/link
@@ -705,15 +705,13 @@ interface CallOptions {
      * portal, a reference site) as well as on a real mismatch — it is not a bot wall and not
      * evidence the site refused anything. `error` starting `connection_failed: ` is also BOWMARK's
      * own side: the browser's network path never reached the site at all (a proxy/tunnel error),
-     * so it is not the site answering and a fresh `start` with backend `browser_use` and a
-     * different `proxyCountry` may simply succeed (only that backend applies `proxyCountry`).
-     * `error` starting `site_unreachable: ` is the opposite case: the address the browser was
-     * loading does not exist in DNS, so the site is gone from that address and no retry or
-     * `proxyCountry` will help. `error` starting `site_certificate_invalid: ` is the site's own
-     * TLS certificate being expired or invalid — the site's fault, not Bowmark's, and no retry or
-     * `proxyCountry` will help. Pass the previous `cursor` for only new steps, and `waitMs` (≤
-     * 45000 — kept under the ~60s at which most chat clients kill a tool call) to wait for a
-     * change instead of polling tightly.
+     * so it is not the site answering and a fresh `start` may simply succeed. `error` starting
+     * `site_unreachable: ` is the opposite case: the address the browser was loading does not
+     * exist in DNS, so the site is gone from that address and no retry will help. `error` starting
+     * `site_certificate_invalid: ` is the site's own TLS certificate being expired or invalid —
+     * the site's fault, not Bowmark's, and no retry will help. Pass the previous `cursor` for only
+     * new steps, and `waitMs` (≤ 45000 — kept under the ~60s at which most chat clients kill a
+     * tool call) to wait for a change instead of polling tightly.
      */
     status(id: string, options?: BrowserAgentStatusOptions): Promise<BrowserAgentStatusResult>;
 
@@ -866,6 +864,17 @@ interface businessFindSocialsResult {
   warnings: string[];
 }
 
+interface businessCheckEmailReachResult {
+  email: string | null;
+  domain: string | null;
+  status: "deliverable-likely" | "no-mail-host" | "invalid" | "unknown";
+  addressClass: "generic" | "personal-provider" | "named" | null;
+  mailHost: { kind: string; mx: string[] } | null;
+  acceptAll: "unknown";
+  missing: string[];
+  warnings: string[];
+}
+
   /**
    * Facts about a business (name, phone, LinkedIn, socials) read from its own site, one lookup
    * per key per run.
@@ -884,6 +893,13 @@ interface businessFindSocialsResult {
      * read is wired later.
      */
     findSocials(target: {domain?: string, company?: string, address?: string, person?: {name: string, company?: string, linkedin?: string, x?: string}, known?: {basics?: businessBasics, missing?: string[]}}): Promise<businessFindSocialsResult>;
+
+    /**
+     * Whether mail to an address can plausibly arrive: its mail host (Google, Microsoft, ...) from
+     * DNS, and whether the address is generic, named or on a personal provider. Never probes the
+     * mailbox and never calls a paid verifier; accept-all is reported unknown.
+     */
+    checkEmailReach(target: {email?: string, domain?: string}): Promise<businessCheckEmailReachResult>;
   }
 }
 
@@ -153378,7 +153394,7 @@ interface StyleseatSearchArgs {
   query: string; // What the caller wants done, e.g. "box braids", "skin fade".
   near: string; // A place a person would type ("Brooklyn, NY", a ZIP) — geocoded internally — or
     // "lat,lng" straight from resolveLocation, to skip the extra geocoding call.
-  limit?: number; // Max rows returned (default 20, max 50).
+  limit?: number; // Max rows returned (default 20, max 30: StyleSeat answers HTTP 400 above 30).
 }
 
 interface StyleseatSearchService {

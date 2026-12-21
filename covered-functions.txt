@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 172,856 sites, generated 2026-12-21.
+# Every website Bowmark covers and the functions it has: 172,854 sites, generated 2026-12-21.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -830,7 +830,6 @@
 = 242de966 addToCart#5e3527e3 createCart#89f67694 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getInstallmentPlans#36bfe66c getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#9371db2c removeFromCart#39e560dd resolveUrl#2ae161e6 searchProducts#5ac04471
 = 24312209 createCart#89f67694 getCurrentCountry#36bfe66c getExpiringData#5966bae8 getGiftBoxProducts#36bfe66c getIsPickupAvailable#06a45c1e getIsPincodeServiceable#06a45c1e getPage#2281b221 getPreviewProduct#100d55e6 getProduct#1f2df331 getProducts#90e7b9d7 getReversePickupAWBNo#06a45c1e getStoreInfo#36bfe66c getTariffDetails#36bfe66c getTrackAwb#06a45c1e listBannerItems#5742e143 listBannerItemsPaginated#ab164c9e listCategories#36bfe66c listCategoryProducts#f692c99c listDispatchDataList#5966bae8 listDispatchInfoList#5966bae8 listInstashopHomeItems#06a45c1e listInstashopItems#06a45c1e listStoreLocator#5966bae8 read#66f0f39a resolveUrl#2ae161e6 searchProducts#5ac04471
 = 2433660c get_article#f4607d3b get_catalog_status#1ceddf9b get_destination#f4607d3b get_experience#f4607d3b get_hotel#f4607d3b get_point_of_interest#53a63f33 get_trip_context#c4ef4e3d render_holiday_results#5a9e5345 render_trip_plan#f42b0aa4 search_destination_articles#1b33a216 search_destinations#1b33a216 search_experiences#1b33a216 search_hotels#4aa31389 search_points_of_interest#ea8e3b8e validate_itinerary#f42b0aa4
-= 2448f389 check_sanctions#a85512fd get_branches#2c1b6674 get_country#e1222cc5 get_directory_changes#ea1af127 get_institution#db5ef9f0 get_licences#a85512fd get_ownership#a85512fd get_people#a85512fd get_register#4247c8ed lookup_bank_code#ea3ec860 search_directory#9dafbdbe search_people#e2ce9ae0 validate_identifier#7e1ec109
 = 246ca59c getProduct listCategories listProducts scanStoreUpsells#94d4a97b searchProducts testPageSpeed#61112214
 = 247ec223 findAccreditedRepresentatives findFacilities getBenefitPage getCompensationRates getFacility getForm getGiBillSchool getHousingAllowanceRate listEvents searchForms searchGiBillPrograms searchGiBillSchools searchSite
 = 248784a8 get_api_status#a6449078 list_products#af123579
@@ -3909,7 +3908,6 @@
 = aa9d851f show_tuner#9e305176
 = aaa383f4 ask#f7140088 get_account#1738dcbe get_answer#73758c1f get_calibration#a6449078 get_corroborated#638fff8a get_desk_feed#2b235c39 get_entity#3083c576 get_events#cdd5afa9 get_feedback_status#b6228d34 get_quote#3fd6e7a1 get_record#a6449078 get_signals#4a0d4da8 get_topic_record#91514a53 get_watch_feed#ee144ff7 list_saved_watches#1738dcbe list_standard_watches#a6449078 propose_topic#53abe1ec recall_watch#84ccdaa9 retire_watch#7d79da03 save_watch#3903657c search_entities#96914c38 send_feedback#933f4ce4 start_here#b5b7163a todays_brief#a6449078 top_accelerating#5c089122 traverse#7e0e9907 unfurl_watch#5d4374db
 = aaaba7c6 dev_get_skill#38f3f7d2 dev_search_board_api#65e7fe0a dev_search_skills#a539a8a2 submit_feedback#e946bc5c
-= aaac8565 add-smart-table-rows#e73c51b8 cancel-smart-table-operation#dbcbed5b configure-smart-table-score#87f5d157 create-folder#c05dfb9d create-prompt-label#fe1ec333 create-skill-collection#12cf8878 create-smart-table#a2be5153 create-smart-table-column#911bc2ea create-smart-table-operation#d453b58c create-smart-table-sheet#48016688 create-smart-table-version#a21f0b0b create-spans-bulk#456e479d create-tool-env-var#8238e7c4 create-tool-registry#5cb1fe75 create-tool-version#28724fa1 create-workflow#ee51203e create-workspace-env-var#560000f9 delete-folder-entities#70e30704 delete-prompt-label#e1cff2f3 delete-smart-table#3b7e99a6 delete-smart-table-column#e38dc101 delete-smart-table-sheet#39174a85 edit-folder#9c8e78ba get-folder-entities#fd9b17c7 get-legacy-smart-table-migration-job#786310d1 get-prompt-template#d1796102 get-prompt-template-raw#e84b20f2 get-request#7806eed0 get-request-analytics#4672dde4 get-request-analytics-custom-analytics#891b29f5 get-request-search-suggestions#61fe75fb get-skill-collection#5b398c6b get-smart-table#8417c725 get-smart-table-cell#0d6e4996 get-smart-table-operation#dbcbed5b get-smart-table-score#6142e7b7 get-smart-table-score-history#d7ac9a72 get-smart-table-sheet#6142e7b7 get-smart-table-sheet-import-operation#f9bbafcc get-smart-table-version#575a46c0 get-snippet-usage#bb4e88bd get-tool-registry#5d209976 get-trace#39f37048 get-trace-analytics-custom-analytics#6028676b get-workflow#33dfc713 get-workflow-labels#41711c10 get-workflow-version-execution-results#95f6a732 import-smart-table-sheet-file#0577d39a import-smart-table-sheet-request-logs#317c2fb6 list-legacy-smart-table-migrations#1c96b3cb list-prompt-template-labels#1057da70 list-prompt-templates#48edb2a6 list-skill-collections#44624ae1 list-smart-table-columns#0508797d list-smart-table-operations#6142e7b7 list-smart-table-rows#ebb878dd list-smart-table-sheets#aec05af9 list-smart-table-versions#d3c529f0 list-smart-tables#050e2c5d list-tool-env-vars#c4683af2 list-tool-registries#44624ae1 list-workflows#f5ce06bd list-workspace-env-vars#44624ae1 log-request#2b652b1e migrate-legacy-to-smart-table#a14741f9 move-folder-entities#acf99a25 move-prompt-label#5a5024d5 patch-prompt-template-version#de831a90 patch-workflow#7cd1a9a4 preview-legacy-smart-table-migration#770aa695 publish-prompt-template#847edff6 recalculate-smart-table-cell#0d6e4996 recalculate-smart-table-cells#b2348edf recalculate-smart-table-score#6142e7b7 resolve-folder-id#889b4aaf run-workflow#95c1f5b6 save-skill-collection-version#aa4ffa58 search-request-logs#e41841c5 test-execute-tool-registry#6f8592de update-skill-collection#7ba28913 update-smart-table#a5a2d0a9 update-smart-table-cell#59fd07c0 update-smart-table-column#0d11976e update-smart-table-sheet#a401c8be
 = aab548e7 daoeval_question#95b2e92d daoist_answer#39a6c646 daoist_cite#e9a798e4 daoist_search#19ca502a
 = aabbc861 get_show_details#759044cf get_venue#5bcffc7b list_festivals#a6449078 list_genres#a6449078 list_opinions#bb89b924 list_recommendations#e14d64f5 list_shows#26dd46a6 list_venues#a6449078 search_shows#c90cabec
 = aadc0d16 newsletter_signup#2c775241 site_search#7fa91453
@@ -64273,6 +64271,7 @@ bodybrite-cooper-city.myshopify.com	a9af6443
 bodybuilding.com	97e5c747
 bodybuilding.lk	bb34c1bd
 bodybuildingreviews.com	bb34c1bd
+bodybuildingwarehouse.co.uk	da39a3ee
 bodybyanaturalbeauty.myshopify.com	a9af6443
 bodybytwist.myshopify.com	a9af6443
 bodycareapparels.com	bbc58b40
@@ -84263,7 +84262,6 @@ elton.rs	05a9bb9e
 eltonart.myshopify.com	a9af6443
 eltpackaging.com.au	bb34c1bd
 eltraff.com	05a9bb9e
-elucidate.co	2448f389
 elufeeshop.myshopify.com	a9af6443
 elumbreras.com.pe	05a9bb9e
 elunabeauty.com	05a9bb9e
@@ -89606,7 +89604,6 @@ flawluxe.co	bbc58b40
 flax-and-twine.myshopify.com	a9af6443
 flax4life.myshopify.com	a9af6443
 flaxandtwine.com	97e5c747
-flaxmakerswim.com	e029e283
 flaxworx.co.nz	bb34c1bd
 flbackyard.com	bb34c1bd
 fldancecompany.co.uk	05a9bb9e
@@ -110711,7 +110708,6 @@ knivesbyhand.com	bb34c1bd
 knix.ca	e6c30c75
 knix.com	a9af6443
 knjizara-eparhije-diseldorfske-i-nemacke.myshopify.com	a9af6443
-knjizara-sigma.rs	357f4ac8
 knksolutionsltd.com	bb34c1bd
 knobby.com.au	a8234137
 knobco.com	bbc58b40
@@ -139525,7 +139521,6 @@ promototools.myshopify.com	a9af6443
 promotrenz.co.nz	bb34c1bd
 promoultd.net	bb34c1bd
 promovids.uk	bb34c1bd
-promptlayer.com	aaac8565
 promptly-journals.myshopify.com	a9af6443
 promptquorum.com	ec2c98d1
 promusica.ie	bb34c1bd
@@ -175314,6 +175309,7 @@ winxclub.com	bbc58b40
 wipe-every-tear.myshopify.com	a9af6443
 wipelli.myshopify.com	a9af6443
 wiperblades.co.uk	61e64875
+wiperbladesusa.com	da39a3ee
 wipersdirect.com.au	bb34c1bd
 wipfandstock.com	bbc58b40
 wireandstuff.co.uk	bb34c1bd
