@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 1308ff94430139c902621855f2b695e36ae985d4f0d0dd06766ae9bcf4be091e
-# 104 capabilities, 1233 providers, 7730 typed functions, 20 refused.
+# Manifest version: c2516789723d2ae0aabdbfc4cda32a30095ab6ec6125286c3c0ede236bf34de8
+# 104 capabilities, 1233 providers, 7735 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -48238,6 +48238,49 @@ class Prv_gobrightwing_JobDetails_Out(TypedDict):
     applyUrl: str
     requirements: NotRequired[list[str]]
 
+class Prv_gofundme_GofundmePeopleSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    hitsPerPage: NotRequired[float]
+
+class Prv_gofundme_GofundmeProfileSearchResult_Out(TypedDict):
+    query: str
+    total: float
+    page: float
+    pageCount: float
+    profiles: list[Prv_gofundme_GofundmeProfileSearchRow_Out]
+
+class Prv_gofundme_GofundmeProfileSearchRow_Out(TypedDict):
+    id: str | None
+    slug: str
+    url: str | None
+    name: str | None
+    bio: str | None
+    tagLine: str | None
+    ownerType: str | None
+    avatarUrl: str | None
+    followerCount: float | None
+    createdAt: str | None
+
+class Prv_gofundme_GofundmeCommunitySearchResult_Out(TypedDict):
+    query: str
+    total: float
+    page: float
+    pageCount: float
+    communities: list[Prv_gofundme_GofundmeCommunitySearchRow_Out]
+
+class Prv_gofundme_GofundmeCommunitySearchRow_Out(TypedDict):
+    id: str | None
+    slug: str
+    url: str | None
+    name: str | None
+    type: str | None
+    description: str | None
+    heroImageUrl: str | None
+    followerCount: float | None
+    fundraiserCount: float | None
+    totalDonationAmount: float | None
+
 class Prv_gofundme_GofundmeSearchArgs_In(TypedDict):
     query: str
     categoryId: NotRequired[float]
@@ -62799,6 +62842,16 @@ class Prv_kohls_ListCoverage_Out(TypedDict):
     partial: bool | None
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
+
+class Prv_kohls_KohlsCart_Out(TypedDict):
+    lines: list[Prv_kohls_KohlsCart_Out_lines_item_Out]
+    subtotal: float | None
+
+class Prv_kohls_KohlsCart_Out_lines_item_Out(TypedDict):
+    webId: str | None
+    title: str
+    quantity: float
+    price: float | None
 
 class Prv_kompan_KompanSearchResult_Out(TypedDict):
     productNo: str
@@ -91131,6 +91184,18 @@ class Prv_rules_nebraska_gov_NeFilingDocument_Out(TypedDict):
     blobName: str
     uploadedOn: str
 
+class Prv_rumble_RumbleSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_rumble_search_return_Out(TypedDict):
+    results: list[Prv_rumble_RumbleListedVideo_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
 class Prv_rumble_RumbleListedVideo_Out(TypedDict):
     title: str
     url: str
@@ -91140,6 +91205,11 @@ class Prv_rumble_RumbleListedVideo_Out(TypedDict):
     views: float | None
     publishedAt: str | None
     thumbnailUrl: str | None
+
+class Prv_rumble_RumbleChannelVideosArgs_In(TypedDict):
+    channel: str
+    tab: NotRequired[Literal["videos"] | Literal["livestreams"] | Literal["shorts"]]
+    page: NotRequired[float]
 
 class Prv_rumble_RumbleVideoArgs_In(TypedDict):
     url: str
@@ -146837,6 +146907,16 @@ class Prv_gofundme(Protocol):
     progress, updates and donors. Stub list only until the build lands.
     """
 
+    async def searchProfiles(self, args: Prv_gofundme_GofundmePeopleSearchArgs_In, /) -> Prv_gofundme_GofundmeProfileSearchResult_Out:
+        """Finds GoFundMe profiles (people and organisers) by name. Returns each one's slug, url,
+        bio and follower count.
+        """
+
+    async def searchCommunities(self, args: Prv_gofundme_GofundmePeopleSearchArgs_In, /) -> Prv_gofundme_GofundmeCommunitySearchResult_Out:
+        """Searches GoFundMe communities (place and cause hubs) by name. Returns each one's slug,
+        type, follower and fundraiser counts.
+        """
+
     async def searchFundraisers(self, args: Prv_gofundme_GofundmeSearchArgs_In, /) -> Prv_gofundme_GofundmeSearchResult_Out:
         """Searches public fundraisers by words, with an optional category id and paging. Returns
         each one's title, slug, goal, amount raised, donation count and location.
@@ -153849,6 +153929,11 @@ class Prv_kohls(Protocol):
         coverage.nextCursor of an earlier answer).
         """
 
+    async def getCart(self, opts: ConnectionOption | None = None, /) -> Prv_kohls_KohlsCart_Out:
+        """Reads the signed-in shopper's Kohl's cart: lines with quantity and price, and the
+        subtotal. Needs the caller signed in to Kohl's.
+        """
+
 class Prv_kompan(Protocol):
     """KOMPAN's own spare-parts / TÜV-certificate / maintenance-manual lookup (KOMPAN Master) —
     search a KOMPAN playground product number for its real installed variants, then read the
@@ -160199,19 +160284,19 @@ class Prv_nfl(Protocol):
     their slugs, and the latest league or per-team news headlines.
     """
 
-    async def getStandings(self, args: Prv_nfl_nflFilter_In, /) -> Prv_nfl_nflStandings_Out:
+    async def getStandings(self, args: Prv_nfl_nflFilter_In | None = None, /) -> Prv_nfl_nflStandings_Out:
         """Reads NFL.com's current standings: every team's wins, losses, ties, win pct, points
         for/against, home/road/division/conference records, streak and last 5, grouped by
         conference and division. Optional conference (AFC, NFC) and division (EAST, NORTH,
         SOUTH, WEST) filters. No account needed.
         """
 
-    async def listTeams(self, args: Prv_nfl_nflFilter_In, /) -> Prv_nfl_nflTeams_Out:
+    async def listTeams(self, args: Prv_nfl_nflFilter_In | None = None, /) -> Prv_nfl_nflTeams_Out:
         """Lists the 32 NFL teams with name, nickname, abbreviation, conference, division, NFL.com
         team slug and url. The slug feeds listNews. No account needed.
         """
 
-    async def listNews(self, args: Prv_nfl_nflNewsArgs_In, /) -> Prv_nfl_nflNews_Out:
+    async def listNews(self, args: Prv_nfl_nflNewsArgs_In | None = None, /) -> Prv_nfl_nflNews_Out:
         """Lists the latest NFL.com news headlines with article urls, league-wide or for one team
         (team slug from listTeams). No account needed.
         """
@@ -167717,6 +167802,16 @@ class Prv_rumble(Protocol):
     """List Rumble's editor-picked videos, and look up a Rumble video by URL: title, channel,
     duration, thumbnail and embed player URL.
     """
+
+    async def search(self, args: Prv_rumble_RumbleSearchArgs_In, /) -> Prv_rumble_search_return_Out:
+        """Searches Rumble videos by keyword and returns title, watch URL, channel, duration,
+        views, publish time and thumbnail; paged with page.
+        """
+
+    async def channelVideos(self, args: Prv_rumble_RumbleChannelVideosArgs_In, /) -> list[Prv_rumble_RumbleListedVideo_Out]:
+        """Lists a Rumble channel's uploads, livestreams or shorts, newest first, with title, watch
+        URL, duration, views, publish time and thumbnail; paged with page.
+        """
 
     async def editorPicks(self, /) -> list[Prv_rumble_RumbleListedVideo_Out]:
         """Lists the videos on Rumble's editor-picks page with title, watch URL, channel, duration,

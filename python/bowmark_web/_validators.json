@@ -1,5 +1,5 @@
 {
-  "version": "1308ff94430139c902621855f2b695e36ae985d4f0d0dd06766ae9bcf4be091e",
+  "version": "c2516789723d2ae0aabdbfc4cda32a30095ab6ec6125286c3c0ede236bf34de8",
   "units": {
     "address_validation": {
       "defs": {
@@ -103503,6 +103503,32 @@
             }
           ]
         },
+        "GofundmePeopleSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "hitsPerPage",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "GofundmeSearchArgs": {
           "k": "object",
           "props": [
@@ -103550,6 +103576,26 @@
         }
       },
       "functions": {
+        "searchProfiles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GofundmePeopleSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchCommunities": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GofundmePeopleSearchArgs"
+            },
+            "optional": false
+          }
+        ],
         "searchFundraisers": [
           {
             "name": "args",
@@ -103631,15 +103677,17 @@
         ]
       },
       "digests": {
-        "searchFundraisers": "acc4709285800dc7",
-        "searchCharities": "ea5ab3a5ff1aea29",
-        "getCharity": "b0dcdffd3423bc22",
-        "getFundraiser": "c46d7f39f339b27b",
-        "listFundraiserDonations": "b9414a919ac1ea23",
-        "listCategories": "b01b6d0136bc14b7",
-        "listFundraiserComments": "170172dce2c70c1a",
-        "listTrendingCities": "55abeba807ca168a",
-        "listFundraiserUpdates": "b26b4093a5b49d3e"
+        "searchProfiles": "282cb97ee12f0f49",
+        "searchCommunities": "727d20b92277406b",
+        "searchFundraisers": "851b9a94685b0c0d",
+        "searchCharities": "6ad5810099139920",
+        "getCharity": "183bb38644c7fa10",
+        "getFundraiser": "8e1fa23c32b1dd7e",
+        "listFundraiserDonations": "0f806d586ef4001d",
+        "listCategories": "0218f8059059f2bb",
+        "listFundraiserComments": "77b57ba719079433",
+        "listTrendingCities": "645cb9f983d55692",
+        "listFundraiserUpdates": "1e58afb3100dc9e1"
       }
     },
     "providers.goldin": {
@@ -135639,15 +135687,37 @@
             },
             "optional": true
           }
+        ],
+        "getCart": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "search": "4fae56dbe9bd614b",
-        "getProduct": "1e8e605074581435",
-        "listCategories": "6cf65e471dac6e37",
-        "listDeals": "9e26d11f9a68e635",
-        "findStores": "808974adac1d0b3a",
-        "getProductReviews": "eaa82fe017916c1b"
+        "search": "09962d0903b4ccaf",
+        "getProduct": "57be833b06d9dad1",
+        "listCategories": "ed73008ab46ffb93",
+        "listDeals": "3eb12d5f058f3779",
+        "findStores": "7f034c2ec0517782",
+        "getProductReviews": "37f42f7c80a3df32",
+        "getCart": "fc085f3a5f5b7825"
       }
     },
     "providers.kompan": {
@@ -164636,7 +164706,7 @@
               "k": "ref",
               "name": "nflFilter"
             },
-            "optional": false
+            "optional": true
           }
         ],
         "listTeams": [
@@ -164646,7 +164716,7 @@
               "k": "ref",
               "name": "nflFilter"
             },
-            "optional": false
+            "optional": true
           }
         ],
         "listNews": [
@@ -164656,14 +164726,14 @@
               "k": "ref",
               "name": "nflNewsArgs"
             },
-            "optional": false
+            "optional": true
           }
         ]
       },
       "digests": {
-        "getStandings": "177c515590d088b9",
-        "listTeams": "0f356a95151eb417",
-        "listNews": "35363795d46dfb36"
+        "getStandings": "a0df887b5ddcc692",
+        "listTeams": "1eea66d007445bd8",
+        "listNews": "3947d796859e2fae"
       }
     },
     "providers.nhc": {
@@ -200741,6 +200811,65 @@
     },
     "providers.rumble": {
       "defs": {
+        "RumbleChannelVideosArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "channel",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "tab",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "videos"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "livestreams"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "shorts"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "RumbleSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "RumbleVideoArgs": {
           "k": "object",
           "props": [
@@ -200755,6 +200884,26 @@
         }
       },
       "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RumbleSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "channelVideos": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RumbleChannelVideosArgs"
+            },
+            "optional": false
+          }
+        ],
         "editorPicks": [],
         "video": [
           {
@@ -200786,10 +200935,12 @@
         ]
       },
       "digests": {
-        "editorPicks": "faa776ebc6c853a1",
-        "video": "9674de9e515d6679",
-        "signup": "5e3249899664253d",
-        "confirmSignup": "b207d2cac2c414c3"
+        "search": "11207ea32a7f3ccf",
+        "channelVideos": "2c569b37452c1ab8",
+        "editorPicks": "de56af0c368fcef0",
+        "video": "00045354d37b67d7",
+        "signup": "485e53be3118b154",
+        "confirmSignup": "f7390db8d8c3ec7f"
       }
     },
     "providers.runsignup": {
