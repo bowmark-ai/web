@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: eda91b500d7701aa45fc7dda11f82ed8836a1da76a2219a0f2c5f4326b1e06be
-// 104 capabilities, 1235 providers, 7770 typed functions, 20 refused.
+// Manifest version: 44da000c7b8e91334161022b1751c28590fd320a749e3abf6041d5e293aaaaef
+// 104 capabilities, 1236 providers, 7773 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,845 sites under bowmark.sites, 471,922 functions, sharing 6,808 interface(s).
 //
@@ -15514,6 +15514,66 @@ interface StoreArgs {
      * description, Store URL, and total user count.
      */
     store(args: StoreArgs): Promise<ApifyStoreResult>;
+  }
+}
+
+declare namespace BowmarkProvider_apkmirror {
+  // ── APKMirror — the unit's own declarations, verbatim ──
+interface ApkmirrorRelease {
+  title: string; // as the site writes it, e.g. "WhatsApp 2.26.49.97"
+  appName: string;
+  version: string | null; // e.g. "2.26.49.97" or "2.27.1.13 beta"
+  developer: string | null;
+  developerUrl: string | null;
+  url: string; // the release page on apkmirror.com
+  appUrl: string | null; // the app's page, every release of it
+  uploadedAt: string | null; // ISO 8601, UTC
+  fileSize: string | null; // e.g. "161.84 MB"; null in the feed
+  downloads: number | null;
+}
+
+interface ApkmirrorApp {
+  name: string;
+  developer: string | null;
+  developerUrl: string | null;
+  url: string; // the app's page on apkmirror.com
+  latestVersion: string | null;
+  latestUploadedAt: string | null; // ISO 8601, UTC
+  latestFileSize: string | null;
+}
+
+interface ApkmirrorSearchArgs {
+  query: string; // an app name, e.g. "whatsapp"
+  page?: number; // 1-based; default 1
+}
+
+interface ApkmirrorPageArgs {
+  page?: number; // 1-based; default 1
+}
+
+  /**
+   * APKMirror, the Android APK archive: search APK releases or apps by name (version, developer,
+   * upload date, size, link) and list the latest uploads.
+   */
+  interface Unit {
+    /**
+     * Searches APKMirror's APK releases by app name, newest first, returning each release's title,
+     * app name, version, developer, upload date, file size, downloads and links; paged with page.
+     */
+    searchReleases(args: ApkmirrorSearchArgs): Promise<{ results: ApkmirrorRelease[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+
+    /**
+     * Searches APKMirror's apps by name, returning each app's name, developer, page link and
+     * latest version with its upload date and size; paged with page.
+     */
+    searchApps(args: ApkmirrorSearchArgs): Promise<{ results: ApkmirrorApp[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+
+    /**
+     * Lists the newest APK uploads on APKMirror (10 per page, newest first) from the site's RSS
+     * feed, with title, app name, version, developer, upload time and release link; paged with
+     * page.
+     */
+    listLatestUploads(args: ApkmirrorPageArgs): Promise<{ results: ApkmirrorRelease[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
   }
 }
 
@@ -1191357,6 +1191417,7 @@ interface BowmarkProviders {
   aosom: BowmarkProvider_aosom.Unit;
   apidirectory_com: BowmarkProvider_apidirectory_com.Unit;
   apify: BowmarkProvider_apify.Unit;
+  apkmirror: BowmarkProvider_apkmirror.Unit;
   apnews: BowmarkProvider_apnews.Unit;
   apod_nasa_gov: BowmarkProvider_apod_nasa_gov.Unit;
   app_store: BowmarkProvider_app_store.Unit;

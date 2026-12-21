@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: eda91b500d7701aa45fc7dda11f82ed8836a1da76a2219a0f2c5f4326b1e06be
-// 7742 checked, 20 unchecked.
+// Manifest version: 44da000c7b8e91334161022b1751c28590fd320a749e3abf6041d5e293aaaaef
+// 7745 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "eda91b500d7701aa45fc7dda11f82ed8836a1da76a2219a0f2c5f4326b1e06be",
+  "version": "44da000c7b8e91334161022b1751c28590fd320a749e3abf6041d5e293aaaaef",
   "units": {
     "address_validation": {
       "defs": {
@@ -20725,6 +20725,78 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "store": "b105412577506df9"
+      }
+    },
+    "providers.apkmirror": {
+      "defs": {
+        "ApkmirrorPageArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ApkmirrorSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchReleases": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ApkmirrorSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchApps": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ApkmirrorSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listLatestUploads": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ApkmirrorPageArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchReleases": "6d5f759776fe6a1f",
+        "searchApps": "bdf221b620090772",
+        "listLatestUploads": "85131dc76b644b0c"
       }
     },
     "providers.apnews": {

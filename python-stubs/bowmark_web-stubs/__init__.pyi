@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: eda91b500d7701aa45fc7dda11f82ed8836a1da76a2219a0f2c5f4326b1e06be
-# 104 capabilities, 1235 providers, 7742 typed functions, 20 refused.
+# Manifest version: 44da000c7b8e91334161022b1751c28590fd320a749e3abf6041d5e293aaaaef
+# 104 capabilities, 1236 providers, 7745 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -9677,6 +9677,58 @@ class Prv_apify_ApifyActor_Out(TypedDict):
     users: float | None
     description: str | None
     url: str
+
+class Prv_apkmirror_ApkmirrorSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_apkmirror_searchReleases_return_Out(TypedDict):
+    results: list[Prv_apkmirror_ApkmirrorRelease_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_apkmirror_ApkmirrorRelease_Out(TypedDict):
+    title: str
+    appName: str
+    version: str | None
+    developer: str | None
+    developerUrl: str | None
+    url: str
+    appUrl: str | None
+    uploadedAt: str | None
+    fileSize: str | None
+    downloads: float | None
+
+class Prv_apkmirror_searchApps_return_Out(TypedDict):
+    results: list[Prv_apkmirror_ApkmirrorApp_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_apkmirror_ApkmirrorApp_Out(TypedDict):
+    name: str
+    developer: str | None
+    developerUrl: str | None
+    url: str
+    latestVersion: str | None
+    latestUploadedAt: str | None
+    latestFileSize: str | None
+
+class Prv_apkmirror_ApkmirrorPageArgs_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_apkmirror_listLatestUploads_return_Out(TypedDict):
+    results: list[Prv_apkmirror_ApkmirrorRelease_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
 
 class Prv_apnews_ListLatestNewsArgs_In(TypedDict):
     limit: NotRequired[float]
@@ -128395,6 +128447,28 @@ class Prv_apify(Protocol):
         publisher, description, Store URL, and total user count.
         """
 
+class Prv_apkmirror(Protocol):
+    """APKMirror, the Android APK archive: search APK releases or apps by name (version,
+    developer, upload date, size, link) and list the latest uploads.
+    """
+
+    async def searchReleases(self, args: Prv_apkmirror_ApkmirrorSearchArgs_In, /) -> Prv_apkmirror_searchReleases_return_Out:
+        """Searches APKMirror's APK releases by app name, newest first, returning each release's
+        title, app name, version, developer, upload date, file size, downloads and links; paged
+        with page.
+        """
+
+    async def searchApps(self, args: Prv_apkmirror_ApkmirrorSearchArgs_In, /) -> Prv_apkmirror_searchApps_return_Out:
+        """Searches APKMirror's apps by name, returning each app's name, developer, page link and
+        latest version with its upload date and size; paged with page.
+        """
+
+    async def listLatestUploads(self, args: Prv_apkmirror_ApkmirrorPageArgs_In, /) -> Prv_apkmirror_listLatestUploads_return_Out:
+        """Lists the newest APK uploads on APKMirror (10 per page, newest first) from the site's
+        RSS feed, with title, app name, version, developer, upload time and release link; paged
+        with page.
+        """
+
 class Prv_apnews(Protocol):
     """AP News: latest headlines, full articles, search, topic hubs, live blogs, video and
     newsletters from the Associated Press.
@@ -183157,6 +183231,7 @@ class BowmarkProviders(Protocol):
     aosom: Prv_aosom
     apidirectory_com: Prv_apidirectory_com
     apify: Prv_apify
+    apkmirror: Prv_apkmirror
     apnews: Prv_apnews
     apod_nasa_gov: Prv_apod_nasa_gov
     app_store: Prv_app_store

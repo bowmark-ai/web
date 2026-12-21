@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 172,854 sites, generated 2026-12-21.
+# Every website Bowmark covers and the functions it has: 172,858 sites, generated 2026-12-21.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -2309,6 +2309,7 @@
 = 649e621b findAnnouncementsActive#8baec2d0 findAuctionBidFilters#8baec2d0 findAuctionBids#8baec2d0 findAuctionRequestFilters#8baec2d0 findAuctionRequests#8baec2d0 findBlockLayoutPlacements#8baec2d0 findBlockLayouts#8baec2d0 findBlockModelAssets#8baec2d0 findBlockModelItems#8baec2d0 findBlocks#8baec2d0 findBodyTypes#8baec2d0 findChassis#8baec2d0 findColors#8baec2d0 findCompanies#5966bae8 findCountries#8baec2d0 findCurrencyRatesPublic#36bfe66c findExpensesForCalculator#36bfe66c findOwnStockOcsTracks#5966bae8 findOwnStockOffers#5966bae8 getCalculateOfferInland#8baec2d0 getCheckOfferAuctionDataReady#8baec2d0 getImportResources#36bfe66c getStartsAuctionsDates#36bfe66c getStartsAuctionsStatsDates#36bfe66c read#40e3a4e2
 = 64a1897e get_recipe#1bd6e934 list_recipes#4fa6265c search_recipes#efa80ddb
 = 64d05d78 subscribe_to_certiv_newsletter#ae3de3c3
+= 64e8931f listLatestUploads searchApps searchReleases
 = 64eee742 add_measurement#096b8bc6 create_custom_equipment#2d9234d7 create_custom_exercise#80d50531 create_dashboard#83be1f62 create_gym#310ba502 create_history_record#0b624c09 create_program#0aebf288 delete_custom_exercise#fc403b25 delete_dashboard#037ca522 delete_exercise_data#4f4a2e61 delete_gym#5fb4df21 delete_history_record#b405550d delete_measurement#3fdd5573 delete_program#ba057f02 get_builtin_program#3e63446a get_custom_exercise#7b864ae5 get_dashboard#e23f2f1c get_equipment#b9048c75 get_exercise_data#bea81ddc get_friend_history#a2c468f9 get_friend_history_record#badaf7d6 get_friend_program#57d6cd8c get_history#5fa40f57 get_history_record#86ac7a03 get_liftograph_reference#a6449078 get_liftohistory_reference#a6449078 get_liftoscript_examples#a6449078 get_liftoscript_reference#a6449078 get_measurement#8868e9bd get_program#167d2225 get_program_design_guide#a6449078 get_program_stats#4896400d list_builtin_programs#a6449078 list_custom_exercises#550fbab6 list_dashboards#a6449078 list_equipment#9b50561c list_exercise_data#a6449078 list_exercises#a6449078 list_friend_programs#bcf5195e list_friends#a6449078 list_gyms#a6449078 list_measurements#a6449078 list_programs#a6449078 run_dashboard#e0f836ab run_playground#23f21849 set_exercise_data#ab32911d update_custom_exercise#7fd63068 update_dashboard#92062de4 update_equipment#60713c20 update_friend_program#a3e67791 update_gym#62d71127 update_history_record#d2365ad5 update_measurement#6f276abe update_program#162f33de
 = 64ef2d02 check_download_link#1c7751bd compare_software#62ddd30b get_install_command#18a814b3 get_software#c3960f69 list_versions#d9cc3604 lookup_file_hash#7a448a3e lookup_format#a7fad47d recent_updates#ba254654 search_articles#455205ca search_questions#19308fb8 search_software#c5312a98 search_tools#ba0ebeee
 = 64f3817f getPage#2281b221 getProduct#5e42ee2f getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#dfdacdd2 resolveUrl#2ae161e6 searchProducts#f6e1976d
@@ -2343,7 +2344,6 @@
 = 660a806b addToCart#cc855740 createCart#50771620 getMpBlogPostLikes#8e894db1 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listMpBlogCategories#720373fa listMpBlogComments#d3c6efeb listMpBlogMonthlyArchive#5a457bd2 listMpBlogPosts#36bf9d13 listMpBlogProducts#606f7608 listMpBlogTags#d3c6efeb listMpBlogTopics#d3c6efeb listPickupLocations#c8bb71b4 read#71f7565f removeFromCart#b451937b resolveUrl#2ae161e6 searchProducts#5ac04471
 = 662ceba1 find_toilets_near#545617bf get_toilet#ee154aff
 = 66384c21 getCachedCurrency#36bfe66c getInstallmentPlans#36bfe66c getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#324f77aa resolveUrl#2ae161e6 searchProducts#28889d32
-= 663aeb11 getMpReportsSalesByHoursChartCard#599bdbd9 getMpReportsSalesByWeekdayChartCard#599bdbd9 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listMpReportsBestsellersDetail#599bdbd9 listMpReportsSalesByAttributeSetCard#599bdbd9 listMpReportsSalesByAttributeSetDetail#599bdbd9 listMpReportsSalesByCategoryCard#599bdbd9 listMpReportsSalesByCategoryDetail#599bdbd9 listMpReportsSalesByHoursCard#599bdbd9 listMpReportsSalesByHoursDetail#599bdbd9 listMpReportsSalesByLocationDetail#599bdbd9 listMpReportsSalesByPostcodeCard#599bdbd9 listMpReportsSalesByPostcodeDetail#599bdbd9 listMpReportsSalesByProductDetail#599bdbd9 listMpReportsSalesByTaxRateCard#599bdbd9 listMpReportsSalesByTaxRateDetail#599bdbd9 listMpReportsSalesByWeekdayCard#599bdbd9 listMpReportsSalesByWeekdayDetail#599bdbd9 read#e21905e7 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 663aedd2 createCart#50771620 getCachedCurrency#36bfe66c getInstallmentPlans#36bfe66c getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#c1f85876 resolveUrl#2ae161e6 searchProducts#976db662 searchViewMoreFilter#b5c6d43a
 = 6657e3aa convertCurrency getArticle getHourlyForecast getMarketSummary getPlayback getScores getSectionFeed getStandings getStockQuote getTopStories getVideoFeed getWeatherForecast listSavedArticles saveArticle searchNews searchVideos
 = 6658335c analyze_headers#a666f9aa apply_dns_fix#fddf77c9 check_blocklists#ce474b2c connect_inbox_placement#ee12fad4 connect_snds#3e525bec create_notification_channel#e879a8c3 create_share_link#ce5e29f8 get_deliverability_report#ce5e29f8 get_deliverability_score#f3af2373 get_dmarc_summary#b0f90783 get_dns_fix_plan#ce5e29f8 get_domain#cec4c3fe get_inbox_placement_status#a6449078 get_inbox_placement_test#128b540c get_portfolio#a6449078 get_scan_job#658865f8 get_snds_ip_stats#a6449078 get_snds_status#a6449078 list_alerts#dbdba3d3 list_domains#a6449078 list_inbox_placement_tests#a6449078 list_registrar_connections#a6449078 list_scans#381429da remove_domain#ce5e29f8 resolve_alert#1374d3c7 scan_domain#27f5ae04 scan_domains_batch#17c2d3f7 start_inbox_placement_test#27ac7c87
@@ -55407,6 +55407,7 @@ apkapi.com	13b63718
 apkapi.info	13b63718
 apkapi.net	13b63718
 apkastore.in	bb34c1bd
+apkmirror.com	64e8931f
 apkpublishers.com	bb34c1bd
 apksorganics.com	61e64875
 apksto.re	05a9bb9e
@@ -67543,6 +67544,7 @@ cabotcreamery.com	a8234137
 cabourn.myshopify.com	a9af6443
 cabpolidiagnostico.it	05a9bb9e
 cabralmotor.com.br	92d6e213
+cabraloutdoors.com	da39a3ee
 cabrinigreensuperfoods.myshopify.com	a9af6443
 cac82a.myshopify.com	a9af6443
 cacaoandcardamom.com	bbc58b40
@@ -76318,6 +76320,7 @@ cutting-edge-fitness-merchandise.myshopify.com	a9af6443
 cuttingedgepr.com	05a9bb9e
 cuttingedgestencils.com	bbc58b40
 cuttinupnew.myshopify.com	a9af6443
+cuttle.xyz	da39a3ee
 cuttsgallery.myshopify.com	a9af6443
 cutwgold.myshopify.com	a9af6443
 cuun-ec.myshopify.com	a9af6443
@@ -79340,6 +79343,7 @@ diencongnghiephanoi.com	05a9bb9e
 dienmaylucky.vn	05a9bb9e
 dienmayquanghanh.com	05a9bb9e
 dienmaysaigon.com	05a9bb9e
+dienthoaigiakho.vn	da39a3ee
 dierenapotheek.nl	05a9bb9e
 dierenoppasamersfoort.nl	05a9bb9e
 dierks.com	bbc58b40
@@ -146656,6 +146660,7 @@ salesforcedevops.net	6dad80cc
 saleshandy.com	69bce0a1
 saleshive.live	05a9bb9e
 salesmaker-carts.myshopify.com	a9af6443
+salespeak.ai	da39a3ee
 salford-community-leisure-limited.myshopify.com	a9af6443
 sali.am	6cd2e701
 salicedirect.myshopify.com	a9af6443
@@ -147201,7 +147206,6 @@ santsahitya.in	05a9bb9e
 sanus-q.myshopify.com	a9af6443
 sanvermadesignplans.com	05a9bb9e
 sanvi.net	bb34c1bd
-sanvort.com	e029e283
 sanvt.com	bbc58b40
 sanwaliyabliss.com	05a9bb9e
 sanyarichardsross.myshopify.com	a9af6443
@@ -152961,7 +152965,6 @@ smartline-shop24.myshopify.com	a9af6443
 smartliner-usa.com	bbc58b40
 smartly.com.ua	9c3c154b
 smartmarket-01.myshopify.com	a9af6443
-smartmoda.com	663aeb11
 smartmoms.uk	61e64875
 smarto.ee	05a9bb9e
 smartora.co.uk	bb34c1bd
@@ -154203,6 +154206,7 @@ soulexercises.com	bb34c1bd
 soulfeederweb.com	bb34c1bd
 soulflower-mw.myshopify.com	a9af6443
 soulflower.in	97e5c747
+soulful.dk	da39a3ee
 soulfulmashup.com	bb34c1bd
 soulfulmotion.myshopify.com	a9af6443
 souliers-rouges.myshopify.com	a9af6443
