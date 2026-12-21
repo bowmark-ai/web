@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c268dfe2f291b7de5d6ff498d48d9f4e2634488437d3694825b3397e3cecb3bd
-// 104 capabilities, 1237 providers, 7788 typed functions, 20 refused.
+// Manifest version: 70513f35d4f5f2bcf3b4c2853e3c01b15ddee04d5a44bd46f01dfcf69fe85f7a
+// 104 capabilities, 1237 providers, 7789 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,849 sites under bowmark.sites, 471,915 functions, sharing 6,809 interface(s).
 //
@@ -81911,6 +81911,12 @@ interface HltvTransfer {
      * team and HLTV's write-up.
      */
     listTop20Players(args: HltvListTop20PlayersArgs): Promise<HltvTop20Result>;
+
+    /**
+     * Read the signed-in caller's own HLTV profile: nickname, flag, sign-up date, comment and
+     * upvote totals, authored threads and recent posts. Needs the caller signed in to hltv.org.
+     */
+    getMyProfile(opts?: ConnectionOption): Promise<HltvUserProfile>;
 
     /**
      * Read an HLTV member's public profile (/profile/<id>): nickname, flag, sign-up date, comment

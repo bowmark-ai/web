@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,862 sites, generated 2026-12-21.
+# Every website Bowmark covers: 172,859 sites, generated 2026-12-21.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -46013,7 +46013,6 @@ aic-imagecentral.com	Advanced Imaging Concepts	6
 aicaitaly.it	AICA ITALY S.R.L.--Italy	22
 aicarglobal.com	Aicarglobal	4
 aichinagoya-officialonlineshop.jp	Aichi-Nagoya 2026 OFFICIAL ONLINE SHOP	22
-aicmillworks.com	aicmillworks.com	1
 aiconbiotech.com	AICON-BIO	6
 aicq-cochleaire.myshopify.com	Boutique - Association des implantés cochléaires du Québec	10
 aicut.pro	aicut.pro	118
@@ -52477,7 +52476,7 @@ avdcabling.myshopify.com	Low Voltage and Electronics Surplus	10
 ave.it	Ave	4
 avea-life.com	AVEA	22
 avechi.co.ke	Avechi Kenya Online shop for smartphones and electronics	6
-aveclesfilles.com	Avec Les Filles	22
+aveclesfilles.com	Avec Les Filles	8
 avecmedia.fi	Avecmedia	4
 avecobaggie.com	Avecobaggie	4
 aveda-island.myshopify.com	AVEDA	10
@@ -54659,7 +54658,7 @@ beach-fc-store.myshopify.com	Beach FC Store	10
 beachbarstjohn.myshopify.com	The Beach Bar St. John	10
 beachbrella.com	Beach Brella	6
 beachbum.co.za	Beachbum	4
-beachbunnyswimwear.com	Beach Bunny Swimwear	24
+beachbunnyswimwear.com	Beach Bunny Swimwear	8
 beachcamera.com	Beach Camera	22
 beachchapelmusic.myshopify.com	Beach Chapel	10
 beachcomber-barrie.myshopify.com	Kerr Splash	10
@@ -56231,7 +56230,7 @@ beyourself.pk	Be Yourself	22
 beyouthmedspa.myshopify.com	Beyouth Medspa + Wellness	10
 beytech.com.lb	Beytech	6
 beytnahomeware.com	Beytnahomeware	4
-beywarehouse.com	BeyWarehouse	22
+beywarehouse.com	BeyWarehouse	8
 bezschematu.myshopify.com	BezSchematu	10
 bf-her.myshopify.com	BF HER	10
 bf25.myshopify.com	Brighter Future	10
@@ -93545,7 +93544,6 @@ herramientastotal.cl	Total Tools	24
 herrick.myshopify.com	HERRICK STORE	10
 herringshoes.co.uk	Herring Shoes	22
 herrington-teddy-bears-store.myshopify.com	Herrington Teddy Bears Store	10
-herrwert.de	herrwert.de	1
 hersandfamily.com	Hersandfamily	4
 herscarf-yourscarf.myshopify.com	Her Scarf, Your Scarf	10
 herschel-infrared.co.nz	Capisco Ltd under Licence from Herschel Infrared Ltd	6
@@ -94342,7 +94340,7 @@ hllfoam.com	Hllfoam	6
 hlps.myshopify.com	hlps	10
 hlrc.com	HLRC.com	10
 hlsoutdoorleisure.com	HLS Outdoor Leisure	6
-hltv.org	HLTV.org	18
+hltv.org	HLTV.org	19
 hlvfineguns.com	HLV Fine Guns	6
 hm-hodgson.myshopify.com	HM Hodgson	10
 hmaac-culture-shoppe.myshopify.com	HMAAC Culture Shoppe	10
@@ -99469,7 +99467,6 @@ iugs-geoheritage.org	Iugs-geoheritage	4
 iulover.com	IULOVER	22
 iunatural.com	iunatural	22
 iuni.ro	iuni.ro	1
-iunistore.eu	iunistore.eu	1
 iuris.si	iuris.si	5
 iv.studio	iv.studio	16
 iv4gar-md.myshopify.com	TV Wehrda	10
@@ -110347,7 +110344,7 @@ lord-nelson-borkum.myshopify.com	Lord Nelson Borkum	10
 lord24.pl	Lord24	4
 lordacres.myshopify.com	Sun Jun Kombucha	10
 lordandtaylor.com	Lord & Taylor	22
-lordhair.com	lordhair.com	25
+lordhair.com	lordhair.com	26
 lordhobo.myshopify.com	Lord Hobo Brewing	10
 lordishbehavior.myshopify.com	LordishBehavior	10
 lordkartin.myshopify.com	Lordkart	10
@@ -119725,7 +119722,6 @@ musicstore.am	Music Store	6
 musicstreet.co.uk	musicstreet.co.uk	16
 musicswopshop.com.au	musicswopshop	22
 musicteachertools.myshopify.com	Music Teacher Tools	10
-musictech.com	musictech.com	25
 musicville.in	MusicVille	6
 musicworksmag.myshopify.com	MusicworksMag	10
 musicworldhq.myshopify.com	M.U.S.I.C. World HQ	10
@@ -120690,6 +120686,7 @@ mytopicals.com	mytopicals.com	16
 mytoy.com.my	MYTOY	6
 mytransfers.com	mytransfers.com	2
 mytreat.co.nz	MyTreat.co.nz	10
+mytriv.com	mytriv.com	4
 mytropicalhomestead.com	My Tropical Homestead	8
 mytruefuel.com	TrueFuel	6
 mytruetouch.net	True Touch Collections	6
@@ -130276,7 +130273,7 @@ philpetter.myshopify.com	PHIL PETTER Knitwear	10
 philunas.com	Philunas Pet Supplies and Accessories Trading	6
 philwithlove.myshopify.com	Phil With Love Foundation	10
 phinneycenter.org	Phinneycenter	4
-phishdestroy.io	phishdestroy.io	2
+phishdestroy.io	phishdestroy.io	1
 phitku.com	Phitku	22
 phlabhair.com	pH Lab	22
 phlabturkiye.com	Phlab	22
@@ -136037,7 +136034,6 @@ rbhdesigns.myshopify.com	RBH Designs, LLC	10
 rbiaustralia.com.au	RBI Australia	6
 rbls.com.ar	rbls.com.ar	8
 rbls.org	rbls.org	2
-rblxstat.com	rblxstat.com	3
 rbmb.nl	Rbmb	4
 rbmcrb-jj.myshopify.com	ReFlex Recruiting & Careers	10
 rbnr.it	RBNr Militaria	22
@@ -137545,7 +137541,7 @@ retrojam.net.au	RetroJam	6
 retrokid.ca	Retrokid.ca	22
 retromania.ie	Retromania	6
 retromanufacturing.com	retromanufacturing.com	1
-retromtl.com	Retro MTL	24
+retromtl.com	Retro MTL	8
 retropolis-tees.myshopify.com	Retropolis Tees	10
 retroreels.shop	Retroreels	6
 retroremake.co	Retro Remake	22
@@ -144705,7 +144701,7 @@ shopfurniturestars.com	shopfurniturestars.com	1
 shopfurnituretalks.com	Furniture Talks	24
 shopfw.myshopify.com	FEW MODA	10
 shopgap.com	GAP (International)	9
-shopgardenalchemy.com	GARDEN ALCHEMY	22
+shopgardenalchemy.com	GARDEN ALCHEMY	8
 shopgarlanda.myshopify.com	shopunagarlanda	10
 shopgarrisonkeillor.com	ShopGarrisonKeillor.com	10
 shopgaui.com	shopgaui.com	14
@@ -164911,6 +164907,7 @@ velvetmusic.nl	Velvet Music	22
 velvetpuffslounge.myshopify.com	VelvetPuffslounge	10
 velvetqueen.co.uk	Velvetqueen.co.uk	6
 velvetvino.myshopify.com	Velvetvino Asia	10
+velvetvog.com	velvetvog.com	1
 velvetvowsbookstore.myshopify.com	Velvet Vows	10
 velvety-sole-boutique.myshopify.com	Velvety Sole Boutique	10
 velvil.com	Velvil.com	10

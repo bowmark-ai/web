@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c268dfe2f291b7de5d6ff498d48d9f4e2634488437d3694825b3397e3cecb3bd
-# 104 capabilities, 1237 providers, 7760 typed functions, 20 refused.
+# Manifest version: 70513f35d4f5f2bcf3b4c2853e3c01b15ddee04d5a44bd46f01dfcf69fe85f7a
+# 104 capabilities, 1237 providers, 7761 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -53726,9 +53726,6 @@ class Prv_hltv_HltvTop20Player_Out(TypedDict):
     teamId: str | None
     articleUrl: str | None
 
-class Prv_hltv_HltvGetUserProfileArgs_In(TypedDict):
-    user: str
-
 class Prv_hltv_HltvUserProfile_Out(TypedDict):
     id: str
     nick: str
@@ -53751,6 +53748,9 @@ class Prv_hltv_HltvProfilePost_Out(TypedDict):
     headline: str
     excerpt: str
     upvotes: float | None
+
+class Prv_hltv_HltvGetUserProfileArgs_In(TypedDict):
+    user: str
 
 class Prv_hltv_HltvListMvpAwardsArgs_In(TypedDict):
     kind: NotRequired[Literal["mvp"] | Literal["evp"]]
@@ -150191,6 +150191,12 @@ class Prv_hltv(Protocol):
     async def listTop20Players(self, args: Prv_hltv_HltvListTop20PlayersArgs_In, /) -> Prv_hltv_HltvTop20Result_Out:
         """Read HLTV's yearly Top 20 players list (/players/top20/<year>): placement, player,
         country, team and HLTV's write-up.
+        """
+
+    async def getMyProfile(self, opts: ConnectionOption | None = None, /) -> Prv_hltv_HltvUserProfile_Out:
+        """Read the signed-in caller's own HLTV profile: nickname, flag, sign-up date, comment and
+        upvote totals, authored threads and recent posts. Needs the caller signed in to
+        hltv.org.
         """
 
     async def getUserProfile(self, args: Prv_hltv_HltvGetUserProfileArgs_In, /) -> Prv_hltv_HltvUserProfile_Out:

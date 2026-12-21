@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: c268dfe2f291b7de5d6ff498d48d9f4e2634488437d3694825b3397e3cecb3bd
-// 7760 checked, 20 unchecked.
+// Manifest version: 70513f35d4f5f2bcf3b4c2853e3c01b15ddee04d5a44bd46f01dfcf69fe85f7a
+// 7761 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "c268dfe2f291b7de5d6ff498d48d9f4e2634488437d3694825b3397e3cecb3bd",
+  "version": "70513f35d4f5f2bcf3b4c2853e3c01b15ddee04d5a44bd46f01dfcf69fe85f7a",
   "units": {
     "address_validation": {
       "defs": {
@@ -114264,6 +114264,27 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getMyProfile": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getUserProfile": [
           {
             "name": "args",
@@ -114347,6 +114368,7 @@ export const VALIDATORS: ValidatorTable = {
         "listNews": "65cf4ed5e27aac70",
         "listResults": "a78e0b3d6ea12002",
         "listTop20Players": "0f1d8273ebe8cce9",
+        "getMyProfile": "f8d010d1b8b1b7eb",
         "getUserProfile": "e8b9f8628d054454",
         "listMvpAwards": "92206068745ce2d8",
         "getValveRanking": "afb24dcae9f7764f",
