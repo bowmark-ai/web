@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c50599e369f3b8621e16f59512d94c55c412026833de443e7e8f2fdb2cb12f57
-# 104 capabilities, 1236 providers, 7757 typed functions, 20 refused.
+# Manifest version: c268dfe2f291b7de5d6ff498d48d9f4e2634488437d3694825b3397e3cecb3bd
+# 104 capabilities, 1237 providers, 7760 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -27973,6 +27973,18 @@ class Prv_collegeboard_collegeboardSatTestDate_Out(TypedDict):
     finalRegistrationAt: str | None
     internationalFinalRegistrationAt: str | None
     availableInternationally: bool
+
+class Prv_collegeboard_collegeboardSatScoreReleaseResult_Out(TypedDict):
+    seasons: list[Prv_collegeboard_collegeboardSatScoreReleaseSeason_Out]
+
+class Prv_collegeboard_collegeboardSatScoreReleaseSeason_Out(TypedDict):
+    season: str
+    releases: list[Prv_collegeboard_collegeboardSatScoreRelease_Out]
+
+class Prv_collegeboard_collegeboardSatScoreRelease_Out(TypedDict):
+    testDate: str
+    studentReleaseDate: str
+    k12PortalReleaseDate: str | None
 
 class Prv_collegeboard_collegeboardApCoursesResult_Out(TypedDict):
     courses: list[Prv_collegeboard_collegeboardApCourseRef_Out]
@@ -74225,6 +74237,37 @@ class Prv_naic_naicStateLicense_Out(TypedDict):
     licensed: bool
     status: str
     insuranceTypes: list[str]
+
+class Prv_nansen_listPages_args_In(TypedDict):
+    query: NotRequired[str]
+    section: NotRequired[str]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_nansen_NansenPageList_Out(TypedDict):
+    results: list[Prv_nansen_NansenPage_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_nansen_NansenPage_Out(TypedDict):
+    title: str
+    url: str
+    section: str
+
+class Prv_nansen_getPage_args_In(TypedDict):
+    url: str
+
+class Prv_nansen_NansenPageContent_Out(TypedDict):
+    url: str
+    title: str
+    description: str | None
+    author: str | None
+    postedOn: str | None
+    headings: list[str]
+    text: str
 
 class Prv_nasa_nasaMediaFiles_Out(TypedDict):
     nasaId: str
@@ -137529,6 +137572,11 @@ class Prv_collegeboard(Protocol):
         registration deadline (US and international).
         """
 
+    async def listSatScoreReleaseDates(self, /) -> Prv_collegeboard_collegeboardSatScoreReleaseResult_Out:
+        """When SAT scores come out: for each test date in the current and next season, the student
+        release date and the K-12 portal release date.
+        """
+
     async def listApCourses(self, /) -> Prv_collegeboard_collegeboardApCoursesResult_Out:
         """List every AP course on AP Students (about 44) with the slug getApCourse takes."""
 
@@ -160120,6 +160168,25 @@ class Prv_namecheap(Protocol):
     # argument, so there is no honest signature to emit.
     # It is CALLABLE at runtime; `bowmark.providers.namecheap.getWhois` is a checker error here on purpose.
     # An `(*args: Any) -> Any` stand-in would pass and tell you nothing.
+
+class Prv_nansen(Protocol):
+    """Nansen (nansen.ai) onchain analytics and trading: list and read its public research and
+    blog posts (quarterly chain reports such as TRON, Avalanche, Mantle; Smart Money, API
+    and staking explainers) and its product, API, staking and legal pages.
+    """
+
+    async def listPages(self, args: Prv_nansen_listPages_args_In | None = None, /) -> Prv_nansen_NansenPageList_Out:
+        """Lists nansen.ai's public pages — research and blog posts (quarterly chain reports, Smart
+        Money and onchain-data explainers) plus the API, staking, Hyperliquid, affiliate and
+        legal pages — from its own sitemap, optionally filtered by query words and section
+        (Blog, Legal, Site). Called with no arguments it returns the whole list, so a bare site
+        name such as nansen.ai means listPages().
+        """
+
+    async def getPage(self, args: Prv_nansen_getPage_args_In, /) -> Prv_nansen_NansenPageContent_Out:
+        """Reads one nansen.ai page or research post: its title, author, posted date, headings and
+        body text.
+        """
 
 class Prv_nasa(Protocol):
     """Search NASA's Image and Video Library and get download links for any NASA photo, video
@@ -184100,6 +184167,7 @@ class BowmarkProviders(Protocol):
     nafdac: Prv_nafdac
     naic: Prv_naic
     namecheap: Prv_namecheap
+    nansen: Prv_nansen
     nasa: Prv_nasa
     nationalbusinessfurniture: Prv_nationalbusinessfurniture
     nbcnews: Prv_nbcnews

@@ -12,6 +12,9 @@
 //   address   string?    its street address (works with no website)
 //   town      string?    where it is, picks the right LinkedIn page
 //   include   string[]?  blocks to turn on: "socials", "people". Default none.
+//   people    object?    { max, roles }: how many people to return (1-10, default 10) and which
+//                        roles to keep: "decides" (owner, founder, C-level, president) or
+//                        "owns-work" (director, head, manager, lead). Default both.
 //   sources   object?    { paid: "off" | "last-resort" }. Default "off": paid lookups never run.
 //   budget    object?    { usd } stop starting new blocks once this much is spent
 //   known     object?    a previous business-profile or resolve-business result to reuse
@@ -31,6 +34,14 @@ const paid = text(input.sources?.paid) || "off";
 if (paid !== "off" && paid !== "last-resort") {
   throw new Error('input.sources.paid must be "off" or "last-resort"');
 }
+const ROLES = ["decides", "owns-work"];
+const peopleMax = Number.isInteger(input.people?.max) ? Math.min(10, Math.max(1, input.people.max)) : 10;
+const wantRoles = Array.isArray(input.people?.roles) ? input.people.roles.map((r) => text(r).toLowerCase()) : ROLES;
+const badRole = wantRoles.find((r) => !ROLES.includes(r));
+if (badRole) throw new Error(`input.people.roles must be "decides" and/or "owns-work", got "${badRole}"`);
+const DECIDES = /\b(owner|founder|co-founder|cofounder|ceo|chief executive|president|managing director|principal|proprietor|partner|chair(man|woman)?|c[a-z]o)\b/i;
+const OWNS_WORK = /\b(director|head of|vp|vice president|manager|lead|supervisor|general manager)\b/i;
+const roleOf = (title) => (DECIDES.test(title ?? "") ? "decides" : OWNS_WORK.test(title ?? "") ? "owns-work" : null);
 const linkedinEmployees = input.sources?.linkedin === true;
 const budgetUsd = typeof input.budget?.usd === "number" && input.budget.usd >= 0 ? input.budget.usd : null;
 const unknownBlocks = include.filter((b) => !BLOCKS.includes(b));
@@ -104,6 +115,7 @@ async function profile(row, known) {
         title: p.headline ?? p.title ?? null,
         linkedin: p.url ?? p.linkedin ?? null,
         linkedinState: "unknown",
+        role: roleOf(p.headline ?? p.title),
       });
       const ownerish = /\b(owner|founder|co-founder|ceo|chief executive|president|managing director|director)\b/i;
       const mentionsBiz = (headline) => {
@@ -171,6 +183,12 @@ async function profile(row, known) {
       }
 
       spent += COST.people;
+      const rankRole = (p) => (p.role === "decides" ? 0 : p.role === "owns-work" ? 1 : 2);
+      const keptRoles = people.filter((p) => p.role && wantRoles.includes(p.role));
+      // Fall back to the unfiltered list only when no role was asked for explicitly.
+      people = (input.people?.roles ? keptRoles : people)
+        .sort((a, b) => rankRole(a) - rankRole(b))
+        .slice(0, peopleMax);
       out.people = people;
       if (Object.keys(skippedSources).length) out.skipped = { ...(out.skipped ?? {}), sources: skippedSources };
       if (!people.length) missing.push("people");

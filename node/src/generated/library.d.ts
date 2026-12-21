@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c50599e369f3b8621e16f59512d94c55c412026833de443e7e8f2fdb2cb12f57
-// 104 capabilities, 1236 providers, 7785 typed functions, 20 refused.
+// Manifest version: c268dfe2f291b7de5d6ff498d48d9f4e2634488437d3694825b3397e3cecb3bd
+// 104 capabilities, 1237 providers, 7788 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,849 sites under bowmark.sites, 471,915 functions, sharing 6,809 interface(s).
 //
@@ -43181,6 +43181,21 @@ interface collegeboardSatDatesResult {
   dates: collegeboardSatTestDate[];
 }
 
+interface collegeboardSatScoreRelease {
+  testDate: string;
+  studentReleaseDate: string;
+  k12PortalReleaseDate: string | null;
+}
+
+interface collegeboardSatScoreReleaseSeason {
+  season: string;
+  releases: collegeboardSatScoreRelease[];
+}
+
+interface collegeboardSatScoreReleaseResult {
+  seasons: collegeboardSatScoreReleaseSeason[];
+}
+
 interface collegeboardApCourseRef {
   slug: string; // pass to getApCourse
   name: string;
@@ -43262,6 +43277,12 @@ interface ListCoverage {
      * registration deadline (US and international).
      */
     listSatTestDates(): Promise<collegeboardSatDatesResult>;
+
+    /**
+     * When SAT scores come out: for each test date in the current and next season, the student
+     * release date and the K-12 portal release date.
+     */
+    listSatScoreReleaseDates(): Promise<collegeboardSatScoreReleaseResult>;
 
     /** List every AP course on AP Students (about 44) with the slug getApCourse takes. */
     listApCourses(): Promise<collegeboardApCoursesResult>;
@@ -112654,6 +112675,56 @@ interface namecheapWhoisRecord {
     // its argument, so there is no honest signature to emit.
     // It is CALLABLE at runtime; `bowmark.providers.namecheap.getWhois` is a compile error here on purpose.
     // A `(...args: unknown[])` stand-in would compile and tell you nothing.
+  }
+}
+
+declare namespace BowmarkProvider_nansen {
+  // ── Nansen — the unit's own declarations, verbatim ──
+interface NansenPage {
+  title: string;
+  url: string;
+  section: string;
+}
+
+interface NansenPageList {
+  results: NansenPage[]; // sitemap order, at most `limit` rows
+  total: number | null; // how many sitemap pages matched the whole query, not just the rows here
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface NansenPageContent {
+  url: string;
+  title: string; // the page's h1
+  description: string | null; // meta description; on posts it is the site-wide one
+  author: string | null; // a post's Written by line
+  postedOn: string | null; // a post's Posted on date as written, e.g. Oct 21, 2026
+  headings: string[];
+  text: string; // Visible body text from the h1 on, truncated to 20000 characters
+}
+
+  /**
+   * Nansen (nansen.ai) onchain analytics and trading: list and read its public research and blog
+   * posts (quarterly chain reports such as TRON, Avalanche, Mantle; Smart Money, API and staking
+   * explainers) and its product, API, staking and legal pages.
+   */
+  interface Unit {
+    /**
+     * Lists nansen.ai's public pages — research and blog posts (quarterly chain reports, Smart
+     * Money and onchain-data explainers) plus the API, staking, Hyperliquid, affiliate and legal
+     * pages — from its own sitemap, optionally filtered by query words and section (Blog, Legal,
+     * Site). Called with no arguments it returns the whole list, so a bare site name such as
+     * nansen.ai means listPages().
+     */
+    listPages(args?: {query?: string /* words matched against title, section, url */, section?: string /* blog, legal or site */, limit?: number /* rows per page, default 400 */, page?: number /* 1-based page of `limit` rows */}): Promise<NansenPageList>;
+
+    /**
+     * Reads one nansen.ai page or research post: its title, author, posted date, headings and body
+     * text.
+     */
+    getPage(args: {url: string}): Promise<NansenPageContent>;
   }
 }
 
@@ -1191853,6 +1191924,7 @@ interface BowmarkProviders {
   nafdac: BowmarkProvider_nafdac.Unit;
   naic: BowmarkProvider_naic.Unit;
   namecheap: BowmarkProvider_namecheap.Unit;
+  nansen: BowmarkProvider_nansen.Unit;
   nasa: BowmarkProvider_nasa.Unit;
   nationalbusinessfurniture: BowmarkProvider_nationalbusinessfurniture.Unit;
   nbcnews: BowmarkProvider_nbcnews.Unit;
