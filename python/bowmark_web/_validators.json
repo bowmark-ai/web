@@ -1,5 +1,5 @@
 {
-  "version": "ecb03f258f5faa2d840b0d2e10b110d77b744c627ba5072689b9972c72700bd2",
+  "version": "eda91b500d7701aa45fc7dda11f82ed8836a1da76a2219a0f2c5f4326b1e06be",
   "units": {
     "address_validation": {
       "defs": {
@@ -42459,6 +42459,82 @@
             }
           ]
         },
+        "CapitalOneFindLocationsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "near",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "lat",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "long",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "radius",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "types",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "CapitalOneListBankHolidaysArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "from",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "to",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "CapitalOneListCreditCardsArgs": {
           "k": "object",
           "props": [
@@ -42668,15 +42744,64 @@
             },
             "optional": true
           }
+        ],
+        "findLocations": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CapitalOneFindLocationsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getLocation": [
+          {
+            "name": "id",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "id",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listBankHolidays": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CapitalOneListBankHolidaysArgs"
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "listCreditCards": "c57e14b6d7130e4b",
-        "getCreditCard": "d68cbc9c8f509892",
-        "listAccounts": "117ecb009999c955",
-        "listTransactions": "1311243a1d907f55",
-        "listOffers": "f3007d25085462ce",
-        "activateOffer": "1568164130f571e3"
+        "listCreditCards": "635fac15dd28534b",
+        "getCreditCard": "3f9e783e1398a712",
+        "listAccounts": "f2715f777da58e7a",
+        "listTransactions": "219e16b0dfef70e2",
+        "listOffers": "7e294f46b7637157",
+        "activateOffer": "81615913b77f9f0d",
+        "findLocations": "b399bf9dd58215cd",
+        "getLocation": "dfc35b3729941902",
+        "listBankHolidays": "2776ce14a9808204"
       }
     },
     "providers.capitaloneshopping": {
@@ -96406,6 +96531,104 @@
         "listTrendTopics": "24578d8c38dc0101",
         "getTrend": "c0db1c3ae1766b7c",
         "getPresidentialApproval": "0c01f0a5ba1a06d4"
+      }
+    },
+    "providers.gamespot": {
+      "defs": {
+        "GetReviewArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ListReviewsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchGamesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchGames": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchGamesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listReviews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListReviewsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getReview": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetReviewArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchGames": "8394fc20321826ab",
+        "listReviews": "aa07cd49c814849d",
+        "getReview": "b9ad9f1241d12b9d"
       }
     },
     "providers.gap": {

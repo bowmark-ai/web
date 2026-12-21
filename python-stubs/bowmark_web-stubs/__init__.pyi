@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: ecb03f258f5faa2d840b0d2e10b110d77b744c627ba5072689b9972c72700bd2
-# 104 capabilities, 1234 providers, 7736 typed functions, 20 refused.
+# Manifest version: eda91b500d7701aa45fc7dda11f82ed8836a1da76a2219a0f2c5f4326b1e06be
+# 104 capabilities, 1235 providers, 7742 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -20953,6 +20953,81 @@ class Prv_capitalone_CapitalOneOfferActivation_Out(TypedDict):
     activationRequired: Literal[False]
     shopUrl: str | None
     how: str
+
+class Prv_capitalone_CapitalOneFindLocationsArgs_In(TypedDict):
+    near: NotRequired[str]
+    lat: NotRequired[float]
+    long: NotRequired[float]
+    radius: NotRequired[float]
+    types: NotRequired[Sequence[str]]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_capitalone_findLocations_return_Out(TypedDict):
+    locations: list[Prv_capitalone_CapitalOneLocation_Out]
+    coverage: Prv_capitalone_ListCoverage_Out
+
+class Prv_capitalone_CapitalOneLocation_Out(TypedDict):
+    id: str
+    type: str
+    name: str
+    slug: str | None
+    address: Prv_capitalone_CapitalOneLocation_Out_address_Out
+    latitude: float | None
+    longitude: float | None
+    distanceMiles: float | None
+    services: list[str]
+    phone: str | None
+    timezone: str | None
+    open24Hours: bool | None
+    lobbyHours: list[Prv_capitalone_CapitalOneLocation_Out_lobbyHours_item_Out]
+    driveUpHours: list[Prv_capitalone_CapitalOneLocation_Out_driveUpHours_item_Out]
+    temporaryMessage: str | None
+    reopenDate: str | None
+
+class Prv_capitalone_CapitalOneLocation_Out_address_Out(TypedDict):
+    line1: str
+    city: str
+    state: str
+    postalCode: str
+
+class Prv_capitalone_CapitalOneLocation_Out_lobbyHours_item_Out(TypedDict):
+    day: str
+    open: str
+    close: str
+
+class Prv_capitalone_CapitalOneLocation_Out_driveUpHours_item_Out(TypedDict):
+    day: str
+    open: str
+    close: str
+
+class Prv_capitalone_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_capitalone_getLocation_id_u1_In(TypedDict):
+    id: str
+
+Prv_capitalone_CapitalOneListBankHolidaysArgs_In = TypedDict(
+    "Prv_capitalone_CapitalOneListBankHolidaysArgs_In",
+    {
+    "from": NotRequired[str],
+    "to": NotRequired[str],
+    },
+)
+
+class Prv_capitalone_listBankHolidays_return_Out(TypedDict):
+    holidays: list[Prv_capitalone_CapitalOneBankHoliday_Out]
+
+class Prv_capitalone_CapitalOneBankHoliday_Out(TypedDict):
+    name: str
+    date: str
+    earlyClosure: bool
+    message: str | None
 
 class Prv_capitaloneshopping_SearchStoresArgs_In(TypedDict):
     query: str
@@ -45636,6 +45711,67 @@ class Prv_gallup_GallupApprovalPoint_Out(TypedDict):
     approve: float
     fieldStart: str
     fieldEnd: str
+
+class Prv_gamespot_SearchGamesArgs_In(TypedDict):
+    query: str
+
+class Prv_gamespot_SearchGamesResult_Out(TypedDict):
+    query: str
+    games: list[Prv_gamespot_GamespotGame_Out]
+
+class Prv_gamespot_GamespotGame_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    type: str
+    thumbnail: str | None
+    releaseDate: str | None
+
+class Prv_gamespot_ListReviewsArgs_In(TypedDict):
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_gamespot_ListReviewsResult_Out(TypedDict):
+    page: float
+    reviews: list[Prv_gamespot_GamespotReviewRow_Out]
+    coverage: Prv_gamespot_ListCoverage_Out
+
+class Prv_gamespot_GamespotReviewRow_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    date: str
+    score: float | None
+    verdict: str | None
+
+class Prv_gamespot_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_gamespot_GetReviewArgs_In(TypedDict):
+    id: NotRequired[str]
+    slug: NotRequired[str]
+
+class Prv_gamespot_GamespotReview_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    date: str
+    score: float | None
+    verdict: str | None
+    authors: list[str]
+    games: list[Prv_gamespot_GamespotReview_Out_games_item_Out]
+    text: str
+
+class Prv_gamespot_GamespotReview_Out_games_item_Out(TypedDict):
+    id: str
+    title: str
+    url: str
 
 class Prv_gap_GapSearchArgs_In(TypedDict):
     query: str
@@ -133723,6 +133859,22 @@ class Prv_capitalone(Protocol):
         false`: opening the link and paying with the card is what applies the offer.
         """
 
+    async def findLocations(self, args: Prv_capitalone_CapitalOneFindLocationsArgs_In, /) -> Prv_capitalone_findLocations_return_Out:
+        """Capital One branches, Cafés and ATMs (Capital One, MoneyPass and Allpoint) near a ZIP,
+        city or lat/long: name, type, address, distance, services and branch lobby and drive-up
+        hours. { near: "20001", radius?, types?, limit? }.
+        """
+
+    async def getLocation(self, id: str | Prv_capitalone_getLocation_id_u1_In, /) -> Prv_capitalone_CapitalOneLocation_Out:
+        """One Capital One branch, Café or ATM by its findLocations `id` ("branch-61340") or slug:
+        address, phone, services, lobby and drive-up hours, temporary closure message.
+        """
+
+    async def listBankHolidays(self, args: Prv_capitalone_CapitalOneListBankHolidaysArgs_In | None = None, /) -> Prv_capitalone_listBankHolidays_return_Out:
+        """Days Capital One branches close or close early, with the bank's own notice. { from?, to?
+        } as YYYY-MM-DD; default the next 180 days.
+        """
+
 class Prv_capitaloneshopping(Protocol):
     """Read a store's Capital One Shopping reward rate, coupon codes (with success rates) and
     deals, and search its stores — no login needed.
@@ -145602,6 +145754,27 @@ class Prv_gallup(Protocol):
     async def getPresidentialApproval(self, /) -> Prv_gallup_GallupPresidentialApproval_Out:
         """Reads Gallup's Presidential Job Approval Center: the current president's latest approval
         percent with field dates, the series, and every president's average, high and low.
+        """
+
+class Prv_gamespot(Protocol):
+    """GameSpot video game news and reviews: find a game, read its page and review score, list
+    the latest news, reviews, guides, videos and releases, and (signed in) follow games and
+    like articles.
+    """
+
+    async def searchGames(self, args: Prv_gamespot_SearchGamesArgs_In, /) -> Prv_gamespot_SearchGamesResult_Out:
+        """Finds games by name, as the header's live search does: id, title, game page URL,
+        thumbnail and release date.
+        """
+
+    async def listReviews(self, args: Prv_gamespot_ListReviewsArgs_In, /) -> Prv_gamespot_ListReviewsResult_Out:
+        """Lists GameSpot reviews newest first with each one's score and verdict label, paged with
+        `limit` and `page`.
+        """
+
+    async def getReview(self, args: Prv_gamespot_GetReviewArgs_In, /) -> Prv_gamespot_GamespotReview_Out:
+        """Reads one review by `id` or `slug` from listReviews: title, authors, date, score,
+        verdict, the game reviewed and the full text.
         """
 
 class Prv_gap(Protocol):
@@ -183390,6 +183563,7 @@ class BowmarkProviders(Protocol):
     furniture: Prv_furniture
     g2: Prv_g2
     gallup: Prv_gallup
+    gamespot: Prv_gamespot
     gap: Prv_gap
     gap_factory: Prv_gap_factory
     gasbuddy: Prv_gasbuddy

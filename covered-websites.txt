@@ -47097,7 +47097,6 @@ allergy-technologies.myshopify.com	Allergy Technologies	10
 allergyguardian.com	Allergy Guardian	6
 allertec.gr	Allertec	6
 allescoinc.com	Allesco Inc.	6
-alleskralle.com	alleskralle.com	2
 allesvoorovens.com	Allesvoorovens.com	10
 allesxl.com	allesxl	22
 allevamento-dosso-degli-ulivi.myshopify.com	Allevamento Dosso degli Ulivi	10
@@ -59295,6 +59294,7 @@ bowen-coffee-store-bakery.myshopify.com	Bowen Island Roasting / Sweet 'n' Savour
 bowfishingextreme.com	Bowfishing Extreme	6
 bowflex.com	bowflex.com	14
 bowland.co.uk	Bowland	6
+bowlifi.com	bowlifi.com	10
 bowlift.com	bowlift.com	14
 bowlingshirt.myshopify.com	Bowlingshirt	10
 bowlio.com	BOWLIO.com	22
@@ -61328,7 +61328,7 @@ byfaro.ai	byfaro.ai	5
 byfemme.cz	byfemme.cz	10
 byfossdal.myshopify.com	byfossdal	10
 bygemgirl.myshopify.com	byGemGirl	10
-byggbay.se	byggbay.se	6
+byggbay.se	byggbay.se	12
 bygjzh-qn.myshopify.com	TEXTRA	10
 bygrace.com.my	By Grace	6
 bygum-records.myshopify.com	ByGUM Records	10
@@ -62572,7 +62572,7 @@ capitalgazette.com	capitalgazette.com	25
 capitalmma.com.mx	Capital MMA	22
 capitalmovil.com.mx	Capital Móvil	24
 capitaloffashion.myshopify.com	Capital of Fashion - Modern Fashion Store	10
-capitalone.com	Capital One	6
+capitalone.com	Capital One	9
 capitaloneshopping.com	Capital One Shopping	2
 capitalracecars.myshopify.com	Capital Race Cars	10
 capitalsport.ca	CapitalSport	6
@@ -66259,7 +66259,7 @@ cleanwaste.com	Cleanwaste	4
 cleanwaterpools.com	Clean Water Pools	6
 cleanwhale.cz	cleanwhale.cz	6
 cleanwhale.de	cleanwhale.de	3
-cleanwhale.pl	cleanwhale.pl	14
+cleanwhale.pl	cleanwhale.pl	21
 cleanyangstore.com	Clean Yang Store	6
 cleapetglobal.com	Cleapet	6
 clear-creek-adventure-ranch-rescue-education.myshopify.com	Clear Creek Adventure Ranch - Rescue & Education	10
@@ -68802,7 +68802,7 @@ cow-crack.myshopify.com	Cow Crack	10
 cowabungamedia.myshopify.com	CowabungaMedia	10
 cowabungas.com	Cowabunga's Indoor Playground & Party Center	6
 cowaymega.com	Cowaymega	22
-cowbellapparel.com	Cowbell Apparel	9
+cowbellapparel.com	Cowbell Apparel	22
 cowbellmusic.myshopify.com	Cowbellmusic	10
 cowboy-mouth-merch.myshopify.com	Cowboy Mouth Merch	10
 cowboy-nonies.myshopify.com	Farmer's Closet by CNB	10
@@ -78666,7 +78666,7 @@ emmetropiacomics.myshopify.com	Emmetropia Comics Shop	10
 emmetts.com.au	Emmetts Staying Power	6
 emmettstoystop.com	Emmett's ToyStop	24
 emmezeta.hr	emmezeta.hr	26
-emmezeta.rs	emmezeta.rs	25
+emmezeta.rs	emmezeta.rs	26
 emmi-dent.de	emmi-dent	8
 emmi-nail.de	emmi-nail	22
 emmi-pet.de	emmi-pet	22
@@ -86679,6 +86679,7 @@ gameskeys.net	Gameskeys	4
 gamesncomps.com	GamesnComps	6
 gamesplusmalta.com	Gamesplusmalta	4
 gamesportal.com.au	Games Portal	22
+gamespot.com	GameSpot	3
 gamespot.pt	Game Spot	6
 gamespsn.com	GAMESPSN.COM	6
 gamestop.com.pk	GameStop Pakistan	22
@@ -89254,7 +89255,6 @@ goldnote.it	Goldnote	4
 goldpeak-tools-ph.myshopify.com	Goldpeak Tools PH	10
 goldpigeonshoes.myshopify.com	Gold Pigeon Shoes	10
 goldplatedmrjewellers.com	Goldplatedmrjewellers	4
-goldpulse.st	goldpulse.st	25
 goldrushvinyl.myshopify.com	Gold Rush Vinyl	10
 goldsborobooks.com	Goldsboro Books	8
 goldschmiede-krick.de	goldschmiede-krick.de	10
@@ -90688,7 +90688,7 @@ groovalutionary-tv.myshopify.com	The Groovalution	10
 groovebots.myshopify.com	Zischke Gallery	10
 groovecru.myshopify.com	GrooveCru Apparel	10
 groovefactoryla.myshopify.com	Groove Factory	10
-groovelife.com	Groove Life	9
+groovelife.com	Groove Life	24
 groovesolventless.myshopify.com	Groove Solventless	10
 groovingbaby.myshopify.com	GroovingBaby	8
 groovygroomsmengifts.com	Groovy Groomsmen Gifts	22
@@ -91927,7 +91927,7 @@ hanover-shops.myshopify.com	Hanover Shops	10
 hanoverflags.com	Hanover Flag Company	6
 hanpoom.com	hanpoom.com	14
 hanrattycraftsgifts.co.uk	hanrattycraftsgifts.co.uk	10
-hanro.com	HANRO	9
+hanro.com	HANRO	22
 hanrousa.com	hanrousa.com	16
 hans-herzog-estate.myshopify.com	Hans Herzog Estate	10
 hans-korean-greissler.myshopify.com	HAN/S - Korean Greißler	10
@@ -114255,7 +114255,7 @@ maxi-cosi.co.uk	maxi-cosi.co.uk	11
 maxi-cosi.de	maxi-cosi.de	10
 maxi-cosi.es	maxi-cosi.es	10
 maxi-cosi.fr	maxi-cosi.fr	10
-maxi-cosi.nl	maxi-cosi.nl	10
+maxi-cosi.nl	maxi-cosi.nl	11
 maxi-cosi.pt	maxi-cosi.pt	10
 maxi-matic.myshopify.com	Shop Elite Gourmet - Small Kitchen Appliances	10
 maxi-pet.ro	Maxi-Pet.ro	22
@@ -114983,7 +114983,7 @@ meedis.com	Meedis.com (Health Care Products)	6
 meehanmilitaryposters.com	Meehan Military Posters	6
 meeka.uk	Meeka_co	22
 meekajewelry.com	Meeka Fine Jewelry	24
-meeko.store	MEEKO	22
+meeko.store	MEEKO	9
 meela-me.myshopify.com	Meela & Me	10
 meelano.com	MEELANO	22
 meeliemobile.com	Meelie Mobile	6
@@ -118299,7 +118299,7 @@ moomers.com	Moomers	6
 moomin.pl	Moomin Shop Poland Oficjalny sklep Muminki	9
 moominarabia.com	Moomin Arabia	22
 moomoo.cc	moomoo	6
-moon-audio.com	Moon Audio	9
+moon-audio.com	Moon Audio	22
 moon-bell.myshopify.com	Moon bell	10
 moon-collective.myshopify.com	Moon Collective	10
 moon-crawl.myshopify.com	Moon Crawl	10
@@ -126395,7 +126395,7 @@ orakzai.shop	orakzai.shop	22
 oralcare4u.com.au	OralCare4U Oral Hygiene Products - Toothbrushes - Interdental Brushes - Toothpas	6
 oralid.myshopify.com	Forward Science	10
 oralieve-direct.myshopify.com	Oralieve	10
-oralmax.pk	ORALMAX (PRIVATE) LIMITED	9
+oralmax.pk	ORALMAX (PRIVATE) LIMITED	22
 oraloa-europe.myshopify.com	Oraloa	10
 oranchemstore.com	Oran Chem Store	6
 orangatang-wheels.myshopify.com	Orangatang Wheels	10
@@ -131373,7 +131373,7 @@ playshorts.myshopify.com	PlayShorts - Démo	10
 playstationworld.pk	Buy Xbox game pass Ultimate, Xbox pass PC ,PSN Cards Pakistan	6
 playtech.lk	PLAYTECH	6
 playtex.fr	Playtex®	22
-playtex.it	playtex.it	14
+playtex.it	playtex.it	1
 playtherapytrainingresources.com	Play Therapy Training Resources	6
 playtrailmakers.com	playtrailmakers.com	10
 playusout.com	PlayUsOut	6
@@ -133579,7 +133579,7 @@ promaarochem.com	Promaarochem	6
 promail.com.tr	promail.com.tr	1
 promano.cl	promano.cl	7
 promarine-egypt.com	Boats For Sale Outboard Motors #1in Hurghada, Red Sea, Egypt	6
-promarineantioxidants.com	Erisea S.A	22
+promarineantioxidants.com	Erisea S.A	9
 promarksvac.com	PromarksVac.com	6
 promd-health.myshopify.com	ProMD Health	10
 promeai.pro	promeai.pro	31
@@ -139399,7 +139399,7 @@ rowenta.ro	rowenta.ro	25
 rowepub.com	Rowe Publishing LLC	6
 rowgins.com	rowgins	22
 rowheadfarm.myshopify.com	Rowhead Farm Merchandise	10
-rowhouseyarn.com	Row House Yarn	22
+rowhouseyarn.com	Row House Yarn	9
 rowingblazers.com	Rowing Blazers	22
 rowingshoes.co.uk	Rowing Shoes UK	6
 rowleysgifts.com	Rowley's the Jewellers	6

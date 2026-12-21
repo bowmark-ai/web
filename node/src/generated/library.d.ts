@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: ecb03f258f5faa2d840b0d2e10b110d77b744c627ba5072689b9972c72700bd2
-// 104 capabilities, 1234 providers, 7764 typed functions, 20 refused.
+// Manifest version: eda91b500d7701aa45fc7dda11f82ed8836a1da76a2219a0f2c5f4326b1e06be
+// 104 capabilities, 1235 providers, 7770 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,845 sites under bowmark.sites, 471,922 functions, sharing 6,808 interface(s).
 //
@@ -32586,6 +32586,56 @@ interface CapitalOneOfferActivation {
   how: string;
 }
 
+interface CapitalOneFindLocationsArgs {
+  near?: string; // a US ZIP or "City, ST"
+  lat?: number;
+  long?: number;
+  radius?: number; // miles, 1-50, default 10
+  types?: string[]; // branch, cafe, atm, allPointAtm, moneyPass, addCashInStore; default all
+  limit?: number; // 1-100, default 25
+  after?: string; // coverage.nextCursor of an earlier answer with the same query
+}
+
+interface CapitalOneLocation {
+  id: string; // type-locationId, e.g. "branch-61340"; getLocation takes it
+  type: string; // branch | cafe | atm | allPointAtm | moneyPass | addCashInStore
+  name: string;
+  slug: string | null;
+  address: { line1: string; city: string; state: string; postalCode: string };
+  latitude: number | null;
+  longitude: number | null;
+  distanceMiles: number | null; // from the searched point; null from getLocation
+  services: string[];
+  phone: string | null;
+  timezone: string | null;
+  open24Hours: boolean | null; // ATMs only
+  lobbyHours: { day: string; open: string; close: string }[]; // branch lobby hours, or a Café's hours
+  driveUpHours: { day: string; open: string; close: string }[];
+  temporaryMessage: string | null;
+  reopenDate: string | null;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+interface CapitalOneListBankHolidaysArgs {
+  from?: string; // YYYY-MM-DD, default today
+  to?: string; // YYYY-MM-DD, default 180 days on
+}
+
+interface CapitalOneBankHoliday {
+  name: string;
+  date: string; // YYYY-MM-DD
+  earlyClosure: boolean;
+  message: string | null;
+}
+
   /**
    * Capital One, the card issuer: every public credit card (fees, earn rates by category,
    * welcome offers) and, signed in through the caller's own browser, their accounts,
@@ -32637,6 +32687,25 @@ interface CapitalOneOfferActivation {
      * link and paying with the card is what applies the offer.
      */
     activateOffer(args: CapitalOneActivateOfferArgs, opts?: ConnectionOption): Promise<CapitalOneOfferActivation>;
+
+    /**
+     * Capital One branches, Cafés and ATMs (Capital One, MoneyPass and Allpoint) near a ZIP, city
+     * or lat/long: name, type, address, distance, services and branch lobby and drive-up hours. {
+     * near: "20001", radius?, types?, limit? }.
+     */
+    findLocations(args: CapitalOneFindLocationsArgs): Promise<{ locations: CapitalOneLocation[]; coverage: ListCoverage }>;
+
+    /**
+     * One Capital One branch, Café or ATM by its findLocations `id` ("branch-61340") or slug:
+     * address, phone, services, lobby and drive-up hours, temporary closure message.
+     */
+    getLocation(id: string | {id: string}): Promise<CapitalOneLocation>;
+
+    /**
+     * Days Capital One branches close or close early, with the bank's own notice. { from?, to? }
+     * as YYYY-MM-DD; default the next 180 days.
+     */
+    listBankHolidays(args?: CapitalOneListBankHolidaysArgs): Promise<{ holidays: CapitalOneBankHoliday[] }>;
   }
 }
 
@@ -69448,6 +69517,99 @@ interface ListCoverage {
      * percent with field dates, the series, and every president's average, high and low.
      */
     getPresidentialApproval(): Promise<GallupPresidentialApproval>;
+  }
+}
+
+declare namespace BowmarkProvider_gamespot {
+  // ── GameSpot — the unit's own declarations, verbatim ──
+interface GamespotGame {
+  id: string;
+  title: string;
+  url: string;
+  type: string; // Post type, normally `games`.
+  thumbnail: string | null;
+  releaseDate: string | null; // YYYY-MM-DD.
+}
+
+interface SearchGamesArgs {
+  query: string;
+}
+
+interface SearchGamesResult {
+  query: string;
+  games: GamespotGame[];
+}
+
+interface GamespotReviewRow {
+  id: string;
+  title: string;
+  url: string;
+  date: string;
+  score: number | null; // 0-10, null when unscored.
+  verdict: string | null;
+}
+
+interface ListReviewsArgs {
+  limit?: number; // 1-50, default 10.
+  page?: number; // From 1.
+  after?: string; // coverage.nextCursor of an earlier answer: the next reviews (a page number).
+}
+
+interface ListReviewsResult {
+  page: number;
+  reviews: GamespotReviewRow[];
+  coverage: ListCoverage;
+}
+
+interface GetReviewArgs {
+  id?: string; // A listReviews row id.
+  slug?: string; // The review URL's last path segment.
+}
+
+interface GamespotReview {
+  id: string;
+  title: string;
+  url: string;
+  date: string;
+  score: number | null; // 0-10, null when unscored.
+  verdict: string | null;
+  authors: string[];
+  games: { id: string; title: string; url: string }[];
+  text: string;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * GameSpot video game news and reviews: find a game, read its page and review score, list the
+   * latest news, reviews, guides, videos and releases, and (signed in) follow games and like
+   * articles.
+   */
+  interface Unit {
+    /**
+     * Finds games by name, as the header's live search does: id, title, game page URL, thumbnail
+     * and release date.
+     */
+    searchGames(args: SearchGamesArgs): Promise<SearchGamesResult>;
+
+    /**
+     * Lists GameSpot reviews newest first with each one's score and verdict label, paged with
+     * `limit` and `page`.
+     */
+    listReviews(args: ListReviewsArgs): Promise<ListReviewsResult>;
+
+    /**
+     * Reads one review by `id` or `slug` from listReviews: title, authors, date, score, verdict,
+     * the game reviewed and the full text.
+     */
+    getReview(args: GetReviewArgs): Promise<GamespotReview>;
   }
 }
 
@@ -1191601,6 +1191763,7 @@ interface BowmarkProviders {
   furniture: BowmarkProvider_furniture.Unit;
   g2: BowmarkProvider_g2.Unit;
   gallup: BowmarkProvider_gallup.Unit;
+  gamespot: BowmarkProvider_gamespot.Unit;
   gap: BowmarkProvider_gap.Unit;
   gap_factory: BowmarkProvider_gap_factory.Unit;
   gasbuddy: BowmarkProvider_gasbuddy.Unit;
