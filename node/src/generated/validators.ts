@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 6f2946ac3982e0277bc50f8c1b52e1e1860c7c7aad4608401f1635543c7a7050
-// 7708 checked, 20 unchecked.
+// Manifest version: 5ec51d8ebefc819b18705514418f9ba7578b50e35ae8c6e63658543834a97ab4
+// 7710 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "6f2946ac3982e0277bc50f8c1b52e1e1860c7c7aad4608401f1635543c7a7050",
+  "version": "5ec51d8ebefc819b18705514418f9ba7578b50e35ae8c6e63658543834a97ab4",
   "units": {
     "address_validation": {
       "defs": {
@@ -226405,6 +226405,71 @@ export const VALIDATORS: ValidatorTable = {
     "providers.theatlantic": {
       "defs": {},
       "functions": {
+        "listSavedArticles": [
+          {
+            "name": "request",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listFollowedTopics": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "saveArticle": [
           {
             "name": "request",
@@ -227644,6 +227709,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
+        "listSavedArticles": "07a445630688fb38",
+        "listFollowedTopics": "979b0813f2cd9cce",
         "saveArticle": "f79821425fe11f72",
         "unsaveArticle": "24b0269875ea4ab4",
         "followTopic": "fda6f4f6455e5535",

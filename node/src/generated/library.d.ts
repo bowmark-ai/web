@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 6f2946ac3982e0277bc50f8c1b52e1e1860c7c7aad4608401f1635543c7a7050
-// 104 capabilities, 1229 providers, 7736 typed functions, 20 refused.
+// Manifest version: 5ec51d8ebefc819b18705514418f9ba7578b50e35ae8c6e63658543834a97ab4
+// 104 capabilities, 1229 providers, 7738 typed functions, 20 refused.
 // 155,913 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 33,409 sites under bowmark.sites, 450,807 functions, sharing 6,619 interface(s).
 //
@@ -156553,6 +156553,15 @@ interface AtlanticComment {
    * comments and the subscription need the caller's own sign-in.
    */
   interface Unit {
+    /**
+     * Lists the stories the signed-in caller saved, newest first, with title, link and save date.
+     * Paged.
+     */
+    listSavedArticles(request: {limit?: number, after?: string}, opts?: ConnectionOption): Promise<{ articles: { id: string; url: string; title: string; dek: string | null; datePublished: string | null; savedAt: string }[]; hasNextPage: boolean; nextCursor: string | null; coverage: ListCoverage }>;
+
+    /** Lists the topics the signed-in caller follows, with when each was followed. */
+    listFollowedTopics(opts?: ConnectionOption): Promise<{ topics: { name: string; followedAt: string }[] }>;
+
     /**
      * Saves one Atlantic story to the signed-in caller's saved list. Takes an article id or URL;
      * sends nothing public.

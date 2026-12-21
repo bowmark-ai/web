@@ -1,5 +1,5 @@
 {
-  "version": "6f2946ac3982e0277bc50f8c1b52e1e1860c7c7aad4608401f1635543c7a7050",
+  "version": "5ec51d8ebefc819b18705514418f9ba7578b50e35ae8c6e63658543834a97ab4",
   "units": {
     "address_validation": {
       "defs": {
@@ -226393,6 +226393,71 @@
     "providers.theatlantic": {
       "defs": {},
       "functions": {
+        "listSavedArticles": [
+          {
+            "name": "request",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listFollowedTopics": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "saveArticle": [
           {
             "name": "request",
@@ -227632,6 +227697,8 @@
         ]
       },
       "digests": {
+        "listSavedArticles": "07a445630688fb38",
+        "listFollowedTopics": "979b0813f2cd9cce",
         "saveArticle": "f79821425fe11f72",
         "unsaveArticle": "24b0269875ea4ab4",
         "followTopic": "fda6f4f6455e5535",

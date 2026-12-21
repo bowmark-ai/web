@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 6f2946ac3982e0277bc50f8c1b52e1e1860c7c7aad4608401f1635543c7a7050
-# 104 capabilities, 1229 providers, 7708 typed functions, 20 refused.
+# Manifest version: 5ec51d8ebefc819b18705514418f9ba7578b50e35ae8c6e63658543834a97ab4
+# 104 capabilities, 1229 providers, 7710 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -103728,6 +103728,39 @@ class Prv_thataicollection_com_searchTools_query_u1_In(TypedDict):
     category: NotRequired[str]
     limit: NotRequired[float]
 
+class Prv_theatlantic_listSavedArticles_request_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_theatlantic_listSavedArticles_return_Out(TypedDict):
+    articles: list[Prv_theatlantic_listSavedArticles_return_Out_articles_item_Out]
+    hasNextPage: bool
+    nextCursor: str | None
+    coverage: Prv_theatlantic_ListCoverage_Out
+
+class Prv_theatlantic_listSavedArticles_return_Out_articles_item_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    dek: str | None
+    datePublished: str | None
+    savedAt: str
+
+class Prv_theatlantic_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_theatlantic_listFollowedTopics_return_Out(TypedDict):
+    topics: list[Prv_theatlantic_listFollowedTopics_return_Out_topics_item_Out]
+
+class Prv_theatlantic_listFollowedTopics_return_Out_topics_item_Out(TypedDict):
+    name: str
+    followedAt: str
+
 class Prv_theatlantic_saveArticle_request_In(TypedDict):
     articleId: str | float
 
@@ -103779,14 +103812,6 @@ class Prv_theatlantic_AtlanticArticleRow_Out(TypedDict):
 class Prv_theatlantic_AtlanticAuthor_Out(TypedDict):
     name: str
     slug: str
-
-class Prv_theatlantic_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_theatlantic_AtlanticArticle_Out(TypedDict):
     id: str
@@ -172837,6 +172862,14 @@ class Prv_theatlantic(Protocol):
     newsletters, podcasts and the daily games; saved stories, followed topics, gift links,
     comments and the subscription need the caller's own sign-in.
     """
+
+    async def listSavedArticles(self, request: Prv_theatlantic_listSavedArticles_request_In, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_listSavedArticles_return_Out:
+        """Lists the stories the signed-in caller saved, newest first, with title, link and save
+        date. Paged.
+        """
+
+    async def listFollowedTopics(self, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_listFollowedTopics_return_Out:
+        """Lists the topics the signed-in caller follows, with when each was followed."""
 
     async def saveArticle(self, request: Prv_theatlantic_saveArticle_request_In, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_saveArticle_return_Out:
         """Saves one Atlantic story to the signed-in caller's saved list. Takes an article id or
