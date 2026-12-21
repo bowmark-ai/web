@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,858 sites, generated 2026-12-21.
+# Every website Bowmark covers: 172,856 sites, generated 2026-12-21.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -53070,6 +53070,7 @@ ba5ec3.myshopify.com	Chiron-Studios	10
 ba8bcf-3.myshopify.com	Dorfmutti	10
 ba95a0-3.myshopify.com	Pheasant Lane Coop	10
 baaboo.com	baaboo	22
+baader-planetarium.com	baader-planetarium.com	26
 baagl.cz	BAAGL.CZ	22
 baana.in	Baana	6
 baanisuitcollection.com	Baani Suit Collection	8
@@ -57159,7 +57160,6 @@ bix-hydration.myshopify.com	Bix Hydration	10
 bix.cl	BIX	22
 bixo.in	bixo.in	6
 biyadina.com	Biyadina	6
-biyografiler.com	biyografiler.com	1
 biza-cocktails.myshopify.com	Biza Cocktails	10
 bizability.org	Biz Ability	6
 bizakandco.com	Bizak & Co.	22
@@ -99516,7 +99516,6 @@ ivorynatural.com	Ivory Natural	22
 ivorywitch.com	Ivory Witch Holistic Balms and Potions	6
 ivoryy1.myshopify.com	Ivoryy1	8
 ivotero.com	Ivotero	22
-ivpbooks.com	ivpbooks.com	15
 ivsc.org	Ivsc	4
 ivu4km-1r.myshopify.com	Skincare Solutions	10
 ivy-road-presets.myshopify.com	Ivy Road Photography	10
@@ -108482,7 +108481,7 @@ licentiepromo.be	LicentiePromo	6
 lichcards.nl	Lichcards	22
 lichen.pl	Lichen	4
 lichenwoodgames.myshopify.com	Lichenwood Games	10
-lichess.org	Lichess	53
+lichess.org	Lichess	57
 licht-geluid.nl	Licht-geluid	4
 lichtbild.com	lichtbild.com	7
 lichttechnik24.de	Lichttechnik24.de	22
@@ -151867,7 +151866,7 @@ supercheapfabrics.com	Super Cheap Fabrics	22
 supercheapfabrics.com.au	supercheapfabrics.com.au	14
 superclassic.jp	SUPER CLASSIC	22
 supercolonial.com	Supermercados Colonial	24
-supercraft.host	Supercraft	4
+supercraft.host	Supercraft	28
 supercrank.com	Supercrank.com	6
 supercruzesstore.com	SuperCruzesStore.com	10
 superdeal-7.myshopify.com	superdeal	10
@@ -158863,7 +158862,6 @@ three-tigers-brewing.myshopify.com	Three Tigers Brewing	10
 three.al	THREE	6
 three6ixty.co.za	Three6ixty	6
 threeam.com.au	Threeam	4
-threedify.org	threedify.org	32
 threedsy.com	threedsy.com	10
 threeface.myshopify.com	Threeface	10
 threefiveshop.co.uk	The Three Five	6

@@ -1,5 +1,5 @@
 {
-  "version": "44da000c7b8e91334161022b1751c28590fd320a749e3abf6041d5e293aaaaef",
+  "version": "e433a2279451b90f3272365293d8151c38512eab51bf38807d73ebdc323bc317",
   "units": {
     "address_validation": {
       "defs": {
@@ -140166,6 +140166,18 @@
             }
           ]
         },
+        "ChallengeIdArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "challengeId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "CloudEvalArgs": {
           "k": "object",
           "props": [
@@ -140316,6 +140328,25 @@
                 "k": "string"
               },
               "optional": false
+            }
+          ]
+        },
+        "JoinTeamArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "teamId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "message",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -140712,6 +140743,35 @@
             }
           ]
         },
+        "RespondToChallengeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "challengeId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "action",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "accept"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "decline"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
         "SearchBroadcastsArgs": {
           "k": "object",
           "props": [
@@ -140826,6 +140886,18 @@
                 "k": "number"
               },
               "optional": true
+            }
+          ]
+        },
+        "TeamRefArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "teamId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
             }
           ]
         },
@@ -141418,6 +141490,122 @@
             "optional": true
           }
         ],
+        "cancelChallenge": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ChallengeIdArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "respondToChallenge": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RespondToChallengeArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "joinTeam": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "JoinTeamArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "leaveTeam": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TeamRefArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "challengeAi": [
           {
             "name": "args",
@@ -141735,61 +141923,65 @@
         ]
       },
       "digests": {
-        "getUserPerformance": "5095a533546e5896",
-        "getUserActivity": "045290d10b3651bc",
-        "getCloudEval": "6186ce3407204edc",
-        "exploreMastersOpening": "b5893cff16cd2321",
-        "exploreLichessOpening": "43cec80dcb44e0f4",
-        "explorePlayerOpenings": "c28381e1c2a8633e",
-        "getTablebase": "ae16fa5488eb167f",
-        "listTournaments": "e8cd1ebe364e3075",
-        "getTournament": "03b7d7499bce7ada",
-        "getTournamentResults": "04b044d4a9e20145",
-        "searchTeams": "44e604eac463aa8a",
-        "listTvChannels": "1e6a772ff048fba7",
-        "listSimuls": "532338c9f2c8a237",
-        "listLiveStreamers": "4684a66092839865",
-        "listTeamTournaments": "74097d8344def3ec",
-        "getSwissTournament": "d66141ac08ae7414",
-        "getTeam": "51b7022287d841a6",
-        "getRandomPuzzle": "96eca48fd68ae922",
-        "getPuzzle": "5923e77263de402e",
-        "getCurrentGame": "f4282d0d6e431b6e",
-        "getOnlineStatus": "872624491e37891f",
-        "getUserRatingHistory": "b93b9d659a96b43e",
-        "listUserGames": "37f84972c32a8264",
-        "searchPlayers": "caf9401bf0bc48d6",
-        "getUser": "d4653813820066a2",
-        "getAccount": "c04b9ff260397627",
-        "listUserTeams": "53a0976a8f3e07af",
-        "listOngoingGames": "47029f511da9f2c5",
-        "listChallenges": "8371b890ace620ae",
-        "followPlayer": "1ccd3ed0b81adf84",
-        "unfollowPlayer": "1ccd3ed0b81adf84",
-        "challengeAi": "bfb6086733e58fad",
-        "makeMove": "1682ecd8c68f8b37",
-        "offerDraw": "fedc91a0da5f52b5",
-        "resignGame": "a42bcf1c5c589a7f",
-        "getPuzzleDashboard": "47f1c27a1edf6ba3",
-        "topPlayers": "224ea6dbdf800c4e",
-        "exportGame": "2e967495953ef2a9",
-        "getDailyPuzzle": "984802db1d034ed6",
-        "listBroadcasts": "6a7f09194bdc671c",
-        "searchBroadcasts": "de5473b3580e8547",
-        "getBroadcast": "944bb494c9826a82",
-        "exportBroadcastGames": "0ceac23d50631544",
-        "searchFidePlayers": "b24267a8907dca2c",
-        "getFidePlayer": "3b5980377139cb12",
-        "listBroadcastPlayers": "b92a1a2b9a36e746",
-        "listTeamMembers": "6081c060e51b0c59",
-        "getTvGame": "22a68b9b005b31b1",
-        "listUserStudies": "5d33e8a266b948a0",
-        "createOpenChallenge": "2941f198f07aa0fa",
-        "exportStudy": "1b0b364a6264428d",
-        "importGame": "691a94a760a253d6",
-        "getCrosstable": "12ce83dbacbd6658",
-        "signup": "58cd31238c621405",
-        "confirmSignup": "b870e2c0971fce20"
+        "getUserPerformance": "1aedcb42dd530b43",
+        "getUserActivity": "e6e6d0c9bd0d990a",
+        "getCloudEval": "d0fbc1ca970179e9",
+        "exploreMastersOpening": "4c45a952fd5d0421",
+        "exploreLichessOpening": "ad6384bb4b0c92f3",
+        "explorePlayerOpenings": "5574a76ca9f03960",
+        "getTablebase": "83e9842632023700",
+        "listTournaments": "a648516be5b72d84",
+        "getTournament": "491ade859511fbaf",
+        "getTournamentResults": "21a3ee8bb6d85ecd",
+        "searchTeams": "0ba60133b5cbbae4",
+        "listTvChannels": "9406827a430cfbd1",
+        "listSimuls": "b1c942ca79c8b1e2",
+        "listLiveStreamers": "da736b0596c52a2a",
+        "listTeamTournaments": "293f14b754cea6c2",
+        "getSwissTournament": "95d7315428493482",
+        "getTeam": "31d42150fba993b9",
+        "getRandomPuzzle": "e939015e24f95523",
+        "getPuzzle": "32e56c5e8b93edc9",
+        "getCurrentGame": "e6450a18b7d61251",
+        "getOnlineStatus": "2d585d51713b1a40",
+        "getUserRatingHistory": "0153f59d3e4066ae",
+        "listUserGames": "8fe7c8126265a372",
+        "searchPlayers": "6904c75e64a63d81",
+        "getUser": "d5522e2fab999995",
+        "getAccount": "28e0b5a8acb4719d",
+        "listUserTeams": "f93d7ae22e5df72e",
+        "listOngoingGames": "365de9462d715106",
+        "listChallenges": "4b0c6d6aae840d5d",
+        "followPlayer": "c4388751078122fd",
+        "unfollowPlayer": "c4388751078122fd",
+        "cancelChallenge": "2f69f315dd5cb997",
+        "respondToChallenge": "88be55a8907baa30",
+        "joinTeam": "7c43c037c2327586",
+        "leaveTeam": "c7231949007470f7",
+        "challengeAi": "48a7833f11820d52",
+        "makeMove": "e6e08b6462674b12",
+        "offerDraw": "3ce81c25be10311c",
+        "resignGame": "0238e2a51321d047",
+        "getPuzzleDashboard": "fb634b88647cb672",
+        "topPlayers": "a48981f5fb7137de",
+        "exportGame": "408b924d9196332d",
+        "getDailyPuzzle": "ee78d19f754f1c19",
+        "listBroadcasts": "ca193d872c7bb30a",
+        "searchBroadcasts": "6857db28bf794b69",
+        "getBroadcast": "61fa900bdb95705f",
+        "exportBroadcastGames": "d3c2f1f08f8e91e3",
+        "searchFidePlayers": "c48f0a18e8b4b2c3",
+        "getFidePlayer": "3b7ce5ce34ae6716",
+        "listBroadcastPlayers": "86d13fc7ff44d245",
+        "listTeamMembers": "be5703a8f9d395d6",
+        "getTvGame": "9c0ac814e1cc6776",
+        "listUserStudies": "6cd9f1fb18814caf",
+        "createOpenChallenge": "f34852c160f5abe7",
+        "exportStudy": "ebd40ecf2c99db9a",
+        "importGame": "76cbee141e598c7c",
+        "getCrosstable": "729191545591078e",
+        "signup": "f7fefe8ae1315978",
+        "confirmSignup": "49530d193d328daf"
       }
     },
     "providers.lime": {

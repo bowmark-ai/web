@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 44da000c7b8e91334161022b1751c28590fd320a749e3abf6041d5e293aaaaef
-# 104 capabilities, 1236 providers, 7745 typed functions, 20 refused.
+# Manifest version: e433a2279451b90f3272365293d8151c38512eab51bf38807d73ebdc323bc317
+# 104 capabilities, 1236 providers, 7749 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -65453,6 +65453,37 @@ class Prv_lichess_followPlayer_return_Out(TypedDict):
 
 class Prv_lichess_unfollowPlayer_return_Out(TypedDict):
     username: str
+    ok: Literal[True]
+
+class Prv_lichess_ChallengeIdArgs_In(TypedDict):
+    challengeId: str
+
+class Prv_lichess_cancelChallenge_return_Out(TypedDict):
+    challengeId: str
+    ok: Literal[True]
+
+class Prv_lichess_RespondToChallengeArgs_In(TypedDict):
+    challengeId: str
+    action: NotRequired[Literal["accept"] | Literal["decline"]]
+
+class Prv_lichess_respondToChallenge_return_Out(TypedDict):
+    challengeId: str
+    action: Literal["accept"] | Literal["decline"]
+    ok: Literal[True]
+
+class Prv_lichess_JoinTeamArgs_In(TypedDict):
+    teamId: str
+    message: NotRequired[str]
+
+class Prv_lichess_joinTeam_return_Out(TypedDict):
+    teamId: str
+    ok: Literal[True]
+
+class Prv_lichess_TeamRefArgs_In(TypedDict):
+    teamId: str
+
+class Prv_lichess_leaveTeam_return_Out(TypedDict):
+    teamId: str
     ok: Literal[True]
 
 class Prv_lichess_ChallengeAiArgs_In(TypedDict):
@@ -155204,6 +155235,24 @@ class Prv_lichess(Protocol):
         """Unfollows a Lichess player from the signed-in caller's account by username. Needs the
         caller's sign-in.
         """
+
+    async def cancelChallenge(self, args: Prv_lichess_ChallengeIdArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_cancelChallenge_return_Out:
+        """Cancels a challenge the signed-in caller sent, by challenge id (from listChallenges).
+        Needs the caller's sign-in.
+        """
+
+    async def respondToChallenge(self, args: Prv_lichess_RespondToChallengeArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_respondToChallenge_return_Out:
+        """Accepts (default) or declines a challenge the signed-in caller received, by challenge id
+        (from listChallenges). Needs the caller's sign-in.
+        """
+
+    async def joinTeam(self, args: Prv_lichess_JoinTeamArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_joinTeam_return_Out:
+        """Joins a Lichess team by team id, with an optional message for teams that ask one. Needs
+        the caller's sign-in.
+        """
+
+    async def leaveTeam(self, args: Prv_lichess_TeamRefArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lichess_leaveTeam_return_Out:
+        """Leaves a Lichess team the signed-in caller belongs to. Needs the caller's sign-in."""
 
     async def challengeAi(self, args: Prv_lichess_ChallengeAiArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_lichess_challengeAi_return_Out:
         """Starts a game against the Lichess computer (Stockfish level 1-8, default 1) with a clock
