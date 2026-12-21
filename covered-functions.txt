@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 172,851 sites, generated 2026-12-21.
+# Every website Bowmark covers and the functions it has: 172,854 sites, generated 2026-12-21.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -718,7 +718,6 @@
 = 1f9c9595 get_equipment_details#e5d1d20d list_services#ee7e21d5 request_quote#8096828a search_equipment#743b5f7a
 = 1fa3ff43 browseCategory checkStock findClubs getFuelPrices getInstantSavings getMembershipPlans getProduct search
 = 1fb3f923 complete_lenny_onboarding#1f73cb8d create_lesson_material#3fdf0f53 export_lenny_material#8cd3df2b fetch#d9537192 find_lenny_workspace#a5949db7 get_creation_status#94a49593 get_lenny_account#fc4ff621 get_material_pages#8d51844e list_my_lenny_work#bd806ea0 remix_lenny_resource#8dda1200 search#223c0cee
-= 1fb70ac5 getChatData#36bfe66c getDesktopBanner#f42120d7 getMobileBanner#f42120d7 getPage#2281b221 getParalloxbanner#f42120d7 getProduct#1f2df331 getStoreInfo#36bfe66c getTrackingData#36bfe66c listCatalogRules#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listDesktopBanners#36bfe66c listMobileBanners#36bfe66c listParalloxbanners#5966bae8 listPickupLocations#c8bb71b4 listProductBrands#8fdd49a8 read#f7029d9b resolveUrl#2ae161e6 searchProducts#5ac04471
 = 1fc59ff5 get_delivery_options#84c5fb6a get_product#523e0c88 list_categories#50b66f55 search_products#1969ecb6
 = 1fc8806e forgotPassword#5f612c7c
 = 1fce43e9 searchResults
@@ -3825,7 +3824,6 @@
 = a6cbc061 get_event#90e519b9 get_group#fe719ae9 list_event_filter_options#400a22e2 list_group_filter_options#d89f1caa search_events#832cf327 search_groups#a16f57cf
 = a6e4d474 getVoyage searchVoyages
 = a6ed29ac insert-motion-component#60617960 search-motion-docs#48a1886a
-= a7012a65 redmine_download#bfe80f4b redmine_paths_info#b9b88d28 redmine_paths_list#daea6ffc redmine_request#2ceb16f5 redmine_upload#a20e66b5
 = a7078746 get_candles#9879f197 get_economic_calendar#4011976d get_funding_and_open_interest#316cc81a get_key_levels#316cc81a get_large_trades#316cc81a get_liquidation_heatmap#316cc81a get_liquidations#43a326c7 get_market_snapshot#316cc81a get_markets_overview#a6449078 get_order_book#ea821818 get_research_studies#a6449078 list_markets#a6449078 show_live_market#316cc81a
 = a712e9c1 find_balwin_development#1ff012ff
 = a718a5f2 charts#946d3c7c get_show#cbff0c14 lists#a95f5222 search_shows#41884df7 site_info#a95f5222
@@ -55825,6 +55823,7 @@ arakijuki.myshopify.com	a9af6443
 arakucoffee.in	bbc58b40
 araldrill.com	05a9bb9e
 aralijewelry.myshopify.com	a9af6443
+aram.co.uk	da39a3ee
 aramedia.myshopify.com	a9af6443
 aramgroup.ir	05a9bb9e
 aramic.com	05a9bb9e
@@ -60318,6 +60317,7 @@ bazien-5.myshopify.com	a9af6443
 bazolko.com	05a9bb9e
 bazza-alzouman-shop.myshopify.com	a9af6443
 bazzanessentials.com	05a9bb9e
+bazzar.ba	da39a3ee
 bazzelli.ir	05a9bb9e
 bb-crawfish-festival.myshopify.com	a9af6443
 bb-king-museum.myshopify.com	a9af6443
@@ -74297,6 +74297,7 @@ cortesdecima.pt	bb34c1bd
 cortesvillela.com.br	05a9bb9e
 cortexltd.com	bb34c1bd
 cortguitars.com	05a9bb9e
+corti.ai	da39a3ee
 corticore.myshopify.com	a9af6443
 cortinawatch.com	05a9bb9e
 cortis-schweizer-weine-gmbh.myshopify.com	a9af6443
@@ -76131,7 +76132,6 @@ currencyswitcher.myshopify.com	a9af6443
 current-joys-ai.myshopify.com	a9af6443
 currentbody.com	a9af6443
 currentbody.us	e6c30c75
-curricanes.com	1fb70ac5
 curriculum-hq.myshopify.com	a9af6443
 currier.org	d4328d3f
 curry-tenjiku.myshopify.com	a9af6443
@@ -79107,7 +79107,6 @@ dgfhs.org.uk	bb34c1bd
 dgfloors.com	c1652813
 dginet.de	05a9bb9e
 dgk10z-mp.myshopify.com	a9af6443
-dgline.it	a7012a65
 dgmotorcyclecentre.co.uk	bb34c1bd
 dgshopnow.myshopify.com	a9af6443
 dgsinge.com	bb34c1bd
@@ -149838,7 +149837,7 @@ shevysalon.myshopify.com	a9af6443
 shewaramaniplastic.com	bb34c1bd
 shewingsbybavani.in	bbc58b40
 shewritespress.com	bb34c1bd
-sheywest.com	0a360850
+sheywest.com	61e64875
 shft.com	bb34c1bd
 shft.run	a9af6443
 shg-secure-headset-group.myshopify.com	61e64875
@@ -152766,6 +152765,7 @@ slingfisher.myshopify.com	a9af6443
 slingsbythesea.co.uk	bb34c1bd
 slingshot.myshopify.com	a9af6443
 slingshots.uk	a9af6443
+slingshotsports.com	da39a3ee
 slinkpc.com	05a9bb9e
 slip-n-slide-records.myshopify.com	a9af6443
 slip.com	97e5c747
@@ -166215,6 +166215,7 @@ torontogothic.myshopify.com	a9af6443
 torontopigsave.myshopify.com	a9af6443
 torontoplasticcosmeticsurgeon.com	bb34c1bd
 torontos-first-post-office.myshopify.com	a9af6443
+torproject.org	8b0d1336
 torque-it.com	bb34c1bd
 torqued.com	bb34c1bd
 torquefitness.com	97e5c747
@@ -177365,7 +177366,7 @@ yohoandco.myshopify.com	a9af6443
 yoholife.in	bbc58b40
 yohomedoor.com	05a9bb9e
 yokai.com	05a9bb9e
-yokkao.com	0a360850
+yokkao.com	61e64875
 yokohama-essen.myshopify.com	a9af6443
 yokono.es	bbc58b40
 yoku.shop	bbc58b40

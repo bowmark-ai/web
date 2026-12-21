@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,851 sites, generated 2026-12-21.
+# Every website Bowmark covers: 172,854 sites, generated 2026-12-21.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -49926,6 +49926,7 @@ arakijuki.myshopify.com	荒木重機ICTドローン撮影サービス	10
 arakucoffee.in	Araku Coffee India	22
 araldrill.com	Araldrill	4
 aralijewelry.myshopify.com	ARALI, LLC	10
+aram.co.uk	aram.co.uk	16
 aramedia.myshopify.com	AramediA	10
 aramgroup.ir	Aramgroup	4
 aramic.com	Aramic	4
@@ -54419,6 +54420,7 @@ bazien-5.myshopify.com	bazien-5	10
 bazolko.com	Bazolko	4
 bazza-alzouman-shop.myshopify.com	Bazza Alzouman	10
 bazzanessentials.com	Bazzanessentials	4
+bazzar.ba	bazzar.ba	4
 bazzelli.ir	Bazzelli	4
 bb-crawfish-festival.myshopify.com	BB Crawfish Festival	10
 bb-king-museum.myshopify.com	B.B. King Museum	10
@@ -68398,6 +68400,7 @@ cortesdecima.pt	Cortes de Cima	6
 cortesvillela.com.br	Cortesvillela	4
 cortexltd.com	Cortex Ltd	6
 cortguitars.com	Cortguitars	4
+corti.ai	corti.ai	3
 corticore.myshopify.com	corticore	10
 cortinawatch.com	Cortinawatch	4
 cortis-schweizer-weine-gmbh.myshopify.com	Cortis Schweizer Weine	10
@@ -70232,7 +70235,6 @@ currencyswitcher.myshopify.com	currencyswitcher	10
 current-joys-ai.myshopify.com	Current Joys	10
 currentbody.com	CurrentBody	10
 currentbody.us	currentbody.us	16
-curricanes.com	curricanes.com	19
 curriculum-hq.myshopify.com	Curriculum HQ	10
 currier.org	currier.org	10
 curry-tenjiku.myshopify.com	スープカレー天竺	10
@@ -73208,7 +73210,6 @@ dgfhs.org.uk	Dumfries and Galloway Family History Society	6
 dgfloors.com	dgfloors.com	2
 dginet.de	Dginet	4
 dgk10z-mp.myshopify.com	LITTLE ARTIST	10
-dgline.it	dgline.it	5
 dgmotorcyclecentre.co.uk	DG MOTORCYCLE CENTRE	6
 dgshopnow.myshopify.com	DG Shop Now	10
 dgsinge.com	Sing-e	6
@@ -94714,7 +94715,7 @@ holzkern.com	holzkern.com	14
 holzmanantiques.com	Holzman Antiques	6
 holzschmuck-astwerk.at	Astwerk Holzschmuck	22
 holzwurm-srock.myshopify.com	Holzwurm-Srock	10
-hom.com	HOM	22
+hom.com	HOM	9
 homabooks.com	Homa & Sekey Books	6
 homafy.com	HoMafy	6
 homage-pasadena.myshopify.com	Homage Pasadena	10
@@ -132979,7 +132980,7 @@ prime-wire-and-cable-corporate.myshopify.com	Prime Wire and Cable, Inc	10
 prime1studio.co.jp	prime1studio.co.jp	8
 primea.co.ke	Primea	6
 primeabgb.com	Primeabgb	4
-primeangling.co.uk	Prime Angling	24
+primeangling.co.uk	Prime Angling	9
 primeapplianceparts.com.au	Prime Appliance Parts	6
 primeautomaticdoor.com	Prime Automatic Door	6
 primeautomation.com.bd	Automatic Rolling Shutter, Automatic Gate , Automatic Sliding Door, Automatic Pa	6
@@ -143939,7 +143940,7 @@ shevysalon.myshopify.com	Shevy	10
 shewaramaniplastic.com	Shewaramani Plastic	6
 shewingsbybavani.in	Shewings by Bavani	22
 shewritespress.com	She Writes Press	6
-sheywest.com	SheyWest	24
+sheywest.com	SheyWest	8
 shft.com	SHFT	6
 shft.run	SHFT.run	10
 shg-secure-headset-group.myshopify.com	SHG Secure Headset Group	8
@@ -146867,6 +146868,7 @@ slingfisher.myshopify.com	slingfisher	10
 slingsbythesea.co.uk	Slings By The Sea	6
 slingshot.myshopify.com	Slingshot Bikes	10
 slingshots.uk	Survival Slingshots.uk	10
+slingshotsports.com	slingshotsports.com	14
 slinkpc.com	Slinkpc	4
 slip-n-slide-records.myshopify.com	Slip N Slide Records	10
 slip.com	slip.com	14
@@ -148409,7 +148411,7 @@ soup-club-merch-hub.myshopify.com	Soup Club Merch Hub	10
 soupercubes.com	Souper Cubes®	8
 souq2door.com	Souq2Door	6
 souqeshop.ro	Souqeshop	4
-souqscent.com	Souq Scent	22
+souqscent.com	Souq Scent	9
 souqstore.com.br	souqstore.com.br	14
 sour-media-shop.myshopify.com	SOUR!Media OnlineShop	10
 sour-sweets.com	sour-sweets.com	16
@@ -160316,6 +160318,7 @@ torontogothic.myshopify.com	Toronto Gothic	10
 torontopigsave.myshopify.com	Toronto Pig Save	10
 torontoplasticcosmeticsurgeon.com	Beber Plastic Cosmetic Surgery	6
 torontos-first-post-office.myshopify.com	Toronto's First Post Office	10
+torproject.org	Tor Project donations	1
 torque-it.com	Torque IT - Future Fit Skills Today!	6
 torqued.com	Torqued	6
 torquefitness.com	torquefitness.com	14
@@ -171466,7 +171469,7 @@ yohoandco.myshopify.com	Yoho & co.	10
 yoholife.in	Yoho	22
 yohomedoor.com	Yohomedoor	4
 yokai.com	Yokai	4
-yokkao.com	YOKKAO	24
+yokkao.com	YOKKAO	8
 yokohama-essen.myshopify.com	有限会社エッセン 公式通販サイト	10
 yokono.es	Yokono	22
 yoku.shop	yoku	22
@@ -172277,7 +172280,7 @@ zenplaceonline-store.myshopify.com	zen placeオンラインストア	10
 zenplanner.com	Zen Planner	13
 zenportusa.com	Zenport	6
 zenrc.com.au	Zen RC	6
-zenrows.com	zenrows.com	62
+zenrows.com	zenrows.com	3
 zenroxmed.com	Zenrox Healthcare	6
 zenrxchemist.com	Zenrxchemist	6
 zenspirationjewelry-com.myshopify.com	Zen's Trendy Chic Boutique	10

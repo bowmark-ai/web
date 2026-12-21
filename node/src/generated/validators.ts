@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: c2516789723d2ae0aabdbfc4cda32a30095ab6ec6125286c3c0ede236bf34de8
-// 7735 checked, 20 unchecked.
+// Manifest version: ecb03f258f5faa2d840b0d2e10b110d77b744c627ba5072689b9972c72700bd2
+// 7736 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "c2516789723d2ae0aabdbfc4cda32a30095ab6ec6125286c3c0ede236bf34de8",
+  "version": "ecb03f258f5faa2d840b0d2e10b110d77b744c627ba5072689b9972c72700bd2",
   "units": {
     "address_validation": {
       "defs": {
@@ -6068,8 +6068,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "ae2ee940d899772f",
-        "getAvailability": "349e9ae30ccd7b8f"
+        "search": "66ed7d730cd68f51",
+        "getAvailability": "0cd02bc926013b8e"
       }
     },
     "promocodes": {
@@ -72805,6 +72805,29 @@ export const VALIDATORS: ValidatorTable = {
         "product": "fad3ff06b91052df",
         "searchStores": "4aa660f41746c2be",
         "store": "6c7ffa17599caa24"
+      }
+    },
+    "providers.donate_torproject_org": {
+      "defs": {
+        "TorDonationFormArgs": {
+          "k": "object",
+          "props": []
+        }
+      },
+      "functions": {
+        "getDonationForm": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TorDonationFormArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getDonationForm": "20762cbd0f95df60"
       }
     },
     "providers.donsappliances": {

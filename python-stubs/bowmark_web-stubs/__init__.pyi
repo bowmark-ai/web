@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c2516789723d2ae0aabdbfc4cda32a30095ab6ec6125286c3c0ede236bf34de8
-# 104 capabilities, 1233 providers, 7735 typed functions, 20 refused.
+# Manifest version: ecb03f258f5faa2d840b0d2e10b110d77b744c627ba5072689b9972c72700bd2
+# 104 capabilities, 1234 providers, 7736 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -2873,7 +2873,7 @@ class Cap_products_ProductAvailability_Out(TypedDict):
     title: str | None
     price: Cap_products_ProductAvailability_Out_price_u0_Out | None
     availability: str | None
-    source: Literal["ld+json"] | Literal["microdata"] | Literal["vtex-catalog"] | Literal["none"] | Literal["provider"]
+    source: Literal["ld+json"] | Literal["microdata"] | Literal["vtex-catalog"] | Literal["shopify-product-js"] | Literal["none"] | Literal["provider"]
     error: str | None
     warnings: list[str]
 
@@ -34974,6 +34974,23 @@ class Prv_dominos_DominosStoreProfile_Out(TypedDict):
     minimumDeliveryOrderAmount: float | None
     latitude: float | None
     longitude: float | None
+
+class Prv_donate_torproject_org_TorDonationFormArgs_In(TypedDict):
+    pass
+
+class Prv_donate_torproject_org_TorDonationForm_Out(TypedDict):
+    recipient: str
+    currency: str
+    amounts: list[float]
+    monthlyAmounts: list[float]
+    defaultAmount: float | None
+    customAmount: float | None
+    minimumAmount: float | None
+    maximumAmount: float | None
+    frequencyByDefault: str
+    giftByDefault: str
+    updatesTickedByDefault: bool
+    url: str
 
 class Prv_donsappliances_DonsAppliancesSearchArgs_In(TypedDict):
     category: str
@@ -124648,26 +124665,28 @@ class Cap_products(Protocol):
         (today: Walmart, Target, Amazon, Best Buy, lululemon, Zepto), by reading that store's
         own product-detail function instead of reporting "no data". Any VTEX storefront
         (detected from its `vtex.render-server` generator tag) is also read through the store's
-        own public catalog API, `source: "vtex-catalog"`. Beyond those, any other page with no
-        schema.org markup comes back `ok: false`, `source: "none"`, with no price or stock. For
-        such a page, read the page itself with `bowmark.read.page(url, { format: "html" })` and
-        take the price from its `<script type="application/ld+json">` blocks. `source` says
-        which one answered. For olimpica.com (a VTEX store),
-        `bowmark.providers.olimpica.search(query)` finds that store's product urls (with price
-        and stock) from a product name. Where a page lists several sellers the price is the
-        lowest, and `warnings` says so. `title` is the page's own text, not a match against what
-        you asked for: a copy listing can carry another model's name and stock, so check that
-        `title` names the product asked for before you report its price or stock. Reports a
-        failure or an unread page IN the result rather than throwing. If the caller named only a
-        STORE HOST (amazon.co.za, walmart.com) and no product, do NOT run this and never guess a
-        product url or ASIN: ask what they want to find, then `bowmark.products.search({ query,
-        site, market })` (market "co.za" for amazon.co.za) and read a result's url from there.
-        Only when the caller named NO store, NO site and NO host at all (not even a bare domain
-        like amazon.co.za), DO NOT ask them for a url first — immediately `run` the worked
-        example below, which is a real, live product page, to demonstrate a genuine price+stock
-        read, THEN ask which product url to check next. Any named store or host, even with no
-        product, is the ask-first case above: never run the worked example or any url the caller
-        did not give.
+        own public catalog API, `source: "vtex-catalog"`. Any Shopify storefront whose page
+        carries no offer markup is read through the store's own `/products/<handle>.js` (every
+        variant's price and stock; the url's `?variant=` picks one), `source:
+        "shopify-product-js"`. Beyond those, any other page with no schema.org markup comes back
+        `ok: false`, `source: "none"`, with no price or stock. For such a page, read the page
+        itself with `bowmark.read.page(url, { format: "html" })` and take the price from its
+        `<script type="application/ld+json">` blocks. `source` says which one answered. For
+        olimpica.com (a VTEX store), `bowmark.providers.olimpica.search(query)` finds that
+        store's product urls (with price and stock) from a product name. Where a page lists
+        several sellers the price is the lowest, and `warnings` says so. `title` is the page's
+        own text, not a match against what you asked for: a copy listing can carry another
+        model's name and stock, so check that `title` names the product asked for before you
+        report its price or stock. Reports a failure or an unread page IN the result rather than
+        throwing. If the caller named only a STORE HOST (amazon.co.za, walmart.com) and no
+        product, do NOT run this and never guess a product url or ASIN: ask what they want to
+        find, then `bowmark.products.search({ query, site, market })` (market "co.za" for
+        amazon.co.za) and read a result's url from there. Only when the caller named NO store,
+        NO site and NO host at all (not even a bare domain like amazon.co.za), DO NOT ask them
+        for a url first — immediately `run` the worked example below, which is a real, live
+        product page, to demonstrate a genuine price+stock read, THEN ask which product url to
+        check next. Any named store or host, even with no product, is the ask-first case above:
+        never run the worked example or any url the caller did not give.
         """
 
 class Cap_promocodes(Protocol):
@@ -140625,6 +140644,17 @@ class Prv_dominos(Protocol):
     async def store(self, args: Prv_dominos_DominosStoreRef_In, /) -> Prv_dominos_DominosStoreProfile_Out:
         """Reads one Domino's store's profile: address, phone, hours per service method, wait
         times, payment types.
+        """
+
+class Prv_donate_torproject_org(Protocol):
+    """donate.torproject.org, the Tor Project's donation page: read the listed amounts,
+    default, minimum, maximum and frequency defaults. Read-only.
+    """
+
+    async def getDonationForm(self, args: Prv_donate_torproject_org_TorDonationFormArgs_In, /) -> Prv_donate_torproject_org_TorDonationForm_Out:
+        """Reads the Tor Project donation form: listed one-time and monthly amounts, default,
+        custom-amount minimum and maximum (US dollars), and the frequency, gift and
+        email-updates defaults. Read-only; it does not donate.
         """
 
 class Prv_donsappliances(Protocol):
@@ -183263,6 +183293,7 @@ class BowmarkProviders(Protocol):
     doctorofcredit: Prv_doctorofcredit
     dollartree: Prv_dollartree
     dominos: Prv_dominos
+    donate_torproject_org: Prv_donate_torproject_org
     donsappliances: Prv_donsappliances
     doordash: Prv_doordash
     dpd_co_uk: Prv_dpd_co_uk
