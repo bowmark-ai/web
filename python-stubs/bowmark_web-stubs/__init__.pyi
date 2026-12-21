@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a886af796f2b92fa3f472a500f8fd86928f029cd5b50e87f5325c658f3f8ea7f
-# 104 capabilities, 1229 providers, 7711 typed functions, 20 refused.
+# Manifest version: aee84e88670565a0b3ae248f64fa05050c520d35372c4167e92f45d9c764def1
+# 104 capabilities, 1231 providers, 7722 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -610,10 +610,15 @@ class Cap_browser_agent_WatchLinkResult_Out(TypedDict):
     watchUrl: str
     warnings: list[str]
 
+class Cap_browser_agent_OpenBrowserOptions_In(TypedDict):
+    runId: NotRequired[str]
+    want: NotRequired[str]
+
 class Cap_browser_agent_OpenBrowserResult_Out(TypedDict):
     id: str
     watchUrl: str
     page: Cap_browser_agent_BrowserPageView_Out
+    want: NotRequired[str]
     warnings: list[str]
 
 class Cap_browser_agent_BrowserPageView_Out(TypedDict):
@@ -636,6 +641,13 @@ class Cap_browser_agent_BrowserAction_In(TypedDict):
 class Cap_browser_agent_ActBrowserResult_Out(TypedDict):
     id: str
     page: Cap_browser_agent_BrowserPageView_Out
+    warnings: list[str]
+
+class Cap_browser_agent_FinishBrowserResult_Out(TypedDict):
+    id: str
+    status: Literal["running"] | Literal["needs_input"] | Literal["idle"] | Literal["failed"] | Literal["stopped"] | Literal["closed"]
+    found: bool
+    result: Any
     warnings: list[str]
 
 class Cap_bundles_checkAvailability_items_item_In(TypedDict):
@@ -29497,6 +29509,10 @@ class Prv_crunchyroll_CrunchyrollEpisodeList_Out(TypedDict):
     total: float
     items: list[Prv_crunchyroll_CrunchyrollEpisodeRow_Out]
 
+class Prv_crunchyroll_CrunchyrollSimilarSeriesList_Out(TypedDict):
+    total: float
+    items: list[Prv_crunchyroll_CrunchyrollSeriesRow_Out]
+
 class Prv_crunchyroll_CrunchyrollEpisodeIdArgs_In(TypedDict):
     episodeId: str
 
@@ -43945,6 +43961,29 @@ class Prv_ford_fordModelDetails_Out_faq_item_Out(TypedDict):
     question: str
     answer: str
 
+class Prv_ford_compareModels_args_In(TypedDict):
+    models: Sequence[Prv_ford_fordCompareModelRef_In]
+
+class Prv_ford_fordCompareModelRef_In(TypedDict):
+    nameplate: str
+    year: float
+
+class Prv_ford_fordModelComparison_Out(TypedDict):
+    models: list[Prv_ford_fordComparedModel_Out]
+    features: list[Prv_ford_fordCompareFeature_Out]
+
+class Prv_ford_fordComparedModel_Out(TypedDict):
+    nameplate: str
+    year: float
+    name: str
+    trims: list[str]
+
+class Prv_ford_fordCompareFeature_Out(TypedDict):
+    category: str
+    subcategory: str
+    title: str
+    availability: Mapping[str, Mapping[str, Literal["standard"] | Literal["optional"] | Literal["not_on_trim"]]]
+
 class Prv_ford_listColors_args_In(TypedDict):
     nameplate: str
     postalCode: str
@@ -54261,6 +54300,7 @@ class Prv_huggingface_HuggingFaceCollectionSearchArgs_In(TypedDict):
 class Prv_huggingface_HuggingFaceCollectionSearchResult_Out(TypedDict):
     collections: list[Prv_huggingface_HuggingFaceCollectionRow_Out]
     nextCursor: str | None
+    coverage: Prv_huggingface_ListCoverage_Out
 
 class Prv_huggingface_HuggingFaceCollectionRow_Out(TypedDict):
     slug: str
@@ -54309,6 +54349,7 @@ class Prv_huggingface_HuggingFaceActivityList_Out(TypedDict):
     subject: str
     activity: list[Prv_huggingface_HuggingFaceActivity_Out]
     nextCursor: str | None
+    coverage: Prv_huggingface_ListCoverage_Out
 
 class Prv_huggingface_HuggingFaceActivity_Out(TypedDict):
     time: str
@@ -63931,6 +63972,37 @@ class Prv_lego_LegoReviewResponse_Out(TypedDict):
     date: str | None
     content: str | None
 
+class Prv_lego_SearchPickABrickPartsArgs_In(TypedDict):
+    query: NotRequired[str]
+    sort: NotRequired[str]
+    inStockOnly: NotRequired[bool]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+    locale: NotRequired[str]
+
+class Prv_lego_SearchPickABrickPartsResult_Out(TypedDict):
+    query: str
+    sort: str
+    total: float
+    parts: list[Prv_lego_LegoPart_Out]
+    coverage: Prv_lego_ListCoverage_Out
+
+class Prv_lego_LegoPart_Out(TypedDict):
+    elementId: str
+    designId: str | None
+    name: str
+    category: str | None
+    color: str | None
+    colorFamily: str | None
+    colorHex: str | None
+    price: str | None
+    priceCents: float | None
+    currency: str | None
+    availability: str | None
+    inStock: bool
+    imageUrl: str | None
+    url: str
+
 class Prv_lego_ListNewAndRetiringArgs_In(TypedDict):
     kind: NotRequired[Literal["new"] | Literal["retiring"]]
     after: NotRequired[str]
@@ -73392,6 +73464,43 @@ class Prv_my_best_studio_MyBestStudioMembership_Out(TypedDict):
     price: float | None
     description: str
 
+class Prv_my_fsf_org_FsfDonationFormArgs_In(TypedDict):
+    pageId: NotRequired[float]
+
+class Prv_my_fsf_org_FsfDonationForm_Out(TypedDict):
+    url: str
+    recipient: str
+    currency: str
+    amounts: list[Prv_my_fsf_org_FsfDonationAmount_Out]
+    defaultAmount: float | None
+    otherAmount: bool
+    monthlyByDefault: bool
+    monthlyLabel: str | None
+    paymentMethods: list[Prv_my_fsf_org_FsfDonationForm_Out_paymentMethods_item_Out]
+    requiredFields: list[Prv_my_fsf_org_FsfDonationForm_Out_requiredFields_item_Out]
+    mailingLists: list[Prv_my_fsf_org_FsfDonationForm_Out_mailingLists_item_Out]
+    cardFormFound: bool
+
+class Prv_my_fsf_org_FsfDonationAmount_Out(TypedDict):
+    amount: float
+    label: str | None
+    isDefault: bool
+
+class Prv_my_fsf_org_FsfDonationForm_Out_paymentMethods_item_Out(TypedDict):
+    id: str
+    label: str
+    isDefault: bool
+
+class Prv_my_fsf_org_FsfDonationForm_Out_requiredFields_item_Out(TypedDict):
+    name: str
+    label: str | None
+
+class Prv_my_fsf_org_FsfDonationForm_Out_mailingLists_item_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    checkedByDefault: bool
+
 class Prv_myanimelist_searchAnime_args_In(TypedDict):
     query: str
 
@@ -74071,6 +74180,9 @@ class Prv_nbcnews_Profile_Out(TypedDict):
     email: str
     name: NotRequired[str]
     subscriber: NotRequired[bool]
+
+class Prv_nbcnews_ListMyNewslettersArgs_In(TypedDict):
+    pass
 
 class Prv_nbcnews_ListSavedItemsArgs_In(TypedDict):
     limit: NotRequired[float]
@@ -93890,6 +94002,9 @@ class Prv_sfgate_sfgateNewsItem_Out(TypedDict):
     keywords: list[str]
     image: NotRequired[str]
 
+class Prv_sfgate_SearchArticlesArgs_In(TypedDict):
+    query: str
+
 class Prv_sfgate_sfgateSection_Out(TypedDict):
     name: str
     path: str
@@ -94090,6 +94205,7 @@ class Prv_shop_app_ShopAppListPageArgs_In(TypedDict):
 class Prv_shop_app_ShopAppSavedProducts_Out(TypedDict):
     products: list[Prv_shop_app_ShopAppSavedProduct_Out]
     nextCursor: str | None
+    coverage: Prv_shop_app_ListCoverage_Out
     warnings: list[str]
 
 class Prv_shop_app_ShopAppSavedProduct_Out(TypedDict):
@@ -94105,9 +94221,18 @@ class Prv_shop_app_ShopAppSavedProduct_Out(TypedDict):
     store: str | None
     url: str | None
 
+class Prv_shop_app_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_shop_app_ShopAppProductLists_Out(TypedDict):
     lists: list[Prv_shop_app_ShopAppProductList_Out]
     nextCursor: str | None
+    coverage: Prv_shop_app_ListCoverage_Out
     warnings: list[str]
 
 class Prv_shop_app_ShopAppProductList_Out(TypedDict):
@@ -94149,6 +94274,7 @@ class Prv_shop_app_ShopAppCartLine_Out(TypedDict):
 class Prv_shop_app_ShopAppFollowedStores_Out(TypedDict):
     stores: list[Prv_shop_app_ShopAppFollowedStore_Out]
     nextCursor: str | None
+    coverage: Prv_shop_app_ListCoverage_Out
     warnings: list[str]
 
 class Prv_shop_app_ShopAppFollowedStore_Out(TypedDict):
@@ -94482,11 +94608,13 @@ class Prv_shop_app_listStoreProducts_options_In(TypedDict):
     first: NotRequired[float]
     sortBy: NotRequired[str]
     search: NotRequired[str]
+    after: NotRequired[str]
 
 class Prv_shop_app_ShopAppStoreProductList_Out(TypedDict):
     products: list[Prv_shop_app_ShopAppStoreProduct_Out]
     hasNextPage: bool
     cursor: str | None
+    coverage: Prv_shop_app_ListCoverage_Out
     warnings: list[str]
 
 class Prv_shop_app_ShopAppStoreProduct_Out(TypedDict):
@@ -94518,6 +94646,7 @@ class Prv_shop_app_ShopAppStoreSearchResults_Out(TypedDict):
 
 class Prv_shop_app_getStoreReviews_options_In(TypedDict):
     first: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_shop_app_ShopAppStoreReviews_Out(TypedDict):
     rating: float | None
@@ -94525,6 +94654,7 @@ class Prv_shop_app_ShopAppStoreReviews_Out(TypedDict):
     reviews: list[Prv_shop_app_ShopAppStoreReview_Out]
     hasNextPage: bool
     cursor: str | None
+    coverage: Prv_shop_app_ListCoverage_Out
     warnings: list[str]
 
 class Prv_shop_app_ShopAppStoreReview_Out(TypedDict):
@@ -94586,6 +94716,7 @@ class Prv_shop_app_ShopAppProductReviews_Out(TypedDict):
     reviews: list[Prv_shop_app_ShopAppProductReview_Out]
     hasNextPage: bool
     cursor: str | None
+    coverage: Prv_shop_app_ListCoverage_Out
     warnings: list[str]
 
 class Prv_shop_app_ShopAppProductReview_Out(TypedDict):
@@ -94650,6 +94781,7 @@ class Prv_shop_app_ShopAppDiscoveryFeed_Out(TypedDict):
     sections: list[Prv_shop_app_ShopAppFeedSection_Out]
     hasNextPage: bool
     cursor: str | None
+    coverage: Prv_shop_app_ListCoverage_Out
 
 class Prv_shop_app_ShopAppFeedSection_Out(TypedDict):
     kind: str | None
@@ -94676,14 +94808,6 @@ class Prv_shop_app_ShopAppProductSearch_Out(TypedDict):
     cursor: str | None
     coverage: Prv_shop_app_ListCoverage_Out
 
-class Prv_shop_app_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
-
 class Prv_shop_app_listOffers_args_In(TypedDict):
     pageSize: NotRequired[float]
     after: NotRequired[str]
@@ -94692,6 +94816,7 @@ class Prv_shop_app_ShopAppOffers_Out(TypedDict):
     offers: list[Prv_shop_app_ShopAppOffer_Out]
     hasNextPage: bool
     cursor: str | None
+    coverage: Prv_shop_app_ListCoverage_Out
 
 class Prv_shop_app_ShopAppOffer_Out(TypedDict):
     store: Prv_shop_app_ShopAppOffer_Out_store_Out
@@ -113807,6 +113932,41 @@ class Prv_vts_marketplace_VtsListingAgent_Out(TypedDict):
     email: str | None
     phone: str | None
 
+class Prv_walgreens_walgreensFindStoresArgs_In(TypedDict):
+    zip: NotRequired[str]
+    latitude: NotRequired[float]
+    longitude: NotRequired[float]
+    radiusMiles: NotRequired[float]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_walgreens_walgreensStorePage_Out(TypedDict):
+    results: list[Prv_walgreens_walgreensStore_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_walgreens_walgreensStore_Out(TypedDict):
+    storeNumber: str
+    name: str | None
+    brand: str | None
+    street: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    phone: str | None
+    latitude: float | None
+    longitude: float | None
+    distanceMiles: float | None
+    storeHours: str | None
+    pharmacyHours: str | None
+    services: list[str]
+    url: str | None
+    curbsidePickup: bool
+    driveThru: bool
+
 class Prv_walkerhughes_WalkerhughesQuoteCatalog_Out(TypedDict):
     products: list[Prv_walkerhughes_WalkerhughesProduct_Out]
     applyUrl: str
@@ -120595,6 +120755,58 @@ class Prv_yelp_YelpBusinessMessaged_Out(TypedDict):
     business: str
     sent: Literal[True]
 
+class Prv_yelp_requestQuote_args_In(TypedDict):
+    business: str
+    message: str
+
+class Prv_yelp_YelpQuoteRequested_Out(TypedDict):
+    business: str
+    requested: Literal[True]
+
+class Prv_yelp_makeReservation_args_In(TypedDict):
+    business: str
+    date: str
+    time: str
+    partySize: float
+
+class Prv_yelp_YelpBookingHandoff_Out(TypedDict):
+    status: Literal["needs_login"]
+    url: str
+    account: Prv_yelp_YelpBookingHandoff_Out_account_Out
+    summary: Prv_yelp_YelpBookingHandoff_Out_summary_u0_Out | None
+    expiresAt: NotRequired[str]
+    warnings: list[str]
+
+class Prv_yelp_YelpBookingHandoff_Out_account_Out(TypedDict):
+    site: str
+    hint: str
+    signedInAs: NotRequired[str]
+    signInUrl: NotRequired[str]
+
+class Prv_yelp_YelpBookingHandoff_Out_summary_u0_Out(TypedDict):
+    items: list[Prv_yelp_YelpBookingHandoff_Out_summary_u0_Out_items_item_Out]
+    total: str | None
+    currency: str
+    dates: NotRequired[Prv_yelp_YelpBookingHandoff_Out_summary_u0_Out_dates_Out]
+    guests: NotRequired[float]
+
+class Prv_yelp_YelpBookingHandoff_Out_summary_u0_Out_items_item_Out(TypedDict):
+    title: str
+    variant: str | None
+    quantity: float
+    unitPrice: str | None
+    lineTotal: str | None
+    url: NotRequired[str]
+    id: NotRequired[str]
+
+class Prv_yelp_YelpBookingHandoff_Out_summary_u0_Out_dates_Out(TypedDict):
+    start: str
+    end: NotRequired[str]
+
+class Prv_yelp_joinWaitlist_args_In(TypedDict):
+    business: str
+    partySize: float
+
 class Prv_yelp_askQuestion_args_In(TypedDict):
     business: str
     question: str
@@ -122666,36 +122878,38 @@ class Cap_browser_agent(Protocol):
     nothing, or a function failed on the site): it is billed per turn to your user's account
     — a typical 20-step task costs roughly $2–$6 all in (budget $0.10–$0.30 per model turn;
     worked example on the docs site's Pricing page, under 'Hosted browser agents'). That is
-    a short task. A checkout, any flow past 20 steps, or a run that retries or corrects a
-    step costs more than that figure. If your user asked you to get the thing done, `start({
-    task })` and in the same reply tell them it is running, that it costs money, and give
-    them the `watchUrl`. A login only they hold does not stop it — they sign in themselves
-    on the live browser through that link, no saved credentials needed. **That sign-in is
-    the real site, under their real account — never a copy inside Bowmark's own browser.**
-    Anything it adds to a cart, saves to a wishlist or submits there is on their account on
-    the real site, exactly as if they had clicked it themselves, so it is there when they
-    check out or return to the site later in their own browser. Running in Bowmark's browser
-    is about WHERE the clicking happens, not where the result lives. **Either way, never
-    leave it unmentioned:** if you hold off for any reason, your reply must name this option
-    — what it would do, that it is billed, and that they can sign in on the live page —
-    rather than ending on a manual workaround alone. After `start` in one run, call
-    `status(id)` from LATER runs — the 90s wall-clock cap is on each `run()`, NOT on the
-    agent, which keeps working between them. **A normal task takes 1-3 minutes; give it up
-    to 5 before your own code gives up** — any client deadline shorter than that cuts off
-    runs that were about to finish. When `status` returns `needs_input`, relay `question` to
-    your user and `send` their answer. When it returns `idle`, read `result` and `stop(id)`.
-    Always `stop` a session when done — an idle browser keeps costing money. **A turn that
-    runs too long is cancelled automatically:** Bowmark itself cuts off any turn stuck past
-    a few minutes with no result and reports status `failed` (see `error` for what it was
-    last doing) rather than leaving you polling forever — the session stays open, so `send`
-    a narrower instruction or `stop` it. **One task = one independent goal. Do not bundle
-    multiple date ranges, SKUs, or queries into one task — the agent may silently reuse a
-    single search result across all of them with no warning. Start separate sessions for
-    each.** Reading every row of ONE list under ONE filter (one date range on one orders
-    page, paged) is one goal, not a bundle; a few pages is ordinary, and how many one
-    session gets through is not measured, so test it on the target before relying on
-    hundreds of rows. RUN-ONLY: a typed session cannot call it — start in one run and poll
-    status from later runs, never in a loop.
+    a short task, and it is `start`'s price: `open`, which you drive yourself with no
+    Bowmark model, costs only browser time, about 2 US cents a minute. A checkout, any flow
+    past 20 steps, or a run that retries or corrects a step costs more than that figure. If
+    your user asked you to get the thing done, `start({ task })` and in the same reply tell
+    them it is running, that it costs money, and give them the `watchUrl`. A login only they
+    hold does not stop it — they sign in themselves on the live browser through that link,
+    no saved credentials needed. **That sign-in is the real site, under their real account —
+    never a copy inside Bowmark's own browser.** Anything it adds to a cart, saves to a
+    wishlist or submits there is on their account on the real site, exactly as if they had
+    clicked it themselves, so it is there when they check out or return to the site later in
+    their own browser. Running in Bowmark's browser is about WHERE the clicking happens, not
+    where the result lives. **Either way, never leave it unmentioned:** if you hold off for
+    any reason, your reply must name this option — what it would do, that it is billed, and
+    that they can sign in on the live page — rather than ending on a manual workaround
+    alone. After `start` in one run, call `status(id)` from LATER runs — the 90s wall-clock
+    cap is on each `run()`, NOT on the agent, which keeps working between them. **A normal
+    task takes 1-3 minutes; give it up to 5 before your own code gives up** — any client
+    deadline shorter than that cuts off runs that were about to finish. When `status`
+    returns `needs_input`, relay `question` to your user and `send` their answer. When it
+    returns `idle`, read `result` and `stop(id)`. Always `stop` a session when done — an
+    idle browser keeps costing money. **A turn that runs too long is cancelled
+    automatically:** Bowmark itself cuts off any turn stuck past a few minutes with no
+    result and reports status `failed` (see `error` for what it was last doing) rather than
+    leaving you polling forever — the session stays open, so `send` a narrower instruction
+    or `stop` it. **One task = one independent goal. Do not bundle multiple date ranges,
+    SKUs, or queries into one task — the agent may silently reuse a single search result
+    across all of them with no warning. Start separate sessions for each.** Reading every
+    row of ONE list under ONE filter (one date range on one orders page, paged) is one goal,
+    not a bundle; a few pages is ordinary, and how many one session gets through is not
+    measured, so test it on the target before relying on hundreds of rows. RUN-ONLY: a typed
+    session cannot call it — start in one run and poll status from later runs, never in a
+    loop.
     """
 
     async def start(self, options: Cap_browser_agent_StartBrowserAgentOptions_In, /) -> Cap_browser_agent_StartBrowserAgentResult_Out:
@@ -122788,21 +123002,36 @@ class Cap_browser_agent(Protocol):
         previous link stops working.
         """
 
-    async def open(self, url: str, /) -> Cap_browser_agent_OpenBrowserResult_Out:
-        """LAST RESORT, only after a site's own function and its retry failed and the failure's
-        next step points here: lends you a live browser at `url` that YOU drive, step by step,
-        with your own reasoning (no Bowmark agent runs). Returns the page as indexed elements
-        and text; call `act(id, action)` for each step and `stop(id)` when done. Holds one of
-        the 3 session slots until stopped. The browser clears most bot challenges (CAPTCHAs,
-        Cloudflare checks) by itself: never click or type on one; when `page.challenge` is set,
-        `act(id, { action: "wait", seconds: 15 })` and look again, up to 4 times, then carry on,
-        or stop and report the site and challenge.
+    async def open(self, url: str, options: Cap_browser_agent_OpenBrowserOptions_In | None = None, /) -> Cap_browser_agent_OpenBrowserResult_Out:
+        """LAST RESORT, only after a site's own function failed and the run's next step points here
+        (a retry the failure calls 'later' need not come first): continues that run in a live
+        Bowmark browser at `url` that YOU drive, step by step, with your own reasoning (no
+        Bowmark agent runs). Pass the failed run's `runId` (from its result) and `want` (what
+        you still need, in a sentence) as options, so the session is recorded against that run.
+        Returns the page as indexed elements and text; call `act(id, action)` for each step,
+        then `finish(id, result)` with what you got (or `null`), which closes the browser;
+        `stop(id)` also closes it. Billed only for its time open, about 2 US cents a minute (no
+        Bowmark model runs, so the per-turn agent price of `start` does not apply). When a
+        failed run's next step points here, it is part of the request your user already made:
+        open it without stopping to ask again, and say in one line of your answer that this part
+        came from a billed Bowmark browser. Holds one of the 3 session slots until closed. The
+        browser clears most bot challenges (CAPTCHAs, Cloudflare checks) by itself: never click
+        or type on one; when `page.challenge` is set, `act(id, { action: "wait", seconds: 15 })`
+        and look again, up to 4 times, then carry on, or stop and report the site and challenge.
         """
 
     async def act(self, id: str, action: Cap_browser_agent_BrowserAction_In | None = None, /) -> Cap_browser_agent_ActBrowserResult_Out:
         """One step in a browser from `open`: `{ action: "click", index }`, `{ action: "type",
         index, text, enter? }`, `select`, `key`, `scroll`, `goto`, `back`, `wait`; no action =
         just read the page. Returns the page after the step.
+        """
+
+    async def finish(self, id: str, result: Any | None = None, /) -> Cap_browser_agent_FinishBrowserResult_Out:
+        """Ends a browser from `open` with what it got: `finish(id, result)` closes the browser
+        (same as `stop`) and records against the failed run whether the browser got it (`found`:
+        any non-empty `result`; pass `null` when it did not). The failed run itself still reads
+        as it did: present `result` as what the Bowmark browser found after the function fell
+        short, never as the function's own answer. Returns `result` unchanged.
         """
 
 class Cap_bundles(Protocol):
@@ -137536,6 +137765,11 @@ class Prv_crunchyroll(Protocol):
         and watch url.
         """
 
+    async def getSimilarSeries(self, args: Prv_crunchyroll_CrunchyrollSeriesIdArgs_In, /) -> Prv_crunchyroll_CrunchyrollSimilarSeriesList_Out:
+        """Lists series similar to one series (the 'More like this' shelf), each with the id
+        getSeries and listSeasons take.
+        """
+
     async def getEpisode(self, args: Prv_crunchyroll_CrunchyrollEpisodeIdArgs_In, /) -> Prv_crunchyroll_CrunchyrollEpisodeDetail_Out:
         """Read one episode by id: its series, season, synopsis, air and availability dates,
         duration, the dubs and subtitles it has, and whether it needs Premium.
@@ -144344,6 +144578,18 @@ class Prv_ford(Protocol):
         `getVehicle` or `getOffers`.
         """
 
+    async def compareModels(self, args: Prv_ford_compareModels_args_In, /) -> Prv_ford_fordModelComparison_Out:
+        """Lines up two to four Ford model years side by side on Ford's own feature matrix, the
+        feed shop.ford.com's compare page draws from: for every feature row (category,
+        subcategory, title) each model year's trims, each marked standard, optional or
+        not_on_trim. Takes `models`, a list of `{ nameplate, year }` (nameplate is a slug from
+        the mapped set: explorer, bronco, bronco-sport, mustang, ranger, expedition, maverick,
+        escape; other slugs and years Ford does not publish are refused with the reason). Trim
+        codes are Ford's internal codes, and the feed carries NO prices, towing pounds or range
+        miles: use `getModelDetails` (explorer) for specs and `searchInventory` or `getOffers`
+        for prices.
+        """
+
     async def listColors(self, args: Prv_ford_listColors_args_In, /) -> Prv_ford_fordColorList_Out:
         """Lists the exterior paint options available for one Ford model near a five-digit US ZIP,
         each as the code `searchInventory`'s `color` filter takes plus its marketing name (e.g.
@@ -149644,9 +149890,9 @@ class Prv_huggingface(Protocol):
 
     async def searchCollections(self, args: str | Prv_huggingface_HuggingFaceCollectionSearchArgs_In, /) -> Prv_huggingface_HuggingFaceCollectionSearchResult_Out:
         """Search public Hugging Face collections (curated lists of models, datasets, Spaces and
-        papers) by keyword, owner and sort; pass the returned `nextCursor` as `cursor` for the
-        next page (`limit` 1-100, default 20). Example: searchCollections({ query: "llama",
-        sort: "upvotes" }).
+        papers) by keyword, owner and sort; pass `coverage.nextCursor` (also `nextCursor`) as
+        `cursor` for the next page, null when the search ended (`limit` 1-100, default 20).
+        Example: searchCollections({ query: "llama", sort: "upvotes" }).
         """
 
     async def getCollection(self, args: str | Prv_huggingface_HuggingFaceCollectionArgs_In, /) -> Prv_huggingface_HuggingFaceCollection_Out:
@@ -149656,8 +149902,9 @@ class Prv_huggingface(Protocol):
 
     async def listUserActivity(self, args: str | Prv_huggingface_HuggingFaceActivityArgs_In, /) -> Prv_huggingface_HuggingFaceActivityList_Out:
         """A user's or organisation's recent Hub activity (repos created, updated, liked), newest
-        first; pass `nextCursor` as `cursor` for older rows (`limit` 1-100, default 30).
-        Example: listUserActivity({ name: "julien-c", limit: 20 }).
+        first; pass `coverage.nextCursor` (also `nextCursor`) as `cursor` for older rows, null
+        when the feed ended (`limit` 1-100, default 30). Example: listUserActivity({ name:
+        "julien-c", limit: 20 }).
         """
 
     async def listDailyPapers(self, args: Prv_huggingface_HuggingFaceDailyPapersArgs_In, /) -> Prv_huggingface_HuggingFaceDailyPapers_Out:
@@ -153899,6 +154146,11 @@ class Prv_lego(Protocol):
     async def getProductReviews(self, args: Prv_lego_GetProductReviewsArgs_In, /) -> Prv_lego_GetProductReviewsResult_Out:
         """Read customer reviews for a set: rating breakdown, recommend percentage, and reviews
         with text, author, helpful votes and LEGO replies.
+        """
+
+    async def searchPickABrickParts(self, args: Prv_lego_SearchPickABrickPartsArgs_In, /) -> Prv_lego_SearchPickABrickPartsResult_Out:
+        """Search Pick a Brick individual bricks by name, colour or element id, with price, colour
+        and stock.
         """
 
     async def listNewAndRetiring(self, args: Prv_lego_ListNewAndRetiringArgs_In, /) -> Prv_lego_ListNewAndRetiringResult_Out:
@@ -158910,6 +159162,19 @@ class Prv_my_best_studio(Protocol):
         text (public, no login; never buys). Pass { subdomain: "ad1mnpsp" }.
         """
 
+class Prv_my_fsf_org(Protocol):
+    """Free Software Foundation (my.fsf.org): read the FSF donation form — preset amounts and
+    the default, monthly option, payment methods, required fields and mailing lists.
+    """
+
+    async def getDonationForm(self, args: Prv_my_fsf_org_FsfDonationFormArgs_In | None = None, /) -> Prv_my_fsf_org_FsfDonationForm_Out:
+        """Read the Free Software Foundation's donation form at my.fsf.org/donate: preset USD
+        amounts with their labels and the pre-selected default, whether a custom amount is
+        allowed, whether monthly giving is on by default, payment methods (card, PayPal,
+        check/crypto), required fields and the mailing lists offered. Read-only; donates
+        nothing.
+        """
+
 class Prv_myanimelist(Protocol):
     """MyAnimeList: search anime, read an anime's page (score, rank, synopsis, genres), the
     top-anime rankings and a season's lineup.
@@ -159216,6 +159481,11 @@ class Prv_nbcnews(Protocol):
     async def getProfile(self, args: Prv_nbcnews_GetProfileArgs_In, opts: ConnectionOption | None = None, /) -> Prv_nbcnews_Profile_Out:
         """Read the signed-in reader's NBC News profile: email, name and subscriber flag (needs the
         caller signed in).
+        """
+
+    async def listMyNewsletters(self, args: Prv_nbcnews_ListMyNewslettersArgs_In, opts: ConnectionOption | None = None, /) -> Prv_nbcnews_NewsletterList_Out:
+        """List the NBC News newsletters the signed-in reader is subscribed to (needs the caller
+        signed in).
         """
 
     async def listSavedItems(self, args: Prv_nbcnews_ListSavedItemsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_nbcnews_HeadlineList_Out:
@@ -168647,6 +168917,11 @@ class Prv_sfgate(Protocol):
         sitemaps — title, URL, publish time, keywords and image, newest first.
         """
 
+    async def searchArticles(self, args: Prv_sfgate_SearchArticlesArgs_In, /) -> list[Prv_sfgate_sfgateNewsItem_Out]:
+        """Searches SFGATE's current news (local + AP sitemaps, newest stories only, not the
+        archive) for stories whose title or keywords contain every query word.
+        """
+
     async def listSections(self, /) -> list[Prv_sfgate_sfgateSection_Out]:
         """Lists SFGATE's section fronts from the site's own navigation — News, Sports, Food +
         Drink, Travel and their sub-sections — with the path to pass to listSectionArticles.
@@ -168969,7 +169244,8 @@ class Prv_shop_app(Protocol):
     async def listStoreProducts(self, handle: str, options: Prv_shop_app_listStoreProducts_options_In | None = None, /) -> Prv_shop_app_ShopAppStoreProductList_Out:
         """Lists a store's products — sorted by best-selling, newest or price, filtered to in-stock
         or by the store's own filters — with id, title, price, image and rating, a page at a
-        time.
+        time: pass `coverage.nextCursor` back as `options.after` (same handle and sortBy) for
+        the next page, null at the end.
         """
 
     async def suggestSearches(self, query: str, /) -> Prv_shop_app_ShopAppSearchSuggestions_Out:
@@ -168985,7 +169261,8 @@ class Prv_shop_app(Protocol):
 
     async def getStoreReviews(self, handle: str, options: Prv_shop_app_getStoreReviews_options_In | None = None, /) -> Prv_shop_app_ShopAppStoreReviews_Out:
         """Lists the reviews left across a whole store — rating, text, product, author and date —
-        with the store's overall rating, a page at a time.
+        with the store's overall rating, a page at a time: pass `coverage.nextCursor` back as
+        `options.after` for the next page, null at the end.
         """
 
     async def getStoreCollection(self, handleOrUrl: str, collectionId: str | None = None, /) -> Prv_shop_app_ShopAppStoreCollection_Out:
@@ -177453,6 +177730,17 @@ class Prv_vts_marketplace(Protocol):
         emails and phones.
         """
 
+class Prv_walgreens(Protocol):
+    """Walgreens (and Duane Reade) pharmacy stores near a US ZIP or coordinates: address,
+    phone, store and pharmacy hours, services, distance.
+    """
+
+    async def findStores(self, args: Prv_walgreens_walgreensFindStoresArgs_In, /) -> Prv_walgreens_walgreensStorePage_Out:
+        """Walgreens and Duane Reade stores near a US ZIP or coordinates, nearest first: address,
+        phone, store and pharmacy hours, services, distance. For a bare "walgreens.com" call
+        findStores({ zip }) with the caller's ZIP.
+        """
+
 class Prv_walkerhughes(Protocol):
     """WalkerHughes' real 16-product Personal/Business insurance-quote application catalog and
     its real 25-office directory, straight off /start-quote and /locations — list and filter
@@ -181085,6 +181373,23 @@ class Prv_yelp(Protocol):
         through their own Chrome when Bowmark Buddy is attached.
         """
 
+    async def requestQuote(self, args: Prv_yelp_requestQuote_args_In, opts: ConnectionOption | None = None, /) -> Prv_yelp_YelpQuoteRequested_Out:
+        """Requests a quote from a business (message says what you need) from the signed-in
+        caller's account. Reads the quote form off the business's request page and posts it
+        back. Needs the caller signed in to Yelp; runs through their own Chrome when Bowmark
+        Buddy is attached.
+        """
+
+    async def makeReservation(self, args: Prv_yelp_makeReservation_args_In, opts: ConnectionOption | None = None, /) -> Prv_yelp_YelpBookingHandoff_Out:
+        """Hands off a table booking (date YYYY-MM-DD, time HH:MM, partySize): returns the Yelp
+        reservation page to open signed in and confirm. Never submits the booking.
+        """
+
+    async def joinWaitlist(self, args: Prv_yelp_joinWaitlist_args_In, opts: ConnectionOption | None = None, /) -> Prv_yelp_YelpBookingHandoff_Out:
+        """Hands off joining a restaurant's waitlist for partySize: returns the Yelp waitlist page
+        to open signed in and confirm. Never submits it.
+        """
+
     async def askQuestion(self, args: Prv_yelp_askQuestion_args_In, opts: ConnectionOption | None = None, /) -> Prv_yelp_YelpQuestionAsked_Out:
         """Posts a question in a business's 'Ask the Community', publicly under the signed-in
         caller's name. Reads the ask form off their own /questions page and posts it back. Needs
@@ -182976,6 +183281,7 @@ class BowmarkProviders(Protocol):
     mvphealthcare: Prv_mvphealthcare
     my_auroramedicalspa_com: Prv_my_auroramedicalspa_com
     my_best_studio: Prv_my_best_studio
+    my_fsf_org: Prv_my_fsf_org
     myanimelist: Prv_myanimelist
     myollie: Prv_myollie
     nafdac: Prv_nafdac
@@ -183402,6 +183708,7 @@ class BowmarkProviders(Protocol):
     vrbo: Prv_vrbo
     vscode: Prv_vscode
     vts_marketplace: Prv_vts_marketplace
+    walgreens: Prv_walgreens
     walkerhughes: Prv_walkerhughes
     walla: Prv_walla
     wallethub: Prv_wallethub
