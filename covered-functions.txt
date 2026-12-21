@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 172,859 sites, generated 2026-12-21.
+# Every website Bowmark covers and the functions it has: 172,864 sites, generated 2026-12-21.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -2491,7 +2491,6 @@
 = 6c87c8e5 create_cart#4e053b28 delete_cart#9229f3e9 get_cart#4e91229c get_product_configuration#650f0a20 get_product_details#5b3089b0 quote_by_quantity#8c02fab3 quote_product#34281d78 resolve_product#7e8c3d98 search_products#91320cd7 update_cart#6a3432e7 validate_selection#d77d1148
 = 6c947590 add_fact#fe0d53d2 answer_question#6a96ca09 apply_to_job#75bd85b2 approve_reply#ff053f39 best_paying_roles#8c9e5ef4 block_company#77f0b437 dismiss_match#1b93326e edit_reply_draft#f496e03c find_hiring_manager#6dc39972 get_application#6dc39972 get_github_import#c1f72b67 get_job#d9f58f1d get_mail_activity#08b8302d get_mail_message#93883dde get_my_profile#c1f72b67 get_onboarding_status#c1f72b67 get_overview#fc4ff621 get_salary_range#579b6122 get_search_settings#fc4ff621 list_my_applications#2e91adad list_my_mail#4c403b06 list_my_matches#db6a2cfd list_open_questions#fc4ff621 list_saved_answers#c1f72b67 mark_applied_myself#6dc39972 mark_thread_not_scam#1cea1171 match_resume_text#ea53049f pause_search#fc4ff621 remove_fact#bafd9dee remove_saved_answer#8994cae6 remove_work_authorization#bca752a4 restore_match#1b93326e resume_search#fc4ff621 search_jobs#8f441a56 set_github_import#00d0cfe0 set_saved_answer#648ec072 set_work_authorization#97411927 start_onboarding#978018ca unblock_company#77f0b437 undo_mail_action#eda7310a update_fact#0a2024b3 update_profile_preferences#a3e8bf43 update_search_settings#e68ef36e withdraw_application#6dc39972
 = 6ca75985 compare_receive_performance#b71bc459 compare_transmit_performance#3dfa3cef find_band_openings#9ca0ab5b get_band_conditions#14fe9320 get_entity_activity#eb24bcfd get_entity_propagation_profile#3fb9a483 get_station_spots#4828bde8 query_grid_corridor#5bd9b656 scan_needed_entities#fcc62b6a
-= 6cc03997 searchProducts#4f0bc67e
 = 6cd2e701 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#792d30b7 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 6cf83686 getModelPricing matchSauna
 = 6cf8e40b add_flag_target_user#3fcdf86b archive_feature_flag#6919205d create_environment#44312707 create_feature_flag#99874f72 create_project#479ce8e9 evaluate_feature_flags#a5d3ba0c get_audit_logs#d1d4bb2c get_feature_flag#6919205d get_feature_flag_audit_logs#51c8f770 get_feature_flags#16120211 get_project#d0e6089e get_project_feature_flags#f827d83c get_projects#a6449078 toggle_feature_flag#e55c9eed update_feature_flag_rollout#0f53cf1a
@@ -5462,7 +5461,6 @@
 = ece0f98e get_hotel_details#8dd389bc get_hotel_reviews#dbdfc92b search_hotels_by_area#a92ac46d search_hotels_by_destinations#d25c0888 search_hotels_by_name#46196499 show_hotel_details#91805db7 show_hotel_results#188894c8
 = ecfe8fa6 find_events#681e0572 get_chart#518bff44 get_choreographer#781281be get_collection#a9c017c7 get_dance#3a061a89 get_event#e34fb7d0 get_song#d905f287 get_video#d905f287 get_video_channel#906d4137 open_bootstepper#fc4ff621 search_choreographers#f648e371 search_collections#543eba7d search_dances#41dfc4e8 search_events#ad90d9ef search_song_swaps#1ab8e3bf search_songs#3aedb767 search_venues#1fafaf83 search_video_channels#2cd0f575 search_videos#eb839765
 = ed0da69f searchProducts#c044583f
-= ed140d6f create_gantt_chart#49ddc854 delete_gantt_chart#9a869797
 = ed1604f2 get_context#e8492554 search_docs#b653f9da view_skill#32b0932d
 = ed21c1e6 get_job#cb520704 search_jobs#cff3c0fc
 = ed246836 city_activity#a2ba16e6 coverage#0eeb3282 get_company#63c5a619 get_project#5bc21eca property_lookup#a937caa9 search_assessments#b0441d5f search_companies#26726436 search_contractors#b0441d5f search_development#b0441d5f search_heritage#b0441d5f search_inspections#b0441d5f search_licences#b0441d5f search_major_projects#b0441d5f search_openings#b0441d5f search_planning#b0441d5f search_projects#9eb759d9 search_zoning#b0441d5f
@@ -64893,7 +64891,6 @@ borkyou.com	05a9bb9e
 born-in-brooklyn-skin-care.myshopify.com	a9af6443
 born-in-byron.myshopify.com	a9af6443
 born-raised-studio.myshopify.com	a9af6443
-born2be.com.ro	6cc03997
 born2be.pl	96367170
 bornagainboating.myshopify.com	a9af6443
 bornceostore.myshopify.com	a9af6443
@@ -67695,7 +67692,7 @@ cairnmillar.org.au	05a9bb9e
 cairnmylife.myshopify.com	a9af6443
 cairo-thimatic.myshopify.com	a9af6443
 cairobiopharm.org	05a9bb9e
-cairomegastore.com	be33a561
+cairomegastore.com	61e64875
 cais-lion-shop.myshopify.com	a9af6443
 cait-co-retail.myshopify.com	a9af6443
 caitlin-johnstone.myshopify.com	a9af6443
@@ -70078,6 +70075,7 @@ ceramicstore.eu	a8234137
 ceramikker.pl	05a9bb9e
 ceranel.com	bb34c1bd
 cerano.cz	9b8ad363
+cerano.sk	da39a3ee
 cerascreen.de	bbc58b40
 cerberagallery.com	bb34c1bd
 cerbherb.to	bb34c1bd
@@ -70452,6 +70450,7 @@ charcrust.myshopify.com	a9af6443
 chards-blend.myshopify.com	a9af6443
 charge-me-later-wholesale.myshopify.com	a9af6443
 chargebar.de	bb34c1bd
+chargebig.com	da39a3ee
 chargegreen.in	05a9bb9e
 chargehub.com	84809cd1
 chargerarms.com	bb34c1bd
@@ -87484,6 +87483,7 @@ fanatical.com	5cca2705
 fanaticcollector.myshopify.com	a9af6443
 fanatics-supplies.myshopify.com	a9af6443
 fanatics.com	8346a363
+fanaticsmarkets.com	da39a3ee
 fanatikbike.com	61e64875
 fanbase-collectables.myshopify.com	a9af6443
 fanci.me	61e64875
@@ -104169,7 +104169,6 @@ instacuppastore.com	bbc58b40
 instafabplus.com	bbc58b40
 instafeed-instagram-feed.myshopify.com	61e64875
 instafeed-widgets.myshopify.com	61e64875
-instagantt.com	ed140d6f
 instagem.net	bbc58b40
 instagr1d.myshopify.com	61e64875
 instagram-pictures.myshopify.com	a9af6443
@@ -104863,6 +104862,7 @@ ironway.com	bbc58b40
 ironwingparts.com	61e64875
 ironwoodhomesmerch.myshopify.com	a9af6443
 ironyou.shop	bb34c1bd
+iroparis.com	da39a3ee
 iroquoisiron.com	bb34c1bd
 irr.org.uk	bb34c1bd
 irrd3.net	ff415c88
@@ -126647,6 +126647,7 @@ n0vpvq-jb.myshopify.com	a9af6443
 n0ypgg-0z.myshopify.com	a9af6443
 n1aryt-9q.myshopify.com	a9af6443
 n1gallery.com	bb34c1bd
+n1glovesbrasil.com.br	da39a3ee
 n1wireless.co	bb34c1bd
 n2-us.myshopify.com	a9af6443
 n2n-bodywear.myshopify.com	a9af6443
@@ -137344,6 +137345,7 @@ plntburger.myshopify.com	a9af6443
 plomberiemascouche.ca	bbc58b40
 plomerama.mx	05a9bb9e
 plomeriagarcia.com.mx	05a9bb9e
+plopsa.com	da39a3ee
 plotdoor.io	b6a8b41c
 plotter-store-ecuador.myshopify.com	a9af6443
 plotterpaperguys.com	bb34c1bd
@@ -142766,6 +142768,7 @@ regionalaccess.net	bb34c1bd
 regionalfireplace.com	bb34c1bd
 regionalfoodbank.myshopify.com	a9af6443
 regionalimmobilien24.de	0544bf5f
+regionoflearning.eu	da39a3ee
 regmovies.com	ae4955c2
 regn.co.uk	bbc58b40
 regnskapsbasen.no	c5b12f68
