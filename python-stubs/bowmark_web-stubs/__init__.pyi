@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: aee84e88670565a0b3ae248f64fa05050c520d35372c4167e92f45d9c764def1
-# 104 capabilities, 1231 providers, 7722 typed functions, 20 refused.
+# Manifest version: 8efebf42246dcceae4905f60fbf98a9efee5f447f531327baec93c7774812ad5
+# 104 capabilities, 1232 providers, 7724 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -87134,6 +87134,74 @@ class Prv_radancy_RadancyJob_Out(TypedDict):
     location: str | None
     url: str
 
+class Prv_railway_railwaySearchArgs_In(TypedDict):
+    query: str
+    category: NotRequired[str]
+    verified: NotRequired[bool]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_railway_railwaySearchPage_Out(TypedDict):
+    results: list[Prv_railway_railwayTemplateSummary_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    coverage: Prv_railway_ListCoverage_Out
+
+class Prv_railway_railwayTemplateSummary_Out(TypedDict):
+    code: str
+    name: str
+    description: str
+    creator: str
+    deployments: float | None
+    healthScore: float | None
+    verified: bool
+    url: str
+    image: str | None
+
+class Prv_railway_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_railway_railwayTemplate_Out(TypedDict):
+    code: str
+    name: str
+    description: str
+    creator: str
+    deployments: float | None
+    healthScore: float | None
+    verified: bool
+    url: str
+    image: str | None
+    category: str | None
+    tags: list[str]
+    languages: list[str]
+    projects: float | None
+    activeProjects: float | None
+    createdAt: str | None
+    updatedAt: str | None
+    services: list[Prv_railway_railwayTemplateService_Out]
+    readme: str
+
+class Prv_railway_railwayTemplateService_Out(TypedDict):
+    name: str
+    image: str | None
+    repo: str | None
+    variables: list[Prv_railway_railwayTemplateVariable_Out]
+    volumeMounts: list[str]
+
+class Prv_railway_railwayTemplateVariable_Out(TypedDict):
+    name: str
+    description: str | None
+    defaultValue: str | None
+    optional: bool
+
 class Prv_raisingcanes_LocationsArgs_In(TypedDict):
     state: NotRequired[str]
     city: NotRequired[str]
@@ -165736,6 +165804,21 @@ class Prv_radancy(Protocol):
         TalentBrew search page.
         """
 
+class Prv_railway(Protocol):
+    """Railway's public deploy templates: search about 8,500 by keyword, then read one's
+    services, variables and README.
+    """
+
+    async def searchTemplates(self, args: Prv_railway_railwaySearchArgs_In, /) -> Prv_railway_railwaySearchPage_Out:
+        """Searches Railway's public one-click deploy templates by keyword, optionally by category
+        or verified-only. Cursor-paged: pass coverage.nextCursor back as after.
+        """
+
+    async def getTemplate(self, code: str, /) -> Prv_railway_railwayTemplate_Out:
+        """Reads one Railway template by code: services, variables, volumes, usage counts, creator
+        and README. THROWS on an unknown code; call searchTemplates() first.
+        """
+
 class Prv_raisingcanes(Protocol):
     """Raising Cane's Chicken Fingers restaurants: list stores by state/city and read one
     store's address, phone, coordinates and opening hours.
@@ -183434,6 +183517,7 @@ class BowmarkProviders(Protocol):
     qvc: Prv_qvc
     raadvanstate_nl: Prv_raadvanstate_nl
     radancy: Prv_radancy
+    railway: Prv_railway
     raisingcanes: Prv_raisingcanes
     rakuten: Prv_rakuten
     recreation_gov: Prv_recreation_gov

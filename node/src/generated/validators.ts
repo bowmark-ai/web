@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: aee84e88670565a0b3ae248f64fa05050c520d35372c4167e92f45d9c764def1
-// 7722 checked, 20 unchecked.
+// Manifest version: 8efebf42246dcceae4905f60fbf98a9efee5f447f531327baec93c7774812ad5
+// 7724 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "aee84e88670565a0b3ae248f64fa05050c520d35372c4167e92f45d9c764def1",
+  "version": "8efebf42246dcceae4905f60fbf98a9efee5f447f531327baec93c7774812ad5",
   "units": {
     "address_validation": {
       "defs": {
@@ -191394,6 +191394,75 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "listJobs": "4de7306d0fd15394"
+      }
+    },
+    "providers.railway": {
+      "defs": {
+        "railwaySearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "verified",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchTemplates": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "railwaySearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getTemplate": [
+          {
+            "name": "code",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchTemplates": "5256c32faacd7f45",
+        "getTemplate": "40382de102f9c95f"
       }
     },
     "providers.raisingcanes": {
