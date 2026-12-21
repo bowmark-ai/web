@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,784 sites, generated 2026-12-21.
+# Every website Bowmark covers: 172,787 sites, generated 2026-12-21.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -46932,6 +46932,7 @@ aliviadanny.com	Alivia & Danny	22
 alivixi.myshopify.com	ALIVIXI SHOP	10
 aliwheels.com	Aliwheels	6
 alixandcompany.myshopify.com	Alix & Company	10
+alixavien.com.tr	alixavien.com.tr	14
 alixprex1.myshopify.com	AliXprex1	10
 alixskincare.co.nz	alixskincare.co.nz	10
 aliyabora.com	Aliya Bora	6
@@ -64619,7 +64620,7 @@ charlotterusse.com	Charlotte Russe	22
 charlottes-kitchen.myshopify.com	Charlotte's Kitchen	10
 charlottesimone.com	charlottesimone.com	14
 charlottestories.com	Charlottestories	4
-charlottesweb.com	Charlotte’s Web CBD & Botanicals	11
+charlottesweb.com	Charlotte’s Web CBD & Botanicals	24
 charlton-and-park.myshopify.com	Charlton and Park	10
 charltonpharmacycheltenham.com	Charlton Pharmacy	6
 charlyscakes.com	Charly's Cakes	6
@@ -95952,6 +95953,7 @@ hummelsport.nl	hummelsport.nl	14
 hummercore.myshopify.com	Hummercore	10
 humming-for-peace.myshopify.com	一般社団法人Humming for PEACE※2026年8月の営業日はカレンダー通りです（土日祝日のみ休業）	10
 hummingbird-boutique-fort-smith.myshopify.com	Hummingbird Boutique Fort Smith	10
+hummingbirdbakery.com	hummingbirdbakery.com	25
 hummingpea.myshopify.com	hummingpea	10
 hummusson.myshopify.com	Hummusson	10
 humobarriles.com	Humo barriles	8
@@ -122470,6 +122472,7 @@ next-level-veggie-grill.myshopify.com	Next Level Veggie Grill	10
 next-stage-press.myshopify.com	Next Stage Press	10
 nextadventure.net	Next Adventure	24
 nextagriwork.myshopify.com	NEXT AGRI WORK	10
+nextcar-usa.pl	nextcar-usa.pl	2
 nextcard.com	nextcard.com	24
 nextcell.com.ar	Nextcell	4
 nextcigar.com	nextcigar.com	14
@@ -142488,7 +142491,7 @@ secession-verlag.myshopify.com	Secession Verlag	10
 sechrist-bros-meats.myshopify.com	Sechrist Brothers	10
 sechs-beine-eine-leine-5651.myshopify.com	Sechs Beine eine Leine	10
 seclock.com	seclock.com	3
-secom.ro	Secom	9
+secom.ro	Secom	22
 seconcept.com	SE CONCEPT	8
 second-chance-7.myshopify.com	Second Online Shop	10
 second-chance-thrift-store-bridge.myshopify.com	Second Chance Thrift Store - Bridge	10
@@ -149372,7 +149375,6 @@ sprinkles.com	Sprinkles Cupcakes, Inc	22
 sprinklez.in	Sprinklez Boutique	24
 sprinklr.co	Sprinklr planten	22
 sprint-asia-beauty.myshopify.com	Sprint Asia Beauty	10
-sprinter2000.ro	sprinter2000.ro	1
 sprintexpo.com	SprintExpo	6
 spritenforlag.myshopify.com	SPRITEN FORLAG	10
 sprites.ai	sprites.ai	45
@@ -153347,6 +153349,7 @@ tangles-teacups.myshopify.com	Tangles & Teacups	10
 tangleteezer.com	Tangle Teezer	22
 tangophilosophy-shop.myshopify.com	Tango Philosophy | Indossa il tuo valore & la tua unicità	10
 tangos-shoes.myshopify.com	Tango's Shoes	10
+tangselpos.id	tangselpos.id	1
 tangyshopindia.com	TANGY SHOP INDIA	22
 tangzu.net	TANGZU	22
 taniaplamondon.myshopify.com	Tania Plamondon - Écrivaine	10
@@ -163204,6 +163207,7 @@ unitednude.com	United Nude	22
 unitednude.eu	unitednude.eu	16
 unitedporte.us	unitedporte.us	18
 unitedproductsllc.com	United Products, LLC	6
+unitedrugby.com	unitedrugby.com	25
 unitedrvparts.com	United RV Parts	24
 unitedsign.com	UnitedSign	22
 unitedsiteservices.com	Unitedsiteservices	4
@@ -172289,7 +172293,6 @@ zest-cosmo.myshopify.com	Zest Cosmo	10
 zest-fleek.myshopify.com	Zest Fleek Store	10
 zest-gusto.myshopify.com	Zest Gusto	10
 zest-laura.myshopify.com	Zest Laura Store	10
-zestal.store	zestal.store	1
 zestard-gift-wrap.myshopify.com	zestard-gift-wrap	10
 zestardgiftshop.myshopify.com	zestardgiftshop	10
 zestliving.com.au	Zest Living	6
