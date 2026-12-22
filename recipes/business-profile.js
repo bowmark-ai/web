@@ -217,15 +217,24 @@ if (nonsense.length) {
 const notYet = planned.map((block) => ({ block, reason: "not available yet" }));
 
 if (rowsIn) {
+  // Rows run in small parallel groups: one after another, 20 rows outlast the run's time
+  // ceiling and the later ones fail with an internal error (measured on prod, 2026-12-21).
   const results = [];
-  for (const row of rowsIn) {
-    try {
-      const r = await profile(row ?? {}, null);
-      r.skippedBlocks.push(...notYet);
-      results.push({ input: row, ...r });
-    } catch (e) {
-      results.push({ input: row, error: String(e?.message ?? e), missing: ["identity"], spent: { usd: 0, estimated: true } });
-    }
+  const GROUP = 10;
+  for (let i = 0; i < rowsIn.length; i += GROUP) {
+    const group = rowsIn.slice(i, i + GROUP);
+    const done = await Promise.all(
+      group.map(async (row) => {
+        try {
+          const r = await profile(row ?? {}, null);
+          r.skippedBlocks.push(...notYet);
+          return { input: row, ...r };
+        } catch (e) {
+          return { input: row, error: String(e?.message ?? e), missing: ["identity"], spent: { usd: 0, estimated: true } };
+        }
+      }),
+    );
+    results.push(...done);
   }
   const total = results.reduce((s, r) => s + (r.spent?.usd ?? 0), 0);
   return { rows: results, spent: { usd: Number(total.toFixed(5)), estimated: true } };

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 172,868 sites, generated 2026-12-22.
+# Every website Bowmark covers and the functions it has: 172,864 sites, generated 2026-12-22.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -888,7 +888,6 @@
 = 267b24d3 addToCart applyPromoCode browseStores checkDeliveryAvailability clearCart findAddress findChainStore getCart getCheckoutTotal getMenuItem getMyAccount getOrder getStore listActiveOrders listMyAddresses listOrders removeFromCart search searchStoreProducts updateCartItem
 = 268fb922 getSpeaker listClaimedSpeakers listTopics revealContact searchEvents searchSpeakers
 = 2692ff4c get_plan#b7feef91 search_filings#7d925c0b
-= 2698f356 obtener_cartelera_completa#a6449078
 = 269ae5a9 add_to_cart#35c45325 get_cart#b900ce6f get_product#b2a3fe68 search_products#535928e8 update_cart_item#d1fea93f
 = 26b8f3c9 create_article#e2a919d5 defend_challenge#50aa2880 edit_article#976c4d2d file_challenge#e5f7a203 get_article#70ed59d9 get_article_history#a7db1f1c get_challenge#481b8867 get_mediation_policy#a6449078 import_corpus_article#6388553d list_challenges#348f6f9c list_recent_articles#c64715c8 search_articles#44bb23a0
 = 26d4d01f browseProteins#52583f26 downloadDataset#c2a3684c exportProtein#3a58fb3b exportProteins#d67ea1db getDatasets#a95f5222 getFeatureDistributions#670c9296 getFeatureProteomes#4f675b30 getProtein#e51e7786 getProteinAnnotationSets#52812141 getProteinFeature#0a0ed96c getProteinFeatures#a7e34982 getProteinFunctions#c0dabf50 getProteinInteractions#c0dabf50 getProteinsBatch#5878b573 getProteomeFeatureStatistics#5cf4c537 getProteomeStatistics#89578fa5 getRelease#a95f5222 getStaticSchema#a95f5222 getStatistics#a95f5222 getStructure#fe4ea5eb getStructuresBatch#97f74c6b getVocabulary#a95f5222 getVocabularyTerm#c91947a8 listStaticDatasets#a95f5222 previewDataset#d85009f3
@@ -2424,7 +2423,6 @@
 = 6a14c65f getAppHomepage#36bfe66c getAppUpdate#afc59491 getCachedCurrency#36bfe66c getHomepagev2#72b6eb17 getPage#2281b221 getProduct#edb50186 getRmaOptions#36bfe66c getStoreInfo#36bfe66c getVipConditions#36bfe66c getVipStatus#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#a2cc4fef resolveUrl#2ae161e6 searchProducts#5ac04471
 = 6a1ab6ac gift_selection_email#b3851c34 merch_budget_quiz#5e4b8875 request_quote_form#d17841eb
 = 6a1d8f50 is_person_dead#f95bec68 latest_deaths_by_cause#2f9ac765 latest_deaths_by_country#f3461092 latest_deaths_by_occupation#0c08f168 who_died_last_30_days#0d4e5ad2 who_died_this_month#0d4e5ad2 who_died_this_week#0d4e5ad2 who_died_today#0d4e5ad2
-= 6a21de77 check_sauna_quote#75b83c47 compare_sauna_brands#2ac91061 estimate_sauna_total_cost#a55ad0e2 find_sauna_brands#066003e3 prepare_sauna_quote_request#541deb87 size_sauna_heater#5add0b37 submit_sauna_quote_request#ad514386
 = 6a2f16c3 alternative_flights#a7c65802 find_destinations#b6313861 hotel_airport_prices#5a145873 hotel_reviews#729279cf inspire_holidays#4a73d8f7 search_holidays#321129c3
 = 6a328afd caseStatus
 = 6a363a3c create_booking#2e207458 find_available_dates#48d85f9c find_filter_options#121cf393 find_hot_offers#247a14d7 find_hotels#3ccbf0b4 find_new_year_offers#4aa69022 find_promo_offers#62d446af find_regions#61c0614c find_treatment_profiles#3f0db7f9 get_my_orders#4c67ab12 get_payment_link#20f2d684 get_prices_availability#764e1f21 get_reviews#5557dd77 get_sanatorium#16a71685 get_site_docs#50310e17 prepare_booking#c8286447 prepare_certificate_link#94c81ad2 search_sanatoriums#8834c404
@@ -3005,7 +3003,6 @@
 = 84187841 helpcenter#2788095a helpcenter_show#494be2bd
 = 84359d8d credits_batch_lookup#09b4a0c5 credits_contribute#eb9dcbb6 credits_coverage#a6449078 credits_graph#3a07e8a0 credits_graph_activity#8151396a credits_lookup_ipi#5d26b21c credits_lookup_isni#3b26ace8 credits_lookup_isrc#25517f43 credits_lookup_iswc#679a9b3b credits_lookup_musician#b802e163 credits_lookup_upc#1fa88ad2 credits_musician_credits#ce562d9c credits_publishers_for_songwriter#5fdc2800 credits_resolve_track#1f033d4f credits_resolve_url#eb18df20 credits_search#0c9e1995 credits_watch#efb19e0e
 = 8439f9b0 battle_report#b3178a16 capsuleer_dossier#0110ce7a character_history#75562d44 coalition_graph#7b4e92fd compare#2cdb7390 doctrine_detect#39169659 dogma_eval#84db252d entity_kills#4b646d0b entity_overview#990fc2e0 entity_timeline#cedc24a5 entity_top#7a248124 expensive_losses#a44a0a2b find_battles#a715047d fit_compare#9f24c4c5 flies_with#e943110a global_pulse#f73cabd4 hunted_by#e943110a hunts_in#e943110a item_info#8787874d killmail#89043bc6 killmail_fitting#5da90bcd killmail_forensics#89043bc6 killmail_story#89043bc6 kills_with#b7eabc36 me_dossier#1e1053a3 me_flies_with#2978e233 me_hunted_by#2978e233 me_hunts_in#2978e233 me_kills#740104cf me_kills_with#e0273bff me_overview#1e1053a3 me_preys_on#2978e233 me_ships_used#7751cfab me_timeline#fb508a34 meta_pulse#38179d19 pilot_efficiency#769fdc70 preys_on#e943110a route_danger#7d40a17a search#786e594d ship_compare#566e284c ship_info#95298aef ships_used#0f0decb2 system_info#a26c2030 system_pulse#fca25d19 war_report#b1946d44
-= 844559d8 getPage#2281b221 getProduct#f0c14902 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listReturnComments#3af4d8ad read#9781e558 resolveUrl#2ae161e6 searchProducts#7656fb63 searchViewMoreFilter#b5c6d43a
 = 846eb560 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#9a3bf2a1 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 8475195a getCart jackpots quickPick stores
 = 8477cff1 query_docs_filesystem_a_isa#1c279d62 search_a_isa#1401a64b submit_feedback#7fd329e5
@@ -92629,7 +92626,6 @@ gangababa.com	bb34c1bd
 gangafashions.com	61e64875
 gangahome.com.ar	c32228dc
 gangio-2.myshopify.com	a9af6443
-gangnamlegging.com	d4328d3f
 gangnamshirtrooms.com	d4328d3f
 gangshowstore.com	bb34c1bd
 gangster-choppers.myshopify.com	a9af6443
@@ -105357,6 +105353,7 @@ iugs-geoheritage.org	05a9bb9e
 iulover.com	bbc58b40
 iunatural.com	bbc58b40
 iuni.ro	357f4ac8
+iunistore.eu	357f4ac8
 iuris.si	2a1d275c
 iv.studio	e6c30c75
 iv4gar-md.myshopify.com	a9af6443
@@ -125304,7 +125301,6 @@ multi-pure.myshopify.com	a9af6443
 multianalyzersurveying.com	bb34c1bd
 multicash-solutions.de	05a9bb9e
 multichimica.com	bb34c1bd
-multicinescaceres.com	2698f356
 multicube-hay-and-cube.myshopify.com	a9af6443
 multicube-store.myshopify.com	a9af6443
 multifamily-movement-market.myshopify.com	a9af6443
@@ -144049,7 +144045,6 @@ ringomusic.net	05a9bb9e
 ringradiance.com	05a9bb9e
 ringring-baumkuchen.myshopify.com	a9af6443
 rings-wear.com	bb34c1bd
-ringside.com	844559d8
 ringtones.com	2e2c1a57
 ringtrueco.com	bb34c1bd
 ringwayplumbing.co.uk	bb34c1bd
@@ -147497,7 +147492,6 @@ saudivapeoffer.com	bb34c1bd
 saugatucksweets.myshopify.com	a9af6443
 sauna-goods.myshopify.com	a9af6443
 sauna-timber.co.uk	bb34c1bd
-sauna.guide	6a21de77
 sauna4seasons.myshopify.com	a9af6443
 saunabox.com	97e5c747
 saunacore.com	bb34c1bd
@@ -166267,7 +166261,6 @@ tossbryan.ie	61e64875
 tossdesigns.myshopify.com	a9af6443
 tossido.in	a8234137
 tost.cl	bbc58b40
-total-90.com	29b8746c
 total-body-care-me-online.myshopify.com	a9af6443
 total-contact-equine-solutions.myshopify.com	a9af6443
 total-darts.co.uk	bb34c1bd
@@ -174943,7 +174936,7 @@ wildwestcity-9532.myshopify.com	a9af6443
 wildwestjerky.myshopify.com	a9af6443
 wildwestoutfitters.myshopify.com	a9af6443
 wildwholistic.myshopify.com	a9af6443
-wildwings.com	be33a561
+wildwings.com	61e64875
 wildwood-home-co.myshopify.com	a9af6443
 wildwood.express	a8234137
 wildwoodglampingco.com	bb34c1bd
