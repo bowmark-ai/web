@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 8c508dff88366b838232ba34e552201a8ee3a0053bb007a1829aab0542048cd9
+// Manifest version: 3bcb767c86d56ae3cb8875ba70bcf7c5a56742b58ad1ecd2b4e311a3e3c5049d
 // 104 capabilities, 1246 providers, 7834 typed functions, 20 refused.
 // 159,764 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,854 sites under bowmark.sites, 471,356 functions, sharing 6,825 interface(s).
@@ -1825,7 +1825,7 @@ interface StartDelegateOptions {
   prompt: string; // what the agent should do, plainly
   env?: Record<string, string>; // env vars its shell sees (tokens, config) — real values
   repo?: string | { url: string; ref?: string }; // https git URL to clone and work in
-  model?: string; // default "anthropic/claude-sonnet-5.5"
+  model?: string; // default "anthropic/claude-sonnet-5.6"
   maxCostUsd?: number; // whole-session ceiling, machine + tokens; default 5, max 50
   maxMinutes?: number; // machine lifetime; default 30, max 55
   timeoutMs?: number;

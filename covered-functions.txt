@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 173,045 sites, generated 2026-12-22.
+# Every website Bowmark covers and the functions it has: 173,050 sites, generated 2026-12-22.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -140,7 +140,6 @@
 = 05f34dc6 getAffiliatePartner#5966bae8 getHotelRatesFilters#ddce61ed getHotelRatesMapInit#ddce61ed getHotelsByGeo#def7ad36 getHotelsByUrl#dc81fde7 getHotelsGeoArea#def7ad36 getUrlsChain#32058e07 listActualHotelRatingTypes#6ebe41ac listAffiliateBalanceWithdraws#2431ef34 listAffiliateBanks#5966bae8 listAffiliateWidgets#1945d85c listCitiesForGlobalPromotion#5966bae8 listCompetitorRates#99858e05 listHotelRates#2eb0a34c listHotelReviews#af56d842 listHotelTypes#5966bae8 listHotels#f1df6890 listPopularDestinations#5966bae8 listSimilarHotels#6ebe41ac listSimilarHotelsRates#e7862e1c listStaticPagePathList#5966bae8 read#d2ea1756 searchDestinationAutocomplete#ae1f4d2b searchHotelLocations#5e152c22 searchHotelsForProposal#367e52ed
 = 05f8dd43 checkServiceArea#2b613951 generatePackages#4109dfb2 getAvailability#0ccd1387 getCancellationPolicy#1c7b5150 getCheckoutStatus#a273a110 getCustomerInfo#fc4ff621 getOrderDetails#1c7b5150 getOrderMedia#1c7b5150 getOrderStatus#1c7b5150 holdOrder#4c6da363 listHomeServicePackages#fc4ff621 listOrders#c1c5d9f9 listPaymentMethods#fc4ff621 placeOrder#56d98df4 prepareReorder#1c7b5150 rescheduleOrder#7918d6c3 startCheckout#ad4c656a startPayAtClosing#48aefc7e updateOrderAdditionalInformation#8bb0cb07 updateOrderNotes#b3116800 updateOwnerInformation#6c669061
 = 05fb4c54 read#ecbecf50
-= 05ff287b search_catalog#fa964f77
 = 061d83e3 compare_witnesses#49a746e6 find_citations#d345c669 find_similar#a4c82e00 find_text_reuse#3a418c4c get_interpretation#c7655fd0 get_line_image#abbb5896 get_metadata#944b6f58 get_structure#ce87325c get_text#d25c63f9 locate_segment#7376aa7c search_interpretations#36059ce1 search_texts#446e94b6
 = 06296ef8 getCrowdfundingCampaign#cbec3a85 getEdition#cbec3a85 getGame#60790d05 getGamesConnection#5966bae8 listActeurs#36bfe66c listArticles#36bfe66c listCampagnePubs#36bfe66c listConcepts#36bfe66c listGames#36bfe66c listRelations#36bfe66c read#89dd4d62
 = 0646935a find_mesocyclones#4cbcf08e find_places#4edc085c find_radar_sites#35977af8 find_storm_cells#4cac7cb3 find_storm_groups#1008ebe9 find_storm_volumes#7b27da8c find_storms#3b4b3c7a get_archive_day#14b2e6a8 get_lightning_activity#77fd5153 get_mesocyclone#e2aa3503 get_radar_cross_section#7b764d0f get_rain_forecast#667302b5 get_rain_history#3ab88d4d get_station_history#26997aed get_station_observations#7b27da8c get_storm#cad34411 get_storm_cell#c540d4f9 get_weather_archive#fc4ff621 get_weather_at_point#f55de6ff get_weather_coverage#667302b5 get_weather_layer#9eea4ce2 get_weather_status#fc4ff621 list_archive_days#ab484bd1
@@ -2324,7 +2323,6 @@
 = 634c3a8f getCachedCurrency#36bfe66c getDefaultIpData#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#e035f49a resolveUrl#2ae161e6 searchProducts#f4432017
 = 6353614d assess_product#66e4dabf check_ingredient#59db9fe8 check_ingredient_list#cfec8fd1 search_products#9a5ae171
 = 63630e02 adaptive_pathways_invisible#873ab8cc adaptive_pathways_search#89a49763 adaptive_pathways_stats#99a82ecf adaptive_pathways_transitions#319f7536 aircraft_search#fb84c850 aircraft_stats#99a82ecf company_search#62960222 company_stats#99a82ecf compare_jobs#13ee4578 crime_stats#3f730246 crime_trends#115f59e6 economy_search#96f634e0 economy_stats#99a82ecf education_search#8313bbfc education_stats#65ec544b election_search#7289b5a9 election_stats#99a82ecf foi_search#1dbc292b foi_stats#99a82ecf fsa_search#049fa76e fsa_stats#99a82ecf geography_search#1a6074e0 geography_stats#99a82ecf get_adaptive_capacity#75e265c0 get_ai_job_impact#4990d4b0 get_ai_labour_analysis#99a82ecf get_ai_scenarios#16e09500 get_ai_tools_landscape#97ad8508 get_area_jobs#cdedc9ad get_at_a_glance#99a82ecf get_au_occupation_exposure#48fd0d58 get_automation_risk_summary#3c2d7b6b get_bottleneck_pressure#a6449078 get_broadband_speeds#99a82ecf get_caa_passengers#5f4d1b24 get_career_paths#542dc97b get_census_competition#01777566 get_census_skill_coverage#b867b360 get_census_treemap#7242b9f2 get_closing_timeline#fc9affaf get_crown_dependencies#99a82ecf get_data_freshness#ad44de2f get_demographic_pipeline#99a82ecf get_demographic_squeeze#99a82ecf get_digital_economy_trends#99a82ecf get_diverging_signals#99a82ecf get_economic_pulse#99a82ecf get_economic_scorecard#99a82ecf get_economy_indicators#99a82ecf get_economy_stats_advisor#99a82ecf get_education_international#99a82ecf get_education_pipeline#e94df64a get_education_weekly_insight#99a82ecf get_employer_hiring_history#a2d82f47 get_employer_profile#d8dd014f get_energy_prices#99a82ecf get_fiu#99a82ecf get_gdp_proxy#99a82ecf get_gdp_proxy_indicators#99dae9a2 get_gov_websites#99a82ecf get_green_transition#99a82ecf get_heritage#99a82ecf get_housing_affordability#a6449078 get_immigration_balance#99a82ecf get_intelligence_briefing#99a82ecf get_job#2645f397 get_job_market_stats#99a82ecf get_jobs_closing_soon#3a740faf get_live_stats#99a82ecf get_manifesto_stances#0d1b651c get_marine#99a82ecf get_market_trends#b69a8c4b get_microsoft_ai_applicability#a6449078 get_national_income#042c8f62 get_nature_summary#99a82ecf get_netzero#99a82ecf get_news_digest#52cd9e7e get_news_sentiment#8455ac51 get_nightlights#1544efb9 get_occupation_exposure_detail#50990a0a get_occupation_profile#e962ebc9 get_oecd_skills_comparison#a6449078 get_parish_profiles#99a82ecf get_planning_applications#ba7fafba get_population_demographics#3959cdd8 get_population_projections#99a82ecf get_qualification_level#1cca5f8c get_recession_analysis#99a82ecf get_related_occupations#1f453572 get_robot_exposure#a6449078 get_salary_comparison#f4f3e48c get_salary_insights#3cff9007 get_school_rolls#99a82ecf get_sector_comparison#99a82ecf get_sector_deep_dive#89fca4f2 get_sector_employment_shift#99a82ecf get_sector_impact#8abbbaf1 get_sector_readiness#99a82ecf get_ships_registry#99a82ecf get_similar_jobs#ef5cf36d get_skill_registry#eff5869b get_skill_tasks#3eab3f3d get_skills_demand#20d369de get_skills_gap#b5f5a65e get_skills_transferability#069056a2 get_skills_workforce_positioning#fec5ba70 get_subsea_cables#99a82ecf get_task_breakdown#759a877b get_tasknet#a6449078 get_top_skills#28b76a4e get_trends_monitor#99a82ecf get_vannin_advisor#99a82ecf get_vehicle_emissions#1f8f70cf get_visa_eligibility#7ae44415 get_vital_stats#99a82ecf get_weekly_advisor#9db5aeef get_weekly_snapshot#59c91cea get_work_permits#ca2811c8 get_workforce_pipeline#94fa337d get_workforce_readiness#a6449078 get_workforce_resilience#a6449078 get_workforce_sustainability#99a82ecf grant_search#477b19d2 grant_stats#99a82ecf gsc_search#0da6e779 gsc_stats#99a82ecf habitat_query#c113fa21 health_search#5f622b40 health_stats#99a82ecf heritage_search#c5d504cd heritage_stats#99a82ecf hex_biosphere#edae538d ico_register_search#2b1b17cc ico_register_stats#99a82ecf infrastructure_search#1a6074e0 infrastructure_stats#99a82ecf invisible_role_profile#c84f99dc land_temperature#4aab5b74 list_categories#99a82ecf list_jobs#ea0395b1 lookup_occupation#574ec4cd parliament_search#3f542e33 parliament_stats#99a82ecf planning_search#faf07b47 planning_stats#99a82ecf poi_search#a8a1fab4 poi_stats#99a82ecf property_search#a499f0c0 property_stats#21759338 school_search#3ba0aadc school_stats#99a82ecf search_jobs_by_knowledge#ecade908 search_jobs_by_skills#eecc1c92 ship_search#bbf3372b ship_stats#99a82ecf soil_moisture#4aab5b74 species_by_location#42e7ba06 species_search#6d60b581 species_stats#1dd8b507 species_trend#02a0b075 training_gap_overview#99a82ecf tree_cover#99a82ecf utility_tariffs#99a82ecf vehicle_lookup#3df9cc14 vehicle_search#6e9593a5 vehicle_stats#bde5a058 weather_climate#99a82ecf weather_current#99a82ecf worldbank_search#a73d7d9a worldbank_stats#99a82ecf
-= 63652cc1 buy_server#ad4bc112 check_connection#dc415c2f finish_sign_in#a95f5222 getProduct get_connection_check#37927a94 get_game#709e2f49 get_server#666ee010 get_server_config#666ee010 get_server_config_schema#666ee010 get_server_connection#666ee010 get_server_logs#18d11567 install_game#1aa74478 listCategories listProducts list_available_games#666ee010 list_games#a95f5222 list_regions#a95f5222 list_servers#a95f5222 restart_server#666ee010 searchProducts send_console_command#1e4d6854 sign_in#9bb86c85 sign_out#a95f5222 start_server#666ee010 stop_server#666ee010 switch_game#cd4b1a8e update_server_config#adf097ee whoami#a95f5222
 = 6367b6d5 getAnalytics#5966bae8 getAssets#5966bae8 getAuthentication#5966bae8 getComments#5966bae8 getContribute#36bfe66c getGroups#5966bae8 getLocalization#36bfe66c getLogging#5966bae8 getMail#5966bae8 getNavigation#5966bae8 getPages#36bfe66c getRendering#5966bae8 getSite#5966bae8 getStorage#5966bae8 getSystem#5966bae8 getTheming#5966bae8 read#874e75f7 search#5966bae8
 = 636c3a97 hottub_search#44dd3ce0
 = 63930fcf getJob search
@@ -4124,7 +4122,6 @@
 = b225a785 getCachedCurrency#36bfe66c getChatData#36bfe66c getMpBlogPostLikes#8e894db1 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c getTrackingData#5966bae8 listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmbrandlist#6ccd37ee listAmbrandslider#8d121501 listCategories#36bfe66c listCategoryProducts#f692c99c listMpBlogCategories#720373fa listMpBlogComments#a3cbe3b1 listMpBlogMonthlyArchive#bc30c4cb listMpBlogPosts#36bf9d13 listMpBlogProducts#606f7608 listMpBlogTags#d3c6efeb listMpBlogTopics#d3c6efeb listProductBrands#8fdd49a8 listReturnComments#3af4d8ad read#33996674 resolveUrl#2ae161e6 searchProducts#072f6d78 searchViewMoreFilter#b5c6d43a
 = b235b73d appstore_ads#ad34d634 appstore_app#a4d6f987 appstore_charts#8587ce7b appstore_developer#1ee7bf9e appstore_keywords#73ab7f2d appstore_overview#a6449078 appstore_search#44dd3ce0 appstore_trends#b301fef7 gmod_server#1e45f449 gmod_servers#3d3ab650 gmod_summary#a6449078 roblox_charts#21a9c08c roblox_status#a6449078 roblox_trends#b301fef7
 = b257366e get_ayah#ded91607 get_ayah_range#486d3265 get_surah#877208fd list_languages#daea6ffc resolve_quran_reference#de8143d8 search_quran#1fa12dac search_surahs#6fc27ef3 search_tafsir#969e87ff search_topics#eb95e7af
-= b26c51d8 find_company#f6ff7500 get_contact_methods#71fe7a64
 = b277a8c6 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#3929cbc6 resolveUrl#2ae161e6 searchProducts#28889d32 searchViewMoreFilter#b5c6d43a
 = b286cefe getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#3fc4aeab resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
 = b28f571d draft_enquiry#3ca99caf get_confirmation_link#7221b87c search_insights#0ef06919 search_speakers#52cbbfad
@@ -51499,7 +51496,6 @@ affordable-medical.myshopify.com	a9af6443
 affordablefurniturebakersfield.com	97e5c747
 affordablefurniturehouston.com	bbc58b40
 affordablefurnituresource.com	97e5c747
-affordablefurnituretogo.com	97e5c747
 affordablegaming.co.za	bb34c1bd
 affordablegolf.co.uk	bbc58b40
 affordableindicators.com	05a9bb9e
@@ -54982,6 +54978,7 @@ anthonycarts.com	bb34c1bd
 anthonypetrie.myshopify.com	a9af6443
 anthonyryans.com	bbc58b40
 anthonysdiecasts.com.au	a8234137
+anthonysfla.com	da39a3ee
 anthonyssauces.com	bb34c1bd
 anthrilo.com	bbc58b40
 anthropic.com	bd7911a5
@@ -59031,6 +59028,7 @@ babbycam.myshopify.com	a9af6443
 babcia-the-label.myshopify.com	a9af6443
 babelito.com	bb34c1bd
 babelliclassics.com	bb34c1bd
+babeoriginal.com	da39a3ee
 babes-and-felines.myshopify.com	a9af6443
 babeth.be	a8234137
 babeurre.com	bb34c1bd
@@ -87341,6 +87339,7 @@ fadabra.myshopify.com	a9af6443
 fadconnection.com	bb34c1bd
 faddegons.com	bb34c1bd
 faddism-craze.myshopify.com	a9af6443
+fadeawayworld.net	da39a3ee
 fadedicons.com	fc552df4
 fadegear.com	bbc58b40
 fadi-odeh.myshopify.com	a9af6443
@@ -93683,7 +93682,6 @@ gethommey.com	e6c30c75
 gethommey.com.au	a8234137
 gethosted.no	acaa36f3
 gethugg.com	05a9bb9e
-gethuman.com	b26c51d8
 getill1.myshopify.com	a9af6443
 getillustrations.com	318981ee
 getinshape-1304.myshopify.com	a9af6443
@@ -119866,6 +119864,7 @@ mashas-hackney-bikes.myshopify.com	a9af6443
 mashaschwartz.com	bb34c1bd
 mashghal.myshopify.com	a9af6443
 mashghonline.ir	05a9bb9e
+mashimarho.com	da39a3ee
 mashini.cl	a8234137
 mashkif.myshopify.com	a9af6443
 mashop.com	bbc58b40
@@ -129225,6 +129224,7 @@ nmtcb.myshopify.com	a9af6443
 nmvtsu-qz.myshopify.com	a9af6443
 nn4online.co.uk	bbc58b40
 nnickells.co.uk	bb34c1bd
+nninc.com	da39a3ee
 nnnnnn.myshopify.com	a9af6443
 nnoacommerce.myshopify.com	a9af6443
 nnpower.in	05a9bb9e
@@ -129472,6 +129472,7 @@ nonamegalleryphilly.myshopify.com	a9af6443
 nonarco.se	a9af6443
 noncheat.com	bb34c1bd
 nonchelange.myshopify.com	a9af6443
+noneofus.de	da39a3ee
 nonetorun.myshopify.com	a9af6443
 nonhumanrightsproject.myshopify.com	a9af6443
 nonicvapes.com	bb34c1bd
@@ -132288,6 +132289,7 @@ openthings.io	05a9bb9e
 opentofu.org	ec3da701
 opentracking.co.uk	05a9bb9e
 opentrain.ai	c3f3a89d
+openview.co.za	da39a3ee
 openweathermap.org	c9dcb239
 openzeppelin.com	d8f64c76
 opera-honey.myshopify.com	a9af6443
@@ -134326,6 +134328,7 @@ parfani.com	bb34c1bd
 parfum-inspiration.com	bbc58b40
 parfum-muse.com	bbc58b40
 parfum.ae	a9af6443
+parfumas.ro	da39a3ee
 parfumdiscount.koeln	a9af6443
 parfumelixir.com	05a9bb9e
 parfumello.com	bbc58b40
@@ -134877,7 +134880,6 @@ paulinecawley.com	bb34c1bd
 paulis-miamommy-com.myshopify.com	a9af6443
 pauljamesgallery.com	bb34c1bd
 paulkenzie.com	bbc58b40
-paulmann.com	05ff287b
 paulmartstore.myshopify.com	a9af6443
 paulmiandharsh.com	61e64875
 paulmitchell.com	bbc58b40
@@ -137442,6 +137444,7 @@ playvital.com	97e5c747
 playworld.co.za	bb34c1bd
 plaza-del-playa.myshopify.com	a9af6443
 plaza-victoria.myshopify.com	a9af6443
+plaza.dk	da39a3ee
 plazaboard.co.za	bb34c1bd
 plazacameras.com.au	bb34c1bd
 plazadigital.ir	05a9bb9e
@@ -152416,6 +152419,7 @@ skateboarding.com	bbc58b40
 skatediv.com	bb34c1bd
 skatemate.com	bb34c1bd
 skateparkoftampa.com	a8234137
+skater-stats.com	da39a3ee
 skates.co.uk	97e5c747
 skates.guru	bb34c1bd
 skates.ro	357f4ac8
@@ -157484,7 +157488,6 @@ suezstudio.myshopify.com	a9af6443
 sufes.my	bb34c1bd
 suffield-academy-bookstore.myshopify.com	a9af6443
 suffolkmarinesafety.com	bb34c1bd
-sufiguidance.com	d4328d3f
 suflanda.myshopify.com	a9af6443
 sugandhlok.com	bbc58b40
 sugar-hi.myshopify.com	a9af6443
@@ -157949,7 +157952,7 @@ supercheapfabrics.com	bbc58b40
 supercheapfabrics.com.au	97e5c747
 superclassic.jp	bbc58b40
 supercolonial.com	a8234137
-supercraft.host	63652cc1
+supercraft.host	05a9bb9e
 supercrank.com	bb34c1bd
 supercruzesstore.com	a9af6443
 superdeal-7.myshopify.com	a9af6443
@@ -177148,7 +177151,6 @@ yakuzamotorsport.com.au	bb34c1bd
 yald-store.myshopify.com	a9af6443
 yale.co.nz	bb34c1bd
 yaleonline.in	bbc58b40
-yaliie.com	e029e283
 yallagamers.myshopify.com	a9af6443
 yallanal3b.com	05a9bb9e
 yallavapeuae.com	05a9bb9e
