@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 58724e334852bbe53cf8ee63e73b0491d27678acf3b641a853bc2bcd39a1e5ed
-# 104 capabilities, 1246 providers, 7800 typed functions, 20 refused.
+# Manifest version: 102240619036f32549e03c0b6949fa2f47394b78e5619e8ee9ba94c14e9d4146
+# 104 capabilities, 1246 providers, 7802 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -22992,6 +22992,38 @@ class Prv_census_CensusEconomicSeries_Out_options_Out_dataTypes_item_Out(TypedDi
 class Prv_census_CensusEconomicSeries_Out_options_Out_geoLevels_item_Out(TypedDict):
     value: str
     label: str
+
+class Prv_census_getInternationalPopulation_args_In(TypedDict):
+    year: NotRequired[float]
+    country: NotRequired[str]
+
+class Prv_census_CensusInternationalPopulation_Out(TypedDict):
+    world: list[Prv_census_CensusInternationalPopulation_Out_world_item_Out]
+    country: Prv_census_CensusInternationalPopulation_Out_country_u0_Out | None
+
+class Prv_census_CensusInternationalPopulation_Out_world_item_Out(TypedDict):
+    year: float
+    population: float | None
+    density: float | None
+    areaKm2: float | None
+    births: float | None
+    deaths: float | None
+    totalFertilityRate: float | None
+    infantMortalityRate: float | None
+
+class Prv_census_CensusInternationalPopulation_Out_country_u0_Out(TypedDict):
+    code: str
+    name: str
+    lastUpdated: str | None
+    note: str | None
+    basePopulation: list[Prv_census_CensusIdbNote_Out]
+    dataSources: list[Prv_census_CensusIdbNote_Out]
+
+class Prv_census_CensusIdbNote_Out(TypedDict):
+    type: str
+    year: str
+    source: str
+    notes: str
 
 class Prv_census_geocodeAddress_args_u1_In(TypedDict):
     address: str
@@ -123160,6 +123192,10 @@ class Prv_zen_planner_BookClassArgs_In(TypedDict):
     personId: str
     membershipId: NotRequired[str]
 
+class Prv_zen_planner_JoinWaitlistArgs_In(TypedDict):
+    slug: str
+    appointmentId: str
+
 class Prv_zen_planner_CancelBookingArgs_In(TypedDict):
     reservationId: str
 
@@ -135729,6 +135765,13 @@ class Prv_census(Protocol):
         trade balance, construction spending…) by program code from listEconomicIndicators, as
         period/value rows. Defaults to the indicator's headline series; category, dataType and
         geoLevel pick another, and the reply lists the choices.
+        """
+
+    async def getInternationalPopulation(self, args: Prv_census_getInternationalPopulation_args_In, /) -> Prv_census_CensusInternationalPopulation_Out:
+        """Reads the Census International Database: the world population series by year (1950-2100:
+        population, density, births, deaths, fertility, infant mortality) and, for a two-letter
+        country code, that country's base-population and data-source notes. Per-country series
+        sit behind the keyed API and are not read.
         """
 
     async def geocodeAddress(self, args: str | Prv_census_geocodeAddress_args_u1_In, /) -> Prv_census_CensusGeocodeMatch_Out | None:
@@ -184002,6 +184045,12 @@ class Prv_zen_planner(Protocol):
     async def bookClass(self, args: Prv_zen_planner_BookClassArgs_In, opts: ConnectionOption | None = None, /) -> Any:
         """Reserves a class for the signed-in member, spending a membership they already hold.
         Takes an appointmentId from listScheduleSlots. Never buys anything.
+        """
+
+    async def joinWaitlist(self, args: Prv_zen_planner_JoinWaitlistArgs_In, /) -> Prv_zen_planner_ZenPlannerCheckout_Out:
+        """Hands back the studio's enrollment page for a full class, where the person joins its
+        waitlist with the site's own button. Takes a slug and an appointmentId from
+        listScheduleSlots. Makes no request and joins nothing.
         """
 
     async def cancelBooking(self, args: Prv_zen_planner_CancelBookingArgs_In, opts: ConnectionOption | None = None, /) -> Any:

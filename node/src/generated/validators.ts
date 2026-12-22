@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 58724e334852bbe53cf8ee63e73b0491d27678acf3b641a853bc2bcd39a1e5ed
-// 7800 checked, 20 unchecked.
+// Manifest version: 102240619036f32549e03c0b6949fa2f47394b78e5619e8ee9ba94c14e9d4146
+// 7802 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "58724e334852bbe53cf8ee63e73b0491d27678acf3b641a853bc2bcd39a1e5ed",
+  "version": "102240619036f32549e03c0b6949fa2f47394b78e5619e8ee9ba94c14e9d4146",
   "units": {
     "address_validation": {
       "defs": {
@@ -46227,6 +46227,31 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getInternationalPopulation": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "year",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "country",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "geocodeAddress": [
           {
             "name": "args",
@@ -46281,32 +46306,33 @@ export const VALIDATORS: ValidatorTable = {
         "siteMenu": []
       },
       "digests": {
-        "listPressReleases": "31b681ee1a40ce11",
-        "listPublications": "31b681ee1a40ce11",
-        "lookupNaicsCode": "c2361e3cd7eda19c",
-        "listSurveys": "7241c6b35709ff74",
-        "listReleaseCalendar": "35a94e209eb3912e",
-        "getArticle": "b0c85476d28b12af",
-        "listStories": "31b681ee1a40ce11",
-        "searchSite": "a6559424f1f8fe8b",
-        "searchTables": "f39861a12f855e0b",
-        "suggest": "7607cec3dd4f8f56",
-        "tableData": "e1baa92644ed5a6d",
-        "tableMetadata": "d4b8efa8ffbb584e",
-        "tableLinks": "2f665fb3affe4668",
-        "tableDownload": "67d4263646a7e8c5",
-        "profile": "30d46cf2246830dd",
-        "profileHighlights": "f894120b5a2c7b86",
-        "relatedProfiles": "9b6c8c088ff40c7c",
-        "locations": "4887ae92697675c7",
-        "geographyLevels": "916b74aab426ba25",
-        "vintages": "ecbc12b557f69e77",
-        "populationClock": "cffd8780ffd23b1d",
-        "listEconomicIndicators": "7480fb6ffdd7ea7a",
-        "getEconomicIndicator": "3bac394f0c851d6d",
-        "geocodeAddress": "3693250446012cf7",
-        "geographiesAtPoint": "94650d11ea63c3c1",
-        "siteMenu": "12dd3aa747d29e13"
+        "listPressReleases": "07df195b42ff2a0e",
+        "listPublications": "07df195b42ff2a0e",
+        "lookupNaicsCode": "e994a5dc9369a3d8",
+        "listSurveys": "9f43820b1a047949",
+        "listReleaseCalendar": "dc04eddfd1ebea76",
+        "getArticle": "98b8351b4e1bf3ae",
+        "listStories": "07df195b42ff2a0e",
+        "searchSite": "ecfee45997566440",
+        "searchTables": "2566b0922e893270",
+        "suggest": "7411319f2e276055",
+        "tableData": "6a7313a872497299",
+        "tableMetadata": "1537e86c11aa3496",
+        "tableLinks": "70a8bab6da4e588a",
+        "tableDownload": "2355ffe6111a618d",
+        "profile": "634d9e50ac479067",
+        "profileHighlights": "c2285ba7714a4341",
+        "relatedProfiles": "3b457cdf55971bd7",
+        "locations": "e38b2be906f31fff",
+        "geographyLevels": "484ed7fd254440b7",
+        "vintages": "7d0d7efc0412b4b6",
+        "populationClock": "2199e798a63618d2",
+        "listEconomicIndicators": "badf3b2fdce6d06f",
+        "getEconomicIndicator": "cfe0ba5fabee86ed",
+        "getInternationalPopulation": "542d7b340801b54e",
+        "geocodeAddress": "e697e4fa14803fea",
+        "geographiesAtPoint": "9cd712cf28ee9dcc",
+        "siteMenu": "aa3007fea7bef2a3"
       }
     },
     "providers.census_api": {
@@ -269645,6 +269671,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "JoinWaitlistArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "appointmentId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "ListClassesArgs": {
           "k": "object",
           "props": [
@@ -269873,6 +269918,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "joinWaitlist": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "JoinWaitlistArgs"
+            },
+            "optional": false
+          }
+        ],
         "cancelBooking": [
           {
             "name": "args",
@@ -269991,19 +270046,20 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findStudio": "d78b70b7e141612d",
-        "listScheduleSlots": "d0a748aa733120e5",
-        "listClasses": "b838e9a2eca61a01",
-        "searchSchedule": "a092766ae56b3650",
-        "getClassDetails": "aa6236d21b6756dc",
-        "listPackages": "5062e4fb02b20c71",
-        "getPrice": "9ea63d08ff0af6fa",
-        "listMyBookings": "91f92006ee3f86df",
-        "bookClass": "5f70c37b72192c91",
-        "cancelBooking": "70de8adf2eed89b8",
-        "getMemberInfo": "e8f53623fc98992a",
-        "updateMemberInfo": "b22c8a31e137335a",
-        "getMembershipStatus": "e8f53623fc98992a"
+        "findStudio": "f6cf1956dcf495fe",
+        "listScheduleSlots": "555d33db5fd386d1",
+        "listClasses": "2c8fc38f77794649",
+        "searchSchedule": "87913b908eaa564a",
+        "getClassDetails": "22141bf5fb4be0f6",
+        "listPackages": "a8d9743cd1f681bb",
+        "getPrice": "ae5a70389fcf9d98",
+        "listMyBookings": "69754bed563da46d",
+        "bookClass": "9d38ecb31addf179",
+        "joinWaitlist": "9f45409db7b831c1",
+        "cancelBooking": "f5d3e4276ad5d859",
+        "getMemberInfo": "71a191bc3491678f",
+        "updateMemberInfo": "a737b69a9e1587e4",
+        "getMembershipStatus": "71a191bc3491678f"
       }
     },
     "providers.zennioptical": {

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 58724e334852bbe53cf8ee63e73b0491d27678acf3b641a853bc2bcd39a1e5ed
-// 104 capabilities, 1246 providers, 7828 typed functions, 20 refused.
+// Manifest version: 102240619036f32549e03c0b6949fa2f47394b78e5619e8ee9ba94c14e9d4146
+// 104 capabilities, 1246 providers, 7830 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,854 sites under bowmark.sites, 471,457 functions, sharing 6,823 interface(s).
 //
@@ -35367,6 +35367,18 @@ interface CensusArticleList {
   coverage: CensusCoverage;
 }
 
+interface CensusIdbNote {
+  type: string;
+  year: string;
+  source: string;
+  notes: string;
+}
+
+interface CensusInternationalPopulation {
+  world: { year: number; population: number | null; density: number | null; areaKm2: number | null; births: number | null; deaths: number | null; totalFertilityRate: number | null; infantMortalityRate: number | null }[];
+  country: { code: string; name: string; lastUpdated: string | null; note: string | null; basePopulation: CensusIdbNote[]; dataSources: CensusIdbNote[] } | null;
+}
+
 interface CensusSurvey {
   name: string;
   url: string;
@@ -35614,6 +35626,14 @@ interface CensusEconomicSeries {
      * geoLevel pick another, and the reply lists the choices.
      */
     getEconomicIndicator(args: string | {code: string, startYear?: number, endYear?: number, category?: string, dataType?: string, geoLevel?: string, adjusted?: boolean}): Promise<CensusEconomicSeries>;
+
+    /**
+     * Reads the Census International Database: the world population series by year (1950-2100:
+     * population, density, births, deaths, fertility, infant mortality) and, for a two-letter
+     * country code, that country's base-population and data-source notes. Per-country series sit
+     * behind the keyed API and are not read.
+     */
+    getInternationalPopulation(args: {year?: number, country?: string}): Promise<CensusInternationalPopulation>;
 
     /**
      * Geocodes a US street address with the Census Geocoder and returns its coordinates plus the
@@ -184370,6 +184390,12 @@ interface UpdateMemberInfoArgs {
   fields: Record<string, unknown>; // The fields to change, in the site's own person shape (e.g. { email, phone, address1 }).
 }
 
+/** Arguments to `joinWaitlist`. */
+interface JoinWaitlistArgs {
+  slug: string; // The studio's slug, the part before .sites.zenplanner.com.
+  appointmentId: string; // The full class occurrence, from listScheduleSlots' appointmentId.
+}
+
   /**
    * Zen Planner is fitness and yoga studio management software for scheduling classes and
    * bookings.
@@ -184429,6 +184455,13 @@ interface UpdateMemberInfoArgs {
      * appointmentId from listScheduleSlots. Never buys anything.
      */
     bookClass(args: BookClassArgs, opts?: ConnectionOption): Promise<unknown>;
+
+    /**
+     * Hands back the studio's enrollment page for a full class, where the person joins its
+     * waitlist with the site's own button. Takes a slug and an appointmentId from
+     * listScheduleSlots. Makes no request and joins nothing.
+     */
+    joinWaitlist(args: JoinWaitlistArgs): Promise<ZenPlannerCheckout>;
 
     /** Cancels one of the signed-in member's reservations by its reservation id. */
     cancelBooking(args: CancelBookingArgs, opts?: ConnectionOption): Promise<unknown>;

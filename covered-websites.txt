@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,883 sites, generated 2026-12-22.
+# Every website Bowmark covers: 172,888 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -57726,6 +57726,7 @@ block13-tattoo.myshopify.com	Block13Tattoo	10
 blockbusterprint.com	BlockbusterPrint.com	10
 blockchainlures.myshopify.com	BLOCKCHAIN LURES	10
 blockclubchicago.org	Blockclubchicago	4
+blockpi.io	blockpi.io	3
 blockreq.com	blockreq.com	14
 blockscout.com	blockscout.com	16
 blockstore.cl	Blockstore.cl	8
@@ -64057,7 +64058,7 @@ cenforcepillsusa.com	cenforcepillsusa.com	6
 cenostar.myshopify.com	CenoStar by Frontier	10
 cenostarbyfrontier.myshopify.com	CenoStar by Frontier	10
 censored-health.myshopify.com	Censored Health	10
-census.gov	US Census Bureau (census.gov, data.census.gov)	27
+census.gov	US Census Bureau (census.gov, data.census.gov)	28
 centalinesurveyors.com.hk	centalinesurveyors.com.hk	10
 centaures-shop.myshopify.com	Centaures Shop	10
 centellian24.com	Centellian24	22
@@ -71676,7 +71677,7 @@ dawn-slideshow.myshopify.com	dawn-slideshow	8
 dawnbrothertonauthor.com	Dawn Brotherton	6
 dawnjoint.com	HoneyDryBag	6
 dawntown.co.in	dawntown.co.in	14
-dawooddesigners.com	DawoodDesigner	9
+dawooddesigners.com	DawoodDesigner	22
 dawooddesignerspro.com	Dawood Designers Pro	22
 dawoodhvac.com	Dawoodhvac	4
 dawparts-gb.myshopify.com	Dawson E&E Parts (Europe) Ltd. (GB)	10
@@ -74112,7 +74113,6 @@ divetec.bg	Divetec	4
 diviengine.com	Diviengine	4
 diviextended.com	Divi Extended	6
 divinafitness.com.br	atarafitness	22
-divinagracia.edu.ec	divinagracia.edu.ec	10
 divinashop.com.ar	divinashop.com.ar	8
 divine-aesthetics-med-spa.myshopify.com	Divine Aesthetics Med Spa	10
 divine-daughters-herbal.myshopify.com	Divine Daughters Herbal	10
@@ -77310,7 +77310,7 @@ ednewton-4365.myshopify.com	Much Love Apparel	10
 edno-shop.myshopify.com	Edition Nordstern PDF shop	10
 edo-arts-japanese-prints.myshopify.com	Handmade Japanese ArtWorks	10
 edona.com.br	e-dona	22
-edoperformance.com	EDO Performance	10
+edoperformance.com	EDO Performance	26
 edox.ch	Edox	4
 edpa-shop.myshopify.com	EDPA Shop	10
 edpdf.com	EdPDF	6
@@ -83374,6 +83374,7 @@ fitfactoryfitnessshop.myshopify.com	Fit Factory Shop	10
 fitfeast.in	FitFeast	22
 fitfero.com	Fitfero	6
 fitfix.in	Fitfix	6
+fitflop.in	fitflop.in	14
 fitforartpatterns.com	Fit For Art Patterns	6
 fitforhiking.myshopify.com	Fit for Hiking	10
 fitgearhubfit.myshopify.com	FitGear Hub	8
@@ -90669,6 +90670,7 @@ grod-games.myshopify.com	Grod Games	10
 groe.myshopify.com	Gary Roe - Caring for Grieving Hearts	10
 groen.myshopify.com	Groen Webshop	10
 groenseeds.com	Cannabis seed bank South Africa seed shop	6
+grofie.co.uk	grofie.co.uk	14
 grohe.us	GROHE	22
 grok-the-wowness.myshopify.com	Grok the Wowness	10
 grok.com	Grok	5
@@ -111327,6 +111329,7 @@ lunoo.com	lunoo.com	3
 lunoor-2.myshopify.com	Lunøør	10
 lunovpn.com	lunovpn.com	1
 lunya.co	Lunya	22
+lunyeecnc.com	lunyeecnc.com	14
 luojewelry.com	LUO	22
 lupatomeccanica.com	Lupato Meccanica	6
 lupero-designs.myshopify.com	Lupero Designs	10
@@ -121330,7 +121333,7 @@ nationwideflags.com	Nation Wide Flags	6
 nativa-boutique.myshopify.com	nativa boutique	10
 nativa-de-corazon.myshopify.com	Nativa de Corazón	10
 native-garden-nursery.myshopify.com	Native Garden Nursery	10
-native-instruments.com	Native Instruments	9
+native-instruments.com	Native Instruments	22
 native-legacy-tree-perennial-nursery.myshopify.com	Native Legacy Tree and Perennial Nursery, L.L.C.	10
 native-oklahoma-store.myshopify.com	Native Oklahoma Store	10
 native-oz-bushfoods.myshopify.com	Native Oz Bushfoods	10
@@ -123976,6 +123979,7 @@ novology.com	Novology India	24
 novoluxlighting.com	novoluxlighting.com	13
 novoma.com	Novoma	22
 novomins.com	Novomins Nutrition	22
+novomundo.com.br	novomundo.com.br	17
 novoshoes.com.au	novoshoes.com.au	9
 novoslabs.com	Novoslabs	4
 novotny-designs.myshopify.com	Novotny Designs	10
@@ -124210,7 +124214,7 @@ numana.com.ar	numana.com.ar	8
 numanovic.com	Numanovic	4
 numastays.com	numastays.com	3
 numatagri.co.nz	Numatagri	4
-numb-wear.it	Numb	8
+numb-wear.it	Numb	22
 number11-dinks.myshopify.com	NUMBER11	10
 number7-racing-products.myshopify.com	Number7 Racing Products	10
 numberartist.com	Number Artist	22
@@ -143800,6 +143804,7 @@ shecarenaturals.com	Shecarenaturals	6
 shecurve.com	shecurve.com	14
 shedinstallers.co.uk	ShedInstallers - UK Garden Buildings Installers	6
 shedking1.myshopify.com	Shedking	10
+shedliquidators.com	shedliquidators.com	14
 shedrain.myshopify.com	SHED RAIN	10
 sheds.co.uk	Sheds.co.uk	22
 shedsbydesign.com	Sheds By Design	6
@@ -146580,7 +146585,7 @@ skintwo.com	skintwo.com	16
 skintypesolutions.com	Skin Type Solutions	8
 skinum.ge	Skinum	6
 skiny.com	SKINY	22
-skinybeauty.com	Skinybeauty	8
+skinybeauty.com	Skinybeauty	22
 skinzline.com	skinzline.com	14
 skipjak.ie	SKIPJAK.IE	10
 skiplagged.com	Skiplagged	21
@@ -172306,7 +172311,7 @@ zenpark.com	zenpark.com	1
 zenpergolas.com	Zen Pergolas	22
 zenphotographysafaris.com	Zenphotographysafaris	4
 zenplaceonline-store.myshopify.com	zen placeオンラインストア	10
-zenplanner.com	Zen Planner	13
+zenplanner.com	Zen Planner	14
 zenportusa.com	Zenport	6
 zenrc.com.au	Zen RC	6
 zenrows.com	zenrows.com	3

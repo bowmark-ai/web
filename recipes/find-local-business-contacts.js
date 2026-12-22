@@ -546,7 +546,7 @@ const isOrlando = state === "FL" && town === "orlando";
 if (isOrlando && houseNumber) {
   try {
     const where = `upper(business_address) like '${sql(houseNumber)} %${sql(streetWord)}%'`;
-    const rows = sodaRows(await readPage(`https://data.cityoforlando.net/resource/7388-4re5.json?$select=business_name,business_owner_name,business_address,phone,license_status,case_number,business_open_date,license_type&$where=${encodeURIComponent(where)}&$order=business_open_date DESC&$limit=50`));
+    const rows = sodaRows(await readPage(`https://data.cityoforlando.net/resource/7388-4re5.json?$select=business_name,business_owner_name,business_address,phone,business_email,license_status,case_number,business_open_date,license_type&$where=${encodeURIComponent(where)}&$order=business_open_date DESC&$limit=50`));
     const atAddress = rows.filter((r) => sameAddress(String(r.business_address ?? "").replace(/,.*$/, ""), address));
     const mine = atAddress.filter((r) => sameName(r.business_name ?? "", company) || sameName(r.business_owner_name ?? "", company));
     if (!mine.length) step("orlando-tax-receipts", "no-match", `${atAddress.length} business tax receipts at the address, none under this name`);
@@ -575,6 +575,13 @@ if (isOrlando && houseNumber) {
       } else if (holder && !sameName(holder, company)) {
         others.push({ kind: "entity", name: holder, title: "Owner on the business tax receipt", source: src });
         addEntityEdge({ dba: r.business_name, legalName: holder, source: src });
+      }
+      // The email the business gave the city (about 12% of receipts carry one). Same exact name + address
+      // match as the phone; staff-per-person receipts ("A B/FIRM") share the firm's inbox, so it is the
+      // business's own only when the receipt is open. Closed: "low". Formation-service inboxes are dropped.
+      const receiptEmail = String(r.business_email ?? "").trim().toLowerCase();
+      if (!email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(receiptEmail) && !/registeredagent|incfile|bizee|legalzoom|zenbusiness|bizfilings|corpnet|filing|compliance/.test(receiptEmail)) {
+        email = { address: receiptEmail, confidence: closed ? "low" : "medium", contactType: /@(gmail|yahoo|hotmail|outlook|icloud|aol|live|msn|comcast)\./.test(receiptEmail) ? "personal" : "business", source: `${src}: the email the business gave the city`, flags: ["city-license", ...(closed ? ["receipt-closed"] : [])] };
       }
       const filed = cleanPhone(r.phone);
       if (validPhone(filed)) {
