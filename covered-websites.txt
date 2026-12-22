@@ -53528,7 +53528,7 @@ bakeyy.com	Bakeyy.com	24
 bakhshi.shop	Bakhshi	4
 baking-fun.myshopify.com	Baking Fun	10
 bakingbiscuit.com	Bakingbiscuit	4
-bakingpleasures.com.au	Baking Pleasures	24
+bakingpleasures.com.au	Baking Pleasures	9
 bakings.in	Bakings	4
 bakingyogi.myshopify.com	BakingYogi	10
 bakkies.co.za	Bakkies.co.za	10
@@ -60518,7 +60518,7 @@ buddhafarms.fr	Buddhafarms	4
 buddhafightwear.com	Buddha Fight Wear	24
 buddhagroove.com	Buddha Groove	22
 buddhamjazz.myshopify.com	Buddham Jazz	10
-buddhaspa.com.br	buddhaspa.com.br	1
+buddhaspa.com.br	buddhaspa.com.br	16
 buddhastoneshop.com	buddhastoneshop	22
 buddhatrends.com	Buddhatrends	22
 buddhishop.de	buddhishop.de	10
@@ -62780,7 +62780,7 @@ cardon.com.ar	cardon.com.ar	8
 cardonrehab.com	Cardon Rehab - Treatment Tables & Therapeutic Equipment	6
 cardopes.com	Tire Valve Caps, Keychain Accessories Free Shipping at Cardopes.com	6
 cardoso-furniture.com	Cardoso Furniture	22
-cardosystems.com	Cardo Systems	22
+cardosystems.com	Cardo Systems	9
 cardotaku.com	CARDOTAKU	22
 cardpeer.com	cardpeer.com	8
 cardrake.com	cardrake.com	6
@@ -108438,7 +108438,7 @@ libertypressprinting.myshopify.com	Liberty Press Printing	10
 libertyrider.myshopify.com	Liberty Rider	10
 libertysafe.com	Liberty Safe	22
 libertyshoesonline.com	Liberty Shoes	22
-libertystore.lk	LibertyStore.lk	9
+libertystore.lk	LibertyStore.lk	22
 libertysupply.com	libertysupply.com	14
 libertytabletop.com	Liberty Tabletop	24
 libida.myshopify.com	Libida	10
@@ -125497,7 +125497,7 @@ olson-group4479.myshopify.com	Olson Group	10
 olson-iron-works.myshopify.com	Olson Iron Works	10
 olson-kustom-works.myshopify.com	Olson Kustom Works	10
 oltursa.pe	oltursa.pe	15
-olukai.com	OluKai	9
+olukai.com	OluKai	24
 olx.in	olx.in	10
 olylifeglobal.com	OlyLife Global	6
 olympiapharmacy.com	Olympiapharmacy	4
@@ -129170,7 +129170,7 @@ peakbeer.myshopify.com	Peak Organic Brewing	10
 peakdesign.com	Peak Design	26
 peakfighting.myshopify.com	PFC Shop	10
 peakfitnesssupply.com	peakfitnesssupply.com	14
-peakflowfitness.com	Peak Flow Fitness	9
+peakflowfitness.com	Peak Flow Fitness	22
 peakinteractivewellness.myshopify.com	Peak Interactive Wellness	10
 peaklass.com	Peaklass Peak District Photography	6
 peaklevel.myshopify.com	Peaklevel	10
@@ -131982,7 +131982,7 @@ popfigures.com	Pop Figures Funko Pop Funko Funko	24
 popflexactive.com	popflexactive.com	14
 popilush.com	Popilush	22
 popitmania-shop.myshopify.com	PopItMania™	10
-popl.co	Popl	22
+popl.co	Popl	9
 poplidays.com	poplidays.com	10
 poplifeecua.com	Poplifeecua	4
 popmaison.com	Pop Maison	22
@@ -147180,7 +147180,7 @@ smile-better-look-better.myshopify.com	Medical Holidays Bulgaria	8
 smile-therapy.co.uk	Smile Therapy	22
 smile-together-corp.myshopify.com	Smile Together Corp.	10
 smile.io	smile.io	3
-smileadyus.com	smileadyus	22
+smileadyus.com	smileadyus	9
 smileat.com	Smileat	22
 smilebutiken.se	Smilebutiken	24
 smilee.pk	Smilee Thoughtful Gifts in Pakistan	6
@@ -170363,7 +170363,7 @@ writtlephotographic.co.uk	Writtle Photographic	6
 wrmrey-fb.myshopify.com	carole K. céramique	10
 wroblewski-wroclaw.com	wroblewski-wroclaw.com	14
 wroffy.com	Wroffy Technologies Pvt. Ltd. ®	6
-wrogn.com	Wrogn	9
+wrogn.com	Wrogn	22
 wrong-generation-limited.myshopify.com	Wrong Generation: Luxury Velvet Suits	10
 wrongwaytraffic.myshopify.com	The Quarantined	10
 wrxdaily.com	WRXDaily	22
@@ -170576,7 +170576,7 @@ x-large.myshopify.com	XLARGE	10
 x-one-studio.myshopify.com	X-ONE STUDIO	10
 x-over-0.myshopify.com	X Over 0	10
 x-plane.com	X-plane	4
-x-sense.com	X-Sense US	22
+x-sense.com	X-Sense US	9
 x-tyres.myshopify.com	X-Tyres	10
 x.com	X Developer Platform	32
 x062jy-1z.myshopify.com	Dead Pair SWAG	10
@@ -172622,7 +172622,7 @@ zolshippingsupplies.myshopify.com	ZYNPAK ONLINE	10
 zombait.myshopify.com	Zombait	10
 zombie-bike-ride.myshopify.com	Zombie Bike Ride	10
 zomboiddb.wiki	zomboiddb.wiki	5
-zomoky.shop	zomoky.shop	1
+zomoky.shop	zomoky.shop	14
 zona.ba	Zona	4
 zonabiker.com.co	ZONABIKER.COM.CO	22
 zonacerealista.com.br	Zona Cerealista Online	22
