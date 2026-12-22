@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,887 sites, generated 2026-12-22.
+# Every website Bowmark covers: 172,886 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -46332,7 +46332,7 @@ akariboy.com	Akariboy	4
 akariya2online.myshopify.com	灯屋2オンラインショップ	10
 akasavran.com	AKA SAVRAN	6
 akashasacred.com	Akasha Natural Cosmetics	6
-akashic.app	akashic.app	18
+akashic.app	akashic.app	19
 akaslompolosportshop.fi	Äkäslompolo SportShop	6
 akatorii-sakegin.myshopify.com	SAKE GIN 光武酒造場	10
 akaushigenetics.myshopify.com	Legendary Akaushi Wagyu	10
@@ -76035,6 +76035,7 @@ dustyarmadillo.myshopify.com	Dusty Armadillo	10
 dustybottomhats.myshopify.com	DustyBottomHats	10
 dustysonline.myshopify.com	dustysonline	10
 dusuniot.com	Dusuniot	4
+dutch-headshop.nl	dutch-headshop.nl	21
 dutch-warehouse.myshopify.com	Hunter & Nomad	10
 dutch.com	Dutch	9
 dutchartcenter.com	Dutch Art Center	6
@@ -84398,7 +84399,6 @@ foodbev.com	foodbev.com	10
 foodchainid.com	FoodChain ID	6
 foodconnection-shop.myshopify.com	Chefino	10
 foodeconcepts.com	Foodeconcepts	4
-foodeist.com	foodeist.com	8
 foodequipmentwarehouse.com.au	Food Equipment Warehouse	6
 foodest.myshopify.com	FOODEST	10
 foodfirst.org	Foodfirst	4
@@ -94928,7 +94928,7 @@ homesavers.ie	Homesavers	4
 homeschoolbooks.co.za	Homeschool Books	6
 homeschooling-today.myshopify.com	Homeschooling Today	10
 homeschooling.network	The Homeschooling Network	6
-homeschoolinthewoods.com	Home School in the Woods Publishing	22
+homeschoolinthewoods.com	Home School in the Woods Publishing	8
 homeschoolpreschool.net	Homeschool Preschool Shop	6
 homeschoolresourceco.com	Family Style Homeschooling	6
 homeschoolstory.myshopify.com	HomeschoolStory	10
@@ -95355,6 +95355,7 @@ hostiehats.co.uk	Hostie Hats	6
 hostileediting.com	Hostile Editing	6
 hosting-pilot.com	Hosting-pilot	4
 hostingmadd.com	Hostingmadd	4
+hostpawa.com	hostpawa.com	44
 hostpit.cl	Hostpit	4
 hostpms.com	hostpms.com	1
 hostwiz.ae	Hostwiz	4
@@ -98592,7 +98593,7 @@ intrack.io	intrack.io	22
 intraflorame.com	Intraflorame	6
 intrigue-jewelers-9601.myshopify.com	INTRIGUE JEWELERS	10
 intrinsictrading.com	Intrinsic Trading	22
-intro.co	Intro	5
+intro.co	Intro	2
 introaming.com	Introaming	6
 introlifestyleboutique.myshopify.com	Introlifestyleboutique	10
 intronspace.myshopify.com	イントロン・スペース株式会社	10
@@ -121218,7 +121219,6 @@ naspl.org	naspl.org	10
 nassauelectrical.com	nassauelectrical.com	14
 nassaunationalcable.com	NassauNationalCable	22
 nastars.com	Nastars	6
-nastimed.ro	nastimed.ro	1
 nastyboyrecords.myshopify.com	Nastyboy Records	10
 nastypig.com	Nasty Pig	24
 nat-nin.com	nat-nin.com	16
@@ -138082,7 +138082,7 @@ riflestorods.myshopify.com	Rifles to Rods	10
 rifo-lab.com	rifo-lab.com	16
 riforma.it	Riforma	4
 rift.co	rift.co	3
-riftgate.com	Riftgate	24
+riftgate.com	Riftgate	9
 riganauk.com	Rigana	6
 rigatonys.myshopify.com	RigaTony's Authentic Italian	10
 rigbys.com	Rigbys	6
@@ -141068,7 +141068,7 @@ samurai.md	Samurai	4
 samuraisciencenutritionquicklink.myshopify.com	Samurai Science Nutrition	10
 samuraiswordtokyo.com	Samuraiswordtokyo	4
 samwise.ro	samwise.ro	1
-samyakk.com	samyakk.com	11
+samyakk.com	samyakk.com	12
 samyaspa.myshopify.com	Samya Spa Shop	10
 san-antonio-express-news.myshopify.com	San Antonio Express-News	10
 san-antonio-printing-company.myshopify.com	Minuteman Press San Antonio TX Printing Company	10
@@ -143388,7 +143388,7 @@ sexshoptentaciones.com	sexshoptentaciones.com	8
 sexspielzeug.net	sexspielzeug.net	1
 sextileband.myshopify.com	SEXTILE	10
 sexton-products.myshopify.com	Sexton Products	10
-sextoy.com	SexToy.com	22
+sextoy.com	SexToy.com	9
 sextoysinbangkok.com	sextoysinbangkok	6
 sextoysinpune.com	Sex Toys in Pune	6
 sextoysshop.com	SexToysShop.com	22
@@ -168205,7 +168205,7 @@ welshdesignstudio.com	Welsh Design Studio	6
 welshhottubs.co.uk	Welsh Hot Tubs	6
 welshponyplaques.myshopify.com	Welsh Pony Plaques	10
 welshslatewaterfeatures.co.uk	Welsh Slate Water Features	6
-weltbild.ch	Weltbild.ch Bücher & Outlet	24
+weltbild.ch	Weltbild.ch Bücher & Outlet	11
 weltderbaeder.com	Welt der Bäder SL	22
 welterstorage.com	Welter Storage	6
 weltmutfuehrer-de.myshopify.com	Weltmutführerin	10
@@ -170782,7 +170782,6 @@ xlncperfumery.com	xlncperfumery.com	14
 xlrd.org	xlrd.org	4
 xmart.jo	Xmart	8
 xmasdirect.co.uk	Xmasdirect	4
-xmasterfitness.com	xmasterfitness.com	1
 xmgt.net	xmgt.net	6
 xmiles.co.uk	XMiles	22
 xmine23.com	XMine23.com	10

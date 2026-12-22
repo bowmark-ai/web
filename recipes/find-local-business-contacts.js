@@ -131,7 +131,8 @@ const sameName = (a, b) => {
   return s.every((w) => longer.has(w)) && (s.length === l.length || (s.length >= 2 && s.length / l.length >= 0.6));
 };
 // Same street address: house number (first of a range) and first street word, ignoring direction.
-const DIR = new Set(["n", "s", "e", "w", "north", "south", "east", "west"]);
+// Two-letter directions (Miami's "NE 2nd Ave", Seattle's "NE 45th St") are directions too, never the street.
+const DIR = { n: "n", s: "s", e: "e", w: "w", north: "n", south: "s", east: "e", west: "w", ne: "ne", nw: "nw", se: "se", sw: "sw", northeast: "ne", northwest: "nw", southeast: "se", southwest: "sw" };
 // A unit, suite or building number before the street is dropped; a direction is kept, and two
 // addresses differ when both name a direction and they disagree (100 E Randolph != 100 W Randolph).
 const PREFIX = new Set(["avenue", "ave", "st", "saint", "mount", "mt", "fort", "ft"]);
@@ -143,7 +144,7 @@ const addrParts = (a) => {
   const lo = parseInt(range[1], 10), hi = range[2] ? parseInt(range[2], 10) : lo;
   // "1425 1/4 W Jefferson": the fraction belongs to the house number, not the street.
   const rest = t.slice(i + 1 + (/^\d+\/\d+$/.test(t[i + 1] ?? "") ? 1 : 0));
-  const dir = DIR.has(rest[0]) ? rest[0][0] : "";
+  const dir = DIR[rest[0]] ?? "";
   const r = dir ? rest.slice(1) : rest;
   let street = (r[0] ?? "").replace(/^(\d+)(st|nd|rd|th)$/, "$1");
   if (PREFIX.has(street) && r[1]) street = `${street} ${r[1]}`;
@@ -162,7 +163,7 @@ const sql = (s) => String(s).replace(/'/g, "''");
 const parts = addrParts(address);
 const houseNumber = parts ? String(parts.lo) : "";
 const streetWord = (parts?.street.split(" ").pop() ?? "").toUpperCase();
-const zip = text(input.postalCode).slice(0, 5);
+const zip = String(input.postalCode ?? "").trim().slice(0, 5);
 
 const ENTITY_WORDS = /\b(llc|l\.l\.c|inc|incorporated|corp|corporation|company|co|ltd|lp|llp|pc|apc|pllc|plc|trust|holdings|group|partners|enterprises?|foundation|association|ventures|capital|industries|entertainment|studios|systems|technologies|brands|hospitality|restaurants?|church|ministries|clinic|dds|dmd|md)\b/i;
 const BUSINESS_WORDS = /\b(vending|services?|care|studio|shop|store|market|cafe|caf[eé]|restaurant|grill|kitchen|bar|center|centre|salon|spa|tackle|trees?|laundr\w*|home|homes|auto|repair|cleaning|construction|design|consulting|realty|properties|investments?|food|foods|bakery|deli|pizza|tacos?|thai|sushi|wellness|beauty|grocery|groceries|mart|supply|liquor|coffee|tea|nails?|barber\w*|express|international|global|solutions|management|productions?|media|music|art|arts|fitness|gym|transport\w*|trucking|logistics|the|and|of|&)\b/i;
@@ -570,6 +571,62 @@ if (isBoston && houseNumber && streetWord) {
     step("boston-licenses", "failed", String(e?.message ?? e).slice(0, 160));
   }
 } else step("boston-licenses", "skipped", isBoston ? "no house number in the address" : "not in Boston");
+
+// ---- Miami-Dade County: the local business tax receipt names the entity and the person in charge ----
+// Every business in the county (and each of its cities) holds a county Local Business Tax receipt.
+// OWNERNAME reads "<ENTITY> C/O <PERSON> <ROLE>" (e.g. "ONYX FAMILY LLC C/O YITSY JULIET ENDRES MARTINEZ MGR"):
+// the person is who the county has on file for that entity, so with a role and a name+address match
+// it is "medium". No phone in this source. A sole proprietor reads "<LAST> <FIRST> ..." with no C/O,
+// so its order is unknown and it stays out of `owner`.
+const MIAMI_DADE_TOWNS = /^(miami|miami beach|hialeah|hialeah gardens|homestead|florida city|doral|coral gables|north miami|north miami beach|miami lakes|miami gardens|miami springs|miami shores|cutler bay|palmetto bay|pinecrest|south miami|west miami|key biscayne|sweetwater|surfside|aventura|sunny isles beach|bal harbour|bay harbor islands|golden beach|north bay village|opa-locka|opa locka|medley|virginia gardens|el portal|biscayne park|kendall|westchester|brickell|coconut grove|little havana|wynwood|little river|edgewater)$/;
+const isMiamiDade = state === "FL" && (MIAMI_DADE_TOWNS.test(town) || /^33(01[0-8]|03[0-5]|039|05[4-6]|1\d\d)$/.test(zip));
+const COUNTY_ROLES = { MGR: "Manager", MNG: "Manager", MGRM: "Managing member", MGMB: "Managing member", AMBR: "Managing member", MBR: "Member", MEM: "Member", PRES: "President", P: "President", VP: "Vice president", CEO: "Chief executive", OWNER: "Owner", OWN: "Owner", DIR: "Director", SEC: "Secretary", TREAS: "Treasurer", AUTH: "Authorized person", AP: "Authorized person" };
+// "TOSSITUP INC C/O JEFFREY S FORT JR PRES" -> { entity: "TOSSITUP INC", person: "Jeffrey S Fort Jr", title: "President" }
+const countyOwner = (raw) => {
+  const [entity, careOf] = String(raw ?? "").replace(/\s+/g, " ").trim().split(/\s+C\/O\s+/i);
+  if (!careOf) return { entity: text(entity), person: "", title: "" };
+  const w = careOf.split(" ");
+  const role = COUNTY_ROLES[w[w.length - 1].replace(/[.,]/g, "").toUpperCase()];
+  const name = (role ? w.slice(0, -1) : w).join(" ").replace(/[.,]/g, "").replace(/^(attn|attention)\s+/i, "");
+  // An office, a filing agent or a professional suffix is not the person who runs the business.
+  if (/\b(dept|department|accounting|tax|network|agents?|services?|registered|esq|cpa|ra|trustee|pa|p a|office)\b/i.test(name)) return { entity: text(entity), person: "", title: "", careOf };
+  const cased = name.toLowerCase().replace(/(^|[\s'-])([a-z])/g, (_, a, b) => a + b.toUpperCase());
+  return { entity: text(entity), person: personShape(cased) ? cased : "", title: role ?? "", careOf };
+};
+if (isMiamiDade && houseNumber) {
+  try {
+    // House number, then the street's first word at a word start ("8222 NE 2nd Ave" -> "8222 % 2%"); the
+    // exact street (2ND, not 22ND) is settled by sameAddress on the rows that come back.
+    const streetTok = String(parts?.street ?? "").split(" ")[0].toUpperCase();
+    const where = `BUSADDR LIKE '${sql(houseNumber)} %${streetTok ? ` ${sql(streetTok)}%` : ""}'${zip ? ` AND ZIPCODE LIKE '${sql(zip)}%'` : ""} AND ACCSTATUS = 'Active'`;
+    const q = new URLSearchParams({ where, outFields: "BUSNAME,OWNERNAME,BUSADDR,BUSCITY,ZIPCODE,ACCOUNTNO,NEWBUS,BUSSDATE,OCCDESC", returnGeometry: "false", resultRecordCount: "100", f: "json" });
+    const page = await readPage(`https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/Local_Business_Tax_Feature_Layer_View/FeatureServer/0/query?${q}`);
+    const body = JSON.parse(String(page?.content ?? "").replace(/^```\w*\n?|```\s*$/g, "").trim());
+    if (body?.error || !Array.isArray(body?.features)) throw new Error(`source did not return features${body?.error?.message ? `: ${body.error.message}` : ""}`);
+    const rows = body.features.map((f) => f.attributes ?? {}).filter((r) => sameAddress(r.BUSADDR, address));
+    const capped = body.exceededTransferLimit ? " (the county returned only its first 100 matches; add a ZIP to narrow it)" : "";
+    const mine = rows.filter((r) => [r.BUSNAME, countyOwner(r.OWNERNAME).entity].some((n) => n && sameName(n, company)));
+    if (!mine.length) step("miami-dade-tax-receipt", "no-match", `${rows.length} county business tax receipts at the address, none under this name${capped}`);
+    else {
+      // The newest receipt first: a business re-registered at the same address keeps the old account too.
+      const r = [...mine].sort((a, b) => (b.BUSSDATE ?? 0) - (a.BUSSDATE ?? 0))[0];
+      const o = countyOwner(r.OWNERNAME);
+      const src = `Miami-Dade County local business tax receipt, account ${r.ACCOUNTNO}`;
+      step("miami-dade-tax-receipt", "ok", `account ${r.ACCOUNTNO}: entity ${o.entity || "not stated"}, in care of ${o.person || o.careOf || "nobody named"}`);
+      if (o.entity && !sameName(o.entity, r.BUSNAME ?? "")) addEntityEdge({ dba: r.BUSNAME, legalName: o.entity, source: src });
+      if (o.entity && !personShape(o.entity) && !sameName(o.entity, company)) others.push({ kind: "entity", name: o.entity, title: "Receipt holder", source: src });
+      if (o.person) {
+        const cand = { name: o.person, title: o.title || "Person in care of the receipt", confidence: o.title ? "medium" : "low", contactType: "personal", source: src, flags: [...(o.title ? [] : ["role-unclear"]), ...(mine.length > 1 ? ["several-receipts"] : [])] };
+        if (!owner || (owner.confidence === "low" && cand.confidence !== "low")) {
+          if (owner) others.push({ kind: "owner", ...owner });
+          owner = cand;
+        } else others.push({ kind: "owner", ...cand });
+      }
+    }
+  } catch (e) {
+    step("miami-dade-tax-receipt", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else step("miami-dade-tax-receipt", "skipped", isMiamiDade ? "no house number in the address" : "not in Miami-Dade County");
 
 // ---- Washington: the Secretary of State's filing for the license's UBI names the governors ----
 // The city license carries the entity's UBI, so the filing is matched exactly, never by name. A
