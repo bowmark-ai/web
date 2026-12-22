@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,882 sites, generated 2026-12-22.
+# Every website Bowmark covers: 172,881 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -90718,7 +90718,7 @@ grosirmobil.id	Grosirmobil	4
 gross-mccleaf.myshopify.com	Gross McCleaf Gallery	10
 grossiste-de-france-distribution.com	Grossiste-de-france-distribution	4
 grossiste-de-france.fr	Grossiste-de-france	4
-grossiste-maquillage-yes-love.com	KCOSMETIQUE	22
+grossiste-maquillage-yes-love.com	KCOSMETIQUE	8
 grosslighting.com	grosslighting.com	14
 grossmann-audio.de	Grossmann Audio	6
 grossostore.eu	Grosso Store	6
@@ -139234,7 +139234,6 @@ roseferguson.myshopify.com	ROSE FERGUSON	10
 rosefieldwatches.com	Rosefield Women's Watches & Jewelry Official	22
 rosegold-boutique.myshopify.com	Rosegold	10
 rosehaven-yarn-shop.myshopify.com	Rosehaven Yarn Shop	10
-rosehome.ro	rosehome.ro	1
 rosekeepsakes.com	Rose Keepsakes	6
 roselandfurniture.com	Roseland Furniture	8
 rosellejewelry.com	Roselle Jewelry	24

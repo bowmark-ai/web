@@ -31,7 +31,7 @@
 // name and its street address and names the person's role; otherwise "low" with a flag.
 // Flags name the trap a value might be: "previous-tenant" (same address, other name),
 // "same-name-elsewhere" (same name, other address), "shared-phone" (a chain's head-office line),
-// "several-owners", "not-yet-issued".
+// "several-owners", "not-yet-issued", "franchisor-entity" (the brand's own company, not this storefront's operator).
 
 const text = (v) => (typeof v === "string" ? v.trim() : "");
 const company = text(input.company);
@@ -1156,6 +1156,28 @@ if (owner) {
   }
 }
 
+// ---- franchise graph: the brand's franchisor is not the local operator -------------------------
+// Offline, from names already read. A registry entity whose name carries a franchisor marker
+// (franchise/franchising/franchisor, IP or licensing holdings, worldwide, international) AND shares
+// a word with the business's brand is the BRAND's company, not whoever runs this storefront; naming
+// its officer as the owner is a wrong-owner result. It is kept in `others` as role "franchisor"
+// and the owner is refused. A person or entity with no marker is left alone ("operator" unproven,
+// so nothing is claimed either way).
+let franchiseGraph = null;
+if (owner) {
+  const MARK = /\b(franchis(e|es|ing|or|ors)|ip holdings?|licensing|worldwide|international|intl|corporate|global)\b/i;
+  const words = (n) => String(n ?? "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w.length > 2 && !ENTITY_WORDS.test(w) && !/^(the|and|restaurant|restaurants|grill|cafe|bar)$/.test(w));
+  const brandWords = new Set(words(company));
+  const entityName = [owner.entityName, owner.entity, owner.source].map((x) => String(x ?? "")).find((x) => MARK.test(x) && words(x).some((w) => brandWords.has(w)));
+  const nameHit = MARK.test(String(owner.name ?? "")) && words(owner.name).some((w) => brandWords.has(w));
+  if (entityName || nameHit) {
+    franchiseGraph = { brand: company, role: "franchisor", evidence: entityName ?? owner.name };
+    others.push({ kind: "owner", ...owner, flags: [...new Set([...(owner.flags ?? []), "franchisor-entity"])] });
+    step("franchise-graph", "ambiguous", `the entity "${(entityName ?? owner.name).slice(0, 80)}" is the brand's franchisor, not this location's operator; refusing it as owner`);
+    owner = null;
+  }
+}
+
 // ---- phone revalidation: what the number itself, and where it came from, say ------------------
 // Offline checks only (no lookup is made, nothing is spent). A carrier line-type, an "is it still in
 // service" ping and a recycled-number check need a paid lookup this recipe does not make, so those
@@ -1229,4 +1251,4 @@ const budget = {
   stopReason: ledger.stopReason ?? (owner && phone ? "answered: owner and phone found" : "all routes for this place tried"),
   ledger: ledger.calls,
 };
-return { company, address, state, owner, phone, email, entityEdges, others, trace, budget, ...(manualNextStep ? { manualNextStep } : {}) };
+return { company, address, state, owner, phone, email, entityEdges, others, trace, budget, ...(franchiseGraph ? { franchiseGraph } : {}), ...(manualNextStep ? { manualNextStep } : {}) };
