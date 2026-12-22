@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: ea1c1cdb1c93db5c0007ae478168e64adf643c02d912b4c18bcf9c8828bf60be
-# 104 capabilities, 1239 providers, 7769 typed functions, 20 refused.
+# Manifest version: aa76d09117773882c0f266d4da8c9af44208c477fa3ea65da9f35a5e4adb0aa4
+# 104 capabilities, 1240 providers, 7771 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -48579,6 +48579,20 @@ Prv_gmail_GmailThreadMessage_Out = TypedDict(
     },
 )
 
+class Prv_gmail_com_GmailProductArgs_In(TypedDict):
+    lang: NotRequired[str]
+
+class Prv_gmail_com_GmailProductPage_Out(TypedDict):
+    url: str
+    title: str
+    headline: str
+    description: str | None
+    sections: list[Prv_gmail_com_GmailProductSection_Out]
+
+class Prv_gmail_com_GmailProductSection_Out(TypedDict):
+    heading: str
+    items: list[str]
+
 class Prv_gobrightwing_SearchJobsArgs_In(TypedDict):
     keyword: NotRequired[str]
     location: NotRequired[str]
@@ -89953,6 +89967,12 @@ class Prv_resy_ResyUpcomingBooking_Out(TypedDict):
     day: str | None
     time: str | None
     partySize: float | None
+
+class Prv_resy_login_return_Out(TypedDict):
+    connection: str
+    account: str
+    expiresAt: str
+    warnings: NotRequired[list[str]]
 
 class Prv_retailmenot_RetailmenotSearchStoresArgs_In(TypedDict):
     query: str
@@ -147564,6 +147584,16 @@ class Prv_gmail(Protocol):
     async def getThread(self, args: Prv_gmail_GmailGetThreadArgs_In, opts: ConnectionOption | None = None, /) -> Prv_gmail_GmailThread_Out:
         """Reads one Gmail thread in full by its id."""
 
+class Prv_gmail_com(Protocol):
+    """gmail.com's public Gmail product page on Google Workspace: headline, description and
+    feature sections. Not a mailbox (that is providers.gmail on mail.google.com).
+    """
+
+    async def getGmailProductPage(self, args: Prv_gmail_com_GmailProductArgs_In | None = None, /) -> Prv_gmail_com_GmailProductPage_Out:
+        """Reads the public Gmail product page (workspace.google.com/products/gmail): headline,
+        description and its feature sections with item titles. Optional { lang }.
+        """
+
 class Prv_gobrightwing(Protocol):
     """Search Brightwing's job listings by keyword, location and work type, with live pay
     ranges.
@@ -167849,6 +167879,20 @@ class Prv_resy(Protocol):
         upcoming.
         """
 
+    async def login(self, creds: LoginInput, /) -> Prv_resy_login_return_Out:
+        """Signs in with the given credentials and saves a NEW connection — every call creates one,
+        never replacing an existing login, unless `connection` names an existing id to sign back
+        in to (its cookies replaced, its id and settings kept, a logged-out one revived). The
+        returned `connection` is usable on the very next call in the same script or session.
+        `warnings` names the account's other connections to this site. `username`, `password`,
+        `totpCode` and `totpSeed` are plain values here; a caller on the run/session script
+        surface instead passes each as a `bowmark.secret()` reference. Pass the returned
+        `connection` id as `{ connection }` on a later signed-in call to act as this account.
+        Optionally set `keepAlive: { everyHours }` (or `false` to turn it off) and/or
+        `expiresAt` (an ISO date/datetime, a hard ceiling); both default to a 12-hour keep-alive
+        and can be changed later with `bm.connections.update(id, …)`.
+        """
+
 class Prv_retailmenot(Protocol):
     """RetailMeNot coupons: find a store by name, then read its promo codes, sales and
     cash-back offers with the code text, discount, type and how many people are interested.
@@ -184146,6 +184190,7 @@ class BowmarkProviders(Protocol):
     glofox: Prv_glofox
     glossgenius: Prv_glossgenius
     gmail: Prv_gmail
+    gmail_com: Prv_gmail_com
     gobrightwing: Prv_gobrightwing
     gofundme: Prv_gofundme
     goldin: Prv_goldin

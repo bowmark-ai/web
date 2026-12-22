@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,864 sites, generated 2026-12-22.
+# Every website Bowmark covers: 172,865 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -79115,7 +79115,7 @@ entegracoachstore.myshopify.com	Entegra Coach Store	10
 entegrohealth.myshopify.com	Entegro Health	10
 enteknoloji.com.tr	Enteknoloji	22
 enterfoods.ca	Enter Foods	6
-enterno.io	enterno.io	49
+enterno.io	enterno.io	57
 enterplay-store.myshopify.com	Pack Breakers	10
 enterprises.net	JLC Enterprises.net	10
 enterpriseworksswindon.co.uk	EWS	6
@@ -88874,6 +88874,7 @@ gma-wabiwhiffs.myshopify.com	Wabi Whiffs	10
 gma-wildgrain.myshopify.com	Wildgrain	10
 gma-zadro.myshopify.com	ZADRO	10
 gmadeals.com	GMA Deals & Steals	22
+gmail.com	Gmail (gmail.com)	1
 gmass.co	gmass.co	99
 gmb.net	GMB North America, Inc.	6
 gmcardsandtoys.com	GM Cards & Toys	22

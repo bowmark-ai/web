@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: ea1c1cdb1c93db5c0007ae478168e64adf643c02d912b4c18bcf9c8828bf60be
-// 104 capabilities, 1239 providers, 7797 typed functions, 20 refused.
+// Manifest version: aa76d09117773882c0f266d4da8c9af44208c477fa3ea65da9f35a5e4adb0aa4
+// 104 capabilities, 1240 providers, 7799 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,849 sites under bowmark.sites, 471,915 functions, sharing 6,809 interface(s).
 //
@@ -73817,6 +73817,38 @@ interface GmailThread {
   }
 }
 
+declare namespace BowmarkProvider_gmail_com {
+  // ── Gmail (gmail.com) — the unit's own declarations, verbatim ──
+interface GmailProductArgs {
+  lang?: string; // Language code, default "en".
+}
+
+interface GmailProductSection {
+  heading: string;
+  items: string[]; // Feature titles under the heading.
+}
+
+interface GmailProductPage {
+  url: string;
+  title: string;
+  headline: string;
+  description: string | null;
+  sections: GmailProductSection[];
+}
+
+  /**
+   * gmail.com's public Gmail product page on Google Workspace: headline, description and feature
+   * sections. Not a mailbox (that is providers.gmail on mail.google.com).
+   */
+  interface Unit {
+    /**
+     * Reads the public Gmail product page (workspace.google.com/products/gmail): headline,
+     * description and its feature sections with item titles. Optional { lang }.
+     */
+    getGmailProductPage(args?: GmailProductArgs): Promise<GmailProductPage>;
+  }
+}
+
 declare namespace BowmarkProvider_gobrightwing {
   // ── Brightwing — the unit's own declarations, verbatim ──
 interface JobListing {
@@ -135975,6 +136007,21 @@ interface ResyUpcomingBooking {
      * session (confirmBooking, or startSignIn + confirmSignIn). `[]` means nothing upcoming.
      */
     listBookings(): Promise<ResyUpcomingBooking[]>;
+
+    /**
+     * Signs in with the given credentials and saves a NEW connection — every call creates one,
+     * never replacing an existing login, unless `connection` names an existing id to sign back in
+     * to (its cookies replaced, its id and settings kept, a logged-out one revived). The returned
+     * `connection` is usable on the very next call in the same script or session. `warnings` names
+     * the account's other connections to this site. `username`, `password`, `totpCode` and
+     * `totpSeed` are plain values here; a caller on the run/session script surface instead passes
+     * each as a `bowmark.secret()` reference. Pass the returned `connection` id as `{ connection
+     * }` on a later signed-in call to act as this account. Optionally set `keepAlive: { everyHours
+     * }` (or `false` to turn it off) and/or `expiresAt` (an ISO date/datetime, a hard ceiling);
+     * both default to a 12-hour keep-alive and can be changed later with
+     * `bm.connections.update(id, …)`.
+     */
+    login(creds: LoginInput): Promise<{ connection: string; account: string; expiresAt: string; warnings?: string[] }>;
   }
 }
 
@@ -1191886,6 +1191933,7 @@ interface BowmarkProviders {
   glofox: BowmarkProvider_glofox.Unit;
   glossgenius: BowmarkProvider_glossgenius.Unit;
   gmail: BowmarkProvider_gmail.Unit;
+  gmail_com: BowmarkProvider_gmail_com.Unit;
   gobrightwing: BowmarkProvider_gobrightwing.Unit;
   gofundme: BowmarkProvider_gofundme.Unit;
   goldin: BowmarkProvider_goldin.Unit;

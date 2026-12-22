@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: ea1c1cdb1c93db5c0007ae478168e64adf643c02d912b4c18bcf9c8828bf60be
-// 7769 checked, 20 unchecked.
+// Manifest version: aa76d09117773882c0f266d4da8c9af44208c477fa3ea65da9f35a5e4adb0aa4
+// 7771 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "ea1c1cdb1c93db5c0007ae478168e64adf643c02d912b4c18bcf9c8828bf60be",
+  "version": "aa76d09117773882c0f266d4da8c9af44208c477fa3ea65da9f35a5e4adb0aa4",
   "units": {
     "address_validation": {
       "defs": {
@@ -103934,6 +103934,37 @@ export const VALIDATORS: ValidatorTable = {
         "getThread": "27a20c9729adf52d"
       }
     },
+    "providers.gmail_com": {
+      "defs": {
+        "GmailProductArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "lang",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getGmailProductPage": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GmailProductArgs"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "getGmailProductPage": "7d6141c0c630b921"
+      }
+    },
     "providers.gobrightwing": {
       "defs": {
         "GetJobDetailsArgs": {
@@ -198286,7 +198317,85 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
-        "listBookings": []
+        "listBookings": [],
+        "login": [
+          {
+            "name": "creds",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "username",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "password",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "totpCode",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "totpSeed",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "keepAlive",
+                  "optional": true,
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "object",
+                        "props": [
+                          {
+                            "name": "everyHours",
+                            "schema": {
+                              "k": "number"
+                            },
+                            "optional": false
+                          }
+                        ]
+                      },
+                      {
+                        "k": "literal",
+                        "v": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "expiresAt",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
       },
       "digests": {
         "search": "f56c8a8251690a19",
@@ -198296,7 +198405,8 @@ export const VALIDATORS: ValidatorTable = {
         "cancelBooking": "21e4d1963920488a",
         "startSignIn": "eb9f63b9478049e2",
         "confirmSignIn": "316baa4ae6aa4bc0",
-        "listBookings": "9ffca301c3a5b208"
+        "listBookings": "9ffca301c3a5b208",
+        "login": "4bb94e6b469e1718"
       }
     },
     "providers.retailmenot": {
