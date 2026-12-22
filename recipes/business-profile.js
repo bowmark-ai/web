@@ -188,8 +188,18 @@ async function readReviews(name, domain, address) {
     }
   };
   const key = revStreet(address);
-  const pickOne = (site, list, addrOf) => {
-    const same = list.filter((p) => revSame(p.name, name));
+  const hostOf = (u) => String(u ?? "").toLowerCase().replace(/^(https?:)?\/\//, "").replace(/^www\./, "").replace(/[/?#:].*$/, "");
+  const pickOne = (site, list, addrOf, siteOf) => {
+    let same = list.filter((p) => revSame(p.name, name));
+    // No street given: a listing whose own website is the asked domain beats a same-named branch elsewhere.
+    if (!key && domain && siteOf) {
+      const d = String(domain).toLowerCase();
+      const mine = same.filter((p) => {
+        const h = hostOf(siteOf(p));
+        return h && (h === d || h.endsWith(`.${d}`));
+      });
+      if (mine.length) same = mine;
+    }
     if (key) {
       const hit = same.find((p) => revStreet(addrOf(p)) === key);
       if (!hit && same.length) warnings.push(`${site} lists ${name}, but none at ${address}; left out.`);
@@ -202,7 +212,7 @@ async function readReviews(name, domain, address) {
   if (name) {
     try {
       const places = await bowmark.providers.google_maps.searchPlaces({ query: [name, address].filter(Boolean).join(" ") });
-      const place = pickOne("Google Maps", Array.isArray(places) ? places : [], (p) => p.streetAddress ?? p.address ?? null);
+      const place = pickOne("Google Maps", Array.isArray(places) ? places : [], (p) => p.streetAddress ?? p.address ?? null, (p) => p.website);
       if (place) {
         const row = {
           site: "google",

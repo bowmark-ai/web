@@ -95,9 +95,18 @@ const streetKey = (s) => {
 };
 // Picks the asked business out of a site's results: by street when the address has one,
 // else the first same-named result, flagged when it is one of several branches.
-const pickBranch = (site, list, addrOf) => {
-  const same = list.filter((p) => sameName(p.name, company));
+const hostOf = (u) => String(u ?? "").toLowerCase().replace(/^(https?:)?\/\//, "").replace(/^www\./, "").replace(/[/?#:].*$/, "");
+const pickBranch = (site, list, addrOf, siteOf) => {
+  let same = list.filter((p) => sameName(p.name, company));
   const key = streetKey(address);
+  // No street given: a listing whose own website is the asked domain beats a same-named branch elsewhere.
+  if (!key && domain && siteOf) {
+    const mine = same.filter((p) => {
+      const h = hostOf(siteOf(p));
+      return h && (h === domain || h.endsWith(`.${domain}`));
+    });
+    if (mine.length) same = mine;
+  }
   if (key) {
     const hit = same.find((p) => streetKey(addrOf(p)) === key);
     if (!hit && same.length) warnings.push(`${site} lists ${company}, but none at ${address}; left out.`);
@@ -140,7 +149,7 @@ if (sites.includes("google")) {
     try {
       const places = await bowmark.providers.google_maps.searchPlaces({ query: [company, address].filter(Boolean).join(" ") });
       const list = Array.isArray(places) ? places : [];
-      const place = pickBranch("Google Maps", list, (p) => p.streetAddress ?? p.address ?? null);
+      const place = pickBranch("Google Maps", list, (p) => p.streetAddress ?? p.address ?? null, (p) => p.website);
       if (!place) {
         missing.push("google");
         if (list[0] && !list.some((p) => sameName(p.name, company))) {

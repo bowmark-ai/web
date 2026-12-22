@@ -626,6 +626,44 @@ if (isBoston && houseNumber && streetWord) {
   }
 } else step("boston-licenses", "skipped", isBoston ? "no house number in the address" : "not in Boston");
 
+// ---- San Francisco: the Treasurer's registered business locations name the owner of record ---------
+// data.sf.gov g8m3-pdis: `ownership_name` is who holds the registration (an entity, or a sole
+// proprietor filed surname first: "Chow Edward V"), `dba_name` the trade name. No phone. A location
+// with an end date is closed, so it only reaches "low" (it may be the last tenant's).
+const isSanFrancisco = state === "CA" && town === "san francisco";
+if (isSanFrancisco && houseNumber) {
+  try {
+    const where = `upper(full_business_address) like '${sql(houseNumber)} %${sql(streetWord)}%'`;
+    const rows = sodaRows(await readPage(`https://data.sf.gov/resource/g8m3-pdis.json?$select=ownership_name,dba_name,full_business_address,business_zip,certificate_number,dba_start_date,dba_end_date,location_end_date&$where=${encodeURIComponent(where)}&$order=dba_start_date DESC&$limit=100`));
+    const atAddress = rows.filter((r) => sameAddress(String(r.full_business_address ?? ""), address));
+    const mine = atAddress.filter((r) => sameName(r.dba_name ?? "", company) || sameName(r.ownership_name ?? "", company));
+    if (!mine.length) step("sf-registered-business", "no-match", `${atAddress.length} registered businesses at the address, none under this name`);
+    else {
+      const closedRow = (x) => !!(x.dba_end_date || x.location_end_date);
+      const r = [...mine].sort((a, b) => Number(closedRow(a)) - Number(closedRow(b)) || String(b.dba_start_date ?? "").localeCompare(String(a.dba_start_date ?? "")))[0];
+      const closed = closedRow(r);
+      const holder = String(r.ownership_name ?? "").trim();
+      const src = `City of San Francisco registered business certificate ${r.certificate_number}`;
+      step("sf-registered-business", "ok", `certificate ${r.certificate_number} (${closed ? "closed" : "open"}): owner ${holder || "not stated"}, started ${String(r.dba_start_date ?? "").slice(0, 10)}`);
+      const entity = ENTITY_WORDS.test(holder) || /\b(dba|group|holdings|apts?)\b/i.test(holder);
+      if (holder && !sameName(holder, company)) {
+        if (!entity && personShape(holder)) {
+          const cand = { name: holder, title: "Owner on the business registration (filed surname first)", confidence: closed ? "low" : "medium", contactType: "personal", source: src, flags: closed ? ["registration-closed"] : [] };
+          if (!owner || (owner.confidence === "low" && cand.confidence !== "low")) {
+            if (owner) others.push({ kind: "owner", ...owner });
+            owner = cand;
+          } else others.push({ kind: "owner", ...cand });
+        } else {
+          others.push({ kind: "entity", name: holder, title: "Owner on the business registration", source: src });
+          addEntityEdge({ dba: r.dba_name, legalName: holder, source: src });
+        }
+      }
+    }
+  } catch (e) {
+    step("sf-registered-business", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else step("sf-registered-business", "skipped", isSanFrancisco ? "no house number in the address" : "not in San Francisco");
+
 // ---- Miami-Dade County: the local business tax receipt names the entity and the person in charge ----
 // Every business in the county (and each of its cities) holds a county Local Business Tax receipt.
 // OWNERNAME reads "<ENTITY> C/O <PERSON> <ROLE>" (e.g. "ONYX FAMILY LLC C/O YITSY JULIET ENDRES MARTINEZ MGR"):
