@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,884 sites, generated 2026-12-22.
+# Every website Bowmark covers: 172,885 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -55188,7 +55188,7 @@ beequeen.gr	Αρχική	6
 beer-bbq-merch-store.myshopify.com	Beer & BBQ Merch Store	10
 beer-gear.com	Beer-gear	4
 beer-kits.co.uk	Beer Kits UK	6
-beercartel.com.au	Beer Cartel	22
+beercartel.com.au	Beer Cartel	9
 beerenberg.com.au	Beerenberg Farm	22
 beerfridge.co.uk	beerfridge.co.uk	10
 beerguide.ca	beerguide.ca	8
@@ -59992,7 +59992,7 @@ brisforlag.no	Brisforlag	4
 briskheat.com	BriskHeat Corporation	24
 brissendenvineyard.myshopify.com	Brissenden Vineyard Shop	10
 brissonte.myshopify.com	Brissonté Gifts & Home Decor	10
-bristlebay.com	Bristlebay	22
+bristlebay.com	Bristlebay	9
 bristlebio.myshopify.com	Bristle	10
 bristleup.com.au	Bristle Up Hunting Supplies	6
 bristm.com	Bristm LLP	22
@@ -60173,7 +60173,7 @@ brookfield-poultry.myshopify.com	Brookfield Poultry	8
 brookfieldhouse.com.au	Brookfield House	6
 brookfieldzoostore.myshopify.com	Brookfield Zoo	10
 brookhavencommerce.myshopify.com	Brookhaven Chamber of Commerce	10
-brooklinen.com	Brooklinen	35
+brooklinen.com	Brooklinen	26
 brooklinhomehardware.ca	Brooklin Home Hardware	6
 brooklyn-animal-action.myshopify.com	Brooklyn Animal Action	10
 brooklyn-delhi.myshopify.com	Brooklyn Delhi	10
@@ -74644,7 +74644,7 @@ dominicqwek.myshopify.com	Dom Qwek | Store	10
 dominicsmithelectrical.com	Dominic Smith Electrical	6
 dominikahome.com	Dominika HOME	6
 dominikambroiseart.myshopify.com	dominikambroiseart	10
-dominikq.com	Dominikq	22
+dominikq.com	Dominikq	9
 dominileather.com	Dominileather	4
 dominion-distribution.myshopify.com	Dominion Distribution	10
 dominiquemoaldesign.com	Dominique Moal Design	6
@@ -108459,6 +108459,7 @@ libraltraders.com	Libral Traders	22
 libraria-artlibris.ro	libraria-artlibris.ro	1
 libraria-digitala.myshopify.com	Libraria digitala	10
 librarialuiandrei.de	Librăria lui Andrei	8
+librariaortodoxia.ro	librariaortodoxia.ro	1
 library-of-congress-shop.myshopify.com	Library of Congress Store	10
 librarycompany.org	Librarycompany	4
 libraryofalexandria.com	The Library of Alexandria	34

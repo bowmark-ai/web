@@ -536,6 +536,41 @@ if (isNola && houseNumber) {
   }
 } else step("nola-licenses", "skipped", isNola ? "no house number in the address" : "not in New Orleans");
 
+// ---- Boston: the Licensing Board's alcohol licenses name the licensee, a manager and a phone ----
+// data.boston.gov "Section 12 Licenses (Alcohol)": `applicant` is the licensee (usually the entity),
+// `manager` the person the board has on file to run the premises, `day_phone` a number the owner gave
+// the board. A named manager is "medium": the board records who runs the bar, not who owns it.
+const isBoston = state === "MA" && /^(boston|east boston|dorchester|roxbury|south boston|charlestown|jamaica plain|brighton|allston|hyde park|roslindale|west roxbury|mattapan)$/.test(town);
+if (isBoston && houseNumber && streetWord) {
+  try {
+    const q = `SELECT business_name,dba_name,applicant,manager,day_phone,address,zip,status,license_num,expires FROM "aab353c1-c797-4053-a3fc-e893f5ccf547" WHERE address ILIKE '%${sql(streetWord)}%' AND status = 'Active' LIMIT 200`;
+    const page = await readPage(`https://data.boston.gov/api/3/action/datastore_search_sql?sql=${encodeURIComponent(q)}`);
+    const body = JSON.parse(String(page?.content ?? "").replace(/^```\w*\n?|```\s*$/g, "").trim());
+    if (!body?.success || !Array.isArray(body?.result?.records)) throw new Error("source did not return records");
+    const rows = body.result.records;
+    const atAddress = rows.filter((r) => sameAddress(r.address, address) && (!zip || String(r.zip ?? "").slice(0, 5) === zip));
+    const mine = atAddress.filter((r) => [r.business_name, r.dba_name, r.applicant].some((n) => n && sameName(String(n), company)));
+    if (!mine.length) step("boston-licenses", "no-match", `${atAddress.length} alcohol licenses at the address, none under this name`);
+    else {
+      const r = mine[0];
+      const src = `City of Boston Licensing Board alcohol license ${r.license_num}`;
+      const manager = String(r.manager ?? "").trim();
+      const licensee = String(r.applicant ?? "").trim();
+      step("boston-licenses", "ok", `license ${r.license_num}: licensee ${licensee || "not stated"}, manager ${manager || "not stated"}`);
+      if (manager && personShape(manager)) {
+        owner = { name: manager, title: "Manager on the alcohol license", confidence: "medium", contactType: "personal", source: src, flags: [] };
+      }
+      if (licensee && !sameName(licensee, company)) {
+        if (personShape(licensee) && !owner) owner = { name: licensee, title: "Licensee", confidence: "medium", contactType: "personal", source: src, flags: [] };
+        else others.push({ kind: "entity", name: licensee, title: "Licensee", source: src });
+      }
+      if (validPhone(r.day_phone)) pickPhone({ number: phoneDigits(r.day_phone), confidence: "high", contactType: "business", source: src, flags: [] });
+    }
+  } catch (e) {
+    step("boston-licenses", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else step("boston-licenses", "skipped", isBoston ? "no house number in the address" : "not in Boston");
+
 // ---- Washington: the Secretary of State's filing for the license's UBI names the governors ----
 // The city license carries the entity's UBI, so the filing is matched exactly, never by name. A
 // governor is a control role on that exact entity: "medium". A brand-new LLC often has no governor
