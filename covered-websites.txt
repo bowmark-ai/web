@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,884 sites, generated 2026-12-22.
+# Every website Bowmark covers: 172,883 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -54799,7 +54799,7 @@ beastxcreations.myshopify.com	Beast X Creations	10
 beastylenyc.myshopify.com	Beastyle	10
 beat-goes-on.myshopify.com	Beat Goes On	10
 beat-merch.myshopify.com	BEAT	10
-beatandraise.com	beatandraise.com	29
+beatandraise.com	beatandraise.com	31
 beatapi.io	beatapi.io	7
 beatbot.com	Beatbot	22
 beatbot.tech	beatbot.tech	14
@@ -56854,7 +56854,7 @@ biocyte.com	Biocyte	22
 biodance.com	Biodance Unmask Your Own Glow	22
 bioderma.es	bioderma.es	25
 bioderma.fr	bioderma.fr	28
-bioderma.mx	bioderma.mx	26
+bioderma.mx	bioderma.mx	28
 bioderma.us	bioderma.us	25
 biodermix.com	Biodermix	22
 biodylinjection.com	biodylinjection.com	6
@@ -57158,6 +57158,7 @@ biyadina.com	Biyadina	6
 biza-cocktails.myshopify.com	Biza Cocktails	10
 bizability.org	Biz Ability	6
 bizakandco.com	Bizak & Co.	22
+bizapedia.com	Bizapedia — US business entity records	1
 bizautom.com	BizAutom	6
 bizchair.com	BizChair	22
 bizcochodeyogurshop.com	Bizcocho de Yogur	9
@@ -60997,7 +60998,7 @@ businesssales.com.au	businesssales.com.au	4
 businesstechguy.myshopify.com	GlobalRealEstateSchool	10
 businesstechninjas.com	Business Tech Ninjas Store	6
 buske.de	buske.de	11
-busqy.app	busqy.app	93
+busqy.app	busqy.app	95
 bussanimobility.com	Bussanimobility	4
 busstees.myshopify.com	Busstees Printing	10
 busstopshop.myshopify.com	Bus Stop Shop	10
@@ -67126,7 +67127,6 @@ coldrooms.ai	Coldrooms	4
 coldsight-limited.myshopify.com	COLDSIGHT	10
 coldstreamfarm.net	Cold Stream Farm	6
 coldstretto.myshopify.com	BKON - Genesis Coldstretto	10
-coldtech.eu	coldtech.eu	1
 colduplicator.myshopify.com	colduplicator	8
 cole-and-son.com	Cole & Son Wallpapers Ltd	24
 cole-customs.myshopify.com	Cole Fine Guns and Gunsmithing	10
@@ -76937,7 +76937,7 @@ ecoairdirect.myshopify.com	EcoAir Online Store	10
 ecoalf.com	ECOALF	24
 ecoalsina.com.ar	Ecoalsina	4
 ecoanyway.myshopify.com	EcoAnyway	8
-ecoatm.com	ecoATM	22
+ecoatm.com	ecoATM	8
 ecobaby-com.myshopify.com	Ecobaby Organics	10
 ecoball-osaka.myshopify.com	ＥＣＯボール	10
 ecobargains.co.uk	EcoBargains	6
@@ -80865,7 +80865,6 @@ extractionzone.com	The Extraction Zone	6
 extractlabs.com	Extract Labs	6
 extraerp.it	Extraerp	4
 extrafoods.com.au	Extra Foods	6
-extranjeriamurcia.com	extranjeriamurcia.com	10
 extrapawdinary.co.za	The Extrapawdinary Pet Co	6
 extraplugins.com	Extra Plugins	6
 extraproxies.com	Extraproxies	4
@@ -81229,7 +81228,6 @@ fabric-ation.co.uk	Fabrication Crafts, Independent Shop and Creative Workspace	6
 fabric-carolina-inc.myshopify.com	Fabric Carolina Inc	10
 fabric-place-basement.myshopify.com	Fabric Place Basement	10
 fabricadetuica.ro	fabricadetuica.ro	1
-fabricadoouro.com.br	fabricadoouro.com.br	8
 fabricahost.com.br	fabricahost.com.br	4
 fabricatedarms.com	Fabricated Arms LLC	6
 fabricdirect.com	Fabricdirect	4
@@ -81339,7 +81337,6 @@ factorbikes.com	factorbikes.com	16
 factorloads.com	Factorloads	4
 factortrade.bg	Factortrade	4
 factory-art-gallery.myshopify.com	Galerie d'art Factory	10
-factory-moon.com	factory-moon.com	16
 factory-shoes-uk.myshopify.com	Factory Shoes UK	10
 factory.sale	Factory Sale	6
 factory43.myshopify.com	Factory 43	10
@@ -85326,7 +85323,7 @@ freeplaymusic.com	freeplaymusic.com	25
 freepostmagic.co.uk	Freepost Magic	6
 freerangercanoe.com	Freeranger Canoe	6
 freerangers.co.za	Freerangers	6
-freerateupdate.com	freerateupdate.com	17
+freerateupdate.com	freerateupdate.com	16
 freerideconnection.myshopify.com	MTB Freeride Connection	10
 freertool.com	Freer Tool and Supply	22
 freeserp.ai	freeserp.ai	5
@@ -89108,7 +89105,7 @@ goget-glow.com	goget-glow.com	10
 gogetcomputers.myshopify.com	GoGetComputers	10
 gogglesoc.myshopify.com	gogglesoc	10
 gogivo.com	Gogivo	6
-gogocurry.com	ゴーゴーカレー公式通販	8
+gogocurry.com	ゴーゴーカレー公式通販	22
 gogoflorist.com	Flowers Thailand	6
 gogogorgeous.com.bd	Gogogorgeous	4
 gogolism.shop	Gogolism	4
@@ -103603,6 +103600,7 @@ kessberlin.de	kessberlin.de	14
 kessentials.com	Kitchen Essentials	6
 kessler-presents-merch.myshopify.com	Kessler Presents Merch	10
 kessy.com.br	Kessy	22
+kestarcoffee.com	kestarcoffee.com	1
 kestra.io	kestra.io	13
 kestrelcyclestands.co.uk	Kestrel Cycle Stands	6
 ketab.land	Ketab	4
@@ -108329,6 +108327,7 @@ lexland.com	lexland.com	14
 lexmark.com	lexmark.com	17
 lexon-design.myshopify.com	LEXON JAPAN	10
 lexrecords.com	Lex Records	10
+lexservice.ro	lexservice.ro	1
 leyadoll.com	Leya Doll	22
 leylafolwellceramics.com	Leyla Folwell Ceramics	6
 leylicarpet.com	فرش لیلی	6
@@ -132389,7 +132388,7 @@ powerboltandtool.com	Power Bolt And Tool	22
 powerbreezer.com	Power Breezer	6
 powerbulbs.com	Powerbulbs	22
 powerclass.org	Powerclass	4
-powercommerce.com	powercommerce.com	14
+powercommerce.com	powercommerce.com	1
 powercommerce.myshopify.com	Power Commerce Shop	10
 powercookiestore.myshopify.com	powercookiestore	10
 powercooltrd.com	Power Cool dealer of Ac spare parts in Dubai, all Hvac Air condition Equipment s	6
@@ -159302,7 +159301,7 @@ time2padel.com	Time2Padel	22
 time4learning.com	Time4Learning	22
 time4sleep.co.uk	Time4Sleep	24
 timeaccess-store.com	Time Access store	24
-timeanddate.com	timeanddate.com	20
+timeanddate.com	timeanddate.com	21
 timebaggtllc.com	Time Bag	6
 timebandits.myshopify.com	TIMEBANDITS	10
 timebanks.org	timebanks.org	10
@@ -169985,7 +169984,7 @@ woolacombetourism.co.uk	Woolacombe T.I.C. Store	6
 wooland.com	wool&	24
 woolandcompany.com	Wool and Company	24
 woolandprince.com	Wool&Prince	24
-woolbox.co.uk	woolbox.co.uk	11
+woolbox.co.uk	woolbox.co.uk	14
 woolenjacket.com	Woolenjacket	4
 woolery.com	The Woolery	24
 woolgeek.myshopify.com	WoolGeek - Premium Quality Yarns	10

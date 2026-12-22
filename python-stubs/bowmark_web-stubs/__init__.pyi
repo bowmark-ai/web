@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 920e8f47f0ee5447ec31f7136231281ce2b961fc3a97f158d07e865cb29c4452
-# 104 capabilities, 1245 providers, 7796 typed functions, 20 refused.
+# Manifest version: f51a6f4e1215c00eafd920239407fe4bf0f886f7ac7da255be00e272a98e2539
+# 104 capabilities, 1246 providers, 7798 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -15398,6 +15398,29 @@ class Prv_bishops_BishopsAvailability_Out(TypedDict):
 
 class Prv_bishops_BishopsSlot_Out(TypedDict):
     time: str
+
+class Prv_bizapedia_com_lookupEntity_args_In(TypedDict):
+    name: str
+    state: str
+
+class Prv_bizapedia_com_lookupEntity_return_Out(TypedDict):
+    found: bool
+    entity: Prv_bizapedia_com_BizapediaEntity_Out | None
+
+class Prv_bizapedia_com_BizapediaEntity_Out(TypedDict):
+    name: str
+    fileNumber: str | None
+    status: str | None
+    foundingDate: str | None
+    address: str | None
+    people: list[Prv_bizapedia_com_BizapediaPerson_Out]
+    registeredAgent: Prv_bizapedia_com_BizapediaPerson_Out | None
+    url: str
+
+class Prv_bizapedia_com_BizapediaPerson_Out(TypedDict):
+    name: str
+    role: str | None
+    address: str | None
 
 class Prv_bjs_com_GetClubArgs_In(TypedDict):
     club: str | float
@@ -108029,6 +108052,21 @@ class Prv_timeanddate_TimeanddateCalendarHoliday_Out(TypedDict):
     slug: str | None
     dayOff: bool
 
+class Prv_timeanddate_TimeanddateListEclipsesArgs_In(TypedDict):
+    kind: NotRequired[Literal["solar"] | Literal["lunar"]]
+
+class Prv_timeanddate_TimeanddateEclipseList_Out(TypedDict):
+    eclipses: list[Prv_timeanddate_TimeanddateEclipseRow_Out]
+    source: str
+
+class Prv_timeanddate_TimeanddateEclipseRow_Out(TypedDict):
+    date: str
+    displayDate: str
+    kind: Literal["solar"] | Literal["lunar"] | Literal["transit"]
+    type: str
+    id: str
+    url: str
+
 class Prv_timeanddate_TimeanddateOnThisDayArgs_In(TypedDict):
     month: NotRequired[float | str]
     day: NotRequired[float]
@@ -132146,6 +132184,18 @@ class Prv_bishops(Protocol):
         date — the same live check Bishops' own Zenoti booking widget makes before showing
         bookable times. An empty `slots` array is the site's real answer (fully booked or closed
         that day), not an error.
+        """
+
+class Prv_bizapedia_com(Protocol):
+    """Look up a US state-registered company by name and state: filing number, status, address,
+    named members/managers/officers and registered agent.
+    """
+
+    async def lookupEntity(self, args: Prv_bizapedia_com_lookupEntity_args_In, /) -> Prv_bizapedia_com_lookupEntity_return_Out:
+        """Looks up one US state-registered company by exact name and state and returns its filing
+        number, status, founding date, address, the named people on the filing (members,
+        managers, officers) and the registered agent. Returns { found: false } when the site has
+        no record under that name.
         """
 
 class Prv_bjs_com(Protocol):
@@ -176464,6 +176514,13 @@ class Prv_timeanddate(Protocol):
         each date) plus the country's holiday list with day-off marks and slugs for getHoliday."
         """
 
+    async def listEclipses(self, args: Prv_timeanddate_TimeanddateListEclipsesArgs_In, /) -> Prv_timeanddate_TimeanddateEclipseList_Out:
+        """Solar and lunar eclipses over the next ten years — /eclipse/list.html — e.g.
+        `listEclipses({ kind: "solar" })`: each eclipse: its date, type (total, annular,
+        penumbral…) and id (the page path) for getEclipse. Planetary transits are included as
+        kind `transit`.
+        """
+
     async def getOnThisDay(self, args: Prv_timeanddate_TimeanddateOnThisDayArgs_In, /) -> Prv_timeanddate_TimeanddateOnThisDay_Out:
         """Historical events, births and deaths on a calendar day — /on-this-day/<month>/<day> —
         e.g. `getOnThisDay({ month: "december", day: 18 })` (defaults to today): each with its
@@ -184500,6 +184557,7 @@ class BowmarkProviders(Protocol):
     bing: Prv_bing
     bionicpo: Prv_bionicpo
     bishops: Prv_bishops
+    bizapedia_com: Prv_bizapedia_com
     bjs_com: Prv_bjs_com
     blackstoneproducts: Prv_blackstoneproducts
     blenderseyewear: Prv_blenderseyewear

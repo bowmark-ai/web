@@ -1305,6 +1305,44 @@ if (state === "CA" && houseNumber && streetWord && town && (!owner || owner.conf
     step("ca-abc-license", "failed", String(e?.message ?? e).slice(0, 160));
   }
 } else if (state === "CA") step("ca-abc-license", "skipped", owner ? "another source already named an owner" : "no house number, street or town");
+// ---- Los Angeles entity-only rows: the people named on the company's state filing ----
+// California's own filing search is walled, so a company the city tax record names (and nothing else
+// names a person) is read off Bizapedia's copy of the filing. A member or manager is a control role on
+// that exact company: "medium" when the filing's address is this business's, else "low". The registered
+// agent is who accepts legal papers, not the owner: agent-only is an entity lead, never the owner.
+// Florida, Massachusetts and Louisiana have no register this recipe reads directly, so a company a city
+// record names there (Orlando and Miami-Dade receipts, Boston and New Orleans licenses) takes the same step.
+const FILING_STATES = { FL: "Florida", MA: "Massachusetts", LA: "Louisiana" };
+const filingEntity = laEntityRegistrant ? { name: laEntityRegistrant, st: "CA", label: "California", stepName: "ca-entity-filing" }
+  : FILING_STATES[state] ? (() => { const e = others.find((o) => o.kind === "entity" && o.name && !personShape(o.name)); return e ? { name: e.name, st: state, label: FILING_STATES[state], stepName: "state-entity-filing" } : null; })() : null;
+if (filingEntity && !owner && !agentOffice(filingEntity.name, "")) {
+  try {
+    const r = await bowmark.providers.bizapedia_com.lookupEntity({ name: filingEntity.name, state: filingEntity.st });
+    const ent = r?.found ? r.entity : null;
+    if (!ent || !sameName(ent.name, filingEntity.name)) step(filingEntity.stepName, "no-match", "no state filing found under the registrant's exact name");
+    else {
+      const filing = `${filingEntity.label} filing ${ent.fileNumber ?? "(no number)"} (${ent.name}) via Bizapedia`;
+      const hit = !!ent.address && sameAddress(ent.address, address);
+      const named = ent.people.filter((x) => x.role !== "Registered Agent" && personShape(x.name) && !agentOffice(x.name, x.address));
+      step(filingEntity.stepName, named.length ? "ok" : "agent-only", `${ent.status ?? "status unknown"}; filing address ${hit ? "matches" : "does not match"}; ${named.length} named member(s)/manager(s)${ent.registeredAgent ? "; registered agent present" : ""}`);
+      if (named.length) {
+        owner = {
+          name: named[0].name,
+          title: named[0].role ?? "Member or manager (state LLC filing)",
+          confidence: hit && /active/i.test(ent.status ?? "") ? "medium" : "low",
+          contactType: "personal",
+          source: filing,
+          flags: [...(hit ? [] : ["address-not-this-business"]), ...(/active/i.test(ent.status ?? "") ? [] : ["entity-not-active"]), ...(named.length > 1 ? ["several-owners"] : [])],
+        };
+        for (const x of named.slice(1)) others.push({ kind: "owner", name: x.name, title: x.role ?? "Member or manager", source: filing });
+      } else if (ent.registeredAgent && !agentOffice(ent.registeredAgent.name, ent.registeredAgent.address)) {
+        others.push({ kind: "owner", name: ent.registeredAgent.name, title: "Registered agent (not necessarily the owner)", confidence: "low", contactType: "personal", source: filing, flags: ["role-unclear"] });
+      }
+    }
+  } catch (e) {
+    step(filingEntity.stepName, "failed", String(e?.message ?? e).slice(0, 160));
+  }
+}
 // ---- Connecticut: the Secretary of the State's business register (open data) ----
 // The only state register that publishes, for every new entity, its principals' names (with a role) AND
 // the filer's own email, daily. A principal named on an entity at THIS street address is the owner

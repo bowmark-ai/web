@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 920e8f47f0ee5447ec31f7136231281ce2b961fc3a97f158d07e865cb29c4452
-// 7796 checked, 20 unchecked.
+// Manifest version: f51a6f4e1215c00eafd920239407fe4bf0f886f7ac7da255be00e272a98e2539
+// 7798 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "920e8f47f0ee5447ec31f7136231281ce2b961fc3a97f158d07e865cb29c4452",
+  "version": "f51a6f4e1215c00eafd920239407fe4bf0f886f7ac7da255be00e272a98e2539",
   "units": {
     "address_validation": {
       "defs": {
@@ -31437,6 +31437,39 @@ export const VALIDATORS: ValidatorTable = {
         "findLocation": "cdaf46c7a08b33a2",
         "listServices": "26689c3872115c01",
         "checkAvailability": "175e9b0f6bb11efe"
+      }
+    },
+    "providers.bizapedia_com": {
+      "defs": {},
+      "functions": {
+        "lookupEntity": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "name",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "state",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "lookupEntity": "4971720f91e20f61"
       }
     },
     "providers.bjs_com": {
@@ -235332,6 +235365,28 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "TimeanddateListEclipsesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "kind",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "solar"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "lunar"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
         "TimeanddateMoonPhasesArgs": {
           "k": "object",
           "props": [
@@ -235671,6 +235726,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listEclipses": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TimeanddateListEclipsesArgs"
+            },
+            "optional": false
+          }
+        ],
         "getOnThisDay": [
           {
             "name": "args",
@@ -235723,26 +235788,27 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "b8502e0efbc33de4",
-        "findPlace": "e6da6aeb1ca2a81f",
-        "getLocalTime": "8358aad655e8d466",
-        "getTimeZone": "80af9927fb95fc5c",
-        "getSunTimes": "18fa04bc6152674d",
-        "getDstChanges": "008a4d1acc7349be",
-        "getWeather": "29c1dca6c775186e",
-        "planMeeting": "225407416a4240eb",
-        "getHourlyForecast": "4023293bb254a72a",
-        "getExtendedForecast": "03ccca798de2cd84",
-        "getPastWeather": "1f8be2382b83c421",
-        "getMoonTimes": "3443bee68de65394",
-        "getMoonPhases": "25cf11ca9c4a4f80",
-        "listHolidays": "e7a440572cc3fe20",
-        "getCalendar": "63198768f131c96a",
-        "getOnThisDay": "85f20e8e25870a51",
-        "getHoliday": "b41a50fff4dcc3ee",
-        "addToDate": "3f226c8574e84ec0",
-        "calculateDuration": "f82997d30bb15cbd",
-        "countWorkdays": "3b08bf13a0247772"
+        "search": "5214e63c5db83161",
+        "findPlace": "f451e1c5431b2e2f",
+        "getLocalTime": "c06b92e9f62cdbfb",
+        "getTimeZone": "389a2b2525c8dbc9",
+        "getSunTimes": "87734da4efc8db34",
+        "getDstChanges": "8325559ae8ffb7c9",
+        "getWeather": "c8b68c6f2c3630a6",
+        "planMeeting": "381024c6ea833f34",
+        "getHourlyForecast": "1a342c7c739707af",
+        "getExtendedForecast": "f7c6f18aa5a6a7df",
+        "getPastWeather": "6732fff604b24e01",
+        "getMoonTimes": "509d7e52b96af572",
+        "getMoonPhases": "eb8b25cbc1a0bd9f",
+        "listHolidays": "210df616e56beeb7",
+        "getCalendar": "c12aa574669d3d76",
+        "listEclipses": "0fbb609b4ea6867d",
+        "getOnThisDay": "3796e573d668f844",
+        "getHoliday": "f27a59939eabb44a",
+        "addToDate": "7a3af4445ea8a5be",
+        "calculateDuration": "0acc20b69afb90df",
+        "countWorkdays": "0b98110990ba5c02"
       }
     },
     "providers.titlenine": {

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 920e8f47f0ee5447ec31f7136231281ce2b961fc3a97f158d07e865cb29c4452
-// 104 capabilities, 1245 providers, 7824 typed functions, 20 refused.
+// Manifest version: f51a6f4e1215c00eafd920239407fe4bf0f886f7ac7da255be00e272a98e2539
+// 104 capabilities, 1246 providers, 7826 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,854 sites under bowmark.sites, 471,457 functions, sharing 6,823 interface(s).
 //
@@ -24470,6 +24470,40 @@ interface BishopsAvailability {
      * error.
      */
     checkAvailability(centerId: string, serviceId: string, date: string): Promise<BishopsAvailability>;
+  }
+}
+
+declare namespace BowmarkProvider_bizapedia_com {
+  // ── Bizapedia — US business entity records — the unit's own declarations, verbatim ──
+interface BizapediaPerson {
+  name: string;
+  role: string | null;
+  address: string | null;
+}
+
+interface BizapediaEntity {
+  name: string;
+  fileNumber: string | null;
+  status: string | null;
+  foundingDate: string | null;
+  address: string | null;
+  people: BizapediaPerson[];
+  registeredAgent: BizapediaPerson | null;
+  url: string;
+}
+
+  /**
+   * Look up a US state-registered company by name and state: filing number, status, address,
+   * named members/managers/officers and registered agent.
+   */
+  interface Unit {
+    /**
+     * Looks up one US state-registered company by exact name and state and returns its filing
+     * number, status, founding date, address, the named people on the filing (members, managers,
+     * officers) and the registered agent. Returns { found: false } when the site has no record
+     * under that name.
+     */
+    lookupEntity(args: {name: string, state: string}): Promise<{ found: boolean; entity: BizapediaEntity | null }>;
   }
 }
 
@@ -162466,6 +162500,24 @@ interface TimeanddateCalendarHoliday {
   dayOff: boolean;
 }
 
+interface TimeanddateListEclipsesArgs {
+  kind?: "solar" | "lunar";
+}
+
+interface TimeanddateEclipseList {
+  eclipses: TimeanddateEclipseRow[];
+  source: string;
+}
+
+interface TimeanddateEclipseRow {
+  date: string;
+  displayDate: string;
+  kind: "solar" | "lunar" | "transit";
+  type: string;
+  id: string;
+  url: string;
+}
+
 interface TimeanddateOnThisDayArgs {
   month?: number | string;
   day?: number;
@@ -162598,6 +162650,13 @@ interface TimeanddateOnThisDayEntry {
      * date) plus the country's holiday list with day-off marks and slugs for getHoliday."
      */
     getCalendar(args: TimeanddateCalendarArgs): Promise<TimeanddateCalendar>;
+
+    /**
+     * Solar and lunar eclipses over the next ten years — /eclipse/list.html — e.g. `listEclipses({
+     * kind: "solar" })`: each eclipse: its date, type (total, annular, penumbral…) and id (the
+     * page path) for getEclipse. Planetary transits are included as kind `transit`.
+     */
+    listEclipses(args: TimeanddateListEclipsesArgs): Promise<TimeanddateEclipseList>;
 
     /**
      * Historical events, births and deaths on a calendar day — /on-this-day/<month>/<day> — e.g.
@@ -1194024,6 +1194083,7 @@ interface BowmarkProviders {
   bing: BowmarkProvider_bing.Unit;
   bionicpo: BowmarkProvider_bionicpo.Unit;
   bishops: BowmarkProvider_bishops.Unit;
+  bizapedia_com: BowmarkProvider_bizapedia_com.Unit;
   bjs_com: BowmarkProvider_bjs_com.Unit;
   blackstoneproducts: BowmarkProvider_blackstoneproducts.Unit;
   blenderseyewear: BowmarkProvider_blenderseyewear.Unit;
