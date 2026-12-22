@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,875 sites, generated 2026-12-22.
+# Every website Bowmark covers: 172,877 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -57302,6 +57302,7 @@ blackbirdrevolt.com	Blackbird Revolt	6
 blackblitzairsoft.myshopify.com	BlackBlitz Airsoft	10
 blackbook.com	Blackbook	4
 blackbork.com.tr	BlackBörk TR	22
+blackboxmycar.com	blackboxmycar.com	14
 blackboxrevelation-1225.myshopify.com	Black Box Revelation	10
 blackboxstocks.com	Blackboxstocks	4
 blackbroom.myshopify.com	The Black Broom	10
@@ -59867,7 +59868,7 @@ bricksdeal.com	bricksdeal.com	19
 bricksewer.com	BrickSewer	22
 brickshop.me	BRICKSHOP	6
 bricksmasons.com	Bricks Masons	8
-bricksmegastore.com	LEGO® Certified Stores, Australia / New	24
+bricksmegastore.com	LEGO® Certified Stores, Australia / New	9
 bricktactical.com	BrickTactical	8
 brickvault.toys	BrickVault	22
 brickvivid.com	Brickvivid	4
@@ -68944,7 +68945,7 @@ crackeando.com	CRACKEANDO.COM	10
 crackerjackcrafts.myshopify.com	Crackerjack Contemporary Crafts	10
 craco.com.ar	craco.com.ar	8
 cradiac.com	Cradiac Sports	9
-cradle.app	Cradle	22
+cradle.app	Cradle	9
 cradlednz.myshopify.com	Cradled	10
 cradleoffilth.com	cradleoffilth.com	10
 crae-home.myshopify.com	crae.	10
@@ -87674,7 +87675,7 @@ getclera.com	getclera.com	4
 getcocaineonline.com	Buy Cocaine online	6
 getcreateit.com	Fused Glass Pottery Painting Sebastopol	6
 getcubo.com	Cubo AI - CA	22
-getdex.com	getdex.com	90
+getdex.com	getdex.com	92
 getdigital.com	getDigital	22
 getdigital.de	getdigital.de	14
 getdirtquick.myshopify.com	get dirt quick	10
@@ -96992,6 +96993,7 @@ ikesyouten.myshopify.com	五人百姓池商店	10
 ikiapparel.jp	Iki Apparel	22
 ikickhippies.myshopify.com	IKICKHIPPIES	10
 ikigai-accessories.com	Ikigai Accessories	6
+ikigai.tn	ikigai.tn	1
 ikimizoto.com.tr	Ikimizoto	4
 ikinda.myshopify.com	I Kinda	10
 ikiru-arts.myshopify.com	IKIRU ARTS	10
@@ -97978,7 +97980,7 @@ inkandtonerlocker.com	InkandTonerLocker.com	10
 inkartdesigns.com	Ink Art Designs	6
 inkarto.com	Inkarto	8
 inkawawa.myshopify.com	INKAWAWA	10
-inkbird.com	INKBIRD	22
+inkbird.com	INKBIRD	9
 inkblood.studio	inkblood.studio	8
 inkboard.ink	Inkboard, Inc.	22
 inkbolt.in	inkbolt	8
@@ -118056,7 +118058,7 @@ mondoconv.it	mondoconv.it	25
 mondoshop.com	Mondo	22
 mondosol.com	Mondosol	4
 mondotessuti.com	Mondotessuti	4
-mondressy.com	Mondressy	22
+mondressy.com	Mondressy	9
 mondy78.com	MONDY	22
 monebrimidesign.myshopify.com	Mone Brimi Design	10
 moneje.co	Moneje.co	10
@@ -119787,7 +119789,7 @@ mustela.fr	mustela.fr	14
 mustela.it	mustela.it	14
 mustelausa.com	Mustela USA	22
 musthavejoy.com	musthavejoy	24
-mustsociete.com	mustsociete.com	1
+mustsociete.com	mustsociete.com	16
 mustwine.co.uk	MUST Wine	6
 musubi-furoshiki.com	musubi-furoshiki.com	14
 musubi-furoshiki.myshopify.com	Musubi	24
@@ -120620,7 +120622,6 @@ mystery-made.myshopify.com	Mystery Made	10
 mystery-skulls-animated.myshopify.com	Mystery Skulls Animated	10
 mysteryart-7314.myshopify.com	MysteryArt	10
 mysterydeliveryuk.myshopify.com	Mystery Cricket	10
-mysteryknivesbox.com	mysteryknivesbox.com	14
 mysterytacklebox.com	Mystery Tackle Box	22
 mysteryvibellc.myshopify.com	MysteryVibe	10
 mysterywriters.org	Mysterywriters	4
@@ -136717,7 +136718,7 @@ reedswain.myshopify.com	Reedswain	10
 reeducationmusic.myshopify.com	Reeducation Music Project	10
 reef-scape-designs.myshopify.com	Reef Scape Designs	10
 reef.ca	reef.ca	14
-reef.com	reef.com	14
+reef.com	reef.com	1
 reef.eu	Reef Europe	22
 reefbeauties.com	Reef Beauties	22
 reefboundsol.myshopify.com	Reef Bound Sol	10
@@ -148125,7 +148126,7 @@ sonicyouth.com	sonicyouth.com	10
 sonisto.com	Sonisto	6
 sonityrehouse.com	Sonityrehouse	4
 sonleypr.com	Sonley	6
-sonlight.com	Sonlight	9
+sonlight.com	Sonlight	22
 sonnenlandpark.de	Sonnenlandpark	4
 sonnet-sparrow.myshopify.com	Sonnet & Sparrow	10
 sonni24.de	Sonni Sanitär GmbH	22
@@ -157549,6 +157550,7 @@ themedicportal.com	The Medic Portal	6
 themedicube.jp	MEDICUBEオンラインショップ	22
 themedihubpharma.in	Themedihubpharma	4
 themedispharmacy.ca	Medis Pharmacy	6
+themedpharma.in	themedpharma.in	14
 themefinder.net	Theme Finder	6
 themefullstack.myshopify.com	Thème FullStack	10
 themehfil.ca	The Mehfil	6
@@ -158785,7 +158787,7 @@ thomasand-wilson.myshopify.com	Thomas & Wilson	10
 thomasandbenno.com	Thomas and Benno Master Shirtmakers	6
 thomasgamecalls.com	Thomas Game Calls	6
 thomasjacks.co.uk	Thomas Jacks	6
-thomaskinkade.com	Thomas Kinkade Studios	22
+thomaskinkade.com	Thomas Kinkade Studios	9
 thomaskinkadetn.com	Thomas Kinkade Gallery of Murfreesboro	6
 thomasnelson.com.br	TN HarperCollins Brasil	8
 thomasonline.co.nz	Thomas Online	6

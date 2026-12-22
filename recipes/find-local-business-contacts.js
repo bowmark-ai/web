@@ -515,6 +515,171 @@ if (waEntity && !owner) {
   }
 } else if (state === "WA") step("washington-sos", "skipped", waEntity ? "the city records already named an owner" : "no LLC or corporation UBI from a city license");
 
+// ---- Chicago, New York City, Los Angeles, Seattle: a recent fit-out building permit corroborates an opening ----
+// A building permit for tenant work (an interior build-out, a change of use, a tenant improvement, a
+// restaurant or store renovation) at this address in the last year says a storefront is being fitted
+// out. It is opening EVIDENCE only, never the owner or a phone: a permit's "owner" is often the
+// property owner, and its other names are contractors, architects and expediters; each keeps its role
+// and a flag. Upkeep (masonry, roofs, electrical repair, scaffolds, residential flats) says nothing
+// about a new tenant and is ignored, as are cancelled, revoked and expired permits. A permit is
+// credited to THIS business only when (a) its unit agrees with the address's unit, (b) it names no
+// other tenant (in brackets, in quotes, or "for <name> restaurant"), (c) it is not a landlord's prep of
+// a vacant space, and (d) either it names this business (a permit contact, or the name's own words in
+// its description), or the address has at most two such permits. A busy building's permits with no
+// name stay unattributed. Chicago data.cityofchicago.org ydr8-5enu; NYC DOB NOW w9ak-ipjd (non-sign
+// filings: signs are the step above); LA data.lacity.org pi9x-tg5x; Seattle data.seattle.gov 76t5-zqzr.
+const FITOUT_WORK = /\b(tenant|build-?out|fit-?out|interior (alteration|renovation|remodel|non-structural)|change (of|in) use|storefront|signs?\b|new (restaurant|cafe|bakery|retail|store|salon)|use of land|kitchen hood|commercial kitchen|restaurant|bakery|eating (and|&) drinking|renovation of (an? )?(exist\w* )?(store|shop)|retail space)/i;
+const UPKEEP_WORK = /\b(tuckpoint|masonry|re-?roof|roofing|solar|line voltage|low voltage|electrical work\. repair|bathroom|fire alarm|sprinkler|standpipe|elevator|boiler|parking|re-?strip|clock tower|demolish|demolition|wrecking|scaffold|sidewalk shed|hoist|facade|awning|porch|deck|fence|garage|residential|dwelling|apartment)/i;
+const DEAD_PERMIT = /cancel|revok|expired|suspend|withdraw|denied|disapprov|refund/i;
+// Permit vocabulary and place words never count as a business's own name ("Interior Define", "Pacific Place").
+const PERMIT_WORDS = /^(interior|exterior|retail|tenant|space|suite|floor|level|building|construct\w*|install\w*|provide|existing|proposed|alteration|renovation|remodel|revision|define|place|plaza|center|centre|tower|square|mall|market|first|second|ground|commercial|office|structural|plans?|permit|street|avenue|boulevard|north|south|east|west|new|future|pop|up|e-?plan|self|cert|spr|stfi|typ|occupancy|non-structural|nonstructural|build|buildout|work|works|change|conversion|story|storey|mixed|portion|partial|accessory|existing)$/;
+const unitOf = (s) => {
+  const f = fold(s);
+  const kw = f.match(/\b(?:suite|ste|unit|space|apt|rm|room)\s*#?\s*([a-z]?-?\d+[a-z]?)\b/);
+  const hash = kw ? null : f.match(/(?<!permit\s*|no\.?\s*|number\s*|application\s*|violation\s*)#\s*([a-z]?-?\d+[a-z]?)\b/);
+  const m = kw ?? hash;
+  return m ? m[1].replace(/-/g, "").replace(/^([a-z]?)0+/, "$1") : "";
+};
+const myUnit = unitOf(address);
+const fitoutCity =
+  state === "IL" && (town === "chicago" || (!town && /^606/.test(zip))) ? "chicago"
+  : state === "NY" && town in BOROUGHS ? "nyc"
+  : state === "CA" && town === "los angeles" ? "la"
+  : state === "WA" && town === "seattle" ? "seattle"
+  : "";
+if (fitoutCity && houseNumber) {
+  try {
+    const since = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);
+    let permits = []; // { id, date, kind, desc, addr, contacts: [{ name, role }] }
+    if (fitoutCity === "chicago") {
+      const dir = (parts?.dir ?? "").toUpperCase();
+      const where = [`street_number='${sql(houseNumber)}'`, `upper(street_name) like '${sql(streetWord)}%'`, `issue_date >= '${since}'`];
+      if (dir) where.push(`street_direction='${dir}'`);
+      let res;
+      for (let i = 0; ; i++) {
+        try {
+          res = await bowmark.providers.data_cityofchicago.queryDataset({ datasetId: "ydr8-5enu", select: "permit_,permit_type,permit_status,issue_date,work_description,street_number,street_direction,street_name,contact_1_type,contact_1_name,contact_2_type,contact_2_name,contact_3_type,contact_3_name", where: where.join(" AND "), order: "issue_date DESC", limit: 40 });
+          break;
+        } catch (e) {
+          if (i >= 1 || !/\b(5\d\d|timed? ?out|rate-?limit)/i.test(String(e?.message ?? e))) throw e;
+        }
+      }
+      if (!Array.isArray(res?.rows)) throw new Error("source did not return a list of rows");
+      const rows = res.rows;
+      if (rows.length && !rows.some((r) => r.street_number != null && r.work_description != null)) throw new Error("source schema changed: no row carries street_number and work_description");
+      permits = rows
+        .filter((r) => !DEAD_PERMIT.test(String(r.permit_status ?? "")))
+        .map((r) => ({
+          id: `Chicago building permit ${r.permit_ ?? "(no number)"}`,
+          date: String(r.issue_date ?? "").slice(0, 10),
+          kind: String(r.permit_type ?? ""),
+          desc: String(r.work_description ?? ""),
+          addr: `${r.street_number} ${r.street_direction ?? ""} ${r.street_name ?? ""}`,
+          contacts: [1, 2, 3].map((n) => ({ name: text(r[`contact_${n}_name`]).replace(/\*+$/, ""), role: text(r[`contact_${n}_type`]) })).filter((c) => c.name),
+          upkeep: /express permit/i.test(String(r.permit_type ?? "")),
+        }));
+    } else if (fitoutCity === "nyc") {
+      // `owner_*` on a DOB filing is the PROPERTY owner, usually the landlord.
+      const num = address.match(/\d[\d-]*[a-z]?/i)?.[0] ?? "";
+      const where = [`sign='NO'`, `house_no='${sql(num.toUpperCase())}'`, `upper(street_name) like '%${sql(streetWord)}%'`, `filing_date >= '${since}'`];
+      if (BOROUGHS[town]) where.push(`borough='${BOROUGHS[town]}'`);
+      const rows = sodaRows(await bowmark.read.page(`https://data.cityofnewyork.us/resource/w9ak-ipjd.json?$select=job_filing_number,house_no,street_name,borough,filing_date,filing_status,job_type,job_description,owner_first_name,owner_last_name,owner_s_business_name,applicant_business_name,filing_representative_business_name&$where=${encodeURIComponent(where.join(" AND "))}&$order=filing_date DESC&$limit=40`), ["house_no", "street_name"]);
+      const real = (s) => { const t = text(s); return t && !/^(not applicable|n\/?a|pr|none)$/i.test(t) ? t : ""; };
+      permits = rows
+        .filter((r) => !DEAD_PERMIT.test(String(r.filing_status ?? "")))
+        .map((r) => ({
+          id: `NYC DOB NOW job filing ${r.job_filing_number ?? "(no number)"}`,
+          date: String(r.filing_date ?? "").slice(0, 10),
+          kind: String(r.job_type ?? ""),
+          desc: String(r.job_description ?? ""),
+          addr: `${r.house_no} ${r.street_name}`,
+          contacts: [
+            { name: real([r.owner_first_name, r.owner_last_name].filter(Boolean).join(" ")), role: "OWNER" },
+            { name: real(r.owner_s_business_name), role: "OWNER" },
+            { name: real(r.applicant_business_name), role: "APPLICANT" },
+            { name: real(r.filing_representative_business_name), role: "FILING REPRESENTATIVE" },
+          ].filter((c) => c.name),
+        }));
+    } else if (fitoutCity === "la") {
+      const where = `upper(primary_address) like '${sql(houseNumber)} %${sql(streetWord)}%' AND issue_date >= '${since}' AND permit_sub_type not like '%Family%'`;
+      const rows = sodaRows(await bowmark.read.page(`https://data.lacity.org/resource/pi9x-tg5x.json?$select=permit_nbr,issue_date,permit_type,permit_sub_type,status_desc,work_desc,primary_address&$where=${encodeURIComponent(where)}&$order=issue_date DESC&$limit=40`), ["primary_address"]);
+      permits = rows
+        .filter((r) => !DEAD_PERMIT.test(String(r.status_desc ?? "")) && !/intent to revoke/i.test(String(r.status_desc ?? "")))
+        .map((r) => ({ id: `Los Angeles building permit ${r.permit_nbr ?? "(no number)"}`, date: String(r.issue_date ?? "").slice(0, 10), kind: `${r.permit_type ?? ""} ${r.permit_sub_type ?? ""}`, desc: String(r.work_desc ?? ""), addr: String(r.primary_address ?? ""), contacts: [] }));
+    } else {
+      const where = `upper(originaladdress1) like '${sql(houseNumber)} %${sql(streetWord)}%' AND applieddate >= '${since}' AND permitclassmapped = 'Non-Residential'`;
+      const rows = sodaRows(await bowmark.read.page(`https://data.seattle.gov/resource/76t5-zqzr.json?$select=permitnum,applieddate,permittypemapped,description,originaladdress1,statuscurrent,contractorcompanyname&$where=${encodeURIComponent(where)}&$order=applieddate DESC&$limit=40`), ["originaladdress1"]);
+      permits = rows
+        .filter((r) => !DEAD_PERMIT.test(String(r.statuscurrent ?? "")))
+        .map((r) => ({ id: `Seattle building permit ${r.permitnum ?? "(no number)"}`, date: String(r.applieddate ?? "").slice(0, 10), kind: String(r.permittypemapped ?? ""), desc: String(r.description ?? ""), addr: String(r.originaladdress1 ?? ""), contacts: r.contractorcompanyname ? [{ name: text(r.contractorcompanyname), role: "CONTRACTOR" }] : [] }));
+    }
+    // The name's own words: generic, business, permit and place words never count.
+    const placeWords = new Set(words(`${address} ${town ?? ""}`));
+    const stem = (w) => (w.length > 4 && w.endsWith("s") ? w.slice(0, -1) : w);
+    const distinct = (s) => [...new Set(words(s).map(stem).filter((w) => w.length >= 4 && !BUSINESS_WORDS.test(w) && !ENTITY_WORDS.test(w) && !PERMIT_WORDS.test(w) && !placeWords.has(w) && !/^\d/.test(w)))];
+    const ownWords = distinct(company);
+    // Named in the description: every own word when there are one or two, at least two when there are more.
+    const descNamesMe = (d) => {
+      if (!ownWords.length) return false;
+      const got = new Set(words(d).map(stem));
+      const hits = ownWords.filter((w) => got.has(w)).length;
+      return ownWords.length <= 2 ? hits >= 1 : hits >= 2;
+    };
+    // A tenant the permit names that is not this business: in brackets ("(Wells Fargo)", "[FIFA]"), in quotes
+    // ("SIGN READING 'STARBUCKS COFFEE'"), or "for (new) <name> restaurant|store|…".
+    const namedTenant = (d) => {
+      const cands = [
+        ...[...String(d).matchAll(/[[(]([^\])]{2,40})[\])]/g)].map((m) => m[1]),
+        ...[...String(d).matchAll(/["'‘“]([^"'’”]{3,40})["'’”]/g)].map((m) => m[1]),
+        ...[...fold(d).matchAll(/\bfor (?:the |an? )?(?:new |future |proposed )?([a-z0-9&' -]{3,40}?) (?:restaurant|cafe|store|shop|bakery|bar|salon|market|boutique|tenant|location|studio|gym)\b/g)].map((m) => m[1]),
+      ];
+      for (const t of cands) {
+        if (!distinct(t).length) continue; // only generic words: "(non-structural)", "(A-2 occupancy)"
+        if (!sameName(t, company) && !descNamesMe(t) && !distinct(t).some((w) => ownWords.includes(w))) return t.trim();
+      }
+      return "";
+    };
+    const atAddr = permits.filter((p) => sameAddress(p.addr, address));
+    // "No change in use" is the opposite of a change of use.
+    const work = (p) => `${p.kind} ${p.desc}`.replace(/\bno change (of|in) (use|occupancy)\b/gi, " ");
+    const fitouts = atAddr.filter((p) => !p.upkeep && FITOUT_WORK.test(work(p)) && !(UPKEEP_WORK.test(p.desc) && !/\b(tenant|build-?out|fit-?out|change (of|in) use|restaurant|bakery|eating|store)\b/i.test(work(p))));
+    const usable = [], rivals = [];
+    for (const p of fitouts) {
+      const u = unitOf(p.desc) || unitOf(p.addr);
+      const contactNamed = p.contacts.some((c) => sameName(c.name, company));
+      const named = contactNamed || descNamesMe(p.desc);
+      const other = namedTenant(p.desc);
+      if (myUnit && u && u !== myUnit && !contactNamed) continue; // another suite
+      if (other && !contactNamed) { rivals.push({ ...p, other }); continue; }
+      // Landlord work on an empty space ("prepare vacant retail tenant Suite 300 ... for pop-up FIFA market") is for
+      // whoever comes next, not this business.
+      if (!contactNamed && /\b(vacant|spec (suite|space)|white ?box|demising|pop-?up|shell space)\b/i.test(p.desc)) continue;
+      if (myUnit && !u && !named) continue; // a building-wide permit says nothing about this suite
+      usable.push({ ...p, named });
+    }
+    // One job is often several filings (plumbing, then the renovation itself): count distinct work, not rows.
+    const jobs = new Set(usable.map((p) => fold(p.desc).replace(/[^a-z0-9 ]+/g, " ").replace(/\b(plumbing|mechanical|hvac|electrical|structural|work|filed|filing|herewith|proposed|in conjunction with|associated with)\b/g, " ").replace(/\s+/g, " ").trim().slice(0, 60)));
+    const pick = usable.find((p) => p.named) ?? (jobs.size <= 2 ? usable[0] : null);
+    if (pick) {
+      const how = pick.named ? "names this business" : "names no business; at most two fit-out permits at this address";
+      step("fit-out-permits", "ok", `${pick.id} dated ${pick.date}: ${pick.desc.slice(0, 90).trim()}; ${how}`);
+      others.push({ kind: "opening-signal", name: pick.named ? company : "(operator not named)", title: "Fit-out building permit at this address (an opening under way, not proof it is open)", source: pick.id, flags: ["fit-out-permit-not-proof-of-opening", ...(pick.named ? ["operator-named"] : ["operator-not-named"])] });
+      for (const c of pick.contacts.slice(0, 3)) {
+        const isOwner = /owner/i.test(c.role);
+        const role = isOwner ? "Owner on the building permit (often the property owner, not the business owner)" : `${c.role ? c.role.toLowerCase().replace(/^\w/, (x) => x.toUpperCase()) : "Contact"} on the building permit (not the business owner)`;
+        others.push({ kind: "opening-signal", name: c.name, title: role, source: pick.id, flags: isOwner ? ["permit-owner-not-confirmed-business-owner"] : ["contractor-or-applicant"] });
+      }
+    } else if (usable.length) {
+      step("fit-out-permits", "busy-address", `${jobs.size} separate fit-outs (${usable.length} permits) at this address in a year, none naming this business: not credited to it`);
+    } else if (rivals.length) {
+      step("fit-out-permits", "other-operator", `fit-out permit ${rivals[0].id} at this address is for ${rivals[0].other}, not this business`);
+      for (const r of rivals.slice(0, 2)) others.push({ kind: "opening-signal", name: r.other, title: "Fit-out permit at this address for another tenant", source: r.id, flags: ["different-operator-at-address"] });
+    } else step("fit-out-permits", "no-match", `${atAddr.length} permit(s) at this address in a year, none a tenant fit-out${myUnit ? ` for unit ${myUnit}` : ""}`);
+  } catch (e) {
+    step("fit-out-permits", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else if (fitoutCity) step("fit-out-permits", "skipped", "no house number in the address");
+
 // ---- Every city: its map listing, only when the listing sits at the same address ---------
 try {
   const hits = await bowmark.providers.google_maps.searchPlaces({ query: `${company} ${address} ${input.town ?? ""} ${state}`.trim() });

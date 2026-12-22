@@ -11,7 +11,7 @@
 //   domain    string?    its website, e.g. "hubspot.com"
 //   address   string?    its street address (works with no website)
 //   town      string?    where it is, picks the right LinkedIn page
-//   include   string[]?  blocks to turn on: "socials", "people", "tech", "news", "reviews", "ads", "hiring". Default none.
+//   include   string[]?  blocks to turn on: "socials", "people", "tech", "news", "reviews", "ads", "hiring", "locations". Default none.
 //   people    object?    { max, roles }: how many people to return (1-10, default 10) and which
 //                        roles to keep: "decides" (owner, founder, C-level, president) or
 //                        "owns-work" (director, head, manager, lead). Default both.
@@ -25,9 +25,9 @@
 //   { "domain": "hubspot.com", "include": ["socials", "people"] }
 
 const text = (v) => (typeof v === "string" ? v.trim() : "");
-const BLOCKS = ["socials", "people", "tech", "news", "reviews", "ads", "hiring"];
+const BLOCKS = ["socials", "people", "tech", "news", "reviews", "ads", "hiring", "locations"];
 const PLANNED = [
-  "locations", "filings", "pricing", "reach", "videos",
+  "filings", "pricing", "reach", "videos",
 ];
 const include = Array.isArray(input.include) ? input.include.map((b) => text(b).toLowerCase()).filter(Boolean) : [];
 const paid = text(input.sources?.paid) || "off";
@@ -49,7 +49,7 @@ const rowsIn = Array.isArray(input.rows) ? input.rows : null;
 if (rowsIn && rowsIn.length > 25) throw new Error("input.rows holds at most 25 rows");
 
 // Rough vendor cost per block, USD (measured page reads dominate); `spent` adds what ran.
-const COST = { identity: 0.0002, socials: 0, people: 0.01, tech: 0, news: 0, reviews: 0.001, ads: 0.001, hiring: 0 };
+const COST = { identity: 0.0002, socials: 0, people: 0.01, tech: 0, news: 0, reviews: 0.001, ads: 0.001, hiring: 0, locations: 0.001 };
 
 // reviews block: star rating and review count off each review site that lists the business
 // (the business-reviews recipe reads complaint themes too; this block keeps the headline).
@@ -332,6 +332,122 @@ async function readHiring(name, domain) {
   };
 }
 
+// locations block: branches off Google Maps plus whether the brand is a franchise, a chain or
+// one shop (the business-locations recipe reads the same evidence in full).
+const locNorm = (s) =>
+  text(s)
+    .normalize("NFKD")
+    .replace(/\p{M}+/gu, "")
+    .toLowerCase()
+    .replace(/['’`]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .replace(/(^| )(inc|llc|ltd|corp|co|the)(?= |$)/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+const locSame = (a, b) => {
+  const x = locNorm(a);
+  const y = locNorm(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  const [short, long] = x.length <= y.length ? [x, y] : [y, x];
+  return short.split(" ").length >= 2 && long.startsWith(`${short} `);
+};
+const locHost = (u) => {
+  try {
+    const t = text(u);
+    return new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(t) ? t : `https://${t}`).hostname.replace(/^www\./, "").toLowerCase();
+  } catch {
+    return "";
+  }
+};
+async function readLocations(name, domain, where) {
+  const warnings = [];
+  const evidence = [];
+  const dom = text(domain).replace(/^www\./, "").toLowerCase();
+  const onDom = (u) => {
+    const h = locHost(u);
+    return Boolean(dom && h && (h === dom || h.endsWith(`.${dom}`)));
+  };
+  const err1 = (e) => String(e?.message ?? e).split(". ")[0];
+  const [mapsRes, ddgRes] = await Promise.allSettled([
+    bowmark.providers.google_maps.searchPlaces({ query: [name, where].filter(Boolean).join(" ") }),
+    bowmark.providers.duckduckgo.getInstantAnswer({ query: name }),
+  ]);
+  const found = [];
+  if (mapsRes.status === "fulfilled") {
+    const list = Array.isArray(mapsRes.value) ? mapsRes.value : [];
+    const seen = new Set();
+    for (const p of list) {
+      if (!p || typeof p !== "object") continue;
+      if (!(onDom(p.website) || (locSame(p.name, name) && !(dom && locHost(p.website))))) continue;
+      const key = text(p.featureId) || text(p.placeId) || `${locNorm(p.name)}|${locNorm(p.address)}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      found.push({
+        name: text(p.name),
+        address: text(p.address) || null,
+        phone: text(p.phone) || null,
+        website: text(p.website) || null,
+        hours: Array.isArray(p.hours) ? p.hours : null,
+        rating: typeof p.rating === "number" ? p.rating : null,
+        closed: p.businessStatus === "closed",
+      });
+    }
+  } else {
+    warnings.push(`Google Maps did not answer: ${err1(mapsRes.reason)}.`);
+  }
+  const open = found.filter((l) => !l.closed);
+  let kind = "unknown";
+  let confidence = "low";
+  const readSummary = (a) => {
+    const abstract = text(typeof a?.abstract === "object" && a.abstract ? a.abstract.text : a?.abstract);
+    const heading = text(a?.heading).replace(/\s*\([^)]*\)\s*$/, "");
+    const lead = abstract.split(/(?<=[.!?])\s+/)[0] ?? "";
+    // Only a summary that names this business and leads with a business word counts.
+    if (!abstract || !locSame(heading, name) || !/\b(restaurant|company|chain|franchise|brand|retailer|business|store|firm|corporation|cafe|bakery|pizzeria)\b/i.test(lead) || /\b(film|movie|novel|album|song|band|railway|rail|transit|singer|actor|footballer)\b/i.test(lead)) return;
+    const sentences = abstract.split(/(?<=[.!?])\s+/);
+    const franchise = sentences.find((x) => /\bfranchis(e|ee|ees|es|ed|ing|or)\b/i.test(x));
+    const chain = sentences.find((x) => /\b(chain|locations|restaurants in|stores in|outlets)\b/i.test(x));
+    const hit = franchise ?? chain;
+    if (!hit) return;
+    kind = franchise ? "franchise" : "chain";
+    confidence = "high";
+    evidence.push({ source: text(a.abstractSource) || "summary", text: hit.slice(0, 300), url: text(a.abstractUrl) || null });
+  };
+  if (ddgRes.status === "fulfilled") {
+    readSummary(ddgRes.value);
+    // A bare brand name often answers its other sense ("Subway" the railway): ask once more with what Maps says it is.
+    if (kind === "unknown" && found.length) {
+      try {
+        readSummary(await bowmark.providers.duckduckgo.getInstantAnswer({ query: `${name} restaurant` }));
+      } catch (e) {
+        warnings.push(`The brand summary did not answer: ${err1(e)}.`);
+      }
+    }
+  } else {
+    warnings.push(`The brand summary did not answer: ${err1(ddgRes.reason)}.`);
+  }
+  if (kind === "unknown") {
+    const hosts = new Set(open.map((l) => locHost(l.website)).filter(Boolean));
+    if (open.length > 1 && hosts.size > 1 && !dom) {
+      warnings.push(`${open.length} places named ${name} link ${hosts.size} different websites, so they may be different businesses.`);
+    } else if (open.length > 1) {
+      kind = "chain";
+      confidence = open.length >= 3 ? "medium" : "low";
+      evidence.push({ source: "google_maps", text: `${open.length} open places named ${name}${where ? ` around ${where}` : ""}.`, url: null });
+    } else if (open.length === 1) {
+      kind = "independent";
+      confidence = where ? "medium" : "low";
+      evidence.push({ source: "google_maps", text: `One place named ${name}${where ? ` around ${where}` : ""}.`, url: null });
+    }
+  }
+  return {
+    warnings,
+    mapsFailed: mapsRes.status !== "fulfilled",
+    value: found.length || kind !== "unknown" ? { count: found.length, branches: found.slice(0, 10), structure: { kind, confidence, evidence } } : null,
+  };
+}
+
 async function profile(row, known) {
   const company = text(row.company);
   const domain = text(row.domain);
@@ -555,6 +671,36 @@ async function profile(row, known) {
         out.hiring = got.value;
         if (!got.value.jobsWithPay) missing.push("hiring.pay");
         if (!got.value.newestPostAt) missing.push("hiring.newestPostAt");
+        blocksRun.push(block);
+      } catch (e) {
+        skippedBlocks.push({ block, reason: String(e?.message ?? e).slice(0, 160) });
+      }
+      continue;
+    }
+    if (block === "locations") {
+      const nameForBlock = company || (basics.name && basics.name.length <= 60 ? basics.name : "");
+      const rawAddr = basics.address && typeof basics.address === "object" ? basics.address.city ?? basics.address.full ?? basics.address.value : basics.address;
+      const whereForBlock = town || text(rawAddr);
+      if (!nameForBlock) {
+        skippedBlocks.push({ block, reason: "no business name to find branches by" });
+        continue;
+      }
+      const t0 = Date.now();
+      try {
+        const got = await readLocations(nameForBlock, basics.domain ?? (domain || null), whereForBlock);
+        for (const w of got.warnings) warnings.push(w);
+        trace.push({ key: `locations|${nameForBlock.toLowerCase()}|${whereForBlock.toLowerCase()}`, cached: false, ms: Date.now() - t0 });
+        if (!got.value) {
+          if (got.mapsFailed) {
+            skippedBlocks.push({ block, reason: "google_maps did not answer" });
+          } else {
+            missing.push("locations");
+            skippedBlocks.push({ block, reason: "no branch found under this name" });
+          }
+          continue;
+        }
+        out.locations = got.value;
+        if (got.value.structure.kind === "unknown") missing.push("locations.structure");
         blocksRun.push(block);
       } catch (e) {
         skippedBlocks.push({ block, reason: String(e?.message ?? e).slice(0, 160) });
