@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: aa682b08cd357f95552d2eb4223b6d4ed0a9045a243074bacf1349748efd2e70
+// Manifest version: 3486c62581a8168e5d15f9256927eb706068a5a1c33a8e37ad25d0e3a51edd6c
 // 7774 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "aa682b08cd357f95552d2eb4223b6d4ed0a9045a243074bacf1349748efd2e70",
+  "version": "3486c62581a8168e5d15f9256927eb706068a5a1c33a8e37ad25d0e3a51edd6c",
   "units": {
     "address_validation": {
       "defs": {
@@ -175152,8 +175152,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findCompanies": "07cae6b971c0b934",
-        "getCompany": "567e30e53c463795"
+        "findCompanies": "3b6c090be48f11ab",
+        "getCompany": "33219acf1bb726c0"
       }
     },
     "providers.openrent": {

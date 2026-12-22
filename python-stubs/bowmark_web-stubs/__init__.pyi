@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: aa682b08cd357f95552d2eb4223b6d4ed0a9045a243074bacf1349748efd2e70
+# Manifest version: 3486c62581a8168e5d15f9256927eb706068a5a1c33a8e37ad25d0e3a51edd6c
 # 104 capabilities, 1240 providers, 7774 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -79852,6 +79852,7 @@ class Prv_opencorporates_OcCompany_Out(TypedDict):
     attributes: Mapping[str, str]
     url: str
     warnings: list[str]
+    gatedFields: list[str]
 
 class Prv_openrent_OpenRentGetListingArgs_In(TypedDict):
     listing: str | float

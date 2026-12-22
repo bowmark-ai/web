@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: aa682b08cd357f95552d2eb4223b6d4ed0a9045a243074bacf1349748efd2e70
+// Manifest version: 3486c62581a8168e5d15f9256927eb706068a5a1c33a8e37ad25d0e3a51edd6c
 // 104 capabilities, 1240 providers, 7802 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,849 sites under bowmark.sites, 471,915 functions, sharing 6,809 interface(s).
@@ -121240,7 +121240,7 @@ interface OcCompany {
   companyNumber: string;
   status: string | null; // e.g. "Active", "Dissolved"; null when the registry gives none.
   companyType: string | null;
-  incorporationDate: string | null; // null when OpenCorporates shows it only signed in (see warnings).
+  incorporationDate: string | null; // null when OpenCorporates shows it only signed in (see gatedFields).
   registeredAddress: string | null;
   agentName: string | null; // Registered agent (US registries).
   agentAddress: string | null;
@@ -121252,6 +121252,7 @@ interface OcCompany {
   attributes: Record<string, string>; // Every visible label -> value on the record.
   url: string;
   warnings: string[];
+  gatedFields: string[]; // Labels OpenCorporates shows only to signed-in readers; they come back null. Not a failure.
 }
 
 type OcFindArgs = string | { query: string /* Company name, or part of it. */; jurisdiction?: string /* Narrow to one, e.g. "gb", "us_de". */; limit?: number /* 1-50, default 10. */ };

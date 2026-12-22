@@ -11,7 +11,7 @@
 //   domain    string?    its website, e.g. "hubspot.com"
 //   address   string?    its street address (works with no website)
 //   town      string?    where it is, picks the right LinkedIn page
-//   include   string[]?  blocks to turn on: "socials", "people", "tech", "news". Default none.
+//   include   string[]?  blocks to turn on: "socials", "people", "tech", "news", "reviews". Default none.
 //   people    object?    { max, roles }: how many people to return (1-10, default 10) and which
 //                        roles to keep: "decides" (owner, founder, C-level, president) or
 //                        "owns-work" (director, head, manager, lead). Default both.
@@ -25,9 +25,9 @@
 //   { "domain": "hubspot.com", "include": ["socials", "people"] }
 
 const text = (v) => (typeof v === "string" ? v.trim() : "");
-const BLOCKS = ["socials", "people", "tech", "news"];
+const BLOCKS = ["socials", "people", "tech", "news", "reviews"];
 const PLANNED = [
-  "hiring", "reviews", "locations", "filings", "ads", "pricing", "reach", "videos",
+  "hiring", "locations", "filings", "ads", "pricing", "reach", "videos",
 ];
 const include = Array.isArray(input.include) ? input.include.map((b) => text(b).toLowerCase()).filter(Boolean) : [];
 const paid = text(input.sources?.paid) || "off";
@@ -49,7 +49,100 @@ const rowsIn = Array.isArray(input.rows) ? input.rows : null;
 if (rowsIn && rowsIn.length > 25) throw new Error("input.rows holds at most 25 rows");
 
 // Rough vendor cost per block, USD (measured page reads dominate); `spent` adds what ran.
-const COST = { identity: 0.0002, socials: 0, people: 0.01, tech: 0, news: 0 };
+const COST = { identity: 0.0002, socials: 0, people: 0.01, tech: 0, news: 0, reviews: 0.001 };
+
+// reviews block: star rating and review count off each review site that lists the business
+// (the business-reviews recipe reads complaint themes too; this block keeps the headline).
+const revNorm = (s) =>
+  text(s)
+    .normalize("NFKD")
+    .replace(/\p{M}+/gu, "")
+    .toLowerCase()
+    .replace(/['’`]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .replace(/(^| )(inc|llc|ltd|corp|co|the)(?= |$)/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+// Equal names, or the longer is the shorter (2+ words) plus a branch suffix. One word must be equal.
+const revSame = (a, b) => {
+  const x = revNorm(a);
+  const y = revNorm(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  const [short, long] = x.length <= y.length ? [x, y] : [y, x];
+  return short.split(" ").length >= 2 && long.startsWith(`${short} `);
+};
+const revStreet = (s) => {
+  const m = text(s)
+    .toLowerCase()
+    .match(/^\s*(\d+[a-z]?)\s+(?:(?:n|s|e|w|north|south|east|west|ne|nw|se|sw)\.?\s+)?([\p{L}\p{N}]+)/u);
+  return m ? `${m[1]} ${m[2]}` : null;
+};
+const revNum = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+async function readReviews(name, domain, address) {
+  const warnings = [];
+  const ratings = [];
+  const missing = [];
+  const failed = [];
+  const key = revStreet(address);
+  const pickOne = (site, list, addrOf) => {
+    const same = list.filter((p) => revSame(p.name, name));
+    if (key) {
+      const hit = same.find((p) => revStreet(addrOf(p)) === key);
+      if (!hit && same.length) warnings.push(`${site} lists ${name}, but none at ${address}; left out.`);
+      return hit ?? null;
+    }
+    if (same.length > 1) warnings.push(`${site} lists ${same.length} ${name} locations; took the first. Pass an address to pick one.`);
+    return same[0] ?? null;
+  };
+  const err1 = (e) => String(e?.message ?? e).split(". ")[0];
+  if (name) {
+    try {
+      const places = await bowmark.providers.google_maps.searchPlaces({ query: [name, address].filter(Boolean).join(" ") });
+      const place = pickOne("Google Maps", Array.isArray(places) ? places : [], (p) => p.streetAddress ?? p.address ?? null);
+      if (place) ratings.push({ site: "google", rating: revNum(place.rating), outOf: 5, count: revNum(place.reviewCount), url: place.url ?? null });
+      else missing.push("google");
+    } catch (e) {
+      failed.push("google");
+      warnings.push(`Google Maps search failed: ${err1(e)}.`);
+    }
+    if (address) {
+      try {
+        const found = await bowmark.providers.yelp.search({ term: name, location: address, limit: 10 });
+        const biz = pickOne("Yelp", Array.isArray(found) ? found : [], (b) => b.location?.address1 ?? null);
+        if (biz) ratings.push({ site: "yelp", rating: revNum(biz.rating), outOf: 5, count: revNum(biz.reviewCount), url: biz.url ?? null });
+        else missing.push("yelp");
+      } catch (e) {
+        failed.push("yelp");
+        warnings.push(`Yelp search failed: ${err1(e)}.`);
+      }
+    }
+  }
+  if (domain) {
+    try {
+      const got = await bowmark.reviews.forCompany({ name: name || domain.split(".")[0], domain, sources: ["trustpilot"], limit: 1 });
+      const t = got?.sources?.trustpilot;
+      if (t && (revNum(t.reviewCount) ?? 0) > 0) ratings.push({ site: "trustpilot", rating: revNum(t.stars), outOf: 5, count: revNum(t.reviewCount), url: t.url ?? null });
+      else missing.push("trustpilot");
+    } catch (e) {
+      failed.push("trustpilot");
+      warnings.push(`Trustpilot could not be read: ${err1(e)}.`);
+    }
+  }
+  const rated = ratings.filter((r) => r.rating != null && r.count);
+  const total = rated.reduce((s, r) => s + r.count, 0);
+  return {
+    warnings,
+    failed,
+    missing,
+    value: ratings.length
+      ? {
+          ratings,
+          overall: total ? { rating: Math.round((rated.reduce((s, r) => s + r.rating * r.count, 0) / total) * 10) / 10, count: total } : null,
+        }
+      : null,
+  };
+}
 
 async function profile(row, known) {
   const company = text(row.company);
@@ -193,6 +286,38 @@ async function profile(row, known) {
       if (Object.keys(skippedSources).length) out.skipped = { ...(out.skipped ?? {}), sources: skippedSources };
       if (!people.length) missing.push("people");
       blocksRun.push(block);
+    }
+    if (block === "reviews") {
+      const domainForBlock = basics.domain ?? (domain || null);
+      const label = domainForBlock ? domainForBlock.replace(/^www\./, "").split(".")[0] : "";
+      const nameForBlock = company || (basics.name && basics.name.length <= 60 ? basics.name : "") || label;
+      const rawAddr = basics.address && typeof basics.address === "object" ? basics.address.full ?? basics.address.value : basics.address;
+      const addressForBlock = address || text(rawAddr);
+      if (!nameForBlock && !domainForBlock) {
+        skippedBlocks.push({ block, reason: "no business name or website to find reviews by" });
+        continue;
+      }
+      const t0 = Date.now();
+      try {
+        const got = await readReviews(nameForBlock, domainForBlock, addressForBlock);
+        for (const w of got.warnings) warnings.push(w);
+        trace.push({ key: `reviews|${(domainForBlock || nameForBlock).toLowerCase()}`, cached: false, ms: Date.now() - t0 });
+        if (!got.value) {
+          if (got.failed.length && got.failed.length >= got.missing.length + got.failed.length) {
+            skippedBlocks.push({ block, reason: `${got.failed.join(", ")} did not answer` });
+          } else {
+            missing.push("reviews");
+            skippedBlocks.push({ block, reason: "no review site lists this business" });
+          }
+          continue;
+        }
+        out.reviews = got.value;
+        for (const s of got.missing) missing.push(`reviews.${s}`);
+        blocksRun.push(block);
+      } catch (e) {
+        skippedBlocks.push({ block, reason: String(e?.message ?? e).slice(0, 160) });
+      }
+      continue;
     }
     if (block === "tech" || block === "news") {
       const domainForBlock = basics.domain ?? (domain || null);
