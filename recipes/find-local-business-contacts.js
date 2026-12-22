@@ -1198,6 +1198,30 @@ if (phone) {
   }
 }
 
+// ---- manual next step: when no personal contact was found, say what a person can do offline -------
+// Built only from what this run already read (no lookup, nothing spent). It never claims a personal
+// contact: the business main line is a business number, a named role is a role seen in a record (not
+// a person who answered), and the opening stage says how far along the business looks.
+let manualNextStep = null;
+if (!owner || !phone || !email) {
+  const mainLine = [phone, ...others.filter((o) => o.kind === "phone")].find((p) => p && p.contactType === "business" && !(p.flags ?? []).some((f) => /^unreachable-|shared-phone/.test(f)));
+  const signals = others.filter((o) => o.kind === "opening-signal");
+  const traceHas = (re) => trace.some((t) => re.test(`${t.status} ${t.why ?? ""}`));
+  const openingStage = (phone?.flags ?? []).includes("pre-opening") || traceHas(/pre-opening|not yet inspected/i) ? "application-or-pre-opening"
+    : traceHas(/not-yet-issued/) ? "license-not-issued-yet"
+    : signals.length ? "opening-under-way-per-permit-or-application"
+    : "no-opening-evidence";
+  const namedRoles = others.filter((o) => (o.kind === "person" || o.kind === "owner") && o.name && o.title).slice(0, 5).map((o) => ({ title: o.title, name: o.name, source: o.source }));
+  const steps = [];
+  if (mainLine) steps.push(`Call the business main line ${mainLine.number} (a business number, not a person) and ask for the owner or manager by role.`);
+  if (address) steps.push(`Visit or mail ${address}; the address is the one the record gave.`);
+  if (openingStage === "license-not-issued-yet") steps.push("Check the city license list again in 2 to 4 weeks; new openings lag the feed.");
+  if (openingStage === "application-or-pre-opening") steps.push("The business has applied but not been inspected yet; try again after opening.");
+  if (!steps.length) steps.push("No offline contact route was found; nothing was guessed.");
+  manualNextStep = { businessMainLine: mainLine ? { number: mainLine.number, source: mainLine.source } : null, address: address || null, openingStage, namedRoles, steps, personalContactClaimed: false };
+  step("manual-next-step", "ok", `${mainLine ? "main line" : "no main line"}; stage ${openingStage}; ${namedRoles.length} role(s) named; no personal contact claimed`);
+}
+
 const budget = {
   capUsd,
   plannedUsd: Math.round(ledger.plannedUsd * 1e4) / 1e4,
@@ -1205,4 +1229,4 @@ const budget = {
   stopReason: ledger.stopReason ?? (owner && phone ? "answered: owner and phone found" : "all routes for this place tried"),
   ledger: ledger.calls,
 };
-return { company, address, state, owner, phone, email, entityEdges, others, trace, budget };
+return { company, address, state, owner, phone, email, entityEdges, others, trace, budget, ...(manualNextStep ? { manualNextStep } : {}) };

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 9deb7ecd7e0bd42dd3c050e63bf459b9d3182577df72b04a3be846fbf8218f3f
-# 104 capabilities, 1243 providers, 7783 typed functions, 20 refused.
+# Manifest version: 45fc5bb53c19333d952881e8a2edbcd32f9aa834316b3dcf4290e6e8dc149626
+# 104 capabilities, 1243 providers, 7784 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -111309,6 +111309,39 @@ class Prv_twitch_TwitchFollowChannelResult_Out(TypedDict):
 class Prv_twitch_UnfollowChannelArgs_In(TypedDict):
     login: str
 
+class Prv_tx_comptroller_UpcomingSalesTaxOutletsArgs_In(TypedDict):
+    naics: NotRequired[str]
+    city: NotRequired[str]
+    zip: NotRequired[str]
+    since: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_tx_comptroller_tx_comptrollerOutletsResult_Out(TypedDict):
+    outlets: list[Prv_tx_comptroller_tx_comptrollerOutlet_Out]
+    coverage: Prv_tx_comptroller_ListCoverage_Out
+
+class Prv_tx_comptroller_tx_comptrollerOutlet_Out(TypedDict):
+    taxpayerName: str
+    taxpayerNumber: str
+    organizationType: str | None
+    outletName: str | None
+    outletNumber: str | None
+    address: str | None
+    city: str | None
+    zip: str | None
+    naics: str | None
+    permitIssueDate: str | None
+    firstSalesDate: str | None
+
+class Prv_tx_comptroller_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_tx_comptroller_FranchiseTaxStatusArgs_In(TypedDict):
     name: NotRequired[str]
     taxpayerId: NotRequired[str]
@@ -123977,37 +124010,37 @@ class Cap_browser_agent(Protocol):
     — a typical 20-step task costs roughly $2–$6 all in (budget $0.10–$0.30 per model turn;
     worked example on the docs site's Pricing page, under 'Hosted browser agents'). That is
     a short task, and it is `start`'s price: `open`, which you drive yourself with no
-    Bowmark model, costs only browser time, about 2 US cents a minute. A checkout, any flow
-    past 20 steps, or a run that retries or corrects a step costs more than that figure. If
-    your user asked you to get the thing done, `start({ task })` and in the same reply tell
-    them it is running, that it costs money, and give them the `watchUrl`. A login only they
-    hold does not stop it — they sign in themselves on the live browser through that link,
-    no saved credentials needed. **That sign-in is the real site, under their real account —
-    never a copy inside Bowmark's own browser.** Anything it adds to a cart, saves to a
-    wishlist or submits there is on their account on the real site, exactly as if they had
-    clicked it themselves, so it is there when they check out or return to the site later in
-    their own browser. Running in Bowmark's browser is about WHERE the clicking happens, not
-    where the result lives. **Either way, never leave it unmentioned:** if you hold off for
-    any reason, your reply must name this option — what it would do, that it is billed, and
-    that they can sign in on the live page — rather than ending on a manual workaround
-    alone. After `start` in one run, call `status(id)` from LATER runs — the 90s wall-clock
-    cap is on each `run()`, NOT on the agent, which keeps working between them. **A normal
-    task takes 1-3 minutes; give it up to 5 before your own code gives up** — any client
-    deadline shorter than that cuts off runs that were about to finish. When `status`
-    returns `needs_input`, relay `question` to your user and `send` their answer. When it
-    returns `idle`, read `result` and `stop(id)`. Always `stop` a session when done — an
-    idle browser keeps costing money. **A turn that runs too long is cancelled
-    automatically:** Bowmark itself cuts off any turn stuck past a few minutes with no
-    result and reports status `failed` (see `error` for what it was last doing) rather than
-    leaving you polling forever — the session stays open, so `send` a narrower instruction
-    or `stop` it. **One task = one independent goal. Do not bundle multiple date ranges,
-    SKUs, or queries into one task — the agent may silently reuse a single search result
-    across all of them with no warning. Start separate sessions for each.** Reading every
-    row of ONE list under ONE filter (one date range on one orders page, paged) is one goal,
-    not a bundle; a few pages is ordinary, and how many one session gets through is not
-    measured, so test it on the target before relying on hundreds of rows. RUN-ONLY: a typed
-    session cannot call it — start in one run and poll status from later runs, never in a
-    loop.
+    Bowmark model, costs only browser time, a few US cents for a short session. A checkout,
+    any flow past 20 steps, or a run that retries or corrects a step costs more than that
+    figure. If your user asked you to get the thing done, `start({ task })` and in the same
+    reply tell them it is running, that it costs money, and give them the `watchUrl`. A
+    login only they hold does not stop it — they sign in themselves on the live browser
+    through that link, no saved credentials needed. **That sign-in is the real site, under
+    their real account — never a copy inside Bowmark's own browser.** Anything it adds to a
+    cart, saves to a wishlist or submits there is on their account on the real site, exactly
+    as if they had clicked it themselves, so it is there when they check out or return to
+    the site later in their own browser. Running in Bowmark's browser is about WHERE the
+    clicking happens, not where the result lives. **Either way, never leave it
+    unmentioned:** if you hold off for any reason, your reply must name this option — what
+    it would do, that it is billed, and that they can sign in on the live page — rather than
+    ending on a manual workaround alone. After `start` in one run, call `status(id)` from
+    LATER runs — the 90s wall-clock cap is on each `run()`, NOT on the agent, which keeps
+    working between them. **A normal task takes 1-3 minutes; give it up to 5 before your own
+    code gives up** — any client deadline shorter than that cuts off runs that were about to
+    finish. When `status` returns `needs_input`, relay `question` to your user and `send`
+    their answer. When it returns `idle`, read `result` and `stop(id)`. Always `stop` a
+    session when done — an idle browser keeps costing money. **A turn that runs too long is
+    cancelled automatically:** Bowmark itself cuts off any turn stuck past a few minutes
+    with no result and reports status `failed` (see `error` for what it was last doing)
+    rather than leaving you polling forever — the session stays open, so `send` a narrower
+    instruction or `stop` it. **One task = one independent goal. Do not bundle multiple date
+    ranges, SKUs, or queries into one task — the agent may silently reuse a single search
+    result across all of them with no warning. Start separate sessions for each.** Reading
+    every row of ONE list under ONE filter (one date range on one orders page, paged) is one
+    goal, not a bundle; a few pages is ordinary, and how many one session gets through is
+    not measured, so test it on the target before relying on hundreds of rows. RUN-ONLY: a
+    typed session cannot call it — start in one run and poll status from later runs, never
+    in a loop.
     """
 
     async def start(self, options: Cap_browser_agent_StartBrowserAgentOptions_In, /) -> Cap_browser_agent_StartBrowserAgentResult_Out:
@@ -124107,14 +124140,15 @@ class Cap_browser_agent(Protocol):
         you still need, in a sentence) as options, so the session is recorded against that run.
         Returns the page as indexed elements and text; call `act(id, action)` for each step,
         then `finish(id, result)` with what you got (or `null`), which closes the browser;
-        `stop(id)` also closes it. Billed only for its time open, about 2 US cents a minute (no
-        Bowmark model runs, so the per-turn agent price of `start` does not apply). When a
-        failed run's next step points here, it is part of the request your user already made:
-        open it without stopping to ask again, and say in one line of your answer that this part
-        came from a billed Bowmark browser. Holds one of the 3 session slots until closed. The
-        browser clears most bot challenges (CAPTCHAs, Cloudflare checks) by itself: never click
-        or type on one; when `page.challenge` is set, `act(id, { action: "wait", seconds: 15 })`
-        and look again, up to 4 times, then carry on, or stop and report the site and challenge.
+        `stop(id)` also closes it. Billed only for its time open, a few US cents for a short
+        session (no Bowmark model runs, so the per-turn agent price of `start` does not apply).
+        When a failed run's next step points here, it is part of the request your user already
+        made: open it without stopping to ask again, and say in one line of your answer that
+        this part came from a billed Bowmark browser. Holds one of the 3 session slots until
+        closed. The browser clears most bot challenges (CAPTCHAs, Cloudflare checks) by itself:
+        never click or type on one; when `page.challenge` is set, `act(id, { action: "wait",
+        seconds: 15 })` and look again, up to 4 times, then carry on, or stop and report the
+        site and challenge.
         """
 
     async def act(self, id: str, action: Cap_browser_agent_BrowserAction_In | None = None, /) -> Cap_browser_agent_ActBrowserResult_Out:
@@ -177674,6 +177708,13 @@ class Prv_tx_comptroller(Protocol):
     transact business in Texas, its Secretary of State status, registered agent and officers
     — by name, taxpayer number or SOS file number.
     """
+
+    async def upcomingSalesTaxOutlets(self, args: Prv_tx_comptroller_UpcomingSalesTaxOutletsArgs_In, /) -> Prv_tx_comptroller_tx_comptrollerOutletsResult_Out:
+        """Texas outlets that hold a sales-tax permit with a FIRST SALES DATE still in the future
+        (a business about to open), soonest first: the taxpayer's legal name (the person or
+        company behind it), the outlet's trade name, address, NAICS code and permit date. Filter
+        by NAICS prefix, city or zip; page with coverage.nextCursor as after.
+        """
 
     async def franchiseTaxStatus(self, args: Prv_tx_comptroller_FranchiseTaxStatusArgs_In, /) -> Prv_tx_comptroller_tx_comptrollerStatusResult_Out:
         """Texas franchise-tax account status by entity name (prefix match), taxpayer number or

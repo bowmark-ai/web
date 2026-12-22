@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 172,881 sites, generated 2026-12-22.
+# Every website Bowmark covers and the functions it has: 172,883 sites, generated 2026-12-22.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1215,7 +1215,6 @@
 = 353d95e5 get_destination_info#3c34d413 get_plans#17e836ce list_destinations#67a39db3 search_help#a93e7607 suggest_destinations#3c34d413
 = 35420b46 compare_products#14478f7c get_product#caebf9cd get_store_info#98afdc5c list_brands#98afdc5c list_categories#93baf960 search_products#8a1db0c4
 = 35527f9c get_openapi_spec#d7c67b95 get_operation#89515bb6 get_page#00df590f list_operations#2407e455 list_pages#85f71824 search_docs#5f665f12
-= 35544784 franchiseTaxStatus getProcessingTimeframe licenseLookup listServiceCategories searchDirectory searchNurseLicenses searchSite
 = 3559d7ac search
 = 355c2b5a query_docs_filesystem_agent_client_protocol#1c279d62 search_agent_client_protocol#58af85d0 submit_feedback#7fd329e5
 = 3567af60 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#2de71608 resolveUrl#2ae161e6 searchProducts#5ac04471
@@ -2803,6 +2802,7 @@
 = 7b7eb322 compare#86f87b7c get_backdrop#c58345af get_collection#2579dd40 get_gift#f1cce4ce get_model#99ff0039 get_portfolio#4f5b5223 get_symbol#b210ab23 market_movers#e88f0683 market_overview#daea6ffc price_history#648bdd84 price_in#f74ceab3 recent_crafts#b8672174 recent_sales#4d16531e search#e2bc6b12 top_collections#cbf3b6eb where_to_buy#6507c529
 = 7b8a0eda count_listings_by_city#2bf07e70 get_agent#2cb8962a get_listing#0e071648 search_agents#4818c883 search_listings#f8b526df
 = 7b9d490c createRecord getRecord listBases listRecords listTables updateRecord
+= 7bc53150 franchiseTaxStatus getProcessingTimeframe licenseLookup listServiceCategories searchDirectory searchNurseLicenses searchSite upcomingSalesTaxOutlets
 = 7bca8254 get_asset#975ba73c get_catalog_filters#1a9198e2 get_download_link#0ffc5db6 get_playlist#420ac7f4 list_playlists#d9873742 pick_sound#a11d253b remove_from_playlist#6dc58c7b save_to_playlist#178ce0f2 search_catalog#2e7ac809 show_sounds#111fd221
 = 7bd5d175 find_guided_practices#0c8c5b91 find_mindfulness_games#5d869a5d find_panchavikas_resources#947e2b8c find_podcast_episodes#7d52d0ab get_mindfulness_resource#cd4e7b65 lookup_mindfulness_term#f54188bf search_mindfulness_research#6374f219 search_mindfulness_resources#bb575c64
 = 7bd8314c authenticity_guide#563e8a7b fetch#57daff16 find_guide#c4bc298c game_help#05584a65 get_product#324e5642 get_quote#e019a982 search#5e742edc search_products#9bef3180 show_products#62ce3fdd store_info#133ce33c
@@ -66073,6 +66073,7 @@ brookvilleshop.com	05a9bb9e
 broquetas.com	bb34c1bd
 bros-craft-brew.myshopify.com	a9af6443
 bross-2022.myshopify.com	a9af6443
+bross.com.ar	da39a3ee
 brostrend.com	bbc58b40
 brotgefuehle.myshopify.com	a9af6443
 brothas.myshopify.com	61e64875
@@ -72274,6 +72275,7 @@ clicksteel.com.au	bb34c1bd
 clickstore.com.pk	bb34c1bd
 clicksvg.com	bb34c1bd
 clicktofournisseur.com	bbc58b40
+clickwise.net	da39a3ee
 client-store-5.myshopify.com	a9af6443
 client431.myshopify.com	a9af6443
 clientifyapp.myshopify.com	61e64875
@@ -101844,7 +101846,6 @@ humidour.com	bb34c1bd
 humlebutiken.se	bbc58b40
 hummel.dk	bbc58b40
 hummel.es	97e5c747
-hummel.net	3b82805f
 hummel.no	97e5c747
 hummelhummelbakery.com	bb34c1bd
 hummelsport.de	bbc58b40
@@ -113142,6 +113143,7 @@ laysander.com	05a9bb9e
 laytonsportscards.com	61e64875
 laytonsville-lions-2020-fruit-sale.myshopify.com	a9af6443
 lazare.rs	bbc58b40
+lazarocuero.com.ar	da39a3ee
 lazarusdouvos.com	bbc58b40
 lazarusnaturals.com	97e5c747
 lazeeznj-mithai.myshopify.com	a9af6443
@@ -160732,7 +160734,7 @@ texas-oil-dust.myshopify.com	a9af6443
 texas-size-bullies.myshopify.com	a9af6443
 texas-topaz-com.myshopify.com	a9af6443
 texas-wildlife.org	bb34c1bd
-texas.gov	35544784
+texas.gov	7bc53150
 texasbelting.com	61e64875
 texasbrothersbbq.myshopify.com	a9af6443
 texasdebrazil.com	05a9bb9e

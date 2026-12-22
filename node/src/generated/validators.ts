@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 9deb7ecd7e0bd42dd3c050e63bf459b9d3182577df72b04a3be846fbf8218f3f
-// 7783 checked, 20 unchecked.
+// Manifest version: 45fc5bb53c19333d952881e8a2edbcd32f9aa834316b3dcf4290e6e8dc149626
+// 7784 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "9deb7ecd7e0bd42dd3c050e63bf459b9d3182577df72b04a3be846fbf8218f3f",
+  "version": "45fc5bb53c19333d952881e8a2edbcd32f9aa834316b3dcf4290e6e8dc149626",
   "units": {
     "address_validation": {
       "defs": {
@@ -242580,9 +242580,66 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "UpcomingSalesTaxOutletsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "naics",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "since",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
+        "upcomingSalesTaxOutlets": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "UpcomingSalesTaxOutletsArgs"
+            },
+            "optional": false
+          }
+        ],
         "franchiseTaxStatus": [
           {
             "name": "args",
@@ -242595,7 +242652,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "franchiseTaxStatus": "2cdd57f06cd3635a"
+        "upcomingSalesTaxOutlets": "108abaa4ec423dca",
+        "franchiseTaxStatus": "058a81419da4165c"
       }
     },
     "providers.uber": {

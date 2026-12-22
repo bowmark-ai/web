@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,881 sites, generated 2026-12-22.
+# Every website Bowmark covers: 172,883 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -60201,6 +60201,7 @@ brookvilleshop.com	Brookvilleshop	4
 broquetas.com	BROQUETAS, S.L.	6
 bros-craft-brew.myshopify.com	Feel the Rain Brothers Brewing Co.	10
 bross-2022.myshopify.com	BROSS®	10
+bross.com.ar	bross.com.ar	8
 brostrend.com	BrosTrend Direct	22
 brotgefuehle.myshopify.com	Brotgefuehle	10
 brothas.myshopify.com	North Jerky	8
@@ -66402,6 +66403,7 @@ clicksteel.com.au	ClickSteel	6
 clickstore.com.pk	ClickStore.Com.Pk	6
 clicksvg.com	Download SVG Files for Cricut, Silhouette and sublimation	6
 clicktofournisseur.com	clicktofournisseur.com	22
+clickwise.net	clickwise.net	32
 client-store-5.myshopify.com	client store	10
 client431.myshopify.com	client431 Google Feed Testing	10
 clientifyapp.myshopify.com	ClientifyApp	8
@@ -71438,7 +71440,7 @@ dartscorner.co.uk	Darts Corner Ltd	24
 dartscorner.eu	dartscorner.eu	16
 dartsee.com	dartsee.com	10
 dartsilverltd.co.uk	Dart Silver Ltd	6
-dartsonline.com.au	dartsonline.com.au	14
+dartsonline.com.au	dartsonline.com.au	1
 darty.pt	Darty	22
 darujrastlinu.sk	Darujrastlinu	4
 darunet.com	Darunet	4
@@ -95660,7 +95662,7 @@ hpl-jewelry.myshopify.com	hpl jewelry	10
 hplapidary.com	Hplapidary	4
 hproxy.com	hproxy.com	3
 hprpn9-g1.myshopify.com	Health is for EveryBODY™	10
-hpsgoods.com	hpsgoods.com	14
+hpsgoods.com	hpsgoods.com	1
 hpshop.co.za	HP Shop	22
 hpsperformanceproducts.com	hpsperformanceproducts.com	16
 hptfhf-k1.myshopify.com	Ron Funches Online Store	10
@@ -95972,7 +95974,6 @@ humidour.com	Humidour On The Hill	6
 humlebutiken.se	HUMLE	22
 hummel.dk	hummelDK	22
 hummel.es	hummel.es	14
-hummel.net	hummel.net	14
 hummel.no	hummel.no	14
 hummelhummelbakery.com	Hummel Hummel Bake Shop	6
 hummelsport.de	hummelDE	22
@@ -96343,7 +96344,7 @@ i-pour-life.myshopify.com	I Pour Life	10
 i-spa.co.za	i-Spa	24
 i-techcenter.co.uk	I-Tech	6
 i-too-fashion.myshopify.com	I Too Fashion	10
-i-watch.co	i-watch	24
+i-watch.co	i-watch	12
 i-wear-legacy.myshopify.com	I Wear Legacy	10
 i-will-bling.myshopify.com	I Will Bling	10
 i02n2f-tg.myshopify.com	Botanical Avenue	10
@@ -107270,6 +107271,7 @@ laysander.com	Laysander	4
 laytonsportscards.com	Layton Sports Cards	8
 laytonsville-lions-2020-fruit-sale.myshopify.com	Laytonsville Lions 2025 Fruit Sale	10
 lazare.rs	Lazare	22
+lazarocuero.com.ar	lazarocuero.com.ar	8
 lazarusdouvos.com	LAZARUS DOUVOS	22
 lazarusnaturals.com	lazarusnaturals.com	14
 lazeeznj-mithai.myshopify.com	Kuch Meetha Ho Jaye!	10
@@ -142509,7 +142511,7 @@ seastarsuperbikes.co.uk	Seastar Superbikes	6
 seasucker-eu.myshopify.com	SeaSucker EU	10
 seatcoversolutions.com	Seat Cover Solutions	22
 seatcoversunlimited.com	Seat Covers Unlimited	8
-seatext.com	seatext.com	111
+seatext.com	seatext.com	119
 seatgeek.com	SeatGeek	15
 seaton-sports-limited.myshopify.com	Seaton Sports	10
 seatoskygames.com	SeaToSky Games	22
@@ -146411,7 +146413,7 @@ skidnation.com	SkidNation (EU/UK)	6
 skidrow.com	skidrow.com	10
 skidz-nyc.myshopify.com	SKIDZ NYC	10
 skiesatlas.com	skiesatlas.com	27
-skiessentials.com	SkiEssentials	24
+skiessentials.com	SkiEssentials	9
 skiffcomputers.com	Skiff Computers	6
 skigirl.myshopify.com	Skigirl	10
 skiinteriors.ie	SKI Interiors	6
@@ -147741,7 +147743,7 @@ sofie-svensson-dom-dar.myshopify.com	Sofie Svensson & Dom Där	10
 sofiedumont.be	sofiedumont	22
 sofiepavittface.com	Sofie Pavitt Face	22
 sofieschnoor.com	SOFIE SCHNOOR	22
-sofiestore.net	Sofie Store	22
+sofiestore.net	Sofie Store	9
 sofinefitnessgear.com	Sofine Fitness Gear	6
 sofini.pl	sofini	22
 sofitelspadarlingharbour.myshopify.com	Sofitel SPA Darling Harbour	10
@@ -154860,7 +154862,7 @@ texas-oil-dust.myshopify.com	TEXAS OIL DUST	10
 texas-size-bullies.myshopify.com	Venomline Pocket Bully Breeders	10
 texas-topaz-com.myshopify.com	Gems of the Hill Country	10
 texas-wildlife.org	Texas Wildlife Association	6
-texas.gov	Texas Board of Nursing — License Verification	7
+texas.gov	Texas Board of Nursing — License Verification	8
 texasbelting.com	Texas Belting and Supply	8
 texasbrothersbbq.myshopify.com	Texas Brothers Dry Rub BBQ	10
 texasdebrazil.com	Texasdebrazil	4
@@ -162754,7 +162756,7 @@ ukiyo2021.myshopify.com	Ukiyo Tokyo	10
 ukjuicers.com	Ukjuicers	4
 uklash.com	UKLASH	22
 ukmedi.co.uk	UKMEDI	22
-ukmeds.co.uk	ukmeds.co.uk	11
+ukmeds.co.uk	ukmeds.co.uk	12
 ukmt.org.uk	Ukmt	4
 uknitd-cotton-crew.myshopify.com	Uknitd Cotton Crew	10
 uknownbbq.myshopify.com	Unknown Smoker Accessories	10

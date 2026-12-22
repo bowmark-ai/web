@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 9deb7ecd7e0bd42dd3c050e63bf459b9d3182577df72b04a3be846fbf8218f3f
-// 104 capabilities, 1243 providers, 7811 typed functions, 20 refused.
+// Manifest version: 45fc5bb53c19333d952881e8a2edbcd32f9aa834316b3dcf4290e6e8dc149626
+// 104 capabilities, 1243 providers, 7812 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,849 sites under bowmark.sites, 471,915 functions, sharing 6,809 interface(s).
 //
@@ -622,20 +622,20 @@ interface CallOptions {
    * typical 20-step task costs roughly $2–$6 all in (budget $0.10–$0.30 per model turn; worked
    * example on the docs site's Pricing page, under 'Hosted browser agents'). That is a short
    * task, and it is `start`'s price: `open`, which you drive yourself with no Bowmark model,
-   * costs only browser time, about 2 US cents a minute. A checkout, any flow past 20 steps, or a
-   * run that retries or corrects a step costs more than that figure. If your user asked you to
-   * get the thing done, `start({ task })` and in the same reply tell them it is running, that it
-   * costs money, and give them the `watchUrl`. A login only they hold does not stop it — they
-   * sign in themselves on the live browser through that link, no saved credentials needed.
-   * **That sign-in is the real site, under their real account — never a copy inside Bowmark's
-   * own browser.** Anything it adds to a cart, saves to a wishlist or submits there is on their
-   * account on the real site, exactly as if they had clicked it themselves, so it is there when
-   * they check out or return to the site later in their own browser. Running in Bowmark's
-   * browser is about WHERE the clicking happens, not where the result lives. **Either way, never
-   * leave it unmentioned:** if you hold off for any reason, your reply must name this option —
-   * what it would do, that it is billed, and that they can sign in on the live page — rather
-   * than ending on a manual workaround alone. After `start` in one run, call `status(id)` from
-   * LATER runs — the 90s wall-clock cap is on each `run()`, NOT on the agent, which keeps
+   * costs only browser time, a few US cents for a short session. A checkout, any flow past 20
+   * steps, or a run that retries or corrects a step costs more than that figure. If your user
+   * asked you to get the thing done, `start({ task })` and in the same reply tell them it is
+   * running, that it costs money, and give them the `watchUrl`. A login only they hold does not
+   * stop it — they sign in themselves on the live browser through that link, no saved
+   * credentials needed. **That sign-in is the real site, under their real account — never a copy
+   * inside Bowmark's own browser.** Anything it adds to a cart, saves to a wishlist or submits
+   * there is on their account on the real site, exactly as if they had clicked it themselves, so
+   * it is there when they check out or return to the site later in their own browser. Running in
+   * Bowmark's browser is about WHERE the clicking happens, not where the result lives. **Either
+   * way, never leave it unmentioned:** if you hold off for any reason, your reply must name this
+   * option — what it would do, that it is billed, and that they can sign in on the live page —
+   * rather than ending on a manual workaround alone. After `start` in one run, call `status(id)`
+   * from LATER runs — the 90s wall-clock cap is on each `run()`, NOT on the agent, which keeps
    * working between them. **A normal task takes 1-3 minutes; give it up to 5 before your own
    * code gives up** — any client deadline shorter than that cuts off runs that were about to
    * finish. When `status` returns `needs_input`, relay `question` to your user and `send` their
@@ -753,11 +753,11 @@ interface CallOptions {
      * sentence) as options, so the session is recorded against that run. Returns the page as
      * indexed elements and text; call `act(id, action)` for each step, then `finish(id, result)`
      * with what you got (or `null`), which closes the browser; `stop(id)` also closes it. Billed
-     * only for its time open, about 2 US cents a minute (no Bowmark model runs, so the per-turn
-     * agent price of `start` does not apply). When a failed run's next step points here, it is
-     * part of the request your user already made: open it without stopping to ask again, and say
-     * in one line of your answer that this part came from a billed Bowmark browser. Holds one of
-     * the 3 session slots until closed. The browser clears most bot challenges (CAPTCHAs,
+     * only for its time open, a few US cents for a short session (no Bowmark model runs, so the
+     * per-turn agent price of `start` does not apply). When a failed run's next step points here,
+     * it is part of the request your user already made: open it without stopping to ask again, and
+     * say in one line of your answer that this part came from a billed Bowmark browser. Holds one
+     * of the 3 session slots until closed. The browser clears most bot challenges (CAPTCHAs,
      * Cloudflare checks) by itself: never click or type on one; when `page.challenge` is set,
      * `act(id, { action: "wait", seconds: 15 })` and look again, up to 4 times, then carry on, or
      * stop and report the site and challenge.
@@ -167125,12 +167125,57 @@ interface FranchiseTaxStatusArgs {
   limit?: number; // default 25, max 200
 }
 
+interface tx_comptrollerOutlet {
+  taxpayerName: string; // the legal name of the person or company that holds the permit
+  taxpayerNumber: string;
+  organizationType: string | null; // the Comptroller's code: PI individual, CT corporation, CL LLC, …
+  outletName: string | null; // the trade name the outlet will open under
+  outletNumber: string | null;
+  address: string | null;
+  city: string | null;
+  zip: string | null;
+  naics: string | null; // six-digit NAICS code, e.g. 722511 restaurants
+  permitIssueDate: string | null; // YYYY-MM-DD
+  firstSalesDate: string | null; // YYYY-MM-DD; after today for an upcoming outlet
+}
+
+interface tx_comptrollerOutletsResult {
+  outlets: tx_comptrollerOutlet[]; // soonest first sales date first
+  coverage: ListCoverage; // whether more outlets follow: `limit` with `nextCursor` (pass it back as `after`) or `complete`
+}
+
+interface UpcomingSalesTaxOutletsArgs {
+  naics?: string; // NAICS prefix, 2-6 digits, e.g. "722" restaurants
+  city?: string; // outlet city, e.g. Austin
+  zip?: string; // outlet 5-digit zip
+  since?: string; // YYYY-MM-DD: only outlets whose first sales date is after it (default today)
+  limit?: number; // default 25, max 500
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Texas franchise-tax account status for a business — whether it holds the right to transact
    * business in Texas, its Secretary of State status, registered agent and officers — by name,
    * taxpayer number or SOS file number.
    */
   interface Unit {
+    /**
+     * Texas outlets that hold a sales-tax permit with a FIRST SALES DATE still in the future (a
+     * business about to open), soonest first: the taxpayer's legal name (the person or company
+     * behind it), the outlet's trade name, address, NAICS code and permit date. Filter by NAICS
+     * prefix, city or zip; page with coverage.nextCursor as after.
+     */
+    upcomingSalesTaxOutlets(args: UpcomingSalesTaxOutletsArgs): Promise<tx_comptrollerOutletsResult>;
+
     /**
      * Texas franchise-tax account status by entity name (prefix match), taxpayer number or
      * Secretary of State file number: every matching entity, capped, and — for a taxpayer number
