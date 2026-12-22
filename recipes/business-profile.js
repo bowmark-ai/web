@@ -647,11 +647,14 @@ async function profile(row, known) {
   const skippedBlocks = [];
   const missing = [...(resolved.missing ?? [])];
 
-  for (const block of include) {
-    if (!BLOCKS.includes(block)) continue;
+  // Blocks do not depend on each other, so with no budget they run side by side: one after
+  // another, all eight blocks on HubSpot outlasted the run's time limit and hiring failed
+  // (prod run 513537f5, 2026-12-22). A budget needs the running total, so it keeps the order.
+  const runBlock = async (block) => {
+    if (!BLOCKS.includes(block)) return;
     if (overBudget(COST[block])) {
       skippedBlocks.push({ block, reason: "budget" });
-      continue;
+      return;
     }
     if (block === "socials") {
       out.socials = (basics.social ?? []).map((s) => ({ network: s.network, url: s.url, handle: s.handle ?? null }));
@@ -663,7 +666,7 @@ async function profile(row, known) {
       const li = bowmark.providers?.linkedin;
       if (!name) {
         skippedBlocks.push({ block, reason: "no business name to search by" });
-        continue;
+        return;
       }
       const t0 = Date.now();
       let people = [];
@@ -776,7 +779,7 @@ async function profile(row, known) {
       const addressForBlock = address || text(rawAddr);
       if (!nameForBlock && !domainForBlock) {
         skippedBlocks.push({ block, reason: "no business name or website to find reviews by" });
-        continue;
+        return;
       }
       const t0 = Date.now();
       try {
@@ -790,7 +793,7 @@ async function profile(row, known) {
             missing.push("reviews");
             skippedBlocks.push({ block, reason: "no review site lists this business" });
           }
-          continue;
+          return;
         }
         out.reviews = got.value;
         spent += COST.reviews;
@@ -799,14 +802,14 @@ async function profile(row, known) {
       } catch (e) {
         skippedBlocks.push({ block, reason: String(e?.message ?? e).slice(0, 160) });
       }
-      continue;
+      return;
     }
     if (block === "ads") {
       const nameForBlock = company || (basics.name && basics.name.length <= 60 ? basics.name : "");
       const domainForBlock = basics.domain ?? (domain || "");
       if (!nameForBlock && !domainForBlock) {
         skippedBlocks.push({ block, reason: "no business name or website to find ads by" });
-        continue;
+        return;
       }
       const t0 = Date.now();
       try {
@@ -815,7 +818,7 @@ async function profile(row, known) {
         trace.push({ key: `ads|${domainForBlock.toLowerCase()}|${nameForBlock.toLowerCase()}`, cached: false, ms: Date.now() - t0 });
         if (!got.value) {
           skippedBlocks.push({ block, reason: "no ad library answered" });
-          continue;
+          return;
         }
         out.ads = got.value;
         if (!got.value.platforms.length) missing.push("ads");
@@ -823,7 +826,7 @@ async function profile(row, known) {
       } catch (e) {
         skippedBlocks.push({ block, reason: String(e?.message ?? e).slice(0, 160) });
       }
-      continue;
+      return;
     }
     if (block === "hiring") {
       const domainForBlock = basics.domain ?? (domain || null);
@@ -834,7 +837,7 @@ async function profile(row, known) {
       const nameForBlock = company || label || (basics.name && basics.name.length <= 40 ? basics.name : "");
       if (!domainForBlock && !nameForBlock) {
         skippedBlocks.push({ block, reason: "no business name or website to find a careers board by" });
-        continue;
+        return;
       }
       const t0 = Date.now();
       try {
@@ -844,7 +847,7 @@ async function profile(row, known) {
         if (!got.value) {
           missing.push("hiring");
           skippedBlocks.push({ block, reason: "no job listing could be read" });
-          continue;
+          return;
         }
         out.hiring = got.value;
         if (!got.value.jobsWithPay) missing.push("hiring.pay");
@@ -853,7 +856,7 @@ async function profile(row, known) {
       } catch (e) {
         skippedBlocks.push({ block, reason: String(e?.message ?? e).slice(0, 160) });
       }
-      continue;
+      return;
     }
     if (block === "locations") {
       const nameForBlock = company || (basics.name && basics.name.length <= 60 ? basics.name : "");
@@ -861,7 +864,7 @@ async function profile(row, known) {
       const whereForBlock = town || text(rawAddr);
       if (!nameForBlock) {
         skippedBlocks.push({ block, reason: "no business name to find branches by" });
-        continue;
+        return;
       }
       const t0 = Date.now();
       try {
@@ -875,7 +878,7 @@ async function profile(row, known) {
             missing.push("locations");
             skippedBlocks.push({ block, reason: "no branch found under this name" });
           }
-          continue;
+          return;
         }
         out.locations = got.value;
         if (got.value.structure.kind === "unknown") missing.push("locations.structure");
@@ -883,7 +886,7 @@ async function profile(row, known) {
       } catch (e) {
         skippedBlocks.push({ block, reason: String(e?.message ?? e).slice(0, 160) });
       }
-      continue;
+      return;
     }
     if (block === "tech" || block === "news") {
       const domainForBlock = basics.domain ?? (domain || null);
@@ -893,7 +896,7 @@ async function profile(row, known) {
         if (block === "tech") {
           if (!domainForBlock) {
             skippedBlocks.push({ block, reason: "no website to read" });
-            continue;
+            return;
           }
           const key = `tech|${domainForBlock.toLowerCase()}`;
           const got = await bowmark.business.techSignals({ domain: domainForBlock });
@@ -904,7 +907,7 @@ async function profile(row, known) {
         } else {
           if (!nameForBlock) {
             skippedBlocks.push({ block, reason: "no business name to search by" });
-            continue;
+            return;
           }
           const key = `news|${nameForBlock.toLowerCase()}`;
           const got = await bowmark.business.news({ name: nameForBlock, ...(domainForBlock ? { domain: domainForBlock } : {}) });
@@ -917,7 +920,11 @@ async function profile(row, known) {
         skippedBlocks.push({ block, reason: String(e?.message ?? e).slice(0, 160) });
       }
     }
-  }
+  };
+  if (budgetUsd === null) await Promise.all(include.map(runBlock));
+  else for (const block of include) await runBlock(block);
+  const rank = (b) => include.indexOf(b);
+  blocksRun.sort((a, b) => rank(a) - rank(b));
 
   return {
     ...out,

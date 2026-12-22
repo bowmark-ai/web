@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,881 sites, generated 2026-12-22.
+# Every website Bowmark covers: 172,884 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -56315,6 +56315,7 @@ bhawsarayurveda.myshopify.com	Bhawsar Chemicals Pvt. Ltd.	10
 bhcase.hu	Bhcase	4
 bhcosmetics.com	BH Cosmetics	22
 bhcultivationsupplies.com	Seed2Harvest Garden Supplies	6
+bheliftparts.com	bheliftparts.com	14
 bhengraving.myshopify.com	Brown & Hartman Engraving	10
 bhfxpi-0j.myshopify.com	Dessert Holdings US Co.	10
 bhhdelawarecoffee.myshopify.com	Brew Haha!	10
@@ -64138,6 +64139,7 @@ centrecircleaudio.com.my	Hi Fi System Hifi Speaker system Home Cinema KL	6
 centrehifi.com	Centrehifi	4
 centriconnect.myshopify.com	CentriConnect	10
 centrixdental.com	Centrix	6
+centrmag.ru	centrmag.ru	1
 centroartesano.es	Centroartesano	22
 centron-puoti.myshopify.com	Centron Puoti	10
 centrotecnologico.edu.mx	centrotecnologico.edu.mx	10
@@ -123973,7 +123975,7 @@ novo-sales.myshopify.com	Novo Sales	10
 novobebe.com.br	novobebe.com.br	8
 novodiva.com	novodiva	22
 novology.com	Novology India	24
-novoluxlighting.com	novoluxlighting.com	12
+novoluxlighting.com	novoluxlighting.com	13
 novoma.com	Novoma	22
 novomins.com	Novomins Nutrition	22
 novoshoes.com.au	novoshoes.com.au	9
@@ -130820,7 +130822,7 @@ pinnacleblooms.org	pinnacleblooms.org	11
 pinnaclecase.in	pinnacle case	22
 pinnaclethemes.net	Pinnacle Themes	6
 pinned.co.za	Pinned	6
-pinnersconference.com	Pinners Conference	9
+pinnersconference.com	Pinners Conference	24
 pinnovators.myshopify.com	Pinnovators	10
 pino-bros-ink.myshopify.com	PINO BROS INK	10
 pinocchios-books-and-toys.myshopify.com	Pinocchios Books and Toys	10
@@ -144671,6 +144673,7 @@ shopdyi-com.myshopify.com	DYI Define Your Inspiration	10
 shopeangee.com	Shopeangee	6
 shopeasedailyds.co.in	Shop Ease Daily	22
 shopechoexposure.myshopify.com	shopechoexposure	10
+shopecs.com	shopecs.com	14
 shopedge.co.za	Shop Edge	6
 shopeeanalytics.com	shopeeanalytics.com	9
 shopeezy.pk	Shopeezy	4
