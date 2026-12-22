@@ -19,7 +19,9 @@
 //
 // What comes back (any field may be null; nothing is guessed):
 //   owner   { name, title, confidence, contactType, source, flags }
-//   phone   { number, confidence, contactType, source, flags }
+//   phone   { number, confidence, contactType, source, flags, revalidation }
+//           revalidation { lineType, publishedByBusiness, activity, reassignment }: offline checks only;
+//           activity and reassignment read "not-checked" (they need a paid lookup this recipe never makes)
 //   email   { address, confidence, contactType, source, flags }
 //   entityEdges  DBA/trade-name -> legal-name links, including stale or ambiguous aliases
 //   others  every other person or phone the sources named, so a human can overrule the pick
@@ -1151,6 +1153,48 @@ if (owner) {
     others.push({ kind: "owner", ...owner });
     step("ambiguity-refusal", "ambiguous", `refusing an owner flagged ${reasons.sort().join(", ")}`);
     owner = null;
+  }
+}
+
+// ---- phone revalidation: what the number itself, and where it came from, say ------------------
+// Offline checks only (no lookup is made, nothing is spent). A carrier line-type, an "is it still in
+// service" ping and a recycled-number check need a paid lookup this recipe does not make, so those
+// fields say "not-checked" instead of guessing. What it CAN say: a number that cannot ring a shop
+// (reserved or fictional 555-01xx, an N11 exchange, a premium 900 line), a toll-free line (an
+// answering service, shared by a chain), and whether the business itself published the number
+// (a city license, permit or inspection record) or only a map listing or a registry filer did.
+const reviewPhone = (p) => {
+  const d = phoneDigits(p.number);
+  const area = d.slice(0, 3), exch = d.slice(3, 6);
+  const reserved = exch === "555" && /^01\d\d$/.test(d.slice(6)) ? "fictional-555-01xx" : /^[2-9]11$/.test(exch) ? "n11-exchange" : area === "900" || area === "976" ? "premium-rate" : null;
+  const tollFree = /^8(00|33|44|55|66|77|88)$/.test(area);
+  const published = /permit|license|licence|inspection|application/i.test(p.source ?? "") && !/Map listing/i.test(p.source ?? "") && p.contactType === "business";
+  const flags = new Set(p.flags ?? []);
+  if (reserved) flags.add(`unreachable-${reserved}`);
+  if (tollFree) flags.add("toll-free");
+  const out = {
+    ...p,
+    flags: [...flags],
+    revalidation: {
+      lineType: reserved ? "not-a-working-line" : tollFree ? "toll-free" : "landline-or-mobile-unknown",
+      publishedByBusiness: published,
+      activity: "not-checked",
+      reassignment: "not-checked",
+      checkedOffline: true,
+    },
+  };
+  if ((reserved || tollFree) && out.confidence !== "low") out.confidence = "low";
+  return out;
+};
+if (phone) {
+  const reviewed = reviewPhone(phone);
+  if (reviewed.revalidation.lineType === "not-a-working-line") {
+    others.push({ kind: "phone", ...reviewed });
+    step("phone-revalidation", "refused", `the phone ${phoneDigits(phone.number)} cannot be a working business line (${reviewed.flags.filter((f) => f.startsWith("unreachable-")).join(", ")}); not returned as the phone`);
+    phone = null;
+  } else {
+    phone = reviewed;
+    step("phone-revalidation", "ok", `line type ${reviewed.revalidation.lineType}; ${reviewed.revalidation.publishedByBusiness ? "published by the business to a city record" : "not from a city record the business filed"}; activity and reassignment need a paid lookup (not made)`);
   }
 }
 

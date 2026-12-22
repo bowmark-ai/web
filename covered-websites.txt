@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,878 sites, generated 2026-12-22.
+# Every website Bowmark covers: 172,881 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -54302,7 +54302,7 @@ batuk.com.ar	batuk.com.ar	8
 baturina-homewear.com	Baturina-homewear	4
 batuwatch.net	Batuwatch	4
 baubauwall.com	BAUBAUWALL Wallpapers	6
-baubay.de	baubay.de	6
+baubay.de	baubay.de	12
 bauble-boutique-shop.myshopify.com	Aaniya Boutique	10
 baublebar.com	BaubleBar	19
 bauchemie.at	Bauchemie.at	10
@@ -71623,7 +71623,7 @@ davidrio.com	David Rio San Francisco	8
 davids-jewellers.myshopify.com	David's Jewellers	10
 davids-usa.com	Davids Health Sciences, Inc.	10
 davidsalinasministries.myshopify.com	Newpsalm LLC	10
-davidsbridal.com	David's Bridal	24
+davidsbridal.com	David's Bridal	9
 davidscookies.com	David's Cookies	22
 davidshaw.co.nz	David Shaw	6
 davidshingler.myshopify.com	ART OF DAVID SHINGLER	10
@@ -72494,7 +72494,7 @@ deltapluspvt.com	Delta Plus Pvt	6
 deltarentals.com.au	Delta Rentals	6
 deltaroam.com	Delta Roam	22
 deltatrak.com	Deltatrak	4
-deltoroshoes.com	deltoroshoes.com	1
+deltoroshoes.com	deltoroshoes.com	14
 deltron-3030.myshopify.com	Deltron 3030	10
 deluccawinesuy.myshopify.com	Tienda De Lucca	10
 deluem.com	Deluem	24
@@ -80135,7 +80135,7 @@ euroflavor.myshopify.com	EuroFlavor	10
 eurofresh.fi	Euro Fresh	6
 eurofurn.com.au	Eurofurn	6
 euroholds.ru	Euroholds	6
-eurokos.lt	eurokos.lt	25
+eurokos.lt	eurokos.lt	27
 eurom.nl	Eurom	4
 euromatchr.fr	Euromatchr	4
 euromedicausa.com	EuroMedica	6
@@ -108499,7 +108499,7 @@ licht-geluid.nl	Licht-geluid	4
 lichtbild.com	lichtbild.com	7
 lichttechnik24.de	Lichttechnik24.de	22
 liciabeads.myshopify.com	LiciaBeads	10
-lician.com	lician.com	41
+lician.com	lician.com	47
 lick.com	Lick	22
 lick2cum.com	Lick2cum	6
 lickd.co	lickd.co	8
@@ -122528,7 +122528,7 @@ nextdars.ir	Nextdars	4
 nextdaylocks.co.uk	nextdaylocks.co.uk	12
 nextdaysafety.com.au	Next Day Safety	6
 nextdayukmed.com	nextdayukmed.com	6
-nextdoor.com	Nextdoor — neighborhood feed, local recommendations and business pages	2
+nextdoor.com	Nextdoor — neighborhood feed, local recommendations and business pages	5
 nextdoorrecords.myshopify.com	Next Door Records	10
 nexterahealth.net	Your one-spot access to quality wellbeing	6
 nexteva.com	Nexteva	4
@@ -128702,6 +128702,7 @@ patientwolfgin.com	Patient Wolf Gin Co.	6
 patinc.info	PAT Inc.	6
 patinetestore.com	Patinetestore	4
 patioandtable.com	Patio And Table Handcrafted Outdoor Stone Tables Fire Pits Luxury Furniture	6
+patioproductions.com	patioproductions.com	16
 patiostyle.ae	PATIO-STYLE	6
 patiosun.myshopify.com	PatioSun	10
 patipata-be.myshopify.com	PatiPata	10
@@ -140030,7 +140031,7 @@ russound.com	Russound	4
 russtechengineering.com	Russtechengineering	4
 rust-belt-press.myshopify.com	Rust Belt Love	10
 rust-bros-apparel.myshopify.com	Rust Bros Apparel	10
-rust.wiki	rust.wiki	61
+rust.wiki	rust.wiki	195
 rustans.com	Rustan's	22
 rustedrelics.ca	Rusted Relics Guitar Graphics	6
 rustic-charm-candles.myshopify.com	Rustic Charm Candles	10
@@ -162239,6 +162240,7 @@ tvstoreonline.com	TVStoreOnline	22
 tvtimemachine.myshopify.com	TV Time Machine	10
 tvwikilink2.org	tvwikilink2.org	10
 tvwikilink3.org	tvwikilink3.org	10
+tvwikilink4.org	tvwikilink4.org	10
 tvwikilnk.org	tvwikilnk.org	10
 tvwikilnk1.org	tvwikilnk1.org	10
 tvwikilnk2.org	tvwikilnk2.org	10
@@ -168494,6 +168496,7 @@ whatjobs.com	whatjobs.com	8
 whatkatiedid.com	What Katie Did	8
 whatknot.ca	Whatknot Fibre Art & Design	6
 whatnews.cz	Whatnews	4
+whatnow.com	WhatNow	1
 whats-your-passion-jewelry.myshopify.com	What's Your Passion Jewelry	10
 whatsaifor.com	whatsaifor.com	2
 whatsapp-marketing-chats.myshopify.com	WhatsApp Marketing & Chats	8

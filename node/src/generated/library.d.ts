@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: def9e33950ccdf34a31ce3cf53c1efa9287c03e97fd939b74e211e09d7114765
-// 104 capabilities, 1242 providers, 7807 typed functions, 20 refused.
+// Manifest version: 9deb7ecd7e0bd42dd3c050e63bf459b9d3182577df72b04a3be846fbf8218f3f
+// 104 capabilities, 1243 providers, 7811 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,849 sites under bowmark.sites, 471,915 functions, sharing 6,809 interface(s).
 //
@@ -115023,6 +115023,59 @@ interface nextdoorCity {
   favorites: { section: string; businesses: { name: string; url: string; favorites: number | null }[] }[];
 }
 
+interface nextdoorListArgs {
+  city: string;
+  limit?: number; // default 200, max 2000
+  offset?: number;
+  after?: string; // coverage.nextCursor from the previous page of the SAME city
+}
+
+interface nextdoorNeighborhoodList {
+  city: string;
+  total: number;
+  offset: number;
+  neighborhoods: { title: string; url: string; slug: string }[];
+  coverage: ListCoverage; // how much of the city's list this answer is; pass coverage.nextCursor back as after
+}
+
+interface nextdoorGetNeighborhoodArgs {
+  slug: string;
+}
+
+interface nextdoorNeighborhood {
+  slug: string;
+  title: string;
+  url: string;
+  residentsCount: string | null;
+  stats: Record<string, string | number>;
+  attributes: string[];
+  interests: string[];
+  mapBounds: string; // south,west,north,east
+  heroImageUrl: string;
+  faqs: { question: string; answer: string }[];
+  nearby: { name: string; slug: string; latitude: number | null; longitude: number | null }[];
+  agencies: string[];
+  favorites: { section: string; businesses: { name: string; url: string }[] }[];
+  forSale: { title: string; price: string; isFree: boolean; isSold: boolean; url: string }[];
+  events: nextdoorLink[];
+  groups: nextdoorLink[];
+}
+
+interface nextdoorTopics {
+  city: string;
+  topics: { topic: string; title: string; url: string }[];
+  coverage: ListCoverage; // the city page carries every topic it offers, so one read is the whole list
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Nextdoor: public city, neighborhood, local-recommendation and business-page reads; the
    * neighborhood feed, posts and messages through the caller's own sign-in.
@@ -115039,6 +115092,24 @@ interface nextdoorCity {
      * neighbor-favorite businesses.
      */
     getCity(args: nextdoorGetCityArgs): Promise<nextdoorCity>;
+
+    /**
+     * List the neighborhoods Nextdoor has in a city, with each one's name and slug, from the
+     * public city page.
+     */
+    listNeighborhoods(args: nextdoorListArgs): Promise<nextdoorNeighborhoodList>;
+
+    /**
+     * Read one public neighborhood page: residents, interests, FAQs, nearby neighborhoods,
+     * favorite businesses, For Sale items, events and groups.
+     */
+    getNeighborhood(args: nextdoorGetNeighborhoodArgs): Promise<nextdoorNeighborhood>;
+
+    /**
+     * List the recommendation topics (/ask/<topic>/) a city page offers, the door to local
+     * recommendations.
+     */
+    listRecommendationTopics(args: nextdoorListArgs): Promise<nextdoorTopics>;
   }
 }
 
@@ -175215,6 +175286,37 @@ interface WsgcSearch {
      * description, image and product-page link.
      */
     searchProducts(args: WsgcSearchArgs): Promise<WsgcSearch>;
+  }
+}
+
+declare namespace BowmarkProvider_whatnow {
+  // ── WhatNow — the unit's own declarations, verbatim ──
+interface WhatnowComingSoon {
+  title: string; // The story's headline.
+  url: string; // The story on whatnow.com.
+  publishedAt: string | null; // ISO time the story ran.
+  category: string | null; // WhatNow's section, e.g. "Restaurants".
+  businessName: string | null; // The business the story is about (best guess: the bold name the headline repeats).
+  address: string | null; // First street address in the story, e.g. "2827 N Clark Street".
+  owners: string[]; // Names the story prints as owner(s). Empty when it names none.
+  links: { instagram: string | null; facebook: string | null; website: string | null }; // The business's own pages the story links, null when it links none.
+}
+
+  /**
+   * WhatNow's local "coming soon" stories for a metro: new restaurants, shops and venues days to
+   * weeks before they open, with the owner's name, the street address and the business's own
+   * site or social links. No sign-in.
+   */
+  interface Unit {
+    /**
+     * comingSoon({ city: "chicago", since?: "2026-12-01", limit?: 20 }) reads WhatNow's RSS for
+     * one metro (the slug in whatnow.com/<city>/) and returns its recent coming-soon stories as
+     * rows: title, url, publishedAt, businessName, address, owners (names the story prints as the
+     * owner), and links { instagram, facebook, website } to the business's own pages. About one
+     * story a day per metro. The array carries `coverage`; pass `coverage.nextCursor` back as
+     * `after` to read on.
+     */
+    comingSoon(args: {city: string, since?: string /* Only stories on or after this date. */, after?: string /* coverage.nextCursor of an earlier answer: the next stories. */, limit?: number /* At most this many, newest first (max 50). */}): Promise<WhatnowComingSoon[]>;
   }
 }
 
@@ -1192861,6 +1192963,7 @@ interface BowmarkProviders {
   wellnessliving: BowmarkProvider_wellnessliving.Unit;
   wellsfargo: BowmarkProvider_wellsfargo.Unit;
   westelm: BowmarkProvider_westelm.Unit;
+  whatnow: BowmarkProvider_whatnow.Unit;
   whatsapp: BowmarkProvider_whatsapp.Unit;
   wholefoodsmarket: BowmarkProvider_wholefoodsmarket.Unit;
   wikidata: BowmarkProvider_wikidata.Unit;

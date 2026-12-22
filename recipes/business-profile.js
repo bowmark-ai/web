@@ -12,6 +12,8 @@
 //   address   string?    its street address (works with no website)
 //   town      string?    where it is, picks the right LinkedIn page
 //   include   string[]?  blocks to turn on: "socials", "people", "tech", "news", "reviews", "ads", "hiring", "locations". Default none.
+//   reviews   object?    { complaints }: lowest-rated reviews to read per site for complaint themes
+//                        (0-50, default 10; 0 keeps only the ratings)
 //   people    object?    { max, roles, named }: how many people to return (1-10, default 10), which
 //                        roles to keep: "decides" (owner, founder, C-level, president) or
 //                        "owns-work" (director, head, manager, lead), default both; and up to 5
@@ -51,7 +53,8 @@ const rowsIn = Array.isArray(input.rows) ? input.rows : null;
 if (rowsIn && rowsIn.length > 25) throw new Error("input.rows holds at most 25 rows");
 
 // Rough vendor cost per block, USD (measured page reads dominate); `spent` adds what ran.
-const COST = { identity: 0.0002, socials: 0, people: 0.01, named: 0.002, tech: 0, news: 0, reviews: 0.001, ads: 0.001, hiring: 0, locations: 0.001 };
+// reviews 0.0035: Lou Malnati's with complaints read on 3 sites, run c5a8c661 vendorCostUsd $0.0038 (2026-12-22).
+const COST = { identity: 0.0002, socials: 0, people: 0.01, named: 0.002, tech: 0, news: 0, reviews: 0.0035, ads: 0.001, hiring: 0, locations: 0.001 };
 const namedIn = Array.isArray(input.people?.named)
   ? [...new Set(input.people.named.map(text).filter(Boolean))].slice(0, 5)
   : [];
@@ -121,8 +124,28 @@ async function lookupNamed(person, ctx) {
   return row;
 }
 
-// reviews block: star rating and review count off each review site that lists the business
-// (the business-reviews recipe reads complaint themes too; this block keeps the headline).
+// reviews block: star rating and review count off each review site that lists the business,
+// then its lowest-rated reviews grouped into complaint themes (the same shape the
+// business-reviews recipe returns: ratings, overall, complaints { read, themes }).
+const reviewDepth = Number.isFinite(input.reviews?.complaints) ? Math.min(50, Math.max(0, Math.floor(input.reviews.complaints))) : 10;
+const REV_THEMES = [
+  ["Customer service", /\b(customer service|support|rude|unhelpful|ignored|attitude|manager|staff|waiter|waitress|our server|the server was)\b/i],
+  ["No reply or follow-up", /\b(no (reply|response|answer|call back)|never (heard|called|responded|replied|got back)|unanswered|ghosted|can'?t reach|no one (answers|picks up))\b/i],
+  ["Wait or slow", /\b(wait(ed|ing)?|slow|took (forever|hours|an hour)|late|delay(ed)?|long line)\b/i],
+  ["Price or value", /\b(overpriced|expensive|price[ds]?|pricey|rip[- ]?off|not worth|costs?|costly)\b/i],
+  ["Billing, refunds or cancelling", /\b(billed|billing|overbill(ed|ing)?|double[- ]charged|charg(e|ed|es)|refund|cancel(led|ling|lation)?|subscription|renewal|contract|invoice|scam)\b/i],
+  ["Quality", /\b(was cold|were cold|cold food|lukewarm|stale|burnt|bland|undercooked|tasteless|poor quality|low quality|broke(n)?|defective|terrible food)\b/i],
+  ["Wrong or missing order", /\b(wrong order|missing (items?|food|from|sauce|drinks?|part of)|forgot|never (arrived|received|delivered)|incorrect order|not delivered)\b/i],
+  ["Cleanliness", /\b(dirty|filthy|unclean|gross|smell(s|ed|y)?|cockroach|roach|bugs? in|hair in)\b/i],
+  ["Product bugs or reliability", /\b(bug(gy|s)?|crash(es|ed)?|glitch|outage|downtime|went down|is down|doesn'?t work|not working|errors?)\b/i],
+  ["Hard to use", /\b(confusing|complicated|clunky|hard to use|difficult to use|steep learning|not intuitive)\b/i],
+];
+const revClean = (s) =>
+  text(s)
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 const revNorm = (s) =>
   text(s)
     .normalize("NFKD")
@@ -154,6 +177,16 @@ async function readReviews(name, domain, address) {
   const ratings = [];
   const missing = [];
   const failed = [];
+  const low = []; // { site, rating, text, url }: reviews of 2 stars or less
+  const lowOf = (site, rows) => {
+    for (const r of Array.isArray(rows) ? rows : []) {
+      if (!r || typeof r !== "object") continue;
+      const t = revClean(r.text);
+      if (!t || revNum(r.rating) == null || r.rating > 2) continue;
+      if (low.some((x) => x.text === t)) continue; // the same review on two sites counts once
+      low.push({ site, rating: r.rating, text: t, url: typeof r.url === "string" ? r.url : null });
+    }
+  };
   const key = revStreet(address);
   const pickOne = (site, list, addrOf) => {
     const same = list.filter((p) => revSame(p.name, name));
@@ -170,8 +203,28 @@ async function readReviews(name, domain, address) {
     try {
       const places = await bowmark.providers.google_maps.searchPlaces({ query: [name, address].filter(Boolean).join(" ") });
       const place = pickOne("Google Maps", Array.isArray(places) ? places : [], (p) => p.streetAddress ?? p.address ?? null);
-      if (place) ratings.push({ site: "google", rating: revNum(place.rating), outOf: 5, count: revNum(place.reviewCount), url: place.url ?? null });
-      else missing.push("google");
+      if (place) {
+        const row = {
+          site: "google",
+          rating: revNum(place.rating),
+          outOf: 5,
+          count: revNum(place.reviewCount),
+          url: place.url ?? null,
+          name: place.name ?? null,
+          address: place.address ?? null,
+        };
+        ratings.push(row);
+        if (reviewDepth && !place.featureId) warnings.push("Google Maps gave no place id, so its reviews were not read.");
+        if (reviewDepth && place.featureId) {
+          try {
+            const page = await bowmark.providers.google_maps.listReviews({ featureId: place.featureId, sort: "lowest", limit: reviewDepth });
+            if (revNum(page?.reviewCount) != null && (row.count == null || page.reviewCount > row.count)) row.count = page.reviewCount;
+            lowOf("google", (page?.reviews ?? []).map((r) => ({ rating: r.rating, text: r.text, url: r.link })));
+          } catch (e) {
+            warnings.push(`Google Maps reviews could not be read: ${err1(e)}.`);
+          }
+        }
+      } else missing.push("google");
     } catch (e) {
       failed.push("google");
       warnings.push(`Google Maps search failed: ${err1(e)}.`);
@@ -180,8 +233,27 @@ async function readReviews(name, domain, address) {
       try {
         const found = await bowmark.providers.yelp.search({ term: name, location: address, limit: 10 });
         const biz = pickOne("Yelp", Array.isArray(found) ? found : [], (b) => b.location?.address1 ?? null);
-        if (biz) ratings.push({ site: "yelp", rating: revNum(biz.rating), outOf: 5, count: revNum(biz.reviewCount), url: biz.url ?? null });
-        else missing.push("yelp");
+        if (biz) {
+          ratings.push({
+            site: "yelp",
+            rating: revNum(biz.rating),
+            outOf: 5,
+            count: revNum(biz.reviewCount),
+            url: biz.url ?? null,
+            name: biz.name ?? null,
+            address: Array.isArray(biz.location?.displayAddress)
+              ? biz.location.displayAddress.join(", ") || null
+              : text(biz.location?.displayAddress) || null,
+          });
+          if (reviewDepth) {
+            try {
+              const page = await bowmark.providers.yelp.getReviews({ business: biz.alias ?? biz.url, sort: "lowest", stars: [1, 2], limit: reviewDepth });
+              lowOf("yelp", (page?.reviews ?? []).map((r) => ({ rating: r.rating, text: r.text, url: r.url ?? biz.url })));
+            } catch (e) {
+              warnings.push(`Yelp reviews could not be read: ${err1(e)}.`);
+            }
+          }
+        } else missing.push("yelp");
       } catch (e) {
         failed.push("yelp");
         warnings.push(`Yelp search failed: ${err1(e)}.`);
@@ -190,10 +262,14 @@ async function readReviews(name, domain, address) {
   }
   if (domain) {
     try {
-      const got = await bowmark.reviews.forCompany({ name: name || domain.split(".")[0], domain, sources: ["trustpilot"], limit: 1 });
+      const got = await bowmark.reviews.forCompany({ name: name || domain.split(".")[0], domain, sources: ["trustpilot"], limit: Math.max(reviewDepth * 2, 1) });
       const t = got?.sources?.trustpilot;
-      if (t && (revNum(t.reviewCount) ?? 0) > 0) ratings.push({ site: "trustpilot", rating: revNum(t.stars), outOf: 5, count: revNum(t.reviewCount), url: t.url ?? null });
-      else missing.push("trustpilot");
+      if (t && (revNum(t.reviewCount) ?? 0) > 0) {
+        ratings.push({ site: "trustpilot", rating: revNum(t.stars), outOf: 5, count: revNum(t.reviewCount), url: t.url ?? null, name: t.name ?? null, address: null });
+        const rows = Array.isArray(got?.reviews) ? got.reviews : [];
+        if (reviewDepth) lowOf("trustpilot", rows.filter((r) => r && r.source === "trustpilot").slice(0, reviewDepth * 2));
+      } else missing.push("trustpilot");
+      for (const w of Array.isArray(got?.warnings) ? got.warnings : []) warnings.push(w);
     } catch (e) {
       failed.push("trustpilot");
       warnings.push(`Trustpilot could not be read: ${err1(e)}.`);
@@ -201,6 +277,20 @@ async function readReviews(name, domain, address) {
   }
   const rated = ratings.filter((r) => r.rating != null && r.count);
   const total = rated.reduce((s, r) => s + r.count, 0);
+  const themes = [];
+  for (const [theme, re] of REV_THEMES) {
+    const hits = low.filter((r) => re.test(r.text));
+    if (!hits.length) continue;
+    const ex = hits[0];
+    themes.push({
+      theme,
+      reviews: hits.length,
+      share: Math.round((hits.length / low.length) * 100) / 100,
+      example: { site: ex.site, rating: ex.rating, text: ex.text.length > 240 ? `${ex.text.slice(0, 237)}...` : ex.text, url: ex.url },
+    });
+  }
+  themes.sort((a, b) => b.reviews - a.reviews);
+  if (reviewDepth && ratings.length && !low.length) missing.push("complaints");
   return {
     warnings,
     failed,
@@ -209,6 +299,7 @@ async function readReviews(name, domain, address) {
       ? {
           ratings,
           overall: total ? { rating: Math.round((rated.reduce((s, r) => s + r.rating * r.count, 0) / total) * 10) / 10, count: total } : null,
+          complaints: { read: low.length, themes },
         }
       : null,
   };
@@ -702,6 +793,7 @@ async function profile(row, known) {
           continue;
         }
         out.reviews = got.value;
+        spent += COST.reviews;
         for (const s of got.missing) missing.push(`reviews.${s}`);
         blocksRun.push(block);
       } catch (e) {

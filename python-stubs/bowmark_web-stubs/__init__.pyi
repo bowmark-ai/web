@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: def9e33950ccdf34a31ce3cf53c1efa9287c03e97fd939b74e211e09d7114765
-# 104 capabilities, 1242 providers, 7779 typed functions, 20 refused.
+# Manifest version: 9deb7ecd7e0bd42dd3c050e63bf459b9d3182577df72b04a3be846fbf8218f3f
+# 104 capabilities, 1243 providers, 7783 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -75737,6 +75737,88 @@ class Prv_nextdoor_nextdoorCity_Out_favorites_item_Out_businesses_item_Out(Typed
     url: str
     favorites: float | None
 
+class Prv_nextdoor_nextdoorListArgs_In(TypedDict):
+    city: str
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_nextdoor_nextdoorNeighborhoodList_Out(TypedDict):
+    city: str
+    total: float
+    offset: float
+    neighborhoods: list[Prv_nextdoor_nextdoorNeighborhoodList_Out_neighborhoods_item_Out]
+    coverage: Prv_nextdoor_ListCoverage_Out
+
+class Prv_nextdoor_nextdoorNeighborhoodList_Out_neighborhoods_item_Out(TypedDict):
+    title: str
+    url: str
+    slug: str
+
+class Prv_nextdoor_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_nextdoor_nextdoorGetNeighborhoodArgs_In(TypedDict):
+    slug: str
+
+class Prv_nextdoor_nextdoorNeighborhood_Out(TypedDict):
+    slug: str
+    title: str
+    url: str
+    residentsCount: str | None
+    stats: Mapping[str, str | float]
+    attributes: list[str]
+    interests: list[str]
+    mapBounds: str
+    heroImageUrl: str
+    faqs: list[Prv_nextdoor_nextdoorNeighborhood_Out_faqs_item_Out]
+    nearby: list[Prv_nextdoor_nextdoorNeighborhood_Out_nearby_item_Out]
+    agencies: list[str]
+    favorites: list[Prv_nextdoor_nextdoorNeighborhood_Out_favorites_item_Out]
+    forSale: list[Prv_nextdoor_nextdoorNeighborhood_Out_forSale_item_Out]
+    events: list[Prv_nextdoor_nextdoorLink_Out]
+    groups: list[Prv_nextdoor_nextdoorLink_Out]
+
+class Prv_nextdoor_nextdoorNeighborhood_Out_faqs_item_Out(TypedDict):
+    question: str
+    answer: str
+
+class Prv_nextdoor_nextdoorNeighborhood_Out_nearby_item_Out(TypedDict):
+    name: str
+    slug: str
+    latitude: float | None
+    longitude: float | None
+
+class Prv_nextdoor_nextdoorNeighborhood_Out_favorites_item_Out(TypedDict):
+    section: str
+    businesses: list[Prv_nextdoor_nextdoorNeighborhood_Out_favorites_item_Out_businesses_item_Out]
+
+class Prv_nextdoor_nextdoorNeighborhood_Out_favorites_item_Out_businesses_item_Out(TypedDict):
+    name: str
+    url: str
+
+class Prv_nextdoor_nextdoorNeighborhood_Out_forSale_item_Out(TypedDict):
+    title: str
+    price: str
+    isFree: bool
+    isSold: bool
+    url: str
+
+class Prv_nextdoor_nextdoorTopics_Out(TypedDict):
+    city: str
+    topics: list[Prv_nextdoor_nextdoorTopics_Out_topics_item_Out]
+    coverage: Prv_nextdoor_ListCoverage_Out
+
+class Prv_nextdoor_nextdoorTopics_Out_topics_item_Out(TypedDict):
+    topic: str
+    title: str
+    url: str
+
 class Prv_nfa_futures_org_NfaEntity_Out(TypedDict):
     nfaId: str
     name: str
@@ -116985,6 +117067,27 @@ class Prv_westelm_WsgcProduct_Out(TypedDict):
     description: str
     imageUrl: str | None
     flags: list[str]
+
+class Prv_whatnow_comingSoon_args_In(TypedDict):
+    city: str
+    since: NotRequired[str]
+    after: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_whatnow_WhatnowComingSoon_Out(TypedDict):
+    title: str
+    url: str
+    publishedAt: str | None
+    category: str | None
+    businessName: str | None
+    address: str | None
+    owners: list[str]
+    links: Prv_whatnow_WhatnowComingSoon_Out_links_Out
+
+class Prv_whatnow_WhatnowComingSoon_Out_links_Out(TypedDict):
+    instagram: str | None
+    facebook: str | None
+    website: str | None
 
 class Prv_whatsapp_WhatsappMyProfile_Out(TypedDict):
     phone: str | None
@@ -161224,6 +161327,21 @@ class Prv_nextdoor(Protocol):
         neighbor-favorite businesses.
         """
 
+    async def listNeighborhoods(self, args: Prv_nextdoor_nextdoorListArgs_In, /) -> Prv_nextdoor_nextdoorNeighborhoodList_Out:
+        """List the neighborhoods Nextdoor has in a city, with each one's name and slug, from the
+        public city page.
+        """
+
+    async def getNeighborhood(self, args: Prv_nextdoor_nextdoorGetNeighborhoodArgs_In, /) -> Prv_nextdoor_nextdoorNeighborhood_Out:
+        """Read one public neighborhood page: residents, interests, FAQs, nearby neighborhoods,
+        favorite businesses, For Sale items, events and groups.
+        """
+
+    async def listRecommendationTopics(self, args: Prv_nextdoor_nextdoorListArgs_In, /) -> Prv_nextdoor_nextdoorTopics_Out:
+        """List the recommendation topics (/ask/<topic>/) a city page offers, the door to local
+        recommendations.
+        """
+
 class Prv_nfa_futures_org(Protocol):
     """NFA's own BASIC registry — search a firm or individual by name, or look one up by NFA
     ID, for its current membership status, registration types and whether it carries
@@ -180153,6 +180271,21 @@ class Prv_westelm(Protocol):
         description, image and product-page link.
         """
 
+class Prv_whatnow(Protocol):
+    """WhatNow's local "coming soon" stories for a metro: new restaurants, shops and venues
+    days to weeks before they open, with the owner's name, the street address and the
+    business's own site or social links. No sign-in.
+    """
+
+    async def comingSoon(self, args: Prv_whatnow_comingSoon_args_In, /) -> list[Prv_whatnow_WhatnowComingSoon_Out]:
+        """comingSoon({ city: "chicago", since?: "2026-12-01", limit?: 20 }) reads WhatNow's RSS
+        for one metro (the slug in whatnow.com/<city>/) and returns its recent coming-soon
+        stories as rows: title, url, publishedAt, businessName, address, owners (names the story
+        prints as the owner), and links { instagram, facebook, website } to the business's own
+        pages. About one story a day per metro. The array carries `coverage`; pass
+        `coverage.nextCursor` back as `after` to read on.
+        """
+
 class Prv_whatsapp(Protocol):
     """WhatsApp, Meta's messaging app: preview public Channels, group invite links and business
     catalogs, search the Help Center; signed in through WhatsApp Web, read and search the
@@ -185125,6 +185258,7 @@ class BowmarkProviders(Protocol):
     wellnessliving: Prv_wellnessliving
     wellsfargo: Prv_wellsfargo
     westelm: Prv_westelm
+    whatnow: Prv_whatnow
     whatsapp: Prv_whatsapp
     wholefoodsmarket: Prv_wholefoodsmarket
     wikidata: Prv_wikidata

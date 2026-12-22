@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: def9e33950ccdf34a31ce3cf53c1efa9287c03e97fd939b74e211e09d7114765
-// 7779 checked, 20 unchecked.
+// Manifest version: 9deb7ecd7e0bd42dd3c050e63bf459b9d3182577df72b04a3be846fbf8218f3f
+// 7783 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "def9e33950ccdf34a31ce3cf53c1efa9287c03e97fd939b74e211e09d7114765",
+  "version": "9deb7ecd7e0bd42dd3c050e63bf459b9d3182577df72b04a3be846fbf8218f3f",
   "units": {
     "address_validation": {
       "defs": {
@@ -165749,6 +165749,51 @@ export const VALIDATORS: ValidatorTable = {
               "optional": false
             }
           ]
+        },
+        "nextdoorGetNeighborhoodArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "nextdoorListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -165771,11 +165816,44 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "listNeighborhoods": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "nextdoorListArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getNeighborhood": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "nextdoorGetNeighborhoodArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listRecommendationTopics": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "nextdoorListArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "findCity": "304c4b64b0315a9d",
-        "getCity": "91508b309692d485"
+        "findCity": "d7264464d365947a",
+        "getCity": "632c651ceb1e0117",
+        "listNeighborhoods": "d74b14ecfda7ed95",
+        "getNeighborhood": "2a385b133f6a55e1",
+        "listRecommendationTopics": "e6b27025363b9997"
       }
     },
     "providers.nfa_futures_org": {
@@ -253806,6 +253884,53 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "searchProducts": "76bf3bce1dc6f22e"
+      }
+    },
+    "providers.whatnow": {
+      "defs": {},
+      "functions": {
+        "comingSoon": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "city",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "since",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "comingSoon": "1a71d74ebda0d1ec"
       }
     },
     "providers.whatsapp": {
