@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,877 sites, generated 2026-12-22.
+# Every website Bowmark covers: 172,878 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -50468,7 +50468,6 @@ arpege-deli.myshopify.com	レストラン アルページュ	10
 arpikrikorian.com	Arpi Krikorian	6
 arquives.ca	Arquives	4
 arrae.com	Arrae	22
-arrakoutdoor.de	arrakoutdoor.de	9
 arran-coast.myshopify.com	Arran COAST	10
 arran-studios.com	Arran Studios	22
 arran.com	ARRAN Sense of Scotland	24
@@ -60098,7 +60097,7 @@ brocantemajolie.com	Brocante Ma Jolie	6
 broccololawnandlandscape.com	Broccololawnandlandscape	4
 broccyourbody.com	Broccyourbody	4
 brochetperche.fr	HechtundBarsch.de	22
-brochuwalker.com	Brochu Walker	24
+brochuwalker.com	Brochu Walker	9
 brockgroup.com	brockgroup.com	10
 brocklebys.co.uk	Brockleby's	6
 brockmanfarms.myshopify.com	Brockman Farms	10
@@ -60856,7 +60855,7 @@ burbankcards.com	burbankcards.com	16
 burchdabikes.com	Burchda Bikes	22
 burchtreebladeworks.myshopify.com	burchtreebladeworks	10
 burdastyle.com	burdastyle.com	28
-burdastyle.fr	burdastyle.fr	25
+burdastyle.fr	burdastyle.fr	28
 burde.com	Burde	22
 burdeens.com	Burdeen's Jewelry	22
 burdickchocolate.com	L.A. Burdick Chocolates	22
@@ -88415,7 +88414,7 @@ glamira.com.br	glamira.com.br	18
 glamira.com.do	glamira.com.do	18
 glamira.com.ec	glamira.com.ec	18
 glamira.com.gt	glamira.com.gt	19
-glamira.com.kw	glamira.com.kw	18
+glamira.com.kw	glamira.com.kw	19
 glamira.com.mt	glamira.com.mt	19
 glamira.com.my	glamira.com.my	19
 glamira.com.pa	glamira.com.pa	18
@@ -95753,7 +95752,7 @@ hth.co.tz	HTH	6
 hthughes.com	HT Hughes	6
 htindiatech.com	HT India	6
 htl.lt	htl.lt	4
-html5animationtogif.com	html5animationtogif.com	18
+html5animationtogif.com	html5animationtogif.com	12
 htmlweb.ru	htmlweb.ru	9
 htpglit.myshopify.com	HTPG	10
 htrk.myshopify.com	HTRK STORE	10
@@ -107172,6 +107171,7 @@ lavera.de	lavera Naturkosmetik	22
 laverne.co	laverne.co	14
 laverne.com	laverne.com	17
 laveta.ro	Laveta.ro	6
+lavetir.com	lavetir.com	19
 laviadellargilla.myshopify.com	La Via Dell'Argilla	10
 lavianojewelers.com	Laviano Jewelers	22
 lavichic.mt	Lavichic	6
@@ -110925,6 +110925,7 @@ ltdsports.myshopify.com	LTDSports	10
 ltegear.com.au	LTEGear	6
 ltr-music-and-video-popup.myshopify.com	LTR | Music & Video Popup	8
 lts-flyfishing.com	Lts-flyfishing	4
+ltsecurityinc.com	ltsecurityinc.com	19
 lttstore.com	LTTStore	8
 lu.ac.ir	lu.ac.ir	1
 lua-art.com	Lua Art	4
@@ -118529,7 +118530,6 @@ moroccoshoes.com	MoroccoShoes	6
 morochooaxaca.myshopify.com	MOROCHO	10
 morokosian.myshopify.com	唐土庵いさみや	10
 morongo-to-go.myshopify.com	Morongo-to-go	10
-moroso.com	moroso.com	18
 morph.com.ar	morph.com.ar	8
 morphe.com	Morphe US	8
 morpheabed.com	Morphea	24
@@ -138377,7 +138377,6 @@ rivintagekilo.com	RIVINTAGEKILO	24
 rivivonetdawn.myshopify.com	Rivivonetdawn	8
 rivluxe.fr	Rivluxe	8
 rivnobuhiko.myshopify.com	RIV NOBUHIKO Official Store	10
-rivo.markets	rivo.markets	25
 rivolijewellers.com	Rivolijewellers	4
 rivonatech.com	Rivonatech	4
 rivoniacarsound.co.za	Rivonia Car Sound	6
@@ -157063,6 +157062,7 @@ thegildedcabinet.co.uk	The Gilded Cabinet	6
 thegingerpig.co.uk	Thegingerpig	4
 thegioidecalxe.com	Thegioidecalxe	4
 thegioiso365.vn	Thegioiso365	4
+thegirlwearing.com	thegirlwearing.com	10
 thegiveawayguys.co.uk	The Giveaway Guys	22
 thegivingfoodtruck.myshopify.com	Lots of Lesvos	10
 thegivingmovement.com	thegivingmovement.com	14
@@ -159844,6 +159844,7 @@ tokalana.com	Tokalana	22
 tokanhelmet.com	Tokan Helmet	6
 tokeclub.co	Toke Club	6
 tokenomist.ai	tokenomist.ai	3
+tokenterminal.com	tokenterminal.com	3
 tokic-alati.hr	Tokic-alati	4
 tokichi.jp	中村藤吉本店	22
 tokidoki.it	tokidoki	8

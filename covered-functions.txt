@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 172,877 sites, generated 2026-12-22.
+# Every website Bowmark covers and the functions it has: 172,878 sites, generated 2026-12-22.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1685,7 +1685,6 @@
 = 485608fa audit_character_card#7bd2d325 build_status_bar_layout#b72dae8f compare_story_memory_budget#22e455fa craft_story_world#41979fdd explore_rubii_guides#bab5d1e6
 = 485e16a2 get_logs#bf32f811
 = 485f7d3c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmfeaturedWidget#b5d51a9a listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c listDefaultSorting#b66e790d listPickupLocations#c8bb71b4 read#5afca513 resolveUrl#2ae161e6 searchProducts#3f1d8b84
-= 48680ce0 backtest#07586efd biggest_bets_today#5b6b3888 create_bot#37295034 delete_bot#d905f287 game_bets#f981f842 get_account#cd5c0b1c get_bot#24bb3832 get_bot_audit#300725f7 get_feedback_replies#fc4ff621 get_market#29ed4dd1 get_moves#8a68c09c get_paper_account#11598c7d get_positions#438b7655 get_trader#b9370ae5 get_trades#c735a40e list_bots#ac65f29b market_odds#7c2f40ca place_paper_order#7eed6dee search_markets#91aca27d search_traders#6259899e send_feedback#9320ca8e sign_up#7379a094 top_traders#6615b677 trader_record#a7cd2cee update_bot#90e55908
 = 4871ea35 get_product#a27c1b57 lookup_catalog#a4e8d65e read_page#ac970a74 search_catalog#98eca1cd
 = 48738e0e compliance_screen_organization#980a01ff compliance_screen_person#82cbfa86 fetch_official_document#215efad7 get_organization_profile#fd68e863 list_orderable_documents#80211223 order_kvk_official_document#80211223 screening_get_organization_profile#52b72107 screening_get_person_profile#a51fef8e search_organizations#3e1be048
 = 488aa066 get_public_agency#f54948bc get_public_agent#f54948bc get_public_article#f54948bc get_public_listing#9542c6f0 get_public_property_transactions#4abb9a2d list_public_agencies#61b247d6 list_public_agents#270a162d list_public_articles#91bb5f9e list_public_listings#985a273a
@@ -3944,7 +3943,6 @@
 = aca78a4c news888_get_daily#f4d03eb8 news888_get_hot_topics#2a05c53a news888_get_latest#2f402447 news888_get_leaderboard#914f2e54 news888_get_model#cbdb66e5 news888_get_podcast_episodes#455a7245 news888_get_podcasts#51614dc6 news888_get_story#ead2fdc2 news888_search#d4ea9bde
 = acaa36f3 add_client#2a4efe9d add_dns_record#f7cad041 approve_approval#e8b2e0a9 cancel_app#2bca6573 cancel_domain#d6666a7e cancel_hosting#f440cd04 cancel_order#70a3c7a9 change_holder#4dc25dd5 change_hosting_plan#06d627f7 connect_app_domain#6e522e89 connect_drop_domain#40a808ac connect_github#f16b9156 create_app#13899da7 create_drop#00f4e036 create_hosting#ab3dc447 create_order#8276557d decline_approval#70a3c7a9 delete_app#9ceef80a delete_app_variable#cd67e478 delete_dns_record#62a704ad delete_drop#9eafca98 deploy_app#2bca6573 disconnect_app_domain#a2e5a23a disconnect_drop_domain#9eafca98 edit_dns_record#163b6d0f get_app#2bca6573 get_app_logs#ad9545a6 get_app_variables#2bca6573 get_approval#70a3c7a9 get_client#aeb9cd33 get_deploy#734d6fda get_domain#c54c4663 get_domain_contacts#e752c83a get_drop#9eafca98 get_hosting#f440cd04 get_invite#595a5689 get_nameservers#4d32bb1c get_order#70a3c7a9 get_pricing#a6449078 get_receipt#70a3c7a9 get_saved_card#aeb9cd33 get_standing_declaration#82bfca1b list_activity#2d947a62 list_agent_keys#6c91ded8 list_app_domains#2bca6573 list_approvals#e75ab9c3 list_apps#f16b9156 list_assistant_grants#a6449078 list_branches#47677cb4 list_deploys#2bca6573 list_dns_records#e752c83a list_docs#a6449078 list_domain_activity#1aac222b list_domains#a6449078 list_drops#a6449078 list_github_accounts#f16b9156 list_hosting#f16b9156 list_orders#a6449078 list_receipts#ab081445 list_repos#720b193f poll_lost_key#cd1b4d6f read_doc#ac2206c5 renew_domain#cef8fc44 replace_dns_records#f1ebe1e9 replace_drop_files#879f7872 report_drop#07dd24f9 request_lost_key#73b40175 resend_pay_link#70a3c7a9 reveal_auth_code#4d32bb1c revoke_agent_key#5344aef6 revoke_assistant_grant#1bb087da rollback_app#734d6fda search_companies#98be2b07 search_domains#3d6b3db3 set_app_variables#9584f303 set_auto_renew#1abcf9ef set_nameservers#5f2f6071 set_spending_limit#ecaa3f02 signup#d27bddeb update_domain_contacts#768fca71 use_our_nameservers#4d32bb1c whoami#a6449078
 = acab411e getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmMegaMenuAll#36bfe66c listAmMegaMenuTree#36bfe66c listAmMegaMenuWidget#8412a79e listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#43f4d469 resolveUrl#28a977b6 search#5e152c22 searchProducts#ac4d6157
-= acb1c874 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#a268ba0b resolveUrl#2ae161e6 searchProducts#257110e8
 = acc2151b generate_brochure#6f687f1f generate_cruise_brochure#975d42a6 get_availability_summary#10eec041 get_cruise_availability#8734e2d5 get_cruise_info#e3d157de get_deals#9cc2c740 get_hotel_availability#e8c88494 get_itinerary#c7864f76 get_voyagers_tour_detail#f0cea411 get_voyagers_tours#75e0ec90 list_cruises#a45e0a38 list_hotels#99a82ecf list_ships#e227455b list_tours#a31831fe search_page#97f66075
 = ad148087 impreza_bootstrap_account#d7fc2cee impreza_domain_check#2ca20aa3 impreza_domain_pricing#daea6ffc impreza_list_apps#8b91be02 impreza_list_products#b56f0ca2 impreza_search_docs#61195846 impreza_validate_manifest#0fb7c358 impreza_vps_offer#d67d37d1
 = ad17c0b7 getAmCustomStockStatus#6dee7b5f getAmReviewSetting#5966bae8 getCategorySliderWithTab#ad1b5c97 getChatData#5966bae8 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAdvreview#efe2f43e listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmMegaMenuAll#36bfe66c listAmMegaMenuTree#5966bae8 listAmMegaMenuWidget#8412a79e listAmbrandlist#6ccd37ee listAmbrandslider#8d121501 listBestSeller#0d7819ae listCategories#36bfe66c listCategoryProducts#f692c99c listCategorySlider#ad1b5c97 listFlashSale#d0f87236 listFlashSales#295cf776 listHomeBannerSlider#ad1b5c97 read#3210ddf2 resolveUrl#2ae161e6 searchHmzProductsData#9b60fd51 searchProducts#938c4690
@@ -4226,7 +4224,6 @@
 = b8d31ceb get_aaj_ke_darshan#324779b7 get_show_details#acb5fedf get_temple_details#4c928a7e list_modes#99a82ecf search_shows#fd9fcd63
 = b8d76c9a getChisinauCurrent#36bfe66c getLiveCode#eebb93b9 getPage#bc4a09ac getProjectPoll#eebb93b9 getRates#36bfe66c getTopic#9de2d16d listContentsFeatured#bc8405a0 listTopics#0452f4c4 listWorldCupGroups#757e00df listWorldCupMatches#00ba76e4 read#368dbe33 searchContentsAutocomplete#43fc0f19 searchContentsCount#b0532829
 = b8e21bae get_category_products#5313dcab get_product#3ae91c81 get_product_documents#78498bcd get_product_faqs#13d5ae8c get_product_stock#da5dbc8b get_product_variations#f44f6ecc get_top_products#3ae68c6c list_categories#0beb5b18 search_products#12c47bbb
-= b8f5ec8a getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#edb50186 getStoreInfo#36bfe66c listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#c9607a40 resolveUrl#2ae161e6 searchProducts#5ac04471
 = b8f6255c search_business_news#fdb42f6d
 = b9056bc5 findParks getArticle getCampground getNewsRelease getPark getPasses getThingToDo listActivities listAlerts listAmenities listArticles listCampgrounds listEvents listLessonPlans listNewsReleases listParkingLots listPassportStampLocations listPeople listPlaces listRoadEvents listThingsToDo listTopics listTours listVideos listVisitorCenters listWebcams
 = b90a6b9a getActionCenterTaskConfigsCount#fa5d1356 getActionCenterTasks#5966bae8 getActivitiesCount#fa5d1356 getAuthenticatedItem#5966bae8 getBackgroundTasksCount#fa5d1356 getBadgesCount#fa5d1356 getChallengeSubmissionsCount#fa5d1356 getChallengesCount#fa5d1356 getChannelsCount#9ea1707b getContentWarningTagsCount#9ea1707b getEngagementEventsCount#9ea1707b getFeatureFlagsCount#9ea1707b getGenerateStripeConnectUrl#564834f0 getHasDismissedStripeRestrictedBanner#5966bae8 listActivities#e722e943 listBackgroundTasks#e722e943 listBadges#4c9c4be5 listChallengeSubmissions#4c9c4be5 listChallenges#87b6b317 listChannels#e722e943 listContentWarningTags#e722e943 listEngagementEvents#e722e943 listFeatureFlags#e722e943 listInterests#e722e943 read#f8362223
@@ -56342,7 +56339,6 @@ arpege-deli.myshopify.com	a9af6443
 arpikrikorian.com	bb34c1bd
 arquives.ca	05a9bb9e
 arrae.com	bbc58b40
-arrakoutdoor.de	acb1c874
 arran-coast.myshopify.com	a9af6443
 arran-studios.com	bbc58b40
 arran.com	a8234137
@@ -113046,6 +113042,7 @@ lavera.de	bbc58b40
 laverne.co	97e5c747
 laverne.com	70f4c325
 laveta.ro	bb34c1bd
+lavetir.com	da39a3ee
 laviadellargilla.myshopify.com	a9af6443
 lavianojewelers.com	bbc58b40
 lavichic.mt	bb34c1bd
@@ -116799,6 +116796,7 @@ ltdsports.myshopify.com	a9af6443
 ltegear.com.au	bb34c1bd
 ltr-music-and-video-popup.myshopify.com	61e64875
 lts-flyfishing.com	05a9bb9e
+ltsecurityinc.com	da39a3ee
 lttstore.com	61e64875
 lu.ac.ir	53f1910f
 lua-art.com	05a9bb9e
@@ -124403,7 +124401,6 @@ moroccoshoes.com	bb34c1bd
 morochooaxaca.myshopify.com	a9af6443
 morokosian.myshopify.com	a9af6443
 morongo-to-go.myshopify.com	a9af6443
-moroso.com	b8f5ec8a
 morph.com.ar	c32228dc
 morphe.com	61e64875
 morpheabed.com	a8234137
@@ -144251,7 +144248,6 @@ rivintagekilo.com	a8234137
 rivivonetdawn.myshopify.com	61e64875
 rivluxe.fr	61e64875
 rivnobuhiko.myshopify.com	a9af6443
-rivo.markets	48680ce0
 rivolijewellers.com	05a9bb9e
 rivonatech.com	05a9bb9e
 rivoniacarsound.co.za	bb34c1bd
@@ -162937,6 +162933,7 @@ thegildedcabinet.co.uk	bb34c1bd
 thegingerpig.co.uk	05a9bb9e
 thegioidecalxe.com	05a9bb9e
 thegioiso365.vn	05a9bb9e
+thegirlwearing.com	da39a3ee
 thegiveawayguys.co.uk	bbc58b40
 thegivingfoodtruck.myshopify.com	a9af6443
 thegivingmovement.com	97e5c747
@@ -165718,6 +165715,7 @@ tokalana.com	bbc58b40
 tokanhelmet.com	bb34c1bd
 tokeclub.co	bb34c1bd
 tokenomist.ai	3dd96666
+tokenterminal.com	da39a3ee
 tokic-alati.hr	05a9bb9e
 tokichi.jp	bbc58b40
 tokidoki.it	61e64875
