@@ -45,6 +45,7 @@ const regionRaw = text(input.region);
 const state = (STATES[regionRaw.toLowerCase()] ?? regionRaw).toUpperCase();
 
 const trace = [];
+const runStartedMs = Date.now();
 const step = (source, status, why) => trace.push({ source, status, why });
 
 // ---- lookup ledger: every page read and map search is recorded, and a cap stops the next one ---
@@ -706,6 +707,56 @@ if (isSanFrancisco && houseNumber) {
   }
 } else step("sf-registered-business", "skipped", isSanFrancisco ? "no house number in the address" : "not in San Francisco");
 
+// ---- Philadelphia: the commercial activity license names the person who filed it --------------
+// OpenDataPhilly business_licenses (Carto, phl.carto.com): `legalname` is the filer (an entity or an
+// individual), `ownercontact1name`/`ownercontact2name` the people the filer named on the license
+// (about 8 in 10 recent food licenses have one). No phone. A license that is not Active (expired,
+// revoked) may be the last tenant's, so it only reaches "low". An entity is a lead, never an owner.
+const isPhiladelphia = state === "PA" && town === "philadelphia";
+if (isPhiladelphia && houseNumber) {
+  try {
+    const word = (address.toUpperCase().replace(/[^A-Z ]/g, " ").split(/\s+/).filter((w) => w.length >= 3 && !/^(NORTH|SOUTH|EAST|WEST|STREET|AVENUE|ROAD|BOULEVARD|DRIVE|LANE|PLACE|SUITE|UNIT|FLOOR)$/.test(w)).sort((a, b) => b.length - a.length)[0]) ?? "";
+    if (!word) step("philadelphia-licenses", "skipped", "no street name in the address");
+    else {
+      const q = `SELECT address,zip,licensetype,licensenum,licensestatus,initialissuedate,mostrecentissuedate,legalname,legalentitytype,business_name,ownercontact1name,ownercontact2name FROM business_licenses WHERE upper(address) LIKE '%${sql(word)}%'${/^\d{5}$/.test(zip) ? ` AND zip LIKE '${zip}%'` : ""} ORDER BY mostrecentissuedate DESC LIMIT 200`;
+      const page = await readPage(`https://phl.carto.com/api/v2/sql?q=${encodeURIComponent(q)}`);
+      const body = JSON.parse(String(page?.content ?? "").replace(/^```\w*\n?|```\s*$/g, "").trim() || "{}");
+      if (!Array.isArray(body?.rows)) throw new Error(`source returned no rows list${body?.error ? `: ${JSON.stringify(body.error).slice(0, 100)}` : ""}`);
+      const atAddress = body.rows.filter((r) => sameAddress(String(r.address ?? ""), address));
+      const mine = atAddress.filter((r) => sameName(r.business_name ?? "", company) || sameName(r.legalname ?? "", company));
+      if (!mine.length) step("philadelphia-licenses", "no-match", `${atAddress.length} licenses at the address, none under this name`);
+      else {
+        const activeRow = (x) => /^active$/i.test(String(x.licensestatus ?? ""));
+        const r = [...mine].sort((a, b) => Number(!activeRow(a)) - Number(!activeRow(b)) || String(b.mostrecentissuedate ?? "").localeCompare(String(a.mostrecentissuedate ?? "")))[0];
+        const closed = !activeRow(r);
+        const src = `City of Philadelphia business license ${r.licensenum}`;
+        const filer = String(r.legalname ?? "").trim();
+        const people = [r.ownercontact1name, r.ownercontact2name].map((n) => String(n ?? "").replace(/\s+/g, " ").trim()).filter(Boolean);
+        step("philadelphia-licenses", "ok", `license ${r.licensenum} (${r.licensestatus ?? "status unknown"}): filed by ${filer || "not stated"}${people.length ? `, contact ${people[0]}` : ""}`);
+        const asOwner = (name, title) => {
+          const cand = { name, title, confidence: closed ? "low" : "medium", contactType: "personal", source: src, flags: closed ? ["license-not-active"] : [] };
+          if (!owner || (owner.confidence === "low" && cand.confidence !== "low")) {
+            if (owner) others.push({ kind: "owner", ...owner });
+            owner = cand;
+          } else others.push({ kind: "owner", ...cand });
+        };
+        const filerIsEntity = ENTITY_WORDS.test(filer) || String(r.legalentitytype ?? "").toLowerCase() === "company";
+        if (!filerIsEntity && filer && personShape(filer) && !sameName(filer, company)) asOwner(filer, "Individual who holds the business license");
+        else if (filer && filerIsEntity && !sameName(filer, company)) {
+          others.push({ kind: "entity", name: filer, title: "Filer of the business license", source: src });
+          addEntityEdge({ dba: r.business_name, legalName: filer, source: src });
+        }
+        for (const p of people) {
+          if (personShape(p) && !sameName(p, company)) asOwner(p, "Person named on the business license");
+          else if (p && !personShape(p)) others.push({ kind: "entity", name: p, title: "Named on the business license", source: src });
+        }
+      }
+    }
+  } catch (e) {
+    step("philadelphia-licenses", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else step("philadelphia-licenses", "skipped", isPhiladelphia ? "no house number in the address" : "not in Philadelphia");
+
 // ---- Miami-Dade County: the local business tax receipt names the entity and the person in charge ----
 // Every business in the county (and each of its cities) holds a county Local Business Tax receipt.
 // OWNERNAME reads "<ENTITY> C/O <PERSON> <ROLE>" (e.g. "ONYX FAMILY LLC C/O YITSY JULIET ENDRES MARTINEZ MGR"):
@@ -1136,7 +1187,12 @@ if (state === "IL" && !agentOffice(company, "")) {
   }
 }
 if (state === "IL" && ilFiled) step("illinois-sos", "skipped", "the Illinois filing already named a person at this address, or a city record named the owner");
-if (state === "IL" && !ilFiled) {
+// A run is killed at ~85 s with nothing returned, and the SOS search can spend its whole 30 s
+// deadline plus detail reads. Past 45 s of this run it cannot finish inside the ceiling, so skip it
+// and return what is already known instead of losing the whole answer (chi-003, 2026-12-22).
+const ilSosLate = state === "IL" && !ilFiled && Date.now() - runStartedMs > 45000;
+if (ilSosLate) step("illinois-sos", "skipped", `${Math.round((Date.now() - runStartedMs) / 1000)} s into the run: the search could not finish before the run ceiling, so the answer so far is returned`);
+if (state === "IL" && !ilFiled && !ilSosLate) {
   try {
     // The provider owns one 30 s deadline across browser acquisition, search, retry and detail reads.
     // Recipe scripts run in the sandbox and cannot add their own timers.
