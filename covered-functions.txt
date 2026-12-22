@@ -77316,7 +77316,7 @@ dariocecchini.com	05a9bb9e
 darius-art.com	bb34c1bd
 dariuscooks.myshopify.com	a9af6443
 dariuscordell.com	bb34c1bd
-dariusmyers.com	be33a561
+dariusmyers.com	61e64875
 darivianakis-fishingstore.gr	97e5c747
 darizard9.com	bbc58b40
 dark-gloomy-art.myshopify.com	a9af6443
@@ -120224,7 +120224,7 @@ mauvielusa.myshopify.com	a9af6443
 mauwholesalersllc.com	bbc58b40
 mavaja.fi	bb34c1bd
 mavala-usa.myshopify.com	a9af6443
-mavala.co.nz	be33a561
+mavala.co.nz	61e64875
 mavanfk.myshopify.com	a9af6443
 maven-publishing.myshopify.com	a9af6443
 maven.co	05a9bb9e
@@ -165781,7 +165781,7 @@ tmgindustrial.com	97e5c747
 tmgtestequipment.com.au	bbc58b40
 tmhdienstleistungen.myshopify.com	a9af6443
 tmholladay.myshopify.com	a9af6443
-tmigifts.com	fc552df4
+tmigifts.com	61e64875
 tmjeu7-gy.myshopify.com	a9af6443
 tmlewin.co.uk	a8234137
 tmmedia.in	bb34c1bd

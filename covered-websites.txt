@@ -45331,7 +45331,7 @@ adventuregeek.co.uk	Adventure Geek	6
 adventurehomeschool.com	Adventure Homeschool	6
 adventurehq.ae	Adventure HQ	24
 adventurelifeusa.com	Adventure Life USA	22
-adventuremedicalkits.com	Adventure Medical Kits	9
+adventuremedicalkits.com	Adventure Medical Kits	22
 adventurenannies.myshopify.com	Adventure Nannies	10
 adventureplaysystems.com	Adventure Playground	6
 adventureprozone.ca	Adventure Pro Zone	6
@@ -47327,7 +47327,7 @@ almacriolla.cl	almacriolla	22
 almadinamart.pk	Almadina Mart Online Store	6
 almadnitrader.com	Al Madni Trader	22
 almadoslivros.pt	Alma dos Livros	22
-almaenpena.com	Alma en Pena	9
+almaenpena.com	Alma en Pena	24
 almajarahgold.com	Al Majarah Jewellers	6
 almamatergallery.ru	Almamatergallery	4
 almamia.com.co	Alma Mía	24
@@ -52536,7 +52536,7 @@ avestaketab.com	Avestaketab	4
 avetisyanartisansoap.myshopify.com	AVETISYAN ARTISAN SOAPS	10
 avetsetonline.com	avetsetonline.com	10
 avexaloja.com	Avexa	22
-avexpress.net	AV Express	11
+avexpress.net	AV Express	26
 aveyinc.com	Avey Incubator	6
 avg-bags.myshopify.com	AVG BAGS	10
 avgbooks.org	AVG Courses	6
@@ -71389,7 +71389,7 @@ dariocecchini.com	Dariocecchini	4
 darius-art.com	Darius Gilmont	6
 dariuscooks.myshopify.com	DariusCooks	10
 dariuscordell.com	DARIUS COUTURE	6
-dariusmyers.com	Darius Myers Books	22
+dariusmyers.com	Darius Myers Books	8
 darivianakis-fishingstore.gr	darivianakis-fishingstore.gr	14
 darizard9.com	Darizard9	22
 dark-gloomy-art.myshopify.com	Dark Gloomy Art	10
@@ -78269,7 +78269,7 @@ ella-deck-couture.myshopify.com	Ella Deck Couture	10
 ella-juwelen.com	ella-juwelen.com	1
 ella-langley.myshopify.com	Ella Langley	10
 ella-mai-official.myshopify.com	Ella Mai Official Shop	10
-ellabache.com.au	Ella Baché	9
+ellabache.com.au	Ella Baché	22
 ellabiju.com	ellabiju.com	14
 ellajanenz.myshopify.com	ELLA JANE nz	10
 ellaparadis.com	EllaParadis	22
@@ -87218,7 +87218,7 @@ geborgengebunden.myshopify.com	Geborgen Gebunden	10
 gebotools.gr	GEBOTOOLS.GR	22
 gebotools.hu	gebotools.hu	14
 gebotools.it	gebotools.it	14
-gebotools.ro	gebotools.ro	1
+gebotools.ro	gebotools.ro	14
 gebrauchtrad24.de	Gebrauchtrad24	4
 gebrueder-goetz.de	Gebrüder-Götz	22
 gec-store.myshopify.com	GreenEarth Cleaning Store	10
@@ -94902,7 +94902,7 @@ homeexpress.com.hk	HOME EXPRESS	22
 homefactree.co.uk	Home Factree	6
 homefactree.com	Home Factree	6
 homefieldapparel.com	Homefield	9
-homefire.co.uk	Homefire	9
+homefire.co.uk	Homefire	24
 homefires.com.au	Home Fires The Fan Man	6
 homefitment.com	Home Fitment	6
 homefitnesscode.com	HomeFitnessCode - United Kingdom	8
@@ -97910,7 +97910,7 @@ infinityhoop.com	Infinity Hoop	22
 infinitykids.store	Infinitykids	4
 infinityleathers.com	Infinity Leather	22
 infinitylink.in	Infinitylink	4
-infinitypiercing.com.br	Infinity Piercing	9
+infinitypiercing.com.br	Infinity Piercing	24
 infinitypipesystem.com	Infinitypipesystem	4
 infinityprintsolutions.co.uk	Infinity Print Solutions	6
 infinityproductsmx.myshopify.com	Infinity Products	10
@@ -101880,7 +101880,7 @@ judahclub.com	Judahclub	4
 judahshaven.com	Judah's Haven	6
 judaica-of-great-neck.myshopify.com	Judaica of Great Neck	10
 judaica4kids.com	Judaica4Kids.com	6
-judaicaplaza.com	Judaica Plaza	9
+judaicaplaza.com	Judaica Plaza	22
 jude-modern-artisan-fashion.myshopify.com	JUDE Modern Artisan Fashion	10
 judith-clara-art.myshopify.com	JUDITH CLARA	10
 judithandcharles.myshopify.com	Judith & Charles	10
@@ -114297,7 +114297,7 @@ mauvielusa.myshopify.com	Mauviel 1830	10
 mauwholesalersllc.com	My Store	22
 mavaja.fi	Mavaja	6
 mavala-usa.myshopify.com	Mavala USA	10
-mavala.co.nz	Mavala Switzerland	22
+mavala.co.nz	Mavala Switzerland	8
 mavanfk.myshopify.com	Medical Aesthetics of Virginia	10
 maven-publishing.myshopify.com	Maven Publishing	10
 maven.co	Maven	4
@@ -130127,7 +130127,7 @@ petpawsabilities.myshopify.com	PetPawsabilities	10
 petpawz.com.au	petpawz.com.au	22
 petpivot.com	PetPivot	22
 petplace.pk	petplace.pk	6
-petplanet.co.uk	Petplanet	22
+petplanet.co.uk	Petplanet	9
 petpoint.pk	PetPoint.PK	6
 petprinted.co.uk	petprinted.co.uk	14
 petprinted.de	petprinted.de	14
@@ -137408,7 +137408,7 @@ repechageca-pro.myshopify.com	repechageca-pro	10
 repertoire-art-design-2.myshopify.com	Repertoire Art & Design	10
 repertoire-dance.myshopify.com	Repertoire Dance	10
 repetto.com	repetto.com	14
-repfitness.com	REP Fitness	9
+repfitness.com	REP Fitness	24
 repgalaxy.com	repgalaxy.com	1
 repgod.org	REPGOD	6
 repinpeace.com	Sklep repinpeace.com	6
@@ -142767,7 +142767,7 @@ secretropin.myshopify.com	Secretropin	10
 secrets-of-organ-playing.myshopify.com	Secrets of Organ Playing	10
 secrets-of-skincare-wellness-shop.myshopify.com	Secrets of Skincare Wellness Shop	10
 secretsales.com	secretsales.com	16
-secretsales.nl	secretsales.nl	16
+secretsales.nl	secretsales.nl	17
 secretsdeloly.com	Les Secrets de Loly	22
 secretsdubai.net	secretsdubai.net	6
 secretserviceshop.myshopify.com	secret service fan shop	10
@@ -143211,7 +143211,7 @@ senysh.com.ua	Senysh	4
 senzio.store	senzio.store	14
 seo-expert-danny.myshopify.com	SEO Expert Danny	10
 seo-surge.com	SEO SURGE	6
-seoant.com	seoant.com	1
+seoant.com	seoant.com	14
 seobests.com	Seobests	4
 seoblock.myshopify.com	SEO Blocks	10
 seoinc.com	seoinc.com	3
@@ -154961,7 +154961,7 @@ testground.myshopify.com	Taca Tuca	10
 testhelden.com	TestHelden	8
 testicularcancersociety.org	Testicular Cancer Society	8
 testikaspood1.myshopify.com	Parcely	10
-testingbot.com	testingbot.com	54
+testingbot.com	testingbot.com	55
 testingindonesia.co.id	TESTINGINDONESIA.CO.ID	6
 testingstoreforfilo.myshopify.com	TestingStoreForFilo	8
 testmanutest.myshopify.com	testmanutest	8
@@ -159854,7 +159854,7 @@ tmgindustrial.com	tmgindustrial.com	14
 tmgtestequipment.com.au	TMG Test Equipment	22
 tmhdienstleistungen.myshopify.com	"DeAhleJeck" Manufakturartikel aus Kulinarik und Tanzsport	10
 tmholladay.myshopify.com	tmholladay	10
-tmigifts.com	TMIGifts	9
+tmigifts.com	TMIGifts	8
 tmjeu7-gy.myshopify.com	Gracefully Nested Merch	10
 tmlewin.co.uk	T.M.Lewin	24
 tmmedia.in	TM Media	6
