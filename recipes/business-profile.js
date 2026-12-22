@@ -12,9 +12,11 @@
 //   address   string?    its street address (works with no website)
 //   town      string?    where it is, picks the right LinkedIn page
 //   include   string[]?  blocks to turn on: "socials", "people", "tech", "news", "reviews", "ads", "hiring", "locations". Default none.
-//   people    object?    { max, roles }: how many people to return (1-10, default 10) and which
+//   people    object?    { max, roles, named }: how many people to return (1-10, default 10), which
 //                        roles to keep: "decides" (owner, founder, C-level, president) or
-//                        "owns-work" (director, head, manager, lead). Default both.
+//                        "owns-work" (director, head, manager, lead), default both; and up to 5
+//                        `named` people to look up by name, each with a work email when a free
+//                        source has one (a commit-proven pattern is status "pattern", unverified).
 //   sources   object?    { paid: "off" | "last-resort" }. Default "off": paid lookups never run.
 //   budget    object?    { usd } stop starting new blocks once this much is spent
 //   known     object?    a previous business-profile or resolve-business result to reuse
@@ -49,7 +51,75 @@ const rowsIn = Array.isArray(input.rows) ? input.rows : null;
 if (rowsIn && rowsIn.length > 25) throw new Error("input.rows holds at most 25 rows");
 
 // Rough vendor cost per block, USD (measured page reads dominate); `spent` adds what ran.
-const COST = { identity: 0.0002, socials: 0, people: 0.01, tech: 0, news: 0, reviews: 0.001, ads: 0.001, hiring: 0, locations: 0.001 };
+const COST = { identity: 0.0002, socials: 0, people: 0.01, named: 0.002, tech: 0, news: 0, reviews: 0.001, ads: 0.001, hiring: 0, locations: 0.001 };
+const namedIn = Array.isArray(input.people?.named)
+  ? [...new Set(input.people.named.map(text).filter(Boolean))].slice(0, 5)
+  : [];
+
+// people.named: one person the caller names. Public people search for their title and profile
+// (skipped when the people list already holds them), then a work email from free sources only:
+// the company's pages, a published address, or the format its own commits prove.
+const nameTokens = (s) =>
+  text(s)
+    .normalize("NFKD")
+    .replace(/\p{M}+/gu, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N} ]+/gu, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+const samePerson = (a, b) => {
+  const x = nameTokens(a);
+  const y = nameTokens(b);
+  return x.length > 0 && y.length > 0 && x[0] === y[0] && x[x.length - 1] === y[y.length - 1];
+};
+async function lookupNamed(person, ctx) {
+  const { company, domain, githubOrg, li, people, warnings, trace } = ctx;
+  let row = people.find((p) => samePerson(p.name, person));
+  if (!row && li?.searchPeople && company) {
+    const t0 = Date.now();
+    try {
+      const page = await li.searchPeople({ query: `${person} ${company}`, limit: 5 });
+      trace.push({ key: `people|named:${person.toLowerCase()}|${company.toLowerCase()}`, cached: false, ms: Date.now() - t0 });
+      const hit = (page.results ?? []).find((p) => p?.name && samePerson(p.name, person));
+      if (hit) {
+        const title = hit.headline ?? hit.title ?? null;
+        row = { name: hit.name, title, linkedin: hit.url ?? null, linkedinState: "unknown", role: roleOf(title) };
+      }
+    } catch (e) {
+      warnings.push(`People search for ${person} failed: ${String(e?.message ?? e).slice(0, 160)}`);
+    }
+  }
+  row = { ...(row ?? { name: person, title: null, linkedin: null, linkedinState: "none", role: null }), named: true, email: null };
+  if (!domain) return row;
+  const t0 = Date.now();
+  try {
+    const lead = await bowmark.leads.enrich(
+      {
+        name: row.name,
+        company: company || domain,
+        domain,
+        ...(row.linkedin ? { linkedin: row.linkedin } : {}),
+        ...(githubOrg ? { githubOrg } : {}),
+      },
+      { allowPatternEmail: true, talks: false, linkedin: false, events: false, deadlineMs: 60000 },
+    );
+    trace.push({ key: `lead|${row.name.toLowerCase()}|${domain.toLowerCase()}`, cached: false, ms: Date.now() - t0 });
+    const work = (lead.emails ?? []).filter((e) => e?.kind === "work" && e.address);
+    const pick = work.find((e) => e.verified) ?? work.find((e) => e.method !== "pattern") ?? work[0];
+    if (pick) {
+      row.email = {
+        address: pick.address,
+        status: pick.verified ? "verified" : pick.method === "pattern" ? "pattern" : (pick.status ?? "unverified"),
+        source: pick.citation?.url ?? pick.method ?? null,
+      };
+    }
+    if (!row.title && typeof lead.title === "string") row.title = lead.title;
+    if (!row.role) row.role = roleOf(row.title);
+  } catch (e) {
+    warnings.push(`Email lookup for ${row.name} failed: ${String(e?.message ?? e).slice(0, 160)}`);
+  }
+  return row;
+}
 
 // reviews block: star rating and review count off each review site that lists the business
 // (the business-reviews recipe reads complaint themes too; this block keeps the headline).
@@ -586,6 +656,22 @@ async function profile(row, known) {
       people = (input.people?.roles ? keptRoles : people)
         .sort((a, b) => rankRole(a) - rankRole(b))
         .slice(0, peopleMax);
+      if (namedIn.length) {
+        const domainForNamed = basics.domain ?? (domain || null);
+        const ghSocial = (basics.social ?? []).find((s) => s.network === "github")?.handle;
+        const companyForNamed = company || basics.name || "";
+        // A guessed org is safe: an org whose commits carry no @domain address proves no format.
+        const githubOrg = ghSocial || (/^[A-Za-z0-9-]{2,39}$/.test(companyForNamed.replace(/\s+/g, "")) ? companyForNamed.replace(/\s+/g, "") : "");
+        const named = [];
+        for (const person of namedIn) {
+          named.push(
+            await lookupNamed(person, { company: companyForNamed, domain: domainForNamed, githubOrg, li, people, warnings, trace }),
+          );
+        }
+        people = [...named, ...people.filter((p) => !named.some((n) => samePerson(n.name, p.name)))];
+        spent += COST.named * namedIn.length;
+        if (named.some((n) => !n.email)) missing.push("people.named.email");
+      }
       out.people = people;
       if (Object.keys(skippedSources).length) out.skipped = { ...(out.skipped ?? {}), sources: skippedSources };
       if (!people.length) missing.push("people");

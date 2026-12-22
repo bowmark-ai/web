@@ -43,6 +43,41 @@ const state = (STATES[regionRaw.toLowerCase()] ?? regionRaw).toUpperCase();
 
 const trace = [];
 const step = (source, status, why) => trace.push({ source, status, why });
+
+// ---- lookup ledger: every page read and map search is recorded, and a cap stops the next one ---
+// Planning prices (USD list price per call, round numbers near the measured median of $0.0010 per
+// business): they decide when to stop, they are not the bill. `maxCostUsd` (input, default and
+// ceiling $0.10) is the most one business may plan to spend; the lookup that would pass it is not
+// made and `budget.stopReason` says so. Each call keeps its source host, what it followed (`role`),
+// the check that judges it (`validator`) and its charge. Nothing is cached across calls, so
+// `cacheAgeSec` is always null.
+const PRICE = { page: 0.001, maps: 0.002 };
+const capUsd = Math.min(0.1, Number(input.maxCostUsd) > 0 ? Number(input.maxCostUsd) : 0.1);
+const ledger = { calls: [], plannedUsd: 0, stopReason: null };
+const spend = async (kind, target, run) => {
+  const charge = PRICE[kind];
+  let host = String(target);
+  try {
+    host = new URL(target).host;
+  } catch {}
+  if (ledger.plannedUsd + charge > capUsd + 1e-9) {
+    ledger.stopReason = `cap $${capUsd} reached before ${kind} lookup on ${host}`;
+    throw new Error(`budget cap $${capUsd} reached; ${kind} lookup on ${host} not made`);
+  }
+  ledger.plannedUsd += charge;
+  ledger.calls.push({
+    n: ledger.calls.length + 1,
+    kind,
+    source: host,
+    role: trace.length ? `after ${trace[trace.length - 1].source}` : "first lookup",
+    validator: kind === "page" ? "sodaRows / content parse" : "name and address match",
+    chargeUsd: charge,
+    capUsd,
+    cacheAgeSec: null,
+  });
+  return run();
+};
+const readPage = (url, opts) => spend("page", url, () => bowmark.read.page(url, opts));
 const entityEdges = [];
 const addEntityEdge = ({ dba, legalName, source, status = "current", flags = [] }) => {
   const alias = text(dba), legal = text(legalName);
@@ -246,7 +281,7 @@ if (isNyc && houseNumber) {
     if (/^\d{5}$/.test(zip)) where.push(`zipcode='${zip}'`);
     if (BOROUGHS[town]) where.push(`boro='${BOROUGHS[town]}'`);
     const url = `https://data.cityofnewyork.us/resource/43nn-pn8j.json?$select=camis,dba,building,street,phone,inspection_date&$where=${encodeURIComponent(where.join(" AND "))}&$limit=200`;
-    const page = await bowmark.read.page(url);
+    const page = await readPage(url);
     const rows = sodaRows(page, ["dba", "building", "street"]);
     const atAddress = rows.filter((r) => sameAddress(`${r.building} ${r.street}`, address));
     const mine = atAddress.filter((r) => sameName(r.dba, company)).sort((a, b) => String(b.inspection_date).localeCompare(String(a.inspection_date)))[0];
@@ -258,7 +293,7 @@ if (isNyc && houseNumber) {
       let shared = false;
       try {
         const u = `https://data.cityofnewyork.us/resource/43nn-pn8j.json?$select=building,street&$where=${encodeURIComponent(`phone='${phoneDigits(mine.phone)}'`)}&$group=building,street&$limit=10`;
-        const pg = await bowmark.read.page(u);
+        const pg = await readPage(u);
         const same = sodaRows(pg);
         shared = new Set(same.map((r) => addrKey(`${r.building} ${r.street}`))).size >= 3;
       } catch {}
@@ -300,7 +335,7 @@ if (isNyc && houseNumber) {
     const where = [`building_number='${sql(num)}'`, `upper(street) like '%${sql(streetWord)}%'`, `submission_date >= '${since}'`];
     if (BOROUGHS[town]) where.push(`borough='${BOROUGHS[town]}'`);
     const url = `https://data.cityofnewyork.us/resource/ptev-4hud.json?$select=application_id,business_name,application_type,status,submission_date,contact_phone,building_number,street&$where=${encodeURIComponent(where.join(" AND "))}&$order=submission_date DESC&$limit=100`;
-    const page = await bowmark.read.page(url);
+    const page = await readPage(url);
     const rows = sodaRows(page, ["business_name", "building_number", "street"]);
     const atAddress = rows.filter((r) => sameAddress(`${r.building_number} ${r.street}`, address));
     const mine = atAddress.filter((r) => sameName(r.business_name, company) && !/withdraw|denied|reject|cancel|revok/i.test(String(r.status ?? "")))[0];
@@ -312,7 +347,7 @@ if (isNyc && houseNumber) {
       let shared = false;
       try {
         const u = `https://data.cityofnewyork.us/resource/ptev-4hud.json?$select=building_number,street&$where=${encodeURIComponent(`contact_phone='${phoneDigits(mine.contact_phone)}'`)}&$group=building_number,street&$limit=10`;
-        shared = new Set(sodaRows(await bowmark.read.page(u)).map((r) => addrKey(`${r.building_number} ${r.street}`))).size >= 3;
+        shared = new Set(sodaRows(await readPage(u)).map((r) => addrKey(`${r.building_number} ${r.street}`))).size >= 3;
       } catch {}
       step("nyc-dcwp-applications", "ok", `application ${mine.application_id} (${mine.application_type ?? "type unknown"}, ${mine.status ?? "status unknown"}); the feed names no applicant${shared ? "; its phone is on applications at 3 or more addresses (a shared line)" : ""}`);
       pickPhone({ number: phoneDigits(mine.contact_phone), confidence: shared ? "low" : "medium", contactType: "business", source: `NYC DCWP license application ${mine.application_id}`, flags: ["applicant-phone", ...(shared ? ["shared-phone"] : [])] });
@@ -335,7 +370,7 @@ if (isNyc && houseNumber) {
     const where = [`sign='YES'`, `house_no='${sql(num)}'`, `upper(street_name) like '%${sql(streetWord.toUpperCase())}%'`, `filing_date >= '${since}'`];
     if (BOROUGHS[town]) where.push(`borough='${BOROUGHS[town]}'`);
     const url = `https://data.cityofnewyork.us/resource/w9ak-ipjd.json?$select=job_filing_number,house_no,street_name,borough,filing_date,filing_status,job_description,owner_first_name,owner_last_name,owner_s_business_name,applicant_business_name,filing_representative_business_name&$where=${encodeURIComponent(where.join(" AND "))}&$order=filing_date DESC&$limit=20`;
-    const page = await bowmark.read.page(url);
+    const page = await readPage(url);
     const rows = sodaRows(page, ["house_no", "street_name"]);
     const REMOVE = /\b(remov|demol|repair|relocat|decommission)/i;
     const live = rows.filter((r) => sameAddress(`${r.house_no} ${r.street_name}`, address) && !REMOVE.test(String(r.job_description ?? "")) && !/withdraw|disapprov|revok|cancel/i.test(String(r.filing_status ?? "")));
@@ -373,7 +408,7 @@ if (isLaCity && houseNumber) {
   try {
     const where = `upper(street_address) like '${sql(houseNumber)} %${sql(streetWord)}%' AND location_end_date IS NULL`;
     const url = `https://data.lacity.org/resource/r4uk-afju.json?$select=location_account,business_name,dba_name,street_address,city,zip_code,location_start_date&$where=${encodeURIComponent(where)}&$order=location_start_date DESC&$limit=50`;
-    const page = await bowmark.read.page(url);
+    const page = await readPage(url);
     const rows = sodaRows(page, ["street_address"]);
     // The registrations include businesses in other cities (Torrance, Gardena): the ZIP, or with no ZIP
     // the city, has to agree.
@@ -424,8 +459,7 @@ let waEntity = null; // { ubi, legal, src }: an LLC or corporation the city lice
 if (isSeattle && houseNumber) {
   try {
     const soql = (where, select, extra = "") =>
-      bowmark.read
-        .page(`https://data.seattle.gov/resource/wnbq-64tb.json?$select=${select}&$where=${encodeURIComponent(where)}${extra}`)
+      readPage(`https://data.seattle.gov/resource/wnbq-64tb.json?$select=${select}&$where=${encodeURIComponent(where)}${extra}`)
         .then((pg) => sodaRows(pg));
     const rows = await soql(
       `upper(street_address) like '${sql(houseNumber)} %${sql(streetWord)}%'`,
@@ -583,7 +617,7 @@ if (fitoutCity && houseNumber) {
       const num = address.match(/\d[\d-]*[a-z]?/i)?.[0] ?? "";
       const where = [`sign='NO'`, `house_no='${sql(num.toUpperCase())}'`, `upper(street_name) like '%${sql(streetWord)}%'`, `filing_date >= '${since}'`];
       if (BOROUGHS[town]) where.push(`borough='${BOROUGHS[town]}'`);
-      const rows = sodaRows(await bowmark.read.page(`https://data.cityofnewyork.us/resource/w9ak-ipjd.json?$select=job_filing_number,house_no,street_name,borough,filing_date,filing_status,job_type,job_description,owner_first_name,owner_last_name,owner_s_business_name,applicant_business_name,filing_representative_business_name&$where=${encodeURIComponent(where.join(" AND "))}&$order=filing_date DESC&$limit=40`), ["house_no", "street_name"]);
+      const rows = sodaRows(await readPage(`https://data.cityofnewyork.us/resource/w9ak-ipjd.json?$select=job_filing_number,house_no,street_name,borough,filing_date,filing_status,job_type,job_description,owner_first_name,owner_last_name,owner_s_business_name,applicant_business_name,filing_representative_business_name&$where=${encodeURIComponent(where.join(" AND "))}&$order=filing_date DESC&$limit=40`), ["house_no", "street_name"]);
       const real = (s) => { const t = text(s); return t && !/^(not applicable|n\/?a|pr|none)$/i.test(t) ? t : ""; };
       permits = rows
         .filter((r) => !DEAD_PERMIT.test(String(r.filing_status ?? "")))
@@ -602,13 +636,13 @@ if (fitoutCity && houseNumber) {
         }));
     } else if (fitoutCity === "la") {
       const where = `upper(primary_address) like '${sql(houseNumber)} %${sql(streetWord)}%' AND issue_date >= '${since}' AND permit_sub_type not like '%Family%'`;
-      const rows = sodaRows(await bowmark.read.page(`https://data.lacity.org/resource/pi9x-tg5x.json?$select=permit_nbr,issue_date,permit_type,permit_sub_type,status_desc,work_desc,primary_address&$where=${encodeURIComponent(where)}&$order=issue_date DESC&$limit=40`), ["primary_address"]);
+      const rows = sodaRows(await readPage(`https://data.lacity.org/resource/pi9x-tg5x.json?$select=permit_nbr,issue_date,permit_type,permit_sub_type,status_desc,work_desc,primary_address&$where=${encodeURIComponent(where)}&$order=issue_date DESC&$limit=40`), ["primary_address"]);
       permits = rows
         .filter((r) => !DEAD_PERMIT.test(String(r.status_desc ?? "")) && !/intent to revoke/i.test(String(r.status_desc ?? "")))
         .map((r) => ({ id: `Los Angeles building permit ${r.permit_nbr ?? "(no number)"}`, date: String(r.issue_date ?? "").slice(0, 10), kind: `${r.permit_type ?? ""} ${r.permit_sub_type ?? ""}`, desc: String(r.work_desc ?? ""), addr: String(r.primary_address ?? ""), contacts: [] }));
     } else {
       const where = `upper(originaladdress1) like '${sql(houseNumber)} %${sql(streetWord)}%' AND applieddate >= '${since}' AND permitclassmapped = 'Non-Residential'`;
-      const rows = sodaRows(await bowmark.read.page(`https://data.seattle.gov/resource/76t5-zqzr.json?$select=permitnum,applieddate,permittypemapped,description,originaladdress1,statuscurrent,contractorcompanyname&$where=${encodeURIComponent(where)}&$order=applieddate DESC&$limit=40`), ["originaladdress1"]);
+      const rows = sodaRows(await readPage(`https://data.seattle.gov/resource/76t5-zqzr.json?$select=permitnum,applieddate,permittypemapped,description,originaladdress1,statuscurrent,contractorcompanyname&$where=${encodeURIComponent(where)}&$order=applieddate DESC&$limit=40`), ["originaladdress1"]);
       permits = rows
         .filter((r) => !DEAD_PERMIT.test(String(r.statuscurrent ?? "")))
         .map((r) => ({ id: `Seattle building permit ${r.permitnum ?? "(no number)"}`, date: String(r.applieddate ?? "").slice(0, 10), kind: String(r.permittypemapped ?? ""), desc: String(r.description ?? ""), addr: String(r.originaladdress1 ?? ""), contacts: r.contractorcompanyname ? [{ name: text(r.contractorcompanyname), role: "CONTRACTOR" }] : [] }));
@@ -682,7 +716,7 @@ if (fitoutCity && houseNumber) {
 
 // ---- Every city: its map listing, only when the listing sits at the same address ---------
 try {
-  const hits = await bowmark.providers.google_maps.searchPlaces({ query: `${company} ${address} ${input.town ?? ""} ${state}`.trim() });
+  const hits = await spend("maps", "maps.google", () => bowmark.providers.google_maps.searchPlaces({ query: `${company} ${address} ${input.town ?? ""} ${state}`.trim() }));
   if (!Array.isArray(hits)) throw new Error("map search returned no list");
   const list = hits.slice(0, 5);
   // A listing in another state or ZIP is another place, even when the street name and number match.
@@ -982,8 +1016,7 @@ if ((!owner || owner.confidence === "low") && isLaCounty) {
 if (state === "CT") {
   try {
     const soqlCt = (id, where, order = "", limit = 20) =>
-      bowmark.read
-        .page(`https://data.ct.gov/resource/${id}.json?$where=${encodeURIComponent(where)}${order ? `&$order=${encodeURIComponent(order)}` : ""}&$limit=${limit}`)
+      readPage(`https://data.ct.gov/resource/${id}.json?$where=${encodeURIComponent(where)}${order ? `&$order=${encodeURIComponent(order)}` : ""}&$limit=${limit}`)
         .then((pg) => sodaRows(pg));
     // The register keeps the filer's punctuation ("Amy Roberts, NP", "Salgado's"), so match on the first
     // word only (newest first), then let sameName decide.
@@ -1030,8 +1063,7 @@ if (!owner && SOS_OPEN_DATA[state]) {
   const label = state === "CO" ? "colorado-registry" : "oregon-registry";
   try {
     const q = (where, order, limit) =>
-      bowmark.read
-        .page(`https://${reg.host}/resource/${reg.id}.json?$where=${encodeURIComponent(where)}&$order=${encodeURIComponent(order)}&$limit=${limit}`)
+      readPage(`https://${reg.host}/resource/${reg.id}.json?$where=${encodeURIComponent(where)}&$order=${encodeURIComponent(order)}&$limit=${limit}`)
         .then((pg) => sodaRows(pg));
     const first = company.replace(/^the\s+/i, "").split(/[\s,.'"\u2019]+/)[0].toUpperCase();
     const since = new Date(Date.now() - 800 * 864e5).toISOString().slice(0, 10);
@@ -1122,4 +1154,11 @@ if (owner) {
   }
 }
 
-return { company, address, state, owner, phone, email, entityEdges, others, trace };
+const budget = {
+  capUsd,
+  plannedUsd: Math.round(ledger.plannedUsd * 1e4) / 1e4,
+  calls: ledger.calls.length,
+  stopReason: ledger.stopReason ?? (owner && phone ? "answered: owner and phone found" : "all routes for this place tried"),
+  ledger: ledger.calls,
+};
+return { company, address, state, owner, phone, email, entityEdges, others, trace, budget };
