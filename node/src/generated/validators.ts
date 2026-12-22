@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 3bcb767c86d56ae3cb8875ba70bcf7c5a56742b58ad1ecd2b4e311a3e3c5049d
-// 7806 checked, 20 unchecked.
+// Manifest version: 06451d4742ed5e65cac08c78f055dc82fb305ba395aeb4124d3c84dfa63250c5
+// 7810 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "3bcb767c86d56ae3cb8875ba70bcf7c5a56742b58ad1ecd2b4e311a3e3c5049d",
+  "version": "06451d4742ed5e65cac08c78f055dc82fb305ba395aeb4124d3c84dfa63250c5",
   "units": {
     "address_validation": {
       "defs": {
@@ -10224,11 +10224,31 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
         "search": "8ed5ff683f95fd66",
-        "getArticle": "4da69b9f2455240c"
+        "getArticle": "4da69b9f2455240c",
+        "signup": "96d7400c995705c0",
+        "confirmSignup": "744b45073bb93a95"
       }
     },
     "providers.aauto": {
@@ -185290,6 +185310,113 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "searchProducts": "49b477a6c8c157ce",
         "getProduct": "0c6a1471c19e5d00"
+      }
+    },
+    "providers.porkbun": {
+      "defs": {
+        "porkbunGetTldPricingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "tld",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "porkbunSearchTldPricingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "tld"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "registration"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "renewal"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "transfer"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "includeHandshake",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "getTldPricing": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "porkbunGetTldPricingArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchTldPricing": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "porkbunSearchTldPricingArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getTldPricing": "807b940426ba5edb",
+        "searchTldPricing": "01724b117cca3cf6"
       }
     },
     "providers.poshmark": {

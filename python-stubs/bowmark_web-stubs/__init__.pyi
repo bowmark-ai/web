@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3bcb767c86d56ae3cb8875ba70bcf7c5a56742b58ad1ecd2b4e311a3e3c5049d
-# 104 capabilities, 1246 providers, 7806 typed functions, 20 refused.
+# Manifest version: 06451d4742ed5e65cac08c78f055dc82fb305ba395aeb4124d3c84dfa63250c5
+# 104 capabilities, 1247 providers, 7810 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -4758,6 +4758,46 @@ class Prv_aarp_AarpArticle_Out(TypedDict):
     body: str | None
     keywords: list[str]
     image: str | None
+
+class Prv_aarp_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_aarp_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_aarp_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_aarp_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_aarp_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_aarp_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_aarp_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_aarp_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_aauto_search_opts_In(TypedDict):
     limit: NotRequired[float]
@@ -84865,6 +84905,43 @@ class Prv_polytex_PolytexOption_Out(TypedDict):
     name: str
     values: list[str]
 
+class Prv_porkbun_porkbunGetTldPricingArgs_In(TypedDict):
+    tld: str
+
+class Prv_porkbun_porkbunTldPrice_Out(TypedDict):
+    tld: str
+    registration: float | None
+    renewal: float | None
+    transfer: float | None
+    currency: Literal["USD"]
+    registrationCoupon: Prv_porkbun_porkbunCoupon_Out | None
+    transferCoupon: Prv_porkbun_porkbunCoupon_Out | None
+    handshake: bool
+    url: str
+
+class Prv_porkbun_porkbunCoupon_Out(TypedDict):
+    code: str
+    amount: float | None
+    type: str
+    firstYearOnly: bool
+    maxPerUser: float | None
+
+class Prv_porkbun_porkbunSearchTldPricingArgs_In(TypedDict):
+    query: NotRequired[str]
+    maxPrice: NotRequired[float]
+    sort: NotRequired[Literal["tld"] | Literal["registration"] | Literal["renewal"] | Literal["transfer"]]
+    includeHandshake: NotRequired[bool]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_porkbun_porkbunTldPricePage_Out(TypedDict):
+    results: list[Prv_porkbun_porkbunTldPrice_Out]
+    total: float
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
 class Prv_poshmark_PoshmarkSupportArticle_Out(TypedDict):
     url: str
     text: str
@@ -127069,6 +127146,18 @@ class Prv_aarp(Protocol):
         authors, publish date, keywords and the full article text.
         """
 
+    async def signup(self, args: Any, /) -> Prv_aarp_signup_return_u0_Out | Prv_aarp_signup_return_u1_Out | Prv_aarp_signup_return_u2_Out | Prv_aarp_signup_return_u3_Out:
+        """Makes a NEW AARP account with the person's own email and password, in a session. Pauses
+        with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+        continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved
+        and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_aarp_confirmSignup_return_u0_Out | Prv_aarp_confirmSignup_return_u1_Out | Prv_aarp_confirmSignup_return_u2_Out | Prv_aarp_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_aauto(Protocol):
     """1A Auto's DIY replacement-parts catalog — search results and one product's real price,
     stock and description — read off the live storefront.
@@ -165899,6 +165988,23 @@ class Prv_polytex(Protocol):
         availability, and checkout handoff URL.
         """
 
+class Prv_porkbun(Protocol):
+    """porkbun.com domain registrar — how much a domain costs: registration, renewal and
+    transfer price (USD) and the current coupon for every TLD Porkbun sells (.com, .io,
+    .dev, ...). searchTldPricing({}) lists them; getTldPricing({ tld: 'com' }) prices one.
+    """
+
+    async def getTldPricing(self, args: Prv_porkbun_porkbunGetTldPricingArgs_In, /) -> Prv_porkbun_porkbunTldPrice_Out:
+        """Porkbun's price for one TLD (or the TLD of a domain you pass): registration, renewal and
+        transfer in USD, plus the current coupon.
+        """
+
+    async def searchTldPricing(self, args: Prv_porkbun_porkbunSearchTldPricingArgs_In, /) -> Prv_porkbun_porkbunTldPricePage_Out:
+        """List or search Porkbun's domain prices across every TLD it sells: filter by text and a
+        maximum registration price, sort by tld or by registration, renewal or transfer price.
+        Handshake TLDs are left out unless includeHandshake is true.
+        """
+
 class Prv_poshmark(Protocol):
     """Poshmark's own support-center documentation (support.poshmark.com) for Bulk Upload — the
     CSV/template format and the zip-of-photos requirements for sellers listing many items at
@@ -185471,6 +185577,7 @@ class BowmarkProviders(Protocol):
     politico: Prv_politico
     polymarket: Prv_polymarket
     polytex: Prv_polytex
+    porkbun: Prv_porkbun
     poshmark: Prv_poshmark
     positivegrid: Prv_positivegrid
     postcodes_io: Prv_postcodes_io

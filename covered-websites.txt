@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 173,050 sites, generated 2026-12-22.
+# Every website Bowmark covers: 173,061 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -48060,6 +48060,7 @@ americantall.com	American Tall	24
 americantarping.com	American Tarping	22
 americanteledata.com	Americanteledata	4
 americantourister.in	American Tourister	22
+americantrench.com	americantrench.com	16
 americanuncle.it	American Uncle	22
 americanvisionwindows.com	American Vision Windows	1
 americanwayfurniture.myshopify.com	American Way Furniture	10
@@ -48967,7 +48968,7 @@ annizon.com	annizon.com	22
 annka-kultys-gallery.myshopify.com	ANNKA KULTYS GALLERY	10
 annke.com	ANNKE Official Website	22
 annki.myshopify.com	Annki	10
-annkullberg.com	annkullberg.com	22
+annkullberg.com	annkullberg.com	9
 annmack.co.za	AnnMack	6
 annnesby.myshopify.com	Ann Nesby Online	10
 annoboutique.com	Annoboutique.com	22
@@ -59484,6 +59485,7 @@ braincorp.dk	Braincorp.	6
 brainfeedershop.myshopify.com	BRAINFEEDER	10
 brainhealthformulas.com	Brain Health Formulas Biotechnologies	6
 braini-us.myshopify.com	Braini	10
+brainjuice.com.br	brainjuice.com.br	14
 brainlabz.ru	BRAINLABZ	6
 brainmaster.com	BrainMaster Technologies Inc.	6
 brainmatrix3d.com	Brain Matrix 3D Printing	6
@@ -67192,6 +67194,7 @@ colemanstelecom.com	colemanstelecom.com	14
 colemere.co.uk	Colemere Vineyard Wine of England - Small Family Vineyard, Shropshire	6
 colenimo.myshopify.com	Colenimo	10
 colescomputers.com	Cole's Computers	22
+colettehayman.com.au	colettehayman.com.au	14
 coleyes.com	coleyes.com	1
 colfax-design-works.myshopify.com	Colfax Design Works	10
 colfaxfurniture.com	Colfax Furniture Affordable Furniture in the Triad	6
@@ -72276,7 +72279,7 @@ deeppocket-wallets.myshopify.com	DeepPocket Wallets	10
 deeppurple.com	Deep Purple	22
 deepscreation.in	Deep's Creation	22
 deepseapearl.com	Sea Pearl	6
-deepsearch.app	deepsearch.app	14
+deepsearch.app	deepsearch.app	4
 deepsearch.bio	deepsearch.bio	1
 deepshots.myshopify.com	Deepshots Underwater Photography	10
 deepskycolors.com	Deep Sky Colors	6
@@ -81619,7 +81622,6 @@ familyshop.cl	familyshop.cl	7
 familysolutionsinstitute.com	Family Solutions Institute	6
 familystore.pk	Family Store	6
 familystreamplayer.com	Familystreamplayer	4
-familytire.com	familytire.com	11
 famione-flora.myshopify.com	株式会社ファミワン	10
 famistarshop.myshopify.com	My Store	10
 famkapparel.com	Famk Apparel	6
@@ -81960,6 +81962,7 @@ fashionfabricla.com	fashionfabricla.com	14
 fashionfabricsclub.com	Fashion Fabrics Club	22
 fashionflare.pk	Fashion Flare	22
 fashionforyou.ro	fashionforyou.ro	1
+fashionfusion.co.za	fashionfusion.co.za	14
 fashionguruonline.in	Fashionguruonline	4
 fashionholic.pk	Fashionholic	6
 fashionhomefurnitureny.com	fashionhomefurnitureny.com	14
@@ -82211,6 +82214,7 @@ fbdba3-7d.myshopify.com	PETFACE TRACKER	10
 fbeauty.pt	fbeauty.pt	14
 fbkchile.cl	Fbkchile	4
 fbrcco.myshopify.com	Fabric ファブリック	10
+fbrq.com	fbrq.com	14
 fbs-tax.com	Fbs-tax	4
 fbsappliance.com	Factory Builder Stores (FBS Appliance)	1
 fbzip2bleu.myshopify.com	FbZip2Bleu	10
@@ -85062,7 +85066,7 @@ fragaholic.in	Fragaholic	22
 fragbox.ca	Frag Box Corals	6
 frageltern-eine-initiative-der-arwed-e-v.myshopify.com	ARWED e.V.	10
 fragflex.com	FragFlex	22
-fragmantic.com	Fragmantic	22
+fragmantic.com	Fragmantic	9
 fragmentojewelry.com	Fragmento Jewelry	6
 fragmentphotobooks.com	Fragment	6
 fragolabags.gr	Fragolabags	4
@@ -85425,6 +85429,7 @@ french-touche-paris.myshopify.com	French Touche	10
 frenchaffairhire.com.au	French Affair	6
 frenchanditaliansigns.myshopify.com	BARLOGA STUDIOS- fine photographs on intriguing papers	10
 frenchavenue.com	French Avenue	22
+frenchbroadchocolates.com	frenchbroadchocolates.com	14
 frenchbulldog.com	frenchbulldog.com	10
 frenchcrown.com	frenchcrown.com	14
 frenchcrown.in	french crown doms	22
@@ -85663,6 +85668,7 @@ from-phoenix-with-love.myshopify.com	Kiki + Lulu	10
 from-scratch-farm.myshopify.com	Handmade on Main	10
 fromagerie-tourrette.com	Fromagerie-tourrette	4
 fromanother.ca	From Another	24
+frombalitous.com	frombalitous.com	14
 frombeewithlove.myshopify.com	From Bee With Love	10
 fromchloexo.myshopify.com	FromChloeXo	10
 fromdello.myshopify.com	DELLO	10
@@ -92306,6 +92312,7 @@ harmonywicks.myshopify.com	Harmony Wicks Co	10
 harmooony.ir	Harmooony	4
 harney-sons-tea-beer.myshopify.com	HARNEY＆SONS TEA SALON	10
 harney.com	Harney & Sons Fine Teas	24
+harney.jp	harney.jp	14
 harobikes.com	Haro Bikes	22
 haroldelectricals.com	Harold Electricals	22
 haroldroth.myshopify.com	Harold Roth, Artist	10
@@ -94873,6 +94880,7 @@ homecomfortsdepot.com	HomeComfortsDepot	8
 homecontrols.com	Home Controls	24
 homecooked2.myshopify.com	HomeCooked	10
 homecourt.co	Homecourt	22
+homecrafttextiles.com.au	homecrafttextiles.com.au	14
 homecrushshop.myshopify.com	Home Crush	10
 homedecobali.es	HomeDecoBali - Handmade Bali Treasures	22
 homedecor-1604.myshopify.com	homedecor-1604	10
@@ -97196,7 +97204,7 @@ iloveyouhoneybunny.myshopify.com	I Love You Honey Bunny - Official Merch Shop	10
 iloveyoumerch.myshopify.com	iloveyoumerch	10
 ilozi.com	Ilozi	4
 ilp.edu.pe	ilp.edu.pe	10
-ilpasso.ro	ilpasso.ro	27
+ilpasso.ro	ilpasso.ro	28
 ilristorante.fr	Ilristorante	4
 ils.be	International Lashing Systems	6
 ilsa.org	Ilsa	4
@@ -101453,6 +101461,7 @@ jollygreencannabisseeds.com	Jolly Green Genetics™	6
 jollyjaki.myshopify.com	JJ Arts	10
 jollylolly.pk	jolly lolly	22
 jollymama.com	Jolly Mama	22
+jollynova.com	jollynova.com	14
 jollys.dm	Jollys Pharmacy Online Store	6
 jollystore.ro	jollystore.ro	1
 jolowinery.myshopify.com	JOLO Apparel	10
@@ -104013,6 +104022,7 @@ kidkraft.com	KidKraft.com	22
 kidney.org.au	Kidney	4
 kidnosis.org	Hypnosis For Kids Kidnosis Online Scripts Shop	6
 kidodido.com	Kidodido	22
+kidoriman.com	kidoriman.com	14
 kidpid.com	Kidpid	6
 kidpillar.com	KidPillar Shop	6
 kidrobot.com	kidrobot.com	14
@@ -105469,6 +105479,7 @@ kranenspecialist.nl	KranenSpecialist BV	22
 krankycatoutdoors.myshopify.com	Kranky Cat Outdoors	10
 kranzomagic.myshopify.com	Kranzo Magic	10
 krasapoukr.com.ua	Krasapoukr	4
+krasbilet.ru	krasbilet.ru	1
 kraso.com	KRASO	6
 kratkithess.gr	Kratki Thessaloniki	6
 kratomkafeusa.com	Kratom Kafe USA	6
@@ -132209,7 +132220,7 @@ porikromamap.com	Porikromamap	4
 poripatilifebd.com	Poripatilifebd	4
 pork-king-good.myshopify.com	Pork King Good	10
 pork-stork.myshopify.com	Pork Stork	10
-porkbun.com	porkbun.com	165
+porkbun.com	Porkbun — domain registrar TLD prices: registration, renewal and transfer cost	167
 porkpalace.myshopify.com	Santa Barbara Meat Co	10
 porkyfarm.com	Porcupine Hollow Farm	6
 pornhubapparel.com	Pornhub Apparel	22
@@ -132925,7 +132936,6 @@ preschoolteacher101.com	Preschool Teacher 101	6
 prescott-college.myshopify.com	Prescott College	10
 prescottartstore.com	Prescottartstore	4
 prescottrally.myshopify.com	Prescott Rally Merch	10
-prescouter.com	prescouter.com	11
 prescribingnurse.co.uk	Prescribingnurse	4
 prescription-eye-contact-lens.myshopify.com	Prescription Eye Contact Lens	8
 prescriptionpoint.com	PrescriptionPoint	6
@@ -134544,7 +134554,7 @@ purr-petite.myshopify.com	Purr Petite	10
 purr.pk	Purr.pk	6
 purrfectum.com	Luxury Cat Furniture - Purrfectum	6
 purrint.es	Purrint.es	10
-purrnet.dev	purrnet.dev	6
+purrnet.dev	purrnet.dev	8
 purrypurryinc.myshopify.com	PurryPurryInc	10
 purscore.pl	purscore.pl	4
 purse-at.myshopify.com	purse-at	10
@@ -137212,7 +137222,6 @@ rembeshaessentials.co.ke	Rembesha Essentials	6
 remcobg.com	Remcobg	4
 remedi.care	remedi.care	10
 remediovet.com	RemedioVet	8
-remediumfarm.ro	remediumfarm.ro	1
 remedycenter.com	Remedy	6
 remedykart.in	remedykart.in	6
 remedyliquor.com	Remedy Liquor	8
@@ -140106,6 +140115,7 @@ runnorthwest.co.uk	Run North West	24
 runnr.com.ph	Runnr	22
 runnractive.com	RUNNR Activewear	8
 runonflux.com	runonflux.com	66
+runonflux.io	runonflux.io	66
 runpacers.com	runpacers.com	16
 runpacers.myshopify.com	Pacers Running	10
 runpod.io	runpod.io	3
@@ -146590,7 +146600,7 @@ skilluponlinecourses.in	Skillup Online Courses	6
 skimomsfunshop.myshopify.com	The Ski Moms	10
 skimono.myshopify.com	Skimono	10
 skims-mexico.com	SKIMS MÉXICO	22
-skims.com	SKIMS	26
+skims.com	SKIMS	11
 skin-10014.myshopify.com	Skin	10
 skin-and-body-refinery-medspa.myshopify.com	Skin and Body Refinery MedSpa	10
 skin-balm-apothecary.myshopify.com	Skin Balm Apothecary	10
@@ -148612,7 +148622,7 @@ sourdoughgeeks.myshopify.com	SOURDOUGH GEEKS LLC	10
 sourismini.com	Souris Mini	24
 sous-vide-nation.myshopify.com	Sous Vide Nation	10
 souschef.co.uk	Sous Chef	24
-sousvidetools.com	sousvidetools.com	10
+sousvidetools.com	sousvidetools.com	13
 south-african-essentials.myshopify.com	South African Essentials	10
 south-carolina-historical-society.myshopify.com	South Carolina Historical Society	10
 south-carolina-stingrays.myshopify.com	South Carolina Stingrays	10
@@ -149050,7 +149060,7 @@ speecanada.org	Society of Petroleum Evaluation Engineers Canada	6
 speechconcepts.com.au	Speech Concepts	6
 speechcorner.com	Speechcorner	4
 speechiesinbusiness.com	Speechies in Business	6
-speechify.ai	speechify.ai	4
+speechify.ai	speechify.ai	2
 speechlanguageillustrated.co.nz	Speech Language Illustrated	6
 speechware-store.myshopify.com	SpeechWare Store	10
 speechymusings.com	Speechy Musings	6
@@ -152020,7 +152030,7 @@ supercare24.com	Supercare24	4
 supercarshowcase.myshopify.com	Gear Threads	10
 supercarstore.ae	SUPERCARSTORE	22
 supercartas.com	supercartas.com	2
-supercasa.pt	supercasa.pt	8
+supercasa.pt	supercasa.pt	9
 supercell.iq	Supercell	4
 supercellar.ae	SUPER CELLAR	6
 supercellnz.myshopify.com	supercellnz	10
@@ -152042,7 +152052,6 @@ superemofriends-2708.myshopify.com	SuperEmoFriends	10
 superette.co.nz	superette.co.nz	1
 superexitus.com	Superexitus	4
 superfan.in	superfan.in	14
-superfashion.ro	superfashion.ro	1
 superfastmatt.myshopify.com	Superfast Matt	10
 superfeet.com	Superfeet Worldwide	24
 superfills.co.in	Superfills	6
@@ -152245,6 +152254,7 @@ supremenetworks.co.ke	Supreme Networks	6
 supremenutrition.com	Supreme Nutrition	8
 supremeventures.com	Supremeventures	4
 supreplaza.com	Sneakers on Sale, Clearance & Outlet Price - SuprePlaza	6
+suprfit.com	suprfit.com	14
 supriya-dermatology.myshopify.com	SupriyaMD Skincare	10
 supsleep.com	Superior Sleep Experience	6
 supslife.com	Wing Foiling Stand Up Paddle Boards Wind Surf Kiting	6
@@ -161942,7 +161952,7 @@ tryshdad.com	tryshdad.com	16
 trysignalbase.com	trysignalbase.com	33
 trysmud.com	Smud	22
 trysnow.com	SNOW® Oral Care	22
-trysoviren.com	Trysoviren	22
+trysoviren.com	Trysoviren	9
 trystrawberry.com	trystrawberry.com	1
 trysuna.myshopify.com	My Store	10
 trysuri.com	SURI	24
@@ -165098,7 +165108,7 @@ velvetvowsbookstore.myshopify.com	Velvet Vows	10
 velvety-sole-boutique.myshopify.com	Velvety Sole Boutique	10
 velvil.com	Velvil.com	10
 velvorati.com	velvorati.com	14
-velvourshop.com	Velvour Shop	8
+velvourshop.com	Velvour Shop	22
 venacbd.com	VenaCBD.com	22
 venalisa.com	Venalisa	9
 venbafragrance.com	venbafragrance.com	14
@@ -166848,6 +166858,7 @@ vplala.com	Vape Lala	22
 vpn-hub.pro	vpn-hub.pro	3
 vpn.com	VPN.com	10
 vpo.ca	vpo.ca	16
+vposter.ru	vposter.ru	19
 vpqueen.co.za	Vape Queen	6
 vpracingfuels.com	VP Racing Fuels, Inc.	24
 vprkg1-mk.myshopify.com	By Tanyia Deane	10
