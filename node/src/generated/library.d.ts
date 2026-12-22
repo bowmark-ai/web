@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 172d339cced5d20670654a5c8dd4a69cd43e4347cc264812fac3511f1eb7e299
+// Manifest version: 920e8f47f0ee5447ec31f7136231281ce2b961fc3a97f158d07e865cb29c4452
 // 104 capabilities, 1245 providers, 7824 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,859 sites under bowmark.sites, 471,557 functions, sharing 6,820 interface(s).
@@ -13260,9 +13260,11 @@ interface SignedInOrderPage {
      * on the product page (fewer when the product has fewer). Some calls get a page variant with
      * the ratings but no review text (about half of calls on 2026-10-30, four high-volume products
      * on 2026-11-06; five amazon.de listings all answered on 2026-11-28); then this refuses with a
-     * sign-in error naming getReviewSummary rather than answer an empty list, and asking again
-     * later can answer. Sorting, filtering and paging need a signed-in account. The read an agent
-     * needs to answer "is this any good" rather than "what does it cost".
+     * sign-in error naming getReviewSummary rather than answer an empty list, unless the caller
+     * has a saved Amazon login (the default one, or a trailing `{ connection }` naming it), which
+     * reads them signed in on amazon.com; asking again later can answer. Sorting, filtering and
+     * paging need a signed-in account. The read an agent needs to answer "is this any good" rather
+     * than "what does it cost".
      */
     listReviews(asinOrUrl: AmazonProductReference, options?: AmazonMarketOptions): Promise<AmazonReview[]>;
 

@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 172d339cced5d20670654a5c8dd4a69cd43e4347cc264812fac3511f1eb7e299
+# Manifest version: 920e8f47f0ee5447ec31f7136231281ce2b961fc3a97f158d07e865cb29c4452
 # 104 capabilities, 1245 providers, 7796 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -128538,9 +128538,10 @@ class Prv_amazon(Protocol):
         a page variant with the ratings but no review text (about half of calls on 2026-10-30,
         four high-volume products on 2026-11-06; five amazon.de listings all answered on
         2026-11-28); then this refuses with a sign-in error naming getReviewSummary rather than
-        answer an empty list, and asking again later can answer. Sorting, filtering and paging
-        need a signed-in account. The read an agent needs to answer "is this any good" rather
-        than "what does it cost".
+        answer an empty list, unless the caller has a saved Amazon login (the default one, or a
+        trailing `{ connection }` naming it), which reads them signed in on amazon.com; asking
+        again later can answer. Sorting, filtering and paging need a signed-in account. The read
+        an agent needs to answer "is this any good" rather than "what does it cost".
         """
 
     async def getReviewSummary(self, asinOrUrl: str | Prv_amazon_AmazonProductReference_u1_In | Prv_amazon_AmazonProductReference_u2_In | Prv_amazon_AmazonProductReference_u3_In | Prv_amazon_AmazonProductReference_u4_In, options: Prv_amazon_AmazonMarketOptions_In | None = None, /) -> Prv_amazon_AmazonReviewSummary_Out:

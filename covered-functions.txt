@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 172,887 sites, generated 2026-12-22.
+# Every website Bowmark covers and the functions it has: 172,884 sites, generated 2026-12-22.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -706,7 +706,6 @@
 = 1f11ef16 addToCart#2473fb82 createCart#50771620 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#c9607a40 removeFromCart#cdabc60d resolveUrl#2ae161e6 searchProducts#1d29c93e
 = 1f160ea8 getBoardThread getCollection getSurnameOrigin listDnaProducts listRecordCategories searchCollections searchMessageBoards searchRecords
 = 1f192c71 getAskitQuestions#88f75801 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getEasyTab#392b4144 getEasyslider#47b61c3c getHighlightProducts#43e24c63 getNavproMenu#202ba209 getPage#2281b221 getProduct#1f2df331 getSoldTogetherProducts#55131c2b getStoreInfo#36bfe66c getTestimonials#39f50630 listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c read#1a53b7b4 resolveUrl#2ae161e6 searchAjaxsearch#a329252d searchAjaxsearchCategoryOptions#7211be22 searchProducts#5ac04471
-= 1f22406f get_bitcoin_market#3bc597f7 get_btc_transactions#a3a475a2 get_comps#99a82ecf get_convertible_notes#99a82ecf get_credit_pricing#b42e7958 get_credit_risk#b42e7958 get_definitions#30d0543c get_history#8ae37fa7 get_mstr#3bc597f7 get_preferred#d7429dd7 get_short_interest#3031f4cc get_short_interest_history#512a2581 get_timeseries#d074f761 get_treasury#3bc597f7 get_x_posts#7f075347
 = 1f2912ed createCart#50771620 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listMfAlternateHreflang#846ce6dd listPickupLocations#c8bb71b4 read#57652001 resolveUrl#2ae161e6 search#5e152c22 searchProducts#06db8d64
 = 1f327281 create_sec_filing_alert#8c03ff81 get_company_financials#feb7fa2a get_company_overlap#0a832e28 get_company_profile#602ca48c get_company_spreads#8f0ea344 get_form_d_filings#74bc5a3a get_fund_nav#c8997d91 get_index_snapshot#bfa15e1c get_insider_trades#021e604a get_ipo_calendar#839e3c0d get_ipo_lockups#dfaad43f get_ipos_this_week#979c8da7 get_recent_ipos#9d7b2c40 get_s1_filings#3db4490c get_sec_filings#46bd394a get_sec_verdict#35ae1026 get_top_holdings#fc20cfed get_weekly_research_brief#ec2e6083 list_sec_venture_funds#daea6ffc lookup_sec_ticker#ea09b91d mint_free_api_key#807f5eda preview_ipo_calendar_summary#daea6ffc preview_live_13f_holdings#daea6ffc preview_live_8k_events#daea6ffc preview_live_form_d_raises#daea6ffc preview_live_insider_trades#daea6ffc preview_preipo_overlap_summary#daea6ffc search_sec_edgar#22a70cab
 = 1f70003a getProduct getSku search
@@ -5171,7 +5170,6 @@
 = df0c59be createCart#50771620 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#ae5e8cdc resolveUrl#2ae161e6 searchProducts#5ac04471
 = df14c5e6 entry#25b3e4f0 entry_sources#1ebc6ec7 info#73c4e282 mushaf#377c506c mushaf_sources#7c3da27b word#b0ba7482 word_sources#2f771ad4
 = df173a76 getApplicationForm
-= df27268f search_site#5ff528c9 search_site_2#5ff528c9 search_site_3#5ff528c9 search_site_4#5ff528c9
 = df2a42c0 getVehicleByEncodedName#68a07e7b getVehicleById#64cfae86 listBanners#36bfe66c listBrands#36bfe66c listVehicles#2624ab2b read#cbedfcb7
 = df5c5067 getIndex#36bfe66c getSystem#36bfe66c listBanners#dbd29ec5 listCategories#c0d36263 listDiy#2cd97680 listFilters#dcd2bc70 listFriendLinks#36bfe66c listGuestbookFields#5966bae8 listModules#36bfe66c listNavs#1f529e9a listPages#00d6a3d2 listTags#60b40a08 read#2b7f9af4
 = df5fe1ae assembleInquiry getInquiryFormSchema searchListings
@@ -62020,7 +62018,6 @@ betterprintvictoria.com	05a9bb9e
 betterretailing.com	05a9bb9e
 betterrunnorge.myshopify.com	a9af6443
 bettersleepcompany.com	bb34c1bd
-betterstack.com	bb3a6fc7
 betteruptime.com	5e40909a
 bettervits.co.uk	bbc58b40
 betterwalls.de	bbc58b40
@@ -131422,7 +131419,6 @@ olympiaprovisions.com	97e5c747
 olympiastadion.berlin	05a9bb9e
 olympic-electric.com	bbc58b40
 olympic-outdoorsman.myshopify.com	a9af6443
-olympiobima.gr	df27268f
 olympus-speed-works.myshopify.com	a9af6443
 olympusdao.finance	bf8d5caa
 olympusmachinery.com	bb34c1bd
@@ -155793,7 +155789,6 @@ starcraftwebstore.myshopify.com	a9af6443
 starcrawler-music.myshopify.com	a9af6443
 starcyclet.com	05a9bb9e
 stardate.org	05a9bb9e
-stardeptstore.com	b718fdda
 stardesign.in	bb34c1bd
 stardomjackets.com	05a9bb9e
 stardumb-records.myshopify.com	a9af6443
@@ -156771,7 +156766,6 @@ strat-o-matic.com	bb34c1bd
 strata.community	d4328d3f
 strategicadventuremarketing.com	bb34c1bd
 strategicplay.myshopify.com	a9af6443
-strategy.com	1f22406f
 strategycase.com	bb34c1bd
 strategymaps.co	2e2c1a57
 stratford-booster-club-merchandise.myshopify.com	a9af6443
@@ -166500,7 +166494,7 @@ toy-station-8791.myshopify.com	a9af6443
 toy-treasure.com	bbc58b40
 toya-condesa.myshopify.com	a9af6443
 toybeta.com	bbc58b40
-toybox.com	0a360850
+toybox.com	61e64875
 toyboxxx.co.uk	05a9bb9e
 toycharm.com	bb34c1bd
 toycollectorsindia.com	a8234137
@@ -166681,7 +166675,7 @@ tradesmannutrition.ca	bbc58b40
 tradesmannutrition.com	97e5c747
 tradesmanroofracks.com.au	bb34c1bd
 tradestarexports.com	bb34c1bd
-tradesuperstoreonline.co.uk	be33a561
+tradesuperstoreonline.co.uk	61e64875
 tradetested.co.nz	58aa4f9f
 tradeuno.com	bbc58b40
 tradevehicleparts.co.uk	bbc58b40
@@ -169717,6 +169711,7 @@ usabestmall.com	bb34c1bd
 usabestshop.com	bb34c1bd
 usabulkpalletsupply.com	05a9bb9e
 usac123.com	bbc58b40
+usacars.bg	da39a3ee
 usaclothingmanufacturers.com	bb34c1bd
 usacontainerdepot.com	bb34c1bd
 usacurling.myshopify.com	a9af6443

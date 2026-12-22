@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,887 sites, generated 2026-12-22.
+# Every website Bowmark covers: 172,884 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -45194,7 +45194,7 @@ adornpressonnails.myshopify.com	pressonchannel	10
 adornthenorm.com	Adorned	8
 adour.pk	Adour.pk	22
 adp.com	ADP career sites (Workforce Now and Recruiting Management)	1
-adpage.io	adpage.io	58
+adpage.io	adpage.io	59
 adplearningacademy.myshopify.com	ADP Learning Academy	10
 adplugg-sample.myshopify.com	AdPlugg Sample	10
 adr-medical-training.myshopify.com	ADR - Medical Training	10
@@ -56113,7 +56113,6 @@ betterprintvictoria.com	Betterprintvictoria	4
 betterretailing.com	Betterretailing	4
 betterrunnorge.myshopify.com	Better Run Norge	10
 bettersleepcompany.com	The Better Sleep Company	6
-betterstack.com	betterstack.com	74
 betteruptime.com	betteruptime.com	80
 bettervits.co.uk	Bettervits	22
 betterwalls.de	Betterwalls	22
@@ -74444,7 +74443,7 @@ doctorevelyn.myshopify.com	Dr. Evelyn	10
 doctorkrapula.myshopify.com	Doctor Krápula Shop	10
 doctorleta.myshopify.com	Doctor LeTa	10
 doctorlove.ca	Doctor Love	6
-doctormi.de	DOCTOR Mi! GmbH	22
+doctormi.de	DOCTOR Mi! GmbH	9
 doctormouse.com.br	doctormouse.com.br	8
 doctorofcredit.com	Doctor of Credit	2
 doctoroncall.com.my	Doctoroncall	4
@@ -125515,7 +125514,6 @@ olympiaprovisions.com	olympiaprovisions.com	14
 olympiastadion.berlin	Olympiastadion	4
 olympic-electric.com	Olympic Electric	22
 olympic-outdoorsman.myshopify.com	Olympic Outdoorsman	10
-olympiobima.gr	olympiobima.gr	4
 olympus-speed-works.myshopify.com	Olympus Speed Works	10
 olympusdao.finance	olympusdao.finance	31
 olympusmachinery.com	Olympus Machinery Group	6
@@ -149886,7 +149884,6 @@ starcraftwebstore.myshopify.com	StarcraftWebStore	10
 starcrawler-music.myshopify.com	Starcrawler Music	10
 starcyclet.com	Starcyclet	4
 stardate.org	Stardate	4
-stardeptstore.com	stardeptstore.com	10
 stardesign.in	Star Design	6
 stardomjackets.com	Stardomjackets	4
 stardumb-records.myshopify.com	Stardumb Records	10
@@ -150864,7 +150861,6 @@ strat-o-matic.com	Strat-O-Matic: The Original FANTASY Sports Games!	6
 strata.community	strata.community	10
 strategicadventuremarketing.com	Strategic Adventure Marketing	6
 strategicplay.myshopify.com	Strategic Play	10
-strategy.com	strategy.com	15
 strategycase.com	StrategyCase.com	6
 strategymaps.co	Strategy Maps	24
 stratford-booster-club-merchandise.myshopify.com	Stratford Booster Club Merchandise	10
@@ -160593,7 +160589,7 @@ toy-station-8791.myshopify.com	Toy Station	10
 toy-treasure.com	Toy Treasure	22
 toya-condesa.myshopify.com	Toya Condesa	10
 toybeta.com	Toybeta	22
-toybox.com	Toybox Labs	24
+toybox.com	Toybox Labs	8
 toyboxxx.co.uk	Toyboxxx	4
 toycharm.com	Best Kids’ Toys, Action Figures, Dolls & Educational Toys – Discounted Prices!	6
 toycollectorsindia.com	Toy Collectors India	24
@@ -160774,7 +160770,7 @@ tradesmannutrition.ca	Tradesman Nutrition	22
 tradesmannutrition.com	tradesmannutrition.com	14
 tradesmanroofracks.com.au	Tradesman Roof Racks	6
 tradestarexports.com	Trade Star Exports	6
-tradesuperstoreonline.co.uk	Trade Superstore Online	22
+tradesuperstoreonline.co.uk	Trade Superstore Online	8
 tradetested.co.nz	tradetested.co.nz	2
 tradeuno.com	TradeUNO Fabrics	22
 tradevehicleparts.co.uk	tradevehicleparts.co.uk	22
@@ -162936,7 +162932,7 @@ umechu.myshopify.com	梅忠商店オンラインストア	10
 umeistore.com	UMEI Store	22
 umelystromecek.cz	Umelystromecek	4
 umepetstore.myshopify.com	UMe Pet Store	10
-umerinda.com	umerinda	22
+umerinda.com	umerinda	9
 umes.edu.gt	umes.edu.gt	10
 umh.edu.hn	umh.edu.hn	10
 umi-arts.myshopify.com	Umi Arts	10
@@ -163810,6 +163806,7 @@ usabestmall.com	USABestMall	6
 usabestshop.com	USA Best Shop	6
 usabulkpalletsupply.com	Usabulkpalletsupply	4
 usac123.com	US Automation Controls	22
+usacars.bg	usacars.bg	3
 usaclothingmanufacturers.com	USA Clothing Manufacturers	6
 usacontainerdepot.com	USA CONTAINER DEPOT	6
 usacurling.myshopify.com	USA Curling Shop	10
