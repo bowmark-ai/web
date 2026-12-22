@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 172,867 sites, generated 2026-12-22.
+# Every website Bowmark covers and the functions it has: 172,870 sites, generated 2026-12-22.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1115,7 +1115,6 @@
 = 3083aa55 get_listing#218dd50d list_cities#b5fd37fa list_countries#daea6ffc list_districts#21c425a9 list_services#daea6ffc search_listings#6d3d18b7
 = 30840292 getAnimal#d662ca4f getCalendarBundle#b3ed1b8e getLlmCaveat#36bfe66c getOrg#d662ca4f getRepositoryDiff#326531f1 getTeam#ba47688b getThread#888b54ef listAnimals#944084e4 listBuildfarmRuns#873a2264 listCalendarEvents#ec1269df listCalendarSeries#36bfe66c listCommitfests#6c71b994 listDiscordChannels#36bfe66c listEntries#f8309293 listOrgs#36bfe66c listRanking#f733496e listRepositoryCommits#f0602e82 listTeams#36bfe66c read#01f6c0d2 search#22599374
 = 308ccc50 add_template_wishes#9e801e41 add_wishes#3c43a271 create_wishlist#b9ef4a51 fetch_product_details#4eaf4dec get_app_links#d6a01991 get_email_status#97970f35 get_template#ab3041dd get_wishlist#97970f35 list_templates#d6a01991 remove_wish#d6490116 set_email#4eb1c0da
-= 30969b63 createOrder#b615b785 getCurrencies#210624a7 getOrderStatus#1463549b getPaymentViasWithCurrencies#210624a7 getProductPrice#fa76561c listBrands#445ab1ac listProductsForCountry#b5739971 purchaseElicitation#a11a1d5f searchProducts#f2be6946 validateOrder#991b6793
 = 30a4b40b createCart#50771620 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCatalogRules#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#b16eb782 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 30b48dc8 content_search#855eec4d page_as_markdown#0be8604f product_lookup#bf69b5b6
 = 30c3f4fd get_position_details#0d2c91af search_open_positions#ca5c8c0f
@@ -3529,7 +3528,6 @@
 = 99de5170 createCart#50771620 getBlogAuthor#7dcf5f62 getBlogCategory#f184a3f2 getBlogPost#7ec3f754 getBlogTag#25f02e39 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogAuthors#eb5412b2 listBlogCategories#eb5412b2 listBlogPosts#2ee68785 listBlogTags#34903321 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#20b6d8f8 read#25684386 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 99ebb2ad getPlayback
 = 99f13243 getAlbum#fde65f87 getArtist#f42120d7 getCharacter#fde65f87 getPlayStatistics#dcf90f60 getQueue#36bfe66c getRequestAllowance#0fb31d6c getSignSong#5966bae8 getSong#f42120d7 getSongs#94c2296d getSource#f42120d7 listAlbums#06498801 listArtists#a3e56577 listCharacters#1d33906a listEvents#0fb31d6c listNews#36bfe66c listRequests#0fb31d6c listSources#1d33906a read#65862b03 search#b55d53cb
-= 99f9d043 search_tutoriaux_excalibur#4abc96bb
 = 9a04b4de get_item#97b810c7 get_seller_profile#cc0a507f list_brands_designers#35b72fd9 list_categories#c9b8e950 search_catalog#9da0824c shipping_quote#2f131e4a similar_items#b6f68d09
 = 9a073ed5 api_usage#a6449078 content_best_picks#7d73fd87 content_buying_guide#09fb34cf content_qa_answers#bf08d331 content_tldr_review#1d2523c0 product_lookup#f057c5dc product_lookup_batch#6e30ae41 product_offers#6d4f26f0 product_offers_retailer#dd16cdfd product_price_history#c616f2e1 product_schedule#e4e4819a product_search#705e1e41 product_unschedule#2bc60e79 scheduled_products_list#a6449078 universal_search#525027ef
 = 9a0c567f getPage#2281b221 getProduct#b6266f0c getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#d1113ffc resolveUrl#2ae161e6 searchProducts#13cff459
@@ -4862,7 +4860,6 @@
 = d3cb4816 coverage_momentum#aa7af738 get_story#e02fab71 instrument_news#9634d3bd on_this_day#52e291db resolve_instrument#0019e374 search_stories#f9fe6aa5 source_profile#f430fbc0 story_timeline#e02fab71 topic_feed#ad1331fa trending_now#9882a6b0 unusual_coverage#435fc46f why_in_the_news#75884a19
 = d3cdf88e get_case_study#59d762c2 get_company_facts#fc4ff621 get_event#59d762c2 list_upcoming_events#2ca32649 search_case_studies#c56aaf9a search_news#d7843828
 = d3d86c3d cancel_agent_turn#e5ed1fc1 cancel_model_run#d38119a8 cancel_training_run#c5fe91be cancel_workflow_run#4afbea4d compose_image#c51ccd82 confirm_agent_spend#c7e573ea create_product#b11b8f4f create_project_from_app_listing#f1d44694 create_reference_set#50bbf38e delete_product#73a79199 estimate_model_run_price#fe90370d estimate_training_price#a6445c5e estimate_video_timeline_price#fe90370d estimate_workflow_price#87d64518 export_parallax#2ea9da20 export_tileset#47b34f8f export_to_channels#38d48a86 export_ui_kit#e4ed9697 get_agent_response#4b585dca get_export#1a1e4ba8 get_export_destination#63b2dfae get_facebook_page_insights#420769b4 get_facebook_post_insights#0c286ef7 get_file_insights#0d6a0904 get_file_scores#e09d5920 get_files#2d331b06 get_instagram_account_insights#4bc01c0e get_instagram_post_insights#d9c71de9 get_instructions#ae80dd4e get_model#94ac0d52 get_model_run#6dd2169b get_model_run_guide#6449b67c get_preset#49ecaf8f get_project#f02e839a get_reference_set#96007da5 get_render_run#4c7bfac6 get_teammate_trigger_run#c8f86ff9 get_trained_model#33c15320 get_training_run#53c3256e get_trend#a752aa76 get_workflow_instructions#3c28b39c get_workflow_run#30207be0 get_workflow_schema#3e6d7cbc get_workspace#dfdf2a57 import_workflow#3df5c831 list_agents#c5cec120 list_chat_sessions#dc906853 list_export_destinations#54694324 list_export_field_options#b6415967 list_file_statuses#6c81b626 list_models#444360b4 list_presets#c9ef39c6 list_projects#c08028f4 list_reference_sets#5f82d986 list_scoring_rules#e8b02244 list_training_runs#fcaf1e52 list_trends#6a1b3243 list_workflows#75d69c88 list_workspaces#cc1b27c9 pack_sprite_sheet#90940b72 render_text#e1f23700 render_video_timeline#fe90370d report_feedback#c5539c4e request_file_upload_url#85dd0081 run_model#fe90370d run_preset#68068335 run_teammate_trigger#13639b50 run_workflow#86952aa4 score_files#290111e6 send_agent_message#c6891cc5 set_file_status#f5e1dd0a split_sprite_sheet#e7837f6a start_training#aee21a1c update_product#84c65a7b upload_file#a6e229d9
-= d3db9b67 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c read#9447c2bd resolveUrl#2ae161e6 searchProducts#5ac04471
 = d3df29f5 addToCart#5e3b8030 createCart#50771620 getCachedCurrency#36bfe66c getCustomform#e6ddc275 getDefaultIpData#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#d024cba5 removeFromCart#519e9d3b resolveUrl#2ae161e6 searchProducts#28889d32
 = d3e53a57 getInstallmentPlans#36bfe66c getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#8b981a79 resolveUrl#2ae161e6 searchProducts#5ac04471
 = d404b7b5 getArchiveDayPages#b05491a5 getArchiveYears#36bfe66c getAuthor#3c2833c7 getBackground#eebb93b9 getCategoriesByIds#3e8935c9 getCategory#eebb93b9 getDefaultZoneType#36bfe66c getEpisode#90333b41 getEpisodes#90333b41 getHoroscopes#36bfe66c getInfos#36bfe66c getRadio#36bfe66c getRadioPreroll#0e094f38 getVast#e2c49527 getZonesByIds#aab4a497 listEventTypes#36bfe66c listFooterRadiosInfo#36bfe66c listLoginRadiosInfo#5966bae8 listPodcasts#5966bae8 listRadiosHosts#36bfe66c listRadiostreams#5966bae8 listSupervisionErrorCodes#5966bae8 listWebradios#5966bae8 listZones#5966bae8 read#fb272ceb
@@ -54662,7 +54659,6 @@ animecosbox.com	bb34c1bd
 animedeskmat.com	bbc58b40
 animefigurer.se	05a9bb9e
 animehoodie.com	bb34c1bd
-animeigo.com	d4328d3f
 animemangastore.com	bb34c1bd
 animemart.in	97e5c747
 animepillow.shop	a8234137
@@ -75579,7 +75575,6 @@ cryptominerbros.com	bb34c1bd
 cryptominers24.com	05a9bb9e
 cryptonoshi.com	05a9bb9e
 cryptopolitan.com	4086c1b8
-cryptorefills.com	30969b63
 cryptostruct.com	56900f3f
 cryptowisser.com	4e99947a
 cryptozoic.com	bbc58b40
@@ -85922,6 +85917,7 @@ etsnm.com	bb34c1bd
 etsy.com	fdad5de4
 etsybrand.com	bb34c1bd
 ettagoglobal.com	bb34c1bd
+ettebiz.com	da39a3ee
 ettemedia.myshopify.com	a9af6443
 etti-palitz.myshopify.com	a9af6443
 ettika.com	97e5c747
@@ -86644,7 +86640,6 @@ experiences-canada.myshopify.com	a9af6443
 experiencesol.com	bb34c1bd
 experienciascostablanca.com	bb34c1bd
 expert-gaming.tn	05a9bb9e
-expert.nl	d3db9b67
 expertautravail.ca	97e5c747
 expertbits.co.uk	bb34c1bd
 expertce.com	05a9bb9e
@@ -98674,6 +98669,7 @@ healthfountainshop.com	bb34c1bd
 healthfullcare.com	bb34c1bd
 healthfulpursuit.com	bb34c1bd
 healthgenie.in	bb34c1bd
+healthharbour.co.nz	da39a3ee
 healthisforeverybody.myshopify.com	a9af6443
 healthista.com	05a9bb9e
 healthjourneypro.com	bb34c1bd
@@ -107016,6 +107012,7 @@ jobs.co.uk	181fb91d
 jobs24.co.uk	d1d6a3fc
 jobsbylevel.com	a0967658
 jobseeker.com	2b6644df
+jobsglitch.com	da39a3ee
 jobskilly.com	05a9bb9e
 jobspipe.dev	dd543b64
 jobspresso.co	05a9bb9e
@@ -118240,7 +118237,6 @@ mahila.co	bbc58b40
 mahimamahajan.in	bbc58b40
 mahina.co	a9af6443
 mahinafarmsmaui.myshopify.com	a9af6443
-mahindradirectparts.com	97e5c747
 mahipet.com	05a9bb9e
 mahirafashion.in	05a9bb9e
 mahishop.com	bb34c1bd
@@ -124815,6 +124811,7 @@ movimientoshoes.com	05a9bb9e
 movina-shop.com	61e64875
 movinairshoes.com	bb34c1bd
 moving-in-faith-inc.myshopify.com	a9af6443
+movingupgaragedoors.com	da39a3ee
 movino.com	97e5c747
 movo-free-shipping-upsell.myshopify.com	61e64875
 movon.com.my	05a9bb9e
@@ -128063,6 +128060,7 @@ neuroptimal.com	05a9bb9e
 neuroscouts.myshopify.com	a9af6443
 neurotoys.co.za	a9af6443
 neurovirtual.myshopify.com	a9af6443
+neurovision.ru	da39a3ee
 neuspeed-flow-form.myshopify.com	a9af6443
 neuspeed.com	bbc58b40
 neutralcurtains.com	97e5c747
@@ -137207,7 +137205,7 @@ playbetter.com	bbc58b40
 playblue.ie	bbc58b40
 playbooks.me	1f90468e
 playboy.com	05a9bb9e
-playcornhole.org	be33a561
+playcornhole.org	61e64875
 playday.one	05a9bb9e
 playdoughtoplato.com	05a9bb9e
 playdresstoimpress.com	bbc58b40
@@ -140565,6 +140563,7 @@ qhdqpc-bq.myshopify.com	a9af6443
 qhiam.com.my	61e64875
 qi.com	d4328d3f
 qialum.com	bb34c1bd
+qicaiye.com	da39a3ee
 qiditech3dprinter.com	97e5c747
 qie.digital	c01de5da
 qikify-boosterkit.myshopify.com	61e64875
@@ -152555,6 +152554,7 @@ sky-fox-games.myshopify.com	a9af6443
 sky-helicopters.myshopify.com	a9af6443
 sky-international.com	bb34c1bd
 sky-sanctuary.myshopify.com	a9af6443
+skyaccess.com	da39a3ee
 skyadventuresppg.com	bb34c1bd
 skyboxct.com	a8234137
 skybygramophone.com	bbc58b40
@@ -157224,6 +157224,7 @@ subscription-coffee-shop.myshopify.com	a9af6443
 subscription-scissors.myshopify.com	a9af6443
 subscriptionsuite.myshopify.com	61e64875
 subsect-skateshop.myshopify.com	a9af6443
+subsidesports.de	da39a3ee
 subsquare.io	4708bb66
 substack.com	7ade32ed
 subszone.com	bb34c1bd
@@ -159298,6 +159299,7 @@ tangles-teacups.myshopify.com	a9af6443
 tangleteezer.com	bbc58b40
 tangophilosophy-shop.myshopify.com	a9af6443
 tangos-shoes.myshopify.com	a9af6443
+tangotube.tv	da39a3ee
 tangselpos.id	350e5d24
 tangyshopindia.com	bbc58b40
 tangzu.net	bbc58b40
@@ -166159,6 +166161,7 @@ toptenmartltd.com	bbc58b40
 toptoyusa.com	05a9bb9e
 toptshirt.co.uk	bb34c1bd
 toptvdeals.com	bb34c1bd
+toptwomoto.com.au	da39a3ee
 topuniquehair.com	bbc58b40
 topvapours.co.uk	bb34c1bd
 topvelo.fr	05a9bb9e
@@ -168041,7 +168044,6 @@ tutjak-kayak.myshopify.com	a9af6443
 tutkuhome.co	bbc58b40
 tutlrecords.com	bb34c1bd
 tutorialsdojo.com	bb34c1bd
-tutoriaux-excalibur.com	99f9d043
 tutots.com	bbc58b40
 tutraslado.com.ar	05a9bb9e
 tutrocito.com	05a9bb9e
@@ -173489,7 +173491,6 @@ waynessportscards.com	bb34c1bd
 wayofwade.com	bbc58b40
 wayofyourdreams.myshopify.com	a9af6443
 waypointbooks.co.uk	bb34c1bd
-waypointrecruit.com	d4328d3f
 ways2well.com	05a9bb9e
 waysim.net	2e2c1a57
 waytomodelyouspa.com	05a9bb9e
@@ -173746,7 +173747,6 @@ webiators-snowboard.myshopify.com	61e64875
 webifa.ir	05a9bb9e
 webimonline.com	0fbd9e05
 webironmongery.co.uk	bb34c1bd
-webitel.com	d4328d3f
 webitel.ua	d4328d3f
 webitsolutions.online	05a9bb9e
 webkartpro.com	05a9bb9e

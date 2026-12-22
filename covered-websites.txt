@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,867 sites, generated 2026-12-22.
+# Every website Bowmark covers: 172,870 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -48783,7 +48783,6 @@ animecosbox.com	Animecosbox	6
 animedeskmat.com	Anime Desk Mat	22
 animefigurer.se	Animefigurer	4
 animehoodie.com	Anime Hoodie Shop	6
-animeigo.com	animeigo.com	10
 animemangastore.com	Anime And Manga Store, Shop Now!	6
 animemart.in	animemart.in	14
 animepillow.shop	AnimePillowShop	24
@@ -58885,7 +58884,7 @@ boone-and-crockett-club-store.myshopify.com	Boone and Crockett Club	10
 boone-and-crockett-whiskey.myshopify.com	Boone and Crockett Whiskey	10
 booniebabies.myshopify.com	Boonie Babies Merchandise	10
 boonlapo.com	Boonlapo	4
-boonthavorn.com	boonthavorn.com	25
+boonthavorn.com	boonthavorn.com	26
 boop-baby.myshopify.com	Boop Baby	10
 boop-decals.myshopify.com	boop decals	10
 boor-brennholz.myshopify.com	Boor-Brennholz	10
@@ -69557,7 +69556,7 @@ crossmyheartcollection.myshopify.com	crossmyheartcollection	10
 crossover-bible-fellowship.myshopify.com	Crossover Bible Fellowship	10
 crossoverconceptstore.com	CROSSOVER	22
 crosspurpose.myshopify.com	CrossPurpose Merch	10
-crossputt.jp	crossputt.jp	1
+crossputt.jp	crossputt.jp	14
 crossraftert.myshopify.com	Cross Rafter T	10
 crossreach.org.uk	CrossReach Web Shop	6
 crossrivermedia.com	CrossRiver Media	6
@@ -69700,7 +69699,6 @@ cryptominerbros.com	CryptoMinerBros	6
 cryptominers24.com	Cryptominers24	4
 cryptonoshi.com	Cryptonoshi	4
 cryptopolitan.com	cryptopolitan.com	5
-cryptorefills.com	cryptorefills.com	10
 cryptostruct.com	cryptostruct.com	25
 cryptowisser.com	cryptowisser.com	5
 cryptozoic.com	Cryptozoic Entertainment	22
@@ -72130,7 +72128,7 @@ decoexchange.com	DecoExchange®	22
 decofrogart.com	Decofrog - Art Materials	6
 decofurnsa.co.za	Decofurn Furniture	22
 decogoodiesstore.myshopify.com	DecoGoodies	10
-decoinfabric.com	Decoin Fabric	22
+decoinfabric.com	Decoin Fabric	9
 decoinparis.com	DécoInParis	24
 decojoe.co.uk	DecoJoe.Antiques.Vintage	6
 decolab.lk	Decolab	6
@@ -80043,6 +80041,7 @@ etsnm.com	Electronic Technical Services, Inc	6
 etsy.com	Etsy	25
 etsybrand.com	Etsybrand	6
 ettagoglobal.com	ETTA Go Global	6
+ettebiz.com	ettebiz.com	8
 ettemedia.myshopify.com	Ette Media	10
 etti-palitz.myshopify.com	Etti Palitz	10
 ettika.com	ettika.com	14
@@ -80765,7 +80764,6 @@ experiences-canada.myshopify.com	Experiences Canada	10
 experiencesol.com	SOL Brand Solutions	6
 experienciascostablanca.com	Experiencias Costa Blanca	6
 expert-gaming.tn	Expert-gaming	4
-expert.nl	expert.nl	16
 expertautravail.ca	expertautravail.ca	14
 expertbits.co.uk	Expert Bits	6
 expertce.com	Expertce	4
@@ -92795,6 +92793,7 @@ healthfountainshop.com	Health Fountain Shop	6
 healthfullcare.com	HealthFull Care 康富	6
 healthfulpursuit.com	Healthful Pursuit	6
 healthgenie.in	Healthgenie.in	6
+healthharbour.co.nz	healthharbour.co.nz	14
 healthisforeverybody.myshopify.com	Health is for EveryBODY™	10
 healthista.com	Healthista	4
 healthjourneypro.com	Health Journey Pro.com - Teaching You How To Live A Healthy Life (Caoching - Die	6
@@ -101137,6 +101136,7 @@ jobs.co.uk	jobs.co.uk	6
 jobs24.co.uk	jobs24.co.uk	19
 jobsbylevel.com	jobsbylevel.com	8
 jobseeker.com	jobseeker.com	37
+jobsglitch.com	jobsglitch.com	5
 jobskilly.com	Jobskilly	4
 jobspipe.dev	jobspipe.dev	3
 jobspresso.co	Jobspresso	4
@@ -101812,7 +101812,7 @@ juegaterapia.org	Juegaterapia	4
 juegosdigitalesgamerlab.com	Gamerlab	9
 juegosdigitalesps4ps5.com	juegosdigitalesps4ps5.com	8
 juela-mogo.myshopify.com	Juela Mogo	10
-jufair.com	jufair.com	26
+jufair.com	jufair.com	30
 juflooring.com.au	JUflooring	6
 jugdeli.com	JUG deli	22
 juggernautpower.com	Juggernaut Performance Inc.	22
@@ -112361,7 +112361,6 @@ mahila.co	Mahilas	22
 mahimamahajan.in	Mahima Mahajan	22
 mahina.co	Mahina	10
 mahinafarmsmaui.myshopify.com	Mahina Farms Maui	10
-mahindradirectparts.com	mahindradirectparts.com	14
 mahipet.com	Mahipet	4
 mahirafashion.in	Mahirafashion	4
 mahishop.com	MahiShop	6
@@ -114882,7 +114881,7 @@ mediclare.co.uk	MediClare Health Products	6
 medicom.com	Medicom	4
 medicspro.myshopify.com	MedicsPro	10
 medicstoregermany.de	Medicstoregermany	4
-medicube.us	MEDICUBE US	24
+medicube.us	MEDICUBE US	9
 medicviber.com	Medicviber	4
 mediderma-medical-spa.myshopify.com	Mediderma Medical Spa	10
 mediesstore.myshopify.com	MEDIESSTORE	10
@@ -115340,7 +115339,7 @@ memeraki.com	Memeraki Retail and Tech Pvt Ltd.	22
 memfis.shop	Memfis	4
 memi.ee	Memi Varustaja	6
 memimade.myshopify.com	MeMiMade, LLC	10
-memleketimdijital.com	memleketimdijital.com	4
+memleketimdijital.com	memleketimdijital.com	6
 memo-mind.com	MEMOMIND	22
 memoir-essence.com	Memoir	6
 memoket.ai	Memoket	22
@@ -118936,6 +118935,7 @@ movimientoshoes.com	Movimientoshoes	4
 movina-shop.com	Movina Deutschland	8
 movinairshoes.com	Movin Air Shoes	6
 moving-in-faith-inc.myshopify.com	Moving In Faith LLC.	10
+movingupgaragedoors.com	movingupgaragedoors.com	14
 movino.com	movino.com	14
 movo-free-shipping-upsell.myshopify.com	Movo Free Shipping Upsell	8
 movon.com.my	Movon	4
@@ -122184,6 +122184,7 @@ neuroptimal.com	Neuroptimal	4
 neuroscouts.myshopify.com	NeuroScouts	10
 neurotoys.co.za	Neurotoys.co.za	10
 neurovirtual.myshopify.com	Neurovirtual	10
+neurovision.ru	neurovision.ru	4
 neuspeed-flow-form.myshopify.com	NEUSPEED RS Wheels	10
 neuspeed.com	NEUSPEED	22
 neutralcurtains.com	neutralcurtains.com	14
@@ -128447,7 +128448,7 @@ partiesbybellas.com	Parties by Bellas	6
 partieswithtiffany.myshopify.com	Parties With Tiffany	10
 partiful.com	Partiful	3
 partify.ca	Partify Canada	22
-partifyusa.com	Partify	22
+partifyusa.com	Partify	9
 partisanandco.com	Partisan and Co	8
 partitalia.com	Partitalia	4
 partitionsco.com	Partitions Co.	6
@@ -131328,7 +131329,7 @@ playbetter.com	PlayBetter	22
 playblue.ie	PlayBlue	22
 playbooks.me	playbooks.me	20
 playboy.com	Playboy	4
-playcornhole.org	American Cornhole Association	22
+playcornhole.org	American Cornhole Association	8
 playday.one	Playday	4
 playdoughtoplato.com	Playdoughtoplato	4
 playdresstoimpress.com	Dress To Impress	22
@@ -132267,7 +132268,7 @@ posterhouse.org	Posterhouse	4
 posterized.in	Posterized	22
 postermuseum.com	Poster Museum	8
 postermywall.com	postermywall.com	10
-posterscape.com	Posterscape	9
+posterscape.com	Posterscape	22
 posterterritory.myshopify.com	PosterTerritory	10
 postfire.myshopify.com	Postfire	10
 postgresql.org	PostgreSQL	3
@@ -133919,7 +133920,7 @@ psperformance.eu	psperformance.eu	1
 psperu.com	Psperu	6
 pspglobalwines.com	PSP Global Wines - MA Wine Distributors	6
 psql.myshopify.com	Actian Corporation	10
-psr-parts.com	PSR Parts	22
+psr-parts.com	PSR Parts	9
 pssdirect.myshopify.com	PSSDIRECT	10
 psseasoning.com	PS Seasoning	22
 pst.ag	pst.ag	10
@@ -134686,6 +134687,7 @@ qhdqpc-bq.myshopify.com	Unforeseen Confidence.	10
 qhiam.com.my	Qhiam	8
 qi.com	qi.com	10
 qialum.com	FOSHAN QI ALUMINUM DECORATIVE MATERIALS CO.,LTD.	6
+qicaiye.com	qicaiye.com	1
 qiditech3dprinter.com	qiditech3dprinter.com	14
 qie.digital	qie.digital	6
 qikify-boosterkit.myshopify.com	qikify boosterkit (pw: 123)	8
@@ -146676,6 +146678,7 @@ sky-fox-games.myshopify.com	SKYFOX GAMES	10
 sky-helicopters.myshopify.com	SKY Helicopters	10
 sky-international.com	Sky International	6
 sky-sanctuary.myshopify.com	Sky Sanctuary	10
+skyaccess.com	skyaccess.com	7
 skyadventuresppg.com	Sky Adventures PPG	6
 skyboxct.com	Skybox Collectibles	24
 skybygramophone.com	GRAMOPHONE	22
@@ -151345,6 +151348,7 @@ subscription-coffee-shop.myshopify.com	Subscription Coffee Shop	10
 subscription-scissors.myshopify.com	シザスク	10
 subscriptionsuite.myshopify.com	SubscriptionSuite	8
 subsect-skateshop.myshopify.com	Subsect Skateshop	10
+subsidesports.de	subsidesports.de	21
 subsquare.io	subsquare.io	71
 substack.com	Substack	3
 subszone.com	SubsZone	6
@@ -153419,6 +153423,7 @@ tangles-teacups.myshopify.com	Tangles & Teacups	10
 tangleteezer.com	Tangle Teezer	22
 tangophilosophy-shop.myshopify.com	Tango Philosophy | Indossa il tuo valore & la tua unicità	10
 tangos-shoes.myshopify.com	Tango's Shoes	10
+tangotube.tv	tangotube.tv	47
 tangselpos.id	tangselpos.id	1
 tangyshopindia.com	TANGY SHOP INDIA	22
 tangzu.net	TANGZU	22
@@ -157451,7 +157456,7 @@ thelittlewhiskyshop.co.uk	The Little Whisky Shop	24
 thelittlewolfknits.myshopify.com	thelittlewolfknits	10
 theliturgicalhome.myshopify.com	The Liturgical Home	10
 theliven.com	theliven.com	25
-theloadedteashop.com	The Loaded Tea Shop	9
+theloadedteashop.com	The Loaded Tea Shop	22
 thelobbynetwork.com	thelobbynetwork.com	15
 thelobostore.myshopify.com	The Lobo Store	10
 thelocaljeweler.myshopify.com	The Local Jeweler	10
@@ -160280,6 +160285,7 @@ toptenmartltd.com	Top Ten Mart Ltd	22
 toptoyusa.com	Toptoyusa	4
 toptshirt.co.uk	Top Prints UK	6
 toptvdeals.com	TOP DEAL TRADING	6
+toptwomoto.com.au	toptwomoto.com.au	14
 topuniquehair.com	TopUnique Hair	22
 topvapours.co.uk	Top Vapours Vape Store	6
 topvelo.fr	Topvelo	4
@@ -162162,7 +162168,6 @@ tutjak-kayak.myshopify.com	Tutjak Kayak	10
 tutkuhome.co	Tutku Home	22
 tutlrecords.com	Tutl	6
 tutorialsdojo.com	Tutorials Dojo	6
-tutoriaux-excalibur.com	tutoriaux-excalibur.com	1
 tutots.com	tutots	22
 tutraslado.com.ar	Tutraslado	4
 tutrocito.com	Tutrocito	4
@@ -167610,7 +167615,6 @@ waynessportscards.com	Wayne's Sports Cards and Collectibles	6
 wayofwade.com	Way of Wade	22
 wayofyourdreams.myshopify.com	wayofyourdreams	10
 waypointbooks.co.uk	Waypoint Books	6
-waypointrecruit.com	waypointrecruit.com	10
 ways2well.com	Ways2well	4
 waysim.net	Waysim	24
 waytomodelyouspa.com	Waytomodelyouspa	4
@@ -167867,7 +167871,6 @@ webiators-snowboard.myshopify.com	Webiators Product Labels Pro	8
 webifa.ir	Webifa	4
 webimonline.com	webimonline.com	2
 webironmongery.co.uk	Web Ironmongery UK	6
-webitel.com	webitel.com	10
 webitel.ua	webitel.ua	10
 webitsolutions.online	Webitsolutions	4
 webkartpro.com	Webkartpro	4
