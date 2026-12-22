@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: ddbc774b006fe4cd1ce25bed601c30470668c9e2731063c5abf1430bcb2c1561
-# 104 capabilities, 1243 providers, 7786 typed functions, 20 refused.
+# Manifest version: 783b79af10d0678f9a2a84b6a6232dc48e1b8c3245ae779f57944a6cb4129628
+# 104 capabilities, 1244 providers, 7788 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -36079,6 +36079,9 @@ class Prv_dropbox_DropboxDownload_Out_file_Out(TypedDict):
     url: str
     expiresAt: str
 
+class Prv_dropbox_downloadFolder_input_In(TypedDict):
+    path: str
+
 class Prv_dropbox_downloadSharedFile_input_In(TypedDict):
     url: str
 
@@ -67988,6 +67991,42 @@ class Prv_lyreco_LyrecoVariant_Out(TypedDict):
 class Prv_maersk_MaerskTrackingResult_Out(TypedDict):
     trackingNumber: str
     raw: Any
+
+class Prv_magicbricks_SearchListingsArgs_In(TypedDict):
+    city: str
+    transaction: NotRequired[Literal["sale"] | Literal["rent"]]
+    page: NotRequired[float]
+
+class Prv_magicbricks_SearchListingsResult_Out(TypedDict):
+    results: list[Prv_magicbricks_MagicbricksListing_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_magicbricks_MagicbricksListing_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    transaction: Literal["sale"] | Literal["rent"]
+    price: float | None
+    priceDisplay: str | None
+    bedrooms: float | None
+    propertyType: str | None
+    carpetArea: float | None
+    areaUnit: str | None
+    locality: str | None
+    city: str | None
+    project: str | None
+    status: str | None
+    furnishing: str | None
+    floor: str | None
+    postedLabel: str | None
+    listedBy: str | None
+    listerType: str | None
+    image: str | None
+    description: str | None
 
 class Prv_magicmadhouse_MagicmadhouseSiteReadInput_u0_In(TypedDict):
     thing: Literal["node"]
@@ -142109,6 +142148,12 @@ class Prv_dropbox(Protocol):
         Needs the caller's Dropbox sign-in.
         """
 
+    async def downloadFolder(self, input: Prv_dropbox_downloadFolder_input_In, opts: ConnectionOption | None = None, /) -> Prv_dropbox_DropboxDownload_Out:
+        """Downloads one of the signed-in caller's own Dropbox folders as a single zip by its
+        `path` (from `searchFiles` or `listFolder`) and saves it to the run's files. THROWS when
+        the answer is not a zip. Needs the caller's Dropbox sign-in.
+        """
+
     async def downloadSharedFile(self, input: Prv_dropbox_downloadSharedFile_input_In, /) -> Prv_dropbox_DropboxDownload_Out:
         """Downloads the file behind a Dropbox shared FILE link (logged out, the link's dl=1 hop)
         and saves it to the run's files — returns the saved file with its name, content type and
@@ -157871,6 +157916,18 @@ class Prv_maersk(Protocol):
     async def track(self, trackingNumber: str, /) -> Prv_maersk_MaerskTrackingResult_Out:
         """Tracks a container or bill-of-lading number on Maersk's documented Track & Trace API and
         returns the raw shipment event payload.
+        """
+
+class Prv_magicbricks(Protocol):
+    """Magicbricks (Indian real-estate listings): search flats for sale or rent in a city —
+    price, BHK, area, locality, who listed it.
+    """
+
+    async def searchListings(self, args: Prv_magicbricks_SearchListingsArgs_In, /) -> Prv_magicbricks_SearchListingsResult_Out:
+        """Searches magicbricks.com flats for sale (default) or rent in an Indian city and returns
+        30 listings a page — price in INR, BHK, carpet area, locality, project, status,
+        furnishing, who listed it — off the state the search page itself hydrates from. `total`
+        is the site's own count; read on with `page` (the site serves at most 50 pages).
         """
 
 class Prv_magicmadhouse(Protocol):
@@ -184832,6 +184889,7 @@ class BowmarkProviders(Protocol):
     luma: Prv_luma
     lyreco: Prv_lyreco
     maersk: Prv_maersk
+    magicbricks: Prv_magicbricks
     magicmadhouse: Prv_magicmadhouse
     maidenhome: Prv_maidenhome
     mailchimp: Prv_mailchimp

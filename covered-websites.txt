@@ -59120,7 +59120,6 @@ botaniqueparis.com	Botanique Paris	10
 botanmusic.myshopify.com	Botanical Animal Online Merch Store	10
 botaschicho.com	botaschicho.com	1
 botball-swag.myshopify.com	KISS Institute for Practical Robotics	10
-botcake.io	botcake.io	78
 boteboard.com	BOTE	22
 botflixtv.myshopify.com	Official Botflix RoboMerch Store	10
 both-hands-store.myshopify.com	Both Hands Store	10
@@ -68967,7 +68966,7 @@ craftandglory.in	Craft & Glory	22
 craftapaloozadesigns.myshopify.com	Craftapalooza Designs	10
 craftastik.co.uk	Craftastik	22
 craftaxis.com.sg	Craft Axis	6
-craftbuddyshop.com	Craft Buddy	22
+craftbuddyshop.com	Craft Buddy	8
 craftbynaari.com	Craft by Naari	6
 craftcafe.store	クラフトカフェ	22
 craftcationconference.com	Craftcation Conference	6
@@ -75550,7 +75549,7 @@ drooloverdiecast.com	Drool Over Diecast	6
 drop-a-brick.myshopify.com	Drop A Brick	10
 drop-n-fill.myshopify.com	Drop N Fill	10
 drop.com	CORSAIR	22
-dropbox.com	Dropbox	32
+dropbox.com	Dropbox	33
 dropbucket.myshopify.com	DropBucket	10
 dropcatch.com	DropCatch	6
 dropclockclub.com	Drop Clock Club	6
@@ -105137,7 +105136,7 @@ koohdar.ir	Koohdar	4
 koohkade.com	Koohkade	4
 koohmaan.com	Koohmaan	4
 kookai.eu	kookai.eu	14
-kookai.fr	kookai	22
+kookai.fr	kookai	8
 kookai.us	kookai.us	14
 kookooshop.gr	Kookooshop	4
 kookzorg-alkmaar.myshopify.com	Dutch Cook - Kookzorg Alkmaar	10
@@ -111262,7 +111261,7 @@ luna-concept-store.com	Luna Concept Store N°1 Achat de	22
 luna-cruz.com	Luna Cruz	22
 luna-de-miel.myshopify.com	Luna de Miel	10
 luna-sunn.myshopify.com	Luna Sunn	10
-lunabazaar.com	Luna Bazaar Boho & Vintage Style	22
+lunabazaar.com	Luna Bazaar Boho & Vintage Style	8
 lunadabaytile.myshopify.com	Lunada Bay Tile	10
 lunadigitalshop.com	Luna Digital	6
 lunadirect.myshopify.com	Luna Direct	10
@@ -112195,6 +112194,7 @@ magicaljar.com	Magicaljar	4
 magicalvacationservices.com	Magical Vacation Services	6
 magicatwillis.co.nz	MagicatWillis	22
 magicbeauty.rs	Magicbeauty.rs	22
+magicbricks.com	Magicbricks	1
 magiccars.com	MagicCars	22
 magiccityorganics.com	Magic City Organics	6
 magiccrackfiller.myshopify.com	Logical Resource Inc.	10
@@ -112419,7 +112419,7 @@ mailboxworks.com	MailboxWorks	6
 mailchimp.com	Mailchimp	1
 maileg.com	Maileg EU	22
 mailegusa.com	Maileg USA	8
-mailercloud.com	mailercloud.com	121
+mailercloud.com	mailercloud.com	131
 mailfemale.com	Mail & Female	24
 mailledepique.myshopify.com	Maille de Pique	10
 mailorder-beads.co.uk	The Bead Shop (Nottingham) Limited.	24
@@ -127181,7 +127181,7 @@ outerknown.com	Outerknown	24
 outermust.myshopify.com	OuterMust	10
 outerspaceprints.myshopify.com	outerspaceprints	8
 outfitops.com	Outfitops	4
-outfitters.ca	Winnipeg Outfitters	9
+outfitters.ca	Winnipeg Outfitters	22
 outfitters.com.pk	outfitters.com.pk	14
 outil-mag.myshopify.com	OutilMag	10
 outin.com	OutIn	8
@@ -134022,7 +134022,7 @@ publicserviceresumes.com.au	Public Service Resumes: Resume and Selection Criteri
 publicsource.org	Publicsource	4
 publicveil.com	Public Veil	22
 publix.com	Publix	4
-publora.com	publora.com	73
+publora.com	publora.com	75
 pucara.org	pucara.org	10
 pucci.com	PUCCI	22
 pucesdeparissaintouen.com	Pucesdeparissaintouen	4
@@ -137555,7 +137555,7 @@ retroeire.myshopify.com	RetróEire	10
 retrofete.com	Retrofete	24
 retroford.co.uk	Home – Retroford	4
 retrogaminglife.myshopify.com	RetroGamingLife	10
-retrogamingofdenver.com	Retro Gaming of Denver	24
+retrogamingofdenver.com	Retro Gaming of Denver	8
 retrogamingshop.it	Retrogaming Shop	8
 retrojakesonline.com	RetroJakesOnline	8
 retrojam.net.au	RetroJam	6
@@ -161794,7 +161794,7 @@ trysuri.com	SURI	24
 tryuvola.com	Uvola	22
 tryvamoose.com	BugMD	22
 tryvenwell.com	TryVenwell.com	10
-trywellbe.de	wellbe health & beauty UG	22
+trywellbe.de	wellbe health & beauty UG	8
 trywellbe.hr	trywellbe.hr	14
 trywellbe.rs	trywellbe.rs	14
 tryzapply.com	Zapply UK	22

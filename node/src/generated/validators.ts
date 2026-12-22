@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: ddbc774b006fe4cd1ce25bed601c30470668c9e2731063c5abf1430bcb2c1561
-// 7786 checked, 20 unchecked.
+// Manifest version: 783b79af10d0678f9a2a84b6a6232dc48e1b8c3245ae779f57944a6cb4129628
+// 7788 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "ddbc774b006fe4cd1ce25bed601c30470668c9e2731063c5abf1430bcb2c1561",
+  "version": "783b79af10d0678f9a2a84b6a6232dc48e1b8c3245ae779f57944a6cb4129628",
   "units": {
     "address_validation": {
       "defs": {
@@ -75833,6 +75833,43 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "downloadFolder": [
+          {
+            "name": "input",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "path",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "downloadSharedFile": [
           {
             "name": "input",
@@ -75943,6 +75980,7 @@ export const VALIDATORS: ValidatorTable = {
         "getPlans": "9e41a64694964676",
         "getSharedLink": "a527af2541ecb468",
         "downloadFile": "9b5f51869f43cd8b",
+        "downloadFolder": "9b5f51869f43cd8b",
         "downloadSharedFile": "4207b621bc923358",
         "readSharedFile": "17b66496fe6dd5ee",
         "listSharedFolder": "e1c504adc5879f8d",
@@ -147265,6 +147303,61 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "track": "e8bdfbdd5cc650c6"
+      }
+    },
+    "providers.magicbricks": {
+      "defs": {
+        "SearchListingsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "transaction",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "sale"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "rent"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchListings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchListingsArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchListings": "b8e457a2a7fa9787"
       }
     },
     "providers.magicmadhouse": {
