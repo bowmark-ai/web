@@ -47095,6 +47095,7 @@ allergy-technologies.myshopify.com	Allergy Technologies	10
 allergyguardian.com	Allergy Guardian	6
 allertec.gr	Allertec	6
 allescoinc.com	Allesco Inc.	6
+alleskralle.com	alleskralle.com	2
 allesvoorovens.com	Allesvoorovens.com	10
 allesxl.com	allesxl	22
 allevamento-dosso-degli-ulivi.myshopify.com	Allevamento Dosso degli Ulivi	10
@@ -52233,7 +52234,6 @@ autocab-gpc.myshopify.com	Autocab	10
 autocamp.com	AutoCamp	2
 autocity.com.ar	Autocity	4
 autoclavedigitale.myshopify.com	Digitale Autoclaves	10
-autocomenzi.ro	autocomenzi.ro	1
 autocommerce-product-recommendation.myshopify.com	AutoCommerce product recommendation	10
 autocompstore.com	Autocompstore	4
 autocontrol.es	Autocontrol	4
@@ -55533,7 +55533,7 @@ beltop.com.my	Beltop	4
 beltoutlet.com	BeltOutlet.com	22
 beltservice.com	Beltservice Corporation	2
 beltshub.pk	Belts hub	6
-beluar-fr.com	beluar-fr.com	16
+beluar-fr.com	beluar-fr.com	17
 belugakids.ch	Beluga Kids	24
 belulacare.myshopify.com	belulacare	10
 belva.co.za	Belva Arms	6
@@ -60607,6 +60607,7 @@ bugfrenzy.com.au	Bug Frenzy	6
 buggez.com.au	Buggez Bugeyes	6
 buggs-fishing.myshopify.com	Buggs Fishing	10
 bugi1x-qd.myshopify.com	American Tulip	10
+bugmd.com	bugmd.com	14
 bugmd.myshopify.com	BugMD	10
 bugs-blanks.myshopify.com	Bugs Blanks	10
 bugsdirect.com	bugsdirect.com	14
@@ -60957,7 +60958,6 @@ bus-boxx.myshopify.com	BUS-BOXX	10
 bus-tracker.fr	bus-tracker.fr	21
 busannavi.net	Busannavi	4
 busboys-and-poets-store.myshopify.com	Busboys and Poets Store	10
-buscalibre.com	buscalibre.com	3
 buschbeckoutdoorliving.co.uk	Buschbeck Outdoor Living	6
 busconversionmagazine.com	RV Conversions	6
 buseyisms.com	Buseyisms.com	10
@@ -66516,7 +66516,6 @@ cloro.dev	cloro.dev	14
 clos-de-gat-il.myshopify.com	Clos de Gat IL	10
 clos-guilhem.myshopify.com	Clos Guilhem	10
 close-up.be	CLOSE-UP	24
-close.com	close.com	4
 closeknitbylifted.myshopify.com	Close-Knit by Lifted	10
 closer-shop.jp	CLOSERストア	22
 closertowholesale.com	Closer To Wholesale	22
@@ -69444,7 +69443,7 @@ criswellcollege.myshopify.com	Criswell College Merch	10
 critical-sheep-yarns.myshopify.com	Critical Sheep Yarns	10
 criticallink.com	Criticallink	4
 criticalpower.co.ke	Criticalpower	4
-criticalthinking.com	criticalthinking.com	9
+criticalthinking.com	criticalthinking.com	10
 criticeye.com	Criticeye	4
 critter-couch-company.myshopify.com	Critter Couch Company	10
 critter-creek-boutique.myshopify.com	Old Barn Wood Crafts	10
@@ -92508,7 +92507,7 @@ havendano.myshopify.com	The New Leaf Bakery Store	10
 havenenergy.com	Haven Energy	3
 havenholistic.ie	Haven Holistic & Beauty	6
 havenholistichealth.myshopify.com	Haven Holistic Health	10
-havenlight.com	Havenlight	9
+havenlight.com	Havenlight	22
 havenly-treats.myshopify.com	Havenly	10
 havenlycosmetics.com	Havenly Cosmetics	22
 havenmadisonmerch.myshopify.com	Haven Madison Merch	10
@@ -106334,7 +106333,7 @@ lafonda.myshopify.com	Detours at La Fonda	10
 lafontanadeco.com	lafontanadeco.com	8
 lafoodwhore.com	LAFoodWhore.com	10
 laforcefashion.rs	Laforcefashion	4
-lafourche.fr	lafourche.fr	1
+lafourche.fr	lafourche.fr	14
 lafourgale.club	Lafourgale	4
 laftah.com	laftah.com	16
 lafz1.myshopify.com	Lafz	10
@@ -107807,7 +107806,7 @@ leigh-webber.myshopify.com	Leigh Webber	10
 leighcartist.myshopify.com	Leigh C Artist	10
 leighmeyer.myshopify.com	The Leigh Meyer Company	10
 leighshelp.org	The Leigh Leckerman Scholarship Fund	6
-leightonlam.com	Leighton Lam Designs	22
+leightonlam.com	Leighton Lam Designs	9
 leightworks.myshopify.com	LeightWorks	10
 leightys-farm-market.myshopify.com	Leighty's Farm Market	10
 leikeydesigns.myshopify.com	LeikeyDesigns	10
@@ -126837,7 +126836,7 @@ osakametro-shop.myshopify.com	Osaka Metroオンラインショップ	10
 osakaworld.com	Osaka World	22
 osake-univ.myshopify.com	お酒の大学	10
 osakeda.com	osakeda.com	1
-osakiusa.com	Official Osaki Massage Chair USA -	22
+osakiusa.com	Official Osaki Massage Chair USA -	9
 osarestaurant.myshopify.com	osarestaurant	10
 osaria-player.myshopify.com	osaria-player	10
 oscalito.it	oscalito.it	14
@@ -137736,7 +137735,7 @@ reweaving-wealth-us.myshopify.com	Reweaving Wealth US	10
 reweaving-wealth.myshopify.com	ReWeaving Wealth	10
 rewild-farms.myshopify.com	Rewild Farms	10
 rewind-couture.myshopify.com	Rewind Couture	10
-rewind.com	rewind.com	20
+rewind.com	rewind.com	22
 rewired-records.myshopify.com	Rewired Records	10
 rewokes.com	Rewokes	4
 rewora-product-reviews-2.myshopify.com	Rewora Product Reviews	8
@@ -148969,8 +148968,6 @@ speelplezier-online.nl	speelplezier-online.nl	14
 speenstyle.myshopify.com	SPEEN	10
 speero.net	speero.net	3
 spejdersport.dk	Spejder Sport	22
-speko.ai	speko.ai	3
-speko.com	speko.com	3
 spektakelstrik.myshopify.com	Spektakelstrik	10
 spelabautoparts.com	SPELAB	22
 spell.co	SPELL	8
@@ -153509,6 +153506,7 @@ taos-mountain-outfitters.myshopify.com	Taos Mountain Outfitters	10
 taos-rockers.myshopify.com	Taos Rockers	10
 taosblackdog.com	Taos Estate Sales, Taos Black Dog	6
 taosfootwear.com	Taos Footwear	22
+taostats.io	taostats.io	2
 taotronics.com	TaoTronics US	22
 tap-to-change.myshopify.com	Tap To Change	10
 tapaalohashirt.com	Tapaalohashirt	4
@@ -170599,6 +170597,7 @@ x-over-0.myshopify.com	X Over 0	10
 x-plane.com	X-plane	4
 x-sense.com	X-Sense US	9
 x-tyres.myshopify.com	X-Tyres	10
+x.ai	xAI	3
 x.com	X Developer Platform	32
 x062jy-1z.myshopify.com	Dead Pair SWAG	10
 x0hbkk-yt.myshopify.com	La maison des femmes	10
@@ -171194,6 +171193,7 @@ yasminstakeaway.com.au	Yasmin's	6
 yasrabfab.com	YF-Store	22
 yassaminforcongress.myshopify.com	Yassamin For Congress	10
 yassinegrouplb.com	yassinegrouplb.com	14
+yassir.com	yassir.com	26
 yassmoda.com	Yass Moda	24
 yasuhide-koizumi.myshopify.com	フードコスメORYZAE	10
 yasukiya.myshopify.com	YASUKIYAオンラインストア	10

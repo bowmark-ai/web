@@ -537,6 +537,60 @@ if (isNola && houseNumber) {
   }
 } else step("nola-licenses", "skipped", isNola ? "no house number in the address" : "not in New Orleans");
 
+// ---- Orlando: the city's business tax receipt names the owner on file and a phone ---------------
+// data.cityoforlando.net 7388-4re5: `business_owner_name` is usually the entity ("CGW US LLC"), sometimes
+// a person; `phone` is the number the owner gave the city (some are the owner's own out-of-area cell).
+// An entity is a lead, never an owner; a person-shaped owner with no entity suffix is "medium".
+const isOrlando = state === "FL" && town === "orlando";
+if (isOrlando && houseNumber) {
+  try {
+    const where = `upper(business_address) like '${sql(houseNumber)} %${sql(streetWord)}%'`;
+    const rows = sodaRows(await readPage(`https://data.cityoforlando.net/resource/7388-4re5.json?$select=business_name,business_owner_name,business_address,phone,license_status,case_number,business_open_date,license_type&$where=${encodeURIComponent(where)}&$order=business_open_date DESC&$limit=50`));
+    const atAddress = rows.filter((r) => sameAddress(String(r.business_address ?? "").replace(/,.*$/, ""), address));
+    const mine = atAddress.filter((r) => sameName(r.business_name ?? "", company) || sameName(r.business_owner_name ?? "", company));
+    if (!mine.length) step("orlando-tax-receipts", "no-match", `${atAddress.length} business tax receipts at the address, none under this name`);
+    else {
+      // An open receipt beats a closed one (a closed one at the address may be the last tenant's); the
+      // business's own receipt beats a staff member's ("DANIEL BATISTA/BRENNAN MANNA ..."); newest dated first.
+      const open = (x) => /open/i.test(x.license_status ?? "");
+      const rank = (x) => (open(x) ? 0 : 2) + (String(x.business_name ?? "").includes("/") ? 1 : 0);
+      const date = (x) => String(x.business_open_date ?? "");
+      const r = [...mine].sort((a, b) => rank(a) - rank(b) || date(b).localeCompare(date(a)))[0];
+      // A firm files one receipt per staff member at one address, each with its own line: when the open
+      // receipts disagree on the phone, none of them is THE business's number.
+      const cleanPhone = (v) => String(v ?? "").replace(/\s*(x|ext\.?)\s*\d+$/i, "");
+      const openPhones = new Set(mine.filter(open).map((x) => cleanPhone(x.phone)).filter(validPhone).map(phoneDigits));
+      const closed = !/open/i.test(r.license_status ?? "");
+      const holder = String(r.business_owner_name ?? "").trim();
+      const src = `City of Orlando business tax receipt ${r.case_number}`;
+      step("orlando-tax-receipts", "ok", `receipt ${r.case_number} (${r.license_status ?? "status unknown"}): owner ${holder || "not stated"}, opened ${String(r.business_open_date ?? "").slice(0, 10)}`);
+      const entity = ENTITY_WORDS.test(holder) || /\b(dba|group|holdings)\b/i.test(holder);
+      if (holder && !entity && personShape(holder) && !sameName(holder, company)) {
+        const cand = { name: holder, title: "Owner on the business tax receipt", confidence: closed ? "low" : "medium", contactType: "personal", source: src, flags: closed ? ["receipt-closed"] : [] };
+        if (!owner || (owner.confidence === "low" && cand.confidence !== "low")) {
+          if (owner) others.push({ kind: "owner", ...owner });
+          owner = cand;
+        } else others.push({ kind: "owner", ...cand });
+      } else if (holder && !sameName(holder, company)) {
+        others.push({ kind: "entity", name: holder, title: "Owner on the business tax receipt", source: src });
+        addEntityEdge({ dba: r.business_name, legalName: holder, source: src });
+      }
+      const filed = cleanPhone(r.phone);
+      if (validPhone(filed)) {
+        let shared = openPhones.size > 1;
+        if (!shared) try {
+          const same = sodaRows(await readPage(`https://data.cityoforlando.net/resource/7388-4re5.json?$select=business_address&$where=${encodeURIComponent(`phone='${sql(r.phone)}'`)}&$limit=20`));
+          shared = new Set(same.map((x) => addrKey(String(x.business_address ?? "").replace(/,.*$/, "")))).size >= 3;
+        } catch {}
+        const personal = !!holder && !entity && personShape(holder);
+        pickPhone({ number: phoneDigits(filed), confidence: shared || closed ? "low" : "high", contactType: personal ? "personal" : "business", source: src, flags: [...(openPhones.size > 1 ? ["several-phones-on-file"] : shared ? ["shared-phone"] : []), ...(closed ? ["receipt-closed"] : [])] });
+      }
+    }
+  } catch (e) {
+    step("orlando-tax-receipts", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else step("orlando-tax-receipts", "skipped", isOrlando ? "no house number in the address" : "not in Orlando");
+
 // ---- Boston: the Licensing Board's alcohol licenses name the licensee, a manager and a phone ----
 // data.boston.gov "Section 12 Licenses (Alcohol)": `applicant` is the licensee (usually the entity),
 // `manager` the person the board has on file to run the premises, `day_phone` a number the owner gave

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 3c82d8963b145dcf377e9f5650feb54821bb259e9b86f96f00f305444c45e11e
-// 7793 checked, 20 unchecked.
+// Manifest version: 172d339cced5d20670654a5c8dd4a69cd43e4347cc264812fac3511f1eb7e299
+// 7796 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "3c82d8963b145dcf377e9f5650feb54821bb259e9b86f96f00f305444c45e11e",
+  "version": "172d339cced5d20670654a5c8dd4a69cd43e4347cc264812fac3511f1eb7e299",
   "units": {
     "address_validation": {
       "defs": {
@@ -263243,6 +263243,27 @@ export const VALIDATORS: ValidatorTable = {
         "updateProfile": "d90a432bb50bd8f0",
         "uploadProfilePicture": "426e211552064d8e",
         "login": "81561ba8eaaf4450"
+      }
+    },
+    "providers.x_ai": {
+      "defs": {},
+      "functions": {
+        "listDocPages": [],
+        "getDocPage": [
+          {
+            "name": "url",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
+        "getModelPricing": []
+      },
+      "digests": {
+        "listDocPages": "a2d7fabdd23ed322",
+        "getDocPage": "c66804a0df321006",
+        "getModelPricing": "aab5368e8988d047"
       }
     },
     "providers.xfinity": {

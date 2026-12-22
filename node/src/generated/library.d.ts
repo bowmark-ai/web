@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 3c82d8963b145dcf377e9f5650feb54821bb259e9b86f96f00f305444c45e11e
-// 104 capabilities, 1244 providers, 7821 typed functions, 20 refused.
+// Manifest version: 172d339cced5d20670654a5c8dd4a69cd43e4347cc264812fac3511f1eb7e299
+// 104 capabilities, 1245 providers, 7824 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,859 sites under bowmark.sites, 471,557 functions, sharing 6,820 interface(s).
 //
@@ -180012,6 +180012,66 @@ interface XUploadProfilePictureResult {
      * `bm.connections.update(id, …)`.
      */
     login(creds: LoginInput): Promise<{ connection: string; account: string; expiresAt: string; warnings?: string[] }>;
+  }
+}
+
+declare namespace BowmarkProvider_x_ai {
+  // ── xAI — the unit's own declarations, verbatim ──
+interface x_aiDocLink {
+  title: string;
+  url: string;
+}
+
+interface x_aiDoc {
+  url: string;
+  title: string | null;
+  body: string; // the page as markdown
+}
+
+interface x_aiTextPrice {
+  model: string;
+  tier: string | null; // long-context tier label, null when single-priced
+  context: string;
+  inputPerMTok: number | null; // USD per 1M input tokens
+  cachedInputPerMTok: number | null;
+  outputPerMTok: number | null;
+}
+
+interface x_aiMediaPrice {
+  section: string;
+  model: string;
+  cost: string;
+}
+
+interface x_aiPricing {
+  source: string;
+  text: x_aiTextPrice[];
+  media: x_aiMediaPrice[];
+}
+
+  /**
+   * xAI's (Grok maker) developer docs: list and read any docs page, and get the current API
+   * model price list as typed rows.
+   */
+  interface Unit {
+    /**
+     * Lists every page of xAI's (Grok) developer documentation — guides, API reference, models,
+     * pricing, release notes — from the docs' own llms.txt index, each with its .md url.
+     */
+    listDocPages(): Promise<{ results: x_aiDocLink[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+
+    /**
+     * Reads one xAI developer-docs page by path or url (e.g. "/developers/models") and returns its
+     * title and markdown body. THROWS if no such page exists.
+     */
+    getDocPage(url: string): Promise<x_aiDoc>;
+
+    /**
+     * Returns xAI's current API price list parsed from the docs models page: per-model context
+     * window and USD per 1M input / cached-input / output tokens (both long-context tiers), plus
+     * image, video and voice prices.
+     */
+    getModelPricing(): Promise<x_aiPricing>;
   }
 }
 
@@ -1195736,6 +1195796,7 @@ interface BowmarkProviders {
   wunderflats: BowmarkProvider_wunderflats.Unit;
   wunderground: BowmarkProvider_wunderground.Unit;
   x: BowmarkProvider_x.Unit;
+  x_ai: BowmarkProvider_x_ai.Unit;
   xfinity: BowmarkProvider_xfinity.Unit;
   xola: BowmarkProvider_xola.Unit;
   xpresswellnessurgentcare: BowmarkProvider_xpresswellnessurgentcare.Unit;

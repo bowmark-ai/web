@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3c82d8963b145dcf377e9f5650feb54821bb259e9b86f96f00f305444c45e11e
-# 104 capabilities, 1244 providers, 7793 typed functions, 20 refused.
+# Manifest version: 172d339cced5d20670654a5c8dd4a69cd43e4347cc264812fac3511f1eb7e299
+# 104 capabilities, 1245 providers, 7796 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -120307,6 +120307,41 @@ class Prv_x_login_return_Out(TypedDict):
     expiresAt: str
     warnings: NotRequired[list[str]]
 
+class Prv_x_ai_listDocPages_return_Out(TypedDict):
+    results: list[Prv_x_ai_x_aiDocLink_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_x_ai_x_aiDocLink_Out(TypedDict):
+    title: str
+    url: str
+
+class Prv_x_ai_x_aiDoc_Out(TypedDict):
+    url: str
+    title: str | None
+    body: str
+
+class Prv_x_ai_x_aiPricing_Out(TypedDict):
+    source: str
+    text: list[Prv_x_ai_x_aiTextPrice_Out]
+    media: list[Prv_x_ai_x_aiMediaPrice_Out]
+
+class Prv_x_ai_x_aiTextPrice_Out(TypedDict):
+    model: str
+    tier: str | None
+    context: str
+    inputPerMTok: float | None
+    cachedInputPerMTok: float | None
+    outputPerMTok: float | None
+
+class Prv_x_ai_x_aiMediaPrice_Out(TypedDict):
+    section: str
+    model: str
+    cost: str
+
 class Prv_xfinity_checkServiceAvailability_arg_In(TypedDict):
     address: str
 
@@ -182281,6 +182316,28 @@ class Prv_x(Protocol):
         and can be changed later with `bm.connections.update(id, …)`.
         """
 
+class Prv_x_ai(Protocol):
+    """xAI's (Grok maker) developer docs: list and read any docs page, and get the current API
+    model price list as typed rows.
+    """
+
+    async def listDocPages(self, /) -> Prv_x_ai_listDocPages_return_Out:
+        """Lists every page of xAI's (Grok) developer documentation — guides, API reference,
+        models, pricing, release notes — from the docs' own llms.txt index, each with its .md
+        url.
+        """
+
+    async def getDocPage(self, url: str, /) -> Prv_x_ai_x_aiDoc_Out:
+        """Reads one xAI developer-docs page by path or url (e.g. "/developers/models") and returns
+        its title and markdown body. THROWS if no such page exists.
+        """
+
+    async def getModelPricing(self, /) -> Prv_x_ai_x_aiPricing_Out:
+        """Returns xAI's current API price list parsed from the docs models page: per-model context
+        window and USD per 1M input / cached-input / output tokens (both long-context tiers),
+        plus image, video and voice prices.
+        """
+
 class Prv_xfinity(Protocol):
     """Xfinity (Comcast) home internet, TV, mobile and home phone: plans and prices, whether
     service reaches an address, channel lineups, phones, deals, stores and support articles
@@ -185512,6 +185569,7 @@ class BowmarkProviders(Protocol):
     wunderflats: Prv_wunderflats
     wunderground: Prv_wunderground
     x: Prv_x
+    x_ai: Prv_x_ai
     xfinity: Prv_xfinity
     xola: Prv_xola
     xpresswellnessurgentcare: Prv_xpresswellnessurgentcare
