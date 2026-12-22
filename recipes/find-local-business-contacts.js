@@ -937,6 +937,7 @@ if (fitoutCity && houseNumber) {
 } else if (fitoutCity) step("fit-out-permits", "skipped", "no house number in the address");
 
 // ---- Every city: its map listing, only when the listing sits at the same address ---------
+let listingSite = null;
 try {
   const hits = await spend("maps", "maps.google", () => bowmark.providers.google_maps.searchPlaces({ query: `${company} ${address} ${input.town ?? ""} ${state}`.trim() }));
   if (!Array.isArray(hits)) throw new Error("map search returned no list");
@@ -950,6 +951,7 @@ try {
   };
   const here = list.filter((p) => sameAddress(p.address, address) && inPlace(p.address));
   const mine = here.find((p) => sameName(p.name, company));
+  if (mine?.website) listingSite = { url: mine.website, listing: mine.name };
   if (mine && validPhone(mine.phone)) {
     step("map-listing", "ok", `listing "${mine.name}"`);
     pickPhone({ number: phoneDigits(mine.phone), confidence: "medium", contactType: "business", source: `Map listing "${mine.name}" at ${mine.address}`, flags: [] });
@@ -970,7 +972,65 @@ try {
 // A new LLC lists its managers, a new corporation often only its registered agent (usually the
 // owner). "medium" needs the filing to match THIS business by name AND street address (the
 // principal office or the agent's address); a same-name filing elsewhere stays "low".
-if (state === "IL") {
+// ---- Every city: a public email on the business's own homepage ------------------------------
+// Only the website of the listing at THIS address with THIS name, read once with a plain fetch
+// (business.resolve, no paid page read). A delivery, booking, link-in-bio or social page is not
+// the business's own site. The address must be on that site's domain or a free mailbox.
+const NOT_OWN_SITE = /(^|\.)(facebook|instagram|tiktok|x|twitter|linktr|linkin|doordash|ubereats|grubhub|toasttab|square|squareup|clover|yelp|opentable|resy|tock|exploretock|chownow|menufy|slicelife|beyondmenu|seamless|google|business\.site|wixsite|sites\.google)\.(com|ee|bio|site|io)$/i;
+if (!email && listingSite) {
+  const host = String(listingSite.url).replace(/^https?:\/\//i, "").split(/[/?#]/)[0].replace(/^www\./i, "").toLowerCase();
+  if (!host || NOT_OWN_SITE.test(host)) step("website-email", "skipped", `the listing links ${host || "no site"}, not the business's own site`);
+  else {
+    try {
+      const r = await bowmark.business.resolve({ domain: host });
+      const found = r?.basics?.email ?? null;
+      step("website-email", found ? "ok" : "no-match", found ? `${host} homepage` : `${host} homepage names no email on its own domain`);
+      if (found) {
+        const free = !found.endsWith(`@${host}`) && !found.endsWith(`.${host}`);
+        email = { address: found, confidence: "medium", contactType: "business", source: `${host} homepage (the site the map listing "${listingSite.listing}" links)`, flags: free ? ["free-mailbox"] : [] };
+      }
+    } catch (e) {
+      step("website-email", "failed", String(e?.message ?? e).slice(0, 160));
+    }
+  }
+}
+
+// Bizapedia's copy of the Illinois filing is read first: one plain page read (~5 s), where the SOS
+// search needs a browser past a bot wall (25-77 s, and it failed on 15 of 25 Chicago rows on
+// 2026-12-22). It needs the exact registered name, so it tries the city's legal name, then the
+// sign name as is and with LLC / Inc. A filing with a named person settles it and the SOS search
+// is skipped; anything else falls through to the SOS search, which also finds assumed names.
+let ilFiled = false;
+if (state === "IL" && !agentOffice(company, "")) {
+  const cityLegal = entityEdges.find((e) => /City of Chicago business license/.test(e.source))?.legalName;
+  const tries = [cityLegal, company, `${company} LLC`, `${company} Inc`].filter(Boolean).map((n) => n.replace(/\s+/g, " ").trim()).filter((n, i, a) => a.findIndex((m) => m.toLowerCase() === n.toLowerCase()) === i);
+  try {
+    const found = await Promise.all(tries.map((n) => bowmark.providers.bizapedia_com.lookupEntity({ name: n, state: "IL" }).then((r) => (r?.found && sameName(r.entity.name, n) ? r.entity : null)).catch(() => null)));
+    const ents = found.filter(Boolean).filter((e, i, a) => a.findIndex((x) => (x.fileNumber ?? x.name) === (e.fileNumber ?? e.name)) === i);
+    const hitOf = (e) => !!e.address && sameAddress(e.address, address);
+    const ent = [...ents].sort((a, b) => (hitOf(a) ? 0 : 1) - (hitOf(b) ? 0 : 1))[0];
+    const named = ent ? ent.people.filter((x) => x.role !== "Registered Agent" && personShape(x.name) && !agentOffice(x.name, x.address)) : [];
+    if (!ent) step("illinois-filing", "no-match", `no Illinois filing under ${tries.length} exact name(s); the SOS search runs`);
+    else if (!named.length) step("illinois-filing", "agent-only", `${ent.name}: no member, manager or officer named; the SOS search runs`);
+    else {
+      const hit = hitOf(ent);
+      // The SOS search is skipped only when it could add nothing: the filing's address is this
+      // business's, or a city record already named the owner (then this is corroboration only).
+      ilFiled = hit || !!owner;
+      const active = /good ?standing|active/i.test(ent.status ?? "");
+      const src = `Illinois filing ${ent.fileNumber ?? "(no number)"} (${ent.name}) via Bizapedia`;
+      step("illinois-filing", "ok", `${ent.status ?? "status unknown"}; filing address ${ent.address ? (hit ? "matches" : "does not match") : "not listed"}; ${named.length} named person(s)${ents.length > 1 ? `; ${ents.length} filings tried` : ""}`);
+      const pick = { name: named[0].name, title: named[0].role ?? "Member, manager or officer (state filing)", confidence: hit && active ? "medium" : "low", contactType: "personal", source: src, flags: [...(hit ? [] : ["address-not-this-business"]), ...(active ? [] : ["entity-not-active"]), ...(named.length > 1 ? ["several-owners"] : []), ...(ents.length > 1 ? ["several-filings-same-name"] : [])] };
+      if (owner) others.push({ kind: "owner", ...pick });
+      else owner = pick;
+      for (const x of named.slice(1)) others.push({ kind: "owner", name: x.name, title: x.role ?? "Member, manager or officer", source: src });
+    }
+  } catch (e) {
+    step("illinois-filing", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+}
+if (state === "IL" && ilFiled) step("illinois-sos", "skipped", "the Illinois filing already named a person at this address, or a city record named the owner");
+if (state === "IL" && !ilFiled) {
   try {
     // The provider owns one 30 s deadline across browser acquisition, search, retry and detail reads.
     // Recipe scripts run in the sandbox and cannot add their own timers.
@@ -1456,7 +1516,25 @@ if (!owner && !["IL", "NY", "CT", "CO", "OR"].includes(state) && !isLaCounty) st
     const sameSource = (c) => c.source && c.source === owner.source;
     const usable = others.filter((c) => (c.kind === "owner" || c.kind === "person") && c.name && !sameSource(c) && !(c.flags ?? []).some((f) => TRAP.has(f)));
     const same = usable.filter((c) => ownerKey && personKey(c.name) === ownerKey);
-    const rival = usable.filter((c) => personKey(c.name) && personKey(c.name) !== ownerKey && CONTROL.test(c.title ?? ""));
+    // A rival must be a DIFFERENT person, not the same one written another way: "VICTOR ALFONSO
+    // ESCOBEDO" and "ESCOBEDO VALAZQUEZ, VICTOR A." (a second surname, a middle initial) are one
+    // person. Compatible = every word of the shorter name is in the longer one, a single letter
+    // standing for a word it starts, with at least two full words shared. Only the conflict test is
+    // loosened: corroboration (low -> medium) still needs the same name words.
+    const compatible = (x, y) => {
+      const toks = (n) => String(n ?? "").toLowerCase().replace(/[^a-z ]+/g, " ").split(/\s+/).filter((w) => w && !SUFFIX.has(w));
+      const [s, l] = [toks(x), toks(y)].sort((m, n) => m.length - n.length);
+      const left = [...l];
+      let full = 0;
+      for (const w of s) {
+        const i = left.findIndex((v) => v === w || (w.length === 1 && v.startsWith(w)) || (v.length === 1 && w.startsWith(v)));
+        if (i < 0) return false;
+        if (left[i] === w && w.length > 1) full++;
+        left.splice(i, 1);
+      }
+      return full >= 2;
+    };
+    const rival = usable.filter((c) => personKey(c.name) && personKey(c.name) !== ownerKey && !compatible(c.name, owner.name) && CONTROL.test(c.title ?? ""));
     const flags = new Set(owner.flags ?? []);
     if (same.length && !(owner.flags ?? []).some((f) => TRAP.has(f))) {
       flags.add("corroborated");

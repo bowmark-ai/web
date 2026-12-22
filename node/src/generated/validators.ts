@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: f51a6f4e1215c00eafd920239407fe4bf0f886f7ac7da255be00e272a98e2539
-// 7798 checked, 20 unchecked.
+// Manifest version: 58724e334852bbe53cf8ee63e73b0491d27678acf3b641a853bc2bcd39a1e5ed
+// 7800 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "f51a6f4e1215c00eafd920239407fe4bf0f886f7ac7da255be00e272a98e2539",
+  "version": "58724e334852bbe53cf8ee63e73b0491d27678acf3b641a853bc2bcd39a1e5ed",
   "units": {
     "address_validation": {
       "defs": {
@@ -964,6 +964,21 @@ export const VALIDATORS: ValidatorTable = {
               "optional": false
             },
             {
+              "name": "email",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
               "name": "address",
               "schema": {
                 "k": "union",
@@ -1269,11 +1284,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "resolve": "e3ce62a3f7ef6ceb",
-        "findSocials": "ecdab1e7808edf39",
-        "techSignals": "1cc337ca1e1cb189",
-        "news": "f9cf6ccdc2e33f03",
-        "checkEmailReach": "e9d1490dc3308e87"
+        "resolve": "3d03878344a83bae",
+        "findSocials": "75b00c39a109c831",
+        "techSignals": "027d08b74ffae6a1",
+        "news": "be67b9c192235582",
+        "checkEmailReach": "1836ad3a3d790be8"
       }
     },
     "business_electricity_quote": {
@@ -97118,6 +97133,49 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "suggestTopics": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listTopicArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "topic",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "listTrendTopics": [
           {
             "name": "args",
@@ -97157,14 +97215,16 @@ export const VALIDATORS: ValidatorTable = {
         "getPresidentialApproval": []
       },
       "digests": {
-        "searchArticles": "ef2b7dcfec2365b5",
-        "getArticle": "cd80d0f89f13262e",
-        "getChartData": "bd177821717b042b",
-        "listLatestArticles": "048859977f882d25",
-        "listTopics": "bb3b927834023ffa",
-        "listTrendTopics": "24578d8c38dc0101",
-        "getTrend": "c0db1c3ae1766b7c",
-        "getPresidentialApproval": "0c01f0a5ba1a06d4"
+        "searchArticles": "eaa9017d685e8cbd",
+        "getArticle": "0ba032c9ccf2c116",
+        "getChartData": "cbe78b232d895616",
+        "listLatestArticles": "80e2de3d550c3a7d",
+        "listTopics": "d87a23fbde6e22f7",
+        "suggestTopics": "471cbc28af99c4d0",
+        "listTopicArticles": "069e89a4f8d9790c",
+        "listTrendTopics": "a1ac53d8c23a9cb4",
+        "getTrend": "c5d0d88d8f285b81",
+        "getPresidentialApproval": "01f4de02b54acd33"
       }
     },
     "providers.gamespot": {

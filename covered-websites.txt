@@ -56473,6 +56473,7 @@ bigbigmart.com	Bigbigmart.com	6
 bigbill.com	Big Bill	22
 bigbiqq.com	Bigbiqq	4
 bigblanket.com	Big Blanket Co	22
+bigblue.co.za	bigblue.co.za	14
 bigboldhealth.myshopify.com	Big Bold Health	10
 bigboypharma.com	bigboypharma.com	10
 bigboyswithcooltoys.ca	Big Boys With Cool Toys	9
@@ -57099,7 +57100,6 @@ bitcoin.com	bitcoin.com	13
 bitcoinbaytpa.myshopify.com	Bitcoin Bay	10
 bitcoinmerch.com	Bitcoin Merch	24
 bitcoinwiki.org	bitcoinwiki.org	6
-bitcompare.net	bitcompare.net	12
 bitconsult.myshopify.com	bitConsult	10
 bitcoworkwear.com	Bitco Workwear	22
 bitcube.es	Bitcube	4
@@ -78622,7 +78622,6 @@ emirateselectronics.pk	Emirates Electronics	6
 emirecords.com	EMI	22
 emishcompany.myshopify.com	Emish Company	10
 emissarydevelopment.com	Emissary Development	22
-emiwalk.com	emiwalk.com	1
 emjayproducts.com.au	Emjay Products	6
 emjayscoffee.myshopify.com	emjayscoffee	10
 emka.si	EMKA	22
@@ -82134,7 +82133,7 @@ fayettevillefurnituregallery.com	fayettevillefurnituregallery.com	14
 fayn.com	fayn	22
 fayshacare.com	Faysha Care	6
 faytech.us	Faytech North America - Manufacturer for Touch Screen Monitors and PCs	6
-faytthelabel.com	Fayt The Label	24
+faytthelabel.com	Fayt The Label	8
 fazeclan.com	FaZe Clan	22
 fazemag.de	Fazemag	4
 fazena.myshopify.com	Fazena	10
@@ -85044,7 +85043,6 @@ fragrantsouq.com	Fragrant Souq	22
 fragranzaelixir.com	Buy Home & Body Fragrances Online in Nigeria Fragranza Elixir	6
 fragras.com	Fragras	4
 fragstalk.in	Fragstalk	22
-fragthegame.com	fragthegame.com	10
 fragwavebd.com	Fragwavebd	4
 framacph.com	FRAMA	24
 framar.com	Framar	22
@@ -86563,7 +86561,7 @@ gallopandglitz.myshopify.com	Gallop 'n Glitz	10
 gallopingentertainment.com	GALLOPING ENTERTAINMENT	6
 galloway-lodge.myshopify.com	Galloway Lodge	10
 gallun-shop.com	Gallun-shop	4
-gallup.com	Gallup	8
+gallup.com	Gallup	10
 galo-biani-clothing.myshopify.com	Galo Biani Clothing	10
 galosom.com	Galosom	4
 galottery.com	Georgia Lottery	2
@@ -90606,6 +90604,7 @@ grimdarkmagazine.com	Grimdarkmagazine	4
 grimfrost.com	grimfrost.com	14
 grimfrost.de	Grimfrost Intl	8
 grimmster.myshopify.com	GRIMMSTER	10
+grimore.org	grimore.org	18
 grimshaw-military-antiques.myshopify.com	Grimshaw Military Antiques	10
 grimshawsmobilecarservice.co.uk	Grimshawsmobilecarservice	4
 grimsmo-knives.myshopify.com	Grimsmo Knives	10
@@ -90839,7 +90838,6 @@ grupo-azero.myshopify.com	Grupo Azero	8
 grupoacrono.com	grupoacrono.com	10
 grupoangelus.com.br	grupoangelus.com.br	10
 grupocanarias.com.ar	Grupocanarias	4
-grupochaco.com	grupochaco.com	10
 grupodalvi.myshopify.com	pisosdepuebla	10
 grupodanigarcia.com	Grupodanigarcia	4
 grupodecme.com	Decme Store	22
@@ -106823,7 +106821,7 @@ larobeliere.com	Larobeliere	4
 laroche.lt	LAROCHÉ - desertai Kaune.	6
 larochere.com	larochere.com	14
 larondinella.myshopify.com	laRondinella shop	10
-larosee-cosmetiques.com	La Rosée cosmétiques	22
+larosee-cosmetiques.com	La Rosée cosmétiques	8
 larouteduthe.com	Larouteduthe	4
 larpdistribution.com	LARP Distribution	6
 larpon.com.ar	larpon.com.ar	8
@@ -127962,6 +127960,7 @@ pandora-blue.myshopify.com	Pandora	10
 pandora-ca.myshopify.com	Tu tienda con regalo	10
 pandora-ruby.myshopify.com	Pandora	10
 pandoraastrology.com	Pandora Astrology	6
+pandorabeauty.com	pandorabeauty.com	9
 pandorabycitygirl.com.ar	Pandorabycitygirl	4
 pandoras-pops.myshopify.com	Pandora's Pops	10
 pandorasboxantiques.com.au	Pandora's Box Antiques and Collectibles	6
@@ -130471,7 +130470,7 @@ picadilly-canada.myshopify.com	Picadilly Canada	10
 picamaze.myshopify.com	PicAmaze	10
 picapicaportalle.com.ar	picapicaportalle.com.ar	8
 picard-fashion.com	PICARD Fashion	8
-picard-frozen.jp	Picard(ピカール)冷凍食品 Online Shop	22
+picard-frozen.jp	Picard(ピカール)冷凍食品 Online Shop	8
 picassohair.myshopify.com	Picasso Hair Studio Eshop	10
 picavera.ch	picavera.ch	10
 piccadilly.com.ar	Piccadilly Argentina Sitio Oficial	22
@@ -133192,7 +133191,6 @@ printxpressosa.co.za	Printxpressosa	4
 printyourvibe.co.uk	Printyourvibe	4
 printyourwear.com	Print Your Wear	8
 prinx-posm.myshopify.com	STORE CLOSED	8
-prinz.cc	prinz.cc	17
 prio-one.de	prio.one	22
 priorcase.com	priorcase.com	12
 priority-1-air-rescue.myshopify.com	Priority 1 Air Rescue	10
@@ -133657,6 +133655,7 @@ pronoia-6695.myshopify.com	Pronoia	10
 prontatnsdojota.com	Prontatnsdojota	4
 prontoimprese.it	Prontoimprese	4
 prontomama.co.za	Pronto Mama	6
+prontopizza.ua	prontopizza.ua	7
 pronulled.com	PRO Nulled	6
 proof-living-singapore.myshopify.com	Proof Living Singapore	10
 proof-reading-service.com	Proof-Reading-Service.com	10
@@ -137348,7 +137347,7 @@ reputemart.in	ReputeMart.in	10
 reputon-amazon-reviews.myshopify.com	Reputon Amazon Reviews	8
 reputon-facebook-reviews.myshopify.com	Reputon Facebook Reviews	8
 reputon-google-reviews.myshopify.com	Reputon Google Reviews Sample	10
-reqres.in	reqres.in	12
+reqres.in	reqres.in	14
 request-for-quoate.myshopify.com	Request For Quoate	8
 request-for-quotes.myshopify.com	request-for-quotes	8
 request-quotation-quick-quote.myshopify.com	Request Quotation- Quick Quote	8
@@ -150458,7 +150457,7 @@ stinkydog-com.myshopify.com	Stinky Dog	10
 stinkypaws.myshopify.com	Postal Happy!!	10
 stinsonleathers.com	Stinson Leathers	6
 stio.com	Stio	24
-stiooo.ru	stiooo.ru	16
+stiooo.ru	stiooo.ru	18
 stipo.myshopify.com	STIPO	10
 stiptpolishpointshop.nl	Stipt	8
 stiri.md	stiri.md	13
@@ -157777,7 +157776,7 @@ theoutdoorstore.co	Theoutdoorstore	4
 theoutfit.me	TheOutfit.me	6
 theoutlierman.com	Outlierman	8
 theoutlined.myshopify.com	Outlined	10
-theoutnet.com	theoutnet.com	14
+theoutnet.com	theoutnet.com	1
 theozarkpodcast.myshopify.com	The Ozark Podcast	10
 thepackaging.in	The Packaging	6
 thepackagingplanet.com	The Packaging Planet	6
@@ -160779,6 +160778,7 @@ tradewindsorientalshop.co.uk	tradewindsorientalshop.co.uk	14
 tradeworkwear.co.nz	tradeworkwear.co.nz	16
 tradextra.co.nz	Tradextra Painting and Decorating Supplies	6
 tradicoesdoces.com	tradicoesdoces.com	10
+tradier.com	tradier.com	21
 trading-post-coffee-roasters-sussex.myshopify.com	Trading Post Coffee Roasters	10
 tradingcardmarket.com	Trading Card Market	24
 tradingcardmint.com	Tradingcardmint	4

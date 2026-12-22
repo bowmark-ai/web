@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: f51a6f4e1215c00eafd920239407fe4bf0f886f7ac7da255be00e272a98e2539
-// 104 capabilities, 1246 providers, 7826 typed functions, 20 refused.
+// Manifest version: 58724e334852bbe53cf8ee63e73b0491d27678acf3b641a853bc2bcd39a1e5ed
+// 104 capabilities, 1246 providers, 7828 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,854 sites under bowmark.sites, 471,457 functions, sharing 6,823 interface(s).
 //
@@ -829,6 +829,7 @@ interface businessBasics {
   name: string | null;
   domain: string | null;
   phone: string | null;
+  email?: string | null;
   address: string | null;
   linkedin: string | null;
   googleListing: string | null;
@@ -69880,6 +69881,14 @@ interface GallupTopic {
   url: string; // pass to a topic reader
 }
 
+interface GallupSuggestion {
+  title: string;
+  url: string; // pass to getArticle
+  date: string | null; // ISO date
+  summary: string | null;
+  topic: GallupTopic | null;
+}
+
 interface GallupTrendTopic {
   title: string;
   url: string; // pass to getTrend
@@ -69961,6 +69970,19 @@ interface ListCoverage {
      * articles.
      */
     listTopics(args: {query?: string}): Promise<{ total: number; topics: GallupTopic[] }>;
+
+    /**
+     * Suggests Gallup articles and their topics for a partial term through the site's own search
+     * autocomplete (/Search/topics.aspx); returns the matching articles and the distinct topics
+     * they sit under.
+     */
+    suggestTopics(args: {query: string}): Promise<{ query: string; topics: GallupTopic[]; articles: GallupSuggestion[] }>;
+
+    /**
+     * Lists the newest articles under one Gallup topic (slug from listTopics), 10 or so per page,
+     * paged through the site's own load-more, with title, date, summary and link for getArticle.
+     */
+    listTopicArticles(args: {topic: string, page?: number}): Promise<{ topic: string; page: number; totalPages: number; articles: GallupSuggestion[] }>;
 
     /**
      * Lists Gallup's Polling Trends A-Z historical trend pages with title, id and url, optionally

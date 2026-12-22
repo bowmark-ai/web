@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: f51a6f4e1215c00eafd920239407fe4bf0f886f7ac7da255be00e272a98e2539
-# 104 capabilities, 1246 providers, 7798 typed functions, 20 refused.
+# Manifest version: 58724e334852bbe53cf8ee63e73b0491d27678acf3b641a853bc2bcd39a1e5ed
+# 104 capabilities, 1246 providers, 7800 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -691,6 +691,7 @@ class Cap_business_businessBasics_Out(TypedDict):
     name: str | None
     domain: str | None
     phone: str | None
+    email: NotRequired[str | None]
     address: str | None
     linkedin: str | None
     googleListing: str | None
@@ -727,6 +728,7 @@ class Cap_business_businessBasics_In(TypedDict):
     name: str | None
     domain: str | None
     phone: str | None
+    email: NotRequired[str | None]
     address: str | None
     linkedin: str | None
     googleListing: str | None
@@ -46018,6 +46020,31 @@ class Prv_gallup_GallupTopic_Out(TypedDict):
     slug: str
     title: str
     url: str
+
+class Prv_gallup_suggestTopics_args_In(TypedDict):
+    query: str
+
+class Prv_gallup_suggestTopics_return_Out(TypedDict):
+    query: str
+    topics: list[Prv_gallup_GallupTopic_Out]
+    articles: list[Prv_gallup_GallupSuggestion_Out]
+
+class Prv_gallup_GallupSuggestion_Out(TypedDict):
+    title: str
+    url: str
+    date: str | None
+    summary: str | None
+    topic: Prv_gallup_GallupTopic_Out | None
+
+class Prv_gallup_listTopicArticles_args_In(TypedDict):
+    topic: str
+    page: NotRequired[float]
+
+class Prv_gallup_listTopicArticles_return_Out(TypedDict):
+    topic: str
+    page: float
+    totalPages: float
+    articles: list[Prv_gallup_GallupSuggestion_Out]
 
 class Prv_gallup_listTrendTopics_args_In(TypedDict):
     query: NotRequired[str]
@@ -146815,6 +146842,18 @@ class Prv_gallup(Protocol):
         """Lists Gallup News topic pages (politics, economy, world regions, key issues, blogs) with
         their /topic/<slug>.aspx slugs, optionally filtered by a title word; the finder for
         topic articles.
+        """
+
+    async def suggestTopics(self, args: Prv_gallup_suggestTopics_args_In, /) -> Prv_gallup_suggestTopics_return_Out:
+        """Suggests Gallup articles and their topics for a partial term through the site's own
+        search autocomplete (/Search/topics.aspx); returns the matching articles and the
+        distinct topics they sit under.
+        """
+
+    async def listTopicArticles(self, args: Prv_gallup_listTopicArticles_args_In, /) -> Prv_gallup_listTopicArticles_return_Out:
+        """Lists the newest articles under one Gallup topic (slug from listTopics), 10 or so per
+        page, paged through the site's own load-more, with title, date, summary and link for
+        getArticle.
         """
 
     async def listTrendTopics(self, args: Prv_gallup_listTrendTopics_args_In, /) -> Prv_gallup_listTrendTopics_return_Out:
