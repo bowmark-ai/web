@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 9b82b89f61998016a36a08ac5e9f61d6f2d6114433d6fe2a5865536db7573b76
-// 104 capabilities, 1237 providers, 7790 typed functions, 20 refused.
+// Manifest version: ea1c1cdb1c93db5c0007ae478168e64adf643c02d912b4c18bcf9c8828bf60be
+// 104 capabilities, 1239 providers, 7797 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,849 sites under bowmark.sites, 471,915 functions, sharing 6,809 interface(s).
 //
@@ -15627,6 +15627,78 @@ interface ApkmirrorPageArgs {
      * page.
      */
     listLatestUploads(args: ApkmirrorPageArgs): Promise<{ results: ApkmirrorRelease[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+  }
+}
+
+declare namespace BowmarkProvider_apkpure {
+  // ── APKPure — the unit's own declarations, verbatim ──
+interface ApkpureSearchArgs {
+  query: string;
+}
+
+interface ApkpureSearchRow {
+  name: string;
+  packageName: string; // Android package id, e.g. org.telegram.messenger
+  developer: string | null;
+  rating: number | null; // APKPure rating out of 10
+  url: string;
+  icon: string | null;
+  version: string | null; // latest version; only on the top match
+  sizeBytes: number | null; // APK/XAPK size; only on the top match
+}
+
+interface ApkpureGetAppArgs {
+  url: string;
+}
+
+interface ApkpureApp {
+  url: string;
+  packageName: string;
+  name: string;
+  developer: string | null;
+  version: string | null;
+  versionCode: number | null;
+  sizeBytes: number | null;
+  updated: string | null; // YYYY-MM-DD of the latest release
+  category: string | null;
+  rating: number | null; // out of 10
+  ratingCount: number | null;
+  downloads: number | null;
+  price: number | null;
+  currency: string | null;
+  description: string | null;
+  icon: string | null;
+  screenshots: string[];
+  downloadPage: string; // APKPure's download page for the latest APK
+}
+
+interface ApkpureSearchPage {
+  results: ApkpureSearchRow[]; // rows in APKPure's order, best match first
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Search APKPure (apkpure.com) for Android apps and read an app's latest APK version, size,
+   * developer, rating, downloads and description.
+   */
+  interface Unit {
+    /**
+     * Reads one APKPure Android app page by URL: latest APK version and version code, file size,
+     * update date, developer, category, rating, downloads, description, screenshots and the
+     * download page link.
+     */
+    getApp(args: ApkpureGetAppArgs): Promise<ApkpureApp>;
+
+    /**
+     * Searches APKPure (apkpure.com) for Android apps and APKs by name or keyword. Returns app
+     * rows (name, package name, developer, rating, app URL; latest version and APK size on the top
+     * match).
+     */
+    search(args: ApkpureSearchArgs): Promise<ApkpureSearchPage>;
   }
 }
 
@@ -98108,6 +98180,16 @@ interface ListCoverage {
   nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
+interface LetterboxdMemberProfile {
+  member: string;
+  displayName: string;
+  url: string;
+  bio: string | null;
+  location: string | null;
+  stats: { films: number | null; thisYear: number | null; lists: number | null; following: number | null; followers: number | null };
+  favouriteFilms: { slug: string; title: string; year: number | null; url: string }[];
+}
+
   /**
    * The social network for film. Reads one film's full record including letterboxd's own
    * weighted average rating over millions of members, the films a member has logged, and a
@@ -98256,6 +98338,14 @@ interface ListCoverage {
      * loaded letterboxd page, retrying.
      */
     listMemberLikes(args: {member: string, limit?: number}): Promise<{ results: LetterboxdMemberFilm[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[] }>;
+
+    /**
+     * Reads a member's profile — { member: "davidehrlich" }: display name, bio, location, the four
+     * favourite films, and the film, this-year, list, following and follower counts. Runs in a
+     * browser: the profile root is challenged by Cloudflare on a cold load, so it fetches the page
+     * from inside a loaded letterboxd page, retrying.
+     */
+    getMemberProfile(args: {member: string}): Promise<LetterboxdMemberProfile>;
 
     /**
      * Lists the films on a member's public watchlist — { member: "dave", limit?, after? }, with
@@ -157214,6 +157304,76 @@ interface teslaSupportArticle {
   }
 }
 
+declare namespace BowmarkProvider_texas_gov {
+  // ── Texas.gov — the unit's own declarations, verbatim ──
+interface texasGovSearchResult {
+  title: string; // page title as Texas.gov prints it
+  url: string; // absolute www.texas.gov page URL
+  snippet: string; // the site's own excerpt, tags removed
+}
+
+interface texasGovSearchPage {
+  results: texasGovSearchResult[];
+  totalResults: number | null; // the site's own estimate of matching pages; null when the site states none
+  nextPageToken?: string; // pass back as pageToken for the next page; absent on the last
+}
+
+interface texasGovDirectoryRow {
+  kind: "service" | "agency";
+  name: string;
+  url: string; // the agency's own site, or the service's launch page
+  categories: string[];
+  description: string;
+  agency?: string; // services: the agency that runs it
+  phone?: string;
+  addresses?: string[];
+}
+
+interface texasGovDirectoryPage {
+  results: texasGovDirectoryRow[];
+  total: number | null; // 'N results found' on the site; null when the site states none
+  page: number; // 1-based page this is
+  pageCount: number | null; // the last page the site's pager offers; null when it states none
+  returned: number; // results.length
+  warnings: string[];
+}
+
+interface texasGovCategory {
+  id: string; // the category id in /category/<id>
+  name: string;
+  count: number; // how many services or agencies the site lists in it
+  url: string;
+}
+
+  /**
+   * Texas.gov, the State of Texas portal: search the site, its services and agencies directory,
+   * FAQs, topic guides, county property-tax links and the open data portal (public pages only).
+   */
+  interface Unit {
+    /**
+     * Lists the categories Texas.gov files its state services under (Driver Licenses, IDs &
+     * Records; Vehicle Registration; Housing...), each with its id and how many services it holds.
+     * Public page, no account.
+     */
+    listServiceCategories(): Promise<texasGovCategory[]>;
+
+    /**
+     * Searches the Texas.gov Services and Agencies Directory by name or keyword and returns
+     * matching state services and agencies with categories, description, phone and addresses
+     * (agencies) or the agency that runs it (services). `type` is 'services', 'agencies' or
+     * omitted for both; `perPage` 10-100; `page` is 1-based. Public pages, no account.
+     */
+    searchDirectory(args: {query: string, type?: "services" | "agencies", page?: number, perPage?: number}): Promise<texasGovDirectoryPage>;
+
+    /**
+     * Searches all of www.texas.gov with the site's own search (guides, FAQs, services, agencies)
+     * and returns pages with title, URL and an excerpt, ten per page. Pass the previous
+     * `nextPageToken` as `pageToken` for the next page. Public, no account.
+     */
+    searchSite(args: {query: string, pageToken?: string}): Promise<texasGovSearchPage>;
+  }
+}
+
 declare namespace BowmarkProvider_texas_lottery {
   // ── Texas Lottery — the unit's own declarations, verbatim ──
 interface TexasLotteryDraw {
@@ -184271,6 +184431,34 @@ interface ZillowBuilding {
   url: string;
 }
 
+interface GetNewConstructionCommunityArgs {
+  community: string | { url?: string | null }; // A searchHomes new-construction row, a zillow.com/community/<slug>/<zpid>/ URL or its path.
+}
+
+interface ZillowCommunityHome {
+  zpid: string;
+  kind: "plan" | "spec";
+}
+
+interface ZillowNewConstructionCommunity {
+  name: string;
+  builder: string | null;
+  status: string | null;
+  minPrice: number | null;
+  maxPrice: number | null;
+  city: string | null;
+  state: string | null;
+  zipcode: string | null;
+  regionId: number | null;
+  schools: string[];
+  promotion: string | null;
+  builderUrl: string | null;
+  plans: ZillowCommunityHome[];
+  specs: ZillowCommunityHome[];
+  photos: string[];
+  url: string;
+}
+
 interface MarketOverviewArgs {
   region: number | string | { regionId: number | null; display?: string }; // A region id (number), a searchLocations row, or a place name such as "Austin, TX".
 }
@@ -184449,6 +184637,14 @@ interface ListSavedHomesResult {
      * 'https://www.zillow.com/apartments/austin-tx/lirica/CpXXHf/' }.
      */
     getBuilding(args: GetBuildingArgs): Promise<ZillowBuilding>;
+
+    /**
+     * One new-construction community's Zillow page from a searchHomes new-construction row or a
+     * zillow.com/community URL: builder, status, starting price, schools, promotion and the plan
+     * and spec home zpids. Example: { community:
+     * 'https://www.zillow.com/community/quail-ridge/464891003_zpid/' }.
+     */
+    getNewConstructionCommunity(args: GetNewConstructionCommunityArgs): Promise<ZillowNewConstructionCommunity>;
 
     /**
      * Today's average mortgage rates and APRs by program (30-year fixed, 15-year fixed, 5/1 ARM,
@@ -1191266,6 +1191462,7 @@ interface BowmarkProviders {
   apidirectory_com: BowmarkProvider_apidirectory_com.Unit;
   apify: BowmarkProvider_apify.Unit;
   apkmirror: BowmarkProvider_apkmirror.Unit;
+  apkpure: BowmarkProvider_apkpure.Unit;
   apnews: BowmarkProvider_apnews.Unit;
   apod_nasa_gov: BowmarkProvider_apod_nasa_gov.Unit;
   app_store: BowmarkProvider_app_store.Unit;
@@ -1192264,6 +1192461,7 @@ interface BowmarkProviders {
   tenders_go_ke: BowmarkProvider_tenders_go_ke.Unit;
   teneohg: BowmarkProvider_teneohg.Unit;
   tesla: BowmarkProvider_tesla.Unit;
+  texas_gov: BowmarkProvider_texas_gov.Unit;
   texas_lottery: BowmarkProvider_texas_lottery.Unit;
   thataicollection_com: BowmarkProvider_thataicollection_com.Unit;
   theatlantic: BowmarkProvider_theatlantic.Unit;

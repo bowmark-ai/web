@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 172,867 sites, generated 2026-12-22.
+# Every website Bowmark covers and the functions it has: 172,868 sites, generated 2026-12-22.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -241,7 +241,6 @@
 = 0b48d9c2 query_docs_filesystem_venice_api_docs#1c279d62 search_venice_api_docs#1401a64b submit_feedback#7fd329e5
 = 0b51825e getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#83135575 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 0b542739 add_product_to_cart_6895901802666#a6449078 add_product_to_cart_6895902916778#a6449078 add_product_to_cart_6895909109930#a6449078 add_product_to_cart_6895909142698#a6449078 add_product_to_cart_6895914385578#a6449078 add_product_to_cart_6895920808106#a6449078 add_product_to_cart_6895989391530#a6449078 add_product_to_cart_6895989522602#a6449078 add_product_to_cart_6895993356458#a6449078 add_product_to_cart_6895993520298#a6449078 add_product_to_cart_6984188887210#a6449078 add_product_to_cart_6984189378730#a6449078 add_product_to_cart_7545286590634#a6449078 add_product_to_cart_7552378470570#a6449078 add_product_to_cart_7552394592426#a6449078 add_product_to_cart_8745675161937#a6449078 add_product_to_cart_8952506548561#a6449078 add_product_to_cart_8952507138385#a6449078 add_product_to_cart_8952508940625#a6449078 getCollection getProduct getProducts getSetEvidence listCollections listProducts resolveProductUrl search search_products_header#94eca86b search_products_menu_overlay#94eca86b search_products_mobile_dialog#94eca86b subscribe_newsletter#49804666
-= 0b5cd06b franchiseTaxStatus getProcessingTimeframe licenseLookup searchNurseLicenses
 = 0b72bf20 fetch#0dd7a0be get_company_document#918f0342 get_website_navigation#daea6ffc list_website_pages#1362c7d6 read_website_page#020792f1 search#c7fdcbac search_company_information#2cae76cd
 = 0b7f200b blockUser createPost deletePost followUser getActivity getCustomFeed getHomeFeed getMe getPost getProfile getProfileMedia getProfilePosts getProfileReplies getProfileReposts getRelatedPosts getSavedPosts likePost listCustomFeeds muteUser quotePost replyToPost repostPost searchAccounts searchPosts searchTopics unblockUser unfollowUser unlikePost unmuteUser unrepostPost updateProfile
 = 0b88ebda cancel_pending_action#692db128 compare_ai_performance#fffaf50b diagnose_page_for_ai#3758bf4e find_authority_opportunities#e5c3ba67 find_content_opportunities#e5c3ba67 get_action_status#692db128 get_ai_referrals#da463526 get_bot_traffic#5927ff54 get_brand_mentions#aa0e4826 get_next_actions#eb2e52cc get_page_ai_performance#76be3a51 get_pages#170177c6 get_prompt_performance#a8bad6c3 get_recommendations#66060958 get_site_summary#1abe68c1 get_what_works#daea6ffc list_sites#daea6ffc propose_action#5fc6f41a
@@ -1217,6 +1216,7 @@
 = 353d95e5 get_destination_info#3c34d413 get_plans#17e836ce list_destinations#67a39db3 search_help#a93e7607 suggest_destinations#3c34d413
 = 35420b46 compare_products#14478f7c get_product#caebf9cd get_store_info#98afdc5c list_brands#98afdc5c list_categories#93baf960 search_products#8a1db0c4
 = 35527f9c get_openapi_spec#d7c67b95 get_operation#89515bb6 get_page#00df590f list_operations#2407e455 list_pages#85f71824 search_docs#5f665f12
+= 35544784 franchiseTaxStatus getProcessingTimeframe licenseLookup listServiceCategories searchDirectory searchNurseLicenses searchSite
 = 3559d7ac search
 = 355c2b5a query_docs_filesystem_agent_client_protocol#1c279d62 search_agent_client_protocol#58af85d0 submit_feedback#7fd329e5
 = 3567af60 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#2de71608 resolveUrl#2ae161e6 searchProducts#5ac04471
@@ -3030,7 +3030,6 @@
 = 854a9474 careclinic_account#fc4ff621 careclinic_capabilities#fc4ff621 careclinic_commit_log#bf54a66f careclinic_get_insights#e2c4f50b careclinic_preview_log#61b16f81 careclinic_recent_wellness#52e92a3f careclinic_search_catalog#db550c1d careclinic_today_schedule#fc4ff621
 = 8551cde4 crewai_developer_resources#99a82ecf crewai_list_blog_posts#e20d3d64 crewai_list_case_studies#269b5904 crewai_list_events#e20d3d64 crewai_list_webinars#e20d3d64
 = 855b4415 get_resource_sheet#a0d58c26 get_service#83f78670 get_whats_on#01ae693f list_categories#99a82ecf search_services#1cc3f0bb suggest_listing#ddcefdf4 suggest_source#335c4425
-= 857a4755 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getMpGTMCode#9ba0b4ff getMpGTMCodeHome#36bfe66c getMpGTMHead#599bdbd9 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#5d6ba005 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 857d7b5e get_company#b33f3062 request_access#61dafc1d search_companies#0292d9d4 verify_access#22780baa
 = 857fe11d get_demo_link#0c62ee9b get_page#524057b6 list_pages#0c62ee9b search_site#61c4f7b2
 = 85803c1c n01_autopilot_get#1420d04b n01_autopilot_list#f0bb20e0 n01_health#daea6ffc n01_league_entry_list#f0bb20e0 n01_league_get#f0bb20e0 n01_league_list#6d0f07d9 n01_league_schedule_get#5cca07d9 n01_league_stats#22c2f34d n01_league_tournament_list#03b50011 n01_match_get#822131e6 n01_match_list#fe5b2b60 n01_match_live#9edeb051 n01_match_throws#5d3f9afb n01_team_order_list#e227865a n01_team_player_list#34f921d3 n01_tournament_end_group#1420d04b n01_tournament_entry_list#1420d04b n01_tournament_get#0480bc37 n01_tournament_list#05b58e3e n01_tournament_standings#1420d04b n01_tournament_stats#deea775e
@@ -3116,7 +3115,6 @@
 = 88d7400e addTracksToPlaylist browseCategory controlPlayback createPlaylist followArtist getAlbum getArtist getAudioAnalysis getAudioFeatures getAvailableMarkets getChart getCurrentPlayback getDevices getEpisode getFeaturedPlaylists getGenreSeeds getLibraryAlbums getLibraryArtists getLibraryPlaylists getLibraryTracks getLyrics getOEmbed getPlaylist getPlaylistCoverImage getPodcast getRecentlyPlayed getRecommendations getRecommendationsByArtist getRelatedArtists getTopArtists getTopTracks getTrack getUserProfile listAlbumTracks listArtistAlbums listArtistTracks listNewReleases listPlaylistTracks removeSavedTracks saveTracks search searchMyLibrary searchPlaylists unfollowArtist
 = 88f60536 add_vehicle#1f1f2231 create_booking#3c7153c4 get_booking_details#401c78a7 get_listing_details#896990f5 get_me#99a82ecf get_quote#79624cc3 list_bookings#f5efe300 list_vehicles#99a82ecf search_parking#33f6c371
 = 89026fbf fetch#8994f39c search#0b778090
-= 8913d97c calculateAffordability calculateMortgagePayment getAccount getAgent getBuilding getHome getMarketOverview getMortgageRates getZestimate listConversations listSavedHomes listSavedSearches searchAgents searchHomes searchLocations
 = 8929306d browse_biomarkers#34e7ef47 compare_blood_testing_services#d62df08c create_checkout_link#7887e3cd fetch#7b3be36a get_biomarker#34a88a47 get_biomarker_category#5ac0ec2c get_biomarkers#9dd85bb5 get_lab_catalog_item#37e1d28a get_lab_package#fbea95ca get_page_as_markdown#15082e64 list_biomarker_categories#a95f5222 list_lab_packages#a95f5222 recommend_panel#a3911b5b search#25368d96 search_biomarkers#9c5e423b search_lab_catalog#4aae42fb start_guided_panel_builder#a95f5222
 = 89368d39 browse_thrift_topic#6725c5fc get_resale_platform_guide#b8fd73e3 list_thrift_topics#a6449078 search_thrift_guides#776d1cd0
 = 89492678 addFriend blockUser getLens getLocalGuide getMyProfile getProfile getSpotlightVideo listDiscoverStories listFriendStories listFriends listLenses listLocalCities listProfileHighlights listProfileLenses listProfileSpotlights listProfileStory listSpotlightComments listSpotlightFeed listTopicSpotlights removeFriend searchSnapchat unblockUser updateDisplayName
@@ -4169,6 +4167,7 @@
 = b6850e68 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#2da312f8 resolveUrl#2ae161e6 searchProducts#5ac04471
 = b68f110c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmfeaturedWidget#b5d51a9a listCategories#36bfe66c listCategoryProducts#f692c99c listDefaultSorting#b66e790d listPickupLocations#c8bb71b4 read#8641c7b6 resolveUrl#2ae161e6 searchProducts#5ac04471
 = b69410c1 findStores
+= b697ff66 addFilmToList addToWatchlist browseFilms createList deleteDiaryEntry deleteList film getFilmReviews getFilmStats getList getMemberProfile getOwnAccount getPerson getReview getWatchlist likeReview listFollowers listFollowing listFriendsActivity listMemberLikes listMemberLists listMemberReviews logFilm markWatched memberDiary memberFilms rateFilm removeFromWatchlist searchFilms searchLists searchMembers setFilmLike
 = b69f787c check_shipping#24a2e410 get_cigar_line#2d38ba12 search_cigars#8bcaf4be search_products#f8a58dfb similar_cigars#d57bacab
 = b6a89c84 find_installation_stores#c5c09594 get_service_terms#4d546a19 list_categories#837a0dc3 search_products#216fe8e4 search_services#934346a0
 = b6a8b41c reelfork_browse_showcase#f5d70e31 reelfork_generate_storyboard#84b1dc4b reelfork_list_capabilities#f8515fb5 reelfork_list_my_dramas#ac2d2f6a reelfork_submit_drama_review#b94c32cd reelfork_submit_video_drama#1972b178
@@ -4276,6 +4275,7 @@
 = ba48ac99 book_timeslot#8d518de7 create_my_appointment#138219b4 create_my_news_post#70838a24 get_account_appointments#f0887d8a get_account_booking#d9a43f45 get_account_campaign#6155f5af get_account_custom_page#86e0de4f get_account_messages#98ece582 get_business_details#0aae454e get_document_text#a8d6a5b6 get_events#2cfd95b7 get_firmenbuch#1514b9c8 get_my_ai_analytics#f5a215a5 get_news#b01fa6c7 get_polls#1b17ebfd get_portal_info#c9c9ce25 get_region_overview#78280722 get_weather#576f71b3 list_my_accounts#c9c9ce25 list_my_inquiries_and_bookings#8c1f4115 prepare_appointment_request#9ceb9623 prepare_contact_inquiry#8272c288 prepare_issue_report#7f7e63e7 prepare_newsletter_subscribe#1a4f5a99 prepare_timeslot_booking#60270c3c query_poi_route#f6849b8a search_businesses#56f307ca search_regions#73734aec submit_appointment_request#b3c753d7 submit_contact_inquiry#949f139e subscribe_newsletter#ea5a6446 update_my_ai_context#f36d4db6 update_my_opening_hours#13b35a7b update_my_profile_info#86fca7b4
 = ba54e193 query_docs_filesystem_code_rabbit#1c279d62 search_code_rabbit#58af85d0 submit_feedback#7fd329e5
 = ba568e39 create_document_for_signing#4d737670
+= ba58d135 getApp search
 = ba5cd86f get_boat_details#7d3aa52d get_booking_link#61984029 search_boats#e235f7bd
 = ba758a8f findSeoParams#aaf3a457 getAmGetSlider#b766b1cb getAmGetSliderWidget#03be48e2 getCachedCurrency#36bfe66c getCategoryFilters#a49b062d getPage#2281b221 getProduct#1f2df331 getSearchFilters#a49b062d getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmbrandlist#6ccd37ee listAmbrandslider#8d121501 listAmfeaturedWidget#b5d51a9a listCategories#36bfe66c listCategoryProducts#f692c99c listDefaultSorting#b66e790d listPickupLocations#c8bb71b4 read#e85ebe33 resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
 = ba988822 check_affected#5ab6bb56 check_sbom#2f5c5390 cve_exposure#cc6e9da0 cve_intel#d9289f89 cve_remediation#173a52f0 cve_summary#1664558d epss_history#cc6e9da0 exposure_radar#1664558d get_cve#f1b23011 get_cwe#7596e179 get_vendor_advisory#d8123b2c kev_recent#5cddda09 scan_manifest#192810ff search_cves#4ffec793 search_vendor_advisories#69297138 vendor_advisories_for_cve#a043f6d1
@@ -5600,7 +5600,6 @@
 = f3acb5db find_free_tool#e85ade38 get_freelance_price_guide#fe6b230c get_job#66fab679 get_salary_guide#90587376 search_freelance_projects#e1cca60a search_freelancers#c6d6f5bf search_jobs#51f8f965
 = f3b11f6a findCity getCity
 = f3bf8ce4 addToCart getArticle#068582c1 getBlog#34cb5776 getCart getCollection getCollection#e68b3168 getLocalization#36bfe66c getMetaobject#c971fa4f getNode#927ab0e1 getPage#a48d71ab getProduct getProduct#c1291c0d getProducts getSetEvidence getShop#36bfe66c listCollections listLocations#4119225c listMenu#c467076a listMetaobjects#5518f87a listNodes#29cd273b listProductRecommendations#efbc4083 listProductTags#ab9501a8 listProductTypes#ab9501a8 listProducts read#d2b0880c resolveProductUrl search search#ab2aaf59 searchArticles#9308e801 searchBlogs#02c32ba1 searchCollections#ad2445c3 searchPages#62a9d2b5 searchPredictiveSearch#e070b409 searchProducts#8eaac3a1 searchUrlRedirects#9e2833e0
-= f3c41af5 addFilmToList addToWatchlist browseFilms createList deleteDiaryEntry deleteList film getFilmReviews getFilmStats getList getOwnAccount getPerson getReview getWatchlist likeReview listFollowers listFollowing listFriendsActivity listMemberLikes listMemberLists listMemberReviews logFilm markWatched memberDiary memberFilms rateFilm removeFromWatchlist searchFilms searchLists searchMembers setFilmLike
 = f3c4b342 about_lingodew#daea6ffc channel_stats#0f8c055a find_videos#dc78f312 word_in_videos#b9b31af2
 = f3d4f882 categorization_context#daea6ffc categorize_uncategorized_activities#30b29dd6 get_focus_state#daea6ffc list_categories#daea6ffc list_clients#bf9630e3 list_projects#bf9630e3 list_tasks#bf9630e3 project_time_history#5be3a5b2 recategorize_activities#9f1b2e1b recent_activity#4e370097 reference_documentation#d43d67a3 start_focus_session#48609651 start_timer#0261a309 stop_focus#18682776 taxonomy_rollup#e3ee263e timesheet_report#191af1a9 uncategorized_activities#dbb912f8
 = f3fcb8c1 getApplicationFormSchema
@@ -5823,6 +5822,7 @@
 = fd422ae1 book_stay#acfbb5e5 contact_host#ad8adca3 find_direct_booking#1e161916 get_listing_details#2fe560db get_property#536ff50e health_check#99a82ecf refine_search#2a8461e4 save_shortlist#99a7999c search_vacation_rentals#051b085d
 = fd425a7f base_rate#e9698ddf buy_coin#463c3411 candles#5395dfe1 check_coin#6092de12 coin_holders#a591aef0 coin_price#2b557eb2 deployer_record#fd871af8 describe_table#3267005f find_coin#f9139819 graduations#a970ef18 launch_record#f704b5b4 launches_since#16c08a07 list_tables#daea6ffc live_events#7508f05c my_positions#42e5fe10 odds_by_market_cap#daea6ffc query#4b06d48b quote_coin#7511e4b4 replay#a4ea5ae1 replay_result#3098e791 screener#991ba534 sell_coin#322ab4d9 send_feedback#aceb6169 send_tx#fe2025a2 similar_launches#d88bf0a1 stats#09a4b8f0 ticker_crowd#041fc910 today_live#daea6ffc top_wallets#164a0ebe trending#85cefaf1 wallet_pnl#3ea79b20 wallet_positions#42e5fe10 wallet_records#fe63135c wallet_trades#d9919736 whale_trades#02114c20 who_funded#5a12e90f
 = fd4578f9 listJobs readPay
+= fd522ce8 calculateAffordability calculateMortgagePayment getAccount getAgent getBuilding getHome getMarketOverview getMortgageRates getNewConstructionCommunity getZestimate listConversations listSavedHomes listSavedSearches searchAgents searchHomes searchLocations
 = fd55242e getArticle getAuthor getLiveBlog getProfile getRecipe getSlideshow getVideo listHeadlines listLatestStories listMyNewsletters listNewsletters listPodcasts listSavedItems listSectionHeadlines listSections listSelectDeals listVideos searchArticles
 = fd5f8da2 get_attraction#3e1db2e3 list_categories#cdda326b list_regions#cdda326b nearby_attractions#4bd6e8b8 search_attractions#b0cc224c
 = fd613cc2 about_shrivu#909f7669 get_coffee_chat_link#750fd1af get_post#cecb1f82 get_project#eecb3931 latest_posts#fae3341e search_posts#f9427f5d search_projects#36995790
@@ -55399,6 +55399,7 @@ apkapi.net	13b63718
 apkastore.in	bb34c1bd
 apkmirror.com	64e8931f
 apkpublishers.com	bb34c1bd
+apkpure.com	ba58d135
 apksorganics.com	61e64875
 apksto.re	05a9bb9e
 aplaceformom.com	74b9c6c7
@@ -83119,7 +83120,6 @@ edicola.shop	580358f0
 edie-parker.com	a8234137
 edifier-canada.myshopify.com	a9af6443
 edifier-usa.myshopify.com	a9af6443
-edifier.com.br	857a4755
 edifiernl.myshopify.com	a9af6443
 edifying-answers.myshopify.com	a9af6443
 edifykenya.com	bb34c1bd
@@ -114088,7 +114088,7 @@ letstalkshit.myshopify.com	a9af6443
 letstikitiki.myshopify.com	a9af6443
 lettashopping.myshopify.com	a9af6443
 letterboards-uk.myshopify.com	a9af6443
-letterboxd.com	f3c41af5
+letterboxd.com	b697ff66
 lettercrafttopsignsuk.co.uk	05a9bb9e
 letterdrop.com	f17f99a0
 lettered-glass.myshopify.com	a9af6443
@@ -117237,6 +117237,7 @@ lush-n-luxe.myshopify.com	a9af6443
 lush.cl	bbc58b40
 lushdesignsjewellery.myshopify.com	a9af6443
 lusherstyle.myshopify.com	a9af6443
+lushfills.com	da39a3ee
 lushgro.myshopify.com	a9af6443
 lushkacosmetic.myshopify.com	a9af6443
 lushkara.com.au	bb34c1bd
@@ -160735,7 +160736,7 @@ texas-oil-dust.myshopify.com	a9af6443
 texas-size-bullies.myshopify.com	a9af6443
 texas-topaz-com.myshopify.com	a9af6443
 texas-wildlife.org	bb34c1bd
-texas.gov	0b5cd06b
+texas.gov	35544784
 texasbelting.com	61e64875
 texasbrothersbbq.myshopify.com	a9af6443
 texasdebrazil.com	05a9bb9e
@@ -178353,7 +178354,7 @@ zillacoutureofficial.myshopify.com	a9af6443
 zillazon.com	bb34c1bd
 zillinger-weinshop.myshopify.com	a9af6443
 zillionparts.com	b5e0405f
-zillow.com	8913d97c
+zillow.com	fd522ce8
 zillymonkey.com	61e64875
 zilmoney.com	e72ddc41
 ziloen.com	a8234137

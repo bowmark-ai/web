@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 9b82b89f61998016a36a08ac5e9f61d6f2d6114433d6fe2a5865536db7573b76
-# 104 capabilities, 1237 providers, 7762 typed functions, 20 refused.
+# Manifest version: ea1c1cdb1c93db5c0007ae478168e64adf643c02d912b4c18bcf9c8828bf60be
+# 104 capabilities, 1239 providers, 7769 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -9806,6 +9806,50 @@ class Prv_apkmirror_listLatestUploads_return_Out(TypedDict):
     pageCount: float | None
     returned: float
     warnings: list[str]
+
+class Prv_apkpure_ApkpureGetAppArgs_In(TypedDict):
+    url: str
+
+class Prv_apkpure_ApkpureApp_Out(TypedDict):
+    url: str
+    packageName: str
+    name: str
+    developer: str | None
+    version: str | None
+    versionCode: float | None
+    sizeBytes: float | None
+    updated: str | None
+    category: str | None
+    rating: float | None
+    ratingCount: float | None
+    downloads: float | None
+    price: float | None
+    currency: str | None
+    description: str | None
+    icon: str | None
+    screenshots: list[str]
+    downloadPage: str
+
+class Prv_apkpure_ApkpureSearchArgs_In(TypedDict):
+    query: str
+
+class Prv_apkpure_ApkpureSearchPage_Out(TypedDict):
+    results: list[Prv_apkpure_ApkpureSearchRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_apkpure_ApkpureSearchRow_Out(TypedDict):
+    name: str
+    packageName: str
+    developer: str | None
+    rating: float | None
+    url: str
+    icon: str | None
+    version: str | None
+    sizeBytes: float | None
 
 class Prv_apnews_ListLatestNewsArgs_In(TypedDict):
     limit: NotRequired[float]
@@ -64812,6 +64856,31 @@ class Prv_letterboxd_listMemberLikes_return_Out(TypedDict):
     returned: float
     warnings: list[str]
 
+class Prv_letterboxd_getMemberProfile_args_In(TypedDict):
+    member: str
+
+class Prv_letterboxd_LetterboxdMemberProfile_Out(TypedDict):
+    member: str
+    displayName: str
+    url: str
+    bio: str | None
+    location: str | None
+    stats: Prv_letterboxd_LetterboxdMemberProfile_Out_stats_Out
+    favouriteFilms: list[Prv_letterboxd_LetterboxdMemberProfile_Out_favouriteFilms_item_Out]
+
+class Prv_letterboxd_LetterboxdMemberProfile_Out_stats_Out(TypedDict):
+    films: float | None
+    thisYear: float | None
+    lists: float | None
+    following: float | None
+    followers: float | None
+
+class Prv_letterboxd_LetterboxdMemberProfile_Out_favouriteFilms_item_Out(TypedDict):
+    slug: str
+    title: str
+    year: float | None
+    url: str
+
 class Prv_letterboxd_getWatchlist_args_In(TypedDict):
     member: str
     limit: NotRequired[float]
@@ -104424,6 +104493,50 @@ class Prv_tesla_teslaOption_Out(TypedDict):
     name: str
     price: float | None
 
+class Prv_texas_gov_texasGovCategory_Out(TypedDict):
+    id: str
+    name: str
+    count: float
+    url: str
+
+class Prv_texas_gov_searchDirectory_args_In(TypedDict):
+    query: str
+    type: NotRequired[Literal["services"] | Literal["agencies"]]
+    page: NotRequired[float]
+    perPage: NotRequired[float]
+
+class Prv_texas_gov_texasGovDirectoryPage_Out(TypedDict):
+    results: list[Prv_texas_gov_texasGovDirectoryRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_texas_gov_texasGovDirectoryRow_Out(TypedDict):
+    kind: Literal["service"] | Literal["agency"]
+    name: str
+    url: str
+    categories: list[str]
+    description: str
+    agency: NotRequired[str]
+    phone: NotRequired[str]
+    addresses: NotRequired[list[str]]
+
+class Prv_texas_gov_searchSite_args_In(TypedDict):
+    query: str
+    pageToken: NotRequired[str]
+
+class Prv_texas_gov_texasGovSearchPage_Out(TypedDict):
+    results: list[Prv_texas_gov_texasGovSearchResult_Out]
+    totalResults: float | None
+    nextPageToken: NotRequired[str]
+
+class Prv_texas_gov_texasGovSearchResult_Out(TypedDict):
+    title: str
+    url: str
+    snippet: str
+
 class Prv_texas_lottery_TexasLotteryDrawsArgs_In(TypedDict):
     game: Literal["powerball"] | Literal["megamillions"] | Literal["lottotexas"] | Literal["texastwostep"] | Literal["cashfive"]
     limit: NotRequired[float]
@@ -123106,6 +123219,34 @@ class Prv_zillow_ZillowPetPolicy_Out(TypedDict):
     oneTimeFee: float | None
     description: str | None
 
+class Prv_zillow_GetNewConstructionCommunityArgs_In(TypedDict):
+    community: str | Prv_zillow_GetNewConstructionCommunityArgs_In_community_u1_In
+
+class Prv_zillow_GetNewConstructionCommunityArgs_In_community_u1_In(TypedDict):
+    url: NotRequired[str | None]
+
+class Prv_zillow_ZillowNewConstructionCommunity_Out(TypedDict):
+    name: str
+    builder: str | None
+    status: str | None
+    minPrice: float | None
+    maxPrice: float | None
+    city: str | None
+    state: str | None
+    zipcode: str | None
+    regionId: float | None
+    schools: list[str]
+    promotion: str | None
+    builderUrl: str | None
+    plans: list[Prv_zillow_ZillowCommunityHome_Out]
+    specs: list[Prv_zillow_ZillowCommunityHome_Out]
+    photos: list[str]
+    url: str
+
+class Prv_zillow_ZillowCommunityHome_Out(TypedDict):
+    zpid: str
+    kind: Literal["plan"] | Literal["spec"]
+
 class Prv_zillow_MortgageRatesArgs_In(TypedDict):
     state: NotRequired[str]
     creditScore: NotRequired[str]
@@ -128678,6 +128819,23 @@ class Prv_apkmirror(Protocol):
         """Lists the newest APK uploads on APKMirror (10 per page, newest first) from the site's
         RSS feed, with title, app name, version, developer, upload time and release link; paged
         with page.
+        """
+
+class Prv_apkpure(Protocol):
+    """Search APKPure (apkpure.com) for Android apps and read an app's latest APK version,
+    size, developer, rating, downloads and description.
+    """
+
+    async def getApp(self, args: Prv_apkpure_ApkpureGetAppArgs_In, /) -> Prv_apkpure_ApkpureApp_Out:
+        """Reads one APKPure Android app page by URL: latest APK version and version code, file
+        size, update date, developer, category, rating, downloads, description, screenshots and
+        the download page link.
+        """
+
+    async def search(self, args: Prv_apkpure_ApkpureSearchArgs_In, /) -> Prv_apkpure_ApkpureSearchPage_Out:
+        """Searches APKPure (apkpure.com) for Android apps and APKs by name or keyword. Returns app
+        rows (name, package name, developer, rating, app URL; latest version and APK size on the
+        top match).
         """
 
 class Prv_apnews(Protocol):
@@ -155145,6 +155303,13 @@ class Prv_letterboxd(Protocol):
         from inside a loaded letterboxd page, retrying.
         """
 
+    async def getMemberProfile(self, args: Prv_letterboxd_getMemberProfile_args_In, /) -> Prv_letterboxd_LetterboxdMemberProfile_Out:
+        """Reads a member's profile — { member: "davidehrlich" }: display name, bio, location, the
+        four favourite films, and the film, this-year, list, following and follower counts. Runs
+        in a browser: the profile root is challenged by Cloudflare on a cold load, so it fetches
+        the page from inside a loaded letterboxd page, retrying.
+        """
+
     async def getWatchlist(self, args: Prv_letterboxd_getWatchlist_args_In, /) -> Prv_letterboxd_getWatchlist_return_Out:
         """Lists the films on a member's public watchlist — { member: "dave", limit?, after? },
         with `limit` capping rows (default 28, max 112, 28 per page). Returns slug (what `film`
@@ -174018,6 +174183,31 @@ class Prv_tesla(Protocol):
         mx, ct (Cybertruck).
         """
 
+class Prv_texas_gov(Protocol):
+    """Texas.gov, the State of Texas portal: search the site, its services and agencies
+    directory, FAQs, topic guides, county property-tax links and the open data portal
+    (public pages only).
+    """
+
+    async def listServiceCategories(self, /) -> list[Prv_texas_gov_texasGovCategory_Out]:
+        """Lists the categories Texas.gov files its state services under (Driver Licenses, IDs &
+        Records; Vehicle Registration; Housing...), each with its id and how many services it
+        holds. Public page, no account.
+        """
+
+    async def searchDirectory(self, args: Prv_texas_gov_searchDirectory_args_In, /) -> Prv_texas_gov_texasGovDirectoryPage_Out:
+        """Searches the Texas.gov Services and Agencies Directory by name or keyword and returns
+        matching state services and agencies with categories, description, phone and addresses
+        (agencies) or the agency that runs it (services). `type` is 'services', 'agencies' or
+        omitted for both; `perPage` 10-100; `page` is 1-based. Public pages, no account.
+        """
+
+    async def searchSite(self, args: Prv_texas_gov_searchSite_args_In, /) -> Prv_texas_gov_texasGovSearchPage_Out:
+        """Searches all of www.texas.gov with the site's own search (guides, FAQs, services,
+        agencies) and returns pages with title, URL and an excerpt, ten per page. Pass the
+        previous `nextPageToken` as `pageToken` for the next page. Public, no account.
+        """
+
 class Prv_texas_lottery(Protocol):
     """Texas Lottery (texaslottery.com): past winning numbers for Powerball, Mega Millions,
     Lotto Texas, Texas Two Step and Cash Five, and every scratch ticket on sale with price,
@@ -183272,6 +183462,13 @@ class Prv_zillow(Protocol):
         Example: { building: 'https://www.zillow.com/apartments/austin-tx/lirica/CpXXHf/' }.
         """
 
+    async def getNewConstructionCommunity(self, args: Prv_zillow_GetNewConstructionCommunityArgs_In, /) -> Prv_zillow_ZillowNewConstructionCommunity_Out:
+        """One new-construction community's Zillow page from a searchHomes new-construction row or
+        a zillow.com/community URL: builder, status, starting price, schools, promotion and the
+        plan and spec home zpids. Example: { community:
+        'https://www.zillow.com/community/quail-ridge/464891003_zpid/' }.
+        """
+
     async def getMortgageRates(self, args: Prv_zillow_MortgageRatesArgs_In | None = None, /) -> Prv_zillow_MortgageRates_Out:
         """Today's average mortgage rates and APRs by program (30-year fixed, 15-year fixed, 5/1
         ARM, FHA, VA), optionally for a state and credit-score band.
@@ -183525,6 +183722,7 @@ class BowmarkProviders(Protocol):
     apidirectory_com: Prv_apidirectory_com
     apify: Prv_apify
     apkmirror: Prv_apkmirror
+    apkpure: Prv_apkpure
     apnews: Prv_apnews
     apod_nasa_gov: Prv_apod_nasa_gov
     app_store: Prv_app_store
@@ -184523,6 +184721,7 @@ class BowmarkProviders(Protocol):
     tenders_go_ke: Prv_tenders_go_ke
     teneohg: Prv_teneohg
     tesla: Prv_tesla
+    texas_gov: Prv_texas_gov
     texas_lottery: Prv_texas_lottery
     thataicollection_com: Prv_thataicollection_com
     theatlantic: Prv_theatlantic
