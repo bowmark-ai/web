@@ -11,7 +11,7 @@
 //   domain    string?    its website, e.g. "hubspot.com"
 //   address   string?    its street address (works with no website)
 //   town      string?    where it is, picks the right LinkedIn page
-//   include   string[]?  blocks to turn on: "socials", "people". Default none.
+//   include   string[]?  blocks to turn on: "socials", "people", "tech", "news". Default none.
 //   people    object?    { max, roles }: how many people to return (1-10, default 10) and which
 //                        roles to keep: "decides" (owner, founder, C-level, president) or
 //                        "owns-work" (director, head, manager, lead). Default both.
@@ -25,9 +25,9 @@
 //   { "domain": "hubspot.com", "include": ["socials", "people"] }
 
 const text = (v) => (typeof v === "string" ? v.trim() : "");
-const BLOCKS = ["socials", "people"];
+const BLOCKS = ["socials", "people", "tech", "news"];
 const PLANNED = [
-  "tech", "hiring", "reviews", "locations", "filings", "news", "ads", "pricing", "reach", "videos",
+  "hiring", "reviews", "locations", "filings", "ads", "pricing", "reach", "videos",
 ];
 const include = Array.isArray(input.include) ? input.include.map((b) => text(b).toLowerCase()).filter(Boolean) : [];
 const paid = text(input.sources?.paid) || "off";
@@ -49,7 +49,7 @@ const rowsIn = Array.isArray(input.rows) ? input.rows : null;
 if (rowsIn && rowsIn.length > 25) throw new Error("input.rows holds at most 25 rows");
 
 // Rough vendor cost per block, USD (measured page reads dominate); `spent` adds what ran.
-const COST = { identity: 0.0002, socials: 0, people: 0.01 };
+const COST = { identity: 0.0002, socials: 0, people: 0.01, tech: 0, news: 0 };
 
 async function profile(row, known) {
   const company = text(row.company);
@@ -193,6 +193,38 @@ async function profile(row, known) {
       if (Object.keys(skippedSources).length) out.skipped = { ...(out.skipped ?? {}), sources: skippedSources };
       if (!people.length) missing.push("people");
       blocksRun.push(block);
+    }
+    if (block === "tech" || block === "news") {
+      const domainForBlock = basics.domain ?? (domain || null);
+      const nameForBlock = basics.name ?? company;
+      const t0 = Date.now();
+      try {
+        if (block === "tech") {
+          if (!domainForBlock) {
+            skippedBlocks.push({ block, reason: "no website to read" });
+            continue;
+          }
+          const key = `tech|${domainForBlock.toLowerCase()}`;
+          const got = await bowmark.business.techSignals({ domain: domainForBlock });
+          out.tech = got.result ?? got;
+          for (const m of got.missing ?? []) missing.push(`tech.${typeof m === "string" ? m : m.field ?? "field"}`);
+          for (const w of got.warnings ?? []) warnings.push(w);
+          trace.push({ key, cached: false, ms: Date.now() - t0 });
+        } else {
+          if (!nameForBlock) {
+            skippedBlocks.push({ block, reason: "no business name to search by" });
+            continue;
+          }
+          const key = `news|${nameForBlock.toLowerCase()}`;
+          const got = await bowmark.business.news({ name: nameForBlock, ...(domainForBlock ? { domain: domainForBlock } : {}) });
+          out.news = got.result ?? got;
+          for (const w of got.warnings ?? []) warnings.push(w);
+          trace.push({ key, cached: false, ms: Date.now() - t0 });
+        }
+        blocksRun.push(block);
+      } catch (e) {
+        skippedBlocks.push({ block, reason: String(e?.message ?? e).slice(0, 160) });
+      }
     }
   }
 

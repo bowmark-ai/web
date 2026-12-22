@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: aa76d09117773882c0f266d4da8c9af44208c477fa3ea65da9f35a5e4adb0aa4
-# 104 capabilities, 1240 providers, 7771 typed functions, 20 refused.
+# Manifest version: 8ad7ee04bc4fe8fcb01454de7614a96676f9f059df005002835af9a93f817768
+# 104 capabilities, 1240 providers, 7772 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -104384,6 +104384,35 @@ class Prv_teneohg_TeneohgRfpHandoff_Out(TypedDict):
     url: str
     hotelsOfInterestValue: str
 
+class Prv_tesla_teslaGetConfiguratorOptionsArgs_In(TypedDict):
+    model: Literal["m3"] | Literal["my"] | Literal["ms"] | Literal["mx"] | Literal["ct"]
+
+class Prv_tesla_teslaConfigurator_Out(TypedDict):
+    model: str
+    designUrl: str
+    trimCode: str | None
+    accessories: list[Prv_tesla_teslaAccessory_Out]
+    financeOffers: list[Prv_tesla_teslaFinanceOffer_Out]
+
+class Prv_tesla_teslaAccessory_Out(TypedDict):
+    name: str
+    description: str | None
+    options: list[Prv_tesla_teslaAccessoryOption_Out]
+
+class Prv_tesla_teslaAccessoryOption_Out(TypedDict):
+    size: str | None
+    partNumber: str | None
+    price: float | None
+    displayPrice: str | None
+    available: bool
+
+class Prv_tesla_teslaFinanceOffer_Out(TypedDict):
+    kind: Literal["loan"] | Literal["lease"]
+    termMonths: float | None
+    interestRate: float | None
+    downPayment: float | None
+    partner: str | None
+
 class Prv_tesla_teslaGetSupportArticleArgs_In(TypedDict):
     url: str
 
@@ -174191,6 +174220,12 @@ class Prv_tesla(Protocol):
     """Tesla: new and used inventory, configurator prices, Superchargers and stores, trip
     planning, support, the Tesla Shop, and a signed-in owner's cars and orders.
     """
+
+    async def getConfiguratorOptions(self, args: Prv_tesla_teslaGetConfiguratorOptionsArgs_In, /) -> Prv_tesla_teslaConfigurator_Out:
+        """Reads a Tesla model's design page data (m3, my, ms, mx, ct): the priced accessories
+        (Wall Connector, Mobile Connector, adapters) and the loan and lease offers (term, rate,
+        down payment) for the default trim.
+        """
 
     async def getSupportArticle(self, args: Prv_tesla_teslaGetSupportArticleArgs_In, /) -> Prv_tesla_teslaSupportArticle_Out:
         """Reads one Tesla support or owner's manual page (tesla.com/support/...,

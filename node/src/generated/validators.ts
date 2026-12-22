@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: aa76d09117773882c0f266d4da8c9af44208c477fa3ea65da9f35a5e4adb0aa4
-// 7771 checked, 20 unchecked.
+// Manifest version: 8ad7ee04bc4fe8fcb01454de7614a96676f9f059df005002835af9a93f817768
+// 7772 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "aa76d09117773882c0f266d4da8c9af44208c477fa3ea65da9f35a5e4adb0aa4",
+  "version": "8ad7ee04bc4fe8fcb01454de7614a96676f9f059df005002835af9a93f817768",
   "units": {
     "address_validation": {
       "defs": {
@@ -227682,6 +227682,40 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "teslaGetConfiguratorOptionsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "model",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "m3"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "my"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "ms"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "mx"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "ct"
+                  }
+                ]
+              },
+              "optional": false
+            }
+          ]
+        },
         "teslaGetLocationArgs": {
           "k": "object",
           "props": [
@@ -227772,6 +227806,16 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "getConfiguratorOptions": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "teslaGetConfiguratorOptionsArgs"
+            },
+            "optional": false
+          }
+        ],
         "getSupportArticle": [
           {
             "name": "args",
@@ -227834,12 +227878,13 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getSupportArticle": "4646b2bd29be9288",
-        "listBlogPosts": "e04bf5dbeb5f31ba",
-        "listModels": "9f8ba64547d6b3a5",
-        "getLocation": "99c2f214a30f0fd2",
-        "findLocations": "fc71c8c637d8b69f",
-        "searchInventory": "d6c6093dcca8c3a0"
+        "getConfiguratorOptions": "33f160a63bf1ee0f",
+        "getSupportArticle": "7e63d51c0e62966a",
+        "listBlogPosts": "fee89a3be48e0e8e",
+        "listModels": "8081bbbe0ea421d6",
+        "getLocation": "8a73490b4b473575",
+        "findLocations": "5bc3e053304b5078",
+        "searchInventory": "00fce97f411cba43"
       }
     },
     "providers.texas_gov": {

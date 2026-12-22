@@ -70277,6 +70277,7 @@ curvevera.com	curvevera.com	14
 curveveramax.com	curveveramax.com	14
 curveverapro.com	Curveverapro	22
 curvewow.com	Curvewow	22
+curvii.dk	curvii.dk	11
 curvlife.com	CurvLife	22
 curvlya.com	curvlya.com	14
 curvvvy.com	Curvvvy	22
@@ -81193,7 +81194,7 @@ fabia-2.myshopify.com	Fabia	10
 fabian.fashion	Fabian	6
 fabianamilazzo2.myshopify.com	Fabiana Milazzo	10
 fabiandoerig.myshopify.com	ONSRA Europe	10
-fabiani.ie	FABIANI	9
+fabiani.ie	FABIANI	24
 fabiano.bg	fabiano.bg	1
 fabidesignstudio.myshopify.com	Fabi Design Studio	10
 fabienne-rea-make-up-brushes.myshopify.com	Fabienne Rea Brushes	10
@@ -83491,7 +83492,7 @@ fiveoclockshadowclub.myshopify.com	Fiveoclockshadowclub	10
 fiveota.com	fiveOTA	6
 fiverr.com	Fiverr	37
 fiverrpromotion.net	Fiverrpromotion	4
-fivesenseseducation.com.au	fivesenseseducation.com.au	22
+fivesenseseducation.com.au	fivesenseseducation.com.au	20
 fivestar.co.ke	Fivestar Electronics	6
 fivestaragro.com.pk	Five Star Agro Chemicals	6
 fivestarbathsolutions.com	Five Star Bath Solutions	2
@@ -86365,7 +86366,7 @@ gadgetceylon.lk	Gadget Ceylon	6
 gadgetclubbd.com	Gadget Club BD	6
 gadgetconnect.co.ke	Gadget Connect	6
 gadgetesxtreme.com	Gadgets Extreme	6
-gadgetforentertainment.com	gadgetforentertainment.com	1
+gadgetforentertainment.com	gadgetforentertainment.com	14
 gadgethouse.nl	Gadgethouse	6
 gadgethousenepal.com	Gadget House Nepal	6
 gadgeticloud.myshopify.com	Gadgeticloud | Watches & Gadgets	10
@@ -114264,7 +114265,7 @@ maxi-cosi.be	maxi-cosi.be	11
 maxi-cosi.co.uk	maxi-cosi.co.uk	11
 maxi-cosi.de	maxi-cosi.de	10
 maxi-cosi.es	maxi-cosi.es	10
-maxi-cosi.fr	maxi-cosi.fr	10
+maxi-cosi.fr	maxi-cosi.fr	11
 maxi-cosi.nl	maxi-cosi.nl	11
 maxi-cosi.pt	maxi-cosi.pt	10
 maxi-matic.myshopify.com	Shop Elite Gourmet - Small Kitchen Appliances	10
@@ -117184,7 +117185,7 @@ mitibags.com	MITI	6
 mito-cafes-especiais.myshopify.com	Mito Cafés Especiais	10
 mitocare.de	MITOcare	22
 mitohealth.com	mitohealth.com	12
-mitoq.com	MitoQ Inc	9
+mitoq.com	MitoQ Inc	22
 mitortuga.es	Mi tortuga	24
 mitosshoppers.com	Mitos Shoppers	6
 mitragaia.com	MITRAGAIA	6
@@ -126247,7 +126248,6 @@ openthings.io	Openthings	4
 opentofu.org	opentofu.org	7
 opentracking.co.uk	Opentracking	4
 opentrain.ai	opentrain.ai	200
-openview.co.za	openview.co.za	10
 openweathermap.org	openweathermap.org	6
 openzeppelin.com	openzeppelin.com	8
 opera-honey.myshopify.com	Opera Honey	10
@@ -128281,7 +128281,6 @@ parfani.com	Parfani	6
 parfum-inspiration.com	Parfum Chogan	22
 parfum-muse.com	PARFUM MUSE	22
 parfum.ae	Perfume Shop Parfum.AE	10
-parfumas.ro	parfumas.ro	1
 parfumdiscount.koeln	Parfumdiscount.koeln	10
 parfumelixir.com	Parfumelixir	4
 parfumello.com	Parfumello	22
@@ -136365,6 +136364,7 @@ receitaws.com.br	receitaws.com.br	2
 receive-joy.myshopify.com	Receive Joy	10
 recentfunding.com	recentfunding.com	24
 recently-viewed-products-zestard.myshopify.com	recently-viewed-products-zestard	10
+receptions-lavaux.ch	receptions-lavaux.ch	2
 recess-apparel-llc.myshopify.com	Recess Apparel	10
 recessionartshows.com	Recession Art	6
 recessshop.myshopify.com	Recess Shop	10
@@ -154735,7 +154735,7 @@ tesevo.com	Tesevo	22
 tesfa-farms.myshopify.com	Tesfa Farms	10
 teskeys.com	Teskeys	24
 tesla-science-center-wardenclyffe.myshopify.com	Tesla Science Center at Wardenclyffe	10
-tesla.com	Tesla	6
+tesla.com	Tesla	7
 teslaacessories.com	teslaacessories.com	1
 teslaany.com	TeslaAny.com	10
 teslabs.de	Teslabs	22
@@ -161087,6 +161087,7 @@ treescapes.com	TreeScapes & PlantWorks	6
 treesforlife.org.uk	Treesforlife	4
 treeshrubquote.com	TreeShrubQuote.com	10
 treeskin.com.my	Treeskin	6
+treesmountainapparel.com	treesmountainapparel.com	16
 treesofantiquity.com	Trees of Antiquity	22
 treetale.uk	TreeTale	6
 treetopscolours.com.au	Treetops Colour Harmonies	6
@@ -164923,7 +164924,7 @@ venacbd.com	VenaCBD.com	22
 venalisa.com	Venalisa	9
 venbafragrance.com	venbafragrance.com	14
 venbest.ua	Venbest	4
-vendasta.com	vendasta.com	36
+vendasta.com	vendasta.com	38
 vendelas-illustration.myshopify.com	Vendela Elliott	10
 venderbys.com	VENDERBY'S	22
 venderbys.dk	venderbys.dk	14
@@ -172107,7 +172108,6 @@ zavodflora.com	Zavodflora	4
 zavrlysell.com	zavrlysell.com	14
 zavya.co	Zavya	22
 zawadahmarkets.com	Zawadahmarkets	4
-zaxapp.com.br	zaxapp.com.br	20
 zaxy.id	Zaxy	22
 zayani.ae	Zayani	6
 zaydns.com	Zaydn sneakers	22

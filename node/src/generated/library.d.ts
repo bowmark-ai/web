@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: aa76d09117773882c0f266d4da8c9af44208c477fa3ea65da9f35a5e4adb0aa4
-// 104 capabilities, 1240 providers, 7799 typed functions, 20 refused.
+// Manifest version: 8ad7ee04bc4fe8fcb01454de7614a96676f9f059df005002835af9a93f817768
+// 104 capabilities, 1240 providers, 7800 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,849 sites under bowmark.sites, 471,915 functions, sharing 6,809 interface(s).
 //
@@ -157306,11 +157306,52 @@ interface teslaSupportArticle {
   text: string;
 }
 
+interface teslaGetConfiguratorOptionsArgs {
+  model: "m3" | "my" | "ms" | "mx" | "ct";
+}
+
+interface teslaAccessoryOption {
+  size: string | null;
+  partNumber: string | null;
+  price: number | null;
+  displayPrice: string | null;
+  available: boolean;
+}
+
+interface teslaAccessory {
+  name: string;
+  description: string | null;
+  options: teslaAccessoryOption[];
+}
+
+interface teslaFinanceOffer {
+  kind: "loan" | "lease";
+  termMonths: number | null;
+  interestRate: number | null;
+  downPayment: number | null;
+  partner: string | null;
+}
+
+interface teslaConfigurator {
+  model: string;
+  designUrl: string;
+  trimCode: string | null;
+  accessories: teslaAccessory[];
+  financeOffers: teslaFinanceOffer[];
+}
+
   /**
    * Tesla: new and used inventory, configurator prices, Superchargers and stores, trip planning,
    * support, the Tesla Shop, and a signed-in owner's cars and orders.
    */
   interface Unit {
+    /**
+     * Reads a Tesla model's design page data (m3, my, ms, mx, ct): the priced accessories (Wall
+     * Connector, Mobile Connector, adapters) and the loan and lease offers (term, rate, down
+     * payment) for the default trim.
+     */
+    getConfiguratorOptions(args: teslaGetConfiguratorOptionsArgs): Promise<teslaConfigurator>;
+
     /**
      * Reads one Tesla support or owner's manual page (tesla.com/support/..., /ownersmanual/...) as
      * text: title and main body.
