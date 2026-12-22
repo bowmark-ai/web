@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 172,864 sites, generated 2026-12-22.
+# Every website Bowmark covers and the functions it has: 172,867 sites, generated 2026-12-22.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -4244,7 +4244,6 @@
 = b94c84c1 get_site_info#daea6ffc get_trending#daea6ffc list_communities#daea6ffc list_fantasy_sports#daea6ffc list_publishers#daea6ffc search_news#0d6fe229 top_fantasy_players#448bb14c
 = b94d1166 bookClass cancelBooking findStudio getClassDetails getMemberInfo getMembershipStatus getPrice listClasses listMyBookings listPackages listScheduleSlots searchSchedule updateMemberInfo
 = b94db12e getInstallmentPlans#36bfe66c getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#a697b1bb resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
-= b956b9f5 addToCart#511cf917 createCart#50771620 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAdminwalletpayeelist#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#f3814ab4 removeFromCart#4c2f799e resolveUrl#2ae161e6 searchProducts#5ac04471
 = b956da39 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#3b326012 resolveUrl#2ae161e6 searchProducts#0c76d36a searchViewMoreFilter#b5c6d43a
 = b95e7908 getAcross#36bfe66c getContent#36bfe66c getContentHub#36bfe66c getContentHubSearchTagsTaxonomy#36bfe66c getDictionary#36bfe66c getDownloadCenter#36bfe66c getInfrastructure#36bfe66c getItem#fb50ab43 getMedia#36bfe66c getNode#51fc9958 getOstermann#36bfe66c getOstermannFragmentes#36bfe66c getPages#36bfe66c getPartner#5966bae8 getProductCategoriesTaxonomy#5966bae8 getTagsTaxonomy#5966bae8 getTaxonomy#5966bae8 read#48e0d663
 = b95e91bb get_record#995fe608 latest_news#f5ef1a8c ledger#11acefa2 list_records#9532e925 recent_changes#98830f6e release_status#cfe169fe search#3a2f8a8c
@@ -4357,7 +4356,6 @@
 = bda02b59 code_execution#0e1f98eb connect_mcp_server#7ee893d3 delete_agent#b83bb268 delete_agent_skill#8af67662 delete_credential#b88ad4d3 delete_private_mcp_server#cc26c4e2 describe_tool#928b03f8 discover_mcp_servers#266da01f get_agents#9b7b501a get_workspace_usage#5966bae8 health_check#c63168c1 list_agent_runs#4c8646aa list_connected_mcp_servers#54701efc list_credentials#235bcd37 list_tool_executions#90661f32 remove_mcp_server_from_workspace#cc26c4e2 test_connected_mcp_server#ac5f5402 trigger_agent_run#ccd28303 turn_off_mcp_server#cc26c4e2 upsert_agent#3317e6d9 upsert_agent_skill#7eb881fc upsert_credential#4f33cf95
 = bda178e2 addToCart#f6539253 createCart#50771620 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#a23c1ae7 removeFromCart#0fe8bc1d resolveUrl#2ae161e6 searchProducts#d935d60d
 = bdaf1107 compare_australian_second_hand_phone_prices#8907ad1c lookup_b2b_trade_services_au_nz#9ebf225f search_shop_catalog#37cc2e8e search_shop_policies_and_faqs#7b3649b3 verify_prc_lab_certificate#602e691b
-= bdc89afb getAmGetSlider#b766b1cb getAmGetSliderWidget#03be48e2 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#f5d99fd6 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
 = bdcb4d45 brands_search#f3885094 deal_search#437ab37d getFrontpageDeals get_brand#cc33e990 get_confidence#96986131 get_deal_pricing#4191eccf get_merchant#3d1b81b9 get_merchant_policy#87af9611 get_merchant_product_variant#b326c5de get_offer#468cf3b0 get_price_comparison#023a3345 get_price_history#c068cd27 get_product#76c302e3 get_product_variant#4493e912 get_related_threads#87af9611 get_sd_history#7f7b1fbe get_seller_trust#87af9611 get_thread#a300e414 get_thread_comments#cb62cb93 merchant_product_variants_search#99bca50d merchants_search#daea6ffc offers_search#6a242777 product_variants_search#24ffec97 products_search#f40b4c81 searchDeals
 = bdcd7ec8 getNode#f25cfcc3 getOpinionCategorySettingsPage#5966bae8 listAuthors#2ae9aadc listCategories#b62a4dd8 listContentNodes#b62a4dd8 listContentTypes#53901ac2 listDossiers#b62a4dd8 listEditionSeries#b62a4dd8 listEditions#b62a4dd8 listIcpPartners#b62a4dd8 listInterviewGuest#2ae9aadc listLists#b62a4dd8 listMediaItems#d4d83afd listMenuItems#d4d83afd listMenus#d4d83afd listPages#d4d83afd listPlugins#d4d83afd listPodcasts#d4d83afd listPostFormats#d4d83afd listPosts#d4d83afd listRegisteredScripts#d4d83afd listRegisteredStylesheets#d4d83afd listSeries#b62a4dd8 listVideoSeries#b62a4dd8 read#0122d555
 = bdd79d31 getEntrepreneur#fb656d6a getInformationRequest#eebb93b9 getLocation#eebb93b9 listCategories#d9226961 listClassifications#171fa77a listDeliveryMethods#001232a6 listLocationThemes#fb656d6a listShoppingArea#d2a7823e listShoppingAreaByDomain#e798d66b listThemes#f57d1682 read#cd83c40e searchDomain#e798d66b
@@ -52887,7 +52885,6 @@ all12volt.com.au	bb34c1bd
 all2md.com	05a9bb9e
 all4bathroom.eu	05a9bb9e
 all4cycling.com	a8234137
-all4ebikes.com	357f4ac8
 all4himracing.myshopify.com	a9af6443
 all4petstore.co.uk	bb34c1bd
 all4racing.myshopify.com	a9af6443
@@ -80191,6 +80188,7 @@ dm-reid-jewellers-ltd.myshopify.com	a9af6443
 dmac-solutions.net	d4328d3f
 dmanc.org	05a9bb9e
 dmarket.pk	05a9bb9e
+dmax-shop.de	da39a3ee
 dmaxstore.com	bbc58b40
 dmc8vp-q2.myshopify.com	a9af6443
 dmcfins.myshopify.com	a9af6443
@@ -81760,6 +81758,7 @@ duhacolor.myshopify.com	a9af6443
 duiko.guru	8b50d914
 duka.com	2b38a912
 dukaflag.myshopify.com	a9af6443
+dukagjini.com	da39a3ee
 dukan.me	fde950fe
 dukantystore.com	bbc58b40
 duke-16.myshopify.com	a9af6443
@@ -83649,6 +83648,7 @@ elchupacabraseattle.com	bb34c1bd
 elcie-cosmetics.myshopify.com	a9af6443
 elclcd.com	bbc58b40
 elcohetealaluna.com	05a9bb9e
+elcontainer.cl	da39a3ee
 elcritic.cat	05a9bb9e
 elculture.gr	05a9bb9e
 elcytec.com	bbc58b40
@@ -90109,7 +90109,6 @@ fmfracing.com	61e64875
 fmgpubs.com	bb34c1bd
 fmgreece.gr	05a9bb9e
 fmhearingsystems.co.uk	bb34c1bd
-fmic.pl	bdc89afb
 fmnp-store.myshopify.com	a9af6443
 fmpl.in	97e5c747
 fmrgold.com	bb34c1bd
@@ -91447,6 +91446,7 @@ frightdome.myshopify.com	61e64875
 frigipan.co.za	bb34c1bd
 frijoles-locos-costa-rica.myshopify.com	a9af6443
 fringesport.com	61e64875
+frionline.com.br	da39a3ee
 friosur.myshopify.com	a9af6443
 frisbeegolfradat.fi	afddf376
 frischblatt.com	61e64875
@@ -114402,7 +114402,7 @@ lieblingsglas.com	bbc58b40
 lieblingskorb.de	97e5c747
 lieblingsstueck.com	bbc58b40
 lieblingstasche.de	bbc58b40
-lieblingsteile.online	0a360850
+lieblingsteile.online	61e64875
 lieblingszwei.de	05a9bb9e
 liefalmont.myshopify.com	a9af6443
 liefsanne.myshopify.com	a9af6443
@@ -114910,7 +114910,6 @@ linefriendssquare.us	97e5c747
 linegear.com	bb34c1bd
 linehan-outfitting.myshopify.com	a9af6443
 linel.be	05a9bb9e
-linelectric.ro	357f4ac8
 linemenssupply.com	a8234137
 linenbynisha.store	bbc58b40
 linenchest.com	8cb16afd
@@ -136369,6 +136368,7 @@ pickcrest.com	f054d0ed
 pickdawgz.com	05a9bb9e
 pickdeals.co.uk	bbc58b40
 pickenonlinesore.myshopify.com	a9af6443
+pickeringtest.com	da39a3ee
 picketpostarmory.com	05a9bb9e
 pickfishpets.com	bb34c1bd
 pickify.pk	bbc58b40
@@ -137346,6 +137346,7 @@ plopsa.com	da39a3ee
 plotdoor.io	b6a8b41c
 plotter-store-ecuador.myshopify.com	a9af6443
 plotterpaperguys.com	bb34c1bd
+plotwbs.com	da39a3ee
 plouise.co.uk	e6c30c75
 plourdefurniturecompany.com	97e5c747
 ploutone.com	bbc58b40
@@ -137578,6 +137579,7 @@ pointzero.ca	bbc58b40
 poipusurf.myshopify.com	a9af6443
 poirotartdecogosport.co.uk	bb34c1bd
 poison-apple-printshop.myshopify.com	a9af6443
+poisonscripts.com	da39a3ee
 poissonnerie-gagnon.myshopify.com	a9af6443
 pokaesthetic.myshopify.com	a9af6443
 pokatavami.shop	05a9bb9e
@@ -139318,7 +139320,6 @@ profilevehiclesshop.com	bb34c1bd
 profilm.ae	bb34c1bd
 profilterindonesia.co.id	bb34c1bd
 profimobilgarazs.hu	05a9bb9e
-profinancez.com	d4328d3f
 profireandsafety.com	2e2c1a57
 profishop-drums-guitars.myshopify.com	a9af6443
 profitableprintables.com	bb34c1bd
@@ -141060,6 +141061,7 @@ r1s-test.com	bea56cd7
 r22merch.myshopify.com	a9af6443
 r24.com	a9af6443
 r2ckbw-jt.myshopify.com	a9af6443
+r2zb9by05ne1mdf3-a.com	da39a3ee
 r2zmotorsport.it	05a9bb9e
 r38bf0-t9.myshopify.com	a9af6443
 r3bar-alpha-pro.myshopify.com	a9af6443
@@ -142570,6 +142572,7 @@ redwood-sole.myshopify.com	a9af6443
 redwoodaquatics.co.nz	bb34c1bd
 redwoodburl.com	bb34c1bd
 redwoodoutdoors.com	a8234137
+redwoodskin.com	da39a3ee
 redx-1.myshopify.com	61e64875
 reeahns-island-scentsations.myshopify.com	a9af6443
 reebok.ae	97e5c747
@@ -146909,7 +146912,6 @@ samratinteriors.com	bb34c1bd
 sams-creative-cure-212d.myshopify.com	a9af6443
 samsclub.com	1fa3ff43
 samshop.pk	bb34c1bd
-samsjewelers.com	b956b9f5
 samskip-gamasala.myshopify.com	a9af6443
 samsonbicycles.myshopify.com	a9af6443
 samsonriser.com	bb34c1bd
@@ -156272,7 +156274,6 @@ stickthat.co.uk	bb34c1bd
 stickwelt-geschenke.myshopify.com	a9af6443
 stickwithbunnihome.co.uk	bb34c1bd
 sticky-add-to-cart-app-by-catapp-store.myshopify.com	61e64875
-sticky-art.ro	357f4ac8
 sticky-cart-cart-drawer.myshopify.com	a9af6443
 sticky-cart-fly-cart.myshopify.com	a9af6443
 sticky-cart-shop.myshopify.com	61e64875
@@ -159756,6 +159757,7 @@ tcpa.org.uk	05a9bb9e
 tcpglobal.com	2e2c1a57
 tcpi.com	05a9bb9e
 tcpitspitters.myshopify.com	a9af6443
+tcpttw.com	da39a3ee
 tcrunningco.com	61e64875
 tcs-store-6935.myshopify.com	a9af6443
 tcscricket.com	bb34c1bd
@@ -172370,7 +172372,6 @@ volet-francais.fr	05a9bb9e
 volfine.com	05a9bb9e
 volgenpower.com	bb34c1bd
 volgersboost.com	bbc58b40
-volimsvojdom.rs	357f4ac8
 volitiv.com	bb34c1bd
 volkanica.cl	bbc58b40
 volksstorm.com	bb34c1bd

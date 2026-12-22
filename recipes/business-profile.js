@@ -11,7 +11,7 @@
 //   domain    string?    its website, e.g. "hubspot.com"
 //   address   string?    its street address (works with no website)
 //   town      string?    where it is, picks the right LinkedIn page
-//   include   string[]?  blocks to turn on: "socials", "people", "tech", "news", "reviews". Default none.
+//   include   string[]?  blocks to turn on: "socials", "people", "tech", "news", "reviews", "ads". Default none.
 //   people    object?    { max, roles }: how many people to return (1-10, default 10) and which
 //                        roles to keep: "decides" (owner, founder, C-level, president) or
 //                        "owns-work" (director, head, manager, lead). Default both.
@@ -25,9 +25,9 @@
 //   { "domain": "hubspot.com", "include": ["socials", "people"] }
 
 const text = (v) => (typeof v === "string" ? v.trim() : "");
-const BLOCKS = ["socials", "people", "tech", "news", "reviews"];
+const BLOCKS = ["socials", "people", "tech", "news", "reviews", "ads"];
 const PLANNED = [
-  "hiring", "locations", "filings", "ads", "pricing", "reach", "videos",
+  "hiring", "locations", "filings", "pricing", "reach", "videos",
 ];
 const include = Array.isArray(input.include) ? input.include.map((b) => text(b).toLowerCase()).filter(Boolean) : [];
 const paid = text(input.sources?.paid) || "off";
@@ -49,7 +49,7 @@ const rowsIn = Array.isArray(input.rows) ? input.rows : null;
 if (rowsIn && rowsIn.length > 25) throw new Error("input.rows holds at most 25 rows");
 
 // Rough vendor cost per block, USD (measured page reads dominate); `spent` adds what ran.
-const COST = { identity: 0.0002, socials: 0, people: 0.01, tech: 0, news: 0, reviews: 0.001 };
+const COST = { identity: 0.0002, socials: 0, people: 0.01, tech: 0, news: 0, reviews: 0.001, ads: 0.001 };
 
 // reviews block: star rating and review count off each review site that lists the business
 // (the business-reviews recipe reads complaint themes too; this block keeps the headline).
@@ -141,6 +141,114 @@ async function readReviews(name, domain, address) {
           overall: total ? { rating: Math.round((rated.reduce((s, r) => s + r.rating * r.count, 0) / total) * 10) / 10, count: total } : null,
         }
       : null,
+  };
+}
+
+// ads block: is it advertising, where and since when. Google's Ads Transparency Center is read by
+// website, Meta's Ad Library by the Facebook Page whose name equals the business (the
+// business-ads recipe reads the same evidence in full, with samples).
+const adsNorm = (s) =>
+  text(s)
+    .normalize("NFKD")
+    .replace(/\p{M}+/gu, "")
+    .toLowerCase()
+    .replace(/['’`]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .replace(/(^| )(inc|llc|ltd|corp|co|the)(?= |$)/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+const adsHost = (u) => {
+  try {
+    return new URL(text(u)).hostname.replace(/^www\./, "").toLowerCase();
+  } catch {
+    return "";
+  }
+};
+const adsOn = (h, d) => Boolean(h && d && (h === d || h.endsWith(`.${d}`)));
+const adsDay = (d) => {
+  const t = typeof d === "string" ? Date.parse(d) : Number.NaN;
+  return Number.isNaN(t) ? null : new Date(t).toISOString().slice(0, 10);
+};
+const adsMin = (xs) => xs.filter(Boolean).sort()[0] ?? null;
+const adsMax = (xs) => xs.filter(Boolean).sort().slice(-1)[0] ?? null;
+async function readAds(name, domain) {
+  const dom = text(domain).replace(/^www\./, "").toLowerCase();
+  const warnings = [];
+  const platforms = [];
+  const missing = [];
+  const failed = [];
+  const err1 = (e) => String(e?.message ?? e).split(". ")[0].slice(0, 160);
+  const google = async () => {
+    if (!dom) return;
+    let r;
+    try {
+      r = await bowmark.providers.google_ads_transparency.getAds({ domain: dom, limit: 20 });
+    } catch (e) {
+      failed.push("google");
+      warnings.push(`google ads: ${err1(e)}`);
+      return;
+    }
+    const ads = (r.ads ?? []).filter((a) => !a.domain || adsOn(String(a.domain).toLowerCase(), dom));
+    if (!ads.length) return void missing.push("google");
+    const est = r.totalEstimate;
+    platforms.push({
+      platform: "google",
+      advertiser: ads.map((a) => a.advertiserName).find(Boolean) ?? null,
+      url: `https://adstransparency.google.com/?domain=${encodeURIComponent(dom)}`,
+      adCount: est ? { min: est.min, max: est.max } : { min: ads.length, max: ads.length },
+      since: adsMin(ads.map((a) => adsDay(a.firstShown))),
+      lastSeen: adsMax(ads.map((a) => adsDay(a.lastShown))),
+      // Google shows no active flag: live = shown in the last 7 days.
+      active: ads.some((a) => a.lastShown && Date.now() - Date.parse(a.lastShown) < 7 * 86_400_000),
+    });
+  };
+  const meta = async () => {
+    if (!name) return;
+    let found;
+    try {
+      found = await bowmark.providers.facebook.searchAdLibrary({ query: name, limit: 30 });
+    } catch (e) {
+      failed.push("meta");
+      warnings.push(`meta ads: ${err1(e)}`);
+      return;
+    }
+    const mine = (found.ads ?? []).filter((a) => adsNorm(a.pageName) && adsNorm(a.pageName) === adsNorm(name));
+    const sure = dom ? mine.filter((a) => adsOn(adsHost(a.linkUrl ?? ""), dom) || adsOn(String(a.caption ?? "").toLowerCase(), dom)) : mine;
+    const chosen = sure[0];
+    if (!chosen?.pageId) return void missing.push("meta");
+    let page;
+    try {
+      page = await bowmark.providers.facebook.listPageAds({ pageId: chosen.pageId, status: "all", limit: 10 });
+    } catch (e) {
+      failed.push("meta");
+      warnings.push(`meta ads: ${err1(e)}`);
+      return;
+    }
+    const ads = page.ads ?? [];
+    platforms.push({
+      platform: "meta",
+      advertiser: page.pageName ?? chosen.pageName ?? null,
+      url: chosen.pageUrl ?? `https://www.facebook.com/ads/library/?view_all_page_id=${chosen.pageId}`,
+      adCount: page.totalAds ?? null,
+      activeAds: page.activeAds ?? null,
+      since: adsMin(ads.map((a) => adsDay(a.startDate))),
+      lastSeen: ads.some((a) => a.isActive) ? adsDay(new Date().toISOString()) : adsMax(ads.map((a) => adsDay(a.endDate ?? a.startDate))),
+      active: (page.activeAds ?? 0) > 0 || ads.some((a) => a.isActive),
+    });
+  };
+  await Promise.all([google(), meta()]);
+  if (!platforms.length && failed.length === 2) return { warnings, failed, value: null };
+  const running = platforms.some((p) => p.active);
+  return {
+    warnings,
+    failed,
+    value: {
+      running: platforms.length ? running : null,
+      since: adsMin(platforms.map((p) => p.since)),
+      lastSeen: adsMax(platforms.map((p) => p.lastSeen)),
+      platforms: platforms.map(({ active, ...p }) => p),
+      notFoundOn: missing,
+    },
   };
 }
 
@@ -313,6 +421,30 @@ async function profile(row, known) {
         }
         out.reviews = got.value;
         for (const s of got.missing) missing.push(`reviews.${s}`);
+        blocksRun.push(block);
+      } catch (e) {
+        skippedBlocks.push({ block, reason: String(e?.message ?? e).slice(0, 160) });
+      }
+      continue;
+    }
+    if (block === "ads") {
+      const nameForBlock = company || (basics.name && basics.name.length <= 60 ? basics.name : "");
+      const domainForBlock = basics.domain ?? (domain || "");
+      if (!nameForBlock && !domainForBlock) {
+        skippedBlocks.push({ block, reason: "no business name or website to find ads by" });
+        continue;
+      }
+      const t0 = Date.now();
+      try {
+        const got = await readAds(nameForBlock, domainForBlock);
+        for (const w of got.warnings) warnings.push(w);
+        trace.push({ key: `ads|${domainForBlock.toLowerCase()}|${nameForBlock.toLowerCase()}`, cached: false, ms: Date.now() - t0 });
+        if (!got.value) {
+          skippedBlocks.push({ block, reason: "no ad library answered" });
+          continue;
+        }
+        out.ads = got.value;
+        if (!got.value.platforms.length) missing.push("ads");
         blocksRun.push(block);
       } catch (e) {
         skippedBlocks.push({ block, reason: String(e?.message ?? e).slice(0, 160) });
