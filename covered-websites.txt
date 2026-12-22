@@ -49491,7 +49491,6 @@ apigenericpharmacy.in	apigenericpharmacy.in	10
 apijanaushadhi.in	apijanaushadhi.in	10
 apikospharma.com	Apikos Pharma	6
 apiland.ro	ApiLand SRL	22
-apinebula.ai	apinebula.ai	5
 apiplay.cc	apiplay.cc	17
 apiplay.top	apiplay.top	17
 apis.io	apis.io	163
@@ -56855,7 +56854,7 @@ biocompletenaturaldiet.com	BioComplete Natural Diet	6
 biocyte.com	Biocyte	22
 biodance.com	Biodance Unmask Your Own Glow	22
 bioderma.es	bioderma.es	25
-bioderma.fr	bioderma.fr	26
+bioderma.fr	bioderma.fr	28
 bioderma.mx	bioderma.mx	26
 bioderma.us	bioderma.us	25
 biodermix.com	Biodermix	22
@@ -106734,6 +106733,7 @@ laoriental.cl	Laoriental	4
 laoshidehua.com	Laoshidehua	4
 laotraonline.cl	La Otra SpA	22
 laowa.com.au	Laowa Lenses Australia (Venus Optics)	6
+lapa.co.za	lapa.co.za	14
 lapaca-at.myshopify.com	La Paca	10
 lapagedepavoshop.myshopify.com	Lapagedepavoshop	10
 lapagoda.net	lapagoda.net	10

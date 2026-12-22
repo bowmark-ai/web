@@ -501,6 +501,41 @@ if (isSeattle && houseNumber) {
   }
 } else step("seattle-licenses", "skipped", isSeattle ? "no house number in the address" : "not in Seattle");
 
+// ---- New Orleans: the city's occupational license names the license holder and a phone -------
+// data.nola.gov hjcd-grvu: `ownername` is the licence holder, cut at 30 characters (an entity
+// "CORE LAB SERVICES, LLC DBA COR" or a person). An entity is a lead, never an owner. A person-shaped
+// holder with no entity suffix is "medium": the field says who holds the licence, not who runs it.
+const isNola = state === "LA" && town === "new orleans";
+if (isNola && houseNumber) {
+  try {
+    const where = `upper(address) like '${sql(houseNumber)} %${sql(streetWord)}%'`;
+    const rows = sodaRows(await readPage(`https://data.nola.gov/resource/hjcd-grvu.json?$select=businessname,ownername,businesstype,businesslicensenumber,address,zip,phonenumber,businessstartdate&$where=${encodeURIComponent(where)}&$order=businessstartdate DESC&$limit=50`));
+    const atAddress = rows.filter((r) => sameAddress(r.address, address) && (!zip || String(r.zip ?? "").slice(0, 5) === zip));
+    const mine = atAddress.filter((r) => sameName(r.businessname ?? "", company) || sameName(r.ownername ?? "", company));
+    if (!mine.length) step("nola-licenses", "no-match", `${atAddress.length} licenses at the address, none under this name`);
+    else {
+      const r = mine[0];
+      const holder = String(r.ownername ?? "").trim();
+      const src = `City of New Orleans occupational license ${r.businesslicensenumber}`;
+      step("nola-licenses", "ok", `license ${r.businesslicensenumber}: holder ${holder || "not stated"}, started ${String(r.businessstartdate ?? "").slice(0, 10)}`);
+      const entity = /\b(llc|l\.l\.c|inc|corp|co|ltd|lp|llp|pllc|dba|company|group|holdings)\b/i.test(holder);
+      if (holder && !entity && personShape(holder)) {
+        owner = { name: holder, title: "License holder", confidence: "medium", contactType: "personal", source: src, flags: [] };
+      } else if (holder && !sameName(holder, company)) others.push({ kind: "entity", name: holder, title: "License holder", source: src });
+      if (validPhone(r.phonenumber)) {
+        let shared = false;
+        try {
+          const same = sodaRows(await readPage(`https://data.nola.gov/resource/hjcd-grvu.json?$select=address&$where=${encodeURIComponent(`phonenumber='${sql(r.phonenumber)}'`)}&$group=address&$limit=10`));
+          shared = new Set(same.map((x) => addrKey(x.address))).size >= 3;
+        } catch {}
+        pickPhone({ number: phoneDigits(r.phonenumber), confidence: shared ? "low" : "high", contactType: entity ? "business" : "personal", source: src, flags: shared ? ["shared-phone"] : [] });
+      }
+    }
+  } catch (e) {
+    step("nola-licenses", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else step("nola-licenses", "skipped", isNola ? "no house number in the address" : "not in New Orleans");
+
 // ---- Washington: the Secretary of State's filing for the license's UBI names the governors ----
 // The city license carries the entity's UBI, so the filing is matched exactly, never by name. A
 // governor is a control role on that exact entity: "medium". A brand-new LLC often has no governor
