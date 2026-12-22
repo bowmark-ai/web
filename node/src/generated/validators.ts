@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 8ad7ee04bc4fe8fcb01454de7614a96676f9f059df005002835af9a93f817768
-// 7772 checked, 20 unchecked.
+// Manifest version: aa682b08cd357f95552d2eb4223b6d4ed0a9045a243074bacf1349748efd2e70
+// 7774 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "8ad7ee04bc4fe8fcb01454de7614a96676f9f059df005002835af9a93f817768",
+  "version": "aa682b08cd357f95552d2eb4223b6d4ed0a9045a243074bacf1349748efd2e70",
   "units": {
     "address_validation": {
       "defs": {
@@ -198395,6 +198395,24 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -198406,7 +198424,9 @@ export const VALIDATORS: ValidatorTable = {
         "startSignIn": "eb9f63b9478049e2",
         "confirmSignIn": "316baa4ae6aa4bc0",
         "listBookings": "9ffca301c3a5b208",
-        "login": "4bb94e6b469e1718"
+        "login": "4bb94e6b469e1718",
+        "signup": "f331252bde733a7a",
+        "confirmSignup": "e8835191ea4250d6"
       }
     },
     "providers.retailmenot": {

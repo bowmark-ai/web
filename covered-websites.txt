@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,865 sites, generated 2026-12-22.
+# Every website Bowmark covers: 172,864 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -68851,7 +68851,7 @@ coyu.com	coyu.com	2
 coz1.ir	Coz1	4
 cozen-nyc.myshopify.com	COZEN NYC	10
 cozey-canada.myshopify.com	Cozey Canada	10
-cozmazone.com	cozmazone.com	17
+cozmazone.com	cozmazone.com	16
 cozmeticaa.myshopify.com	Cozmetica	10
 cozy-nomad-designs.myshopify.com	COZY NOMAD DESIGNS	10
 cozy-video-gallery.myshopify.com	Cozy-Video-Gallery	10
@@ -78872,7 +78872,6 @@ encountered.myshopify.com	Encounter	10
 encountertoday.myshopify.com	Revival Nation	10
 encrudostore.myshopify.com	ENCRUDO	10
 encust.myshopify.com	Encust	10
-ency-education.com	ency-education.com	10
 ency-education.net	ency-education.net	10
 encyclopediapratensis.eu	Encyclopedia pratensis	6
 end-mass-incarceration.myshopify.com	End Mass Incarceration	10
@@ -94479,7 +94478,6 @@ hocuspocusyork.com	Hocus Pocus	6
 hod.live	House of Diamond	6
 hodarispiele.myshopify.com	HodariSpiele	10
 hodayaluvich.com	Hodayaluvich	4
-hodgestradingcards.com	hodgestradingcards.com	14
 hodhealthandhome.com.au	HOD Health and Home HOD Fitness	22
 hodhodli.com	Hodhodli	4
 hodhodms.com	Hodhodms	4
@@ -98752,7 +98750,7 @@ ipinfo.app	ipinfo.app	19
 ipinfo.io	IPinfo	1
 ipjudge.org	ipjudge.org	4
 iplanet.one	iPlanet APP Digital	22
-iplantbased.ae	Welaza	9
+iplantbased.ae	Welaza	22
 iplast.com.au	IPLAST Australasia	6
 iplay.com	Iplay	4
 iplayilearntoys.myshopify.com	iPlay iLearn Toys	10
@@ -130554,6 +130552,7 @@ piececool.world	piececool Europe	6
 pieceofcase.pl	pieceofcase.pl	14
 pieces-et-monnaies.com	pieces-et-monnaies.com	14
 pieces-of-pam.myshopify.com	Pieces of Pam	10
+pieces2mobile.com	pieces2mobile.com	12
 piecesoflearning.com	Pieces Of Learning	6
 pieceworkpuzzles.com	Piecework Puzzles	22
 piedmont-boutique.myshopify.com	Piedmont Boutique	10

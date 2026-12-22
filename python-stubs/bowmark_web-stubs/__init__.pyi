@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 8ad7ee04bc4fe8fcb01454de7614a96676f9f059df005002835af9a93f817768
-# 104 capabilities, 1240 providers, 7772 typed functions, 20 refused.
+# Manifest version: aa682b08cd357f95552d2eb4223b6d4ed0a9045a243074bacf1349748efd2e70
+# 104 capabilities, 1240 providers, 7774 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -89974,6 +89974,46 @@ class Prv_resy_login_return_Out(TypedDict):
     expiresAt: str
     warnings: NotRequired[list[str]]
 
+class Prv_resy_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_resy_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_resy_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_resy_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_resy_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_resy_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_resy_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_resy_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_retailmenot_RetailmenotSearchStoresArgs_In(TypedDict):
     query: str
 
@@ -167920,6 +167960,18 @@ class Prv_resy(Protocol):
         Optionally set `keepAlive: { everyHours }` (or `false` to turn it off) and/or
         `expiresAt` (an ISO date/datetime, a hard ceiling); both default to a 12-hour keep-alive
         and can be changed later with `bm.connections.update(id, …)`.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_resy_signup_return_u0_Out | Prv_resy_signup_return_u1_Out | Prv_resy_signup_return_u2_Out | Prv_resy_signup_return_u3_Out:
+        """Makes a NEW Resy account with the person's own email and password, in a session. Pauses
+        with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+        continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved
+        and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_resy_confirmSignup_return_u0_Out | Prv_resy_confirmSignup_return_u1_Out | Prv_resy_confirmSignup_return_u2_Out | Prv_resy_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_retailmenot(Protocol):
