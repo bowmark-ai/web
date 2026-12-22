@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 06451d4742ed5e65cac08c78f055dc82fb305ba395aeb4124d3c84dfa63250c5
-// 104 capabilities, 1247 providers, 7838 typed functions, 20 refused.
+// Manifest version: 733bc46c7651faa4ef8969349a77dfe85d2f3e59a5d0be89587b0f59dda72cee
+// 104 capabilities, 1249 providers, 7847 typed functions, 20 refused.
 // 159,764 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,865 sites under bowmark.sites, 471,687 functions, sharing 6,829 interface(s).
 //
@@ -46125,6 +46125,49 @@ interface CrunchyrollEpisodeList {
   items: CrunchyrollEpisodeRow[];
 }
 
+interface CrunchyrollSeriesRating {
+  seriesId: string;
+  average: number | null;
+  total: number;
+  stars: { stars: number; displayedCount: string; percentage: number }[];
+}
+
+interface CrunchyrollMovieIdArgs {
+  movieId: string;
+}
+
+interface CrunchyrollMovieDetail {
+  id: string;
+  title: string;
+  description: string;
+  slug: string | null;
+  url: string | null; // crunchyroll.com series page
+  launchYear: number | null;
+  seasonCount: number | null;
+  episodeCount: number | null;
+  maturityRatings: string[];
+  isSubbed: boolean | null;
+  isDubbed: boolean | null;
+  isSimulcast: boolean | null;
+  audioLocales: string[];
+  subtitleLocales: string[];
+  categories: string[];
+  posterTall: string | null;
+  posterWide: string | null;
+  contentProvider: string | null;
+  movies: { id: string; seriesId: string | null; seasonId: string | null; title: string; description: string; episodeNumber: number | null; episodeLabel: string | null; seasonNumber: number | null; airDate: string | null; durationMs: number | null; maturityRatings: string[]; isSubbed: boolean | null; isDubbed: boolean | null; audioLocale: string | null; slug: string | null; url: string | null /* crunchyroll.com watch page */; thumbnail: string | null }[];
+}
+
+interface CrunchyrollReleaseCalendarArgs {
+  days?: number;
+}
+
+interface CrunchyrollReleaseCalendar {
+  since: string;
+  complete: boolean;
+  days: { date: string; episodes: { releasedAt: string; seriesId: string; seriesTitle: string; seasonNumber: number | null; episodeLabel: string | null; title: string; episodeId: string; audioLocales: string[] }[] }[];
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -46192,6 +46235,21 @@ interface ListCoverage {
      * the dubs and subtitles it has, and whether it needs Premium.
      */
     getEpisode(args: CrunchyrollEpisodeIdArgs): Promise<CrunchyrollEpisodeDetail>;
+
+    /** Reads a series' star rating: average, rating count and the 1-5 star distribution. */
+    getSeriesRating(args: CrunchyrollSeriesIdArgs): Promise<CrunchyrollSeriesRating>;
+
+    /**
+     * Reads one anime movie by id (searchCatalog type movie_listing) with its playable movie
+     * entries.
+     */
+    getMovie(args: CrunchyrollMovieIdArgs): Promise<CrunchyrollMovieDetail>;
+
+    /**
+     * Lists the episodes released in the last 1-14 days (default 7) grouped by day, with series
+     * and dub languages. Past releases only, not upcoming.
+     */
+    getReleaseCalendar(args: CrunchyrollReleaseCalendarArgs): Promise<CrunchyrollReleaseCalendar>;
   }
 }
 
@@ -60552,6 +60610,40 @@ interface GetStoreRewardsArgs {
      * store name, host (wyze.com) or EVReward url.
      */
     getStoreRewards(args: GetStoreRewardsArgs): Promise<EvrewardStoreRewards>;
+  }
+}
+
+declare namespace BowmarkProvider_evri {
+  // ── Evri — the unit's own declarations, verbatim ──
+interface EvriEvent {
+  stageCode: string; // Evri's stage code, e.g. 3 in transit, 5_COURIER delivered.
+  stage: string | null;
+  code: string | null;
+  description: string | null;
+  dateTime: string | null;
+}
+
+interface EvriParcel {
+  trackingNumber: string;
+  found: boolean; // false when Evri has no record of the number.
+  message: string | null;
+  status: string | null; // The stage of the latest event, e.g. In transit.
+  statusCode: string | null;
+  type: string | null;
+  sender: string | null;
+  events: EvriEvent[]; // Oldest first.
+}
+
+  /**
+   * Track an Evri (formerly Hermes UK) parcel by its tracking number: current stage and the
+   * event history.
+   */
+  interface Unit {
+    /**
+     * Where an Evri parcel is, by its 16-character tracking number: current stage and the dated
+     * event history. found is false when Evri has no record.
+     */
+    trackParcel(trackingNumber: string): Promise<EvriParcel>;
   }
 }
 
@@ -122728,6 +122820,98 @@ interface OverstockSearch {
      * different storefront.
      */
     search(args: OverstockSearchArgs): Promise<OverstockSearch>;
+  }
+}
+
+declare namespace BowmarkProvider_ovhcloud {
+  // ── OVHcloud — the unit's own declarations, verbatim ──
+interface OvhcloudHostingArgs {
+  address: string; // web address, domain or IP
+}
+
+interface OvhcloudHosting {
+  address: string;
+  kind: "url" | "ip";
+  hosted: boolean; // false: OVHcloud does not manage it
+}
+
+interface OvhcloudAbuseReportArgs {
+  category: "phishing" | "malware" | "copyright" | "csam" | "violentOrShocking" | "otherIllegal" | "spam" | "intrusion" | "networkAttack" | "other"; // phishing covers scams
+  urls?: string[]; // required except for spam, intrusion, networkAttack; one host name per report
+  ip?: string; // required for spam, intrusion, networkAttack; optional for malware
+  description?: string; // required except for spam, intrusion, networkAttack; passed to OVHcloud's customer
+  legalBasis?: string; // required except for malware, spam, intrusion, networkAttack
+  logs?: string; // required for intrusion, networkAttack
+  emailHeaders?: string; // required for spam
+  emailBody?: string;
+  rightsHolder?: string; // required for copyright
+  originalUrl?: string; // copyright only
+  reporterName: string;
+  reporterEmail: string; // the confirmation code goes here
+  confirmed: boolean; // true once the reporter states the report is accurate and in good faith
+}
+
+interface OvhcloudAbuseSubmission {
+  status: "awaiting_confirmation"; // nothing is processed until the emailed code is used
+  codeSentTo: string;
+  codeSender: string;
+}
+
+interface OvhcloudReportCodeArgs {
+  confirmationCode: string; // the UUID from OVHcloud's email
+}
+
+interface OvhcloudWaitingReport {
+  confirmationCode: string; // the UUID from OVHcloud's email
+  text: string; // as OVHcloud will send it to its customer
+}
+
+interface OvhcloudSettledReport {
+  confirmationCode: string; // the UUID from OVHcloud's email
+  status: "confirmed" | "cancelled";
+}
+
+  /**
+   * European cloud and web host. Checks whether a site, domain or IP is hosted by OVHcloud, and
+   * files, reads, confirms or cancels an abuse report (phishing, malware, spam, copyright,
+   * attacks) with its abuse desk.
+   */
+  interface Unit {
+    /**
+     * Asks OVHcloud whether a web address, domain or IP is hosted by OVHcloud: the same check its
+     * abuse form runs before it accepts a report. Reports nothing. `hosted: false` means OVHcloud
+     * does not manage that address, so the report belongs with another host.
+     */
+    checkHosting(args: OvhcloudHostingArgs): Promise<OvhcloudHosting>;
+
+    /**
+     * Files an abuse report with OVHcloud (phishing or scam, malware, copyright, spam, intrusion,
+     * network attack, other illegal content) about something it hosts. OVHcloud emails the
+     * reporter a confirmation code and processes NOTHING until that code is used: read the report
+     * with getAbuseReport, then settle it with confirmAbuseReport or cancelAbuseReport. OVHcloud
+     * passes the description to its customer, so leave out personal details. This is a report, not
+     * a takedown.
+     */
+    submitAbuseReport(args: OvhcloudAbuseReportArgs): Promise<OvhcloudAbuseSubmission>;
+
+    /**
+     * Reads a submitted abuse report that is waiting for confirmation, as OVHcloud will send it to
+     * its customer. Takes the code from OVHcloud's email (sender no-reply@abuse.ovh.net). Changes
+     * nothing.
+     */
+    getAbuseReport(args: OvhcloudReportCodeArgs): Promise<OvhcloudWaitingReport>;
+
+    /**
+     * Confirms a submitted abuse report with the code from OVHcloud's email, so OVHcloud starts
+     * processing it. Show the reporter the text from getAbuseReport first.
+     */
+    confirmAbuseReport(args: OvhcloudReportCodeArgs): Promise<OvhcloudSettledReport>;
+
+    /**
+     * Cancels a submitted abuse report that is waiting for confirmation, with the code from
+     * OVHcloud's email.
+     */
+    cancelAbuseReport(args: OvhcloudReportCodeArgs): Promise<OvhcloudSettledReport>;
   }
 }
 
@@ -1201022,6 +1201206,7 @@ interface BowmarkProviders {
   evolutionofsmooth: BowmarkProvider_evolutionofsmooth.Unit;
   evolvemedspa: BowmarkProvider_evolvemedspa.Unit;
   evreward: BowmarkProvider_evreward.Unit;
+  evri: BowmarkProvider_evri.Unit;
   executivehomecare: BowmarkProvider_executivehomecare.Unit;
   exhalespa: BowmarkProvider_exhalespa.Unit;
   expedia: BowmarkProvider_expedia.Unit;
@@ -1201421,6 +1201606,7 @@ interface BowmarkProviders {
   otto: BowmarkProvider_otto.Unit;
   outdoorresearch: BowmarkProvider_outdoorresearch.Unit;
   overstock: BowmarkProvider_overstock.Unit;
+  ovhcloud: BowmarkProvider_ovhcloud.Unit;
   pacificabeauty: BowmarkProvider_pacificabeauty.Unit;
   pacificcompanies: BowmarkProvider_pacificcompanies.Unit;
   pacificlifestylehomes: BowmarkProvider_pacificlifestylehomes.Unit;

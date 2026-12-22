@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 06451d4742ed5e65cac08c78f055dc82fb305ba395aeb4124d3c84dfa63250c5
-# 104 capabilities, 1247 providers, 7810 typed functions, 20 refused.
+# Manifest version: 733bc46c7651faa4ef8969349a77dfe85d2f3e59a5d0be89587b0f59dda72cee
+# 104 capabilities, 1249 providers, 7819 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -30019,6 +30019,82 @@ class Prv_crunchyroll_CrunchyrollEpisodeDetail_Out_versions_item_Out(TypedDict):
     isPremiumOnly: bool
     roles: list[str]
 
+class Prv_crunchyroll_CrunchyrollSeriesRating_Out(TypedDict):
+    seriesId: str
+    average: float | None
+    total: float
+    stars: list[Prv_crunchyroll_CrunchyrollSeriesRating_Out_stars_item_Out]
+
+class Prv_crunchyroll_CrunchyrollSeriesRating_Out_stars_item_Out(TypedDict):
+    stars: float
+    displayedCount: str
+    percentage: float
+
+class Prv_crunchyroll_CrunchyrollMovieIdArgs_In(TypedDict):
+    movieId: str
+
+class Prv_crunchyroll_CrunchyrollMovieDetail_Out(TypedDict):
+    id: str
+    title: str
+    description: str
+    slug: str | None
+    url: str | None
+    launchYear: float | None
+    seasonCount: float | None
+    episodeCount: float | None
+    maturityRatings: list[str]
+    isSubbed: bool | None
+    isDubbed: bool | None
+    isSimulcast: bool | None
+    audioLocales: list[str]
+    subtitleLocales: list[str]
+    categories: list[str]
+    posterTall: str | None
+    posterWide: str | None
+    contentProvider: str | None
+    movies: list[Prv_crunchyroll_CrunchyrollMovieDetail_Out_movies_item_Out]
+
+class Prv_crunchyroll_CrunchyrollMovieDetail_Out_movies_item_Out(TypedDict):
+    id: str
+    seriesId: str | None
+    seasonId: str | None
+    title: str
+    description: str
+    episodeNumber: float | None
+    episodeLabel: str | None
+    seasonNumber: float | None
+    airDate: str | None
+    durationMs: float | None
+    maturityRatings: list[str]
+    isSubbed: bool | None
+    isDubbed: bool | None
+    audioLocale: str | None
+    slug: str | None
+    url: str | None
+    thumbnail: str | None
+
+class Prv_crunchyroll_CrunchyrollReleaseCalendarArgs_In(TypedDict):
+    days: NotRequired[float]
+
+class Prv_crunchyroll_CrunchyrollReleaseCalendar_Out(TypedDict):
+    since: str
+    complete: bool
+    days: list[Prv_crunchyroll_CrunchyrollReleaseCalendar_Out_days_item_Out]
+
+class Prv_crunchyroll_CrunchyrollReleaseCalendar_Out_days_item_Out(TypedDict):
+    date: str
+    episodes: list[Prv_crunchyroll_CrunchyrollReleaseCalendar_Out_days_item_Out_episodes_item_Out]
+
+class Prv_crunchyroll_CrunchyrollReleaseCalendar_Out_days_item_Out_episodes_item_Out(TypedDict):
+    releasedAt: str
+    seriesId: str
+    seriesTitle: str
+    seasonNumber: float | None
+    episodeLabel: str | None
+    title: str
+    episodeId: str
+    audioLocales: list[str]
+
 class Prv_crutchfield_SearchArgs_In(TypedDict):
     query: str
 
@@ -39800,6 +39876,23 @@ class Prv_evreward_EvrewardCoupon_Out(TypedDict):
     title: str
     scope: str | None
     valueText: str
+
+class Prv_evri_EvriParcel_Out(TypedDict):
+    trackingNumber: str
+    found: bool
+    message: str | None
+    status: str | None
+    statusCode: str | None
+    type: str | None
+    sender: str | None
+    events: list[Prv_evri_EvriEvent_Out]
+
+class Prv_evri_EvriEvent_Out(TypedDict):
+    stageCode: str
+    stage: str | None
+    code: str | None
+    description: str | None
+    dateTime: str | None
 
 class Prv_executivehomecare_ExecutivehomecareFindLocalOfficeArgs_In(TypedDict):
     zip: str
@@ -80892,6 +80985,45 @@ class Prv_overstock_OverstockProduct_Out(TypedDict):
     url: str
     price: float | None
     imageUrl: str | None
+
+class Prv_ovhcloud_OvhcloudHostingArgs_In(TypedDict):
+    address: str
+
+class Prv_ovhcloud_OvhcloudHosting_Out(TypedDict):
+    address: str
+    kind: Literal["url"] | Literal["ip"]
+    hosted: bool
+
+class Prv_ovhcloud_OvhcloudAbuseReportArgs_In(TypedDict):
+    category: Literal["phishing"] | Literal["malware"] | Literal["copyright"] | Literal["csam"] | Literal["violentOrShocking"] | Literal["otherIllegal"] | Literal["spam"] | Literal["intrusion"] | Literal["networkAttack"] | Literal["other"]
+    urls: NotRequired[Sequence[str]]
+    ip: NotRequired[str]
+    description: NotRequired[str]
+    legalBasis: NotRequired[str]
+    logs: NotRequired[str]
+    emailHeaders: NotRequired[str]
+    emailBody: NotRequired[str]
+    rightsHolder: NotRequired[str]
+    originalUrl: NotRequired[str]
+    reporterName: str
+    reporterEmail: str
+    confirmed: bool
+
+class Prv_ovhcloud_OvhcloudAbuseSubmission_Out(TypedDict):
+    status: Literal["awaiting_confirmation"]
+    codeSentTo: str
+    codeSender: str
+
+class Prv_ovhcloud_OvhcloudReportCodeArgs_In(TypedDict):
+    confirmationCode: str
+
+class Prv_ovhcloud_OvhcloudWaitingReport_Out(TypedDict):
+    confirmationCode: str
+    text: str
+
+class Prv_ovhcloud_OvhcloudSettledReport_Out(TypedDict):
+    confirmationCode: str
+    status: Literal["confirmed"] | Literal["cancelled"]
 
 class Prv_pacificabeauty_getHairRecommendation_arg_In(TypedDict):
     tags: Sequence[str]
@@ -139483,6 +139615,19 @@ class Prv_crunchyroll(Protocol):
         duration, the dubs and subtitles it has, and whether it needs Premium.
         """
 
+    async def getSeriesRating(self, args: Prv_crunchyroll_CrunchyrollSeriesIdArgs_In, /) -> Prv_crunchyroll_CrunchyrollSeriesRating_Out:
+        """Reads a series' star rating: average, rating count and the 1-5 star distribution."""
+
+    async def getMovie(self, args: Prv_crunchyroll_CrunchyrollMovieIdArgs_In, /) -> Prv_crunchyroll_CrunchyrollMovieDetail_Out:
+        """Reads one anime movie by id (searchCatalog type movie_listing) with its playable movie
+        entries.
+        """
+
+    async def getReleaseCalendar(self, args: Prv_crunchyroll_CrunchyrollReleaseCalendarArgs_In, /) -> Prv_crunchyroll_CrunchyrollReleaseCalendar_Out:
+        """Lists the episodes released in the last 1-14 days (default 7) grouped by day, with
+        series and dub languages. Past releases only, not upcoming.
+        """
+
 class Prv_crutchfield(Protocol):
     """Car audio and electronics retailer with searchable catalog."""
 
@@ -144158,6 +144303,16 @@ class Prv_evreward(Protocol):
         """Reads a store's EVReward page — the cash back percentage, miles/$ and points/$ each
         rewards program pays there, the best cash back rate, today's top deal and listed
         coupons. Takes a store name, host (wyze.com) or EVReward url.
+        """
+
+class Prv_evri(Protocol):
+    """Track an Evri (formerly Hermes UK) parcel by its tracking number: current stage and the
+    event history.
+    """
+
+    async def trackParcel(self, trackingNumber: str, /) -> Prv_evri_EvriParcel_Out:
+        """Where an Evri parcel is, by its 16-character tracking number: current stage and the
+        dated event history. found is false when Evri has no record.
         """
 
 class Prv_executivehomecare(Protocol):
@@ -164077,6 +164232,43 @@ class Prv_overstock(Protocol):
         its Constructor.io search index with its sibling brand Bed Bath & Beyond, so this only
         returns rows whose URL is actually on overstock.com — a result never names a price that
         belongs to a different storefront.
+        """
+
+class Prv_ovhcloud(Protocol):
+    """European cloud and web host. Checks whether a site, domain or IP is hosted by OVHcloud,
+    and files, reads, confirms or cancels an abuse report (phishing, malware, spam,
+    copyright, attacks) with its abuse desk.
+    """
+
+    async def checkHosting(self, args: Prv_ovhcloud_OvhcloudHostingArgs_In, /) -> Prv_ovhcloud_OvhcloudHosting_Out:
+        """Asks OVHcloud whether a web address, domain or IP is hosted by OVHcloud: the same check
+        its abuse form runs before it accepts a report. Reports nothing. `hosted: false` means
+        OVHcloud does not manage that address, so the report belongs with another host.
+        """
+
+    async def submitAbuseReport(self, args: Prv_ovhcloud_OvhcloudAbuseReportArgs_In, /) -> Prv_ovhcloud_OvhcloudAbuseSubmission_Out:
+        """Files an abuse report with OVHcloud (phishing or scam, malware, copyright, spam,
+        intrusion, network attack, other illegal content) about something it hosts. OVHcloud
+        emails the reporter a confirmation code and processes NOTHING until that code is used:
+        read the report with getAbuseReport, then settle it with confirmAbuseReport or
+        cancelAbuseReport. OVHcloud passes the description to its customer, so leave out
+        personal details. This is a report, not a takedown.
+        """
+
+    async def getAbuseReport(self, args: Prv_ovhcloud_OvhcloudReportCodeArgs_In, /) -> Prv_ovhcloud_OvhcloudWaitingReport_Out:
+        """Reads a submitted abuse report that is waiting for confirmation, as OVHcloud will send
+        it to its customer. Takes the code from OVHcloud's email (sender
+        no-reply@abuse.ovh.net). Changes nothing.
+        """
+
+    async def confirmAbuseReport(self, args: Prv_ovhcloud_OvhcloudReportCodeArgs_In, /) -> Prv_ovhcloud_OvhcloudSettledReport_Out:
+        """Confirms a submitted abuse report with the code from OVHcloud's email, so OVHcloud
+        starts processing it. Show the reporter the text from getAbuseReport first.
+        """
+
+    async def cancelAbuseReport(self, args: Prv_ovhcloud_OvhcloudReportCodeArgs_In, /) -> Prv_ovhcloud_OvhcloudSettledReport_Out:
+        """Cancels a submitted abuse report that is waiting for confirmation, with the code from
+        OVHcloud's email.
         """
 
 class Prv_pacificabeauty(Protocol):
@@ -185140,6 +185332,7 @@ class BowmarkProviders(Protocol):
     evolutionofsmooth: Prv_evolutionofsmooth
     evolvemedspa: Prv_evolvemedspa
     evreward: Prv_evreward
+    evri: Prv_evri
     executivehomecare: Prv_executivehomecare
     exhalespa: Prv_exhalespa
     expedia: Prv_expedia
@@ -185539,6 +185732,7 @@ class BowmarkProviders(Protocol):
     otto: Prv_otto
     outdoorresearch: Prv_outdoorresearch
     overstock: Prv_overstock
+    ovhcloud: Prv_ovhcloud
     pacificabeauty: Prv_pacificabeauty
     pacificcompanies: Prv_pacificcompanies
     pacificlifestylehomes: Prv_pacificlifestylehomes

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 06451d4742ed5e65cac08c78f055dc82fb305ba395aeb4124d3c84dfa63250c5
-// 7810 checked, 20 unchecked.
+// Manifest version: 733bc46c7651faa4ef8969349a77dfe85d2f3e59a5d0be89587b0f59dda72cee
+// 7819 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "06451d4742ed5e65cac08c78f055dc82fb305ba395aeb4124d3c84dfa63250c5",
+  "version": "733bc46c7651faa4ef8969349a77dfe85d2f3e59a5d0be89587b0f59dda72cee",
   "units": {
     "address_validation": {
       "defs": {
@@ -61612,6 +61612,30 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "CrunchyrollMovieIdArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "movieId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "CrunchyrollReleaseCalendarArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "days",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "CrunchyrollSearchCatalogArgs": {
           "k": "object",
           "props": [
@@ -61760,18 +61784,51 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "getSeriesRating": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CrunchyrollSeriesIdArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getMovie": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CrunchyrollMovieIdArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getReleaseCalendar": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CrunchyrollReleaseCalendarArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchCatalog": "77e95ceb69873183",
-        "browseCatalog": "3bb7571ca54e8fe3",
-        "listGenres": "1db1afeb6f08a742",
-        "listSimulcastSeasons": "e000ddde156ec572",
-        "getSeries": "4b78f316842e349d",
-        "listSeasons": "d34f48741b0823af",
-        "listEpisodes": "bd47096c10415194",
-        "getSimilarSeries": "131534b8987af12d",
-        "getEpisode": "6c9b258f7d3a17cf"
+        "searchCatalog": "48657585d1c76063",
+        "browseCatalog": "9e719d2ff9412b1c",
+        "listGenres": "be84ad183cc8e3e9",
+        "listSimulcastSeasons": "21b7c6a2c30124d4",
+        "getSeries": "c02266c6790a7959",
+        "listSeasons": "26a98fb7d22a07fb",
+        "listEpisodes": "9ec54f2c6c73ebd5",
+        "getSimilarSeries": "c8827412b1965a59",
+        "getEpisode": "fb2a69361a75325b",
+        "getSeriesRating": "064936999a3d9fc8",
+        "getMovie": "a60cc4fc9dce3174",
+        "getReleaseCalendar": "3add70c5e8bb7e73"
       }
     },
     "providers.crutchfield": {
@@ -83335,6 +83392,23 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "getStoreRewards": "5c32eb3a925f9deb"
+      }
+    },
+    "providers.evri": {
+      "defs": {},
+      "functions": {
+        "trackParcel": [
+          {
+            "name": "trackingNumber",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "trackParcel": "2508fad7f9413ac4"
       }
     },
     "providers.executivehomecare": {
@@ -176820,6 +176894,234 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "search": "0f89a6f34932c125"
+      }
+    },
+    "providers.ovhcloud": {
+      "defs": {
+        "OvhcloudAbuseReportArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "category",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "phishing"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "malware"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "copyright"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "csam"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "violentOrShocking"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "otherIllegal"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "spam"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "intrusion"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "networkAttack"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "other"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "urls",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "ip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "description",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "legalBasis",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "logs",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "emailHeaders",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "emailBody",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "rightsHolder",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "originalUrl",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "reporterName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "reporterEmail",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "confirmed",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "OvhcloudHostingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "address",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "OvhcloudReportCodeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "confirmationCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "checkHosting": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "OvhcloudHostingArgs"
+            },
+            "optional": false
+          }
+        ],
+        "submitAbuseReport": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "OvhcloudAbuseReportArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getAbuseReport": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "OvhcloudReportCodeArgs"
+            },
+            "optional": false
+          }
+        ],
+        "confirmAbuseReport": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "OvhcloudReportCodeArgs"
+            },
+            "optional": false
+          }
+        ],
+        "cancelAbuseReport": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "OvhcloudReportCodeArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "checkHosting": "b16fca3ea7a0dfcf",
+        "submitAbuseReport": "3daf6a5916797c96",
+        "getAbuseReport": "aa53ddd1917707cd",
+        "confirmAbuseReport": "ebf3ee0b155d24f0",
+        "cancelAbuseReport": "ebf3ee0b155d24f0"
       }
     },
     "providers.pacificabeauty": {
