@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,886 sites, generated 2026-12-22.
+# Every website Bowmark covers: 172,887 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -55924,7 +55924,7 @@ bestbuy.ca	Best Buy Canada	2
 bestbuy.com	Best Buy	8
 bestbuylighting.com.au	Best Buy Lighting	24
 bestbuys2u.myshopify.com	Best Buys 2u	10
-bestbuysoccer.com	Best Buy Soccer	24
+bestbuysoccer.com	Best Buy Soccer	9
 bestbytcs.com	Best by TCS	6
 bestcandlecollections.ca	Best Candle Collections	6
 bestcanvaswallart.com	Best Canvas Wall Art	6
@@ -56135,7 +56135,7 @@ betty-boyns-designs-uk.myshopify.com	Betty Boyns Designs UK	10
 betty-hunley-designs.myshopify.com	Betty Hunley Designs	10
 betty-mckenzie.myshopify.com	Betty Mckenzie	10
 bettyicecrystaltack.myshopify.com	Betty Ice Crystal Tack	10
-bettys.co.uk	bettys.co.uk	11
+bettys.co.uk	bettys.co.uk	9
 bettystoybox.com	BTB Shop	22
 between-two-homes-llc.myshopify.com	Between Two Homes	10
 betweenedens.myshopify.com	BetweenEdens	10
@@ -61646,7 +61646,6 @@ cabotcheese.coop	cabotcheese.coop	16
 cabotcreamery.com	Cabot Creamery	24
 cabourn.myshopify.com	Nigel Cabourn	10
 cabpolidiagnostico.it	Cabpolidiagnostico	4
-cabralmotor.com.br	cabralmotor.com.br	5
 cabraloutdoors.com	cabraloutdoors.com	16
 cabrinigreensuperfoods.myshopify.com	CabriniGreenSuperFoods	10
 cac82a.myshopify.com	California Great	10
@@ -76710,7 +76709,7 @@ eatwrapalot.myshopify.com	Wrap-A-Lot	10
 eatyourworld.com	Eatyourworld	4
 eau-ditalie.myshopify.com	Eau d'Italie	10
 eaudeleon.com.br	eaudeleon.com.br	8
-eaulie.com	eaulie.com	1
+eaulie.com	eaulie.com	21
 eauniforms.com	Explore Academy Uniforms	6
 eauto.co.in	Eauto	22
 eaux-thermales-balaruc.com	Eaux-thermales-balaruc	4
@@ -85056,7 +85055,7 @@ framar.com	Framar	22
 framaspace.com	FRAMA SPACE	8
 frame-of-mind-mt.myshopify.com	frame of mind mt	10
 frame-store.com	FRAME	8
-framebridge.com	Framebridge	28
+framebridge.com	Framebridge	19
 framedbykenneth.myshopify.com	Framed by Kenneth	10
 framedfavorites.com	Framed Favorites	6
 frameemporium.co.uk	Frame Emporium	6
@@ -91449,7 +91448,7 @@ hackettpublishing.com	hackettpublishing.com	9
 hackneywildbook.myshopify.com	e5bakehouse	10
 hacknite.myshopify.com	Hacknite	10
 hacksslackshealthcare.com	Hacks And Slacks Healthcare	6
-hacku.com	hacku.com	10
+hacku.com	hacku.com	4
 hacoupian.net	hacoupian.net	6
 hadakamugi.myshopify.com	讃岐はだか麦本舗	10
 hadasity.myshopify.com	HADASITY	10
@@ -110203,7 +110202,7 @@ lonefox.com	lonefox.com	16
 lonelec.com	Lonelec	6
 lonelyghost.co	LONELY GHOST	24
 lonelygoat.com.au	Lonely Goat Apparel Australia	6
-lonelykidsclub.com	Lonely Kids Club	9
+lonelykidsclub.com	Lonely Kids Club	22
 lonelyplanet.com	Lonely Planet	1
 lonelyspeck.com	Lonelyspeck	4
 lonepinebrewery.myshopify.com	Lone Pine Brewery	10
@@ -112811,7 +112810,7 @@ mamafoxbooks.com	Mamafox Books	6
 mamageraldines.myshopify.com	Mama Geraldine's	10
 mamagreenllc.myshopify.com	MAMAGREEN	10
 mamakana.com	mamakana.com	14
-mamakana.es	Mama Kana	22
+mamakana.es	Mama Kana	9
 mamakana.pt	mamakana.pt	14
 mamaluwood.com	Mamalu Wood	6
 mamaminnies.pk	MamaMinnies	22
@@ -113051,6 +113050,7 @@ mannsupply.com	Mann Supply	22
 manny-awards.myshopify.com	Manny Awards	10
 mannys.com.au	mannys.com.au	14
 mano.co.il	mano.co.il	10
+manoakcija.lt	manoakcija.lt	3
 manoequestrianservices.com	manoequestrianservices	6
 manoforjada.com	Mano Forjada Joyería	22
 manogyajewels.com	Manogya Jewels	6
@@ -121766,6 +121766,7 @@ ndhobbies.com	ND Hobbies	6
 ndi.com	Ndi	4
 ndiyku-t1.myshopify.com	Dave's Diesel Repair	10
 ndlprohealth.com	NDL Pro-Health	10
+ndmu.edu.ph	ndmu.edu.ph	10
 ndna.org.uk	NDNA	6
 ndnailsupply.com	ND Nails Supply	22
 ndnapps.myshopify.com	ndnapps	10
@@ -124641,7 +124642,7 @@ oasiscloud.co.uk	oasiscloud.co.uk	10
 oasisfacebar.myshopify.com	Oasis Face Bar	10
 oasishealth.app	oasishealth.app	12
 oasismade.com	Oasismade	6
-oasisoflife.de	Oasis of Life	22
+oasisoflife.de	Oasis of Life	9
 oasissavvy.com	Oasis Savvy	6
 oasiswellnesshub.myshopify.com	Oasis Wellness	10
 oastechnologies.com	Oastechnologies	4
@@ -156587,7 +156588,7 @@ thecheekyboo.myshopify.com	The Cheeky Boo	10
 thecheerybabystore.com	thecheerybabystore	6
 thecheeseworks.co.uk	Cheeseworks	6
 thechefsgarden.co.uk	Thechefsgarden	4
-thechefstore.com	TheChefStore.Com	22
+thechefstore.com	TheChefStore.Com	9
 thechelsealaboratory.com	Thechelsealaboratory	4
 thechemicalhut.com	The Chemical Hut	6
 thechemist247.com	The Chemist247	6
@@ -160627,7 +160628,7 @@ toysall.com	Toysall	24
 toysandbeyond.co.za	Toys & Beyond	6
 toysarenaa.online	Toys Arena	22
 toysassemble.com	toysassemble.com	14
-toysetfox.com	toysetfox.com	1
+toysetfox.com	toysetfox.com	21
 toysez.com	TOYSEZ	22
 toysforlittleminds.com	Toysforlittleminds	4
 toysfortotsbox.com	Toys for Tots Virtual Toy Box	6
@@ -165074,7 +165075,7 @@ verbisti.sk	Verbisti	4
 verbproducts.com	Verb Products	24
 verbrecherverlag.de	Verbrecherverlag	4
 verburgkaas.nl	Verburgkaas	4
-vercel.com	Vercel Docs	2
+vercel.com	Vercel Docs	6
 verdantdesign.co.nz	Verdant Living	6
 verdantskin.myshopify.com	Verdant Skin by Eden	10
 verdasai.myshopify.com	Verdas AI Academy	10
