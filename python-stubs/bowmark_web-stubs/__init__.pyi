@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 63690ac43f6fd908dd6bf078433957aded1f925fae7ba13d21e55115c6198f94
-# 104 capabilities, 1241 providers, 7776 typed functions, 20 refused.
+# Manifest version: ed0a36d156e11ec72c205f9aea7fc624f23c221b3cacdf2891da30f96582a30d
+# 104 capabilities, 1242 providers, 7779 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -30966,6 +30966,76 @@ class Prv_data_cms_data_cmsRowsResult_Out(TypedDict):
     rows: list[Mapping[str, Any]]
     totalMatching: float | None
     columns: list[str]
+
+class Prv_data_ct_gov_SearchDatasetsArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_data_ct_gov_data_ct_govSearchResult_Out(TypedDict):
+    total: float | None
+    datasets: list[Prv_data_ct_gov_data_ct_govDataset_Out]
+    coverage: Prv_data_ct_gov_ListCoverage_Out
+
+class Prv_data_ct_gov_data_ct_govDataset_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    category: str | None
+    attribution: str | None
+    updatedAt: str | None
+    dataUpdatedAt: str | None
+    columnNames: list[str]
+    url: str
+
+class Prv_data_ct_gov_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_data_ct_gov_GetDatasetArgs_In(TypedDict):
+    datasetId: str
+
+class Prv_data_ct_gov_data_ct_govDatasetDetail_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    category: str | None
+    license: str | None
+    attribution: str | None
+    tags: list[str]
+    createdAt: str | None
+    dataUpdatedAt: str | None
+    columns: list[Prv_data_ct_gov_data_ct_govColumn_Out]
+    url: str
+
+class Prv_data_ct_gov_data_ct_govColumn_Out(TypedDict):
+    fieldName: str
+    label: str | None
+    type: str | None
+    description: str | None
+
+class Prv_data_ct_gov_QueryDatasetArgs_In(TypedDict):
+    datasetId: str
+    select: NotRequired[str]
+    where: NotRequired[str]
+    group: NotRequired[str]
+    q: NotRequired[str]
+    order: NotRequired[str]
+    filters: NotRequired[Mapping[str, str | float]]
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_data_ct_gov_data_ct_govQueryResult_Out(TypedDict):
+    datasetId: str
+    rows: list[Mapping[str, Any]]
+    soql: Mapping[str, str]
+    coverage: Prv_data_ct_gov_ListCoverage_Out
 
 class Prv_data_medicaid_SearchDatasetsArgs_In(TypedDict):
     query: str
@@ -139408,6 +139478,31 @@ class Prv_data_cms(Protocol):
         exact column values or a keyword, with the total number of matching rows.
         """
 
+class Prv_data_ct_gov(Protocol):
+    """Search Connecticut's open-data portal, inspect a dataset's columns, and query public
+    business-registration and licensing rows with SoQL.
+    """
+
+    async def searchDatasets(self, args: str | Prv_data_ct_gov_SearchDatasetsArgs_In, /) -> Prv_data_ct_gov_data_ct_govSearchResult_Out:
+        """Start here: searchDatasets({ query: "business registrations" }) searches the Connecticut
+        open-data portal (data.ct.gov) catalog by keyword (also "business registrations",
+        "liquor licenses", "tax"); returns each dataset's id (for getDataset and queryDataset),
+        name, description, category, column names and last-update dates, plus the total match
+        count.
+        """
+
+    async def getDataset(self, args: str | Prv_data_ct_gov_GetDatasetArgs_In, /) -> Prv_data_ct_gov_data_ct_govDatasetDetail_Out:
+        """Read one data.ct.gov dataset's metadata by id (or its dataset URL): name, description,
+        category, license, tags, update dates, and every column's SoQL field name, type and
+        description.
+        """
+
+    async def queryDataset(self, args: Prv_data_ct_gov_QueryDatasetArgs_In, /) -> Prv_data_ct_gov_data_ct_govQueryResult_Out:
+        """Read rows from one data.ct.gov dataset by id with SoQL: $select, $where, $group, $order,
+        $q full-text, limit/offset, or exact-match filters; the same data as
+        /resource/<id>.json, parsed into rows.
+        """
+
 class Prv_data_medicaid(Protocol):
     """Search the Medicaid open-data catalog (drug rebate and pricing files, state enrollment,
     quality measures) and read filtered rows from one dataset.
@@ -184162,6 +184257,7 @@ class BowmarkProviders(Protocol):
     dat: Prv_dat
     data_cityofchicago: Prv_data_cityofchicago
     data_cms: Prv_data_cms
+    data_ct_gov: Prv_data_ct_gov
     data_medicaid: Prv_data_medicaid
     data_ny_gov: Prv_data_ny_gov
     data_pa_gov: Prv_data_pa_gov

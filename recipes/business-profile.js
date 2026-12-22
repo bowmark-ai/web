@@ -11,7 +11,7 @@
 //   domain    string?    its website, e.g. "hubspot.com"
 //   address   string?    its street address (works with no website)
 //   town      string?    where it is, picks the right LinkedIn page
-//   include   string[]?  blocks to turn on: "socials", "people", "tech", "news", "reviews", "ads". Default none.
+//   include   string[]?  blocks to turn on: "socials", "people", "tech", "news", "reviews", "ads", "hiring". Default none.
 //   people    object?    { max, roles }: how many people to return (1-10, default 10) and which
 //                        roles to keep: "decides" (owner, founder, C-level, president) or
 //                        "owns-work" (director, head, manager, lead). Default both.
@@ -25,9 +25,9 @@
 //   { "domain": "hubspot.com", "include": ["socials", "people"] }
 
 const text = (v) => (typeof v === "string" ? v.trim() : "");
-const BLOCKS = ["socials", "people", "tech", "news", "reviews", "ads"];
+const BLOCKS = ["socials", "people", "tech", "news", "reviews", "ads", "hiring"];
 const PLANNED = [
-  "hiring", "locations", "filings", "pricing", "reach", "videos",
+  "locations", "filings", "pricing", "reach", "videos",
 ];
 const include = Array.isArray(input.include) ? input.include.map((b) => text(b).toLowerCase()).filter(Boolean) : [];
 const paid = text(input.sources?.paid) || "off";
@@ -49,7 +49,7 @@ const rowsIn = Array.isArray(input.rows) ? input.rows : null;
 if (rowsIn && rowsIn.length > 25) throw new Error("input.rows holds at most 25 rows");
 
 // Rough vendor cost per block, USD (measured page reads dominate); `spent` adds what ran.
-const COST = { identity: 0.0002, socials: 0, people: 0.01, tech: 0, news: 0, reviews: 0.001, ads: 0.001 };
+const COST = { identity: 0.0002, socials: 0, people: 0.01, tech: 0, news: 0, reviews: 0.001, ads: 0.001, hiring: 0 };
 
 // reviews block: star rating and review count off each review site that lists the business
 // (the business-reviews recipe reads complaint themes too; this block keeps the headline).
@@ -252,6 +252,86 @@ async function readAds(name, domain) {
   };
 }
 
+// hiring block: the same reading as the business-hiring recipe, summarised to the fields a
+// profile needs. The company's own careers board first; a job-board search under the exact
+// name when the board cannot be read (`sampled: true`).
+const ENGINEERING =
+  /\b(engineer(ing)?|developer|software|swe|sre|devops|data scientist|machine learning|ml|programmer|infrastructure|backend|back[- ]end|frontend|front[- ]end|full[- ]?stack|ios|android)\b/i;
+const normName = (s) =>
+  text(s)
+    .normalize("NFKD")
+    .replace(/\p{M}+/gu, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .replace(/(^| )(inc|llc|ltd|corp|co|the)(?= |$)/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+async function readHiring(name, domain) {
+  const warnings = [];
+  let source = null;
+  let total = null;
+  let rows = [];
+  let sampled = false;
+  try {
+    const board = await bowmark.job_search.atCompany({
+      ...(domain ? { url: domain } : {}),
+      ...(name ? { company: name } : {}),
+    });
+    source = { kind: "careers-site", ats: board.ats ?? null, boardUrl: board.boardUrl ?? null };
+    rows = Array.isArray(board?.jobs) ? board.jobs : [];
+    total = Number.isFinite(board?.total) ? board.total : rows.length;
+    if (Array.isArray(board?.warnings)) warnings.push(...board.warnings);
+    if (board.detectedBy === "name" && !domain) {
+      warnings.unshift(`The careers board was matched by the name "${name}" alone; pass domain to be sure.`);
+    }
+  } catch (err) {
+    const why = String(err?.message ?? err).split(". ")[0];
+    if (!name) {
+      warnings.push(`Could not read a careers board for ${domain}: ${why}.`);
+    } else {
+      warnings.push(`Could not read ${name}'s own careers board (${why}); counted job-board postings instead.`);
+      try {
+        const found = await bowmark.job_search.search({ query: name });
+        const want = normName(name);
+        if (!want) throw new Error(`"${name}" has no letters to match a company name against`);
+        rows = (Array.isArray(found?.jobs) ? found.jobs : []).filter((j) => normName(j.company) === want);
+        source = { kind: "job-board", ats: null, boardUrl: null };
+        total = rows.length;
+        sampled = true;
+        if (Array.isArray(found?.warnings)) warnings.push(...found.warnings);
+      } catch (err2) {
+        warnings.push(`The job-board search failed too: ${String(err2?.message ?? err2).split(". ")[0]}.`);
+      }
+    }
+  }
+  const teams = new Map();
+  for (const j of rows) {
+    const t = text(j.department).replace(/^\d+\s+/, "");
+    if (t) teams.set(t, (teams.get(t) ?? 0) + 1);
+  }
+  const eng = rows.filter((j) => ENGINEERING.test(`${j.title ?? ""} ${j.department ?? ""}`));
+  const dated = rows
+    .map((j) => Date.parse(j.postedAt ?? ""))
+    .filter((t) => !Number.isNaN(t))
+    .sort((a, b) => b - a);
+  const paid = rows.filter((j) => Number.isFinite(j.salaryMin) || Number.isFinite(j.salaryMax));
+  return {
+    warnings,
+    value: source
+      ? {
+          hiring: total > 0,
+          openJobs: total,
+          sampled,
+          source,
+          topTeams: [...teams].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, jobs]) => ({ name: n, jobs })),
+          engineeringJobs: eng.length,
+          jobsWithPay: paid.length,
+          newestPostAt: dated[0] != null ? new Date(dated[0]).toISOString() : null,
+        }
+      : null,
+  };
+}
+
 async function profile(row, known) {
   const company = text(row.company);
   const domain = text(row.domain);
@@ -445,6 +525,36 @@ async function profile(row, known) {
         }
         out.ads = got.value;
         if (!got.value.platforms.length) missing.push("ads");
+        blocksRun.push(block);
+      } catch (e) {
+        skippedBlocks.push({ block, reason: String(e?.message ?? e).slice(0, 160) });
+      }
+      continue;
+    }
+    if (block === "hiring") {
+      const domainForBlock = basics.domain ?? (domain || null);
+      // The page-title name a resolve can return ("Financial Infrastructure to Grow Your Revenue")
+      // finds no board: prefer the name the caller gave, then the domain's own label
+      // ("stripe.com" -> "stripe"), then a short resolved name.
+      const label = domainForBlock ? domainForBlock.replace(/^www\./, "").split(".")[0] : "";
+      const nameForBlock = company || label || (basics.name && basics.name.length <= 40 ? basics.name : "");
+      if (!domainForBlock && !nameForBlock) {
+        skippedBlocks.push({ block, reason: "no business name or website to find a careers board by" });
+        continue;
+      }
+      const t0 = Date.now();
+      try {
+        const got = await readHiring(nameForBlock, domainForBlock);
+        for (const w of got.warnings) warnings.push(w);
+        trace.push({ key: `hiring|${(domainForBlock || nameForBlock).toLowerCase()}`, cached: false, ms: Date.now() - t0 });
+        if (!got.value) {
+          missing.push("hiring");
+          skippedBlocks.push({ block, reason: "no job listing could be read" });
+          continue;
+        }
+        out.hiring = got.value;
+        if (!got.value.jobsWithPay) missing.push("hiring.pay");
+        if (!got.value.newestPostAt) missing.push("hiring.newestPostAt");
         blocksRun.push(block);
       } catch (e) {
         skippedBlocks.push({ block, reason: String(e?.message ?? e).slice(0, 160) });

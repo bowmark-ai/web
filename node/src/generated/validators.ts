@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 63690ac43f6fd908dd6bf078433957aded1f925fae7ba13d21e55115c6198f94
-// 7776 checked, 20 unchecked.
+// Manifest version: ed0a36d156e11ec72c205f9aea7fc624f23c221b3cacdf2891da30f96582a30d
+// 7779 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "63690ac43f6fd908dd6bf078433957aded1f925fae7ba13d21e55115c6198f94",
+  "version": "ed0a36d156e11ec72c205f9aea7fc624f23c221b3cacdf2891da30f96582a30d",
   "units": {
     "address_validation": {
       "defs": {
@@ -64575,6 +64575,194 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "searchDatasets": "e5bbfe414b2085b6",
         "getRows": "9c13813fba803b19"
+      }
+    },
+    "providers.data_ct_gov": {
+      "defs": {
+        "GetDatasetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "datasetId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "QueryDatasetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "datasetId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "select",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "where",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "group",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "q",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "order",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "filters",
+              "schema": {
+                "k": "record",
+                "value": {
+                  "k": "union",
+                  "of": [
+                    {
+                      "k": "string"
+                    },
+                    {
+                      "k": "number"
+                    }
+                  ]
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchDatasetsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchDatasets": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "SearchDatasetsArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getDataset": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "GetDatasetArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "queryDataset": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "QueryDatasetArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchDatasets": "ce60565b46e766a9",
+        "getDataset": "d43a7d82aafe55dd",
+        "queryDataset": "295ecf80251a487e"
       }
     },
     "providers.data_medicaid": {

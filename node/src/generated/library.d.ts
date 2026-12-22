@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 63690ac43f6fd908dd6bf078433957aded1f925fae7ba13d21e55115c6198f94
-// 104 capabilities, 1241 providers, 7804 typed functions, 20 refused.
+// Manifest version: ed0a36d156e11ec72c205f9aea7fc624f23c221b3cacdf2891da30f96582a30d
+// 104 capabilities, 1242 providers, 7807 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,849 sites under bowmark.sites, 471,915 functions, sharing 6,809 interface(s).
 //
@@ -47925,6 +47925,116 @@ interface GetRowsArgs {
      * column values or a keyword, with the total number of matching rows.
      */
     getRows(args: GetRowsArgs): Promise<data_cmsRowsResult>;
+  }
+}
+
+declare namespace BowmarkProvider_data_ct_gov {
+  // ── Connecticut open data portal (data.ct.gov) — the unit's own declarations, verbatim ──
+interface data_ct_govDataset {
+  id: string; // the id getDataset and queryDataset take
+  name: string;
+  description: string | null;
+  category: string | null;
+  attribution: string | null;
+  updatedAt: string | null;
+  dataUpdatedAt: string | null;
+  columnNames: string[]; // SoQL field names of the table's columns
+  url: string;
+}
+
+interface data_ct_govSearchResult {
+  total: number | null;
+  datasets: data_ct_govDataset[];
+  coverage: ListCoverage; // how much of the catalog's matches this page is; pass `coverage.nextCursor` back as `after` for the next page (null at the end)
+}
+
+interface data_ct_govColumn {
+  fieldName: string; // the name SoQL $select/$where/$order take
+  label: string | null;
+  type: string | null;
+  description: string | null;
+}
+
+interface data_ct_govDatasetDetail {
+  id: string;
+  name: string;
+  description: string | null;
+  category: string | null;
+  license: string | null;
+  attribution: string | null;
+  tags: string[];
+  createdAt: string | null;
+  dataUpdatedAt: string | null;
+  columns: data_ct_govColumn[];
+  url: string;
+}
+
+interface data_ct_govQueryResult {
+  datasetId: string;
+  rows: Record<string, unknown>[]; // keys are column fieldNames (or $select aliases); every value is a string
+  soql: Record<string, string>; // the SoQL clauses that ran
+  coverage: ListCoverage; // whether the query has more rows past `limit`: `limit` with `nextCursor` (pass it back as `after`, keep the same `order`) or `complete` with none. The table states no total, so `available` is null
+}
+
+interface SearchDatasetsArgs {
+  query: string; // words to search for, e.g. "business registrations"
+  limit?: number; // default 10, max 50
+  offset?: number;
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged (wins over `offset`)
+}
+
+interface GetDatasetArgs {
+  datasetId: string; // four-by-four id like "n7gp-d28j", or a dataset URL
+}
+
+interface QueryDatasetArgs {
+  datasetId: string; // four-by-four id like "n7gp-d28j", or a dataset URL
+  select?: string; // SoQL $select, e.g. "results, count(*) as n"
+  where?: string; // SoQL $where, e.g. "results = 'Fail'"
+  group?: string; // SoQL $group
+  q?: string; // SoQL $q, full-text search across the rows
+  order?: string; // SoQL $order, e.g. "initial_dos_filing_date DESC"
+  filters?: Record<string, string | number>; // exact-match filters on column fieldNames, e.g. { zip: "60614" }
+  limit?: number; // default 25, max 5000
+  offset?: number;
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged (wins over `offset`)
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * Search Connecticut's open-data portal, inspect a dataset's columns, and query public
+   * business-registration and licensing rows with SoQL.
+   */
+  interface Unit {
+    /**
+     * Start here: searchDatasets({ query: "business registrations" }) searches the Connecticut
+     * open-data portal (data.ct.gov) catalog by keyword (also "business registrations", "liquor
+     * licenses", "tax"); returns each dataset's id (for getDataset and queryDataset), name,
+     * description, category, column names and last-update dates, plus the total match count.
+     */
+    searchDatasets(args: string | SearchDatasetsArgs): Promise<data_ct_govSearchResult>;
+
+    /**
+     * Read one data.ct.gov dataset's metadata by id (or its dataset URL): name, description,
+     * category, license, tags, update dates, and every column's SoQL field name, type and
+     * description.
+     */
+    getDataset(args: string | GetDatasetArgs): Promise<data_ct_govDatasetDetail>;
+
+    /**
+     * Read rows from one data.ct.gov dataset by id with SoQL: $select, $where, $group, $order, $q
+     * full-text, limit/offset, or exact-match filters; the same data as /resource/<id>.json,
+     * parsed into rows.
+     */
+    queryDataset(args: QueryDatasetArgs): Promise<data_ct_govQueryResult>;
   }
 }
 
@@ -1191883,6 +1191993,7 @@ interface BowmarkProviders {
   dat: BowmarkProvider_dat.Unit;
   data_cityofchicago: BowmarkProvider_data_cityofchicago.Unit;
   data_cms: BowmarkProvider_data_cms.Unit;
+  data_ct_gov: BowmarkProvider_data_ct_gov.Unit;
   data_medicaid: BowmarkProvider_data_medicaid.Unit;
   data_ny_gov: BowmarkProvider_data_ny_gov.Unit;
   data_pa_gov: BowmarkProvider_data_pa_gov.Unit;

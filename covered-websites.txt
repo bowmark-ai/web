@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,870 sites, generated 2026-12-22.
+# Every website Bowmark covers: 172,875 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -60470,6 +60470,7 @@ bucco.com.ar	bucco.com.ar	8
 buceplant.com	Buce Plant	8
 buchan.store	Buchan	22
 buche-energie.myshopify.com	Bûche Énergie	10
+buchhandlung-otz.ch	buchhandlung-otz.ch	10
 buchmaedchen.de	Buchmaedchen.de	22
 buchmann.ch	buchmann.ch	4
 buchner.de	Buchner	4
@@ -60975,6 +60976,7 @@ bushnellgolf.com	bushnellgolf.com	16
 bushorganics.myshopify.com	bush organics	10
 bushrangerindia.com	BUSHRANGER 4X4 GEAR INDIA	6
 bushtukah.com	Bushtukah	24
+bushwear.co.uk	bushwear.co.uk	14
 bushwickprintlab.myshopify.com	bushwick print lab	10
 business-card-design.myshopify.com	Business Card Design	10
 business-ed.com	Business Education with Denise Leigh	6
@@ -69962,6 +69964,7 @@ cstvgf-q1.myshopify.com	Juba	10
 cstyle.co.il	CSTYLE	22
 csvape.com	CSVAPE.COM	10
 ct-roadside-assistance.myshopify.com	Canadian Tire Roadside	10
+ct.gov	Connecticut open data portal (data.ct.gov)	3
 ct0iuv-0h.myshopify.com	by-youngla	10
 ct2designs.myshopify.com	CT2Designs	10
 ct2learn.myshopify.com	Curriculum Technology | CT2Learn	10
@@ -87367,7 +87370,7 @@ generation-mindful.myshopify.com	Generation Mindful	10
 generation.com.pk	GENERATION	22
 generational-wealth-team.myshopify.com	Generational Wealth Team	10
 generationcool.myshopify.com	generationcool	10
-generationecostore.com	generationecostore.com	14
+generationecostore.com	generationecostore.com	1
 generationenvironment.myshopify.com	The Gen E Store	10
 generationlab.org	generationlab.org	10
 generations-medical-aesthetics.myshopify.com	Generations Medical Aesthetics	10
@@ -99765,7 +99768,6 @@ jackspaniaracing.shop	jackspaniaracing.shop	14
 jackssurfboards.com	jackssurfboards.com	16
 jackweirandsons.com	Jack Weir & Sons	22
 jackyfitness.myshopify.com	bys-user-store-561656	10
-jackysbrandshop.com	jackysbrandshop.com	17
 jackyselectronics.com	jackyselectronics.com	20
 jackystoremain.myshopify.com	jackystoremain	8
 jacleen.com	Jacleen	4
@@ -105006,7 +105008,6 @@ kokskaste.myshopify.com	Koks kaste	10
 kokujouji.myshopify.com	国上寺インターネット寺務所	10
 kokulisworld.com	Kokulis World	6
 kokumori-taiwan.myshopify.com	kokumori-taiwan	10
-kolaboro.com	kolaboro.com	27
 kolagrove.myshopify.com	Kola Grove	10
 kolakube.co.uk	Kola Kube Studio	6
 kolarivision.com	Kolarivision	4
@@ -112249,6 +112250,7 @@ magik-infinitescroller.myshopify.com	magik-infinitescroller	10
 magiks.org	Magiks	6
 magiksquareproductions.com	Magik Square Productions	6
 magikstar.com	MagikStar	6
+magimix.com	magimix.com	14
 magis-women.myshopify.com	Magis Women	10
 magistra.lt	Magistra.lt	6
 magjewellery.gr	Mag Jewellery	6
@@ -112591,7 +112593,7 @@ make-real-estate-real.myshopify.com	Make Real Estate Real	10
 make-up-artist-magazine.myshopify.com	Make-Up Artist Magazine	10
 make-up-pro.myshopify.com	Make Up Pro	10
 make.do	Makedo	8
-make.fun	make.fun	25
+make.fun	make.fun	87
 makealifestore.myshopify.com	MakeALifestore	10
 makeanddocrew.myshopify.com	MakeAndDoCrew	10
 makear-nails.ie	Makear-nails	4
@@ -132769,7 +132771,7 @@ preorder-panda.myshopify.com	Preorder Panda	8
 preorderly.myshopify.com	Preorderly Store	10
 preorders-fwooshstore.myshopify.com	preorders-fwooshstore	10
 preordertestessentials.myshopify.com	Essential Preorder & Presale	8
-preownedweddingdresses.com	Nearly Newlywed	22
+preownedweddingdresses.com	Nearly Newlywed	8
 preparemagazine.myshopify.com	PREPARE Magazine	10
 prepexpert.com	Prepexpert	4
 preplife.dk	Preplife.dk	10
@@ -145970,7 +145972,7 @@ simplysuave.co.nz	Mens Rings, Wedding Rings and Bands by Simply Suave Wellington
 simplysupplements.co.uk	Simply Supplements	22
 simplyswim.com	Simply Swim UK	24
 simplytale.myshopify.com	Simply Tale	10
-simplytek.lk	SimplyTek	9
+simplytek.lk	SimplyTek	24
 simplythebrain.com	Simply the Brain	6
 simplytiffs.com	Simply Tiff's	6
 simplytrees.com	Simply Trees	22
@@ -147862,6 +147864,7 @@ solar-europe.co.za	Solar Europe Importers	6
 solar-guitars.com	Solar-guitars	4
 solar-handel.de	Solar-Handel.de	10
 solar-n-sat.myshopify.com	Solar N Sat Pty Ltd	10
+solar-stack.com	solar-stack.com	16
 solar-wilds.myshopify.com	Solar Wilds	10
 solar-xoxo.myshopify.com	SolarXoxo Sunglasses	10
 solar.com.bd	Solar	4
@@ -150284,6 +150287,7 @@ sterling-jewellers-malta.myshopify.com	Sterling Holdings	10
 sterlingforever.com	Sterling Forever	22
 sterlinghome.co.uk	Sterling Home	8
 sterlinglighting.myshopify.com	Sterling Lighting	10
+sterlingmachinery.com	sterlingmachinery.com	9
 sterlingmedicalcenter.org	SterlingMedicalCenter.org	6
 sterlingstudio.net	Sterling Studio	6
 sterlingvolleyball.com	Sterling Volleyball	6
@@ -169029,6 +169033,7 @@ wildmart.md	wildmart.md	6
 wildmeat.co.uk	Wild Meat Company	22
 wildmelons.com	Wild Melons	6
 wildnaturals.com	Wild Naturals	22
+wildnightx.com	wildnightx.com	14
 wildnutrition.com	Wild Nutrition® Ltd	22
 wildoakboutique.com	Wild Oak Boutique	9
 wildone.com	Wild One	24
@@ -172051,7 +172056,7 @@ zapateria-guadalajara.myshopify.com	Zapateria Guadalajara	10
 zapateriafebo.com	zapateriafebo.com	16
 zapateriaguadalajara.com	zapateriaguadalajara.com	16
 zapatillaspuro.com.ar	zapatillaspuro.com.ar	8
-zapatla.pk	Zapatla	9
+zapatla.pk	Zapatla	22
 zapatos-obi-2.myshopify.com	Zapatos Obi | Obi Shoes	10
 zapatoscomodos.com.ar	Zapatoscomodos	4
 zapatosdebaileflamenco.com	Zapatos de Baile Roberto Garrudo	22

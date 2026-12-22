@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 172,870 sites, generated 2026-12-22.
+# Every website Bowmark covers and the functions it has: 172,875 sites, generated 2026-12-22.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -2965,7 +2965,6 @@
 = 825fc7f2 getMpGTMCode#9ba0b4ff getMpGTMCodeHome#36bfe66c getMpGTMHead#599bdbd9 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#9f8d7eeb resolveUrl#2ae161e6 searchProducts#5ac04471
 = 827214e2 get_locations#ed8b12ab get_my_listings_analytics#99a82ecf get_user_profile#99a82ecf list_boards#5ed0c5f5 list_favorites#78a9514c list_my_listings#4469ba43 preview_new_listing#19f355ed publish_listing#4f891f49 refresh_session#99a82ecf search_properties_map#966e0f4d send_message_on_behalf#cb84158c update_user_profile#357f1c57
 = 8296381b get_content#2b48519c get_destination_info#2b48519c get_event#2b48519c get_meeting_venue#2b48519c get_place#2b48519c search_content#ada363ab search_destination_info#584ebd1c search_events#27b364a5 search_meeting_venues#e85a47e6 search_places#3855cee0
-= 829fe311 findSeoParams#aaf3a457 getMegaMenuById#a73056d5 getPage#2281b221 getPrimaryMegaMenu#36bfe66c getProduct#1f2df331 getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmbrandlist#36a4c14e listAmbrandslider#3d4dc30e listCategories#5966bae8 listCategoryProducts#f692c99c listMdCgr#5966bae8 listPickupLocations#c8bb71b4 read#508baf1f resolveUrl#74380b37 search#5e152c22 searchProducts#257d7027
 = 82d43b01 comptes_annuels#5f6e16c9 credits_restants#daea6ffc fiche_entreprise#d2fbd071 rechercher_annonces_bodacc#98def612 rechercher_dirigeants#31b3d210 rechercher_documents#5434f8bc rechercher_entreprises#1abbe9f5 statuts_entreprise#55c8facd suggerer_entreprises#2a5cd2dc telecharger_document#ba14df6e
 = 82d52eb6 cancelReservation checkAvailability checkPromoCode findProperty getPolicies getProperty getReservation getRoomRates initiateBooking listExtras listRoomTypes sendEnquiry
 = 82de0aaf search_flights#bed243a4 search_holidays#193e7fb2
@@ -5206,7 +5205,6 @@
 = e2b6392b ask_business#38a6348b buildCultureFlyCheckoutLink cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#478dd105 create_cart#7859511f create_checkout#28d62b5e getCultureFlyBoxOptions get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f listCultureFlyBoxes lookup_catalog#1b7541e7 search_catalog#00f04bbe update_cart#e19c1555 update_checkout#b07b0bbe
 = e2b717b6 getCommentTop#cd3140ad getDonated#36bfe66c getNode#ada8bced getTag#47380daa listChangedPosts#62013ac4 listFandomePromo#36bfe66c listInitialTags#9453a6d2 listTagAutocomplete#97920b8a listTrends#36bfe66c listWeekTopPosts#540ce66c listYearTopPosts#155d8f67 read#f713e1d6 search#d3103afc
 = e2c18d52 listAppointmentSlots searchDoctors
-= e2c369a6 compare_markets#1d03b065 compare_projects#26eeb8bc database_stats#daea6ffc dataset_delta#64060ad0 dataset_files#daea6ffc delivery_delay_risk#c0ef44d9 developer_track_record#772f60cf florida_condo#d4b16b8e get_certificate#ff35dd70 get_project#11073af1 get_project_record#ff35dd70 list_by_handover_year#7a02bf26 list_fact_changes#0c8bc0a3 market_stats#19e269d1 new_york_building#d4b16b8e nsw_strata#d4b16b8e project_evidence#ff35dd70 project_history#ff35dd70 project_quick_answer#35ef29e2 public_log#c10c4725 registry_nearby#e40623cb registry_project#ff35dd70 search_projects#e54d8da1 search_registry#d69e68ae search_text#858297ad transparency_proof#07b6afa0 verify_signature#a6a23c2a
 = e2c78964 getConfigurator listModels priceConfiguration
 = e2ca4fe0 draw_cards#237a961c list_spreads#4502be36
 = e2e95ce3 getCountry#36bfe66c getCrags#36bfe66c getEcho#09d81f9f read#1be512b9
@@ -66346,6 +66344,7 @@ bucco.com.ar	c32228dc
 buceplant.com	61e64875
 buchan.store	bbc58b40
 buche-energie.myshopify.com	a9af6443
+buchhandlung-otz.ch	da39a3ee
 buchmaedchen.de	bbc58b40
 buchmann.ch	56b3494e
 buchner.de	05a9bb9e
@@ -66851,6 +66850,7 @@ bushnellgolf.com	e6c30c75
 bushorganics.myshopify.com	a9af6443
 bushrangerindia.com	bb34c1bd
 bushtukah.com	a8234137
+bushwear.co.uk	da39a3ee
 bushwickprintlab.myshopify.com	a9af6443
 business-card-design.myshopify.com	a9af6443
 business-ed.com	bb34c1bd
@@ -75838,6 +75838,7 @@ cstvgf-q1.myshopify.com	a9af6443
 cstyle.co.il	bbc58b40
 csvape.com	a9af6443
 ct-roadside-assistance.myshopify.com	a9af6443
+ct.gov	fb449701
 ct0iuv-0h.myshopify.com	a9af6443
 ct2designs.myshopify.com	a9af6443
 ct2learn.myshopify.com	a9af6443
@@ -105641,7 +105642,6 @@ jackspaniaracing.shop	97e5c747
 jackssurfboards.com	e6c30c75
 jackweirandsons.com	bbc58b40
 jackyfitness.myshopify.com	a9af6443
-jackysbrandshop.com	829fe311
 jackyselectronics.com	5b391015
 jackystoremain.myshopify.com	61e64875
 jacleen.com	05a9bb9e
@@ -110882,7 +110882,6 @@ kokskaste.myshopify.com	a9af6443
 kokujouji.myshopify.com	a9af6443
 kokulisworld.com	bb34c1bd
 kokumori-taiwan.myshopify.com	a9af6443
-kolaboro.com	e2c369a6
 kolagrove.myshopify.com	a9af6443
 kolakube.co.uk	bb34c1bd
 kolarivision.com	05a9bb9e
@@ -118125,6 +118124,7 @@ magik-infinitescroller.myshopify.com	a9af6443
 magiks.org	bb34c1bd
 magiksquareproductions.com	bb34c1bd
 magikstar.com	bb34c1bd
+magimix.com	da39a3ee
 magis-women.myshopify.com	a9af6443
 magistra.lt	bb34c1bd
 magjewellery.gr	bb34c1bd
@@ -138645,7 +138645,7 @@ preorder-panda.myshopify.com	61e64875
 preorderly.myshopify.com	a9af6443
 preorders-fwooshstore.myshopify.com	a9af6443
 preordertestessentials.myshopify.com	61e64875
-preownedweddingdresses.com	bbc58b40
+preownedweddingdresses.com	61e64875
 preparemagazine.myshopify.com	a9af6443
 prepexpert.com	05a9bb9e
 preplife.dk	a9af6443
@@ -153738,6 +153738,7 @@ solar-europe.co.za	bb34c1bd
 solar-guitars.com	05a9bb9e
 solar-handel.de	a9af6443
 solar-n-sat.myshopify.com	a9af6443
+solar-stack.com	da39a3ee
 solar-wilds.myshopify.com	a9af6443
 solar-xoxo.myshopify.com	a9af6443
 solar.com.bd	05a9bb9e
@@ -156160,6 +156161,7 @@ sterling-jewellers-malta.myshopify.com	a9af6443
 sterlingforever.com	bbc58b40
 sterlinghome.co.uk	61e64875
 sterlinglighting.myshopify.com	a9af6443
+sterlingmachinery.com	da39a3ee
 sterlingmedicalcenter.org	bb34c1bd
 sterlingstudio.net	bb34c1bd
 sterlingvolleyball.com	bb34c1bd
@@ -174905,6 +174907,7 @@ wildmart.md	66adcfb0
 wildmeat.co.uk	bbc58b40
 wildmelons.com	bb34c1bd
 wildnaturals.com	bbc58b40
+wildnightx.com	da39a3ee
 wildnutrition.com	bbc58b40
 wildoakboutique.com	fc552df4
 wildone.com	2e2c1a57
