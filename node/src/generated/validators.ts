@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 3486c62581a8168e5d15f9256927eb706068a5a1c33a8e37ad25d0e3a51edd6c
-// 7774 checked, 20 unchecked.
+// Manifest version: 63690ac43f6fd908dd6bf078433957aded1f925fae7ba13d21e55115c6198f94
+// 7776 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "3486c62581a8168e5d15f9256927eb706068a5a1c33a8e37ad25d0e3a51edd6c",
+  "version": "63690ac43f6fd908dd6bf078433957aded1f925fae7ba13d21e55115c6198f94",
   "units": {
     "address_validation": {
       "defs": {
@@ -151281,6 +151281,7 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getEconomicCalendar": [],
         "listMovers": [],
         "listSymbolNews": [
           {
@@ -151352,23 +151353,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listSections": "48c3c59a75887137",
-        "listArticles": "37f16363eb6bc85e",
-        "getArticle": "4a01061a7b04ad58",
-        "listHeadlines": "a18c7ad40432f70d",
-        "getQuote": "674514035e42b027",
-        "listQuotes": "0ea52c04ab27d0e6",
-        "listMarketIndices": "2a9068bbc6273cc1",
-        "searchArticles": "b7e5cfb7b5db4bc2",
-        "getMarketData": "c1e2d11632efbdeb",
-        "listMovers": "81e56510845e7586",
-        "listSymbolNews": "2594c5d519d0f8a1",
-        "getStockProfile": "c95330ce1542f60f",
-        "getFinancials": "012a41fd74c9371b",
-        "getHistoricalPrices": "d8f34d2fcf49d275",
-        "getAnalystEstimates": "b3e30a5ae5a06bb1",
-        "signup": "062c55c88c0dd17d",
-        "confirmSignup": "5cd9e30e9fdaea06"
+        "listSections": "3a006a28c1a0eb5c",
+        "listArticles": "263164cf7168b3e7",
+        "getArticle": "4662791a8714ced2",
+        "listHeadlines": "86bbdd2c47cfc17a",
+        "getQuote": "fff4052ec22f2e31",
+        "listQuotes": "c3035c97b67fedcf",
+        "listMarketIndices": "dc377073cf8f842e",
+        "searchArticles": "92a8ade6bf5d970e",
+        "getMarketData": "a2e7725be673053d",
+        "getEconomicCalendar": "fed078d433403192",
+        "listMovers": "11f0250e1370f115",
+        "listSymbolNews": "02a2ff285b9e93f4",
+        "getStockProfile": "13319e6a55289da2",
+        "getFinancials": "3b4e94cc69dee5b8",
+        "getHistoricalPrices": "ad224f03c9e61ea3",
+        "getAnalystEstimates": "d0299b513c73947f",
+        "signup": "c247db46fe68ea8c",
+        "confirmSignup": "11ecb1fe523ef0d7"
       }
     },
     "providers.marks": {
@@ -224325,6 +224327,29 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "searchDocs": "4fd44f6ae7e9b84e",
         "getDocPage": "c582b282114d346c"
+      }
+    },
+    "providers.supporters_eff_org": {
+      "defs": {
+        "EffDonationFormArgs": {
+          "k": "object",
+          "props": []
+        }
+      },
+      "functions": {
+        "getDonationForm": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "EffDonationFormArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getDonationForm": "f6b119c112d8b73c"
       }
     },
     "providers.surfshark": {

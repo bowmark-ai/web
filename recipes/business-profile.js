@@ -302,7 +302,7 @@ async function profile(row, known) {
       blocksRun.push(block);
     }
     if (block === "people") {
-      const name = basics.name ?? company;
+      const name = company || basics.name;
       const li = bowmark.providers?.linkedin;
       if (!name) {
         skippedBlocks.push({ block, reason: "no business name to search by" });
@@ -453,7 +453,7 @@ async function profile(row, known) {
     }
     if (block === "tech" || block === "news") {
       const domainForBlock = basics.domain ?? (domain || null);
-      const nameForBlock = basics.name ?? company;
+      const nameForBlock = company || basics.name;
       const t0 = Date.now();
       try {
         if (block === "tech") {

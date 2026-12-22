@@ -18,6 +18,10 @@
 //   transcript "matches" | "full" | "none"   default "matches"
 //   sort      "newest" | "relevance" | "views"   default "relevance"
 //   limit     object?   { videos: number (default 20) }
+//   judge     boolean?  default false. One model call over the matched videos drops namesakes (a
+//                         different person or product sharing the name, told apart by each signal's
+//                         `context`). Costs a model call; counted in skipped.namesakes. If the
+//                         judge cannot run, every video is kept and trace says why.
 
 const SUPPORTED = ["youtube", "tiktok", "dailymotion", "twitch", "kick", "podcasts"];
 const DAY = 86400;
@@ -339,6 +343,27 @@ for (const { r, key, publishedMs } of candidates) {
     ...(commentsMode !== "none" || match.includes("comments") ? { comments, commentsLoaded: true, stoppedEarly: comments.length >= maxComments ? "cap" : null } : {}),
     ...(transcriptMode === "full" && transcript ? { transcript: transcript.map((x) => ({ start: x.startSeconds, text: x.text })) } : {}),
   });
+}
+if (input.judge === true && videos.length) {
+  try {
+    const sigById = new Map(signals.map((s) => [s.id, s]));
+    const items = videos.map((v, i) => {
+      const ids = [...new Set(v.hits.map((h) => h.signalId))];
+      return {
+        id: String(i),
+        signals: ids.map((id) => { const s = sigById.get(id); return { kind: s.kind, name: s.name, context: s.context || null }; }),
+        title: v.video.title, channel: v.video.channel?.name,
+        snippets: v.hits.slice(0, 3).map((h) => String(h.text).slice(0, 240)),
+      };
+    });
+    const res = await bowmark.llm.judge({
+      question: "Each item is a video that matched a name. Set hide=true when the video is about a DIFFERENT person, product or thing that merely shares the name with the signal (use each signal's context to tell them apart). Set hide=false when it is about the signal itself, or when the evidence is too thin to rule it out.",
+      items,
+    });
+    const drop = new Set((res.verdicts || []).filter((v) => v.hide).map((v) => Number(v.id)));
+    trace.push({ step: "llm.judge", videos: videos.length, dropped: drop.size });
+    for (let i = videos.length - 1; i >= 0; i--) if (drop.has(i)) { videos.splice(i, 1); skipped.namesakes++; }
+  } catch (e) { trace.push({ step: "llm.judge", error: String(e?.message || e).slice(0, 160) }); }
 }
 if (sort === "newest") videos.sort((a, b) => (b.video.publishedAt || "").localeCompare(a.video.publishedAt || ""));
 else if (sort === "views") videos.sort((a, b) => (b.video.views || 0) - (a.video.views || 0));

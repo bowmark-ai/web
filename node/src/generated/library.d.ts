@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 3486c62581a8168e5d15f9256927eb706068a5a1c33a8e37ad25d0e3a51edd6c
-// 104 capabilities, 1240 providers, 7802 typed functions, 20 refused.
+// Manifest version: 63690ac43f6fd908dd6bf078433957aded1f925fae7ba13d21e55115c6198f94
+// 104 capabilities, 1241 providers, 7804 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,849 sites under bowmark.sites, 471,915 functions, sharing 6,809 interface(s).
 //
@@ -105020,6 +105020,24 @@ interface MarketData {
   warnings: string[];
 }
 
+interface EconomicEvent {
+  date: string; // Day heading as printed.
+  time: string | null; // US Eastern release time as printed.
+  report: string;
+  period: string | null;
+  actual: string | null;
+  forecast: string | null;
+  previous: string | null;
+  description: string | null;
+}
+
+interface EconomicCalendar {
+  results: EconomicEvent[];
+  days: string[];
+  source: string;
+  warnings: string[];
+}
+
 interface SearchArticlesArgs {
   query: string; // A MarketWatch news search term.
   limit?: number; // Max rows; default 50.
@@ -105200,6 +105218,9 @@ interface HistoricalPriceRow {
      * with asset type and country, optionally filtered.
      */
     getMarketData(args: GetMarketDataArgs): Promise<MarketData>;
+
+    /** Lists this week's economic reports with forecast, prior and actual values. */
+    getEconomicCalendar(): Promise<EconomicCalendar>;
 
     /** Lists today's top gainers, losers and most-active stocks. */
     listMovers(): Promise<MarketMoverPage>;
@@ -154753,6 +154774,44 @@ interface supabase_comDoc {
      * or the url names another host.
      */
     getDocPage(url: string): Promise<supabase_comDoc>;
+  }
+}
+
+declare namespace BowmarkProvider_supporters_eff_org {
+  // ── EFF donations — the unit's own declarations, verbatim ──
+interface EffDonationLevel {
+  name: string; // e.g. "Gold Level".
+  amount: number | null; // One-time / annual amount, US dollars.
+  monthlyAmount: number | null; // Monthly amount, US dollars; null if not offered monthly.
+  isDefault: boolean;
+}
+
+interface EffDonationForm {
+  recipient: string; // Always the Electronic Frontier Foundation.
+  currency: string; // The form takes US dollars only.
+  frequencies: string[]; // "once", "monthly", "annually".
+  defaultFrequency: string | null;
+  levels: EffDonationLevel[];
+  minimumAmount: number | null; // Smallest custom online donation, US dollars.
+  paymentProcessors: string[];
+  fields: string[]; // Names of the inputs the form asks for.
+  url: string;
+}
+
+interface EffDonationFormArgs {
+
+}
+
+  /**
+   * supporters.eff.org, the Electronic Frontier Foundation's donation form: read the giving
+   * levels, frequencies, default and minimum amount. Read-only.
+   */
+  interface Unit {
+    /**
+     * Reads the EFF donation form: recipient, currency, frequencies and default, listed giving
+     * levels, minimum online amount and the fields it asks for. Read-only; it does not donate.
+     */
+    getDonationForm(args: EffDonationFormArgs): Promise<EffDonationForm>;
   }
 }
 
@@ -1192541,6 +1192600,7 @@ interface BowmarkProviders {
   sunhomesaunas: BowmarkProvider_sunhomesaunas.Unit;
   sunlighten: BowmarkProvider_sunlighten.Unit;
   supabase_com: BowmarkProvider_supabase_com.Unit;
+  supporters_eff_org: BowmarkProvider_supporters_eff_org.Unit;
   surfshark: BowmarkProvider_surfshark.Unit;
   surveymonkey: BowmarkProvider_surveymonkey.Unit;
   swagbucks: BowmarkProvider_swagbucks.Unit;

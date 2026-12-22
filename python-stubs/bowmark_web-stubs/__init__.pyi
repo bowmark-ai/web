@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3486c62581a8168e5d15f9256927eb706068a5a1c33a8e37ad25d0e3a51edd6c
-# 104 capabilities, 1240 providers, 7774 typed functions, 20 refused.
+# Manifest version: 63690ac43f6fd908dd6bf078433957aded1f925fae7ba13d21e55115c6198f94
+# 104 capabilities, 1241 providers, 7776 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -69300,6 +69300,22 @@ class Prv_marketwatch_MarketDataRow_Out(TypedDict):
     changePercent: float | None
     url: str
 
+class Prv_marketwatch_EconomicCalendar_Out(TypedDict):
+    results: list[Prv_marketwatch_EconomicEvent_Out]
+    days: list[str]
+    source: str
+    warnings: list[str]
+
+class Prv_marketwatch_EconomicEvent_Out(TypedDict):
+    date: str
+    time: str | None
+    report: str
+    period: str | None
+    actual: str | None
+    forecast: str | None
+    previous: str | None
+    description: str | None
+
 class Prv_marketwatch_MarketMoverPage_Out(TypedDict):
     results: list[Prv_marketwatch_MarketMover_Out]
     total: float | None
@@ -102843,6 +102859,26 @@ class Prv_supabase_com_supabase_comDoc_Out(TypedDict):
     url: str
     title: str | None
     body: str
+
+class Prv_supporters_eff_org_EffDonationFormArgs_In(TypedDict):
+    pass
+
+class Prv_supporters_eff_org_EffDonationForm_Out(TypedDict):
+    recipient: str
+    currency: str
+    frequencies: list[str]
+    defaultFrequency: str | None
+    levels: list[Prv_supporters_eff_org_EffDonationLevel_Out]
+    minimumAmount: float | None
+    paymentProcessors: list[str]
+    fields: list[str]
+    url: str
+
+class Prv_supporters_eff_org_EffDonationLevel_Out(TypedDict):
+    name: str
+    amount: float | None
+    monthlyAmount: float | None
+    isDefault: bool
 
 class Prv_surfshark_getDedicatedIp_args_In(TypedDict):
     country: NotRequired[str]
@@ -158114,6 +158150,9 @@ class Prv_marketwatch(Protocol):
         ETF) with asset type and country, optionally filtered.
         """
 
+    async def getEconomicCalendar(self, /) -> Prv_marketwatch_EconomicCalendar_Out:
+        """Lists this week's economic reports with forecast, prior and actual values."""
+
     async def listMovers(self, /) -> Prv_marketwatch_MarketMoverPage_Out:
         """Lists today's top gainers, losers and most-active stocks."""
 
@@ -173534,6 +173573,16 @@ class Prv_supabase_com(Protocol):
         exist (404) or the url names another host.
         """
 
+class Prv_supporters_eff_org(Protocol):
+    """supporters.eff.org, the Electronic Frontier Foundation's donation form: read the giving
+    levels, frequencies, default and minimum amount. Read-only.
+    """
+
+    async def getDonationForm(self, args: Prv_supporters_eff_org_EffDonationFormArgs_In, /) -> Prv_supporters_eff_org_EffDonationForm_Out:
+        """Reads the EFF donation form: recipient, currency, frequencies and default, listed giving
+        levels, minimum online amount and the fields it asks for. Read-only; it does not donate.
+        """
+
 class Prv_surfshark(Protocol):
     """Surfshark VPN's own dedicated IP offer — every country and city it sells a dedicated IP
     in, and its published starting price.
@@ -184830,6 +184879,7 @@ class BowmarkProviders(Protocol):
     sunhomesaunas: Prv_sunhomesaunas
     sunlighten: Prv_sunlighten
     supabase_com: Prv_supabase_com
+    supporters_eff_org: Prv_supporters_eff_org
     surfshark: Prv_surfshark
     surveymonkey: Prv_surveymonkey
     swagbucks: Prv_swagbucks
