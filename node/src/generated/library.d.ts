@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 70513f35d4f5f2bcf3b4c2853e3c01b15ddee04d5a44bd46f01dfcf69fe85f7a
-// 104 capabilities, 1237 providers, 7789 typed functions, 20 refused.
+// Manifest version: 9b82b89f61998016a36a08ac5e9f61d6f2d6114433d6fe2a5865536db7573b76
+// 104 capabilities, 1237 providers, 7790 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,849 sites under bowmark.sites, 471,915 functions, sharing 6,809 interface(s).
 //
@@ -888,6 +888,15 @@ interface businessTechSignalsResult {
   warnings: string[];
 }
 
+interface businessNewsResult {
+  name: string;
+  items: { title: string; url: string; source: string | null; publishedAt: string | null; kind: "funding" | "launch" | "award" | "acquisition" | "hiring" | "other" }[];
+  kinds: Record<string, number>;
+  missing: string[];
+  trace: { key: string; cached: boolean; ms: number }[];
+  warnings: string[];
+}
+
   /**
    * Facts about a business (name, phone, LinkedIn, socials) read from its own site, one lookup
    * per key per run.
@@ -914,6 +923,13 @@ interface businessTechSignalsResult {
      * funding come from other sources and are listed in `missing`.
      */
     techSignals(target: {domain: string}): Promise<businessTechSignalsResult>;
+
+    /**
+     * Press about a business in the last 12 months from Google News' public RSS feed: headline,
+     * source, date and a kind (funding, launch, award, acquisition, hiring, other). Headlines that
+     * do not name the business are dropped.
+     */
+    news(target: {name: string, domain?: string, months?: number, limit?: number}): Promise<businessNewsResult>;
 
     /**
      * Whether mail to an address can plausibly arrive: its mail host (Google, Microsoft, ...) from

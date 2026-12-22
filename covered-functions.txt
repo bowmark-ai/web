@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 172,864 sites, generated 2026-12-21.
+# Every website Bowmark covers and the functions it has: 172,867 sites, generated 2026-12-22.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -2380,7 +2380,6 @@
 = 67eccb0d add_to_shortlist#20c5aab3 agent_status#daea6ffc check_counterparty#f8de4768 check_employer#a765964e check_fit#37708bde check_watch#d5f80297 company_inbox_settings#9863c7b0 compare_suppliers#1d348af7 connect_account#33e6c864 contact_company#e6cebd70 delete_watch#d5f80297 draft_profile_change#658b08db entry_points#978db76c find_suppliers#01be769a get_agent#5a297db0 get_apply_kit#f5b76d20 get_company#6a311d25 get_company_money#de1d970e get_company_ownership#0d49d543 get_company_record#239f6a22 get_conversation#a3cfd563 get_index#a2d1ac49 get_investor#65536bb8 get_job#919b16ee get_person#1df88ac5 get_shortlist#c1ad6d3f list_conversations#e700c8fd list_orders#eb74a1d3 list_watches#daea6ffc log_application#8f70ff2f log_applications#fabc4394 market_stats#27a25e4b match_people#a101d33f move_on_shortlist#397cb5e0 my_matches#677f40a9 next_applications#4bebfa86 register_agent#8e04a376 report_outcome#1b0d753f report_problem#7eba5a7a resolve_company#9236c66c save_answers#199c53a0 search_companies#04406c1e search_company_events#5dcf8575 search_contracts#4a636ec5 search_investors#bd17027a search_jobs#0508e5ca search_people#0b1596c1 send_message#d7bb7eec set_webhook#bea5d6e8 similar_companies#b542590a similar_people#28f93f18 verify_company#7b7ae9bb watch_search#39247dde
 = 67f3ddea addToCart find_trails_near_location#d19211bb find_trails_within_bounds#26f4e343 getCart getCollection getProduct getProducts getSetEvidence get_trail_details#067fc36b get_trail_weather_overview#ee414979 listCollections listProducts resolveProductUrl search search_trails_by_name#688d4a9c
 = 67fe47c8 getBlogPosts#a9937e51 getFilterListV2#5966bae8 getGenericPage#c34df528 getManufacturerPage#d2a7823e getPrimaryFooter#36bfe66c getPrimaryHeader#36bfe66c getServiceBanner#84d26c44 getVehicleListV2#7bd4c812 listManufacturerListV2#5966bae8 listPageCollection#dbe3008b listVehicleComparator#e425f1b5 listVehicleConfigurationByConfigId#e6eac172 read#b8218423
-= 6802a31b get_vehicle#ed07bc17 list_brands#1d0fe2a7 search_vehicles#6afe4b52
 = 682743fc get_car_details#08e5d47e search_car_hire#b7904f8a search_one_way_car_hire#100cd158
 = 682f60fb tailodds_compare_route_dates#9d244cf0 tailodds_get_airline#8bb029da tailodds_get_airlines#7480009b tailodds_get_airport#fb16c7e4 tailodds_get_airports#a00c73c0 tailodds_get_connection#7eb74e41 tailodds_get_flight#1449a091 tailodds_get_flight_history#521f8f54 tailodds_get_flight_track#233d1df2 tailodds_get_live_flights#013a7a77 tailodds_get_my_dashboard_preferences#c72e6f63 tailodds_get_my_wire#cefa2623 tailodds_get_notices#4172d2af tailodds_get_ops_accuracy#382b6dd7 tailodds_get_ops_alerts#e9da984c tailodds_get_ops_arrivals#47810d10 tailodds_get_ops_brief#2ab3d62e tailodds_get_ops_capacity#67ecbb09 tailodds_get_ops_flight#e6f914b3 tailodds_get_ops_inbound_disruptions#100946cc tailodds_get_ops_notams#dcaeaba5 tailodds_get_ops_outlook#4b4d236c tailodds_get_ops_parking#b6ab7265 tailodds_get_ops_profile#8f411f83 tailodds_get_ops_stands#4f9cb821 tailodds_get_published_dates#ff12d061 tailodds_get_route#f7102d54 tailodds_get_service_status#fb7028b9 tailodds_get_track_record#e605fc89 tailodds_get_wire_event#e90f76c4 tailodds_get_wire_feed#808c014d tailodds_list_flights#72962cb9 tailodds_reset_my_dashboard_preferences#8c9307fa tailodds_save_my_dashboard_preferences#22b0d037 tailodds_search#78ef9695 tailodds_set_my_dashboard_mode#f2437f28
 = 6869df8e site_search#3913bca9
@@ -71620,6 +71619,7 @@ cincinnatiplasticsurgery.myshopify.com	61e64875
 cincinnus.in	bbc58b40
 cincity-customs.myshopify.com	a9af6443
 cinco-hair-boutique.myshopify.com	a9af6443
+cinco-store.com	da39a3ee
 cincociento.com	bb34c1bd
 cincyshirts.com	a8234137
 cinder-salt.myshopify.com	a9af6443
@@ -72870,6 +72870,7 @@ codesria.org	bb34c1bd
 codex-reset.com	ab86923b
 codex-resets.com	e99392bc
 codex.io	f336144a
+codexery.com	da39a3ee
 codfish-hollow-barnstormers.myshopify.com	a9af6443
 codie-paczkomaty.myshopify.com	61e64875
 codienhaiau.com	bb34c1bd
@@ -84173,7 +84174,6 @@ ellisargi.com	97e5c747
 ellisbrooklyn.com	bbc58b40
 ellispiano.com	05a9bb9e
 ellissigns.myshopify.com	a9af6443
-ellithy.com	6802a31b
 ellius.com	05a9bb9e
 elloproducts.com	97e5c747
 ellorabookdepot.com	61e64875
@@ -114311,6 +114311,7 @@ liberty-ridge-farm-and-gardens.myshopify.com	a9af6443
 liberty-woman.com	c875c70d
 liberty33rd.com	bb34c1bd
 libertybooks.com	bbc58b40
+libertybuy365.com	da39a3ee
 libertycigars.com	bb34c1bd
 libertycity.net	bb0ab14a
 libertycity.ru	bb0ab14a
@@ -135897,6 +135898,7 @@ petrolettes.myshopify.com	a9af6443
 petrolhead-apparel.myshopify.com	a9af6443
 petrolicious.com	fc552df4
 petrolindustries.com	bbc58b40
+petrolvibes.com	da39a3ee
 petromax.de	bbc58b40
 petros-hair.myshopify.com	a9af6443
 petrossian.fr	bbc58b40

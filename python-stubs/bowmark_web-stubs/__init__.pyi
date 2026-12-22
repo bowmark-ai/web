@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 70513f35d4f5f2bcf3b4c2853e3c01b15ddee04d5a44bd46f01dfcf69fe85f7a
-# 104 capabilities, 1237 providers, 7761 typed functions, 20 refused.
+# Manifest version: 9b82b89f61998016a36a08ac5e9f61d6f2d6114433d6fe2a5865536db7573b76
+# 104 capabilities, 1237 providers, 7762 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -780,6 +780,32 @@ class Cap_business_businessTechSignalsResult_Out_web_Out(TypedDict):
     firstArchivedAt: str | None
 
 class Cap_business_businessTechSignalsResult_Out_trace_item_Out(TypedDict):
+    key: str
+    cached: bool
+    ms: float
+
+class Cap_business_news_target_In(TypedDict):
+    name: str
+    domain: NotRequired[str]
+    months: NotRequired[float]
+    limit: NotRequired[float]
+
+class Cap_business_businessNewsResult_Out(TypedDict):
+    name: str
+    items: list[Cap_business_businessNewsResult_Out_items_item_Out]
+    kinds: Mapping[str, float]
+    missing: list[str]
+    trace: list[Cap_business_businessNewsResult_Out_trace_item_Out]
+    warnings: list[str]
+
+class Cap_business_businessNewsResult_Out_items_item_Out(TypedDict):
+    title: str
+    url: str
+    source: str | None
+    publishedAt: str | None
+    kind: Literal["funding"] | Literal["launch"] | Literal["award"] | Literal["acquisition"] | Literal["hiring"] | Literal["other"]
+
+class Cap_business_businessNewsResult_Out_trace_item_Out(TypedDict):
     key: str
     cached: bool
     ms: float
@@ -123700,6 +123726,12 @@ class Cap_business(Protocol):
         ...), analytics and widget tech, public API docs, integrations page and Zapier link, an
         AI feature, domain age (RDAP) and first Internet Archive snapshot. Engineers, last
         release and funding come from other sources and are listed in `missing`.
+        """
+
+    async def news(self, target: Cap_business_news_target_In, /) -> Cap_business_businessNewsResult_Out:
+        """Press about a business in the last 12 months from Google News' public RSS feed:
+        headline, source, date and a kind (funding, launch, award, acquisition, hiring, other).
+        Headlines that do not name the business are dropped.
         """
 
     async def checkEmailReach(self, target: Cap_business_checkEmailReach_target_In, /) -> Cap_business_businessCheckEmailReachResult_Out:

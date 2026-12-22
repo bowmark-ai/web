@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 70513f35d4f5f2bcf3b4c2853e3c01b15ddee04d5a44bd46f01dfcf69fe85f7a
-// 7761 checked, 20 unchecked.
+// Manifest version: 9b82b89f61998016a36a08ac5e9f61d6f2d6114433d6fe2a5865536db7573b76
+// 7762 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "70513f35d4f5f2bcf3b4c2853e3c01b15ddee04d5a44bd46f01dfcf69fe85f7a",
+  "version": "9b82b89f61998016a36a08ac5e9f61d6f2d6114433d6fe2a5865536db7573b76",
   "units": {
     "address_validation": {
       "defs": {
@@ -1203,6 +1203,45 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "news": [
+          {
+            "name": "target",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "name",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "domain",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "months",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "checkEmailReach": [
           {
             "name": "target",
@@ -1230,10 +1269,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "resolve": "3efbfebbd3bcf370",
-        "findSocials": "9a636349c6b4a1ef",
-        "techSignals": "247e4848ad046b62",
-        "checkEmailReach": "1271a82f17e709a4"
+        "resolve": "e3ce62a3f7ef6ceb",
+        "findSocials": "ecdab1e7808edf39",
+        "techSignals": "1cc337ca1e1cb189",
+        "news": "f9cf6ccdc2e33f03",
+        "checkEmailReach": "e9d1490dc3308e87"
       }
     },
     "business_electricity_quote": {
