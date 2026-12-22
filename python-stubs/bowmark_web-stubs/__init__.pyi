@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 45fc5bb53c19333d952881e8a2edbcd32f9aa834316b3dcf4290e6e8dc149626
-# 104 capabilities, 1243 providers, 7784 typed functions, 20 refused.
+# Manifest version: ddbc774b006fe4cd1ce25bed601c30470668c9e2731063c5abf1430bcb2c1561
+# 104 capabilities, 1243 providers, 7786 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -56372,6 +56372,33 @@ class Prv_ign_IgnGame_Out_community_u0_Out(TypedDict):
     liked: float
     disliked: float
 
+class Prv_ign_IgnUserReviewArgs_In(TypedDict):
+    gameSlug: str
+
+class Prv_ign_IgnUserReviewList_Out(TypedDict):
+    gameSlug: str
+    total: float | None
+    items: list[Prv_ign_IgnUserReview_Out]
+
+class Prv_ign_IgnUserReview_Out(TypedDict):
+    id: str
+    reviewer: str | None
+    reviewerNickname: str | None
+    score: float | None
+    liked: bool | None
+    text: str
+    isSpoiler: bool
+    platform: str | None
+    helpfulCount: float | None
+    reactionCount: float | None
+    feedback: list[Prv_ign_IgnUserReview_Out_feedback_item_Out]
+    createdAt: str | None
+    updatedAt: str | None
+
+class Prv_ign_IgnUserReview_Out_feedback_item_Out(TypedDict):
+    name: str
+    positive: bool
+
 class Prv_ihg_search_args_In(TypedDict):
     destination: str
     checkIn: str
@@ -106739,6 +106766,20 @@ class Prv_three_m_ThreeMSdsDocument_Out(TypedDict):
     fileSize: str | None
     matchesQuery: bool
 
+class Prv_ticketmaster_getOrder_args_In(TypedDict):
+    order: str
+
+class Prv_ticketmaster_TicketmasterOrderDetail_Out(TypedDict):
+    id: str
+    status: str
+    placedAt: str | None
+    total: float | None
+    currency: str | None
+    event: str | None
+    seats: list[str]
+    delivery: str | None
+    url: str
+
 class Prv_ticketmaster_listOrders_args_In(TypedDict):
     limit: NotRequired[float]
     cursor: NotRequired[str]
@@ -151869,6 +151910,11 @@ class Prv_ign(Protocol):
         platform, IGN review score and verdict, community score and counts, wiki slug.
         """
 
+    async def listUserReviews(self, args: Prv_ign_IgnUserReviewArgs_In, /) -> Prv_ign_IgnUserReviewList_Out:
+        """Lists the first page (up to 20) of community reviews of a game, most helpful first, with
+        each reviewer's score, recommend flag, text and feedback tags; reports IGN's total.
+        """
+
 class Prv_ihg(Protocol):
     """IHG live hotel availability search across its brand portfolio."""
 
@@ -175668,6 +175714,11 @@ class Prv_ticketmaster(Protocol):
     """Live event tickets: find concerts, sports, arts and theater by city, artist, venue and
     date, with venue, sale status and presale details. Search only, never buys.
     """
+
+    async def getOrder(self, args: Prv_ticketmaster_getOrder_args_In, opts: ConnectionOption | None = None, /) -> Prv_ticketmaster_TicketmasterOrderDetail_Out:
+        """One of the signed-in caller's Ticketmaster orders in full: event, seats, price paid and
+        delivery method. The id comes from listOrders.
+        """
 
     async def listOrders(self, args: Prv_ticketmaster_listOrders_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_ticketmaster_TicketmasterSignedInOrderPage_Out:
         """The signed-in caller's own Ticketmaster orders, newest first — order number, date

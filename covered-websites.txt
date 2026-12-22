@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,883 sites, generated 2026-12-22.
+# Every website Bowmark covers: 172,882 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -44806,7 +44806,7 @@ actionfigurebrasil.com.br	actionfigurebrasil.com.br	14
 actionfirearmsflorida.com	Actionfirearmsflorida	4
 actionforgreyhounds.co.uk	Action For Greyhounds	6
 actionhealth.com	Action Health	6
-actionheat.com	actionheat.com	1
+actionheat.com	actionheat.com	14
 actionmachineinc.com	Action Machine Inc	22
 actionmining.com	Action Mining Services Inc.	6
 actionprint.co.za	ActionPrint	6
@@ -81333,7 +81333,7 @@ facom.fr	FACOM FRANCE	22
 facon-1.myshopify.com	facon-1	10
 faconline.myshopify.com	FAC AgExpert	10
 facs-foundation.myshopify.com	Family & Children's Services Foundation	10
-factanker.com	factanker.com	16
+factanker.com	factanker.com	18
 factionskis.com	Faction Skis	22
 factoo.be	factoo.be	10
 factor-eleven.com	factor-eleven.com	10
@@ -88018,7 +88018,6 @@ giftbetter.co	GiftBetter.co	10
 giftboxesuae.com	Gift Boxes UAE - Largest Gift box Manufacturer	6
 giftboxmfg.com	Jewelry Packaging Factory In China	6
 giftcampaign.es	giftcampaign.es	9
-giftcampaign.it	giftcampaign.it	9
 giftcard-storecredit-rewards.myshopify.com	SkaiLama	8
 giftcardhero.myshopify.com	GiftCardHero	8
 giftchamps.myshopify.com	GIFT CHAMPS	10
@@ -89881,7 +89880,7 @@ graazie.com	Graazie	4
 grabbitindia.com	Grabbit India	22
 grabgobags.com	Grabgo	22
 grabieart.com	Grabie	24
-grabient.com	grabient.com	1
+grabient.com	grabient.com	13
 grabmail.io	grabmail.io	6
 grabsteinhandel.de	grabsteinhandel.de	10
 grace-bomb.myshopify.com	Grace Bomb Company	10
@@ -96877,7 +96876,7 @@ igloosurfaces.com	Igloo Surfaces	6
 iglow.pk	iGlow Cosmetics	6
 igmar-trailers.pl	Igmar-trailers	4
 ign-joseph.com	IGN Joseph - Luxury Handmade Italian Clothing & Accessories	6
-ign.com	IGN	18
+ign.com	IGN	19
 ignacioonline.com.ar	Ignacioonline	4
 ignant.com	Ignant	4
 igneous-products-inc.myshopify.com	Igneous Products Inc.	10
@@ -105239,7 +105238,7 @@ koscy.com	koscy	22
 kose.com.my	KOSE Malaysia	22
 koselimoment.com	koselimoment.com	22
 kosher-wine-direct.myshopify.com	Kosher Wine Direct	10
-koshertop.com	KOSHERTOP	9
+koshertop.com	KOSHERTOP	22
 koshielectronics.in	Koshi Electronics	24
 kosinerjewelry.com	Kosinerjewelry	24
 kosiski.com	Kosiski	4
@@ -115185,7 +115184,7 @@ meitetsu-mdsl.myshopify.com	名鉄自動車学校	10
 meitetsu-mdso.myshopify.com	名鉄自動車学校 犬山「決済専用サイト」	10
 meitnerium-press.myshopify.com	Meitnerium Press	10
 meizz.com	Meizz Sculpture	6
-mejuri.com	Mejuri	24
+mejuri.com	Mejuri	9
 mek-woodworks.myshopify.com	MEK Woodworks	10
 mekarbhuana.com	Quality Gamelan & Dance Products from Indonesia	6
 mekarbilar.se	MekarBilar	10
@@ -123721,7 +123720,7 @@ northlands-college.myshopify.com	Northlands College Online Store	10
 northlands-dealer-supply-store.myshopify.com	Northland's Dealer Supply Store	10
 northlandvelo.com	Northland Velo	6
 northlightcolor.com	North Light Color	6
-northlineexpress.com	Northline Express	9
+northlineexpress.com	Northline Express	22
 northlink.co.za	Northlink	4
 northlondonhospice.myshopify.com	North London Hospice	10
 northmarket.myshopify.com	North	10
@@ -123812,7 +123811,6 @@ notbranded.it	notbranded.it	16
 notbranded.nl	notbranded.nl	16
 notcot.com	notcot.com	10
 notdmerch.myshopify.com	NOTD Merch	10
-notdone.app	notdone.app	3
 notebookpost.com	Notebookpost	4
 notebookspro.ar	Notebookspro	4
 notebooktherapy.com	NotebookTherapy	22
@@ -138988,6 +138986,7 @@ rollrasen-rudi.de	Rollrasen-rudi	4
 rollspack.co.nz	RollsPack New Zealand	6
 rolmasterconveyors.ca	Rolmaster Conveyors	6
 rolser.com	Rolser	4
+romaaroma.com.br	romaaroma.com.br	8
 romaboho.myshopify.com	RomaBoho	10
 romainesapparel.com	romainesapparel.com	10
 romalarjewelry.com	Romalar Jewelry	22
@@ -152711,7 +152710,7 @@ swngproductions.com	Swng Productions - Rentals	6
 swnigeria.com	Swarovski	6
 swole-dogs-inc.myshopify.com	Swole Dogs	10
 swole-grandpa.myshopify.com	Swole Grandpa	10
-swolepanda.com	swolepanda.com	1
+swolepanda.com	swolepanda.com	14
 swolverine.com	Swolverine	22
 swoonavenue.myshopify.com	Swoon	10
 swooneditions.com	swooneditions.com	18
@@ -159020,7 +159019,7 @@ ticket2attraction.com	ticket2attraction.com	25
 ticketbox.vn	ticketbox.vn	3
 ticketfairy.com	ticketfairy.com	39
 ticketlens.com	ticketlens.com	7
-ticketmaster.com	Ticketmaster	9
+ticketmaster.com	Ticketmaster	10
 ticketmaster.com.mx	Ticketmaster México	2
 ticketmaster.nl	Ticketmaster Netherlands	2
 ticketmundi.com	ticketmundi.com	4
@@ -163165,7 +163164,7 @@ unikalo.com	Unikalo	4
 unikatko.si	Unikatko.si	10
 unikavaev.com	Unikavaev	4
 unikbdi.com	M2 Professional Cleaning Products	6
-unikclothing.co.uk	unikclothing.co.uk	1
+unikclothing.co.uk	unikclothing.co.uk	14
 unikclothing.com	UN:IK Clothing	22
 unikeyboards.com	UniKeys	8
 unikitout.com	UniKitOut	22

@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 172,883 sites, generated 2026-12-22.
+# Every website Bowmark covers and the functions it has: 172,882 sites, generated 2026-12-22.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -638,6 +638,7 @@
 = 1cace77a ask_business#38a6348b cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#478dd105 create_cart#7859511f create_checkout#28d62b5e get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 lookup_locations#bcfc1803 search search_catalog#00f04bbe search_locations#461c84b1 update_cart#e19c1555 update_checkout#b07b0bbe
 = 1cb3f6b2 listPlans
 = 1cbd275d create_checkout_link#4310f8c4 find_delivery_location#c4890789 find_location_candidates#de38fc1d get_menu#7a1eaeed get_product_customization#d2fabdb8 inspect_menu#5542cf4c inspect_product_customization#3f83130e open_ordering#6579a11e open_ordering_panel#6579a11e render_location_candidates#ec8abfed render_proposed_bag#5c983ec6 report_widget_diagnostic#387b2c50 search_delivery_addresses#24ae3ab8 search_locations#8ab6b7c1 search_mentions#299f7e52 search_menu#f4e16d6b show_full_menu#b7e464b9 update_proposed_bag#fb364ef4
+= 1cbd85ab getAttraction getOrder getVenue listAttractionReviews listClassifications listOrders listPopularEvents search searchAttractions searchVenues
 = 1cc1b7bd cancel_payment#84bd7ff1 categories#5966bae8 check_payment#84bd7ff1 edit_cart#918de864 order_history#a29c6f2e place_order#86f372fe product_details#a64211d6 search#a1791c22 set_checkout#26913638 shipping_costs#ba917295 start_order#3a252f25 status#84bd7ff1 store_info#5966bae8 view_checkout#84bd7ff1
 = 1cc662bc fetchOfferByUniversalKey#3e2c90dc fetchProductMetadata#1716ca0f fetchProducts#71f00722 updateUniversalKeyAndFetchOffer#afe4e0ad
 = 1ccef01f about_imi_data#a95f5222 compare_programs#8b920542 find_approved_agents#a7870c8e find_eb5_regional_centers#39a05d6b get_country#e3d8f275 get_latest_news#0e87dcc4 get_program#8e53cb06 get_recent_changes#93a51b8c get_settlement_blocs#64e6129a get_statistics#106489b9 list_events#a95f5222 search_programs#1c88c27c
@@ -1065,7 +1066,6 @@
 = 2e5efbed get_course_details#496dbd38 get_service_details#e1747288 list_job_openings#dacbf6e8 search_julditec_content#7e73bb92
 = 2e68cbe2 claim_room#644d2aaa discover_rooms#cb9cee7c list_notes#05127263 list_rooms#e2f8bc0a read_docs#4cc42c97 read_note#b3eff3e9 read_room#018e855a say#593cd4de say_signed#ab18bcfe set_room_allow#c580ab85 wait_for_message#c678b1cc whoami#7fb928f8 write_note#890909ae
 = 2e69af8c createCart#50771620 getCachedCurrency#36bfe66c getDependencyState#c486a81e getPage#2281b221 getProduct#1f2df331 getProductFinalPrice#d19a5075 getStoreInfo#36bfe66c getSwatchMediaData#d4c79257 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#84e20960 resolveUrl#2ae161e6 searchProducts#5ac04471
-= 2e7a9c50 getArticle getGame getMap getMovie getPlaylistList getPlaylistProfile getReview getTvShow getVideo getWiki getWikiPage listChecklists listMaps listNews listReviews listUpcomingReleases listVideos search
 = 2e7e3af2 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#5966bae8 getPage#2281b221 getProduct#edb50186 getStoreInfo#36bfe66c listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c read#0b8ac1e8 resolveUrl#2ae161e6 search#5e152c22 searchProducts#28889d32
 = 2e8bb4a2 ask#7212e72b book_estimate#0424dbf6 find_businesses#52bd8811 get_business#c5b35b89 license_history#dc74a127 list_categories#a6449078 request_contact#d94b1741 request_quotes#1faba371 request_service#28a5b908 verify_business#5ca13f23 verify_license#0a50e982 watch_business#194dfc95 watch_licenses#da5d3106
 = 2e9e02a6 accept#c7f44c6d counter#c7f44c6d getCollection getProduct getProducts getSetEvidence get_piece#c7f44c6d listCollections listProducts make_offer#c7f44c6d offer_status#c7f44c6d request_quote#c7f44c6d resolveProductUrl search search_catalogue#c7f44c6d withdraw#c7f44c6d
@@ -1558,7 +1558,6 @@
 = 43065f91 enroll_link#b9e861de get_course#8fd1260f membership_info#de53acb1 search_courses#8e12ecf6
 = 4335128e get_access_request#ba6a4de7 request_access#9e896858
 = 4337d44e bookClass checkAvailability getClass getCoach getPack getPricing getSchedule getStudio joinWaitlist listClassCategories listCoaches listMuscleGroups listStudios searchClasses
-= 433bb5cb getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#26b461d5 resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
 = 43456557 compare_suburbs#21e4a6d5 list_directory#64871057 read_page_as_markdown#0e8a4fb2 search_the_record#624325d6 what_changed#83f9b19e what_stood_here#5d6e11b4
 = 434b4f86 getAccount getArticle getAuthor getLiveUpdates getNewsletterIssue getNewsletterSubscriptions listByTag listFeeds listHeadlines listNewsletterIssues listNewsletters listPodcasts listPolls listSection listSections listVideos search
 = 435b9b18 get-discovery-urls#daea6ffc get-site-overview#daea6ffc list-supported-locales#daea6ffc
@@ -2173,7 +2172,6 @@
 = 5eaddb59 advocacy-requests-create#d9c7eb1e advocacy-requests-fetch#85788c04 advocacy-requests-search#87d85184 advocacy-requests-shares#85788c04 advocacy-requests-update#8cae13d6 audio-fetch#e45cb26d audio-import#86bccbf4 audio-search#ff6ed7e8 compositions-create#e14ba834 compositions-fetch#f01729ca compositions-search#c82e2f25 compositions-update#598fb56a documents-capture#f0ca8a20 documents-fetch#937d9a71 documents-import#8897bbbb documents-preview#f0842600 documents-search#f45be9e0 fetch#0f928ff0 images-base64#5a92a3ad images-capture#0debea20 images-fetch#0d960e7d images-import#ff2c1e3c images-preview#8cb90c89 images-search#bc813320 playlists-create#5b0b6340 playlists-fetch#855e5e3a playlists-relabel#8873faee playlists-search#ed368515 playlists-update#6b4eee5c projects-create#39da2b33 projects-fetch#f5940a97 projects-items#c859cc03 projects-link#e9a716a3 projects-search#96ebaf2b projects-unlink#971b9f74 projects-update#c6158dda requests-convert#29228079 requests-create#b2076aac requests-fetch#daee545a requests-highlights#96490009 requests-keywords#bf133717 requests-responses#16243482 requests-search#55c1b003 requests-update#a905619e results-fetch#0dafc42a search#8ef93b5c syncs-create#8cb6fcf6 syncs-fetch#78430a6c syncs-search#665fba5c syncs-update#c353447e tags-apply#a0806d8f tags-remove#1b62eefe videos-details#028ca0a2 videos-fetch#749e93f4 videos-import#d78d950a videos-record#14b48366 videos-search#0b9180ab vouch-mcp-details#6579a11e workspace-branding#6579a11e workspace-details#6579a11e workspace-tags#6579a11e workspace-templates#8b5bf1ba workspace-users#6579a11e
 = 5eb2d3a5 cite_quote#cb3c5768 collection_remove#5eeab942 collection_save#cf07082a collections#a101a090 originators#5cde0e55 originators_like#7e27cce7 propose_edit#908e3d69 quote#ce7250b0 quote_random#daacc8c6 quote_relations#1f9573bc quotes_about#e5dd6418 quotes_by#d7396856 quotes_containing#a7a341ef quotes_from#6374e325 quotes_like#9998a893 quotes_on_date#074c1362 report_quote#ef4f6ecd search_proverbs#0a0ab582 sources#530abfa6 status#daea6ffc tags_like#7ef344c3 who_said#73164634
 = 5ec6d42e addToCart#d97598be createCart#50771620 getAmGiftCardPreview#50771620 getAmGiftCardSetting#36bfe66c getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#916997f0 removeFromCart#caba10e8 resolveUrl#2ae161e6 search#5e152c22 searchProducts#c1386535
-= 5ed56deb getAttraction getVenue listAttractionReviews listClassifications listOrders listPopularEvents search searchAttractions searchVenues
 = 5ef22e54 contact_chainstack#7e726c45 create_node#be3d4beb create_node_access_rule#c0e62792 create_project#98e31f23 delete_node#fc73a1cf delete_node_access_rule#7f451cdf delete_project#1b28e9d2 get_chainstack_pricing#daea6ffc get_deployment_options#daea6ffc get_doc_page#3602ad33 get_node#fc73a1cf get_organization#daea6ffc get_platform_status#ed064c4b get_project#1b28e9d2 list_node_access_rules#af9a5941 list_nodes#541b1e51 list_projects#daea6ffc request_testnet_funds#5f2df925 search_docs#79106be9 set_node_access_rules_status#b1ef3800 update_node#78af631a update_node_access_rule#fd5ff8f3 update_project#9ab95d27
 = 5ef47647 calculate_ca_statute_deadline#914565e5 check_sb371_rideshare_coverage#f7c6af38 decode_chp_555_code#8a49f3ec estimate_ca_medical_lien_cap#64ef38eb find_ca_courthouse_and_chp#fd1331c4 lookup_atomic_fact#8784b737 lookup_corridor_stats#df2f16b9 lookup_county_crash_data#b0bd2914 lookup_glossary_term#87f0e6a5 lookup_legal_guide#ebb5d898
 = 5f2e5f49 catalog_stats#daea6ffc compare_panels#6317e5fb get_panel#eb25a81e list_guides#f773c8c5 list_markets#daea6ffc list_services#1caa102e search_panels#d39b513d search_services#41b899a3 search_tools#bbdff719
@@ -2314,7 +2312,6 @@
 = 650d3a03 getCheckCriteria#4e0b70d8 getCountAccessGroups#3c6bf635 getCountAccessRules#3c6bf635 getCountAircraftCategories#a583d98a getCountAircraftEngines#a583d98a getCountAircraftFamilies#a583d98a getCountAircraftMakers#a583d98a getCountAircraftSectors#a583d98a getCountAircraftTypes#a583d98a getCountAllAircraft#a583d98a getCountAllImportData#3c6bf635 getCountArticleTypes#3c6bf635 getCountArticles#3c6bf635 getCountAudits#3c6bf635 getCountAuthors#3c6bf635 getCountBanners#3c6bf635 getCountCacheTtls#3c6bf635 getCountCategories#3c6bf635 getCountCompanies#3c6bf635 getCountCompanyCategories#3c6bf635 getCountContentHierarchies#3c6bf635 getCountCounties#3c6bf635 getCountCountries#3c6bf635 getCountCountryTags#3c6bf635 read#d4833fbe
 = 6513f8ff cart.add#2ee83813 cart.clear#a6449078 cart.get#a6449078 cart.remove#304b441f cart.update#3055d11b order.get#fc47dd98 order.items#fc47dd98 order.list#a6449078 product.search#0e498623
 = 651b08ea createCart#50771620 getAuctionProduct#0c45c3b1 getBrandArchive#f51620d1 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listFaqs#36bfe66c listFreeGiftRules#36bfe66c listPriceChart#0d8c3d68 listSlider#36bfe66c listTeam#5966bae8 read#9eb9449a resolveUrl#2ae161e6 search#5e152c22 searchAuctionProducts#f825b05b searchByTag#05b59b74 searchProducts#0fe277a4 searchTerm#11d4a158
-= 651ef121 compare_models#9c26dabc list_categories#5ed3309e search_offers#b37c23dc
 = 65211062 getFooterMenu#36bfe66c getHomepage#bed71579 listCategories#19565f0e listCategoriesOrTags#19565f0e listContests#36bfe66c listGallery#fcaef562 read#d8ee7a82 search#40015852 searchPosts#80dad422
 = 652cbf48 searchUsedEquipment
 = 652e5e86 agent.activity.v1#86930ca2 agent.allowance.v1#fc4ff621 agent.execute.v1#a4e56760 agent.revoke.v1#fc4ff621 agent.setCap.v1#9dd276e2 bridge.execute.v1#68d5b701 bridge.quote.v1#a077f91c bridge.status.v1#20f336fb defi.approveRouter.v1#01447bcb defi.limitOrder.cancel.v1#ff8dc968 defi.limitOrder.create.v1#c1736de6 defi.limitOrder.get.v1#2292584e defi.limitOrder.list.v1#fa27dd65 defi.revokeRouter.v1#e014cc3f dns.records.v1#ee9af123 dns.setRecords.v1#bd9c7ae5 domains.check.v1#0dfb196f domains.lookup.v1#0e11bb29 domains.nameservers.v1#7481add3 domains.pricing.v1#b84a66c9 domains.search.v1#09ce0f61 domains.setNameservers.v1#42687933 market.context.v1#3c3a2bf5 marketplace.buy.v1#ea1832a9 marketplace.listings.v1#36e6ae94 marketplace.offers.v1#43dab31b marketplace.quote.v1#c3ef80a3 server.ping.v1#c8e562a3 strategy.close.v1#448cbe0a strategy.create.v1#6465c492 strategy.get.v1#448cbe0a strategy.list.v1#3d3538e3 strategy.pause.v1#448cbe0a strategy.resume.v1#448cbe0a strategy.update.v1#b4bf8672 strategy.validate.v1#9f381670 tokens.candles.v1#8fc11c24 tokens.fractional.v1#0f49add8 tokens.info.v1#02116340 tokens.price.v1#4ed49137 tokens.quote.v1#053d7ea4 tokens.swap.v1#6b650f58 wallet.balances.v1#0b7641a4
@@ -2704,6 +2701,7 @@
 = 766db9bb getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#568db2d9 resolveUrl#2ae161e6 search#5e152c22 searchProducts#487cb469
 = 7682f3c6 average_time_to_move#9c469bcc get_assigned_candidates#834679cc get_call_directions#a6449078 get_call_outcomes#a6449078 get_call_types#a6449078 get_candidate_education#e937190e get_candidate_work_history#e937190e get_candidates#6b0f866b get_candidates_hotlists#a6449078 get_custom_field_options#a04039be get_custom_fields#0ba04bbc get_deals#4d222cf0 get_employment_types#a6449078 get_entity_detail#0be5b5bc get_entity_slug#17acf81c get_gender_types#a6449078 get_hiring_pipelines#a6449078 get_hiring_stages#a6449078 get_industry_types#a6449078 get_job_location_types#a6449078 get_job_statistics_report#b8f2f10a get_job_statuses#a6449078 get_jobs#3444c588 get_jobs_hotlists#a6449078 get_meeting_types#a6449078 get_note_types#a6449078 get_off_limit_statuses#a6449078 get_qualifications#a6449078 get_target_companies#059ccd86 get_task_statuses#a6449078 get_task_types#a6449078 get_teams#a6449078 get_users#a6449078 get_xml_feeds#a6449078
 = 7693414b get_policy#bb469c45 get_product#1bc30422 list_policies#bc693c3d quote_basket#96cf0df5 search_products#d75a9c9b suggest_queries#71f880c6
+= 7699205b getArticle getGame getMap getMovie getPlaylistList getPlaylistProfile getReview getTvShow getVideo getWiki getWikiPage listChecklists listMaps listNews listReviews listUpcomingReleases listUserReviews listVideos search
 = 76b260df breeze_help_moved#a6449078
 = 76bc11cb web_fetch_exa#a85c87de web_search_exa#4b7dadd4
 = 76dc577d getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#36bfe66c getPage#2281b221 getProduct#edb50186 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#63024867 resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
@@ -93890,7 +93888,6 @@ giftbetter.co	a9af6443
 giftboxesuae.com	bb34c1bd
 giftboxmfg.com	bb34c1bd
 giftcampaign.es	f58b363d
-giftcampaign.it	433bb5cb
 giftcard-storecredit-rewards.myshopify.com	61e64875
 giftcardhero.myshopify.com	61e64875
 giftchamps.myshopify.com	a9af6443
@@ -102749,7 +102746,7 @@ igloosurfaces.com	bb34c1bd
 iglow.pk	bb34c1bd
 igmar-trailers.pl	05a9bb9e
 ign-joseph.com	bb34c1bd
-ign.com	2e7a9c50
+ign.com	7699205b
 ignacioonline.com.ar	05a9bb9e
 ignant.com	05a9bb9e
 igneous-products-inc.myshopify.com	a9af6443
@@ -129684,7 +129681,6 @@ notbranded.it	e6c30c75
 notbranded.nl	e6c30c75
 notcot.com	d4328d3f
 notdmerch.myshopify.com	a9af6443
-notdone.app	651ef121
 notebookpost.com	05a9bb9e
 notebookspro.ar	05a9bb9e
 notebooktherapy.com	bbc58b40
@@ -144860,6 +144856,7 @@ rollrasen-rudi.de	05a9bb9e
 rollspack.co.nz	bb34c1bd
 rolmasterconveyors.ca	bb34c1bd
 rolser.com	05a9bb9e
+romaaroma.com.br	da39a3ee
 romaboho.myshopify.com	a9af6443
 romainesapparel.com	a9af6443
 romalarjewelry.com	bbc58b40
@@ -164892,7 +164889,7 @@ ticket2attraction.com	c63292ba
 ticketbox.vn	6c1d97ec
 ticketfairy.com	c70cd18b
 ticketlens.com	b8a7f046
-ticketmaster.com	5ed56deb
+ticketmaster.com	1cbd85ab
 ticketmaster.com.mx	20f01226
 ticketmaster.nl	d6cc3da6
 ticketmundi.com	87b5ccfc

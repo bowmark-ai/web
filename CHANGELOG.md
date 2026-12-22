@@ -7,6 +7,60 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.129.0 (2026-12-22)
+
+**Websites**
+
+- +21 websites, +249 functions, -9 websites, -150 functions. 172,882 websites and 1,818,057 functions in all.
+
+Added:
+
+- 19 websites, functions not listed yet:
+  - blackboxmycar.com
+  - bross.com.ar
+  - buchhandlung-otz.ch
+  - bushwear.co.uk
+  - clickwise.net
+  - ikigai.tn
+  - lavetir.com
+  - lazarocuero.com.ar
+  - ltsecurityinc.com
+  - magimix.com
+  - patioproductions.com
+  - romaaroma.com.br
+  - solar-stack.com
+  - sterlingmachinery.com
+  - thegirlwearing.com
+  - themedpharma.in
+  - tokenterminal.com
+  - tvwikilink4.org
+  - wildnightx.com
+- whatnow.com: `comingSoon`
+- ct.gov: `getDataset`, `queryDataset`, `searchDatasets`
+
+Changed:
+
+- nextdoor.com: added `getNeighborhood`, `listNeighborhoods`, `listRecommendationTopics`
+- ticketmaster.com: added `getOrder`
+- ign.com: added `listUserReviews`
+- texas.gov: added `upcomingSalesTaxOutlets`
+- preownedweddingdresses.com: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+
+Removed:
+
+- 2 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - hummel.net
+  - mysteryknivesbox.com
+- rivo.markets: `backtest`, `biggest_bets_today`, `create_bot`, `delete_bot`, `game_bets`, `get_account`, `get_bot`, `get_bot_audit`, `get_feedback_replies`, `get_market`, `get_moves`, `get_paper_account`, `get_positions`, `get_trader`, `get_trades`, `list_bots`, `market_odds`, `place_paper_order`, `search_markets`, `search_traders`, `send_feedback`, `sign_up`, `top_traders`, `trader_record`, `update_bot`
+- kolaboro.com: `compare_markets`, `compare_projects`, `database_stats`, `dataset_delta`, `dataset_files`, `delivery_delay_risk`, `developer_track_record`, `florida_condo`, `get_certificate`, `get_project`, `get_project_record`, `list_by_handover_year`, `list_fact_changes`, `market_stats`, `new_york_building`, `nsw_strata`, `project_evidence`, `project_history`, `project_quick_answer`, `public_log`, `registry_nearby`, `registry_project`, `search_projects`, `search_registry`, `search_text`, `transparency_proof`, `verify_signature`
+- notdone.app: `compare_models`, `list_categories`, `search_offers`
+- jackysbrandshop.com: `findSeoParams`, `getMegaMenuById`, `getPage`, `getPrimaryMegaMenu`, `getProduct`, `getStoreInfo`, `listAmBrandGetMoreFromThisBrandBlock`, `listAmbrandlist`, `listAmbrandslider`, `listCategories`, `listCategoryProducts`, `listMdCgr`, `listPickupLocations`, `read`, `resolveUrl`, `search`, `searchProducts`
+- moroso.com: `getBlogAuthor`, `getBlogCategory`, `getBlogPost`, `getBlogTag`, `getPage`, `getProduct`, `getStoreInfo`, `listBlogAuthors`, `listBlogCategories`, `listBlogComments`, `listBlogPosts`, `listBlogTags`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`
+- arrakoutdoor.de: `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`
+- giftcampaign.it: `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `read`, `resolveUrl`, `search`, `searchProducts`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.128.0 (2026-12-22)
 
 **Websites**

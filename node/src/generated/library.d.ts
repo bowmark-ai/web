@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 45fc5bb53c19333d952881e8a2edbcd32f9aa834316b3dcf4290e6e8dc149626
-// 104 capabilities, 1243 providers, 7812 typed functions, 20 refused.
+// Manifest version: ddbc774b006fe4cd1ce25bed601c30470668c9e2731063c5abf1430bcb2c1561
+// 104 capabilities, 1243 providers, 7814 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,849 sites under bowmark.sites, 471,915 functions, sharing 6,809 interface(s).
 //
@@ -85596,6 +85596,32 @@ interface IgnVideoList {
   items: IgnVideo[];
 }
 
+interface IgnUserReviewArgs {
+  gameSlug: string;
+}
+
+interface IgnUserReview {
+  id: string;
+  reviewer: string | null; // the reviewer's display name
+  reviewerNickname: string | null;
+  score: number | null; // the reviewer's 0-10 score
+  liked: boolean | null; // true = recommends the game
+  text: string;
+  isSpoiler: boolean;
+  platform: string | null;
+  helpfulCount: number | null;
+  reactionCount: number | null;
+  feedback: { name: string; positive: boolean }[];
+  createdAt: string | null;
+  updatedAt: string | null;
+}
+
+interface IgnUserReviewList {
+  gameSlug: string;
+  total: number | null; // IGN's reported total for the game
+  items: IgnUserReview[]; // the first page only (up to 20), most helpful first
+}
+
 interface IgnMapGame {
   gameSlug: string;
   gameName: string;
@@ -85788,6 +85814,12 @@ interface IgnChecklistList {
      * platform, IGN review score and verdict, community score and counts, wiki slug.
      */
     getGame(args: IgnGameArgs): Promise<IgnGame>;
+
+    /**
+     * Lists the first page (up to 20) of community reviews of a game, most helpful first, with
+     * each reviewer's score, recommend flag, text and feedback tags; reports IGN's total.
+     */
+    listUserReviews(args: IgnUserReviewArgs): Promise<IgnUserReviewList>;
   }
 }
 
@@ -160666,6 +160698,18 @@ interface TicketmasterSignedInOrderPage {
   coverage: ListCoverage; // How much of the order list this answer is; pass coverage.nextCursor back as cursor for older orders, null at the end
 }
 
+interface TicketmasterOrderDetail {
+  id: string;
+  status: string;
+  placedAt: string | null;
+  total: number | null;
+  currency: string | null;
+  event: string | null;
+  seats: string[];
+  delivery: string | null;
+  url: string;
+}
+
 interface TicketmasterEvent {
   id: string;
   name: string;
@@ -160825,6 +160869,12 @@ interface ListCoverage {
    * with venue, sale status and presale details. Search only, never buys.
    */
   interface Unit {
+    /**
+     * One of the signed-in caller's Ticketmaster orders in full: event, seats, price paid and
+     * delivery method. The id comes from listOrders.
+     */
+    getOrder(args: {order: string}, opts?: ConnectionOption): Promise<TicketmasterOrderDetail>;
+
     /**
      * The signed-in caller's own Ticketmaster orders, newest first — order number, date placed,
      * status, total and the order's page. Pass back nextCursor for older orders.
