@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,888 sites, generated 2026-12-22.
+# Every website Bowmark covers: 172,891 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -63027,6 +63027,7 @@ carolyn-wonderland.myshopify.com	Carolyn Wonderland	10
 carolyngibbsquilts.co.uk	Carolyn Gibbs Quilts	6
 caronboutique.com	Ska Studio Usa	8
 caronchaussures.com	caronchaussures.com	14
+carone.com.ar	carone.com.ar	28
 caronjoy.com	Caronjoy	6
 caroscleaning.myshopify.com	Caro's Cleaning Products	10
 carotilla.myshopify.com	CAROTILLA	10
@@ -84793,7 +84794,7 @@ foryour.myshopify.com	SotaShops	10
 foryour7thday.myshopify.com	For Your 7th Day	10
 foryourglory.co.uk	foryourglory	6
 foryourlegs.com	foryourlegs.com	14
-foryourlittleone.com	For Your Little One	22
+foryourlittleone.com	For Your Little One	9
 forza-pilates-shop.myshopify.com	Forza Pilates	10
 forza.nz	FORZA	22
 forzasports.com	Forza Sports	9
@@ -89040,7 +89041,7 @@ goddessglowskincare.myshopify.com	Goddessglowskincare	10
 goddesslove.com.au	Goddess Love - Soul Essence Healings & Readings Buderim	6
 goddesstemplegifts.co.uk	Goddess Temple Gifts	6
 godfreys.co.uk	Godfreys of Sevenoaks	6
-godisabove.com	God Is Above	22
+godisabove.com	God Is Above	9
 godisfabrica.com	Godis Fábrica	6
 godiva.com	GODIVA Chocolatier, Inc.	24
 godivassecretwigs.com	Godiva's Secret	22
@@ -106728,6 +106729,7 @@ laoriental.cl	Laoriental	4
 laoshidehua.com	Laoshidehua	4
 laotraonline.cl	La Otra SpA	22
 laowa.com.au	Laowa Lenses Australia (Venus Optics)	6
+laozhang.ai	laozhang.ai	3
 lapa.co.za	lapa.co.za	14
 lapaca-at.myshopify.com	La Paca	10
 lapagedepavoshop.myshopify.com	Lapagedepavoshop	10
@@ -108072,7 +108074,7 @@ les-patisseries-coraly.myshopify.com	Les Pâtisseries De Coraly	10
 les-paul-forum-inc-llp.myshopify.com	Les Paul Forum Inc, LLC	10
 les-petit-joueurs.myshopify.com	Les Petits Joueurs	10
 les-pionniers-shop.myshopify.com	H-Collected	10
-les-plantes-ile-de-france.com	Plante Île-de-France	24
+les-plantes-ile-de-france.com	Plante Île-de-France	9
 les-resistants-basiques.myshopify.com	La Totale	10
 les-thes-du-voyage.myshopify.com	Les Thés du Voyage	10
 les-toiles-blanches.myshopify.com	les toiles blanches	10
@@ -118671,6 +118673,7 @@ motifaith-fitness-hales-corners.myshopify.com	Motifaith Fitness - Hales Corners	
 motifmedical.com	motifmedical.com	25
 motifz.com.pk	Motifz	22
 motilalbanarsidass.com	Motilal Banarsidass	22
+motilaloswal.com	motilaloswal.com	28
 motion-clothing.myshopify.com	Motion Clothing	10
 motion-labs.myshopify.com	Motion Lab Systems	10
 motion.co.at	Motion.co.at	6
@@ -148438,7 +148441,7 @@ soup-club-merch-hub.myshopify.com	Soup Club Merch Hub	10
 soupercubes.com	Souper Cubes®	8
 souq2door.com	Souq2Door	6
 souqeshop.ro	Souqeshop	4
-souqscent.com	Souq Scent	9
+souqscent.com	Souq Scent	22
 souqstore.com.br	souqstore.com.br	14
 sour-media-shop.myshopify.com	SOUR!Media OnlineShop	10
 sour-sweets.com	sour-sweets.com	16

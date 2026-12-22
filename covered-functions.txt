@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 172,888 sites, generated 2026-12-22.
+# Every website Bowmark covers and the functions it has: 172,891 sites, generated 2026-12-22.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -68942,6 +68942,7 @@ carolyn-wonderland.myshopify.com	a9af6443
 carolyngibbsquilts.co.uk	bb34c1bd
 caronboutique.com	61e64875
 caronchaussures.com	97e5c747
+carone.com.ar	da39a3ee
 caronjoy.com	bb34c1bd
 caroscleaning.myshopify.com	a9af6443
 carotilla.myshopify.com	a9af6443
@@ -112643,6 +112644,7 @@ laoriental.cl	05a9bb9e
 laoshidehua.com	05a9bb9e
 laotraonline.cl	bbc58b40
 laowa.com.au	bb34c1bd
+laozhang.ai	da39a3ee
 lapa.co.za	76e0ca63
 lapaca-at.myshopify.com	a9af6443
 lapagedepavoshop.myshopify.com	a9af6443
@@ -124586,6 +124588,7 @@ motifaith-fitness-hales-corners.myshopify.com	a9af6443
 motifmedical.com	e39b41b2
 motifz.com.pk	bbc58b40
 motilalbanarsidass.com	bbc58b40
+motilaloswal.com	da39a3ee
 motion-clothing.myshopify.com	a9af6443
 motion-labs.myshopify.com	a9af6443
 motion.co.at	bb34c1bd
