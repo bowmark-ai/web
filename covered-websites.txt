@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 172,885 sites, generated 2026-12-22.
+# Every website Bowmark covers: 172,887 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -66333,7 +66333,7 @@ cleveland-clinic-canada.myshopify.com	Cleveland Clinic Canada	10
 cleveland-institute-of-art.myshopify.com	Cleveland Institute of Art	10
 cleveland-kids-book-bank-swag-shop-2.myshopify.com	Cleveland Kids' Book Bank Swag Shop	10
 cleveland-orchestra-store.myshopify.com	Cleveland Orchestra Store	10
-clevelandclinic.org	Cleveland Clinic	14
+clevelandclinic.org	Cleveland Clinic	16
 clevelandhomeoutlet.com	Cleveland Home Outlet	24
 clevelandorchestra.com	clevelandorchestra.com	25
 clevelandpunch.com	clevelandpunch.com	14
@@ -123866,6 +123866,7 @@ nottam.co	Nottam	4
 notte.cc	Notte	10
 nottingham-contemporary.myshopify.com	Shop Contemporary	10
 nottinghambooks.co.uk	Nottinghambooks	4
+nottinghamcollege.ac.uk	nottinghamcollege.ac.uk	15
 nottinghamhearing.co.uk	The Nottingham Hearing Practice	6
 nottinghamjanitorialsupplies.co.uk	Nottingham Janitorial Supplies	6
 nottyboy.com	NottyBoy®	6
@@ -141046,6 +141047,7 @@ samsthiti.net	Samsthiti	6
 samstoy.in	Sam's Toy World	24
 samsung.com	Samsung	15
 samsungair.co.za	Samsungair	4
+samsungmobileuspress.com	samsungmobileuspress.com	10
 samsungoutlet.com.pk	Samsungoutlet	4
 samsungparts.com	Samsung Parts	22
 samsungpartsusa.com	samsungpartsusa.com	14
@@ -141965,7 +141967,7 @@ schaefers.com	schaefers.com	8
 schaferssmokedfish.com	Schafer Fisheries	6
 schaffer-the-darklord.myshopify.com	Schaffer the Darklord	10
 schalling.se	Studio Schalling	6
-schamotte-shop.de	schamotte-shop.de	9
+schamotte-shop.de	schamotte-shop.de	12
 schandra.myshopify.com	Schandra	10
 schanzer-gwand.myshopify.com	SCHANZER GWAND	10
 schatten-pickups.myshopify.com	Schatten Pickups	10
@@ -148797,7 +148799,6 @@ spartoo.eu	spartoo.eu	3
 spartoo.fi	spartoo.fi	3
 spartoo.gr	spartoo.gr	3
 spartoo.hu	spartoo.hu	3
-spartoo.net	spartoo.net	3
 spartoo.nl	spartoo.nl	3
 spartoo.pl	spartoo.pl	3
 spartoo.pt	spartoo.pt	3
@@ -157206,7 +157207,7 @@ thehighclub.biz	TheHighClub	6
 thehighfivecompany.com	Thehighfivecompany	4
 thehighlife.club	The Highlife	6
 thehighroad.myshopify.com	The High Road	10
-thehill.com	The Hill	4
+thehill.com	The Hill	7
 thehillsideproject.myshopify.com	The Hillside Project	10
 thehippyseedcompany.com	The Hippy Seed Company	6
 thehireman.co.uk	The Hireman	6
@@ -160778,6 +160779,7 @@ tradesuperstoreonline.co.uk	Trade Superstore Online	22
 tradetested.co.nz	tradetested.co.nz	2
 tradeuno.com	TradeUNO Fabrics	22
 tradevehicleparts.co.uk	tradevehicleparts.co.uk	22
+tradevits.co.uk	tradevits.co.uk	9
 tradewindint.com	Tradewindint.com	6
 tradewindsorientalshop.co.uk	tradewindsorientalshop.co.uk	14
 tradeworkwear.co.nz	tradeworkwear.co.nz	16

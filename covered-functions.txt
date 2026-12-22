@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 172,885 sites, generated 2026-12-22.
+# Every website Bowmark covers and the functions it has: 172,887 sites, generated 2026-12-22.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1106,6 +1106,7 @@
 = 2fdd5e84 create_song_generation#a48152c7 edit_song_generation#5d1daef5 get_artist_details#dd0dbac7 get_song_generation_status#8909636b list_artist_examples#73052d9a list_artists#99a82ecf list_my_songs#984f3342 list_top_tracks#99a82ecf poll_song_generation_status#618bf954 remove_song_preview#f3966271
 = 2fe104b6 checkDeliveryAddress getLoyaltyProgram getMenu getMenuItem getOrderingOptions getPopularItems getReservationAvailability getRestaurant getRestaurantLocations getRestaurantOffers getReviews getWaitlistEstimate listCities listCityRestaurants read searchMenu searchReservations searchRestaurants
 = 2fe5a759 getCachedCurrency#36bfe66c getDependencyState#c486a81e getInstallmentPlans#36bfe66c getPage#2281b221 getProduct#1f2df331 getProductFinalPrice#d19a5075 getRequiresAction#5966bae8 getStoreInfo#36bfe66c getSwatchMediaData#d4c79257 listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmbrandlist#6ccd37ee listAmbrandslider#8d121501 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#823a21db resolveUrl#2ae161e6 searchProducts#5ac04471
+= 2feaf59a findDoctors findLocations getClinicalTrial getDepartment getDoctor getDoctorRatings getDrug getHealthArticle getLocation getWaitTimes listDepartments listHealthTopics searchClinicalTrials searchDrugs searchHealthLibrary searchSite
 = 2ff99b4b content_inventory#fe9d0a45 get_company_overview#a6449078 get_content#57f2775e list_categories#a6449078 list_content#dfae1d35 list_content_types#a6449078 search_content#65ad711b
 = 2fff1e9e getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmbrandlist#36a4c14e listAmbrandslider#3d4dc30e listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#cdd34119 resolveUrl#2ae161e6 searchProducts#42b77e18
 = 3003f8ac getReadOneLink#375cb448 listReadBlogPosts#ca06aec0 listReadBlogs#7c1f5e0d listReadDisruptions#ef261301 listReadEditableMultipleFileFieldFiless#973a4a63 listReadLinks#f6eeddb7 listReadMaps#42061177 listReadTags#42061177 read#86a91d90
@@ -1466,6 +1467,7 @@
 = 3e9c448a add_webhook_subscription#b832bec9 calculate_gridded#55047931 calculate_points#494d0bd0 calculate_threshold#c0e8d618 create_trigger#7193ad74 create_webhook#696383df delete_trigger#ca76bcc6 delete_webhook#2a4d28d1 delete_webhook_subscription#82048628 get_aggregated_observations#81699f07 get_all_soundings#9f8cfc48 get_archived_initialization_times#2bcad49b get_available_stations#d8c2d877 get_calculation_times#10cdc10b get_cdd#524bd7db get_climatology#20635615 get_climatology_summary#1b811ad8 get_constellation_status#9f0b1d20 get_current_location#20726e6b get_event_context#6ce3473b get_event_detail#44dec7f0 get_event_init_times#9e9ee4ff get_events#00ad70ba get_events_index#936bd9fd get_flight_path#77ddc61b get_flying_missions#58a772f3 get_gridded_forecast#d9ae0fc7 get_hdd#3c05013d get_initialization_times#023bf991 get_interpolated_point_forecast#36b7c545 get_interpolated_sounding#85ba298c get_mcp_status#daea6ffc get_mission_launch_site#20726e6b get_point_forecast#d280be2f get_point_forecast_conditions#2d11b611 get_predicted_flight_path#20726e6b get_raw_observations#81699f07 get_recent_asos_observations#6f5e86c7 get_run_information#1199f290 get_sounding#349b2b4c get_trigger#ca76bcc6 get_tropical_cyclone_detail#a5d45edf get_tropical_cyclone_init_times#e9ad1566 get_tropical_cyclones#4d437a24 get_tropical_cyclones_index#7e17e90f get_uv_index#f8f14227 get_variables#54e15889 get_weather_context#0c2fb473 get_webhook#2a4d28d1 get_weighted_cloud_cover#5ca36c78 get_weighted_power_pool_summary#26a4e2ce get_weighted_solar_radiation#5ca36c78 get_weighted_wind#26a4e2ce get_weighted_wind_solar_metadata#95784c41 list_api_endpoints#daea6ffc list_triggers#20d20ade list_webhooks#390f544b ping_webhook_subscription#82048628 read_api_docs#31e5a06e read_custom_calculations_guide#daea6ffc update_trigger#13641e29 update_webhook#95740458 update_webhook_subscription#e22d9236 validate_calculation#f33a0d87
 = 3eaa6e85 ask_business#38a6348b cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#478dd105 create_cart#7859511f create_checkout#28d62b5e findNearbyDealers get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 search_catalog#00f04bbe update_cart#e19c1555 update_checkout#b07b0bbe
 = 3eb4a5ec get_card_value#1572e723 get_set#42d9a2e4 search_cards#c0c58f96 search_sets#48885741
+= 3ebc001f getArticle listLatestArticles listSectionArticles listSections listTopicArticles searchArticles searchTopics
 = 3ebe56c2 about_consider#43bbb185 find_companies_to_help#daea6ffc find_similar_people_or_cofounder#daea6ffc founder_brief#daea6ffc job_details#3280bb49 lookup_search_values#19841921 match_talent_and_jobs#daea6ffc portfolio_dashboard#b9a96d14 profile_details#d12d980f search_companies#1dbffef4 search_jobs#3864fb62 search_talent#45ab1a7e show_companies#78c2a03d show_jobs#f2c1ac77 show_people#629761a6 talent_newsletter#daea6ffc workspace_and_permissions#43bbb185
 = 3ecac0ca getTitle get_review_summary#562b051d navigate_to_discovery#871ea196 navigate_to_login#7c665cac search
 = 3ecf0b50 checkStock findStores getProduct search
@@ -2909,7 +2911,6 @@
 = 7e2ab788 join_deals_list_form#0f142a10
 = 7e2f43ea getAdvertisement#5966bae8 getChatbotPayload#5966bae8 getCheckNewMagazineContent#36bfe66c getDisplayReview#34ab86b4 getGnbCategories#9ea1707b getKsGnbMenu#5966bae8 getLikedReviews#5966bae8 getLiveCommerceData#5966bae8 getNewArrivalProductTotalCount#5966bae8 getPopupList#82de3478 listBrandByKo#94f49776 listBrands#36bfe66c listCommonCategories#36bfe66c listCommunityAbility#5966bae8 listCommunityEmoji#5966bae8 listCommunityInterest#5966bae8 listCommunitySubject#36bfe66c listContentBrands#5966bae8 listIntangibleProducts#8839e9ee listParentsCategories#5966bae8 listPersonalizeKeywords#ad4d8fe1 listPersonalizeSubstituteBrands#91b87b43 listPersonalizeSubstituteCategories#91b87b43 read#1f2dacab searchAutocompleteSearchKeywords#73cbc616
 = 7e3705e6 build_outfit#c775f5a2 get_price_history#e0987bf4 search_products#001e7c02 show_products#4d8118ef
-= 7e6e9fa8 findDoctors findLocations getClinicalTrial getDepartment getDoctor getDrug getHealthArticle getLocation listDepartments listHealthTopics searchClinicalTrials searchDrugs searchHealthLibrary searchSite
 = 7e71b395 list_pages#a6449078 read_page#b2814ef5 search_docs#da495242
 = 7e804758 create_ad#9bbe2375 get_ad_detail#9476c120 get_ad_detail_for_edit#51b5f7b8 get_latest_ads#9fec5305 get_my_activity#e7cd6126 get_my_profile#99a82ecf list_ads_for_member#e7cd6126 list_my_ads#e7cd6126 my_ads#e7cd6126 pause_ad#51b5f7b8 reactivate_ad#51b5f7b8 repost_ad#51b5f7b8 resume_ad#51b5f7b8 search_ads#fbcbe26e show_ad_content#9476c120 unpause_ad#51b5f7b8 update_ad#391c320c
 = 7e819bbe getProduct listCategories listProducts searchProducts search_products#e6f5961e
@@ -4799,7 +4800,6 @@
 = ce4f4fd0 getProduct#eebb93b9 listCategories#dbd29ec5 listProducts#8869c6c7 read#3787b9fb
 = ce4fe554 find_similar_antiques#2f0149a5 get_antique_details#0dca3a2e get_catalog_filters#6df350d5 get_dealer_details#7175cb9b search_antiques#4d55a0b5 search_by_natural_language#4d55a0b5 search_dealers#db48702d
 = ce59fc45 calc_bandwidth#a9e7d192 compare_products#b5050bac get_article#e65a17de get_product#b6709603 latency_budget#895411d0 list_categories#2de857c3 prepare_quote_request#76833b21 search_knowledge#5035fb75 search_products#0c4f7dcb
-= ce69a2cf getArticle listLatestArticles listSections searchArticles
 = ce6a571d getDye#1cc364b4 getMicroscope#fcaef562 getOrganism#52e177a9 getProtein#95f1446d getReference#3d6b1e6a getState#52e177a9 listDyes#36bfe66c listMicroscopes#36bfe66c listOrganisms#36bfe66c listProteins#bf818886 listProteins2#36bfe66c listReferences#36bfe66c listSpectra#4f78669a listSpectrum#52e177a9 listStates#5966bae8 read#e6093c56
 = ce83d6cc getAmGetSlider#b766b1cb getAmGetSliderWidget#03be48e2 getAmLabelSetting#36bfe66c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#5966bae8 getPage#2281b221 getProduct#edb50186 getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmLabelProvider#757fa662 listAmbrandlist#36a4c14e listAmbrandslider#8d121501 listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c read#0abb59fb resolveUrl#2ae161e6 searchProducts#5ac04471
 = ce84e39b findSeoParams#aaf3a457 getDefaultIpData#5966bae8 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmbrandlist#6ccd37ee listAmbrandslider#8d121501 listAmfeaturedWidget#b5d51a9a listCategories#36bfe66c listCategoryProducts#f692c99c listDefaultSorting#b66e790d listPickupLocations#c8bb71b4 read#29dc0eb7 resolveUrl#2ae161e6 searchProducts#5ac04471
@@ -72242,7 +72242,7 @@ cleveland-clinic-canada.myshopify.com	a9af6443
 cleveland-institute-of-art.myshopify.com	a9af6443
 cleveland-kids-book-bank-swag-shop-2.myshopify.com	a9af6443
 cleveland-orchestra-store.myshopify.com	a9af6443
-clevelandclinic.org	7e6e9fa8
+clevelandclinic.org	2feaf59a
 clevelandhomeoutlet.com	a8234137
 clevelandorchestra.com	8666aae8
 clevelandpunch.com	97e5c747
@@ -129775,6 +129775,7 @@ nottam.co	05a9bb9e
 notte.cc	a9af6443
 nottingham-contemporary.myshopify.com	a9af6443
 nottinghambooks.co.uk	05a9bb9e
+nottinghamcollege.ac.uk	da39a3ee
 nottinghamhearing.co.uk	bb34c1bd
 nottinghamjanitorialsupplies.co.uk	bb34c1bd
 nottyboy.com	bb34c1bd
@@ -146955,6 +146956,7 @@ samsthiti.net	bb34c1bd
 samstoy.in	a8234137
 samsung.com	ce1c272a
 samsungair.co.za	05a9bb9e
+samsungmobileuspress.com	da39a3ee
 samsungoutlet.com.pk	05a9bb9e
 samsungparts.com	bbc58b40
 samsungpartsusa.com	97e5c747
@@ -154706,7 +154708,6 @@ spartoo.eu	3fef4aaa
 spartoo.fi	3fef4aaa
 spartoo.gr	3fef4aaa
 spartoo.hu	3fef4aaa
-spartoo.net	3fef4aaa
 spartoo.nl	3fef4aaa
 spartoo.pl	3fef4aaa
 spartoo.pt	3fef4aaa
@@ -163115,7 +163116,7 @@ thehighclub.biz	bb34c1bd
 thehighfivecompany.com	05a9bb9e
 thehighlife.club	bb34c1bd
 thehighroad.myshopify.com	a9af6443
-thehill.com	ce69a2cf
+thehill.com	3ebc001f
 thehillsideproject.myshopify.com	a9af6443
 thehippyseedcompany.com	bb34c1bd
 thehireman.co.uk	bb34c1bd
@@ -166687,6 +166688,7 @@ tradesuperstoreonline.co.uk	be33a561
 tradetested.co.nz	58aa4f9f
 tradeuno.com	bbc58b40
 tradevehicleparts.co.uk	bbc58b40
+tradevits.co.uk	da39a3ee
 tradewindint.com	bb34c1bd
 tradewindsorientalshop.co.uk	97e5c747
 tradeworkwear.co.nz	5da14095

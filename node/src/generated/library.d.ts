@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 783b79af10d0678f9a2a84b6a6232dc48e1b8c3245ae779f57944a6cb4129628
-// 104 capabilities, 1244 providers, 7816 typed functions, 20 refused.
+// Manifest version: 3c82d8963b145dcf377e9f5650feb54821bb259e9b86f96f00f305444c45e11e
+// 104 capabilities, 1244 providers, 7821 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,859 sites under bowmark.sites, 471,557 functions, sharing 6,820 interface(s).
 //
@@ -41034,6 +41034,39 @@ interface ListCoverage {
   nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
+interface GetWaitTimesArgs {
+  query?: string; // filter by site name or city
+}
+
+interface WaitTimes {
+  total: number;
+  updatedAt: string | null;
+  unit: string;
+  items: WaitTimeRow[];
+  coverage: ListCoverage;
+}
+
+interface WaitTimeRow {
+  id: string;
+  name: string;
+  address: string | null;
+  phone: string | null;
+  hours: string | null; // Today's open and close instants, as the site prints them
+  averageWait: number | null; // The site's own figure; it states no unit
+  longestCurrentWait: number | null;
+  patientsWaiting: number | null;
+  patientsInAverage: number | null;
+  updatedAt: string | null;
+}
+
+interface DoctorRatings {
+  id: string;
+  name: string;
+  rating: number | null;
+  ratingCount: number | null;
+  organization: { ratingCount: number; averageRating: number }; // Clinic-wide patient rating summary from the site's physician-ratings door
+}
+
   /**
    * Cleveland Clinic: Health Library articles and drugs, Find a Doctor, locations and wait
    * times, clinical trials and the Health Essentials blog — all logged out.
@@ -41101,6 +41134,18 @@ interface ListCoverage {
      * location and appointment links.
      */
     getDepartment(args: GetDepartmentArgs): Promise<Department>;
+
+    /**
+     * Read one provider's patient rating and rating count by id, beside Cleveland Clinic's
+     * clinic-wide rating summary.
+     */
+    getDoctorRatings(args: GetDoctorArgs): Promise<DoctorRatings>;
+
+    /**
+     * Read the current ExpressCare / urgent-care wait figures per Cleveland Clinic site,
+     * optionally filtered by name or city.
+     */
+    getWaitTimes(args: GetWaitTimesArgs): Promise<WaitTimes>;
 
     /**
      * Search Cleveland Clinic clinical trials by condition or keyword; each row's url goes to
@@ -159164,6 +159209,42 @@ interface SectionList {
   coverage: ListCoverage;
 }
 
+interface SectionArticlesArgs {
+  limit?: number; // 1-50, default 10
+  page?: number; // 1-based, default 1
+  after?: string; // coverage.nextCursor from the last answer
+  section: string;
+}
+
+interface Topic {
+  kind: string; // person_tags, organization_tags, tags, company_tags, province_state_tags or country_tags
+  id: number;
+  name: string;
+  slug: string;
+  url: string;
+  articleCount: number;
+}
+
+interface SearchTopicsArgs {
+  query: string;
+  kind?: string; // limit to one kind; default all six
+  limit?: number; // 1-50 per kind, default 10
+  after?: string; // coverage.nextCursor from the last answer
+}
+
+interface TopicList {
+  items: Topic[];
+  coverage: ListCoverage;
+}
+
+interface TopicArticlesArgs {
+  limit?: number; // 1-50, default 10
+  page?: number; // 1-based, default 1
+  after?: string; // coverage.nextCursor from the last answer
+  kind?: string; // a searchTopics row's kind; default person_tags
+  id: number;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -159196,6 +159277,18 @@ interface ListCoverage {
      * children.
      */
     listSections(args: ListSectionsArgs): Promise<SectionList>;
+
+    /** List the newest articles in one Hill section, by slug or id from listSections. */
+    listSectionArticles(args: SectionArticlesArgs): Promise<ArticlePage>;
+
+    /**
+     * Find Hill topic pages (people, organizations, places, tags) by name; rows carry the kind and
+     * id listTopicArticles takes.
+     */
+    searchTopics(args: SearchTopicsArgs): Promise<TopicList>;
+
+    /** List the newest articles on one topic page, from a searchTopics row. */
+    listTopicArticles(args: TopicArticlesArgs): Promise<ArticlePage>;
   }
 }
 

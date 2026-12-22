@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 783b79af10d0678f9a2a84b6a6232dc48e1b8c3245ae779f57944a6cb4129628
-# 104 capabilities, 1244 providers, 7788 typed functions, 20 refused.
+# Manifest version: 3c82d8963b145dcf377e9f5650feb54821bb259e9b86f96f00f305444c45e11e
+# 104 capabilities, 1244 providers, 7793 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -26359,6 +26359,39 @@ class Prv_cleveland_clinic_Department_Out(TypedDict):
 class Prv_cleveland_clinic_Department_Out_links_item_Out(TypedDict):
     label: str
     url: str
+
+class Prv_cleveland_clinic_DoctorRatings_Out(TypedDict):
+    id: str
+    name: str
+    rating: float | None
+    ratingCount: float | None
+    organization: Prv_cleveland_clinic_DoctorRatings_Out_organization_Out
+
+class Prv_cleveland_clinic_DoctorRatings_Out_organization_Out(TypedDict):
+    ratingCount: float
+    averageRating: float
+
+class Prv_cleveland_clinic_GetWaitTimesArgs_In(TypedDict):
+    query: NotRequired[str]
+
+class Prv_cleveland_clinic_WaitTimes_Out(TypedDict):
+    total: float
+    updatedAt: str | None
+    unit: str
+    items: list[Prv_cleveland_clinic_WaitTimeRow_Out]
+    coverage: Prv_cleveland_clinic_ListCoverage_Out
+
+class Prv_cleveland_clinic_WaitTimeRow_Out(TypedDict):
+    id: str
+    name: str
+    address: str | None
+    phone: str | None
+    hours: str | None
+    averageWait: float | None
+    longestCurrentWait: float | None
+    patientsWaiting: float | None
+    patientsInAverage: float | None
+    updatedAt: str | None
 
 class Prv_cleveland_clinic_SearchClinicalTrialsArgs_In(TypedDict):
     limit: NotRequired[float]
@@ -106032,6 +106065,37 @@ class Prv_thehill_Section_Out(TypedDict):
     parentId: float | None
     articleCount: float
 
+class Prv_thehill_SectionArticlesArgs_In(TypedDict):
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+    section: str
+
+class Prv_thehill_SearchTopicsArgs_In(TypedDict):
+    query: str
+    kind: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_thehill_TopicList_Out(TypedDict):
+    items: list[Prv_thehill_Topic_Out]
+    coverage: Prv_thehill_ListCoverage_Out
+
+class Prv_thehill_Topic_Out(TypedDict):
+    kind: str
+    id: float
+    name: str
+    slug: str
+    url: str
+    articleCount: float
+
+class Prv_thehill_TopicArticlesArgs_In(TypedDict):
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+    kind: NotRequired[str]
+    id: float
+
 class Prv_thepioneerwoman_PioneerWomanSearchArgs_In(TypedDict):
     query: str
 
@@ -137389,6 +137453,16 @@ class Prv_cleveland_clinic(Protocol):
     async def getDepartment(self, args: Prv_cleveland_clinic_GetDepartmentArgs_In, /) -> Prv_cleveland_clinic_Department_Out:
         """Read one institute or department by slug or url: overview, and its staff,
         clinical-trial, location and appointment links.
+        """
+
+    async def getDoctorRatings(self, args: Prv_cleveland_clinic_GetDoctorArgs_In, /) -> Prv_cleveland_clinic_DoctorRatings_Out:
+        """Read one provider's patient rating and rating count by id, beside Cleveland Clinic's
+        clinic-wide rating summary.
+        """
+
+    async def getWaitTimes(self, args: Prv_cleveland_clinic_GetWaitTimesArgs_In, /) -> Prv_cleveland_clinic_WaitTimes_Out:
+        """Read the current ExpressCare / urgent-care wait figures per Cleveland Clinic site,
+        optionally filtered by name or city.
         """
 
     async def searchClinicalTrials(self, args: Prv_cleveland_clinic_SearchClinicalTrialsArgs_In, /) -> Prv_cleveland_clinic_TrialPage_Out:
@@ -175191,6 +175265,17 @@ class Prv_thehill(Protocol):
         """List The Hill's sections and subsections with the ids and slugs; filter to one parent's
         children.
         """
+
+    async def listSectionArticles(self, args: Prv_thehill_SectionArticlesArgs_In, /) -> Prv_thehill_ArticlePage_Out:
+        """List the newest articles in one Hill section, by slug or id from listSections."""
+
+    async def searchTopics(self, args: Prv_thehill_SearchTopicsArgs_In, /) -> Prv_thehill_TopicList_Out:
+        """Find Hill topic pages (people, organizations, places, tags) by name; rows carry the kind
+        and id listTopicArticles takes.
+        """
+
+    async def listTopicArticles(self, args: Prv_thehill_TopicArticlesArgs_In, /) -> Prv_thehill_ArticlePage_Out:
+        """List the newest articles on one topic page, from a searchTopics row."""
 
 class Prv_thepioneerwoman(Protocol):
     """Search The Pioneer Woman (Ree Drummond) recipes and read one recipe's ingredients,

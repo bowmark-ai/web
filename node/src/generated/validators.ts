@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 783b79af10d0678f9a2a84b6a6232dc48e1b8c3245ae779f57944a6cb4129628
-// 7788 checked, 20 unchecked.
+// Manifest version: 3c82d8963b145dcf377e9f5650feb54821bb259e9b86f96f00f305444c45e11e
+// 7793 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "783b79af10d0678f9a2a84b6a6232dc48e1b8c3245ae779f57944a6cb4129628",
+  "version": "3c82d8963b145dcf377e9f5650feb54821bb259e9b86f96f00f305444c45e11e",
   "units": {
     "address_validation": {
       "defs": {
@@ -53956,6 +53956,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GetWaitTimesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "ListDepartmentsArgs": {
           "k": "object",
           "props": [
@@ -54306,6 +54318,26 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getDoctorRatings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetDoctorArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getWaitTimes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetWaitTimesArgs"
+            },
+            "optional": false
+          }
+        ],
         "searchClinicalTrials": [
           {
             "name": "args",
@@ -54338,20 +54370,22 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchSite": "1859cfdca23032d9",
-        "searchDrugs": "dfa9329ce86dc10f",
-        "getDrug": "c47901aa16104c2f",
-        "findDoctors": "4c3692ac48e4675f",
-        "getDoctor": "9078aea93796c0da",
-        "findLocations": "d8135309879da3a0",
-        "getLocation": "1eef4d2acfe72acf",
-        "getHealthArticle": "7847ad057c3add05",
-        "searchHealthLibrary": "654f65547103cabb",
-        "listDepartments": "553f894d6ba6e84c",
-        "getDepartment": "0ba6b2a9a862b460",
-        "searchClinicalTrials": "776a4c905c96bad3",
-        "getClinicalTrial": "65c43cc6ccbc5f85",
-        "listHealthTopics": "7aa2aa6a185a4525"
+        "searchSite": "c118133f29051a88",
+        "searchDrugs": "f25bfe9168f7828d",
+        "getDrug": "ca80f9fa976a41ff",
+        "findDoctors": "81ed9eb1df28dabd",
+        "getDoctor": "a784287b8330eabe",
+        "findLocations": "4e6b83e80667ffe4",
+        "getLocation": "7b3f52a9c30cf6a6",
+        "getHealthArticle": "bcd92a9302b08a53",
+        "searchHealthLibrary": "7c312e4e00417223",
+        "listDepartments": "ac46fc5850e09b50",
+        "getDepartment": "e21c055ef19e125f",
+        "getDoctorRatings": "ba6f9c39166cd315",
+        "getWaitTimes": "a9aeaabe309634e5",
+        "searchClinicalTrials": "8fa1aeed6a4be098",
+        "getClinicalTrial": "9acc07a704bdd9be",
+        "listHealthTopics": "e20d435d0b784fef"
       }
     },
     "providers.cliniko": {
@@ -231017,6 +231051,112 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "SearchTopicsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "kind",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SectionArticlesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "section",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "TopicArticlesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "kind",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "id",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            }
+          ]
         }
       },
       "functions": {
@@ -231059,13 +231199,46 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "listSectionArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SectionArticlesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchTopics": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchTopicsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listTopicArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TopicArticlesArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchArticles": "a999cf23564f28a1",
-        "getArticle": "843ae1e76a04c8d2",
-        "listLatestArticles": "b33eb70489db824b",
-        "listSections": "c524c179e63ff432"
+        "searchArticles": "1c7002094c61dcd0",
+        "getArticle": "3a75e51f934ac157",
+        "listLatestArticles": "8a3d007926c6264c",
+        "listSections": "788adee77f1521f7",
+        "listSectionArticles": "20f2cdb43930db3d",
+        "searchTopics": "6f8daca31f72236a",
+        "listTopicArticles": "aa44259f1ed54ff5"
       }
     },
     "providers.thepioneerwoman": {
