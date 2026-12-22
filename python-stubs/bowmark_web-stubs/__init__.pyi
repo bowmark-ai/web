@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 102240619036f32549e03c0b6949fa2f47394b78e5619e8ee9ba94c14e9d4146
-# 104 capabilities, 1246 providers, 7802 typed functions, 20 refused.
+# Manifest version: b97f76cf27c61b409c59f3b3f4bb6411ca25e5e014d7d3523e9e3896aba19e83
+# 104 capabilities, 1246 providers, 7805 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -680,6 +680,7 @@ class Cap_business_resolve_business_In(TypedDict):
     domain: NotRequired[str]
     company: NotRequired[str]
     address: NotRequired[str]
+    checkAddress: NotRequired[str]
 
 class Cap_business_businessResolveResult_Out(TypedDict):
     basics: Cap_business_businessBasics_Out
@@ -696,6 +697,7 @@ class Cap_business_businessBasics_Out(TypedDict):
     linkedin: str | None
     googleListing: str | None
     social: list[Cap_business_businessSocialLink_Out]
+    addressOnSite: NotRequired[bool | None]
 
 class Cap_business_businessSocialLink_Out(TypedDict):
     network: str
@@ -733,6 +735,7 @@ class Cap_business_businessBasics_In(TypedDict):
     linkedin: str | None
     googleListing: str | None
     social: Sequence[Cap_business_businessSocialLink_In]
+    addressOnSite: NotRequired[bool | None]
 
 class Cap_business_businessSocialLink_In(TypedDict):
     network: str
@@ -18748,6 +18751,7 @@ class Prv_bricklink_BricklinkOffersArgs_In(TypedDict):
     itemId: float
     colorId: NotRequired[float]
     condition: NotRequired[Literal["new"] | Literal["used"]]
+    sellerCountry: NotRequired[str]
     page: NotRequired[float]
     perPage: NotRequired[float]
 
@@ -28883,6 +28887,16 @@ class Prv_costar_CostarArticle_Out(TypedDict):
     publishedAt: str | None
     isFree: bool
 
+class Prv_costco_CostcoAddress_Out(TypedDict):
+    id: str
+    name: str | None
+    line1: str
+    line2: str | None
+    city: str | None
+    state: str | None
+    postalCode: str | None
+    isDefault: bool | None
+
 class Prv_costco_CostcoWarehouseReceipt_Out(TypedDict):
     id: str
     purchasedAt: str | None
@@ -36692,6 +36706,7 @@ class Prv_ebay_search_args_u1_In(TypedDict):
     query: str
     limit: NotRequired[float]
     marketplace: NotRequired[Literal["US"] | Literal["DE"]]
+    source: NotRequired[Literal["api"] | Literal["site"]]
 
 class Prv_ebay_ebayItem_Out(TypedDict):
     itemId: str
@@ -36702,6 +36717,7 @@ class Prv_ebay_ebayItem_Out(TypedDict):
     url: str
     imageUrl: str | None
     seller: str | None
+    source: NotRequired[Literal["api"] | Literal["site"]]
 
 class Prv_ebay_ebayItem_Out_price_u0_Out(TypedDict):
     value: str
@@ -36710,6 +36726,7 @@ class Prv_ebay_ebayItem_Out_price_u0_Out(TypedDict):
 class Prv_ebay_getItem_args_u1_In(TypedDict):
     itemId: str
     marketplace: NotRequired[Literal["US"] | Literal["DE"]]
+    source: NotRequired[Literal["api"] | Literal["site"]]
 
 class Prv_ebay_ebayItemDetail_Out(TypedDict):
     itemId: str
@@ -36725,6 +36742,7 @@ class Prv_ebay_ebayItemDetail_Out(TypedDict):
     shipping: Prv_ebay_ebayItemDetail_Out_shipping_u0_Out | None
     currentBidPrice: Prv_ebay_ebayItemDetail_Out_currentBidPrice_u0_Out | None
     bidCount: float | None
+    source: NotRequired[Literal["api"] | Literal["site"]]
 
 class Prv_ebay_ebayItemDetail_Out_price_u0_Out(TypedDict):
     value: str
@@ -36756,11 +36774,13 @@ class Prv_ebay_searchByCategory_args_u1_In(TypedDict):
     categoryId: str
     query: NotRequired[str]
     limit: NotRequired[float]
+    source: NotRequired[Literal["api"] | Literal["site"]]
 
 class Prv_ebay_getSellerListings_args_In(TypedDict):
     seller: str
     query: str
     limit: NotRequired[float]
+    source: NotRequired[Literal["api"] | Literal["site"]]
 
 class Prv_ebay_getSellerProfile_args_u1_In(TypedDict):
     seller: str
@@ -36866,6 +36886,7 @@ class Prv_ebay_ebayWatchlistItem_Out(TypedDict):
     url: str
     imageUrl: str | None
     seller: str | None
+    source: NotRequired[Literal["api"] | Literal["site"]]
     watchlistPosition: float
 
 class Prv_ebay_ebayWatchlistItem_Out_price_u0_Out(TypedDict):
@@ -36921,6 +36942,18 @@ class Prv_ecosia_MyImpact_Out(TypedDict):
     growthPoints: float
     seeds: float
     streaks: float | None
+
+class Prv_ecosia_ChatArgs_In(TypedDict):
+    id: str
+
+class Prv_ecosia_ChatDetail_Out(TypedDict):
+    id: str
+    title: str
+    messages: list[Prv_ecosia_ChatDetail_Out_messages_item_Out]
+
+class Prv_ecosia_ChatDetail_Out_messages_item_Out(TypedDict):
+    role: str
+    text: str
 
 class Prv_ecosia_ChatList_Out(TypedDict):
     chats: list[Prv_ecosia_ChatList_Out_chats_item_Out]
@@ -99025,12 +99058,14 @@ class Prv_spotify_SpotifySearchOptions_In(TypedDict):
     types: NotRequired[Sequence[Literal["track"] | Literal["album"] | Literal["artist"] | Literal["playlist"] | Literal["show"] | Literal["episode"]]]
     limit: NotRequired[float]
     market: NotRequired[str]
+    source: NotRequired[Literal["api"] | Literal["site"]]
 
 class Prv_spotify_SpotifySearchResult_Out(TypedDict):
     query: str
     results: list[Prv_spotify_SpotifySearchItem_Out]
     totals: Mapping[str, float]
     warnings: list[str]
+    source: Literal["api"] | Literal["site"]
 
 class Prv_spotify_SpotifySearchItem_Out(TypedDict):
     type: Literal["track"] | Literal["album"] | Literal["artist"] | Literal["playlist"] | Literal["show"] | Literal["episode"]
@@ -99464,6 +99499,7 @@ class Prv_spotify_SpotifyMarkets_Out(TypedDict):
 class Prv_spotify_searchPlaylists_opts_In(TypedDict):
     limit: NotRequired[float]
     market: NotRequired[str]
+    source: NotRequired[Literal["api"] | Literal["site"]]
 
 class Prv_spotify_SpotifyGenreSeeds_Out(TypedDict):
     genres: list[str]
@@ -105140,6 +105176,12 @@ class Prv_theatlantic_followTopic_request_In(TypedDict):
 
 class Prv_theatlantic_followTopic_return_Out(TypedDict):
     followed: Literal[True]
+
+class Prv_theatlantic_setCommentUsername_request_In(TypedDict):
+    username: str
+
+class Prv_theatlantic_setCommentUsername_return_Out(TypedDict):
+    username: str
 
 class Prv_theatlantic_unfollowTopic_request_In(TypedDict):
     topicNames: Sequence[str]
@@ -126250,7 +126292,11 @@ class Cap_search(Protocol):
         it answers fewer than `limit` but at least half of it, its second page is read too (one
         more metered ask) and its new rows are appended, and the run's `notes` say how many came
         from it. An empty second page is asked once more before it is believed, and a page still
-        short of `limit` says so, and why, in `notes`.
+        short of `limit` says so, and why, in `notes`. Google reads every word as required, so a
+        query padded with generic words ("alternatives comparison forum discussions") can answer
+        1-2 rows: when Google answers under half of `limit` and the query carries two or more
+        such words, it is asked once more without them, the new rows follow yours, and an
+        advisory warning names the wider query they answer.
         """
 
     async def news(self, query: str | Cap_search_news_query_u1_In, limit: float | None = None, options: Cap_search_CallOptions_In | None = None, /) -> Cap_search_SearchNewsResult_Out:
@@ -138780,6 +138826,11 @@ class Prv_costco(Protocol):
     brand, face value and price.
     """
 
+    async def listAddresses(self, opts: ConnectionOption | None = None, /) -> list[Prv_costco_CostcoAddress_Out]:
+        """The signed-in member's saved Costco shipping addresses: id, name, street lines, city,
+        state, postal code and which one is the default.
+        """
+
     async def listWarehouseReceipts(self, opts: ConnectionOption | None = None, /) -> list[Prv_costco_CostcoWarehouseReceipt_Out]:
         """The signed-in member's in-warehouse receipts from the last year: receipt barcode, date,
         warehouse, total and the items on each.
@@ -142650,34 +142701,49 @@ class Prv_ebay(Protocol):
     async def search(self, args: str | Prv_ebay_search_args_u1_In, /) -> list[Prv_ebay_ebayItem_Out]:
         """Runs an eBay item search through eBay's documented Browse API — title, price, condition,
         buying option (auction/fixed-price/best-offer), seller and the item's own ebay.com URL.
-        Requires the caller's eBay OAuth key. `limit` caps the row count (default 20, ceiling
-        200). `marketplace: "DE"` searches the German marketplace, ebay.de, instead — euro
-        prices and ebay.de URLs. Without a key no ebay.de listing is reachable from this
-        provider: there is no keyless German search door, so say a key is needed rather than
-        answering with ebay.com results.
+        No key needed: without one (or with a key eBay refuses) it reads eBay's own www.ebay.com
+        pages in a browser (slower, ~30-45 s; seller null on search rows); your eBay OAuth key
+        uses the Browse API. `limit` caps the row count (default 20, ceiling 200). `marketplace:
+        "DE"` searches the German marketplace, ebay.de, instead — euro prices and ebay.de URLs;
+        with no key that reads ebay.de's own search page. `source` on each result says which
+        door answered; `source: "api"` forces the Browse API (never falls back), `source:
+        "site"` forces eBay's own page (never spends the key).
         """
 
     async def getItem(self, args: str | Prv_ebay_getItem_args_u1_In, /) -> Prv_ebay_ebayItemDetail_Out:
         """Reads one eBay listing through the documented Browse API by item id (`137474897118`, or
         `v1|110034424734|0`) or an ebay.com/itm/ URL — title, price, condition, buying options,
         seller feedback, item location, the site's own default shipping option, and current bid
-        / bid count for an active auction. Requires the caller's eBay OAuth key. An ebay.de/itm/
-        URL, or `{ itemId, marketplace: "DE" }`, reads the listing on ebay.de.
+        / bid count for an active auction. No key needed: without one (or with a key eBay
+        refuses) it reads eBay's own www.ebay.com pages in a browser (slower, ~30-45 s); your
+        eBay OAuth key uses the Browse API. With no key the id must carry the numeric listing id
+        (a bare id, `v1|<id>|0` or an /itm/ URL). `source` on each result says which door
+        answered; `source: "api"` forces the Browse API (never falls back), `source: "site"`
+        forces eBay's own page (never spends the key). An ebay.de/itm/ URL, or `{ itemId,
+        marketplace: "DE" }`, reads the listing on ebay.de.
         """
 
     async def searchByCategory(self, args: str | Prv_ebay_searchByCategory_args_u1_In, /) -> list[Prv_ebay_ebayItem_Out]:
         """Searches one eBay category through the documented Browse API by id (e.g. `"15709"` for
         Men's Athletic Shoes), with an optional keyword query narrowing within the category.
-        Returns listing title, price, condition, buying option, seller and item URL. Requires
-        the caller's eBay OAuth key. `limit` caps the row count (default 20, ceiling 200).
+        Returns listing title, price, condition, buying option, seller and item URL. No key
+        needed: without one (or with a key eBay refuses) it reads eBay's own www.ebay.com pages
+        in a browser (slower, ~30-45 s; seller null on search rows); your eBay OAuth key uses
+        the Browse API. `limit` caps the row count (default 20, ceiling 200). `source` on each
+        result says which door answered; `source: "api"` forces the Browse API (never falls
+        back), `source: "site"` forces eBay's own page (never spends the key).
         """
 
     async def getSellerListings(self, args: Prv_ebay_getSellerListings_args_In, /) -> list[Prv_ebay_ebayItem_Out]:
         """Searches one seller's own eBay listings through the documented Browse API by seller
         username and `query` — a seller filter cannot stand alone on eBay's Browse API, so
         `query` is required alongside `seller`. Returns listing title, price, condition, buying
-        option, seller and item URL. Requires the caller's eBay OAuth key. `limit` caps the row
-        count (default 20, ceiling 200).
+        option, seller and item URL. No key needed: without one (or with a key eBay refuses) it
+        reads eBay's own www.ebay.com pages in a browser (slower, ~30-45 s; seller null on
+        search rows); your eBay OAuth key uses the Browse API. `limit` caps the row count
+        (default 20, ceiling 200). `source` on each result says which door answered; `source:
+        "api"` forces the Browse API (never falls back), `source: "site"` forces eBay's own page
+        (never spends the key).
         """
 
     async def getSellerProfile(self, args: str | Prv_ebay_getSellerProfile_args_u1_In, /) -> Prv_ebay_ebaySellerProfile_Out:
@@ -142773,6 +142839,11 @@ class Prv_ecosia(Protocol):
 
     async def getMyImpact(self, opts: ConnectionOption | None = None, /) -> Prv_ecosia_MyImpact_Out:
         """The signed-in caller's Ecosia impact profile: growth points, seeds and streaks. Needs
+        the caller signed in to Ecosia.
+        """
+
+    async def getChat(self, args: Prv_ecosia_ChatArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ecosia_ChatDetail_Out:
+        """One saved Ecosia AI Chat conversation (every message) by its id from listChats. Needs
         the caller signed in to Ecosia.
         """
 
@@ -172464,8 +172535,12 @@ class Prv_spotify(Protocol):
     async def search(self, query: str, opts: Prv_spotify_SpotifySearchOptions_In | None = None, /) -> Prv_spotify_SpotifySearchResult_Out:
         """Searches Spotify's catalog the way the app's search box does and returns tracks, albums,
         artists, playlists, podcasts (`show`) or episodes — name, artists, album, release date,
-        duration, open.spotify.com url and Spotify uri. Needs your own Spotify developer app
-        key, sent as `<client id>:<client secret>` (or a bearer access token).
+        duration, open.spotify.com url and Spotify uri. No key needed: without one (or with a
+        key Spotify refuses) it answers from Spotify's own web player, up to 10 of each type,
+        with no market filter and no totals; your own Spotify developer app key (`<client
+        id>:<client secret>` or a bearer access token) uses the Web API, up to 50. `source` on
+        the result says which door answered; `opts.source` forces one ("api" never falls back,
+        "site" never spends the key).
         """
 
     async def getTrack(self, id: str, /) -> Prv_spotify_SpotifyTrack_Out:
@@ -172601,7 +172676,9 @@ class Prv_spotify(Protocol):
 
     async def searchPlaylists(self, query: str, opts: Prv_spotify_searchPlaylists_opts_In | None = None, /) -> Prv_spotify_SpotifySearchResult_Out:
         """Searches Spotify for playlists by keyword — search() narrowed to playlists, each with
-        its owner and image. Needs your own Spotify developer app key.
+        its owner and image. No key needed (Spotify's web player answers up to 10); your own
+        Spotify developer app key uses the Web API. `source` on the result says which door
+        answered; `opts.source` forces one, as in search().
         """
 
     async def getGenreSeeds(self, /) -> Prv_spotify_SpotifyGenreSeeds_Out:
@@ -175050,6 +175127,11 @@ class Prv_theatlantic(Protocol):
     async def followTopic(self, request: Prv_theatlantic_followTopic_request_In, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_followTopic_return_Out:
         """Follows Atlantic topics so they show up in the signed-in caller's feed. Takes topic
         names, e.g. ["politics"].
+        """
+
+    async def setCommentUsername(self, request: Prv_theatlantic_setCommentUsername_request_In, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_setCommentUsername_return_Out:
+        """Sets the name the signed-in caller comments under on The Atlantic. Public once they
+        comment.
         """
 
     async def unfollowTopic(self, request: Prv_theatlantic_unfollowTopic_request_In, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_unfollowTopic_return_Out:

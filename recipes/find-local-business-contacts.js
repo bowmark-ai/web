@@ -54,7 +54,7 @@ const step = (source, status, why) => trace.push({ source, status, why });
 // made and `budget.stopReason` says so. Each call keeps its source host, what it followed (`role`),
 // the check that judges it (`validator`) and its charge. Nothing is cached across calls, so
 // `cacheAgeSec` is always null.
-const PRICE = { page: 0.001, maps: 0.002 };
+const PRICE = { page: 0.001, maps: 0.002, search: 0.001 };
 const capUsd = Math.min(0.1, Number(input.maxCostUsd) > 0 ? Number(input.maxCostUsd) : 0.1);
 const ledger = { calls: [], plannedUsd: 0, stopReason: null };
 const spend = async (kind, target, run) => {
@@ -130,6 +130,40 @@ const sameName = (a, b) => {
   const [s, l] = x.length <= y.length ? [x, y] : [y, x];
   const longer = new Set(l);
   return s.every((w) => longer.has(w)) && (s.length === l.length || (s.length >= 2 && s.length / l.length >= 0.6));
+};
+// A listing ALREADY at this address names this business on a looser test: drop filler, the street,
+// the town and a branch tail ("Zhongzhong Noodles - Bronx"), fold plurals and possessives, then every
+// word of the shorter name must sit in the longer one and one of them must be a real name word, not a
+// trade word. Benchmark run7 (2026-12-22): "MR POLLO - LAWRENCE" at 4477 W Lawrence = "Mr.Pollo
+// Express", "STABLEFORD BARRINGTON LLC" on Barrington Ave = "Stableford", "BUJIO INC" = "Bujio Cake &
+// Cafe". Never used off the address: a looser name across town is a namesake.
+const LOOSE_FILLER = new Set(["by", "at", "group", "holdings", "enterprise", "enterprises", "ventures", "lp", "llp", "pllc", "pc", "corp", "incorporated", "bronx", "brooklyn", "queens", "manhattan"]);
+// Trade words, articles and venue names never carry a match on their own: a medical building holds
+// three "... Dental"s, a mall's own listing is not its tenant (adversarial pass, 2026-12-22).
+const TRADE = new Set(("market marketplace cafe kitchen store shop grill deli bar studio salon spa laundromat laundry food pizza taco " +
+  "taqueria express mart bakery coffee house noodle chicken burger sushi nail beauty barber auto service center fitness law office " +
+  "new big best super golden royal city dental dentist pharmacy drug liquor wine beer wellness medical health clinic care tea boba " +
+  "wing grocery smoke vape tobacco pho ramen thai chinese mexican indian italian halal donut bagel juice smoothie cleaner dry tailor " +
+  "florist flower gym yoga pilate martial art tattoo smile family home insurance tax realty bank loan cell phone repair tire wash " +
+  "pet vet animal daycare learning academy school tutoring church restaurant cuisine eatery bistro lounge pub tavern brewery " +
+  "hotel inn suite mall plaza galleria westfield hilton marriott hyatt sheraton square tower building one usa american international " +
+  "los las el la le de del da di san santa st saint mr mrs").split(" "));
+const looseWords = (s, drop) => {
+  const w = words(String(s ?? "").split(/\s+[-|\u2013\u2014]\s+/)[0]).map((x) => (x.length > 3 ? x.replace(/s$/, "") : x));
+  return [...new Set(w.filter((x) => !LOOSE_FILLER.has(x) && !drop.has(x)))];
+};
+const distinct = (w) => w.filter((x) => x.length >= 3 && !TRADE.has(x) && !/^\d+$/.test(x));
+const sameNameHere = (listing, company, address, town) => {
+  if (sameName(listing, company)) return true;
+  const street = addrParts(address)?.street ?? "";
+  const drop = new Set([...street.split(" "), ...words(town)].filter(Boolean).map((x) => (x.length > 3 ? x.replace(/s$/, "") : x)));
+  const x = looseWords(listing, drop), y = looseWords(company, drop);
+  if (!x.length || !y.length) return false;
+  const [s, l] = x.length <= y.length ? [x, y] : [y, x];
+  const longer = new Set(l);
+  // Both names must LEAD with the same real name word ("Bujio" / "Bujio Cake & Cafe"), not merely share one.
+  const dx = distinct(x), dy = distinct(y);
+  return s.every((w) => longer.has(w)) && dx.length > 0 && dx[0] === dy[0];
 };
 // Same street address: house number (first of a range) and first street word, ignoring direction.
 // Two-letter directions (Miami's "NE 2nd Ave", Seattle's "NE 45th St") are directions too, never the street.
@@ -957,11 +991,16 @@ try {
     return !zip || m[2].slice(0, 3) === zip.slice(0, 3);
   };
   const here = list.filter((p) => sameAddress(p.address, address) && inPlace(p.address));
-  const mine = here.find((p) => sameName(p.name, company));
+  // A loose name counts only when exactly one listing at the address passes it: two means a shared building.
+  const loose = here.filter((p) => sameNameHere(p.name, company, address, town));
+  const mine = here.find((p) => sameName(p.name, company)) ?? (new Set(loose.map((p) => fold(p.name))).size === 1 ? loose[0] : undefined);
   if (mine?.website) listingSite = { url: mine.website, listing: mine.name };
-  if (mine && validPhone(mine.phone)) {
-    step("map-listing", "ok", `listing "${mine.name}"`);
-    pickPhone({ number: phoneDigits(mine.phone), confidence: "medium", contactType: "business", source: `Map listing "${mine.name}" at ${mine.address}`, flags: [] });
+  if (mine) {
+    // The listing is this business (same name, same address) even when it prints no phone: its
+    // site still feeds website-email. 18 benchmark rows read "other-name" for the same name (2026-12-22).
+    const ph = validPhone(mine.phone);
+    step("map-listing", "ok", ph ? `listing "${mine.name}"` : `listing "${mine.name}" matches; it prints no usable phone${mine.website ? "" : " or site"}`);
+    if (ph) pickPhone({ number: phoneDigits(mine.phone), confidence: "medium", contactType: "business", source: `Map listing "${mine.name}" at ${mine.address}`, flags: [] });
   } else if (here.length) {
     const p = here[0];
     step("map-listing", "other-name", `the listing at this address is "${p.name}", not this business`);
@@ -1001,6 +1040,66 @@ if (!email && listingSite) {
     }
   }
 }
+
+// ---- Every city: the business's own site from a web search, when no map listing linked one ----
+// Most new openings have no map listing yet (68 of 100 benchmark rows, 2026-12-22), but some
+// already run a site. Measured on the 87 benchmark rows with no email (2026-12-22): 17 had a
+// name-matching domain, 3 printed the address, 1 gave a phone no other source had; 14 were
+// namesakes, chains or dead domains and were refused. Its emails were the ones the listing route
+// already reads, so this step is mostly a phone and an email for a business with no listing. One web search for the name and town; a result counts only when its domain
+// carries every distinctive word of the name ("miamiskitchencafe.com" for Miami Kitchen Cafe) and
+// is not a directory, delivery or social page. Its homepage is read once (plain fetch) and must
+// PRINT this street address: a same-name business elsewhere in the city (the Manhattan costume
+// store's abracadabranyc.com for a new Brooklyn food stand "Abracadabra") prints another one and is
+// never credited. Then its email, and its phone when no other source gave one.
+const SITE_NAME_SKIP = new Set(["the", "and", "llc", "inc", "corp", "co", "ltd", "of", "dba"]);
+const DIRECTORY_SITE = /(^|\.)(yelp|mapquest|yellowpages|bbb|tripadvisor|trip|wanderlog|city-data|chispections|cleanplatechicago|gutcheckchicago|pourwire|bizapedia|opencorporates|linkedin|indeed|reddit|waze|apple|yahoo|birdeye|nyctourism|theinfatuation|postmates|ezcater|dishdiner|scrapetable|chicagobusinessinfo|snapchat|menupages|allmenus|zmenu|restaurantji|foursquare|nextdoor|groupon|manta|dnb|zoominfo|buzzfile|whitepages|openpayrolls|unicourt|nyc|lacounty|cityofchicago|gov)\.(com|org|net|gov|us|biz|io)$/i;
+const listingHost = listingSite ? String(listingSite.url).replace(/^https?:\/\//i, "").split(/[/?#]/)[0].replace(/^www\./i, "").toLowerCase() : "";
+const listingOwnSite = !!listingHost && !NOT_OWN_SITE.test(listingHost);
+if (!email && !listingOwnSite && !personShape(company)) {
+  const nameKeys = [...new Set(fold(company).replace(/&/g, " ").split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !SITE_NAME_SKIP.has(w)))];
+  const keyLetters = nameKeys.join("").length;
+  if (!nameKeys.length || keyLetters < 5) step("own-site-search", "skipped", "the name has too few distinctive letters to tell its own site from another's");
+  else {
+    try {
+      const where = [town || "", state].filter(Boolean).join(" ");
+      const res = await spend("search", "google.serper.dev", () => bowmark.providers.serper.search(`${company} ${where}`.trim(), { num: 10 }));
+      const hosts = [];
+      for (const r of res?.results ?? []) {
+        const host = String(r.link ?? r.url ?? "").replace(/^https?:\/\//i, "").split(/[/?#]/)[0].replace(/^www\./i, "").toLowerCase();
+        if (!host || hosts.includes(host) || NOT_OWN_SITE.test(host) || DIRECTORY_SITE.test(host) || /\.(gov|edu)$/.test(host)) continue;
+        const label = host.split(".").slice(0, -1).join("").replace(/[^a-z0-9]/g, "");
+        if (nameKeys.every((w) => label.includes(w))) hosts.push(host);
+      }
+      if (!hosts.length) step("own-site-search", "no-match", `${(res?.results ?? []).length} results, no site whose domain carries the name`);
+      else {
+        let confirmed = null, elsewhere = [];
+        // The town and ZIP ride along so a same-street address in another city is refused.
+        const checkAddress = [address, [town, zip].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+        for (const host of hosts.slice(0, 2)) {
+          const r = await bowmark.business.resolve({ domain: host, checkAddress }).catch(() => null);
+          if (r?.basics?.addressOnSite) { confirmed = { host, basics: r.basics }; break; }
+          elsewhere.push(host);
+        }
+        if (!confirmed) step("own-site-search", "unconfirmed", `${elsewhere.join(", ")} does not print ${address} on its homepage: possibly a same-name business elsewhere, not credited`);
+        else {
+          const { host, basics } = confirmed;
+          const found = basics.email ?? null;
+          step("own-site-search", "ok", `${host} prints this address${found ? " and names an email" : ", no email on its homepage"}${basics.phone ? "; homepage phone present" : ""}`);
+          if (found) {
+            const free = !found.endsWith(`@${host}`) && !found.endsWith(`.${host}`);
+            email = { address: found, confidence: "medium", contactType: "business", source: `${host} homepage (found by a web search; it prints this address)`, flags: free ? ["free-mailbox", "own-site-search"] : ["own-site-search"] };
+          }
+          if (basics.phone && validPhone(basics.phone) && !phone)
+            pickPhone({ number: phoneDigits(basics.phone), confidence: "medium", contactType: "business", source: `${host} homepage (found by a web search; it prints this address)`, flags: ["own-site-search"] });
+        }
+      }
+    } catch (e) {
+      step("own-site-search", "failed", String(e?.message ?? e).slice(0, 160));
+    }
+  }
+} else if (!email && listingOwnSite) step("own-site-search", "skipped", "the map listing already linked the business's site");
+else if (!email) step("own-site-search", "skipped", "the name reads as a person's, not a business's");
 
 // Bizapedia's copy of the Illinois filing is read first: one plain page read (~5 s), where the SOS
 // search needs a browser past a bot wall (25-77 s, and it failed on 15 of 25 Chicago rows on

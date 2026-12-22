@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 102240619036f32549e03c0b6949fa2f47394b78e5619e8ee9ba94c14e9d4146
-// 104 capabilities, 1246 providers, 7830 typed functions, 20 refused.
+// Manifest version: b97f76cf27c61b409c59f3b3f4bb6411ca25e5e014d7d3523e9e3896aba19e83
+// 104 capabilities, 1246 providers, 7833 typed functions, 20 refused.
 // 159,615 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,854 sites under bowmark.sites, 471,457 functions, sharing 6,823 interface(s).
 //
@@ -834,6 +834,7 @@ interface businessBasics {
   linkedin: string | null;
   googleListing: string | null;
   social: businessSocialLink[];
+  addressOnSite?: boolean | null;
 }
 
 interface businessTraceRow {
@@ -908,7 +909,7 @@ interface businessNewsResult {
      * links. Every lookup goes through one per-run memo, so a later business.* call in the same
      * run reuses the homepage this read.
      */
-    resolve(business: {domain?: string, company?: string, address?: string}): Promise<businessResolveResult>;
+    resolve(business: {domain?: string, company?: string, address?: string, checkAddress?: string}): Promise<businessResolveResult>;
 
     /**
      * Social accounts for a business (from its own site) or a person (from profile URLs you pass).
@@ -6018,7 +6019,11 @@ interface CallOptions {
      * serves only 7 rows on its first page: when it answers fewer than `limit` but at least half
      * of it, its second page is read too (one more metered ask) and its new rows are appended, and
      * the run's `notes` say how many came from it. An empty second page is asked once more before
-     * it is believed, and a page still short of `limit` says so, and why, in `notes`.
+     * it is believed, and a page still short of `limit` says so, and why, in `notes`. Google reads
+     * every word as required, so a query padded with generic words ("alternatives comparison forum
+     * discussions") can answer 1-2 rows: when Google answers under half of `limit` and the query
+     * carries two or more such words, it is asked once more without them, the new rows follow
+     * yours, and an advisory warning names the wider query they answer.
      */
     web(query: string | {query: string, limit?: number}, limit?: number, options?: CallOptions): Promise<SearchWebResult>;
 
@@ -29426,6 +29431,7 @@ interface BricklinkOffersArgs {
   itemId: number;
   colorId?: number; // BrickLink colour id; 0 (default) for sets and uncoloured items
   condition?: "new" | "used";
+  sellerCountry?: string; // two-letter code; only stores in that country. Without it BrickLink picks stores by the caller's region
   page?: number;
   perPage?: number;
 }
@@ -44691,6 +44697,17 @@ interface CostcoWarehouseReceipt {
   items: { name: string; itemNumber: string | null; quantity: number | null; amount: number | null }[];
 }
 
+interface CostcoAddress {
+  id: string;
+  name: string | null;
+  line1: string;
+  line2: string | null;
+  city: string | null;
+  state: string | null;
+  postalCode: string | null;
+  isDefault: boolean | null;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -44705,6 +44722,12 @@ interface ListCoverage {
    * face value and price.
    */
   interface Unit {
+    /**
+     * The signed-in member's saved Costco shipping addresses: id, name, street lines, city, state,
+     * postal code and which one is the default.
+     */
+    listAddresses(opts?: ConnectionOption): Promise<CostcoAddress[]>;
+
     /**
      * The signed-in member's in-warehouse receipts from the last year: receipt barcode, date,
      * warehouse, total and the items on each.
@@ -56275,6 +56298,7 @@ interface ebayItem {
   url: string;
   imageUrl: string | null;
   seller: string | null;
+  source?: "api" | "site"; // "api" = Browse API with your key, "site" = eBay's own page; absent on signed-in rows
 }
 
 interface ebayItemDetail {
@@ -56291,6 +56315,7 @@ interface ebayItemDetail {
   shipping: { costType: string | null; cost: { value: string; currency: string } | null } | null;
   currentBidPrice: { value: string; currency: string } | null; // auctions only
   bidCount: number | null; // auctions only
+  source?: "api" | "site"; // "api" = Browse API with your key, "site" = eBay's own listing page
 }
 
 interface ebayAutocompleteResult {
@@ -56373,40 +56398,54 @@ interface ListCoverage {
   interface Unit {
     /**
      * Runs an eBay item search through eBay's documented Browse API — title, price, condition,
-     * buying option (auction/fixed-price/best-offer), seller and the item's own ebay.com URL.
-     * Requires the caller's eBay OAuth key. `limit` caps the row count (default 20, ceiling 200).
-     * `marketplace: "DE"` searches the German marketplace, ebay.de, instead — euro prices and
-     * ebay.de URLs. Without a key no ebay.de listing is reachable from this provider: there is no
-     * keyless German search door, so say a key is needed rather than answering with ebay.com
-     * results.
+     * buying option (auction/fixed-price/best-offer), seller and the item's own ebay.com URL. No
+     * key needed: without one (or with a key eBay refuses) it reads eBay's own www.ebay.com pages
+     * in a browser (slower, ~30-45 s; seller null on search rows); your eBay OAuth key uses the
+     * Browse API. `limit` caps the row count (default 20, ceiling 200). `marketplace: "DE"`
+     * searches the German marketplace, ebay.de, instead — euro prices and ebay.de URLs; with no
+     * key that reads ebay.de's own search page. `source` on each result says which door answered;
+     * `source: "api"` forces the Browse API (never falls back), `source: "site"` forces eBay's own
+     * page (never spends the key).
      */
-    search(args: string | {query: string, limit?: number, marketplace?: "US" | "DE"}): Promise<ebayItem[]>;
+    search(args: string | {query: string, limit?: number, marketplace?: "US" | "DE", source?: "api" | "site"}): Promise<ebayItem[]>;
 
     /**
      * Reads one eBay listing through the documented Browse API by item id (`137474897118`, or
      * `v1|110034424734|0`) or an ebay.com/itm/ URL — title, price, condition, buying options,
      * seller feedback, item location, the site's own default shipping option, and current bid /
-     * bid count for an active auction. Requires the caller's eBay OAuth key. An ebay.de/itm/ URL,
-     * or `{ itemId, marketplace: "DE" }`, reads the listing on ebay.de.
+     * bid count for an active auction. No key needed: without one (or with a key eBay refuses) it
+     * reads eBay's own www.ebay.com pages in a browser (slower, ~30-45 s); your eBay OAuth key
+     * uses the Browse API. With no key the id must carry the numeric listing id (a bare id,
+     * `v1|<id>|0` or an /itm/ URL). `source` on each result says which door answered; `source:
+     * "api"` forces the Browse API (never falls back), `source: "site"` forces eBay's own page
+     * (never spends the key). An ebay.de/itm/ URL, or `{ itemId, marketplace: "DE" }`, reads the
+     * listing on ebay.de.
      */
-    getItem(args: string | {itemId: string, marketplace?: "US" | "DE"}): Promise<ebayItemDetail>;
+    getItem(args: string | {itemId: string, marketplace?: "US" | "DE", source?: "api" | "site"}): Promise<ebayItemDetail>;
 
     /**
      * Searches one eBay category through the documented Browse API by id (e.g. `"15709"` for Men's
      * Athletic Shoes), with an optional keyword query narrowing within the category. Returns
-     * listing title, price, condition, buying option, seller and item URL. Requires the caller's
-     * eBay OAuth key. `limit` caps the row count (default 20, ceiling 200).
+     * listing title, price, condition, buying option, seller and item URL. No key needed: without
+     * one (or with a key eBay refuses) it reads eBay's own www.ebay.com pages in a browser
+     * (slower, ~30-45 s; seller null on search rows); your eBay OAuth key uses the Browse API.
+     * `limit` caps the row count (default 20, ceiling 200). `source` on each result says which
+     * door answered; `source: "api"` forces the Browse API (never falls back), `source: "site"`
+     * forces eBay's own page (never spends the key).
      */
-    searchByCategory(args: string | {categoryId: string, query?: string, limit?: number}): Promise<ebayItem[]>;
+    searchByCategory(args: string | {categoryId: string, query?: string, limit?: number, source?: "api" | "site"}): Promise<ebayItem[]>;
 
     /**
      * Searches one seller's own eBay listings through the documented Browse API by seller username
      * and `query` — a seller filter cannot stand alone on eBay's Browse API, so `query` is
      * required alongside `seller`. Returns listing title, price, condition, buying option, seller
-     * and item URL. Requires the caller's eBay OAuth key. `limit` caps the row count (default 20,
-     * ceiling 200).
+     * and item URL. No key needed: without one (or with a key eBay refuses) it reads eBay's own
+     * www.ebay.com pages in a browser (slower, ~30-45 s; seller null on search rows); your eBay
+     * OAuth key uses the Browse API. `limit` caps the row count (default 20, ceiling 200).
+     * `source` on each result says which door answered; `source: "api"` forces the Browse API
+     * (never falls back), `source: "site"` forces eBay's own page (never spends the key).
      */
-    getSellerListings(args: {seller: string, query: string, limit?: number}): Promise<ebayItem[]>;
+    getSellerListings(args: {seller: string, query: string, limit?: number, source?: "api" | "site"}): Promise<ebayItem[]>;
 
     /**
      * Reads one eBay seller's public feedback profile by username — lifetime feedback score,
@@ -56750,6 +56789,16 @@ interface ChatList {
   chats: { id: string /* Conversation id */; title: string /* Conversation title */ }[];
 }
 
+interface ChatArgs {
+  id: string;
+}
+
+interface ChatDetail {
+  id: string; // Conversation id
+  title: string; // Conversation title, empty when the answer carries none
+  messages: { role: string /* Who wrote it, e.g. user or assistant */; text: string /* Message text, parts joined by newlines */ }[];
+}
+
   /**
    * Ecosia search engine: autocomplete suggestions for a partial query (suggest is built; web,
    * image, news and video search, AI Chat, weather and the tree-planting reports are queued).
@@ -56760,6 +56809,12 @@ interface ChatList {
      * caller signed in to Ecosia.
      */
     getMyImpact(opts?: ConnectionOption): Promise<MyImpact>;
+
+    /**
+     * One saved Ecosia AI Chat conversation (every message) by its id from listChats. Needs the
+     * caller signed in to Ecosia.
+     */
+    getChat(args: ChatArgs, opts?: ConnectionOption): Promise<ChatDetail>;
 
     /**
      * The signed-in caller's saved Ecosia AI Chat conversations (Recents) with each id and title.
@@ -149497,6 +149552,7 @@ interface SpotifySearchOptions {
   types?: SpotifySearchType[]; // default track, album, artist, playlist
   limit?: number; // per type, 1-50, default 10
   market?: string; // two-letter country, e.g. "US"
+  source?: "api" | "site"; // force a door: "api" needs your key, "site" is the web player
 }
 
 interface SpotifySearchItem {
@@ -149519,6 +149575,7 @@ interface SpotifySearchResult {
   results: SpotifySearchItem[];
   totals: Partial<Record<SpotifySearchType, number>>;
   warnings: string[];
+  source: "api" | "site"; // "api" = the Web API with your key, "site" = the web player, no key
 }
 
 interface SpotifySimpleAlbum {
@@ -149721,8 +149778,12 @@ interface SpotifyAudioAnalysis {
     /**
      * Searches Spotify's catalog the way the app's search box does and returns tracks, albums,
      * artists, playlists, podcasts (`show`) or episodes — name, artists, album, release date,
-     * duration, open.spotify.com url and Spotify uri. Needs your own Spotify developer app key,
-     * sent as `<client id>:<client secret>` (or a bearer access token).
+     * duration, open.spotify.com url and Spotify uri. No key needed: without one (or with a key
+     * Spotify refuses) it answers from Spotify's own web player, up to 10 of each type, with no
+     * market filter and no totals; your own Spotify developer app key (`<client id>:<client
+     * secret>` or a bearer access token) uses the Web API, up to 50. `source` on the result says
+     * which door answered; `opts.source` forces one ("api" never falls back, "site" never spends
+     * the key).
      */
     search(query: string, opts?: SpotifySearchOptions): Promise<SpotifySearchResult>;
 
@@ -149875,9 +149936,11 @@ interface SpotifyAudioAnalysis {
 
     /**
      * Searches Spotify for playlists by keyword — search() narrowed to playlists, each with its
-     * owner and image. Needs your own Spotify developer app key.
+     * owner and image. No key needed (Spotify's web player answers up to 10); your own Spotify
+     * developer app key uses the Web API. `source` on the result says which door answered;
+     * `opts.source` forces one, as in search().
      */
-    searchPlaylists(query: string, opts?: {limit?: number, market?: string}): Promise<SpotifySearchResult>;
+    searchPlaylists(query: string, opts?: {limit?: number, market?: string, source?: "api" | "site"}): Promise<SpotifySearchResult>;
 
     /**
      * Lists the genre seed values Spotify's catalog recognizes. Needs your own Spotify developer
@@ -158393,6 +158456,9 @@ interface AtlanticComment {
      * e.g. ["politics"].
      */
     followTopic(request: {topicNames: string[]}, opts?: ConnectionOption): Promise<{ followed: true }>;
+
+    /** Sets the name the signed-in caller comments under on The Atlantic. Public once they comment. */
+    setCommentUsername(request: {username: string}, opts?: ConnectionOption): Promise<{ username: string }>;
 
     /** Stops following Atlantic topics for the signed-in caller. Takes topic names. */
     unfollowTopic(request: {topicNames: string[]}, opts?: ConnectionOption): Promise<{ unfollowed: true }>;

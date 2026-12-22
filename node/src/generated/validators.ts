@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 102240619036f32549e03c0b6949fa2f47394b78e5619e8ee9ba94c14e9d4146
-// 7802 checked, 20 unchecked.
+// Manifest version: b97f76cf27c61b409c59f3b3f4bb6411ca25e5e014d7d3523e9e3896aba19e83
+// 7805 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "102240619036f32549e03c0b6949fa2f47394b78e5619e8ee9ba94c14e9d4146",
+  "version": "b97f76cf27c61b409c59f3b3f4bb6411ca25e5e014d7d3523e9e3896aba19e83",
   "units": {
     "address_validation": {
       "defs": {
@@ -1033,6 +1033,21 @@ export const VALIDATORS: ValidatorTable = {
                 }
               },
               "optional": false
+            },
+            {
+              "name": "addressOnSite",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "boolean"
+                  },
+                  {
+                    "k": "null"
+                  }
+                ]
+              },
+              "optional": true
             }
           ]
         },
@@ -1094,6 +1109,13 @@ export const VALIDATORS: ValidatorTable = {
                 },
                 {
                   "name": "address",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "checkAddress",
                   "schema": {
                     "k": "string"
                   },
@@ -1284,11 +1306,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "resolve": "3d03878344a83bae",
-        "findSocials": "75b00c39a109c831",
-        "techSignals": "027d08b74ffae6a1",
-        "news": "be67b9c192235582",
-        "checkEmailReach": "1836ad3a3d790be8"
+        "resolve": "b8cdad98905765d9",
+        "findSocials": "fd3ecc84d39bc57f",
+        "techSignals": "867f6bf913063589",
+        "news": "7d14b8bdb267d4d5",
+        "checkEmailReach": "47e8a1f69bc45db4"
       }
     },
     "business_electricity_quote": {
@@ -39362,6 +39384,13 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             },
             {
+              "name": "sellerCountry",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
               "name": "page",
               "schema": {
                 "k": "number"
@@ -39471,11 +39500,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "categories": "a5e36865c7d4b6c3",
-        "images": "bae4db3f5ad4646f",
-        "item": "36e77b0b99801cd1",
-        "offers": "d258625b108514bf",
-        "search": "5137c4b7ca8d199e"
+        "categories": "a3009c603424be96",
+        "images": "7e86433977f38fe6",
+        "item": "3a914e589d7dff1b",
+        "offers": "683fc6e58f0ea86d",
+        "search": "e77fbeff1f686d73"
       }
     },
     "providers.britannica": {
@@ -59386,6 +59415,27 @@ export const VALIDATORS: ValidatorTable = {
     "providers.costco": {
       "defs": {},
       "functions": {
+        "listAddresses": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "listWarehouseReceipts": [
           {
             "name": "opts",
@@ -59638,20 +59688,21 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listWarehouseReceipts": "1c827be85af407d5",
-        "getOrder": "53e04572a6698585",
-        "getMembership": "bce76db876f4f62d",
-        "listOrders": "8b7b07bcddc33cfb",
-        "search": "bde215d895c920fb",
-        "findProducts": "df0bb6f5169b7e83",
-        "getProduct": "f3fa45820ce8734c",
-        "listCategories": "828d0152a03c5c7d",
-        "listGiftCards": "3795c0585d07f781",
-        "findWarehouses": "a8456c0bfe0951f8",
-        "getGasPrices": "1af3824dc8712270",
-        "getMembershipPlans": "d0ae5d05806460bd",
-        "signup": "9973f4e50619471e",
-        "confirmSignup": "dc7905b5796c9f49"
+        "listAddresses": "2d58fb78d47bb48a",
+        "listWarehouseReceipts": "c114d9a406bf619d",
+        "getOrder": "b3f2cc4508b12714",
+        "getMembership": "bf85a2b50ce22cb3",
+        "listOrders": "cf4bf03db244b009",
+        "search": "d68bdc6141023f57",
+        "findProducts": "83508f63816effa0",
+        "getProduct": "8e38b531fa695f25",
+        "listCategories": "31804d50c2edf460",
+        "listGiftCards": "3aeddf698539a55a",
+        "findWarehouses": "d28f4827d5c017a0",
+        "getGasPrices": "07a8bad5ffd764a7",
+        "getMembershipPlans": "80d0e2c92586c9ce",
+        "signup": "701ebfea7b771e2e",
+        "confirmSignup": "f5d71d88ab081903"
       }
     },
     "providers.costco_ca": {
@@ -77179,6 +77230,23 @@ export const VALIDATORS: ValidatorTable = {
                         ]
                       },
                       "optional": true
+                    },
+                    {
+                      "name": "source",
+                      "schema": {
+                        "k": "union",
+                        "of": [
+                          {
+                            "k": "literal",
+                            "v": "api"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "site"
+                          }
+                        ]
+                      },
+                      "optional": true
                     }
                   ]
                 }
@@ -77218,6 +77286,23 @@ export const VALIDATORS: ValidatorTable = {
                           {
                             "k": "literal",
                             "v": "DE"
+                          }
+                        ]
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "source",
+                      "schema": {
+                        "k": "union",
+                        "of": [
+                          {
+                            "k": "literal",
+                            "v": "api"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "site"
                           }
                         ]
                       },
@@ -77262,6 +77347,23 @@ export const VALIDATORS: ValidatorTable = {
                         "k": "number"
                       },
                       "optional": true
+                    },
+                    {
+                      "name": "source",
+                      "schema": {
+                        "k": "union",
+                        "of": [
+                          {
+                            "k": "literal",
+                            "v": "api"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "site"
+                          }
+                        ]
+                      },
+                      "optional": true
                     }
                   ]
                 }
@@ -77294,6 +77396,23 @@ export const VALIDATORS: ValidatorTable = {
                   "name": "limit",
                   "schema": {
                     "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "source",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "api"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "site"
+                      }
+                    ]
                   },
                   "optional": true
                 }
@@ -77496,16 +77615,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "169fe41b660baad8",
-        "getItem": "0aacea47b25e01f5",
-        "searchByCategory": "60cfc4e0f7aa1d22",
-        "getSellerListings": "c71c1b24c0ee41d0",
-        "getSellerProfile": "712ae9ed55dfab5b",
-        "searchAutocomplete": "44eb3ec9d02726b2",
-        "getDeals": "361cbca95a2b34e6",
-        "searchSold": "560a0fbeb9fae687",
-        "getWatchlist": "fbff87fdc6d537bc",
-        "getMyListings": "61dff46edf67245d"
+        "search": "14d012feceabc226",
+        "getItem": "78381a9db3769b6a",
+        "searchByCategory": "33e43802d41d1b83",
+        "getSellerListings": "4b58f5ab43f581a4",
+        "getSellerProfile": "f3040e93e1fc0f84",
+        "searchAutocomplete": "eff8b68a5eddeaf8",
+        "getDeals": "dc6b70e9338b3219",
+        "searchSold": "ac083c752656c684",
+        "getWatchlist": "c0a5b91244db0f3f",
+        "getMyListings": "6f8f2dc14b8c55a2"
       }
     },
     "providers.eclinicalworks": {
@@ -77616,6 +77735,18 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.ecosia": {
       "defs": {
+        "ChatArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "FinancialReportArgs": {
           "k": "object",
           "props": [
@@ -77808,6 +77939,35 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "getChat": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ChatArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "listChats": [
           {
             "name": "opts",
@@ -77951,22 +78111,23 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getMyImpact": "4f6845a1ecc6ed51",
-        "listChats": "2d05dcae31a22413",
-        "search": "e7453512f627f86f",
-        "searchImages": "dc37513e282aed95",
-        "searchNews": "9d3e114e18b7325c",
-        "searchVideos": "9b051dab0566f282",
-        "listMarkets": "5555ce1f533e50dd",
-        "getImpactCounters": "be9cd41df031976a",
-        "suggest": "3668190266edd24e",
-        "listTreeUpdates": "59d076e4a4b85ccb",
-        "getWeather": "04cc9bad11ff1d18",
-        "listPlantingProjects": "980ec46c69cb82fa",
-        "listFinancialReports": "192b8e2df14491a6",
-        "getFinancialReport": "29b911e14ed659c3",
-        "signup": "742536be74b7100b",
-        "confirmSignup": "6bf7d5c8ea4fa088"
+        "getMyImpact": "f0ab39adefc29cb4",
+        "getChat": "3edf3e8c0bdb1003",
+        "listChats": "93355d7d1e2b46af",
+        "search": "dc6151b69315ee5a",
+        "searchImages": "b5d30cf0755c6fb8",
+        "searchNews": "e9c07c47659c0f66",
+        "searchVideos": "077f575526472303",
+        "listMarkets": "83ff506ccd62cd9d",
+        "getImpactCounters": "7cb2ef28acc722f1",
+        "suggest": "8247aea5b51a18c6",
+        "listTreeUpdates": "4fccc52a0ccf53e0",
+        "getWeather": "2f168458a2a16865",
+        "listPlantingProjects": "f38eb6a9cac5e0cc",
+        "listFinancialReports": "0337bbf50d5b6fab",
+        "getFinancialReport": "00996f1f32b19ef8",
+        "signup": "45b667157c61f22c",
+        "confirmSignup": "4ebae6c5b25fedbf"
       }
     },
     "providers.edjoin": {
@@ -216811,6 +216972,23 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": true
+            },
+            {
+              "name": "source",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "api"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "site"
+                  }
+                ]
+              },
+              "optional": true
             }
           ]
         },
@@ -217149,6 +217327,23 @@ export const VALIDATORS: ValidatorTable = {
                   "name": "market",
                   "schema": {
                     "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "source",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "api"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "site"
+                      }
+                    ]
                   },
                   "optional": true
                 }
@@ -217916,50 +218111,50 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "db1b6b1856fc7faa",
-        "getTrack": "efd7ce07dd4b4c4d",
-        "getAudioFeatures": "f4ca8efe7390fd4d",
-        "getAudioAnalysis": "6158efb18d4a6344",
-        "getAlbum": "1d9f7adc84e65cd7",
-        "getArtist": "0540f777cb9df7aa",
-        "getPlaylist": "023842555d792353",
-        "getPodcast": "63cb0d28f6ecfb70",
-        "getEpisode": "f4edab5c76703a0b",
-        "listArtistTracks": "1982b168b0a7c94f",
-        "listAlbumTracks": "c17af70036fede1d",
-        "listArtistAlbums": "fd889676c0fa0852",
-        "listPlaylistTracks": "cc36db75cae141b1",
-        "listNewReleases": "6fccc5df42c5e38b",
-        "getOEmbed": "439137966f33d820",
-        "getChart": "f895a0660f6a98e1",
-        "browseCategory": "e3313fdab3df2a24",
-        "getFeaturedPlaylists": "9af5de20a367e8ff",
-        "getRecommendations": "503a38dd9bab1f30",
-        "getRecommendationsByArtist": "26c389ba03a6b9a8",
-        "getRelatedArtists": "a907eeb51cba8d85",
-        "getAvailableMarkets": "953821c3ef9c3550",
-        "searchPlaylists": "d82f0f58eb3403b9",
-        "getGenreSeeds": "d12e947ac1b925fc",
-        "getPlaylistCoverImage": "0e30369769bc65d4",
-        "getUserProfile": "fb9a7fb883b3a03a",
-        "getTopTracks": "9b16df710f3af2dc",
-        "getTopArtists": "cb29fed5a2076dc8",
-        "getLibraryTracks": "cb12ed2fcac82d35",
-        "getLibraryAlbums": "dc32b904178beae9",
-        "getLibraryArtists": "e355c6acb2866632",
-        "getLibraryPlaylists": "7239c76122535859",
-        "searchMyLibrary": "8eca36c54560284e",
-        "getRecentlyPlayed": "09cd475caf9fbbc2",
-        "getDevices": "6efc171103cef631",
-        "getLyrics": "675adc92f9e502a5",
-        "saveTracks": "412d1aaaab4b013d",
-        "removeSavedTracks": "a734e621d5e79a4b",
-        "followArtist": "110444e3a9bf5b4d",
-        "unfollowArtist": "110444e3a9bf5b4d",
-        "createPlaylist": "5da8384f0aaa895c",
-        "addTracksToPlaylist": "7d8ec57393a97ffe",
-        "controlPlayback": "c2e7312e6fef55e1",
-        "getCurrentPlayback": "d65b4a32453dd77f"
+        "search": "d97250b4010a9a73",
+        "getTrack": "f107e9dabfd0d50b",
+        "getAudioFeatures": "e3f71d6cb5714f44",
+        "getAudioAnalysis": "66fbe51753d36e6f",
+        "getAlbum": "a4e038a98039c06d",
+        "getArtist": "dfb9179556a98743",
+        "getPlaylist": "72ffa9cf965572fe",
+        "getPodcast": "483bcc8d70e7589b",
+        "getEpisode": "93b97a567bc02513",
+        "listArtistTracks": "2a9519ccc74f1a4a",
+        "listAlbumTracks": "34b26c5c3882b66d",
+        "listArtistAlbums": "b26ee6d76f48b153",
+        "listPlaylistTracks": "9ef077536964f71c",
+        "listNewReleases": "686838fe06a6c823",
+        "getOEmbed": "11f3ff90b425d17c",
+        "getChart": "2c4db9fb81e060bd",
+        "browseCategory": "4c884b4f705a621a",
+        "getFeaturedPlaylists": "06d466c2cc3210bf",
+        "getRecommendations": "f447e6ce9bc704ac",
+        "getRecommendationsByArtist": "00c2a555e62fb4bc",
+        "getRelatedArtists": "bdabc80abcd26a54",
+        "getAvailableMarkets": "1b90a5555959a4d1",
+        "searchPlaylists": "7cecd9e7fa74bc9f",
+        "getGenreSeeds": "d20b6ba58c4c1340",
+        "getPlaylistCoverImage": "2e1d93f602058f3d",
+        "getUserProfile": "1bb3235c25fae312",
+        "getTopTracks": "c077a2b33f3dff79",
+        "getTopArtists": "7b5409129f6c656e",
+        "getLibraryTracks": "717a8a110898dcd2",
+        "getLibraryAlbums": "a4cd8375d520aa0f",
+        "getLibraryArtists": "150c85511b6ffd77",
+        "getLibraryPlaylists": "ef6e2c96720d3c84",
+        "searchMyLibrary": "f30b21e30ab3dab4",
+        "getRecentlyPlayed": "29e0e757a18cad2a",
+        "getDevices": "42fbe1a5518dee3f",
+        "getLyrics": "484048a7479c3f30",
+        "saveTracks": "377af0e17b14f9c4",
+        "removeSavedTracks": "ad052a1c1f88c087",
+        "followArtist": "acf7357c4f47cfde",
+        "unfollowArtist": "acf7357c4f47cfde",
+        "createPlaylist": "996f8328d43c0d03",
+        "addTracksToPlaylist": "5c1da63f336b1424",
+        "controlPlayback": "637bf201d996ff75",
+        "getCurrentPlayback": "b78d1cf0aeddfac6"
       }
     },
     "providers.square_appointments": {
@@ -229087,6 +229282,43 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "setCommentUsername": [
+          {
+            "name": "request",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "username",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "unfollowTopic": [
           {
             "name": "request",
@@ -230198,6 +230430,7 @@ export const VALIDATORS: ValidatorTable = {
         "saveArticle": "f79821425fe11f72",
         "unsaveArticle": "24b0269875ea4ab4",
         "followTopic": "fda6f4f6455e5535",
+        "setCommentUsername": "61fd74ce1cf2cb2e",
         "unfollowTopic": "41418c935f184225",
         "searchArticles": "a1690f222ba3a16d",
         "getArticle": "2d2f68a2b80574d0",
