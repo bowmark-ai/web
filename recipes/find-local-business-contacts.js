@@ -32,6 +32,7 @@
 // Flags name the trap a value might be: "previous-tenant" (same address, other name),
 // "same-name-elsewhere" (same name, other address), "shared-phone" (a chain's head-office line),
 // "several-owners", "not-yet-issued", "franchisor-entity" (the brand's own company, not this storefront's operator).
+// "stockholder-not-manager" (a shareholder on a California alcohol license, a lead, not the person who runs it).
 
 const text = (v) => (typeof v === "string" ? v.trim() : "");
 const company = text(input.company);
@@ -1229,6 +1230,81 @@ if ((!owner || owner.confidence === "low") && isLaCounty) {
     step("la-county-dba", "failed", String(e?.message ?? e).slice(0, 160));
   }
 } else if (isLaCounty) step("la-county-dba", "skipped", "the city records already named an owner");
+// ---- California: the state alcohol license (ABC) names an LLC's managers and a corporation's officers ----
+// Any place that sells alcohol (restaurant, bar, market) holds a state license; its public record lists
+// the licensee and, for a company, its officers ("OFFICER: CHOI, HSIAO YING (MANAGER)") and members.
+// Only a license at THIS street number whose business or licensee name is this business (or the legal
+// name the city registration gave) counts. A withdrawn, cancelled, revoked or surrendered license is
+// someone else's past, never read. An officer is "medium"; a stockholder is only a lead.
+const ABC_DEAD = /CANCEL|WTHDRN|WITHDR|REVOK|SURREND|EXPIR/i;
+const abcPerson = (raw) => {
+  // "CHOI, HSIAO YING" (last, first) -> "Hsiao Ying Choi"; a company ("STABLEFORD INC.") stays as it is.
+  const t = text(raw).replace(/\s+/g, " ");
+  const m = t.match(/^([^,]+),\s*([^,]+)$/);
+  if (!m || ENTITY_WORDS.test(t)) return { person: "", entity: t };
+  const cased = `${m[2]} ${m[1]}`.toLowerCase().replace(/(^|[\s'-])([a-z])/g, (_, a, b) => a + b.toUpperCase());
+  return personShape(cased) ? { person: cased, entity: "" } : { person: "", entity: t };
+};
+const ABC_ROLES = /(president|chief executive|ceo|manag|member|partner|owner|director|secretary|treasurer|officer)/i;
+if (state === "CA" && houseNumber && streetWord && town && (!owner || owner.confidence === "low")) {
+  try {
+    // The search matches the street as the state wrote it: "2055 S BARRINGTON" finds the license and
+    // "2055 BARRINGTON" does not (measured 2026-12-22), so the direction goes in when the address has one.
+    const base = "https://www.abc.ca.gov/licensing/license-lookup/single-license/";
+    const list = await readPage(`${base}?RPTTYPE=13&ADDRESS=${encodeURIComponent([houseNumber, parts?.dir?.toUpperCase(), streetWord].filter(Boolean).join(" ")).replace(/%20/g, "+")}&CITY=${encodeURIComponent(town.toUpperCase()).replace(/%20/g, "+")}`);
+    const body = String(list?.content ?? "");
+    // A single match lands straight on the license page; several are a table of
+    // | [number](link) | licensee | business | address | status |.
+    let licenses = [];
+    if (/License Number:\s*\d+/.test(body) && !/\|\s*License Number\s*\|/.test(body)) {
+      const num = body.match(/License Number:\s*(\d+)/)[1];
+      const sec = (h) => (body.split(new RegExp(`##\\s*${h}\\s*\\n`))[1] ?? "").split(/\n\s*\n/)[0].trim();
+      licenses = [{ number: num, licensee: (body.match(/\*\*Licensee\*\*:\s*(.+)/) ?? [])[1] ?? "", business: sec("Business Name"), address: sec("Business Address").replace(/\s*,.*$/, ""), status: (body.match(/License Type Status:\s*(\S+)/) ?? [])[1] ?? "", page: body }];
+    } else if (/\|\s*License Number\s*\|/.test(body)) {
+      for (const line of body.split("\n")) {
+        const c = line.split("|").map((x) => x.trim());
+        const num = (c[1] ?? "").match(/^\[?\s*(\d+)\s*\]?/);
+        if (!num) continue;
+        licenses.push({ number: num[1], licensee: c[2] ?? "", business: c[3] ?? "", address: (c[4] ?? "").replace(/,.*$/, ""), status: c[5] ?? "" });
+      }
+    } else if (!/No license found/i.test(body)) throw new Error("license lookup page changed: neither a license, a list nor 'No license found'");
+    const legal = laEntityRegistrant && laEntityRegistrant !== "an unnamed entity" ? laEntityRegistrant : "";
+    const mine = licenses.filter((l) => sameAddress(l.address, address) && !ABC_DEAD.test(l.status) && (sameName(l.business, company) || sameName(l.licensee, company) || (legal && sameName(l.licensee, legal))));
+    // During a sale the seller's license and the buyer's pending one sit at the same address under one
+    // name; numbers are issued in order, so the newest license is the one the business runs on now.
+    mine.sort((a, b) => Number(b.number) - Number(a.number));
+    if (!mine.length) step("ca-abc-license", "no-match", `${licenses.length} alcohol license(s) at this street number, none current under this name`);
+    else {
+      const l = mine[0];
+      const src = `California ABC license ${l.number} (${l.business || l.licensee})`;
+      const holder = abcPerson(l.licensee);
+      const officers = [], holders = [];
+      if (holder.person) officers.push({ name: holder.person, title: "Licensee" });
+      else {
+        const page = l.page ?? String((await readPage(`${base}?RPTTYPE=12&LICENSE=${l.number}`))?.content ?? "");
+        for (const m of page.matchAll(/^\s*(OFFICER|MEMBER|MANAGER|PARTNER|DIRECTOR|STOCKHOLDER)[^:\n]*:\s*([^\n(]+?)\s*(?:\(([^)\n]+)\))?\s*$/gm)) {
+          const who = abcPerson(m[2]);
+          const role = text(m[3]) || m[1];
+          if (who.entity) { if (!sameName(who.entity, company) && !others.some((o) => o.kind === "entity" && sameName(o.name, who.entity))) others.push({ kind: "entity", name: who.entity, title: `${role.toLowerCase()} of the licensee`, source: src }); continue; }
+          if (/stockholder/i.test(m[1])) holders.push(who.person);
+          else if (!officers.some((o) => o.name === who.person)) officers.push({ name: who.person, title: role.toLowerCase().replace(/(^|\s)([a-z])/g, (_, a, b) => a + b.toUpperCase()) });
+        }
+        if (holder.entity && !sameName(holder.entity, company)) addEntityEdge({ dba: l.business || company, legalName: holder.entity, source: src });
+      }
+      const ranked = [...officers.filter((o) => ABC_ROLES.test(o.title)), ...officers.filter((o) => !ABC_ROLES.test(o.title))];
+      const pick = ranked[0] ?? (holders.length === 1 ? { name: holders[0], title: "Sole stockholder" } : null);
+      step("ca-abc-license", pick ? "ok" : "entity-only", `license ${l.number} (${l.status || "status unknown"}): ${pick ? `${officers.length} officer(s), ${holders.length} stockholder(s)` : `licensee ${l.licensee}, no person named`}`);
+      if (pick) {
+        if (owner) others.push({ kind: "owner", ...owner });
+        owner = { name: pick.name, title: pick.title, confidence: "medium", contactType: "personal", source: src, flags: ranked.length > 1 ? ["several-owners"] : [] };
+        for (const o of ranked.slice(1, 4)) others.push({ kind: "owner", name: o.name, title: o.title, source: src });
+        for (const h of holders.filter((h) => !ranked.some((o) => o.name === h)).slice(0, 3)) others.push({ kind: "owner", name: h, title: "Stockholder", source: src, flags: ["stockholder-not-manager"] });
+      }
+    }
+  } catch (e) {
+    step("ca-abc-license", "failed", String(e?.message ?? e).slice(0, 160));
+  }
+} else if (state === "CA") step("ca-abc-license", "skipped", owner ? "another source already named an owner" : "no house number, street or town");
 // ---- Connecticut: the Secretary of the State's business register (open data) ----
 // The only state register that publishes, for every new entity, its principals' names (with a role) AND
 // the filer's own email, daily. A principal named on an entity at THIS street address is the owner
