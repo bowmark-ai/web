@@ -1,5 +1,5 @@
 {
-  "version": "b97f76cf27c61b409c59f3b3f4bb6411ca25e5e014d7d3523e9e3896aba19e83",
+  "version": "8c508dff88366b838232ba34e552201a8ee3a0053bb007a1829aab0542048cd9",
   "units": {
     "address_validation": {
       "defs": {
@@ -139452,6 +139452,25 @@
             }
           ]
         },
+        "ListInsidersRewardsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "locale",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "ListNewAndRetiringArgs": {
           "k": "object",
           "props": [
@@ -139705,6 +139724,16 @@
             "optional": false
           }
         ],
+        "listInsidersRewards": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListInsidersRewardsArgs"
+            },
+            "optional": false
+          }
+        ],
         "findStores": [
           {
             "name": "args",
@@ -139727,17 +139756,18 @@
         ]
       },
       "digests": {
-        "searchProducts": "eaaefc07e38926d9",
-        "getProduct": "72e65427bc6c4aee",
-        "listThemes": "5977ce717291d979",
-        "listThemeProducts": "9f078c8f68f507b7",
-        "listDeals": "a7eedef5d21a4782",
-        "getBuildingInstructions": "e7d1086513a42e16",
-        "getProductReviews": "87da78e0381da849",
-        "searchPickABrickParts": "2d440c36271ba3b6",
-        "listNewAndRetiring": "96fddf2b27deff28",
-        "findStores": "0ae262cd7b8f936c",
-        "getStore": "aea14f691d3e4744"
+        "searchProducts": "ef70b168eaf2b367",
+        "getProduct": "68ec13cd7ce98e03",
+        "listThemes": "f21fd9f53e546aee",
+        "listThemeProducts": "1e67c81a6a45316b",
+        "listDeals": "d8008a80cc3a8e56",
+        "getBuildingInstructions": "d3d837768acd5709",
+        "getProductReviews": "02a1714a63db5015",
+        "searchPickABrickParts": "e35c6cbfe077a4ef",
+        "listNewAndRetiring": "e982a68bfec79753",
+        "listInsidersRewards": "c1f37684d19bf7b0",
+        "findStores": "6bb6a98a81eaa080",
+        "getStore": "b40e9ef234125953"
       }
     },
     "providers.lemlist": {

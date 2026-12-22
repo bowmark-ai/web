@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b97f76cf27c61b409c59f3b3f4bb6411ca25e5e014d7d3523e9e3896aba19e83
-# 104 capabilities, 1246 providers, 7805 typed functions, 20 refused.
+# Manifest version: 8c508dff88366b838232ba34e552201a8ee3a0053bb007a1829aab0542048cd9
+# 104 capabilities, 1246 providers, 7806 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -64770,6 +64770,33 @@ class Prv_lego_ListNewAndRetiringResult_Out(TypedDict):
     page: float
     products: list[Prv_lego_LegoProductRow_Out]
     coverage: Prv_lego_ListCoverage_Out
+
+class Prv_lego_ListInsidersRewardsArgs_In(TypedDict):
+    after: NotRequired[str]
+    locale: NotRequired[str]
+
+class Prv_lego_ListInsidersRewardsResult_Out(TypedDict):
+    total: float
+    page: float
+    rewards: list[Prv_lego_LegoInsidersReward_Out]
+    coverage: Prv_lego_ListCoverage_Out
+
+class Prv_lego_LegoInsidersReward_Out(TypedDict):
+    id: str
+    rewardId: str | None
+    title: str
+    pointValue: float | None
+    category: str | None
+    type: str | None
+    quantity: float | None
+    isNew: bool
+    isDistributed: bool | None
+    restrictedInCountry: bool | None
+    startDate: str | None
+    endDate: str | None
+    urlTitleSlug: str | None
+    skus: list[str]
+    imageUrl: str | None
 
 class Prv_lego_FindStoresArgs_In(TypedDict):
     country: NotRequired[str]
@@ -155912,6 +155939,11 @@ class Prv_lego(Protocol):
 
     async def listNewAndRetiring(self, args: Prv_lego_ListNewAndRetiringArgs_In, /) -> Prv_lego_ListNewAndRetiringResult_Out:
         """List new LEGO sets or sets retiring soon, with price, rating, pieces and availability."""
+
+    async def listInsidersRewards(self, args: Prv_lego_ListInsidersRewardsArgs_In, /) -> Prv_lego_ListInsidersRewardsResult_Out:
+        """List the public LEGO Insiders rewards catalogue: each reward's title, point cost,
+        category and availability, 24 per page.
+        """
 
     async def findStores(self, args: Prv_lego_FindStoresArgs_In, /) -> Prv_lego_FindStoresResult_Out:
         """List LEGO Stores worldwide, filtered by country code or a name/state match; urlKey feeds

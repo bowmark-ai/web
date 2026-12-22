@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 173,044 sites, generated 2026-12-22.
+# Every website Bowmark covers: 173,045 sites, generated 2026-12-22.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -66677,7 +66677,7 @@ clubllondon.com	clubllondon.com	16
 clubllondon.com.au	clubllondon.com.au	14
 clubllondon.de	clubllondon.de	14
 clubllondon.es	clubllondon.es	1
-clubllondon.fr	clubllondon.fr	1
+clubllondon.fr	clubllondon.fr	14
 clubllondon.ie	clubllondon.ie	14
 clubllondon.pl	clubllondon.pl	14
 clubmagichour.com	Magic Hour	9
@@ -99114,7 +99114,7 @@ isca-technologies.myshopify.com	ISCA Technologies	10
 iscatrade.com	ISCA TRADE	6
 isccompanies.com	ISC Companies	6
 iscent.my	ISCENT	6
-isclinical.com	iS CLINICAL	9
+isclinical.com	iS CLINICAL	22
 iscoot.com.au	iScoot	9
 iscooterglobal.co.uk	iScooter UK	8
 iscooterglobal.com	iscooterglobal.com	14
@@ -107854,7 +107854,7 @@ legitrxpharmacy.com	Legitrxpharmacy	4
 legnodesignitalia.com	Legno Design Italia	22
 lego-gybc.co.za	LEGO Certified Stores	22
 lego-panama.myshopify.com	LEGO PANAMA	10
-lego.com	LEGO	11
+lego.com	LEGO	12
 lego.in	lego.in	14
 legostoreindonesia.co.id	Lego Store Indonesia	24
 legrandcosmetics.com	Legrandcosmetics	4
@@ -137592,6 +137592,7 @@ restaurantfurnitureplus.com	Restaurant Furniture Plus	22
 restaurantprojects.co.uk	Restaurant Projects	6
 restaurantscanada.org	Restaurantscanada	4
 restaurantstock.com	RestaurantStock.com	9
+restaurantsupply.com	restaurantsupply.com	14
 restaurantthelondon.myshopify.com	Restaurant The London	10
 restaurantware.com	Restaurantware	22
 restfulfaith.com	Restful Faith	6
@@ -145784,7 +145785,7 @@ siliconvalley.com.ph	Siliconvalley	4
 siliconwives.com	Silicon Wives	22
 silk-hair.fr	silk-hair.fr	14
 silk-sunshine.myshopify.com	Sunshine Florist	10
-silkandcashmere.com	silkandcashmere.com	1
+silkandcashmere.com	silkandcashmere.com	14
 silkes-weinkeller.de	silkes-weinkeller.de	25
 silkeschaefer.com	silkeschaefer.com	15
 silkferries.cz	Silkferries	4
@@ -153898,7 +153899,7 @@ tavo-mano.lt	www.tavo-mano.lt	10
 tavolatadeglisconosciuti.com	Tavolatadeglisconosciuti	4
 tavolo-studios.myshopify.com	Tavolo Studios	10
 tavrn.ai	tavrn.ai	3
-tavunelio.com	tavunelio	22
+tavunelio.com	tavunelio	9
 tawakkalfabrics.co	Tawakkal Fabrics	22
 tawheedwnour.com	التوحيد والنور	24
 tawwos.com	Tawwos Vape	6
