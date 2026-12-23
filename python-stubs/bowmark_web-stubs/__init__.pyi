@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e1c671c82335a81b6f82162bbe3c7db2bdf13585f07645b9eca7fc406098850c
-# 104 capabilities, 1251 providers, 7827 typed functions, 20 refused.
+# Manifest version: 3d8228073730f73dbc1da1ec22bc82359a0f06b8155312af9b266bac1ee1e7e5
+# 104 capabilities, 1252 providers, 7843 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -14543,6 +14543,59 @@ class Prv_bennington_BenningtonModel_Out(TypedDict):
     beam: str | None
     specText: str
 
+class Prv_bestbuy_bestbuyOpenBoxOffers_Out(TypedDict):
+    sku: str
+    name: str
+    url: str | None
+    newPrice: float | None
+    regularPrice: float | None
+    offers: list[Prv_bestbuy_bestbuyOpenBoxOffers_Out_offers_item_Out]
+
+class Prv_bestbuy_bestbuyOpenBoxOffers_Out_offers_item_Out(TypedDict):
+    condition: str
+    price: float
+
+class Prv_bestbuy_browseCategory_args_u1_In(TypedDict):
+    category: str
+    brand: NotRequired[str]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    pageSize: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_bestbuy_bestbuyBrowsePage_Out(TypedDict):
+    results: list[Prv_bestbuy_bestbuyProduct_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    coverage: Prv_bestbuy_ListCoverage_Out
+
+class Prv_bestbuy_bestbuyProduct_Out(TypedDict):
+    sku: float
+    name: str
+    salePrice: float | None
+    regularPrice: float | None
+    url: str | None
+    imageUrl: str | None
+    onlineAvailability: bool | None
+    inStoreAvailability: bool
+    manufacturer: str | None
+    modelNumber: str | None
+    upc: str | None
+    customerReviewAverage: float | None
+    customerReviewCount: float | None
+    marketplace: bool | None
+
+class Prv_bestbuy_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_bestbuy_findStores_args_u2_In(TypedDict):
     zip: str | float
     limit: NotRequired[float]
@@ -14650,22 +14703,6 @@ class Prv_bestbuy_search_args_u1_In(TypedDict):
     query: str
     pageSize: NotRequired[float]
     after: NotRequired[str]
-
-class Prv_bestbuy_bestbuyProduct_Out(TypedDict):
-    sku: float
-    name: str
-    salePrice: float | None
-    regularPrice: float | None
-    url: str | None
-    imageUrl: str | None
-    onlineAvailability: bool | None
-    inStoreAvailability: bool
-    manufacturer: str | None
-    modelNumber: str | None
-    upc: str | None
-    customerReviewAverage: float | None
-    customerReviewCount: float | None
-    marketplace: bool | None
 
 class Prv_bestbuy_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -22674,6 +22711,21 @@ class Prv_cbsnews_CbsNewsNewsletter_Out(TypedDict):
     description: str | None
     image: str | None
     order: float
+
+class Prv_cbsnews_SubscribeToNewsletterArgs_In(TypedDict):
+    email: str
+    newsletter: str | float
+
+class Prv_cbsnews_CbsNewsSubscription_Out(TypedDict):
+    subscribed: Literal[True]
+    email: str
+    newsletter: Prv_cbsnews_CbsNewsSubscription_Out_newsletter_Out
+    marketingOptIn: Literal[True]
+
+class Prv_cbsnews_CbsNewsSubscription_Out_newsletter_Out(TypedDict):
+    id: float
+    code: str
+    title: str
 
 class Prv_cbsnews_listShows_return_Out(TypedDict):
     shows: list[Prv_cbsnews_CbsNewsShow_Out]
@@ -48946,6 +48998,166 @@ class Prv_gmail_com_GmailProductPage_Out(TypedDict):
 class Prv_gmail_com_GmailProductSection_Out(TypedDict):
     heading: str
     items: list[str]
+
+class Prv_gname_GnameDomainArgs_In(TypedDict):
+    query: str
+    tlds: NotRequired[Sequence[str]]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_gname_GnameDomainPage_Out(TypedDict):
+    results: list[Prv_gname_GnameDomain_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_gname_GnameDomain_Out(TypedDict):
+    domain: str
+    status: Literal["available"] | Literal["registered"] | Literal["forSale"] | Literal["inAuction"] | Literal["expiring"] | Literal["unknown"]
+    price: float | None
+    regularPrice: float | None
+    minimumYears: float | None
+    premium: bool
+    currency: Literal["USD"]
+    url: str
+    note: str | None
+
+class Prv_gname_GnameTldArgs_In(TypedDict):
+    tlds: NotRequired[Sequence[str]]
+    query: NotRequired[str]
+    maxPrice: NotRequired[float]
+    sort: NotRequired[Literal["popular"] | Literal["registration"] | Literal["renewal"] | Literal["transfer"]]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_gname_GnameTldPage_Out(TypedDict):
+    results: list[Prv_gname_GnameTldPrice_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_gname_GnameTldPrice_Out(TypedDict):
+    tld: str
+    registration: float | None
+    regularRegistration: float | None
+    onSale: bool
+    renewal: float | None
+    transfer: float | None
+    redemption: float | None
+    minYears: float | None
+    maxYears: float | None
+    use: str | None
+    restrictions: str | None
+    currency: Literal["USD"]
+    url: str
+
+class Prv_gname_GnameAuctionArgs_In(TypedDict):
+    keyword: NotRequired[str]
+    keywordAt: NotRequired[Literal["anywhere"] | Literal["start"] | Literal["end"]]
+    tlds: NotRequired[Sequence[str]]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    minLength: NotRequired[float]
+    maxLength: NotRequired[float]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    sort: NotRequired[Literal["featured"] | Literal["endingSoonest"] | Literal["priceLow"] | Literal["priceHigh"] | Literal["shortest"] | Literal["longest"] | Literal["name"]]
+
+class Prv_gname_GnameAuctionPage_Out(TypedDict):
+    results: list[Prv_gname_GnameAuction_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_gname_GnameAuction_Out(TypedDict):
+    domain: str
+    currentBid: float | None
+    nextBid: float | None
+    bidIncrement: float | None
+    priceIsConverted: bool
+    currency: Literal["USD"]
+    status: str | None
+    startedAt: str | None
+    endsAt: str | None
+    dropType: str | None
+    registeredOn: str | None
+    url: str
+
+class Prv_gname_GnameMarketArgs_In(TypedDict):
+    keyword: NotRequired[str]
+    keywordAt: NotRequired[Literal["anywhere"] | Literal["start"] | Literal["end"]]
+    tlds: NotRequired[Sequence[str]]
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    minLength: NotRequired[float]
+    maxLength: NotRequired[float]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    sort: NotRequired[Literal["featured"] | Literal["shortest"] | Literal["longest"] | Literal["name"]]
+
+class Prv_gname_GnameMarketPage_Out(TypedDict):
+    results: list[Prv_gname_GnameListing_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_gname_GnameListing_Out(TypedDict):
+    domain: str
+    price: float | None
+    currency: Literal["USD"]
+    registeredOn: str | None
+    expiresOn: str | None
+    listedUntil: str | None
+    sellerNote: str | None
+    url: str
+
+class Prv_gname_GnameCodeArgs_In(TypedDict):
+    reporterEmail: str
+
+class Prv_gname_GnameCodeSent_Out(TypedDict):
+    status: Literal["code_sent"]
+    codeSentTo: str
+    sessionToken: str
+
+class Prv_gname_GnameReportArgs_In(TypedDict):
+    sessionToken: str
+    emailCode: str
+    category: Literal["phishing"] | Literal["fakeSite"] | Literal["cryptoFraud"] | Literal["illegalContent"] | Literal["trademark"] | Literal["copyright"] | Literal["other"]
+    targets: Sequence[str]
+    description: str
+    screenshots: Sequence[Prv_gname_GnameFile_In]
+    brandUrl: NotRequired[str]
+    evidence: NotRequired[Sequence[Prv_gname_GnameFile_In]]
+    ownershipCertificates: NotRequired[Sequence[Prv_gname_GnameFile_In]]
+    ownerDeclarations: NotRequired[Sequence[Prv_gname_GnameFile_In]]
+    otherDocuments: NotRequired[Sequence[Prv_gname_GnameFile_In]]
+    reporterName: str
+    confirmed: bool
+
+class Prv_gname_GnameFile_In(TypedDict):
+    fileId: NotRequired[str]
+    base64: NotRequired[str]
+
+class Prv_gname_GnameReportFiled_Out(TypedDict):
+    status: Literal["filed"]
+    caseNumber: str
+    reporterEmail: str
+
+class Prv_gname_GnameCaseArgs_In(TypedDict):
+    caseNumber: str
+    reporterEmail: str
+
+class Prv_gname_GnameCase_Out(TypedDict):
+    caseNumber: str
+    url: str
 
 class Prv_gobrightwing_SearchJobsArgs_In(TypedDict):
     keyword: NotRequired[str]
@@ -100786,6 +100998,60 @@ class Prv_ssa_SsaRetirementBenefitAge_Out(TypedDict):
     claimAge: str
     monthlyBenefit: float
 
+class Prv_ssa_SsaGetPublicationArgs_In(TypedDict):
+    number: str
+    page: NotRequired[float]
+
+class Prv_ssa_SsaPublicationText_Out(TypedDict):
+    number: str
+    title: str
+    date: str | None
+    pdfUrl: str
+    pageCount: float
+    page: float | None
+    text: str
+    sourceUrl: str
+    warnings: list[str]
+
+class Prv_ssa_SsaSearchPublicationsArgs_In(TypedDict):
+    query: NotRequired[str]
+
+class Prv_ssa_SsaSearchPublications_Out(TypedDict):
+    query: str | None
+    total: float
+    publications: list[Prv_ssa_SsaPublication_Out]
+    sourceUrl: str
+
+class Prv_ssa_SsaPublication_Out(TypedDict):
+    number: str
+    title: str
+    date: str | None
+    description: str
+    topics: list[str]
+    links: list[Prv_ssa_SsaFormLink_Out]
+
+class Prv_ssa_SsaFormLink_Out(TypedDict):
+    group: str
+    label: str
+    url: str
+
+class Prv_ssa_SsaGetFormArgs_In(TypedDict):
+    number: str
+
+class Prv_ssa_SsaForm_Out(TypedDict):
+    number: str
+    name: str
+    links: list[Prv_ssa_SsaFormLink_Out]
+
+class Prv_ssa_SsaSearchFormsArgs_In(TypedDict):
+    query: NotRequired[str]
+
+class Prv_ssa_SsaSearchForms_Out(TypedDict):
+    query: str | None
+    total: float
+    forms: list[Prv_ssa_SsaForm_Out]
+    sourceUrl: str
+
 class Prv_ssa_SsaSearchSiteArgs_In(TypedDict):
     query: str
     page: NotRequired[float]
@@ -112862,6 +113128,46 @@ class Prv_ultimate_guitar_ultimate_guitarChordDiagrams_Out_chords_item_Out_finge
     fingers: list[float | None]
     baseFret: float | None
     type: str | None
+
+class Prv_ultimate_guitar_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_ultimate_guitar_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_ultimate_guitar_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_ultimate_guitar_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_ultimate_guitar_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_ultimate_guitar_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_ultimate_guitar_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_ultimate_guitar_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_unihomes_co_uk_UniHomesListing_Out(TypedDict):
     id: str
@@ -128763,7 +129069,10 @@ class Prv_alibaba(Protocol):
     """
 
     async def searchProducts(self, args: Prv_alibaba_searchProducts_args_In, /) -> list[Prv_alibaba_alibabaSearchRow_Out]:
-        """Search for products by keyword, with an optional price range and page number."""
+        """Search for products by keyword, with an optional price range and page number. Suppliers
+        worldwide unless `country` (a two-letter code) names the supplier's own country; it is
+        not where you ship to.
+        """
 
     async def getProduct(self, idOrUrl: str | float, /) -> Prv_alibaba_alibabaProductRow_Out:
         """Get detailed information for a single product by ID or URL, including title, price and
@@ -132143,6 +132452,20 @@ class Prv_bestbuy(Protocol):
     Products API when a key is available — and looks up one product by Best Buy's own SKU
     (key required).
     """
+
+    async def listOpenBoxOffers(self, sku: str | float, /) -> Prv_bestbuy_bestbuyOpenBoxOffers_Out:
+        """Lists the open-box offers for one Best Buy SKU: each condition the site sells
+        (Excellent, Good, Fair) with its price, beside the new price and the regular price.
+        `offers` is empty when the SKU has no open-box unit.
+        """
+
+    async def browseCategory(self, args: str | Prv_bestbuy_browseCategory_args_u1_In, /) -> Prv_bestbuy_bestbuyBrowsePage_Out:
+        """Lists the products in one Best Buy category (an `abcat…`/`pcmcat…` id from
+        listCategories, or a category URL), about 18 a page, with the same row shape as search.
+        Filter with `brand` (one name as the site spells it), `minPrice` and `maxPrice`. `total`
+        is Best Buy's own match count; when `warnings` says more exist, `nextPageHint` is the
+        call that reads on.
+        """
 
     async def findStores(self, args: str | float | Prv_bestbuy_findStores_args_u2_In, /) -> list[Prv_bestbuy_bestbuyStore_Out]:
         """Finds the Best Buy stores nearest a US ZIP code: store id, name, address, distance,
@@ -136025,6 +136348,11 @@ class Prv_cbsnews(Protocol):
         """Lists the CBS News email newsletters on /newsletters (60 Minutes, Breaking News Alerts,
         Sunday Morning, The Uplift, 48 Hours, CBS News Exclusives): id, code, title, description
         and image, in the page's order.
+        """
+
+    async def subscribeToNewsletter(self, args: Prv_cbsnews_SubscribeToNewsletterArgs_In, /) -> Prv_cbsnews_CbsNewsSubscription_Out:
+        """Subscribes an email address to one CBS News newsletter. CBS's form requires also
+        agreeing to marketing email from CBS News and Paramount, so this agrees to it too.
         """
 
     async def listShows(self, /) -> Prv_cbsnews_listShows_return_Out:
@@ -148718,6 +149046,55 @@ class Prv_gmail_com(Protocol):
     async def getGmailProductPage(self, args: Prv_gmail_com_GmailProductArgs_In | None = None, /) -> Prv_gmail_com_GmailProductPage_Out:
         """Reads the public Gmail product page (workspace.google.com/products/gmail): headline,
         description and its feature sections with item titles. Optional { lang }.
+        """
+
+class Prv_gname(Protocol):
+    """gname.com, a domain registrar and domain marketplace. Checks whether a domain is
+    available and its price, lists prices per ending, searches domain auctions and Buy It
+    Now listings, and files an abuse or phishing report about a domain registered with
+    Gname.
+    """
+
+    async def searchDomains(self, args: Prv_gname_GnameDomainArgs_In, /) -> Prv_gname_GnameDomainPage_Out:
+        """Checks which domain names can be registered at Gname and what they cost: a name across
+        endings, one exact domain, or a short idea that Gname turns into suggestions. Each row
+        says available, registered, forSale, inAuction or expiring, with the first-term price in
+        USD.
+        """
+
+    async def searchTldPricing(self, args: Prv_gname_GnameTldArgs_In, /) -> Prv_gname_GnameTldPage_Out:
+        """Lists what Gname charges for each domain ending (.com, .io, .shop, ...): registration,
+        renewal, transfer and redemption in USD, with the regular price when it is on sale.
+        Filter by ending or maximum price, sort by price.
+        """
+
+    async def searchAuctions(self, args: Prv_gname_GnameAuctionArgs_In, /) -> Prv_gname_GnameAuctionPage_Out:
+        """Searches the expired and dropped domains now in auction at Gname, with the current bid,
+        the next bid and when each auction ends. Filter by keyword, ending, price and length.
+        """
+
+    async def searchMarketplace(self, args: Prv_gname_GnameMarketArgs_In, /) -> Prv_gname_GnameMarketPage_Out:
+        """Searches the domains sellers offer at a fixed price (Buy It Now) on Gname's marketplace.
+        Filter by keyword, ending, price and length.
+        """
+
+    async def sendAbuseReportCode(self, args: Prv_gname_GnameCodeArgs_In, /) -> Prv_gname_GnameCodeSent_Out:
+        """Starts an abuse report (phishing, fraud, fake site, illegal content, trademark or
+        copyright) about a domain registered with Gname: Gname emails the reporter a numeric
+        code. Returns the sessionToken submitAbuseReport needs with that code. Nothing is
+        reported yet.
+        """
+
+    async def submitAbuseReport(self, args: Prv_gname_GnameReportArgs_In, /) -> Prv_gname_GnameReportFiled_Out:
+        """Files the abuse report with Gname, using the sessionToken from sendAbuseReportCode, the
+        code Gname emailed, and at least one screenshot. Returns Gname's case number. Gname may
+        share the report, including the reporter's name and email, with the domain's owner. This
+        is a report, not a takedown.
+        """
+
+    async def getAbuseCase(self, args: Prv_gname_GnameCaseArgs_In, /) -> Prv_gname_GnameCase_Out:
+        """Gets the link to Gname's page about a filed abuse report, from its case number and the
+        reporter's email.
         """
 
 class Prv_gobrightwing(Protocol):
@@ -173546,6 +173923,26 @@ class Prv_ssa(Protocol):
         assumes steady earnings.
         """
 
+    async def getPublication(self, args: Prv_ssa_SsaGetPublicationArgs_In, /) -> Prv_ssa_SsaPublicationText_Out:
+        """Read one SSA publication by its number (e.g. 05-10035) — title, date and text extracted
+        from its English PDF, all pages or one page by number.
+        """
+
+    async def searchPublications(self, args: Prv_ssa_SsaSearchPublicationsArgs_In | None = None, /) -> Prv_ssa_SsaSearchPublications_Out:
+        """Find SSA publications (booklets and fact sheets) by topic or number from /pubs/ —
+        number, title, date, description, PDF and audio links.
+        """
+
+    async def getForm(self, args: Prv_ssa_SsaGetFormArgs_In, /) -> Prv_ssa_SsaForm_Out:
+        """Get one SSA form by its number (SS-5, SSA-827, CMS-40B …) from the /forms/ index: title,
+        PDF links and the online-submission link where SSA offers one.
+        """
+
+    async def searchForms(self, args: Prv_ssa_SsaSearchFormsArgs_In | None = None, /) -> Prv_ssa_SsaSearchForms_Out:
+        """Find SSA forms by number or words in the title (SSA-1, SS-5, HA-501 …) from the /forms/
+        index — number, title, PDF and online-version links.
+        """
+
     async def searchSite(self, args: Prv_ssa_SsaSearchSiteArgs_In, /) -> Prv_ssa_SsaSiteSearch_Out:
         """Search all of ssa.gov for a phrase: result titles, URLs and snippets, with the total hit
         count and paging.
@@ -174291,7 +174688,7 @@ class Prv_stubhub(Protocol):
         team or event name and returns the matches (id, title, StubHub's own
         `/SellTickets/FindEvent/<id>` url) a caller would pick from before listing tickets for
         sale. Reachable with no account — only submitting a listing needs a signed-in caller.
-        Opens a browser to drive the search box, so expect 10-25s.
+        Browserless and fast.
         """
 
     async def getCheckoutHandoff(self, args: Prv_stubhub_getCheckoutHandoff_args_In, opts: ConnectionOption | None = None, /) -> Prv_stubhub_stubhubCheckoutHandoff_Out:
@@ -179039,6 +179436,18 @@ class Prv_ultimate_guitar(Protocol):
     async def getChordDiagram(self, args: str | Prv_ultimate_guitar_getChordDiagram_args_u1_In, /) -> Prv_ultimate_guitar_ultimate_guitarChordDiagrams_Out:
         """Reads the fingering diagrams (frets and fingers, each chord's alternative voicings) for
         the chords a tab uses, by tab URL; pass chord to pick one
+        """
+
+    async def signup(self, args: Any, /) -> Prv_ultimate_guitar_signup_return_u0_Out | Prv_ultimate_guitar_signup_return_u1_Out | Prv_ultimate_guitar_signup_return_u2_Out | Prv_ultimate_guitar_signup_return_u3_Out:
+        """Makes a NEW Ultimate Guitar account with the person's own email and password, in a
+        session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only
+        the person has; continue with `confirmSignup` in the same session. Ends `signed_up` with
+        the login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_ultimate_guitar_confirmSignup_return_u0_Out | Prv_ultimate_guitar_confirmSignup_return_u1_Out | Prv_ultimate_guitar_confirmSignup_return_u2_Out | Prv_ultimate_guitar_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_unihomes_co_uk(Protocol):
@@ -185566,6 +185975,7 @@ class BowmarkProviders(Protocol):
     glossgenius: Prv_glossgenius
     gmail: Prv_gmail
     gmail_com: Prv_gmail_com
+    gname: Prv_gname
     gobrightwing: Prv_gobrightwing
     gofundme: Prv_gofundme
     goldin: Prv_goldin

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: e1c671c82335a81b6f82162bbe3c7db2bdf13585f07645b9eca7fc406098850c
-// 7827 checked, 20 unchecked.
+// Manifest version: 3d8228073730f73dbc1da1ec22bc82359a0f06b8155312af9b266bac1ee1e7e5
+// 7843 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "e1c671c82335a81b6f82162bbe3c7db2bdf13585f07645b9eca7fc406098850c",
+  "version": "3d8228073730f73dbc1da1ec22bc82359a0f06b8155312af9b266bac1ee1e7e5",
   "units": {
     "address_validation": {
       "defs": {
@@ -29761,6 +29761,84 @@ export const VALIDATORS: ValidatorTable = {
     "providers.bestbuy": {
       "defs": {},
       "functions": {
+        "listOpenBoxOffers": [
+          {
+            "name": "sku",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "number"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "browseCategory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "category",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "brand",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "minPrice",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "maxPrice",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "pageSize",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "after",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "findStores": [
           {
             "name": "args",
@@ -30014,16 +30092,18 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findStores": "b5e3343f78cd5a17",
-        "getProductQuestions": "225ff36116c7d1ee",
-        "getProductReviews": "b7dc011239c0aa5c",
-        "listCategories": "b9d6bdcf98abe5f7",
-        "listDeals": "83d73a43480c56b6",
-        "getStore": "7c5561cac82b636f",
-        "search": "391931666e815f12",
-        "getProduct": "71cf551384f233b6",
-        "signup": "ee6d3ddbc5977078",
-        "confirmSignup": "aeb1ba16d88d6587"
+        "listOpenBoxOffers": "91597474511048fa",
+        "browseCategory": "68305db72094f5eb",
+        "findStores": "8d325dcf4ee63386",
+        "getProductQuestions": "314b0e797af3a474",
+        "getProductReviews": "c1360d4e2e6b5d47",
+        "listCategories": "e5a318c19ab28cf5",
+        "listDeals": "fcc93aaa47395256",
+        "getStore": "1ce6e0498cf48f0b",
+        "search": "b38a8deb0486d791",
+        "getProduct": "5ae32a2bd364f41d",
+        "signup": "74f41b987c32fda3",
+        "confirmSignup": "ac005d4dec274ae4"
       }
     },
     "providers.bestbuy_ca": {
@@ -45416,6 +45496,33 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "SubscribeToNewsletterArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "email",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "newsletter",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": false
+            }
+          ]
         }
       },
       "functions": {
@@ -45664,34 +45771,45 @@ export const VALIDATORS: ValidatorTable = {
           }
         ],
         "listNewsletters": [],
+        "subscribeToNewsletter": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SubscribeToNewsletterArgs"
+            },
+            "optional": false
+          }
+        ],
         "listShows": []
       },
       "digests": {
-        "getAccount": "7e80d11a5136f45e",
-        "listNewsletterSubscriptions": "e1154982d9ae833c",
-        "updateProfile": "bdaea5b53c45d59f",
-        "unsubscribeFromNewsletter": "bdaea5b53c45d59f",
-        "getLiveUpdates": "77100179eb513aa4",
-        "listVideos": "e0c9e5c599d70107",
-        "getVideo": "61724b0cc8c436af",
-        "getLiveStream": "21328907bbf852a0",
-        "search": "2a5fca08a7ffbcfb",
-        "getArticle": "91614363efe3cc58",
-        "listLatestNews": "2978daa6f91213f1",
-        "listSectionArticles": "4670b9623323f004",
-        "listSections": "b2305a4702b8e4e4",
-        "listRssFeeds": "d8d52ceb61f1636f",
-        "listTagArticles": "5e2f81e956f5be3e",
-        "getAuthor": "df0742317ee7f5bc",
-        "listArticlesByAuthor": "d59be59c794474b4",
-        "listShowEpisodes": "86d584b750b04b2f",
-        "listPodcasts": "8139d535804e9856",
-        "listPodcastEpisodes": "7a1692a04ba0dbc9",
-        "listLocalStations": "9d5c353a60928fad",
-        "listLocalNews": "822dba4d32854fd8",
-        "getLocalWeather": "477a52b45760f4a2",
-        "listNewsletters": "80fefa081a6d5f6a",
-        "listShows": "dabe859e395c44dc"
+        "getAccount": "0a1b590ed717959a",
+        "listNewsletterSubscriptions": "549abd18b2463ef4",
+        "updateProfile": "4e484e024d803a07",
+        "unsubscribeFromNewsletter": "4e484e024d803a07",
+        "getLiveUpdates": "de829eff217ec81a",
+        "listVideos": "b55b9015af9e0a38",
+        "getVideo": "7f773b63ca0344d2",
+        "getLiveStream": "1f15183ca7e003c8",
+        "search": "9b48deb6d333334b",
+        "getArticle": "c0c08ba49e63cd70",
+        "listLatestNews": "ba379af8fa3fa6d4",
+        "listSectionArticles": "a6ceb3668a1e4a9a",
+        "listSections": "6a81360bdaa81d3d",
+        "listRssFeeds": "b6ac24bc984d7dfc",
+        "listTagArticles": "319feb9e97e96ec9",
+        "getAuthor": "2f1316e2892ba5b8",
+        "listArticlesByAuthor": "8e9ef3ac37290c0f",
+        "listShowEpisodes": "6c0b65b22468a885",
+        "listPodcasts": "7af5ea4f57698e47",
+        "listPodcastEpisodes": "041eac4ed20d4fd9",
+        "listLocalStations": "f7cb09c811e60a6e",
+        "listLocalNews": "0e16cb4835be6b69",
+        "getLocalWeather": "4c5764eedfa58ad6",
+        "listNewsletters": "945264cd87e09a74",
+        "subscribeToNewsletter": "e9c20aede52931c5",
+        "listShows": "fab118fbf4e37473"
       }
     },
     "providers.cdc": {
@@ -104597,6 +104715,626 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "getGmailProductPage": "7d6141c0c630b921"
+      }
+    },
+    "providers.gname": {
+      "defs": {
+        "GnameAuctionArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "keyword",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "keywordAt",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "anywhere"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "start"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "end"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "tlds",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "minPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "minLength",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxLength",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "featured"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "endingSoonest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "priceLow"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "priceHigh"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "shortest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "longest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "name"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GnameCaseArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "caseNumber",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "reporterEmail",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "GnameCodeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "reporterEmail",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "GnameDomainArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "tlds",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GnameFile": {
+          "k": "object",
+          "props": [
+            {
+              "name": "fileId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "base64",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GnameMarketArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "keyword",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "keywordAt",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "anywhere"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "start"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "end"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "tlds",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "minPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "minLength",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxLength",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "featured"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "shortest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "longest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "name"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GnameReportArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "sessionToken",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "emailCode",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "phishing"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "fakeSite"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "cryptoFraud"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "illegalContent"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "trademark"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "copyright"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "other"
+                  }
+                ]
+              },
+              "optional": false
+            },
+            {
+              "name": "targets",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": false
+            },
+            {
+              "name": "description",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "screenshots",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "ref",
+                  "name": "GnameFile"
+                }
+              },
+              "optional": false
+            },
+            {
+              "name": "brandUrl",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "evidence",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "ref",
+                  "name": "GnameFile"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "ownershipCertificates",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "ref",
+                  "name": "GnameFile"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "ownerDeclarations",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "ref",
+                  "name": "GnameFile"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "otherDocuments",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "ref",
+                  "name": "GnameFile"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "reporterName",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "confirmed",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "GnameTldArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "tlds",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "maxPrice",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "popular"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "registration"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "renewal"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "transfer"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchDomains": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GnameDomainArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchTldPricing": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GnameTldArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchAuctions": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GnameAuctionArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchMarketplace": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GnameMarketArgs"
+            },
+            "optional": false
+          }
+        ],
+        "sendAbuseReportCode": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GnameCodeArgs"
+            },
+            "optional": false
+          }
+        ],
+        "submitAbuseReport": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GnameReportArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getAbuseCase": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GnameCaseArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchDomains": "79ea7a75cabe8c02",
+        "searchTldPricing": "0dd67507e7f2d33a",
+        "searchAuctions": "4255de91e7c34cab",
+        "searchMarketplace": "dfb83abc6bb9dd22",
+        "sendAbuseReportCode": "f6ef7ffa3566ff96",
+        "submitAbuseReport": "e6874eb3aa73de1b",
+        "getAbuseCase": "5c11323a9bee8bca"
       }
     },
     "providers.gobrightwing": {
@@ -220054,6 +220792,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "SsaGetFormArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "number",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "SsaGetFullRetirementAgeArgs": {
           "k": "object",
           "props": [
@@ -220092,6 +220842,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "SsaGetPublicationArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "number",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "SsaListHearingOfficesArgs": {
           "k": "object",
           "props": [
@@ -220118,6 +220887,30 @@ export const VALIDATORS: ValidatorTable = {
               "name": "limit",
               "schema": {
                 "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SsaSearchFormsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SsaSearchPublicationsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
               },
               "optional": true
             }
@@ -220152,6 +220945,46 @@ export const VALIDATORS: ValidatorTable = {
               "name": "SsaEstimateRetirementBenefitArgs"
             },
             "optional": false
+          }
+        ],
+        "getPublication": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SsaGetPublicationArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchPublications": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SsaSearchPublicationsArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getForm": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SsaGetFormArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchForms": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SsaSearchFormsArgs"
+            },
+            "optional": true
           }
         ],
         "searchSite": [
@@ -220237,16 +221070,20 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "estimateRetirementBenefit": "e6a2132f6cdf23a8",
-        "searchSite": "12d6abcd29e34513",
-        "getBabyNamePopularity": "d5bd53567c5e29e7",
-        "getPopularBabyNames": "5a9925fccca8260f",
-        "getAnnualFigures": "e3924773c46c5c87",
-        "getFullRetirementAge": "83f77f31cd57a2c3",
-        "getFieldOffice": "f6bf018e561a0822",
-        "listHearingOffices": "9c10f2337c4f5ac2",
-        "offices": "78a78fca249fb450",
-        "aljStats": "a257cb5e0b312bb9"
+        "estimateRetirementBenefit": "1284036e68262810",
+        "getPublication": "0f07b3a6efc3ad14",
+        "searchPublications": "cb930180efbcdab0",
+        "getForm": "3911bbb0228ac811",
+        "searchForms": "225325b446eede6b",
+        "searchSite": "b2f36e0f90808c05",
+        "getBabyNamePopularity": "2e59b17af1bfe8fa",
+        "getPopularBabyNames": "95af41459b4fd294",
+        "getAnnualFigures": "c687c9d4fe2fafe3",
+        "getFullRetirementAge": "3e08ce9377deda2e",
+        "getFieldOffice": "c6e2025824e8e12c",
+        "listHearingOffices": "0753d574d475da78",
+        "offices": "d6921f51c973de44",
+        "aljStats": "031c9b49785e064e"
       }
     },
     "providers.stackexchange": {
@@ -246275,6 +247112,24 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -246293,7 +247148,9 @@ export const VALIDATORS: ValidatorTable = {
         "rateTab": "ad57240be4b0c551",
         "postComment": "ea7a3593511c9c57",
         "updateProfile": "48873152b9670575",
-        "getChordDiagram": "c4cd7929a90a544b"
+        "getChordDiagram": "c4cd7929a90a544b",
+        "signup": "a28d89656bcc56d4",
+        "confirmSignup": "c595dee13d8c1a3d"
       }
     },
     "providers.unihomes_co_uk": {

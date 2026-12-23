@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 173,075 sites, generated 2026-12-23.
+# Every website Bowmark covers: 173,076 sites, generated 2026-12-23.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -55944,7 +55944,7 @@ bestbrilliance.com	bestbrilliance.com	14
 bestbudz.ca	BestBudz - Best Bang for Buck in Hamilton!	6
 bestbullysticks.com	Best Bully Sticks	8
 bestbuy.ca	Best Buy Canada	2
-bestbuy.com	Best Buy	8
+bestbuy.com	Best Buy	10
 bestbuylighting.com.au	Best Buy Lighting	10
 bestbuys2u.myshopify.com	Best Buys 2u	10
 bestbuysoccer.com	Best Buy Soccer	8
@@ -63762,7 +63762,7 @@ cbre-whitestone.myshopify.com	CBRE Business Analytics	10
 cbs-catering.myshopify.com	CBケータリング	10
 cbsdeals.com	CBS Deals	8
 cbskateshop.com.br	cbskateshop.com.br	8
-cbsnews.com	CBS News	25
+cbsnews.com	CBS News	26
 cbssports.com	CBS Sports scores	1
 cbstore.ir	Cbstore	4
 cbstuffer.com	CB Stuffer	6
@@ -88978,6 +88978,7 @@ gmtbwn-hf.myshopify.com	DH Nutritionals	10
 gmw.com	GMW Associates	6
 gmwdfitness.com	GMWD Fitness	8
 gn.is	Útihúsgögn.is	10
+gname.com	Gname	7
 gnarly-nutrition.myshopify.com	Gnarly Nutrition	10
 gnat-and-bee.myshopify.com	Gnat and Bee	10
 gnc-live-well-guatemala.myshopify.com	GNC Guatemala	10
@@ -149774,7 +149775,7 @@ ss-moto.myshopify.com	SS-MOTO	10
 ss-remos.myshopify.com	SS Remos	10
 ss-try-on.myshopify.com	ss try on	8
 ss.ge	ss.ge	5
-ssa.gov	Social Security offices and disability hearing data — field offices by ZIP, ALJ 	10
+ssa.gov	Social Security offices and disability hearing data — field offices by ZIP, ALJ 	14
 ssaw-magazine.myshopify.com	SSAW MAGAZINE	10
 ssbalustrade.com	AIRUS	6
 ssbfactory.com	SSB Factory Japan	6
