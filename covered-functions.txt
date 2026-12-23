@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 173,076 sites, generated 2026-12-23.
+# Every website Bowmark covers and the functions it has: 173,079 sites, generated 2026-12-23.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -4060,7 +4060,6 @@
 = af0b957b getBenchmark#8829247c getBlogPost#785167e9 getCompareModels#84db55bb getDataset#785167e9 getDatasetResults#9eb8e1b8 getDomainLeaderboard#25c70453 getInferenceQuote#c9c508bd getInferenceTrial#36bfe66c listArtifactBlogPosts#e8d10210 listArtifactPapers#e8d10210 listBenchmarkVersions#785167e9 listBenchmarks#26a03344 listBlogPostArtifacts#785167e9 listBlogPosts#2f260af8 listDatasetFiles#eb54502e listDatasets#11a4caf9 listDerivedFrom#e8d10210 listDerivedInto#e8d10210 listDomainLeaderboards#36bfe66c listModels#7a903dbf listNotebooks#d3342590 listOrganisations#36bfe66c listPapers#7a903dbf listWorkflows#5966bae8 read#4092fbbb
 = af0f4b6a describe_dataset#e52c7790 get_events#6253cbb4 list_recordings#7a68e279 read_window#88a98b0d render_overview#947a93cd search_datasets#0ab65739
 = af26f5ee getCollectionStats#04d5315a getNode#f25cfcc3 getProductVariation#44245997 listAllowedCountries#36bfe66c listCategories#b62a4dd8 listContentNodes#2ae9aadc listContentTypes#52947741 listLoginClients#36bfe66c listMediaItems#b62a4dd8 listMenuItems#b62a4dd8 listMenus#b62a4dd8 listPaFrequency#b62a4dd8 listPages#b62a4dd8 listPlugins#d4d83afd listPostFormats#d4d83afd listPosts#d4d83afd listProductCategories#d4d83afd listProductTags#d4d83afd listProductTypes#d4d83afd listProducts#d4d83afd listRefunds#d4d83afd listRegisteredScripts#1b6b05a9 listRegisteredStylesheets#1b6b05a9 listRevisions#d4d83afd read#f611753e
-= af275302 enrich_by_email#c5bb0e4e enrich_by_linkedin#03b28935 validate_email#64b098fc
 = af2b00ce add_to_collection#d3d6a3f8 award_bounty#fb7f66e1 check_notifications#99a82ecf complete_onboarding_step#eaee8f76 create_bounty#09b32d9b create_bounty_entry#56de2204 create_post#c3f94e5b delete_announcement#31d1b4f6 delete_comment#4fbd41c1 delete_post#e1d2cdda edit_comment#f39db8b0 follow_collection#f41c5c94 get_article#ac6c0693 get_chat_messages#25e25c73 get_comment#ebc1785c get_image#dd614f65 get_model#04c434be get_model_version#5a7b6510 get_my_resource_review#09ac070f get_platform_feedback_status#64844c99 get_post#01f44175 list_announcements#66dbb2d6 list_chats#99a82ecf list_comments#00b8bef4 list_enums#d8f17bc9 list_notifications#38d55eda lock_thread#888eff53 mark_all_chats_read#99a82ecf mark_chat_read#d1a62b28 mark_notifications_read#af5b0a15 notify_model#d5d00ac1 pin_comment#23c63685 post_comment#0b19db29 publish_article#e9d8b0bc publish_post#1c89f20f react#f9a22be2 react_to_comment#74a603b4 reply_to_chat#42f917cd search_creators#4b80e147 search_images#59865d43 search_models#59886ed4 send_direct_message#de4b1e7f send_platform_feedback#bb1a0d80 toggle_bookmark_article#6d2417c6 toggle_favorite_model#8cbaadf7 toggle_follow_user#ba1fd6a7 unpublish_article#d90cd584 update_bounty#d5f62757 upload_image#e40dd459 upsert_announcement#3e21604c upsert_article#198c6f78 upsert_changelog#0045125a upsert_collection#f5fc6ea3 upsert_resource_review#ed951516 whoami#99a82ecf
 = af2d3272 get_driving_route#bd4d4002
 = af303d12 getProduct listCategories listProducts searchProducts search_wines#282a776a
@@ -59163,7 +59162,7 @@ babytoysworld.myshopify.com	a9af6443
 babytrend.com	bbc58b40
 babytula.com	bbc58b40
 babyuda.com	bb34c1bd
-babyvillage.com.au	0a360850
+babyvillage.com.au	61e64875
 babywall.fr	05a9bb9e
 babywombworld.co.za	bb34c1bd
 babyworldmalta.com	bb34c1bd
@@ -61755,6 +61754,7 @@ berraquera.co	61e64875
 berrefonds.myshopify.com	a9af6443
 berriabikes.com	bbc58b40
 berrichi.eu	bb34c1bd
+berricle.com	da39a3ee
 berrings.myshopify.com	a9af6443
 berrio.pt	61e64875
 berrios.pr	bbc58b40
@@ -66401,6 +66401,7 @@ bubbabags.cl	61e64875
 bubbakoos-supplies.myshopify.com	a9af6443
 bubber-couture.myshopify.com	a9af6443
 bubble-bakehouse.myshopify.com	a9af6443
+bubblebubs.com.au	da39a3ee
 bubblegumkids.co.uk	bbc58b40
 bubblelush.co.uk	bb34c1bd
 bubbleme.in	bbc58b40
@@ -81346,7 +81347,6 @@ drhoustoun.com	05a9bb9e
 drhyman.com	bbc58b40
 driduck.com	bbc58b40
 driedfruitforafrica.co.za	bb34c1bd
-driedfruits.ro	357f4ac8
 driedlavender.net	bb34c1bd
 driedline.de	a9af6443
 driesdepoorter.be	05a9bb9e
@@ -95981,7 +95981,6 @@ grain2glass.myshopify.com	a9af6443
 grainandgroove.ie	bb34c1bd
 graination.ca	bb34c1bd
 graindelavoix.myshopify.com	a9af6443
-grainfather.com	97e5c747
 grainger.com	dff1f227
 grainsdevanille-com.myshopify.com	a9af6443
 grainsdeverre.com	bb34c1bd
@@ -109513,6 +109512,7 @@ kennyfeidler.myshopify.com	a9af6443
 kennyfuels.ie	bb34c1bd
 kennyhoopla-merch.myshopify.com	a9af6443
 kennyrogersroasters.ae	bb34c1bd
+kennys.de	da39a3ee
 kennysmithallstarweekend.myshopify.com	a9af6443
 kennyswarehousesteals.com	97e5c747
 kennytunison.myshopify.com	a9af6443
@@ -113418,7 +113418,6 @@ leadershipcollaboratory.myshopify.com	a9af6443
 leadershipunderthestars.myshopify.com	a9af6443
 leadertec.com	bb34c1bd
 leadertreks.org	bb34c1bd
-leadfuze.com	af275302
 leading-adult-learners.myshopify.com	a9af6443
 leading-and-loving-it.myshopify.com	a9af6443
 leadingedgesharpening.ca	bb34c1bd
@@ -132946,7 +132945,6 @@ osler.org	bb34c1bd
 oslo-fight-center-nettbutikk.myshopify.com	a9af6443
 oslo-hair-and-beauty.myshopify.com	a9af6443
 oslo-records.myshopify.com	a9af6443
-osm2cdr.com	41c6d1c6
 osm2cdr.ru	41c6d1c6
 osmanioptic.ir	05a9bb9e
 osmanlidogaltas.com	fc552df4
@@ -156251,6 +156249,7 @@ steelpantherrocks.com	8b50d914
 steelpulse.myshopify.com	a9af6443
 steelseries.com	61e64875
 steelsigns.ca	bb34c1bd
+steeltruck.com.ua	da39a3ee
 steelweldingprocedures.myshopify.com	a9af6443
 steelydan.shop	bb34c1bd
 steelyjam.com	05a9bb9e
@@ -160662,6 +160661,7 @@ tenseries.cl	a8234137
 tensewatch-usa.myshopify.com	a9af6443
 tensid.myshopify.com	a9af6443
 tensility.com	bbc58b40
+tensports.store	da39a3ee
 tenstar-official.myshopify.com	a9af6443
 tentabs.in	bbc58b40
 tentacionportodo.com.mx	05a9bb9e
@@ -168290,6 +168290,7 @@ tuttoacasa.wine	bb34c1bd
 tuttoperlestetica.com	05a9bb9e
 tuttorettifiche-shop.myshopify.com	a9af6443
 tutu-chic.myshopify.com	a9af6443
+tutu.ru	da39a3ee
 tutunsepeti65.com	05a9bb9e
 tutunsepeti66.com	05a9bb9e
 tutunsgut.ch	05a9bb9e
@@ -168362,7 +168363,7 @@ twdshop.co	bb34c1bd
 tweak-technologies.myshopify.com	a9af6443
 tweakitstore.com	05a9bb9e
 tweed-co.myshopify.com	a9af6443
-tweed-dress.com	0a360850
+tweed-dress.com	61e64875
 tweensinvisifit.com	bbc58b40
 tweepi.myshopify.com	a9af6443
 tweethunter.io	9ccb920f
@@ -178809,6 +178810,7 @@ zoommotos.mx	e6c30c75
 zoomoni.com	bb34c1bd
 zoomradar.net	d896515e
 zoona.eu	775e731b
+zoona.pl	da39a3ee
 zoop.pk	bb34c1bd
 zoopla.co.uk	3559d7ac
 zoopoint.ro	97e5c747

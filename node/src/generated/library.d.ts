@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: bfd528f6c6601c31fb4e9086ae0339c595d4c6df5164b14d8c8a5f00eabba489
+// Manifest version: 5a5888922d7e6cdc50c1b46ce8bb367cae3018cd31a9f3488b52a77e38afd63a
 // 104 capabilities, 1250 providers, 7852 typed functions, 20 refused.
 // 159,764 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 34,865 sites under bowmark.sites, 471,687 functions, sharing 6,829 interface(s).
@@ -141777,7 +141777,7 @@ interface SearchEventsArgs {
   lon?: number;
   range?: string;
   datetime_local_gte?: string;
-  datetime_local_lte?: string;
+  datetime_local_lte?: string; // a date with no time includes that whole day
   taxonomies_id?: string;
   performers_id?: number;
   venue_id?: number;
@@ -172707,7 +172707,7 @@ interface VrboRental {
   totalAmount: number | null; // 589
   nights: number | null;
   feesIncluded: boolean; // "All fees included" under the total
-  cancellation: string | null; // "Free cancellation until Nov 27"
+  cancellation: string | null; // "Fully refundable until Jan 26"
   sponsored: boolean; // a paid placement
 }
 
