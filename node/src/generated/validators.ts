@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 5a5888922d7e6cdc50c1b46ce8bb367cae3018cd31a9f3488b52a77e38afd63a
-// 7824 checked, 20 unchecked.
+// Manifest version: e1c671c82335a81b6f82162bbe3c7db2bdf13585f07645b9eca7fc406098850c
+// 7827 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "5a5888922d7e6cdc50c1b46ce8bb367cae3018cd31a9f3488b52a77e38afd63a",
+  "version": "e1c671c82335a81b6f82162bbe3c7db2bdf13585f07645b9eca7fc406098850c",
   "units": {
     "address_validation": {
       "defs": {
@@ -193968,6 +193968,104 @@ export const VALIDATORS: ValidatorTable = {
         "getStore": "e35d0f44d3bea969",
         "listStoreCoupons": "aec7c471b98abb26",
         "search": "67bbb216dd4d760b"
+      }
+    },
+    "providers.rawstory_com": {
+      "defs": {
+        "RawStoryGetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "RawStoryLatestArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "RawStorySearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RawStorySearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RawStoryGetArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listLatestArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RawStoryLatestArgs"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "searchArticles": "d293329b2ec3dbc0",
+        "getArticle": "c04e828f95a8289a",
+        "listLatestArticles": "8b0fab29bb1a2ced"
       }
     },
     "providers.recreation_gov": {

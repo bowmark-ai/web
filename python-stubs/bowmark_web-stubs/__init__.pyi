@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 5a5888922d7e6cdc50c1b46ce8bb367cae3018cd31a9f3488b52a77e38afd63a
-# 104 capabilities, 1250 providers, 7824 typed functions, 20 refused.
+# Manifest version: e1c671c82335a81b6f82162bbe3c7db2bdf13585f07645b9eca7fc406098850c
+# 104 capabilities, 1251 providers, 7827 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -88530,6 +88530,48 @@ class Prv_rakuten_RakutenStore_Out(TypedDict):
     logoUrl: str | None
     url: str
 
+class Prv_rawstory_com_RawStorySearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_rawstory_com_RawStoryList_Out(TypedDict):
+    results: list[Prv_rawstory_com_RawStoryCard_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_rawstory_com_RawStoryCard_Out(TypedDict):
+    id: str | None
+    title: str
+    url: str
+    summary: str
+    published: str | None
+    author: str | None
+    image: str | None
+
+class Prv_rawstory_com_RawStoryGetArgs_In(TypedDict):
+    url: NotRequired[str]
+    id: NotRequired[str]
+
+class Prv_rawstory_com_RawStoryArticle_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    summary: str
+    authors: list[str]
+    published: str | None
+    updated: str | None
+    tags: list[str]
+    image: str | None
+    imageCredit: str | None
+    text: str
+
+class Prv_rawstory_com_RawStoryLatestArgs_In(TypedDict):
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
 class Prv_recreation_gov_SearchCampgroundsArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -168046,6 +168088,22 @@ class Prv_rakuten(Protocol):
         Rakuten url.
         """
 
+class Prv_rawstory_com(Protocol):
+    """Raw Story (rawstory.com) political news: search articles, list the latest headlines, and
+    read one article's full text, authors and tags.
+    """
+
+    async def searchArticles(self, args: Prv_rawstory_com_RawStorySearchArgs_In, /) -> Prv_rawstory_com_RawStoryList_Out:
+        """Search Raw Story news articles by keyword, 6 per page: title, url, summary and publish
+        time.
+        """
+
+    async def getArticle(self, args: Prv_rawstory_com_RawStoryGetArgs_In, /) -> Prv_rawstory_com_RawStoryArticle_Out:
+        """Read one Raw Story article by url or id: title, authors, dates, tags and full text."""
+
+    async def listLatestArticles(self, args: Prv_rawstory_com_RawStoryLatestArgs_In | None = None, /) -> Prv_rawstory_com_RawStoryList_Out:
+        """The newest Raw Story headlines, from the site's RSS feed."""
+
 class Prv_recreation_gov(Protocol):
     """Find federal campgrounds (national parks, forests, Army Corps lakes) on recreation.gov
     and check which campsites are bookable on given nights.
@@ -185919,6 +185977,7 @@ class BowmarkProviders(Protocol):
     railway: Prv_railway
     raisingcanes: Prv_raisingcanes
     rakuten: Prv_rakuten
+    rawstory_com: Prv_rawstory_com
     recreation_gov: Prv_recreation_gov
     recruitee: Prv_recruitee
     redbull: Prv_redbull
